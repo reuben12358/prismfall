@@ -277,7 +277,7 @@ events:
     - {script: 'pfm_tone(-20, -30, -50, 200, 24)'}
     - {script: 'pfm_letterbox(true, 20)'}
     - if: (pf_choice(:ch13_remember) == :not_yet)
-      then: [(You said 'not yet'. The Cathedral doesn't ask.)]
+      then: [You said 'not yet'. The Cathedral doesn't ask.]
     - {script: 'pfm_echo(:arena, 30)'}
     - {script: '3.times { |i| pbSEPlay("Anim/HealBell", 70, 70 + (i * 10)); pbWait(0.6) }'}
     - {wait: 30}

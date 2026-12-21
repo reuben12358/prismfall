@@ -110,8 +110,8 @@ events:
     commands:
     - {script: "if $game_switches[854]\n  pbMessage(_INTL(\"Juno: It listened to me, \\\\PN. Right under the whale-ribs. I think I'm actually ready to face Rimeholt's\
         \ Icewall Gate.\"))\nelse\n  pbMessage(_INTL(\"Juno clears her throat under the towering whale-rib arch and addresses your third Pokémon squarely:\"))\n \
-        \ pbMessage(_INTL(\"Juno: 'Your Majesty. Your sister's city is warm. I came to ask what it costs, and who pays.'\"))\n  pbMessage(_INTL(\"(Your Pokémon sits\
-        \ straight up and looks at her properly for the first time.)\"))\n  pbMessage(_INTL(\"Juno: ...It listened. Did you see? It *listened*!\"))\n  $game_switches[854]\
+        \ pbMessage(_INTL(\"Juno: 'Your Majesty. Your sister's city is warm. I came to ask what it costs, and who pays.'\"))\n  pbMessage(_INTL(\"Your Pokémon sits\
+        \ straight up and looks at her properly for the first time.\"))\n  pbMessage(_INTL(\"Juno: ...It listened. Did you see? It *listened*!\"))\n  $game_switches[854]\
         \ = true\nend"}
 - type: event
   name: Blank 9th Arch Inner Carving

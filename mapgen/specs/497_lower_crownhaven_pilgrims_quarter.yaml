@@ -126,11 +126,10 @@ events:
   - graphic: {sprite: NPC 22, dir: left}
     trigger: action
     commands:
-    - {script: "if $game_switches[160]\n  pbMessage(_INTL(\"Pilgrim Grandmother: (Wiping happy tears beside the candles.) My granddaughter squeezed my hand at dawn.\
-        \ Ten years of glass — and she remembered every lullaby I sang to her.\"))\nelse\n  pbMessage(_INTL(\"Pilgrim Grandmother: My granddaughter was caught at\
-        \ the edge of the Glassfall ten years ago. The Accord tells us the Tuning keeps the rest safe, so we fold paper stars and wait.\"))\n  pbMessage(_INTL(\"\
-        Pilgrim Grandmother: Doctor Corvin wrote to us once — said the Fixed still dream. So we tell them good stories every night, just in case they're listening.\"\
-        ))\nend"}
+    - {script: "if $game_switches[160]\n  pbMessage(_INTL(\"Pilgrim Grandmother: My granddaughter squeezed my hand at dawn. Ten years of glass — and she remembered\
+        \ every lullaby I sang to her.\"))\nelse\n  pbMessage(_INTL(\"Pilgrim Grandmother: My granddaughter was caught at the edge of the Glassfall ten years ago.\
+        \ The Accord tells us the Tuning keeps the rest safe, so we fold paper stars and wait.\"))\n  pbMessage(_INTL(\"Pilgrim Grandmother: Doctor Corvin wrote to\
+        \ us once — said the Fixed still dream. So we tell them good stories every night, just in case they're listening.\"))\nend"}
 - type: event
   name: Retired Mason
   at: [24, 21]

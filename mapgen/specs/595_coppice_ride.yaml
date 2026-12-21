@@ -137,7 +137,7 @@ events:
       - {se: Anim/HealBell}
       - Something under your ribs aches. Not a pain. Like a bell somebody struck a long way off, and you're only hearing it now.
       - {wait: 40}
-      - choices: [(Read Mum's letter.), (Look at the wall.)]
+      - choices: [Read Mum's letter., Look at the wall.]
         cancel: 2
         branches:
         - ['"...Don''t let anyone scan you. Don''t go to Crownhaven. I''m sorry I never told you why..."
@@ -173,7 +173,7 @@ events:
       - {se: Anim/HealBell}
       - Something under your ribs aches. Not a pain. Like a bell somebody struck a long way off, and you're only hearing it now.
       - {wait: 40}
-      - choices: [(Read Mum's letter.), (Look at the wall.)]
+      - choices: [Read Mum's letter., Look at the wall.]
         cancel: 2
         branches:
         - ['"...Don''t let anyone scan you. Don''t go to Crownhaven. I''m sorry I never told you why..."
@@ -209,7 +209,7 @@ events:
       - {se: Anim/HealBell}
       - Something under your ribs aches. Not a pain. Like a bell somebody struck a long way off, and you're only hearing it now.
       - {wait: 40}
-      - choices: [(Read Mum's letter.), (Look at the wall.)]
+      - choices: [Read Mum's letter., Look at the wall.]
         cancel: 2
         branches:
         - ['"...Don''t let anyone scan you. Don''t go to Crownhaven. I''m sorry I never told you why..."

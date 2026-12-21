@@ -83,7 +83,7 @@ events:
   pages:
   - graphic: {tile: 18119}
     trigger: action
-    commands: ['(Tape across the forest lane. Beyond it, a mile into the trees, something catches the light the wrong way.)']
+    commands: ['Tape across the forest lane. Beyond it, a mile into the trees, something catches the light the wrong way.']
   - cond:
       var: [BRIARWICK_GLASSWOOD, 1]
     through: true
@@ -94,7 +94,7 @@ events:
   pages:
   - graphic: {tile: 18119}
     trigger: action
-    commands: ['(Tape across the forest lane. Beyond it, a mile into the trees, something catches the light the wrong way.)']
+    commands: ['Tape across the forest lane. Beyond it, a mile into the trees, something catches the light the wrong way.']
   - cond:
       var: [BRIARWICK_GLASSWOOD, 1]
     through: true
@@ -105,7 +105,7 @@ events:
   pages:
   - graphic: {tile: 18119}
     trigger: action
-    commands: ['(Tape across the forest lane. Beyond it, a mile into the trees, something catches the light the wrong way.)']
+    commands: ['Tape across the forest lane. Beyond it, a mile into the trees, something catches the light the wrong way.']
   - cond:
       var: [BRIARWICK_GLASSWOOD, 1]
     through: true
@@ -312,7 +312,7 @@ events:
   at: [90, 60]
   pages:
   - trigger: action
-    commands: ['(A walled garden behind the thirteenth row. An Applin is asleep in the long grass, curled up like a windfall.)', 'It does not wake. Orchard law: keep
+    commands: ['A walled garden behind the thirteenth row. An Applin is asleep in the long grass, curled up like a windfall.', 'It does not wake. Orchard law: keep
         what has fallen, and nothing else.']
 - type: item
   at: [91, 62]

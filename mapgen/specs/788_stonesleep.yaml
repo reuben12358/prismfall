@@ -98,8 +98,8 @@ events:
   at: [30, 23]
   pages:
   - trigger: action
-    commands: ['(Rows of raised stone dots line the ancient basalt monolith: "SIX DOORS SLEEP IN STONE, ICE, IRON, SPARK, FANG, AND SILENCE. OPEN THREE, THEN TWO,
-        THEN THE LAST.")']
+    commands: ['Rows of raised stone dots line the ancient basalt monolith: "SIX DOORS SLEEP IN STONE, ICE, IRON, SPARK, FANG, AND SILENCE. OPEN THREE, THEN TWO,
+        THEN THE LAST."']
 - type: event
   name: West Rock Chamber (PG_REGI_ROCK)
   at: [13, 8]
@@ -107,7 +107,7 @@ events:
   - trigger: action
     commands:
     - {script: "if defined?(pf_trial_talk) && (Prismfall::Trials::Talk.exists?(:PG_REGI_ROCK) rescue false)\n  pf_trial_talk(:PG_REGI_ROCK)\nelse\n  pbMessage(_INTL(\"\
-        (A sealed basalt chamber carved with Braille dots: 'ROCK WAITS IN THE WEST OF STONESLEEP.' It hums faintly, awaiting Professor Sahar's post-game key.)\"))\n\
+        A sealed basalt chamber carved with Braille dots: 'ROCK WAITS IN THE WEST OF STONESLEEP.' It hums faintly, awaiting Professor Sahar's post-game key.\"))\n\
         end"}
 - type: sign
   name: 'Braille Stele: Ice Chamber'

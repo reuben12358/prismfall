@@ -221,8 +221,8 @@ events:
   dir: down
   sight: 2
   trainer: [REFLECTION, '???']
-  intro: (Your reflection steps right off the surface of the standing pool, facing you over its shoulder without a sound...)
-  after: (The silent reflection bows once and dissolves back into silver moor-mist.)
+  intro: Your reflection steps right off the surface of the standing pool, facing you over its shoulder without a sound...
+  after: The silent reflection bows once and dissolves back into silver moor-mist.
   field: INVERSE
 - type: trainer
   name: Moor Hex Maniac Morgane

@@ -350,10 +350,10 @@ events:
         \ pocket!\"))\n    pbMessage(_INTL(\"Ada: Exact 20-step line from the start tile: U, U, U, R (swap!), D, L, D, L, L, L, U, U (swap into P's pocket!), U, L,\
         \ L, L, U, L, L, R!\"))\n  elsif resets >= 1\n    pbMessage(_INTL(\"Ada: Step on a shimmering Swap Pad to trade places with your reflection! Violet Thought\
         \ Tiles block your body, but your reflection walks right over them.\"))\n    pbMessage(_INTL(\"Ada: Swap into the right pane first, guide your reflection\
-        \ across the thought barrier into plate P's north pocket, then step on the right Swap Pad to trade back into P's pocket!\"))\n    pbMessage(_INTL(\"(Hint\
-        \ 2 of 3 — Ada shares the exact step sequence after one more reset.)\"))\n  else\n    pbMessage(_INTL(\"Ada: Step on a shimmering Swap Pad to trade places\
-        \ with your reflection! Violet Thought Tiles block your body, but your reflection walks right over them.\"))\n    pbMessage(_INTL(\"(Hint 1 of 3 — deeper\
-        \ hints unlock if you reset the mirrors.)\"))\n  end\nelsif picked == _INTL(\"Step to cleared exit\") || picked == _INTL(\"Skip this room\")\n  $game_switches[361]\
+        \ across the thought barrier into plate P's north pocket, then step on the right Swap Pad to trade back into P's pocket!\"))\n    pbMessage(_INTL(\"Hint 2\
+        \ of 3 — Ada shares the exact step sequence after one more reset.\"))\n  else\n    pbMessage(_INTL(\"Ada: Step on a shimmering Swap Pad to trade places with\
+        \ your reflection! Violet Thought Tiles block your body, but your reflection walks right over them.\"))\n    pbMessage(_INTL(\"Hint 1 of 3 — deeper hints\
+        \ unlock if you reset the mirrors.\"))\n  end\nelsif picked == _INTL(\"Step to cleared exit\") || picked == _INTL(\"Skip this room\")\n  $game_switches[361]\
         \ = true\n  pbFadeOutIn do\n    $game_player.moveto(14, 5)\n    $game_player.direction = 8\n    $game_player.straighten\n    $game_map.refresh\n  end\n  pbSEPlay(\"\
         Ring Glass Harmonic\", 85, 105) rescue pbSEPlay(\"Anim/HealBell\", 85, 105)\n  pbMessage(_INTL(\"Ada: Straight across the cleared glass. Provost Ilsa is listening.\"\
         ))\nend"}

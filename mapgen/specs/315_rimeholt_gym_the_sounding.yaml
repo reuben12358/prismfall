@@ -383,10 +383,10 @@ events:
         Liv: 33-action Mastery line: U R U R D L [L] D L [L] L U [U] L D R U [U] [L] U L D R U R [R] D R D R U L U!\"))\n  elsif falls >= 1\n    pbMessage(_INTL(\"\
         Liv: Three ice blocks, eight cracks — Gran built The Sounding to need six deliberate block pushes (face a block and press Confirm!) to reach her family's\
         \ sounding-line!\"))\n    pbMessage(_INTL(\"Liv: Work the middle and lower blocks west first so you can swing up past column 4, then push the top block up\
-        \ and left to align the final run.\"))\n    pbMessage(_INTL(\"(Hint 2 of 3 — Liv shares the full slide sequence after one more fall.)\"))\n  else\n    pbMessage(_INTL(\"\
+        \ and left to align the final run.\"))\n    pbMessage(_INTL(\"Hint 2 of 3 — Liv shares the full slide sequence after one more fall.\"))\n  else\n    pbMessage(_INTL(\"\
         Liv: Three ice blocks, eight cracks — Gran built The Sounding to need six deliberate block pushes (face a block and press Confirm!) to reach her family's\
-        \ sounding-line!\"))\n    pbMessage(_INTL(\"(Hint 1 of 3 — deeper hints unlock if you drop through a crack.)\"))\n  end\nelsif picked == _INTL(\"Slide to\
-        \ cleared exit\") || picked == _INTL(\"Skip this room\")\n  $game_switches[352] = true\n  pbFadeOutIn do\n    $PokemonGlobal.ice_sliding = false if $PokemonGlobal\n\
+        \ sounding-line!\"))\n    pbMessage(_INTL(\"Hint 1 of 3 — deeper hints unlock if you drop through a crack.\"))\n  end\nelsif picked == _INTL(\"Slide to cleared\
+        \ exit\") || picked == _INTL(\"Skip this room\")\n  $game_switches[352] = true\n  pbFadeOutIn do\n    $PokemonGlobal.ice_sliding = false if $PokemonGlobal\n\
         \    $game_player.walk_anime = true if $game_player\n    $game_player.moveto(13, 4)\n    $game_player.direction = 8\n    $game_player.straighten\n    $game_map.refresh\n\
         \  end\n  pbSEPlay(\"Anim/HealBell\", 85, 105)\n  pbMessage(_INTL(\"Liv: Straight across the cleared line — go show Gran what you're made of!\"))\nend"}
     story: ch11

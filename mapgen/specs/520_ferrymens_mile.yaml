@@ -133,7 +133,7 @@ events:
       - '\pf[LARCH,deadpan,,Professor Larch]Larch: They use salt.'
       - '\pf[JUNO,shocked,shock]Juno: ...Why would you tell me that.'
       - {script: 'pfm_item(:TOWNMAP, 1, "Town Map")'}
-      - (Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.)
+      - Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.
       - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge in Saltmere, west along the coast.")'}
       - {script: '$game_variables[102] = 2 if $game_variables[102] < 2'}
       - {script: 'pfm_set(:ch2_sendoff)'}
@@ -165,7 +165,7 @@ events:
       - '\pf[LARCH,deadpan,,Professor Larch]Larch: They use salt.'
       - '\pf[JUNO,shocked,shock]Juno: ...Why would you tell me that.'
       - {script: 'pfm_item(:TOWNMAP, 1, "Town Map")'}
-      - (Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.)
+      - Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.
       - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge in Saltmere, west along the coast.")'}
       - {script: '$game_variables[102] = 2 if $game_variables[102] < 2'}
       - {script: 'pfm_set(:ch2_sendoff)'}
@@ -197,7 +197,7 @@ events:
       - '\pf[LARCH,deadpan,,Professor Larch]Larch: They use salt.'
       - '\pf[JUNO,shocked,shock]Juno: ...Why would you tell me that.'
       - {script: 'pfm_item(:TOWNMAP, 1, "Town Map")'}
-      - (Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.)
+      - Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.
       - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge in Saltmere, west along the coast.")'}
       - {script: '$game_variables[102] = 2 if $game_variables[102] < 2'}
       - {script: 'pfm_set(:ch2_sendoff)'}
@@ -229,7 +229,7 @@ events:
       - '\pf[LARCH,deadpan,,Professor Larch]Larch: They use salt.'
       - '\pf[JUNO,shocked,shock]Juno: ...Why would you tell me that.'
       - {script: 'pfm_item(:TOWNMAP, 1, "Town Map")'}
-      - (Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.)
+      - Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.
       - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge in Saltmere, west along the coast.")'}
       - {script: '$game_variables[102] = 2 if $game_variables[102] < 2'}
       - {script: 'pfm_set(:ch2_sendoff)'}
@@ -261,7 +261,7 @@ events:
       - '\pf[LARCH,deadpan,,Professor Larch]Larch: They use salt.'
       - '\pf[JUNO,shocked,shock]Juno: ...Why would you tell me that.'
       - {script: 'pfm_item(:TOWNMAP, 1, "Town Map")'}
-      - (Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.)
+      - Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.
       - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge in Saltmere, west along the coast.")'}
       - {script: '$game_variables[102] = 2 if $game_variables[102] < 2'}
       - {script: 'pfm_set(:ch2_sendoff)'}
@@ -293,7 +293,7 @@ events:
       - '\pf[LARCH,deadpan,,Professor Larch]Larch: They use salt.'
       - '\pf[JUNO,shocked,shock]Juno: ...Why would you tell me that.'
       - {script: 'pfm_item(:TOWNMAP, 1, "Town Map")'}
-      - (Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.)
+      - Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.
       - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge in Saltmere, west along the coast.")'}
       - {script: '$game_variables[102] = 2 if $game_variables[102] < 2'}
       - {script: 'pfm_set(:ch2_sendoff)'}
@@ -325,7 +325,7 @@ events:
       - '\pf[LARCH,deadpan,,Professor Larch]Larch: They use salt.'
       - '\pf[JUNO,shocked,shock]Juno: ...Why would you tell me that.'
       - {script: 'pfm_item(:TOWNMAP, 1, "Town Map")'}
-      - (Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.)
+      - Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.
       - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge in Saltmere, west along the coast.")'}
       - {script: '$game_variables[102] = 2 if $game_variables[102] < 2'}
       - {script: 'pfm_set(:ch2_sendoff)'}
@@ -357,7 +357,7 @@ events:
       - '\pf[LARCH,deadpan,,Professor Larch]Larch: They use salt.'
       - '\pf[JUNO,shocked,shock]Juno: ...Why would you tell me that.'
       - {script: 'pfm_item(:TOWNMAP, 1, "Town Map")'}
-      - (Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.)
+      - Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.
       - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge in Saltmere, west along the coast.")'}
       - {script: '$game_variables[102] = 2 if $game_variables[102] < 2'}
       - {script: 'pfm_set(:ch2_sendoff)'}
@@ -389,7 +389,7 @@ events:
       - '\pf[LARCH,deadpan,,Professor Larch]Larch: They use salt.'
       - '\pf[JUNO,shocked,shock]Juno: ...Why would you tell me that.'
       - {script: 'pfm_item(:TOWNMAP, 1, "Town Map")'}
-      - (Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.)
+      - Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.
       - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge in Saltmere, west along the coast.")'}
       - {script: '$game_variables[102] = 2 if $game_variables[102] < 2'}
       - {script: 'pfm_set(:ch2_sendoff)'}
@@ -421,7 +421,7 @@ events:
       - '\pf[LARCH,deadpan,,Professor Larch]Larch: They use salt.'
       - '\pf[JUNO,shocked,shock]Juno: ...Why would you tell me that.'
       - {script: 'pfm_item(:TOWNMAP, 1, "Town Map")'}
-      - (Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.)
+      - Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.
       - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge in Saltmere, west along the coast.")'}
       - {script: '$game_variables[102] = 2 if $game_variables[102] < 2'}
       - {script: 'pfm_set(:ch2_sendoff)'}
@@ -500,7 +500,7 @@ events:
       - '\pf[LARCH,deadpan,,Professor Larch]Larch: They use salt.'
       - '\pf[JUNO,shocked,shock]Juno: ...Why would you tell me that.'
       - {script: 'pfm_item(:TOWNMAP, 1, "Town Map")'}
-      - (Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.)
+      - Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.
       - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge in Saltmere, west along the coast.")'}
       - {script: '$game_variables[102] = 2 if $game_variables[102] < 2'}
       - {script: 'pfm_set(:ch2_sendoff)'}

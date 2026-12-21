@@ -172,7 +172,7 @@ events:
   - trigger: action
     commands:
     - '\pf[JUNO,happy]Juno: Sit! You have to sit! It''s the Lacemakers'' Bench. Everyone who walks the Strand sits here or the cliffs fall in.'
-    - choices: ['Is that true?', (Sit.)]
+    - choices: ['Is that true?', Sit.]
       cancel: 2
       branches:
       - ['\pf[JUNO,deadpan]Juno: No. But they haven''t fallen in, have they.']

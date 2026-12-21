@@ -388,10 +388,10 @@ events:
   - graphic: {sprite: NPC 20, dir: right}
     trigger: action
     commands:
-    - {script: "if (Prismfall::Standing.get(:HOLLOW) >= 2 rescue false)\n  pbMessage(_INTL(\"Choir Porter: (He shifts a crate of candles, catches your eye, and winks\
-        \ once.)\"))\n  pbMessage(_INTL(\"Choir Porter: Quiet shoes, friend. Half the porters on the Basilica stairs are Hollow ears tonight. We're watching the arena\
-        \ cables.\"))\nelse\n  pbMessage(_INTL(\"Choir Porter: Eighteen hundred beeswax candles hauled up from the lower tier before dusk! Festival week never sleeps.\"\
-        ))\nend"}
+    - {script: "if (Prismfall::Standing.get(:HOLLOW) >= 2 rescue false)\n  pbMessage(_INTL(\"He shifts a crate of candles, catches your eye, and winks once.\"))\n\
+        \  pbMessage(_INTL(\"Choir Porter: Quiet shoes, friend. Half the porters on the Basilica stairs are Hollow ears tonight. We're watching the arena cables.\"\
+        ))\nelse\n  pbMessage(_INTL(\"Choir Porter: Eighteen hundred beeswax candles hauled up from the lower tier before dusk! Festival week never sleeps.\"))\n\
+        end"}
 - type: event
   name: Meridian Security
   at: [53, 39]

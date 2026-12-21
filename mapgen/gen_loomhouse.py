@@ -137,7 +137,7 @@ def main():
         {'if': '(Prismfall::Reboot.act1? rescue false)', 'then': ["You received the WEFT BADGE."]},     # before the cap line
         {'script': 'Prismfall.award_badge(pfm_gym(:LEADER_TAMSIN))'},
         {'if': '!(Prismfall::Reboot.act1? rescue false)', 'then': [
-            "(You open the Badge Case and set the badge beside Dorian's. The first note, then a second, higher, in tune with it. The two hang in the air together.)",
+            "You open the Badge Case and set the badge beside Dorian's. The first note, then a second, higher, in tune with it. The two hang in the air together.",
             "\\pf[JUNO,shocked,shock]Juno: It's doing a CHORD.",
             say('TAMSIN', 'neutral', "I don't think they do that. ...Do they do that?"),
             say('JUNO', 'happy', "It did one note in Saltmere! Dorian asked it to do it again and it wouldn't!"),
@@ -148,7 +148,7 @@ def main():
     loft = [
         say('TAMSIN', 'sad', "\\PN... could you come up to the loft? There's something I should say to someone, and you've an honest sort of silence."),
         {'tone': [-255, -255, -255, 0, 12]}, {'wait': 14}, {'tone': [-30, -20, -10, 30, 12]},
-        "(The Warden's loft, high in the elder above the webs: a ledger open on a table, a contract with a gold sunburst seal. Tamsin won't sit.)",
+        "The Warden's loft, high in the elder above the webs: a ledger open on a table, a contract with a gold sunburst seal. Tamsin won't sit.",
         say('TAMSIN', 'sad', "That woman at the pylon. With the shears. She was right. I signed it."),
         named('TAMSIN', "Briarwick's bankrupt. It has been for three years. Gran hid it. I found the accounts the week I buried her."),
         named('TAMSIN', "Meridian offered four hundred thousand for \"stewardship rights\". One pylon. Free light. I signed it by myself, at night, so nobody would have to know how bad it was."),
@@ -156,20 +156,20 @@ def main():
         say('TAMSIN', 'crying', "And now the Glasswood's walking up the survey line like it was invited. Fourteen moths this week. I count them. I count them every morning."),
         say('TAMSIN', 'sad', "The man in Saltmere told everyone to ask their Warden. Nobody's asked me yet. They're all too kind. The guild meets tonight."),
         named('TAMSIN', "Tell me what to do. Please. I've run out of thread."),
-        {'if': 'pf_choice(:ch2_tamsin)', 'then': ["(You've already given her your answer.)"], 'else': [
+        {'if': 'pf_choice(:ch2_tamsin)', 'then': ["You've already given her your answer."], 'else': [
             {'choices': ["Tell them the truth. I'll stand next to you.", "They deserve to know. If you won't say it, I will.", "It's your secret. I won't tell."],
              'cancel': 0, 'branches': [
                 [{'script': 'pf_choose(:ch2_tamsin, :help_confess)'},
                  say('TAMSIN', 'shocked', "Next to me. Not in front?"),
                  say('TAMSIN', 'neutral', "...A thread holds because it's twisted with others. I've had that on the SIGN."),
-                 "(That night, at the guild meeting, Tamsin speaks. Her voice cracks twice. Hett stands up first: \"Then we sign it WITH you, girl, and then we tear it up together.\" The contract is renegotiated: a smaller pylon, off the grove.)"],
+                 "That night, at the guild meeting, Tamsin speaks. Her voice cracks twice. Hett stands up first: \"Then we sign it WITH you, girl, and then we tear it up together.\" The contract is renegotiated: a smaller pylon, off the grove."],
                 [{'script': 'pf_choose(:ch2_tamsin, :expose)'},
                  say('TAMSIN', 'panic', "No— wait— not like—"),
-                 "(At the guild meeting you lay the contract on the table. Uproar. The looms stop. Tamsin stands very still, then tears the contract in half herself, in front of them.)",
+                 "At the guild meeting you lay the contract on the table. Uproar. The looms stop. Tamsin stands very still, then tears the contract in half herself, in front of them.",
                  say('TAMSIN', 'sad', "I'm sorry. I'm so sorry. That's the last time I'll say it tonight.")],
                 [{'script': 'pf_choose(:ch2_tamsin, :keep_secret)'},
                  say('TAMSIN', 'sad', "...Thank you. I think. I'll fix it quietly. I'll find the money somewhere."),
-                 "(No meeting. Within the week, the pylon is finished.)"]]}]},
+                 "No meeting. Within the week, the pylon is finished."]]}]},
         say('TAMSIN', 'neutral', "Whatever's making the wood ring, it's in Cocoonfall Hollow, at the Glasswood's heart. I can't cross the Veil. Nobody can."),
         "\\pf[JUNO,neutral,dots]Juno: ...They can.",
         "\\pf[TAMSIN,shocked,shock]Tamsin: What?",
@@ -182,7 +182,7 @@ def main():
     win = win + [{'if': '(Prismfall::Reboot.act1? rescue false)', 'then': north + [{'selfswitch': ['A', True]}], 'else': loft}]
     tamsin_fight = [
         {'if': key(131, 'TRIED'), 'then': [say('TAMSIN', 'neutral', "Again? Good. I mean— sorry. I mean good.")], 'else': [
-            {'if': '!(Prismfall::Reboot.act1? rescue false)', 'then': ["(Tamsin stands at the top of the hollow, among the webs. She has stopped fidgeting.)"]},
+            {'if': '!(Prismfall::Reboot.act1? rescue false)', 'then': ["Tamsin stands at the top of the hollow, among the webs. She has stopped fidgeting."]},
             say('TAMSIN', 'neutral', "Gran wove the looms downstairs. She never came up here. She said the Bugs had better hands than hers, and she was right."),
             say('TAMSIN', 'sad', "She held this village together for fifty years with thread and shouting. I've had it since spring. I can't shout."),
             say('TAMSIN', 'neutral', "Dorian goes first because he makes people brave. I go second because by then you think you know what a gym is."),
@@ -349,7 +349,7 @@ def main():
             {'commands': []},
             {'cond': {'self': 'A'}, 'graphic': {'sprite': 'JUNO', 'dir': 'up'}, 'commands': [
                 {'if': key(131, 'JUNO'), 'then': [say('JUNO', 'happy', "GO ON, \\PN!")],
-                 'else': ["(Juno is at the foot of the hollow, holding a hatbox with great care.)",
+                 'else': ["Juno is at the foot of the hollow, holding a hatbox with great care.",
                           say('JUNO', 'happy', "Forty eggs! In a hatbox! Don't knock the hatbox! And don't fall on me!"),
                           named('JUNO', "Go on, I'll be loud. Quietly. I learned that in Saltmere."), {'script': key(131, 'JUNO') + ' = true'}]}]}]}]
     for i, (x, y, spr) in enumerate(((8, 15, 'DUSTOX'), (17, 21, 'MOTHIM'), (20, 13, 'BEAUTIFLY'), (5, 27, 'MASQUERAIN'), (9, 5, 'VENOMOTH'))):

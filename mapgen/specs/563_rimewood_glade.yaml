@@ -51,7 +51,7 @@ events:
   - graphic: {sprite: Object ball, dir: down}
     trigger: action
     move: fixed
-    commands: ['(A trapper''s note, pinned under a stone: "Ice doesn''t stop you. Blocks do. Pick your blocks.")']
+    commands: ['A trapper''s note, pinned under a stone: "Ice doesn''t stop you. Blocks do. Pick your blocks."']
 - type: warp
   name: To the Rimewood
   at: [0, 15]

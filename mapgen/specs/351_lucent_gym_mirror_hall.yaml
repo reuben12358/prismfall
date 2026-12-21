@@ -210,11 +210,11 @@ events:
         \ wall, then head right into your pillar while it slides west across row 7!\"))\n    pbMessage(_INTL(\"Ada: Exact 26-step sequence from the bottom-left start\
         \ tile: U, U, R, R, R, R, U, R, R, U, U, U, L, L, L, L, L, L, D, R, R, U, R, U, U, L!\"))\n  elsif resets >= 1\n    pbMessage(_INTL(\"Ada: When it bumps a\
         \ wall and you don't — or when you push into a wall and it still walks — you've gained a step on it.\"))\n    pbMessage(_INTL(\"Ada: Start by walking up twice\
-        \ so it bumps its row-7 wall, then head right into your pillar while it slides west across row 7!\"))\n    pbMessage(_INTL(\"(Hint 2 of 3 — Ada shares the\
-        \ exact step sequence after one more reset.)\"))\n  else\n    pbMessage(_INTL(\"Ada: When it bumps a wall and you don't — or when you push into a wall and\
-        \ it still walks — you've gained a step on it.\"))\n    pbMessage(_INTL(\"(Hint 1 of 3 — deeper hints unlock if you reset the mirrors.)\"))\n  end\nelsif\
-        \ picked == _INTL(\"Step to cleared exit\") || picked == _INTL(\"Skip this room\")\n  $game_switches[360] = true\n  pbFadeOutIn do\n    $game_player.moveto(14,\
-        \ 5)\n    $game_player.direction = 8\n    $game_player.straighten\n    $game_map.refresh\n  end\n  pbSEPlay(\"Ring Glass Harmonic\", 85, 105) rescue pbSEPlay(\"\
+        \ so it bumps its row-7 wall, then head right into your pillar while it slides west across row 7!\"))\n    pbMessage(_INTL(\"Hint 2 of 3 — Ada shares the\
+        \ exact step sequence after one more reset.\"))\n  else\n    pbMessage(_INTL(\"Ada: When it bumps a wall and you don't — or when you push into a wall and\
+        \ it still walks — you've gained a step on it.\"))\n    pbMessage(_INTL(\"Hint 1 of 3 — deeper hints unlock if you reset the mirrors.\"))\n  end\nelsif picked\
+        \ == _INTL(\"Step to cleared exit\") || picked == _INTL(\"Skip this room\")\n  $game_switches[360] = true\n  pbFadeOutIn do\n    $game_player.moveto(14, 5)\n\
+        \    $game_player.direction = 8\n    $game_player.straighten\n    $game_map.refresh\n  end\n  pbSEPlay(\"Ring Glass Harmonic\", 85, 105) rescue pbSEPlay(\"\
         Anim/HealBell\", 85, 105)\n  pbMessage(_INTL(\"Ada: Straight across the cleared glass. Provost Ilsa is listening.\"))\nend"}
 - type: event
   name: Athenaeum Reader

@@ -726,6 +726,18 @@ def build_746():
     _paint_rail_h(m, 11, 13, 26)
     _paint_rail_h(m, 19, 21, 26)
 
+    # Storm-swept rooftop turf beds (`K.SH_TALL`, tag=2 -> triggers [746] Land flyers!)
+    # Placed on open wing terraces & northern rim clear of the broadcast booth, puzzle box, items, and shadow strips
+    for gx, gy in (
+        [(x, 3) for x in range(12, 21)] +
+        [(x, 16) for x in (6, 7, 8, 24, 25, 26)] +
+        [(x, y) for y in (17, 18, 19) for x in range(20, 25)] +
+        [(x, y) for y in (22, 23, 24) for x in (21, 22)] +
+        [(x, y) for y in (22, 23) for x in range(8, 13)]
+    ):
+        if m.ht[gy, gx] in (1, 2) and not m.cliff[gy, gx] and not m.taken[gy, gx] and m.L[1, gy, gx] == 0 and m.L[2, gy, gx] == 0:
+            m.L[1, gy, gx] = K.SH_TALL
+
     Lr = RC.resolve(m.L, TID_LUMEN)
     P6A._fix_autotiles_single_layer(Lr)
 

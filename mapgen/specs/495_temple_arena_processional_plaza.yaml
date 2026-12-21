@@ -251,9 +251,9 @@ events:
   - graphic: {sprite: NPC 27, dir: right}
     trigger: action
     commands:
-    - {script: "if (pf_cond(\"standing(:HOLLOW) >= 2\") rescue false)\n  pbMessage(_INTL(\"Choir Porter: (He checks that Meridian security isn't looking, then winks\
-        \ sharply at you.) The Lantern Hollow's got eyes on every pylon in that dome. Walk tall.\"))\nelse\n  pbMessage(_INTL(\"Choir Porter: Heavy stone, shiny glass\
-        \ — Meridian built this colosseum in two years flat. Funny how the steel hums under your boots.\"))\nend"}
+    - {script: "if (pf_cond(\"standing(:HOLLOW) >= 2\") rescue false)\n  pbMessage(_INTL(\"Choir Porter: The Lantern Hollow's got eyes on every pylon in that dome.\
+        \ Walk tall.\"))\nelse\n  pbMessage(_INTL(\"Choir Porter: Heavy stone, shiny glass — Meridian built this colosseum in two years flat. Funny how the steel\
+        \ hums under your boots.\"))\nend"}
 - type: event
   name: Meridian Security W
   at: [21, 15]

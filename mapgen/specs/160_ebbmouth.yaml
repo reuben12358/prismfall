@@ -417,7 +417,7 @@ events:
   sprite: Followers/WINGULL
   dir: left
   move: random
-  text: (Kyaa! It eyes your bag.)
+  text: Kyaa! It eyes your bag.
 - type: item
   at: [57, 43]
   item: NETBALL

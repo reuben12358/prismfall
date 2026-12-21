@@ -68,8 +68,7 @@ events:
   - graphic: {sprite: pf_reflection_shade, dir: up, opacity: 185}
     trigger: action
     move: fixed
-    commands: ['Silent Inverted Shade: (Inside the cracked Glass Court reflection, tiny motionless spectators still sit upside-down, waiting for a verdict that already
-        broke the sky.)']
+    commands: ['Inside the cracked Glass Court reflection, tiny motionless spectators still sit upside-down, waiting for a verdict that already broke the sky.']
 - type: event
   name: Inverted Court Spectator E
   at: [19, 15]

@@ -62,8 +62,8 @@ events:
     - {script: "pbMessage(_INTL(\"SEALED ARCHIVE OF AF 290 — GLASSFALL INQUEST RECORD (UNREDACTED):\"))\npbMessage(_INTL(\"\\\"The Tuning did not fail because Warden\
         \ Morwen Vane dropped her Plate. The Concordance Ring fractured because the Crown was already cracked, and a five-year-old child stood inside the arc.\\\"\
         \"))\npbMessage(_INTL(\"\\\"Morwen stepped between the child and the falling light. Sovereign Valen sealed this ledger under his third Boon so the seven crowns\
-        \ would not tear the Plates from the earth.\\\"\"))\nif !$game_switches[628]\n  $game_switches[628] = true\n  pbMessage(_INTL(\"(You close the cold silver\
-        \ clasp carefully. Every piece of the last ten years fits together now.)\"))\nend"}
+        \ would not tear the Plates from the earth.\\\"\"))\nif !$game_switches[628]\n  $game_switches[628] = true\n  pbMessage(_INTL(\"You close the cold silver\
+        \ clasp carefully. Every piece of the last ten years fits together now.\"))\nend"}
 - type: sign
   name: Unmarked Vigil Stone
   at: [18, 45]

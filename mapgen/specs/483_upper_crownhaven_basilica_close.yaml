@@ -247,8 +247,7 @@ events:
 
         pbMessage(_INTL("\\pf[DASK,deadpan]Archseer Dask: The Glass is leaking already, Hollis. I won''t open a door in a wall that''s falling down."))
 
-        pbMessage(_INTL("\\pf[HOLLIS,angry]Chancellor Hollis: (He snaps his ledger shut and glares past you.) Every entrant will be Velmora''s own, then. See that
-        they behave."))
+        pbMessage(_INTL("\\pf[HOLLIS,angry]Chancellor Hollis: Every entrant will be Velmora''s own, then. See that they behave."))
 
         '}
 - type: event
@@ -263,8 +262,7 @@ events:
 
         pbMessage(_INTL("\\pf[DASK,deadpan]Archseer Dask: The Glass is leaking already, Hollis. I won''t open a door in a wall that''s falling down."))
 
-        pbMessage(_INTL("\\pf[HOLLIS,angry]Chancellor Hollis: (He snaps his ledger shut and glares past you.) Every entrant will be Velmora''s own, then. See that
-        they behave."))
+        pbMessage(_INTL("\\pf[HOLLIS,angry]Chancellor Hollis: Every entrant will be Velmora''s own, then. See that they behave."))
 
         '}
 - type: event

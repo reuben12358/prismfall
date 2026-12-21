@@ -111,7 +111,7 @@ events:
   - graphic: {sprite: pf_bleed_veil_door, dir: down}
     trigger: action
     move: fixed
-    commands: ['(A cold shimmer ripples off the upside-down arch. Beyond it, lamps burn downward toward the ceiling.)']
+    commands: ['A cold shimmer ripples off the upside-down arch. Beyond it, lamps burn downward toward the ceiling.']
 - type: event
   name: Inverted Ward Bleed Veil Frame E
   at: [17, 55]
@@ -119,7 +119,7 @@ events:
   - graphic: {sprite: pf_bleed_veil_door, dir: down}
     trigger: action
     move: fixed
-    commands: ['(Through the thinning Glass, you smell hospital bleach and hear a faint choir note humming upside-down.)']
+    commands: ['Through the thinning Glass, you smell hospital bleach and hear a faint choir note humming upside-down.']
 - type: event
   name: Dry Island Gloaming Sliver (2/5)
   at: [36, 32]
@@ -136,8 +136,8 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[914]\n  pbMessage(_INTL(\"Stamped in green brass on the titanic pier: 'LUMEN CONCOURSE PILING IV — ZENITH PLATEAU BEARING WALL.'\
-        \ Whole boulevards hum far overhead.\"))\nelse\n  pbSEPlay(\"Item get\", 90, 100) rescue nil\n  pbMessage(_INTL(\"(You Surf down a hidden side-channel directly\
-        \ beneath Lumen City's massive brass foundation piers! The hum of Meridian's upper turbines vibrates through the black water!)\"))\n  pbMessage(_INTL(\"Wedged\
+        \ Whole boulevards hum far overhead.\"))\nelse\n  pbSEPlay(\"Item get\", 90, 100) rescue nil\n  pbMessage(_INTL(\"You Surf down a hidden side-channel directly\
+        \ beneath Lumen City's massive brass foundation piers! The hum of Meridian's upper turbines vibrates through the black water!\"))\n  pbMessage(_INTL(\"Wedged\
         \ into an engineer's inspection niche on Pier IV lies a forgotten high-voltage cache!\"))\n  pbReceiveItem(:MAGNET)\n  pbReceiveItem(:MAXPOTION)\n  $game_switches[914]\
         \ = true\nend"}
 - type: event

@@ -146,3 +146,20 @@ events:
     graphic: {sprite: Object rock, dir: down}
     cond: {switch: 195}
   story: reboot_extra_puzzles
+- type: event
+  name: Executive Lift
+  at: [14, 5]
+  pages:
+  - graphic: {sprite: '', dir: down, tile: 25935}
+    trigger: action
+    move: fixed
+    commands:
+    - if: $game_variables[102] >= 6 || $player.badge_count >= 5
+      then:
+      - Executive Lift — Upper Gallery & Core Containment.
+      - choices: [Ride up to the Executive Gallery., Stay in the lobby.]
+        branches:
+        - - {se: Door enter}
+          - transfer: {map: 198, x: 15, y: 17, dir: up}
+        - []
+      else: ['The Executive Gallery lift is sealed with a brass plate: DIRECTORATE CLEARANCE ONLY.']

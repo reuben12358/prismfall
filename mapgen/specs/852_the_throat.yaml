@@ -111,7 +111,7 @@ events:
     through: true
     commands:
     - if: '!$game_switches[911]'
-      then: ['(Step... pause... STEP. From the dark ledge ahead, an echo answers your footsteps exactly one beat late.)']
+      then: ['Step... pause... STEP. From the dark ledge ahead, an echo answers your footsteps exactly one beat late.']
 - type: event
   name: Echo-Ledge Gloaming Sliver (1/5)
   at: [10, 33]
@@ -128,8 +128,8 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[912]\n  pbMessage(_INTL(\"Warm wax candles burn steadily in this dry air pocket beneath Underveil — a chapel built by Nadir river-smugglers\
-        \ for boats that went down the Throat.\"))\nelse\n  pbSEPlay(\"Item get\", 90, 100) rescue nil\n  pbMessage(_INTL(\"(Beyond the wet tunnel lies a miraculously\
-        \ dry air pocket: rows of pews, burning wax tapers, and a quiet Smugglers' Chapel!)\"))\n  pbMessage(_INTL(\"A brass offering-box on the altar reads: 'FOR\
+        \ for boats that went down the Throat.\"))\nelse\n  pbSEPlay(\"Item get\", 90, 100) rescue nil\n  pbMessage(_INTL(\"Beyond the wet tunnel lies a miraculously\
+        \ dry air pocket: rows of pews, burning wax tapers, and a quiet Smugglers' Chapel!\"))\n  pbMessage(_INTL(\"A brass offering-box on the altar reads: 'FOR\
         \ EVERY BOAT THAT WENT IN AND NEVER CAME BACK.' Inside rests a relic left for travellers.\"))\n  pbReceiveItem(:BLACKGLASSES)\n  pbReceiveItem(:FULLRESTORE)\n\
         \  $game_switches[912] = true\nend"}
 - type: event
@@ -139,7 +139,7 @@ events:
   - graphic: {sprite: pf_g14_candle, dir: down}
     trigger: action
     move: fixed
-    commands: [(A dry beeswax vigil candle burns tall without flickering in the trapped air pocket.)]
+    commands: [A dry beeswax vigil candle burns tall without flickering in the trapped air pocket.]
 - type: event
   name: Chapel Vigil Candle E
   at: [54, 57]
@@ -147,7 +147,7 @@ events:
   - graphic: {sprite: pf_g14_candle, dir: down}
     trigger: action
     move: fixed
-    commands: [(Melted wax coats brass ship-lanterns nailed to the cavern wall.)]
+    commands: [Melted wax coats brass ship-lanterns nailed to the cavern wall.]
 - type: event
   name: Lost Sump Miner (Rest Camp)
   at: [30, 12]

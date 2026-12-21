@@ -49,8 +49,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "Pokemon.play_cry(:MAROWAK, 1, 90, 100) rescue nil\npbMessage(_INTL(\"(A ghostly Marowak twirls a bone lit with pale, freezing fire before the Emberfall\
-        \ Shrine!)\"))\nif pbConfirmMessage(_INTL(\"Challenge the Cold-Fire Marowak?\"))\n  setBattleRule(\"field\", :BLEED) rescue nil\n  pkmn = Pokemon.new(:MAROWAK,\
+    - {script: "Pokemon.play_cry(:MAROWAK, 1, 90, 100) rescue nil\npbMessage(_INTL(\"A ghostly Marowak twirls a bone lit with pale, freezing fire before the Emberfall\
+        \ Shrine!\"))\nif pbConfirmMessage(_INTL(\"Challenge the Cold-Fire Marowak?\"))\n  setBattleRule(\"field\", :BLEED) rescue nil\n  pkmn = Pokemon.new(:MAROWAK,\
         \ 42)\n  pkmn.form = 1\n  pkmn.calc_stats\n  setBattleRule(\"cannotRun\")\n  setBattleRule(\"outcomeVar\", 97)\n  WildBattle.start(pkmn)\n  if [1, 4].include?($game_variables[97])\n\
         \    $game_switches[784] = true\n    pbMessage(_INTL(\"The cold-fire embers bow gently over the frost-glazed basalt.\"))\n  end\nelse\n  pbMessage(_INTL(\"\
         Marowak resumes its slow, silent flame-dance beneath the twin magma cascades.\"))\nend"}
@@ -64,10 +64,10 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: "if $game_variables[110] == 2\n  pbMessage(_INTL(\"(Since Meridian's dampers stayed open on Tap Seven, Emberfall's cold-flame burns brighter — frost\
-        \ rimes the very magma cascades.)\"))\nelse\n  pbMessage(_INTL(\"(The Emberfall Shrine hums with a paradox of the Fire Imprint: flame that freezes rather\
-        \ than burns.)\"))\nend\nif !$game_switches[785]\n  pbMessage(_INTL(\"Resting in the shrine's cold-flame bowl lie a shard of Never-Melt Ice and a block of\
-        \ Emberfall Charcoal!\"))\n  pbReceiveItem(:NEVERMELTICE)\n  pbReceiveItem(:CHARCOAL)\n  $game_switches[785] = true\nend"}
+    - {script: "if $game_variables[110] == 2\n  pbMessage(_INTL(\"Since Meridian's dampers stayed open on Tap Seven, Emberfall's cold-flame burns brighter — frost\
+        \ rimes the very magma cascades.\"))\nelse\n  pbMessage(_INTL(\"The Emberfall Shrine hums with a paradox of the Fire Imprint: flame that freezes rather than\
+        \ burns.\"))\nend\nif !$game_switches[785]\n  pbMessage(_INTL(\"Resting in the shrine's cold-flame bowl lie a shard of Never-Melt Ice and a block of Emberfall\
+        \ Charcoal!\"))\n  pbReceiveItem(:NEVERMELTICE)\n  pbReceiveItem(:CHARCOAL)\n  $game_switches[785] = true\nend"}
 - type: trainer
   name: Channeler Isaura
   at: [22, 28]

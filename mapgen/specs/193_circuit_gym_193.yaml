@@ -68,8 +68,8 @@ events:
       - '\pf[LARCH,deadpan]Larch: He''s arguing with a hat with a camera on it.'
       - '\pf[ROOK,shocked]Rook: Chat, the tea lady''s roasting me. Chat? Whose side are— CHAT.'
       - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_ROOK))'}
-      - (The PC sets it into the case. The first note, the second, the third... and a fourth, and all four together. This time the case doesn't just hum. A thin,
-        colourless light runs along every seam of it.)
+      - The PC sets it into the case. The first note, the second, the third... and a fourth, and all four together. This time the case doesn't just hum. A thin, colourless
+        light runs along every seam of it.
       - '\pf[ROOK,shocked]Rook: Whoa. WHOA. Rotom, get that. GET THAT.'
       - '\pf[ROOK,happy]Rook: Is that a special edition? Chat wants one. Chat wants six.'
       - '\pf[JUNO,shocked]Juno: It''s never glowed before. It hummed in Saltmere. It did a chord in Briarwick—'

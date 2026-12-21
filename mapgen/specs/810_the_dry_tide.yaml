@@ -102,7 +102,7 @@ events:
   - graphic: {sprite: pfw_banner_carters, dir: down}
     trigger: action
     move: fixed
-    commands: ['(A bleached white bone-banner snaps in the dry wind: Ossaria''s burial guild standard. Both Ashkaar and Isenmar hold fire beneath it.)']
+    commands: ['A bleached white bone-banner snaps in the dry wind: Ossaria''s burial guild standard. Both Ashkaar and Isenmar hold fire beneath it.']
 - type: event
   name: Bone-Carter Waystation Runner (Rest Camp)
   at: [38, 17]
@@ -134,8 +134,8 @@ events:
   at: [26, 37]
   pages:
   - trigger: action
-    commands: ['(Colossal sun-bleached ship ribs curve out of the rippled shell pavement, cradling a rusted iron anchor. Barnacles still cling to the timber two hundred
-        years after the sea vanished.)']
+    commands: ['Colossal sun-bleached ship ribs curve out of the rippled shell pavement, cradling a rusted iron anchor. Barnacles still cling to the timber two hundred
+        years after the sea vanished.']
 - type: trainer
   name: Dry-Bed Well-Keeper Nasim
   at: [58, 15]

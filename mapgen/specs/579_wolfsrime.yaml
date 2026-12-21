@@ -205,7 +205,7 @@ events:
   at: [62, 18]
   pages:
   - trigger: action
-    commands: ['(A hollow under a fallen giant, lined with old bones and older fur. Nothing has slept here for years except, apparently, mushrooms.)']
+    commands: ['A hollow under a fallen giant, lined with old bones and older fur. Nothing has slept here for years except, apparently, mushrooms.']
 - type: item
   at: [60, 16]
   item: SNOWBALL

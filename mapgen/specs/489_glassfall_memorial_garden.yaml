@@ -56,10 +56,10 @@ events:
   - graphic: {sprite: trainer_OCTAVE_SINGER, dir: down}
     trigger: action
     commands:
-    - {script: "if defined?(pf_trial_talk)\n  res = pf_trial_talk(:OCTAVE_CAROL)\n  if !res\n    pbMessage(_INTL(\"Carol: (She looks up from her slate beside the\
-        \ crystalline figures, a Sylveon's ribbons wound gently round her wrist.)\"))\n    pbMessage(_INTL(\"Carol: Someone has to sing to the ones who didn't get\
-        \ out. Once you've met all seven of my brothers and sisters on the road, come tell me their verses in order!\"))\n  end\nelse\n  pbMessage(_INTL(\"Carol:\
-        \ I'm writing the Ninth Verse for the Festival. Every bond you made across Velmora belongs in this song.\"))\nend"}
+    - {script: "if defined?(pf_trial_talk)\n  res = pf_trial_talk(:OCTAVE_CAROL)\n  if !res\n    pbMessage(_INTL(\"She looks up from her slate beside the crystalline\
+        \ figures, a Sylveon's ribbons wound gently round her wrist.\"))\n    pbMessage(_INTL(\"Carol: Someone has to sing to the ones who didn't get out. Once you've\
+        \ met all seven of my brothers and sisters on the road, come tell me their verses in order!\"))\n  end\nelse\n  pbMessage(_INTL(\"Carol: I'm writing the Ninth\
+        \ Verse for the Festival. Every bond you made across Velmora belongs in this song.\"))\nend"}
 - type: event
   name: Sylveon Ribbon
   at: [15, 30]

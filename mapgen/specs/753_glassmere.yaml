@@ -194,7 +194,7 @@ events:
   - graphic: {sprite: pf_reflection_pc, dir: left, opacity: 145}
     trigger: action
     through: true
-    commands: ['(In the glassy surface of Glassmere, your own reflection nods politely a half-second before you blink.)']
+    commands: ['In the glassy surface of Glassmere, your own reflection nods politely a half-second before you blink.']
 - type: event
   name: Bread-for-Prophecy Baker
   at: [20, 15]

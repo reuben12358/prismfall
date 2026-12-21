@@ -358,8 +358,8 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[160] && $game_switches[270] && defined?(pf_trial_talk) && (Prismfall::Trials::Talk.exists?(:PG_STONE_NORTH) rescue false)\n  pf_trial_talk(:PG_STONE_NORTH)\n\
-        else\n  pbMessage(_INTL(\"(Elowen's ancient North Border Stone stands furred in silver twilight moss. Carved into its eastern face is a tiny smiling mask\
-        \ — older than any Compact.)\"))\nend"}
+        else\n  pbMessage(_INTL(\"Elowen's ancient North Border Stone stands furred in silver twilight moss. Carved into its eastern face is a tiny smiling mask —\
+        \ older than any Compact.\"))\nend"}
 - type: event
   name: One-Hour-Later Twilight Sundial (Secret)
   at: [16, 68]
@@ -369,9 +369,9 @@ events:
     move: fixed
     commands:
     - {script: "if $game_switches[922]\n  pbMessage(_INTL(\"Every shadow across this quiet sundial clearing falls one full hour deeper into twilight than the woods\
-        \ outside.\"))\nelse\n  pbSEPlay(\"Item get\", 90, 100) rescue nil\n  pbMessage(_INTL(\"(You step into a hushed clearing ringed with lantern-flowers. The\
-        \ carved sundial's shadow lies exactly one hour later than the sky above the Gloamwood Verge!)\"))\n  pbMessage(_INTL(\"Resting warm in the hour-later shadow\
-        \ beside the gnomon are twilight keepsakes!\"))\n  pbReceiveItem(:DUSKSTONE)\n  pbReceiveItem(:SPELLTAG)\n  $game_switches[922] = true\nend"}
+        \ outside.\"))\nelse\n  pbSEPlay(\"Item get\", 90, 100) rescue nil\n  pbMessage(_INTL(\"You step into a hushed clearing ringed with lantern-flowers. The carved\
+        \ sundial's shadow lies exactly one hour later than the sky above the Gloamwood Verge!\"))\n  pbMessage(_INTL(\"Resting warm in the hour-later shadow beside\
+        \ the gnomon are twilight keepsakes!\"))\n  pbReceiveItem(:DUSKSTONE)\n  pbReceiveItem(:SPELLTAG)\n  $game_switches[922] = true\nend"}
 - type: event
   name: Verge Lantern-Keeper (Rest Camp)
   at: [9, 26]

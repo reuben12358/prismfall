@@ -252,7 +252,7 @@ def main():
         "Conductor: When Dorian's Pokémon sing, we play under them. The house goes wild for it. It's in the field notes, apparently."]})
     for i, (x, y, spr) in enumerate(((2, 5, 'trainer_LADY'), (22, 5, 'trainer_GENTLEMAN'))):
         ev.append({'type': 'npc', 'name': 'Box %d' % i, 'at': [x, y], 'sprite': spr, 'dir': 'down',
-                   'text': "(Opera glasses glint in the box.)"})
+                   'text': "Opera glasses glint in the box."})
     win = [say('DORIAN', 'shocked', "...They're standing. Look at them. They're on their FEET."),
            say('DORIAN', 'crying', "Bravo! BRAVO! Oh, I'm crying, don't look, it's the footlights."),
            # the story reboot (S195, story/50_REBOOT_SCRIPT_CH1.md 1.15) has no badge case and no companion Juno: the badge
@@ -260,19 +260,19 @@ def main():
            {'if': RB, 'then': ["You received the FOOTLIGHT BADGE."]},
            {'script': 'Prismfall.award_badge(pfm_gym(:LEADER_DORIAN))'},
            {'if': NRB, 'then': [
-               "(You open the Badge Case and set the badge in. A faint hum: one clear note. The whole house goes quiet.)",
+               "You open the Badge Case and set the badge in. A faint hum: one clear note. The whole house goes quiet.",
                "\\pf[JUNO,happy,question]Juno: Ooh. Is it supposed to do that?",
                "\\pf[DORIAN,shocked,shock]Dorian: Darling, in Saltmere nothing is supposed to do ANYTHING. That's the whole charter.",
                say('DORIAN', 'neutral', "..."), say('DORIAN', 'happy', "Do it again."),
-               "(Nothing. The case is quiet.)",
+               "Nothing. The case is quiet.",
                say('DORIAN', 'deadpan', "One night only. The best kind.")]},
-           {'if': 'pf_audience > 0', 'then': [{'script': 'n = pf_audience * 150\n$player.money += n\npbMessage(_INTL("(The box office sends up your share of the takings: ${1}.)", n.to_s_formatted))'}]},
+           {'if': 'pf_audience > 0', 'then': [{'script': 'n = pf_audience * 150\n$player.money += n\npbMessage(_INTL("The box office sends up your share of the takings: ${1}.", n.to_s_formatted))'}]},
            {'script': 'pbReceiveItem(:TM10)'},
            say('DORIAN', 'neutral', "Work Up. Every great performance begins before the curtain rises. Warm up well — the second act only gets louder."),
            say('DORIAN', 'neutral', "That badge is the Accord's word that Pokémon up to level thirty will heed you. Briarwick's will let you cut the dead wood, when you've earned it. They have a man for that."),
            # the old story's Understudy; the story reboot (S195) gives its Eevee at the Travelling Octave's sixth voice instead
            {'if': '!(defined?(Prismfall::Reboot) && Prismfall::Reboot.act1?)', 'then': [
-               "(The troupe files on from the wings. The smallest actor is carrying an Eevee in a ruff.)",
+               "The troupe files on from the wings. The smallest actor is carrying an Eevee in a ruff.",
                say('DORIAN', 'happy', "And one more gift, from the whole company. Forty auditions. Never cast. A tragedy in a ruff."),
                say('DORIAN', 'neutral', "You came off that ferry with no color at all, I hear, and this one's never picked one either. You two are a matched set."),
                {'script': 'pf_event_gift(:EL_UNDERSTUDY)'},   # promised: sent with the 12th seal (Eevee's line floor; Trials 133)
@@ -302,9 +302,9 @@ def main():
             {'graphic': {'tile': MG(4689)}},
             {'cond': {'var': ['STAGE_CURTAIN', 1]}, 'graphic': {'sprite': 'trainer_GENTLEMAN', 'dir': 'down'}, 'commands': [
                 {'if': "$game_self_switches[[154, 0, 'TRIED']]", 'then': [say('DORIAN', 'happy', "Act Two! I adore an Act Two. Everyone's warmed up.")], 'else': [
-                    {'if': NRB, 'then': ["(Dorian stands center stage in a single spotlight, cane raised, as if he has been standing there for an hour. He may have.)"]},
+                    {'if': NRB, 'then': ["Dorian stands center stage in a single spotlight, cane raised, as if he has been standing there for an hour. He may have."]},
                     say('DORIAN', 'happy', "Enter, stage left, our brave challenger! To thunderous applause!"),
-                    {'if': NRB, 'then': ["(The audience applauds, thunderously.)"]},
+                    {'if': NRB, 'then': ["The audience applauds, thunderously."]},
                     say('DORIAN', 'neutral', "Your first Warden. Your first field. Your first audience. I envy you, darling. You only get one of each."),
                     say('DORIAN', 'smug', "On my stage the house loves a show. Sing, dance, dazzle them, and they'll carry you. Bore them, and they'll let you fall."),
                     say('DORIAN', 'happy', "Shall we give them something to remember?")]},
@@ -335,7 +335,7 @@ def main():
                     {'script': 'pfm_set(:fn_grand_stage)'},
                     "FIELD NOTES: GRAND STAGE - the audience reacts. Sound moves and dances earn applause, and applause lifts the next move. "
                     "Nothing on this stage is real, which is the point.",
-                    {'if': NRB, 'then': ["(Larch, in the margin: 'Saltmere. The one place I never worry about you. Don't make me start.')"]}]},
+                    {'if': NRB, 'then': ["Larch, in the margin: 'Saltmere. The one place I never worry about you. Don't make me start.'"]}]},
                 {'wait': 6}]}]},
         {'type': 'event', 'name': 'Juno reveal', 'at': [0, 0], 'pages': [   # Juno comes into the stalls once one actor is beaten
             {'trigger': 'parallel', 'commands': [
@@ -346,7 +346,7 @@ def main():
             {},
             {'cond': {'self': 'A'}, 'graphic': {'sprite': 'JUNO', 'dir': 'right'}, 'commands': [
                 {'if': "$game_self_switches[[154, 0, 'JUNO']]", 'then': [say('JUNO', 'happy', "I'll be loud quietly.")], 'else': [
-                    "(Juno is in the front row with a paper cone of salt-caramel.)",
+                    "Juno is in the front row with a paper cone of salt-caramel.",
                     say('JUNO', 'happy', "I made it! I'm AUDIENCE! Go on! I'll be loud!"),
                     "Audience Member: Shh!",
                     say('JUNO', 'happy', "I'll be loud quietly."),

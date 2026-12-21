@@ -1544,3 +1544,13 @@ events:
     move: fixed
     cond: {self: A}
   story: gifts_statics
+- type: warp
+  name: East Promenade to Spire District 1
+  at: [91, 13]
+  to: {map: 195, x: 1, y: 35, dir: right}
+  se: Door exit
+- type: warp
+  name: East Promenade to Spire District 2
+  at: [91, 14]
+  to: {map: 195, x: 1, y: 35, dir: right}
+  se: Door exit

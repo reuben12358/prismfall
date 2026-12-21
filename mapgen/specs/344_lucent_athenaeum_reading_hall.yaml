@@ -69,7 +69,7 @@ events:
           route: [turn_down]
           wait: true
       - '\pf[ILSA,neutral,,Provost Ilsa Marr]Ilsa: You''re thinking very loudly. Please stop.'
-      - choices: [(Think about nothing), (Think about Larch's tea), (Think about Kestrel buying four eels)]
+      - choices: [Think about nothing, Think about Larch's tea, Think about Kestrel buying four eels]
         branches:
         - ['\pf[ILSA,neutral,,Provost Ilsa Marr]Ilsa: That''s worse. Now it''s just a hum.']
         - ['\pf[ILSA,shocked,exclaim,Provost Ilsa Marr]Ilsa: Oh, that''s vile. Who does that to kelp?', '\pf[ILSA,angry,,Provost Ilsa Marr]Ilsa: No— stop— you''re
@@ -211,11 +211,11 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if $game_switches[137]\n  pbMessage(_INTL(\"\\\\pf[VESPER,sad]Vesper: (hands trembling) The Choir says we were born lucky. After that tremor, I don't\
-        \ feel lucky.\"))\nelsif !$game_self_switches[[344, @event_id, \"A\"]]\n  pbMessage(_INTL(\"\\\\pf[VESPER,neutral]Vesper: Quiet cloister, loud thoughts. Espeon\
-        \ and Umbreon have been itching for a Mindscape sparring double before the tribunal.\"))\n  if pbConfirmMessage(_INTL(\"Spar with Vesper of the Eevee Octave\
-        \ (Double Battle, Mindscape Field)?\"))\n    setBattleRule(\"double\")\n    setBattleRule(\"field\", :MINDSCAPE)\n    if TrainerBattle.start(:OCTAVE_VESPER,\
-        \ \"Vesper\", 1)\n      $game_self_switches[[344, @event_id, \"A\"]] = true\n      if (pf_trial_ready?(:VESPER_LUCENT) rescue false)\n        pf_trial_talk(:VESPER_LUCENT)\n\
+    - {script: "if $game_switches[137]\n  pbMessage(_INTL(\"\\\\pf[VESPER,sad]Vesper: The Choir says we were born lucky. After that tremor, I don't feel lucky.\"\
+        ))\nelsif !$game_self_switches[[344, @event_id, \"A\"]]\n  pbMessage(_INTL(\"\\\\pf[VESPER,neutral]Vesper: Quiet cloister, loud thoughts. Espeon and Umbreon\
+        \ have been itching for a Mindscape sparring double before the tribunal.\"))\n  if pbConfirmMessage(_INTL(\"Spar with Vesper of the Eevee Octave (Double Battle,\
+        \ Mindscape Field)?\"))\n    setBattleRule(\"double\")\n    setBattleRule(\"field\", :MINDSCAPE)\n    if TrainerBattle.start(:OCTAVE_VESPER, \"Vesper\", 1)\n\
+        \      $game_self_switches[[344, @event_id, \"A\"]] = true\n      if (pf_trial_ready?(:VESPER_LUCENT) rescue false)\n        pf_trial_talk(:VESPER_LUCENT)\n\
         \      else\n        pbMessage(_INTL(\"\\\\pf[VESPER,neutral]Vesper: Clean harmony. Remember Lento out on the frozen Mirror Mere — the Octave is almost complete.\"\
         ))\n      end\n    end\n  elsif (pf_trial_ready?(:VESPER_LUCENT) rescue false)\n    pf_trial_talk(:VESPER_LUCENT)\n  end\nelsif (pf_trial_ready?(:VESPER_LUCENT)\
         \ rescue false)\n  pf_trial_talk(:VESPER_LUCENT)\nelse\n  pbMessage(_INTL(\"\\\\pf[VESPER,neutral]Vesper: Listen for the seventh note out on Mirror Mere.\

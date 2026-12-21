@@ -48,8 +48,8 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 620\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 35\n  $game_temp.player_new_direction\
           \ = 6\n  $scene.transfer_player\nend"}
-      else: [(Beyond the eastern tomb-tunnel lies the Marrow Road and the Ossuary of Dunes. Tomb-wardens are still clearing a fresh dune-collapse across the outer
-          canyon mouth.)]
+      else: [Beyond the eastern tomb-tunnel lies the Marrow Road and the Ossuary of Dunes. Tomb-wardens are still clearing a fresh dune-collapse across the outer
+          canyon mouth.]
 - type: event
   name: 'East to Marrow Road '
   at: [42, 19]
@@ -61,8 +61,8 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 620\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 35\n  $game_temp.player_new_direction\
           \ = 6\n  $scene.transfer_player\nend"}
-      else: [(Beyond the eastern tomb-tunnel lies the Marrow Road and the Ossuary of Dunes. Tomb-wardens are still clearing a fresh dune-collapse across the outer
-          canyon mouth.)]
+      else: [Beyond the eastern tomb-tunnel lies the Marrow Road and the Ossuary of Dunes. Tomb-wardens are still clearing a fresh dune-collapse across the outer
+          canyon mouth.]
 - type: event
   name: 'East to Marrow Road  '
   at: [42, 20]
@@ -74,8 +74,8 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 620\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 35\n  $game_temp.player_new_direction\
           \ = 6\n  $scene.transfer_player\nend"}
-      else: [(Beyond the eastern tomb-tunnel lies the Marrow Road and the Ossuary of Dunes. Tomb-wardens are still clearing a fresh dune-collapse across the outer
-          canyon mouth.)]
+      else: [Beyond the eastern tomb-tunnel lies the Marrow Road and the Ossuary of Dunes. Tomb-wardens are still clearing a fresh dune-collapse across the outer
+          canyon mouth.]
 - type: event
   name: Tomb-keeper
   at: [20, 35]

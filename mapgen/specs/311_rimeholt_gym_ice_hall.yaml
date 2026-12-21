@@ -133,9 +133,9 @@ events:
         \ falls >= 2\n    pbMessage(_INTL(\"Liv: Gran says you get one go over each crack. Plan where you've already been.\"))\n    pbMessage(_INTL(\"Liv: The straight\
         \ way up crosses the middle crack twice.\"))\n    pbMessage(_INTL(\"Liv: Full 17-slide line from the start tile: Up, Right, Up, Left, Up, Left, Down, Left,\
         \ Down, Right, Up, Left, Down, Right, Up, Right, Up!\"))\n  elsif falls >= 1\n    pbMessage(_INTL(\"Liv: Gran says you get one go over each crack. Plan where\
-        \ you've already been.\"))\n    pbMessage(_INTL(\"Liv: The straight way up crosses the middle crack twice.\"))\n    pbMessage(_INTL(\"(Hint 2 of 3 — Liv shares\
-        \ the full slide sequence after one more fall.)\"))\n  else\n    pbMessage(_INTL(\"Liv: Gran says you get one go over each crack. Plan where you've already\
-        \ been.\"))\n    pbMessage(_INTL(\"(Hint 1 of 3 — deeper hints unlock if you drop through a crack.)\"))\n  end\nelsif picked == _INTL(\"Slide to cleared exit\"\
+        \ you've already been.\"))\n    pbMessage(_INTL(\"Liv: The straight way up crosses the middle crack twice.\"))\n    pbMessage(_INTL(\"Hint 2 of 3 — Liv shares\
+        \ the full slide sequence after one more fall.\"))\n  else\n    pbMessage(_INTL(\"Liv: Gran says you get one go over each crack. Plan where you've already\
+        \ been.\"))\n    pbMessage(_INTL(\"Hint 1 of 3 — deeper hints unlock if you drop through a crack.\"))\n  end\nelsif picked == _INTL(\"Slide to cleared exit\"\
         ) || picked == _INTL(\"Skip this room\")\n  $game_switches[350] = true\n  pbFadeOutIn do\n    $PokemonGlobal.ice_sliding = false if $PokemonGlobal\n    $game_player.walk_anime\
         \ = true if $game_player\n    $game_player.moveto(14, 5)\n    $game_player.direction = 8\n    $game_player.straighten\n    $game_map.refresh\n  end\n  pbSEPlay(\"\
         Anim/HealBell\", 85, 105)\n  pbMessage(_INTL(\"Liv: Straight across the cleared line — go show Gran what you're made of!\"))\nend"}

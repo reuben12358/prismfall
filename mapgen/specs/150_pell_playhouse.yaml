@@ -3142,7 +3142,7 @@ events:
   - 5
   sprite: trainer_LADY
   dir: down
-  text: (Opera glasses glint in the box.)
+  text: Opera glasses glint in the box.
 - type: npc
   name: Box 1
   at:
@@ -3150,7 +3150,7 @@ events:
   - 5
   sprite: trainer_GENTLEMAN
   dir: down
-  text: (Opera glasses glint in the box.)
+  text: Opera glasses glint in the box.
 - type: warp
   name: To the lobby
   at:
@@ -3228,12 +3228,12 @@ events:
       else:
       - if: '!(Prismfall::Reboot.act1? rescue false)'
         then:
-        - (Dorian stands center stage in a single spotlight, cane raised, as if he has been standing there for an hour. He
-          may have.)
+        - Dorian stands center stage in a single spotlight, cane raised, as if he has been standing there for an hour. He
+          may have.
       - '\pf[DORIAN,happy]Dorian: Enter, stage left, our brave challenger! To thunderous applause!'
       - if: '!(Prismfall::Reboot.act1? rescue false)'
         then:
-        - (The audience applauds, thunderously.)
+        - The audience applauds, thunderously.
       - '\pf[DORIAN,neutral]Dorian: Your first Warden. Your first field. Your first audience. I envy you, darling. You only
         get one of each.'
       - '\pf[DORIAN,smug]Dorian: On my stage the house loves a show. Sing, dance, dazzle them, and they''ll carry you. Bore
@@ -3263,12 +3263,12 @@ events:
       - script: Prismfall.award_badge(pfm_gym(:LEADER_DORIAN))
       - if: '!(Prismfall::Reboot.act1? rescue false)'
         then:
-        - '(You open the Badge Case and set the badge in. A faint hum: one clear note. The whole house goes quiet.)'
+        - 'You open the Badge Case and set the badge in. A faint hum: one clear note. The whole house goes quiet.'
         - '\pf[JUNO,happy,question]Juno: Ooh. Is it supposed to do that?'
         - '\pf[DORIAN,shocked,shock]Dorian: Darling, in Saltmere nothing is supposed to do ANYTHING. That''s the whole charter.'
         - '\pf[DORIAN,neutral]Dorian: ...'
         - '\pf[DORIAN,happy]Dorian: Do it again.'
-        - (Nothing. The case is quiet.)
+        - Nothing. The case is quiet.
         - '\pf[DORIAN,deadpan]Dorian: One night only. The best kind.'
       - if: pf_audience > 0
         then:
@@ -3276,7 +3276,7 @@ events:
 
             $player.money += n
 
-            pbMessage(_INTL("(The box office sends up your share of the takings: ${1}.)", n.to_s_formatted))'
+            pbMessage(_INTL("The box office sends up your share of the takings: ${1}.", n.to_s_formatted))'
       - script: pbReceiveItem(:TM10)
       - '\pf[DORIAN,neutral]Dorian: Work Up. Every great performance begins before the curtain rises. Warm up well — the second
         act only gets louder.'
@@ -3284,7 +3284,7 @@ events:
         will let you cut the dead wood, when you''ve earned it. They have a man for that.'
       - if: '!(defined?(Prismfall::Reboot) && Prismfall::Reboot.act1?)'
         then:
-        - (The troupe files on from the wings. The smallest actor is carrying an Eevee in a ruff.)
+        - The troupe files on from the wings. The smallest actor is carrying an Eevee in a ruff.
         - '\pf[DORIAN,happy]Dorian: And one more gift, from the whole company. Forty auditions. Never cast. A tragedy in a
           ruff.'
         - '\pf[DORIAN,neutral]Dorian: You came off that ferry with no color at all, I hear, and this one''s never picked one
@@ -3352,7 +3352,7 @@ events:
         move. Nothing on this stage is real, which is the point.'
       - if: '!(Prismfall::Reboot.act1? rescue false)'
         then:
-        - '(Larch, in the margin: ''Saltmere. The one place I never worry about you. Don''t make me start.'')'
+        - 'Larch, in the margin: ''Saltmere. The one place I never worry about you. Don''t make me start.'''
     - wait: 6
 - type: event
   name: Juno reveal
@@ -3387,7 +3387,7 @@ events:
       then:
       - '\pf[JUNO,happy]Juno: I''ll be loud quietly.'
       else:
-      - (Juno is in the front row with a paper cone of salt-caramel.)
+      - Juno is in the front row with a paper cone of salt-caramel.
       - '\pf[JUNO,happy]Juno: I made it! I''m AUDIENCE! Go on! I''ll be loud!'
       - 'Audience Member: Shh!'
       - '\pf[JUNO,happy]Juno: I''ll be loud quietly.'

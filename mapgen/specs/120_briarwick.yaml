@@ -703,7 +703,7 @@ events:
           - {script: 'pfm_quest_done(:sixteen_sleeves)'}
           else:
           - Three Tiny Mushrooms. From the wood. Green dye doesn't boil itself.
-          - {script: 'pbMessage(_INTL("({1} of 3.)", [$bag.quantity(:TINYMUSHROOM), 3].min))'}
+          - {script: 'pbMessage(_INTL("{1} of 3.", [$bag.quantity(:TINYMUSHROOM), 3].min))'}
         else:
         - if: pfm?(:gran_talked)
           then:

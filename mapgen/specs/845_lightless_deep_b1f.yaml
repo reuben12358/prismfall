@@ -211,8 +211,8 @@ events:
     move: fixed
     commands:
     - {script: "if $game_switches[160] && $game_switches[270] && defined?(pf_trial_talk) && (Prismfall::Trials::Talk.exists?(:PG_MOCHI_SHELL) rescue false)\n  pf_trial_talk(:PG_MOCHI_SHELL)\n\
-        else\n  pbMessage(_INTL(\"(A dormant peach-shaped shell rests silently in the crystal fissure at the dais's edge, cold and tightly closed. Perhaps after Fallmorn's\
-        \ Registry opens, it will stir again.)\"))\nend"}
+        else\n  pbMessage(_INTL(\"A dormant peach-shaped shell rests silently in the crystal fissure at the dais's edge, cold and tightly closed. Perhaps after Fallmorn's\
+        \ Registry opens, it will stir again.\"))\nend"}
 - type: event
   name: Sanctum Thrall 1
   at: [7, 22]

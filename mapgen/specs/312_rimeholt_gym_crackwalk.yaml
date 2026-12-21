@@ -276,9 +276,9 @@ events:
         \ in as rough ice and stops your slide!\"))\n    pbMessage(_INTL(\"Liv: Full 16-action line from start: Up, Left, Up, Right, Down, [Push Right], Left, Down,\
         \ Right, Up, [Push Up], Up, Left, Up, Right, Up!\"))\n  elsif falls >= 1\n    pbMessage(_INTL(\"Liv: A block's just a rock you can move. Face a cut ice block\
         \ from a standing tile and press Confirm to shove it across the rink!\"))\n    pbMessage(_INTL(\"Liv: Broke a crack? Shove an ice block right into the broken\
-        \ hole. It freezes in as rough ice and stops your slide!\"))\n    pbMessage(_INTL(\"(Hint 2 of 3 — Liv shares the full slide sequence after one more fall.)\"\
+        \ hole. It freezes in as rough ice and stops your slide!\"))\n    pbMessage(_INTL(\"Hint 2 of 3 — Liv shares the full slide sequence after one more fall.\"\
         ))\n  else\n    pbMessage(_INTL(\"Liv: A block's just a rock you can move. Face a cut ice block from a standing tile and press Confirm to shove it across\
-        \ the rink!\"))\n    pbMessage(_INTL(\"(Hint 1 of 3 — deeper hints unlock if you drop through a crack.)\"))\n  end\nelsif picked == _INTL(\"Slide to cleared\
+        \ the rink!\"))\n    pbMessage(_INTL(\"Hint 1 of 3 — deeper hints unlock if you drop through a crack.\"))\n  end\nelsif picked == _INTL(\"Slide to cleared\
         \ exit\") || picked == _INTL(\"Skip this room\")\n  $game_switches[351] = true\n  pbFadeOutIn do\n    $PokemonGlobal.ice_sliding = false if $PokemonGlobal\n\
         \    $game_player.walk_anime = true if $game_player\n    $game_player.moveto(18, 5)\n    $game_player.direction = 8\n    $game_player.straighten\n    $game_map.refresh\n\
         \  end\n  pbSEPlay(\"Anim/HealBell\", 85, 105)\n  pbMessage(_INTL(\"Liv: Straight across the cleared line — go show Gran what you're made of!\"))\nend"}

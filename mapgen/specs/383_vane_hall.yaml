@@ -135,11 +135,11 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: "if (defined?(pfm?) && pfm?(:an_aldous_done))\n  pbMessage(_INTL(\"(An empty patch of floor where the old oak cottage door used to lean.)\"))\nelsif\
-        \ (defined?(pfm?) && pfm?(:an_aldous_door_item))\n  pbMessage(_INTL(\"(You already took the old AF 211 oak door for Aldous.)\"))\nelsif (defined?(pfm?) &&\
-        \ pfm?(:an_aldous_started))\n  pbMessage(_INTL(\"(Leaning behind the music room bookshelves is a weathered AF 211 oak cottage door with brass hinges — matching\
-        \ the lane where Aldous still waves!)\"))\n  pfm_item(:ALDOUS_OLD_DOOR, 1, \"Old Oak Door\") if defined?(pfm_item)\n  pfm_set(:an_aldous_door_item) if defined?(pfm_set)\n\
-        else\n  pbMessage(_INTL(\"(An unhung weathered oak cottage door from AF 211 leans quietly against the wainscot.)\"))\nend"}
+    - {script: "if (defined?(pfm?) && pfm?(:an_aldous_done))\n  pbMessage(_INTL(\"An empty patch of floor where the old oak cottage door used to lean.\"))\nelsif\
+        \ (defined?(pfm?) && pfm?(:an_aldous_door_item))\n  pbMessage(_INTL(\"You already took the old AF 211 oak door for Aldous.\"))\nelsif (defined?(pfm?) && pfm?(:an_aldous_started))\n\
+        \  pbMessage(_INTL(\"Leaning behind the music room bookshelves is a weathered AF 211 oak cottage door with brass hinges — matching the lane where Aldous still\
+        \ waves!\"))\n  pfm_item(:ALDOUS_OLD_DOOR, 1, \"Old Oak Door\") if defined?(pfm_item)\n  pfm_set(:an_aldous_door_item) if defined?(pfm_set)\nelse\n  pbMessage(_INTL(\"\
+        An unhung weathered oak cottage door from AF 211 leans quietly against the wainscot.\"))\nend"}
 - type: event
   name: 'Mega Stone: SCIZORITE'
   at: [27, 18]

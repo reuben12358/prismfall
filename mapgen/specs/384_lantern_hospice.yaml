@@ -45,8 +45,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "step = $game_variables[136].to_i\nif step == 5 || step == 6\n  pbMessage(_INTL(\"(Ysolde's lantern chair stands empty — she hurried back into the\
-        \ Hollow Cathedral's Living Nave.)\"))\nelse\n  v = (defined?(pfm_add) ? pfm_add(:ysolde_hospice_visit, 1) : 1)\n  pbMessage(_INTL(\"\\\\pf[YSOLDE,neutral]Ysolde:\
+    - {script: "step = $game_variables[136].to_i\nif step == 5 || step == 6\n  pbMessage(_INTL(\"Ysolde's lantern chair stands empty — she hurried back into the Hollow\
+        \ Cathedral's Living Nave.\"))\nelse\n  v = (defined?(pfm_add) ? pfm_add(:ysolde_hospice_visit, 1) : 1)\n  pbMessage(_INTL(\"\\\\pf[YSOLDE,neutral]Ysolde:\
         \ Quietly, please. I read to them every afternoon. Most can't hear me while the sun's up — late at night they become echoes for an hour, and then they can.\"\
         ))\n  case v % 3\n  when 1\n    pbMessage(_INTL(\"\\\\pf[YSOLDE,sad]Ysolde: Morwen spent her last winter in that corner bed. She refused to let anyone close\
         \ the shutters. She said she wanted to see the ferry lamp if the fog ever broke.\"))\n  when 2\n    pbMessage(_INTL(\"\\\\pf[YSOLDE,neutral]Ysolde: Tonight's\
@@ -60,8 +60,8 @@ events:
     commands:
     - {script: "pbMessage(_INTL(\"HOSPICE PARISH ARCHIVE — 'Gravenmoor Town Plan, AF 211.'\"))\npbMessage(_INTL(\"Marked in careful iron-gall ink along the central\
         \ lane: 'Aldous's cottage porch — flush against the eastern granite wall, three paces north of the barrow turn.'\"))\nif (defined?(pfm?) && pfm?(:an_aldous_started)\
-        \ && !pfm?(:an_aldous_plan))\n  pfm_set(:an_aldous_plan) if defined?(pfm_set)\n  pbSEPlay(\"Mining reveal\", 75, 105) rescue nil\n  pbMessage(_INTL(\"(You\
-        \ note the exact position of Aldous's old doorway! Now check Vane Hall's music room for the spare AF 211 oak door.)\"))\nend"}
+        \ && !pfm?(:an_aldous_plan))\n  pfm_set(:an_aldous_plan) if defined?(pfm_set)\n  pbSEPlay(\"Mining reveal\", 75, 105) rescue nil\n  pbMessage(_INTL(\"You\
+        \ note the exact position of Aldous's old doorway! Now check Vane Hall's music room for the spare AF 211 oak door.\"))\nend"}
 - type: event
   name: Hospice Archive Desk East
   at: [20, 10]
@@ -70,8 +70,8 @@ events:
     commands:
     - {script: "pbMessage(_INTL(\"HOSPICE PARISH ARCHIVE — 'Gravenmoor Town Plan, AF 211.'\"))\npbMessage(_INTL(\"Marked in careful iron-gall ink along the central\
         \ lane: 'Aldous's cottage porch — flush against the eastern granite wall, three paces north of the barrow turn.'\"))\nif (defined?(pfm?) && pfm?(:an_aldous_started)\
-        \ && !pfm?(:an_aldous_plan))\n  pfm_set(:an_aldous_plan) if defined?(pfm_set)\n  pbSEPlay(\"Mining reveal\", 75, 105) rescue nil\n  pbMessage(_INTL(\"(You\
-        \ note the exact position of Aldous's old doorway! Now check Vane Hall's music room for the spare AF 211 oak door.)\"))\nend"}
+        \ && !pfm?(:an_aldous_plan))\n  pfm_set(:an_aldous_plan) if defined?(pfm_set)\n  pbSEPlay(\"Mining reveal\", 75, 105) rescue nil\n  pbMessage(_INTL(\"You\
+        \ note the exact position of Aldous's old doorway! Now check Vane Hall's music room for the spare AF 211 oak door.\"))\nend"}
 - type: event
   name: 'Z-Crystal: MIMIKIUMZ'
   at: [6, 13]

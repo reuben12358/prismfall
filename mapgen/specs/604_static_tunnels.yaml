@@ -89,8 +89,8 @@ events:
     commands:
     - {script: "s = !$game_switches[578]\n$game_switches[578] = s\npbSEPlay(\"Strength push\", 85, 105)\npfm_shake(1, 6, 8)\n$game_map.need_refresh = true\nif s\n\
         \  pbMessage(_INTL(\"CLACK-BZZT! Auxiliary Conduit Relay 04 engages! A cyan surge races west along the bus-bar — unsealing the Northwest Relay Supply Locker!\"\
-        ))\n  if !$game_switches[579]\n    pbMessage(_INTL(\"(A red indicator still blinks on the monitor bank: SOUTH CONDUIT VAULT LOCKED — RESET DEEP BREAKER ON\
-        \ B1F DEPTHS.)\"))\n  end\nelse\n  pbMessage(_INTL(\"CLACK! You disengage Auxiliary Conduit Relay 04; the Northwest Relay Supply Locker shutter drops shut\
+        ))\n  if !$game_switches[579]\n    pbMessage(_INTL(\"A red indicator still blinks on the monitor bank: SOUTH CONDUIT VAULT LOCKED — RESET DEEP BREAKER ON\
+        \ B1F DEPTHS.\"))\n  end\nelse\n  pbMessage(_INTL(\"CLACK! You disengage Auxiliary Conduit Relay 04; the Northwest Relay Supply Locker shutter drops shut\
         \ again.\"))\nend"}
   - cond: {switch: 578}
     graphic: {tile: 23911}
@@ -98,8 +98,8 @@ events:
     commands:
     - {script: "s = !$game_switches[578]\n$game_switches[578] = s\npbSEPlay(\"Strength push\", 85, 105)\npfm_shake(1, 6, 8)\n$game_map.need_refresh = true\nif s\n\
         \  pbMessage(_INTL(\"CLACK-BZZT! Auxiliary Conduit Relay 04 engages! A cyan surge races west along the bus-bar — unsealing the Northwest Relay Supply Locker!\"\
-        ))\n  if !$game_switches[579]\n    pbMessage(_INTL(\"(A red indicator still blinks on the monitor bank: SOUTH CONDUIT VAULT LOCKED — RESET DEEP BREAKER ON\
-        \ B1F DEPTHS.)\"))\n  end\nelse\n  pbMessage(_INTL(\"CLACK! You disengage Auxiliary Conduit Relay 04; the Northwest Relay Supply Locker shutter drops shut\
+        ))\n  if !$game_switches[579]\n    pbMessage(_INTL(\"A red indicator still blinks on the monitor bank: SOUTH CONDUIT VAULT LOCKED — RESET DEEP BREAKER ON\
+        \ B1F DEPTHS.\"))\n  end\nelse\n  pbMessage(_INTL(\"CLACK! You disengage Auxiliary Conduit Relay 04; the Northwest Relay Supply Locker shutter drops shut\
         \ again.\"))\nend"}
 - type: event
   name: Relay Supply Locker Shutter

@@ -60,7 +60,7 @@ events:
   - graphic: {sprite: NPC 18, dir: up, opacity: 175}
     trigger: action
     move: fixed
-    commands: [(A lakeside fisherman stands mid-step with one hand reaching toward a moored skiff. Neither his breath nor his scarf moves in the Stillwater hush.)]
+    commands: [A lakeside fisherman stands mid-step with one hand reaching toward a moored skiff. Neither his breath nor his scarf moves in the Stillwater hush.]
 - type: event
   name: Stillwater Weaver (Suspended)
   at: [10, 34]
@@ -68,7 +68,7 @@ events:
   - graphic: {sprite: NPC 08, dir: right, opacity: 175}
     trigger: action
     move: fixed
-    commands: [(Her fingers hold a wooden shuttle halfway through a net-knot. A bead of meltwater hangs unfalling from the eaves overhead.)]
+    commands: [Her fingers hold a wooden shuttle halfway through a net-knot. A bead of meltwater hangs unfalling from the eaves overhead.]
 - type: event
   name: Suspended Cryogonal
   at: [24, 26]

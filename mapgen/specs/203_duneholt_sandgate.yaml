@@ -61,8 +61,8 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x = 55\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
-      else: [(Beyond the Sandgate lie the blinding white linen frames of Sunbleach Flats and the Rib Road. Caravan drovers are still clearing a fresh dune-slide outside
-          the outer arch.)]
+      else: [Beyond the Sandgate lie the blinding white linen frames of Sunbleach Flats and the Rib Road. Caravan drovers are still clearing a fresh dune-slide outside
+          the outer arch.]
   fixed: true
 - type: event
   name: 'South to Sunbleach Flats '
@@ -75,8 +75,8 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x = 55\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
-      else: [(Beyond the Sandgate lie the blinding white linen frames of Sunbleach Flats and the Rib Road. Caravan drovers are still clearing a fresh dune-slide outside
-          the outer arch.)]
+      else: [Beyond the Sandgate lie the blinding white linen frames of Sunbleach Flats and the Rib Road. Caravan drovers are still clearing a fresh dune-slide outside
+          the outer arch.]
   fixed: true
 - type: event
   name: 'South to Sunbleach Flats  '
@@ -89,8 +89,8 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x = 55\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
-      else: [(Beyond the Sandgate lie the blinding white linen frames of Sunbleach Flats and the Rib Road. Caravan drovers are still clearing a fresh dune-slide outside
-          the outer arch.)]
+      else: [Beyond the Sandgate lie the blinding white linen frames of Sunbleach Flats and the Rib Road. Caravan drovers are still clearing a fresh dune-slide outside
+          the outer arch.]
   fixed: true
 - type: event
   name: 'South to Sunbleach Flats   '
@@ -103,8 +103,8 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x = 55\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
-      else: [(Beyond the Sandgate lie the blinding white linen frames of Sunbleach Flats and the Rib Road. Caravan drovers are still clearing a fresh dune-slide outside
-          the outer arch.)]
+      else: [Beyond the Sandgate lie the blinding white linen frames of Sunbleach Flats and the Rib Road. Caravan drovers are still clearing a fresh dune-slide outside
+          the outer arch.]
   fixed: true
 - type: event
   name: 'South to Sunbleach Flats    '
@@ -117,8 +117,8 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x = 55\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
-      else: [(Beyond the Sandgate lie the blinding white linen frames of Sunbleach Flats and the Rib Road. Caravan drovers are still clearing a fresh dune-slide outside
-          the outer arch.)]
+      else: [Beyond the Sandgate lie the blinding white linen frames of Sunbleach Flats and the Rib Road. Caravan drovers are still clearing a fresh dune-slide outside
+          the outer arch.]
   fixed: true
 - type: event
   name: 'South to Sunbleach Flats     '
@@ -131,8 +131,8 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x = 55\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
-      else: [(Beyond the Sandgate lie the blinding white linen frames of Sunbleach Flats and the Rib Road. Caravan drovers are still clearing a fresh dune-slide outside
-          the outer arch.)]
+      else: [Beyond the Sandgate lie the blinding white linen frames of Sunbleach Flats and the Rib Road. Caravan drovers are still clearing a fresh dune-slide outside
+          the outer arch.]
   fixed: true
 - type: event
   name: Elector Kassan's Notice

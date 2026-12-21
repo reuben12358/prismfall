@@ -118,8 +118,8 @@ events:
   - graphic: {sprite: trainer_BURGLAR, dir: left}
     trigger: action
     move: fixed
-    commands: ['Shadow Guard: Eyes straight ahead on the central arch! Nobody passes unless something draws my gaze...', '(Tip: Slide open the Shuttered Lantern just
-        south-east of here!)']
+    commands: ['Shadow Guard: Eyes straight ahead on the central arch! Nobody passes unless something draws my gaze...', 'Tip: Slide open the Shuttered Lantern just
+        south-east of here!']
   - cond: {switch: 489}
     graphic: {sprite: trainer_BURGLAR, dir: down}
     trigger: action
