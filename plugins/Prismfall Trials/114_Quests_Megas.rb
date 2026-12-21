@@ -56,17 +56,17 @@ tr.quest(:OS_RING_DAY, {
       [:BASTIAN, :neutral, "Rock's patient. I reckon this has waited long enough. Hold out your hand."],
       "He drops the ring into your palm. The colourless chip catches the lamplight... and sings: one clear note, like a wet finger round the rim of a glass.",
       "Somewhere under your ribs, something answers it.",
-      [:PIP, :shocked, "Grandad. Grandad, it's SINGING."],
-      [:BASTIAN, :neutral, "Is it? Can't hear a thing. Half-deaf, me."],
-      [:BASTIAN, :sad, "...I can feel it in the table, though. Holloway swore they don't sing. Thirty years at his anvil, and not one of them ever sang."],
-      { :map => "The note climbs. With a tick like a cooling kettle the gold band splits clean through, and the chip lies loose in your palm, still singing." },
-      [:PIP, :shocked, "Grandad, it BROKE. The ring. It sang itself in half."],
-      [:BASTIAN, :deadpan, "...Split like a dropped bell. Never seen one of his split, either."],
-      { :map => "Larch has lowered her book." },
-      [:BASTIAN, :worried, "Well. It isn't sulking, anyway. That band's Holloway's work, so it's Holloway's business. Take it back to him, chip and all. He'll want to see it with his own eyes before he believes it."],
-      [:BASTIAN, :neutral, "Here: an iron heart, for when he's mended it. The Aron down the east seam wear these like warts."],
+      [:PIP, :shocked, "Grandad—Grandad, it's SINGING!"],
+      [:BASTIAN, :neutral, "Is it now? Can't hear a note. Forty years of blast-powder took the top off my ears."],
+      [:BASTIAN, :sad, "...I can feel it in the table, though. Running right through the oak. Holloway swore blind his settings never sang."],
+      { :map => "The note climbs. With a crisp tick like cooling iron the gold band parts clean through, leaving the colourless chip loose in your palm—still humming." },
+      [:PIP, :shocked, "Grandad, it SNAPPED! It sang itself clean in two!"],
+      [:BASTIAN, :deadpan, "...Split like a cracked bell. Never seen Holloway's gold give way in thirty years, neither."],
+      { :map => "By the door, Larch lowers her book very slowly." },
+      [:BASTIAN, :worried, "Well. Whatever else it's doing, it isn't sulking. That band carries Holloway's mark, so it's Holloway's headache. Carry it back to Cindervault—chip, halves, and all. He'll call you a liar till he holds it."],
+      [:BASTIAN, :neutral, "Here—an iron heartstone for when he's done swearing at his crucible. The Aron down the east seam wear these like barnacles."],
       { :script => proc { |_ctx| Prismfall::Trials.complete(:OS_RING_DAY, nil, false) } },
-      [:BASTIAN, :happy, "Keep it in your pocket. If the Directorate comes down my lifts tonight, I'd like them to meet a ferry child with a Warden's chip on them."]
+      [:BASTIAN, :happy, "Pocket it safe. If the Directorate comes sniffing down my lifts tonight, I'd rather they meet a ferry child carrying a Warden's chip."]
     ]
   }
 })
@@ -92,45 +92,45 @@ tr.quest(:AS_BLACKSMITHS_PRIDE, {
   :touches => "The Mega Ring's forging (AS_FORGE_REMEMBERS hands it over at 15 badges). Brann's hands shake near the chip: the Ch17 confession pays it off.",
   :scenes => {
     :split => [
-      { :map => "Brann is at the great anvil. He looks up, sees what's in your palm, and puts the hammer down very slowly." },
-      [:BRANN, :shocked, "...That's my ring. The odd one. What did Ore do to it, sit on it?"],
-      [:BRANN, :angry, "Split. My band. Forty-one rings I've cut for Warden seats and not one has so much as tarnished."],
-      [:BRANN, :neutral, "It sang, he says. It sang and it split. ...No. Don't tell me any more about the singing. I'll cut you a new band, today, and it'll hold."],
+      { :map => "Brann is at the great anvil. He glances up, sees the two gold halves in your palm, and sets his hammer down without a sound." },
+      [:BRANN, :shocked, "...That's my stamp. The sulking one I sent Bastian. What'd that old goat do, drop a Rhydon on it?"],
+      [:BRANN, :angry, "Split clean through. Forty-one rings I've cut for Warden seats and not one's even lost its polish—let alone cracked like cheap tin."],
+      [:BRANN, :neutral, "It sang, he told you. Sang and split. ...Stop right there. Don't tell me what note it hit. I'll melt it down and draw a fresh band today, and this one holds."],
       { :accept => true },
-      { :map => "He works without a word. The old gold goes into the crucible; the new band comes out of it, and he files it, and files it again. Then he picks up the chip with his tongs, and the tongs shake." },
-      [:BRANN, :sad, "...Huh. Thirty years, and these hands have never once shaken over a setting."],
-      [:BRANN, :deadpan, "It's the heat. It's the coffee. It's not the chip."],
-      [:BRANN, :neutral, "I'm not setting a singing stone with shaking hands. I need steady ones. Mott's apprentice. The lad who pulled a slag splinter out of my eye in the summer and didn't blink once. Wenlow."],
-      [:BRANN, :smug, "Take him the band and the chip. Mirefen, the Infirmary. Tell him the Fire Warden's asking. That ought to frighten him into it."],
+      { :map => "He works in tight silence. The broken gold vanishes into the crucible; a brighter band comes off the mandrel, filed until the bevel catches firelight. Then he lifts the colourless chip in his tongs—and the iron tips tremble." },
+      [:BRANN, :sad, "...Hmph. Thirty years over molten slag, and these knuckles never twitched once."],
+      [:BRANN, :deadpan, "It's the draught. Too much black coffee before noon. Nothing to do with that stone."],
+      [:BRANN, :neutral, "Still—I won't seat a singing chip with unsteady iron. I need hands that don't flinch. Mott's boy in Mirefen. Pulled a red-hot slag flake out of my eyelid last summer and didn't blink once. Wenlow."],
+      [:BRANN, :smug, "Carry him the band and the chip at Corvin's Infirmary. Tell him the Fire Warden's calling in a favour—that'll get him moving before he drops his tea tray."],
       { :step => :setter }
     ],
     :waiting => [
-      [:BRANN, :neutral, "Mirefen. Mott's Infirmary. The lad with the bandage tin. Go on, my hands won't steady by staring at them."]
+      [:BRANN, :neutral, "Mirefen. Mott's Infirmary—look for the apprentice with the dented bandage tin. Go on; staring at my hands won't make 'em steadier."]
     ],
     :wenlow => [
-      [:WENLOW, :happy, "Oh! It's you! Hi! Sorry, I'm on rounds, mind the tray—"],
-      [:WENLOW, :shocked, "Wait. The FIRE WARDEN wants ME to set a WARDEN'S RING? Brann Holloway? The one with the eyebrows?"],
-      [:WENLOW, :neutral, "...Okay. Okay. It's just a splinter going the other way. Sit there. Hold the band, like this, don't move."],
-      { :map => "He takes the chip with his own tweezers, the ones from the dented bandage tin. Somewhere behind you a patient turns over in their sleep. The chip goes into the band and the band closes round it, and the chip sings, one clear note." },
-      [:WENLOW, :happy, "It didn't even wobble! Tell him it didn't even wobble."],
-      [:WENLOW, :neutral, "Hey, it's humming at you. Not at me. ...That's a bit sad. Go on, take it back to him before he melts something out of nerves."],
+      [:WENLOW, :happy, "Oh—hey! You're back! Sorry, just swapping dressings on bed four, mind the basin—"],
+      [:WENLOW, :shocked, "Wait. Hold on. The FIRE WARDEN wants ME to seat a WARDEN'S RING? Brann Holloway? The man who looks like an angry furnace with eyebrows?!"],
+      [:WENLOW, :neutral, "...Breathe, Wenlow. Fine. It's just a splinter going in instead of coming out. Pull up that stool—hold the band flat against the tray, don't breathe on it."],
+      { :map => "He lifts the chip with the fine brass tweezers from his dented bandage tin. Behind the curtain a sleeping patient sighs. The chip settles dead-true into the bezel, the prongs fold shut, and the stone rings out—one clear, pure note." },
+      [:WENLOW, :happy, "Not even a wobble! Did you see that? Tell Holloway it didn't wobble a hair!"],
+      [:WENLOW, :neutral, "Funny... it's humming straight at you, not me. ...Makes a guy a tiny bit jealous. Go on, run it back to Cindervault before he paces a trench into his own floor."],
       { :step => :return }
     ],
     :return => [
-      { :map => "Brann turns the ring under the forge light for a long time." },
-      [:BRANN, :neutral, "...Clean. Not a hair out of true. The lad's got a surgeon's hands, whatever Mott tells him."],
+      { :map => "Brann turns the set ring beneath the forge lamps, squinting down every prong." },
+      [:BRANN, :neutral, "...Dead true. Not a hair off centre. Whatever Corvin grumbles, that boy's got a surgeon's hands."],
       { :run => :finish }
     ],
     :alone => [
-      [:BRANN, :sad, "...You heard about Mirefen. So did I."],
-      [:BRANN, :neutral, "I was going to ask the lad. Steadiest hands I ever saw on a boy."],
-      { :map => "He sets the chip himself. The tongs shake, and he lets them, and waits, and tries again. On the third try the band closes round it and the chip sings." },
-      [:BRANN, :deadpan, "There. It's only crooked if you look at it."],
+      [:BRANN, :sad, "...Word reached the caldera about Mirefen. Yeah. I heard."],
+      [:BRANN, :neutral, "I was going to send you to that boy. Steadiest pair of hands I ever saw on somebody half my age."],
+      { :map => "He lifts the chip himself. The tongs shudder, and he doesn't fight them—just breathes out, waits, and tries again. On the third try the gold closes tight and the chip lets out a single clear note." },
+      [:BRANN, :deadpan, "There. Only looks crooked if you squint at it."],
       { :run => :finish }
     ],
     :finish => [
-      [:BRANN, :neutral, "It's not done. A Holloway ring cools in the caldera ash until the gold forgets it was ever two pieces. And I've got my pride."],
-      [:BRANN, :smug, "Strade's lot in Cogsworth say a press can do what a smith does. Go and beat Magnus Strade. Then come back and tell me his presses ever made a ring that sings."],
+      [:BRANN, :neutral, "Not yours yet. A Holloway band rests in caldera ash till the gold forgets it was ever in two halves. And I've got a smith's pride to keep."],
+      [:BRANN, :smug, "Magnus Strade over in Cogsworth swears his steam-presses can outwork an anvil. Go beat him on his own floor—then come tell me if a press ever turned out a ring that sings."],
       { :complete => true }
     ]
   }
@@ -148,23 +148,23 @@ tr.quest(:AS_FORGE_REMEMBERS, {
   :touches => "Gives the Mega Ring (Mega Evolution and Z-moves open, PrismfallMega::RING_BADGES) and the Cameruptite; takes the Split Ring.",
   :scenes => {
     :spare => [
-      [:BRANN, :happy, "There you are! War on the doorstep and you still come by. Sit. No, not there, that's hot."],
-      [:BRANN, :neutral, "So. Strade. Did his presses ever make anything that sings? ...No. I didn't think so."],
-      { :map => "He brushes the ash off a small iron box and opens it: a plain gold band, and set in it a chip of stone with no colour at all." },
-      [:BRANN, :neutral, "Out of the ash this morning. One piece. The gold's forgotten it was ever two."],
+      [:BRANN, :happy, "Look who walked out of the smoke! Half Velmora marching to war and you still keep an appointment. Sit—not on that bench, I just pulled tongs off it."],
+      [:BRANN, :neutral, "So. Cogsworth. Strade's presses ever turn out anything that sings? ...Hah. Thought not."],
+      { :map => "He wipes pale caldera ash off a small iron box and clicks the latch: a clean gold band, and locked in its claws the colourless chip." },
+      [:BRANN, :neutral, "Pulled it from the ash at dawn. Whole through and through. The gold's forgotten it was ever cracked."],
       { :if => "switch(146)", :then => [
-          [:BRANN, :sad, "The lad's hands are in this band. I'd like you to remember that every time you use it."]],
+          [:BRANN, :sad, "That boy's steadiness is sitting inside this band. Don't forget him when you raise your hand."]],
         :else => [
-          [:BRANN, :happy, "Tell Mott's boy his setting held. Tell him the Fire Warden said so."]] },
+          [:BRANN, :happy, "Next time you're in Mirefen, tell Mott's apprentice his setting held through caldera ash. Tell him the Fire Warden said so."]] },
       { :take => [:SPLITRING, 1] },
       { :if => "choice(:ch8_lightstone) == :dominar", :then => [
-          [:BRANN, :sad, "I haven't forgotten the Light Stone, mind. 'It's his people's,' you said. ...No. I'm not going to talk about it. The ring doesn't hold it against you, so I won't. Not today."]] },
-      [:BRANN, :neutral, "And here. Kiln, my Camerupt. If you've met her, you remember her. She likes to erupt on people."],
-      [:BRANN, :neutral, "Every heartstone's got a twin somewhere. Hers turned up in the slag this spring, still warm. The caldera makes them like other mountains make gravel."],
+          [:BRANN, :sad, "I haven't forgotten the Light Stone, mind. 'It belongs to his people,' you said. ...Leave it. The ring doesn't hold a grudge, so neither will I. Not today."]] },
+      [:BRANN, :neutral, "And take this too. My Camerupt, Kiln—if you've stood across from her, you remember the smell of singed boots."],
+      [:BRANN, :neutral, "Every heartstone's got a twin buried somewhere. Hers rolled out of the slag chutes this spring, still hot to the glove. This mountain grows 'em like lowland hills grow cobbles."],
       { :script => proc { |_ctx| Prismfall::Trials.complete(:AS_FORGE_REMEMBERS, nil, false) } },
       { :if => "mega_stones > 1", :then => [
-          [:BRANN, :neutral, "Feel that? Every heartstone in your bag just woke up. They've been waiting on you a while, I'd guess."]] },
-      [:BRANN, :deadpan, "Your ring still singing? ...No. Don't tell me. I sleep badly enough."]
+          [:BRANN, :neutral, "Hear that chime from your pack? Every heartstone you've been carrying just woke up at once. Reckon they've been waiting on this band longer than you have."]] },
+      [:BRANN, :deadpan, "That chip still singing at you? ...Don't answer. A man my age sleeps light enough already."]
     ]
   }
 })
