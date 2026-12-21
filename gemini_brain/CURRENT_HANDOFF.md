@@ -16,18 +16,19 @@
      - **OPT-3 (Legacy Closed Errands):** Unblocked `OS_UNOWN_MURALS` (Nasrin on Map `207`) on Reboot saves (`switch(116) || (switch(195) && badges >= 5)`) in `123c_Quests_Cat_Ossaria_Antumbra_Crownhaven.rb`; filed Claude sign-off to retire pre-reboot `EL_TART_THIEF` & `ZE_FORM_7B` alongside `run_trials.rb`.
      - **OPT-4 (8 Bespoke Flagship Regional Side Caves):** Upgraded 1 flagship side cave per kingdom in `gen_optional_areas.py` (`519, 549, 567, 609, 643, 667, 722, 782` + `.npy` + `.yaml` + `MapXXX.rxdata`) with 3-row sculpted cliffs, raised north terraces + flush stairs, regional pools / rails / volcanic chasm, wall lamps, props, and discovery lore plaques — **8/8 Visual QA PASS**, `0` warnings, `0` REACH errors, zero `arrive` desyncs.
      - **OPT-5 (Break-Hunt Fixes Folded Permanently):** Folded all 6 `story_zzz_break_fixes.py` overrides permanently into `wyrmrest_frontier.py`, `story_ch19.py`, `batch6h_meridian_hart_hoarwood.py`, `ruin_route.py`, `crownhaven_capital.py`, `crownhaven_palace.py`, and `underveil_town.py` (`story_zzz_break_fixes.py`: `0 event(s) changed`).
+  5. **Web Playtest Refresh (`prismfall-play` `04106bc`):** Rebuilt `Game.rgss3a` (`sha=3ce861474e1b7771`, synced to `cdf5559` with OPT-2/3/4/5 + Claude Boss AI + 41 updated boss trainers), headless Chromium WASM boot-verified (0 Ruby errors, Title Screen QA PASS), and deployed live.
+  6. **Independent Map Design Benchmark Study & Full-World 669-Map Visual Audit:**
+     - Wrote `docs/MAP_DESIGN_BENCHMARK_STUDY.md` (584 lines: Gen 3–9 mainline + Rejuvenation/Desolation/Reborn/Unbound/Gaia/etc., 15 Visual Laws, 30-pt rubric, 5 Red-Flag Caps).
+     - Audited ALL `669` maps via 7 parallel independent critics (`517` full-map previews + `40` 1:1 `512×384` viewport crops + `669/669` rxdata telemetry) -> `docs/MAP_DESIGN_AUDIT_AND_IMPROVEMENTS.md` + `docs/map_audit/domain_1..7_*.md`, uncovering 10 systemic root causes & a 5-wave uplift roadmap.
 - **In progress / partial:** None.
 
 ## Exact Technical State
-- **Checks verified:** `RubyVM::InstructionSequence.compile` = **4/4 edited plugins PASS** + headless & BoardUI graphical `BeautyContest.play` + `Eclipse.vfx_pulse` smoke PASS; `build.py --strict` = **9/9 maps, 0 warnings**; `reach.py` = **0 REACH errors**; `doors.py --strict` = **0 unexpected findings across 3,727 transfers**; `story_zzz_break_fixes.py` = **0 event(s) changed**; `check_art_wiring.py` = **`0 error(s), 0 gap(s), 0 portrait notes`**; 8-cave Visual QA = **8/8 PASS**; `check_brain.py --check` = **PASS**.
+- **Checks verified:** `RubyVM::InstructionSequence.compile` = **305/305 compiled Prismfall plugin scripts PASS**; `build.py --strict` = **9/9 maps, 0 warnings**; `reach.py` = **0 REACH errors**; `doors.py --strict` = **0 unexpected findings**; `story_zzz_break_fixes.py` = **0 event(s) changed**; `check_art_wiring.py` = **`0 error(s), 0 gap(s), 0 portrait notes`**; WASM Title Boot = **PASS, 0 Ruby errors**; `check_brain.py --check` = **PASS**.
 - **Active locks & preferences:**
-  - **Law 29 (updated 2026-12-21, `d58e1b2`):** Stay in the same chat across multiple milestones (quietly checkpoint `CURRENT_HANDOFF.md` after pushes) and warn to rotate ONLY when approaching compaction.
+  - **Law 29 (`d58e1b2`):** Stay in the same chat across multiple milestones (quietly checkpoint `CURRENT_HANDOFF.md` after pushes) and warn to rotate ONLY when approaching compaction.
   - **Reuben holds (2026-12-21):** Open characters (`OPT-1`: 7 Wardens + `PLAYER_B/D/E`) wait for now; Gym 18 Sigrun vs. Fairy Kingdom (`DEC-1`) is being discussed with Claude (ignore for now).
   - `GEMINI_API_KEY` is **UNSET** in this VM (remind before any NB3 batch, Law 26). Rev 2.1 cast ONLY. Never stage `MapInfos.rxdata`, `021_QuietWard.rb`, `prismfall_velmora.png`, `proof_cache.json`, or partial `trainers_needed.txt`.
 
 ## Next Milestone
-- **ALL Required Sprints AND ALL Actionable Skip-Safe Polish Items are COMPLETE!**
-- Next work is purely up to Reuben:
-  - Optional: Refresh `prismfall-play` web build to include `20396e9` (Beauty Contest UI + Map 194 Assessor + 8 bespoke caves) and Claude's `35763d5`.
-  - Playtest feedback, or whenever Reuben un-parks open characters (`OPT-1`) or wants more side caves bespoke-sculpted.
-- **Exact files to read first:** `gemini_brain/index.jsonl`, `gemini_brain/CURRENT_HANDOFF.md`, and tail of `gemini_recommends/REVIEW.md`.
+- Ready to execute any wave from `docs/MAP_DESIGN_AUDIT_AND_IMPROVEMENTS.md` (starting with **Wave 0**: surgical broken-tile/scatter fixes, tileset luminance/lava/road-halo surgery, global `depthkit` AO + bridge shadows, and 6–8 scrolling Parallax Panoramas that uplift 200+ maps in one shot!).
+- **Exact files to read first:** `gemini_brain/index.jsonl`, `gemini_brain/CURRENT_HANDOFF.md`, `docs/MAP_DESIGN_AUDIT_AND_IMPROVEMENTS.md`, and `docs/MAP_DESIGN_BENCHMARK_STUDY.md`.
