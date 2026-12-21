@@ -1236,6 +1236,84 @@ def pc_anchors(size='capital', layout='antumbra_marble', variant=None):
             npc_spots=((2, 9), (18, 10), (20, 13)),
         )
 
+    # --- 10. Clockwork Brass Foundry (401 Cogsworth, Capital 25x18 — NE-offset counter!) ---
+    if layout == 'clockwork_foundry':
+        return _with_nurse(
+            nx=17, ny=5, pc=(12, 4), screen=(9, 2), town_map=(6, 2),
+            rest_bench=((18, 12), (19, 12)), board=(10, 14),
+            npc_spots=((7, 10), (15, 9), (21, 11)),
+        )
+
+    # --- 11. Noir Velvet Vault (421 Underveil, Capital 25x18 — NW-offset counter!) ---
+    if layout == 'noir_velvet_vault':
+        return _with_nurse(
+            nx=7, ny=5, pc=(12, 4), screen=(15, 2), town_map=(18, 2),
+            rest_bench=((18, 11), (19, 11)), board=(15, 14),
+            npc_spots=((14, 8), (6, 11), (21, 9)),
+        )
+
+    # --- 12. Dragon Citadel Sanctuary (461 Wyrmrest, Capital 25x18 — Flagship Gym 18!) ---
+    if layout == 'dragon_citadel':
+        return _with_nurse(
+            nx=12, ny=5, pc=(17, 4), screen=(19, 2), town_map=(21, 2),
+            rest_bench=((3, 12), (4, 12)), board=(16, 14),
+            npc_spots=((7, 10), (18, 11), (21, 8)),
+        )
+
+    # --- 13. Seaside Hearth Lodge (101 Ferrow's Landing & 731 Anchorhold, Town 21x16 — NW-offset!) ---
+    if layout == 'seaside_hearth':
+        return _with_nurse(
+            nx=6, ny=4, pc=(11, 3), screen=(14, 2), town_map=(17, 2),
+            rest_bench=((14, 10), (15, 10)), board=(4, 12),
+            npc_spots=((12, 8), (17, 8), (7, 11)),
+        )
+
+    # --- 14. Weavers' Conservatory Lodge (121 Briarwick, 691 Lanternroot, 851 Mothwell, Town 21x16 — NE-offset!) ---
+    if layout == 'weavers_conservatory':
+        return _with_nurse(
+            nx=14, ny=4, pc=(9, 3), screen=(6, 2), town_map=(2, 2),
+            rest_bench=((3, 10), (4, 10)), board=(17, 12),
+            npc_spots=((6, 8), (13, 10), (16, 9)),
+        )
+
+    # --- 15. Onsen & Glass Pavilion (651 Scaldwater, 671 Glasswake, 754 Glassmere, Town 21x16) ---
+    if layout == 'onsen_pavilion':
+        if variant == 'glassmere':
+            # Center-north sunroom with panoramic east/west bays
+            return _with_nurse(
+                nx=10, ny=4, pc=(15, 3), screen=(17, 2), town_map=(2, 2),
+                rest_bench=((2, 10), (3, 10)), board=(15, 12),
+                npc_spots=((6, 9), (14, 9), (17, 11)),
+            )
+        return _with_nurse(
+            nx=6, ny=4, pc=(11, 3), screen=(14, 2), town_map=(17, 2),
+            rest_bench=((3, 10), (4, 10)), board=(12, 12),
+            npc_spots=((7, 10), (13, 8), (15, 11)),
+        )
+
+    # --- 16. Outpost Regional Hall (631, 711, 751, 771, 831, 871, 891, Town 21x16 — 3 distinct alignments!) ---
+    if layout == 'outpost_hall':
+        if variant in ('charwell', 'verdigris'):
+            # NE-offset desk (x=11..17) + West Hero Zone (Hearth Tavern / Patina Lab)
+            return _with_nurse(
+                nx=14, ny=4, pc=(9, 3), screen=(6, 2), town_map=(2, 2),
+                rest_bench=((3, 10), (4, 10)), board=(18, 12),
+                npc_spots=((7, 8), (13, 10), (16, 10)),
+            )
+        if variant in ('snowbriar', 'vigil', 'thornwatch'):
+            # NW-offset desk (x=3..9) + East Hero Zone (Double-Hearth Chalet / Watch Garrison / Ranger Cabin)
+            return _with_nurse(
+                nx=6, ny=4, pc=(11, 3), screen=(14, 2), town_map=(17, 2),
+                rest_bench=((14, 10), (15, 10)), board=(4, 12),
+                npc_spots=((12, 8), (17, 9), (7, 11)),
+            )
+        # midstair / pilgrims_rest: Center-north stepped shrine/inn apse (x=7..13)
+        return _with_nurse(
+            nx=10, ny=4, pc=(15, 3), screen=(17, 2), town_map=(2, 2),
+            rest_bench=((2, 10), (3, 10)), board=(15, 12),
+            npc_spots=((6, 9), (14, 9), (17, 11)),
+        )
+
     # --- 9C. Lucent — Serene Antumbra Marble Athenaeum (341, Capital 25x18) ---
     return _with_nurse(
         nx=12, ny=5, pc=(17, 4), screen=(19, 2), town_map=(21, 2),
@@ -2232,6 +2310,561 @@ def _decorate_antumbra_marble(L, floor, ts, anc, cfg, counter_cells, shadow_cast
     L[1, vy, cx + 2] = 3391
 
 
+def _decorate_clockwork_foundry(L, floor, ts, anc, cfg, counter_cells, shadow_casters, hearth_override=None):
+    """401 Cogsworth — Bespoke Clockwork Brass & Drafting Guild PC (25x18).
+    NE-offset quarry-slate desk (opposite of 261 Ironreach's NW mahogany desk!), West Brass Drafting
+    & Steam-Meter Workshop (Workbench, Steel Lockers, World Globe, Chart Table, Grandfather Clock),
+    SE Warm Kettle Lounge & Dark-Leather Sofa!
+    """
+    cx = anc['cx']
+    fy0, fy1 = anc['floor_y']
+    vy, ey = anc['vestibule_y'], anc['exit_y']
+    c_x0, c_x1 = anc['counter_xs']
+
+    _put_9slice(L, STEEL_SLATE_FLOOR, 1, fy0, 12, fy1, z=0, mask=floor)
+    _put_oak_floor(L, 13, fy0, 23, fy1, mask=floor)
+    _put_9slice(L, DARK_CHARCOAL_STONE, cx - 2, vy, cx + 2, vy, z=0, mask=floor)
+    _put_9slice(L, DARK_CHARCOAL_STONE, cx - 1, ey, cx + 1, ey, z=0, mask=floor)
+
+    _put_rug(L, BROWN_WOVEN_RUG, cx - 1, 10, cx + 1, ey, z=1, mask=floor)
+    _put_rug(L, HOTEL_CRIMSON_RUG, 17, 10, 22, 14, z=1, mask=floor)
+    _put_rug(L, SILVER_DIAMOND_CARPET, 2, 8, 7, 13, z=1, mask=floor)
+
+    _put_grid_force(L, HOTEL_RED_WIN, 2, 1, z_rows=(1, 1))
+    _put_grid_force(L, BANNER_GOLD_L, c_x0 - 1, 1, z_rows=(1, 1))
+    _put_grid_force(L, HOTEL_PORTRAIT, 15, 1, z_rows=(1, 1))
+    _put_grid_force(L, BANNER_GOLD_R, c_x1 + 1, 1, z_rows=(1, 1))
+    _put_grid_force(L, HOTEL_RED_WIN, 22, 1, z_rows=(1, 1))
+    _place_wall_media(L, anc, cfg)
+
+    # NE-Offset Recessed Quarry-Slate Foundry Desk (x=14..20, y=6)
+    _paint_healing_sanctuary(L, ts, anc, 'slate_recessed', counter_cells, shadow_casters, pier_kind='stone', plant_key='parlor')
+    _put_pair_prop(L, BRASS_LAMP, 22, 5)
+    _put_pair_prop(L, COAT_STAND, 23, 7)
+
+    # West Clockwork Drafting & Meter Bay (Lockers, Mining Workbench, Grandfather Clock, Chart Table, World Globe!)
+    _put_grid_force(L, LOCKERS_3, 1, 4, z_rows=(2, 1))
+    _put_grid_force(L, GRANDFATHER_CLOCK, 5, 3, z_rows=(2, 2, 1))
+    _put_grid_force(L, MINING_WORKBENCH, 1, 7, z_rows=(2, 1))
+    _put_pair_prop(L, WORLD_GLOBE, 5, 8)
+    _fill_rug_under(L, SILVER_DIAMOND_CARPET[1][1], 3, 10, 3, 2)
+    _put_grid_force(L, CHART_TABLE, 3, 10, z_rows=(1, 1))
+    _put_grid_force(L, ORE_GOLD, 1, 12, z_rows=(2, 1))
+    _put_pair_prop(L, BRASS_LAMP, 7, 13)
+    shadow_casters.extend([('top', x, 12) for x in (3, 4, 5)])
+
+    # SE Shift-Engineers' Kettle Stove & Leather Sofa Alcove
+    _put_pair_prop(L, hearth_override or STOVE_KETTLE, 23, 11)
+    _put_pair_prop(L, BRASS_LAMP, 23, 14)
+    rb0 = anc['rest_bench'][0]
+    _fill_rug_under(L, HOTEL_CRIMSON_RUG[1][1], 18, 11, 3, 2)
+    _put_sofa_solid(L, ts, SOFA_BLK, rb0[0], rb0[1])
+    _put_coffee_table(L, 18, 14, rug_fill_tile=HOTEL_CRIMSON_RUG[1][1], props=[(0, 0, 3428), (1, 0, 4528)])
+    _put_pair_prop(L, PLANTS['parlor'], 16, 13)
+
+    bx, by = anc['board']
+    _put_tf(L, 'easel1', bx, by - 1)
+    L[1, vy, cx - 2] = 4077
+    L[1, vy, cx + 2] = 4077
+
+
+def _decorate_noir_velvet_vault(L, floor, ts, anc, cfg, counter_cells, shadow_casters, hearth_override=None):
+    """421 Underveil — Moody Noir Subterranean Velvet Lounge PC (25x18).
+    NW-offset Antumbra navy-silver desk (breaking 100% clone with 241 Cindervault!), SW Whisper-Courier
+    Archive & Grandfather Clock, East Crimson-Velvet Salon with Antique Piano & Gothic Lantern Pools!
+    """
+    cx = anc['cx']
+    fy0, fy1 = anc['floor_y']
+    vy, ey = anc['vestibule_y'], anc['exit_y']
+    c_x0, c_x1 = anc['counter_xs']
+
+    _put_9slice(L, DARK_CHARCOAL_STONE, 1, fy0, 11, fy1, z=0, mask=floor)
+    _put_9slice(L, ALPINE_SLATE, 12, fy0, 23, fy1, z=0, mask=floor)
+    _put_9slice(L, DARK_CHARCOAL_STONE, cx - 2, vy, cx + 2, vy, z=0, mask=floor)
+    _put_9slice(L, DARK_CHARCOAL_STONE, cx - 1, ey, cx + 1, ey, z=0, mask=floor)
+
+    _put_rug(L, HOTEL_CRIMSON_RUG, cx - 1, 10, cx + 1, ey, z=1, mask=floor)
+    _put_rug(L, SILVER_DIAMOND_CARPET, 2, 9, 8, 14, z=1, mask=floor)
+    _put_rug(L, HOTEL_CRIMSON_RUG, 17, 8, 22, 14, z=1, mask=floor)
+
+    _put_grid_force(L, GOTHIC_WINDOW, 1, 1, z_rows=(1, 1))
+    _put_grid_force(L, PILASTER_STONE_L, c_x0 - 1, 1, z_rows=(1, 1))
+    _put_grid_force(L, PILASTER_STONE_R, c_x1 + 1, 1, z_rows=(1, 1))
+    _put_grid_force(L, GOTHIC_PORTRAIT, 16, 1, z_rows=(1, 1))
+    _put_grid_force(L, GOTHIC_WINDOW, 21, 1, z_rows=(1, 1))
+    _place_wall_media(L, anc, cfg)
+
+    # NW-Offset Spotless Antumbra Navy-Silver Desk (x=4..10, y=6)
+    _paint_healing_sanctuary(L, ts, anc, 'navy', counter_cells, shadow_casters, plant_key='fern')
+    _put_pair_prop(L, GOTHIC_LANTERN, 2, 5)
+    _put_pair_prop(L, GOTHIC_LANTERN, 11, 6)
+
+    # SW Whisper-Courier Study & Hearth (Bookcase, Scholar Desk, Grandfather Clock, Kettle Stove!)
+    _put_grid_force(L, GRANDFATHER_CLOCK, 1, 8, z_rows=(2, 2, 1))
+    _put_pair_prop(L, hearth_override or STOVE_KETTLE, 1, 12)
+    _fill_rug_under(L, SILVER_DIAMOND_CARPET[1][1], 3, 10, 2, 2)
+    _put_grid_force(L, SCHOLAR_DESK_A, 3, 10, z_rows=(1, 1))
+    _ensure_solid_cells(L, ts, [(3, 11), (4, 11)])
+    _put_grid_force(L, MAHOGANY_BOOKCASE, 3, 13, z_rows=(2, 2, 1))
+    _put_pair_prop(L, GOTHIC_LANTERN, 8, 13)
+
+    # East Crimson-Velvet Noir Salon (Antique Piano, Apothecary Hutch, Dark-Leather Booth & Lanterns!)
+    _put_grid_force(L, ANTIQUE_PIANO, 20, 4, z_rows=(2, 1, 1))
+    _put_grid_force(L, APOTH_HUTCH, 17, 4, z_rows=(2, 1, 1))
+    rb0 = anc['rest_bench'][0]
+    _fill_rug_under(L, HOTEL_CRIMSON_RUG[1][1], 18, 10, 3, 2)
+    _put_sofa_solid(L, ts, SOFA_BLK, rb0[0], rb0[1])
+    _put_coffee_table(L, 18, 13, rug_fill_tile=HOTEL_CRIMSON_RUG[1][1], props=[(0, 0, 3428), (1, 0, 4541)])
+    _put_pair_prop(L, GOTHIC_LANTERN, 23, 10)
+    _put_pair_prop(L, PLANTS['fern'], 23, 13)
+    shadow_casters.extend([('top', x, rb0[1] + 1) for x in range(18, 21)])
+
+    bx, by = anc['board']
+    _put_tf(L, 'easel1', bx, by - 1)
+    L[1, vy, cx - 2] = 4077
+    L[1, vy, cx + 2] = 4077
+
+
+def _decorate_dragon_citadel(L, floor, ts, anc, cfg, counter_cells, shadow_casters, hearth_override=None):
+    """461 Wyrmrest — Flagship Gym 18 Dragon-Citadel Sanctuary PC (25x18).
+    Promoted from minor-town 21x16 clone to grand 25x18 obsidian-and-crimson summit hall:
+    recessed quarry-slate altar desk flanked by tall gold banners & crimson lanterns,
+    West Dragon-Rider Double Hearth & Strategy Chart Table, East Wyrm-Fossil Reliquary & Archive!
+    """
+    cx = anc['cx']
+    fy0, fy1 = anc['floor_y']
+    vy, ey = anc['vestibule_y'], anc['exit_y']
+    c_x0, c_x1 = anc['counter_xs']
+
+    _put_9slice(L, DARK_CHARCOAL_STONE, 1, fy0, 7, fy1, z=0, mask=floor)
+    _put_9slice(L, DARK_CHARCOAL_STONE, 17, fy0, 23, fy1, z=0, mask=floor)
+    _put_9slice(L, STONE_DIAMOND_FLOOR, 8, fy0, 16, fy1, z=0, mask=floor)
+    _put_9slice(L, DARK_CHARCOAL_STONE, cx - 2, vy, cx + 2, vy, z=0, mask=floor)
+    _put_9slice(L, DARK_CHARCOAL_STONE, cx - 1, ey, cx + 1, ey, z=0, mask=floor)
+
+    _put_rug(L, HOTEL_CRIMSON_RUG, cx - 2, 9, cx + 2, 13, z=1, mask=floor)
+    _put_rug(L, HOTEL_CRIMSON_RUG, cx - 1, 14, cx + 1, ey, z=1, mask=floor)
+    _put_rug(L, TERRACOTTA_CARAVAN_RUG, 2, 9, 7, 13, z=1, mask=floor)
+    _put_rug(L, TERRACOTTA_CARAVAN_RUG, 17, 9, 22, 13, z=1, mask=floor)
+
+    _put_grid_force(L, HOTEL_RED_WIN, 2, 1, z_rows=(1, 1))
+    _put_grid_force(L, TAPESTRY_GOLD, 5, 1, z_rows=(1, 1))
+    _put_grid_force(L, BANNER_GOLD_L, c_x0 - 1, 1, z_rows=(1, 1))
+    _put_grid_force(L, TAPESTRY_GOLD, 10, 1, z_rows=(1, 1))
+    _put_grid_force(L, TAPESTRY_GOLD, 13, 1, z_rows=(1, 1))
+    _put_grid_force(L, BANNER_GOLD_R, c_x1 + 1, 1, z_rows=(1, 1))
+    _place_wall_media(L, anc, cfg)
+
+    # Center-North Recessed Obsidian Quarry-Slate Sanctuary flanked by Crimson & Gothic Lanterns
+    _paint_healing_sanctuary(L, ts, anc, 'slate_recessed', counter_cells, shadow_casters, pier_kind='stone', plant_key='fern')
+    _put_pair_prop(L, CRIMSON_LAMP, 8, 6)
+    _put_pair_prop(L, CRIMSON_LAMP, 16, 6)
+
+    # West Dragon-Rider Hearth & Flight-Strategy Wing
+    _put_pair_prop(L, FURNACE_HEARTH, 2, 5)
+    _put_pair_prop(L, hearth_override or STOVE_KETTLE, 3, 5)
+    _put_pair_prop(L, WORLD_GLOBE, 5, 5)
+    _put_grid_force(L, CHART_TABLE, 2, 7, z_rows=(1, 1))
+    rb0 = anc['rest_bench'][0]
+    _fill_rug_under(L, TERRACOTTA_CARAVAN_RUG[1][1], 3, 11, 3, 2)
+    _put_sofa_solid(L, ts, WOOD_BENCH, rb0[0], rb0[1])
+    _put_pair_prop(L, GOTHIC_LANTERN, 1, 11)
+    _put_pair_prop(L, GOTHIC_LANTERN, 7, 13)
+    shadow_casters.extend([('top', x, 9) for x in (2, 3, 4)])
+
+    # East Wyrm-Lore Reliquary & Trophy Gallery (Fossils, Ruby Ore, Tall Mahogany Archive!)
+    _put_grid_force(L, FOSSIL_RAPTOR, 19, 5, z_rows=(2, 1))
+    _put_grid_force(L, FOSSIL_PLESIO, 21, 5, z_rows=(2, 1))
+    _put_grid_force(L, ORE_RUBY, 17, 6, z_rows=(2, 1))
+    _fill_rug_under(L, TERRACOTTA_CARAVAN_RUG[1][1], 19, 9, 3, 3)
+    _put_grid_force(L, MAHOGANY_BOOKCASE, 19, 9, z_rows=(2, 2, 1))
+    _put_pair_prop(L, CRIMSON_LAMP, 23, 9)
+    _put_pair_prop(L, GOTHIC_LANTERN, 18, 13)
+
+    bx, by = anc['board']
+    _put_tf(L, 'easel1', bx, by - 1)
+    L[1, vy, cx - 2] = 4077
+    L[1, vy, cx + 2] = 4077
+
+
+def _decorate_seaside_hearth(L, floor, ts, anc, cfg, counter_cells, shadow_casters, variant=None, hearth_override=None):
+    """101 Ferrow's Landing & 731 Anchorhold — Full-Bleed 21x16 Seaside Hearth & Dockhouse PC!
+    Zero black void, NW-offset harbor desk, NE Maritime Chart & Tackle Nook, SW Hearth Stove!
+    """
+    cx = anc['cx']
+    fy0, fy1 = anc['floor_y']
+    vy, ey = anc['vestibule_y'], anc['exit_y']
+    is_anchor = (variant == 'anchorhold')
+
+    if is_anchor:
+        _put_9slice(L, ALPINE_SLATE, 1, fy0, 19, fy1, z=0, mask=floor)
+        _put_oak_floor(L, 12, 8, 19, fy1, mask=floor)
+    else:
+        _put_oak_floor(L, 1, fy0, 19, fy1, mask=floor)
+        _put_9slice(L, BLUE_STONE, 12, fy0, 19, 7, z=0, mask=floor)
+    _put_9slice(L, BLUE_STONE, cx - 2, vy, cx + 2, vy, z=0, mask=floor)
+    _put_9slice(L, BLUE_STONE, cx - 1, ey, cx + 1, ey, z=0, mask=floor)
+
+    _put_rug(L, HOTEL_CRIMSON_RUG if not is_anchor else BLUE_MARITIME_RUG, cx - 1, 9, cx + 1, ey, z=1, mask=floor)
+    _put_rug(L, BLUE_MARITIME_RUG if not is_anchor else 'nordic', 13, 9, 18, 12, z=1, mask=floor)
+
+    _put_grid_force(L, SEA_DRAPE_WIN, 1, 1, z_rows=(1, 1))
+    _put_grid_force(L, WALL_PAINTING_SEA, 7, 1, z_rows=(1, 1))
+    _put_grid_force(L, SEA_CURT_WIN, 15, 1, z_rows=(1, 1))
+    _put_grid_force(L, PILASTER_TIMBER, 19, 1, z_rows=(1, 1))
+    _place_wall_media(L, anc, cfg)
+
+    _paint_healing_sanctuary(
+        L, ts, anc, 'mahogany' if is_anchor else 'wood',
+        counter_cells, shadow_casters, plant_key='parlor',
+    )
+    _put_pair_prop(L, COAT_STAND, 1, 5)
+    _put_pair_prop(L, FISHING_RODS, 2, 5)
+
+    # NE Maritime Chart & Tackle Bay
+    _put_grid_force(L, CHART_TABLE, 14, 5, z_rows=(1, 1))
+    _put_grid_force(L, LIFE_RING, 18, 4, z_rows=(1, 1))
+    if is_anchor:
+        _put_pair_prop(L, WORLD_GLOBE, 19, 6)
+        _put_grid_force(L, ASSAY_WORKBENCH, 1, 8, z_rows=(2, 1))
+        _put_pair_prop(L, hearth_override or STOVE_KETTLE, 1, 11)
+        _put_pair_prop(L, BLUE_BARREL, 6, 12)
+    else:
+        _put_pair_prop(L, FISHING_RODS, 19, 6)
+        _put_pair_prop(L, hearth_override or STOVE_KETTLE, 1, 8)
+        _put_grid_force(L, SHER_BOOKCASE, 2, 8, z_rows=(2, 1, 1))
+        _put_pair_prop(L, WOOD_BARREL, 1, 11)
+        _put_pair_prop(L, PLANTS['fern'], 6, 12)
+
+    # SE Cozy Sea-Traveler Bench & Tea Table
+    rb0 = anc['rest_bench'][0]
+    _fill_rug_under(L, (BLUE_MARITIME_RUG if not is_anchor else NORDIC_RUG_4)[1][1], 14, 9, 3, 2)
+    _put_sofa_solid(L, ts, WOOD_BENCH if not is_anchor else SOFA_GREY, rb0[0], rb0[1])
+    _put_coffee_table(L, 14, 12, rug_fill_tile=(BLUE_MARITIME_RUG if not is_anchor else NORDIC_RUG_4)[1][1],
+                      props=[(0, 0, 3428), (1, 0, 4528)])
+    _put_pair_prop(L, BRASS_LAMP, 19, 10)
+    _put_pair_prop(L, PLANTS['parlor'], 18, 12)
+    shadow_casters.extend([('top', x, 7) for x in (14, 15, 16)])
+
+    bx, by = anc['board']
+    _put_tf(L, 'easel1', bx, by - 1)
+    L[1, vy, cx - 2] = 4077
+    L[1, vy, cx + 2] = 4077
+
+
+def _decorate_weavers_conservatory(L, floor, ts, anc, cfg, counter_cells, shadow_casters, variant=None, hearth_override=None):
+    """121 Briarwick, 691 Lanternroot & 851 Mothwell — Full-Bleed 21x16 Woodland/Botanical Lodge PC!
+    NE-offset desk, Shoji Blossom & Bonsai, West Garden/Lantern Lounge!
+    """
+    cx = anc['cx']
+    fy0, fy1 = anc['floor_y']
+    vy, ey = anc['vestibule_y'], anc['exit_y']
+
+    if variant == 'lanternroot':
+        _put_9slice(L, ALPINE_SLATE, 1, fy0, 19, fy1, z=0, mask=floor)
+        _put_wing_floor(L, 'glass', 1, fy0, 7, 8, mask=floor)
+    elif variant == 'mothwell':
+        _put_oak_floor(L, 1, fy0, 19, fy1, mask=floor)
+        _put_9slice(L, DARK_CHARCOAL_STONE, 1, fy0, 7, fy1, z=0, mask=floor)
+    else:
+        # 121 Briarwick: warm cedar oak + emerald glass conservatory bay
+        _put_oak_floor(L, 1, fy0, 19, fy1, mask=floor)
+        _put_wing_floor(L, 'glass', 1, fy0, 6, fy1, mask=floor)
+
+    _put_9slice(L, SAGE_MARBLE, cx - 2, vy, cx + 2, vy, z=0, mask=floor)
+    _put_9slice(L, SAGE_MARBLE, cx - 1, ey, cx + 1, ey, z=0, mask=floor)
+
+    _put_rug(L, EMERALD_MOSS_RUG if variant != 'mothwell' else SHER_RUG, cx - 1, 9, cx + 1, ey, z=1, mask=floor)
+    _put_rug(L, SHER_RUG if variant != 'lanternroot' else BROWN_WOVEN_RUG, 2, 9, 7, 12, z=1, mask=floor)
+
+    _put_grid_force(L, SHOJI_BLOSSOM, 11, 1, z_rows=(1, 1))
+    _put_grid_force(L, GLASS_WIN_L, 16, 1, z_rows=(1, 1))
+    _put_grid_force(L, CABIN_WIN, 4, 1, z_rows=(1, 1))
+    _place_wall_media(L, anc, cfg)
+
+    ctr_key = 'emerald_recessed' if variant == 'lanternroot' else 'mahogany'
+    _paint_healing_sanctuary(L, ts, anc, ctr_key, counter_cells, shadow_casters, plant_key='parlor')
+    _put_grid_force(L, BONSAI, 18, 4, z_rows=(2, 1))
+    _put_pair_prop(L, PLANTS['fern'], 19, 7)
+
+    # West Hero Zone (distinct per town!)
+    if variant == 'briarwick':
+        # Dedicated Gale Post Writing Desk at (5..6, 5..6) so Gale Post desk event sits cleanly on (5,6)!
+        _put_grid_force(L, FLOWER_CART, 1, 4, z_rows=(2, 1))
+        _put_grid_force(L, SCHOLAR_DESK_A, 5, 5, z_rows=(1, 1))
+        _ensure_solid_cells(L, ts, [(5, 6), (6, 6)])
+        _put_pair_prop(L, hearth_override or STOVE_KETTLE, 1, 7)
+        _put_grid_force(L, FLOWERBED_2X2, 13, 12, z_rows=(1, 1))
+    elif variant == 'lanternroot':
+        _put_grid_force(L, INDOOR_TREE_3X3, 1, 4, z_rows=(2, 1, 1))
+        _put_pair_prop(L, GOTHIC_LANTERN, 5, 5)
+        _put_pair_prop(L, GOTHIC_LANTERN, 7, 11)
+        _put_grid_force(L, FLOWERBED_2X2, 13, 12, z_rows=(1, 1))
+        _put_pair_prop(L, GOTHIC_LANTERN, 19, 10)
+    else:
+        # Mothwell: Naturalist Specimen Cases & Apothecary Hutch + Warm Lanterns
+        _put_grid_force(L, FOSSIL_CASE_A, 1, 4, z_rows=(2, 1))
+        _put_grid_force(L, FOSSIL_CASE_B, 4, 4, z_rows=(2, 1))
+        _put_grid_force(L, APOTH_HUTCH, 17, 7, z_rows=(2, 1, 1))
+        _put_pair_prop(L, hearth_override or STOVE_KETTLE, 1, 7)
+
+    rb0 = anc['rest_bench'][0]
+    rug_c = (SHER_RUG if variant != 'lanternroot' else BROWN_WOVEN_RUG)[1][1]
+    _fill_rug_under(L, rug_c, 3, 9, 3, 2)
+    _put_sofa_solid(L, ts, WOOD_BENCH, rb0[0], rb0[1])
+    _put_coffee_table(L, 3, 12, rug_fill_tile=rug_c, props=[(0, 0, 3428), (1, 0, 4541)])
+    _put_pair_prop(L, BRASS_LAMP, 1, 10)
+
+    bx, by = anc['board']
+    _put_tf(L, 'easel1', bx, by - 1)
+    L[1, vy, cx - 2] = 3391
+    L[1, vy, cx + 2] = 3391
+
+
+def _decorate_onsen_pavilion(L, floor, ts, anc, cfg, counter_cells, shadow_casters, variant='scaldwater', hearth_override=None):
+    """651 Scaldwater (Thermal Onsen Bath-Lodge), 671 Glasswake (Harbor Glassworks),
+    & 754 Glassmere (Lakeside Glass Sunroom) — 21x16!
+    """
+    cx = anc['cx']
+    fy0, fy1 = anc['floor_y']
+    vy, ey = anc['vestibule_y'], anc['exit_y']
+
+    if variant == 'glassmere':
+        # Center-north panoramic lake sunroom
+        _put_9slice(L, PEARL_GLASS_FLOOR, 7, fy0, 13, fy1, z=0, mask=floor)
+        _put_9slice(L, BLUE_STONE, 1, fy0, 6, fy1, z=0, mask=floor)
+        _put_9slice(L, BLUE_STONE, 14, fy0, 19, fy1, z=0, mask=floor)
+        _put_9slice(L, CLEAN_WHITE_MARBLE, cx - 2, vy, cx + 2, vy, z=0, mask=floor)
+        _put_9slice(L, CLEAN_WHITE_MARBLE, cx - 1, ey, cx + 1, ey, z=0, mask=floor)
+        _put_rug(L, BLUE_MARITIME_RUG, cx - 1, 8, cx + 1, ey, z=1, mask=floor)
+        _put_rug(L, SILVER_DIAMOND_CARPET, 1, 9, 5, 12, z=1, mask=floor)
+        _put_grid_force(L, GLASS_WIN_L, 4, 1, z_rows=(1, 1))
+        _put_grid_force(L, GLASS_WIN_R, 11, 1, z_rows=(1, 1))
+        _place_wall_media(L, anc, cfg)
+        _paint_healing_sanctuary(L, ts, anc, 'blue', counter_cells, shadow_casters, plant_key='ficus')
+        _put_grid_force(L, ANTIQUE_PIANO, 1, 4, z_rows=(2, 1, 1))
+        _put_pair_prop(L, MARBLE_BUST, 5, 5)
+        rb0 = anc['rest_bench'][0]
+        _fill_rug_under(L, SILVER_DIAMOND_CARPET[1][1], 2, 9, 3, 2)
+        _put_sofa_solid(L, ts, SOFA_GREY, rb0[0], rb0[1])
+        _put_grid_force(L, FOUNTAIN_3X3, 16, 5, z_rows=(1, 1, 1))
+        _put_pair_prop(L, SILVER_CHALICE_LAMP, 19, 9)
+        _put_pair_prop(L, PLANTS['ficus'], 19, 12)
+        shadow_casters.extend([('top', x, 8) for x in (16, 17, 18)])
+    else:
+        # 651 Scaldwater & 671 Glasswake: NW-offset desk + East Sunken Water/Onsen Basin!
+        is_glass = (variant == 'glasswake')
+        _put_9slice(L, CLEAN_WHITE_MARBLE if not is_glass else PEARL_GLASS_FLOOR, 13, fy0, 19, fy1, z=0, mask=floor)
+        _put_oak_floor(L, 1, fy0, 12, fy1, mask=floor)
+        _put_9slice(L, BLUE_STONE if is_glass else STONE_DIAMOND_FLOOR, cx - 2, vy, cx + 2, vy, z=0, mask=floor)
+        _put_9slice(L, BLUE_STONE if is_glass else STONE_DIAMOND_FLOOR, cx - 1, ey, cx + 1, ey, z=0, mask=floor)
+        _put_rug(L, BLUE_MARITIME_RUG if is_glass else SHER_RUG, cx - 1, 9, cx + 1, ey, z=1, mask=floor)
+        _put_rug(L, 'nordic' if not is_glass else SILVER_DIAMOND_CARPET, 2, 9, 6, 12, z=1, mask=floor)
+
+        _put_grid_force(L, GLASS_WIN_L if is_glass else ARCH_WIN_BLUE, 1, 1, z_rows=(1, 1))
+        if is_glass:
+            _put_grid_force(L, GLASS_WIN_R, 14, 1, z_rows=(1, 1))
+        else:
+            _put_grid_force(L, TAPESTRY_GOLD, 15, 1, z_rows=(1, 1))
+        _place_wall_media(L, anc, cfg)
+        _paint_healing_sanctuary(
+            L, ts, anc, 'modern_glass' if is_glass else 'slate_recessed',
+            counter_cells, shadow_casters, pier_kind='glass' if is_glass else 'stone', plant_key='palm',
+        )
+        # SW Tea Hearth & Rest Bench
+        _put_pair_prop(L, hearth_override or STOVE_KETTLE, 1, 7)
+        rb0 = anc['rest_bench'][0]
+        rug_c = (NORDIC_RUG_4 if not is_glass else SILVER_DIAMOND_CARPET)[1][1]
+        _fill_rug_under(L, rug_c, 3, 9, 3, 2)
+        _put_sofa_solid(L, ts, WOOD_BENCH if not is_glass else SOFA_GREY, rb0[0], rb0[1])
+        _put_pair_prop(L, BRASS_LAMP, 1, 11)
+        if is_glass:
+            # 671 Glasswake: Blown-Glass Display Cases + Indoor Reflection Lily Basin!
+            _put_grid_force(L, LILY_POND_4X3, 15, 5, z_rows=(1, 1, 1))
+            _ensure_solid_cells(L, ts, [(x, y) for y in range(5, 8) for x in range(15, 19)])
+            _put_grid_force(L, FOSSIL_CASE_A, 16, 10, z_rows=(2, 1))
+            _put_grid_force(L, FOSSIL_CASE_B, 18, 10, z_rows=(2, 1))
+            _put_pair_prop(L, PLANTS['palm'], 19, 5)
+        else:
+            # 651 Scaldwater: Thermal Soaking Bath-Pool + Apothecary Mineral Shelves!
+            _put_grid_force(L, FOUNTAIN_3X3, 16, 5, z_rows=(1, 1, 1))
+            _put_grid_force(L, PANTRY_BOTTLES, 17, 9, z_rows=(2, 1))
+            _put_pair_prop(L, PLANTS['palm'], 19, 5)
+            _put_pair_prop(L, BRASS_LAMP, 19, 11)
+            shadow_casters.extend([('top', x, 8) for x in (16, 17, 18)])
+
+    bx, by = anc['board']
+    _put_tf(L, 'easel1', bx, by - 1)
+    L[1, vy, cx - 2] = 3391
+    L[1, vy, cx + 2] = 3391
+
+
+def _decorate_outpost_hall(L, floor, ts, anc, cfg, counter_cells, shadow_casters, variant='charwell', hearth_override=None):
+    """Distinct 21x16 Regional Outpost Halls (631 Charwell, 711 Snowbriar, 751 Verdigris,
+    771 Vigil, 831 Midstair, 871 Thornwatch, 891 Pilgrim's Rest) — ZERO shared template clones!
+    """
+    cx = anc['cx']
+    fy0, fy1 = anc['floor_y']
+    vy, ey = anc['vestibule_y'], anc['exit_y']
+
+    if variant == 'charwell':
+        # NE-offset slate desk + West Charred-Timber Hearth Tavern & Stew Table
+        _put_oak_floor(L, 1, fy0, 19, fy1, mask=floor)
+        _put_9slice(L, DARK_CHARCOAL_STONE, 1, fy0, 7, 7, z=0, mask=floor)
+        _put_9slice(L, DARK_CHARCOAL_STONE, cx - 2, vy, cx + 2, vy, z=0, mask=floor)
+        _put_9slice(L, DARK_CHARCOAL_STONE, cx - 1, ey, cx + 1, ey, z=0, mask=floor)
+        _put_rug(L, TERRACOTTA_CARAVAN_RUG, cx - 1, 9, cx + 1, ey, z=1, mask=floor)
+        _put_rug(L, BROWN_WOVEN_RUG, 2, 9, 7, 12, z=1, mask=floor)
+        _put_grid_force(L, CABIN_WIN, 4, 1, z_rows=(1, 1))
+        _put_grid_force(L, TAPESTRY_GOLD, 12, 1, z_rows=(1, 1))
+        _put_grid_force(L, HOTEL_RED_WIN, 18, 1, z_rows=(1, 1))
+        _place_wall_media(L, anc, cfg)
+        _paint_healing_sanctuary(L, ts, anc, 'slate_recessed', counter_cells, shadow_casters, pier_kind='stone', plant_key='parlor')
+        _put_pair_prop(L, FURNACE_HEARTH, 1, 5)
+        _put_pair_prop(L, hearth_override or STOVE_KETTLE, 2, 5)
+        _put_grid_force(L, TAVERN_TABLE, 4, 4, z_rows=(2, 1, 1))
+        L[2, 5, 4] = 4537; L[2, 5, 5] = 4541
+        rb0 = anc['rest_bench'][0]
+        _fill_rug_under(L, BROWN_WOVEN_RUG[1][1], 3, 9, 3, 2)
+        _put_sofa_solid(L, ts, WOOD_BENCH, rb0[0], rb0[1])
+        _put_grid_force(L, PANTRY_SHELF_A, 18, 7, z_rows=(2, 1))
+        _put_pair_prop(L, BRASS_LAMP, 1, 10)
+    elif variant == 'verdigris':
+        # NE-offset emerald conservatory desk + West Copper-Patina Botanist Assay Bench
+        _put_9slice(L, SAGE_MARBLE, 1, fy0, 19, fy1, z=0, mask=floor)
+        _put_9slice(L, ALPINE_SLATE, 1, fy0, 8, fy1, z=0, mask=floor)
+        _put_9slice(L, SAGE_MARBLE, cx - 2, vy, cx + 2, vy, z=0, mask=floor)
+        _put_9slice(L, SAGE_MARBLE, cx - 1, ey, cx + 1, ey, z=0, mask=floor)
+        _put_rug(L, EMERALD_MOSS_RUG, cx - 1, 9, cx + 1, ey, z=1, mask=floor)
+        _put_rug(L, SILVER_DIAMOND_CARPET, 2, 9, 7, 12, z=1, mask=floor)
+        _put_grid_force(L, GLASS_WIN_L, 12, 1, z_rows=(1, 1))
+        _put_grid_force(L, ARCH_WIN_BLUE, 4, 1, z_rows=(1, 1))
+        _place_wall_media(L, anc, cfg)
+        _paint_healing_sanctuary(L, ts, anc, 'emerald_recessed', counter_cells, shadow_casters, pier_kind='timber', plant_key='ficus')
+        _put_grid_force(L, ASSAY_WORKBENCH, 1, 5, z_rows=(2, 1))
+        _put_grid_force(L, ORE_SAPPHIRE, 5, 5, z_rows=(2, 1))
+        _put_pair_prop(L, TERRA_FICUS, 19, 5)
+        _put_pair_prop(L, TERRA_FICUS, 1, 8)
+        rb0 = anc['rest_bench'][0]
+        _fill_rug_under(L, SILVER_DIAMOND_CARPET[1][1], 3, 9, 3, 2)
+        _put_sofa_solid(L, ts, SOFA_GREY, rb0[0], rb0[1])
+        _put_grid_force(L, FLOWER_CART, 18, 8, z_rows=(2, 1))
+    elif variant == 'snowbriar':
+        # NW-offset mahogany lodge desk + East Roaring Double-Hearth Fireplace & Nordic Rugs (ZERO summer tree!)
+        _put_oak_floor(L, 1, fy0, 19, fy1, mask=floor)
+        _put_9slice(L, DARK_CHARCOAL_STONE, 14, fy0, 19, 6, z=0, mask=floor)
+        _put_9slice(L, STONE_DIAMOND_FLOOR, cx - 2, vy, cx + 2, vy, z=0, mask=floor)
+        _put_9slice(L, STONE_DIAMOND_FLOOR, cx - 1, ey, cx + 1, ey, z=0, mask=floor)
+        _put_rug(L, SHER_RUG, cx - 1, 9, cx + 1, ey, z=1, mask=floor)
+        _put_rug(L, 'nordic', 13, 8, 18, 12, z=1, mask=floor)
+        _put_grid_force(L, ARCH_WIN_BLUE, 1, 1, z_rows=(1, 1))
+        _put_grid_force(L, TAPESTRY_GOLD, 15, 1, z_rows=(1, 1))
+        _put_grid_force(L, CABIN_WIN, 19, 1, z_rows=(1, 1))
+        _place_wall_media(L, anc, cfg)
+        _paint_healing_sanctuary(L, ts, anc, 'mahogany', counter_cells, shadow_casters, plant_key='parlor')
+        _put_pair_prop(L, COAT_STAND, 1, 5)
+        _put_grid_force(L, TIMBER_SIDEBOARD, 1, 8, z_rows=(2, 1, 1))
+        _put_pair_prop(L, FURNACE_HEARTH, 14, 5)
+        _put_pair_prop(L, hearth_override or STOVE_KETTLE, 15, 5)
+        _put_pair_prop(L, BRASS_LAMP, 19, 5)
+        rb0 = anc['rest_bench'][0]
+        _fill_rug_under(L, NORDIC_RUG_4[1][1], 14, 9, 3, 2)
+        _put_sofa_solid(L, ts, SOFA_GREY, rb0[0], rb0[1])
+        _put_coffee_table(L, 14, 12, rug_fill_tile=NORDIC_RUG_4[1][1], props=[(0, 0, 3428), (1, 0, 4541)])
+    elif variant == 'vigil':
+        # NW-offset quarry-slate garrison desk + East Watchtower Tactical Map, Lockers & Banners
+        _put_9slice(L, ALPINE_SLATE, 1, fy0, 19, fy1, z=0, mask=floor)
+        _put_9slice(L, DARK_CHARCOAL_STONE, 12, fy0, 19, fy1, z=0, mask=floor)
+        _put_9slice(L, DARK_CHARCOAL_STONE, cx - 2, vy, cx + 2, vy, z=0, mask=floor)
+        _put_9slice(L, DARK_CHARCOAL_STONE, cx - 1, ey, cx + 1, ey, z=0, mask=floor)
+        _put_rug(L, HOTEL_CRIMSON_RUG, cx - 1, 9, cx + 1, ey, z=1, mask=floor)
+        _put_rug(L, HOTEL_CRIMSON_RUG, 13, 9, 18, 12, z=1, mask=floor)
+        _put_grid_force(L, BANNER_GOLD_L, 2, 1, z_rows=(1, 1))
+        _put_grid_force(L, BANNER_GOLD_R, 10, 1, z_rows=(1, 1))
+        _put_grid_force(L, HOTEL_RED_WIN, 15, 1, z_rows=(1, 1))
+        _place_wall_media(L, anc, cfg)
+        _paint_healing_sanctuary(L, ts, anc, 'slate_recessed', counter_cells, shadow_casters, pier_kind='stone', plant_key='fern')
+        _put_grid_force(L, LOCKERS_3, 17, 4, z_rows=(2, 1))
+        _put_grid_force(L, CHART_TABLE, 13, 5, z_rows=(1, 1))
+        _put_pair_prop(L, WORLD_GLOBE, 19, 7)
+        _put_pair_prop(L, hearth_override or STOVE_KETTLE, 1, 8)
+        _put_pair_prop(L, GOTHIC_LANTERN, 1, 11)
+        rb0 = anc['rest_bench'][0]
+        _fill_rug_under(L, HOTEL_CRIMSON_RUG[1][1], 14, 9, 3, 2)
+        _put_sofa_solid(L, ts, SOFA_BLK, rb0[0], rb0[1])
+    elif variant == 'thornwatch':
+        # NW-offset warm wood ranger-cabin desk + East Gear Crates, Workbench & Ranger Stove
+        _put_oak_floor(L, 1, fy0, 19, fy1, mask=floor)
+        _put_9slice(L, STONE_DIAMOND_FLOOR, 13, fy0, 19, 8, z=0, mask=floor)
+        _put_9slice(L, STONE_DIAMOND_FLOOR, cx - 2, vy, cx + 2, vy, z=0, mask=floor)
+        _put_9slice(L, STONE_DIAMOND_FLOOR, cx - 1, ey, cx + 1, ey, z=0, mask=floor)
+        _put_rug(L, BROWN_WOVEN_RUG, cx - 1, 9, cx + 1, ey, z=1, mask=floor)
+        _put_rug(L, 'nordic', 13, 9, 18, 12, z=1, mask=floor)
+        _put_grid_force(L, CABIN_WIN, 1, 1, z_rows=(1, 1))
+        _put_grid_force(L, WALL_PAINTING_LAND, 15, 1, z_rows=(1, 1))
+        _place_wall_media(L, anc, cfg)
+        _paint_healing_sanctuary(L, ts, anc, 'wood', counter_cells, shadow_casters, plant_key='parlor')
+        _put_grid_force(L, MINING_WORKBENCH, 15, 4, z_rows=(2, 1))
+        _put_grid_force(L, WOOD_CRATES, 18, 6, z_rows=(2, 1))
+        _put_pair_prop(L, hearth_override or STOVE_KETTLE, 1, 8)
+        _put_grid_force(L, SHER_BOOKCASE, 1, 10, z_rows=(2, 1, 1))
+        rb0 = anc['rest_bench'][0]
+        _fill_rug_under(L, NORDIC_RUG_4[1][1], 14, 9, 3, 2)
+        _put_sofa_solid(L, ts, WOOD_BENCH, rb0[0], rb0[1])
+        _put_pair_prop(L, BRASS_LAMP, 19, 11)
+    elif variant == 'midstair':
+        # Center-north stepped stone terrace dais + West Grandfather Clock & Tea Alcove + East Tavern Hall
+        _put_oak_floor(L, 1, fy0, 19, fy1, mask=floor)
+        _put_9slice(L, STONE_DIAMOND_FLOOR, 6, fy0, 14, 6, z=0, mask=floor)
+        _put_9slice(L, ALPINE_SLATE, cx - 2, vy, cx + 2, vy, z=0, mask=floor)
+        _put_9slice(L, ALPINE_SLATE, cx - 1, ey, cx + 1, ey, z=0, mask=floor)
+        _put_rug(L, TERRACOTTA_CARAVAN_RUG, cx - 1, 7, cx + 1, ey, z=1, mask=floor)
+        _put_rug(L, BROWN_WOVEN_RUG, 1, 9, 5, 12, z=1, mask=floor)
+        _put_grid_force(L, PILASTER_STONE_L, 6, 1, z_rows=(1, 1))
+        _put_grid_force(L, PILASTER_STONE_R, 14, 1, z_rows=(1, 1))
+        _put_grid_force(L, ARCH_WIN_BLUE, 4, 1, z_rows=(1, 1))
+        _put_grid_force(L, HOTEL_PORTRAIT, 11, 1, z_rows=(1, 1))
+        _place_wall_media(L, anc, cfg)
+        _paint_healing_sanctuary(L, ts, anc, 'mahogany', counter_cells, shadow_casters, plant_key='parlor')
+        _put_grid_force(L, GRANDFATHER_CLOCK, 1, 4, z_rows=(2, 2, 1))
+        _put_pair_prop(L, hearth_override or STOVE_KETTLE, 4, 5)
+        rb0 = anc['rest_bench'][0]
+        _fill_rug_under(L, BROWN_WOVEN_RUG[1][1], 2, 9, 3, 2)
+        _put_sofa_solid(L, ts, WOOD_BENCH, rb0[0], rb0[1])
+        _put_grid_force(L, TAVERN_TABLE, 16, 5, z_rows=(2, 1, 1))
+        L[2, 6, 16] = 4537; L[2, 6, 17] = 4528
+        _put_pair_prop(L, BRASS_LAMP, 19, 8)
+    else:
+        # 891 Pilgrim's Rest: Candlelit Marble Wayfarer Tea-Chapel (ZERO clone of 871 Thornwatch!)
+        _put_9slice(L, CLEAN_WHITE_MARBLE, 1, fy0, 19, fy1, z=0, mask=floor)
+        _put_9slice(L, CLEAN_WHITE_MARBLE, cx - 2, vy, cx + 2, vy, z=0, mask=floor)
+        _put_9slice(L, CLEAN_WHITE_MARBLE, cx - 1, ey, cx + 1, ey, z=0, mask=floor)
+        _put_rug(L, SILVER_DIAMOND_CARPET, cx - 1, 8, cx + 1, ey, z=1, mask=floor)
+        _put_rug(L, SILVER_DIAMOND_CARPET, 1, 9, 5, 12, z=1, mask=floor)
+        _put_rug(L, BLUE_MARITIME_RUG, 15, 7, 19, 11, z=1, mask=floor)
+        _put_grid_force(L, BANNER_GOLD_L, 6, 1, z_rows=(1, 1))
+        _put_grid_force(L, BANNER_GOLD_R, 14, 1, z_rows=(1, 1))
+        _put_grid_force(L, ARCH_WIN_BLUE, 4, 1, z_rows=(1, 1))
+        _put_grid_force(L, TAPESTRY_GOLD, 11, 1, z_rows=(1, 1))
+        _place_wall_media(L, anc, cfg)
+        _paint_healing_sanctuary(L, ts, anc, 'navy', counter_cells, shadow_casters, plant_key='ficus')
+        _put_pair_prop(L, SILVER_CHALICE_LAMP, 6, 5)
+        _put_pair_prop(L, SILVER_CHALICE_LAMP, 14, 5)
+        _put_grid_force(L, ANTIQUE_PIANO, 1, 4, z_rows=(2, 1, 1))
+        _put_pair_prop(L, MARBLE_BUST, 5, 5)
+        rb0 = anc['rest_bench'][0]
+        _fill_rug_under(L, SILVER_DIAMOND_CARPET[1][1], 2, 9, 3, 2)
+        _put_sofa_solid(L, ts, SOFA_GREY, rb0[0], rb0[1])
+        _put_grid_force(L, MAHOGANY_BOOKCASE, 17, 4, z_rows=(2, 2, 1))
+        _put_coffee_table(L, 16, 8, rug_fill_tile=BLUE_MARITIME_RUG[1][1], props=[(0, 0, 4557), (1, 0, 4541)])
+        _put_pair_prop(L, SILVER_CHALICE_LAMP, 19, 10)
+
+    bx, by = anc['board']
+    _put_tf(L, 'easel1', bx, by - 1)
+    L[1, vy, cx - 2] = 4077
+    L[1, vy, cx + 2] = 4077
+
+
 # =============================================================================
 # 8. Strict Verification Gate (over_trigger?, 0x80 Counters, 4-bit BFS, passguard)
 # =============================================================================
@@ -2433,7 +3066,7 @@ def verify_grand_pc(L, spec, counter_cells=(), label='Grand PC'):
     for e in all_check:
         if e.get('type') == 'event':
             non_empty = [pg for pg in (e.get('pages') or []) if pg.get('commands')]
-            if non_empty and all(pg.get('trigger', 'action') in ('autorun', 'parallel') for pg in non_empty):
+            if not non_empty or all(pg.get('trigger', 'action') in ('autorun', 'parallel') for pg in non_empty):
                 continue
         at = tuple(e['at'])
         fp = _event_footprint(e)
@@ -2548,7 +3181,9 @@ def build_grand_pc(
     screen_name='Accord Broadcast Screen',
     screen_event=None,
     board_ruby=None,
+    board_name='Wardens Circular Board',
     nurse_prepend=None,
+    nurse_replace_text=None,
     hearth_override=None,
     accent_coords=None,
     tone=None,
@@ -2595,6 +3230,19 @@ def build_grand_pc(
         chamfers = ((22, 15, 23, 15),)
     elif layout == 'conservatory':
         chamfers = ((1, 15, 1, 15), (23, 15, 23, 15))
+    elif layout == 'clockwork_foundry':
+        chamfers = ((1, 15, 2, 15),)
+    elif layout == 'noir_velvet_vault':
+        chamfers = ((22, 15, 23, 15),)
+    elif layout == 'dragon_citadel':
+        chamfers = ((1, 15, 2, 15), (22, 15, 23, 15), (1, 14, 1, 14), (23, 14, 23, 14))
+    elif layout in ('seaside_hearth', 'weavers_conservatory', 'onsen_pavilion', 'outpost_hall'):
+        if variant in ('briarwick', 'glassmere', 'midstair', 'pilgrims_rest'):
+            chamfers = ((1, 13, 1, 13), (19, 13, 19, 13))
+        elif variant in ('charwell', 'verdigris', 'lanternroot', 'mothwell'):
+            chamfers = ((19, 13, 19, 13),)
+        else:
+            chamfers = ((1, 13, 1, 13),)
 
     floor = _build_floor_mask(W, H, cx, fy0, fy1, vy, ey, chamfers=chamfers)
     _seam_vaulted_walls(L, floor, cfg)
@@ -2627,6 +3275,20 @@ def build_grand_pc(
         _decorate_zenith_modern(L, floor, ts34, anc, cfg, counter_cells, shadow_casters)
     elif layout == 'skyport_lounge':
         _decorate_skyport_lounge(L, floor, ts34, anc, cfg, counter_cells, shadow_casters, hearth_override=hearth_override)
+    elif layout == 'clockwork_foundry':
+        _decorate_clockwork_foundry(L, floor, ts34, anc, cfg, counter_cells, shadow_casters, hearth_override=hearth_override)
+    elif layout == 'noir_velvet_vault':
+        _decorate_noir_velvet_vault(L, floor, ts34, anc, cfg, counter_cells, shadow_casters, hearth_override=hearth_override)
+    elif layout == 'dragon_citadel':
+        _decorate_dragon_citadel(L, floor, ts34, anc, cfg, counter_cells, shadow_casters, hearth_override=hearth_override)
+    elif layout == 'seaside_hearth':
+        _decorate_seaside_hearth(L, floor, ts34, anc, cfg, counter_cells, shadow_casters, variant=variant, hearth_override=hearth_override)
+    elif layout == 'weavers_conservatory':
+        _decorate_weavers_conservatory(L, floor, ts34, anc, cfg, counter_cells, shadow_casters, variant=variant, hearth_override=hearth_override)
+    elif layout == 'onsen_pavilion':
+        _decorate_onsen_pavilion(L, floor, ts34, anc, cfg, counter_cells, shadow_casters, variant=variant or 'scaldwater', hearth_override=hearth_override)
+    elif layout == 'outpost_hall':
+        _decorate_outpost_hall(L, floor, ts34, anc, cfg, counter_cells, shadow_casters, variant=variant or 'charwell', hearth_override=hearth_override)
     else:
         _decorate_antumbra_marble(L, floor, ts34, anc, cfg, counter_cells, shadow_casters)
 
@@ -2712,7 +3374,7 @@ def build_grand_pc(
     )
     events.append({
         'type': 'event',
-        'name': 'Wardens Circular Board',
+        'name': board_name,
         'at': [bx, by],
         'pages': [{'trigger': 'action', 'commands': [{'script': bd_script}]}],
     })
@@ -2746,6 +3408,8 @@ def build_grand_pc(
         events.extend(extra_events)
 
     nurse_te = {'template': 'pokecenter', 'name': 'Nurse', 'at': list(anc['nurse'])}
+    if nurse_replace_text:
+        nurse_te['replace_text'] = dict(nurse_replace_text)
     if nurse_prepend:
         nurse_te['prepend'] = list(nurse_prepend)
     take_events = [

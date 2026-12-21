@@ -1308,7 +1308,7 @@ def build_421():
         'Underveil Pokémon Center',
         theme='underveil',
         size='capital',
-        layout='volcanic_forge',
+        layout='noir_velvet_vault',
         exit_to='C420_PC',
         parent=420,
         healing_spot=UND_HEAL_SPOT,
