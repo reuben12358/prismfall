@@ -2,12 +2,23 @@
 id: 101
 name: Ferrow's Landing Pokémon Center
 bgm: Poke Center
-map_audio: {bgs: ''}
-tone: [10, 4, -10, 0]
+map_audio:
+  bgs: ''
+tone:
+- 10
+- 4
+- -10
+- 0
 metadata:
   ShowArea: false
-  HealingSpot: [100, 24, 15]
-  MapPosition: [0, 14, 26]
+  HealingSpot:
+  - 100
+  - 24
+  - 15
+  MapPosition:
+  - 0
+  - 14
+  - 26
 biome: interior
 palette: interior
 tileset: 34
@@ -46,1627 +57,2699 @@ map: '.....................
   '
 tiles:
 - tile: 1472
-  at: [0, 0]
+  at:
+  - 0
+  - 0
   layer: 0
 - tile: 1473
-  at: [1, 0]
+  at:
+  - 1
+  - 0
   layer: 0
 - tile: 1473
-  at: [2, 0]
+  at:
+  - 2
+  - 0
   layer: 0
 - tile: 1473
-  at: [3, 0]
+  at:
+  - 3
+  - 0
   layer: 0
 - tile: 1473
-  at: [4, 0]
+  at:
+  - 4
+  - 0
   layer: 0
 - tile: 1473
-  at: [5, 0]
+  at:
+  - 5
+  - 0
   layer: 0
 - tile: 1473
-  at: [6, 0]
+  at:
+  - 6
+  - 0
   layer: 0
 - tile: 1473
-  at: [7, 0]
+  at:
+  - 7
+  - 0
   layer: 0
 - tile: 1473
-  at: [8, 0]
+  at:
+  - 8
+  - 0
   layer: 0
 - tile: 1473
-  at: [9, 0]
+  at:
+  - 9
+  - 0
   layer: 0
 - tile: 1473
-  at: [10, 0]
+  at:
+  - 10
+  - 0
   layer: 0
 - tile: 1473
-  at: [11, 0]
+  at:
+  - 11
+  - 0
   layer: 0
 - tile: 1473
-  at: [12, 0]
+  at:
+  - 12
+  - 0
   layer: 0
 - tile: 1473
-  at: [13, 0]
+  at:
+  - 13
+  - 0
   layer: 0
 - tile: 1473
-  at: [14, 0]
+  at:
+  - 14
+  - 0
   layer: 0
 - tile: 1473
-  at: [15, 0]
+  at:
+  - 15
+  - 0
   layer: 0
 - tile: 1473
-  at: [16, 0]
+  at:
+  - 16
+  - 0
   layer: 0
 - tile: 1473
-  at: [17, 0]
+  at:
+  - 17
+  - 0
   layer: 0
 - tile: 1473
-  at: [18, 0]
+  at:
+  - 18
+  - 0
   layer: 0
 - tile: 1473
-  at: [19, 0]
+  at:
+  - 19
+  - 0
   layer: 0
 - tile: 1474
-  at: [20, 0]
+  at:
+  - 20
+  - 0
   layer: 0
 - tile: 1480
-  at: [0, 1]
+  at:
+  - 0
+  - 1
   layer: 0
 - tile: 1491
-  at: [1, 1]
+  at:
+  - 1
+  - 1
   layer: 0
 - tile: 1492
-  at: [2, 1]
+  at:
+  - 2
+  - 1
   layer: 0
 - tile: 1492
-  at: [3, 1]
+  at:
+  - 3
+  - 1
   layer: 0
 - tile: 1492
-  at: [4, 1]
+  at:
+  - 4
+  - 1
   layer: 0
 - tile: 1492
-  at: [5, 1]
+  at:
+  - 5
+  - 1
   layer: 0
 - tile: 1492
-  at: [6, 1]
+  at:
+  - 6
+  - 1
   layer: 0
 - tile: 1492
-  at: [7, 1]
+  at:
+  - 7
+  - 1
   layer: 0
 - tile: 1492
-  at: [8, 1]
+  at:
+  - 8
+  - 1
   layer: 0
 - tile: 1492
-  at: [9, 1]
+  at:
+  - 9
+  - 1
   layer: 0
 - tile: 1492
-  at: [10, 1]
+  at:
+  - 10
+  - 1
   layer: 0
 - tile: 1492
-  at: [11, 1]
+  at:
+  - 11
+  - 1
   layer: 0
 - tile: 1492
-  at: [12, 1]
+  at:
+  - 12
+  - 1
   layer: 0
 - tile: 1492
-  at: [13, 1]
+  at:
+  - 13
+  - 1
   layer: 0
 - tile: 1492
-  at: [14, 1]
+  at:
+  - 14
+  - 1
   layer: 0
 - tile: 1492
-  at: [15, 1]
+  at:
+  - 15
+  - 1
   layer: 0
 - tile: 1492
-  at: [16, 1]
+  at:
+  - 16
+  - 1
   layer: 0
 - tile: 1492
-  at: [17, 1]
+  at:
+  - 17
+  - 1
   layer: 0
 - tile: 1492
-  at: [18, 1]
+  at:
+  - 18
+  - 1
   layer: 0
 - tile: 1493
-  at: [19, 1]
+  at:
+  - 19
+  - 1
   layer: 0
 - tile: 1482
-  at: [20, 1]
+  at:
+  - 20
+  - 1
   layer: 0
 - tile: 1480
-  at: [0, 2]
+  at:
+  - 0
+  - 2
   layer: 0
 - tile: 1499
-  at: [1, 2]
+  at:
+  - 1
+  - 2
   layer: 0
 - tile: 1500
-  at: [2, 2]
+  at:
+  - 2
+  - 2
   layer: 0
 - tile: 1500
-  at: [3, 2]
+  at:
+  - 3
+  - 2
   layer: 0
 - tile: 1500
-  at: [4, 2]
+  at:
+  - 4
+  - 2
   layer: 0
 - tile: 1500
-  at: [5, 2]
+  at:
+  - 5
+  - 2
   layer: 0
 - tile: 1500
-  at: [6, 2]
+  at:
+  - 6
+  - 2
   layer: 0
 - tile: 1500
-  at: [7, 2]
+  at:
+  - 7
+  - 2
   layer: 0
 - tile: 1500
-  at: [8, 2]
+  at:
+  - 8
+  - 2
   layer: 0
 - tile: 1500
-  at: [9, 2]
+  at:
+  - 9
+  - 2
   layer: 0
 - tile: 1500
-  at: [10, 2]
+  at:
+  - 10
+  - 2
   layer: 0
 - tile: 1500
-  at: [11, 2]
+  at:
+  - 11
+  - 2
   layer: 0
 - tile: 1500
-  at: [12, 2]
+  at:
+  - 12
+  - 2
   layer: 0
 - tile: 1500
-  at: [13, 2]
+  at:
+  - 13
+  - 2
   layer: 0
 - tile: 1500
-  at: [14, 2]
+  at:
+  - 14
+  - 2
   layer: 0
 - tile: 1500
-  at: [15, 2]
+  at:
+  - 15
+  - 2
   layer: 0
 - tile: 1500
-  at: [16, 2]
+  at:
+  - 16
+  - 2
   layer: 0
 - tile: 1500
-  at: [17, 2]
+  at:
+  - 17
+  - 2
   layer: 0
 - tile: 1500
-  at: [18, 2]
+  at:
+  - 18
+  - 2
   layer: 0
 - tile: 1501
-  at: [19, 2]
+  at:
+  - 19
+  - 2
   layer: 0
 - tile: 1482
-  at: [20, 2]
+  at:
+  - 20
+  - 2
   layer: 0
 - tile: 1480
-  at: [0, 3]
+  at:
+  - 0
+  - 3
   layer: 0
 - tile: 5352
-  at: [1, 3]
+  at:
+  - 1
+  - 3
   layer: 0
 - tile: 5354
-  at: [2, 3]
+  at:
+  - 2
+  - 3
   layer: 0
 - tile: 5355
-  at: [3, 3]
+  at:
+  - 3
+  - 3
   layer: 0
 - tile: 5353
-  at: [4, 3]
+  at:
+  - 4
+  - 3
   layer: 0
 - tile: 5354
-  at: [5, 3]
+  at:
+  - 5
+  - 3
   layer: 0
 - tile: 5355
-  at: [6, 3]
+  at:
+  - 6
+  - 3
   layer: 0
 - tile: 5353
-  at: [7, 3]
+  at:
+  - 7
+  - 3
   layer: 0
 - tile: 5354
-  at: [8, 3]
+  at:
+  - 8
+  - 3
   layer: 0
 - tile: 5355
-  at: [9, 3]
+  at:
+  - 9
+  - 3
   layer: 0
 - tile: 5353
-  at: [10, 3]
+  at:
+  - 10
+  - 3
   layer: 0
 - tile: 5354
-  at: [11, 3]
+  at:
+  - 11
+  - 3
   layer: 0
 - tile: 5768
-  at: [12, 3]
+  at:
+  - 12
+  - 3
   layer: 0
 - tile: 5769
-  at: [13, 3]
+  at:
+  - 13
+  - 3
   layer: 0
 - tile: 5769
-  at: [14, 3]
+  at:
+  - 14
+  - 3
   layer: 0
 - tile: 5769
-  at: [15, 3]
+  at:
+  - 15
+  - 3
   layer: 0
 - tile: 5769
-  at: [16, 3]
+  at:
+  - 16
+  - 3
   layer: 0
 - tile: 5769
-  at: [17, 3]
+  at:
+  - 17
+  - 3
   layer: 0
 - tile: 5769
-  at: [18, 3]
+  at:
+  - 18
+  - 3
   layer: 0
 - tile: 5770
-  at: [19, 3]
+  at:
+  - 19
+  - 3
   layer: 0
 - tile: 1482
-  at: [20, 3]
+  at:
+  - 20
+  - 3
   layer: 0
 - tile: 1480
-  at: [0, 4]
+  at:
+  - 0
+  - 4
   layer: 0
 - tile: 5360
-  at: [1, 4]
+  at:
+  - 1
+  - 4
   layer: 0
 - tile: 5362
-  at: [2, 4]
+  at:
+  - 2
+  - 4
   layer: 0
 - tile: 5363
-  at: [3, 4]
+  at:
+  - 3
+  - 4
   layer: 0
 - tile: 5361
-  at: [4, 4]
+  at:
+  - 4
+  - 4
   layer: 0
 - tile: 5362
-  at: [5, 4]
+  at:
+  - 5
+  - 4
   layer: 0
 - tile: 5363
-  at: [6, 4]
+  at:
+  - 6
+  - 4
   layer: 0
 - tile: 5361
-  at: [7, 4]
+  at:
+  - 7
+  - 4
   layer: 0
 - tile: 5362
-  at: [8, 4]
+  at:
+  - 8
+  - 4
   layer: 0
 - tile: 5363
-  at: [9, 4]
+  at:
+  - 9
+  - 4
   layer: 0
 - tile: 5361
-  at: [10, 4]
+  at:
+  - 10
+  - 4
   layer: 0
 - tile: 5362
-  at: [11, 4]
+  at:
+  - 11
+  - 4
   layer: 0
 - tile: 5776
-  at: [12, 4]
+  at:
+  - 12
+  - 4
   layer: 0
 - tile: 5777
-  at: [13, 4]
+  at:
+  - 13
+  - 4
   layer: 0
 - tile: 5777
-  at: [14, 4]
+  at:
+  - 14
+  - 4
   layer: 0
 - tile: 5777
-  at: [15, 4]
+  at:
+  - 15
+  - 4
   layer: 0
 - tile: 5777
-  at: [16, 4]
+  at:
+  - 16
+  - 4
   layer: 0
 - tile: 5777
-  at: [17, 4]
+  at:
+  - 17
+  - 4
   layer: 0
 - tile: 5777
-  at: [18, 4]
+  at:
+  - 18
+  - 4
   layer: 0
 - tile: 5778
-  at: [19, 4]
+  at:
+  - 19
+  - 4
   layer: 0
 - tile: 1482
-  at: [20, 4]
+  at:
+  - 20
+  - 4
   layer: 0
 - tile: 1480
-  at: [0, 5]
+  at:
+  - 0
+  - 5
   layer: 0
 - tile: 5360
-  at: [1, 5]
+  at:
+  - 1
+  - 5
   layer: 0
 - tile: 5362
-  at: [2, 5]
+  at:
+  - 2
+  - 5
   layer: 0
 - tile: 5363
-  at: [3, 5]
+  at:
+  - 3
+  - 5
   layer: 0
 - tile: 5361
-  at: [4, 5]
+  at:
+  - 4
+  - 5
   layer: 0
 - tile: 5362
-  at: [5, 5]
+  at:
+  - 5
+  - 5
   layer: 0
 - tile: 5363
-  at: [6, 5]
+  at:
+  - 6
+  - 5
   layer: 0
 - tile: 5361
-  at: [7, 5]
+  at:
+  - 7
+  - 5
   layer: 0
 - tile: 5362
-  at: [8, 5]
+  at:
+  - 8
+  - 5
   layer: 0
 - tile: 5363
-  at: [9, 5]
+  at:
+  - 9
+  - 5
   layer: 0
 - tile: 5361
-  at: [10, 5]
+  at:
+  - 10
+  - 5
   layer: 0
 - tile: 5362
-  at: [11, 5]
+  at:
+  - 11
+  - 5
   layer: 0
 - tile: 5776
-  at: [12, 5]
+  at:
+  - 12
+  - 5
   layer: 0
 - tile: 5777
-  at: [13, 5]
+  at:
+  - 13
+  - 5
   layer: 0
 - tile: 5777
-  at: [14, 5]
+  at:
+  - 14
+  - 5
   layer: 0
 - tile: 5777
-  at: [15, 5]
+  at:
+  - 15
+  - 5
   layer: 0
 - tile: 5777
-  at: [16, 5]
+  at:
+  - 16
+  - 5
   layer: 0
 - tile: 5777
-  at: [17, 5]
+  at:
+  - 17
+  - 5
   layer: 0
 - tile: 5777
-  at: [18, 5]
+  at:
+  - 18
+  - 5
   layer: 0
 - tile: 5778
-  at: [19, 5]
+  at:
+  - 19
+  - 5
   layer: 0
 - tile: 1482
-  at: [20, 5]
+  at:
+  - 20
+  - 5
   layer: 0
 - tile: 1480
-  at: [0, 6]
+  at:
+  - 0
+  - 6
   layer: 0
 - tile: 5360
-  at: [1, 6]
+  at:
+  - 1
+  - 6
   layer: 0
 - tile: 5362
-  at: [2, 6]
+  at:
+  - 2
+  - 6
   layer: 0
 - tile: 5363
-  at: [3, 6]
+  at:
+  - 3
+  - 6
   layer: 0
 - tile: 5361
-  at: [4, 6]
+  at:
+  - 4
+  - 6
   layer: 0
 - tile: 5362
-  at: [5, 6]
+  at:
+  - 5
+  - 6
   layer: 0
 - tile: 5363
-  at: [6, 6]
+  at:
+  - 6
+  - 6
   layer: 0
 - tile: 5361
-  at: [7, 6]
+  at:
+  - 7
+  - 6
   layer: 0
 - tile: 5362
-  at: [8, 6]
+  at:
+  - 8
+  - 6
   layer: 0
 - tile: 5363
-  at: [9, 6]
+  at:
+  - 9
+  - 6
   layer: 0
 - tile: 5361
-  at: [10, 6]
+  at:
+  - 10
+  - 6
   layer: 0
 - tile: 5362
-  at: [11, 6]
+  at:
+  - 11
+  - 6
   layer: 0
 - tile: 5776
-  at: [12, 6]
+  at:
+  - 12
+  - 6
   layer: 0
 - tile: 5777
-  at: [13, 6]
+  at:
+  - 13
+  - 6
   layer: 0
 - tile: 5777
-  at: [14, 6]
+  at:
+  - 14
+  - 6
   layer: 0
 - tile: 5777
-  at: [15, 6]
+  at:
+  - 15
+  - 6
   layer: 0
 - tile: 5777
-  at: [16, 6]
+  at:
+  - 16
+  - 6
   layer: 0
 - tile: 5777
-  at: [17, 6]
+  at:
+  - 17
+  - 6
   layer: 0
 - tile: 5777
-  at: [18, 6]
+  at:
+  - 18
+  - 6
   layer: 0
 - tile: 5778
-  at: [19, 6]
+  at:
+  - 19
+  - 6
   layer: 0
 - tile: 1482
-  at: [20, 6]
+  at:
+  - 20
+  - 6
   layer: 0
 - tile: 1480
-  at: [0, 7]
+  at:
+  - 0
+  - 7
   layer: 0
 - tile: 5360
-  at: [1, 7]
+  at:
+  - 1
+  - 7
   layer: 0
 - tile: 5362
-  at: [2, 7]
+  at:
+  - 2
+  - 7
   layer: 0
 - tile: 5363
-  at: [3, 7]
+  at:
+  - 3
+  - 7
   layer: 0
 - tile: 5361
-  at: [4, 7]
+  at:
+  - 4
+  - 7
   layer: 0
 - tile: 5362
-  at: [5, 7]
+  at:
+  - 5
+  - 7
   layer: 0
 - tile: 5363
-  at: [6, 7]
+  at:
+  - 6
+  - 7
   layer: 0
 - tile: 5361
-  at: [7, 7]
+  at:
+  - 7
+  - 7
   layer: 0
 - tile: 5362
-  at: [8, 7]
+  at:
+  - 8
+  - 7
   layer: 0
 - tile: 5363
-  at: [9, 7]
+  at:
+  - 9
+  - 7
   layer: 0
 - tile: 5361
-  at: [10, 7]
+  at:
+  - 10
+  - 7
   layer: 0
 - tile: 5362
-  at: [11, 7]
+  at:
+  - 11
+  - 7
   layer: 0
 - tile: 5784
-  at: [12, 7]
+  at:
+  - 12
+  - 7
   layer: 0
 - tile: 5785
-  at: [13, 7]
+  at:
+  - 13
+  - 7
   layer: 0
 - tile: 5785
-  at: [14, 7]
+  at:
+  - 14
+  - 7
   layer: 0
 - tile: 5785
-  at: [15, 7]
+  at:
+  - 15
+  - 7
   layer: 0
 - tile: 5785
-  at: [16, 7]
+  at:
+  - 16
+  - 7
   layer: 0
 - tile: 5785
-  at: [17, 7]
+  at:
+  - 17
+  - 7
   layer: 0
 - tile: 5785
-  at: [18, 7]
+  at:
+  - 18
+  - 7
   layer: 0
 - tile: 5786
-  at: [19, 7]
+  at:
+  - 19
+  - 7
   layer: 0
 - tile: 1482
-  at: [20, 7]
+  at:
+  - 20
+  - 7
   layer: 0
 - tile: 1480
-  at: [0, 8]
+  at:
+  - 0
+  - 8
   layer: 0
 - tile: 5360
-  at: [1, 8]
+  at:
+  - 1
+  - 8
   layer: 0
 - tile: 5362
-  at: [2, 8]
+  at:
+  - 2
+  - 8
   layer: 0
 - tile: 5363
-  at: [3, 8]
+  at:
+  - 3
+  - 8
   layer: 0
 - tile: 5361
-  at: [4, 8]
+  at:
+  - 4
+  - 8
   layer: 0
 - tile: 5362
-  at: [5, 8]
+  at:
+  - 5
+  - 8
   layer: 0
 - tile: 5363
-  at: [6, 8]
+  at:
+  - 6
+  - 8
   layer: 0
 - tile: 5361
-  at: [7, 8]
+  at:
+  - 7
+  - 8
   layer: 0
 - tile: 5362
-  at: [8, 8]
+  at:
+  - 8
+  - 8
   layer: 0
 - tile: 5363
-  at: [9, 8]
+  at:
+  - 9
+  - 8
   layer: 0
 - tile: 5361
-  at: [10, 8]
+  at:
+  - 10
+  - 8
   layer: 0
 - tile: 5362
-  at: [11, 8]
+  at:
+  - 11
+  - 8
   layer: 0
 - tile: 5363
-  at: [12, 8]
+  at:
+  - 12
+  - 8
   layer: 0
 - tile: 5361
-  at: [13, 8]
+  at:
+  - 13
+  - 8
   layer: 0
 - tile: 5362
-  at: [14, 8]
+  at:
+  - 14
+  - 8
   layer: 0
 - tile: 5363
-  at: [15, 8]
+  at:
+  - 15
+  - 8
   layer: 0
 - tile: 5361
-  at: [16, 8]
+  at:
+  - 16
+  - 8
   layer: 0
 - tile: 5362
-  at: [17, 8]
+  at:
+  - 17
+  - 8
   layer: 0
 - tile: 5363
-  at: [18, 8]
+  at:
+  - 18
+  - 8
   layer: 0
 - tile: 5361
-  at: [19, 8]
+  at:
+  - 19
+  - 8
   layer: 0
 - tile: 1482
-  at: [20, 8]
+  at:
+  - 20
+  - 8
   layer: 0
 - tile: 1480
-  at: [0, 9]
+  at:
+  - 0
+  - 9
   layer: 0
 - tile: 5360
-  at: [1, 9]
+  at:
+  - 1
+  - 9
   layer: 0
 - tile: 5362
-  at: [2, 9]
+  at:
+  - 2
+  - 9
   layer: 0
 - tile: 5363
-  at: [3, 9]
+  at:
+  - 3
+  - 9
   layer: 0
 - tile: 5361
-  at: [4, 9]
+  at:
+  - 4
+  - 9
   layer: 0
 - tile: 5362
-  at: [5, 9]
+  at:
+  - 5
+  - 9
   layer: 0
 - tile: 5363
-  at: [6, 9]
+  at:
+  - 6
+  - 9
   layer: 0
 - tile: 5361
-  at: [7, 9]
+  at:
+  - 7
+  - 9
   layer: 0
 - tile: 5362
-  at: [8, 9]
+  at:
+  - 8
+  - 9
   layer: 0
 - tile: 5363
-  at: [9, 9]
+  at:
+  - 9
+  - 9
   layer: 0
 - tile: 5361
-  at: [10, 9]
+  at:
+  - 10
+  - 9
   layer: 0
 - tile: 5362
-  at: [11, 9]
+  at:
+  - 11
+  - 9
   layer: 0
 - tile: 5363
-  at: [12, 9]
+  at:
+  - 12
+  - 9
   layer: 0
 - tile: 5361
-  at: [13, 9]
+  at:
+  - 13
+  - 9
   layer: 0
 - tile: 7505
-  at: [14, 9]
+  at:
+  - 14
+  - 9
   layer: 0
 - tile: 7505
-  at: [15, 9]
+  at:
+  - 15
+  - 9
   layer: 0
 - tile: 7505
-  at: [16, 9]
+  at:
+  - 16
+  - 9
   layer: 0
 - tile: 5362
-  at: [17, 9]
+  at:
+  - 17
+  - 9
   layer: 0
 - tile: 5363
-  at: [18, 9]
+  at:
+  - 18
+  - 9
   layer: 0
 - tile: 5361
-  at: [19, 9]
+  at:
+  - 19
+  - 9
   layer: 0
 - tile: 1482
-  at: [20, 9]
+  at:
+  - 20
+  - 9
   layer: 0
 - tile: 1480
-  at: [0, 10]
+  at:
+  - 0
+  - 10
   layer: 0
 - tile: 5360
-  at: [1, 10]
+  at:
+  - 1
+  - 10
   layer: 0
 - tile: 5362
-  at: [2, 10]
+  at:
+  - 2
+  - 10
   layer: 0
 - tile: 5363
-  at: [3, 10]
+  at:
+  - 3
+  - 10
   layer: 0
 - tile: 5361
-  at: [4, 10]
+  at:
+  - 4
+  - 10
   layer: 0
 - tile: 5362
-  at: [5, 10]
+  at:
+  - 5
+  - 10
   layer: 0
 - tile: 5363
-  at: [6, 10]
+  at:
+  - 6
+  - 10
   layer: 0
 - tile: 5361
-  at: [7, 10]
+  at:
+  - 7
+  - 10
   layer: 0
 - tile: 5362
-  at: [8, 10]
+  at:
+  - 8
+  - 10
   layer: 0
 - tile: 5363
-  at: [9, 10]
+  at:
+  - 9
+  - 10
   layer: 0
 - tile: 5361
-  at: [10, 10]
+  at:
+  - 10
+  - 10
   layer: 0
 - tile: 5362
-  at: [11, 10]
+  at:
+  - 11
+  - 10
   layer: 0
 - tile: 5363
-  at: [12, 10]
+  at:
+  - 12
+  - 10
   layer: 0
 - tile: 5361
-  at: [13, 10]
+  at:
+  - 13
+  - 10
   layer: 0
 - tile: 7505
-  at: [14, 10]
+  at:
+  - 14
+  - 10
   layer: 0
 - tile: 7505
-  at: [15, 10]
+  at:
+  - 15
+  - 10
   layer: 0
 - tile: 7505
-  at: [16, 10]
+  at:
+  - 16
+  - 10
   layer: 0
 - tile: 5362
-  at: [17, 10]
+  at:
+  - 17
+  - 10
   layer: 0
 - tile: 5363
-  at: [18, 10]
+  at:
+  - 18
+  - 10
   layer: 0
 - tile: 5361
-  at: [19, 10]
+  at:
+  - 19
+  - 10
   layer: 0
 - tile: 1482
-  at: [20, 10]
+  at:
+  - 20
+  - 10
   layer: 0
 - tile: 1480
-  at: [0, 11]
+  at:
+  - 0
+  - 11
   layer: 0
 - tile: 5360
-  at: [1, 11]
+  at:
+  - 1
+  - 11
   layer: 0
 - tile: 5362
-  at: [2, 11]
+  at:
+  - 2
+  - 11
   layer: 0
 - tile: 5363
-  at: [3, 11]
+  at:
+  - 3
+  - 11
   layer: 0
 - tile: 5361
-  at: [4, 11]
+  at:
+  - 4
+  - 11
   layer: 0
 - tile: 5362
-  at: [5, 11]
+  at:
+  - 5
+  - 11
   layer: 0
 - tile: 5363
-  at: [6, 11]
+  at:
+  - 6
+  - 11
   layer: 0
 - tile: 5361
-  at: [7, 11]
+  at:
+  - 7
+  - 11
   layer: 0
 - tile: 5362
-  at: [8, 11]
+  at:
+  - 8
+  - 11
   layer: 0
 - tile: 5363
-  at: [9, 11]
+  at:
+  - 9
+  - 11
   layer: 0
 - tile: 5361
-  at: [10, 11]
+  at:
+  - 10
+  - 11
   layer: 0
 - tile: 5362
-  at: [11, 11]
+  at:
+  - 11
+  - 11
   layer: 0
 - tile: 5363
-  at: [12, 11]
+  at:
+  - 12
+  - 11
   layer: 0
 - tile: 5361
-  at: [13, 11]
+  at:
+  - 13
+  - 11
   layer: 0
 - tile: 5362
-  at: [14, 11]
+  at:
+  - 14
+  - 11
   layer: 0
 - tile: 5363
-  at: [15, 11]
+  at:
+  - 15
+  - 11
   layer: 0
 - tile: 5361
-  at: [16, 11]
+  at:
+  - 16
+  - 11
   layer: 0
 - tile: 5362
-  at: [17, 11]
+  at:
+  - 17
+  - 11
   layer: 0
 - tile: 5363
-  at: [18, 11]
+  at:
+  - 18
+  - 11
   layer: 0
 - tile: 5361
-  at: [19, 11]
+  at:
+  - 19
+  - 11
   layer: 0
 - tile: 1482
-  at: [20, 11]
+  at:
+  - 20
+  - 11
   layer: 0
 - tile: 1480
-  at: [0, 12]
+  at:
+  - 0
+  - 12
   layer: 0
 - tile: 5360
-  at: [1, 12]
+  at:
+  - 1
+  - 12
   layer: 0
 - tile: 5362
-  at: [2, 12]
+  at:
+  - 2
+  - 12
   layer: 0
 - tile: 5363
-  at: [3, 12]
+  at:
+  - 3
+  - 12
   layer: 0
 - tile: 5361
-  at: [4, 12]
+  at:
+  - 4
+  - 12
   layer: 0
 - tile: 5362
-  at: [5, 12]
+  at:
+  - 5
+  - 12
   layer: 0
 - tile: 5363
-  at: [6, 12]
+  at:
+  - 6
+  - 12
   layer: 0
 - tile: 5361
-  at: [7, 12]
+  at:
+  - 7
+  - 12
   layer: 0
 - tile: 5362
-  at: [8, 12]
+  at:
+  - 8
+  - 12
   layer: 0
 - tile: 5363
-  at: [9, 12]
+  at:
+  - 9
+  - 12
   layer: 0
 - tile: 5361
-  at: [10, 12]
+  at:
+  - 10
+  - 12
   layer: 0
 - tile: 5362
-  at: [11, 12]
+  at:
+  - 11
+  - 12
   layer: 0
 - tile: 5363
-  at: [12, 12]
+  at:
+  - 12
+  - 12
   layer: 0
 - tile: 5361
-  at: [13, 12]
+  at:
+  - 13
+  - 12
   layer: 0
 - tile: 7505
-  at: [14, 12]
+  at:
+  - 14
+  - 12
   layer: 0
 - tile: 7505
-  at: [15, 12]
+  at:
+  - 15
+  - 12
   layer: 0
 - tile: 5361
-  at: [16, 12]
+  at:
+  - 16
+  - 12
   layer: 0
 - tile: 5362
-  at: [17, 12]
+  at:
+  - 17
+  - 12
   layer: 0
 - tile: 5363
-  at: [18, 12]
+  at:
+  - 18
+  - 12
   layer: 0
 - tile: 5361
-  at: [19, 12]
+  at:
+  - 19
+  - 12
   layer: 0
 - tile: 1482
-  at: [20, 12]
+  at:
+  - 20
+  - 12
   layer: 0
 - tile: 1488
-  at: [0, 13]
+  at:
+  - 0
+  - 13
   layer: 0
 - tile: 1486
-  at: [1, 13]
+  at:
+  - 1
+  - 13
   layer: 0
 - tile: 5362
-  at: [2, 13]
+  at:
+  - 2
+  - 13
   layer: 0
 - tile: 5363
-  at: [3, 13]
+  at:
+  - 3
+  - 13
   layer: 0
 - tile: 5361
-  at: [4, 13]
+  at:
+  - 4
+  - 13
   layer: 0
 - tile: 5362
-  at: [5, 13]
+  at:
+  - 5
+  - 13
   layer: 0
 - tile: 5363
-  at: [6, 13]
+  at:
+  - 6
+  - 13
   layer: 0
 - tile: 5361
-  at: [7, 13]
+  at:
+  - 7
+  - 13
   layer: 0
 - tile: 5362
-  at: [8, 13]
+  at:
+  - 8
+  - 13
   layer: 0
 - tile: 5363
-  at: [9, 13]
+  at:
+  - 9
+  - 13
   layer: 0
 - tile: 5361
-  at: [10, 13]
+  at:
+  - 10
+  - 13
   layer: 0
 - tile: 5362
-  at: [11, 13]
+  at:
+  - 11
+  - 13
   layer: 0
 - tile: 5363
-  at: [12, 13]
+  at:
+  - 12
+  - 13
   layer: 0
 - tile: 5361
-  at: [13, 13]
+  at:
+  - 13
+  - 13
   layer: 0
 - tile: 7505
-  at: [14, 13]
+  at:
+  - 14
+  - 13
   layer: 0
 - tile: 7505
-  at: [15, 13]
+  at:
+  - 15
+  - 13
   layer: 0
 - tile: 5361
-  at: [16, 13]
+  at:
+  - 16
+  - 13
   layer: 0
 - tile: 5362
-  at: [17, 13]
+  at:
+  - 17
+  - 13
   layer: 0
 - tile: 5363
-  at: [18, 13]
+  at:
+  - 18
+  - 13
   layer: 0
 - tile: 5361
-  at: [19, 13]
+  at:
+  - 19
+  - 13
   layer: 0
 - tile: 1482
-  at: [20, 13]
+  at:
+  - 20
+  - 13
   layer: 0
 - tile: 5437
-  at: [0, 14]
+  at:
+  - 0
+  - 14
   layer: 0
 - tile: 1488
-  at: [1, 14]
+  at:
+  - 1
+  - 14
   layer: 0
 - tile: 5550
-  at: [2, 14]
+  at:
+  - 2
+  - 14
   layer: 0
 - tile: 5550
-  at: [3, 14]
+  at:
+  - 3
+  - 14
   layer: 0
 - tile: 5550
-  at: [4, 14]
+  at:
+  - 4
+  - 14
   layer: 0
 - tile: 5550
-  at: [5, 14]
+  at:
+  - 5
+  - 14
   layer: 0
 - tile: 5550
-  at: [6, 14]
+  at:
+  - 6
+  - 14
   layer: 0
 - tile: 1486
-  at: [7, 14]
+  at:
+  - 7
+  - 14
   layer: 0
 - tile: 5768
-  at: [8, 14]
+  at:
+  - 8
+  - 14
   layer: 0
 - tile: 5769
-  at: [9, 14]
+  at:
+  - 9
+  - 14
   layer: 0
 - tile: 5769
-  at: [10, 14]
+  at:
+  - 10
+  - 14
   layer: 0
 - tile: 5769
-  at: [11, 14]
+  at:
+  - 11
+  - 14
   layer: 0
 - tile: 5770
-  at: [12, 14]
+  at:
+  - 12
+  - 14
   layer: 0
 - tile: 1487
-  at: [13, 14]
+  at:
+  - 13
+  - 14
   layer: 0
 - tile: 5550
-  at: [14, 14]
+  at:
+  - 14
+  - 14
   layer: 0
 - tile: 5550
-  at: [15, 14]
+  at:
+  - 15
+  - 14
   layer: 0
 - tile: 5550
-  at: [16, 14]
+  at:
+  - 16
+  - 14
   layer: 0
 - tile: 5550
-  at: [17, 14]
+  at:
+  - 17
+  - 14
   layer: 0
 - tile: 5550
-  at: [18, 14]
+  at:
+  - 18
+  - 14
   layer: 0
 - tile: 5550
-  at: [19, 14]
+  at:
+  - 19
+  - 14
   layer: 0
 - tile: 1490
-  at: [20, 14]
+  at:
+  - 20
+  - 14
   layer: 0
 - tile: 5437
-  at: [0, 15]
+  at:
+  - 0
+  - 15
   layer: 0
 - tile: 5437
-  at: [1, 15]
+  at:
+  - 1
+  - 15
   layer: 0
 - tile: 5437
-  at: [2, 15]
+  at:
+  - 2
+  - 15
   layer: 0
 - tile: 5437
-  at: [3, 15]
+  at:
+  - 3
+  - 15
   layer: 0
 - tile: 5437
-  at: [4, 15]
+  at:
+  - 4
+  - 15
   layer: 0
 - tile: 5437
-  at: [5, 15]
+  at:
+  - 5
+  - 15
   layer: 0
 - tile: 5437
-  at: [6, 15]
+  at:
+  - 6
+  - 15
   layer: 0
 - tile: 1488
-  at: [7, 15]
+  at:
+  - 7
+  - 15
   layer: 0
 - tile: 1486
-  at: [8, 15]
+  at:
+  - 8
+  - 15
   layer: 0
 - tile: 5768
-  at: [9, 15]
+  at:
+  - 9
+  - 15
   layer: 0
 - tile: 5769
-  at: [10, 15]
+  at:
+  - 10
+  - 15
   layer: 0
 - tile: 5770
-  at: [11, 15]
+  at:
+  - 11
+  - 15
   layer: 0
 - tile: 1487
-  at: [12, 15]
+  at:
+  - 12
+  - 15
   layer: 0
 - tile: 1490
-  at: [13, 15]
+  at:
+  - 13
+  - 15
   layer: 0
 - tile: 5437
-  at: [14, 15]
+  at:
+  - 14
+  - 15
   layer: 0
 - tile: 5437
-  at: [15, 15]
+  at:
+  - 15
+  - 15
   layer: 0
 - tile: 5437
-  at: [16, 15]
+  at:
+  - 16
+  - 15
   layer: 0
 - tile: 5437
-  at: [17, 15]
+  at:
+  - 17
+  - 15
   layer: 0
 - tile: 5437
-  at: [18, 15]
+  at:
+  - 18
+  - 15
   layer: 0
 - tile: 5437
-  at: [19, 15]
+  at:
+  - 19
+  - 15
   layer: 0
 - tile: 5437
-  at: [20, 15]
+  at:
+  - 20
+  - 15
   layer: 0
 - tile: 2041
-  at: [1, 1]
+  at:
+  - 1
+  - 1
   layer: 1
 - tile: 2042
-  at: [2, 1]
+  at:
+  - 2
+  - 1
   layer: 1
 - tile: 2028
-  at: [6, 1]
+  at:
+  - 6
+  - 1
   layer: 1
 - tile: 3398
-  at: [7, 1]
+  at:
+  - 7
+  - 1
   layer: 1
 - tile: 3399
-  at: [8, 1]
+  at:
+  - 8
+  - 1
   layer: 1
 - tile: 2704
-  at: [13, 1]
+  at:
+  - 13
+  - 1
   layer: 1
 - tile: 2705
-  at: [14, 1]
+  at:
+  - 14
+  - 1
   layer: 1
 - tile: 2044
-  at: [15, 1]
+  at:
+  - 15
+  - 1
   layer: 1
 - tile: 2045
-  at: [16, 1]
+  at:
+  - 16
+  - 1
   layer: 1
 - tile: 4730
-  at: [17, 1]
+  at:
+  - 17
+  - 1
   layer: 1
 - tile: 4731
-  at: [18, 1]
+  at:
+  - 18
+  - 1
   layer: 1
 - tile: 5548
-  at: [19, 1]
+  at:
+  - 19
+  - 1
   layer: 1
 - tile: 2049
-  at: [1, 2]
+  at:
+  - 1
+  - 2
   layer: 1
 - tile: 2050
-  at: [2, 2]
+  at:
+  - 2
+  - 2
   layer: 1
 - tile: 5944
-  at: [3, 2]
+  at:
+  - 3
+  - 2
   layer: 1
 - tile: 3406
-  at: [7, 2]
+  at:
+  - 7
+  - 2
   layer: 1
 - tile: 3407
-  at: [8, 2]
+  at:
+  - 8
+  - 2
   layer: 1
 - tile: 5947
-  at: [9, 2]
+  at:
+  - 9
+  - 2
   layer: 1
 - tile: 2712
-  at: [13, 2]
+  at:
+  - 13
+  - 2
   layer: 1
 - tile: 2713
-  at: [14, 2]
+  at:
+  - 14
+  - 2
   layer: 1
 - tile: 2052
-  at: [15, 2]
+  at:
+  - 15
+  - 2
   layer: 1
 - tile: 2053
-  at: [16, 2]
+  at:
+  - 16
+  - 2
   layer: 1
 - tile: 4738
-  at: [17, 2]
+  at:
+  - 17
+  - 2
   layer: 1
 - tile: 4739
-  at: [18, 2]
+  at:
+  - 18
+  - 2
   layer: 1
 - tile: 5556
-  at: [19, 2]
+  at:
+  - 19
+  - 2
   layer: 1
 - tile: 5710
-  at: [1, 3]
+  at:
+  - 1
+  - 3
   layer: 1
 - tile: 5709
-  at: [2, 3]
+  at:
+  - 2
+  - 3
   layer: 1
 - tile: 5948
-  at: [3, 3]
+  at:
+  - 3
+  - 3
   layer: 1
 - tile: 6035
-  at: [4, 3]
+  at:
+  - 4
+  - 3
   layer: 1
 - tile: 6036
-  at: [5, 3]
+  at:
+  - 5
+  - 3
   layer: 1
 - tile: 5709
-  at: [6, 3]
+  at:
+  - 6
+  - 3
   layer: 1
 - tile: 5709
-  at: [7, 3]
+  at:
+  - 7
+  - 3
   layer: 1
 - tile: 5709
-  at: [8, 3]
+  at:
+  - 8
+  - 3
   layer: 1
 - tile: 5948
-  at: [9, 3]
+  at:
+  - 9
+  - 3
   layer: 1
 - tile: 5710
-  at: [10, 3]
+  at:
+  - 10
+  - 3
   layer: 1
 - tile: 5855
-  at: [11, 3]
+  at:
+  - 11
+  - 3
   layer: 1
 - tile: 5709
-  at: [12, 3]
+  at:
+  - 12
+  - 3
   layer: 1
 - tile: 5709
-  at: [13, 3]
+  at:
+  - 13
+  - 3
   layer: 1
 - tile: 5709
-  at: [14, 3]
+  at:
+  - 14
+  - 3
   layer: 1
 - tile: 5709
-  at: [15, 3]
+  at:
+  - 15
+  - 3
   layer: 1
 - tile: 5709
-  at: [16, 3]
+  at:
+  - 16
+  - 3
   layer: 1
 - tile: 5709
-  at: [17, 3]
+  at:
+  - 17
+  - 3
   layer: 1
 - tile: 5709
-  at: [18, 3]
+  at:
+  - 18
+  - 3
   layer: 1
 - tile: 5709
-  at: [19, 3]
+  at:
+  - 19
+  - 3
   layer: 1
 - tile: 5952
-  at: [3, 4]
+  at:
+  - 3
+  - 4
   layer: 1
 - tile: 6043
-  at: [4, 4]
+  at:
+  - 4
+  - 4
   layer: 1
 - tile: 6044
-  at: [5, 4]
+  at:
+  - 5
+  - 4
   layer: 1
 - tile: 3391
-  at: [8, 4]
+  at:
+  - 8
+  - 4
   layer: 1
 - tile: 5955
-  at: [9, 4]
+  at:
+  - 9
+  - 4
   layer: 1
 - tile: 5716
-  at: [10, 4]
+  at:
+  - 10
+  - 4
   layer: 1
 - tile: 4118
-  at: [18, 4]
+  at:
+  - 18
+  - 4
   layer: 1
 - tile: 4119
-  at: [19, 4]
+  at:
+  - 19
+  - 4
   layer: 1
 - tile: 2279
-  at: [1, 5]
+  at:
+  - 1
+  - 5
   layer: 1
 - tile: 4068
-  at: [2, 5]
+  at:
+  - 2
+  - 5
   layer: 1
 - tile: 5960
-  at: [3, 5]
+  at:
+  - 3
+  - 5
   layer: 1
 - tile: 5962
-  at: [4, 5]
+  at:
+  - 4
+  - 5
   layer: 1
 - tile: 5962
-  at: [5, 5]
+  at:
+  - 5
+  - 5
   layer: 1
 - tile: 5962
-  at: [6, 5]
+  at:
+  - 6
+  - 5
   layer: 1
 - tile: 5962
-  at: [7, 5]
+  at:
+  - 7
+  - 5
   layer: 1
 - tile: 5962
-  at: [8, 5]
+  at:
+  - 8
+  - 5
   layer: 1
 - tile: 5963
-  at: [9, 5]
+  at:
+  - 9
+  - 5
   layer: 1
 - tile: 5716
-  at: [10, 5]
+  at:
+  - 10
+  - 5
   layer: 1
 - tile: 6993
-  at: [14, 5]
+  at:
+  - 14
+  - 5
   layer: 1
 - tile: 6994
-  at: [15, 5]
+  at:
+  - 15
+  - 5
   layer: 1
 - tile: 6995
-  at: [16, 5]
+  at:
+  - 16
+  - 5
   layer: 1
 - tile: 4126
-  at: [18, 5]
+  at:
+  - 18
+  - 5
   layer: 1
 - tile: 4127
-  at: [19, 5]
+  at:
+  - 19
+  - 5
   layer: 1
 - tile: 5716
-  at: [1, 6]
+  at:
+  - 1
+  - 6
   layer: 1
 - tile: 5709
-  at: [3, 6]
+  at:
+  - 3
+  - 6
   layer: 1
 - tile: 5709
-  at: [4, 6]
+  at:
+  - 4
+  - 6
   layer: 1
 - tile: 5709
-  at: [5, 6]
+  at:
+  - 5
+  - 6
   layer: 1
 - tile: 5709
-  at: [6, 6]
+  at:
+  - 6
+  - 6
   layer: 1
 - tile: 5709
-  at: [7, 6]
+  at:
+  - 7
+  - 6
   layer: 1
 - tile: 5709
-  at: [8, 6]
+  at:
+  - 8
+  - 6
   layer: 1
 - tile: 5709
-  at: [9, 6]
+  at:
+  - 9
+  - 6
   layer: 1
 - tile: 7001
-  at: [14, 6]
+  at:
+  - 14
+  - 6
   layer: 1
 - tile: 7002
-  at: [15, 6]
+  at:
+  - 15
+  - 6
   layer: 1
 - tile: 7003
-  at: [16, 6]
+  at:
+  - 16
+  - 6
   layer: 1
 - tile: 4068
-  at: [19, 6]
+  at:
+  - 19
+  - 6
   layer: 1
 - tile: 5709
-  at: [14, 7]
+  at:
+  - 14
+  - 7
   layer: 1
 - tile: 5709
-  at: [15, 7]
+  at:
+  - 15
+  - 7
   layer: 1
 - tile: 5709
-  at: [16, 7]
+  at:
+  - 16
+  - 7
   layer: 1
 - tile: 2478
-  at: [1, 8]
+  at:
+  - 1
+  - 8
   layer: 1
 - tile: 5716
-  at: [1, 9]
+  at:
+  - 1
+  - 9
   layer: 1
 - tile: 5366
-  at: [2, 9]
+  at:
+  - 2
+  - 9
   layer: 1
 - tile: 5367
-  at: [3, 9]
+  at:
+  - 3
+  - 9
   layer: 1
 - tile: 7172
-  at: [9, 9]
+  at:
+  - 9
+  - 9
   layer: 1
 - tile: 7173
-  at: [10, 9]
+  at:
+  - 10
+  - 9
   layer: 1
 - tile: 7174
-  at: [11, 9]
+  at:
+  - 11
+  - 9
   layer: 1
 - tile: 7496
-  at: [13, 9]
+  at:
+  - 13
+  - 9
   layer: 1
 - tile: 7497
-  at: [14, 9]
+  at:
+  - 14
+  - 9
   layer: 1
 - tile: 7497
-  at: [15, 9]
+  at:
+  - 15
+  - 9
   layer: 1
 - tile: 7497
-  at: [16, 9]
+  at:
+  - 16
+  - 9
   layer: 1
 - tile: 7497
-  at: [17, 9]
+  at:
+  - 17
+  - 9
   layer: 1
 - tile: 7498
-  at: [18, 9]
+  at:
+  - 18
+  - 9
   layer: 1
 - tile: 5374
-  at: [2, 10]
+  at:
+  - 2
+  - 10
   layer: 1
 - tile: 5375
-  at: [3, 10]
+  at:
+  - 3
+  - 10
   layer: 1
 - tile: 7180
-  at: [9, 10]
+  at:
+  - 9
+  - 10
   layer: 1
 - tile: 7181
-  at: [10, 10]
+  at:
+  - 10
+  - 10
   layer: 1
 - tile: 7182
-  at: [11, 10]
+  at:
+  - 11
+  - 10
   layer: 1
 - tile: 7504
-  at: [13, 10]
+  at:
+  - 13
+  - 10
   layer: 1
 - tile: 7883
-  at: [14, 10]
+  at:
+  - 14
+  - 10
   layer: 1
 - tile: 7884
-  at: [15, 10]
+  at:
+  - 15
+  - 10
   layer: 1
 - tile: 7885
-  at: [16, 10]
+  at:
+  - 16
+  - 10
   layer: 1
 - tile: 7505
-  at: [17, 10]
+  at:
+  - 17
+  - 10
   layer: 1
 - tile: 7506
-  at: [18, 10]
+  at:
+  - 18
+  - 10
   layer: 1
 - tile: 2255
-  at: [19, 10]
+  at:
+  - 19
+  - 10
   layer: 1
 - tile: 4830
-  at: [1, 11]
+  at:
+  - 1
+  - 11
   layer: 1
 - tile: 7180
-  at: [9, 11]
+  at:
+  - 9
+  - 11
   layer: 1
 - tile: 7181
-  at: [10, 11]
+  at:
+  - 10
+  - 11
   layer: 1
 - tile: 7182
-  at: [11, 11]
+  at:
+  - 11
+  - 11
   layer: 1
 - tile: 7504
-  at: [13, 11]
+  at:
+  - 13
+  - 11
   layer: 1
 - tile: 7505
-  at: [14, 11]
+  at:
+  - 14
+  - 11
   layer: 1
 - tile: 7505
-  at: [15, 11]
+  at:
+  - 15
+  - 11
   layer: 1
 - tile: 7505
-  at: [16, 11]
+  at:
+  - 16
+  - 11
   layer: 1
 - tile: 7505
-  at: [17, 11]
+  at:
+  - 17
+  - 11
   layer: 1
 - tile: 7506
-  at: [18, 11]
+  at:
+  - 18
+  - 11
   layer: 1
 - tile: 5716
-  at: [1, 12]
+  at:
+  - 1
+  - 12
   layer: 1
 - tile: 3313
-  at: [4, 12]
+  at:
+  - 4
+  - 12
   layer: 1
 - tile: 5439
-  at: [6, 12]
+  at:
+  - 6
+  - 12
   layer: 1
 - tile: 7180
-  at: [9, 12]
+  at:
+  - 9
+  - 12
   layer: 1
 - tile: 7181
-  at: [10, 12]
+  at:
+  - 10
+  - 12
   layer: 1
 - tile: 7182
-  at: [11, 12]
+  at:
+  - 11
+  - 12
   layer: 1
 - tile: 7512
-  at: [13, 12]
+  at:
+  - 13
+  - 12
   layer: 1
 - tile: 3466
-  at: [14, 12]
+  at:
+  - 14
+  - 12
   layer: 1
 - tile: 3467
-  at: [15, 12]
+  at:
+  - 15
+  - 12
   layer: 1
 - tile: 7513
-  at: [16, 12]
+  at:
+  - 16
+  - 12
   layer: 1
 - tile: 7513
-  at: [17, 12]
+  at:
+  - 17
+  - 12
   layer: 1
 - tile: 5423
-  at: [18, 12]
+  at:
+  - 18
+  - 12
   layer: 1
 - tile: 5716
-  at: [2, 13]
+  at:
+  - 2
+  - 13
   layer: 1
 - tile: 7180
-  at: [9, 13]
+  at:
+  - 9
+  - 13
   layer: 1
 - tile: 7181
-  at: [10, 13]
+  at:
+  - 10
+  - 13
   layer: 1
 - tile: 7182
-  at: [11, 13]
+  at:
+  - 11
+  - 13
   layer: 1
 - tile: 3474
-  at: [14, 13]
+  at:
+  - 14
+  - 13
   layer: 1
 - tile: 3475
-  at: [15, 13]
+  at:
+  - 15
+  - 13
   layer: 1
 - tile: 1489
-  at: [2, 14]
+  at:
+  - 2
+  - 14
   layer: 1
 - tile: 1489
-  at: [3, 14]
+  at:
+  - 3
+  - 14
   layer: 1
 - tile: 1489
-  at: [4, 14]
+  at:
+  - 4
+  - 14
   layer: 1
 - tile: 1489
-  at: [5, 14]
+  at:
+  - 5
+  - 14
   layer: 1
 - tile: 1489
-  at: [6, 14]
+  at:
+  - 6
+  - 14
   layer: 1
 - tile: 4077
-  at: [8, 14]
+  at:
+  - 8
+  - 14
   layer: 1
 - tile: 7180
-  at: [9, 14]
+  at:
+  - 9
+  - 14
   layer: 1
 - tile: 7181
-  at: [10, 14]
+  at:
+  - 10
+  - 14
   layer: 1
 - tile: 7182
-  at: [11, 14]
+  at:
+  - 11
+  - 14
   layer: 1
 - tile: 4077
-  at: [12, 14]
+  at:
+  - 12
+  - 14
   layer: 1
 - tile: 1489
-  at: [14, 14]
+  at:
+  - 14
+  - 14
   layer: 1
 - tile: 1489
-  at: [15, 14]
+  at:
+  - 15
+  - 14
   layer: 1
 - tile: 1489
-  at: [16, 14]
+  at:
+  - 16
+  - 14
   layer: 1
 - tile: 1489
-  at: [17, 14]
+  at:
+  - 17
+  - 14
   layer: 1
 - tile: 1489
-  at: [18, 14]
+  at:
+  - 18
+  - 14
   layer: 1
 - tile: 1489
-  at: [19, 14]
+  at:
+  - 19
+  - 14
   layer: 1
 - tile: 7188
-  at: [9, 15]
+  at:
+  - 9
+  - 15
   layer: 1
 - tile: 7189
-  at: [10, 15]
+  at:
+  - 10
+  - 15
   layer: 1
 - tile: 7190
-  at: [11, 15]
+  at:
+  - 11
+  - 15
   layer: 1
 - tile: 6027
-  at: [4, 2]
+  at:
+  - 4
+  - 2
   layer: 2
 - tile: 6028
-  at: [5, 2]
+  at:
+  - 5
+  - 2
   layer: 2
 - tile: 5847
-  at: [11, 2]
+  at:
+  - 11
+  - 2
   layer: 2
 - tile: 2271
-  at: [1, 4]
+  at:
+  - 1
+  - 4
   layer: 2
 - tile: 4060
-  at: [2, 4]
+  at:
+  - 2
+  - 4
   layer: 2
 - tile: 4060
-  at: [19, 5]
+  at:
+  - 19
+  - 5
   layer: 2
 - tile: 2470
-  at: [1, 7]
+  at:
+  - 1
+  - 7
   layer: 2
 - tile: 5358
-  at: [2, 8]
+  at:
+  - 2
+  - 8
   layer: 2
 - tile: 5359
-  at: [3, 8]
+  at:
+  - 3
+  - 8
   layer: 2
 - tile: 7875
-  at: [14, 9]
+  at:
+  - 14
+  - 9
   layer: 2
 - tile: 7876
-  at: [15, 9]
+  at:
+  - 15
+  - 9
   layer: 2
 - tile: 7877
-  at: [16, 9]
+  at:
+  - 16
+  - 9
   layer: 2
 - tile: 2247
-  at: [19, 9]
+  at:
+  - 19
+  - 9
   layer: 2
 - tile: 4822
-  at: [1, 10]
+  at:
+  - 1
+  - 10
   layer: 2
 - tile: 1176
-  at: [14, 10]
+  at:
+  - 14
+  - 10
   layer: 2
 - tile: 1176
-  at: [15, 10]
+  at:
+  - 15
+  - 10
   layer: 2
 - tile: 1176
-  at: [16, 10]
+  at:
+  - 16
+  - 10
   layer: 2
 - tile: 3305
-  at: [4, 11]
+  at:
+  - 4
+  - 11
   layer: 2
 - tile: 5431
-  at: [6, 11]
+  at:
+  - 6
+  - 11
   layer: 2
 - tile: 5415
-  at: [18, 11]
+  at:
+  - 18
+  - 11
   layer: 2
 - tile: 3428
-  at: [14, 12]
+  at:
+  - 14
+  - 12
   layer: 2
 - tile: 4528
-  at: [15, 12]
+  at:
+  - 15
+  - 12
   layer: 2
 - tile: 5716
-  at: [8, 14]
+  at:
+  - 8
+  - 14
   layer: 2
 events:
 - type: exit
   name: Exit West
-  at: [9, 15]
+  at:
+  - 9
+  - 15
   link: FL_PC
-  arrive: [10, 14, up]
+  arrive:
+  - 10
+  - 14
+  - up
 - type: exit
   name: Exit Center
-  at: [10, 15]
+  at:
+  - 10
+  - 15
   link: FL_PC
-  arrive: [10, 14, up]
+  arrive:
+  - 10
+  - 14
+  - up
 - type: exit
   name: Exit East
-  at: [11, 15]
+  at:
+  - 11
+  - 15
   link: FL_PC
-  arrive: [10, 14, up]
+  arrive:
+  - 10
+  - 14
+  - up
 - type: event
   name: Accord Broadcast Screen
-  at: [14, 2]
+  at:
+  - 14
+  - 2
   pages:
   - trigger: action
     commands:
-    - {script: 'pbMessage(_INTL("ACCORD BROADCAST — Ferrow''s Landing Harbour: Coastal ferry schedules steady. Professor Larch''s Tidewatch Station sits along the
-        west headland."))'}
+    - script: 'pbMessage(_INTL("ACCORD BROADCAST — Ferrow''s Landing Harbour: Coastal ferry schedules steady. Professor Larch''s
+        Tidewatch Station sits along the west headland."))'
 - type: event
   name: Wardens Circular Board
-  at: [4, 12]
+  at:
+  - 4
+  - 12
   pages:
   - trigger: action
     commands:
-    - {script: 'pbMessage(_INTL("WARDENS'' CIRCULAR — Ferrow''s Landing: North road leads through Gossamer Wood to Briarwick. Heal your partner and grab Potions at
-        the Mart before leaving town!"))'}
+    - script: 'pbMessage(_INTL("WARDENS'' CIRCULAR — Ferrow''s Landing: North road leads through Gossamer Wood to Briarwick.
+        Heal your partner and grab Potions at the Mart before leaving town!"))'
 - type: event
   name: Guest Rest Bench
-  at: [14, 10]
+  at:
+  - 14
+  - 10
   pages:
   - trigger: action
     commands:
-    - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
-        \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
+    - script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n \
+        \ pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"\
+        ))\nend"
 - type: event
   name: Guest Rest Bench East
-  at: [15, 10]
+  at:
+  - 15
+  - 10
   pages:
   - trigger: action
     commands:
-    - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
-        \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
+    - script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n \
+        \ pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"\
+        ))\nend"
 - type: event
   name: Trainer at PC
   pages:
-  - commands: ['Trainer: They put a weather chime on our Center door last week too. Mine rings "gale warning" every time I come in. I KNOW, door.']
+  - commands:
+    - 'Trainer: They put a weather chime on our Center door last week too. Mine rings "gale warning" every time I come in.
+      I KNOW, door.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 17, dir: down}
-  at: [12, 8]
+    graphic:
+      sprite: NPC 17
+      dir: down
+  at:
+  - 12
+  - 8
 - type: event
   name: Harbour Deckhand
-  at: [17, 8]
+  at:
+  - 17
+  - 8
   pages:
-  - graphic: {sprite: NPC 20, dir: left}
+  - graphic:
+      sprite: NPC 20
+      dir: left
     trigger: action
     move: fixed
-    commands: ['Deckhand: Pull up by the timber hearth after a salty crossing — best oak floor in Elowen''s south harbour.']
+    commands:
+    - 'Deckhand: Pull up by the timber hearth after a salty crossing — best oak floor in Elowen''s south harbour.'
 take_events:
 - template: pokecenter
   name: Nurse
-  at: [6, 4]
-  replace_text: {'\rHello, and welcome to the Pokémon Center.': '\rWelcome! We heal Pokémon for free. We can''t do anything about feelings, but there''s tea.'}
+  at:
+  - 6
+  - 4
+  replace_text:
+    \rHello, and welcome to the Pokémon Center.: \rWelcome! We heal Pokémon for free. We can't do anything about feelings,
+      but there's tea.
   prepend:
   - if: $player.party_count == 0
     then:
     - \rOh, you don't have one yet! Come back when you do. I'll act surprised.
-    - {exit: true}
+    - exit: true
 - template: pokecenter
   name: Healing balls
-  at: [5, 4]
+  at:
+  - 5
+  - 4
 - template: pokecenter
   name: PC
-  at: [11, 3]
+  at:
+  - 11
+  - 3
 - template: pokecenter
   name: Town Map, size(2,1)
-  at: [17, 2]
+  at:
+  - 17
+  - 2
 parent: 100
 ---
 id: 102
@@ -1674,8 +2757,15 @@ name: Ferrow's Landing Mart
 parent: 100
 bgm: Poke Mart
 metadata:
-  MapPosition: [0, 14, 26]
-tone: [8, 3, -10, 0]
+  MapPosition:
+  - 0
+  - 14
+  - 26
+tone:
+- 8
+- 3
+- -10
+- 0
 biome: interior
 palette: interior
 map: '....................
@@ -1713,745 +2803,1229 @@ map: '....................
   '
 tiles:
 - tile: 5533
-  at: [2, 2]
+  at:
+  - 2
+  - 2
   layer: 0
 - tile: 5534
-  at: [3, 2]
+  at:
+  - 3
+  - 2
   layer: 0
 - tile: 5534
-  at: [4, 2]
+  at:
+  - 4
+  - 2
   layer: 0
 - tile: 5534
-  at: [5, 2]
+  at:
+  - 5
+  - 2
   layer: 0
 - tile: 5534
-  at: [6, 2]
+  at:
+  - 6
+  - 2
   layer: 0
 - tile: 5534
-  at: [7, 2]
+  at:
+  - 7
+  - 2
   layer: 0
 - tile: 5534
-  at: [8, 2]
+  at:
+  - 8
+  - 2
   layer: 0
 - tile: 5534
-  at: [9, 2]
+  at:
+  - 9
+  - 2
   layer: 0
 - tile: 5534
-  at: [10, 2]
+  at:
+  - 10
+  - 2
   layer: 0
 - tile: 5534
-  at: [11, 2]
+  at:
+  - 11
+  - 2
   layer: 0
 - tile: 5534
-  at: [12, 2]
+  at:
+  - 12
+  - 2
   layer: 0
 - tile: 5534
-  at: [13, 2]
+  at:
+  - 13
+  - 2
   layer: 0
 - tile: 5534
-  at: [14, 2]
+  at:
+  - 14
+  - 2
   layer: 0
 - tile: 5535
-  at: [15, 2]
+  at:
+  - 15
+  - 2
   layer: 0
 - tile: 5541
-  at: [2, 3]
+  at:
+  - 2
+  - 3
   layer: 0
 - tile: 5563
-  at: [3, 3]
+  at:
+  - 3
+  - 3
   layer: 0
 - tile: 5560
-  at: [4, 3]
+  at:
+  - 4
+  - 3
   layer: 0
 - tile: 5547
-  at: [5, 3]
+  at:
+  - 5
+  - 3
   layer: 0
 - tile: 5547
-  at: [6, 3]
+  at:
+  - 6
+  - 3
   layer: 0
 - tile: 5544
-  at: [7, 3]
+  at:
+  - 7
+  - 3
   layer: 0
 - tile: 5547
-  at: [8, 3]
+  at:
+  - 8
+  - 3
   layer: 0
 - tile: 5547
-  at: [9, 3]
+  at:
+  - 9
+  - 3
   layer: 0
 - tile: 5547
-  at: [10, 3]
+  at:
+  - 10
+  - 3
   layer: 0
 - tile: 5547
-  at: [11, 3]
+  at:
+  - 11
+  - 3
   layer: 0
 - tile: 5544
-  at: [12, 3]
+  at:
+  - 12
+  - 3
   layer: 0
 - tile: 5547
-  at: [13, 3]
+  at:
+  - 13
+  - 3
   layer: 0
 - tile: 5564
-  at: [14, 3]
+  at:
+  - 14
+  - 3
   layer: 0
 - tile: 5561
-  at: [15, 3]
+  at:
+  - 15
+  - 3
   layer: 0
 - tile: 5535
-  at: [16, 3]
+  at:
+  - 16
+  - 3
   layer: 0
 - tile: 5541
-  at: [2, 4]
+  at:
+  - 2
+  - 4
   layer: 0
 - tile: 5571
-  at: [3, 4]
+  at:
+  - 3
+  - 4
   layer: 0
 - tile: 5568
-  at: [4, 4]
+  at:
+  - 4
+  - 4
   layer: 0
 - tile: 5555
-  at: [5, 4]
+  at:
+  - 5
+  - 4
   layer: 0
 - tile: 5555
-  at: [6, 4]
+  at:
+  - 6
+  - 4
   layer: 0
 - tile: 5552
-  at: [7, 4]
+  at:
+  - 7
+  - 4
   layer: 0
 - tile: 5555
-  at: [8, 4]
+  at:
+  - 8
+  - 4
   layer: 0
 - tile: 5555
-  at: [9, 4]
+  at:
+  - 9
+  - 4
   layer: 0
 - tile: 5555
-  at: [10, 4]
+  at:
+  - 10
+  - 4
   layer: 0
 - tile: 5555
-  at: [11, 4]
+  at:
+  - 11
+  - 4
   layer: 0
 - tile: 5552
-  at: [12, 4]
+  at:
+  - 12
+  - 4
   layer: 0
 - tile: 5555
-  at: [13, 4]
+  at:
+  - 13
+  - 4
   layer: 0
 - tile: 5555
-  at: [14, 4]
+  at:
+  - 14
+  - 4
   layer: 0
 - tile: 5564
-  at: [15, 4]
+  at:
+  - 15
+  - 4
   layer: 0
 - tile: 5543
-  at: [16, 4]
+  at:
+  - 16
+  - 4
   layer: 0
 - tile: 5541
-  at: [2, 5]
+  at:
+  - 2
+  - 5
   layer: 0
 - tile: 5352
-  at: [3, 5]
+  at:
+  - 3
+  - 5
   layer: 0
 - tile: 5354
-  at: [4, 5]
+  at:
+  - 4
+  - 5
   layer: 0
 - tile: 5355
-  at: [5, 5]
+  at:
+  - 5
+  - 5
   layer: 0
 - tile: 5353
-  at: [6, 5]
+  at:
+  - 6
+  - 5
   layer: 0
 - tile: 5354
-  at: [7, 5]
+  at:
+  - 7
+  - 5
   layer: 0
 - tile: 5355
-  at: [8, 5]
+  at:
+  - 8
+  - 5
   layer: 0
 - tile: 5353
-  at: [9, 5]
+  at:
+  - 9
+  - 5
   layer: 0
 - tile: 5354
-  at: [10, 5]
+  at:
+  - 10
+  - 5
   layer: 0
 - tile: 5355
-  at: [11, 5]
+  at:
+  - 11
+  - 5
   layer: 0
 - tile: 5353
-  at: [12, 5]
+  at:
+  - 12
+  - 5
   layer: 0
 - tile: 5354
-  at: [13, 5]
+  at:
+  - 13
+  - 5
   layer: 0
 - tile: 5355
-  at: [14, 5]
+  at:
+  - 14
+  - 5
   layer: 0
 - tile: 5571
-  at: [15, 5]
+  at:
+  - 15
+  - 5
   layer: 0
 - tile: 5543
-  at: [16, 5]
+  at:
+  - 16
+  - 5
   layer: 0
 - tile: 5541
-  at: [2, 6]
+  at:
+  - 2
+  - 6
   layer: 0
 - tile: 5360
-  at: [3, 6]
+  at:
+  - 3
+  - 6
   layer: 0
 - tile: 5362
-  at: [4, 6]
+  at:
+  - 4
+  - 6
   layer: 0
 - tile: 5363
-  at: [5, 6]
+  at:
+  - 5
+  - 6
   layer: 0
 - tile: 5361
-  at: [6, 6]
+  at:
+  - 6
+  - 6
   layer: 0
 - tile: 5362
-  at: [7, 6]
+  at:
+  - 7
+  - 6
   layer: 0
 - tile: 5363
-  at: [8, 6]
+  at:
+  - 8
+  - 6
   layer: 0
 - tile: 5361
-  at: [9, 6]
+  at:
+  - 9
+  - 6
   layer: 0
 - tile: 5362
-  at: [10, 6]
+  at:
+  - 10
+  - 6
   layer: 0
 - tile: 5363
-  at: [11, 6]
+  at:
+  - 11
+  - 6
   layer: 0
 - tile: 5361
-  at: [12, 6]
+  at:
+  - 12
+  - 6
   layer: 0
 - tile: 5362
-  at: [13, 6]
+  at:
+  - 13
+  - 6
   layer: 0
 - tile: 5363
-  at: [14, 6]
+  at:
+  - 14
+  - 6
   layer: 0
 - tile: 5353
-  at: [15, 6]
+  at:
+  - 15
+  - 6
   layer: 0
 - tile: 5543
-  at: [16, 6]
+  at:
+  - 16
+  - 6
   layer: 0
 - tile: 5541
-  at: [2, 7]
+  at:
+  - 2
+  - 7
   layer: 0
 - tile: 5360
-  at: [3, 7]
+  at:
+  - 3
+  - 7
   layer: 0
 - tile: 5362
-  at: [4, 7]
+  at:
+  - 4
+  - 7
   layer: 0
 - tile: 5363
-  at: [5, 7]
+  at:
+  - 5
+  - 7
   layer: 0
 - tile: 5361
-  at: [6, 7]
+  at:
+  - 6
+  - 7
   layer: 0
 - tile: 5362
-  at: [7, 7]
+  at:
+  - 7
+  - 7
   layer: 0
 - tile: 5363
-  at: [8, 7]
+  at:
+  - 8
+  - 7
   layer: 0
 - tile: 5361
-  at: [9, 7]
+  at:
+  - 9
+  - 7
   layer: 0
 - tile: 5362
-  at: [10, 7]
+  at:
+  - 10
+  - 7
   layer: 0
 - tile: 5363
-  at: [11, 7]
+  at:
+  - 11
+  - 7
   layer: 0
 - tile: 5361
-  at: [12, 7]
+  at:
+  - 12
+  - 7
   layer: 0
 - tile: 5362
-  at: [13, 7]
+  at:
+  - 13
+  - 7
   layer: 0
 - tile: 5363
-  at: [14, 7]
+  at:
+  - 14
+  - 7
   layer: 0
 - tile: 5361
-  at: [15, 7]
+  at:
+  - 15
+  - 7
   layer: 0
 - tile: 5543
-  at: [16, 7]
+  at:
+  - 16
+  - 7
   layer: 0
 - tile: 5541
-  at: [2, 8]
+  at:
+  - 2
+  - 8
   layer: 0
 - tile: 5360
-  at: [3, 8]
+  at:
+  - 3
+  - 8
   layer: 0
 - tile: 5362
-  at: [4, 8]
+  at:
+  - 4
+  - 8
   layer: 0
 - tile: 5363
-  at: [5, 8]
+  at:
+  - 5
+  - 8
   layer: 0
 - tile: 5361
-  at: [6, 8]
+  at:
+  - 6
+  - 8
   layer: 0
 - tile: 5362
-  at: [7, 8]
+  at:
+  - 7
+  - 8
   layer: 0
 - tile: 5363
-  at: [8, 8]
+  at:
+  - 8
+  - 8
   layer: 0
 - tile: 5361
-  at: [9, 8]
+  at:
+  - 9
+  - 8
   layer: 0
 - tile: 5362
-  at: [10, 8]
+  at:
+  - 10
+  - 8
   layer: 0
 - tile: 5363
-  at: [11, 8]
+  at:
+  - 11
+  - 8
   layer: 0
 - tile: 5361
-  at: [12, 8]
+  at:
+  - 12
+  - 8
   layer: 0
 - tile: 5362
-  at: [13, 8]
+  at:
+  - 13
+  - 8
   layer: 0
 - tile: 5363
-  at: [14, 8]
+  at:
+  - 14
+  - 8
   layer: 0
 - tile: 5361
-  at: [15, 8]
+  at:
+  - 15
+  - 8
   layer: 0
 - tile: 5543
-  at: [16, 8]
+  at:
+  - 16
+  - 8
   layer: 0
 - tile: 5541
-  at: [2, 9]
+  at:
+  - 2
+  - 9
   layer: 0
 - tile: 5360
-  at: [3, 9]
+  at:
+  - 3
+  - 9
   layer: 0
 - tile: 5362
-  at: [4, 9]
+  at:
+  - 4
+  - 9
   layer: 0
 - tile: 5363
-  at: [5, 9]
+  at:
+  - 5
+  - 9
   layer: 0
 - tile: 5361
-  at: [6, 9]
+  at:
+  - 6
+  - 9
   layer: 0
 - tile: 5362
-  at: [7, 9]
+  at:
+  - 7
+  - 9
   layer: 0
 - tile: 5363
-  at: [8, 9]
+  at:
+  - 8
+  - 9
   layer: 0
 - tile: 5361
-  at: [9, 9]
+  at:
+  - 9
+  - 9
   layer: 0
 - tile: 5362
-  at: [10, 9]
+  at:
+  - 10
+  - 9
   layer: 0
 - tile: 5363
-  at: [11, 9]
+  at:
+  - 11
+  - 9
   layer: 0
 - tile: 5361
-  at: [12, 9]
+  at:
+  - 12
+  - 9
   layer: 0
 - tile: 5362
-  at: [13, 9]
+  at:
+  - 13
+  - 9
   layer: 0
 - tile: 5363
-  at: [14, 9]
+  at:
+  - 14
+  - 9
   layer: 0
 - tile: 5361
-  at: [15, 9]
+  at:
+  - 15
+  - 9
   layer: 0
 - tile: 5543
-  at: [16, 9]
+  at:
+  - 16
+  - 9
   layer: 0
 - tile: 5541
-  at: [2, 10]
+  at:
+  - 2
+  - 10
   layer: 0
 - tile: 5360
-  at: [3, 10]
+  at:
+  - 3
+  - 10
   layer: 0
 - tile: 5362
-  at: [4, 10]
+  at:
+  - 4
+  - 10
   layer: 0
 - tile: 5363
-  at: [5, 10]
+  at:
+  - 5
+  - 10
   layer: 0
 - tile: 5361
-  at: [6, 10]
+  at:
+  - 6
+  - 10
   layer: 0
 - tile: 5362
-  at: [7, 10]
+  at:
+  - 7
+  - 10
   layer: 0
 - tile: 5363
-  at: [8, 10]
+  at:
+  - 8
+  - 10
   layer: 0
 - tile: 5361
-  at: [9, 10]
+  at:
+  - 9
+  - 10
   layer: 0
 - tile: 5362
-  at: [10, 10]
+  at:
+  - 10
+  - 10
   layer: 0
 - tile: 5363
-  at: [11, 10]
+  at:
+  - 11
+  - 10
   layer: 0
 - tile: 5361
-  at: [12, 10]
+  at:
+  - 12
+  - 10
   layer: 0
 - tile: 5362
-  at: [13, 10]
+  at:
+  - 13
+  - 10
   layer: 0
 - tile: 5363
-  at: [14, 10]
+  at:
+  - 14
+  - 10
   layer: 0
 - tile: 5361
-  at: [15, 10]
+  at:
+  - 15
+  - 10
   layer: 0
 - tile: 5543
-  at: [16, 10]
+  at:
+  - 16
+  - 10
   layer: 0
 - tile: 5549
-  at: [2, 11]
+  at:
+  - 2
+  - 11
   layer: 0
 - tile: 5550
-  at: [3, 11]
+  at:
+  - 3
+  - 11
   layer: 0
 - tile: 5554
-  at: [4, 11]
+  at:
+  - 4
+  - 11
   layer: 0
 - tile: 5360
-  at: [5, 11]
+  at:
+  - 5
+  - 11
   layer: 0
 - tile: 5361
-  at: [6, 11]
+  at:
+  - 6
+  - 11
   layer: 0
 - tile: 1152
-  at: [7, 11]
+  at:
+  - 7
+  - 11
   layer: 0
 - tile: 1153
-  at: [8, 11]
+  at:
+  - 8
+  - 11
   layer: 0
 - tile: 1154
-  at: [9, 11]
+  at:
+  - 9
+  - 11
   layer: 0
 - tile: 5362
-  at: [10, 11]
+  at:
+  - 10
+  - 11
   layer: 0
 - tile: 5363
-  at: [11, 11]
+  at:
+  - 11
+  - 11
   layer: 0
 - tile: 5361
-  at: [12, 11]
+  at:
+  - 12
+  - 11
   layer: 0
 - tile: 5362
-  at: [13, 11]
+  at:
+  - 13
+  - 11
   layer: 0
 - tile: 5553
-  at: [14, 11]
+  at:
+  - 14
+  - 11
   layer: 0
 - tile: 5550
-  at: [15, 11]
+  at:
+  - 15
+  - 11
   layer: 0
 - tile: 5551
-  at: [16, 11]
+  at:
+  - 16
+  - 11
   layer: 0
 - tile: 5549
-  at: [4, 12]
+  at:
+  - 4
+  - 12
   layer: 0
 - tile: 5550
-  at: [5, 12]
+  at:
+  - 5
+  - 12
   layer: 0
 - tile: 5554
-  at: [6, 12]
+  at:
+  - 6
+  - 12
   layer: 0
 - tile: 1160
-  at: [7, 12]
+  at:
+  - 7
+  - 12
   layer: 0
 - tile: 1161
-  at: [8, 12]
+  at:
+  - 8
+  - 12
   layer: 0
 - tile: 1162
-  at: [9, 12]
+  at:
+  - 9
+  - 12
   layer: 0
 - tile: 5553
-  at: [10, 12]
+  at:
+  - 10
+  - 12
   layer: 0
 - tile: 5550
-  at: [11, 12]
+  at:
+  - 11
+  - 12
   layer: 0
 - tile: 5550
-  at: [12, 12]
+  at:
+  - 12
+  - 12
   layer: 0
 - tile: 5550
-  at: [13, 12]
+  at:
+  - 13
+  - 12
   layer: 0
 - tile: 5551
-  at: [14, 12]
+  at:
+  - 14
+  - 12
   layer: 0
 - tile: 5549
-  at: [6, 13]
+  at:
+  - 6
+  - 13
   layer: 0
 - tile: 5550
-  at: [7, 13]
+  at:
+  - 7
+  - 13
   layer: 0
 - tile: 5550
-  at: [8, 13]
+  at:
+  - 8
+  - 13
   layer: 0
 - tile: 5550
-  at: [9, 13]
+  at:
+  - 9
+  - 13
   layer: 0
 - tile: 5551
-  at: [10, 13]
+  at:
+  - 10
+  - 13
   layer: 0
 - tile: 3429
-  at: [8, 3]
+  at:
+  - 8
+  - 3
   layer: 1
 - tile: 3430
-  at: [9, 3]
+  at:
+  - 9
+  - 3
   layer: 1
 - tile: 3431
-  at: [10, 3]
+  at:
+  - 10
+  - 3
   layer: 1
 - tile: 4066
-  at: [5, 5]
+  at:
+  - 5
+  - 5
   layer: 1
 - tile: 5658
-  at: [6, 5]
+  at:
+  - 6
+  - 5
   layer: 1
 - tile: 5664
-  at: [3, 6]
+  at:
+  - 3
+  - 6
   layer: 1
 - tile: 5665
-  at: [4, 6]
+  at:
+  - 4
+  - 6
   layer: 1
 - tile: 5665
-  at: [5, 6]
+  at:
+  - 5
+  - 6
   layer: 1
 - tile: 5666
-  at: [6, 6]
+  at:
+  - 6
+  - 6
   layer: 1
 - tile: 2764
-  at: [9, 6]
+  at:
+  - 9
+  - 6
   layer: 1
 - tile: 2765
-  at: [10, 6]
+  at:
+  - 10
+  - 6
   layer: 1
 - tile: 2764
-  at: [12, 6]
+  at:
+  - 12
+  - 6
   layer: 1
 - tile: 2765
-  at: [13, 6]
+  at:
+  - 13
+  - 6
   layer: 1
 - tile: 5411
-  at: [7, 7]
+  at:
+  - 7
+  - 7
   layer: 1
 - tile: 5412
-  at: [8, 7]
+  at:
+  - 8
+  - 7
   layer: 1
 - tile: 5412
-  at: [9, 7]
+  at:
+  - 9
+  - 7
   layer: 1
 - tile: 5412
-  at: [10, 7]
+  at:
+  - 10
+  - 7
   layer: 1
 - tile: 5413
-  at: [11, 7]
+  at:
+  - 11
+  - 7
   layer: 1
 - tile: 4830
-  at: [14, 7]
+  at:
+  - 14
+  - 7
   layer: 1
 - tile: 5419
-  at: [7, 8]
+  at:
+  - 7
+  - 8
   layer: 1
 - tile: 5420
-  at: [8, 8]
+  at:
+  - 8
+  - 8
   layer: 1
 - tile: 5420
-  at: [9, 8]
+  at:
+  - 9
+  - 8
   layer: 1
 - tile: 5420
-  at: [10, 8]
+  at:
+  - 10
+  - 8
   layer: 1
 - tile: 5421
-  at: [11, 8]
+  at:
+  - 11
+  - 8
   layer: 1
 - tile: 2780
-  at: [4, 9]
+  at:
+  - 4
+  - 9
   layer: 1
 - tile: 2781
-  at: [5, 9]
+  at:
+  - 5
+  - 9
   layer: 1
 - tile: 5419
-  at: [7, 9]
+  at:
+  - 7
+  - 9
   layer: 1
 - tile: 5420
-  at: [8, 9]
+  at:
+  - 8
+  - 9
   layer: 1
 - tile: 5420
-  at: [9, 9]
+  at:
+  - 9
+  - 9
   layer: 1
 - tile: 5420
-  at: [10, 9]
+  at:
+  - 10
+  - 9
   layer: 1
 - tile: 5421
-  at: [11, 9]
+  at:
+  - 11
+  - 9
   layer: 1
 - tile: 2728
-  at: [12, 9]
+  at:
+  - 12
+  - 9
   layer: 1
 - tile: 2729
-  at: [13, 9]
+  at:
+  - 13
+  - 9
   layer: 1
 - tile: 4831
-  at: [14, 9]
+  at:
+  - 14
+  - 9
   layer: 1
 - tile: 5439
-  at: [3, 10]
+  at:
+  - 3
+  - 10
   layer: 1
 - tile: 4101
-  at: [6, 10]
+  at:
+  - 6
+  - 10
   layer: 1
 - tile: 5427
-  at: [7, 10]
+  at:
+  - 7
+  - 10
   layer: 1
 - tile: 5428
-  at: [8, 10]
+  at:
+  - 8
+  - 10
   layer: 1
 - tile: 5428
-  at: [9, 10]
+  at:
+  - 9
+  - 10
   layer: 1
 - tile: 5428
-  at: [10, 10]
+  at:
+  - 10
+  - 10
   layer: 1
 - tile: 5429
-  at: [11, 10]
+  at:
+  - 11
+  - 10
   layer: 1
 - tile: 5423
-  at: [14, 10]
+  at:
+  - 14
+  - 10
   layer: 1
 - tile: 3391
-  at: [10, 11]
+  at:
+  - 10
+  - 11
   layer: 1
 - tile: 4178
-  at: [12, 11]
+  at:
+  - 12
+  - 11
   layer: 1
 - tile: 4179
-  at: [13, 11]
+  at:
+  - 13
+  - 11
   layer: 1
 - tile: 5512
-  at: [7, 12]
+  at:
+  - 7
+  - 12
   layer: 1
 - tile: 5513
-  at: [8, 12]
+  at:
+  - 8
+  - 12
   layer: 1
 - tile: 5514
-  at: [9, 12]
+  at:
+  - 9
+  - 12
   layer: 1
 - tile: 4058
-  at: [5, 4]
+  at:
+  - 5
+  - 4
   layer: 2
 - tile: 4059
-  at: [6, 4]
+  at:
+  - 6
+  - 4
   layer: 2
 - tile: 2748
-  at: [9, 4]
+  at:
+  - 9
+  - 4
   layer: 2
 - tile: 2749
-  at: [10, 4]
+  at:
+  - 10
+  - 4
   layer: 2
 - tile: 2748
-  at: [12, 4]
+  at:
+  - 12
+  - 4
   layer: 2
 - tile: 2749
-  at: [13, 4]
+  at:
+  - 13
+  - 4
   layer: 2
 - tile: 2756
-  at: [9, 5]
+  at:
+  - 9
+  - 5
   layer: 2
 - tile: 2757
-  at: [10, 5]
+  at:
+  - 10
+  - 5
   layer: 2
 - tile: 2756
-  at: [12, 5]
+  at:
+  - 12
+  - 5
   layer: 2
 - tile: 2757
-  at: [13, 5]
+  at:
+  - 13
+  - 5
   layer: 2
 - tile: 4822
-  at: [14, 6]
+  at:
+  - 14
+  - 6
   layer: 2
 - tile: 2772
-  at: [4, 8]
+  at:
+  - 4
+  - 8
   layer: 2
 - tile: 2773
-  at: [5, 8]
+  at:
+  - 5
+  - 8
   layer: 2
 - tile: 2720
-  at: [8, 8]
+  at:
+  - 8
+  - 8
   layer: 2
 - tile: 2721
-  at: [9, 8]
+  at:
+  - 9
+  - 8
   layer: 2
 - tile: 2720
-  at: [12, 8]
+  at:
+  - 12
+  - 8
   layer: 2
 - tile: 2721
-  at: [13, 8]
+  at:
+  - 13
+  - 8
   layer: 2
 - tile: 4823
-  at: [14, 8]
+  at:
+  - 14
+  - 8
   layer: 2
 - tile: 5431
-  at: [3, 9]
+  at:
+  - 3
+  - 9
   layer: 2
 - tile: 2728
-  at: [8, 9]
+  at:
+  - 8
+  - 9
   layer: 2
 - tile: 2729
-  at: [9, 9]
+  at:
+  - 9
+  - 9
   layer: 2
 - tile: 5415
-  at: [14, 9]
+  at:
+  - 14
+  - 9
   layer: 2
 - tile: 4170
-  at: [12, 10]
+  at:
+  - 12
+  - 10
   layer: 2
 - tile: 4171
-  at: [13, 10]
+  at:
+  - 13
+  - 10
   layer: 2
 events:
 - type: exit
-  at: [8, 12]
+  at:
+  - 8
+  - 12
   link: FL_MART
 - type: event
   name: Shopper
   pages:
-  - commands: ['Shopper: Synthetic Seeds, a copper each. I bought six. I have not planted them. I look at them.']
+  - commands:
+    - 'Shopper: Synthetic Seeds, a copper each. I bought six. I have not planted them. I look at them.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 24, dir: up}
-  at: [10, 10]
+    graphic:
+      sprite: NPC 24
+      dir: up
+  at:
+  - 10
+  - 10
 take_events:
 - template: mart
   name: Mart
-  at: [4, 5]
+  at:
+  - 4
+  - 5
   prepend:
   - if: pfm?(:fellowship_off) && !pfm?(:fellowship_on)
     then:
     - 'Mart Clerk: Want me to switch that card on? ...Signed by WHO?'
-    - anim: [0, 3]
-    - {script: pfm_money(3000)}
-    - {script: 'pfm_set(:fellowship_on)'}
+    - anim:
+      - 0
+      - 3
+    - script: pfm_money(3000)
+    - script: pfm_set(:fellowship_on)
   - if: '!pfm?(:fl_mart_hi)'
     then:
-    - 'Mart Clerk: Potions, Poké Balls, Synthetic Seeds. The Seeds are new. Meridian grows them in a lab. Don''t plant one. A man planted one. We don''t talk about
-      his garden.'
-    - {script: 'pfm_set(:fl_mart_hi)'}
-
+    - 'Mart Clerk: Potions, Poké Balls, Synthetic Seeds. The Seeds are new. Meridian grows them in a lab. Don''t plant one.
+      A man planted one. We don''t talk about his garden.'
+    - script: pfm_set(:fl_mart_hi)
 ---
 id: 103
 name: Larch Research Station
@@ -2459,111 +4033,176 @@ parent: 100
 bgm: Lab
 metadata:
   Name: Larch Research Station
-  MapPosition: [0, 14, 26]
-tone: [12, 6, -10, 0]
+  MapPosition:
+  - 0
+  - 14
+  - 26
+tone:
+- 12
+- 6
+- -10
+- 0
 biome: interior
 tileset: 34
 raw: data/raw/103.npy
 events:
 - type: exit
-  at: [14, 15]
+  at:
+  - 14
+  - 15
   link: FL_LAB
 - type: event
   name: Professor Larch
   pages:
-  - commands: ['\pf[LARCH,neutral]Larch: Customs first, child. Meridian gets cross if anyone skips the queue.']
+  - commands:
+    - '\pf[LARCH,neutral]Larch: Customs first, child. Meridian gets cross if anyone skips the queue.'
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_PROFESSOR, dir: up}
-    cond: {switch: LARCH_AT_TIDEWATCH}
+    graphic:
+      sprite: trainer_PROFESSOR
+      dir: up
+    cond:
+      switch: LARCH_AT_TIDEWATCH
   - commands:
-    - 'A cluttered station: tide charts, brass instruments, a stove with a blackened kettle. Juno is at a bench, labeling seed packets, back turned.'
-    - '\pf[LARCH,neutral,,Professor Larch]Larch: If that''s the kelp man, the answer is still yes, and I don''t care what he''s offering.'
+    - 'A cluttered station: tide charts, brass instruments, a stove with a blackened kettle. Juno is at a bench, labeling
+      seed packets, back turned.'
+    - '\pf[LARCH,neutral,,Professor Larch]Larch: If that''s the kelp man, the answer is still yes, and I don''t care what
+      he''s offering.'
     - move:
         who: Professor Larch
-        route: [turn_down]
+        route:
+        - turn_down
         wait: true
-    - {wait: 40}
+    - wait: 40
     - '\pf[LARCH,shocked,,Professor Larch]Larch: ...Oh.'
     - '\pf[LARCH,neutral,,Professor Larch]Larch: You''ve got her chin. Give me the letter.'
     - You hand over Mum's letter. Larch reads it.
-    - {wait: 90}
+    - wait: 90
     - She folds it very carefully and puts it on the bench.
     - '\pf[LARCH,sad,,Professor Larch]Larch: Last winter. And nobody told me until you were already on a boat.'
     - '\pf[LARCH,neutral,,Professor Larch]Larch: Your mother was the bravest coward I ever knew. Sit.'
     - Larch pours two cups from the kettle. The liquid is dark green.
     - '\pf[LARCH,neutral,,Professor Larch]Larch: Drink. It''s disgusting.'
-    - choices: [Drink it., Pretend to drink it., '...']
+    - choices:
+      - Drink it.
+      - Pretend to drink it.
+      - '...'
       branches:
-      - [It tastes like a harbor at low tide. You keep it down. Barely., '\pf[LARCH,happy,,Professor Larch]Larch: Ha! Nobody finishes the first one. Ines didn''t.']
-      - ['\pf[LARCH,deadpan,,Professor Larch]Larch: I''ve watched forty people pretend. You''re the worst at it.']
-      - ['\pf[LARCH,deadpan,,Professor Larch]Larch: It doesn''t get better if you stare at it. I''ve tried.']
+      - - It tastes like a harbor at low tide. You keep it down. Barely.
+        - '\pf[LARCH,happy,,Professor Larch]Larch: Ha! Nobody finishes the first one. Ines didn''t.'
+      - - '\pf[LARCH,deadpan,,Professor Larch]Larch: I''ve watched forty people pretend. You''re the worst at it.'
+      - - '\pf[LARCH,deadpan,,Professor Larch]Larch: It doesn''t get better if you stare at it. I''ve tried.'
       cancel: 3
-    - '\pf[LARCH,neutral,,Professor Larch]Larch: She told you nothing, I take it. "Go to Imelda." That''s Ines. Hand me a child and a mystery and die before I can
-      shout at her.'
+    - '\pf[LARCH,neutral,,Professor Larch]Larch: She told you nothing, I take it. "Go to Imelda." That''s Ines. Hand me a
+      child and a mystery and die before I can shout at her.'
     - '\pf[LARCH,neutral,,Professor Larch]Larch: Did they scan you at the dock?'
-    - choices: [Yes., It said NULL.]
+    - choices:
+      - Yes.
+      - It said NULL.
       branches:
-      - ['\pf[LARCH,angry,anger,Professor Larch]Larch: She wrote ONE instruction about that. ...Not your fault. What did it say?']
-      - ['\pf[LARCH,neutral,,Professor Larch]Larch: ...']
+      - - '\pf[LARCH,angry,anger,Professor Larch]Larch: She wrote ONE instruction about that. ...Not your fault. What did
+          it say?'
+      - - '\pf[LARCH,neutral,,Professor Larch]Larch: ...'
       cancel: 0
     - '\pf[LARCH,neutral,,Professor Larch]Larch: Null. Right. Well. That''s that, then.'
     - move:
         who: Juno
-        route: [turn_down]
+        route:
+        - turn_down
         wait: true
     - A seed packet slides off the bench.
     - '\pf[JUNO,shocked,,Juno]Juno: Professor, is this— are they— is this the ferry person?!'
-    - '\pf[LARCH,deadpan,,Professor Larch]Larch: This is \PN. \PN, this is Juno Hale, my assistant. She''ll tell you about larches now. I can''t stop her. Nobody
-      can.'
-    - '\pf[JUNO,happy,,Juno]Juno: Did you know larches are the only conifers that drop their needles? Every winter they look dead. They''re not!'
-    - '\pf[JUNO,happy,,Juno]Juno: They''re just letting go so they don''t snap. Professor says it''s the most sensible thing a tree''s ever done.'
+    - '\pf[LARCH,deadpan,,Professor Larch]Larch: This is \PN. \PN, this is Juno Hale, my assistant. She''ll tell you about
+      larches now. I can''t stop her. Nobody can.'
+    - '\pf[JUNO,happy,,Juno]Juno: Did you know larches are the only conifers that drop their needles? Every winter they look
+      dead. They''re not!'
+    - '\pf[JUNO,happy,,Juno]Juno: They''re just letting go so they don''t snap. Professor says it''s the most sensible thing
+      a tree''s ever done.'
     - '\pf[LARCH,deadpan,,Professor Larch]Larch: I said it once. In 296.'
-    - '\pf[LARCH,neutral,,Professor Larch]Larch: Right. You can''t walk Velmora with empty pockets. Come through to the Sanctuary. Both of you.'
+    - '\pf[LARCH,neutral,,Professor Larch]Larch: Right. You can''t walk Velmora with empty pockets. Come through to the Sanctuary.
+      Both of you.'
     - move:
         who: Professor Larch
-        route: [through_on, right, right, right, right, right, right, through_off, turn_down]
+        route:
+        - through_on
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - through_off
+        - turn_down
         wait: true
-    - {script: 'pfm_quest_done(:mums_letter)'}
-    - {script: 'pbSetSelfSwitch(%EV[Starter table]%, "A", true)'}
-    - selfswitch: [A, true]
+    - script: pfm_quest_done(:mums_letter)
+    - script: pbSetSelfSwitch(%EV[Starter table]%, "A", true)
+    - selfswitch:
+      - A
+      - true
     trigger: autorun
     move: fixed
-    graphic: {sprite: trainer_PROFESSOR, dir: up}
-    cond: {switch: PRO_SCANNED_NULL}
-  - commands: ['\pf[LARCH,neutral]Larch: Through here. The Sanctuary. Pick a partner, I''ve got kelp boiling.']
+    graphic:
+      sprite: trainer_PROFESSOR
+      dir: up
+    cond:
+      switch: PRO_SCANNED_NULL
+  - commands:
+    - '\pf[LARCH,neutral]Larch: Through here. The Sanctuary. Pick a partner, I''ve got kelp boiling.'
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_PROFESSOR, dir: down}
-    cond: {self: A}
-  - commands: ['\pf[LARCH,neutral]Larch: Look after that one. And mind Kestrel. He bites, but only when he''s frightened.']
+    graphic:
+      sprite: trainer_PROFESSOR
+      dir: down
+    cond:
+      self: A
+  - commands:
+    - '\pf[LARCH,neutral]Larch: Look after that one. And mind Kestrel. He bites, but only when he''s frightened.'
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_PROFESSOR, dir: down}
-    cond: {switch: CH1_STARTER_GOT}
-  - commands: ['\pf[LARCH,neutral]Larch: Lecture One. I''m numbering them. Sit down before you fall down.']
+    graphic:
+      sprite: trainer_PROFESSOR
+      dir: down
+    cond:
+      switch: CH1_STARTER_GOT
+  - commands:
+    - '\pf[LARCH,neutral]Larch: Lecture One. I''m numbering them. Sit down before you fall down.'
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_PROFESSOR, dir: down}
-    cond: {switch: CH1_ORCHARD_DONE}
-  at: [9, 6]
+    graphic:
+      sprite: trainer_PROFESSOR
+      dir: down
+    cond:
+      switch: CH1_ORCHARD_DONE
+  at:
+  - 9
+  - 6
 - type: event
   name: Juno
   pages:
-  - commands: ['\pf[JUNO,happy]Juno: Seed packets! Every one labelled! Mostly correctly!']
+  - commands:
+    - '\pf[JUNO,happy]Juno: Seed packets! Every one labelled! Mostly correctly!'
     trigger: action
     move: fixed
-    graphic: {sprite: JUNO, dir: up}
-  - commands: ['\pf[JUNO,happy]Juno: You''ve got a partner! I''ve got a partner! Everyone''s got a partner except the kettle!']
+    graphic:
+      sprite: JUNO
+      dir: up
+  - commands:
+    - '\pf[JUNO,happy]Juno: You''ve got a partner! I''ve got a partner! Everyone''s got a partner except the kettle!'
     trigger: action
     move: fixed
-    graphic: {sprite: JUNO, dir: down}
-    cond: {switch: CH1_STARTER_GOT}
+    graphic:
+      sprite: JUNO
+      dir: down
+    cond:
+      switch: CH1_STARTER_GOT
   - commands: []
     trigger: action
     move: fixed
-    cond: {switch: CH1_K1_DONE}
-  at: [8, 9]
+    cond:
+      switch: CH1_K1_DONE
+  at:
+  - 8
+  - 9
 - type: event
   name: Kestrel (loft)
   pages:
@@ -2574,56 +4213,77 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    cond: {switch: CH1_STARTER_GOT}
-  at: [13, 8]
+    cond:
+      switch: CH1_STARTER_GOT
+  at:
+  - 13
+  - 8
 - type: event
   name: Starter table
   pages:
-  - commands: ['Small Pokémon from every corner of the world, in pens and on perches. Better wait for the Professor.']
+  - commands:
+    - Small Pokémon from every corner of the world, in pens and on perches. Better wait for the Professor.
     trigger: action
     move: fixed
   - commands:
     - if: '!pfm?(:sanctuary_speech)'
       then:
-      - {script: 'pfm_set(:sanctuary_speech)'}
+      - script: pfm_set(:sanctuary_speech)
       - A glasshouse full of small Pokémon from every corner of the world, in pens and on perches.
-      - '\pf[LARCH,neutral,,Professor Larch]Larch: The Wayfarer Sanctuary. Twenty years of colleagues abroad sending me Pokémon that weren''t born here, so I could
-        watch how the Imprints take hold of them.'
-      - '\pf[LARCH,neutral,,Professor Larch]Larch: They all pick up a tint in a few weeks. Every one. I''ve never had one that didn''t.'
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: The Wayfarer Sanctuary. Twenty years of colleagues abroad sending me Pokémon
+        that weren''t born here, so I could watch how the Imprints take hold of them.'
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: They all pick up a tint in a few weeks. Every one. I''ve never had one
+        that didn''t.'
       - '\pf[LARCH,neutral,dots,Professor Larch]Larch: ...Never had one.'
-      - '\pf[LARCH,neutral,,Professor Larch]Larch: Pick a partner. Any of them. Take your time, it''s the only decision today I trust you with.'
-    - {script: "gens = (1..9).to_a\ng = pbMessage(_INTL(\"Which region's partners?\"), gens.map { |n| _INTL(\"Generation {1}\", n) }, -1)\nif g >= 0\n  gen = gens[g]\n\
-        \  lines = (0..2).map { |s| Prismfall::Rival.line(gen, s) }\n  names = lines.each_with_index.map { |l, i| [_INTL(\"Grass: \"), _INTL(\"Fire: \"), _INTL(\"\
-        Water: \")][i] + GameData::Species.get(l[0]).name }\n  s = pbMessage(_INTL(\"Pick a partner.\"), names + [_INTL(\"Back\")], 3)\n  if s >= 0 && s < 3 && pbAddPokemon(lines[s][0],\
-        \ 5)\n    Prismfall.record_starter($player.party[-1], gen: gen, slot: s)\n    pfm_set(:starter_picked)\n  end\nend\n"}
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Pick a partner. Any of them. Take your time, it''s the only decision today
+        I trust you with.'
+    - script: "gens = (1..9).to_a\ng = pbMessage(_INTL(\"Which region's partners?\"), gens.map { |n| _INTL(\"Generation {1}\"\
+        , n) }, -1)\nif g >= 0\n  gen = gens[g]\n  lines = (0..2).map { |s| Prismfall::Rival.line(gen, s) }\n  names = lines.each_with_index.map\
+        \ { |l, i| [_INTL(\"Grass: \"), _INTL(\"Fire: \"), _INTL(\"Water: \")][i] + GameData::Species.get(l[0]).name }\n \
+        \ s = pbMessage(_INTL(\"Pick a partner.\"), names + [_INTL(\"Back\")], 3)\n  if s >= 0 && s < 3 && pbAddPokemon(lines[s][0],\
+        \ 5)\n    Prismfall.record_starter($player.party[-1], gen: gen, slot: s)\n    pfm_set(:starter_picked)\n  end\nend\n"
     - if: '!pfm?(:starter_picked)'
       then:
       - '\pf[LARCH,neutral,,Professor Larch]Larch: Take your time. They''re not going anywhere. Most of them can''t.'
-      - {exit: true}
+      - exit: true
     - '\pf[LARCH,happy,,Professor Larch]Larch: Good. It liked you before you chose it. I was watching.'
-    - {script: $player.has_pokedex = true}
+    - script: $player.has_pokedex = true
     - \me[Key item get]\PN received the Pokédex!
     - Fitted with a Meridian Imprint Reader. Larch has put tape over half of it.
-    - {script: 'pfm_item(:POKEBALL, 10)'}
-    - '\pf[LARCH,neutral,,Professor Larch]Larch: And ten Poké Balls. Fill out a full team of six in the tall grass north of the lane whenever you''re ready.'
+    - script: pfm_item(:POKEBALL, 10)
+    - '\pf[LARCH,neutral,,Professor Larch]Larch: And ten Poké Balls. Fill out a full team of six in the tall grass north of
+      the lane whenever you''re ready.'
     - '\pf[JUNO,happy,,Juno]Juno: Oh, I don''t need one from the table — I brought my own partner from Uncle Rowan''s garden!'
     - move:
         who: Juno
-        route: [right, right, turn_up, wait 10, face_player]
+        route:
+        - right
+        - right
+        - turn_up
+        - wait 10
+        - face_player
         wait: true
-    - '\pf[JUNO,happy,,Juno]Juno: Meet Sweetpea! She''s a Level 5 Bounsweet, and she''s been bouncing in her Poké Ball all morning!'
+    - '\pf[JUNO,happy,,Juno]Juno: Meet Sweetpea! She''s a Level 5 Bounsweet, and she''s been bouncing in her Poké Ball all
+      morning!'
     - '\pf[JUNO,happy,,Juno]Juno: Come on, \PN — let''s give your new partner its very first battle right here!'
     - if: setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 0)
-      then: ['\pf[JUNO,happy,,Juno]Juno: Whoa, you two clicked right away! Sweetpea''s already grinning — she loves a tough match!']
-      else: ['\pf[JUNO,happy,,Juno]Juno: Hehe, Sweetpea''s been practicing in the greenhouse all month! Don''t worry, your partner fought great!']
-    - {heal: true}
-    - {se: Player fall}
+      then:
+      - '\pf[JUNO,happy,,Juno]Juno: Whoa, you two clicked right away! Sweetpea''s already grinning — she loves a tough match!'
+      else:
+      - '\pf[JUNO,happy,,Juno]Juno: Hehe, Sweetpea''s been practicing in the greenhouse all month! Don''t worry, your partner
+        fought great!'
+    - heal: true
+    - se: Player fall
     - A crash from the loft. Hay falls.
     - move:
         who: Kestrel (loft)
         route:
-        - graphic: [trainer_RIVAL1, 0, 2, 0]
-        - {opacity: 255}
+        - graphic:
+          - trainer_RIVAL1
+          - 0
+          - 2
+          - 0
+        - opacity: 255
         - through_on
         - down
         - down
@@ -2631,43 +4291,71 @@ events:
         wait: true
     - '\pf[LARCH,angry,shock,Professor Larch]Larch: Kestrel Vane. How long have you been sleeping in my hayloft?'
     - '\pf[KESTREL,deadpan,,Kestrel (loft)]Kestrel: Since Gran changed the lighthouse lock. So, Tuesday.'
-    - '\pf[KESTREL,neutral,,Kestrel (loft)]Kestrel: You''re handing out partners to ferry tourists now? I''ve asked you for one for two years.'
+    - '\pf[KESTREL,neutral,,Kestrel (loft)]Kestrel: You''re handing out partners to ferry tourists now? I''ve asked you for
+      one for two years.'
     - '\pf[LARCH,neutral,,Professor Larch]Larch: You asked me twice, and both times you''d just set something on fire.'
-    - '\pf[KESTREL,smug,,Kestrel (loft)]Kestrel: One of those was an accident. And while you were stalling, I caught and trained five of my own up on the cliffs.'
-    - move:
-        who: Kestrel (loft)
-        route: [down, right, turn_up]
-        wait: true
-    - {script: 'sp = GameData::Species.get(Prismfall::Rival.rival_starter_species(:KESTREL)).name
-
-        pbMessage("\\pf[KESTREL,smug,,Kestrel (loft)]Kestrel: " + _INTL("This one. {1}. That makes six.", sp))'}
-    - '\pf[JUNO,angry,,Juno]Juno: You only picked that because it beats theirs!'
-    - '\pf[KESTREL,deadpan,,Kestrel (loft)]Kestrel: Yes. Fair fights are for people who can afford to lose.'
-    - anim: [Professor Larch, 3]
-    - {wait: 30}
-    - '\pf[LARCH,sad,dots,Professor Larch]Larch: ...Take it. Your mother would''ve done the same thing, with the same face.'
-    - '\pf[KESTREL,angry,anger,Kestrel (loft)]Kestrel: Don''t talk about her.'
-    - move:
-        who: Kestrel (loft)
-        route: [through_on, down, down, down, left, left, left, left, left, left, left, down, down, turn_up]
-        wait: true
-    - '\pf[KESTREL,neutral,,Kestrel (loft)]Kestrel: Ferry kid. I''m going to drill this one up to speed with the rest of my team. Meet me outside when you think you
-      can handle six at Level 20.'
+    - '\pf[KESTREL,smug,,Kestrel (loft)]Kestrel: One of those was an accident. And while you were stalling, I caught and trained
+      five of my own up on the cliffs.'
     - move:
         who: Kestrel (loft)
         route:
         - down
-        - {opacity: 0}
+        - right
+        - turn_up
         wait: true
-    - switch: [CH1_STARTER_GOT, true]
+    - script: 'sp = GameData::Species.get(Prismfall::Rival.rival_starter_species(:KESTREL)).name
+
+        pbMessage("\\pf[KESTREL,smug,,Kestrel (loft)]Kestrel: " + _INTL("This one. {1}. That makes six.", sp))'
+    - '\pf[JUNO,angry,,Juno]Juno: You only picked that because it beats theirs!'
+    - '\pf[KESTREL,deadpan,,Kestrel (loft)]Kestrel: Yes. Fair fights are for people who can afford to lose.'
+    - anim:
+      - Professor Larch
+      - 3
+    - wait: 30
+    - '\pf[LARCH,sad,dots,Professor Larch]Larch: ...Take it. Your mother would''ve done the same thing, with the same face.'
+    - '\pf[KESTREL,angry,anger,Kestrel (loft)]Kestrel: Don''t talk about her.'
+    - move:
+        who: Kestrel (loft)
+        route:
+        - through_on
+        - down
+        - down
+        - down
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - down
+        - down
+        - turn_up
+        wait: true
+    - '\pf[KESTREL,neutral,,Kestrel (loft)]Kestrel: Ferry kid. I''m going to drill this one up to speed with the rest of my
+      team. Meet me outside when you think you can handle six at Level 20.'
+    - move:
+        who: Kestrel (loft)
+        route:
+        - down
+        - opacity: 0
+        wait: true
+    - switch:
+      - CH1_STARTER_GOT
+      - true
     trigger: action
     move: fixed
-    cond: {self: A}
-  - commands: [The pens are quieter now. One of the little ones keeps looking at the door.]
+    cond:
+      self: A
+  - commands:
+    - The pens are quieter now. One of the little ones keeps looking at the door.
     trigger: action
     move: fixed
-    cond: {switch: CH1_STARTER_GOT}
-  at: [20, 10]
+    cond:
+      switch: CH1_STARTER_GOT
+  at:
+  - 20
+  - 10
 - type: event
   name: Rowan Ashby
   pages:
@@ -2678,67 +4366,95 @@ events:
     - if: '!pfm?(:rowan_met)'
       then:
       - A tall, weathered man is sorting seed trays. Soil under his nails. A small, sickly Phantump sits on his shoulder.
-      - '\pf[JUNO,happy,,Juno (station)]Juno: Uncle Rowan! This is \PN! They came on the ferry and they beat Kestrel — or nearly — and we''re a team now!'
-      - '\pf[ROWAN,happy,,Rowan Ashby]Rowan: Are you, now. Rowan Ashby. I keep the garden at Verdance, and this one''s aunt kept me.'
-      - '\pf[ROWAN,neutral,,Rowan Ashby]Rowan: I came down for seed stock. And to check on the Professor''s tea plants. They''re thriving. I can''t account for it.'
+      - '\pf[JUNO,happy,,Juno (station)]Juno: Uncle Rowan! This is \PN! They came on the ferry and they beat Kestrel — or
+        nearly — and we''re a team now!'
+      - '\pf[ROWAN,happy,,Rowan Ashby]Rowan: Are you, now. Rowan Ashby. I keep the garden at Verdance, and this one''s aunt
+        kept me.'
+      - '\pf[ROWAN,neutral,,Rowan Ashby]Rowan: I came down for seed stock. And to check on the Professor''s tea plants. They''re
+        thriving. I can''t account for it.'
       - '\pf[LARCH,deadpan,,Professor Larch]Larch: Spite.'
-      - '\pf[ROWAN,neutral,,Rowan Ashby]Rowan: This is a Phantump. I found it up past Briarwick, in a wood that''s gone to glass. It was sitting in a glass tree,
-        crying.'
+      - '\pf[ROWAN,neutral,,Rowan Ashby]Rowan: This is a Phantump. I found it up past Briarwick, in a wood that''s gone to
+        glass. It was sitting in a glass tree, crying.'
       - '\pf[ROWAN,sad,,Rowan Ashby]Rowan: Its tree couldn''t die properly, you see. So it couldn''t either.'
       - '\pf[JUNO,sad,,Juno (station)]Juno: That''s so sad...'
-      - '\pf[ROWAN,neutral,,Rowan Ashby]Rowan: It''s not sad that things die, Juno. Everything that grows must be allowed to. That''s what makes room.'
+      - '\pf[ROWAN,neutral,,Rowan Ashby]Rowan: It''s not sad that things die, Juno. Everything that grows must be allowed
+        to. That''s what makes room.'
       - '\pf[ROWAN,neutral,,Rowan Ashby]Rowan: What''s sad is when they''re not let.'
       - The Phantump drifts off his shoulder and hovers in front of you. It stops shivering.
       - '\pf[ROWAN,shocked,,Rowan Ashby]Rowan: ...Well. It hasn''t gone near anyone but me in a month.'
       - '\pf[ROWAN,neutral,,Rowan Ashby]Rowan: She''d have liked you.'
-      - choices: ['Who?', '...']
+      - choices:
+        - Who?
+        - '...'
         branches:
-        - ['\pf[ROWAN,sad,,Rowan Ashby]Rowan: My wife. Elin. ...She''s still in the garden. Come and see it someday.']
-        - ['\pf[ROWAN,neutral,,Rowan Ashby]Rowan: Hm. You''re a good listener. It''s rarer than badges.']
+        - - '\pf[ROWAN,sad,,Rowan Ashby]Rowan: My wife. Elin. ...She''s still in the garden. Come and see it someday.'
+        - - '\pf[ROWAN,neutral,,Rowan Ashby]Rowan: Hm. You''re a good listener. It''s rarer than badges.'
         cancel: 2
-      - {script: 'pfm_item(:MIRACLESEED, 1)'}
+      - script: pfm_item(:MIRACLESEED, 1)
       - From the Warden of Verdance's own stock.
-      - {script: 'pfm_set(:rowan_met)'}
-      else: ['\pf[ROWAN,neutral]Rowan: The gate at the dock gave me green, same as every year. Twenty-four years of green. A man could get tired of a color.']
+      - script: pfm_set(:rowan_met)
+      else:
+      - '\pf[ROWAN,neutral]Rowan: The gate at the dock gave me green, same as every year. Twenty-four years of green. A man
+        could get tired of a color.'
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_POKEMONRANGER_M, dir: right}
-    cond: {switch: CH1_K1_DONE}
-  at: [17, 10]
+    graphic:
+      sprite: trainer_POKEMONRANGER_M
+      dir: right
+    cond:
+      switch: CH1_K1_DONE
+  at:
+  - 17
+  - 10
 - type: event
   name: Juno (station)
   pages:
   - commands: []
     trigger: action
     move: fixed
-  - commands: ['\pf[JUNO,happy]Juno: Uncle Rowan says the Phantump likes you. It only likes him and compost.']
+  - commands:
+    - '\pf[JUNO,happy]Juno: Uncle Rowan says the Phantump likes you. It only likes him and compost.'
     trigger: action
     move: fixed
-    graphic: {sprite: JUNO, dir: left}
-    cond: {switch: CH1_K1_DONE}
+    graphic:
+      sprite: JUNO
+      dir: left
+    cond:
+      switch: CH1_K1_DONE
   - commands: []
     trigger: action
     move: fixed
-    cond: {switch: CH1_ORCHARD_DONE}
-  at: [19, 11]
+    cond:
+      switch: CH1_ORCHARD_DONE
+  at:
+  - 19
+  - 11
 - type: sign
   name: Station bookshelf
   post: false
   text: '"Field safety, rule one, underlined three times: NEVER TAKE A TINTED PERSON PAST A VEIL."'
-  at: [4, 5]
+  at:
+  - 4
+  - 5
 - type: sign
   name: Imprint scanner
   post: false
   text: 'An Imprint scanner hums quietly. Its last reading: NULL.'
-  at: [12, 5]
+  at:
+  - 12
+  - 5
 - type: sign
   name: Kettle
   post: false
   text: A blackened kettle. Something dark green is stewing in it. It smells like low tide, on purpose.
-  at: [14, 5]
+  at:
+  - 14
+  - 5
 - type: event
   name: RB Professor Larch
-  at: [18, 10]
+  at:
+  - 18
+  - 10
   pages:
   - commands:
     - if: $game_variables[150] == 2
@@ -2750,37 +4466,53 @@ events:
       - 'Prof. Larch: And right now, the whole coast is waking up early—spring blooms three weeks off schedule.'
       - '\pf[LARCH,happy]Prof. Larch: Which is a headache for my notebooks, and a wonderful year to walk the road!'
       - 'Prof. Larch: Step up to the table, \PN. Your first partner''s waiting.'
-      - {script: "gens = (1..9).to_a\ng = pbMessage(_INTL(\"Which region's partners?\"), gens.map { |n| _INTL(\"Generation {1}\", n) }, -1)\nif g >= 0\n  gen = gens[g]\n\
-          \  lines = (0..2).map { |s| Prismfall::Rival.line(gen, s) }\n  names = lines.each_with_index.map { |l, i| [_INTL(\"Grass: \"), _INTL(\"Fire: \"), _INTL(\"\
-          Water: \")][i] + GameData::Species.get(l[0]).name }\n  s = pbMessage(_INTL(\"Pick a partner.\"), names + [_INTL(\"Back\")], 3)\n  if s >= 0 && s < 3 &&\
-          \ pbAddPokemon(lines[s][0], 5)\n    Prismfall.record_starter($player.party[-1], gen: gen, slot: s)\n    pfm_set(:starter_picked)\n  end\nend\n"}
+      - script: "gens = (1..9).to_a\ng = pbMessage(_INTL(\"Which region's partners?\"), gens.map { |n| _INTL(\"Generation\
+          \ {1}\", n) }, -1)\nif g >= 0\n  gen = gens[g]\n  lines = (0..2).map { |s| Prismfall::Rival.line(gen, s) }\n  names\
+          \ = lines.each_with_index.map { |l, i| [_INTL(\"Grass: \"), _INTL(\"Fire: \"), _INTL(\"Water: \")][i] + GameData::Species.get(l[0]).name\
+          \ }\n  s = pbMessage(_INTL(\"Pick a partner.\"), names + [_INTL(\"Back\")], 3)\n  if s >= 0 && s < 3 && pbAddPokemon(lines[s][0],\
+          \ 5)\n    Prismfall.record_starter($player.party[-1], gen: gen, slot: s)\n    pfm_set(:starter_picked)\n  end\n\
+          end\n"
       - if: '!pfm?(:starter_picked)'
         then:
         - 'Prof. Larch: Take your time. They''re not going anywhere.'
-        - {exit: true}
+        - exit: true
       - '\pf[LARCH,happy]Prof. Larch: Good eye. Look how steady they are already—that one''s going to keep up with you.'
       - 'Prof. Larch: Take these before you bolt out the door: five Poké Balls and a fresh Pokédex.'
-      - {script: $player.has_pokedex = true}
+      - script: $player.has_pokedex = true
       - \me[Key item get]\PN received the Pokédex!
-      - {script: 'pbReceiveItem(:POKEBALL, 5)'}
+      - script: pbReceiveItem(:POKEBALL, 5)
       - 'Prof. Larch: And clip this League Exp. All to your strap—your whole team learns together on Velmora''s roads.'
-      - {script: $player.has_exp_all = true}
+      - script: $player.has_exp_all = true
       - \me[Key item get]\PN activated the Exp. All! The whole party shares Exp. Points now!
-      - '\pf[LARCH,neutral]Prof. Larch: Saltmere''s Playhouse is your first stop north up the Strand Road—Gym One, Dorian Pell.'
+      - '\pf[LARCH,neutral]Prof. Larch: Saltmere''s Playhouse is your first stop north up the Strand Road—Gym One, Dorian
+        Pell.'
       - 'Prof. Larch: Careful down on the pier before you leave; Reid''s been pacing the planks since dawn.'
       - '\pf[LARCH,happy]Prof. Larch: Try not to let him talk your ear off. Good luck out there, \PN!'
-      - switch: [CH1_STARTER_GOT, true]
-      - var: [RB_CH1_STEP, 3]
-      else: ['\pf[LARCH,neutral]Prof. Larch: Saltmere''s Playhouse is your first stop north up the Strand Road—Gym One, Dorian Pell.']
+      - switch:
+        - CH1_STARTER_GOT
+        - true
+      - var:
+        - RB_CH1_STEP
+        - 3
+      else:
+      - '\pf[LARCH,neutral]Prof. Larch: Saltmere''s Playhouse is your first stop north up the Strand Road—Gym One, Dorian
+        Pell.'
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_PROFESSOR, dir: down}
-  - commands: ['\pf[LARCH,neutral]Prof. Larch: Saltmere''s Playhouse is your first stop north up the Strand Road—Gym One, Dorian Pell.']
+    graphic:
+      sprite: trainer_PROFESSOR
+      dir: down
+  - commands:
+    - '\pf[LARCH,neutral]Prof. Larch: Saltmere''s Playhouse is your first stop north up the Strand Road—Gym One, Dorian Pell.'
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_PROFESSOR, dir: down}
+    graphic:
+      sprite: trainer_PROFESSOR
+      dir: down
     cond:
-      var: [RB_CH1_STEP, 3]
+      var:
+      - RB_CH1_STEP
+      - 3
   story: reboot_ch1
 ---
 id: 104
@@ -2788,213 +4520,303 @@ name: Tidewater Inn
 parent: 100
 bgm: Lappet Town
 metadata:
-  MapPosition: [0, 14, 26]
-tone: [14, 6, -12, 0]
+  MapPosition:
+  - 0
+  - 14
+  - 26
+tone:
+- 8
+- 2
+- -8
+- 0
 biome: interior
 tileset: 34
 raw: data/raw/104.npy
 events:
 - type: exit
-  at: [10, 14]
+  at:
+  - 10
+  - 14
   link: FL_INN
 - type: event
   name: Innkeeper
   pages:
   - commands:
-    - 'Innkeeper: Rooms are full of people who came home on the last boat with nowhere to be. First time I''ve been full since the wedding of ''91.'
+    - 'Innkeeper: Rooms are full of people who came home on the last boat with nowhere to be. First time I''ve been full since
+      the wedding of ''91.'
     - if: $game_switches[@@CH1_ORCHARD_DONE] && $game_variables[@@STORY_CHAPTER] < 2
-      then: ['Innkeeper: And Wenna Hale''s been in. Said if I find you so much as a cot, she stops selling me tarts. I''m not risking the tarts. Farm''s up the lane.']
+      then:
+      - 'Innkeeper: And Wenna Hale''s been in. Said if I find you so much as a cot, she stops selling me tarts. I''m not risking
+        the tarts. Farm''s up the lane.'
       else: []
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 21, dir: down}
-  at: [4, 6]
+    graphic:
+      sprite: NPC 21
+      dir: down
+  at:
+  - 4
+  - 6
 - type: event
   name: Inn Guest
   pages:
-  - commands: ['Inn Guest: I left Velmora nine years ago to be a famous painter. I''m back to be a tired one.']
+  - commands:
+    - 'Inn Guest: I left Velmora nine years ago to be a famous painter. I''m back to be a tired one.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 26, dir: right}
-  at: [8, 11]
+    graphic:
+      sprite: NPC 26
+      dir: right
+  at:
+  - 8
+  - 11
 - type: event
   name: Inn Guest 2
   pages:
-  - commands: ['Inn Guest 2: Folks from the capital say the wild Pokémon are just edgy from autumn storms. It''s not the weather—it''s the ground.']
+  - commands:
+    - 'Inn Guest 2: Folks from the capital say the wild Pokémon are just edgy from autumn storms. It''s not the weather—it''s
+      the ground.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 13, dir: left}
-  at: [13, 7]
-
+    graphic:
+      sprite: NPC 13
+      dir: left
+  at:
+  - 13
+  - 7
 ---
 id: 105
 name: Ferrow Lighthouse 1F
 parent: 100
 biome: interior
 bgm: Lappet Town
-tone: [12, 4, -12, 0]
+tone:
+- 6
+- 2
+- -6
+- 0
 metadata:
-  MapPosition: [0, 14, 26]
+  MapPosition:
+  - 0
+  - 14
+  - 26
 raw: data/raw/105.npy
 tileset: 34
 events:
 - type: exit
-  at: [7, 12]
+  at:
+  - 7
+  - 12
   link: FL_LIGHT
 - type: warp
-  at: [11, 6]
+  at:
+  - 11
+  - 6
   link: LIGHT_UP
-  to: {map: 106, x: 4, y: 8, dir: down}
+  to:
+    map: 106
+    x: 4
+    y: 8
+    dir: down
   se: Door exit
-  arrive: [10, 7, down]
+  arrive:
+  - 10
+  - 7
+  - down
 - type: sign
   name: Rope coils
   post: false
   text: Coils of rope, older than you. Somebody has spliced every frayed end.
-  at: [10, 10]
+  at:
+  - 10
+  - 10
 - type: sign
   name: Cot
   post: false
   text: A cot with a boy's coat on it. The coat is much too big for the cot.
-  at: [3, 6]
+  at:
+  - 3
+  - 6
 - type: event
   name: Cracked mirror
   pages:
   - commands:
     - Your reflection, split down the middle by an old crack.
-    - {script: 'pfm_set(:saw_mirror)'}
+    - script: pfm_set(:saw_mirror)
     trigger: action
     move: fixed
-  - commands: [The crack runs right down the middle of his face. He doesn't look for long.]
+  - commands:
+    - The crack runs right down the middle of his face. He doesn't look for long.
     trigger: action
     move: fixed
     cond:
-      var: [INTERLUDE_ACTIVE, 1]
+      var:
+      - INTERLUDE_ACTIVE
+      - 1
     story: interlude1
-  at: [5, 5]
+  at:
+  - 5
+  - 5
 - type: event
   name: Trunk
   pages:
-  - commands: [Locked. A black lace veil is caught in the lid.]
+  - commands:
+    - Locked. A black lace veil is caught in the lid.
     trigger: action
     move: fixed
   - commands:
     - if: pfm?(:il1_trunk)
-      then: ['The trunk. Open, and empty of the one thing that mattered.']
+      then:
+      - The trunk. Open, and empty of the one thing that mattered.
       else:
       - if: $game_player.y >= 11
         then:
         - move:
             who: player
-            route: [right, up, turn_left]
+            route:
+            - right
+            - up
+            - turn_left
             wait: true
-      - {script: 'pbSEPlay("Door enter", 80, 70)'}
-      - {wait: 12}
+      - script: pbSEPlay("Door enter", 80, 70)
+      - wait: 12
       - It isn't locked. It hasn't been locked for years. He just never tried.
-      - 'Inside, folded small: a black lace veil. A Ghost Warden''s veil, with Gravenmoor''s ghost-lantern stitched in silver at the hem.'
+      - 'Inside, folded small: a black lace veil. A Ghost Warden''s veil, with Gravenmoor''s ghost-lantern stitched in silver
+        at the hem.'
       - '\pf[KESTREL,shocked,shock,PLAYER]Kestrel: ...'
       - move:
           who: player
-          route: [turn_down]
+          route:
+          - turn_down
           wait: true
-      - {wait: 30}
+      - wait: 30
       - It smells of candle-smoke, and something else. Something he knew once.
-      - {script: pfm_il1_memory}
-      - {script: 'pfm_shake(3, 14, 8)'}
+      - script: pfm_il1_memory
+      - script: pfm_shake(3, 14, 8)
       - move:
           who: player
           route:
           - dir_fix_on
-          - {speed: 5}
+          - speed: 5
           - backward
-          - {speed: 3}
+          - speed: 3
           - dir_fix_off
           wait: true
-      - {wait: 44}
+      - wait: 44
       - '\pf[KESTREL,angry,sweat,PLAYER]Kestrel: Not again. Not AGAIN.'
       - 'Kestrel: It''s a dream. It''s the same stupid dream. There''s no kid made of light. Kids aren''t made of light.'
-      - {script: 'pbSEPlay("Door enter", 90, 50)'}
-      - {wait: 18}
-      - {script: 'pfm_tone(-96, -78, -4, 72, 30)'}
+      - script: pbSEPlay("Door enter", 90, 50)
+      - wait: 18
+      - script: pfm_tone(-96, -78, -4, 72, 30)
       - move:
           who: player
-          route: [turn_right]
+          route:
+          - turn_right
           wait: true
-      - anim: [player, 3]
+      - anim:
+        - player
+        - 3
       - move:
           who: Haunter
           route:
           - through_on
           - step_anime_on
-          - graphic: [Followers/HAUNTER, 150, 8, 0]
-          - {opacity: 0}
-          - {speed: 2}
-          - {opacity: 70}
+          - graphic:
+            - Followers/HAUNTER
+            - 150
+            - 8
+            - 0
+          - opacity: 0
+          - speed: 2
+          - opacity: 70
           - up
-          - {opacity: 130}
+          - opacity: 130
           - up
-          - {opacity: 190}
+          - opacity: 190
           - left
-          - {opacity: 230}
+          - opacity: 230
           - left
           - up
           wait: true
       - move:
           who: player
-          route: [up, up, right, right, turn_up]
+          route:
+          - up
+          - up
+          - right
+          - right
+          - turn_up
           wait: true
       - '\pf[KESTREL,neutral,,PLAYER]Kestrel: Morwen. Up.'
-      - {label: stair}
+      - label: stair
       - if: pfm_il1_haunter
         then:
-        - {se: Anim/Ice8}
-        - {script: 'pfm_flash(190, 230, 255, 10, 170)'}
+        - se: Anim/Ice8
+        - script: pfm_flash(190, 230, 255, 10, 170)
         - move:
             who: Haunter
             route:
-            - {opacity: 190}
+            - opacity: 190
             - right
-            - {opacity: 130}
+            - opacity: 130
             - right
-            - {opacity: 70}
+            - opacity: 70
             - up
-            - {opacity: 0}
+            - opacity: 0
             wait: true
-        - {script: pfm_fade_in(40)}
+        - script: pfm_fade_in(40)
         - '\pf[KESTREL,sad,,PLAYER]Kestrel: Good. Good, Morwen.'
         - 'Kestrel: Gran won''t say. Ysolde won''t answer my letters. The Accord sent a box.'
         - '\pf[KESTREL,angry,,PLAYER]Kestrel: Fine. Then I''ll find out myself.'
-        - {script: 'pfm_set(:il1_trunk)'}
+        - script: pfm_set(:il1_trunk)
         - move:
             who: player
-            route: [left, left, left, left, up, left, left, up, left, left, turn_down]
+            route:
+            - left
+            - left
+            - left
+            - left
+            - up
+            - left
+            - left
+            - up
+            - left
+            - left
+            - turn_down
             wait: true
-        - {se: GUI storage pick up}
-        - {wait: 16}
+        - se: GUI storage pick up
+        - wait: 16
         - A coat. The veil.
         - move:
             who: player
-            route: [right, right, turn_right]
+            route:
+            - right
+            - right
+            - turn_right
             wait: true
-        - {se: GUI storage pick up}
-        - {wait: 12}
+        - se: GUI storage pick up
+        - wait: 12
         - Five smoked eels, in newspaper.
         - And a cup of cold kelp tea he's been saving for later since spring.
-        - {wait: 70}
-        - {se: GUI storage put down}
-        - {wait: 10}
+        - wait: 70
+        - se: GUI storage put down
+        - wait: 10
         - He packs it.
-        - {script: 'pfm_set(:il1_packed)'}
+        - script: pfm_set(:il1_packed)
         else:
-        - {script: pfm_fade_out(14)}
-        - {wait: 12}
-        - {script: 'pfm_tone(-96, -78, -4, 72, 30)'}
-        - {jump_label: stair}
+        - script: pfm_fade_out(14)
+        - wait: 12
+        - script: pfm_tone(-96, -78, -4, 72, 30)
+        - jump_label: stair
     trigger: action
     move: fixed
     cond:
-      var: [INTERLUDE_ACTIVE, 1]
-  at: [8, 10]
+      var:
+      - INTERLUDE_ACTIVE
+      - 1
+  at:
+  - 8
+  - 10
   story: interlude1
 - type: event
   name: Haunter
@@ -3003,7 +4825,9 @@ events:
     trigger: action
     move: fixed
     through: true
-  at: [13, 9]
+  at:
+  - 13
+  - 9
   story: interlude1
 - type: event
   name: Night door W
@@ -3013,17 +4837,22 @@ events:
     move: fixed
     through: true
   - commands:
-    - {se: Player bump}
+    - se: Player bump
     - move:
         who: player
-        route: [up]
+        route:
+        - up
         wait: true
     trigger: touch
     move: fixed
     cond:
-      var: [INTERLUDE_ACTIVE, 1]
+      var:
+      - INTERLUDE_ACTIVE
+      - 1
     through: true
-  at: [6, 12]
+  at:
+  - 6
+  - 12
   story: interlude1
 - type: event
   name: Night door E
@@ -3033,17 +4862,22 @@ events:
     move: fixed
     through: true
   - commands:
-    - {se: Player bump}
+    - se: Player bump
     - move:
         who: player
-        route: [up]
+        route:
+        - up
         wait: true
     trigger: touch
     move: fixed
     cond:
-      var: [INTERLUDE_ACTIVE, 1]
+      var:
+      - INTERLUDE_ACTIVE
+      - 1
     through: true
-  at: [8, 12]
+  at:
+  - 8
+  - 12
   story: interlude1
 - type: event
   name: Night door N
@@ -3053,17 +4887,22 @@ events:
     move: fixed
     through: true
   - commands:
-    - {se: Player bump}
+    - se: Player bump
     - move:
         who: player
-        route: [backward]
+        route:
+        - backward
         wait: true
     trigger: touch
     move: fixed
     cond:
-      var: [INTERLUDE_ACTIVE, 1]
+      var:
+      - INTERLUDE_ACTIVE
+      - 1
     through: true
-  at: [7, 11]
+  at:
+  - 7
+  - 11
   story: interlude1
 ---
 id: 106
@@ -3071,15 +4910,28 @@ name: Ferrow Lighthouse Lamp Room
 parent: 105
 biome: interior
 bgm: Lappet Town
-tone: [16, 10, -8, 0]
+tone:
+- 12
+- 6
+- -10
+- 0
 metadata:
-  MapPosition: [0, 14, 26]
+  MapPosition:
+  - 0
+  - 14
+  - 26
 raw: data/raw/106.npy
 tileset: 34
 events:
 - type: warp
-  at: [4, 9]
-  to: {map: 105, x: 10, y: 7, dir: down}
+  at:
+  - 4
+  - 9
+  to:
+    map: 105
+    x: 10
+    y: 7
+    dir: down
   se: Door exit
 - type: event
   name: Hesper Vane
@@ -3089,47 +4941,73 @@ events:
     - '\pf[HESPER,angry,,Hesper Vane]Hesper: —and if I find straw in my good boots AGAIN, Kestrel Vane, I''ll—'
     - move:
         who: Hesper Vane
-        route: [turn_down]
+        route:
+        - turn_down
         wait: true
-    - anim: [Hesper Vane, 3]
+    - anim:
+      - Hesper Vane
+      - 3
     - The rag drops.
-    - {wait: 60}
+    - wait: 60
     - '\pf[HESPER,shocked,shock,Hesper Vane]Hesper: ...'
-    - '\pf[HESPER,angry,,Hesper Vane]Hesper: Who let you up here? Get out. Lighthouse is closed. Sea''s closed. Everything''s closed.'
-    - choices: ['Do you know me?', I'm sorry., '...']
+    - '\pf[HESPER,angry,,Hesper Vane]Hesper: Who let you up here? Get out. Lighthouse is closed. Sea''s closed. Everything''s
+      closed.'
+    - choices:
+      - Do you know me?
+      - I'm sorry.
+      - '...'
       branches:
-      - ['\pf[HESPER,angry,,Hesper Vane]Hesper: I don''t know anybody. I''m seventy-eight. I''ve forgotten more people than you''ve met.']
-      - ['\pf[HESPER,sad,,Hesper Vane]Hesper: ...Don''t be sorry. Sorry''s no use to a lamp.']
-      - ['\pf[HESPER,sad,,Hesper Vane]Hesper: Stars. You even stand like— no.']
+      - - '\pf[HESPER,angry,,Hesper Vane]Hesper: I don''t know anybody. I''m seventy-eight. I''ve forgotten more people than
+          you''ve met.'
+      - - '\pf[HESPER,sad,,Hesper Vane]Hesper: ...Don''t be sorry. Sorry''s no use to a lamp.'
+      - - '\pf[HESPER,sad,,Hesper Vane]Hesper: Stars. You even stand like— no.'
       cancel: 3
-    - '\pf[HESPER,neutral,,Hesper Vane]Hesper: You''re the one the boy fought on the quay. He came home swearing. That means he liked it.'
-    - '\pf[HESPER,neutral,,Hesper Vane]Hesper: Keep away from him. Everyone who gets near that boy''s mother''s ghost gets hurt.'
+    - '\pf[HESPER,neutral,,Hesper Vane]Hesper: You''re the one the boy fought on the quay. He came home swearing. That means
+      he liked it.'
+    - '\pf[HESPER,neutral,,Hesper Vane]Hesper: Keep away from him. Everyone who gets near that boy''s mother''s ghost gets
+      hurt.'
     - move:
         who: Hesper Vane
-        route: [turn_up]
+        route:
+        - turn_up
         wait: true
-    - selfswitch: [A, true]
+    - selfswitch:
+      - A
+      - true
     trigger: autorun
     move: fixed
-    graphic: {sprite: NPC 11, dir: up}
+    graphic:
+      sprite: NPC 11
+      dir: up
   - commands:
     - if: pfm?(:saw_mirror) && !pfm?(:hesper_mirror)
       then:
       - '\pf[HESPER,angry]Hesper: Leave it. It shows the truth crooked, same as everything.'
-      - {script: 'pfm_set(:hesper_mirror)'}
-      else: ['\pf[HESPER,angry]Hesper: Lighthouse is closed. Sea''s closed. Everything''s closed.']
+      - script: pfm_set(:hesper_mirror)
+      else:
+      - '\pf[HESPER,angry]Hesper: Lighthouse is closed. Sea''s closed. Everything''s closed.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 11, dir: up}
-    cond: {self: A}
-  - commands: ['Gran''s asleep in her chair. The blanket''s slipped, and her pipe''s gone out in her hand.']
-    trigger: action
-    move: fixed
-    graphic: {sprite: NPC 11, dir: down}
+    graphic:
+      sprite: NPC 11
+      dir: up
     cond:
-      var: [INTERLUDE_ACTIVE, 1]
+      self: A
+  - commands:
+    - Gran's asleep in her chair. The blanket's slipped, and her pipe's gone out in her hand.
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: NPC 11
+      dir: down
+    cond:
+      var:
+      - INTERLUDE_ACTIVE
+      - 1
     story: interlude1
-  at: [6, 7]
+  at:
+  - 6
+  - 7
 - type: event
   name: Lamplight (lamp room)
   pages:
@@ -3137,41 +5015,52 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - {script: pfm_fade_in(30)}
-    - {wait: 30}
+    - script: pfm_fade_in(30)
+    - wait: 30
     - 'Wireless: "...the Lowlight... twelve... the Mandate..."'
-    - {wait: 16}
+    - wait: 16
     - move:
         who: player
-        route: [turn_up]
+        route:
+        - turn_up
         wait: true
-    - {se: GUI storage put down}
-    - {wait: 24}
+    - se: GUI storage put down
+    - wait: 24
     - '\pf[KESTREL,neutral,,PLAYER]Kestrel: Twelve.'
     - move:
         who: player
-        route: [turn_right]
+        route:
+        - turn_right
         wait: true
-    - {wait: 10}
+    - wait: 10
     - 'Kestrel: She''d never. She''d NEVER. Not a city. Not children.'
     - move:
         who: player
-        route: [turn_down]
+        route:
+        - turn_down
         wait: true
-    - {wait: 14}
+    - wait: 14
     - '\pf[KESTREL,sad,,PLAYER]Kestrel: ...So it isn''t her. Good. That''s good. That''s what I wanted.'
-    - selfswitch: [A, true]
+    - selfswitch:
+      - A
+      - true
     trigger: autorun
     move: fixed
     cond:
-      var: [INTERLUDE_ACTIVE, 1]
+      var:
+      - INTERLUDE_ACTIVE
+      - 1
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var: [INTERLUDE_ACTIVE, 1]
+      var:
+      - INTERLUDE_ACTIVE
+      - 1
       self: A
-  at: [0, 0]
+  at:
+  - 0
+  - 0
   story: interlude1
 - type: event
   name: Wireless
@@ -3181,13 +5070,19 @@ events:
     move: fixed
   - commands:
     - if: $game_self_switches[[106, %EV[Lamplight (lamp room)]%, 'A']]
-      then: [The wireless. Off. It can stay off.]
-      else: ['Wireless: "...twelve... the Mandate..."']
+      then:
+      - The wireless. Off. It can stay off.
+      else:
+      - 'Wireless: "...twelve... the Mandate..."'
     trigger: action
     move: fixed
     cond:
-      var: [INTERLUDE_ACTIVE, 1]
-  at: [2, 4]
+      var:
+      - INTERLUDE_ACTIVE
+      - 1
+  at:
+  - 2
+  - 4
   story: interlude1
 - type: event
   name: Lamplight finale
@@ -3198,17 +5093,27 @@ events:
   - commands:
     - move:
         who: player
-        route: [right, down, down, turn_down]
+        route:
+        - right
+        - down
+        - down
+        - turn_down
         wait: true
-    - {wait: 20}
-    - {script: pfm_il1_boat}
+    - wait: 20
+    - script: pfm_il1_boat
     - '\pf[KESTREL,deadpan,,PLAYER]Kestrel: Edda. Of course it''s Edda.'
-    - switch: [EDDA_SMUGGLER, true]
+    - switch:
+      - EDDA_SMUGGLER
+      - true
     - move:
         who: player
-        route: [up, up, up, turn_right]
+        route:
+        - up
+        - up
+        - up
+        - turn_right
         wait: true
-    - {wait: 40}
+    - wait: 40
     - He tucks the blanket up round her. She doesn't wake. Or she lets him think she doesn't.
     - '\pf[KESTREL,neutral,,PLAYER]Kestrel: If you''re alive, I''ll find you.'
     - 'Kestrel: And if you''re not, I''ll find whoever said you weren''t.'
@@ -3218,46 +5123,64 @@ events:
         - down
         - left
         - turn_down
-        - {se: Door exit}
-        - {opacity: 170}
+        - se: Door exit
+        - opacity: 170
         - wait 2
-        - {opacity: 90}
+        - opacity: 90
         - wait 2
-        - {opacity: 0}
+        - opacity: 0
         - wait 2
         wait: true
-    - {wait: 44}
-    - {script: 'pbSEPlay("Door enter", 80, 80)'}
-    - {wait: 50}
+    - wait: 44
+    - script: pbSEPlay("Door enter", 80, 80)
+    - wait: 50
     - move:
         who: Hesper Vane
-        route: [wait 10, turn_left]
+        route:
+        - wait 10
+        - turn_left
         wait: true
-    - {wait: 16}
+    - wait: 16
     - '\pf[HESPER,sad,,Hesper Vane]Hesper: Oh, my boy. Don''t.'
-    - {wait: 30}
-    - {script: pfm_fade_out(30)}
-    - {script: pfm_il1_end}
-    - {script: 'pfm_card(:PF_ACT1_END, "END OF ACT I")'}
-    - var: [CH5_STEP, 13]
-    - var: [STORY_ACT, 2]
-    - var: [STORY_CHAPTER, 6]
-    - {script: 'pf_chapter_card(6) if defined?(pf_chapter_card)'}
+    - wait: 30
+    - script: pfm_fade_out(30)
+    - script: pfm_il1_end
+    - script: pfm_card(:PF_ACT1_END, "END OF ACT I")
+    - var:
+      - CH5_STEP
+      - 13
+    - var:
+      - STORY_ACT
+      - 2
+    - var:
+      - STORY_CHAPTER
+      - 6
+    - script: pf_chapter_card(6) if defined?(pf_chapter_card)
     - move:
         who: player
         route:
-        - {opacity: 255}
+        - opacity: 255
         wait: true
-    - selfswitch: [A, false]
-    - transfer: {map: 182, x: 7, y: 6, dir: down}
-    - {heal: 0}
-    - {script: pfm_fade_in(40)}
+    - selfswitch:
+      - A
+      - false
+    - transfer:
+        map: 182
+        x: 7
+        y: 6
+        dir: down
+    - heal: 0
+    - script: pfm_fade_in(40)
     trigger: autorun
     move: fixed
     cond:
-      var: [INTERLUDE_ACTIVE, 1]
+      var:
+      - INTERLUDE_ACTIVE
+      - 1
       self: A
-  at: [1, 0]
+  at:
+  - 1
+  - 0
   story: interlude1
 - type: event
   name: Gallery W
@@ -3269,18 +5192,24 @@ events:
   - commands:
     - if: pfm?(:il1_packed) && !pfm?(:il1_boat)
       then:
-      - {script: 'pfm_set(:il1_boat)'}
+      - script: pfm_set(:il1_boat)
       - move:
           who: player
-          route: [right, turn_down]
+          route:
+          - right
+          - turn_down
           wait: true
-      - {script: 'pbSetSelfSwitch(%EV[Lamplight finale]%, "A", true)'}
+      - script: pbSetSelfSwitch(%EV[Lamplight finale]%, "A", true)
     trigger: touch
     move: fixed
     cond:
-      var: [INTERLUDE_ACTIVE, 1]
+      var:
+      - INTERLUDE_ACTIVE
+      - 1
     through: true
-  at: [3, 8]
+  at:
+  - 3
+  - 8
   story: interlude1
 - type: event
   name: Gallery E
@@ -3292,18 +5221,24 @@ events:
   - commands:
     - if: pfm?(:il1_packed) && !pfm?(:il1_boat)
       then:
-      - {script: 'pfm_set(:il1_boat)'}
+      - script: pfm_set(:il1_boat)
       - move:
           who: player
-          route: [left, turn_down]
+          route:
+          - left
+          - turn_down
           wait: true
-      - {script: 'pbSetSelfSwitch(%EV[Lamplight finale]%, "A", true)'}
+      - script: pbSetSelfSwitch(%EV[Lamplight finale]%, "A", true)
     trigger: touch
     move: fixed
     cond:
-      var: [INTERLUDE_ACTIVE, 1]
+      var:
+      - INTERLUDE_ACTIVE
+      - 1
     through: true
-  at: [5, 8]
+  at:
+  - 5
+  - 8
   story: interlude1
 - type: event
   name: Gallery N
@@ -3315,96 +5250,138 @@ events:
   - commands:
     - if: pfm?(:il1_packed) && !pfm?(:il1_boat)
       then:
-      - {script: 'pfm_set(:il1_boat)'}
+      - script: pfm_set(:il1_boat)
       - move:
           who: player
-          route: [down, turn_down]
+          route:
+          - down
+          - turn_down
           wait: true
-      - {script: 'pbSetSelfSwitch(%EV[Lamplight finale]%, "A", true)'}
+      - script: pbSetSelfSwitch(%EV[Lamplight finale]%, "A", true)
     trigger: touch
     move: fixed
     cond:
-      var: [INTERLUDE_ACTIVE, 1]
+      var:
+      - INTERLUDE_ACTIVE
+      - 1
     through: true
-  at: [4, 7]
+  at:
+  - 4
+  - 7
   story: interlude1
 - type: event
   name: Lin
-  at: [8, 7]
+  at:
+  - 8
+  - 7
   pages:
   - trigger: action
     through: true
     commands: []
-  - cond: {switch: 160}
-    graphic: {sprite: LIN, dir: left}
+  - cond:
+      switch: 160
+    graphic:
+      sprite: LIN
+      dir: left
     trigger: action
     move: fixed
     commands:
-    - {script: "if !(defined?(PBDayNight) && PBDayNight.isNight?)\n  pbMessage(_INTL(\"\\\\pf[LIN,deadpan]lin: too bright. come back at night.\"))\nelsif $game_switches[188]\n\
-        \  pbMessage(_INTL(\"\\\\pf[LIN,neutral]a folded note lies on the brass rail, written entirely in neat lowercase:\"))\n  pbMessage(_INTL(\"\\\\pf[LIN,smug]lin:\
-        \ see you in the next one.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[LIN,neutral]lin: came through the glass the night your god came down. felt it from my side.\
-        \ mine wouldn't follow.\"))\n  if defined?(Prismfall::Ledger) && Prismfall::Ledger.ending_seen?(:END_HOMECOMING)\n    pbMessage(_INTL(\"\\\\pf[LIN,neutral]lin:\
-        \ you gave it back. good. i couldn't.\"))\n  elsif defined?(Prismfall::Ledger) && Prismfall::Ledger.ending_seen?(:END_LONG_VIGIL)\n    pbMessage(_INTL(\"\\\
-        \\pf[LIN,smug]lin: you kept it. i kept mine too. look at us.\"))\n  elsif defined?(Prismfall::Ledger) && Prismfall::Ledger.ending_seen?(:END_CONCORD_DAWN)\n\
-        \    pbMessage(_INTL(\"\\\\pf[LIN,deadpan]lin: it's quiet, isn't it. for a while.\"))\n  else\n    pbMessage(_INTL(\"\\\\pf[LIN,neutral]lin: quiet up here.\
-        \ nice lamp. terrible stairs.\"))\n  end\n  if defined?(Prismfall::Ledger) && !Prismfall::Ledger.game_overs_found.empty?\n    pbMessage(_INTL(\"\\\\pf[LIN,smug]lin:\
-        \ you've done this before, haven't you.\"))\n  end\n  pbMessage(_INTL(\"\\\\pf[LIN,neutral]lin: if you want to see what a real champion looks like, meet me\
-        \ in the distortion core antechamber. don't bring an umbrella.\"))\nend"}
+    - script: "if !(defined?(PBDayNight) && PBDayNight.isNight?)\n  pbMessage(_INTL(\"\\\\pf[LIN,deadpan]lin: too bright.\
+        \ come back at night.\"))\nelsif $game_switches[188]\n  pbMessage(_INTL(\"\\\\pf[LIN,neutral]a folded note lies on\
+        \ the brass rail, written entirely in neat lowercase:\"))\n  pbMessage(_INTL(\"\\\\pf[LIN,smug]lin: see you in the\
+        \ next one.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[LIN,neutral]lin: came through the glass the night your god came\
+        \ down. felt it from my side. mine wouldn't follow.\"))\n  if defined?(Prismfall::Ledger) && Prismfall::Ledger.ending_seen?(:END_HOMECOMING)\n\
+        \    pbMessage(_INTL(\"\\\\pf[LIN,neutral]lin: you gave it back. good. i couldn't.\"))\n  elsif defined?(Prismfall::Ledger)\
+        \ && Prismfall::Ledger.ending_seen?(:END_LONG_VIGIL)\n    pbMessage(_INTL(\"\\\\pf[LIN,smug]lin: you kept it. i kept\
+        \ mine too. look at us.\"))\n  elsif defined?(Prismfall::Ledger) && Prismfall::Ledger.ending_seen?(:END_CONCORD_DAWN)\n\
+        \    pbMessage(_INTL(\"\\\\pf[LIN,deadpan]lin: it's quiet, isn't it. for a while.\"))\n  else\n    pbMessage(_INTL(\"\
+        \\\\pf[LIN,neutral]lin: quiet up here. nice lamp. terrible stairs.\"))\n  end\n  if defined?(Prismfall::Ledger) &&\
+        \ !Prismfall::Ledger.game_overs_found.empty?\n    pbMessage(_INTL(\"\\\\pf[LIN,smug]lin: you've done this before,\
+        \ haven't you.\"))\n  end\n  pbMessage(_INTL(\"\\\\pf[LIN,neutral]lin: if you want to see what a real champion looks\
+        \ like, meet me in the distortion core antechamber. don't bring an umbrella.\"))\nend"
 ---
 id: 107
 name: Dockmaster's House
 parent: 100
 bgm: Lappet Town
 metadata:
-  MapPosition: [0, 14, 26]
-tone: [6, 2, -10, 0]
+  MapPosition:
+  - 0
+  - 14
+  - 26
+tone:
+- 6
+- 2
+- -8
+- 0
 biome: interior
 tileset: 34
 raw: data/raw/107.npy
 events:
 - type: exit
-  at: [8, 12]
+  at:
+  - 8
+  - 12
   link: FL_DOCK
 - type: event
   name: Dockmaster
   pages:
-  - commands: ['Dockmaster: Thirty ferries a month, then one, then none. I''m the Dockmaster of a dock that''s master of nothing.']
+  - commands:
+    - 'Dockmaster: Thirty ferries a month, then one, then none. I''m the Dockmaster of a dock that''s master of nothing.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 12, dir: down}
-  at: [5, 7]
+    graphic:
+      sprite: NPC 12
+      dir: down
+  at:
+  - 5
+  - 7
 - type: sign
   name: Dockmaster's ledger
   post: false
   text: '"AF 290, night crossing, unscheduled. Capt. Morrow. Two passengers, one a child. Fare: paid in kind."
 
     The entry has been crossed out twice. You can still read it.'
-  at: [7, 5]
-
+  at:
+  - 7
+  - 5
 ---
 id: 108
 name: Quarantine Customs Hall
 parent: 100
 bgm: Lappet Town
 metadata:
-  MapPosition: [0, 14, 26]
-tone: [12, 6, -10, 0]
+  MapPosition:
+  - 0
+  - 14
+  - 26
+tone:
+- 12
+- 6
+- -10
+- 0
 biome: interior
 tileset: 34
 raw: data/raw/108.npy
 events:
 - type: exit
-  at: [12, 15]
+  at:
+  - 12
+  - 15
   link: FL_CUSTOMS
 - type: npc
   name: Customs officer
-  at: [6, 7]
+  at:
+  - 6
+  - 7
   sprite: trainer_SAILOR
   dir: down
-  text: 'Meridian Concord customs. Hold still for the Imprint scan... that''s odd.'
+  text: Meridian Concord customs. Hold still for the Imprint scan... that's odd.
 - type: npc
   name: Meridian tech
-  at: [15, 7]
+  at:
+  - 15
+  - 7
   sprite: trainer_SCIENTIST
   dir: down
-  text: 'The scanner''s calibrated. If it says NULL, you are NULL.'
+  text: The scanner's calibrated. If it says NULL, you are NULL.

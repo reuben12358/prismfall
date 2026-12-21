@@ -1,11 +1,12 @@
 # 609: Rib Road Dune Grotto - BESPOKE flagship optional side cave off map 601 (mapgen/layouts/gen_optional_areas.py;
-# OPT-4 Prismfall v2 grotto: 3-row cliffs, raised terrace + stairs, regional pool/props; arrival (19,29)).
+# Wave 4C Prismfall v2 grotto: 3-row cliffs, asymmetric terrace + stairs, organic pool/Magma, fog/tone; arrival (19,29)).
 id: 609
 name: Rib Road Dune Grotto
 parent: 601
 bgm: Dungeon - Ruins
 map_audio: {bgm: Dungeon - Ruins, bgs: ''}
 field: DESERT
+tone: [10, 0, -12, 4]
 metadata: {Name: Rib Road Dune Grotto, Outdoor: false, ShowArea: true, BattleBack: rocky, SnapEdges: true}
 biome: cave
 encounter_step: 25

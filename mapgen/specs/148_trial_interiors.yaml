@@ -4,128 +4,186 @@ name: Saltmere Lantern House
 parent: 140
 bgm: Lerucean Town
 metadata:
-  MapPosition: [0, 10, 25]
-tone: [10, 5, -8, 2]
+  MapPosition:
+  - 0
+  - 10
+  - 25
+tone:
+- -6
+- -4
+- 8
+- 4
 biome: interior
 raw: data/raw/148.npy
 tileset: 34
 events:
 - type: exit
-  at: [8, 12]
+  at:
+  - 8
+  - 12
   link: SM_LANTERN
 - type: event
   name: Sister Hollin
-  at: [9, 7]
+  at:
+  - 9
+  - 7
   pages:
-  - graphic: {sprite: NPC 28, dir: down}
+  - graphic:
+      sprite: NPC 28
+      dir: down
     trigger: action
     commands:
-    - {script: 'pf_trial_talk(:HOLLIN)'}
+    - script: pf_trial_talk(:HOLLIN)
 - type: event
   name: Lantern rope
-  at: [8, 5]
+  at:
+  - 8
+  - 5
   pages:
   - trigger: action
     commands:
-    - {script: 'pf_trial_board(:ELOWEN)'}
+    - script: pf_trial_board(:ELOWEN)
 - type: event
   name: Slate
-  at: [7, 7]
+  at:
+  - 7
+  - 7
   pages:
   - trigger: action
-    commands: ['A slate on a stand. Someone has written, very neatly: "PLEASE BE QUIET." Underneath, in a child''s hand: "why"']
+    commands:
+    - 'A slate on a stand. Someone has written, very neatly: "PLEASE BE QUIET." Underneath, in a child''s hand: "why"'
 ---
 id: 126
 name: Briarwick Lantern House
 parent: 120
 bgm: Lerucean Town
 metadata: {}
-tone: [8, 7, -10, 0]
+tone:
+- -6
+- -2
+- 8
+- 4
 biome: interior
 raw: data/raw/126.npy
 tileset: 34
 events:
 - type: exit
-  at: [7, 12]
+  at:
+  - 7
+  - 12
   link: BW_LANTERN
 - type: event
   name: Mother Aldreth
-  at: [7, 6]
+  at:
+  - 7
+  - 6
   pages:
-  - graphic: {sprite: NPC 27, dir: down}
+  - graphic:
+      sprite: NPC 27
+      dir: down
     trigger: action
     commands:
-    - {script: 'pf_trial_talk(:ALDRETH)'}
+    - script: pf_trial_talk(:ALDRETH)
 - type: event
   name: Lantern-loom
-  at: [6, 6]
-  pages:
-  - trigger: action
-    commands: [A loom strung with paper lantern-cords instead of thread. Each knot is a name.]
-- type: event
-  name: Lantern board
-  at: [10, 6]
+  at:
+  - 6
+  - 6
   pages:
   - trigger: action
     commands:
-    - {script: 'pf_trial_board(:ELOWEN)'}
+    - A loom strung with paper lantern-cords instead of thread. Each knot is a name.
+- type: event
+  name: Lantern board
+  at:
+  - 10
+  - 6
+  pages:
+  - trigger: action
+    commands:
+    - script: pf_trial_board(:ELOWEN)
 ---
 id: 168
 name: The Net Loft
 parent: 160
 bgm: Lerucean Town
 metadata: {}
-tone: [8, 4, -8, 4]
+tone:
+- 4
+- 0
+- -8
+- 2
 biome: interior
 raw: data/raw/168.npy
 tileset: 34
 events:
 - type: exit
-  at: [10, 13]
+  at:
+  - 10
+  - 13
   link: EB_NETLOFT
 - type: event
   name: Bersi Gullsong
-  at: [10, 6]
+  at:
+  - 10
+  - 6
   pages:
-  - graphic: {sprite: NPC 21, dir: down}
+  - graphic:
+      sprite: NPC 21
+      dir: down
     trigger: action
     commands:
-    - {script: 'pf_trial_talk(:BERSI)'}
+    - script: pf_trial_talk(:BERSI)
 - type: event
   name: Tally Mast
-  at: [9, 5]
-  pages:
-  - trigger: action
-    commands: ['THE TALLY MAST. Every notch a debt, every debt a name, every name sung once a year.']
-- type: event
-  name: Tally board
-  at: [13, 6]
+  at:
+  - 9
+  - 5
   pages:
   - trigger: action
     commands:
-    - {script: 'pf_trial_board(:ISENMAR)'}
+    - THE TALLY MAST. Every notch a debt, every debt a name, every name sung once a year.
+- type: event
+  name: Tally board
+  at:
+  - 13
+  - 6
+  pages:
+  - trigger: action
+    commands:
+    - script: pf_trial_board(:ISENMAR)
 ---
 id: 542
 name: The Brinewife's Rest
 parent: 541
 bgm: Route 2
 metadata: {}
-tone: [14, 6, -12, 0]
+tone:
+- 14
+- 6
+- -12
+- 0
 biome: interior
 raw: data/raw/542.npy
 tileset: 34
 events:
 - type: exit
-  at: [8, 12]
+  at:
+  - 8
+  - 12
   link: R4_REST
 - type: event
   name: Rest house keeper
-  at: [9, 7]
+  at:
+  - 9
+  - 7
   pages:
-  - graphic: {sprite: NPC 28, dir: down}
+  - graphic:
+      sprite: NPC 28
+      dir: down
     trigger: action
     commands:
     - 'Brinewife: Marsh got you? It gets everyone. Sit. Rest. There''s broth, and it''s mostly salt, and it''s good.'
-    - {heal: true}
-    - {me: Pkmn healing}
+    - heal: true
+    - me: Pkmn healing
     - Your Pokémon were fully restored.

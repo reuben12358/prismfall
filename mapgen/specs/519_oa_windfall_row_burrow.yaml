@@ -1,14 +1,16 @@
 # 519: Windfall Row Burrow - BESPOKE flagship optional side cave off map 521 (mapgen/layouts/gen_optional_areas.py;
-# OPT-4 Prismfall v2 grotto: 3-row cliffs, raised terrace + stairs, regional pool/props; arrival (15,21)).
+# Wave 4C Prismfall v2 grotto: 3-row cliffs, asymmetric terrace + stairs, organic pool/Magma, fog/tone; arrival (15,21)).
 id: 519
 name: Windfall Row Burrow
 parent: 521
 bgm: Dungeon - Cave
 map_audio: {bgm: Dungeon - Cave, bgs: Drip - Nadir}
 field: CAVE
+tone: [-6, 4, -4, 4]
 metadata: {Name: Windfall Row Burrow, Outdoor: false, ShowArea: true, BattleBack: cave, SnapEdges: true}
 biome: cave
 encounter_step: 25
+fog: {name: prismfall_cave, opacity: 24, blend: 0, zoom: 150, sx: 1, sy: 0}
 raw: data/raw/519.npy
 tileset: 57
 events:

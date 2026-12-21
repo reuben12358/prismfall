@@ -8,9 +8,9 @@ metadata:
   - 24
   - 8
 tone:
-- 12
-- 2
-- -10
+- 14
+- 0
+- -12
 - 4
 biome: interior
 tileset: 34

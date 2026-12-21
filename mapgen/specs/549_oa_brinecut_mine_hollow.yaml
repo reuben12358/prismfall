@@ -1,14 +1,16 @@
 # 549: Brinecut Mine Hollow - BESPOKE flagship optional side cave off map 545 (mapgen/layouts/gen_optional_areas.py;
-# OPT-4 Prismfall v2 grotto: 3-row cliffs, raised terrace + stairs, regional pool/props; arrival (17,29)).
+# Wave 4C Prismfall v2 grotto: 3-row cliffs, asymmetric terrace + stairs, organic pool/Magma, fog/tone; arrival (17,29)).
 id: 549
 name: Brinecut Mine Hollow
 parent: 545
 bgm: Dungeon - Cave
 map_audio: {bgm: Dungeon - Cave, bgs: Drip - Nadir}
 field: CAVE
+tone: [-6, 4, -4, 4]
 metadata: {Name: Brinecut Mine Hollow, Outdoor: false, ShowArea: true, BattleBack: cave, SnapEdges: true}
 biome: cave
 encounter_step: 25
+fog: {name: prismfall_cave, opacity: 24, blend: 0, zoom: 150, sx: 1, sy: 0}
 raw: data/raw/549.npy
 tileset: 57
 events:

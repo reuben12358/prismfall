@@ -1,16 +1,18 @@
 # 667: Cinderhorn Slag Grotto - BESPOKE flagship optional side cave off map 665 (mapgen/layouts/gen_optional_areas.py;
-# OPT-4 Prismfall v2 grotto: 3-row cliffs, raised terrace + stairs, regional pool/props; arrival (15,25)).
+# Wave 4C Prismfall v2 grotto: 3-row cliffs, asymmetric terrace + stairs, organic pool/Magma, fog/tone; arrival (15,25)).
 id: 667
 name: Cinderhorn Slag Grotto
 parent: 665
 bgm: Dungeon - Deep
 map_audio: {bgm: Dungeon - Deep, bgs: Lava - Ashkaar}
 field: VOLCANIC
+tone: [14, -6, -16, 6]
 metadata: {Name: Cinderhorn Slag Grotto, Outdoor: false, ShowArea: true, BattleBack: cave, SnapEdges: true}
 biome: cave
 encounter_step: 25
+fog: {name: prismfall_cave, opacity: 28, blend: 1, zoom: 170, sx: 1, sy: -1}
 raw: data/raw/667.npy
-tileset: 57
+tileset: 61
 events:
 - type: event
   name: OA way out
@@ -28,14 +30,14 @@ events:
   post: true
   text: CINDERHORN SLAG GROTTO — Forgemasters cooled crucible slag in this basalt pocket; the magma vein below still keeps the stone warm.
 - type: item
-  at: [15, 6]
+  at: [13, 6]
   item: EXPCANDYM
   name: OA item 1
 - type: item
-  at: [5, 12]
+  at: [18, 11]
   item: PPUP
   name: OA item 2
 - type: item
-  at: [24, 11]
+  at: [6, 12]
   item: DUSKSTONE
   name: OA item 3

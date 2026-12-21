@@ -1,14 +1,16 @@
 # 782: Hindmoor Veil Hollow - BESPOKE flagship optional side cave off map 781 (mapgen/layouts/gen_optional_areas.py;
-# OPT-4 Prismfall v2 grotto: 3-row cliffs, raised terrace + stairs, regional pool/props; arrival (17,21)).
+# Wave 4C Prismfall v2 grotto: 3-row cliffs, asymmetric terrace + stairs, organic pool/Magma, fog/tone; arrival (17,21)).
 id: 782
 name: Hindmoor Veil Hollow
 parent: 781
 bgm: Mood - Mystery
 map_audio: {bgm: Mood - Mystery, bgs: Glassfall Bleed}
 field: CRYSTAL_CAVERN
+tone: [-18, -14, 18, 10]
 metadata: {Name: Hindmoor Veil Hollow, Outdoor: false, ShowArea: true, BattleBack: cave, SnapEdges: true}
 biome: cave
 encounter_step: 25
+fog: {name: prismfall_glass, opacity: 18, blend: 1, zoom: 150, sx: 1, sy: 0}
 raw: data/raw/782.npy
 tileset: 57
 events:
@@ -28,11 +30,11 @@ events:
   post: true
   text: HINDMOOR VEIL HOLLOW — Pale veins of prism crystal thread the bedrock here, humming softly whenever a storm crosses the moor.
 - type: item
-  at: [17, 6]
+  at: [19, 6]
   item: EXPCANDYXL
   name: OA item 1
 - type: item
-  at: [6, 12]
+  at: [8, 10]
   item: PPMAX
   name: OA item 2
 - type: item

@@ -1,14 +1,16 @@
 # 567: Gullcry Caves Icefall - BESPOKE flagship optional side cave off map 564 (mapgen/layouts/gen_optional_areas.py;
-# OPT-4 Prismfall v2 grotto: 3-row cliffs, raised terrace + stairs, regional pool/props; arrival (17,25)).
+# Wave 4C Prismfall v2 grotto: 3-row cliffs, asymmetric terrace + stairs, organic pool/Magma, fog/tone; arrival (17,25)).
 id: 567
 name: Gullcry Caves Icefall
 parent: 564
 bgm: Dungeon - Cave
 map_audio: {bgm: Dungeon - Cave, bgs: Wind - Isenmar}
 field: FROZEN_LAKE
+tone: [-16, -6, 16, 8]
 metadata: {Name: Gullcry Caves Icefall, Outdoor: false, ShowArea: true, BattleBack: ice, SnapEdges: true}
 biome: cave
 encounter_step: 25
+fog: {name: prismfall_seamist, opacity: 20, blend: 1, zoom: 160, sx: -1, sy: 0}
 raw: data/raw/567.npy
 tileset: 57
 events:

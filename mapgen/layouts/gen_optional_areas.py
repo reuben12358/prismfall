@@ -89,16 +89,63 @@ def pieces(cells):
     return n
 
 
-# Kingdom-specific biome themes for the 160 optional side caves (verified TID57 palettes, fields, and BGM/BGS!)
+# Regional atmospheric fogs for the 160 optional side caves
+_FOG_CAVE  = {'name': 'prismfall_cave', 'opacity': 24, 'blend': 0, 'zoom': 150, 'sx': 1, 'sy': 0}
+_FOG_EMBER = {'name': 'prismfall_cave', 'opacity': 28, 'blend': 1, 'zoom': 170, 'sx': 1, 'sy': -1}
+_FOG_MIST  = {'name': 'prismfall_seamist', 'opacity': 20, 'blend': 1, 'zoom': 160, 'sx': -1, 'sy': 0}
+_FOG_GLASS = {'name': 'prismfall_glass', 'opacity': 18, 'blend': 1, 'zoom': 150, 'sx': 1, 'sy': 0}
+_FOG_PIPES = {'name': 'prismfall_gutterfall_pipes', 'opacity': 18, 'blend': 1, 'zoom': 160, 'sx': -1, 'sy': 0}
+
+# Kingdom-specific biome themes for the 160 optional side caves (verified TID57/TID61 palettes, pools, fogs, tones!)
 KINGDOM_THEME = {
-    'Elowen':     dict(p='L', pool='Sea Cave',  field='CAVE',             bgm='Dungeon - Cave',  bgs='Drip - Nadir',       bb='cave'),
-    'Isenmar':    dict(p='S', pool='Salt Lake', field='FROZEN_LAKE',      bgm='Dungeon - Cave',  bgs='Wind - Isenmar',     bb='ice'),
-    'Zenith':     dict(p='L', pool='Cave Pool', field='FACTORY',          bgm='Dungeon - Deep',  bgs='Machinery - Zenith', bb='cave'),
-    'Ossaria':    dict(p='E', pool='Cave Pool', field='DESERT',           bgm='Dungeon - Ruins', bgs='',                   bb='rocky'),
-    'Ashkaar':    dict(p='L', pool='Cave Pool', field='VOLCANIC',         bgm='Dungeon - Deep',  bgs='Lava - Ashkaar',     bb='cave'),
-    'Nadir':      dict(p='L', pool='Cave Pool', field='SWAMP',            bgm='Dungeon - Deep',  bgs='Drip - Nadir',       bb='cave'),
-    'Antumbra':   dict(p='S', pool='Cave Pool', field='CRYSTAL_CAVERN',   bgm='Mood - Mystery',  bgs='Glassfall Bleed',    bb='cave'),
-    'Crownhaven': dict(p='E', pool='Cave Pool', field='HOLLOW_CATHEDRAL', bgm='Dungeon - Ruins', bgs='Drip - Nadir',       bb='cave'),
+    'Elowen': dict(
+        p='L', tid=57, pool='Sea Cave', field='CAVE', bgm='Dungeon - Cave', bgs='Drip - Nadir', bb='cave',
+        fog=_FOG_CAVE, tone=[-6, 4, -4, 4],
+        props=['L_rock0', 'L_rock1', 'cv_xsea', 'cv_barn'],
+        decals=[(['L_fd0', 'L_fd1', 'L_fd2'], 5), (['L_rubble0', 'L_rubble1'], 3), (['cv_fung0', 'cv_fung1', 'cv_kelp0'], 4)],
+    ),
+    'Isenmar': dict(
+        p='S', tid=57, pool='Salt Lake', field='FROZEN_LAKE', bgm='Dungeon - Cave', bgs='Wind - Isenmar', bb='ice',
+        fog=_FOG_MIST, tone=[-16, -6, 16, 8],
+        props=['S_rock0', 'S_rock1', 'cv_xblue', 'cv_xsalt'],
+        decals=[(['S_fd0', 'S_fd1', 'S_fd2'], 5), (['fw_drift0', 'fw_drift1', 'fw_crack0'], 4), (['S_rubble0', 'S_rubble1'], 3)],
+    ),
+    'Zenith': dict(
+        p='L', tid=57, pool='Cave Pool', field='FACTORY', bgm='Dungeon - Deep', bgs='Machinery - Zenith', bb='cave',
+        fog=_FOG_PIPES, tone=[-4, -4, 4, 6],
+        props=['L_rock0', 'L_rock1', 'cv_tools', 'cv_cart', 'cv_xblue'],
+        decals=[(['L_fd0', 'L_fd1', 'L_fd2'], 5), (['L_rubble0', 'L_rubble1'], 4), (['cv_chalkx'], 2)],
+    ),
+    'Ossaria': dict(
+        p='E', tid=57, pool='Cave Pool', field='DESERT', bgm='Dungeon - Ruins', bgs='', bb='rocky',
+        fog=None, tone=[10, 0, -12, 4],
+        props=['E_rock0', 'E_rock1', 'cv_tools', 'cv_nest'],
+        decals=[(['E_fd0', 'E_fd1', 'E_fd2'], 6), (['E_rubble0', 'E_rubble1'], 4)],
+    ),
+    'Ashkaar': dict(
+        p='L', tid=61, pool='Magma', field='VOLCANIC', bgm='Dungeon - Deep', bgs='Lava - Ashkaar', bb='cave',
+        fog=_FOG_EMBER, tone=[14, -6, -16, 6],
+        props=['L_rock0', 'L_rock1', 'cv_tools', 'cv_cart'],
+        decals=[(['L_fd0', 'L_fd1', 'L_fd2'], 5), (['L_rubble0', 'L_rubble1'], 5)],
+    ),
+    'Nadir': dict(
+        p='S', tid=57, pool='Cave Pool', field='SWAMP', bgm='Dungeon - Deep', bgs='Drip - Nadir', bb='cave',
+        fog=_FOG_CAVE, tone=[-14, 4, -8, 12],
+        props=['S_rock0', 'S_rock1', 'cv_tools', 'cv_cart'],
+        decals=[(['S_fd0', 'S_fd1', 'S_fd2'], 4), (['cv_fung0', 'cv_fung1'], 6), (['S_rubble0', 'S_rubble1'], 3)],
+    ),
+    'Antumbra': dict(
+        p='S', tid=57, pool='Cave Pool', field='CRYSTAL_CAVERN', bgm='Mood - Mystery', bgs='Glassfall Bleed', bb='cave',
+        fog=_FOG_GLASS, tone=[-18, -14, 18, 10],
+        props=['S_rock0', 'S_rock1', 'cv_xblue', 'cv_xsalt'],
+        decals=[(['S_fd0', 'S_fd1', 'S_fd2'], 5), (['cv_xblue', 'cv_xrose2', 'fw_crack0'], 4), (['S_rubble0'], 3)],
+    ),
+    'Crownhaven': dict(
+        p='E', tid=57, pool='Cave Pool', field='HOLLOW_CATHEDRAL', bgm='Dungeon - Ruins', bgs='Drip - Nadir', bb='cave',
+        fog=_FOG_GLASS, tone=[-8, -6, 10, 8],
+        props=['E_rock0', 'E_rock1', 'cv_tools', 'cv_xsalt'],
+        decals=[(['E_fd0', 'E_fd1', 'E_fd2'], 5), (['E_rubble0', 'E_rubble1'], 4), (['cv_chalkx'], 2)],
+    ),
 }
 
 
@@ -110,46 +157,133 @@ def pick_theme(a):
     return KINGDOM_THEME['Elowen']
 
 
+def _apply_archetype_features(m, mask, rooms, cx, ey, arch, rng, th):
+    """Add asymmetric multi-elevation terraces, organic pools/chasm/rails to procedural OA caves (Wave 4C)."""
+    W, H = m.W, m.H
+    side = -1 if (arch % 2 == 0) else 1  # Alternate west/east asymmetry across caves!
+    # Helper: pick a non-entry room far from south mouth for a geological feature
+    far_rooms = sorted(rooms[1:], key=lambda r: (r[1], r[0] * side))
+
+    if arch == 0 and far_rooms:
+        # 0: Winding River Grotto — organic curved pool in a side lobe + raised far overlook terrace
+        px = max(6, min(W - 7, cx + side * max(4, W // 5)))
+        py = max(7, min(H - 10, H // 2 + rng.randint(-2, 2)))
+        m.room(px, py, 3.2, 2.2, h=FLOOR, c='w', rough=0.35, seed=7)
+        if th['pool'] == 'Sea Cave':
+            m.room(px - side * 2, py + 1, 2.0, 1.5, h=FLOOR, c='b', rough=0.30, seed=8)
+    elif arch == 1 and W >= 24 and H >= 22:
+        # 1: Chasm Switchback — central/offset volcanic or abyssal sinkhole PIT with surrounding gallery loop!
+        px = max(7, min(W - 8, cx + side * 3))
+        py = max(8, min(H - 10, H // 2))
+        m.room(px, py, 2.6, 1.8, h=0, c='p', rough=0.25, seed=9)
+        m.room(px, py, 5.2, 3.8, h=FLOOR, c='.', rough=0.25, seed=10)
+        m.room(px, py, 2.4, 1.6, h=0, c='p', rough=0.22, seed=11)
+    elif arch == 2 and W >= 24 and H >= 22:
+        # 2: Flooded Lagoon Cove — organic water pocket + dry curving rim path
+        px = max(7, min(W - 8, cx - side * 3))
+        py = max(8, min(H - 10, H // 2 + 1))
+        m.room(px, py, 5.6, 3.8, h=FLOOR, c='.', rough=0.25, seed=12)
+        m.room(px, py, 2.8, 1.8, h=FLOOR, c='w', rough=0.30, seed=13)
+    elif arch == 3 and W >= 24 and H >= 22:
+        # 3: Mine-Seam Shaft — authentic minecart rail spur + side brine/lava pocket
+        mid_y = max(9, min(H - 9, H // 2 + 2))
+        rx = max(6, min(W - 7, cx + side * 5))
+        m.box(min(cx, rx), mid_y - 1, max(cx, rx), mid_y + 1, h=FLOOR, c='.')
+        m.box(cx - 1, mid_y, cx + 1, ey - 2, h=FLOOR, c='.')
+        m.rails([(cx, ey - 3), (cx, mid_y), (rx, mid_y)])
+        m.room(max(6, min(W - 7, cx - side * 5)), max(7, mid_y - 3), 2.2, 1.8, h=FLOOR, c='w', rough=0.30, seed=14)
+    elif arch == 4 and W >= 24 and H >= 24:
+        # 4: Raised Corner Sanctuary Terrace (offset west or east — NOT centered mirror!) + stairs
+        tx0 = 5 if side < 0 else max(6, W - 14)
+        tx1 = min(W - 6, tx0 + 8)
+        if tx1 - tx0 >= 6:
+            m.box(tx0, 7, tx1, 13, h=FLOOR, c='.')
+            m.box(tx0, 4, tx1, 7, h=TER, c='.')
+            sx = (tx0 + tx1) // 2 - 1
+            m.stairs(sx, 7, w=3, n=2, c='.')
+            # Side spring opposite the terrace
+            ox = W - 8 if side < 0 else 7
+            m.room(ox, max(9, H // 2 + 1), 2.5, 2.0, h=FLOOR, c='w', rough=0.32, seed=15)
+    elif arch == 5 and W >= 24 and H >= 22:
+        # 5: Sunken Pillar Hall — organic rock pillar island + flanking glowing spring
+        px = max(8, min(W - 9, cx + side * 2))
+        py = max(8, min(H - 10, H // 2))
+        m.room(px, py, 6.0, 4.2, h=FLOOR, c='.', rough=0.28, seed=16)
+        m.room(px, py, 1.8, 1.4, h=6, c='x', rough=0.20, seed=17)
+        m.room(max(6, min(W - 7, px - side * 5)), max(7, py - 2), 2.2, 1.7, h=FLOOR, c='w', rough=0.28, seed=18)
+
+    # Protect outer rock border and south arrival vestibule cleanly
+    m.cls[:3, :] = 'x'; m.ht[:3, :] = 6
+    m.cls[-2:, :] = 'x'; m.ht[-2:, :] = 6
+    m.cls[:, :3] = 'x'; m.ht[:, :3] = 6
+    m.cls[:, -3:] = 'x'; m.ht[:, -3:] = 6
+    m.cls[ey - 2:ey + 1, cx - 1:cx + 2] = '.'
+    m.ht[ey - 2:ey + 1, cx - 1:cx + 2] = FLOOR
+    m.tidy(passes=2)
+
+
 def build(a):
     W, H = a['size']
     th = pick_theme(a)
+    tid = th.get('tid', TID57)
+    arch = a['id'] % 6
     import io, contextlib
     for attempt in range(30):
+        rng = random.Random(a['seed'] + attempt * 131)
         mask, rooms, (cx, ey) = carve(W, H, a['seed'] + attempt * 101)
         arrive = (cx, ey - 1)
-        m = Cave(W, H, th['p'], seed=a['seed'] + attempt, pool=th['pool'])
+        m = Cave(W, H, th['p'], seed=a['seed'] + attempt, pool=th['pool'], tid=tid)
         for y in range(H):
             for x in range(W):
-                if mask[y, x]: m.cls[y, x] = '.'; m.ht[y, x] = FLOOR
+                if mask[y, x]:
+                    m.cls[y, x] = '.'
+                    m.ht[y, x] = FLOOR
+        # Apply multi-elevation geological archetype on first 20 attempts (fallback clean carve if tight)
+        if attempt < 20:
+            _apply_archetype_features(m, mask, rooms, cx, ey, arch, rng, th)
         m.plan_cliffs(rows=2)
+        keep = {arrive, (cx, ey), (cx, ey - 2), (cx - 1, ey - 1), (cx + 1, ey - 1)}
+        for sx, sy, sw, sn in m.stairs_at:
+            for yy in range(sy - 1, sy + sn + 2):
+                for xx in range(sx - 1, sx + sw + 1):
+                    keep.add((xx, yy))
+        m.keep_clear |= keep
+        m.solid_props(th['props'], n=10, near_wall=True, seed=a['seed'] + attempt + 17, avoid=keep)
         m.patches()
         m.paint()
-        m.dress(n=10, seed=a['seed'] + attempt, avoid={arrive, (cx, ey)})
+        m.dress(n=16, groups=th['decals'], seed=a['seed'] + attempt + 29, avoid=keep)
+        _mount_wall_lamps(m, 5, rng)
         m.shadows()
-        L = RC.resolve(m.L, TID57).astype(np.int32)
+        L = RC.resolve(m.L, tid).astype(np.int32)
         T = L.copy(); fix_autotiles_single_layer(T)
         try:
             with contextlib.redirect_stdout(io.StringIO()):
-                seen = verify_4bit_bfs(T, TID57, [], arrive, [], 'probe')
+                seen = verify_4bit_bfs(T, tid, [], arrive, [], 'probe')
         except AssertionError:
             continue
-        if (cx, ey) not in seen or len(seen) < 120: continue
-        # items: roomy cells far from the arrival whose taking splits nothing, six or more steps apart
+        if (cx, ey) not in seen or len(seen) < 100:
+            continue
         from collections import deque
         dist = {arrive: 0}; q = deque([arrive])
         while q:
             x, y = q.popleft()
             for nb in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-                if nb in seen and nb not in dist: dist[nb] = dist[(x, y)] + 1; q.append(nb)
+                if nb in seen and nb not in dist:
+                    dist[nb] = dist[(x, y)] + 1; q.append(nb)
         base = pieces(seen)
         spots = []
         for c in sorted(dist, key=lambda c: (-dist[c], c)):
-            if len(spots) == len(a['items']): break
-            if dist[c] < 8 or sum((c[0] + dx, c[1] + dy) in seen for dx in (-1, 0, 1) for dy in (-1, 0, 1)) < 7: continue
-            if any(abs(c[0] - p[0]) + abs(c[1] - p[1]) < 6 for p in spots): continue
-            if pieces(seen - set(spots) - {c}) != base: continue
+            if len(spots) == len(a['items']):
+                break
+            if dist[c] < 7 or sum((c[0] + dx, c[1] + dy) in seen for dx in (-1, 0, 1) for dy in (-1, 0, 1)) < 6:
+                continue
+            if any(abs(c[0] - p[0]) + abs(c[1] - p[1]) < 6 for p in spots):
+                continue
+            if pieces(seen - set(spots) - {c}) != base:
+                continue
             spots.append(c)
-        if len(spots) == len(a['items']): break
+        if len(spots) == len(a['items']):
+            break
     else:
         raise SystemExit('gen_optional_areas: %d would not carve' % a['id'])
     hx, hy = a['door']
@@ -163,17 +297,20 @@ def build(a):
            'end' % (a['host'], hx, hy + 1))
     events = [{'type': 'event', 'name': 'OA way out', 'at': [cx, ey],
                'pages': [{'trigger': 'touch', 'move': 'fixed', 'through': True, 'commands': [{'script': out}]}]}]
-    for i, ((x, y), (item, _n)) in enumerate(zip(spots, a['items'])):   # one ball each (Essentials item balls hold one)
+    for i, ((x, y), (item, _n)) in enumerate(zip(spots, a['items'])):
         events.append({'type': 'item', 'at': [x, y], 'item': item, 'name': 'OA item %d' % (i + 1)})
     head = {'_file': a['spec'], 'id': a['id'], 'name': a['name'], 'parent': a['host'], 'bgm': th['bgm'],
             'map_audio': {'bgm': th['bgm'], 'bgs': th['bgs']},
             'field': th['field'],
+            'tone': th['tone'],
             'metadata': {'Name': a['name'], 'Outdoor': False, 'ShowArea': True, 'BattleBack': th['bb'], 'SnapEdges': True},
             'biome': 'cave', 'encounter_step': 25}
-    write_spec_and_raw(L, a['id'], TID57, head, events,
+    if th.get('fog'):
+        head['fog'] = th['fog']
+    write_spec_and_raw(L, a['id'], tid, head, events,
                        '# %d: %s - an optional side cave off map %d (GENERATED by mapgen/layouts/gen_optional_areas.py;\n'
-                       '# regional theme=%s field=%s; keeps id, arrival (%d,%d) and way out (%d,%d)).\n'
-                       % (a['id'], a['name'], a['host'], th['p'], th['field'], cx, ey - 1, cx, ey), start=arrive)
+                       '# Wave 4C arch=%d theme=%s tid=%d field=%s; keeps id, arrival (%d,%d) and way out (%d,%d)).\n'
+                       % (a['id'], a['name'], a['host'], arch, th['p'], tid, th['field'], cx, ey - 1, cx, ey), start=arrive)
     return arrive
 
 
@@ -234,12 +371,11 @@ BESPOKE_CAVES = {
     },
     667: {
         'tag': 'ashkaar_slag',
-        'p_override': 'E',
         'plaque_name': 'Forgemaster Crucible Note',
         'plaque_text': "CINDERHORN SLAG GROTTO — Forgemasters cooled crucible slag in this basalt pocket; the magma vein below still keeps the stone warm.",
-        'solid_props': ['E_rock0', 'E_rock1', 'cv_tools', 'cv_cart'],
-        'big_stamps': ['E_stal', 'cv_lamp_on', 'cv_post'],
-        'decals': [(['E_fd0', 'E_fd1', 'E_fd2'], 5), (['E_rubble0', 'E_rubble1'], 5), (['cv_chalkx'], 2)],
+        'solid_props': ['L_rock0', 'L_rock1', 'cv_tools', 'cv_cart'],
+        'big_stamps': ['L_stal', 'cv_lamp_on', 'cv_post'],
+        'decals': [(['L_fd0', 'L_fd1', 'L_fd2'], 5), (['L_rubble0', 'L_rubble1'], 5), (['cv_chalkx'], 2)],
         'wall_lamps': 6,
     },
     722: {
@@ -393,54 +529,49 @@ def _sculpt_bespoke_geometry(m, cfg, ax, ay):
         m.box(cx - 10, 24, cx + 10, 26, h=FLOOR, c='.')
 
     elif tag == 'nadir_soot':
-        # Twin flanking drainage basins separated by stone causeway, mushroom alcoves, raised north pump vault
-        m.room(cx, 22, 9.5, 4.8, h=FLOOR, c='.', rough=0.32, seed=2)
-        m.room(cx, 15, 10.0, 4.8, h=FLOOR, c='.', rough=0.30, seed=3)
-        # Flush FLOOR from y=9 right under TER (y=4..8)
-        m.box(6, 9, W - 7, 25, h=FLOOR, c='.')
-        m.box(6, 4, W - 7, 8, h=TER, c='.')
-        m.stairs(cx - 1, 8, w=3, n=3, c='.')
-        # Twin drainage pools flanking central causeway (x=cx-2..cx+2 stays dry!)
-        m.box(6, 15, cx - 4, 21, h=FLOOR, c='w')
-        m.box(cx + 4, 15, W - 7, 21, h=FLOOR, c='w')
+        # Asymmetric sunken sump basin on the west + raised northeast pump terrace (NO 90-deg box pools!)
+        m.room(cx, 22, 9.5, 4.8, h=FLOOR, c='.', rough=0.34, seed=2)
+        m.room(cx - 2, 15, 10.5, 5.2, h=FLOOR, c='.', rough=0.32, seed=3)
+        m.box(cx - 2, 9, W - 7, 25, h=FLOOR, c='.')
+        m.box(cx - 1, 4, W - 7, 8, h=TER, c='.')
+        m.stairs(cx + 3, 8, w=3, n=3, c='.')
+        # Organic curved sump pools (west main basin + southeast seepage pocket)
+        m.room(9, 17, 3.6, 3.0, h=FLOOR, c='w', rough=0.35, seed=5)
+        m.room(W - 9, 21, 2.4, 2.0, h=FLOOR, c='w', rough=0.32, seed=6)
         m.box(cx - 2, 11, cx + 2, 26, h=FLOOR, c='.')
 
     elif tag == 'ashkaar_slag':
-        # Deep volcanic caldera chasm ringed by warm burnt-basalt gallery loop + quench pool + raised north forge terrace
-        m.room(cx, 17, 10.0, 5.8, h=FLOOR, c='.', rough=0.30, seed=2)
-        # Flush FLOOR from y=8 right under TER (y=4..7)
+        # Volcanic basalt gallery looping around a glowing organic PF Magma caldera + raised northwest forge ledge!
+        m.room(cx, 17, 10.5, 6.0, h=FLOOR, c='.', rough=0.32, seed=2)
         m.box(5, 8, W - 6, 22, h=FLOOR, c='.')
-        m.box(6, 4, W - 7, 7, h=TER, c='.')
-        m.stairs(cx - 1, 7, w=3, n=3, c='.')
-        # Central volcanic slag sinkhole (chasm, h=0, c='p') with clear basalt ring on all sides!
-        m.room(cx, 16, 3.6, 2.2, h=0, c='p', rough=0.20, seed=5)
-        # Side quench trough (steaming Cave Pool)
-        m.box(6, 19, 8, 21, h=FLOOR, c='w')
+        m.box(5, 4, cx + 3, 7, h=TER, c='.')
+        m.stairs(cx - 3, 7, w=3, n=3, c='.')
+        # Organic glowing PF Magma caldera pool (offset east) + deep volcanic vent pit!
+        m.room(cx + 2, 16, 4.2, 2.6, h=FLOOR, c='w', rough=0.35, seed=5)
+        m.room(8, 19, 2.4, 1.8, h=0, c='p', rough=0.28, seed=6)
         m.box(5, 10, W - 6, 12, h=FLOOR, c='.')
-        m.box(9, 20, W - 6, 22, h=FLOOR, c='.')
+        m.box(cx - 2, 20, W - 6, 22, h=FLOOR, c='.')
 
     elif tag == 'zenith_cable':
-        # Cable maintenance cut: clean granite hall, east coolant sump, service rail spur, raised north winch deck
-        # Flush FLOOR from y=8 right under TER (y=4..7)
+        # Cable maintenance cut: curved granite vault, organic east coolant lagoon, rail spur, raised northwest winch deck
+        m.room(cx, 16, 10.0, 5.8, h=FLOOR, c='.', rough=0.28, seed=2)
         m.box(6, 8, W - 7, 22, h=FLOOR, c='.')
-        m.room(7, 16, 3.2, 4.0, h=FLOOR, c='.', rough=0.25, seed=2)
-        m.box(6, 4, W - 7, 7, h=TER, c='.')
-        m.stairs(cx - 1, 7, w=3, n=3, c='.')
-        # East coolant sump pool
-        m.box(cx + 4, 14, W - 7, 19, h=FLOOR, c='w')
+        m.box(6, 4, cx + 4, 7, h=TER, c='.')
+        m.stairs(cx - 2, 7, w=3, n=3, c='.')
+        # Organic east coolant sump lagoon (NO rectangle!)
+        m.room(W - 9, 16, 3.4, 2.8, h=FLOOR, c='w', rough=0.32, seed=5)
         # Clean service rail spur from south vestibule to west alcove
         m.rails([(cx, 22), (cx, 14), (8, 14)])
 
     elif tag == 'antumbra_veil':
-        # Shimmering twin crystal reflection pools flanking luminous central aisle + raised north prism dais
-        m.room(cx, 15, 11.5, 4.8, h=FLOOR, c='.', rough=0.30, seed=2)
-        # Flush FLOOR from y=7 right under TER (y=4..6) so flanking lavender cliffs sit flush with stairs!
+        # Asymmetric crystal reflection crescent + curving luminous aisle + raised east prism gallery
+        m.room(cx, 15, 11.5, 5.2, h=FLOOR, c='.', rough=0.34, seed=2)
         m.box(6, 7, W - 7, 19, h=FLOOR, c='.')
-        m.box(8, 4, W - 9, 6, h=TER, c='.')
-        m.stairs(cx - 1, 6, w=3, n=3, c='.')
-        # Twin flanking reflection pools (leaving spacious aisle + outer rims)
-        m.box(8, 13, cx - 4, 16, h=FLOOR, c='w')
-        m.box(cx + 4, 13, W - 9, 16, h=FLOOR, c='w')
+        m.box(cx - 2, 4, W - 8, 6, h=TER, c='.')
+        m.stairs(cx + 1, 6, w=3, n=3, c='.')
+        # Organic crystal reflection pools (offset west & southeast — breaks symmetry!)
+        m.room(9, 14, 3.2, 2.4, h=FLOOR, c='w', rough=0.34, seed=5)
+        m.room(W - 10, 17, 2.8, 2.0, h=FLOOR, c='w', rough=0.32, seed=6)
         m.box(cx - 2, 9, cx + 2, 21, h=FLOOR, c='.')
 
     # Protect outer rock frame so 3-row cliffs never clip map edges
@@ -460,12 +591,13 @@ def build_bespoke(a):
     from collections import deque
     W, H = a['size']
     th = pick_theme(a)
+    tid = th.get('tid', TID57)
     cfg = BESPOKE_CAVES[a['id']]
     ax, ay = tuple(a['arrive'])
     cx, ey = ax, ay + 1
     rng = random.Random(a['seed'] + 777)
 
-    m = Cave(W, H, cfg.get('p_override', th['p']), seed=a['seed'], pool=th['pool'])
+    m = Cave(W, H, cfg.get('p_override', th['p']), seed=a['seed'], pool=th['pool'], tid=tid)
     _sculpt_bespoke_geometry(m, cfg, ax, ay)
     m.plan_cliffs(rows=3)
 
@@ -482,15 +614,15 @@ def build_bespoke(a):
     m.solid_props(cfg['solid_props'], n=14, near_wall=True, seed=a['seed'] + 11, avoid=keep)
     _place_bespoke_big_stamps(m, cfg['big_stamps'], target_n=6, rng=rng, avoid=keep)
 
-    # Paint ground, autotiles (regional pool!), floor patches, 3-row cliffs, tracks, stairs, stamps, wall-foot AO shadows
+    # Paint ground, autotiles (regional pool/Magma!), floor patches, 3-row cliffs, tracks, stairs, stamps, wall-foot AO shadows
     m.paint()
     m.dress(n=18, groups=cfg['decals'], seed=a['seed'] + 23, avoid=keep)
     _mount_wall_lamps(m, cfg['wall_lamps'], rng)
 
-    L = RC.resolve(m.L, TID57).astype(np.int32)
+    L = RC.resolve(m.L, tid).astype(np.int32)
     T = L.copy(); fix_autotiles_single_layer(T)
     with contextlib.redirect_stdout(io.StringIO()):
-        seen = verify_4bit_bfs(T, TID57, [], (ax, ay), [], f"bespoke_{a['id']}")
+        seen = verify_4bit_bfs(T, tid, [], (ax, ay), [], f"bespoke_{a['id']}")
     assert (cx, ey) in seen, f"bespoke {a['id']}: exit {(cx, ey)} unreachable"
 
     # Choose a reachable plaque tile near arrival (adjacent to seen so player can inspect it!)
@@ -498,7 +630,7 @@ def build_bespoke(a):
         plaque_pt = min((c for c in seen if c not in {(ax, ay), (cx, ey)} and 2 <= abs(c[0] - ax) + abs(c[1] - ay) <= 4),
                         key=lambda c: abs(c[0] - ax) + abs(c[1] - ay))
 
-    # Place all 3 item balls cleanly: guarantee 1 on the raised north terrace (TER) and 2 in far east/west alcoves!
+    # Place all 3 item balls cleanly: guarantee 1 on the raised terrace (TER) and 2 in far alcoves!
     dist = {(ax, ay): 0}; q = deque([(ax, ay)])
     while q:
         x, y = q.popleft()
@@ -507,7 +639,6 @@ def build_bespoke(a):
                 dist[nb] = dist[(x, y)] + 1; q.append(nb)
     base = pieces(seen)
     spots = []
-    # First item: center-ish on the raised north terrace (ht == TER)
     ter_cands = [c for c in sorted(dist, key=lambda c: (-dist[c], c))
                  if m.ht[c[1], c[0]] == TER and c != plaque_pt
                  and sum((c[0] + dx, c[1] + dy) in seen for dx in (-1, 0, 1) for dy in (-1, 0, 1)) >= 6
@@ -549,11 +680,14 @@ def build_bespoke(a):
     head = {'_file': a['spec'], 'id': a['id'], 'name': a['name'], 'parent': a['host'], 'bgm': th['bgm'],
             'map_audio': {'bgm': th['bgm'], 'bgs': th['bgs']},
             'field': th['field'],
+            'tone': th['tone'],
             'metadata': {'Name': a['name'], 'Outdoor': False, 'ShowArea': True, 'BattleBack': th['bb'], 'SnapEdges': True},
             'biome': 'cave', 'encounter_step': 25}
-    write_spec_and_raw(L, a['id'], TID57, head, events,
+    if th.get('fog'):
+        head['fog'] = th['fog']
+    write_spec_and_raw(L, a['id'], tid, head, events,
                        '# %d: %s - BESPOKE flagship optional side cave off map %d (mapgen/layouts/gen_optional_areas.py;\n'
-                       '# OPT-4 Prismfall v2 grotto: 3-row cliffs, raised terrace + stairs, regional pool/props; arrival (%d,%d)).\n'
+                       '# Wave 4C Prismfall v2 grotto: 3-row cliffs, asymmetric terrace + stairs, organic pool/Magma, fog/tone; arrival (%d,%d)).\n'
                        % (a['id'], a['name'], a['host'], ax, ay), start=(ax, ay))
     return (ax, ay)
 
