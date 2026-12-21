@@ -218,22 +218,24 @@ def _stamp_into(m, W, H, name, x, y, solid=True, top_rows=None, copy_l0=False, r
     st = STAMPS[name]
     ly = st['layers']
     sh, sw = len(ly[0]), len(ly[0][0])
-    zs = (0, 1, 2) if copy_l0 else (1, 2)
     for dy in range(sh):
         for dx in range(sw):
             xx, yy = x + dx, y + dy
             if not (0 <= xx < W and 0 <= yy < H):
                 continue
-            for sz in zs:
+            t0 = int(ly[0][dy][dx])
+            if t0:
+                m.L[0, yy, xx] = t0
+                if copy_l0 and not int(ly[1][dy][dx]):
+                    m.L[1, yy, xx] = 0
+            for sz in (1, 2):
                 t = int(ly[sz][dy][dx])
                 if t:
                     tz = sz
                     if top_rows is not None and sz == 1 and dy < top_rows:
                         tz = 2
                     m.L[tz, yy, xx] = t
-            if copy_l0:
-                m.L[1, yy, xx] = 0
-            if solid and (ly[1][dy][dx] or ly[2][dy][dx]):
+            if solid and (ly[0][dy][dx] or ly[1][dy][dx] or ly[2][dy][dx]):
                 m.taken[yy, xx] = True
     if record_bldg is not None:
         record_bldg.append((x, y, sw, sh))

@@ -1256,8 +1256,7 @@ def build_ebbmouth_160(prev=False):
             if m.cls[y, x] == 'W' and x >= 49 + 2.8 * vnoise(0, y, 163, 4.0) - (y - 45) * 0.45:
                 m.cls[y, x] = 'o'
     lagoon(m, 0.58, seed=164)
-    # Add natural frozen sea-ice melt pond tucked cleanly in SE cove (x=52..57, y=47..51)
-    m.blob(54.5, 49.5, 3.2, 2.0, 'p', seed=188, only='o.', rough=0.35)
+    # (Removed stark cyan 'p' Frozen Pond blob on SE pier; keep rocky coastal cove clean!)
 
     # ---- 2. Upper Town Terrace & Dense Interlocking Nordic Forest Rim ----
     for y in range(H):
@@ -1413,7 +1412,7 @@ def build_ebbmouth_160(prev=False):
         ('fw_rack', 12, 31), ('fw_rack', 15, 31), ('pf_p_net', 40, 27), ('pf_p_net', 55, 29),
         ('pf_logbench', 17, 30), ('fw_brazier', 21, 27), ('fw_brazier', 8, 27), ('fw_brazier', 31, 26),
         ('fw_brazier', 42, 27), ('fw_brazier', 48, 17), ('fw_wood', 22, 31), ('sh_crates', 31, 20),
-        ('fw_sled', 24, 27), ('hb_crane', 47, 31), ('hb_crane', 54, 33), ('hb_crates4', 50, 34),
+        ('fw_sled', 24, 27), ('hb_crane', 47, 31), ('hb_crates4', 50, 34),
         ('hb_barrels', 41, 33), ('hb_tubs', 44, 34), ('hb_rope', 57, 35), ('hb_rope', 43, 36),
         ('hb_rope', 30, 14), ('pf_whalebone', 39, 15), ('pf_whalebone', 52, 15), ('pf_whalebone', 15, 45),
         ('hb_banner', 44, 14), ('hb_banner', 48, 14), ('wr_sacks', 40, 35), ('wr_sacks', 46, 33),
@@ -1437,16 +1436,15 @@ def build_ebbmouth_160(prev=False):
         if res:
             lamp_pts.append((res[0], res[1] + 1))
 
-    # ---- 7. Multi-Species Overlapping Nordic Conifer Clusters (ZERO lone grey snow stickers!) ----
+    # ---- 7. Multi-Species Overlapping Nordic Conifer Clusters (kept strictly clear of adjacent building roofs!) ----
     snow_groves = [
-        (22, 5, 4, 2.5, True),    # NE of Net-mender overlooking the river
-        (2, 24, 3, 2.2, False),   # West flank above Anglers' Guild
-        (13, 41, 4, 2.4, True),   # Mid-SW snow woods
-        (8, 50, 5, 2.8, True),    # SW coastal cliff pines
-        (55, 19, 4, 2.6, True),   # East bluff behind Net Loft & Gym
-        (41, 24, 3, 2.2, False),  # East bank pines above Market Bridge
-        (56, 30, 3, 2.2, False),  # Far-east quay pines
-        (18, 4, 3, 2.0, False),   # North terrace crest
+        (23, 4, 3, 1.8, True),    # NE of Net-mender overlooking the river (clear of wb_hut!)
+        (2, 24, 3, 2.0, False),   # West flank above Anglers' Guild
+        (13, 41, 4, 2.2, True),   # Mid-SW snow woods
+        (8, 50, 5, 2.6, True),    # SW coastal cliff pines
+        (56, 17, 3, 1.8, True),   # East bluff behind Net Loft & Gym (clear of wb_long3 roof!)
+        (40, 24, 2, 1.5, False),  # East bank pines above Market Bridge (clear of wb_long3!)
+        (56, 30, 3, 2.0, False),  # Far-east quay pines
     ]
     for idx, (cx, cy, cnt, rad, hero) in enumerate(snow_groves):
         place_snow_grove(m, cx, cy, count=cnt, radius=rad, on='.t', seed=idx + 30, hero=hero, prot=prot_wide)

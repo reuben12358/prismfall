@@ -879,7 +879,7 @@ def build_661():
             if h == 2 and y <= 17:
                 m.L[0, y, x] = pave[(x + y) % 2] if (12 <= y <= 15) else grv_t
             else:
-                m.L[0, y, x] = pave[(x + y) % 2] if is_track_bed else (drk_t if (x * 3 + y * 5) % 4 == 0 else grv_t)
+                m.L[0, y, x] = pave[(x + y) % 2] if is_track_bed else grv_t
 
     # TWO ICONIC TIMBER ORE-VIADUCT BRIDGES spanning the Rushing Canyon Gorge Streams!
     br_rects = [

@@ -419,9 +419,11 @@ def build_743():
     m.ht[6:22, 4:16] = 2         # West Uphill-Cascade Bluff (5-row mossy cliff!)
     m.ht[7:22, 60:72] = 2        # East Umbrella-Pavilion Bluff (5-row mossy cliff!)
 
-    # Twin Uphill Mirror Streams carved into the central valley (ht=0)
+    # Twin Uphill Mirror Streams carved into the central valley (ht=0) + waterfall plunge basins at y=21..24!
     m.ht[25:38, 17:32] = 0       # West Uphill Stream Pool
     m.ht[25:38, 44:59] = 0       # East Uphill Stream Pool
+    m.ht[21:26, 30:35] = 0       # West Waterfall Plunge Basin connecting straight into West Stream!
+    m.ht[21:26, 42:47] = 0       # East Waterfall Plunge Basin connecting straight into East Stream!
     # Natural organic curved pond corners
     m.ht[25:28, 17:20] = 1; m.ht[35:38, 17:20] = 1
     m.ht[25:28, 56:59] = 1; m.ht[35:38, 56:59] = 1
@@ -436,9 +438,13 @@ def build_743():
     m.cliffs()
     m.paint()
 
-    # Paint glassy twilight streams + dramatic Uphill Waterfalls rising onto the North Bluff face!
+    # Paint glassy twilight streams + upper feeding water lips + dramatic Uphill Waterfalls!
     water_mask = (m.ht == 0)
-    P6A._paint_auto_mask(m, water_mask, 'Still water', 'rejuvenation', cls_char='w')
+    # Upper headwater mirror basins on the North Bluff feeding both waterfalls cleanly (y=14..16)!
+    upper_feed = np.zeros((H, W), dtype=bool)
+    upper_feed[14:17, 31:34] = True
+    upper_feed[14:17, 43:46] = True
+    P6A._paint_auto_mask(m, water_mask | upper_feed, 'Still water', 'rejuvenation', cls_char='w')
     # Uphill waterfall cascades along the north retaining wall flanking the central monolith stair!
     wf_base = K.V('Waterfall', 'rejuvenation')
     wf_bot = K.V('Waterfall bottom', 'rejuvenation')
@@ -460,13 +466,14 @@ def build_743():
     grass_t = int(m.L[0, 44, 15])
     for y in range(H):
         for x in range(W):
-            if m.cliff[y, x] or m.ht[y, x] == 0:
+            if m.cliff[y, x] or m.ht[y, x] == 0 or upper_feed[y, x]:
                 continue
             m.L[1, y, x] = 0
             is_causeway = (
                 (cx - 2 <= x <= cx + 2 and (0 <= y <= 15 or 21 <= y <= 55)) or   # Central Lantern Causeway!
                 (14 <= x <= 62 and 39 <= y <= 43) or                             # Southern Lantern Cross-Walk
-                (15 <= x <= 61 and 21 <= y <= 24) or                             # Upper Threshold Forecourt
+                (15 <= x <= 29 and 21 <= y <= 24) or                             # Upper West Approach (clear of plunge pool!)
+                (48 <= x <= 61 and 21 <= y <= 24) or                             # Upper East Approach (clear of plunge pool!)
                 (58 <= x <= 75 and 30 <= y <= 34) or                             # East Forest Trail -> 752!
                 (8 <= x <= 17 and 26 <= y <= 41) or                              # West Glade Trail
                 (59 <= x <= 67 and 26 <= y <= 41) or                             # East Glade Trail
@@ -475,8 +482,6 @@ def build_743():
             if is_causeway:
                 m.L[0, y, x] = grv_t if (cx - 2 <= x <= cx + 2 or y <= 15) else drt_t
                 m.cls[y, x] = 'd'
-            elif m.ht[y, x] == 2:
-                m.L[0, y, x] = drk_t if (x + y) % 4 == 0 else grass_t
             else:
                 m.L[0, y, x] = grass_t
 
@@ -488,17 +493,12 @@ def build_743():
 
     # --- 2. Tall Lantern-Lined Monolith Arch, Pavilion & Dusk Landmarks ---
     b_rects = []
-    # HERO FOCAL LANDMARK: Tall Lantern-Lined Monolith Gateway centered at `cx = 38` on the North Bluff!
-    # (`pf_chalkarch` 7x5 spanning x=35..41, y=7..11 — player walks cleanly beneath/around or flanks right through!)
-    # Wait: check `pf_chalkarch` passability — place towering twin monolith piers at x=33..34 & x=42..43 + high lintel/arches
-    # AND place `pf_chalkarch` as ceremonial northern crown monument framing the North Gate!
     P6A._stamp_into(m, W, H, 'gt_tower', 31, 6, solid=True, top_rows=3, record_bldg=b_rects)
     P6A._stamp_into(m, W, H, 'gt_tower', 43, 6, solid=True, top_rows=3, record_bldg=b_rects)
-    for col_x, col_y in ((34, 11), (42, 11), (34, 22), (42, 22), (34, 34), (42, 34), (34, 46), (42, 46)):
+    for col_x, col_y in ((34, 11), (42, 11), (34, 26), (42, 26), (34, 35), (42, 35), (34, 46), (42, 46)):
         P6A._stamp_into(m, W, H, 'nr_col', col_x, col_y, solid=True, top_rows=1)
     for sp_x, sp_y in ((29, 12), (46, 12), (25, 8), (50, 8), (11, 10), (9, 15)):
         P6A._stamp_into(m, W, H, 'gd_spire', sp_x, sp_y, solid=True, top_rows=2)
-    # East Bluff Shelter Pavilion (for `AN_UMBRELLA` — "open it indoors, which is outdoors here"!)
     P6A._stamp_into(m, W, H, 'gl_shed', 64, 9, solid=True, top_rows=3, record_bldg=b_rects)
     P6A._stamp_into(m, W, H, 'pf_shrine', 8, 9, solid=True, top_rows=1)
 
@@ -558,6 +558,8 @@ def build_743():
     # --- 3. depthkit.py Directional Cast Shadows, 5-Row Cliff-Foot AO & Bridge Under-Shadows! ---
     avoid = (
         [(x, 55) for x in range(36, 41)] + [(x, 0) for x in range(36, 41)]
+        + [(x, 21) for x in range(29, 36)] + [(x, 21) for x in range(41, 48)]
+        + [(x, 25) for x in range(29, 36)] + [(x, 25) for x in range(41, 48)]
         + [(75, y) for y in range(30, 35)] + [(38, y) for y in range(15, 22)]
     )
     Lr, sh_stats = DK.apply_cast_shadows(

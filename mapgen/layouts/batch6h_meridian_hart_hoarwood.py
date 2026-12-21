@@ -830,15 +830,10 @@ def build_700():
         count=165,
     )
 
-    tex = [P1('gr_clover0'), P1('gr_clover1'), P1('gr_tuft0'), P1('gr_tuft1'), P1('nt_stone_gl'), P1('nt_stone_gl2')]
-    _dress_ground_natural(m, W, H, tex, rng, road_mask, prob=0.80,
+    tex = [P1('gr_clover0'), P1('gr_clover1'), P1('gr_tuft0'), P1('gr_tuft1')]
+    _dress_ground_natural(m, W, H, tex, rng, road_mask, prob=0.55,
                           exclude_rects=[(0, 31, 12, 38), (126, 31, 139, 38), (12, 62, 22, 69), (113, 62, 123, 69), (54, 7, 81, 22)])
-    for y in range(2, H - 2):
-        for x in range(2, W - 2):
-            if road_mask[y, x] and not chalk_hart[y, x] and not m.cliff[y, x] and m.ht[y, x] >= 1 and m.L[1, y, x] == 0 and m.L[2, y, x] == 0:
-                if not (31 <= y <= 38 and (x <= 10 or x >= 128)) and not (53 <= x <= 82 and 7 <= y <= 24):
-                    if rng.random() < 0.22:
-                        m.L[1, y, x] = rng.choice((P1('gr_clover0'), P1('gr_tuft0'), P1('nt_stone_gl')))
+    # Keep walkable paved roads clean (ZERO stone mounds scattered on roads!)
 
     Lr = RC.resolve(m.L, TID_WILD).astype(np.int32)
     P6A._fix_autotiles_single_layer(Lr)

@@ -485,7 +485,15 @@ def build_730():
     for bx, by in brazier_coords:
         P6A._stamp_into(m, W, H, 'fw_brazier', bx, by - 1, solid=True, top_rows=1)
 
-    # Dense 3–4 Row Asymmetric Perimeter Kristiline Spruce Canopy (ZERO `nt_stump_big`!)
+    # Dense 3–4 Row Asymmetric Perimeter Spruce Canopy (clean 2x3 pines — ZERO 4x6 box clipping or cliff-face straddling!)
+    cliff_buf = m.cliff.copy()
+    for dy in range(-2, 3):
+        for dx in range(-1, 2):
+            shifted = np.zeros_like(m.cliff)
+            sy0, sy1 = max(0, dy), min(H, H + dy)
+            sx0, sx1 = max(0, dx), min(W, W + dx)
+            shifted[sy0:sy1, sx0:sx1] = m.cliff[sy0 - dy:sy1 - dy, sx0 - dx:sx1 - dx]
+            cliff_buf |= shifted
     canopy_mask = np.zeros((H, W), dtype=bool)
     canopy_mask[:, 0:9] = True
     canopy_mask[:, 59:68] = True
@@ -493,14 +501,14 @@ def build_730():
     canopy_mask[53:60, 38:68] = True
     canopy_mask[22:29, 0:13] = True
     canopy_mask[22:29, 55:68] = True
-    canopy_mask &= (~road_mask) & (~m.cliff) & (m.ht >= 1)
+    canopy_mask &= (~road_mask) & (~cliff_buf) & (m.ht >= 1)
     canopy_mask[50:60, 27:39] = False
     _fill_canopy(m, W, H, canopy_mask, rng,
-                 trees=('kf_tree', 'tr_pine', 'tr_pine2', 'nt_pine_blue', 'pf_g_tree2_ice'), step_x=2, step_y=2)
+                 trees=('tr_pine', 'tr_pine2', 'nt_pine_blue'), step_x=2, step_y=3)
 
-    open_mask = (m.ht >= 1) & (~m.cliff) & (~road_mask) & (~canopy_mask) & (m.cls != 'w') & (m.cls != 'W')
+    open_mask = (m.ht >= 1) & (~cliff_buf) & (~road_mask) & (~canopy_mask) & (m.cls != 'w') & (m.cls != 'W')
     _scatter_canopy_accents(m, W, H, rng, open_mask,
-                            ('kf_tree', 'tr_pine', 'nt_pine_blue', 'pf_g_tree2_ice', 'fw_stone'), count=115)
+                            ('tr_pine', 'tr_pine2', 'nt_pine_blue', 'fw_stone'), count=95)
 
     _dress_snow_clean(m, W, H, rng, road_mask,
                       exclude_rects=[(29, 54, 36, 59), (16, 34, 21, 37), (26, 11, 31, 15), (50, 11, 55, 15)],

@@ -1487,18 +1487,7 @@ def build_525():
             if not r.road_mask[max(0, y - 1):y + s['h'] + 1, max(0, x - 1):x + s['w'] + 1].any():
                 m.stamp(n, x, y, mark='B')
 
-    # Silk drapes, layered canopy fringe (ZERO broken nt_conifer!), blooming undergrowth
-    CK.drapes_along(r, every=3, seed=2)
-    for _ in range(W * H // 24):
-        nm = rng.choice(['pf_p_web', 'pf_p_web1', 'gw_cocoons', 'gw_cocoons', 'pf_p_strand_w', 'pf_p_strand_p', 'gw_drape0', 'gw_drape1'])
-        x, y = rng.randrange(W), rng.randrange(H)
-        st_ = STAMPS[nm]
-        if nm.startswith('gw_drape') or nm == 'gw_cocoons':
-            if y + st_['h'] < H and (m.cls[y, x:x + st_['w']] == 'T').all() and m.free(x, y + 1, st_['w'], st_['h'] - 1, on='.dt'):
-                m.stamp(nm, x, y, mark=None)
-        elif m.free(x, y, st_['w'], st_['h'], on='.'):
-            m.stamp(nm, x, y, mark=None)
-
+    # Layered canopy fringe (ZERO floating gw_drape white curtains!), blooming undergrowth
     CK.fringe(r, ['nt_dark_sh', 'nt_teal_b', 'nt_dpine_sh', 'nt_olive', 'nt_blossom'], 48, box=(0, 0, 31, H), seed=1, near_forest=3)
     CK.fringe(r, ['nt_tree_blue', 'nt_pine_blue', 'nt_tree_purp', 'nt_pine_purp'], 16, box=(31, 13, W, H), seed=2, near_forest=3)
     CK.undergrowth(r, 85, kinds=('nt_fern0', 'nt_fern1', 'nt_shrub0', 'nt_shrub1', 'ak_fern', 'nt_azalea0', 'nt_azalea2'), seed=3)
@@ -1543,16 +1532,7 @@ def build_525():
         seed=525,
     )
 
-    # Shimmering Veil curtain around Masquerain's crystal-mist pocket
-    VEIL = [int(np.array(STAMPS['bl_veil%d' % i]['layers']).max()) for i in (0, 1)]
-    for y in range(31, 38):
-        for x in range(18, 22):
-            if m.cls[y, x] in '.gd' and m.L[2, y, x] == 0 and (x == 19 or (x == 20 and y % 2) or (x in (18, 21) and (x + y) % 3 == 0)):
-                m.L[2, y, x] = VEIL[(x + y) % 2]
-
-    # Dramatic volumetric sunbeam shafts & glowing sacred sanctuary halos!
-    for sx_, sy_ in ((23, 17), (28, 17), (25, 21), (14, 25), (35, 30), (13, 4), (33, 2), (7, 13)):
-        put_overlay_stamp(m, 'cv_shaft', sx_, sy_, z=2)
+    # Warm glowing sacred sanctuary halos (ZERO floating bl_veil curtains or outdoor cv_shaft smears!)
     for gx_, gy_ in ((25, 19), (29, 23), (22, 33), (14, 26), (34, 31), (14, 4)):
         put_overlay_stamp(m, 'pf_glow', gx_, gy_, z=2)
 

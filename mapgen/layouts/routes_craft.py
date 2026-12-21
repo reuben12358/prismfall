@@ -76,7 +76,7 @@ def build_527():
         beach = 0
         for k, (a, b, dep) in coves.items():
             if a <= x <= b: beach = int(round(dep * (1 - ((x - (a + b) / 2) / ((b - a) / 2 + 1)) ** 2)) + 1)
-        deep = sea0 + beach + 6 + int(3 * vnoise(x, 1, 528, 7.0))
+        deep = H - 3 + int(round(1.6 * math.sin(x / 11.0) + 1.5 * vnoise(x, 1, 528, 8.0)))
         for y in range(sea0, H):
             m.ht[y, x] = 0
             m.cls[y, x] = 's' if y < sea0 + 2 + beach and beach else ('W' if y >= deep else 'w')
@@ -206,13 +206,13 @@ def build_527():
     CK.props(r, ['ck_pebbles', 'ck_boulder'], 10, box=(0, 0, 64, 14), clump=3, seed=9)
     for (x, y) in ((107, 5), (119, 4), (108, 8), (119, 9)):
         r.near('nt_reed1', x, y, on='.', r=2)
-    # gorse hedgerows along the road's seaward side, with gaps (the heath is broken into fields, not one lawn)
+    # gorse hedgerows along the road's seaward side, set cleanly back >= 3 rows off the winding sand road!
     rng = random.Random(527)
     for x in range(2, 136):
         ys = [y for y in range(16, 40) if r.road_mask[y, x]]
-        if not ys or vnoise(x, 0, 5270, 6.0) < 0.42: continue
-        y = max(ys) + 2
-        if m.free(x, y, 1, 1, on='.') and not m.cliff[y, x] and rng.random() < 0.8:
+        if not ys or vnoise(x, 0, 5270, 6.0) < 0.45: continue
+        y = max(ys) + 3
+        if m.inb(x, y) and m.free(x, y, 1, 1, on='.') and not m.cliff[y, x] and not r.road_mask[max(0, y - 1):y + 2, max(0, x - 1):x + 2].any() and rng.random() < 0.72:
             m.stamp(rng.choice(['nt_bush0', 'nt_bush1', 'nt_fern0', 'nt_bush1']), x, y, mark='B')
     # trees: a wind-bent fringe of coast pines and teal oaks in front of the woods and copses; undergrowth
     CK.fringe(r, CK.FRINGE['coast'], 150, seed=1, near_forest=4)
@@ -257,9 +257,11 @@ def build_528():
     # ---- the sea, the beach and the foredune ridge (h1)
     for x in range(W):
         sea = 67 + 2.0 * (vnoise(x, 0, 5281, 10.0) - 0.5) * 2 + bump(x, 20, 10, 2) - bump(x, 70, 12, 2)
-        fd = 54 + 1.6 * (vnoise(x, 1, 5282, 14.0) - 0.5) * 2 + bump(x, 28, 7, 3) + bump(x, 92, 8, 2)
+        # Curve foredune ridge NORTH behind the half-buried theatre barge (x=10..30) so no cliff slices the hull!
+        fd = 54 + 1.6 * (vnoise(x, 1, 5282, 14.0) - 0.5) * 2 - bump(x, 20, 11, 5) + bump(x, 92, 8, 2)
+        deep = H - 3 + int(round(1.6 * math.sin(x / 10.0) + 1.5 * vnoise(x, 2, 5283, 8.0)))
         for y in range(H):
-            if y >= sea: m.cls[y, x] = 'W' if y >= sea + 6 + 2 * vnoise(x, 2, 5283, 6.0) else 'w'
+            if y >= sea: m.cls[y, x] = 'W' if y >= deep else 'w'
             elif y >= fd + 3: m.cls[y, x] = 's'
         for y in range(int(fd) - 5, int(fd) + 1):
             if 0 <= y < H: m.ht[y, x] = 1
@@ -410,7 +412,7 @@ def build_528():
     CK.paint_extras(r)
     for y in range(top_y + 1, land_y + 1):                                           # the polished chute (walkable decal)
         if m.cls[y, bx] in '.ust' and not m.cliff[y, bx] and m.L[2, y, bx] == 0: m.L[2, y, bx] = K.P1('mr_chute%d' % (y % 2))
-    for n, x, y in (('dk_rock_big', 60, 73), ('hb_boat2', 94, 70), ('dk_rock_big', 12, 72), ('dk_boulder', 34, 71), ('dk_boulder', 80, 72)):
+    for n, x, y in (('cs_wrockb0', 60, 73), ('hb_boat2', 94, 70), ('cs_wrockb1', 12, 72), ('cs_wrock1', 34, 71), ('cs_wrock2', 80, 72)):
         CK.water_stamp(r, n, x, y)
     CK.shore(r, wet=1, wet_noise=0.45, wrack=0.7, chalk_rocks=False)
     sea_pinks = [K.DECOR_SH['flowers'][i] for i in (2, 3)]
@@ -480,11 +482,11 @@ def build_541():
     r = Route(541, W, H, 'shore', kit={1: 'akc', 2: 'akc', 'default': 'akc'}, base='.')
     m = r.m
     m.gv_dark = 0.44                                                   # mottled wet ground
-    # ---- the estuary (west): channel, deep water, mud
+    # ---- the estuary (west): unified coastal tidal channel + mudflats (no razor-vertical Sea deep split!)
     for y in range(H):
         cw = 9 + 3.0 * (vnoise(0, y, 5411, 12.0) - 0.5) * 2 + bump(y, 84, 12, 5) - bump(y, 20, 10, 3)
         for x in range(W):
-            if x < cw: m.cls[y, x] = 'W' if x < cw - 4 else 'w'
+            if x < cw: m.cls[y, x] = 'w'
             elif x < cw + 3 + 2 * vnoise(x, y, 5412, 4.0): m.cls[y, x] = 'd'
     CK.smooth_sea(m, 2)
     # the wreckers' islet in the channel

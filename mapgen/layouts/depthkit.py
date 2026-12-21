@@ -608,12 +608,14 @@ def apply_cast_shadows(
         for bx, by, bw, bh in b_rects:
             if east_shadows:
                 sx = bx + bw
-                if 0 <= sx < W:
+                if 1 <= sx < W:
                     run = []
                     y_start = max(0, by + 1)
                     y_end = min(H - 1, by + bh - 1)
                     for y in range(y_start, y_end + 1):
-                        z = _free_ground_layer(sx, y)
+                        # Only cast an east drop shadow when the adjacent west cell actually has a building wall/roof tile!
+                        has_wall = (int(L[1, y, sx - 1]) >= 384 or int(L[2, y, sx - 1]) >= 384)
+                        z = _free_ground_layer(sx, y) if has_wall else None
                         if z is not None:
                             run.append((y, z))
                         else:
@@ -627,9 +629,10 @@ def apply_cast_shadows(
 
             if building_south_ao:
                 sy = by + bh
-                if 0 <= sy < H:
+                if 1 <= sy < H:
                     for x in range(max(0, bx), min(W, bx + bw)):
-                        z = _free_ground_layer(x, sy)
+                        has_base = (int(L[1, sy - 1, x]) >= 384 or int(L[2, sy - 1, x]) >= 384)
+                        z = _free_ground_layer(x, sy) if has_base else None
                         if z is not None:
                             L[z, sy, x] = ao_tile
                             stats['building_ao'] += 1
@@ -638,6 +641,13 @@ def apply_cast_shadows(
     if cliff_ao:
         for cx, cy in cliff_cells:
             sy = cy + 1
+            if not (0 <= cx < W and 0 <= cy < H and 0 <= sy < H):
+                continue
+            # Only cast cliff-base AO when (cx, cy) actually holds a solid cliff/wall tile (>= 384),
+            # never below waterfall cascades (autotiles < 384 on L1) or empty water!
+            c_l1, c_l2 = int(L[1, cy, cx]), int(L[2, cy, cx])
+            if c_l1 < 384 and c_l2 < 384:
+                continue
             z = _free_ground_layer(cx, sy)
             if z is not None:
                 L[z, sy, cx] = wall_ao_tile
@@ -649,7 +659,7 @@ def apply_cast_shadows(
                     stats['cliff_ao'] += 1
                     cliff_water_ao += 1
 
-    # --- Pass C: Bridge & Pier Under-Shadows (South Edge Over Open Water / Lower Road) ---
+    # --- Pass C: Bridge & Pier Under-Shadows (South Edge Strictly Over Open Water) ---
     if bridge_shadows:
         for bx, by, bw, bh in br_rects:
             sy = by + bh
@@ -661,11 +671,6 @@ def apply_cast_shadows(
                 zw = _free_water_layer(x, sy)
                 if zw is not None:
                     L[zw, sy, x] = 14445 if (is_l and not is_r) else (14447 if (is_r and not is_l) else 14446)
-                    stats['bridge'] += 1
-                    continue
-                zg = _free_ground_layer(x, sy)
-                if zg is not None:
-                    L[zg, sy, x] = 17109 if (is_l and not is_r) else (17111 if (is_r and not is_l) else 17110)
                     stats['bridge'] += 1
 
     # --- Pass D: Standalone Prop Grounding AO ---

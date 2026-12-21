@@ -224,8 +224,6 @@ def build_808():
             if is_trail:
                 m.L[0, y, x] = grv_t if (cx - 2 <= x <= cx + 2) else drk_t
                 m.cls[y, x] = 'd'
-            elif m.ht[y, x] == 2:
-                m.L[0, y, x] = drk_t if (x + y) % 5 == 0 else grass_t
             else:
                 m.L[0, y, x] = grass_t
 
@@ -483,7 +481,7 @@ def build_770():
                 elif 18 <= x <= 57 and 38 <= y <= 49:
                     m.L[0, y, x] = low_t[(x * 3 + y * 7) % 4]
                 else:
-                    m.L[0, y, x] = grv_t if (x + y) % 3 else drk_t
+                    m.L[0, y, x] = grv_t
 
     # Gold Inlay Borders framing the Grave Glass Plaza & Central Lantern Promenade Square!
     for y in range(12, 19):

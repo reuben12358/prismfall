@@ -384,6 +384,8 @@ def build_672():
     # Subterranean Sump Chasms (`PF Sea Cave` + glowing `PF Cave Pool`, 0 walkable water!) spanned by iron-grate bridges!
     chasm_mask = np.zeros((H, W), dtype=bool)
     chasm_mask[44:54, 10:54] = True       # Upper Sump Chasm (`ht=2`, bridged West & East!)
+    chasm_mask[64:67, 27:38] = True       # Upper Waterfall Runoff Trough feeding twin falls cleanly!
+    chasm_mask[72:76, 26:39] = True       # Lower Recessed Waterfall Plunge Basin receiving both cascades!
     chasm_mask[78:86, 10:54] = True       # Lower Sump Chasm (`ht=1`, bridged Center along `x=28..36`!)
     chasm_mask[112:120, 8:24] = True      # SW Cage-Foot Drainage Sump
     chasm_mask[112:120, 40:56] = True     # SE Cage-Foot Drainage Sump
@@ -393,12 +395,13 @@ def build_672():
 
     glow_mask = np.zeros((H, W), dtype=bool)
     glow_mask[46:52, 26:38] = True
+    glow_mask[73:75, 28:37] = True        # Glowing plunge-pool core right beneath twin waterfalls!
     glow_mask[80:84, 14:24] = True
     glow_mask[80:84, 40:50] = True
     glow_mask &= chasm_mask
     P6A._paint_auto_mask(m, glow_mask, 'Cave Pool', 'pf', cls_char='p')
 
-    # Twin Animated Blue Runoff Waterfalls pouring down the 5-row industrial shaft cliffs!
+    # Twin Animated Blue Runoff Waterfalls pouring down the 5-row industrial shaft cliffs into the plunge basin!
     _paint_waterfall(m, 28, 30, 67, 72, bottom_row=True)
     _paint_waterfall(m, 34, 36, 67, 72, bottom_row=True)
 
@@ -412,7 +415,9 @@ def build_672():
     road_mask[43:68, 42:48] = True        # East Switchback Shaft Gallery!
     road_mask[56:62, 16:48] = True        # Mid-Shaft Cross-Gallery & Secret Adit Approach (`x=10..22`)!
     road_mask[56:62, 10:20] = True        # West Iron-Handprint Side Adit Forecourt!
-    road_mask[71:79, 15:49] = True        # Lower Sump North Platform (Campfire Rest!)
+    road_mask[71:79, 15:26] = True        # Lower West Campfire Platform (flanks plunge basin!)
+    road_mask[71:79, 39:49] = True        # Lower East Platform (flanks plunge basin!)
+    road_mask[76:79, 15:49] = True        # Lower Sump North Promenade curving south of plunge basin!
     road_mask[76:130, 29:36] = True       # GRAND LOWER SHAFT AVENUE -> `260 Ironreach` (`(32, 126)` spotless!)
     road_mask[106:112, 12:52] = True      # Lower Gallery Approach Crosswalk!
     road_mask[92:106, 12:18] = True       # Lower West Gallery Deck
@@ -506,12 +511,13 @@ def build_672():
     for y in range(2, H - 2):
         for x in range(5, W - 5):
             if chasm_mask[y, x] and m.cls[y, x] in ('w', 'p') and m.L[1, y, x] == 0 and m.L[2, y, x] == 0:
+                in_wf_zone = (64 <= y <= 73 and 27 <= x <= 37)
                 r = rng.random()
-                if r < 0.42 and y - 1 >= 2 and m.L[2, y - 1, x] == 0:
+                if r < 0.42 and not in_wf_zone and y - 1 >= 2 and m.L[2, y - 1, x] == 0:
                     P6A._stamp_into(m, W, H, rng.choice(('lm_steam0', 'lm_steam1')), x, y - 1, solid=False, top_rows=1)
-                elif r < 0.50 and y - 1 >= 2 and m.L[2, y - 1, x] == 0:
+                elif r < 0.50 and not in_wf_zone and y - 1 >= 2 and m.L[2, y - 1, x] == 0:
                     P6A._stamp_into(m, W, H, 'hb_post1', x, y - 1, solid=True, top_rows=1)
-                elif r < 0.84:
+                elif r < 0.84 and not (67 <= y <= 72 and 27 <= x <= 37):
                     m.L[1, y, x] = rng.choice(w_rocks)
             elif road_mask[y, x] and not m.cliff[y, x] and m.ht[y, x] >= 1 and m.cls[y, x] not in ('w', 'p', 'b') and m.L[1, y, x] == 0:
                 if not (24 <= x <= 40 and y <= 24) and not (29 <= x <= 35 and y >= 120):
@@ -1653,7 +1659,7 @@ def build_688():
             elif h == 2:
                 m.L[0, y, x] = drk_t
             else:
-                m.L[0, y, x] = drk_t if (x + y) % 3 != 0 else grv_t
+                m.L[0, y, x] = drk_t
 
     # --- 2. HERO ARCHITECTURE: Shattered Amphitheatre Colonnade, Glass-Bleed Ring & Echo Pedestal ---
     bldgs = []

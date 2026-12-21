@@ -258,11 +258,11 @@ def build_752():
     pond_mask = np.zeros((H, W), dtype=bool)
     pond_mask[22:36, 26:37] = True       # West Reflecting Pond
     pond_mask[22:36, 47:58] = True       # East Reflecting Pond
-    pond_mask[17:24, 37:48] = True       # North Mirror-Heart Pond Ring (center Sanctum Islet carved out below!)
+    pond_mask[16:26, 37:48] = True       # North Mirror-Heart Pond Ring extending under BOTH N & S bridges!
     pond_mask[44:54, 15:28] = True       # SW Twilight Lily-Pond
     pond_mask[44:54, 56:70] = True       # SE Wrong-Sky Reflecting Pool
-    # Center Sanctum Heart Islet inside the pond ring (x=39..45, y=18..23 — houses GARDEVOIRITE!)
-    pond_mask[18:24, 39:46] = False
+    # Center Sanctum Heart Islet inside the pond ring (x=39..45, y=19..22 — cleanly moated on all 4 sides!)
+    pond_mask[19:23, 39:46] = False
     # West & East Reflection-Stone Islets inside the twin ponds!
     pond_mask[26:32, 29:34] = False      # West Reflection Stone Islet (x=29..33, y=26..31)
     pond_mask[26:32, 50:55] = False      # East Reflection Stone Islet (x=50..54, y=26..31)
@@ -305,7 +305,6 @@ def build_752():
             if m.cliff[y, x] or pond_mask[y, x] or uphill_basin[y, x] or (9 <= x <= 12 and 23 <= y <= 28):
                 continue
             m.L[1, y, x] = 0
-            # Main winding borderland road: East (Kingsmead 83, 30..33) -> South-Center -> North-West (Glassmere 24..27, 0) + West (Mirror Mere 0, 26..29)!
             is_path = (
                 (24 <= x <= 27 and 0 <= y <= 21) or             # NW Road to Glassmere (753)
                 (0 <= x <= 26 and 26 <= y <= 29) or             # West Trail to Mirror Mere (742)
@@ -313,24 +312,22 @@ def build_752():
                 (60 <= x <= 83 and 30 <= y <= 34) or            # East Road to Kingsmead (756)
                 (60 <= x <= 64 and 30 <= y <= 41) or            # East Connector
                 (22 <= x <= 26 and 18 <= y <= 41) or            # West Mirror Fork Connector
-                (40 <= x <= 44 and 23 <= y <= 42) or            # Central Mirror-Maze Processional Axis!
-                (39 <= x <= 45 and 18 <= y <= 23) or            # Heart Sanctum Pedestal Islet!
+                (40 <= x <= 44 and 26 <= y <= 42) or            # Central Mirror-Maze Processional Axis!
+                (39 <= x <= 45 and 19 <= y <= 22) or            # Heart Sanctum Pedestal Islet!
                 (67 <= x <= 73 and 14 <= y <= 29) or            # East Tea-Party Terrace Approach
                 (14 <= x <= 18 and 16 <= y <= 29)               # West Uphill-Stream Bluff Path
             )
             if is_path:
                 m.L[0, y, x] = grv_t
                 m.cls[y, x] = 'd'
-            elif m.ht[y, x] == 2:
-                m.L[0, y, x] = drt_t if (x + y) % 5 == 0 else grass_t
             else:
                 m.L[0, y, x] = drk_t if (36 <= y <= 43 and 35 <= x <= 49) else grass_t
 
     # Symmetrical Timber Reflection Footbridges Crossing the Mirror-Maze Ponds!
     br_rects = []
-    # 1. Central South Bridge -> Heart Sanctum (x=41..43, y=23..26 -> crosses South Heart Moat!)
+    # 1. Central South Bridge -> Heart Sanctum (x=41..43, y=23..25 -> crosses South Heart Moat water!)
     br_rects.append(P6A._paint_bridge_v(m, 41, 43, 23, 25, style='fw'))
-    # 2. North Heart Bridge -> North Overlook Terrace (x=41..43, y=16..18!)
+    # 2. North Heart Bridge -> North Overlook Terrace (x=41..43, y=16..18 -> crosses North Heart Moat water!)
     br_rects.append(P6A._paint_bridge_v(m, 41, 43, 16, 18, style='fw'))
     # 3. West Mirror-Islet Bridges (Inner x=34..38 & Outer x=25..29 along y=28..30!)
     br_rects.append(P6A._paint_bridge_h(m, 34, 38, 28, 30, style='fw'))

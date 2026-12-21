@@ -770,11 +770,29 @@ def craft_salt_flats(m, seed=1, pink_keep=0.32, grey_salt=False, prot=None):
             if (near_water or (near_pan and nz < 0.45)) and m.cls[y, x] == 'S':
                 wet_mask[y, x] = True
 
+    def _label_cc(mask):
+        H_, W_ = mask.shape
+        lab = np.zeros((H_, W_), dtype=np.int32)
+        cur = 0
+        for sy, sx in zip(*np.nonzero(mask)):
+            if lab[sy, sx]:
+                continue
+            cur += 1
+            stack = [(int(sy), int(sx))]
+            lab[sy, sx] = cur
+            while stack:
+                cy, cx = stack.pop()
+                for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                    ny, nx = cy + dy, cx + dx
+                    if 0 <= ny < H_ and 0 <= nx < W_ and mask[ny, nx] and not lab[ny, nx]:
+                        lab[ny, nx] = cur
+                        stack.append((ny, nx))
+        return lab, cur
+
     # 2. Soften jarring pink pan dominance (`brp_*`) by shifting selected connected pink pans to serene sea-green/blue
     pink_mask = np.isin(m.L[1], list(BRP_TILES.keys()))
     if pink_mask.any():
-        from scipy import ndimage
-        lab, n = ndimage.label(pink_mask)
+        lab, n = _label_cc(pink_mask)
         for k in range(1, n + 1):
             ys, xs = np.nonzero(lab == k)
             if not len(ys):
@@ -792,8 +810,7 @@ def craft_salt_flats(m, seed=1, pink_keep=0.32, grey_salt=False, prot=None):
     if grey_salt:
         white_mask = np.isin(m.L[1], list(BRX_TILES.keys()))
         if white_mask.any():
-            from scipy import ndimage
-            lab, n = ndimage.label(white_mask)
+            lab, n = _label_cc(white_mask)
             for k in range(1, n + 1):
                 if k % 2 == 0:
                     ys, xs = np.nonzero(lab == k)
@@ -2090,9 +2107,9 @@ def craft_528_marram_down(m, r):
     prot_exact, prot = build_prot_mask(m, 528, extra_rects=extra_rects)
     H, W = m.H, m.W
 
-    # Fix pre-existing HEAD Prompter's Box beach pinch around west bow of the buried theatre barge!
-    for cx, cy in ((12, 57), (13, 57), (13, 61), (14, 61), (13, 60), (13, 59), (15, 58), (16, 58), (19, 58)):
-        if m.inb(cx, cy) and not m.cliff[cy, cx]:
+    # Keep immediate beach lane west of the intact theatre barge open without punching holes through the hull!
+    for cx, cy in ((12, 57), (13, 61), (14, 61)):
+        if m.inb(cx, cy) and not m.cliff[cy, cx] and m.cls[cy, cx] != 'B':
             m.L[1, cy, cx] = 0
             m.L[2, cy, cx] = 0
             m.taken[cy, cx] = False
@@ -2182,6 +2199,18 @@ def craft_528_marram_down(m, r):
     add_light_shafts(m, [
         (55, 8), (71, 43), (4, 38), (24, 59), (96, 15), (32, 37), (86, 35),
     ])
+    # Ensure ZERO stray Ocean tile peeks through under the dry-sand theatre barge (e.g. (13, 61)!)
+    sand_lo = RC.vauto('rejuvenation', 'Sand shore', 0)
+    oc_lo = RC.vauto('rejuvenation', 'Ocean', 0)
+    for yy in range(56, 65):
+        for xx in range(10, 32):
+            if m.inb(xx, yy) and m.cls[yy, xx] in ('s', 'B'):
+                if oc_lo <= int(m.L[0, yy, xx]) < oc_lo + 48 or int(m.L[0, yy, xx]) == 0:
+                    m.L[0, yy, xx] = sand_lo
+    fix_vauto_l0_w12(m.L, 'rejuvenation', 'Sea deep')
+    fix_vauto_l0_w12(m.L, 'rejuvenation', 'Ocean')
+    fix_vauto_l0_w12(m.L, 'rejuvenation', 'Sand shore')
+    fix_vauto_l0_w12(m.L, 'rejuvenation', 'Dirt')
 
 
 def craft_540_thistledown_lea(m, r):
@@ -2531,6 +2560,10 @@ def craft_541_grey_saltings(m, r):
     add_light_shafts(m, [
         (33, 96), (33, 62), (32, 36), (52, 34), (13, 58), (20, 96), (4, 82), (36, 14),
     ])
+    fix_vauto_l0_w12(m.L, 'rejuvenation', 'Sea deep')
+    fix_vauto_l0_w12(m.L, 'rejuvenation', 'Ocean')
+    fix_vauto_l0_w12(m.L, 'rejuvenation', 'Sea(Grass)')
+    fix_vauto_l0_w12(m.L, 'rejuvenation', 'Dirt')
 
 
 # ================================================================================================

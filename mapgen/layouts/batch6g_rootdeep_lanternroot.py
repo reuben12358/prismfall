@@ -611,22 +611,17 @@ def build_690():
         P1('gr_tuft0'), P1('gr_tuft1'), P1('nt_fern0'), P1('pf_stepstone0'),
     ], rng, road_mask, prob=0.90, exclude_rects=[(0, 15, 64, 19), (33, 46, 42, 53), (0, 23, 6, 28), (70, 26, 76, 31)])
 
-    # Water-safe pond lilies & gentle mist over the glowing Root-Spring Pond (keep cobblestone promenades crisp!)
+    # Clean water-safe pond rocks kept clear of the bridge deck (y=29..32) and south shadow row (y=33) — ZERO mossy 1x2 nt_lily comb or stray steam wisps!
     w_rocks = [P1('cs_wrock0'), P1('cs_wrock1')]
     for y in range(2, H - 2):
         for x in range(2, W - 2):
             if pond_mask[y, x] and m.cls[y, x] == 'w' and m.L[1, y, x] == 0 and m.L[2, y, x] == 0:
-                if (x + y) % 2 == 0:
-                    r = rng.random()
-                    if r < 0.35 and y - 1 >= 2 and m.L[2, y - 1, x] == 0:
-                        P6A._stamp_into(m, W, H, 'nt_lily', x, y - 1, solid=True, top_rows=1)
-                    elif r < 0.65 and y - 1 >= 2 and m.L[2, y - 1, x] == 0:
-                        P6A._stamp_into(m, W, H, rng.choice(('lm_steam0', 'lm_steam1')), x, y - 1, solid=False, top_rows=1)
-                    else:
+                if not (28 <= y <= 33 and 27 <= x <= 44):
+                    if rng.random() < 0.14:
                         m.L[1, y, x] = rng.choice(w_rocks)
             elif road_mask[y, x] and not m.cliff[y, x] and m.ht[y, x] >= 1 and m.cls[y, x] not in ('w', 'b') and m.L[1, y, x] == 0:
                 if not (0 <= x <= 64 and 14 <= y <= 19) and not (34 <= x <= 42 and 45 <= y <= 53):
-                    if rng.random() < 0.14:
+                    if rng.random() < 0.08:
                         m.L[1, y, x] = rng.choice((P1('gr_clover0'), P1('gr_tuft0')))
 
     acc_mask = (m.ht >= 1) & (~road_mask) & (~pond_mask) & (~m.cliff) & (~m.taken)

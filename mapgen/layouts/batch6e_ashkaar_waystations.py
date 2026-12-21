@@ -261,12 +261,12 @@ def build_650():
                     m.L[0, y, x] = pave[(x * 3 + y) % 2]
             elif h == 2:
                 # SW/SE Sulfur Bluffs: warm volcanic-mineral earth
-                m.L[0, y, x] = grv_t if (x + y) % 3 else drk_t
+                m.L[0, y, x] = drk_t
             else:
                 if is_main_road:
                     m.L[0, y, x] = pave[(x + y) % 2] if y <= 38 else grv_t
                 else:
-                    m.L[0, y, x] = drk_t if (x * 5 + y * 3) % 4 == 0 else grv_t
+                    m.L[0, y, x] = grv_t
 
     # Warm Cedar Boardwalk Bridges spanning the Steaming Truce Baths & Low Bath!
     br_rects = [

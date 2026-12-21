@@ -1115,8 +1115,8 @@ def build_167():
     m.paint()
     infill_winter(r_stub, ALPINE_WOODS, scale=8.0, seed=167)
 
-    # Weathered maritime timber wharf continuing 160's col 28..30 boardwalk all along the Mill Quay!
-    paint_boardwalk_strip(m, 28, 16, 30, H - 1, style='ak', on_cls='de.')
+    # Weathered maritime timber wharf continuing 160's col 28..30 boardwalk all along the Mill Quay (extended north to y=13 to anchor all waterwheels!)
+    paint_boardwalk_strip(m, 28, 13, 30, H - 1, style='ak', on_cls='de.')
     paint_boardwalk_strip(m, 25, 17, 28, 19, style='ak', on_cls='de.')
     # Frosted limestone quay courtyard for the union strikers
     frost_stone = [P1('lm_pave%d' % i) for i in range(4)]
@@ -1134,26 +1134,29 @@ def build_167():
             m.L[1, 12, bx] = 0
             m.L[2, 12, bx] = 0
 
-    # Three turning tidal waterwheels along the Mill Quay race + sluice posts!
-    for i, wy in enumerate((14, 19, 25)):
-        wx = int(round(river_x(wy + 1 - H) - 2.4))
-        put_overlay_stamp(m, 'eb_wheel%d' % (i % 2), wx, wy, z=2)
+    # Two turning tidal waterwheels bolted flush against the west timber quay wall (x=30..32, directly anchored to boardwalk col 28..30 — ZERO floating mid-river wheels!)
+    for i, wy in enumerate((15, 22)):
+        # Extend solid timber pier abutment right behind the wheel's axle (x=29..30)
+        for ay in range(wy, wy + 3):
+            for ax in (29, 30):
+                if m.inb(ax, ay) and m.cls[ay, ax] != 'W':
+                    m.L[0, ay, ax] = P1('ak_dock_m') if 'ak_dock_m' in STAMPS else m.L[0, ay, ax]
+        put_overlay_stamp(m, 'eb_wheel%d' % (i % 2), 30, wy, z=2)
     for sx in (31, 33, 35):
         if m.inb(sx, 10) and m.cls[10, sx] == 'W':
             put_overlay_stamp(m, 'df_sluice', sx, 10, z=2)
 
-    # Rocky river boulders, sea-ice floes & moored work-skiffs in the mill head-pond & race
-    for nm, x, y in (('hb_boat1', 27, 5), ('fw_boat', 32, 3), ('ak_rock2', 35, 6), ('nt_boulder', 31, 8), ('nt_boulder', 35, 22)):
+    # Moored work-skiffs & mid-pond boulder cleanly inside open head-pond (removed boulders straddling narrow NE canal bank!)
+    for nm, x, y in (('hb_boat1', 27, 5), ('fw_boat', 32, 3), ('nt_boulder', 31, 8)):
         water_prop_stamp(m, nm, x, y, water_cls='W')
 
-    # Glacial snow-edged turf patches, ice sparkles, chimney smoke, festoon strings & warm lantern glows!
+    # Glacial snow-edged turf patches, ice sparkles, chimney smoke & warm lantern glows (removed unsupported floating garlands!)
     paint_snow_turf_layering(m, seed=167, cer_thr=0.59, peri_thr=0.68)
     RW.icy_faces(m, 0.55, seed=167)
     RW.dress_ice(m, 0.25, seed=167)
     RW.reed_beds(m, 14, seed=167)
     for nm, x, y in (('fw_smoke_w', 6, 1), ('fw_smoke_w', 17, 0), ('fw_smoke_w', 24, 8), ('fw_smoke_w', 5, 19)):
         put_overlay_stamp(m, nm, x, y, z=2)
-    add_festoon_strings(m, [(9, 22, 17, 0), (5, 17, 9, 1)], kind='lstring')
     add_warm_glows(m, glow_pts + [(29, 18), (29, 25), (15, 13)])
     add_water_glints(m, water_cls='W', seed=167, density=0.04)
     m.scatter(6, seed=167)

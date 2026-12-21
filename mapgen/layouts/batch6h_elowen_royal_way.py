@@ -353,7 +353,7 @@ def build_681():
             if 58 <= x <= 66 and 58 <= y <= 63:
                 m.L[0, y, x] = plaza_pair[(x + y) % 2]
             elif road_mask[y, x]:
-                m.L[0, y, x] = grv_t if m.ht[y, x] >= 3 else (drt_t if m.ht[y, x] == 2 else drk_t)
+                m.L[0, y, x] = grv_t if (m.ht[y, x] >= 2) else drk_t
                 m.L[1, y, x] = 0
 
     bridges = [
@@ -403,28 +403,26 @@ def build_681():
     ):
         P6A._stamp_into(m, W, H, nm, px, py, solid=True, top_rows=max(1, STAMPS[nm]['h'] - 1))
 
-    # Sculpt organic water-safe shoal rocks (`pas=0x0f`, 0 walkable water!) across upper headwater &
-    # plunge-pool basin while preserving a wide open Surf channel from West Cove & East Pier to the
-    # Behind-the-Falls Crystal Shelf (`x=58..66, y=58..63`)!
-    wrock_pool = [P1('cs_wrock0'), P1('cs_wrock1'), P1('cs_wrock2'), P1('cs_wrockb0'), P1('cs_wrockb1')]
+    # Sparse organic shoreline-hugging shoal rocks (ZERO mid-pool chickenpox polka-dot grid!)
+    wrock_pool = [P1('cs_wrock0'), P1('cs_wrock1'), P1('cs_wrock2')]
     for y in range(8, 73):
         for x in range(30, 87):
             if not water_mask[y, x] or m.L[1, y, x] != 0 or m.L[2, y, x] != 0:
                 continue
-            # Keep waterfall drop zones, bridge spans, Behind-the-Falls Shelf rim & wide Surf channel clear!
-            if 37 <= y <= 43:
+            if 37 <= y <= 44 or 22 <= y <= 29:
                 continue
-            if 55 <= y <= 57 and (41 <= x <= 48 or 58 <= x <= 65 or 73 <= x <= 80):
+            if 55 <= y <= 58 and (41 <= x <= 48 or 58 <= x <= 65 or 73 <= x <= 80):
                 continue
-            if 22 <= y <= 29:
-                continue
-            if 57 <= y <= 65 and 56 <= x <= 68:
+            if 57 <= y <= 66 and 56 <= x <= 68:
                 continue
             if 64 <= y <= 66 and 30 <= x <= 82:
                 continue
-            if (x % 3 == (y % 3)) and rng.random() < 0.72:
-                m.L[1, y, x] = rng.choice(wrock_pool)
-            elif rng.random() < 0.14:
+            near_shore = any(
+                not water_mask[y + dy, x + dx]
+                for dy in (-1, 0, 1) for dx in (-1, 0, 1)
+                if 0 <= y + dy < H and 0 <= x + dx < W
+            )
+            if near_shore and rng.random() < 0.14:
                 m.L[1, y, x] = rng.choice(wrock_pool)
 
     canopy_mask = np.zeros((H, W), dtype=bool)
@@ -452,19 +450,13 @@ def build_681():
     _scatter_canopy_accents(
         m, W, H, rng, open_mask,
         ('tr_oak', 'nt_blossom', 'tr_pink', 'nt_azalea0', 'nt_azalea1', 'nt_azalea2', 'nt_shrub0', 'nt_boulder'),
-        count=185,
+        count=140,
     )
 
-    tex = [P1('gr_clover0'), P1('gr_clover1'), P1('gr_tuft0'), P1('gr_tuft1'), P1('nt_stone_gl'), P1('nt_stone_gl2')]
-    _dress_ground_natural(m, W, H, tex, rng, road_mask, prob=0.82,
+    tex = [P1('gr_clover0'), P1('gr_clover1'), P1('gr_tuft0'), P1('gr_tuft1')]
+    _dress_ground_natural(m, W, H, tex, rng, road_mask, prob=0.55,
                           exclude_rects=[(0, 36, 12, 44), (120, 36, 131, 44), (32, 0, 42, 8), (57, 57, 67, 64)])
-    # Also dress the gentle road verges lightly with clover/pebbles so wide roads stay rich yet crisp
-    for y in range(2, H - 2):
-        for x in range(2, W - 2):
-            if road_mask[y, x] and not m.cliff[y, x] and m.ht[y, x] >= 1 and m.L[1, y, x] == 0 and m.L[2, y, x] == 0:
-                if not (37 <= y <= 43 and (x <= 12 or x >= 118)):
-                    if rng.random() < 0.24:
-                        m.L[1, y, x] = rng.choice((P1('gr_clover0'), P1('gr_tuft0'), P1('nt_stone_gl')))
+    # Keep walkable roads crisp and clean (ZERO boulder/pebble mounds scattered across roads!)
 
     Lr = RC.resolve(m.L, TID_WILD).astype(np.int32)
     P6A._fix_autotiles_single_layer(Lr)
@@ -1296,10 +1288,12 @@ def build_698():
         for x in range(W):
             if m.cliff[y, x] or m.ht[y, x] == 0 or m.cls[y, x] == 'w':
                 continue
-            if 22 <= x <= 33 and 16 <= y <= 21:
+            d2_dais = ((x - 27.5) / 5.2) ** 2 + ((y - 18.5) / 2.6) ** 2
+            if d2_dais <= 1.0 and 16 <= y <= 21:
                 m.L[0, y, x] = plaza_pair[(x + y) % 2]
+                m.L[1, y, x] = 0
             elif road_mask[y, x]:
-                m.L[0, y, x] = grv_t if m.ht[y, x] >= 2 else drt_t
+                m.L[0, y, x] = drt_t
                 m.L[1, y, x] = 0
 
     # --- 4. Hero Architecture: Colossal `pf_g_elder`, Silkwood Refuge Cabins, Silk Curtains & Glowing Lanterns ---
@@ -1314,16 +1308,17 @@ def build_698():
     P6A._stamp_into(m, W, H, 'sh_help', 36, 37, solid=True, top_rows=2, record_bldg=bldgs)
 
     # Luminous Silk-Lanterns, Ancient Root Shrine, Silk Strands, Glowing Fungi & Rest Brazier!
+    # Keep all lanterns strictly off the y=22..25 vertical cliff face!
     for nm, px, py in (
         ('pf_shrine', 20, 17),        # Ancient Root Sanctuary Shrine (`S830`, base 20,19!)
         ('pf_glow', 23, 19), ('pf_glow', 32, 19),
         ('pf_glow', 22, 28), ('pf_glow', 32, 28),
         ('pf_glow', 23, 41), ('pf_glow', 32, 41),
-        ('pf_p_lantern', 18, 25), ('pf_p_lantern', 35, 25),
+        ('pf_p_lantern', 17, 18), ('pf_p_lantern', 34, 18),
         ('pf_p_strand_p', 19, 14), ('pf_p_strand_w', 35, 14),
         ('pf_p_silk', 22, 44), ('pf_p_silk', 32, 44),
         ('pf_p_web', 47, 20),
-        ('pf_lantern', 24, 24), ('pf_lantern', 31, 24),
+        ('pf_lantern', 24, 26), ('pf_lantern', 31, 26),
         ('pf_lantern', 49, 21), ('pf_lantern', 49, 27),
         ('pf_stonebench', 23, 32), ('pf_stonebench', 31, 32),
         ('fw_brazier', 33, 39),       # Warm Sanctuary Rest Brazier (base 33,40!)
@@ -1332,7 +1327,7 @@ def build_698():
     ):
         P6A._stamp_into(m, W, H, nm, px, py, solid=True, top_rows=max(1, STAMPS[nm]['h'] - 1))
 
-    # Dense 3-4 Row Overlapping Silkwood Canopy Perimeter
+    # Dense 3-4 Row Overlapping Silkwood Canopy Perimeter (strictly protect pf_g_elder & flanking giant trees!)
     canopy_mask = np.zeros((H, W), dtype=bool)
     canopy_mask[0:6, :] = True
     canopy_mask[H - 5:H, :] = True
@@ -1340,13 +1335,14 @@ def build_698():
     canopy_mask[:, W - 9:W] = True
     canopy_mask[5:18, 0:13] = True
     canopy_mask[5:18, 43:56] = True
-    canopy_mask &= (~road_mask) & (~m.cliff) & (m.ht >= 1)
+    canopy_mask[0:17, 13:43] = False   # Never slice or overwrite pf_g_elder (22..33,4..15) or flanking pf_g_tree4p!
+    canopy_mask &= (~road_mask) & (~m.cliff) & (~m.taken) & (m.ht >= 1)
     canopy_mask[42:48, 24:32] = False  # South Root-Curtain exit clear!
     canopy_mask[20:28, 48:56] = False  # East Heartwood Root-Arch clear!
     _fill_canopy(m, W, H, canopy_mask, rng,
                  trees=('nt_teal_a', 'nt_teal_b', 'nt_tree_purp', 'tr_oak', 'nt_blossom'), step_x=2, step_y=2)
 
-    open_mask = (m.ht >= 1) & (~m.cliff) & (~road_mask) & (~canopy_mask) & (m.cls != 'w')
+    open_mask = (m.ht >= 1) & (~m.cliff) & (~road_mask) & (~canopy_mask) & (~m.taken) & (m.cls != 'w')
     open_mask[15:23, 18:38] = False
     open_mask[36:45, 19:37] = False
     _scatter_canopy_accents(
