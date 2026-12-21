@@ -3901,3 +3901,18 @@ boss fight:
 
 A boss's scripted move (the `Prismfall::Bosses` scripts) still comes first. Its full teams and movesets are unchanged.
 The checks are in `tools/harness/run_boss_ai.rb` (part of `run_checks`).
+
+**Later the same day: one-turn lookahead** (Reuben: "yep go for it, good idea"). Before picking a move, a boss now plays
+each option through against the player's known moves. It checks who acts first (priority, speed, Trick Room, the
+field's priority rules, the player's own priority moves) and whether it faints before the move lands. It looks for a
+KO it can be sure of, and for a two-hit KO that beats the player's. It boosts its stats only when it can survive two of
+the player's best hits. Against our test players this mostly shows in decisive moments, and some fights got a lot
+harder: the Gilded King's Choice Scarf Deluge now locks into Origin Pulse on the Inverse field instead of Ice Beam,
+and Anja's Cloyster sets up Shell Smash when it's safe.
+
+I changed four of the harness tests to keep up. None of them changes anything in the game:
+- `run_ruin_route.rb` (yours): RG6 gets up to 8 attempts. RG7's lead holds at 60,000 HP, as in the other anchored
+  tests, because the Gilded King now beats that AI-piloted party every time (0 of 12, against 7 of 12 before).
+- `run_beauty_contest.rb`: it expects your new host line, "A new rule enters the floor."
+- `run_mega.rb`: Anja's anchor Metagross keeps its HP through a level-up.
+- `run_trials.rb`: Seven Bouts gets up to 8 runs.

@@ -27,6 +27,17 @@
 #    front: faster and KOs it first, then KOs it and survives the reply, then
 #    the lesser cases; slower and KO'd in one hit is marked down. The ace stays
 #    last as before (v21.1's ReserveLastPokemon).
+#  * One-turn lookahead (Reuben: "yep go for it"). Each move is played out
+#    against the foe's known moves: who acts first (priority, then speed;
+#    Trick Room, the field's priority rules and the foe's priority moves count),
+#    whether the boss is KO'd before the move acts (LA_LOST), whether it KOs
+#    and lands (LA_SURE_KO), and the two-turn race: a move that KOs in two hits
+#    before the foe can KO the boss (LA_RACE_2HKO). Stat-boosting moves are
+#    weighed by what the foe can do back: safe to set up when the boss survives
+#    two of its best hits and can't KO it now (LA_SETUP_SAFE), a waste when the
+#    foe KOs it this turn (LA_SETUP_WASTED), little use when it survives only
+#    one (LA_SETUP_ONE_HIT). A foe that is asleep or recharging can't hit back;
+#    one locked by a Choice item or Encore has only that move.
 #  * Hard, single battles: switch prediction. When the player's Pokémon would
 #    fall to the boss's best attack and can't KO the boss back (the spot the
 #    AI itself would leave), the boss may attack the reserve the player would
@@ -49,6 +60,13 @@ module Prismfall
     RATE_OUTDAMAGES      = 30
     RATE_SLOWER_DIES     = -30
     DETACHED_OFFSET      = 100    # index of a reserve being rated: same side, no effect points at it
+    # One-turn lookahead
+    LA_LOST              = -40    # the boss faints before this move acts
+    LA_SURE_KO           = 25     # the move KOs and lands first (or the boss survives the hit before it)
+    LA_RACE_2HKO         = 10     # KOs in two hits before the foe can KO the boss
+    LA_SETUP_SAFE        = 15     # stat boost: survives two of the foe's best hits, can't KO it now
+    LA_SETUP_ONE_HIT     = -10    # stat boost: survives only one more hit
+    LA_SETUP_WASTED      = -30    # stat boost: KO'd this turn anyway
 
     module_function
 
@@ -64,6 +82,66 @@ module Prismfall
 
     def hard?
       return defined?(Prismfall::Difficulty) && Prismfall::Difficulty.hard?
+    end
+
+    def lookahead?(ai)
+      return false if $prismfall_lookahead_off   # harness A/B runs only; nil in the game
+      return active?(ai)
+    end
+
+    #---------------------------------------------------------------------------
+    # One-turn lookahead
+    #---------------------------------------------------------------------------
+    # The moves the target can answer with this turn: [[damage to user, priority], ...].
+    def threats(ai, user, target)
+      cache = ai.instance_variable_get(:@prismfall_la_cache)
+      cache = ai.instance_variable_set(:@prismfall_la_cache, {}) if !cache
+      key = [user.index, user.battler.pokemonIndex, target.index, target.battler.pokemonIndex]
+      return cache[key] if cache[key]
+      tb = target.battler
+      moves = tb.moves.compact
+      if tb.effects[PBEffects::HyperBeam] > 0 || (tb.status == :SLEEP && tb.statusCount > 1 &&
+                                                  !moves.any? { |m| %w[UseRandomUserMoveIfAsleep].include?(m.function_code) })
+        moves = []                                                    # recharging, or asleep for this turn
+      elsif tb.effects[PBEffects::Encore] > 0 && tb.effects[PBEffects::EncoreMove]
+        moves = moves.select { |m| m.id == tb.effects[PBEffects::EncoreMove] }
+      elsif tb.effects[PBEffects::ChoiceBand] && tb.hasActiveItem?(%i[CHOICEBAND CHOICESPECS CHOICESCARF])
+        locked = moves.select { |m| m.id == tb.effects[PBEffects::ChoiceBand] }
+        moves = locked if !locked.empty?
+      end
+      cache[key] = moves.map { |fm| [ai.prismfall_damage_of(target, user, fm), ai.prismfall_priority_of(target, fm)] }
+      return cache[key]
+    end
+
+    # Does a move of the target's with priority fprio act before the user's move with priority prio?
+    def foe_first?(user, target, prio, fprio)
+      return fprio > prio if fprio != prio
+      return !user.faster_than?(target)    # Trick Room is in faster_than?; a speed tie counts against the boss
+    end
+
+    # How +battle_move+ plays out against +target+ this turn (and the next, for the race):
+    # :lost, :ko, :race_win, :trade or :none (no damage).
+    def outcome(ai, user, target, battle_move, my_dmg = nil)
+      prio = ai.prismfall_priority_of(user, battle_move)
+      th = threats(ai, user, target)
+      first_dmg = th.select { |_d, fp| foe_first?(user, target, prio, fp) }.map { |d, _fp| d }.max || 0
+      return :lost if first_dmg >= user.hp
+      return :none if !battle_move.damagingMove?
+      my_dmg ||= ai.prismfall_damage_of(user, target, battle_move)
+      return :none if my_dmg <= 0
+      return :ko if my_dmg >= target.hp
+      best = th.max_by { |d, _fp| d }
+      any_dmg = best ? best[0] : 0
+      my_hits = (target.hp.to_f / my_dmg).ceil
+      their_hits = (any_dmg > 0) ? (user.hp.to_f / any_dmg).ceil : 99
+      me_first = !best || !foe_first?(user, target, prio, best[1])
+      win = my_hits < their_hits || (my_hits == their_hits && me_first)
+      return (win && my_hits == 2) ? :race_win : :trade
+    end
+
+    def setup_move?(move)
+      fc = move.function_code.to_s
+      return move.statusMove? && (fc.include?("RaiseUser") || fc.start_with?("MaxUser"))
     end
 
     # An AI view of a party Pokémon that is not on the field: a real
@@ -232,6 +310,28 @@ class Battle::AI
     end
   end
 
+  # Priority +battle_move+ would have used by +user_ai+ (field rules, Prankster, Gale Wings...).
+  def prismfall_priority_of(user_ai, battle_move)
+    saved = [@user, @target, @move, @battle.moldBreaker]
+    begin
+      @user = user_ai
+      @move = Battle::AI::AIMove.new(self)
+      @move.set_up(battle_move)
+      return @move.rough_priority(user_ai)
+    rescue StandardError => e
+      PBDebug.log("[Prismfall] priority estimate failed: #{e.class}: #{e.message}")
+      return 0
+    ensure
+      @user, @target, @move, @battle.moldBreaker = saved
+    end
+  end
+
+  alias prismfall_bossai_pbGetMoveScores pbGetMoveScores unless method_defined?(:prismfall_bossai_pbGetMoveScores)
+  def pbGetMoveScores
+    @prismfall_la_cache = {}   # the lookahead's threats, worked out once per decision
+    return prismfall_bossai_pbGetMoveScores
+  end
+
   # [best damage, its move] from +user_ai+'s moves against +target_ai+.
   def prismfall_best_damage(user_ai, target_ai)
     best = 0
@@ -283,6 +383,57 @@ class Battle::AI
     return score + bonus
   end
 end
+
+#===============================================================================
+# One-turn lookahead, move by move against each foe it targets.
+#===============================================================================
+Battle::AI::Handlers::GeneralMoveAgainstTargetScore.add(:prismfall_lookahead,
+  proc { |score, move, user, target, ai, battle|
+    next score if !Prismfall::BossAI.lookahead?(ai)
+    next score if !target || !target.opposes?(user)
+    res = Prismfall::BossAI.outcome(ai, user, target, move.move)
+    bonus = case res
+            when :lost     then Prismfall::BossAI::LA_LOST
+            when :ko       then Prismfall::BossAI::LA_SURE_KO
+            when :race_win then Prismfall::BossAI::LA_RACE_2HKO
+            else 0
+            end
+    next score if bonus == 0
+    PBDebug.log_score_change(bonus, "lookahead: #{res}")
+    next score + bonus
+  }
+)
+
+# Moves with no target (stat boosts and the like): faints before it acts, and set-up safety.
+Battle::AI::Handlers::GeneralMoveScore.add(:prismfall_lookahead_self,
+  proc { |score, move, user, ai, battle|
+    next score if !Prismfall::BossAI.lookahead?(ai)
+    next score if move.pbTarget(user.battler).num_targets != 0
+    prio = ai.prismfall_priority_of(user, move.move)
+    foes = []
+    ai.each_foe_battler(user.side) { |b, _i| foes.push(b) }
+    next score if foes.empty?
+    lost = foes.any? do |f|
+      th = Prismfall::BossAI.threats(ai, user, f)
+      (th.select { |_d, fp| Prismfall::BossAI.foe_first?(user, f, prio, fp) }.map { |d, _fp| d }.max || 0) >= user.hp
+    end
+    if lost
+      PBDebug.log_score_change(Prismfall::BossAI::LA_LOST, "lookahead: lost")
+      next score + Prismfall::BossAI::LA_LOST
+    end
+    next score if !Prismfall::BossAI.setup_move?(move)
+    threat = foes.sum { |f| Prismfall::BossAI.threats(ai, user, f).map { |d, _fp| d }.max || 0 }
+    can_ko_now = foes.any? { |f| ai.prismfall_best_damage(user, f)[0] >= f.hp }
+    bonus = if threat >= user.hp     then Prismfall::BossAI::LA_SETUP_WASTED
+            elsif threat * 2 >= user.hp then Prismfall::BossAI::LA_SETUP_ONE_HIT
+            elsif !can_ko_now        then Prismfall::BossAI::LA_SETUP_SAFE
+            else 0
+            end
+    next score if bonus == 0
+    PBDebug.log_score_change(bonus, "lookahead: set-up (foes' best #{threat} vs HP #{user.hp})")
+    next score + bonus
+  }
+)
 
 #===============================================================================
 # Slower and about to faint: priority attacks are the ones that land.

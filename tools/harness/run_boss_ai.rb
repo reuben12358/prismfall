@@ -13,6 +13,8 @@
 #   prediction   Hard: the player's Pokemon falls to the boss's best attack and can't KO back, so about half the time
 #                (at the first such spot) the boss aims at the reserve that would come in; never on Standard.
 #   reads        the odds after that follow the player: up for one who always switches out, down for one who never does.
+#   lookahead    the one-turn lookahead calls a move lost (KO'd before it acts, a foe's priority move included), a sure KO,
+#                a two-hit race won, or a plain trade; it boosts stats against a harmless foe and not into a KO.
 #   damage       the estimate the boss decides with is the real damage, within a few %, on fields and through
 #                immunities (absorbing abilities, Levitate, Wonder Guard): engine rolls fixed at the top roll.
 #   scope        Casual, a low-skill trainer and the player's side keep v21.1's AI.
@@ -258,6 +260,60 @@ end
 check("reads", sw[:ok] == sw[:n] && st[:ok] == st[:n],
       "a player who switches out of every danger spot: #{sw[:info].join(' ')} (switched/spots) -> odds up to 75%+ " \
       "#{sw[:ok]}/#{sw[:n]}; one who never does: #{st[:info].join(' ')} -> odds down to a third or less #{st[:ok]}/#{st[:n]}")
+
+#-------------------------------------------------------------------------------
+# lookahead: how a move plays out this turn, and set-up safety
+#-------------------------------------------------------------------------------
+la_probe = proc do |mv|
+  proc do |ai|
+    tgt = nil
+    ai.each_foe_battler(ai.user.side) { |x, _i| tgt ||= x }
+    m = ai.user.battler.moves.find { |x| x.id == mv }
+    Prismfall::BossAI.outcome(ai, ai.user, tgt, m)
+  end
+end
+LA_CASES = [
+  ["Earthquake vs a Mamoswine whose Ice Shard KOs first", :GARCHOMP, 60, :EARTHQUAKE, :MAMOSWINE, 80, %i[ICESHARD],     :lost],
+  ["a slower Abomasnow whose Ice Beam would KO: Fire Fang lands first", :GARCHOMP, 60, :FIREFANG, :ABOMASNOW, 60, %i[ICEBEAM], :ko, :SOUNDPROOF],
+  ["a slower Mamoswine whose Icicle Crash KOs after: Earthquake trades", :GARCHOMP, 60, :EARTHQUAKE, :MAMOSWINE, 50, %i[ICICLECRASH], :trade],
+  ["Earthquake KOs Heatran",                               :GARCHOMP, 60, :EARTHQUAKE, :HEATRAN,   50, %i[SPLASH],       :ko],
+  ["Earthquake 2HKOs a Snorlax that can't hurt back",      :GARCHOMP, 60, :EARTHQUAKE, :SNORLAX,   50, %i[SPLASH],       :race_win],
+  ["Dragon Claw needs three hits on a Lv 100 Snorlax",     :GARCHOMP, 60, :DRAGONCLAW, :SNORLAX,  100, %i[SPLASH],       :trade]
+]
+la_lines = []
+la_ok = 0
+LA_CASES.each do |label, asp, alv, mv, dsp, dlv, dmoves, want, dab|
+  r = boss_battle("lookahead #{label}", :mode => :STANDARD, :seed => 1, :script => [dmoves[0], nil],
+                  :foe => [mk(asp, alv, :moves => [mv])], :party => [mk(dsp, dlv, :moves => dmoves, :ability => dab)], :probe => la_probe.call(mv))
+  note_errors(r)
+  got = r[:turns][0] && r[:turns][0][:probe]
+  la_ok += 1 if got == want
+  la_lines << "#{label}: #{got.inspect}#{got == want ? '' : " (want #{want.inspect})"}"
+end
+la_lines.each { |l| puts "         #{l}" }
+check("lookahead", la_ok == LA_CASES.length, "#{la_ok}/#{LA_CASES.length} outcomes right")
+
+def foe_dnite; [mk(:DRAGONITE, 60, :moves => %i[DRAGONDANCE DRAGONCLAW])]; end
+setup = { :safe => 0, :threat => 0, :n => 0, :safe_off => 0, :threat_off => 0 }
+8.times do |s|
+  [false, true].each do |off|
+    $prismfall_lookahead_off = off
+    r = boss_battle("setup safe #{s}", :mode => :STANDARD, :foe => foe_dnite, :seed => 1300 + s, :script => [:SPLASH, nil],
+                    :party => [mk(:SNORLAX, 100, :moves => %i[SPLASH])])
+    note_errors(r)
+    setup[off ? :safe_off : :safe] += 1 if r[:turns][0] && r[:turns][0][:pick] == :DRAGONDANCE
+    # a slower Mamoswine whose Icicle Crash KOs Dragonite after it moves: boosting first is a waste
+    r = boss_battle("setup threat #{s}", :mode => :STANDARD, :foe => foe_dnite, :seed => 1300 + s, :script => [:ICICLECRASH, nil],
+                    :party => [mk(:MAMOSWINE, 55, :moves => %i[ICICLECRASH])])
+    note_errors(r)
+    setup[off ? :threat_off : :threat] += 1 if r[:turns][0] && r[:turns][0][:pick] == :DRAGONDANCE
+  end
+  setup[:n] += 1
+end
+$prismfall_lookahead_off = nil
+check("setup", setup[:safe] == setup[:n] && setup[:threat] == 0,
+      "Dragon Dance against a harmless Snorlax #{setup[:safe]}/#{setup[:n]} (without the lookahead #{setup[:safe_off]}/#{setup[:n]}); " \
+      "against a Mamoswine that KOs it this turn #{setup[:threat]}/#{setup[:n]} (without #{setup[:threat_off]}/#{setup[:n]})")
 
 #-------------------------------------------------------------------------------
 # damage: the estimate vs the real hit (top roll, no crit)

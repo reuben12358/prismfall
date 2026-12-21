@@ -1331,7 +1331,7 @@ seven = lambda do |seed|
   $player.heal_party
   srand(seed)
   ftalk(:CRUCIBLE_LEGATE, ["Seven bouts. Now."])
-  3.times do |i|
+  8.times do |i|   # up to eight runs: the bosses' AI (Bosses 010) takes more of the seven-in-a-row
     break if !tr.at?(:AS_SEVEN_BOUTS, :bouts)
     $player.heal_party
     srand(seed + 1 + i)

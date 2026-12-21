@@ -361,9 +361,12 @@ end
 # The check is about Glalie, so the challenger has to still be standing when the ace comes out, whichever order the
 # AI sends its team in (on the playable base her Shell Smash Cloyster sweeps three Lv 80 Pokemon before that).
 # The Metagross in front cannot be knocked out: every one of her six has to face it.
+# (Its HP survives a level-up: the knockouts it scores would otherwise recalculate its stats back to normal, and then
+# a set-up sweeper of hers can take it down before Glalie comes out.)
 anchor = mk(:METAGROSS, 80, [:METEORMASH, :BULLETPUNCH, :ZENHEADBUTT, :EARTHQUAKE], :LEFTOVERS)
-anchor.instance_variable_set(:@totalhp, 60_000)
-anchor.instance_variable_set(:@hp, 60_000)
+anchor.define_singleton_method(:calc_stats) { super(); @totalhp = 60_000 }
+anchor.calc_stats
+anchor.heal
 $player.party = [anchor] + strong.call
 n0 = MEGAS.length
 log = run("AI: Anja's gym battle (Standard, v0) through Prismfall.gym_battle(10)", :seed => 11) do

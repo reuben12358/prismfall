@@ -245,7 +245,7 @@ check("Following the room wins (#{won && won[:rounds]} rounds, #{seed} game(s)):
 text = TRANSCRIPT.join("\n")
 check("The host says the rules, every round's numbers and target, the knock-outs and every new rule (no narration boxes)",
       text.include?("The Assessor: Everyone chooses a number from 0 to 100") && text =~ /The Assessor: .*the target is [\d.]+\./ &&
-      text.include?("is out.") && text.include?("A new rule. If two or more players choose the same number") &&
+      text.include?("is out.") && text.include?("A new rule enters the floor. If two or more players choose the same number") &&
       text.include?("With two of you left: if one of you chooses 0"), "")
 money0 = $player.money
 again = nil

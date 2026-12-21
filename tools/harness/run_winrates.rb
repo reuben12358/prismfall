@@ -18,6 +18,7 @@
 #   PRISM_FOE_NOMEGA=1 takes MEGARING from every foe (the same fight without its Mega, for comparison)
 #   PRISM_FOE_NOZ=1 swaps every foe's Z-crystal for a Life Orb (the same fight without its Z-move)
 #   PRISM_BOSSAI_OFF=1 gives the bosses v21.1's own AI back (Prismfall Bosses 010 off), to compare the two
+#   PRISM_LOOKAHEAD_OFF=1 keeps the boss AI but without its one-turn lookahead
 #   G7M, G10M, M12M, K5M, G11M and G17M (SPINE Rev 21/23: the Mega agent's hand-built prepared teams for the first
 #   Mega fights) have PREPARED pools only: run them with PRISM_PREPARED=1.
 #   Round 4 (tools/harness/winrates_r4.rb): G4-G18, K3-K9, J2, J4, WICK, Q8, MOURN, M12, KR13, M14, KR17, Q17, VALEN,
@@ -28,6 +29,7 @@
 require "json"
 require "fileutils"
 $prismfall_bossai_off = true if ENV["PRISM_BOSSAI_OFF"] == "1"
+$prismfall_lookahead_off = true if ENV["PRISM_LOOKAHEAD_OFF"] == "1"
 load File.join(__dir__, "boot.rb")
 load File.join(HARNESS_DIR, "log_scene.rb")
 
