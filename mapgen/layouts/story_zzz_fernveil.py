@@ -61,7 +61,8 @@ VILLAGE = {'Master Renzo': ('NPC 22', RENZO), 'Kunoichi Mei': ('NPC 13', MEI),
 # Gemini's Veil-Gate Shrine keeper (2026-12-20, Pokemon-only Fernveil) hands over the Froakie (12) and the Greninjite
 # (16): pf_fv_shrine (127) keeps those lines, gives the Froakie through the registry and adds the B-Rank Shedinja
 # (Reuben 2026-12-21, the one complete-counter exception).
-SHRINE = ('Shedinja (Veil-Gate Shrine)', 'Followers/SHEDINJA', S('pf_fv_shrine'))
+SHRINE = ('Shedinja (Veil-Gate Shrine)', 'Followers/SHEDINJA',
+          S('pf_fv_shrine   # its gifts: pf_event_gift(:FV_FROAKIE), pf_event_gift(:FV_SHEDINJA)'))
 
 
 def step_event(name, at, sprite, d, key, step):

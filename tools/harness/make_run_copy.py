@@ -32,7 +32,7 @@ import rmarshal  # noqa: E402
 
 BASE_PLUGINS = ["Generation 9 Pack Scripts", "Generation 9 Pack", "HotFixes", "v21.1 Hotfixes"]
 KIT_PLUGINS = ["Prismfall Bosses", "Prismfall Core", "Prismfall Cutscenes", "Prismfall Field Effects",
-               "Prismfall Mega", "Prismfall Trials", "Prismfall Z-Power"]
+               "Prismfall Mega", "Prismfall Trials", "Prismfall Z-Power", "Prismfall Puzzles", "Prismfall PMD"]
 KIT_PBS = {"trainer_types.txt": "trainer_types_prismfall.txt", "trainers.txt": "trainers_prismfall.txt",
            "items_fields.txt": "items_prismfall.txt", "encounters.txt": "encounters_prismfall.txt",
            "encounters_badgetiers.txt": "encounters_badgetiers.txt", "items_zpower.txt": "items_zpower.txt",

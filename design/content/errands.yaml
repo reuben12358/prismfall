@@ -3675,3 +3675,35 @@ errands:
   after: Delivered the finished lace veil this morning. The bride burst into happy tears on the first glance!
   accept: Oh, bless your needles! Bring a Gorebyss right here—my swatch-book is ready!
   decline: Well, let's hope the groom doesn't mind waiting until my dye-pot guesses right.
+- id: ER_C17_11
+  kind: deliver
+  chapter: 17
+  giver_map: 850
+  giver_cell:
+  - 64
+  - 3
+  giver_spec: 850_mothwell.yaml
+  to_map: 840
+  to_cell:
+  - 27
+  - 11
+  to_spec: 840_the_blindwater.yaml
+  trial: ELOWEN
+  reward:
+    money: 2700
+    items:
+    - - EXPCANDYXL
+      - 2
+  giver: Mothwell Silk-Spinner
+  sprite: NPC 17
+  to: Blindwater Net-Mender
+  to_sprite: NPC 20
+  title: Moth-Silk Thread
+  summary: Take the spinner's moth-silk thread to the net-mender at the Blindwater.
+  offer:
+  - The Blindwater Net-Mender's nets keep splitting on the sunken rocks, and plain twine rots in that black water in a week.
+  - Moth-silk doesn't rot. Would you carry this spool down to the Net-Mender at The Blindwater?
+  waiting: Still holding that spool of moth-silk? The Net-Mender at The Blindwater is waiting on it.
+  handoff: Moth-silk! It'll hold a Basculin thrashing and never fray. Tell the spinner I owe her a net full of fish.
+  done: The nets are holding? Good. The moths like knowing their silk went somewhere useful. Take this for the walk.
+  after: Nets mended, fish landed, and not one thread lost to the black water. Mothwell silk, that's the secret.

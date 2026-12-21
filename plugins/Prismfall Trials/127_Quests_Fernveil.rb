@@ -254,7 +254,7 @@ tr.quest(:FV_CROWN, FV_BASE.merge({
 # The level is floored to the segment's band like every gift (006): about 67 at 12 badges.
 Prismfall::EventMons.register(:FV_FROAKIE, { :kind => :gift, :species => :FROAKIE, :level => 67, :ability => :TORRENT,
   :nature => :HASTY, :ivs => 25, :badges => 12, :map => 530, :chapter => 13,
-  :where => "Fernveil, Chief Haru (Five Shadows, One Truth)",
+  :where => "Fernveil, the Veil-Gate Shrine (12 badges)",
   :why => "a starter line, the user's call for the start of Act IV (2026-12-19); Torrent, and the Mega stone waits for 16" })
 
 #--- The Shedinja (Reuben 2026-12-21) ------------------------------------------------------------------------------------

@@ -586,4 +586,18 @@ events:
     cond:
       var: [STORY_CHAPTER, 17]
   story: optional_areas
+- type: event
+  name: ER Blindwater Net-Mender
+  at: [27, 11]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:ER_C17_11) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C17_11_TO)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 20, dir: down}
+  story: errands
 raw: data/raw/840.npy

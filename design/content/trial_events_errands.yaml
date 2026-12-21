@@ -1365,6 +1365,13 @@ maps:
       trigger: action
       condition: var(102) >= 17
       note: Green in the Dark (128_Quests_Errands.rb); placed by mapgen/layouts/story_zzz_errands.py.
+    - name: ER Blindwater Net-Mender
+      key: ER_C17_11_TO
+      near: (27,11)
+      sprite: NPC 20
+      trigger: action
+      condition: quest_step(:ER_C17_11) == :ask
+      note: receives the delivery for ER_C17_11.
   841:
     name: The Gloamwood Verge
     events:
@@ -1409,6 +1416,13 @@ maps:
       trigger: action
       condition: var(102) >= 17
       note: Bread for Gloaming (128_Quests_Errands.rb); placed by mapgen/layouts/story_zzz_errands.py.
+    - name: ER Mothwell Silk-Spinner
+      key: ER_C17_11
+      near: (64,3)
+      sprite: NPC 17
+      trigger: action
+      condition: var(102) >= 17
+      note: Moth-Silk Thread (128_Quests_Errands.rb); placed by mapgen/layouts/story_zzz_errands.py.
   852:
     name: The Throat
     events:

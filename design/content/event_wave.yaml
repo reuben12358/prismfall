@@ -2216,3 +2216,20 @@ events:
   done: Steady hover, zero lost fleece! Keep Cottonee out of crosswinds or you'll chase it a mile.
   after: Flittle bobs calmly above my spinning wheel while every ounce of cotton stays in the basket!
   refuse: There goes another tuft of white cotton over the pines...
+- id: EW_C03_GIFT_8
+  kind: gift
+  chapter: 3
+  map: 563
+  spec: 563_rimewood_glade.yaml
+  cell:
+  - 30
+  - 17
+  species: WURMPLE
+  name: Glade Forager
+  sprite: NPC 17
+  intro:
+  - This Wurmple keeps crawling into my berry basket to get out of the frost. It's eaten half my morning's picking.
+  - The glade's too cold for it, honestly. Would you take it somewhere warmer—like your bag?
+  taken: Keep it out of the wind. Whatever it spins itself into, it'll want to wake up somewhere friendly.
+  after: Basket's full for once. I almost miss the little thief.
+  decline: Fair enough. It'll be in my basket again by noon, I expect.

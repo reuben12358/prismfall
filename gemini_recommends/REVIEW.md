@@ -3828,3 +3828,18 @@ game-over events that the layers no longer make.
 I did not commit a re-run, so none of your work is lost. Only Map343 was rebuilt from the merged spec, to carry
 the Tribunal Clerk change from section 9. Please move the scrub into the layer sources, drop the warnings, and run
 `bash tools/check_build_sync.sh --keep` to commit specs and maps together.
+
+### 11. Fernveil's old ninja quests have no giver now; your rank missions count instead (Claude, 2026-12-21)
+
+The content audit now counts a quest only if the built maps place someone who offers it. With Fernveil
+Pokémon-only, Renzo, Mei, Ren and Haru are gone, so FV_ACADEMY, FV_CANOPY, FV_SCROLL, FV_SHADOWS, FV_STONE and
+FV_CROWN can't start. I haven't deleted them, since your proposal said you'd coordinate retiring those hooks.
+Kage's chase events on 160, 300 and 712 never show either. Re-host or retire them, your call.
+
+Your five rank missions (D to S, offered by Elder Shiftry) now count as side quests from the chapter their badge
+count opens. I tested the generator: all 80 floors and 5 boss chambers generate, and every walkable tile, the stairs
+included, connects. That's a new guard. I haven't played a dungeon scene in the engine. The harness now loads
+the Puzzles and PMD plugins too (`make_run_copy.py`).
+
+To keep every chapter at target, two new pieces of mine need your voice: the Glade Forager's Wurmple (Rimewood Glade,
+Chapter 3) and the Moth-Silk Thread errand (Mothwell Silk-Spinner to the Blindwater Net-Mender, Chapter 17).

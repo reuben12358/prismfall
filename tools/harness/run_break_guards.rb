@@ -1418,6 +1418,9 @@ pr = begin
   gm0 = $game_map
   if !defined?(PrismfallPuzzles)        # this run folder does not link the Puzzles plugin: load its core and rooms
     %w[001_Puzzles_Core.rb 002_Puzzles_Rooms.rb].each { |f| load File.join(__dir__, "..", "..", "plugins", "Prismfall Puzzles", f) }
+  end
+  # the game's rooms register as their maps load; a test room stands in when none has yet (linked or not)
+  if PrismfallPuzzles::ROOMS.none? { |_i, r| r[:map] && r[:reset] }
     PrismfallPuzzles.room(:guard_room, { :name => "Guard Room", :map => 4242, :reset => { :vars => {} } })
   end
   rid, room = PrismfallPuzzles::ROOMS.find { |_i, r| r[:map] && r[:reset] }
@@ -1745,6 +1748,35 @@ rescue StandardError => e
 end
 check("the errands (#{er[:n]}: #{er[:kinds].inspect}): each offered in its chapter, refused until its ask is met, then done and paid; " \
       "its people and lost things on their maps", er[:n] >= 123 && er[:done] == er[:n] && er[:probs].empty?, er[:probs].first(6).join("; "))
+
+# Fernveil's dungeons (Gemini's PMD plugin, 004): every rank mission's floors generate, and every walkable tile, the
+# stairs included, is reached from the start (2026-12-21; the scene itself needs the engine's graphics).
+pmd = begin
+  g = PrismfallPMD::DungeonGen
+  bad, n = [], 0
+  PrismfallPMD::MAIN_MISSIONS.each do |m|
+    (1..m[:floors]).each do |f|
+      fl = g.generate(theme_id: m[:theme], seed: f * 104729 + m[:rank_idx], floor_num: f, total_floors: m[:floors]); n += 1
+      seen = { fl.start => true }; q = [fl.start]
+      until q.empty?
+        x, y = q.shift
+        [[1, 0], [-1, 0], [0, 1], [0, -1]].each do |dx, dy|
+          c = [x + dx, y + dy]
+          next if seen[c] || !g.walkable_tile?(g.tile_at(fl.tiles, c[0], c[1]))
+          seen[c] = true; q << c
+        end
+      end
+      walk = fl.tiles.sum { |row| row.count { |t| g.walkable_tile?(t) } }
+      bad << "#{m[:rank]} F#{f}: #{seen.size}/#{walk} reached, stairs #{seen[fl.stairs] ? 'ok' : 'cut off'}" if !seen[fl.stairs] || seen.size < walk
+    end
+    g.generate_boss_chamber(theme_id: m[:theme], bosses: m[:boss_specs], floor_num: m[:floors], total_floors: m[:floors]); n += 1
+  end
+  { :n => n, :bad => bad }
+rescue StandardError, NameError => e
+  { :n => 0, :bad => ["#{e.class}: #{e.message[0, 160]}"] }
+end
+check("Fernveil's rank dungeons: #{pmd[:n]} floors and boss chambers generate, each fully connected to its stairs",
+      pmd[:n] >= 60 && pmd[:bad].empty?, pmd[:bad].first(5).join("; "))
 
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"

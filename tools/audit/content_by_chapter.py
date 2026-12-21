@@ -231,7 +231,8 @@ def box_puzzles(by):
 def count():
     by = maps_json()
     gone = retired()
-    reach = ruby_json(['ruby', 'tools/harness/run_content_reach.rb'], 'CONTENT_JSON')['quests']
+    reach_all = ruby_json(['ruby', 'tools/harness/run_content_reach.rb'], 'CONTENT_JSON')
+    reach = reach_all['quests']
     docs = ruby_json(['ruby', 'tools/trials_docs.rb', '--json'])
     mons = {m['id']: m for m in docs['mons']}
     qmons = {q['id']: q['mons'] for q in docs['quests']}
@@ -241,6 +242,8 @@ def count():
         if ch is not None and 1 <= ch <= 18: tab[ch][col].append(item)
 
     puzzle_quests = set()
+    for mid, m in (reach_all.get('pmd') or {}).items():      # Fernveil's rank missions (dungeon quests)
+        add(m['chapter'], 'side_quests', mid)
     for qid, q in reach.items():
         if q['chapter'] is None: continue
         add(q['chapter'], 'side_quests', qid)
@@ -255,6 +258,8 @@ def count():
                 mon_ch[m] = min(mon_ch.get(m, 99), q['chapter'])
                 if qid in puzzle_quests: mon_puz[m] = True
     for m, ch in placed_mons(by, gone).items():
+        if m in mons and mons[m].get('badges') is not None:     # a gift that waits for its badges comes with them
+            ch = max(ch, mons[m]['badges'] + 1)
         if m.startswith('direct:') or (m in mons and not mons[m]['stub']): mon_ch[m] = min(mon_ch.get(m, 99), ch)
     boxes, box_missing = box_puzzles(by)
     for ch, _bid, m in boxes:                       # a box's Pokemon comes from solving it (Puzzles 009, Trials 144)

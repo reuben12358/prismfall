@@ -36,7 +36,7 @@ SRC = os.path.join(ROOT, 'design', 'content', 'errands.yaml')
 QUESTS_RB = os.path.join(ROOT, 'plugins', 'Prismfall Trials', '128_Quests_Errands.rb')
 TALK_RB = os.path.join(ROOT, 'plugins', 'Prismfall Trials', '160_Talk_Errands.rb')
 # the 2026-12-20 side-quest shortfall per chapter
-QUOTA = {1: 12, 2: 10, 3: 10, 5: 8, 7: 9, 8: 4, 9: 2, 10: 9, 11: 3, 12: 18, 14: 16, 15: 10, 16: 1, 17: 10, 18: 2}
+QUOTA = {1: 12, 2: 10, 3: 10, 5: 8, 7: 9, 8: 4, 9: 2, 10: 9, 11: 3, 12: 18, 14: 16, 15: 10, 16: 1, 17: 11, 18: 2}
 KINDS = ['fetch', 'show', 'deliver', 'find', 'type']
 MART = ['POKEBALL', 'GREATBALL', 'ULTRABALL', 'POTION', 'SUPERPOTION', 'HYPERPOTION', 'ANTIDOTE', 'PARALYZEHEAL',
         'AWAKENING', 'BURNHEAL', 'ICEHEAL', 'SUPERREPEL', 'ESCAPEROPE']

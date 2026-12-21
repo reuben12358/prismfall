@@ -549,4 +549,9 @@ tr::TALK.merge!({
     [:ER_C17_10, "quest_state(:SELF) == :available", :offer],
     [:ER_C17_10, "quest_active(:SELF)", :turnin],
     [:ER_C17_10, "quest_done(:SELF)", :after]] },
+  :ER_C17_11 => { :rows => [
+    [:ER_C17_11, "quest_state(:SELF) == :available", :offer],
+    [:ER_C17_11, "quest_active(:SELF)", :turnin],
+    [:ER_C17_11, "quest_done(:SELF)", :after]] },
+  :ER_C17_11_TO => { :rows => [[:ER_C17_11, "quest_step(:SELF) == :ask", :handoff]] },
 })

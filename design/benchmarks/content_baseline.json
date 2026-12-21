@@ -9,7 +9,7 @@
  "2": {
   "side_puzzles": 9,
   "side_quests": 17,
-  "event_mons": 29,
+  "event_mons": 28,
   "puzzle_mons": 3,
   "optional_areas": 17
  },
@@ -23,7 +23,7 @@
  "4": {
   "side_puzzles": 7,
   "side_quests": 10,
-  "event_mons": 11,
+  "event_mons": 12,
   "puzzle_mons": 2,
   "optional_areas": 10
  },
@@ -72,7 +72,7 @@
  "11": {
   "side_puzzles": 6,
   "side_quests": 8,
-  "event_mons": 12,
+  "event_mons": 13,
   "puzzle_mons": 2,
   "optional_areas": 7
  },
@@ -85,14 +85,14 @@
  },
  "13": {
   "side_puzzles": 12,
-  "side_quests": 10,
-  "event_mons": 17,
+  "side_quests": 9,
+  "event_mons": 18,
   "puzzle_mons": 9,
   "optional_areas": 13
  },
  "14": {
   "side_puzzles": 10,
-  "side_quests": 21,
+  "side_quests": 22,
   "event_mons": 11,
   "puzzle_mons": 6,
   "optional_areas": 31

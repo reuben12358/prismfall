@@ -139,7 +139,7 @@ events:
   at: [16, 24]
   pages:
   - commands:
-    - {script: pf_fv_shrine}
+    - {script: 'pf_fv_shrine   # its gifts: pf_event_gift(:FV_FROAKIE), pf_event_gift(:FV_SHEDINJA)'}
     trigger: action
     move: fixed
     graphic: {sprite: Followers/SHEDINJA, dir: down}

@@ -131,6 +131,7 @@ tr::SPEAKERS.merge!({
   :ER_C18_1_G => "Thornwatch Sentry",
   :ER_C18_2_G => "Wyrmrest Gardener",
   :ER_C17_10_G => "Gloaming Lacemaker",
+  :ER_C17_11_G => "Mothwell Silk-Spinner",
   :ER_C01_2_T => "Bess",
   :ER_C01_7_T => "Shepherd's Brother",
   :ER_C01_12_T => "Harbour Cook",
@@ -156,6 +157,7 @@ tr::SPEAKERS.merge!({
   :ER_C15_8_T => "Mesa Pump-Keeper",
   :ER_C17_1_T => "Blindwater Ferryman",
   :ER_C17_6_T => "Gloaming Innkeeper",
+  :ER_C17_11_T => "Blindwater Net-Mender",
 })
 tr.quest(:ER_C01_1, {
   :trial => :ELOWEN, :title => "Sparks on the Breakwater", :giver => "Harbour Kid", :map => 146, :where => "Saltmere - Harbour & Breakwater", :rank => 1, :points => 1,
@@ -1446,4 +1448,15 @@ tr.quest(:ER_C17_10, {
     :offer => [[:ER_C17_10_G, :neutral, "A Gloaming bride insists her wedding veil be dyed the exact sea-shell rose of a Gorebyss—not plain madder pink, not coral, ONLY Gorebyss rose!"], [:ER_C17_10_G, :neutral, "Could you show me a Gorebyss so I can match that shade to the thread?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C17_10_G, :neutral, "Oh, bless your needles! Bring a Gorebyss right here—my swatch-book is ready!"]]], ["Not now.", [[:ER_C17_10_G, :neutral, "Well, let's hope the groom doesn't mind waiting until my dye-pot guesses right."]]]] }],
     :turnin => [{ :if => "party_has(:GOREBYSS)", :then => [[:ER_C17_10_G, :neutral, "OH—THAT pearl-soft sunrise pink! Got the exact pigment blend in my head now! Take this with my thanks!"], { :complete => true }], :else => [[:ER_C17_10_G, :neutral, "No Gorebyss yet? Sailors say Clamperl transformed by a Deep Sea Scale bloom that exact rose."]] }],
     :after => [[:ER_C17_10_G, :neutral, "Delivered the finished lace veil this morning. The bride burst into happy tears on the first glance!"]]
+  } })
+tr.quest(:ER_C17_11, {
+  :trial => :ELOWEN, :title => "Moth-Silk Thread", :giver => "Mothwell Silk-Spinner", :map => 850, :where => "Mothwell", :rank => 1, :points => 1,
+  :chapter => 17, :unlock => "badges >= 16", :tags => [:errand, :deliver], :summary => "Take the spinner's moth-silk thread to the net-mender at the Blindwater.",
+  :steps => { :ask => "Take the spinner's moth-silk thread to the net-mender at the Blindwater.", :report => "Tell Mothwell Silk-Spinner it was delivered." },
+  :reward => { :money => 2700, :items => [[:EXPCANDYXL, 2]] },
+  :scenes => {
+    :offer => [[:ER_C17_11_G, :neutral, "The Blindwater Net-Mender's nets keep splitting on the sunken rocks, and plain twine rots in that black water in a week."], [:ER_C17_11_G, :neutral, "Moth-silk doesn't rot. Would you carry this spool down to the Net-Mender at The Blindwater?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C17_11_G, :neutral, "Thank you. I'll be right here."]]], ["Not now.", [[:ER_C17_11_G, :neutral, "Another time, then."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C17_11_G, :neutral, "The nets are holding? Good. The moths like knowing their silk went somewhere useful. Take this for the walk."], { :complete => true }], :else => [[:ER_C17_11_G, :neutral, "Still holding that spool of moth-silk? The Net-Mender at The Blindwater is waiting on it."]] }],
+    :after => [[:ER_C17_11_G, :neutral, "Nets mended, fish landed, and not one thread lost to the black water. Mothwell silk, that's the secret."]],
+    :handoff => [[:ER_C17_11_T, :neutral, "Moth-silk! It'll hold a Basculin thrashing and never fray. Tell the spinner I owe her a net full of fish."], { :step => :report }]
   } })
