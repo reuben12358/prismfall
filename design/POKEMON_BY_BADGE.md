@@ -20,21 +20,21 @@
 | 2 | Act I | 2 | Gym 3 Marisol Reyes (Water, Ebbmouth) | 35 | 64 | 30 | 266 | 53 |
 | 3 | Act I | 3 | Gym 4 Rook Calder (Electric, Lumen City) | 40 | 62 | 39 | 328 | 4 |
 | 4 | Act II | 4 | Gym 5 Sahar Ostrand (Ground, Duneholt) | 44 | 90 | 37 | 418 | 199 |
-| 5 | Act II | 5 | Gym 6 Corvin Mott (Poison, Mirefen) | 48 | 22 | 7 | 440 | 66 |
-| 6 | Act II | 6 | Gym 7 Brann Holloway (Fire, Cindervault) | 52 | 39 | 14 | 479 | 131 |
-| 7 | Act II | 7 | Gym 8 Kaito Ren (Fighting, Ironreach) | 55 | 13 | 2 | 492 | 117 |
-| 8 | Act III | 8 | Gym 9 Juno Hale (Grass, Verdance) | 59 | 123 | 37 | 615 | 241 |
-| 9 | Act III | 9 | Gym 10 Anja Sorrel (Ice, Rimeholt) | 63 | 16 | 4 | 631 | 161 |
-| 10 | Act III | 10 | Gym 11 Odessa Gale (Flying, Skyreach) | 67 | 1 | 0 | 632 | 130 |
-| 11 | Act III | 11 | Gym 12 Ilsa Marr (Psychic, Lucent) | 70 | 7 | 1 | 639 | 147 |
-| 12 | Act IV | 12 | Gym 13 Bastian Ore (Rock, Cragholm) | 74 | 204 | 41 | 843 | 375 |
-| 13 | Act IV | 13 | Gym 14 Ysolde Ashgrave (Ghost, Gravenmoor) | 78 | 7 | 3 | 850 | 223 |
-| 14 | Act IV | 14 | Gym 15 Magnus Strade (Steel, Cogsworth) | 82 | 9 | 1 | 859 | 171 |
-| 15 | Act IV | 15 | Gym 16 Nyx Calloway (Dark, Underveil) | 85 | 6 | 1 | 865 | 191 |
-| 16 | Act V | 16 | Gym 17 Celestine Aubade (Fairy, Gloaming) | 88 | 39 | 8 | 904 | 130 |
-| 17 | Act V | 17 | Gym 18 Sigrun Ashfall (Dragon, Wyrmrest) | 90 | 4 | 0 | 908 | 154 |
-| 18 | Act V | 18 | Festival of Champions | 95 | 7 | 0 | 915 |  |
-| 19 | post-game | 18 | post-game | 100 | 74 | 3 | 989 |  |
+| 5 | Act II | 5 | Gym 6 Corvin Mott (Poison, Mirefen) | 48 | 24 | 8 | 442 | 68 |
+| 6 | Act II | 6 | Gym 7 Brann Holloway (Fire, Cindervault) | 52 | 39 | 14 | 481 | 133 |
+| 7 | Act II | 7 | Gym 8 Kaito Ren (Fighting, Ironreach) | 55 | 13 | 2 | 494 | 117 |
+| 8 | Act III | 8 | Gym 9 Juno Hale (Grass, Verdance) | 59 | 123 | 37 | 617 | 241 |
+| 9 | Act III | 9 | Gym 10 Anja Sorrel (Ice, Rimeholt) | 63 | 16 | 4 | 633 | 163 |
+| 10 | Act III | 10 | Gym 11 Odessa Gale (Flying, Skyreach) | 67 | 1 | 0 | 634 | 130 |
+| 11 | Act III | 11 | Gym 12 Ilsa Marr (Psychic, Lucent) | 70 | 7 | 1 | 641 | 147 |
+| 12 | Act IV | 12 | Gym 13 Bastian Ore (Rock, Cragholm) | 74 | 204 | 41 | 845 | 377 |
+| 13 | Act IV | 13 | Gym 14 Ysolde Ashgrave (Ghost, Gravenmoor) | 78 | 9 | 4 | 854 | 225 |
+| 14 | Act IV | 14 | Gym 15 Magnus Strade (Steel, Cogsworth) | 82 | 9 | 1 | 863 | 173 |
+| 15 | Act IV | 15 | Gym 16 Nyx Calloway (Dark, Underveil) | 85 | 6 | 1 | 869 | 191 |
+| 16 | Act V | 16 | Gym 17 Celestine Aubade (Fairy, Gloaming) | 88 | 38 | 8 | 907 | 132 |
+| 17 | Act V | 17 | Gym 18 Sigrun Ashfall (Dragon, Wyrmrest) | 90 | 4 | 0 | 911 | 154 |
+| 18 | Act V | 18 | Festival of Champions | 95 | 7 | 0 | 918 |  |
+| 19 | post-game | 18 | post-game | 100 | 74 | 3 | 992 |  |
 
 ## Stage 0 (Act I, 0 badges) — before Gym 1: Dorian Pell (Normal), cap 25
 
@@ -484,6 +484,7 @@
 | Pokémon | Types | BST | How | Where / from | Evolves by | Answers |
 |---|---|---|---|---|---|---|
 | Cubone | Ground | 320 | wild | Ossuary of Dunes (cave, 10%, Lv 41-45) |  | hits |
+| Diglett (form 1) | Ground/Steel | 265 | wild | The Marrow Road (grass, 10%, Lv 40-44) |  | hits+immune |
 | Ekans | Poison | 288 | wild | The Leach Canyons (grass, 8%, Lv 42-46) |  |  |
 | Flygon (Velmoran) | Fire/Dragon | 520 | event | The Kneeling Stones (battle, Lv 41; quest None) |  |  |
 | Gulpin | Poison | 302 | wild | The Leach Canyons (grass, 8%, Lv 42-46) |  |  |
@@ -495,10 +496,11 @@
 | Pincurchin | Electric | 435 | event | The Gutterfall, on the rocks by the plunge pool (battle, Lv 42; quest None) |  |  |
 | Solrock | Rock/Psychic | 460 | wild | Ossuary of Dunes (cave, 8%, Lv 41-45) |  | hits |
 | Stunfisk | Ground/Electric | 471 | wild | The Gutterfall (grass, 10%, Lv 44-46) |  | hits |
-| Stunfisk (form 1) | Ground/Steel | 471 | event | Sinkfield (boss, Lv 31; quest OS_SINKFIELD) |  | hits+immune |
+| Stunfisk (form 1) | Ground/Steel | 471 | wild | Sinkfield (grass, 10%, Lv 43-47) |  | hits+immune |
 | Unown | Psychic | 336 | wild | Ossuary of Dunes (cave, 5%, Lv 41-45) |  | hits |
 | Yamask (form 1) | Ground/Ghost | 303 | event | Duneholt Ruins (gift, Lv 44; quest None) |  | hits |
 | Arbok | Poison | 448 | evolution | from Ekans | Lv 22 |  |
+| Dugtrio (form 1) | Ground/Steel | 425 | evolution | from Diglett (form 1) | Lv 26 | hits+immune |
 | Honchkrow (Velmoran) | Steel/Dark | 505 | evolution | from Murkrow (Velmoran) | Duskstone | immune |
 | Mabosstiff | Dark | 505 | evolution | from Maschiff | Lv 30 |  |
 | Marowak | Ground | 425 | evolution | from Cubone | Lv 28 | hits |
@@ -950,11 +952,13 @@
 |---|---|---|---|---|---|---|
 | Dondozo | Water | 530 | event | Darkglass Mine B1F, the flooded chamber (battle, Lv 69; quest None) |  |  |
 | Jangmo-o | Dragon | 300 | wild | The Jawbone Ridge (grass, 4%, Lv 72-76) |  |  |
+| Linoone (form 1) | Dark/Normal | 420 | wild | Hindmoor (grass, 4%, Lv 74-78) |  | hits+immune |
 | Sinistea (form 1) | Ghost | 308 | event | Vane Hall's music room (battle, Lv 64; quest None) |  | hits |
 | Vulpix | Fire | 299 | event | Gravenmoor, the foxfire lamplighter (gift, Lv 71; quest None) |  |  |
 | Hakamo-o | Dragon/Fighting | 420 | evolution | from Jangmo-o | Lv 35 |  |
 | Kommo-o | Dragon/Fighting | 600 | evolution | from Hakamo-o | Lv 45 |  |
 | Ninetales | Fire | 505 | evolution | from Vulpix | Firestone |  |
+| Obstagoon | Dark/Normal | 520 | evolution | from Linoone (form 1) | Lv 35 | hits+immune |
 
 ## Stage 14 (Act IV, 14 badges) — before Gym 15: Magnus Strade (Steel), cap 82
 
@@ -1007,7 +1011,6 @@
 | Machoke | Fighting | 405 | wild | The Rootdeep (cave, 5%, Lv 82-85, after Badge 16) |  |  |
 | Machop | Fighting | 305 | wild | Brinecut Mine 1F (cave, 5%, Lv 82-85, after Badge 16) |  |  |
 | Munchlax | Normal | 390 | wild | The Ferrymen's Mile (grass, 3%, Lv 82-85, after Badge 16) |  |  |
-| Obstagoon | Dark/Normal | 520 | wild | The Blindwater (cave, 4%, Lv 83-85) |  |  |
 | Politoed | Water | 500 | event | The Blindwater (battle, Lv 82; quest None) |  |  |
 | Shelgon | Dragon | 420 | wild | The Cinderhorn Caldera (grass, 1%, Lv 82-85, after Badge 16) |  |  |
 | Shellder | Water | 305 | wild | Ferrow's Landing (Good Rod, 2%, Lv 82-85, after Badge 16) |  |  |

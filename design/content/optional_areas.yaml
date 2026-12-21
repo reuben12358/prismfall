@@ -1461,7 +1461,7 @@ areas:
   - 4,MARACTUS,41,44
   - 10,GOLETT,40,44
   - 10,BALTOY,40,44
-  - 10,GRAVELER,40,44
+  - 10,DIGLETT_1,40,44
   - 10,DWEBBLE,40,44
   items:
   - - ULTRABALL
@@ -1572,7 +1572,7 @@ areas:
   - 4,MARACTUS,41,44
   - 10,GOLETT,40,44
   - 10,BALTOY,40,44
-  - 10,GRAVELER,40,44
+  - 10,DIGLETT_1,40,44
   - 10,DWEBBLE,40,44
   items:
   - - ULTRABALL
@@ -1683,7 +1683,7 @@ areas:
   - 4,MARACTUS,41,44
   - 10,GOLETT,40,44
   - 10,BALTOY,40,44
-  - 10,GRAVELER,40,44
+  - 10,DIGLETT_1,40,44
   - 10,DWEBBLE,40,44
   items:
   - - ULTRABALL
@@ -3715,7 +3715,7 @@ areas:
   - 6,THIEVUL,74,78
   - 6,HOUNDSTONE,74,78
   - 4,SNEASEL,74,78
-  - 4,SABLEYE,74,78
+  - 4,LINOONE_1,74,78
   items:
   - - EXPCANDYXL
     - 1
@@ -3919,7 +3919,7 @@ areas:
   - 6,THIEVUL,74,78
   - 6,HOUNDSTONE,74,78
   - 4,SNEASEL,74,78
-  - 4,SABLEYE,74,78
+  - 4,LINOONE_1,74,78
   items:
   - - EXPCANDYXL
     - 1
@@ -4123,7 +4123,7 @@ areas:
   - 6,THIEVUL,74,78
   - 6,HOUNDSTONE,74,78
   - 4,SNEASEL,74,78
-  - 4,SABLEYE,74,78
+  - 4,LINOONE_1,74,78
   items:
   - - EXPCANDYXL
     - 1
@@ -4327,7 +4327,7 @@ areas:
   - 6,THIEVUL,74,78
   - 6,HOUNDSTONE,74,78
   - 4,SNEASEL,74,78
-  - 4,SABLEYE,74,78
+  - 4,LINOONE_1,74,78
   items:
   - - EXPCANDYXL
     - 1
@@ -4531,7 +4531,7 @@ areas:
   - 6,THIEVUL,74,78
   - 6,HOUNDSTONE,74,78
   - 4,SNEASEL,74,78
-  - 4,SABLEYE,74,78
+  - 4,LINOONE_1,74,78
   items:
   - - EXPCANDYXL
     - 1
@@ -4735,7 +4735,7 @@ areas:
   - 6,THIEVUL,74,78
   - 6,HOUNDSTONE,74,78
   - 4,SNEASEL,74,78
-  - 4,SABLEYE,74,78
+  - 4,LINOONE_1,74,78
   items:
   - - EXPCANDYXL
     - 1

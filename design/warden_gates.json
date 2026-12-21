@@ -18,7 +18,7 @@
     "counter_horizon": 2,
     "counter_pending": [18],
     "counter_pending_why": "Sigrun (Dragon): every Fairy completely counters her, and the Fairy kingdom before her (Gloamwood, the Rainbow Scar, 16-17 badges) is nearly all Fairy; asked Reuben 2026-12-21 before emptying it",
-    "hard_counters": "Reuben 2026-12-21: a Pokemon that completely counters a Warden is not obtainable (wild, gift, trade, egg, puzzle or quest reward) while the player holds N - counter_horizon .. N - 1 badges. It completely counters Warden N when it, or a level evolution it reaches by the Warden's cap, is immune to the Warden's type (a type in hard.immune_types, or every regular ability in hard.immune_abilities) and has a type in hard.se_types; Wonder Guard counts when the Warden's type is not super effective on it. Wardens 1-4 also keep their 'gated' answers out of every table before the gym (rare_slot_pct 0).",
+    "hard_counters": "Reuben 2026-12-21: a Pokemon that completely counters a Warden is not obtainable (wild, gift, trade, egg, puzzle or quest reward) while the player holds N - counter_horizon .. N - 1 badges. It completely counters Warden N when it, or a level evolution it reaches by the Warden's cap, is immune to the Warden's type on the Warden's own field (a type in hard.immune_types, which leaves out any immunity that field takes away, or every regular ability in hard.immune_abilities) and has a type in hard.se_types; Wonder Guard counts when the Warden's type is not super effective on it. Wardens 1-4 also keep their 'gated' answers out of every table before the gym (rare_slot_pct 0).",
     "shedinja": "the one exception: no wild Nincada; Shedinja is a Fernveil reward at 12 badges, when the next two Wardens (Rock, Ghost) hit it super effectively"
   },
   "wardens": [
@@ -39,7 +39,7 @@
      "why": "Ground hits Electric super-effectively and is immune to it: the Julia rule one act later.",
      "hard": {"immune_types": ["GROUND"], "immune_abilities": ["VOLTABSORB", "LIGHTNINGROD", "MOTORDRIVE"], "se_types": ["GROUND"]}},
     {"n": 5, "warden": "Sahar", "type": "GROUND", "field": "DESERT", "cap": 44, "hard": {"immune_types": ["FLYING"], "immune_abilities": ["LEVITATE", "EARTHEATER"], "se_types": ["WATER", "GRASS", "ICE"]}},
-    {"n": 6, "warden": "Corvin", "type": "POISON", "field": "CORROSIVE_MIRE", "cap": 48, "hard": {"immune_types": ["STEEL"], "immune_abilities": [], "se_types": ["GROUND", "PSYCHIC"]}},
+    {"n": 6, "warden": "Corvin", "type": "POISON", "field": "CORROSIVE_MIRE", "cap": 48, "hard": {"immune_types": [], "immune_abilities": [], "se_types": ["GROUND", "PSYCHIC"], "field": "Corrosive Mire: Poison hits Steel (x1), so Steel is no immunity here"}},
     {"n": 7, "warden": "Brann", "type": "FIRE", "field": "VOLCANIC", "cap": 52, "hard": {"immune_types": [], "immune_abilities": ["FLASHFIRE", "WELLBAKEDBODY"], "se_types": ["WATER", "GROUND", "ROCK"]}},
     {"n": 8, "warden": "Kaito", "type": "FIGHTING", "field": "COLOSSEUM", "cap": 55, "hard": {"immune_types": ["GHOST"], "immune_abilities": [], "se_types": ["FLYING", "PSYCHIC", "FAIRY"]}},
     {"n": 9, "warden": "Juno", "type": "GRASS", "field": "FLOWER_GARDEN", "cap": 59, "hard": {"immune_types": [], "immune_abilities": ["SAPSIPPER"], "se_types": ["FIRE", "ICE", "POISON", "FLYING", "BUG"]}},
@@ -47,7 +47,7 @@
     {"n": 11, "warden": "Odessa", "type": "FLYING", "field": "STORMFRONT", "cap": 67, "hard": {"immune_types": [], "immune_abilities": [], "se_types": ["ELECTRIC", "ICE", "ROCK"]}},
     {"n": 12, "warden": "Ilsa", "type": "PSYCHIC", "field": "MINDSCAPE", "cap": 70, "hard": {"immune_types": ["DARK"], "immune_abilities": [], "se_types": ["BUG", "GHOST", "DARK"]}},
     {"n": 13, "warden": "Bastian", "type": "ROCK", "field": "CRYSTAL_CAVERN", "cap": 74, "hard": {"immune_types": [], "immune_abilities": [], "se_types": ["WATER", "GRASS", "FIGHTING", "GROUND", "STEEL"]}},
-    {"n": 14, "warden": "Ysolde", "type": "GHOST", "field": "HOLLOW_CATHEDRAL", "cap": 78, "hard": {"immune_types": ["NORMAL"], "immune_abilities": [], "se_types": ["GHOST", "DARK"]}},
+    {"n": 14, "warden": "Ysolde", "type": "GHOST", "field": "HOLLOW_CATHEDRAL", "cap": 78, "hard": {"immune_types": [], "immune_abilities": [], "se_types": ["GHOST", "DARK"], "field": "Hollow Cathedral: Ghost hits Normal (x1), so Normal is no immunity here"}},
     {"n": 15, "warden": "Magnus", "type": "STEEL", "field": "FACTORY", "cap": 82, "hard": {"immune_types": [], "immune_abilities": [], "se_types": ["FIRE", "FIGHTING", "GROUND"]}},
     {"n": 16, "warden": "Nyx", "type": "DARK", "field": "NEW_MOON", "cap": 85, "hard": {"immune_types": [], "immune_abilities": [], "se_types": ["FIGHTING", "BUG", "FAIRY"]}},
     {"n": 17, "warden": "Celestine", "type": "FAIRY", "field": "FAIRY_TALE", "cap": 88, "hard": {"immune_types": [], "immune_abilities": [], "se_types": ["POISON", "STEEL"]}},

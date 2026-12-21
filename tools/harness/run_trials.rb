@@ -365,6 +365,19 @@ counter_of = lambda do |sp, w|
   end
 end
 counter_errors = []
+# hard.immune_types must be the immunities each Warden's own field keeps (FieldEffects :effectiveness_mods that set the
+# Warden's type against a type to more than 0 take that immunity away: Corrosive Mire, Hollow Cathedral)
+field_errors = []
+chart_imm = { "NORMAL" => %w[GHOST], "ELECTRIC" => %w[GROUND], "GROUND" => %w[FLYING], "POISON" => %w[STEEL],
+              "FIGHTING" => %w[GHOST], "PSYCHIC" => %w[DARK], "GHOST" => %w[NORMAL], "DRAGON" => %w[FAIRY] }
+gates["wardens"].each do |w|
+  defn = (FieldEffects.definition_for(w["field"].to_sym) rescue nil) || (FieldEffects.get(w["field"].to_sym) rescue nil)
+  lifted = Array((defn || {})[:effectiveness_mods]).select { |m| m[:set].to_f > 0 && Array(m[:attack]).map(&:to_s).include?(w["type"]) && !m[:target] }
+                                               .flat_map { |m| Array(m[:defend]).map(&:to_s) }
+  want = Array(chart_imm[w["type"]]) - lifted
+  have = Array((w["hard"] || {})["immune_types"])
+  field_errors << "Warden #{w['n']} (#{w['field']}): immune_types #{have.inspect}, the field leaves #{want.inspect}" if have.sort != want.sort
+end
 gate_errors = []
 badge_errors = []
 em.ids.each do |id|
@@ -404,6 +417,8 @@ check("Revision 16: event Pokemon declare :badges and it matches the quest data 
 check("Revision 16: no event Pokemon is a type answer to the next #{horizon} Wardens when it can be obtained",
       gate_errors.empty?, gate_errors.first(5).join("; "))
 early = em.ids.count { |id| !em.get(id)[:stub] && (em.get(id)[:chapter] || 99) <= 2 }
+check("each Warden's complete-counter immunities are the ones its own field keeps (warden_gates.json hard.immune_types)",
+      field_errors.empty?, field_errors.first(4).join("; "))
 check("Reuben 2026-12-21: no event Pokemon completely counters a Warden within #{chz} badges of that gym",
       counter_errors.empty?, "#{counter_errors.length}: " + counter_errors.first(6).join("; "))
 check("at least 8 event Pokemon in Chapters 0-2", early >= 8, "#{early}")

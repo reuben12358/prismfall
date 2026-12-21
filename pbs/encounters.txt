@@ -977,7 +977,7 @@ Land
     4,MARACTUS,41,44
     10,GOLETT,40,44
     10,BALTOY,40,44
-    10,GRAVELER,40,44
+    10,DIGLETT_1,40,44
     10,DWEBBLE,40,44
 #-------------------------------
 [621] # The Leach Canyons
@@ -1027,8 +1027,8 @@ Cave
 Land,25
     10,PALPITOAD,43,47
     8,WHISCASH,43,47
-    10,SEISMITOAD,43,47
-    10,GRAVELER,43,47
+    10,STUNFISK_1,43,47
+    10,DIGLETT_1,43,47
     5,SANDACONDA,45,47
     10,GOLETT,43,47
     5,MUDSDALE,43,47
@@ -2022,7 +2022,7 @@ Land
     6,THIEVUL,74,78
     6,HOUNDSTONE,74,78
     4,SNEASEL,74,78
-    4,SABLEYE,74,78
+    4,LINOONE_1,74,78
 Water
     30,TENTACRUEL,73,77
     25,PELIPPER,73,77
@@ -3297,7 +3297,7 @@ Cave
     4,MARACTUS,41,44
     10,GOLETT,40,44
     10,BALTOY,40,44
-    10,GRAVELER,40,44
+    10,DIGLETT_1,40,44
     10,DWEBBLE,40,44
 [623] # Leach Canyons Burrow (optional area off 621)
 Cave
@@ -3339,7 +3339,7 @@ Cave
     4,MARACTUS,41,44
     10,GOLETT,40,44
     10,BALTOY,40,44
-    10,GRAVELER,40,44
+    10,DIGLETT_1,40,44
     10,DWEBBLE,40,44
 [629] # Leach Canyons Rootway (optional area off 621)
 Cave
@@ -3381,7 +3381,7 @@ Cave
     4,MARACTUS,41,44
     10,GOLETT,40,44
     10,BALTOY,40,44
-    10,GRAVELER,40,44
+    10,DIGLETT_1,40,44
     10,DWEBBLE,40,44
 [638] # Leach Canyons Fernhole (optional area off 621)
 Cave
@@ -4194,7 +4194,7 @@ Cave
     6,THIEVUL,74,78
     6,HOUNDSTONE,74,78
     4,SNEASEL,74,78
-    4,SABLEYE,74,78
+    4,LINOONE_1,74,78
 [775] # Duneholt Undersands Tomb Cut (optional area off 783)
 Cave
     8,COFAGRIGUS,73,78
@@ -4265,7 +4265,7 @@ Cave
     6,THIEVUL,74,78
     6,HOUNDSTONE,74,78
     4,SNEASEL,74,78
-    4,SABLEYE,74,78
+    4,LINOONE_1,74,78
 [779] # Jawbone Ridge Sand Den (optional area off 780)
 Cave
     6,RHYDON,72,76
@@ -4304,7 +4304,7 @@ Cave
     6,THIEVUL,74,78
     6,HOUNDSTONE,74,78
     4,SNEASEL,74,78
-    4,SABLEYE,74,78
+    4,LINOONE_1,74,78
 [786] # Darkglass Mine Dune Grotto (optional area off 784)
 Cave
     8,SABLEYE,73,78
@@ -4461,7 +4461,7 @@ Cave
     6,THIEVUL,74,78
     6,HOUNDSTONE,74,78
     4,SNEASEL,74,78
-    4,SABLEYE,74,78
+    4,LINOONE_1,74,78
 [797] # Darkglass Mine Bone Hole 2 (optional area off 784)
 Cave
     8,SABLEYE,73,78
@@ -4550,7 +4550,7 @@ Cave
     6,THIEVUL,74,78
     6,HOUNDSTONE,74,78
     4,SNEASEL,74,78
-    4,SABLEYE,74,78
+    4,LINOONE_1,74,78
 [807] # Darkglass Mine Glyph Hollow 2 (optional area off 784)
 Cave
     8,SABLEYE,73,78
@@ -4639,7 +4639,7 @@ Cave
     6,THIEVUL,74,78
     6,HOUNDSTONE,74,78
     4,SNEASEL,74,78
-    4,SABLEYE,74,78
+    4,LINOONE_1,74,78
 [815] # Darkglass Mine Sunken Cellar 2 (optional area off 784)
 Cave
     8,SABLEYE,73,78
