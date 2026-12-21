@@ -640,13 +640,13 @@ def build_195():
     place_arch(m, 'lm_viewer', 37, 29)     # Base at [37, 30] -> East Cliff Overlook!
 
     # ---- 7. Events (Zero duplicate links, Zero invented switches/vars, 100% reachable!) ----
-    # West Return Warps [0, 33..37] -> Map 180 [84, 14] left (verified walkable on Spire Forecourt!)
+    # West Return Warps [0, 33..37] -> Map 180 [90, 13] left (1 step west of East Promenade to Spire District!)
     for wy in range(33, 38):
         m.events.append({
             'type': 'warp',
             'name': f'To Concourse ({wy})',
             'at': [0, wy],
-            'to': {'map': 180, 'x': 84, 'y': 14, 'dir': 'left'},
+            'to': {'map': 180, 'x': 90, 'y': 13, 'dir': 'left'},
         })
     m.events += [
         {

@@ -3701,9 +3701,11 @@ errands:
   title: Moth-Silk Thread
   summary: Take the spinner's moth-silk thread to the net-mender at the Blindwater.
   offer:
-  - The Blindwater Net-Mender's nets keep splitting on the sunken rocks, and plain twine rots in that black water in a week.
-  - Moth-silk doesn't rot. Would you carry this spool down to the Net-Mender at The Blindwater?
-  waiting: Still holding that spool of moth-silk? The Net-Mender at The Blindwater is waiting on it.
-  handoff: Moth-silk! It'll hold a Basculin thrashing and never fray. Tell the spinner I owe her a net full of fish.
-  done: The nets are holding? Good. The moths like knowing their silk went somewhere useful. Take this for the walk.
-  after: Nets mended, fish landed, and not one thread lost to the black water. Mothwell silk, that's the secret.
+  - The Blindwater Net-Mender's hemp lines keep parting on those drowned slate teeth—and plain twine turns to black soup in that ink-still water inside
+    a week.
+  - Candle-spun moth-silk laughs at brine and stone alike. Could you run this waxed spool down to the Net-Mender at The Blindwater?
+  waiting: Still got that waxed spool tucked in your coat? The Net-Mender at The Blindwater's down to patching knots with willow bark.
+  handoff: Genuine Mothwell silk! You could haul a thrashing Basculin straight through razor-slate on this and not fray a single strand. Tell the spinner
+    first catch of the tide has her name on it.
+  done: Holding fast through the shoals, is it? Good—the lantern-moths always spin finer when their silk earns its keep. Here, for your boots.
+  after: Not a single snapped seam all week, and the Net-Mender sent up two smoked eels in thanks. Nothing beats Mothwell silk in dark water.

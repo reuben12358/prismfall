@@ -283,9 +283,9 @@ def pf_fv_shrine
       pbMessage(_INTL("Shedinja: Twelve Badges earned across Velmora. A young Froakie steps from the mist to join your human journey."))
     end
   elsif b >= 10 && b_rank && ![:gifted, :joined, :caught, :promised].include?(em.status(:FV_SHEDINJA))
-    pbMessage(_INTL("Shedinja: You cleared the Bamboo Peak at B-Rank. One husk of the Veil may walk beside your human party."))
+    pbMessage(_INTL("Shedinja: Bamboo Peak bowed to your step at B-Rank... A hollow husk left behind in the mist chooses to walk your human road."))
     pf_event_gift(:FV_SHEDINJA)
   else
-    pbMessage(_INTL("Shedinja (Veil-Gate Keeper): Beyond this mist lies Velmora. Return with 12 Badges—and again with 16—for the Veil's ancient gift."))
+    pbMessage(_INTL("Shedinja (Veil-Gate Keeper): Beyond this mist lies Velmora. Clear Bamboo Peak at B-Rank—and return with 12 Badges, then 16—to claim the Veil's gifts."))
   end
 end

@@ -559,7 +559,7 @@ events:
 - at: [2, 9]
   name: RB Forest-road cordon 1
   pages:
-  - commands: ['(Tape across the forest lane. Beyond it, a mile into the trees, something catches the light the wrong way.)']
+  - commands: ['Tape across the forest lane. Beyond it, a mile into the trees, something catches the light the wrong way.']
     graphic: {tile: 18119}
     trigger: action
   - commands: []
@@ -571,7 +571,7 @@ events:
 - at: [2, 10]
   name: RB Forest-road cordon 2
   pages:
-  - commands: ['(Tape across the forest lane. Beyond it, a mile into the trees, something catches the light the wrong way.)']
+  - commands: ['Tape across the forest lane. Beyond it, a mile into the trees, something catches the light the wrong way.']
     graphic: {tile: 18119}
     trigger: action
   - commands: []
@@ -583,7 +583,7 @@ events:
 - at: [2, 11]
   name: RB Forest-road cordon 3
   pages:
-  - commands: ['(Tape across the forest lane. Beyond it, a mile into the trees, something catches the light the wrong way.)']
+  - commands: ['Tape across the forest lane. Beyond it, a mile into the trees, something catches the light the wrong way.']
     graphic: {tile: 18119}
     trigger: action
   - commands: []

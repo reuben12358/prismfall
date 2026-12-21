@@ -515,7 +515,7 @@ def build_521():
     ev = old_events('521_reskin.yaml', 521)
     J = lambda e, t: P('JUNO', e, t)
     cord = {'type': 'event', 'name': 'Forest-road cordon', 'at': [3, 9], 'pages': [{'graphic': {'tile': barrier_tile()}, 'trigger': 'action', 'commands': [
-        '(Tape across the forest lane. Beyond it, a mile into the trees, something catches the light the wrong way.)']},
+        'Tape across the forest lane. Beyond it, a mile into the trees, something catches the light the wrong way.']},
         {'cond': {'var': ['BRIARWICK_GLASSWOOD', 1]}, 'through': True, 'commands': []}]}
     r.events += [dict(cord, at=[3, y], name='Forest-road cordon %d' % (i + 1)) for i, y in enumerate((9, 10, 11))]
     for y in (9, 10, 11): m.taken[y, 3] = True

@@ -1142,8 +1142,7 @@ events:
     - {label: proof_choice}
     - choices: [Go back for it., Pull Tage off the platform. Leave it.]
       branches:
-      - - {script: pf_warn("The hut is on the grey ice. Grey ice does not hold a second weight.")}
-        - Go in anyway?
+      - - The hut's on the grey ice. Go in anyway?
         - choices: [Go in., No.]
           branches:
           - - move:

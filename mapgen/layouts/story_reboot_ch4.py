@@ -74,7 +74,7 @@ def spire():
 
 # ---- 193: Gym 4, Rook (the built gym; his stream lines, less the old Act I's Larch, Juno and gala) -------------------
 OLD_ROOK = ('LARCH', 'JUNO', 'RIVAL2', 'gala', 'Gala', 'never glowed', 'hummed in Saltmere', 'tea lady',
-            'Rotom, get that', 'special edition')        # the old badge case's chord; and "(...)" narration
+            'Rotom, get that', 'special edition', 'The PC sets it into the case')        # the old badge case's chord; and "(...)" narration
 
 
 def rook():

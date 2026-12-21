@@ -604,7 +604,7 @@ def build_193():
            P('LARCH', 'deadpan', "He's arguing with a hat with a camera on it."),
            P('ROOK', 'shocked', "Chat, the tea lady's roasting me. Chat? Whose side are— CHAT."),
            S('Prismfall.award_badge(pfm_gym(:LEADER_ROOK))'),
-           "(The PC sets it into the case. The first note, the second, the third... and a fourth, and all four together. This time the case doesn't just hum. A thin, colourless light runs along every seam of it.)",
+           "The PC sets it into the case. The first note, the second, the third... and a fourth, and all four together. This time the case doesn't just hum. A thin, colourless light runs along every seam of it.",
            P('ROOK', 'shocked', "Whoa. WHOA. Rotom, get that. GET THAT."),
            P('ROOK', 'happy', "Is that a special edition? Chat wants one. Chat wants six."),
            P(juno, 'shocked', "It's never glowed before. It hummed in Saltmere. It did a chord in Briarwick—"),

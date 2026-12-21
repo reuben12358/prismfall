@@ -102,7 +102,7 @@ THINKING = [
     pan(8, 4, 3), {'wait': 24}, S('pfm_glow(18, 18, 30, 16, 10)'), S('pfm_pan_home(24)'),
     MV('Provost Ilsa Marr', ['turn_down']),
     P('ILSA', 'neutral', "You're thinking very loudly. Please stop.", '', 'Provost Ilsa Marr'),
-    CH(['(Think about nothing)', "(Think about Larch's tea)", '(Think about Kestrel buying four eels)'], [
+    CH(['Think about nothing', "Think about Larch's tea", 'Think about Kestrel buying four eels'], [
         [P('ILSA', 'neutral', "That's worse. Now it's just a hum.", '', 'Provost Ilsa Marr')],
         [P('ILSA', 'shocked', "Oh, that's vile. Who does that to kelp?", 'exclaim', 'Provost Ilsa Marr'),
          P('ILSA', 'angry', "No— stop— you're thinking about it *more* now—", '', 'Provost Ilsa Marr')],
@@ -704,7 +704,7 @@ HOUR_AFTER = [IF('pfm_get(:ch13_court).to_i == 3', [
 
 # the Glass Court Rotunda Doors keep Gemini's three texts; at CH13_STEP 7 after a lost Kroll fight they take you back to
 # the evidence, at 8 to the evening session
-GEMINI_DOORS = [{'script': 'if $game_switches[137]\n  pbMessage(_INTL("THE GLASS COURT ROTUNDA — The great glass dome overhead stands spider-webbed with fractures from the Fault. Accord bailiffs are clearing shattered panes from the steps."))\nelsif $game_variables[134].to_i == 7\n  pbMessage(_INTL("THE GLASS COURT ROTUNDA — The gallery doors gleam beneath the clear glass dome. Within, eighteen choristers wait behind Sovereign Valen\'s white chair."))\n  pbMessage(_INTL("(Court Bailiff: \'Witnesses and Wardens are taking their seats — the tribunal docket is set for morning!\')"))\nelse\n  pbMessage(_INTL("THE GLASS COURT ROTUNDA — Accord High Tribunal Chamber. Presiding: Sovereign Valen. Hosting: Provost Ilsa Marr."))\nend'}]
+GEMINI_DOORS = [{'script': 'if $game_switches[137]\n  pbMessage(_INTL("THE GLASS COURT ROTUNDA — The great glass dome overhead stands spider-webbed with fractures from the Fault. Accord bailiffs are clearing shattered panes from the steps."))\nelsif $game_variables[134].to_i == 7\n  pbMessage(_INTL("THE GLASS COURT ROTUNDA — The gallery doors gleam beneath the clear glass dome. Within, eighteen choristers wait behind Sovereign Valen\'s white chair."))\n  pbMessage(_INTL("Court Bailiff: \'Witnesses and Wardens are taking their seats — the tribunal docket is set for morning!\'"))\nelse\n  pbMessage(_INTL("THE GLASS COURT ROTUNDA — Accord High Tribunal Chamber. Presiding: Sovereign Valen. Hosting: Provost Ilsa Marr."))\nend'}]
 DOORS = [IF('$game_variables[@@CH13_STEP] == 7 && pfm_get(:ch13_court).to_i == 2', [
     S('pbSEPlay("Door enter", 80, 90)'), S('pfm_fade_out(20)'), to(COURT_MAP, 15, 11, 'up')], [
     IF('$game_variables[@@CH13_STEP] == 8 && pfm_get(:ch13_court).to_i < 4', [

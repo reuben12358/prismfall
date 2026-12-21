@@ -120,22 +120,23 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Glade Forager: This Wurmple keeps crawling into my berry basket to get out of the frost. It''s eaten half my morning''s picking.'
-    - 'Glade Forager: The glade''s too cold for it, honestly. Would you take it somewhere warmer—like your bag?'
+    - 'Glade Forager: Third frost this week, and this little Wurmple''s burrowed straight under the flannel lining of my berry basket—polished off half my winter-hips
+      before I even noticed the horns twitching.'
+    - 'Glade Forager: Rimewood''s far too sharp a wind for a tiny crawler. Give it a warm corner of your travel pack?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C03_GIFT_8)
           then:
-          - 'Glade Forager: Keep it out of the wind. Whatever it spins itself into, it''ll want to wake up somewhere friendly.'
+          - 'Glade Forager: Tuck it out of the pine-draft, eh? Whether it spins a bright silk dawn or a dust-quiet dusk, it deserves to wake up beside someone gentle.'
           - selfswitch: [A, true]
-      - ['Glade Forager: Fair enough. It''ll be in my basket again by noon, I expect.']
+      - ['Glade Forager: No rush—give it ten minutes of this frost and it''ll be back chewing on my sleeve again.']
       cancel: 1
     trigger: action
     move: fixed
     graphic: {sprite: NPC 17, dir: down}
     cond:
       var: [STORY_CHAPTER, 3]
-  - commands: ['Glade Forager: Basket''s full for once. I almost miss the little thief.']
+  - commands: ['Glade Forager: My basket actually made it home full today—and somehow the glade feels twice as quiet without that little red-horned stowaway.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 17, dir: down}

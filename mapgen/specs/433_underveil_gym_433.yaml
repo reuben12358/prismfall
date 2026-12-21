@@ -235,6 +235,8 @@ events:
     graphic: {sprite: NYX, dir: down}
     commands:
     - {script: 'pfm_face("RB Nyx", :player)'}
+    - if: pfm_get(:sakuga_ch17_nyx)
+      then: ['\pf[NYX,smug,,RB Nyx]Nyx: Forgive the scorch-mark on the carpet, sweetheart. the Directorate''s house-call left soot on my hem.']
     - '\pf[NYX,smug,,RB Nyx]Nyx: Everything has a price, sweetheart. Yours just went up.'
     - '\pf[NYX,neutral,,RB Nyx]Nyx: Nothing on my field is what it looks like.'
     - 'Nyx: Neither am I. Neither are you, I suspect.'

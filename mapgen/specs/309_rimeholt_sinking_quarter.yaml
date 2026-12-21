@@ -1067,8 +1067,7 @@ events:
     - {label: breathe}
     - choices: [Fight it now., Get to the towers.]
       branches:
-      - - {script: 'pf_warn("Anja said run. The ice is already broken, and that is not a Pokémon.")'}
-        - Fight it here?
+      - - Anja said run. Fight it here, on the broken ice?
         - choices: [Fight it., No.]
           branches:
           - - {script: 'Prismfall::Bosses.wild_battle(:KYOGRE_WEATHER)'}

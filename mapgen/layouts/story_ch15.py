@@ -756,7 +756,7 @@ CE1 = [
     S('pfm_flash(255, 240, 200, 10, 110)'), {'wait': 16},
     # [anim: screen tone -> grey-sepia; letterbox in; the nave's walls dissolve into an arena]
     S('pfm_tone(-20, -30, -50, 200, 24)'), S('pfm_letterbox(true, 20)'),
-    IF(chose('ch13_remember', 'not_yet'), ["(You said 'not yet'. The Cathedral doesn't ask.)"]),
+    IF(chose('ch13_remember', 'not_yet'), ["You said 'not yet'. The Cathedral doesn't ask."]),
     S('pfm_echo(:arena, 30)'),
     S('3.times { |i| pbSEPlay("Anim/HealBell", 70, 70 + (i * 10)); pbWait(0.6) }'),   # bells; the Choir in white; Ines
     {'wait': 30},

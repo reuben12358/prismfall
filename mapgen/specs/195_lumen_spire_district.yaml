@@ -47,23 +47,23 @@ events:
 - type: warp
   name: To Concourse (33)
   at: [0, 33]
-  to: {map: 180, x: 84, y: 14, dir: left}
+  to: {map: 180, x: 90, y: 13, dir: left}
 - type: warp
   name: To Concourse (34)
   at: [0, 34]
-  to: {map: 180, x: 84, y: 14, dir: left}
+  to: {map: 180, x: 90, y: 13, dir: left}
 - type: warp
   name: To Concourse (35)
   at: [0, 35]
-  to: {map: 180, x: 84, y: 14, dir: left}
+  to: {map: 180, x: 90, y: 13, dir: left}
 - type: warp
   name: To Concourse (36)
   at: [0, 36]
-  to: {map: 180, x: 84, y: 14, dir: left}
+  to: {map: 180, x: 90, y: 13, dir: left}
 - type: warp
   name: To Concourse (37)
   at: [0, 37]
-  to: {map: 180, x: 84, y: 14, dir: left}
+  to: {map: 180, x: 90, y: 13, dir: left}
 - type: npc
   name: Meridian Guard W
   at: [20, 14]
