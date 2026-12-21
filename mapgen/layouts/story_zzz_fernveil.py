@@ -58,6 +58,12 @@ VILLAGE = {'Master Renzo': ('NPC 22', RENZO), 'Kunoichi Mei': ('NPC 13', MEI),
            'Illusionist Ren': ('NPC 25', REN), 'Chief Haru': ('NPC 26', HARU)}
 
 
+# Gemini's Veil-Gate Shrine keeper (2026-12-20, Pokemon-only Fernveil) hands over the Froakie (12) and the Greninjite
+# (16): pf_fv_shrine (127) keeps those lines, gives the Froakie through the registry and adds the B-Rank Shedinja
+# (Reuben 2026-12-21, the one complete-counter exception).
+SHRINE = ('Shedinja (Veil-Gate Shrine)', 'Followers/SHEDINJA', S('pf_fv_shrine'))
+
+
 def step_event(name, at, sprite, d, key, step):
     shown = page([{'comment': 'Condition: quest_step(:FV_SCROLL) == :%s' % step}, S('pf_trial_talk(:%s)' % key)], sprite, d)
     return ev(name, at, page([]), shown)
@@ -75,6 +81,8 @@ def main():
     for name, (sprite, cmd) in VILLAGE.items():
         got = SL.set_pages('530_fernveil.yaml', 530, name, [page([cmd], sprite, 'down')], tag=TAG)
         n += got
+    name, sprite, cmd = SHRINE
+    n += SL.set_pages('530_fernveil.yaml', 530, name, [page([cmd], sprite, 'down')], tag=TAG)
     for (mid, spec), events in CHASE.items():
         SL.patch(spec, mid, events, tag=TAG)
     print('story_zzz_fernveil: %d village events re-routed, chase events on %s' % (n, ', '.join(str(m) for m, _ in CHASE)))

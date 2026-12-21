@@ -108,7 +108,7 @@ em.register(:BOX_C10_DIA_2, { :kind => :gift, :species => :TYRUNT, :level => 56,
 em.register(:BOX_C10_SEQ_3, { :kind => :gift, :species => :BRUXISH, :level => 56, :ivs => 20, :nature => :HARDY, :badges => 9,
   :map => 305, :chapter => 10, :puzzle => :c10_seq_3, :where => "The Whalebone Keep Bells, Whalebone Keep - Bailey",
   :why => "the reward of a puzzle box; the line's floor is at or under 9 badges" })
-em.register(:BOX_C11_TOG_1, { :kind => :gift, :species => :CARVANHA, :level => 60, :ivs => 20, :nature => :TIMID, :badges => 10,
+em.register(:BOX_C11_TOG_1, { :kind => :gift, :species => :ROGGENROLA, :level => 60, :ivs => 20, :nature => :TIMID, :badges => 10,
   :map => 921, :chapter => 11, :puzzle => :c11_tog_1, :where => "The Skaldfast Lamps, Skaldfast - Outer Walls",
   :why => "the reward of a puzzle box; the line's floor is at or under 10 badges" })
 em.register(:BOX_C11_DIA_2, { :kind => :gift, :species => :ARON, :level => 60, :ivs => 20, :nature => :MODEST, :badges => 10,
@@ -123,7 +123,7 @@ em.register(:BOX_C12_DIA_2, { :kind => :gift, :species => :DEWPIDER, :level => 6
 em.register(:BOX_C12_SEQ_3, { :kind => :gift, :species => :CHINCHOU, :level => 64, :ivs => 20, :nature => :NAIVE, :badges => 11,
   :map => 740, :chapter => 12, :puzzle => :c12_seq_3, :where => "The Conductors' Causeway Bells, Conductors' Causeway",
   :why => "the reward of a puzzle box; the line's floor is at or under 11 badges" })
-em.register(:BOX_C12_RID_4, { :kind => :gift, :species => :ABSOL, :level => 64, :ivs => 20, :nature => :CAREFUL, :badges => 11,
+em.register(:BOX_C12_RID_4, { :kind => :gift, :species => :TAILLOW, :level => 64, :ivs => 20, :nature => :CAREFUL, :badges => 11,
   :map => 347, :chapter => 12, :puzzle => :c12_rid_4, :where => "The Palace of Glass Riddle Stone, Palace of Glass - Gate of Veils",
   :why => "the reward of a puzzle box; the line's floor is at or under 11 badges" })
 em.register(:BOX_C12_LOG_5, { :kind => :gift, :species => :EXEGGCUTE, :level => 64, :ivs => 20, :nature => :CAREFUL, :badges => 11,

@@ -380,6 +380,23 @@ def species_data():
     return json.loads(line[-1])
 
 
+_CT = None
+
+
+def counters_ahead(s, b):
+    """s's line completely counters a Warden within counter_horizon of b badges (Reuben 2026-12-21; the rule and the
+    test are tools/validate_encounters.py's counters(), for gifts the same as for the wild)"""
+    global _CT
+    if _CT is None:
+        sys.path.insert(0, os.path.join(ROOT, 'tools'))
+        import validate_encounters as V
+        g = json.load(open(os.path.join(ROOT, 'design', 'warden_gates.json'), encoding='utf-8'))
+        _CT = (V, V.apply_velmora(V.parse_species('/home/claude/ref/ebdx_renovation/PBS')[0]), g['wardens'], g['rules'])
+    V, sp, ws, r = _CT
+    hz, pend = r.get('counter_horizon', 0), r.get('counter_pending', [])
+    return s in sp and any(w['n'] - hz <= b < w['n'] and w['n'] not in pend and V.counters(sp, s, w, V.SE_ON) for w in ws)
+
+
 def gift_pool(b, theme, used, sd, floors, have, starters):
     """base forms whose whole line is within its floor at b badges and answers no Warden still ahead (the 12-19 slate's
     guard, run_break_guards.rb, applies the same rules; a line with no floor is all D band, open from the start). Lines
@@ -394,6 +411,7 @@ def gift_pool(b, theme, used, sd, floors, have, starters):
         if max(floors.get(x, 0) for x in line) > b: continue
         types = {t for x in line for t in sd[x]['types']}
         if any(set(ANSWERS[n]) & types for n in range(b + 1, 5)): continue
+        if counters_ahead(s, b): continue
         top = max(floors.get(x, 0) for x in line)
         score = (0 if s not in have else 1, -top, 0 if set(THEMES[theme]['types']) & set(d['types']) else 1, s)
         pool.append((score, s))
@@ -416,6 +434,12 @@ def main():
     floors = json.load(open(os.path.join(ROOT, 'design', 'line_floors.json')))
     sd = species_data()
     used = set(em_species) | {b['mon_species'] for b in plan if b.get('mon_species')}
+    for b in plan:      # a kept box whose Pokemon now completely counters a Warden ahead gets another (2026-12-21)
+        if b.get('mon_species') and counters_ahead(b['mon_species'], b['chapter'] - 1):
+            pool = gift_pool(b['chapter'] - 1, b['theme'], used, sd, floors, have, starters)
+            if not pool: raise SystemExit('plan_boxes: no species for %s' % b['id'])
+            print('re-picked %s: %s -> %s' % (b['id'], b['mon_species'], pool[0]))
+            b['mon_species'] = pool[0]; used.add(pool[0])
     taken = {}
     for b in plan:
         taken.setdefault(b['map'], set()).update(tuple(c) for c in b['cells'])

@@ -42,6 +42,7 @@ def main():
 
     errors, warnings = [], []
     species, prevo = VE.parse_species(a.pbs)
+    VE.apply_velmora(species)
     enc_types = VE.parse_enc_types(a.scripts)
     maxlv = VE.max_level(a.scripts)
     tiers = VE.parse_encounters(a.file, enc_types, errors)
@@ -63,6 +64,8 @@ def main():
         return VE.NONLEVEL_EVO_MIN
 
     gates, grules = VE.load_gates()
+    try: gates_all = json.load(open(VE.GATES_FILE, encoding="utf-8"))["wardens"]
+    except (OSError, ValueError): gates_all = []
     def root(sp):
         b, seen = species[sp]["base"], set()
         while b in prevo and b not in seen:
@@ -92,6 +95,10 @@ def main():
         where = f"[{mid},{ver}]"
         enc_version, badges = divmod(ver, 100)
         enc_version -= 1
+        # Reuben 2026-12-21: what an overlay adds is new at its badge count, like a table at its map's segment
+        if grules and 1 <= badges <= 18:
+            for et, lst in sec["types"].items():
+                VE.counter_check(lst, max(badges, VE.base_unlock(et)), species, gates_all, grules, f"{where} {et}", errors)
         if ver < 100 or not (1 <= badges <= 18) or enc_version < 0:
             errors.append(f"{where}: version must be 100*(encounter_version+1)+badges (badges 1-18), got {ver}")
             continue

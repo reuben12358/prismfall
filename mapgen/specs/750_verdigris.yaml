@@ -488,16 +488,16 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Verdigris Inventor: My Skorupi shreds every Verdigris dynamo blueprint I unroll with those pincers. A Spoink would just bounce politely in the corner while
-      I draft.'
-    - 'Verdigris Inventor: Got a Spoink? Trade it for this snippy Skorupi before my patent deadline!'
+    - 'Verdigris Inventor: My Sizzlipede chews through every Verdigris dynamo blueprint I unroll—and singes the edges for good measure. A Spoink would just bounce
+      politely in the corner while I draft.'
+    - 'Verdigris Inventor: Got a Spoink? Trade it for this smouldering Sizzlipede before my patent deadline!'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C12_TRADE_1)
           then:
-          - 'Verdigris Inventor: Steady rhythm, intact parchment! Keep Skorupi''s tail away from your map-scrolls.'
+          - 'Verdigris Inventor: Steady rhythm, unburnt parchment! Keep Sizzlipede well away from your map-scrolls.'
           - selfswitch: [A, true]
-      - ['Verdigris Inventor: Right—back to piecing schematics together with pine resin.']
+      - ['Verdigris Inventor: Right—back to piecing schematics together with pine resin and a fire bucket.']
       cancel: 1
     trigger: action
     move: fixed

@@ -263,13 +263,14 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Mirror City Busker: This Sandile lurks in the silver grit under the Mirror City arches and nips the ankles of anyone who stares into the glass too long.'
-    - 'Mirror City Busker: Honestly, it''s doing Antumbra a public service—till it nips a Tribunal magistrate. Take the little realist?'
+    - 'Mirror City Busker: This Silicobra burrows in the silver grit under the Mirror City arches and coils round the ankles of anyone who stares into the glass too
+      long.'
+    - 'Mirror City Busker: Honestly, it''s doing Antumbra a public service—till it squeezes a Tribunal magistrate. Take the little realist?'
     - choices: [Take it., Not now.]
       branches:
       - - if: pf_event_gift(:EW_C12_GIFT_2)
           then:
-          - 'Mirror City Busker: Sharp teeth, sharper instincts—never let it see you losing your nerve.'
+          - 'Mirror City Busker: It sheds sand when it''s nervous. Never let it see you losing your nerve.'
           - selfswitch: [A, true]
       - ['Mirror City Busker: All right, keep your boots high if you linger by the mirrors.']
       cancel: 1
@@ -278,7 +279,7 @@ events:
     graphic: {sprite: trainer_CANTOR, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
-  - commands: ['Mirror City Busker: Folks stand mooning at their own reflections for hours again. Mirror City needed those teeth.']
+  - commands: ['Mirror City Busker: Folks stand mooning at their own reflections for hours again. Mirror City needed that squeeze.']
     trigger: action
     move: fixed
     graphic: {sprite: trainer_CANTOR, dir: down}

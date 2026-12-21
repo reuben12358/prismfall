@@ -3789,3 +3789,42 @@ Thanks for filling the 22 empty routes. Balance is my side, so I changed a few o
   (Chatot gift), the Fernveil Genin (Pidgey gift) and the Fernveil Academy Student (Pikipek trade) now stand on
   Route 5, Spinner's Rise and Wolfsrime. Your lines read well as visitors from Fernveil, but touch them if you like.
 - My hub guard now tests your Fern Press numbers (+5 EV, +10 on a Rare Drink).
+
+### 9. No Pokémon that completely counters the next gym (Claude, 2026-12-21)
+
+Reuben's rule: a Pokémon that completely counters a gym must not be available just before it. It counts as a complete
+counter when it (or what it evolves into by the cap) is immune to the Warden's type and hits that type super
+effectively. Graveler before Rook is the example. Ability immunities count too, like Levitate before Sahar and Flash Fire
+before Brann. Velmoran forms count with their own types. The rule now covers the two stretches before each gym, for
+wild Pokémon, badge-tier overlays, gifts, trades, eggs and puzzle rewards, and it is checked in
+`validate_encounters`, `validate_badge_tiers` and `run_trials`.
+
+What changed on your side of things:
+- **Wild tables:** about 90 slots were swapped for a Pokémon the same region already has. They include Delibird,
+  Cramorant and Cryogonal before Sahar, Galarian Diglett and Stunfisk before Corvin, the Dark types before Ilsa (the
+  Cloudstair birds, Absol, Liepard, Inkay, Maschiff, Velmoran Noctowl) and Galarian Linoone before Ysolde.
+  Wardens 1–4 also lost their 5% "rare" answers (Graveler, Shinx, Mareep, Ponyta and so on) on every table before the gym.
+- **Rumours I wrote** for the changed overlays now describe the new Pokémon (140).
+- **Five event-wave NPCs** have new Pokémon, and I adjusted your lines to match: the Mirror City Busker (Silicobra),
+  the Athenaeum Archivist (Shuppet), the Tribunal Clerk (Spearow), the Verdigris Inventor (Sizzlipede, still for a
+  Spoink) and the Veil Gate Herdsman (Passimian, still for a Tauros). Re-voice them if you like.
+- **Shedinja** is the one exception. Nincada is no longer wild. Shedinja is a Fernveil reward after the B-Rank, from
+  10 badges, given by your Veil-Gate Shrine keeper. The keeper's event now runs `pf_fv_shrine` (127). It keeps your
+  lines word for word, gives the Froakie through the gift registry (band level, Torrent, once) instead of a bare
+  `pbAddPokemon(:FROAKIE, 45)`, and adds one new line of mine for the Shedinja. Please voice that line.
+- **On hold for Reuben:** every Fairy completely counters Sigrun, and the Fairy kingdom right before her is almost
+  all Fairy. I asked him before emptying it (`counter_pending: [18]` in warden_gates.json).
+
+### 10. Your Every-Map Faults Pass: 12 specs edited directly, so a rebuild reverts them (Claude, 2026-12-21)
+
+`check_build_sync` now reports 12 specs out of sync: 193, 220, 265, 300, 309, 343, 344, 363, 391, 521, 708 and 743.
+You scrubbed stage-direction text and changed events in the specs themselves, but the layer sources still write the
+old text. Re-running the layers (as every rebuild does) would put back what you scrubbed. Examples: 344's choices get
+their parentheses back from `story_ch13.py`, and 521's tape-line narration loses its parentheses again
+(`routes_early.py`). The reverse also happens. 391, 708 and 743 have `pf_warn(...)` warnings in your specs that no
+current layer writes. Reuben's rule is no warning before a game over, so the layers have that right. 363 has
+game-over events that the layers no longer make.
+
+I did not commit a re-run, so none of your work is lost. Only Map343 was rebuilt from the merged spec, to carry
+the Tribunal Clerk change from section 9. Please move the scrub into the layer sources, drop the warnings, and run
+`bash tools/check_build_sync.sh --keep` to commit specs and maps together.

@@ -38,7 +38,7 @@ Land
     3,HOPPIP,17,20
 [521,103] # Windfall Row - after Badge 3
 Land
-    4,TOEDSCOOL,21,24
+    4,CACNEA,21,24
     3,PAWMI,21,24
 [521,104] # Windfall Row - after Badge 4
 Land
@@ -53,7 +53,7 @@ Land
     3,PYUKUMUKU,17,20
 [527,104] # Lacecliff Walk - after Badge 4
 Land
-    3,CRAMORANT,25,28
+    3,RELICANTH,25,28
     5,CUTIEFLY,41,44
     5,MINCCINO,41,44
     3,BINACLE,41,44
@@ -80,7 +80,7 @@ OldRod
 [140,104] # Saltmere - after Badge 4
 GoodRod
     2,DHELMISE,25,28
-    3,MANTYKE,41,44
+    3,CLAMPERL,41,44
 #===============================================================================
 # THE WEAVERS' ROAD, the Gym 2 leg (segment 1: Saltmere North Gate -> the Grey Saltings -> the Dyers' Ford -> Thistledown Lea -> Gossamer Wood -> Briarwick)
 #===============================================================================
@@ -90,7 +90,7 @@ Land
     3,DUCKLETT,17,20
 [541,103] # The Grey Saltings - after Badge 3
 Land
-    3,CRAMORANT,21,24
+    3,VELUZA,21,24
     3,PYUKUMUKU,21,24
 [541,104] # The Grey Saltings - after Badge 4
 Land
@@ -180,14 +180,14 @@ Land
     2,CARBINK,21,24
 [548,104] # Cocoonfall Hollow (Bleed) - after Badge 4
 Land
-    3,CRYOGONAL,25,28
+    3,FROSMOTH,25,28
 #===============================================================================
 # NORTH TO EBBMOUTH, the Gym 3 leg (segment 2: Spinners' Rise -> Frostwick Pass -> Frostwick -> Rimewood Path -> the Rimewood -> Gullcry Cliffs -> Ebbmouth; side road: Frostflat Causeway, The Rehearsal)
 #===============================================================================
 [566,103] # Spinners' Rise - after Badge 3
 Land
     3,PONYTA,21,24
-    3,HOPPIP,21,24
+    3,FOMANTIS,21,24
 [566,104] # Spinners' Rise - after Badge 4
 Land
     3,DUBWOOL,25,28
@@ -205,16 +205,16 @@ GoodRod
     5,BARBOACH,41,44
 [578,103] # Rimewood Path - after Badge 3
 Land
-    3,DELIBIRD,21,24
+    3,DODUO,21,24
 [578,104] # Rimewood Path - after Badge 4
 Land
-    2,CRYOGONAL,25,28
+    2,FROSMOTH,25,28
     2,STANTLER,25,28
     5,VANILLITE,41,44
     3,SMOOCHUM,41,44
 [579,103] # The Wolfsrime - after Badge 3
 Land
-    3,DELIBIRD,21,24
+    3,CUBCHOO,21,24
 [579,104] # The Wolfsrime - after Badge 4
 Land
     2,STANTLER,25,28
@@ -225,7 +225,7 @@ Land
     3,EISCUE,21,24
 [562,104] # The Rimewood - after Badge 4
 Land
-    3,CRYOGONAL,25,28
+    3,SPHEAL,25,28
     2,MILCERY,25,28
     5,VANILLITE,41,44
     5,SMOOCHUM,41,44
@@ -236,11 +236,11 @@ Land
 Land
     5,SMOOCHUM,41,44
     5,VANILLITE,41,44
-    3,CRYOGONAL,41,44
+    3,DEWGONG,41,44
 LandNight
     5,VANILLITE,41,44
     5,SMOOCHUM,41,44
-    5,CRYOGONAL,41,44
+    5,DEWGONG,41,44
 [560,103] # Frostflat Causeway - after Badge 3
 Land
     3,EISCUE,21,24
@@ -480,7 +480,7 @@ Land
     5,YANMA,70,73
     5,SCYTHER,70,73
     5,EEVEE,70,73
-    4,NINCADA,70,73
+    4,MASQUERAIN,70,73
     3,TANGELA,70,73
 Water
     5,LOTAD,70,73
@@ -633,7 +633,7 @@ Land
     2,CHARJABUG,54,57
 [548,112] # Cocoonfall Hollow - after Badge 12 (strength floor)
 Land
-    4,NINCADA,70,73
+    4,MASQUERAIN,70,73
 [548,116] # Cocoonfall Hollow - after Badge 16 (strength floor)
 Land
     2,LARVESTA,82,85
@@ -760,10 +760,10 @@ Land
     2,MILTANK,54,57
 [566,112] # Spinners' Rise - after Badge 12 (strength floor)
 Land
-    4,NINCADA,70,73
+    4,MASQUERAIN,70,73
     4,SWINUB,70,73
 LandNight
-    4,NINCADA,70,73
+    4,MASQUERAIN,70,73
     4,SWINUB,70,73
 [568,108] # The Rehearsal - after Badge 8 (strength floor)
 Land
@@ -998,7 +998,7 @@ Cave
 Land
     5,GASTRODON,70,73
     5,QUAGSIRE,70,73
-    5,NINCADA,70,73
+    5,MASQUERAIN,70,73
 [640,108] # Leechman's Walk - after Badge 8 (strength floor)
 Water
     5,SKRELP,54,57

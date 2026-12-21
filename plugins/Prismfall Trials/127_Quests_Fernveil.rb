@@ -256,3 +256,36 @@ Prismfall::EventMons.register(:FV_FROAKIE, { :kind => :gift, :species => :FROAKI
   :nature => :HASTY, :ivs => 25, :badges => 12, :map => 530, :chapter => 13,
   :where => "Fernveil, Chief Haru (Five Shadows, One Truth)",
   :why => "a starter line, the user's call for the start of Act IV (2026-12-19); Torrent, and the Mega stone waits for 16" })
+
+#--- The Shedinja (Reuben 2026-12-21) ------------------------------------------------------------------------------------
+# The one exception to the complete-counter rule (design/warden_gates.json rules.hard_counters): Wonder Guard walls any
+# Warden whose type can't hit Bug/Ghost. Nincada is no longer wild; Shedinja is Fernveil's reward for the B-Rank (Act III),
+# from 10 badges: the next Warden, Odessa, is Flying, and Ilsa carries Stealth Rock, Mystical Fire, Flamethrower and
+# Shadow Ball. The level is floored to the band like every gift.
+Prismfall::EventMons.register(:FV_SHEDINJA, { :kind => :gift, :species => :SHEDINJA, :level => 63, :nature => :ADAMANT,
+  :ivs => 25, :badges => 10, :map => 530, :chapter => 11, :counter_ok => true,
+  :where => "Fernveil, the Veil-Gate Shrine (after the B-Rank)",
+  :why => "the user's call (2026-12-21): Shedinja is the one complete counter allowed, as a Fernveil reward in Act III" })
+
+# The Veil-Gate Shrine's keeper (Gemini's Shedinja, fernveil_hub.py): Gemini's lines, with the gifts through the registry
+# (band level, Torrent, once each) instead of a bare pbAddPokemon, and the B-Rank Shedinja before them.
+def pf_fv_shrine
+  b = $player ? $player.badge_count : 0
+  em = Prismfall::EventMons
+  b_rank = defined?(PrismfallPMD) && Array(PrismfallPMD.state[:cleared_ranks]).include?(:B)
+  if b >= 16 && !pfm?(:fv_greninjite_given) && !Prismfall::Trials.done?(:FV_STONE) && !$bag.has?(:GRENINJITE)
+    pfm_set(:fv_greninjite_given)
+    pbReceiveItem(:GRENINJITE)
+    pbMessage(_INTL("Shedinja: The Veil-Gate remembers sixteen Badges... accept the Shadow-Spirit's Greninjite."))
+  elsif b >= 12 && ![:gifted, :joined, :caught, :promised].include?(em.status(:FV_FROAKIE))
+    if pf_event_gift(:FV_FROAKIE)
+      pfm_set(:fv_froakie_given)
+      pbMessage(_INTL("Shedinja: Twelve Badges earned across Velmora. A young Froakie steps from the mist to join your human journey."))
+    end
+  elsif b >= 10 && b_rank && ![:gifted, :joined, :caught, :promised].include?(em.status(:FV_SHEDINJA))
+    pbMessage(_INTL("Shedinja: You cleared the Bamboo Peak at B-Rank. One husk of the Veil may walk beside your human party."))
+    pf_event_gift(:FV_SHEDINJA)
+  else
+    pbMessage(_INTL("Shedinja (Veil-Gate Keeper): Beyond this mist lies Velmora. Return with 12 Badges—and again with 16—for the Veil's ancient gift."))
+  end
+end

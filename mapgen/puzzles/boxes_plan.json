@@ -5661,7 +5661,7 @@
     "win": "Every one of the rune-lamps burns at once, and something clicks open."
    },
    "mon": "BOX_C11_TOG_1",
-   "mon_species": "CARVANHA",
+   "mon_species": "ROGGENROLA",
    "reward": {
     "items": [
      [
@@ -6450,7 +6450,7 @@
     "win": "The mirror-shrine glows, and opens."
    },
    "mon": "BOX_C12_RID_4",
-   "mon_species": "ABSOL",
+   "mon_species": "TAILLOW",
    "reward": {
     "items": [
      [

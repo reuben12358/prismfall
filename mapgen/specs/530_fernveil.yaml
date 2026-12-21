@@ -43,8 +43,8 @@ events:
     commands:
     - {script: 'pf_pmd_exit if defined?(PrismfallPMD)
 
-        pbFadeOutIn { $game_temp.player_new_map_id = 524; $game_temp.player_new_x = 75; $game_temp.player_new_y = 58; $game_temp.player_new_direction =
-        4; $scene.transfer_player }'}
+        pbFadeOutIn { $game_temp.player_new_map_id = 524; $game_temp.player_new_x = 75; $game_temp.player_new_y = 58; $game_temp.player_new_direction = 4; $scene.transfer_player
+        }'}
 - type: event
   name: Veil-Gate Exit to Gossamer E
   at: [19, 31]
@@ -54,8 +54,8 @@ events:
     commands:
     - {script: 'pf_pmd_exit if defined?(PrismfallPMD)
 
-        pbFadeOutIn { $game_temp.player_new_map_id = 524; $game_temp.player_new_x = 75; $game_temp.player_new_y = 58; $game_temp.player_new_direction =
-        4; $scene.transfer_player }'}
+        pbFadeOutIn { $game_temp.player_new_map_id = 524; $game_temp.player_new_x = 75; $game_temp.player_new_y = 58; $game_temp.player_new_direction = 4; $scene.transfer_player
+        }'}
 - type: warp
   name: Fernveil Healing Lodge Door
   at: [18, 15]
@@ -65,8 +65,7 @@ events:
   name: Fernveil Welcome Sign
   at: [16, 26]
   post: false
-  text: 'FERNVEIL — VILLAGE HIDDEN IN THE FOREST (Pokémon Only). South: Veil-Gate · Center: Audino''s Lodge & Chatot''s Board · North: Elder Shiftry''s
-    Shrine.'
+  text: 'FERNVEIL — VILLAGE HIDDEN IN THE FOREST (Pokémon Only). South: Veil-Gate · Center: Audino''s Lodge & Chatot''s Board · North: Elder Shiftry''s Shrine.'
 - type: sign
   name: Healing Lodge Sign
   at: [16, 15]
@@ -79,8 +78,8 @@ events:
   - trigger: action
     move: fixed
     commands:
-    - {script: "pbMessage(_INTL(\"FERNVEIL BOUNTY BOARD — {1}\", defined?(PrismfallPMD) ? PrismfallPMD.rank_name : pf_hub_rank))\nif defined?(PrismfallPMD)\n\
-        \  pf_pmd_board\nelse\n  pf_hub_board\nend"}
+    - {script: "pbMessage(_INTL(\"FERNVEIL BOUNTY BOARD — {1}\", defined?(PrismfallPMD) ? PrismfallPMD.rank_name : pf_hub_rank))\nif defined?(PrismfallPMD)\n  pf_pmd_board\n\
+        else\n  pf_hub_board\nend"}
 - type: event
   name: Chatot (Bounty Board)
   at: [14, 18]
@@ -90,8 +89,7 @@ events:
     move: fixed
     commands:
     - {script: "pbMessage(_INTL(\"Chatot: Squawk! Welcome to Fernveil, shinobi! Standing: {1}!\", defined?(PrismfallPMD) ? PrismfallPMD.rank_name : pf_hub_rank))\n\
-        if pbConfirmMessage(_INTL(\"Chatot: Ready to check today's Rescue & Fight Bounties?\"))\n  defined?(PrismfallPMD) ? pf_pmd_board : pf_hub_board\n\
-        end"}
+        if pbConfirmMessage(_INTL(\"Chatot: Ready to check today's Rescue & Fight Bounties?\"))\n  defined?(PrismfallPMD) ? pf_pmd_board : pf_hub_board\nend"}
 - type: event
   name: Duskull (Hollow-Oak Bank)
   at: [9, 17]
@@ -140,16 +138,12 @@ events:
   name: Shedinja (Veil-Gate Shrine)
   at: [16, 24]
   pages:
-  - graphic: {sprite: Followers/SHEDINJA, dir: down}
+  - commands:
+    - {script: pf_fv_shrine}
     trigger: action
     move: fixed
-    commands:
-    - {script: "if $player && $player.badge_count >= 16 && !pfm?(:fv_greninjite_given)\n  pfm_set(:fv_greninjite_given)\n  pbReceiveItem(:GRENINJITE) if\
-        \ defined?(GameData::Item) && GameData::Item.exists?(:GRENINJITE)\n  pbMessage(_INTL(\"Shedinja: The Veil-Gate remembers sixteen Badges... accept\
-        \ the Shadow-Spirit's Greninjite.\"))\nelsif $player && $player.badge_count >= 12 && !pfm?(:fv_froakie_given)\n  pfm_set(:fv_froakie_given)\n  pbAddPokemon(:FROAKIE,\
-        \ 45) if defined?(pbAddPokemon)\n  pbMessage(_INTL(\"Shedinja: Twelve Badges earned across Velmora. A young Froakie steps from the mist to join\
-        \ your human journey.\"))\nelse\n  pbMessage(_INTL(\"Shedinja (Veil-Gate Keeper): Beyond this mist lies Velmora. Return with 12 Badges—and again\
-        \ with 16—for the Veil's ancient gift.\"))\nend"}
+    graphic: {sprite: Followers/SHEDINJA, dir: down}
+    story: fernveil
 - type: event
   name: Ninjask (Dojo Master)
   at: [27, 9]
@@ -194,8 +188,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: 'pbMessage(_INTL("Electivire (Link Tutor): Need your moves sharp for the next rank? Visit Audino inside the Healing Lodge for Move Reminders
-        and full rest!"))'}
+    - {script: 'pbMessage(_INTL("Electivire (Link Tutor): Need your moves sharp for the next rank? Visit Audino inside the Healing Lodge for Move Reminders and full
+        rest!"))'}
 - type: event
   name: Elder Shiftry
   at: [18, 7]
@@ -204,5 +198,5 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if defined?(PrismfallPMD)\n  pf_pmd_shiftry\nelse\n  pbMessage(_INTL(\"Elder Shiftry: Stand tall beneath the Veil of Leaves, young shinobi.\"\
-        ))\nend"}
+    - {script: "if defined?(PrismfallPMD)\n  pf_pmd_shiftry\nelse\n  pbMessage(_INTL(\"Elder Shiftry: Stand tall beneath the Veil of Leaves, young shinobi.\"))\n\
+        end"}

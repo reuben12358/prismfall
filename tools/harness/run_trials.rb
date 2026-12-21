@@ -334,6 +334,37 @@ types_upto = lambda do |sp, cap, seen|
   end
   t
 end
+# Reuben 2026-12-21 (warden_gates.json rules.hard_counters): nothing that completely counters Warden N may be obtained
+# with N - counter_horizon .. N - 1 badges: immune to the Warden's type (a type, or every regular ability) and super
+# effective on it with a type of its own, in its line by the Warden's cap; Wonder Guard when the type can't hit it.
+chz = gates["rules"]["counter_horizon"] || 0
+cpending = gates["rules"]["counter_pending"] || []
+wg_se = { "FIRE" => %w[GRASS ICE BUG STEEL], "FLYING" => %w[GRASS FIGHTING BUG], "ROCK" => %w[FIRE ICE FLYING BUG],
+          "GHOST" => %w[PSYCHIC GHOST], "DARK" => %w[PSYCHIC GHOST] }
+members_upto = nil
+members_upto = lambda do |sp, cap, seen|
+  out = [sp]
+  sp.get_evolutions(true).each do |evo|
+    nxt, meth, par = evo[0], evo[1], evo[2]
+    next if seen.include?(nxt) || !(meth.to_s.start_with?("Level") || meth.to_s == "Shedinja") || !par.is_a?(Integer) || par > cap
+    nsp = (GameData::Species.get_species_form(nxt, sp.form) rescue GameData::Species.get(nxt))
+    out += members_upto.call(nsp, cap, seen + [sp.species])
+  end
+  out
+end
+counter_of = lambda do |sp, w|
+  h = w["hard"] || {}
+  members_upto.call(sp, w["cap"], []).find do |m|
+    ts = m.types.map(&:to_s); ab = m.abilities.map(&:to_s)
+    if !ab.empty? && ab.all? { |a| a == "WONDERGUARD" }
+      (Array(wg_se[w["type"]]) & ts).empty?
+    else
+      imm = !(ts & Array(h["immune_types"])).empty? || (!ab.empty? && ab.all? { |a| Array(h["immune_abilities"]).include?(a) })
+      imm && !(ts & Array(h["se_types"])).empty?
+    end
+  end
+end
+counter_errors = []
 gate_errors = []
 badge_errors = []
 em.ids.each do |id|
@@ -356,12 +387,25 @@ em.ids.each do |id|
     hit = ts & w["answers"]
     gate_errors << "#{id} (#{ts.join('/')}, with #{real} badges) answers Warden #{n} #{w['warden']} (#{hit.join('/')})" if !hit.empty?
   end
+  gates["wardens"].each do |w|
+    n = w["n"]
+    next if real >= n || real < n - chz || cpending.include?(n) || d[:counter_ok]
+    vsp = sp
+    if !d[:form] && defined?(Prismfall::VelmoraForms) && Prismfall::VelmoraForms::SPECIES.include?(sp.species) &&
+       Prismfall::VelmoraForms.available?(sp.species)
+      vsp = GameData::Species.get_species_form(sp.species, Prismfall::VelmoraForms::FORM)   # as the gift is made (Core 048)
+    end
+    m = counter_of.call(vsp, w)
+    counter_errors << "#{id} (#{m.species}, with #{real} badges) completely counters Warden #{n} #{w['warden']} (#{w['type']})" if m
+  end
 end
 check("Revision 16: event Pokemon declare :badges and it matches the quest data (#{em.ids.count { |i| em.get(i).key?(:badges) }} declared)",
       badge_errors.empty?, badge_errors.first(5).join("; "))
 check("Revision 16: no event Pokemon is a type answer to the next #{horizon} Wardens when it can be obtained",
       gate_errors.empty?, gate_errors.first(5).join("; "))
 early = em.ids.count { |id| !em.get(id)[:stub] && (em.get(id)[:chapter] || 99) <= 2 }
+check("Reuben 2026-12-21: no event Pokemon completely counters a Warden within #{chz} badges of that gym",
+      counter_errors.empty?, "#{counter_errors.length}: " + counter_errors.first(6).join("; "))
 check("at least 8 event Pokemon in Chapters 0-2", early >= 8, "#{early}")
 check("at least 40 event Pokemon in all", em.ids.length >= 40, "#{em.ids.length}")
 # A gift meets you in the band of the segment you are in: its listed level or the last Warden's cap - 3, the higher

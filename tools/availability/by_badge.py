@@ -54,7 +54,7 @@ def line_floors(sp):
     for key, d in sp.items():
         form = key.partition("_")[2]
         for tgt, meth, _par in (d["evos"] or sp.get(d.get("base"), {}).get("evos", [])):
-            if meth == "None": continue
+            if meth in ("None", "Shedinja"): continue    # Shedinja is Nincada's shed, never a step to Ninjask: its own line
             tkey = f"{tgt}_{form}" if form and f"{tgt}_{form}" in sp else tgt
             if tkey in sp and tkey != key: nxt[key].add(tkey)
     prev = defaultdict(set)

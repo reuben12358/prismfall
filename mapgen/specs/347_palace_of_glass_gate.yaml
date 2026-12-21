@@ -212,13 +212,13 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Veil Gate Herdsman: My Pancham keeps challenging the Palace of Glass sentries to bare-knuckle bouts on duty. A Tauros would actually hold the Gate line proper.'
-    - 'Veil Gate Herdsman: Trade me a Tauros and this swaggering Pancham is all yours?'
+    - 'Veil Gate Herdsman: My Passimian keeps challenging the Palace of Glass sentries to bare-knuckle bouts on duty. A Tauros would actually hold the Gate line proper.'
+    - 'Veil Gate Herdsman: Trade me a Tauros and this swaggering Passimian is all yours?'
     - choices: [Trade., No thanks.]
       branches:
       - - if: pf_event_trade(:EW_C12_TRADE_3)
           then:
-          - 'Veil Gate Herdsman: Now that''s a presence that keeps trespassers polite! Teach Pancham where to aim that grit.'
+          - 'Veil Gate Herdsman: Now that''s a presence that keeps trespassers polite! Teach Passimian where to aim that grit.'
           - selfswitch: [A, true]
       - ['Veil Gate Herdsman: Fine—another afternoon breaking up brawls in the vestibule.']
       cancel: 1

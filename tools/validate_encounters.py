@@ -91,19 +91,38 @@ def parse_species(pbs):
                     cur = m.group(1) + ("_" + m.group(2) if m.group(2) and m.group(2) != "0" else "")
                     base = sp.get(m.group(1), {})
                     sp[cur] = {"types": list(base.get("types", [])), "flags": base.get("flags", ""), "evos": [],
-                               "base": m.group(1), "bst": base.get("bst", 0)}
+                               "base": m.group(1), "bst": base.get("bst", 0), "abilities": list(base.get("abilities", []))}
                     continue
                 if not cur or "=" not in line: continue
                 k, v = [x.strip() for x in line.split("=", 1)]
                 if k == "Types": sp[cur]["types"] = [t.strip() for t in v.split(",")]
                 elif k == "Flags": sp[cur]["flags"] = v
                 elif k == "BaseStats": sp[cur]["bst"] = sum(int(x) for x in v.split(","))
+                elif k == "Abilities": sp[cur]["abilities"] = [x.strip() for x in v.split(",")]
                 elif k in ("Evolution", "Evolutions"): evo_add(cur, [x.strip() for x in v.split(",")])
     prevo = {}
     for s, d in sp.items():
         for (tgt, meth, par) in d["evos"]:
             prevo.setdefault(tgt, (d["base"], meth, par))
     return sp, prevo
+
+
+def apply_velmora(sp, root=ROOT):
+    """Wild, gift and egg Pokemon of the species in Core 048 (VelmoraForms::SPECIES) are always their Velmoran form 1:
+    give those keys the form's types and abilities (pbs/pokemon_forms_velmora.txt), as the game does."""
+    try:
+        rb = open(os.path.join(root, "plugins", "Prismfall Core", "048_VelmoraForms.rb"), encoding="utf-8").read()
+        lst = set(re.findall(r":([A-Z0-9_]+)", rb[rb.index("SPECIES = ["):rb.index("].freeze")]))
+        cur = None
+        for line in open(os.path.join(root, "pbs", "pokemon_forms_velmora.txt"), encoding="utf-8-sig"):
+            m = re.match(r"^\[(\w+),1\]", line)
+            if m: cur = m.group(1) if m.group(1) in lst and m.group(1) in sp else None; continue
+            m = re.match(r"^(Types|Abilities) = (.*)", line)
+            if m and cur:
+                sp[cur]["types" if m.group(1) == "Types" else "abilities"] = [x.strip() for x in m.group(2).split(",")]
+    except (OSError, ValueError):
+        pass
+    return sp
 
 
 def parse_enc_types(scripts):
@@ -222,6 +241,52 @@ def gate_kind(types, w):
     return None
 
 
+def line_members(sp, s, cap, seen=frozenset()):
+    """s and every Pokemon its line reaches by level (or Nincada's shed) at or below `cap`, each with its own types."""
+    out = [s]
+    evos = sp[s]["evos"] or sp.get(sp[s]["base"], {}).get("evos", [])
+    for tgt, meth, par in evos:
+        if tgt in sp and tgt not in seen and par.isdigit() and int(par) <= cap and \
+                (meth.startswith("Level") or meth in LEVEL_METHODS or meth == "Shedinja"):
+            out += line_members(sp, tgt, cap, seen | {s})
+    return out
+
+
+def counters(sp, s, w, chart):
+    """the member of s's line that completely counters Warden w (Reuben 2026-12-21, warden_gates.json rules.hard_counters),
+    or None: immune to the Warden's type (a type, or every regular ability) and super effective on it with a STAB type;
+    Wonder Guard counts when the Warden's type is not super effective on it."""
+    h = w.get("hard") or {}
+    for m in line_members(sp, s, w["cap"]):
+        t, ab = set(sp[m]["types"]), sp[m].get("abilities") or []
+        if ab and all(a == "WONDERGUARD" for a in ab):
+            if not set(chart.get(w["type"], [])) & t: return m
+            continue
+        imm = bool(t & set(h.get("immune_types", []))) or bool(ab) and all(a in h.get("immune_abilities", []) for a in ab)
+        if imm and t & set(h.get("se_types", [])): return m
+    return None
+
+
+# what each type hits super effectively (Wonder Guard's test)
+SE_ON = {"FIRE": ["GRASS", "ICE", "BUG", "STEEL"], "FLYING": ["GRASS", "FIGHTING", "BUG"], "ROCK": ["FIRE", "ICE", "FLYING", "BUG"],
+         "GHOST": ["PSYCHIC", "GHOST"], "DARK": ["PSYCHIC", "GHOST"]}
+
+
+def counter_check(slots, eff, sp, gates_all, rules, tag, errors):
+    """no complete counter to Warden N on a table usable with N - counter_horizon .. N - 1 badges"""
+    if eff is None: return
+    hz = rules.get("counter_horizon", 0)
+    for w in gates_all:
+        if not (w["n"] - hz <= eff < w["n"]) or w["n"] in rules.get("counter_pending", []): continue
+        for sl in slots:
+            s = sl[1]
+            if s not in sp: continue
+            m = counters(sp, s, w, SE_ON)
+            if m:
+                errors.append(f"{tag}: {s}{' (' + m + ')' if m != s else ''} completely counters Warden {w['n']} "
+                              f"({w['warden']}, {w['type']}) and may not be caught with {eff} badges (Reuben 2026-12-21)")
+
+
 def gate_check(slots, eff, sp, gates, rules, tag, errors):
     """slots: [(weight, species, ...)] of ONE encounter type usable from `eff` badges. Errors for gated answers."""
     if not gates or eff is None: return
@@ -260,9 +325,12 @@ def main():
     a = ap.parse_args()
     errors, warns = [], []
     gates, grules = load_gates()
+    try: gates_all = json.load(open(GATES_FILE, encoding="utf-8"))["wardens"]
+    except (OSError, ValueError): gates_all = []
     if gates is None: warns.append(f"{GATES_FILE} missing: Warden gates (Revision 16) not checked")
     gate_rows = defaultdict(list)   # warden n -> [(kind, species, pct, map tag, method, levels)]
     sp, prevo = parse_species(a.pbs)
+    apply_velmora(sp)
     enc_types = parse_enc_types(a.scripts)
     if not enc_types: print("FATAL: no encounter types found in", a.scripts); return 2
     maxlv = max_level(a.scripts)
@@ -345,6 +413,7 @@ def main():
                 key = eff if eff is not None else 99
                 if fam not in first_seen or key < first_seen[fam][0]: first_seen[fam] = (key, mid, s)
             gate_check(slots, eff, sp, gates, grules, f"{tag} {t}", errors)
+            if grules: counter_check(slots, eff, sp, gates_all, grules, f"{tag} {t}", errors)
             if a.gates and gates and eff is not None:
                 for w in gates:
                     if eff >= w["n"]: continue

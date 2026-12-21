@@ -1678,15 +1678,15 @@ events:
   cell:
   - 8
   - 32
-  species: SANDILE
   name: Mirror City Busker
   sprite: trainer_CANTOR
   intro:
-  - This Sandile lurks in the silver grit under the Mirror City arches and nips the ankles of anyone who stares into the glass too long.
-  - Honestly, it's doing Antumbra a public service—till it nips a Tribunal magistrate. Take the little realist?
-  taken: Sharp teeth, sharper instincts—never let it see you losing your nerve.
-  after: Folks stand mooning at their own reflections for hours again. Mirror City needed those teeth.
+  - This Silicobra burrows in the silver grit under the Mirror City arches and coils round the ankles of anyone who stares into the glass too long.
+  - Honestly, it's doing Antumbra a public service—till it squeezes a Tribunal magistrate. Take the little realist?
+  taken: It sheds sand when it's nervous. Never let it see you losing your nerve.
+  after: Folks stand mooning at their own reflections for hours again. Mirror City needed that squeeze.
   decline: All right, keep your boots high if you linger by the mirrors.
+  species: SILICOBRA
 - id: EW_C12_GIFT_3
   kind: gift
   chapter: 12
@@ -1695,15 +1695,15 @@ events:
   cell:
   - 33
   - 28
-  species: SPIRITOMB
   name: Athenaeum Archivist
   sprite: trainer_LANTERN_ACOLYTE
   intro:
-  - Found this Spiritomb bound inside a cracked keystone behind the Athenaeum shelves. Felt cruel leaving a hundred voices locked in dust.
-  - It needs a strong hand who won't flinch—or seal it back in the dark. Will you carry it?
-  taken: One hundred and eight restless spirits share that swirl. Show them steady resolve.
+  - Found this Shuppet hanging off a cracked keystone behind the Athenaeum shelves, feeding on a century of scholars' grudges.
+  - It needs a strong hand who won't flinch—or I seal it back in the dust. Will you carry it?
+  taken: Old resentments are all it's ever eaten. Show it something steadier.
   after: The back stacks feel calmer now, though I still hear a dry chuckle when the pages turn.
   decline: I'll keep the lantern burning beside its stone till you're ready.
+  species: SHUPPET
 - id: EW_C12_GIFT_4
   kind: gift
   chapter: 12
@@ -1712,15 +1712,15 @@ events:
   cell:
   - 31
   - 28
-  species: VULLABY
   name: Tribunal Clerk
   sprite: trainer_GENTLEMAN
   intro:
-  - This Vullaby built a nest in the Tribunal dome and keeps dropping bleached bone-scraps straight onto the wigs of the senior magistrates.
+  - This Spearow built a nest in the Tribunal dome and keeps dropping gravel straight onto the wigs of the senior magistrates.
   - A unanimous writ of expulsion was signed at noon. Care to adopt a tiny rebel?
-  taken: Give her open skies and she'll grow into a Mandibuzz no gavel could ever cow.
+  taken: Give it open skies and it'll grow into a Fearow no gavel could ever cow.
   after: The docket runs spotless now, though the junior clerks secretly miss watching the judges duck.
   decline: Then I shall fetch another umbrella for His Honour.
+  species: SPEAROW
 - id: EW_C12_GIFT_5
   kind: gift
   chapter: 12
@@ -1823,16 +1823,17 @@ events:
   cell:
   - 5
   - 7
-  species: SKORUPI
   wants: SPOINK
   name: Verdigris Inventor
   sprite: trainer_SCIENTIST
   ask:
-  - My Skorupi shreds every Verdigris dynamo blueprint I unroll with those pincers. A Spoink would just bounce politely in the corner while I draft.
-  - Got a Spoink? Trade it for this snippy Skorupi before my patent deadline!
-  done: Steady rhythm, intact parchment! Keep Skorupi's tail away from your map-scrolls.
+  - My Sizzlipede chews through every Verdigris dynamo blueprint I unroll—and singes the edges for good measure. A Spoink would just bounce politely in
+    the corner while I draft.
+  - Got a Spoink? Trade it for this smouldering Sizzlipede before my patent deadline!
+  done: Steady rhythm, unburnt parchment! Keep Sizzlipede well away from your map-scrolls.
   after: Spoink bounces a calm metronome beside my drafting desk. Finished three inventions already!
-  refuse: Right—back to piecing schematics together with pine resin.
+  refuse: Right—back to piecing schematics together with pine resin and a fire bucket.
+  species: SIZZLIPEDE
 - id: EW_C12_TRADE_2
   kind: trade
   chapter: 12
@@ -1859,14 +1860,14 @@ events:
   cell:
   - 18
   - 17
-  species: PANCHAM
+  species: PASSIMIAN
   wants: TAUROS
   name: Veil Gate Herdsman
   sprite: trainer_WARDGUARD
   ask:
-  - My Pancham keeps challenging the Palace of Glass sentries to bare-knuckle bouts on duty. A Tauros would actually hold the Gate line proper.
-  - Trade me a Tauros and this swaggering Pancham is all yours?
-  done: Now that's a presence that keeps trespassers polite! Teach Pancham where to aim that grit.
+  - My Passimian keeps challenging the Palace of Glass sentries to bare-knuckle bouts on duty. A Tauros would actually hold the Gate line proper.
+  - Trade me a Tauros and this swaggering Passimian is all yours?
+  done: Now that's a presence that keeps trespassers polite! Teach Passimian where to aim that grit.
   after: Tauros snorts once and every loud pilgrim drops to a whisper. Best watchman at the Gate!
   refuse: Fine—another afternoon breaking up brawls in the vestibule.
 - id: EW_C12_TRADE_4

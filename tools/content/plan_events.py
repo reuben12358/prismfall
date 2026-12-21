@@ -184,6 +184,7 @@ def static_pool(b, theme, used, sd, floors, have, starters):
         if max(floors.get(x, 0) for x in line) > b: continue
         types = {t for x in line for t in sd[x]['types']}
         if any(set(PB.ANSWERS[n]) & types for n in range(b + 1, 5)): continue
+        if PB.counters_ahead(s, b): continue
         if d['bst'] < 380: continue                                        # a static is a find, not a Pidgey
         evolves = any(sd.get(x, {}).get('prev') == s for x in line)
         top = max(floors.get(x, 0) for x in line)
