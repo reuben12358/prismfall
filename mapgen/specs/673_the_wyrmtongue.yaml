@@ -3,14 +3,23 @@ id: 673
 name: The Wyrmtongue
 parent: 670
 bgm: Route 3
-map_audio: {bgm: Route - Ashkaar, bgs: ''}
+map_audio:
+  bgm: Route - Ashkaar
+  bgs: ''
 field: VOLCANIC
-tone: [16, 0, -14, 8]
+tone:
+- 16
+- -4
+- -14
+- 6
 metadata:
   ShowArea: true
   Outdoor: true
   Bicycle: true
-  MapPosition: [0, 24, 3]
+  MapPosition:
+  - 0
+  - 24
+  - 3
   BattleBack: volcano
 biome: volcanic
 rubric: true
@@ -18,337 +27,476 @@ tileset: 61
 events:
 - type: event
   name: North to Cinder Cape Warfort 1
-  at: [30, 0]
+  at:
+  - 30
+  - 0
   pages:
   - commands:
     - if: $game_switches[195] && $game_variables[102] < 18
       then:
       - The cape road is closed. Dominion pickets turn every traveller back.
-      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
       else:
-      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 927\n  $game_temp.player_new_x = 25\n  $game_temp.player_new_y\
-          \ = 57\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 927\n  $game_temp.player_new_x\
+          \ = 25\n  $game_temp.player_new_y = 57\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"
     trigger: touch
     move: fixed
     through: true
   story: door_fixes
 - type: event
   name: North to Cinder Cape Warfort 2
-  at: [31, 0]
+  at:
+  - 31
+  - 0
   pages:
   - commands:
     - if: $game_switches[195] && $game_variables[102] < 18
       then:
       - The cape road is closed. Dominion pickets turn every traveller back.
-      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
       else:
-      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 927\n  $game_temp.player_new_x = 25\n  $game_temp.player_new_y\
-          \ = 57\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 927\n  $game_temp.player_new_x\
+          \ = 25\n  $game_temp.player_new_y = 57\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"
     trigger: touch
     move: fixed
     through: true
   story: door_fixes
 - type: event
   name: North to Cinder Cape Warfort 3
-  at: [32, 0]
+  at:
+  - 32
+  - 0
   pages:
   - commands:
     - if: $game_switches[195] && $game_variables[102] < 18
       then:
       - The cape road is closed. Dominion pickets turn every traveller back.
-      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
       else:
-      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 927\n  $game_temp.player_new_x = 25\n  $game_temp.player_new_y\
-          \ = 57\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 927\n  $game_temp.player_new_x\
+          \ = 25\n  $game_temp.player_new_y = 57\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"
     trigger: touch
     move: fixed
     through: true
   story: door_fixes
 - type: event
   name: North to Cinder Cape Warfort 4
-  at: [33, 0]
+  at:
+  - 33
+  - 0
   pages:
   - commands:
     - if: $game_switches[195] && $game_variables[102] < 18
       then:
       - The cape road is closed. Dominion pickets turn every traveller back.
-      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
       else:
-      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 927\n  $game_temp.player_new_x = 25\n  $game_temp.player_new_y\
-          \ = 57\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 927\n  $game_temp.player_new_x\
+          \ = 25\n  $game_temp.player_new_y = 57\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"
     trigger: touch
     move: fixed
     through: true
   story: door_fixes
 - type: event
   name: North to Cinder Cape Warfort 5
-  at: [34, 0]
+  at:
+  - 34
+  - 0
   pages:
   - commands:
     - if: $game_switches[195] && $game_variables[102] < 18
       then:
       - The cape road is closed. Dominion pickets turn every traveller back.
-      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
       else:
-      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 927\n  $game_temp.player_new_x = 25\n  $game_temp.player_new_y\
-          \ = 57\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 927\n  $game_temp.player_new_x\
+          \ = 25\n  $game_temp.player_new_y = 57\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"
     trigger: touch
     move: fixed
     through: true
   story: door_fixes
 - type: event
   name: North to Cinder Cape Warfort 6
-  at: [35, 0]
+  at:
+  - 35
+  - 0
   pages:
   - commands:
     - if: $game_switches[195] && $game_variables[102] < 18
       then:
       - The cape road is closed. Dominion pickets turn every traveller back.
-      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
       else:
-      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 927\n  $game_temp.player_new_x = 25\n  $game_temp.player_new_y\
-          \ = 57\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 927\n  $game_temp.player_new_x\
+          \ = 25\n  $game_temp.player_new_y = 57\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"
     trigger: touch
     move: fixed
     through: true
   story: door_fixes
 - type: warp
   name: West to Glasswake 1
-  at: [0, 44]
-  to: {map: 670, x: 73, y: 28, dir: left}
+  at:
+  - 0
+  - 44
+  to:
+    map: 670
+    x: 73
+    y: 28
+    dir: left
   se: Door exit
 - type: warp
   name: West to Glasswake 2
-  at: [0, 45]
-  to: {map: 670, x: 73, y: 28, dir: left}
+  at:
+  - 0
+  - 45
+  to:
+    map: 670
+    x: 73
+    y: 28
+    dir: left
   se: Door exit
 - type: warp
   name: West to Glasswake 3
-  at: [0, 46]
-  to: {map: 670, x: 73, y: 28, dir: left}
+  at:
+  - 0
+  - 46
+  to:
+    map: 670
+    x: 73
+    y: 28
+    dir: left
   se: Door exit
 - type: warp
   name: West to Glasswake 4
-  at: [0, 47]
-  to: {map: 670, x: 73, y: 28, dir: left}
+  at:
+  - 0
+  - 47
+  to:
+    map: 670
+    x: 73
+    y: 28
+    dir: left
   se: Door exit
 - type: warp
   name: West to Glasswake 5
-  at: [0, 48]
-  to: {map: 670, x: 73, y: 28, dir: left}
+  at:
+  - 0
+  - 48
+  to:
+    map: 670
+    x: 73
+    y: 28
+    dir: left
   se: Door exit
 - type: event
   name: Wyrmtongue Sea-Cave Lookout (Secret)
-  at: [13, 20]
+  at:
+  - 13
+  - 20
   pages:
   - trigger: action
     commands:
-    - {script: "pbSEPlay(\"Anim/Wind1\", 60, 95) rescue nil\npbMessage(_INTL(\"From the mouth of the basalt sea cave on the Wyrmtongue's left tip, you peer far west\
-        \ along the dark volcanic coastline...\"))\npbMessage(_INTL(\"Across the haze over Ossaria's bone sands, thin grey plumes rise where Ashkaar and Isenmar watch\
-        \ each other across the Steamline.\"))\nif !$game_switches[789]\n  pbMessage(_INTL(\"Wedged in a cooled lava shelf inside the sea cave gleams a shed Dragon\
-        \ Fang!\"))\n  pbReceiveItem(:DRAGONFANG)\n  $game_switches[789] = true\nend"}
+    - script: "pbSEPlay(\"Anim/Wind1\", 60, 95) rescue nil\npbMessage(_INTL(\"From the mouth of the basalt sea cave on the\
+        \ Wyrmtongue's left tip, you peer far west along the dark volcanic coastline...\"))\npbMessage(_INTL(\"Across the\
+        \ haze over Ossaria's bone sands, thin grey plumes rise where Ashkaar and Isenmar watch each other across the Steamline.\"\
+        ))\nif !$game_switches[789]\n  pbMessage(_INTL(\"Wedged in a cooled lava shelf inside the sea cave gleams a shed Dragon\
+        \ Fang!\"))\n  pbReceiveItem(:DRAGONFANG)\n  $game_switches[789] = true\nend"
 - type: event
   name: Cape Causeway Medic
-  at: [25, 42]
+  at:
+  - 25
+  - 42
   pages:
-  - graphic: {sprite: NPC 06, dir: right}
+  - graphic:
+      sprite: NPC 06
+      dir: right
     trigger: action
     commands:
-    - {script: "pbMessage(_INTL(\"Causeway Medic: Salt spray and magma heat wear a team down twice as fast out on the Wyrmtongue! Let me patch your Pokémon up.\"\
-        ))\nif pbConfirmMessage(_INTL(\"Restore your party's HP and PP?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn do\n    $player.heal_party if $player\n\
-        \  end\n  pbMessage(_INTL(\"Causeway Medic: Ready for the Warfort! Take the north grate bridge straight up to Cinder Cape.\"))\nend"}
+    - script: "pbMessage(_INTL(\"Causeway Medic: Salt spray and magma heat wear a team down twice as fast out on the Wyrmtongue!\
+        \ Let me patch your Pokémon up.\"))\nif pbConfirmMessage(_INTL(\"Restore your party's HP and PP?\"))\n  pbSEPlay(\"\
+        Heal party\", 80, 100)\n  pbFadeOutIn do\n    $player.heal_party if $player\n  end\n  pbMessage(_INTL(\"Causeway Medic:\
+        \ Ready for the Warfort! Take the north grate bridge straight up to Cinder Cape.\"))\nend"
 - type: event
   name: Beacon Salamence
-  at: [57, 19]
+  at:
+  - 57
+  - 19
   pages:
-  - graphic: {sprite: Followers/SALAMENCE, dir: left}
+  - graphic:
+      sprite: Followers/SALAMENCE
+      dir: left
     trigger: action
     move: fixed
     commands:
-    - {se: Cries/SALAMENCE}
+    - se: Cries/SALAMENCE
     - Salamence spreads its crimson wings beside the Signal Beacon Tower, riding the hot sea-breeze!
 - type: event
   name: Beacon Keeper
-  at: [59, 20]
+  at:
+  - 59
+  - 20
   pages:
-  - graphic: {sprite: trainer_ASHKAAR_SOLDIER_F, dir: down}
+  - graphic:
+      sprite: trainer_ASHKAAR_SOLDIER_F
+      dir: down
     trigger: action
     move: fixed
-    commands: ['Beacon Keeper: This fire guides Cinder Cape Warfort''s dragon-flights home through fog and ash! Never let it blink.']
+    commands:
+    - 'Beacon Keeper: This fire guides Cinder Cape Warfort''s dragon-flights home through fog and ash! Never let it blink.'
 - type: trainer
   name: Sailor Marek
-  at: [34, 28]
+  at:
+  - 34
+  - 28
   sprite: trainer_SAILOR
   dir: left
   sight: 4
-  trainer: [SAILOR, Marek]
+  trainer:
+  - SAILOR
+  - Marek
   intro: 'Sailor Marek: The Warfort''s beacon shines all the way across the Ember Sea! Test your sea legs on black basalt!'
   after: 'Sailor Marek: Beacon''s lit for the Warfort, not for me.'
   field: VOLCANIC
 - type: trainer
   name: Fisherman Ostap
-  at: [52, 35]
+  at:
+  - 52
+  - 35
   sprite: trainer_FISHERMAN
   dir: right
   sight: 4
-  trainer: [FISHERMAN, Ostap]
+  trainer:
+  - FISHERMAN
+  - Ostap
   intro: 'Fisherman Ostap: Cast a line off the volcanic spit and the sea boils right beneath your float! Fancy a coastal duel?'
   after: 'Fisherman Ostap: The sea''s warm off the spit. The fish come pre-cooked.'
   field: VOLCANIC
 - type: trainer
   name: Cooltrainer Ilka
-  at: [31, 20]
+  at:
+  - 31
+  - 20
   sprite: trainer_COOLTRAINER_F
   dir: down
   sight: 4
-  trainer: [COOLTRAINER_F, Ilka]
-  intro: 'Cooltrainer Ilka: The Ashkaar legions drill along these forked lava prongs at dawn — show me if you can hold the causeway!'
+  trainer:
+  - COOLTRAINER_F
+  - Ilka
+  intro: 'Cooltrainer Ilka: The Ashkaar legions drill along these forked lava prongs at dawn — show me if you can hold the
+    causeway!'
   after: 'Cooltrainer Ilka: The legions drill here at dawn. I thought I was ready for them.'
   field: VOLCANIC
 - type: sign
   name: Wyrmtongue Root Sign
-  at: [8, 49]
+  at:
+  - 8
+  - 49
   post: false
   text: THE WYRMTONGUE — Forked Black-Lava Spit of Ashkaar. ← Glasswake · ↑ Cinder Cape Warfort · → Warfort Signal Beacon.
 - type: sign
   name: Fork Junction Sign
-  at: [36, 27]
+  at:
+  - 36
+  - 27
   post: false
   text: 'WYRMTONGUE FORK — ↑ North Prong: Cinder Cape Warfort · ← Left Tip: Sea-Cave Lookout · → East Prong: Signal Beacon.'
 - type: sign
   name: Beacon Prong Sign
-  at: [52, 38]
+  at:
+  - 52
+  - 38
   post: false
   text: EAST PRONG — WARFORT SIGNAL BEACON. Mind the molten fork cleft and sea-stack updrafts.
 - type: item
   name: Item 673 HeatRock
-  at: [60, 17]
+  at:
+  - 60
+  - 17
   item: HEATROCK
 - type: item
   name: Item 673 UltraBall
-  at: [10, 22]
+  at:
+  - 10
+  - 22
   item: ULTRABALL
 - type: item
   name: Hidden 673 StarPiece
-  at: [56, 39]
+  at:
+  - 56
+  - 39
   item: STARPIECE
   hidden: true
 - type: event
   name: Box c08_seq_3 plaque
-  at: [55, 31]
+  at:
+  - 55
+  - 31
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: 'pf_box_plaque(:c08_seq_3)'}
+    - script: pf_box_plaque(:c08_seq_3)
     trigger: action
     move: fixed
-    graphic: {sprite: pf_box_plaque, dir: down}
+    graphic:
+      sprite: pf_box_plaque
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 8]
+      var:
+      - STORY_CHAPTER
+      - 8
   story: puzzle_boxes
 - type: event
   name: Box c08_seq_3 0
-  at: [57, 31]
+  at:
+  - 57
+  - 31
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: 'pf_box(:c08_seq_3, 0)'}
+    - script: pf_box(:c08_seq_3, 0)
     trigger: action
     move: fixed
-    graphic: {sprite: pf_g14_bell, dir: down}
+    graphic:
+      sprite: pf_g14_bell
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 8]
+      var:
+      - STORY_CHAPTER
+      - 8
   story: puzzle_boxes
 - type: event
   name: Box c08_seq_3 1
-  at: [59, 31]
+  at:
+  - 59
+  - 31
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: 'pf_box(:c08_seq_3, 1)'}
+    - script: pf_box(:c08_seq_3, 1)
     trigger: action
     move: fixed
-    graphic: {sprite: pf_g14_bell, dir: down}
+    graphic:
+      sprite: pf_g14_bell
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 8]
+      var:
+      - STORY_CHAPTER
+      - 8
   story: puzzle_boxes
 - type: event
   name: Box c08_seq_3 2
-  at: [61, 31]
+  at:
+  - 61
+  - 31
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: 'pf_box(:c08_seq_3, 2)'}
+    - script: pf_box(:c08_seq_3, 2)
     trigger: action
     move: fixed
-    graphic: {sprite: pf_g14_bell, dir: down}
+    graphic:
+      sprite: pf_g14_bell
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 8]
+      var:
+      - STORY_CHAPTER
+      - 8
   story: puzzle_boxes
 - type: event
   name: Box c08_seq_3 3
-  at: [63, 31]
+  at:
+  - 63
+  - 31
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: 'pf_box(:c08_seq_3, 3)'}
+    - script: pf_box(:c08_seq_3, 3)
     trigger: action
     move: fixed
-    graphic: {sprite: pf_g14_bell, dir: down}
+    graphic:
+      sprite: pf_g14_bell
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 8]
+      var:
+      - STORY_CHAPTER
+      - 8
   story: puzzle_boxes
 - type: event
   name: EW static MEDICHAM
-  at: [64, 16]
+  at:
+  - 64
+  - 16
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {se: Cries/MEDICHAM}
-    - A Medicham floats cross-legged inches above the scorched stone of the Wyrmtongue, breathing steady against waves of volcanic heat.
-    - choices: [Approach it., Leave it be.]
+    - se: Cries/MEDICHAM
+    - A Medicham floats cross-legged inches above the scorched stone of the Wyrmtongue, breathing steady against waves of
+      volcanic heat.
+    - choices:
+      - Approach it.
+      - Leave it be.
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C08_STATIC_2))'
           then:
-          - selfswitch: [A, true]
+          - selfswitch:
+            - A
+            - true
       - []
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: Followers/MEDICHAM, dir: down}
+    graphic:
+      sprite: Followers/MEDICHAM
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 8]
+      var:
+      - STORY_CHAPTER
+      - 8
     step_anime: true
   - commands: []
     trigger: action
     move: fixed
-    cond: {self: A}
+    cond:
+      self: A
   story: event_wave
 - type: event
   name: ER Wyrmtongue Medic
-  at: [31, 26]
+  at:
+  - 31
+  - 26
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: 'pf_trial_talk(:ER_C08_3)'}
+    - script: pf_trial_talk(:ER_C08_3)
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_SCIENTIST, dir: down}
+    graphic:
+      sprite: trainer_SCIENTIST
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 8]
+      var:
+      - STORY_CHAPTER
+      - 8
   story: errands
 raw: data/raw/673.npy
+fog:
+  name: prismfall_cave
+  opacity: 28
+  blend: 1
+  zoom: 170
+  sx: 1
+  sy: -1

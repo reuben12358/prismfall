@@ -141,7 +141,21 @@ module Prismfall
       471 => "pf_pano_volcanic_caldera",
       472 => "pf_pano_volcanic_caldera",
       473 => "pf_pano_volcanic_caldera",
-      474 => "pf_pano_volcanic_caldera"
+      474 => "pf_pano_volcanic_caldera",
+      # Wave 3 Skyway, Speculum & Chasm Outdoor Panoramas
+      346 => "pano_lucent_spires",
+      347 => "pano_lucent_spires",
+      400 => "pf_pano_clockwork_depths",
+      724 => "pano_skyreach_clouds",
+      726 => "pano_skyreach_clouds",
+      740 => "pano_lucent_spires",
+      755 => "pano_lucent_spires",
+      760 => "pf_pano_twilight_abyss",
+      772 => "pf_pano_twilight_abyss",
+      820 => "pano_underveil_chasm",
+      828 => "pano_underveil_chasm",
+      830 => "pano_underveil_chasm",
+      832 => "pano_underveil_chasm"
     }.freeze
 
     def self.apply_for(map_id)

@@ -8,10 +8,10 @@ map_audio:
   bgs_volume: 45
 field: WASTELAND
 tone:
-- 16
-- 4
+- 12
+- 2
 - -12
-- 6
+- 4
 metadata:
   ShowArea: true
   Outdoor: true
@@ -27,468 +27,715 @@ tileset: 60
 events:
 - type: warp
   name: West to The Rib Road 1
-  at: [0, 48]
-  to: {map: 601, x: 69, y: 77, dir: left}
+  at:
+  - 0
+  - 48
+  to:
+    map: 601
+    x: 69
+    y: 77
+    dir: left
   se: Door exit
 - type: warp
   name: West to The Rib Road 2
-  at: [0, 49]
-  to: {map: 601, x: 69, y: 77, dir: left}
+  at:
+  - 0
+  - 49
+  to:
+    map: 601
+    x: 69
+    y: 77
+    dir: left
   se: Door exit
 - type: warp
   name: West to The Rib Road 3
-  at: [0, 50]
-  to: {map: 601, x: 69, y: 77, dir: left}
+  at:
+  - 0
+  - 50
+  to:
+    map: 601
+    x: 69
+    y: 77
+    dir: left
   se: Door exit
 - type: warp
   name: West to The Rib Road 4
-  at: [0, 51]
-  to: {map: 601, x: 69, y: 77, dir: left}
+  at:
+  - 0
+  - 51
+  to:
+    map: 601
+    x: 69
+    y: 77
+    dir: left
   se: Door exit
 - type: warp
   name: West to The Rib Road 5
-  at: [0, 52]
-  to: {map: 601, x: 69, y: 77, dir: left}
+  at:
+  - 0
+  - 52
+  to:
+    map: 601
+    x: 69
+    y: 77
+    dir: left
   se: Door exit
 - type: warp
   name: North to The Kneeling Stones 1
-  at: [38, 0]
-  to: {map: 632, x: 36, y: 51, dir: up}
+  at:
+  - 38
+  - 0
+  to:
+    map: 632
+    x: 36
+    y: 51
+    dir: up
   se: Door exit
 - type: warp
   name: North to The Kneeling Stones 2
-  at: [39, 0]
-  to: {map: 632, x: 36, y: 51, dir: up}
+  at:
+  - 39
+  - 0
+  to:
+    map: 632
+    x: 36
+    y: 51
+    dir: up
   se: Door exit
 - type: warp
   name: North to The Kneeling Stones 3
-  at: [40, 0]
-  to: {map: 632, x: 36, y: 51, dir: up}
+  at:
+  - 40
+  - 0
+  to:
+    map: 632
+    x: 36
+    y: 51
+    dir: up
   se: Door exit
 - type: warp
   name: North to The Kneeling Stones 4
-  at: [41, 0]
-  to: {map: 632, x: 36, y: 51, dir: up}
+  at:
+  - 41
+  - 0
+  to:
+    map: 632
+    x: 36
+    y: 51
+    dir: up
   se: Door exit
 - type: warp
   name: North to The Kneeling Stones 5
-  at: [42, 0]
-  to: {map: 632, x: 36, y: 51, dir: up}
+  at:
+  - 42
+  - 0
+  to:
+    map: 632
+    x: 36
+    y: 51
+    dir: up
   se: Door exit
 - type: warp
   name: South-East to Charwell 1
-  at: [56, 55]
-  to: {map: 630, x: 37, y: 2, dir: down}
+  at:
+  - 56
+  - 55
+  to:
+    map: 630
+    x: 37
+    y: 2
+    dir: down
   se: Door exit
 - type: warp
   name: South-East to Charwell 2
-  at: [57, 55]
-  to: {map: 630, x: 37, y: 2, dir: down}
+  at:
+  - 57
+  - 55
+  to:
+    map: 630
+    x: 37
+    y: 2
+    dir: down
   se: Door exit
 - type: warp
   name: South-East to Charwell 3
-  at: [58, 55]
-  to: {map: 630, x: 37, y: 2, dir: down}
+  at:
+  - 58
+  - 55
+  to:
+    map: 630
+    x: 37
+    y: 2
+    dir: down
   se: Door exit
 - type: warp
   name: South-East to Charwell 4
-  at: [59, 55]
-  to: {map: 630, x: 37, y: 2, dir: down}
+  at:
+  - 59
+  - 55
+  to:
+    map: 630
+    x: 37
+    y: 2
+    dir: down
   se: Door exit
 - type: warp
   name: South-East to Charwell 5
-  at: [60, 55]
-  to: {map: 630, x: 37, y: 2, dir: down}
+  at:
+  - 60
+  - 55
+  to:
+    map: 630
+    x: 37
+    y: 2
+    dir: down
   se: Door exit
 - type: event
   name: Ossarian Char-Burner
-  at: [59, 28]
+  at:
+  - 59
+  - 28
   pages:
-  - graphic: {sprite: NPC 25, dir: left}
+  - graphic:
+      sprite: NPC 25
+      dir: left
     trigger: action
     move: fixed
-    commands: ['Char-burner: Ossarian bone-char filters Nadir''s poison.', 'Char-burner: Burn the bones, pack the char, run the water through.', 'Char-burner: Clean
-        water. For now. The runoff''s thicker every month.']
+    commands:
+    - 'Char-burner: Ossarian bone-char filters Nadir''s poison.'
+    - 'Char-burner: Burn the bones, pack the char, run the water through.'
+    - 'Char-burner: Clean water. For now. The runoff''s thicker every month.'
     story: ch7
 - type: event
   name: Filter-Weir Medic
-  at: [66, 29]
+  at:
+  - 66
+  - 29
   pages:
-  - graphic: {sprite: NPC 06, dir: down}
+  - graphic:
+      sprite: NPC 06
+      dir: down
     trigger: action
     commands:
-    - {script: "pbMessage(_INTL(\"Filter-Weir Medic: Don't let your Pokémon sip from the blue streaks in the Leach! Come here — I've got filtered well-water and Antidotes\
-        \ ready.\"))\nif pbConfirmMessage(_INTL(\"Restore your party's HP and PP?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn do\n    $player.heal_party\
-        \ if $player\n  end\n  pbMessage(_INTL(\"Filter-Weir Medic: Good as new! Follow the south-east canyon straight into Charwell.\"))\nend"}
+    - script: "pbMessage(_INTL(\"Filter-Weir Medic: Don't let your Pokémon sip from the blue streaks in the Leach! Come here\
+        \ — I've got filtered well-water and Antidotes ready.\"))\nif pbConfirmMessage(_INTL(\"Restore your party's HP and\
+        \ PP?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn do\n    $player.heal_party if $player\n  end\n  pbMessage(_INTL(\"\
+        Filter-Weir Medic: Good as new! Follow the south-east canyon straight into Charwell.\"))\nend"
 - type: event
   name: Mine Adit Watchman
-  at: [11, 20]
+  at:
+  - 11
+  - 20
   pages:
-  - graphic: {sprite: trainer_FOREMAN, dir: down}
-    trigger: action
-    move: fixed
-    commands: ['Mine Watchman: Nadir crews cut these drainage adits into Ossaria''s red rock fifty years back. Nowadays they mostly weep blue foundry brine.']
-- type: event
-  name: Canyon Sandile
-  at: [23, 30]
-  pages:
-  - graphic: {sprite: Followers/SANDILE, dir: right}
+  - graphic:
+      sprite: trainer_FOREMAN
+      dir: down
     trigger: action
     move: fixed
     commands:
-    - {se: Cries/SANDILE}
+    - 'Mine Watchman: Nadir crews cut these drainage adits into Ossaria''s red rock fifty years back. Nowadays they mostly
+      weep blue foundry brine.'
+- type: event
+  name: Canyon Sandile
+  at:
+  - 23
+  - 30
+  pages:
+  - graphic:
+      sprite: Followers/SANDILE
+      dir: right
+    trigger: action
+    move: fixed
+    commands:
+    - se: Cries/SANDILE
     - Sandile basks on a warm ochre shelf far above the glowing runoff channel.
 - type: event
   name: Hidden Clean Spring (Secret)
-  at: [62, 7]
+  at:
+  - 62
+  - 7
   pages:
   - trigger: action
     commands:
-    - {script: "if $game_switches[793]\n  pbMessage(_INTL(\"The hidden side-canyon spring bubbles cold and completely clear — untouched by Lumen's foundry pipes.\"\
-        ))\nelse\n  pbSEPlay(\"Mining ping\", 65, 135) rescue nil\n  pfm_flash(160, 225, 255, 10, 120)\n  pbMessage(_INTL(\"Tucked behind the dry red-sandstone spur\
-        \ lies a crystal-clear desert spring that neither Ossaria nor Nadir has charted!\"))\n  pbMessage(_INTL(\"Glinting among the washed ochre pebbles rest a Damp\
-        \ Rock and a pouch of Soft Sand!\"))\n  pbReceiveItem(:DAMPROCK)\n  pbReceiveItem(:SOFTSAND)\n  $game_switches[793] = true\nend"}
+    - script: "if $game_switches[793]\n  pbMessage(_INTL(\"The hidden side-canyon spring bubbles cold and completely clear\
+        \ — untouched by Lumen's foundry pipes.\"))\nelse\n  pbSEPlay(\"Mining ping\", 65, 135) rescue nil\n  pfm_flash(160,\
+        \ 225, 255, 10, 120)\n  pbMessage(_INTL(\"Tucked behind the dry red-sandstone spur lies a crystal-clear desert spring\
+        \ that neither Ossaria nor Nadir has charted!\"))\n  pbMessage(_INTL(\"Glinting among the washed ochre pebbles rest\
+        \ a Damp Rock and a pouch of Soft Sand!\"))\n  pbReceiveItem(:DAMPROCK)\n  pbReceiveItem(:SOFTSAND)\n  $game_switches[793]\
+        \ = true\nend"
 - type: trainer
   name: Burglar Crake
-  at: [23, 50]
+  at:
+  - 23
+  - 50
   sprite: trainer_BURGLAR
   dir: up
   sight: 4
-  trainer: [BURGLAR, Crake]
+  trainer:
+  - BURGLAR
+  - Crake
   intro: 'Burglar Crake: Foundry scrap washes down the canyon every week — let''s see what treasures you''re carrying!'
   after: 'Burglar Crake: Foundry throws away better than Mirefen buys.'
   field: WASTELAND
 - type: trainer
   name: Super Nerd Linus
-  at: [51, 29]
+  at:
+  - 51
+  - 29
   sprite: trainer_SUPERNERD
   dir: left
   sight: 4
-  trainer: [SUPERNERD, Linus]
+  trainer:
+  - SUPERNERD
+  - Linus
   intro: 'Super Nerd Linus: I''m logging the chemical spectrum of the Leach runoff! Hold still for an empirical battle test!'
   after: 'Super Nerd Linus: The runoff''s four colours today. I''m the fifth: green.'
   field: WASTELAND
 - type: trainer
   name: Fisherman Dunn
-  at: [27, 8]
+  at:
+  - 27
+  - 8
   sprite: trainer_FISHERMAN
   dir: down
   sight: 4
-  trainer: [FISHERMAN, Dunn]
+  trainer:
+  - FISHERMAN
+  - Dunn
   intro: 'Fisherman Dunn: Dropped my line off the upper gorge ledge and hooked something glowing! Want to meet my catch?'
   after: 'Fisherman Dunn: Don''t eat what I catch here. I don''t.'
   field: WASTELAND
 - type: sign
   name: Leach Canyons North Sign
-  at: [44, 7]
+  at:
+  - 44
+  - 7
   post: false
-  text: THE LEACH CANYONS — ↑ the Kneeling Stones · ↓ Charwell & Wormwood Lea. Don't drink the river. The river's had a drink already.
+  text: THE LEACH CANYONS — ↑ the Kneeling Stones · ↓ Charwell & Wormwood Lea. Don't drink the river. The river's had a drink
+    already.
 - type: sign
   name: Leach Canyons SW Sign
-  at: [7, 48]
+  at:
+  - 7
+  - 48
   post: false
   text: THE LEACH CANYONS — ← The Rib Road · → Bridge & Charwell.
 - type: sign
   name: Charwell Approach Sign
-  at: [54, 52]
+  at:
+  - 54
+  - 52
   post: false
   text: SOUTH TO CHARWELL — Bone-Char Filter Town & Regional Pokémon Center.
 - type: item
   name: Item 621 GroundGem
-  at: [10, 31]
+  at:
+  - 10
+  - 31
   item: GROUNDGEM
 - type: item
   name: Item 621 DuskBall
-  at: [52, 43]
+  at:
+  - 52
+  - 43
   item: DUSKBALL
 - type: item
   name: Item 621 FullHeal
-  at: [32, 4]
+  at:
+  - 32
+  - 4
   item: FULLHEAL
 - type: item
   name: Hidden 621 RareBone
-  at: [64, 44]
+  at:
+  - 64
+  - 44
   item: RAREBONE
   hidden: true
 - type: event
   name: Escort
   pages:
   - commands:
-    - if: $game_variables[@@STORY_CHAPTER] >= 7 && (pf_choice(:ch6_drillsite) rescue nil) == :hollow && pfm_get(:ch7_escort) != true
+    - if: $game_variables[@@STORY_CHAPTER] >= 7 && (pf_choice(:ch6_drillsite) rescue nil) == :hollow && pfm_get(:ch7_escort)
+        != true
       then:
-      - {script: 'pfm_approach("Officer (escort) 1", 3, 1)'}
-      - {script: 'pfm_approach("Officer (escort) 2", 3, 2)'}
+      - script: pfm_approach("Officer (escort) 1", 3, 1)
+      - script: pfm_approach("Officer (escort) 2", 3, 2)
       - By Mandate. You're the obstruction from Duneholt.
       - You're to be escorted to the nearest checkpoint for questioning.
       - That's not a request. It's not even an escort.
       - It's an arrest with good manners.
-      - {script: 'pfm_set(:ch7_escort)'}
+      - script: pfm_set(:ch7_escort)
       - if: TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Officer", 7, :MERIDIAN_DIRECTORATE, "Officer", 77) == true
         then:
         - '...You''ll be in another report.'
         - move:
             who: Officer (escort) 1
-            route: [turn_left, wait 8, turn_right, wait 8, face_player]
+            route:
+            - turn_left
+            - wait 8
+            - turn_right
+            - wait 8
+            - face_player
             wait: true
         - move:
             who: Officer (escort) 2
-            route: [face_player]
+            route:
+            - face_player
             wait: false
-        - {wait: 20}
+        - wait: 20
         - move:
             who: Officer (escort) 1
-            route: [through_on, away_player, away_player]
+            route:
+            - through_on
+            - away_player
+            - away_player
             wait: false
         - move:
             who: Officer (escort) 2
-            route: [through_on, away_player, away_player]
+            route:
+            - through_on
+            - away_player
+            - away_player
             wait: true
-        - {script: 'pfm_vanish("Officer (escort) 1", 16)'}
-        - {script: 'pfm_vanish("Officer (escort) 2", 16)'}
+        - script: pfm_vanish("Officer (escort) 1", 16)
+        - script: pfm_vanish("Officer (escort) 2", 16)
     trigger: touch
     move: fixed
     through: true
-  at: [54, 54]
+  at:
+  - 54
+  - 54
   story: ch7
 - type: event
   name: Escort 1
   pages:
   - commands:
-    - if: $game_variables[@@STORY_CHAPTER] >= 7 && (pf_choice(:ch6_drillsite) rescue nil) == :hollow && pfm_get(:ch7_escort) != true
+    - if: $game_variables[@@STORY_CHAPTER] >= 7 && (pf_choice(:ch6_drillsite) rescue nil) == :hollow && pfm_get(:ch7_escort)
+        != true
       then:
-      - {script: 'pfm_approach("Officer (escort) 1", 3, 1)'}
-      - {script: 'pfm_approach("Officer (escort) 2", 3, 2)'}
+      - script: pfm_approach("Officer (escort) 1", 3, 1)
+      - script: pfm_approach("Officer (escort) 2", 3, 2)
       - By Mandate. You're the obstruction from Duneholt.
       - You're to be escorted to the nearest checkpoint for questioning.
       - That's not a request. It's not even an escort.
       - It's an arrest with good manners.
-      - {script: 'pfm_set(:ch7_escort)'}
+      - script: pfm_set(:ch7_escort)
       - if: TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Officer", 7, :MERIDIAN_DIRECTORATE, "Officer", 77) == true
         then:
         - '...You''ll be in another report.'
         - move:
             who: Officer (escort) 1
-            route: [turn_left, wait 8, turn_right, wait 8, face_player]
+            route:
+            - turn_left
+            - wait 8
+            - turn_right
+            - wait 8
+            - face_player
             wait: true
         - move:
             who: Officer (escort) 2
-            route: [face_player]
+            route:
+            - face_player
             wait: false
-        - {wait: 20}
+        - wait: 20
         - move:
             who: Officer (escort) 1
-            route: [through_on, away_player, away_player]
+            route:
+            - through_on
+            - away_player
+            - away_player
             wait: false
         - move:
             who: Officer (escort) 2
-            route: [through_on, away_player, away_player]
+            route:
+            - through_on
+            - away_player
+            - away_player
             wait: true
-        - {script: 'pfm_vanish("Officer (escort) 1", 16)'}
-        - {script: 'pfm_vanish("Officer (escort) 2", 16)'}
+        - script: pfm_vanish("Officer (escort) 1", 16)
+        - script: pfm_vanish("Officer (escort) 2", 16)
     trigger: touch
     move: fixed
     through: true
-  at: [55, 54]
+  at:
+  - 55
+  - 54
   story: ch7
 - type: event
   name: Escort 2
   pages:
   - commands:
-    - if: $game_variables[@@STORY_CHAPTER] >= 7 && (pf_choice(:ch6_drillsite) rescue nil) == :hollow && pfm_get(:ch7_escort) != true
+    - if: $game_variables[@@STORY_CHAPTER] >= 7 && (pf_choice(:ch6_drillsite) rescue nil) == :hollow && pfm_get(:ch7_escort)
+        != true
       then:
-      - {script: 'pfm_approach("Officer (escort) 1", 3, 1)'}
-      - {script: 'pfm_approach("Officer (escort) 2", 3, 2)'}
+      - script: pfm_approach("Officer (escort) 1", 3, 1)
+      - script: pfm_approach("Officer (escort) 2", 3, 2)
       - By Mandate. You're the obstruction from Duneholt.
       - You're to be escorted to the nearest checkpoint for questioning.
       - That's not a request. It's not even an escort.
       - It's an arrest with good manners.
-      - {script: 'pfm_set(:ch7_escort)'}
+      - script: pfm_set(:ch7_escort)
       - if: TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Officer", 7, :MERIDIAN_DIRECTORATE, "Officer", 77) == true
         then:
         - '...You''ll be in another report.'
         - move:
             who: Officer (escort) 1
-            route: [turn_left, wait 8, turn_right, wait 8, face_player]
+            route:
+            - turn_left
+            - wait 8
+            - turn_right
+            - wait 8
+            - face_player
             wait: true
         - move:
             who: Officer (escort) 2
-            route: [face_player]
+            route:
+            - face_player
             wait: false
-        - {wait: 20}
+        - wait: 20
         - move:
             who: Officer (escort) 1
-            route: [through_on, away_player, away_player]
+            route:
+            - through_on
+            - away_player
+            - away_player
             wait: false
         - move:
             who: Officer (escort) 2
-            route: [through_on, away_player, away_player]
+            route:
+            - through_on
+            - away_player
+            - away_player
             wait: true
-        - {script: 'pfm_vanish("Officer (escort) 1", 16)'}
-        - {script: 'pfm_vanish("Officer (escort) 2", 16)'}
+        - script: pfm_vanish("Officer (escort) 1", 16)
+        - script: pfm_vanish("Officer (escort) 2", 16)
     trigger: touch
     move: fixed
     through: true
-  at: [56, 54]
+  at:
+  - 56
+  - 54
   story: ch7
 - type: event
   name: Escort 3
   pages:
   - commands:
-    - if: $game_variables[@@STORY_CHAPTER] >= 7 && (pf_choice(:ch6_drillsite) rescue nil) == :hollow && pfm_get(:ch7_escort) != true
+    - if: $game_variables[@@STORY_CHAPTER] >= 7 && (pf_choice(:ch6_drillsite) rescue nil) == :hollow && pfm_get(:ch7_escort)
+        != true
       then:
-      - {script: 'pfm_approach("Officer (escort) 1", 3, 1)'}
-      - {script: 'pfm_approach("Officer (escort) 2", 3, 2)'}
+      - script: pfm_approach("Officer (escort) 1", 3, 1)
+      - script: pfm_approach("Officer (escort) 2", 3, 2)
       - By Mandate. You're the obstruction from Duneholt.
       - You're to be escorted to the nearest checkpoint for questioning.
       - That's not a request. It's not even an escort.
       - It's an arrest with good manners.
-      - {script: 'pfm_set(:ch7_escort)'}
+      - script: pfm_set(:ch7_escort)
       - if: TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Officer", 7, :MERIDIAN_DIRECTORATE, "Officer", 77) == true
         then:
         - '...You''ll be in another report.'
         - move:
             who: Officer (escort) 1
-            route: [turn_left, wait 8, turn_right, wait 8, face_player]
+            route:
+            - turn_left
+            - wait 8
+            - turn_right
+            - wait 8
+            - face_player
             wait: true
         - move:
             who: Officer (escort) 2
-            route: [face_player]
+            route:
+            - face_player
             wait: false
-        - {wait: 20}
+        - wait: 20
         - move:
             who: Officer (escort) 1
-            route: [through_on, away_player, away_player]
+            route:
+            - through_on
+            - away_player
+            - away_player
             wait: false
         - move:
             who: Officer (escort) 2
-            route: [through_on, away_player, away_player]
+            route:
+            - through_on
+            - away_player
+            - away_player
             wait: true
-        - {script: 'pfm_vanish("Officer (escort) 1", 16)'}
-        - {script: 'pfm_vanish("Officer (escort) 2", 16)'}
+        - script: pfm_vanish("Officer (escort) 1", 16)
+        - script: pfm_vanish("Officer (escort) 2", 16)
     trigger: touch
     move: fixed
     through: true
-  at: [57, 54]
+  at:
+  - 57
+  - 54
   story: ch7
 - type: event
   name: Escort 4
   pages:
   - commands:
-    - if: $game_variables[@@STORY_CHAPTER] >= 7 && (pf_choice(:ch6_drillsite) rescue nil) == :hollow && pfm_get(:ch7_escort) != true
+    - if: $game_variables[@@STORY_CHAPTER] >= 7 && (pf_choice(:ch6_drillsite) rescue nil) == :hollow && pfm_get(:ch7_escort)
+        != true
       then:
-      - {script: 'pfm_approach("Officer (escort) 1", 3, 1)'}
-      - {script: 'pfm_approach("Officer (escort) 2", 3, 2)'}
+      - script: pfm_approach("Officer (escort) 1", 3, 1)
+      - script: pfm_approach("Officer (escort) 2", 3, 2)
       - By Mandate. You're the obstruction from Duneholt.
       - You're to be escorted to the nearest checkpoint for questioning.
       - That's not a request. It's not even an escort.
       - It's an arrest with good manners.
-      - {script: 'pfm_set(:ch7_escort)'}
+      - script: pfm_set(:ch7_escort)
       - if: TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Officer", 7, :MERIDIAN_DIRECTORATE, "Officer", 77) == true
         then:
         - '...You''ll be in another report.'
         - move:
             who: Officer (escort) 1
-            route: [turn_left, wait 8, turn_right, wait 8, face_player]
+            route:
+            - turn_left
+            - wait 8
+            - turn_right
+            - wait 8
+            - face_player
             wait: true
         - move:
             who: Officer (escort) 2
-            route: [face_player]
+            route:
+            - face_player
             wait: false
-        - {wait: 20}
+        - wait: 20
         - move:
             who: Officer (escort) 1
-            route: [through_on, away_player, away_player]
+            route:
+            - through_on
+            - away_player
+            - away_player
             wait: false
         - move:
             who: Officer (escort) 2
-            route: [through_on, away_player, away_player]
+            route:
+            - through_on
+            - away_player
+            - away_player
             wait: true
-        - {script: 'pfm_vanish("Officer (escort) 1", 16)'}
-        - {script: 'pfm_vanish("Officer (escort) 2", 16)'}
+        - script: pfm_vanish("Officer (escort) 1", 16)
+        - script: pfm_vanish("Officer (escort) 2", 16)
     trigger: touch
     move: fixed
     through: true
-  at: [58, 54]
+  at:
+  - 58
+  - 54
   story: ch7
 - type: event
   name: Escort 5
   pages:
   - commands:
-    - if: $game_variables[@@STORY_CHAPTER] >= 7 && (pf_choice(:ch6_drillsite) rescue nil) == :hollow && pfm_get(:ch7_escort) != true
+    - if: $game_variables[@@STORY_CHAPTER] >= 7 && (pf_choice(:ch6_drillsite) rescue nil) == :hollow && pfm_get(:ch7_escort)
+        != true
       then:
-      - {script: 'pfm_approach("Officer (escort) 1", 3, 1)'}
-      - {script: 'pfm_approach("Officer (escort) 2", 3, 2)'}
+      - script: pfm_approach("Officer (escort) 1", 3, 1)
+      - script: pfm_approach("Officer (escort) 2", 3, 2)
       - By Mandate. You're the obstruction from Duneholt.
       - You're to be escorted to the nearest checkpoint for questioning.
       - That's not a request. It's not even an escort.
       - It's an arrest with good manners.
-      - {script: 'pfm_set(:ch7_escort)'}
+      - script: pfm_set(:ch7_escort)
       - if: TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Officer", 7, :MERIDIAN_DIRECTORATE, "Officer", 77) == true
         then:
         - '...You''ll be in another report.'
         - move:
             who: Officer (escort) 1
-            route: [turn_left, wait 8, turn_right, wait 8, face_player]
+            route:
+            - turn_left
+            - wait 8
+            - turn_right
+            - wait 8
+            - face_player
             wait: true
         - move:
             who: Officer (escort) 2
-            route: [face_player]
+            route:
+            - face_player
             wait: false
-        - {wait: 20}
+        - wait: 20
         - move:
             who: Officer (escort) 1
-            route: [through_on, away_player, away_player]
+            route:
+            - through_on
+            - away_player
+            - away_player
             wait: false
         - move:
             who: Officer (escort) 2
-            route: [through_on, away_player, away_player]
+            route:
+            - through_on
+            - away_player
+            - away_player
             wait: true
-        - {script: 'pfm_vanish("Officer (escort) 1", 16)'}
-        - {script: 'pfm_vanish("Officer (escort) 2", 16)'}
+        - script: pfm_vanish("Officer (escort) 1", 16)
+        - script: pfm_vanish("Officer (escort) 2", 16)
     trigger: touch
     move: fixed
     through: true
-  at: [59, 54]
+  at:
+  - 59
+  - 54
   story: ch7
 - type: event
   name: Escort 6
   pages:
   - commands:
-    - if: $game_variables[@@STORY_CHAPTER] >= 7 && (pf_choice(:ch6_drillsite) rescue nil) == :hollow && pfm_get(:ch7_escort) != true
+    - if: $game_variables[@@STORY_CHAPTER] >= 7 && (pf_choice(:ch6_drillsite) rescue nil) == :hollow && pfm_get(:ch7_escort)
+        != true
       then:
-      - {script: 'pfm_approach("Officer (escort) 1", 3, 1)'}
-      - {script: 'pfm_approach("Officer (escort) 2", 3, 2)'}
+      - script: pfm_approach("Officer (escort) 1", 3, 1)
+      - script: pfm_approach("Officer (escort) 2", 3, 2)
       - By Mandate. You're the obstruction from Duneholt.
       - You're to be escorted to the nearest checkpoint for questioning.
       - That's not a request. It's not even an escort.
       - It's an arrest with good manners.
-      - {script: 'pfm_set(:ch7_escort)'}
+      - script: pfm_set(:ch7_escort)
       - if: TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Officer", 7, :MERIDIAN_DIRECTORATE, "Officer", 77) == true
         then:
         - '...You''ll be in another report.'
         - move:
             who: Officer (escort) 1
-            route: [turn_left, wait 8, turn_right, wait 8, face_player]
+            route:
+            - turn_left
+            - wait 8
+            - turn_right
+            - wait 8
+            - face_player
             wait: true
         - move:
             who: Officer (escort) 2
-            route: [face_player]
+            route:
+            - face_player
             wait: false
-        - {wait: 20}
+        - wait: 20
         - move:
             who: Officer (escort) 1
-            route: [through_on, away_player, away_player]
+            route:
+            - through_on
+            - away_player
+            - away_player
             wait: false
         - move:
             who: Officer (escort) 2
-            route: [through_on, away_player, away_player]
+            route:
+            - through_on
+            - away_player
+            - away_player
             wait: true
-        - {script: 'pfm_vanish("Officer (escort) 1", 16)'}
-        - {script: 'pfm_vanish("Officer (escort) 2", 16)'}
+        - script: pfm_vanish("Officer (escort) 1", 16)
+        - script: pfm_vanish("Officer (escort) 2", 16)
     trigger: touch
     move: fixed
     through: true
-  at: [60, 54]
+  at:
+  - 60
+  - 54
   story: ch7
 - type: event
   name: Officer (escort) 1
@@ -496,9 +743,14 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: right, opacity: 0}
+    graphic:
+      sprite: trainer_MERIDIAN_DIRECTORATE
+      dir: right
+      opacity: 0
     through: true
-  at: [52, 52]
+  at:
+  - 52
+  - 52
   story: ch7
 - type: event
   name: Officer (escort) 2
@@ -506,77 +758,121 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: left, opacity: 0}
+    graphic:
+      sprite: trainer_MERIDIAN_DIRECTORATE
+      dir: left
+      opacity: 0
     through: true
-  at: [62, 53]
+  at:
+  - 62
+  - 53
   story: ch7
 - type: warp
   name: West to The Rib Road 1 (wide 0,45)
-  at: [0, 45]
-  to: {map: 601, x: 69, y: 77, dir: left}
+  at:
+  - 0
+  - 45
+  to:
+    map: 601
+    x: 69
+    y: 77
+    dir: left
   se: Door exit
   story: door_fixes
 - type: warp
   name: West to The Rib Road 1 (wide 0,46)
-  at: [0, 46]
-  to: {map: 601, x: 69, y: 77, dir: left}
+  at:
+  - 0
+  - 46
+  to:
+    map: 601
+    x: 69
+    y: 77
+    dir: left
   se: Door exit
   story: door_fixes
 - type: warp
   name: West to The Rib Road 1 (wide 0,47)
-  at: [0, 47]
-  to: {map: 601, x: 69, y: 77, dir: left}
+  at:
+  - 0
+  - 47
+  to:
+    map: 601
+    x: 69
+    y: 77
+    dir: left
   se: Door exit
   story: door_fixes
 - type: event
   name: OA way in Leach Canyons Burrow
-  at: [17, 26]
+  at:
+  - 17
+  - 26
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Leach Canyons Burrow: a root-choked opening in the bank. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n\
-        \  pbFadeOutIn do\n    $game_temp.player_new_map_id = 623\n    $game_temp.player_new_x = 15\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction\
-        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    - script: "if pbConfirmMessage(_INTL(\"Leach Canyons Burrow: a root-choked opening in the bank. Go in?\"))\n  pbSEPlay(\"\
+        Door enter\", 80, 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 623\n    $game_temp.player_new_x\
+        \ = 15\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\n\
+        end"
     trigger: action
     move: fixed
-    graphic: {sprite: pf_oa_elowen, dir: down}
+    graphic:
+      sprite: pf_oa_elowen
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 6]
+      var:
+      - STORY_CHAPTER
+      - 6
   story: optional_areas
 - type: event
   name: OA way in Leach Canyons Rootway
-  at: [23, 24]
+  at:
+  - 23
+  - 24
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Leach Canyons Rootway: a root-choked opening in the bank. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n\
-        \  pbFadeOutIn do\n    $game_temp.player_new_map_id = 629\n    $game_temp.player_new_x = 17\n    $game_temp.player_new_y = 29\n    $game_temp.player_new_direction\
-        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    - script: "if pbConfirmMessage(_INTL(\"Leach Canyons Rootway: a root-choked opening in the bank. Go in?\"))\n  pbSEPlay(\"\
+        Door enter\", 80, 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 629\n    $game_temp.player_new_x\
+        \ = 17\n    $game_temp.player_new_y = 29\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\n\
+        end"
     trigger: action
     move: fixed
-    graphic: {sprite: pf_oa_elowen, dir: down}
+    graphic:
+      sprite: pf_oa_elowen
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 6]
+      var:
+      - STORY_CHAPTER
+      - 6
   story: optional_areas
 - type: event
   name: OA way in Leach Canyons Fernhole
-  at: [9, 44]
+  at:
+  - 9
+  - 44
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Leach Canyons Fernhole: a root-choked opening in the bank. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n\
-        \  pbFadeOutIn do\n    $game_temp.player_new_map_id = 638\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 29\n    $game_temp.player_new_direction\
-        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    - script: "if pbConfirmMessage(_INTL(\"Leach Canyons Fernhole: a root-choked opening in the bank. Go in?\"))\n  pbSEPlay(\"\
+        Door enter\", 80, 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 638\n    $game_temp.player_new_x\
+        \ = 19\n    $game_temp.player_new_y = 29\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\n\
+        end"
     trigger: action
     move: fixed
-    graphic: {sprite: pf_oa_elowen, dir: down}
+    graphic:
+      sprite: pf_oa_elowen
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 6]
+      var:
+      - STORY_CHAPTER
+      - 6
   story: optional_areas
 raw: data/raw/621.npy

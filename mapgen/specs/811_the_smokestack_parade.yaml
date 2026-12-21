@@ -3,228 +3,371 @@ id: 811
 name: The Smokestack Parade
 parent: 400
 bgm: Route 3
-map_audio: {bgm: Route - Zenith, bgs: Wind - Isenmar, bgs_volume: 45}
+map_audio:
+  bgm: Route - Zenith
+  bgs: Wind - Isenmar
+  bgs_volume: 45
 field: FACTORY
-tone: [8, 2, -8, 10]
-fog: {name: prismfall_cave, opacity: 20, blend: 0, zoom: 200, sx: 1, sy: 0}
+tone:
+- 16
+- -4
+- -14
+- 6
+fog:
+  name: prismfall_cave
+  opacity: 28
+  blend: 1
+  zoom: 170
+  sx: 1
+  sy: -1
 metadata:
   ShowArea: true
   Outdoor: true
   Bicycle: true
-  MapPosition: [0, 20, 14]
+  MapPosition:
+  - 0
+  - 20
+  - 14
   BattleBack: city
 biome: city
 tileset: 61
 events:
 - type: warp
   name: West Gate to The Slag Mesa 1
-  at: [0, 30]
-  to: {map: 801, x: 81, y: 26, dir: left}
+  at:
+  - 0
+  - 30
+  to:
+    map: 801
+    x: 81
+    y: 26
+    dir: left
   se: Door enter
 - type: warp
   name: West Gate to The Slag Mesa 2
-  at: [0, 31]
-  to: {map: 801, x: 81, y: 26, dir: left}
+  at:
+  - 0
+  - 31
+  to:
+    map: 801
+    x: 81
+    y: 26
+    dir: left
   se: Door enter
 - type: warp
   name: West Gate to The Slag Mesa 3
-  at: [0, 32]
-  to: {map: 801, x: 81, y: 26, dir: left}
+  at:
+  - 0
+  - 32
+  to:
+    map: 801
+    x: 81
+    y: 26
+    dir: left
   se: Door enter
 - type: warp
   name: West Gate to The Slag Mesa 4
-  at: [0, 33]
-  to: {map: 801, x: 81, y: 26, dir: left}
+  at:
+  - 0
+  - 33
+  to:
+    map: 801
+    x: 81
+    y: 26
+    dir: left
   se: Door enter
 - type: warp
   name: West Gate to The Slag Mesa 5
-  at: [0, 34]
-  to: {map: 801, x: 81, y: 26, dir: left}
+  at:
+  - 0
+  - 34
+  to:
+    map: 801
+    x: 81
+    y: 26
+    dir: left
   se: Door enter
 - type: warp
   name: South Grand Archway to Cogsworth 1
-  at: [58, 63]
-  to: {map: 400, x: 11, y: 2, dir: down}
+  at:
+  - 58
+  - 63
+  to:
+    map: 400
+    x: 11
+    y: 2
+    dir: down
   se: Door enter
 - type: warp
   name: South Grand Archway to Cogsworth 2
-  at: [59, 63]
-  to: {map: 400, x: 11, y: 2, dir: down}
+  at:
+  - 59
+  - 63
+  to:
+    map: 400
+    x: 11
+    y: 2
+    dir: down
   se: Door enter
 - type: warp
   name: South Grand Archway to Cogsworth 3
-  at: [60, 63]
-  to: {map: 400, x: 11, y: 2, dir: down}
+  at:
+  - 60
+  - 63
+  to:
+    map: 400
+    x: 11
+    y: 2
+    dir: down
   se: Door enter
 - type: warp
   name: South Grand Archway to Cogsworth 4
-  at: [61, 63]
-  to: {map: 400, x: 11, y: 2, dir: down}
+  at:
+  - 61
+  - 63
+  to:
+    map: 400
+    x: 11
+    y: 2
+    dir: down
   se: Door enter
 - type: warp
   name: South Grand Archway to Cogsworth 5
-  at: [62, 63]
-  to: {map: 400, x: 11, y: 2, dir: down}
+  at:
+  - 62
+  - 63
+  to:
+    map: 400
+    x: 11
+    y: 2
+    dir: down
   se: Door enter
 - type: event
   name: 'Z-Crystal: POISONIUMZ'
-  at: [46, 36]
+  at:
+  - 46
+  - 36
   pages:
   - trigger: action
     commands:
-    - {script: "if $game_self_switches[[811, @event_id, \"A\"]]\n  pbMessage(_INTL(\"The soot-black foundry vent hisses faintly into the boulevard air.\"))\nelsif\
-        \ $player && $player.badge_count >= 14 && !$bag.has?(:POISONIUMZ)\n  got = if defined?(pf_z_crystal)\n    pf_z_crystal(:POISONIUMZ, \"Wedged inside the soot-black\
-        \ vent on the Smokestack Parade: a sharp violet sliver of glass pulsing with acrid heat.\")\n  else\n    pbMessage(_INTL(\"Wedged inside the soot-black vent\
-        \ on the Smokestack Parade: a sharp violet sliver of glass pulsing with acrid heat.\"))\n    pbReceiveItem(:POISONIUMZ)\n  end\n  if got\n    $game_self_switches[[811,\
-        \ @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif $bag.has?(:POISONIUMZ)\n  $game_self_switches[[811, @event_id, \"A\"]] = true\n\
-        \  $game_map.need_refresh = true\n  pbMessage(_INTL(\"The soot-black foundry vent hisses faintly into the boulevard air.\"))\nelse\n  pbMessage(_INTL(\"A\
-        \ violet-black sliver glints inside the soot-choked foundry exhaust vent. (Wait until you hold 14 Badges.)\"))\nend"}
-  - if: {selfswitch: A}
+    - script: "if $game_self_switches[[811, @event_id, \"A\"]]\n  pbMessage(_INTL(\"The soot-black foundry vent hisses faintly\
+        \ into the boulevard air.\"))\nelsif $player && $player.badge_count >= 14 && !$bag.has?(:POISONIUMZ)\n  got = if defined?(pf_z_crystal)\n\
+        \    pf_z_crystal(:POISONIUMZ, \"Wedged inside the soot-black vent on the Smokestack Parade: a sharp violet sliver\
+        \ of glass pulsing with acrid heat.\")\n  else\n    pbMessage(_INTL(\"Wedged inside the soot-black vent on the Smokestack\
+        \ Parade: a sharp violet sliver of glass pulsing with acrid heat.\"))\n    pbReceiveItem(:POISONIUMZ)\n  end\n  if\
+        \ got\n    $game_self_switches[[811, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif $bag.has?(:POISONIUMZ)\n\
+        \  $game_self_switches[[811, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"The soot-black\
+        \ foundry vent hisses faintly into the boulevard air.\"))\nelse\n  pbMessage(_INTL(\"A violet-black sliver glints\
+        \ inside the soot-choked foundry exhaust vent. (Wait until you hold 14 Badges.)\"))\nend"
+  - if:
+      selfswitch: A
     trigger: action
     through: true
-    commands: [The soot-black foundry vent hisses faintly into the boulevard air.]
+    commands:
+    - The soot-black foundry vent hisses faintly into the boulevard air.
 - type: event
   name: Stack 9 Hollow Base (Secret)
-  at: [109, 11]
+  at:
+  - 109
+  - 11
   pages:
   - trigger: action
     commands:
-    - {script: "if $game_switches[909]\n  pbMessage(_INTL(\"Stack 9's base is stone-cold and completely hollow — no hearth, no slag-chute, only clean draft rising\
-        \ from the Nadir vents beneath Cogsworth.\"))\nelse\n  pbSEPlay(\"Wind\", 80, 115) rescue nil\n  $game_screen.start_flash(Color.new(175, 220, 245, 110), 16)\
-        \ rescue nil\n  pbWait(0.35)\n  pbSEPlay(\"Item get\", 90, 100) rescue nil\n  pbMessage(_INTL(\"Cold, sootless draft rises from behind Stack 9 — the ninth\
-        \ founding patent chimney has no furnace under it at all.\"))\n  pbMessage(_INTL(\"Stamped on the hollow iron hatch inside: 'PATENT IX — RESERVED FOR THE\
-        \ UNFILED ENGINE. DO NOT LIGHT.' Tucked inside the dry alcove are forged foundry supplies!\"))\n  pbReceiveItem(:METALCOAT)\n  pbReceiveItem(:MAXELIXIR)\n\
-        \  $game_switches[909] = true\nend"}
+    - script: "if $game_switches[909]\n  pbMessage(_INTL(\"Stack 9's base is stone-cold and completely hollow — no hearth,\
+        \ no slag-chute, only clean draft rising from the Nadir vents beneath Cogsworth.\"))\nelse\n  pbSEPlay(\"Wind\", 80,\
+        \ 115) rescue nil\n  $game_screen.start_flash(Color.new(175, 220, 245, 110), 16) rescue nil\n  pbWait(0.35)\n  pbSEPlay(\"\
+        Item get\", 90, 100) rescue nil\n  pbMessage(_INTL(\"Cold, sootless draft rises from behind Stack 9 — the ninth founding\
+        \ patent chimney has no furnace under it at all.\"))\n  pbMessage(_INTL(\"Stamped on the hollow iron hatch inside:\
+        \ 'PATENT IX — RESERVED FOR THE UNFILED ENGINE. DO NOT LIGHT.' Tucked inside the dry alcove are forged foundry supplies!\"\
+        ))\n  pbReceiveItem(:METALCOAT)\n  pbReceiveItem(:MAXELIXIR)\n  $game_switches[909] = true\nend"
 - type: event
   name: Shift-Clock I Mandate Arch
-  at: [24, 29]
+  at:
+  - 24
+  - 29
   pages:
-  - graphic: {sprite: pf_meridian_mandate_arch, dir: down}
+  - graphic:
+      sprite: pf_meridian_mandate_arch
+      dir: down
     trigger: action
     move: fixed
-    commands: ['"SHIFT-CLOCK I — FIRST BELL (06:00). Foundry Patents I-III: Bessemer Smelting, Piston Casting, and Lattice Copper-Draw."']
+    commands:
+    - '"SHIFT-CLOCK I — FIRST BELL (06:00). Foundry Patents I-III: Bessemer Smelting, Piston Casting, and Lattice Copper-Draw."'
 - type: event
   name: Shift-Clock II Mandate Arch
-  at: [60, 29]
+  at:
+  - 60
+  - 29
   pages:
-  - graphic: {sprite: pf_meridian_mandate_arch, dir: down}
+  - graphic:
+      sprite: pf_meridian_mandate_arch
+      dir: down
     trigger: action
     move: fixed
-    commands: ['"SHIFT-CLOCK II — NOON WHISTLE (12:00). Foundry Patents IV-VI: Cogsworth Steam-Drop, Turbine Press, and Directorate Plate-Alloy."']
+    commands:
+    - '"SHIFT-CLOCK II — NOON WHISTLE (12:00). Foundry Patents IV-VI: Cogsworth Steam-Drop, Turbine Press, and Directorate
+      Plate-Alloy."'
 - type: event
   name: Shift-Clock III Mandate Arch
-  at: [94, 29]
+  at:
+  - 94
+  - 29
   pages:
-  - graphic: {sprite: pf_meridian_mandate_arch, dir: down}
+  - graphic:
+      sprite: pf_meridian_mandate_arch
+      dir: down
     trigger: action
     move: fixed
-    commands: ['"SHIFT-CLOCK III — THIRD BELL (22:00). Foundry Patents VII-IX: Arc-Conduit, Bathysphere Hull, and [REDACTED BY ORDER OF MERIDIAN]."']
+    commands:
+    - '"SHIFT-CLOCK III — THIRD BELL (22:00). Foundry Patents VII-IX: Arc-Conduit, Bathysphere Hull, and [REDACTED BY ORDER
+      OF MERIDIAN]."'
 - type: sign
   name: Stack 1 Founding Plaque
-  at: [12, 16]
+  at:
+  - 12
+  - 16
   post: false
   text: 'STACK 1 — PATENT I (AF 42): The First Bessemer Hearth of Cogsworth. Still burning 250 years without banking.'
 - type: sign
   name: Stack 5 Founding Plaque
-  at: [56, 16]
+  at:
+  - 56
+  - 16
   post: false
-  text: 'STACK 5 — PATENT V (AF 148): Tallest Crown on the Parade — Service Ladder to the Upper Vent Mouth. Listen close and you can feel the strokes in your boots.'
+  text: 'STACK 5 — PATENT V (AF 148): Tallest Crown on the Parade — Service Ladder to the Upper Vent Mouth. Listen close and
+    you can feel the strokes in your boots.'
 - type: event
   name: Union Tea-Steward (Rest Camp)
-  at: [55, 50]
+  at:
+  - 55
+  - 50
   pages:
-  - graphic: {sprite: trainer_STREAMER, dir: right}
+  - graphic:
+      sprite: trainer_STREAMER
+      dir: right
     trigger: action
     move: fixed
     commands:
-    - {script: "pbMessage(_INTL(\"Union Tea-Steward: Nine chimneys for nine founding patents — though between you and me, nobody's ever shoveled a single barrow of\
-        \ coal into Stack 9 on the far east end.\"))\nif pbConfirmMessage(_INTL(\"Grab a hot foundry kettle brew and restore your party's HP and PP?\"))\n  pbSEPlay(\"\
-        Heal party\", 80, 100)\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"Union Tea-Steward: Straight south through the Grand Archway puts\
-        \ you on Cogsworth's main avenue. Keep your chin up!\"))\nend"}
+    - script: "pbMessage(_INTL(\"Union Tea-Steward: Nine chimneys for nine founding patents — though between you and me, nobody's\
+        \ ever shoveled a single barrow of coal into Stack 9 on the far east end.\"))\nif pbConfirmMessage(_INTL(\"Grab a\
+        \ hot foundry kettle brew and restore your party's HP and PP?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn\
+        \ { $player.heal_party if $player }\n  pbMessage(_INTL(\"Union Tea-Steward: Straight south through the Grand Archway\
+        \ puts you on Cogsworth's main avenue. Keep your chin up!\"))\nend"
 - type: trainer
   name: Foundry Foreman Dunmore
-  at: [19, 31]
+  at:
+  - 19
+  - 31
   sprite: trainer_ENGINEER
   dir: left
   sight: 3
-  trainer: [ENGINEER, Maeve]
+  trainer:
+  - ENGINEER
+  - Maeve
   intro: Shift-whistle's blowing! Nobody walks the Smokestack Parade past Stacks 1 to 3 without testing their steel!
   after: Clean welds and solid torque — Cogsworth's casting floor is going to respect you.
   field: FACTORY
   story_trainer: ch16
 - type: trainer
   name: Patent Automaton Warden
-  at: [68, 31]
+  at:
+  - 68
+  - 31
   sprite: trainer_SCIENTIST
   dir: left
   sight: 3
-  trainer: [SCIENTIST, Ilkley]
+  trainer:
+  - SCIENTIST
+  - Ilkley
   intro: Stand still. I'm measuring the smoke. You're in the smoke.
   after: Reading's spoiled. Worth it.
   field: FACTORY
   story_trainer: ch16
 - type: trainer
   name: Directorate Inspector Kade
-  at: [96, 31]
+  at:
+  - 96
+  - 31
   sprite: trainer_MERIDIAN_DIRECTORATE
   dir: left
   sight: 3
-  trainer: [MERIDIAN_DIRECTORATE, Penrose]
+  trainer:
+  - MERIDIAN_DIRECTORATE
+  - Penrose
   intro: Papers. ...You're the ferry child. The Director said you'd come. The Director says a lot of things.
   after: Go on. He'll be pleased. He's always pleased.
   field: FACTORY
   story_trainer: ch16
 - type: sign
   name: West Slag Mesa Sign
-  at: [8, 31]
+  at:
+  - 8
+  - 31
   post: false
   text: 'THE SMOKESTACK PARADE (Zenith).
 
     ← The Slag Mesa · ↓ Cogsworth Grand Archway · ↑ Founding Patents Stacks 1-9'
 - type: sign
   name: South Cogsworth Archway Sign
-  at: [57, 60]
+  at:
+  - 57
+  - 60
   post: false
   text: '↓ COGSWORTH FOUNDRY DISTRICT.
 
     Mind the third-shift steam bells.'
 - type: sign
   name: Central Parade Sign
-  at: [58, 31]
+  at:
+  - 58
+  - 31
   post: false
   text: COGSWORTH CEREMONIAL PARADE — One chimney per Founding Patent. Three Shift-Clocks mark the day.
 - type: item
   name: Item IRONBALL
-  at: [14, 17]
+  at:
+  - 14
+  - 17
   item: IRONBALL
 - type: item
   name: Item ASSAULTVEST
-  at: [111, 31]
+  at:
+  - 111
+  - 31
   item: ASSAULTVEST
 - type: item
   name: Hidden NUGGET
-  at: [60, 39]
+  at:
+  - 60
+  - 39
   item: NUGGET
   hidden: true
 - type: event
   name: Galarian Weezing "Clear Air" (chimney mouth)
   pages:
   - commands:
-    - {script: 'pbSEPlay("Anim/Wind8", 60, 70) rescue nil'}
-    - {script: 'Pokemon.play_cry(:WEEZING, 1, 80, 90) rescue nil'}
-    - {wait: 16}
+    - script: pbSEPlay("Anim/Wind8", 60, 70) rescue nil
+    - script: Pokemon.play_cry(:WEEZING, 1, 80, 90) rescue nil
+    - wait: 16
     - if: ((r = pf_event_battle(:CH16_CLEAR_AIR)) == :caught || r == :won)
       then:
-      - selfswitch: [A, true]
+      - selfswitch:
+        - A
+        - true
     trigger: action
     move: fixed
-    graphic: {sprite: Followers/WEEZING_1, dir: down}
+    graphic:
+      sprite: Followers/WEEZING_1
+      dir: down
     step_anime: true
   - commands: []
     trigger: action
     move: fixed
-    cond: {self: A}
+    cond:
+      self: A
     through: true
-  at: [54, 4]
+  at:
+  - 54
+  - 4
   story: ch16
 raw: data/raw/811.npy

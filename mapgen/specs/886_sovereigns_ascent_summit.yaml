@@ -3,14 +3,23 @@ id: 886
 name: Sovereign's Ascent Summit
 bgm: Ingido Plateau
 field: MOUNTAIN
-map_audio: {bgm: Town - Crownhaven, bgs: ''}
-tone: [8, 6, 4, 0]
+map_audio:
+  bgm: Town - Crownhaven
+  bgs: ''
+tone:
+- -4
+- 0
+- 12
+- 4
 metadata:
   Name: Sovereign's Ascent Summit
   Outdoor: true
   ShowArea: true
   Bicycle: true
-  MapPosition: [0, 16, 10]
+  MapPosition:
+  - 0
+  - 16
+  - 10
   BattleBack: mountain
 biome: city
 rubric: true
@@ -18,94 +27,172 @@ tileset: 55
 events:
 - type: sign
   name: Summit Rim Plaque
-  at: [13, 6]
+  at:
+  - 13
+  - 6
   post: false
   text: 'SOVEREIGN''S ASCENT — SUMMIT OVERLOOK.
 
     North Arch: The Coronation Road & Crownhaven  |  South Cave Mouth: Sovereign''s Ascent 2F.'
 - type: sign
   name: Cave Mouth Marker
-  at: [15, 30]
+  at:
+  - 15
+  - 30
   post: false
   text: SOVEREIGN'S ASCENT 2F — Descent back toward Pilgrim's Rest and the Glassfall Scar fracture.
 - type: warp
   name: To Coronation Road 1
-  at: [13, 0]
-  to: {map: 893, x: 52, y: 50, dir: up}
+  at:
+  - 13
+  - 0
+  to:
+    map: 893
+    x: 52
+    y: 50
+    dir: up
   se: Door exit
 - type: warp
   name: To Coronation Road 2
-  at: [14, 0]
-  to: {map: 893, x: 52, y: 50, dir: up}
+  at:
+  - 14
+  - 0
+  to:
+    map: 893
+    x: 52
+    y: 50
+    dir: up
   se: Door exit
 - type: warp
   name: To Coronation Road 3
-  at: [15, 0]
-  to: {map: 893, x: 52, y: 50, dir: up}
+  at:
+  - 15
+  - 0
+  to:
+    map: 893
+    x: 52
+    y: 50
+    dir: up
   se: Door exit
 - type: warp
   name: To Coronation Road 4
-  at: [16, 0]
-  to: {map: 893, x: 52, y: 50, dir: up}
+  at:
+  - 16
+  - 0
+  to:
+    map: 893
+    x: 52
+    y: 50
+    dir: up
   se: Door exit
 - type: warp
   name: To Coronation Road 5
-  at: [17, 0]
-  to: {map: 893, x: 52, y: 50, dir: up}
+  at:
+  - 17
+  - 0
+  to:
+    map: 893
+    x: 52
+    y: 50
+    dir: up
   se: Door exit
 - type: warp
   name: To Coronation Road 6
-  at: [18, 0]
-  to: {map: 893, x: 52, y: 50, dir: up}
+  at:
+  - 18
+  - 0
+  to:
+    map: 893
+    x: 52
+    y: 50
+    dir: up
   se: Door exit
 - type: warp
   name: To Sovereigns Ascent 2F
-  at: [18, 25]
-  to: {map: 885, x: 22, y: 7, dir: down}
+  at:
+  - 18
+  - 25
+  to:
+    map: 885
+    x: 22
+    y: 7
+    dir: down
   se: Door enter
 - type: event
   name: Wardguard Summit Herald
-  at: [19, 3]
+  at:
+  - 19
+  - 3
   pages:
-  - graphic: {sprite: trainer_WARDGUARD, dir: left}
+  - graphic:
+      sprite: trainer_WARDGUARD
+      dir: left
     trigger: action
     move: fixed
     step_anime: false
-    commands: ['Wardguard Herald: Behold Crownhaven''s curtain walls across the caldera clouds! You''ve conquered Sovereign''s Ascent!', 'Wardguard Herald: Step north
-        through the rim arch onto The Coronation Road — every Sovereign in history walked it on foot to the Eighteen Gates.']
+    commands:
+    - 'Wardguard Herald: Behold Crownhaven''s curtain walls across the caldera clouds! You''ve conquered Sovereign''s Ascent!'
+    - 'Wardguard Herald: Step north through the rim arch onto The Coronation Road — every Sovereign in history walked it on
+      foot to the Eighteen Gates.'
 - type: trainer
   name: Trainer(3)
-  at: [17, 19]
+  at:
+  - 17
+  - 19
   sight: 3
   dir: down
   sprite: trainer_COOLTRAINER_F
-  trainer: [LAMP_RUNNER, Tansy]
-  intro: 'Final Challenger Tansy: One last test beneath the open sky! Nobody sets foot on the Coronation Road until they best the Summit Champion!'
+  trainer:
+  - LAMP_RUNNER
+  - Tansy
+  intro: 'Final Challenger Tansy: One last test beneath the open sky! Nobody sets foot on the Coronation Road until they best
+    the Summit Champion!'
   after: 'Final Challenger Tansy: Breathtaking! Walk north — Crownhaven is waiting for you!'
-  rules: ['setBattleRule("field", (defined?(FieldEffects) && FieldEffects.night?) ? :STARLIGHT : :MOUNTAIN)']
+  rules:
+  - 'setBattleRule("field", (defined?(FieldEffects) && FieldEffects.night?) ? :STARLIGHT : :MOUNTAIN)'
 - type: trainer
   name: Trainer(2)
-  at: [25, 10]
+  at:
+  - 25
+  - 10
   sight: 2
   dir: left
   sprite: trainer_COOLTRAINER_M
-  trainer: [COOLCOUPLE, Hjal & Ama, 1]
-  intro: 'Riders Hjal & Ama: We flew ahead from Wyrmrest just to greet the eighteen-seal challenger at the summit! Care for a sky-high exhibition?'
+  trainer:
+  - COOLCOUPLE
+  - Hjal & Ama
+  - 1
+  intro: 'Riders Hjal & Ama: We flew ahead from Wyrmrest just to greet the eighteen-seal challenger at the summit! Care for
+    a sky-high exhibition?'
   after: 'Riders Hjal & Ama: Lady Sigrun was right about you! See you at the Festival stands!'
-  rules: ['setBattleRule("field", (defined?(FieldEffects) && FieldEffects.night?) ? :STARLIGHT : :MOUNTAIN)']
+  rules:
+  - 'setBattleRule("field", (defined?(FieldEffects) && FieldEffects.night?) ? :STARLIGHT : :MOUNTAIN)'
 - type: item
   name: Item Leftovers
-  at: [9, 10]
+  at:
+  - 9
+  - 10
   item: LEFTOVERS
   hidden: false
 - type: item
   name: Item Focus Sash
-  at: [28, 29]
+  at:
+  - 28
+  - 29
   item: FOCUSSASH
   hidden: false
 - type: item
   name: Hidden Sacred Ash
-  at: [29, 10]
+  at:
+  - 29
+  - 10
   item: SACREDASH
   hidden: true
 raw: data/raw/886.npy
+fog:
+  name: prismfall_seamist
+  opacity: 20
+  blend: 1
+  zoom: 160
+  sx: -1
+  sy: 0
