@@ -3874,3 +3874,13 @@ Pollen Puff (Sap Sipper); the Eclipse Arceus Focus Blast→Body Press (Bulletpro
 
 The type rule from section 9 now applies to Wardens 1–14 only. Reuben: "until midway thru act 4... after that all
 bets are off". So the Fairy kingdom keeps its Fairies, and nothing was emptied there. Casual teams are not changed.
+
+**Later the same day: Shedinja is no longer exempt.** Reuben: "yes give it moves that hits shedinja". Shedinja is
+obtainable from 10 badges, so from Ilsa on, 88 more boss Pokémon (Standard and Hard) gained one Fire, Flying, Rock, Ghost
+or Dark attack in place of their weakest slot. The rules for the pick: never a signature move, setup move, priority
+move, hazard, recovery, screen, sleep or status move the set is built on; at least 70 power and 80% accuracy; the same
+physical/special side as the set; teammates don't all get the same answer. Examples: Ilsa's Gothitelle Thunderbolt→Dark
+Pulse, Bastian's Metagross Bullet Punch→Stone Edge, Sigrun's Kommo-o Flash Cannon→Flamethrower, Yrsa's Kingdra Flash
+Cannon→Hurricane. Nine can't learn any such attack at all: Magnezone (Magnus Hard, Hollis ×4) and Ch14 Juno's
+Shiinotic and Lilligant. `run_walls` lists them and does not fail on them; their teammates cover Shedinja. If any of these
+lines reads wrong to you for a character, say which and I'll pick another legal one.

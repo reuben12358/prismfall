@@ -173,7 +173,7 @@ out.each do |f|
   (f["mons"] || []).select { |m| m["no_attacks"] }.each { |m| puts "#{f['label']}: #{m['species']} has no damaging move" }
 end
 # ---- --fix out.json: for each walled boss Pokemon, one legal move swap that leaves no wall but Shedinja --------------
-EXEMPT = %w[SHEDINJA]   # Reuben 2026-12-21: the one exception (a Fernveil reward from 10 badges)
+EXEMPT = %w[]   # Reuben 2026-12-21: Shedinja too ("yes give it moves that hits shedinja")
 KEEP_STATUS = %i[STEALTHROCK SPIKES TOXICSPIKES STICKYWEB RECOVER ROOST SLACKOFF SOFTBOILED MOONLIGHT SYNTHESIS MORNINGSUN
                  SHOREUP WISH STRENGTHSAP REFLECT LIGHTSCREEN AURORAVEIL TRICKROOM TAILWIND DESTINYBOND PROTECT DETECT
                  SPIKYSHIELD KINGSSHIELD BANEFULBUNKER SILKTRAP FAKEOUT FOLLOWME RAGEPOWDER SPORE SLEEPPOWDER
@@ -184,10 +184,12 @@ BAD_NEW = %i[SOLARBEAM SOLARBLADE HYPERBEAM GIGAIMPACT SKYATTACK FOCUSPUNCH EXPL
              FUTURESIGHT DOOMDESIRE BELCH SNORE LASTRESORT SYNCHRONOISE SPITUP FLING NATURALGIFT TRUMPCARD COUNTER MIRRORCOAT
              METALBURST BIDE ENDEAVOR SUPERFANG NATURESMADNESS RUINATION FLY DIG DIVE BOUNCE PHANTOMFORCE SHADOWFORCE
              METEORBEAM SKULLBASH RAZORWIND GEOMANCY STEELBEAM MINDBLOWN UPROAR STEELROLLER RISINGVOLTAGE HIDDENPOWER]
+SELF_DROP = %i[OVERHEAT LEAFSTORM DRACOMETEOR PSYCHOBOOST FLEURCANNON MAKEITRAIN SUPERPOWER HAMMERARM ICEHAMMER]   # a little less
 SIGNATURE = %i[JUDGMENT MULTIATTACK TECHNOBLAST REVELATIONDANCE IVYCUDGEL RAGINGBULL]   # never the slot that gives way
 fix_json = (i = ARGS.index("--fix")) ? ARGS[i + 1] : nil
 if fix_json
   fixes = []
+  team_used = Hash.new(0)                        # a team gets different new moves where it can
   out.each do |f|
     next if f["missing"]
     tr_party = f["teams"].flat_map { |tt, nm, v| GameData::Trainer.get(tt.to_sym, nm, v).to_trainer.party.map { |pk| [[tt, nm, v], pk] } }
@@ -201,10 +203,13 @@ if fix_json
       sp = pk.species_data
       learn = (sp.moves.select { |l, _m| l <= pk.level }.map { |_l, m| m } + sp.tutor_moves + sp.egg_moves).uniq
       have = pk.moves.map(&:id)
-      new_moves = learn.map { |m| GameData::Move.try_get(m) }.compact.select do |mv|
-        mv.category != 2 && !BAD_NEW.include?(mv.id) && !have.include?(mv.id) && mv.power.to_i >= 50 &&
-          (mv.accuracy.to_i == 0 || mv.accuracy.to_i >= 80)
+      pick_from = lambda do |minp|
+        learn.map { |m| GameData::Move.try_get(m) }.compact.select do |mv|
+          mv.category != 2 && !BAD_NEW.include?(mv.id) && !have.include?(mv.id) && mv.power.to_i >= minp &&
+            (mv.accuracy.to_i == 0 || mv.accuracy.to_i >= 80)
+        end
       end
+      new_moves = pick_from.call(70)
       # which slot gives way: a status move that isn't a role (hazards, recovery, screens, Trick Room...), then a damaging
       # move of a type the set already has, then the weakest non-STAB attack, then a setup move, then the weakest STAB
       dmg = have.each_with_index.map { |m, i| [GameData::Move.get(m), i] }
@@ -214,13 +219,15 @@ if fix_json
       dmg.select { |mv, _| mv.category != 2 }.group_by { |mv, _| mv.type }.each do |_t, ms|
         ms.sort_by { |mv, _| val.call(mv) }[0...-1].each { |_mv, i| order << [1, i] } if ms.length > 1
       end
-      dmg.select { |mv, _| mv.category != 2 && !pk.types.include?(mv.type) }.sort_by { |mv, _| val.call(mv) }.each { |_mv, i| order << [2, i] }
+      dmg.select { |mv, _| mv.category != 2 && !pk.types.include?(mv.type) && mv.priority <= 0 }.sort_by { |mv, _| val.call(mv) }.each { |_mv, i| order << [2, i] }
       dmg.each { |mv, i| order << [3, i] if SETUP.include?(mv.id) }
+      dmg.each { |mv, i| order << [3, i] if mv.category != 2 && mv.priority > 0 && !pk.types.include?(mv.type) }
       dmg.select { |mv, _| mv.category != 2 && pk.types.include?(mv.type) }.sort_by { |mv, _| val.call(mv) }.each { |_mv, i| order << [4, i] }
       # first of all: an attack swapped for another of its own type that gets past the wall (Sludge Bomb -> Sludge Wave)
       order = dmg.select { |mv, _| mv.category != 2 }.map { |_mv, i| [-1, i] } + order
       order = order.uniq { |r, i| [r == -1, i] }.reject { |_r, i| SIGNATURE.include?(have[i]) }
-      phys = sp.base_stats[:ATTACK] >= sp.base_stats[:SPECIAL_ATTACK]
+      cats = dmg.map { |mv, _| mv.category }.reject { |c| c == 2 }
+      phys = cats.empty? ? sp.base_stats[:ATTACK] >= sp.base_stats[:SPECIAL_ATTACK] : cats.count(0) * 2 >= cats.length   # the set's own side
       best = nil
       order.each do |rank, slot|
         new_moves.each do |mv|
@@ -230,11 +237,30 @@ if fix_json
           trial.moves[slot] = Pokemon::Move.new(mv.id)
           left = walls_for(trial, f["field"].empty? ? nil : f["field"].to_sym, cands)
           next if left.nil? || !left.empty?
-          score = val.call(mv) * (pk.types.include?(mv.type) ? 1.5 : 1.0) * ((mv.category == 0) == phys ? 1.0 : 0.6)
+          score = val.call(mv) * (pk.types.include?(mv.type) ? 1.5 : 1.0) * ((mv.category == 0) == phys ? 1.0 : 0.6) *
+                  (SELF_DROP.include?(mv.id) ? 0.75 : 1.0) * (0.8**team_used[[team, mv.id]])
           best = [rank, -score, slot, mv.id] if !best || ([rank, -score] <=> best[0, 2]) < 0
         end
         break if best
       end
+      if !best                                   # nothing of 70+ fits: a weaker attack, the same way
+        new_moves = pick_from.call(50)
+        order.each do |rank, slot|
+          new_moves.each do |mv|
+            next if rank == -1 && mv.type != GameData::Move.get(have[slot]).type
+            trial = pk.clone
+            trial.moves = pk.moves.map(&:clone)
+            trial.moves[slot] = Pokemon::Move.new(mv.id)
+            left = walls_for(trial, f["field"].empty? ? nil : f["field"].to_sym, cands)
+            next if left.nil? || !left.empty?
+            score = val.call(mv) * (pk.types.include?(mv.type) ? 1.5 : 1.0) * ((mv.category == 0) == phys ? 1.0 : 0.6) *
+                  (SELF_DROP.include?(mv.id) ? 0.75 : 1.0) * (0.8**team_used[[team, mv.id]])
+            best = [rank, -score, slot, mv.id] if !best || ([rank, -score] <=> best[0, 2]) < 0
+          end
+          break if best
+        end
+      end
+      team_used[[team, best[3]]] += 1 if best
       fixes << { "fight" => f["fight"], "team" => team, "index" => idx[team], "species" => pk.species.to_s,
                  "walls" => w ? w.first(8) : ["(no damaging move)"],
                  "old" => best ? have[best[2]].to_s : nil, "new" => best ? best[3].to_s : nil, "slot" => best && best[2] }
@@ -245,7 +271,19 @@ if fix_json
 end
 missing = out.select { |f| f["missing"] }.map { |f| f["fight"] }
 puts "missing teams: #{missing.join(', ')}" if !missing.empty?
-beyond = out.sum { |f| (f["mons"] || []).count { |m| m["walls"] && !(m["walls"] - %w[SHEDINJA]).empty? } }
-puts "walls: #{walled} of #{total} boss Pokemon have a wall (#{out.length} fights); beyond Shedinja: #{beyond}"
-puts "#{beyond + missing.length} failed (walled boss Pokemon beyond Shedinja, and missing teams)" if beyond > 0 || !missing.empty?
+# a Pokemon whose only wall is Shedinja and that can learn no attack Wonder Guard lets through can't be fixed by its
+# moveset (Magnezone, Kingdra...): listed, not failed; its team carries the answer
+WG_TYPES = %i[FIRE FLYING ROCK GHOST DARK]
+no_answer = lambda do |m|
+  sp = (GameData::Species.get_species_form(m["species"].to_sym, m["form"].to_i) rescue nil)
+  next false if !sp || (m["walls"] - %w[SHEDINJA]).any?
+  learn = (sp.moves.select { |l, _| l <= m["level"] }.map { |_l, mv| mv } + sp.tutor_moves + sp.egg_moves).uniq
+  learn.none? { |mv| (d = GameData::Move.try_get(mv)) && d.category != 2 && WG_TYPES.include?(d.type) && d.power.to_i >= 40 }
+end
+unfixable = []
+out.each { |f| (f["mons"] || []).each { |m| unfixable << "#{f['fight']} #{m['species']}" if m["walls"] && !m["walls"].empty? && no_answer.call(m) } }
+puts "no attack in its learnset gets past Wonder Guard (its team answers Shedinja): #{unfixable.join(', ')}" if !unfixable.empty?
+beyond = out.sum { |f| (f["mons"] || []).count { |m| m["walls"] && !(m["walls"] - EXEMPT).empty? && !no_answer.call(m) } }
+puts "walls: #{walled} of #{total} boss Pokemon have a wall (#{out.length} fights); fixable: #{beyond}"
+puts "#{beyond + missing.length} failed (walled boss Pokemon a move could fix, and missing teams)" if beyond > 0 || !missing.empty?
 File.write(json_out, JSON.pretty_generate(out)) if json_out
