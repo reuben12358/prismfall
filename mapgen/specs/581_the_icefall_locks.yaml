@@ -32,6 +32,7 @@ metadata:
   Weather:
   - Snow
   - 25
+fog: {name: prismfall_seamist, opacity: 22, blend: 1, zoom: 200, sx: -1, sy: 0}
 tone:
 - -8
 - -2
