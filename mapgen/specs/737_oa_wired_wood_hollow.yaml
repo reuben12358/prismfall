@@ -36,3 +36,31 @@ events:
   at: [6, 15]
   item: WISEGLASSES
   name: OA item 3
+- type: event
+  name: RB Wire-Bloom Florges
+  at: [21, 10]
+  pages:
+  - graphic: {sprite: Followers/FLORGES, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:FLORGES, 0) rescue nil'}
+    - Luminous petals drift beside the humming relay cables! A proud Florges rises from its sheltered hollow!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C12_FLORGES)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Gathering a swirl of glowing petals around itself, the Florges drifts gracefully into the upper brambles.
+      - {script: 'pfm_set(:wave_c12_florges)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []

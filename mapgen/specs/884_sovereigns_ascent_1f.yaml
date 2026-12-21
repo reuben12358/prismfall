@@ -129,4 +129,32 @@ events:
   at: [12, 9]
   item: PPUP
   hidden: true
+- type: event
+  name: RB Ascent-Echo Noivern
+  at: [39, 14]
+  pages:
+  - graphic: {sprite: Followers/NOIVERN, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:NOIVERN, 0) rescue nil'}
+    - A thunderous sonic pulse rings through the cavern! A sleek Noivern swoops down from the vault!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C19_NOIVERN)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Echoes fading behind it, the Noivern banks upward into the dark heights of Sovereign's Ascent.
+      - {script: 'pfm_set(:wave_c19_noivern)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
 raw: data/raw/884.npy

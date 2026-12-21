@@ -36,3 +36,31 @@ events:
   at: [7, 16]
   item: ABILITYCAPSULE
   name: OA item 3
+- type: event
+  name: RB Foundry-Gear Klinklang
+  at: [10, 14]
+  pages:
+  - graphic: {sprite: Followers/KLINKLANG, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:KLINKLANG, 0) rescue nil'}
+    - A piercing metallic whine fills the cavern! A spinning Klinklang drops into fighting posture!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C15_KLINKLANG)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Slowing its gears to a steady tick, the Klinklang drifts away through a rusted ventilation chute.
+      - {script: 'pfm_set(:wave_c15_klinklang)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []

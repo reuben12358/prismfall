@@ -29,136 +29,107 @@ tileset: 60
 events:
 - type: warp
   name: Bleed Veil to The Brink 1
-  at:
-  - 0
-  - 25
-  to:
-    map: 832
-    x: 85
-    y: 24
-    dir: left
+  at: [0, 25]
+  to: {map: 832, x: 85, y: 24, dir: left}
   se: Door exit
 - type: warp
   name: Bleed Veil to The Brink 2
-  at:
-  - 0
-  - 26
-  to:
-    map: 832
-    x: 85
-    y: 24
-    dir: left
+  at: [0, 26]
+  to: {map: 832, x: 85, y: 24, dir: left}
   se: Door exit
 - type: warp
   name: Bleed Veil to The Brink 3
-  at:
-  - 0
-  - 27
-  to:
-    map: 832
-    x: 85
-    y: 24
-    dir: left
+  at: [0, 27]
+  to: {map: 832, x: 85, y: 24, dir: left}
   se: Door exit
 - type: warp
   name: Bleed Veil to The Brink 4
-  at:
-  - 0
-  - 28
-  to:
-    map: 832
-    x: 85
-    y: 24
-    dir: left
+  at: [0, 28]
+  to: {map: 832, x: 85, y: 24, dir: left}
   se: Door exit
 - type: warp
   name: Bleed Veil to The Brink 5
-  at:
-  - 0
-  - 29
-  to:
-    map: 832
-    x: 85
-    y: 24
-    dir: left
+  at: [0, 29]
+  to: {map: 832, x: 85, y: 24, dir: left}
   se: Door exit
 - type: event
   name: Glassfall Sliver 5 (Ironbloom Heart)
-  at:
-  - 46
-  - 26
+  at: [46, 26]
   pages:
-  - graphic:
-      sprite: Object ball
-      dir: down
+  - graphic: {sprite: Object ball, dir: down}
     trigger: action
     commands:
-    - script: "if $game_switches[725]\n  pbMessage(_INTL(\"The giant rust-flower's iron petals sway quietly in the Bleed.\"\
-        ))\nelse\n  pbMessage(_INTL(\"At the pulsing heart of the largest forged-iron blossom, hammered petals curl gently\
-        \ around a singing splinter of Glassfall crystal.\"))\n  pfm_item(:GLASSFALL_SLIVER, 1, \"Glassfall Sliver\") if defined?(pfm_item)\n\
-        \  pbReceiveItem(:STARPIECE)\n  $game_switches[725] = true\n  pbMessage(_INTL(\"Recovered Nadir Glassfall Sliver (5/5)\
-        \ (plus a Star Piece) from the heart of Ironbloom!\"))\nend"
-  - if:
-      switch: 725
+    - {script: "if $game_switches[725]\n  pbMessage(_INTL(\"The giant rust-flower's iron petals sway quietly in the Bleed.\"))\nelse\n  pbMessage(_INTL(\"At the pulsing\
+        \ heart of the largest forged-iron blossom, hammered petals curl gently around a singing splinter of Glassfall crystal.\"))\n  pfm_item(:GLASSFALL_SLIVER,\
+        \ 1, \"Glassfall Sliver\") if defined?(pfm_item)\n  pbReceiveItem(:STARPIECE)\n  $game_switches[725] = true\n  pbMessage(_INTL(\"Recovered Nadir Glassfall\
+        \ Sliver (5/5) (plus a Star Piece) from the heart of Ironbloom!\"))\nend"}
+  - if: {switch: 725}
     trigger: action
     through: true
-    commands:
-    - The giant rust-flower's iron petals sway quietly in the Bleed.
+    commands: [The giant rust-flower's iron petals sway quietly in the Bleed.]
 - type: trainer
   name: Researcher Odilon
-  at:
-  - 17
-  - 36
+  at: [17, 36]
   sprite: trainer_PAINTER
   dir: up
   sight: 3
-  trainer:
-  - PAINTER
-  - Odilon
-  - 81
-  intro: They're iron. They're also, measurably, alive. I've stopped writing "impossible" in my notes — I just write "Tuesday"!
-    Care for a field test?
+  trainer: [PAINTER, Odilon, 81]
+  intro: They're iron. They're also, measurably, alive. I've stopped writing "impossible" in my notes — I just write "Tuesday"! Care for a field test?
   after: Remarkable resonance! Take a look at the central blossom across the iron grate — the Bleed is strongest there.
   field: BLEED
 - type: event
   name: Blooming Ferrothorn
-  at:
-  - 43
-  - 29
+  at: [43, 29]
   pages:
-  - graphic:
-      sprite: Followers/FERROTHORN
-      dir: down
+  - graphic: {sprite: Followers/FERROTHORN, dir: down}
     trigger: action
-    commands:
-    - A wild Ferrothorn rests peacefully among the metallic rose-petals, humming in key with Cogsworth's Steel Imprint.
+    commands: ['A wild Ferrothorn rests peacefully among the metallic rose-petals, humming in key with Cogsworth''s Steel Imprint.']
 - type: sign
   name: Ironbloom Conservatory Plaque
-  at:
-  - 11
-  - 25
+  at: [11, 25]
   post: false
-  text: 'IRONBLOOM — Old Gilder Foundry & Botanical Annex (BLEED ZONE). Warning: Steel Imprint saturation extreme. Escape
-    Ropes function normally.'
+  text: 'IRONBLOOM — Old Gilder Foundry & Botanical Annex (BLEED ZONE). Warning: Steel Imprint saturation extreme. Escape Ropes function normally.'
 - type: item
   name: Item 828 IronPlate
-  at:
-  - 32
-  - 14
+  at: [32, 14]
   item: IRONPLATE
 - type: item
   name: Item 828 SyntheticSeed
-  at:
-  - 53
-  - 37
+  at: [53, 37]
   item: SYNTHETICSEED
 - type: item
   name: Hidden 828 MaxRevive
-  at:
-  - 14
-  - 42
+  at: [14, 42]
   item: MAXREVIVE
   hidden: true
+- type: event
+  name: RB Ironbloom Duraludon
+  at: [48, 20]
+  pages:
+  - graphic: {sprite: Followers/DURALUDON, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:DURALUDON, 0) rescue nil'}
+    - Glass-bleed light flashes off alloy plates! A towering Duraludon steps out of the Ironbloom scrub!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C16_DURALUDON)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Its metallic frame ringing softly in the wind, the Duraludon strides away across the ridge.
+      - {script: 'pfm_set(:wave_c16_duraludon)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
 raw: data/raw/828.npy
 size:
 - 66

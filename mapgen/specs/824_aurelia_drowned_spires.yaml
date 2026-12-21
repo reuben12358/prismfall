@@ -292,6 +292,34 @@ events:
     cond:
       var: [STORY_CHAPTER, 16]
   story: puzzle_boxes
+- type: event
+  name: RB Spire-Anchor Dhelmise
+  at: [64, 48]
+  pages:
+  - graphic: {sprite: Followers/DHELMISE, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:DHELMISE, 0) rescue nil'}
+    - Heavy iron groans against the flooded spires! A massive Dhelmise heaves its anchor-blade toward you!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C16_DHELMISE)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Its ghostly kelp unwinding from the rubble, the Dhelmise drifts silently into the deeper abyss.
+      - {script: 'pfm_set(:wave_c16_dhelmise)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
 raw: data/raw/824.npy
 size:
 - 76

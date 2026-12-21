@@ -295,6 +295,34 @@ events:
     cond:
       var: [STORY_CHAPTER, 16]
   story: puzzle_boxes
+- type: event
+  name: RB Air-Hall Seismitoad
+  at: [11, 13]
+  pages:
+  - graphic: {sprite: Followers/SEISMITOAD, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:SEISMITOAD, 0) rescue nil'}
+    - Rings shudder across the dark water as a huge Seismitoad pounds the damp stone of the air halls!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C16_SEISMITOAD)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - With one last low thrum, the Seismitoad splashes back into the dark drainage cistern.
+      - {script: 'pfm_set(:wave_c16_seismitoad)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
 raw: data/raw/825.npy
 size:
 - 48

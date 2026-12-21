@@ -36,3 +36,31 @@ events:
   at: [19, 9]
   item: DRAGONFANG
   name: OA item 3
+- type: event
+  name: RB Hoard-Lord Skwovet
+  at: [12, 9]
+  pages:
+  - graphic: {sprite: Followers/SKWOVET, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:SKWOVET, 0) rescue nil'}
+    - A bristling Skwovet scrambles down from its heap of acorns, refusing to share a single inch of the hollow!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C01_SKWOVET)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Dropping a half-eaten berry, the Skwovet chitters indignantly and darts into the hollow's dark rafters.
+      - {script: 'pfm_set(:wave_c01_skwovet)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []

@@ -464,4 +464,32 @@ events:
     cond:
       var: [STORY_CHAPTER, 13]
   story: optional_areas
+- type: event
+  name: RB Geode-Crusher Tyranitar
+  at: [26, 12]
+  pages:
+  - graphic: {sprite: Followers/TYRANITAR, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:TYRANITAR, 0) rescue nil'}
+    - Crystal pillars tremble underfoot! A scarred Tyranitar stomps forward, claiming the geode vault!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C13_TYRANITAR)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - With a final rumbling growl that shakes loose dust, the Tyranitar retreats into a deeper crystal shaft.
+      - {script: 'pfm_set(:wave_c13_tyranitar)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
 raw: data/raw/765.npy

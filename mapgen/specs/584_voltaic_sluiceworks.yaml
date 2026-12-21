@@ -179,3 +179,31 @@ events:
     cond:
       var: [STORY_CHAPTER, 4]
   story: optional_areas
+- type: event
+  name: RB Sluice-Coil Eelektross
+  at: [15, 11]
+  pages:
+  - graphic: {sprite: Followers/EELEKTROSS, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:EELEKTROSS, 0) rescue nil'}
+    - Sparks hiss down the rusted conduits! A huge Eelektross coils out of the dark sluiceway!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C04_EELEKTROSS)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Crackling softly, the Eelektross releases the iron grating and glides back into the flooded turbine channel.
+      - {script: 'pfm_set(:wave_c04_eelektross)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []

@@ -36,3 +36,31 @@ events:
   at: [20, 9]
   item: ABILITYCAPSULE
   name: OA item 3
+- type: event
+  name: RB Brass-Coil Sandaconda
+  at: [14, 11]
+  pages:
+  - graphic: {sprite: Followers/SANDACONDA, dir: left}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:SANDACONDA, 0) rescue nil'}
+    - Dry sand rains from the ceiling as a massive Sandaconda uncoils right across the rootway floor!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C05_SANDACONDA)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Hissing through a veil of blown grit, the Sandaconda burrows down through the sandstone seam.
+      - {script: 'pfm_set(:wave_c05_sandaconda)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []

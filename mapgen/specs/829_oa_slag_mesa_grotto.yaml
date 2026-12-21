@@ -36,3 +36,31 @@ events:
   at: [25, 13]
   item: MAGNET
   name: OA item 3
+- type: event
+  name: RB Cinder-Maw Hippowdon
+  at: [7, 14]
+  pages:
+  - graphic: {sprite: Followers/HIPPOWDON, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:HIPPOWDON, 0) rescue nil'}
+    - Black grit erupts from the floor as a colossal Hippowdon surges out of the slag grotto trench!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C15_HIPPOWDON)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Snorting a last plume of warm dust, the Hippowdon sinks calmly back beneath the slag bed.
+      - {script: 'pfm_set(:wave_c15_hippowdon)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []

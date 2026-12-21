@@ -36,3 +36,31 @@ events:
   at: [11, 8]
   item: SHARPBEAK
   name: OA item 3
+- type: event
+  name: RB Noonless Chandelure
+  at: [8, 12]
+  pages:
+  - graphic: {sprite: Followers/CHANDELURE, dir: left}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:CHANDELURE, 0) rescue nil'}
+    - Pale ghost-fire surges overhead! A gleaming Chandelure swoops down from the shade grotto ceiling!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C15_CHANDELURE)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Its flames shrinking to quiet violet sparks, the Chandelure floats high into the darkened rafters.
+      - {script: 'pfm_set(:wave_c15_chandelure)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []

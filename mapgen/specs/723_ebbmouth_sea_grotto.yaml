@@ -319,4 +319,32 @@ events:
   at: [30, 10]
   item: BIGPEARL
   hidden: true
+- type: event
+  name: RB Tide-Psalm Lapras
+  at: [16, 19]
+  pages:
+  - graphic: {sprite: Followers/LAPRAS, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:LAPRAS, 0) rescue nil'}
+    - A deep, echoing chord rolls through the sea grotto as a frost-scarred Lapras glides to the rocky shelf!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C11_LAPRAS)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Answering your victory with one clear, low note, the Lapras slips beneath the icy tide.
+      - {script: 'pfm_set(:wave_c11_lapras)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
 raw: data/raw/723.npy

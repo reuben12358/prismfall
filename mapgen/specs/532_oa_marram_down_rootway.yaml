@@ -36,3 +36,31 @@ events:
   at: [10, 10]
   item: ICESTONE
   name: OA item 3
+- type: event
+  name: RB Hearth-Root Fidough
+  at: [12, 11]
+  pages:
+  - graphic: {sprite: Followers/FIDOUGH, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:FIDOUGH, 0) rescue nil'}
+    - A stout, golden Fidough plants itself over a stash of wild berries and barks a sharp warning!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C01_FIDOUGH)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Satisfied you mean no harm to its cache, the Fidough trots off into a narrow root tunnel.
+      - {script: 'pfm_set(:wave_c01_fidough)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []

@@ -36,3 +36,31 @@ events:
   at: [5, 14]
   item: DUSKSTONE
   name: OA item 3
+- type: event
+  name: RB Wraith-Wing Mandibuzz
+  at: [9, 14]
+  pages:
+  - graphic: {sprite: Followers/MANDIBUZZ, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:MANDIBUZZ, 0) rescue nil'}
+    - Bone ornaments rattle in the draft as a large Mandibuzz drops from a crag to block the wraith den!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C15_MANDIBUZZ)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Banking on a sharp updraft, the Mandibuzz wheels away through an upper cleft in the rock.
+      - {script: 'pfm_set(:wave_c15_mandibuzz)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []

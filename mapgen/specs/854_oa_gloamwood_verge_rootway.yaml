@@ -36,3 +36,31 @@ events:
   at: [9, 9]
   item: QUICKCLAW
   name: OA item 3
+- type: event
+  name: RB Gloam-Plume Togekiss
+  at: [9, 11]
+  pages:
+  - graphic: {sprite: Followers/TOGEKISS, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:TOGEKISS, 0) rescue nil'}
+    - Warm silver light breaks the gloom as a radiant Togekiss swoops down to test your strength!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C17_TOGEKISS)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Circling overhead with a gentle chime, the Togekiss glides away through the high root arches.
+      - {script: 'pfm_set(:wave_c17_togekiss)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []

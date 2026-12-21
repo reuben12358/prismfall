@@ -36,3 +36,31 @@ events:
   at: [26, 8]
   item: NEVERMELTICE
   name: OA item 3
+- type: event
+  name: RB Silence-Witch Hatterene
+  at: [24, 9]
+  pages:
+  - graphic: {sprite: Followers/HATTERENE, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:HATTERENE, 0) rescue nil'}
+    - A heavy hush falls over the den! A furious Hatterene turns toward your footsteps, aura crackling!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C17_HATTERENE)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Its crackling aura fading, the Hatterene retreats quietly into the innermost shadows of the den.
+      - {script: 'pfm_set(:wave_c17_hatterene)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []

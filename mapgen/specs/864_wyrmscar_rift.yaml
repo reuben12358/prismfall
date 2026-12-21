@@ -298,4 +298,32 @@ events:
     cond:
       var: [STORY_CHAPTER, 18]
   story: optional_areas
+- type: event
+  name: RB Wyrmscar Garchomp
+  at: [16, 11]
+  pages:
+  - graphic: {sprite: Followers/GARCHOMP, dir: left}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:GARCHOMP, 0) rescue nil'}
+    - Dust whips through the rift! A razor-finned Garchomp charges forward at blistering speed!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C18_GARCHOMP)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Letting out a sharp battle cry, the Garchomp rockets up the jagged rift wall and disappears.
+      - {script: 'pfm_set(:wave_c18_garchomp)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
 raw: data/raw/864.npy

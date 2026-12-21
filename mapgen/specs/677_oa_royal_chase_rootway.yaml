@@ -36,3 +36,31 @@ events:
   at: [16, 12]
   item: METALCOAT
   name: OA item 3
+- type: event
+  name: RB Briar-Horn Gogoat
+  at: [27, 17]
+  pages:
+  - graphic: {sprite: Followers/GOGOAT, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:GOGOAT, 0) rescue nil'}
+    - Heavy hooves strike the flagstone! A weathered Gogoat lowers its mossy horns to bar the rootway!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C09_GOGOAT)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Giving a single approving snort, the Gogoat leaps effortlessly up the mossy terrace and out of sight.
+      - {script: 'pfm_set(:wave_c09_gogoat)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []

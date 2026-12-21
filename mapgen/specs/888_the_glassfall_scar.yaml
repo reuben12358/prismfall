@@ -133,4 +133,32 @@ events:
   at: [10, 14]
   item: COMETSHARD
   hidden: true
+- type: event
+  name: RB Glassfall Milotic
+  at: [11, 30]
+  pages:
+  - graphic: {sprite: Followers/MILOTIC, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:MILOTIC, 0) rescue nil'}
+    - Prismatic ripples spread across the scarred pool as a luminous Milotic rises to challenge you!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C19_MILOTIC)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Diving smoothly in a trail of silver foam, the Milotic returns to the quiet depths of the Scar.
+      - {script: 'pfm_set(:wave_c19_milotic)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
 raw: data/raw/888.npy

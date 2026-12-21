@@ -36,3 +36,31 @@ events:
   at: [23, 7]
   item: ICESTONE
   name: OA item 3
+- type: event
+  name: RB Slag-Core Magnezone
+  at: [10, 12]
+  pages:
+  - graphic: {sprite: Followers/MAGNEZONE, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:MAGNEZONE, 0) rescue nil'}
+    - Iron dust lifts off the ground! A humming Magnezone locks its crimson optic squarely onto you!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C15_MAGNEZONE)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Its magnetic hum subsiding, the Magnezone hovers away down an ore-lined side drift.
+      - {script: 'pfm_set(:wave_c15_magnezone)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []

@@ -36,3 +36,31 @@ events:
   at: [18, 7]
   item: SHINYSTONE
   name: OA item 3
+- type: event
+  name: RB Heartwood Arboliva
+  at: [13, 10]
+  pages:
+  - graphic: {sprite: Followers/ARBOLIVA, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:ARBOLIVA, 0) rescue nil'}
+    - Silver leaves rustle in the still cavern air as a regal Arboliva spreads its boughs across the path!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C10_ARBOLIVA)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Dipping its leafy crown once in quiet acknowledgment, the Arboliva withdraws among the ancient roots.
+      - {script: 'pfm_set(:wave_c10_arboliva)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []

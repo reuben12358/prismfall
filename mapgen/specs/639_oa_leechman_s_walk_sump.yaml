@@ -36,3 +36,31 @@ events:
   at: [13, 10]
   item: WATERSTONE
   name: OA item 3
+- type: event
+  name: RB Sump-Stalker Toedscruel
+  at: [19, 14]
+  pages:
+  - graphic: {sprite: Followers/TOEDSCRUEL, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:TOEDSCRUEL, 0) rescue nil'}
+    - Pale tendrils snap taut across the mire! A towering Toedscruel charges through the sump mist!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C07_TOEDSCRUEL)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Shaking off a cloud of spores, the Toedscruel retreats silently into the damp mushroom hollows.
+      - {script: 'pfm_set(:wave_c07_toedscruel)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []

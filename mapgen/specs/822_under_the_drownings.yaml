@@ -136,6 +136,34 @@ events:
   at: [10, 41]
   item: WATERSTONE
   hidden: true
+- type: event
+  name: RB Abyss-Current Kingdra
+  at: [48, 22]
+  pages:
+  - graphic: {sprite: Followers/KINGDRA, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:KINGDRA, 0) rescue nil'}
+    - The sunken currents twist violently! A proud Kingdra surges out of the drowned archway ahead!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C16_KINGDRA)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Riding a sudden deep-sea eddy, the Kingdra glides smoothly away between the sunken columns.
+      - {script: 'pfm_set(:wave_c16_kingdra)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
 raw: data/raw/822.npy
 size:
 - 66

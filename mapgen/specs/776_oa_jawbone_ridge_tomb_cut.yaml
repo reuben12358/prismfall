@@ -35,3 +35,31 @@ events:
   at: [18, 9]
   item: POISONBARB
   name: OA item 3
+- type: event
+  name: RB Tomb-Breaker Rhyperior
+  at: [13, 10]
+  pages:
+  - graphic: {sprite: Followers/RHYPERIOR, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:RHYPERIOR, 0) rescue nil'}
+    - Sparks leap as a massive Rhyperior slams its gauntlets together in the middle of the tomb cut!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C14_RHYPERIOR)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Pounding its chest once, the Rhyperior backs into the dark quarry tunnel, yielding the chamber.
+      - {script: 'pfm_set(:wave_c14_rhyperior)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []

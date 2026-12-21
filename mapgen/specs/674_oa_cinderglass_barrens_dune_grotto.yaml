@@ -35,3 +35,31 @@ events:
   at: [9, 14]
   item: BLACKBELT
   name: OA item 3
+- type: event
+  name: RB Kiln-Back Centiskorch
+  at: [24, 13]
+  pages:
+  - graphic: {sprite: Followers/CENTISKORCH, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:CENTISKORCH, 0) rescue nil'}
+    - Heat-haze ripples over the dark sand! A blazing Centiskorch rears up from the basalt trench!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C08_CENTISKORCH)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Its heated belly-plates cooling, the Centiskorch slithers swiftly down a glowing vent fissure.
+      - {script: 'pfm_set(:wave_c08_centiskorch)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []

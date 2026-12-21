@@ -41,3 +41,31 @@ events:
   at: [21, 11]
   item: MYSTICWATER
   name: OA item 3
+- type: event
+  name: RB Velmoran Kricketune
+  at: [19, 12]
+  pages:
+  - graphic: {sprite: Followers/KRICKETUNE_1, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:KRICKETUNE, 1) rescue nil'}
+    - A brass-shelled Velmoran Kricketune scrapes its forelegs together, filling the burrow with a ringing challenge!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C01_KRICKETUNE)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Its cadence broken, the Velmoran Kricketune hums a low retreat and slips deeper into the roots.
+      - {script: 'pfm_set(:wave_c01_kricketune)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []

@@ -665,4 +665,32 @@ events:
     cond:
       var: [STORY_CHAPTER, 17]
   story: optional_areas
+- type: event
+  name: RB Lightless Hydreigon
+  at: [38, 22]
+  pages:
+  - graphic: {sprite: Followers/HYDREIGON, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:HYDREIGON, 0) rescue nil'}
+    - Six glowing eyes flare in the dark crystal vault! A ferocious Hydreigon dives straight at you!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C17_HYDREIGON)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Snarling across all three heads, the Hydreigon beats back into the high crystal chasms.
+      - {script: 'pfm_set(:wave_c17_hydreigon)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
 raw: data/raw/844.npy

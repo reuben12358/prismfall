@@ -211,4 +211,32 @@ events:
   at: [38, 14]
   item: STARPIECE
   hidden: true
+- type: event
+  name: RB Sovereign-Guard Dragonite
+  at: [25, 20]
+  pages:
+  - graphic: {sprite: Followers/DRAGONITE, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:DRAGONITE, 0) rescue nil'}
+    - A powerful Dragonite descends onto the stair landing, testing every challenger bound for the summit!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C19_DRAGONITE)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Nodding with calm approval, the Dragonite lifts off cleanly and clears the ascent ahead.
+      - {script: 'pfm_set(:wave_c19_dragonite)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
 raw: data/raw/885.npy

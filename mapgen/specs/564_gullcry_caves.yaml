@@ -367,3 +367,31 @@ events:
     cond:
       var: [STORY_CHAPTER, 3]
   story: optional_areas
+- type: event
+  name: RB Riptide Floatzel
+  at: [34, 17]
+  pages:
+  - graphic: {sprite: Followers/FLOATZEL, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:FLOATZEL, 0) rescue nil'}
+    - Spray erupts from the cavern pool as a muscular Floatzel surges onto the rock ledge, fangs bared!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C03_FLOATZEL)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Its momentum spent, the Floatzel dives cleanly beneath the tide-pool and vanishes toward the sea.
+      - {script: 'pfm_set(:wave_c03_floatzel)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []

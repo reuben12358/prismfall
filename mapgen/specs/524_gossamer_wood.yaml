@@ -1219,3 +1219,31 @@ events:
     cond:
       var: [STORY_CHAPTER, 2]
   story: optional_areas
+- type: event
+  name: RB Sun-Loom Volcarona
+  at: [69, 13]
+  pages:
+  - graphic: {sprite: Followers/VOLCARONA, dir: left}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:VOLCARONA, 0) rescue nil'}
+    - Embers drift through the silk boughs as a towering Volcarona descends, its six wings blazing like lanterns!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C02_VOLCARONA)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - With a shower of cooling golden scales, the Volcarona rises smoothly above the high canopy.
+      - {script: 'pfm_set(:wave_c02_volcarona)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []

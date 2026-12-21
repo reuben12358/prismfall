@@ -36,3 +36,31 @@ events:
   at: [13, 17]
   item: LEAFSTONE
   name: OA item 3
+- type: event
+  name: RB Fernhole Dachsbun
+  at: [9, 14]
+  pages:
+  - graphic: {sprite: Followers/DACHSBUN, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:DACHSBUN, 0) rescue nil'}
+    - The scent of warm spice cuts the damp fern air as a fierce Dachsbun bounds out to guard its den!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C02_DACHSBUN)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Ears flattened in grudging respect, the Dachsbun pads back into the warm shadows of the fernhole.
+      - {script: 'pfm_set(:wave_c02_dachsbun)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []

@@ -36,3 +36,31 @@ events:
   at: [4, 16]
   item: THUNDERSTONE
   name: OA item 3
+- type: event
+  name: RB Mirror-Warden Dusknoir
+  at: [13, 9]
+  pages:
+  - graphic: {sprite: Followers/DUSKNOIR, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:DUSKNOIR, 0) rescue nil'}
+    - The air turns freezing near the glass wall! A silent Dusknoir drifts straight out of the mirror shadows!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C15_DUSKNOIR)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Its single red eye dimming, the Dusknoir folds back into the cold reflections of the den.
+      - {script: 'pfm_set(:wave_c15_dusknoir)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []

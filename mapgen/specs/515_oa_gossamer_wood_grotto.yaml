@@ -36,3 +36,31 @@ events:
   at: [21, 7]
   item: SILVERPOWDER
   name: OA item 3
+- type: event
+  name: RB Grotto-King Greedent
+  at: [26, 14]
+  pages:
+  - graphic: {sprite: Followers/GREEDENT, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:GREEDENT, 0) rescue nil'}
+    - A scarred Greedent thumps its chest atop the mossy stone, guarding the grotto like a tiny tyrant!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C02_GREEDENT)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Huffing loudly, the Greedent scoops up its stray berries and waddles out of sight behind the rocks.
+      - {script: 'pfm_set(:wave_c02_greedent)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []

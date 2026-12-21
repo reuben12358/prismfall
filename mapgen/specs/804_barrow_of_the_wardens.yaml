@@ -574,4 +574,32 @@ events:
     cond:
       var: [STORY_CHAPTER, 15]
   story: optional_areas
+- type: event
+  name: RB Barrow-Shade Crobat
+  at: [34, 30]
+  pages:
+  - graphic: {sprite: Followers/CROBAT, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:CROBAT, 0) rescue nil'}
+    - Four wings slice past the barrow torches without a sound! A fierce Crobat swoops down to attack!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C15_CROBAT)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Wheeling high above the ancient cairns, the Crobat vanishes into the vaulted darkness.
+      - {script: 'pfm_set(:wave_c15_crobat)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
 raw: data/raw/804.npy

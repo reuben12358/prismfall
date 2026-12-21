@@ -36,3 +36,31 @@ events:
   at: [8, 10]
   item: QUICKCLAW
   name: OA item 3
+- type: event
+  name: RB Blindwater Obstagoon
+  at: [12, 10]
+  pages:
+  - graphic: {sprite: Followers/OBSTAGOON, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:OBSTAGOON, 0) rescue nil'}
+    - A scarred Obstagoon plants itself across the path, arms crossed and roaring a challenge!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C17_OBSTAGOON)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Grinning with grudging respect, the Obstagoon steps aside and lopes back into the dark ferns.
+      - {script: 'pfm_set(:wave_c17_obstagoon)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []

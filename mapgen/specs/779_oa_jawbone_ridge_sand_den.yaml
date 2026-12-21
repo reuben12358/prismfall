@@ -35,3 +35,31 @@ events:
   at: [20, 13]
   item: MOONSTONE
   name: OA item 3
+- type: event
+  name: RB Jawbone Kommo-o
+  at: [21, 17]
+  pages:
+  - graphic: {sprite: Followers/KOMMOO, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:KOMMOO, 0) rescue nil'}
+    - Armored scales chime like struck bronze! A fierce Kommo-o steps into the sand den, demanding a battle!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C14_KOMMOO)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Clashing its forearm scales once in respect, the Kommo-o turns and strides back into the ridge caves.
+      - {script: 'pfm_set(:wave_c14_kommoo)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []

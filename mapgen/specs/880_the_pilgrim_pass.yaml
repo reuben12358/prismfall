@@ -622,4 +622,32 @@ events:
   to: {map: 634, x: 2, y: 42, dir: right}
   se: Door exit
   story: door_fixes
+- type: event
+  name: RB Pilgrim-Tusk Mamoswine
+  at: [55, 10]
+  pages:
+  - graphic: {sprite: Followers/MAMOSWINE, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:MAMOSWINE, 0) rescue nil'}
+    - The mountain stone shudders! A colossal Mamoswine lowers its frost-rimmed tusks across Pilgrim Pass!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C20_MAMOSWINE)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Snorting a plume of white steam, the Mamoswine lumbers off onto an upper snow-shelf.
+      - {script: 'pfm_set(:wave_c20_mamoswine)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
 raw: data/raw/880.npy

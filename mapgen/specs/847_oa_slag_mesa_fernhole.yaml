@@ -36,3 +36,31 @@ events:
   at: [8, 12]
   item: LEAFSTONE
   name: OA item 3
+- type: event
+  name: RB Slag-Jaw Krookodile
+  at: [10, 11]
+  pages:
+  - graphic: {sprite: Followers/KROOKODILE, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:KROOKODILE, 0) rescue nil'}
+    - Claws scrape stone in the dark! A territorial Krookodile lunges out from behind the fernhole rocks!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C15_KROOKODILE)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Snapping its jaws once in frustration, the Krookodile slinks back into the deep shale tunnels.
+      - {script: 'pfm_set(:wave_c15_krookodile)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []

@@ -634,3 +634,31 @@ events:
     cond:
       var: [STORY_CHAPTER, 6]
   story: optional_areas
+- type: event
+  name: RB Ossuary Coalossal
+  at: [23, 19]
+  pages:
+  - graphic: {sprite: Followers/COALOSSAL, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:COALOSSAL, 0) rescue nil'}
+    - Cold kiln-ash flares orange! A hulking Coalossal heaves itself upright from the ossuary stones!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C06_COALOSSAL)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Its glowing coals dimming to dull ember, the Coalossal rumbles back into the deep kiln-shafts.
+      - {script: 'pfm_set(:wave_c06_coalossal)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []

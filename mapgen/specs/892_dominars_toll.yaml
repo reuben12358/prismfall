@@ -345,4 +345,32 @@ events:
   to: {map: 880, x: 108, y: 49, dir: left}
   se: Door exit
   story: door_fixes
+- type: event
+  name: RB Toll-Bastion Aggron
+  at: [79, 20]
+  pages:
+  - graphic: {sprite: Followers/AGGRON, dir: down}
+    trigger: action
+    step: true
+    move: fixed
+    commands:
+    - {script: 'Pokemon.play_cry(:AGGRON, 0) rescue nil'}
+    - Steel armor rings against the cliff! A battle-scarred Aggron steps across Dominar's Toll to bar the way!
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C20_AGGRON)'}
+    - if: $game_variables[1] == 1
+      then:
+      - move:
+          who: 0
+          route:
+          - through_on
+          - jump: [0, -1]
+          - {opacity: 0}
+          wait: true
+      - Yielding the mountain road with a deep rumble, the Aggron withdraws to its rocky overlook.
+      - {script: 'pfm_set(:wave_c20_aggron)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
 raw: data/raw/892.npy
