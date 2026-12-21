@@ -2,8 +2,8 @@
 
 ## Verified Repo State
 - **Updated:** 2026-12-21
-- **Verified `prismfall` `origin/main` SHA:** `20396e9` (Skip-Safe Polish Wave: OPT-2/3/4/5) on top of `35763d5` (Claude Shedinja boss coverage), `ddfde49`, `01ef7ac` (Sprint 2 Art: 80/80 QA PASS), `cb6ea8c` (Sprint 1 Sync/Doors/Voice), `d58e1b2` (Smart Chat Rotation), `36b7525`, `3fc6c94`
-- **Verified `prismfall-play` `gh-pages` SHA:** `69ade35` — **Full World Web Playtest Edition** live at `https://reuben12358.github.io/prismfall-play/` (`22,201` files, `296.6 MiB`, 4 chunks, `sha=8d55b44aaafd85e5`, headless Chromium WASM booted to Title Screen with **0 Ruby errors**; built from `01ef7ac` — rebuild whenever Reuben wants `20396e9` + `35763d5` live on web)
+- **Verified `prismfall` `origin/main` SHA:** `cdf5559` (Claude Boss AI) on top of `cfdb9cf`, `20396e9` (Skip-Safe Polish Wave: OPT-2/3/4/5), `35763d5` (Claude Shedinja boss coverage), `01ef7ac` (Sprint 2 Art: 80/80 QA PASS), `cb6ea8c` (Sprint 1 Sync/Doors/Voice)
+- **Verified `prismfall-play` `gh-pages` SHA:** `04106bc` — **Full World Web Playtest Edition** live at `https://reuben12358.github.io/prismfall-play/` (`22,201` files, `296.6 MiB`, 4 chunks, `sha=3ce861474e1b7771`, synced to `cdf5559` with OPT-2/3/4/5 + Claude Boss AI + 41 updated boss trainers, headless Chromium WASM booted to Title Screen with **0 Ruby errors** & QA PASS)
 - **Local/VM uncommitted state:** Clean after push via `/home/antigravity/pf_wt`
 
 ## Active Milestone
