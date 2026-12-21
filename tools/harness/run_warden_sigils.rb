@@ -2,8 +2,9 @@
 # Prismfall Bosses - headless test of the Warden sigils (104_Boss_HardWardens.rb, 2026-12-11)
 #   PRISM_RUN_DIR=<private run copy> ruby tools/harness/run_warden_sigils.rb
 # On Hard every Warden's ace is a 2-bar boss whose break does that Warden's own thing; Brann (locked) keeps the
-# generic resolve; Standard and Casual are unchanged. Three gym fights are played through on Hard (the player's
-# Mewtwo knocks out the team, then breaks the ace's bar) and the rest are checked as data.
+# generic resolve. Since 2026-12-21 the sigil aces are Standard's too from Gym 5 on (Act I's Tamsin, Marisol and Rook
+# stay Hard-only; their Standard last stand keeps its effect); Casual has none. Three gym fights are played through
+# on Hard (the player's Mewtwo knocks out the team, then breaks the ace's bar) and the rest are checked as data.
 #===============================================================================
 require "fileutils"
 load File.join(__dir__, "boot.rb")
@@ -37,7 +38,14 @@ check("Brann's rule is unchanged (WARDEN_ACE_2BAR, Hard, v0/v100)", brann && bra
 tr = Struct.new(:trainer_type, :name)
 Prismfall.set_difficulty(:STANDARD)
 std = S::WARDENS.select { |t, n, _l, _e| r = B.trainer_rules["HARD_#{n.upcase}".to_sym]; r[:condition].call(tr.new(t, n)) }
-check("on Standard no sigil applies", std.empty?, std.map { |w| w[1] }.inspect)
+want = S::WARDENS.map { |w| w[1] } - S::ACT1_WARDENS
+check("on Standard the sigil applies from Gym 5 on, not to Act I's Tamsin, Marisol and Rook (#{want.size})",
+      std.map { |w| w[1] } == want, std.map { |w| w[1] }.inspect)
+Prismfall.set_difficulty(:CASUAL)
+cas = S::WARDENS.select { |t, n, _l, _e| r = B.trainer_rules["HARD_#{n.upcase}".to_sym]; r[:condition].call(tr.new(t, n)) }
+check("on Casual no sigil applies", cas.empty?, cas.map { |w| w[1] }.inspect)
+juno = B.trainer_rules[:HARD_JUNO]
+check("Juno's rule names her gym team (versions 30-32, Hard 130-132)", juno && juno[:versions] == [30, 31, 32, 130, 131, 132], juno && juno[:versions].inspect)
 
 section("2. Played through on Hard")
 def mewtwo
@@ -107,7 +115,9 @@ check("Marisol on Standard: her last Pokemon gets her line, and the rain",
       log.text.include?("Union rule") && rows.last && [:Rain, :HeavyRain].include?(rows.last[1]), rows.last(2).inspect)
 check("...and no second bar on Standard", rows.none? { |x| x[0] }, rows.last(2).inspect)
 r, log, rows = gym(:LEADER_SAHAR, "Sahar", difficulty: :STANDARD) { |bt, _f, _m| bt.pbWeather }
-check("Sahar on Hard gets the sigil, on Standard the last stand (no second bar)", rows.none? { |x| x[0] } && log.text.include?("buried worse than you"), "")
+check("Sahar on Standard: her last stand's line, then a second bar whose break brings the sandstorm",
+      log.text.include?("buried worse than you") && r && r[1] == :Sandstorm && log.text.include?("dunes up off the floor"),
+      rows.last(3).inspect)
 
 section("3b. Act I: no shields in trainer fights (Prologue-Ch5, Gyms 1-3)")
 r, log, rows = gym(:LEADER_MARISOL, "Marisol", :THUNDERBOLT, badges: 2) { |bt, _f, _m| bt.pbWeather }
@@ -130,6 +140,23 @@ section("5. The Hollow's flickers")
 r, log, rows = gym(:HOLLOW_THISTLE, "Thistle", difficulty: :STANDARD) { |bt, _f, _m| bt.respond_to?(:field_id) ? bt.field_id : nil }
 check("Thistle at the pylon: her third Pokemon cuts the line and the Bleed comes through for a round",
       log.text.include?("slashes the pylon's feed line") && log.text.include?("SILKWOOD -> BLEED"), log.text[-300..].to_s)
+
+section("5. The story's rivals and villains: their aces are bosses from Act II on (126_Boss_StoryAces.rb)")
+SA = Prismfall::Bosses::StoryAces
+rule_for = lambda do |type, name, v|
+  B.trainer_rules.values.find { |r| r[:trainer_type] == type && r[:name] == name && r[:versions].include?(v) }
+end
+missing = SA::FIGHTS.flat_map { |t, n, vs| vs.map { |v| [t, n, v] } }.reject { |t, n, v| GameData::Trainer.exists?(t, n, v) && GameData::Trainer.exists?(t, n, v + 100) }
+check("every story fight named has its Standard and Hard team in trainers.txt (#{SA::FIGHTS.sum { |f| f[2].size }} fights)",
+      missing.empty?, missing.inspect)
+act1 = [[:RIVAL_REID, "Reid", 1], [:RIVAL_REID, "Reid", 2], [:RIVAL_TESSA, "Tessa", 1], [:RIVAL_JUNO, "Juno", 5],
+        [:FIXER_VEX, "Vex", 1], [:FIXER_ILANA, "Ilana", 1], [:FIXER_VEX, "Vex", 2]]
+check("Act I's story fights have no boss ace", act1.none? { |t, n, v| rule_for.call(t, n, v) }, act1.select { |t, n, v| rule_for.call(t, n, v) }.inspect)
+r, log, rows = gym(:RIVAL_ROMAN, "Roman", difficulty: :STANDARD, version: 1) { |bt, f, _m| f.stages[:SPEED] }
+check("Roman's Ch5 ace on Standard: a second bar; the break lifts its Speed",
+      r && r[1].to_i >= 1 && log.text.include?("shield shattered") && log.text.include?("won't go down yet"), rows.last(3).inspect)
+r, log, rows = gym(:RIVAL_ROMAN, "Roman", difficulty: :CASUAL, version: 1) { |_bt, _f, _m| nil }
+check("...and none on Casual", rows.none? { |x| x[0] } && !log.text.include?("shield shattered"), rows.last(2).inspect)
 
 fails = RESULTS.count { |x| x[1] == false }
 total = RESULTS.count { |x| !x[1].nil? }

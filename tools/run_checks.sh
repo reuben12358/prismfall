@@ -80,6 +80,8 @@ check extra_rooms            300 "[1-9][0-9]* failure" "$PY" -I tools/audit/extr
 # side content per chapter against Reborn / Rejuvenation (design/CONTENT_BY_CHAPTER.md): never below what we had
 check optional_areas         300 "[1-9][0-9]* failure" "$PY" -I tools/audit/optional_areas.py
 check content_by_chapter     900 "^BELOW BASELINE" env PRISM_RUN_DIR="$RUN_DIR" "$PY" -I tools/audit/content_by_chapter.py --check
+# boss fights per chapter against Rejuvenation's (design/benchmarks/boss_fights.json): never fewer than we had
+check boss_count             900 "^BELOW BASELINE" env PRISM_RUN_DIR="$RUN_DIR" ruby tools/audit/boss_count.rb --check
 check break_hunt             300 "(^|[^0-9])[1-9][0-9]* finding" "$PY" -I tools/audit/break_hunt.py
 # every door as a pair: a way back, set down by the door you used, and somewhere to stand (design/DOORS.md)
 check doors                  300 ""         "$PY" -I tools/audit/doors.py --kind stuck noback mismatch --strict
@@ -102,7 +104,7 @@ record script_lines_in_game INFO "$(timeout 240 "$PY" -I tools/script_sync.py 2>
 
 if [ $STATIC = 0 ]; then
   echo "== headless suites ($RUN_DIR)"
-  SUITES="base_sync all break_guards shedinja walls boss_ai mega kestrel_k5 ruin_route finale_bosses boss_ko boss_moments warden_sigils familiar_faces bob cap_lock dojo_mentor sakuga velmora_forms relics prism_arena starlight chess_board deep_earth streets glitch mirror_arena eclipse_finalis swamp field_combos field_trainers glass_dunes war_legends weather_cells story_hooks trials beauty_contest trainers"
+  SUITES="base_sync all break_guards shedinja walls boss_ai mega kestrel_k5 ruin_route finale_bosses boss_ko boss_moments warden_sigils boss_wave familiar_faces bob cap_lock dojo_mentor sakuga velmora_forms relics prism_arena starlight chess_board deep_earth streets glitch mirror_arena eclipse_finalis swamp field_combos field_trainers glass_dunes war_legends weather_cells story_hooks trials beauty_contest trainers"
   if [ ! -d "$RUN_DIR/Data/Scripts" ] && [ ! -f "$RUN_DIR/Data/Scripts.rxdata" ]; then
     for s in $SUITES; do record "run_$s" SKIP "no engine test folder at $RUN_DIR (set PRISM_RUN_DIR)"; done
   else

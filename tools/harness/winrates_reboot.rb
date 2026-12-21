@@ -78,6 +78,17 @@ module WRB
     boss.call("RVAULT", "Ch4 Plate Vault 952: Ilana + Vex, beside Rook (team at 40; the story goes on if you lose)", 40, 44, 4, :rb4, :rg4, 6,
               proc { pbRegisterPartner(:LEADER_ROOK, "Rook", 61); setBattleRule("canLose"); setBattleRule("field", :NEON_GRID)
                      r = TrainerBattle.start(:FIXER_ILANA, "Ilana", 1, :FIXER_VEX, "Vex", 2); pbDeregisterPartner; r })
+    # The boss wave's Act I bosses (127, Claude 2026-12-21; Gemini places them): a team at the boss's level, from the
+    # road walked by then. WVnn = the wave's nth boss of Act I, in chapter order.
+    road = { 1 => [:rb1, :ch1, 4, 0], 2 => [:rb2, :rg2, 6, 1], 3 => [:rb3, :rg3, 6, 2], 4 => [:rb4, :rg4, 6, 3] }
+    Prismfall::Bosses.ids.select { |i| i.to_s =~ /\AWAVE_C0[1-4]_/ }.sort.each_with_index do |id, k|
+      ch = id.to_s[/WAVE_C(\d+)/, 1].to_i
+      d = Prismfall::Bosses.get(id)
+      pool, bag, size, badges = road[ch]
+      boss.call(format("WV%02d", k + 1), "Ch#{ch} wave boss #{d[:species]} (Lv #{d[:level]}; team of #{size} at #{d[:level]})",
+                d[:level], [25, 30, 35, 40][ch - 1], badges, pool, bag, size,
+                proc { setBattleRule("canLose"); Prismfall::Bosses.wild_battle(id) })
+    end
     rival = lambda do |key, label, cap, badges, pool, bag, type, name, ver|
       out[key] = { :label => label, :cap => cap, :badges => badges, :size => 6, :pool => pool, :bag => bag, :stage => 1,
                    :start => proc { setBattleRule("canLose"); TrainerBattle.start(type, name, ver) } }

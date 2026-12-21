@@ -87,6 +87,9 @@ module Prismfall
 
       def self.boss_id(name); return "WARDEN_SIGIL_#{name.upcase}".to_sym; end
 
+      # Act I's Wardens: their sigil aces are Hard's only (no shields before Act I ends on Standard)
+      ACT1_WARDENS = %w[Tamsin Marisol Rook].freeze
+
       def self.effects(line, extra)
         e = BASE.merge(extra) { |k, a, b| (k == :stats) ? a.merge(b) : b }
         return e.merge(:messages => ["{1} refuses to fall! Its Warden's resolve restores it!", line])
@@ -104,6 +107,11 @@ Prismfall::Bosses.register_trainer_boss(:HARD_BRANN, {
   :boss         => :WARDEN_ACE_2BAR
 })
 
+# 2026-12-21 (Reuben: "as u said, we need both, so do both!", the boss fights against Rejuvenation's): the sigil aces
+# are bosses on Standard too, from Gym 5 on. Act I's Wardens (Tamsin, Marisol, Rook) stay Hard-only: "no fights before
+# ending of act 1 needs shields unless its a singular boss pokemon". Brann stays as he was (locked), Dorian has his
+# Matinee. Juno's gym team is versions 30-32 (and 130-132): the old [0, 100] never matched her, so her sigil never
+# fired, on Hard either, until now. The keys keep their HARD_ names.
 Prismfall::Bosses::Sigils::WARDENS.each do |type, name, line, extra|
   bid = Prismfall::Bosses::Sigils.boss_id(name)
   Prismfall::Bosses.register(bid, {
@@ -111,17 +119,20 @@ Prismfall::Bosses::Sigils::WARDENS.each do |type, name, line, extra|
     :break_message => "{1}'s Warden sigil flared!",
     :on_break      => Prismfall::Bosses::Sigils.effects(line, extra)
   })
+  base = (name == "Juno") ? [30, 31, 32] : [0]
+  hard_only = Prismfall::Bosses::Sigils::ACT1_WARDENS.include?(name)
   Prismfall::Bosses.register_trainer_boss("HARD_#{name.upcase}".to_sym, {
     :trainer_type => type, :name => name,
-    :versions     => [0, 100],
-    :condition    => proc { |_trainer| Prismfall::Difficulty.hard? },
+    :versions     => base + base.map { |v| v + 100 },
+    :condition    => proc { |_trainer| hard_only ? Prismfall::Difficulty.hard? : !Prismfall::Difficulty.casual? },
     :slot         => :ace,
     :boss         => bid
   })
 end
 
 #-------------------------------------------------------------------------------
-# A Warden's last stand (Standard, 2026-12-11; Reuben: "get to it then!", design/BOSS_AUDIT.md). When a Warden is
+# A Warden's last stand (Standard, 2026-12-11; Reuben: "get to it then!", design/BOSS_AUDIT.md; since 2026-12-21 the
+# effect for Act I's Wardens only, the line for all: from Gym 5 the sigil boss's break does it). When a Warden is
 # down to the last Pokemon of the gym team, they say one line and their sigil's field effect lands once (the same
 # weather, terrain, hazard or stat as Hard's sigil, without the second bar). Hard already has the sigil at the
 # break, Casual has neither. Brann (locked) and Dorian (his Matinee's second act) are left out. Gym teams only:
@@ -183,7 +194,9 @@ module Prismfall
           next if !b
           fired[name] = true
           FieldEffects::StoryHooks.speak(battle, t, LAST_STANDS[name]) if LAST_STANDS[name]
-          apply_field_effect(battle, b, extra)
+          # From Gym 5 on the ace is a sigil boss on Standard too (2026-12-21): its break brings the sigil, so the
+          # last stand keeps its line and leaves the effect to the break. Act I's Wardens keep both here.
+          apply_field_effect(battle, b, extra) if ACT1_WARDENS.include?(name)
         end
       end
     end

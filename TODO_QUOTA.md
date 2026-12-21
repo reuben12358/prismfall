@@ -1049,3 +1049,11 @@ Added 2026-12-11 night, Reuben: a sidequest trainer named Bob with a SpongeBob c
 - [x] Side quests at or above target in every chapter (Claude: 124 errands) / [ ] Gemini: voice the lines
 - [x] Optional areas at or above target in every chapter (Claude: honest count + 160 side caves) / [ ] Gemini: redraw the stand-in caves, way-in art
 - [ ] Device art for the boxes: lever, dial, pedestal, statue, plaque (Gemini)
+
+## Boss fights per chapter vs Rejuvenation; the post-game vs Reborn (Claude, 2026-12-21; REVIEW 16-17)
+- [x] Rejuvenation's bosses per chapter (Ch16 as 16-19), `design/benchmarks/boss_fights.json`; `tools/audit/boss_count.rb` measures ours (ratchet in run_checks)
+- [x] The story's aces as bosses on Standard: Wardens from Gym 5 (104), rivals and villains from Act II (126); Juno's sigil fixed; 25 → 60
+- [x] 46 new boss encounters registered and tested (127, `run_boss_wave`), 106 once placed (≥ 2 ahead of Rejuvenation every chapter)
+- [ ] **(Gemini)** Place the 46 (`design/BOSS_WAVE.md`): `RB ` events, names and lines via `Prismfall::Bosses.dress`
+- [ ] **(Gemini, optional)** Character break lines for the story aces (126)
+- [ ] **(Gemini)** Post-game outline at Reborn's caliber: episodes, a villain, new areas, quest chains, a facility (REVIEW 17); then Claude builds the battle side

@@ -1,603 +1,833 @@
 {
- "about": "Boss fights (shielded / multi-bar boss Pokemon) per chapter: Pokemon Rejuvenation V13.5 against Prismfall's story reboot (Reuben, 2026-12-21: 'tell me the number of boss fights every chapter in rejuv and check how we are doing compared to it? we should be averaging more than it at all times').",
- "method": {
-  "rejuvenation": "Counted from BIGJRA's 100% walkthrough (bigjra.github.io/rejuvenation, read 2026-12-21): every 'VS Boss' header, by the chapter it sits in; the same boss listed twice in one section counted once (difficulty or route variants); Chapter 16 is the Paragon route; New Game+ appendices not counted.",
-  "prismfall": "The reboot save's main story, Standard: bar bosses started by the reboot's story layers or placed on built maps (Prismfall::Bosses.wild_battle), the trainer-boss rules that fire on Standard (Gym 1 Dorian's Meloetta), event bosses (EventMons :kind => :boss) by the first chapter their quest is on offer to a reboot save (tools/harness/run_content_reach.rb), and the Eighteen as its three battles. Not counted: post-game (chapter 22) legends, the old story's bosses (Loyal Three, the Mourner, Kestrel's memory, the Festival's Valen/Voss/Quent, the war legends), Hard-only Warden aces, Sandygast's Crown (its quest never opens in the reboot walk), Reshiram at Wyrmrest (one path of Chapter 18 only)."
- },
- "rejuvenation": {
-  "1": {
-   "title": "Chapter 1: Crossroads of Destiny",
-   "count": 5,
-   "fights": [
-    {
-     "boss": "Garbage Menace",
-     "section": "Abandoned Sewers"
-    },
-    {
-     "boss": "Spider-Gang",
-     "section": "Alleyway Fight"
-    },
-    {
-     "boss": "Top Dog",
-     "section": "Dangerous Pokemon"
-    },
-    {
-     "boss": "Banished Buneary",
-     "section": "Route 1 & Goldenwood Forest"
-    },
-    {
-     "boss": "Rift Gyarados",
-     "section": "Goldenwood Xen Attack"
-    }
-   ]
+  "about": "Boss fights (shielded / multi-bar boss Pokemon) per chapter: Pokemon Rejuvenation V13.5 against Prismfall's story reboot (Reuben, 2026-12-21: 'tell me the number of boss fights every chapter in rejuv and check how we are doing compared to it? we should be averaging more than it at all times').",
+  "method": {
+    "rejuvenation": "Counted from BIGJRA's 100% walkthrough (bigjra.github.io/rejuvenation, read 2026-12-21): every 'VS Boss' header, by the chapter it sits in; the same boss listed twice in one section counted once (difficulty or route variants); Chapter 16 is the Paragon route; New Game+ appendices not counted. Reuben, 2026-12-21: Chapter 16 comes in four parts, counted as Chapters 16-19 (16-1 = 16 ...). The parts follow the walkthrough's sections: 16-1 Past Aevium 4 and Grand Dream City X; 16-2 the Xenpurgis tower, Oblitus Town and the Fairy Tale badges; 16-3 the 17-badge quests and Reldin Island (Mt. Ruin); 16-4 Castle Weiss, Deux Finalis, the post-finale quests and the Karma Files.",
+    "prismfall": "tools/audit/boss_count.rb: every boss fight a story-reboot save meets on a built map, on Standard, by chapter (wild and event bosses; trainer fights whose ace a boss rule makes a boss on Standard, matched as the game matches them). wave_planned: the boss wave registered (127) and not yet placed."
   },
-  "2": {
-   "title": "Chapter 2: Redemption",
-   "count": 3,
-   "fights": [
-    {
-     "boss": "Rift Galvantula",
-     "section": "Amethyst Cave"
+  "rejuvenation": {
+    "1": {
+      "title": "Chapter 1: Crossroads of Destiny",
+      "count": 5,
+      "fights": [
+        {
+          "boss": "Garbage Menace",
+          "section": "Abandoned Sewers"
+        },
+        {
+          "boss": "Spider-Gang",
+          "section": "Alleyway Fight"
+        },
+        {
+          "boss": "Top Dog",
+          "section": "Dangerous Pokemon"
+        },
+        {
+          "boss": "Banished Buneary",
+          "section": "Route 1 & Goldenwood Forest"
+        },
+        {
+          "boss": "Rift Gyarados",
+          "section": "Goldenwood Xen Attack"
+        }
+      ]
     },
-    {
-     "boss": "Rift Volcanion",
-     "section": "Carotos Mountain"
+    "2": {
+      "title": "Chapter 2: Redemption",
+      "count": 3,
+      "fights": [
+        {
+          "boss": "Rift Galvantula",
+          "section": "Amethyst Cave"
+        },
+        {
+          "boss": "Rift Volcanion",
+          "section": "Carotos Mountain"
+        },
+        {
+          "boss": "Gothitelle",
+          "section": "Spring of Purification"
+        }
+      ]
     },
-    {
-     "boss": "Gothitelle",
-     "section": "Spring of Purification"
+    "3": {
+      "title": "Chapter 3: Tainted Light",
+      "count": 0,
+      "fights": [
+
+      ]
+    },
+    "4": {
+      "title": "Chapter 4: Isolation",
+      "count": 3,
+      "fights": [
+        {
+          "boss": "Furious Bat",
+          "section": "Mirage Woods"
+        },
+        {
+          "boss": "Rift Gyarados",
+          "section": "Goldenwood Forest 2"
+        },
+        {
+          "boss": "Renegade Giratina",
+          "section": "Wispy Tower"
+        }
+      ]
+    },
+    "5": {
+      "title": "Chapter 5: Imprisoned",
+      "count": 1,
+      "fights": [
+        {
+          "boss": "Strained Worker",
+          "section": "Deep Terajuma Jungle"
+        }
+      ]
+    },
+    "6": {
+      "title": "Chapter 6: Nimpossible Predicament",
+      "count": 3,
+      "fights": [
+        {
+          "boss": "Corrupted Carnivine",
+          "section": "Tyluric Temple 2"
+        },
+        {
+          "boss": "Thunder Warrior",
+          "section": "Mt. Terajuma"
+        },
+        {
+          "boss": "Gothitelle",
+          "section": "Infested Badge"
+        }
+      ]
+    },
+    "7": {
+      "title": "Chapter 7: A Teila Fire and Ice",
+      "count": 6,
+      "fights": [
+        {
+          "boss": "Thunder Warrior",
+          "section": "Magrodar Crater"
+        },
+        {
+          "boss": "Stone Guardian",
+          "section": "Amethyst Depths"
+        },
+        {
+          "boss": "Iron Guardian",
+          "section": "Amethyst Depths"
+        },
+        {
+          "boss": "Rift Chandelure",
+          "section": "Amethyst Depths"
+        },
+        {
+          "boss": "Chaotic Fusion",
+          "section": "Amethyst Depths"
+        },
+        {
+          "boss": "Belial",
+          "section": "Church of Theolia"
+        }
+      ]
+    },
+    "8": {
+      "title": "Chapter 8: Those We Lose",
+      "count": 3,
+      "fights": [
+        {
+          "boss": "Behemoth Groudon",
+          "section": "Corrupted Cave"
+        },
+        {
+          "boss": "Leviathan Kyogre",
+          "section": "Saving Amber (Optional)"
+        },
+        {
+          "boss": "Manaphy",
+          "section": "Tale of Two Hearts"
+        }
+      ]
+    },
+    "9": {
+      "title": "Chapter 9: No Time Left to Lose",
+      "count": 2,
+      "fights": [
+        {
+          "boss": "Dark Gardevoir",
+          "section": "Vs. Gardevoir"
+        },
+        {
+          "boss": "Rift Garbodor",
+          "section": "West Gearen Sewers"
+        }
+      ]
+    },
+    "10": {
+      "title": "Chapter 10: Stopped in Our Tracks",
+      "count": 1,
+      "fights": [
+        {
+          "boss": "Clown Caricature",
+          "section": "Part 2: Keep Quiet"
+        }
+      ]
+    },
+    "11": {
+      "title": "Chapter 11: Through the Looking Mask",
+      "count": 1,
+      "fights": [
+        {
+          "boss": "Alakazam",
+          "section": "Searching Talon’s House"
+        }
+      ]
+    },
+    "12": {
+      "title": "Chapter 12: Remember, I Love You",
+      "count": 3,
+      "fights": [
+        {
+          "boss": "Rift Ferrothorn",
+          "section": "Classified Information Sidequest"
+        },
+        {
+          "boss": "Stone Guardian",
+          "section": "Correcting Past Aevium"
+        },
+        {
+          "boss": "Rift Aelita",
+          "section": "The Aelita Incident"
+        }
+      ]
+    },
+    "13": {
+      "title": "Chapter 13: Conflicting Renunion",
+      "count": 4,
+      "fights": [
+        {
+          "boss": "Angel of Death",
+          "section": "Underground Sanctuary"
+        },
+        {
+          "boss": "Fallen Angel",
+          "section": "Underground Sanctuary"
+        },
+        {
+          "boss": "Jack-o'-lantern",
+          "section": "Terajuma Island 12 Badge Quests"
+        },
+        {
+          "boss": "Wacky Lizard",
+          "section": "Terajuma Island 12 Badge Quests"
+        }
+      ]
+    },
+    "14": {
+      "title": "Chapter 14: Death of One, Birth of Another",
+      "count": 4,
+      "fights": [
+        {
+          "boss": "Rift Hippowdon",
+          "section": "Zone Zero North"
+        },
+        {
+          "boss": "Kawopudunga",
+          "section": "Kingdom of Goomidra"
+        },
+        {
+          "boss": "Big Betty",
+          "section": "Kingdom of Goomidra"
+        },
+        {
+          "boss": "Totem Cofagrigus",
+          "section": "Castle Zygara"
+        }
+      ]
+    },
+    "15": {
+      "title": "Chapter 15: Vague Clarity",
+      "count": 19,
+      "fights": [
+        {
+          "boss": "Dufaux",
+          "section": "Narcissa’s Hauntings Conclusion"
+        },
+        {
+          "boss": "STORM",
+          "section": "Wind                             | League Administration"
+        },
+        {
+          "boss": "GYARA-01",
+          "section": "Pearl Route"
+        },
+        {
+          "boss": "COFFEE GREGUS",
+          "section": "Nightmare School: Aelita"
+        },
+        {
+          "boss": "Imaginary Truths",
+          "section": "Nightmare School: Aelita"
+        },
+        {
+          "boss": "Master of Nightmares",
+          "section": "Land of Broken Dreams"
+        },
+        {
+          "boss": "Spectral Predator",
+          "section": "Post Nightmare Quests"
+        },
+        {
+          "boss": "Doxie",
+          "section": "Legendary Quests"
+        },
+        {
+          "boss": "ADMIN",
+          "section": "Vivian’s Regret"
+        },
+        {
+          "boss": "Klinklang King",
+          "section": "Heart of Iron"
+        },
+        {
+          "boss": "NANO DRIVE",
+          "section": "Missing Children 3"
+        },
+        {
+          "boss": "Monstrosity",
+          "section": "Recording Session 2"
+        },
+        {
+          "boss": "Shooting Star",
+          "section": ".Karma File: Ren"
+        },
+        {
+          "boss": "Ice Soldier",
+          "section": ".Karma File: Alice & Allen"
+        },
+        {
+          "boss": "Suicune",
+          "section": ".Karma File: Damien & Alexandra"
+        },
+        {
+          "boss": "Raikou",
+          "section": ".Karma File: Damien & Alexandra"
+        },
+        {
+          "boss": "Entei",
+          "section": ".Karma File: Damien & Alexandra"
+        },
+        {
+          "boss": "Tiempa",
+          "section": ".Karma File: Spacea & Tiempa (Paragon)"
+        },
+        {
+          "boss": "Spacea",
+          "section": ".Karma File: Spacea & Tiempa (Paragon)"
+        }
+      ]
+    },
+    "16": {
+      "title": "Chapter 16-1: Past Aevium 4 and Grand Dream City X",
+      "count": 9,
+      "fights": [
+        {
+          "boss": "Archrift Galvantula",
+          "section": "Fleeing Storm-Nym"
+        },
+        {
+          "boss": "Archrift Volcanion",
+          "section": "Fleeing Storm-Nym"
+        },
+        {
+          "boss": "Sentry Stakataka",
+          "section": "Grand Dream City X"
+        },
+        {
+          "boss": "Yulia",
+          "section": "Judicial District X"
+        },
+        {
+          "boss": "Lena",
+          "section": "Judicial District X"
+        },
+        {
+          "boss": "Earth Shatterer",
+          "section": "District of Hope X"
+        },
+        {
+          "boss": "Chi-Two",
+          "section": "The Underground X"
+        },
+        {
+          "boss": "Cadarellia",
+          "section": "Scholar District X"
+        },
+        {
+          "boss": "Kings of Apples",
+          "section": "Botanical Garden X"
+        }
+      ]
+    },
+    "17": {
+      "title": "Chapter 16-2: Curse of the Xenpurgis, Oblitus Town, the Fairy Tale badges",
+      "count": 9,
+      "fights": [
+        {
+          "boss": "Yulia",
+          "section": "Xenpurgis Tower Floor 3"
+        },
+        {
+          "boss": "Lena",
+          "section": "Xenpurgis Tower Floor 3"
+        },
+        {
+          "boss": "Earth Shatterer",
+          "section": "Xenpurgis Tower Floor 3"
+        },
+        {
+          "boss": "Kings of Apples",
+          "section": "Xenpurgis Tower Floor 3"
+        },
+        {
+          "boss": "Chi-Two",
+          "section": "Xenpurgis Tower Floor 3"
+        },
+        {
+          "boss": "Shadow Daywolf",
+          "section": "Fairy Tale Badges"
+        },
+        {
+          "boss": "Shadow Duskwolf",
+          "section": "Fairy Tale Badges"
+        },
+        {
+          "boss": "Shadow Nightwolf",
+          "section": "Fairy Tale Badges"
+        },
+        {
+          "boss": "The Wolf King",
+          "section": "Fairy Tale Badges"
+        }
+      ]
+    },
+    "18": {
+      "title": "Chapter 16-3: the 17-badge quests and Reldin Island",
+      "count": 5,
+      "fights": [
+        {
+          "boss": "Coalossal",
+          "section": "Exploring Mt. Ruin"
+        },
+        {
+          "boss": "Duraludon",
+          "section": "Exploring Mt. Ruin"
+        },
+        {
+          "boss": "Charizard",
+          "section": "Exploring Mt. Ruin"
+        },
+        {
+          "boss": "Tyranitar",
+          "section": "Exploring Mt. Ruin"
+        },
+        {
+          "boss": "Ms. Scizor",
+          "section": "Post Admin Quests"
+        }
+      ]
+    },
+    "19": {
+      "title": "Chapter 16-4: Castle Weiss, Deux Finalis, the post-finale and Karma Files",
+      "count": 12,
+      "fights": [
+        {
+          "boss": "Yveltal",
+          "section": "Castle Weiss"
+        },
+        {
+          "boss": "Madame Shogun",
+          "section": "Castle Weiss"
+        },
+        {
+          "boss": "Rift Nihilego",
+          "section": "Deux Finalis"
+        },
+        {
+          "boss": "Rift Garbodor",
+          "section": "Deux Finalis"
+        },
+        {
+          "boss": "Rift Chandelure",
+          "section": "Deux Finalis"
+        },
+        {
+          "boss": "Shattered Time",
+          "section": "Post Finale Quests"
+        },
+        {
+          "boss": "Uxie",
+          "section": "Chasing Uxie"
+        },
+        {
+          "boss": "Azelf",
+          "section": "Chasing Azelf & Mesprit"
+        },
+        {
+          "boss": "Mesprit",
+          "section": "Chasing Azelf & Mesprit"
+        },
+        {
+          "boss": "Karma Beast Talon",
+          "section": "Marked for Death"
+        },
+        {
+          "boss": "Spacea",
+          "section": ".Hit List: Spacea & Tiempa"
+        },
+        {
+          "boss": "Tiempa",
+          "section": ".Hit List: Spacea & Tiempa"
+        }
+      ]
     }
-   ]
   },
-  "3": {
-   "title": "Chapter 3: Tainted Light",
-   "count": 0,
-   "fights": []
-  },
-  "4": {
-   "title": "Chapter 4: Isolation",
-   "count": 3,
-   "fights": [
-    {
-     "boss": "Furious Bat",
-     "section": "Mirage Woods"
+  "prismfall": {
+    "1": {
+      "count": 3,
+      "fights": [
+        "trainer: Dorian 0",
+        "wild: SALTMERE_KINGLER",
+        "wild: WINDFALL_HERACROSS"
+      ],
+      "ruin_route_only": [
+
+      ],
+      "wave_planned": [
+        "WAVE_C01_SQUAWKABILLY",
+        "WAVE_C01_KRICKETUNE",
+        "WAVE_C01_FIDOUGH",
+        "WAVE_C01_SKWOVET"
+      ]
     },
-    {
-     "boss": "Rift Gyarados",
-     "section": "Goldenwood Forest 2"
+    "2": {
+      "count": 1,
+      "fights": [
+        "wild: DYERS_ARIADOS"
+      ],
+      "ruin_route_only": [
+
+      ],
+      "wave_planned": [
+        "WAVE_C02_VOLCARONA",
+        "WAVE_C02_DACHSBUN",
+        "WAVE_C02_GREEDENT"
+      ]
     },
-    {
-     "boss": "Renegade Giratina",
-     "section": "Wispy Tower"
+    "3": {
+      "count": 3,
+      "fights": [
+        "wild: GLASS_MATRIARCH",
+        "wild: GULLCRY_KILOWATTREL",
+        "quest: EL_SPIDOPS"
+      ],
+      "ruin_route_only": [
+
+      ],
+      "wave_planned": [
+        "WAVE_C03_FLOATZEL"
+      ]
+    },
+    "4": {
+      "count": 2,
+      "fights": [
+        "quest: AS_LITLEO",
+        "quest: IS_BOMBIRDIER"
+      ],
+      "ruin_route_only": [
+
+      ],
+      "wave_planned": [
+        "WAVE_C04_EELEKTROSS"
+      ]
+    },
+    "5": {
+      "count": 2,
+      "fights": [
+        "trainer: Sahar 0",
+        "trainer: Roman 1"
+      ],
+      "ruin_route_only": [
+
+      ],
+      "wave_planned": [
+        "WAVE_C05_SANDACONDA"
+      ]
+    },
+    "6": {
+      "count": 4,
+      "fights": [
+        "trainer: Vex 3",
+        "trainer: Corvin 0",
+        "event: OS_STUNFISK",
+        "trainer: Juno 6"
+      ],
+      "ruin_route_only": [
+
+      ],
+      "wave_planned": [
+        "WAVE_C06_COALOSSAL"
+      ]
+    },
+    "7": {
+      "count": 1,
+      "fights": [
+        "trainer: Daro 1"
+      ],
+      "ruin_route_only": [
+
+      ],
+      "wave_planned": [
+        "WAVE_C07_TOEDSCRUEL"
+      ]
+    },
+    "8": {
+      "count": 2,
+      "fights": [
+        "trainer: Kaito 0",
+        "quest: AS_DRUDDIGON"
+      ],
+      "ruin_route_only": [
+
+      ],
+      "wave_planned": [
+        "WAVE_C08_CENTISKORCH"
+      ]
+    },
+    "9": {
+      "count": 3,
+      "fights": [
+        "trainer: Hollis 1 | trainer: Roman 2",
+        "trainer: Juno 30",
+        "quest: NA_FALINKS"
+      ],
+      "ruin_route_only": [
+
+      ],
+      "wave_planned": [
+        "WAVE_C09_GOGOAT"
+      ]
+    },
+    "10": {
+      "count": 3,
+      "fights": [
+        "wild: KYOGRE_ISENMAR",
+        "trainer: Anja 0",
+        "trainer: Tessa 2"
+      ],
+      "ruin_route_only": [
+
+      ],
+      "wave_planned": [
+        "WAVE_C10_ARBOLIVA"
+      ]
+    },
+    "11": {
+      "count": 3,
+      "fights": [
+        "trainer: Odessa 0",
+        "trainer: Dr. Solis 1",
+        "quest: IS_OLD_BULL"
+      ],
+      "ruin_route_only": [
+
+      ],
+      "wave_planned": [
+        "WAVE_C11_LAPRAS"
+      ]
+    },
+    "12": {
+      "count": 2,
+      "fights": [
+        "trainer: Ilsa 0",
+        "trainer: Vex 4"
+      ],
+      "ruin_route_only": [
+
+      ],
+      "wave_planned": [
+        "WAVE_C12_FLORGES"
+      ]
+    },
+    "13": {
+      "count": 1,
+      "fights": [
+        "trainer: Bastian 0"
+      ],
+      "ruin_route_only": [
+
+      ],
+      "wave_planned": [
+        "WAVE_C13_TYRANITAR"
+      ]
+    },
+    "14": {
+      "count": 3,
+      "fights": [
+        "trainer: Ysolde 0",
+        "trainer: Ilana 2",
+        "wild: GROUDON_UNDERSANDS"
+      ],
+      "ruin_route_only": [
+
+      ],
+      "wave_planned": [
+        "WAVE_C14_KOMMOO",
+        "WAVE_C14_RHYPERIOR"
+      ]
+    },
+    "15": {
+      "count": 5,
+      "fights": [
+        "trainer: Hollis 2 & Roman 4 | trainer: Roman 3",
+        "trainer: Hollis 2 & Magnus 50",
+        "wild: ZEKROM_ENGINE",
+        "trainer: Magnus 0",
+        "wild: GIRATINA_DEPTHS"
+      ],
+      "ruin_route_only": [
+        "Juno 7"
+      ],
+      "wave_planned": [
+        "WAVE_C15_DUSKNOIR",
+        "WAVE_C15_CHANDELURE",
+        "WAVE_C15_MANDIBUZZ",
+        "WAVE_C15_MAGNEZONE",
+        "WAVE_C15_HIPPOWDON",
+        "WAVE_C15_KLINKLANG",
+        "WAVE_C15_KROOKODILE",
+        "WAVE_C15_CROBAT"
+      ]
+    },
+    "16": {
+      "count": 2,
+      "fights": [
+        "trainer: Vex 5",
+        "trainer: Nyx 0"
+      ],
+      "ruin_route_only": [
+        "Roman 5 & Tessa 3",
+        "Reid 4 & Mila 2"
+      ],
+      "wave_planned": [
+        "WAVE_C16_KINGDRA",
+        "WAVE_C16_DHELMISE",
+        "WAVE_C16_SEISMITOAD",
+        "WAVE_C16_METAGROSS",
+        "WAVE_C16_DURALUDON"
+      ]
+    },
+    "17": {
+      "count": 3,
+      "fights": [
+        "trainer: Mila 3 & Ilana 3 | trainer: Reid 5 & Ilana 3",
+        "trainer: Celestine 0",
+        "quest: AS_OLD_CINDER"
+      ],
+      "ruin_route_only": [
+        "Ilana 3"
+      ],
+      "wave_planned": [
+        "WAVE_C17_TOGEKISS",
+        "WAVE_C17_GARDEVOIR",
+        "WAVE_C17_HATTERENE",
+        "WAVE_C17_HYDREIGON",
+        "WAVE_C17_OBSTAGOON"
+      ]
+    },
+    "18": {
+      "count": 6,
+      "fights": [
+        "trainer: Sigrun 0",
+        "wild: RESHIRAM_WYRMREST",
+        "trainer: Ember-Marshal Kael 0",
+        "trainer: Flood-Marshal Yrsa 0",
+        "quest: EL_OLD_PINCER",
+        "quest: IS_CAUSEWAY_MATRIARCH"
+      ],
+      "ruin_route_only": [
+
+      ],
+      "wave_planned": [
+        "WAVE_C18_GARCHOMP",
+        "WAVE_C18_SALAMENCE"
+      ]
+    },
+    "19": {
+      "count": 6,
+      "fights": [
+        "trainer: Astrid 1 | trainer: Juno 95",
+        "trainer: Mila 95 | trainer: Tessa 95",
+        "trainer: Reid 95 | trainer: Roman 95",
+        "trainer: Harlan 1",
+        "trainer: Hollis 3 | trainer: Hollis 4 & Astrid 2",
+        "quest: AS_BOSS_HAXORUS"
+      ],
+      "ruin_route_only": [
+        "Harlan 2",
+        "Juno 8"
+      ],
+      "wave_planned": [
+        "WAVE_C19_NOIVERN",
+        "WAVE_C19_DRAGONITE",
+        "WAVE_C19_AERODACTYL",
+        "WAVE_C19_MILOTIC"
+      ]
+    },
+    "20": {
+      "count": 5,
+      "fights": [
+        "trainer: The Eighteen: the Tide",
+        "trainer: The Eighteen: the Eclipse",
+        "trainer: The Eighteen: the Dawn",
+        "trainer: Dr. Solis 2 & Ilana 4 | trainer: Tessa 4 & Mila 4",
+        "trainer: Orin 1 | trainer: Reid 6 & Roman 6"
+      ],
+      "ruin_route_only": [
+        "Orin 2"
+      ],
+      "wave_planned": [
+        "WAVE_C20_MAMOSWINE",
+        "WAVE_C20_AGGRON"
+      ]
     }
-   ]
   },
-  "5": {
-   "title": "Chapter 5: Imprisoned",
-   "count": 1,
-   "fights": [
-    {
-     "boss": "Strained Worker",
-     "section": "Deep Terajuma Jungle"
-    }
-   ]
+  "extras": {
+    "hard_only": "Act I's Wardens (Tamsin, Marisol, Rook) have a 2-bar ace on Hard only (no shields before Act I ends on Standard); every other Warden from Gym 5 and every rival and villain fight from Act II has its ace as a boss on Standard too",
+    "postgame": "not counted here: see reborn_postgame and prismfall_postgame"
   },
-  "6": {
-   "title": "Chapter 6: Nimpossible Predicament",
-   "count": 3,
-   "fights": [
-    {
-     "boss": "Corrupted Carnivine",
-     "section": "Tyluric Temple 2"
+  "reborn_postgame": {
+    "source": "BIGJRA's Pokemon Reborn walkthrough (bigjra.github.io/reborn, read 2026-12-21), its nine 'Postgame Episode' chapters; battles are its 'VS:' trainer headers (scripts kept outside the repo: reborn_pg3.py, reborn_pg_totals.py)",
+    "episodes": 9,
+    "sections": 55,
+    "battles": {
+      "story_trainers": 91,
+      "anomaly_legends": 43,
+      "umbral_villain": 17,
+      "battle_pavilion_facility": 234,
+      "battle_pavilion_bosses": 36
     },
-    {
-     "boss": "Thunder Warrior",
-     "section": "Mt. Terajuma"
-    },
-    {
-     "boss": "Gothitelle",
-     "section": "Infested Badge"
-    }
-   ]
+    "shape": "nine story episodes with their own villains (the Umbral), a new region (the New World: Routes 1-4, Vanhanen Castle), multi-part quest chains that run across episodes (Rhodochrine Tree 1-2, Twilight Desert 1-2, New World Crash 1-2, Umbral Battles in Aegir Cave 1-2, Bee's Pokedex quest 1-4), a Champion defence, a final battle and an epilogue, and a battle facility (the Battle Pavilion)"
   },
-  "7": {
-   "title": "Chapter 7: A Teila Fire and Ice",
-   "count": 6,
-   "fights": [
-    {
-     "boss": "Thunder Warrior",
-     "section": "Magrodar Crater"
-    },
-    {
-     "boss": "Stone Guardian",
-     "section": "Amethyst Depths"
-    },
-    {
-     "boss": "Iron Guardian",
-     "section": "Amethyst Depths"
-    },
-    {
-     "boss": "Rift Chandelure",
-     "section": "Amethyst Depths"
-    },
-    {
-     "boss": "Chaotic Fusion",
-     "section": "Amethyst Depths"
-    },
-    {
-     "boss": "Belial",
-     "section": "Church of Theolia"
-    }
-   ]
-  },
-  "8": {
-   "title": "Chapter 8: Those We Lose",
-   "count": 3,
-   "fights": [
-    {
-     "boss": "Behemoth Groudon",
-     "section": "Corrupted Cave"
-    },
-    {
-     "boss": "Leviathan Kyogre",
-     "section": "Saving Amber (Optional)"
-    },
-    {
-     "boss": "Manaphy",
-     "section": "Tale of Two Hearts"
-    }
-   ]
-  },
-  "9": {
-   "title": "Chapter 9: No Time Left to Lose",
-   "count": 2,
-   "fights": [
-    {
-     "boss": "Dark Gardevoir",
-     "section": "Vs. Gardevoir"
-    },
-    {
-     "boss": "Rift Garbodor",
-     "section": "West Gearen Sewers"
-    }
-   ]
-  },
-  "10": {
-   "title": "Chapter 10: Stopped in Our Tracks",
-   "count": 1,
-   "fights": [
-    {
-     "boss": "Clown Caricature",
-     "section": "Part 2: Keep Quiet"
-    }
-   ]
-  },
-  "11": {
-   "title": "Chapter 11: Through the Looking Mask",
-   "count": 1,
-   "fights": [
-    {
-     "boss": "Alakazam",
-     "section": "Searching Talon’s House"
-    }
-   ]
-  },
-  "12": {
-   "title": "Chapter 12: Remember, I Love You",
-   "count": 3,
-   "fights": [
-    {
-     "boss": "Rift Ferrothorn",
-     "section": "Classified Information Sidequest"
-    },
-    {
-     "boss": "Stone Guardian",
-     "section": "Correcting Past Aevium"
-    },
-    {
-     "boss": "Rift Aelita",
-     "section": "The Aelita Incident"
-    }
-   ]
-  },
-  "13": {
-   "title": "Chapter 13: Conflicting Renunion",
-   "count": 4,
-   "fights": [
-    {
-     "boss": "Angel of Death",
-     "section": "Underground Sanctuary"
-    },
-    {
-     "boss": "Fallen Angel",
-     "section": "Underground Sanctuary"
-    },
-    {
-     "boss": "Jack-o'-lantern",
-     "section": "Terajuma Island 12 Badge Quests"
-    },
-    {
-     "boss": "Wacky Lizard",
-     "section": "Terajuma Island 12 Badge Quests"
-    }
-   ]
-  },
-  "14": {
-   "title": "Chapter 14: Death of One, Birth of Another",
-   "count": 4,
-   "fights": [
-    {
-     "boss": "Rift Hippowdon",
-     "section": "Zone Zero North"
-    },
-    {
-     "boss": "Kawopudunga",
-     "section": "Kingdom of Goomidra"
-    },
-    {
-     "boss": "Big Betty",
-     "section": "Kingdom of Goomidra"
-    },
-    {
-     "boss": "Totem Cofagrigus",
-     "section": "Castle Zygara"
-    }
-   ]
-  },
-  "15": {
-   "title": "Chapter 15: Vague Clarity",
-   "count": 19,
-   "fights": [
-    {
-     "boss": "Dufaux",
-     "section": "Narcissa’s Hauntings Conclusion"
-    },
-    {
-     "boss": "STORM",
-     "section": "Wind                             | League Administration"
-    },
-    {
-     "boss": "GYARA-01",
-     "section": "Pearl Route"
-    },
-    {
-     "boss": "COFFEE GREGUS",
-     "section": "Nightmare School: Aelita"
-    },
-    {
-     "boss": "Imaginary Truths",
-     "section": "Nightmare School: Aelita"
-    },
-    {
-     "boss": "Master of Nightmares",
-     "section": "Land of Broken Dreams"
-    },
-    {
-     "boss": "Spectral Predator",
-     "section": "Post Nightmare Quests"
-    },
-    {
-     "boss": "Doxie",
-     "section": "Legendary Quests"
-    },
-    {
-     "boss": "ADMIN",
-     "section": "Vivian’s Regret"
-    },
-    {
-     "boss": "Klinklang King",
-     "section": "Heart of Iron"
-    },
-    {
-     "boss": "NANO DRIVE",
-     "section": "Missing Children 3"
-    },
-    {
-     "boss": "Monstrosity",
-     "section": "Recording Session 2"
-    },
-    {
-     "boss": "Shooting Star",
-     "section": ".Karma File: Ren"
-    },
-    {
-     "boss": "Ice Soldier",
-     "section": ".Karma File: Alice & Allen"
-    },
-    {
-     "boss": "Suicune",
-     "section": ".Karma File: Damien & Alexandra"
-    },
-    {
-     "boss": "Raikou",
-     "section": ".Karma File: Damien & Alexandra"
-    },
-    {
-     "boss": "Entei",
-     "section": ".Karma File: Damien & Alexandra"
-    },
-    {
-     "boss": "Tiempa",
-     "section": ".Karma File: Spacea & Tiempa (Paragon)"
-    },
-    {
-     "boss": "Spacea",
-     "section": ".Karma File: Spacea & Tiempa (Paragon)"
-    }
-   ]
-  },
-  "16": {
-   "title": "Chapter 16 Paragon: End of Act 2",
-   "count": 35,
-   "fights": [
-    {
-     "boss": "Archrift Galvantula",
-     "section": "Fleeing Storm-Nym"
-    },
-    {
-     "boss": "Archrift Volcanion",
-     "section": "Fleeing Storm-Nym"
-    },
-    {
-     "boss": "Sentry Stakataka",
-     "section": "Grand Dream City X"
-    },
-    {
-     "boss": "Yulia",
-     "section": "Judicial District X"
-    },
-    {
-     "boss": "Lena",
-     "section": "Judicial District X"
-    },
-    {
-     "boss": "Earth Shatterer",
-     "section": "District of Hope X"
-    },
-    {
-     "boss": "Chi-Two",
-     "section": "The Underground X"
-    },
-    {
-     "boss": "Cadarellia",
-     "section": "Scholar District X"
-    },
-    {
-     "boss": "Kings of Apples",
-     "section": "Botanical Garden X"
-    },
-    {
-     "boss": "Yulia",
-     "section": "Xenpurgis Tower Floor 3"
-    },
-    {
-     "boss": "Lena",
-     "section": "Xenpurgis Tower Floor 3"
-    },
-    {
-     "boss": "Earth Shatterer",
-     "section": "Xenpurgis Tower Floor 3"
-    },
-    {
-     "boss": "Kings of Apples",
-     "section": "Xenpurgis Tower Floor 3"
-    },
-    {
-     "boss": "Chi-Two",
-     "section": "Xenpurgis Tower Floor 3"
-    },
-    {
-     "boss": "Shadow Daywolf",
-     "section": "Fairy Tale Badges"
-    },
-    {
-     "boss": "Shadow Duskwolf",
-     "section": "Fairy Tale Badges"
-    },
-    {
-     "boss": "Shadow Nightwolf",
-     "section": "Fairy Tale Badges"
-    },
-    {
-     "boss": "The Wolf King",
-     "section": "Fairy Tale Badges"
-    },
-    {
-     "boss": "Coalossal",
-     "section": "Exploring Mt. Ruin"
-    },
-    {
-     "boss": "Duraludon",
-     "section": "Exploring Mt. Ruin"
-    },
-    {
-     "boss": "Charizard",
-     "section": "Exploring Mt. Ruin"
-    },
-    {
-     "boss": "Tyranitar",
-     "section": "Exploring Mt. Ruin"
-    },
-    {
-     "boss": "Ms. Scizor",
-     "section": "Post Admin Quests"
-    },
-    {
-     "boss": "Yveltal",
-     "section": "Castle Weiss"
-    },
-    {
-     "boss": "Madame Shogun",
-     "section": "Castle Weiss"
-    },
-    {
-     "boss": "Rift Nihilego",
-     "section": "Deux Finalis"
-    },
-    {
-     "boss": "Rift Garbodor",
-     "section": "Deux Finalis"
-    },
-    {
-     "boss": "Rift Chandelure",
-     "section": "Deux Finalis"
-    },
-    {
-     "boss": "Shattered Time",
-     "section": "Post Finale Quests"
-    },
-    {
-     "boss": "Uxie",
-     "section": "Chasing Uxie"
-    },
-    {
-     "boss": "Azelf",
-     "section": "Chasing Azelf & Mesprit"
-    },
-    {
-     "boss": "Mesprit",
-     "section": "Chasing Azelf & Mesprit"
-    },
-    {
-     "boss": "Karma Beast Talon",
-     "section": "Marked for Death"
-    },
-    {
-     "boss": "Spacea",
-     "section": ".Hit List: Spacea & Tiempa"
-    },
-    {
-     "boss": "Tiempa",
-     "section": ".Hit List: Spacea & Tiempa"
-    }
-   ]
+  "prismfall_postgame": {
+    "measured": "2026-12-21 (Trials quests that are PG_*, tagged post-game or from Chapter 21; EventMons bosses of those quests; the post-game segment's built maps)",
+    "quests": 24,
+    "quest_steps": 62,
+    "steps_max": 5,
+    "event_bosses": 69,
+    "maps": 4,
+    "trainer_battles_on_its_maps": 5,
+    "gap": "the legends are there (69 boss legends against Reborn's 43 Anomalies); missing is the story around them: no episodes, no post-game villain, about 5 trainer battles against Reborn's 91, no new region, no quest chain longer than 5 steps, and no battle facility (the Grounds Ladder's 12 challengers are the Festival's, Core 030)"
   }
- },
- "prismfall": {
-  "1": {
-   "count": 3,
-   "fights": [
-    "Saltmere Kingler (SALTMERE_KINGLER)",
-    "Windfall Row Heracross (WINDFALL_HERACROSS)",
-    "Gym 1 Dorian's Meloetta (DORIAN_GYM1_MELOETTA)"
-   ]
-  },
-  "2": {
-   "count": 1,
-   "fights": [
-    "Dyers' Ford Ariados (DYERS_ARIADOS)"
-   ]
-  },
-  "3": {
-   "count": 3,
-   "fights": [
-    "Cocoonfall Glass Matriarch (GLASS_MATRIARCH)",
-    "Gullcry Kilowattrel (GULLCRY_KILOWATTREL)",
-    "Silk Thief Spidops (EL_SPIDOPS)"
-   ]
-  },
-  "4": {
-   "count": 2,
-   "fights": [
-    "Little Crucible Litleo (AS_LITLEO)",
-    "Egg Thief Bombirdier (IS_BOMBIRDIER)"
-   ]
-  },
-  "5": {
-   "count": 0,
-   "fights": []
-  },
-  "6": {
-   "count": 0,
-   "fights": []
-  },
-  "7": {
-   "count": 1,
-   "fights": [
-    "Sinkfield Stunfisk (OS_STUNFISK)"
-   ]
-  },
-  "8": {
-   "count": 1,
-   "fights": [
-    "Cinderhorn Druddigon (AS_DRUDDIGON)"
-   ]
-  },
-  "9": {
-   "count": 1,
-   "fights": [
-    "Pit Ringer Falinks (NA_FALINKS)"
-   ]
-  },
-  "10": {
-   "count": 1,
-   "fights": [
-    "Kyogre, Isenmar (KYOGRE_ISENMAR)"
-   ]
-  },
-  "11": {
-   "count": 1,
-   "fights": [
-    "Harpoon Rite Cetitan (IS_OLD_BULL)"
-   ]
-  },
-  "12": {
-   "count": 0,
-   "fights": []
-  },
-  "13": {
-   "count": 0,
-   "fights": []
-  },
-  "14": {
-   "count": 1,
-   "fights": [
-    "Groudon, the Undersands (GROUDON_UNDERSANDS)"
-   ]
-  },
-  "15": {
-   "count": 2,
-   "fights": [
-    "Zekrom, the Engine (ZEKROM_ENGINE)",
-    "Giratina, Reverse Depths (GIRATINA_DEPTHS)"
-   ]
-  },
-  "16": {
-   "count": 0,
-   "fights": []
-  },
-  "17": {
-   "count": 2,
-   "fights": [
-    "Pecharunt, Lightless Deep (PECHARUNT_DEEP)",
-    "Old Cinder Charizard (AS_OLD_CINDER)"
-   ]
-  },
-  "18": {
-   "count": 2,
-   "fights": [
-    "Old Pincer Pinsir (EL_OLD_PINCER)",
-    "Causeway Matriarch Kangaskhan (IS_CAUSEWAY_MATRIARCH)"
-   ]
-  },
-  "19": {
-   "count": 1,
-   "fights": [
-    "Dragonsworn Haxorus (AS_BOSS_HAXORUS)"
-   ]
-  },
-  "20": {
-   "count": 3,
-   "fights": [
-    "The Eighteen: the Tide",
-    "The Eighteen: the Eclipse",
-    "The Eighteen: the Dawn"
-   ]
-  }
- },
- "extras": {
-  "hard_only": "every Warden's ace is a 2-bar boss on Hard (Gyms 1-18: +1 in each of Chapters 1-18)",
-  "conditional": "Reshiram at Wyrmrest, Chapter 18, on the :war_legend == :neither path",
-  "postgame": "about 70 event-boss legends (PG_*) in the post-game Registry, Roamers and legend quests"
- }
 }
