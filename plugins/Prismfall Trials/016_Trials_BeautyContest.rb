@@ -319,6 +319,122 @@ module Prismfall
       return list[0..-2].join(", ") + _INTL(" and ") + list[-1]
     end
 
+    #---------------------------------------------------------------------------
+    # Zenith Balance Scale Scoreboard Overlay (rendered in-engine; safe no-op in headless tests)
+    #---------------------------------------------------------------------------
+    class BoardUI
+      def self.available?
+        return defined?(Viewport) && defined?(Sprite) && defined?(Bitmap) &&
+               Graphics.respond_to?(:width) && Graphics.width.to_i >= 320
+      rescue StandardError
+        false
+      end
+
+      def initialize(match, game)
+        @active = self.class.available?
+        return unless @active
+        @match = match
+        @game  = game
+        @vp = Viewport.new(0, 0, Graphics.width, Graphics.height)
+        @vp.z = 99_950
+        @spr = Sprite.new(@vp)
+        @spr.bitmap = Bitmap.new(Graphics.width, 152)
+        pbSetSystemFont(@spr.bitmap) if defined?(pbSetSystemFont)
+        draw(nil)
+      rescue StandardError
+        dispose
+      end
+
+      def draw(res)
+        return unless @active && @spr && @spr.bitmap && !@spr.bitmap.disposed?
+        bmp = @spr.bitmap
+        bmp.clear
+        w = bmp.width
+        # Zenith slate-navy backdrop with brushed brass border
+        bmp.fill_rect(8, 6, w - 16, 140, Color.new(12, 18, 34, 232))
+        bmp.fill_rect(8, 6, w - 16, 2, Color.new(236, 192, 82, 255))
+        bmp.fill_rect(8, 144, w - 16, 2, Color.new(236, 192, 82, 255))
+        bmp.fill_rect(8, 6, 2, 140, Color.new(236, 192, 82, 255))
+        bmp.fill_rect(w - 10, 6, 2, 140, Color.new(236, 192, 82, 255))
+
+        # Header + Active Rules strip
+        bmp.font.size = 18
+        bmp.font.color = Color.new(246, 212, 108)
+        title = "#{@game[:name]}  ·  Round #{@match.round + (res ? 0 : 1)}"
+        bmp.draw_text(18, 10, w - 36, 22, title, 0)
+        rules_txt = @match.rules.empty? ? "Base Rules (0.8× Avg · Out at -10)" :
+                    "Active: " + @match.rules.map { |r| { :DUPLICATES => "No Dupes", :EXACT_DOUBLE => "Exact ×2", :ZERO_HUNDRED => "100 > 0" }[r] || r.to_s }.join(" · ")
+        bmp.font.size = 14
+        bmp.font.color = Color.new(158, 182, 218)
+        bmp.draw_text(18, 12, w - 36, 20, rules_txt, 2)
+
+        # 4 Seat Cards with lamp indicator (warm amber = alive, dark = eliminated)
+        seats = @match.seats
+        cw = ((w - 40) / [seats.length, 1].max) - 6
+        seats.each_with_index do |s, i|
+          sx = 18 + i * (cw + 6)
+          sy = 38
+          alive = !s.out
+          bg = alive ? Color.new(24, 34, 62, 240) : Color.new(20, 22, 28, 220)
+          bd = (res && res[:winners].include?(s.id)) ? Color.new(108, 242, 168) :
+               (alive ? Color.new(96, 122, 176) : Color.new(64, 68, 80))
+          bmp.fill_rect(sx, sy, cw, 56, bg)
+          bmp.fill_rect(sx, sy, cw, 2, bd)
+          bmp.fill_rect(sx, sy + 54, cw, 2, bd)
+          # Overhead seat lamp
+          lamp = alive ? Color.new(255, 212, 88) : Color.new(54, 58, 68)
+          bmp.fill_rect(sx + cw - 14, sy + 6, 8, 8, lamp)
+          bmp.font.size = 15
+          bmp.font.color = alive ? Color.new(240, 244, 252) : Color.new(124, 130, 146)
+          bmp.draw_text(sx + 6, sy + 4, cw - 24, 20, s.name, 0)
+          bmp.font.size = 16
+          bmp.font.color = alive ? Color.new(255, 220, 112) : Color.new(186, 88, 96)
+          bmp.draw_text(sx + 6, sy + 24, cw - 12, 20, alive ? "Score: #{s.score} / #{@match.limit(s)}" : "OUT", 0)
+          if res && res[:picks].key?(s.id)
+            bmp.font.size = 14
+            bmp.font.color = res[:invalid].include?(s.id) ? Color.new(244, 108, 108) : Color.new(132, 220, 255)
+            bmp.draw_text(sx + 6, sy + 38, cw - 12, 18, "Pick: #{res[:picks][s.id]}", 0)
+          end
+        end
+
+        # 0..100 Balance Scale Number Line
+        lx = 26; lw = w - 52; ly = 120
+        bmp.fill_rect(lx, ly, lw, 3, Color.new(112, 134, 178))
+        bmp.font.size = 13
+        bmp.font.color = Color.new(152, 168, 198)
+        bmp.draw_text(lx - 4, ly + 4, 30, 16, "0", 0)
+        bmp.draw_text(lx + lw / 2 - 14, ly + 4, 28, 16, "50", 1)
+        bmp.draw_text(lx + lw - 28, ly + 4, 32, 16, "100", 2)
+        if res
+          res[:picks].each do |sid, val|
+            px = lx + (val * lw / 100.0).round
+            col = res[:winners].include?(sid) ? Color.new(108, 242, 168) : Color.new(132, 212, 255)
+            bmp.fill_rect(px - 1, ly - 9, 3, 12, col)
+          end
+          tx = lx + (res[:target].to_f * lw / 100.0).round
+          bmp.fill_rect(tx - 2, ly - 14, 5, 19, Color.new(255, 216, 86))
+          bmp.font.color = Color.new(255, 224, 118)
+          bmp.draw_text(lx, ly - 22, lw, 16, "Avg #{Prismfall::BeautyContest.fmt(res[:average])}  →  Target #{Prismfall::BeautyContest.fmt(res[:target])}", 1)
+        end
+      rescue StandardError
+        nil
+      end
+
+      def dispose
+        @spr.bitmap.dispose if @spr && @spr.bitmap && !@spr.bitmap.disposed?
+        @spr.dispose if @spr && !@spr.disposed?
+        @vp.dispose if @vp && !@vp.disposed?
+        @active = false
+      rescue StandardError
+        @active = false
+      end
+    end
+
+    def self.play_cue(se, vol = 75, pitch = 100)
+      return unless BoardUI.available? && defined?(pbSEPlay)
+      pbSEPlay(se, vol, pitch) rescue nil
+    end
+
     # Plays a whole game. Returns true when the player wins.
     def self.play(id, rng: nil)
       rng ||= @rng || Random.new
@@ -326,34 +442,49 @@ module Prismfall
       raise ArgumentError, "Unknown Beauty Contest #{id.inspect}" if !game
       casual = Prismfall.respond_to?(:difficulty) && (Prismfall.difficulty rescue nil) == :CASUAL
       match = Match.new(id, rng: rng, casual: casual)
-      host_say(game, game[:intro]) if game[:intro]
-      host_say(game, "Everyone chooses a number from 0 to 100. The average, times 0.8, is the target. Closest wins the round; everyone else loses a point. At -10, you're out.")
-      host_say(game, "You're new here, so you may lose three points more than the regulars: you're out at {1}.", match.limit(match.human)) if casual
-      host_say(game, "Each time someone is knocked out, a new rule joins the game. Last one standing wins.")
-      until match.over?
-        pick = ask_number(match, game)
-        res  = match.play_round(pick)
-        line = match.seats.select { |s| res[:picks].key?(s.id) }.map { |s| "#{s.name} #{res[:picks][s.id]}" }.join(", ")
-        host_say(game, "{1}. The average is {2}; times 0.8, the target is {3}.", line, fmt(res[:average]), fmt(res[:target]))
-        verdict = []
-        verdict << _INTL("{1} chose the same number: invalid.", names(match, res[:invalid])) if !res[:invalid].empty?
-        if res[:zero_hundred]
-          verdict << _INTL("Zero, and a hundred: {1} wins.", names(match, res[:winners]))
-        elsif res[:winners].empty?
-          verdict << _INTL("Nobody wins this round.")
-        else
-          verdict << _INTL("Closest: {1}.", names(match, res[:winners]))
+      ui = BoardUI.new(match, game)
+      begin
+        host_say(game, game[:intro]) if game[:intro]
+        host_say(game, "Everyone chooses a number from 0 to 100. The average, times 0.8, is the target. Closest wins the round; everyone else loses a point. At -10, you're out.")
+        host_say(game, "You're new here, so you may lose three points more than the regulars: you're out at {1}.", match.limit(match.human)) if casual
+        host_say(game, "Each time someone is knocked out, a new rule joins the game. Last one standing wins.")
+        until match.over?
+          ui.draw(nil)
+          pick = ask_number(match, game)
+          play_cue("GUI sel decision", 70, 108)
+          res  = match.play_round(pick)
+          ui.draw(res)
+          play_cue("Anim/HealBell", 60, 125)
+          line = match.seats.select { |s| res[:picks].key?(s.id) }.map { |s| "#{s.name} #{res[:picks][s.id]}" }.join(", ")
+          host_say(game, "{1}. The average is {2}; times 0.8, the target is {3}.", line, fmt(res[:average]), fmt(res[:target]))
+          verdict = []
+          verdict << _INTL("{1} chose the same number: invalid.", names(match, res[:invalid])) if !res[:invalid].empty?
+          if res[:zero_hundred]
+            verdict << _INTL("Zero, and a hundred: {1} wins.", names(match, res[:winners]))
+          elsif res[:winners].empty?
+            verdict << _INTL("Nobody wins this round.")
+          else
+            verdict << _INTL("Closest: {1}.", names(match, res[:winners]))
+          end
+          verdict << _INTL("An exact hit! The losers lose two points.") if res[:exact]
+          scores = match.seats.reject { |s| s.out && !res[:out].include?(s.id) }.map { |s| "#{s.name} #{s.score}" }.join(", ")
+          host_say(game, verdict.join(" ") + " " + _INTL("Scores: {1}.", scores))
+          res[:out].each do |oid|
+            s = match.seat(oid)
+            play_cue("PF_Bell_Break", 75, 92)
+            ui.draw(res)
+            host_say(game, "{1}'s lamp goes dark at {2}. {1} is out.", s.name, match.limit(s))
+          end
+          res[:new_rules].each { |r| host_say(game, "A new rule enters the floor. " + RULE_TEXT[r]) }
         end
-        verdict << _INTL("An exact hit! The losers lose two points.") if res[:exact]
-        scores = match.seats.reject { |s| s.out && !res[:out].include?(s.id) }.map { |s| "#{s.name} #{s.score}" }.join(", ")
-        host_say(game, verdict.join(" ") + " " + _INTL("Scores: {1}.", scores))
-        res[:out].each { |oid| s = match.seat(oid); host_say(game, "{1} has reached {2}. {1} is out.", s.name, match.limit(s)) }
-        res[:new_rules].each { |r| host_say(game, "A new rule. " + RULE_TEXT[r]) }
+        won = match.won?
+        play_cue(won ? "Anim/HealBell" : "Anim/Darkness4", 80, won ? 110 : 80)
+        @last_result = { :id => id, :won => won, :rounds => match.round, :score => match.human.score,
+                         :knocked_out => match.knocked_out.dup }
+        return won
+      ensure
+        ui.dispose
       end
-      won = match.won?
-      @last_result = { :id => id, :won => won, :rounds => match.round, :score => match.human.score,
-                       :knocked_out => match.knocked_out.dup }
-      return won
     end
   end
 end

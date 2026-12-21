@@ -147,12 +147,37 @@ module FieldEffects
       return NIGHT_TYPES.any? { |t| battler.pbHasType?(t) }
     end
 
+    # Subtle battle-screen presentation cue (no-op in headless Ruby harnesses).
+    def self.vfx_pulse(battle, kind)
+      return unless battle && battle.scene && defined?(Viewport) && Graphics.respond_to?(:width)
+      case kind
+      when :toll
+        pbSEPlay("Anim/Darkness4", 45, 72) rescue nil
+        if $game_screen && $game_screen.respond_to?(:start_flash)
+          $game_screen.start_flash(Color.new(18, 8, 34, 90), 6) rescue nil
+        end
+      when :truce
+        pbSEPlay("Anim/HealBell", 55, 118) rescue nil
+        if $game_screen && $game_screen.respond_to?(:start_flash)
+          $game_screen.start_flash(Color.new(252, 240, 198, 72), 10) rescue nil
+        end
+      when :firefly
+        pbSEPlay("Anim/Flash", 65, 132) rescue nil
+        if $game_screen && $game_screen.respond_to?(:start_flash)
+          $game_screen.start_flash(Color.new(255, 242, 136, 110), 8) rescue nil
+        end
+      end
+    rescue StandardError
+      nil
+    end
+
     # Thales' truce (585 BC, the Halys: the Medes and the Lydians stopped fighting
     # when day turned to night and made peace). A round in which nobody uses a
     # damaging move is a truce: the eclipse takes nothing, and everyone catches
     # their breath (1/8 of their HP).
     # In-game text stays in the world: no history lesson (Reuben, 2026-12-11).
     def self.truce!(battle)
+      vfx_pulse(battle, :truce)
       battle.pbDisplay(_INTL("A truce was called. The eclipse took nothing this turn."))
       battle.pbPriority(true).each do |b|
         next if b.fainted? || !b.canHeal?
@@ -175,6 +200,7 @@ module FieldEffects
       end
       stat = strongest_stat(battler)
       return false if !battler.pbCanLowerStatStage?(stat, nil, nil, false)
+      vfx_pulse(battle, :toll)
       say(battle, :sap, "The black sun bore down on {1}!", battler.pbThis(true))
       contrary = battler.hasActiveAbility?(:CONTRARY)
       before = battler.stages[stat]
@@ -362,6 +388,7 @@ FieldEffects.register(:ECLIPSE_FINALIS, {
         battle.allOtherSideBattlers(user.index).each do |t|
           next if !ecl.can_be_blinded?(battle, t, user)
           if !told
+            ecl.vfx_pulse(battle, :firefly)
             battle.pbDisplay(FieldEffects.format("{1} flashed like a firefly in the dark!", user.pbThis))
             told = true
           end

@@ -299,7 +299,7 @@ tr.quest(:OS_UNQUIET_ELECTOR, {
 tr.quest(:OS_UNOWN_MURALS, {
   :trial => :OSSARIA, :title => "The Mural Gallery's Missing Letter", :giver => "Curator-Elect Nasrin Vael", :map => 207,
   :where => "the Mural Gallery, Duneholt", :rank => 2, :points => 3, :rec_level => 30, :chapter => 6,
-  :unlock => "switch(116)", :board => true, :tags => [:puzzle, :lore],
+  :unlock => "switch(116) || (switch(195) && badges >= 5)", :board => true, :tags => [:puzzle, :lore],
   :summary => "One Unown is missing from the gallery's great inscription, and the sentence is wrong without it.",
   :steps => { :ask => "Find the missing Unown letter in the Ossuary of Dunes.",
               :read => "Read the corrected inscription." },

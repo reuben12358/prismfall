@@ -454,6 +454,27 @@ def build_194():
             'at': [43, 35],
             'item': 'FULLHEAL',
         },
+        {
+            'type': 'event',
+            'name': 'The Assessor (Beauty Contest)',
+            'at': [31, 17],
+            'pages': [{
+                'graphic': {'sprite': 'trainer_GENTLEMAN', 'dir': 'down'},
+                'trigger': 'action',
+                'move': 'fixed',
+                'commands': [{
+                    'script': (
+                        'if defined?(Prismfall::Trials::Script) && $player && $player.badge_count >= 12\n'
+                        '  Prismfall::Trials::Script.run_scene(:ZE_BEAUTY_CONTEST, :talk)\n'
+                        'else\n'
+                        '  pbMessage(_INTL("The Assessor: (In pressed Exchange slate, tapping a brass tuning-fork against a lacquered balance scale.)"))\n'
+                        '  pbMessage(_INTL("The Assessor: We convene the Salon of the Balance here in Council Ward — zero to a hundred, four seats, four fifths of the mean. Pure poise under pressure."))\n'
+                        '  pbMessage(_INTL("The Assessor: Return once your Badge Case holds twelve seals, traveller. The table keeps a seat warm for anyone who survives that long."))\n'
+                        'end'
+                    ),
+                }],
+            }],
+        },
     ]
 
     # Protect all event spots, door thresholds & main thoroughfares

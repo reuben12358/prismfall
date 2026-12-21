@@ -1124,7 +1124,7 @@ def build_420():
         E.append({
             'type': 'event', 'name': f'Gate to Hanging Stair (820) {gx}', 'at': [gx, 0],
             'pages': [{'trigger': 'touch', 'through': True, 'commands': _guarded_transfer(
-                820, 36, 148, 'up',
+                820, 40, 38, 'up',
                 "THE HANGING STAIR (820) — Bolted iron catwalks and chain-ladders climb into the mist toward the Drowned Road.",
             )}],
         })
