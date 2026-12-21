@@ -17,12 +17,9 @@
      ```
    - Never run broad `rg` over `/home/antigravity/pf_engine_run/` (hangs on thousands of unpacked sprites).
    - Never run unbracketed `pkill -f <pat>` (kills its own shell); list with `ps -eo pid,args | grep "[p]at"` and `kill <pid>`.
-4. **One Milestone = One Fresh Chat (No Routine `/compact`, Law 29):**
+4. **Multi-Milestone Continuity & Smart Rotation (No Routine `/compact`, Law 29):**
    - Keep durable state in `prismfall-brain`, `prismfall-handoff`, and `gemini_brain/CURRENT_HANDOFF.md` (`<= 80` lines).
-   - After finishing & pushing a discrete wave (or ~15–20+ turns), run `prismfall-handoff` Mode B:
-     1. Verify push via `/home/antigravity/pf_wt`.
-     2. Promote any permanent rules via `update_skill` + mirror to `gemini_brain/`.
-     3. Overwrite `gemini_brain/CURRENT_HANDOFF.md`.
-     4. Run `python3 gemini_brain/scripts/check_brain.py --check`.
-     5. Commit & push `gemini_brain/`, then output a 1-line starter prompt for a fresh chat.
+   - **Keep working across multiple milestones in the same chat** instead of rotating after every single wave.
+   - After each pushed milestone, quietly refresh `CURRENT_HANDOFF.md` + `python3 gemini_brain/scripts/check_brain.py --check` and push via `/home/antigravity/pf_wt` so durable state is always safe.
+   - **Proactively warn Reuben to rotate (with a 1-line starter prompt) ONLY when the conversation is genuinely getting heavy / approaching compaction** (or when Reuben explicitly asks to wrap up / hand off).
    - Only use `/compact` as an emergency measure mid-VM to finish pushing before opening a clean thread.
