@@ -5,6 +5,7 @@ parent: 360
 bgm: Route 3
 map_audio: {bgm: Route - Ossaria, bgs: Wind - Isenmar, bgs_volume: 50}
 field: MOUNTAIN
+fog: {name: prismfall_seamist, opacity: 18, blend: 0, zoom: 200, sx: -1, sy: 0}
 tone: [12, 4, -10, 6]
 metadata:
   ShowArea: true

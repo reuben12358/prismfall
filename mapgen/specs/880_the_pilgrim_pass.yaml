@@ -5,6 +5,7 @@ field: MOUNTAIN
 map_audio:
   bgm: Town - Crownhaven
   bgs: ''
+fog: {name: prismfall_seamist, opacity: 20, blend: 1, zoom: 200, sx: -1, sy: 0}
 tone:
 - 4
 - 2

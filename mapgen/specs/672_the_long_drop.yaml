@@ -7,6 +7,7 @@ map_audio:
   bgs: Drip - Nadir
   bgs_volume: 50
 field: SCRAPYARD
+fog: {name: prismfall_seamist, opacity: 20, blend: 0, zoom: 200, sx: 2, sy: 0}
 tone:
 - -14
 - -8

@@ -6,6 +6,7 @@ map_audio:
   bgm: Route - Elowen
   bgs: ''
 field: MEADOW
+fog: {name: prismfall_seamist, opacity: 14, blend: 1, zoom: 210, sx: 1, sy: 0}
 tone:
 - 10
 - 4
