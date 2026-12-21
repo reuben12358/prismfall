@@ -95,8 +95,27 @@ Prismfall::Narrative::GAME_OVERS.merge!(Prismfall::FatalFights::GAME_OVERS) if d
 
 class << TrainerBattle
   alias __pf_fatal_start start unless method_defined?(:__pf_fatal_start)
+  # The trainers in a start's arguments: [type, name, version], the version 0 where none is given. A double names two
+  # (TrainerBattle.start(:SAILOR, "Corran", :BIKER, "Dace")): reading the second's type as a version raised
+  # NoMethodError and the battle never started (Claude, 2026-12-21: found by the boss win-rate run, Ch3's poachers).
+  def pf_fatal_trainers(args)
+    ret = []
+    i = 0
+    while i < args.length
+      if args[i].is_a?(Symbol) && args[i + 1].is_a?(String)
+        ver = args[i + 2].is_a?(Integer) ? args[i + 2] : 0
+        ret.push([args[i], args[i + 1], ver])
+        i += args[i + 2].is_a?(Integer) ? 3 : 2
+      else
+        i += 1
+      end
+    end
+    return ret
+  end
+
   def start(*args)
-    id = (args[0].is_a?(Symbol) && args[1].is_a?(String)) ? Prismfall::FatalFights::TRAINERS[[args[0], args[1], args[2].to_i]] : nil
+    id = nil
+    pf_fatal_trainers(args).each { |t| id ||= Prismfall::FatalFights::TRAINERS[t] }
     return __pf_fatal_start(*args) if !id
     return Prismfall::FatalFights.fight(id) { __pf_fatal_start(*args) }
   end

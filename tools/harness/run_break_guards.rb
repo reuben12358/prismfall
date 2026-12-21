@@ -1006,6 +1006,17 @@ ff = begin
 rescue StandardError => e
   { :err => "#{e.class}: #{e.message} #{e.backtrace.first(3).join(' | ')}" }
 end
+# A double started with two trainers and no version numbers (Ch3's poachers, Ch17's barricade, Cragholm's mine pair)
+# goes through the same wrapper: it has to read both trainers, not take the second's type for a version.
+dbl = begin
+  TrainerBattle.pf_fatal_trainers([:SAILOR, "Corran", :BIKER, "Dace"]) == [[:SAILOR, "Corran", 0], [:BIKER, "Dace", 0]] &&
+    TrainerBattle.pf_fatal_trainers([:FIXER_ILANA, "Ilana", 1, :FIXER_VEX, "Vex", 2]) == [[:FIXER_ILANA, "Ilana", 1], [:FIXER_VEX, "Vex", 2]] &&
+    TrainerBattle.pf_fatal_trainers([:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila"]) == [[:RIVAL_REID, "Reid", 4], [:RIVAL_MILA, "Mila", 0]] &&
+    TrainerBattle.pf_fatal_trainers([:COMMANDER_HOLLIS, "Hollis", 3]) == [[:COMMANDER_HOLLIS, "Hollis", 3]]
+rescue StandardError => e
+  e.message
+end
+check("  a double with no version numbers starts (both trainers read; none mistaken for a version)", dbl == true, dbl.inspect)
 check("fights you may not lose: every one is a real trainer or boss with a game over in the registry (#{(Prismfall::FatalFights::TRAINERS.size + Prismfall::FatalFights::BOSSES.size + 1 rescue 0)})",
       ff[:reg] && ff[:known], ff[:err].to_s)
 check("  a loss is a game over with no blackout; \"Stand again\" fights again until it is won",

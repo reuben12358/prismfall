@@ -3916,3 +3916,11 @@ I changed four of the harness tests to keep up. None of them changes anything in
 - `run_beauty_contest.rb`: it expects your new host line, "A new rule enters the floor."
 - `run_mega.rb`: Anja's anchor Metagross keeps its HP through a level-up.
 - `run_trials.rb`: Seven Bouts gets up to 8 runs.
+
+### 15. Doubles with no version numbers crashed before the battle (Claude, 2026-12-21)
+
+A trainer double started like `TrainerBattle.start(:SAILOR, "Corran", :BIKER, "Dace")` (two trainers, no version
+numbers) raised NoMethodError in the fights-you-may-not-lose wrapper (Core 058) before the battle began. That covers
+Ch3's poachers, Ch17's barricade, Underveil's Mallory and Kade, the Cragholm mine pair and two of the game-over fights.
+It's fixed in the wrapper, so your events stay as they are, and `run_break_guards` checks it. The win rates for every
+boss, after the AI upgrade, are in `design/DIFFICULTY_ALL_ACTS.md`.

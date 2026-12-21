@@ -2,9 +2,9 @@
 """Every act's boss and Warden win rates in one table.
 
 Reads the winrates.json of each batch directory given (tools/harness/run_winrates.rb writes one per run) and prints,
-per act, each fight's win rate for the Standard typical team, the Standard prepared team and the Casual typical team.
-A batch whose name contains "prep" is the prepared team; the mode comes from the file. When two batches hold the same
-fight and column, the newer file wins.
+per act, each fight's win rate for the Standard typical team, the Standard prepared team, the Hard prepared team and
+the Casual typical team. A batch whose name contains "prep" is the prepared team; the mode comes from the file. When
+two batches hold the same fight and column, the newer file wins.
 
   python3 -I tools/audit/boss_table.py /tmp/claude_em/wr2            # every batch under that directory
   python3 -I tools/audit/boss_table.py DIR --rekey rekey.txt         # adds the cap in force and the foe's ace
@@ -25,11 +25,13 @@ ACTS = [
      ["R9HOL", "R9ROM", "G9", "R10TES", "G10", "BKYO", "R11SOL", "R11MILA", "G11", "G12", "L3O", "L3M", "L3F", "L3OA",
       "L3FA", "K5", "M12", "KR13"]),
     ("Act IV (Gyms 13-16; caps 74, 78, 82, 85)",
-     ["G13", "M14", "K6", "BGRO", "G14", "BGIR", "BORI", "G15", "BZEK", "G16", "GUT", "BARR", "KR17", "Q17",
-      "TWARD"]),
+     ["R13ILA", "G13", "M14", "K6", "BGRO", "R14JUN", "G14", "BGIR", "BORI", "R15ROM", "R15HOLROM", "R15HOLMAG", "G15",
+      "BZEK", "R16VEX", "R16ROMTES", "R16REIMIL", "G16", "TRIO_KNOW", "TRIO_EMO", "TRIO_WILL", "TRIO_KNOW_R",
+      "TRIO_EMO_R", "TRIO_WILL_R", "GUT", "BARR", "KR17", "Q17", "TWARD"]),
     ("Act V (Gyms 17-18, the Festival; caps 88, 90, 95)",
-     ["ROWE", "K7", "G17", "HIRD", "EMBR", "MIXD", "TOLL", "G18", "LAD12", "LAD6", "J4", "K8", "K9", "VALEN",
-      "VOSS", "VOSSC", "KING", "QH", "ARC", "ARCF", "ARCM", "ARCG", "ARCW", "ARCJ"]),
+     ["ROWE", "K7", "G17", "R18KAEL", "R18YRSA", "HIRD", "EMBR", "MIXD", "TOLL", "G18", "LAD12", "LAD6", "J4", "K8",
+      "K9", "VALEN", "VOSS", "VOSSC", "KING", "QH", "R20TESMIL", "R20REIROM", "R20TAG", "R20ORIN", "R20ORIN_R",
+      "E18_TIDE", "E18_ECLIPSE", "E18_DAWN", "ARC", "ARCF", "ARCM", "ARCG", "ARCW", "ARCJ"]),
 ]
 
 
@@ -41,7 +43,12 @@ def load(root):
         prep = "prep" in os.path.basename(os.path.dirname(p))
         fresh = set()
         for r in json.load(open(p)):
-            col = "CAS" if r["mode"] == "CASUAL" else ("HARD" if r["mode"] == "HARD" else ("PREP" if prep else "STD"))
+            if r["mode"] == "CASUAL":
+                col = "CAS"
+            elif r["mode"] == "HARD":
+                col = "HPREP" if prep else "HARD"
+            else:
+                col = "PREP" if prep else "STD"
             if (r["fight"], col) not in fresh:
                 fresh.add((r["fight"], col))
                 cells.pop((r["fight"], col), None)
@@ -79,14 +86,14 @@ def main():
         if not rows:
             continue
         print(f"### {title}\n")
-        head = "| Fight | Cap | Foe ace | Standard, typical | Standard, prepared | Casual, typical |"
+        head = "| Fight | Cap | Foe ace | Standard, typical | Standard, prepared | Hard, prepared | Casual, typical |"
         print(head)
-        print("|---|---|---|---|---|---|")
+        print("|---|---|---|---|---|---|---|")
         for k in rows:
             seen.add(k)
             b, cap, ace = rekey.get(k, ("", "", ""))
             print(f"| {labels[k]} | {cap} | {ace} | {cell(cells.get((k, 'STD')))} | {cell(cells.get((k, 'PREP')))} | "
-                  f"{cell(cells.get((k, 'CAS')))} |")
+                  f"{cell(cells.get((k, 'HPREP')))} | {cell(cells.get((k, 'CAS')))} |")
         print()
     left = sorted(set(labels) - seen)
     if left:
