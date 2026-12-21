@@ -393,8 +393,8 @@ def counters_ahead(s, b):
         g = json.load(open(os.path.join(ROOT, 'design', 'warden_gates.json'), encoding='utf-8'))
         _CT = (V, V.apply_velmora(V.parse_species('/home/claude/ref/ebdx_renovation/PBS')[0]), g['wardens'], g['rules'])
     V, sp, ws, r = _CT
-    hz, pend = r.get('counter_horizon', 0), r.get('counter_pending', [])
-    return s in sp and any(w['n'] - hz <= b < w['n'] and w['n'] not in pend and V.counters(sp, s, w, V.SE_ON) for w in ws)
+    hz, last = r.get('counter_horizon', 0), r.get('counter_last_gym', 18)
+    return s in sp and any(w['n'] - hz <= b < w['n'] and w['n'] <= last and V.counters(sp, s, w, V.SE_ON) for w in ws)
 
 
 def gift_pool(b, theme, used, sd, floors, have, starters):

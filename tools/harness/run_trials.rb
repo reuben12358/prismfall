@@ -338,7 +338,7 @@ end
 # with N - counter_horizon .. N - 1 badges: immune to the Warden's type (a type, or every regular ability) and super
 # effective on it with a type of its own, in its line by the Warden's cap; Wonder Guard when the type can't hit it.
 chz = gates["rules"]["counter_horizon"] || 0
-cpending = gates["rules"]["counter_pending"] || []
+clast = gates["rules"]["counter_last_gym"] || 18
 wg_se = { "FIRE" => %w[GRASS ICE BUG STEEL], "FLYING" => %w[GRASS FIGHTING BUG], "ROCK" => %w[FIRE ICE FLYING BUG],
           "GHOST" => %w[PSYCHIC GHOST], "DARK" => %w[PSYCHIC GHOST] }
 members_upto = nil
@@ -402,7 +402,7 @@ em.ids.each do |id|
   end
   gates["wardens"].each do |w|
     n = w["n"]
-    next if real >= n || real < n - chz || cpending.include?(n) || d[:counter_ok]
+    next if real >= n || real < n - chz || n > clast || d[:counter_ok]
     vsp = sp
     if !d[:form] && defined?(Prismfall::VelmoraForms) && Prismfall::VelmoraForms::SPECIES.include?(sp.species) &&
        Prismfall::VelmoraForms.available?(sp.species)
@@ -419,7 +419,7 @@ check("Revision 16: no event Pokemon is a type answer to the next #{horizon} War
 early = em.ids.count { |id| !em.get(id)[:stub] && (em.get(id)[:chapter] || 99) <= 2 }
 check("each Warden's complete-counter immunities are the ones its own field keeps (warden_gates.json hard.immune_types)",
       field_errors.empty?, field_errors.first(4).join("; "))
-check("Reuben 2026-12-21: no event Pokemon completely counters a Warden within #{chz} badges of that gym",
+check("Reuben 2026-12-21: no event Pokemon completely counters Wardens 1-#{clast} within #{chz} badges of that gym",
       counter_errors.empty?, "#{counter_errors.length}: " + counter_errors.first(6).join("; "))
 check("at least 8 event Pokemon in Chapters 0-2", early >= 8, "#{early}")
 check("at least 40 event Pokemon in all", em.ids.length >= 40, "#{em.ids.length}")

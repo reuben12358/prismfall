@@ -3853,3 +3853,24 @@ Chapter 3) and the Moth-Silk Thread errand (Mothwell Silk-Spinner to the Blindwa
   963→483 have no way back from where they set you down. If some are one-way on purpose (bleed exits), mark them
   `[known]` the way 195→185 already is. Otherwise add the way back. `/tmp/prismfall_checks/doors.log` style output
   comes from `python3 -I tools/audit/doors.py`.
+
+### 13. "Counter", as Reuben means it: boss movesets now cover their walls (Claude, 2026-12-21)
+
+Reuben: "a gastrodon with storm drain completely counters [a Lanturn with only Water and Electric moves]... we should
+ensure such cases are happening at minimal". So a counter is judged by a boss Pokémon's real moveset. A counter is a
+Pokémon that every one of those attacks does nothing to: through typing, an absorbing ability, Levitate,
+Soundproof / Bulletproof / Wind Rider or Wonder Guard, counted on the boss's own field and with Mold Breaker, Scrappy
+and -ate abilities applied.
+
+The new `tools/harness/run_walls.rb` (part of `run_checks`) tests every Warden and story boss on Standard and Hard
+against everything the player can have by then. It found 16 walled boss Pokémon. Each got one legal move
+swap, and the audit is now at 0 walls beyond Shedinja, the allowed exception. The swaps are below; your movesets
+otherwise stand:
+Sahar's Hippowdon Yawn→Crunch (Hard: Whirlwind→Crunch) and Runerigus Haze→Double-Edge; Hard Juno's Whimsicott Grassy
+Terrain→Moonblast; Hard Odessa's Noivern Hurricane→Air Slash (Bramblin's Wind Rider); Ilsa's Gothitelle Taunt→Energy
+Ball and Hard Slowbro Calm Mind→Fire Blast; Hard Bastian's Carbink Explosion→Misty Explosion; Ysolde's Gengar
+Shadow Ball→Hex (Bulletproof); Nyx's Grimmsnarl Taunt→Foul Play (both modes); Ch14 Juno's Lilligant Energy Ball→
+Pollen Puff (Sap Sipper); the Eclipse Arceus Focus Blast→Body Press (Bulletproof).
+
+The type rule from section 9 now applies to Wardens 1–14 only. Reuben: "until midway thru act 4... after that all
+bets are off". So the Fairy kingdom keeps its Fairies, and nothing was emptied there. Casual teams are not changed.

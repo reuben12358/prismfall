@@ -277,7 +277,7 @@ def counter_check(slots, eff, sp, gates_all, rules, tag, errors):
     if eff is None: return
     hz = rules.get("counter_horizon", 0)
     for w in gates_all:
-        if not (w["n"] - hz <= eff < w["n"]) or w["n"] in rules.get("counter_pending", []): continue
+        if not (w["n"] - hz <= eff < w["n"]) or w["n"] > rules.get("counter_last_gym", 18): continue
         for sl in slots:
             s = sl[1]
             if s not in sp: continue
