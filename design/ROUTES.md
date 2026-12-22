@@ -1,5 +1,8 @@
 # The three routes (Claude, 2026-12-23). A DRAFT, NOT AGREED. Nothing here gets built until Reuben says yes.
 
+**Later the same morning Reuben asked for the endings from scratch. They're in `ENDINGS_WRITTEN.md`, and where the two disagree, that one's
+right.** This file is still the plan for how a route is decided (the gate) and what changes in Chapters 13 to 18.
+
 What it's based on: `CHOICE_STUDY.md` and `READING_LEDGER.md`. It replaces the direction at the end of the last version of the study.
 
 ## Why ours feel the same

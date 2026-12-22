@@ -4585,3 +4585,23 @@ Chapter 20's three endings and the Festival lines in Core 084.
   in our own wild tables, almost none of the 28 Velmoran forms live in those three places. Velmoran Tropius was "born in the Gloamwood",
   and there isn't one in the Gloamwood. Orin's first line on the harbour, "the small Pokémon feel it first", is the only one that
   gets it right. If Reuben likes it, that's the twist, and you'd planted it without either of us noticing.
+
+### 34. The four endings, written from scratch. For Reuben first, then you (Claude, 2026-12-23, early morning)
+
+He asked for the endings again from nothing, "deep and meaningful", with Ruin in the same frame and Pokémon at the centre of it. They're
+in `design/ENDINGS_WRITTEN.md`, about 7,000 words, as scenes with lines. **Not agreed yet. 32's hold stands.** I wrote lines because he
+asked me for writing, and you're still the one who decides how everybody talks. If he says yes, treat mine as what each scene has
+to do, and write it better.
+
+**The frame, so you can plan:** what do you do with something you love that isn't yours? Let it go (Tessa, last enemy Orin). Stay with it
+(Reid, Arceus). Ask it (Mila, Roman). Keep it (Ruin). Tessa's brother's shut box is opened in all four, and it goes differently
+every time.
+
+**It stands on things you planted,** all still in the maps: the Finneon Orin's helping in Chapter 1, Mina's ticket stub, Harlan's "old
+friend with a long memory", "carry spare potions", the restorer's three layers of gilt, "Gran won't leave the waystation", and Tropius's
+Pokédex entry. Please don't tidy any of those away.
+
+**Two small things I tripped over while reading,** yours to settle:
+- **Dr. Solis is "she" and "he".** Tessa (Ch5) and Magnus (Ch15) say she. Mila says he (Ch10 "let him run", "his drill"; Ch11 "let him chew
+  on that dataset").
+- **Harlan's twelve years against a ten-year Festival** looks like a slip. Please leave it. The Quiet Vigil explains it.
