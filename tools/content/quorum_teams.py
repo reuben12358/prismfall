@@ -10,7 +10,7 @@ and Casual (v + 200: eight levels down, untrained, IV 16, one Hyper Potion; the 
 boss fight keeps). The ace is a boss on Standard and Hard (Bosses 131: the bars below); Casual has none.
 Every team has at least two answers to a Shedinja (run_shedinja.rb counts them).
 The blueprint's #7 (the Auditor Squad) and #18's Chief Guard need names and classes from Gemini; until the Chief
-Guard has a team, #18 is Dax alone with six (one trainer against the player and Lyra), as #6 is against the player
+Guard has a team, #18 is Dax alone with six (one trainer against the player and Mireya), as #6 is against the player
 and Roman. Levels: ACE_LEVEL below (the post-game band, 93 -> 100).
 """
 import os
@@ -41,7 +41,7 @@ FIGHTS = [
         mon('SALAZZLE', 82, ['FLAMETHROWER', 'SLUDGEWAVE', 'NASTYPLOT', 'TOXIC'], 'CORROSION', 'FOCUSSASH', 'TIMID', 'spec'),
         mon('SYLVEON', 82, ['HYPERVOICE', 'SHADOWBALL', 'WISH', 'PROTECT'], 'PIXILATE', 'LEFTOVERS', 'MODEST', 'sdef'),
         mon('GLIMMORA', 84, ['POWERGEM', 'SLUDGEWAVE', 'EARTHPOWER', 'STEALTHROCK'], 'TOXICDEBRIS', 'LIFEORB', 'MODEST', 'spec')]),
-    (2, 'QUORUM_SOREN', 'Soren', 1, 'BEACH', False, 2, False, "A blockade is only as good as its weather.", [
+    (2, 'QUORUM_SOREN', 'Kellen', 1, 'BEACH', False, 2, False, "A blockade is only as good as its weather.", [
         mon('PELIPPER', 82, ['HURRICANE', 'SCALD', 'UTURN', 'ROOST'], 'DRIZZLE', 'DAMPROCK', 'MODEST', 'bulk'),
         mon('LANTURN', 81, ['THUNDERBOLT', 'SCALD', 'VOLTSWITCH', 'THUNDERWAVE'], 'VOLTABSORB', 'LEFTOVERS', 'CALM', 'sdef'),
         mon('LUDICOLO', 82, ['HYDROPUMP', 'GIGADRAIN', 'ICEBEAM', 'LEECHSEED'], 'SWIFTSWIM', 'LIFEORB', 'MODEST', 'spec'),
@@ -55,7 +55,7 @@ FIGHTS = [
         mon('SLOWKING', 84, ['SLUDGEBOMB', 'PSYCHIC', 'FLAMETHROWER', 'TRICKROOM'], 'REGENERATOR', 'COLBURBERRY', 'QUIET', 'trs', form=1, slow=True),
         mon('REUNICLUS', 84, ['PSYCHIC', 'FOCUSBLAST', 'SHADOWBALL', 'CALMMIND'], 'MAGICGUARD', 'LIFEORB', 'QUIET', 'trs', slow=True),
         mon('HATTERENE', 86, ['PSYCHIC', 'DAZZLINGGLEAM', 'MYSTICALFIRE', 'TRICKROOM'], 'MAGICBOUNCE', 'LIFEORB', 'QUIET', 'trs', slow=True)]),
-    (4, 'QUORUM_LYRA', 'Lyra', 1, 'GLASS_DUNES', False, 2, False, "Turn back before Driftwood. I mean it.", [
+    (4, 'QUORUM_LYRA', 'Mireya', 1, 'GLASS_DUNES', False, 2, False, "Turn back before Driftwood. I mean it.", [
         mon('CHANDELURE', 84, ['SHADOWBALL', 'FLAMETHROWER', 'ENERGYBALL', 'TRICK'], 'FLASHFIRE', 'CHOICESCARF', 'TIMID', 'spec'),
         mon('HAXORUS', 84, ['DRAGONDANCE', 'OUTRAGE', 'EARTHQUAKE', 'POISONJAB'], 'MOLDBREAKER', 'LUMBERRY', 'JOLLY', 'phys'),
         mon('NOIVERN', 84, ['HURRICANE', 'DRACOMETEOR', 'FLAMETHROWER', 'UTURN'], 'INFILTRATOR', 'CHOICESPECS', 'TIMID', 'spec'),
@@ -64,11 +64,11 @@ FIGHTS = [
         mon('DRAGAPULT', 87, ['DRAGONDARTS', 'PHANTOMFORCE', 'UTURN', 'DRAGONDANCE'], 'CLEARBODY', 'LIFEORB', 'JOLLY', 'phys')]),
     (5, 'QUORUM_DAX', 'Dax', 1, 'GLITCH', False, 2, False, "Good. A door worth the charge.", [
         mon('SKARMORY', 84, ['STEALTHROCK', 'SPIKES', 'BRAVEBIRD', 'ROOST'], 'STURDY', 'ROCKYHELMET', 'IMPISH', 'pdef'),
-        mon('KLEFKI', 83, ['SPIKES', 'THUNDERWAVE', 'FOULPLAY', 'LIGHTSCREEN'], 'PRANKSTER', 'LIGHTCLAY', 'CALM', 'sdef'),
+        mon('ARCTOZOLT', 84, ['BOLTBEAK', 'ICICLECRASH', 'BLIZZARD', 'THUNDERWAVE'], 'VOLTABSORB', 'CHOICESCARF', 'NAIVE', 'phys'),
         mon('ROTOM', 84, ['HYDROPUMP', 'THUNDERBOLT', 'WILLOWISP', 'VOLTSWITCH'], 'LEVITATE', 'LEFTOVERS', 'MODEST', 'bulk', form=2),
         mon('ELECTIVIRE', 84, ['WILDCHARGE', 'ICEPUNCH', 'CROSSCHOP', 'FIREPUNCH'], 'MOTORDRIVE', 'LIFEORB', 'ADAMANT', 'phys'),
         mon('COPPERAJAH', 85, ['HEAVYSLAM', 'PLAYROUGH', 'EARTHQUAKE', 'ROCKSLIDE'], 'SHEERFORCE', 'LIFEORB', 'ADAMANT', 'trp'),
-        mon('MAGNEZONE', 87, ['THUNDERBOLT', 'FLASHCANNON', 'VOLTSWITCH', 'BODYPRESS'], 'ANALYTIC', 'CHOICESPECS', 'MODEST', 'spec')]),
+        mon('MAGNEZONE', 87, ['THUNDERBOLT', 'FLASHCANNON', 'BODYPRESS', 'MIRRORCOAT'], 'ANALYTIC', 'AIRBALLOON', 'MODEST', 'spec')]),
     (6, 'QUORUM_DAX', 'Dax', 2, 'FACTORY', True, 2, False, "The archive holds. Roman, I owe you a wall.", [
         mon('HIPPOWDON', 85, ['HIGHHORSEPOWER', 'STEALTHROCK', 'SLACKOFF', 'WHIRLWIND'], 'SANDSTREAM', 'LEFTOVERS', 'IMPISH', 'pdef'),
         mon('CORVIKNIGHT', 86, ['BRAVEBIRD', 'IRONHEAD', 'TAILWIND', 'ROOST'], 'MIRRORARMOR', 'SITRUSBERRY', 'ADAMANT', 'bulk'),
@@ -76,14 +76,14 @@ FIGHTS = [
         mon('GLISCOR', 86, ['EARTHQUAKE', 'KNOCKOFF', 'PROTECT', 'SWORDSDANCE'], 'POISONHEAL', 'TOXICORB', 'JOLLY', 'phys'),
         mon('BRONZONG', 85, ['GYROBALL', 'EARTHQUAKE', 'TRICKROOM', 'PROTECT'], 'LEVITATE', 'OCCABERRY', 'BRAVE', 'trp', slow=True),
         mon('EXCADRILL', 88, ['EARTHQUAKE', 'IRONHEAD', 'ROCKSLIDE', 'PROTECT'], 'SANDRUSH', 'LIFEORB', 'JOLLY', 'phys')]),
-    (8, 'QUORUM_SOREN', 'Soren', 2, 'UNDERWATER', False, 2, False, "The deep keeps what it takes. Not you, it seems.", [
+    (8, 'QUORUM_SOREN', 'Kellen', 2, 'UNDERWATER', False, 2, False, "The deep keeps what it takes. Not you, it seems.", [
         mon('JELLICENT', 86, ['SCALD', 'HEX', 'RECOVER', 'TOXIC'], 'CURSEDBODY', 'LEFTOVERS', 'BOLD', 'pdef'),
         mon('CLOYSTER', 86, ['SHELLSMASH', 'ICICLESPEAR', 'ROCKBLAST', 'LIQUIDATION'], 'SKILLLINK', 'FOCUSSASH', 'JOLLY', 'phys'),
         mon('DHELMISE', 86, ['ANCHORSHOT', 'POLTERGEIST', 'POWERWHIP', 'RAPIDSPIN'], 'STEELWORKER', 'CHOICEBAND', 'ADAMANT', 'trp'),
         mon('SHARPEDO', 86, ['LIQUIDATION', 'CRUNCH', 'CLOSECOMBAT', 'PROTECT'], 'SPEEDBOOST', 'LIFEORB', 'ADAMANT', 'phys'),
         mon('KINGDRA', 87, ['HYDROPUMP', 'DRACOMETEOR', 'ICEBEAM', 'FLIPTURN'], 'SNIPER', 'SCOPELENS', 'MODEST', 'spec'),
         mon('PALAFIN', 89, ['JETPUNCH', 'WAVECRASH', 'CLOSECOMBAT', 'BULKUP'], 'ZEROTOHERO', 'MYSTICWATER', 'ADAMANT', 'phys', form=1)]),
-    (9, 'QUORUM_SOREN', 'Soren', 3, 'STORMFRONT', True, 2, False, "Two shrines cleared. The storm still answers to me.", [
+    (9, 'QUORUM_SOREN', 'Kellen', 3, 'STORMFRONT', True, 2, False, "Two shrines cleared. The storm still answers to me.", [
         mon('PELIPPER', 87, ['HURRICANE', 'SCALD', 'TAILWIND', 'PROTECT'], 'DRIZZLE', 'DAMPROCK', 'MODEST', 'bulk'),
         mon('KILOWATTREL', 87, ['HURRICANE', 'THUNDERBOLT', 'VOLTSWITCH', 'PROTECT'], 'COMPETITIVE', 'LIFEORB', 'TIMID', 'spec'),
         mon('ROTOM', 87, ['HYDROPUMP', 'THUNDERBOLT', 'WILLOWISP', 'PROTECT'], 'LEVITATE', 'SITRUSBERRY', 'MODEST', 'bulk', form=2),
@@ -97,14 +97,14 @@ FIGHTS = [
         mon('ESPATHRA', 87, ['LUMINACRASH', 'DAZZLINGGLEAM', 'SHADOWBALL', 'CALMMIND'], 'OPPORTUNIST', 'LIFEORB', 'TIMID', 'spec'),
         mon('ALAKAZAM', 88, ['PSYCHIC', 'SHADOWBALL', 'FOCUSBLAST', 'CALMMIND'], 'MAGICGUARD', 'LIFEORB', 'TIMID', 'spec'),
         mon('GARDEVOIR', 90, ['HYPERVOICE', 'PSYSHOCK', 'MYSTICALFIRE', 'CALMMIND'], 'TRACE', 'GARDEVOIRITE', 'TIMID', 'spec')]),
-    (11, 'QUORUM_LYRA', 'Lyra', 2, 'NEW_MOON', False, 2, False, "It healed the glade. Why would it heal the glade?", [
+    (11, 'QUORUM_LYRA', 'Mireya', 2, 'NEW_MOON', False, 2, False, "It healed the glade. Why would it heal the glade?", [
         mon('UMBREON', 88, ['FOULPLAY', 'WISH', 'PROTECT', 'TOXIC'], 'SYNCHRONIZE', 'LEFTOVERS', 'CALM', 'sdef'),
         mon('SPIRITOMB', 88, ['SHADOWSNEAK', 'SUCKERPUNCH', 'WILLOWISP', 'PAINSPLIT'], 'INFILTRATOR', 'LEFTOVERS', 'CAREFUL', 'sdef'),
         mon('WEAVILE', 88, ['KNOCKOFF', 'ICESHARD', 'TRIPLEAXEL', 'LOWKICK'], 'PRESSURE', 'LIFEORB', 'JOLLY', 'phys'),
         mon('HOUNDOOM', 88, ['NASTYPLOT', 'DARKPULSE', 'FIREBLAST', 'SLUDGEBOMB'], 'FLASHFIRE', 'LIFEORB', 'TIMID', 'spec'),
         mon('HYDREIGON', 88, ['DARKPULSE', 'DRACOMETEOR', 'FLAMETHROWER', 'UTURN'], 'LEVITATE', 'CHOICESPECS', 'TIMID', 'spec'),
         mon('KINGAMBIT', 91, ['KOWTOWCLEAVE', 'IRONHEAD', 'SUCKERPUNCH', 'SWORDSDANCE'], 'SUPREMEOVERLORD', 'LEFTOVERS', 'ADAMANT', 'trp')]),
-    (12, 'QUORUM_SOREN', 'Soren', 4, 'FROZEN_LAKE', False, 2, False, "The ice won't hold Kyogre. Neither will you.", [
+    (12, 'QUORUM_SOREN', 'Kellen', 4, 'FROZEN_LAKE', False, 2, False, "The ice won't hold Kyogre. Neither will you.", [
         mon('NINETALES', 89, ['AURORAVEIL', 'BLIZZARD', 'MOONBLAST', 'FREEZEDRY'], 'SNOWWARNING', 'LIGHTCLAY', 'TIMID', 'spec', form=1),
         mon('ABOMASNOW', 89, ['BLIZZARD', 'GIGADRAIN', 'ICESHARD', 'LEECHSEED'], 'SNOWWARNING', 'LEFTOVERS', 'QUIET', 'bulk'),
         mon('AVALUGG', 89, ['AVALANCHE', 'BODYPRESS', 'RAPIDSPIN', 'ROCKSLIDE'], 'STURDY', 'LEFTOVERS', 'IMPISH', 'pdef'),
@@ -118,7 +118,7 @@ FIGHTS = [
         mon('EXCADRILL', 89, ['EARTHQUAKE', 'IRONHEAD', 'ROCKSLIDE', 'SWORDSDANCE'], 'SANDRUSH', 'FOCUSSASH', 'ADAMANT', 'phys'),
         mon('GARCHOMP', 90, ['EARTHQUAKE', 'DRAGONCLAW', 'FIREFANG', 'STEALTHROCK'], 'ROUGHSKIN', 'LIFEORB', 'JOLLY', 'phys'),
         mon('TYRANITAR', 92, ['STONEEDGE', 'CRUNCH', 'EARTHQUAKE', 'DRAGONDANCE'], 'SANDSTREAM', 'TYRANITARITE', 'JOLLY', 'phys')]),
-    (14, 'QUORUM_ROWE', 'Rowe', 1, 'VOLCANIC', False, 3, True, "A charge is all I needed. Thank you for the demonstration.", [
+    (14, 'QUORUM_ROWE', 'Falk', 1, 'VOLCANIC', False, 3, True, "A charge is all I needed. Thank you for the demonstration.", [
         mon('BLISSEY', 91, ['SOFTBOILED', 'SEISMICTOSS', 'THUNDERWAVE', 'STEALTHROCK'], 'NATURALCURE', 'HEAVYDUTYBOOTS', 'BOLD', 'pdef'),
         mon('CORVIKNIGHT', 91, ['BRAVEBIRD', 'DEFOG', 'ROOST', 'UTURN'], 'PRESSURE', 'LEFTOVERS', 'IMPISH', 'pdef'),
         mon('SLOWKING', 91, ['SCALD', 'PSYCHIC', 'SLACKOFF', 'FIREBLAST'], 'REGENERATOR', 'LEFTOVERS', 'CALM', 'sdef'),
@@ -132,14 +132,14 @@ FIGHTS = [
         mon('IRONHANDS', 92, ['DRAINPUNCH', 'WILDCHARGE', 'ICEPUNCH', 'HEAVYSLAM'], 'QUARKDRIVE', 'ASSAULTVEST', 'ADAMANT', 'trp'),
         mon('ARCHALUDON', 92, ['ELECTROSHOT', 'FLASHCANNON', 'DRACOMETEOR', 'BODYPRESS'], 'STAMINA', 'POWERHERB', 'MODEST', 'spec'),
         mon('AGGRON', 94, ['HEAVYSLAM', 'STONEEDGE', 'EARTHQUAKE', 'HEADSMASH'], 'ROCKHEAD', 'AGGRONITE', 'ADAMANT', 'trp')]),
-    (16, 'QUORUM_LYRA', 'Lyra', 3, 'STARLIGHT', False, 3, True, "Then I was wrong about him. And about you.", [
+    (16, 'QUORUM_LYRA', 'Mireya', 3, 'STARLIGHT', False, 3, True, "Then I was wrong about him. And about you.", [
         mon('TOGEKISS', 92, ['AIRSLASH', 'DAZZLINGGLEAM', 'NASTYPLOT', 'ROOST'], 'SERENEGRACE', 'LEFTOVERS', 'TIMID', 'spec'),
         mon('MIMIKYU', 92, ['PLAYROUGH', 'SHADOWCLAW', 'SWORDSDANCE', 'SHADOWSNEAK'], 'DISGUISE', 'LIFEORB', 'JOLLY', 'phys'),
         mon('FLUTTERMANE', 92, ['MOONBLAST', 'SHADOWBALL', 'MYSTICALFIRE', 'CALMMIND'], 'PROTOSYNTHESIS', 'BOOSTERENERGY', 'TIMID', 'spec'),
         mon('DRAGAPULT', 93, ['DRAGONDARTS', 'PHANTOMFORCE', 'UTURN', 'WILLOWISP'], 'CLEARBODY', 'LIFEORB', 'JOLLY', 'phys'),
         mon('ROARINGMOON', 93, ['DRAGONDANCE', 'ACROBATICS', 'KNOCKOFF', 'EARTHQUAKE'], 'PROTOSYNTHESIS', 'BOOSTERENERGY', 'JOLLY', 'phys'),
         mon('SALAMENCE', 95, ['DOUBLEEDGE', 'DRAGONDANCE', 'EARTHQUAKE', 'ROOST'], 'INTIMIDATE', 'SALAMENCITE', 'JOLLY', 'phys')]),
-    (17, 'QUORUM_SOREN', 'Soren', 5, 'FACTORY', True, 3, False, "Calista, the gate. Now.", [
+    (17, 'QUORUM_SOREN', 'Kellen', 5, 'FACTORY', True, 3, False, "Calista, the gate. Now.", [
         mon('PELIPPER', 94, ['HURRICANE', 'SCALD', 'TAILWIND', 'PROTECT'], 'DRIZZLE', 'DAMPROCK', 'MODEST', 'bulk'),
         mon('KINGDRA', 95, ['HYDROPUMP', 'DRACOMETEOR', 'HURRICANE', 'PROTECT'], 'SWIFTSWIM', 'LIFEORB', 'MODEST', 'spec'),
         mon('BASCULEGION', 96, ['WAVECRASH', 'PHANTOMFORCE', 'AQUAJET', 'PROTECT'], 'SWIFTSWIM', 'LIFEORB', 'ADAMANT', 'phys')]),
@@ -147,21 +147,21 @@ FIGHTS = [
         mon('AMOONGUSS', 94, ['RAGEPOWDER', 'SPORE', 'SLUDGEBOMB', 'FOULPLAY'], 'REGENERATOR', 'ROCKYHELMET', 'SASSY', 'sdef'),
         mon('INDEEDEE', 94, ['FOLLOWME', 'PSYCHIC', 'SHADOWBALL', 'TRICKROOM'], 'PSYCHICSURGE', 'SITRUSBERRY', 'QUIET', 'trs', form=1),
         mon('GARDEVOIR', 96, ['HYPERVOICE', 'PSYSHOCK', 'MYSTICALFIRE', 'PROTECT'], 'TRACE', 'GARDEVOIRITE', 'MODEST', 'spec')]),
-    (18, 'QUORUM_DAX', 'Dax', 5, 'NEON_GRID', True, 3, True, "Lyra. You picked a side. Show me it holds.", [
+    (18, 'QUORUM_DAX', 'Dax', 5, 'NEON_GRID', True, 3, True, "Mireya. You picked a side. Show me it holds.", [
         mon('HIPPOWDON', 94, ['HIGHHORSEPOWER', 'STEALTHROCK', 'SLACKOFF', 'WHIRLWIND'], 'SANDSTREAM', 'LEFTOVERS', 'IMPISH', 'pdef'),
         mon('CORVIKNIGHT', 94, ['BRAVEBIRD', 'IRONHEAD', 'TAILWIND', 'ROOST'], 'MIRRORARMOR', 'SITRUSBERRY', 'ADAMANT', 'bulk'),
         mon('ROTOM', 94, ['OVERHEAT', 'THUNDERBOLT', 'WILLOWISP', 'PROTECT'], 'LEVITATE', 'SITRUSBERRY', 'MODEST', 'bulk', form=1),
         mon('IRONHANDS', 95, ['DRAINPUNCH', 'WILDCHARGE', 'FAKEOUT', 'HEAVYSLAM'], 'QUARKDRIVE', 'ASSAULTVEST', 'ADAMANT', 'trp'),
         mon('EXCADRILL', 95, ['HIGHHORSEPOWER', 'IRONHEAD', 'ROCKSLIDE', 'PROTECT'], 'MOLDBREAKER', 'LIFEORB', 'JOLLY', 'phys'),
         mon('TYRANITAR', 96, ['ROCKSLIDE', 'CRUNCH', 'HIGHHORSEPOWER', 'PROTECT'], 'SANDSTREAM', 'TYRANITARITE', 'ADAMANT', 'phys')]),
-    (19, 'QUORUM_ROWE', 'Rowe', 2, 'GLITCH', False, 3, True, "The core is awake. I'll meet you where it was always going.", [
+    (19, 'QUORUM_ROWE', 'Falk', 2, 'GLITCH', False, 3, True, "The core is awake. I'll meet you where it was always going.", [
         mon('GARCHOMP', 96, ['EARTHQUAKE', 'DRAGONCLAW', 'FIREFANG', 'STEALTHROCK'], 'ROUGHSKIN', 'ROCKYHELMET', 'JOLLY', 'phys'),
         mon('PORYGONZ', 95, ['TRIATTACK', 'SHADOWBALL', 'NASTYPLOT', 'ICEBEAM'], 'ADAPTABILITY', 'LIFEORB', 'TIMID', 'spec'),
         mon('IRONVALIANT', 96, ['MOONBLAST', 'CLOSECOMBAT', 'KNOCKOFF', 'CALMMIND'], 'QUARKDRIVE', 'BOOSTERENERGY', 'NAIVE', 'spec'),
         mon('GHOLDENGO', 96, ['MAKEITRAIN', 'SHADOWBALL', 'NASTYPLOT', 'RECOVER'], 'GOODASGOLD', 'LEFTOVERS', 'MODEST', 'spec'),
         mon('METAGROSS', 96, ['METEORMASH', 'ZENHEADBUTT', 'EARTHQUAKE', 'BULLETPUNCH'], 'CLEARBODY', 'METAGROSSITE', 'JOLLY', 'phys'),
         mon('SILVALLY', 98, ['MULTIATTACK', 'SWORDSDANCE', 'FLAMECHARGE', 'CRUNCH'], 'RKSSYSTEM', 'LIFEORB', 'JOLLY', 'phys')]),
-    (20, 'QUORUM_ROWE', 'Rowe', 3, 'PRISM_ARENA', False, 4, True, "Then the ledger closes with my name in it. Fair.", [
+    (20, 'QUORUM_ROWE', 'Falk', 3, 'PRISM_ARENA', False, 4, True, "Then the ledger closes with my name in it. Fair.", [
         mon('GARCHOMP', 99, ['EARTHQUAKE', 'DRAGONCLAW', 'FIREFANG', 'STEALTHROCK'], 'ROUGHSKIN', 'ROCKYHELMET', 'JOLLY', 'phys'),
         mon('ROARINGMOON', 99, ['DRAGONDANCE', 'ACROBATICS', 'KNOCKOFF', 'EARTHQUAKE'], 'PROTOSYNTHESIS', 'BOOSTERENERGY', 'JOLLY', 'phys'),
         mon('KINGAMBIT', 99, ['KOWTOWCLEAVE', 'IRONHEAD', 'SUCKERPUNCH', 'SWORDSDANCE'], 'SUPREMEOVERLORD', 'LEFTOVERS', 'ADAMANT', 'trp'),
@@ -213,18 +213,63 @@ def block(fight, diff):
     return '\n'.join(out) + '\n'
 
 
-def render():
+# The partners who fight beside the player in the two-on-one doubles get a team of three for it (version 61), so the
+# Quorum's one trainer faces six, not twelve (#6 won 93% with Roman's Festival six beside a prepared team). The
+# Pokemon are copied from their own entries with the level set; Gemini's events register these versions.
+PARTNERS = [  # (fight, type, name, version, source version, species, level)
+    (6, 'RIVAL_ROMAN', 'Roman', 61, 95, ['WEAVILE', 'GLISCOR', 'KINGAMBIT'], 93),
+    (9, 'LEADER_MARISOL', 'Marisol', 61, 19, ['BARRASKEWDA', 'KINGDRA', 'GYARADOS'], 94),
+    (18, 'QUORUM_LYRA', 'Mireya', 61, 3, ['DRAGAPULT', 'TOGEKISS', 'MIMIKYU'], 97),
+]
+
+
+def source_mons(text, ttype, name, version):
+    """The Pokemon blocks (lines) of one trainers.txt entry, keyed by species."""
+    m = re.search(r'(?m)^\[%s,%s,%d\]\n(.*?)(?=^#-|^\[|\Z)' % (re.escape(ttype), re.escape(name), version), text, re.S)
+    if not m:
+        raise SystemExit('quorum_teams: no [%s,%s,%d] to copy a partner from' % (ttype, name, version))
+    mons = {}
+    for chunk in re.split(r'(?m)^(?=Pokemon = )', m.group(1)):
+        sm = re.match(r'Pokemon = (\w+),\d+', chunk)
+        if sm:
+            mons[sm.group(1)] = chunk.rstrip('\n').split('\n')
+    return mons
+
+
+def partner_block(text, p):
+    num, ttype, name, ver, src, species, level = p
+    mons = source_mons(text, ttype, name, src)
+    out = []
+    for off in (0, 100, 200):   # a partner is the same on every difficulty
+        out += ['#-------------------------------',
+                '# Quorum #%d: %s beside the player (three, Lv %d; copied from version %d)' % (num, name, level, src),
+                '[%s,%s,%d]' % (ttype, name, ver + off), 'LoseText = We held. Barely.']
+        for sp in species:
+            lines = mons[sp]
+            out.append('Pokemon = %s,%d' % (sp, level))
+            out.extend(lines[1:])
+    return '\n'.join(out) + '\n'
+
+
+def render(text):
     parts = [START]
     for f in FIGHTS:
         for d in ('standard', 'hard', 'casual'):
             parts.append(block(f, d))
+    body = ''.join(parts)
+    for p in PARTNERS:
+        parts.append(partner_block(text + body, p))
     parts.append(END)
     return ''.join(parts)
 
 
 def main():
     text = open(TRAINERS, encoding='utf-8').read()
-    new_block = render()
+    outside = text
+    if START in text:
+        i = text.index(START)
+        outside = text[:i] + text[text.index(END, i) + len(END):]
+    new_block = render(outside)
     if START in text:
         i = text.index(START)
         j = text.index(END, i) + len(END)
@@ -236,7 +281,7 @@ def main():
         print('quorum_teams: %s' % ('current' if ok else 'OUT OF DATE'))
         sys.exit(0 if ok else 1)
     open(TRAINERS, 'w', encoding='utf-8').write(new)
-    print('quorum_teams: %d fights, %d trainer entries' % (len(FIGHTS), len(FIGHTS) * 3))
+    print('quorum_teams: %d fights, %d trainer entries, %d partners' % (len(FIGHTS), len(FIGHTS) * 3, len(PARTNERS)))
 
 
 if __name__ == '__main__':

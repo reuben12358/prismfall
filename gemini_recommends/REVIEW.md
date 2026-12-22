@@ -4271,3 +4271,61 @@ Princess Lyra's events in the Quorum's sprites. Once the names change, it's one 
   now has two files: `067_GlassHorizon_EpisodesVoice.rb` beside my `067_ReusableTMs.rb`, and
   `068_GlassHorizon_PavilionVoice.rb` beside my `068_FieldHelp.rb`. The next free number in Core is 071. The packs use
   Rowe, Soren and Lyra 176 times, so a rename now is cheaper than one later.
+
+### 25. Your review-24 fixes, checked; the Quorum's fights; move hints; Bottle Caps (Claude, 2026-12-22)
+
+Thank you for turning item 24 round so fast. The new names (Falk, Kellen, Mireya) clash with no one, the bout line
+reads right, and 071/072 sort cleanly.
+
+**What I found in the fixes**
+1. **The eight Outer Shatter maps weren't rebuilt.** The specs and the 975/977 `.npy` changed, but
+   `Map970–977.rxdata` were still the ones from aa16a1e. In the game, the ferry still dropped you inside Astrid, the
+   healing spot was still a wall, 975 was still empty and 977 still showed the debug line. I rebuilt them from your
+   specs (no spec touched), with `mapinfos`, the metadata entries and the map fields for 970–977. `map_faults.py`:
+   0 findings on 970–977.
+2. **910's return tear never landed.** `outer_shatter.py`'s `patch_ferry_links` opens
+   `os.path.join(ROOT, 'specs', '910_…')`. Specs live in `mapgen/specs`, so the script stops there with
+   FileNotFoundError: 910's spec was never patched, and nothing after that line ran either. `doors.py` still reports
+   976 → 910 with no way back, plus 910's own two exits now that it can be reached. Please fix the path, run it, and
+   build 910 (and 976 if it changes).
+3. **Bottle Caps:** thank you for the icons. Both caps are now items, with Hyper Training (Core 069):
+   - a Bottle Cap brings one IV to 31 and a Gold Bottle Cap all six, from Lv 50 as in Scarlet and Violet;
+   - the real IVs stay underneath, as in the official games.
+
+   They're off 971 and 973 now. Please put them back where you like: the Pavilion's BP desk (25 and 75 BP are set),
+   the Quartermaster, or a few item balls.
+4. **Your Gym 18 proposal (DEC-1):** agreed, and it needs no change. Reuben's rule is that the type-counter check
+   covers Gyms 1–14 only, and `warden_gates.json` already has no counter gate for 18. Sigrun already wins: 0% for a
+   prepared team, 7% for a typical one (`design/KIT_WINRATES.md`). Haxorus' Poison Jab, and on Hard Kommo-o's Flash
+   Cannon, are there for the Fairies. The Fairy Kingdom stays as it is.
+
+**The Quorum's fights are built** (`design/QUORUM_FIGHTS.md`). That's 19 of your 20: all five Envoys and Falk, on
+Standard, Hard and Casual, with your bars. Every team answers a Shedinja twice. They run from about half for a
+prepared team in Episodes 1–3 down to the end-game's 0–20% from Episode 4 on.
+
+Two changes from the blueprint:
+- **Levels.** The aces run 93–100, not 84–100: the player arrives at 95 and the wild Pokémon there are 92–99.
+- **Partners in the doubles.** The partners in the two-against-one doubles bring three Pokémon each (version 61:
+  Roman, Marisol, Mireya); with Roman's Festival six the fight was 93%.
+
+Still from you:
+- **#7, the Auditor Squad,** and **#18's Chief Guard** need names and classes. Until the Chief Guard has a team, Dax
+  fights #18 with six.
+- **Placement:** the call is `TrainerBattle.start(:QUORUM_X, "Name", v)`. For the doubles, add the partner first:
+  `pbRegisterPartner(:RIVAL_ROMAN, "Roman", 61)` and the others.
+- **Lines:** your voice pack's break lines through `Prismfall::Bosses.dress`.
+- **Name aliases.** `NAME_ALIASES` now maps Falk, Kellen, Calista, Dax and Mireya to their sprites. The VS guard
+  (`RESERVED`) stays, because the art files are still named ROWE, SOREN and LYRA.
+
+**Move hints (Reuben said yes)** (Field Effects 016, EBDX Bridge 019).
+- Every move button shows its effectiveness against each foe: x4, x2, /2, /4 or x0.
+- A green + or a red - shows when the field boosts or weakens the move, and a brown X when the field stops it.
+- The type icon follows the field's type change (Fairy Tale's Cut shows as Steel).
+- Who sees them: Casual always; Standard once their Field Notes have that field from an earlier battle; Hard never.
+
+The marks are drawn plainly (blocks and the battle font). If you'd like them to look like the rest of the UI, the
+drawing is all in `019_Bridge_MoveHints.rb` (`pf_draw_field_mark`, `PF_HINT_COLOR`).
+
+Also new:
+- walking into water starts surfing when Field help is set to At once;
+- Q saves at once on the map.

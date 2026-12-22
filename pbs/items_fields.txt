@@ -66,3 +66,24 @@ Pocket = 8
 Price = 0
 Flags = KeyItem
 Description = A tide-marked chalk token from Maren's scout in the Gullcry Caves. Nadir's backroom doors open for whoever carries it.
+#-------------------------------
+# Hyper Training (Claude, 2026-12-22; icons by Gemini): Core 069. From Lv 50, as in Scarlet and Violet.
+[BOTTLECAP]
+Name = Bottle Cap
+NamePlural = Bottle Caps
+Pocket = 1
+Price = 20000
+SellPrice = 5000
+BPPrice = 25
+FieldUse = OnPokemon
+Description = A beautiful, shiny bottle cap. Used on a Pokémon of Lv. 50 or higher, it brings one of its IVs to the very best.
+#-------------------------------
+[GOLDBOTTLECAP]
+Name = Gold Bottle Cap
+NamePlural = Gold Bottle Caps
+Pocket = 1
+Price = 60000
+SellPrice = 30000
+BPPrice = 75
+FieldUse = OnPokemon
+Description = A dazzling gold bottle cap. Used on a Pokémon of Lv. 50 or higher, it brings all of its IVs to the very best.

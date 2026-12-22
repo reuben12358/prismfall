@@ -425,6 +425,8 @@ no_mega_ok = { [:LEADER_SIGRUN, 19] => "war partner (the player's side)", [:LEAD
                [:RIVAL_TESSA, 3] => "Ch16 Ruin: shares a side with Roman v5 (Mega Tyranitar)",
                [:RIVAL_MILA, 2] => "Ch16 Ruin: shares a side with Reid v4 (Mega Heracross)",
                [:RIVAL_MILA, 3] => "Ch17 partner (the Great Tree)",
+               # the post-game: beside the player against the Quorum's one trainer (tools/content/quorum_teams.py)
+               [:RIVAL_ROMAN, 61] => "post-game partner (Quorum #6)", [:LEADER_MARISOL, 61] => "post-game partner (Quorum #9)",
                [:RIVAL_TESSA, 98] => "Ch20 finale partner", [:RIVAL_ROMAN, 98] => "Ch20 finale partner",
                [:RIVAL_TESSA, 4] => "Ch20 Ruin: shares a side with Mila v4 (Mega Abomasnow)",
                [:RIVAL_ROMAN, 6] => "Ch20 Ruin: shares a side with Reid v6 (Mega Heracross)" }

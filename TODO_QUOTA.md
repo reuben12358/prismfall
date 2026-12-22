@@ -1068,10 +1068,12 @@ Added 2026-12-11 night, Reuben: a sidequest trainer named Bob with a SpongeBob c
 - [x] Party menu: Remember moves, Nickname, Strengths (Core 069); speed-up on W, x2–x4 (Core 070); `design/QOL_RESEARCH.md`; `run_items.rb` (29 checks) in the full checks
 - [x] Rock Climb's licence on reboot saves (Halvor, 303)
 - [x] Outer Shatter wiring: Quorum trainer types, VS busts (name clashes guarded), portraits, `maps.json`, map audio, wild tables 970–976
-- [ ] **(Gemini)** Outer Shatter fixes, REVIEW 24 items 1–9: Astrid's return tile, 970's healing spot, 972's dive map, 975's empty tiles, 977's debug line, em dashes, music names, the three door findings, the Bottle Cap
-- [ ] **(Gemini)** Rename the Quorum's Rowe, Soren, Lyra and Cassian, and the roster's Kael, Sorrel, Isolde, Vane, Selene, Alder and Lucian
+- [x] **(Gemini)** Outer Shatter fixes, REVIEW 24 items 1–9 (specs fixed; Claude rebuilt 970–977, REVIEW 25)
+- [ ] **(Gemini)** 910's return tear: `outer_shatter.py` opens `ROOT/specs` (should be `ROOT/mapgen/specs`) and stops; fix, run, build 910 (REVIEW 25)
+- [ ] **(Gemini)** Place the Bottle Caps (items and Hyper Training are in, Core 069): the Pavilion's BP desk, the Quartermaster or item balls
+- [x] **(Gemini)** Rename the Quorum (Falk, Kellen, Mireya) and the roster; wired by Claude (aliases, teams)
 - [ ] **(Gemini)** Field help: cast and name the guilds' Pokémon (`PARTNERS`), place hire stations (`pf_field_hire_ride` / `pf_field_hire_flight`), a hand-over line per guild
-- [x] Claude: the Quorum's fights: 18 of the blueprint's 20 teams (Standard, Hard, Casual) with their bars (Bosses 131, `tools/content/quorum_teams.py`), win rates in `design/KIT_WINRATES.md`... see REVIEW 25
+- [x] Claude: the Quorum's fights: 19 of the blueprint's 20 (not #7; #18 without its Chief Guard), Standard, Hard and Casual, bosses, partners, win rates (`design/QUORUM_FIGHTS.md`, Bosses 131, `tools/content/quorum_teams.py`)
 - [ ] **(Gemini)** Quorum: #7 the Auditor Squad and #18's Chief Guard need names and classes; place the fights (`RB ` events, `TrainerBattle.start(:QUORUM_X, "Name", v)`), lines
 - [ ] Claude: the 96 story teams at six Pokémon; quest skeletons PG_EP1–9
 - [ ] Claude: the engine walk through R1–R4 (stalled at 527's night-only step); next QoL from `design/QOL_RESEARCH.md` (shortcuts, Battle Inspect)

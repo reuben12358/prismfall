@@ -6,7 +6,7 @@
 # Standard and Hard (Hard = version + 100); Casual (+ 200) has none, as for the story's aces (126).
 # The break: like the story aces, the ace shakes off status and lowered stats and its stronger attacking stat and its
 # Speed rise one stage. The lines are Gemini's (their voice pack's quorum_battle lines can replace the generic ones).
-# Rowe's last fight has four bars; the blueprint's Ledger chain (PG_CHAIN_LEDGER) takes one away: set the flag
+# Falk's last fight has four bars; the blueprint's Ledger chain (PG_CHAIN_LEDGER) takes one away: set the flag
 # :pg_chain_ledger_done (pfm) and it has three.
 #===============================================================================
 module Prismfall
@@ -14,13 +14,13 @@ module Prismfall
     module Quorum
       # [trainer type, name, Standard version, bars]
       FIGHTS = [
-        [:QUORUM_CALISTA, "Calista", 1, 2], [:QUORUM_SOREN, "Soren", 1, 2], [:QUORUM_CALISTA, "Calista", 2, 2],
-        [:QUORUM_LYRA, "Lyra", 1, 2], [:QUORUM_DAX, "Dax", 1, 2], [:QUORUM_DAX, "Dax", 2, 2],
-        [:QUORUM_SOREN, "Soren", 2, 2], [:QUORUM_SOREN, "Soren", 3, 2], [:QUORUM_CALISTA, "Calista", 3, 2],
-        [:QUORUM_LYRA, "Lyra", 2, 2], [:QUORUM_SOREN, "Soren", 4, 2], [:QUORUM_DAX, "Dax", 3, 2],
-        [:QUORUM_ROWE, "Rowe", 1, 3], [:QUORUM_DAX, "Dax", 4, 2], [:QUORUM_LYRA, "Lyra", 3, 3],
-        [:QUORUM_SOREN, "Soren", 5, 3], [:QUORUM_CALISTA, "Calista", 4, 3], [:QUORUM_DAX, "Dax", 5, 3],
-        [:QUORUM_ROWE, "Rowe", 2, 3], [:QUORUM_ROWE, "Rowe", 3, 4]
+        [:QUORUM_CALISTA, "Calista", 1, 2], [:QUORUM_SOREN, "Kellen", 1, 2], [:QUORUM_CALISTA, "Calista", 2, 2],
+        [:QUORUM_LYRA, "Mireya", 1, 2], [:QUORUM_DAX, "Dax", 1, 2], [:QUORUM_DAX, "Dax", 2, 2],
+        [:QUORUM_SOREN, "Kellen", 2, 2], [:QUORUM_SOREN, "Kellen", 3, 2], [:QUORUM_CALISTA, "Calista", 3, 2],
+        [:QUORUM_LYRA, "Mireya", 2, 2], [:QUORUM_SOREN, "Kellen", 4, 2], [:QUORUM_DAX, "Dax", 3, 2],
+        [:QUORUM_ROWE, "Falk", 1, 3], [:QUORUM_DAX, "Dax", 4, 2], [:QUORUM_LYRA, "Mireya", 3, 3],
+        [:QUORUM_SOREN, "Kellen", 5, 3], [:QUORUM_CALISTA, "Calista", 4, 3], [:QUORUM_DAX, "Dax", 5, 3],
+        [:QUORUM_ROWE, "Falk", 2, 3], [:QUORUM_ROWE, "Falk", 3, 4]
       ].freeze
 
       def self.boss_id(bars); return "QUORUM_ACE_#{bars}BAR".to_sym; end
@@ -46,7 +46,7 @@ end
 Prismfall::Bosses::Quorum::FIGHTS.each do |type, name, ver, bars|
   versions = [ver, ver + 100]
   if bars == 4
-    # Rowe's last stand: four bars, three once the Ledger chain is done
+    # Falk's last stand: four bars, three once the Ledger chain is done
     Prismfall::Bosses.register_trainer_boss("QUORUM_#{name.upcase}_#{ver}_FULL".to_sym, {
       :trainer_type => type, :name => name, :versions => versions, :slot => :ace,
       :condition => proc { |_t| !Prismfall::Difficulty.casual? && !Prismfall::Bosses::Quorum.ledger_done? },

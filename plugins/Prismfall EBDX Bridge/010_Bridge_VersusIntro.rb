@@ -104,9 +104,9 @@ module PrismfallVS
     # The Unseen Quorum
     "ROWE" => :gold, "SOREN" => :blue, "CALISTA" => :violet, "DAX" => :red, "LYRA" => :violet
   }
-  # A bust that belongs to one trainer type only. Velmora has other people by these names (Thornguard Captain Rowe's
-  # Ruin rematch is [THORNGUARD, "Rowe"]; Synod Elder Soren; Princess Lyra), and a name alone would give them the
-  # Quorum's art.
+  # A bust that belongs to one trainer type only. The Quorum's art files keep their first names (ROWE, SOREN, LYRA:
+  # now Falk, Kellen and Mireya), and Velmora has other people by those names (Thornguard Captain Rowe's Ruin rematch
+  # is [THORNGUARD, "Rowe"]; Synod Elder Soren; Princess Lyra): a name alone must not give them the Quorum's art.
   RESERVED   = {
     "ROWE" => %i[QUORUM_ROWE], "SOREN" => %i[QUORUM_SOREN], "CALISTA" => %i[QUORUM_CALISTA],
     "DAX" => %i[QUORUM_DAX], "LYRA" => %i[QUORUM_LYRA]

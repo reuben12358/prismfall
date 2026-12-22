@@ -658,6 +658,14 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[961] = :BLEED   # Glassed Orchard - Ruin
   FieldEffects::MAP_FIELDS[962] = :BLEED   # Aurelia - Gilded Chain Foundry
   FieldEffects::MAP_FIELDS[963] = :BLEED   # Crownhaven - Ruined Crown
+  FieldEffects::MAP_FIELDS[970] = :BEACH   # Breakwater Reach
+  FieldEffects::MAP_FIELDS[971] = :GLASS_DUNES   # Shatterglass Causeway
+  FieldEffects::MAP_FIELDS[972] = :WATER_SURFACE   # Tide-Vault Shoals
+  FieldEffects::MAP_FIELDS[973] = :CITY   # Driftwood Bastion
+  FieldEffects::MAP_FIELDS[974] = :VOLCANIC   # Ashen Atoll
+  FieldEffects::MAP_FIELDS[975] = :STARLIGHT   # Starfall Observatory
+  FieldEffects::MAP_FIELDS[976] = :FACTORY   # The Unfiled Vault
+  FieldEffects::MAP_FIELDS[977] = :PRISM_ARENA   # The Nineteenth Dais
 end
 if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_WILD_FIELDS)
   FieldEffects::MAP_WILD_FIELDS[821] = :BEACH   # The Drownings

@@ -60663,8 +60663,8 @@ Pokemon = GLIMMORA,85
     IV = 16
     EV = 0
 #-------------------------------
-# Quorum #2 (BEACH): Soren, ace BASCULEGION Lv 93 with 2 bars on Standard and Hard
-[QUORUM_SOREN,Soren,1]
+# Quorum #2 (BEACH): Kellen, ace BASCULEGION Lv 93 with 2 bars on Standard and Hard
+[QUORUM_SOREN,Kellen,1]
 Items = FULLRESTORE,FULLRESTORE
 LoseText = A blockade is only as good as its weather.
 Pokemon = PELIPPER,90
@@ -60710,7 +60710,7 @@ Pokemon = BASCULEGION,93
     IV = 31
     EV = 4,252,0,252,0,0
 #-------------------------------
-[QUORUM_SOREN,Soren,101]
+[QUORUM_SOREN,Kellen,101]
 Items = FULLRESTORE,FULLRESTORE,FULLRESTORE
 LoseText = A blockade is only as good as its weather.
 Pokemon = PELIPPER,92
@@ -60756,7 +60756,7 @@ Pokemon = BASCULEGION,95
     IV = 31
     EV = 4,252,0,252,0,0
 #-------------------------------
-[QUORUM_SOREN,Soren,201]
+[QUORUM_SOREN,Kellen,201]
 Items = HYPERPOTION
 LoseText = A blockade is only as good as its weather.
 Pokemon = PELIPPER,82
@@ -60947,8 +60947,8 @@ Pokemon = HATTERENE,86
     IV = 16
     EV = 0
 #-------------------------------
-# Quorum #4 (GLASS_DUNES): Lyra, ace DRAGAPULT Lv 94 with 2 bars on Standard and Hard
-[QUORUM_LYRA,Lyra,1]
+# Quorum #4 (GLASS_DUNES): Mireya, ace DRAGAPULT Lv 94 with 2 bars on Standard and Hard
+[QUORUM_LYRA,Mireya,1]
 Items = FULLRESTORE,FULLRESTORE
 LoseText = Turn back before Driftwood. I mean it.
 Pokemon = CHANDELURE,91
@@ -60994,7 +60994,7 @@ Pokemon = DRAGAPULT,94
     IV = 31
     EV = 4,252,0,252,0,0
 #-------------------------------
-[QUORUM_LYRA,Lyra,101]
+[QUORUM_LYRA,Mireya,101]
 Items = FULLRESTORE,FULLRESTORE,FULLRESTORE
 LoseText = Turn back before Driftwood. I mean it.
 Pokemon = CHANDELURE,93
@@ -61040,7 +61040,7 @@ Pokemon = DRAGAPULT,96
     IV = 31
     EV = 4,252,0,252,0,0
 #-------------------------------
-[QUORUM_LYRA,Lyra,201]
+[QUORUM_LYRA,Mireya,201]
 Items = HYPERPOTION
 LoseText = Turn back before Driftwood. I mean it.
 Pokemon = CHANDELURE,83
@@ -61097,13 +61097,13 @@ Pokemon = SKARMORY,91
     Nature = IMPISH
     IV = 31
     EV = 252,4,252,0,0,0
-Pokemon = KLEFKI,90
-    Moves = SPIKES,THUNDERWAVE,FOULPLAY,LIGHTSCREEN
-    Ability = PRANKSTER
-    Item = LIGHTCLAY
-    Nature = CALM
+Pokemon = ARCTOZOLT,91
+    Moves = BOLTBEAK,ICICLECRASH,BLIZZARD,THUNDERWAVE
+    Ability = VOLTABSORB
+    Item = CHOICESCARF
+    Nature = NAIVE
     IV = 31
-    EV = 252,0,4,0,0,252
+    EV = 4,252,0,252,0,0
 Pokemon = ROTOM,91
     Form = 2
     Moves = HYDROPUMP,THUNDERBOLT,WILLOWISP,VOLTSWITCH
@@ -61127,9 +61127,9 @@ Pokemon = COPPERAJAH,92
     IV = 31
     EV = 252,252,4,0,0,0
 Pokemon = MAGNEZONE,94
-    Moves = THUNDERBOLT,FLASHCANNON,VOLTSWITCH,BODYPRESS
+    Moves = THUNDERBOLT,FLASHCANNON,BODYPRESS,MIRRORCOAT
     Ability = ANALYTIC
-    Item = CHOICESPECS
+    Item = AIRBALLOON
     Nature = MODEST
     IV = 31
     EV = 4,0,0,252,252,0
@@ -61144,13 +61144,13 @@ Pokemon = SKARMORY,93
     Nature = IMPISH
     IV = 31
     EV = 252,4,252,0,0,0
-Pokemon = KLEFKI,92
-    Moves = SPIKES,THUNDERWAVE,FOULPLAY,LIGHTSCREEN
-    Ability = PRANKSTER
-    Item = LIGHTCLAY
-    Nature = CALM
+Pokemon = ARCTOZOLT,93
+    Moves = BOLTBEAK,ICICLECRASH,BLIZZARD,THUNDERWAVE
+    Ability = VOLTABSORB
+    Item = CHOICESCARF
+    Nature = NAIVE
     IV = 31
-    EV = 252,0,4,0,0,252
+    EV = 4,252,0,252,0,0
 Pokemon = ROTOM,93
     Form = 2
     Moves = HYDROPUMP,THUNDERBOLT,WILLOWISP,VOLTSWITCH
@@ -61174,9 +61174,9 @@ Pokemon = COPPERAJAH,94
     IV = 31
     EV = 252,252,4,0,0,0
 Pokemon = MAGNEZONE,96
-    Moves = THUNDERBOLT,FLASHCANNON,VOLTSWITCH,BODYPRESS
+    Moves = THUNDERBOLT,FLASHCANNON,BODYPRESS,MIRRORCOAT
     Ability = ANALYTIC
-    Item = CHOICESPECS
+    Item = AIRBALLOON
     Nature = MODEST
     IV = 31
     EV = 4,0,0,252,252,0
@@ -61191,11 +61191,11 @@ Pokemon = SKARMORY,83
     Nature = IMPISH
     IV = 16
     EV = 0
-Pokemon = KLEFKI,82
-    Moves = SPIKES,THUNDERWAVE,FOULPLAY,LIGHTSCREEN
-    Ability = PRANKSTER
-    Item = LIGHTCLAY
-    Nature = CALM
+Pokemon = ARCTOZOLT,83
+    Moves = BOLTBEAK,ICICLECRASH,BLIZZARD,THUNDERWAVE
+    Ability = VOLTABSORB
+    Item = CHOICESCARF
+    Nature = NAIVE
     IV = 16
     EV = 0
 Pokemon = ROTOM,83
@@ -61221,9 +61221,9 @@ Pokemon = COPPERAJAH,84
     IV = 16
     EV = 0
 Pokemon = MAGNEZONE,86
-    Moves = THUNDERBOLT,FLASHCANNON,VOLTSWITCH,BODYPRESS
+    Moves = THUNDERBOLT,FLASHCANNON,BODYPRESS,MIRRORCOAT
     Ability = ANALYTIC
-    Item = CHOICESPECS
+    Item = AIRBALLOON
     Nature = MODEST
     IV = 16
     EV = 0
@@ -61370,8 +61370,8 @@ Pokemon = EXCADRILL,87
     IV = 16
     EV = 0
 #-------------------------------
-# Quorum #8 (UNDERWATER): Soren, ace PALAFIN Lv 95 with 2 bars on Standard and Hard
-[QUORUM_SOREN,Soren,2]
+# Quorum #8 (UNDERWATER): Kellen, ace PALAFIN Lv 95 with 2 bars on Standard and Hard
+[QUORUM_SOREN,Kellen,2]
 Items = FULLRESTORE,FULLRESTORE
 LoseText = The deep keeps what it takes. Not you, it seems.
 Pokemon = JELLICENT,92
@@ -61418,7 +61418,7 @@ Pokemon = PALAFIN,95
     IV = 31
     EV = 4,252,0,252,0,0
 #-------------------------------
-[QUORUM_SOREN,Soren,102]
+[QUORUM_SOREN,Kellen,102]
 Items = FULLRESTORE,FULLRESTORE,FULLRESTORE
 LoseText = The deep keeps what it takes. Not you, it seems.
 Pokemon = JELLICENT,94
@@ -61465,7 +61465,7 @@ Pokemon = PALAFIN,97
     IV = 31
     EV = 4,252,0,252,0,0
 #-------------------------------
-[QUORUM_SOREN,Soren,202]
+[QUORUM_SOREN,Kellen,202]
 Items = HYPERPOTION
 LoseText = The deep keeps what it takes. Not you, it seems.
 Pokemon = JELLICENT,84
@@ -61512,8 +61512,8 @@ Pokemon = PALAFIN,87
     IV = 16
     EV = 0
 #-------------------------------
-# Quorum #9 (STORMFRONT, double): Soren, ace IRONBUNDLE Lv 96 with 2 bars on Standard and Hard
-[QUORUM_SOREN,Soren,3]
+# Quorum #9 (STORMFRONT, double): Kellen, ace IRONBUNDLE Lv 96 with 2 bars on Standard and Hard
+[QUORUM_SOREN,Kellen,3]
 Items = FULLRESTORE,FULLRESTORE
 LoseText = Two shrines cleared. The storm still answers to me.
 Pokemon = PELIPPER,93
@@ -61560,7 +61560,7 @@ Pokemon = IRONBUNDLE,96
     IV = 31
     EV = 4,0,0,252,252,0
 #-------------------------------
-[QUORUM_SOREN,Soren,103]
+[QUORUM_SOREN,Kellen,103]
 Items = FULLRESTORE,FULLRESTORE,FULLRESTORE
 LoseText = Two shrines cleared. The storm still answers to me.
 Pokemon = PELIPPER,95
@@ -61607,7 +61607,7 @@ Pokemon = IRONBUNDLE,98
     IV = 31
     EV = 4,0,0,252,252,0
 #-------------------------------
-[QUORUM_SOREN,Soren,203]
+[QUORUM_SOREN,Kellen,203]
 Items = HYPERPOTION
 LoseText = Two shrines cleared. The storm still answers to me.
 Pokemon = PELIPPER,85
@@ -61793,8 +61793,8 @@ Pokemon = GARDEVOIR,88
     IV = 16
     EV = 0
 #-------------------------------
-# Quorum #11 (NEW_MOON): Lyra, ace KINGAMBIT Lv 96 with 2 bars on Standard and Hard
-[QUORUM_LYRA,Lyra,2]
+# Quorum #11 (NEW_MOON): Mireya, ace KINGAMBIT Lv 96 with 2 bars on Standard and Hard
+[QUORUM_LYRA,Mireya,2]
 Items = FULLRESTORE,FULLRESTORE
 LoseText = It healed the glade. Why would it heal the glade?
 Pokemon = UMBREON,93
@@ -61840,7 +61840,7 @@ Pokemon = KINGAMBIT,96
     IV = 31
     EV = 252,252,4,0,0,0
 #-------------------------------
-[QUORUM_LYRA,Lyra,102]
+[QUORUM_LYRA,Mireya,102]
 Items = FULLRESTORE,FULLRESTORE,FULLRESTORE
 LoseText = It healed the glade. Why would it heal the glade?
 Pokemon = UMBREON,95
@@ -61886,7 +61886,7 @@ Pokemon = KINGAMBIT,98
     IV = 31
     EV = 252,252,4,0,0,0
 #-------------------------------
-[QUORUM_LYRA,Lyra,202]
+[QUORUM_LYRA,Mireya,202]
 Items = HYPERPOTION
 LoseText = It healed the glade. Why would it heal the glade?
 Pokemon = UMBREON,85
@@ -61932,8 +61932,8 @@ Pokemon = KINGAMBIT,88
     IV = 16
     EV = 0
 #-------------------------------
-# Quorum #12 (FROZEN_LAKE): Soren, ace BAXCALIBUR Lv 97 with 2 bars on Standard and Hard
-[QUORUM_SOREN,Soren,4]
+# Quorum #12 (FROZEN_LAKE): Kellen, ace BAXCALIBUR Lv 97 with 2 bars on Standard and Hard
+[QUORUM_SOREN,Kellen,4]
 Items = FULLRESTORE,FULLRESTORE
 LoseText = The ice won't hold Kyogre. Neither will you.
 Pokemon = NINETALES,94
@@ -61980,7 +61980,7 @@ Pokemon = BAXCALIBUR,97
     IV = 31
     EV = 4,252,0,252,0,0
 #-------------------------------
-[QUORUM_SOREN,Soren,104]
+[QUORUM_SOREN,Kellen,104]
 Items = FULLRESTORE,FULLRESTORE,FULLRESTORE
 LoseText = The ice won't hold Kyogre. Neither will you.
 Pokemon = NINETALES,96
@@ -62027,7 +62027,7 @@ Pokemon = BAXCALIBUR,99
     IV = 31
     EV = 4,252,0,252,0,0
 #-------------------------------
-[QUORUM_SOREN,Soren,204]
+[QUORUM_SOREN,Kellen,204]
 Items = HYPERPOTION
 LoseText = The ice won't hold Kyogre. Neither will you.
 Pokemon = NINETALES,86
@@ -62213,8 +62213,8 @@ Pokemon = TYRANITAR,89
     IV = 16
     EV = 0
 #-------------------------------
-# Quorum #14 (VOLCANIC): Rowe, ace METAGROSS Lv 98 with 3 bars on Standard and Hard
-[QUORUM_ROWE,Rowe,1]
+# Quorum #14 (VOLCANIC): Falk, ace METAGROSS Lv 98 with 3 bars on Standard and Hard
+[QUORUM_ROWE,Falk,1]
 Items = MEGARING,FULLRESTORE,FULLRESTORE
 LoseText = A charge is all I needed. Thank you for the demonstration.
 Pokemon = BLISSEY,95
@@ -62261,7 +62261,7 @@ Pokemon = METAGROSS,98
     IV = 31
     EV = 4,252,0,252,0,0
 #-------------------------------
-[QUORUM_ROWE,Rowe,101]
+[QUORUM_ROWE,Falk,101]
 Items = MEGARING,FULLRESTORE,FULLRESTORE,FULLRESTORE
 LoseText = A charge is all I needed. Thank you for the demonstration.
 Pokemon = BLISSEY,97
@@ -62308,7 +62308,7 @@ Pokemon = METAGROSS,100
     IV = 31
     EV = 4,252,0,252,0,0
 #-------------------------------
-[QUORUM_ROWE,Rowe,201]
+[QUORUM_ROWE,Falk,201]
 Items = MEGARING,HYPERPOTION
 LoseText = A charge is all I needed. Thank you for the demonstration.
 Pokemon = BLISSEY,87
@@ -62494,8 +62494,8 @@ Pokemon = AGGRON,89
     IV = 16
     EV = 0
 #-------------------------------
-# Quorum #16 (STARLIGHT): Lyra, ace SALAMENCE Lv 98 with 3 bars on Standard and Hard
-[QUORUM_LYRA,Lyra,3]
+# Quorum #16 (STARLIGHT): Mireya, ace SALAMENCE Lv 98 with 3 bars on Standard and Hard
+[QUORUM_LYRA,Mireya,3]
 Items = MEGARING,FULLRESTORE,FULLRESTORE
 LoseText = Then I was wrong about him. And about you.
 Pokemon = TOGEKISS,95
@@ -62541,7 +62541,7 @@ Pokemon = SALAMENCE,98
     IV = 31
     EV = 4,252,0,252,0,0
 #-------------------------------
-[QUORUM_LYRA,Lyra,103]
+[QUORUM_LYRA,Mireya,103]
 Items = MEGARING,FULLRESTORE,FULLRESTORE,FULLRESTORE
 LoseText = Then I was wrong about him. And about you.
 Pokemon = TOGEKISS,97
@@ -62587,7 +62587,7 @@ Pokemon = SALAMENCE,100
     IV = 31
     EV = 4,252,0,252,0,0
 #-------------------------------
-[QUORUM_LYRA,Lyra,203]
+[QUORUM_LYRA,Mireya,203]
 Items = MEGARING,HYPERPOTION
 LoseText = Then I was wrong about him. And about you.
 Pokemon = TOGEKISS,87
@@ -62633,8 +62633,8 @@ Pokemon = SALAMENCE,90
     IV = 16
     EV = 0
 #-------------------------------
-# Quorum #17 (FACTORY, double): Soren, ace BASCULEGION Lv 98 with 3 bars on Standard and Hard
-[QUORUM_SOREN,Soren,5]
+# Quorum #17 (FACTORY, double): Kellen, ace BASCULEGION Lv 98 with 3 bars on Standard and Hard
+[QUORUM_SOREN,Kellen,5]
 Items = FULLRESTORE,FULLRESTORE
 LoseText = Calista, the gate. Now.
 Pokemon = PELIPPER,96
@@ -62659,7 +62659,7 @@ Pokemon = BASCULEGION,98
     IV = 31
     EV = 4,252,0,252,0,0
 #-------------------------------
-[QUORUM_SOREN,Soren,105]
+[QUORUM_SOREN,Kellen,105]
 Items = FULLRESTORE,FULLRESTORE,FULLRESTORE
 LoseText = Calista, the gate. Now.
 Pokemon = PELIPPER,98
@@ -62684,7 +62684,7 @@ Pokemon = BASCULEGION,100
     IV = 31
     EV = 4,252,0,252,0,0
 #-------------------------------
-[QUORUM_SOREN,Soren,205]
+[QUORUM_SOREN,Kellen,205]
 Items = HYPERPOTION
 LoseText = Calista, the gate. Now.
 Pokemon = PELIPPER,88
@@ -62791,7 +62791,7 @@ Pokemon = GARDEVOIR,90
 # Quorum #18 (NEON_GRID, double): Dax, ace TYRANITAR Lv 99 with 3 bars on Standard and Hard
 [QUORUM_DAX,Dax,5]
 Items = MEGARING,FULLRESTORE,FULLRESTORE
-LoseText = Lyra. You picked a side. Show me it holds.
+LoseText = Mireya. You picked a side. Show me it holds.
 Pokemon = HIPPOWDON,97
     Moves = HIGHHORSEPOWER,STEALTHROCK,SLACKOFF,WHIRLWIND
     Ability = SANDSTREAM
@@ -62838,7 +62838,7 @@ Pokemon = TYRANITAR,99
 #-------------------------------
 [QUORUM_DAX,Dax,105]
 Items = MEGARING,FULLRESTORE,FULLRESTORE,FULLRESTORE
-LoseText = Lyra. You picked a side. Show me it holds.
+LoseText = Mireya. You picked a side. Show me it holds.
 Pokemon = HIPPOWDON,99
     Moves = HIGHHORSEPOWER,STEALTHROCK,SLACKOFF,WHIRLWIND
     Ability = SANDSTREAM
@@ -62885,7 +62885,7 @@ Pokemon = TYRANITAR,100
 #-------------------------------
 [QUORUM_DAX,Dax,205]
 Items = MEGARING,HYPERPOTION
-LoseText = Lyra. You picked a side. Show me it holds.
+LoseText = Mireya. You picked a side. Show me it holds.
 Pokemon = HIPPOWDON,89
     Moves = HIGHHORSEPOWER,STEALTHROCK,SLACKOFF,WHIRLWIND
     Ability = SANDSTREAM
@@ -62930,8 +62930,8 @@ Pokemon = TYRANITAR,91
     IV = 16
     EV = 0
 #-------------------------------
-# Quorum #19 (GLITCH): Rowe, ace SILVALLY Lv 99 with 3 bars on Standard and Hard
-[QUORUM_ROWE,Rowe,2]
+# Quorum #19 (GLITCH): Falk, ace SILVALLY Lv 99 with 3 bars on Standard and Hard
+[QUORUM_ROWE,Falk,2]
 Items = MEGARING,FULLRESTORE,FULLRESTORE
 LoseText = The core is awake. I'll meet you where it was always going.
 Pokemon = GARCHOMP,97
@@ -62977,7 +62977,7 @@ Pokemon = SILVALLY,99
     IV = 31
     EV = 4,252,0,252,0,0
 #-------------------------------
-[QUORUM_ROWE,Rowe,102]
+[QUORUM_ROWE,Falk,102]
 Items = MEGARING,FULLRESTORE,FULLRESTORE,FULLRESTORE
 LoseText = The core is awake. I'll meet you where it was always going.
 Pokemon = GARCHOMP,99
@@ -63023,7 +63023,7 @@ Pokemon = SILVALLY,100
     IV = 31
     EV = 4,252,0,252,0,0
 #-------------------------------
-[QUORUM_ROWE,Rowe,202]
+[QUORUM_ROWE,Falk,202]
 Items = MEGARING,HYPERPOTION
 LoseText = The core is awake. I'll meet you where it was always going.
 Pokemon = GARCHOMP,89
@@ -63069,8 +63069,8 @@ Pokemon = SILVALLY,91
     IV = 16
     EV = 0
 #-------------------------------
-# Quorum #20 (PRISM_ARENA): Rowe, ace METAGROSS Lv 100 with 4 bars on Standard and Hard
-[QUORUM_ROWE,Rowe,3]
+# Quorum #20 (PRISM_ARENA): Falk, ace METAGROSS Lv 100 with 4 bars on Standard and Hard
+[QUORUM_ROWE,Falk,3]
 Items = MEGARING,FULLRESTORE,FULLRESTORE
 LoseText = Then the ledger closes with my name in it. Fair.
 Pokemon = GARCHOMP,99
@@ -63116,7 +63116,7 @@ Pokemon = METAGROSS,100
     IV = 31
     EV = 4,252,0,252,0,0
 #-------------------------------
-[QUORUM_ROWE,Rowe,103]
+[QUORUM_ROWE,Falk,103]
 Items = MEGARING,FULLRESTORE,FULLRESTORE,FULLRESTORE
 LoseText = Then the ledger closes with my name in it. Fair.
 Pokemon = GARCHOMP,100
@@ -63162,7 +63162,7 @@ Pokemon = METAGROSS,100
     IV = 31
     EV = 4,252,0,252,0,0
 #-------------------------------
-[QUORUM_ROWE,Rowe,203]
+[QUORUM_ROWE,Falk,203]
 Items = MEGARING,HYPERPOTION
 LoseText = Then the ledger closes with my name in it. Fair.
 Pokemon = GARCHOMP,91
@@ -63207,4 +63207,208 @@ Pokemon = METAGROSS,92
     Nature = JOLLY
     IV = 16
     EV = 0
+#-------------------------------
+# Quorum #6: Roman beside the player (three, Lv 93; copied from version 95)
+[RIVAL_ROMAN,Roman,61]
+LoseText = We held. Barely.
+Pokemon = WEAVILE,93
+    Moves = ICICLECRASH,NIGHTSLASH,ICESHARD,LOWKICK
+    Ability = PRESSURE
+    Item = FOCUSSASH
+    Nature = JOLLY
+Pokemon = GLISCOR,93
+    Moves = EARTHQUAKE,ACROBATICS,UTURN,ROOST
+    Ability = HYPERCUTTER
+    Item = FLYINGGEM
+    Nature = IMPISH
+Pokemon = KINGAMBIT,93
+    Moves = KOWTOWCLEAVE,IRONHEAD,SUCKERPUNCH,SWORDSDANCE
+    Ability = SUPREMEOVERLORD
+    Item = BLACKGLASSES
+    Nature = ADAMANT
+#-------------------------------
+# Quorum #6: Roman beside the player (three, Lv 93; copied from version 95)
+[RIVAL_ROMAN,Roman,161]
+LoseText = We held. Barely.
+Pokemon = WEAVILE,93
+    Moves = ICICLECRASH,NIGHTSLASH,ICESHARD,LOWKICK
+    Ability = PRESSURE
+    Item = FOCUSSASH
+    Nature = JOLLY
+Pokemon = GLISCOR,93
+    Moves = EARTHQUAKE,ACROBATICS,UTURN,ROOST
+    Ability = HYPERCUTTER
+    Item = FLYINGGEM
+    Nature = IMPISH
+Pokemon = KINGAMBIT,93
+    Moves = KOWTOWCLEAVE,IRONHEAD,SUCKERPUNCH,SWORDSDANCE
+    Ability = SUPREMEOVERLORD
+    Item = BLACKGLASSES
+    Nature = ADAMANT
+#-------------------------------
+# Quorum #6: Roman beside the player (three, Lv 93; copied from version 95)
+[RIVAL_ROMAN,Roman,261]
+LoseText = We held. Barely.
+Pokemon = WEAVILE,93
+    Moves = ICICLECRASH,NIGHTSLASH,ICESHARD,LOWKICK
+    Ability = PRESSURE
+    Item = FOCUSSASH
+    Nature = JOLLY
+Pokemon = GLISCOR,93
+    Moves = EARTHQUAKE,ACROBATICS,UTURN,ROOST
+    Ability = HYPERCUTTER
+    Item = FLYINGGEM
+    Nature = IMPISH
+Pokemon = KINGAMBIT,93
+    Moves = KOWTOWCLEAVE,IRONHEAD,SUCKERPUNCH,SWORDSDANCE
+    Ability = SUPREMEOVERLORD
+    Item = BLACKGLASSES
+    Nature = ADAMANT
+#-------------------------------
+# Quorum #9: Marisol beside the player (three, Lv 94; copied from version 19)
+[LEADER_MARISOL,Marisol,61]
+LoseText = We held. Barely.
+Pokemon = BARRASKEWDA,94
+    Moves = LIQUIDATION,CLOSECOMBAT,PSYCHICFANGS,PROTECT
+    Ability = SWIFTSWIM
+    Item = MYSTICWATER
+    Nature = ADAMANT
+    IV = 31
+Pokemon = KINGDRA,94
+    Moves = RAINDANCE,MUDDYWATER,DRAGONPULSE,PROTECT
+    Ability = SWIFTSWIM
+    Item = DAMPROCK
+    Nature = MODEST
+    IV = 31
+Pokemon = GYARADOS,94
+    Name = Lucky
+    Moves = WATERFALL,ICEFANG,THUNDERWAVE,PROTECT
+    Ability = INTIMIDATE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 31
+# Ch16 Interlude IV - Officer Grane on the stilt-walks (field :CORROSIVE_MIRE; the player fights as Wenlow, Lv 62). Houndoom's fire lights the marsh gas (x1.3, and it scorches Wenlow's side); Smog is x2 in the mire.
+#-------------------------------
+# Quorum #9: Marisol beside the player (three, Lv 94; copied from version 19)
+[LEADER_MARISOL,Marisol,161]
+LoseText = We held. Barely.
+Pokemon = BARRASKEWDA,94
+    Moves = LIQUIDATION,CLOSECOMBAT,PSYCHICFANGS,PROTECT
+    Ability = SWIFTSWIM
+    Item = MYSTICWATER
+    Nature = ADAMANT
+    IV = 31
+Pokemon = KINGDRA,94
+    Moves = RAINDANCE,MUDDYWATER,DRAGONPULSE,PROTECT
+    Ability = SWIFTSWIM
+    Item = DAMPROCK
+    Nature = MODEST
+    IV = 31
+Pokemon = GYARADOS,94
+    Name = Lucky
+    Moves = WATERFALL,ICEFANG,THUNDERWAVE,PROTECT
+    Ability = INTIMIDATE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 31
+# Ch16 Interlude IV - Officer Grane on the stilt-walks (field :CORROSIVE_MIRE; the player fights as Wenlow, Lv 62). Houndoom's fire lights the marsh gas (x1.3, and it scorches Wenlow's side); Smog is x2 in the mire.
+#-------------------------------
+# Quorum #9: Marisol beside the player (three, Lv 94; copied from version 19)
+[LEADER_MARISOL,Marisol,261]
+LoseText = We held. Barely.
+Pokemon = BARRASKEWDA,94
+    Moves = LIQUIDATION,CLOSECOMBAT,PSYCHICFANGS,PROTECT
+    Ability = SWIFTSWIM
+    Item = MYSTICWATER
+    Nature = ADAMANT
+    IV = 31
+Pokemon = KINGDRA,94
+    Moves = RAINDANCE,MUDDYWATER,DRAGONPULSE,PROTECT
+    Ability = SWIFTSWIM
+    Item = DAMPROCK
+    Nature = MODEST
+    IV = 31
+Pokemon = GYARADOS,94
+    Name = Lucky
+    Moves = WATERFALL,ICEFANG,THUNDERWAVE,PROTECT
+    Ability = INTIMIDATE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 31
+# Ch16 Interlude IV - Officer Grane on the stilt-walks (field :CORROSIVE_MIRE; the player fights as Wenlow, Lv 62). Houndoom's fire lights the marsh gas (x1.3, and it scorches Wenlow's side); Smog is x2 in the mire.
+#-------------------------------
+# Quorum #18: Mireya beside the player (three, Lv 97; copied from version 3)
+[QUORUM_LYRA,Mireya,61]
+LoseText = We held. Barely.
+Pokemon = DRAGAPULT,97
+    Moves = DRAGONDARTS,PHANTOMFORCE,UTURN,WILLOWISP
+    Ability = CLEARBODY
+    Item = LIFEORB
+    Nature = JOLLY
+    IV = 31
+    EV = 4,252,0,252,0,0
+Pokemon = TOGEKISS,97
+    Moves = AIRSLASH,DAZZLINGGLEAM,NASTYPLOT,ROOST
+    Ability = SERENEGRACE
+    Item = LEFTOVERS
+    Nature = TIMID
+    IV = 31
+    EV = 4,0,0,252,252,0
+Pokemon = MIMIKYU,97
+    Moves = PLAYROUGH,SHADOWCLAW,SWORDSDANCE,SHADOWSNEAK
+    Ability = DISGUISE
+    Item = LIFEORB
+    Nature = JOLLY
+    IV = 31
+    EV = 4,252,0,252,0,0
+#-------------------------------
+# Quorum #18: Mireya beside the player (three, Lv 97; copied from version 3)
+[QUORUM_LYRA,Mireya,161]
+LoseText = We held. Barely.
+Pokemon = DRAGAPULT,97
+    Moves = DRAGONDARTS,PHANTOMFORCE,UTURN,WILLOWISP
+    Ability = CLEARBODY
+    Item = LIFEORB
+    Nature = JOLLY
+    IV = 31
+    EV = 4,252,0,252,0,0
+Pokemon = TOGEKISS,97
+    Moves = AIRSLASH,DAZZLINGGLEAM,NASTYPLOT,ROOST
+    Ability = SERENEGRACE
+    Item = LEFTOVERS
+    Nature = TIMID
+    IV = 31
+    EV = 4,0,0,252,252,0
+Pokemon = MIMIKYU,97
+    Moves = PLAYROUGH,SHADOWCLAW,SWORDSDANCE,SHADOWSNEAK
+    Ability = DISGUISE
+    Item = LIFEORB
+    Nature = JOLLY
+    IV = 31
+    EV = 4,252,0,252,0,0
+#-------------------------------
+# Quorum #18: Mireya beside the player (three, Lv 97; copied from version 3)
+[QUORUM_LYRA,Mireya,261]
+LoseText = We held. Barely.
+Pokemon = DRAGAPULT,97
+    Moves = DRAGONDARTS,PHANTOMFORCE,UTURN,WILLOWISP
+    Ability = CLEARBODY
+    Item = LIFEORB
+    Nature = JOLLY
+    IV = 31
+    EV = 4,252,0,252,0,0
+Pokemon = TOGEKISS,97
+    Moves = AIRSLASH,DAZZLINGGLEAM,NASTYPLOT,ROOST
+    Ability = SERENEGRACE
+    Item = LEFTOVERS
+    Nature = TIMID
+    IV = 31
+    EV = 4,0,0,252,252,0
+Pokemon = MIMIKYU,97
+    Moves = PLAYROUGH,SHADOWCLAW,SWORDSDANCE,SHADOWSNEAK
+    Ability = DISGUISE
+    Item = LIFEORB
+    Nature = JOLLY
+    IV = 31
+    EV = 4,252,0,252,0,0
 # === end of the Unseen Quorum ===

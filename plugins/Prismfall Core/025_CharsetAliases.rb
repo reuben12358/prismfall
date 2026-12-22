@@ -54,7 +54,9 @@ module Prismfall
     # Sister-game cameos in their home-game looks (design/CAMEOS.md; Gemini cameo waves 1-3)
     "Shelly" => "SHELLY",
     "Amaria" => "AMARIA", "Titania" => "TITANIA", "Garret" => "GARRET", "Shiv" => "SHIV",
-    "Lin" => "LIN", "Nova" => "NOVA"
+    "Lin" => "LIN", "Nova" => "NOVA",
+    # The Unseen Quorum (post-game; Gemini's names after REVIEW 24: no one else in Velmora has them)
+    "Falk" => "ROWE", "Kellen" => "SOREN", "Calista" => "CALISTA", "Dax" => "DAX", "Mireya" => "LYRA"
   }
   # Not the Hollow or Meridian agents: some are in disguise on purpose (145 "Pageant" is a grunt in a gentleman's coat).
   TYPE_CHARSETS = %i[

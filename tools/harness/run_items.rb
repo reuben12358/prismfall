@@ -9,6 +9,7 @@
 #              nobody does; a party Pokémon that knows the move goes first; Fly from the Town Map; the "At once"
 #              option answers the routine's own question; the hire services are there
 #   party      (Core 069) Remember moves (only with something to remember), Nickname (only your own), Strengths
+#   hyper     (Core 069) Bottle Cap / Gold Bottle Cap from Lv 50: one IV or all to 31 (ivMaxed)
 #   quick save (Core 069) Q on a still map saves at once; not where the pause menu would refuse
 #   water      (Core 068) with Field help at At once, walking into surfable water starts surfing
 #   speed      (Core 070) the game's clock runs x2/x3/x4 only while on, never backwards; play time, a timed choice and
@@ -127,6 +128,30 @@ t = Q.strengths_text(pk)
 check("Strengths: six IVs, six EVs and the total", t.join(" ").scan(/HP|Attack|Defense|Sp\. Atk|Sp\. Def|Speed/).length == 12 &&
       t.last.include?("Total"))
 check("the party menu has all three", %i[pf_remember_moves pf_nickname pf_strengths].all? { |o| enum_has(:party_menu, o) })
+
+#--- Hyper Training -------------------------------------------------------------------------------------------------
+HT = Prismfall::HyperTraining
+young = Pokemon.new(:PIKACHU, 30, $player)
+old_mon = Pokemon.new(:PIKACHU, 60, $player)
+GameData::Stat.each_main { |st| old_mon.iv[st.id] = 10 }
+old_mon.calc_stats
+atk0 = old_mon.attack
+scene = Object.new
+def scene.pbDisplay(*_a); end
+def scene.pbRefresh; end
+def scene.pbConfirm(*_a); true; end
+def scene.pbShowCommands(_t, _c, *_r); 1; end     # the second listed stat: Attack
+used_young = ItemHandlers.triggerUseOnPokemon(:BOTTLECAP, 1, young, scene)
+used = ItemHandlers.triggerUseOnPokemon(:BOTTLECAP, 1, old_mon, scene)
+check("Bottle Cap: not under Lv 50; at Lv 60 it trains the chosen stat (Attack) to 31, the real IV unchanged",
+      !used_young && used && old_mon.ivMaxed[:ATTACK] && old_mon.iv[:ATTACK] == 10 && old_mon.attack > atk0,
+      "young #{used_young}, used #{used}, attack #{atk0} -> #{old_mon.attack}")
+gold = ItemHandlers.triggerUseOnPokemon(:GOLDBOTTLECAP, 1, old_mon, scene)
+again = ItemHandlers.triggerUseOnPokemon(:GOLDBOTTLECAP, 1, old_mon, scene)
+check("Gold Bottle Cap trains the rest; a second one has no effect",
+      gold && !again && HT.trainable(old_mon).empty?, "gold #{gold}, again #{again}")
+check("both caps are items with icons", [:BOTTLECAP, :GOLDBOTTLECAP].all? { |i| GameData::Item.exists?(i) } &&
+      File.exist?(File.join(HARNESS_DIR, "../../graphics/Items/BOTTLECAP.png")) && File.exist?(File.join(HARNESS_DIR, "../../graphics/Items/GOLDBOTTLECAP.png")))
 
 #--- quick save -----------------------------------------------------------------------------------------------------
 QS = Prismfall::QuickSave

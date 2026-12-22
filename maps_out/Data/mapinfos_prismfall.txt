@@ -666,5 +666,13 @@
 961	960	Glassed Orchard - Ruin
 962	960	Aurelia - Gilded Chain Foundry
 963	960	Crownhaven - Ruined Crown
+970	900	Breakwater Reach
+971	970	Shatterglass Causeway
+972	970	Tide-Vault Shoals
+973	970	Driftwood Bastion
+974	973	Ashen Atoll
+975	973	Starfall Observatory
+976	974	The Unfiled Vault
+977	975	The Nineteenth Dais
 983	185	Meridian Spire - Voss's Office
 990	0	Prismfall Test Arena

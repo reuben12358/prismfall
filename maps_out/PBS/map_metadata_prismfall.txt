@@ -4405,6 +4405,55 @@ ShowArea = true
 Outdoor = true
 MapPosition = 0,14,9
 #-------------------------------
+[970]   # Breakwater Reach
+Name = Breakwater Reach
+ShowArea = true
+Outdoor = true
+HealingSpot = 970,43,18
+MapPosition = 0,32,18
+#-------------------------------
+[971]   # Shatterglass Causeway
+Name = Shatterglass Causeway
+ShowArea = true
+Outdoor = true
+MapPosition = 0,32,17
+#-------------------------------
+[972]   # Tide-Vault Shoals
+Name = Tide-Vault Shoals
+ShowArea = true
+Outdoor = true
+MapPosition = 0,33,18
+#-------------------------------
+[973]   # Driftwood Bastion
+Name = Driftwood Bastion
+ShowArea = true
+Outdoor = true
+HealingSpot = 973,14,44
+MapPosition = 0,32,16
+#-------------------------------
+[974]   # Ashen Atoll
+Name = Ashen Atoll
+ShowArea = true
+Outdoor = true
+MapPosition = 0,31,16
+#-------------------------------
+[975]   # Starfall Observatory
+Name = Starfall Observatory
+ShowArea = true
+Outdoor = true
+MapPosition = 0,32,15
+#-------------------------------
+[976]   # The Unfiled Vault
+Name = The Unfiled Vault
+ShowArea = true
+MapPosition = 0,31,15
+#-------------------------------
+[977]   # The Nineteenth Dais
+Name = The Nineteenth Dais
+ShowArea = true
+Outdoor = true
+MapPosition = 0,32,14
+#-------------------------------
 [983]   # Meridian Spire - Voss's Office
 Name = Meridian Spire
 MapPosition = 0,16,16

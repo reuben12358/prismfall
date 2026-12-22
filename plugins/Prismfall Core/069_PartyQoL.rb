@@ -132,3 +132,59 @@ MenuHandlers.add(:options_menu, :pf_quick_save, {
   "get_proc"    => proc { next $PokemonSystem.pf_quick_save },
   "set_proc"    => proc { |value, _scene| $PokemonSystem.pf_quick_save = value }
 })
+
+#-------------------------------------------------------------------------------
+# Hyper Training (Sun and Moon; from Lv 50 as in Scarlet and Violet). Gemini drew the icons (graphics/Items). A Bottle
+# Cap brings one IV to 31 for stats (Pokemon#ivMaxed, which the stat formula already reads); a Gold Bottle Cap all six.
+# The real IVs stay what they were (breeding still passes those down), as in the official games.
+#-------------------------------------------------------------------------------
+module Prismfall
+  module HyperTraining
+    MIN_LEVEL = 50
+    module_function
+
+    def trainable(pkmn)
+      return [] if !pkmn || pkmn.egg? || pkmn.shadowPokemon?
+      return Prismfall::PartyQoL::STATS.reject { |id, _nm| pkmn.iv[id] >= Pokemon::IV_STAT_LIMIT || pkmn.ivMaxed[id] }
+    end
+
+    def check(pkmn, scene)
+      if pkmn.level < MIN_LEVEL
+        scene.pbDisplay(_INTL("{1} isn't strong enough yet. Hyper Training needs Lv. {2}.", pkmn.name, MIN_LEVEL))
+        return false
+      end
+      if trainable(pkmn).empty?
+        scene.pbDisplay(_INTL("It won't have any effect."))
+        return false
+      end
+      return true
+    end
+
+    def train(pkmn, ids)
+      ids.each { |id| pkmn.ivMaxed[id] = true }
+      pkmn.calc_stats
+    end
+  end
+end
+
+ItemHandlers::UseOnPokemon.add(:BOTTLECAP, proc { |item, qty, pkmn, scene|
+  ht = Prismfall::HyperTraining
+  next false if !ht.check(pkmn, scene)
+  list = ht.trainable(pkmn)
+  cmd = scene.pbShowCommands(_INTL("Which stat should {1} train?", pkmn.name), list.map { |_id, nm| _INTL(nm) } + [_INTL("Cancel")])
+  next false if cmd < 0 || cmd >= list.length
+  ht.train(pkmn, [list[cmd][0]])
+  scene.pbRefresh
+  scene.pbDisplay(_INTL("{1}'s {2} was Hyper Trained to its best!", pkmn.name, _INTL(list[cmd][1])))
+  next true
+})
+
+ItemHandlers::UseOnPokemon.add(:GOLDBOTTLECAP, proc { |item, qty, pkmn, scene|
+  ht = Prismfall::HyperTraining
+  next false if !ht.check(pkmn, scene)
+  next false if !scene.pbConfirm(_INTL("Hyper Train all of {1}'s stats?", pkmn.name))
+  ht.train(pkmn, ht.trainable(pkmn).map(&:first))
+  scene.pbRefresh
+  scene.pbDisplay(_INTL("{1} was Hyper Trained to its best in every stat!", pkmn.name))
+  next true
+})
