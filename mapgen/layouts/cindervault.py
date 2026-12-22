@@ -260,7 +260,7 @@ def events_255(m):
         actor(QUENT, 18, 13, 'QUENT', 'left', [say('QUENT', 'happy', "The gauges are SO pretty when they're red. I mean that as a scientist.")]),
         actor(WICK, 8, 13, 'WICK', 'right', [say('WICK', 'neutral', "Hello. Mind the hose. It's the only thing in here that isn't hot.")]),
         actor(LARCH, 15, 16, 'trainer_PROFESSOR', 'up', [say('LARCH', 'neutral', "Don't touch anything that glows. Which is everything. Don't touch anything.")]),
-        actor(SOLDIER_A, 18, 10, 'trainer_COOLTRAINER_M', 'down', ["Directorate Soldier: Sovereign's property. Move along."]),
+        actor(SOLDIER_A, 18, 10, 'trainer_COOLTRAINER_M', 'down', ["Directorate Soldier: Directorate property. Move along."]),
         actor(SOLDIER_B, 19, 10, 'trainer_COOLTRAINER_F', 'down', ["Directorate Soldier: Don't look at the lever. Looking's how it starts."]),
         actor(BOMBER, 13, 14, 'trainer_BURGLAR', 'up', []),
         walk_on(BRANN, 14, 18), walk_on('Hammer a', 12, 19), walk_on('Hammer b', 14, 19),

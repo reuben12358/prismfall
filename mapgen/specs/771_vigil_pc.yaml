@@ -1532,9 +1532,14 @@ events:
   name: Vigil Wardens Circular
   at: [14, 2]
   pages:
-  - trigger: action
-    commands:
-    - {script: 'pbMessage(_INTL("ACCORD BROADCAST — Vigil Pokémon Center: All regional travel lanes are open. Remember to heal your Pokémon before heading out!"))'}
+  - commands:
+    - if: ($game_variables[@@CH15_STEP] >= 1 || $game_switches[@@CH14_GROUDON_DONE])
+      then: [WARDENS' CIRCULAR, 'Sahar: Duneholt''s well is at four feet and rising. I''m not crying, it''s the dust.', 'Kaito: Congratulations.', 'Sahar: I said
+          it''s the dust.']
+      else: [WARDENS' CIRCULAR, 'Juno: IS ANYONE ELSE''S MIRROR DOING THE WINGS THING.', 'Kaito: Yes. Ignore it.', 'Celestine: Do NOT ignore it.']
+    trigger: action
+    move: fixed
+    story: ch15
 - type: event
   name: Vigil Waystation Board
   at: [4, 12]

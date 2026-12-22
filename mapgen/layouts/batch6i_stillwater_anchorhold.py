@@ -418,6 +418,7 @@ def build_730():
     # --- 3. Harbor-Town Snow & Cobble Streets ---
     road_mask = np.zeros((H, W), dtype=bool)
     road_mask[42:60, 29:37] = True       # South Glacier Gate Approach (`(32, 55)` & `(32, 59)` spotless!)
+    road_mask[51:60, 30:41] = True       # Flared South Glacier Gate Mouth matching full x=30..40 exit strip!
     road_mask[35:45, 13:55] = True       # Central Harbor Square & Anchor-Smithy Street
     road_mask[26:37, 13:55] = True       # Upper Town Terrace (PC Door `(18, 34)` + Smithy + Stairs!)
     road_mask[11:22, 14:58] = True       # Elevated North Airship Mooring Rim Promenade
@@ -477,7 +478,7 @@ def build_730():
         ('hb_crates4', 22, 10), ('hb_boxes', 31, 10), ('hb_barrel', 20, 17), ('hb_boxes2', 52, 17),
         ('hb_crates4', 49, 11), ('fw_sled', 22, 47), ('fw_sled', 40, 46), ('fw_wood', 41, 33),
         ('fw_rack', 16, 47), ('hb_crates4', 25, 44),
-        ('fw_ban_i', 29, 55), ('fw_ban_i', 36, 55),
+        ('fw_ban_i', 29, 55), ('fw_ban_i', 41, 55),
         ('pf_lantern', 17, 36), ('pf_lantern', 32, 36),
     ):
         P6A._stamp_into(m, W, H, nm, px, py, solid=True, top_rows=max(1, STAMPS[nm]['h'] - 1))
@@ -497,22 +498,42 @@ def build_730():
     canopy_mask = np.zeros((H, W), dtype=bool)
     canopy_mask[:, 0:9] = True
     canopy_mask[:, 59:68] = True
-    canopy_mask[52:60, 0:28] = True
-    canopy_mask[53:60, 38:68] = True
+    canopy_mask[52:54, 0:28] = True
+    canopy_mask[52:54, 42:68] = True
     canopy_mask[22:29, 0:13] = True
     canopy_mask[22:29, 55:68] = True
     canopy_mask &= (~road_mask) & (~cliff_buf) & (m.ht >= 1)
-    canopy_mask[50:60, 27:39] = False
+    canopy_mask[50:60, 27:42] = False
+    canopy_mask[54:60, :] = False     # South rim (y=54..59) gets explicit non-overlapping pine rows below!
     _fill_canopy(m, W, H, canopy_mask, rng,
                  trees=('tr_pine', 'tr_pine2', 'nt_pine_blue'), step_x=2, step_y=3)
 
     open_mask = (m.ht >= 1) & (~cliff_buf) & (~road_mask) & (~canopy_mask) & (m.cls != 'w') & (m.cls != 'W')
+    open_mask[54:60, :] = False       # Keep y=54..59 free of random scatter so south rim trees never collide
     _scatter_canopy_accents(m, W, H, rng, open_mask,
                             ('tr_pine', 'tr_pine2', 'nt_pine_blue', 'fw_stone'), count=95)
 
     _dress_snow_clean(m, W, H, rng, road_mask,
-                      exclude_rects=[(29, 54, 36, 59), (16, 34, 21, 37), (26, 11, 31, 15), (50, 11, 55, 15)],
+                      exclude_rects=[(29, 54, 41, 59), (16, 34, 21, 37), (26, 11, 31, 15), (50, 11, 55, 15)],
                       road_prob=0.80, canopy_stack_prob=0.95)
+
+    # Seal Anchorhold south border (y=54..59) outside the x=30..40 South Glacier Gate strip using
+    # complete, non-overlapping 2x3 spruce pines (ZERO severed tips, ZERO double-stacked runestones, 0 openedge!):
+    pine_pool = ('tr_pine', 'tr_pine2', 'nt_pine_blue')
+    # Back staggered pine row (y=54..56, clears Welcome Sign (28,53), West Banner (29,55) & East Banner (41,55)):
+    for idx, sx in enumerate(range(1, 26, 2)):
+        if not m.taken[54:57, sx:sx + 2].any() and not (m.cls[54:57, sx:sx + 2] == 'w').any():
+            P6A._stamp_into(m, W, H, pine_pool[(idx + 1) % 3], sx, 54, solid=True, top_rows=2)
+    for idx, sx in enumerate(range(43, 66, 2)):
+        if not m.taken[54:57, sx:sx + 2].any() and not (m.cls[54:57, sx:sx + 2] == 'w').any():
+            P6A._stamp_into(m, W, H, pine_pool[(idx + 2) % 3], sx, 54, solid=True, top_rows=2)
+    # Front solid border pine row (y=57..59 -> impassable trunks land squarely on y=59 across x=0..29 and x=41..66!):
+    for idx, sx in enumerate(range(0, 30, 2)):
+        P6A._stamp_into(m, W, H, pine_pool[idx % 3], sx, 57, solid=True, top_rows=2)
+    for idx, sx in enumerate(range(41, 67, 2)):
+        P6A._stamp_into(m, W, H, pine_pool[(idx + 1) % 3], sx, 57, solid=True, top_rows=2)
+    # Single complete 1x2 glacial runestone (y=58..59) sealing the lone rightmost column x=67 cleanly:
+    P6A._stamp_into(m, W, H, 'fw_stone', 67, 58, solid=True, top_rows=1)
 
     Lr = RC.resolve(m.L, TID_SNOW).astype(np.int32)
     P6A._fix_autotiles_single_layer(Lr)

@@ -1292,7 +1292,7 @@ def _quiet_door_event(door_num, x, y):
     if door_num == 4:
         open_ruby = (
             f'if $game_switches[{S_QUIET_DONE}]\n'
-            '  pbMessage(_INTL("The fourth door stands gently ajar. Inside rests Ilsa\'s unsent letter to Sovereign Valen, folded eleven times and sealed without wax."))\n'
+            '  pbMessage(_INTL("The fourth door stands gently ajar. Inside rests Ilsa\'s unsent audit letter to the High Council, folded eleven times and sealed without wax."))\n'
             'else\n'
             '  if pbConfirmMessage(_INTL("Door 4 — silent glass veined with silver. Open this door?"))\n'
             f'    $game_switches[{S_QUIET_DONE}] = true\n'
@@ -1301,9 +1301,9 @@ def _quiet_door_event(door_num, x, y):
             '    $game_map.refresh\n'
             '    pbSEPlay("Ring Glass Harmonic", 95, 100) rescue pbSEPlay("Anim/HealBell", 95, 100)\n'
             '    pbMessage(_INTL("All five readers bow their heads in quiet unison. The latch turns without a sound."))\n'
-            '    pbMessage(_INTL("Inside the niche rests a narrow coffer and a single unsent letter addressed in Ilsa Marr\'s neat hand: \'To Valen.\'"))\n'
-            '    pbMessage(_INTL("\'Father — I heard it at Mother\'s grave in the winter after the Glassfall. The brass machines behind the choir loft. The light that didn\'t come from the Choir.\'"))\n'
-            '    pbMessage(_INTL("\'I folded this page eleven times and never broke the wax. Truth is a weapon, and I kept it sheathed because you are still my father. — I.\'"))\n'
+            '    pbMessage(_INTL("Inside the niche rests a narrow coffer and a single unsent letter addressed in Ilsa Marr\'s neat hand: \'To the High Council.\'"))\n'
+            '    pbMessage(_INTL("\'I heard it behind the archive vaults in the winter after the Fault. The Directorate\'s brass conduits humming beneath the glass floor. Light that never came from the Plates.\'"))\n'
+            '    pbMessage(_INTL("\'I folded this page eleven times and never broke the wax. Truth is a weapon, and I kept it sheathed until the right challenger walked through the door. — I.\'"))\n'
             '    pbReceiveItem(:MAGICALSEED, 2)\n'
             '    pbReceiveItem(:TWISTEDSPOON)\n'
             '    pbMessage(_INTL("You gently return the letter to the quiet shelf. Somewhere above, the Mindscape stills for a single heartbeat."))\n'

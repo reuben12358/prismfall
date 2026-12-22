@@ -241,8 +241,8 @@ events:
   - 50
   - 31
   post: false
-  text: '"BY MANDATE OF THE ACCORD (CONCLAVE OF AF 300): THE DIRECTORATE OPERATES IN ALL LATTICE TERRITORIES." Under it, chalked:
-    "NOT OURS. — the Hollow". Under that, a hammer, scrubbed half out.'
+  text: '"BY MANDATE OF THE ACCORD (AF 300): THE DIRECTORATE OPERATES IN ALL LATTICE TERRITORIES." Under it, chalked:
+    "NOT OURS. — the Quarry Miners". Under that, a hammer, scrubbed half out.'
 - type: event
   name: Buried Engine House Secret
   at:

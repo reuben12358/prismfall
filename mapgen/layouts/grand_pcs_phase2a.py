@@ -540,12 +540,12 @@ def build_all_14():
         has_mart=False,
         npc_specs=[],
         screen_ruby=(
-            'pbMessage(_INTL("ACCORD BROADCAST — Ironreach Pit Quarter: The Conclave of the Accord convenes in the Iron Pit east of the plaza. '
+            'pbMessage(_INTL("ACCORD BROADCAST — Ironreach Pit Quarter: Warden Kaito Ren\'s Iron Pit stands open east of the plaza. '
             'Long Drop cage lift on priority schedule."))'
         ),
         board_ruby=(
             'pbMessage(_INTL("WARDENS\' CIRCULAR — Ironreach Shaft Branch: Warden Kaito Ren\'s Gym sits south of the plaza. '
-            'The Ironreach Open brackets are posted outside the Pit rails."))'
+            'Challenger exhibition brackets are posted outside the Pit rails."))'
         ),
         extra_events=[
             _npc('Off-Duty Miner', s0, 'NPC 20', 'up', [
@@ -563,7 +563,7 @@ def build_all_14():
                         'commands': [
                             'Gale Post Clerk: Gale Post — Ironreach Shaft Branch! Mail sacks come down on the same winch as the ore.',
                             'Gale Post Clerk: Professor Larch dropped a sealed dispatch for you on her way off the Ashmarch:',
-                            '"Ironreach: Kaito Ren keeps a straight house. If anything in the Conclave starts humming, walk away. Lecture Eleven stands. — I.L."',
+                            '"Ironreach: Kaito Ren keeps a straight house. If anything in the Pit starts humming, walk away. Lecture Eleven stands. — I.L."',
                             {'selfswitch': ['A', True]},
                         ],
                     },
@@ -767,8 +767,8 @@ def build_all_14():
         'if $game_switches[137]\n'
         '  pbMessage(_INTL("ACCORD BROADCAST: ◆ SEISMIC ALERT ◆ Tremors recorded on all eighteen Imprints. Coastal recession reported off Zenith."))\n'
         'elsif $game_variables[134].to_i >= 8\n'
-        '  pbMessage(_INTL("\\\\pf[VOSS,sad]Director Voss (Screen): \'If any Meridian contractor acted outside the law, they acted alone. I am appalled. I\'ve ordered a full inquiry.\'"))\n'
-        '  pbMessage(_INTL("TICKER: ◆ MERIDIAN APPROVAL +4 · \'DIRECTOR\'S CANDOUR PRAISED\' ◆"))\n'
+        '  pbMessage(_INTL("Director Orin Vey (Screen): \'If any Directorate contractor acted outside the charter, they acted alone. A full tribunal review is underway.\'"))\n'
+        '  pbMessage(_INTL("TICKER: ◆ DIRECTORATE APPROVAL +4 · \'DIRECTOR\'S CANDOUR PRAISED\' ◆"))\n'
         'else\n'
         '  pbMessage(_INTL("ACCORD BROADCAST: Lucent Athenaeum Tribunal convenes in the Glass Court (Tribunal Ward, east). Keep noise below hall threshold."))\n'
         'end'

@@ -139,16 +139,25 @@ module PrismfallEBDX
       end
 
       def detect_transitions(snap)
+        toll_sfx = false
+        corona_sfx = false
         snap.each do |entry|
           idx = entry[:idx]
           old_c = @prev_sap[idx].to_i
           if entry[:count] > old_c
             @fx_queue << { :kind => :toll, :foe => entry[:foe], :frame => 0, :max => 24 }
+            toll_sfx = true
           elsif entry[:warded] && !@prev_ward[idx]
             @fx_queue << { :kind => :corona, :foe => entry[:foe], :frame => 0, :max => 28 }
+            corona_sfx = true
           end
           @prev_sap[idx] = entry[:count]
           @prev_ward[idx] = entry[:warded]
+        end
+        if toll_sfx && defined?(pbSEPlay)
+          pbSEPlay("PF_Eclipse_Toll", 78, 100) if (FileTest.audio_exist?("Audio/SE/PF_Eclipse_Toll") rescue false)
+        elsif corona_sfx && defined?(pbSEPlay)
+          pbSEPlay("PF_Eclipse_Blind", 76, 100) if (FileTest.audio_exist?("Audio/SE/PF_Eclipse_Blind") rescue false)
         end
       end
 

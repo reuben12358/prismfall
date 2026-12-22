@@ -192,7 +192,7 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 756\n  $game_temp.player_new_x = 55\n  $game_temp.player_new_y = 86\n  $game_temp.player_new_direction\
           \ = 8\n  $scene.transfer_player\nend"}
-      else: ['Reeve''s Notice: Kingsmead Accord paddocks sealed without a Sovereign''s pass.']
+      else: ['Reeve''s Notice: Kingsmead Accord paddocks sealed without a Directorate pass.']
 - type: event
   name: To Kingsmead
   at: [43, 1]
@@ -203,7 +203,7 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 756\n  $game_temp.player_new_x = 55\n  $game_temp.player_new_y = 86\n  $game_temp.player_new_direction\
           \ = 8\n  $scene.transfer_player\nend"}
-      else: ['Reeve''s Notice: Kingsmead Accord paddocks sealed without a Sovereign''s pass.']
+      else: ['Reeve''s Notice: Kingsmead Accord paddocks sealed without a Directorate pass.']
 - type: event
   name: To Kingsmead
   at: [44, 1]
@@ -214,7 +214,7 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 756\n  $game_temp.player_new_x = 55\n  $game_temp.player_new_y = 86\n  $game_temp.player_new_direction\
           \ = 8\n  $scene.transfer_player\nend"}
-      else: ['Reeve''s Notice: Kingsmead Accord paddocks sealed without a Sovereign''s pass.']
+      else: ['Reeve''s Notice: Kingsmead Accord paddocks sealed without a Directorate pass.']
 - type: event
   name: To Kingsmead
   at: [45, 1]
@@ -225,7 +225,7 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 756\n  $game_temp.player_new_x = 55\n  $game_temp.player_new_y = 86\n  $game_temp.player_new_direction\
           \ = 8\n  $scene.transfer_player\nend"}
-      else: ['Reeve''s Notice: Kingsmead Accord paddocks sealed without a Sovereign''s pass.']
+      else: ['Reeve''s Notice: Kingsmead Accord paddocks sealed without a Directorate pass.']
 - type: event
   name: To The Long Drop
   at: [121, 71]
@@ -368,7 +368,7 @@ events:
   - graphic: {sprite: NPC 25, dir: up}
     trigger: action
     move: fixed
-    commands: ['"And keep the One." Every prayer ends that way.', I've said it forty years. The Choir says it means the Sovereign., My gran said it meant the Ogre.
+    commands: ['"And keep the One." Every prayer ends that way.', I've said it forty years. The Choir says it means the Crown., My gran said it meant the Ogre.
         Nobody's ever told me to my face.]
 - type: trainer
   at: [64, 32]
@@ -436,7 +436,7 @@ events:
   name: Prayer Board
   at: [107, 56]
   post: false
-  text: 'PRAYER BOARD: "...that the Eighteen keep their peace, and the land its shape, and the Sovereign his strength; and keep the One."'
+  text: 'PRAYER BOARD: "...that the Eighteen keep their peace, and the land its shape, and the Accord its oath; and keep the One."'
 - type: sign
   name: Southgate Chapel Window
   at: [111, 55]

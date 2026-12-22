@@ -69,13 +69,13 @@ events:
   at: [20, 14]
   sprite: trainer_MERIDIAN_DIRECTORATE
   dir: down
-  text: 'Meridian Guard: Gala invitations are checked inside the Spire Lobby. Keep the forecourt lane clear for envoys.'
+  text: 'Directorate Guard: Gala invitations are checked inside the Spire Lobby. Keep the forecourt lane clear for envoys.'
 - type: npc
   name: Meridian Guard E
   at: [24, 14]
   sprite: trainer_MERIDIAN_DIRECTORATE
   dir: down
-  text: 'Meridian Guard: The Spire was raised on the foundations of the old Aurelian sun-tower. Still stands straight after three hundred years.'
+  text: 'Directorate Guard: The Spire was raised on the foundations of the old Aurelian sun-tower. Still stands straight after three hundred years.'
 - type: npc
   name: Spire Architect
   at: [14, 28]
@@ -93,12 +93,12 @@ events:
   at: [16, 39]
   sprite: NPC 17
   dir: up
-  text: 'Reporter: Sovereign Valen Corrigan is arriving for the Tenth Year Gala! Every camera in Lumen is pointed up this avenue.'
+  text: 'Reporter: Director Orin Vey and Champion Harlan are arriving for the Tenth Year Gala! Every camera in Lumen is pointed up this avenue.'
 - type: sign
   name: Spire Foundation Plaque
   at: [18, 14]
   post: false
-  text: MERIDIAN SPIRE — CROWN OF ZENITH. Raised on the foundations of the Aurelian sun-tower; Meridian Concord headquarters since AF 241. "Light is Work."
+  text: LUMEN SPIRE — CROWN OF ZENITH. Raised on the foundations of the Aurelian sun-tower; Directorate headquarters since AF 241. "Light is Work."
 - type: sign
   name: East Cliff Overlook
   at: [37, 30]

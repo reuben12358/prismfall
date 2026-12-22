@@ -797,7 +797,7 @@ def build_665():
     E.append(P6B._trainer_event(
         'Super Nerd Wendel', [27, 22], 'trainer_SUPERNERD', 'down',
         'SUPERNERD', 'Wendel',
-        'Super Nerd Wendel: My Meridian pressure gauge is spiking off the dial — and my team\'s running just as hot! Battle me!',
+        'Super Nerd Wendel: My Directorate pressure gauge is spiking off the dial — and my team\'s running just as hot! Battle me!',
         'Super Nerd Wendel: The tap\'s reading high. So was my confidence.',
         field='VOLCANIC', sight=4,
     ))
@@ -1058,7 +1058,7 @@ def build_666():
         '  end\n'
         'else\n'
         '  pbMessage(_INTL("(Deep inside the Summit Brazier Altar, an ancient iron-and-magma titan slumbers calmly in the Cinderhorn\'s heart.)"))\n'
-        '  pbMessage(_INTL("(It stirs only for a trainer tempered by at least 8 Badges — or the Sovereign\'s Festival.)"))\n'
+        '  pbMessage(_INTL("(It stirs only for a trainer tempered by at least 8 Badges — or the Prism Festival.)"))\n'
         'end'
     )
     E.append({
@@ -1075,12 +1075,12 @@ def build_666():
 
     # EAST RIM: CANON MERIDIAN GEOTHERMAL TAP SURVEY RIG (`design/maps.json` + `V_CINDERVAULT_STATE` reactive!)
     tap_rb = (
-        'pbMessage(_INTL("MERIDIAN GEOTHERMAL SURVEY RIG — CALDERA RIM STATION (Linked to Tap No. 7 below Cindervault)."))\n'
+        'pbMessage(_INTL("DIRECTORATE GEOTHERMAL SURVEY RIG — CALDERA RIM STATION (Linked to Tap No. 7 below Cindervault)."))\n'
         f'st = $game_variables[{V_CINDERVAULT_STATE}]\n'
         'if st == 1\n'
         '  pbMessage(_INTL("Log Readout: \'VENTED BY WARDEN BRANN — Ash fallout heavy; caldera baseline pressure elevated to 2/5.\'"))\n'
         'elsif st == 2\n'
-        '  pbMessage(_INTL("Log Readout: \'MERIDIAN DAMPERS ACTIVE — Geothermal draw nominal; anomalous cold-flame Bleed expanding east toward Emberfall.\'"))\n'
+        '  pbMessage(_INTL("Log Readout: \'DIRECTORATE DAMPERS ACTIVE — Geothermal draw nominal; anomalous cold-flame Bleed expanding east toward Emberfall.\'"))\n'
         'else\n'
         '  pbMessage(_INTL("Log Readout: \'CALDERA MONITORING — Flame Plate thermal draw stable; watch summit pressure vents during excavation.\'"))\n'
         'end'

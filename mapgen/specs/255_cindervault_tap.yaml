@@ -578,7 +578,7 @@ events:
   at: [18, 10]
   pages:
   - graphic: {sprite: trainer_COOLTRAINER_M, dir: down}
-    commands: ['Directorate Soldier: Sovereign''s property. Move along.']
+    commands: ['Directorate Soldier: Directorate property. Move along.']
   - cond: {self: A}
     commands: []
 - type: event

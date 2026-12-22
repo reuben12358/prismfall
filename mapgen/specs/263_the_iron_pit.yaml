@@ -130,7 +130,7 @@ events:
     commands:
     - {script: 'pbMessage(_INTL("Nell the Chalk-Girl: I''m Nell! I do the Open bracket board — neatest S in Ironreach, and I''ll fight anyone who says I haven''t!"))
 
-        pbMessage(_INTL("Nell the Chalk-Girl: Here, take a breather by my chalk crate — every Ironreach Open entrant gets patched up between bouts!"))
+        pbMessage(_INTL("Nell the Chalk-Girl: Here, take a breather by my chalk crate — every Iron Pit challenger gets patched up between bouts!"))
 
         pbSEPlay("Anim/HealBell", 85, 100)
 
@@ -178,7 +178,7 @@ events:
           - {script: 'pbSEPlay("Anim/HealBell", 85, 100)
 
               $player.heal_party'}
-          - 'Nell: Here, take a breather by my chalk crate — every Ironreach Open entrant gets patched up between bouts!'
+          - 'Nell: Here, take a breather by my chalk crate — every Iron Pit challenger gets patched up between bouts!'
           else:
           - {exit: true}
       - if: '!pfm?(:ch9_open2)'
@@ -218,7 +218,7 @@ events:
           - {script: 'pbSEPlay("Anim/HealBell", 85, 100)
 
               $player.heal_party'}
-          - 'Nell: Here, take a breather by my chalk crate — every Ironreach Open entrant gets patched up between bouts!'
+          - 'Nell: Here, take a breather by my chalk crate — every Iron Pit challenger gets patched up between bouts!'
           else:
           - {exit: true}
       - if: '!pfm?(:ch9_open3)'
@@ -263,7 +263,7 @@ events:
           - {script: 'pbSEPlay("Anim/HealBell", 85, 100)
 
               $player.heal_party'}
-          - 'Nell: Here, take a breather by my chalk crate — every Ironreach Open entrant gets patched up between bouts!'
+          - 'Nell: Here, take a breather by my chalk crate — every Iron Pit challenger gets patched up between bouts!'
           else:
           - {exit: true}
       - {script: pfm_fade_out(12)}
@@ -445,7 +445,7 @@ events:
         - {script: 'pbSEPlay("Anim/HealBell", 85, 100)
 
             $player.heal_party'}
-        - 'Nell: Here, take a breather by my chalk crate — every Ironreach Open entrant gets patched up between bouts!'
+        - 'Nell: Here, take a breather by my chalk crate — every Iron Pit challenger gets patched up between bouts!'
     trigger: action
     move: fixed
     graphic: {sprite: NPC 06, dir: right}
@@ -535,8 +535,8 @@ events:
   - graphic: {sprite: NPC 21, dir: down}
     trigger: action
     move: fixed
-    commands: ['Conclave Clerk: Chancellor Hollis has called the roll of all eighteen Wardens — sixteen at the long table behind me, two watching from the galleries,
-        as tradition permits.', 'Conclave Clerk: Even Warden Kaito gave his full address to the assembly: ''Here.'' Shortest speech in Conclave records.']
+    commands: ['Pit Clerk: Commander Hollis has called the roll of all eighteen Wardens — sixteen at the long table behind me, two watching from the galleries,
+        as tradition permits.', 'Pit Clerk: Even Warden Kaito gave his full address to the assembly: ''Here.'' Shortest speech in Iron Pit records.']
 - type: event
   name: Accord Observer
   at: [25, 6]
@@ -575,8 +575,8 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: "if $game_switches && $game_switches[195]\n  pbMessage(_INTL(\"IRONREACH OPEN — CHALK BRACKET BOARD (in Nell's neatest hand): Round 1: Dunmore · Round\
-        \ 2: Ysa · Semifinal: Old Gristle · Final: Roman Vance (underlined twice in red chalk).\"))\nelse\n  pbMessage(_INTL(\"IRONREACH OPEN — CHALK BRACKET BOARD\
+    - {script: "if $game_switches && $game_switches[195]\n  pbMessage(_INTL(\"IRON PIT — CHALK BRACKET BOARD (in Nell's neatest hand): Round 1: Dunmore · Round\
+        \ 2: Ysa · Semifinal: Old Gristle · Final: Roman Vance (underlined twice in red chalk).\"))\nelse\n  pbMessage(_INTL(\"IRON PIT — CHALK BRACKET BOARD\
         \ (in Nell's neatest hand): Round 1: Dunmore · Round 2: Ysa · Semifinal: Old Gristle · Final: Kestrel Vane (TEAM COMPOST — crossed out twice and rewritten\
         \ neatly).\"))\nend"}
 - type: sign
@@ -588,7 +588,7 @@ events:
   name: Conclave Dais Plaque East
   at: [29, 5]
   post: false
-  text: CHRONICLE OF THE IRON PIT — 'Carved by Aurel iron-miners, kept by Nadir pit-fighters. Sovereign Valen Corrigan fought the Open here at nineteen.'
+  text: CHRONICLE OF THE IRON PIT — 'Carved by Aurel iron-miners, kept by Nadir pit-fighters. Champion Harlan fought his first Pit bout here at nineteen.'
 - type: item
   name: Item
   at: [4, 11]

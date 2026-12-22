@@ -2221,7 +2221,7 @@ events:
     commands:
     - {script: "if $game_switches[137]\n  pbMessage(_INTL(\"ACCORD BROADCAST: ◆ SEISMIC ALERT ◆ Tremors recorded on all eighteen Imprints. Coastal recession reported\
         \ off Zenith.\"))\nelsif $game_variables[134].to_i >= 8\n  pbMessage(_INTL(\"\\\\pf[VOSS,sad]Director Voss (Screen): 'If any Meridian contractor acted outside\
-        \ the law, they acted alone. I am appalled. I've ordered a full inquiry.'\"))\n  pbMessage(_INTL(\"TICKER: ◆ MERIDIAN APPROVAL +4 · 'DIRECTOR'S CANDOUR PRAISED'\
+        \ the law, they acted alone. I am appalled. I've ordered a full inquiry.'\"))\n  pbMessage(_INTL(\"TICKER: ◆ DIRECTORATE APPROVAL +4 · 'DIRECTOR'S CANDOUR PRAISED'\
         \ ◆\"))\nelse\n  pbMessage(_INTL(\"ACCORD BROADCAST: Lucent Athenaeum Tribunal convenes in the Glass Court (Tribunal Ward, east). Keep noise below hall threshold.\"\
         ))\nend"}
 - type: event

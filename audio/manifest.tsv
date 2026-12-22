@@ -178,3 +178,12 @@ Prismfall Custom SE: Glass Bell Break	SE	PF_Bell_Break	gemini_cc0/SE/PF_Bell_Bre
 Prismfall Custom SE: Porcelain Mask Crack	SE	PF_Mask_Crack	gemini_cc0/SE/PF_Mask_Crack.ogg	Original synthesized porcelain/obsidian fracture (44.1kHz Ogg q6 <= -2.5 dBTP)		V
 Prismfall Custom SE: 18-Badge Harmonic Chord	SE	PF_Badge_Chord_18	gemini_cc0/SE/PF_Badge_Chord_18.ogg	Original synthesized 18-voice Lydian glass-harp chord (44.1kHz Ogg q6 <= -2.5 dBTP)		V
 Prismfall Custom SE: Z-Power Unleash Surge	SE/Anim	ZPower	gemini_cc0/SE/Anim/ZPower.ogg	Original synthesized Z-Move prismatic surge burst (44.1kHz Ogg q6 <= -2.5 dBTP)		V
+Move Animation SE: Electric Charge Flash	SE/Anim	Flash	gemini_cc0/SE/Anim/Flash.ogg	Original synthesized electric/energy flash SE (44.1kHz Stereo Ogg q6 <= -2.8 dBTP)		V
+Move Animation SE: Rising Charge Surge	SE/Anim	Flash3	gemini_cc0/SE/Anim/Flash3.ogg	Original synthesized rising electrostatic charge SE (44.1kHz Stereo Ogg q6 <= -3.0 dBTP)		V
+Move Animation SE: Luminous Pollen/Energy Chime	SE/Anim	Heal4	gemini_cc0/SE/Anim/Heal4.ogg	Original synthesized luminous energy/pollen chime SE (44.1kHz Stereo Ogg q6 <= -3.0 dBTP)		V
+Move Animation SE: Glacial Blizzard Gale	SE/Anim	Ice7	gemini_cc0/SE/Anim/Ice7.ogg	Original synthesized glacial blizzard & ice shard SE (44.1kHz Stereo Ogg q6 <= -2.6 dBTP)		V
+Move Animation SE: Heavy Seismic Slam	SE	Drop_Heavy	gemini_cc0/SE/Drop_Heavy.ogg	Original synthesized sub-bass heavy slam impact SE (44.1kHz Stereo Ogg q6 <= -2.5 dBTP)		V
+Move Animation SE: Encouraging Twin Clap	SE	clap	gemini_cc0/SE/clap.ogg	Original synthesized warm twin hand-clap SE (44.1kHz Stereo Ogg q6 <= -3.0 dBTP)		V
+Move Animation SE: Misty Arcane Detonation	SE	Explosion1	gemini_cc0/SE/Explosion1.ogg	Original synthesized deep detonation & mist-tail SE (44.1kHz Stereo Ogg q6 <= -2.5 dBTP)		V
+Prismfall Custom SE: Eclipse Finalis Black Sun Toll	SE	PF_Eclipse_Toll	gemini_cc0/SE/PF_Eclipse_Toll.ogg	Original synthesized compact sub-brass Black Sun toll pulse (44.1kHz Stereo Ogg q6 <= -3.0 dBTP)		V
+Prismfall Custom SE: Eclipse Finalis Blinding Light Ring	SE	PF_Eclipse_Blind	gemini_cc0/SE/PF_Eclipse_Blind.ogg	Original synthesized crystalline blinding light glass ring (44.1kHz Stereo Ogg q6 <= -2.8 dBTP)		V

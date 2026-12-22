@@ -203,7 +203,7 @@ events:
     trigger: action
     commands:
     - {script: "pbMessage(_INTL(\"Coaching-inn Keeper: Tea, bed, a horse if you've money. The road north's clear.\"))\npbMessage(_INTL(\"Coaching-inn Keeper: The\
-        \ road east's full of Ashkaar envoys going to see the Sovereign about the Shatter. They've been very polite. It's frightening.\"))\nif pbConfirmMessage(_INTL(\"\
+        \ road east's full of Ashkaar envoys going to see the Directorate about the grid outage. They've been very polite. It's frightening.\"))\nif pbConfirmMessage(_INTL(\"\
         Restore your party's HP and PP?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn do\n    $player.heal_party if $player\n  end\n  pbMessage(_INTL(\"\
         Coaching-Inn Keeper: All fresh for the downs! Mind the candle-cairns along the ridge.\"))\nend"}
 - type: event
@@ -213,7 +213,7 @@ events:
   - graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: left}
     trigger: action
     move: fixed
-    commands: ['Ashkaar Envoy: Good day, traveller of the Crown Road. We are proceeding peacefully to address the Sovereign concerning Lumen''s Shatter. Please enjoy
+    commands: ['Ashkaar Envoy: Good day, traveller of the Crown Road. We are proceeding peacefully to address the Directorate concerning Lumen''s grid outage. Please enjoy
         your afternoon.']
 - type: event
   name: Inn Skiddo

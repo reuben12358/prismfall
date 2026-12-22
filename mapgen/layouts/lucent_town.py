@@ -1646,10 +1646,10 @@ def build_343():
     voss_screen_ruby = (
         f'if $game_switches[{S_CH13_FAULT}]\n'
         '  pbMessage(_INTL("ACCORD BROADCAST SCREEN: ◆ SEISMIC FAULT BULLETIN ◆ — Tremor recorded across all eighteen Plates. South coast tides receding off Zenith; drowned spires visible in the Sump."))\n'
-        '  pbMessage(_INTL("TICKER: ◆ ALL MERIDIAN OPERATIONS UNDER EMERGENCY REVIEW · SPECULUM FRACTURE LINE REPORTED ABOVE LUCENT ◆"))\n'
+        '  pbMessage(_INTL("TICKER: ◆ ALL DIRECTORATE OPERATIONS UNDER EMERGENCY REVIEW · SPECULUM FRACTURE LINE REPORTED ABOVE LUCENT ◆"))\n'
         f'elsif $game_variables[{V_CH13_STEP}].to_i >= 8\n'
-        '  pbMessage(_INTL("\\\\pf[VOSS,sad]Director Voss (Screen): \'If any Meridian contractor acted outside the law, they acted alone. I am appalled. I\'ve ordered a full inquiry. The Fellowship will cooperate in every way.\'"))\n'
-        '  pbMessage(_INTL("TICKER: ◆ MERIDIAN APPROVAL +4 · \'DIRECTOR\'S CANDOUR PRAISED\' ◆"))\n'
+        '  pbMessage(_INTL("Director Orin Vey (Screen): \'If any Directorate contractor acted outside the charter, they acted alone. A full tribunal review is underway.\'"))\n'
+        '  pbMessage(_INTL("TICKER: ◆ DIRECTORATE APPROVAL +4 · \'DIRECTOR\'S CANDOUR PRAISED\' ◆"))\n'
         'else\n'
         '  pbMessage(_INTL("ACCORD BROADCAST SCREEN: ◆ TRIBUNAL DOCKET ◆ — The People of Velmora & The Accord v. Rowan Ashby, Warden of the Meadow Plate."))\n'
         '  pbMessage(_INTL("TICKER: ◆ PUBLIC GALLERY OPEN · WARDENS\' ROW SEATING RESERVED ◆"))\n'
@@ -1668,7 +1668,7 @@ def build_343():
     E.append(_sign('Glass Court Docket Board', (26, 16),
                    "GLASS COURT ORDER OF BUSINESS: 1. Swearing of Witnesses · 2. Wardens' Record · 3. Unimprinted Testimony · 4. Evening Sentencing."))
     E.append(_sign('Chancery Wing Plaque', (13, 10),
-                   "ACCORD CHANCERY — Records of the Eighteen Wardens & The Sovereign's Seal."))
+                   "ACCORD CHANCERY — Records of the Eighteen Wardens & The Directorate's Seal."))
     E.append(_sign('Synod Archives Plaque', (29, 10),
                    "VEILED SYNOD LIAISON OFFICE — By appointment of Archseer Imre Dask."))
     E.append(_sign('Press Bureau Plaque', (36, 18),
@@ -1680,12 +1680,12 @@ def build_343():
         "Pamphlet Hawker: Two covers, same pamphlet inside — twice the sales! Don't tell the Accord bailiffs!",
     ]))
     E.append(_make_npc('Accord Guard', (18, 15), 'trainer_WARDGUARD', 'down', [
-        "Accord Guard: Meridian didn't want to give him up. The Sovereign made them.",
+        "Accord Guard: The Directorate didn't want to answer the summons. Provost Ilsa made them.",
         "Accord Guard: Took a vote. Won by two.",
     ]))
     E.append(_make_npc('Court Clerk', (24, 15), 'NPC 22', 'down', [
         "Court Clerk: Keep the central marble lane clear for the Wardens' procession, please.",
-        "Court Clerk: Beneath that clear glass dome you can see the upside-down city hanging right over the Sovereign's chair. Unnerving acoustics, too.",
+        "Court Clerk: Beneath that clear glass dome you can see the upside-down city hanging right over the Provost's chair. Unnerving acoustics, too.",
     ]))
     E.append(_make_npc('Isenmar Observer', (9, 19), 'NPC 26', 'right', [
         "Isenmar Observer: Two thrones in the kings' gallery stand empty — ours and Ashkaar's. Junior observers at the back rail, while the armies march.",
@@ -1695,8 +1695,8 @@ def build_343():
         "Ossarian Observer: Our seat in the gallery is full, at least. Somebody has to keep an honest ledger when the Accord puts one of its own in chains.",
     ]))
     E.append(_make_npc('Meridian Lawyer', (31, 19), 'trainer_MERIDIAN_AGENT_M', 'left', [
-        "Meridian Lawyer: Purely procedural, I assure you. Whatever salvaged brass anybody drags out of Ironreach or Skyreach is wholly circumstantial!",
-        "Meridian Lawyer: Director Voss values transparency above all things — provided it stays within Meridian's charter.",
+        "Directorate Counsel: Purely procedural, I assure you. Whatever salvaged brass anybody drags out of Ironreach or Skyreach is wholly circumstantial!",
+        "Directorate Counsel: Director Orin Vey values transparency above all things — provided it stays within the Directorate's charter.",
     ]))
     E.append(_make_npc('Press Reporter', (26, 23), 'NPC 14', 'up', [
         "Press Reporter: Did you hear? Hierophant Ellery brought a full row of white-robed Prism Choir choristers to witness the swearing!",
@@ -2350,7 +2350,7 @@ def build_345():
     # Secret Articles Stone Plaque (clean solid shrine base (21, 8))
     E.append(_sign(
         'Secret Articles Plaque', (21, 8),
-        "SEALED ARCHIVE TABLET — 'Article XIX (\"One in Keeping\"): Reserved strictly to the Sovereign's Desk and the Provost of Lucent. No transcript shall leave these vaults.'"
+        "SEALED ARCHIVE TABLET — 'Article XIX (\"One in Keeping\"): Reserved strictly to the High Council's Desk and the Provost of Lucent. No transcript shall leave these vaults.'"
     ))
 
     # Unread Shelf Plaque (solid bookcase base (5..6, 12))

@@ -658,7 +658,7 @@ events:
   dir: down
   sight: 4
   trainer: [SUPERNERD, Wendel]
-  intro: 'Super Nerd Wendel: My Meridian pressure gauge is spiking off the dial — and my team''s running just as hot! Battle me!'
+  intro: 'Super Nerd Wendel: My Directorate pressure gauge is spiking off the dial — and my team''s running just as hot! Battle me!'
   after: 'Super Nerd Wendel: The tap''s reading high. So was my confidence.'
   field: VOLCANIC
 - type: event

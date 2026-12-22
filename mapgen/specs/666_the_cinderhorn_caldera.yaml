@@ -938,10 +938,9 @@ events:
   pages:
   - trigger: action
     commands:
-    - script: "pbMessage(_INTL(\"MERIDIAN GEOTHERMAL SURVEY RIG — CALDERA RIM STATION (Linked to Tap No. 7 below Cindervault).\"\
+    - script: "pbMessage(_INTL(\"DIRECTORATE GEOTHERMAL SURVEY RIG — CALDERA RIM STATION (Linked to Tap No. 7 below Cindervault).\"\
         ))\nst = $game_variables[110]\nif st == 1\n  pbMessage(_INTL(\"Log Readout: 'VENTED BY WARDEN BRANN — Ash fallout\
-        \ heavy; caldera baseline pressure elevated to 2/5.'\"))\nelsif st == 2\n  pbMessage(_INTL(\"Log Readout: 'MERIDIAN\
-        \ DAMPERS ACTIVE — Geothermal draw nominal; anomalous cold-flame Bleed expanding east toward Emberfall.'\"))\nelse\n\
+        \ heavy; caldera baseline pressure elevated to 2/5.'\"))\nelsif st == 2\n  pbMessage(_INTL(\"Log Readout: 'DIRECTORATE DAMPERS ACTIVE — Geothermal draw nominal; anomalous cold-flame Bleed expanding east toward Emberfall.'\"))\nelse\n\
         \  pbMessage(_INTL(\"Log Readout: 'CALDERA MONITORING — Flame Plate thermal draw stable; watch summit pressure vents\
         \ during excavation.'\"))\nend"
 - type: trainer

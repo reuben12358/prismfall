@@ -955,6 +955,23 @@ def build_612():
     ] + [('fw_brazier', bx, by) for bx, by in braziers_612]
     for nm, px, py in props_612:
         _place_prop(r, nm, px, py, solid=True)
+    # Seal south mesa rim (y=61..63) outside the x=54..60 South-to-Lumen gate pocket with complete,
+    # non-overlapping 2x2 sk_boulder (y=62..63) and 3x3 sk_rock_big (y=61..63) formations BEFORE _dress_canyon_rims
+    # so m.taken prevents any overlap and (54, 62..63) stays 100% unobstructed!
+    # Left rim x=0..53 (width=54 = 10*3 + 12*2): organic non-repeating pattern ending cleanly at x=53
+    left_pat = [3, 2, 3, 2, 2, 3, 2, 3, 2, 3, 2, 2, 3, 2, 3, 2, 3, 2, 2, 3, 3, 2]
+    assert sum(left_pat) == 54
+    cx = 0
+    for w in left_pat:
+        _place_prop(r, 'sk_rock_big' if w == 3 else 'sk_boulder', cx, 61 if w == 3 else 62, solid=True)
+        cx += w
+    # Right rim x=61..129 (width=69 = 13*3 + 15*2): organic pattern starting cleanly at x=61, ending at x=129
+    right_pat = [2, 3, 2, 2, 3, 2, 3, 2, 3, 2, 2, 3, 2, 3, 2, 3, 2, 2, 3, 3, 2, 3, 2, 3, 2, 3, 3, 2]
+    assert sum(right_pat) == 69
+    cx = 61
+    for w in right_pat:
+        _place_prop(r, 'sk_rock_big' if w == 3 else 'sk_boulder', cx, 61 if w == 3 else 62, solid=True)
+        cx += w
     _dress_canyon_rims(r, 612, min_ht=2)
 
     sign_bases.append(_place_signpost(

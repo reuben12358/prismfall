@@ -2030,7 +2030,7 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: 'pbMessage(_INTL("ACCORD BROADCAST — Ironreach Pit Quarter: The Conclave of the Accord convenes in the Iron Pit east of the plaza. Long Drop cage lift
+    - {script: 'pbMessage(_INTL("ACCORD BROADCAST — Ironreach Pit Quarter: Warden Kaito Ren''s Iron Pit stands open east of the plaza. Long Drop cage lift
         on priority schedule."))'}
 - type: event
   name: Wardens Circular Board
@@ -2038,7 +2038,7 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: 'pbMessage(_INTL("WARDENS'' CIRCULAR — Ironreach Shaft Branch: Warden Kaito Ren''s Gym sits south of the plaza. The Ironreach Open brackets are posted
+    - {script: 'pbMessage(_INTL("WARDENS'' CIRCULAR — Ironreach Shaft Branch: Warden Kaito Ren''s Gym sits south of the plaza. Challenger exhibition brackets are posted
         outside the Pit rails."))'}
 - type: event
   name: Guest Rest Bench
@@ -2074,7 +2074,7 @@ events:
     commands:
     - 'Gale Post Clerk: Gale Post — Ironreach Shaft Branch! Mail sacks come down on the same winch as the ore.'
     - 'Gale Post Clerk: Professor Larch dropped a sealed dispatch for you on her way off the Ashmarch:'
-    - '"Ironreach: Kaito Ren keeps a straight house. If anything in the Conclave starts humming, walk away. Lecture Eleven stands. — I.L."'
+    - '"Ironreach: Kaito Ren keeps a straight house. If anything in the Pit starts humming, walk away. Lecture Eleven stands. — I.L."'
     - selfswitch: [A, true]
   - cond: {self: A}
     graphic: {sprite: NPC 14, dir: down}

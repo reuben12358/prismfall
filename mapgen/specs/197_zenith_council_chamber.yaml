@@ -26,7 +26,7 @@ events:
   at: [8, 14]
   sprite: NPC 14
   dir: right
-  text: 'Aide: Councillor Sallow argues every session for Nadir representation. Every session, the Meridian bloc tables the motion.'
+  text: 'Aide: Councillor Sallow argues every session for Nadir representation. Every session, the Directorate bloc tables the motion.'
 - type: npc
   name: Council Archivist
   at: [22, 14]
@@ -37,12 +37,12 @@ events:
   name: Presiding Rostrum
   at: [15, 6]
   post: false
-  text: CHAIR OF THE ZENITH COUNCIL — AURELIAN VOSS. An inlaid brass gavel rests beside neat stacks of Tenth Year Mandate decrees.
+  text: DIRECTOR OF THE ZENITH COUNCIL — ORIN VEY. An inlaid brass gavel rests beside neat stacks of Tenth Year Mandate decrees.
 - type: sign
   name: Founding Charter Plaque
   at: [11, 12]
   post: false
-  text: 'CHARTER OF ZENITH, AF 118: "Light is Work; Order is Light." Signed by Houses Halcyon, Sallow, Strade, Calder, Vance, and Voss.'
+  text: 'CHARTER OF ZENITH, AF 118: "Light is Work; Order is Light." Signed by Houses Halcyon, Sallow, Strade, Calder, Vance, and Vey.'
 - type: sign
   name: Festival Delegation Plaque
   at: [19, 12]

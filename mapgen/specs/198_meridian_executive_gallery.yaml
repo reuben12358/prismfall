@@ -31,21 +31,21 @@ events:
   name: Gilded King Mural
   at: [9, 2]
   post: false
-  text: A restored Aurelian mural of the Gilded King beneath an eighteen-pillared sun-tower. Its silhouette matches Meridian Spire.
+  text: A restored Aurelian mural of the Gilded King beneath an eighteen-pillared sun-tower. Its silhouette matches Lumen Spire.
 - type: sign
   name: Lattice Telemetry Console
   at: [22, 6]
   post: false
-  text: 'LUMEN GRID TELEMETRY — ALL EIGHTEEN CALIBRATION CHANNELS STANDBY. SUB-VAULT CORE RESONANCE: NOMINAL. CLEARANCE: CHAIR VOSS.'
+  text: 'LUMEN GRID TELEMETRY — ALL EIGHTEEN CALIBRATION CHANNELS STANDBY. SUB-VAULT CORE RESONANCE: NOMINAL. CLEARANCE: DIRECTOR ORIN VEY.'
 - type: npc
   name: Executive Curator
   at: [11, 10]
   sprite: NPC 24
   dir: left
-  text: 'Curator: Chair Voss funded three expeditions beneath the Sump to assemble this wing. He calls it "knowing what we stand on."'
+  text: 'Curator: Director Orin Vey funded three expeditions beneath the Sump to assemble this wing. He calls it "knowing what we stand on."'
 - type: npc
   name: Spire Security Officer
   at: [26, 5]
   sprite: trainer_MERIDIAN_DIRECTORATE
   dir: left
-  text: 'Directorate Officer: That fortified lift goes straight down to the Dark Stone Core. Only Chair Voss and Chief Engineer Strade carry keys.'
+  text: 'Directorate Officer: That fortified lift goes straight down to the Dark Stone Core. Only Director Orin Vey and Chief Engineer Strade carry keys.'

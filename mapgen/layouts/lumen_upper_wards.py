@@ -676,7 +676,7 @@ def build_195():
             'at': [20, 14],
             'sprite': 'trainer_MERIDIAN_DIRECTORATE',
             'dir': 'down',
-            'text': 'Meridian Guard: Gala invitations are checked inside the Spire Lobby. Keep the forecourt lane clear for envoys.',
+            'text': 'Directorate Guard: Gala invitations are checked inside the Spire Lobby. Keep the forecourt lane clear for envoys.',
         },
         {
             'type': 'npc',
@@ -684,7 +684,7 @@ def build_195():
             'at': [24, 14],
             'sprite': 'trainer_MERIDIAN_DIRECTORATE',
             'dir': 'down',
-            'text': 'Meridian Guard: The Spire was raised on the foundations of the old Aurelian sun-tower. Still stands straight after three hundred years.',
+            'text': 'Directorate Guard: The Spire was raised on the foundations of the old Aurelian sun-tower. Still stands straight after three hundred years.',
         },
         {
             'type': 'npc',
@@ -708,14 +708,14 @@ def build_195():
             'at': [16, 39],
             'sprite': 'NPC 17',
             'dir': 'up',
-            'text': 'Reporter: Sovereign Valen Corrigan is arriving for the Tenth Year Gala! Every camera in Lumen is pointed up this avenue.',
+            'text': 'Reporter: Director Orin Vey and Champion Harlan are arriving for the Tenth Year Gala! Every camera in Lumen is pointed up this avenue.',
         },
         {
             'type': 'sign',
             'name': 'Spire Foundation Plaque',
             'at': [18, 14],
             'post': False,
-            'text': 'MERIDIAN SPIRE — CROWN OF ZENITH. Raised on the foundations of the Aurelian sun-tower; Meridian Concord headquarters since AF 241. "Light is Work."',
+            'text': 'LUMEN SPIRE — CROWN OF ZENITH. Raised on the foundations of the Aurelian sun-tower; Directorate headquarters since AF 241. "Light is Work."',
         },
         {
             'type': 'sign',
@@ -1113,7 +1113,7 @@ def build_197():
             'at': [8, 14],
             'sprite': 'NPC 14',
             'dir': 'right',
-            'text': 'Aide: Councillor Sallow argues every session for Nadir representation. Every session, the Meridian bloc tables the motion.',
+            'text': 'Aide: Councillor Sallow argues every session for Nadir representation. Every session, the Directorate bloc tables the motion.',
         },
         {
             'type': 'npc',
@@ -1128,14 +1128,14 @@ def build_197():
             'name': 'Presiding Rostrum',
             'at': [15, 6],
             'post': False,
-            'text': 'CHAIR OF THE ZENITH COUNCIL — AURELIAN VOSS. An inlaid brass gavel rests beside neat stacks of Tenth Year Mandate decrees.',
+            'text': 'DIRECTOR OF THE ZENITH COUNCIL — ORIN VEY. An inlaid brass gavel rests beside neat stacks of Tenth Year Mandate decrees.',
         },
         {
             'type': 'sign',
             'name': 'Founding Charter Plaque',
             'at': [11, 12],
             'post': False,
-            'text': 'CHARTER OF ZENITH, AF 118: "Light is Work; Order is Light." Signed by Houses Halcyon, Sallow, Strade, Calder, Vance, and Voss.',
+            'text': 'CHARTER OF ZENITH, AF 118: "Light is Work; Order is Light." Signed by Houses Halcyon, Sallow, Strade, Calder, Vance, and Vey.',
         },
         {
             'type': 'sign',
@@ -1346,14 +1346,14 @@ def build_198():
             'name': 'Gilded King Mural',
             'at': [9, 2],
             'post': False,
-            'text': 'A restored Aurelian mural of the Gilded King beneath an eighteen-pillared sun-tower. Its silhouette matches Meridian Spire.',
+            'text': 'A restored Aurelian mural of the Gilded King beneath an eighteen-pillared sun-tower. Its silhouette matches Lumen Spire.',
         },
         {
             'type': 'sign',
             'name': 'Lattice Telemetry Console',
             'at': [22, 6],
             'post': False,
-            'text': 'LUMEN GRID TELEMETRY — ALL EIGHTEEN CALIBRATION CHANNELS STANDBY. SUB-VAULT CORE RESONANCE: NOMINAL. CLEARANCE: CHAIR VOSS.',
+            'text': 'LUMEN GRID TELEMETRY — ALL EIGHTEEN CALIBRATION CHANNELS STANDBY. SUB-VAULT CORE RESONANCE: NOMINAL. CLEARANCE: DIRECTOR ORIN VEY.',
         },
         {
             'type': 'npc',
@@ -1361,7 +1361,7 @@ def build_198():
             'at': [11, 10],
             'sprite': 'NPC 24',
             'dir': 'left',
-            'text': 'Curator: Chair Voss funded three expeditions beneath the Sump to assemble this wing. He calls it "knowing what we stand on."',
+            'text': 'Curator: Director Orin Vey funded three expeditions beneath the Sump to assemble this wing. He calls it "knowing what we stand on."',
         },
         {
             'type': 'npc',
@@ -1369,7 +1369,7 @@ def build_198():
             'at': [26, 5],
             'sprite': 'trainer_MERIDIAN_DIRECTORATE',
             'dir': 'left',
-            'text': 'Directorate Officer: That fortified lift goes straight down to the Dark Stone Core. Only Chair Voss and Chief Engineer Strade carry keys.',
+            'text': 'Directorate Officer: That fortified lift goes straight down to the Dark Stone Core. Only Director Orin Vey and Chief Engineer Strade carry keys.',
         },
     ]
 

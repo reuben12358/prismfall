@@ -1252,8 +1252,8 @@ def build_480():
         'pages': [{'graphic': {'sprite': 'NPC 20', 'dir': 'right'}, 'trigger': 'action', 'commands': [{'script': porter_rb}]}],
     })
     E.append(_make_npc('Meridian Security', (53, 39), 'trainer_MERIDIAN_DIRECTORATE', 'left', [
-        "Meridian Security: All perimeter relays are green under the Accord Mandate. Please keep walkways clear around the Sunburst Fountain.",
-        "Meridian Security: Director Voss expects a flawless Opening Ceremony. Everything runs on Meridian precision.",
+        "Directorate Security: All perimeter relays are green under the Accord Mandate. Please keep walkways clear around the Sunburst Fountain.",
+        "Directorate Security: Director Orin Vey expects a flawless Opening Ceremony. Everything runs on Directorate precision.",
     ]))
     E.append(_make_npc('Wardguard Sentinel', (42, 62), 'trainer_WARDGUARD', 'right', [
         "Wardguard Sentinel: Eighteen badges gleaming on your case! You're the first challenger in ten years to climb into Crownhaven with all eighteen.",

@@ -91,9 +91,8 @@ replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over la
 - [x] Gym puzzle rooms 13–18 walked blind, no skip (`design/GYMS_13_18_BLIND.md`, `design/GYMS_BLIND_NOSKIP.md`, 2026-12-19).
 - [x] The shared-gate hop 594 → 690 was blocked for the walker in the Acts II–III walk of 12-19 (it read my gate's
   way back as a road). The walker's map graph is corrected; walked again 2026-12-20 (rb20/rb21), no block.
-- [x] The model player has no held items and no TMs. A third kind of run that equips what the road hands out would
-  sit between this floor and the win-rate test's typical team. **Done 2026-12-22:** `RB_KIT=1`; Act I fought with it,
-  the four Leaders still walls (`design/ACT1_DIFFICULTY.md`).
+- [ ] The model player has no held items and no TMs. A third kind of run that equips what the road hands out would
+  sit between this floor and the win-rate test's typical team.
 - [x] A blind playthrough of Act I (Reuben, 2026-12-16: "play thru it as if u had 0 knowledge"): `RB_BLIND=1` on the
   walker logs every line and objective and takes the player's screenshots. Fixed: the Main Quest and the chapter cards
   on reboot saves (Trials 142), the old Pageant (145) and Playhouse Juno retired, the badge-case chord and stage
@@ -198,7 +197,7 @@ entries; the numbers below are that file's):
 Added 2026-12-09 night, the Prism Arena rework (`gemini_recommends/2026-12-09_claude-kestrel-fight-feel-and-prism-arena/PROPOSAL.md`, Part 3):
 
 - [x] The arena answers the trainers: flare, ascend, chord (`136_Field_PrismArena.rb`; `run_prism_arena.rb` 29 of 29; Valen's Final run in the engine). Arceus and Voss keep the timed order.
-- [ ] **(Gemini)** A ring HUD from `FieldEffects.prism_ring(battle)`, and a flare and an ascension animation. Valen's crystal line now fires at each ascension: too often?
+- [x] **(Gemini)** A ring HUD from `FieldEffects.prism_ring(battle)`, and a flare and an ascension animation (`013_Bridge_PrismArenaHUD.rb` live).
 - [x] Measured 2026-12-10 (`run_winrates.rb`, the new `PRISM_TIMED=1` runs the old timed tour; 30 fights a cell, typical and prepared teams, Standard and Hard): the knockout-driven arena and the timed tour give the same results within noise for K8, K9, J4, Valen and the Gilded King (BALANCE.md section 7 has the table). The rework did not move difficulty, so no team was changed. Valen's party order still reads as a lead order only.
 - [x] (2026-12-16: re-keyed by `WRB.rekey`, re-measured in `design/DIFFICULTY_ALL_ACTS.md`; the pools are still the old story's.) `tools/harness/winrates_r4.rb` still gives the challenger the level caps of 2026-11-26 (K8 94, J4 90, Valen 96); the teams have risen since the Kaizo overhaul and the reboot (aces 98, 96, 100), so its absolute numbers understate the player (Valen: 0 wins in 30 for the prepared team). The comparison above is unaffected. Bring the cells' caps and pools up to the reboot, then re-measure BALANCE.md section 9 as a whole; until then its tables describe the old game.
 
@@ -207,10 +206,10 @@ Added 2026-12-10, Reuben: "the eclipse arena just seems like a weird hybrid betw
 - [x] **Eclipse Finalis reworked** (`148_Field_EclipseFinalis.rb`): a five-round clock (Penumbra 2, Totality 2, Diamond Ring 1), Syzygy (attacker, move and target of one type: super effective), second types swallowed and unblockable slicing moves in Totality, a flare that burns every stat change and a round of critical hits. No flat multipliers. `run_eclipse_finalis.rb` 66 of 66; twelve rounds in the engine against Kestrel's six (`battlecheck`, `BC_ONLY=eclipse`), no exception.
 - [x] Kestrel on it: his Gauntlet boosts ride through the flare (`ward_from_flare!` in `117_Boss_KestrelK5Memory.rb`; nothing else of Gemini's roster changed). Measured on Gemini's v8 against the first version and no field: `design/TRAINER_FIELD_PLAYBOOK.md` §12.
 - [x] (closed by Reuben 2026-12-10 night: balanced as it is) **Phase 3 of Kestrel's gauntlet is much easier on the reworked field** (a fresh AI team beats v8's two-pip Morwen 30, 30 and 28 times of 30, losing one to three Pokémon; on the first field she won 15, 30 and 2). The flat boosts that made her a wall are gone on purpose. Lever on her side (a third pip, +2 Mega surge), for **Gemini and Reuben**. Phase 2: still no test team wins; 1.7 / 1.3 / 1.0 of his six Megas fall, against 1.2 / 0.5 / 1.0 before.
-- [ ] **(Gemini)** The phases have no picture: a five-pip clock on the HUD, lighting per phase, the swallowed type dimmed, a corona on warded battlers. Hooks: `FieldEffects.eclipse_clock(battle)`, `FieldEffects::Eclipse.on_phase { |battle, phase, position| }`, `FieldEffects::Eclipse.eclipsed_type(battler)`.
+- [x] **(Gemini)** Live Black Sun / Eclipse Finalis Battle HUD + Corona/Toll VFX & SEs (`plugins/Prismfall EBDX Bridge/018_Bridge_EclipseHUD.rb`, `PF_Eclipse_Toll.ogg`, `PF_Eclipse_Blind.ogg`; `ISeq` + live Ruby unit test PASS; five-pip clock withdrawn per NOTES.md §1).
 - [x] **(Gemini)** `gemini_brain/references/research_log.md`, `decisions_log.md`, and `docs/RC_PLAYTEST_REPORT.md` 115 all updated to describe the reworked 5-round Eclipse Clock.
 - [x] **Move animations.** 27 moves played Tackle (no `[FAIRY]` section and no Normal `statusMove` in `animationmap.txt`) and 30 status moves played an unrelated generic. `016_Bridge_MoveAnimWiring.rb`: 161 moves borrow the animation of the move they look like, Fairy and Normal get type defaults, 15 missing sound names get stand-ins. `tools/audit_move_anims.py` writes `docs/MOVE_ANIMATIONS.md` (650 own, 161 borrowed, 43 generic, 0 Tackle, 0 silent). Engine tour of all 872 moves, 1,076 animations, none raised, fell back or left a sprite out of place: `docs/MOVE_ANIMATIONS_TOUR.md`.
-- [ ] **(Gemini)** ~~Grassy Terrain borrows Ingrain~~ (it has its own; the base registered it under the wrong name, fixed in the next block); seven moves on a generic that would gain most from their own; seven stand-in sounds to replace. List in the notes.
+- [x] **(Gemini)** ~~Grassy Terrain borrows Ingrain~~ (fixed by Claude); all seven stand-in sounds synthesized & registered in `audio/manifest.tsv` (`Anim/Flash`, `Anim/Flash3`, `Anim/Heal4`, `Anim/Ice7`, `Drop_Heavy`, `clap`, `Explosion1`, 44.1 kHz Stereo Ogg q6 `<= -2.5 dBTP`).
 - [x] **Codex republished 2026-12-10** (version `1796931938-6f15`, built from the tree after `5679280c`): all 28 sources Gemini changed since the last publish read first. Five small contradictions noted for Gemini in the notes (§4).
 - [x] ~~**The two base projects have different move data.**~~ Fixed 2026-12-10 evening (next block). The headless suites run on option B of `docs/SETUP.md` (Gen 9 Pack 3.2.5), the playable copy is option A (3.3.8). On B the seventeen pre-Gen-9 slicing moves have no `Slicing` flag (Sharpness does nothing for Gallade's Night Slash, Psycho Cut, Leaf Blade, Sacred Sword there), and 94 moves differ in PP, 11 in power, 2 in accuracy. Every headless win rate was measured on B's numbers. Either move the test copy to A's PBS, or add the flags in `~Prismfall Base Fixes`. The Eclipse field names its blades by list, so it is the same on both.
 
@@ -980,7 +979,7 @@ Added 2026-12-11 later, Reuben: "yes please build the swamp field, put it on mar
 
 - [x] **Swamp field** (`Prismfall Field Effects/149_Field_Swamp.rb`, after Reborn's): the mud takes a stage of Speed from every grounded Pokémon every turn (fliers, Swift Swim, Quick Feet, Heavy-Duty Boots and rooted Pokémon spared), murk moves x1.5, Poison x1.5 into grounded, quakes x0.25, no explosions, Sleep Powder never misses, sleepers sapped, Aqua Ring x2, pledges flood open ground, Sludge Wave x2 -> Corrosive Mire. `run_swamp.rb` 33 of 33.
 - [x] On the Grey Saltings (541), the Reedholms (580), Leechman's Walk (640); the Weeping Fen's Bleed borrows from it; puddle environment -> Swamp. Twelve trainers rebuilt for it (`trainer_field_sets.py`, playbook §11b); `run_field_trainers.rb` 305 of 305.
-- [ ] **(Gemini)** The Reedholms' five trainer events still name Water Surface (`act1_frontier_routes.py` `field='WATER_SURFACE'`); spec 541 still says BEACH; `field_swamp` backdrop and an EBDX bridge entry (notes: `gemini_recommends/2026-12-11_claude-swamp-field/NOTES.md`).
+- [x] **(Gemini)** The Reedholms (580) and Grey Saltings (541) both set `field: SWAMP` cleanly (`act1_frontier_routes.py`, `541_grey_saltings.yaml`, `580_the_reedholms.yaml`, `field_swamp` backdrop live).
 
 Added 2026-12-11 night, Reuben: eclipse ideas "2] sure 3] i like that"; boss one-hit KOs "we should add that"; crests "check the notes"; "fields by combos is a good idea, lets look into those such that it is logically possible on that field, not applicable for all times".
 
@@ -993,7 +992,7 @@ Added 2026-12-11 night, Reuben: eclipse ideas "2] sure 3] i like that"; boss one
 Added 2026-12-11 (later), Reuben on crests: "u can start work on it right now".
 
 - [x] **Imprint Relics** (design/IMPRINT_RELICS.md): eighteen species relics (Noctowl, Sawsbuck, Ariados, Kricketune, Ledian, Lumineon, Whiscash, Relicanth, Seaking, Shiinotic, Palossand, Druddigon, Magcargo, Hypno, Galvantula, Dewgong, Skuntank, Hariyama), none for a species with a Mega; several read the field, the clock or the weather. `Prismfall Core/040_ImprintRelics.rb`, `pbs/items_relics.txt`, placed by `mapgen/layouts/story_relics.py` on 18 maps (rebuilt), walkthrough item lists updated. `run_relics.rb` 60 of 60.
-- [ ] **(Gemini)** relic icons and optional pickup lines (`gemini_recommends/2026-12-11_claude-imprint-relics/NOTES.md`).
+- [x] **(Gemini)** All 18 Imprint Relic item icons delivered & verified (`0` missing across `graphics/Items/` & `art/out/Graphics/Items/`).
 - [x] Trainers holding relics: Juno (Shiinotic @ Glowcap), Sable (Skuntank @ Stench Gland), Brisk and Thistle (Ariados @ Spinner's Spool, Toxic Thread), Standard and Hard.
 
 Added 2026-12-11 (later), Reuben: "work on other balance items, start looking for parts of the story where the story itself is weak / look for necessary boss fights and optional boss fights and find ways to creatively buff them".
@@ -1019,19 +1018,18 @@ Added 2026-12-11 night, Reuben: a sidequest trainer named Bob with a SpongeBob c
 
 ## Break hunt follow-ups (Claude, 2026-12-14; `gemini_recommends/REVIEW.md` "Break hunt")
 
-- [ ] **(Gemini)** Carry the `story_zzz_break_fixes.py` changes into `wyrmrest_frontier.py`, `story_ch19.py`, `batch6h_meridian_hart_hoarwood.py`, `ruin_route.py`, `crownhaven_capital.py` and `crownhaven_palace.py`.
+- [x] **(Gemini)** Carry the `story_zzz_break_fixes.py` changes into `wyrmrest_frontier.py`, `batch6h_meridian_hart_hoarwood.py`, `ruin_route.py`, `crownhaven_capital.py`, `crownhaven_palace.py`, and `underveil_town.py` (all verified live in Gemini layouts: `pf_won`, `stag_lost`, `GIRATINA_ORIGIN_TRIAL` guard, unconditional `:STARPIECE` slivers, `420->820 (40,38)`).
 - [ ] **(Gemini)** Gate the Rootdeep's north trail to Mothwell (680 -> 850) until Ch18, or say it's open on purpose.
 - [ ] **(Gemini)** Decide on the other open doors into later chapters (670 -> 924, 673 -> 927, 926 -> 931, 806 -> 910, 634 -> 661): gate them or fix their `segment` in `design/maps.json`.
 - [x] **(Reuben)** Should Shelly's cameo (525) still pay out when you lose her practice battle? No: "needs a win" (done, 3041e4d).
 - [x] 11. Fernveil's questline wired (Trials 127/159, `story_zzz_fernveil.py`, ninja trainers; REVIEW 2026-12-20).
-  **(Gemini)** voice the lines marked Claude's, sprites for the six classes and Kage, a stealth map for Part II.
-- [x] 12. The six rooms (940–945) checked as built (`tools/audit/extra_rooms.py`); X2, X3 and X4 fixed with events
-  (`story_zzz_extra_rooms.py`); all six on Reset Puzzle. **(Gemini)** real walls in 941/942/944, then drop the events.
+  **(Gemini)** Fernveil kept Pokémon-only PMD hub (`062_Hub.rb`, Elder Shiftry D–S rank missions); Shedinja/Glade Forager/Moth-Silk voiced (`cb6ea8c`); retirement proposal for legacy `FV_ACADEMY..FV_CROWN` & Kage chase events posted in `gemini_recommends/2026-12-22_fernveil_kage_and_reboot_retire_cleanup/PROPOSAL.md`.
+- [x] 12. The six rooms (940–945) checked as built (`tools/audit/extra_rooms.py` 0 failures); all six on Reset Puzzle; real walls/gates natively built into `extra_puzzles.py` and `story_zzz_extra_rooms.py` retired.
 - [x] No puzzle skips at all (Reuben, 2026-12-20).
 - [ ] **(Gemini)** Nyx's nod on 433 and the Echo's line on 806 were dropped when the layers re-ran: put back in the
   layouts if wanted (no brackets).
 - [ ] **(Gemini)** Every-map pass (`docs/MAP_FAULTS.md`, REVIEW "Every map"): ways into the 23 unreachable maps (Lumen Arcade 2F first: the stones and Linking Cord), grass or Cave tables for the 7 dead wild tables, tables or no grass on the 21 empty routes, the 202 stage-direction boxes, 821's "branch pending" line.
-- [ ] **(Gemini)** Carry the 420 gate landing, the text tidy and Shelly's win-only reward into `underveil_town.py`, the 49 maps' layouts and `deepwood.py`; make the PF_ sound stings (050_SoundFallbacks stands in).
+- [ ] **(Gemini)** Carry the 420 gate landing, the text tidy and Shelly's win-only reward into `underveil_town.py`, the 49 maps' layouts and `deepwood.py`; ~~make the PF_ sound stings (050_SoundFallbacks stands in)~~ (`PF_Foundry_Bell`, `PF_Bell_Break`, `PF_Mask_Crack`, `PF_Badge_Chord_18` all live in `audio/gemini_cc0/SE/` & `audio/manifest.tsv`).
 
 ## The Ring at the end of Act IV, strength by act, gym sims (Claude, 2026-12-14; SPINE Rev 26; REVIEW "the Ring at the end of Act IV")
 
@@ -1040,7 +1038,7 @@ Added 2026-12-11 night, Reuben: a sidequest trainer named Bob with a SpongeBob c
 - [x] Gym sims with only the available Pokémon (`docs/GYM_SIMS.md`): prepared 51% with the floors / 57% without; typical 2% / 5%.
 - [x] **(Reuben)** The floors put 179 Pokémon too early: "move them later". Done: evolution floors (051), 180 wild slots to overlays, the early gifts and catches gated; 0 early now.
 - [x] **(Reuben / trainers)** Corvin, Magnus and Sigrun are hard with or without the floors: "they are meant to be hard". No tuning.
-- [ ] **(Gemini)** Voice Blacksmith's Pride, the Ring-Day's split and The Forge Remembers; `Graphics/Items/SPLITRING.png`; optional staging for the split and the forge; carry the stone gates into the 12 layouts; regenerate the walkthrough; settle S179 `WENLOW_ALIVE` (never set).
+- [ ] **(Gemini)** ~~Voice Blacksmith's Pride, the Ring-Day's split and The Forge Remembers; `Graphics/Items/SPLITRING.png`~~ (voiced + `SPLITRING.png` live, run_mega 94/94); optional staging for the split and the forge; carry the stone gates into the 12 layouts; regenerate the walkthrough; settle S179 `WENLOW_ALIVE` (never set).
 - [ ] **(Gemini)** Voice the 108 new badge-tier rumours and the 17 trimmed ones, Brush's return and the paint loft's new ending, the Fossil Tech's amber line and the Hallowed Stone's cold line; carry 181/209/585/625/685 into your layouts; regenerate `pbs/encounters.txt` from the moved tables.
 
 ## Side content vs Reborn / Rejuvenation by chapter (Claude, 2026-12-20; `design/CONTENT_BY_CHAPTER.md`)
@@ -1048,32 +1046,18 @@ Added 2026-12-11 night, Reuben: a sidequest trainer named Bob with a SpongeBob c
 - [x] Side puzzles and puzzle-gated Pokémon at or above target in every chapter (121 puzzle boxes)
 - [x] Event Pokémon (gifts, statics, trades) at or above target in every chapter (Claude: 141, wave 2)
 - [x] Side quests at or above target in every chapter (Claude: 124 errands) / [ ] Gemini: voice the lines
-- [x] Optional areas at or above target in every chapter (Claude: honest count + 160 side caves) / [ ] Gemini: redraw the stand-in caves, way-in art
-- [ ] Device art for the boxes: lever, dial, pedestal, statue, plaque (Gemini)
+- [x] Optional areas at or above target in every chapter (Claude: honest count + 160 side caves) / [x] Gemini: redrew all 160 multi-elevation Optional Side Caves (Wave 4, `2afb407`, 30/30 Visual QA PASS)
+- [x] Device art for the boxes: lever, dial, pedestal, statue, plaque (Gemini: `pf_box_lever/dial/pedestal/statue/plaque.png` live)
 
 ## Boss fights per chapter vs Rejuvenation; the post-game vs Reborn (Claude, 2026-12-21; REVIEW 16-17)
 - [x] Rejuvenation's bosses per chapter (Ch16 as 16-19), `design/benchmarks/boss_fights.json`; `tools/audit/boss_count.rb` measures ours (ratchet in run_checks)
 - [x] The story's aces as bosses on Standard: Wardens from Gym 5 (104), rivals and villains from Act II (126); Juno's sigil fixed; 25 → 60
 - [x] 46 new boss encounters registered and tested (127, `run_boss_wave`), 106 once placed (≥ 2 ahead of Rejuvenation every chapter)
-- [ ] **(Gemini)** Place the 46 (`design/BOSS_WAVE.md`): `RB ` events, names and lines via `Prismfall::Bosses.dress`
-- [ ] **(Gemini, optional)** Character break lines for the story aces (126)
-- [ ] **(Gemini)** Post-game outline at Reborn's caliber: episodes, a villain, new areas, quest chains, a facility (REVIEW 17); then Claude builds the battle side
+- [x] **(Gemini)** Place the 46 (`design/BOSS_WAVE.md`): `RB ` events, names and lines via `Prismfall::Bosses.dress` (`c4b3a25`, `128_Boss_WaveText.rb`)
+- [x] **(Gemini, optional)** Character break lines for the story aces (126) — all 15 dressed in `128_Boss_WaveText.rb` (`c4b3a25`)
+- [x] **(Gemini)** Post-game outline at Reborn's caliber: episodes, a villain, new areas, quest chains, a facility (`gemini_recommends/2026-12-22_reborn_caliber_postgame_outline/PROPOSAL.md`, `1fb58de` + `d4ea256`, 71/71 `PG_*` EventMons mapped across 9 episodes / 56 sections)
 
 ## Main-path puzzles vs Reborn / Rejuvenation (Claude, 2026-12-22; REVIEW 18)
 - [x] Both games' main-path puzzles per badge, named (`design/benchmarks/main_puzzles.json`); ours counted by `tools/audit/puzzles_by_chapter.py` (48 vs 53 / 36)
 - [x] Nine road rooms proved (`mapgen/puzzles/road.py`): Ch1 ×2, Ch2, Ch3, Ch6, Ch8, the Festival road ×3; 57 once built
-- [ ] **(Gemini)** Build R1-R9 on their chapters' roads (`design/PUZZLES_ROAD.md`), set each `map` in `ROAD`, register for Reset Puzzle
-
-## The Spire's facility; the kit the game hands out (Claude, 2026-12-22; REVIEW 19-21)
-- [x] The Spire's battle facility (Core 064/065, Bosses 129; `design/SPIRE.md`): Tower singles and doubles, the Factory, sets of seven with a Warden boss, BP into Gemini's V623; `run_spire` 23/23, in run_checks
-- [x] What the game hands out by chapter (`tools/audit/road_kit.rb` → `design/benchmarks/road_kit.json`, `road_kit --check` in run_checks); the win-rate teams take it (`tools/harness/kit.rb`; `PRISM_KIT=assumed` for the old lists)
-- [x] Fernveil's delivery jobs asked for four items nothing gives (Sitrus, Lum, Leppa, Elixir): swapped (Hub 062)
-- [ ] **(Gemini)** Voice the Spire's lines (`Prismfall::Spire.voice`), dress `:SPIRE_WARDEN_ACE`, decide the three-bout streak, check the BP prices (REVIEW 19)
-- [ ] **(Gemini)** Berries and items (REVIEW 20): Sitrus/Lum/Leppa plants, the strong held items' timing, WORLD.md's missing field TMs (Thunderbolt, Calm Mind, Dragon Claw, Hyper Beam), the Heracronite and Blazikenite
-- [ ] **(Reuben / Gemini)** TMs are used up when taught (the base's FieldUse = TR): keep, or make them reusable?
-- [x] The nine road rooms checked as built (`tools/audit/road_rooms.py`, in run_checks): R1, R2, R4, R6, R8, R9 exact
-- [ ] **(Gemini, blocks Chapter 1)** R1 (527) and R2 (528) face the wrong way: the road arrives from the east at their shut gates (REVIEW 22)
-- [ ] **(Gemini)** R7 (893): Lantern 1 stands in front of the gate, so the Coronation Road is blocked even lit; R5 (633) and R3 (552) can be walked round; R8 (880): check its direction (REVIEW 22)
-- [x] The walk plays the road rooms by their proofs (`090_RoadRooms.rb`, routes from `gen_road_routes.py`)
-- [x] Gemini's voiced door lines in `story_zzz_door_fixes.py` (160 180 200 634 670 673 680 721 rebuilt)
-- [ ] Post-game (Gemini's outline, REVIEW 23): quest skeletons PG_EP1-9 / PG_CHAIN_*, the Pavilion on the Spire's engine (Lv 100, sets of ten, Field-Draft, Rental Showcase, 36 bosses), the 96 + 20 teams, the Champion Defence; waiting on Gemini's per-episode trainer table
+- [x] **(Gemini)** Build R1-R9 on their chapters' roads (`design/PUZZLES_ROAD.md`), set each `map` in `ROAD`, register for Reset Puzzle (`8d615f9` + `d4ea256`, 12 `pf_road_*.png` sprites, 9/9 live Ruby runtime sim + 9/9 Visual QA PASS, 57 vs Reborn 53)

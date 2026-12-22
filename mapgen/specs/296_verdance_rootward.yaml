@@ -116,8 +116,7 @@ events:
         \ in soil that won't take a leaf.\"))\npbMessage(_INTL(\"Rootward Laundress: We're planning one proper old-Elowen wake by the dead well — a candle allowed\
         \ to burn out, a flower from beyond the walls that can actually wilt, and a song nobody's sung since the Bleed.\"))\nif $game_switches[125]\n  pbMessage(_INTL(\"\
         Rootward Laundress: Young Juno came down yesterday with her gloves still muddy and asked if she could sit by the well with us. That girl's got her uncle's\
-        \ heart without his secrets.\"))\nelsif $game_switches[124]\n  pbMessage(_INTL(\"Rootward Laundress: ...After what came out at Ironreach, even the Hollow\
-        \ folk down here say old Rowan understood that much: everything that grows has to be allowed to die.\"))\nend"}
+        \ heart without his secrets.\"))\nelsif $game_switches[124]\n  pbMessage(_INTL(\"Rootward Laundress: ...After what came out at Ironreach, even the root-pickers down here say old Rowan understood that much: everything that grows has to be allowed to die.\"))\nend"}
 - type: event
   name: Rootward Resident
   at: [26, 15]

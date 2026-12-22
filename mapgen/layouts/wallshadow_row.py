@@ -803,7 +803,7 @@ def build_594():
                 'trigger': 'touch',
                 'commands': _guarded_unbuilt_transfer(
                     756, 55, 86, 'up',
-                    "Reeve's Notice: Kingsmead Accord paddocks sealed without a Sovereign's pass."
+                    "Reeve's Notice: Kingsmead Accord paddocks sealed without a Directorate pass."
                 ),
             }],
         })
@@ -869,7 +869,7 @@ def build_594():
         ], d='down'),
         _npc((109, 57), 'Shrine-keeper', 'NPC 25', [
             "Shrine-keeper: \"And keep the One.\" Every prayer ends that way.",
-            "Shrine-keeper: I've said it forty years. The Choir says it means the Sovereign.",
+            "Shrine-keeper: I've said it forty years. The Choir says it means the Crown.",
             "Shrine-keeper: My gran said it meant the Ogre. Nobody's ever told me to my face.",
         ], d='up'),
     ]
@@ -909,7 +909,7 @@ def build_594():
         _sign((26, 45), 'Four-Kingdom Signpost',
               "FOUR-KINGDOM SIGNPOST: ← ISENMAR (THE LOCKS) · ↑ ELOWEN (VERDANCE, BY PRISM FALLS) · ↓ ZENITH (LUMEN) · ↘ NADIR (THE LONG DROP). A fifth arm has been nailed on, pointing straight at the Crownwall. It's blank."),
         _sign((107, 56), 'Prayer Board',
-              "PRAYER BOARD: \"...that the Eighteen keep their peace, and the land its shape, and the Sovereign his strength; and keep the One.\""),
+              "PRAYER BOARD: \"...that the Eighteen keep their peace, and the land its shape, and the Accord its oath; and keep the One.\""),
         _sign((111, 55), 'Southgate Chapel Window',
               "SOUTHGATE CHAPEL WINDOW: Eighteen panes of coloured glass around one clear pane. The clear pane in the middle catches the sun and throws it on the floor as a small colourless star."),
         _sign((108, 55), 'Southgate Shrine Door',

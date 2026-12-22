@@ -61,7 +61,7 @@ events:
   name: Secret Articles Plaque
   at: [21, 8]
   post: false
-  text: 'SEALED ARCHIVE TABLET — ''Article XIX ("One in Keeping"): Reserved strictly to the Sovereign''s Desk and the Provost of Lucent. No transcript shall leave
+  text: 'SEALED ARCHIVE TABLET — ''Article XIX ("One in Keeping"): Reserved strictly to the High Council''s Desk and the Provost of Lucent. No transcript shall leave
     these vaults.'''
 - type: sign
   name: Unread Shelf Plaque

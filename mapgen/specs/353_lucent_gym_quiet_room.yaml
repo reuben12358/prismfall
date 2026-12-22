@@ -75,11 +75,11 @@ events:
     through: false
     dir_fix: true
     commands:
-    - {script: "if $game_switches[363]\n  pbMessage(_INTL(\"The fourth door stands gently ajar. Inside rests Ilsa's unsent letter to Sovereign Valen, folded eleven\
+    - {script: "if $game_switches[363]\n  pbMessage(_INTL(\"The fourth door stands gently ajar. Inside rests Ilsa's unsent audit letter to the High Council, folded eleven\
         \ times and sealed without wax.\"))\nelse\n  if pbConfirmMessage(_INTL(\"Door 4 — silent glass veined with silver. Open this door?\"))\n    $game_switches[363]\
         \ = true\n    $game_self_switches[[353, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n    $game_map.refresh\n    pbSEPlay(\"Ring Glass Harmonic\"\
         , 95, 100) rescue pbSEPlay(\"Anim/HealBell\", 95, 100)\n    pbMessage(_INTL(\"All five readers bow their heads in quiet unison. The latch turns without a\
-        \ sound.\"))\n    pbMessage(_INTL(\"Inside the niche rests a narrow coffer and a single unsent letter addressed in Ilsa Marr's neat hand: 'To Valen.'\"))\n\
+        \ sound.\"))\n    pbMessage(_INTL(\"Inside the niche rests a narrow coffer and a single unsent letter addressed in Ilsa Marr's neat hand: 'To the High Council.'\"))\n\
         \    pbMessage(_INTL(\"'Father — I heard it at Mother's grave in the winter after the Glassfall. The brass machines behind the choir loft. The light that\
         \ didn't come from the Choir.'\"))\n    pbMessage(_INTL(\"'I folded this page eleven times and never broke the wax. Truth is a weapon, and I kept it sheathed\
         \ because you are still my father. — I.'\"))\n    pbReceiveItem(:MAGICALSEED, 2)\n    pbReceiveItem(:TWISTEDSPOON)\n    pbMessage(_INTL(\"You gently return\
@@ -90,11 +90,11 @@ events:
     through: false
     dir_fix: true
     commands:
-    - {script: "if $game_switches[363]\n  pbMessage(_INTL(\"The fourth door stands gently ajar. Inside rests Ilsa's unsent letter to Sovereign Valen, folded eleven\
+    - {script: "if $game_switches[363]\n  pbMessage(_INTL(\"The fourth door stands gently ajar. Inside rests Ilsa's unsent audit letter to the High Council, folded eleven\
         \ times and sealed without wax.\"))\nelse\n  if pbConfirmMessage(_INTL(\"Door 4 — silent glass veined with silver. Open this door?\"))\n    $game_switches[363]\
         \ = true\n    $game_self_switches[[353, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n    $game_map.refresh\n    pbSEPlay(\"Ring Glass Harmonic\"\
         , 95, 100) rescue pbSEPlay(\"Anim/HealBell\", 95, 100)\n    pbMessage(_INTL(\"All five readers bow their heads in quiet unison. The latch turns without a\
-        \ sound.\"))\n    pbMessage(_INTL(\"Inside the niche rests a narrow coffer and a single unsent letter addressed in Ilsa Marr's neat hand: 'To Valen.'\"))\n\
+        \ sound.\"))\n    pbMessage(_INTL(\"Inside the niche rests a narrow coffer and a single unsent letter addressed in Ilsa Marr's neat hand: 'To the High Council.'\"))\n\
         \    pbMessage(_INTL(\"'Father — I heard it at Mother's grave in the winter after the Glassfall. The brass machines behind the choir loft. The light that\
         \ didn't come from the Choir.'\"))\n    pbMessage(_INTL(\"'I folded this page eleven times and never broke the wax. Truth is a weapon, and I kept it sheathed\
         \ because you are still my father. — I.'\"))\n    pbReceiveItem(:MAGICALSEED, 2)\n    pbReceiveItem(:TWISTEDSPOON)\n    pbMessage(_INTL(\"You gently return\

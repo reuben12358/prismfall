@@ -908,7 +908,7 @@ def build_692():
         'Directorate Officer: ...It\'s quite a good jump.',
     ]))
     E.append(P6A._sign('Mandate Barrier Notice', [50, 31],
-                       'NOTICE: "BY MANDATE OF THE ACCORD (CONCLAVE OF AF 300): THE DIRECTORATE OPERATES IN ALL LATTICE TERRITORIES."\\nUnder it, chalked: "NOT OURS. — the Hollow". Under that, a hammer, scrubbed half out.'))
+                       'NOTICE: "BY MANDATE OF THE ACCORD (AF 300): THE DIRECTORATE OPERATES IN ALL LATTICE TERRITORIES."\\nUnder it, chalked: "NOT OURS. — the Quarry Miners". Under that, a hammer, scrubbed half out.'))
 
     # Secret Tailings Slide Buried Engine House (`S823` -> `ASSAULTVEST` + `IRONBALL`)!
     eng_rb = (
@@ -1499,7 +1499,7 @@ def build_685():
     # Canon Hanging Root Curtain (`S171 HOLLOW_SANCTUARY_OPEN` -> future Map 698 Hollow Sanctuary!)
     curtain_rb = (
         f'if $game_switches[{S_HOLLOW_SANC_OPEN}]\n'
-        '  pbMessage(_INTL("Behind the curtain of hanging Gossamer roots, warm lamp-light and the smell of kettle-tea drift from the Hollow Sanctuary deeper within."))\n'
+        '  pbMessage(_INTL("Behind the curtain of hanging Gossamer roots, warm lamp-light and the smell of kettle-tea drift from the root-wayfarers\' camp deeper within."))\n'
         'else\n'
         '  pbMessage(_INTL("A dense curtain of pale Gossamer roots hangs flush against the northern quarry wall. Faint voices murmur far beyond, hushed and hidden."))\n'
         'end'

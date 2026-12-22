@@ -1741,11 +1741,11 @@ def build_263():
     ]))
     events.append(_make_npc('Pit Historian', (5, 16), 'NPC 22', 'right', [
         "Pit Historian: Eighteen banners hang on the north wall tonight — one for every Warden's Plate in Velmora.",
-        "Pit Historian: Ironreach hasn't hosted a full Conclave in a hundred and four years. Feels like the cavern roof's holding its breath.",
+        "Pit Historian: Ironreach hasn't seen all eighteen Wardens gather in a hundred and four years. Feels like the cavern roof's holding its breath.",
     ]))
     events.append(_make_npc('Conclave Clerk', (15, 6), 'NPC 21', 'down', [
-        "Conclave Clerk: Chancellor Hollis has called the roll of all eighteen Wardens — sixteen at the long table behind me, two watching from the galleries, as tradition permits.",
-        "Conclave Clerk: Even Warden Kaito gave his full address to the assembly: 'Here.' Shortest speech in Conclave records.",
+        "Pit Clerk: Commander Hollis has called the roll of all eighteen Wardens — sixteen at the long table behind me, two watching from the galleries, as tradition permits.",
+        "Pit Clerk: Even Warden Kaito gave his full address to the assembly: 'Here.' Shortest speech in Iron Pit records.",
     ]))
     events.append(_make_npc('Accord Observer', (25, 6), 'NPC 25', 'down', [
         "Accord Observer: Down in the shafts nobody cares for fancy speeches — only whether you can stand your ground inside the chalk.",
@@ -1794,20 +1794,16 @@ end'''
     events.append({
         'type': 'event', 'name': 'Open Bracket Slate', 'at': [15, 27],
         'pages': [{'trigger': 'action', 'commands': [{'script': (
-            'if $game_switches && $game_switches[195]\n'
-            '  pbMessage(_INTL("IRONREACH OPEN — CHALK BRACKET BOARD (in Nell\'s neatest hand): Round 1: Dunmore · Round 2: Ysa · Semifinal: Old Gristle · Final: Roman Vance (underlined twice in red chalk)."))\n'
-            'else\n'
-            '  pbMessage(_INTL("IRONREACH OPEN — CHALK BRACKET BOARD (in Nell\'s neatest hand): Round 1: Dunmore · Round 2: Ysa · Semifinal: Old Gristle · Final: Kestrel Vane (TEAM COMPOST — crossed out twice and rewritten neatly)."))\n'
-            'end'
+            'pbMessage(_INTL("IRON PIT — CHALK BRACKET BOARD (in Nell\'s neatest hand): Round 1: Dunmore · Round 2: Ysa · Semifinal: Old Gristle · Final: Roman Vance (underlined twice in red chalk)."))\n'
         )}]}],
     })
     events.append(_sign(
         'Conclave Dais Plaque West', (11, 5),
-        "THE CONCLAVE OF AF 300 — 'Eighteen Plates, eighteen Wardens, one hole in the ground.' Inscribed in iron beside the Conclave long table's west rail."
+        "THE ACCORD OF AF 300 — 'Eighteen Plates, eighteen Wardens, one hole in the ground.' Inscribed in iron beside the assembly table's west rail."
     ))
     events.append(_sign(
         'Conclave Dais Plaque East', (29, 5),
-        "CHRONICLE OF THE IRON PIT — 'Carved by Aurel iron-miners, kept by Nadir pit-fighters. Sovereign Valen Corrigan fought the Open here at nineteen.'"
+        "CHRONICLE OF THE IRON PIT — 'Carved by Aurel iron-miners, kept by Nadir pit-fighters. Champion Harlan fought his first Pit bout here at nineteen.'"
     ))
 
     # Two Visible Poké Ball Pickups (hidden=False EXPLICIT!)

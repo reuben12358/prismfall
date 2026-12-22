@@ -1426,7 +1426,7 @@ end'''
     # REACTIVE THORNGUARD SENTINEL (S165 THORNGUARD_HEARTGARDEN vs S125 CH10_JUNO_WARDEN!)
     tg_ruby = '''if $game_switches[165]
   pbMessage(_INTL("Thornguard Sentinel: By order of Her Majesty Queen Maelis Thorne, the Heartgarden is under royal cordon pending the Meadow Plate succession."))
-  pbMessage(_INTL("Thornguard Sentinel: ...You're the one from Ironreach, aren't you? The Sovereign left instructions to let you pass. Mind the tulips."))
+  pbMessage(_INTL("Thornguard Sentinel: ...You're the one from Ironreach, aren't you? Her Majesty left instructions to let you pass. Mind the tulips."))
 elsif $game_switches[125]
   pbMessage(_INTL("Thornguard Sentinel: Warden Hale told Her Majesty to get our boots off her tulips — and we've been posted politely outside the rose beds ever since."))
 else
@@ -1767,7 +1767,7 @@ pbMessage(_INTL("Rootward Laundress: We're planning one proper old-Elowen wake b
 if $game_switches[125]
   pbMessage(_INTL("Rootward Laundress: Young Juno came down yesterday with her gloves still muddy and asked if she could sit by the well with us. That girl's got her uncle's heart without his secrets."))
 elsif $game_switches[124]
-  pbMessage(_INTL("Rootward Laundress: ...After what came out at Ironreach, even the Hollow folk down here say old Rowan understood that much: everything that grows has to be allowed to die."))
+  pbMessage(_INTL("Rootward Laundress: ...After what came out at Ironreach, even the root-pickers down here say old Rowan understood that much: everything that grows has to be allowed to die."))
 end'''
     E.append({
         'type': 'event',
