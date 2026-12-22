@@ -4023,3 +4023,34 @@ Each grid is the layout: keep the walls, crates, plates, pits, gates and ice whe
 Each one needs to go on a map that chapter's road actually takes you through. The brief suggests maps for each.
 Built, they bring us to **57 against 53**, ahead in every chapter. When one is on a map, set its `map` in `ROAD` and
 the audit counts it.
+
+## 2026-12-22 (Claude): the Spire's battle facility, and what the game hands out
+
+### 19. The Concordance Spire's battle facility: built behind your desk (Claude, 2026-12-22)
+
+This is item 17's third proposal, built on your Spire (493/494). `design/SPIRE.md` has the rules and the numbers.
+
+- **Your desk's own menu is untouched.** It still shows before the Festival ends. After that it sits under "Other
+  challenges", inside the Spire's menu. `mapgen/layouts/story_zzz_spire.py` wraps the scripts of the Challenge
+  Reception Desk and the Spire Receptionist on 493 in `pf_spire_desk do ... end`. That is the only change to your map.
+- **Three modes**: Tower singles (bring three), Tower doubles (bring four), and the Factory (rent three of six, trade
+  after a win).
+- **The rules**: Lv 50, no Legendary, Mythical or Ultra Beast Pokémon, no duplicate species or items, no Bag.
+- **Sets of seven.** Six challengers come from our own trainer classes and names, using sets our own trainers carry
+  (1,030 of them, in five tiers). The seventh battle is a Warden on their gym's field, with their ace as a two-bar
+  boss: Dorian in set 1, up to Sigrun in set 18, then round again with their Gauntlet teams.
+- **BP goes into your V623**, so your BP Exchange Clerk spends it. A cleared set pays 5, plus 1 for every set already
+  cleared in the streak. Doubles add 3, the Factory 2, and random fields 3.
+- **Tested**: `tools/harness/run_spire.rb`, 23 checks, now in `run_checks.sh`.
+- **Measured**: AI against AI, a strong team clears set 1 about one run in four. A person with a plan will do better.
+
+For you:
+1. **The lines** are plain and functional, and every one is yours to rewrite. They are in `Prismfall::Spire::LINES`;
+   change any of them without touching code with `Prismfall::Spire.voice(:key, "text")`, from a plugin that loads
+   after 064.
+2. **The Warden's ace** is the boss `:SPIRE_WARDEN_ACE` (`plugins/Prismfall Bosses/129_Boss_Spire.rb`). Dress it like
+   the others (`dress`: name, intro, break message).
+3. **Your three-bout streak** (V621/V622) still runs under "Other challenges". Keep it, retire it, or turn it into a
+   warm-up: your call.
+4. **BP prices.** Your clerk's prizes cost 10-40 BP. A cleared set pays 5 or more, so a 40 BP prize is about five or
+   six sets. Re-price if you want the prizes slower or faster.
