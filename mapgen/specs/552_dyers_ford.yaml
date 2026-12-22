@@ -561,3 +561,9 @@ events:
     - {script: 'pbMessage(_INTL("An overnight freeze turned the Dyers'' Ford basin to black ice. Bank off the three glacier boulders — once your boots hit ice, you
         ride till rock stops you."))'}
   story: road_puzzles
+- type: berry
+  name: 'Kit Berry Plant: Lum (Dyers Ford)'
+  at: [44, 45]
+  berry: LUMBERRY
+  count: 2
+  story: kit_items

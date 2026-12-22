@@ -279,4 +279,19 @@ events:
     cond:
       var: [STORY_CHAPTER, 18]
   story: errands
+- type: event
+  name: 'Mega Stone: BLAZIKENITE'
+  at: [43, 18]
+  pages:
+  - trigger: action
+    move: fixed
+    commands:
+    - {script: "if $player.badge_count >= 17\n  got = if defined?(pf_mega_stone)\n    pf_mega_stone(:BLAZIKENITE, \"Warm beneath the cold soot of the gate brazier,\
+        \ a fiery Mega Stone glows.\")\n  else\n    pbReceiveItem(:BLAZIKENITE)\n  end\n  pbSetSelfSwitch(@event_id, \"A\", true) if got\nelse\n  pbMessage(_INTL(\"\
+        A faint prismatic warmth lingers here, too faint to draw out yet.\"))\nend"}
+  - cond: {self: A}
+    trigger: action
+    move: fixed
+    commands: []
+  story: kit_items
 raw: data/raw/870.npy

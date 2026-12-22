@@ -259,4 +259,14 @@ events:
     cond:
       var: [STORY_CHAPTER, 13]
   story: puzzle_boxes
+- type: item
+  name: Field TM04 Calm Mind
+  at: [32, 16]
+  item: TM04
+  story: kit_items
+- type: item
+  name: Item Dreaming Quarter Life Orb
+  at: [14, 36]
+  item: LIFEORB
+  story: kit_items
 raw: data/raw/768.npy

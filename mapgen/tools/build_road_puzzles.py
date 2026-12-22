@@ -70,15 +70,15 @@ BIOME_TILES = {
 }
 
 PLACEMENTS = {
-    'R1': {'map': 527, 'ox': 56, 'oy': 22, 'seal': 'col',
+    'R1': {'map': 527, 'ox': 56, 'oy': 22, 'seal': 'col', 'flip_ew': True,
            'npc': ('R1 Cliffside Lamplighter', 'trainer_LAMP_RUNNER',
                    "Salt wind snuffs these cliff beacons every dusk. Touch one and its neighbours flip with it — light all four and the counterweight gate lifts."),
            'plaque_text': "THE FOUR LANTERNS — Light all four beacons to raise the cliff-road gate. Each lantern flips itself and its neighbours."},
-    'R2': {'map': 528, 'ox': 95, 'oy': 29, 'seal': 'col',
+    'R2': {'map': 528, 'ox': 95, 'oy': 29, 'seal': 'col', 'flip_ew': True,
            'npc': ('R2 Salt-Cart Teamster', 'trainer_HARPOONER',
-                   "Lost my axle hauling brine-salt east toward Saltmere. Shove that crate onto the brass plate and the dune gate unbars right away."),
+                   "Lost my axle hauling brine-salt west toward Saltmere. Shove that crate onto the brass plate and the dune gate unbars right away."),
            'plaque_text': "THE SALT CRATE — Slide the heavy salt crate onto the recessed brass plate to unbar the Marram gate."},
-    'R3': {'map': 552, 'ox': 34, 'oy': 53, 'seal': 'row',
+    'R3': {'map': 552, 'ox': 34, 'oy': 53, 'seal': 'row', 'choke_y': 58,
            'npc': ('R3 Ford Ferryman', 'trainer_ISENMAR_TRENCHER',
                    "An overnight freeze turned the Dyers' Ford basin to black ice. Bank off the three glacier boulders — once your boots hit ice, you ride till rock stops you."),
            'plaque_text': "THE FROST POND — Black river ice fills the Dyers' Ford basin. Bank off the three glacier rocks to reach the north bank."},
@@ -86,7 +86,7 @@ PLACEMENTS = {
            'npc': ('R4 Canyon Freight Porter', 'trainer_FOREMAN',
                    "Both brass plates need weight before the Spinners' Rise portcullis budges. Wedge a crate wrong and the wall lever resets the bay."),
            'plaque_text': "THE TWO PLATES — Push both cargo crates onto the brass plates flanking the canyon pillar to raise the north gate."},
-    'R5': {'map': 633, 'ox': 47, 'oy': 51, 'seal': 'row', 'choke_y': 57,
+    'R5': {'map': 633, 'ox': 47, 'oy': 51, 'seal': 'row', 'choke_y': 55,
            'npc': ('R5 Gutterfall Sluice-Keeper', 'trainer_DIRECTORATE_RECON',
                    "Mire sinkholes swallowed the old catwalk planks. Drop the first crate into the lower chasm to form a bridge, then roll the second straight over its back."),
            'plaque_text': "THE BOG STEPS — Deep mire sinkholes swallow crates to form solid bridges. Fill the lower row first, then carry the second crate across."},
@@ -98,11 +98,11 @@ PLACEMENTS = {
            'npc': ('R7 Coronation Torchbearer', 'trainer_LANTERN_ACOLYTE',
                    "Nine lamps of the Accord guard the Coronation Road. Each beacon flips itself and the four lamps beside it — only a full crown opens the marble portcullis."),
            'plaque_text': "THE CROWN OF LANTERNS — Nine ceremonial beacons guard the Coronation Road. Lighting one flips itself and the beacons beside it. Light all nine."},
-    'R8': {'map': 880, 'ox': 58, 'oy': 24, 'seal': 'col',
+    'R8': {'map': 880, 'ox': 58, 'oy': 24, 'seal': 'col', 'flip_ew': True,
            'npc': ('R8 Pilgrim Pass Warden', 'trainer_CANTOR',
                    "Three glacial sinkhole rows bar the Pilgrim Pass. Every crate you sink buys solid timber footing for the crates behind it — plan all three tiers before pushing."),
            'plaque_text': "THE PILGRIM SINKHOLES — Three crates, three rows of glacial sinkholes. Walk each crate across the bridge the previous crate formed."},
-    'R9': {'map': 880, 'ox': 89, 'oy': 4, 'seal': 'col',
+    'R9': {'map': 880, 'ox': 89, 'oy': 4, 'seal': 'col', 'flip_ew': True, 'y_south_max': 46,
            'npc': ('R9 Glass-Basin Scout', 'trainer_ISENMAR_HIRDMAN',
                    "Step onto the glass-frozen basin from the stone alcove beside the reset lever. Bank off the dark glacier rocks — only the north-east bank breaks the slide."),
            'plaque_text': "THE GLASS POND — Step onto the glass-frozen basin from the landing beside the lever and bank off the glacier rocks to reach the north-east bank."},
@@ -243,7 +243,8 @@ def build_lantern_compound(rid, arr, ox, oy, tiles, plaque_text, existing_evs, n
     mid = PLACEMENTS[rid]['map']
     nr, nc, start_bits, _moves = info['lanterns']
     fl, wl = tiles['floor'], tiles['wall']
-    W_box, H_box = 9, 7
+    W_box = 9
+    H_box = 8 if (nr, nc) == (3, 3) else 7
 
     for dy in range(H_box):
         for dx in range(W_box):
@@ -278,15 +279,15 @@ def build_lantern_compound(rid, arr, ox, oy, tiles, plaque_text, existing_evs, n
             evs.append(_npc_ev(npc_cfg[0], npc_cfg[1], npc_at, npc_cfg[2]))
     if (nr, nc) == (1, 4):
         coords = [(ox + 2, oy + 3), (ox + 3, oy + 3), (ox + 5, oy + 3), (ox + 6, oy + 3)]
-    else:  # 3x3
-        coords = [(ox + 2 + c * 2, oy + 2 + r) for r in range(3) for c in range(3)]
+    else:  # 3x3: leave dy=2 open walkway right in front of Gate (ox+4, oy+1)!
+        coords = [(ox + 2 + c * 2, oy + 3 + r) for r in range(3) for c in range(3)]
     for idx, pos in enumerate(coords):
         evs.append(_lantern_ev(rid, mid, idx, pos, nr, nc, start_bits))
 
     return {
         'events': evs,
         'box': box,
-        'start': [ox + 4, oy + 5, 8],
+        'start': [ox + 4, oy + H_box - 2, 8],
         'door_n': door_n,
         'door_s': door_s,
     }
@@ -492,10 +493,11 @@ def build_grid_compound(rid, arr, ox, oy, tiles, plaque_text, existing_evs, npc_
     }
 
 
-def seal_choke_wing(arr, spec, box, door_n, door_s, axis, tiles, pas, tt, mid, choke_y=None):
+def seal_choke_wing(arr, spec, box, door_n, door_s, axis, tiles, pas, tt, mid,
+                    choke_y=None, flip_ew=False, y_south_max=None):
     """Seal open walkable ground along the single choke line flanking `box` with biome-matched
     stone/obsidian parapet walls so the player cannot skirt around the puzzle, while NEVER
-    touching water, buildings, or existing events."""
+    touching water, buildings, or existing events (using leak-proof C-detours around ev_halo)."""
     ox, oy, wb, hb = box
     H, W = arr.shape[1], arr.shape[2]
     fl, wl = tiles['floor'], tiles['wall']
@@ -522,53 +524,108 @@ def seal_choke_wing(arr, spec, box, door_n, door_s, axis, tiles, pas, tt, mid, c
                 return True
         return False
 
+    def seal_tile(x, y):
+        if 0 <= x < W and 0 <= y < H and (x, y) not in evs and is_walkable_land(x, y):
+            if not (ox <= x < ox + wb and oy <= y < oy + hb):
+                arr[1, y, x] = wl
+                arr[2, y, x] = 0
+
     if axis == 'row':
         y_mid = choke_y if choke_y is not None else (oy + hb // 2)
-        for x in range(0, W):
+        x = 0
+        while x < W:
             if ox <= x < ox + wb:
+                x += 1
                 continue
-            if is_walkable_land(x, y_mid) and (x, y_mid) not in ev_halo:
-                arr[1, y_mid, x] = wl
-                arr[2, y_mid, x] = 0
-        if mid == 633 and y_mid == 57:
-            for xx in (44, 56):
-                arr[1, 57, xx] = wl
-                arr[2, 57, xx] = 0
-            arr[1, 56, 44] = 0; arr[2, 56, 44] = 0
-            arr[1, 58, 56] = 0; arr[2, 58, 56] = 0
-            for xx in range(44, 63):
-                if ox <= xx < ox + wb:
-                    continue
-                if arr[1, 56, xx] in (26019, 26021, 26023, 24033):
-                    arr[1, 56, xx] = 0
-                if arr[2, 56, xx] in (24033, 18114):
-                    arr[2, 56, xx] = 0
+            if not is_walkable_land(x, y_mid):
+                x += 1
+                continue
+            if (x, y_mid) not in ev_halo:
+                seal_tile(x, y_mid)
+                x += 1
+            else:
+                # Contiguous ev_halo gap [x0..x1] on y_mid -> wrap cleanly around it!
+                x0 = x
+                while x < W and not (ox <= x < ox + wb) and is_walkable_land(x, y_mid) and (x, y_mid) in ev_halo:
+                    x += 1
+                x1 = x - 1
+                y_det = None
+                for dy_try in (-2, 2, -3, 3):
+                    yt = y_mid + dy_try
+                    if 0 <= yt < H and all((xx, yt) not in ev_halo for xx in range(max(0, x0 - 1), min(W, x1 + 2))):
+                        y_det = yt
+                        break
+                if y_det is not None:
+                    for xx in range(max(0, x0 - 1), min(W, x1 + 2)):
+                        seal_tile(xx, y_det)
+                    step = 1 if y_det > y_mid else -1
+                    for yy in range(y_mid, y_det + step, step):
+                        seal_tile(x0 - 1, yy)
+                        seal_tile(x1 + 1, yy)
     else:
-        x_north = ox
-        x_south = ox + wb - 1
-        assert door_n[0] > x_north and door_s[0] < x_south, f'{mid}: doors {door_n}/{door_s} vs wings {x_north}/{x_south}'
+        if flip_ew:
+            # Player arrives from EAST (door_s opens EAST) and exits WEST (door_n opens WEST).
+            x_north = ox + wb - 1
+            x_south = ox
+            assert door_n[0] < x_north and door_s[0] > x_south, f'{mid}: flipped doors {door_n}/{door_s} vs wings {x_north}/{x_south}'
+            north_step, south_step = +1, -1
+        else:
+            # Player arrives from WEST (door_s opens WEST) and exits EAST (door_n opens EAST).
+            x_north = ox
+            x_south = ox + wb - 1
+            assert door_n[0] > x_north and door_s[0] < x_south, f'{mid}: doors {door_n}/{door_s} vs wings {x_north}/{x_south}'
+            north_step, south_step = -1, +1
 
-        for y in range(0, oy):
-            x = x_north
-            if (x, y) in ev_halo and x - 1 >= 0 and (x - 1, y) not in ev_halo:
-                x = x - 1
-            if is_walkable_land(x, y) and (x, y) not in evs:
-                arr[1, y, x] = wl
-                arr[2, y, x] = 0
-        for y in range(oy + hb, H):
-            x = x_south
-            if (x, y) in ev_halo and x + 1 < W and (x + 1, y) not in ev_halo:
-                x = x + 1
-            if is_walkable_land(x, y) and (x, y) not in evs:
-                arr[1, y, x] = wl
-                arr[2, y, x] = 0
+        def seal_vertical_wing(col, y_start, y_end, detour_step):
+            y = y_start
+            while y < y_end:
+                if not is_walkable_land(col, y):
+                    y += 1
+                    continue
+                if (col, y) not in ev_halo:
+                    seal_tile(col, y)
+                    y += 1
+                else:
+                    y0 = y
+                    while y < y_end and is_walkable_land(col, y) and (col, y) in ev_halo:
+                        y += 1
+                    y1 = y - 1
+                    col_det = None
+                    for k in (1, 2, 3, -1, -2, -3):
+                        ct = col + k * detour_step
+                        if 0 <= ct < W and all((ct, yy) not in ev_halo for yy in range(max(y_start, y0 - 1), min(y_end, y1 + 2))):
+                            col_det = ct
+                            break
+                    if col_det is not None:
+                        for yy in range(max(y_start, y0 - 1), min(y_end, y1 + 2)):
+                            seal_tile(col_det, yy)
+                        xs, xe = (col, col_det) if col <= col_det else (col_det, col)
+                        for xx in range(xs, xe + 1):
+                            if y0 - 1 >= y_start:
+                                seal_tile(xx, y0 - 1)
+                            if y1 + 1 < y_end:
+                                seal_tile(xx, y1 + 1)
 
-        for dx in range(door_n[0], min(W - 1, ox + wb + 2)):
-            if oy - 1 >= 0 and (dx, oy - 1) not in evs:
-                _clear_approach(arr, dx, oy - 1, fl)
-        for dx in range(max(1, ox - 2), door_s[0] + 1):
-            if oy + hb < H and (dx, oy + hb) not in evs:
-                _clear_approach(arr, dx, oy + hb, fl)
+        y_lim = min(H, y_south_max) if y_south_max is not None else H
+        seal_vertical_wing(x_north, 0, oy, north_step)
+        seal_vertical_wing(x_south, oy + hb, y_lim, south_step)
+
+        if flip_ew:
+            # Exit north opens WEST; Start south opens EAST
+            for dx in range(max(1, ox - 2), door_n[0] + 1):
+                if oy - 1 >= 0 and (dx, oy - 1) not in evs:
+                    _clear_approach(arr, dx, oy - 1, fl)
+            for dx in range(door_s[0], min(W - 1, ox + wb + 2)):
+                if oy + hb < H and (dx, oy + hb) not in evs:
+                    _clear_approach(arr, dx, oy + hb, fl)
+        else:
+            # Exit north opens EAST; Start south opens WEST
+            for dx in range(door_n[0], min(W - 1, ox + wb + 2)):
+                if oy - 1 >= 0 and (dx, oy - 1) not in evs:
+                    _clear_approach(arr, dx, oy - 1, fl)
+            for dx in range(max(1, ox - 2), door_s[0] + 1):
+                if oy + hb < H and (dx, oy + hb) not in evs:
+                    _clear_approach(arr, dx, oy + hb, fl)
 
         if mid == 661:
             for yy in range(27, 31):
@@ -587,6 +644,9 @@ def seal_choke_wing(arr, spec, box, door_n, door_s, axis, tiles, pas, tt, mid, c
                     _clear_approach(arr, xx, 38, fl)
 
 
+BASE_RAW_COMMIT = '4ff6303'
+
+
 def main():
     tsets = R.tilesets()
     by_map = {}
@@ -599,7 +659,8 @@ def main():
         tid = spec['tileset']
         pas, tt = tsets[tid]['passages'], tsets[tid]['terrain_tags']
         raw_path = os.path.join(RAW_DIR, f'{mid}.npy')
-        subprocess.run(['git', 'checkout', 'HEAD', '--', f'mapgen/data/raw/{mid}.npy'], cwd=ROOT, check=True)
+        # Always restore clean pre-road-puzzle base raw terrain before stamping R1..R9!
+        subprocess.run(['git', 'checkout', BASE_RAW_COMMIT, '--', f'mapgen/data/raw/{mid}.npy'], cwd=ROOT, check=True)
         arr = np.load(raw_path).astype(np.int32)
         tiles = BIOME_TILES[mid]
         existing_evs = {tuple(e['at']) for e in (spec.get('events') or []) if e.get('at')
@@ -614,7 +675,8 @@ def main():
             else:
                 res = build_grid_compound(rid, arr, cfg['ox'], cfg['oy'], tiles, cfg['plaque_text'], existing_evs, cfg.get('npc'))
             seal_choke_wing(arr, spec, res['box'], res['door_n'], res['door_s'], cfg['seal'],
-                            tiles, pas, tt, mid, choke_y=cfg.get('choke_y'))
+                            tiles, pas, tt, mid, choke_y=cfg.get('choke_y'),
+                            flip_ew=cfg.get('flip_ew', False), y_south_max=cfg.get('y_south_max'))
             map_events.extend(res['events'])
             results[rid] = (mid, res)
             print(f'Placed {rid} ({info["name"]}) on Map {mid} at {res["box"]} | start={res["start"]} | events={len(res["events"])}')
@@ -676,7 +738,7 @@ def main():
         sheet.paste(crop, (col * 512, row * 384))
         draw.rectangle([col * 512 + 4, row * 384 + 4, col * 512 + 245, row * 384 + 24], fill=(0, 0, 0))
         draw.text((col * 512 + 10, row * 384 + 8), f'{rid} (Map {mid}) {RP.ROAD[rid]["name"]}', fill=(255, 240, 140))
-    qa_path = '/tmp/qa_road_puzzles_r1_r9_v4.jpg'
+    qa_path = '/tmp/qa_road_puzzles_r1_r9_v5.jpg'
     sheet.save(qa_path, quality=88)
     print(f'Saved Visual QA sheet {qa_path} ({os.path.getsize(qa_path)} bytes)')
 

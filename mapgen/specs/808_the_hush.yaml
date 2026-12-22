@@ -404,4 +404,9 @@ events:
     move: fixed
     graphic: {sprite: Object ball, dir: down}
   story: errands
+- type: item
+  name: Field TM61 Will-O-Wisp
+  at: [34, 21]
+  item: TM61
+  story: kit_items
 raw: data/raw/808.npy

@@ -288,7 +288,7 @@ ROOMS = {
     'r4': {'name': 'The Two Plates',        'map': 566, 'start': [39, 82, 8],  'reset': {'forget': ['r4']}, 'home': ['R4 Crate']},
     'r5': {'name': 'The Bog Steps',         'map': 633, 'start': [51, 58, 8],  'reset': {'forget': ['r5']}, 'home': ['R5 Crate']},
     'r6': {'name': 'The Signal Gates',      'map': 661, 'start': [17, 37, 8],  'reset': {}, 'home': False},
-    'r7': {'name': 'The Crown of Lanterns', 'map': 893, 'start': [51, 44, 8],  'reset': {}, 'home': False},
+    'r7': {'name': 'The Crown of Lanterns', 'map': 893, 'start': [51, 45, 8],  'reset': {}, 'home': False},
     'r8': {'name': 'The Pilgrim Sinkholes', 'map': 880, 'start': [62, 33, 8],  'reset': {'forget': ['r8']}, 'home': ['R8 Crate']},
     'r9': {'name': 'The Glass Pond',        'map': 880, 'start': [94, 12, 8],  'reset': {}, 'home': False},
 }

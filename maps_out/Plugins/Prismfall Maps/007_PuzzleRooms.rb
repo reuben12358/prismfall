@@ -801,7 +801,7 @@ if defined?(PrismfallPuzzles)
   PrismfallPuzzles.room(:r7, {
     :name => "The Crown of Lanterns",
     :map => 893,
-    :start => [51, 44, 8],
+    :start => [51, 45, 8],
     :reset => {  },
     :home => false,
   })

@@ -481,3 +481,9 @@ events:
     commands:
     - {script: pbMessage(_INTL("Both brass plates need weight before the Spinners' Rise portcullis budges. Wedge a crate wrong and the wall lever resets the bay."))}
   story: road_puzzles
+- type: berry
+  name: 'Kit Berry Plant: Lum (Spinners Rise)'
+  at: [44, 60]
+  berry: LUMBERRY
+  count: 2
+  story: kit_items

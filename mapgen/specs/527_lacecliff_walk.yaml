@@ -490,3 +490,9 @@ events:
     - {script: pbMessage(_INTL("Salt wind snuffs these cliff beacons every dusk. Touch one and its neighbours flip with it — light all four and the counterweight
         gate lifts."))}
   story: road_puzzles
+- type: berry
+  name: 'Kit Berry Plant: Sitrus (Lacecliff)'
+  at: [110, 26]
+  berry: SITRUSBERRY
+  count: 2
+  story: kit_items

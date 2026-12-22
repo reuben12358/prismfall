@@ -1,27 +1,32 @@
-# Pokémon Prismfall — Current Handoff Checkpoint
-**Last Updated:** 2026-12-22 | **Active Canon:** Story Reboot Rev 2.1 (`ACTIVE-REV2.1`)
+# Prismfall Live Handoff (Overwrite Each Milestone — Max 80 Lines)
 
 ## Verified Repo State
-- **Base Commit:** `cd31fc2` (`origin/main` synced cleanly via `/home/antigravity/pf_wt`).
-- **Brain & Rules:** Reconciled `GEMINI.md` + `prismfall-brain` (`Uncompromising Craft, Authentic Research & Honest Pushback` + Top 20 laws) synced across repo, `pf_wt`, global `~/.gemini/GEMINI.md`, and `~/.gemini/skills/prismfall-brain`.
+- **Updated:** 2026-12-22
+- **Verified `prismfall` `origin/main` SHA:** Latest (`cd31fc2` + P0/P1 road-puzzle fix, kit-item placement & Glass Horizon 96-trainer roster push)
+  - `cd31fc2`: Cleared `612`/`730` south-edge `openedge` bugs (`0 finding(s)`, 2/2 Visual QA PASS v2), scrubbed 32 Rev 2.1 pre-reboot canon leaks across 22 maps (`reboot_old_lines.py` `103 → 71`), restored `281`/`751`/`771` spec sync, synthesized & mastered 9 custom SEs (`Anim/Flash`, `Flash3`, `Heal4`, `Ice7`, `Drop_Heavy`, `clap`, `Explosion1`, `PF_Eclipse_Toll`, `PF_Eclipse_Blind`) wired into `018_Bridge_EclipseHUD.rb`, posted Fernveil/Kage cleanup proposal, ticked 11 verified Gemini items in `TODO_QUOTA.md`.
+  - **Latest Milestone (P0/P1 Claude Review #20/#22/#23 Sweep):**
+    1. **P0 Road Puzzle Bugs Fixed (`R1, R2, R3, R5, R7, R8, R9` + `160.npy` restored):**
+       - Restored clean `mapgen/data/raw/160.npy` from `5d73a4f`; `build_road_puzzles.py` now restores clean `4ff6303` pre-puzzle raw `.npy` terrain before stamping.
+       - Flipped `R1 (527)`, `R2 (528)`, `R8 (880)`, and `R9 (880)` (`flip_ew=True`, East→West orientation) + capped `R9`'s south wing at `y=46` natural cliff ridge so `892` (`111, 49`) is never trapped (`seen: 229 → 2316`) and both `892` and `634` meet `R8`/`R9` on their start sides; fixed `R2` Teamster dialogue (`west toward Saltmere`).
+       - Expanded `R7 (893)` 3×3 courtyard to `H_box=8` (`y=39..46`) with an open marble walkway at `y=41` directly south of `R7 Gate (51,40)` (updated `ROOMS['r7']['start']` to `[51, 45, 8]` in `mapgen/puzzles/road.py` & `007_PuzzleRooms.rb`).
+       - Sealed `R3 (552, choke_y=58)` and `R5 (633, choke_y=55)` with automatic leak-proof `ev_halo` C-detours in `seal_choke_wing`.
+       - Verified: **`tools/audit/road_rooms.py` = `0 failure(s)`**, `test_road_puzzles_runtime.rb` = `9/9 PASS`, `doors.py --strict` = `0 finding(s), 0 low`, isolated Visual QA (`/tmp/qa_road_puzzles_r1_r9_v5.jpg`) = **`9/9 PASS`**.
+    2. **P1 Missing Kit Items Placed (`REVIEW.md` #20 — `mapgen/tools/place_kit_items.py`):**
+       - Placed all **4 missing Mega Stones** (`HERACRONITE` on `524`, `BLAZIKENITE` on `870`, `LATIASITE` & `LATIOSITE` on `905`), all **5 missing `WORLD.md §6` Field TMs** (`TM24` on `608`, `TM04` on `768`, `TM61` on `808`, `TM02` on `864`, `TM15` on `483`), **6 Act I–II road Berry plants** (`SITRUSBERRY` on `527`/`540`, `LUMBERRY` on `552`/`566`, `LEPPABERRY` on `528`/`633`), plus Act II `LEFTOVERS` (`608`) and Act III `LIFEORB` (`768`). Rebuilt all 14 maps; `17/17` verified reachable + `road_kit.rb` pattern-matched + `doors.py --strict` `0 finding(s)` + `check_art_wiring.py` `0 error(s), 0 gap(s)`. *(Claude can now run `ruby tools/audit/road_kit.rb --write` to refresh `design/benchmarks/road_kit.json`.)*
+    3. **P1 Unblocked Claude's Post-Game Battle Build (`REVIEW.md` #23):**
+       - Wrote `gemini_recommends/2026-12-22_reborn_caliber_postgame_outline/TRAINER_ROSTER.md` with all **96 ordered story trainers** (Episodes 1–9, verified `pbs/trainers.txt` classes, exact maps, Lv 83–98, 100% Rev 2.1 canon) + answered the facility desk call (keep **both** `493` Spire desk and `973` Prism Pavilion desk sharing Core 064's engine).
+- **Verified `prismfall-play` `gh-pages` SHA:** `dea0476` (parked per user until unparked).
+- **Local/VM uncommitted state:** Clean on `origin/main` via `/home/antigravity/pf_wt`.
 
 ## Active Milestone
-- **Act I Hybrid Story Trailer (`media/prismfall_act1_trailer.mp4` — 66.0s, 1920×1080 @ 30fps, 26.97 MiB):**
-  - Rebuilt from scratch after rejecting the v1 PIL and v2 static AI-anime slideshow cuts (zero AI-anime stills, zero SVG clipart, zero flat battle-music wall).
-  - **v13.5 Graphic Spine (`tools/trailer/act1_v135_hybrid.html`):** Warm matte stone `#A4A5A0` Ecological Directorate terminal → Bakelite `ACCESS`/`ABORT` slabs w/ 10px focus reticle → uniform phosphor whiteout → true 3D projected `#FFFFFF` vector node void → 3-plane `#939089` redacted dossiers using real crisp Desolation pixel portraits (`REID`, `TESSA`, `MILA`, `ORIN`) → binary `#000000`/`#FFFFFF` polarity rupture + 3D wireframe prism → oxidized amber `#D19956` `SEAL MATCH` payoff locking both Tessa & Orin slabs → 2.3s digital-zero silence → 95%-void `#FFFFFF` prestige title + `#000000` CTA.
-  - **100% Real Live `mkxp-z` Footage (`tools/trailer/capture_act1_clips.rb`):** Native Linux `mkxp-z` 2.4.2 built & unpacked into `/home/antigravity/pf_engine_run/game/`. Captured 8 Reboot Act I overworld clips (`S195=ON`, HUD suppressed) + 4 live animated EBDX battles (Dorian `:GRAND_STAGE`, Tamsin VS, Rook `:NEON_GRID`, Plate Vault 952 2v2 Tag Battle vs. Ilana & Vex), rendered at exact `3×` integer nearest-neighbor (`1536×1080`, clipped 2-line left-flank telemetry).
-  - **Dynamic 6-Movement Audio (`tools/trailer/build_act1_v135_hybrid.py`):** Measured `-13.2 LUFS`, `LRA 15.5 LU`, `Peak -2.0 dBFS`, `0` clips, `0` PCM across `57.3–59.4s` silence vacuum (quiet terminal → rising journey → breaker snaps → heartbeat rupture → 12s EBDX combat climax → instant cut to canon rain + recall chimes → ominous morning reveal → solo piano title).
-  - **Multi-Round Visual QA:** Overworld v1→v4 passability verification + 6/6 director QA polish fixes + final 8-frame Tag Breach textbox trim all verified PASS.
+- **P0/P1 URGENT SWEEP COMPLETE, VERIFIED & PUSHED:** `road_rooms.py` (`0 failure(s)`), Visual QA (`9/9 PASS`), `17/17` kit items placed & reachable, `96`-trainer Glass Horizon roster delivered.
+- **In progress / partial:** None.
 
 ## Exact Technical State
-- Live engine runner: `/home/antigravity/pf_engine_run/game/mkxp-z.x86_64` (`Data/PluginScripts.rxdata.orig` backed up).
-- Cached live 30fps `mkxp-z` PNGs: `/tmp/pf_live_clips/clip*/*.png`
-- Cached 1080p frames (`1,980` JPEGs) & 30-beat QA sheets: `/tmp/pf_act1_hybrid/frames/`, `/tmp/pf_act1_hybrid/hybrid_qa_sheet_{1,2}.jpg`.
-- **Bonus Live-Capture Engine Findings (Non-Blocking):**
-  - `Map 186`: `RB Zygarde 10%` references missing `Followers/ZYGARDE_1` sprite (invisible in-engine).
-  - `Map 180`: Baked Layer-2 tile `25785` at `(25, 46)` overlaps the Pokémon Center door step; dark square tile glitch at `(53, 28)`.
-  - `Map 570`: Clipped east cliff/ladder tile seam around `x >= 57` behind the stone arch.
+- **Checks Verified Live:** `road_rooms.py` (`0 failure(s)`), `test_road_puzzles_runtime.rb` (`9/9 PASS`), `doors.py --strict` (`0 finding(s), 0 low`), `check_art_wiring.py` (`0 error(s), 0 gap(s)`), `reboot_retire.py --check` (PASS), `check_wild_gates.py` (`0`), `check_brain.py --check` (PASS).
+- **Active holds:** Parked per user (`3` trailer ear-check, `5` web playtest `prismfall-play` refresh, `OPT-1` 7 Wardens + `PLAYER_B/D/E`, `DEC-1` Gym 18 Fairy Kingdom). Never stage `MapInfos.rxdata`, `021_QuietWard.rb`, `prismfall_velmora.png`, `proof_cache.json`, or `trainers_needed.txt`. Always run `git -C /home/antigravity/pf_wt reset --hard origin/main && git -C /home/antigravity/pf_wt clean -fd` before copying files into `pf_wt`.
 
 ## Next Milestone
-- Await Reuben's watch + ear check on `media/prismfall_act1_trailer.mp4` and apply any requested pacing/audio/clip tweaks.
-- Optionally fix the 3 spotted live-engine map/follower defects (`Followers/ZYGARDE_1`, Map 180, Map 570).
+1. **Glass Horizon Post-Game World & Art Build** (once Claude registers `PG_EP1..9` / `PG_CHAIN_*` & teams): build Outer Shatter maps `970–977` (Grand Map v2 + `depthkit` + `0 REACH`), create 5 Unseen Quorum character art suites (Cassian Rowe, Soren, Calista, Dax, Lyra), voice 56 episode sections + 36 Pavilion Boss lines.
+2. **Place 46 Wave Wild Bosses + Dress Spire/Wave Bosses (`REVIEW.md` #16 & #19)** or **Sync `prismfall-play` Web Playtest** when Reuben unparks item `5`.
+- **Exact files to read first:** `gemini_brain/index.jsonl`, `gemini_brain/CURRENT_HANDOFF.md`.

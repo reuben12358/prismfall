@@ -427,5 +427,11 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: pbMessage(_INTL("Lost my axle hauling brine-salt east toward Saltmere. Shove that crate onto the brass plate and the dune gate unbars right away."))}
+    - {script: pbMessage(_INTL("Lost my axle hauling brine-salt west toward Saltmere. Shove that crate onto the brass plate and the dune gate unbars right away."))}
   story: road_puzzles
+- type: berry
+  name: 'Kit Berry Plant: Leppa (Marram)'
+  at: [70, 34]
+  berry: LEPPABERRY
+  count: 2
+  story: kit_items

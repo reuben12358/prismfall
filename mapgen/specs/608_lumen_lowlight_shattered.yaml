@@ -906,3 +906,13 @@ events:
     through: true
   at: [6, 0]
   story: ch6
+- type: item
+  name: Field TM24 Thunderbolt
+  at: [46, 22]
+  item: TM24
+  story: kit_items
+- type: item
+  name: Item Lowlight Leftovers
+  at: [14, 26]
+  item: LEFTOVERS
+  story: kit_items

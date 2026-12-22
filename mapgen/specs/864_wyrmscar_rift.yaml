@@ -326,4 +326,9 @@ events:
     trigger: action
     through: true
     commands: []
+- type: item
+  name: Field TM02 Dragon Claw
+  at: [24, 11]
+  item: TM02
+  story: kit_items
 raw: data/raw/864.npy

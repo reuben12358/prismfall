@@ -805,7 +805,7 @@ events:
   story: road_puzzles
 - type: event
   name: R7 Plaque
-  at: [49, 46]
+  at: [49, 47]
   pages:
   - graphic: {sprite: pf_box_plaque, dir: down}
     trigger: action
@@ -816,7 +816,7 @@ events:
   story: road_puzzles
 - type: event
   name: R7 Lantern 0
-  at: [49, 41]
+  at: [49, 42]
   pages:
   - graphic: {sprite: pf_road_lantern_off, dir: down}
     trigger: action
@@ -833,7 +833,7 @@ events:
   story: road_puzzles
 - type: event
   name: R7 Lantern 1
-  at: [51, 41]
+  at: [51, 42]
   pages:
   - graphic: {sprite: pf_road_lantern_off, dir: down}
     trigger: action
@@ -850,7 +850,7 @@ events:
   story: road_puzzles
 - type: event
   name: R7 Lantern 2
-  at: [53, 41]
+  at: [53, 42]
   pages:
   - graphic: {sprite: pf_road_lantern_off, dir: down}
     trigger: action
@@ -867,7 +867,7 @@ events:
   story: road_puzzles
 - type: event
   name: R7 Lantern 3
-  at: [49, 42]
+  at: [49, 43]
   pages:
   - graphic: {sprite: pf_road_lantern_off, dir: down}
     trigger: action
@@ -884,7 +884,7 @@ events:
   story: road_puzzles
 - type: event
   name: R7 Lantern 4
-  at: [51, 42]
+  at: [51, 43]
   pages:
   - graphic: {sprite: pf_road_lantern_lit, dir: down}
     trigger: action
@@ -901,7 +901,7 @@ events:
   story: road_puzzles
 - type: event
   name: R7 Lantern 5
-  at: [53, 42]
+  at: [53, 43]
   pages:
   - graphic: {sprite: pf_road_lantern_off, dir: down}
     trigger: action
@@ -918,7 +918,7 @@ events:
   story: road_puzzles
 - type: event
   name: R7 Lantern 6
-  at: [49, 43]
+  at: [49, 44]
   pages:
   - graphic: {sprite: pf_road_lantern_off, dir: down}
     trigger: action
@@ -935,7 +935,7 @@ events:
   story: road_puzzles
 - type: event
   name: R7 Lantern 7
-  at: [51, 43]
+  at: [51, 44]
   pages:
   - graphic: {sprite: pf_road_lantern_off, dir: down}
     trigger: action
@@ -952,7 +952,7 @@ events:
   story: road_puzzles
 - type: event
   name: R7 Lantern 8
-  at: [53, 43]
+  at: [53, 44]
   pages:
   - graphic: {sprite: pf_road_lantern_off, dir: down}
     trigger: action
@@ -969,7 +969,7 @@ events:
   story: road_puzzles
 - type: event
   name: R7 Coronation Torchbearer
-  at: [53, 46]
+  at: [53, 47]
   pages:
   - graphic: {sprite: trainer_LANTERN_ACOLYTE, dir: down}
     trigger: action

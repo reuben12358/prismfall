@@ -411,3 +411,9 @@ events:
     cond:
       var: [STORY_CHAPTER, 2]
   story: optional_areas
+- type: berry
+  name: 'Kit Berry Plant: Sitrus (Thistledown)'
+  at: [64, 34]
+  berry: SITRUSBERRY
+  count: 2
+  story: kit_items
