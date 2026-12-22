@@ -2239,3 +2239,44 @@ events:
     - {script: pf_bottle_cap_exchange}
     graphic: {sprite: NPC 15, dir: down}
   story: glass_horizon
+- type: event
+  name: RB Early Lamplighter
+  at: [31, 34]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Lamplighter: That''s three lamps out along the south walk. I filled them this morning.'
+    - 'Lamplighter: I''m not going back down there. You''ve got Pokémon. You go.'
+    - choices: [Go and look., Leave it.]
+      branches:
+      - - {se: Door close}
+        - tone: [-255, -255, -255, 0, 10]
+        - {wait: 30}
+        - Every lamp on the walk goes out at once.
+        - Somebody is standing very close to you.
+        - 'Somebody: "Don''t look up, love."'
+        - if: Prismfall::EarlyFaces.fight(:nyx)
+          then: ['The lamps come back, one at a time. There''s nobody there.', Something small has been left on the boards for you.]
+          else: ['The lamps come back, one at a time. There''s nobody there.', 'Your Pokémon have been laid out neatly, side by side, and somebody has seen to them.']
+        - selfswitch: [A, true]
+        - tone: [0, 0, 0, 0, 24]
+        - 'Lamplighter: ...They''re all lit. What did you do?'
+      - ['Lamplighter: Then we''ll both stand here.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 19, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 6]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 7]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: early_faces

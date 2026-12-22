@@ -14,13 +14,13 @@ tr.quest(:RUIN_CT_SEAM_CHARGES, {
   :trial => :OSSARIA, :title => "Ruin Contract: Resonant Wedges", :giver => "Black-Market Broker",
   :map => 360, :where => "Cragholm Deep Seams (Altered Act IV)",
   :points => 4, :rec_level => 77, :chapter => 14, :unlock => "ruin_act4", :tags => [:ruin, :sabotage],
-  :summary => "Kassan's fixer pays well to loosen the lift-shaft anchors before Bastian's miners notice.",
+  :summary => "A fixer pays well to loosen the lift-shaft anchors before Bastian's miners notice.",
   :steps => { :accept => "Take the Resonant Wedges from the Cragholm Broker.",
               :plant  => "Drive the Resonant Wedges into the Deep-Seam anchors." },
   :reward => { :items => [[:ASSAULTVEST, 1]], :money => 15000 },
   :scenes => {
     :offer => [
-      "Broker: Quiet, traveler. Kassan wants the lower lift cables slack by nightfall. Interested?",
+      "Broker: Quiet, traveler. My buyer wants the lower lift cables slack by nightfall. Interested?",
       { :accept => true },
       { :step => :plant },
       "Broker: Four Resonant Wedges. Snap them onto the winches — clean, quiet, no witnesses."
@@ -67,13 +67,13 @@ tr.quest(:RUIN_CT_GRID_LEAK, {
   :trial => :ZENITH, :title => "Ruin Contract: Cross-Wire the Lattice", :giver => "Sump Courier",
   :map => 400, :where => "Cogsworth Back-Alley Conduit (Altered Act IV)",
   :points => 4, :rec_level => 83, :chapter => 16, :unlock => "ruin_act4", :tags => [:ruin, :sabotage, :battle],
-  :summary => "Smuggle Meridian's substation ciphers straight into the Sump Barons' hands.",
+  :summary => "Smuggle the Directorate's substation ciphers straight into the Sump Barons' hands.",
   :steps => { :accept => "Take the blank cipher-tape from the Sump Courier.",
               :leak   => "Break through the Directorate guard and copy the Lattice keys." },
   :reward => { :items => [[:CHOICESPECS, 1]], :money => 20000 },
   :scenes => {
     :offer => [
-      "Sump Courier: Give us Magnus's substation keys and we'll give Meridian a night they won't forget.",
+      "Sump Courier: Give us Magnus's substation keys and we'll give the Directorate a night they won't forget.",
       { :accept => true },
       { :step => :leak }
     ],

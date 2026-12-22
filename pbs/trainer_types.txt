@@ -956,3 +956,12 @@ SkillLevel = 100
 IntroBGM = Theme - Meridian
 BattleBGM = Battle - Meridian Admin
 VictoryBGM = Battle victory leader
+#-------------------------------
+# Nobody says who it was (the early fight in Mirefen, design/EARLY_FACES.md): no art on purpose, it's dark. The battle
+# theme is Nyx's own, for whoever recognises it at Gym 16.
+[SOMEBODY]
+Name = Somebody
+Gender = Unknown
+BaseMoney = 0
+SkillLevel = 100
+BattleBGM = Battle - Nyx

@@ -56,7 +56,20 @@ def ruin_test_party
   end
 end
 
+# Nobody holds back on this road (Bosses 134, 2026-12-22), and an AI pilot loses to it. The gauntlets are here to be run to
+# their end without errors, so the lead holds (60,000 HP, as in run_mega.rb's anchors) and the rest fights as before.
+def anchored_party
+  ps = ruin_test_party
+  Prismfall::LevelCap.set_override(100)      # a Lv 100 one would loaf about over the cap
+  ps[0].ability = :MAGICGUARD                # Leech Seed off a 60,000 HP lead would heal its foe for ever
+  ps[0].define_singleton_method(:calc_stats) { super(); @totalhp = 60_000 }
+  ps[0].calc_stats
+  ps[0].heal
+  ps
+end
+
 Harness.new_game_state
+Prismfall::Reboot.act1 = false          # sections 1-7: the old story's Ruin route, for the saves begun on it
 Prismfall.record_starter(:CHARMANDER)
 18.times { |i| $player.badges[i] = true }
 Prismfall::LevelCap.unlock_finale!
@@ -150,7 +163,7 @@ check("RG2_GRAVENMOOR cleared through real engine (Inverse Ysolde, 0 errors)",
 ok5 = false; log5 = nil; errs5 = []
 3.times do |attempt|
   break if ok5
-  $player.party = ruin_test_party
+  $player.party = anchored_party
   log5 = Harness.run_battle("rg5_glass_dunes_#{attempt}", seed: 45 + attempt) { ok5 = pf_ruin_gauntlet(:RG5_GLASS_DUNES) }
   errs5.concat(log5.errors)
 end
@@ -161,13 +174,13 @@ check("RG5_GLASS_DUNES cleared (incl. Sigrun+Marisol Double Warden Alliance & Pr
 # Test Act V Gauntlet 6 (Eighteen Gates — Wardguard + Dorian Encore + Kaito Mega Lucario + Kestrel High-Bond Hero Stand!)
 Prismfall::Bonds.set(:KESTREL, 8)
 MSG.clear
-$player.party = ruin_test_party
+$player.party = anchored_party
 ok6 = nil; log6 = nil; errs6 = []
 # Up to eight attempts (Claude, 2026-12-21): with the bosses' one-turn lookahead (Bosses 010) this AI-piloted party
 # takes the gauntlet about one time in three; the check is that it can be cleared, with no errors.
 8.times do |attempt|
   break if ok6
-  $player.party = ruin_test_party
+  $player.party = anchored_party
   log6 = Harness.run_battle("rg6_eighteen_gates_#{attempt}", seed: 46 + attempt) { ok6 = pf_ruin_gauntlet(:RG6_EIGHTEEN_GATES) }
   errs6.concat(log6.errors)
 end
@@ -326,6 +339,40 @@ check("Hard Mode CHAMPION_VALEN v100/v101 scaled to Lv 100 cap & MERIDIAN_QUENT 
       val101.pokemon.map { |p| p[:level] }.max == 100 &&
       q102.pokemon.length == 6,
       [val100.pokemon.map { |p| p[:level] }.max, val101.pokemon.map { |p| p[:level] }.max, q102.pokemon.length])
+
+#-------------------------------------------------------------------------------
+section "8. The new story's Ruin route (Core 078)"
+#-------------------------------------------------------------------------------
+OLD_CAST = [:RIVAL_KESTREL, :CHAMPION_VALEN, :GILDED_AURELIUS, :SUMP_BARON]
+Prismfall::Reboot.act1 = true
+lists = RG::GAUNTLETS.keys.first(6).to_h { |id| [id, RG.for_story(id)[:bouts]] }
+who = lists.values.flatten.flat_map { |b| b[:double_trainers] ? b[:double_trainers].map(&:first) : [b[:trainer] && b[:trainer][0]] }.compact
+check("the six gauntlets keep every Warden and none of the old cast (#{lists.values.sum(&:length)} bouts)",
+      (who & OLD_CAST).empty? && who.count { |t| t.to_s.start_with?("LEADER_") } == 10, who.inspect)
+check("the bouts are numbered as they are fought", lists.values.all? { |l| l.each_with_index.all? { |b, i| b[:label].include?("#{i + 1}/#{l.length}") } },
+      lists.values.map { |l| l.map { |b| b[:label] } }.inspect)
+check("nobody names Kassan, Kestrel or Valen", lists.values.flatten.none? { |b| b[:pre].to_s =~ /Kassan|Kestrel|Valen/ })
+rb = Prismfall::Reboot
+seen = lambda { |ch| $game_variables[102] = ch; rb::RUIN_FROM_CHAPTER.keys.reject { |m, n| rb.left_out?(m, n) }.map(&:first) }
+Prismfall.start_ruin_route(true)
+got = (13..19).map { |ch| seen.call(ch) }
+check("each stands there only once its Warden's gym is behind you",
+      got == [[], [360], [360, 380], [360, 380], [360, 380, 400], [360, 380, 400, 443], [360, 380, 400, 443, 926, 482]], got.inspect)
+check("Aurelius, the Splinter and the pane stay off the map", rb::OLD_RUIN_EVENTS.all? { |m, l| l.all? { |n| rb.left_out?(m, n) } })
+Prismfall.state.narrative[:ruin_route] = false
+check("and none of it shows on the road to Orin", seen.call(20).empty?)
+Prismfall.state.narrative[:ruin_route] = true
+$player.party = ruin_test_party
+[:RG1_CRAGHOLM, :RG3_CROSSFIRE].each do |id|
+  Prismfall.state.narrative[:ruin_gauntlets].delete(id)
+  res = log = nil
+  [11, 12, 13, 14, 15, 16].each do |seed|                    # a loss is a loss (they are hard): fight it again
+    $player.party = anchored_party
+    log = Harness.run_battle("new_#{id}", seed: seed) { res = pf_ruin_gauntlet(id) }
+    break if res || !log.errors.empty?
+  end
+  check("#{id} is fought through in the new story", res == true && Prismfall.ruin_gauntlet_done?(id) && log.errors.empty?, [res, log.errors.first])
+end
 
 # Clean up Ledger file created in harness dir
 Prismfall::Ledger.clear!

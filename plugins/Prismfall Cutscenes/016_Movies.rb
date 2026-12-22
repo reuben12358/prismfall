@@ -296,6 +296,7 @@ module Prismfall
 end
 
 def pfm_cutscene(id, preview: false, **opts)
+  return true if id == :RUIN_CH20_KESTREL_STAND && Prismfall::Reboot.act1?   # Kestrel isn't in the new story (Core 078)
   legacy = Prismfall::Cutscene::CUTSCENE_SCENES[id.to_s.upcase.to_sym]
   return (legacy.call ? true : false) if legacy
   return Prismfall::Cutscene.play_scene(id, preview: preview, **opts)

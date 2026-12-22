@@ -24,6 +24,8 @@ module Prismfall
     :NINJA_PHANTOM       => :PSYCHIC_M,
     :NINJA_CHIEF         => :GENTLEMAN,
     :DIRECTORATE_RECON   => :MERIDIAN_AGENT_M,
+    # Somebody in the Dark (Trials 020): nothing to see, on purpose (a transparent picture)
+    :SOMEBODY            => :ARCEUS_CHORUS,
     # The 17 Act III-V and Grounds Ladder rows retired 2026-11-26: Gemini delivered their front strips and overworld
     # sheets (gemini_recommends/2026-11-26_claude-integration-handoff §3). Add a row here for any new artless class.
     # The story reboot's nine cast classes stood in here until Gemini's art wave (2026-12-16) gave each its own front

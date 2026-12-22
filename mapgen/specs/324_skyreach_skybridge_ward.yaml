@@ -359,4 +359,72 @@ events:
     cond:
       var: [STORY_CHAPTER, 11]
   story: errands
+- type: event
+  name: RB Early Harlan
+  at: [22, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/ZYGARDE}
+    - '\pf[HARLAN,neutral]Harlan: Easy. It''s only the mast. It''s been humming since the ice broke at Rimeholt.'
+    - 'Harlan: He hears it before I do. So we walk, and we stand on things until they stop.'
+    - '\pf[HARLAN,happy]Harlan: Ten badges now. You were working on your fourth.'
+    - 'Harlan: He wants to know what you''re like. So do I. Just him. Just this much of him.'
+    - choices: [I'll take him., Not today.]
+      branches:
+      - - if: Prismfall::EarlyFaces.fight(:harlan)
+          then: ['\pf[HARLAN,happy]Harlan: Good. That was good.', 'Harlan: That was ten percent of him. I saw you wondering.', 'Harlan: I hope you never have to see
+              the rest.']
+          else: ['\pf[HARLAN,neutral]Harlan: Sit down a minute. He doesn''t know his own strength. I do, and I should have said.', 'Harlan: Ten percent. Keep walking,
+              \PN. You''ll want the other ninety on your side.']
+        - tone: [-255, -255, -255, 0, 10]
+        - {wait: 8}
+        - selfswitch: [A, true]
+        - {script: 'Prismfall::EarlyFaces.gone("RB Early Zygarde")'}
+        - tone: [0, 0, 0, 0, 24]
+      - ['Harlan: No shame in that. We''ll be here till the humming stops.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: HARLAN, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 11]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 12]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: early_faces
+- type: event
+  name: RB Early Zygarde
+  at: [23, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/ZYGARDE}
+    - It has one ear turned to the mast.
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/ZYGARDE_1, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 11]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 12]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: early_faces
 raw: data/raw/324.npy

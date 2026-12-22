@@ -57,8 +57,8 @@ def gym_log(type, name)
 end
 
 puts "== Familiar Faces"
-check("ten faces, all later Wardens (gyms 6-18), none of them Brann", FF::CAMEOS.size == 10 &&
-      FF::CAMEOS.values.all? { |c| c[:gym] >= 6 } && FF::CAMEOS.keys.none? { |k| k == :brann }, FF::CAMEOS.keys.inspect)
+check("ten faces, all later Wardens (gyms 5-18), none of them Brann", FF::CAMEOS.size == 10 &&
+      FF::CAMEOS.values.all? { |c| c[:gym] >= 5 } && FF::CAMEOS.keys.none? { |k| k == :brann }, FF::CAMEOS.keys.inspect)
 q = TR.get(:FAMILIAR_FACES)
 check("the quest exists, hidden and off the boards", q && q[:hidden] && q[:board] == false, q.inspect[0, 200])
 fresh

@@ -21,7 +21,7 @@ an Ability Patch, and "Ten Wardens remember you from before you were anyone."
 | Saltmere Old Town (147) | Veiled Woman | Ysolde (14) | "Every old town keeps one candle lit for someone nobody else remembers." | "You walked past my candle in Saltmere and didn't blow it out. Most people do." |
 | Briarwick (120) | Old Miner | Bastian (13) | "Good stone under this wood. Old stone. The roots know it; they grow round it." | "...Let's see if you can get round mine." |
 | Ebbmouth (160) | Courier | Odessa (11) | "Gale Post. Letter for... no. Not you. You've got a face like somebody who gets letters." | "...Today's says the wind's against you." |
-| Ebbmouth Mill Quay (167) | Scholar | Sahar (6) | "These marks on the mill-stone aren't mason's marks. They're older than the mill." (her sealed murals, Ch7) | "...Now you know why I couldn't stop." |
+| Ebbmouth Mill Quay (167) | Scholar | Sahar (5) | "These marks on the mill-stone aren't mason's marks. They're older than the mill." (her sealed murals, Ch7) | "...Now you know why I couldn't stop." |
 | Lumen Concourse (180) | Girl in Earmuffs | Ilsa (12) | "It's so loud here. Not the trains. The thinking." | "Lumen. You were the quiet one on the concourse. You're not quiet now." |
 | Lumen Lowlight (181) | Woman in a Dark Coat | Nyx (16) | "Lamp oil. Six tins. Lowlight's going to need it, the way things are going." | "...You looked around instead of up. Good. Now look at me." |
 | Lumen Spire District (195) | Industrialist | Magnus (15) | "Lumen buys my lampposts by the thousand and calls them art." | "The Spire District. You were the one counting my rivets. Count these." |

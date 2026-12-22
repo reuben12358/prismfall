@@ -1312,3 +1312,40 @@ events:
         pf_egg_move_tutor'}
     graphic: {sprite: NPC 19, dir: down}
   story: glass_horizon
+- type: event
+  name: RB Early Anja
+  at: [28, 32]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - '\pf[ANJA,neutral]Ice-Seller: Lake ice! From the north! Going fast! No, really, look at it, it''s going!'
+    - 'Ice-Seller: Two weeks on a sled, one on a barge, and it lasts a morning. I''ve done the sums. I don''t like the sums.'
+    - '\pf[ANJA,serious]Ice-Seller: And they won''t stop crying about the sun. They want to hit something. You''ll do.'
+    - choices: [Fine. Quickly., Not in this heat.]
+      branches:
+      - - if: Prismfall::EarlyFaces.fight(:anja)
+          then: ['\pf[ANJA,happy]Ice-Seller: Ha! All right. You''re quick.', 'Ice-Seller: Don''t tell anyone in Rimeholt that you beat them. They weren''t themselves.']
+          else: ['\pf[ANJA,deadpan]Ice-Seller: Half melted, and they still did that to you.', 'Ice-Seller: Come and see them at home. Bring a coat.']
+        - tone: [-255, -255, -255, 0, 10]
+        - {wait: 8}
+        - selfswitch: [A, true]
+        - tone: [0, 0, 0, 0, 24]
+      - ['Ice-Seller: Suit yourself. We''ll be a puddle by noon.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: ANJA, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 5]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 6]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: early_faces

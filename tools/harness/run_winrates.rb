@@ -24,6 +24,7 @@
 #   Round 4 (tools/harness/winrates_r4.rb): G4-G18, K3-K9, J2, J4, WICK, Q8, MOURN, M12, KR13, M14, KR17, Q17, VALEN,
 #   VOSS, QH against a TYPICAL team (default) or a PREPARED one (PRISM_PREPARED=1) built from what the game hands out
 #   by then (winrate_pools.json + gifts, TMs, stones, the Mega Ring from 13 badges).
+#   PRISM_RUIN=1: on the Ruin route (its trainers' rules, Bosses 134).
 # Writes WINRATES.md and winrates.json to PRISM_OUT (default docs/battle_captures/winrates).
 #===============================================================================
 require "json"
@@ -488,6 +489,7 @@ end
 load File.join(HARNESS_DIR, "winrates_r4.rb")
 WR4.fights.each { |k, v| WR::FIGHTS[k] = v }
 load File.join(HARNESS_DIR, "winrates_reboot.rb")   # the story reboot's Act I: RG1-RG4 (+C, +U), RR2, RT1
+load File.join(HARNESS_DIR, "winrates_planned.rb")  # PRISM_PLANNED=1: a team built for each of the Ruin route's fights
 
 Harness.new_game_state
 if ENV["PRISM_FOE_NOZ"] == "1"
@@ -501,6 +503,7 @@ RESULTS = []
 ERRORS = []
 MODES.each do |mode|
   Prismfall::Difficulty.set(mode)
+  Prismfall.start_ruin_route(true) if ENV["PRISM_RUIN"] == "1"   # the Ruin route's rules (Bosses 134)
   FIGHTS.each do |fight|
     f = WR::FIGHTS[fight] or next
     WR::STARTERS.each do |sname, lines|

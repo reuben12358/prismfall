@@ -1056,3 +1056,87 @@ events:
     commands:
     - {script: 'pf_guild_roost_station("Ironreach", 400)'}
   story: field_help_stations
+- type: event
+  name: RB Early Bastian
+  at: [21, 12]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - '\pf[MAGNUS,angry]Foundry Man: The seam is on my survey. The bolts are my bolts. The lift is my lift.'
+    - '\pf[BASTIAN,happy]Old Miner: And the rock''s older than the pair of us, and it hasn''t signed anything!'
+    - '\pf[MAGNUS,serious]Foundry Man: You. Tell this man what a contract is.'
+    - '\pf[KAITO,deadpan]Kaito: They''ve been at this since breakfast. Stand with me a minute, \PN.'
+    - 'Kaito: In Ironreach we have a way of settling it. Loudly. My rookies are up. They''ve grown.'
+    - choices: [Let's settle it., Leave them to it.]
+      branches:
+      - - if: Prismfall::EarlyFaces.fight(:stonework)
+          then: ['\pf[BASTIAN,happy]Old Miner: Hah! Flattened! Both of us! That''s settled, then: neither.', '\pf[MAGNUS,deadpan]Foundry Man: They were prototypes.
+              I would like it noted that they were prototypes.', '\pf[KAITO,happy]Kaito: Good. The pit''s open whenever you want me to be the one across from you.']
+          else: ['\pf[MAGNUS,serious]Foundry Man: There. Steel holds. Write that down.', '\pf[BASTIAN,neutral]Old Miner: Steel held because the rock was standing
+              in front of it, you lamppost.', '\pf[KAITO,neutral]Kaito: ...They''ll go on until supper. Come and find me in the pit when you''ve got your breath.']
+        - tone: [-255, -255, -255, 0, 10]
+        - {wait: 8}
+        - selfswitch: [A, true]
+        - {script: 'Prismfall::EarlyFaces.gone("RB Early Magnus")'}
+        - tone: [0, 0, 0, 0, 24]
+      - ['Kaito: Wise. They''ll still be here.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: BASTIAN, dir: right}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 9]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: early_faces
+- type: event
+  name: RB Early Magnus
+  at: [23, 12]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - '\pf[MAGNUS,angry]Foundry Man: The seam is on my survey. The bolts are my bolts. The lift is my lift.'
+    - '\pf[BASTIAN,happy]Old Miner: And the rock''s older than the pair of us, and it hasn''t signed anything!'
+    - '\pf[MAGNUS,serious]Foundry Man: You. Tell this man what a contract is.'
+    - '\pf[KAITO,deadpan]Kaito: They''ve been at this since breakfast. Stand with me a minute, \PN.'
+    - 'Kaito: In Ironreach we have a way of settling it. Loudly. My rookies are up. They''ve grown.'
+    - choices: [Let's settle it., Leave them to it.]
+      branches:
+      - - if: Prismfall::EarlyFaces.fight(:stonework)
+          then: ['\pf[BASTIAN,happy]Old Miner: Hah! Flattened! Both of us! That''s settled, then: neither.', '\pf[MAGNUS,deadpan]Foundry Man: They were prototypes.
+              I would like it noted that they were prototypes.', '\pf[KAITO,happy]Kaito: Good. The pit''s open whenever you want me to be the one across from you.']
+          else: ['\pf[MAGNUS,serious]Foundry Man: There. Steel holds. Write that down.', '\pf[BASTIAN,neutral]Old Miner: Steel held because the rock was standing
+              in front of it, you lamppost.', '\pf[KAITO,neutral]Kaito: ...They''ll go on until supper. Come and find me in the pit when you''ve got your breath.']
+        - tone: [-255, -255, -255, 0, 10]
+        - {wait: 8}
+        - selfswitch: [A, true]
+        - {script: 'Prismfall::EarlyFaces.gone("RB Early Magnus")'}
+        - tone: [0, 0, 0, 0, 24]
+      - ['Kaito: Wise. They''ll still be here.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: MAGNUS, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 8]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 9]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: early_faces

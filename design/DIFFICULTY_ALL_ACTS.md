@@ -165,18 +165,20 @@ Standard here is from before the Wardens' and the story's aces became bosses on 
 | Ch14 Marchetti (Dark Crystal; Mega Houndoom) | 78 | 78 | 3% (G0 F0 W1) | 13% (G1 F2 W1) | 20% (G0 F2 W4) | 80% (G3 F4 W5) |
 | K6 Kestrel (Gravenmoor, Hollow Cathedral) | 78 | 77 | 7% (G0 F0 W2) | 87% (G8 F8 W10) | 73% (G7 F7 W8) | 93% (G5 F4 W5) |
 | Ch14 Groudon, the Undersands (Desert; cap 67) | 78 | - | 0% (G0 F0 W0) | 3% (G0 F1 W0) | 7% (G1 F0 W1) | 93% (G4 F5 W5) |
-| Ch14 Juno in the Hollow Cathedral | 78 | 80 | 20% (G2 F3 W1) | 97% (G10 F10 W9) | 97% (G9 F10 W10) | 93% (G4 F5 W5) |
+| Ch14 Juno in the Hollow Cathedral (Ruin Route; rebuilt 12-22) | 78 | 80 | - | 0% (G0 F0 W0) | 0% (G0 F0 W0) | 93% (G4 F5 W5) |
 | Gym 14 Ysolde (HOLLOW_CATHEDRAL) | 78 | 81 | 3% (G0 F1 W0) | 43% (G4 F7 W2) | 13% (G1 F1 W2) | 87% (G4 F5 W4) |
 | Ch15 Giratina, Reverse Depths (Inverse; cap 71) | 82 | - | 3% (G0 F1 W0) | 0% (G0 F0 W0) | 0% (G0 F0 W0) | 100% (G5 F5 W5) |
 | Ruin R1 Giratina-Origin trial (Inverse; cap 71; the AI never holds back: the :overpowered road) | 82 | - | 43% (G4 F4 W5) | 27% (G3 F2 W3) | 0% (G0 F0 W0) | 100% (G5 F5 W5) |
 | Ch15 Roman at the Cogworks (Factory; the story goes on if you lose) | 82 | 84 | 3% (G1 F0 W0) | 77% (G7 F7 W9) | 50% (G2 F4 W9) | 80% (G4 F3 W5) |
-| Ch15 Hollis and Roman (Factory, double) | 82 | 84 | 7% (G0 F2 W0) | 53% (G5 F7 W4) | 37% (G2 F4 W5) | 93% (G4 F5 W5) |
+| Ch13 Ilana at the Forge, Ruin Route (Volcanic; 12-22) | 74 | 79 | - | 3% (G0 F0 W1) | 0% (G0 F0 W0) | - |
+| Ch15 Hollis and Roman, Ruin Route (Factory, double; 12-22) | 82 | 84 | - | 0% (G0 F0 W0) | 0% (G0 F0 W0) | 93% (G4 F5 W5) |
+| Ch15 Hollis and Roman (Factory, double; without the Ruin rules) | 82 | 84 | 7% (G0 F2 W0) | 53% (G5 F7 W4) | 37% (G2 F4 W5) | 93% (G4 F5 W5) |
 | Ch15 Hollis and Magnus (Factory, double) | 82 | 84 | 3% (G1 F0 W0) | 93% (G10 F10 W8) | 87% (G10 F9 W7) | 67% (G3 F4 W3) |
 | Gym 15 Magnus (FACTORY) | 82 | 85 | 0% (G0 F0 W0) | 20% (G4 F1 W1) | 7% (G0 F1 W1) | 73% (G3 F5 W3) |
 | Ch16 Zekrom, the Cogsworth Engine (Factory -> Scrapyard; cap 75) | 85 | - | 0% (G0 F0 W0) | 77% (G6 F8 W9) | 23% (G1 F1 W5) | 73% (G5 F4 W2) |
 | Ch16 Vex in the Drowned Cathedral (New Moon) | 85 | 87 | 0% (G0 F0 W0) | 77% (G8 F7 W8) | 43% (G5 F3 W5) | 87% (G4 F4 W5) |
-| Ch16 Roman and Tessa (New Moon, double) | 85 | 87 | 10% (G1 F0 W2) | 83% (G9 F7 W9) | 77% (G7 F8 W8) | 93% (G4 F5 W5) |
-| Ch16 Reid and Mila (New Moon, double) | 85 | 86 | 17% (G0 F3 W2) | 70% (G7 F7 W7) | 67% (G7 F9 W4) | 100% (G5 F5 W5) |
+| Ch16 Roman and Tessa (New Moon, double; Ruin Route; rebuilt 12-22) | 85 | 87 | - | 0% (G0 F0 W0) | 0% (G0 F0 W0) | 93% (G4 F5 W5) |
+| Ch16 Reid and Mila (New Moon, double; Ruin Route; rebuilt 12-22) | 85 | 86 | - | 0% (G0 F0 W0) | 0% (G0 F0 W0) | 100% (G5 F5 W5) |
 | Gym 16 Nyx (NEW_MOON, double) | 85 | 88 | 0% (G0 F0 W0) | 77% (G8 F7 W8) | 23% (G2 F1 W4) | 87% (G5 F4 W4) |
 | Trio Keeper of Knowledge | 88 | 85 | 3% (G0 F0 W1) | 83% (G9 F7 W9) | 80% (G8 F9 W7) | 93% (G5 F5 W4) |
 | Trio Keeper of Emotion | 88 | 85 | 3% (G0 F1 W0) | 87% (G8 F8 W10) | 60% (G5 F6 W7) | 80% (G4 F3 W5) |
@@ -214,11 +216,15 @@ Standard here is from before the Wardens' and the story's aces became bosses on 
 | Hijack: Voss, the conduit live (Kestrel fallen, :let_go: NULL regenerates on bar 3) | 95 | 100 | 0% (G0 F0 W0) | 0% (G0 F0 W0) | 7% (G1 F0 W1) | 40% (G1 F3 W2) |
 | Hijack (Ruin): Gilded King Aurelius (Prism Arena) | 95 | 100 | 0% (G0 F0 W0) | 3% (G0 F1 W0) | 13% (G1 F1 W2) | 60% (G2 F5 W2) |
 | Hijack: Quent (Prism Arena; Mega Metagross) | 95 | 99 | 0% (G0 F0 W0) | 0% (G0 F0 W0) | 3% (G0 F0 W1) | 40% (G1 F2 W3) |
-| Ch20 Ruin Route: Tessa and Mila (Prism Arena, double) | 95 | 98 | 23% (G1 F4 W2) | 67% (G6 F8 W6) | 73% (G7 F8 W7) | 93% (G5 F5 W4) |
-| Ch20 Ruin Route: Reid and Roman (Prism Arena, double) | 95 | 99 | 7% (G1 F1 W0) | 20% (G1 F3 W2) | 7% (G0 F2 W0) | 87% (G4 F4 W5) |
+| Ch17 Ilana on the Cloister steps, Ruin Route (Fairy Tale; 12-22) | 88 | 90 | - | 7% (G0 F2 W0) | 0% (G0 F0 W0) | - |
+| Ch19 Hollis and Astrid at the Eighteen Gates, Ruin Route (Mountain, double; 12-22) | 95 | 96 | - | 0% (G0 F0 W0) | 0% (G0 F0 W0) | - |
+| Ch19 Juno at the Eighteen Gates, Ruin Route (Mountain; 12-22) | 95 | 96 | - | 10% (G0 F2 W1) | 3% (G0 F1 W0) | - |
+| Ch19 Harlan and Zygarde Complete, Ruin Route (Prism Arena; 12-22) | 95 | 100 | - | 0% (G0 F0 W0) | 0% (G0 F0 W0) | - |
+| Ch20 Ruin Route: Tessa and Mila (Prism Arena, double) | 95 | 98 | 23% (G1 F4 W2) | 0% (G0 F0 W0) | 0% (G0 F0 W0) | 93% (G5 F5 W4) |
+| Ch20 Ruin Route: Reid and Roman (Prism Arena, double) | 95 | 99 | 7% (G1 F1 W0) | 0% (G0 F0 W0) | 0% (G0 F0 W0) | 87% (G4 F4 W5) |
 | Ch20 the tag battle: Reid beside you vs Dr. Solis and Ilana (Prism Arena) | 95 | 100 | 3% (G1 F0 W0) | 17% (G3 F1 W1) | 3% (G0 F0 W1) | 73% (G4 F4 W3) |
 | Ch20 Director Orin (Prism Arena) | 95 | 100 | 0% (G0 F0 W0) | 30% (G4 F0 W5) | 17% (G2 F2 W1) | 87% (G5 F3 W5) |
-| Ch20 Director Orin, Ruin Route (Prism Arena) | 95 | 100 | 3% (G0 F0 W1) | 10% (G1 F1 W1) | 27% (G2 F1 W5) | 80% (G5 F3 W4) |
+| Ch20 Director Orin, Ruin Route (Prism Arena) | 95 | 100 | 3% (G0 F0 W1) | 13% (G1 F2 W1) | 0% (G0 F0 W0) | 80% (G5 F3 W4) |
 | Ch20 the Eighteen: Arceus of the Tide (no field) | 95 | 100 | 0% (G0 F0 W0) | 23% (G1 F4 W2) | 0% (G0 F0 W0) | 87% (G4 F5 W4) |
 | Ch20 the Eighteen: Arceus of the Eclipse (no field) | 95 | 100 | 0% (G0 F0 W0) | 10% (G0 F2 W1) | 0% (G0 F0 W0) | 87% (G5 F4 W4) |
 | Ch20 the Eighteen: Arceus of the Dawn (no field) | 95 | 100 | 0% (G0 F0 W0) | 3% (G0 F1 W0) | 0% (G0 F0 W0) | 80% (G5 F4 W3) |
@@ -228,6 +234,10 @@ Standard here is from before the Wardens' and the story's aces became bosses on 
 | True Finale: Arceus, Gilded, 6 bars; the last refills 3x, then the Gilded Chain (a 'win' = the binding) | 100 | - | 7% (G0 F0 W1) | 20% (G1 F2 W0) | 20% (G2 F1 W0) | - |
 | True Finale: Arceus, War (resonance <= -6), 7 bars, every lock forced, the seventh the Legend Plate | 100 | - | 7% (G1 F0 W0) | 20% (G1 F1 W1) | 0% (G0 F0 W0) | - |
 | True Finale (Ruin): Arceus, Judgment, 7 bars, every lock forced, Giratina-Origin at your side | 100 | - | 13% (G2 F0 W0) | 33% (G2 F1 W2) | 0% (G0 F0 W0) | - |
+
+**The Ruin Route's rows are with its rules on** (Bosses 134, 2026-12-22, night: "dont ease trainers on ruin route"; every
+rule and what a planned team does there: `design/RUIN_ROUTE.md`). Casual has none of the rules. The two typical-team numbers
+left in Chapter 20's Ruin rows are from before them. The early fights with later characters are in `design/EARLY_FACES.md`.
 
 No battle raised an error. One did before this run: every double started with two trainers and no version numbers
 (Ch3's poachers, and the same form at Ch17's barricade, Underveil, the Cragholm mine and two game-over
@@ -246,8 +256,7 @@ hard").
 
 - Won most of the time (70% or more): Corvin, Juno, Odessa, Bastian, Nyx, Celestine; Kestrel K3, K6; Juno J2, J4, on
   Wormwood Lea and in the Hollow Cathedral; Brother Wick; the Loyal Three; Zekrom; the Trio Keepers; Roman (Ch5,
-  Ch15), Vex (Ch6, Ch16), Daro, Hollis and Roman at the siege, Tessa (Ch10), Dr. Solis, Hollis and Magnus, both Ch16
-  pairs, Kael, Yrsa; the two side stories; the rest of Chapters 17–19's story fights and the Grounds Ladder.
+  Ch15), Vex (Ch6, Ch16), Daro, Hollis and Roman at the siege, Tessa (Ch10), Dr. Solis, Hollis and Magnus, Kael, Yrsa; the two side stories; the rest of Chapters 17–19's story fights and the Grounds Ladder.
 - A coin toss (25–69%): Sahar, Brann, Anja, Ilsa, Ysolde; the Mourner, Kestrel K5, K7, K8, K9; Ilana (Ch13); Hollis
   and Roman (Ch15); Kroll and Quent at the Sun Court; Tessa and Mila (Ruin Route); Orin; two of the Arceus routes.
 - Rarely won even prepared (under 25%): **Dorian, Tamsin, Marisol, Rook** (0–7%), **Kaito** 7%, **Magnus** 20%,

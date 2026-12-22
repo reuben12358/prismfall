@@ -4475,3 +4475,48 @@ belong to people who aren't in the new story. Reuben is going through it now. Wa
 
 **6. The plan has 31 tracks from Rejuvenation itself,** and his locked rule of 12-06 bans Rejuvenation's music. Those slots
 need other tracks. Corbeau is GlitchxCity's own remix of a Pokemon theme, so it isn't one of them.
+
+### 29. The Ruin route: nobody holds back, and it needs you (Claude, 2026-12-22, night)
+
+**Reuben:** "dont ease trainers on ruin route, give it ur best attempt at pure bullshit while being lore 'accurate'".
+
+**1. Everybody on the route now fights with the thing that makes them who they are** (Bosses 134; the table is in
+`design/RUIN_ROUTE.md`). Hollis seals the exits. Roman stands in front of whoever is beside him. Tessa has been writing your
+moves down. Mila picks the first one up again. Reid raises whatever you raise. Ilana reads your lead. Harlan's Zygarde puts
+your stats back to nothing. Orin turns the Resonance Dampener on you. I took each from your scripts.
+- **The lines are stand-ins, and they're yours:** `LINES` at the top of `134_Boss_RuinRoute.rb`, one per rule, each said once a
+  battle. Please keep them short and don't let them explain the rule. He wants people to find out.
+- Chapters 19 and 20's pairs are four and four now (they were three and three). Your scenes don't change.
+
+**2. The fights are there. The rest of the route is thin.** It has about 2,000 words of its own, where the same chapters on the
+road to Orin have 6,200. It has no place of its own and nobody else's point of view. Renegade is about ten hours, and he
+wants us past that. From you:
+- a raid for each Plate: somewhere to break into, with a puzzle (I'll prove the puzzles and build the guardian bosses);
+- three playable sections as the people losing to you: Ysolde, Mila, Harlan;
+- the world noticing: empty towns, shut doors, friends who don't answer.
+
+**3. The Wardens' last stands** (Core 038) are on the new story's route, each once that Warden's gym is behind you (Core 078).
+Kestrel, Aurelius, Valen and Kassan are out of them. Magnus and Nyx's opening is a stand-in of mine ("Cogsworth and
+Underveil agree on one thing tonight: you don't leave.").
+
+**4. 482:** the gate's line after the fight said Sovereign Valen remained. It says only the Temple-Arena remains now, in your
+layout and in the spec.
+
+### 30. Later characters, fought early (Claude, 2026-12-22, night)
+
+**Reuben:** "what are your thoughts on 'later characters' cameo-ing early? ... making these characters use lesser pokemon (ex:
+solaris on the mountain in reborn) or we can nerf their teams (like saki's-tag fight in chapter 8 when her gym is much much
+later) / draw upon them for inspiration".
+
+Six optional fights are on the maps, one a chapter at most: `design/EARLY_FACES.md`. Sigrun's one dragon at Gullcry (Ch3),
+Anja melting in Duneholt (Ch5), somebody in the dark in Mirefen (Ch6), Magnus and Bastian against you and Kaito (Ch8),
+Celestine's nursery (Ch10), Harlan's ten percent at Skyreach (Ch11). Each of them remembers it at their gym.
+- **Every line is a stand-in,** on the map (`mapgen/layouts/story_zzz_early_faces.py`) and at the gym (`KNOWS` in
+  `020_Trials_EarlyFaces.rb`). The staging is a sketch too. The doc says what each one wants.
+- **Off screen is all yours:** Ysolde's candles with a name on each, Odessa's letters to people from later chapters, Solis's
+  handwriting before her face.
+- **Please keep Orin's hands empty until Chapter 20.** No Pokémon, no Ball on his belt.
+- Placed on 200, 220, 260, 304, 324 and 561. The layer has to be run again after those maps' layouts.
+- Sahar's Familiar Face waited for Corvin's Badge instead of her own (she is Gym 5 now). Fixed.
+- **An art bug I met on the way: every Sneasel in the game wears its Hisuian form.** `Graphics/Pokemon/Front/SNEASEL.png`, the
+  back and the shiny in the sprite pack are Hisui's drawing (the icon is right). Please replace those three with Johto's.

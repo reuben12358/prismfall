@@ -244,7 +244,7 @@ module Prismfall
 
     def self.run(id, heal_after: true)
       id = id.to_sym
-      g = GAUNTLETS[id]
+      g = for_story(id)                                   # Core 078: the new story leaves the old cast out
       return false if !g
       pbMessage(_INTL("{1}", g[:intro])) if g[:intro]
       g[:bouts].each do |bout|

@@ -424,3 +424,43 @@ events:
     move: fixed
     graphic: {sprite: trainer_ISENMAR_TRENCHER, dir: down}
   story: errands
+- type: event
+  name: RB Early Celestine
+  at: [20, 21]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - '\pf[CELESTINE,neutral]Storyteller: ...and the very small dragon-slayer said, I am not small, I am only far away.'
+    - 'Sled-Child: Do the fight! Do the fight part!'
+    - '\pf[CELESTINE,happy]Storyteller: I can''t do the fight part. I need somebody to be the dragon.'
+    - 'Storyteller: Would you be the dragon? They''re very little. They''ll be careful with you.'
+    - choices: [Be the dragon., Not tonight.]
+      branches:
+      - - if: Prismfall::EarlyFaces.fight(:celestine)
+          then: ['\pf[CELESTINE,happy]Storyteller: And the dragon won! That does happen. It''s a shorter story.', 'Storyteller: Look, they''re not even sad. They
+              think they were brave. They were, you know.']
+          else: ['\pf[CELESTINE,happy]Storyteller: And the dragon lay down in the snow, and everybody clapped.', 'Sled-Child: AGAIN!', 'Storyteller: Not tonight.
+              The dragon''s tired. You were very good.']
+        - tone: [-255, -255, -255, 0, 10]
+        - {wait: 8}
+        - selfswitch: [A, true]
+        - tone: [0, 0, 0, 0, 24]
+      - ['Storyteller: Then I''ll have to be the dragon. I''m a terrible dragon.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: CELESTINE, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 11]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: early_faces

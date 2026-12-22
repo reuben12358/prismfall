@@ -174,7 +174,17 @@ end
  ["R18KAEL", :ASHKAAR_OFFICER, "Ember-Marshal Kael", 0, 17, :GLASS_DUNES, "Ch18 Ember-Marshal Kael (Glass Dunes)"],
  ["R18YRSA", :ISENMAR_OFFICER, "Flood-Marshal Yrsa", 0, 17, :GLASS_DUNES, "Ch18 Flood-Marshal Yrsa (Glass Dunes)"],
  ["R20ORIN", :DIRECTOR_ORIN, "Orin", 1, 18, :PRISM_ARENA, "Ch20 Director Orin (Prism Arena)"],
- ["R20ORIN_R", :DIRECTOR_ORIN, "Orin", 2, 18, :PRISM_ARENA, "Ch20 Director Orin, Ruin Route (Prism Arena)"]
+ ["R20ORIN_R", :DIRECTOR_ORIN, "Orin", 2, 18, :PRISM_ARENA, "Ch20 Director Orin, Ruin Route (Prism Arena)"],
+ ["R17ILA_R", :FIXER_ILANA, "Ilana", 3, 17, :FAIRY_TALE, "Ch17 Ilana on the Cloister steps, Ruin Route (Fairy Tale)"],
+ ["R19JUN_R", :RIVAL_JUNO, "Juno", 8, 18, :MOUNTAIN, "Ch19 Juno at the Eighteen Gates, Ruin Route (Mountain)"],
+ ["R19HAR_R", :CHAMPION_HARLAN, "Harlan", 2, 18, :PRISM_ARENA, "Ch19 Harlan and Zygarde Complete, Ruin Route (Prism Arena)"],
+ # the Wardens' last stands on the Ruin Route (Core 038/078): each bout on its own; in the game they come back to back
+ ["RG1BAS_R", :LEADER_BASTIAN, "Bastian", 96, 13, :DARK_CRYSTAL, "Ruin last stand: Bastian (Dark Crystal)"],
+ ["RG2YSO_R", :LEADER_YSOLDE, "Ysolde", 96, 14, :HOLLOW_CATHEDRAL, "Ruin last stand: Ysolde (Hollow Cathedral; upright here, inverted in the game)"],
+ ["RG4TAM_R", :LEADER_TAMSIN, "Tamsin", 96, 17, :SILKWOOD, "Ruin last stand: Tamsin (Silkwood)"],
+ ["RG4JUN_R", :RIVAL_JUNO, "Juno", 96, 17, :FLOWER_GARDEN, "Ruin last stand: Juno and Ogerpon (Flower Garden)"],
+ ["RG6DOR_R", :LEADER_DORIAN, "Dorian", 96, 18, :GRAND_STAGE, "Ruin last stand: Dorian (Grand Stage)"],
+ ["RG6KAI_R", :LEADER_KAITO, "Kaito", 96, 18, :COLOSSEUM, "Ruin last stand: Kaito, Mega Lucario (Colosseum)"]
 ].each do |key, tt, nm, v, b, field, label|
   WR::FIGHTS[key] = WR4.story(tt, nm, v, b, 0, field, label)
 end
@@ -184,8 +194,24 @@ duo.call("R16ROMTES", [:RIVAL_ROMAN, "Roman", 5, :RIVAL_TESSA, "Tessa", 3], 15, 
 duo.call("R16REIMIL", [:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2], 15, :NEW_MOON, "Ch16 Reid and Mila (New Moon, double)")
 duo.call("R20TESMIL", [:RIVAL_TESSA, "Tessa", 4, :RIVAL_MILA, "Mila", 4], 18, :PRISM_ARENA, "Ch20 Ruin Route: Tessa and Mila (Prism Arena, double)")
 duo.call("R20REIROM", [:RIVAL_REID, "Reid", 6, :RIVAL_ROMAN, "Roman", 6], 18, :PRISM_ARENA, "Ch20 Ruin Route: Reid and Roman (Prism Arena, double)")
+duo.call("R19HOLAST_R", [:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2], 18, :MOUNTAIN, "Ch19 Hollis and Astrid at the Eighteen Gates, Ruin Route (Mountain, double)")
 WR::FIGHTS["R20TAG"] = WR4.tag(:RIVAL_REID, "Reid", 98, [:DOCTOR_SOLIS, "Dr. Solis", 2, :FIXER_ILANA, "Ilana", 4], 18, 0,
                                :PRISM_ARENA, "Ch20 the tag battle: Reid beside you vs Dr. Solis and Ilana (Prism Arena)")
+
+# Early Faces (Trials 020, 2026-12-22): later characters fought early, all optional. Ch3's is one dragon far over the
+# team's level and is meant to be lost; the tag has Kaito beside you.
+def pbReceiveItem(_item, *_a); return true; end     # their parting gifts: nothing to show here
+WR::FIGHTS["EF_SIGRUN"] = { :label => "Ch3 Sigrun on the Gullcry cliffs (one Salamence, Lv 50; team at 34)", :lvcap => 35, :cap => 34, :badges => 2,
+                            :size => 6, :pool => :rb3, :bag => :rg3, :stage => 1, :start => proc { Prismfall::EarlyFaces.fight(:sigrun) } }
+[["EF_ANJA", :anja, 4, :DESERT, "Ch5 Anja in Duneholt, melting (Desert)"],
+ ["EF_NYX", :nyx, 5, :NEW_MOON, "Ch6 Somebody in the Dark, Mirefen (New Moon)"],
+ ["EF_STONE", :stonework, 7, :COLOSSEUM, "Ch8 Magnus and Bastian, Kaito beside you (Colosseum, tag)"],
+ ["EF_CELEST", :celestine, 9, :FAIRY_TALE, "Ch10 Celestine's story (Fairy Tale)"],
+ ["EF_HARLAN", :harlan, 10, nil, "Ch11 Harlan's Zygarde at ten percent"]
+].each do |key, id, b, field, label|
+  WR::FIGHTS[key] = { :label => label, :cap => 0, :badges => b, :size => 6, :field => field, :r4 => true, :double => id == :stonework,
+                      :foe => proc { [*Prismfall::EarlyFaces::FIGHTS[id][:foes][0], 5] }, :start => proc { Prismfall::EarlyFaces.fight(id) } }
+end
 
 # Ordinary road trainers (2026-12-18). The fought walk of Acts II-III (020_RealBattles.rb) lost 52% of its first tries
 # against the ordinary trainers of the Snowy Mountain roads and 0-7% on most other fields, with the party above them

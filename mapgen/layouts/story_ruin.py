@@ -448,7 +448,7 @@ def apply():
                     'commands': [
                         {'script': (
                             'if Prismfall.ruin_gauntlet_done?(:RG6_EIGHTEEN_GATES)\n'
-                            '  pbMessage(_INTL("The Eighteen Gates stand silent. Only the Temple-Arena and Sovereign Valen remain."))\n'
+                            '  pbMessage(_INTL("The Eighteen Gates stand silent. Only the Temple-Arena remains."))\n'
                             'else\n'
                             '  pfm_cutscene(:RUIN_CH20_KESTREL_STAND)\n'
                             '  pf_ruin_gauntlet(:RG6_EIGHTEEN_GATES)\n'

@@ -442,6 +442,7 @@ GameData::Trainer.each do |t|
   next if t.trainer_type.to_s !~ important || t.trainer_type.to_s =~ /[a-z]/   # Prismfall's types only (not the base kit's)
   base = t.version % 100
   mode = t.version / 100
+  next if base == 5 && defined?(Prismfall::EarlyFaces) && Prismfall::EarlyFaces::FIGHTS.values.any? { |f| (f[:foes] + [f[:partner]]).include?([t.trainer_type, t.real_name]) }   # the wrong team, on purpose (EARLY_FACES.md)
   ace = t.pokemon.map { |p| p[:level] }.max || 0
   ace_std = (GameData::Trainer.try_get(t.trainer_type, t.real_name, base) || t).pokemon.map { |p| p[:level] }.max || ace
   st = t.pokemon.select { |p| p[:item] && GameData::Item.get(p[:item]).is_mega_stone? }

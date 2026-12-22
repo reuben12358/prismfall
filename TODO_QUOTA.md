@@ -12,6 +12,13 @@
   four played game overs restored and `pf_warn` off (`story_gameovers.py`); every story layer re-run and in step with the
   specs; the Beauty Contest live. **(Gemini)** slices in the play build, the info screen's look (REVIEW 27).
 
+- [ ] **The Ruin route past Renegade's ten hours** (Reuben, 2026-12-22; `design/RUIN_ROUTE.md`). Done: counted and measured;
+  the old story's leftovers off it; the Wardens' last stands on it; nobody holds back (Bosses 134: a rule from the story for
+  everybody, Hard teams and Hard's thinking on Standard, four and four in Ch19-20). Next, Claude: six guardian bosses,
+  patrols. **(Gemini)** raids, three playable sections, the world noticing, the lines in Bosses 134 (REVIEW 29).
+- [x] **Later characters, fought early** (Reuben, 2026-12-22; `design/EARLY_FACES.md`, Trials 020): six optional fights in
+  Ch3, 5, 6, 8, 10 and 11. **(Gemini)** lines, staging, and the off-screen ones (REVIEW 30).
+
 ## 0. Reuben's twelve (2026-12-19)
 
 Split in `gemini_recommends/REVIEW.md` (2026-12-19, afternoon).
@@ -106,6 +113,8 @@ replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over la
 - [x] The cut-over (Reuben, 2026-12-22: "new game needs to be on new story!"): New Game turns S195 on (`NEW_GAME` in
   Core 053). Saves already begun keep the old story, so its events stay in the map files. All 73 checks run on the new
   story now, and a New Game was walked in the real engine with nothing set by hand. **(Gemini)** the play build.
+- [ ] Cap Lock's side quests still carry the old story's chapter numbers (`:chapter`). The gyms come in the same order, so
+  the caps should be the same; check them against the new chapters.
 - [x] Act I difficulty, every battle fought (Reuben, 2026-12-16): `RB_REAL=1` on the walker
   (`rb_ch1/020_RealBattles.rb`) and `RG1`–`RG4` in the win-rate test (`winrates_reboot.rb`). Results and changes:
   `design/ACT1_DIFFICULTY.md`. Done: the Exp. All from Larch, Reid's Lv 5 Ember off on Standard, the Saltmere road's

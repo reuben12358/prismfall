@@ -49,7 +49,7 @@ module Prismfall
                    "Wind's coming round from the north. Everything's late when it does that."],
         :again => "Nothing for you today.",
         :knows => "Ebbmouth docks. I said you had a face for letters. Today's says the wind's against you." },
-      :sahar     => { :trainer => [:LEADER_SAHAR, "Sahar"], :gym => 6, :map => 167, :npc => "Scholar",
+      :sahar     => { :trainer => [:LEADER_SAHAR, "Sahar"], :gym => 5, :map => 167, :npc => "Scholar",
         :first => ["These marks on the mill-stone aren't mason's marks. They're older than the mill. Older than the quay.",
                    "Someone sealed a lot of old words away once. A few of them washed up here."],
         :again => "Don't tell anyone you saw me copying them.",

@@ -875,3 +875,74 @@ events:
     cond:
       var: [STORY_CHAPTER, 3]
   story: optional_areas
+- type: event
+  name: RB Early Sigrun
+  at: [51, 55]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/SALAMENCE}
+    - '\pf[SIGRUN,neutral]Dragon Rider: Slowly. She doesn''t mind people. She minds people who hurry.'
+    - 'Dragon Rider: She''s been taking the Kilowattrel off these cliffs, one a day. Somebody down there will complain soon.'
+    - '\pf[SIGRUN,serious]Dragon Rider: You''re looking at her the way she looks at them.'
+    - choices: [Step closer., Back away.]
+      branches:
+      - - if: Prismfall::EarlyFaces.fight(:sigrun)
+          then: ['\pf[SIGRUN,surprised]Dragon Rider: ...', 'Dragon Rider: Do you know how many people have put her on the ground?', 'Dragon Rider: No. You wouldn''t.
+              Neither would they. There aren''t any.']
+          else:
+          - if: Prismfall::EarlyFaces.result(:sigrun) == :marked
+            then: ['\pf[SIGRUN,happy]Dragon Rider: Look at that. You marked her.', 'Dragon Rider: She''ll wear it for years. Keep the fang, she sheds them. Come north
+                when you''ve grown.']
+            else: ['\pf[SIGRUN,neutral]Dragon Rider: She liked that. She doesn''t bring people back in one piece when she doesn''t.', 'Dragon Rider: Grow. Then come
+                north until there isn''t any more north.']
+        - tone: [-255, -255, -255, 0, 10]
+        - {wait: 8}
+        - selfswitch: [A, true]
+        - {script: 'Prismfall::EarlyFaces.gone("RB Early Salamence")'}
+        - tone: [0, 0, 0, 0, 24]
+      - ['Dragon Rider: Good. That''s the first thing I''d teach you.']
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: SIGRUN, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 3]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 5]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: early_faces
+- type: event
+  name: RB Early Salamence
+  at: [53, 55]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/SALAMENCE}
+    - It looks at you, then at the gulls, then at you.
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/SALAMENCE, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 3]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 5]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: early_faces
