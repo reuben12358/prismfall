@@ -61,6 +61,18 @@ module Prismfall
       "Battle - Boss"           => "Battle Elite",
       "Battle - Legendary"      => "Battle Elite",
       "Battle - Trainer"        => "Battle trainer",
+      "Battle - Nyx"            => "Battle Gym Leader",
+      "Battle - Reid"           => "Battle - Kestrel",      # GlitchxCity's Silver v.II: in the game, and free now
+      "Battle - Tessa"          => "Battle Elite",
+      "Battle - Mila"           => "Battle Elite",
+      "Battle - Roman"          => "Battle Elite",
+      "Battle - Ilana"          => "Battle Elite",
+      "Battle - Vex"            => "Battle Elite",
+      "Battle - Hollis"         => "Battle Elite",
+      "Battle - Solis"          => "Battle Elite",
+      "Battle - Astrid"         => "Battle Elite",
+      "Battle - Orin"           => "Battle Champion",
+      "Battle - Harlan"         => "Battle Champion",
       "Battle - Wild"           => "Battle wild",
       "Victory - Sovereign"     => "B2W2 214 PWT Victor!",
       "Victory - Festival"      => "B2W2 213 Winning in the PWT!",
@@ -120,6 +132,28 @@ module Prismfall
       return (fb && exists?("BGM", fb)) ? fb : nil
     end
 
+    # Every ordinary trainer's fight ("Battle trainer", the engine's last resort and 14 types' own choice) plays the
+    # "Battle - Trainer" slot once its file is in: GlitchxCity's Corbeau remix (Reuben, 2026-12-22).
+    GENERIC_TRAINER = "Battle trainer"
+    TRAINER_THEME = "Audio/BGM/Battle - Trainer.ogg"      # the mastered file, not the slot's MIDI stand-in
+
+    # On disk, or inside the browser version's archive (mkxp-z's own check sees both).
+    def trainer_theme_in?
+      return true if pbRgssExists?(TRAINER_THEME)
+      return System.respond_to?(:file_exist?) && System.file_exist?(TRAINER_THEME)
+    rescue StandardError
+      return false
+    end
+
+    def trainer_theme(audio)
+      name = (audio.is_a?(String)) ? audio : audio&.name
+      return audio if name != GENERIC_TRAINER || !trainer_theme_in?
+      return "Battle - Trainer" if audio.is_a?(String)
+      ret = audio.clone
+      ret.name = "Battle - Trainer"
+      return ret
+    end
+
     # audio: a String or RPG::AudioFile from one of the battle BGM getters.
     # Returns it untouched when its file exists; otherwise the stock stand-in
     # (same volume / pitch), or the original if there is no stand-in.
@@ -149,12 +183,12 @@ end
 if defined?(pbGetTrainerBattleBGM) && !defined?(prismfall_audio_pbGetTrainerBattleBGM)
   alias prismfall_audio_pbGetTrainerBattleBGM pbGetTrainerBattleBGM
   def pbGetTrainerBattleBGM(trainer)
-    return Prismfall::AudioCue.installed(prismfall_audio_pbGetTrainerBattleBGM(trainer))
+    return Prismfall::AudioCue.trainer_theme(Prismfall::AudioCue.installed(prismfall_audio_pbGetTrainerBattleBGM(trainer)))
   end
 
   alias prismfall_audio_pbGetTrainerBattleBGMFromType pbGetTrainerBattleBGMFromType
   def pbGetTrainerBattleBGMFromType(trainertype)
-    return Prismfall::AudioCue.installed(prismfall_audio_pbGetTrainerBattleBGMFromType(trainertype))
+    return Prismfall::AudioCue.trainer_theme(Prismfall::AudioCue.installed(prismfall_audio_pbGetTrainerBattleBGMFromType(trainertype)))
   end
 
   alias prismfall_audio_pbGetTrainerVictoryBGM pbGetTrainerVictoryBGM

@@ -27,7 +27,7 @@ Consolidated from direct user feedback across the entire Prismfall build (~356 s
 | **Title Screens (`LOCKED`)** | Signed-off Dynamic Act-Reactive Title Screens (`223_locked_dynamic_title_screens_proof.png`). |
 | **Dorian Ace (`LOCKED`)** | Locked **Meloetta** ace (`Smeargle, Chatot, Hisuian Zorua, Meloetta`). |
 | **Gilded King (`LOCKED`)** | Path B **Gilded King Aurelius** (personality-driven sovereign, Gilgamesh poise, NO Gate-of-Babylon portals; internal IDs `GILDED_AURELIUS` / `AURELIUS`). |
-| **Music Picks (`LOCKED`)** | Corbeau → Nyx; Iris → Festival; `youtu.be/AFCUES5rr8I` → Brinecut/Gullcry Caves; Dorian baroque strings; Blue Archive *Unwelcome School* for peak comedy chaos; *Out of My Hands*. |
+| **Music Picks (`LOCKED`)** | Corbeau (GlitchxCity) → **every ordinary trainer battle** (Reuben, 2026-12-22; no longer Nyx, who needs a new theme); Iris → Festival; `youtu.be/AFCUES5rr8I` → Brinecut/Gullcry Caves; Dorian baroque strings; Blue Archive *Unwelcome School* for peak comedy chaos; *Out of My Hands*. |
 | **Difficulty Philosophy (`LOCKED`)** | **Hard bosses are hard on purpose** (Groudon, Giratina, Zekrom, Kyogre, Arceus, Champion Harlan, Corvin, Magnus, Sigrun). Casual bosses keep their full teams and are eased by level; Standard & Hard remain punishing Reborn/Rejuv-tier puzzles. |
 | **No Main-Story Legendaries (`LOCKED`)** | Zero legendary/mythical/UB/Paradox captures before postgame (`S160`). Type: Null promised (delivered postgame); Ogerpon stays a story partner, never party. |
 

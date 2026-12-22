@@ -129,7 +129,7 @@ Name = Shadow Broker
 Gender = Female
 BaseMoney = 100
 SkillLevel = 100
-BattleBGM = Battle - Warden
+BattleBGM = Battle - Nyx
 VictoryBGM = Battle victory leader
 #-------------------------------
 [LEADER_CELESTINE]
@@ -775,54 +775,63 @@ Name = Rival
 Gender = Male
 BaseMoney = 60
 SkillLevel = 100
+BattleBGM = Battle - Reid
 #-------------------------------
 [RIVAL_TESSA]
 Name = Rival
 Gender = Female
 BaseMoney = 60
 SkillLevel = 100
+BattleBGM = Battle - Tessa
 #-------------------------------
 [RIVAL_MILA]
 Name = Rival
 Gender = Female
 BaseMoney = 60
 SkillLevel = 100
+BattleBGM = Battle - Mila
 #-------------------------------
 [RIVAL_ROMAN]
 Name = Rival
 Gender = Male
 BaseMoney = 80
 SkillLevel = 100
+BattleBGM = Battle - Roman
 #-------------------------------
 [FIXER_ILANA]
 Name = Fixer
 Gender = Female
 BaseMoney = 100
 SkillLevel = 100
+BattleBGM = Battle - Ilana
 #-------------------------------
 [FIXER_VEX]
 Name = Fixer
 Gender = Male
 BaseMoney = 80
 SkillLevel = 100
+BattleBGM = Battle - Vex
 #-------------------------------
 [COMMANDER_HOLLIS]
 Name = Commander
 Gender = Male
 BaseMoney = 120
 SkillLevel = 100
+BattleBGM = Battle - Hollis
 #-------------------------------
 [DOCTOR_SOLIS]
 Name = Dr.
 Gender = Female
 BaseMoney = 120
 SkillLevel = 100
+BattleBGM = Battle - Solis
 #-------------------------------
 [DIRECTOR_ORIN]
 Name = Director
 Gender = Male
 BaseMoney = 150
 SkillLevel = 100
+BattleBGM = Battle - Orin
 #-------------------------------
 [RADICAL_DARO]
 Name = Ashkaar Radical
@@ -841,12 +850,14 @@ Name = Shield-Captain
 Gender = Female
 BaseMoney = 120
 SkillLevel = 100
+BattleBGM = Battle - Astrid
 #-------------------------------
 [CHAMPION_HARLAN]
 Name = Champion
 Gender = Male
 BaseMoney = 200
 SkillLevel = 100
+BattleBGM = Battle - Harlan
 #-------------------------------
 # The Eighteen (Bosses 122): Arceus through six Plates at a time. "Arceus of the Tide sent out Arceus!"
 [ARCEUS_CHORUS]

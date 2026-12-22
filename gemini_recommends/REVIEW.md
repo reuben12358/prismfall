@@ -4444,3 +4444,34 @@ asked on 12-19.
 the next re-run would have undone them. I moved them into the layers.
 
 **The Beauty Contest is live:** `:stub` is off, and `run_beauty_contest.rb` checks that it stays off.
+
+---
+
+### 28. New Game starts the new story; Corbeau is the trainer theme (Claude, 2026-12-22, night)
+
+**1. Reuben: "new game needs to be on new story!"** It is, from `39ee26e5` on. **Please sync `prismfall-play` soon.** Until
+you do, everybody who starts a game in the browser gets the old story. Saves already begun keep theirs.
+
+**2. LOCK (Reuben): GlitchxCity's Corbeau remix is the battle theme of every ordinary trainer.** His words: "put corbeau as
+the trainer battle, nyx is a 1 off battle and i dont want the banger theme to be wasted on a 1 off battle".
+- The track: https://soundcloud.com/glitchxcity/pokemon-legends-z-a-corbeau-battle-theme-remix
+- **What you do:** master it with a clean loop and save it as `Audio/BGM/Battle - Trainer.ogg`. That's all. Every trainer
+  without a theme of their own plays it as soon as the file is there (Core 031). It isn't in the repo yet.
+- One track for the whole game, early and late: the plan's slots 90 and 91 are both this now.
+- It plays hundreds of times, so please make the first ten seconds and the loop point the best part of the job.
+
+**3. Nyx needs a new one.** My suggestion for Reuben to hear: GlitchxCity's **Rogue Mega Darkrai** remix (Legends Z-A). Her
+gym is the New Moon field, and Darkrai is the new moon. Please send him that and one other of your choice.
+
+**4. The new cast had no battle themes at all.** Harlan and Orin would have played the trainer theme. Each has a slot now, with
+a stock track until yours is in: `Battle - Reid`, `Tessa`, `Mila`, `Roman`, `Ilana`, `Vex`, `Hollis`, `Solis`, `Astrid`, `Orin`,
+`Harlan`, `Nyx`. Reid plays the Silver v.II remix you mastered for Kestrel: it was in the game and nobody used it any more.
+To audition for the rest, all GlitchxCity: Marnie (Tessa), Nemona (Mila), Guzma (Roman), Jacinthe (Ilana), Team Flare
+Nouveau (Vex and the Directorate's grunts), Colress (Solis), L (Orin), Cynthia (Harlan), and Zygarde for Harlan on the Ruin
+route. Reuben hasn't heard these for these characters yet: send him an audition page before you lock any.
+
+**5. The anime walk-in list (`2026-11-23_anime-ost-situational-bgm`) was written for the old cast.** Most of its walk-ins
+belong to people who aren't in the new story. Reuben is going through it now. Wait for his picks.
+
+**6. The plan has 31 tracks from Rejuvenation itself,** and his locked rule of 12-06 bans Rejuvenation's music. Those slots
+need other tracks. Corbeau is GlitchxCity's own remix of a Pokemon theme, so it isn't one of them.

@@ -20,7 +20,7 @@
    - **Zero Toby Fox Chiptune:** Removed all Undertale/Deltarune chiptune picks so every non-Pokémon track matches modern Rejuvenation/orchestral-electronic production value.
    - **Real *Pokémon Rejuvenation* Catalog by Zumi (`23` tracks) & CatchDalgo (`18` tracks) + GlitchxCity (`8` Rejuv + `23` Remixes):** Features *Battle of the Soul (ft. CatchDalgo)*, *Geara & Zetta*, *Griselda*, *Madame X Duel*, *World Shatterer*, *Music: Purgatorium*, *VS! Master of Nightmares*, *Inconsistent_sea (VS! Eizen)*, *Xenpurgis [Körper & Augen Finale]*, *ARCHETYPE*, *Angie's Manor*, *Nightmare Realm*, *Ana's Lament*, *Of Beasts and Kingdoms*, *Leader Angie*, *Crescent*, and more!
    - **4 Creator-Locked Placements:**
-     - **GlitchxCity — *Corbeau Battle Theme (Remix)*** → **`Battle - Warden Nyx` (`LEADER_NYX`, Gym 16 Underveil `:NEW_MOON`)**
+     - **GlitchxCity — *Corbeau Battle Theme (Remix)*** → **`Battle - Trainer`: every ordinary trainer in the game** (Reuben, 2026-12-22; it was Warden Nyx's)
      - **GlitchxCity — *Champion Iris Battle Theme (Remix)*** → **`Battle - Festival Final` (Crownhaven Prism Arena)**
      - **Blue Archive — *Unwelcome School*** → **`Mood - Comedy / Team Compost Chaos` (`story/15_COMEDY.md`)**
      - **Punishing: Gray Raven — *Out of My Hands*** → **`Battle - Aurelian Voss` (`MERIDIAN_VOSS`, ear-verified 0 vocals)**
@@ -163,7 +163,7 @@
 |---:|---|---|---|---|
 | 88 | Battle — Wild Encounter (Early / Mid) | Pokémon Red and Blue — Wild Battle Theme (Remix) (2026, [YouTube](https://www.youtube.com/watch?v=mVPkrTapziE)) ✔ | GlitchxCity | Pokémon Remix (Locked — Reuben 2026-12-19) |
 | 89 | Battle — Bleed & Rift Wild Encounter (Late / Antumbra) | Battle! Wild Theta Pokémon | CatchDalgo | Rejuv / CatchDalgo |
-| 90 | Battle — Trainer (Early & Mid — Elowen to Nadir) | Pokémon Diamond & Pearl — Trainer Battle Theme (Remix) | GlitchxCity | Pokémon Remix |
+| 90 | Battle — Trainer (every ordinary trainer) ★ LOCKED (Reuben, 2026-12-22) | Pokémon Legends: Z-A — Corbeau Battle Theme (Remix), soundcloud.com/glitchxcity/pokemon-legends-z-a-corbeau-battle-theme-remix | GlitchxCity | Pokémon Remix |
 | 91 | Battle — Trainer (Late / Act III+ — Ashkaar & Antumbra) | Pokémon Legends: Z-A — Battle! Trainer (Remix) | CatchDalgo | Rejuv / CatchDalgo |
 | 92 | Battle — Ace Trainer & Kingdom Trial Duelist | Pokémon Espionage — Battle! Frontier Brain Tucker (Remix) | CatchDalgo | Rejuv / CatchDalgo |
 | 93 | Battle — Tag & Multi-Partner Battle (Ch9 / Ch17 / Finale) | Pokémon Rejuvenation — Battle: Geara & Zetta | CatchDalgo | Rejuv / CatchDalgo |
@@ -182,7 +182,7 @@
 ### Signature Wardens (18 tracks — ALL 18/18 Wardens Covered!)
 | # | Slot | Track | Artist | Style |
 |---:|---|---|---|---|
-| 2 | Battle — Warden Nyx (LEADER_NYX, Gym 16 Underveil :NEW_MOON) ★ | Pokémon Legends: Z-A — Corbeau Battle Theme (Remix) | GlitchxCity | Pokémon Remix |
+| 2 | Battle — Warden Nyx (LEADER_NYX, Gym 16 Underveil :NEW_MOON) | open; suggested: Pokémon Legends: Z-A — Rogue Mega Darkrai Battle Theme (Remix) | GlitchxCity | Pokémon Remix |
 | 101 | Battle — Warden Dorian (Gym 1 Saltmere :GRAND_STAGE) | Subcon's Royal Waltz (Your Contract Has Expired Remix) | Zumi (Honnojis) | Rejuv / Zumi |
 | 140 | Battle — Warden Tamsin (Gym 2 Briarwick :SILKWOOD) | Hollow Knight OST — Hive Knight | Christopher Larkin | Non-PKMN RPG |
 | 141 | Battle — Warden Marisol (Gym 3 Ebbmouth :WATER_SURFACE) | Octopath Traveler II OST — Battle on the Sea | Yasunori Nishiki | Non-PKMN RPG |
