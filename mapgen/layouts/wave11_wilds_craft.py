@@ -2289,6 +2289,8 @@ def build_570():
             return TL
         if x <= 35:
             return NL
+        if x >= 54:
+            return EL
         return EL + (1 if vnoise(x, 0, 3, 5.0) > 0.6 else 0)
 
     for x in range(W):
@@ -2394,8 +2396,8 @@ def build_570():
     for dx, dy in ((5, 9), (19, 21), (40, 21), (48, 21), (6, 34), (55, 34), (16, 34), (39, 34), (48, 34)):
         doorstep(m, (dx, dy))
 
-    # East palisade along x=58 (leaving East Gate y=21..26 cleanly open!)
-    for y in range(7, 40):
+    # East palisade along x=58 starting cleanly at y=9 below the NE cliff face (leaving East Gate y=21..26 open!)
+    for y in range(9, 40):
         if not (21 <= y <= 26) and m.cls[y, 58] in '.T' and m.ht[y, 58] == 0 and not m.taken[y, 58]:
             m.stamp('fw_pal_v', 58, y, mark='B')
 

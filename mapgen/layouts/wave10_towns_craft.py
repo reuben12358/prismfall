@@ -1720,12 +1720,16 @@ def enhance_lumen_180_post(m):
         # Meridian Spire Gala Carpet & Entrance
         (85, 13), (82, 16), (88, 16), (82, 24), (88, 24), (85, 29),
         # Gym Square & Market Street Landmarks (PC, Arcade, Cycles, Lab, West Gate)
-        (14, 23), (13, 26), (25, 46), (40, 46), (53, 46), (5, 57), (25, 57),
+        (14, 23), (13, 26), (40, 46), (53, 46), (5, 57), (25, 57),
         # East Lowlight Stairs & Terrace + Nadir Abyss warm under-glow!
         (89, 47), (86, 55), (93, 55), (14, 65), (36, 65), (58, 65), (80, 65), (94, 22),
     ]
     add_warm_glows(m, glow_pts)
     add_water_glints(m, water_cls='w', seed=180, density=0.06)
+    # Clean live-engine defects spotted in 445f8e2: stray L2 bulb 25785 at PC doorstep (25,46) & stray dark shadow tile at (53,28)
+    m.L[2, 46, 25] = 0
+    m.L[0, 28, 53] = p1
+    m.L[1, 28, 53] = 0
 
 
 # ================================================================================================
