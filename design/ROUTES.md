@@ -136,6 +136,8 @@ No shared pier. The post-game *is* the ending.
   choices.
 - Today's Acts IV and V are closest to the Open Sky, so they become its base. If the other two each rewrite about half, that's about
   100,000 characters each. It's Gemini's writing, and it's a lot. The maps, the Gyms and the big fights are shared.
+- One cheap thing worth taking from Reborn: **who talks to you after each post-game quest** changes with the route. Orin with his list, Harlan with a
+  name he's trying to hold on to, Mila writing from wherever her town is now. Same quests, another ending every time.
 - New for me: the gate, two forks, three last fights instead of one, the changed Festival ends, the post-game states, and tests that walk all
   three.
 - Three endings' worth of text on 491 goes.
@@ -152,6 +154,9 @@ No shared pier. The post-game *is* the ending.
 
 - **Mila's ending could look like the good one.** Everyone lives. It only works if losing the towns really hurts, on screen, with people we know.
 - **Being forgotten could annoy people** as much as it moves them. It has to be the first line of a conversation, never a locked door.
+- **Reborn has been there.** Its hidden ending costs Anna the same thing: she saves everyone, and hardly anybody remembers her. If ours is only
+  "somebody is forgotten", it's a copy. What makes it ours is that it's **you**, that it's a job and not an accident, and that
+  the Pokémon still know. If that isn't enough of a difference for Reuben, the Vigil needs another price.
 - **"No more are born" is sad in a quiet way.** If the last nest under the Great Tree isn't a great scene, the Open Sky has no heart.
 - **Four last enemies are four boss fights to balance.** Arceus and Orin exist. Roman as a last boss doesn't.
 

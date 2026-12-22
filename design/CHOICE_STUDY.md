@@ -43,6 +43,13 @@ What was read, and how much of it: `READING_LEDGER.md`. What it means for us: `R
   him. You can pet it, and it tries harder.
 - **How much it is.** The text that depends on a deed comes to about 392,000 characters. About 300 friendship points are handed out and
   only 44 scenes look at them. What you did counts. Points are flavour.
+- **The post-game has another narrator.** In the ordinary route the villain talks to you after every quest, bored and needling, and slowly
+  grows a conscience. In the hidden one it's the girl who saved everybody, cheerful at first, then slipping, until she decides
+  the villain is you. Same quests, same bosses, another voice over all of it.
+- **The hidden ending's price is being forgotten.** She wins and falls out of the world. Her post at the League is empty and there's no
+  record of who had it. A friend says he was just looking for someone and can't think who.
+- **It asks the player about Pokémon.** Lin wants to know how many you've caught just to leave in a box, and won't open the door until you let
+  some go.
 - **Where it's weak:** the announcer jokes through the saddest matches, and the best ending can be lost by one silent choice in
   Episode 5.
 
