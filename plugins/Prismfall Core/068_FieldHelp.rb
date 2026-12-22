@@ -198,7 +198,7 @@ def pf_field_hire_flight(price)
 end
 
 #-------------------------------------------------------------------------------
-# With Field help set to At once, walking into surfable water starts surfing (design/QOL_RESEARCH.md 3): the bump is
+# With Field help set to At once, walking into surfable water starts surfing (design/QOL_RESEARCH.md): the bump is
 # noted, and the next frame on the map calls pbSurf, which asks nothing at once and does nothing if no one (party or
 # licensed guild) can surf there yet.
 #-------------------------------------------------------------------------------
@@ -236,3 +236,29 @@ class Game_Player
 end
 
 EventHandlers.add(:on_frame_update, :pf_bump_surf, proc { Prismfall::FieldHelp.bump_surf_run })
+
+#-------------------------------------------------------------------------------
+# Wild Pokémon keep clear of a guild's working Pokémon: while one carries you over water (nobody in the party knows
+# Surf), half as many attack (Sun and Moon does the same for its Ride Pokémon; design/QOL_RESEARCH.md).
+#-------------------------------------------------------------------------------
+module Prismfall
+  module FieldHelp
+    def self.guild_ride?
+      return false if !$PokemonGlobal || !($PokemonGlobal.surfing || $PokemonGlobal.diving)
+      return $player.pf_fh_get_pokemon_with_move($PokemonGlobal.diving ? :DIVE : :SURF).nil?
+    end
+  end
+end
+
+class PokemonEncounters
+  alias pf_fh_encounter_triggered? encounter_triggered? unless method_defined?(:pf_fh_encounter_triggered?)
+  def encounter_triggered?(enc_type, *args)
+    return pf_fh_encounter_triggered?(enc_type, *args) if $PokemonMap.lower_encounter_rate || !Prismfall::FieldHelp.guild_ride?
+    begin
+      $PokemonMap.lower_encounter_rate = true      # the White Flute's own rule, for this step
+      return pf_fh_encounter_triggered?(enc_type, *args)
+    ensure
+      $PokemonMap.lower_encounter_rate = false
+    end
+  end
+end

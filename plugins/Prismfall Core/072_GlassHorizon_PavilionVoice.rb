@@ -38,7 +38,7 @@ module Prismfall
       :mode_boss_rush =>
         "Sovereign Boss Rush: Face every Pavilion Boss you have unlocked back-to-back with no rest between bouts except our Pavilion healers.",
       :boss_incoming =>
-        "Steward: Bout {1} of the circuit! The pavilion chimes ring for Boss #{2}: {3}!",
+        "Steward: Bout {1} of the circuit! The pavilion chimes ring for Boss {2}: {3}!",
       :bp_exchange =>
         "Quartermaster: Welcome to the Pavilion BP Counter! You hold {1} BP. Trade for Mints, Bottle Caps, Ability Patches, or competitive gear.",
       :ribbon_ceremony => [
@@ -77,7 +77,7 @@ module Prismfall
       },
       :NYX => {
         :title => "Nyx's Moon Veil",
-        :blurb => "Dark and Ghost trickery exploiting status, Pursuit traps, and shadow-cloaked priority."
+        :blurb => "Dark and Ghost trickery exploiting status, Taunt traps, and shadow-cloaked priority."
       },
       :SHELLY => {
         :title => "Shelly's Web Swarm",

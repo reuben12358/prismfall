@@ -200,16 +200,14 @@ module Prismfall
     }.freeze
 
     class << self
+      # A port opens once the player has got there on their own feet. Not by badge count: with Badge 5 the ferry
+      # would otherwise land them in Mirefen before Chapter 6's road, and with Badge 2 in Ebbmouth (Claude, REVIEW 26).
       def port_unlocked?(port_id)
         port = FERRY_PORTS[port_id]
         return false if !port
         return true if port[:min_badge] <= 0
-        badges = ($player && $player.respond_to?(:badge_count)) ? $player.badge_count : 0
-        return true if badges >= port[:min_badge]
-        visited = ($PokemonGlobal && $PokemonGlobal.respond_to?(:visitedMaps)) ? $PokemonGlobal.visitedMaps : nil
+        visited = $PokemonGlobal ? $PokemonGlobal.visitedMaps : nil
         return !!(visited && port[:seen_maps].any? { |mid| visited[mid] })
-      rescue StandardError
-        false
       end
 
       def licence_status_line(move)

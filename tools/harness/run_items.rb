@@ -244,6 +244,65 @@ check("Options has Speed-up, and timed choices are wrapped", enum_has(:options_m
       Prismfall::TimedPrompt.respond_to?(:pf_gs_ask))
 $PokemonSystem.pf_speed_up = 1
 
+#--- fewer wild battles on a guild's Pokémon -----------------------------------------------------------------------------
+seen = []
+class PokemonEncounters
+  alias pf_test_real pf_fh_encounter_triggered?
+  def pf_fh_encounter_triggered?(*_a); $seen_flag << ($PokemonMap.lower_encounter_rate ? true : false); true; end
+end
+$seen_flag = seen
+enc = PokemonEncounters.new
+$PokemonGlobal.surfing = true
+$PokemonMap.lower_encounter_rate = false
+party = $player.party
+$player.party = [Pokemon.new(:LILLIPUP, 20)]
+enc.encounter_triggered?(:Water)
+after = $PokemonMap.lower_encounter_rate
+own = Pokemon.new(:LAPRAS, 40); own.learn_move(:SURF)
+$player.party = [own]
+enc.encounter_triggered?(:Water)
+$PokemonGlobal.surfing = false
+$player.party = [Pokemon.new(:LILLIPUP, 20)]
+enc.encounter_triggered?(:Land)
+check("on a guild's Pokémon the White Flute's rate, for that step only; on your own, or on foot, the usual one",
+      seen == [true, false, false] && !after, [seen, after].inspect)
+class PokemonEncounters; alias pf_fh_encounter_triggered? pf_test_real; end
+$player.party = party
+
+#--- party shortcuts --------------------------------------------------------------------------------------------------------
+class PokemonParty_Scene
+  attr_accessor :party, :activecmd
+  def pf_keys_update; end
+  def pbSetHelpText(_t); end
+  def pbSummary(i, *_a); $keys_log << [:summary, i]; yield if block_given?; end
+end
+$keys_log = []
+$key_down = nil
+module Input
+  class << self
+    alias pf_test_trigger? trigger?
+    def trigger?(k); return k == $key_down if $key_down; return pf_test_trigger?(k); end
+  end
+end
+sc = PokemonParty_Scene.allocate
+sc.party = [Pokemon.new(:LILLIPUP, 20), Pokemon.new(:LAPRAS, 40)]
+sc.activecmd = 1
+sc.pf_screen = Struct.new(:scene).new(sc)
+item_hash = nil
+MenuHandlers.each(:party_menu) { |o, h, *_r| item_hash = h if o == :item }
+real_item = item_hash["effect"]
+item_hash["effect"] = proc { |_s, _p, i| $keys_log << [:item, i] }
+sc.instance_variable_set(:@pf_keys, true)
+$key_down = Input::AUX1; sc.update
+$key_down = Input::SPECIAL; sc.update
+sc.instance_variable_set(:@pf_boxes, true); sc.update
+sc.activecmd = 6; $key_down = Input::AUX1; sc.update      # the cursor on Cancel
+sc.instance_variable_set(:@pf_keys, false); sc.activecmd = 0; sc.update   # choosing where to move one: no shortcuts
+$key_down = nil
+item_hash["effect"] = real_item
+check("party screen: Q is the summary, D the Item menu (the boxes' with a Box Link), and nothing on Cancel or while switching",
+      $keys_log == [[:summary, 1], [:item, 1]], $keys_log.inspect)
+
 failed = RESULTS.count { |_n, ok, _d| !ok }
 puts "#{RESULTS.size - failed}/#{RESULTS.size} checks passed#{failed > 0 ? " (#{failed} failed)" : ''}"
 exit(failed == 0 ? 0 : 1)

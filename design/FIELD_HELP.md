@@ -61,10 +61,10 @@ licensed trainer calls. Before that, people hire the guild: a ferry ride, a cour
 - **Flash lights a dark map by itself** on arrival, when the licence or a party Pokémon covers it.
 - **The party menu** gains Remember moves, Nickname and Strengths (`design/QOL_RESEARCH.md`).
 
+- **Walking into water starts surfing** with Field help set to At once.
+- **Half as many wild Pokémon** attack while a guild's Pokémon carries you over water, as in Alola.
+
 Next, if wanted:
-- start surfing by walking into the water;
-- push a boulder by walking into it;
-- a lower encounter rate while a guild's Pokémon carries you (Alola halves it);
 - Rock Smash finds that scale with your party (Insurgence's tables);
 - a Guild Pager key item that lists your licences and can be registered to the Ready menu.
 

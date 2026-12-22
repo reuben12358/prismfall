@@ -163,6 +163,33 @@ module Prismfall
         [:COOLTRAINER_M, "Evander", 62, :STARLIGHT, false, 975],
         [:COOLTRAINER_F, "Clarissa", 62, :STARLIGHT, false, 975],
         [:DIRECTORATE_RECON, "Senior Auditor Halden", 62, :PRISM_ARENA, false, 975]
+      ],
+      "LEDGER.1" => [
+        [:DIRECTORATE_RECON, "Ansgar", 62, :NEON_GRID, false, 181]
+      ],
+      "LEDGER.2" => [
+        [:DIRECTORATE_RECON, "Hesketh", 62, :UNDERWATER, false, 972]
+      ],
+      "LEDGER.3" => [
+        [:DIRECTORATE_RECON, "Lisk", 62, :VOLCANIC, false, 249]
+      ],
+      "LEDGER.4" => [
+        [:DIRECTORATE_RECON, "Orme", 62, :VOLCANIC, false, 974]
+      ],
+      "ATLAS.4" => [
+        [:LARCH, "Larch", 62, :BEACH, false, 970]
+      ],
+      "PAV.MINA" => [
+        [:COOLTRAINER_F, "Mina", 62, :RAINBOW, false, 973]
+      ],
+      "PAV.MAREN" => [
+        [:BROKER_MAREN, "Maren", 62, :CHESS_BOARD, false, 973]
+      ],
+      "PAV.DARO" => [
+        [:RADICAL_DARO, "Daro", 62, :ASHEN_WASTE, false, 973]
+      ],
+      "PAV.TOVE" => [
+        [:BLACKBELT, "Tove", 62, :PRISM_ARENA, false, 973]
       ]
     }.freeze
   end

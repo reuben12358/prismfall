@@ -16,27 +16,33 @@ module Prismfall
       FIGHTS = [
         [:QUORUM_CALISTA, "Calista", 1, 2], [:QUORUM_SOREN, "Kellen", 1, 2], [:QUORUM_CALISTA, "Calista", 2, 2],
         [:QUORUM_LYRA, "Mireya", 1, 2], [:QUORUM_DAX, "Dax", 1, 2], [:QUORUM_DAX, "Dax", 2, 2],
+        [:DIRECTORATE_RECON, "Mercer", 1, 2], [:DIRECTORATE_RECON, "Varro", 1, 2],
         [:QUORUM_SOREN, "Kellen", 2, 2], [:QUORUM_SOREN, "Kellen", 3, 2], [:QUORUM_CALISTA, "Calista", 3, 2],
         [:QUORUM_LYRA, "Mireya", 2, 2], [:QUORUM_SOREN, "Kellen", 4, 2], [:QUORUM_DAX, "Dax", 3, 2],
         [:QUORUM_ROWE, "Falk", 1, 3], [:QUORUM_DAX, "Dax", 4, 2], [:QUORUM_LYRA, "Mireya", 3, 3],
         [:QUORUM_SOREN, "Kellen", 5, 3], [:QUORUM_CALISTA, "Calista", 4, 3], [:QUORUM_DAX, "Dax", 5, 3],
+        [:DIRECTORATE_RECON, "Rennick", 1, 2],
         [:QUORUM_ROWE, "Falk", 2, 3], [:QUORUM_ROWE, "Falk", 3, 4]
       ].freeze
 
       def self.boss_id(bars); return "QUORUM_ACE_#{bars}BAR".to_sym; end
 
       def self.ledger_done?
+        return true if defined?(Prismfall::Trials) && Prismfall::Trials.exists?(:PG_CHAIN_LEDGER) && Prismfall::Trials.done?(:PG_CHAIN_LEDGER)
         return defined?(pfm?) ? (pfm?(:pg_chain_ledger_done) rescue false) : false
       end
     end
   end
 end
 
-[2, 3, 4].each do |bars|
-  bid = Prismfall::Bosses::Quorum.boss_id(bars)
+# Falk's last fight goes dark on its final bar: the Prism Arena becomes Eclipse Finalis (the blueprint's 9.4).
+Prismfall::Bosses::Quorum::ECLIPSE = { :field => :ECLIPSE_FINALIS }.freeze
+[[2, 2, nil], [3, 3, nil], [4, 4, { 3 => Prismfall::Bosses::Quorum::ECLIPSE }], [:LEDGER, 3, { 2 => Prismfall::Bosses::Quorum::ECLIPSE }]].each do |tag, bars, breaks|
+  bid = (tag == :LEDGER) ? :QUORUM_ACE_LEDGER : Prismfall::Bosses::Quorum.boss_id(tag)
   next if Prismfall::Bosses.exists?(bid)
   Prismfall::Bosses.register(bid, {
     :bars          => bars,
+    :breaks        => breaks || {},
     :break_message => "{1}'s shield shattered!",
     :on_break      => { :messages => ["{1} won't go down yet!"], :cure_status => true, :reset_stats => :negative,
                         :proc => Prismfall::Bosses::StoryAces::RISE }
@@ -55,7 +61,7 @@ Prismfall::Bosses::Quorum::FIGHTS.each do |type, name, ver, bars|
     Prismfall::Bosses.register_trainer_boss("QUORUM_#{name.upcase}_#{ver}_LEDGER".to_sym, {
       :trainer_type => type, :name => name, :versions => versions, :slot => :ace,
       :condition => proc { |_t| !Prismfall::Difficulty.casual? && Prismfall::Bosses::Quorum.ledger_done? },
-      :boss => Prismfall::Bosses::Quorum.boss_id(3)
+      :boss => :QUORUM_ACE_LEDGER
     })
     next
   end

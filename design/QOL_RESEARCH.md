@@ -42,7 +42,7 @@ easier does not ("keep it hard!"). That rules out auto-heal, Exp outside battle,
 - the base Essentials options: text speed up to Instant, Battle Effects off, running by default, sending caught
   Pokémon straight to the boxes, and skipping the nickname prompt.
 
-## Built (Claude, 2026-12-22, in the full checks: `tools/harness/run_items.rb` 32 checks, `run_move_hints.rb` 15)
+## Built (Claude, 2026-12-22, in the full checks: `tools/harness/run_items.rb` 37 checks, `run_move_hints.rb` 15)
 
 | What | Where | Taken from |
 |---|---|---|
@@ -55,6 +55,9 @@ easier does not ("keep it hard!"). That rules out auto-heal, Exp outside battle,
 | **Strengths:** a Pokémon's IVs (with the judge's words) and EVs, with the total. | Core 069, party menu | Rejuvenation's checker, Gen 7 judge |
 | **Speed-up:** press W for x2, x3 or x4 (chosen in Options) and press it again for normal speed. | Core 070, Options | Kanto Reloaded, every desktop fan game |
 | **Move hints** on the Fight menu: x4 / x2 / /2 / /4 / x0 against each foe, and a green +, red - or brown X when the field boosts, weakens or stops the move, with the type icon showing the field's type change. Casual always; Standard once your Field Notes have the field from an earlier battle (no field: effectiveness only); Hard never; Options "Move hints" Off. | Field Effects 016, EBDX Bridge 019 (`run_move_hints.rb`) | Rejuvenation's field buffs and debuffs, its ShowMoveEffectiveness mod |
+| **Party shortcuts:** Q opens the summary and D the Item menu of the Pokémon under the cursor (Action already switches two, here and in the boxes). | Core 069 | Reborn |
+| **Calmer rides:** half as many wild Pokémon while a guild's Pokémon carries you over water. | Core 068 | Sun and Moon |
+| **Hyper Training** with Bottle Caps, from Lv 50. | Core 069 | Sun and Moon, Scarlet and Violet |
 | **Walk into water to surf** when Field help is set to At once. | Core 068 | many fan games |
 | **Quick save:** Q on the map saves at once wherever the pause menu would allow it; Options can turn it off. | Core 069 | Rejuvenation |
 
@@ -72,19 +75,15 @@ Some things keep real time:
 ## Proposed next
 
 **Mine (engine)**
-1. **Party and storage shortcuts** (Reborn). In the party screen, keys to jump straight to Item, Switch and Summary.
-   In storage, a key to move a Pokémon without the menu.
-2. **Battle Inspect and Field App** (Reborn). In battle, a key shows each battler's stat stages, the field's effect
+1. **Battle Inspect and Field App** (Reborn). In battle, a key shows each battler's stat stages, the field's effect
    and the weather and terrain turns left. This is information the battle already shows piece by piece, not help.
    Gemini would lay out the screen.
-3. **Push a boulder by walking into it,** with Field help set to At once (walking into water is built).
-4. **Fewer wild battles while a guild's Pokémon carries you** (Sun and Moon halves the rate).
-5. **Hyper Training with Bottle Caps** (Sun and Moon; Scarlet and Violet allow it from Lv 50): one IV, or all six with a
-   Gold Bottle Cap, counts as 31. Essentials already keeps the flag (`Pokemon#ivMaxed`). It needs the two item icons
-   from Gemini, and Gemini has already put Bottle Caps on 971 and 973.
+
+Looked at and left out: pushing a boulder by walking into it. The game has one Strength boulder; the rest are puzzle
+blocks, which already move that way.
 
 **For Reuben to decide (they change how a hard fight feels)**
-6. **A box that comes with you** (the Let's Go games, Pokémon Zero), say as a key item part-way through the story.
+2. **A box that comes with you** (the Let's Go games, Pokémon Zero), say as a key item part-way through the story.
    Swapping a team before every boss changes the boss fights, which is why it is your call.
 
 **Gemini's (art and words)**

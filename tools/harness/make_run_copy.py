@@ -36,7 +36,7 @@ KIT_PLUGINS = ["Prismfall Bosses", "Prismfall Core", "Prismfall Cutscenes", "Pri
 KIT_PBS = {"trainer_types.txt": "trainer_types_prismfall.txt", "trainers.txt": "trainers_prismfall.txt",
            "items_fields.txt": "items_prismfall.txt", "encounters.txt": "encounters_prismfall.txt",
            "encounters_badgetiers.txt": "encounters_badgetiers.txt", "items_zpower.txt": "items_zpower.txt",
-           "items_relics.txt": "items_relics.txt", "moves_zpower.txt": "moves_zpower.txt", "trainers_trials.txt": "trainers_trials.txt",
+           "items_relics.txt": "items_relics.txt", "ribbons_prismfall.txt": "ribbons_prismfall.txt", "moves_zpower.txt": "moves_zpower.txt", "trainers_trials.txt": "trainers_trials.txt",
            # Velmoran forms (design/VELMORA_FORMS.md)
            "pokemon_forms_velmora.txt": "pokemon_forms_velmora.txt", "moves_velmora.txt": "moves_velmora.txt",
            "abilities_velmora.txt": "abilities_velmora.txt"}

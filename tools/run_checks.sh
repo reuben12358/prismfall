@@ -107,7 +107,7 @@ record script_lines_in_game INFO "$(timeout 240 "$PY" -I tools/script_sync.py 2>
 
 if [ $STATIC = 0 ]; then
   echo "== headless suites ($RUN_DIR)"
-  SUITES="base_sync all break_guards shedinja walls boss_ai mega kestrel_k5 ruin_route finale_bosses boss_ko boss_moments warden_sigils boss_wave familiar_faces bob cap_lock dojo_mentor sakuga velmora_forms relics prism_arena starlight chess_board deep_earth streets glitch mirror_arena eclipse_finalis swamp field_combos field_trainers glass_dunes war_legends weather_cells story_hooks trials beauty_contest spire items move_hints trainers"
+  SUITES="base_sync all break_guards shedinja walls boss_ai mega kestrel_k5 ruin_route finale_bosses boss_ko boss_moments warden_sigils boss_wave familiar_faces bob cap_lock dojo_mentor sakuga velmora_forms relics prism_arena starlight chess_board deep_earth streets glitch mirror_arena eclipse_finalis swamp field_combos field_trainers glass_dunes war_legends weather_cells story_hooks trials beauty_contest glass_horizon spire pavilion items move_hints trainers"
   if [ ! -d "$RUN_DIR/Data/Scripts" ] && [ ! -f "$RUN_DIR/Data/Scripts.rxdata" ]; then
     for s in $SUITES; do record "run_$s" SKIP "no engine test folder at $RUN_DIR (set PRISM_RUN_DIR)"; done
   else
@@ -117,7 +117,7 @@ if [ $STATIC = 0 ]; then
       cp pbs/encounters.txt "$RUN_DIR/PBS/encounters_prismfall.txt"
       cp pbs/items_fields.txt "$RUN_DIR/PBS/items_prismfall.txt"
       for f in encounters_badgetiers.txt items_zpower.txt items_relics.txt moves_zpower.txt trainers_trials.txt \
-               pokemon_forms_velmora.txt moves_velmora.txt abilities_velmora.txt; do cp "pbs/$f" "$RUN_DIR/PBS/$f"; done
+               pokemon_forms_velmora.txt moves_velmora.txt abilities_velmora.txt ribbons_prismfall.txt; do cp "pbs/$f" "$RUN_DIR/PBS/$f"; done
     fi
     export PRISM_RUN_DIR=$RUN_DIR
     first=1

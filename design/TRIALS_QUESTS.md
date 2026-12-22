@@ -5,19 +5,19 @@
 > Map IDs are current `maps.json` IDs (names change; IDs don't). Chapters and order follow SPINE Revision 14.
 > **Status:** *wired* = scenes written and testable (map events in `design/TRIAL_EVENTS.yaml`); *designed* = `:stub`, off the boards until wired.
 
-**160 quests** (159 wired, 1 designed) across 9 Trials.
+**304 quests** (303 wired, 1 designed) across 9 Trials.
 
 | Trial | Quests | Wired |
 |---|---|---|
-| The Quiet Way (Elowen) | 39 | 39 |
-| The Tally (Isenmar) | 15 | 15 |
-| The Prize Exchange (Zenith) | 19 | 18 |
-| The Gutter Book (Nadir) | 15 | 15 |
-| The Trial by Flames (Ashkaar) | 16 | 16 |
-| The Rolls of Unearthing (Ossaria) | 15 | 15 |
-| The Rite of Reflection (Antumbra) | 11 | 11 |
+| The Quiet Way (Elowen) | 102 | 102 |
+| The Tally (Isenmar) | 27 | 27 |
+| The Prize Exchange (Zenith) | 27 | 26 |
+| The Gutter Book (Nadir) | 19 | 19 |
+| The Trial by Flames (Ashkaar) | 26 | 26 |
+| The Rolls of Unearthing (Ossaria) | 31 | 31 |
+| The Rite of Reflection (Antumbra) | 29 | 29 |
 | The Hall of Petitions (Crownhaven) | 11 | 11 |
-| The Registry (Velmora) | 19 | 19 |
+| The Registry (Velmora) | 32 | 32 |
 
 ## Part 1. Catalogue
 
@@ -28,21 +28,43 @@
 | **Two Unlisted** `EL_STOWAWAYS` | 0 | `` | the woman with the crate · the deck of the Dovetail (the last ferry) (109) | ★ · 5 | On the last ferry, a passenger's crate squeaks. Twice. In harmony. She would be grateful if nobody mentioned it to customs. | ORANBERRY x2; +2 pts | the Prologue's NULL scan: the crate went through the gate with you, and the gate saw nothing in either | wired |
 | **Song of the Hallow Strait** `SQ_LAPRAS_SONG` | 0 | `badges >= 0` | Captain Edda · Ferrow's Landing Pier (100) | ★ · 6 | Listen to the fog-guiding Lapras pod beside the Dovetail pier with Captain Edda. | PEARL, MYSTICWATER; +1 pts |  | wired |
 | **Ines's Travel Trunk** `SQ_INES_TRUNK` | 0 | `badges >= 0` | Professor Larch · Tidewatch Research Station (103) | ★ · 8 | Unpack your mother's travel trunk in Tidewatch's spare bunk and examine the faded Choir ticket inside. | SOOTHEBELL; +1 pts |  | wired |
-| **The First Lesson** `EL_FIRST_LESSON` | 1 | `switch(103)` | Brother Teasel · the wayshrine by the Accord plaque (100) | ★ · 5 | Do one kind thing in Ferrow's Landing that nobody asked you to do. Then go back to Brother Teasel. | ORANBERRY x2; silent: RES+1; +2 pts | Resonance (Harmony +1 for keeping quiet); starts the realm-wide Quiet Deeds tally | wired |
+| **The First Lesson** `EL_FIRST_LESSON` | 1 | `switch(103) or (switch(195) and var(150) >= 3)` | Brother Teasel · the wayshrine by the Accord plaque (100) | ★ · 5 | Do one kind thing in Ferrow's Landing that nobody asked you to do. Then go back to Brother Teasel. | ORANBERRY x2; silent: RES+1; +2 pts | Resonance (Harmony +1 for keeping quiet); starts the realm-wide Quiet Deeds tally | wired |
 | **The Tart Thief** `EL_TART_THIEF` | 1 | `switch(103)` | Wenna Hale · the tart stall on the quay (100) | ★ · 7 | Someone keeps stealing Wenna Hale's bramble tarts. Brother Teasel's note on the lantern: "The thief is hungry, not wicked." | $200, ORANBERRY x3; told: KESTREL-1; +2 pts | Kestrel bond (+1 if you split the evidence, -1 if you tell on him) | wired |
-| **The Scarecrow Walks** `EL_SCARECROW` | 1 | `switch(103)` | Coll Hale · the Hale farmhouse (523) | ★ · 9 | Coll Hale's scarecrow keeps moving to a different field. Coll did not build a scarecrow. | spooked: $300; spared: MIRACLESEED, RES+1; +2 pts | Resonance (Harmony +1 if you leave it be); the Sudowoodo can be caught after Badge 2 | wired |
+| **The Scarecrow Walks** `EL_SCARECROW` | 1 | `switch(103) or (switch(195) and var(150) >= 3)` | Coll Hale · the Hale farmhouse (523) | ★ · 9 | Coll Hale's scarecrow keeps moving to a different field. Coll did not build a scarecrow. | spooked: $300; spared: MIRACLESEED, RES+1; +2 pts | Resonance (Harmony +1 if you leave it be); the Sudowoodo can be caught after Badge 2 | wired |
 | **Master of Nothing** `EL_MASTER_OF_NOTHING` | 1 | `switch(101) && switch(103)` | the Dockmaster · the Dockmaster's House (107) | ★ · 6 | The Dockmaster wants to close the Dovetail's ledger properly. Something is still aboard. | POTION x2; +2 pts | none (a quiet one); the Wattrel joins you in Ebbmouth after Badge 3 | wired |
 | **Stance of the Belt** `CB_KAITO_1` | 1 | `badges >= 0` | Warden Kaito · Accord Proving Ring (111) | ★ · 16 | Train with Warden Kaito and his veteran Sawk before sunset to learn why Sawk ties its belt tight before every spar. | EXPCANDYS x3, BLACKBELT; +2 pts |  | wired |
 | **Orchard Troop** `PD_MANKEY_ORCHARD` | 1 | `badges >= 8` | Orchard Hand · Windfall Row (521) | ★ · 14 | Calm a furious wild Mankey troop agitated by a Meridian Lattice hum along Hale's Bramble. | PECHABERRY x5, Mankey Lv 14 (DEFIANT); +2 pts |  | wired |
+| **Sparks on the Breakwater** `ER_C01_1` | 1 | `badges >= 0` | Harbour Kid · Saltmere - Harbour & Breakwater (146) | ★ ·  | Show the harbour kid a Shinx. | $300, GREATBALL x3; +1 pts |  | wired |
+| **A Letter for Old Town** `ER_C01_2` | 1 | `badges >= 0` | Postmistress Orla · Ferrow's Landing (100) | ★ ·  | Take Orla's letter to Bess in Saltmere's Old Town. | $300, GREATBALL x3; +1 pts |  | wired |
+| **The Lost Lantern** `ER_C01_3` | 1 | `badges >= 0` | Ferryman Bryn · The Ferrymen's Mile (520) | ★ ·  | Find Bryn's ferry lantern in the Saltmere sea-cave. | $300, GREATBALL x3; +1 pts |  | wired |
+| **Clay Underfoot** `ER_C01_4` | 1 | `badges >= 0` | Potter Hesk · Windfall Row (521) | ★ ·  | Show the potter a Ground-type Pokémon. | $300, GREATBALL x3; +1 pts |  | wired |
+| **Stocking the Ferry** `ER_C01_5` | 1 | `badges >= 0` | Ferry Medic · The Ferrymen's Mile (520) | ★ ·  | Bring the ferry medic 3 Potions. | $300, GREATBALL x3; +1 pts |  | wired |
+| **Cliffside Chorus** `ER_C01_6` | 1 | `badges >= 0` | Lacecliff Birdwatcher · Lacecliff Walk (527) | ★ ·  | Show the birdwatcher a Kricketot. | $300, GREATBALL x3; +1 pts |  | wired |
+| **The Shepherd's Lunch** `ER_C01_7` | 1 | `badges >= 0` | Marram Shepherd · Marram Down (528) | ★ ·  | Take the shepherd's lunch to her brother on Windfall Row. | $300, GREATBALL x3; +1 pts |  | wired |
+| **A Hook in the Cave** `ER_C01_8` | 1 | `badges >= 0` | Fisher Tam · The Ferrymen's Mile (520) | ★ ·  | Find Tam's lucky hook in the Saltmere sea-cave. | $300, GREATBALL x3; +1 pts |  | wired |
+| **Poison in the Patch** `ER_C01_9` | 1 | `badges >= 0` | Herb Gatherer · Marram Down (528) | ★ ·  | Show the herb gatherer a Poison-type Pokémon. | $300, GREATBALL x3; +1 pts |  | wired |
+| **Ranger Supplies** `ER_C01_10` | 1 | `badges >= 0` | Cliff Ranger · Lacecliff Walk (527) | ★ ·  | Bring the cliff ranger 4 Ultra Balls. | $300, GREATBALL x3; +1 pts |  | wired |
+| **Who Haunts Old Town?** `ER_C01_11` | 1 | `badges >= 0` | Old Town Ghost-Hunter · Saltmere - Old Town (147) | ★ ·  | Show the ghost-hunter a Shuppet. | $300, GREATBALL x3; +1 pts |  | wired |
+| **Fresh from the Market** `ER_C01_12` | 1 | `badges >= 0` | Market Fishmonger · Saltmere - Promenade & Market (140) | ★ ·  | Take the fishmonger's order to the harbour cook. | $300, GREATBALL x3; +1 pts |  | wired |
 | **The Last Plank** `EL_LAST_PLANK` | 2 | `badges >= 12` | the lantern rope (Brother Teasel's hand) · the empty ferry berth (100) | ★ · 26 | Every morning a Timburr carries a plank down to the empty berth and nails it in. Every night the tide takes it. Teasel's note: "Help it finish." | POTION x2; +2 pts | none; a Fighting type only after Dorian's badge (Badge 2 post-Reboot: no Fighting answer before Dorian) | wired |
 | **The Tide-Pool Feud** `EL_TIDE_POOL_FEUD` | 2 | `badges >= 1` | Dobbs the shell-gatherer · the shell-gatherers' steps on Lacecliff Walk (527) | ★ · 26 | A Crabrawler and a Clobbopus have been fighting over one rock for three days. The shell-gatherers can't reach the pools. | SUPERPOTION x2; +2 pts | none; the side you help punches open a sea-cave under the cliff (flag :sea_cave, items inside) | wired |
-| **The Borrowed Lanterns** `EL_LANTERNS` | 2 | `switch(103)` | Sister Hollin · the Saltmere Lantern House (140) | ★ · 12 | The theatre district keeps 'borrowing' the Lantern House's lanterns as props. Five are missing before the Night of Floating. | SILKSCARF; left_one: $400, RES+1; +3 pts | Resonance (Harmony +1 if you leave the stagehand her lantern) | wired |
+| **The Borrowed Lanterns** `EL_LANTERNS` | 2 | `switch(103) or (switch(195) and var(150) >= 3)` | Sister Hollin · the Saltmere Lantern House (140) | ★ · 12 | The theatre district keeps 'borrowing' the Lantern House's lanterns as props. Five are missing before the Night of Floating. | SILKSCARF; left_one: $400, RES+1; +3 pts | Resonance (Harmony +1 if you leave the stagehand her lantern) | wired |
 | **A Hole in the Sky** `EL_PAINT_LOFT` | 2 | `badges >= 1 && switch(108)` | Marguerite Fane · the Lantern Theatre paint loft (145) | ★ · 13 | The Mourner walked straight through the Pageant's painted sky. The scene-painter needs a new backdrop, and a second opinion. | +1 pts | the colours you pick decide the Smeargle's moves (Water/Ice, Ghost, Fairy or Ground coverage); Brush joins you in EL_BRUSH_COMES_HOME (12 badges: Smeargle is A-band, Act IV) | wired |
 | **The Sound of Saltmere** `EL_SOUND_OF_SALTMERE` | 2 | `badges >= 12; after EL_LANTERNS` | Sister Hollin · the Saltmere Lantern House (140) | ★ · 14 | A koan: find the sound Saltmere makes when nobody is performing. | +3 pts | Resonance (Harmony +1) | wired |
-| **The Orchard Sings** `EL_GLASS_FOAL` | 2 | `badges >= 1 && switch(105)` | Brother Teasel · the Ferrow's Landing wayshrine (100) | ★ · 15 | Since your badge, folk on the orchard lane hear chiming at night, like hooves on glass. | MOONSTONE; +3 pts | Resonance (Harmony +1 if you approach slowly) | wired |
+| **The Orchard Sings** `EL_GLASS_FOAL` | 2 | `badges >= 1 && (switch(105) or switch(195))` | Brother Teasel · the Ferrow's Landing wayshrine (100) | ★ · 15 | Since your badge, folk on the orchard lane hear chiming at night, like hooves on glass. | MOONSTONE; +3 pts | Resonance (Harmony +1 if you approach slowly) | wired |
 | **The Crown in the Sand** `EL_SAND_CROWN` | 2 | `badges >= 1 && switch(108)` | the sand-sculptor · the sand Crown on Marram Down (528) | ★ · 18 | Since the Pageant went grey, someone walks out from Saltmere and kicks down the sand Crown on Marram Down every night. Every morning it's back, taller. The sculptor didn't rebuild it. | TM54; centrepiece: STARDUST x2, RES+1; +3 pts | the Pageant hijack (Ch2 key event): Saltmere's anger at the Sovereign; Resonance (Harmony +1 if you leave the Sandygast to be the Crown) | wired |
 | **Two Seats on the Breakwater** `CB_JUNO_KESTREL_1` | 2 | `badges >= 0` | Juno · Saltmere Harbour (140) | ★ · 26 | Mediate Juno and Kestrel's first twilight clash over Saltmere's harbor lanterns. | EXPCANDYM x2, JUNO+1; +2 pts |  | wired |
 | **The Velvet Rag** `PD_MIMIKYU_CURTAIN` | 2 | `badges >= 0` | Playhouse Seamstress · Saltmere Playhouse Lane (140) | ★ · 28 | Help a lonely Thistledown Mimikyu mend a velvet theatre-cloak out of Dorian's scrap curtain. | SPELLTAG; +2 pts |  | wired |
+| **Salt for the Ford** `ER_C02_1` | 2 | `badges >= 1` | Salt-Rake Morwen · The Grey Saltings (541) | ★ ·  | Take Morwen's salt sack to the dyers at the ford. | $450, GREATBALL x3; +1 pts |  | wired |
+| **The Lost Pickaxe** `ER_C02_2` | 2 | `badges >= 1` | Thistledown Miner · Thistledown Lea (540) | ★ ·  | Find the miner's pickaxe in the Brinecut Mine. | $450, GREATBALL x3; +1 pts |  | wired |
+| **Moles in the Garden** `ER_C02_3` | 2 | `badges >= 1` | Briarwick Gardener · Briarwick (120) | ★ ·  | Show the gardener a Ground-type Pokémon. | $450, GREATBALL x3; +1 pts |  | wired |
+| **Bandages and Potions** `ER_C02_4` | 2 | `badges >= 1` | Ford Healer · The Dyers' Ford (552) | ★ ·  | Bring the ford healer 3 Super Potions. | $450, GREATBALL x3; +1 pts |  | wired |
+| **A Floating Flower** `ER_C02_5` | 2 | `badges >= 1` | Thistledown Botanist · Thistledown Lea (540) | ★ ·  | Show the botanist a Hoppip. | $450, GREATBALL x3; +1 pts |  | wired |
+| **Salt for Briarwick** `ER_C02_6` | 2 | `badges >= 1` | Grey Saltings Trader · The Grey Saltings (541) | ★ ·  | Take the trader's salt to the Briarwick weaver. | $450, GREATBALL x3; +1 pts |  | wired |
+| **The Lost Doll** `ER_C02_7` | 2 | `badges >= 1` | Thistledown Child · Thistledown Lea (540) | ★ ·  | Find the child's rag doll in the Brinecut Mine. | $450, GREATBALL x3; +1 pts |  | wired |
+| **Bug Dye** `ER_C02_8` | 2 | `badges >= 1` | Ford Dyer · The Dyers' Ford (552) | ★ ·  | Show the dyer a Bug-type Pokémon. | $450, GREATBALL x3; +1 pts |  | wired |
+| **Burns at the Salt Pans** `ER_C02_9` | 2 | `badges >= 1` | Salt-Boiler · The Grey Saltings (541) | ★ ·  | Bring the salt-boiler 4 Burn Heals. | $450, GREATBALL x3; +1 pts |  | wired |
+| **A Pidove for the Loft** `ER_C02_10` | 2 | `badges >= 1` | Briarwick Pigeon-Fancier · Briarwick (120) | ★ ·  | Show the pigeon-fancier a Pidove. | $450, GREATBALL x3; +1 pts |  | wired |
 | **Three Loyal, Three Knots** `EL_THREE_KNOTS` | 3 | `badges >= 1` | Mother Aldreth · the Briarwick Lantern House (120) | ★ · 16 | A pilgrimage: re-tie the silk knots at the three wayshrines of the Loyal Three, and answer what each shrine asks. | MAGICALSEED x2; +3 pts | Lore seed for the Loyal Three / Ogerpon arc (story/04_ACT_I, Elowen legendary arc) | wired |
 | **The Horn and the Pincer** `EL_HORN_AND_PINCER` | 3 | `badges >= 2` | the lantern rope (no one signed it) · the sap tree on the old trail, Gossamer Wood (524) | ★ · 19 | Two great Bug Pokémon are fighting over the sap tree on the old trail. The trail has been blocked for a week. | HONEY x2; +2 pts | none; the one you help clears a shortcut (Heracross tears a silk wall, Pinsir crushes a log) | wired |
 | **The Silkthief** `EL_SILKTHIEF` | 3 | `badges >= 2` | Hett · the Weavers' Guildhall (123) | ★★ · 20 | Somebody is stealing finished silk straight off the drying racks at night. Hett has a theory, and it has eight legs. | $800; guardian: SILVERPOWDER, RES+1; +3 pts | Resonance (Harmony +1 if you leave the Spidops guarding the moths); Briarwick's moth tally board | wired |
@@ -51,24 +73,66 @@
 | **Someone Apologising to Bugs** `EL_SHELLY` | 3 | `badges >= 2` | Mother Aldreth · the Briarwick Lantern House (120) | ★★ · 21 | A stranger with pink hair is lost in the Gossamer Deepwood, apologising to the Bug Pokemon. The spirits of the wood are uneasy. **Twist:** Board pointer to CAMEOS.md 'Lost in the Gossamer'. The cameo event on 525 calls Prismfall.cameo_battle(:FESTIVAL_SHELLY, "Shelly", 1, double: true); the Trials plugin completes this quest when that fight is won (no map change needed). | +3 pts | Ledger cameo record (FESTIVAL_SHELLY); CAMEOS.md #1. Her Deepwood event gives Silver Powder and her TM; the quest completes when she is beaten (CAMEO_QUESTS, the :prismfall_cameo_beaten handler) | wired |
 | **The Moth's Weight** `CB_TAMSIN_1` | 3 | `badges >= 1` | Warden Tamsin · Briarwick (120) | ★ · 32 | Help Warden Tamsin sort her grandmother's heirloom loom patterns without tearing the silk. | SILKSCARF; +2 pts |  | wired |
 | **Frost-Dew Cluster** `PD_SNOM_FROSTLOOM` | 3 | `badges >= 1` | Woodland Forager · Gossamer Wood (524) | ★ · 30 | Rescue a shivering Snom cluster feeding on crystalline frost-dew at the edge of the Glasswood. | NEVERMELTICE, Snom Lv 26 (ICESCALES); +2 pts |  | wired |
+| **The Academy Test** `FV_ACADEMY` | 3 | `badges >= 2` | Master Renzo · Fernveil, the Academy courtyard (530) | ★ · 30 | Master Renzo's entrance test: three Genin, back to back, no rest between. | SMOKEBALL, EXPCANDYS x3; +3 pts |  | wired |
+| **The Lost Spindle** `ER_C03_1` | 3 | `badges >= 2` | Spinner Ilse · Spinners' Rise (566) | ★ ·  | Find Ilse's spindle at the Rehearsal. | $600, EXPCANDYS x3; +1 pts |  | wired |
+| **Greening the Glade** `ER_C03_2` | 3 | `badges >= 2` | Glade Keeper · Rimewood Glade (563) | ★ ·  | Show the glade keeper a Grass-type Pokémon. | $600, EXPCANDYS x3; +1 pts |  | wired |
+| **Frostbite** `ER_C03_3` | 3 | `badges >= 2` | Wolfsrime Trapper · The Wolfsrime (579) | ★ ·  | Bring the trapper 3 Ice Heals. | $600, EXPCANDYS x3; +1 pts |  | wired |
+| **Pointing North** `ER_C03_4` | 3 | `badges >= 2` | Causeway Surveyor · Frostflat Causeway (560) | ★ ·  | Show the surveyor a Nosepass. | $600, EXPCANDYS x3; +1 pts |  | wired |
+| **Wool for the Spinners** `ER_C03_5` | 3 | `badges >= 2` | Frostwick Pass Guide · Frostwick Pass (577) | ★ ·  | Take the guide's wool bundle to the spinners on Spinners' Rise. | $600, EXPCANDYS x3; +1 pts |  | wired |
+| **The Lost Horn** `ER_C03_6` | 3 | `badges >= 2` | Wolfsrime Hunter · The Wolfsrime (579) | ★ ·  | Find the hunter's horn in Cocoonfall Hollow. | $600, EXPCANDYS x3; +1 pts |  | wired |
+| **Reading the Future** `ER_C03_7` | 3 | `badges >= 2` | Rimewood Fortune-Teller · The Rimewood (562) | ★ ·  | Show the fortune-teller a Psychic-type Pokémon. | $600, EXPCANDYS x3; +1 pts |  | wired |
+| **A Round Pokémon** `ER_C03_9` | 3 | `badges >= 2` | Rimewood Child · Rimewood Path (578) | ★ ·  | Show the child a Spheal. | $600, EXPCANDYS x3; +1 pts |  | wired |
+| **Herbs for the Pass** `ER_C03_10` | 3 | `badges >= 2` | Glade Herbalist · Rimewood Glade (563) | ★ ·  | Take the herbalist's cold-herbs to the guide at Frostwick Pass. | $600, EXPCANDYS x3; +1 pts |  | wired |
 | **The Rehearsal** `EL_REHEARSAL` | 4 | `badges >= 2 && var(102) >= 4` | Sister Maelon · the Half-Tally, Frostwick (573) | ★★ · 20 | Off the Frostflat Causeway, a stretch of road replays five seconds of a wagon crash, over and over. Something out there is practising a tragedy. | SPELLTAG; +3 pts | Resonance (Harmony +1) | wired |
 | **Bracken Comes In** `EL_DROVERS_BELL` | 4 | `badges >= 8 && var(102) >= 4` | the old drover · the Wolfsrime, by the cold kiln (579) | ★ · 21 | Every autumn the old drover's da rang the bell on the Wolfsrime to call his dog in off the fell. The last autumn, Bracken never came. Something still answers the bell. | TM65; +2 pts (+1 The Tally) | borderland (Elowen + Isenmar points); the Wolfsrime's den and bell (map builder 14's lines) | wired |
 | **The Humming Lamp** `EL_LAMP_LENS` | 5 | `badges >= 3` | Hesper Vane · the Ferrow Lighthouse lamp room (106) | ★ · 23 | A paper lantern from the lighthouse: 'THE LAMP HUMS. MAKE IT STOP. - H.V.' | AMPHAROSITE; +1 pts | Kestrel's family: Morwen set the stone; it hums for the PC. | wired |
+| **A Shell to Study** `ER_C05_2` | 5 | `badges >= 4` | Copperdune Collector · Copperdune (610) | ★ ·  | Show the collector a Shelmet. | $900, EXPCANDYM x2; +1 pts |  | wired |
+| **Mine Medicine** `ER_C05_6` | 5 | `badges >= 4` | Copperdune Miner · Copperdune (610) | ★ ·  | Bring the miner 3 Hyper Potions. | $900, EXPCANDYM x2; +1 pts |  | wired |
+| **Shadow of the Canopy** `FV_CANOPY` | 6 | `badges >= 5; after FV_ACADEMY` | Kunoichi Mei · Fernveil, the Lantern Gate (530) | ★ · 45 | Directorate scouts have followed the leaf-marks to Fernveil's gate. Fight them beside Kunoichi Mei. | EXPERTBELT, EXPCANDYM x3; +3 pts |  | wired |
+| **Salts for the Gate** `ER_C07_1` | 7 | `badges >= 6` | Scaldwater Bath-Keeper · Scaldwater (650) | ★ ·  | Take the bath-keeper's mineral salts to the Caldera Gate. | $1200, EXPCANDYM x3; +1 pts |  | wired |
+| **A Living Furnace** `ER_C08_4` | 8 | `badges >= 7` | Ore-Bridge Engineer · The Ironway Ore-Bridge (635) | ★ ·  | Show the engineer a Turtonator. | $1350, EXPCANDYM x3; +1 pts |  | wired |
+| **Sparring Partner** `ER_C09_1` | 9 | `badges >= 8` | Heartgarden Trainer · The Heartgarden (294) | ★ ·  | Show the Trainer a Fighting-type Pokémon. | $1500, EXPCANDYL x2; +1 pts |  | wired |
+| **The Sleeping Court** `ER_C09_2` | 9 | `badges >= 8` | Briar Hall Night-Clerk · Briar Hall - Upper Court (285) | ★ ·  | Bring the night-clerk 2 Awakenings. | $1500, EXPCANDYL x2; +1 pts |  | wired |
 | **Gerald** `EL_GERALD` | 10 | `badges >= 8 && switch(126)` | the Queen's Keeper of Small Creatures · the Royal Chase (682) | ★★★ · 44 | Queen Maelis's named Scatterbugs have escaped into the Royal Chase. Each one has a personality file. Gerald's is four pages long. | SHINYSTONE, Scatterbug "Gerald" Lv 40 (COMPOUNDEYES); +3 pts | Elowen Crown favour (flavour); Queen Maelis comedy | wired |
 | **The Rootward Wake** `EL_ROOTWARD_WAKE` | 10 | `badges >= 8` | a Rootward laundress · the Rootward slums, Verdance (296) | ★★★ · 44 | In Verdance nothing rots, so nothing is ever properly buried. The Rootward wants one funeral done right. | CLEANSETAG, TM20, RES+1; +3 pts | Resonance; Rowan's theme ('everything that grows must be allowed to die') | wired |
 | **What the Bride Tree Hears** `EL_EVER_BLOOM` | 10 | `badges >= 8 && switch(125)` | Juno · the Heartgarden, Verdance (294) | ★★★ · 46 | Juno wants to know whether her Aunt Elin can still hear her. The Quiet Way says the Root carries voices. Juno says she'd like proof. | Floette "Ever-Bloom" Lv 44 (FLOWERVEIL), JUNO+2; +4 pts | Juno bond (+2); Elin / Homecoming foreshadowing | wired |
+| **The Stolen Scroll** `FV_SCROLL` | 10 | `badges >= 9; after FV_CANOPY` | Master Renzo · Fernveil, then Ebbmouth, the Whalebone Road and Rimeholt (530) | ★ · 60 | Kage, a former Academy student, has stolen the Scroll of Dew and run north. Follow him. | $6000; +4 pts |  | wired |
 | **The Bride Tree's Heart** `EL_BRIDE_TREE_HEART` | 11 | `badges >= 9` | Juno Hale · the Heartgarden, Verdance, under the Bride Tree (after J3) (294) | ★ ·  | Juno is waiting under the Bride Tree. | VENUSAURITE; +0 pts | Sets up J4: the Grass Warden's ring won't answer Juno yet (it does by the Festival: her Mega Gardevoir). | wired |
+| **Hot Work** `ER_C12_4` | 12 | `badges >= 11` | Verdigris Smelter · Verdigris (750) | ★ ·  | Bring the smelter 2 Burn Heals. | $1950, EXPCANDYL x3; +1 pts |  | wired |
+| **Bait for the Wood** `ER_C12_6` | 12 | `badges >= 11` | Glassmere Fisher · Glassmere (753) | ★ ·  | Take the fisher's bait to the Looking-Glass Wood. | $1950, EXPCANDYL x3; +1 pts |  | wired |
+| **The Lost Map** `ER_C12_7` | 12 | `badges >= 11` | Looking-Glass Wood Ranger · The Looking-Glass Wood (752) | ★ ·  | Find the ranger's map at the Antumbra Threshold. | $1950, EXPCANDYL x3; +1 pts |  | wired |
+| **Frozen Lines** `ER_C12_9` | 12 | `badges >= 11` | Wired Wood Lineman · The Wired Wood (741) | ★ ·  | Bring the lineman 3 Ice Heals. | $1950, EXPCANDYL x3; +1 pts |  | wired |
+| **The Dung-Roller** `ER_C12_10` | 12 | `badges >= 11` | Wired Wood Naturalist · The Wired Wood (741) | ★ ·  | Show the naturalist a Rabsca. | $1950, EXPCANDYL x3; +1 pts |  | wired |
+| **Glass Cuts** `ER_C12_14` | 12 | `badges >= 11` | Glassmere Healer · Glassmere (753) | ★ ·  | Bring the healer 2 Super Potions. | $1950, EXPCANDYL x3; +1 pts |  | wired |
+| **A Punchy Pokémon** `ER_C12_15` | 12 | `badges >= 11` | Verdigris Coach · Verdigris (750) | ★ ·  | Show the coach a Pawmot. | $1950, EXPCANDYL x3; +1 pts |  | wired |
+| **Shadows in the Wood** `ER_C12_18` | 12 | `badges >= 11` | Looking-Glass Wood Hermit · The Looking-Glass Wood (752) | ★ ·  | Show the hermit a Dark-type Pokémon. | $1950, EXPCANDYL x3; +1 pts |  | wired |
+| **Five Shadows, One Truth** `FV_SHADOWS` | 13 | `badges >= 12; after FV_SCROLL` | Chief Haru · Fernveil, the village square (530) | ★ · 75 | Chief Haru gives you a stream-raised Froakie. Illusionist Ren will test what you remember of your own road. | $8000; +5 pts |  | wired |
 | **Something Bigger to Paint** `EL_BRUSH_COMES_HOME` | 14 | `badges >= 12 && quest_done(:EL_PAINT_LOFT); after EL_PAINT_LOFT` | Marguerite Fane · the Lantern Theatre paint loft (after A Hole in the Sky, 12 badges) (145) | ★ ·  | Marguerite says Brush has finished the Pageant's sets. | +0 pts | Gives Brush the Smeargle with the palette chosen in A Hole in the Sky | wired |
+| **A Straight Runner** `ER_C15_2` | 15 | `badges >= 14` | Slag Mesa Prospector · The Slag Mesa (801) | ★ ·  | Show the prospector a Linoone. | $2400, EXPCANDYXL x2; +1 pts |  | wired |
+| **The Lost Bell** `ER_C15_4` | 15 | `badges >= 14` | Slag Mesa Hermit · The Slag Mesa (801) | ★ ·  | Find the hermit's bell in the Hush. | $2400, EXPCANDYXL x2; +1 pts |  | wired |
+| **A Young Dragon** `ER_C15_7` | 15 | `badges >= 14` | Slag Mesa Duelist · The Slag Mesa (801) | ★ ·  | Show the duelist a Jangmo-o. | $2400, EXPCANDYXL x2; +1 pts |  | wired |
 | **The Doll Who Waited** `EL_DOLL_WHO_WAITED` | 16 | `badges >= 14` | A doll in the attic · Thistledown Manor attic (547) | ★ · 68 | A lantern with a child's scrawl: 'SOMETHING KNOCKS IN THE THISTLEDOWN ATTIC. IT WANTS ITS BUTTONS.' | BANETTITE, GHOSTIUMZ; +2 pts |  | wired |
+| **The Humming Heartstone** `FV_STONE` | 17 | `badges >= 16; after FV_SHADOWS` | Chief Haru · Fernveil, the Elder Fern Shrine (530) | ★ · 85 | Chief Haru has kept a stone for the shinobi who saw through Ren's copies. | GRENINJITE; +2 pts |  | wired |
+| **The Lost Axe** `ER_C17_2` | 17 | `badges >= 16` | Gloamwood Woodcutter · The Gloamwood Verge (841) | ★ ·  | Find the woodcutter's axe in the Great Tree Roots. | $2700, EXPCANDYXL x2; +1 pts |  | wired |
+| **One Last Word** `ER_C17_3` | 17 | `badges >= 16` | Gloamwood Mourner · The Gloamwood Verge (841) | ★ ·  | Show the mourner a Ghost-type Pokémon. | $2700, EXPCANDYXL x2; +1 pts |  | wired |
+| **A Strong Arm** `ER_C17_5` | 17 | `badges >= 16` | Blindwater Boatwright · The Blindwater (840) | ★ ·  | Show the ferryman a Machoke. | $2700, EXPCANDYXL x2; +1 pts |  | wired |
+| **Bread for Gloaming** `ER_C17_6` | 17 | `badges >= 16` | Mothwell Baker · Mothwell (850) | ★ ·  | Take the baker's bread to the Gloaming innkeeper. | $2700, EXPCANDYXL x2; +1 pts |  | wired |
+| **Green in the Dark** `ER_C17_8` | 17 | `badges >= 16` | Blindwater Gardener · The Blindwater (840) | ★ ·  | Show the gardener a Grass-type Pokémon. | $2700, EXPCANDYXL x2; +1 pts |  | wired |
+| **Lost in the Roots** `ER_C17_9` | 17 | `badges >= 16` | Gloamwood Spelunker · The Gloamwood Verge (841) | ★ ·  | Bring the spelunker 4 Escape Ropes. | $2700, EXPCANDYXL x2; +1 pts |  | wired |
+| **Pink as Gorebyss** `ER_C17_10` | 17 | `badges >= 16` | Gloaming Lacemaker · Gloaming (440) | ★ ·  | Show the lacemaker a Gorebyss. | $2700, EXPCANDYXL x2; +1 pts |  | wired |
+| **Moth-Silk Thread** `ER_C17_11` | 17 | `badges >= 16` | Mothwell Silk-Spinner · Mothwell (850) | ★ ·  | Take the spinner's moth-silk thread to the net-mender at the Blindwater. | $2700, EXPCANDYXL x2; +1 pts |  | wired |
 | **The Old Pincer** `EL_OLD_PINCER` | 18 | `badges >= 16` | the Woodward · the Woodward's Hut, Gossamer Wood; the fight is in the Gossamer Heartwood (526) | ★★ · 86 | A lantern from the Woodward: 'THE OLD PINCER HAS TAKEN THE HEARTWOOD SAP. BRING SOMEONE STRONG.' | PINSIRITE; +3 pts |  | wired |
 | **Encore** `EL_ENCORE` | 18 | `badges >= 16` | Dorian Pell · the Grand Stage, Pell Playhouse, Saltmere (154) | ★ · 80 | A gilt-edged lantern: 'ONE NIGHT ONLY. THE PLAYHOUSE REQUIRES A STAR. - D.P.' | LOPUNNITE, NORMALIUMZ; +2 pts |  | wired |
 | **The Twilight Cloister** `EL_TWILIGHT_CLOISTER` | 18 | `badges >= 16` | the Abbess · the Twilight Cloister, Gloaming (440) | ★★★★★ · 78 | The last trial of the Quiet Way: walk the dusk-chapels from end to end without saying anything at all. **Twist:** Every chapel stages a scene that begs a response (a child asks the way, a Thornguard insults you, a ghost of someone you failed). Each choice list has a silent option, worded differently each time. Speaking costs nothing but resets you to the first chapel. Celestine watches from the eighth and finally speaks to you as herself. | MAGICALSEED x3; +5 pts | Resonance (Harmony +2); unlocks the Quiet Way's Evergreen rank | wired |
 | **Ruin Contract: Snuff the Dusk Lanterns** `RUIN_CT_MOTH_ASH` | 18 | `ruin_route` | Ash Broker · Gloaming Shadow Arch (Act V Ruin) (440) | ★ · 87 | Snuff the ward-lanterns protecting Gloaming's perimeter so Bleed floods the canopy. | $22000, CHOICESCARF, SILVERPOWDER; +5 pts |  | wired |
+| **The Leaf Crown** `FV_CROWN` | 18 | `badges >= 17; after FV_SHADOWS` | Chief Haru · Fernveil, beneath the Elder Fern Shrine (530) | ★ · 90 | Chief Haru will name a successor beneath the Elder Fern Shrine. Win the Leaf Crown from him. | $15000; +5 pts |  | wired |
+| **The Lost Banner** `ER_C18_1` | 18 | `badges >= 17` | Thornwatch Sentry · Thornwatch (870) | ★ ·  | Find the sentry's banner in Wyrmrest. | $2850, EXPCANDYXL x3; +1 pts |  | wired |
 
 ### The Tally — Isenmar
 
 | Quest | Ch | Unlock | Giver · where (map) | Rank · Rec Lv | What happens | Reward | Touches | Status |
 |---|---|---|---|---|---|---|---|---|
+| **Cliff Rescue** `ER_C03_8` | 3 | `badges >= 2` | Gullcry Rescuer · Gullcry Cliffs (561) | ★ ·  | Bring the rescuer 4 Ultra Balls. | $600, EXPCANDYS x3; +1 pts |  | wired |
 | **Two Hearths, One Pot** `IS_TWO_HEARTHS` | 4 | `badges >= 2 && var(102) >= 4` | Brenna and Sigvald · the Two Hearths inn, Frostwick (573) | ★ · 16 | The Two Hearths has two fireplaces, two cooks and one cooking contest that has lasted nineteen years. Both cooks want you to fetch their secret ingredient. | HONEY x3, LAVACOOKIE x2; one_pot: RARECANDY; +2 pts (+2 The Quiet Way) | Joint Trial (Elowen + Isenmar points); WORLD.md's Frostwick sidequest 'The Two Hearths' | wired |
 | **The Oathbound Parcel** `IS_OATH_PARCEL` | 4 | `badges >= 2 && var(102) >= 4` | Ingrith · the Half-Tally, Frostwick (573) | ★ · 17 | Carry a sealed oath-parcel from Frostwick to the Net Loft in Ebbmouth. In Isenmar a carried oath is not opened. Not ever. | $500; +3 pts | Isenmar 'oath' flavour: opening it costs a Trial point and earns you a very rude verse | wired |
 | **A Deed for the Skald** `IS_SKALDS_SAGA` | 4 | `badges >= 2 && var(102) >= 4` | Bersi Gullsong · the Ebbmouth Net Loft (160) | ★ · 19 | The Ebb Guild feast is tonight and Bersi has no new saga. He needs a deed. Any deed. He'll handle the exaggerating. | MYSTICWATER; bully: MARISOL+1; tall_tale: POTION; +2 pts | Marisol bond (+1 for flattening Gorm, who she can't touch because he's Guild) | wired |
@@ -77,11 +141,22 @@
 | **The Bandage Tin** `CB_WENLOW_DOCKS` | 4 | `badges >= 2` | Wenlow · Ebbmouth Harbour (160) | ★★ · 36 | Help 17-year-old dock-medic Wenlow treat injured Pelipper after the Ebb river stalls. | HYPERPOTION x3, FULLHEAL x2; +2 pts |  | wired |
 | **The Stalled Pod** `PD_WAILMER_TIDE` | 4 | `badges >= 2` | Harbour Pilot · Ebbmouth Sluice (160) | ★★ · 36 | Guide a stranded playful Wailmer pod back past the stalled Ebbmouth sluice. | LUREBALL x3, Wailmer Lv 32 (WATERVEIL); +2 pts |  | wired |
 | **The Names in Holmsby** `IS_EBB_HOLLOW` | 5 | `badges >= 3` | the fisher at the Veil · the Bleed Veil on the Reedholms' south bank (580) | ★ · 25 | In AF 296 the Ebb lifted itself off its bed over Holmsby and never put itself down. Everyone walked out under it. Their names are still cut on the village's boundary stones, under the Bleed, and the Tally has never counted them. | EXPCANDYM x2, BIGPEARL; +3 pts | the Bleed's reach (Ch5's key event is the Lowlight's wound; this is an old scar of the same kind); the Tally Mast at Ebbmouth | wired |
+| **Shocked Sentries** `ER_C10_1` | 10 | `badges >= 9` | Icewall Gate Guard · Rimeholt - Icewall Gate (303) | ★ ·  | Bring the guard 3 Paralyze Heals. | $1650, EXPCANDYL x2; +1 pts |  | wired |
+| **A Leaping Bug** `ER_C10_2` | 10 | `badges >= 9` | Sinking Quarter Scholar · Rimeholt - Sinking Quarter (309) | ★ ·  | Show the scholar a Lokix. | $1650, EXPCANDYL x2; +1 pts |  | wired |
+| **Rations for the Market** `ER_C10_3` | 10 | `badges >= 9` | Bailey Quartermaster · Whalebone Keep - Bailey (305) | ★ ·  | Take the quartermaster's rations to the Sled Market. | $1650, EXPCANDYL x2; +1 pts |  | wired |
+| **The Lost Seal** `ER_C10_4` | 10 | `badges >= 9` | Harbour Thane's Clerk · Rimeholt - Thane's Harbour (300) | ★ ·  | Find the Thane's seal in Snowbriar. | $1650, EXPCANDYL x2; +1 pts |  | wired |
+| **Reading the Ice** `ER_C10_5` | 10 | `badges >= 9` | Harbour Seer · Rimeholt - Thane's Harbour (300) | ★ ·  | Show the seer a Psychic-type Pokémon. | $1650, EXPCANDYL x2; +1 pts |  | wired |
+| **Lost in the Ice Caves** `ER_C10_6` | 10 | `badges >= 9` | Net Row Climber · Rimeholt - Net Row (314) | ★ ·  | Bring the climber 3 Escape Ropes. | $1650, EXPCANDYL x2; +1 pts |  | wired |
+| **The Bone-Keeper** `ER_C10_7` | 10 | `badges >= 9` | Icewall Gate Archaeologist · Rimeholt - Icewall Gate (303) | ★ ·  | Show the archaeologist a Marowak. | $1650, EXPCANDYL x2; +1 pts |  | wired |
+| **Tools for the Market** `ER_C10_8` | 10 | `badges >= 9` | Keep Blacksmith · Whalebone Keep - Bailey (305) | ★ ·  | Take the blacksmith's sled-runners to the Sled Market. | $1650, EXPCANDYL x2; +1 pts |  | wired |
+| **The Lost Compass** `ER_C10_9` | 10 | `badges >= 9` | Sinking Quarter Sailor · Rimeholt - Sinking Quarter (309) | ★ ·  | Find the sailor's compass in the Hoarwood. | $1650, EXPCANDYL x2; +1 pts |  | wired |
 | **The White Stag** `IS_WHITE_STAG` | 11 | `badges >= 9` | the lodge-keeper · Snowbriar (710) | ★★ · 48 | A white stag has been seen in the royal hunting woods. Elowen law says it's the Crown's. The trappers say it's nobody's. | $4000; +3 pts | Elowen vs Isenmar clan rights | wired |
-| **The Harpoon Rite** `IS_HARPOON_RITE` | 11 | `badges >= 9 && var(132) >= 7` | Old Halla Brinesdottir · the Great Tally, Rimeholt (306) | ★★★ · 50 | Every Harpooner earns the rank by facing the Old Bull on the ice. The Old Bull is a Cetitan. It has never once been harpooned. **Twist:** Boss Cetitan (3 bars) on :FROZEN_LAKE; the field cracks to :WATER_SURFACE at bar 2. Nobody harpoons it: the rite is to stand your ground. Win and it slaps the ice twice and swims under you (no catch). The calf that follows it out joins you (EVENT IS_CETODDLE). | NEVERMELTICE; +4 pts | Opens after the court (story/30_SCRIPT_CH11.md, the Tally board); the calf joins you (EVENT IS_CETODDLE) | wired |
-| **Eleven Years at One Hole** `IS_ELEVEN_YEARS` | 11 | `badges >= 9 && var(132) >= 7` | Old Torstein · the ice-fishing flats, Rimeholt (300) | ★ · 47 | Old Torstein has fished one ice-hole for eleven years waiting for a single bite. He has not noticed he is sitting on an Avalugg. **Twist:** You fish his hole; a Tatsugiri has been nibbling the bait for eleven years without ever taking the hook. When Torstein stands up to cheer, his 'seat' stands up too. Reward: the Tatsugiri. | Tatsugiri Lv 48 (COMMANDER); +2 pts | 15_COMEDY Isenmar bit; opens after the court (story/30_SCRIPT_CH11.md) | wired |
+| **The Harpoon Rite** `IS_HARPOON_RITE` | 11 | `badges >= 9 && (var(132) >= 7 or (switch(195) and var(102) >= 11))` | Old Halla Brinesdottir · the Great Tally, Rimeholt (306) | ★★★ · 50 | Every Harpooner earns the rank by facing the Old Bull on the ice. The Old Bull is a Cetitan. It has never once been harpooned. **Twist:** Boss Cetitan (3 bars) on :FROZEN_LAKE; the field cracks to :WATER_SURFACE at bar 2. Nobody harpoons it: the rite is to stand your ground. Win and it slaps the ice twice and swims under you (no catch). The calf that follows it out joins you (EVENT IS_CETODDLE). | NEVERMELTICE; +4 pts | Opens after the court (story/30_SCRIPT_CH11.md, the Tally board); the calf joins you (EVENT IS_CETODDLE) | wired |
+| **Eleven Years at One Hole** `IS_ELEVEN_YEARS` | 11 | `badges >= 9 && (var(132) >= 7 or (switch(195) and var(102) >= 11))` | Old Torstein · the ice-fishing flats, Rimeholt (300) | ★ · 47 | Old Torstein has fished one ice-hole for eleven years waiting for a single bite. He has not noticed he is sitting on an Avalugg. **Twist:** You fish his hole; a Tatsugiri has been nibbling the bait for eleven years without ever taking the hook. When Torstein stands up to cheer, his 'seat' stands up too. Reward: the Tatsugiri. | Tatsugiri Lv 48 (COMMANDER); +2 pts | 15_COMEDY Isenmar bit; opens after the court (story/30_SCRIPT_CH11.md) | wired |
 | **The Sinking Quarter** `IS_SINKING_QUARTER` | 11 | `switch(128)` | a net-mender of Net Row · the Sinking Quarter, Rimeholt (309) | ★★★ · 52 | After the Thaw, the lower town is going under. Three families won't leave without their boat, their grandmother and their Lapras, in that order. | EXPCANDYL x2; +4 pts | Refugee arc (S168 ISENMAR_MARTIAL_LAW); Thane / Anja politics | wired |
 | **The Hearth in the Whiteout** `IS_YUKI_HEARTH` | 11 | `badges >= 9` | Rimeholt Guide · Rimeholt Snowfield (300) | ★★★ · 62 | Investigate the Froslass Yuki-onna myth on Lake Rime — discovering a grieving spirit freezing footprints only to steer travellers away from thin crevasses. | DAWNSTONE, ICYROCK; +3 pts |  | wired |
+| **A Sand-Digger** `ER_C11_1` | 11 | `badges >= 10` | Anchorhold Trader · Anchorhold (730) | ★ ·  | Show the trader a Sandshrew. | $1800, EXPCANDYL x3; +1 pts |  | wired |
+| **The Lost Ledger** `ER_C11_3` | 11 | `badges >= 10` | Rime Keep Steward · Skaldfast - Rime Keep (922) | ★ ·  | Find the steward's ledger in the Lower Gantries. | $1800, EXPCANDYL x3; +1 pts |  | wired |
 | **The Saga of the Glass Dunes** `IS_SAGA_OF_THE_ICE` | 15 | `badges >= 13` | Bersi Gullsong · Skaldfast (921) | ★★★★★ · 70 | Bersi wants to sing the war. Truthfully, for once. He needs a witness who stood on the glass. | Lapras "Saga" Lv 45 (WATERABSORB); +5 pts | War choices (war_climax / war_terms): the saga's words follow what you chose | wired |
 | **The Causeway Matriarch** `IS_CAUSEWAY_MATRIARCH` | 18 | `badges >= 16` | the Matriarch · the Frostflat Causeway at low tide (560) | ★ · 78 | A Kangaskhan the size of a hut has taken the Frostflat Causeway. | KANGASKHANITE; +3 pts |  | wired |
 
@@ -90,7 +165,7 @@
 | Quest | Ch | Unlock | Giver · where (map) | Rank · Rec Lv | What happens | Reward | Touches | Status |
 |---|---|---|---|---|---|---|---|---|
 | **Form 7-B** `ZE_FORM_7B` | 1 | `switch(103)` | Grant Kiosk P-3NNY · the Quarantine Customs Hall, Ferrow's Landing (108) | ★ · 5 | CALL FOR PROPOSALS #0001: DISPOSAL OF UNCLAIMED LIVESTOCK, CRATE 7-B. BOUNTY: $500. | disposed: $500, MERIDIAN+1; adopted: POTION x2; +2 pts | Meridian standing (+1 if you sign the disposal form); the Charcadet is collected after Badge 2 | wired |
-| **Field Survey: Coastal** `ZE_FIELD_SURVEY` | 2 | `switch(103)` | Grant Kiosk P-3NNY · any P-3NNY kiosk (Ferrow's Landing, Saltmere, Ebbmouth) (108) | ★ · 10 | CALL FOR PROPOSALS #0002: RECORD BATTLES ON THREE (3) DIFFERENT FIELDS. DATA IS THE CURRENCY OF THE FUTURE. SO IS CURRENCY. | EXPCANDYS x3; +2 pts | Field Notes (fields_seen) | wired |
+| **Field Survey: Coastal** `ZE_FIELD_SURVEY` | 2 | `switch(103) or (switch(195) and var(150) >= 3)` | Grant Kiosk P-3NNY · any P-3NNY kiosk (Ferrow's Landing, Saltmere, Ebbmouth) (108) | ★ · 10 | CALL FOR PROPOSALS #0002: RECORD BATTLES ON THREE (3) DIFFERENT FIELDS. DATA IS THE CURRENCY OF THE FUTURE. SO IS CURRENCY. | EXPCANDYS x3; +2 pts | Field Notes (fields_seen) | wired |
 | **The Lattice Hums Wrong** `ZE_LATTICE_HUM` | 4 | `badges >= 2 && var(102) >= 4` | Grant Kiosk P-3NNY/2 · the tidal Lattice station, Ebbmouth (160) | ★ · 20 | CALL FOR PROPOSALS #0003: ACOUSTIC SURVEY OF THE EBBMOUTH TIDAL LATTICE DURING 'STUTTER EVENTS'. RECORDER PROVIDED. | $300; meridian: $1500, MERIDIAN+1; guild: MARISOL+1; larch: EXPCANDYS x2; +3 pts | Meridian standing or Marisol bond, depending on who gets the recordings (foreshadows Larch's tide data in Ch4) | wired |
 | **Off the Beat** `ZE_OCTAVE_OFF_BEAT` | 5 | `badges >= 3` | Grant Kiosk P-3NNY / Cadence of the Octave · the Lowlight steps, Lumen City (181) | ★ · 26 | CALL FOR PROPOSALS #0031: NOISE COMPLIANCE, LOWLIGHT BLOCK 9. A STREET DRUMMER'S JOLTEON BLACKS OUT THE BLOCK. BOUNTY: $800. | $800, CELLBATTERY x2; unknown: RES+1; fault: $800, MERIDIAN+1; +3 pts | The Octave: Cadence (3 of 8 in gym order); Meridian standing if you file it as a Lattice fault | wired |
 | **The Machine Wants Compliments** `ZE_FIZZBOLT` | 5 | `badges >= 3` | a Fizzbolt vending machine · Lumen City Concourse (180) | ★ · 24 | A Lumen vending machine has gained sentience from the free current and only sells Fizzbolt to people who compliment it. | SODAPOP x6, CELLBATTERY; +2 pts | none (15_COMEDY: the vending quest); the free current's Rotom, one more of Lumen's | wired |
@@ -104,7 +179,15 @@
 | **Living Lighthouses** `SQ_GRID_AMPHAROS` | 6 | `badges >= 3` | Lowlight Warden · Lumen Tenements (180) | ★★ · 42 | Restore emergency warmth to Lowlight's darkened tenement blocks using voluntary Ampharos lighthouses. | LIGHTCLAY; +2 pts |  | wired |
 | **Tangled Polarity** `PD_MAGNEMITE_OUTAGE` | 6 | `badges >= 3` | Tram Conductor · Lumen Tramway (180) | ★★ · 42 | Untangle a panicked Magnemite swarm magnetized to a stalled Lumen tram. | METALCOAT; +2 pts |  | wired |
 | **The Rainproof Awning** `SQ_DEX_AWNING` | 6 | `badges >= 4` | Lowlight Carpenter · Lowlight Memorial Step (608) | ★★ · 43 | Build a rainproof awning over Dex's memorial step beside his faithful Yamper. | SHELLBELL; +2 pts |  | wired |
+| **Orders for Skaldfast** `ER_C11_2` | 11 | `badges >= 10` | Skybridge Courier · Skyreach - Skybridge Ward (324) | ★ ·  | Take the courier's orders to the Skaldfast walls. | $1800, EXPCANDYL x3; +1 pts |  | wired |
 | **Cut Loose** `ZE_COURIER` | 12 | `badges >= 10` | a pilot at the anchor-smithy · Anchorhold (730) | ★★★ · 52 | Deliver a sealed key-ring to an airship before the embargo inspectors board. The key-ring jingles by itself. | +4 pts | Meridian standing vs the smugglers | wired |
+| **A Fighting Chance** `ER_C12_8` | 12 | `badges >= 11` | Causeway Brawler · Conductors' Causeway (740) | ★ ·  | Show the brawler a Fighting-type Pokémon. | $1950, EXPCANDYL x3; +1 pts |  | wired |
+| **A Ticket for the Wood** `ER_C12_11` | 12 | `badges >= 11` | Causeway Conductor · Conductors' Causeway (740) | ★ ·  | Take the conductor's ticket bundle to the Looking-Glass Wood stop. | $1950, EXPCANDYL x3; +1 pts |  | wired |
+| **The Lost Wrench** `ER_C12_17` | 12 | `badges >= 11` | Causeway Engineer · Conductors' Causeway (740) | ★ ·  | Find the engineer's wrench at the Antumbra Threshold. | $1950, EXPCANDYL x3; +1 pts |  | wired |
+| **A Clock for the Road** `ER_C15_3` | 15 | `badges >= 14` | Cogsworth Clockmaker · Cogsworth (400) | ★ ·  | Take the clockmaker's clock to the Noonless Road innkeeper. | $2400, EXPCANDYXL x2; +1 pts |  | wired |
+| **Messages by Air** `ER_C15_5` | 15 | `badges >= 14` | Cogsworth Pigeon-Keeper · Cogsworth (400) | ★ ·  | Show the pigeon-keeper a Flying-type Pokémon. | $2400, EXPCANDYXL x2; +1 pts |  | wired |
+| **Gears for the Mesa** `ER_C15_8` | 15 | `badges >= 14` | Cogsworth Engineer · Cogsworth (400) | ★ ·  | Take the engineer's gears to the Slag Mesa pump. | $2400, EXPCANDYXL x2; +1 pts |  | wired |
+| **A Fiery Test** `ER_C15_10` | 15 | `badges >= 14` | Cogsworth Smith · Cogsworth (400) | ★ ·  | Show the smith a Fire-type Pokémon. | $2400, EXPCANDYXL x2; +1 pts |  | wired |
 | **Return to Sender** `ZE_RETURN_TO_SENDER` | 16 | `badges >= 14` | Postmaster Halloran · Gale Post Hall, Skyreach (325) | ★ · 68 | CALL FOR PROPOSALS #0412: DEAD LETTERS, THREE (3). DELIVER BY HAND. PRIZE: ONE (1) DRAWER, CLEARED. | PIDGEOTITE, ELECTRIUMZ; +2 pts |  | wired |
 | **The Laureate's Prize** `ZE_LAUREATE` | 16 | `badges >= 14` | Registrar Odalys Venn · the Prize Exchange, Lumen City (194) | ★★★★★ · 72 | The Exchange's highest prize: enter a machine of your own design in the Cogsworth Invention Bout. Your machine is your team. | ABILITYPATCH; +5 pts | Magnus / Meridian politics (MAGNUS_KEPT_FAITH flavour) | wired |
 | **Ruin Contract: Cross-Wire the Lattice** `RUIN_CT_GRID_LEAK` | 16 | `ruin_act4` | Sump Courier · Cogsworth Back-Alley Conduit (Altered Act IV) (400) | ★ · 83 | Smuggle Meridian's substation ciphers straight into the Sump Barons' hands. | $20000, CHOICESPECS; +4 pts |  | wired |
@@ -123,8 +206,12 @@
 | **Lamplighter Kids** `NA_LAMPLIGHTER_KIDS` | 9 | `badges >= 7` | Pip's friend from the lamp-runners · Ironreach (260) | ★★ · 40 | Three lamp-runner children went into the old sumps after a rumour of treasure. Their lamps are running out. | EXPCANDYM x3; +3 pts |  | wired |
 | **Two Lucarios** `NA_GARRET` | 9 | `switch(123)` | Six-Fingers Ottoline · Ironreach's lower shafts (263) | ★★★ · 46 | A foreign trainer is asking every pit-fighter in Ironreach the same question about his Lucario. | BLACKBELT; +3 pts | CAMEOS.md #3 'Two Lucarios' (FESTIVAL_GARRET) | wired |
 | **The Lift Strike** `NA_LIFT_STRIKE` | 16 | `badges >= 14` | the lift-workers' union · Midstair (830) | ★★★ · 70 | The cable-lift workers have stopped every lift between Zenith and Nadir. The Directorate wants them moving by morning. | $6000; +4 pts | Meridian vs Hollow standing; Mandate state | wired |
+| **Red Steel** `ER_C16_1` | 16 | `badges >= 15` | Moon Market Collector · Underveil - Moon Market (423) | ★ ·  | Show the collector a Scizor. | $2550, EXPCANDYXL x2; +1 pts |  | wired |
 | **Dogs of the Moon Market** `NA_MOON_MARKET_DOGS` | 17 | `badges >= 15` | Six-Fingers Ottoline · the Moon Market, Underveil (423) | ★ · 74 | CHALK: BARONS' KENNEL. THREE CAGES. NOBODY SAW NOTHING. | HOUNDOOMINITE, DARKINIUMZ; +3 pts |  | wired |
 | **Mother Gutter's Ledger** `NA_GUTTER_DEBTS` | 17 | `badges >= 15` | Mother Gutter · the Moon Market, Underveil (423) | ★ · 72 | Three debtors in the Moon Market owe the oldest sump-baron in Nadir. Collect, pay it yourself, or forgive it. She'll know either way. **Twist:** Each debtor has a reason (a sick Pokemon, a Mandate fine, a lie). You can pay one debt yourself, forgive one, fight one. Mother Gutter rewards whatever you did, as long as you did it on purpose. Then she fights you (Corrosive Mire). | +4 pts | Nadir independence arc (S149); Nyx bond flavour. Mother Gutter pays in person: $8000 and Black Sludge. | wired |
+| **Lamp Oil** `ER_C17_1` | 17 | `badges >= 16` | Throat Cave-Guide · The Throat (852) | ★ ·  | Take the guide's lamp oil to the Blindwater ferryman. | $2700, EXPCANDYXL x2; +1 pts |  | wired |
+| **Out of Great Balls** `ER_C17_4` | 17 | `badges >= 16` | Throat Hunter · The Throat (852) | ★ ·  | Bring the hunter 2 Great Balls. | $2700, EXPCANDYXL x2; +1 pts |  | wired |
+| **The Lost Journal** `ER_C17_7` | 17 | `badges >= 16` | Throat Explorer · The Throat (852) | ★ ·  | Find the explorer's journal in the Lightless Deep. | $2700, EXPCANDYXL x2; +1 pts |  | wired |
 | **Sweetrot** `NA_SWEETROT` | 18 | `switch(150)` | a Sweetrot vendor · the Moon Market, Underveil (423) | ★★★★ · 76 | The Sweetrot vendors woke from Pecharunt's spell craving tea. Terrible tea. One cup in particular. | Poltchageist Lv 72 (HOSPITALITY); +4 pts | Running gag 1 (Larch's kelp tea) | wired |
 | **The Memory Kata** `NA_MEMORY_KATA` | 19 | `badges >= 17` | Six-Fingers Ottoline · the Last Rung, Ironreach (260) | ★★ · 82 | CHALK: PAWN SHELF, TOP ROW. A WARDGUARD STONE. THE OWNER WANTS IT GONE TO SOMEONE WHO'LL USE IT. | LUCARIONITE, FIGHTINIUMZ; +4 pts |  | wired |
 | **Bedside Manner** `NA_BEDSIDE_MANNER` | 21 | `badges >= 18` | Corvin · Corvin Mott's Infirmary, Mirefen (223) | ★ · 86 | CHALK, IN A ROUND HAND THAT NOBODY HAS RUBBED OUT: INFIRMARY NEEDS VISITORS. NOT DOCTORS. JUST VISITORS. - W. | AUDINITE; +2 pts |  | wired |
@@ -134,6 +221,14 @@
 | Quest | Ch | Unlock | Giver · where (map) | Rank · Rec Lv | What happens | Reward | Touches | Status |
 |---|---|---|---|---|---|---|---|---|
 | **The Little Crucible** `AS_LITTLE_CRUCIBLE` | 4 | `badges >= 2` | Sergeant Brakka Emberhide · the Legion recruiting barge, Saltmere harbour (146) | ★ · 21 | WRIT OF FLAME: three bouts, back to back, no healing. Then the barge's mascot. Win and the Legion respects you. Lose and the Legion respects you less. | $1200, QUICKCLAW; +3 pts | Ashkaar flavour: honesty is law; signing up (flag :recruited) changes how later Legion NPCs greet you | wired |
+| **The Lost Whistle** `ER_C07_2` | 7 | `badges >= 6` | Dragon Roost Keeper · Pyre Keep - Dragon Roosts (248) | ★ ·  | Find the keeper's dragon whistle in the Slag Ward. | $1200, EXPCANDYM x3; +1 pts |  | wired |
+| **A Steel Test** `ER_C07_3` | 7 | `badges >= 6` | Forge Master · Cindervault - Forge Terraces (240) | ★ ·  | Show the forge master a Steel-type Pokémon. | $1200, EXPCANDYM x3; +1 pts |  | wired |
+| **Keep the Wild Ones Out** `ER_C07_4` | 7 | `badges >= 6` | Rampart Sentry · Pyre Keep - Rampart (245) | ★ ·  | Bring the sentry 2 Super Repels. | $1200, EXPCANDYM x3; +1 pts |  | wired |
+| **A Strong Back** `ER_C07_5` | 7 | `badges >= 6` | Roost Hand · Pyre Keep - Dragon Roosts (248) | ★ ·  | Show the roost hand a Mudsdale. | $1200, EXPCANDYM x3; +1 pts |  | wired |
+| **Papers for Scaldwater** `ER_C07_6` | 7 | `badges >= 6` | Caldera Gate Clerk · Cindervault - Caldera Gate (243) | ★ ·  | Take the clerk's travel papers to the Scaldwater bath-keeper. | $1200, EXPCANDYM x3; +1 pts |  | wired |
+| **The Lost Hammer** `ER_C07_7` | 7 | `badges >= 6` | Forge Apprentice · Cindervault - Forge Terraces (240) | ★ ·  | Find the apprentice's hammer in the Slag Ward. | $1200, EXPCANDYM x3; +1 pts |  | wired |
+| **The Ghost on the Wall** `ER_C07_8` | 7 | `badges >= 6` | Rampart Watch · Pyre Keep - Rampart (245) | ★ ·  | Show the watch a Ghost-type Pokémon. | $1200, EXPCANDYM x3; +1 pts |  | wired |
+| **Snakebite** `ER_C07_9` | 7 | `badges >= 6` | Pyre Road Traveller · The Pyre Road (652) | ★ ·  | Bring the traveller 3 Antidotes. | $1200, EXPCANDYM x3; +1 pts |  | wired |
 | **Too Loud for the Choir** `AS_OCTAVE_TOO_LOUD` | 8 | `badges >= 6` | Forte of the Octave · the Crucible on the caldera rim, Cindervault (240) | ★ · 38 | Writ of Flame: a Choir singer wants a Writ. The Crucible will hear her if she brings a second. | $2000, HEATROCK; +3 pts | The Octave: Forte (6 of 8 in gym order); Ashkaar honesty (she must say who she is) | wired |
 | **Seven Bouts** `AS_SEVEN_BOUTS` | 8 | `badges >= 6` | Legate Varra Kosk · the Crucible, Cindervault (240) | ★ · 38 | The Crucible's entry rite: seven legion fighters, back to back, on the caldera floor. No items. No healing. No complaining. **Twist:** Volcanic field; bout 4 is a double; bout 7 is the Legate's adjutant on a Dragon's Den preview. The Herald introduces you with whatever the Saltmere barge called you. | CHARCOAL, FIRESTONE; +4 pts | Ashkaar recruitment flag from the Saltmere barge is honoured here (skip bout 1) | wired |
 | **The Lava-Tube Terror** `AS_DRUDDIGON` | 8 | `badges >= 6` | a Hearthguild smith · The Cinderhorn (664) | ★★ · 40 | A Druddigon has made the Cinderhorn lava tubes its own. Three smiths' Pokemon came back scorched. The Legion wants it beaten, not killed. | Druddigon Lv 37 (ROUGHSKIN); +4 pts | Honesty law: report how the fight really went (lying costs a fine) | wired |
@@ -141,12 +236,14 @@
 | **Afraid of Heights** `AS_AFRAID_OF_HEIGHTS` | 8 | `badges >= 8` | Recruit Tamm · the Dragon Roosts, Pyre Keep (248) | ★★ · 40 | A dragon-rider recruit is afraid of heights and has been assigned a Trapinch 'until he's ready'. He has been not-ready for two years. **Twist:** Three spars with Tamm's Trapinch (Lv 34, 35, then a Vibrava at 36). When it becomes a Vibrava it takes Tamm three feet off the ground and he screams with joy. He gives you the Noibat he was also assigned, because 'it looks at me like it knows'. | Noibat Lv 36 (INFILTRATOR); +3 pts | 15_COMEDY Ashkaar bit; story/29 line 98 ('I'm afraid of heights. They don't know.') | wired |
 | **Ashes Home** `AS_ASHES` | 8 | `badges >= 8` | the Legion quartermaster · Scaldwater (650) | ★★ · 37 | A Nadir-born legionnaire died at the caldera. His Houndour won't leave his urn. Somebody has to carry both of them home to Scaldwater. | Houndour Lv 34 (FLASHFIRE), RES+1; +4 pts | War arc: Ashkaar recruiting Nadir youths; Harmony | wired |
 | **The Trial of Truth** `AS_TRIAL_OF_TRUTH` | 8 | `badges >= 6 && switch(120) && var(129) >= 7` | Herald Pyke · the Hall of Oaths, Pyre Keep (247) | ★★★ · 41 | Ashkaar judges a lie by combat. A Legion officer swears that on the night of the caldera crisis the Dominion's hands were clean. You were there. **Twist:** Whatever you say is a choice with consequences; contradicting the officer starts an ASHKAAR_OFFICER duel on :VOLCANIC under 'oath rules'. Win and the Legion admits the Dominar's order publicly, which nobody in the hall has seen before. | FLAMEORB; silent: ; +4 pts | Caldera result (V110) and the Light Stone (:ch8_lightstone); Ashkaar war politics (S121) | wired |
+| **Dragon Burns** `ER_C08_3` | 8 | `badges >= 7` | Wyrmtongue Medic · The Wyrmtongue (673) | ★ ·  | Bring the medic 4 Hyper Potions. | $1350, EXPCANDYM x3; +1 pts |  | wired |
 | **The Egg Run** `AS_EGG_RUN` | 9 | `badges >= 12` | the Roost-mistress · the Dragon Roosts, Cindervault (248) | ★★★ · 42 | Carry a warm dragon egg across the Cinderhorn to the far roost. Egg-hunters know the route. The egg must not get cold. | Axew Lv 1; +4 pts | Earliest Axew (wild only from Badge 17) | wired |
 | **The Heavy Latch** `CB_KAITO_2` | 9 | `badges >= 6` | Warden Kaito · Ironreach Conclave (260) | ★★★ · 55 | Spar with Kaito and Riolu in Ironreach as an iron mine gate clangs shut — awakening Kaito's Marrowgate memory. | EXPERTBELT; +3 pts |  | wired |
 | **Blacksmith's Pride** `AS_BLACKSMITHS_PRIDE` | 15 | `badges >= 13 && quest_done(:OS_RING_DAY) && !mega_ring; after OS_RING_DAY` | Brann Holloway · the Hearthguild Hall, Cindervault, and Corvin Mott's Infirmary, Mirefen (after the Ring-Day) (244) | ★ ·  | Bastian says the split ring is Brann's business. | +0 pts | The Mega Ring's forging (AS_FORGE_REMEMBERS hands it over at 15 badges). Brann's hands shake near the chip: the Ch17 confession pays it off. | wired |
 | **The Forge Remembers** `AS_FORGE_REMEMBERS` | 17 | `badges >= 15 && quest_done(:AS_BLACKSMITHS_PRIDE); after AS_BLACKSMITHS_PRIDE` | Brann Holloway · the Hearthguild Hall, Cindervault (after Blacksmith's Pride and Gym 15) (244) | ★ ·  | Brann's ring is out of the ash. | MEGARING, CAMERUPTITE; +0 pts | Gives the Mega Ring (Mega Evolution and Z-moves open, PrismfallMega::RING_BADGES) and the Cameruptite; takes the Split Ring. | wired |
 | **Old Cinder** `AS_OLD_CINDER` | 17 | `badges >= 15` | Roost-keeper Tarn · Pyre Keep, the Dragon Roosts (248) | ★ · 72 | WRIT: The war-Charizard Old Cinder will not leave the high roost. Its rider fell at the front. Bring it down, honourably. | CHARIZARDITEX, DRAGONIUMZ; +3 pts |  | wired |
 | **The Brazier Writ** `AS_BRAZIER_WRIT` | 18 | `badges >= 16` | Legate Varra Kosk · the Crucible, Cindervault (240) | ★★ · 86 | WRIT OF THE BRAZIER: the Crucible keeps one heartstone for one who earns it without being born to a dragon. | SALAMENCITE, FIRIUMZ; +4 pts |  | wired |
+| **Seeds for Wyrmrest** `ER_C18_2` | 18 | `badges >= 17` | Wyrmrest Gardener · Wyrmrest (460) | ★ ·  | Show the gardener a Grass-type Pokémon. | $2850, EXPCANDYXL x3; +1 pts |  | wired |
 | **Dragonsworn** `AS_DRAGONSWORN` | 19 | `badges >= 17` | Legate Varra Kosk · the Wyrmrest proving ground (460) | ★★★★★ · 83 | The highest brand in Ashkaar. Stand in the Dragon's Den and fight the Legate's own dragon while the legions watch. | MUSCLEBAND; +5 pts | DOMINAR_SWAYED flavour; Sigrun bond | wired |
 | **Ruin Contract: The Forged Sea-Chart** `RUIN_CT_FORGED_DISPATCH` | 19 | `ruin_route` | Smuggler Captain · Wyrmrest Wall Cistern (Act V Ruin) (460) | ★ · 90 | Plant falsified Isenmar fleet counts in Ashkaar's war tent to guarantee total Dry Tide collision. | $25000, CHOICEBAND, DRAGONGEM; +5 pts |  | wired |
 
@@ -154,35 +251,69 @@
 
 | Quest | Ch | Unlock | Giver · where (map) | Rank · Rec Lv | What happens | Reward | Touches | Status |
 |---|---|---|---|---|---|---|---|---|
+| **Sunstroke** `ER_C05_1` | 5 | `badges >= 4` | Sinkwell Medic · Duneholt - Sinkwells (214) | ★ ·  | Bring the Sinkwell medic 3 Hyper Potions. | $900, EXPCANDYM x2; +1 pts |  | wired |
+| **The Elector's Order** `ER_C05_3` | 5 | `badges >= 4` | Palace Steward · Elector's Palace - Courtyard (205) | ★ ·  | Take the steward's order to the spice merchant in the Terrace Bazaar. | $900, EXPCANDYM x2; +1 pts |  | wired |
+| **The Lost Keys** `ER_C05_4` | 5 | `badges >= 4` | Sandgate Guard · Duneholt - Sandgate (203) | ★ ·  | Find the guard's keys in the Sinkwells. | $900, EXPCANDYM x2; +1 pts |  | wired |
+| **Who Turns Out the Lamps?** `ER_C05_5` | 5 | `badges >= 4` | Aquifer Lamplighter · Duneholt - Aquifer Quarter (204) | ★ ·  | Show the lamplighter a Ghost-type Pokémon. | $900, EXPCANDYM x2; +1 pts |  | wired |
+| **The Dragon of the Palace** `ER_C05_7` | 5 | `badges >= 4` | Palace Storyteller · Elector's Palace - Courtyard (205) | ★ ·  | Show the storyteller a Drampa. | $900, EXPCANDYM x2; +1 pts |  | wired |
+| **Water for the Bazaar** `ER_C05_8` | 5 | `badges >= 4` | Aquifer Water-Seller · Duneholt - Aquifer Quarter (204) | ★ ·  | Take the water-seller's jug to the bazaar's tea house. | $900, EXPCANDYM x2; +1 pts |  | wired |
 | **The Noon Bell** `OS_OCTAVE_NOON_BELL` | 6 | `badges >= 4` | Sona of the Octave · the Temple of the Noon Sun, outside Duneholt (new map 606, off Sunbleach Flats 613; 215 is the Gym 5 Mastery) (606) | ★ · 30 | Clay tablet: the old sun temple's light-shaft has filled with sand. Its keeper needs diggers. Its keeper says she knew you'd read this. | $1500, SUNSTONE; +3 pts | The Octave: Sona (4 of 8 in gym order) | wired |
 | **Kevin** `OS_KEVIN` | 6 | `badges >= 4` | the Dig Lab interns · the Dig Lab, Duneholt (209) | ★ · 29 | The interns revived a fossil they can't identify. They call it Kevin. Kevin is a rock. Kevin is in the staff photo. | Carbink "Kevin" Lv 28 (STURDY); +2 pts | 15_COMEDY Ossaria bit | wired |
 | **The Riddle Trader** `OS_RIDDLE_CARAVAN` | 6 | `badges >= 4` | a caravan trader · Copperdune caravanserai (610) | ★ · 27 | A caravan trader only barters in riddles. She doesn't know the answers either. She wants you to find them. | Trapinch Lv 27 (SHEERFORCE); +2 pts | 15_COMEDY Ossaria bit | wired |
 | **Tomb Freight** `OS_TOMB_FREIGHT` | 6 | `badges >= 4` | the freight-depot foreman · Copperdune (610) | ★★ · 30 | A locked railway car bound for Lumen is heavier than its manifest. Meridian says machine parts. The tomb-guild says grave goods. | $3500; +3 pts | Meridian vs Ossarian Electors | wired |
-| **The Mural Gallery's Missing Letter** `OS_UNOWN_MURALS` | 6 | `switch(116)` | Curator-Elect Nasrin Vael · the Mural Gallery, Duneholt (207) | ★★ · 30 | One Unown is missing from the gallery's great inscription, and the sentence is wrong without it. | TM28; +3 pts | Lore (Prismfall, Legend Plate seed) | wired |
+| **The Mural Gallery's Missing Letter** `OS_UNOWN_MURALS` | 6 | `switch(116) // (switch(195) && badges >= 5)` | Curator-Elect Nasrin Vael · the Mural Gallery, Duneholt (207) | ★★ · 30 | One Unown is missing from the gallery's great inscription, and the sentence is wrong without it. | TM28; +3 pts | Lore (Prismfall, Legend Plate seed) | wired |
 | **Something in the Sinkholes** `OS_SINKFIELD` | 7 | `badges >= 5` | a Sinkwells water-carrier · Sinkfield (628) | ★★ · 31 | Something flat and grinning is dragging water-carriers' Pokemon into the Sinkfield sinkholes. | Galarian Stunfisk Lv 31 (MIMICRY); +4 pts | Bleed zone; Imprinted variant | wired |
 | **Two Ghosts in the Sand** `CB_JUNO_KESTREL_2` | 7 | `badges >= 4` | Juno · Duneholt Terrace (200) | ★★ · 46 | Share a campfire outside Duneholt's Ossuary as Juno and Kestrel talk about Aunt Elin and Morwen. | EXPCANDYL, JUNO+2; +2 pts |  | wired |
 | **The Painted Slab** `PD_RUNERIGUS_SLAB` | 7 | `badges >= 4` | Ossarian Archivist · Duneholt Ruins (200) | ★★ · 46 | Piece together a painted clay tablet in Duneholt's ruins without waking its ancient wrath. | SOFTSAND, Galarian Yamask Lv 44 (WANDERINGSPIRIT); +2 pts |  | wired |
+| **The Lost Locket** `ER_C08_1` | 8 | `badges >= 7` | Ashwood Hermit · The Petrified Ashwood (663) | ★ ·  | Find the hermit's locket in the Cinderhorn Caldera. | $1350, EXPCANDYM x3; +1 pts |  | wired |
+| **Testing the Ore** `ER_C08_2` | 8 | `badges >= 7` | Barrens Prospector · The Cinderglass Barrens (662) | ★ ·  | Show the prospector a Steel-type Pokémon. | $1350, EXPCANDYM x3; +1 pts |  | wired |
 | **The Ring-Day** `OS_RING_DAY` | 14 | `badges >= 13 && !mega_ring` | Bastian Ore · Bastian's lamp-room, the lowest of the Cragholm Lift Galleries (after Gym 13) (363) | ★ ·  | Bastian wants you in his lamp-room. | SPLITRING, AGGRONITE; +0 pts | Gives the Split Ring (Brann's old ring; the Mega Ring itself comes from AS_FORGE_REMEMBERS at 15 badges) and the Aggronite. Foreshadows the PC's splinter: the ring sings, and sings its own band apart. | wired |
 | **Amber, Again** `OS_AMBER_AGAIN` | 14 | `badges >= 12` | Sahar Ostrand · Sahar's Dig Lab, Duneholt (209) | ★ · 60 | TABLET: The Old Amber held two things. The Warden kept one. Bring her the other, alive. | AERODACTYLITE; +2 pts |  | wired |
 | **The Unquiet Elector** `OS_UNQUIET_ELECTOR` | 14 | `badges >= 12` | an embalmer of Vigil · Vigil (770) | ★★★ · 62 | A dead Elector keeps walking out of his tomb-mirror to vote. The Veiled Synod says the dead are theirs. Vigil says the dead are Vigil's. | Galarian Yamask Lv 60 (WANDERINGSPIRIT); +4 pts (+2 The Rite of Reflection) | Tomb-law vs the Synod; Antumbra joint points | wired |
 | **Where the Well Went** `OS_UNDERSANDS` | 14 | `badges >= 12 && switch(137)` | Sahar's foreman · the Duneholt Undersands (783) | ★★★★ · 62 | Duneholt's well is dry. The diggers think the water went down. They want someone to follow it. | TELLURICSEED x2, EXPCANDYL x2; +4 pts | Groudon arc prelude; V109 DUNEHOLT_WELL | wired |
 | **The Bonewright's Rite** `OS_BONEWRIGHT` | 14 | `badges >= 13` | Curator-Elect Nasrin Vael · Cragholm (360) | ★★★★★ · 64 | Reassemble a whole fossil skeleton from the pieces the Rolls have collected across Ossaria, in the right order, in front of the Curators. | ABILITYCAPSULE; +5 pts | Cragholm fossil revival | wired |
 | **Ruin Contract: Resonant Wedges** `RUIN_CT_SEAM_CHARGES` | 14 | `ruin_act4` | Black-Market Broker · Cragholm Deep Seams (Altered Act IV) (360) | ★ · 77 | Kassan's fixer pays well to loosen the lift-shaft anchors before Bastian's miners notice. | $15000, ASSAULTVEST; +4 pts |  | wired |
+| **Bugs in the Bones** `ER_C14_1` | 14 | `badges >= 13` | Bone-Carter · The Bone-Carters' Camp (930) | ★ ·  | Show the bone-carter a Bug-type Pokémon. | $2250, EXPCANDYXL; +1 pts |  | wired |
+| **A Healing Fish** `ER_C14_3` | 14 | `badges >= 13` | Camp Cook · The Bone-Carters' Camp (930) | ★ ·  | Show the cook an Alomomola. | $2250, EXPCANDYXL; +1 pts |  | wired |
+| **A Salty Pokémon** `ER_C14_8` | 14 | `badges >= 13` | Jawbone Salt-Miner · The Jawbone Ridge (780) | ★ ·  | Show the salt-miner a Naclstack. | $2250, EXPCANDYXL; +1 pts |  | wired |
+| **The Lost Rope** `ER_C14_10` | 14 | `badges >= 13` | Jawbone Climber · The Jawbone Ridge (780) | ★ ·  | Find the climber's rope in Stonesleep. | $2250, EXPCANDYXL; +1 pts |  | wired |
+| **Eyes in the Dark** `ER_C14_11` | 14 | `badges >= 13` | Dry Tide Smuggler · The Dry Tide (810) | ★ ·  | Show the smuggler a Dark-type Pokémon. | $2250, EXPCANDYXL; +1 pts |  | wired |
+| **Short on Poké Balls** `ER_C14_12` | 14 | `badges >= 13` | Dry Tide Catcher · The Dry Tide (810) | ★ ·  | Bring the catcher 4 Poké Balls. | $2250, EXPCANDYXL; +1 pts |  | wired |
+| **A Strong Trunk** `ER_C14_13` | 14 | `badges >= 13` | Jawbone Herder · The Jawbone Ridge (780) | ★ ·  | Show the herder a Phanpy. | $2250, EXPCANDYXL; +1 pts |  | wired |
+| **The Lost Spyglass** `ER_C14_15` | 14 | `badges >= 13` | Camp Lookout · The Bone-Carters' Camp (930) | ★ ·  | Find the lookout's spyglass in the Darkglass Mine. | $2250, EXPCANDYXL; +1 pts |  | wired |
 | **The Tyrant's Heart** `OS_TYRANT_HEART` | 17 | `badges >= 15` | Curator-Elect Nasrin Vael · the Cragholm lift-house rack; the dig is on the Vertebrae (360) | ★★ · 75 | TABLET: A tyrant's heart lies in the third vertebra. Dig it out whole. | TYRANITARITE, GROUNDIUMZ; +4 pts |  | wired |
 
 ### The Rite of Reflection — Antumbra
 
 | Quest | Ch | Unlock | Giver · where (map) | Rank · Rec Lv | What happens | Reward | Touches | Status |
 |---|---|---|---|---|---|---|---|---|
+| **A Book for the Tribunal** `ER_C12_1` | 12 | `badges >= 11` | Athenaeum Librarian · Lucent - Athenaeum Quarter (340) | ★ ·  | Take the librarian's law book to the Tribunal clerk. | $1950, EXPCANDYL x3; +1 pts |  | wired |
+| **The Lost Lens** `ER_C12_2` | 12 | `badges >= 11` | Mirror City Glazier · The Speculum - Mirror City (346) | ★ ·  | Find the glazier's lens in the Athenaeum Quarter. | $1950, EXPCANDYL x3; +1 pts |  | wired |
+| **Dark Courtroom** `ER_C12_3` | 12 | `badges >= 11` | Tribunal Lamplighter · Lucent - Tribunal Ward (343) | ★ ·  | Show the lamplighter an Electric-type Pokémon. | $1950, EXPCANDYL x3; +1 pts |  | wired |
+| **A Dancing Partner** `ER_C12_5` | 12 | `badges >= 11` | Gate of Veils Dancer · Palace of Glass - Gate of Veils (347) | ★ ·  | Show the dancer an Oricorio. | $1950, EXPCANDYL x3; +1 pts |  | wired |
+| **The Lost Gavel** `ER_C12_12` | 12 | `badges >= 11` | Tribunal Bailiff · Lucent - Tribunal Ward (343) | ★ ·  | Find the bailiff's gavel in Stormwatch Spire. | $1950, EXPCANDYL x3; +1 pts |  | wired |
+| **A Dragon to Sculpt** `ER_C12_13` | 12 | `badges >= 11` | Mirror City Sculptor · The Speculum - Mirror City (346) | ★ ·  | Show the sculptor a Dragon-type Pokémon. | $1950, EXPCANDYL x3; +1 pts |  | wired |
+| **A Scroll for the Gate** `ER_C12_16` | 12 | `badges >= 11` | Athenaeum Scribe · Lucent - Athenaeum Quarter (340) | ★ ·  | Take the scribe's scroll to the Gate of Veils. | $1950, EXPCANDYL x3; +1 pts |  | wired |
 | **The Still Water** `AN_OCTAVE_STILL_WATER` | 13 | `badges >= 11` | Lento of the Octave (the Rite, read at Glassmere) · the frozen Mirror Mere, past Glassmere (753) (742) | ★ · 58 | Mirror-writing in the reading-pool: the Mirror Mere froze in summer. Its singer won't leave the ice. Her reflection is under it. | $4000, MIRRORHERB; +4 pts | The Octave: Lento (7 of 8 in gym order); the Rite of Reflection | wired |
 | **Better Marks** `AN_STUDENT` | 13 | `badges >= 11` | a Lucent student · the Athenaeum, Lucent (344) | ★★ · 58 | Her reflection has been attending lectures for her. It gets better marks. She is furious and wants to sit the final herself. | TWISTEDSPOON; +3 pts | 15_COMEDY Antumbra bit | wired |
 | **The Echo That Answers First** `AN_ECHO_HALL` | 13 | `badges >= 12` | Lector Saffi Ivarne · the Speculum, Lucent (346) | ★★★ · 60 | An echo in the Speculum answers questions before they're asked. The Lectors would like to ask it one. | TM48; +4 pts | Mindscape lore; Ilsa foreshadowing | wired |
 | **Shadows Fall Upward** `AN_SHADOWS_UP` | 13 | `badges >= 12` | a Vigil medium · the Obsidian Barrows (760) | ★★★ · 60 | In the Barrows, shadows fall upward. Somebody's shadow has fallen all the way up and got stuck on the inverted desert in the sky. | ELEMENTALSEED x2; +4 pts | Antumbra / Ossaria borderland I | wired |
 | **It Keeps the Rain In** `AN_UMBRELLA` | 13 | `badges >= 12` | a man with an umbrella · the Antumbra Threshold (743) | ★ · 55 | His umbrella keeps the rain in. He'd like it to keep the rain out. He's tried holding it the other way up. That keeps the rain up. **Twist:** The answer is to open it indoors (which is outdoors here). The tiny storm inside it was a Hatenna that hates noise and was hiding from the Threshold's echoes; it comes with you. | Hatenna Lv 54 (MAGICBOUNCE); +2 pts | 15_COMEDY Antumbra bit | wired |
 | **Your Other Half** `AN_OTHER_HALF` | 14 | `badges >= 12` | a Glassmere fisherwoman · Glassmere (753) | ★ · 70 | Her husband came back from the Mere reversed: left-handed, kinder, and worse at fishing. She'd like the old one back. Probably. | Indeedee Lv 70 (PSYCHICSURGE); +3 pts | Mirror gag payoff | wired |
+| **Stung Diggers** `ER_C14_2` | 14 | `badges >= 13` | Gravenmoor Gravedigger · Gravenmoor (380) | ★ ·  | Bring the gravedigger 4 Paralyze Heals. | $2250, EXPCANDYXL; +1 pts |  | wired |
+| **Lilies for the Camp** `ER_C14_4` | 14 | `badges >= 13` | Gravenmoor Undertaker · Gravenmoor (380) | ★ ·  | Take the undertaker's lilies to the Bone-Carters' Camp. | $2250, EXPCANDYXL; +1 pts |  | wired |
+| **The Lost Ring** `ER_C14_5` | 14 | `badges >= 13` | Gravenmoor Widow · Gravenmoor (380) | ★ ·  | Find the widow's ring on the Dry Tide. | $2250, EXPCANDYXL; +1 pts |  | wired |
+| **A Fairy Blessing** `ER_C14_6` | 14 | `badges >= 13` | Downflame Pilgrim · Downflame Road (790) | ★ ·  | Show the pilgrim a Fairy-type Pokémon. | $2250, EXPCANDYXL; +1 pts |  | wired |
+| **Poisoned Moor** `ER_C14_7` | 14 | `badges >= 13` | Hindmoor Ranger · Hindmoor (781) | ★ ·  | Bring the ranger 4 Antidotes. | $2250, EXPCANDYXL; +1 pts |  | wired |
+| **Wool for the Road** `ER_C14_9` | 14 | `badges >= 13` | Hindmoor Shepherd · Hindmoor (781) | ★ ·  | Take the shepherd's wool to the Downflame Road. | $2250, EXPCANDYXL; +1 pts |  | wired |
+| **Bread for Hindmoor** `ER_C14_14` | 14 | `badges >= 13` | Downflame Innkeeper · Downflame Road (790) | ★ ·  | Take the innkeeper's bread to the Hindmoor ranger. | $2250, EXPCANDYXL; +1 pts |  | wired |
+| **Voices from the Grave** `ER_C14_16` | 14 | `badges >= 13` | Gravenmoor Medium · Gravenmoor (380) | ★ ·  | Show the medium a Psychic-type Pokémon. | $2250, EXPCANDYXL; +1 pts |  | wired |
 | **Nine Hundred and Ninety-Nine** `AN_GIMMIGHOUL_COINS` | 15 | `badges >= 13` | a lantern-priest · Gravenmoor (380) | ★★ · 64 | Gimmighoul coins keep turning up in the Gravenmoor collection plates. The priests want to know where they're coming from. **Twist:** Wraps the existing Gimmighoul coins hunt in a Trial quest; the chest is a Gimmighoul who has been tithing. | RELICGOLD, GIMMIGHOULCOIN x9; +3 pts | POKEMON_AVAILABILITY §3 Gimmighoul hunt | wired |
 | **Behind the Glass** `AN_BEHIND_THE_GLASS` | 15 | `badges >= 14 && switch(143)` | Archseer Dask's reflection · the Palace of Glass, Lucent (347) | ★★★★★ · 70 | Antumbra's last rite: spend one night as your own reflection. | ABILITYPATCH; +5 pts | Mirror gag payoff; Ruin Route seed | wired |
 | **Ruin Contract: Silence the Outer Chapels** `RUIN_CT_DEAD_BELLS` | 15 | `ruin_act4` | Hollow Whisperer · Gravenmoor Nave Steps (Altered Act IV) (380) | ★ · 80 | Silence the outer Synod bell-wardens so Gravenmoor's Dead Phase spills across the valley. | $16000, WEAKNESSPOLICY, DUSKSTONE; +4 pts |  | wired |
+| **Patching Up** `ER_C15_1` | 15 | `badges >= 14` | Noonless Road Traveller · The Noonless Road (800) | ★ ·  | Bring the traveller 2 Potions. | $2400, EXPCANDYXL x2; +1 pts |  | wired |
+| **Road Wounds** `ER_C15_6` | 15 | `badges >= 14` | Noonless Road Medic · The Noonless Road (800) | ★ ·  | Bring the medic 4 Super Potions. | $2400, EXPCANDYXL x2; +1 pts |  | wired |
+| **The Lost Beads** `ER_C15_9` | 15 | `badges >= 14` | Noonless Road Pilgrim · The Noonless Road (800) | ★ ·  | Find the pilgrim's prayer beads in the Barrow Sanctum. | $2400, EXPCANDYXL x2; +1 pts |  | wired |
 | **Dreamwalker** `AN_SHIV` | 18 | `badges >= 17` | Lector Saffi Ivarne · the dusk-chapels of Gloaming (440) | ★★★★ · 82 | A stranger has been walking through other people's dreams in Gloaming and leaving them better rested. The Lectors want a word. | MAGICALSEED; +3 pts | CAMEOS.md #7 'Dreamwalker' (FESTIVAL_SHIV) | wired |
 | **The Smile Behind the Glass** `AN_SMILE_BEHIND_GLASS` | 21 | `badges >= 18` | Lector Saffi Ivarne · the Speculum, Lucent (346) | ★★ · 92 | MIRROR-WRITING: Somebody's reflection in the Speculum is smiling with too many teeth. | MAWILITE; +3 pts |  | wired |
 
@@ -225,6 +356,19 @@
 | **Valen's Order** `PG_ZYGARDE` | 22 | `switch(285)` | Ilsa · Valen's memorial (the Basilica garden) (483) | ★ · 98 | The Cell on the plinth, and every other Cell in Velmora. **Twist:** Zygarde Complete; already the PC's if ZYGARDE_CHOOSES (P3), then this is its 100% form. S289. | ABILITYPATCH, EXPCANDYXL x4; +5 pts |  | wired |
 | **Echoes of Distant Worlds** `PG_BOX_LEGENDS` | 22 | `switch(285)` | Larch · the Registry board (493) | ★ · 98 | Three sets of things that were never Velmora's: Creation and Life, Light and Crown, Tera and Apex. **Twist:** The box legends in three anomaly sets, each with a cameo or Warden guide. S290-S292. | ADAMANTCRYSTAL, LUSTROUSGLOBE, PPMAX x2; +5 pts |  | wired |
 | **The 18-Plate Convergence** `PG_ARCEUS` | 22 | `switch(285) && switch(267) && !switch(265); after PG_WEATHER_TRIO, PG_TAO_TRIO, PG_GIRATINA, PG_ZYGARDE` | the eighteen Wardens · the Prism Arena (491) | ★ · 100 | On the Ring where Valen held it, the eighteen Wardens kneel at the pylons again, empty-handed this time, because they want to see. **Twist:** Arceus Lv 100 with the Legend Plate, 4 bars, :catch => :last_bar. Never on the Ruin Route (S265), never after the Gilded Chain. S294. | MASTERBALL, ABILITYPATCH x2; +5 pts |  | wired |
+| **Episode 1: The Open Harbor** `PG_EP1` | 22 | `switch(160) && switch(270) && !switch(265)` | Dorian ·  (491) | ★ · 93 | Dorian has opened Crownhaven's opera without a censor for the first time. He's kept you a seat. | $20000, BOTTLECAP x2; +3 pts | [:POSTGAME] | wired |
+| **Episode 2: Braille & Mirrors** `PG_EP2` | 22 | `switch(160) && switch(270) && !switch(265); after PG_EP1` | Mila ·  (788) | ★ · 94 | The Braille at Stonesleep is warm to the touch. Mila and Sahar are in the nave. | $20000, ABILITYCAPSULE, BOTTLECAP x2; +3 pts | [:POSTGAME] | wired |
+| **Episode 3: Null & Iron Scrolls** `PG_EP3` | 22 | `switch(160) && switch(270) && !switch(265); after PG_EP2` | Roman ·  (699) | ★ · 95 | The bulkhead at the old Black Site has blown. Roman and Maren are going in. | $25000, PPMAX x2, BOTTLECAP x3; +3 pts | [:POSTGAME] | wired |
+| **Episode 4: Wings Over Hallow Strait** `PG_EP4` | 22 | `switch(160) && switch(270) && !switch(265); after PG_EP3` | Odessa ·  (900) | ★ · 96 | Three winged gales have broken out over the peaks. Odessa has their bearings. | $25000, ABILITYPATCH; +3 pts | [:POSTGAME] | wired |
+| **Episode 5: Canopy & Moon** `PG_EP5` | 22 | `switch(160) && switch(270) && !switch(265); after PG_EP4` | Ysolde ·  (768) | ★ · 97 | Half the Dreaming Quarter hasn't woken since midnight. Find Ysolde. | $30000, GOLDBOTTLECAP; +3 pts | [:POSTGAME] | wired |
+| **Episode 6: Tempest & Ember** `PG_EP6` | 22 | `switch(160) && switch(270) && !switch(265); after PG_EP5` | Rook ·  (742) | ★ · 98 | Three beasts are running the Static Tunnels, the Undersands road and Lake Rime. Rook and Anja are at Mirror Mere. | $30000, ABILITYPATCH, PPMAX x3; +3 pts | [:POSTGAME] | wired |
+| **Episode 7: Truth, Ideals & Starfall** `PG_EP7` | 22 | `switch(160) && switch(270) && !switch(265); after PG_EP6` | Tamsin ·  (973) | ★ · 99 | Five of the Wardens have each found something quiet. Tamsin and Bastian have the list, at Driftwood Bastion. | $40000, GOLDBOTTLECAP, BEASTBALL x10; +3 pts | [:POSTGAME] | wired |
+| **Episode 8: The Unfiled Vault** `PG_EP8` | 22 | `switch(160) && switch(270) && !switch(265); after PG_EP7` | Harlan ·  (491) | ★ · 100 | Orin Vey has asked for a parole hearing. Harlan is holding it at Crownhaven. | $40000, ABILITYPATCH, GOLDBOTTLECAP; +3 pts | [:POSTGAME] | wired |
+| **Episode 9: The Nineteenth Dais** `PG_EP9` | 22 | `switch(160) && switch(270) && !switch(265); after PG_EP8` | Reid ·  (491) | ★ · 101 | The Champion Defence: five challengers at the Prism Arena, one after another. | $100000, GOLDBOTTLECAP x2; +3 pts | [:POSTGAME] | wired |
+| **The Living Atlas** `PG_CHAIN_ATLAS` | 22 | `switch(160) && switch(270) && !switch(265)` | Professor Larch ·  (970) | ★ · 93 | Fill 150 pages of the Living Atlas, then see Professor Larch on Breakwater Reach. | +3 pts | [:POSTGAME] | wired |
+| **The Unfiled Ledger** `PG_CHAIN_LEDGER` | 22 | `switch(160) && switch(270) && !switch(265)` | Broker Maren ·  (973) | ★ · 93 | Falk's first siphon cache is humming under Lumen's Lowlight. Break it. | +3 pts | [:POSTGAME] | wired |
+| **The Seven Hearths** `PG_CHAIN_HEARTHS` | 22 | `switch(160) && switch(270) && !switch(265)` | Marisol ·  (140) | ★ · 93 | Saltmere's breakwater crew needs three lengths of salvaged timber. | +3 pts | [:POSTGAME] | wired |
+| **The Quiet Vigil** `PG_CHAIN_VIGIL` | 22 | `switch(160) && switch(270) && !switch(265)` | Harlan ·  (970) | ★ · 93 | The first Zygarde Core: the cliff road by Breakwater Reach. | +3 pts | [:POSTGAME] | wired |
 
 ## Part 2. Full scripts of the wired quests (Chapters 1–4, and the Eevee Octave across the game)
 
@@ -235,7 +379,7 @@ Conventions: *italics* = narration box; **Name** _(expression)_ = a character li
 
 #### The First Lesson (`EL_FIRST_LESSON`)
 
-*Chapter 1 · Brother Teasel, the wayshrine by the Accord plaque (map 100) · rank 1 · 2 points · unlock `switch(103)`*
+*Chapter 1 · Brother Teasel, the wayshrine by the Accord plaque (map 100) · rank 1 · 2 points · unlock `switch(103) or (switch(195) and var(150) >= 3)`*
 
 Do one kind thing in Ferrow's Landing that nobody asked you to do. Then go back to Brother Teasel.
 
@@ -430,7 +574,7 @@ Someone keeps stealing Wenna Hale's bramble tarts. Brother Teasel's note on the 
 
 #### The Scarecrow Walks (`EL_SCARECROW`)
 
-*Chapter 1 · Coll Hale, the Hale farmhouse (map 523) · rank 1 · 2 points · unlock `switch(103)`*
+*Chapter 1 · Coll Hale, the Hale farmhouse (map 523) · rank 1 · 2 points · unlock `switch(103) or (switch(195) and var(150) >= 3)`*
 
 Coll Hale's scarecrow keeps moving to a different field. Coll did not build a scarecrow.
 
@@ -640,7 +784,7 @@ A Crabrawler and a Clobbopus have been fighting over one rock for three days. Th
 
 #### The Borrowed Lanterns (`EL_LANTERNS`)
 
-*Chapter 2 · Sister Hollin, the Saltmere Lantern House (map 140) · rank 1 · 3 points · unlock `switch(103)`*
+*Chapter 2 · Sister Hollin, the Saltmere Lantern House (map 140) · rank 1 · 3 points · unlock `switch(103) or (switch(195) and var(150) >= 3)`*
 
 The theatre district keeps 'borrowing' the Lantern House's lanterns as props. Five are missing before the Night of Floating.
 
@@ -910,7 +1054,7 @@ A koan: find the sound Saltmere makes when nobody is performing.
 
 #### The Orchard Sings (`EL_GLASS_FOAL`)
 
-*Chapter 2 · Brother Teasel, the Ferrow's Landing wayshrine (map 100) · rank 1 · 3 points · unlock `badges >= 1 && switch(105)`*
+*Chapter 2 · Brother Teasel, the Ferrow's Landing wayshrine (map 100) · rank 1 · 3 points · unlock `badges >= 1 && (switch(105) or switch(195))`*
 
 Since your badge, folk on the orchard lane hear chiming at night, like hooves on glass.
 
@@ -2289,6 +2433,2226 @@ Snuff the ward-lanterns protecting Gloaming's perimeter so Bleed floods the cano
 
 - *Ash Broker: Every ward-lantern on the perimeter is cold glass. The canopy won't bloom again.*
 
+#### The Academy Test (`FV_ACADEMY`)
+
+*Chapter 3 · Master Renzo, Fernveil, the Academy courtyard (map 530) · rank 1 · 3 points · unlock `badges >= 2`*
+
+Master Renzo's entrance test: three Genin, back to back, no rest between.
+
+**Quest log steps:** `spars`: Beat Genin Kai, Nori and Taro back to back in Fernveil's Academy courtyard.
+
+**Reward:** SMOKEBALL, EXPCANDYS x3; +3 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:FV_ACADEMY, :offer)`)
+
+- **Master Renzo** _(neutral)_: Welcome to Fernveil's cedar ring, \PN. Every shinobi who walks under these fronds begins the same way—three spars: Kai, Nori, and Taro.
+- **Master Renzo** _(neutral)_: Back to back, no Healing Lodge between bouts, and no begging the ferns for mercy. Best all three and you tie on the Leaf Ribbon.
+- **CHOICE:** **Master Renzo**: Care to step onto the moss?
+  - > I'm ready.
+    - [quest accepted]
+    - [script]
+    - **Master Renzo** _(neutral)_: Keep a sharp eye on who leads your team onto this ground today. Our illusionists have a wicked habit of quizzing your memory later.
+    - [continue: spars]
+  - > Not yet.
+    - **Master Renzo** _(neutral)_: The ferns aren't going anywhere. Neither are those three, though Kai's already bouncing on his heels.
+
+**Scene `spars`** (event: `pf_quest_run(:FV_ACADEMY, :spars)`)
+
+- **Genin Kai** _(happy)_: First blade of the Entrance Test! Speed beats steel every time—let's see if you can read the wind!
+- [gauntlet, no healing] NINJA_GENIN Kai (v0) -> NINJA_GENIN Nori (v0) -> NINJA_GENIN Taro (v0)
+  - on won:
+    - **Genin Taro** _(surprised)_: Wait—all three of us, in one breath? Not even a breather between spars?!
+    - **Master Renzo** _(happy)_: Clean footwork, steadier nerve. Tie this on, \PN—the Leaf Ribbon. Fernveil's hearth, bank, and job board stand open to you.
+    - [quest complete]
+  - on lost:
+    - **Master Renzo** _(neutral)_: No shame in kissing the moss on your first try. Catch your breath at the Lodge and come back when your stance settles.
+
+**Scene `after`** (event: `pf_quest_run(:FV_ACADEMY, :after)`)
+
+- **Master Renzo** _(neutral)_: A Leaf Ribbon never made a shinobi on its own—it's what you carry while wearing it that counts. Try not to let Kai hear you say that.
+
+#### Shadow of the Canopy (`FV_CANOPY`)
+
+*Chapter 6 · Kunoichi Mei, Fernveil, the Lantern Gate (map 530) · rank 1 · 3 points · unlock `badges >= 5`*
+
+Directorate scouts have followed the leaf-marks to Fernveil's gate. Fight them beside Kunoichi Mei.
+
+**Quest log steps:** `gate`: Fight the two Directorate scouts beside Mei at Fernveil's Lantern Gate.
+
+**Reward:** EXPERTBELT, EXPCANDYM x3; +3 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:FV_CANOPY, :offer)`)
+
+- **Kunoichi Mei** _(serious)_: Directorate timber-scouts have been sniffing along the Briarwick treeline since dawn. Two of them actually cracked our leaf-marks.
+- **Kunoichi Mei** _(serious)_: They're crouched outside the Lantern Gate right now with charcoal and parchment. If that sketch leaves Gossamer Wood, Fernveil stops being a secret.
+- **CHOICE:** **Kunoichi Mei**: Stay low, keep your voice down, and cover my left flank. Coming?
+  - > Lead the way.
+    - [quest accepted]
+    - [continue: gate]
+  - > Give me a moment.
+    - **Kunoichi Mei** _(neutral)_: A moment. Not half an afternoon—they draw fast.
+
+**Scene `gate`** (event: `pf_quest_run(:FV_CANOPY, :gate)`)
+
+- *Two figures in Directorate slate-grey crouch beneath the gate lanterns, a half-drawn map of Fernveil pinned flat under a river stone.*
+- **Kunoichi Mei** _(serious)_: Left flank, \PN—now!
+- [partner_battle]
+
+**Scene `after`** (event: `pf_quest_run(:FV_CANOPY, :after)`)
+
+- **Kunoichi Mei** _(neutral)_: Directorate grey sticks out a mile off against green moss. You'd think an empire with that many ledgers could afford green cloaks.
+
+#### The Stolen Scroll (`FV_SCROLL`)
+
+*Chapter 10 · Master Renzo, Fernveil, then Ebbmouth, the Whalebone Road and Rimeholt (map 530) · rank 1 · 4 points · unlock `badges >= 9`*
+
+Kage, a former Academy student, has stolen the Scroll of Dew and run north. Follow him.
+
+**Quest log steps:** `ebbmouth`: Ask on Ebbmouth's docks where the hooded runner went. · `whalebone`: Follow the runner up the Whalebone Road. · `quay`: Corner Kage in Rimeholt's Thane's Harbour. · `return`: Bring the Scroll of Dew back to Chief Haru in Fernveil.
+
+**Reward:** $6000; +4 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:FV_SCROLL, :offer)`)
+
+- *The iron watch-bell above Fernveil tolls—three sharp strikes, a breath, and one low note.*
+- **Master Renzo** _(angry)_: The Scroll of Dew is gone from the Elder Shrine. Kage took it—one of my own students, years back. Left the ring with a bruised pride and came back for the one ink-roll we swore he'd never touch.
+- **Master Renzo** _(serious)_: He broke north toward the coast. Nobody slips out of Elowen by sea without Ebbmouth's dockhands seeing their boots.
+- **CHOICE:** **Master Renzo**: Will you run him down and bring our scroll home?
+  - > I'll find him.
+    - [quest accepted]
+    - **Master Renzo** _(neutral)_: Ask along Ebbmouth's wharves. For a boy trained in stealth, Kage could never resist making an exit people talk about.
+  - > Not now.
+    - **Master Renzo** _(neutral)_: Don't wait long. Every hour puts another league of salt and snow between us and that seal.
+
+**Scene `ebbmouth`** (event: `pf_quest_run(:FV_SCROLL, :ebbmouth)`)
+
+- **Dockhand** _(neutral)_: A hooded runner? Oh, you mean the show-off who vaulted three herring crates at sunrise just to avoid using the stairs like a normal person?
+- **Dockhand** _(neutral)_: Took a coal barge's dinghy straight for the frostline—last I spotted his cloak, he was booking it up the Whalebone Road toward Rimeholt.
+- [quest step: whalebone]
+
+**Scene `whalebone`** (event: `pf_quest_run(:FV_SCROLL, :whalebone)`)
+
+- *A dark-cloaked silhouette stands motionless in the swirling snow with its back turned to you...*
+- *...and pops into a theatrical cloud of cedar smoke! A weighted grain sack in a borrowed cloak flops unceremoniously into the drift.*
+- **Kage** _(smug)_: Ha! Renzo really sent an errand-runner to fetch his precious heirloom? Go home before your ears frost off—Rimeholt's harbour freezes faster than Fernveil's little tricks!
+- [quest step: quay]
+
+**Scene `quay`** (event: `pf_quest_run(:FV_SCROLL, :quay)`)
+
+- **Kage** _(angry)_: A hundred years locked behind cedar lattice, and all Renzo ever said was 'you aren't ready.' I'm done waiting for old men to hand out permission!
+- [trainer battle] NINJA_ROGUE Kage (v0)
+  - on won:
+    - *Kage's jaw tightens. He drops the lacquered scroll-case onto the frosted stone and vaults cleanly over the harbour seawall before the cylinder even stops rolling.*
+    - [quest step: return]
+    - *You retrieve the Scroll of Dew—its silk knot still unbroken.*
+  - on lost:
+    - **Kage** _(smug)_: That's the best Fernveil's new favourite can muster? Walk back south and tell Renzo the Scroll of Dew finally found someone brave enough to carry it.
+
+**Scene `return`** (event: `pf_quest_run(:FV_SCROLL, :return)`)
+
+- **Chief Haru** _(neutral)_: The Scroll of Dew... and the silk knot is still untouched. Kage ran half the length of Velmora and still couldn't bring himself to break the seal.
+- **Chief Haru** _(neutral)_: He thinks we locked it away out of fear. We locked it away because every hand that reaches for it in anger only reads back its own shadow. Choose a keepsake from the village, \PN—you've earned it.
+- **CHOICE:** **Chief Haru**: Which will you take?
+  - > Wise Glasses.
+    - [receive WISEGLASSES x1]
+  - > Muscle Band.
+    - [receive MUSCLEBAND x1]
+- [quest complete]
+
+**Scene `after`** (event: `pf_quest_run(:FV_SCROLL, :after)`)
+
+- **Master Renzo** _(sad)_: Kage is still out there in the frost somewhere. We taught him how to vanish in six paces—we just never taught him when to stand still.
+
+#### Five Shadows, One Truth (`FV_SHADOWS`)
+
+*Chapter 13 · Chief Haru, Fernveil, the village square (map 530) · rank 1 · 5 points · unlock `badges >= 12`*
+
+Chief Haru gives you a stream-raised Froakie. Illusionist Ren will test what you remember of your own road.
+
+**Quest log steps:** `copies`: With thirteen badges, find the real Illusionist Ren among his copies in the square.
+
+**Reward:** $8000; +5 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:FV_SHADOWS, :offer)`)
+
+- **Chief Haru** _(neutral)_: The cold brook behind the Elder Shrine raises only one Froakie a generation. Ever since you brought the Scroll of Dew home, this little watcher hasn't taken its eyes off your boots.
+- **Chief Haru** _(neutral)_: Take it with you, \PN. Once you hold thirteen Badges, step into the square and face Illusionist Ren—he tests every shinobi who raises one of our brook-born.
+- [quest accepted]
+- [receive Froakie Lv 67 (TORRENT)]
+- **Chief Haru** _(neutral)_: Look after it well. A Froakie never forgets the first hand it chose to jump into.
+
+**Scene `copies`** (event: `pf_quest_run(:FV_SHADOWS, :copies)`)
+
+- **Illusionist Ren** _(smug)_: Five shadows, one truth—and not a single coin-flip to save you. Every phantom I cast tells a neat, convincing lie about your own road; only the real me tells it straight.
+- *Five identical Illusionist Rens step smoothly out of the lantern mist, every one wearing the exact same crooked smile.*
+- [clone_gauntlet]
+
+**Scene `after`** (event: `pf_quest_run(:FV_SHADOWS, :after)`)
+
+- **Illusionist Ren** _(neutral)_: Four polished lies and one plain memory. You'd be amazed how often people pick whichever copy sounds the most dramatic.
+
+#### The Humming Heartstone (`FV_STONE`)
+
+*Chapter 17 · Chief Haru, Fernveil, the Elder Fern Shrine (map 530) · rank 1 · 2 points · unlock `badges >= 16`*
+
+Chief Haru has kept a stone for the shinobi who saw through Ren's copies.
+
+**Quest log steps:** `take`: Take the stone from Chief Haru.
+
+**Reward:** GRENINJITE; +2 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:FV_STONE, :offer)`)
+
+- **Chief Haru** _(neutral)_: Ren came by grinning like a Meowth that stole the cream—he says you cut right through his five shadows. Then this belongs in your palm, \PN: a heartstone split from the same river-vein as mine.
+- [quest accepted]
+- [quest complete]
+- **Chief Haru** _(neutral)_: Pair it with your Mega Ring, and your Greninja will answer with everything it has ever been.
+
+**Scene `waiting`** (event: `pf_quest_run(:FV_STONE, :waiting)`)
+
+- **Chief Haru** _(neutral)_: I am keeping a humming stone safe for you beneath the shrine. Not quite yet—bring me sixteen Badges first. Power like this asks for a road wide enough to hold it.
+
+**Scene `after`** (event: `pf_quest_run(:FV_STONE, :after)`)
+
+- **Chief Haru** _(neutral)_: Feel that faint hum in your pocket whenever Greninja steps out? Mine still sings the exact same note.
+
+#### The Leaf Crown (`FV_CROWN`)
+
+*Chapter 18 · Chief Haru, Fernveil, beneath the Elder Fern Shrine (map 530) · rank 1 · 5 points · unlock `badges >= 17`*
+
+Chief Haru will name a successor beneath the Elder Fern Shrine. Win the Leaf Crown from him.
+
+**Quest log steps:** `duel`: Defeat Chief Haru beneath the Elder Fern Shrine.
+
+**Reward:** $15000; +5 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:FV_CROWN, :offer)`)
+
+- **Chief Haru** _(neutral)_: Seventeen Badges, and dust from every kingdom in Velmora on your hem. Look up, \PN—the succession lantern is lit beneath the Elder Fern.
+- **Chief Haru** _(serious)_: Every chief Fernveil has ever known had to outlast the one standing before them. If my time on this moss has to end, I'd rather lose to you than to anyone alive.
+- **CHOICE:** **Chief Haru**: Will you cross blades with me for the Leaf Crown?
+  - > I will.
+    - [quest accepted]
+    - [continue: duel]
+  - > Not yet.
+    - **Chief Haru** _(neutral)_: Take your time. The succession lantern burns steady until you step back into the light.
+
+**Scene `duel`** (event: `pf_quest_run(:FV_CROWN, :duel)`)
+
+- [trainer battle] NINJA_CHIEF Haru (v0)
+  - on won:
+    - **Chief Haru** _(happy)_: There it is—the wind turned, and the leaves chose. Fernveil rests in steady hands now, Shadow.
+    - **Chief Haru** _(neutral)_: Every chief leaves their successor an heirloom from the cedar chest. Choose whichever serves your road best.
+    - **CHOICE:** **Chief Haru**: Which heirloom will you carry?
+      - > Focus Sash.
+        - [receive FOCUSSASH x1]
+      - > Loaded Dice.
+        - [receive LOADEDDICE x1]
+    - [quest complete]
+  - on lost:
+    - **Chief Haru** _(neutral)_: Not this evening—these old knees still have one sprint left in them! Rest at the Lodge; the lantern will still be waiting tomorrow.
+
+**Scene `after`** (event: `pf_quest_run(:FV_CROWN, :after)`)
+
+- **Chief Haru** _(happy)_: Shadow of Fernveil. Half the fronds in the village dip when you walk past now—ignore them, it goes straight to their roots.
+
+#### Sparks on the Breakwater (`ER_C01_1`)
+
+*Chapter 1 · Harbour Kid, Saltmere - Harbour & Breakwater (map 146) · rank 1 · 1 points · unlock `badges >= 0`*
+
+Show the harbour kid a Shinx.
+
+**Quest log steps:** `ask`: Show the harbour kid a Shinx.
+
+**Reward:** $300, GREATBALL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C01_1, :offer)`)
+
+- **Harbour Kid** _(neutral)_: Grandad swears Shinx light up like harbour lanterns whenever they're proud of themselves, only I've never seen one up close.
+- **Harbour Kid** _(neutral)_: If you catch a Shinx, would you bring it down to the breakwater so I can see?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Harbour Kid** _(neutral)_: Brilliant! I'll keep my sketchpad dry right here by the pilings!
+  - > Not now.
+    - **Harbour Kid** _(neutral)_: Aw, fair enough—I'll just keep squinting at the tall grass from here.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C01_1, :turnin)`)
+
+- [if `party_has(:SHINX)`]
+  - **Harbour Kid** _(neutral)_: WHOA—its fur really does spark blue! Grandad wasn't spinning tall tales! Here, take my saved allowance!
+  - [quest complete]
+- [else]
+  - **Harbour Kid** _(neutral)_: Still hunting that Shinx? Grandad says they prowled the coastal grass past Saltmere.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C01_1, :after)`)
+
+- **Harbour Kid** _(neutral)_: Sketched your Shinx forty times already. Mum pinned the sparkliest one straight over the hearth!
+
+#### A Letter for Old Town (`ER_C01_2`)
+
+*Chapter 1 · Postmistress Orla, Ferrow's Landing (map 100) · rank 1 · 1 points · unlock `badges >= 0`*
+
+Take Orla's letter to Bess in Saltmere's Old Town.
+
+**Quest log steps:** `ask`: Take Orla's letter to Bess in Saltmere's Old Town. · `report`: Tell Postmistress Orla it was delivered.
+
+**Reward:** $300, GREATBALL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C01_2, :offer)`)
+
+- **Postmistress Orla** _(neutral)_: The Saltmere packet's delayed on the tide again, and this waxed letter for Bess in Saltmere's Old Town has been staring at me three days.
+- **Postmistress Orla** _(neutral)_: You've got brisker boots than our ferryman—could you run it over to Bess for me?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Postmistress Orla** _(neutral)_: Bless your stride! Bess lives near the Old Town lamp-posts—can't miss her.
+  - > Not now.
+    - **Postmistress Orla** _(neutral)_: No bother, dear. Three days or four, the gulls won't steal it off my counter.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C01_2, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Postmistress Orla** _(neutral)_: Safe in Bess's hands? That's one less scowl on tomorrow's ferry. Here, earned every copper!
+  - [quest complete]
+- [else]
+  - **Postmistress Orla** _(neutral)_: Still tucking Bess's letter safe? Try Saltmere's Old Town by the streetlamps.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C01_2, :after)`)
+
+- **Postmistress Orla** _(neutral)_: Miracle of miracles—the morning packet actually docked on the bell today!
+
+**Scene `handoff`** (event: `pf_quest_run(:ER_C01_2, :handoff)`)
+
+- **Bess** _(neutral)_: Post from Ferrow's Landing at last! I was halfway sure a Wingull ate it—tell Orla she's a saint!
+- [quest step: report]
+
+#### The Lost Lantern (`ER_C01_3`)
+
+*Chapter 1 · Ferryman Bryn, The Ferrymen's Mile (map 520) · rank 1 · 1 points · unlock `badges >= 0`*
+
+Find Bryn's ferry lantern in the Saltmere sea-cave.
+
+**Quest log steps:** `ask`: Find Bryn's ferry lantern in the Saltmere sea-cave. · `report`: Bring it back to Ferryman Bryn.
+
+**Reward:** $300, GREATBALL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C01_3, :offer)`)
+
+- **Ferryman Bryn** _(neutral)_: Chased a brazen Wingull down into the Saltmere sea-cave after it pinched my kipper roll, and dropped my brass ferry lantern.
+- **Ferryman Bryn** _(neutral)_: It's fitted with blue harbour-glass. If you're brave enough for the deep pool, could you fish it out?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Ferryman Bryn** _(neutral)_: Good lad! Check down by the Saltmere sea-cave's deep pool—brass sinks straight to the rim.
+  - > Not now.
+    - **Ferryman Bryn** _(neutral)_: Fair enough. Guess I'm rowing tonight by moonlight and bad guesses.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C01_3, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Ferryman Bryn** _(neutral)_: Not even a hairline crack in the blue glass! You've saved half a dozen night crossings—take this!
+  - [quest complete]
+- [else]
+  - **Ferryman Bryn** _(neutral)_: No glint of blue glass yet? Look near the deep pool inside the Saltmere sea-cave.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C01_3, :after)`)
+
+- **Ferryman Bryn** _(neutral)_: Bolt my lunch tin straight to the gunwale now. Let the gulls try lifting oak planks!
+
+**Scene `found`** (event: `pf_quest_run(:ER_C01_3, :found)`)
+
+- *Half-wedged in wet shingle beside the deep pool sits a stout brass ferry lantern with unbroken blue glass—Bryn's, no mistake.*
+- [quest step: report]
+
+#### Clay Underfoot (`ER_C01_4`)
+
+*Chapter 1 · Potter Hesk, Windfall Row (map 521) · rank 1 · 1 points · unlock `badges >= 0`*
+
+Show the potter a Ground-type Pokémon.
+
+**Quest log steps:** `ask`: Show the potter a Ground-type Pokémon.
+
+**Reward:** $300, GREATBALL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C01_4, :offer)`)
+
+- **Potter Hesk** _(neutral)_: My clay pit's gone dry as chalk, and old Windfall potters swear a Ground-type Pokémon can nose out fresh red seam straight through turf.
+- **Potter Hesk** _(neutral)_: Got a Ground-type in your team willing to sniff round my yard?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Potter Hesk** _(neutral)_: Splendid! Bring your Ground-type right back here whenever you've got one ready.
+  - > Not now.
+    - **Potter Hesk** _(neutral)_: No hurry—bad clay makes crooked jugs, so I'd rather wait.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C01_4, :turnin)`)
+
+- [if `party_has_type(:GROUND)`]
+  - **Potter Hesk** _(neutral)_: Look at it paw that turf—rich blue-red potter's clay two feet down! Take this for the finest nose on the Row!
+  - [quest complete]
+- [else]
+  - **Potter Hesk** _(neutral)_: No Ground-type travelling with you yet? Bring one by and we'll test the subsoil!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C01_4, :after)`)
+
+- **Potter Hesk** _(neutral)_: Threw six pitchers off that new seam already. Even the Saltmere merchants stopped haggling to stare!
+
+#### Stocking the Ferry (`ER_C01_5`)
+
+*Chapter 1 · Ferry Medic, The Ferrymen's Mile (map 520) · rank 1 · 1 points · unlock `badges >= 0`*
+
+Bring the ferry medic 3 Potions.
+
+**Quest log steps:** `ask`: Bring the ferry medic 3 Potions.
+
+**Reward:** $300, GREATBALL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C01_5, :offer)`)
+
+- **Ferry Medic** _(neutral)_: Every rough crossing scrapes some poor traveller's Pokémon on the jetty shale, and I'm plumb out of 3 Potions with the ferry still tied up.
+- **Ferry Medic** _(neutral)_: Could you fetch me 3 Potions from town before the evening tide rolls in?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Ferry Medic** _(neutral)_: Lifesaver! Three regular Potions—I'll keep the splint-box open right here.
+  - > Not now.
+    - **Ferry Medic** _(neutral)_: All right—fingers crossed the next crossing stays glassy smooth.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C01_5, :turnin)`)
+
+- [if `item_qty(:POTION) >= 3`]
+  - [hand over POTION]
+  - **Ferry Medic** _(neutral)_: Three fresh Potions! That'll patch up a whole week's worth of bruised knees. Here's your fee!
+  - [quest complete]
+- [else]
+  - **Ferry Medic** _(neutral)_: Still short those 3 Potions? Any Poké Mart counter stocks 'em by the crate.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C01_5, :after)`)
+
+- **Ferry Medic** _(neutral)_: Not a single Pokémon limped off the gangplank all week. Best supply run I've ever called in.
+
+#### Cliffside Chorus (`ER_C01_6`)
+
+*Chapter 1 · Lacecliff Birdwatcher, Lacecliff Walk (map 527) · rank 1 · 1 points · unlock `badges >= 0`*
+
+Show the birdwatcher a Kricketot.
+
+**Quest log steps:** `ask`: Show the birdwatcher a Kricketot.
+
+**Reward:** $300, GREATBALL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C01_6, :offer)`)
+
+- **Lacecliff Birdwatcher** _(neutral)_: Every twilight on Lacecliff Walk I hear Kricketot tapping out a sweet wooden rhythm, yet the little devils freeze silent whenever I peer in.
+- **Lacecliff Birdwatcher** _(neutral)_: Could you catch a Kricketot and let me admire one up close?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Lacecliff Birdwatcher** _(neutral)_: Delightful! I'll keep my notebook open on the cliff rail till you return.
+  - > Not now.
+    - **Lacecliff Birdwatcher** _(neutral)_: Ah, patience is half of field-watching anyway. Another twilight, perhaps.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C01_6, :turnin)`)
+
+- [if `party_has(:KRICKETOT)`]
+  - **Lacecliff Birdwatcher** _(neutral)_: Oh, it's barely the size of a teacup—and those little collars really chime like rosewood! Take this with my thanks!
+  - [quest complete]
+- [else]
+  - **Lacecliff Birdwatcher** _(neutral)_: No Kricketot yet? Listen for a crisp wooden rattle in the tall grass along the cliffs.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C01_6, :after)`)
+
+- **Lacecliff Birdwatcher** _(neutral)_: Noted down the whole cliffside evening chorus last night. Swear I recognized your Kricketot's tempo!
+
+#### The Shepherd's Lunch (`ER_C01_7`)
+
+*Chapter 1 · Marram Shepherd, Marram Down (map 528) · rank 1 · 1 points · unlock `badges >= 0`*
+
+Take the shepherd's lunch to her brother on Windfall Row.
+
+**Quest log steps:** `ask`: Take the shepherd's lunch to her brother on Windfall Row. · `report`: Tell Marram Shepherd it was delivered.
+
+**Reward:** $300, GREATBALL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C01_7, :offer)`)
+
+- **Marram Shepherd** _(neutral)_: My brother marched off to Windfall Row at dawn without his mutton pasty—by noon he'll be grumpy enough to chew wool.
+- **Marram Shepherd** _(neutral)_: Could you run this lunch bundle over to him on Windfall Row?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Marram Shepherd** _(neutral)_: You're a treasure! Just listen for stomach-growling by the Windfall fences.
+  - > Not now.
+    - **Marram Shepherd** _(neutral)_: Fair enough—let him chew marram grass till supper, see if I care.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C01_7, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Marram Shepherd** _(neutral)_: Bet he grumbled through a mouthful instead of thanking you properly, didn't he? Here, take this from me!
+  - [quest complete]
+- [else]
+  - **Marram Shepherd** _(neutral)_: Still carrying his pasty? He'll be sulking beside the fences on Windfall Row.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C01_7, :after)`)
+
+- **Marram Shepherd** _(neutral)_: He actually packed his own lunch tin this morning. I checked the sky for falling stars.
+
+**Scene `handoff`** (event: `pf_quest_run(:ER_C01_7, :handoff)`)
+
+- **Shepherd's Brother** _(neutral)_: My pasty! Bless her—I was ten minutes from fighting a Mareep for clover. Tell her... tell her cheers!
+- [quest step: report]
+
+#### A Hook in the Cave (`ER_C01_8`)
+
+*Chapter 1 · Fisher Tam, The Ferrymen's Mile (map 520) · rank 1 · 1 points · unlock `badges >= 0`*
+
+Find Tam's lucky hook in the Saltmere sea-cave.
+
+**Quest log steps:** `ask`: Find Tam's lucky hook in the Saltmere sea-cave. · `report`: Bring it back to Fisher Tam.
+
+**Reward:** $300, GREATBALL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C01_8, :offer)`)
+
+- **Fisher Tam** _(neutral)_: Snagged grandad's sixty-year whalebone hook inside Saltmere Tidal Sea-Cave 1F, and my old knees won't take wet slate.
+- **Fisher Tam** _(neutral)_: Would you scout the cave's first floor and bring that old hook back to me?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Fisher Tam** _(neutral)_: Bless you! Check near the wet stones on the first floor of the Tidal Sea-Cave.
+  - > Not now.
+    - **Fisher Tam** _(neutral)_: No rush, young'un. Whalebone's lasted sixty years; it'll wait a spell longer.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C01_8, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Fisher Tam** _(neutral)_: Grandad's own whalebone! Not a chip off the barb! You've earned every silver piece in my tin—take it!
+  - [quest complete]
+- [else]
+  - **Fisher Tam** _(neutral)_: No sign of grandad's hook? Search the first floor of the Saltmere Tidal Sea-Cave near the tide-edge.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C01_8, :after)`)
+
+- **Fisher Tam** _(neutral)_: Hauled three fat bass before breakfast. Retired the whalebone hook to my hatband where caves can't touch it.
+
+**Scene `found`** (event: `pf_quest_run(:ER_C01_8, :found)`)
+
+- *Wedged tight in a chalk cleft above the tide-line gleams a hand-carved whalebone hook, smooth as ivory.*
+- [quest step: report]
+
+#### Poison in the Patch (`ER_C01_9`)
+
+*Chapter 1 · Herb Gatherer, Marram Down (map 528) · rank 1 · 1 points · unlock `badges >= 0`*
+
+Show the herb gatherer a Poison-type Pokémon.
+
+**Quest log steps:** `ask`: Show the herb gatherer a Poison-type Pokémon.
+
+**Reward:** $300, GREATBALL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C01_9, :offer)`)
+
+- **Herb Gatherer** _(neutral)_: Something nasty's crept into my Marram Down herb beds, and half the leaves look identical to sweet sage till they blister your thumb.
+- **Herb Gatherer** _(neutral)_: A Poison-type Pokémon could scent the foul stems in two seconds. Have you got one to show me?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Herb Gatherer** _(neutral)_: Oh, wonderful! Bring any Poison-type by whenever you've got one in your party.
+  - > Not now.
+    - **Herb Gatherer** _(neutral)_: I'll keep wearing thick leather gardening gloves till you swing back.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C01_9, :turnin)`)
+
+- [if `party_has_type(:POISON)`]
+  - **Herb Gatherer** _(neutral)_: Straight to the hidden nightshade shoots without hesitating! You just saved my whole tea harvest—here!
+  - [quest complete]
+- [else]
+  - **Herb Gatherer** _(neutral)_: Haven't caught a Poison-type yet? Bring one along so we can weed out the blight!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C01_9, :after)`)
+
+- **Herb Gatherer** _(neutral)_: Tied bright red twine around every bad patch. My customers can drink chamomile in peace again!
+
+#### Ranger Supplies (`ER_C01_10`)
+
+*Chapter 1 · Cliff Ranger, Lacecliff Walk (map 527) · rank 1 · 1 points · unlock `badges >= 0`*
+
+Bring the cliff ranger 4 Ultra Balls.
+
+**Quest log steps:** `ask`: Bring the cliff ranger 4 Ultra Balls.
+
+**Reward:** $300, GREATBALL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C01_10, :offer)`)
+
+- **Cliff Ranger** _(neutral)_: Rough swells toss bruised sea-Pokémon onto Lacecliff ledges every storm, and plain Poké Balls snap open before I can haul 'em to the Center.
+- **Cliff Ranger** _(neutral)_: Could you fetch me 4 Ultra Balls so I can lift 'em off the rocks safely?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Cliff Ranger** _(neutral)_: Solid work—four Ultra Balls will keep the whole cliff beat covered.
+  - > Not now.
+    - **Cliff Ranger** _(neutral)_: Understood. I'll make do with splints and climbing rope till then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C01_10, :turnin)`)
+
+- [if `item_qty(:ULTRABALL) >= 4`]
+  - [hand over ULTRABALL]
+  - **Cliff Ranger** _(neutral)_: Four crisp Ultra Balls—that's four stranded Pokémon guaranteed a safe ride to Nurse Joy. Take this!
+  - [quest complete]
+- [else]
+  - **Cliff Ranger** _(neutral)_: Still looking for those 4 Ultra Balls? Grab four at a Poké Mart when you're in town.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C01_10, :after)`)
+
+- **Cliff Ranger** _(neutral)_: Lifted a battered Wingull off the lower ledge yesterday. Your Ultra Ball snapped shut clean on the first toss.
+
+#### Who Haunts Old Town? (`ER_C01_11`)
+
+*Chapter 1 · Old Town Ghost-Hunter, Saltmere - Old Town (map 147) · rank 1 · 1 points · unlock `badges >= 0`*
+
+Show the ghost-hunter a Shuppet.
+
+**Quest log steps:** `ask`: Show the ghost-hunter a Shuppet.
+
+**Reward:** $300, GREATBALL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C01_11, :offer)`)
+
+- **Old Town Ghost-Hunter** _(neutral)_: Spent three misty winters chasing Old Town's rattling shade. Folk swear it's a Shuppet, only I've never seen one up close!
+- **Old Town Ghost-Hunter** _(neutral)_: Could you catch a Shuppet and show me its silhouette?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Old Town Ghost-Hunter** _(neutral)_: Aha! Show me a genuine Shuppet and we'll crack Old Town's spook wide open!
+  - > Not now.
+    - **Old Town Ghost-Hunter** _(neutral)_: Fair enough—the Old Town shutters will keep rattling a little longer.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C01_11, :turnin)`)
+
+- [if `party_has(:SHUPPET)`]
+  - **Old Town Ghost-Hunter** _(neutral)_: THAT'S the exact rag-doll outline I've glimpsed on the eaves! Mystery solved at last—take your finder's fee!
+  - [quest complete]
+- [else]
+  - **Old Town Ghost-Hunter** _(neutral)_: No Shuppet in your party yet? Try poking around shadows once dusk settles.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C01_11, :after)`)
+
+- **Old Town Ghost-Hunter** _(neutral)_: Turns out our Old Town haunt just likes stealing dried lavender off sills. Left it a sachet—quiet ever since!
+
+#### Fresh from the Market (`ER_C01_12`)
+
+*Chapter 1 · Market Fishmonger, Saltmere - Promenade & Market (map 140) · rank 1 · 1 points · unlock `badges >= 0`*
+
+Take the fishmonger's order to the harbour cook.
+
+**Quest log steps:** `ask`: Take the fishmonger's order to the harbour cook. · `report`: Tell Market Fishmonger it was delivered.
+
+**Reward:** $300, GREATBALL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C01_12, :offer)`)
+
+- **Market Fishmonger** _(neutral)_: The harbour cook ordered a crate of silver mackerel for the twilight stew, and my runner caught a sour stomach right before the bell.
+- **Market Fishmonger** _(neutral)_: Reckon you could hustle this fish basket down to the cook on Saltmere's Harbour & Breakwater?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Market Fishmonger** _(neutral)_: Brilliant—keep it out of the sun and hand it straight to the cook on the breakwater!
+  - > Not now.
+    - **Market Fishmonger** _(neutral)_: Well, if the whole breakwater smells like boiled turnips tonight, don't blame me.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C01_12, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Market Fishmonger** _(neutral)_: Made it before the pot boiled dry? You've got quicker sea-legs than my whole crew—here!
+  - [quest complete]
+- [else]
+  - **Market Fishmonger** _(neutral)_: Still lugging that mackerel crate? Hurry down to the Harbour & Breakwater before it loses its shine!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C01_12, :after)`)
+
+- **Market Fishmonger** _(neutral)_: My runner's back on his feet, though the cook still asks when the fast Trainer's coming round.
+
+**Scene `handoff`** (event: `pf_quest_run(:ER_C01_12, :handoff)`)
+
+- **Harbour Cook** _(neutral)_: Fresh silver mackerel still smelling of cold tide! Tell that fishmonger I'll name tonight's chowder after him!
+- [quest step: report]
+
+#### Salt for the Ford (`ER_C02_1`)
+
+*Chapter 2 · Salt-Rake Morwen, The Grey Saltings (map 541) · rank 1 · 1 points · unlock `badges >= 1`*
+
+Take Morwen's salt sack to the dyers at the ford.
+
+**Quest log steps:** `ask`: Take Morwen's salt sack to the dyers at the ford. · `report`: Tell Salt-Rake Morwen it was delivered.
+
+**Reward:** $450, GREATBALL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C02_1, :offer)`)
+
+- **Salt-Rake Morwen** _(neutral)_: The dyers down at Dyers' Ford need a sack of coarse grey salt to lock their indigo vats, and my lower back's threatening mutiny.
+- **Salt-Rake Morwen** _(neutral)_: Mind hauling this salt sack south to Dye-Master Hollis at the Dyers' Ford?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Salt-Rake Morwen** _(neutral)_: Cheers, traveller! Take it straight south to Dye-Master Hollis at the Ford.
+  - > Not now.
+    - **Salt-Rake Morwen** _(neutral)_: No worries—my lumbago and I will stare at the sack a while longer.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C02_1, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Salt-Rake Morwen** _(neutral)_: Got it there dry as bone? They'll have the river running royal blue by dusk—here's your cut!
+  - [quest complete]
+- [else]
+  - **Salt-Rake Morwen** _(neutral)_: Still carrying that grey salt? Dye-Master Hollis is waiting down at the Dyers' Ford.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C02_1, :after)`)
+
+- **Salt-Rake Morwen** _(neutral)_: Hollis sent up a scarf dyed pure Saltings-blue. Almost too fine to wear out in the brine-mud.
+
+**Scene `handoff`** (event: `pf_quest_run(:ER_C02_1, :handoff)`)
+
+- **Dye-Master Hollis** _(neutral)_: Morwen's coarse salt! Now this indigo bath will hold fast for twenty winters—tell her the first scarf's hers!
+- [quest step: report]
+
+#### The Lost Pickaxe (`ER_C02_2`)
+
+*Chapter 2 · Thistledown Miner, Thistledown Lea (map 540) · rank 1 · 1 points · unlock `badges >= 1`*
+
+Find the miner's pickaxe in the Brinecut Mine.
+
+**Quest log steps:** `ask`: Find the miner's pickaxe in the Brinecut Mine. · `report`: Bring it back to Thistledown Miner.
+
+**Reward:** $450, GREATBALL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C02_2, :offer)`)
+
+- **Thistledown Miner** _(neutral)_: A swooping Zubat clipped my hat inside Brinecut Mine B1F and I bolted clean out without my favourite ash-handled pickaxe.
+- **Thistledown Miner** _(neutral)_: It's got 'D.M.' burned into the haft. Think you could slip down to B1F and grab it?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Thistledown Miner** _(neutral)_: Much obliged! Check the lower floor of Brinecut Mine—B1F—and watch your scalp for bats.
+  - > Not now.
+    - **Thistledown Miner** _(neutral)_: Fair enough. Guess I'm chipping brine-veins with a butter knife till then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C02_2, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Thistledown Miner** _(neutral)_: Ha! Still sharp as the day I honed it! You saved my week's haul—take this for your trouble!
+  - [quest complete]
+- [else]
+  - **Thistledown Miner** _(neutral)_: No pickaxe yet? It'll be lying down on Brinecut Mine's lower floor, B1F.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C02_2, :after)`)
+
+- **Thistledown Miner** _(neutral)_: Bought a hooded brass mine-lamp before going back down. Zubat can squeak all they like now.
+
+**Scene `found`** (event: `pf_quest_run(:ER_C02_2, :found)`)
+
+- *Propped neatly against damp shale on the lower floor rests a balanced miner's pickaxe with 'D.M.' branded on the ash handle.*
+- [quest step: report]
+
+#### Moles in the Garden (`ER_C02_3`)
+
+*Chapter 2 · Briarwick Gardener, Briarwick (map 120) · rank 1 · 1 points · unlock `badges >= 1`*
+
+Show the gardener a Ground-type Pokémon.
+
+**Quest log steps:** `ask`: Show the gardener a Ground-type Pokémon.
+
+**Reward:** $450, GREATBALL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C02_3, :offer)`)
+
+- **Briarwick Gardener** _(neutral)_: Something cheeky's digging neat little tunnels clean under my Briarwick parsnips and nibbling the sweet tips off every last row.
+- **Briarwick Gardener** _(neutral)_: A Ground-type Pokémon could trace the burrow without wrecking my beds. Got one with you?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Briarwick Gardener** _(neutral)_: Oh, bless you! Bring a Ground-type back here and we'll peek under the soil gently.
+  - > Not now.
+    - **Briarwick Gardener** _(neutral)_: Alright—guess the mystery burrower eats free parsnips one more night.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C02_3, :turnin)`)
+
+- [if `party_has_type(:GROUND)`]
+  - **Briarwick Gardener** _(neutral)_: Aha—a shy little Diglett brood! No harm done, we'll coax 'em out to the clover verge. Here's your reward!
+  - [quest complete]
+- [else]
+  - **Briarwick Gardener** _(neutral)_: No Ground-type in your party yet? Swing by once you've got an earth-dweller along!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C02_3, :after)`)
+
+- **Briarwick Gardener** _(neutral)_: The Diglett settled happily by the stone wall and my parsnips grew fat as turnips!
+
+#### Bandages and Potions (`ER_C02_4`)
+
+*Chapter 2 · Ford Healer, The Dyers' Ford (map 552) · rank 1 · 1 points · unlock `badges >= 1`*
+
+Bring the ford healer 3 Super Potions.
+
+**Quest log steps:** `ask`: Bring the ford healer 3 Super Potions.
+
+**Reward:** $450, GREATBALL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C02_4, :offer)`)
+
+- **Ford Healer** _(neutral)_: Wet stone beside the Dyers' Ford vats is slicker than soap—some curious Pokémon tumbles in and bruises itself almost every afternoon.
+- **Ford Healer** _(neutral)_: Could you bring me 3 Super Potions so my clinic shelf isn't bare?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Ford Healer** _(neutral)_: Appreciate it! Three Super Potions—I'll keep the dry towels stacked right here.
+  - > Not now.
+    - **Ford Healer** _(neutral)_: No rush, just step wide around the indigo troughs on your way past!
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C02_4, :turnin)`)
+
+- [if `item_qty(:SUPERPOTION) >= 3`]
+  - [hand over SUPERPOTION]
+  - **Ford Healer** _(neutral)_: Three Super Potions—now even the clumsiest dye-vat diver gets patched up quick. Here's your pay!
+  - [quest complete]
+- [else]
+  - **Ford Healer** _(neutral)_: Still short those 3 Super Potions? Check the Poké Mart counter next time you're near town.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C02_4, :after)`)
+
+- **Ford Healer** _(neutral)_: Laid coarse reed mats round every vat rim. Not a single indigo-stained paw all week!
+
+#### A Floating Flower (`ER_C02_5`)
+
+*Chapter 2 · Thistledown Botanist, Thistledown Lea (map 540) · rank 1 · 1 points · unlock `badges >= 1`*
+
+Show the botanist a Hoppip.
+
+**Quest log steps:** `ask`: Show the botanist a Hoppip.
+
+**Reward:** $450, GREATBALL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C02_5, :offer)`)
+
+- **Thistledown Botanist** _(neutral)_: I'm sketching every flora species on Thistledown Lea for my field folio, except every wild Hoppip catches a breeze before I finish its ears!
+- **Thistledown Botanist** _(neutral)_: Could you bring a trained Hoppip here so I can draw one that holds still for ten seconds?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Thistledown Botanist** _(neutral)_: Splendid! My charcoal sticks are sharpened and waiting right here on the Lea.
+  - > Not now.
+    - **Thistledown Botanist** _(neutral)_: Ah, back to chasing pink specks across the meadow with an easel, then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C02_5, :turnin)`)
+
+- [if `party_has(:HOPPIP)`]
+  - **Thistledown Botanist** _(neutral)_: Steady—just like that—DONE! Finest leaf-curls in the whole folio! Take this for your patience!
+  - [quest complete]
+- [else]
+  - **Thistledown Botanist** _(neutral)_: No Hoppip travelling with you yet? Watch the breezy grass—they love drifting over the Lea.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C02_5, :after)`)
+
+- **Thistledown Botanist** _(neutral)_: Started a second folio of Elowen storm-clouds. Turns out clouds hold still even less than Hoppip.
+
+#### Salt for Briarwick (`ER_C02_6`)
+
+*Chapter 2 · Grey Saltings Trader, The Grey Saltings (map 541) · rank 1 · 1 points · unlock `badges >= 1`*
+
+Take the trader's salt to the Briarwick weaver.
+
+**Quest log steps:** `ask`: Take the trader's salt to the Briarwick weaver. · `report`: Tell Grey Saltings Trader it was delivered.
+
+**Reward:** $450, GREATBALL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C02_6, :offer)`)
+
+- **Grey Saltings Trader** _(neutral)_: The Briarwick Dyer ordered a cask of crystal salt for this week's mordant baths, and if I step off my Saltings stall the gulls rob me blind.
+- **Grey Saltings Trader** _(neutral)_: Could you carry this salt cask up to Briarwick for me?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Grey Saltings Trader** _(neutral)_: Grand! Deliver it to the Briarwick Dyer up north and come right back for your silver.
+  - > Not now.
+    - **Grey Saltings Trader** _(neutral)_: Fair enough—hope their wool doesn't fade before another runner turns up.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C02_6, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Grey Saltings Trader** _(neutral)_: They want double next month? Ha—music to my ledger! Take your well-earned cut!
+  - [quest complete]
+- [else]
+  - **Grey Saltings Trader** _(neutral)_: Still hauling that salt cask? Head north to Briarwick and hand it to the Briarwick Dyer.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C02_6, :after)`)
+
+- **Grey Saltings Trader** _(neutral)_: Already stacking twice as many barrels for Briarwick. Best errand runner on the marsh!
+
+**Scene `handoff`** (event: `pf_quest_run(:ER_C02_6, :handoff)`)
+
+- **Briarwick Dyer** _(neutral)_: Prime Grey Saltings crystal! Tell that trader we'll double our order next market day!
+- [quest step: report]
+
+#### The Lost Doll (`ER_C02_7`)
+
+*Chapter 2 · Thistledown Child, Thistledown Lea (map 540) · rank 1 · 1 points · unlock `badges >= 1`*
+
+Find the child's rag doll in the Brinecut Mine.
+
+**Quest log steps:** `ask`: Find the child's rag doll in the Brinecut Mine. · `report`: Bring it back to Thistledown Child.
+
+**Reward:** $450, GREATBALL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C02_7, :offer)`)
+
+- **Thistledown Child** _(neutral)_: My big brother hid my stitched rag doll inside Brinecut Mine B1F just to tease me, and now the big dummy got spooked and forgot where!
+- **Thistledown Child** _(neutral)_: She's wearing a faded red dress. Please, could you find her down in the mine?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Thistledown Child** _(neutral)_: Thank you so much! Look on the lower floor of Brinecut Mine—B1F—she's tiny!
+  - > Not now.
+    - **Thistledown Child** _(neutral)_: Oh... okay. I'll keep glaring at my brother till somebody helps.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C02_7, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Thistledown Child** _(neutral)_: MILLIE! Not even a loose button! Wait till Mum hears you had to rescue her from B1F—here, take my lucky coins!
+  - [quest complete]
+- [else]
+  - **Thistledown Child** _(neutral)_: Found my doll yet? Look down on Brinecut Mine B1F—she's in a little red dress.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C02_7, :after)`)
+
+- **Thistledown Child** _(neutral)_: Brother had to wash dishes for a week AND apologize. Then he hid my left boot, so we're still negotiating.
+
+**Scene `found`** (event: `pf_quest_run(:ER_C02_7, :found)`)
+
+- *Tucked behind a rusted ore-cart wheel sits a stitched cloth doll in a faded red gingham dress, dusty but unharmed.*
+- [quest step: report]
+
+#### Bug Dye (`ER_C02_8`)
+
+*Chapter 2 · Ford Dyer, The Dyers' Ford (map 552) · rank 1 · 1 points · unlock `badges >= 1`*
+
+Show the dyer a Bug-type Pokémon.
+
+**Quest log steps:** `ask`: Show the dyer a Bug-type Pokémon.
+
+**Reward:** $450, GREATBALL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C02_8, :offer)`)
+
+- **Ford Dyer** _(neutral)_: The truest crimson on the Dyers' Ford comes from a pinch of natural shimmer-dust brushed gently off a Bug-type Pokémon's scales.
+- **Ford Dyer** _(neutral)_: Got a Bug-type in your party willing to spare a harmless dusting?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Ford Dyer** _(neutral)_: Lovely! Just a feather-light brush—bring any Bug-type right back here.
+  - > Not now.
+    - **Ford Dyer** _(neutral)_: No bother, my vat can simmer on madder-root till you're ready.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C02_8, :turnin)`)
+
+- [if `party_has_type(:BUG)`]
+  - **Ford Dyer** _(neutral)_: Just a whisper off the wing—oh, LOOK at that garnet flash in the vat! Here's your reward!
+  - [quest complete]
+- [else]
+  - **Ford Dyer** _(neutral)_: Haven't got a Bug-type along yet? Bring one by and we'll make the brightest scarlet in Elowen!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C02_8, :after)`)
+
+- **Ford Dyer** _(neutral)_: Sold out of crimson scarves before noon! Folk are asking if I bottled summer sunrise.
+
+#### Burns at the Salt Pans (`ER_C02_9`)
+
+*Chapter 2 · Salt-Boiler, The Grey Saltings (map 541) · rank 1 · 1 points · unlock `badges >= 1`*
+
+Bring the salt-boiler 4 Burn Heals.
+
+**Quest log steps:** `ask`: Bring the salt-boiler 4 Burn Heals.
+
+**Reward:** $450, GREATBALL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C02_9, :offer)`)
+
+- **Salt-Boiler** _(neutral)_: Boiling brine-pans spit hot salt-scale all afternoon, and my haul-Pokémon keep scorching their pads stepping too close to the grates.
+- **Salt-Boiler** _(neutral)_: Could you fetch me 4 Burn Heals so I can cool their paws right?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Salt-Boiler** _(neutral)_: Good on you! Four Burn Heals—I'll keep the brine fires banked low till you're back.
+  - > Not now.
+    - **Salt-Boiler** _(neutral)_: Alright—guess we're wrapping paws in cold kelp leaves till then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C02_9, :turnin)`)
+
+- [if `item_qty(:BURNHEAL) >= 4`]
+  - [hand over BURNHEAL]
+  - **Salt-Boiler** _(neutral)_: Four Burn Heals—instant relief for the hardest-working crew on the Saltings! Take this!
+  - [quest complete]
+- [else]
+  - **Salt-Boiler** _(neutral)_: Still missing those 4 Burn Heals? Any Poké Mart stocks 'em on the front shelf.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C02_9, :after)`)
+
+- **Salt-Boiler** _(neutral)_: Welded splash-guards onto the pan rims too. Not one blistered paw since Tuesday.
+
+#### A Pidove for the Loft (`ER_C02_10`)
+
+*Chapter 2 · Briarwick Pigeon-Fancier, Briarwick (map 120) · rank 1 · 1 points · unlock `badges >= 1`*
+
+Show the pigeon-fancier a Pidove.
+
+**Quest log steps:** `ask`: Show the pigeon-fancier a Pidove.
+
+**Reward:** $450, GREATBALL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C02_10, :offer)`)
+
+- **Briarwick Pigeon-Fancier** _(neutral)_: I've bred Briarwick homing pigeons thirty years, yet I've never studied a real Trainer's Pidove up close. Folk swear they navigate through gales!
+- **Briarwick Pigeon-Fancier** _(neutral)_: Could you bring a Pidove by my loft so I can admire its wing-trim?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Briarwick Pigeon-Fancier** _(neutral)_: Splendid! Show me a Pidove anytime—I'll put the kettle on.
+  - > Not now.
+    - **Briarwick Pigeon-Fancier** _(neutral)_: No hurry, traveller. Good birds are worth waiting for.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C02_10, :turnin)`)
+
+- [if `party_has(:PIDOVE)`]
+  - **Briarwick Pigeon-Fancier** _(neutral)_: Look at that slate-grey wing bar and proud breastbone—nature's finest courier! Here, with my compliments!
+  - [quest complete]
+- [else]
+  - **Briarwick Pigeon-Fancier** _(neutral)_: No Pidove perched on your shoulder yet? Keep an eye on the hedgerows along Elowen's roads.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C02_10, :after)`)
+
+- **Briarwick Pigeon-Fancier** _(neutral)_: Raised a Pidove pair of my own since then. They beat my old pigeons home from Saltmere by an hour!
+
+#### The Lost Spindle (`ER_C03_1`)
+
+*Chapter 3 · Spinner Ilse, Spinners' Rise (map 566) · rank 1 · 1 points · unlock `badges >= 2`*
+
+Find Ilse's spindle at the Rehearsal.
+
+**Quest log steps:** `ask`: Find Ilse's spindle at the Rehearsal. · `report`: Bring it back to Spinner Ilse.
+
+**Reward:** $600, EXPCANDYS x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C03_1, :offer)`)
+
+- **Spinner Ilse** _(neutral)_: Slipped over to The Rehearsal to catch the travelling players and walked home without my ashwood drop-spindle—carved with tiny ivy leaves.
+- **Spinner Ilse** _(neutral)_: Can't spin winter yarn without it. Could you check around The Rehearsal for me?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Spinner Ilse** _(neutral)_: Oh, bless you! Check under the benches and near the boards at The Rehearsal.
+  - > Not now.
+    - **Spinner Ilse** _(neutral)_: Well, my raw wool will just have to sit in a lump a while longer.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C03_1, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Spinner Ilse** _(neutral)_: My ivy spindle! Still balanced true to the grain! Take this, and thank you kindly!
+  - [quest complete]
+- [else]
+  - **Spinner Ilse** _(neutral)_: No carved spindle yet? Have a peek around the seating at The Rehearsal.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C03_1, :after)`)
+
+- **Spinner Ilse** _(neutral)_: Staying clear of The Rehearsal from now on. Honestly, their third act dragged terribly anyway.
+
+**Scene `found`** (event: `pf_quest_run(:ER_C03_1, :found)`)
+
+- *Rolled beneath a rough-hewn rehearsal bench lies a smooth ashwood spindle etched with delicate ivy leaves.*
+- [quest step: report]
+
+#### Greening the Glade (`ER_C03_2`)
+
+*Chapter 3 · Glade Keeper, Rimewood Glade (map 563) · rank 1 · 1 points · unlock `badges >= 2`*
+
+Show the glade keeper a Grass-type Pokémon.
+
+**Quest log steps:** `ask`: Show the glade keeper a Grass-type Pokémon.
+
+**Reward:** $600, EXPCANDYS x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C03_2, :offer)`)
+
+- **Glade Keeper** _(neutral)_: An early Isenmar freeze scorched half the ferns in Rimewood Glade black. Old woodsmen swear a Grass-type's presence wakes frost-shocked roots.
+- **Glade Keeper** _(neutral)_: Have you a Grass-type Pokémon who'd walk the moss-ring with me?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Glade Keeper** _(neutral)_: Thank you—bring any Grass-type here and we'll give this glade a fighting chance.
+  - > Not now.
+    - **Glade Keeper** _(neutral)_: The roots will sleep under rime a little longer, then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C03_2, :turnin)`)
+
+- [if `party_has_type(:GRASS)`]
+  - **Glade Keeper** _(neutral)_: Look—fresh emerald shoots uncurling right behind its footprints! The glade remembers spring! Take this!
+  - [quest complete]
+- [else]
+  - **Glade Keeper** _(neutral)_: No Grass-type with you yet? Come back when you've got one ready to wake the ferns!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C03_2, :after)`)
+
+- **Glade Keeper** _(neutral)_: Half the moss-bank has turned green again. Winter doesn't always get the final word.
+
+#### Frostbite (`ER_C03_3`)
+
+*Chapter 3 · Wolfsrime Trapper, The Wolfsrime (map 579) · rank 1 · 1 points · unlock `badges >= 2`*
+
+Bring the trapper 3 Ice Heals.
+
+**Quest log steps:** `ask`: Bring the trapper 3 Ice Heals.
+
+**Reward:** $600, EXPCANDYS x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C03_3, :offer)`)
+
+- **Wolfsrime Trapper** _(neutral)_: Wind off the Wolfsrime bites sharp enough to glaze a hound's whiskers solid in five minutes, and my pack's shivering through my last scarf.
+- **Wolfsrime Trapper** _(neutral)_: Could you haul 3 Ice Heals out here before the frostbite sets deep?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Wolfsrime Trapper** _(neutral)_: Solid! Three Ice Heals—I'll keep the brazier fed till you swing back.
+  - > Not now.
+    - **Wolfsrime Trapper** _(neutral)_: Right, back to thawing ears over birch twigs.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C03_3, :turnin)`)
+
+- [if `item_qty(:ICEHEAL) >= 3`]
+  - [hand over ICEHEAL]
+  - **Wolfsrime Trapper** _(neutral)_: Three Ice Heals—felt the chill lift off my pack straight away! Here's your pay, earned honest!
+  - [quest complete]
+- [else]
+  - **Wolfsrime Trapper** _(neutral)_: Still need those 3 Ice Heals? Any Poké Mart keeps 'em stacked beside the Antidotes.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C03_3, :after)`)
+
+- **Wolfsrime Trapper** _(neutral)_: Stitched lined ear-flaps for the whole pack too. Frostbite hasn't touched us since.
+
+#### Pointing North (`ER_C03_4`)
+
+*Chapter 3 · Causeway Surveyor, Frostflat Causeway (map 560) · rank 1 · 1 points · unlock `badges >= 2`*
+
+Show the surveyor a Nosepass.
+
+**Quest log steps:** `ask`: Show the surveyor a Nosepass.
+
+**Reward:** $600, EXPCANDYS x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C03_4, :offer)`)
+
+- **Causeway Surveyor** _(neutral)_: Dropped my brass transit compass on the Frostflat Causeway ice and snapped the pivot dead. Heard a Nosepass locks onto true north like iron!
+- **Causeway Surveyor** _(neutral)_: Show me a Nosepass so I can sight my surveyor stakes straight?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Causeway Surveyor** _(neutral)_: Brilliant! Bring a Nosepass here and my stone-line won't drift into Isenmar by accident!
+  - > Not now.
+    - **Causeway Surveyor** _(neutral)_: Guess I'm eyeballing north by moss on freezing rocks, then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C03_4, :turnin)`)
+
+- [if `party_has(:NOSEPASS)`]
+  - **Causeway Surveyor** _(neutral)_: Snapped due north without a hair's tremor! Best compass in Velmora—here's your surveyor's stipend!
+  - [quest complete]
+- [else]
+  - **Causeway Surveyor** _(neutral)_: No Nosepass yet? Try scouting rocky ledges and caves—they hate drifting far from stone.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C03_4, :after)`)
+
+- **Causeway Surveyor** _(neutral)_: Finished the causeway ledger right on grade. Named mile-marker seven Nosepass Crag in your honour!
+
+#### Wool for the Spinners (`ER_C03_5`)
+
+*Chapter 3 · Frostwick Pass Guide, Frostwick Pass (map 577) · rank 1 · 1 points · unlock `badges >= 2`*
+
+Take the guide's wool bundle to the spinners on Spinners' Rise.
+
+**Quest log steps:** `ask`: Take the guide's wool bundle to the spinners on Spinners' Rise. · `report`: Tell Frostwick Pass Guide it was delivered.
+
+**Reward:** $600, EXPCANDYS x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C03_5, :offer)`)
+
+- **Frostwick Pass Guide** _(neutral)_: The spinners up on Spinners' Rise are waiting on raw border fleece before first blizzard, and the shepherds won't risk the icy pass.
+- **Frostwick Pass Guide** _(neutral)_: You look sure-footed—could you haul this wool bale over to Spinners' Rise?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Frostwick Pass Guide** _(neutral)_: Grand! Deliver it to the Rise Spinner on Spinners' Rise and hurry back for your coin.
+  - > Not now.
+    - **Frostwick Pass Guide** _(neutral)_: Fair enough—bundle's heavy, I'll grant you that.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C03_5, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Frostwick Pass Guide** _(neutral)_: Made it over the ice dry? You've got mountain-goat ankles! Here's your courier pay!
+  - [quest complete]
+- [else]
+  - **Frostwick Pass Guide** _(neutral)_: Still lugging that border fleece? Take it over to the Rise Spinner on Spinners' Rise.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C03_5, :after)`)
+
+- **Frostwick Pass Guide** _(neutral)_: The spinners knit me a scarf thick enough to stop sleet. Worth every cold mile.
+
+**Scene `handoff`** (event: `pf_quest_run(:ER_C03_5, :handoff)`)
+
+- **Rise Spinner** _(neutral)_: Thick border fleece at last! Now half the ridge won't freeze in December—tell the guide we owe him warm sleeves!
+- [quest step: report]
+
+#### The Lost Horn (`ER_C03_6`)
+
+*Chapter 3 · Wolfsrime Hunter, The Wolfsrime (map 579) · rank 1 · 1 points · unlock `badges >= 2`*
+
+Find the hunter's horn in Cocoonfall Hollow.
+
+**Quest log steps:** `ask`: Find the hunter's horn in Cocoonfall Hollow. · `report`: Bring it back to Wolfsrime Hunter.
+
+**Reward:** $600, EXPCANDYS x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C03_6, :offer)`)
+
+- **Wolfsrime Hunter** _(neutral)_: Slipped on wet silk inside Cocoonfall Hollow and dropped my father's battered brass hunting horn somewhere under the hanging husks.
+- **Wolfsrime Hunter** _(neutral)_: Can't bear leaving his horn to rust in the dark. Could you look for it?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Wolfsrime Hunter** _(neutral)_: I owe you one—search around the cocoons inside Cocoonfall Hollow.
+  - > Not now.
+    - **Wolfsrime Hunter** _(neutral)_: Understood. I'll work up the nerve to climb back down myself later.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C03_6, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Wolfsrime Hunter** _(neutral)_: Father's horn! Still rings clear as frosty air! Take this—means more than coin to me.
+  - [quest complete]
+- [else]
+  - **Wolfsrime Hunter** _(neutral)_: No sign of my father's brass horn? Check among the silk clusters in Cocoonfall Hollow.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C03_6, :after)`)
+
+- **Wolfsrime Hunter** _(neutral)_: Wound it once at sunrise from the ridge. Swear the whole Wolfsrime valley echoed back.
+
+**Scene `found`** (event: `pf_quest_run(:ER_C03_6, :found)`)
+
+- *Cradled between fallen silk cocoons rests a weathered brass hunting horn, verdigris green along the bell.*
+- [quest step: report]
+
+#### Reading the Future (`ER_C03_7`)
+
+*Chapter 3 · Rimewood Fortune-Teller, The Rimewood (map 562) · rank 1 · 1 points · unlock `badges >= 2`*
+
+Show the fortune-teller a Psychic-type Pokémon.
+
+**Quest log steps:** `ask`: Show the fortune-teller a Psychic-type Pokémon.
+
+**Reward:** $600, EXPCANDYS x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C03_7, :offer)`)
+
+- **Rimewood Fortune-Teller** _(neutral)_: Rimewood's cold mist has clouded my crystal globe milk-white—can't read a single omen past Tuesday without a Psychic-type's clarity.
+- **Rimewood Fortune-Teller** _(neutral)_: Would you bring a Psychic-type Pokémon here to clear the glass?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Rimewood Fortune-Teller** _(neutral)_: The threads already shimmer! Bring a Psychic-type by whenever fate guides you back.
+  - > Not now.
+    - **Rimewood Fortune-Teller** _(neutral)_: Even fog has its season. Return when your aura feels sharp.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C03_7, :turnin)`)
+
+- [if `party_has_type(:PSYCHIC)`]
+  - **Rimewood Fortune-Teller** _(neutral)_: Ah—the milkiness parts like frost! I see a long, bright road ahead of your boots... take this token!
+  - [quest complete]
+- [else]
+  - **Rimewood Fortune-Teller** _(neutral)_: No Psychic-type walking beside you yet? Bring one by so we can pierce this haze!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C03_7, :after)`)
+
+- **Rimewood Fortune-Teller** _(neutral)_: My crystal stays clear as winter ice now. Mostly shows you winning stubborn battles!
+
+#### A Round Pokémon (`ER_C03_9`)
+
+*Chapter 3 · Rimewood Child, Rimewood Path (map 578) · rank 1 · 1 points · unlock `badges >= 2`*
+
+Show the child a Spheal.
+
+**Quest log steps:** `ask`: Show the child a Spheal.
+
+**Reward:** $600, EXPCANDYS x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C03_9, :offer)`)
+
+- **Rimewood Child** _(neutral)_: My best friend swears there's a real Pokémon called Spheal that's round as a cheese-wheel and rolls everywhere instead of walking. Sounds fake!
+- **Rimewood Child** _(neutral)_: If they're real, could you bring a Spheal here so I can poke—uh, look at it?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Rimewood Child** _(neutral)_: Deal! If it actually rolls, I owe her a whole berry-tart!
+  - > Not now.
+    - **Rimewood Child** _(neutral)_: See? Bet they're totally made up anyway!
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C03_9, :turnin)`)
+
+- [if `party_has(:SPHEAL)`]
+  - **Rimewood Child** _(neutral)_: IT'S COMPLETELY ROUND! Like a chubby blue snowball with whiskers! Don't tell her I gasped—here, take this!
+  - [quest complete]
+- [else]
+  - **Rimewood Child** _(neutral)_: Still no Spheal? My friend says they splash round icy water, if she's not fibbing.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C03_9, :after)`)
+
+- **Rimewood Child** _(neutral)_: Admitted she was right and she did the smug 'told you' dance for five minutes straight. Worth it though.
+
+#### Herbs for the Pass (`ER_C03_10`)
+
+*Chapter 3 · Glade Herbalist, Rimewood Glade (map 563) · rank 1 · 1 points · unlock `badges >= 2`*
+
+Take the herbalist's cold-herbs to the guide at Frostwick Pass.
+
+**Quest log steps:** `ask`: Take the herbalist's cold-herbs to the guide at Frostwick Pass. · `report`: Tell Glade Herbalist it was delivered.
+
+**Reward:** $600, EXPCANDYS x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C03_10, :offer)`)
+
+- **Glade Herbalist** _(neutral)_: Steeped a bundle of warming birch-bark and frost-mint for Pass Guide Edda up on Frostwick Pass—keeps frostbite off stranded travellers.
+- **Glade Herbalist** _(neutral)_: My boots aren't cleated for pass-ice. Could you run these cold-herbs up to Edda?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Glade Herbalist** _(neutral)_: Bless you! Find Pass Guide Edda up on Frostwick Pass—she'll know the scent straight off.
+  - > Not now.
+    - **Glade Herbalist** _(neutral)_: I'll keep the bundle wrapped in oilcloth till another sturdy climber passes.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C03_10, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Glade Herbalist** _(neutral)_: Edda got 'em dry and fragrant? Half my worry just melted off—here, take this!
+  - [quest complete]
+- [else]
+  - **Glade Herbalist** _(neutral)_: Still holding those cold-herbs? Pass Guide Edda's watching the trail up at Frostwick Pass.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C03_10, :after)`)
+
+- **Glade Herbalist** _(neutral)_: Word came down the pass that my birch-mint warmed three lost merchants out of a drift.
+
+**Scene `handoff`** (event: `pf_quest_run(:ER_C03_10, :handoff)`)
+
+- **Pass Guide Edda** _(neutral)_: Glade frost-mint! Smells strong enough to thaw stone—tell the herbalist she just saved three frozen toes!
+- [quest step: report]
+
+#### A Shell to Study (`ER_C05_2`)
+
+*Chapter 5 · Copperdune Collector, Copperdune (map 610) · rank 1 · 1 points · unlock `badges >= 4`*
+
+Show the collector a Shelmet.
+
+**Quest log steps:** `ask`: Show the collector a Shelmet.
+
+**Reward:** $900, EXPCANDYM x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C05_2, :offer)`)
+
+- **Copperdune Collector** _(neutral)_: I catalogue spiral carapaces from Elowen to Ossaria, and Shelmet's visor-like helmet shell is the crown jewel missing from my sketchbook!
+- **Copperdune Collector** _(neutral)_: Could you show me a Shelmet so I can measure those ridges?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Copperdune Collector** _(neutral)_: Magnificent! Bring a Shelmet right here—I won't even tap the shell, promise.
+  - > Not now.
+    - **Copperdune Collector** _(neutral)_: Back to sketching ordinary river-snails until you swing past, then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C05_2, :turnin)`)
+
+- [if `party_has(:SHELMET)`]
+  - **Copperdune Collector** _(neutral)_: Look at that hinged visor—pure natural engineering! You've made my whole treatise—take this!
+  - [quest complete]
+- [else]
+  - **Copperdune Collector** _(neutral)_: No Shelmet in your belt yet? Try damp hollows and marshy fringes—they love cool mud.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C05_2, :after)`)
+
+- **Copperdune Collector** _(neutral)_: Sent my Shelmet shell monograph to the Athenaeum. Put your name right on the dedication page!
+
+#### Mine Medicine (`ER_C05_6`)
+
+*Chapter 5 · Copperdune Miner, Copperdune (map 610) · rank 1 · 1 points · unlock `badges >= 4`*
+
+Bring the miner 3 Hyper Potions.
+
+**Quest log steps:** `ask`: Bring the miner 3 Hyper Potions.
+
+**Reward:** $900, EXPCANDYM x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C05_6, :offer)`)
+
+- **Copperdune Miner** _(neutral)_: A loose copper drift came down hard in the Copperdune shafts this morning, and my partner's haul-Pokémon took the brunt shielding our timbers.
+- **Copperdune Miner** _(neutral)_: Could you bring me 3 Hyper Potions so we can patch the brave lad up right?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Copperdune Miner** _(neutral)_: Appreciate it, friend! Three Hyper Potions—I'll stay right here keeping it off its legs.
+  - > Not now.
+    - **Copperdune Miner** _(neutral)_: No worries—we'll keep cold compresses on it till help comes.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C05_6, :turnin)`)
+
+- [if `item_qty(:HYPERPOTION) >= 3`]
+  - [hand over HYPERPOTION]
+  - **Copperdune Miner** _(neutral)_: Three Hyper Potions—look at its eyes perk straight back up! Earned every coin of this!
+  - [quest complete]
+- [else]
+  - **Copperdune Miner** _(neutral)_: Still hunting those 3 Hyper Potions? Grab three from any Poké Mart when you can.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C05_6, :after)`)
+
+- **Copperdune Miner** _(neutral)_: Both my partner and their Pokémon are back swinging picks—and we double-braced that ceiling!
+
+#### Salts for the Gate (`ER_C07_1`)
+
+*Chapter 7 · Scaldwater Bath-Keeper, Scaldwater (map 650) · rank 1 · 1 points · unlock `badges >= 6`*
+
+Take the bath-keeper's mineral salts to the Caldera Gate.
+
+**Quest log steps:** `ask`: Take the bath-keeper's mineral salts to the Caldera Gate. · `report`: Tell Scaldwater Bath-Keeper it was delivered.
+
+**Reward:** $1200, EXPCANDYM x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C07_1, :offer)`)
+
+- **Scaldwater Bath-Keeper** _(neutral)_: Twelve-hour shifts in iron boots at the Caldera Gate turn heels raw, so the guards ordered my Scaldwater mineral salts.
+- **Scaldwater Bath-Keeper** _(neutral)_: Heading up to Cindervault? Could you deliver these mineral salts to the Caldera Gate Guard?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Scaldwater Bath-Keeper** _(neutral)_: Wonderful! Hand them to the Caldera Gate Guard up in Cindervault—they'll smell the sulphur!
+  - > Not now.
+    - **Scaldwater Bath-Keeper** _(neutral)_: Alright—those poor soldiers' boots will just have to squeak another day.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C07_1, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Scaldwater Bath-Keeper** _(neutral)_: Bet you heard him sigh all the way down the slope! Here's your courier coin!
+  - [quest complete]
+- [else]
+  - **Scaldwater Bath-Keeper** _(neutral)_: Still carrying those mineral salts? Take 'em up to the Caldera Gate Guard in Cindervault.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C07_1, :after)`)
+
+- **Scaldwater Bath-Keeper** _(neutral)_: Half the Caldera garrison placed standing monthly orders. Sore feet make loyal customers!
+
+**Scene `handoff`** (event: `pf_quest_run(:ER_C07_1, :handoff)`)
+
+- **Caldera Gate Guard** _(neutral)_: Scaldwater soak-salts! Sweet ember above, my arches are weeping joy—tell the bath-keeper I salute her!
+- [quest step: report]
+
+#### A Living Furnace (`ER_C08_4`)
+
+*Chapter 8 · Ore-Bridge Engineer, The Ironway Ore-Bridge (map 635) · rank 1 · 1 points · unlock `badges >= 7`*
+
+Show the engineer a Turtonator.
+
+**Quest log steps:** `ask`: Show the engineer a Turtonator.
+
+**Reward:** $1350, EXPCANDYM x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C08_4, :offer)`)
+
+- **Ore-Bridge Engineer** _(neutral)_: Crosswinds on the Ore-Bridge snuff my rivet brazier every five seconds. Heard a Turtonator's shell burns hotter than coal!
+- **Ore-Bridge Engineer** _(neutral)_: Could you bring a Turtonator here so I can gauge its radiant heat?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Ore-Bridge Engineer** _(neutral)_: Brilliant! Bring a Turtonator by—don't worry, I'll keep my wrench off its trigger-spikes!
+  - > Not now.
+    - **Ore-Bridge Engineer** _(neutral)_: Back to shielding charcoal coals with my coat-tails, then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C08_4, :turnin)`)
+
+- [if `party_has(:TURTONATOR)`]
+  - **Ore-Bridge Engineer** _(neutral)_: WHOA—even from six feet back those rivets glow cherry-red! Pure engineering bliss—take this!
+  - [quest complete]
+- [else]
+  - **Ore-Bridge Engineer** _(neutral)_: No Turtonator in your belt yet? Try volcanic slopes—they bask right in the cinder-drafts.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C08_4, :after)`)
+
+- **Ore-Bridge Engineer** _(neutral)_: Every girder on the Ore-Bridge rang tight on inspection. Built a wind-hood modeled right off that shell!
+
+#### Sparring Partner (`ER_C09_1`)
+
+*Chapter 9 · Heartgarden Trainer, The Heartgarden (map 294) · rank 1 · 1 points · unlock `badges >= 8`*
+
+Show the Trainer a Fighting-type Pokémon.
+
+**Quest log steps:** `ask`: Show the Trainer a Fighting-type Pokémon.
+
+**Reward:** $1500, EXPCANDYL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C09_1, :offer)`)
+
+- **Heartgarden Trainer** _(neutral)_: Drilled katas in the Heartgarden all autumn, yet manuals can't teach balance like watching a real Fighting-type pivot.
+- **Heartgarden Trainer** _(neutral)_: Have you a Fighting-type Pokémon willing to run one crisp kata with me?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Heartgarden Trainer** _(neutral)_: Awesome! Bring any Fighting-type back here—no bruises, strictly footwork!
+  - > Not now.
+    - **Heartgarden Trainer** _(neutral)_: Fair enough—I'll keep shadow-boxing the rose trellises till you swing back.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C09_1, :turnin)`)
+
+- [if `party_has_type(:FIGHTING)`]
+  - **Heartgarden Trainer** _(neutral)_: That pivot—not a wasted inch from heel to knuckle! Just broke through a six-month plateau—take this!
+  - [quest complete]
+- [else]
+  - **Heartgarden Trainer** _(neutral)_: No Fighting-type travelling with you yet? Bring one by so I can study a proper stance!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C09_1, :after)`)
+
+- **Heartgarden Trainer** _(neutral)_: Drilled that exact stance till dusk. My own Pokémon looked confused, then started copying me!
+
+#### The Sleeping Court (`ER_C09_2`)
+
+*Chapter 9 · Briar Hall Night-Clerk, Briar Hall - Upper Court (map 285) · rank 1 · 1 points · unlock `badges >= 8`*
+
+Bring the night-clerk 2 Awakenings.
+
+**Quest log steps:** `ask`: Bring the night-clerk 2 Awakenings.
+
+**Reward:** $1500, EXPCANDYL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C09_2, :offer)`)
+
+- **Briar Hall Night-Clerk** _(neutral)_: Night hearings at Briar Hall stretch past three in the morning, and half the council's attendant Pokémon are snoring louder than the petitioners.
+- **Briar Hall Night-Clerk** _(neutral)_: Could you slip me 2 Awakenings before the magistrate bangs his gavel in fury?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Briar Hall Night-Clerk** _(neutral)_: Discreet and swift—two Awakenings, right back here before the next recess!
+  - > Not now.
+    - **Briar Hall Night-Clerk** _(neutral)_: Then I shall brace myself for another round of rhythmic court-floor snoring.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C09_2, :turnin)`)
+
+- [if `item_qty(:AWAKENING) >= 2`]
+  - [hand over AWAKENING]
+  - **Briar Hall Night-Clerk** _(neutral)_: Two Awakenings! Crisp eyes on the bench at last—accept this clerk's gratuity!
+  - [quest complete]
+- [else]
+  - **Briar Hall Night-Clerk** _(neutral)_: Still need those 2 Awakenings? Any Poké Mart carries 'em right by the status tonics.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C09_2, :after)`)
+
+- **Briar Hall Night-Clerk** _(neutral)_: Not a single snore through last night's four-hour tariff debate. Truly a golden age for Briar Hall.
+
+#### Hot Work (`ER_C12_4`)
+
+*Chapter 12 · Verdigris Smelter, Verdigris (map 750) · rank 1 · 1 points · unlock `badges >= 11`*
+
+Bring the smelter 2 Burn Heals.
+
+**Quest log steps:** `ask`: Bring the smelter 2 Burn Heals.
+
+**Reward:** $1950, EXPCANDYL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C12_4, :offer)`)
+
+- **Verdigris Smelter** _(neutral)_: Verdigris copper smelters run fierce enough to blister thick leather, and my haul-Pokémon keep catching stray furnace sparks on their flanks.
+- **Verdigris Smelter** _(neutral)_: Could you fetch me 2 Burn Heals before the afternoon pour starts?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Verdigris Smelter** _(neutral)_: Solid! Two Burn Heals—I'll keep the slag-taps closed right here.
+  - > Not now.
+    - **Verdigris Smelter** _(neutral)_: Alright, guess we're dousing sparks with wet burlap till then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C12_4, :turnin)`)
+
+- [if `item_qty(:BURNHEAL) >= 2`]
+  - [hand over BURNHEAL]
+  - **Verdigris Smelter** _(neutral)_: Two Burn Heals—instant cool relief for my forge crew! Here's your coin, earned fair!
+  - [quest complete]
+- [else]
+  - **Verdigris Smelter** _(neutral)_: Still looking for those 2 Burn Heals? Grab two at any Poké Mart when you're in town.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C12_4, :after)`)
+
+- **Verdigris Smelter** _(neutral)_: Bolted a hinged copper splash-shield in front of the crucible too. Zero scorches since!
+
+#### Bait for the Wood (`ER_C12_6`)
+
+*Chapter 12 · Glassmere Fisher, Glassmere (map 753) · rank 1 · 1 points · unlock `badges >= 11`*
+
+Take the fisher's bait to the Looking-Glass Wood.
+
+**Quest log steps:** `ask`: Take the fisher's bait to the Looking-Glass Wood. · `report`: Tell Glassmere Fisher it was delivered.
+
+**Reward:** $1950, EXPCANDYL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C12_6, :offer)`)
+
+- **Glassmere Fisher** _(neutral)_: Packed a tin of salted pond-grubs for my angling pal over in The Looking-Glass Wood—the mirror-pool trout won't touch plain bread.
+- **Glassmere Fisher** _(neutral)_: Heading past Glassmere? Could you drop this bait tin off with the Mirror Pond Angler?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Glassmere Fisher** _(neutral)_: Cheers, traveller! Hand it to the Mirror Pond Angler in The Looking-Glass Wood—lid's shut tight!
+  - > Not now.
+    - **Glassmere Fisher** _(neutral)_: No worries—the grubs won't go stale in salt till you're ready.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C12_6, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Glassmere Fisher** _(neutral)_: Delivered without tipping the lid? That's worth silver on any pier—here you go!
+  - [quest complete]
+- [else]
+  - **Glassmere Fisher** _(neutral)_: Still carrying that bait tin? Find the Mirror Pond Angler over in The Looking-Glass Wood.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C12_6, :after)`)
+
+- **Glassmere Fisher** _(neutral)_: She hauled a silver carp long as her arm out of the mirror pond and brought me two fillets!
+
+**Scene `handoff`** (event: `pf_quest_run(:ER_C12_6, :handoff)`)
+
+- **Mirror Pond Angler** _(neutral)_: Salted Glassmere pond-grubs! Now those crafty mirror-trout are mine—tell him half the fry-pan's his!
+- [quest step: report]
+
+#### The Lost Map (`ER_C12_7`)
+
+*Chapter 12 · Looking-Glass Wood Ranger, The Looking-Glass Wood (map 752) · rank 1 · 1 points · unlock `badges >= 11`*
+
+Find the ranger's map at the Antumbra Threshold.
+
+**Quest log steps:** `ask`: Find the ranger's map at the Antumbra Threshold. · `report`: Bring it back to Looking-Glass Wood Ranger.
+
+**Reward:** $1950, EXPCANDYL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C12_7, :offer)`)
+
+- **Looking-Glass Wood Ranger** _(neutral)_: A gust at Antumbra Threshold ripped my Looking-Glass Wood trail map straight out of my pack—without it, pilgrims walk in circles!
+- **Looking-Glass Wood Ranger** _(neutral)_: Could you search Antumbra Threshold and bring my survey map back?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Looking-Glass Wood Ranger** _(neutral)_: Appreciate it! Look around Antumbra Threshold—rolled linen paper marked with blue ink.
+  - > Not now.
+    - **Looking-Glass Wood Ranger** _(neutral)_: Then I'll stay posted at the treeline shouting directions till my voice gives out.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C12_7, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Looking-Glass Wood Ranger** _(neutral)_: Every landmark still readable! Now nobody loses half a day chasing their own reflection—take this!
+  - [quest complete]
+- [else]
+  - **Looking-Glass Wood Ranger** _(neutral)_: No rolled trail map yet? Check around the stones over at Antumbra Threshold.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C12_7, :after)`)
+
+- **Looking-Glass Wood Ranger** _(neutral)_: Copied three spare maps onto oiled canvas. Zero lost pilgrims in the wood all week!
+
+**Scene `found`** (event: `pf_quest_run(:ER_C12_7, :found)`)
+
+- *Pinned against a mossy boundary stone flutters a linen trail map of The Looking-Glass Wood, inked in crisp cobalt.*
+- [quest step: report]
+
+#### Frozen Lines (`ER_C12_9`)
+
+*Chapter 12 · Wired Wood Lineman, The Wired Wood (map 741) · rank 1 · 1 points · unlock `badges >= 11`*
+
+Bring the lineman 3 Ice Heals.
+
+**Quest log steps:** `ask`: Bring the lineman 3 Ice Heals.
+
+**Reward:** $1950, EXPCANDYL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C12_9, :offer)`)
+
+- **Wired Wood Lineman** _(neutral)_: Rime-squalls in The Wired Wood glaze our copper lines solid—every time my crew climbs up, their Pokémon freeze stiff!
+- **Wired Wood Lineman** _(neutral)_: Could you haul 3 Ice Heals out here so I can keep my linemen moving?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Wired Wood Lineman** _(neutral)_: Lifesaver! Three Ice Heals—I'll stay grounded by the junction box till you're back.
+  - > Not now.
+    - **Wired Wood Lineman** _(neutral)_: Right—guess we're waiting for noon sun to melt thirty feet of copper cable.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C12_9, :turnin)`)
+
+- [if `item_qty(:ICEHEAL) >= 3`]
+  - [hand over ICEHEAL]
+  - **Wired Wood Lineman** _(neutral)_: Three Ice Heals! That's the frost off our crew AND the power back on the poles—take your pay!
+  - [quest complete]
+- [else]
+  - **Wired Wood Lineman** _(neutral)_: Still hunting those 3 Ice Heals? Pick up three at any Poké Mart when you stop in town.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C12_9, :after)`)
+
+- **Wired Wood Lineman** _(neutral)_: Cleared every frosted insulator before dusk. Zenith grid didn't even register a blink!
+
+#### The Dung-Roller (`ER_C12_10`)
+
+*Chapter 12 · Wired Wood Naturalist, The Wired Wood (map 741) · rank 1 · 1 points · unlock `badges >= 11`*
+
+Show the naturalist a Rabsca.
+
+**Quest log steps:** `ask`: Show the naturalist a Rabsca.
+
+**Reward:** $1950, EXPCANDYL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C12_10, :offer)`)
+
+- **Wired Wood Naturalist** _(neutral)_: Desert naturalists swear Rabsca floats its mud-sphere with pure psychic lift instead of rolling it. I've waited years to see it!
+- **Wired Wood Naturalist** _(neutral)_: Could you show me a Rabsca right here in the Wired Wood?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Wired Wood Naturalist** _(neutral)_: Extraordinary! Bring a Rabsca by anytime—my field notebook is wide open!
+  - > Not now.
+    - **Wired Wood Naturalist** _(neutral)_: Wonder takes patience. I'll be cataloguing moss-spores right here until then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C12_10, :turnin)`)
+
+- [if `party_has(:RABSCA)`]
+  - **Wired Wood Naturalist** _(neutral)_: IT'S HOVERING HALF A FOOT CLEAR OF ITS CLAWS! Pure psychic suspension—here's your well-earned grant!
+  - [quest complete]
+- [else]
+  - **Wired Wood Naturalist** _(neutral)_: No Rabsca yet? Rumour says a patient Rellor on a long trek grows into one.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C12_10, :after)`)
+
+- **Wired Wood Naturalist** _(neutral)_: Drafting my book on Velmoran insect psychics. Your Rabsca opens Chapter One!
+
+#### Glass Cuts (`ER_C12_14`)
+
+*Chapter 12 · Glassmere Healer, Glassmere (map 753) · rank 1 · 1 points · unlock `badges >= 11`*
+
+Bring the healer 2 Super Potions.
+
+**Quest log steps:** `ask`: Bring the healer 2 Super Potions.
+
+**Reward:** $1950, EXPCANDYL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C12_14, :offer)`)
+
+- **Glassmere Healer** _(neutral)_: Wave-tumbled mirror shards wash right up onto Glassmere's shallows, slicing paws before wild Pokémon or travellers even see the glint.
+- **Glassmere Healer** _(neutral)_: Could you bring me 2 Super Potions to keep my shore-clinic stocked?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Glassmere Healer** _(neutral)_: Thank you kindly! Two Super Potions—I'll keep clean bandages rolled right here.
+  - > Not now.
+    - **Glassmere Healer** _(neutral)_: Watch your own boot soles down by the mere's edge, then!
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C12_14, :turnin)`)
+
+- [if `item_qty(:SUPERPOTION) >= 2`]
+  - [hand over SUPERPOTION]
+  - **Glassmere Healer** _(neutral)_: Two Super Potions—closes clean glass nicks in a heartbeat! Take this with my thanks!
+  - [quest complete]
+- [else]
+  - **Glassmere Healer** _(neutral)_: Still short those 2 Super Potions? Grab two at any Poké Mart when you stop in.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C12_14, :after)`)
+
+- **Glassmere Healer** _(neutral)_: Organized a shore-sweep with heavy rakes too. Hauled out three buckets of glass shards!
+
+#### A Punchy Pokémon (`ER_C12_15`)
+
+*Chapter 12 · Verdigris Coach, Verdigris (map 750) · rank 1 · 1 points · unlock `badges >= 11`*
+
+Show the coach a Pawmot.
+
+**Quest log steps:** `ask`: Show the coach a Pawmot.
+
+**Reward:** $1950, EXPCANDYL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C12_15, :offer)`)
+
+- **Verdigris Coach** _(neutral)_: Every Verdigris ring trainer talks about Pawmot—the fighter that sparks a fainted teammate straight back upright with one electric palm strike!
+- **Verdigris Coach** _(neutral)_: Could you show me a Pawmot so I can study those lightning-charged pads?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Verdigris Coach** _(neutral)_: Fired up already! Bring a Pawmot right back here whenever you've got one!
+  - > Not now.
+    - **Verdigris Coach** _(neutral)_: No rush—I'll keep hitting the heavy sandbag till you swing by.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C12_15, :turnin)`)
+
+- [if `party_has(:PAWMOT)`]
+  - **Verdigris Coach** _(neutral)_: Look at the static snap between those knuckles—pure heart and voltage! Take your sparring purse!
+  - [quest complete]
+- [else]
+  - **Verdigris Coach** _(neutral)_: No Pawmot yet? Rumour says a Pawmo needs a good long walk beside its Trainer to bloom.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C12_15, :after)`)
+
+- **Verdigris Coach** _(neutral)_: Raised a Pawmot of my own after meeting yours. Half my gym recruits train twice as hard now!
+
+#### Shadows in the Wood (`ER_C12_18`)
+
+*Chapter 12 · Looking-Glass Wood Hermit, The Looking-Glass Wood (map 752) · rank 1 · 1 points · unlock `badges >= 11`*
+
+Show the hermit a Dark-type Pokémon.
+
+**Quest log steps:** `ask`: Show the hermit a Dark-type Pokémon.
+
+**Reward:** $1950, EXPCANDYL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C12_18, :offer)`)
+
+- **Looking-Glass Wood Hermit** _(neutral)_: Something sly keeps rearranging my tea tins and mimicking bird-calls from the dark pines of Looking-Glass Wood—slips clean past lantern light.
+- **Looking-Glass Wood Hermit** _(neutral)_: A Dark-type Pokémon sees straight through shadow-tricks. Have you got one?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Looking-Glass Wood Hermit** _(neutral)_: Clever eye! Bring any Dark-type here and we'll unmask my cheeky neighbour.
+  - > Not now.
+    - **Looking-Glass Wood Hermit** _(neutral)_: Well, at least whoever's out there leaves my kettle uncracked.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C12_18, :turnin)`)
+
+- [if `party_has_type(:DARK)`]
+  - **Looking-Glass Wood Hermit** _(neutral)_: Ha—your Dark-type stared right into the bush and out tumbled a grinning Zorua! Mystery solved—take this!
+  - [quest complete]
+- [else]
+  - **Looking-Glass Wood Hermit** _(neutral)_: No Dark-type walking with you yet? Bring one by so we can peek behind these pine shadows!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C12_18, :after)`)
+
+- **Looking-Glass Wood Hermit** _(neutral)_: Started leaving two Pecha Berries on my porch stump every dusk. The Zorua leaves me shiny pebbles in trade.
+
+#### A Straight Runner (`ER_C15_2`)
+
+*Chapter 15 · Slag Mesa Prospector, The Slag Mesa (map 801) · rank 1 · 1 points · unlock `badges >= 14`*
+
+Show the prospector a Linoone.
+
+**Quest log steps:** `ask`: Show the prospector a Linoone.
+
+**Reward:** $2400, EXPCANDYXL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C15_2, :offer)`)
+
+- **Slag Mesa Prospector** _(neutral)_: Need a runner to carry claim-slips across the Slag Mesa before rivals jump my stake—folk swear Linoone bolt straight as arrows!
+- **Slag Mesa Prospector** _(neutral)_: Could you show me a Linoone so I can see that straight-line sprint?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Slag Mesa Prospector** _(neutral)_: Right on! Bring a Linoone up to the Slag Mesa whenever you've got one ready.
+  - > Not now.
+    - **Slag Mesa Prospector** _(neutral)_: Back to jogging across hot cinders in hobnail boots myself, then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C15_2, :turnin)`)
+
+- [if `party_has(:LINOONE)`]
+  - **Slag Mesa Prospector** _(neutral)_: Zero drift, pure arrow-straight sprint—just hope my claim-office has a padded wall! Take this!
+  - [quest complete]
+- [else]
+  - **Slag Mesa Prospector** _(neutral)_: No Linoone yet? Keep an eye on open brush and roadside grass—they flash past in a streak!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C15_2, :after)`)
+
+- **Slag Mesa Prospector** _(neutral)_: Partnered with a Linoone last week. Cuts my assay run across the mesa from an hour down to six minutes!
+
+#### The Lost Bell (`ER_C15_4`)
+
+*Chapter 15 · Slag Mesa Hermit, The Slag Mesa (map 801) · rank 1 · 1 points · unlock `badges >= 14`*
+
+Find the hermit's bell in the Hush.
+
+**Quest log steps:** `ask`: Find the hermit's bell in the Hush. · `report`: Bring it back to Slag Mesa Hermit.
+
+**Reward:** $2400, EXPCANDYXL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C15_4, :offer)`)
+
+- **Slag Mesa Hermit** _(neutral)_: Walked too deep into The Hush at dawn and dropped my brass prayer-bell—where sound dies, you can't even hear metal strike stone.
+- **Slag Mesa Hermit** _(neutral)_: Could you brave The Hush and bring my quiet prayer-bell back?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Slag Mesa Hermit** _(neutral)_: Walk gently inside The Hush... look for a palm-sized brass bell with a worn cedar grip.
+  - > Not now.
+    - **Slag Mesa Hermit** _(neutral)_: Silence keeps safe what it swallows. Return whenever you're steady.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C15_4, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Slag Mesa Hermit** _(neutral)_: Hear that single clear chime? Even The Hush couldn't mute it forever—accept this token with thanks.
+  - [quest complete]
+- [else]
+  - **Slag Mesa Hermit** _(neutral)_: No tiny brass bell yet? Search quietly inside The Hush.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C15_4, :after)`)
+
+- **Slag Mesa Hermit** _(neutral)_: Ring three soft notes across the Slag Mesa every sunrise. Keeps the heart steady.
+
+**Scene `found`** (event: `pf_quest_run(:ER_C15_4, :found)`)
+
+- *Lying mute amid the breathless stillness of The Hush rests a small brass prayer-bell; only as your fingers lift it does a faint, pure note wake.*
+- [quest step: report]
+
+#### A Young Dragon (`ER_C15_7`)
+
+*Chapter 15 · Slag Mesa Duelist, The Slag Mesa (map 801) · rank 1 · 1 points · unlock `badges >= 14`*
+
+Show the duelist a Jangmo-o.
+
+**Quest log steps:** `ask`: Show the duelist a Jangmo-o.
+
+**Reward:** $2400, EXPCANDYXL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C15_7, :offer)`)
+
+- **Slag Mesa Duelist** _(neutral)_: Word on the Slag Mesa says Jangmo-o train by bashing their forehead scales like temple gongs—gotta see that grit myself!
+- **Slag Mesa Duelist** _(neutral)_: Could you bring a Jangmo-o here so I can hear that battle-clack?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Slag Mesa Duelist** _(neutral)_: Now we're talking! Bring a Jangmo-o back to the mesa anytime!
+  - > Not now.
+    - **Slag Mesa Duelist** _(neutral)_: Alright—I'll keep sharpening my stance against the mesa wind till then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C15_7, :turnin)`)
+
+- [if `party_has(:JANGMOO)`]
+  - **Slag Mesa Duelist** _(neutral)_: CLANG—rings loud as forged bronze, and look at that fearless glare! Respect! Take this purse!
+  - [quest complete]
+- [else]
+  - **Slag Mesa Duelist** _(neutral)_: No Jangmo-o yet? Hunt high crags and rocky slopes—fighters like that love steep ground.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C15_7, :after)`)
+
+- **Slag Mesa Duelist** _(neutral)_: Tried banging my own forehead against a basalt block for spirit. Bad idea—sticking to sparring gloves.
+
+#### The Lost Axe (`ER_C17_2`)
+
+*Chapter 17 · Gloamwood Woodcutter, The Gloamwood Verge (map 841) · rank 1 · 1 points · unlock `badges >= 16`*
+
+Find the woodcutter's axe in the Great Tree Roots.
+
+**Quest log steps:** `ask`: Find the woodcutter's axe in the Great Tree Roots. · `report`: Bring it back to Gloamwood Woodcutter.
+
+**Reward:** $2700, EXPCANDYXL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C17_2, :offer)`)
+
+- **Gloamwood Woodcutter** _(neutral)_: Was clearing deadfall near the Great Tree Roots when a tangle snapped my grip and swallowed my grandfather's bearded felling axe whole.
+- **Gloamwood Woodcutter** _(neutral)_: My arms owe everything to that blade. Could you check the Great Tree Roots for it?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Gloamwood Woodcutter** _(neutral)_: Much obliged! Search between the gnarled trunks down in the Great Tree Roots.
+  - > Not now.
+    - **Gloamwood Woodcutter** _(neutral)_: Fair enough—the roots down there give me the shivers too.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C17_2, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Gloamwood Woodcutter** _(neutral)_: Grandad's axe—not even a spot of rust on the cheek! Take this silver with my deep thanks!
+  - [quest complete]
+- [else]
+  - **Gloamwood Woodcutter** _(neutral)_: No old felling axe yet? Check between the mossy arches inside the Great Tree Roots.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C17_2, :after)`)
+
+- **Gloamwood Woodcutter** _(neutral)_: Sticking strictly to windfall branches out on the Verge now. Feels wrong swinging steel near the Great Tree.
+
+**Scene `found`** (event: `pf_quest_run(:ER_C17_2, :found)`)
+
+- *Wedged tight in the fork of two ancient pale roots rests a bearded woodcutter's axe, its steel edge still keen.*
+- [quest step: report]
+
+#### One Last Word (`ER_C17_3`)
+
+*Chapter 17 · Gloamwood Mourner, The Gloamwood Verge (map 841) · rank 1 · 1 points · unlock `badges >= 16`*
+
+Show the mourner a Ghost-type Pokémon.
+
+**Quest log steps:** `ask`: Show the mourner a Ghost-type Pokémon.
+
+**Reward:** $2700, EXPCANDYXL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C17_3, :offer)`)
+
+- **Gloamwood Mourner** _(neutral)_: Lost my sister to frost last winter before I could say I forgave her. Gloamwood lore says a Ghost-type bridges one quiet breath.
+- **Gloamwood Mourner** _(neutral)_: If you carry a Ghost-type Pokémon, would you let me stand beside it a moment?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Gloamwood Mourner** _(neutral)_: Kind heart... bring any Ghost-type back to the Verge whenever you're able.
+  - > Not now.
+    - **Gloamwood Mourner** _(neutral)_: No need to hurry grief. I'll be watching the lantern-moths right here.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C17_3, :turnin)`)
+
+- [if `party_has_type(:GHOST)`]
+  - **Gloamwood Mourner** _(neutral)_: I felt her laugh—just a warm brush against my sleeve, like summer dusk... thank you. Please take this.
+  - [quest complete]
+- [else]
+  - **Gloamwood Mourner** _(neutral)_: No Ghost-type travelling with you yet? Come back when you've one willing to share a quiet minute.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C17_3, :after)`)
+
+- **Gloamwood Mourner** _(neutral)_: Slept through the whole dark without waking once. Carrying less weight on the Verge now.
+
+#### A Strong Arm (`ER_C17_5`)
+
+*Chapter 17 · Blindwater Boatwright, The Blindwater (map 840) · rank 1 · 1 points · unlock `badges >= 16`*
+
+Show the ferryman a Machoke.
+
+**Quest log steps:** `ask`: Show the ferryman a Machoke.
+
+**Reward:** $2700, EXPCANDYXL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C17_5, :offer)`)
+
+- **Blindwater Boatwright** _(neutral)_: Planed twin ashwood oars for the Blindwater barge, and human wrists can't test their flex under real current—Machoke can!
+- **Blindwater Boatwright** _(neutral)_: Could you show me a Machoke so we can test my oars' pull?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Blindwater Boatwright** _(neutral)_: Grand! Bring a Machoke down to the Blindwater slips—let's see if my joinery holds!
+  - > Not now.
+    - **Blindwater Boatwright** _(neutral)_: My ashwood sweeps will dry on the trestles till you swing by.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C17_5, :turnin)`)
+
+- [if `party_has(:MACHOKE)`]
+  - **Blindwater Boatwright** _(neutral)_: Bent both ash oars two inches without a single creak—certified Blindwater-proof! Take your test fee!
+  - [quest complete]
+- [else]
+  - **Blindwater Boatwright** _(neutral)_: No Machoke yet? Search steep mountain caves and stony passes—they train where rock is hardest.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C17_5, :after)`)
+
+- **Blindwater Boatwright** _(neutral)_: Recruited a Machoke onto the barge crew myself. Cuts our dark-water crossing time right in half!
+
+#### Bread for Gloaming (`ER_C17_6`)
+
+*Chapter 17 · Mothwell Baker, Mothwell (map 850) · rank 1 · 1 points · unlock `badges >= 16`*
+
+Take the baker's bread to the Gloaming innkeeper.
+
+**Quest log steps:** `ask`: Take the baker's bread to the Gloaming innkeeper. · `report`: Tell Mothwell Baker it was delivered.
+
+**Reward:** $2700, EXPCANDYXL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C17_6, :offer)`)
+
+- **Mothwell Baker** _(neutral)_: Baked a double basket of honey-oat loaves for the Gloaming Innkeeper—half the road-weary travellers over there are staring at empty trenchers!
+- **Mothwell Baker** _(neutral)_: Could you carry this warm bread basket down to the Gloaming Innkeeper in Gloaming?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Mothwell Baker** _(neutral)_: Smells like heaven, doesn't it? Straight to the Gloaming Innkeeper in Gloaming—no nibbling crusts!
+  - > Not now.
+    - **Mothwell Baker** _(neutral)_: I'll keep the cloth tucked warm over the basket till another brisk pair of feet passes.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C17_6, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Mothwell Baker** _(neutral)_: Still warm when the cloth lifted? You've got bakery-runner wings—take your silver!
+  - [quest complete]
+- [else]
+  - **Mothwell Baker** _(neutral)_: Still balancing that warm bread basket? Hand it to the Gloaming Innkeeper over in Gloaming.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C17_6, :after)`)
+
+- **Mothwell Baker** _(neutral)_: The innkeeper doubled her standing order for next week. Firing up the second oven at dawn!
+
+**Scene `handoff`** (event: `pf_quest_run(:ER_C17_6, :handoff)`)
+
+- **Gloaming Innkeeper** _(neutral)_: Mothwell honey-oat still steaming! You just prevented a tavern riot—tell that baker she's pure gold!
+- [quest step: report]
+
+#### Green in the Dark (`ER_C17_8`)
+
+*Chapter 17 · Blindwater Gardener, The Blindwater (map 840) · rank 1 · 1 points · unlock `badges >= 16`*
+
+Show the gardener a Grass-type Pokémon.
+
+**Quest log steps:** `ask`: Show the gardener a Grass-type Pokémon.
+
+**Reward:** $2700, EXPCANDYXL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C17_8, :offer)`)
+
+- **Blindwater Gardener** _(neutral)_: Folk swear nothing green roots beside the sunless Blindwater, yet I know shade-moss would wake at a Grass-type's spark!
+- **Blindwater Gardener** _(neutral)_: Have you a Grass-type willing to coax these stones awake with me?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Blindwater Gardener** _(neutral)_: Oh, lovely! Bring any Grass-type down to the Blindwater edge when you can.
+  - > Not now.
+    - **Blindwater Gardener** _(neutral)_: Even cold stones remember green. Come back whenever you have a leafy friend.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C17_8, :turnin)`)
+
+- [if `party_has_type(:GRASS)`]
+  - **Blindwater Gardener** _(neutral)_: Look—velvet emerald moss blooming right across the wet slate! Life always finds a seam—take this!
+  - [quest complete]
+- [else]
+  - **Blindwater Gardener** _(neutral)_: No Grass-type travelling with you yet? Bring one by so we can prove the Blindwater wrong!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C17_8, :after)`)
+
+- **Blindwater Gardener** _(neutral)_: A soft green ribbon hugs the whole Blindwater jetty now. Even the glum sump-ferrymen smile at it.
+
+#### Lost in the Roots (`ER_C17_9`)
+
+*Chapter 17 · Gloamwood Spelunker, The Gloamwood Verge (map 841) · rank 1 · 1 points · unlock `badges >= 16`*
+
+Bring the spelunker 4 Escape Ropes.
+
+**Quest log steps:** `ask`: Bring the spelunker 4 Escape Ropes.
+
+**Reward:** $2700, EXPCANDYXL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C17_9, :offer)`)
+
+- **Gloamwood Spelunker** _(neutral)_: The root-tunnels winding underneath Gloamwood twist back on themselves like woven wicker—burn through rope fast just finding daylight again!
+- **Gloamwood Spelunker** _(neutral)_: Could you fetch me 4 Escape Ropes so I can chart the deep hollows safe?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Gloamwood Spelunker** _(neutral)_: Smart climbing! Four Escape Ropes—I'll keep my chalk-bag laced right here on the Verge.
+  - > Not now.
+    - **Gloamwood Spelunker** _(neutral)_: Alright, guess I'm mapping strictly the top ten yards of root-tangle till then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C17_9, :turnin)`)
+
+- [if `item_qty(:ESCAPEROPE) >= 4`]
+  - [hand over ESCAPEROPE]
+  - **Gloamwood Spelunker** _(neutral)_: Four stout Escape Ropes—now the deepest root-caves can't swallow me! Take your pay!
+  - [quest complete]
+- [else]
+  - **Gloamwood Spelunker** _(neutral)_: Still looking for those 4 Escape Ropes? Grab four at any Poké Mart when you're in town.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C17_9, :after)`)
+
+- **Gloamwood Spelunker** _(neutral)_: Mapped three echoing amber chambers under the Gloamwood yesterday. Popped clean out on two ropes!
+
+#### The Lost Banner (`ER_C18_1`)
+
+*Chapter 18 · Thornwatch Sentry, Thornwatch (map 870) · rank 1 · 1 points · unlock `badges >= 17`*
+
+Find the sentry's banner in Wyrmrest.
+
+**Quest log steps:** `ask`: Find the sentry's banner in Wyrmrest. · `report`: Bring it back to Thornwatch Sentry.
+
+**Reward:** $2850, EXPCANDYXL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C18_1, :offer)`)
+
+- **Thornwatch Sentry** _(neutral)_: A vicious ridge-squall snapped our green Thornwatch crest-banner right off the pike and whipped it clear over the border into Wyrmrest!
+- **Thornwatch Sentry** _(neutral)_: Can't leave our watch colours lying in Ashkaar dust. Could you scout Wyrmrest and bring our banner home?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Thornwatch Sentry** _(neutral)_: Thornwatch honours your stride! Search Wyrmrest—forest green cloth bearing the thorn crest.
+  - > Not now.
+    - **Thornwatch Sentry** _(neutral)_: Then our flagstaff stands bare until another swift courier rides east.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C18_1, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Thornwatch Sentry** _(neutral)_: Torn at the hem, proud at the crest—our colours fly over Thornwatch again! Accept the garrison's purse!
+  - [quest complete]
+- [else]
+  - **Thornwatch Sentry** _(neutral)_: No green thorn-banner yet? Keep an eye on the timber posts and fences over in Wyrmrest.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C18_1, :after)`)
+
+- **Thornwatch Sentry** _(neutral)_: Mended the hem with gold thread and ran it straight up the main pike. Every sentry stood taller.
+
+**Scene `found`** (event: `pf_quest_run(:ER_C18_1, :found)`)
+
+- *Snagged high against a weathered boundary post ripples a wind-frayed forest-green banner stitched with Thornwatch's crest.*
+- [quest step: report]
+
+#### Pink as Gorebyss (`ER_C17_10`)
+
+*Chapter 17 · Gloaming Lacemaker, Gloaming (map 440) · rank 1 · 1 points · unlock `badges >= 16`*
+
+Show the lacemaker a Gorebyss.
+
+**Quest log steps:** `ask`: Show the lacemaker a Gorebyss.
+
+**Reward:** $2700, EXPCANDYXL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C17_10, :offer)`)
+
+- **Gloaming Lacemaker** _(neutral)_: A Gloaming bride insists her wedding veil be dyed the exact sea-shell rose of a Gorebyss—not plain madder pink, not coral, ONLY Gorebyss rose!
+- **Gloaming Lacemaker** _(neutral)_: Could you show me a Gorebyss so I can match that shade to the thread?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Gloaming Lacemaker** _(neutral)_: Oh, bless your needles! Bring a Gorebyss right here—my swatch-book is ready!
+  - > Not now.
+    - **Gloaming Lacemaker** _(neutral)_: Well, let's hope the groom doesn't mind waiting until my dye-pot guesses right.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C17_10, :turnin)`)
+
+- [if `party_has(:GOREBYSS)`]
+  - **Gloaming Lacemaker** _(neutral)_: OH—THAT pearl-soft sunrise pink! Got the exact pigment blend in my head now! Take this with my thanks!
+  - [quest complete]
+- [else]
+  - **Gloaming Lacemaker** _(neutral)_: No Gorebyss yet? Sailors say Clamperl transformed by a Deep Sea Scale bloom that exact rose.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C17_10, :after)`)
+
+- **Gloaming Lacemaker** _(neutral)_: Delivered the finished lace veil this morning. The bride burst into happy tears on the first glance!
+
+#### Moth-Silk Thread (`ER_C17_11`)
+
+*Chapter 17 · Mothwell Silk-Spinner, Mothwell (map 850) · rank 1 · 1 points · unlock `badges >= 16`*
+
+Take the spinner's moth-silk thread to the net-mender at the Blindwater.
+
+**Quest log steps:** `ask`: Take the spinner's moth-silk thread to the net-mender at the Blindwater. · `report`: Tell Mothwell Silk-Spinner it was delivered.
+
+**Reward:** $2700, EXPCANDYXL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C17_11, :offer)`)
+
+- **Mothwell Silk-Spinner** _(neutral)_: The Blindwater Net-Mender's hemp lines keep parting on those drowned slate teeth—and plain twine turns to black soup in that ink-still water inside a week.
+- **Mothwell Silk-Spinner** _(neutral)_: Candle-spun moth-silk laughs at brine and stone alike. Could you run this waxed spool down to the Net-Mender at The Blindwater?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Mothwell Silk-Spinner** _(neutral)_: Thank you. I'll be right here.
+  - > Not now.
+    - **Mothwell Silk-Spinner** _(neutral)_: Another time, then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C17_11, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Mothwell Silk-Spinner** _(neutral)_: Holding fast through the shoals, is it? Good—the lantern-moths always spin finer when their silk earns its keep. Here, for your boots.
+  - [quest complete]
+- [else]
+  - **Mothwell Silk-Spinner** _(neutral)_: Still got that waxed spool tucked in your coat? The Net-Mender at The Blindwater's down to patching knots with willow bark.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C17_11, :after)`)
+
+- **Mothwell Silk-Spinner** _(neutral)_: Not a single snapped seam all week, and the Net-Mender sent up two smoked eels in thanks. Nothing beats Mothwell silk in dark water.
+
+**Scene `handoff`** (event: `pf_quest_run(:ER_C17_11, :handoff)`)
+
+- **Blindwater Net-Mender** _(neutral)_: Genuine Mothwell silk! You could haul a thrashing Basculin straight through razor-slate on this and not fray a single strand. Tell the spinner first catch of the tide has her name on it.
+- [quest step: report]
+
 ### The Tally
 
 #### Two Hearths, One Pot (`IS_TWO_HEARTHS`)
@@ -2763,7 +5127,7 @@ A white stag has been seen in the royal hunting woods. Elowen law says it's the 
 
 #### The Harpoon Rite (`IS_HARPOON_RITE`)
 
-*Chapter 11 · Old Halla Brinesdottir, the Great Tally, Rimeholt (map 306) · rank 3 · 4 points · unlock `badges >= 9 && var(132) >= 7`*
+*Chapter 11 · Old Halla Brinesdottir, the Great Tally, Rimeholt (map 306) · rank 3 · 4 points · unlock `badges >= 9 && (var(132) >= 7 or (switch(195) and var(102) >= 11))`*
 
 Every Harpooner earns the rank by facing the Old Bull on the ice. The Old Bull is a Cetitan. It has never once been harpooned.
 
@@ -2815,7 +5179,7 @@ Every Harpooner earns the rank by facing the Old Bull on the ice. The Old Bull i
 
 #### Eleven Years at One Hole (`IS_ELEVEN_YEARS`)
 
-*Chapter 11 · Old Torstein, the ice-fishing flats, Rimeholt (map 300) · rank 1 · 2 points · unlock `badges >= 9 && var(132) >= 7`*
+*Chapter 11 · Old Torstein, the ice-fishing flats, Rimeholt (map 300) · rank 1 · 2 points · unlock `badges >= 9 && (var(132) >= 7 or (switch(195) and var(102) >= 11))`*
 
 Old Torstein has fished one ice-hole for eleven years waiting for a single bite. He has not noticed he is sitting on an Avalugg.
 
@@ -3090,6 +5454,430 @@ Investigate the Froslass Yuki-onna myth on Lake Rime — discovering a grieving 
 
 - **Anja** _(happy)_: Ridge cairn's still burning steady above Lake Rime, and not one climber's slipped into a crevasse since. Mamoswine even greets the Froslass with a rumble on evening patrol.
 
+#### Cliff Rescue (`ER_C03_8`)
+
+*Chapter 3 · Gullcry Rescuer, Gullcry Cliffs (map 561) · rank 1 · 1 points · unlock `badges >= 2`*
+
+Bring the rescuer 4 Ultra Balls.
+
+**Quest log steps:** `ask`: Bring the rescuer 4 Ultra Balls.
+
+**Reward:** $600, EXPCANDYS x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C03_8, :offer)`)
+
+- **Gullcry Rescuer** _(neutral)_: Gullcry gales whip young Pokémon clean off the sea-stacks, and I need sturdy Ultra Balls to snag 'em before the surf hits.
+- **Gullcry Rescuer** _(neutral)_: Could you bring me 4 Ultra Balls before the evening squall blows in?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Gullcry Rescuer** _(neutral)_: Right on—four Ultra Balls, and I'll hold the rope-post right here.
+  - > Not now.
+    - **Gullcry Rescuer** _(neutral)_: Fair enough. Hope the gulls keep their claws tight till then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C03_8, :turnin)`)
+
+- [if `item_qty(:ULTRABALL) >= 4`]
+  - [hand over ULTRABALL]
+  - **Gullcry Rescuer** _(neutral)_: Four Ultra Balls—solid steel grip for rough Isenmar winds! Take your share, friend!
+  - [quest complete]
+- [else]
+  - **Gullcry Rescuer** _(neutral)_: Still chasing those 4 Ultra Balls? Grab four at a Poké Mart before the next gale hits.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C03_8, :after)`)
+
+- **Gullcry Rescuer** _(neutral)_: Snagged a tumbling Wingull off a sheer drop yesterday. Bit my thumb to say thanks.
+
+#### Shocked Sentries (`ER_C10_1`)
+
+*Chapter 10 · Icewall Gate Guard, Rimeholt - Icewall Gate (map 303) · rank 1 · 1 points · unlock `badges >= 9`*
+
+Bring the guard 3 Paralyze Heals.
+
+**Quest log steps:** `ask`: Bring the guard 3 Paralyze Heals.
+
+**Reward:** $1650, EXPCANDYL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C10_1, :offer)`)
+
+- **Icewall Gate Guard** _(neutral)_: Wild Electric-types dart past Icewall Gate and lock our sentry-Pokémon stiff in the drifts. Bad enough freezing without static!
+- **Icewall Gate Guard** _(neutral)_: Could you bring me 3 Paralyze Heals for the gate-house rack?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Icewall Gate Guard** _(neutral)_: Good grit! Three Paralyze Heals—I'll keep stamping boots right here till you're back.
+  - > Not now.
+    - **Icewall Gate Guard** _(neutral)_: Fine—hope the next static spark hits someone else's helmet.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C10_1, :turnin)`)
+
+- [if `item_qty(:PARALYZEHEAL) >= 3`]
+  - [hand over PARALYZEHEAL]
+  - **Icewall Gate Guard** _(neutral)_: Three Paralyze Heals—watch our hounds shake off the static straight away! Here's your coin!
+  - [quest complete]
+- [else]
+  - **Icewall Gate Guard** _(neutral)_: Still missing those 3 Paralyze Heals? Grab three at a Poké Mart next time you warm up inside.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C10_1, :after)`)
+
+- **Icewall Gate Guard** _(neutral)_: Wrapped our gate chains in dry wool too. Those cheeky sparks haven't slowed a patrol since.
+
+#### A Leaping Bug (`ER_C10_2`)
+
+*Chapter 10 · Sinking Quarter Scholar, Rimeholt - Sinking Quarter (map 309) · rank 1 · 1 points · unlock `badges >= 9`*
+
+Show the scholar a Lokix.
+
+**Quest log steps:** `ask`: Show the scholar a Lokix.
+
+**Reward:** $1650, EXPCANDYL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C10_2, :offer)`)
+
+- **Sinking Quarter Scholar** _(neutral)_: I'm calculating spring-tension biomechanics in Rimeholt, and every treatise claims a Lokix can clear a timber warehouse roof in a single bound.
+- **Sinking Quarter Scholar** _(neutral)_: Could you show me a Lokix so I can study those folded hind legs?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Sinking Quarter Scholar** _(neutral)_: Splendid! Bring a Lokix down to the Sinking Quarter—mind the icy flagstones!
+  - > Not now.
+    - **Sinking Quarter Scholar** _(neutral)_: Back to sketching grasshoppers in frost-stiff ink, then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C10_2, :turnin)`)
+
+- [if `party_has(:LOKIX)`]
+  - **Sinking Quarter Scholar** _(neutral)_: The tendon leverage on those shins is pure poetry! Here's your research grant—well earned!
+  - [quest complete]
+- [else]
+  - **Sinking Quarter Scholar** _(neutral)_: No Lokix with you yet? Keep searching the wilds—they're unmistakable once they unfold.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C10_2, :after)`)
+
+- **Sinking Quarter Scholar** _(neutral)_: My Lokix paper's already drawing letters from Zenith engineers. Truly leaps off the page!
+
+#### Rations for the Market (`ER_C10_3`)
+
+*Chapter 10 · Bailey Quartermaster, Whalebone Keep - Bailey (map 305) · rank 1 · 1 points · unlock `badges >= 9`*
+
+Take the quartermaster's rations to the Sled Market.
+
+**Quest log steps:** `ask`: Take the quartermaster's rations to the Sled Market. · `report`: Tell Bailey Quartermaster it was delivered.
+
+**Reward:** $1650, EXPCANDYL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C10_3, :offer)`)
+
+- **Bailey Quartermaster** _(neutral)_: Sled Market drivers need smoked rations for the northern ice-haul, and Whalebone Keep's own runners are busy clearing drifts.
+- **Bailey Quartermaster** _(neutral)_: Could you haul these ration crates down to the Sled Trader in Rimeholt's Sled Market?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Bailey Quartermaster** _(neutral)_: Stout work! Deliver 'em to the Sled Trader down in Rimeholt's Sled Market.
+  - > Not now.
+    - **Bailey Quartermaster** _(neutral)_: Right—hope the sled teams pack extra patience with their snowshoes.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C10_3, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Bailey Quartermaster** _(neutral)_: Rations stowed on the runners? That's how Isenmar survives winter—take your pay!
+  - [quest complete]
+- [else]
+  - **Bailey Quartermaster** _(neutral)_: Still carrying those Keep rations? The Sled Trader's waiting down in Rimeholt's Sled Market.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C10_3, :after)`)
+
+- **Bailey Quartermaster** _(neutral)_: Word came back the whole northern sled train cleared the ridge ahead of the blizzard.
+
+**Scene `handoff`** (event: `pf_quest_run(:ER_C10_3, :handoff)`)
+
+- **Sled Trader** _(neutral)_: Whalebone Keep smoked rations! That's three days' fuel over the white drifts—tell the Quartermaster skål!
+- [quest step: report]
+
+#### The Lost Seal (`ER_C10_4`)
+
+*Chapter 10 · Harbour Thane's Clerk, Rimeholt - Thane's Harbour (map 300) · rank 1 · 1 points · unlock `badges >= 9`*
+
+Find the Thane's seal in Snowbriar.
+
+**Quest log steps:** `ask`: Find the Thane's seal in Snowbriar. · `report`: Bring it back to Harbour Thane's Clerk.
+
+**Reward:** $1650, EXPCANDYL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C10_4, :offer)`)
+
+- **Harbour Thane's Clerk** _(neutral)_: Disaster! The Thane's bronze whale-seal bounced off our sled somewhere in Snowbriar—zero harbour writs can sail unsigned!
+- **Harbour Thane's Clerk** _(neutral)_: Please—comb Snowbriar and recover the Thane's seal before the ships miss tide!
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Harbour Thane's Clerk** _(neutral)_: Bless your haste! Search Snowbriar—it's solid bronze, carved with a leaping whale.
+  - > Not now.
+    - **Harbour Thane's Clerk** _(neutral)_: Every dockmaster in Rimeholt is going to camp on my porch by sundown...
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C10_4, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Harbour Thane's Clerk** _(neutral)_: THE THANE'S SEAL! Dry, unchipped, and just before harbour-bell! Take this—you saved my career!
+  - [quest complete]
+- [else]
+  - **Harbour Thane's Clerk** _(neutral)_: No sign of the Thane's bronze seal? Check along the snowy fences and lanes in Snowbriar.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C10_4, :after)`)
+
+- **Harbour Thane's Clerk** _(neutral)_: The Thane stamped a hundred backlogged manifests in one sitting. His wrist is sore, but ships are sailing!
+
+**Scene `found`** (event: `pf_quest_run(:ER_C10_4, :found)`)
+
+- *Half-sunk in packed snow beside a timber rail glints a heavy bronze seal engraved with Isenmar's whale crest.*
+- [quest step: report]
+
+#### Reading the Ice (`ER_C10_5`)
+
+*Chapter 10 · Harbour Seer, Rimeholt - Thane's Harbour (map 300) · rank 1 · 1 points · unlock `badges >= 9`*
+
+Show the seer a Psychic-type Pokémon.
+
+**Quest log steps:** `ask`: Show the seer a Psychic-type Pokémon.
+
+**Reward:** $1650, EXPCANDYL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C10_5, :offer)`)
+
+- **Harbour Seer** _(neutral)_: The sea-ice off Thane's Harbour is singing in strange hairline fractures I can't read by lantern alone—one wrong thaw and three berths buckle.
+- **Harbour Seer** _(neutral)_: Bring a Psychic-type Pokémon so we can sense the deep stress-lines together?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Harbour Seer** _(neutral)_: Wise heart. Return with any Psychic-type and we'll listen to the ice.
+  - > Not now.
+    - **Harbour Seer** _(neutral)_: Then I shall listen with bare ears until the harbour groans.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C10_5, :turnin)`)
+
+- [if `party_has_type(:PSYCHIC)`]
+  - **Harbour Seer** _(neutral)_: There—feel the deep ring beneath the crust! Thick solid keel clear till April! Take this with my thanks!
+  - [quest complete]
+- [else]
+  - **Harbour Seer** _(neutral)_: No Psychic-type walking beside you yet? Bring one by so we can read the harbour ice!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C10_5, :after)`)
+
+- **Harbour Seer** _(neutral)_: Not one berth cracked through the midwinter gales. The harbour captains sleep easier now.
+
+#### Lost in the Ice Caves (`ER_C10_6`)
+
+*Chapter 10 · Net Row Climber, Rimeholt - Net Row (map 314) · rank 1 · 1 points · unlock `badges >= 9`*
+
+Bring the climber 3 Escape Ropes.
+
+**Quest log steps:** `ask`: Bring the climber 3 Escape Ropes.
+
+**Reward:** $1650, EXPCANDYL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C10_6, :offer)`)
+
+- **Net Row Climber** _(neutral)_: Every frost-cavern outside Rimeholt twists into identical blue ice mirrors—took me four freezing hours to backtrack my own bootprints yesterday.
+- **Net Row Climber** _(neutral)_: Could you fetch me 3 Escape Ropes before I try the deep fissures again?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Net Row Climber** _(neutral)_: Smart gear saves frostbit toes! Three Escape Ropes—I'll be tightening my crampons right here.
+  - > Not now.
+    - **Net Row Climber** _(neutral)_: Alright—guess I'll tie red yarn to stalagmites till you return.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C10_6, :turnin)`)
+
+- [if `item_qty(:ESCAPEROPE) >= 3`]
+  - [hand over ESCAPEROPE]
+  - **Net Row Climber** _(neutral)_: Three crisp Escape Ropes! Now I can chart the deep blue vents without becoming a glacier statue—here!
+  - [quest complete]
+- [else]
+  - **Net Row Climber** _(neutral)_: Still need those 3 Escape Ropes? Any Poké Mart keeps 'em coiled right by the Repels.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C10_6, :after)`)
+
+- **Net Row Climber** _(neutral)_: Mapped two hidden crystal grottos yesterday and popped straight back out on a single rope!
+
+#### The Bone-Keeper (`ER_C10_7`)
+
+*Chapter 10 · Icewall Gate Archaeologist, Rimeholt - Icewall Gate (map 303) · rank 1 · 1 points · unlock `badges >= 9`*
+
+Show the archaeologist a Marowak.
+
+**Quest log steps:** `ask`: Show the archaeologist a Marowak.
+
+**Reward:** $1650, EXPCANDYL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C10_7, :offer)`)
+
+- **Icewall Gate Archaeologist** _(neutral)_: Dug up ancient bones beside Icewall Gate—lore says a Marowak can tell true relic-bone from plain sea-drift in one tap!
+- **Icewall Gate Archaeologist** _(neutral)_: Could you show me a Marowak to test my excavation?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Icewall Gate Archaeologist** _(neutral)_: Extraordinary! Bring a Marowak right back to Icewall Gate whenever you catch one.
+  - > Not now.
+    - **Icewall Gate Archaeologist** _(neutral)_: I'll keep brushing frost off the bone-bed gently until then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C10_7, :turnin)`)
+
+- [if `party_has(:MAROWAK)`]
+  - **Icewall Gate Archaeologist** _(neutral)_: Listen to that solemn little tap—it bowed to the relics! Centuries older than Rimeholt itself! Take this!
+  - [quest complete]
+- [else]
+  - **Icewall Gate Archaeologist** _(neutral)_: No Marowak yet? Try arid ridges and bone-strewn crags—they never stray far from stone.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C10_7, :after)`)
+
+- **Icewall Gate Archaeologist** _(neutral)_: The Rimeholt hall mounted those bones under glass. Half the schoolchildren come daily to stare!
+
+#### Tools for the Market (`ER_C10_8`)
+
+*Chapter 10 · Keep Blacksmith, Whalebone Keep - Bailey (map 305) · rank 1 · 1 points · unlock `badges >= 9`*
+
+Take the blacksmith's sled-runners to the Sled Market.
+
+**Quest log steps:** `ask`: Take the blacksmith's sled-runners to the Sled Market. · `report`: Tell Keep Blacksmith it was delivered.
+
+**Reward:** $1650, EXPCANDYL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C10_8, :offer)`)
+
+- **Keep Blacksmith** _(neutral)_: Just tempered a mirror-slick pair of ash-and-steel sled runners for the Sled Market Racer—if I haul 'em down myself my forge fire goes cold.
+- **Keep Blacksmith** _(neutral)_: Mind lugging these runners down to the Sled Market Racer in Rimeholt's Sled Market?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Keep Blacksmith** _(neutral)_: Fine shoulders! Take 'em straight to the Sled Market Racer in Rimeholt's Sled Market.
+  - > Not now.
+    - **Keep Blacksmith** _(neutral)_: Fair enough—hope they don't lose tomorrow's ice-cup on rusty iron.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C10_8, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Keep Blacksmith** _(neutral)_: Runners bolted on tight? Bet they'll shave twenty seconds off the ridge run—here's your share!
+  - [quest complete]
+- [else]
+  - **Keep Blacksmith** _(neutral)_: Still carrying those fresh sled runners? Drop 'em with the Sled Market Racer in Rimeholt's Sled Market.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C10_8, :after)`)
+
+- **Keep Blacksmith** _(neutral)_: Won the harbour sprint by three sled-lengths! Now every racer in Rimeholt wants my steel.
+
+**Scene `handoff`** (event: `pf_quest_run(:ER_C10_8, :handoff)`)
+
+- **Sled Market Racer** _(neutral)_: Mirror-ground Whalebone steel! We'll leave half the harbour eating snow-spray—tell the smith skål!
+- [quest step: report]
+
+#### The Lost Compass (`ER_C10_9`)
+
+*Chapter 10 · Sinking Quarter Sailor, Rimeholt - Sinking Quarter (map 309) · rank 1 · 1 points · unlock `badges >= 9`*
+
+Find the sailor's compass in the Hoarwood.
+
+**Quest log steps:** `ask`: Find the sailor's compass in the Hoarwood. · `report`: Bring it back to Sinking Quarter Sailor.
+
+**Reward:** $1650, EXPCANDYL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C10_9, :offer)`)
+
+- **Sinking Quarter Sailor** _(neutral)_: Cut through The Hoarwood on a short-cut home to the Sinking Quarter, tripped on frost-root, and lost my brass pocket-compass in the drifts.
+- **Sinking Quarter Sailor** _(neutral)_: Can't steer through Isenmar whiteouts blind. Could you search The Hoarwood for it?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Sinking Quarter Sailor** _(neutral)_: Fair winds to you! Check the frozen puddles and trails through The Hoarwood.
+  - > Not now.
+    - **Sinking Quarter Sailor** _(neutral)_: Then my skiff stays iced to the piling till the spring thaw.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C10_9, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Sinking Quarter Sailor** _(neutral)_: Still swings true to the pole! You just gave an old sea-dog his eyes back—take this!
+  - [quest complete]
+- [else]
+  - **Sinking Quarter Sailor** _(neutral)_: No brass compass yet? Keep an eye on the icy hollows out in The Hoarwood.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C10_9, :after)`)
+
+- **Sinking Quarter Sailor** _(neutral)_: Sailed clean out to the outer skerries in thick fog yesterday and hit the cove dead-centre!
+
+**Scene `found`** (event: `pf_quest_run(:ER_C10_9, :found)`)
+
+- *Locked inside a thin glaze of puddle-ice gleams a dented brass sailor's compass, its blued needle still quivering north.*
+- [quest step: report]
+
+#### A Sand-Digger (`ER_C11_1`)
+
+*Chapter 11 · Anchorhold Trader, Anchorhold (map 730) · rank 1 · 1 points · unlock `badges >= 10`*
+
+Show the trader a Sandshrew.
+
+**Quest log steps:** `ask`: Show the trader a Sandshrew.
+
+**Reward:** $1800, EXPCANDYL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C11_1, :offer)`)
+
+- **Anchorhold Trader** _(neutral)_: Coastal gales blow ankle-deep grit clean under my Anchorhold warehouse doors every night. Folk swear a Sandshrew clears ten bushels an hour!
+- **Anchorhold Trader** _(neutral)_: Could you show me a Sandshrew so I can inspect those digging claws?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Anchorhold Trader** _(neutral)_: Splendid! Bring a Sandshrew by my depot whenever you catch one.
+  - > Not now.
+    - **Anchorhold Trader** _(neutral)_: Back to pushing a worn cedar broom till my wrists give out, then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C11_1, :turnin)`)
+
+- [if `party_has(:SANDSHREW)`]
+  - **Anchorhold Trader** _(neutral)_: Curved like forged mattocks—and zero grit left on its paws! Sold! Here's your scout's pay!
+  - [quest complete]
+- [else]
+  - **Anchorhold Trader** _(neutral)_: No Sandshrew yet? Check dry flats or sandy fringes—they curl tight when startled.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C11_1, :after)`)
+
+- **Anchorhold Trader** _(neutral)_: Partnered with a lively Sandshrew of my own. Floorboards shine clean enough to eat salt-cod off!
+
+#### The Lost Ledger (`ER_C11_3`)
+
+*Chapter 11 · Rime Keep Steward, Skaldfast - Rime Keep (map 922) · rank 1 · 1 points · unlock `badges >= 10`*
+
+Find the steward's ledger in the Lower Gantries.
+
+**Quest log steps:** `ask`: Find the steward's ledger in the Lower Gantries. · `report`: Bring it back to Rime Keep Steward.
+
+**Reward:** $1800, EXPCANDYL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C11_3, :offer)`)
+
+- **Rime Keep Steward** _(neutral)_: Tore my pocket in Skyreach's Lower Gantries, and Rime Keep's whole treasury ledger dropped clean onto the iron catwalks!
+- **Rime Keep Steward** _(neutral)_: Every single silver mark of Skaldfast's accounts is inside. Could you search Skyreach's Lower Gantries for it?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Rime Keep Steward** _(neutral)_: Bless your nerve! Check the catwalks of Skyreach's Lower Gantries—thick dark leather binding.
+  - > Not now.
+    - **Rime Keep Steward** _(neutral)_: If the Thane asks for the audit tonight, tell him I fell off the glacier.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C11_3, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Rime Keep Steward** _(neutral)_: Not a single ink column smeared! Every silver piece still balances! Take this with my deepest gratitude!
+  - [quest complete]
+- [else]
+  - **Rime Keep Steward** _(neutral)_: No leather ledger yet? Scout the iron walkways of Skyreach's Lower Gantries.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C11_3, :after)`)
+
+- **Rime Keep Steward** _(neutral)_: Closed the quarter's books to the exact copper—first spotless balance sheet Rime Keep's seen in four winters!
+
+**Scene `found`** (event: `pf_quest_run(:ER_C11_3, :found)`)
+
+- *Snagged against a riveted wind-brace lies a heavy leather-bound ledger, damp with cloud-mist yet every page legible.*
+- [quest step: report]
+
 ### The Prize Exchange
 
 #### Form 7-B (`ZE_FORM_7B`)
@@ -3184,7 +5972,7 @@ CALL FOR PROPOSALS #0001: DISPOSAL OF UNCLAIMED LIVESTOCK, CRATE 7-B. BOUNTY: $5
 
 #### Field Survey: Coastal (`ZE_FIELD_SURVEY`)
 
-*Chapter 2 · Grant Kiosk P-3NNY, any P-3NNY kiosk (Ferrow's Landing, Saltmere, Ebbmouth) (map 108) · rank 1 · 2 points · unlock `switch(103)`*
+*Chapter 2 · Grant Kiosk P-3NNY, any P-3NNY kiosk (Ferrow's Landing, Saltmere, Ebbmouth) (map 108) · rank 1 · 2 points · unlock `switch(103) or (switch(195) and var(150) >= 3)`*
 
 CALL FOR PROPOSALS #0002: RECORD BATTLES ON THREE (3) DIFFERENT FIELDS. DATA IS THE CURRENCY OF THE FUTURE. SO IS CURRENCY.
 
@@ -4002,6 +6790,295 @@ Smuggle Meridian's substation ciphers straight into the Sump Barons' hands.
 
 - *Sump Courier: Half the grid is already bleeding sparks into the lower tiers. Worth every coin.*
 
+#### Orders for Skaldfast (`ER_C11_2`)
+
+*Chapter 11 · Skybridge Courier, Skyreach - Skybridge Ward (map 324) · rank 1 · 1 points · unlock `badges >= 10`*
+
+Take the courier's orders to the Skaldfast walls.
+
+**Quest log steps:** `ask`: Take the courier's orders to the Skaldfast walls. · `report`: Tell Skybridge Courier it was delivered.
+
+**Reward:** $1800, EXPCANDYL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C11_2, :offer)`)
+
+- **Skybridge Courier** _(neutral)_: Ice jammed my Skyreach air-skiff's rudder cables, and Skaldfast's garrison is waiting on sealed Zenith dispatch orders before frost-change.
+- **Skybridge Courier** _(neutral)_: Could you carry these orders across the ice to the Skaldfast Sergeant at Skaldfast's Outer Walls?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Skybridge Courier** _(neutral)_: Life-saver! Hand the pouch straight to the Skaldfast Sergeant on Skaldfast's Outer Walls.
+  - > Not now.
+    - **Skybridge Courier** _(neutral)_: Right—back to thawing brass cables with a pocket-lantern, then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C11_2, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Skybridge Courier** _(neutral)_: Delivered before shift-change? You beat a Zenith air-skiff on foot—here's your bonus!
+  - [quest complete]
+- [else]
+  - **Skybridge Courier** _(neutral)_: Still holding those sealed dispatches? Take 'em to the Skaldfast Sergeant at Skaldfast's Outer Walls.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C11_2, :after)`)
+
+- **Skybridge Courier** _(neutral)_: Got an official wax-sealed commendation from Skaldfast this morning. Framed it right beside my wrench!
+
+**Scene `handoff`** (event: `pf_quest_run(:ER_C11_2, :handoff)`)
+
+- **Skaldfast Sergeant** _(neutral)_: Sealed Skyreach dispatches right before watch-change! Tell that courier the Commander owes him hot cider!
+- [quest step: report]
+
+#### A Fighting Chance (`ER_C12_8`)
+
+*Chapter 12 · Causeway Brawler, Conductors' Causeway (map 740) · rank 1 · 1 points · unlock `badges >= 11`*
+
+Show the brawler a Fighting-type Pokémon.
+
+**Quest log steps:** `ask`: Show the brawler a Fighting-type Pokémon.
+
+**Reward:** $1950, EXPCANDYL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C12_8, :offer)`)
+
+- **Causeway Brawler** _(neutral)_: Causeway brawls teach grit, sure, but I want crisp technique—the kind only a true Fighting-type Pokémon carries in its guard.
+- **Causeway Brawler** _(neutral)_: Got a Fighting-type willing to show me proper form?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Causeway Brawler** _(neutral)_: Yeah! Bring a Fighting-type right back here—I'll keep my knuckles wrapped!
+  - > Not now.
+    - **Causeway Brawler** _(neutral)_: No sweat—I'll keep shadow-punching the steel pylons till you swing back.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C12_8, :turnin)`)
+
+- [if `party_has_type(:FIGHTING)`]
+  - **Causeway Brawler** _(neutral)_: Look how it drops its hip into the strike—pure snap, zero telegraph! Best lesson I've ever had—here!
+  - [quest complete]
+- [else]
+  - **Causeway Brawler** _(neutral)_: No Fighting-type in your belt yet? Bring one by so I can study a real guard!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C12_8, :after)`)
+
+- **Causeway Brawler** _(neutral)_: Took my first clean Causeway bout yesterday without even bruising my ribs. Your Pokémon taught me right!
+
+#### A Ticket for the Wood (`ER_C12_11`)
+
+*Chapter 12 · Causeway Conductor, Conductors' Causeway (map 740) · rank 1 · 1 points · unlock `badges >= 11`*
+
+Take the conductor's ticket bundle to the Looking-Glass Wood stop.
+
+**Quest log steps:** `ask`: Take the conductor's ticket bundle to the Looking-Glass Wood stop. · `report`: Tell Causeway Conductor it was delivered.
+
+**Reward:** $1950, EXPCANDYL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C12_11, :offer)`)
+
+- **Causeway Conductor** _(neutral)_: The stationmaster out at The Looking-Glass Wood burned through his whole roll of punched rail-tickets and can't clear the evening express.
+- **Causeway Conductor** _(neutral)_: Mind carrying this ticket sheaf over to the Wood Stationmaster in The Looking-Glass Wood?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Causeway Conductor** _(neutral)_: Right on schedule! Hand the sheaf straight to the Wood Stationmaster in The Looking-Glass Wood.
+  - > Not now.
+    - **Causeway Conductor** _(neutral)_: Then passengers are riding on hand-scribbled birch bark tonight...
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C12_11, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Causeway Conductor** _(neutral)_: Express cleared on the dot? You've got Zenith clockwork in your boots—take your fare!
+  - [quest complete]
+- [else]
+  - **Causeway Conductor** _(neutral)_: Still holding that ticket bundle? Take it to the Wood Stationmaster in The Looking-Glass Wood.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C12_11, :after)`)
+
+- **Causeway Conductor** _(neutral)_: Not a single late rail bell all week. Even the chief dispatcher stopped scowling!
+
+**Scene `handoff`** (event: `pf_quest_run(:ER_C12_11, :handoff)`)
+
+- **Wood Stationmaster** _(neutral)_: Punched Zenith cardstock at last! Tell the Causeway Conductor the evening whistle blows right on time!
+- [quest step: report]
+
+#### The Lost Wrench (`ER_C12_17`)
+
+*Chapter 12 · Causeway Engineer, Conductors' Causeway (map 740) · rank 1 · 1 points · unlock `badges >= 11`*
+
+Find the engineer's wrench at the Antumbra Threshold.
+
+**Quest log steps:** `ask`: Find the engineer's wrench at the Antumbra Threshold. · `report`: Bring it back to Causeway Engineer.
+
+**Reward:** $1950, EXPCANDYL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C12_17, :offer)`)
+
+- **Causeway Engineer** _(neutral)_: Was tightening a jittery relay mast near Antumbra Threshold when a sudden gust nearly blew my cap off—and I dropped my heavy iron torque wrench!
+- **Causeway Engineer** _(neutral)_: Nothing else fits those hexagonal nuts. Could you scout Antumbra Threshold for my wrench?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Causeway Engineer** _(neutral)_: Appreciate it! Look near the signal posts at Antumbra Threshold—big forged iron spanner.
+  - > Not now.
+    - **Causeway Engineer** _(neutral)_: Back to tapping stubborn bolts with my boot heel, then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C12_17, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Causeway Engineer** _(neutral)_: My lucky twelve-inch spanner! One quarter-turn and that relay stops rattling—here's your pay!
+  - [quest complete]
+- [else]
+  - **Causeway Engineer** _(neutral)_: No heavy iron wrench yet? Check around the signal boundary at Antumbra Threshold.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C12_17, :after)`)
+
+- **Causeway Engineer** _(neutral)_: Causeway signals blink crisp amber again, and I clipped a steel lanyard straight onto my wrench!
+
+**Scene `found`** (event: `pf_quest_run(:ER_C12_17, :found)`)
+
+- *Half-hidden in cool grass beside a humming signal post lies a hefty forged torque wrench, ice-cold to the palm.*
+- [quest step: report]
+
+#### A Clock for the Road (`ER_C15_3`)
+
+*Chapter 15 · Cogsworth Clockmaker, Cogsworth (map 400) · rank 1 · 1 points · unlock `badges >= 14`*
+
+Take the clockmaker's clock to the Noonless Road innkeeper.
+
+**Quest log steps:** `ask`: Take the clockmaker's clock to the Noonless Road innkeeper. · `report`: Tell Cogsworth Clockmaker it was delivered.
+
+**Reward:** $2400, EXPCANDYXL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C15_3, :offer)`)
+
+- **Cogsworth Clockmaker** _(neutral)_: Built a brass clock for the Noonless Innkeeper—out under that endless twilight, she never knows when morning actually starts!
+- **Cogsworth Clockmaker** _(neutral)_: Could you deliver this boxed timepiece to the Noonless Innkeeper on The Noonless Road?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Cogsworth Clockmaker** _(neutral)_: Keep it upright—brass mainsprings hate tumbles! Hand it to the Noonless Innkeeper on The Noonless Road.
+  - > Not now.
+    - **Cogsworth Clockmaker** _(neutral)_: I'll keep ticking the test-weight on my Cogsworth bench till you're ready.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C15_3, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Cogsworth Clockmaker** _(neutral)_: Chiming crisp out under the endless dusk? Best delivery in three shifts—here's your pay!
+  - [quest complete]
+- [else]
+  - **Cogsworth Clockmaker** _(neutral)_: Still carrying that boxed brass clock? Take it to the Noonless Innkeeper on The Noonless Road.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C15_3, :after)`)
+
+- **Cogsworth Clockmaker** _(neutral)_: Got a note saying her scones come out right at seven sharp now. Zenith steel beats weird sky every time!
+
+**Scene `handoff`** (event: `pf_quest_run(:ER_C15_3, :handoff)`)
+
+- **Noonless Innkeeper** _(neutral)_: A genuine Cogsworth tick-tock! Now I'll actually know breakfast from midnight—tell the clockmaker bless his gears!
+- [quest step: report]
+
+#### Messages by Air (`ER_C15_5`)
+
+*Chapter 15 · Cogsworth Pigeon-Keeper, Cogsworth (map 400) · rank 1 · 1 points · unlock `badges >= 14`*
+
+Show the pigeon-keeper a Flying-type Pokémon.
+
+**Quest log steps:** `ask`: Show the pigeon-keeper a Flying-type Pokémon.
+
+**Reward:** $2400, EXPCANDYXL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C15_5, :offer)`)
+
+- **Cogsworth Pigeon-Keeper** _(neutral)_: My Cogsworth post-birds are grey round the beak, and Zenith's chimney gales demand tougher wings than city doves carry.
+- **Cogsworth Pigeon-Keeper** _(neutral)_: Could you show me a strong Flying-type Pokémon so I know what wing-cut to look for?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Cogsworth Pigeon-Keeper** _(neutral)_: Brilliant! Bring any Flying-type right back to my Cogsworth loft!
+  - > Not now.
+    - **Cogsworth Pigeon-Keeper** _(neutral)_: My old birds can manage one more breezy mail-run while I wait.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C15_5, :turnin)`)
+
+- [if `party_has_type(:FLYING)`]
+  - **Cogsworth Pigeon-Keeper** _(neutral)_: Look at that clean camber and tail-spread—cuts chimney updrafts like shears! Here's your consultant fee!
+  - [quest complete]
+- [else]
+  - **Cogsworth Pigeon-Keeper** _(neutral)_: No Flying-type soaring with you yet? Bring one by so I can study proper air-craft!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C15_5, :after)`)
+
+- **Cogsworth Pigeon-Keeper** _(neutral)_: Recruited a brisk young flyer modeled right off yours. Cut my mail time to Lumen City in half!
+
+#### Gears for the Mesa (`ER_C15_8`)
+
+*Chapter 15 · Cogsworth Engineer, Cogsworth (map 400) · rank 1 · 1 points · unlock `badges >= 14`*
+
+Take the engineer's gears to the Slag Mesa pump.
+
+**Quest log steps:** `ask`: Take the engineer's gears to the Slag Mesa pump. · `report`: Tell Cogsworth Engineer it was delivered.
+
+**Reward:** $2400, EXPCANDYXL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C15_8, :offer)`)
+
+- **Cogsworth Engineer** _(neutral)_: Milled a fresh pair of bronze bevel-gears for the Slag Mesa water pump—their old teeth stripped clean off last night and the whole camp's dry.
+- **Cogsworth Engineer** _(neutral)_: Could you carry these bronze gears out to the Mesa Pump-Keeper on The Slag Mesa?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Cogsworth Engineer** _(neutral)_: Solid hustle! Deliver 'em straight to the Mesa Pump-Keeper out on The Slag Mesa.
+  - > Not now.
+    - **Cogsworth Engineer** _(neutral)_: Better hurry if you change your mind—mesa cisterns empty quick in dry air.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C15_8, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Cogsworth Engineer** _(neutral)_: Pump clanking smooth again? Nothing beats clean Zenith brass—take your courier silver!
+  - [quest complete]
+- [else]
+  - **Cogsworth Engineer** _(neutral)_: Still lugging those bronze pump-gears? Take 'em to the Mesa Pump-Keeper on The Slag Mesa.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C15_8, :after)`)
+
+- **Cogsworth Engineer** _(neutral)_: Water's brimming clean over the mesa trough again. Even sent back a jar of spiced cactus jam!
+
+**Scene `handoff`** (event: `pf_quest_run(:ER_C15_8, :handoff)`)
+
+- **Mesa Pump-Keeper** _(neutral)_: Fresh Cogsworth bronze teeth—cut to the thousandth! Tell the engineer water's flowing again by dusk!
+- [quest step: report]
+
+#### A Fiery Test (`ER_C15_10`)
+
+*Chapter 15 · Cogsworth Smith, Cogsworth (map 400) · rank 1 · 1 points · unlock `badges >= 14`*
+
+Show the smith a Fire-type Pokémon.
+
+**Quest log steps:** `ask`: Show the smith a Fire-type Pokémon.
+
+**Reward:** $2400, EXPCANDYXL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C15_10, :offer)`)
+
+- **Cogsworth Smith** _(neutral)_: Cogsworth steam keeps dragging my hearth below white-heat—need to study a true Fire-type's flame-draft to tune my bellows.
+- **Cogsworth Smith** _(neutral)_: Got a Fire-type in your belt willing to flare once by my flue?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Cogsworth Smith** _(neutral)_: Ha—bring any Fire-type right back to my Cogsworth forge and let's wake these coals!
+  - > Not now.
+    - **Cogsworth Smith** _(neutral)_: Back to pumping squeaky leather bellows by hand till you return, then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C15_10, :turnin)`)
+
+- [if `party_has_type(:FIRE)`]
+  - **Cogsworth Smith** _(neutral)_: WHOOSH—pure blue-white heat with zero smoke! Saw the exact airflow angle I missed—take this!
+  - [quest complete]
+- [else]
+  - **Cogsworth Smith** _(neutral)_: No Fire-type travelling with you yet? Bring one by so we can wake this sluggish hearth!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C15_10, :after)`)
+
+- **Cogsworth Smith** _(neutral)_: Rebuilt my chimney baffle off that flame-cone. Forged four crisp steel springs before lunch!
+
 ### The Gutter Book
 
 #### Lamps Out (`NA_OCTAVE_LAMPS_OUT`)
@@ -4625,6 +7702,149 @@ Befriend the Quiet Ward's faithful Sableye that refuses to eat a single crystal 
 
 - **Ward Nurse** _(happy)_: Our faithful little Sableye's eating properly every evening now — and still guarding its trainer's hand without a scratch on the crystal.
 
+#### Red Steel (`ER_C16_1`)
+
+*Chapter 16 · Moon Market Collector, Underveil - Moon Market (map 423) · rank 1 · 1 points · unlock `badges >= 15`*
+
+Show the collector a Scizor.
+
+**Quest log steps:** `ask`: Show the collector a Scizor.
+
+**Reward:** $2550, EXPCANDYXL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C16_1, :offer)`)
+
+- **Moon Market Collector** _(neutral)_: In Underveil's Moon Market I collect crimson steel—and rumour says Scizor's carapace puts every forged blade to shame!
+- **Moon Market Collector** _(neutral)_: Show me a live Scizor so I can feast my eyes on perfection?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Moon Market Collector** _(neutral)_: Oh, exquisite taste! Bring a Scizor by my Moon Market stall—strictly looking, no haggling!
+  - > Not now.
+    - **Moon Market Collector** _(neutral)_: Rare steel waits for no rush. Swing back if you ever coat a Scyther in glory.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C16_1, :turnin)`)
+
+- [if `party_has(:SCIZOR)`]
+  - **Moon Market Collector** _(neutral)_: That satin crimson gleam—the lethal snap of those pincers! Finest treasure I'll never own! Take this purse!
+  - [quest complete]
+- [else]
+  - **Moon Market Collector** _(neutral)_: No Scizor gleaming beside you yet? Keep searching—living crimson steel is worth the hunt!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C16_1, :after)`)
+
+- **Moon Market Collector** _(neutral)_: Commissioned a silverpoint sketch of your Scizor to hang dead-centre behind my velvet counter.
+
+#### Lamp Oil (`ER_C17_1`)
+
+*Chapter 17 · Throat Cave-Guide, The Throat (map 852) · rank 1 · 1 points · unlock `badges >= 16`*
+
+Take the guide's lamp oil to the Blindwater ferryman.
+
+**Quest log steps:** `ask`: Take the guide's lamp oil to the Blindwater ferryman. · `report`: Tell Throat Cave-Guide it was delivered.
+
+**Reward:** $2700, EXPCANDYXL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C17_1, :offer)`)
+
+- **Throat Cave-Guide** _(neutral)_: The Blindwater Ferryman's down to dry wick and damp soot—crossing ink-black cave water with no bow-lamp is a quick way to meet stalagmites.
+- **Throat Cave-Guide** _(neutral)_: Could you carry this sealed tin of clear lamp oil over to the Blindwater Ferryman at The Blindwater?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Throat Cave-Guide** _(neutral)_: Steady hands! Bring the tin straight to the Blindwater Ferryman over at The Blindwater.
+  - > Not now.
+    - **Throat Cave-Guide** _(neutral)_: Alright—hope he likes poling across pitch-black water by echo alone.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C17_1, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Throat Cave-Guide** _(neutral)_: Bow-lamp burning bright across the Blindwater? Good work in dark country—take your silver!
+  - [quest complete]
+- [else]
+  - **Throat Cave-Guide** _(neutral)_: Still carrying that tin of lamp oil? Deliver it to the Blindwater Ferryman at The Blindwater.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C17_1, :after)`)
+
+- **Throat Cave-Guide** _(neutral)_: Not a single bumped hull since. Even the sump-merchants tip him extra for the bright lantern.
+
+**Scene `handoff`** (event: `pf_quest_run(:ER_C17_1, :handoff)`)
+
+- **Blindwater Ferryman** _(neutral)_: Clear, smokeless lamp oil! Now I can spot every sunken rock—tell that Throat guide he's a gem!
+- [quest step: report]
+
+#### Out of Great Balls (`ER_C17_4`)
+
+*Chapter 17 · Throat Hunter, The Throat (map 852) · rank 1 · 1 points · unlock `badges >= 16`*
+
+Bring the hunter 2 Great Balls.
+
+**Quest log steps:** `ask`: Bring the hunter 2 Great Balls.
+
+**Reward:** $2700, EXPCANDYXL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C17_4, :offer)`)
+
+- **Throat Hunter** _(neutral)_: Rare cave-dwellers are crawling right past my Throat ambush blind, and my satchel's clean out of Great Balls after three stubborn breakouts!
+- **Throat Hunter** _(neutral)_: Could you haul me 2 Great Balls before the best prize slips back into the fissures?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Throat Hunter** _(neutral)_: Sharp deal! Two Great Balls—I'll keep my boots quiet behind this boulder.
+  - > Not now.
+    - **Throat Hunter** _(neutral)_: Fine—guess that big cavern brute walks free another night.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C17_4, :turnin)`)
+
+- [if `item_qty(:GREATBALL) >= 2`]
+  - [hand over GREATBALL]
+  - **Throat Hunter** _(neutral)_: Two crisp Great Balls—now let's see what crawls out of the Throat next! Here's your cut!
+  - [quest complete]
+- [else]
+  - **Throat Hunter** _(neutral)_: Still short those 2 Great Balls? Grab two at any Poké Mart when you surface!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C17_4, :after)`)
+
+- **Throat Hunter** _(neutral)_: Snagged a wicked rare cavern-dweller on the very first toss. That second Great Ball's my lucky charm now.
+
+#### The Lost Journal (`ER_C17_7`)
+
+*Chapter 17 · Throat Explorer, The Throat (map 852) · rank 1 · 1 points · unlock `badges >= 16`*
+
+Find the explorer's journal in the Lightless Deep.
+
+**Quest log steps:** `ask`: Find the explorer's journal in the Lightless Deep. · `report`: Bring it back to Throat Explorer.
+
+**Reward:** $2700, EXPCANDYXL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C17_7, :offer)`)
+
+- **Throat Explorer** _(neutral)_: Dodged falling stone in Lightless Deep B1F and dropped my survey journal—six months of cave bearings and safe ledges inside!
+- **Throat Explorer** _(neutral)_: If you're brave enough for Lightless Deep B1F, could you rescue my map-book?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Throat Explorer** _(neutral)_: True explorer's nerve! Check Lightless Deep's lower floor—B1F—brown leather clasp.
+  - > Not now.
+    - **Throat Explorer** _(neutral)_: Don't blame you—it's pitch ink down there. I'll wait by the Throat torches.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C17_7, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Throat Explorer** _(neutral)_: Every bearing, every drop-shaft intact! You just saved six months of lantern-oil—take this bounty!
+  - [quest complete]
+- [else]
+  - **Throat Explorer** _(neutral)_: No waxed survey journal yet? Search down on the lower floor, Lightless Deep B1F.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C17_7, :after)`)
+
+- **Throat Explorer** _(neutral)_: Finished the complete Lightless Deep atlas yesterday. Even marked the spot where you rescued my book!
+
+**Scene `found`** (event: `pf_quest_run(:ER_C17_7, :found)`)
+
+- *Resting dry on a flat ledge in the gloom lies a leather-clasped field journal brimming with meticulous ink cave-maps.*
+- [quest step: report]
+
 #### Open Mats (`SQ_OPEN_MATS`)
 
 *Chapter 6 · Mentor Tove, any Kaito Proving Dojo (its Envoy waits in each city's Pokémon Center) (map 111) · rank 1 · 2 points · unlock `badges >= 4`*
@@ -4775,50 +7995,50 @@ Bastian says the split ring is Brann's business.
 
 **Scene `split`** (event: `pf_quest_run(:AS_BLACKSMITHS_PRIDE, :split)`)
 
-- [stage] Brann is at the great anvil. He looks up, sees what's in your palm, and puts the hammer down very slowly.
-- **Brann** _(shocked)_: ...That's my ring. The odd one. What did Ore do to it, sit on it?
-- **Brann** _(angry)_: Split. My band. Forty-one rings I've cut for Warden seats and not one has so much as tarnished.
-- **Brann** _(neutral)_: It sang, he says. It sang and it split. ...No. Don't tell me any more about the singing. I'll cut you a new band, today, and it'll hold.
+- [stage] Brann is at the great anvil. He glances up, sees the two gold halves in your palm, and sets his hammer down without a sound.
+- **Brann** _(shocked)_: ...That's my stamp. The sulking one I sent Bastian. What'd that old goat do, drop a Rhydon on it?
+- **Brann** _(angry)_: Split clean through. Forty-one rings I've cut for Warden seats and not one's even lost its polish—let alone cracked like cheap tin.
+- **Brann** _(neutral)_: It sang, he told you. Sang and split. ...Stop right there. Don't tell me what note it hit. I'll melt it down and draw a fresh band today, and this one holds.
 - [quest accepted]
-- [stage] He works without a word. The old gold goes into the crucible; the new band comes out of it, and he files it, and files it again. Then he picks up the chip with his tongs, and the tongs shake.
-- **Brann** _(sad)_: ...Huh. Thirty years, and these hands have never once shaken over a setting.
-- **Brann** _(deadpan)_: It's the heat. It's the coffee. It's not the chip.
-- **Brann** _(neutral)_: I'm not setting a singing stone with shaking hands. I need steady ones. Mott's apprentice. The lad who pulled a slag splinter out of my eye in the summer and didn't blink once. Wenlow.
-- **Brann** _(smug)_: Take him the band and the chip. Mirefen, the Infirmary. Tell him the Fire Warden's asking. That ought to frighten him into it.
+- [stage] He works in tight silence. The broken gold vanishes into the crucible; a brighter band comes off the mandrel, filed until the bevel catches firelight. Then he lifts the colourless chip in his tongs—and the iron tips tremble.
+- **Brann** _(sad)_: ...Hmph. Thirty years over molten slag, and these knuckles never twitched once.
+- **Brann** _(deadpan)_: It's the draught. Too much black coffee before noon. Nothing to do with that stone.
+- **Brann** _(neutral)_: Still—I won't seat a singing chip with unsteady iron. I need hands that don't flinch. Mott's boy in Mirefen. Pulled a red-hot slag flake out of my eyelid last summer and didn't blink once. Wenlow.
+- **Brann** _(smug)_: Carry him the band and the chip at Corvin's Infirmary. Tell him the Fire Warden's calling in a favour—that'll get him moving before he drops his tea tray.
 - [quest step: setter]
 
 **Scene `waiting`** (event: `pf_quest_run(:AS_BLACKSMITHS_PRIDE, :waiting)`)
 
-- **Brann** _(neutral)_: Mirefen. Mott's Infirmary. The lad with the bandage tin. Go on, my hands won't steady by staring at them.
+- **Brann** _(neutral)_: Mirefen. Mott's Infirmary—look for the apprentice with the dented bandage tin. Go on; staring at my hands won't make 'em steadier.
 
 **Scene `wenlow`** (event: `pf_quest_run(:AS_BLACKSMITHS_PRIDE, :wenlow)`)
 
-- **Wenlow** _(happy)_: Oh! It's you! Hi! Sorry, I'm on rounds, mind the tray—
-- **Wenlow** _(shocked)_: Wait. The FIRE WARDEN wants ME to set a WARDEN'S RING? Brann Holloway? The one with the eyebrows?
-- **Wenlow** _(neutral)_: ...Okay. Okay. It's just a splinter going the other way. Sit there. Hold the band, like this, don't move.
-- [stage] He takes the chip with his own tweezers, the ones from the dented bandage tin. Somewhere behind you a patient turns over in their sleep. The chip goes into the band and the band closes round it, and the chip sings, one clear note.
-- **Wenlow** _(happy)_: It didn't even wobble! Tell him it didn't even wobble.
-- **Wenlow** _(neutral)_: Hey, it's humming at you. Not at me. ...That's a bit sad. Go on, take it back to him before he melts something out of nerves.
+- **Wenlow** _(happy)_: Oh—hey! You're back! Sorry, just swapping dressings on bed four, mind the basin—
+- **Wenlow** _(shocked)_: Wait. Hold on. The FIRE WARDEN wants ME to seat a WARDEN'S RING? Brann Holloway? The man who looks like an angry furnace with eyebrows?!
+- **Wenlow** _(neutral)_: ...Breathe, Wenlow. Fine. It's just a splinter going in instead of coming out. Pull up that stool—hold the band flat against the tray, don't breathe on it.
+- [stage] He lifts the chip with the fine brass tweezers from his dented bandage tin. Behind the curtain a sleeping patient sighs. The chip settles dead-true into the bezel, the prongs fold shut, and the stone rings out—one clear, pure note.
+- **Wenlow** _(happy)_: Not even a wobble! Did you see that? Tell Holloway it didn't wobble a hair!
+- **Wenlow** _(neutral)_: Funny... it's humming straight at you, not me. ...Makes a guy a tiny bit jealous. Go on, run it back to Cindervault before he paces a trench into his own floor.
 - [quest step: return]
 
 **Scene `return`** (event: `pf_quest_run(:AS_BLACKSMITHS_PRIDE, :return)`)
 
-- [stage] Brann turns the ring under the forge light for a long time.
-- **Brann** _(neutral)_: ...Clean. Not a hair out of true. The lad's got a surgeon's hands, whatever Mott tells him.
+- [stage] Brann turns the set ring beneath the forge lamps, squinting down every prong.
+- **Brann** _(neutral)_: ...Dead true. Not a hair off centre. Whatever Corvin grumbles, that boy's got a surgeon's hands.
 - [continue: finish]
 
 **Scene `alone`** (event: `pf_quest_run(:AS_BLACKSMITHS_PRIDE, :alone)`)
 
-- **Brann** _(sad)_: ...You heard about Mirefen. So did I.
-- **Brann** _(neutral)_: I was going to ask the lad. Steadiest hands I ever saw on a boy.
-- [stage] He sets the chip himself. The tongs shake, and he lets them, and waits, and tries again. On the third try the band closes round it and the chip sings.
-- **Brann** _(deadpan)_: There. It's only crooked if you look at it.
+- **Brann** _(sad)_: ...Word reached the caldera about Mirefen. Yeah. I heard.
+- **Brann** _(neutral)_: I was going to send you to that boy. Steadiest pair of hands I ever saw on somebody half my age.
+- [stage] He lifts the chip himself. The tongs shudder, and he doesn't fight them—just breathes out, waits, and tries again. On the third try the gold closes tight and the chip lets out a single clear note.
+- **Brann** _(deadpan)_: There. Only looks crooked if you squint at it.
 - [continue: finish]
 
 **Scene `finish`** (event: `pf_quest_run(:AS_BLACKSMITHS_PRIDE, :finish)`)
 
-- **Brann** _(neutral)_: It's not done. A Holloway ring cools in the caldera ash until the gold forgets it was ever two pieces. And I've got my pride.
-- **Brann** _(smug)_: Strade's lot in Cogsworth say a press can do what a smith does. Go and beat Magnus Strade. Then come back and tell me his presses ever made a ring that sings.
+- **Brann** _(neutral)_: Not yours yet. A Holloway band rests in caldera ash till the gold forgets it was ever in two halves. And I've got a smith's pride to keep.
+- **Brann** _(smug)_: Magnus Strade over in Cogsworth swears his steam-presses can outwork an anvil. Go beat him on his own floor—then come tell me if a press ever turned out a ring that sings.
 - [quest complete]
 
 #### The Forge Remembers (`AS_FORGE_REMEMBERS`)
@@ -4833,23 +8053,23 @@ Brann's ring is out of the ash.
 
 **Scene `spare`** (event: `pf_quest_run(:AS_FORGE_REMEMBERS, :spare)`)
 
-- **Brann** _(happy)_: There you are! War on the doorstep and you still come by. Sit. No, not there, that's hot.
-- **Brann** _(neutral)_: So. Strade. Did his presses ever make anything that sings? ...No. I didn't think so.
-- [stage] He brushes the ash off a small iron box and opens it: a plain gold band, and set in it a chip of stone with no colour at all.
-- **Brann** _(neutral)_: Out of the ash this morning. One piece. The gold's forgotten it was ever two.
+- **Brann** _(happy)_: Look who walked out of the smoke! Half Velmora marching to war and you still keep an appointment. Sit—not on that bench, I just pulled tongs off it.
+- **Brann** _(neutral)_: So. Cogsworth. Strade's presses ever turn out anything that sings? ...Hah. Thought not.
+- [stage] He wipes pale caldera ash off a small iron box and clicks the latch: a clean gold band, and locked in its claws the colourless chip.
+- **Brann** _(neutral)_: Pulled it from the ash at dawn. Whole through and through. The gold's forgotten it was ever cracked.
 - [if `switch(146)`]
-  - **Brann** _(sad)_: The lad's hands are in this band. I'd like you to remember that every time you use it.
+  - **Brann** _(sad)_: That boy's steadiness is sitting inside this band. Don't forget him when you raise your hand.
 - [else]
-  - **Brann** _(happy)_: Tell Mott's boy his setting held. Tell him the Fire Warden said so.
+  - **Brann** _(happy)_: Next time you're in Mirefen, tell Mott's apprentice his setting held through caldera ash. Tell him the Fire Warden said so.
 - [hand over SPLITRING]
 - [if `choice(:ch8_lightstone) == :dominar`]
-  - **Brann** _(sad)_: I haven't forgotten the Light Stone, mind. 'It's his people's,' you said. ...No. I'm not going to talk about it. The ring doesn't hold it against you, so I won't. Not today.
-- **Brann** _(neutral)_: And here. Kiln, my Camerupt. If you've met her, you remember her. She likes to erupt on people.
-- **Brann** _(neutral)_: Every heartstone's got a twin somewhere. Hers turned up in the slag this spring, still warm. The caldera makes them like other mountains make gravel.
+  - **Brann** _(sad)_: I haven't forgotten the Light Stone, mind. 'It belongs to his people,' you said. ...Leave it. The ring doesn't hold a grudge, so neither will I. Not today.
+- **Brann** _(neutral)_: And take this too. My Camerupt, Kiln—if you've stood across from her, you remember the smell of singed boots.
+- **Brann** _(neutral)_: Every heartstone's got a twin buried somewhere. Hers rolled out of the slag chutes this spring, still hot to the glove. This mountain grows 'em like lowland hills grow cobbles.
 - [script]
 - [if `mega_stones > 1`]
-  - **Brann** _(neutral)_: Feel that? Every heartstone in your bag just woke up. They've been waiting on you a while, I'd guess.
-- **Brann** _(deadpan)_: Your ring still singing? ...No. Don't tell me. I sleep badly enough.
+  - **Brann** _(neutral)_: Hear that chime from your pack? Every heartstone you've been carrying just woke up at once. Reckon they've been waiting on this band longer than you have.
+- **Brann** _(deadpan)_: That chip still singing at you? ...Don't answer. A man my age sleeps light enough already.
 
 #### Old Cinder (`AS_OLD_CINDER`)
 
@@ -5530,6 +8750,354 @@ Plant falsified Isenmar fleet counts in Ashkaar's war tent to guarantee total Dr
 
 - *Smuggler: Hrothgar swallowed the chart whole. Both fleets are already marching into the salt flats.*
 
+#### The Lost Whistle (`ER_C07_2`)
+
+*Chapter 7 · Dragon Roost Keeper, Pyre Keep - Dragon Roosts (map 248) · rank 1 · 1 points · unlock `badges >= 6`*
+
+Find the keeper's dragon whistle in the Slag Ward.
+
+**Quest log steps:** `ask`: Find the keeper's dragon whistle in the Slag Ward. · `report`: Bring it back to Dragon Roost Keeper.
+
+**Reward:** $1200, EXPCANDYM x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C07_2, :offer)`)
+
+- **Dragon Roost Keeper** _(neutral)_: Snapped my lanyard over Cindervault's Slag Ward and lost my silver dragon-whistle! Without its note, the roost won't sleep.
+- **Dragon Roost Keeper** _(neutral)_: Think you could poke through the Slag Ward and recover that whistle?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Dragon Roost Keeper** _(neutral)_: Ha—brave soul! Search the Slag Ward; it's silver and shaped like a roaring wyrm head.
+  - > Not now.
+    - **Dragon Roost Keeper** _(neutral)_: Well, hope you like hearing cranky dragons grumble across three districts tonight.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C07_2, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Dragon Roost Keeper** _(neutral)_: MY WHISTLE! One crisp note and every drake drops straight to its perch! Here—earned with grit!
+  - [quest complete]
+- [else]
+  - **Dragon Roost Keeper** _(neutral)_: No silver whistle yet? Check among the slag heaps down in Cindervault's Slag Ward.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C07_2, :after)`)
+
+- **Dragon Roost Keeper** _(neutral)_: Double-braided the lanyard with copper wire. Every wyrm tucked in before last bell!
+
+**Scene `found`** (event: `pf_quest_run(:ER_C07_2, :found)`)
+
+- *Catching a coal-glow between dark clinkers lies a finely cast silver whistle shaped like a dragon's snout.*
+- [quest step: report]
+
+#### A Steel Test (`ER_C07_3`)
+
+*Chapter 7 · Forge Master, Cindervault - Forge Terraces (map 240) · rank 1 · 1 points · unlock `badges >= 6`*
+
+Show the forge master a Steel-type Pokémon.
+
+**Quest log steps:** `ask`: Show the forge master a Steel-type Pokémon.
+
+**Reward:** $1200, EXPCANDYM x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C07_3, :offer)`)
+
+- **Forge Master** _(neutral)_: Just quenched a brand-new Ashkaar crucible alloy, and no hammer test beats ringing it once against a living Steel-type Pokémon's armour.
+- **Forge Master** _(neutral)_: Got a Steel-type tough enough to test my steel?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Forge Master** _(neutral)_: Now that's forge spirit! Bring a Steel-type right back to my anvil whenever you're ready.
+  - > Not now.
+    - **Forge Master** _(neutral)_: Take your time—good steel never rushes the temper.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C07_3, :turnin)`)
+
+- [if `party_has_type(:STEEL)`]
+  - **Forge Master** _(neutral)_: CLANG—not a dent on the bar OR your Pokémon! Finest temper I've ever poured! Take your smith's share!
+  - [quest complete]
+- [else]
+  - **Forge Master** _(neutral)_: No Steel-type in your belt yet? Bring one by so we can ring this ingot true!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C07_3, :after)`)
+
+- **Forge Master** _(neutral)_: Beating that alloy into breastplates for Pyre Keep now. Rings like a cathedral bell!
+
+#### Keep the Wild Ones Out (`ER_C07_4`)
+
+*Chapter 7 · Rampart Sentry, Pyre Keep - Rampart (map 245) · rank 1 · 1 points · unlock `badges >= 6`*
+
+Bring the sentry 2 Super Repels.
+
+**Quest log steps:** `ask`: Bring the sentry 2 Super Repels.
+
+**Reward:** $1200, EXPCANDYM x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C07_4, :offer)`)
+
+- **Rampart Sentry** _(neutral)_: Bold wild Pokémon keep scaling Pyre Keep's rampart after our supper rations, tripping half the night watch in the smoke.
+- **Rampart Sentry** _(neutral)_: Could you fetch me 2 Super Repels so the rampart stays clear till dawn?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Rampart Sentry** _(neutral)_: Sharp work! Two Super Repels—I'll hold the battlements right here.
+  - > Not now.
+    - **Rampart Sentry** _(neutral)_: Fine—back to shooing sneaky wild Pokémon off the parapet with a broom.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C07_4, :turnin)`)
+
+- [if `item_qty(:SUPERREPEL) >= 2`]
+  - [hand over SUPERREPEL]
+  - **Rampart Sentry** _(neutral)_: Two Super Repels—not a claw will crest these stones before sunrise! Here's your bounty!
+  - [quest complete]
+- [else]
+  - **Rampart Sentry** _(neutral)_: Still short those 2 Super Repels? Any Poké Mart keeps 'em stocked near the gear rack.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C07_4, :after)`)
+
+- **Rampart Sentry** _(neutral)_: First quiet night shift all month. Even the ration tins stayed untouched!
+
+#### A Strong Back (`ER_C07_5`)
+
+*Chapter 7 · Roost Hand, Pyre Keep - Dragon Roosts (map 248) · rank 1 · 1 points · unlock `badges >= 6`*
+
+Show the roost hand a Mudsdale.
+
+**Quest log steps:** `ask`: Show the roost hand a Mudsdale.
+
+**Reward:** $1200, EXPCANDYM x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C07_5, :offer)`)
+
+- **Roost Hand** _(neutral)_: Hauling five-hundred-pound dragon-feed sacks up Pyre Keep wrecks every cart axle. Folk swear a Mudsdale shrugs off ten tons!
+- **Roost Hand** _(neutral)_: Could you show me a Mudsdale so I can see that stride myself?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Roost Hand** _(neutral)_: Ha! Bring a Mudsdale up here and let's judge those iron hooves!
+  - > Not now.
+    - **Roost Hand** _(neutral)_: Back to greasing creaking wagon wheels by hand, then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C07_5, :turnin)`)
+
+- [if `party_has(:MUDSDALE)`]
+  - **Roost Hand** _(neutral)_: Look at those mud-armoured cannons for legs—built like a siege tower! I'm sold! Here's your coin!
+  - [quest complete]
+- [else]
+  - **Roost Hand** _(neutral)_: No Mudsdale yet? Try scouring dry flats and stony trails—they love hard ground.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C07_5, :after)`)
+
+- **Roost Hand** _(neutral)_: Trained a Mudsdale of my own since then. Hauls three wyrm-rations up the ramp without breaking a sweat!
+
+#### Papers for Scaldwater (`ER_C07_6`)
+
+*Chapter 7 · Caldera Gate Clerk, Cindervault - Caldera Gate (map 243) · rank 1 · 1 points · unlock `badges >= 6`*
+
+Take the clerk's travel papers to the Scaldwater bath-keeper.
+
+**Quest log steps:** `ask`: Take the clerk's travel papers to the Scaldwater bath-keeper. · `report`: Tell Caldera Gate Clerk it was delivered.
+
+**Reward:** $1200, EXPCANDYM x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C07_6, :offer)`)
+
+- **Caldera Gate Clerk** _(neutral)_: Stamped the Ashkaar border transit writ for a Scaldwater traveller who forgot to wait for dry ink and bolted back down the hill.
+- **Caldera Gate Clerk** _(neutral)_: Mind carrying these stamped papers down to the Scaldwater Traveller in Scaldwater?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Caldera Gate Clerk** _(neutral)_: Much appreciated! Hand them to the Scaldwater Traveller down in Scaldwater.
+  - > Not now.
+    - **Caldera Gate Clerk** _(neutral)_: Very well—they can sit in my pending tray till the border snows over.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C07_6, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Caldera Gate Clerk** _(neutral)_: Delivered clean and dry? Ashkaar bureaucracy runs smoother with runners like you—here!
+  - [quest complete]
+- [else]
+  - **Caldera Gate Clerk** _(neutral)_: Still holding those stamped papers? Look for the Scaldwater Traveller down in Scaldwater.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C07_6, :after)`)
+
+- **Caldera Gate Clerk** _(neutral)_: Received a postcard from across the border yesterday. Good to see paperwork actually help someone.
+
+**Scene `handoff`** (event: `pf_quest_run(:ER_C07_6, :handoff)`)
+
+- **Scaldwater Traveller** _(neutral)_: My border transit writ—wax stamp and all! Tell that Caldera Gate Clerk I owe him a hot-spring soak!
+- [quest step: report]
+
+#### The Lost Hammer (`ER_C07_7`)
+
+*Chapter 7 · Forge Apprentice, Cindervault - Forge Terraces (map 240) · rank 1 · 1 points · unlock `badges >= 6`*
+
+Find the apprentice's hammer in the Slag Ward.
+
+**Quest log steps:** `ask`: Find the apprentice's hammer in the Slag Ward. · `report`: Bring it back to Forge Apprentice.
+
+**Reward:** $1200, EXPCANDYM x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C07_7, :offer)`)
+
+- **Forge Apprentice** _(neutral)_: Borrowed my master's prized smith hammer down in the Slag Ward and left it by a smelter! If he notices, I'm cinder!
+- **Forge Apprentice** _(neutral)_: Please—could you slip down to Cindervault's Slag Ward and grab that hammer?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Forge Apprentice** _(neutral)_: You're saving my hide! Look around the Slag Ward—handle's polished dark from thirty years' grip.
+  - > Not now.
+    - **Forge Apprentice** _(neutral)_: Oh no... I hear his footsteps coming down the terrace right now!
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C07_7, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Forge Apprentice** _(neutral)_: OH THANK THE FORGE! Slipped it straight back on the rack before he blinked—take all my lunch silver!
+  - [quest complete]
+- [else]
+  - **Forge Apprentice** _(neutral)_: Found my master's hammer yet? It's somewhere down in Cindervault's Slag Ward!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C07_7, :after)`)
+
+- **Forge Apprentice** _(neutral)_: Master praised me for oiling his tools every dusk now. Never borrowing a single tong without asking again!
+
+**Scene `found`** (event: `pf_quest_run(:ER_C07_7, :found)`)
+
+- *Half-buried in warm grey clinker rests a heavy cross-peen smith's hammer, its oak grip worn glossy black.*
+- [quest step: report]
+
+#### The Ghost on the Wall (`ER_C07_8`)
+
+*Chapter 7 · Rampart Watch, Pyre Keep - Rampart (map 245) · rank 1 · 1 points · unlock `badges >= 6`*
+
+Show the watch a Ghost-type Pokémon.
+
+**Quest log steps:** `ask`: Show the watch a Ghost-type Pokémon.
+
+**Reward:** $1200, EXPCANDYM x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C07_8, :offer)`)
+
+- **Rampart Watch** _(neutral)_: A pale mist keeps drifting down Pyre Keep's rampart at midnight, and half my tough Ashkaar recruits won't stand watch alone.
+- **Rampart Watch** _(neutral)_: Bring a Ghost-type Pokémon to parley with whatever's haunting our wall?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Rampart Watch** _(neutral)_: Good soldier's grit! Bring a Ghost-type up here and let's settle this watch once and for all.
+  - > Not now.
+    - **Rampart Watch** _(neutral)_: Then I'll double the torch-braziers and glare at the fog myself.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C07_8, :turnin)`)
+
+- [if `party_has_type(:GHOST)`]
+  - **Rampart Watch** _(neutral)_: Your Pokémon leaned in, whispered something chill—and the mist bowed and vanished! Take this commendation!
+  - [quest complete]
+- [else]
+  - **Rampart Watch** _(neutral)_: No Ghost-type with you yet? Swing back once you've got one ready to face our midnight visitor!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C07_8, :after)`)
+
+- **Rampart Watch** _(neutral)_: The recruits stand proud on the eastern wall again, though they still speak softer after midnight.
+
+#### Snakebite (`ER_C07_9`)
+
+*Chapter 7 · Pyre Road Traveller, The Pyre Road (map 652) · rank 1 · 1 points · unlock `badges >= 6`*
+
+Bring the traveller 3 Antidotes.
+
+**Quest log steps:** `ask`: Bring the traveller 3 Antidotes.
+
+**Reward:** $1200, EXPCANDYM x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C07_9, :offer)`)
+
+- **Pyre Road Traveller** _(neutral)_: Every blister-fang creature on The Pyre Road seems to have a personal grudge against my ankles—and my team's burning through cures fast.
+- **Pyre Road Traveller** _(neutral)_: Could you bring me 3 Antidotes before the next ambush?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Pyre Road Traveller** _(neutral)_: Bless you! Three Antidotes—I'll stay parked on this high rock out of fang-reach.
+  - > Not now.
+    - **Pyre Road Traveller** _(neutral)_: Alright—guess I'm limping back to Cindervault one step at a time.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C07_9, :turnin)`)
+
+- [if `item_qty(:ANTIDOTE) >= 3`]
+  - [hand over ANTIDOTE]
+  - **Pyre Road Traveller** _(neutral)_: Three Antidotes! That's the venom beat back to the rocks—here, earned every silver!
+  - [quest complete]
+- [else]
+  - **Pyre Road Traveller** _(neutral)_: Still looking for those 3 Antidotes? Grab three from any Poké Mart when you pass through.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C07_9, :after)`)
+
+- **Pyre Road Traveller** _(neutral)_: Cleared the Pyre Road without a single fainted partner. Investing in shin-guards next town!
+
+#### Dragon Burns (`ER_C08_3`)
+
+*Chapter 8 · Wyrmtongue Medic, The Wyrmtongue (map 673) · rank 1 · 1 points · unlock `badges >= 7`*
+
+Bring the medic 4 Hyper Potions.
+
+**Quest log steps:** `ask`: Bring the medic 4 Hyper Potions.
+
+**Reward:** $1350, EXPCANDYM x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C08_3, :offer)`)
+
+- **Wyrmtongue Medic** _(neutral)_: Feral wyrms along The Wyrmtongue don't fight polite—Trainers stumble down off the ridge with charred packs and exhausted Pokémon every hour.
+- **Wyrmtongue Medic** _(neutral)_: Could you fetch me 4 Hyper Potions to keep this field triage running?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Wyrmtongue Medic** _(neutral)_: Thank you! Four Hyper Potions—I'll keep the cool-packs ready right here.
+  - > Not now.
+    - **Wyrmtongue Medic** _(neutral)_: Watch your own cloak hem up on that ridge, then!
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C08_3, :turnin)`)
+
+- [if `item_qty(:HYPERPOTION) >= 4`]
+  - [hand over HYPERPOTION]
+  - **Wyrmtongue Medic** _(neutral)_: Four Hyper Potions—now nobody leaves The Wyrmtongue carrying a fainted partner! Here's your pay!
+  - [quest complete]
+- [else]
+  - **Wyrmtongue Medic** _(neutral)_: Still short those 4 Hyper Potions? Pick up four at any Poké Mart when you swing into town.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C08_3, :after)`)
+
+- **Wyrmtongue Medic** _(neutral)_: Trainers started bringing fireproof cloaks too. Half as many singed eyebrows this week.
+
+#### Seeds for Wyrmrest (`ER_C18_2`)
+
+*Chapter 18 · Wyrmrest Gardener, Wyrmrest (map 460) · rank 1 · 1 points · unlock `badges >= 17`*
+
+Show the gardener a Grass-type Pokémon.
+
+**Quest log steps:** `ask`: Show the gardener a Grass-type Pokémon.
+
+**Reward:** $2850, EXPCANDYXL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C18_2, :offer)`)
+
+- **Wyrmrest Gardener** _(neutral)_: Wyrmrest's terraces took years of cinder-fall and dragon-scorched soil—every clover seed I sow just sits stubborn and grey in the ash.
+- **Wyrmrest Gardener** _(neutral)_: A Grass-type Pokémon could remind this scorched earth how to bloom. Have you got one?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Wyrmrest Gardener** _(neutral)_: Ah, hope in ash! Bring any Grass-type right back to my Wyrmrest plot!
+  - > Not now.
+    - **Wyrmrest Gardener** _(neutral)_: Ash waits patiently for rain—I'll keep turning the clods till you return.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C18_2, :turnin)`)
+
+- [if `party_has_type(:GRASS)`]
+  - **Wyrmrest Gardener** _(neutral)_: LOOK—bright clover stems cracking straight through grey cinder! Even scorched stone yields to life! Take this!
+  - [quest complete]
+- [else]
+  - **Wyrmrest Gardener** _(neutral)_: No Grass-type walking beside you yet? Bring one by so Wyrmrest sees green leaves again!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C18_2, :after)`)
+
+- **Wyrmrest Gardener** _(neutral)_: Half the terrace is carpeted in sweet green shoots now. Even the old Ashkaar veterans stop to smile.
+
 ### The Rolls of Unearthing
 
 #### The Noon Bell (`OS_OCTAVE_NOON_BELL`)
@@ -5614,17 +9182,17 @@ Bastian wants you in his lamp-room.
 - **Bastian** _(neutral)_: Rock's patient. I reckon this has waited long enough. Hold out your hand.
 - *He drops the ring into your palm. The colourless chip catches the lamplight... and sings: one clear note, like a wet finger round the rim of a glass.*
 - *Somewhere under your ribs, something answers it.*
-- **Pip** _(shocked)_: Grandad. Grandad, it's SINGING.
-- **Bastian** _(neutral)_: Is it? Can't hear a thing. Half-deaf, me.
-- **Bastian** _(sad)_: ...I can feel it in the table, though. Holloway swore they don't sing. Thirty years at his anvil, and not one of them ever sang.
-- [stage] The note climbs. With a tick like a cooling kettle the gold band splits clean through, and the chip lies loose in your palm, still singing.
-- **Pip** _(shocked)_: Grandad, it BROKE. The ring. It sang itself in half.
-- **Bastian** _(deadpan)_: ...Split like a dropped bell. Never seen one of his split, either.
-- [stage] Larch has lowered her book.
-- **Bastian** _(worried)_: Well. It isn't sulking, anyway. That band's Holloway's work, so it's Holloway's business. Take it back to him, chip and all. He'll want to see it with his own eyes before he believes it.
-- **Bastian** _(neutral)_: Here: an iron heart, for when he's mended it. The Aron down the east seam wear these like warts.
+- **Pip** _(shocked)_: Grandad—Grandad, it's SINGING!
+- **Bastian** _(neutral)_: Is it now? Can't hear a note. Forty years of blast-powder took the top off my ears.
+- **Bastian** _(sad)_: ...I can feel it in the table, though. Running right through the oak. Holloway swore blind his settings never sang.
+- [stage] The note climbs. With a crisp tick like cooling iron the gold band parts clean through, leaving the colourless chip loose in your palm—still humming.
+- **Pip** _(shocked)_: Grandad, it SNAPPED! It sang itself clean in two!
+- **Bastian** _(deadpan)_: ...Split like a cracked bell. Never seen Holloway's gold give way in thirty years, neither.
+- [stage] By the door, Larch lowers her book very slowly.
+- **Bastian** _(worried)_: Well. Whatever else it's doing, it isn't sulking. That band carries Holloway's mark, so it's Holloway's headache. Carry it back to Cindervault—chip, halves, and all. He'll call you a liar till he holds it.
+- **Bastian** _(neutral)_: Here—an iron heartstone for when he's done swearing at his crucible. The Aron down the east seam wear these like barnacles.
 - [script]
-- **Bastian** _(happy)_: Keep it in your pocket. If the Directorate comes down my lifts tonight, I'd like them to meet a ferry child with a Warden's chip on them.
+- **Bastian** _(happy)_: Pocket it safe. If the Directorate comes sniffing down my lifts tonight, I'd rather they meet a ferry child carrying a Warden's chip.
 
 #### Amber, Again (`OS_AMBER_AGAIN`)
 
@@ -5903,7 +9471,7 @@ A dead Elector keeps walking out of his tomb-mirror to vote. The Veiled Synod sa
 
 #### The Mural Gallery's Missing Letter (`OS_UNOWN_MURALS`)
 
-*Chapter 6 · Curator-Elect Nasrin Vael, the Mural Gallery, Duneholt (map 207) · rank 2 · 3 points · unlock `switch(116)`*
+*Chapter 6 · Curator-Elect Nasrin Vael, the Mural Gallery, Duneholt (map 207) · rank 2 · 3 points · unlock `switch(116) || (switch(195) && badges >= 5)`*
 
 One Unown is missing from the gallery's great inscription, and the sentence is wrong without it.
 
@@ -6137,6 +9705,566 @@ Kassan's fixer pays well to loosen the lift-shaft anchors before Bastian's miner
 **Scene `after`** (event: `pf_quest_run(:RUIN_CT_SEAM_CHARGES, :after)`)
 
 - *Broker: The lower lift cables are already slack. Bastian won't hear the snap until it's too late.*
+
+#### Sunstroke (`ER_C05_1`)
+
+*Chapter 5 · Sinkwell Medic, Duneholt - Sinkwells (map 214) · rank 1 · 1 points · unlock `badges >= 4`*
+
+Bring the Sinkwell medic 3 Hyper Potions.
+
+**Quest log steps:** `ask`: Bring the Sinkwell medic 3 Hyper Potions.
+
+**Reward:** $900, EXPCANDYM x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C05_1, :offer)`)
+
+- **Sinkwell Medic** _(neutral)_: Noon sun bakes Duneholt's Sinkwells like a brick oven—weary Pokémon drop from sunstroke faster than cold cloths can help.
+- **Sinkwell Medic** _(neutral)_: Could you bring me 3 Hyper Potions to stock the shade-post?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Sinkwell Medic** _(neutral)_: Bless your canteens! Three Hyper Potions—I'll keep the shade-tent pitched right here.
+  - > Not now.
+    - **Sinkwell Medic** _(neutral)_: Drink plenty of water yourself if you're heading deeper into the wells.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C05_1, :turnin)`)
+
+- [if `item_qty(:HYPERPOTION) >= 3`]
+  - [hand over HYPERPOTION]
+  - **Sinkwell Medic** _(neutral)_: Three Hyper Potions! That'll pull the worst sunstroke cases right back onto their feet—take this!
+  - [quest complete]
+- [else]
+  - **Sinkwell Medic** _(neutral)_: Still short those 3 Hyper Potions? Any Poké Mart keeps 'em cool behind the counter.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C05_1, :after)`)
+
+- **Sinkwell Medic** _(neutral)_: Strung two fresh linen shade-sails over the well steps too. Hardly a dizzy Pokémon all week!
+
+#### The Elector's Order (`ER_C05_3`)
+
+*Chapter 5 · Palace Steward, Elector's Palace - Courtyard (map 205) · rank 1 · 1 points · unlock `badges >= 4`*
+
+Take the steward's order to the spice merchant in the Terrace Bazaar.
+
+**Quest log steps:** `ask`: Take the steward's order to the spice merchant in the Terrace Bazaar. · `report`: Tell Palace Steward it was delivered.
+
+**Reward:** $900, EXPCANDYM x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C05_3, :offer)`)
+
+- **Palace Steward** _(neutral)_: The Elector demands crimson saffron for tonight's feast, and Duneholt's proud Terrace Bazaar refuses to send runners up here.
+- **Palace Steward** _(neutral)_: Would you carry this sealed requisition down to the Spice Merchant in the Terrace Bazaar?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Palace Steward** _(neutral)_: Splendid—straight down to the Spice Merchant in the Terrace Bazaar, and do mind the wax seal.
+  - > Not now.
+    - **Palace Steward** _(neutral)_: Heaven help the kitchen staff if the Elector eats pale rice tonight...
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C05_3, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Palace Steward** _(neutral)_: Saffron secured before dusk! You've spared my ears a three-hour lecture—accept this purse!
+  - [quest complete]
+- [else]
+  - **Palace Steward** _(neutral)_: Still holding the palace order? The Spice Merchant is waiting down in the Terrace Bazaar.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C05_3, :after)`)
+
+- **Palace Steward** _(neutral)_: The banquet rice gleamed like desert gold. Even the Elector paused to praise the seasoning.
+
+**Scene `handoff`** (event: `pf_quest_run(:ER_C05_3, :handoff)`)
+
+- **Spice Merchant** _(neutral)_: Oh, the Elector's gold seal, is it? Tell the stiff-necked steward his saffron reaches the gate by sundown—for full price!
+- [quest step: report]
+
+#### The Lost Keys (`ER_C05_4`)
+
+*Chapter 5 · Sandgate Guard, Duneholt - Sandgate (map 203) · rank 1 · 1 points · unlock `badges >= 4`*
+
+Find the guard's keys in the Sinkwells.
+
+**Quest log steps:** `ask`: Find the guard's keys in the Sinkwells. · `report`: Bring it back to Sandgate Guard.
+
+**Reward:** $900, EXPCANDYM x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C05_4, :offer)`)
+
+- **Sandgate Guard** _(neutral)_: Chased a melon-thief into the Sinkwells and dropped the Sandgate postern keys! If the Captain finds out, I'm ruined.
+- **Sandgate Guard** _(neutral)_: Could you scout Duneholt's Sinkwells and fetch those keys back—quietly?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Sandgate Guard** _(neutral)_: You're a true friend! Check the lower alleys of the Sinkwells, and mum's the word!
+  - > Not now.
+    - **Sandgate Guard** _(neutral)_: Keep your voice down, then—I'll try stalling lock-up with a bent copper nail.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C05_4, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Sandgate Guard** _(neutral)_: Every last ward-key accounted for! My stripe stays on my sleeve—take this, and we never spoke!
+  - [quest complete]
+- [else]
+  - **Sandgate Guard** _(neutral)_: No clink of iron yet? Try the sandy corners down in Duneholt's Sinkwells.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C05_4, :after)`)
+
+- **Sandgate Guard** _(neutral)_: Captain asked why I looked ten pounds lighter this morning. Told him it was the dry Ossarian breeze.
+
+**Scene `found`** (event: `pf_quest_run(:ER_C05_4, :found)`)
+
+- *Half-buried in windblown grit lies a hefty iron ring strung with Sandgate postern keys.*
+- [quest step: report]
+
+#### Who Turns Out the Lamps? (`ER_C05_5`)
+
+*Chapter 5 · Aquifer Lamplighter, Duneholt - Aquifer Quarter (map 204) · rank 1 · 1 points · unlock `badges >= 4`*
+
+Show the lamplighter a Ghost-type Pokémon.
+
+**Quest log steps:** `ask`: Show the lamplighter a Ghost-type Pokémon.
+
+**Reward:** $900, EXPCANDYM x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C05_5, :offer)`)
+
+- **Aquifer Lamplighter** _(neutral)_: Every midnight in the Aquifer Quarter, something cold snuffs out six bronze lanterns in a row—not a breath of desert wind in the alley!
+- **Aquifer Lamplighter** _(neutral)_: Reckon a Ghost-type Pokémon could have a quiet word with our prankster. Got one with you?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Aquifer Lamplighter** _(neutral)_: Grand! Bring a Ghost-type along and let's see who's hoarding the dark down here.
+  - > Not now.
+    - **Aquifer Lamplighter** _(neutral)_: Back to carrying triple flint-tinders on my belt, then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C05_5, :turnin)`)
+
+- [if `party_has_type(:GHOST)`]
+  - **Aquifer Lamplighter** _(neutral)_: Hear that quiet giggle? Whatever it was just bowed to your Ghost-type and drifted off! Here's your pay!
+  - [quest complete]
+- [else]
+  - **Aquifer Lamplighter** _(neutral)_: No Ghost-type travelling with you yet? Bring one by so my lamps stop winking out!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C05_5, :after)`)
+
+- **Aquifer Lamplighter** _(neutral)_: Not a single lamp snuffed all week—still leave one tiny tallow candle by the cistern out of respect.
+
+#### The Dragon of the Palace (`ER_C05_7`)
+
+*Chapter 5 · Palace Storyteller, Elector's Palace - Courtyard (map 205) · rank 1 · 1 points · unlock `badges >= 4`*
+
+Show the storyteller a Drampa.
+
+**Quest log steps:** `ask`: Show the storyteller a Drampa.
+
+**Reward:** $900, EXPCANDYM x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C05_7, :offer)`)
+
+- **Palace Storyteller** _(neutral)_: Duneholt's oldest ballad sings of a gentle cloud-maned dragon in the palace palms. Always wondered if it meant Drampa!
+- **Palace Storyteller** _(neutral)_: Could you bring a Drampa here so I can see the legend breathing?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Palace Storyteller** _(neutral)_: Ah, a story coming alive! Show me a Drampa whenever your path brings one close.
+  - > Not now.
+    - **Palace Storyteller** _(neutral)_: Legends are patient, traveller. Come back whenever the wind carries one near.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C05_7, :turnin)`)
+
+- [if `party_has(:DRAMPA)`]
+  - **Palace Storyteller** _(neutral)_: Gentle eyes, storm-cloud mane—it's the ballad's guardian down to the last scale! Take this token!
+  - [quest complete]
+- [else]
+  - **Palace Storyteller** _(neutral)_: No Drampa yet? Old tales say they drift down from high peaks when the clouds sit low.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C05_7, :after)`)
+
+- **Palace Storyteller** _(neutral)_: Rewrote the third verse to name Drampa proper. Even the palace guards pause to listen now.
+
+#### Water for the Bazaar (`ER_C05_8`)
+
+*Chapter 5 · Aquifer Water-Seller, Duneholt - Aquifer Quarter (map 204) · rank 1 · 1 points · unlock `badges >= 4`*
+
+Take the water-seller's jug to the bazaar's tea house.
+
+**Quest log steps:** `ask`: Take the water-seller's jug to the bazaar's tea house. · `report`: Tell Aquifer Water-Seller it was delivered.
+
+**Reward:** $900, EXPCANDYM x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C05_8, :offer)`)
+
+- **Aquifer Water-Seller** _(neutral)_: The Terrace Bazaar tea house swears only sweet deep-aquifer water brews mint tea right, and my donkey threw a shoe halfway up the ramp.
+- **Aquifer Water-Seller** _(neutral)_: Could you carry this sealed clay water-jug up to the Tea House Owner in Duneholt's Terrace Bazaar?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Aquifer Water-Seller** _(neutral)_: Fine grip! Carry it steady to the Tea House Owner in the Terrace Bazaar—no spilling gold!
+  - > Not now.
+    - **Aquifer Water-Seller** _(neutral)_: Fair enough—donkey and I will sit in the shade till the farrier arrives.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C05_8, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Aquifer Water-Seller** _(neutral)_: Delivered without a drop lost? In Ossaria that's higher praise than silver—take your pay!
+  - [quest complete]
+- [else]
+  - **Aquifer Water-Seller** _(neutral)_: Still balancing that aquifer jug? The Tea House Owner's waiting in Duneholt's Terrace Bazaar.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C05_8, :after)`)
+
+- **Aquifer Water-Seller** _(neutral)_: Whole Bazaar's lining up for their evening mint pot. Good water always wins.
+
+**Scene `handoff`** (event: `pf_quest_run(:ER_C05_8, :handoff)`)
+
+- **Tea House Owner** _(neutral)_: Cool, sweet aquifer spring water! Not a grain of alkali—tell that water-seller his cup's on the house!
+- [quest step: report]
+
+#### The Lost Locket (`ER_C08_1`)
+
+*Chapter 8 · Ashwood Hermit, The Petrified Ashwood (map 663) · rank 1 · 1 points · unlock `badges >= 7`*
+
+Find the hermit's locket in the Cinderhorn Caldera.
+
+**Quest log steps:** `ask`: Find the hermit's locket in the Cinderhorn Caldera. · `report`: Bring it back to Ashwood Hermit.
+
+**Reward:** $1350, EXPCANDYM x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C08_1, :offer)`)
+
+- **Ashwood Hermit** _(neutral)_: Dropped my silver locket inside The Cinderhorn Caldera when a tremor shook the shelf—my late wife's painted portrait's tucked inside.
+- **Ashwood Hermit** _(neutral)_: My lungs can't take caldera fumes a second time. Could you look for it?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Ashwood Hermit** _(neutral)_: Kind soul... search the warm ledges inside The Cinderhorn Caldera.
+  - > Not now.
+    - **Ashwood Hermit** _(neutral)_: I understand—the caldera's fierce. I'll wait by the ashwood.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C08_1, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Ashwood Hermit** _(neutral)_: Clasp held fast—her smile isn't even smudged! Keep this purse; you've returned more than silver.
+  - [quest complete]
+- [else]
+  - **Ashwood Hermit** _(neutral)_: No gleam of silver yet? Check the warm rocks inside The Cinderhorn Caldera.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C08_1, :after)`)
+
+- **Ashwood Hermit** _(neutral)_: Open the locket each sunrise while the kettle sings. The Ashwood feels warmer now.
+
+**Scene `found`** (event: `pf_quest_run(:ER_C08_1, :found)`)
+
+- *Resting unbroken on a dark basalt ledge lies a small silver locket, its clasp still shut tight against the ash.*
+- [quest step: report]
+
+#### Testing the Ore (`ER_C08_2`)
+
+*Chapter 8 · Barrens Prospector, The Cinderglass Barrens (map 662) · rank 1 · 1 points · unlock `badges >= 7`*
+
+Show the prospector a Steel-type Pokémon.
+
+**Quest log steps:** `ask`: Show the prospector a Steel-type Pokémon.
+
+**Reward:** $1350, EXPCANDYM x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C08_2, :offer)`)
+
+- **Barrens Prospector** _(neutral)_: Cracked a bright seam in the Cinderglass Barrens that looks like fool's pyrite—only a Steel-type Pokémon scents true iron.
+- **Barrens Prospector** _(neutral)_: Got a Steel-type willing to give my sample a sniff?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Barrens Prospector** _(neutral)_: Hot diggity! Bring any Steel-type right back here and we'll see if I'm buying a mule!
+  - > Not now.
+    - **Barrens Prospector** _(neutral)_: Alright—back to squinting at shiny rocks under a blistering Ossarian sun.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C08_2, :turnin)`)
+
+- [if `party_has_type(:STEEL)`]
+  - **Barrens Prospector** _(neutral)_: Look at its eyes light up—pure high-grade magnetite! I'm finally out of debt—take your assay cut!
+  - [quest complete]
+- [else]
+  - **Barrens Prospector** _(neutral)_: No Steel-type travelling with you yet? Bring one by to test my ore seam!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C08_2, :after)`)
+
+- **Barrens Prospector** _(neutral)_: Staked the claim proper and bought two sturdy pack-carts. Drinks are on me in Duneholt!
+
+#### Bugs in the Bones (`ER_C14_1`)
+
+*Chapter 14 · Bone-Carter, The Bone-Carters' Camp (map 930) · rank 1 · 1 points · unlock `badges >= 13`*
+
+Show the bone-carter a Bug-type Pokémon.
+
+**Quest log steps:** `ask`: Show the bone-carter a Bug-type Pokémon.
+
+**Reward:** $2250, EXPCANDYXL; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C14_1, :offer)`)
+
+- **Bone-Carter** _(neutral)_: Something tiny is boring neat pinholes right through our dry relic-crates at Bone-Carters' Camp, and desert dust hides 'em clean from human eyes.
+- **Bone-Carter** _(neutral)_: Bring a Bug-type Pokémon to flush out whatever's chewing our bones?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Bone-Carter** _(neutral)_: Fair deal! Bring any Bug-type back to camp before my whole wagon turns to sawdust.
+  - > Not now.
+    - **Bone-Carter** _(neutral)_: Back to rattling every bone-box by hand under the Ossarian sun, then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C14_1, :turnin)`)
+
+- [if `party_has_type(:BUG)`]
+  - **Bone-Carter** _(neutral)_: Aha—a cluster of chalk-beetles tucked inside the ribs! Swept 'em clean into a jar—here's your silver!
+  - [quest complete]
+- [else]
+  - **Bone-Carter** _(neutral)_: No Bug-type in your belt yet? Bring one by to sniff out our timber pests!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C14_1, :after)`)
+
+- **Bone-Carter** _(neutral)_: Released those beetles out past the Dry Tide and sealed the wagon seams with pine tar. Zero pinholes!
+
+#### A Healing Fish (`ER_C14_3`)
+
+*Chapter 14 · Camp Cook, The Bone-Carters' Camp (map 930) · rank 1 · 1 points · unlock `badges >= 13`*
+
+Show the cook an Alomomola.
+
+**Quest log steps:** `ask`: Show the cook an Alomomola.
+
+**Reward:** $2250, EXPCANDYXL; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C14_3, :offer)`)
+
+- **Camp Cook** _(neutral)_: Every caravan doc out on the dunes swaps tales of Alomomola—a gentle sea-Pokémon whose touch mends bruised ribs faster than bone-broth.
+- **Camp Cook** _(neutral)_: Could you show me an Alomomola right here at the Bone-Carters' Camp?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Camp Cook** _(neutral)_: Would brighten the whole cook-fire! Bring an Alomomola by whenever you catch one.
+  - > Not now.
+    - **Camp Cook** _(neutral)_: I'll keep stirring my onion stew right here till you swing back.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C14_3, :turnin)`)
+
+- [if `party_has(:ALOMOMOLA)`]
+  - **Camp Cook** _(neutral)_: Look how calm it floats—the whole camp's shoulders just dropped an inch! Take this with my thanks!
+  - [quest complete]
+- [else]
+  - **Camp Cook** _(neutral)_: No Alomomola yet? Sailors say they drift through warm open swells—worth casting a line!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C14_3, :after)`)
+
+- **Camp Cook** _(neutral)_: Made a coast trip after seeing yours and befriended an Alomomola myself. Best camp healer in Ossaria!
+
+#### A Salty Pokémon (`ER_C14_8`)
+
+*Chapter 14 · Jawbone Salt-Miner, The Jawbone Ridge (map 780) · rank 1 · 1 points · unlock `badges >= 13`*
+
+Show the salt-miner a Naclstack.
+
+**Quest log steps:** `ask`: Show the salt-miner a Naclstack.
+
+**Reward:** $2250, EXPCANDYXL; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C14_8, :offer)`)
+
+- **Jawbone Salt-Miner** _(neutral)_: I've mined salt on Jawbone Ridge twenty years, and caravan folk keep bragging about Naclstack—a Pokémon made of pure salt!
+- **Jawbone Salt-Miner** _(neutral)_: Could you show me a Naclstack so I can see nature's own salt-block?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Jawbone Salt-Miner** _(neutral)_: Ha—now THAT'S a meeting of crafts! Bring a Naclstack up to the ridge anytime!
+  - > Not now.
+    - **Jawbone Salt-Miner** _(neutral)_: Back to tapping plain white veins with my iron wedge, then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C14_8, :turnin)`)
+
+- [if `party_has(:NACLSTACK)`]
+  - **Jawbone Salt-Miner** _(neutral)_: Translucent, zero iron-grit, pure cubic crystal—puts my best pickaxe to shame! Take this!
+  - [quest complete]
+- [else]
+  - **Jawbone Salt-Miner** _(neutral)_: No Naclstack yet? Check rocky ridges and caverns—they look just like stacked mineral blocks!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C14_8, :after)`)
+
+- **Jawbone Salt-Miner** _(neutral)_: Befriended a Naclstack of my own last Tuesday. Sniffs out the cleanest salt pockets through six feet of limestone!
+
+#### The Lost Rope (`ER_C14_10`)
+
+*Chapter 14 · Jawbone Climber, The Jawbone Ridge (map 780) · rank 1 · 1 points · unlock `badges >= 13`*
+
+Find the climber's rope in Stonesleep.
+
+**Quest log steps:** `ask`: Find the climber's rope in Stonesleep. · `report`: Bring it back to Jawbone Climber.
+
+**Reward:** $2250, EXPCANDYXL; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C14_10, :offer)`)
+
+- **Jawbone Climber** _(neutral)_: Rested inside Stonesleep and marched back up Jawbone Ridge without my braided climbing rope—useless on sheer shale without it!
+- **Jawbone Climber** _(neutral)_: Could you slip into Stonesleep and haul my coiled rope back?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Jawbone Climber** _(neutral)_: Much obliged! Search around Stonesleep—hemp coil with a heavy figure-eight knot at the tail.
+  - > Not now.
+    - **Jawbone Climber** _(neutral)_: Guess I'm admiring the ridge summit strictly from sea-level till then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C14_10, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Jawbone Climber** _(neutral)_: Not a single frayed strand! Back up the north chimney before noon—here's your finder's silver!
+  - [quest complete]
+- [else]
+  - **Jawbone Climber** _(neutral)_: No coiled climbing rope yet? Check beside the still monoliths inside Stonesleep.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C14_10, :after)`)
+
+- **Jawbone Climber** _(neutral)_: Topped Jawbone Crest at sunrise yesterday. Could see all the way to the salt flats from up there!
+
+**Scene `found`** (event: `pf_quest_run(:ER_C14_10, :found)`)
+
+- *Coiled neatly beside a silent grey stone lies sixty feet of stout braided climbing rope, knotted tight at the end.*
+- [quest step: report]
+
+#### Eyes in the Dark (`ER_C14_11`)
+
+*Chapter 14 · Dry Tide Smuggler, The Dry Tide (map 810) · rank 1 · 1 points · unlock `badges >= 13`*
+
+Show the smuggler a Dark-type Pokémon.
+
+**Quest log steps:** `ask`: Show the smuggler a Dark-type Pokémon.
+
+**Reward:** $2250, EXPCANDYXL; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C14_11, :offer)`)
+
+- **Dry Tide Smuggler** _(neutral)_: Guiding flat-skiffs across The Dry Tide's midnight shoals without lanterns takes eyes that read pitch-black silhouettes—and mine are getting old.
+- **Dry Tide Smuggler** _(neutral)_: Have you a Dark-type Pokémon so I can see how steady they navigate the gloom?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Dry Tide Smuggler** _(neutral)_: Keep it quiet and bring any Dark-type right back here—I pay clean coin.
+  - > Not now.
+    - **Dry Tide Smuggler** _(neutral)_: Suit yourself. Plenty of jagged ribs out there to scrape a hull on.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C14_11, :turnin)`)
+
+- [if `party_has_type(:DARK)`]
+  - **Dry Tide Smuggler** _(neutral)_: Spotted every buried reef-rib through pitch ink without blinking! Now I know what partner to seek—take this!
+  - [quest complete]
+- [else]
+  - **Dry Tide Smuggler** _(neutral)_: No Dark-type in your belt yet? Bring one by—just between us night-runners!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C14_11, :after)`)
+
+- **Dry Tide Smuggler** _(neutral)_: Not a single scraped keel on three moonless runs. Quiet tides make tidy ledgers.
+
+#### Short on Poké Balls (`ER_C14_12`)
+
+*Chapter 14 · Dry Tide Catcher, The Dry Tide (map 810) · rank 1 · 1 points · unlock `badges >= 13`*
+
+Bring the catcher 4 Poké Balls.
+
+**Quest log steps:** `ask`: Bring the catcher 4 Poké Balls.
+
+**Reward:** $2250, EXPCANDYXL; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C14_12, :offer)`)
+
+- **Dry Tide Catcher** _(neutral)_: Rare desert scavengers are darting across The Dry Tide right past my boots, and I just threw my last Poké Ball into the wind!
+- **Dry Tide Catcher** _(neutral)_: Could you run me 4 Poké Balls before this pack scatters back underground?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Dry Tide Catcher** _(neutral)_: Legend! Four plain Poké Balls—I'll stay crouched behind this driftwood watching 'em!
+  - > Not now.
+    - **Dry Tide Catcher** _(neutral)_: Nooo—there goes a shiny beetle behind the dunes already!
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C14_12, :turnin)`)
+
+- [if `item_qty(:POKEBALL) >= 4`]
+  - [hand over POKEBALL]
+  - **Dry Tide Catcher** _(neutral)_: Four crisp Poké Balls—BACK IN BUSINESS! Take this coin before I dive into that sand-bank!
+  - [quest complete]
+- [else]
+  - **Dry Tide Catcher** _(neutral)_: Still short those 4 Poké Balls? Grab four from any Poké Mart before the dunes go empty!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C14_12, :after)`)
+
+- **Dry Tide Catcher** _(neutral)_: Landed three brand-new species before sunset! Fourth one kicked sand in my eyes and bolted, fair play.
+
+#### A Strong Trunk (`ER_C14_13`)
+
+*Chapter 14 · Jawbone Herder, The Jawbone Ridge (map 780) · rank 1 · 1 points · unlock `badges >= 13`*
+
+Show the herder a Phanpy.
+
+**Quest log steps:** `ask`: Show the herder a Phanpy.
+
+**Reward:** $2250, EXPCANDYXL; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C14_13, :offer)`)
+
+- **Jawbone Herder** _(neutral)_: Packing water casks up Jawbone Ridge wears out full-grown mules in a week, yet desert herders swear tiny Phanpy haul twice their weight grinning!
+- **Jawbone Herder** _(neutral)_: Could you show me a Phanpy so I can see that trunk strength firsthand?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Jawbone Herder** _(neutral)_: Splendid! Bring a Phanpy up to the ridge whenever you've got one rolling along.
+  - > Not now.
+    - **Jawbone Herder** _(neutral)_: Back to slinging twin leather skins across my own shoulders, then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C14_13, :turnin)`)
+
+- [if `party_has(:PHANPY)`]
+  - **Jawbone Herder** _(neutral)_: Lifted my full oak water-cask one-handed like it was a gourd! Unbelievable! Here's your pay!
+  - [quest complete]
+- [else]
+  - **Jawbone Herder** _(neutral)_: No Phanpy yet? Try rocky foothills and dry slopes—they love rolling downhill fast.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C14_13, :after)`)
+
+- **Jawbone Herder** _(neutral)_: Caught a lively Phanpy myself last week. Races me up Jawbone Ridge with two casks strapped on!
+
+#### The Lost Spyglass (`ER_C14_15`)
+
+*Chapter 14 · Camp Lookout, The Bone-Carters' Camp (map 930) · rank 1 · 1 points · unlock `badges >= 13`*
+
+Find the lookout's spyglass in the Darkglass Mine.
+
+**Quest log steps:** `ask`: Find the lookout's spyglass in the Darkglass Mine. · `report`: Bring it back to Camp Lookout.
+
+**Reward:** $2250, EXPCANDYXL; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C14_15, :offer)`)
+
+- **Camp Lookout** _(neutral)_: Was scouting dust-plumes above Darkglass Mine B1F when a rock-slide rattled my ledge—dropped my folding brass spyglass straight down the shaft!
+- **Camp Lookout** _(neutral)_: Can't spot desert squalls or raiders without that lens. Could you search Darkglass Mine B1F?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Camp Lookout** _(neutral)_: Eagle eyes! Check the lower floor of Darkglass Mine—B1F—near the old ore-rails.
+  - > Not now.
+    - **Camp Lookout** _(neutral)_: Guess I'm squinting into glare with cupped palms till then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C14_15, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Camp Lookout** _(neutral)_: Focuses crisp to the horizon! Saved the whole Bone-Carters' perimeter—take your bounty!
+  - [quest complete]
+- [else]
+  - **Camp Lookout** _(neutral)_: No brass spyglass yet? Search down on Darkglass Mine B1F—watch your footing on the dark glass.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C14_15, :after)`)
+
+- **Camp Lookout** _(neutral)_: Spotted a white-out sandstorm three leagues out yesterday. Had every wagon lashed down before the first gust!
+
+**Scene `found`** (event: `pf_quest_run(:ER_C14_15, :found)`)
+
+- *Balanced across the rim of an abandoned ore-cart gleams a collapsible brass spyglass, both glass lenses uncracked.*
+- [quest step: report]
 
 ### The Rite of Reflection
 
@@ -6629,6 +10757,649 @@ Silence the outer Synod bell-wardens so Gravenmoor's Dead Phase spills across th
 **Scene `after`** (event: `pf_quest_run(:RUIN_CT_DEAD_BELLS, :after)`)
 
 - *Whisperer: Not a single bell answered the dusk wind. The Dead Phase is ours now.*
+
+#### A Book for the Tribunal (`ER_C12_1`)
+
+*Chapter 12 · Athenaeum Librarian, Lucent - Athenaeum Quarter (map 340) · rank 1 · 1 points · unlock `badges >= 11`*
+
+Take the librarian's law book to the Tribunal clerk.
+
+**Quest log steps:** `ask`: Take the librarian's law book to the Tribunal clerk. · `report`: Tell Athenaeum Librarian it was delivered.
+
+**Reward:** $1950, EXPCANDYL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C12_1, :offer)`)
+
+- **Athenaeum Librarian** _(neutral)_: Tribunal Ward clerks need Volume Three of Velmoran Precedents before dawn's docket, and my gout won't climb those steps.
+- **Athenaeum Librarian** _(neutral)_: Could you carry this bound statute tome over to the Tribunal Archivist in Lucent's Tribunal Ward?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Athenaeum Librarian** _(neutral)_: Mind the vellum corners! Hand it straight to the Tribunal Archivist in Lucent's Tribunal Ward.
+  - > Not now.
+    - **Athenaeum Librarian** _(neutral)_: Then tomorrow's magistrates shall have to argue from memory—heaven help the defendants.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C12_1, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Athenaeum Librarian** _(neutral)_: Safe in the Tribunal vault? Precision deserves silver—accept your courier stipend!
+  - [quest complete]
+- [else]
+  - **Athenaeum Librarian** _(neutral)_: Still carrying that statute volume? Take it across Lucent to the Tribunal Archivist in Tribunal Ward.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C12_1, :after)`)
+
+- **Athenaeum Librarian** _(neutral)_: The morning hearing settled in twenty minutes flat thanks to page forty-two.
+
+**Scene `handoff`** (event: `pf_quest_run(:ER_C12_1, :handoff)`)
+
+- **Tribunal Archivist** _(neutral)_: Volume Three of Precedents—not even a dog-eared folio! Tell the librarian the docket's saved!
+- [quest step: report]
+
+#### The Lost Lens (`ER_C12_2`)
+
+*Chapter 12 · Mirror City Glazier, The Speculum - Mirror City (map 346) · rank 1 · 1 points · unlock `badges >= 11`*
+
+Find the glazier's lens in the Athenaeum Quarter.
+
+**Quest log steps:** `ask`: Find the glazier's lens in the Athenaeum Quarter. · `report`: Bring it back to Mirror City Glazier.
+
+**Reward:** $1950, EXPCANDYL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C12_2, :offer)`)
+
+- **Mirror City Glazier** _(neutral)_: Stopped by Lucent's Athenaeum Quarter to compare silvering formulas and walked out leaving my hand-ground crystal polishing lens on a bench.
+- **Mirror City Glazier** _(neutral)_: Without that lens every Mirror City pane turns warped. Could you look around the Athenaeum Quarter for it?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Mirror City Glazier** _(neutral)_: Splendid—search Lucent's Athenaeum Quarter; it catches candlelight like clear water.
+  - > Not now.
+    - **Mirror City Glazier** _(neutral)_: Back to squinting at warped silver panes till you pass by again.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C12_2, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Mirror City Glazier** _(neutral)_: Not a scratch across the bevel! Mirror City will gleam sharp as truth again—take your fee!
+  - [quest complete]
+- [else]
+  - **Mirror City Glazier** _(neutral)_: No crystal lens yet? Check the stone ledges and alcoves in Lucent's Athenaeum Quarter.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C12_2, :after)`)
+
+- **Mirror City Glazier** _(neutral)_: Finished a six-foot hall glass yesterday with zero ripple. Best reflection I've ever silvered.
+
+**Scene `found`** (event: `pf_quest_run(:ER_C12_2, :found)`)
+
+- *Resting on a quiet stone sill gleams a hand-ground optical lens, throwing a crisp silver arc across the dust.*
+- [quest step: report]
+
+#### Dark Courtroom (`ER_C12_3`)
+
+*Chapter 12 · Tribunal Lamplighter, Lucent - Tribunal Ward (map 343) · rank 1 · 1 points · unlock `badges >= 11`*
+
+Show the lamplighter an Electric-type Pokémon.
+
+**Quest log steps:** `ask`: Show the lamplighter an Electric-type Pokémon.
+
+**Reward:** $1950, EXPCANDYL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C12_3, :offer)`)
+
+- **Tribunal Lamplighter** _(neutral)_: The arc-lamps over Lucent's Tribunal floor keep dimming mid-verdict, and angry magistrates in pitch-dark wigs are nobody's idea of fun.
+- **Tribunal Lamplighter** _(neutral)_: An Electric-type Pokémon could sense the shorted conduit through the marble. Have you got one?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Tribunal Lamplighter** _(neutral)_: Thank the grid! Bring any Electric-type here before the afternoon docket convenes.
+  - > Not now.
+    - **Tribunal Lamplighter** _(neutral)_: Guess I'm handing out beeswax tapers to twelve furious judges, then.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C12_3, :turnin)`)
+
+- [if `party_has_type(:ELECTRIC)`]
+  - **Tribunal Lamplighter** _(neutral)_: Aha—hairline crack behind the third pillar! Arc-lamps blazed straight back on—here's your pay!
+  - [quest complete]
+- [else]
+  - **Tribunal Lamplighter** _(neutral)_: No Electric-type in your team yet? Bring one by so we can trace this dead wire!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C12_3, :after)`)
+
+- **Tribunal Lamplighter** _(neutral)_: The courtroom glows bright as noon now, and the judges haven't fined a clerk for squinting all week.
+
+#### A Dancing Partner (`ER_C12_5`)
+
+*Chapter 12 · Gate of Veils Dancer, Palace of Glass - Gate of Veils (map 347) · rank 1 · 1 points · unlock `badges >= 11`*
+
+Show the dancer an Oricorio.
+
+**Quest log steps:** `ask`: Show the dancer an Oricorio.
+
+**Reward:** $1950, EXPCANDYL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C12_5, :offer)`)
+
+- **Gate of Veils Dancer** _(neutral)_: They say Oricorio shifts its entire choreography depending on which blossom nectar it sips—my Gate of Veils recital needs that exact spark!
+- **Gate of Veils Dancer** _(neutral)_: Could you show me an Oricorio so I can watch its footwork?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Gate of Veils Dancer** _(neutral)_: Oh, thrilling! Bring an Oricorio right here—I'll clear the flagstones for a spin!
+  - > Not now.
+    - **Gate of Veils Dancer** _(neutral)_: My slippers can wait for the right rhythm. Return whenever you've found one!
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C12_5, :turnin)`)
+
+- [if `party_has(:ORICORIO)`]
+  - **Gate of Veils Dancer** _(neutral)_: That flick of the wrist—that crisp turn on the half-beat! You just saved my whole recital! Take this!
+  - [quest complete]
+- [else]
+  - **Gate of Veils Dancer** _(neutral)_: No Oricorio yet? Keep an eye on flower-lined verges—they follow sweet nectar wherever it blooms.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C12_5, :after)`)
+
+- **Gate of Veils Dancer** _(neutral)_: Debuted my Oricorio cadence beneath the Veil lanterns last night. Even the guards clapped!
+
+#### The Lost Gavel (`ER_C12_12`)
+
+*Chapter 12 · Tribunal Bailiff, Lucent - Tribunal Ward (map 343) · rank 1 · 1 points · unlock `badges >= 11`*
+
+Find the bailiff's gavel in Stormwatch Spire.
+
+**Quest log steps:** `ask`: Find the bailiff's gavel in Stormwatch Spire. · `report`: Bring it back to Tribunal Bailiff.
+
+**Reward:** $1950, EXPCANDYL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C12_12, :offer)`)
+
+- **Tribunal Bailiff** _(neutral)_: A bold thief lifted the Chief Judge's carved gavel off the Lucent bench and dropped it fleeing up Stormwatch Spire 2F!
+- **Tribunal Bailiff** _(neutral)_: Court can't adjourn properly with a candlestick. Could you check Stormwatch Spire 2F for that gavel?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Tribunal Bailiff** _(neutral)_: Justice salutes you! Search Stormwatch Spire 2F—heavy walnut head carved with twin scales.
+  - > Not now.
+    - **Tribunal Bailiff** _(neutral)_: Then His Honour keeps banging a brass inkwell till someone climbs that spire.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C12_12, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Tribunal Bailiff** _(neutral)_: The Chief's gavel—not even scorched by spire lightning! Accept the Tribunal's purse with thanks!
+  - [quest complete]
+- [else]
+  - **Tribunal Bailiff** _(neutral)_: No carved gavel yet? Search the second floor of Stormwatch Spire—2F.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C12_12, :after)`)
+
+- **Tribunal Bailiff** _(neutral)_: His Honour slammed it down so joyfully on the first ruling he split the sound-block clean in half.
+
+**Scene `found`** (event: `pf_quest_run(:ER_C12_12, :found)`)
+
+- *Lying beside a scorched pillar on the spire's second floor is a heavy walnut gavel etched with judicial scales.*
+- [quest step: report]
+
+#### A Dragon to Sculpt (`ER_C12_13`)
+
+*Chapter 12 · Mirror City Sculptor, The Speculum - Mirror City (map 346) · rank 1 · 1 points · unlock `badges >= 11`*
+
+Show the sculptor a Dragon-type Pokémon.
+
+**Quest log steps:** `ask`: Show the sculptor a Dragon-type Pokémon.
+
+**Reward:** $1950, EXPCANDYL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C12_13, :offer)`)
+
+- **Mirror City Sculptor** _(neutral)_: I'm carving a guardian for Mirror City's fountain, and every wing looks stiff because I've never studied a live Dragon-type!
+- **Mirror City Sculptor** _(neutral)_: Have you a Dragon-type Pokémon who'd pose two minutes for my chisel?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Mirror City Sculptor** _(neutral)_: Ah, inspiration! Bring any Dragon-type back to Mirror City whenever you're ready.
+  - > Not now.
+    - **Mirror City Sculptor** _(neutral)_: My marble block won't wander off—return when you've a muse in tow!
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C12_13, :turnin)`)
+
+- [if `party_has_type(:DRAGON)`]
+  - **Mirror City Sculptor** _(neutral)_: The arch of that neck—the proud weight in the shoulders! Now the marble breathes! Take this!
+  - [quest complete]
+- [else]
+  - **Mirror City Sculptor** _(neutral)_: No Dragon-type travelling with you yet? Bring one by so my fountain stops looking like a stone lizard!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C12_13, :after)`)
+
+- **Mirror City Sculptor** _(neutral)_: Unveiled the Mirror City fountain yesterday. Water gleams off those carved scales like liquid silver!
+
+#### A Scroll for the Gate (`ER_C12_16`)
+
+*Chapter 12 · Athenaeum Scribe, Lucent - Athenaeum Quarter (map 340) · rank 1 · 1 points · unlock `badges >= 11`*
+
+Take the scribe's scroll to the Gate of Veils.
+
+**Quest log steps:** `ask`: Take the scribe's scroll to the Gate of Veils. · `report`: Tell Athenaeum Scribe it was delivered.
+
+**Reward:** $1950, EXPCANDYL x3; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C12_16, :offer)`)
+
+- **Athenaeum Scribe** _(neutral)_: Finished copying the twilight passage charter for the pilgrim convoy, and the Gate of Veils won't lift its silver chain without my wet seal.
+- **Athenaeum Scribe** _(neutral)_: Could you carry this charter scroll to the Veil Gatekeeper at the Palace of Glass's Gate of Veils?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Athenaeum Scribe** _(neutral)_: Swift feet! Deliver it straight to the Veil Gatekeeper at the Palace of Glass's Gate of Veils.
+  - > Not now.
+    - **Athenaeum Scribe** _(neutral)_: Then the pilgrims will have to share stories by the outer lanterns a while longer.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C12_16, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Athenaeum Scribe** _(neutral)_: Chains lifted before midnight? You've spared twenty weary travellers a chilly wait—here!
+  - [quest complete]
+- [else]
+  - **Athenaeum Scribe** _(neutral)_: Still holding that passage scroll? Take it to the Veil Gatekeeper at the Gate of Veils.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C12_16, :after)`)
+
+- **Athenaeum Scribe** _(neutral)_: The pilgrim choir sent back a pressed glass-flower in thanks. Best ink I've spent all month.
+
+**Scene `handoff`** (event: `pf_quest_run(:ER_C12_16, :handoff)`)
+
+- **Veil Gatekeeper** _(neutral)_: Athenaeum charter, ribbon unbroken! Lifting the Veil chains right now—tell the scribe well done!
+- [quest step: report]
+
+#### Stung Diggers (`ER_C14_2`)
+
+*Chapter 14 · Gravenmoor Gravedigger, Gravenmoor (map 380) · rank 1 · 1 points · unlock `badges >= 13`*
+
+Bring the gravedigger 4 Paralyze Heals.
+
+**Quest log steps:** `ask`: Bring the gravedigger 4 Paralyze Heals.
+
+**Reward:** $2250, EXPCANDYXL; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C14_2, :offer)`)
+
+- **Gravenmoor Gravedigger** _(neutral)_: Static-sparking wild Pokémon keep skimming over Gravenmoor's headstones and zapping my sexton crew stiff right in the middle of a trench!
+- **Gravenmoor Gravedigger** _(neutral)_: Could you fetch me 4 Paralyze Heals before our spades fall behind schedule?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Gravenmoor Gravedigger** _(neutral)_: Much obliged—four Paralyze Heals, right back here by the yew fence.
+  - > Not now.
+    - **Gravenmoor Gravedigger** _(neutral)_: Nothing stranger than four gravediggers frozen upright like statues, I suppose.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C14_2, :turnin)`)
+
+- [if `item_qty(:PARALYZEHEAL) >= 4`]
+  - [hand over PARALYZEHEAL]
+  - **Gravenmoor Gravedigger** _(neutral)_: Four Paralyze Heals—got my lads' knuckles moving again in ten seconds flat! Here's your pay!
+  - [quest complete]
+- [else]
+  - **Gravenmoor Gravedigger** _(neutral)_: Still looking for those 4 Paralyze Heals? Any Poké Mart keeps 'em stocked near the counter.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C14_2, :after)`)
+
+- **Gravenmoor Gravedigger** _(neutral)_: Wrapped all our spade handles in dry hemp cord too. Not a single frozen digger since!
+
+#### Lilies for the Camp (`ER_C14_4`)
+
+*Chapter 14 · Gravenmoor Undertaker, Gravenmoor (map 380) · rank 1 · 1 points · unlock `badges >= 13`*
+
+Take the undertaker's lilies to the Bone-Carters' Camp.
+
+**Quest log steps:** `ask`: Take the undertaker's lilies to the Bone-Carters' Camp. · `report`: Tell Gravenmoor Undertaker it was delivered.
+
+**Reward:** $2250, EXPCANDYXL; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C14_4, :offer)`)
+
+- **Gravenmoor Undertaker** _(neutral)_: The Bone-Carters lost one of their eldest wagon-masters this morning, and Gravenmoor's white vigil-lilies are the only blooms fit to honour him.
+- **Gravenmoor Undertaker** _(neutral)_: Could you carry this wrapped lily sheaf out to the Camp Elder at the Bone-Carters' Camp?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Gravenmoor Undertaker** _(neutral)_: Handle the stems gently—bring them straight to the Camp Elder at the Bone-Carters' Camp.
+  - > Not now.
+    - **Gravenmoor Undertaker** _(neutral)_: I'll keep their stalks in cool rain-water until another quiet hand passes.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C14_4, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Gravenmoor Undertaker** _(neutral)_: Placed before the pyre in time? Quiet deeds carry the heaviest weight—accept this purse.
+  - [quest complete]
+- [else]
+  - **Gravenmoor Undertaker** _(neutral)_: Still carrying those white lilies? The Camp Elder is waiting out at the Bone-Carters' Camp.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C14_4, :after)`)
+
+- **Gravenmoor Undertaker** _(neutral)_: Heard their burial horn echo softly across the moor at dusk. Good to know the lilies reached him.
+
+**Scene `handoff`** (event: `pf_quest_run(:ER_C14_4, :handoff)`)
+
+- **Camp Elder** _(neutral)_: White Gravenmoor lilies... still cool with dew. Tell the undertaker our fire honours his craft tonight.
+- [quest step: report]
+
+#### The Lost Ring (`ER_C14_5`)
+
+*Chapter 14 · Gravenmoor Widow, Gravenmoor (map 380) · rank 1 · 1 points · unlock `badges >= 13`*
+
+Find the widow's ring on the Dry Tide.
+
+**Quest log steps:** `ask`: Find the widow's ring on the Dry Tide. · `report`: Bring it back to Gravenmoor Widow.
+
+**Reward:** $2250, EXPCANDYXL; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C14_5, :offer)`)
+
+- **Gravenmoor Widow** _(neutral)_: Walked out onto The Dry Tide trying to clear my head, and my thin gold wedding band slipped straight off my cold knuckle into the pale sand.
+- **Gravenmoor Widow** _(neutral)_: It's the last piece of him I still carry. Please—could you search The Dry Tide for it?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Gravenmoor Widow** _(neutral)_: Oh, thank you... look in the pale sand out on The Dry Tide—plain gold, worn thin.
+  - > Not now.
+    - **Gravenmoor Widow** _(neutral)_: I'll wait by the Gravenmoor wall... I haven't the eyes to comb that glare myself.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C14_5, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Gravenmoor Widow** _(neutral)_: His ring... still warm from the sun! Forgive my tears—please take this, you've brought him back to my hand.
+  - [quest complete]
+- [else]
+  - **Gravenmoor Widow** _(neutral)_: No glint of gold yet? Please keep looking across the dry sand out on The Dry Tide.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C14_5, :after)`)
+
+- **Gravenmoor Widow** _(neutral)_: Had the smith tighten the band half a size. Never letting it slip into the sand again.
+
+**Scene `found`** (event: `pf_quest_run(:ER_C14_5, :found)`)
+
+- *Half-cupped in pale, wind-rippled salt sand catches the sun: a plain gold wedding ring, worn satin-thin by decades.*
+- [quest step: report]
+
+#### A Fairy Blessing (`ER_C14_6`)
+
+*Chapter 14 · Downflame Pilgrim, Downflame Road (map 790) · rank 1 · 1 points · unlock `badges >= 13`*
+
+Show the pilgrim a Fairy-type Pokémon.
+
+**Quest log steps:** `ask`: Show the pilgrim a Fairy-type Pokémon.
+
+**Reward:** $2250, EXPCANDYXL; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C14_6, :offer)`)
+
+- **Downflame Pilgrim** _(neutral)_: Trudged forty dusty leagues up Downflame Road chasing old shrine lore—they swear a single brush from a Fairy-type turns a pilgrim's luck bright.
+- **Downflame Pilgrim** _(neutral)_: Have you a Fairy-type Pokémon willing to spare an old walker a blessing?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Downflame Pilgrim** _(neutral)_: Bless your stride! Bring any Fairy-type right here when you've got one close.
+  - > Not now.
+    - **Downflame Pilgrim** _(neutral)_: Even a crooked road teaches patience. Come back whenever your path turns.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C14_6, :turnin)`)
+
+- [if `party_has_type(:FAIRY)`]
+  - **Downflame Pilgrim** _(neutral)_: Warm as hearth-glow against my palm! Swear my aching knees just felt ten years lighter—take this!
+  - [quest complete]
+- [else]
+  - **Downflame Pilgrim** _(neutral)_: No Fairy-type walking with you yet? Bring one by so this tired pilgrim gets a spark of luck!
+
+**Scene `after`** (event: `pf_quest_run(:ER_C14_6, :after)`)
+
+- **Downflame Pilgrim** _(neutral)_: Found a clean silver coin on the steps AND scored the warmest cot at the inn. Fairy luck is real!
+
+#### Poisoned Moor (`ER_C14_7`)
+
+*Chapter 14 · Hindmoor Ranger, Hindmoor (map 781) · rank 1 · 1 points · unlock `badges >= 13`*
+
+Bring the ranger 4 Antidotes.
+
+**Quest log steps:** `ask`: Bring the ranger 4 Antidotes.
+
+**Reward:** $2250, EXPCANDYXL; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C14_7, :offer)`)
+
+- **Hindmoor Ranger** _(neutral)_: Bog-thorns and toxic stingers across Hindmoor have tagged three of my scout teams since dawn, and our trail satchels are scraped clean.
+- **Hindmoor Ranger** _(neutral)_: Could you bring me 4 Antidotes before the twilight sweep rolls out?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Hindmoor Ranger** _(neutral)_: Sharp work! Four Antidotes—I'll hold the moor marker right here.
+  - > Not now.
+    - **Hindmoor Ranger** _(neutral)_: Then we're marching slow and poking every heather tuft with long staves.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C14_7, :turnin)`)
+
+- [if `item_qty(:ANTIDOTE) >= 4`]
+  - [hand over ANTIDOTE]
+  - **Hindmoor Ranger** _(neutral)_: Four Antidotes—every patrol back in full stride! Here's your ranger bounty!
+  - [quest complete]
+- [else]
+  - **Hindmoor Ranger** _(neutral)_: Still hunting those 4 Antidotes? Grab four at any Poké Mart when you swing through town.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C14_7, :after)`)
+
+- **Hindmoor Ranger** _(neutral)_: Issued high-cuff leather gaiters alongside your cures. Not a single poisoned ankle all week!
+
+#### Wool for the Road (`ER_C14_9`)
+
+*Chapter 14 · Hindmoor Shepherd, Hindmoor (map 781) · rank 1 · 1 points · unlock `badges >= 13`*
+
+Take the shepherd's wool to the Downflame Road.
+
+**Quest log steps:** `ask`: Take the shepherd's wool to the Downflame Road. · `report`: Tell Hindmoor Shepherd it was delivered.
+
+**Reward:** $2250, EXPCANDYXL; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C14_9, :offer)`)
+
+- **Hindmoor Shepherd** _(neutral)_: Once dusk hits Downflame Road, that ash-wind cuts through linen. Carded a thick bundle of Hindmoor fleece for the pilgrims.
+- **Hindmoor Shepherd** _(neutral)_: Could you haul this wool bundle over to the Road Pilgrim on Downflame Road?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Hindmoor Shepherd** _(neutral)_: Good heart! Carry it over to the Road Pilgrim along Downflame Road—keeps the chill off.
+  - > Not now.
+    - **Hindmoor Shepherd** _(neutral)_: I'll keep the wool dry under my oilskin till another stout walker passes.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C14_9, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Hindmoor Shepherd** _(neutral)_: Wrapped warm before nightfall? Nothing beats honest wool on a cold road—take your pay!
+  - [quest complete]
+- [else]
+  - **Hindmoor Shepherd** _(neutral)_: Still lugging that warm Hindmoor fleece? Take it over to the Road Pilgrim on Downflame Road.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C14_9, :after)`)
+
+- **Hindmoor Shepherd** _(neutral)_: A passing pilgrim brought down a carved cedar charm from the road shrine. Best barter I've made.
+
+**Scene `handoff`** (event: `pf_quest_run(:ER_C14_9, :handoff)`)
+
+- **Road Pilgrim** _(neutral)_: Thick Hindmoor wool! My fingers were going blue holding my lantern—tell the shepherd peace walk with him!
+- [quest step: report]
+
+#### Bread for Hindmoor (`ER_C14_14`)
+
+*Chapter 14 · Downflame Innkeeper, Downflame Road (map 790) · rank 1 · 1 points · unlock `badges >= 13`*
+
+Take the innkeeper's bread to the Hindmoor ranger.
+
+**Quest log steps:** `ask`: Take the innkeeper's bread to the Hindmoor ranger. · `report`: Tell Downflame Innkeeper it was delivered.
+
+**Reward:** $2250, EXPCANDYXL; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C14_14, :offer)`)
+
+- **Downflame Innkeeper** _(neutral)_: That stubborn Hindmoor Patrol Ranger hasn't set foot in my Downflame inn for four days straight—just marches the bog living off dried berries.
+- **Downflame Innkeeper** _(neutral)_: Pulled a warm rye loaf straight from the hearth. Could you run this bread over to her in Hindmoor?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Downflame Innkeeper** _(neutral)_: Bless you—make sure she eats a slice right in front of you! She's out patrolling Hindmoor.
+  - > Not now.
+    - **Downflame Innkeeper** _(neutral)_: I'll wrap the loaf in linen to stay soft till another kind soul passes.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C14_14, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Downflame Innkeeper** _(neutral)_: She actually promised to sit down for hot supper? Miracle! Take your courier silver!
+  - [quest complete]
+- [else]
+  - **Downflame Innkeeper** _(neutral)_: Still carrying that warm rye loaf? Find the Hindmoor Patrol Ranger over in Hindmoor.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C14_14, :after)`)
+
+- **Downflame Innkeeper** _(neutral)_: She marched in at twilight, ate two bowls of lamb stew, and slept twelve hours straight.
+
+**Scene `handoff`** (event: `pf_quest_run(:ER_C14_14, :handoff)`)
+
+- **Hindmoor Patrol Ranger** _(neutral)_: Warm spiced rye straight from the Downflame hearth? My stomach just surrendered—tell the innkeeper I'm coming for stew!
+- [quest step: report]
+
+#### Voices from the Grave (`ER_C14_16`)
+
+*Chapter 14 · Gravenmoor Medium, Gravenmoor (map 380) · rank 1 · 1 points · unlock `badges >= 13`*
+
+Show the medium a Psychic-type Pokémon.
+
+**Quest log steps:** `ask`: Show the medium a Psychic-type Pokémon.
+
+**Reward:** $2250, EXPCANDYXL; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C14_16, :offer)`)
+
+- **Gravenmoor Medium** _(neutral)_: The twilight bells of Gravenmoor have been whispering with restless grief since the fog rolled in, and my old ears can't parse the words alone.
+- **Gravenmoor Medium** _(neutral)_: Bring a Psychic-type Pokémon so we can listen to what these spirits ask?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Gravenmoor Medium** _(neutral)_: Gentle courage. Bring any Psychic-type back to the churchyard when you can.
+  - > Not now.
+    - **Gravenmoor Medium** _(neutral)_: The dead know how to wait. Return when your mind is clear.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C14_16, :turnin)`)
+
+- [if `party_has_type(:PSYCHIC)`]
+  - **Gravenmoor Medium** _(neutral)_: Ah... no malice at all—only forgotten names asking for a single warm wick. Thank you; take this offering.
+  - [quest complete]
+- [else]
+  - **Gravenmoor Medium** _(neutral)_: No Psychic-type travelling with you yet? Bring one by so we can hear Gravenmoor's whispers.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C14_16, :after)`)
+
+- **Gravenmoor Medium** _(neutral)_: Set seven beeswax tapers along the old stone wall each evening. The moor winds sing softly now.
+
+#### Patching Up (`ER_C15_1`)
+
+*Chapter 15 · Noonless Road Traveller, The Noonless Road (map 800) · rank 1 · 1 points · unlock `badges >= 14`*
+
+Bring the traveller 2 Potions.
+
+**Quest log steps:** `ask`: Bring the traveller 2 Potions.
+
+**Reward:** $2400, EXPCANDYXL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C15_1, :offer)`)
+
+- **Noonless Road Traveller** _(neutral)_: Marched ten leagues on The Noonless Road with no rest-post, and my team's limping on bruised paws with Cogsworth still ahead.
+- **Noonless Road Traveller** _(neutral)_: Could you spare 2 Potions so we can patch up and finish the march?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Noonless Road Traveller** _(neutral)_: You're a true road-friend! Two regular Potions—I'll rest my boots on this mile-stone.
+  - > Not now.
+    - **Noonless Road Traveller** _(neutral)_: No worries—we'll catch our breath in the dust a bit longer.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C15_1, :turnin)`)
+
+- [if `item_qty(:POTION) >= 2`]
+  - [hand over POTION]
+  - **Noonless Road Traveller** _(neutral)_: Two crisp Potions—look at my partner bounce right back! Take this coin for saving our march!
+  - [quest complete]
+- [else]
+  - **Noonless Road Traveller** _(neutral)_: Still looking for those 2 Potions? Grab two from any Poké Mart when you swing past.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C15_1, :after)`)
+
+- **Noonless Road Traveller** _(neutral)_: Rolled into Cogsworth before curfew, dusted our cloaks off, and slept like gears off-shift.
+
+#### Road Wounds (`ER_C15_6`)
+
+*Chapter 15 · Noonless Road Medic, The Noonless Road (map 800) · rank 1 · 1 points · unlock `badges >= 14`*
+
+Bring the medic 4 Super Potions.
+
+**Quest log steps:** `ask`: Bring the medic 4 Super Potions.
+
+**Reward:** $2400, EXPCANDYXL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C15_6, :offer)`)
+
+- **Noonless Road Medic** _(neutral)_: Travellers underestimate The Noonless Road because the sun stays hidden, yet the dry heat drains teams flat before they hit halfway.
+- **Noonless Road Medic** _(neutral)_: Could you bring me 4 Super Potions for my wayside aid kit?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Noonless Road Medic** _(neutral)_: Much appreciated! Four Super Potions—I'll keep the water skins cool right here.
+  - > Not now.
+    - **Noonless Road Medic** _(neutral)_: Keep your own party hydrated out on that stretch, then!
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C15_6, :turnin)`)
+
+- [if `item_qty(:SUPERPOTION) >= 4`]
+  - [hand over SUPERPOTION]
+  - **Noonless Road Medic** _(neutral)_: Four Super Potions—every wilted partner on this road gets a clean second wind! Take your pay!
+  - [quest complete]
+- [else]
+  - **Noonless Road Medic** _(neutral)_: Still hunting those 4 Super Potions? Pick up four from any Poké Mart when you stop in.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C15_6, :after)`)
+
+- **Noonless Road Medic** _(neutral)_: Started handing out woven straw hats alongside your potions. Half as many dizzy Trainers this week!
+
+#### The Lost Beads (`ER_C15_9`)
+
+*Chapter 15 · Noonless Road Pilgrim, The Noonless Road (map 800) · rank 1 · 1 points · unlock `badges >= 14`*
+
+Find the pilgrim's prayer beads in the Barrow Sanctum.
+
+**Quest log steps:** `ask`: Find the pilgrim's prayer beads in the Barrow Sanctum. · `report`: Bring it back to Noonless Road Pilgrim.
+
+**Reward:** $2400, EXPCANDYXL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C15_9, :offer)`)
+
+- **Noonless Road Pilgrim** _(neutral)_: Knelt to light incense inside Barrow Sanctum and somehow stood up leaving my mother's smoothed cedar prayer-beads behind on the cold flagstones.
+- **Noonless Road Pilgrim** _(neutral)_: Can't bear leaving her beads in the dark. Could you search Barrow Sanctum for them?
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Noonless Road Pilgrim** _(neutral)_: Thank you from the heart... look across the flagstones inside Barrow Sanctum.
+  - > Not now.
+    - **Noonless Road Pilgrim** _(neutral)_: I'll stay here keeping vigil until a steady soul can walk back in.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C15_9, :turnin)`)
+
+- [if `quest_step(:SELF) == :report`]
+  - **Noonless Road Pilgrim** _(neutral)_: Mother's beads—not a single knot undone! Keep this purse; you've steadied an old pilgrim's hands.
+  - [quest complete]
+- [else]
+  - **Noonless Road Pilgrim** _(neutral)_: No wooden prayer-beads yet? Check quietly along the stone floor of Barrow Sanctum.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C15_9, :after)`)
+
+- **Noonless Road Pilgrim** _(neutral)_: Tell every bead beside my evening lamp now. Even the Noonless Road feels less lonely.
+
+**Scene `found`** (event: `pf_quest_run(:ER_C15_9, :found)`)
+
+- *Resting in an alcove of Barrow Sanctum lies a strung circle of dark cedar prayer-beads, worn satin-smooth by decades of thumbs.*
+- [quest step: report]
 
 ### The Hall of Petitions
 
@@ -7630,9 +12401,10 @@ Ysolde: "The Glass is mending. Slowly. Things are getting through while it does.
 
 **Scene `resolve`** (event: `pf_quest_run(:PG_UBS, :resolve)`)
 
-- [script]
-- **Ysolde** _(neutral)_: Hold fast — the Cathedral Glass just trembled! Pale tendrils are pulling straight through the Bleed seam — Nihilego!
-- [script]
+- [if `event_mon(:PG_NIHILEGO) != :caught && event_mon(:PG_NIHILEGO) != :joined && event_mon(:PG_NIHILEGO) != :won`]
+  - [script]
+  - **Ysolde** _(neutral)_: Hold fast — the Cathedral Glass just trembled! Pale tendrils are pulling straight through the Bleed seam — Nihilego!
+  - [script]
 - [battle] Nihilego Lv 92
   - on caught:
     - *The resonance settles cleanly — NIHILEGO chose to walk beside you!*
@@ -7641,8 +12413,9 @@ Ysolde: "The Glass is mending. Slowly. Things are getting through while it does.
   - on lost:
     - *It withdraws into the rift — regroup and challenge again whenever you're ready.*
     - [script]
-- **Ysolde** _(surprised)_: Wait — one eleventh rift still shimmers, and Chandelure's flame went warm gold instead of cold! Something bright and curious is peeking out with ink on its claws — Poipole!
-- [script]
+- [if `event_mon(:PG_POIPOLE) != :caught && event_mon(:PG_POIPOLE) != :joined && event_mon(:PG_POIPOLE) != :won`]
+  - **Ysolde** _(surprised)_: Wait — one eleventh rift still shimmers, and Chandelure's flame went warm gold instead of cold! Something bright and curious is peeking out with ink on its claws — Poipole!
+  - [script]
 - [battle] Poipole Lv 92
   - on caught:
     - *The resonance settles cleanly — POIPOLE chose to walk beside you!*
@@ -7679,9 +12452,10 @@ The quarantine's first islands. Edda's ferry runs there now.
 
 **Scene `resolve`** (event: `pf_quest_run(:PG_TAPUS, :resolve)`)
 
-- [se]
-- **Edda** _(surprised)_: East Monolith first — hear that dry thunder crack right off my brass rail? Tapu Koko's come down to test your nerve!
-- [script]
+- [if `event_mon(:PG_TAPUKOKO) != :caught && event_mon(:PG_TAPUKOKO) != :joined && event_mon(:PG_TAPUKOKO) != :won`]
+  - [se]
+  - **Edda** _(surprised)_: East Monolith first — hear that dry thunder crack right off my brass rail? Tapu Koko's come down to test your nerve!
+  - [script]
 - [battle] Tapukoko Lv 92
   - on caught:
     - *The resonance settles cleanly — TAPUKOKO chose to walk beside you!*
@@ -7690,8 +12464,9 @@ The quarantine's first islands. Edda's ferry runs there now.
   - on lost:
     - *It withdraws into the rift — regroup and challenge again whenever you're ready.*
     - [script]
-- **Edda** _(neutral)_: North Monolith — luminous pink scales are drifting clear over the cliffside! Keep your footing against Tapu Lele!
-- [script]
+- [if `event_mon(:PG_TAPULELE) != :caught && event_mon(:PG_TAPULELE) != :joined && event_mon(:PG_TAPULELE) != :won`]
+  - **Edda** _(neutral)_: North Monolith — luminous pink scales are drifting clear over the cliffside! Keep your footing against Tapu Lele!
+  - [script]
 - [battle] Tapulele Lv 92
   - on caught:
     - *The resonance settles cleanly — TAPULELE chose to walk beside you!*
@@ -7700,8 +12475,9 @@ The quarantine's first islands. Edda's ferry runs there now.
   - on lost:
     - *It withdraws into the rift — regroup and challenge again whenever you're ready.*
     - [script]
-- **Edda** _(happy)_: South Monolith — feel the whole cove thump under your boots? That wooden bell's Tapu Bulu waking the grove!
-- [script]
+- [if `event_mon(:PG_TAPUBULU) != :caught && event_mon(:PG_TAPUBULU) != :joined && event_mon(:PG_TAPUBULU) != :won`]
+  - **Edda** _(happy)_: South Monolith — feel the whole cove thump under your boots? That wooden bell's Tapu Bulu waking the grove!
+  - [script]
 - [battle] Tapubulu Lv 92
   - on caught:
     - *The resonance settles cleanly — TAPUBULU chose to walk beside you!*
@@ -7710,9 +12486,10 @@ The quarantine's first islands. Edda's ferry runs there now.
   - on lost:
     - *It withdraws into the rift — regroup and challenge again whenever you're ready.*
     - [script]
-- [se]
-- **Edda** _(neutral)_: West Monolith, last watch — silver sea-mist curling right off the tide pools, same way the Lapras sang in Hallow Strait. Tapu Fini rises!
-- [script]
+- [if `event_mon(:PG_TAPUFINI) != :caught && event_mon(:PG_TAPUFINI) != :joined && event_mon(:PG_TAPUFINI) != :won`]
+  - [se]
+  - **Edda** _(neutral)_: West Monolith, last watch — silver sea-mist curling right off the tide pools, same way the Lapras sang in Hallow Strait. Tapu Fini rises!
+  - [script]
 - [battle] Tapufini Lv 92
   - on caught:
     - *The resonance settles cleanly — TAPUFINI chose to walk beside you!*
@@ -7752,8 +12529,9 @@ The Gilded King's four curses, buried in four kingdoms' shrines under sixteen st
 
 **Scene `resolve`** (event: `pf_quest_run(:PG_RUIN_QUARTET, :resolve)`)
 
-- **Sahar** _(neutral)_: First shrine — Elowen's mossy tablets are clattering awake in the roots. Hold your ground against Wo-Chien!
-- [script]
+- [if `event_mon(:PG_WOCHIEN) != :caught && event_mon(:PG_WOCHIEN) != :joined && event_mon(:PG_WOCHIEN) != :won`]
+  - **Sahar** _(neutral)_: First shrine — Elowen's mossy tablets are clattering awake in the roots. Hold your ground against Wo-Chien!
+  - [script]
 - [battle] Wochien Lv 93
   - on caught:
     - *The resonance settles cleanly — WOCHIEN chose to walk beside you!*
@@ -7762,9 +12540,10 @@ The Gilded King's four curses, buried in four kingdoms' shrines under sixteen st
   - on lost:
     - *It withdraws into the rift — regroup and challenge again whenever you're ready.*
     - [script]
-- [se]
-- **Celestine** _(sad)_: Second shrine — a blade of Isenmar's old bitterness leaps white across the glacier. Answer Chien-Pao cleanly!
-- [script]
+- [if `event_mon(:PG_CHIENPAO) != :caught && event_mon(:PG_CHIENPAO) != :joined && event_mon(:PG_CHIENPAO) != :won`]
+  - [se]
+  - **Celestine** _(sad)_: Second shrine — a blade of Isenmar's old bitterness leaps white across the glacier. Answer Chien-Pao cleanly!
+  - [script]
 - [battle] Chienpao Lv 93
   - on caught:
     - *The resonance settles cleanly — CHIENPAO chose to walk beside you!*
@@ -7773,8 +12552,9 @@ The Gilded King's four curses, buried in four kingdoms' shrines under sixteen st
   - on lost:
     - *It withdraws into the rift — regroup and challenge again whenever you're ready.*
     - [script]
-- **Sahar** _(deadpan)_: Third shrine — Ossaria's buried bronze vessel groans under the sand. Knock politely, then brace for Ting-Lu!
-- [script]
+- [if `event_mon(:PG_TINGLU) != :caught && event_mon(:PG_TINGLU) != :joined && event_mon(:PG_TINGLU) != :won`]
+  - **Sahar** _(deadpan)_: Third shrine — Ossaria's buried bronze vessel groans under the sand. Knock politely, then brace for Ting-Lu!
+  - [script]
 - [battle] Tinglu Lv 93
   - on caught:
     - *The resonance settles cleanly — TINGLU chose to walk beside you!*
@@ -7783,8 +12563,9 @@ The Gilded King's four curses, buried in four kingdoms' shrines under sixteen st
   - on lost:
     - *It withdraws into the rift — regroup and challenge again whenever you're ready.*
     - [script]
-- **Celestine** _(surprised)_: Fourth shrine — Ashkaar's four lacquered beads ignite blue! Sing true against Chi-Yu's jealousy!
-- [script]
+- [if `event_mon(:PG_CHIYU) != :caught && event_mon(:PG_CHIYU) != :joined && event_mon(:PG_CHIYU) != :won`]
+  - **Celestine** _(surprised)_: Fourth shrine — Ashkaar's four lacquered beads ignite blue! Sing true against Chi-Yu's jealousy!
+  - [script]
 - [battle] Chiyu Lv 93
   - on caught:
     - *The resonance settles cleanly — CHIYU chose to walk beside you!*
@@ -7821,9 +12602,10 @@ Where the Bleed made echoes of the past and the future.
 
 **Scene `resolve`** (event: `pf_quest_run(:PG_PARADOX, :resolve)`)
 
-- [se]
-- **Larch** _(shocked)_: Good heavens — look at the crater water parting under clawed feet! A primordial echo walking straight across the tide — Walking Wake!
-- [script]
+- [if `event_mon(:PG_WALKINGWAKE) != :caught && event_mon(:PG_WALKINGWAKE) != :joined && event_mon(:PG_WALKINGWAKE) != :won`]
+  - [se]
+  - **Larch** _(shocked)_: Good heavens — look at the crater water parting under clawed feet! A primordial echo walking straight across the tide — Walking Wake!
+  - [script]
 - [battle] Walkingwake Lv 94
   - on caught:
     - *The resonance settles cleanly — WALKINGWAKE chose to walk beside you!*
@@ -7832,9 +12614,10 @@ Where the Bleed made echoes of the past and the future.
   - on lost:
     - *It withdraws into the rift — regroup and challenge again whenever you're ready.*
     - [script]
-- [se]
-- **Larch** _(surprised)_: And answering from the far future — clean plasma blades humming without a trace of Meridian's ugly static! Steady now — Iron Leaves!
-- [script]
+- [if `event_mon(:PG_IRONLEAVES) != :caught && event_mon(:PG_IRONLEAVES) != :joined && event_mon(:PG_IRONLEAVES) != :won`]
+  - [se]
+  - **Larch** _(surprised)_: And answering from the far future — clean plasma blades humming without a trace of Meridian's ugly static! Steady now — Iron Leaves!
+  - [script]
 - [battle] Ironleaves Lv 94
   - on caught:
     - *The resonance settles cleanly — IRONLEAVES chose to walk beside you!*
@@ -8002,9 +12785,10 @@ Zekrom over Zenith. Reshiram chose Sigrun, so Sigrun tests you first.
 
 **Scene `resolve`** (event: `pf_quest_run(:PG_TAO_TRIO, :resolve)`)
 
-- [se]
-- **Rook** _(happy)_: Spire roof first — Rotom's hair would be standing up if it had any! Show Zekrom what your ideals look like without a single Lattice chain!
-- [script]
+- [if `event_mon(:PG_ZEKROM) != :caught && event_mon(:PG_ZEKROM) != :joined && event_mon(:PG_ZEKROM) != :won`]
+  - [se]
+  - **Rook** _(happy)_: Spire roof first — Rotom's hair would be standing up if it had any! Show Zekrom what your ideals look like without a single Lattice chain!
+  - [script]
 - [battle] Zekrom Lv 95
   - on caught:
     - *The resonance settles cleanly — ZEKROM chose to walk beside you!*
@@ -8013,9 +12797,10 @@ Zekrom over Zenith. Reshiram chose Sigrun, so Sigrun tests you first.
   - on lost:
     - *It withdraws into the rift — regroup and challenge again whenever you're ready.*
     - [script]
-- [script]
-- **Sigrun** _(neutral)_: Wyrmscar basalt — Salamence just tucked its wings and bowed. Speak true and stand your ground as Reshiram spreads its white wings!
-- [script]
+- [if `event_mon(:PG_RESHIRAM) != :caught && event_mon(:PG_RESHIRAM) != :joined && event_mon(:PG_RESHIRAM) != :won`]
+  - [script]
+  - **Sigrun** _(neutral)_: Wyrmscar basalt — Salamence just tucked its wings and bowed. Speak true and stand your ground as Reshiram spreads its white wings!
+  - [script]
 - [battle] Reshiram Lv 95
   - on caught:
     - *The resonance settles cleanly — RESHIRAM chose to walk beside you!*
@@ -8024,9 +12809,10 @@ Zekrom over Zenith. Reshiram chose Sigrun, so Sigrun tests you first.
   - on lost:
     - *It withdraws into the rift — regroup and challenge again whenever you're ready.*
     - [script]
-- [se]
-- **Sigrun** _(sad)_: Frostfang core... rime's creeping over my boots. Here waits the hollow third that lost both halves — Kyurem!
-- [script]
+- [if `event_mon(:PG_KYUREM) != :caught && event_mon(:PG_KYUREM) != :joined && event_mon(:PG_KYUREM) != :won`]
+  - [se]
+  - **Sigrun** _(sad)_: Frostfang core... rime's creeping over my boots. Here waits the hollow third that lost both halves — Kyurem!
+  - [script]
 - [battle] Kyurem Lv 98
   - on caught:
     - *The resonance settles cleanly — KYUREM chose to walk beside you!*
@@ -8063,9 +12849,10 @@ Dask: "The wound in its side. It never closed. Go and see it. Don't look back on
 
 **Scene `resolve`** (event: `pf_quest_run(:PG_GIRATINA, :resolve)`)
 
-- [se]
-- **Dask** _(neutral)_: Gravity has turned sideways — step forward with both eyes ahead! Giratina Origin uncoils across the last wound!
-- [script]
+- [if `event_mon(:PG_GIRATINA) != :caught && event_mon(:PG_GIRATINA) != :joined && event_mon(:PG_GIRATINA) != :won`]
+  - [se]
+  - **Dask** _(neutral)_: Gravity has turned sideways — step forward with both eyes ahead! Giratina Origin uncoils across the last wound!
+  - [script]
 - [battle] Giratina Lv 98
   - on caught:
     - *The resonance settles cleanly — GIRATINA chose to walk beside you!*
@@ -8103,9 +12890,10 @@ The Cell on the plinth, and every other Cell in Velmora.
 
 **Scene `resolve`** (event: `pf_quest_run(:PG_ZYGARDE, :resolve)`)
 
-- [se]
-- **Ilsa** _(surprised)_: Every Cell answered at once — green light pouring straight across the flagstones! Zygarde Complete rises to meet you!
-- [script]
+- [if `event_mon(:PG_ZYGARDE) != :caught && event_mon(:PG_ZYGARDE) != :joined && event_mon(:PG_ZYGARDE) != :won`]
+  - [se]
+  - **Ilsa** _(surprised)_: Every Cell answered at once — green light pouring straight across the flagstones! Zygarde Complete rises to meet you!
+  - [script]
 - [battle] Zygarde Lv 98 (POWERCONSTRUCT)
   - on caught:
     - *The resonance settles cleanly — ZYGARDE chose to walk beside you!*
@@ -8142,9 +12930,10 @@ Three sets of things that were never Velmora's: Creation and Life, Light and Cro
 
 **Scene `resolve`** (event: `pf_quest_run(:PG_BOX_LEGENDS, :resolve)`)
 
-- [se]
-- **Larch** _(surprised)_: First anomaly — every crystal pendulum in the cavern just froze mid-swing! Steady your breath before Dialga!
-- [script]
+- [if `event_mon(:PG_DIALGA) != :caught && event_mon(:PG_DIALGA) != :joined && event_mon(:PG_DIALGA) != :won`]
+  - [se]
+  - **Larch** _(surprised)_: First anomaly — every crystal pendulum in the cavern just froze mid-swing! Steady your breath before Dialga!
+  - [script]
 - [battle] Dialga Lv 98
   - on caught:
     - *The resonance settles cleanly — DIALGA chose to walk beside you!*
@@ -8153,9 +12942,10 @@ Three sets of things that were never Velmora's: Creation and Life, Light and Cro
   - on lost:
     - *It withdraws into the rift — regroup and challenge again whenever you're ready.*
     - [script]
-- [se]
-- **Larch** _(surprised)_: Second anomaly — the horizon folded inward like wet parchment over the tide! Stand firm against Palkia!
-- [script]
+- [if `event_mon(:PG_PALKIA) != :caught && event_mon(:PG_PALKIA) != :joined && event_mon(:PG_PALKIA) != :won`]
+  - [se]
+  - **Larch** _(surprised)_: Second anomaly — the horizon folded inward like wet parchment over the tide! Stand firm against Palkia!
+  - [script]
 - [battle] Palkia Lv 98
   - on caught:
     - *The resonance settles cleanly — PALKIA chose to walk beside you!*
@@ -8164,9 +12954,10 @@ Three sets of things that were never Velmora's: Creation and Life, Light and Cro
   - on lost:
     - *It withdraws into the rift — regroup and challenge again whenever you're ready.*
     - [script]
-- [se]
-- **Larch** _(sad)_: Final anomaly — poor thing's drinking every stray beam off the altar out of pure hunger. Answer Necrozma with honest light!
-- [script]
+- [if `event_mon(:PG_NECROZMA) != :caught && event_mon(:PG_NECROZMA) != :joined && event_mon(:PG_NECROZMA) != :won`]
+  - [se]
+  - **Larch** _(sad)_: Final anomaly — poor thing's drinking every stray beam off the altar out of pure hunger. Answer Necrozma with honest light!
+  - [script]
 - [battle] Necrozma Lv 98
   - on caught:
     - *The resonance settles cleanly — NECROZMA chose to walk beside you!*
@@ -8206,10 +12997,11 @@ On the Ring where Valen held it, the eighteen Wardens kneel at the pylons again,
 
 **Scene `resolve`** (event: `pf_quest_run(:PG_ARCEUS, :resolve)`)
 
-- [se]
-- [script]
-- **Ilsa** _(happy)_: Every pylon just answered in pure harmony — zero static, zero fear! Arceus descends onto the Prism Arena to test the Champion of Velmora!
-- [script]
+- [if `event_mon(:PG_ARCEUS) != :caught && event_mon(:PG_ARCEUS) != :joined && event_mon(:PG_ARCEUS) != :won`]
+  - [se]
+  - [script]
+  - **Ilsa** _(happy)_: Every pylon just answered in pure harmony — zero static, zero fear! Arceus descends onto the Prism Arena to test the Champion of Velmora!
+  - [script]
 - [battle] Arceus Lv 100
   - on caught:
     - *The resonance settles cleanly — ARCEUS chose to walk beside you!*
@@ -8227,3 +13019,133 @@ On the Ring where Valen held it, the eighteen Wardens kneel at the pylons again,
 **Scene `after`** (event: `pf_quest_run(:PG_ARCEUS, :after)`)
 
 - **Kaito** _(happy)_: Eighteen empty pylons, one open sky, and your footing never shook once. Proud to call you Champion, \PN.
+
+#### Episode 1: The Open Harbor (`PG_EP1`)
+
+*Chapter 22 · Dorian,  (map 491) · rank 1 · 3 points · unlock `switch(160) && switch(270) && !switch(265)`*
+
+Dorian has opened Crownhaven's opera without a censor for the first time. He's kept you a seat.
+
+**Quest log steps:** `s1`: Dorian has opened Crownhaven's opera without a censor for the first time. He's kept you a seat. · `s2`: Elowen's three border stones have been humming since dawn. Juno is on the lane. · `s3`: Someone drilled the border stones and went on to the Bride Grove. Follow the brass shavings. · `s4`: Black mochi is seeping up under the Moon Market. Corvin and Nyx are in the Underveil. · `s5`: Captain Astrid sails for Breakwater Reach, in the Outer Shatter. Meet her at Ferrow's pier. · `s6`: Professor Larch is unpacking on Breakwater Reach's terrace.
+
+**Reward:** $20000, BOTTLECAP x2; +3 pts. **Touches:** [:POSTGAME].
+
+#### Episode 2: Braille & Mirrors (`PG_EP2`)
+
+*Chapter 22 · Mila,  (map 788) · rank 1 · 3 points · unlock `switch(160) && switch(270) && !switch(265)`*
+
+The Braille at Stonesleep is warm to the touch. Mila and Sahar are in the nave.
+
+**Quest log steps:** `s1`: The Braille at Stonesleep is warm to the touch. Mila and Sahar are in the nave. · `s2`: Fresh copper wire runs on from Stonesleep. Calista is after the other titans. · `s3`: Two younger titans, one of thunder and one of fang, keep the last vault shut. Start with Mentor Tove. · `s4`: The three mirror lakes have stopped reflecting the sky. Ilsa is waiting by the water in Lucent. · `s5`: Cross the Shatterglass Causeway, north out of Breakwater Reach. · `s6`: Someone in an obsidian cloak is standing on the causeway's north bridge.
+
+**Reward:** $20000, ABILITYCAPSULE, BOTTLECAP x2; +3 pts. **Touches:** [:POSTGAME].
+
+#### Episode 3: Null & Iron Scrolls (`PG_EP3`)
+
+*Chapter 22 · Roman,  (map 699) · rank 1 · 3 points · unlock `switch(160) && switch(270) && !switch(265)`*
+
+The bulkhead at the old Black Site has blown. Roman and Maren are going in.
+
+**Quest log steps:** `s1`: The bulkhead at the old Black Site has blown. Roman and Maren are going in. · `s2`: Quorum demolition is coming through the Black Site's archive wall. · `s3`: Kaito has opened the Iron Pit: five rounds, one after another. · `s4`: Three horned silhouettes went down the old mine shafts. Kaito and Juno have marked where. · `s5`: Dax is back at the Iron Pit's archive wing, with a crew. Roman wants you beside him. · `s6`: Maren wants everyone at Driftwood Bastion. The clues fit together.
+
+**Reward:** $25000, PPMAX x2, BOTTLECAP x3; +3 pts. **Touches:** [:POSTGAME].
+
+#### Episode 4: Wings Over Hallow Strait (`PG_EP4`)
+
+*Chapter 22 · Odessa,  (map 900) · rank 1 · 3 points · unlock `switch(160) && switch(270) && !switch(265)`*
+
+Three winged gales have broken out over the peaks. Odessa has their bearings.
+
+**Quest log steps:** `s1`: Three winged gales have broken out over the peaks. Odessa has their bearings. · `s2`: A Quorum siphon barge lies at anchor in Hallow Strait. Astrid is going to board it. · `s3`: Marisol knows where the Eon pair and Manaphy are sheltering: Tide-Vault Shoals, and the strait. · `s4`: The water churned white between the reef bridges. Kellen is down there. · `s5`: Kellen has ringed Shardfall's four altars. Stand before each Guardian first. · `s6`: Kellen's flagship has dropped anchor off Shardfall. Marisol won't let you go alone.
+
+**Reward:** $25000, ABILITYPATCH; +3 pts. **Touches:** [:POSTGAME].
+
+#### Episode 5: Canopy & Moon (`PG_EP5`)
+
+*Chapter 22 · Ysolde,  (map 768) · rank 1 · 3 points · unlock `switch(160) && switch(270) && !switch(265)`*
+
+Half the Dreaming Quarter hasn't woken since midnight. Find Ysolde.
+
+**Quest log steps:** `s1`: Half the Dreaming Quarter hasn't woken since midnight. Find Ysolde. · `s2`: Someone was laughing in the Dreaming Quarter's square. It wasn't a dream. · `s3`: Something is mending the Gloamwood. Celestine is under the silver canopy. · `s4`: Rings are opening out of thin air in the Moon Market. Nyx and Corvin want a word. · `s5`: Mireya has walked into the Gloamwood alone. · `s6`: Chief Haru and Mina have found an old harvest crown stirring in the Hoarwood.
+
+**Reward:** $30000, GOLDBOTTLECAP; +3 pts. **Touches:** [:POSTGAME].
+
+#### Episode 6: Tempest & Ember (`PG_EP6`)
+
+*Chapter 22 · Rook,  (map 742) · rank 1 · 3 points · unlock `switch(160) && switch(270) && !switch(265)`*
+
+Three beasts are running the Static Tunnels, the Undersands road and Lake Rime. Rook and Anja are at Mirror Mere.
+
+**Quest log steps:** `s1`: Three beasts are running the Static Tunnels, the Undersands road and Lake Rime. Rook and Anja are at Mirror Mere. · `s2`: Quorum ice-breakers have rammed the shelf at the Whalebone Vault. · `s3`: Drills have gone through Cinderhorn's vent wall. Brann says to pack heat-gloves. · `s4`: Dust is climbing out of the Undersands. Dax is trying to wake what sleeps under them. · `s5`: Sea and earth woke on one day. Sigrun is waiting on the summit at Skyreach. · `s6`: Arch-Auditor Falk is standing on Ashen Atoll's obsidian bridge. He asked for you by name. · `s7`: Four disaster seals cracked, one in each of four kingdoms. Settle them before they spread.
+
+**Reward:** $30000, ABILITYPATCH, PPMAX x3; +3 pts. **Touches:** [:POSTGAME].
+
+#### Episode 7: Truth, Ideals & Starfall (`PG_EP7`)
+
+*Chapter 22 · Tamsin,  (map 973) · rank 1 · 3 points · unlock `switch(160) && switch(270) && !switch(265)`*
+
+Five of the Wardens have each found something quiet. Tamsin and Bastian have the list, at Driftwood Bastion.
+
+**Quest log steps:** `s1`: Five of the Wardens have each found something quiet. Tamsin and Bastian have the list, at Driftwood Bastion. · `s2`: Black lightning and white fire over Stormwatch. Rook and Sigrun are already on the roof. · `s3`: One last Quorum officer is holding Stormwatch's roof: Dax. · `s4`: Climb Starfall Observatory, north of Driftwood Bastion, and line up its three lenses. · `s5`: Seven rifts hang over the Observatory's lenses. Steady them one by one. · `s6`: Mireya is on the astrolabe ring. She has a question, and only one way to ask it. · `s7`: Professor Larch wants to see you on Breakwater Reach before anyone goes near the Vault.
+
+**Reward:** $40000, GOLDBOTTLECAP, BEASTBALL x10; +3 pts. **Touches:** [:POSTGAME].
+
+#### Episode 8: The Unfiled Vault (`PG_EP8`)
+
+*Chapter 22 · Harlan,  (map 491) · rank 1 · 3 points · unlock `switch(160) && switch(270) && !switch(265)`*
+
+Orin Vey has asked for a parole hearing. Harlan is holding it at Crownhaven.
+
+**Quest log steps:** `s1`: Orin Vey has asked for a parole hearing. Harlan is holding it at Crownhaven. · `s2`: The Unfiled Vault, under Ashen Atoll's north blast-door. Kellen and Calista hold the first chamber. · `s3`: The Vault's second chamber: Dax, and the Chief Guard. Mireya walks it with you. · `s4`: Falk's core has torn a way through to Antumbra. Something is looking back out of it. · `s5`: The Vault's third chamber. Falk is at the console. · `s6`: Four Cores have to sing before Crownhaven's terrace is answered. Harlan and Mina are keeping watch.
+
+**Reward:** $40000, ABILITYPATCH, GOLDBOTTLECAP; +3 pts. **Touches:** [:POSTGAME].
+
+#### Episode 9: The Nineteenth Dais (`PG_EP9`)
+
+*Chapter 22 · Reid,  (map 491) · rank 1 · 3 points · unlock `switch(160) && switch(270) && !switch(265)`*
+
+The Champion Defence: five challengers at the Prism Arena, one after another.
+
+**Quest log steps:** `s1`: The Champion Defence: five challengers at the Prism Arena, one after another. · `s2`: Three of Falk's auditors have locked the sky-bridge north of Starfall. · `s3`: The Nineteenth Dais. Every Warden in Velmora is on the outer ring. · `s4`: Falk stands under the black spire with the Null-Crown. · `s5`: Step onto the golden sunburst. It came down of its own free will. · `s6`: Sunset at Ferrow's Landing. Everyone is on the pier.
+
+**Reward:** $100000, GOLDBOTTLECAP x2; +3 pts. **Touches:** [:POSTGAME].
+
+#### The Living Atlas (`PG_CHAIN_ATLAS`)
+
+*Chapter 22 · Professor Larch,  (map 970) · rank 1 · 3 points · unlock `switch(160) && switch(270) && !switch(265)`*
+
+Fill 150 pages of the Living Atlas, then see Professor Larch on Breakwater Reach.
+
+**Quest log steps:** `p1`: Fill 150 pages of the Living Atlas, then see Professor Larch on Breakwater Reach. · `p2`: Fill 300 pages of the Living Atlas. · `p3`: Fill 500 pages of the Living Atlas. · `p4`: Fill all 900 pages of the Living Atlas.
+
+**Reward:** +3 pts. **Touches:** [:POSTGAME].
+
+#### The Unfiled Ledger (`PG_CHAIN_LEDGER`)
+
+*Chapter 22 · Broker Maren,  (map 973) · rank 1 · 3 points · unlock `switch(160) && switch(270) && !switch(265)`*
+
+Falk's first siphon cache is humming under Lumen's Lowlight. Break it.
+
+**Quest log steps:** `p1`: Falk's first siphon cache is humming under Lumen's Lowlight. Break it. · `p2`: The second cache is anchored under the coral at Tide-Vault Shoals. Sink it. · `p3`: The third taps the furnaces in the old Slag-Vault. Shut it down. · `p4`: The Master Relay is on Ashen Atoll's west shelf. Without it, Falk's Null-Crown loses a barrier.
+
+**Reward:** +3 pts. **Touches:** [:POSTGAME].
+
+#### The Seven Hearths (`PG_CHAIN_HEARTHS`)
+
+*Chapter 22 · Marisol,  (map 140) · rank 1 · 3 points · unlock `switch(160) && switch(270) && !switch(265)`*
+
+Saltmere's breakwater crew needs three lengths of salvaged timber.
+
+**Quest log steps:** `p1`: Saltmere's breakwater crew needs three lengths of salvaged timber. · `p2`: Mirefen's clinic needs three bundles of bog-herbs. · `p3`: Three jammed valves are choking Duneholt's east well. · `p4`: Four invitations to the gala at Crownhaven's opera.
+
+**Reward:** +3 pts. **Touches:** [:POSTGAME].
+
+#### The Quiet Vigil (`PG_CHAIN_VIGIL`)
+
+*Chapter 22 · Harlan,  (map 970) · rank 1 · 3 points · unlock `switch(160) && switch(270) && !switch(265)`*
+
+The first Zygarde Core: the cliff road by Breakwater Reach.
+
+**Quest log steps:** `p1`: The first Zygarde Core: the cliff road by Breakwater Reach. · `p2`: The second Core: the basalt arches of the Ironway. · `p3`: The third Core: the roots of the Gloamwood. · `p4`: The fourth Core: Crownhaven's open terrace.
+
+**Reward:** +3 pts. **Touches:** [:POSTGAME].

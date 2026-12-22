@@ -30,7 +30,8 @@ placed or not.
 **Two against one.** In #6, #9 and #18 the player has a partner, and the Quorum has one trainer. Each partner brings
 three Pokémon (version 61: Roman, Marisol, Mireya), so the Quorum's six face six, not twelve. With Roman's Festival
 six beside them, prepared teams won #6 93% of the time. In #17, Reid brings his own three (version 98) against
-Kellen's three and Calista's three. Until Gemini gives #18's Chief Guard a team, Dax fights #18 alone with six.
+Kellen's three and Calista's three. #7's Auditor Squad is Mercer and Varro from Gemini's roster, three each, with Captain
+Astrid (three) beside the player. #18 is Dax with three and the Vault's Chief Guard, Rennick, with three.
 
 ## Win rates
 
@@ -44,6 +45,7 @@ Standard, 5 seeds per starter (15 fights per cell, about ±13 points). The playe
 | 4 | Mireya (Glass Dunes; Dragapult 94) | 0% | 27% |
 | 5 | Dax (Glitch; Magnezone 94) | 7% | 67% |
 | 6 | Dax vs PC + Roman (Factory; Excadrill 95) | 13% | 53% |
+| 7 | Mercer and Varro vs PC + Astrid (Water Surface; Pelipper and Archaludon 95, 2 bars each) | 0% | 13% |
 | 8 | Kellen (Underwater; Palafin 95) | 0% | 0% |
 | 9 | Kellen vs PC + Marisol (Stormfront; Iron Bundle 96) | 0% | 13% |
 | 10 | Calista (Mindscape; Mega Gardevoir 96) | 0% | 7% |
@@ -54,7 +56,7 @@ Standard, 5 seeds per starter (15 fights per cell, about ±13 points). The playe
 | 15 | Dax (Stormfront; Mega Aggron 97) | 0% | 13% |
 | 16 | Mireya (Starlight; Mega Salamence 98, 3 bars) | 0% | 0% |
 | 17 | Kellen and Calista vs PC + Reid (Factory; 3 bars each) | 0% | 0% |
-| 18 | Dax vs PC + Mireya (Neon Grid; Mega Tyranitar 99, 3 bars) | 0% | 0% |
+| 18 | Dax and Rennick vs PC + Mireya (Neon Grid; Mega Tyranitar 99, 3 bars; Metagross 99, 2 bars) | 0% | 0% |
 | 19 | Falk (Glitch; Silvally 99, 3 bars) | 0% | 13% |
 | 20 | Falk, the last (Prism Arena; Mega Metagross 100, 4 bars) | 0% | 0% |
 
@@ -69,12 +71,42 @@ Sharpedo's Speed Boost and Life Orb Close Combat cleans up. It's the fight where
 Grass. Dax's #5 started at 87%: the prepared team's Garchomp and Houndoom had nothing to fear. Arctozolt (Bolt Beak,
 Icicle Crash, Blizzard, with a Scarf) and an Air Balloon on Magnezone bring it to 67%.
 
+## The story trainers (the roster's 96)
+
+`tools/content/postgame_trainers.py` writes them, all version 62 (Hard 162, Casual 262): six Pokémon each, the roster's
+own first and the rest filled in, with sets the game already uses. Levels climb from 92 to 99. The Champion Defence's five
+rounds are the Festival's teams at 98–100. Nine more fights that the roster doesn't have sit beside them: the four siphon
+caches' guards, Larch's exhibition, and four Pavilion Bosses.
+
+A sample of twenty, Standard, 15 fights a cell:
+
+| Trainer | Typical | Prepared |
+|---|---|---|
+| 1 Mireille (1.1) | 0% | 80% |
+| 5 Briar (1.2) | 33% | 100% |
+| 10 Varro (1.5) | 13% | 87% |
+| 17 Draven (2.3) | 0% | 93% |
+| 21 Mercer (2.5) | 0% | 60% |
+| 29 Sato & Ren (3.3, double) | 7% | 93% |
+| 33 Bram (3.5) | 7% | 80% |
+| 43 Vespera (4.3, Underwater) | 0% | 13% |
+| 54 Caspian (5.5) | 0% | 33% |
+| 62 Ignis (6.6) | 7% | 67% |
+| 74 Draco (7.4) | 0% | 67% |
+| 75 Lyris & Castor (7.4, double) | 0% | 13% |
+| 78 Sterling (8.1) | 7% | 47% |
+| 88 Rennick (8.3) | 0% | 87% |
+| 89 Reid (9.1) | 7% | 40% |
+| 90 Tessa (9.1) | 7% | 80% |
+| 91 Mila (9.1) | 0% | 93% |
+| 92 Roman (9.1) | 0% | 60% |
+| 93 Harlan (9.1) | 0% | 33% |
+| 96 Halden (9.2) | 0% | 87% |
+
+A trainer on the road should be beatable by a team that came ready, and is: about two in three. A team that wandered in
+loses to nearly all of them. I left them as they are.
+
 ## For Gemini
 
-1. **Placement.** A fight is `TrainerBattle.start(:QUORUM_DAX, "Dax", v)` with the version from the table above
-   (Core picks Hard and Casual). The doubles add `setBattleRule("double")` and
-   `pbRegisterPartner(:RIVAL_ROMAN, "Roman", 61)` (or Marisol 61, Mireya 61, Reid 98) before the start and
-   `pbDeregisterPartner` after it.
-2. **#7, the Auditor Squad,** and **#18's Chief Guard** need names and classes. I'll build their teams then.
-3. **The lines.** Your voice pack's `quorum_battle` lines can replace the generic break line through
-   `Prismfall::Bosses.dress`, as in Bosses 128.
+The runner starts all of these: `design/GLASS_HORIZON.md` lists what to place. Your voice pack's shield-break and defeat lines
+play inside the fights.

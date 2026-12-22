@@ -181,8 +181,14 @@ module Prismfall
         elsif e.has_key?(:count)
           tr.add_count(qid, e[:count][0], e[:count][1] || 1)
         elsif e.has_key?(:event_battle)
-          res = Prismfall::EventMons.battle(e[:event_battle])
-          exec(e[res] || [], ctx)
+          st = Prismfall::EventMons.status(e[:event_battle])
+          if e[:event_battle].to_s.start_with?("PG_") && [:caught, :joined, :won].include?(st)
+            # a post-game legend already met (its episode, Trials 147): the card moves on without the fight or its lines
+            exec((e[(st == :won) ? :won : :caught] || []).select { |x| x.is_a?(Hash) && !x.has_key?(:map) }, ctx)
+          else
+            res = Prismfall::EventMons.battle(e[:event_battle])
+            exec(e[res] || (res == :joined ? e[:caught] : nil) || [], ctx)
+          end
         elsif e.has_key?(:trainer)
           won = tr.trainer_battle(e[:trainer], field: e[:field], double: e[:double], lose_text: e[:lose_text])
           exec(won ? (e[:won] || []) : (e[:lost] || []), ctx)

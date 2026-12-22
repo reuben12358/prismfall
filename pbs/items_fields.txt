@@ -87,3 +87,12 @@ SellPrice = 30000
 BPPrice = 75
 FieldUse = OnPokemon
 Description = A dazzling gold bottle cap. Used on a Pokémon of Lv. 50 or higher, it brings all of its IVs to the very best.
+#-------------------------------
+# Larch's Living Atlas, complete (Claude, 2026-12-22; Trials 147). Icon: Gemini.
+[LIVINGATLAS]
+Name = Living Atlas
+NamePlural = Living Atlases
+Pocket = 8
+Price = 0
+Flags = KeyItem
+Description = Professor Larch's atlas of Velmora and the Outer Shatter, every page filled. Your name is on the first one.

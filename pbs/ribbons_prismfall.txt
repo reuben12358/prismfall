@@ -1,0 +1,12 @@
+# See the documentation on the wiki to learn how to edit this file.
+#-------------------------------
+# Prismfall's own (Claude, 2026-12-22). The picture is the World Champion Ribbon's until Gemini draws one.
+[PRISM]
+Name = Prism Ribbon
+IconPosition = 79
+Description = A ribbon with every color of Velmora's sky in it, given to those who kindled its seven hearths again.
+#-------------------------------
+[PRISMSOVEREIGN]
+Name = Prism Sovereign Ribbon
+IconPosition = 79
+Description = Awarded in Driftwood Bastion to one who has beaten all thirty-six of the Prism Pavilion's bosses.

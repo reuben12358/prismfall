@@ -860,8 +860,11 @@ pg_boss_chain = lambda do |qid, intro_lines, battles, win_lines, after_lines, re
   next if !q
   resolve_seq = []
   battles.each do |em_id, field_id, lead_lines|
-    Array(lead_lines).each { |entry| resolve_seq << entry }
-    resolve_seq << { :script => proc { |_ctx| Prismfall::Trials.set_field(field_id) } } if field_id
+    # the lead-in and the field only if it is still to be met (an episode may have settled it: Trials 147)
+    met = %w[caught joined won].map { |st| "event_mon(:#{em_id}) != :#{st}" }.join(" && ")
+    lead = Array(lead_lines).dup
+    lead << { :script => proc { |_ctx| Prismfall::Trials.set_field(field_id) } } if field_id
+    resolve_seq << { :if => met, :then => lead }
     resolve_seq << {
       :event_battle => em_id,
       :caught => ["The resonance settles cleanly — #{em_id.to_s.sub(/^PG_/, '')} chose to walk beside you!"],

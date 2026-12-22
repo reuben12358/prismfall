@@ -704,6 +704,8 @@ module WR4
     h["PGQ4"]  = q.call(:QUORUM_LYRA, "Mireya", 1, :GLASS_DUNES, "#4 Mireya (Glass Dunes; Dragapult)")
     h["PGQ5"]  = q.call(:QUORUM_DAX, "Dax", 1, :GLITCH, "#5 Dax (Glitch; Magnezone)")
     h["PGQ6"]  = tag(:RIVAL_ROMAN, "Roman", 61, [:QUORUM_DAX, "Dax", 2], 18, 100, :FACTORY, "PG Quorum #6 PC + Roman vs Dax (Factory; Excadrill)")
+    h["PGQ7"]  = tag(:CAPTAIN_ASTRID, "Astrid", 61, [:DIRECTORATE_RECON, "Mercer", 1, :DIRECTORATE_RECON, "Varro", 1], 18, 100, :WATER_SURFACE,
+                     "PG Quorum #7 PC + Astrid vs the Auditor Squad (Water Surface; Pelipper and Archaludon, 2 bars each)")
     h["PGQ8"]  = q.call(:QUORUM_SOREN, "Kellen", 2, :UNDERWATER, "#8 Kellen (Underwater; Palafin)")
     h["PGQ9"]  = tag(:LEADER_MARISOL, "Marisol", 61, [:QUORUM_SOREN, "Kellen", 3], 18, 100, :STORMFRONT, "PG Quorum #9 PC + Marisol vs Kellen (Stormfront; Iron Bundle)")
     h["PGQ10"] = q.call(:QUORUM_CALISTA, "Calista", 3, :MINDSCAPE, "#10 Calista (Mindscape; Mega Gardevoir)")
@@ -715,7 +717,8 @@ module WR4
     h["PGQ16"] = q.call(:QUORUM_LYRA, "Mireya", 3, :STARLIGHT, "#16 Mireya (Starlight; Mega Salamence, 3 bars)")
     h["PGQ17"] = tag(:RIVAL_REID, "Reid", 98, [:QUORUM_SOREN, "Kellen", 5, :QUORUM_CALISTA, "Calista", 4], 18, 100, :FACTORY,
                      "PG Quorum #17 PC + Reid vs Kellen and Calista (Factory; 3 bars each)")
-    h["PGQ18"] = tag(:QUORUM_LYRA, "Mireya", 61, [:QUORUM_DAX, "Dax", 5], 18, 100, :NEON_GRID, "PG Quorum #18 PC + Mireya vs Dax (Neon Grid; Mega Tyranitar)")
+    h["PGQ18"] = tag(:QUORUM_LYRA, "Mireya", 61, [:QUORUM_DAX, "Dax", 5, :DIRECTORATE_RECON, "Rennick", 1], 18, 100, :NEON_GRID,
+                     "PG Quorum #18 PC + Mireya vs Dax and Rennick (Neon Grid; Mega Tyranitar 3 bars, Metagross 2)")
     h["PGQ19"] = q.call(:QUORUM_ROWE, "Falk", 2, :GLITCH, "#19 Falk (Glitch; Silvally, 3 bars)")
     h["PGQ20"] = q.call(:QUORUM_ROWE, "Falk", 3, :PRISM_ARENA, "#20 Falk, the last (Prism Arena; Mega Metagross, 4 bars)")
     # The post-game's story trainers (tools/content/postgame_trainers.py), by roster number: PGT01 .. PGT96

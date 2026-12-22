@@ -66,6 +66,7 @@ OWN = {
     'EXEGGUTOR': ('LEAFSTORM,PSYCHIC,SLEEPPOWDER,TRICKROOM', 'HARVEST', 'SITRUSBERRY', 'QUIET', BULKS),
     'SKARMORY': ('BRAVEBIRD,BODYPRESS,SPIKES,ROOST', 'STURDY', 'ROCKYHELMET', 'IMPISH', PDEF),
     'BLISSEY': ('SEISMICTOSS,SOFTBOILED,THUNDERWAVE,STEALTHROCK', 'NATURALCURE', 'LEFTOVERS', 'BOLD', PDEF),
+    'PORYGON2': ('TRIATTACK,ICEBEAM,THUNDERBOLT,RECOVER', 'DOWNLOAD', 'EVIOLITE', 'MODEST', BULKS),
     'GOODRA/1': ('DRACOMETEOR,FLASHCANNON,THUNDERBOLT,FLAMETHROWER', 'SAPSIPPER', 'ASSAULTVEST', 'MODEST', BULKS),
 }
 
@@ -117,6 +118,29 @@ FILL = {
     95: ('Pelipper, Kingdra, Gardevoir, Togekiss, Basculegion, Magnezone', "The second line falls."),
     96: ('Tyranitar, Excadrill, Gholdengo, Rotom-Wash, Hydreigon, Metagross', "Then he is alone up there."),
 }
+# Fights the runner (Trials 147) starts itself, not on the roster: the Ledger chain's three siphon caches and its master
+# relay, and Larch's exhibition once her Atlas is full. (key, class, name, field, map, ace level, six, line on losing)
+EXTRA = [
+    ('LEDGER.1', 'DIRECTORATE_RECON', 'Ansgar', 'NEON_GRID', 181, 94,
+     'Skarmory, Luxray, Bisharp, Lanturn, Electivire, Magnezone', "Cache One, dark. Log it."),
+    ('LEDGER.2', 'DIRECTORATE_RECON', 'Hesketh', 'UNDERWATER', 972, 96,
+     'Tentacruel, Lanturn, Crawdaunt, Starmie, Gorebyss, Dhelmise', "Cache Two is flooding. So am I."),
+    ('LEDGER.3', 'DIRECTORATE_RECON', 'Lisk', 'VOLCANIC', 249, 97,
+     'Steelix, Talonflame, Turtonator, Copperajah, Volcarona, Armarouge', "Cache Three. Cold. In here, of all places."),
+    ('LEDGER.4', 'DIRECTORATE_RECON', 'Orme', 'VOLCANIC', 974, 99,
+     'Excadrill, Rotom-Heat, Hydreigon, Gholdengo, Tyranitar, Metagross', "Master relay down. He'll feel that."),
+    ('ATLAS.4', 'LARCH', 'Larch', 'BEACH', 970, 100,
+     'Rotom-Wash, Togekiss, Arcanine, Torterra, Lapras, Dragonite', "Every page, and one more. Well fought!"),
+    # Pavilion Bosses with no late team of their own (Core 074's BOSS_TEAMS)
+    ('PAV.MINA', 'COOLTRAINER_F', 'Mina', 'RAINBOW', 973, 100,
+     'Rotom-Wash, Clefable, Lucario, Arcanine, Milotic, Garchomp', "Harlan's going to hear about this from me first!"),
+    ('PAV.MAREN', 'BROKER_MAREN', 'Maren', 'CHESS_BOARD', 973, 100,
+     'Honchkrow, Toxicroak, Krookodile, Rotom-Heat, Hydreigon, Gholdengo', "Paid in full. I hate that."),
+    ('PAV.DARO', 'RADICAL_DARO', 'Daro', 'ASHEN_WASTE', 973, 100,
+     'Torkoal, Houndoom, Chandelure, Salazzle, Magmortar, Volcarona', "Burned right through. Ha! Good."),
+    ('PAV.TOVE', 'BLACKBELT', 'Tove', 'PRISM_ARENA', 973, 100,
+     'Medicham, Breloom, Machamp, Conkeldurr, Kommo-o, Lucario', "That's the whole lesson. You've got nothing left to learn from me."),
+]
 DEFENCE = {89: ('RIVAL_REID', 'Reid', 95, 98), 90: ('RIVAL_TESSA', 'Tessa', 95, 98), 91: ('RIVAL_MILA', 'Mila', 95, 99),
            92: ('RIVAL_ROMAN', 'Roman', 95, 99), 93: ('CHAMPION_HARLAN', 'Harlan', 1, 100)}
 MISSING = []
@@ -218,7 +242,8 @@ def entry(cls, name, off, comment, lose, mons, items):
         out.append('    Item = ' + s['Item'])
         if s.get('Nature'):
             out.append('    Nature = ' + s['Nature'])
-        out.append('    IV = ' + ('16' if off == 200 else s.get('IV', '31')))
+        iv = s.get('IV', '31')
+        out.append('    IV = ' + ('16' if off == 200 else iv if ',' in iv else '31'))   # an early set's low IVs don't carry over
         out.append('    EV = ' + ('0' if off == 200 else s.get('EV', '0')))
     return '\n'.join(out) + '\n'
 
@@ -226,20 +251,22 @@ def entry(cls, name, off, comment, lose, mons, items):
 def render(text):
     sets = corpus(text)
     parts, table = [START], []
-    for r in roster():
+    extra = [dict(n=100 + i, sec=e[0], map=e[4], cls=e[1], name=e[2], double=False, field=e[3], ace=e[5],
+                  species=[x.strip() for x in e[6].split(',')], lose=e[7]) for i, e in enumerate(EXTRA)]
+    for r in roster() + extra:
         n = r['n']
         if n in DEFENCE:
             cls, name, src, ace = DEFENCE[n]
             parts.append(defence(text, r, cls, name, src, ace))
             table.append((r, cls, name))
             continue
-        fill, lose = FILL[n]
+        fill, lose = ('', r['lose']) if 'lose' in r else FILL[n]
         names = r['species'] + [s.strip() for s in fill.split(',') if s.strip()]
         if len(names) != 6:
             raise SystemExit('postgame_trainers: #%d %s has %d' % (n, r['name'], len(names)))
         # the roster's own picks close the fight: its last is the ace
         order = names[len(r['species']):] + r['species'] if r['species'] and fill else names
-        ace, used, mons = level(r['lv']), collections.Counter(), []
+        ace, used, mons = r.get('ace') or level(r['lv']), collections.Counter(), []
         picked = []
         for s in order:
             sp, form = key(s)
@@ -312,7 +339,7 @@ def main():
         sys.exit(0 if ok else 1)
     open(TRAINERS, 'w', encoding='utf-8').write(new)
     open(TABLE, 'w', encoding='utf-8').write(rb)
-    print('postgame_trainers: 96 trainers, 288 entries')
+    print('postgame_trainers: 96 trainers and %d more, %d entries' % (len(EXTRA), 3 * (96 + len(EXTRA))))
 
 
 if __name__ == '__main__':

@@ -9,9 +9,9 @@ Each fight is written three times: Standard (version v), Hard (v + 100: two leve
 and Casual (v + 200: eight levels down, untrained, IV 16, one Hyper Potion; the full team of six, as every Casual
 boss fight keeps). The ace is a boss on Standard and Hard (Bosses 131: the bars below); Casual has none.
 Every team has at least two answers to a Shedinja (run_shedinja.rb counts them).
-The blueprint's #7 (the Auditor Squad) and #18's Chief Guard need names and classes from Gemini; until the Chief
-Guard has a team, #18 is Dax alone with six (one trainer against the player and Mireya), as #6 is against the player
-and Roman. Levels: ACE_LEVEL below (the post-game band, 93 -> 100).
+#7 (the Auditor Squad) and #18's Chief Guard are cast from Gemini's roster: Mercer and Varro on the barge, Rennick at the
+Vault's inner ring (their version 1; their own road fights are version 62). A pair brings three each. Levels: ACE_LEVEL
+below (the post-game band, 93 -> 100).
 """
 import os
 import re
@@ -76,6 +76,15 @@ FIGHTS = [
         mon('GLISCOR', 86, ['EARTHQUAKE', 'KNOCKOFF', 'PROTECT', 'SWORDSDANCE'], 'POISONHEAL', 'TOXICORB', 'JOLLY', 'phys'),
         mon('BRONZONG', 85, ['GYROBALL', 'EARTHQUAKE', 'TRICKROOM', 'PROTECT'], 'LEVITATE', 'OCCABERRY', 'BRAVE', 'trp', slow=True),
         mon('EXCADRILL', 88, ['EARTHQUAKE', 'IRONHEAD', 'ROCKSLIDE', 'PROTECT'], 'SANDRUSH', 'LIFEORB', 'JOLLY', 'phys')]),
+    # The Auditor Squad on the barge: Gemini's roster auditors (Mercer 2.5, Varro 1.5) back as a pair, screens and rain
+    (7, 'DIRECTORATE_RECON', 'Mercer', 1, 'WATER_SURFACE', True, 2, False, "Shields down. Log it as weather.", [
+        mon('GRIMMSNARL', 87, ['SPIRITBREAK', 'REFLECT', 'LIGHTSCREEN', 'THUNDERWAVE'], 'PRANKSTER', 'LIGHTCLAY', 'CAREFUL', 'sdef'),
+        mon('BARRASKEWDA', 88, ['LIQUIDATION', 'CLOSECOMBAT', 'CRUNCH', 'PROTECT'], 'SWIFTSWIM', 'LIFEORB', 'ADAMANT', 'phys'),
+        mon('PELIPPER', 89, ['HURRICANE', 'WEATHERBALL', 'TAILWIND', 'PROTECT'], 'DRIZZLE', 'SITRUSBERRY', 'MODEST', 'spec')]),
+    (7, 'DIRECTORATE_RECON', 'Varro', 1, 'WATER_SURFACE', True, 2, False, "The winch is lost. Noting the time. Again.", [
+        mon('POLITOED', 87, ['SCALD', 'ICEBEAM', 'HELPINGHAND', 'PROTECT'], 'DRIZZLE', 'DAMPROCK', 'CALM', 'sdef'),
+        mon('KINGDRA', 88, ['HYDROPUMP', 'DRACOMETEOR', 'HURRICANE', 'PROTECT'], 'SWIFTSWIM', 'LIFEORB', 'MODEST', 'spec'),
+        mon('ARCHALUDON', 89, ['ELECTROSHOT', 'FLASHCANNON', 'DRACOMETEOR', 'PROTECT'], 'STAMINA', 'LEFTOVERS', 'MODEST', 'spec')]),
     (8, 'QUORUM_SOREN', 'Kellen', 2, 'UNDERWATER', False, 2, False, "The deep keeps what it takes. Not you, it seems.", [
         mon('JELLICENT', 86, ['SCALD', 'HEX', 'RECOVER', 'TOXIC'], 'CURSEDBODY', 'LEFTOVERS', 'BOLD', 'pdef'),
         mon('CLOYSTER', 86, ['SHELLSMASH', 'ICICLESPEAR', 'ROCKBLAST', 'LIQUIDATION'], 'SKILLLINK', 'FOCUSSASH', 'JOLLY', 'phys'),
@@ -147,13 +156,15 @@ FIGHTS = [
         mon('AMOONGUSS', 94, ['RAGEPOWDER', 'SPORE', 'SLUDGEBOMB', 'FOULPLAY'], 'REGENERATOR', 'ROCKYHELMET', 'SASSY', 'sdef'),
         mon('INDEEDEE', 94, ['FOLLOWME', 'PSYCHIC', 'SHADOWBALL', 'TRICKROOM'], 'PSYCHICSURGE', 'SITRUSBERRY', 'QUIET', 'trs', form=1),
         mon('GARDEVOIR', 96, ['HYPERVOICE', 'PSYSHOCK', 'MYSTICALFIRE', 'PROTECT'], 'TRACE', 'GARDEVOIRITE', 'MODEST', 'spec')]),
+    # Dax with three, and the Vault's Chief Guard, Rennick (roster 8.3), with three
     (18, 'QUORUM_DAX', 'Dax', 5, 'NEON_GRID', True, 3, True, "Mireya. You picked a side. Show me it holds.", [
-        mon('HIPPOWDON', 94, ['HIGHHORSEPOWER', 'STEALTHROCK', 'SLACKOFF', 'WHIRLWIND'], 'SANDSTREAM', 'LEFTOVERS', 'IMPISH', 'pdef'),
-        mon('CORVIKNIGHT', 94, ['BRAVEBIRD', 'IRONHEAD', 'TAILWIND', 'ROOST'], 'MIRRORARMOR', 'SITRUSBERRY', 'ADAMANT', 'bulk'),
-        mon('ROTOM', 94, ['OVERHEAT', 'THUNDERBOLT', 'WILLOWISP', 'PROTECT'], 'LEVITATE', 'SITRUSBERRY', 'MODEST', 'bulk', form=1),
         mon('IRONHANDS', 95, ['DRAINPUNCH', 'WILDCHARGE', 'FAKEOUT', 'HEAVYSLAM'], 'QUARKDRIVE', 'ASSAULTVEST', 'ADAMANT', 'trp'),
-        mon('EXCADRILL', 95, ['HIGHHORSEPOWER', 'IRONHEAD', 'ROCKSLIDE', 'PROTECT'], 'MOLDBREAKER', 'LIFEORB', 'JOLLY', 'phys'),
+        mon('EXCADRILL', 95, ['HIGHHORSEPOWER', 'IRONHEAD', 'ROCKSLIDE', 'PROTECT'], 'SANDRUSH', 'LIFEORB', 'ADAMANT', 'phys'),
         mon('TYRANITAR', 96, ['ROCKSLIDE', 'CRUNCH', 'HIGHHORSEPOWER', 'PROTECT'], 'SANDSTREAM', 'TYRANITARITE', 'ADAMANT', 'phys')]),
+    (18, 'DIRECTORATE_RECON', 'Rennick', 1, 'NEON_GRID', True, 2, False, "Inner ring's open. Go on, then.", [
+        mon('CORVIKNIGHT', 94, ['BRAVEBIRD', 'IRONHEAD', 'TAILWIND', 'ROOST'], 'MIRRORARMOR', 'SITRUSBERRY', 'ADAMANT', 'bulk'),
+        mon('HYDREIGON', 95, ['DRACOMETEOR', 'DARKPULSE', 'FLASHCANNON', 'PROTECT'], 'LEVITATE', 'LIFEORB', 'MODEST', 'spec'),
+        mon('METAGROSS', 96, ['METEORMASH', 'ZENHEADBUTT', 'BULLETPUNCH', 'PROTECT'], 'CLEARBODY', 'LUMBERRY', 'ADAMANT', 'phys')]),
     (19, 'QUORUM_ROWE', 'Falk', 2, 'GLITCH', False, 3, True, "The core is awake. I'll meet you where it was always going.", [
         mon('GARCHOMP', 96, ['EARTHQUAKE', 'DRAGONCLAW', 'FIREFANG', 'STEALTHROCK'], 'ROUGHSKIN', 'ROCKYHELMET', 'JOLLY', 'phys'),
         mon('PORYGONZ', 95, ['TRIATTACK', 'SHADOWBALL', 'NASTYPLOT', 'ICEBEAM'], 'ADAPTABILITY', 'LIFEORB', 'TIMID', 'spec'),
@@ -174,7 +185,7 @@ FIGHTS = [
 # The ace's Standard level per fight. The blueprint ran 84 -> 100, but the post-game player is at the Festival's 95 and
 # the cap is 100 (wild Pokemon there are 92-99), so the early envoys sat 10-15 levels under them: prepared teams won
 # 80-100% of #1-#6 (2026-12-22 win rates). Now 93 -> 100; each team keeps its spread under its ace.
-ACE_LEVEL = {1: 93, 2: 93, 3: 94, 4: 94, 5: 94, 6: 95, 8: 95, 9: 96, 10: 96, 11: 96, 12: 97, 13: 97, 14: 98, 15: 97,
+ACE_LEVEL = {1: 93, 2: 93, 3: 94, 4: 94, 5: 94, 6: 95, 7: 95, 8: 95, 9: 96, 10: 96, 11: 96, 12: 97, 13: 97, 14: 98, 15: 97,
              16: 98, 17: 98, 18: 99, 19: 99, 20: 100}
 
 
@@ -218,6 +229,7 @@ def block(fight, diff):
 # Pokemon are copied from their own entries with the level set; Gemini's events register these versions.
 PARTNERS = [  # (fight, type, name, version, source version, species, level)
     (6, 'RIVAL_ROMAN', 'Roman', 61, 95, ['WEAVILE', 'GLISCOR', 'KINGAMBIT'], 93),
+    (7, 'CAPTAIN_ASTRID', 'Astrid', 61, 1, ['WALREIN', 'CLOYSTER', 'MAMOSWINE'], 94),
     (9, 'LEADER_MARISOL', 'Marisol', 61, 19, ['BARRASKEWDA', 'KINGDRA', 'GYARADOS'], 94),
     (18, 'QUORUM_LYRA', 'Mireya', 61, 3, ['DRAGAPULT', 'TOGEKISS', 'MIMIKYU'], 97),
 ]

@@ -188,3 +188,61 @@ ItemHandlers::UseOnPokemon.add(:GOLDBOTTLECAP, proc { |item, qty, pkmn, scene|
   scene.pbDisplay(_INTL("{1} was Hyper Trained to its best in every stat!", pkmn.name))
   next true
 })
+
+#-------------------------------------------------------------------------------
+# Party screen shortcuts (Reborn; design/QOL_RESEARCH.md): Q opens the summary and D the Item menu of the Pokémon
+# under the cursor. The Action key already switches two of them, here and in the boxes. With a Pokémon Box Link, D
+# opens the boxes, as the game has it.
+#-------------------------------------------------------------------------------
+class PokemonParty_Scene
+  attr_accessor :pf_screen
+
+  alias pf_keys_pbStartScene pbStartScene unless method_defined?(:pf_keys_pbStartScene)
+  def pbStartScene(*args)
+    ret = pf_keys_pbStartScene(*args)
+    @pf_boxes = args[4] ? true : false
+    return ret
+  end
+
+  alias pf_keys_pbChoosePokemon pbChoosePokemon unless method_defined?(:pf_keys_pbChoosePokemon)
+  def pbChoosePokemon(switching = false, initialsel = -1, canswitch = 0)
+    @pf_keys = (canswitch == 1 && !switching && pf_screen)
+    return pf_keys_pbChoosePokemon(switching, initialsel, canswitch)
+  ensure
+    @pf_keys = false
+  end
+
+  alias pf_keys_update update unless method_defined?(:pf_keys_update)
+  def update
+    pf_keys_update
+    pf_shortcuts if @pf_keys
+  end
+
+  def pf_shortcuts
+    idx = @activecmd
+    return if !idx || !@party[idx]
+    which = nil
+    which = :summary if Input.trigger?(Input::AUX1)
+    which = :item if Input.trigger?(Input::SPECIAL) && !@pf_boxes
+    return if !which
+    @pf_keys = false
+    opt = nil
+    MenuHandlers.each_available(:party_menu, pf_screen, @party, idx) { |o, hash, _n| opt = hash if o == which }
+    if opt
+      pbPlayDecisionSE
+      opt["effect"].call(pf_screen, @party, idx)
+      pbSetHelpText((@party.length > 1) ? _INTL("Choose a Pokémon.") : _INTL("Choose Pokémon or cancel."))
+    end
+    @pf_keys = true
+  end
+end
+
+class PokemonPartyScreen
+  alias pf_keys_pbPokemonScreen pbPokemonScreen unless method_defined?(:pf_keys_pbPokemonScreen)
+  def pbPokemonScreen
+    @scene.pf_screen = self if @scene.respond_to?(:pf_screen=)
+    return pf_keys_pbPokemonScreen
+  ensure
+    @scene.pf_screen = nil if @scene.respond_to?(:pf_screen=)
+  end
+end

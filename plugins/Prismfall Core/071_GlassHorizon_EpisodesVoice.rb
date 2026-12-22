@@ -75,7 +75,7 @@ module Prismfall
             ]
           },
           4 => {
-            :title => "The Bitter Mochi Seal", :map => 360,
+            :title => "The Bitter Mochi Seal", :map => 423,
             :opening => [
               "\\pf[CORVIN,neutral]Corvin: Keep your boots off the black glaze on the cobblestones, \\PN. Three lanterns went out the minute it seeped up.",
               "\\pf[NYX,neutral]Nyx: Pecharunt's shell cracked when the Jewel opened the sky. Worse, someone tried to bottle the vapor."
@@ -459,7 +459,7 @@ module Prismfall
             ]
           },
           4 => {
-            :title => "Moon Market & Quiet Ward", :map => 360,
+            :title => "Moon Market & Quiet Ward", :map => 423,
             :opening => [
               "\\pf[NYX,neutral]Nyx: Three crates of Quorum gear vanished through a golden hoop in the middle of the Moon Market.",
               "\\pf[CORVIN,neutral]Corvin: Hoopa is playing thief with Falk's hardware, and Marshadow slipped out of the Quiet Ward shadows right behind it."
