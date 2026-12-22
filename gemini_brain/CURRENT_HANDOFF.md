@@ -2,26 +2,25 @@
 
 ## Verified Repo State
 - **Updated:** 2026-12-22
-- **Verified `prismfall` `origin/main` SHA:** `60e4137` (+ this handoff merge commit)
-  - **`60e4137` — Mainline/Fangame OW Forensic Research & 40-Character Overworld Overhaul (COMPLETE, 4-Round Visual QA `28/28` CLEAN PASS):**
-    1. Audited primary-source spritesheets across Gen 3 FRLG/Emerald (`pret`), Gen 4 Platinum/HGSS (`pret`), Gen 5 BW, Reborn (`AMARIA/LIN/SHELLY/TITANIA`), Desolation (`GARRET/NOVA/SHIV`), and Chrono Trigger vs all 338 Prismfall `128×192` charsets (recorded in `references/research_log.md` & `references/art_and_animation_standards.md` §11).
-    2. Overhauled `40` open characters (`66` charsets / `132` independent `nlink==1` SHA-256-matched PNGs in `graphics/Characters/` & `art/out/Graphics/Characters/`, ZERO locked files touched):
-       - **16 Main Cast Rebuilt from Scratch (`exact2x` `16×24`→`32×48`, `0%` pure black, `oL=24–40`, symmetric `2×2` sclera+iris eyes, rounded side heads, `d12=0.20–0.36`, `l12=0.24–0.33`, `LR=0.00`):** All 13 broken `NON-2x` Rev 2.1 Main Cast (`REID, TESSA, MILA, ROMAN, MINA, ORIN, ILANA, VEX, SOLIS, HARLAN, ASTRID, MAREN, DARO`) + `LARCH`, `HOLLIS`, and `AURELIUS` (dark espresso hair canon fix) + all `trainer_*` mirror sheets.
-       - **2 Catastrophic Classes Rebuilt Canonically:** `trainer_NINJA_KUNOICHI` & `trainer_CANTOR` (1:1 match to `Trainers/` battle fronts).
-       - **22 Open Sprites Upgraded (Discrete 4-Swatch Hue-Shifted Outlines `0%` pure black + Scissor Left Walks):** `TOVE`, `PLAYER_B/D`, 5 open Wardens (`DORIAN, TAMSIN, MARISOL, SAHAR, ODESSA`), `HROTHGAR`, `KROLL`, `RENATA`, `MAELIS`, `DASK`, `WENLOW`, `MOURNER`, `WICK`, `ZAINAB`, `ZARA`, `trainer_THORNGUARD`, `trainer_WELL_KEEPER`, `trainer_LAMP_RUNNER`, `trainer_WARDGUARD`.
-  - **`0166885` / `aa16a1e` — Glass Horizon Outer Shatter (`970–977`, `8/8` Visual QA PASS) & 5 Unseen Quorum Art Suites (`QUORUM_{ROWE,SOREN,CALISTA,DAX,LYRA}`, `25/25` PASS) + `QUORUM_ART_WIRING.md`.**
-- **Verified `prismfall-play` `gh-pages` SHA:** `6bb95bd` (synced live to `prismfall` `aa16a1e`; `Game.rgss3a` `22,284` entries, `748` maps including `970–977`). Note: `60e4137`'s 66 upgraded OW PNGs are live in `prismfall` `origin/main` and ready for the next `prismfall-play` sync when requested.
+- **Verified `prismfall` `origin/main` SHA:** `4de0ef8` (+ this handoff refresh)
+  - **`4de0ef8` — Glass Horizon Complete Voice & Dialogue Packs (846/846 Strings Verified, 0 Issues):**
+    1. `plugins/Prismfall Core/067_GlassHorizon_EpisodesVoice.rb`: All **9 Episodes / 56 sections (`1.1..9.6`)**, all **4 Cross-Episode Chains / 16 steps** (`PG_CHAIN_ATLAS/LEDGER/HEARTHS/VIGIL`), all **20 Unseen Quorum villain battles** (`#1` Calista → `#20` Rowe Final + Ledger-stripped 3-bar variant), **5-Round Champion Defence** (`Reid/Tessa/Mila/Roman/Harlan` + `:WILDCARD`), and **12 Grand Epilogue** sunset vignettes.
+    2. `plugins/Prismfall Core/068_GlassHorizon_PavilionVoice.rb`: Complete **Prism Pavilion** desk & 4-mode copy (`Singles/Doubles/Field-Draft/Rental Showcase`, Boss Rush, BP Counter, Prism Sovereign Ribbon), all **12 curated Rental Showcase team blurbs**, and all **36 Named Pavilion Bosses** (`18` Wardens, `5` Rivals, `5` Story Figures, `7` Forefathers Cameos, `1` Director Tove × 4 bespoke lines = 144 lines).
+    3. `gemini_recommends/2026-12-22_reborn_caliber_postgame_outline/VOICE_PACK_HANDOFF.md`: Full Ruby API & wiring guide for Claude.
+  - **`60e4137` — Mainline/Fangame OW Forensic Research & 40-Character (`66` sheets / `132` PNGs) Overworld Overhaul (4-Round Visual QA `28/28` CLEAN PASS).**
+  - **`aa16a1e` — Outer Shatter Region (`970–977`, `8/8` Visual QA PASS) & 5 Unseen Quorum Art Suites (`QUORUM_{ROWE,SOREN,CALISTA,DAX,LYRA}`, `25/25` PASS) + `QUORUM_ART_WIRING.md`.**
+- **Verified `prismfall-play` `gh-pages` SHA:** `e5337a6` (synced live to `prismfall` `4de0ef8`! `totalSize=312159472`, `sha=e660104e60e943be`, 4 `<85 MiB` chunks, IndexedDB cache-bust updated; `Game.rgss3a` `22,284` entries, `67/67` SHA-256 verified carrying ALL `60e4137`'s 66 overhauled character OWs + `348` Ruby scripts including `067`/`068`, `748` maps including `970–977`, `25` Quorum PNGs, `12` `pf_road_*` sprites, and `9` custom SEs).
 - **Local/VM uncommitted state:** Clean on `origin/main` via `/home/antigravity/pf_wt`.
 
 ## Active Milestone
-- **Mainline/Fangame Overworld Forensic Study & 40-Character (`132`-File) Overworld Masterpiece Overhaul COMPLETE, 4-Round Visually Verified & Pushed (`60e4137`).**
-- **In progress / partial:** None. *(Locked Gym Leaders `NYX/ANJA/ROOK/CORVIN/BRANN/BASTIAN/MAGNUS/YSOLDE/CELESTINE/ROWAN` preserved untouched per Law 5; flagged to Reuben if he authorizes unlocking their OWs.)*
+- **ALL GEMINI-OWNED GLASS HORIZON DELIVERABLES (`PROPOSAL.md` §7) COMPLETE, VERIFIED & PUSHED (`aa16a1e` + `4de0ef8`) + `prismfall-play` LIVE SYNCED (`e5337a6`).**
+- **In progress / partial:** None. *(Locked Gym Leaders `NYX/ANJA/ROOK/CORVIN/BRANN/BASTIAN/MAGNUS/YSOLDE/CELESTINE/ROWAN` preserved untouched per Law 5.)*
 
 ## Exact Technical State
-- **Checks Verified Live:** 4-Round Visual QA (`28/28` CLEAN PASS across `qa_v3_b1/b2a/b2b/b3` + `qa_v4_final3`), `132/132` real PNG `exact2x` `semi=0` `nlink=1` SHA-256 sync PASS, `check_art_wiring.py` (`0 error(s), 0 gap(s)`), `check_brain.py --check` (`PASS`).
+- **Checks Verified Live:** `067` + `068` (`ruby -c` + live Ruby audit `846/846` strings, `0` em-dashes, `0` pre-reboot leaks, `0` stage directions, `0` bad `\pf` tags), `outer_shatter.py` (`8/8 [STRICT OK]`, Visual QA v3 `8/8 PASS`), `doors.py --strict` (`0 finding(s)`), `reboot_retire.py --check` (`EXIT 0`), `Game.rgss3a` (`22,284` entries, `67/67` SHA-256 match), re-assembled `prismfall.mkxpz` chunk SHA (`e660104e60e943be`), `check_brain.py --check` (`PASS`).
 - **Active holds:** Parked per user (`3` trailer ear-check, `OPT-1` 7 Wardens + `PLAYER_B/D/E`, `DEC-1` Gym 18 Fairy Kingdom). Never stage `MapInfos.rxdata`, `021_QuietWard.rb`, `prismfall_velmora.png`, `proof_cache.json`, or `trainers_needed.txt`. Always run `git -C /home/antigravity/pf_wt reset --hard origin/main && git -C /home/antigravity/pf_wt clean -fd` before copying files into `pf_wt`.
 
 ## Next Milestone
-1. **Optional Locked Gym Leader OW Unlock Pass** (if Reuben unlocks `NYX`, `ANJA`, `ROOK`, `YSOLDE`, `ROWAN`, etc.) or **Remaining Generic Trainer Class OW Polish** + `prismfall-play` web sync to ship `60e4137`.
-2. **Glass Horizon Episode Voicing & Event Wiring** (once Claude wires `QUORUM_ART_WIRING.md` + `TRAINER_ROSTER.md` & drops compiled PBS `.dat`), then re-sync `prismfall-play`.
+1. **Await Claude's Glass Horizon Battle & Wiring Drop** (`QUORUM_ART_WIRING.md` + `TRAINER_ROSTER.md` + `VOICE_PACK_HANDOFF.md` → PBS trainers/encounters/metadata, `PG_EP1..9`, `PG_CHAIN_*`, Pavilion 240/36 expansion), then re-sync `prismfall-play` once compiled `.dat` files land.
+2. **Optional / On User Call:** Parked items (`3` trailer ear-check, `OPT-1` 7 Wardens + `PLAYER_B/D/E`, `DEC-1` Gym 18 Fairy Kingdom), or Locked Gym Leader OW unlock pass (`NYX/ANJA/ROOK/etc.`), or generic trainer class OW polish.
 - **Exact files to read first:** `gemini_brain/index.jsonl`, `gemini_brain/CURRENT_HANDOFF.md`.
