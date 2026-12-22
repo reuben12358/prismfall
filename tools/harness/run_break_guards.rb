@@ -1789,6 +1789,25 @@ end
 check("Fernveil's rank dungeons: #{pmd[:n]} floors and boss chambers generate, each fully connected to its stairs",
       pmd[:n] >= 60 && pmd[:bad].empty?, pmd[:bad].first(5).join("; "))
 
+# ---- two trainers against one Pokemon left (Core 080): it used to stop the event with a script error
+[[1, [1, 2]], [2, [2, 2]]].each do |able, want|
+  $PokemonGlobal.partner = nil
+  $player.party = Array.new(3) { |i| k = Pokemon.new(:MEWTWO, 80); k.hp = 0 if i >= able; k }
+  sizes = nil
+  acted = []
+  setup = lambda do |b|
+    b.instance_variable_get(:@battleAI).define_singleton_method(:pbDefaultChooseEnemyCommand) do |idx|
+      sizes ||= [@battle.pbSideSize(0), @battle.pbSideSize(1)]
+      acted << idx if !@battle.pbOwnedByPlayer?(idx)
+      @battle.decision = 3 if @battle.turnCount >= 1
+      super(idx)
+    end
+  end
+  log = Harness.run_battle("a pair against #{able}", :seed => 4, :setup => setup) { setBattleRule("canLose"); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :RIVAL_ROMAN, "Roman", 4) }
+  check("two trainers against #{able} Pokémon still standing is a #{want.join('v')}, and both of them fight", sizes == want && acted.uniq.sort == [1, 3] && log.errors.empty?,
+        [sizes, acted.uniq, log.errors.map { |e| e[:message][0, 160] }].inspect)
+end
+
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"
 exit(passed == RESULTS.size ? 0 : 1)

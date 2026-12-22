@@ -43,7 +43,13 @@ class << DemoRun
   def w_rb25
     w_save("rb25")
     w_path(380, anchor: [380, 65, 40])
-    w_scene("Ruin Ch14 the barred Hospice (V163 1)", at: [65, 37], anchor: [380, 65, 40], force: proc { $game_variables[163] = 1 }) { $game_variables[163] >= 1 }
+    # one step into the door: it puts you back outside, and a walker told to stand there would walk in for ever
+    w_jump(380, 65, 38)
+    w_settle
+    Act1.queue = nil
+    $game_player.turn_up
+    $game_player.move_up
+    w_wait("Ruin Ch14 the barred Hospice (V163 1), and you're put back outside") { $game_variables[163] >= 1 && $game_player.y == 38 }
     w_gym(14, 394, "RB Ysolde", at: [12, 10]) { $game_variables[163] >= 2 }
     $game_variables[163] = 2 if $game_variables[163] < 2
     w_path(804, anchor: [804, 24, 40])
@@ -100,7 +106,7 @@ class << DemoRun
 
   def w_rb30
     w_save("rb30")
-    w_via(460, 868, 892, 880, 890, 884, 885, 886, 893, anchor: [893, 52, 48])
+    w_via(864, 460, 868, 892, 880, 890, 884, 885, 886, 893, anchor: [893, 52, 48])
     w_scene("Ruin Ch19 Hollis, Astrid and Juno at the Eighteen Gates (V168 1)", at: [51, 16], anchor: [893, 51, 19], limit: 120000,
             force: proc { $game_variables[168] = 1; $game_map.need_refresh = true }) { $game_variables[168] >= 1 }
     w_path(480, anchor: [480, 45, 72])

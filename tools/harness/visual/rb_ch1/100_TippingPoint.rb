@@ -21,7 +21,17 @@ class << DemoRun
              [:roman, 12, nil, 320, 23, 22, "RB Roman (notices)"],
              [:girl, 12, nil, 340, 25, 33, "RB Courier's Girl"]].freeze
 
+  # RB_TIP=2: only the Veiled Throne, with nothing taken from Vex (060_RebootRuin.rb plays it over the line)
+  def tip_throne
+    $game_variables[161] = 1
+    $game_variables[102] = 12
+    w_jump(349, 13, 23)
+    w_scene("Tip: the Veiled Throne, under the line", at: [13, 18], anchor: [349, 13, 23], limit: 60000) { $game_variables[161] >= 2 }
+    log("RESULT TIP throne: weight #{Prismfall::Tipping.weight}, #{Prismfall::Choices.get(:ch12_ruin_ponr).inspect}, ruin #{Prismfall.ruin_route?}, chapter #{$game_variables[102]}")
+  end
+
   def w_rb23
+    return tip_throne if ENV["RB_TIP"] == "2"
     tip = Prismfall::Tipping
     TIPPING.each do |id, chapter, st, map, x, y, name|
       # the save is Chapter 12's: put its badges back to where this chapter finds them, or its gym hook moves the story on

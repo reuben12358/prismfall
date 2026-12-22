@@ -147,6 +147,7 @@ $player.party = [mon(:MEWTWO, [:ICEBEAM, :SPLASH], :hp => BIG)]
 hurt = nil
 back = nil
 terrain = nil
+grown = nil
 log = fight([[:RIVAL_JUNO, "Juno", 8]], :rounds => 3, :probe => proc { |bt, _i, r|
   terrain ||= [bt.field.terrain, bt.field.terrainDuration]
   last = bt.pbParty(1).last
@@ -158,9 +159,11 @@ log = fight([[:RIVAL_JUNO, "Juno", 8]], :rounds => 3, :probe => proc { |bt, _i, 
     bt.battlers[1].hp = 1
   else
     back ||= last.hp
+    grown ||= bt.battlers[1].stages.values.max
   end })
 check("at the Gates grass grows up through the road and stays", terrain && terrain[0] == :Grassy && terrain[1] < 0, terrain.inspect)
 check("and what falls feeds the rest of her team", back && back > hurt && log.text.include?("The orchard took it back") && errs(log).empty?, [hurt, back, errs(log)].inspect)
+check("and the next one up has grown, once", grown && grown >= 1 && log.text.scan("came up stronger where the last one fell!").length == 1, [grown, log.text[-900, 900]].inspect)
 
 puts "== the pairs"
 fresh

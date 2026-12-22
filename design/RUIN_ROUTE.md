@@ -56,7 +56,7 @@ yours. Casual has none of it. Nothing is explained before it bites.
 | Everybody | their Hard team and the Hard AI, on Standard too; the ace has 2 bars, 3 on Hard | | |
 | Every pair | when one falls, the other's Pokemon rises (attack and Speed) | "I'd still rather lose beside them than win like you" | bring them down together |
 | Ilana | her lead is picked against yours; each broken shield disables the move you just used; at Gloaming each of hers that falls costs yours 1/3 of its HP | the strategist who swept Reid 6-0; "on her own conscience" | lead with something she'll misread |
-| Juno | each of hers hangs on once at 1 HP; at the Gates she has brought the orchard: Grassy Terrain that stays, and when one of hers falls the others get 1/3 of their HP back | the orchards of Windfall Row | priority, hits that land twice; finish them close together |
+| Juno | each of hers hangs on once at 1 HP; at the Gates she has brought the orchard: Grassy Terrain that stays; when one of hers falls the others get half their HP back, and the next one up has grown (attack and Speed) | the orchards of Windfall Row | priority, hits that land twice; finish them close together |
 | Hollis | no switching for two rounds, and for two after each broken shield | "Cogsworth is sealed against you" | Ghosts, Shed Shell, U-turn |
 | Roman | his Pokemon draws every single-target hit meant for his partner's | "Hold the line behind me, all three of you" | moves that hit both |
 | Tessa | a move you've already used does 40% less | her notes | never the same move twice |
@@ -87,7 +87,7 @@ ordinary AI, and one that thinks as the story bosses do (`PRISM_SMART=1`).
 | Ch16 Reid and Mila | 70% | 0% | 23% |
 | Ch17 Ilana | 23% | 7% | 13% |
 | Ch19 Hollis and Astrid | 13% | 0% | **0%**, three of their eight left |
-| Ch19 Juno | 30% | 10% (before her new team) | **40%** |
+| Ch19 Juno | 30% | 10% (before her new team) | 14% |
 | Ch19 Harlan and Zygarde Complete | 7% | 0% | 20% |
 | Ch20 Tessa and Mila | 67% | 0% | 17% |
 | Ch20 Reid and Roman | 20% | 0% | 13% |
@@ -108,6 +108,11 @@ and Juno 97%. In the game they come back to back with no Bag and half a heal.
 Choosing Ruin also woke everything the old story had hung on the same switches. Aurelius sat on his throne, Kestrel
 stood at the Gates and Dask's Splinter could be picked up, all from the first step of Chapter 13. Core 078 keeps those
 off the new story, and opens each Warden's last stand once that Warden's gym is behind you. Magnus and Nyx's is back.
+
+Walked from the Veiled Throne to the end in the real engine the same night (`060_RebootRuin.rb`), battles won for the walker, and
+set past the Coronation Road's lanterns (a road puzzle with its own test).
+One crash found and fixed, and it wasn't Ruin's: any fight against two trainers with a single Pokémon left standing stopped
+with a script error. It's a 1v2 now (Core 080).
 
 ## What it needs to pass Renegade
 

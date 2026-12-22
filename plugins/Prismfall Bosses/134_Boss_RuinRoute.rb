@@ -13,7 +13,8 @@
 #                 used. At Gloaming, "on her own conscience", every one of hers that falls costs yours 1/3 of its HP.
 #   Juno          the orchards of Windfall Row: each of hers hangs on once at 1 HP. At the Eighteen Gates she has
 #                 brought the orchard with her: grass grows up through the road and doesn't stop, and what falls feeds
-#                 what's left (when one of hers goes down, the others get a third of their HP back).
+#                 what's left (when one of hers goes down, the others get half their HP back, and whatever comes up
+#                 in its place has grown: attack and Speed, +1 for the first to fall, +2 from then on).
 #   Hollis        "Cogsworth is sealed against you": no switching for the first two rounds, and for two after each
 #                 broken shield (Ghosts, Shed Shell and pivot moves get out, as ever).
 #   Roman         "Hold the line behind me, all three of you": in a pair, his Pokemon draws every single-target hit.
@@ -40,7 +41,7 @@ module Prismfall
       NAMED = /\A(LEADER|RIVAL|CHAMPION|COMMANDER|CAPTAIN|DIRECTOR|FIXER|DOCTOR)_/
       LAST_STANDS = [1, 96, 101, 196].freeze   # Core 038's Warden versions
       NOTES_MULT     = 0.6
-      WINDFALL       = 3      # Juno at the Gates: 1/3 of the max HP for each of hers still standing
+      WINDFALL       = 2      # Juno at the Gates: 1/2 of the max HP for each of hers still standing
       LOCK_ROUNDS    = 2
       SCREEN_ROUNDS  = 5
       DISABLE_ROUNDS = 4
@@ -140,7 +141,7 @@ module Prismfall
           foes = battle.opponent.select { |t| t && ACES.include?(t.trainer_type) }
           if !foes.empty?
             m = { :who => foes.map(&:trainer_type), :foes => foes, :said => {}, :seen => {}, :held => {}, :bonded => {},
-                  :queue => [], :locked_until => -1, :fallen => nil, :pair => battle.opponent.length > 1 }
+                  :queue => [], :locked_until => -1, :grown => [], :windfalls => 0, :fallen => nil, :pair => battle.opponent.length > 1 }
             m[:gates]    = foes.any? { |t| t.trainer_type == :RIVAL_JUNO && t.version.to_i % 100 == 8 }
             m[:gloaming] = foes.any? { |t| t.trainer_type == :FIXER_ILANA && t.version.to_i % 100 == 3 }
           end
@@ -225,6 +226,19 @@ module Prismfall
         end
       end
 
+      # ... and what comes up in its place comes up stronger (once each, when the round opens).
+      def new_growth(battle)
+        m = memo(battle)
+        return if !m || !m[:gates] || battle.decision > 0
+        theirs(battle).each do |b|
+          next if !of?(battle, b, :RIVAL_JUNO) || m[:grown].include?(b.pokemonIndex)
+          m[:grown] << b.pokemonIndex
+          next if m[:windfalls] == 0
+          battle.pbDisplay(Prismfall::Bosses.text("{1} came up stronger where the last one fell!", b.pbThis))
+          rise(battle, b, [m[:windfalls], 2].min)
+        end
+      end
+
       #-------------------------------------------------------------------------
       # During a round
       #-------------------------------------------------------------------------
@@ -300,7 +314,10 @@ module Prismfall
             next if battle.decision > 0
             bond(battle, m, index) if m[:pair]
             cost(battle, m, name) if m[:gloaming]
-            windfall(battle, m) if m[:gates]
+            if m[:gates]
+              m[:windfalls] += 1
+              windfall(battle, m)
+            end
           end
         ensure
           m[:settling] = false
@@ -509,6 +526,7 @@ class Battle
   alias pf_ruin_pbCommandPhase pbCommandPhase unless method_defined?(:pf_ruin_pbCommandPhase)
   def pbCommandPhase
     Prismfall::Bosses::RuinRoute.get_up(self)
+    Prismfall::Bosses::RuinRoute.new_growth(self)
     return pf_ruin_pbCommandPhase
   end
 
