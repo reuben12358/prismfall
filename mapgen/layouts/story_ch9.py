@@ -463,7 +463,7 @@ FIGHTERS = {1: ('Pit Brawler Dunmore', (14, 23), 'right', 'trainer_BLACKBELT',
                  N('The crowd', "NULL. KID. NULL. KID."), S('pbSEPlay("Crowd cheer", 100, 90)')],
                 "You didn't cry. That's worse. Go on. The boy in the coat's waiting, and he's been staring at you for three rounds.")}
 NELL_HEAL = [S('pbSEPlay("Anim/HealBell", 85, 100)\n$player.heal_party'),
-             N('Nell', "Here, take a breather by my chalk crate — every Ironreach Open entrant gets patched up between bouts!")]
+             N('Nell', "Here, take a breather by my chalk crate — every Iron Pit challenger gets patched up between bouts!")]
 
 
 def open_round(n):

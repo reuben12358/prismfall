@@ -121,9 +121,31 @@ module Harness
       { :name => "Flame Burst AI score (double)", :ok => ok, :detail => detail, :log => log }
     end
 
+    # A new game starts the story Core 053's NEW_GAME names, before its first map is set up.
+    def self.new_game_story
+      rb = Prismfall::Reboot
+      was = rb::NEW_GAME
+      got = [true, false].map do |v|
+        rb.send(:remove_const, :NEW_GAME)
+        rb.const_set(:NEW_GAME, v)
+        $game_switches = Game_Switches.new
+        SaveData.load_new_game_values
+        rb.act1?
+      end
+      { :name => "New Game starts the story NEW_GAME names", :ok => got == [true, false], :detail => got.inspect,
+        :log => Harness::BattleLog.new("new game story") }
+    rescue StandardError => e
+      { :name => "New Game starts the story NEW_GAME names", :ok => false, :detail => "#{e.class}: #{e.message}",
+        :log => Harness::BattleLog.new("new game story") }
+    ensure
+      rb.send(:remove_const, :NEW_GAME)
+      rb.const_set(:NEW_GAME, was)
+    end
+
     def self.run
       Harness.set_badges(18)
-      [psycho_shift(:BURN), psycho_shift(:PARALYSIS), psycho_shift(nil)] + dive_checks + [flame_burst_ai] + FieldChecks.run
+      ret = [psycho_shift(:BURN), psycho_shift(:PARALYSIS), psycho_shift(nil)] + dive_checks + [flame_burst_ai] + FieldChecks.run
+      return ret + [new_game_story]
     end
   end
 end

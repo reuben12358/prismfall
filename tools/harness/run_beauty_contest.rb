@@ -215,8 +215,8 @@ def scene(quest, name, answers)
   end
 end
 q = tr.get(:ZE_BEAUTY_CONTEST)
-check("The quest and its prize are registered (stub until Gemini places the room), the game it plays exists",
-      q && q[:stub] && Prismfall::EventMons.exists?(:ZE_BEAUTY_FEEBAS) && BC.exists?(:ZE_EXCHANGE), q.inspect[0, 200])
+check("The quest and its prize are registered and live, and the game it plays exists",
+      q && !q[:stub] && !Prismfall::EventMons.get(:ZE_BEAUTY_FEEBAS)[:stub] && Prismfall::EventMons.exists?(:ZE_BEAUTY_FEEBAS) && BC.exists?(:ZE_EXCHANGE), q.inspect[0, 200])
 BC.rng = Random.new(7)
 BC.auto_pick = proc { |_mt| 100 }
 party0 = $player.party.size

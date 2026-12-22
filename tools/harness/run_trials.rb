@@ -278,8 +278,12 @@ internal = tr.quest_ids.flat_map do |id|
   (tr.get(id)[:scenes] || {}).each_value { |l| scan.call(l) }
   found
 end
-orphans = wired_scenes - reachable - internal
-check("every wired scene is reachable from a TALK row or another scene", orphans.empty?, orphans.first(6).inspect)
+# a map's own event may call one itself (the Assessor on 194 does)
+on_maps = Dir.glob(File.expand_path("../../mapgen/specs/*.yaml", __dir__)).flat_map do |f|
+  File.read(f, :encoding => "UTF-8").scan(/Script\.run_scene\(:(\w+), :(\w+)\)/).map { |q, sc| [q.to_sym, sc.to_sym] }
+end
+orphans = wired_scenes - reachable - internal - on_maps
+check("every wired scene is reachable from a TALK row, a map event or another scene", orphans.empty?, orphans.first(6).inspect)
 per_trial = tr::TRIALS.keys.map { |t| [t, tr.quests_for(t).length] }.to_h
 check("quest scenes, conditions, steps, rewards, trainers valid (#{tr.quest_ids.length} quests)", cmd_errors.empty?, cmd_errors.first(8).join("; "))
 check("every Trial has at least 8 quests", per_trial.values.all? { |n| n >= 8 }, per_trial.inspect)

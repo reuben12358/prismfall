@@ -59,6 +59,7 @@ easier does not ("keep it hard!"). That rules out auto-heal, Exp outside battle,
 | **Calmer rides:** half as many wild Pokémon while a guild's Pokémon carries you over water. | Core 068 | Sun and Moon |
 | **Hyper Training** with Bottle Caps, from Lv 50. | Core 069 | Sun and Moon, Scarlet and Violet |
 | **Walk into water to surf** when Field help is set to At once. | Core 068 | many fan games |
+| **Battle info:** Q on the battle menu shows turns left, hazards and screens on both sides, the field's effects, and each Pokémon's stat changes, conditions, Ability and moves seen. Only what the battle has already shown: a foe's Ability once it has shown itself, never its item, and a hidden Damp Rock or Light Clay stays hidden until the fifth turn has gone. The field's effects follow the move hints' rule. | Core 076, EBDX Bridge 020 (`run_battle_info.rb`, 19 checks) | Reborn's Battle Inspect, Sword and Shield |
 | **Quick save:** Q on the map saves at once wherever the pause menu would allow it; Options can turn it off. | Core 069 | Rejuvenation |
 
 **How speed-up works in v21.** Essentials v21 times things in seconds rather than frames, so the usual trick of
@@ -74,20 +75,15 @@ Some things keep real time:
 
 ## Proposed next
 
-**Mine (engine)**
-1. **Battle Inspect and Field App** (Reborn). In battle, a key shows each battler's stat stages, the field's effect
-   and the weather and terrain turns left. This is information the battle already shows piece by piece, not help.
-   Gemini would lay out the screen.
-
 Looked at and left out: pushing a boulder by walking into it. The game has one Strength boulder; the rest are puzzle
 blocks, which already move that way.
 
 **For Reuben to decide (they change how a hard fight feels)**
-2. **A box that comes with you** (the Let's Go games, Pokémon Zero), say as a key item part-way through the story.
+1. **A box that comes with you** (the Let's Go games, Pokémon Zero), say as a key item part-way through the story.
    Swapping a team before every boss changes the boss fights, which is why it is your call.
 
 **Gemini's (art and words)**
-- the art and layout for the Battle Inspect screen, if wanted;
+- the look of the battle info screen and its "Q: info" mark, if wanted (both are plain and code-drawn);
 - a small on-screen mark while speed-up is on (today there is none: the speed shows itself);
 - the move hints' look, if wanted: today the field marks are drawn as blocks and the effectiveness in the battle font;
 - the guild stations from `design/FIELD_HELP.md`.

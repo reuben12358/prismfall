@@ -183,7 +183,6 @@ events:
           - 'Larch: \PN. Look at me. Not like this.'
           - {script: 'pfm_face("Wick", :player)'}
           - 'Wick: There are families on the stairs, child. Put it in my hand.'
-          - {script: 'pf_warn("Your thumb is on the key. The charges run under the whole caldera, and the stairs above it are full.")'}
           - 'Hammer Bomber: Turn it. TURN IT! Make them listen!'
           - choices: [Give it to Wick., Turn the key.]
             branches:

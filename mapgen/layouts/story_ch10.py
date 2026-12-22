@@ -620,8 +620,8 @@ TAILINGS = {
                      N('Directorate Officer', "...It's quite a good jump.")],
     'Directorate Barrier Officer': [N('Directorate Officer', "It is NOT a jump."), {'wait': 30},
                                     N('Directorate Officer', "...It's quite a good jump.")],
-    'Mandate Barrier Notice': ['"BY MANDATE OF THE ACCORD (CONCLAVE OF AF 300): THE DIRECTORATE OPERATES IN ALL LATTICE '
-                               'TERRITORIES." Under it, chalked: "NOT OURS. — the Hollow". Under that, a hammer, scrubbed half out.'],
+    'Mandate Barrier Notice': ['"BY MANDATE OF THE ACCORD (AF 300): THE DIRECTORATE OPERATES IN ALL LATTICE '
+                               'TERRITORIES." Under it, chalked: "NOT OURS. — the Quarry Miners". Under that, a hammer, scrubbed half out.'],
     'Tailings Road Sign': ["THE TAILINGS — Nadir. ← Ironreach · → the Rootdeep & the Lift Road. Mind the cones. They move."]}
 
 # --- 680 The Rootdeep: the Lift Road branch at the lift's foot (0 -> 1), by Standing: A, else B, else C

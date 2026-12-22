@@ -4417,3 +4417,30 @@ standard. Odessa is a touch narrower and shorter-headed than the other Wardens; 
 - three lines for 7.7 while the Atlas has blank pages (`ATLAS_OPEN` in Trials 147; mine stand in for now);
 - battle sprites for Tove and Mina (they borrow the Black Belt's and the Ace Trainer's), an icon for the Living Atlas, and
   pictures for the Prism and Prism Sovereign ribbons.
+
+---
+
+### 27. Faster maps, a battle info screen, and lost scenes put back (Claude, 2026-12-22, evening)
+
+**Walking onto a map is 3 to 30 times faster** (`design/PERFORMANCE.md`). The engine was reading PF Rejuv's whole
+114,240-pixel sheet for every map, and again for every tile an event wears. The build cuts the big sheets into slices now.
+- **You need to do one thing.** If you sync `prismfall-play` without `package.sh`, `build_standalone.sh` or
+  `overlay_reskin.py`, run `python3 -I tools/tileset_slices.py <game>/Graphics` once the sheets are in, and ship
+  `Graphics/Tilesets/slices/` (1,542 small files, 15 MB). Without it nothing breaks, but the browser version stays slow,
+  and that is where it helps most.
+- After you change a sheet, slice again. The game compares sizes and uses the whole sheet when they differ.
+
+**Battle info** (Core 076, EBDX Bridge 020). Q on the battle menu shows turns left, both sides' hazards and screens, the
+field's effects, and each Pokémon's stat changes, conditions, Ability and moves seen. It never says more than the player has
+been shown. It's plain and code-drawn: **the look is yours** if you want it, and so is the small "Q: info" mark.
+
+**Four played game overs are back.** `story_gameovers.py` had been stopping at map 255 since you took the brackets off its
+choices, so your 12-21 layer sync dropped what comes after: Mother Gutter coming for you (220), the shaft coming down
+(265), Quent's examination with the fight to get out of it (363) and the Three turning on you (708). They're restored, with
+your questions and no warning boxes. The last box, on 255, is gone too, and `pf_warn` does nothing from now on, as Reuben
+asked on 12-19.
+
+**Please put line edits in the layer as well as the spec.** Four of yours (263, 301, 433, 692) were only in the specs, so
+the next re-run would have undone them. I moved them into the layers.
+
+**The Beauty Contest is live:** `:stub` is off, and `run_beauty_contest.rb` checks that it stays off.

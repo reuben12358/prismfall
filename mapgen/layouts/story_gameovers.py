@@ -380,20 +380,27 @@ def review_2026_12_06():
           % SL.set_pages(THRONE_VAULT, 826, THRONE, THRONE_PAGES, TAG))
 
 
-# ================================================================================ a WARNING before every trap
-# Reuben's sixth rule: a pf_warn box (Core 035) before the last choice of every game over that is not a joke (the
-# jokes: Curtain Call, Fair Bargain). The reason is something the player can see or has been told, never "Game Over".
+# ================================================================================ the question before every trap
+# WARNINGS = False since 2026-12-19 (Reuben: "we should remove away warnings for game over, its more fun that way"): no
+# WARNING box goes in, and what the player has been told is in the question itself (Gemini's wording, 2026-12-21).
+# Before that, his sixth rule put a pf_warn box (Core 035) before the last choice of every game over that is not a joke
+# (the jokes: Curtain Call, Fair Bargain), with a reason the player could see or had been told.
 # The WARNING goes in front of the last line before the fatal choice, so that line and its choices still show as one
 # box; 'ask' (if given) replaces a narrated question with only its ask. Now 25/25 complete: GO_LIVE_WIRE is wired in
 # mapgen/bosses.yaml + lumen_interiors.py (Map 952) and GO_HIS_HAND is wired in Core 033_Finale.rb (Chapter 21).
+WARNINGS = False
 WARN_DSL = [
     (100, 'GO_HOMEWARD', "The Dovetail is casting off. No other ferry crosses before the Festival.", None),
     (522, 'GO_ORCHARD', "Her hand is on this side of the Veil. The rest of her is not.", None),
     (220, 'GO_SWEET_TOOTH', "That was two. Nobody in the Mirefen has stopped at three.", None),
-    (265, 'GO_PULL_THE_NAIL', "It is a Splitter. It will Shatter the Plate, and everything the Plate holds up.", 'Take it?'),
-    (708, 'GO_LOYAL', "Everything anyone knows about the Loyal Three, they learned from a pageant.", 'Stand with them?'),
-    (309, 'GO_WEATHER', "Anja said run. The ice is already broken, and that is not a Pokémon.", 'Fight it here?'),
-    (300, 'GO_THIN_ICE', "The hut is on the grey ice. Grey ice does not hold a second weight.", 'Go in anyway?'),
+    (265, 'GO_PULL_THE_NAIL', "It is a Splitter. It will Shatter the Plate, and everything the Plate holds up.",
+     "...It's a Splitter. It'll Shatter the Plate. Take it?"),
+    (708, 'GO_LOYAL', "Everything anyone knows about the Loyal Three, they learned from a pageant.",
+     "...They're the heroes of the story. Stand with them?"),
+    (309, 'GO_WEATHER', "Anja said run. The ice is already broken, and that is not a Pokémon.",
+     'Anja said run. Fight it here, on the broken ice?'),
+    (300, 'GO_THIN_ICE', "The hut is on the grey ice. Grey ice does not hold a second weight.",
+     "The hut's on the grey ice. Go in anyway?"),
     (743, 'GO_LOOKING_BACK', "Dask gave one rule for the Threshold. The voice behind you knows your name.", None),
     (391, 'GO_ECHO', "You can see the choir loft through your own hands.", None)]
 # narration boxes on the fatal path that the WARNING or a sound now carries: {text: [commands in its place]}
@@ -444,12 +451,13 @@ def warn_dsl(mid, key, text, ask):
                     c['branches'] = [walk(b, hits) for b in c['branches']]
                     if any(calls(b) for b in c['branches']) and not any(_is_warn(x) for x in out[-4:]):
                         k = next((j for j in range(len(out) - 1, max(-1, len(out) - 4), -1) if isinstance(out[j], str)), None)
-                        if k is None:
-                            out.append(warn)
+                        if not WARNINGS:
+                            if k is not None and ask and out[k] != ask: out[k] = ask; hits.append(1)
+                        elif k is None:
+                            out.append(warn); hits.append(1)
                         else:                         # [.., line, (scripts)] -> [.., (scripts), WARNING, line]
                             q = out.pop(k)
-                            out += [warn, ask or q]
-                        hits.append(1)
+                            out += [warn, ask or q]; hits.append(1)
             out.append(c)
         return out
     n = 0
@@ -484,6 +492,7 @@ def warn_ruby(mid, anchor, text):
 def warnings_pass():
     for mid, key, text, ask in WARN_DSL:
         print('map %d: %d events given a WARNING before %s' % (mid, warn_dsl(mid, key, text, ask), key))
+    if not WARNINGS: return
     for mid, anchor, text in WARN_RUBY:
         print('map %d: %d scripts given a WARNING' % (mid, warn_ruby(mid, anchor, text)))
     def dask(sc):
@@ -711,9 +720,8 @@ LISTEN_TAKEN = [
     'Larch: \\PN. Look at me. Not like this.',
     S('pfm_face("Wick", :player)'),
     'Wick: There are families on the stairs, child. Put it in my hand.',
-    S('pf_warn("Your thumb is on the key. The charges run under the whole caldera, and the stairs above it are full.")'),
     'Hammer Bomber: Turn it. TURN IT! Make them listen!',
-    CH(['(Give it to Wick.)', '(Turn the key.)'], [
+    CH(['Give it to Wick.', 'Turn the key.'], [
         [se('Battle ball drop', 80, 110), {'wait': 20},
          'Hammer Bomber: ...Coward.',
          "Wick: No. That was the brave one, child. You'll understand in about ten years. I'm sorry it takes so long."],
@@ -734,8 +742,8 @@ def listen_pages():
                 c = dict(c)
                 for k in ('then', 'else'):
                     if k in c: c[k] = fix(c[k])
-                if 'choices' in c and len(c['choices']) == 3 and c['choices'][0] in ('(Turn the key.)', '(Take the detonator.)'):
-                    c['choices'] = ['(Take the detonator.)'] + list(c['choices'][1:])
+                if 'choices' in c and len(c['choices']) == 3 and c['choices'][0] in ('(Turn the key.)', '(Take the detonator.)', 'Take the detonator.'):
+                    c['choices'] = ['Take the detonator.'] + list(c['choices'][1:])
                     c['branches'] = [copy.deepcopy(LISTEN_TAKEN)] + [fix(b) for b in c['branches'][1:]]
                     for k in range(len(out) - 1, max(-1, len(out) - 4), -1):         # the WARNING is the second step's now
                         if _is_warn(out[k]): del out[k]
@@ -779,7 +787,6 @@ def willing_sit(no_branch):
         S('pfm_cast({ "%s" => ["trainer_MERIDIAN_DIRECTORATE", $game_player.x - 1, $game_player.y + 3, 8], '
           '"%s" => ["trainer_MERIDIAN_DIRECTORATE", $game_player.x + 1, $game_player.y + 3, 8] })' % tuple(GREY)),
         MV(GREY[0], [{'speed': 3}, 'up', 'up'], wait=False), MV(GREY[1], [{'speed': 3}, 'up', 'up']),
-        S('pf_warn("He has stopped calling it a medical. Two grey coats are standing in the seam behind you.")'),
         Q('happy', "It's only a formality."),
         CH(['Get up.', 'Stay seated.'], [
             [MV('player', ['turn_up', {'jump': [0, 0]}]),

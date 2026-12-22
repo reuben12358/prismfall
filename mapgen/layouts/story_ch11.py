@@ -243,7 +243,7 @@ CIRCULAR = [N('Gale Post Clerk', "Gale Post — Rimeholt Harbour Relay! Here's t
             '"EBB GUILD VOTES TO STRIKE IF THE THANE\'S LEVY COMES DOWN THE ROAD. If you\'re a Warden and you\'ve got sleds, don\'t lend them to a war." — Marisol',
             '"Rotom says hi." — Rook',
             IF("pf_choice(:war_warning) == :warn_both", [
-                N('Gale Post Clerk', "And one reply to Warden Hale's from Frostfang. In the Sovereign's own hand."),
+                N('Gale Post Clerk', "And one reply to Warden Hale's from Frostfang. Under the Directorate's own seal."),
                 P('VALEN', 'neutral', "Received, Warden Hale. Both crowns have it from me as well."),
                 N('Valen', "Thank you for looking.")]),
             {'selfswitch': ['A', True]}]

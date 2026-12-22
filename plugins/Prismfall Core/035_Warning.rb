@@ -6,7 +6,8 @@
 # Art: Gemini (Graphics/Windowskins/speech pf warning, Graphics/Pictures/pf_warn_icon).
 #   pf_warn("The armrests' fingers are twitching.")          event script; returns true
 #   pf_warn(text, se: nil)        no sound          pf_warn(text, pulse: false)      no red pulse on the screen
-# Used before a choice that cannot be taken back (every game over that is not a joke has one).
+# Off since 2026-12-19 (Reuben: "we should remove away warnings for game over, its more fun that way"): every use of
+# pf_warn stands before a game over, so it says nothing now. The box itself is kept (Prismfall::Warning.show).
 #===============================================================================
 module Prismfall
   module Warning
@@ -15,6 +16,7 @@ module Prismfall
     HEAD   = "FFBA42"      # hazard amber
     BODY   = "FFE0E0"      # pale rose
     SHADOW = "4A1420"
+    ON     = false
     INDENT = 44            # the text starts to the right of the icon, on every line
 
     def self.show(reason, se: "GUI sel buzzer", pulse: true)
@@ -56,5 +58,6 @@ module Prismfall
 end
 
 def pf_warn(reason, se: "GUI sel buzzer", pulse: true)
+  return true if !Prismfall::Warning::ON
   return Prismfall::Warning.show(reason, se: se, pulse: pulse)
 end

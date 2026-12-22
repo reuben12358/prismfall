@@ -5,9 +5,7 @@
 # 2026-12-11), as a sidequest for a gift Pokemon. The game itself (rules,
 # rivals, the round-by-round host lines) is 016_Trials_BeautyContest.rb; this
 # file is only the quest and its prize, so tools/trials_docs.rb can read it.
-# :stub until Gemini places the Assessor and the back room (brief:
-# gemini_recommends/2026-12-11_claude-beauty-contest/NOTES.md). The lines here
-# are functional placeholders for Gemini's voice.
+# The Assessor's back room is on map 194 (Gemini, 2026-12-22), in Gemini's voice.
 #===============================================================================
 tr = Prismfall::Trials
 em = Prismfall::EventMons
@@ -18,7 +16,7 @@ em.register(:ZE_BEAUTY_FEEBAS, {
   :moves => [:TACKLE, :MIRRORCOAT, :DRAGONBREATH, :CONFUSERAY], :item => :PRISMSCALE,
   :obtain_text => "the Exchange's back room, Lumen City",
   :kind => :gift, :badges => 12, :chapter => 5,   # Milotic is A: the contest opens at its line's floor :map => 194, :where => "the Prize Exchange floor, Lumen City",
-  :quest => :ZE_BEAUTY_CONTEST, :stub => true,
+  :quest => :ZE_BEAUTY_CONTEST,
   :why => "A beauty contest's prize: the Pokemon nobody rates until beauty turns it into Milotic, holding the Prism Scale " \
           "that does it in a trade. The joke is Keynes's: a beauty contest you win by guessing what everyone else will find beautiful."
 })
@@ -26,7 +24,7 @@ em.register(:ZE_BEAUTY_FEEBAS, {
 tr.quest(:ZE_BEAUTY_CONTEST, {
   :trial => :ZENITH, :title => "The Beauty Contest", :giver => "the Assessor", :map => 194,
   :where => "the back room of the Prize Exchange floor (Lumen City, Council Ward)",
-  :rank => 1, :points => 3, :rec_level => 70, :chapter => 5, :unlock => "badges >= 12", :board => false, :stub => true,
+  :rank => 1, :points => 3, :rec_level => 70, :chapter => 5, :unlock => "badges >= 12", :board => false,
   :tags => [:minigame, :event_mon, :numbers],
   :summary => "The Exchange's regulars play a number game in the back room: guess 0.8 of everyone's average. " \
               "The Assessor keeps a prize for whoever outlasts them.",

@@ -83,6 +83,11 @@ def main():
     print("Gen 5 reskin: %s%d sheet(s)%s, %d stale, %d over stock engine sheets%s"
           % ("OFF, " if off else "", used, "" if dest else " current", len(stale), len(stock),
              (" (" + ", ".join(os.path.basename(s)[:-4] for s in stock) + ")") if stock and not off else ""))
+    if dest:
+        # the sheets are final here: cut the big ones for Core 077, on every build that installs them
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import tileset_slices
+        tileset_slices.run(dest)
     return 1 if (check and stale) else 0
 
 

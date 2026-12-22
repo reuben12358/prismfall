@@ -14,6 +14,8 @@
 module Prismfall
   module Reboot
     SWITCH = 195          # S195 REBOOT_ACT1 (design/FLAGS.md)
+    # The cut-over (Reuben's call): true = every new game plays the new story. Saves already begun keep theirs.
+    NEW_GAME = false
     PREFIX = "RB "
 
     # map id => names of the old Act I story events the reboot replaces there (filled in chapter by chapter, from the
@@ -656,6 +658,18 @@ EventHandlers.add(:on_game_map_setup, :prismfall_story_reboot,
     Prismfall::Reboot.sync_badges
   }
 )
+
+# A new game's switches are fresh at this point and its first map isn't set up yet.
+module SaveData
+  class << self
+    alias pf_reboot_new_game_values load_new_game_values unless method_defined?(:pf_reboot_new_game_values)
+    def load_new_game_values
+      ret = pf_reboot_new_game_values
+      Prismfall::Reboot.act1 = true if Prismfall::Reboot::NEW_GAME
+      return ret
+    end
+  end
+end
 
 MenuHandlers.add(:debug_menu, :prismfall_story_reboot, {
   "name"        => _INTL("Story reboot: Full (Acts I-V & Ruin)"),

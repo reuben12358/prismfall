@@ -45,9 +45,8 @@ EVENTS = {
     433: once('sakuga_ch17_nyx', 'CH17_NYX_SAKUGA', {'var': ['CH17_STEP', 3]},
               '$game_variables[@@CH17_STEP] == 3'),
 }
-NYX_NOD = IF('pfm_get(:sakuga_ch17_nyx)', [
-    C17.P('NYX', 'smug', "Forgive the scorch-mark on the carpet, sweetheart. Meridian's house-call left soot on my hem.",
-          '', C17.ARENA_NYX)])
+NOD_LINE = "Forgive the scorch-mark on the carpet, sweetheart. The Directorate's house-call left soot on my hem."
+NYX_NOD = IF('pfm_get(:sakuga_ch17_nyx)', [C17.P('NYX', 'smug', NOD_LINE, '', C17.ARENA_NYX)])
 
 
 def free_corner(mid):
@@ -67,6 +66,18 @@ def main():
     first = pages[0]['commands']
     pages[0] = dict(pages[0], commands=first[:1] + [NYX_NOD] + first[1:])   # after she turns to you, before her lines
     print('map 433: %-36s %d changed' % (C17.ARENA_NYX, SL.set_pages(FILES[433], 433, C17.ARENA_NYX, pages, TAG)))
+    # her reboot copy (story_reboot_gyms45 makes it from the same pages, before this layer has added the nod)
+    import yaml
+    doc = next(d for d in yaml.safe_load_all(open(os.path.join(SL.HERE, 'specs', FILES[433]), encoding='utf-8'))
+               if d and d.get('id') == 433)
+    rb = next(e for e in doc['events'] if e.get('name') == 'RB Nyx')
+    rpages = [dict(p) for p in rb['pages']]
+    k = next(i for i, p in enumerate(rpages) if p.get('commands'))
+    cmds = rpages[k]['commands']
+    if NYX_NOD['if'] not in str(cmds):
+        nod = dict(NYX_NOD, then=[C17.P('NYX', 'smug', NOD_LINE, '', 'RB Nyx')])
+        rpages[k] = dict(rpages[k], commands=cmds[:1] + [nod] + cmds[1:])
+        print('map 433: %-36s %d changed' % ('RB Nyx', SL.set_pages(FILES[433], 433, 'RB Nyx', rpages, TAG)))
 
 
 if __name__ == '__main__':

@@ -8,6 +8,10 @@
 
 ---
 
+- [x] 2026-12-22 evening: maps load 3–30× faster (`design/PERFORMANCE.md`, Core 077); the battle info screen (Core 076);
+  four played game overs restored and `pf_warn` off (`story_gameovers.py`); every story layer re-run and in step with the
+  specs; the Beauty Contest live. **(Gemini)** slices in the play build, the info screen's look (REVIEW 27).
+
 ## 0. Reuben's twelve (2026-12-19)
 
 Split in `gemini_recommends/REVIEW.md` (2026-12-19, afternoon).
@@ -31,7 +35,7 @@ Split in `gemini_recommends/REVIEW.md` (2026-12-19, afternoon).
 - [ ] 11. The hidden village is the hub town (Reuben 12-19: "kinda like treasure town from pmd"): systems built
   (Core 062/063, `design/HUB_TOWN.md`). **(Gemini)** its name, map off Gossamer Wood (524), people, ninja classes,
   the five parts' scenes. Then Claude: trainers, quest steps, the Froakie, prizes.
-- [ ] 12. Six optional puzzles designed and proved (`design/PUZZLES_EXTRA.md`, `mapgen/puzzles/extra.py`); Reset
+- [x] 12. (rooms built by Gemini 12-20, registered and checked: `tools/audit/extra_rooms.py`, 0 failures) Six optional puzzles designed and proved (`design/PUZZLES_EXTRA.md`, `mapgen/puzzles/extra.py`); Reset
   Puzzle in the pause menu. **(Gemini)** the six rooms' maps. Then Claude: register them, built-map proofs, rewards.
 - [x] 13 (12-19 night). The walker's late gyms solved with no skip (080); every rival's Festival match past against
   present, Mila's past the first battle beside her (Bosses 123).
@@ -99,7 +103,7 @@ replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over la
   directions skipped, badge names and next-stop lines after Gyms 1–4, three off-screen scenes restaged (570, 578, 529).
   Gemini's part is in REVIEW.md (2026-12-16, "A blind playthrough"). Then Gemini's own blind-playtest report and its
   32 voiced filler lines went in, with the Ch1 wild-level ramp (Lacecliff 9–13, Marram Down 12–16).
-- [ ] The cut-over: New Game turns S195 on; retire the old Act I events (the build sheet's table) and re-key Cap Lock's
+- [ ] The cut-over (**one word now:** `NEW_GAME = true` in Core 053, tested both ways; today a new game still starts the OLD story): New Game turns S195 on; retire the old Act I events (the build sheet's table) and re-key Cap Lock's
   quests to the new chapters. Waiting on Reuben's go-ahead.
 - [x] Act I difficulty, every battle fought (Reuben, 2026-12-16): `RB_REAL=1` on the walker
   (`rb_ch1/020_RealBattles.rb`) and `RG1`–`RG4` in the win-rate test (`winrates_reboot.rb`). Results and changes:
@@ -231,7 +235,7 @@ Added 2026-12-09 night, more fields (Reuben: take them from Reborn, Rejuvenation
 - [x] **(Gemini)** `story/39_SCRIPT_CH20.md` line 124 (`[GLACIER_SCOUT,Sten]` → `[HARPOONER,Sten]`, verified `check_script_trainers.py`: `0 missing from pbs/trainers.txt`).
 - [ ] **(Reuben)** Two results of the measurement are left as they are until you say otherwise. On **Hard** the Rift pair (Hjal & Ama, Deep Earth, with Icicle Crash) beats six level-matched Pokemon 59 times in 60; it was 19 in 60. The Wardguard's ladder rung on **Casual** went from 3 losses in 60 to 19 (the Chess Board's Pawn and Queen, not his moves). Both are one table edit in `tools/trainer_field_sets.py`.
 - [x] Opening key-events GIFs, 2026-12-10: `docs/cutscene_previews/ch00_key_events.gif` (the last ferry, the queue at the gate, the scan), `ch01` (the starter, Juno's spar, Kestrel, the orchard and the Bleed, Kaito's seal), `ch02` (Saltmere, J1, the Playhouse, Dorian, the Eevee). From one walk, New Game to badge 2 in 716 s, with `ACT1_SHOTS=1 ACT1_HOUR=16` (the walk records the opening's beats now, and can pin the game clock so outdoor frames are not night-shaded by the hour the capture runs at). Chapter 3 waits on the story-route call.
-- [ ] The Chess Board, Glitch, Back Alley and City have only route trainers on them. A Warden rematch, a story fight or a Trial on each would show them off; none is written.
+- [ ] Back Alley has only route trainers on it. (2026-12-22: the Quorum's and the Pavilion's fights use the Chess Board, Glitch and City now.)
 - [ ] The shortlist taken from Reborn, Rejuvenation and Desolation is finished (seven fields). Of those games' fields, `design/FIELD_RESEARCH.md` section 4 now has only Frozen Dimensional and Infernal with no Prismfall counterpart; several others are folded into an existing field rather than standing alone (Big Top and Concert Venue in Grand Stage, Short-Circuit in Neon Grid, Haunted and Holy in Hollow Cathedral, Murkwater and Swamp in Corrosive Mire, Sky in Stormfront). Say if any should become its own field.
 - [x] `011_FieldEffects_MapDefaults.rb` is generated: Juno's J0 no-field entries had been typed into it by hand and a regeneration would have dropped them. They are in `design/FIELD_DEFAULTS.yaml` now (`exceptions.trainers`).
 
@@ -1083,7 +1087,7 @@ Added 2026-12-11 night, Reuben: a sidequest trainer named Bob with a SpongeBob c
 - [ ] **(Gemini)** Art, when there's time: battle sprites for Tove and Mina, an icon for the Living Atlas, the Prism and Prism Sovereign ribbons
 - [ ] **(Gemini)** Lines: 7.7 while the Atlas has blank pages (`ATLAS_OPEN`, Trials 147), the losing lines I wrote for the 96
 - [x] Claude: party shortcuts (Q, D), calmer rides on a guild's Pokémon
-- [ ] Claude: the engine walk through R1–R4
+- [x] Claude: the engine walk through R1–R4 (2026-12-22: all four solved in the real engine on the proofs' routes)
 - [x] Claude: walk into water to surf (At once), quick save on Q
 - [x] **(Reuben)** Effectiveness on the move buttons: yes, with the field's boosts and hindrances (Casual always, Standard with the field's readout, Hard never). Built: Field Effects 016, EBDX Bridge 019
 - [ ] **(Reuben)** A box that comes with you: yes or no (`design/QOL_RESEARCH.md`)
