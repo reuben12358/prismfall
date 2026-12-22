@@ -1062,3 +1062,11 @@ Added 2026-12-11 night, Reuben: a sidequest trainer named Bob with a SpongeBob c
 - [x] Both games' main-path puzzles per badge, named (`design/benchmarks/main_puzzles.json`); ours counted by `tools/audit/puzzles_by_chapter.py` (48 vs 53 / 36)
 - [x] Nine road rooms proved (`mapgen/puzzles/road.py`): Ch1 ×2, Ch2, Ch3, Ch6, Ch8, the Festival road ×3; 57 once built
 - [ ] **(Gemini)** Build R1-R9 on their chapters' roads (`design/PUZZLES_ROAD.md`), set each `map` in `ROAD`, register for Reset Puzzle
+
+## The Spire's facility; the kit the game hands out (Claude, 2026-12-22; REVIEW 19-21)
+- [x] The Spire's battle facility (Core 064/065, Bosses 129; `design/SPIRE.md`): Tower singles and doubles, the Factory, sets of seven with a Warden boss, BP into Gemini's V623; `run_spire` 23/23, in run_checks
+- [x] What the game hands out by chapter (`tools/audit/road_kit.rb` → `design/benchmarks/road_kit.json`, `road_kit --check` in run_checks); the win-rate teams take it (`tools/harness/kit.rb`; `PRISM_KIT=assumed` for the old lists)
+- [x] Fernveil's delivery jobs asked for four items nothing gives (Sitrus, Lum, Leppa, Elixir): swapped (Hub 062)
+- [ ] **(Gemini)** Voice the Spire's lines (`Prismfall::Spire.voice`), dress `:SPIRE_WARDEN_ACE`, decide the three-bout streak, check the BP prices (REVIEW 19)
+- [ ] **(Gemini)** Berries and items (REVIEW 20): Sitrus/Lum/Leppa plants, the strong held items' timing, WORLD.md's missing field TMs (Thunderbolt, Calm Mind, Dragon Claw, Hyper Beam), the Heracronite and Blazikenite
+- [ ] **(Reuben / Gemini)** TMs are used up when taught (the base's FieldUse = TR): keep, or make them reusable?

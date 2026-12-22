@@ -4054,3 +4054,51 @@ For you:
    warm-up: your call.
 4. **BP prices.** Your clerk's prizes cost 10-40 BP. A cleared set pays 5 or more, so a 40 BP prize is about five or
    six sets. Re-price if you want the prizes slower or faster.
+
+### 20. What the game hands out, chapter by chapter, and what isn't anywhere (Claude, 2026-12-22)
+
+`tools/audit/road_kit.rb` reads every map for:
+- item balls, gifts, Mart stock (with its badge gates) and berry plants;
+- the side quests' rewards (dated by their unlock), the Trials' rank rewards, the puzzle boxes, and the gift Pokémon's
+  held items.
+
+It sorts each held item, TM, ring and healing item by chapter, and marks whether it is on the chapter's road (the
+road itself, the Gyms, the towns and their shops) or off it. The result is `design/benchmarks/road_kit.json`, and
+`run_checks.sh` fails when that file goes out of date. The win-rate test now builds its teams from this (item 21).
+Placing items is yours, so here is what came out:
+
+1. **No Sitrus, Lum or Leppa Berry exists anywhere.** No plant, item ball, gift or Mart has one, and nothing gives an
+   Elixir. The road's berry plants grow Oran, Pecha, Cheri and Aspear. A wild Gulpin, Audino or Greedent sometimes
+   holds a Sitrus, and that is the only source. Fernveil's delivery jobs asked for all four, so I swapped those four
+   for things the game does give (Hub 062). Sitrus plants in Act I or II would give the early fights the berry every
+   Pokémon game leans on.
+2. **The strong held items come late:**
+   - Leftovers: on the road only at Crownhaven's Outfitter (Ch19); off it, Ch6 (the Wenlow quest).
+   - Life Orb: Ch17, off the road (the Gloamwood Verge mural shrine).
+   - Focus Sash: Ch18 (Thornwatch's Mart).
+   - Choice items: Ch16–19.
+   - Earlier: Expert Belt in Ch6 (Charwell), Assault Vest in Ch9 (The Tailings), and the type boosters from Ch1.
+
+   That may be the intent. If not, a Leftovers in Act II and a Life Orb in Act III would sit where most games put them.
+3. **WORLD.md 6's field TMs that aren't on their maps.** Thunderbolt TM24 (the Lowlight), Calm Mind TM04 (the Dreaming
+   Quarter) and Dragon Claw TM02 (Wyrmscar Rift) are only in Crownhaven's TM Mart, so not before Ch19. Hyper Beam TM15
+   (Crownhaven) is nowhere. The Hush has no Will-O-Wisp TM61 (Brann's is the only one).
+4. **Two Mega Stones from Mega 001's table aren't placed:** the Heracronite (Gossamer Wood, the old sap tree, 524)
+   and the Blazikenite (Thornwatch, the war-brazier on the gate tower, 870). The Latiasite and Latiosite (Shardfall
+   Isles, 905) aren't on the map either.
+5. **TMs are used up when taught.** The base project's TMs are FieldUse = TR, as in Scarlet and Violet: each TM teaches
+   one Pokémon. Before Crownhaven (Ch19), the only TMs for sale are Protect, Thunder Wave and Work Up, at the Lumen
+   Arcade's 2F (Ch4). I haven't changed that (it's a feel decision for you and Reuben). The test teams now get one
+   teach per copy.
+
+### 21. The win-rate test now uses the game's own items and TMs (Claude, 2026-12-22)
+
+Nothing for you to do here; this is so the numbers make sense.
+- The test teams used to hold items and know TMs the harness assumed: a Sitrus on the lead, Leftovers from Gym 5, a
+  Life Orb from Gym 7. They now take the kit from item 20, one teach per TM.
+- Re-measured both ways on the same fights and seeds (`design/KIT_WINRATES.md`, `design/DIFFICULTY_ALL_ACTS.md`):
+  - **Typical teams: no change** (23.3% against 23.9% over 107 fights).
+  - **Prepared teams: 3 points lower** overall, and 6 lower in Act IV, where the assumed Life Orb, Focus Sash and
+    Choice items had mattered most. Nyx (60% → 7%) and Quent at the Sun Court (67% → 27%) moved the most.
+- No team was changed ("keep it hard!"). If you place the items in item 20, `ruby tools/audit/road_kit.rb --write`
+  picks them up, and the test follows.

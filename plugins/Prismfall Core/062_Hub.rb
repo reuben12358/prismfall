@@ -43,12 +43,14 @@ module Prismfall
     RANK_NAMES = { :NORMAL => "Normal", :BRONZE => "Bronze", :SILVER => "Silver", :GOLD => "Gold", :DIAMOND => "Diamond",
                    :SUPER => "Super", :ULTRA => "Ultra", :HYPER => "Hyper", :MASTER => "Master" }.freeze
 
-    # DELIVER wants, by stars
+    # DELIVER wants, by stars: only what the game hands out (design/benchmarks/road_kit.json, the marts, the berry
+    # plants). No map grows a Sitrus, Lum or Leppa Berry and nothing gives an Elixir (2026-12-22), so they are out
+    # until one does (REVIEW 20).
     WANTS = {
       1 => [[:ORANBERRY, 3], [:PECHABERRY, 3], [:CHERIBERRY, 3], [:POTION, 3], [:REPEL, 2], [:POKEBALL, 5]],
-      2 => [[:SITRUSBERRY, 2], [:SUPERPOTION, 3], [:REVIVE, 1], [:FULLHEAL, 2], [:GREATBALL, 3], [:ESCAPEROPE, 2]],
-      3 => [[:HYPERPOTION, 2], [:REVIVE, 3], [:LEPPABERRY, 2], [:ULTRABALL, 3], [:ETHER, 2], [:STARDUST, 2]],
-      4 => [[:MAXPOTION, 2], [:FULLRESTORE, 1], [:MAXREVIVE, 1], [:ELIXIR, 2], [:LUMBERRY, 2], [:STARPIECE, 1]]
+      2 => [[:ASPEARBERRY, 3], [:SUPERPOTION, 3], [:REVIVE, 1], [:FULLHEAL, 2], [:GREATBALL, 3], [:ESCAPEROPE, 2]],
+      3 => [[:HYPERPOTION, 2], [:REVIVE, 3], [:MAXREPEL, 3], [:ULTRABALL, 3], [:ETHER, 2], [:STARDUST, 2]],
+      4 => [[:MAXPOTION, 2], [:FULLRESTORE, 1], [:MAXREVIVE, 1], [:ETHER, 4], [:FULLHEAL, 4], [:STARPIECE, 1]]
     }.freeze
     # a job's prize besides money and points, by stars
     PRIZES = {

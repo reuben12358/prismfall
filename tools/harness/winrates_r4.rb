@@ -23,7 +23,14 @@
 #   252/252 EVs from 8 badges (85 each before); moves chosen against the foe's types with every TM out by then (Bleed
 #   zones too), a setup or recovery move, Protect in doubles; Life Orb / Choice / Leftovers / Focus Sash / Assault Vest
 #   by role; from the Ring (PrismfallMega::RING_BADGES) one Mega (the best member with a stone out by then) and one Z-crystal.
+# 2026-12-22: the TMs, held items, stones and crystals are now the game's own by then (tools/harness/kit.rb, from
+#   tools/audit/road_kit.rb over the built maps and the quest data): a typical team takes the road's, a prepared one
+#   everything a save can reach. A TM is used up when taught (the base's TMs are FieldUse = TR, as in Scarlet and
+#   Violet), so each copy goes to one team member (a mart's to as many as want it). Several assumed above come later or not at all (no Sitrus Berry anywhere, Leftovers
+#   on the road only in Crownhaven, a Life Orb in Chapter 17); others sooner. PRISM_KIT=assumed: the lists above.
 #===============================================================================
+load File.join(HARNESS_DIR, "kit.rb")
+
 module WR4
   POOL = JSON.parse(File.read(File.join(HARNESS_DIR, "winrate_pools.json")))["species"]
 
@@ -70,7 +77,9 @@ module WR4
   BLEED_TMS = { :WORKUP => 2, :WILLOWISP => 14, :TRICKROOM => 16 }
   HM_ONLY = [:ROCKSMASH, :STRENGTH, :FLY, :CUT]   # field moves ride on an HM slave, not on the team
 
+  # The TMs a player has by then: the game's (Kit, tools/harness/kit.rb; PRISM_KIT=assumed: the lists above)
   def self.tms(b, prepared)
+    return Kit.tms(b, prepared) if Kit.game?
     l = GYM_TMS[1..[b, 18].min].compact
     FIELD_TMS.each { |m, s| l << m if s <= b }
     BLEED_TMS.each { |m, s| l << m if s <= b } if prepared
@@ -198,7 +207,8 @@ module WR4
   def self.pick_moves(pk, b, prepared, foe, double, rng, fmods = {})
     sd = pk.species_data
     learned = sd.moves.select { |lv, _m| lv <= pk.level }.map { |_lv, m| m }
-    pool = (learned + tms(b, prepared).select { |m| pk.compatible_with_move?(m) }).uniq - HM_ONLY
+    # a TM the game gave is used up when taught (Kit): a copy already taught to a teammate is gone
+    pool = (learned + tms(b, prepared).select { |m| pk.compatible_with_move?(m) && (!@tm_purse || @tm_purse.has?(m)) }).uniq - HM_ONLY
     attacks = pool.select { |m| move_power(m) > 0 }
     chosen = []
     3.times do
@@ -228,7 +238,9 @@ module WR4
     end
     chosen << fourth if fourth
     chosen = (chosen + learned.reverse).uniq.first(4) if chosen.size < 4
-    chosen.compact
+    chosen = chosen.compact
+    chosen.each { |m| @tm_purse.take(m) if @tm_purse && !learned.include?(m) }
+    chosen
   end
 
   #----------------------------------------------------------------------------- one Pokemon
@@ -278,10 +290,11 @@ module WR4
     (bst(sd) / 500.0)**2.5 * off**1.4 / [dfn, 0.25].max**0.9
   end
 
-  def self.mega_for(species, b)
+  def self.mega_for(species, b, prepared = true)
     return nil if b < PrismfallMega::RING_BADGES
+    return nil if Kit.game? && !Kit.ring?(b, prepared)
     PrismfallMega::STONES.each do |stone, h|
-      next if h[:badges] > b
+      next if Kit.game? ? !Kit.has?(stone, b, prepared) : h[:badges] > b
       found = false
       GameData::Species.each { |s| found = true if s.species == species && s.mega_stone == stone }
       return stone if found
@@ -289,10 +302,11 @@ module WR4
     nil
   end
 
-  def self.zcrystal_for(type, b)
+  def self.zcrystal_for(type, b, prepared = true)
     return nil if b < PrismfallMega::RING_BADGES
+    return nil if Kit.game? && !Kit.ring?(b, prepared)
     PrismfallMega::Z_CRYSTALS.each do |cr, h|
-      next if h[:badges] > b
+      next if Kit.game? ? !Kit.has?(cr, b, prepared) : h[:badges] > b
       it = GameData::Item.try_get(cr)
       next if !it
       zt = PrismfallZ::CRYSTALS[cr] rescue nil
@@ -362,13 +376,100 @@ module WR4
         team << [sd, cap - offsets[i % offsets.size]]
       end
     end
+    @tm_purse = Kit.game? ? Kit::Purse.new(b, prepared, true) : nil   # the TMs to share out (each copy taught once)
     party = team.map { |sd, lv| make(sd, lv, b, prepared, prepared ? foe : nil, double, rng, field_mods(f[:field])) }
     give_items(party, b, prepared, rng)
+    @tm_purse = nil
     party = party.rotate(rng.rand(party.size))
     party
   end
 
+  # The items the game has handed out by then (Kit): each once per copy found (a mart's or a berry plant's without
+  # end). Prepared: the Mega and Z-crystal as below, then Life Orb, a Choice item, Leftovers, Assault Vest, Focus Sash
+  # by role when the game has given them, the rest a type booster it has, else a berry, else Expert Belt and the like.
+  # Typical: the lead a berry, and by chance Leftovers, a Life Orb, a booster or a berry, as below.
+  def self.give_items_game(party, b, prepared, rng)
+    purse = Kit::Purse.new(b, prepared)
+    phys = lambda { |pk| pk.attack >= pk.spatk }
+    power = lambda { |pk| [pk.attack, pk.spatk].max * (pk.speed + 100) }
+    bulk = lambda { |pk| pk.totalhp * (pk.defense + pk.spdef) }
+    booster = lambda do |pk|
+      t = pk.moves.map { |m| GameData::Move.get(m.id) }.select { |d| d.category != 2 && pk.types.include?(d.type) }.first
+      purse.take(t && BOOST[t.type])
+    end
+    party.each { |pk| pk.item = nil }
+    if prepared
+      order = party.sort_by { |pk| -power.call(pk) }
+      if b >= PrismfallMega::RING_BADGES
+        mpk = order.find { |pk| (st = mega_for(pk.species, b, true)) && purse.has?(st) }
+        mpk.item = purse.take(mega_for(mpk.species, b, true)) if mpk
+        order.each do |pk|
+          next if pk.item
+          d = pk.moves.map { |m| GameData::Move.get(m.id) }.select { |x| x.category != 2 }.max_by { |x| move_power(x.id) }
+          cr = d && zcrystal_for(d.type, b, true)
+          next if !cr || !purse.has?(cr)
+          pk.item = purse.take(cr)
+          break
+        end
+      end
+      free = order.reject { |pk| pk.item }
+      if purse.has?(:LIFEORB) && (lo = free.shift)
+        lo.item = purse.take(:LIFEORB)
+      end
+      if (ch = free.first)
+        want = phys.call(ch) ? :CHOICEBAND : :CHOICESPECS
+        want = :CHOICESCARF if !purse.has?(want) && purse.has?(:CHOICESCARF)
+        if purse.has?(want)
+          free.shift
+          ch.item = purse.take(want)
+          st = ch.moves.find { |m| GameData::Move.get(m.id).category == 2 }
+          if st   # a Choice item with a status move is wasted: that slot gets the best attack it doesn't have
+            sd = ch.species_data
+            lv_moves = sd.moves.select { |lv, _m| lv <= ch.level }.map { |_lv, m| m }
+            pool = (lv_moves + tms(b, true).select { |m| ch.compatible_with_move?(m) && (!@tm_purse || @tm_purse.has?(m)) }).uniq - HM_ONLY
+            alt = pool.reject { |m| ch.hasMove?(m) }.select { |m| move_power(m) > 0 }.max_by { |m| attack_score(sd, m, nil) }
+            if alt
+              ch.moves[ch.moves.index(st)] = Pokemon::Move.new(alt)
+              @tm_purse.take(alt) if @tm_purse && !lv_moves.include?(alt)
+            end
+          end
+        end
+      end
+      if purse.has?(:LEFTOVERS) && (lf = free.max_by { |pk| bulk.call(pk) })
+        lf.item = purse.take(:LEFTOVERS)
+        free.delete(lf)
+      end
+      if purse.has?(:ASSAULTVEST) && (av = free.select { |pk| pk.moves.all? { |m| GameData::Move.get(m.id).category != 2 } }.max_by { |pk| bulk.call(pk) })
+        av.item = purse.take(:ASSAULTVEST)
+        free.delete(av)
+      end
+      if purse.has?(:FOCUSSASH) && (fs = free.min_by { |pk| bulk.call(pk) })
+        fs.item = purse.take(:FOCUSSASH)
+        free.delete(fs)
+      end
+      free.each_with_index { |pk, i| pk.item = (i.even? && booster.call(pk)) || purse.berry || purse.fallback }
+    else
+      party.each_with_index do |pk, i|
+        r = rng.rand
+        pk.item = if i == 0 then purse.berry
+                  elsif r < 0.2 && purse.has?(:LEFTOVERS) then purse.take(:LEFTOVERS)
+                  elsif r < 0.35 && purse.has?(:LIFEORB) then purse.take(:LIFEORB)
+                  elsif r < 0.65 then booster.call(pk) || purse.berry
+                  elsif r < 0.9 then purse.berry
+                  end
+      end
+      if b >= PrismfallMega::RING_BADGES   # a typical player uses a Mega if one of the team's stones is out by then (6 in 10)
+        cand = party.select { |pk| (st = mega_for(pk.species, b, false)) && purse.has?(st) }
+        if !cand.empty? && rng.rand < 0.6
+          pk = cand.sample(random: rng)
+          pk.item = purse.take(mega_for(pk.species, b, false))
+        end
+      end
+    end
+  end
+
   def self.give_items(party, b, prepared, rng)
+    return give_items_game(party, b, prepared, rng) if Kit.game?
     used = []
     phys = lambda { |pk| pk.attack >= pk.spatk }
     power = lambda { |pk| [pk.attack, pk.spatk].max * (pk.speed + 100) }

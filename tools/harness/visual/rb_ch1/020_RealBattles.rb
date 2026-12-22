@@ -14,10 +14,17 @@
 #     (after one turn of fighting); buys Poké Balls and potions in each town with the money it has;
 #   * heals at every town with a Pokémon Center, and before each Gym Leader (walks back to the Center);
 #   * uses potions between battles (under half HP) and up to three in a battle;
-#   * a new move replaces the weakest one when it is stronger; nothing is taught by TM;
+#   * a new move replaces the weakest one when it is stronger; nothing is taught by TM (RB_KIT=1: see below);
 #   * with six in the party it still catches a clearly stronger wild species (base stats 40 above its weakest
 #     member's): Ultra Balls from the fifth badge, thrown from the first turn; the weakest goes to the PC
 #     (RB_UPGRADE=0: the six it has are the six it keeps).
+# RB_KIT=1, a third model (Claude, 2026-12-22): it also takes what the road hands out (design/benchmarks/road_kit.json,
+# tools/audit/road_kit.rb): on the first visit to a map, its item balls and gifts (not a Gym's TM: the Leader's event
+# gives that for real), two berries from each berry plant, and one of each held item its Marts sell when the money
+# is spare (three times the price). Before each battle every Pokemon without an item gets the best it has: a Life
+# Orb, Leftovers, Expert Belt, Assault Vest or a Choice item (no status move), Focus Sash, its STAB type booster,
+# Shell Bell, a berry. Each TM (used up when taught, FieldUse = TR) goes to the highest-level member that can learn
+# it, when the move is stronger than its weakest.
 # When it loses a fight the story does not let it lose: it is healed (the blackout), pays the blackout's money,
 # trains on the last grass it saw (RB_GRIND real wild battles) and tries again; after RB_TRIES losses the fight is
 # marked a WALL and passed, so the rest of the act can still be measured.
@@ -43,6 +50,16 @@ module RealRun
   # on the first turn (switch-training, how a team is raised without an Exp. All). RB_STYLE=carry: the strongest leads.
   STYLE     = (ENV["RB_STYLE"] || "team")
   EXPALL    = ENV["RB_EXPALL"] == "1"         # force the Exp. All's effect on (Larch hands one over in the reboot's Chapter 1 now, so it is on anyway)
+  KIT       = ENV["RB_KIT"] == "1"            # takes and uses the held items and TMs the road hands out (above)
+  HANG      = (ENV["RB_HANG"] || 40).to_i     # seconds without a battle line, or a message, before a battle counts as hung
+  KIT_FILE  = File.expand_path("../../../../design/benchmarks/road_kit.json", __dir__)
+  KIT_ORDER = %i[LIFEORB LEFTOVERS EXPERTBELT ASSAULTVEST CHOICEBAND CHOICESPECS FOCUSSASH].freeze
+  KIT_BOOST = { :NORMAL => :SILKSCARF, :FIRE => :CHARCOAL, :WATER => :MYSTICWATER, :GRASS => :MIRACLESEED,
+                :ELECTRIC => :MAGNET, :ICE => :NEVERMELTICE, :FIGHTING => :BLACKBELT, :POISON => :POISONBARB,
+                :GROUND => :SOFTSAND, :FLYING => :SHARPBEAK, :PSYCHIC => :TWISTEDSPOON, :BUG => :SILVERPOWDER,
+                :ROCK => :HARDSTONE, :GHOST => :SPELLTAG, :DRAGON => :DRAGONFANG, :DARK => :BLACKGLASSES,
+                :STEEL => :METALCOAT, :FAIRY => :FAIRYFEATHER }.freeze
+  KIT_BERRIES = %i[SITRUSBERRY LUMBERRY ORANBERRY].freeze
   TOWNS     = [100, 140, 120, 570, 160, 590, 180]        # a Pokémon Center and a Mart (Act I; later towns: town?)
   BIG       = /LEADER_|RIVAL_|FIXER_|RADICAL_|COMMANDER_|DOCTOR_|CHAMPION_|DIRECTOR_|CAPTAIN_|ARCEUS_/   # the story's named fights: the best leads, the log is kept
   HEALS     = [:POTION, :SUPERPOTION, :HYPERPOTION]
@@ -54,7 +71,7 @@ module RealRun
 
     def on?; return ENV["RB_REAL"] == "1"; end
 
-    # a battle that stops producing lines for 40 s is stuck: its backtrace goes to Captures/real_hang_<n>.txt and
+    # a battle that stops producing lines (or messages) for RB_HANG s (40) is stuck: its backtrace goes to Captures/real_hang_<n>.txt and
     # the battle is abandoned (recorded as a hang), so one bad interaction doesn't cost the run
     def beat; @beat = Time.now; end
     def watchdog
@@ -63,7 +80,7 @@ module RealRun
       @dog = Thread.new do
         loop do
           sleep 5
-          next if !@in_fight || !@beat || Time.now - @beat < 40
+          next if !@in_fight || !@beat || Time.now - @beat < HANG
           File.write(File.join(OUT, "real_hang_#{@n}.txt"), (main.backtrace || []).first(80).join("\n")) rescue nil
           @beat = Time.now
           main.raise(RuntimeError, "RealRun: battle hung")
@@ -230,6 +247,7 @@ module RealRun
       return if DemoRun.w_busy?
       memo[:seen][map_id] = true
       town if town?(map_id)
+      pick_up(map_id) if KIT
       if enc_type(map_id)
         memo[:grass] = map_id
         WILDS.times { |i| wild(map_id, true); DemoRun.w_settle; patch_up }
@@ -245,6 +263,92 @@ module RealRun
         DemoRun.w_settle(40000)
         patch_up
         break if $game_map.map_id != map_id
+      end
+    end
+
+    #--- RB_KIT: what the road hands out, held and taught ----------------------------------------------------------
+    def kit_rows; return (@kit_rows ||= JSON.parse(File.read(KIT_FILE))["sources"]); end
+
+    def tm_item(move)
+      @tm_items ||= begin
+        h = {}
+        GameData::Item.each { |it| h[it.move] ||= it.id if it.move && it.id.to_s =~ /\ATM\d/ }
+        h
+      end
+      return @tm_items[move.to_sym]
+    end
+
+    def pick_up(map_id)
+      ch = [$game_variables[102].to_i, 1].max
+      got = {}
+      picked = (memo[:picked] ||= {})
+      kit_rows.each do |r|
+        next if !%w[held tm].include?(r["kind"]) || r["ch"] > ch
+        next if r["where"].to_s[/\A\d+/].to_i != map_id && r["outside"] != map_id
+        next if r["gym"] && r["kind"] == "tm"                       # the Leader's own event gives it
+        key = [r["where"], r["id"]]
+        next if picked[key]
+        item = r["kind"] == "tm" ? tm_item(r["id"]) : r["id"].to_sym
+        next if !item || !GameData::Item.exists?(item)
+        where = r["where"].to_s
+        if where.end_with?("(mart)")
+          price = GameData::Item.get(item).price
+          next if $bag.has?(item) || price <= 0 || $player.money < price * 3
+          $player.money -= price
+          n = 1
+        elsif where.end_with?("(berry plant)")
+          n = 2
+        else
+          next if r["kind"] == "tm" && !where.end_with?("(item ball)") && $bag.has?(item)   # a story gift already given
+          n = [[r["n"].to_i, 1].max, 9].min
+        end
+        picked[key] = true
+        $bag.add(item, n)
+        got[item] = got[item].to_i + n
+      end
+      return if got.empty?
+      note("kit", :got => got.transform_keys(&:to_s))
+      DemoRun.log("REAL kit #{map_id}: #{got.map { |k, v| "#{k} x#{v}" }.join(', ')}")
+    end
+
+    def kit_item_for(pk)
+      status = pk.moves.any? { |m| GameData::Move.get(m.id).category == 2 }
+      phys = pk.attack >= pk.spatk
+      KIT_ORDER.each do |it|
+        next if !$bag.has?(it)
+        next if it == :ASSAULTVEST && status
+        next if (it == :CHOICEBAND || it == :CHOICESPECS) && (status || (it == :CHOICEBAND) != phys)
+        return it
+      end
+      stab = pk.moves.map { |m| GameData::Move.get(m.id) }.select { |d| d.category != 2 && pk.types.include?(d.type) }.max_by(&:power)
+      return KIT_BOOST[stab.type] if stab && KIT_BOOST[stab.type] && $bag.has?(KIT_BOOST[stab.type])
+      return :SHELLBELL if $bag.has?(:SHELLBELL)
+      return KIT_BERRIES.find { |b| $bag.has?(b) }
+    end
+
+    def equip!
+      return if !KIT || interlude?
+      team = $player.party.reject(&:egg?).sort_by { |pk| -pk.level }
+      tms = $bag.pockets.flatten(1).map { |it, _q| it }.select { |it| GameData::Item.exists?(it) && GameData::Item.get(it).is_machine? }
+      tms.uniq.each do |tm|                                                  # TMs: the strongest member it helps
+        mv = GameData::Item.get(tm).move
+        d = mv && GameData::Move.try_get(mv)
+        next if !d || d.category == 2 || d.power.to_i <= 1
+        next if GameData::Item.get(tm).is_HM?
+        pk = team.find do |p|
+          next false if !p.compatible_with_move?(d.id) || p.hasMove?(d.id)
+          p.numMoves < 4 || forget_index(p, d.id) >= 0
+        end
+        next if !pk
+        if pk.numMoves < 4 then pk.learn_move(d.id) else pk.moves[forget_index(pk, d.id)] = Pokemon::Move.new(d.id) end
+        $bag.remove(tm) if GameData::Item.get(tm).consumed_after_use?
+        note("kit_tm", :tm => tm.to_s, :to => pk.species.to_s)
+      end
+      team.each do |pk|
+        next if pk.item_id
+        it = kit_item_for(pk) or next
+        $bag.remove(it)
+        pk.item = it
       end
     end
 
@@ -326,6 +430,7 @@ module RealRun
         Harness.current_log = log
         before = party_rows
         @battle = nil; @foes0 = []; @swap_to = nil
+        equip! if KIT
         gym = (pbGetMapNameFromId($game_map.map_id).to_s =~ /Gym|Playhouse/) ? true : false   # in a gym the best leads
         line_up(!!(leader || gym || name =~ BIG || (mod == WildBattle && !own)))
         hung = false
@@ -423,6 +528,14 @@ if RealRun.on?
 
   class Player < Trainer
     def skill_level; return RealRun::SKILL; end
+  end
+
+  # a message after the battle (an evolution's, a move learned) is a sign of life too: on a loaded machine an evolution
+  # scene can take longer than the watchdog's wait, and a raise in the middle of its message left the game stuck
+  alias rr_pbMessageDisplay pbMessageDisplay unless defined?(rr_pbMessageDisplay)
+  def pbMessageDisplay(*args, &block)
+    RealRun.beat
+    return rr_pbMessageDisplay(*args, &block)
   end
 
   # no transition to draw: the battle has no visuals

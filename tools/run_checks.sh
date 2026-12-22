@@ -104,7 +104,7 @@ record script_lines_in_game INFO "$(timeout 240 "$PY" -I tools/script_sync.py 2>
 
 if [ $STATIC = 0 ]; then
   echo "== headless suites ($RUN_DIR)"
-  SUITES="base_sync all break_guards shedinja walls boss_ai mega kestrel_k5 ruin_route finale_bosses boss_ko boss_moments warden_sigils boss_wave familiar_faces bob cap_lock dojo_mentor sakuga velmora_forms relics prism_arena starlight chess_board deep_earth streets glitch mirror_arena eclipse_finalis swamp field_combos field_trainers glass_dunes war_legends weather_cells story_hooks trials beauty_contest trainers"
+  SUITES="base_sync all break_guards shedinja walls boss_ai mega kestrel_k5 ruin_route finale_bosses boss_ko boss_moments warden_sigils boss_wave familiar_faces bob cap_lock dojo_mentor sakuga velmora_forms relics prism_arena starlight chess_board deep_earth streets glitch mirror_arena eclipse_finalis swamp field_combos field_trainers glass_dunes war_legends weather_cells story_hooks trials beauty_contest spire trainers"
   if [ ! -d "$RUN_DIR/Data/Scripts" ] && [ ! -f "$RUN_DIR/Data/Scripts.rxdata" ]; then
     for s in $SUITES; do record "run_$s" SKIP "no engine test folder at $RUN_DIR (set PRISM_RUN_DIR)"; done
   else
@@ -127,6 +127,8 @@ if [ $STATIC = 0 ]; then
       check "run_$s" 2400 '([1-9][0-9]* failed|[1-9][0-9]* errors?\b|errors: [1-9])' ruby "tools/harness/run_$s.rb"
     done
     unset PRISM_OUT PRISM_COMPILE
+    # the items, TMs and rings the game hands out by chapter (the win-rate harness's kit, tools/harness/kit.rb)
+    check road_kit 600 "OUT OF DATE" ruby tools/audit/road_kit.rb --check
     BASE_LINE=$(grep -h -m1 '^\[harness\] base project:' "$LOGS/run_base_sync.log" 2>/dev/null | sed 's/^\[harness\] base project: //; s/ in .*//')
     case "$BASE_LINE" in "option A"*) ;; *) BASE_LINE="${BASE_LINE:-unknown} - NOT the playable base, the numbers below are not the game's";; esac
     # "75/79 checks passed" style summaries: fail when the two numbers differ

@@ -272,6 +272,47 @@ Festival's hijacks (Voss 27%, Voss with the conduit 40%, Quent 40%, the Gilded K
 the Sun Court 60%, and 67% for Hollis and Magnus, Quent at the Sun Court, Kael, Kestrel K9 and Valen. Casual's AI did
 not change, so these are its teams.
 
+## The items and TMs the game actually hands out (2026-12-22)
+
+The tables above give the test teams the items and TMs the harness assumed: Gym TMs from a list, a Sitrus on the lead,
+Leftovers from Gym 5, a Life Orb from Gym 7 or 8, a Focus Sash from 8, Choice items from 10 and so on.
+`tools/audit/road_kit.rb` now reads what the game really has by each chapter: every item ball, gift, Mart (with its
+badge gates), berry plant, quest reward, rank reward and puzzle box. It also marks what is on the chapter's road
+(`design/benchmarks/road_kit.json`). A typical team takes the road's items, and a prepared team takes everything a
+save can reach (`tools/harness/kit.rb`). Several assumptions were wrong:
+
+| Item or TM | Assumed | In the game: on the road | Off the road |
+|---|---|---|---|
+| Sitrus Berry | on the lead, from the start | nowhere | nowhere (a rare wild hold) |
+| Leftovers | Gym 5 | Ch19 (Crownhaven) | Ch6 (a quest) |
+| Life Orb | Gym 7–8 | never | Ch17 |
+| Focus Sash | Gym 8 | Ch18 | Ch18 |
+| Choice Band / Specs | Gym 10 | Ch18–19 | Ch16 (a quest) |
+| Assault Vest | Gym 12 | Ch9 | Ch9 |
+| Gym TMs 1, 2, 4, 6, 7, 10 | Facade, U-turn, Volt Switch, Poison Jab, Flamethrower, Ice Beam | Work Up, Struggle Bug, Charge Beam + Flash, Toxic, Will-O-Wisp, Avalanche (WORLD.md 6's list) | |
+| Thunderbolt, Calm Mind, Dragon Claw | Ch4, Ch13, Ch18 | Ch19 (Crownhaven's TM Mart) | |
+
+**TMs are used up when taught.** The base's TMs are FieldUse = TR, as in Scarlet and Violet. Before Crownhaven, only
+the Lumen Arcade (Ch4) sells any: Protect, Thunder Wave and Work Up. The test teams now get one teach per TM found,
+where before every member could learn every TM.
+
+Re-measured on the same fights, seeds and code with both kits (Standard, 15 fights a cell; every fight is in
+`design/KIT_WINRATES.md`):
+
+| | Act I | Act II | Act III | Act IV | Act V | All |
+|---|---|---|---|---|---|---|
+| Typical, game's kit | 49.8% | 19.1% | 20.4% | 9.0% | 20.7% | 23.3% (107 fights) |
+| Typical, assumed | 49.8% | 18.7% | 23.7% | 11.5% | 18.5% | 23.9% |
+| Prepared, game's kit | 8.0% | 59.1% | 60.0% | 48.2% | 48.6% | 50.3% (91 fights) |
+| Prepared, assumed | 8.0% | 62.7% | 63.0% | 54.6% | 49.4% | 53.5% |
+
+For a typical team, the game's kit and the assumed one come out the same: under one point overall, inside the noise.
+The road's type boosters and Oran Berries do about what the assumed Sitrus and boosters did. A prepared team loses
+3 points overall and 6 in Act IV, where the assumed Life Orb, Focus Sash and Choice items mattered most. Two fights
+moved by more than twice the noise: Nyx (Gym 16) 60% → 7% and Quent at the Sun Court 67% → 27%. Both are fights
+where the assumed team had a Life Orb or a Sash. The cells in the tables above were measured with the assumed
+kit, so the Act IV prepared column there reads a few points high.
+
 ## What was changed
 
 - 2026-12-21, later: the Wardens' aces from Gym 5 and the rivals' and villains' aces from Act II are two-bar bosses on
@@ -305,6 +346,9 @@ PRISM_RUN_DIR=<run dir> PRISM_OUT=<out>/<batch> PRISM_FIGHTS=G5,G6,K3 PRISM_MODE
 PRISM_SHOW_REKEY=1 ... ruby tools/harness/run_winrates.rb | grep REKEY > rekey.txt
 python3 -I tools/audit/boss_table.py <out> --rekey rekey.txt       # the tables above
 PRISM_BOSSAI_OFF=1 / PRISM_LOOKAHEAD_OFF=1 ... run_winrates.rb     # the same fights with the old AI / no lookahead
+PRISM_KIT=assumed ... run_winrates.rb                               # the old assumed items and TMs (default: the game's)
+ruby tools/audit/road_kit.rb --write                                # the game's kit by chapter, after map changes
+python3 -I tools/audit/kit_compare.py <game batch> <assumed batch>  # the two kits side by side
 python3 -I tools/audit/level_ramp.py [--all]                       # the ramp
 python3 -I tools/audit/exp_budget.py                               # the EXP table
 ```

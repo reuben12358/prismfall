@@ -166,8 +166,9 @@ module WR
                 :SHINX => 4, :MAREEP => 5, :JOLTIK => 5, :BLITZLE => 4, :GRUBBIN => 4,
                 :EMOLGA => 2 }   # 5% at night only, in the secret Rimewood Glade (563, behind the Cut sapling)
   }
-  # TMs the story has handed over by then (TM42 Facade from Dorian, TM98 Rock Smash at Brinecut, TM89 U-turn from Tamsin):
-  # each goes to the first party member that can learn it, replacing its weakest move.
+  # PRISM_KIT=assumed: the TMs these runs once assumed (TM42 Facade from Dorian, TM98 Rock Smash at Brinecut, TM89 U-turn
+  # from Tamsin): each goes to the first party member that can learn it, replacing its weakest move. By default the
+  # game's own TMs by then are taught instead (tools/harness/kit.rb: Dorian gives Work Up, Tamsin Struggle Bug).
   TMS = { :none => [], :g2 => [:FACADE, :ROCKSMASH], :g3 => [:FACADE, :ROCKSMASH, :UTURN],
           :late => [:FACADE, :ROCKSMASH, :UTURN, :SURF] }   # Surf: Volcanic's advertised answer (two quench it)
   # The team is built over the whole journey: later pools include the earlier ones (a species keeps its best weight).
@@ -446,7 +447,29 @@ module WR
     offsets = f[:offsets] || [1, 1, 2, 2, 3]   # starter at the cap; the rest a little behind it
     catches.each_with_index { |sp, i| list << [sp, f[:cap] - (PREP ? 0 : offsets[i % offsets.size])] }   # prepared = grinded to the cap
     party = list.map { |sp, lv| mon(sp, lv, rng, f[:pool]) }
-    TMS[f[:tms] || :none].each do |tm|
+    if Kit.game?   # the game's TMs by then (Kit): each attack a member can learn replaces its weakest when stronger;
+      # a TM is used up when taught, so each copy goes to one member
+      purse = Kit::Purse.new(f[:badges].to_i, PREP, true)
+      Kit.tms(f[:badges].to_i, PREP).map { |m| GameData::Move.get(m) }.select { |d| d.power.to_i > 1 && d.category != 2 }
+         .sort_by { |d| -d.power }.each do |d|
+        party.each do |pk|
+          break if !purse.has?(d.id)
+          next if !pk.compatible_with_move?(d.id) || pk.hasMove?(d.id)
+          stab = lambda { |mv| mv.power.to_i * (pk.types.include?(mv.type) ? 1.5 : 1.0) }
+          if pk.numMoves < 4
+            pk.learn_move(d.id)
+            purse.take(d.id)
+            next
+          end
+          weakest = pk.moves.min_by { |m| GameData::Move.get(m.id).category == 2 ? 1e9 : stab.call(GameData::Move.get(m.id)) }
+          wd = GameData::Move.get(weakest.id)
+          next if wd.category == 2 || stab.call(d) <= stab.call(wd)
+          pk.moves[pk.moves.index(weakest)] = Pokemon::Move.new(d.id)
+          purse.take(d.id)
+        end
+      end
+    end
+    (Kit.game? ? [] : TMS[f[:tms] || :none]).each do |tm|
       pk = party.find { |pp| pp.compatible_with_move?(tm) && !pp.hasMove?(tm) }
       next if !pk
       if pk.numMoves < 4
