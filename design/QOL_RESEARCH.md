@@ -77,12 +77,15 @@ Some things keep real time:
 3. **Start surfing by walking into the water,** and push a boulder by walking into it, with Field help set to At once.
 4. **Quick save** (Rejuvenation). A key that saves from the map with no menu, not during a story scene.
 5. **Fewer wild battles while a guild's Pokémon carries you** (Sun and Moon halves the rate).
+6. **Hyper Training with Bottle Caps** (Sun and Moon; Scarlet and Violet allow it from Lv 50): one IV, or all six with a
+   Gold Bottle Cap, counts as 31. Essentials already keeps the flag (`Pokemon#ivMaxed`). It needs the two item icons
+   from Gemini, and Gemini has already put Bottle Caps on 971 and 973.
 
 **For Reuben to decide (they change how a hard fight feels)**
-6. **Effectiveness on the move buttons.** EBDX can show "Super effective" or "Not very effective" on the move you
+7. **Effectiveness on the move buttons.** EBDX can show "Super effective" or "Not very effective" on the move you
    point at (`SHOWTYPEADVANTAGE`). It is off, and broken for v21 (it compares against 8, from an older engine). It
    would also have to count our fields. The official games show it from Sword and Shield on.
-7. **A box that comes with you** (the Let's Go games, Pokémon Zero), say as a key item part-way through the story.
+8. **A box that comes with you** (the Let's Go games, Pokémon Zero), say as a key item part-way through the story.
    Swapping a team before every boss changes the boss fights, which is why it is your call.
 
 **Gemini's (art and words)**

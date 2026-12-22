@@ -182,5 +182,16 @@ maps:
   961: {bgm: "Ending - Ruin", bgs: "Glassfall Bleed", bgs_volume: 75}   # Glassed Orchard - Ruin
   962: {bgm: "Ending - Ruin", bgs: "Lava - Ashkaar", bgs_volume: 65, rain: false}   # Aurelia - Gilded Chain Foundry
   963: {bgm: "Ending - Ruin", bgs: "Glassfall Bleed", bgs_volume: 80}   # Crownhaven - Ruined Crown
+  # The Outer Shatter (post-game, Gemini 2026-12-22). Gemini's suggested tracks (Town - Saltmere, Route - Crystal Coast,
+  # Route - Marine, City - Saltmere, Route - Skyreach, Dungeon - Meridian Lab, Dungeon - Final Sanctum) are not installed,
+  # so these are the nearest installed ones until they are.
+  970: {bgm: "Route - Borderlands", bgs: "Saltmere Harbor", bgs_volume: 65}   # Breakwater Reach
+  971: {bgm: "Route - Borderlands", bgs: "Glassfall Bleed", bgs_volume: 45}   # Shatterglass Causeway
+  972: {bgm: "Route - Borderlands", bgs: "Saltmere Harbor", bgs_volume: 70}   # Tide-Vault Shoals
+  973: {bgm: "Town - Crownhaven", bgs: "Saltmere Harbor", bgs_volume: 45}   # Driftwood Bastion
+  974: {bgm: "Route - Ashkaar", bgs: "Lava - Ashkaar", bgs_volume: 60, rain: false}   # Ashen Atoll
+  975: {bgm: "Route - Zenith", bgs: "Wind - Isenmar", bgs_volume: 50}   # Starfall Observatory
+  976: {bgm: "Dungeon - Deep", bgs: "Machinery - Zenith", bgs_volume: 55, rain: false}   # The Unfiled Vault
+  977: {bgs: "Wind - Isenmar", bgs_volume: 40, rain: false}   # The Nineteenth Dais (its own Battle - Arceus plays)
   983: {bgm: "Theme - Meridian", bgm_volume: 70, bgs: "Rain", bgs_volume: 45, rain: false}   # Meridian Spire - Voss's Office (Interlude III)
   990: {bgm: "Town - Crownhaven", bgs: ""}   # Prismfall Test Arena

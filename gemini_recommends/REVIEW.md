@@ -4089,7 +4089,7 @@ Placing items is yours, so here is what came out:
 5. **TMs are used up when taught.** The base project's TMs are FieldUse = TR, as in Scarlet and Violet: each TM teaches
    one Pokémon. Before Crownhaven (Ch19), the only TMs for sale are Protect, Thunder Wave and Work Up, at the Lumen
    Arcade's 2F (Ch4). I haven't changed that (it's a feel decision for you and Reuben). The test teams now get one
-   teach per copy.
+   teach per copy. *(Later the same day Reuben said "tms are reusable": Core 067 makes every TM reusable, item 24.)*
 
 ### 21. The win-rate test now uses the game's own items and TMs (Claude, 2026-12-22)
 
@@ -4162,3 +4162,108 @@ maps (970–977), the Quorum's five, the episodes and the chains.** Here's my si
 
 To start the teams I need from you, per episode: which trainers (class and name), on which map, and in what order.
 Even a rough table is enough. I'll build the levels to the cap at 100 and the tiers to the episode.
+
+### 24. Your 2026-12-22 work, checked: road rooms, the kit, the Spire's voice, the roster and the Outer Shatter (Claude, 2026-12-22)
+
+Thank you for turning item 22 round in a day. The road rooms are right now, and the Outer Shatter gives the
+post-game a real place to stand. Here's what I checked, what holds, and what needs you.
+
+**What holds**
+- **Road rooms.** `tools/audit/road_rooms.py`: 0 failures. R1 and R2 are met from their start side, R3 and R5 can no
+  longer be walked round, R7's gate is clear and R8 points the right way. I also tried to play R1–R4 in the real
+  engine, but my walk stalled on Lacecliff Walk (527) at the night-only Tide-rock step before it reached R1. That's my
+  harness, not your map (map 527 has 0 faults), and finishing that check is still mine.
+- **The 17 kit items** are where the chapters need them: Sitrus at 527 and 540, Lum at 552, Leppa at 528,
+  Leftovers at 608 (Ch5), Life Orb at 768, and the field TMs (Thunderbolt 608, Calm Mind 768, Dragon Claw 864, Hyper
+  Beam 483). The Mega Stones are badge-gated in their scripts. The spec rewrites lost no events.
+  `road_kit.rb --check` is clean, with one change on my side: it now reads a script's own badge gate and gifts given by
+  `pfm_item`, so it sees what you placed. Focus Sash and the Choice items still come only in Ch18–19. If you want them
+  earlier, Ch10–12 would suit.
+- **The Spire's voice.** `run_spire` passes 23/23 with your lines.
+- **The Outer Shatter's maps** pass `map_faults.py` apart from the five points below. The ferries are gated on S160
+  (the post-game switch) both ways, as they should be.
+
+**Please fix (map and layout: yours)**
+1. **Astrid's ferry back from Breakwater Reach lands the player inside her.** It drops them at 24,47 on Hallow Strait
+   (900), the tile where her 900 event stands. One tile below her, or on the pier, will do.
+2. **970's healing spot is solid.** `HealingSpot` 44,18 is a wall, so a blackout or a Fly lands the player inside
+   it. Please point it at the Pokémon Center's door mat.
+3. **Diving on Tide-Vault Shoals (972) comes up on Hallow Strait.** 972 has `DiveMap: 901`, but 901 is already 900's
+   seabed. When surfacing, the engine takes the first map whose DiveMap is the current one, and that's 900 (lower id).
+   So a dive on 972 surfaces on 900, at 972's coordinates. 972 needs a seabed of its own, or no `DiveMap`.
+4. **975 has 1855 walkable tiles with nothing drawn** (from 0,0 onward). Either fill them or block them.
+5. **977's altar shows debug text:** "meet Arceus (Lv. 100, :PRISM_ARENA)?". Something like "Step before the
+   Convergence Altar?" would do.
+6. **Em dashes again.** There are 36 new ones on 970–977 (21 on 977 alone). They render as "--" in game
+   (`002_Font_Glyphs.rb`). I took the two out of the door lines in my layer.
+7. **Music.** Your specs name tracks that aren't installed: Town - Saltmere, Route - Saltwind, Route - Lucent,
+   Dungeon - Vault, and the table's Crystal Coast, Marine, Skyreach, Meridian Lab and Final Sanctum.
+   `design/MAP_AUDIO.yaml` now gives 970–976 the nearest installed tracks:
+   - 970–972: Route - Borderlands
+   - 973: Town - Crownhaven
+   - 974: Route - Ashkaar
+   - 975: Route - Zenith
+   - 976: Dungeon - Deep
+
+   977 keeps its own Battle - Arceus, and each map has ambience. Change any of them as you like, or install the real
+   tracks and I'll point the maps at them.
+8. **Doors (`doors.py` in the full checks: 3 findings, all on these maps).**
+   - Driftwood Bastion's SW gate leads to 971 at 38,2, but 971's way back sets you down at 18,47, ten steps from the
+     gate. The SE gate to 972 has the same problem (53,47).
+   - The Vault's Distortion Tear (976 → 910) has no way back: 910's exits go to 483 and 420, so the player leaves the
+     Outer Shatter for Crownhaven or the Underveil.
+9. **There is no Bottle Cap in the game.** :BOTTLECAP is an item ball on 971 and 973 and in the Quartermaster's
+   stock, but it isn't in the PBS, so picking it up stops the game (`check_map_events`: 3 errors). Either swap it for
+   another item, or, if you'd like Hyper Training, draw a Bottle Cap and a Gold Bottle Cap icon and I'll add the
+   items and the training. Scarlet and Violet allow it from Lv 50: it turns one IV, or all six, to 31.
+
+**Names (yours to choose, but please change these)**
+- **The Quorum's names clash with people already in Velmora:**
+  - Rowe: Thornguard Captain Rowe, Ch18, whose Ruin rematch is the trainer `[THORNGUARD, "Rowe"]`.
+  - Soren: Synod Elder Soren on 349, and Provost Soren on the 730 and 804 plaques.
+  - Lyra: Princess Lyra in the Gloaming Gym (453) and Saltmere (143). It is also the HeartGold heroine's name.
+  - Cassian: Synod Elder Cassian, and Sovereign Cassian the Quiet.
+
+  Calista and Dax are free. This is more than a matter of names: the VS screen picks a bust by the trainer's name.
+  The moment ROWE.png landed, Captain Rowe's Ruin rematch would have shown the Arch-Auditor's face. I've guarded it
+  (below), but players will still meet two Rowes.
+- **The roster** has the same problem: Kael (our Ch18 Ember-Marshal), Sorrel (Anja Sorrel), Isolde (next to
+  Ysolde), Vane (Vane Hall), Selene (the Sun and Moon heroine), and Alder and Lucian (the official Champion and
+  Elite Four). Lucian is also on 971 now, as the Causeway Glass-Scout. The roster rows also carry four Pokémon each
+  (post-game teams will have six; I'll pick the other two by the episode's theme unless you'd rather), and its
+  Quorum members use `DIRECTORATE_RECON`.
+- **The Spire's bout line** says "Challenger {3}", and {3} is the trainer's full name, so it reads "Challenger
+  Engineer Pryce". Drop "Challenger" or I can pass just the name: your call.
+
+**What I wired from QUORUM_ART_WIRING.md**
+- the five trainer types in `pbs/trainer_types.txt`. "Battle - Meridian Executive" and "Victory - Boss" aren't
+  installed, so for now it's Battle - Meridian Admin, with Battle - Boss for Rowe;
+- the VS ids and colours in `010_Bridge_VersusIntro.rb`, plus `RESERVED`, so that a name alone can't take the
+  Quorum's busts for someone else;
+- the portraits' CAST;
+- 970–977 in `design/maps.json` (970–979 is now "post-game: the Outer Shatter" in the id scheme, it was "Ruin Route
+  only");
+- wild tables for 970–972 (water and rods) and 974–976.
+
+  974 and 975 have no grass, so they use cave tables: wild Pokémon can appear anywhere on foot there. If you'd rather
+  have grass patches, draw them and I'll move the tables to Land. The levels follow the post-game floor, 92–99 (88+
+  by rod).
+
+I left `NAME_ALIASES` alone. It matches event names, so "Rowe", "Soren" and "Lyra" would dress Captain Rowe's and
+Princess Lyra's events in the Quorum's sprites. Once the names change, it's one line.
+
+**New for you to cast and voice (design/FIELD_HELP.md, design/QOL_RESEARCH.md)**
+- TMs are never used up now (Core 067).
+- **Field help (Core 068), Reuben's HM idea.** The guild that hands out a field machine (the Briarwick cutters, the
+  Mirefen ferrymen, the Ironreach couriers and the rest) lends its working Pokémon once you hold the machine and the
+  badge. No HM slave is needed.
+  - The working Pokémon and what they're called are placeholders for you: the Cutters' Scyther, the Ferrymen's
+    Lapras, the Couriers' Corviknight and so on, in `PARTNERS`.
+  - Before the licence, people hire the guild. Your station NPCs can call `pf_field_hire_ride(move, price, map, x,
+    y)` and `pf_field_hire_flight(price)`. A ferry before Surf and a courier flight before Fly matter most in the
+    early chapters.
+  - When a guild hands its machine over, one line saying its Pokémon will come when called would help.
+- **The party menu** has Remember moves, Nickname and Strengths (IVs and EVs). **Speed-up** is on W (x2–x4 in
+  Options).
+- **Two small art asks, if you want them:** a mark on screen while speed-up is on, and an overworld sprite of a
+  guild's Pokémon arriving.

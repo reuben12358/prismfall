@@ -670,6 +670,14 @@ module PrismfallMaps
     961 => { :bgm => "Ending - Ruin", :bgs => "Glassfall Bleed", :bgs_volume => 75, :rain => true },   # Glassed Orchard - Ruin
     962 => { :bgm => "Ending - Ruin", :bgs => "Lava - Ashkaar", :bgs_volume => 65 },   # Aurelia - Gilded Chain Foundry
     963 => { :bgm => "Ending - Ruin", :bgs => "Glassfall Bleed", :bgs_volume => 80, :rain => true },   # Crownhaven - Ruined Crown
+    970 => { :bgm => "Route - Borderlands", :bgs => "Saltmere Harbor", :bgs_volume => 65, :rain => true },   # Breakwater Reach
+    971 => { :bgm => "Route - Borderlands", :bgs => "Glassfall Bleed", :bgs_volume => 45, :rain => true },   # Shatterglass Causeway
+    972 => { :bgm => "Route - Borderlands", :bgs => "Saltmere Harbor", :bgs_volume => 70, :rain => true },   # Tide-Vault Shoals
+    973 => { :bgm => "Town - Crownhaven", :bgs => "Saltmere Harbor", :bgs_volume => 45, :rain => true },   # Driftwood Bastion
+    974 => { :bgm => "Route - Ashkaar", :bgs => "Lava - Ashkaar", :bgs_volume => 60 },   # Ashen Atoll
+    975 => { :bgm => "Route - Zenith", :bgs => "Wind - Isenmar", :bgs_volume => 50, :rain => true },   # Starfall Observatory
+    976 => { :bgm => "Dungeon - Deep", :bgs => "Machinery - Zenith", :bgs_volume => 55 },   # The Unfiled Vault
+    977 => { :bgs => "Wind - Isenmar", :bgs_volume => 40 },   # The Nineteenth Dais
     983 => { :bgm => "Theme - Meridian", :bgm_volume => 70, :bgs => "Rain", :bgs_volume => 45 },   # Meridian Spire - Voss's Office
     990 => { :bgm => "Town - Crownhaven", :bgs => "" },   # Prismfall Test Arena
   }

@@ -1061,3 +1061,16 @@ Added 2026-12-11 night, Reuben: a sidequest trainer named Bob with a SpongeBob c
 - [x] Both games' main-path puzzles per badge, named (`design/benchmarks/main_puzzles.json`); ours counted by `tools/audit/puzzles_by_chapter.py` (48 vs 53 / 36)
 - [x] Nine road rooms proved (`mapgen/puzzles/road.py`): Ch1 ×2, Ch2, Ch3, Ch6, Ch8, the Festival road ×3; 57 once built
 - [x] **(Gemini)** Build R1-R9 on their chapters' roads (`design/PUZZLES_ROAD.md`), set each `map` in `ROAD`, register for Reset Puzzle (`8d615f9` + `d4ea256`, 12 `pf_road_*.png` sprites, 9/9 live Ruby runtime sim + 9/9 Visual QA PASS, 57 vs Reborn 53)
+
+## Field help, TMs and quality of life; the Outer Shatter wired (Claude, 2026-12-22; REVIEW 24)
+- [x] TMs never used up (Core 067); the kit and real battles count them as reusable
+- [x] Field help (Core 068, `design/FIELD_HELP.md`): a guild's working Pokémon does the field job with its machine and the badge; Ask / At once; Flash on arrival; Fly from the Town Map; hire services
+- [x] Party menu: Remember moves, Nickname, Strengths (Core 069); speed-up on W, x2–x4 (Core 070); `design/QOL_RESEARCH.md`; `run_items.rb` (29 checks) in the full checks
+- [x] Rock Climb's licence on reboot saves (Halvor, 303)
+- [x] Outer Shatter wiring: Quorum trainer types, VS busts (name clashes guarded), portraits, `maps.json`, map audio, wild tables 970–976
+- [ ] **(Gemini)** Outer Shatter fixes, REVIEW 24 items 1–9: Astrid's return tile, 970's healing spot, 972's dive map, 975's empty tiles, 977's debug line, em dashes, music names, the three door findings, the Bottle Cap
+- [ ] **(Gemini)** Rename the Quorum's Rowe, Soren, Lyra and Cassian, and the roster's Kael, Sorrel, Isolde, Vane, Selene, Alder and Lucian
+- [ ] **(Gemini)** Field help: cast and name the guilds' Pokémon (`PARTNERS`), place hire stations (`pf_field_hire_ride` / `pf_field_hire_flight`), a hand-over line per guild
+- [ ] Claude: the Quorum's 20 fights and the 96 story teams at six Pokémon; quest skeletons PG_EP1–9
+- [ ] Claude: the engine walk through R1–R4 (stalled at 527's night-only step); next QoL from `design/QOL_RESEARCH.md` (shortcuts, Battle Inspect, bump to surf)
+- [ ] **(Reuben)** Effectiveness on the move buttons, and a box that comes with you: yes or no (`design/QOL_RESEARCH.md` 7–8)

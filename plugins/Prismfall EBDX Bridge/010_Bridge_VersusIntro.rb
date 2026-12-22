@@ -31,6 +31,12 @@ module PrismfallVS
     :RIVAL_KESTREL  => "KESTREL",
     :RIVAL_KESTREL_OVERDRIVE => "KESTREL_OVERDRIVE",
     :LARCH          => "LARCH",
+    # The Unseen Quorum (post-game; Gemini art drop 2026-12-22, QUORUM_ART_WIRING.md)
+    :QUORUM_ROWE    => "ROWE",
+    :QUORUM_SOREN   => "SOREN",
+    :QUORUM_CALISTA => "CALISTA",
+    :QUORUM_DAX     => "DAX",
+    :QUORUM_LYRA    => "LYRA",
     :LEADER_DORIAN  => "DORIAN",
     :RIVAL_REID => "REID", :RIVAL_TESSA => "TESSA", :RIVAL_MILA => "MILA", :RIVAL_ROMAN => "ROMAN",   # the story reboot's cast
     :FIXER_ILANA => "ILANA", :FIXER_VEX => "VEX", :COMMANDER_HOLLIS => "HOLLIS",
@@ -94,7 +100,16 @@ module PrismfallVS
     "TITANIA" => :red, "SHIV" => :grey, "LIN" => :green, "NOVA" => :red,
     "ZARA" => :rose, "REFLECTION" => :grey, "WENLOW" => :teal,
     "ASHKAAR_OFFICER" => :red, "ISENMAR_OFFICER" => :blue, "MERIDIAN_ADMIN" => :grey, "MERIDIAN_ASHE" => :grey,
-    "OCTAVE_SINGER" => :gold
+    "OCTAVE_SINGER" => :gold,
+    # The Unseen Quorum
+    "ROWE" => :gold, "SOREN" => :blue, "CALISTA" => :violet, "DAX" => :red, "LYRA" => :violet
+  }
+  # A bust that belongs to one trainer type only. Velmora has other people by these names (Thornguard Captain Rowe's
+  # Ruin rematch is [THORNGUARD, "Rowe"]; Synod Elder Soren; Princess Lyra), and a name alone would give them the
+  # Quorum's art.
+  RESERVED   = {
+    "ROWE" => %i[QUORUM_ROWE], "SOREN" => %i[QUORUM_SOREN], "CALISTA" => %i[QUORUM_CALISTA],
+    "DAX" => %i[QUORUM_DAX], "LYRA" => %i[QUORUM_LYRA]
   }
   DEFAULT_THEME_FOE    = :violet
   DEFAULT_THEME_PLAYER = :teal
@@ -118,7 +133,10 @@ module PrismfallVS
   def self.cast_id(trainer)
     return nil if !trainer
     id = VS_IDS[trainer.trainer_type]
-    id ||= trainer.name.to_s.upcase.gsub(/[^A-Z0-9_]/, "")
+    if !id
+      id = trainer.name.to_s.upcase.gsub(/[^A-Z0-9_]/, "")
+      id = nil if RESERVED[id] && !RESERVED[id].include?(trainer.trainer_type)
+    end
     return (id.nil? || id.empty?) ? nil : id
   end
 

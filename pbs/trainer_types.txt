@@ -898,3 +898,50 @@ Name = Directorate Recon
 Gender = Mixed
 BaseMoney = 50
 SkillLevel = 64
+#-------------------------------
+# The Unseen Quorum (post-game, Glass Horizon). Art: Gemini 2026-12-22 (QUORUM_ART_WIRING.md). Ex-Directorate auditors,
+# so the Meridian theme and admin battle music until tracks of their own are installed.
+[QUORUM_ROWE]
+Name = Arch-Auditor
+Gender = Male
+BaseMoney = 180
+SkillLevel = 100
+IntroBGM = Theme - Meridian
+BattleBGM = Battle - Boss
+VictoryBGM = Battle victory leader
+#-------------------------------
+[QUORUM_SOREN]
+Name = Quorum Envoy
+Gender = Male
+BaseMoney = 140
+SkillLevel = 100
+IntroBGM = Theme - Meridian
+BattleBGM = Battle - Meridian Admin
+VictoryBGM = Battle victory leader
+#-------------------------------
+[QUORUM_CALISTA]
+Name = Quorum Envoy
+Gender = Female
+BaseMoney = 140
+SkillLevel = 100
+IntroBGM = Theme - Meridian
+BattleBGM = Battle - Meridian Admin
+VictoryBGM = Battle victory leader
+#-------------------------------
+[QUORUM_DAX]
+Name = Quorum Envoy
+Gender = Male
+BaseMoney = 140
+SkillLevel = 100
+IntroBGM = Theme - Meridian
+BattleBGM = Battle - Meridian Admin
+VictoryBGM = Battle victory leader
+#-------------------------------
+[QUORUM_LYRA]
+Name = Quorum Envoy
+Gender = Female
+BaseMoney = 140
+SkillLevel = 100
+IntroBGM = Theme - Meridian
+BattleBGM = Battle - Meridian Admin
+VictoryBGM = Battle victory leader

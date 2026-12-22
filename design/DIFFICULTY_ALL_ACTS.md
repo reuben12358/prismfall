@@ -292,26 +292,33 @@ save can reach (`tools/harness/kit.rb`). Several assumptions were wrong:
 | Gym TMs 1, 2, 4, 6, 7, 10 | Facade, U-turn, Volt Switch, Poison Jab, Flamethrower, Ice Beam | Work Up, Struggle Bug, Charge Beam + Flash, Toxic, Will-O-Wisp, Avalanche (WORLD.md 6's list) | |
 | Thunderbolt, Calm Mind, Dragon Claw | Ch4, Ch13, Ch18 | Ch19 (Crownhaven's TM Mart) | |
 
-**TMs are used up when taught.** The base's TMs are FieldUse = TR, as in Scarlet and Violet. Before Crownhaven, only
-the Lumen Arcade (Ch4) sells any: Protect, Thunder Wave and Work Up. The test teams now get one teach per TM found,
-where before every member could learn every TM.
+**TMs are never used up** (Core 067, 2026-12-22, at Reuben's word). The base's TMs were FieldUse = TR, as in Scarlet
+and Violet, so each copy taught one Pokémon; now a TM stays in the Bag. Before Crownhaven, only the Lumen Arcade (Ch4)
+sells any: Protect, Thunder Wave and Work Up. The test teams now teach each TM they find to every member it helps.
 
 Re-measured on the same fights, seeds and code with both kits (Standard, 15 fights a cell; every fight is in
-`design/KIT_WINRATES.md`):
+`design/KIT_WINRATES.md`). "Before" is the game's kit while TMs were still used up:
 
 | | Act I | Act II | Act III | Act IV | Act V | All |
 |---|---|---|---|---|---|---|
-| Typical, game's kit | 49.8% | 19.1% | 20.4% | 9.0% | 20.7% | 23.3% (107 fights) |
+| Typical, game's kit | 49.5% | 20.0% | 20.0% | 9.5% | 18.5% | 22.9% (107 fights) |
+| Typical, game's kit before | 49.8% | 19.1% | 20.4% | 9.0% | 20.7% | 23.3% |
 | Typical, assumed | 49.8% | 18.7% | 23.7% | 11.5% | 18.5% | 23.9% |
-| Prepared, game's kit | 8.0% | 59.1% | 60.0% | 48.2% | 48.6% | 50.3% (91 fights) |
+| Prepared, game's kit | 9.3% | 56.0% | 61.9% | 53.6% | 48.1% | 51.6% (91 fights) |
+| Prepared, game's kit before | 8.0% | 59.1% | 60.0% | 48.2% | 48.6% | 50.3% |
 | Prepared, assumed | 8.0% | 62.7% | 63.0% | 54.6% | 49.4% | 53.5% |
 
-For a typical team, the game's kit and the assumed one come out the same: under one point overall, inside the noise.
-The road's type boosters and Oran Berries do about what the assumed Sitrus and boosters did. A prepared team loses
-3 points overall and 6 in Act IV, where the assumed Life Orb, Focus Sash and Choice items mattered most. Two fights
-moved by more than twice the noise: Nyx (Gym 16) 60% → 7% and Quent at the Sun Court 67% → 27%. Both are fights
-where the assumed team had a Life Orb or a Sash. The cells in the tables above were measured with the assumed
-kit, so the Act IV prepared column there reads a few points high.
+Reusable TMs moved nothing beyond the noise: typical −0.4 points, prepared +1.3. Against the assumed kit, the game's
+own comes out about one point lower for a typical team and two for a prepared one. The assumed Life Orb, Focus Sash
+and Choice items mattered most in Act II (−6.7); the road gives the Sash and Choice items only in Ch18–19.
+
+Cells that moved by more than twice the noise came out both ways:
+- Prepared, lower: the Mourner 73% → 27%, Quent at the Sun Court 67% → 33%, Hollis and Magnus 93% → 67%.
+- Prepared, higher: Kroll at the Sun Court 53% → 80%, Flood-Marshal Yrsa 53% → 87%.
+- Typical: the Loyal Three's Fezandipiti 80% → 53% (lower), the Thane's Hirdmen 13% → 40% (higher).
+
+Nyx (Gym 16), which read 60% → 7% while TMs were used up, is 60% → 47% now. The cells in the tables above were
+measured with the assumed kit, so the Act II and IV prepared columns there read a few points high.
 
 ## What was changed
 

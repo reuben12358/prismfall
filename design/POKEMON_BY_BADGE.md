@@ -34,7 +34,7 @@
 | 16 | Act V | 16 | Gym 17 Celestine Aubade (Fairy, Gloaming) | 88 | 38 | 8 | 907 | 132 |
 | 17 | Act V | 17 | Gym 18 Sigrun Ashfall (Dragon, Wyrmrest) | 90 | 4 | 0 | 911 | 154 |
 | 18 | Act V | 18 | Festival of Champions | 95 | 7 | 0 | 918 |  |
-| 19 | post-game | 18 | post-game | 100 | 74 | 3 | 992 |  |
+| 19 | post-game | 18 | post-game | 100 | 75 | 3 | 993 |  |
 
 ## Stage 0 (Act I, 0 badges) — before Gym 1: Dorian Pell (Normal), cap 25
 
@@ -1111,6 +1111,7 @@
 | Tapu Fini | Water/Fairy | 570 | event | Shardfall West Monolith (boss, Lv 92; quest PG_TAPUS) |  |  |
 | Tapu Koko | Electric/Fairy | 570 | event | Shardfall East Monolith (boss, Lv 92; quest PG_TAPUS) |  |  |
 | Tapu Lele | Psychic/Fairy | 570 | event | Shardfall North Monolith (boss, Lv 92; quest PG_TAPUS) |  |  |
+| Tatsugiri | Dragon/Water | 475 | wild | Tide-Vault Shoals (surfing, 15%, Lv 90-98) |  |  |
 | Terrakion | Rock/Fighting | 580 | event | Kaito: the Long Drop (boss, Lv 86; quest PG_ROAMERS) |  |  |
 | Ting-Lu | Dark/Ground | 570 | event | Ossaria Ruin Shrine (boss, Lv 93; quest PG_RUIN_QUARTET) |  |  |
 | Type: Null | Normal | 534 | event | the Meridian Black Site (699), the cradle (gift, Lv 82; quest PG_TYPENULL) |  |  |

@@ -391,7 +391,8 @@
   "920-939": "Ashkaar-Isenmar war theatre",
   "940-949": "postgame (spare)",
   "950-959": "overflow (big-city districts)",
-  "960-979": "Ruin Route only",
+  "960-969": "Ruin Route only",
+  "970-979": "postgame: the Outer Shatter (Glass Horizon, Gemini 2026-12-22)",
   "980-989": "interludes (play as other characters)",
   "990-999": "dev/test"
  },
@@ -31693,6 +31694,232 @@
    "features": [
     "optional side cave: wild Pokemon of Wyrmscar Rift, 3 item balls"
    ]
+  },
+  {
+   "id": 970,
+   "name": "Breakwater Reach",
+   "act": 6,
+   "kingdom": "Borderland (Outer Shatter)",
+   "kind": "town",
+   "size": [
+    64,
+    48
+   ],
+   "tileset": "Outside",
+   "bgm": "Route - Borderlands",
+   "field": "BEACH",
+   "segment": 19,
+   "detail": "built",
+   "postgame": true,
+   "metadata": {
+    "outdoor": true,
+    "town_map_pos": [
+     0,
+     32,
+     18
+    ],
+    "heal_point_map": 970,
+    "parent": 900
+   },
+   "layout": "Post-game harbour off Hallow Strait: Captain Astrid's ferry, the Registry Annex, the Broker. mapgen/layouts/outer_shatter.py.",
+   "connections": []
+  },
+  {
+   "id": 971,
+   "name": "Shatterglass Causeway",
+   "act": 6,
+   "kingdom": "Borderland (Outer Shatter)",
+   "kind": "route",
+   "size": [
+    76,
+    48
+   ],
+   "tileset": "Outside",
+   "bgm": "Route - Borderlands",
+   "field": "GLASS_DUNES",
+   "segment": 19,
+   "detail": "built",
+   "postgame": true,
+   "metadata": {
+    "outdoor": true,
+    "town_map_pos": [
+     0,
+     32,
+     17
+    ],
+    "parent": 970
+   },
+   "layout": "Sea-arch causeway over crystal tidepools; joins 970 to 973.",
+   "connections": []
+  },
+  {
+   "id": 972,
+   "name": "Tide-Vault Shoals",
+   "act": 6,
+   "kingdom": "Borderland (Outer Shatter)",
+   "kind": "route",
+   "size": [
+    72,
+    52
+   ],
+   "tileset": "Outside",
+   "bgm": "Route - Borderlands",
+   "field": "WATER_SURFACE",
+   "segment": 19,
+   "detail": "built",
+   "postgame": true,
+   "metadata": {
+    "outdoor": true,
+    "town_map_pos": [
+     0,
+     33,
+     18
+    ],
+    "parent": 970
+   },
+   "layout": "Open shoals with the Coral Shrine overlook and deep trenches; joins 970 to 973.",
+   "connections": []
+  },
+  {
+   "id": 973,
+   "name": "Driftwood Bastion",
+   "act": 6,
+   "kingdom": "Borderland (Outer Shatter)",
+   "kind": "town",
+   "size": [
+    72,
+    56
+   ],
+   "tileset": "Outside",
+   "bgm": "Town - Crownhaven",
+   "field": "CITY",
+   "segment": 19,
+   "detail": "built",
+   "postgame": true,
+   "metadata": {
+    "outdoor": true,
+    "town_map_pos": [
+     0,
+     32,
+     16
+    ],
+    "heal_point_map": 973,
+    "parent": 970
+   },
+   "layout": "The region's hub: Pokemon Center, Mart and the Prism Pavilion desk (Core 064).",
+   "connections": []
+  },
+  {
+   "id": 974,
+   "name": "Ashen Atoll",
+   "act": 6,
+   "kingdom": "Borderland (Outer Shatter)",
+   "kind": "route",
+   "size": [
+    78,
+    52
+   ],
+   "tileset": "Outside",
+   "bgm": "Route - Ashkaar",
+   "field": "VOLCANIC",
+   "segment": 19,
+   "detail": "built",
+   "postgame": true,
+   "metadata": {
+    "outdoor": true,
+    "town_map_pos": [
+     0,
+     31,
+     16
+    ],
+    "parent": 973
+   },
+   "layout": "Geothermal caldera; the three-valve blast door guards 976.",
+   "connections": []
+  },
+  {
+   "id": 975,
+   "name": "Starfall Observatory",
+   "act": 6,
+   "kingdom": "Borderland (Outer Shatter)",
+   "kind": "route",
+   "size": [
+    72,
+    56
+   ],
+   "tileset": "Outside",
+   "bgm": "Route - Zenith",
+   "field": "STARLIGHT",
+   "segment": 19,
+   "detail": "built",
+   "postgame": true,
+   "metadata": {
+    "outdoor": true,
+    "town_map_pos": [
+     0,
+     32,
+     15
+    ],
+    "parent": 973
+   },
+   "layout": "Cliff observatory wings and the starlight astrolabe summit; north to 977.",
+   "connections": []
+  },
+  {
+   "id": 976,
+   "name": "The Unfiled Vault",
+   "act": 6,
+   "kingdom": "Borderland (Outer Shatter)",
+   "kind": "dungeon",
+   "size": [
+    64,
+    64
+   ],
+   "tileset": "Outside",
+   "bgm": "Dungeon - Deep",
+   "field": "FACTORY",
+   "segment": 19,
+   "detail": "built",
+   "postgame": true,
+   "metadata": {
+    "outdoor": false,
+    "town_map_pos": [
+     0,
+     31,
+     15
+    ],
+    "parent": 974
+   },
+   "layout": "The Quorum's three-chamber stronghold: switch-rail gate, lights-out mirror interlock, the last vault.",
+   "connections": []
+  },
+  {
+   "id": 977,
+   "name": "The Nineteenth Dais",
+   "act": 6,
+   "kingdom": "Borderland (Outer Shatter)",
+   "kind": "dungeon",
+   "size": [
+    52,
+    52
+   ],
+   "tileset": "Outside",
+   "bgm": "Battle - Arceus",
+   "field": "PRISM_ARENA",
+   "segment": 19,
+   "detail": "built",
+   "postgame": true,
+   "metadata": {
+    "outdoor": true,
+    "town_map_pos": [
+     0,
+     32,
+     14
+    ],
+    "parent": 975
+   },
+   "layout": "The eighteen-obelisk summit, the Null Obelisk and the Convergence Altar.",
+   "connections": []
   }
  ]
 }

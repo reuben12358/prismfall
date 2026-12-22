@@ -121,7 +121,8 @@ A third model player (`RB_KIT=1`, `020_RealBattles.rb`) plays as run R does, and
 - a held item from a Mart when the money is spare.
 
 Before each battle, every Pokémon without an item gets the best one it has, and each TM goes to the strongest member
-it helps (a TM is used up when taught). This run was on the build of the afternoon, before the road rooms were built.
+it helps (TMs were still used up then; since Core 067 they are not). This run was on the build of the afternoon,
+before the road rooms were built.
 - **It picked up** 9 Oran, 6 Pecha, 4 Cheri and 4 Aspear Berries; type boosters (Mystic Water, Silk Scarf, Miracle
   Seed, Soft Sand, Never-Melt Ice, Charcoal, Magnet, Silver Powder, Black Glasses); a Shell Bell, a Quick Claw, a
   Black Sludge, Heavy-Duty Boots and three weather and screen items; an Icium Z; and six TMs. It taught U-turn,
