@@ -232,8 +232,22 @@ def run_check(wt_path: Path) -> int:
         gtext = ROOT_GEMINI_MD.read_text(encoding="utf-8")
         if "## Work Efficiently" not in gtext or "Every turn re-sends the whole conversation" not in gtext:
             errors.append("Root GEMINI.md missing verbatim v2.35 Work Efficiently rule")
-        if "## Uncompromising Craft, Authentic Research & Honest Pushback" not in gtext:
-            errors.append("Root GEMINI.md missing Uncompromising Craft, Authentic Research & Honest Pushback startup rule")
+        for req_hdr in (
+            "## Uncompromising Craft, Authentic Research & Honest Pushback",
+            "## Durable Memory & Smart Chat Rotation",
+            "## Project Orchestrator Mode",
+        ):
+            if req_hdr not in gtext:
+                errors.append(f"Root GEMINI.md missing startup section: {req_hdr}")
+
+    for rel_check in ("SKILL.md", "index.jsonl", "playbooks/sprite_pixel_hygiene.md", "playbooks/media_budget_and_subagents.md"):
+        p = BRAIN_DIR / rel_check
+        if p.exists():
+            txt = p.read_text(encoding="utf-8")
+            if "Law 33" in txt:
+                errors.append(f"Ghost 'Law 33' reference in {rel_check}")
+            if "rotate to a fresh chat per milestone" in txt.lower():
+                errors.append(f"Stale per-milestone rotation rule in {rel_check}")
 
     if not HANDOFF_FILE.exists():
         errors.append(f"Missing handoff file: {HANDOFF_FILE}")

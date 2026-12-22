@@ -2,7 +2,7 @@
 **Status:** `ACTIVE-REV2.1` | **Symptom Triggers:** blurry/mushy pixels, WebP crash, choppy/boil anim, floating feet, bad portrait framing, wrong UI dimensions, AI image batch.
 
 ## Fast Checklist
-1. **Pre-Batch Gate (Law 26 / Law 33):**
+1. **Pre-Batch Gate (Law 5 & Law 8):**
    - Before ANY AI image-generation art batch, check if `GEMINI_API_KEY` is set. If not, remind Reuben to set up AI Studio plan credits with a spend cap first.
    - **Check Locked Approvals first:** NEVER touch 28/28 Velmoran Regional Forms, 12 locked Gym Leaders (`KAITO, ROOK, CORVIN, BRANN, ANJA, ILSA, BASTIAN, YSOLDE, MAGNUS, NYX, CELESTINE, ROWAN`), `PLAYER_A/C/F`, `JUNO` portraits/OW, `prismfall_velmora.png`, or 7 locked Forefathers cameos (`Shelly, Amaria, Titania, Lin, Shiv, Nova, Garret`).
    - **NB3 Boundary:** NEVER overwrite crisp `1px`-outline `80×80` B2W2 trainer sprites with downscaled NB3 illustrations. Reserve NB3 for high-res illustrated layers (Panoramas, Story CGs, Field Battlebacks, Plates).

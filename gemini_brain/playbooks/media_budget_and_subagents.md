@@ -2,7 +2,7 @@
 **Status:** `ACTIVE-REV2.1` | **Symptom Triggers:** visual QA, `generate_image`, `view_file` on images/video, long conversation, thread quota/size risk, >10m background job.
 
 ## Fast Checklist
-1. **Main Orchestrator Thread = Strictly 0 MiB Inline Media (Law 20):**
+1. **Main Orchestrator Thread = Strictly 0 MiB Inline Media (Law 17):**
    - Antigravity enforces a hard **24 MiB (`25,165,824` bytes)** cumulative inline media limit across all historical `messages[]`. Once crossed, even plain-text follow-ups fail permanently and `/compact` CANNOT fix it.
    - **NEVER** call `view_file` on `.png`/`.jpg`/`.webp`/`.gif`/`.mp4` or call `generate_image` directly in the main orchestrator thread.
 2. **Delegate All Visual Generation & QA to Focused Subagents:**
@@ -17,7 +17,7 @@
      ```
    - Never run broad `rg` over `/home/antigravity/pf_engine_run/` (hangs on thousands of unpacked sprites).
    - Never run unbracketed `pkill -f <pat>` (kills its own shell); list with `ps -eo pid,args | grep "[p]at"` and `kill <pid>`.
-4. **Multi-Milestone Continuity & Smart Rotation (No Routine `/compact`, Law 29):**
+4. **Multi-Milestone Continuity & Smart Rotation (No Routine `/compact`, `GEMINI.md`):**
    - Keep durable state in `prismfall-brain`, `prismfall-handoff`, and `gemini_brain/CURRENT_HANDOFF.md` (`<= 80` lines).
    - **Keep working across multiple milestones in the same chat** instead of rotating after every single wave.
    - After each pushed milestone, quietly refresh `CURRENT_HANDOFF.md` + `python3 gemini_brain/scripts/check_brain.py --check` and push via `/home/antigravity/pf_wt` so durable state is always safe.

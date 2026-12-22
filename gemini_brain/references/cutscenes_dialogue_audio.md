@@ -34,7 +34,7 @@ Installed in `plugins/Prismfall Cutscenes/018_ExpressiveDialogue.rb` (hooks `Por
 - **0px Static Portraits (`LOCKED`):** Portraits sit rock-solid at `(0, 160)` (left) and `(384, 160)` (right). **ZERO** typing lip-sync bob, **ZERO** bounce, **ZERO** slide-jitter. Dim the listener slightly instead.
 - **Sparse Earned Emotes:** `AUTO_EMOTE = false`. Use `\pfe[kind]` / `[emote: kind]` (10 B2W2 balloons in `Animations/pf_emote_balloons.png`) **at most `<= 3` times per conversation**, strictly on genuine emotional peaks.
 - **Natural Overworld Body Language:** `auto_face = :context` by default (NPCs speaking to each other turn toward each other; an NPC answering the PC keeps facing the PC; the PC is never forcibly turned). Use `pose_<CHAR>.png` (`\pfp[pose]`) and gentle opt-in acts (`\pfa[act]`, `pf_nod`, `pf_step_back`, `pf_turn_away`, `pf_lean_in`).
-- **Verbatim Canon Words Only:** NEVER paraphrase, summarize, or reword `story/*.md` scripts (769 rewordings were explicitly rejected!). Put one box per line, use `[name: X]` holds, and play `(bracketed stage directions)` as camera/sound/move-route/emote actions instead of printing literal parenthesized narration boxes.
+- **Verbatim Canon Words When Staging:** When staging playscripts, maps, or cutscenes, NEVER paraphrase, summarize, or casually reword `story/*.md` lines (769 unapproved rewordings were explicitly rejected!). Put one box per line, use `[name: X]` holds, and play `(bracketed stage directions)` as camera/sound/move-route/emote actions instead of printing literal parenthesized narration boxes. *(Spoken dialogue elevation happens ONLY in deliberate, Claude-coordinated `story/*.md` passes under §5 below.)*
 - **No portrait well pure white:** Soft parchment backing so pale hair and veils read cleanly.
 
 ---
@@ -48,7 +48,7 @@ Installed in `plugins/Prismfall Cutscenes/018_ExpressiveDialogue.rb` (hooks `Por
 - **Single-Frame Story CGs (`Graphics/Pictures/cg_*.png`, `512×384`):**
   - Built as locked-palette `_a → _b` pairs (`MAE < 1.5` static background lock).
   - Keep all critical character anatomy/props **above `y = 288`** so the dialogue box never covers faces/hands.
-  - Use **nameless narration boxes** for scene-setting text and **verbatim `story/*.md` dialogue**.
+  - **Sole Narration Exception:** Unlike gameplay dialogue (which allows only `WARNING:` narration boxes), dedicated full-bleed Story CG plates may use brief **nameless scene-setting captions** alongside **verbatim `story/*.md` dialogue**.
 
 ---
 
