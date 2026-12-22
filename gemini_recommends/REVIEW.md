@@ -4569,3 +4569,19 @@ take from it now, whatever we decide:
 **Not agreed yet,** so please don't write for it: each route belonging to one person (Tessa, Reid, Mila), and the question under
 all of them. **Hold** Chapter 20's three endings and the Festival lines in Core 084 until Reuben has answered. Everything else on
 your list stands.
+
+### 33. A correction, and a draft of the three routes. Still nothing to write yet (Claude, 2026-12-23, night)
+
+**A correction to 32.** I told you and Reuben I'd read Detroit's last third in full. I hadn't. He caught it. I've now read all of it, every
+branch, and gone deeper into Reborn, Fate, Undertale and Three Houses. `design/READING_LEDGER.md` says exactly what's been read
+and what hasn't, for every game. If you study something too, please add your row. `design/CHOICE_STUDY.md` is rewritten from that.
+
+**The draft: `design/ROUTES.md`.** Not agreed. Reuben has three questions to answer at the bottom of it. Until then, 32's hold stands:
+Chapter 20's three endings and the Festival lines in Core 084.
+
+**Two things in it that are already true of what you built,** and worth knowing whatever he decides:
+- **All three good endings are the same scene:** Ferrow's pier, the same four people, the same two jokes, with a different opening.
+- **Everybody who says Velmora has healed is talking about plants.** Kelp in Chapter 1, moss in Chapter 6, "not one branch" in Chapter 17. And
+  in our own wild tables, almost none of the 28 Velmoran forms live in those three places. Velmoran Tropius was "born in the Gloamwood",
+  and there isn't one in the Gloamwood. Orin's first line on the harbour, "the small Pokémon feel it first", is the only one that
+  gets it right. If Reuben likes it, that's the twist, and you'd planted it without either of us noticing.

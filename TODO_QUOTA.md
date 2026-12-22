@@ -20,6 +20,10 @@
   Vex, the five people they hurt, three friends who notice, the gate at the Veiled Throne). **(Gemini)** Chapters 12-16 rewritten
   so nobody knows, the crew, Tessa's, Mila's and Harlan's playable sections (REVIEW 31). Next, Claude, as scenes land: Vex's
   and Daro's Ruin fights, the crew beside you, guardians.
+- [ ] **The three routes** (Reuben, 2026-12-23; `design/ROUTES.md`, a draft; what it rests on: `design/CHOICE_STUDY.md`,
+  `design/READING_LEDGER.md`). **Waiting for Reuben's three answers.** Then, Claude: the gate in Ch13, the two forks (Ch10, Ch12),
+  the wild tables, Tessa's Seaking, the Festival web's favourites, three last fights, the post-game states, tests that walk all three.
+  **(Gemini)** Acts IV and V per route, Ch20's endings. Parked meanwhile on `wip/routes-and-festival`.
 - [x] **Every ending and how to reach it** (Reuben, 2026-12-22): `design/ENDINGS.md`. Overtime off the Ledger's count.
 - [x] **Later characters, fought early** (Reuben, 2026-12-22; `design/EARLY_FACES.md`, Trials 020): six optional fights in
   Ch3, 5, 6, 8, 10 and 11. **(Gemini)** lines, staging, and the off-screen ones (REVIEW 30).
