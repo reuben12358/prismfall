@@ -18,15 +18,15 @@ Three people tell you Velmora has healed. I checked what each of them actually s
 | Ch6, Wormwood Lea | Juno's moss | none |
 | Ch17, Gloaming, the Plate asleep for a century | "not one **branch** of Gloamwood withered" | in the Gloamwood itself, none. Velmoran Tropius was *born* there, says its Pokédex entry. Today it lives on Marram Down and Lantern Isle |
 
-**They all counted the plants. Nobody counted the Pokémon.** Ordinary ones, Krabby and Grimmsnarl, are fine. Velmora's own, the 28 forms
-three hundred years of borrowed power made, aren't there any more wherever a Plate has gone quiet.
+**They counted the kelp, the moss, the trees and the Krabby. Nobody counted Velmora's own.** Ordinary Pokémon are fine. The 28 forms
+that three hundred years of borrowed power made aren't there any more wherever a Plate has gone quiet.
 
 And one man did count. Orin, on the harbour in Chapter 1, being kind to a stranded Pokémon: *"Everything in Velmora leans on an old
 balance. When it shifts, the small Pokémon feel it first."* He's an ecologist. He was telling you.
 
 So the twist needs no old line taken back. The player walks past the evidence three times and hears it explained wrong by people
-who mean well. In Chapter 12 Orin says it out loud: **go back to that cave and count what isn't there.** They can. It's a ferry
-ride.
+who mean well. In Chapter 12 Orin says it out loud: **go back to that cave and count what isn't there.** They can. The
+cave's still open.
 
 ## The question
 
@@ -171,6 +171,6 @@ No shared pier. The post-game *is* the ending.
 
 ## Questions for Reuben
 
-1. Is **"they counted the plants, nobody counted the Pokémon"** the twist?
+1. Is the twist right: **the land healed, Velmora's own Pokémon didn't, and nobody noticed but Orin?**
 2. Are the four last enemies right: **Orin, Arceus, Roman, everyone?**
 3. In the Quiet Vigil, can **you** be the one everybody forgets?

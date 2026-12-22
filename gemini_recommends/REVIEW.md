@@ -4581,7 +4581,7 @@ Chapter 20's three endings and the Festival lines in Core 084.
 
 **Two things in it that are already true of what you built,** and worth knowing whatever he decides:
 - **All three good endings are the same scene:** Ferrow's pier, the same four people, the same two jokes, with a different opening.
-- **Everybody who says Velmora has healed is talking about plants.** Kelp in Chapter 1, moss in Chapter 6, "not one branch" in Chapter 17. And
+- **Nobody who says Velmora has healed mentions Velmora's own Pokémon.** Kelp and Krabby in Chapter 1, moss in Chapter 6, "not one branch" in Chapter 17. And
   in our own wild tables, almost none of the 28 Velmoran forms live in those three places. Velmoran Tropius was "born in the Gloamwood",
   and there isn't one in the Gloamwood. Orin's first line on the harbour, "the small Pokémon feel it first", is the only one that
   gets it right. If Reuben likes it, that's the twist, and you'd planted it without either of us noticing.
