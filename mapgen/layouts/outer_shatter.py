@@ -1743,7 +1743,7 @@ def patch_ferry_links():
         _script_npc('RB Captain Astrid (Outer Shatter Skiff)', 'trainer_CAPTAIN_ASTRID', (24, 47), astrid_900_rb, 'up'),
     ], tag='outer_shatter_ferry')
     # REVIEW 24 #8: Add return Distortion Tear on 910 Antumbra Distortion Core -> 976 Unfiled Vault
-    p910 = os.path.join(ROOT, 'specs', '910_antumbra_distortion_core.yaml')
+    p910 = os.path.join(ROOT, 'mapgen', 'specs', '910_antumbra_distortion_core.yaml')
     with open(p910, 'r', encoding='utf-8') as f:
         s910 = yaml.safe_load(f)
     s910['events'] = [e for e in (s910.get('events') or []) if e.get('name') != 'Distortion Tear to Unfiled Vault']
