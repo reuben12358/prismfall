@@ -119,3 +119,21 @@
   5. **Beat-Synced Gameplay & Boss Climax:** Hard-drop orchestral/electronic crescendo driving rapid integer-scaled crisp pixel-art overworld pans across Wave 0–5 overhauled hero maps + HD Field Battlebacks + EBDX VS splash cut-ins + multi-bar Boss Shield-Break flashes + anime SFX (`Glass Shatter Burst`, `VS Cutin Lightning`, `PF_SFX_EyeLockFlash`, `PF_Bell_Break`).
   6. **Final Cryptic Line → Sudden Silence → Logo & Play/Release Slate:** Hard cut to black with one haunting final line, sudden beat of silence, then explosive logo reveal + live browser playtest CTA (`reuben12358.github.io/prismfall-play`).
 
+### 2026-12-21 (Update) — Direct 248-Frame Visual Forensics of Janichroma's Rejuvenation v13 / v13.5 / v14 Teasers ("Show, Don't Tell" Standard)
+- **Sources Studied Frame-by-Frame (1 fps YouTube storyboards, 248 frames total):**
+  - `Vague Clarity | v13 Teaser` (`e8pVBQAsl7U`, 102s, 1920×1080): Pure 2D silent visual storytelling — 5s black open → white silhouette footstep match-cut into dark cavern ambush (3s silent eye acting + foreground shadows closing in) → blinding snow-white palace palette whiplash → shadow-puppet horizon line morphing into studio spotlight cord → clapperboard snap → psychological breakdown intercut with 1s B&W subliminal trauma sketches → perspective flip behind the monitor → tiny centered white title + 1s six-magenta-eyes stinger.
+  - `Rejuvenation v13.5 | Teaser` (`b-6LXCi_aCg`, 50s, 1920×1080): Diegetic retro terminal (`GARUFA INC.` / `DO YOU WISH TO GAIN ACCESS?` → `YES` whiteout breach) → monochrome conspiracy node graph & rapid corrupting dossier flashes → stark B&W eye/astrolabe glitch climax → tiny tracked title in 95% empty white space → hard black invert date card.
+  - `Rejuvenation v14 | Teaser` (`SLkf4zoA9X8`, 85s, 1920×1080): Two-act structure — Act I antique silent-film crimson theater invitation (`May I see your ticket?`) culminating in the **golden ticket tearing cleanly in half into pitch black** → 9s void + single tiny whisper line → Act II rapid-fire B&W/crimson silhouette montage withholding color until full-color faction breakthroughs + crimson-caped climax reveal → 3s dead black silence → tiny tracked title & date.
+- **10 Locked Prismfall Story-Trailer Editorial Laws:**
+  1. **Zero marketing copy, stat bullets, or PowerPoint bio cards** (no `"669 maps · 46 bosses"` or `"REID · RIVAL"` stat slates).
+  2. **One diegetic framing artifact + one crisp act-break rupture** (e.g. Festival Registration / Directorate Sunburst Seal fracturing in two as Lumen's skyline snaps black).
+  3. **Show actual story moments, confrontations & silent facial acting** (zero random walking/battle-UI filler).
+  4. **Kuleshov juxtaposition & palette whiplash** (warm sunlit coast → blinding snow-white Frostwick → quiet ancient Tide Stone → violent golden Zap Vault).
+  5. **Weaponize 0.4–1.0s subliminal monochrome flashes & silhouette withholding** before full-color climax payoff; **anchor ALL half-body VS busts flush to bottom edge `y = 1080`** (never float chopped torsos mid-air).
+  6. **Fearless blackouts & digital-zero silence vacuums** (cold black open, 2–3s silence drop right after climax, black audio tail).
+  7. **Razor-short unexplained in-character whisper lines only** (`<= 10` words, e.g. `"You stood in the doorway."`).
+  8. **Full-bleed `1920×1080` 16:9 cinema framing** (no floating square portrait stickers over skies or side-view sprites over top-down maps).
+  9. **Prestige micro-typography in 90%+ pure black/white negative space + 1-second stinger** (Zygarde emerald hex-eyes).
+  10. **One recurring geometric visual motif linking every act** (Ecological Directorate 8-point gold sunburst across Festival Slip → `186 Exhibition Hall` floor mosaic → Gossamer Wood Manifest → Rupture Split → Relief Airship hull → Orin Vey payoff).
+
+
