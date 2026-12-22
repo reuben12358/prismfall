@@ -852,4 +852,26 @@ events:
     commands:
     - {script: 'pfp_reset(:r9)'}
   story: road_puzzles
+- type: event
+  name: R8 Pilgrim Pass Warden
+  at: [64, 35]
+  pages:
+  - graphic: {sprite: trainer_CANTOR, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("Three glacial sinkhole rows bar the Pilgrim Pass. Every crate you sink buys solid timber footing for the crates behind it — plan all
+        three tiers before pushing."))}
+  story: road_puzzles
+- type: event
+  name: R9 Glass-Basin Scout
+  at: [96, 14]
+  pages:
+  - graphic: {sprite: trainer_ISENMAR_HIRDMAN, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("Step onto the glass-frozen basin from the stone alcove beside the reset lever. Bank off the dark glacier rocks — only the north-east
+        bank breaks the slide."))}
+  story: road_puzzles
 raw: data/raw/880.npy

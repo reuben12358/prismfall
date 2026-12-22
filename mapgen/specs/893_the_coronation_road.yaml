@@ -967,4 +967,15 @@ events:
     - {script: 'PrismfallPuzzles.road_lantern(:r7, 893, 8, 3, 3, [0, 0, 0, 0, 1, 0, 0, 0, 0])'}
     cond: {self: A}
   story: road_puzzles
+- type: event
+  name: R7 Coronation Torchbearer
+  at: [53, 46]
+  pages:
+  - graphic: {sprite: trainer_LANTERN_ACOLYTE, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("Nine lamps of the Accord guard the Coronation Road. Each beacon flips itself and the four lamps beside it — only a full crown opens
+        the marble portcullis."))}
+  story: road_puzzles
 raw: data/raw/893.npy

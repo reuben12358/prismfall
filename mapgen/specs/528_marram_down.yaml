@@ -419,3 +419,13 @@ events:
     move: fixed
     commands: []
   story: road_puzzles
+- type: event
+  name: R2 Salt-Cart Teamster
+  at: [100, 36]
+  pages:
+  - graphic: {sprite: trainer_HARPOONER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("Lost my axle hauling brine-salt east toward Saltmere. Shove that crate onto the brass plate and the dune gate unbars right away."))}
+  story: road_puzzles

@@ -550,3 +550,14 @@ events:
     commands:
     - {script: pbMessage(_INTL("THE FROST POND — Black river ice fills the Dyers' Ford basin. Bank off the three glacier rocks to reach the north bank."))}
   story: road_puzzles
+- type: event
+  name: R3 Ford Ferryman
+  at: [40, 61]
+  pages:
+  - graphic: {sprite: trainer_ISENMAR_TRENCHER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'pbMessage(_INTL("An overnight freeze turned the Dyers'' Ford basin to black ice. Bank off the three glacier boulders — once your boots hit ice, you
+        ride till rock stops you."))'}
+  story: road_puzzles

@@ -1136,4 +1136,15 @@ events:
     move: fixed
     commands: []
   story: road_puzzles
+- type: event
+  name: R5 Gutterfall Sluice-Keeper
+  at: [53, 60]
+  pages:
+  - graphic: {sprite: trainer_DIRECTORATE_RECON, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'pbMessage(_INTL("Mire sinkholes swallowed the old catwalk planks. Drop the first crate into the lower chasm to form a bridge, then roll the second
+        straight over its back."))'}
+  story: road_puzzles
 raw: data/raw/633.npy

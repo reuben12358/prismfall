@@ -767,7 +767,7 @@ if defined?(PrismfallPuzzles)
     :name => "The Salt Crate",
     :map => 528,
     :start => [98, 34, 8],
-    :reset => {  },
+    :reset => { :forget => ["r2"] },
     :home => ["R2 Crate"],
   })
   PrismfallPuzzles.room(:r3, {
@@ -781,14 +781,14 @@ if defined?(PrismfallPuzzles)
     :name => "The Two Plates",
     :map => 566,
     :start => [39, 82, 8],
-    :reset => {  },
+    :reset => { :forget => ["r4"] },
     :home => ["R4 Crate"],
   })
   PrismfallPuzzles.room(:r5, {
     :name => "The Bog Steps",
     :map => 633,
     :start => [51, 58, 8],
-    :reset => {  },
+    :reset => { :forget => ["r5"] },
     :home => ["R5 Crate"],
   })
   PrismfallPuzzles.room(:r6, {
@@ -809,7 +809,7 @@ if defined?(PrismfallPuzzles)
     :name => "The Pilgrim Sinkholes",
     :map => 880,
     :start => [62, 33, 8],
-    :reset => {  },
+    :reset => { :forget => ["r8"] },
     :home => ["R8 Crate"],
   })
   PrismfallPuzzles.room(:r9, {
@@ -863,21 +863,29 @@ if defined?(PrismfallPuzzles)
       return if !$game_map || $game_map.map_id != map_id
       ev = $game_map.events[ev_id]
       return if !ev
-      dx, dy = { 2 => [0, 1], 4 => [-1, 0], 6 => [1, 0], 8 => [0, -1] }[$game_player.direction] || [0, 0]
+      dir = $game_player.direction
+      dx, dy = { 2 => [0, 1], 4 => [-1, 0], 6 => [1, 0], 8 => [0, -1] }[dir] || [0, 0]
       nx = ev.x + dx
       ny = ev.y + dy
       if !valid_cells.include?([nx, ny])
         pbSEPlay("Player bump", 75, 80) rescue nil
         return
       end
-      # Check active crates blocking [nx, ny]
-      crates = $game_map.events.values.select do |e|
-        e.name.to_s.start_with?("#{prefix} Crate ") && !$game_self_switches[[map_id, e.id, "A"]]
-      end
+      all_crates = $game_map.events.values.select { |e| e.name.to_s.start_with?("#{prefix} Crate ") }
+      crates = all_crates.select { |e| !$game_self_switches[[map_id, e.id, "A"]] }
       if crates.any? { |c| c.id != ev.id && c.x == nx && c.y == ny }
         pbSEPlay("Player bump", 75, 80) rescue nil
         return
       end
+      # Smooth animated 1-tile shift (falls back deterministically to moveto if needed)
+      if respond_to?(:shift) && ev.respond_to?(:moving?) && ev.respond_to?(:move_down)
+        shift(ev, dir)
+        wait_while { ev.moving? } if respond_to?(:wait_while)
+      end
+      ev.moveto(nx, ny) if ev.x != nx || ev.y != ny
+      $PokemonMap.addMovedEvent(ev.id) if defined?($PokemonMap) && $PokemonMap && $PokemonMap.respond_to?(:addMovedEvent)
+      # Persist all crate positions so map leave/re-entry never desyncs crates from plates/holes
+      save_positions(rid.to_s, all_crates.map(&:name)) if respond_to?(:save_positions)
       # Check unfilled sinkhole at [nx, ny]
       hole = $game_map.events.values.find do |e|
         e.name.to_s.start_with?("#{prefix} Hole ") && e.x == nx && e.y == ny && !$game_self_switches[[map_id, e.id, "A"]]
@@ -889,7 +897,6 @@ if defined?(PrismfallPuzzles)
         $game_map.need_refresh = true
         return
       end
-      ev.moveto(nx, ny)
       pbSEPlay("Strength push", 80, 100) rescue nil
       if !plates.empty?
         active_pos = crates.map { |c| [c.x, c.y] }

@@ -71,22 +71,40 @@ BIOME_TILES = {
 
 PLACEMENTS = {
     'R1': {'map': 527, 'ox': 56, 'oy': 22, 'seal': 'col',
+           'npc': ('R1 Cliffside Lamplighter', 'trainer_LAMP_RUNNER',
+                   "Salt wind snuffs these cliff beacons every dusk. Touch one and its neighbours flip with it — light all four and the counterweight gate lifts."),
            'plaque_text': "THE FOUR LANTERNS — Light all four beacons to raise the cliff-road gate. Each lantern flips itself and its neighbours."},
     'R2': {'map': 528, 'ox': 95, 'oy': 29, 'seal': 'col',
+           'npc': ('R2 Salt-Cart Teamster', 'trainer_HARPOONER',
+                   "Lost my axle hauling brine-salt east toward Saltmere. Shove that crate onto the brass plate and the dune gate unbars right away."),
            'plaque_text': "THE SALT CRATE — Slide the heavy salt crate onto the recessed brass plate to unbar the Marram gate."},
     'R3': {'map': 552, 'ox': 34, 'oy': 53, 'seal': 'row',
+           'npc': ('R3 Ford Ferryman', 'trainer_ISENMAR_TRENCHER',
+                   "An overnight freeze turned the Dyers' Ford basin to black ice. Bank off the three glacier boulders — once your boots hit ice, you ride till rock stops you."),
            'plaque_text': "THE FROST POND — Black river ice fills the Dyers' Ford basin. Bank off the three glacier rocks to reach the north bank."},
     'R4': {'map': 566, 'ox': 35, 'oy': 76, 'seal': 'row',
+           'npc': ('R4 Canyon Freight Porter', 'trainer_FOREMAN',
+                   "Both brass plates need weight before the Spinners' Rise portcullis budges. Wedge a crate wrong and the wall lever resets the bay."),
            'plaque_text': "THE TWO PLATES — Push both cargo crates onto the brass plates flanking the canyon pillar to raise the north gate."},
     'R5': {'map': 633, 'ox': 47, 'oy': 51, 'seal': 'row', 'choke_y': 57,
+           'npc': ('R5 Gutterfall Sluice-Keeper', 'trainer_DIRECTORATE_RECON',
+                   "Mire sinkholes swallowed the old catwalk planks. Drop the first crate into the lower chasm to form a bridge, then roll the second straight over its back."),
            'plaque_text': "THE BOG STEPS — Deep mire sinkholes swallow crates to form solid bridges. Fill the lower row first, then carry the second crate across."},
     'R6': {'map': 661, 'ox': 11, 'oy': 31, 'seal': 'col',
+           'npc': ('R6 Ironway Signalman', 'trainer_FOREMAN',
+                   "Red rails stand open first; blue rails stand shut. Every split pad flips the whole junction — pick your order before you box yourself behind blue steel."),
            'plaque_text': "THE SIGNAL GATES — Red gates stand open first; blue gates stand shut. Step on the red-blue switch pads in order to clear the Ironway."},
     'R7': {'map': 893, 'ox': 47, 'oy': 39, 'seal': 'row',
+           'npc': ('R7 Coronation Torchbearer', 'trainer_LANTERN_ACOLYTE',
+                   "Nine lamps of the Accord guard the Coronation Road. Each beacon flips itself and the four lamps beside it — only a full crown opens the marble portcullis."),
            'plaque_text': "THE CROWN OF LANTERNS — Nine ceremonial beacons guard the Coronation Road. Lighting one flips itself and the beacons beside it. Light all nine."},
     'R8': {'map': 880, 'ox': 58, 'oy': 24, 'seal': 'col',
+           'npc': ('R8 Pilgrim Pass Warden', 'trainer_CANTOR',
+                   "Three glacial sinkhole rows bar the Pilgrim Pass. Every crate you sink buys solid timber footing for the crates behind it — plan all three tiers before pushing."),
            'plaque_text': "THE PILGRIM SINKHOLES — Three crates, three rows of glacial sinkholes. Walk each crate across the bridge the previous crate formed."},
     'R9': {'map': 880, 'ox': 89, 'oy': 4, 'seal': 'col',
+           'npc': ('R9 Glass-Basin Scout', 'trainer_ISENMAR_HIRDMAN',
+                   "Step onto the glass-frozen basin from the stone alcove beside the reset lever. Bank off the dark glacier rocks — only the north-east bank breaks the slide."),
            'plaque_text': "THE GLASS POND — Step onto the glass-frozen basin from the landing beside the lever and bank off the glacier rocks to reach the north-east bank."},
 }
 
@@ -113,6 +131,15 @@ def _ev(name, at, pages):
 def _plaque_ev(name, at, text):
     return _ev(name, at, [{
         'graphic': {'sprite': 'pf_box_plaque', 'dir': 'down'},
+        'trigger': 'action',
+        'move': 'fixed',
+        'commands': [{'script': f'pbMessage(_INTL("{text.replace(chr(34), chr(39))}"))'}],
+    }])
+
+
+def _npc_ev(name, sprite, at, text):
+    return _ev(name, at, [{
+        'graphic': {'sprite': sprite, 'dir': 'down'},
         'trigger': 'action',
         'move': 'fixed',
         'commands': [{'script': f'pbMessage(_INTL("{text.replace(chr(34), chr(39))}"))'}],
@@ -210,7 +237,7 @@ def _paint_door_apron(arr, door_x, door_y, dy_out, floor_tid, evs, box):
                     _clear_approach(arr, xx, yy, floor_tid)
 
 
-def build_lantern_compound(rid, arr, ox, oy, tiles, plaque_text, existing_evs):
+def build_lantern_compound(rid, arr, ox, oy, tiles, plaque_text, existing_evs, npc_cfg=None):
     """Build R1 (1x4) or R7 (3x3) walled lantern courtyard directly on the road."""
     info = RP.ROAD[rid]
     mid = PLACEMENTS[rid]['map']
@@ -244,6 +271,11 @@ def build_lantern_compound(rid, arr, ox, oy, tiles, plaque_text, existing_evs):
                  closed_msg='The stone gate stays sealed until every lantern burns bright.'),
         _plaque_ev(f'{rid} Plaque', plaque_at, plaque_text),
     ]
+    if npc_cfg:
+        npc_at = (door_s[0] + 2, oy + H_box)
+        if npc_at not in existing_evs:
+            _clear_approach(arr, npc_at[0], npc_at[1], fl)
+            evs.append(_npc_ev(npc_cfg[0], npc_cfg[1], npc_at, npc_cfg[2]))
     if (nr, nc) == (1, 4):
         coords = [(ox + 2, oy + 3), (ox + 3, oy + 3), (ox + 5, oy + 3), (ox + 6, oy + 3)]
     else:  # 3x3
@@ -260,7 +292,7 @@ def build_lantern_compound(rid, arr, ox, oy, tiles, plaque_text, existing_evs):
     }
 
 
-def build_grid_compound(rid, arr, ox, oy, tiles, plaque_text, existing_evs):
+def build_grid_compound(rid, arr, ox, oy, tiles, plaque_text, existing_evs, npc_cfg=None):
     """Build exact 1:1 ASCII grid room (R2, R3, R4, R5, R6, R8, R9) from road.py."""
     info = RP.ROAD[rid]
     mid = PLACEMENTS[rid]['map']
@@ -352,6 +384,12 @@ def build_grid_compound(rid, arr, ox, oy, tiles, plaque_text, existing_evs):
     valid_for_crates = [pt for pt in valid_cells if pt not in forbidden and tuple(pt) not in gates_d]
 
     evs = [_plaque_ev(f'{rid} Plaque', plaque_at, plaque_text)]
+    if npc_cfg:
+        nx = door_s[0] + 2 if door_s[0] + 2 < ox + W_box - 1 else door_s[0] + 1
+        ny = oy + H_box
+        if (nx, ny) not in existing_evs and (nx, ny) != plaque_at:
+            _clear_approach(arr, nx, ny, fl)
+            evs.append(_npc_ev(npc_cfg[0], npc_cfg[1], (nx, ny), npc_cfg[2]))
 
     # Mount the solid Reset Lever on an adjacent '#' wall tile right beside R so that the R
     # floor cell itself stays 100% WALKABLE (matching road.py's proof on R2, R6, R9!).
@@ -492,14 +530,12 @@ def seal_choke_wing(arr, spec, box, door_n, door_s, axis, tiles, pas, tt, mid, c
             if is_walkable_land(x, y_mid) and (x, y_mid) not in ev_halo:
                 arr[1, y_mid, x] = wl
                 arr[2, y_mid, x] = 0
-        # Map 633 (R5) exterior polish: remove the orphaned wooden ladder at (56,57..58),
-        # seal the streetlamp gap at (44,57), and clean stray dash tiles on y=56 above the choke wall.
         if mid == 633 and y_mid == 57:
             for xx in (44, 56):
                 arr[1, 57, xx] = wl
                 arr[2, 57, xx] = 0
-            arr[1, 56, 44] = 0; arr[2, 56, 44] = 0  # streetlamp top above (44,57)
-            arr[1, 58, 56] = 0; arr[2, 58, 56] = 0  # orphaned ladder foot below (56,57)
+            arr[1, 56, 44] = 0; arr[2, 56, 44] = 0
+            arr[1, 58, 56] = 0; arr[2, 58, 56] = 0
             for xx in range(44, 63):
                 if ox <= xx < ox + wb:
                     continue
@@ -527,7 +563,6 @@ def seal_choke_wing(arr, spec, box, door_n, door_s, axis, tiles, pas, tt, mid, c
                 arr[1, y, x] = wl
                 arr[2, y, x] = 0
 
-        # Ensure clean paved walkway from east road out of door_n and west road into door_s
         for dx in range(door_n[0], min(W - 1, ox + wb + 2)):
             if oy - 1 >= 0 and (dx, oy - 1) not in evs:
                 _clear_approach(arr, dx, oy - 1, fl)
@@ -535,26 +570,18 @@ def seal_choke_wing(arr, spec, box, door_n, door_s, axis, tiles, pas, tt, mid, c
             if oy + hb < H and (dx, oy + hb) not in evs:
                 _clear_approach(arr, dx, oy + hb, fl)
 
-        # Map 661 (R6) exterior polish: frame the North-West exit corridor cleanly turning East
-        # onto the Ironway road, and extend the south paved approach visibly to the west road.
         if mid == 661:
-            # Solid vertical masonry seal along x=11 from y=27..30 (closing flush into building wall)
             for yy in range(27, 31):
                 arr[1, yy, 11] = wl
                 arr[2, yy, 11] = 0
-            # Clear a clean 2-row-tall stone exit corridor turning EAST out of door_n=(12,31)
             for yy in (29, 30):
                 for xx in range(12, 25):
                     if (xx, yy) not in evs:
                         _clear_approach(arr, xx, yy, fl)
-            # Clear dark shadow dash directly north of exit at (12..13, 28)
             for xx in (12, 13):
                 if arr[1, 28, xx] == 24033:
                     arr[1, 28, xx] = 0
                 arr[0, 28, xx] = fl
-            # Add a clean 2-tile masonry spur framing the right edge of the exit apron at (14, 30)?
-            # Keep (12..24, 29..30) open paved lane so player turns cleanly east onto the Ironway!
-            # And frame the south entrance approach visibly along y=38..39 from west into door_s=(17,37)
             for xx in range(9, 19):
                 if (xx, 38) not in evs:
                     _clear_approach(arr, xx, 38, fl)
@@ -583,9 +610,9 @@ def main():
             cfg = PLACEMENTS[rid]
             info = RP.ROAD[rid]
             if 'lanterns' in info:
-                res = build_lantern_compound(rid, arr, cfg['ox'], cfg['oy'], tiles, cfg['plaque_text'], existing_evs)
+                res = build_lantern_compound(rid, arr, cfg['ox'], cfg['oy'], tiles, cfg['plaque_text'], existing_evs, cfg.get('npc'))
             else:
-                res = build_grid_compound(rid, arr, cfg['ox'], cfg['oy'], tiles, cfg['plaque_text'], existing_evs)
+                res = build_grid_compound(rid, arr, cfg['ox'], cfg['oy'], tiles, cfg['plaque_text'], existing_evs, cfg.get('npc'))
             seal_choke_wing(arr, spec, res['box'], res['door_n'], res['door_s'], cfg['seal'],
                             tiles, pas, tt, mid, choke_y=cfg.get('choke_y'))
             map_events.extend(res['events'])
@@ -649,7 +676,7 @@ def main():
         sheet.paste(crop, (col * 512, row * 384))
         draw.rectangle([col * 512 + 4, row * 384 + 4, col * 512 + 245, row * 384 + 24], fill=(0, 0, 0))
         draw.text((col * 512 + 10, row * 384 + 8), f'{rid} (Map {mid}) {RP.ROAD[rid]["name"]}', fill=(255, 240, 140))
-    qa_path = '/tmp/qa_road_puzzles_r1_r9_v2.jpg'
+    qa_path = '/tmp/qa_road_puzzles_r1_r9_v4.jpg'
     sheet.save(qa_path, quality=88)
     print(f'Saved Visual QA sheet {qa_path} ({os.path.getsize(qa_path)} bytes)')
 

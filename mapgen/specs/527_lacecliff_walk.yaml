@@ -479,3 +479,14 @@ events:
     - {script: 'PrismfallPuzzles.road_lantern(:r1, 527, 3, 1, 4, [1, 0, 1, 0])'}
     cond: {self: A}
   story: road_puzzles
+- type: event
+  name: R1 Cliffside Lamplighter
+  at: [62, 29]
+  pages:
+  - graphic: {sprite: trainer_LAMP_RUNNER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("Salt wind snuffs these cliff beacons every dusk. Touch one and its neighbours flip with it — light all four and the counterweight
+        gate lifts."))}
+  story: road_puzzles

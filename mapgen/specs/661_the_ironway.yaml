@@ -501,4 +501,15 @@ events:
     commands:
     - {script: 'PrismfallPuzzles.road_flip_color(:r6, 661, "R6")'}
   story: road_puzzles
+- type: event
+  name: R6 Ironway Signalman
+  at: [19, 38]
+  pages:
+  - graphic: {sprite: trainer_FOREMAN, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("Red rails stand open first; blue rails stand shut. Every split pad flips the whole junction — pick your order before you box yourself
+        behind blue steel."))}
+  story: road_puzzles
 raw: data/raw/661.npy

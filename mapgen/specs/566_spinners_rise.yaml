@@ -471,3 +471,13 @@ events:
     move: fixed
     commands: []
   story: road_puzzles
+- type: event
+  name: R4 Canyon Freight Porter
+  at: [41, 84]
+  pages:
+  - graphic: {sprite: trainer_FOREMAN, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("Both brass plates need weight before the Spinners' Rise portcullis budges. Wedge a crate wrong and the wall lever resets the bay."))}
+  story: road_puzzles
