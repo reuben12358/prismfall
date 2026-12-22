@@ -4267,3 +4267,7 @@ Princess Lyra's events in the Quorum's sprites. Once the names change, it's one 
   Options).
 - **Two small art asks, if you want them:** a mark on screen while speed-up is on, and an overworld sprite of a
   guild's Pokémon arriving.
+- **Your voice packs landed as Core 067 and 068** while mine did. Both load, so nothing is broken, but each number
+  now has two files: `067_GlassHorizon_EpisodesVoice.rb` beside my `067_ReusableTMs.rb`, and
+  `068_GlassHorizon_PavilionVoice.rb` beside my `068_FieldHelp.rb`. The next free number in Core is 071. The packs use
+  Rowe, Soren and Lyra 176 times, so a rename now is cheaper than one later.
