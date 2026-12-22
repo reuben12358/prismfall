@@ -540,3 +540,13 @@ events:
     cond:
       var: [STORY_CHAPTER, 2]
   story: optional_areas
+- type: event
+  name: R3 Plaque
+  at: [36, 61]
+  pages:
+  - graphic: {sprite: pf_box_plaque, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("THE FROST POND — Black river ice fills the Dyers' Ford basin. Bank off the three glacier rocks to reach the north bank."))}
+  story: road_puzzles

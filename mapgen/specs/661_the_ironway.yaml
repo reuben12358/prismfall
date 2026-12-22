@@ -352,4 +352,153 @@ events:
     cond:
       var: [STORY_CHAPTER, 8]
   story: optional_areas
+- type: event
+  name: R6 Plaque
+  at: [15, 38]
+  pages:
+  - graphic: {sprite: pf_box_plaque, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("THE SIGNAL GATES — Red gates stand open first; blue gates stand shut. Step on the red-blue switch pads in order to clear the Ironway."))}
+  story: road_puzzles
+- type: event
+  name: R6 Reset Lever
+  at: [17, 35]
+  pages:
+  - graphic: {sprite: pf_box_lever, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'pfp_reset(:r6)'}
+  story: road_puzzles
+- type: event
+  name: R6 Red Gate 0
+  at: [14, 32]
+  pages:
+  - trigger: touch
+    through: true
+    move: fixed
+    commands: []
+    graphic: {sprite: pf_road_gate_red_open, dir: down}
+  - graphic: {sprite: pf_road_gate_red_shut, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("The red signal gate is shut. Step on a colour switch to flip the line."))}
+    cond: {self: A}
+  story: road_puzzles
+- type: event
+  name: R6 Red Gate 1
+  at: [22, 32]
+  pages:
+  - trigger: touch
+    through: true
+    move: fixed
+    commands: []
+    graphic: {sprite: pf_road_gate_red_open, dir: down}
+  - graphic: {sprite: pf_road_gate_red_shut, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("The red signal gate is shut. Step on a colour switch to flip the line."))}
+    cond: {self: A}
+  story: road_puzzles
+- type: event
+  name: R6 Red Gate 2
+  at: [20, 33]
+  pages:
+  - trigger: touch
+    through: true
+    move: fixed
+    commands: []
+    graphic: {sprite: pf_road_gate_red_open, dir: down}
+  - graphic: {sprite: pf_road_gate_red_shut, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("The red signal gate is shut. Step on a colour switch to flip the line."))}
+    cond: {self: A}
+  story: road_puzzles
+- type: event
+  name: R6 Red Gate 3
+  at: [13, 34]
+  pages:
+  - trigger: touch
+    through: true
+    move: fixed
+    commands: []
+    graphic: {sprite: pf_road_gate_red_open, dir: down}
+  - graphic: {sprite: pf_road_gate_red_shut, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("The red signal gate is shut. Step on a colour switch to flip the line."))}
+    cond: {self: A}
+  story: road_puzzles
+- type: event
+  name: R6 Blue Gate 0
+  at: [14, 33]
+  pages:
+  - graphic: {sprite: pf_road_gate_blue_shut, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("The blue signal gate is shut. Step on a colour switch to flip the line."))}
+  - trigger: touch
+    through: true
+    move: fixed
+    commands: []
+    graphic: {sprite: pf_road_gate_blue_open, dir: down}
+    cond: {self: A}
+  story: road_puzzles
+- type: event
+  name: R6 Blue Gate 1
+  at: [19, 34]
+  pages:
+  - graphic: {sprite: pf_road_gate_blue_shut, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("The blue signal gate is shut. Step on a colour switch to flip the line."))}
+  - trigger: touch
+    through: true
+    move: fixed
+    commands: []
+    graphic: {sprite: pf_road_gate_blue_open, dir: down}
+    cond: {self: A}
+  story: road_puzzles
+- type: event
+  name: R6 Switch 0
+  at: [18, 32]
+  pages:
+  - graphic: {sprite: pf_road_switch, dir: down}
+    trigger: touch
+    through: true
+    move: fixed
+    commands:
+    - {script: 'PrismfallPuzzles.road_flip_color(:r6, 661, "R6")'}
+  story: road_puzzles
+- type: event
+  name: R6 Switch 1
+  at: [20, 35]
+  pages:
+  - graphic: {sprite: pf_road_switch, dir: down}
+    trigger: touch
+    through: true
+    move: fixed
+    commands:
+    - {script: 'PrismfallPuzzles.road_flip_color(:r6, 661, "R6")'}
+  story: road_puzzles
+- type: event
+  name: R6 Switch 2
+  at: [19, 36]
+  pages:
+  - graphic: {sprite: pf_road_switch, dir: down}
+    trigger: touch
+    through: true
+    move: fixed
+    commands:
+    - {script: 'PrismfallPuzzles.road_flip_color(:r6, 661, "R6")'}
+  story: road_puzzles
 raw: data/raw/661.npy

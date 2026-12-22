@@ -386,3 +386,96 @@ events:
     cond:
       var: [STORY_CHAPTER, 1]
   story: optional_areas
+- type: event
+  name: R1 Gate
+  at: [60, 23]
+  pages:
+  - graphic: {sprite: pf_road_gate_stone, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("The stone gate stays sealed until every lantern burns bright."))}
+  - trigger: touch
+    through: true
+    move: fixed
+    commands: []
+    cond: {self: A}
+  story: road_puzzles
+- type: event
+  name: R1 Plaque
+  at: [58, 29]
+  pages:
+  - graphic: {sprite: pf_box_plaque, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("THE FOUR LANTERNS — Light all four beacons to raise the cliff-road gate. Each lantern flips itself and its neighbours."))}
+  story: road_puzzles
+- type: event
+  name: R1 Lantern 0
+  at: [58, 25]
+  pages:
+  - graphic: {sprite: pf_road_lantern_lit, dir: down}
+    trigger: action
+    move: fixed
+    step_anime: true
+    commands:
+    - {script: 'PrismfallPuzzles.road_lantern(:r1, 527, 0, 1, 4, [1, 0, 1, 0])'}
+  - graphic: {sprite: pf_road_lantern_off, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'PrismfallPuzzles.road_lantern(:r1, 527, 0, 1, 4, [1, 0, 1, 0])'}
+    cond: {self: A}
+  story: road_puzzles
+- type: event
+  name: R1 Lantern 1
+  at: [59, 25]
+  pages:
+  - graphic: {sprite: pf_road_lantern_off, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'PrismfallPuzzles.road_lantern(:r1, 527, 1, 1, 4, [1, 0, 1, 0])'}
+  - graphic: {sprite: pf_road_lantern_lit, dir: down}
+    trigger: action
+    move: fixed
+    step_anime: true
+    commands:
+    - {script: 'PrismfallPuzzles.road_lantern(:r1, 527, 1, 1, 4, [1, 0, 1, 0])'}
+    cond: {self: A}
+  story: road_puzzles
+- type: event
+  name: R1 Lantern 2
+  at: [61, 25]
+  pages:
+  - graphic: {sprite: pf_road_lantern_lit, dir: down}
+    trigger: action
+    move: fixed
+    step_anime: true
+    commands:
+    - {script: 'PrismfallPuzzles.road_lantern(:r1, 527, 2, 1, 4, [1, 0, 1, 0])'}
+  - graphic: {sprite: pf_road_lantern_off, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'PrismfallPuzzles.road_lantern(:r1, 527, 2, 1, 4, [1, 0, 1, 0])'}
+    cond: {self: A}
+  story: road_puzzles
+- type: event
+  name: R1 Lantern 3
+  at: [62, 25]
+  pages:
+  - graphic: {sprite: pf_road_lantern_off, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'PrismfallPuzzles.road_lantern(:r1, 527, 3, 1, 4, [1, 0, 1, 0])'}
+  - graphic: {sprite: pf_road_lantern_lit, dir: down}
+    trigger: action
+    move: fixed
+    step_anime: true
+    commands:
+    - {script: 'PrismfallPuzzles.road_lantern(:r1, 527, 3, 1, 4, [1, 0, 1, 0])'}
+    cond: {self: A}
+  story: road_puzzles

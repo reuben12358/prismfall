@@ -384,3 +384,90 @@ events:
     graphic: {sprite: trainer_BLACKBELT, dir: down}
     cond: {self: A}
   story: event_wave
+- type: event
+  name: R4 Plaque
+  at: [37, 84]
+  pages:
+  - graphic: {sprite: pf_box_plaque, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("THE TWO PLATES — Push both cargo crates onto the brass plates flanking the canyon pillar to raise the north gate."))}
+  story: road_puzzles
+- type: event
+  name: R4 Reset Lever
+  at: [40, 83]
+  pages:
+  - graphic: {sprite: pf_box_lever, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'pfp_reset(:r4)'}
+  story: road_puzzles
+- type: event
+  name: R4 Plate 0
+  at: [36, 81]
+  pages:
+  - graphic: {sprite: pf_road_plate, dir: down}
+    trigger: touch
+    through: true
+    move: fixed
+    commands: []
+  story: road_puzzles
+- type: event
+  name: R4 Plate 1
+  at: [42, 81]
+  pages:
+  - graphic: {sprite: pf_road_plate, dir: down}
+    trigger: touch
+    through: true
+    move: fixed
+    commands: []
+  story: road_puzzles
+- type: event
+  name: R4 Gate 0
+  at: [39, 78]
+  pages:
+  - graphic: {sprite: pf_road_gate_stone, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("The gate holds until every pressure plate bears a crate."))}
+  - trigger: touch
+    through: true
+    move: fixed
+    commands: []
+    cond: {self: A}
+  story: road_puzzles
+- type: event
+  name: R4 Crate 0
+  at: [37, 80]
+  pages:
+  - graphic: {sprite: pf_road_crate, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'PrismfallPuzzles.road_push(:r4, 566, @event_id, "R4", [[36,79],[37,79],[38,79],[39,79],[40,79],[41,79],[42,79],[36,80],[37,80],[38,80],[40,80],[41,80],[42,80],[36,81],[37,81],[38,81],[39,81],[40,81],[41,81],[42,81],[36,82],[37,82],[38,82],[41,82],[42,82]],
+        [[36,81],[42,81]]) # moveto'}
+  - cond: {self: A}
+    trigger: touch
+    through: true
+    move: fixed
+    commands: []
+  story: road_puzzles
+- type: event
+  name: R4 Crate 1
+  at: [41, 80]
+  pages:
+  - graphic: {sprite: pf_road_crate, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'PrismfallPuzzles.road_push(:r4, 566, @event_id, "R4", [[36,79],[37,79],[38,79],[39,79],[40,79],[41,79],[42,79],[36,80],[37,80],[38,80],[40,80],[41,80],[42,80],[36,81],[37,81],[38,81],[39,81],[40,81],[41,81],[42,81],[36,82],[37,82],[38,82],[41,82],[42,82]],
+        [[36,81],[42,81]]) # moveto'}
+  - cond: {self: A}
+    trigger: touch
+    through: true
+    move: fixed
+    commands: []
+  story: road_puzzles

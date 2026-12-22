@@ -651,4 +651,205 @@ events:
     trigger: action
     through: true
     commands: []
+- type: event
+  name: R8 Plaque
+  at: [60, 35]
+  pages:
+  - graphic: {sprite: pf_box_plaque, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'pbMessage(_INTL("THE PILGRIM SINKHOLES — Three crates, three rows of glacial sinkholes. Walk each crate across the bridge the previous crate formed."))'}
+  story: road_puzzles
+- type: event
+  name: R8 Reset Lever
+  at: [63, 34]
+  pages:
+  - graphic: {sprite: pf_box_lever, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'pfp_reset(:r8)'}
+  story: road_puzzles
+- type: event
+  name: R8 Hole 0
+  at: [63, 26]
+  pages:
+  - graphic: {sprite: pf_road_pit, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("A deep sinkhole bars the step. Push a crate into it to bridge the gap."))}
+  - cond: {self: A}
+    graphic: {sprite: pf_road_pit_filled, dir: down}
+    trigger: touch
+    through: true
+    move: fixed
+    commands: []
+  story: road_puzzles
+- type: event
+  name: R8 Hole 1
+  at: [61, 28]
+  pages:
+  - graphic: {sprite: pf_road_pit, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("A deep sinkhole bars the step. Push a crate into it to bridge the gap."))}
+  - cond: {self: A}
+    graphic: {sprite: pf_road_pit_filled, dir: down}
+    trigger: touch
+    through: true
+    move: fixed
+    commands: []
+  story: road_puzzles
+- type: event
+  name: R8 Hole 2
+  at: [63, 28]
+  pages:
+  - graphic: {sprite: pf_road_pit, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("A deep sinkhole bars the step. Push a crate into it to bridge the gap."))}
+  - cond: {self: A}
+    graphic: {sprite: pf_road_pit_filled, dir: down}
+    trigger: touch
+    through: true
+    move: fixed
+    commands: []
+  story: road_puzzles
+- type: event
+  name: R8 Hole 3
+  at: [60, 30]
+  pages:
+  - graphic: {sprite: pf_road_pit, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("A deep sinkhole bars the step. Push a crate into it to bridge the gap."))}
+  - cond: {self: A}
+    graphic: {sprite: pf_road_pit_filled, dir: down}
+    trigger: touch
+    through: true
+    move: fixed
+    commands: []
+  story: road_puzzles
+- type: event
+  name: R8 Hole 4
+  at: [61, 30]
+  pages:
+  - graphic: {sprite: pf_road_pit, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("A deep sinkhole bars the step. Push a crate into it to bridge the gap."))}
+  - cond: {self: A}
+    graphic: {sprite: pf_road_pit_filled, dir: down}
+    trigger: touch
+    through: true
+    move: fixed
+    commands: []
+  story: road_puzzles
+- type: event
+  name: R8 Hole 5
+  at: [63, 30]
+  pages:
+  - graphic: {sprite: pf_road_pit, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("A deep sinkhole bars the step. Push a crate into it to bridge the gap."))}
+  - cond: {self: A}
+    graphic: {sprite: pf_road_pit_filled, dir: down}
+    trigger: touch
+    through: true
+    move: fixed
+    commands: []
+  story: road_puzzles
+- type: event
+  name: R8 Hole 6
+  at: [64, 30]
+  pages:
+  - graphic: {sprite: pf_road_pit, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("A deep sinkhole bars the step. Push a crate into it to bridge the gap."))}
+  - cond: {self: A}
+    graphic: {sprite: pf_road_pit_filled, dir: down}
+    trigger: touch
+    through: true
+    move: fixed
+    commands: []
+  story: road_puzzles
+- type: event
+  name: R8 Crate 0
+  at: [60, 32]
+  pages:
+  - graphic: {sprite: pf_road_crate, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'PrismfallPuzzles.road_push(:r8, 880, @event_id, "R8", [[59,25],[60,25],[61,25],[63,25],[64,25],[65,25],[63,26],[59,27],[60,27],[61,27],[62,27],[63,27],[64,27],[65,27],[61,28],[63,28],[59,29],[60,29],[61,29],[62,29],[63,29],[64,29],[65,29],[60,30],[61,30],[63,30],[64,30],[59,31],[60,31],[61,31],[62,31],[63,31],[64,31],[65,31],[59,32],[60,32],[61,32],[62,32],[63,32],[64,32],[65,32],[59,33],[60,33],[61,33],[64,33],[65,33]],
+        []) # moveto'}
+  - cond: {self: A}
+    trigger: touch
+    through: true
+    move: fixed
+    commands: []
+  story: road_puzzles
+- type: event
+  name: R8 Crate 1
+  at: [62, 32]
+  pages:
+  - graphic: {sprite: pf_road_crate, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'PrismfallPuzzles.road_push(:r8, 880, @event_id, "R8", [[59,25],[60,25],[61,25],[63,25],[64,25],[65,25],[63,26],[59,27],[60,27],[61,27],[62,27],[63,27],[64,27],[65,27],[61,28],[63,28],[59,29],[60,29],[61,29],[62,29],[63,29],[64,29],[65,29],[60,30],[61,30],[63,30],[64,30],[59,31],[60,31],[61,31],[62,31],[63,31],[64,31],[65,31],[59,32],[60,32],[61,32],[62,32],[63,32],[64,32],[65,32],[59,33],[60,33],[61,33],[64,33],[65,33]],
+        []) # moveto'}
+  - cond: {self: A}
+    trigger: touch
+    through: true
+    move: fixed
+    commands: []
+  story: road_puzzles
+- type: event
+  name: R8 Crate 2
+  at: [64, 32]
+  pages:
+  - graphic: {sprite: pf_road_crate, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'PrismfallPuzzles.road_push(:r8, 880, @event_id, "R8", [[59,25],[60,25],[61,25],[63,25],[64,25],[65,25],[63,26],[59,27],[60,27],[61,27],[62,27],[63,27],[64,27],[65,27],[61,28],[63,28],[59,29],[60,29],[61,29],[62,29],[63,29],[64,29],[65,29],[60,30],[61,30],[63,30],[64,30],[59,31],[60,31],[61,31],[62,31],[63,31],[64,31],[65,31],[59,32],[60,32],[61,32],[62,32],[63,32],[64,32],[65,32],[59,33],[60,33],[61,33],[64,33],[65,33]],
+        []) # moveto'}
+  - cond: {self: A}
+    trigger: touch
+    through: true
+    move: fixed
+    commands: []
+  story: road_puzzles
+- type: event
+  name: R9 Plaque
+  at: [92, 14]
+  pages:
+  - graphic: {sprite: pf_box_plaque, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("THE GLASS POND — Step onto the glass-frozen basin from the landing beside the lever and bank off the glacier rocks to reach the north-east
+        bank."))}
+  story: road_puzzles
+- type: event
+  name: R9 Reset Lever
+  at: [93, 13]
+  pages:
+  - graphic: {sprite: pf_box_lever, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'pfp_reset(:r9)'}
+  story: road_puzzles
 raw: data/raw/880.npy

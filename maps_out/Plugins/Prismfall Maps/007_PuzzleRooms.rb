@@ -756,4 +756,201 @@ if defined?(PrismfallPuzzles)
                            :reset => { :proc => proc { PrismfallPuzzles::Box.reset(id) } } })
     end if respond_to?(:room)
   end
+  PrismfallPuzzles.room(:r1, {
+    :name => "The Four Lanterns",
+    :map => 527,
+    :start => [60, 27, 8],
+    :reset => {  },
+    :home => false,
+  })
+  PrismfallPuzzles.room(:r2, {
+    :name => "The Salt Crate",
+    :map => 528,
+    :start => [98, 34, 8],
+    :reset => {  },
+    :home => ["R2 Crate"],
+  })
+  PrismfallPuzzles.room(:r3, {
+    :name => "The Frost Pond",
+    :map => 552,
+    :start => [38, 60, 8],
+    :reset => {  },
+    :home => false,
+  })
+  PrismfallPuzzles.room(:r4, {
+    :name => "The Two Plates",
+    :map => 566,
+    :start => [39, 82, 8],
+    :reset => {  },
+    :home => ["R4 Crate"],
+  })
+  PrismfallPuzzles.room(:r5, {
+    :name => "The Bog Steps",
+    :map => 633,
+    :start => [51, 58, 8],
+    :reset => {  },
+    :home => ["R5 Crate"],
+  })
+  PrismfallPuzzles.room(:r6, {
+    :name => "The Signal Gates",
+    :map => 661,
+    :start => [17, 37, 8],
+    :reset => {  },
+    :home => false,
+  })
+  PrismfallPuzzles.room(:r7, {
+    :name => "The Crown of Lanterns",
+    :map => 893,
+    :start => [51, 44, 8],
+    :reset => {  },
+    :home => false,
+  })
+  PrismfallPuzzles.room(:r8, {
+    :name => "The Pilgrim Sinkholes",
+    :map => 880,
+    :start => [62, 33, 8],
+    :reset => {  },
+    :home => ["R8 Crate"],
+  })
+  PrismfallPuzzles.room(:r9, {
+    :name => "The Glass Pond",
+    :map => 880,
+    :start => [94, 12, 8],
+    :reset => {  },
+    :home => false,
+  })
+  # R1-R9 main-path road puzzles (design/PUZZLES_ROAD.md, built by mapgen/tools/build_road_puzzles.py)
+  module PrismfallPuzzles
+    def self.road_selfs(map_id)
+      return if !$game_map || $game_map.map_id != map_id
+      $game_map.events.each do |eid, ev|
+        v = yield(ev.name.to_s)
+        $game_self_switches[[map_id, eid, "A"]] = v if !v.nil?
+      end
+      $game_map.need_refresh = true
+    end
+    def self.road_lantern(rid, map_id, idx, nr, nc, start_bits)
+      st = ($PokemonGlobal.pf_puzzle ||= {})
+      bits = (st[rid] ||= start_bits.dup)
+      x = idx % nc
+      y = idx / nc
+      [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].each do |dx, dy|
+        u = x + dx
+        v = y + dy
+        next if u < 0 || u >= nc || v < 0 || v >= nr
+        k = v * nc + u
+        bits[k] = 1 - bits[k]
+      end
+      pbSEPlay("Anim/Switch", 85, 110) rescue nil
+      solved = bits.all? { |b| b == 1 }
+      prefix = rid.to_s.upcase
+      road_selfs(map_id) do |nm|
+        if nm =~ /^#{prefix} Lantern (\d+)$/
+          k = $1.to_i
+          bits[k] != start_bits[k]
+        elsif nm == "#{prefix} Gate"
+          solved
+        else
+          nil
+        end
+      end
+      if solved
+        pbSEPlay("Mining reveal full", 90, 105) rescue nil
+        pbMessage(_INTL("Every lantern burns bright! The road gate slides open!"))
+      end
+    end
+    def self.road_push(rid, map_id, ev_id, prefix, valid_cells, plates)
+      return if !$game_map || $game_map.map_id != map_id
+      ev = $game_map.events[ev_id]
+      return if !ev
+      dx, dy = { 2 => [0, 1], 4 => [-1, 0], 6 => [1, 0], 8 => [0, -1] }[$game_player.direction] || [0, 0]
+      nx = ev.x + dx
+      ny = ev.y + dy
+      if !valid_cells.include?([nx, ny])
+        pbSEPlay("Player bump", 75, 80) rescue nil
+        return
+      end
+      # Check active crates blocking [nx, ny]
+      crates = $game_map.events.values.select do |e|
+        e.name.to_s.start_with?("#{prefix} Crate ") && !$game_self_switches[[map_id, e.id, "A"]]
+      end
+      if crates.any? { |c| c.id != ev.id && c.x == nx && c.y == ny }
+        pbSEPlay("Player bump", 75, 80) rescue nil
+        return
+      end
+      # Check unfilled sinkhole at [nx, ny]
+      hole = $game_map.events.values.find do |e|
+        e.name.to_s.start_with?("#{prefix} Hole ") && e.x == nx && e.y == ny && !$game_self_switches[[map_id, e.id, "A"]]
+      end
+      if hole
+        $game_self_switches[[map_id, hole.id, "A"]] = true
+        $game_self_switches[[map_id, ev.id, "A"]] = true
+        pbSEPlay("Battle damage weak", 85, 95) rescue nil
+        $game_map.need_refresh = true
+        return
+      end
+      ev.moveto(nx, ny)
+      pbSEPlay("Strength push", 80, 100) rescue nil
+      if !plates.empty?
+        active_pos = crates.map { |c| [c.x, c.y] }
+        done = plates.all? { |p| active_pos.include?(p) }
+        was_open = false
+        $game_map.events.each do |gid, gev|
+          if gev.name.to_s.start_with?("#{prefix} Gate")
+            was_open = true if $game_self_switches[[map_id, gid, "A"]]
+            $game_self_switches[[map_id, gid, "A"]] = done
+          end
+        end
+        $game_map.need_refresh = true
+        if done && !was_open
+          pbSEPlay("Mining reveal full", 90, 105) rescue nil
+          pbMessage(_INTL("Every plate locks down! The road gate slides open!"))
+        end
+      end
+    end
+    def self.road_flip_color(rid, map_id, prefix)
+      st = ($PokemonGlobal.pf_puzzle ||= {})
+      red = st.key?(rid) ? !st[rid] : false
+      st[rid] = red
+      pbSEPlay("Anim/Switch", 85, red ? 115 : 90) rescue nil
+      road_selfs(map_id) do |nm|
+        if nm.start_with?("#{prefix} Red Gate")
+          !red
+        elsif nm.start_with?("#{prefix} Blue Gate")
+          !red
+        else
+          nil
+        end
+      end
+    end
+    ROAD_RESETS = {
+      :r1 => proc {
+        ($PokemonGlobal.pf_puzzle ||= {})[:r1] = [1, 0, 1, 0]
+        road_selfs(527) { |n| n.start_with?("R1 ") ? false : nil }
+      },
+      :r2 => proc {
+        road_selfs(528) { |n| n.start_with?("R2 ") ? false : nil }
+      },
+      :r3 => proc {},
+      :r4 => proc {
+        road_selfs(566) { |n| n.start_with?("R4 ") ? false : nil }
+      },
+      :r5 => proc {
+        road_selfs(633) { |n| n.start_with?("R5 ") ? false : nil }
+      },
+      :r6 => proc {
+        ($PokemonGlobal.pf_puzzle ||= {})[:r6] = true
+        road_selfs(661) { |n| n.start_with?("R6 ") ? false : nil }
+      },
+      :r7 => proc {
+        ($PokemonGlobal.pf_puzzle ||= {})[:r7] = [0, 0, 0, 0, 1, 0, 0, 0, 0]
+        road_selfs(893) { |n| n.start_with?("R7 ") ? false : nil }
+      },
+      :r8 => proc {
+        road_selfs(880) { |n| n.start_with?("R8 ") ? false : nil }
+      },
+      :r9 => proc {}
+    }
+    ROAD_RESETS.each { |id, pr| ROOMS[id][:reset][:proc] = pr if ROOMS[id] }
+  end
 end

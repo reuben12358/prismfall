@@ -358,3 +358,64 @@ events:
     cond:
       var: [STORY_CHAPTER, 1]
   story: optional_areas
+- type: event
+  name: R2 Plaque
+  at: [96, 36]
+  pages:
+  - graphic: {sprite: pf_box_plaque, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("THE SALT CRATE — Slide the heavy salt crate onto the recessed brass plate to unbar the Marram gate."))}
+  story: road_puzzles
+- type: event
+  name: R2 Reset Lever
+  at: [97, 35]
+  pages:
+  - graphic: {sprite: pf_box_lever, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'pfp_reset(:r2)'}
+  story: road_puzzles
+- type: event
+  name: R2 Plate 0
+  at: [99, 33]
+  pages:
+  - graphic: {sprite: pf_road_plate, dir: down}
+    trigger: touch
+    through: true
+    move: fixed
+    commands: []
+  story: road_puzzles
+- type: event
+  name: R2 Gate 0
+  at: [98, 31]
+  pages:
+  - graphic: {sprite: pf_road_gate_stone, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("The gate holds until every pressure plate bears a crate."))}
+  - trigger: touch
+    through: true
+    move: fixed
+    commands: []
+    cond: {self: A}
+  story: road_puzzles
+- type: event
+  name: R2 Crate 0
+  at: [97, 33]
+  pages:
+  - graphic: {sprite: pf_road_crate, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'PrismfallPuzzles.road_push(:r2, 528, @event_id, "R2", [[96,32],[97,32],[98,32],[99,32],[100,32],[96,33],[97,33],[98,33],[99,33],[100,33],[96,34],[99,34],[100,34]],
+        [[99,33]]) # moveto'}
+  - cond: {self: A}
+    trigger: touch
+    through: true
+    move: fixed
+    commands: []
+  story: road_puzzles

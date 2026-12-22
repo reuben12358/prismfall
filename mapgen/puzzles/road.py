@@ -181,11 +181,11 @@ def lantern_room(name, n_row, n_col, start, rating, moves):
 # chapter: where it sits; maps: the road maps of that chapter it could go on (tools/audit/puzzles_by_chapter.py counts
 # a room once `map` names the built map it is on, in that map's chapter, if the map is on the chapter's road)
 ROAD = {
-    'R1': {'chapter': 1, 'name': 'The Four Lanterns', 'rating': 2, 'map': None, 'maps': [527, 528, 520],
+    'R1': {'chapter': 1, 'name': 'The Four Lanterns', 'rating': 2, 'map': 527, 'maps': [527, 528, 520],
            'lanterns': (1, 4, (1, 0, 1, 0), 3),
            'note': 'four lanterns in a row; lighting one flips it and its neighbours; two start lit (1st and 3rd); all '
                    'four lit open the way on. Three lightings (the 1st, 2nd, 3rd).'},
-    'R2': {'chapter': 1, 'name': 'The Salt Crate', 'rating': 2, 'map': None, 'maps': [527, 528, 520],
+    'R2': {'chapter': 1, 'name': 'The Salt Crate', 'rating': 2, 'map': 528, 'maps': [527, 528, 520],
            'rows': ['#######',
                     '###E###',
                     '###D###',
@@ -194,7 +194,7 @@ ROAD = {
                     '#.RS..#',
                     '#######'],
            'note': 'one crate onto one plate opens the gate; two pushes.'},
-    'R3': {'chapter': 2, 'name': 'The Frost Pond', 'rating': 4, 'map': None, 'maps': [540, 541, 552],
+    'R3': {'chapter': 2, 'name': 'The Frost Pond', 'rating': 4, 'map': 552, 'maps': [540, 541, 552],
            'rows': ['#########',
                     '##..E####',
                     '#IIIIIII#',
@@ -204,7 +204,7 @@ ROAD = {
                     '#IIIIIII#',
                     '####S####'],
            'note': 'an ice pond with three rocks; seven slides to the far bank.'},
-    'R4': {'chapter': 3, 'name': 'The Two Plates', 'rating': 3, 'map': None, 'maps': [561, 566, 577],
+    'R4': {'chapter': 3, 'name': 'The Two Plates', 'rating': 3, 'map': 566, 'maps': [561, 566, 577],
            'rows': ['#########',
                     '####E####',
                     '####D####',
@@ -214,7 +214,7 @@ ROAD = {
                     '#...SR..#',
                     '#########'],
            'note': 'two crates onto two plates, one each side of a pillar; four pushes.'},
-    'R5': {'chapter': 6, 'name': 'The Bog Steps', 'rating': 5, 'map': None, 'maps': [632, 633, 634, 620],
+    'R5': {'chapter': 6, 'name': 'The Bog Steps', 'rating': 5, 'map': 633, 'maps': [632, 633, 634, 620],
            'rows': ['#########',
                     '#...E...#',
                     '###H#####',
@@ -226,7 +226,7 @@ ROAD = {
                     '#########'],
            'note': 'sinkholes take a crate and become ground; the first crate crosses the lower row, the second has to be '
                    'brought over it to fill the single hole above. Ten pushes.'},
-    'R6': {'chapter': 8, 'name': 'The Signal Gates', 'rating': 5, 'map': None, 'maps': [661, 635, 660, 672],
+    'R6': {'chapter': 8, 'name': 'The Signal Gates', 'rating': 5, 'map': 661, 'maps': [661, 635, 660, 672],
            'rows': ['#############',
                     '#E.r...x...r#',
                     '###b#####r#.#',
@@ -236,11 +236,11 @@ ROAD = {
                     '######S######'],
            'note': 'red and blue gates; stepping onto a switch flips which colour stands open (it starts red). Four '
                    'switch steps, in the right order of approach.'},
-    'R7': {'chapter': 19, 'name': 'The Crown of Lanterns', 'rating': 7, 'map': None, 'maps': [893, 880],
+    'R7': {'chapter': 19, 'name': 'The Crown of Lanterns', 'rating': 7, 'map': 893, 'maps': [893, 880],
            'lanterns': (3, 3, (0, 0, 0, 0, 1, 0, 0, 0, 0), 8),
            'note': 'nine lanterns, three by three; lighting one flips it and the lanterns beside it; only the centre burns '
                    'at first; all nine lit open the way on. Eight lightings: every lantern but the centre, once.'},
-    'R8': {'chapter': 19, 'name': 'The Pilgrim Sinkholes', 'rating': 8, 'map': None, 'maps': [880, 893],
+    'R8': {'chapter': 19, 'name': 'The Pilgrim Sinkholes', 'rating': 8, 'map': 880, 'maps': [880, 893],
            'rows': ['#########',
                     '#...E...#',
                     '#####H###',
@@ -254,7 +254,7 @@ ROAD = {
                     '#########'],
            'note': 'three rows of sinkholes and three crates: each crate must be walked over the holes the ones before it '
                    'filled. Seventeen pushes.'},
-    'R9': {'chapter': 19, 'name': 'The Glass Pond', 'rating': 6, 'map': None, 'maps': [893, 880],
+    'R9': {'chapter': 19, 'name': 'The Glass Pond', 'rating': 6, 'map': 880, 'maps': [893, 880],
            'rows': ['###########',
                     '#########E#',
                     '#III#III#I#',
@@ -281,9 +281,160 @@ def _proof(rid):
 
 CHECKS = []
 EXTRA = [_proof(k) for k in ROAD]
-ROOMS = {}   # registered for Reset Puzzle once Gemini builds them (as extra.py's)
+ROOMS = {
+    'r1': {'name': 'The Four Lanterns',     'map': 527, 'start': [60, 27, 8],  'reset': {}, 'home': False},
+    'r2': {'name': 'The Salt Crate',        'map': 528, 'start': [98, 34, 8],  'reset': {}, 'home': ['R2 Crate']},
+    'r3': {'name': 'The Frost Pond',        'map': 552, 'start': [38, 60, 8],  'reset': {}, 'home': False},
+    'r4': {'name': 'The Two Plates',        'map': 566, 'start': [39, 82, 8],  'reset': {}, 'home': ['R4 Crate']},
+    'r5': {'name': 'The Bog Steps',         'map': 633, 'start': [51, 58, 8],  'reset': {}, 'home': ['R5 Crate']},
+    'r6': {'name': 'The Signal Gates',      'map': 661, 'start': [17, 37, 8],  'reset': {}, 'home': False},
+    'r7': {'name': 'The Crown of Lanterns', 'map': 893, 'start': [51, 44, 8],  'reset': {}, 'home': False},
+    'r8': {'name': 'The Pilgrim Sinkholes', 'map': 880, 'start': [62, 33, 8],  'reset': {}, 'home': ['R8 Crate']},
+    'r9': {'name': 'The Glass Pond',        'map': 880, 'start': [94, 12, 8],  'reset': {}, 'home': False},
+}
+RUBY = """
+# R1-R9 main-path road puzzles (design/PUZZLES_ROAD.md, built by mapgen/tools/build_road_puzzles.py)
+module PrismfallPuzzles
+  def self.road_selfs(map_id)
+    return if !$game_map || $game_map.map_id != map_id
+    $game_map.events.each do |eid, ev|
+      v = yield(ev.name.to_s)
+      $game_self_switches[[map_id, eid, "A"]] = v if !v.nil?
+    end
+    $game_map.need_refresh = true
+  end
+
+  def self.road_lantern(rid, map_id, idx, nr, nc, start_bits)
+    st = ($PokemonGlobal.pf_puzzle ||= {})
+    bits = (st[rid] ||= start_bits.dup)
+    x = idx % nc
+    y = idx / nc
+    [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].each do |dx, dy|
+      u = x + dx
+      v = y + dy
+      next if u < 0 || u >= nc || v < 0 || v >= nr
+      k = v * nc + u
+      bits[k] = 1 - bits[k]
+    end
+    pbSEPlay("Anim/Switch", 85, 110) rescue nil
+    solved = bits.all? { |b| b == 1 }
+    prefix = rid.to_s.upcase
+    road_selfs(map_id) do |nm|
+      if nm =~ /^#{prefix} Lantern (\\d+)$/
+        k = $1.to_i
+        bits[k] != start_bits[k]
+      elsif nm == "#{prefix} Gate"
+        solved
+      else
+        nil
+      end
+    end
+    if solved
+      pbSEPlay("Mining reveal full", 90, 105) rescue nil
+      pbMessage(_INTL("Every lantern burns bright! The road gate slides open!"))
+    end
+  end
+
+  def self.road_push(rid, map_id, ev_id, prefix, valid_cells, plates)
+    return if !$game_map || $game_map.map_id != map_id
+    ev = $game_map.events[ev_id]
+    return if !ev
+    dx, dy = { 2 => [0, 1], 4 => [-1, 0], 6 => [1, 0], 8 => [0, -1] }[$game_player.direction] || [0, 0]
+    nx = ev.x + dx
+    ny = ev.y + dy
+    if !valid_cells.include?([nx, ny])
+      pbSEPlay("Player bump", 75, 80) rescue nil
+      return
+    end
+    # Check active crates blocking [nx, ny]
+    crates = $game_map.events.values.select do |e|
+      e.name.to_s.start_with?("#{prefix} Crate ") && !$game_self_switches[[map_id, e.id, "A"]]
+    end
+    if crates.any? { |c| c.id != ev.id && c.x == nx && c.y == ny }
+      pbSEPlay("Player bump", 75, 80) rescue nil
+      return
+    end
+    # Check unfilled sinkhole at [nx, ny]
+    hole = $game_map.events.values.find do |e|
+      e.name.to_s.start_with?("#{prefix} Hole ") && e.x == nx && e.y == ny && !$game_self_switches[[map_id, e.id, "A"]]
+    end
+    if hole
+      $game_self_switches[[map_id, hole.id, "A"]] = true
+      $game_self_switches[[map_id, ev.id, "A"]] = true
+      pbSEPlay("Battle damage weak", 85, 95) rescue nil
+      $game_map.need_refresh = true
+      return
+    end
+    ev.moveto(nx, ny)
+    pbSEPlay("Strength push", 80, 100) rescue nil
+    if !plates.empty?
+      active_pos = crates.map { |c| [c.x, c.y] }
+      done = plates.all? { |p| active_pos.include?(p) }
+      was_open = false
+      $game_map.events.each do |gid, gev|
+        if gev.name.to_s.start_with?("#{prefix} Gate")
+          was_open = true if $game_self_switches[[map_id, gid, "A"]]
+          $game_self_switches[[map_id, gid, "A"]] = done
+        end
+      end
+      $game_map.need_refresh = true
+      if done && !was_open
+        pbSEPlay("Mining reveal full", 90, 105) rescue nil
+        pbMessage(_INTL("Every plate locks down! The road gate slides open!"))
+      end
+    end
+  end
+
+  def self.road_flip_color(rid, map_id, prefix)
+    st = ($PokemonGlobal.pf_puzzle ||= {})
+    red = st.key?(rid) ? !st[rid] : false
+    st[rid] = red
+    pbSEPlay("Anim/Switch", 85, red ? 115 : 90) rescue nil
+    road_selfs(map_id) do |nm|
+      if nm.start_with?("#{prefix} Red Gate")
+        !red
+      elsif nm.start_with?("#{prefix} Blue Gate")
+        !red
+      else
+        nil
+      end
+    end
+  end
+
+  ROAD_RESETS = {
+    :r1 => proc {
+      ($PokemonGlobal.pf_puzzle ||= {})[:r1] = [1, 0, 1, 0]
+      road_selfs(527) { |n| n.start_with?("R1 ") ? false : nil }
+    },
+    :r2 => proc {
+      road_selfs(528) { |n| n.start_with?("R2 ") ? false : nil }
+    },
+    :r3 => proc {},
+    :r4 => proc {
+      road_selfs(566) { |n| n.start_with?("R4 ") ? false : nil }
+    },
+    :r5 => proc {
+      road_selfs(633) { |n| n.start_with?("R5 ") ? false : nil }
+    },
+    :r6 => proc {
+      ($PokemonGlobal.pf_puzzle ||= {})[:r6] = true
+      road_selfs(661) { |n| n.start_with?("R6 ") ? false : nil }
+    },
+    :r7 => proc {
+      ($PokemonGlobal.pf_puzzle ||= {})[:r7] = [0, 0, 0, 0, 1, 0, 0, 0, 0]
+      road_selfs(893) { |n| n.start_with?("R7 ") ? false : nil }
+    },
+    :r8 => proc {
+      road_selfs(880) { |n| n.start_with?("R8 ") ? false : nil }
+    },
+    :r9 => proc {}
+  }
+  ROAD_RESETS.each { |id, pr| ROOMS[id][:reset][:proc] = pr if ROOMS[id] }
+end
+"""
 
 if __name__ == '__main__':
     for f in EXTRA:
         ok, out = f()
         print('\n'.join(out))
+
