@@ -1,29 +1,33 @@
 # Prismfall Live Handoff (Overwrite Each Milestone — Max 80 Lines)
 
 ## Verified Repo State
-- **Updated:** 2026-12-22
-- **Verified `prismfall` `origin/main` SHA:** `1fb58de` (+ this handoff checkpoint)
-  - `4ff6303`: Priority 4 World & Side-Content Polish — cohesive 224-tile frost-sedge meadows on Map `581` (The Icefall Locks; `0` live encounter faults across all 669 maps, Visual QA PASS) + Gemini stage-direction text cleanup on `194, 524, 652` (`0` text faults)
-  - `8d615f9`: Priority 1 Main-Path Road Puzzles (`R1–R9`) — all 9 proved rooms from `design/PUZZLES_ROAD.md` & `mapgen/puzzles/road.py` built directly on walked roads (`527, 528, 552, 566, 633, 661, 880, 893`) via `mapgen/tools/build_road_puzzles.py` + 12 bespoke pixel-art sprites (`pf_road_*.png` in `graphics/Characters/` & `art/out/Graphics/Characters/`) + Pause-Menu Reset registration in `007_PuzzleRooms.rb` (`ISeq` PASS, `9/9 ok` proofs, `MAIN_PATH=True` for all 9 = **57 vs Reborn 53 / Rejuvenation 36**, `0` chapters behind, `0` text/encounter/door faults, `0` walkable-cell blocks, **9/9 Visual QA PASS**)
-  - `1fb58de`: Priority 2 Reborn-Caliber Post-Game Outline (`gemini_recommends/2026-12-22_reborn_caliber_postgame_outline/PROPOSAL.md`, "The Glass Horizon") — 100% Story Reboot Rev 2.1 (`0` pre-reboot leaks), 9 episodes, 56 sections, 96 trainers, 20 villain battles vs The Unseen Quorum, 8 Outer Shatter maps (`970–977`), 4 four-part legend chains weaving all 69 existing legends, Prism Pavilion facility upgrade (`030_Ceremony_Ladder.rb`), Champion Defence + Epilogue, plus 10 voiced `# PLACEHOLDER` replacements for `story_zzz_door_fixes.py`
-- **Verified `prismfall-play` `gh-pages` SHA:** `dea0476` — Full World Web Playtest Edition live at `https://reuben12358.github.io/prismfall-play/` (note: predates `4ff6303..1fb58de`; repack `Game.rgss3a` when ready to push `R1–R9` + `581` live to web playtest).
-- **Local/VM uncommitted state:** Pushed cleanly via detached `/home/antigravity/pf_wt`.
+- **Updated:** 2026-12-21
+- **Verified `prismfall` `origin/main` SHA:** Latest commit (Wave 5 Complete `c4b3a25..0baa884` + Rejuv-style HD Trailer & handoff)
+  - `c4b3a25`: 46-Boss Wave placement (`mapgen/tools/place_boss_wave.py`) + `128_Boss_WaveText.rb` (46 `WAVE_C*` + 15 `STORY_ACE_*`) + 14 missing `Followers/*.png` (QA PASS)
+  - `75209db`: Wave 5 Pack A Skyways (`732, 740, 755`, 3/3 QA PASS, `0` REACH)
+  - `308a4fc`: Wave 5 Pack C Mega-Routes (`811, 773, 672, 700` w/ Uffington Chalk Hart geoglyph, `603, 662, 880`, 7/7 QA PASS, `0` REACH)
+  - `71c936b`: Wave 5 Pack B Isenmar Snow Freeways (`720, 712, 721, 701, 581`, 5/5 QA PASS, `0` REACH)
+  - `0baa884`: Wave 5 Pack D Bespoke City Architecture (`180, 181, 194, 200 Duneholt, 240 Cindervault`, 5/5 QA PASS, `0` REACH, `0` door mismatches via `755` arrival fix)
+  - `d130fc5`: Rejuvenation-style HD Trailer v2 (`tools/trailer/build_rejuv_trailer.py` + `media/prismfall_trailer_rejuv_style.mp4`)
+  - Latest: **Rebuilt Theatrical 2D Anime Act I Story Teaser (`1920×1080 30fps`, `82.0s`, `35.49 MiB`)** (`tools/trailer/act1_cinema.html` + `tools/trailer/build_act1_cinema.py` → `media/prismfall_act1_trailer.mp4`, **UNCONDITIONAL 30/30 FINAL PASS**)
+- **Verified `prismfall-play` `gh-pages` SHA:** `dea0476` — **Full World Web Playtest Edition** live at `https://reuben12358.github.io/prismfall-play/` (`22,230` entries, `297.01 MiB`, 4 chunks `<= 85 MiB`, `sha=ed16c6fffd1d6dd1`, synced with ALL Boss Wave + Wave 5 Pack A–D changes + in-place ordered `PluginScripts.rxdata` + `Cn`/`Tn` IndexedDB cache-bust; headless Chromium WASM Title Screen boot `100.0%` rendered / `48,364` colors + isolated Visual QA **PASS**, `0` Ruby/JS/HTTP errors)
+- **Local/VM uncommitted state:** Clean on `origin/main` via `/home/antigravity/pf_wt`.
 
 ## Active Milestone
-- **ALL THREE PRIORITIES (`4 → 1 → 2`) COMPLETE, VERIFIED & PUSHED:**
-  1. **Priority 4 (`4ff6303`):** Live `map_faults --all` audit across 669 maps; fixed the sole live encounter fault (`581`) and Gemini-owned text stage directions (`194, 524, 652`).
-  2. **Priority 1 (`8d615f9`):** Built all 9 main-path road puzzles (`R1–R9`) with 1:1 grid parity, zero bypass, zero stranded events, 12 bespoke sprites (`pf_road_*.png`), wall-mounted reset levers keeping every `R` floor tile walkable, and 9/9 isolated Visual QA PASS.
-  3. **Priority 2 (`1fb58de`):** Authored `"The Glass Horizon"` Reborn-caliber Rev 2.1 post-game outline in `gemini_recommends/2026-12-22_reborn_caliber_postgame_outline/PROPOSAL.md` for Claude `REVIEW #17`.
+- **REBUILT THEATRICAL 2D ANIME ACT I STORY TEASER (REV 2.1 CANON) COMPLETE, FINAL PASS & PUSHED:**
+  1. **16 Cohesive 16:9 Theatrical 2D Anime Story Keyframes:** Generated on-model against canonical Rev 2.1 cast art (`Reid, Mina, Tessa, Mila, Orin, Ilana, Vex, Roman, Harlan`, plus exact lit→blackout Lumen City pair, Plate Vault 952, Reid 6–0 rain collapse, Orin relief airship, Tessa realization, split-face chiaroscuro Orin payoff). Zero text/watermarks/artifacts.
+  2. **Headless Google Chrome (`Playwright`) Cinema Compositor (`tools/trailer/act1_cinema.html` + `tools/trailer/build_act1_cinema.py`):** Native **`1920×1080 30fps` `82.0s` (`35.49 MiB`)** with subpixel smooth camera push-ins, global locked cinemascope bars, live Canvas 2D VFX (cherry petals, blizzard hail + lantern bloom, pouring rain, procedural lightning), symmetrical SVG 8-point Directorate compass & conspiracy web, 6 metallic Poké Balls extinguishing in rhythm, noir/inverted Orin split-crack, and predatory angular Zygarde emerald hex-slit stinger.
+  3. **Unified Musical Arc & Audio Telemetry (needs Reuben's ear check):** ONE unbroken orchestral-electronic OST track (`0..71.8s`: whisper → swell → breath dip → 46s drop → climax) + surgical SFX + exact `0`-sample digital-zero vacuum (`71.9–74.45s`) + quiet `Ending - Homecoming.ogg` tail (`-12.8 LUFS`, `LRA 12.8 LU`, `Peak -1.4 dBFS`, `0` clipped samples).
+  4. **248-Frame Rejuvenation `v13`/`v13.5`/`v14` Forensic Study:** Logged in `gemini_brain/references/research_log.md` and synced into `prismfall-brain`.
 - **In progress / partial:** None.
 
 ## Exact Technical State
-- **Road Puzzle Reset-Lever Rule:** In `mapgen/puzzles/road.py`'s grid proofs, every `R` tile is walkable floor (required on `R2`, `R6`, `R9`). Always keep `R` open walkable floor and mount the solid `pf_box_lever` on an immediately adjacent `#` wall tile.
-- **Road Puzzle Asset Mirror:** Custom `pf_road_*.png` sprites live in both `graphics/Characters/` and `art/out/Graphics/Characters/`. Never use Essentials' unbundled `Object boulder` for road crates (`render.py` draws magenta boxes when `PRISMFALL_GFX` is absent).
-- **`PluginScripts.rxdata` Web Repack Rule:** When repacking `prismfall-play`, always update each Prismfall plugin **in-place** at its original `[0..18]` slot (`[0] Prismfall Base Fixes`, `[5] Prismfall Core`, `[9] Prismfall Bosses`) and bust BOTH `parts.json` AND `Cn`/`Tn` in `assets/index-Sqz_CQUQ.js`.
-- **Active holds:** Parked per user (`3` trailer iteration, `5` web playtest refresh & `OPT-1`/`DEC-1`). Never stage `MapInfos.rxdata`, `021_QuietWard.rb`, `prismfall_velmora.png`, `proof_cache.json`, or partial `trainers_needed.txt`.
+- **Critical `PluginScripts.rxdata` Load-Order Gotcha (remember on EVERY future `prismfall-play` repack!):** NEVER append updated Prismfall plugins to the end of `PluginScripts.rxdata` — always update each plugin's script array **IN-PLACE** at its exact original slot (`[0] Prismfall Base Fixes`, `[5] Prismfall Core`, ..., `[9] Prismfall Bosses`).
+- **Trailer Production Rule:** Never use Python PIL `ImageDraw` shapes or blown-up `96×96` pixel portraits for 1080p prestige trailers — use cohesive 16:9 theatrical anime art + GPU-rendered Headless Chrome (`Playwright` HTML5/Canvas/SVG) + ONE unified musical score.
+- **Web Cache-Bust Gotcha:** Always update BOTH `prismfall.mkxpz.parts.json` AND hardcoded `Cn`/`Tn` in `assets/index-Sqz_CQUQ.js`.
+- **Active holds:** Open characters (`OPT-1`: 7 Wardens + `PLAYER_B/D/E`) parked; Gym 18 Sigrun vs. Fairy Kingdom (`DEC-1`) parked. Never stage `MapInfos.rxdata`, `021_QuietWard.rb`, `prismfall_velmora.png`, `proof_cache.json`, or partial `trainers_needed.txt`.
 
 ## Next Milestone
-1. **Sync `prismfall-play` Web Playtest (`Game.rgss3a`):** Repack & deploy `4ff6303` (`581` frost meadows + text fixes) and `8d615f9` (`R1–R9` road puzzles + `pf_road_*.png` + `007_PuzzleRooms.rb`) to `gh-pages` when Reuben wants web playtest updated.
-2. **Post-Game Implementation (once Reuben/Claude approve `1fb58de` `"The Glass Horizon"`):** Begin Phase 1 (Outer Shatter maps `970–977`, Unseen Quorum trainer defs, Prism Pavilion upgrade, or Episode 1–3 scripting).
-3. **Trailer / Open Holds (`3` & `5`, whenever unparked):** Rejuv-style trailer ear-check/v3 cut, `OPT-1` Wardens/protagonists, `DEC-1` Gym 18.
-- **Exact files to read first:** `gemini_brain/index.jsonl`, `gemini_brain/CURRENT_HANDOFF.md`, `gemini_recommends/2026-12-22_reborn_caliber_postgame_outline/PROPOSAL.md`.
+1. **Reuben's Watch & Ear Check on Rebuilt Theatrical Act I Trailer (`media/prismfall_act1_trailer.mp4`):** Review the ground-up Chrome + 2D anime rebuild (`1920×1080`, `82.0s`, `-12.8 LUFS`, `-1.4 dBFS`, `0` clips).
+2. **Next Gameplay / Polish Front (Reuben's pick):** Playtest feedback from live `dea0476`, remaining custom animations/cutscenes, or resolving `OPT-1` / `DEC-1` when ready.
+- **Exact files to read first:** `gemini_brain/index.jsonl`, `gemini_brain/CURRENT_HANDOFF.md`, `tools/trailer/act1_cinema.html`, `tools/trailer/build_act1_cinema.py`.
