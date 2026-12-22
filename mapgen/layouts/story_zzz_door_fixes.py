@@ -20,7 +20,7 @@ A layer, so the maps' own layouts are untouched and a regenerated spec gets the 
   EARLY    six side roads that let a reboot save walk into Act IV-V ground in any chapter: shut on a reboot save
            until the chapter that goes there (old saves are untouched)
 
-Lines marked PLACEHOLDER are mine and stand in until Gemini writes them (gemini_recommends/REVIEW.md, 2026-12-19).
+The shut and open lines are Gemini's (her post-game outline's item 8, 2026-12-22), in place of my placeholders.
 
     python3 -I layouts/story_zzz_door_fixes.py && python3 -I build.py <ids it prints> --no-preview
 """
@@ -334,7 +334,7 @@ def new():
     mp.take(next(e for e in mp.evs if e.get('name') == 'Council guard'))
     g = next(v for k, v in mp.out.items() if k[0] == 'Council guard')
     g['pages'] = [p for p in g['pages'] if p.get('story') != TAG] + [dict(page([
-        "Directorate Security: The session's risen. Council Ward's open to visitors again.",            # PLACEHOLDER
+        "Directorate Security: The Council's gavel is down for the week. Keep your badge visible and you may walk the upper marble.",
         {'choices': ['Go up.', 'Not now.'], 'branches': [[go(194, 24, 37, 'up', 'Door enter')], []]}],
         'trainer_SCIENTIST', 'down', cond={'var': ['STORY_CHAPTER', 6]}), story=TAG)]
     # 160 Ebbmouth: the Sea Grotto (723: five swimmers, Lv 60 wilds, the Slowbronite) leads back to the quay at
@@ -342,19 +342,19 @@ def new():
     # again and its wild Pokemon are Lv 60)
     mp = M('160_ebbmouth.yaml', 160)
     mp.add(ev('Grotto skiff', (49, 39), page([{'if': '$player.badge_count >= 10', 'then': [
-        "A skiff is tied up under the quay, oars shipped. The tide is running out toward the sea caves.",   # PLACEHOLDER
+        "A tarred skiff tugs gently at its mooring ring beneath the quay. The ebb is slack enough to slip past the breakwater into the sea caves.",
         {'choices': ['Row out to the Sea Grotto.', 'Leave it.'], 'branches': [[go(723, 24, 42, 'up', 'Door exit')], []]}],
-        'else': ["A skiff is tied up under the quay. The water past the breakwater is too rough to row."]}])))  # PLACEHOLDER
+        'else': ["A tarred skiff slaps hard against the pilings. Whitecaps boil over the outer breakwater—no sane oar crosses that tide yet."]}])))
 
 
 # ------------------------------------------------------------------------------------------------------------ EARLY
-EARLY = [  # (spec, map, event name prefix, STORY_CHAPTER a reboot save needs, the shut line)   all PLACEHOLDER lines
-    ('200_duneholt_terrace_bazaar.yaml', 200, 'West to Dry Tide', 14, "The west gate is barred. Sand has drifted knee-deep against it."),
-    ('680_the_rootdeep.yaml', 680, 'North Trail to Mothwell', 17, "The trail north is roped off where the path has slid away."),
-    ('634_wormwood_lea.yaml', 634, 'South-West to Pilgrim Pass', 19, "The pass road is shut. A chain hangs across it, sealed with the Accord's wax."),
-    ('670_glasswake.yaml', 670, 'West to Ashkaar Siege Camp', 18, "The west road is closed. Dominion pickets turn every traveller back."),
-    ('673_the_wyrmtongue.yaml', 673, 'North to Cinder Cape Warfort', 18, "The cape road is closed. Dominion pickets turn every traveller back."),
-    ('721_the_mast_glacier.yaml', 721, 'East War-Road to Skaldfast Outer Walls', 18, "The war-road is closed. Isenmar's sentries wave you back from the wall."),
+EARLY = [  # (spec, map, event name prefix, STORY_CHAPTER a reboot save needs, the shut line: Gemini's)
+    ('200_duneholt_terrace_bazaar.yaml', 200, 'West to Dry Tide', 14, "Heavy iron bars lock the west Sandgate. Drift-sand has piled half up the timbers since the last caravan."),
+    ('680_the_rootdeep.yaml', 680, 'North Trail to Mothwell', 17, "A fresh mudslide chokes the north ravine, marked with surveyor's red hemp until the wardens clear the scree."),
+    ('634_wormwood_lea.yaml', 634, 'South-West to Pilgrim Pass', 19, "A braided bronze chain hangs across the Pilgrim Pass, its Accord wax seal still unbroken until the Festival summons."),
+    ('670_glasswake.yaml', 670, 'West to Ashkaar Siege Camp', 18, "Ashkaar outriders bar the west cutting with crossed lances—no civilian passage while the camp drums beat."),
+    ('673_the_wyrmtongue.yaml', 673, 'North to Cinder Cape Warfort', 18, "Dominion pickets stand shoulder to shoulder across the basalt causeway, waving every traveller south of the cape."),
+    ('721_the_mast_glacier.yaml', 721, 'East War-Road to Skaldfast Outer Walls', 18, "Isenmar shield-bearers hold the glacial bridgehead, turning all non-military traffic back from Skaldfast's outer curtain."),
 ]
 
 
@@ -364,7 +364,9 @@ def early():
         for e in M(fname, mid).named(prefix):
             as_event(e)
             c = first_cmds(e)
-            if c and isinstance(c[0], dict) and c[0].get('if') == cond: continue
+            if c and isinstance(c[0], dict) and c[0].get('if') == cond:   # already shut: keep its line current
+                c[0]['then'] = [line, BACK]
+                continue
             e['pages'][0]['commands'] = [{'if': cond, 'then': [line, BACK], 'else': c}]
 
 

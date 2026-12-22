@@ -150,7 +150,7 @@ events:
     commands:
     - if: $game_switches[195] && $game_variables[102] < 19
       then:
-      - The pass road is shut. A chain hangs across it, sealed with the Accord's wax.
+      - A braided bronze chain hangs across the Pilgrim Pass, its Accord wax seal still unbroken until the Festival summons.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
       else:
       - if: pbRgssExists?("Data/Map880.rxdata")
@@ -170,7 +170,7 @@ events:
     commands:
     - if: $game_switches[195] && $game_variables[102] < 19
       then:
-      - The pass road is shut. A chain hangs across it, sealed with the Accord's wax.
+      - A braided bronze chain hangs across the Pilgrim Pass, its Accord wax seal still unbroken until the Festival summons.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
       else:
       - if: pbRgssExists?("Data/Map880.rxdata")
@@ -190,7 +190,7 @@ events:
     commands:
     - if: $game_switches[195] && $game_variables[102] < 19
       then:
-      - The pass road is shut. A chain hangs across it, sealed with the Accord's wax.
+      - A braided bronze chain hangs across the Pilgrim Pass, its Accord wax seal still unbroken until the Festival summons.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
       else:
       - if: pbRgssExists?("Data/Map880.rxdata")
@@ -210,7 +210,7 @@ events:
     commands:
     - if: $game_switches[195] && $game_variables[102] < 19
       then:
-      - The pass road is shut. A chain hangs across it, sealed with the Accord's wax.
+      - A braided bronze chain hangs across the Pilgrim Pass, its Accord wax seal still unbroken until the Festival summons.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
       else:
       - if: pbRgssExists?("Data/Map880.rxdata")
@@ -230,7 +230,7 @@ events:
     commands:
     - if: $game_switches[195] && $game_variables[102] < 19
       then:
-      - The pass road is shut. A chain hangs across it, sealed with the Accord's wax.
+      - A braided bronze chain hangs across the Pilgrim Pass, its Accord wax seal still unbroken until the Festival summons.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
       else:
       - if: pbRgssExists?("Data/Map880.rxdata")

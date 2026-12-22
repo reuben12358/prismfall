@@ -77,6 +77,7 @@ check base_sync_current      120 "not current" "$PY" -I tools/gen_base_sync.py -
 check pokemon_by_badge       300 "out of date" "$PY" -I tools/availability/by_badge.py --check
 check hub_spots              300 "OUT OF DATE" "$PY" -I tools/audit/hub_spots.py --check
 check extra_rooms            300 "[1-9][0-9]* failure" "$PY" -I tools/audit/extra_rooms.py
+check road_rooms             300 "[1-9][0-9]* failure" "$PY" -I tools/audit/road_rooms.py
 # side content per chapter against Reborn / Rejuvenation (design/CONTENT_BY_CHAPTER.md): never below what we had
 check optional_areas         300 "[1-9][0-9]* failure" "$PY" -I tools/audit/optional_areas.py
 check content_by_chapter     900 "^BELOW BASELINE" env PRISM_RUN_DIR="$RUN_DIR" "$PY" -I tools/audit/content_by_chapter.py --check

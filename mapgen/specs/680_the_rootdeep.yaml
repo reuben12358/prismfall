@@ -42,7 +42,7 @@ events:
   - commands:
     - if: $game_switches[195] && $game_variables[102] < 17
       then:
-      - The trail north is roped off where the path has slid away.
+      - A fresh mudslide chokes the north ravine, marked with surveyor's red hemp until the wardens clear the scree.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
       else:
       - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 850\n  $game_temp.player_new_x = 37\n  $game_temp.player_new_y\
@@ -58,7 +58,7 @@ events:
   - commands:
     - if: $game_switches[195] && $game_variables[102] < 17
       then:
-      - The trail north is roped off where the path has slid away.
+      - A fresh mudslide chokes the north ravine, marked with surveyor's red hemp until the wardens clear the scree.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
       else:
       - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 850\n  $game_temp.player_new_x = 37\n  $game_temp.player_new_y\
@@ -74,7 +74,7 @@ events:
   - commands:
     - if: $game_switches[195] && $game_variables[102] < 17
       then:
-      - The trail north is roped off where the path has slid away.
+      - A fresh mudslide chokes the north ravine, marked with surveyor's red hemp until the wardens clear the scree.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
       else:
       - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 850\n  $game_temp.player_new_x = 37\n  $game_temp.player_new_y\
@@ -90,7 +90,7 @@ events:
   - commands:
     - if: $game_switches[195] && $game_variables[102] < 17
       then:
-      - The trail north is roped off where the path has slid away.
+      - A fresh mudslide chokes the north ravine, marked with surveyor's red hemp until the wardens clear the scree.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
       else:
       - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 850\n  $game_temp.player_new_x = 37\n  $game_temp.player_new_y\
@@ -106,7 +106,7 @@ events:
   - commands:
     - if: $game_switches[195] && $game_variables[102] < 17
       then:
-      - The trail north is roped off where the path has slid away.
+      - A fresh mudslide chokes the north ravine, marked with surveyor's red hemp until the wardens clear the scree.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
       else:
       - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 850\n  $game_temp.player_new_x = 37\n  $game_temp.player_new_y\

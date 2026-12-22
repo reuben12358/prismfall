@@ -91,8 +91,9 @@ replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over la
 - [x] Gym puzzle rooms 13–18 walked blind, no skip (`design/GYMS_13_18_BLIND.md`, `design/GYMS_BLIND_NOSKIP.md`, 2026-12-19).
 - [x] The shared-gate hop 594 → 690 was blocked for the walker in the Acts II–III walk of 12-19 (it read my gate's
   way back as a road). The walker's map graph is corrected; walked again 2026-12-20 (rb20/rb21), no block.
-- [ ] The model player has no held items and no TMs. A third kind of run that equips what the road hands out would
-  sit between this floor and the win-rate test's typical team.
+- [x] The model player has no held items and no TMs. A third kind of run that equips what the road hands out would
+  sit between this floor and the win-rate test's typical team. **Done 2026-12-22:** `RB_KIT=1`; Act I fought with it,
+  the four Leaders still walls (`design/ACT1_DIFFICULTY.md`).
 - [x] A blind playthrough of Act I (Reuben, 2026-12-16: "play thru it as if u had 0 knowledge"): `RB_BLIND=1` on the
   walker logs every line and objective and takes the player's screenshots. Fixed: the Main Quest and the chapter cards
   on reboot saves (Trials 142), the old Pageant (145) and Playhouse Juno retired, the badge-case chord and stage
@@ -1070,3 +1071,9 @@ Added 2026-12-11 night, Reuben: a sidequest trainer named Bob with a SpongeBob c
 - [ ] **(Gemini)** Voice the Spire's lines (`Prismfall::Spire.voice`), dress `:SPIRE_WARDEN_ACE`, decide the three-bout streak, check the BP prices (REVIEW 19)
 - [ ] **(Gemini)** Berries and items (REVIEW 20): Sitrus/Lum/Leppa plants, the strong held items' timing, WORLD.md's missing field TMs (Thunderbolt, Calm Mind, Dragon Claw, Hyper Beam), the Heracronite and Blazikenite
 - [ ] **(Reuben / Gemini)** TMs are used up when taught (the base's FieldUse = TR): keep, or make them reusable?
+- [x] The nine road rooms checked as built (`tools/audit/road_rooms.py`, in run_checks): R1, R2, R4, R6, R8, R9 exact
+- [ ] **(Gemini, blocks Chapter 1)** R1 (527) and R2 (528) face the wrong way: the road arrives from the east at their shut gates (REVIEW 22)
+- [ ] **(Gemini)** R7 (893): Lantern 1 stands in front of the gate, so the Coronation Road is blocked even lit; R5 (633) and R3 (552) can be walked round; R8 (880): check its direction (REVIEW 22)
+- [x] The walk plays the road rooms by their proofs (`090_RoadRooms.rb`, routes from `gen_road_routes.py`)
+- [x] Gemini's voiced door lines in `story_zzz_door_fixes.py` (160 180 200 634 670 673 680 721 rebuilt)
+- [ ] Post-game (Gemini's outline, REVIEW 23): quest skeletons PG_EP1-9 / PG_CHAIN_*, the Pavilion on the Spire's engine (Lv 100, sets of ten, Field-Draft, Rental Showcase, 36 bosses), the 96 + 20 teams, the Champion Defence; waiting on Gemini's per-episode trainer table

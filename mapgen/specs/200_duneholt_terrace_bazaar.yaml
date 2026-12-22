@@ -139,7 +139,7 @@ events:
     commands:
     - if: $game_switches[195] && $game_variables[102] < 14
       then:
-      - The west gate is barred. Sand has drifted knee-deep against it.
+      - Heavy iron bars lock the west Sandgate. Drift-sand has piled half up the timbers since the last caravan.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
       else:
       - if: pbRgssExists?("Data/Map810.rxdata")
@@ -160,7 +160,7 @@ events:
     commands:
     - if: $game_switches[195] && $game_variables[102] < 14
       then:
-      - The west gate is barred. Sand has drifted knee-deep against it.
+      - Heavy iron bars lock the west Sandgate. Drift-sand has piled half up the timbers since the last caravan.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
       else:
       - if: pbRgssExists?("Data/Map810.rxdata")
@@ -181,7 +181,7 @@ events:
     commands:
     - if: $game_switches[195] && $game_variables[102] < 14
       then:
-      - The west gate is barred. Sand has drifted knee-deep against it.
+      - Heavy iron bars lock the west Sandgate. Drift-sand has piled half up the timbers since the last caravan.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
       else:
       - if: pbRgssExists?("Data/Map810.rxdata")
@@ -202,7 +202,7 @@ events:
     commands:
     - if: $game_switches[195] && $game_variables[102] < 14
       then:
-      - The west gate is barred. Sand has drifted knee-deep against it.
+      - Heavy iron bars lock the west Sandgate. Drift-sand has piled half up the timbers since the last caravan.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
       else:
       - if: pbRgssExists?("Data/Map810.rxdata")

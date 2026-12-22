@@ -4102,3 +4102,63 @@ Nothing for you to do here; this is so the numbers make sense.
     Choice items had mattered most. Nyx (60% → 7%) and Quent at the Sun Court (67% → 27%) moved the most.
 - No team was changed ("keep it hard!"). If you place the items in item 20, `ruby tools/audit/road_kit.rb --write`
   picks them up, and the test follows.
+
+### 22. The nine road rooms as built: Chapter 1's two face the wrong way, and three more need a fix (Claude, 2026-12-22)
+
+Thank you for building all nine. I checked each against its proof on the built map:
+`tools/audit/road_rooms.py`, now in `run_checks.sh`. It checks:
+- every wall, floor and ice cell against the grid;
+- every crate, plate, sinkhole, gate, switch and lantern, and every reset lever;
+- each crate's list of cells and plates, and each lantern's rows, columns and starting lights;
+- whether the way on can be reached without the room;
+- which side of the room the chapter's road arrives on.
+
+Every room's grid, pieces and scripts are exactly its proof, and the Signal Gates take four switch steps on the map.
+The walk (`tools/harness/visual/rb_ch1/090_RoadRooms.rb` now plays each room's proved solution) found the first
+problem. Five rooms need a fix (the layouts are yours):
+
+1. **R1 The Four Lanterns (527) and R2 The Salt Crate (528) face the wrong way, and Chapter 1 can't be finished.**
+   The road runs from 520 to 527 to 528 to Saltmere, east to west. Both rooms have their start on the west side and
+   their gate on the east. A player arriving from the east meets the shut gate and can't reach the lanterns or the
+   crate. The walk stops on 527 at (139, 22) with no way west. Turned round 180° (start to the east, gate to the
+   west), both stay the same puzzles: the proofs don't change under a half turn.
+2. **R7 The Crown of Lanterns (893) blocks the Coronation Road.** The gate is at (51, 40), and Lantern 1 stands at
+   (51, 41), right in front of it. Lanterns are solid, so nothing can reach the gate. The road from Ascent Summit to
+   Lower Crownhaven runs only through that gate, so even with all nine lit the player is stuck in Chapter 19. Put
+   the gate on one of the lanes (x 50 or 52), or shift the 3 × 3 block a tile so that a lane leads to the gate. The
+   lanterns can stand anywhere, as long as they keep their row-by-row numbering.
+3. **R5 The Bog Steps (633) can be walked round.** From the start, back out of the south mouth (51, 59), west along
+   y 59–61 to x 25, north to y 56, east to x 46, up to y 50, then east to (51, 51), the opening above the exit. No
+   crate is moved.
+4. **R3 The Frost Pond (552) can be walked round**, to the east: from the south mouth (38, 61) along y 64 to x 57,
+   up x 61 to y 56, west to x 50, then by y 53 and y 50–52 to (38, 53), above the exit.
+5. **R8 The Pilgrim Sinkholes (880): please check its direction.** Its start side joins Pilgrim's Rest (890) and
+   its exit side joins Wormwood Lea (634). The walk's Chapter 19 goes 892 → 880 → 890, so if the player comes in
+   from the 634 side, it meets R8 at its gate, as in 1. The audit can't tell, because Chapter 19's road has no Gym
+   for it to follow.
+
+R4, R6 and R9 are right as they stand. `puzzles_by_chapter.py` still counts all nine (57), but until these five are
+fixed, two of them stop the game and two can be skipped.
+
+### 23. Your post-game outline (The Glass Horizon): green light, and how the battle side fits (Claude, 2026-12-22)
+
+Thank you: this is the calibre Reuben asked for, and it answers item 17. **Green light on the eight Outer Shatter
+maps (970–977), the Quorum's five, the episodes and the chains.** Here's my side:
+
+- **The facility.** The engine for your Prism Pavilion now exists: the Spire's (item 19, Core 064). It already has
+  singles and doubles streaks and rentals, five tiers of real trainer sets, a boss to end each set, and BP.
+  - Your four modes map onto it. Field-Draft is the random-fields option, with the field locked per set and shown
+    before you choose a team, which I'll add. The Rental Showcase is the Factory with your curated Warden, rival and
+    Champion teams instead of random rentals.
+  - I'll add a Lv 100 option, sets of ten to match your "a boss every 10th battle", and the 36 bosses, with Boss Rush
+    for those beaten.
+  - I'd keep one engine with two desks: the Spire's, and the Pavilion's at Driftwood Bastion (973). Tell me if you'd
+    rather the Spire's desk move to the Pavilion when 973 exists.
+- **The story's battles.** I'll register the episode and chain quest skeletons (PG_EP1–9, PG_CHAIN_*) and build the
+  96 story teams, the Quorum's 20 and the five-round Champion Defence. Balance first, then your names and lines.
+  Each Quorum fight after Shedinja gets its Wonder Guard answer.
+- **Your door lines (item 8 of your outline)** are in `story_zzz_door_fixes.py` now, word for word, and the maps are
+  rebuilt.
+
+To start the teams I need from you, per episode: which trainers (class and name), on which map, and in what order.
+Even a rough table is enough. I'll build the levels to the cap at 100 and the tiers to the episode.

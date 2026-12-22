@@ -113,6 +113,31 @@ fourth), 19 fights lost in all. Dorian, Tamsin, Marisol and Rook were each a wal
 before; Reid twice and the Ilana and Vex pair were won on the first try; Tessa's fight was lost and the story went on.
 Money never fell under $800 and stood at $30,032 leaving Lumen. The party left Act I at 40 against a cap of 40.
 
+## 2026-12-22: Act I fought with what the road hands out (RB_KIT=1)
+
+A third model player (`RB_KIT=1`, `020_RealBattles.rb`) plays as run R does, and also takes what the road hands out:
+- the item balls and gifts on each map it walks (`design/benchmarks/road_kit.json`);
+- two berries from each berry plant;
+- a held item from a Mart when the money is spare.
+
+Before each battle, every Pokémon without an item gets the best one it has, and each TM goes to the strongest member
+it helps (a TM is used up when taught). This run was on the build of the afternoon, before the road rooms were built.
+- **It picked up** 9 Oran, 6 Pecha, 4 Cheri and 4 Aspear Berries; type boosters (Mystic Water, Silk Scarf, Miracle
+  Seed, Soft Sand, Never-Melt Ice, Charcoal, Magnet, Silver Powder, Black Glasses); a Shell Bell, a Quick Claw, a
+  Black Sludge, Heavy-Duty Boots and three weather and screen items; an Icium Z; and six TMs. It taught U-turn,
+  Struggle Bug, Water Pulse, Volt Switch and Charge Beam.
+- **The result** was 105 trainer fights, 9 lost on the first try and 20 blackouts. **Dorian, Tamsin, Marisol and Rook
+  were still walls**, each lost four times. Reid, the Rimewood herd, and Ilana and Vex were won on the first try;
+  Tessa was lost and the story went on. The party left Act I at 39.7 on average against a cap of 40, with $25,763.
+
+The road's items don't move the Leaders for a player without a plan: the four Gyms are walls with or without them,
+as in run R. The win-rate test (`design/KIT_WINRATES.md`) says the same: typical teams win as often with the game's
+items as with the assumed ones.
+
+**Since then the walk stops in Chapter 1.** The road rooms on 527 and 528 face the wrong way (REVIEW 22): the walk
+arrives at their shut gates from the east. `090_RoadRooms.rb` plays each room by its proof once its start can be
+walked to.
+
 ## Running it again
 
     RB_REAL=1 RB_RUN=A ACT1_FAST=300 RUN_TIMEOUT=6600 bash tools/harness/visual/intro/run_intro.sh \
@@ -121,6 +146,8 @@ Money never fell under $800 and stood at $30,032 leaving Lumen. The party left A
     PRISM_FIGHTS=RG1,RG1C,RG2,RG2C,RG3,RG3C,RG4,RG4C PRISM_MODES=STANDARD,CASUAL PRISM_SEEDS=10 ruby tools/harness/run_winrates.rb
     PRISM_PREPARED=1 PRISM_FIGHTS=RG1,RG2,RG3,RG4 PRISM_MODES=STANDARD PRISM_SEEDS=10 ruby tools/harness/run_winrates.rb
 
-Options: `RB_EXPALL=1` (force the Exp. All's effect), `RB_STYLE=carry` (the strongest always leads), `RB_WILDS`,
+Options: `RB_KIT=1` (take and use the road's items and TMs), `RB_HANG` (seconds before a battle counts as hung,
+40), `RB_ROAD=0` (don't play the road rooms), `RB_EXPALL=1` (force the Exp. All's effect), `RB_STYLE=carry` (the
+strongest always leads), `RB_WILDS`,
 `RB_TRIES`, `RB_GRIND`, `RB_SKILL`. Real-battle walks keep their saves apart from the story chain's
 (`/home/claude/prismfall_chain/real<RB_RUN>/`).
