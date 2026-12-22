@@ -322,12 +322,13 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if $bag.has?(:HM06)\n  pbMessage(_INTL(\"Bathysphere Master: Your brass diving suit is pressurized and signed off! Inspect the deep trench in the\
-        \ Foundry Canal — or the Drownings below Nadir — whenever you're ready.\"))\nelsif (defined?(pfm_gym_won?) && pfm_gym_won?(:LEADER_MAGNUS)) || (defined?(Prismfall)\
-        \ && Prismfall.has_badge?(15))\n  pbMessage(_INTL(\"Bathysphere Master: Warden Magnus's Tolerance Badge! That clears you for deep-pressure certification right\
-        \ away.\"))\n  pbMessage(_INTL(\"Bathysphere Master: Take this Dive Module — HM06! Try it on the shimmering deep pocket out in the Foundry Canal.\"))\n  pbReceiveItem(:HM06)\n\
-        else\n  pbMessage(_INTL(\"Bathysphere Master: We fit copper Dive suits for the deep canals and the drowned towers below Zenith, kid.\"))\n  pbMessage(_INTL(\"\
-        Bathysphere Master: Warden Magnus forbids uncertified dives — earn his Tolerance Badge up at the north Citadel and I'll fit you with HM06 Dive!\"))\nend"}
+    - {script: "if $bag.has?(:HM06)\n  pbMessage(_INTL(\"Bathysphere Master: Your brass diving licence is pressurized and signed off! Step over any deep trench and\
+        \ the Bathysphere's Dhelmise will take you down.\"))\nelsif (defined?(pfm_gym_won?) && pfm_gym_won?(:LEADER_MAGNUS)) || (defined?(Prismfall) && Prismfall.has_badge?(15))\n\
+        \  pbMessage(_INTL(\"Bathysphere Master: Warden Magnus's Tolerance Badge! That clears you for deep-pressure certification right away.\"))\n  pbMessage(_INTL(\"\
+        Bathysphere Master: Take this Dive Module, HM06! Hold it with Magnus's badge and the Cogsworth Bathysphere's Dhelmise anchors your dive automatically, no\
+        \ move slot needed.\"))\n  pbReceiveItem(:HM06)\nelse\n  pbMessage(_INTL(\"Bathysphere Master: We fit copper Dive modules for the deep canals and the drowned\
+        \ towers below Zenith, kid.\"))\n  pbMessage(_INTL(\"Bathysphere Master: Warden Magnus forbids uncertified dives. Earn his Tolerance Badge up at the north\
+        \ Citadel and I'll fit you with HM06 Dive!\"))\nend"}
 - type: event
   name: Canal Salvager (Dive Hook)
   at: [24, 62]

@@ -1684,3 +1684,13 @@ events:
     cond:
       var: [STORY_CHAPTER, 1]
   story: errands
+- type: event
+  name: RB Gale Post Courier (Saltmere)
+  at: [52, 25]
+  pages:
+  - graphic: {sprite: trainer_BIRDKEEPER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'pf_guild_roost_station("Saltmere", 200)'}
+  story: field_help_stations

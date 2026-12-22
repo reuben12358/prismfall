@@ -42,18 +42,18 @@ tr.quest(:ZE_BEAUTY_CONTEST, {
               { :beauty_contest => :ZE_EXCHANGE,
                 :won  => [[:BC_ASSESSOR, :neutral, "Last lamp burning again. Three market veterans, and they still keep mispricing your nerve."],
                           { :money => 5000 }, { :count => [:wins, 1] }],
-                :lost => [[:BC_ASSESSOR, :neutral, "The floor read your hand this round. No shame in it—your chair stays warm whenever you want a rematch."]] }]],
+                :lost => [[:BC_ASSESSOR, :neutral, "The floor read your hand this round. No shame in it, your chair stays warm whenever you want a rematch."]] }]],
             ["Not now", [[:BC_ASSESSOR, :neutral, "The brass lamp stays lit whenever you're ready to read the room."]]]],
           :cancel => 1 }],
         :else => [
           [:BC_ASSESSOR, :neutral, "Out on the Concourse they price turbines and silver. Under these brass lamps, we price each other's minds."],
-          { :choice => [:BC_ASSESSOR, :neutral, "One chair is open beside Dalia, Vex, and Moll. Outlast all three and the rare prize on the velvet tray is yours. Care to take a seat?"],
+          { :choice => [:BC_ASSESSOR, :neutral, "One chair is open beside Dalia, Kerr, and Moll. Outlast all three and the rare prize on the velvet tray is yours. Care to take a seat?"],
             :options => [
               ["Sit down", [
                 { :if => "!quest_active(:SELF)", :then => [{ :accept => true }] },
                 { :beauty_contest => :ZE_EXCHANGE,
-                  :won  => [[:BC_ASSESSOR, :neutral, "Well played—every lamp on the table went dark except yours. The Exchange mispriced you, and this rare Feebas—Prism Scale and all—belongs to you."], { :complete => true }],
-                  :lost => [[:BC_ASSESSOR, :neutral, "That's the balance scale for you—watching the crowd beats textbook maths every time. Pull the chair back in whenever you're ready."]] }]],
+                  :won  => [[:BC_ASSESSOR, :neutral, "Well played! Every lamp on the table went dark except yours. The Exchange mispriced you, and this rare Feebas, Prism Scale and all, belongs to you."], { :complete => true }],
+                  :lost => [[:BC_ASSESSOR, :neutral, "That's the balance scale for you: watching the crowd beats textbook maths every time. Pull the chair back in whenever you're ready."]] }]],
               ["Not now", [[:BC_ASSESSOR, :neutral, "The chair keeps. Listen to how the regulars talk before you sit down."]]]],
             :cancel => 1 }] }
     ]

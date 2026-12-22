@@ -2338,3 +2338,13 @@ events:
         , 80, 100) rescue nil\n    pbFadeOutIn do\n      $game_temp.player_new_map_id = 970; $game_temp.player_new_x = 32; $game_temp.player_new_y = 43; $game_temp.player_new_direction\
         \ = 8; $scene.transfer_player\n    end\n  end\nend"}
   story: outer_shatter_ferry
+- type: event
+  name: RB Guild Ferryman (Pier)
+  at: [34, 46]
+  pages:
+  - graphic: {sprite: trainer_SAILOR, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'pf_guild_ferry_station(:FERROW)'}
+  story: field_help_stations

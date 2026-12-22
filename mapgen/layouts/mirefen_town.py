@@ -706,21 +706,22 @@ def build_220():
 
     # 7d. Marsh Ferryman — HM03 Surf checked FIRST (never blocked by optional trial!), proper post-Surf dialogue!
     ferryman_ruby = '''if (pfm_gym_won?(:LEADER_CORVIN) rescue false) && !$game_self_switches[[220, @event_id, "B"]]
-  pbMessage(_INTL("Ferryman: Remedy Badge! Well I'll be — the Doctor signed off on you."))
-  pbMessage(_INTL("Ferryman: Surf's yours, then. Take this old ferrymen's manual — Lake Sallow's east, past Leechman's Walk."))
+  pbMessage(_INTL("Ferryman: Remedy Badge! Well I'll be, the Doctor signed off on you."))
+  pbMessage(_INTL("Ferryman: Surf's yours, then. Take this old ferrymen's manual: Lake Sallow's east, past Leechman's Walk."))
   if pbReceiveItem(:HM03)
     $game_self_switches[[220, @event_id, "B"]] = true
+    pbMessage(_INTL("Ferryman: Hold that manual with your badge and the Mirefen Bog-Ferrymen's Lapras answers your call at any shore, no move slot needed."))
     pbMessage(_INTL("Ferryman: Mind the sulfur. Mind the dragons up in Ashkaar. Mind everything."))
   end
 elsif (pf_trial_ready?(:FERRYMAN_MIREFEN) rescue false)
   pf_trial_talk(:FERRYMAN_MIREFEN)
 elsif $game_self_switches[[220, @event_id, "B"]]
-  pbMessage(_INTL("Ferryman: Your team's got the knack for Surf now — Lake Sallow's east past Leechman's Walk. Mind the sulfur, friend."))
+  pbMessage(_INTL("Ferryman: You hold our Surf licence now, so our Lapras answers whenever you step to the water. Lake Sallow's east past Leechman's Walk."))
   if defined?(pf_trial_board) && pbConfirmMessage(_INTL("Want a look at the Gutter Book chalk board while you're by the steps?"))
     pf_trial_board(:NADIR)
   end
 else
-  pbMessage(_INTL("Ferryman: Poles and flat-bottom skiffs only out here, friend. Once you earn Doctor Mott's Remedy Badge, come back and I'll teach your team how to Surf the runoff."))
+  pbMessage(_INTL("Ferryman: Poles and flat-bottom skiffs only out here, friend. Once you earn Doctor Mott's Remedy Badge, come back and I'll sign over our Surf licence."))
   if defined?(pf_trial_board) && pbConfirmMessage(_INTL("Want a look at the Gutter Book chalk board while you're by the steps?"))
     pf_trial_board(:NADIR)
   end

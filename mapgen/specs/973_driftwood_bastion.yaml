@@ -163,7 +163,7 @@ events:
   name: Bastion Guild Healer
   at: [14, 43]
   pages:
-  - graphic: {sprite: WENLOW, dir: down}
+  - graphic: {sprite: trainer_LANTERN_ACOLYTE, dir: down}
     trigger: action
     move: fixed
     commands:

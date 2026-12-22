@@ -1554,3 +1554,13 @@ events:
   at: [91, 14]
   to: {map: 195, x: 1, y: 35, dir: right}
   se: Door exit
+- type: event
+  name: RB Gale Post Courier (Lumen)
+  at: [23, 47]
+  pages:
+  - graphic: {sprite: trainer_BIRDKEEPER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'pf_guild_roost_station("Lumen City", 300)'}
+  story: field_help_stations

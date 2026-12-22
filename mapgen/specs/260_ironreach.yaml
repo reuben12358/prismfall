@@ -1046,3 +1046,13 @@ events:
     graphic: {sprite: trainer_SUMP_BARON, dir: down}
     cond: {self: A}
   story: event_wave
+- type: event
+  name: RB Gale Post Courier (Ironreach)
+  at: [10, 14]
+  pages:
+  - graphic: {sprite: trainer_BIRDKEEPER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'pf_guild_roost_station("Ironreach", 400)'}
+  story: field_help_stations

@@ -34,37 +34,72 @@ events:
   se: Door enter
 - type: warp
   name: North Shoal to Driftwood Bastion 1
-  at: [41, 0]
+  at: [36, 0]
   to: {map: 973, x: 53, y: 53, dir: up}
   se: Door enter
 - type: warp
   name: North Shoal to Driftwood Bastion 2
-  at: [42, 0]
+  at: [37, 0]
   to: {map: 973, x: 53, y: 53, dir: up}
   se: Door enter
 - type: warp
   name: North Shoal to Driftwood Bastion 3
-  at: [43, 0]
+  at: [38, 0]
   to: {map: 973, x: 53, y: 53, dir: up}
   se: Door enter
 - type: warp
   name: North Shoal to Driftwood Bastion 4
-  at: [44, 0]
+  at: [39, 0]
   to: {map: 973, x: 53, y: 53, dir: up}
   se: Door enter
 - type: warp
   name: North Shoal to Driftwood Bastion 5
-  at: [45, 0]
+  at: [40, 0]
   to: {map: 973, x: 53, y: 53, dir: up}
   se: Door enter
 - type: warp
   name: North Shoal to Driftwood Bastion 6
-  at: [46, 0]
+  at: [41, 0]
   to: {map: 973, x: 53, y: 53, dir: up}
   se: Door enter
 - type: warp
   name: North Shoal to Driftwood Bastion 7
+  at: [42, 0]
+  to: {map: 973, x: 53, y: 53, dir: up}
+  se: Door enter
+- type: warp
+  name: North Shoal to Driftwood Bastion 8
+  at: [43, 0]
+  to: {map: 973, x: 53, y: 53, dir: up}
+  se: Door enter
+- type: warp
+  name: North Shoal to Driftwood Bastion 9
+  at: [44, 0]
+  to: {map: 973, x: 53, y: 53, dir: up}
+  se: Door enter
+- type: warp
+  name: North Shoal to Driftwood Bastion 10
+  at: [45, 0]
+  to: {map: 973, x: 53, y: 53, dir: up}
+  se: Door enter
+- type: warp
+  name: North Shoal to Driftwood Bastion 11
+  at: [46, 0]
+  to: {map: 973, x: 53, y: 53, dir: up}
+  se: Door enter
+- type: warp
+  name: North Shoal to Driftwood Bastion 12
   at: [47, 0]
+  to: {map: 973, x: 53, y: 53, dir: up}
+  se: Door enter
+- type: warp
+  name: North Shoal to Driftwood Bastion 13
+  at: [48, 0]
+  to: {map: 973, x: 53, y: 53, dir: up}
+  se: Door enter
+- type: warp
+  name: North Shoal to Driftwood Bastion 14
+  at: [49, 0]
   to: {map: 973, x: 53, y: 53, dir: up}
   se: Door enter
 - type: event

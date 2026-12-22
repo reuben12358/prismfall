@@ -48,6 +48,41 @@ events:
   to: {map: 973, x: 2, y: 37, dir: right}
   se: Door enter
 - type: warp
+  name: East Gate to Driftwood Bastion 8
+  at: [77, 30]
+  to: {map: 973, x: 2, y: 37, dir: right}
+  se: Door enter
+- type: warp
+  name: East Gate to Driftwood Bastion 9
+  at: [77, 31]
+  to: {map: 973, x: 2, y: 37, dir: right}
+  se: Door enter
+- type: warp
+  name: East Gate to Driftwood Bastion 10
+  at: [77, 32]
+  to: {map: 973, x: 2, y: 37, dir: right}
+  se: Door enter
+- type: warp
+  name: East Gate to Driftwood Bastion 11
+  at: [77, 33]
+  to: {map: 973, x: 2, y: 37, dir: right}
+  se: Door enter
+- type: warp
+  name: East Gate to Driftwood Bastion 12
+  at: [77, 34]
+  to: {map: 973, x: 2, y: 37, dir: right}
+  se: Door enter
+- type: warp
+  name: East Gate to Driftwood Bastion 13
+  at: [77, 35]
+  to: {map: 973, x: 2, y: 37, dir: right}
+  se: Door enter
+- type: warp
+  name: East Gate to Driftwood Bastion 14
+  at: [77, 36]
+  to: {map: 973, x: 2, y: 37, dir: right}
+  se: Door enter
+- type: warp
   name: North Blast-Door to Unfiled Vault 1
   at: [36, 0]
   to: {map: 976, x: 32, y: 61, dir: up}

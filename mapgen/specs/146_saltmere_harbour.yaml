@@ -1259,3 +1259,13 @@ events:
     move: fixed
     graphic: {sprite: NPC 07, dir: down}
   story: errands
+- type: event
+  name: RB Guild Ferryman (Harbour)
+  at: [82, 40]
+  pages:
+  - graphic: {sprite: trainer_SAILOR, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'pf_guild_ferry_station(:SALTMERE)'}
+  story: field_help_stations

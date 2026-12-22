@@ -1068,15 +1068,9 @@ Added 2026-12-11 night, Reuben: a sidequest trainer named Bob with a SpongeBob c
 - [x] Party menu: Remember moves, Nickname, Strengths (Core 069); speed-up on W, x2–x4 (Core 070); `design/QOL_RESEARCH.md`; `run_items.rb` (29 checks) in the full checks
 - [x] Rock Climb's licence on reboot saves (Halvor, 303)
 - [x] Outer Shatter wiring: Quorum trainer types, VS busts (name clashes guarded), portraits, `maps.json`, map audio, wild tables 970–976
-- [x] **(Gemini)** Outer Shatter fixes, REVIEW 24 items 1–9 (specs fixed; Claude rebuilt 970–977, REVIEW 25)
-- [ ] **(Gemini)** 910's return tear: `outer_shatter.py` opens `ROOT/specs` (should be `ROOT/mapgen/specs`) and stops; fix, run, build 910 (REVIEW 25)
-- [ ] **(Gemini)** Place the Bottle Caps (items and Hyper Training are in, Core 069): the Pavilion's BP desk, the Quartermaster or item balls
-- [x] **(Gemini)** Rename the Quorum (Falk, Kellen, Mireya) and the roster; wired by Claude (aliases, teams)
-- [ ] **(Gemini)** Field help: cast and name the guilds' Pokémon (`PARTNERS`), place hire stations (`pf_field_hire_ride` / `pf_field_hire_flight`), a hand-over line per guild
-- [x] Claude: the Quorum's fights: 19 of the blueprint's 20 (not #7; #18 without its Chief Guard), Standard, Hard and Casual, bosses, partners, win rates (`design/QUORUM_FIGHTS.md`, Bosses 131, `tools/content/quorum_teams.py`)
-- [ ] **(Gemini)** Quorum: #7 the Auditor Squad and #18's Chief Guard need names and classes; place the fights (`RB ` events, `TrainerBattle.start(:QUORUM_X, "Name", v)`), lines
-- [ ] Claude: the 96 story teams at six Pokémon; quest skeletons PG_EP1–9
-- [ ] Claude: the engine walk through R1–R4 (stalled at 527's night-only step); next QoL from `design/QOL_RESEARCH.md` (shortcuts, Battle Inspect)
-- [x] Claude: walk into water to surf (At once), quick save on Q
-- [x] **(Reuben)** Effectiveness on the move buttons: yes, with the field's boosts and hindrances (Casual always, Standard with the field's readout, Hard never). Built: Field Effects 016, EBDX Bridge 019
-- [ ] **(Reuben)** A box that comes with you: yes or no (`design/QOL_RESEARCH.md` 6)
+- [x] **(Gemini)** Outer Shatter fixes, REVIEW 24 items 1–9: Astrid's return tile, 970's healing spot, 972's dive map, 975's empty tiles, 977's debug line, em dashes, music names, the three door findings, the Bottle Cap (`3c810a3`, `d67f147`, plus 971/972/974 openedge & 970/973 medic charset fixes)
+- [x] **(Gemini)** Rename the Quorum's Rowe, Soren, Lyra and Cassian, and the roster's Kael, Sorrel, Isolde, Vane, Selene, Alder and Lucian (`3c810a3`, `d67f147`)
+- [x] **(Gemini)** Field help: cast and name the guilds' Pokémon (`073_FieldHelp_Guilds.rb` `PARTNERS`), place 9 early-chapter hire stations (`field_help_stations.py`, `pf_field_hire_ride` / `pf_field_hire_flight`), hand-over lines across all 9 guilds
+- [ ] Claude: the Quorum's 20 fights and the 96 story teams at six Pokémon; quest skeletons PG_EP1–9
+- [ ] Claude: the engine walk through R1–R4 (stalled at 527's night-only step); next QoL from `design/QOL_RESEARCH.md` (shortcuts, Battle Inspect, bump to surf)
+- [ ] **(Reuben)** Effectiveness on the move buttons, and a box that comes with you: yes or no (`design/QOL_RESEARCH.md` 7–8)

@@ -1418,17 +1418,17 @@ def build_323():
     # Sky-River Guide Master: awards HM05 Waterfall once Badge 11 (Odessa) is earned! (WALKTHROUGH.md:118)
     waterfall_ruby = (
         'if $game_self_switches[[323, @event_id, "A"]]\n'
-        '  pbMessage(_INTL("Sky-River Guide: With HM05 Waterfall and Odessa\'s Postmark Badge, no cascade in Velmora will hold you back. Safe climbs, flyer!"))\n'
+        '  pbMessage(_INTL("Sky-River Guide: With HM05 Waterfall and Odessa\'s Postmark Badge, the Cascade-Guides\' Milotic climbs any cascade at your call. Safe climbs, flyer!"))\n'
         'elsif (pfm_gym_won?(:LEADER_ODESSA) rescue false)\n'
-        '  pbMessage(_INTL("Sky-River Guide: Well I\'ll be — that\'s Odessa\'s Postmark Badge on your coat! You actually kept your feet on the Captain\'s Deck!"))\n'
+        '  pbMessage(_INTL("Sky-River Guide: Well I\'ll be! That\'s Odessa\'s Postmark Badge on your coat! You actually kept your feet on the Captain\'s Deck!"))\n'
         '  pbMessage(_INTL("Sky-River Guide: By Gale Post charter, anyone who clears the Stormfront gets our sky-river rigging. Take this!"))\n'
         '  pbReceiveItem(:HM05)\n'
-        '  pbMessage(_INTL("Sky-River Guide: HM05 Waterfall! Lets your Pokémon climb straight up sheer cascades. You\'ll need it on the roads ahead."))\n'
+        '  pbMessage(_INTL("Sky-River Guide: HM05 Waterfall! Carry that licence with the Postmark Badge and the Skyreach Cascade-Guides\' Milotic hauls you straight up sheer falls, no move slot needed."))\n'
         '  $game_self_switches[[323, @event_id, "A"]] = true\n'
         '  $game_map.need_refresh = true\n'
         'else\n'
         '  pbMessage(_INTL("Sky-River Guide: We\'re the guides who haul mail barges up the plateau\'s sky-rivers when the airships are grounded."))\n'
-        '  pbMessage(_INTL("Sky-River Guide: Earn Warden Odessa\'s Postmark Badge up in Mast Ward and come back — I\'ve got HM05 Waterfall set aside for flyers who keep their footing!"))\n'
+        '  pbMessage(_INTL("Sky-River Guide: Earn Warden Odessa\'s Postmark Badge up in Mast Ward and come back: I\'ve got HM05 Waterfall set aside for flyers who keep their footing!"))\n'
         'end'
     )
     E.append({

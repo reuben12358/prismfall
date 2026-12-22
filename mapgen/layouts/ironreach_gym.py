@@ -1056,7 +1056,7 @@ pbMessage(_INTL("Your party was restored to full health!"))'''
   pbMessage(_INTL("Odessa: There you are! Eight badges, says the board."))
   pbMessage(_INTL("Odessa: Fly's allowed at eight, and I don't trust the post to deliver it."))
   pbReceiveItem(:HM02)
-  pbMessage(_INTL("Odessa: Courier's privilege. I deliver in person when I like the address. Come to Skyreach sometime — we've got a gym, a storm, and the best dead-letter office in the realm!"))
+  pbMessage(_INTL("Odessa: Courier's privilege. I deliver in person when I like the address. Come to Skyreach sometime: we've got a gym, a storm, and the best dead-letter office in the realm!"))
   $game_self_switches[[270, @event_id, "A"]] = true
   $game_map.need_refresh = true
 else

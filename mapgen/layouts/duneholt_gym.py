@@ -501,15 +501,15 @@ def build_210():
     excavator_ruby = (
         'if (pfm_gym_won?(:LEADER_SAHAR) rescue false)\n'
         f'  if !$game_switches[{S_STRENGTH_TAUGHT}]\n'
-        '    pbMessage(_INTL("Excavator Foreman: Word came up the lift — you beat Warden Sahar! She told us to hand this over the moment you surfaced."))\n'
+        '    pbMessage(_INTL("Excavator Foreman: Word came up the lift! You beat Warden Sahar! She told us to hand this over the moment you surfaced."))\n'
         '    pbReceiveItem(:HM04)\n'
         f'    $game_switches[{S_STRENGTH_TAUGHT}] = true\n'
-        '    pbMessage(_INTL("Excavator Foreman: HM04 Strength! With the Sandglass Badge, your Pokémon can shove heavy tomb boulders clear — handy out on the Marrow Road and inside the Ossuary of Dunes!"))\n'
+        '    pbMessage(_INTL("Excavator Foreman: HM04 Strength! Keep that licence in your pack with the Sandglass Badge and the Duneholt Sand-Excavators\' Golurk answers your call at any tomb boulder, no move slot needed."))\n'
         '  else\n'
-        '    pbMessage(_INTL("Excavator Foreman: Put Strength to good use out in the Ossuary of Dunes — those Elector-era boulders haven\'t budged in three hundred years!"))\n'
+        '    pbMessage(_INTL("Excavator Foreman: Put Strength to good use out in the Ossuary of Dunes. Our Excavators\' Golurk has been itching to shove those three-hundred-year-old boulders!"))\n'
         '  end\n'
         'else\n'
-        '  pbMessage(_INTL("Excavator Foreman: We\'re shoring the upper excavation walls. Once you earn Sahar\'s Sandglass Badge, come talk to me — my crew has HM04 Strength waiting for you!"))\n'
+        '  pbMessage(_INTL("Excavator Foreman: We\'re shoring the upper excavation walls. Once you earn Sahar\'s Sandglass Badge, come talk to me: my crew has HM04 Strength waiting for you!"))\n'
         'end'
     )
     E.append({

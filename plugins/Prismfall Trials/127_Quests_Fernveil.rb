@@ -286,6 +286,6 @@ def pf_fv_shrine
     pbMessage(_INTL("Shedinja: Bamboo Peak bowed to your step at B-Rank... A hollow husk left behind in the mist chooses to walk your human road."))
     pf_event_gift(:FV_SHEDINJA)
   else
-    pbMessage(_INTL("Shedinja (Veil-Gate Keeper): Beyond this mist lies Velmora. Clear Bamboo Peak at B-Rank—and return with 12 Badges, then 16—to claim the Veil's gifts."))
+    pbMessage(_INTL("Shedinja: Beyond this mist lies Velmora. Clear Bamboo Peak at B-Rank, then return with 12 Badges and 16, to claim the Veil's gifts."))
   end
 end

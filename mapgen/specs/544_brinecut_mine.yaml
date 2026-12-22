@@ -165,6 +165,7 @@ events:
       - 'Salt Miner Ebb: That''s Dorian''s badge on you? Good enough for salt. Here.'
       - {script: 'pbReceiveItem(:TM98)'}
       - 'Salt Miner Ebb: It''ll break rock for you once a second Warden''s signed off on you. Briarwick''s, likely. The Accord likes two opinions about smashing things.'
+      - 'Salt Miner Ebb: Keep TM98 in your pack with two badges and the Brinecut Salt-Miners'' Excadrill answers your call at any cracked rock. No move slot needed.'
       - selfswitch: [A, true]
       else: ['Salt Miner Ebb: Come back with Dorian''s badge and I''ll show you how we clear rubble.']
   - cond: {self: A}

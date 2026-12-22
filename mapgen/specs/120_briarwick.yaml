@@ -1766,3 +1766,13 @@ events:
     cond:
       var: [STORY_CHAPTER, 2]
   story: errands
+- type: event
+  name: RB Gale Post Courier (Briarwick)
+  at: [45, 26]
+  pages:
+  - graphic: {sprite: trainer_BIRDKEEPER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'pf_guild_roost_station("Briarwick", 250)'}
+  story: field_help_stations

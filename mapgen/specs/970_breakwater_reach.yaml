@@ -107,7 +107,7 @@ events:
   name: Breakwater Guild Medic
   at: [44, 18]
   pages:
-  - graphic: {sprite: WENLOW, dir: down}
+  - graphic: {sprite: trainer_WELL_KEEPER, dir: down}
     trigger: action
     move: fixed
     commands:

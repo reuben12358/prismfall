@@ -516,7 +516,7 @@ Prismfall::BeautyContest.register(:ZE_EXCHANGE, {
   :host      => :BC_ASSESSOR,
   :rivals    => [
     { :id => :DALIA, :name => "Dalia", :style => :deep,     :k => 2, :noise => 3 },
-    { :id => :VEX,   :name => "Vex",   :style => :reasoner, :k => 1, :noise => 6 },
+    { :id => :KERR,  :name => "Kerr",  :style => :reasoner, :k => 1, :noise => 6 },
     { :id => :MOLL,  :name => "Moll",  :style => :naive,    :k => 0, :noise => 18 }
   ]
 })

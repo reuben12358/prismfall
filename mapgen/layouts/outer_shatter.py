@@ -389,7 +389,7 @@ def build_970():
         "\\pf[LARCH,neutral]Professor Larch: Sixty-nine ancient resonance signatures have woken across Velmora and these outer islands. Fill the Living Atlas as we chart them."
     ]))
     E.append(_heal_npc(
-        'Breakwater Guild Medic', 'WENLOW', (44, 18),
+        'Breakwater Guild Medic', 'trainer_WELL_KEEPER', (44, 18),
         "Guild Medic: Salt air bites hard past the strait. Let me patch up your Pokémon.",
         "Guild Medic: Fit for rough seas again. Stay sharp out on the Shatterglass Causeway."
     ))
@@ -544,7 +544,7 @@ def build_971():
 
     E = []
     E += _warp_strip('South Return to Breakwater Reach', [(x, 47) for x in range(35, 43)], 970, 32, 2, 'down')
-    E += _warp_strip('North Arch to Driftwood Bastion', [(x, 0) for x in range(35, 43)], 973, 18, 53, 'up')
+    E += _warp_strip('North Arch to Driftwood Bastion', [(x, 0) for x in range(33, 45)], 973, 18, 53, 'up')
 
     E.append(_npc('Causeway Glass-Scout Caelum', 'trainer_LAMP_RUNNER', (35, 37), [
         "Caelum: Watch your footing on the sea-glass sand - light refracts off these cliffs hard enough to turn any Glass Dunes battle lethal."
@@ -697,7 +697,7 @@ def build_972():
 
     E = []
     E += _warp_strip('West Pier to Breakwater Reach', [(0, y) for y in range(25, 29)], 970, 61, 31, 'left')
-    E += _warp_strip('North Shoal to Driftwood Bastion', [(x, 0) for x in range(41, 48)], 973, 53, 53, 'up')
+    E += _warp_strip('North Shoal to Driftwood Bastion', [(x, 0) for x in range(36, 50)], 973, 53, 53, 'up')
 
     E.append(_npc('Reef Angler Ahab', 'trainer_HARPOONER', (21, 26), [
         "Ahab: Deep Dive trenches south of the boardwalk drop straight to Hallow Strait's seabed! Look for the wave rings and buoys."
@@ -864,7 +864,7 @@ def build_973():
         "Mentor Tove: Beat thirty-five challengers and Wardens, and I'll step onto the floor myself for the thirty-sixth."
     ]))
     E.append(_heal_npc(
-        'Bastion Guild Healer', 'WENLOW', (14, 43),
+        'Bastion Guild Healer', 'trainer_LANTERN_ACOLYTE', (14, 43),
         "Bastion Healer: Welcome to Driftwood Bastion! Let me restore your team before you head west to Ashen Atoll or north to Starfall.",
         "Bastion Healer: Fully restored. The whole Outer Shatter is rooting for you!"
     ))
@@ -1021,7 +1021,7 @@ def build_974():
     RR._fix_autotiles_single_layer(Lr)
 
     E = []
-    E += _warp_strip('East Gate to Driftwood Bastion', [(77, y) for y in range(23, 30)], 973, 2, 37, 'right')
+    E += _warp_strip('East Gate to Driftwood Bastion', [(77, y) for y in range(23, 37)], 973, 2, 37, 'right')
     E += _warp_strip('North Blast-Door to Unfiled Vault', [(x, 0) for x in range(36, 42)], 976, 32, 61, 'up')
 
     def _valve_ev(idx, label, at):

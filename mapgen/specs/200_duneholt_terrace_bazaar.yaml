@@ -1213,3 +1213,13 @@ events:
     move: fixed
     graphic: {sprite: trainer_LADY, dir: down}
   story: errands
+- type: event
+  name: RB Gale Post Courier (Duneholt)
+  at: [11, 22]
+  pages:
+  - graphic: {sprite: trainer_BIRDKEEPER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: 'pf_guild_roost_station("Duneholt", 350)'}
+  story: field_help_stations
