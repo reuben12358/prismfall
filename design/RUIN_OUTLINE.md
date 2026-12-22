@@ -55,7 +55,10 @@ This is meant to be the worst part.
 | **Daro** | you're going to break every Plate | his radicals, wherever you need a distraction | he finds out you aren't (Ch16) |
 | **Dr. Solis** | she will see the Jewel whole | the Crucible, from inside (Ch15) | she stays to the end, and gets what she wanted (Ch20) |
 
-**5. Somebody else becomes the hero.** Tessa. She has been writing things down since Ferrow's Landing.
+**5. Somebody else becomes the hero.** Reid. He started on the same pier, he vouched for you at every door, and he's the one
+who walks back down the steps. **Tessa is the one who works it out**; she has been writing things down since Ferrow's Landing.
+After Chapter 16 he goes Gym to Gym, asking the Wardens to stand with him. Most of them opened their doors to you because he
+asked. That's why they're waiting for you from Chapter 17 on. (Reuben, 12-23: "tessa becomes the hero and not reid..?")
 
 **6. Then the throne.** You're alone because you used everybody up. That's the ending. It isn't how the route runs.
 
@@ -81,6 +84,7 @@ Every fight named here is built. "Now" is what has to change in the scenes.
    other. She reads your choices out loud, one line each. She doesn't want to be right.
 2. **Mila, before the steps in Chapter 16.** Getting three people who don't trust each other to stand on the same stair.
 3. **Harlan, waking up, in Chapter 19.** From the Hospice bed to the Basilica steps.
+4. **Reid, after the steps, between Chapters 16 and 17.** Door to door. Each Warden asks him how he didn't see it.
 
 ## Endings on this route
 

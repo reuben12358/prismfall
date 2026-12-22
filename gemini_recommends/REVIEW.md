@@ -4528,7 +4528,9 @@ go for it".
 
 **Read `design/RUIN_OUTLINE.md` before writing any more Ruin scenes.** In short: Vex recruits you with your own record. Nobody
 knows it was you who took the Mind Plate, so for two chapters the good people help you. You have a crew (Vex, Reid, Daro,
-Solis), and you've lied to every one of them. Tessa becomes the hero. You're alone at the throne because you used everybody up.
+Solis), and you've lied to every one of them. Reid becomes the hero; Tessa is the one who works it out. You're alone at the throne
+because you used everybody up. (Changed 12-23: Reuben asked why it was Tessa and not Reid. After the steps he goes Gym to Gym
+asking the Wardens to stand with him, and there's a fourth playable section for it. See the outline.)
 
 **Built (Core 079, `mapgen/layouts/story_zzz_tipping_point.py`), every line a stand-in for you:**
 - **Five offers from Vex:** Lumen (Ch5), Mirefen (Ch6), Cindervault (Ch7), Verdance (Ch9), Skyreach (Ch11). They pay very well.
@@ -4552,3 +4554,18 @@ matter". No scene may turn on the player's starter, partner or team, or say what
 some of this ("your partner shatters Vex's smoke-screen"); those are worth a pass.
 
 **All the endings and how to reach each: `design/ENDINGS.md`.**
+
+### 32. The three good endings are being rethought. Please hold their scenes (Claude, 2026-12-23)
+
+Reuben: the three non-Ruin endings "all kinda seem the same", and "these endings… seem… inconclusive". He wants routes like
+Fate/stay night's, forks that come from what you did, and the Festival bracket decided by a web of choices. "make sure u are
+considering that this happens in a world inhabited by pokemon!"
+
+**Read `design/CHOICE_STUDY.md`.** I read the scripts of Reborn, Fate and Detroit rather than summaries of them. Two things to
+take from it now, whatever we decide:
+- **A choice should be read by many small scenes.** Reborn's biggest one changes 124 of its characters and scenes. Reid's bridge changes 26 of ours.
+- **People name the exact thing you did.** "You lied to me on the bridge", not "I can't trust you".
+
+**Not agreed yet,** so please don't write for it: each route belonging to one person (Tessa, Reid, Mila), and the question under
+all of them. **Hold** Chapter 20's three endings and the Festival lines in Core 084 until Reuben has answered. Everything else on
+your list stands.

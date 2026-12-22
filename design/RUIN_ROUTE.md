@@ -129,7 +129,7 @@ The target is twelve hours of its own, and hard in more ways than numbers.
 
 **Gemini's (scenes, places, words)**
 1. **A raid for each Plate:** a real place to break into, with its own puzzle. Today you walk up and take it.
-2. **Somebody else's eyes, three times:** Tessa after Chapter 14, Mila before the steps, Harlan waking up. You play the people
+2. **Somebody else's eyes, four times:** Tessa after Chapter 14, Mila before the steps, Reid going door to door, Harlan waking up. You play the people
    who are losing to you.
 3. **The world notices.** Shops shut, towns empty, old friends don't answer. Today only the prices and the light change.
 4. **About 10,000 more words.** The bones are good. Celestine turning her back without a word is the best beat on the route.
