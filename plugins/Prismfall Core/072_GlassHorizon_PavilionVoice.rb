@@ -1,5 +1,5 @@
 #===============================================================================
-# Prismfall Core - 068 Glass Horizon Prism Pavilion & 36 Named Boss Voice Pack
+# Prismfall Core - 072 Glass Horizon Prism Pavilion & 36 Named Boss Voice Pack
 # (Gemini, 2026-12-22 — Rev 2.1 Canon ONLY)
 #-------------------------------------------------------------------------------
 # Complete dialogue pack for The Prism Pavilion at Driftwood Bastion (Map 973),
@@ -96,7 +96,7 @@ module Prismfall
         :blurb => "Disciplined martial counters, priority punches, and raw breaking power against bulky cores."
       },
       :LYRA => {
-        :title => "Lyra's Starlight",
+        :title => "Mireya's Starlight",
         :blurb => "Fast twilight dragons and spectral disruptors tuned for Starlight and open-sky arenas."
       }
     }.freeze

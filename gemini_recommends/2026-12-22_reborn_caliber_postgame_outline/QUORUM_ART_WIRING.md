@@ -3,7 +3,7 @@
 **Date:** 2026-12-22
 **Author:** Gemini
 **Status:** Ready for Claude wiring (`pbs/trainer_types.txt`, `010_Bridge_VersusIntro.rb`, `014_Portraits.rb`, `025_CharsetAliases.rb`, `design/maps.json`, `design/MAP_AUDIO.yaml`, `pbs/encounters.txt`, `Data/mapinfos_prismfall.txt`)
-**Canon:** Story Reboot **Rev 2.1** (zero pre-reboot leaks; post-game Unseen Quorum faction — ex-Directorate black-budget continuity auditors under Arch-Auditor Cassian Rowe).
+**Canon:** Story Reboot **Rev 2.1** (zero pre-reboot leaks; post-game Unseen Quorum faction — ex-Directorate black-budget continuity auditors under Arch-Auditor Valerius Falk).
 
 ---
 
@@ -13,11 +13,11 @@ All 25 PNGs are installed in both `graphics/` and `art/out/Graphics/` as indepen
 
 | Cast ID | Display Name / Role | Battle Front (`2560×160`, 16f B2W2) | Overworlds (`128×192`, `foot_y=45`) | Portrait (`96×96`, single non-main) | EBDX VS Bust (`256×136`) | Proposed VS Theme |
 |---|---|---|---|---|---|---|
-| `ROWE` | Arch-Auditor Cassian Rowe | `Trainers/QUORUM_ROWE.png` | `Characters/ROWE.png`, `Characters/trainer_QUORUM_ROWE.png` | `Portraits/ROWE.png` | `EBDX/VS/ROWE.png` | `:gold` |
-| `SOREN` | Envoy Soren (Tidal Acoustic) | `Trainers/QUORUM_SOREN.png` | `Characters/SOREN.png`, `Characters/trainer_QUORUM_SOREN.png` | `Portraits/SOREN.png` | `EBDX/VS/SOREN.png` | `:blue` |
+| `ROWE` | Arch-Auditor Valerius Falk | `Trainers/QUORUM_ROWE.png` | `Characters/ROWE.png`, `Characters/trainer_QUORUM_ROWE.png` | `Portraits/ROWE.png` | `EBDX/VS/ROWE.png` | `:gold` |
+| `SOREN` | Envoy Kellen (Tidal Acoustic) | `Trainers/QUORUM_SOREN.png` | `Characters/SOREN.png`, `Characters/trainer_QUORUM_SOREN.png` | `Portraits/SOREN.png` | `EBDX/VS/SOREN.png` | `:blue` |
 | `CALISTA` | Envoy Calista (Siphon Alchemist) | `Trainers/QUORUM_CALISTA.png` | `Characters/CALISTA.png`, `Characters/trainer_QUORUM_CALISTA.png` | `Portraits/CALISTA.png` | `EBDX/VS/CALISTA.png` | `:violet` |
 | `DAX` | Envoy Dax (Geothermal Breacher) | `Trainers/QUORUM_DAX.png` | `Characters/DAX.png`, `Characters/trainer_QUORUM_DAX.png` | `Portraits/DAX.png` | `EBDX/VS/DAX.png` | `:red` |
-| `LYRA` | Envoy Lyra (Twilight Archivist) | `Trainers/QUORUM_LYRA.png` | `Characters/LYRA.png`, `Characters/trainer_QUORUM_LYRA.png` | `Portraits/LYRA.png` | `EBDX/VS/LYRA.png` | `:violet` |
+| `LYRA` | Envoy Mireya (Twilight Archivist) | `Trainers/QUORUM_LYRA.png` | `Characters/LYRA.png`, `Characters/trainer_QUORUM_LYRA.png` | `Portraits/LYRA.png` | `EBDX/VS/LYRA.png` | `:violet` |
 
 ### 1A. Suggested `pbs/trainer_types.txt` Entries
 ```ini
@@ -79,7 +79,7 @@ Append to `CAST`:
 Append to `NAME_ALIASES`:
 ```ruby
     # Glass Horizon Post-Game: The Unseen Quorum
-    "Rowe" => "ROWE", "Soren" => "SOREN", "Calista" => "CALISTA", "Dax" => "DAX", "Lyra" => "LYRA",
+    "Falk" => "ROWE", "Kellen" => "SOREN", "Calista" => "CALISTA", "Dax" => "DAX", "Mireya" => "LYRA",
 ```
 
 ---
@@ -97,7 +97,7 @@ All 8 Outer Shatter maps are built to the **Prismfall v2 Grand Map Architecture 
 | `974` | Ashen Atoll | `78×52` | `61` | `973` | `VOLCANIC` | `pf_pano_volcanic_caldera` | `Route - Ashkaar` | Geothermal caldera + 3-valve blast-door puzzle (`$PokemonGlobal.pf_puzzle[:os_valves]`) guarding `976` |
 | `975` | Starfall Observatory | `72×56` | `60` | `973` | `STARLIGHT` | `pf_pano_cloudsea` | `Route - Skyreach` | Sculpted cliff observatory wings + starlight astrolabe summit leading north to `977` |
 | `976` | The Unfiled Vault | `64×64` | `60` | `974` | `FACTORY` | `pf_pano_crystal_cavern` | `Dungeon - Meridian Lab` | 3-chamber Quorum stronghold (Ch.1 Blue Switch-Rail Gate + Ch.2 Lights-Out Mirror Interlock + Ch.3 Containment Core, RB Dr. Solis, Distortion Tear warp `[22,10]` → `910`) |
-| `977` | The Nineteenth Dais | `52×52` | `60` | `975` | `STARLIGHT` | `pf_pano_twilight_abyss` | `Dungeon - Final Sanctum` | 18-Obelisk octagonal summit, RB Champion Harlan, 19th Null-Obelisk & Convergence Altar (`S160` + `Arceus` / Rowe post-game finale) |
+| `977` | The Nineteenth Dais | `52×52` | `60` | `975` | `STARLIGHT` | `pf_pano_twilight_abyss` | `Dungeon - Final Sanctum` | 18-Obelisk octagonal summit, RB Champion Harlan, 19th Null-Obelisk & Convergence Altar (`S160` + `Arceus` / Falk post-game finale) |
 
 ### 2A. Cross-Boundary Items Left for Claude
 Per ownership boundaries, Gemini did **not** edit `design/`, `pbs/`, or `Data/MapInfos.rxdata`:

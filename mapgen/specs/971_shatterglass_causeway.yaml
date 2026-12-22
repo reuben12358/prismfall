@@ -2,7 +2,7 @@
 id: 971
 name: Shatterglass Causeway
 parent: 970
-bgm: Route - Saltwind
+bgm: Route - Borderlands
 field: GLASS_DUNES
 panorama: pano_shardfall_isles
 metadata:
@@ -55,52 +55,52 @@ events:
 - type: warp
   name: North Arch to Driftwood Bastion 1
   at: [35, 0]
-  to: {map: 973, x: 18, y: 47, dir: up}
+  to: {map: 973, x: 18, y: 53, dir: up}
   se: Door enter
 - type: warp
   name: North Arch to Driftwood Bastion 2
   at: [36, 0]
-  to: {map: 973, x: 18, y: 47, dir: up}
+  to: {map: 973, x: 18, y: 53, dir: up}
   se: Door enter
 - type: warp
   name: North Arch to Driftwood Bastion 3
   at: [37, 0]
-  to: {map: 973, x: 18, y: 47, dir: up}
+  to: {map: 973, x: 18, y: 53, dir: up}
   se: Door enter
 - type: warp
   name: North Arch to Driftwood Bastion 4
   at: [38, 0]
-  to: {map: 973, x: 18, y: 47, dir: up}
+  to: {map: 973, x: 18, y: 53, dir: up}
   se: Door enter
 - type: warp
   name: North Arch to Driftwood Bastion 5
   at: [39, 0]
-  to: {map: 973, x: 18, y: 47, dir: up}
+  to: {map: 973, x: 18, y: 53, dir: up}
   se: Door enter
 - type: warp
   name: North Arch to Driftwood Bastion 6
   at: [40, 0]
-  to: {map: 973, x: 18, y: 47, dir: up}
+  to: {map: 973, x: 18, y: 53, dir: up}
   se: Door enter
 - type: warp
   name: North Arch to Driftwood Bastion 7
   at: [41, 0]
-  to: {map: 973, x: 18, y: 47, dir: up}
+  to: {map: 973, x: 18, y: 53, dir: up}
   se: Door enter
 - type: warp
   name: North Arch to Driftwood Bastion 8
   at: [42, 0]
-  to: {map: 973, x: 18, y: 47, dir: up}
+  to: {map: 973, x: 18, y: 53, dir: up}
   se: Door enter
 - type: event
-  name: Causeway Glass-Scout Lucian
+  name: Causeway Glass-Scout Caelum
   at: [35, 37]
   pages:
   - graphic: {sprite: trainer_LAMP_RUNNER, dir: right}
     trigger: action
     move: fixed
     commands:
-    - {text: 'Lucian: Watch your footing on the sea-glass sand—light refracts off these cliffs hard enough to turn any Glass Dunes battle lethal.'}
+    - {text: 'Caelum: Watch your footing on the sea-glass sand - light refracts off these cliffs hard enough to turn any Glass Dunes battle lethal.'}
 - type: event
   name: Causeway Scout Freya
   at: [42, 23]
@@ -132,16 +132,16 @@ events:
   name: Shatterglass Causeway Marker
   at: [34, 43]
   post: false
-  text: SHATTERGLASS CAUSEWAY — ↑ Driftwood Bastion & The Prism Pavilion · ↓ Breakwater Reach
+  text: SHATTERGLASS CAUSEWAY - ↑ Driftwood Bastion & The Prism Pavilion · ↓ Breakwater Reach
 - type: item
   name: Item Shatterglass Light Clay
   at: [12, 33]
   item: LIGHTCLAY
   hidden: false
 - type: item
-  name: Item Shatterglass Bottle Cap
+  name: Item Shatterglass Ability Capsule
   at: [64, 32]
-  item: BOTTLECAP
+  item: ABILITYCAPSULE
   hidden: false
 - type: item
   name: Hidden Shatterglass Star Piece

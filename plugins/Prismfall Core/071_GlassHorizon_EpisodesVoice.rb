@@ -1,5 +1,5 @@
 #===============================================================================
-# Prismfall Core - 067 Glass Horizon Post-Game Story & Quorum Voice Pack
+# Prismfall Core - 071 Glass Horizon Post-Game Story & Quorum Voice Pack
 # (Gemini, 2026-12-22 — Rev 2.1 Canon ONLY)
 #-------------------------------------------------------------------------------
 # Complete, build-ready dialogue & boss-battle voice layer for "The Glass
@@ -7,7 +7,7 @@
 #   - EPISODES[1..9]:        All 9 episodes / 56 concrete sections (1.1..9.6)
 #   - CHAINS[4 symbols]:     All 4 cross-episode chains / 16 steps (Parts 1-4)
 #   - QUORUM_BATTLES[1..20]: All 20 Unseen Quorum villain battles (intro, breaks,
-#                            defeat, aftermath, plus Rowe #20 Ledger variant)
+#                            defeat, aftermath, plus Falk #20 Ledger variant)
 #   - CHAMPION_DEFENCE[1..5]: 5-round Champion Defence (Reid, Tessa, Mila, Roman,
 #                            Harlan) + repeatable :WILDCARD Warden defence
 #   - EPILOGUE[12 symbols]:  Sunset harbor vignettes (100 & 973)
@@ -96,11 +96,11 @@ module Prismfall
               "\\pf[MAREN,neutral]Broker Maren: Look at that iron skiff wedged across the harbor mouth. That's no salvage crew. That's Directorate black-budget steel."
             ],
             :climax => [
-              "\\pf[SOREN,neutral]Soren: Hold your mooring lines, Astrid. Breakwater Reach is under Continuity Quarantine by order of the Unseen Quorum.",
+              "\\pf[SOREN,neutral]Kellen: Hold your mooring lines, Astrid. Breakwater Reach is under Continuity Quarantine by order of the Unseen Quorum.",
               "\\pf[ASTRID,neutral]Captain Astrid: Quarantine my anchor! Clear his deckhands off the pier, \\PN, and show this desk-admiral how Velmora sails!"
             ],
             :aftermath => [
-              "\\pf[SOREN,neutral]Soren: ...You fight like the sea owes you calm weather, Champion. Let us see how long that faith holds when sixty-nine titans wake.",
+              "\\pf[SOREN,neutral]Kellen: ...You fight like the sea owes you calm weather, Champion. Let us see how long that faith holds when sixty-nine titans wake.",
               "\\pf[ASTRID,neutral]Captain Astrid: He pulled out past the reefs, leaving Breakwater Reach wide open. Professor Larch is already unpacking crates up on the terrace."
             ]
           },
@@ -197,17 +197,17 @@ module Prismfall
             ],
             :aftermath => [
               "\\pf[MILA,neutral]Mila: The whole causeway went dead quiet the moment she stepped onto the planks.",
-              "\\pf[MAREN,neutral]Broker Maren: That's Envoy Lyra. Rowe's shadow vanguard. Keep your hand near your belt, Champion."
+              "\\pf[MAREN,neutral]Broker Maren: That's Envoy Mireya. Falk's shadow vanguard. Keep your hand near your belt, Champion."
             ]
           },
           6 => {
             :title => "The Glass Duel", :map => 971,
             :opening => [
-              "\\pf[LYRA,neutral]Lyra: Turn back to Ferrow's Landing, Champion. You won a tournament and broke a ceiling you do not know how to hold up.",
-              "\\pf[LYRA,neutral]Lyra: Arch-Auditor Rowe remembers famine. You only remember applause. Prove me wrong on this bridge."
+              "\\pf[LYRA,neutral]Mireya: Turn back to Ferrow's Landing, Champion. You won a tournament and broke a ceiling you do not know how to hold up.",
+              "\\pf[LYRA,neutral]Mireya: Arch-Auditor Falk remembers famine. You only remember applause. Prove me wrong on this bridge."
             ],
             :climax => [
-              "\\pf[LYRA,neutral]Lyra: ...Your team does not hesitate when the glass shifts beneath them. Interesting.",
+              "\\pf[LYRA,neutral]Mireya: ...Your team does not hesitate when the glass shifts beneath them. Interesting.",
               "\\pf[TOVE,neutral]Mentor Tove: Welcome to Driftwood Bastion, \\PN! The Prism Pavilion doors are unbolted and waiting whenever you want a real test."
             ],
             :aftermath => [
@@ -239,11 +239,11 @@ module Prismfall
           2 => {
             :title => "Prototype Bay Breach", :map => 699,
             :opening => [
-              "\\pf[DAX,neutral]Dax: Name's Dax. Used to crack basalt for Strade Works until Rowe offered hazard pay that actually clears.",
+              "\\pf[DAX,neutral]Dax: Name's Dax. Used to crack basalt for Strade Works until Falk offered hazard pay that actually clears.",
               "\\pf[ROMAN,angry]Roman: You just blasted the fossil-drive archive! Do you have any idea what's armored up behind that door?!"
             ],
             :climax => [
-              "\\pf[DAX,neutral]Dax: A walking cannon from three hundred million years ago, and Rowe wants its drive core! Show me what a Champion hits like!",
+              "\\pf[DAX,neutral]Dax: A walking cannon from three hundred million years ago, and Falk wants its drive core! Show me what a Champion hits like!",
               "\\pf[ROMAN,surprised]Roman: Dax is down, but the shockwave woke Genesect! Brace for its Techno Blast, \\PN!"
             ],
             :aftermath => [
@@ -289,10 +289,10 @@ module Prismfall
             ],
             :climax => [
               "\\pf[DAX,neutral]Dax: Tch! Your partner hits like a slag-hammer! Fine, take your dusty blueprints!",
-              "\\pf[DAX,neutral]Dax: Doesn't matter anyway. Once Arch-Auditor Rowe finishes the Null-Crown, every loud titan on these islands goes quiet for good."
+              "\\pf[DAX,neutral]Dax: Doesn't matter anyway. Once Arch-Auditor Falk finishes the Null-Crown, every loud titan on these islands goes quiet for good."
             ],
             :aftermath => [
-              "\\pf[ROMAN,neutral]Roman: 'The Null-Crown'... That's the first time any of them named Rowe's machine out loud.",
+              "\\pf[ROMAN,neutral]Roman: 'The Null-Crown'... That's the first time any of them named Falk's machine out loud.",
               "\\pf[MAREN,neutral]Broker Maren: Meet me back at Driftwood Bastion, Champion. Astrid's scouts just spotted a Quorum siphon barge anchored in Hallow Strait."
             ]
           },
@@ -303,8 +303,8 @@ module Prismfall
               "\\pf[LARCH,surprised]Professor Larch: Good heavens... a synthetic Nineteenth Plate designed to cancel the resonance of the original eighteen!"
             ],
             :climax => [
-              "\\pf[HARLAN,neutral]Harlan: If Rowe clamps all eighteen Plates into silence, Velmora's tides, seasons, and living bonds go numb with them.",
-              "\\pf[ASTRID,neutral]Captain Astrid: Then we don't wait for him to finish soldering it. Soren's barges are dropping siphon buoys across Hallow Strait right now!"
+              "\\pf[HARLAN,neutral]Harlan: If Falk clamps all eighteen Plates into silence, Velmora's tides, seasons, and living bonds go numb with them.",
+              "\\pf[ASTRID,neutral]Captain Astrid: Then we don't wait for him to finish soldering it. Kellen's barges are dropping siphon buoys across Hallow Strait right now!"
             ],
             :aftermath => [
               "\\pf[LARCH,neutral]Professor Larch: Keep updating the Living Atlas and Harlan's Vigil trail whenever you pass through port.",
@@ -328,7 +328,7 @@ module Prismfall
               "\\pf[ODESSA,happy]Odessa: Feel that wind drop back to a clean breeze? All three wings are flying free again."
             ],
             :aftermath => [
-              "\\pf[ODESSA,happy]Odessa: That clears the upper airlanes. Now get down to Hallow Strait before Astrid boards Soren's barge without you!",
+              "\\pf[ODESSA,happy]Odessa: That clears the upper airlanes. Now get down to Hallow Strait before Astrid boards Kellen's barge without you!",
               "\\pf[ASTRID,neutral]Captain Astrid: Too late for polite knocking, \\PN! Grab a boarding hook!"
             ]
           },
@@ -340,10 +340,10 @@ module Prismfall
             ],
             :climax => [
               "\\pf[ASTRID,neutral]Captain Astrid: Double-screen stormwall? Ha! Watch how fast salt spray cracks their fancy brass shields!",
-              "\\pf[ASTRID,neutral]Captain Astrid: Their siphon winch is dead! Wait... Soren's cutter already slipped east toward Tide-Vault Shoals!"
+              "\\pf[ASTRID,neutral]Captain Astrid: Their siphon winch is dead! Wait... Kellen's cutter already slipped east toward Tide-Vault Shoals!"
             ],
             :aftermath => [
-              "\\pf[ASTRID,neutral]Captain Astrid: Pulled a chart right off their helm. Soren's hunting deep Dive trenches for the Eon pair and Manaphy.",
+              "\\pf[ASTRID,neutral]Captain Astrid: Pulled a chart right off their helm. Kellen's hunting deep Dive trenches for the Eon pair and Manaphy.",
               "\\pf[MARISOL,neutral]Marisol: I know those coral arches like my own heartbeat, \\PN. Follow the east boardwalk out of Breakwater Reach."
             ]
           },
@@ -359,21 +359,21 @@ module Prismfall
             ],
             :aftermath => [
               "\\pf[MARISOL,neutral]Marisol: Wait... the water between the north reef bridges just churned white!",
-              "\\pf[SOREN,neutral]Soren: You are too late to preach about open seas, Champion. Dive down and face me on my water!"
+              "\\pf[SOREN,neutral]Kellen: You are too late to preach about open seas, Champion. Dive down and face me on my water!"
             ]
           },
           4 => {
             :title => "Reef Ambush", :map => 972,
             :opening => [
-              "\\pf[SOREN,neutral]Soren: My brother sailed a merchant sloop across Hallow Strait twelve winters ago. One unpredicted storm took the whole crew.",
-              "\\pf[SOREN,neutral]Soren: Rowe's Null-Crown would end rogue squalls forever. Now stand aside before I drag this reef under!"
+              "\\pf[SOREN,neutral]Kellen: My brother sailed a merchant sloop across Hallow Strait twelve winters ago. One unpredicted storm took the whole crew.",
+              "\\pf[SOREN,neutral]Kellen: Falk's Null-Crown would end rogue squalls forever. Now stand aside before I drag this reef under!"
             ],
             :climax => [
-              "\\pf[SOREN,neutral]Soren: ...Even underwater, your Pokémon never lose sight of your hand. Not once.",
-              "\\pf[MARISOL,sad]Marisol: I am sorry about your brother, Soren. Truly. But killing the tide doesn't bring back the ships we lost."
+              "\\pf[SOREN,neutral]Kellen: ...Even underwater, your Pokémon never lose sight of your hand. Not once.",
+              "\\pf[MARISOL,sad]Marisol: I am sorry about your brother, Kellen. Truly. But killing the tide doesn't bring back the ships we lost."
             ],
             :aftermath => [
-              "\\pf[SOREN,neutral]Soren: Save your sympathy, Warden. My hydro-corps already has rings around Shardfall Isles' four altars.",
+              "\\pf[SOREN,neutral]Kellen: Save your sympathy, Warden. My hydro-corps already has rings around Shardfall Isles' four altars.",
               "\\pf[MARISOL,angry]Marisol: The Island Guardians! Hurry back to Hallow Strait, \\PN! We cross to Shardfall right now!"
             ]
           },
@@ -385,25 +385,25 @@ module Prismfall
             ],
             :climax => [
               "\\pf[MARISOL,happy]Marisol: Every terrain shifting underfoot, electric, psychic, grassy, misty... and your team danced through all four!",
-              "\\pf[MARISOL,surprised]Marisol: Watch the stormcloud rolling in from the north bluff! Soren's flagship just dropped anchor!"
+              "\\pf[MARISOL,surprised]Marisol: Watch the stormcloud rolling in from the north bluff! Kellen's flagship just dropped anchor!"
             ],
             :aftermath => [
-              "\\pf[MARISOL,neutral]Marisol: The four Guardians answered our call and cleared the beachhead. Now it's just Soren and his hydro-corps.",
+              "\\pf[MARISOL,neutral]Marisol: The four Guardians answered our call and cleared the beachhead. Now it's just Kellen and his hydro-corps.",
               "\\pf[MARISOL,angry]Marisol: Stand beside me, \\PN. Let's end his blockade over Shardfall for good!"
             ]
           },
           6 => {
             :title => "Storm Over Shardfall", :map => 905,
             :opening => [
-              "\\pf[SOREN,neutral]Soren: All hands to storm stations! If the Guardians won't yield their resonance peacefully, we take it in the squall!",
+              "\\pf[SOREN,neutral]Kellen: All hands to storm stations! If the Guardians won't yield their resonance peacefully, we take it in the squall!",
               "\\pf[MARISOL,happy]Marisol: Two against the storm, Champion? Best odds I've had all week!"
             ],
             :climax => [
-              "\\pf[SOREN,neutral]Soren: ...My acoustic buoys are shattered. Take your sea, Champion. Take your thunder.",
-              "\\pf[SOREN,neutral]Soren: Just pray you are still standing when Calista cracks open the Dreaming Quarter."
+              "\\pf[SOREN,neutral]Kellen: ...My acoustic buoys are shattered. Take your sea, Champion. Take your thunder.",
+              "\\pf[SOREN,neutral]Kellen: Just pray you are still standing when Calista cracks open the Dreaming Quarter."
             ],
             :aftermath => [
-              "\\pf[MARISOL,happy]Marisol: Soren's fleet is pulling back past the horizon! Hallow Strait and Shardfall are safe.",
+              "\\pf[MARISOL,happy]Marisol: Kellen's fleet is pulling back past the horizon! Hallow Strait and Shardfall are safe.",
               "\\pf[YSOLDE,neutral]Ysolde: Champion, come quickly to the Dreaming Quarter. Half the neighborhood hasn't woken since midnight."
             ]
           }
@@ -439,7 +439,7 @@ module Prismfall
               "\\pf[YSOLDE,happy]Ysolde: Her prism anchor shattered! The whole Dreaming Quarter just took its first clean breath since dusk."
             ],
             :aftermath => [
-              "\\pf[CALISTA,neutral]Calista: Laugh while you can, Champion. Rowe only needed seventy percent yield, and Lyra is already inside Gloamwood.",
+              "\\pf[CALISTA,neutral]Calista: Laugh while you can, Champion. Falk only needed seventy percent yield, and Mireya is already inside Gloamwood.",
               "\\pf[CELESTINE,neutral]Celestine: Gloamwood's clearing is trembling, \\PN. Meet me beneath the silver canopy before the fairies flee."
             ]
           },
@@ -462,7 +462,7 @@ module Prismfall
             :title => "Moon Market & Quiet Ward", :map => 360,
             :opening => [
               "\\pf[NYX,neutral]Nyx: Three crates of Quorum gear vanished through a golden hoop in the middle of the Moon Market.",
-              "\\pf[CORVIN,neutral]Corvin: Hoopa is playing thief with Rowe's hardware, and Marshadow slipped out of the Quiet Ward shadows right behind it."
+              "\\pf[CORVIN,neutral]Corvin: Hoopa is playing thief with Falk's hardware, and Marshadow slipped out of the Quiet Ward shadows right behind it."
             ],
             :climax => [
               "\\pf[NYX,neutral]Nyx: Catch Hoopa before it drops another stolen siphon in an alley, then meet Marshadow in honest combat!",
@@ -470,21 +470,21 @@ module Prismfall
             ],
             :aftermath => [
               "\\pf[NYX,happy]Nyx: And Hoopa dropped a whole satchel of Quorum cipher cards right at our feet.",
-              "\\pf[CELESTINE,neutral]Celestine: Hurry back to Gloamwood, \\PN! Envoy Lyra stepped into the clearing alone."
+              "\\pf[CELESTINE,neutral]Celestine: Hurry back to Gloamwood, \\PN! Envoy Mireya stepped into the clearing alone."
             ]
           },
           5 => {
-            :title => "Lyra Under the New Moon", :map => 860,
+            :title => "Mireya Under the New Moon", :map => 860,
             :opening => [
-              "\\pf[LYRA,neutral]Lyra: Calista failed to bring back the Mindscape log. Arch-Auditor Rowe sent me to collect what remains.",
-              "\\pf[LYRA,neutral]Lyra: ...Wait. Why are the dead silver-bark trees blooming again? Celebi healed this glade without a single cage or ledger?"
+              "\\pf[LYRA,neutral]Mireya: Calista failed to bring back the Mindscape log. Arch-Auditor Falk sent me to collect what remains.",
+              "\\pf[LYRA,neutral]Mireya: ...Wait. Why are the dead silver-bark trees blooming again? Celebi healed this glade without a single cage or ledger?"
             ],
             :climax => [
-              "\\pf[LYRA,neutral]Lyra: Enough talk. My orders are plain, Champion. Draw your Poké Balls under the New Moon.",
-              "\\pf[LYRA,neutral]Lyra: ...Twice now you have beaten me without breaking a single living thing around us. Why?"
+              "\\pf[LYRA,neutral]Mireya: Enough talk. My orders are plain, Champion. Draw your Poké Balls under the New Moon.",
+              "\\pf[LYRA,neutral]Mireya: ...Twice now you have beaten me without breaking a single living thing around us. Why?"
             ],
             :aftermath => [
-              "\\pf[LYRA,neutral]Lyra: Keep that broken keycard on the moss. Tell nobody where you found it.",
+              "\\pf[LYRA,neutral]Mireya: Keep that broken keycard on the moss. Tell nobody where you found it.",
               "\\pf[HARU,neutral]Chief Haru: Quiet footsteps on the frost, Champion. Mina and I found an old harvest crown stirring up in Hoarwood."
             ]
           },
@@ -521,17 +521,17 @@ module Prismfall
             ],
             :aftermath => [
               "\\pf[ANJA,angry]Anja: Don't put your coat away yet, \\PN. Quorum ice-breakers just rammed the outer shelf at Whalebone Vault!",
-              "\\pf[ANJA,neutral]Anja: Soren is going straight for the deep sea trench."
+              "\\pf[ANJA,neutral]Anja: Kellen is going straight for the deep sea trench."
             ]
           },
           2 => {
             :title => "Whalebone Vault Siege", :map => 308,
             :opening => [
-              "\\pf[SOREN,neutral]Soren: One final harvest, Champion. Kyogre's oceanic resonance alone fills half the Null-Crown's gauge.",
-              "\\pf[ANJA,angry]Anja: Not on my ice, Soren! Back him off the trench rim, \\PN!"
+              "\\pf[SOREN,neutral]Kellen: One final harvest, Champion. Kyogre's oceanic resonance alone fills half the Null-Crown's gauge.",
+              "\\pf[ANJA,angry]Anja: Not on my ice, Kellen! Back him off the trench rim, \\PN!"
             ],
             :climax => [
-              "\\pf[SOREN,neutral]Soren: ...Finished. My cutter is spent, and my crew is out of sails. Do what you will with the deep.",
+              "\\pf[SOREN,neutral]Kellen: ...Finished. My cutter is spent, and my crew is out of sails. Do what you will with the deep.",
               "\\pf[ANJA,surprised]Anja: The glacial pool just lit up bright cobalt! Kyogre is rising to test the Champion who defended its vault!"
             ],
             :aftermath => [
@@ -581,36 +581,36 @@ module Prismfall
             ],
             :aftermath => [
               "\\pf[TOVE,neutral]Mentor Tove: Celebrate for ten seconds, \\PN, then head west out of Driftwood Bastion to Ashen Atoll.",
-              "\\pf[TOVE,neutral]Mentor Tove: Arch-Auditor Cassian Rowe stepped onto the obsidian bridge in person. He is asking for you by name."
+              "\\pf[TOVE,neutral]Mentor Tove: Arch-Auditor Valerius Falk stepped onto the obsidian bridge in person. He is asking for you by name."
             ]
           },
           6 => {
-            :title => "Ashen Atoll & Rowe's Gambit", :map => 974,
+            :title => "Ashen Atoll & Falk's Gambit", :map => 974,
             :opening => [
-              "\\pf[ROWE,neutral]Rowe: Good afternoon, Champion. Forgive the sulfur breeze. Geothermal vents make untidy meeting rooms, though dependable power sources.",
-              "\\pf[ROWE,neutral]Rowe: You have calmed forty ancient forces by sheer grit. Tell me honestly: who calms them ten years from now, when you are gone?"
+              "\\pf[ROWE,neutral]Falk: Good afternoon, Champion. Forgive the sulfur breeze. Geothermal vents make untidy meeting rooms, though dependable power sources.",
+              "\\pf[ROWE,neutral]Falk: You have calmed forty ancient forces by sheer grit. Tell me honestly: who calms them ten years from now, when you are gone?"
             ],
             :climax => [
-              "\\pf[ROWE,neutral]Rowe: One careless winter, one rogue legend, and seven kingdoms starve. My Null-Crown writes permanence into Velmora's ledger.",
-              "\\pf[ROWE,neutral]Rowe: Remarkable. Even on volcanic rock, your balance holds. Still, this duel bought my caldera siphon the exact charge it needed."
+              "\\pf[ROWE,neutral]Falk: One careless winter, one rogue legend, and seven kingdoms starve. My Null-Crown writes permanence into Velmora's ledger.",
+              "\\pf[ROWE,neutral]Falk: Remarkable. Even on volcanic rock, your balance holds. Still, this duel bought my caldera siphon the exact charge it needed."
             ],
             :aftermath => [
-              "\\pf[ROWE,neutral]Rowe: Close the blast-door vents behind me if you wish, Champion. You will find my vault waiting north of the ridge.",
-              "\\pf[TOVE,angry]Mentor Tove: Rowe's siphon shock just cracked four ancient disaster seals across the four kingdoms! Stabilize them before they spread!"
+              "\\pf[ROWE,neutral]Falk: Close the blast-door vents behind me if you wish, Champion. You will find my vault waiting north of the ridge.",
+              "\\pf[TOVE,angry]Mentor Tove: Falk's siphon shock just cracked four ancient disaster seals across the four kingdoms! Stabilize them before they spread!"
             ]
           },
           7 => {
             :title => "The Ruin Shrines", :map => 974,
             :opening => [
               "\\pf[LARCH,surprised]Professor Larch: Four cursed vessels from the oldest chronicles just broke loose: Wo-Chien, Chien-Pao, Ting-Lu, and Chi-Yu!",
-              "\\pf[LARCH,neutral]Professor Larch: Rowe's geothermal siphon rattled their stakes clean out of the ground. Every kingdom needs your help at once."
+              "\\pf[LARCH,neutral]Professor Larch: Falk's geothermal siphon rattled their stakes clean out of the ground. Every kingdom needs your help at once."
             ],
             :climax => [
               "\\pf[SAHAR,neutral]Sahar: Grudge, hatred, fear, and envy made flesh. Meet all four without letting their malice shake your team!",
-              "\\pf[LARCH,happy]Professor Larch: All four Ruin shrines are quiet again! You kept Rowe's recklessness from scarring the mainland."
+              "\\pf[LARCH,happy]Professor Larch: All four Ruin shrines are quiet again! You kept Falk's recklessness from scarring the mainland."
             ],
             :aftermath => [
-              "\\pf[MAREN,neutral]Broker Maren: We're closing in on Rowe's final caches too. Keep pushing the Ledger and Hearth chains whenever you can.",
+              "\\pf[MAREN,neutral]Broker Maren: We're closing in on Falk's final caches too. Keep pushing the Ledger and Hearth chains whenever you can.",
               "\\pf[ROOK,surprised]Rook: Champion! Look north of Driftwood Bastion! The sky above Starfall Observatory just split open in broad daylight!"
             ]
           }
@@ -638,7 +638,7 @@ module Prismfall
           2 => {
             :title => "The Tao Trio Awakening", :map => 746,
             :opening => [
-              "\\pf[ROOK,surprised]Rook: Rowe built a sky-array on Stormwatch's spire to yank black lightning and white flame into the same relay!",
+              "\\pf[ROOK,surprised]Rook: Falk built a sky-array on Stormwatch's spire to yank black lightning and white flame into the same relay!",
               "\\pf[SIGRUN,neutral]Sigrun: Zekrom above Stormwatch, Reshiram in Wyrmscar, and Kyurem freezing Frostfang's heart. Answer all three dragons, Champion!"
             ],
             :climax => [
@@ -653,15 +653,15 @@ module Prismfall
           3 => {
             :title => "Dax's Last Stand", :map => 746,
             :opening => [
-              "\\pf[DAX,neutral]Dax: Rowe pays on time, and I don't walk off a job halfway through. That's the whole speech.",
+              "\\pf[DAX,neutral]Dax: Falk pays on time, and I don't walk off a job halfway through. That's the whole speech.",
               "\\pf[DAX,neutral]Dax: You want the transit cipher for the Unfiled Vault? Pry it out of my gauntlets!"
             ],
             :climax => [
               "\\pf[DAX,neutral]Dax: ...Ha. Clean knockout on a storm-charged roof. Catch, Champion. That's the Vault transit cipher.",
-              "\\pf[DAX,neutral]Dax: Tell Roman his right hook's got competition. And watch your step up at Starfall... Lyra's waiting."
+              "\\pf[DAX,neutral]Dax: Tell Roman his right hook's got competition. And watch your step up at Starfall... Mireya's waiting."
             ],
             :aftermath => [
-              "\\pf[SIGRUN,happy]Sigrun: Even Rowe's own breacher knows which way the wind is turning now.",
+              "\\pf[SIGRUN,happy]Sigrun: Even Falk's own breacher knows which way the wind is turning now.",
               "\\pf[DARO,neutral]Daro: Starfall Observatory's three starlight lenses are locked off, \\PN. Climb north out of Driftwood Bastion and align the mirrors!"
             ]
           },
@@ -688,25 +688,25 @@ module Prismfall
             ],
             :climax => [
               "\\pf[LARCH,happy]Professor Larch: Incredible! Every single rift closed without tearing a single tile off the marble!",
-              "\\pf[LYRA,neutral]Lyra: ...You walked into tears of time and space and steadied all seven of them without a single Null-clamp."
+              "\\pf[LYRA,neutral]Mireya: ...You walked into tears of time and space and steadied all seven of them without a single Null-clamp."
             ],
             :aftermath => [
-              "\\pf[LARCH,neutral]Professor Larch: Envoy Lyra! Wait, Champion, she isn't holding a siphon. She's holding her own Poké Balls.",
-              "\\pf[LYRA,neutral]Lyra: Step onto the astrolabe ring, \\PN. I need to know once and for all whether Arch-Auditor Rowe was wrong about the world."
+              "\\pf[LARCH,neutral]Professor Larch: Envoy Mireya! Wait, Champion, she isn't holding a siphon. She's holding her own Poké Balls.",
+              "\\pf[LYRA,neutral]Mireya: Step onto the astrolabe ring, \\PN. I need to know once and for all whether Arch-Auditor Falk was wrong about the world."
             ]
           },
           6 => {
-            :title => "Lyra Under Starlight", :map => 975,
+            :title => "Mireya Under Starlight", :map => 975,
             :opening => [
-              "\\pf[LYRA,neutral]Lyra: I grew up inside an Unfiled Vault. Rowe told me the sky outside was chaos waiting to swallow us whole.",
-              "\\pf[LYRA,neutral]Lyra: Show me the truth beneath these stars, Champion. Hold nothing back."
+              "\\pf[LYRA,neutral]Mireya: I grew up inside an Unfiled Vault. Falk told me the sky outside was chaos waiting to swallow us whole.",
+              "\\pf[LYRA,neutral]Mireya: Show me the truth beneath these stars, Champion. Hold nothing back."
             ],
             :climax => [
-              "\\pf[LYRA,neutral]Lyra: ...The stars aren't falling. They never were. Rowe mistook his own fear for law.",
-              "\\pf[LYRA,neutral]Lyra: Take my clearance crest. The Unfiled Vault lies beneath Ashen Atoll's north blast-door. When you breach it, I am fighting at your side."
+              "\\pf[LYRA,neutral]Mireya: ...The stars aren't falling. They never were. Falk mistook his own fear for law.",
+              "\\pf[LYRA,neutral]Mireya: Take my clearance crest. The Unfiled Vault lies beneath Ashen Atoll's north blast-door. When you breach it, I am fighting at your side."
             ],
             :aftermath => [
-              "\\pf[LARCH,happy]Professor Larch: Welcome to the open sky, Lyra. We can use every honest pair of hands we have.",
+              "\\pf[LARCH,happy]Professor Larch: Welcome to the open sky, Mireya. We can use every honest pair of hands we have.",
               "\\pf[HARLAN,neutral]Harlan: One stop before we storm the Vault, \\PN. Meet me at Crownhaven. Director Orin Vey requested a parole hearing."
             ]
           },
@@ -722,7 +722,7 @@ module Prismfall
             ],
             :aftermath => [
               "\\pf[TESSA,neutral]Tessa: Harlan's waiting at Crownhaven with Dr. Solis. Everybody's in position for Episode 8.",
-              "\\pf[REID,neutral]Reid: Time to crack open The Unfiled Vault and shut Rowe's Null-Crown down for good."
+              "\\pf[REID,neutral]Reid: Time to crack open The Unfiled Vault and shut Falk's Null-Crown down for good."
             ]
           }
         }
@@ -734,12 +734,12 @@ module Prismfall
           1 => {
             :title => "Parole Testimony & Vault Entry", :map => 491,
             :opening => [
-              "\\pf[ORIN,neutral]Orin: Cassian Rowe always sat quietly in the third row of my budget hearings. I thought him merely thorough.",
-              "\\pf[ORIN,sad]Orin: I wanted to keep seven kingdoms warm. Rowe would freeze them into glass so the numbers never change again."
+              "\\pf[ORIN,neutral]Orin: Valerius Falk always sat quietly in the third row of my budget hearings. I thought him merely thorough.",
+              "\\pf[ORIN,sad]Orin: I wanted to keep seven kingdoms warm. Falk would freeze them into glass so the numbers never change again."
             ],
             :climax => [
               "\\pf[SOLIS,neutral]Dr. Solis: Take this override cipher, \\PN. Orin signed the release himself. It breaks the outer lock of the Unfiled Vault.",
-              "\\pf[HARLAN,neutral]Harlan: Vent the three geothermal valves on Ashen Atoll and breach the north blast-door. Reid, Lyra, and Solis will back you inside."
+              "\\pf[HARLAN,neutral]Harlan: Vent the three geothermal valves on Ashen Atoll and breach the north blast-door. Reid, Mireya, and Solis will back you inside."
             ],
             :aftermath => [
               "\\pf[ORIN,neutral]Orin: Show my former actuary what you showed me atop the Prism Arena, Champion.",
@@ -750,56 +750,56 @@ module Prismfall
             :title => "Chamber 1: Resonance Switch-Rails", :map => 976,
             :opening => [
               "\\pf[REID,neutral]Reid: Heavy iron grates, blue resonance barriers, and paired pressure switches on both wings. Classic black-budget paranoid design.",
-              "\\pf[REID,happy]Reid: Hit either side switch to drop the blue rail gate! Wait... Soren and Calista are holding the conduit bridge together!"
+              "\\pf[REID,happy]Reid: Hit either side switch to drop the blue rail gate! Wait... Kellen and Calista are holding the conduit bridge together!"
             ],
             :climax => [
-              "\\pf[CALISTA,neutral]Calista: Two against two, Champion? How delightfully messy! Soren, flood the rails while I invert the room!",
-              "\\pf[REID,happy]Reid: Boom! Both Envoys down! Take a breather, Soren and Calista. Your audit just got closed!"
+              "\\pf[CALISTA,neutral]Calista: Two against two, Champion? How delightfully messy! Kellen, flood the rails while I invert the room!",
+              "\\pf[REID,happy]Reid: Boom! Both Envoys down! Take a breather, Kellen and Calista. Your audit just got closed!"
             ],
             :aftermath => [
-              "\\pf[SOREN,neutral]Soren: ...Go on, then. Finish what you started. Just make sure Velmora survives your victory.",
-              "\\pf[LYRA,neutral]Lyra: Chamber 2's mirror interlock is straight ahead. Let Reid guard the rear; this next hall is mine to walk with you."
+              "\\pf[SOREN,neutral]Kellen: ...Go on, then. Finish what you started. Just make sure Velmora survives your victory.",
+              "\\pf[LYRA,neutral]Mireya: Chamber 2's mirror interlock is straight ahead. Let Reid guard the rear; this next hall is mine to walk with you."
             ]
           },
           3 => {
             :title => "Chamber 2: Null-Shield Mirrors", :map => 976,
             :opening => [
-              "\\pf[LYRA,neutral]Lyra: Three linked mirror consoles lock the northern stairwell. Toggle them cleanly until every lens shines gold.",
-              "\\pf[DAX,neutral]Dax: Well, look who switched coats! Lyra, you sure you want to trade punches with the Vault Chief Guard and me?"
+              "\\pf[LYRA,neutral]Mireya: Three linked mirror consoles lock the northern stairwell. Toggle them cleanly until every lens shines gold.",
+              "\\pf[DAX,neutral]Dax: Well, look who switched coats! Mireya, you sure you want to trade punches with the Vault Chief Guard and me?"
             ],
             :climax => [
-              "\\pf[LYRA,neutral]Lyra: I spent eighteen years obeying locks, Dax. Today I open them. Stand with me, Champion!",
-              "\\pf[DAX,neutral]Dax: ...Ha! Alright, kid, you grew a spine outside the concrete. Go tell Rowe his security chief tapped out."
+              "\\pf[LYRA,neutral]Mireya: I spent eighteen years obeying locks, Dax. Today I open them. Stand with me, Champion!",
+              "\\pf[DAX,neutral]Dax: ...Ha! Alright, kid, you grew a spine outside the concrete. Go tell Falk his security chief tapped out."
             ],
             :aftermath => [
-              "\\pf[LYRA,neutral]Lyra: The mirror gate is open, and Chamber 3 lies just up the stairs. Wait... feel that freezing pull to the west?",
-              "\\pf[SOLIS,surprised]Dr. Solis: Rowe's Containment Core is overloading! It ripped a glowing Distortion Tear straight into Antumbra's Distortion Core!"
+              "\\pf[LYRA,neutral]Mireya: The mirror gate is open, and Chamber 3 lies just up the stairs. Wait... feel that freezing pull to the west?",
+              "\\pf[SOLIS,surprised]Dr. Solis: Falk's Containment Core is overloading! It ripped a glowing Distortion Tear straight into Antumbra's Distortion Core!"
             ]
           },
           4 => {
             :title => "The Distortion Tear", :map => 910,
             :opening => [
               "\\pf[SOLIS,surprised]Dr. Solis: Step through that west mirror pad, \\PN! Gravity is inverting inside the tear, and Giratina is staring right back at us!",
-              "\\pf[LYRA,neutral]Lyra: If Giratina tears loose through the Vault floor, Ashen Atoll collapses into the sea. Meet it in the Inverse realm!"
+              "\\pf[LYRA,neutral]Mireya: If Giratina tears loose through the Vault floor, Ashen Atoll collapses into the sea. Meet it in the Inverse realm!"
             ],
             :climax => [
               "\\pf[SOLIS,neutral]Dr. Solis: The inverted field is steadying! Giratina sees you aren't the one who tore its doorway open!",
-              "\\pf[SOLIS,happy]Dr. Solis: The tear sealed down to a safe hum! Now climb back to the Containment Core before Rowe finishes the Null-Crown!"
+              "\\pf[SOLIS,happy]Dr. Solis: The tear sealed down to a safe hum! Now climb back to the Containment Core before Falk finishes the Null-Crown!"
             ],
             :aftermath => [
-              "\\pf[LYRA,neutral]Lyra: Rowe is standing right beside the central console. He didn't even flinch when the room shook.",
-              "\\pf[ROWE,neutral]Rowe: Punctual as always, Champion. And Lyra... how disappointing to find you standing on the debit side of the ledger."
+              "\\pf[LYRA,neutral]Mireya: Falk is standing right beside the central console. He didn't even flinch when the room shook.",
+              "\\pf[ROWE,neutral]Falk: Punctual as always, Champion. And Mireya... how disappointing to find you standing on the debit side of the ledger."
             ]
           },
           5 => {
             :title => "Chamber 3: Glitch-Phase Core", :map => 976,
             :opening => [
-              "\\pf[ROWE,neutral]Rowe: Behold the prototype Null-Crown. One synthetic Nineteenth Plate calibrated to mute every erratic miracle on this planet.",
-              "\\pf[ROWE,neutral]Rowe: The field around this console is glitching at maximum frequency. Let us see whether courage survives arithmetic."
+              "\\pf[ROWE,neutral]Falk: Behold the prototype Null-Crown. One synthetic Nineteenth Plate calibrated to mute every erratic miracle on this planet.",
+              "\\pf[ROWE,neutral]Falk: The field around this console is glitching at maximum frequency. Let us see whether courage survives arithmetic."
             ],
             :climax => [
-              "\\pf[ROWE,neutral]Rowe: ...Extraordinary. You broke my prototype ring on my own ground. Yet the Nineteenth Plate is already ninety-nine percent tuned.",
-              "\\pf[ROWE,neutral]Rowe: One final harmonic remains: the open sky above The Nineteenth Dais. Follow me north from Starfall Observatory, if you dare."
+              "\\pf[ROWE,neutral]Falk: ...Extraordinary. You broke my prototype ring on my own ground. Yet the Nineteenth Plate is already ninety-nine percent tuned.",
+              "\\pf[ROWE,neutral]Falk: One final harmonic remains: the open sky above The Nineteenth Dais. Follow me north from Starfall Observatory, if you dare."
             ],
             :aftermath => [
               "\\pf[SOLIS,angry]Dr. Solis: He warped straight to the summit ring above Starfall! We can still strip a layer off his Null-Crown if Maren's relay run is finished!",
@@ -845,12 +845,12 @@ module Prismfall
           2 => {
             :title => "The Outer Honor Guard", :map => 975,
             :opening => [
-              "\\pf[LYRA,neutral]Lyra: Three elite Quorum holdouts have locked the Starfall Sky-Bridge leading north to The Nineteenth Dais.",
-              "\\pf[LYRA,neutral]Lyra: They are Rowe's finest auditors. Clear the sky-bridge so Astrid's fleet can anchor around the outer ring!"
+              "\\pf[LYRA,neutral]Mireya: Three elite Quorum holdouts have locked the Starfall Sky-Bridge leading north to The Nineteenth Dais.",
+              "\\pf[LYRA,neutral]Mireya: They are Falk's finest auditors. Clear the sky-bridge so Astrid's fleet can anchor around the outer ring!"
             ],
             :climax => [
               "\\pf[HARLAN,neutral]Harlan: Sky-bridge clear! Look ahead past the twin pylons... eighteen Plate obelisks suspended above the twilight sea.",
-              "\\pf[HARLAN,neutral]Harlan: And standing dead-center beneath a fractured black spire is Arch-Auditor Cassian Rowe."
+              "\\pf[HARLAN,neutral]Harlan: And standing dead-center beneath a fractured black spire is Arch-Auditor Valerius Falk."
             ],
             :aftermath => [
               "\\pf[HARLAN,neutral]Harlan: I'll hold the bridgehead right here so nobody disturbs your ring. Walk up those marble steps, Champion.",
@@ -861,29 +861,29 @@ module Prismfall
             :title => "The Eighteen Obelisks", :map => 977,
             :opening => [
               "\\pf[DORIAN,happy]Dorian: Eighteen Wardens, eighteen unchained obelisks, and the whole sea gleaming below! Quite a stage for an encore!",
-              "\\pf[MAREN,happy]Broker Maren: Hey, Rowe! Remember those four black-budget siphon caches you hid across Velmora? Astrid and I just blew the master relay!"
+              "\\pf[MAREN,happy]Broker Maren: Hey, Falk! Remember those four black-budget siphon caches you hid across Velmora? Astrid and I just blew the master relay!"
             ],
             :climax => [
-              "\\pf[ROWE,neutral]Rowe: ...A measurable loss of one full containment barrier. Thorough work, Broker Maren. Yet three barriers remain more than sufficient.",
-              "\\pf[ROWE,neutral]Rowe: Step onto the golden sunburst, Champion. Let the final audit begin."
+              "\\pf[ROWE,neutral]Falk: ...A measurable loss of one full containment barrier. Thorough work, Broker Maren. Yet three barriers remain more than sufficient.",
+              "\\pf[ROWE,neutral]Falk: Step onto the golden sunburst, Champion. Let the final audit begin."
             ],
             :aftermath => [
               "\\pf[HARLAN,neutral]Harlan: Whatever happens on that altar, Velmora stands free with you, \\PN!",
-              "\\pf[ROWE,neutral]Rowe: Draw your team. Show me whether a free world can balance its own accounts."
+              "\\pf[ROWE,neutral]Falk: Draw your team. Show me whether a free world can balance its own accounts."
             ]
           },
           4 => {
-            :title => "Final Post-Game Boss: Arch-Auditor Cassian Rowe", :map => 977,
+            :title => "Final Post-Game Boss: Arch-Auditor Valerius Falk", :map => 977,
             :opening => [
-              "\\pf[ROWE,neutral]Rowe: Eighteen Plates brought storms, droughts, and marvels alike. My Nineteenth Plate brings silence, safety, and certainty.",
-              "\\pf[ROWE,neutral]Rowe: You chose uncertainty for a million souls. Defend that choice before the Null-Crown!"
+              "\\pf[ROWE,neutral]Falk: Eighteen Plates brought storms, droughts, and marvels alike. My Nineteenth Plate brings silence, safety, and certainty.",
+              "\\pf[ROWE,neutral]Falk: You chose uncertainty for a million souls. Defend that choice before the Null-Crown!"
             ],
             :climax => [
-              "\\pf[ROWE,neutral]Rowe: ...The brass clasp snapped. Every bar of the Null-Crown just shattered into harmless twilight dust.",
-              "\\pf[ROWE,neutral]Rowe: I kept a clean ledger for thirty years, Champion, and still failed to measure what stands behind you on this ring."
+              "\\pf[ROWE,neutral]Falk: ...The brass clasp snapped. Every bar of the Null-Crown just shattered into harmless twilight dust.",
+              "\\pf[ROWE,neutral]Falk: I kept a clean ledger for thirty years, Champion, and still failed to measure what stands behind you on this ring."
             ],
             :aftermath => [
-              "\\pf[ROWE,neutral]Rowe: Here is my ledger, Harlan. No tricks, no escape warp. Velmora's future clearly belongs to its own people.",
+              "\\pf[ROWE,neutral]Falk: Here is my ledger, Harlan. No tricks, no escape warp. Velmora's future clearly belongs to its own people.",
               "\\pf[HARLAN,neutral]Harlan: Wait... look above the golden sunburst! The fractured Nineteenth Obelisk is fading, and pure light is descending!"
             ]
           },
@@ -909,7 +909,7 @@ module Prismfall
               "\\pf[TESSA,happy]Tessa: My brother's already packing his team for the Prism Pavilion! Careful, Champion, half of Velmora is training to take your belt."
             ],
             :climax => [
-              "\\pf[LYRA,neutral]Lyra: Mentor Tove offered me a scout's post at Driftwood Bastion. Strange how big the horizon looks when nobody locks the doors.",
+              "\\pf[LYRA,neutral]Mireya: Mentor Tove offered me a scout's post at Driftwood Bastion. Strange how big the horizon looks when nobody locks the doors.",
               "\\pf[TOVE,happy]Mentor Tove: And the Prism Pavilion Sovereign Rush and Crownhaven Champion Defence stay open whenever you itch for a fight!"
             ],
             :aftermath => [
@@ -985,19 +985,19 @@ module Prismfall
           1 => {
             :map => 181, :title => "Raid Siphon Cache #1 (Lumen Under-Grid)",
             :offer => [
-              "\\pf[MAREN,neutral]Broker Maren: Rowe hid four off-books siphon caches feeding power to his Null-Crown. First one's humming right beneath Lumen's Under-Grid."
+              "\\pf[MAREN,neutral]Broker Maren: Falk hid four off-books siphon caches feeding power to his Null-Crown. First one's humming right beneath Lumen's Under-Grid."
             ],
             :progress => [
               "\\pf[MAREN,neutral]Broker Maren: Clear the Quorum auditors out of Lumen Under-Grid (181) and crack Siphon Cache #1."
             ],
             :complete => [
-              "\\pf[MAREN,happy]Broker Maren: Cache #1 gutted! Fifty thousand pokedollars off Rowe's own payroll plus a crisp Choice Scarf for your trouble."
+              "\\pf[MAREN,happy]Broker Maren: Cache #1 gutted! Fifty thousand pokedollars off Falk's own payroll plus a crisp Choice Scarf for your trouble."
             ]
           },
           2 => {
             :map => 972, :title => "Sink Siphon Cache #2 (Tide-Vault Reef)",
             :offer => [
-              "\\pf[ASTRID,neutral]Captain Astrid: My sonar picked up Rowe's second cache anchored under the coral arches of Tide-Vault Shoals. Let's sink it."
+              "\\pf[ASTRID,neutral]Captain Astrid: My sonar picked up Falk's second cache anchored under the coral arches of Tide-Vault Shoals. Let's sink it."
             ],
             :progress => [
               "\\pf[ASTRID,neutral]Captain Astrid: Sweep the eastern Dive reef at Tide-Vault Shoals (972) and pull the plug on Cache #2."
@@ -1009,7 +1009,7 @@ module Prismfall
           3 => {
             :map => 249, :title => "Dismantle Cache #3 (Slag-Vault)",
             :offer => [
-              "\\pf[MAREN,neutral]Broker Maren: Third relay is tapped straight into the old Ashkaar Slag-Vault furnaces. Shut it down before Rowe draws another watt."
+              "\\pf[MAREN,neutral]Broker Maren: Third relay is tapped straight into the old Ashkaar Slag-Vault furnaces. Shut it down before Falk draws another watt."
             ],
             :progress => [
               "\\pf[MAREN,neutral]Broker Maren: Head back to the Slag-Vault (249) and break Siphon Cache #3."
@@ -1021,13 +1021,13 @@ module Prismfall
           4 => {
             :map => 974, :title => "Destroy Master Relay #4 (Ashen Atoll Bunker)",
             :offer => [
-              "\\pf[ASTRID,neutral]Captain Astrid: Last piece of the puzzle is Rowe's Master Relay tucked on Ashen Atoll's west thermal shelf. Blow it, and his Null-Crown loses a whole shield bar!"
+              "\\pf[ASTRID,neutral]Captain Astrid: Last piece of the puzzle is Falk's Master Relay tucked on Ashen Atoll's west thermal shelf. Blow it, and his Null-Crown loses a whole shield bar!"
             ],
             :progress => [
-              "\\pf[MAREN,neutral]Broker Maren: Crack Master Relay #4 on Ashen Atoll (974) before you face Rowe atop The Nineteenth Dais."
+              "\\pf[MAREN,neutral]Broker Maren: Crack Master Relay #4 on Ashen Atoll (974) before you face Falk atop The Nineteenth Dais."
             ],
             :complete => [
-              "\\pf[MAREN,happy]Broker Maren: Boom! Master Relay #4 is scrap! When you meet Rowe on The Nineteenth Dais, his Null-Crown starts one full shield bar down!"
+              "\\pf[MAREN,happy]Broker Maren: Boom! Master Relay #4 is scrap! When you meet Falk on The Nineteenth Dais, his Null-Crown starts one full shield bar down!"
             ]
           }
         }
@@ -1093,7 +1093,7 @@ module Prismfall
           1 => {
             :map => 970, :title => "Zygarde Core #1 (Breakwater Cliffs)",
             :offer => [
-              "\\pf[HARLAN,neutral]Harlan: Four dormant Zygarde Cores are waking in response to Rowe's siphons. Mina traced Core #1 to the cliff road by Breakwater Reach."
+              "\\pf[HARLAN,neutral]Harlan: Four dormant Zygarde Cores are waking in response to Falk's siphons. Mina traced Core #1 to the cliff road by Breakwater Reach."
             ],
             :progress => [
               "\\pf[MINA,neutral]Mina: Look for an emerald shimmer along the limestone rim near Breakwater Reach (970) and Route 527."
@@ -1155,10 +1155,10 @@ module Prismfall
       },
       2 => {
         :who => :QUORUM_SOREN, :ep => "1.5", :map => 970, :field => :BEACH, :bars => 2,
-        :pre_battle   => "\\pf[SOREN,neutral]Soren: Breakwater Reach is sealed by Continuity Order. Step back aboard Astrid's boat or face the tide.",
-        :shield_break => ["\\pf[SOREN,neutral]Soren: Clean strike. Now watch what happens when the undertow catches your heels!"],
-        :defeat       => "\\pf[SOREN,neutral]Soren: ...My harbor line broke. Pull the skiff clear of the pilings.",
-        :post_battle  => "\\pf[SOREN,neutral]Soren: Sail into the Outer Shatter if you must, Champion. Sixty-nine waking storms wait past that reef."
+        :pre_battle   => "\\pf[SOREN,neutral]Kellen: Breakwater Reach is sealed by Continuity Order. Step back aboard Astrid's boat or face the tide.",
+        :shield_break => ["\\pf[SOREN,neutral]Kellen: Clean strike. Now watch what happens when the undertow catches your heels!"],
+        :defeat       => "\\pf[SOREN,neutral]Kellen: ...My harbor line broke. Pull the skiff clear of the pilings.",
+        :post_battle  => "\\pf[SOREN,neutral]Kellen: Sail into the Outer Shatter if you must, Champion. Sixty-nine waking storms wait past that reef."
       },
       3 => {
         :who => :QUORUM_CALISTA, :ep => "2.2", :map => 788, :field => :CAVE, :bars => 2,
@@ -1169,10 +1169,10 @@ module Prismfall
       },
       4 => {
         :who => :QUORUM_LYRA, :ep => "2.6", :map => 971, :field => :GLASS_DUNES, :bars => 2,
-        :pre_battle   => "\\pf[LYRA,neutral]Lyra: Every step north leads deeper into waters you cannot govern. Prove your footing on Shatterglass Causeway.",
-        :shield_break => ["\\pf[LYRA,neutral]Lyra: You did not blink when the sea-glass sheared. Faster, then."],
-        :defeat       => "\\pf[LYRA,neutral]Lyra: ...Cleanly won. Pass into Driftwood Bastion.",
-        :post_battle  => "\\pf[LYRA,neutral]Lyra: Do not mistake a single victory for safety, Champion. Rowe has already calculated your route."
+        :pre_battle   => "\\pf[LYRA,neutral]Mireya: Every step north leads deeper into waters you cannot govern. Prove your footing on Shatterglass Causeway.",
+        :shield_break => ["\\pf[LYRA,neutral]Mireya: You did not blink when the sea-glass sheared. Faster, then."],
+        :defeat       => "\\pf[LYRA,neutral]Mireya: ...Cleanly won. Pass into Driftwood Bastion.",
+        :post_battle  => "\\pf[LYRA,neutral]Mireya: Do not mistake a single victory for safety, Champion. Falk has already calculated your route."
       },
       5 => {
         :who => :QUORUM_DAX, :ep => "3.2", :map => 699, :field => :GLITCH, :bars => 2,
@@ -1186,49 +1186,49 @@ module Prismfall
         :pre_battle   => "\\pf[DAX,neutral]Dax: Champion and your heavy-hitting pal Roman? Perfect! Let's shake the Iron Pit floor right off its bolts!",
         :shield_break => ["\\pf[DAX,neutral]Dax: Good combo! Now brace both boots before Excadrill tears this grating apart!"],
         :defeat       => "\\pf[DAX,neutral]Dax: Ngh! Two against my breacher rig and you didn't even budge!",
-        :post_battle  => "\\pf[DAX,neutral]Dax: Enjoy the dust, kids. Rowe's Null-Crown doesn't care who holds the Iron Pit."
+        :post_battle  => "\\pf[DAX,neutral]Dax: Enjoy the dust, kids. Falk's Null-Crown doesn't care who holds the Iron Pit."
       },
       7 => {
         :who => :QUORUM_SOREN, :ep => "4.2", :map => 900, :field => :WATER_SURFACE, :bars => 2,
-        :pre_battle   => "\\pf[SOREN,neutral]Soren: Auditor Deck Squad, lock shields! Keep Astrid and the Champion off the siphon winch!",
-        :shield_break => ["\\pf[SOREN,neutral]Soren: Hold formation! Rain and steel do not yield to a boarding hook!"],
-        :defeat       => "\\pf[SOREN,neutral]Soren: The winch cables snapped! Fall back to the cutter!",
+        :pre_battle   => "\\pf[SOREN,neutral]Kellen: Auditor Deck Squad, lock shields! Keep Astrid and the Champion off the siphon winch!",
+        :shield_break => ["\\pf[SOREN,neutral]Kellen: Hold formation! Rain and steel do not yield to a boarding hook!"],
+        :defeat       => "\\pf[SOREN,neutral]Kellen: The winch cables snapped! Fall back to the cutter!",
         :post_battle  => "\\pf[ASTRID,happy]Captain Astrid: Ha! That's one Quorum siphon barge out of commission!"
       },
       8 => {
         :who => :QUORUM_SOREN, :ep => "4.4", :map => 972, :field => :UNDERWATER, :bars => 2,
-        :pre_battle   => "\\pf[SOREN,neutral]Soren: Down here the current answers nobody's slogans, Champion. Let the pressure teach you why Rowe is right.",
-        :shield_break => ["\\pf[SOREN,neutral]Soren: Palafin! Dive straight through their guard and show them the weight of the trench!"],
-        :defeat       => "\\pf[SOREN,neutral]Soren: ...Even fathoms down, you never broke formation.",
-        :post_battle  => "\\pf[SOREN,neutral]Soren: My brother's sloop had no Champion to steady its sails. That is why I cannot stop."
+        :pre_battle   => "\\pf[SOREN,neutral]Kellen: Down here the current answers nobody's slogans, Champion. Let the pressure teach you why Falk is right.",
+        :shield_break => ["\\pf[SOREN,neutral]Kellen: Palafin! Dive straight through their guard and show them the weight of the trench!"],
+        :defeat       => "\\pf[SOREN,neutral]Kellen: ...Even fathoms down, you never broke formation.",
+        :post_battle  => "\\pf[SOREN,neutral]Kellen: My brother's sloop had no Champion to steady its sails. That is why I cannot stop."
       },
       9 => {
         :who => :QUORUM_SOREN, :ep => "4.6", :map => 905, :field => :STORMFRONT, :bars => 2,
-        :pre_battle   => "\\pf[SOREN,neutral]Soren: Shardfall's four altars will power the maritime ring! Stand back, Marisol, or sink with the Champion!",
-        :shield_break => ["\\pf[SOREN,neutral]Soren: Lightning across the water! Push every buoy to full output!"],
-        :defeat       => "\\pf[SOREN,neutral]Soren: ...No buoys left. No wind left. Withdraw the fleet.",
-        :post_battle  => "\\pf[SOREN,neutral]Soren: You won the strait, Champion. Let us see whether you can hold the mainland when Calista strikes."
+        :pre_battle   => "\\pf[SOREN,neutral]Kellen: Shardfall's four altars will power the maritime ring! Stand back, Marisol, or sink with the Champion!",
+        :shield_break => ["\\pf[SOREN,neutral]Kellen: Lightning across the water! Push every buoy to full output!"],
+        :defeat       => "\\pf[SOREN,neutral]Kellen: ...No buoys left. No wind left. Withdraw the fleet.",
+        :post_battle  => "\\pf[SOREN,neutral]Kellen: You won the strait, Champion. Let us see whether you can hold the mainland when Calista strikes."
       },
       10 => {
         :who => :QUORUM_CALISTA, :ep => "5.2", :map => 768, :field => :MINDSCAPE, :bars => 2,
         :pre_battle   => "\\pf[CALISTA,neutral]Calista: Sweet dreams, Champion! Inside a waking Mindscape, my Mega Gardevoir reads every move before you blink!",
         :shield_break => ["\\pf[CALISTA,neutral]Calista: Stop breaking my focus! The harmonic pitch is singing right inside my skull!"],
         :defeat       => "\\pf[CALISTA,neutral]Calista: No! The prism cracked! My readings, my whole night's harvest!",
-        :post_battle  => "\\pf[CALISTA,neutral]Calista: Tell Dr. Solis I do not need her approval! Rowe sees my genius clearly!"
+        :post_battle  => "\\pf[CALISTA,neutral]Calista: Tell Dr. Solis I do not need her approval! Falk sees my genius clearly!"
       },
       11 => {
         :who => :QUORUM_LYRA, :ep => "5.5", :map => 860, :field => :NEW_MOON, :bars => 2,
-        :pre_battle   => "\\pf[LYRA,neutral]Lyra: Celebi restored these trees without force. Tell me how, Champion, while my blade tests your answer.",
-        :shield_break => ["\\pf[LYRA,neutral]Lyra: ...Not a trace of cruelty in your commands. Even under a New Moon."],
-        :defeat       => "\\pf[LYRA,neutral]Lyra: My Kingambit bowed first. I have my answer.",
-        :post_battle  => "\\pf[LYRA,neutral]Lyra: Do not chase me tonight. Look down by the moss once I am gone."
+        :pre_battle   => "\\pf[LYRA,neutral]Mireya: Celebi restored these trees without force. Tell me how, Champion, while my blade tests your answer.",
+        :shield_break => ["\\pf[LYRA,neutral]Mireya: ...Not a trace of cruelty in your commands. Even under a New Moon."],
+        :defeat       => "\\pf[LYRA,neutral]Mireya: My Kingambit bowed first. I have my answer.",
+        :post_battle  => "\\pf[LYRA,neutral]Mireya: Do not chase me tonight. Look down by the moss once I am gone."
       },
       12 => {
         :who => :QUORUM_SOREN, :ep => "6.2", :map => 308, :field => :FROZEN_LAKE, :bars => 2,
-        :pre_battle   => "\\pf[SOREN,neutral]Soren: One last trench, one last stand. If Kyogre wakes unchecked, half the coast drowns. I will not watch that happen again!",
-        :shield_break => ["\\pf[SOREN,neutral]Soren: Aurora Veil up! Baxcalibur, freeze the entire ice shelf solid!"],
-        :defeat       => "\\pf[SOREN,neutral]Soren: ...My hands are empty. Go face Kyogre, Champion. Keep my brother's sea safe." ,
-        :post_battle  => "\\pf[SOREN,neutral]Soren: If you truly tame the sea without chains... maybe Rowe's ledger wasn't the only way."
+        :pre_battle   => "\\pf[SOREN,neutral]Kellen: One last trench, one last stand. If Kyogre wakes unchecked, half the coast drowns. I will not watch that happen again!",
+        :shield_break => ["\\pf[SOREN,neutral]Kellen: Aurora Veil up! Baxcalibur, freeze the entire ice shelf solid!"],
+        :defeat       => "\\pf[SOREN,neutral]Kellen: ...My hands are empty. Go face Kyogre, Champion. Keep my brother's sea safe." ,
+        :post_battle  => "\\pf[SOREN,neutral]Kellen: If you truly tame the sea without chains... maybe Falk's ledger wasn't the only way."
       },
       13 => {
         :who => :QUORUM_DAX, :ep => "6.4", :map => 783, :field => :DESERT, :bars => 2,
@@ -1239,76 +1239,76 @@ module Prismfall
       },
       14 => {
         :who => :QUORUM_ROWE, :ep => "6.6", :map => 974, :field => :VOLCANIC, :bars => 3,
-        :pre_battle   => "\\pf[ROWE,neutral]Rowe: Let us inspect your credentials directly, Champion. No Envoys, no proxies. Just ledger against idealism.",
+        :pre_battle   => "\\pf[ROWE,neutral]Falk: Let us inspect your credentials directly, Champion. No Envoys, no proxies. Just ledger against idealism.",
         :shield_break => [
-          "\\pf[ROWE,neutral]Rowe: Impressive cadence. Let us adjust the column weights accordingly.",
-          "\\pf[ROWE,neutral]Rowe: My Mega Metagross calculates three turns ahead of a standard arena. Let us test its fourth."
+          "\\pf[ROWE,neutral]Falk: Impressive cadence. Let us adjust the column weights accordingly.",
+          "\\pf[ROWE,neutral]Falk: My Mega Metagross calculates three turns ahead of a standard arena. Let us test its fourth."
         ],
-        :defeat       => "\\pf[ROWE,neutral]Rowe: A clean tactical defeat. I record it without resentment.",
-        :post_battle  => "\\pf[ROWE,neutral]Rowe: Yet my caldera siphon completed its cycle forty seconds ago. We shall meet again inside the Vault."
+        :defeat       => "\\pf[ROWE,neutral]Falk: A clean tactical defeat. I record it without resentment.",
+        :post_battle  => "\\pf[ROWE,neutral]Falk: Yet my caldera siphon completed its cycle forty seconds ago. We shall meet again inside the Vault."
       },
       15 => {
         :who => :QUORUM_DAX, :ep => "7.3", :map => 746, :field => :STORMFRONT, :bars => 2,
-        :pre_battle   => "\\pf[DAX,neutral]Dax: Last contract on my clipboard, Champion! Hold the Stormwatch lightning rods until Rowe's signal clears!",
+        :pre_battle   => "\\pf[DAX,neutral]Dax: Last contract on my clipboard, Champion! Hold the Stormwatch lightning rods until Falk's signal clears!",
         :shield_break => ["\\pf[DAX,neutral]Dax: Mega Aggron's still standing! Bring every ounce of thunder you've got!"],
         :defeat       => "\\pf[DAX,neutral]Dax: ...Ha. Contract's void. You beat me fair and square, kid.",
-        :post_battle  => "\\pf[DAX,neutral]Dax: Take the Vault cipher. Go knock that smug brass notebook right out of Rowe's hands."
+        :post_battle  => "\\pf[DAX,neutral]Dax: Take the Vault cipher. Go knock that smug brass notebook right out of Falk's hands."
       },
       16 => {
         :who => :QUORUM_LYRA, :ep => "7.6", :map => 975, :field => :STARLIGHT, :bars => 3,
-        :pre_battle   => "\\pf[LYRA,neutral]Lyra: If I break my oath to Cassian Rowe tonight, I do it because you proved a free sky can stand. Show me!",
+        :pre_battle   => "\\pf[LYRA,neutral]Mireya: If I break my oath to Valerius Falk tonight, I do it because you proved a free sky can stand. Show me!",
         :shield_break => [
-          "\\pf[LYRA,neutral]Lyra: Starlight answers conviction, not obedience. Keep pressing, Champion!",
-          "\\pf[LYRA,neutral]Lyra: Mega Salamence, soar above the astrolabe! Give \\PN everything we have!"
+          "\\pf[LYRA,neutral]Mireya: Starlight answers conviction, not obedience. Keep pressing, Champion!",
+          "\\pf[LYRA,neutral]Mireya: Mega Salamence, soar above the astrolabe! Give \\PN everything we have!"
         ],
-        :defeat       => "\\pf[LYRA,neutral]Lyra: ...I see it now. Clear as starlight over open water.",
-        :post_battle  => "\\pf[LYRA,neutral]Lyra: The Unfiled Vault waits beneath Ashen Atoll. When you open its iron gate, I walk beside you."
+        :defeat       => "\\pf[LYRA,neutral]Mireya: ...I see it now. Clear as starlight over open water.",
+        :post_battle  => "\\pf[LYRA,neutral]Mireya: The Unfiled Vault waits beneath Ashen Atoll. When you open its iron gate, I walk beside you."
       },
       17 => {
         :who => :QUORUM_CALISTA, :ep => "8.2", :map => 976, :field => :FACTORY, :bars => 3,
-        :pre_battle   => "\\pf[CALISTA,neutral]Calista: Two champions-in-training against the Quorum's finest mind and finest captain? Delightful! Soren, take the left rail!",
+        :pre_battle   => "\\pf[CALISTA,neutral]Calista: Two champions-in-training against the Quorum's finest mind and finest captain? Delightful! Kellen, take the left rail!",
         :shield_break => [
-          "\\pf[SOREN,neutral]Soren: Their tag rhythm is tighter than I expected. Cover my flank, Calista!",
-          "\\pf[CALISTA,neutral]Calista: Don't tell me how to conduct a symphony, Soren! Maximum resonance!"
+          "\\pf[SOREN,neutral]Kellen: Their tag rhythm is tighter than I expected. Cover my flank, Calista!",
+          "\\pf[CALISTA,neutral]Calista: Don't tell me how to conduct a symphony, Kellen! Maximum resonance!"
         ],
         :defeat       => "\\pf[CALISTA,neutral]Calista: No... my glassware, my equations, all overturned by two stubborn road-kids!",
-        :post_battle  => "\\pf[SOREN,neutral]Soren: Drop the flasks, Calista. It is over. Let them climb to Rowe."
+        :post_battle  => "\\pf[SOREN,neutral]Kellen: Drop the flasks, Calista. It is over. Let them climb to Falk."
       },
       18 => {
         :who => :QUORUM_DAX, :ep => "8.3", :map => 976, :field => :NEON_GRID, :bars => 3,
-        :pre_battle   => "\\pf[DAX,neutral]Dax: Vault Chief Guard on my right, rebel Envoy Lyra on your left! Light up the Neon Grid and let's go!",
+        :pre_battle   => "\\pf[DAX,neutral]Dax: Vault Chief Guard on my right, rebel Envoy Mireya on your left! Light up the Neon Grid and let's go!",
         :shield_break => [
-          "\\pf[DAX,neutral]Dax: Nice follow-up, Lyra! Never saw you smile in a fight before today!",
+          "\\pf[DAX,neutral]Dax: Nice follow-up, Mireya! Never saw you smile in a fight before today!",
           "\\pf[DAX,neutral]Dax: Last charge in the capacitors! Show me if the pair of you can crack Chamber 2!"
         ],
         :defeat       => "\\pf[DAX,neutral]Dax: Lights out! Chief Guard's down and my gauntlets are smoking!",
-        :post_battle  => "\\pf[LYRA,neutral]Lyra: Stay out of trouble when Harlan's wardens come down the lift, Dax. Chamber 3 is straight ahead, \\PN."
+        :post_battle  => "\\pf[LYRA,neutral]Mireya: Stay out of trouble when Harlan's wardens come down the lift, Dax. Chamber 3 is straight ahead, \\PN."
       },
       19 => {
         :who => :QUORUM_ROWE, :ep => "8.5", :map => 976, :field => :GLITCH, :bars => 3,
-        :pre_battle   => "\\pf[ROWE,neutral]Rowe: You reached my Containment Core with Orin's cipher and my own Vanguard at your side. A fascinating anomaly.",
+        :pre_battle   => "\\pf[ROWE,neutral]Falk: You reached my Containment Core with Orin's cipher and my own Vanguard at your side. A fascinating anomaly.",
         :shield_break => [
-          "\\pf[ROWE,neutral]Rowe: First damping ring breached. Recalibrating the Null-Crown phase frequency.",
-          "\\pf[ROWE,neutral]Rowe: Second ring gone. Even amidst corrupted space, your partners refuse to falter."
+          "\\pf[ROWE,neutral]Falk: First damping ring breached. Recalibrating the Null-Crown phase frequency.",
+          "\\pf[ROWE,neutral]Falk: Second ring gone. Even amidst corrupted space, your partners refuse to falter."
         ],
-        :defeat       => "\\pf[ROWE,neutral]Rowe: The Vault floor is yours. Yet the Null-Crown needs only one open sky to seal its nineteenth chord.",
-        :post_battle  => "\\pf[ROWE,neutral]Rowe: Meet me atop The Nineteenth Dais, Champion. Let Velmora's highest stone decide who is right."
+        :defeat       => "\\pf[ROWE,neutral]Falk: The Vault floor is yours. Yet the Null-Crown needs only one open sky to seal its nineteenth chord.",
+        :post_battle  => "\\pf[ROWE,neutral]Falk: Meet me atop The Nineteenth Dais, Champion. Let Velmora's highest stone decide who is right."
       },
       20 => {
         :who => :QUORUM_ROWE, :ep => "9.4", :map => 977, :field => :PRISM_ARENA, :bars => 4,
-        :pre_battle   => "\\pf[ROWE,neutral]Rowe: Eighteen obelisks below, eighteen Wardens watching, and one synthetic Crown to silence every storm forever. Begin.",
-        :pre_battle_ledger => "\\pf[ROWE,neutral]Rowe: Broker Maren stripped one full barrier from my Crown. Clever. Let us see whether three barriers still outweigh your faith.",
+        :pre_battle   => "\\pf[ROWE,neutral]Falk: Eighteen obelisks below, eighteen Wardens watching, and one synthetic Crown to silence every storm forever. Begin.",
+        :pre_battle_ledger => "\\pf[ROWE,neutral]Falk: Broker Maren stripped one full barrier from my Crown. Clever. Let us see whether three barriers still outweigh your faith.",
         :shield_break => [
-          "\\pf[ROWE,neutral]Rowe: Barrier one fractured. Every miracle you defend carries a cost you have not yet paid!",
-          "\\pf[ROWE,neutral]Rowe: Barrier two gone. Do you truly believe ordinary hands can keep seven kingdoms standing?",
-          "\\pf[ROWE,neutral]Rowe: Final ring engaged! Look up as the Prism Arena darkens into Eclipse Finalis! Answer the silence of the Null-Crown!"
+          "\\pf[ROWE,neutral]Falk: Barrier one fractured. Every miracle you defend carries a cost you have not yet paid!",
+          "\\pf[ROWE,neutral]Falk: Barrier two gone. Do you truly believe ordinary hands can keep seven kingdoms standing?",
+          "\\pf[ROWE,neutral]Falk: Final ring engaged! Look up as the Prism Arena darkens into Eclipse Finalis! Answer the silence of the Null-Crown!"
         ],
         :shield_break_ledger => [
-          "\\pf[ROWE,neutral]Rowe: Barrier two gone. Do you truly believe ordinary hands can keep seven kingdoms standing?",
-          "\\pf[ROWE,neutral]Rowe: Final ring engaged! Look up as the Prism Arena darkens into Eclipse Finalis! Answer the silence of the Null-Crown!"
+          "\\pf[ROWE,neutral]Falk: Barrier two gone. Do you truly believe ordinary hands can keep seven kingdoms standing?",
+          "\\pf[ROWE,neutral]Falk: Final ring engaged! Look up as the Prism Arena darkens into Eclipse Finalis! Answer the silence of the Null-Crown!"
         ],
-        :defeat       => "\\pf[ROWE,neutral]Rowe: ...The Nineteenth Plate is silent. Not by my design, but because Velmora answered louder.",
-        :post_battle  => "\\pf[ROWE,neutral]Rowe: Close the book, Champion. For the first time in thirty years, I am glad my forecast was wrong."
+        :defeat       => "\\pf[ROWE,neutral]Falk: ...The Nineteenth Plate is silent. Not by my design, but because Velmora answered louder.",
+        :post_battle  => "\\pf[ROWE,neutral]Falk: Close the book, Champion. For the first time in thirty years, I am glad my forecast was wrong."
       }
     }.freeze
 
@@ -1383,7 +1383,7 @@ module Prismfall
         "\\pf[MINA,happy]Mina: Whenever you look up at Crownhaven's peaks, know we're keeping the lantern lit."
       ],
       :HARLAN => [
-        "\\pf[HARLAN,happy]Harlan: Rowe signed his deposition without a single excuse. Even he sat quietly by the window watching the tide roll in.",
+        "\\pf[HARLAN,happy]Harlan: Falk signed his deposition without a single excuse. Even he sat quietly by the window watching the tide roll in.",
         "\\pf[HARLAN,happy]Harlan: You didn't just defeat the Accord and the Quorum, \\PN. You taught a frightened region how to trust tomorrow."
       ],
       :TOVE => [
@@ -1399,12 +1399,12 @@ module Prismfall
         "\\pf[ASTRID,happy]Captain Astrid: My gangplank stays down for you forever, Champion. Name the island and we sail."
       ],
       :MAREN => [
-        "\\pf[MAREN,happy]Broker Maren: Turned Rowe's seized Continuity vaults into public harbor grants. First honest audit the Directorate's money ever saw!",
+        "\\pf[MAREN,happy]Broker Maren: Turned Falk's seized Continuity vaults into public harbor grants. First honest audit the Directorate's money ever saw!",
         "\\pf[MAREN,happy]Broker Maren: Pleasure doing business with a Champion who can't be bought."
       ],
       :LYRA => [
-        "\\pf[LYRA,neutral]Lyra: First sunset I have ever watched without a concrete ceiling over my head. The sea really does turn gold right before dark.",
-        "\\pf[LYRA,neutral]Lyra: Thank you for not giving up on me at Starfall, \\PN. Find me at Driftwood Bastion whenever you want a sparring partner."
+        "\\pf[LYRA,neutral]Mireya: First sunset I have ever watched without a concrete ceiling over my head. The sea really does turn gold right before dark.",
+        "\\pf[LYRA,neutral]Mireya: Thank you for not giving up on me at Starfall, \\PN. Find me at Driftwood Bastion whenever you want a sparring partner."
       ],
       :HEARTHS_BONUS => [
         "\\pf[DORIAN,happy]Dorian: Hear the bells carrying across the water? Saltmere's seawall, Mirefen's clinic, Duneholt's well, and Crownhaven's open opera!",

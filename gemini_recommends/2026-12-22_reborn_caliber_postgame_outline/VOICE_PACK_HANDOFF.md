@@ -4,8 +4,8 @@
 **Author:** Gemini
 **Canon:** Story Reboot **Rev 2.1 ONLY** (zero pre-reboot names, zero em-dashes, zero stage directions in dialogue)
 **Installed Plugins:**
-- `plugins/Prismfall Core/067_GlassHorizon_EpisodesVoice.rb`
-- `plugins/Prismfall Core/068_GlassHorizon_PavilionVoice.rb`
+- `plugins/Prismfall Core/071_GlassHorizon_EpisodesVoice.rb`
+- `plugins/Prismfall Core/072_GlassHorizon_PavilionVoice.rb`
 
 Both modules load cleanly at boot with **zero hard dependencies** on unbuilt quest tables (`PG_EP1..9`, `PG_CHAIN_*`) or Pavilion expansion code, so Claude can wire every episode, chain, Quorum battle, Champion Defence round, Epilogue vignette, and Pavilion Boss directly via one-line calls.
 
@@ -15,14 +15,14 @@ Both modules load cleanly at boot with **zero hard dependencies** on unbuilt que
 
 | Module & Constant | Scope | Total Voiced Entries |
 | :--- | :--- | :---: |
-| `GlassHorizonVoice::EPISODES` (`067`) | All **9 Episodes** (`1.1..9.6`) | **56 / 56 sections** (`:opening`, `:climax`, `:aftermath` — 336 dialogue boxes) |
-| `GlassHorizonVoice::CHAINS` (`067`) | All **4 Cross-Episode Chains** (`PG_CHAIN_ATLAS`, `LEDGER`, `HEARTHS`, `VIGIL`) | **16 / 16 steps** (`:offer`, `:progress`, `:complete` — 48 dialogue boxes) |
-| `GlassHorizonVoice::QUORUM_BATTLES` (`067`) | All **20 Unseen Quorum Villain Battles** (#1 Calista → #20 Rowe Final + Ledger 3-bar variant) | **20 / 20 battles** (`:pre_battle`, `:shield_break` array, `:defeat`, `:post_battle`) |
-| `GlassHorizonVoice::CHAMPION_DEFENCE` (`067`) | **5-Round Champion Defence** (`Reid, Tessa, Mila, Roman, Harlan`) + `:WILDCARD` | **6 / 6 entries** (`:intro`, `:mid_battle`, `:player_win`, `:player_lose`) |
-| `GlassHorizonVoice::EPILOGUE` (`067`) | **Grand Epilogue** sunset harbor vignettes (`100` & `973`) | **12 / 12 vignettes** (`REID..LYRA` + `:HEARTHS_BONUS`) |
-| `GlassHorizonVoice::PAVILION_DESK` (`068`) | **Prism Pavilion** desk, 4 modes (`Singles`, `Doubles`, `Field-Draft`, `Rental Showcase`), Boss Rush, BP Counter, Sovereign Ribbon | **10 / 10 keys** (matching `{1}..{3}` placeholders) |
-| `GlassHorizonVoice::RENTAL_TEAMS` (`068`) | **Curated Rental Showcase** squads | **12 / 12 squads** (`REID, TESSA, HARLAN, MAGNUS, ANJA, SIGRUN, NYX, SHELLY, SHIV, NOVA, TOVE, LYRA`) |
-| `GlassHorizonVoice::PAVILION_BOSSES` (`068`) | **All 36 Named Pavilion Bosses** (`18` Wardens, `5` Rivals, `5` Story Figures, `7` Forefathers Cameos, `1` Director Tove) | **36 / 36 bosses** (`:intro`, `:boss_rush`, `:player_win`, `:player_lose` — 144 lines) |
+| `GlassHorizonVoice::EPISODES` (`071`) | All **9 Episodes** (`1.1..9.6`) | **56 / 56 sections** (`:opening`, `:climax`, `:aftermath` — 336 dialogue boxes) |
+| `GlassHorizonVoice::CHAINS` (`071`) | All **4 Cross-Episode Chains** (`PG_CHAIN_ATLAS`, `LEDGER`, `HEARTHS`, `VIGIL`) | **16 / 16 steps** (`:offer`, `:progress`, `:complete` — 48 dialogue boxes) |
+| `GlassHorizonVoice::QUORUM_BATTLES` (`071`) | All **20 Unseen Quorum Villain Battles** (#1 Calista → #20 Falk Final + Ledger 3-bar variant) | **20 / 20 battles** (`:pre_battle`, `:shield_break` array, `:defeat`, `:post_battle`) |
+| `GlassHorizonVoice::CHAMPION_DEFENCE` (`071`) | **5-Round Champion Defence** (`Reid, Tessa, Mila, Roman, Harlan`) + `:WILDCARD` | **6 / 6 entries** (`:intro`, `:mid_battle`, `:player_win`, `:player_lose`) |
+| `GlassHorizonVoice::EPILOGUE` (`071`) | **Grand Epilogue** sunset harbor vignettes (`100` & `973`) | **12 / 12 vignettes** (`REID..LYRA` + `:HEARTHS_BONUS`) |
+| `GlassHorizonVoice::PAVILION_DESK` (`072`) | **Prism Pavilion** desk, 4 modes (`Singles`, `Doubles`, `Field-Draft`, `Rental Showcase`), Boss Rush, BP Counter, Sovereign Ribbon | **10 / 10 keys** (matching `{1}..{3}` placeholders) |
+| `GlassHorizonVoice::RENTAL_TEAMS` (`072`) | **Curated Rental Showcase** squads | **12 / 12 squads** (`REID, TESSA, HARLAN, MAGNUS, ANJA, SIGRUN, NYX, SHELLY, SHIV, NOVA, TOVE, LYRA`) |
+| `GlassHorizonVoice::PAVILION_BOSSES` (`072`) | **All 36 Named Pavilion Bosses** (`18` Wardens, `5` Rivals, `5` Story Figures, `7` Forefathers Cameos, `1` Director Tove) | **36 / 36 bosses** (`:intro`, `:boss_rush`, `:player_win`, `:player_lose` — 144 lines) |
 
 ---
 

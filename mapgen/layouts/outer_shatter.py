@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""mapgen/layouts/outer_shatter.py — Post-Game Arc "The Glass Horizon":
-The Outer Shatter Archipelago (8 Maps: 970–977, Prismfall v2 Grand Map Standard — v2 Polish).
+"""mapgen/layouts/outer_shatter.py - Post-Game Arc "The Glass Horizon":
+The Outer Shatter Archipelago (8 Maps: 970–977, Prismfall v2 Grand Map Standard - v2 Polish).
 
 Every map features:
   - Distinct biome-unique focal landmarks (zero copy-paste lm_sun across biomes)
@@ -231,7 +231,7 @@ def _pg_guard(Lr, tid, events):
 
 
 # =================================================================================================
-# 1. MAP 970 — BREAKWATER REACH (64x48, TS 55, :BEACH, Bustling Outer Harbor Town)
+# 1. MAP 970 - BREAKWATER REACH (64x48, TS 55, :BEACH, Bustling Outer Harbor Town)
 # =================================================================================================
 def build_970():
     W, H = 64, 48
@@ -377,7 +377,7 @@ def build_970():
         'elsif ch == 1\n'
         '  pbSEPlay("Door enter", 80, 100) rescue nil\n'
         '  pbFadeOutIn do\n'
-        '    $game_temp.player_new_map_id = 900; $game_temp.player_new_x = 24; $game_temp.player_new_y = 47; $game_temp.player_new_direction = 8; $scene.transfer_player\n'
+        '    $game_temp.player_new_map_id = 900; $game_temp.player_new_x = 23; $game_temp.player_new_y = 47; $game_temp.player_new_direction = 6; $scene.transfer_player\n'
         '  end\n'
         'end'
     )
@@ -407,9 +407,9 @@ def build_970():
         "Deckhand: East boardwalk leads straight into Tide-Vault Shoals. North stairs climb to Shatterglass Causeway."
     ]))
     E.append(RR._sign('Breakwater Reach Town Sign', [28, 37],
-                      'BREAKWATER REACH — Outer Shatter Harbor · ↑ Shatterglass Causeway · → Tide-Vault Shoals'))
+                      'BREAKWATER REACH - Outer Shatter Harbor · ↑ Shatterglass Causeway · → Tide-Vault Shoals'))
     E.append(RR._sign('Quorum Wreckage Plaque', [49, 27],
-                      'BLOCKADE WRECKAGE — Brass plates stamped "CONTINUITY AUDIT — UNFILED PROTOCOL" lie scorched across the reef.'))
+                      'BLOCKADE WRECKAGE - Brass plates stamped "CONTINUITY AUDIT - UNFILED PROTOCOL" lie scorched across the reef.'))
     E.append(RR._visible_item([10, 35], 'MAXREVIVE', 'Item Breakwater Max Revive'))
     E.append(RR._visible_item([49, 18], 'RARECANDY', 'Item Breakwater Rare Candy'))
     E.append(RR._hidden_item([22, 36], 'PEARLSTRING', 'Hidden Breakwater Pearl String'))
@@ -422,8 +422,8 @@ def build_970():
 
     spec = {
         'id': 970, 'name': 'Breakwater Reach', 'parent': 900,
-        'bgm': 'Town - Saltmere', 'field': 'BEACH', 'panorama': 'pf_pano_ocean_horizon',
-        'metadata': {'ShowArea': True, 'Outdoor': True, 'HealingSpot': [970, 44, 18], 'MapPosition': [0, 32, 18]},
+        'bgm': 'Route - Borderlands', 'field': 'BEACH', 'panorama': 'pf_pano_ocean_horizon',
+        'metadata': {'ShowArea': True, 'Outdoor': True, 'HealingSpot': [970, 43, 18], 'MapPosition': [0, 32, 18]},
         'biome': 'city', 'tileset': TID_CITY, 'events': E,
     }
     RR._write_spec(970, Lr, spec, '970_breakwater_reach.yaml',
@@ -432,7 +432,7 @@ def build_970():
 
 
 # =================================================================================================
-# 2. MAP 971 — SHATTERGLASS CAUSEWAY (76x48, TS 55, :GLASS_DUNES, Organic Sea-Glass Headlands)
+# 2. MAP 971 - SHATTERGLASS CAUSEWAY (76x48, TS 55, :GLASS_DUNES, Organic Sea-Glass Headlands)
 # =================================================================================================
 def build_971():
     W, H = 76, 48
@@ -544,10 +544,10 @@ def build_971():
 
     E = []
     E += _warp_strip('South Return to Breakwater Reach', [(x, 47) for x in range(35, 43)], 970, 32, 2, 'down')
-    E += _warp_strip('North Arch to Driftwood Bastion', [(x, 0) for x in range(35, 43)], 973, 18, 47, 'up')
+    E += _warp_strip('North Arch to Driftwood Bastion', [(x, 0) for x in range(35, 43)], 973, 18, 53, 'up')
 
-    E.append(_npc('Causeway Glass-Scout Lucian', 'trainer_LAMP_RUNNER', (35, 37), [
-        "Lucian: Watch your footing on the sea-glass sand—light refracts off these cliffs hard enough to turn any Glass Dunes battle lethal."
+    E.append(_npc('Causeway Glass-Scout Caelum', 'trainer_LAMP_RUNNER', (35, 37), [
+        "Caelum: Watch your footing on the sea-glass sand - light refracts off these cliffs hard enough to turn any Glass Dunes battle lethal."
     ], 'right'))
     E.append(_npc('Causeway Scout Freya', 'trainer_THORNGUARD', (42, 23), [
         "Freya: A silent woman in a midnight cloak passed beneath the glass arch heading toward Driftwood Bastion. Said she was measuring the new Champion."
@@ -562,9 +562,9 @@ def build_971():
         )}]}],
     })
     E.append(RR._sign('Shatterglass Causeway Marker', [34, 43],
-                      'SHATTERGLASS CAUSEWAY — ↑ Driftwood Bastion & The Prism Pavilion · ↓ Breakwater Reach'))
+                      'SHATTERGLASS CAUSEWAY - ↑ Driftwood Bastion & The Prism Pavilion · ↓ Breakwater Reach'))
     E.append(RR._visible_item([12, 33], 'LIGHTCLAY', 'Item Shatterglass Light Clay'))
-    E.append(RR._visible_item([64, 32], 'BOTTLECAP', 'Item Shatterglass Bottle Cap'))
+    E.append(RR._visible_item([64, 32], 'ABILITYCAPSULE', 'Item Shatterglass Ability Capsule'))
     E.append(RR._hidden_item([29, 20], 'STARPIECE', 'Hidden Shatterglass Star Piece'))
 
     RR._seal_cells(Lr, TID_CITY, [(46, 21), (34, 43)])
@@ -575,7 +575,7 @@ def build_971():
 
     spec = {
         'id': 971, 'name': 'Shatterglass Causeway', 'parent': 970,
-        'bgm': 'Route - Saltwind', 'field': 'GLASS_DUNES', 'panorama': 'pano_shardfall_isles',
+        'bgm': 'Route - Borderlands', 'field': 'GLASS_DUNES', 'panorama': 'pano_shardfall_isles',
         'metadata': {'ShowArea': True, 'Outdoor': True, 'MapPosition': [0, 32, 17]},
         'biome': 'city', 'tileset': TID_CITY, 'events': E,
     }
@@ -585,7 +585,7 @@ def build_971():
 
 
 # =================================================================================================
-# 3. MAP 972 — TIDE-VAULT SHOALS (72x52, TS 55, :WATER_SURFACE, Clean ht=1<->ht=1 Reef Archipelago)
+# 3. MAP 972 - TIDE-VAULT SHOALS (72x52, TS 55, :WATER_SURFACE, Clean ht=1<->ht=1 Reef Archipelago)
 # =================================================================================================
 def build_972():
     W, H = 72, 52
@@ -697,13 +697,13 @@ def build_972():
 
     E = []
     E += _warp_strip('West Pier to Breakwater Reach', [(0, y) for y in range(25, 29)], 970, 61, 31, 'left')
-    E += _warp_strip('North Shoal to Driftwood Bastion', [(x, 0) for x in range(41, 48)], 973, 53, 47, 'up')
+    E += _warp_strip('North Shoal to Driftwood Bastion', [(x, 0) for x in range(41, 48)], 973, 53, 53, 'up')
 
     E.append(_npc('Reef Angler Ahab', 'trainer_HARPOONER', (21, 26), [
         "Ahab: Deep Dive trenches south of the boardwalk drop straight to Hallow Strait's seabed! Look for the wave rings and buoys."
     ]))
     E.append(_npc('Tidal Diver Ondine', 'trainer_ISENMAR_TRENCHER', (41, 32), [
-        "Ondine: Quorum hydro-scouts dropped siphon buoys around the coral overlook. Envoy Soren's cutter was anchored east of here an hour ago."
+        "Ondine: Quorum hydro-scouts dropped siphon buoys around the coral overlook. Envoy Kellen's cutter was anchored east of here an hour ago."
     ]))
     E.append({
         'type': 'event', 'name': 'Shoal Camp Brazier', 'at': [10, 24],
@@ -712,7 +712,7 @@ def build_972():
         )}]}],
     })
     E.append(RR._sign('Coral Shrine Tablet', [32, 21],
-                      'TIDE-VAULT SANCTUARY — "Where warm shoal meets cold trench, the sea remembers every wing that crossed it."'))
+                      'TIDE-VAULT SANCTUARY - "Where warm shoal meets cold trench, the sea remembers every wing that crossed it."'))
     E.append(RR._visible_item([64, 30], 'MYSTICWATER', 'Item Shoals Mystic Water'))
     E.append(RR._visible_item([37, 33], 'BIGPEARL', 'Item Shoals Big Pearl'))
     E.append(RR._hidden_item([58, 25], 'WATERSTONE', 'Hidden Shoals Water Stone'))
@@ -725,8 +725,8 @@ def build_972():
 
     spec = {
         'id': 972, 'name': 'Tide-Vault Shoals', 'parent': 970,
-        'bgm': 'Route - Saltwind', 'field': 'WATER_SURFACE', 'panorama': 'pf_pano_ocean_horizon',
-        'metadata': {'ShowArea': True, 'Outdoor': True, 'DiveMap': 901, 'MapPosition': [0, 33, 18]},
+        'bgm': 'Route - Borderlands', 'field': 'WATER_SURFACE', 'panorama': 'pf_pano_ocean_horizon',
+        'metadata': {'ShowArea': True, 'Outdoor': True, 'MapPosition': [0, 33, 18]},
         'biome': 'city', 'tileset': TID_CITY, 'events': E,
     }
     RR._write_spec(972, Lr, spec, '972_tide_vault_shoals.yaml',
@@ -735,7 +735,7 @@ def build_972():
 
 
 # =================================================================================================
-# 4. MAP 973 — DRIFTWOOD BASTION (72x56, TS 55, :CITY, Grand Outer Hub & Prism Pavilion!)
+# 4. MAP 973 - DRIFTWOOD BASTION (72x56, TS 55, :CITY, Grand Outer Hub & Prism Pavilion!)
 # =================================================================================================
 def build_973():
     W, H = 72, 56
@@ -872,7 +872,7 @@ def build_973():
         'pbMessage(_INTL("Bastion Quartermaster: Competitive provisions for Outer Shatter Champions!"))\n'
         'pbPokemonMart([\n'
         '  :FULLRESTORE, :MAXPOTION, :MAXREVIVE, :MAXELIXIR, :ULTRABALL, :DUSKBALL, :QUICKBALL,\n'
-        '  :BOTTLECAP, :ABILITYCAPSULE, :CHOICEBAND, :CHOICESPECS, :CHOICESCARF, :FOCUSSASH, :HEAVYDUTYBOOTS\n'
+        '  :RARECANDY, :ABILITYCAPSULE, :CHOICEBAND, :CHOICESPECS, :CHOICESCARF, :FOCUSSASH, :HEAVYDUTYBOOTS\n'
         '])'
     )
     E.append(_script_npc('Bastion Quartermaster', 'trainer_MOON_BROKER', (56, 36), bastion_mart_rb, 'down'))
@@ -880,10 +880,10 @@ def build_973():
         "Move Scholar: Driftwood Bastion's archives hold battle records from every Kingdom. West lies volcanic Ashen Atoll; north climbs to Starfall Observatory."
     ]))
     E.append(RR._sign('Driftwood Bastion Town Sign', [31, 45],
-                      'DRIFTWOOD BASTION — Outer Shatter Capital · ↑ Starfall Observatory · ← Ashen Atoll · ↙ Shatterglass · ↘ Tide-Vault'))
+                      'DRIFTWOOD BASTION - Outer Shatter Capital · ↑ Starfall Observatory · ← Ashen Atoll · ↙ Shatterglass · ↘ Tide-Vault'))
     E.append(RR._sign('Prism Pavilion Plaque', [29, 20],
-                      'THE PRISM PAVILION — Grand Outer Battle Facility (Linked to Concordance Spire BP Ledger)'))
-    E.append(RR._visible_item([15, 20], 'BOTTLECAP', 'Item Bastion Bottle Cap'))
+                      'THE PRISM PAVILION - Grand Outer Battle Facility (Linked to Concordance Spire BP Ledger)'))
+    E.append(RR._visible_item([15, 20], 'PPMAX', 'Item Bastion PP Max'))
     E.append(RR._visible_item([56, 20], 'PPMAX', 'Item Bastion PP Max'))
     E.append(RR._hidden_item([36, 36], 'RARECANDY', 'Hidden Bastion Rare Candy'))
 
@@ -905,7 +905,7 @@ def build_973():
 
 
 # =================================================================================================
-# 5. MAP 974 — ASHEN ATOLL (78x52, TS 61, :VOLCANIC, Geothermal Caldera + 3-Valve Puzzle)
+# 5. MAP 974 - ASHEN ATOLL (78x52, TS 61, :VOLCANIC, Geothermal Caldera + 3-Valve Puzzle)
 # =================================================================================================
 def build_974():
     W, H = 78, 52
@@ -919,7 +919,7 @@ def build_974():
     m.ht[33:45, 13:62] = 1     # South Geothermal Vent Basin
     m.ht[13:38, 6:25] = 1      # West Basalt Shelf (Thermal Shrine)
     m.ht[21:35, 36:42] = 1     # Continuous basalt causeway spine to central stair foot!
-    m.ht[4:22, 26:52] = 2      # Central-North Obsidian Bridgehead (Rowe #14 + Vault Blast-Door)
+    m.ht[4:22, 26:52] = 2      # Central-North Obsidian Bridgehead (Falk #14 + Vault Blast-Door)
     m.ht[0:6, 35:43] = 2
 
     m.stairs(36, 21, w=6, n=5, c='f')
@@ -1070,10 +1070,10 @@ def build_974():
     Lr[1, 3, 35] = 22717; Lr[1, 3, 42] = 22717
 
     E.append(_npc('Atoll Engineer Calder', 'trainer_FOREMAN', (56, 28), [
-        "Calder: Quorum demolition crews locked the north blast-door behind three geothermal valves—East shelf, South basin, and West thermal shrine."
+        "Calder: Quorum demolition crews locked the north blast-door behind three geothermal valves - East shelf, South basin, and West thermal shrine."
     ]))
     E.append(_npc('Atoll Ace Ignis', 'trainer_ASHKAAR_EMBER_RIDER', (24, 40), [
-        "Ignis: Arch-Auditor Rowe stood right atop that central obsidian bridge ten minutes ago, calm as a bank clerk while lava boiled beneath him."
+        "Ignis: Arch-Auditor Falk stood right atop that central obsidian bridge ten minutes ago, calm as a bank clerk while lava boiled beneath him."
     ]))
     E.append({
         'type': 'event', 'name': 'Atoll Obsidian Brazier', 'at': [59, 24],
@@ -1082,9 +1082,9 @@ def build_974():
         )}]}],
     })
     E.append(RR._sign('Ashen Atoll Signpost', [70, 25],
-                      'ASHEN ATOLL — Geothermal Caldera · ↑ The Unfiled Vault (Vent 3 Valves) · → Driftwood Bastion'))
+                      'ASHEN ATOLL - Geothermal Caldera · ↑ The Unfiled Vault (Vent 3 Valves) · → Driftwood Bastion'))
     E.append(RR._sign('Thermal Shrine Tablet', [12, 18],
-                      'CALDERA THERMAL SHRINE — "Beads of ancient envy and steam-forged iron slumber beneath the black sand."'))
+                      'CALDERA THERMAL SHRINE - "Beads of ancient envy and steam-forged iron slumber beneath the black sand."'))
     E.append(RR._visible_item([16, 40], 'CHARCOAL', 'Item Atoll Charcoal'))
     E.append(RR._visible_item([46, 10], 'ABILITYPATCH', 'Item Atoll Ability Patch'))
     E.append(RR._hidden_item([30, 10], 'FIRESTONE', 'Hidden Atoll Fire Stone'))
@@ -1108,7 +1108,7 @@ def build_974():
 
 
 # =================================================================================================
-# 6. MAP 975 — STARFALL OBSERVATORY (72x56, TS 60, :STARLIGHT, True Sculpted Cliff Wings + Astrolabe!)
+# 6. MAP 975 - STARFALL OBSERVATORY (72x56, TS 60, :STARLIGHT, True Sculpted Cliff Wings + Astrolabe!)
 # =================================================================================================
 def build_975():
     W, H = 72, 56
@@ -1158,7 +1158,7 @@ def build_975():
             elif m.ht[y, x] == 2 and not m.cliff[y, x] and not is_stair(x, y):
                 m.L[0, y, x] = plaza_t[(x + y) % 2]
 
-    # Biome-Unique Centerpiece: Astronomical Astrolabe Orrery (lm_clock + twin mn_mirror + lm_cradle_plate + lm_mast — NO lm_core, NO lm_sun!)
+    # Biome-Unique Centerpiece: Astronomical Astrolabe Orrery (lm_clock + twin mn_mirror + lm_cradle_plate + lm_mast - NO lm_core, NO lm_sun!)
     _paint_inlay_rect(m, 26, 12, 46, 28)
     _paint_inlay_rect(m, 30, 16, 42, 24)
     for ay in range(18, 22):
@@ -1222,6 +1222,9 @@ def build_975():
 
     Lr = RC.resolve(m.L, TID_LUMEN)
     RR._fix_autotiles_single_layer(Lr)
+    # REVIEW 24 #4: Block all empty sky-abyss cells with TS60 transparent impassable tile 505 (0 walkable void!)
+    abyss_mask = (m.ht == 0) & (~m.cliff)
+    Lr[1][abyss_mask] = 505
 
     E = []
     E += _warp_strip('South Stair to Driftwood Bastion', [(x, 55) for x in range(33, 39)], 973, 36, 2, 'down')
@@ -1277,7 +1280,7 @@ def build_975():
         "Dr. Kepler: Three celestial lenses sit on the west wing, east wing, and summit astrolabe. Align all three to unlock the Sky-Bridge north to The Nineteenth Dais."
     ]))
     E.append(_npc('Starlight Ace Orion', 'trainer_WYRM_RIDER', (39, 25), [
-        "Orion: Space, time, and paradox rifts all bend over this astrolabe. Envoy Lyra waited right here beneath the stars."
+        "Orion: Space, time, and paradox rifts all bend over this astrolabe. Envoy Mireya waited right here beneath the stars."
     ]))
     E.append({
         'type': 'event', 'name': 'Observatory Hearth Brazier', 'at': [42, 45],
@@ -1286,7 +1289,7 @@ def build_975():
         )}]}],
     })
     E.append(RR._sign('Starfall Observatory Plaque', [31, 50],
-                      'STARFALL OBSERVATORY — ↑ The Nineteenth Dais (Align 3 Starlight Lenses) · ↓ Driftwood Bastion'))
+                      'STARFALL OBSERVATORY - ↑ The Nineteenth Dais (Align 3 Starlight Lenses) · ↓ Driftwood Bastion'))
     E.append(RR._visible_item([14, 31], 'STARPIECE', 'Item Starfall Star Piece'))
     E.append(RR._visible_item([58, 31], 'MOONSTONE', 'Item Starfall Moon Stone'))
     E.append(RR._hidden_item([36, 26], 'COMETSHARD', 'Hidden Starfall Comet Shard'))
@@ -1301,7 +1304,7 @@ def build_975():
 
     spec = {
         'id': 975, 'name': 'Starfall Observatory', 'parent': 973,
-        'bgm': 'Route - Lucent', 'field': 'STARLIGHT', 'panorama': 'pf_pano_cloudsea',
+        'bgm': 'Route - Zenith', 'field': 'STARLIGHT', 'panorama': 'pf_pano_cloudsea',
         'metadata': {'ShowArea': True, 'Outdoor': True, 'MapPosition': [0, 32, 15]},
         'biome': 'city', 'tileset': TID_LUMEN, 'events': E,
     }
@@ -1311,7 +1314,7 @@ def build_975():
 
 
 # =================================================================================================
-# 7. MAP 976 — THE UNFILED VAULT (64x64, TS 60, :FACTORY, Unbypassable 3-Chamber Stronghold!)
+# 7. MAP 976 - THE UNFILED VAULT (64x64, TS 60, :FACTORY, Unbypassable 3-Chamber Stronghold!)
 # =================================================================================================
 def build_976():
     W, H = 64, 64
@@ -1472,13 +1475,13 @@ def build_976():
         })
 
     E.append(_npc('Vault Captain Callum', 'trainer_WARDGUARD', (35, 58), [
-        "Callum: You made it past the blast-door? Welcome to the Unfiled Vault—three chambers deep, and Arch-Auditor Rowe holds the Containment Core up north."
+        "Callum: You made it past the blast-door? Welcome to the Unfiled Vault - three chambers deep, and Arch-Auditor Falk holds the Containment Core up north."
     ]))
     E.append(_npc('Vault Engineer Alaric', 'trainer_FOREMAN', (21, 46), [
         "Alaric: Chamber 1 runs on paired Resonance switches. Step on the west or east pad to drop the blue conduit barrier."
     ]))
     E.append(_npc('RB Dr. Solis (Vault Console)', 'SOLIS', (35, 11), [
-        "\\pf[SOLIS,neutral]Dr. Solis: This is Rowe's Unfiled Core—the prototype cradle for his synthetic Nineteenth Plate. The glowing mirror tear on the west dais opens straight into Antumbra's Distortion Core."
+        "\\pf[SOLIS,neutral]Dr. Solis: This is Falk's Unfiled Core - the prototype cradle for his synthetic Nineteenth Plate. The glowing mirror tear on the west dais opens straight into Antumbra's Distortion Core."
     ]))
     E.append({
         'type': 'event', 'name': 'Vault Entry Brazier', 'at': [28, 58],
@@ -1487,7 +1490,7 @@ def build_976():
         )}]}],
     })
     E.append(RR._sign('Vault Chamber 2 Plaque', [31, 33],
-                      'NULL-SHIELD CONSOLE — Synchronize all four resonance beacons to open the Containment Core bulkhead.'))
+                      'NULL-SHIELD CONSOLE - Synchronize all four resonance beacons to open the Containment Core bulkhead.'))
     E.append(RR._visible_item([14, 49], 'ASSAULTVEST', 'Item Vault Assault Vest'))
     E.append(RR._visible_item([48, 26], 'MASTERBALL', 'Item Vault Continuity Master Ball'))
     E.append(RR._hidden_item([40, 10], 'PPMAX', 'Hidden Vault PP Max'))
@@ -1523,7 +1526,7 @@ def build_976():
 
     spec = {
         'id': 976, 'name': 'The Unfiled Vault', 'parent': 974,
-        'bgm': 'Dungeon - Vault', 'field': 'FACTORY', 'panorama': 'pf_pano_clockwork_depths',
+        'bgm': 'Dungeon - Deep', 'field': 'FACTORY', 'panorama': 'pf_pano_clockwork_depths',
         'metadata': {'ShowArea': True, 'MapPosition': [0, 31, 15]},
         'biome': 'interior', 'tileset': TID_LUMEN, 'events': E,
     }
@@ -1533,7 +1536,7 @@ def build_976():
 
 
 # =================================================================================================
-# 8. MAP 977 — THE NINETEENTH DAIS (52x52, TS 60, :PRISM_ARENA, All 18/18 Obelisks + Core + 19th Spire!)
+# 8. MAP 977 - THE NINETEENTH DAIS (52x52, TS 60, :PRISM_ARENA, All 18/18 Obelisks + Core + 19th Spire!)
 # =================================================================================================
 def build_977():
     W, H = 52, 52
@@ -1581,7 +1584,7 @@ def build_977():
             elif m.ht[y, x] == 2 and not m.cliff[y, x] and not is_stair(x, y):
                 m.L[0, y, x] = plaza_t[(x + y) % 2]
 
-    # Monumental Convergence Altar Centerpiece (THE ONLY map using lm_sun — 100% UNOBSTRUCTED golden sunburst mosaic!)
+    # Monumental Convergence Altar Centerpiece (THE ONLY map using lm_sun - 100% UNOBSTRUCTED golden sunburst mosaic!)
     _paint_inlay_rect(m, 19, 18, 33, 32)
     _paint_inlay_rect(m, 22, 21, 30, 29)
     PS._stamp_into(m, W, H, 'lm_sun', 24, 23, solid=False, copy_l0=True)
@@ -1593,7 +1596,7 @@ def build_977():
     PS._stamp_into(m, W, H, 'lm_pylon', 19, 23, solid=True, top_rows=2)
     PS._stamp_into(m, W, H, 'lm_pylon', 32, 23, solid=True, top_rows=2)
 
-    # Rowe's Towering SYMMETRICAL FRACTURED 19TH NULL-OBELISK at North Crescent (centered cleanly on x=25..26!)
+    # Falk's Towering SYMMETRICAL FRACTURED 19TH NULL-OBELISK at North Crescent (centered cleanly on x=25..26!)
     PS._stamp_into(m, W, H, 'lm_pylon_off', 25, 14, solid=True, top_rows=2)       # x=25..26, y=14..17 dead-center!
     PS._stamp_into(m, W, H, 'lm_cradle_cracked', 23, 17, solid=True, top_rows=1)  # Symmetric West fractured cradle
     PS._stamp_into(m, W, H, 'lm_cradle_cracked', 28, 17, solid=True, top_rows=1)  # Symmetric East fractured cradle
@@ -1608,7 +1611,7 @@ def build_977():
     ]
     obelisk_coords = []
     used_ob = set()
-    # Sweep cleanly from 124 deg (SW) clockwise round North to 416 deg (SE) — completely clear of south stair & cliffs!
+    # Sweep cleanly from 124 deg (SW) clockwise round North to 416 deg (SE) - completely clear of south stair & cliffs!
     for i in range(18):
         ang_deg = 124.0 + (292.0 * i / 17.0)
         rad = math.radians(ang_deg)
@@ -1638,16 +1641,19 @@ def build_977():
 
     Lr = RC.resolve(m.L, TID_LUMEN)
     RR._fix_autotiles_single_layer(Lr)
+    # REVIEW 24 #4: Block all empty sky-abyss cells with TS60 transparent impassable tile 505 (0 walkable void!)
+    abyss_mask = (m.ht == 0) & (~m.cliff)
+    Lr[1][abyss_mask] = 505
 
     E = []
     E += _warp_strip('South Sky-Bridge to Starfall Observatory', [(x, 51) for x in range(24, 29)], 975, 36, 5, 'down')
 
     for idx, (ox, oy, pname) in enumerate(obelisk_coords, 1):
         E.append(RR._sign(f'Obelisk {idx:02d} ({pname})', [ox, oy],
-                          f'PLATE OBELISK {idx} — {pname}. Standing bright and unchained above Velmora\'s open sea.'))
+                          f'PLATE OBELISK {idx} - {pname}. Standing bright and unchained above Velmora\'s open sea.'))
 
     E.append(RR._sign('The Fractured Nineteenth Obelisk', [26, 18],
-                      'THE NINETEENTH OBELISK — Arch-Auditor Rowe\'s synthetic Null-Crown pylon, built to damp all Plate resonance into silence.'))
+                      'THE NINETEENTH OBELISK - Arch-Auditor Falk\'s synthetic Null-Crown pylon, built to damp all Plate resonance into silence.'))
 
     arceus_dais_rb = (
         'if $game_switches[294]\n'
@@ -1655,13 +1661,13 @@ def build_977():
         'elsif !$game_switches[160]\n'
         '  pbMessage(_INTL("An empty marble ring floats above the clouds. Eighteen Plate obelisks wait quietly for a Champion who has crossed the Festival."))\n'
         'else\n'
-        '  pbMessage(_INTL("Light gathers around the Convergence Core—not chained, not summoned by ledger, but answering freely."))\n'
-        '  if pbConfirmMessage(_INTL("Step before the Convergence Altar and meet Arceus (Lv. 100, :PRISM_ARENA)?"))\n'
+        '  pbMessage(_INTL("Light gathers around the Convergence Core - not chained, not summoned by ledger, but answering freely."))\n'
+        '  if pbConfirmMessage(_INTL("Step before the Convergence Altar?"))\n'
         '    if defined?(Prismfall::EventMons) && Prismfall::EventMons.exists?(:PG_ARCEUS)\n'
         '      res = Prismfall::EventMons.battle(:PG_ARCEUS)\n'
         '      $game_switches[294] = true if [:caught, :joined, :won].include?(res)\n'
         '    else\n'
-        '      pbMessage(_INTL("The radiant crest shimmers—awaiting the final Convergence registry."))\n'
+        '      pbMessage(_INTL("The radiant crest shimmers - awaiting the final Convergence registry."))\n'
         '    end\n'
         '  end\n'
         'end'
@@ -1736,7 +1742,18 @@ def patch_ferry_links():
     SL.patch('900_hallow_strait.yaml', 900, [
         _script_npc('RB Captain Astrid (Outer Shatter Skiff)', 'trainer_CAPTAIN_ASTRID', (24, 47), astrid_900_rb, 'up'),
     ], tag='outer_shatter_ferry')
-    print("Patched post-game Outer Shatter ferry links onto 100 Ferrow's Landing & 900 Hallow Strait.")
+    # REVIEW 24 #8: Add return Distortion Tear on 910 Antumbra Distortion Core -> 976 Unfiled Vault
+    p910 = os.path.join(ROOT, 'specs', '910_antumbra_distortion_core.yaml')
+    with open(p910, 'r', encoding='utf-8') as f:
+        s910 = yaml.safe_load(f)
+    s910['events'] = [e for e in (s910.get('events') or []) if e.get('name') != 'Distortion Tear to Unfiled Vault']
+    s910['events'].append({
+        'type': 'warp', 'name': 'Distortion Tear to Unfiled Vault', 'at': [21, 39],
+        'to': {'map': 976, 'x': 22, 'y': 11, 'dir': 'down'}, 'se': 'Anim/Silverwind',
+    })
+    with open(p910, 'w', encoding='utf-8') as f:
+        yaml.safe_dump(s910, f, sort_keys=False, allow_unicode=True)
+    print("Patched post-game Outer Shatter ferry links onto 100, 900 & 910 return tear.")
 
 
 def _render_with_panorama(m2, mid):
@@ -1833,7 +1850,7 @@ def compile_and_render_qa(targets):
 
 
 def main():
-    print('=== Building Outer Shatter Post-Game Region (970-977) — v2 Craft Overhaul ===')
+    print('=== Building Outer Shatter Post-Game Region (970-977) - v2 Craft Overhaul ===')
     build_970()
     build_971()
     build_972()
@@ -1843,7 +1860,7 @@ def main():
     build_976()
     build_977()
     patch_ferry_links()
-    compile_and_render_qa({100, 900, 970, 971, 972, 973, 974, 975, 976, 977})
+    compile_and_render_qa({100, 900, 910, 970, 971, 972, 973, 974, 975, 976, 977})
     print('=== Outer Shatter v2 Build Complete! ===')
 
 

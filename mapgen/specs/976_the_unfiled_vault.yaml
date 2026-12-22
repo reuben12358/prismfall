@@ -2,7 +2,7 @@
 id: 976
 name: The Unfiled Vault
 parent: 974
-bgm: Dungeon - Vault
+bgm: Dungeon - Deep
 field: FACTORY
 panorama: pf_pano_clockwork_depths
 metadata:
@@ -350,7 +350,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {text: 'Callum: You made it past the blast-door? Welcome to the Unfiled Vault—three chambers deep, and Arch-Auditor Rowe holds the Containment Core up north.'}
+    - {text: 'Callum: You made it past the blast-door? Welcome to the Unfiled Vault - three chambers deep, and Arch-Auditor Falk holds the Containment Core up north.'}
 - type: event
   name: Vault Engineer Alaric
   at: [21, 46]
@@ -368,8 +368,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {text: '\pf[SOLIS,neutral]Dr. Solis: This is Rowe''s Unfiled Core—the prototype cradle for his synthetic Nineteenth Plate. The glowing mirror tear on the west
-        dais opens straight into Antumbra''s Distortion Core.'}
+    - {text: '\pf[SOLIS,neutral]Dr. Solis: This is Falk''s Unfiled Core - the prototype cradle for his synthetic Nineteenth Plate. The glowing mirror tear on the
+        west dais opens straight into Antumbra''s Distortion Core.'}
 - type: event
   name: Vault Entry Brazier
   at: [28, 58]
@@ -383,7 +383,7 @@ events:
   name: Vault Chamber 2 Plaque
   at: [31, 33]
   post: false
-  text: NULL-SHIELD CONSOLE — Synchronize all four resonance beacons to open the Containment Core bulkhead.
+  text: NULL-SHIELD CONSOLE - Synchronize all four resonance beacons to open the Containment Core bulkhead.
 - type: item
   name: Item Vault Assault Vest
   at: [14, 49]

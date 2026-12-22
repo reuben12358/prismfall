@@ -2,13 +2,12 @@
 id: 972
 name: Tide-Vault Shoals
 parent: 970
-bgm: Route - Saltwind
+bgm: Route - Borderlands
 field: WATER_SURFACE
 panorama: pf_pano_ocean_horizon
 metadata:
   ShowArea: true
   Outdoor: true
-  DiveMap: 901
   MapPosition: [0, 33, 18]
 biome: city
 tileset: 55
@@ -36,37 +35,37 @@ events:
 - type: warp
   name: North Shoal to Driftwood Bastion 1
   at: [41, 0]
-  to: {map: 973, x: 53, y: 47, dir: up}
+  to: {map: 973, x: 53, y: 53, dir: up}
   se: Door enter
 - type: warp
   name: North Shoal to Driftwood Bastion 2
   at: [42, 0]
-  to: {map: 973, x: 53, y: 47, dir: up}
+  to: {map: 973, x: 53, y: 53, dir: up}
   se: Door enter
 - type: warp
   name: North Shoal to Driftwood Bastion 3
   at: [43, 0]
-  to: {map: 973, x: 53, y: 47, dir: up}
+  to: {map: 973, x: 53, y: 53, dir: up}
   se: Door enter
 - type: warp
   name: North Shoal to Driftwood Bastion 4
   at: [44, 0]
-  to: {map: 973, x: 53, y: 47, dir: up}
+  to: {map: 973, x: 53, y: 53, dir: up}
   se: Door enter
 - type: warp
   name: North Shoal to Driftwood Bastion 5
   at: [45, 0]
-  to: {map: 973, x: 53, y: 47, dir: up}
+  to: {map: 973, x: 53, y: 53, dir: up}
   se: Door enter
 - type: warp
   name: North Shoal to Driftwood Bastion 6
   at: [46, 0]
-  to: {map: 973, x: 53, y: 47, dir: up}
+  to: {map: 973, x: 53, y: 53, dir: up}
   se: Door enter
 - type: warp
   name: North Shoal to Driftwood Bastion 7
   at: [47, 0]
-  to: {map: 973, x: 53, y: 47, dir: up}
+  to: {map: 973, x: 53, y: 53, dir: up}
   se: Door enter
 - type: event
   name: Reef Angler Ahab
@@ -85,7 +84,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {text: 'Ondine: Quorum hydro-scouts dropped siphon buoys around the coral overlook. Envoy Soren''s cutter was anchored east of here an hour ago.'}
+    - {text: 'Ondine: Quorum hydro-scouts dropped siphon buoys around the coral overlook. Envoy Kellen''s cutter was anchored east of here an hour ago.'}
 - type: event
   name: Shoal Camp Brazier
   at: [10, 24]
@@ -99,7 +98,7 @@ events:
   name: Coral Shrine Tablet
   at: [32, 21]
   post: false
-  text: TIDE-VAULT SANCTUARY — "Where warm shoal meets cold trench, the sea remembers every wing that crossed it."
+  text: TIDE-VAULT SANCTUARY - "Where warm shoal meets cold trench, the sea remembers every wing that crossed it."
 - type: item
   name: Item Shoals Mystic Water
   at: [64, 30]

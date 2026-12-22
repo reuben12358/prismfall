@@ -2,13 +2,13 @@
 id: 970
 name: Breakwater Reach
 parent: 900
-bgm: Town - Saltmere
+bgm: Route - Borderlands
 field: BEACH
 panorama: pf_pano_ocean_horizon
 metadata:
   ShowArea: true
   Outdoor: true
-  HealingSpot: [970, 44, 18]
+  HealingSpot: [970, 43, 18]
   MapPosition: [0, 32, 18]
 biome: city
 tileset: 55
@@ -85,8 +85,8 @@ events:
         \ Shatter.\"))\nch = pbMessage(_INTL(\"Where shall I steer the fast-ferry?\"), [\n  _INTL(\"Ferrow's Landing Pier (Mainland)\"),\n  _INTL(\"Hallow Strait\
         \ (Archipelago)\"),\n  _INTL(\"Stay at Breakwater Reach\")\n], 3)\nif ch == 0\n  pbSEPlay(\"Door exit\", 80, 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id\
         \ = 100; $game_temp.player_new_x = 34; $game_temp.player_new_y = 46; $game_temp.player_new_direction = 8; $scene.transfer_player\n  end\nelsif ch == 1\n \
-        \ pbSEPlay(\"Door enter\", 80, 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 900; $game_temp.player_new_x = 24; $game_temp.player_new_y\
-        \ = 47; $game_temp.player_new_direction = 8; $scene.transfer_player\n  end\nend"}
+        \ pbSEPlay(\"Door enter\", 80, 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 900; $game_temp.player_new_x = 23; $game_temp.player_new_y\
+        \ = 47; $game_temp.player_new_direction = 6; $scene.transfer_player\n  end\nend"}
 - type: warp
   name: Ferry Gangplank to Ferrows Landing
   at: [32, 46]
@@ -146,12 +146,12 @@ events:
   name: Breakwater Reach Town Sign
   at: [28, 37]
   post: false
-  text: BREAKWATER REACH — Outer Shatter Harbor · ↑ Shatterglass Causeway · → Tide-Vault Shoals
+  text: BREAKWATER REACH - Outer Shatter Harbor · ↑ Shatterglass Causeway · → Tide-Vault Shoals
 - type: sign
   name: Quorum Wreckage Plaque
   at: [49, 27]
   post: false
-  text: BLOCKADE WRECKAGE — Brass plates stamped "CONTINUITY AUDIT — UNFILED PROTOCOL" lie scorched across the reef.
+  text: BLOCKADE WRECKAGE - Brass plates stamped "CONTINUITY AUDIT - UNFILED PROTOCOL" lie scorched across the reef.
 - type: item
   name: Item Breakwater Max Revive
   at: [10, 35]

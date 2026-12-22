@@ -2,7 +2,7 @@
 id: 975
 name: Starfall Observatory
 parent: 973
-bgm: Route - Lucent
+bgm: Route - Zenith
 field: STARLIGHT
 panorama: pf_pano_cloudsea
 metadata:
@@ -264,7 +264,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {text: 'Orion: Space, time, and paradox rifts all bend over this astrolabe. Envoy Lyra waited right here beneath the stars.'}
+    - {text: 'Orion: Space, time, and paradox rifts all bend over this astrolabe. Envoy Mireya waited right here beneath the stars.'}
 - type: event
   name: Observatory Hearth Brazier
   at: [42, 45]
@@ -278,7 +278,7 @@ events:
   name: Starfall Observatory Plaque
   at: [31, 50]
   post: false
-  text: STARFALL OBSERVATORY — ↑ The Nineteenth Dais (Align 3 Starlight Lenses) · ↓ Driftwood Bastion
+  text: STARFALL OBSERVATORY - ↑ The Nineteenth Dais (Align 3 Starlight Lenses) · ↓ Driftwood Bastion
 - type: item
   name: Item Starfall Star Piece
   at: [14, 31]

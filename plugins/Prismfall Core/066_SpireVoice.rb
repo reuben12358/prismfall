@@ -27,7 +27,7 @@ return unless defined?(Prismfall::Spire) && Prismfall::Spire.respond_to?(:voice)
   :need_team =>
     "You'll need at least {1} eligible Pokémon on your roster to enter this ring.",
   :battle =>
-    "Bout {1} of {2}: Challenger {3} steps onto the Spire floor!",
+    "Bout {1} of {2}: {3} steps onto the Spire floor!",
   :warden =>
     "Bout {1} of {2}: The glass lift chimes. Warden {3} awaits atop the Spire!",
   :set_cleared =>

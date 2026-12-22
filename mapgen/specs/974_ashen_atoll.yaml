@@ -247,7 +247,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {text: 'Calder: Quorum demolition crews locked the north blast-door behind three geothermal valves—East shelf, South basin, and West thermal shrine.'}
+    - {text: 'Calder: Quorum demolition crews locked the north blast-door behind three geothermal valves - East shelf, South basin, and West thermal shrine.'}
 - type: event
   name: Atoll Ace Ignis
   at: [24, 40]
@@ -256,7 +256,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {text: 'Ignis: Arch-Auditor Rowe stood right atop that central obsidian bridge ten minutes ago, calm as a bank clerk while lava boiled beneath him.'}
+    - {text: 'Ignis: Arch-Auditor Falk stood right atop that central obsidian bridge ten minutes ago, calm as a bank clerk while lava boiled beneath him.'}
 - type: event
   name: Atoll Obsidian Brazier
   at: [59, 24]
@@ -270,12 +270,12 @@ events:
   name: Ashen Atoll Signpost
   at: [70, 25]
   post: false
-  text: ASHEN ATOLL — Geothermal Caldera · ↑ The Unfiled Vault (Vent 3 Valves) · → Driftwood Bastion
+  text: ASHEN ATOLL - Geothermal Caldera · ↑ The Unfiled Vault (Vent 3 Valves) · → Driftwood Bastion
 - type: sign
   name: Thermal Shrine Tablet
   at: [12, 18]
   post: false
-  text: CALDERA THERMAL SHRINE — "Beads of ancient envy and steam-forged iron slumber beneath the black sand."
+  text: CALDERA THERMAL SHRINE - "Beads of ancient envy and steam-forged iron slumber beneath the black sand."
 - type: item
   name: Item Atoll Charcoal
   at: [16, 40]

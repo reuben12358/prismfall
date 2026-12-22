@@ -179,7 +179,7 @@ events:
     move: fixed
     commands:
     - {script: "pbMessage(_INTL(\"Bastion Quartermaster: Competitive provisions for Outer Shatter Champions!\"))\npbPokemonMart([\n  :FULLRESTORE, :MAXPOTION, :MAXREVIVE,\
-        \ :MAXELIXIR, :ULTRABALL, :DUSKBALL, :QUICKBALL,\n  :BOTTLECAP, :ABILITYCAPSULE, :CHOICEBAND, :CHOICESPECS, :CHOICESCARF, :FOCUSSASH, :HEAVYDUTYBOOTS\n])"}
+        \ :MAXELIXIR, :ULTRABALL, :DUSKBALL, :QUICKBALL,\n  :RARECANDY, :ABILITYCAPSULE, :CHOICEBAND, :CHOICESPECS, :CHOICESCARF, :FOCUSSASH, :HEAVYDUTYBOOTS\n])"}
 - type: event
   name: Bastion Move Scholar
   at: [36, 38]
@@ -193,16 +193,16 @@ events:
   name: Driftwood Bastion Town Sign
   at: [31, 45]
   post: false
-  text: DRIFTWOOD BASTION — Outer Shatter Capital · ↑ Starfall Observatory · ← Ashen Atoll · ↙ Shatterglass · ↘ Tide-Vault
+  text: DRIFTWOOD BASTION - Outer Shatter Capital · ↑ Starfall Observatory · ← Ashen Atoll · ↙ Shatterglass · ↘ Tide-Vault
 - type: sign
   name: Prism Pavilion Plaque
   at: [29, 20]
   post: false
-  text: THE PRISM PAVILION — Grand Outer Battle Facility (Linked to Concordance Spire BP Ledger)
+  text: THE PRISM PAVILION - Grand Outer Battle Facility (Linked to Concordance Spire BP Ledger)
 - type: item
-  name: Item Bastion Bottle Cap
+  name: Item Bastion PP Max
   at: [15, 20]
-  item: BOTTLECAP
+  item: PPMAX
   hidden: false
 - type: item
   name: Item Bastion PP Max

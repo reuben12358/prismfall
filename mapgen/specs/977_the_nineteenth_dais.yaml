@@ -41,97 +41,97 @@ events:
   name: Obelisk 01 (Flame Plate)
   at: [17, 38]
   post: false
-  text: PLATE OBELISK 1 — Flame Plate. Standing bright and unchained above Velmora's open sea.
+  text: PLATE OBELISK 1 - Flame Plate. Standing bright and unchained above Velmora's open sea.
 - type: sign
   name: Obelisk 02 (Splash Plate)
   at: [14, 35]
   post: false
-  text: PLATE OBELISK 2 — Splash Plate. Standing bright and unchained above Velmora's open sea.
+  text: PLATE OBELISK 2 - Splash Plate. Standing bright and unchained above Velmora's open sea.
 - type: sign
   name: Obelisk 03 (Zap Plate)
   at: [12, 31]
   post: false
-  text: PLATE OBELISK 3 — Zap Plate. Standing bright and unchained above Velmora's open sea.
+  text: PLATE OBELISK 3 - Zap Plate. Standing bright and unchained above Velmora's open sea.
 - type: sign
   name: Obelisk 04 (Meadow Plate)
   at: [11, 26]
   post: false
-  text: PLATE OBELISK 4 — Meadow Plate. Standing bright and unchained above Velmora's open sea.
+  text: PLATE OBELISK 4 - Meadow Plate. Standing bright and unchained above Velmora's open sea.
 - type: sign
   name: Obelisk 05 (Icicle Plate)
   at: [11, 22]
   post: false
-  text: PLATE OBELISK 5 — Icicle Plate. Standing bright and unchained above Velmora's open sea.
+  text: PLATE OBELISK 5 - Icicle Plate. Standing bright and unchained above Velmora's open sea.
 - type: sign
   name: Obelisk 06 (Fist Plate)
   at: [13, 17]
   post: false
-  text: PLATE OBELISK 6 — Fist Plate. Standing bright and unchained above Velmora's open sea.
+  text: PLATE OBELISK 6 - Fist Plate. Standing bright and unchained above Velmora's open sea.
 - type: sign
   name: Obelisk 07 (Toxic Plate)
   at: [16, 14]
   post: false
-  text: PLATE OBELISK 7 — Toxic Plate. Standing bright and unchained above Velmora's open sea.
+  text: PLATE OBELISK 7 - Toxic Plate. Standing bright and unchained above Velmora's open sea.
 - type: sign
   name: Obelisk 08 (Earth Plate)
   at: [19, 11]
   post: false
-  text: PLATE OBELISK 8 — Earth Plate. Standing bright and unchained above Velmora's open sea.
+  text: PLATE OBELISK 8 - Earth Plate. Standing bright and unchained above Velmora's open sea.
 - type: sign
   name: Obelisk 09 (Sky Plate)
   at: [24, 10]
   post: false
-  text: PLATE OBELISK 9 — Sky Plate. Standing bright and unchained above Velmora's open sea.
+  text: PLATE OBELISK 9 - Sky Plate. Standing bright and unchained above Velmora's open sea.
 - type: sign
   name: Obelisk 10 (Mind Plate)
   at: [28, 10]
   post: false
-  text: PLATE OBELISK 10 — Mind Plate. Standing bright and unchained above Velmora's open sea.
+  text: PLATE OBELISK 10 - Mind Plate. Standing bright and unchained above Velmora's open sea.
 - type: sign
   name: Obelisk 11 (Insect Plate)
   at: [33, 11]
   post: false
-  text: PLATE OBELISK 11 — Insect Plate. Standing bright and unchained above Velmora's open sea.
+  text: PLATE OBELISK 11 - Insect Plate. Standing bright and unchained above Velmora's open sea.
 - type: sign
   name: Obelisk 12 (Stone Plate)
   at: [36, 14]
   post: false
-  text: PLATE OBELISK 12 — Stone Plate. Standing bright and unchained above Velmora's open sea.
+  text: PLATE OBELISK 12 - Stone Plate. Standing bright and unchained above Velmora's open sea.
 - type: sign
   name: Obelisk 13 (Spooky Plate)
   at: [39, 17]
   post: false
-  text: PLATE OBELISK 13 — Spooky Plate. Standing bright and unchained above Velmora's open sea.
+  text: PLATE OBELISK 13 - Spooky Plate. Standing bright and unchained above Velmora's open sea.
 - type: sign
   name: Obelisk 14 (Draco Plate)
   at: [41, 22]
   post: false
-  text: PLATE OBELISK 14 — Draco Plate. Standing bright and unchained above Velmora's open sea.
+  text: PLATE OBELISK 14 - Draco Plate. Standing bright and unchained above Velmora's open sea.
 - type: sign
   name: Obelisk 15 (Dread Plate)
   at: [41, 26]
   post: false
-  text: PLATE OBELISK 15 — Dread Plate. Standing bright and unchained above Velmora's open sea.
+  text: PLATE OBELISK 15 - Dread Plate. Standing bright and unchained above Velmora's open sea.
 - type: sign
   name: Obelisk 16 (Iron Plate)
   at: [40, 31]
   post: false
-  text: PLATE OBELISK 16 — Iron Plate. Standing bright and unchained above Velmora's open sea.
+  text: PLATE OBELISK 16 - Iron Plate. Standing bright and unchained above Velmora's open sea.
 - type: sign
   name: Obelisk 17 (Pixie Plate)
   at: [38, 35]
   post: false
-  text: PLATE OBELISK 17 — Pixie Plate. Standing bright and unchained above Velmora's open sea.
+  text: PLATE OBELISK 17 - Pixie Plate. Standing bright and unchained above Velmora's open sea.
 - type: sign
   name: Obelisk 18 (Blank Plate)
   at: [35, 38]
   post: false
-  text: PLATE OBELISK 18 — Blank Plate. Standing bright and unchained above Velmora's open sea.
+  text: PLATE OBELISK 18 - Blank Plate. Standing bright and unchained above Velmora's open sea.
 - type: sign
   name: The Fractured Nineteenth Obelisk
   at: [26, 18]
   post: false
-  text: THE NINETEENTH OBELISK — Arch-Auditor Rowe's synthetic Null-Crown pylon, built to damp all Plate resonance into silence.
+  text: THE NINETEENTH OBELISK - Arch-Auditor Falk's synthetic Null-Crown pylon, built to damp all Plate resonance into silence.
 - type: event
   name: The Convergence Altar
   at: [26, 25]
@@ -143,10 +143,10 @@ events:
     commands:
     - {script: "if $game_switches[294]\n  pbMessage(_INTL(\"Warm, unchained light washes across The Nineteenth Dais. All eighteen Plates hum in harmony with the open\
         \ sea.\"))\nelsif !$game_switches[160]\n  pbMessage(_INTL(\"An empty marble ring floats above the clouds. Eighteen Plate obelisks wait quietly for a Champion\
-        \ who has crossed the Festival.\"))\nelse\n  pbMessage(_INTL(\"Light gathers around the Convergence Core—not chained, not summoned by ledger, but answering\
-        \ freely.\"))\n  if pbConfirmMessage(_INTL(\"Step before the Convergence Altar and meet Arceus (Lv. 100, :PRISM_ARENA)?\"))\n    if defined?(Prismfall::EventMons)\
-        \ && Prismfall::EventMons.exists?(:PG_ARCEUS)\n      res = Prismfall::EventMons.battle(:PG_ARCEUS)\n      $game_switches[294] = true if [:caught, :joined,\
-        \ :won].include?(res)\n    else\n      pbMessage(_INTL(\"The radiant crest shimmers—awaiting the final Convergence registry.\"))\n    end\n  end\nend"}
+        \ who has crossed the Festival.\"))\nelse\n  pbMessage(_INTL(\"Light gathers around the Convergence Core - not chained, not summoned by ledger, but answering\
+        \ freely.\"))\n  if pbConfirmMessage(_INTL(\"Step before the Convergence Altar?\"))\n    if defined?(Prismfall::EventMons) && Prismfall::EventMons.exists?(:PG_ARCEUS)\n\
+        \      res = Prismfall::EventMons.battle(:PG_ARCEUS)\n      $game_switches[294] = true if [:caught, :joined, :won].include?(res)\n    else\n      pbMessage(_INTL(\"\
+        The radiant crest shimmers - awaiting the final Convergence registry.\"))\n    end\n  end\nend"}
 - type: event
   name: RB Champion Harlan (Dais Watch)
   at: [28, 45]

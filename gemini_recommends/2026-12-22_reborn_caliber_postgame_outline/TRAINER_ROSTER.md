@@ -19,7 +19,7 @@
 > **Conventions:**
 > - **Order** is global `01..96` and per-episode `E.S.N`.
 > - **Map** uses live map IDs (`491`, `524`, etc.) and the approved Outer Shatter IDs (`970–977`).
-> - **Suggested Lv** scales cleanly from **Lv 83** (Ep 1.1) up to **Lv 98** (Ep 9.2), leaving **Lv 100** for Rowe #20 and `:PG_ARCEUS`.
+> - **Suggested Lv** scales cleanly from **Lv 83** (Ep 1.1) up to **Lv 98** (Ep 9.2), leaving **Lv 100** for Falk #20 and `:PG_ARCEUS`.
 > - All 96 names are fresh, lore-grounded Velmora/Quorum names (except the 5 named Rev 2.1 Champion Defence challengers in Ep 9.1).
 
 ### Episode 1 — The Open Harbor (`10` Trainers · Lv 83–85)
@@ -28,10 +28,10 @@
 | :-: | :-: | :--- | :--- | :--- | :---: | :--- | :-: | :--- |
 | 01 | 1.1 | `491` Crownhaven Opera | `OCTAVE_SINGER` | Mireille | Singles | `:GRAND_STAGE` | 83 | Sound/Perish-tempo opener (Primarina, Skeledirge, Altaria, Noivern) |
 | 02 | 1.1 | `491` Crownhaven Opera | `BEAUTY` | Seraphine | Singles | `:GRAND_STAGE` | 83 | Spotlight Fairy/Normal chorus (Sylveon, Cinccino, Gardevoir, Pyroar) |
-| 03 | 1.2 | `524` Gossamer Wood | `POKEMONRANGER_M` | Alder | Singles | `:FAIRY_TALE` | 84 | Canopy Bug/Grass scout (Leavanny, Yanmega, Trevenant, Heracross) |
+| 03 | 1.2 | `524` Gossamer Wood | `POKEMONRANGER_M` | Cedric | Singles | `:FAIRY_TALE` | 84 | Canopy Bug/Grass scout (Leavanny, Yanmega, Trevenant, Heracross) |
 | 04 | 1.2 | `527` Lacecliff Walk | `POKEMONRANGER_F` | Linnea | Singles | `:BEACH` | 84 | Cliffside Flying/Grass patrol (Kilowattrel, Tropius, Roserade, Floatzel) |
 | 05 | 1.2 | `540` Thistledown Lea | `AROMALADY` | Briar | Singles | `:FLOWER_GARDEN` | 84 | Sun-petal Fairy/Grass ward (Lilligant, Florges, Torkoal, Venusaur) |
-| 06 | 1.4 | `420` Underveil | `MOON_BROKER` | Vane | Singles | `:NEW_MOON` | 84 | Contraband Dark/Poison pivot (Honchkrow, Skuntank, Zoroark, Overqwil) |
+| 06 | 1.4 | `420` Underveil | `MOON_BROKER` | Kovacs | Singles | `:NEW_MOON` | 84 | Contraband Dark/Poison pivot (Honchkrow, Skuntank, Zoroark, Overqwil) |
 | 07 | 1.4 | `844` Lightless Deep | `LAMP_RUNNER` | Cinder | Singles | `:NEW_MOON` | 85 | Lantern Fire/Ghost courier (Chandelure, Lampent-line/Ceruledge, Sableye, Houndoom) |
 | 08 | 1.5 | `970` Breakwater Reach | `SAILOR` | Torvald | Singles | `:BEACH` | 85 | Quorum harbor deckhand (Poliwrath, Barraskewda, Kingdra, Pelipper) |
 | 09 | 1.5 | `970` Breakwater Reach | `HARPOONER` | Brigg | Singles | `:BEACH` | 85 | Siphon-skiff lancer (Dhelmise, Clawitzer, Sharpedo, Dragalge) |
@@ -48,7 +48,7 @@
 | 15 | 2.2 | `240` Cogsworth Core | `SCIENTIST` | Dr. Valeska | Singles | `:FACTORY` | 86 | Quorum vault metallurgist (Klinklang, Porygon-Z, Metagross, Revavroom) |
 | 16 | 2.3 | `606` Static Tunnels | `ROCKER` | Voltair | Singles | `:NEON_GRID` | 86 | High-voltage surge runner (Electivire, Toxtricity, Jolteon, Pawmot) |
 | 17 | 2.3 | `864` Wyrmscar Rift | `WYRM_RIDER` | Draven | Singles | `:DRAGONS_DEN` | 87 | Rift-edge Dragon tamer (Haxorus, Tyrantrum, Flygon, Druddigon) |
-| 18 | 2.5 | `971` Shatterglass Causeway | `COOLTRAINER_M` | Lucian | Singles | `:GLASS_DUNES` | 86 | Sea-glass sweeper (Garchomp, Lucario, Volcarona, Weavile) |
+| 18 | 2.5 | `971` Shatterglass Causeway | `COOLTRAINER_M` | Caelum | Singles | `:GLASS_DUNES` | 86 | Sea-glass sweeper (Garchomp, Lucario, Volcarona, Weavile) |
 | 19 | 2.5 | `971` Shatterglass Causeway | `COOLTRAINER_F` | Freya | Singles | `:GLASS_DUNES` | 86 | Prismatic mirror breaker (Milotic, Togekiss, Froslass, Gliscor) |
 | 20 | 2.5 | `971` Shatterglass Causeway | `BIRDKEEPER` | Halcyon | Singles | `:MOUNTAIN` | 87 | Gale-cliff Tailwind specialist (Corviknight, Staraptor, Braviary, Talonflame) |
 | 21 | 2.5 | `971` Shatterglass Causeway | `DIRECTORATE_RECON` | Mercer | Singles | `:GLASS_DUNES` | 87 | Causeway checkpoint auditor (Scizor, Hydreigon, Porygon2, Rotom-Wash) |
@@ -76,7 +76,7 @@
 | :-: | :-: | :--- | :--- | :--- | :---: | :--- | :-: | :--- |
 | 34 | 4.1 | `701` Hoarwood | `BIRDKEEPER` | Svala | Singles | `:FROZEN_LAKE` | 87 | Blizzard-gale falconer (Weavile, Corviknight, Noivern, Swanna, Gliscor) |
 | 35 | 4.1 | `746` Stormwatch Spire | `POKEMONRANGER_M` | Torin | Singles | `:STORMFRONT` | 88 | Lightning-shear spotter (Kilowattrel, Pelipper, Raichu, Staraptor) |
-| 36 | 4.1 | `664` Cinderhorn | `ASHKAAR_EMBER_RIDER` | Kael | Singles | `:VOLCANIC` | 88 | Thermal-updraft rider (Talonflame, Charizard, Mandibuzz, Volcarona) |
+| 36 | 4.1 | `664` Cinderhorn | `ASHKAAR_EMBER_RIDER` | Darion | Singles | `:VOLCANIC` | 88 | Thermal-updraft rider (Talonflame, Charizard, Mandibuzz, Volcarona) |
 | 37 | 4.2 | `900` Hallow Strait | `SAILOR` | Cormac | Singles | `:WATER_SURFACE` | 88 | Quorum siphon barge bosun (Wailord, Gyarados, Empoleon, Lanturn) |
 | 38 | 4.2 | `900` Hallow Strait | `HARPOONER` | Driskell | Singles | `:WATER_SURFACE` | 88 | Siphon-buoy gunner (Kingdra, Dragalge, Overqwil, Floatzel) |
 | 39 | 4.3 | `972` Tide-Vault Shoals | `SWIMMER_M` | Pelagios | Singles | `:WATER_SURFACE` | 88 | Reef current racer (Swampert, Barraskewda, Ludicolo, Lapras) |
@@ -89,12 +89,12 @@
 
 | # | Ep.Sec | Map | Trainer Class | Name | Format | Field | Suggested Lv | Archetype / Flavor |
 | :-: | :-: | :--- | :--- | :--- | :---: | :--- | :-: | :--- |
-| 44 | 5.1 | `383` Vane Hall | `CHANNELER` | Isolde | Singles | `:HOLLOW_CATHEDRAL` | 89 | Bell-tower medium (Mismagius, Dusknoir, Chandelure, Spiritomb) |
+| 44 | 5.1 | `383` Kovacs Hall | `CHANNELER` | Verena | Singles | `:HOLLOW_CATHEDRAL` | 89 | Bell-tower medium (Mismagius, Dusknoir, Chandelure, Spiritomb) |
 | 45 | 5.1 | `768` Dreaming Quarter | `PSYCHIC_M` | Morpheus | Singles | `:MINDSCAPE` | 89 | Lucid-dream Trick Room (Musharna, Slowking, Hatterene, Bronzong) |
 | 46 | 5.1 | `768` Dreaming Quarter | `PSYCHIC_F` | Hypatia | Singles | `:MINDSCAPE` | 90 | Dream-eater control (Gardevoir, Espeon, Gothitelle, Malamar) |
 | 47 | 5.3 | `860` Gloamwood | `AROMALADY` | Silene | Singles | `:FLOWER_GARDEN` | 90 | Moon-blossom keeper (Florges, Whimsicott, Tsareena, Comfey) |
 | 48 | 5.3 | `860` Gloamwood | `LADY` | Genevieve | Singles | `:FAIRY_TALE` | 90 | Ancient grove patron (Togekiss, Clefable, Ribombee, Rapidash-Galar) |
-| 49 | 5.3 | `860` Gloamwood | `POKEMONRANGER_F` | Sorrel | Singles | `:SILKWOOD` | 90 | Deep-canopy warden (Decidueye, Grimmsnarl, Volcarona, Trevenant) |
+| 49 | 5.3 | `860` Gloamwood | `POKEMONRANGER_F` | Orlaith | Singles | `:SILKWOOD` | 90 | Deep-canopy warden (Decidueye, Grimmsnarl, Volcarona, Trevenant) |
 | 50 | 5.4 | `420` Underveil | `MOON_BROKER` | Silks | Singles | `:NEW_MOON` | 90 | Midnight ring dealer (Weavile, Krookodile, Grimmsnarl, Sableye) |
 | 51 | 5.4 | `620` Mirefen | `EMBALMER` | Corvus | Singles | `:HOLLOW_CATHEDRAL` | 91 | Quiet-Ward shadow keeper (Cofagrigus, Gengar, Mimikyu, Drapion) |
 | 52 | 5.5 | `860` Gloamwood | `DIRECTORATE_RECON` | Halstead | Singles | `:NEW_MOON` | 91 | Quorum salvage scout (Kingambit, Hydreigon, Umbreon, Honchkrow) |
@@ -115,7 +115,7 @@
 | 62 | 6.6 | `974` Ashen Atoll | `COOLTRAINER_M` | Ignis | Singles | `:VOLCANIC` | 93 | Sun-caldera hyper-offense (Torkoal, Venusaur, Charizard, Ceruledge, Garchomp) |
 | 63 | 6.6 | `974` Ashen Atoll | `COOLTRAINER_F` | Sienna | Singles | `:ASHEN_WASTE` | 93 | Sand-magma wallbreaker (Tyranitar, Excadrill, Volcarona, Gastrodon, Glimmora) |
 | 64 | 6.6 | `974` Ashen Atoll | `ASHKAAR_OFFICER` | Commander Darian | Singles | `:VOLCANIC` | 94 | Mercenary Ashkaar defector (Arcanine-Hisui, Cinderace, Kingambit, Rhyperior, Salamence) |
-| 65 | 6.6 | `974` Ashen Atoll | `DIRECTORATE_RECON` | Rourke | Singles | `:VOLCANIC` | 94 | Rowe's personal obsidian bridge guard (Metagross, Rotom-Heat, Hydreigon, Ferrothorn, Swampert) |
+| 65 | 6.6 | `974` Ashen Atoll | `DIRECTORATE_RECON` | Rourke | Singles | `:VOLCANIC` | 94 | Falk's personal obsidian bridge guard (Metagross, Rotom-Heat, Hydreigon, Ferrothorn, Swampert) |
 
 ### Episode 7 — Truth, Ideals & Starfall (`11` Trainers · Lv 93–96)
 
@@ -128,7 +128,7 @@
 | 70 | 7.3 | `746` Stormwatch Roof | `ROCKER` | Hendrix | Singles | `:STORMFRONT` | 94 | Overclocked relay specialist (Toxtricity, Pawmot, Jolteon, Vikavolt, Raichu) |
 | 71 | 7.4 | `975` Starfall Observatory | `COOLTRAINER_M` | Orion | Singles | `:STARLIGHT` | 94 | Starlight offensive core (Dragonite, Clefable, Gengar, Volcarona, Lucario) |
 | 72 | 7.4 | `975` Starfall Observatory | `COOLTRAINER_F` | Astraea | Singles | `:RAINBOW` | 95 | Prism-beam sweeper (Togekiss, Milotic, Espeon, Primarina, Salamence) |
-| 73 | 7.4 | `975` Starfall Observatory | `PSYCHIC_F` | Selene | Singles | `:STARLIGHT` | 95 | Gravity/Cosmic Power specialist (Gardevoir, Reuniclus, Hatterene, Metagross, Umbreon) |
+| 73 | 7.4 | `975` Starfall Observatory | `PSYCHIC_F` | Riven | Singles | `:STARLIGHT` | 95 | Gravity/Cosmic Power specialist (Gardevoir, Reuniclus, Hatterene, Metagross, Umbreon) |
 | 74 | 7.4 | `975` Starfall Observatory | `WYRM_RIDER` | Draco | Singles | `:STARLIGHT` | 95 | High-altitude dragon lancer (Dragapult, Hydreigon, Baxcalibur, Garchomp, Goodra-Hisui) |
 | 75 | 7.4 | `975` Starfall Observatory | `COOLCOUPLE` | Lyris & Castor | Doubles | `:RAINBOW` | 96 | Twin-lens synergy pair (Ninetales-Alola, Volcarona, Gardevoir, Archaludon, Grimmsnarl, Garchomp) |
 | 76 | 7.4 | `975` Starfall Observatory | `LANTERN_ACOLYTE` | Vesperis | Singles | `:STARLIGHT` | 96 | Summit lantern keeper (Chandelure, Ceruledge, Clefable, Kingambit, Hydreigon) |
@@ -161,7 +161,7 @@
 | 93 | 9.1 | `491` Prism Arena | `CHAMPION_HARLAN` | Harlan | Singles (6v6) | `:PRISM_ARENA` | 98 | **Champion Defence Round 5** — Former Champion's full-strength torch-pass 6-mon team (repeatable post-epilogue!) |
 | 94 | 9.2 | `975` → `977` Sky-Bridge | `COOLTRAINER_M` | Evander | Singles (6v6) | `:STARLIGHT` | 97 | Outer Honor Guard #1 — Starlight Dragon/Steel hyper-offense |
 | 95 | 9.2 | `975` → `977` Sky-Bridge | `COOLTRAINER_F` | Clarissa | Singles (6v6) | `:STARLIGHT` | 98 | Outer Honor Guard #2 — Prism Rain/Fairy-Psychic balanced wallbreaker |
-| 96 | 9.2 | `975` → `977` Sky-Bridge | `DIRECTORATE_RECON` | Senior Auditor Halden | Singles (6v6) | `:PRISM_ARENA` | 98 | Outer Honor Guard #3 — Rowe's final bridge deputy before The Nineteenth Dais |
+| 96 | 9.2 | `975` → `977` Sky-Bridge | `DIRECTORATE_RECON` | Senior Auditor Halden | Singles (6v6) | `:PRISM_ARENA` | 98 | Outer Honor Guard #3 — Falk's final bridge deputy before The Nineteenth Dais |
 
 ---
 
