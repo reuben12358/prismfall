@@ -1244,6 +1244,8 @@ def build_493():
     bp_rb = (
         'bp = $game_variables[623].to_i\n'
         'prizes = [\n'
+        '  [:BOTTLECAP, "Bottle Cap", 25],\n'
+        '  [:GOLDBOTTLECAP, "Gold Bottle Cap", 75],\n'
         '  [:ABILITYPATCH, "Ability Patch", 40],\n'
         '  [:ABILITYCAPSULE, "Ability Capsule", 20],\n'
         '  [:PPMAX, "PP Max", 15],\n'

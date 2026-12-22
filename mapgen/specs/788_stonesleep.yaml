@@ -369,4 +369,22 @@ events:
     move: fixed
     graphic: {sprite: Object ball, dir: down}
   story: errands
+- type: event
+  name: 'RB Quorum #3 Envoy Calista'
+  at: [28, 25]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_QUORUM_CALISTA, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "if pf_quorum_fight(3)\n  pbSetSelfSwitch(@event_id, \"A\", true)\n  $game_map.need_refresh = true\nend"}
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
+  story: quorum_encounters
 raw: data/raw/788.npy

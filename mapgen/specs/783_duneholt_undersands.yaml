@@ -768,4 +768,22 @@ events:
     cond:
       var: [STORY_CHAPTER, 14]
   story: optional_areas
+- type: event
+  name: 'RB Quorum #13 Envoy Dax'
+  at: [28, 20]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_QUORUM_DAX, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "if pf_quorum_fight(13)\n  pbSetSelfSwitch(@event_id, \"A\", true)\n  $game_map.need_refresh = true\nend"}
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
+  story: quorum_encounters
 raw: data/raw/783.npy

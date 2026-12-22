@@ -326,4 +326,22 @@ events:
   at: [30, 10]
   item: FIRESTONE
   hidden: true
+- type: event
+  name: 'RB Quorum #14 Arch-Auditor Falk'
+  at: [39, 27]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_QUORUM_ROWE, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "if pf_quorum_fight(14)\n  pbSetSelfSwitch(@event_id, \"A\", true)\n  $game_map.need_refresh = true\nend"}
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
+  story: quorum_encounters
 raw: data/raw/974.npy

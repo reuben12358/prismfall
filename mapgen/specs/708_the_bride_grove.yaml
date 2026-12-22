@@ -1084,4 +1084,22 @@ events:
     move: fixed
     commands:
     - {script: 'pf_trial_talk(:PG_BRIDE_TREE_OGRE)'}
+- type: event
+  name: 'RB Quorum #1 Envoy Calista'
+  at: [26, 27]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_QUORUM_CALISTA, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "if pf_quorum_fight(1)\n  pbSetSelfSwitch(@event_id, \"A\", true)\n  $game_map.need_refresh = true\nend"}
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
+  story: quorum_encounters
 raw: data/raw/708.npy

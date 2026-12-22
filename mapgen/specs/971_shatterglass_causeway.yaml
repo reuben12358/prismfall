@@ -159,13 +159,31 @@ events:
   item: LIGHTCLAY
   hidden: false
 - type: item
-  name: Item Shatterglass Ability Capsule
+  name: Item Shatterglass Bottle Cap
   at: [64, 32]
-  item: ABILITYCAPSULE
+  item: BOTTLECAP
   hidden: false
 - type: item
   name: Hidden Shatterglass Star Piece
   at: [29, 20]
   item: STARPIECE
   hidden: true
+- type: event
+  name: 'RB Quorum #4 Envoy Mireya'
+  at: [38, 24]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_QUORUM_LYRA, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "if pf_quorum_fight(4)\n  pbSetSelfSwitch(@event_id, \"A\", true)\n  $game_map.need_refresh = true\nend"}
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
+  story: quorum_encounters
 raw: data/raw/971.npy

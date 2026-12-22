@@ -294,4 +294,22 @@ events:
   at: [36, 26]
   item: COMETSHARD
   hidden: true
+- type: event
+  name: 'RB Quorum #16 Envoy Mireya'
+  at: [36, 28]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_QUORUM_LYRA, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "if pf_quorum_fight(16)\n  pbSetSelfSwitch(@event_id, \"A\", true)\n  $game_map.need_refresh = true\nend"}
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
+  story: quorum_encounters
 raw: data/raw/975.npy

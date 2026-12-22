@@ -179,7 +179,8 @@ events:
     move: fixed
     commands:
     - {script: "pbMessage(_INTL(\"Bastion Quartermaster: Competitive provisions for Outer Shatter Champions!\"))\npbPokemonMart([\n  :FULLRESTORE, :MAXPOTION, :MAXREVIVE,\
-        \ :MAXELIXIR, :ULTRABALL, :DUSKBALL, :QUICKBALL,\n  :RARECANDY, :ABILITYCAPSULE, :CHOICEBAND, :CHOICESPECS, :CHOICESCARF, :FOCUSSASH, :HEAVYDUTYBOOTS\n])"}
+        \ :MAXELIXIR, :ULTRABALL, :DUSKBALL, :QUICKBALL,\n  :RARECANDY, :BOTTLECAP, :ABILITYCAPSULE, :CHOICEBAND, :CHOICESPECS, :CHOICESCARF, :FOCUSSASH, :HEAVYDUTYBOOTS\n\
+        ])"}
 - type: event
   name: Bastion Move Scholar
   at: [36, 38]
@@ -205,9 +206,9 @@ events:
   item: PPMAX
   hidden: false
 - type: item
-  name: Item Bastion PP Max
+  name: Item Bastion Gold Bottle Cap
   at: [56, 20]
-  item: PPMAX
+  item: GOLDBOTTLECAP
   hidden: false
 - type: item
   name: Hidden Bastion Rare Candy

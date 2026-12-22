@@ -1080,4 +1080,22 @@ events:
   intro: 'Fuse: Mind the Lattice! Old rules here—my fire hits Special, Ghost misses Psychic, and Fairy reads blank!'
   after: 'Fuse: Ha! Broke the sensor wall clean! Told Halloway that old compiler couldn''t read a live trainer.'
   story: new_fields
+- type: event
+  name: 'RB Quorum #5 Envoy Dax'
+  at: [27, 27]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_QUORUM_DAX, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "if pf_quorum_fight(5)\n  pbSetSelfSwitch(@event_id, \"A\", true)\n  $game_map.need_refresh = true\nend"}
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
+  story: quorum_encounters
 raw: data/raw/699.npy

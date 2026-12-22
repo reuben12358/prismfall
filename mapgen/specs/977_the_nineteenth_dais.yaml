@@ -166,4 +166,22 @@ events:
     - {script: "pbMessage(_INTL(\"A clear golden lantern burns steadier than the stars at the foot of The Nineteenth Dais.\"))\nif pbConfirmMessage(_INTL(\"Hold your\
         \ hands over the cold spectral flame to restore your party?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn do\n    $player.heal_party if $player\n\
         \  end\n  pbMessage(_INTL(\"Your party's HP and PP were fully restored. The flame does not warm your fingers.\"))\nend"}
+- type: event
+  name: 'RB Quorum #20 Arch-Auditor Falk'
+  at: [25, 26]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_QUORUM_ROWE, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "if pf_quorum_fight(20)\n  pbSetSelfSwitch(@event_id, \"A\", true)\n  $game_map.need_refresh = true\nend"}
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
+  story: quorum_encounters
 raw: data/raw/977.npy

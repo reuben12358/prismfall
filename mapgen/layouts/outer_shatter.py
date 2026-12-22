@@ -564,7 +564,7 @@ def build_971():
     E.append(RR._sign('Shatterglass Causeway Marker', [34, 43],
                       'SHATTERGLASS CAUSEWAY - ↑ Driftwood Bastion & The Prism Pavilion · ↓ Breakwater Reach'))
     E.append(RR._visible_item([12, 33], 'LIGHTCLAY', 'Item Shatterglass Light Clay'))
-    E.append(RR._visible_item([64, 32], 'ABILITYCAPSULE', 'Item Shatterglass Ability Capsule'))
+    E.append(RR._visible_item([64, 32], 'BOTTLECAP', 'Item Shatterglass Bottle Cap'))
     E.append(RR._hidden_item([29, 20], 'STARPIECE', 'Hidden Shatterglass Star Piece'))
 
     RR._seal_cells(Lr, TID_CITY, [(46, 21), (34, 43)])
@@ -872,7 +872,7 @@ def build_973():
         'pbMessage(_INTL("Bastion Quartermaster: Competitive provisions for Outer Shatter Champions!"))\n'
         'pbPokemonMart([\n'
         '  :FULLRESTORE, :MAXPOTION, :MAXREVIVE, :MAXELIXIR, :ULTRABALL, :DUSKBALL, :QUICKBALL,\n'
-        '  :RARECANDY, :ABILITYCAPSULE, :CHOICEBAND, :CHOICESPECS, :CHOICESCARF, :FOCUSSASH, :HEAVYDUTYBOOTS\n'
+        '  :RARECANDY, :BOTTLECAP, :ABILITYCAPSULE, :CHOICEBAND, :CHOICESPECS, :CHOICESCARF, :FOCUSSASH, :HEAVYDUTYBOOTS\n'
         '])'
     )
     E.append(_script_npc('Bastion Quartermaster', 'trainer_MOON_BROKER', (56, 36), bastion_mart_rb, 'down'))
@@ -884,7 +884,7 @@ def build_973():
     E.append(RR._sign('Prism Pavilion Plaque', [29, 20],
                       'THE PRISM PAVILION - Grand Outer Battle Facility (Linked to Concordance Spire BP Ledger)'))
     E.append(RR._visible_item([15, 20], 'PPMAX', 'Item Bastion PP Max'))
-    E.append(RR._visible_item([56, 20], 'PPMAX', 'Item Bastion PP Max'))
+    E.append(RR._visible_item([56, 20], 'GOLDBOTTLECAP', 'Item Bastion Gold Bottle Cap'))
     E.append(RR._hidden_item([36, 36], 'RARECANDY', 'Hidden Bastion Rare Candy'))
 
     RR._seal_cells(Lr, TID_CITY, [(31, 45), (29, 20)])

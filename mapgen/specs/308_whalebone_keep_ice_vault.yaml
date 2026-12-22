@@ -45,58 +45,35 @@ raw: data/raw/308.npy
 events:
 - type: warp
   name: Up to Mead Hall 15
-  at:
-  - 15
-  - 4
-  to:
-    map: 306
-    x: 4
-    y: 11
-    dir: right
+  at: [15, 4]
+  to: {map: 306, x: 4, y: 11, dir: right}
   se: Door exit
 - type: warp
   name: Up to Mead Hall 16
-  at:
-  - 16
-  - 4
-  to:
-    map: 306
-    x: 4
-    y: 11
-    dir: right
+  at: [16, 4]
+  to: {map: 306, x: 4, y: 11, dir: right}
   se: Door exit
 - type: warp
   name: Up to Mead Hall 17
-  at:
-  - 17
-  - 4
-  to:
-    map: 306
-    x: 4
-    y: 11
-    dir: right
+  at: [17, 4]
+  to: {map: 306, x: 4, y: 11, dir: right}
   se: Door exit
 - type: event
   name: South to Ice Vault Depths 15
-  at:
-  - 15
-  - 30
+  at: [15, 30]
   pages:
   - commands:
     - if: $game_switches[@@CH11_THAW]
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 318\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y\
-          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 318\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
+          \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - script: 'pbSEPlay("Anim/Ice1", 80, 60)
+      - {script: 'pbSEPlay("Anim/Ice1", 80, 60)
 
-          pfm_flash(170, 210, 255, 8, 70)'
+          pfm_flash(170, 210, 255, 8, 70)'}
       - move:
           who: player
-          route:
-          - dir_fix_on
-          - backward
-          - dir_fix_off
+          route: [dir_fix_on, backward, dir_fix_off]
           wait: true
     trigger: touch
     move: fixed
@@ -104,25 +81,20 @@ events:
     story: ch11
 - type: event
   name: South to Ice Vault Depths 16
-  at:
-  - 16
-  - 30
+  at: [16, 30]
   pages:
   - commands:
     - if: $game_switches[@@CH11_THAW]
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 318\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y\
-          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 318\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
+          \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - script: 'pbSEPlay("Anim/Ice1", 80, 60)
+      - {script: 'pbSEPlay("Anim/Ice1", 80, 60)
 
-          pfm_flash(170, 210, 255, 8, 70)'
+          pfm_flash(170, 210, 255, 8, 70)'}
       - move:
           who: player
-          route:
-          - dir_fix_on
-          - backward
-          - dir_fix_off
+          route: [dir_fix_on, backward, dir_fix_off]
           wait: true
     trigger: touch
     move: fixed
@@ -130,25 +102,20 @@ events:
     story: ch11
 - type: event
   name: South to Ice Vault Depths 17
-  at:
-  - 17
-  - 30
+  at: [17, 30]
   pages:
   - commands:
     - if: $game_switches[@@CH11_THAW]
       then:
-      - script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 318\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y\
-          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 318\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
+          \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - script: 'pbSEPlay("Anim/Ice1", 80, 60)
+      - {script: 'pbSEPlay("Anim/Ice1", 80, 60)
 
-          pfm_flash(170, 210, 255, 8, 70)'
+          pfm_flash(170, 210, 255, 8, 70)'}
       - move:
           who: player
-          route:
-          - dir_fix_on
-          - backward
-          - dir_fix_off
+          route: [dir_fix_on, backward, dir_fix_off]
           wait: true
     trigger: touch
     move: fixed
@@ -156,128 +123,88 @@ events:
     story: ch11
 - type: event
   name: Vault Lorekeeper
-  at:
-  - 14
-  - 7
+  at: [14, 7]
   pages:
-  - graphic:
-      sprite: NPC 21
-      dir: right
+  - graphic: {sprite: NPC 21, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - 'Vault Lorekeeper: Listen beside the dark cistern in the middle of the vault. Not wind — breath. Slow as a tide.'
-    - 'Vault Lorekeeper: The four monoliths around the water carry the Sleeping Whale''s verses. Ice carries sound along cut
-      channels, and meltwater carries it farther still.'
+    commands: ['Vault Lorekeeper: Listen beside the dark cistern in the middle of the vault. Not wind — breath. Slow as a tide.', 'Vault Lorekeeper: The four monoliths
+        around the water carry the Sleeping Whale''s verses. Ice carries sound along cut channels, and meltwater carries it farther still.']
 - type: rock_smash
   name: Cracked Glacial Slate
-  at:
-  - 7
-  - 16
+  at: [7, 16]
   sprite: pf_cave_rock_L
 - type: event
   name: StrengthBoulder
-  at:
-  - 25
-  - 16
+  at: [25, 16]
   pages:
-  - graphic:
-      sprite: pf_cave_boulder_L
-      dir: down
+  - graphic: {sprite: pf_cave_boulder_L, dir: down}
     trigger: touch
     dir_fix: true
     commands:
-    - script: pbPushThisBoulder
+    - {script: pbPushThisBoulder}
 - type: sign
   name: Whalesong Monolith I (Low)
-  at:
-  - 12
-  - 13
+  at: [12, 13]
   post: false
   text: 'SONG PILLAR I — WAVY CARVING (LOW NOTE): ''Sleep, old whale, under the white.'''
 - type: sign
   name: Whalesong Monolith II (Mid)
-  at:
-  - 20
-  - 13
+  at: [20, 13]
   post: false
   text: 'SONG PILLAR II — DOUBLE CARVING (MID NOTE): ''Sleep while the Thane keeps the lamps alight.'''
 - type: sign
   name: Whalesong Monolith III (High)
-  at:
-  - 12
-  - 20
+  at: [12, 20]
   post: false
   text: 'SONG PILLAR III — DOTTED CARVING (HIGH NOTE): ''Wake when the ice remembers your name.'''
 - type: sign
   name: Whalesong Monolith IV (Whale)
-  at:
-  - 20
-  - 20
+  at: [20, 20]
   post: false
   text: 'SONG PILLAR IV — PLAIN WHALE SEAL: ''Wake, and the sea will be yours again.'''
 - type: sign
   name: Sealed Depths Inscription
-  at:
-  - 14
-  - 28
+  at: [14, 28]
   post: false
-  text: VAULT DEPTHS SEAL — 'Beneath Lake Rime sleeps the Sea that answered no Thane. Strike the four pitches only in dire
-    need.'
+  text: VAULT DEPTHS SEAL — 'Beneath Lake Rime sleeps the Sea that answered no Thane. Strike the four pitches only in dire need.'
 - type: sign
   name: Sealed Depths Inscription II
-  at:
-  - 18
-  - 28
+  at: [18, 28]
   post: false
-  text: 'CHISELLED WARNING — ''Hear the four channels: Low, Mid, High, and the Whale''s Own Name. When Lake Rime opens, the
-    Vault Depths answer.'''
+  text: 'CHISELLED WARNING — ''Hear the four channels: Low, Mid, High, and the Whale''s Own Name. When Lake Rime opens, the Vault Depths answer.'''
 - type: item
   name: Item (Never-Melt Ice)
-  at:
-  - 4
-  - 16
+  at: [4, 16]
   item: NEVERMELTICE
   hidden: false
 - type: item
   name: Item (Icy Rock)
-  at:
-  - 28
-  - 16
+  at: [28, 16]
   item: ICYROCK
   hidden: false
 - type: item
   name: Item (Ice Gem)
-  at:
-  - 21
-  - 11
+  at: [21, 11]
   item: ICEGEM
   hidden: false
 - type: item
   name: HiddenItem (Star Piece)
-  at:
-  - 16
-  - 20
+  at: [16, 20]
   item: STARPIECE
   hidden: true
 - type: event
   name: Warden Anja (Tide Vault)
-  at:
-  - 14
-  - 13
+  at: [14, 13]
   pages:
-  - graphic:
-      sprite: ANJA
-      dir: down
+  - graphic: {sprite: ANJA, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_trial_talk(:ANJA_VAULT)
+    - {script: 'pf_trial_talk(:ANJA_VAULT)'}
 - type: event
   name: RB Solis (IceVault)
-  at:
-  - 16
-  - 18
+  at: [16, 18]
   pages:
   - commands: []
     trigger: action
@@ -285,40 +212,32 @@ events:
   - commands:
     - if: $game_variables[159] == 2
       then:
-      - se: Earthquake
-      - wait: 18
-      - script: Prismfall::StageTableau.show("pf_stage_ch10_kyogre", 2.4)
-      - '\pf[MILA,shocked]Mila: The whole glacier''s screaming—\PN, look UNDER the ice! That shadow''s bigger than Rimeholt''s
-        pier!'
-      - '\pf[SOLIS,serious]Dr. Solis: Extraordinary... Lake Rime''s shelf was never inert bedrock. The Icicle Plate pinned
-        a tidal counter-weight!'
-      - '\pf[SOLIS,happy]Dr. Solis: Extracting it has awakened the Sea Basin itself—Kyogre! Record every reading before the
-        abyssal pressure spikes!'
-      - '\pf[MILA,panic]Mila: \PN! Look through the north gallery—Kyogre''s storm-front is roaring straight down the Hoarwood
-        toward FROSTWICK!'
-      - '\pf[MILA,angry]Mila: Gran won''t leave the waystation! She keeps that stove lit for lost travellers—she''ll never
-        evacuate in time!'
+      - {se: Earthquake}
+      - {wait: 18}
+      - {script: 'Prismfall::StageTableau.show("pf_stage_ch10_kyogre", 2.4)'}
+      - '\pf[MILA,shocked]Mila: The whole glacier''s screaming—\PN, look UNDER the ice! That shadow''s bigger than Rimeholt''s pier!'
+      - '\pf[SOLIS,serious]Dr. Solis: Extraordinary... Lake Rime''s shelf was never inert bedrock. The Icicle Plate pinned a tidal counter-weight!'
+      - '\pf[SOLIS,happy]Dr. Solis: Extracting it has awakened the Sea Basin itself—Kyogre! Record every reading before the abyssal pressure spikes!'
+      - '\pf[MILA,panic]Mila: \PN! Look through the north gallery—Kyogre''s storm-front is roaring straight down the Hoarwood toward FROSTWICK!'
+      - '\pf[MILA,angry]Mila: Gran won''t leave the waystation! She keeps that stove lit for lost travellers—she''ll never evacuate in time!'
       - '\pf[MILA,sad]Mila: We can''t save Frostwick AND stop Solis down here... \PN, we can''t be in two places at once!'
-      - script: Prismfall::StageTableau.hide
+      - {script: 'Prismfall::StageTableau.hide'}
       - if: pf_chose?(:ch8_reids_bridge, :cover)
         then:
-        - script: pf_choose(:ch10_mila_split, :reid_returns)
-        - se: Anim/Thunderbolt
-        - wait: 16
+        - {script: 'pf_choose(:ch10_mila_split, :reid_returns)'}
+        - {se: Anim/Thunderbolt}
+        - {wait: 16}
         - move:
             who: RB Reid (IceVault)
             route:
-            - opacity: 255
+            - {opacity: 255}
             - down
             - down
             wait: true
-        - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full,
-          \PN!'
+        - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full, \PN!'
         - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you drop out of?!'
-        - '\pf[REID,serious]Reid: Tracked Solis''s drill freight north from the Ironway—and rode ahead to bolt Gran''s shutters
-          myself!'
-        - '\pf[REID,happy]Reid: Me and Frostwick''s sled-pack are holding the Hoarwood pass right now. Nobody touches that
-          stove on my watch!'
+        - '\pf[REID,serious]Reid: Tracked Solis''s drill freight north from the Ironway—and rode ahead to bolt Gran''s shutters myself!'
+        - '\pf[REID,happy]Reid: Me and Frostwick''s sled-pack are holding the Hoarwood pass right now. Nobody touches that stove on my watch!'
         - 'Reid: Guess covering for me wasn''t such a bad bet after all, huh? Tear Solis''s rig apart and calm that sea god—GO!'
         - move:
             who: RB Reid (IceVault)
@@ -326,77 +245,57 @@ events:
             - up
             - up
             - up
-            - opacity: 0
+            - {opacity: 0}
             wait: true
         else:
-        - choices:
-          - Ride the sled-run to save Frostwick
-          - Stay in the Vault to stop Solis
-          - Cut Dr. Solis's drill cables right on the ice lip
+        - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis, Cut Dr. Solis's drill cables right on the ice lip]
           branches:
-          - - script: pf_choose(:ch10_mila_split, :save_frostwick)
+          - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
             - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first, every single time!'
-            - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to
-              Crownhaven.'
+            - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
             - '\pf[MILA,serious]Mila: Let him run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
-          - - script: pf_choose(:ch10_mila_split, :stop_solis)
+          - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
             - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
-            - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash his drill and calm
-              Kyogre NOW!'
-          - - se: Earthquake
-            - wait: 16
+            - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash his drill and calm Kyogre NOW!'
+          - - {se: Earthquake}
+            - {wait: 16}
             - '\pf[MILA,panic]Mila: \PN—NO! Get back off the calved lip! Those anchor cables are holding the whole shelf together!'
-            - se: Earth4
-            - wait: 14
-            - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields
-              only one outcome.'
+            - {se: Earth4}
+            - {wait: 14}
+            - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields only one outcome.'
             - '\pf[SOLIS,neutral]Dr. Solis: A regrettable loss of field telemetry... and of a remarkably stubborn challenger.'
-            - script: Prismfall.game_over(:GO_RB_ICE_FALL)
+            - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
           cancel: 0
-      - script: Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)
+      - {script: 'Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)'}
       - '\pf[SOLIS,shocked]Dr. Solis: Tidal pressure collapsing—aborting extraction rig! This data set is already priceless.'
       - move:
           who: RB Solis (IceVault)
           route:
           - up
           - up
-          - opacity: 0
+          - {opacity: 0}
           wait: true
-      - se: Earth4
-      - wait: 14
-      - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into
-        Ossaria''s dunes!'
+      - {se: Earth4}
+      - {wait: 14}
+      - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into Ossaria''s dunes!'
       - '\pf[ANJA,serious]Anja: Ashkaar''s border forts won''t see a sea god—they''ll think Isenmar just struck first!'
-      - '\pf[MILA,serious]Mila: War-sleds are already massing up the Mast Glacier road! We reach Anchorhold, fly to Skyreach,
-        and get the truth out!'
-      - var:
-        - RB_CH10_STEP
-        - 3
-      - var:
-        - STORY_CHAPTER
-        - 11
+      - '\pf[MILA,serious]Mila: War-sleds are already massing up the Mast Glacier road! We reach Anchorhold, fly to Skyreach, and get the truth out!'
+      - var: [RB_CH10_STEP, 3]
+      - var: [STORY_CHAPTER, 11]
     trigger: action
     move: fixed
-    graphic:
-      sprite: SOLIS
-      dir: down
+    graphic: {sprite: SOLIS, dir: down}
     cond:
-      var:
-      - RB_CH10_STEP
-      - 2
+      var: [RB_CH10_STEP, 2]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - RB_CH10_STEP
-      - 3
+      var: [RB_CH10_STEP, 3]
   story: reboot_ch10
 - type: event
   name: RB Mila (IceVault)
-  at:
-  - 15
-  - 20
+  at: [15, 20]
   pages:
   - commands: []
     trigger: action
@@ -404,40 +303,32 @@ events:
   - commands:
     - if: $game_variables[159] == 2
       then:
-      - se: Earthquake
-      - wait: 18
-      - script: Prismfall::StageTableau.show("pf_stage_ch10_kyogre", 2.4)
-      - '\pf[MILA,shocked]Mila: The whole glacier''s screaming—\PN, look UNDER the ice! That shadow''s bigger than Rimeholt''s
-        pier!'
-      - '\pf[SOLIS,serious]Dr. Solis: Extraordinary... Lake Rime''s shelf was never inert bedrock. The Icicle Plate pinned
-        a tidal counter-weight!'
-      - '\pf[SOLIS,happy]Dr. Solis: Extracting it has awakened the Sea Basin itself—Kyogre! Record every reading before the
-        abyssal pressure spikes!'
-      - '\pf[MILA,panic]Mila: \PN! Look through the north gallery—Kyogre''s storm-front is roaring straight down the Hoarwood
-        toward FROSTWICK!'
-      - '\pf[MILA,angry]Mila: Gran won''t leave the waystation! She keeps that stove lit for lost travellers—she''ll never
-        evacuate in time!'
+      - {se: Earthquake}
+      - {wait: 18}
+      - {script: 'Prismfall::StageTableau.show("pf_stage_ch10_kyogre", 2.4)'}
+      - '\pf[MILA,shocked]Mila: The whole glacier''s screaming—\PN, look UNDER the ice! That shadow''s bigger than Rimeholt''s pier!'
+      - '\pf[SOLIS,serious]Dr. Solis: Extraordinary... Lake Rime''s shelf was never inert bedrock. The Icicle Plate pinned a tidal counter-weight!'
+      - '\pf[SOLIS,happy]Dr. Solis: Extracting it has awakened the Sea Basin itself—Kyogre! Record every reading before the abyssal pressure spikes!'
+      - '\pf[MILA,panic]Mila: \PN! Look through the north gallery—Kyogre''s storm-front is roaring straight down the Hoarwood toward FROSTWICK!'
+      - '\pf[MILA,angry]Mila: Gran won''t leave the waystation! She keeps that stove lit for lost travellers—she''ll never evacuate in time!'
       - '\pf[MILA,sad]Mila: We can''t save Frostwick AND stop Solis down here... \PN, we can''t be in two places at once!'
-      - script: Prismfall::StageTableau.hide
+      - {script: 'Prismfall::StageTableau.hide'}
       - if: pf_chose?(:ch8_reids_bridge, :cover)
         then:
-        - script: pf_choose(:ch10_mila_split, :reid_returns)
-        - se: Anim/Thunderbolt
-        - wait: 16
+        - {script: 'pf_choose(:ch10_mila_split, :reid_returns)'}
+        - {se: Anim/Thunderbolt}
+        - {wait: 16}
         - move:
             who: RB Reid (IceVault)
             route:
-            - opacity: 255
+            - {opacity: 255}
             - down
             - down
             wait: true
-        - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full,
-          \PN!'
+        - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full, \PN!'
         - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you drop out of?!'
-        - '\pf[REID,serious]Reid: Tracked Solis''s drill freight north from the Ironway—and rode ahead to bolt Gran''s shutters
-          myself!'
-        - '\pf[REID,happy]Reid: Me and Frostwick''s sled-pack are holding the Hoarwood pass right now. Nobody touches that
-          stove on my watch!'
+        - '\pf[REID,serious]Reid: Tracked Solis''s drill freight north from the Ironway—and rode ahead to bolt Gran''s shutters myself!'
+        - '\pf[REID,happy]Reid: Me and Frostwick''s sled-pack are holding the Hoarwood pass right now. Nobody touches that stove on my watch!'
         - 'Reid: Guess covering for me wasn''t such a bad bet after all, huh? Tear Solis''s rig apart and calm that sea god—GO!'
         - move:
             who: RB Reid (IceVault)
@@ -445,77 +336,57 @@ events:
             - up
             - up
             - up
-            - opacity: 0
+            - {opacity: 0}
             wait: true
         else:
-        - choices:
-          - Ride the sled-run to save Frostwick
-          - Stay in the Vault to stop Solis
-          - Cut Dr. Solis's drill cables right on the ice lip
+        - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis, Cut Dr. Solis's drill cables right on the ice lip]
           branches:
-          - - script: pf_choose(:ch10_mila_split, :save_frostwick)
+          - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
             - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first, every single time!'
-            - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to
-              Crownhaven.'
+            - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
             - '\pf[MILA,serious]Mila: Let him run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
-          - - script: pf_choose(:ch10_mila_split, :stop_solis)
+          - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
             - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
-            - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash his drill and calm
-              Kyogre NOW!'
-          - - se: Earthquake
-            - wait: 16
+            - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash his drill and calm Kyogre NOW!'
+          - - {se: Earthquake}
+            - {wait: 16}
             - '\pf[MILA,panic]Mila: \PN—NO! Get back off the calved lip! Those anchor cables are holding the whole shelf together!'
-            - se: Earth4
-            - wait: 14
-            - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields
-              only one outcome.'
+            - {se: Earth4}
+            - {wait: 14}
+            - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields only one outcome.'
             - '\pf[SOLIS,neutral]Dr. Solis: A regrettable loss of field telemetry... and of a remarkably stubborn challenger.'
-            - script: Prismfall.game_over(:GO_RB_ICE_FALL)
+            - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
           cancel: 0
-      - script: Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)
+      - {script: 'Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)'}
       - '\pf[SOLIS,shocked]Dr. Solis: Tidal pressure collapsing—aborting extraction rig! This data set is already priceless.'
       - move:
           who: RB Solis (IceVault)
           route:
           - up
           - up
-          - opacity: 0
+          - {opacity: 0}
           wait: true
-      - se: Earth4
-      - wait: 14
-      - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into
-        Ossaria''s dunes!'
+      - {se: Earth4}
+      - {wait: 14}
+      - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into Ossaria''s dunes!'
       - '\pf[ANJA,serious]Anja: Ashkaar''s border forts won''t see a sea god—they''ll think Isenmar just struck first!'
-      - '\pf[MILA,serious]Mila: War-sleds are already massing up the Mast Glacier road! We reach Anchorhold, fly to Skyreach,
-        and get the truth out!'
-      - var:
-        - RB_CH10_STEP
-        - 3
-      - var:
-        - STORY_CHAPTER
-        - 11
+      - '\pf[MILA,serious]Mila: War-sleds are already massing up the Mast Glacier road! We reach Anchorhold, fly to Skyreach, and get the truth out!'
+      - var: [RB_CH10_STEP, 3]
+      - var: [STORY_CHAPTER, 11]
     trigger: action
     move: fixed
-    graphic:
-      sprite: MILA
-      dir: up
+    graphic: {sprite: MILA, dir: up}
     cond:
-      var:
-      - RB_CH10_STEP
-      - 2
+      var: [RB_CH10_STEP, 2]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - RB_CH10_STEP
-      - 3
+      var: [RB_CH10_STEP, 3]
   story: reboot_ch10
 - type: event
   name: RB Reid (IceVault)
-  at:
-  - 17
-  - 17
+  at: [17, 17]
   pages:
   - commands: []
     trigger: action
@@ -523,27 +394,18 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: REID
-      dir: down
-      opacity: 0
+    graphic: {sprite: REID, dir: down, opacity: 0}
     cond:
-      var:
-      - RB_CH10_STEP
-      - 2
+      var: [RB_CH10_STEP, 2]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - RB_CH10_STEP
-      - 3
+      var: [RB_CH10_STEP, 3]
   story: reboot_ch10
 - type: event
   name: RB Kyogre trigger 1
-  at:
-  - 15
-  - 22
+  at: [15, 22]
   pages:
   - commands: []
     trigger: action
@@ -552,40 +414,32 @@ events:
   - commands:
     - if: $game_variables[159] == 2
       then:
-      - se: Earthquake
-      - wait: 18
-      - script: Prismfall::StageTableau.show("pf_stage_ch10_kyogre", 2.4)
-      - '\pf[MILA,shocked]Mila: The whole glacier''s screaming—\PN, look UNDER the ice! That shadow''s bigger than Rimeholt''s
-        pier!'
-      - '\pf[SOLIS,serious]Dr. Solis: Extraordinary... Lake Rime''s shelf was never inert bedrock. The Icicle Plate pinned
-        a tidal counter-weight!'
-      - '\pf[SOLIS,happy]Dr. Solis: Extracting it has awakened the Sea Basin itself—Kyogre! Record every reading before the
-        abyssal pressure spikes!'
-      - '\pf[MILA,panic]Mila: \PN! Look through the north gallery—Kyogre''s storm-front is roaring straight down the Hoarwood
-        toward FROSTWICK!'
-      - '\pf[MILA,angry]Mila: Gran won''t leave the waystation! She keeps that stove lit for lost travellers—she''ll never
-        evacuate in time!'
+      - {se: Earthquake}
+      - {wait: 18}
+      - {script: 'Prismfall::StageTableau.show("pf_stage_ch10_kyogre", 2.4)'}
+      - '\pf[MILA,shocked]Mila: The whole glacier''s screaming—\PN, look UNDER the ice! That shadow''s bigger than Rimeholt''s pier!'
+      - '\pf[SOLIS,serious]Dr. Solis: Extraordinary... Lake Rime''s shelf was never inert bedrock. The Icicle Plate pinned a tidal counter-weight!'
+      - '\pf[SOLIS,happy]Dr. Solis: Extracting it has awakened the Sea Basin itself—Kyogre! Record every reading before the abyssal pressure spikes!'
+      - '\pf[MILA,panic]Mila: \PN! Look through the north gallery—Kyogre''s storm-front is roaring straight down the Hoarwood toward FROSTWICK!'
+      - '\pf[MILA,angry]Mila: Gran won''t leave the waystation! She keeps that stove lit for lost travellers—she''ll never evacuate in time!'
       - '\pf[MILA,sad]Mila: We can''t save Frostwick AND stop Solis down here... \PN, we can''t be in two places at once!'
-      - script: Prismfall::StageTableau.hide
+      - {script: 'Prismfall::StageTableau.hide'}
       - if: pf_chose?(:ch8_reids_bridge, :cover)
         then:
-        - script: pf_choose(:ch10_mila_split, :reid_returns)
-        - se: Anim/Thunderbolt
-        - wait: 16
+        - {script: 'pf_choose(:ch10_mila_split, :reid_returns)'}
+        - {se: Anim/Thunderbolt}
+        - {wait: 16}
         - move:
             who: RB Reid (IceVault)
             route:
-            - opacity: 255
+            - {opacity: 255}
             - down
             - down
             wait: true
-        - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full,
-          \PN!'
+        - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full, \PN!'
         - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you drop out of?!'
-        - '\pf[REID,serious]Reid: Tracked Solis''s drill freight north from the Ironway—and rode ahead to bolt Gran''s shutters
-          myself!'
-        - '\pf[REID,happy]Reid: Me and Frostwick''s sled-pack are holding the Hoarwood pass right now. Nobody touches that
-          stove on my watch!'
+        - '\pf[REID,serious]Reid: Tracked Solis''s drill freight north from the Ironway—and rode ahead to bolt Gran''s shutters myself!'
+        - '\pf[REID,happy]Reid: Me and Frostwick''s sled-pack are holding the Hoarwood pass right now. Nobody touches that stove on my watch!'
         - 'Reid: Guess covering for me wasn''t such a bad bet after all, huh? Tear Solis''s rig apart and calm that sea god—GO!'
         - move:
             who: RB Reid (IceVault)
@@ -593,76 +447,58 @@ events:
             - up
             - up
             - up
-            - opacity: 0
+            - {opacity: 0}
             wait: true
         else:
-        - choices:
-          - Ride the sled-run to save Frostwick
-          - Stay in the Vault to stop Solis
-          - Cut Dr. Solis's drill cables right on the ice lip
+        - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis, Cut Dr. Solis's drill cables right on the ice lip]
           branches:
-          - - script: pf_choose(:ch10_mila_split, :save_frostwick)
+          - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
             - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first, every single time!'
-            - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to
-              Crownhaven.'
+            - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
             - '\pf[MILA,serious]Mila: Let him run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
-          - - script: pf_choose(:ch10_mila_split, :stop_solis)
+          - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
             - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
-            - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash his drill and calm
-              Kyogre NOW!'
-          - - se: Earthquake
-            - wait: 16
+            - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash his drill and calm Kyogre NOW!'
+          - - {se: Earthquake}
+            - {wait: 16}
             - '\pf[MILA,panic]Mila: \PN—NO! Get back off the calved lip! Those anchor cables are holding the whole shelf together!'
-            - se: Earth4
-            - wait: 14
-            - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields
-              only one outcome.'
+            - {se: Earth4}
+            - {wait: 14}
+            - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields only one outcome.'
             - '\pf[SOLIS,neutral]Dr. Solis: A regrettable loss of field telemetry... and of a remarkably stubborn challenger.'
-            - script: Prismfall.game_over(:GO_RB_ICE_FALL)
+            - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
           cancel: 0
-      - script: Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)
+      - {script: 'Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)'}
       - '\pf[SOLIS,shocked]Dr. Solis: Tidal pressure collapsing—aborting extraction rig! This data set is already priceless.'
       - move:
           who: RB Solis (IceVault)
           route:
           - up
           - up
-          - opacity: 0
+          - {opacity: 0}
           wait: true
-      - se: Earth4
-      - wait: 14
-      - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into
-        Ossaria''s dunes!'
+      - {se: Earth4}
+      - {wait: 14}
+      - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into Ossaria''s dunes!'
       - '\pf[ANJA,serious]Anja: Ashkaar''s border forts won''t see a sea god—they''ll think Isenmar just struck first!'
-      - '\pf[MILA,serious]Mila: War-sleds are already massing up the Mast Glacier road! We reach Anchorhold, fly to Skyreach,
-        and get the truth out!'
-      - var:
-        - RB_CH10_STEP
-        - 3
-      - var:
-        - STORY_CHAPTER
-        - 11
+      - '\pf[MILA,serious]Mila: War-sleds are already massing up the Mast Glacier road! We reach Anchorhold, fly to Skyreach, and get the truth out!'
+      - var: [RB_CH10_STEP, 3]
+      - var: [STORY_CHAPTER, 11]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - RB_CH10_STEP
-      - 2
+      var: [RB_CH10_STEP, 2]
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - RB_CH10_STEP
-      - 3
+      var: [RB_CH10_STEP, 3]
     through: true
   story: reboot_ch10
 - type: event
   name: RB Kyogre trigger 2
-  at:
-  - 16
-  - 22
+  at: [16, 22]
   pages:
   - commands: []
     trigger: action
@@ -671,40 +507,32 @@ events:
   - commands:
     - if: $game_variables[159] == 2
       then:
-      - se: Earthquake
-      - wait: 18
-      - script: Prismfall::StageTableau.show("pf_stage_ch10_kyogre", 2.4)
-      - '\pf[MILA,shocked]Mila: The whole glacier''s screaming—\PN, look UNDER the ice! That shadow''s bigger than Rimeholt''s
-        pier!'
-      - '\pf[SOLIS,serious]Dr. Solis: Extraordinary... Lake Rime''s shelf was never inert bedrock. The Icicle Plate pinned
-        a tidal counter-weight!'
-      - '\pf[SOLIS,happy]Dr. Solis: Extracting it has awakened the Sea Basin itself—Kyogre! Record every reading before the
-        abyssal pressure spikes!'
-      - '\pf[MILA,panic]Mila: \PN! Look through the north gallery—Kyogre''s storm-front is roaring straight down the Hoarwood
-        toward FROSTWICK!'
-      - '\pf[MILA,angry]Mila: Gran won''t leave the waystation! She keeps that stove lit for lost travellers—she''ll never
-        evacuate in time!'
+      - {se: Earthquake}
+      - {wait: 18}
+      - {script: 'Prismfall::StageTableau.show("pf_stage_ch10_kyogre", 2.4)'}
+      - '\pf[MILA,shocked]Mila: The whole glacier''s screaming—\PN, look UNDER the ice! That shadow''s bigger than Rimeholt''s pier!'
+      - '\pf[SOLIS,serious]Dr. Solis: Extraordinary... Lake Rime''s shelf was never inert bedrock. The Icicle Plate pinned a tidal counter-weight!'
+      - '\pf[SOLIS,happy]Dr. Solis: Extracting it has awakened the Sea Basin itself—Kyogre! Record every reading before the abyssal pressure spikes!'
+      - '\pf[MILA,panic]Mila: \PN! Look through the north gallery—Kyogre''s storm-front is roaring straight down the Hoarwood toward FROSTWICK!'
+      - '\pf[MILA,angry]Mila: Gran won''t leave the waystation! She keeps that stove lit for lost travellers—she''ll never evacuate in time!'
       - '\pf[MILA,sad]Mila: We can''t save Frostwick AND stop Solis down here... \PN, we can''t be in two places at once!'
-      - script: Prismfall::StageTableau.hide
+      - {script: 'Prismfall::StageTableau.hide'}
       - if: pf_chose?(:ch8_reids_bridge, :cover)
         then:
-        - script: pf_choose(:ch10_mila_split, :reid_returns)
-        - se: Anim/Thunderbolt
-        - wait: 16
+        - {script: 'pf_choose(:ch10_mila_split, :reid_returns)'}
+        - {se: Anim/Thunderbolt}
+        - {wait: 16}
         - move:
             who: RB Reid (IceVault)
             route:
-            - opacity: 255
+            - {opacity: 255}
             - down
             - down
             wait: true
-        - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full,
-          \PN!'
+        - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full, \PN!'
         - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you drop out of?!'
-        - '\pf[REID,serious]Reid: Tracked Solis''s drill freight north from the Ironway—and rode ahead to bolt Gran''s shutters
-          myself!'
-        - '\pf[REID,happy]Reid: Me and Frostwick''s sled-pack are holding the Hoarwood pass right now. Nobody touches that
-          stove on my watch!'
+        - '\pf[REID,serious]Reid: Tracked Solis''s drill freight north from the Ironway—and rode ahead to bolt Gran''s shutters myself!'
+        - '\pf[REID,happy]Reid: Me and Frostwick''s sled-pack are holding the Hoarwood pass right now. Nobody touches that stove on my watch!'
         - 'Reid: Guess covering for me wasn''t such a bad bet after all, huh? Tear Solis''s rig apart and calm that sea god—GO!'
         - move:
             who: RB Reid (IceVault)
@@ -712,76 +540,58 @@ events:
             - up
             - up
             - up
-            - opacity: 0
+            - {opacity: 0}
             wait: true
         else:
-        - choices:
-          - Ride the sled-run to save Frostwick
-          - Stay in the Vault to stop Solis
-          - Cut Dr. Solis's drill cables right on the ice lip
+        - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis, Cut Dr. Solis's drill cables right on the ice lip]
           branches:
-          - - script: pf_choose(:ch10_mila_split, :save_frostwick)
+          - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
             - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first, every single time!'
-            - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to
-              Crownhaven.'
+            - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
             - '\pf[MILA,serious]Mila: Let him run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
-          - - script: pf_choose(:ch10_mila_split, :stop_solis)
+          - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
             - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
-            - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash his drill and calm
-              Kyogre NOW!'
-          - - se: Earthquake
-            - wait: 16
+            - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash his drill and calm Kyogre NOW!'
+          - - {se: Earthquake}
+            - {wait: 16}
             - '\pf[MILA,panic]Mila: \PN—NO! Get back off the calved lip! Those anchor cables are holding the whole shelf together!'
-            - se: Earth4
-            - wait: 14
-            - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields
-              only one outcome.'
+            - {se: Earth4}
+            - {wait: 14}
+            - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields only one outcome.'
             - '\pf[SOLIS,neutral]Dr. Solis: A regrettable loss of field telemetry... and of a remarkably stubborn challenger.'
-            - script: Prismfall.game_over(:GO_RB_ICE_FALL)
+            - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
           cancel: 0
-      - script: Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)
+      - {script: 'Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)'}
       - '\pf[SOLIS,shocked]Dr. Solis: Tidal pressure collapsing—aborting extraction rig! This data set is already priceless.'
       - move:
           who: RB Solis (IceVault)
           route:
           - up
           - up
-          - opacity: 0
+          - {opacity: 0}
           wait: true
-      - se: Earth4
-      - wait: 14
-      - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into
-        Ossaria''s dunes!'
+      - {se: Earth4}
+      - {wait: 14}
+      - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into Ossaria''s dunes!'
       - '\pf[ANJA,serious]Anja: Ashkaar''s border forts won''t see a sea god—they''ll think Isenmar just struck first!'
-      - '\pf[MILA,serious]Mila: War-sleds are already massing up the Mast Glacier road! We reach Anchorhold, fly to Skyreach,
-        and get the truth out!'
-      - var:
-        - RB_CH10_STEP
-        - 3
-      - var:
-        - STORY_CHAPTER
-        - 11
+      - '\pf[MILA,serious]Mila: War-sleds are already massing up the Mast Glacier road! We reach Anchorhold, fly to Skyreach, and get the truth out!'
+      - var: [RB_CH10_STEP, 3]
+      - var: [STORY_CHAPTER, 11]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - RB_CH10_STEP
-      - 2
+      var: [RB_CH10_STEP, 2]
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - RB_CH10_STEP
-      - 3
+      var: [RB_CH10_STEP, 3]
     through: true
   story: reboot_ch10
 - type: event
   name: RB Kyogre trigger 3
-  at:
-  - 17
-  - 22
+  at: [17, 22]
   pages:
   - commands: []
     trigger: action
@@ -790,40 +600,32 @@ events:
   - commands:
     - if: $game_variables[159] == 2
       then:
-      - se: Earthquake
-      - wait: 18
-      - script: Prismfall::StageTableau.show("pf_stage_ch10_kyogre", 2.4)
-      - '\pf[MILA,shocked]Mila: The whole glacier''s screaming—\PN, look UNDER the ice! That shadow''s bigger than Rimeholt''s
-        pier!'
-      - '\pf[SOLIS,serious]Dr. Solis: Extraordinary... Lake Rime''s shelf was never inert bedrock. The Icicle Plate pinned
-        a tidal counter-weight!'
-      - '\pf[SOLIS,happy]Dr. Solis: Extracting it has awakened the Sea Basin itself—Kyogre! Record every reading before the
-        abyssal pressure spikes!'
-      - '\pf[MILA,panic]Mila: \PN! Look through the north gallery—Kyogre''s storm-front is roaring straight down the Hoarwood
-        toward FROSTWICK!'
-      - '\pf[MILA,angry]Mila: Gran won''t leave the waystation! She keeps that stove lit for lost travellers—she''ll never
-        evacuate in time!'
+      - {se: Earthquake}
+      - {wait: 18}
+      - {script: 'Prismfall::StageTableau.show("pf_stage_ch10_kyogre", 2.4)'}
+      - '\pf[MILA,shocked]Mila: The whole glacier''s screaming—\PN, look UNDER the ice! That shadow''s bigger than Rimeholt''s pier!'
+      - '\pf[SOLIS,serious]Dr. Solis: Extraordinary... Lake Rime''s shelf was never inert bedrock. The Icicle Plate pinned a tidal counter-weight!'
+      - '\pf[SOLIS,happy]Dr. Solis: Extracting it has awakened the Sea Basin itself—Kyogre! Record every reading before the abyssal pressure spikes!'
+      - '\pf[MILA,panic]Mila: \PN! Look through the north gallery—Kyogre''s storm-front is roaring straight down the Hoarwood toward FROSTWICK!'
+      - '\pf[MILA,angry]Mila: Gran won''t leave the waystation! She keeps that stove lit for lost travellers—she''ll never evacuate in time!'
       - '\pf[MILA,sad]Mila: We can''t save Frostwick AND stop Solis down here... \PN, we can''t be in two places at once!'
-      - script: Prismfall::StageTableau.hide
+      - {script: 'Prismfall::StageTableau.hide'}
       - if: pf_chose?(:ch8_reids_bridge, :cover)
         then:
-        - script: pf_choose(:ch10_mila_split, :reid_returns)
-        - se: Anim/Thunderbolt
-        - wait: 16
+        - {script: 'pf_choose(:ch10_mila_split, :reid_returns)'}
+        - {se: Anim/Thunderbolt}
+        - {wait: 16}
         - move:
             who: RB Reid (IceVault)
             route:
-            - opacity: 255
+            - {opacity: 255}
             - down
             - down
             wait: true
-        - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full,
-          \PN!'
+        - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full, \PN!'
         - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you drop out of?!'
-        - '\pf[REID,serious]Reid: Tracked Solis''s drill freight north from the Ironway—and rode ahead to bolt Gran''s shutters
-          myself!'
-        - '\pf[REID,happy]Reid: Me and Frostwick''s sled-pack are holding the Hoarwood pass right now. Nobody touches that
-          stove on my watch!'
+        - '\pf[REID,serious]Reid: Tracked Solis''s drill freight north from the Ironway—and rode ahead to bolt Gran''s shutters myself!'
+        - '\pf[REID,happy]Reid: Me and Frostwick''s sled-pack are holding the Hoarwood pass right now. Nobody touches that stove on my watch!'
         - 'Reid: Guess covering for me wasn''t such a bad bet after all, huh? Tear Solis''s rig apart and calm that sea god—GO!'
         - move:
             who: RB Reid (IceVault)
@@ -831,152 +633,130 @@ events:
             - up
             - up
             - up
-            - opacity: 0
+            - {opacity: 0}
             wait: true
         else:
-        - choices:
-          - Ride the sled-run to save Frostwick
-          - Stay in the Vault to stop Solis
-          - Cut Dr. Solis's drill cables right on the ice lip
+        - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis, Cut Dr. Solis's drill cables right on the ice lip]
           branches:
-          - - script: pf_choose(:ch10_mila_split, :save_frostwick)
+          - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
             - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first, every single time!'
-            - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to
-              Crownhaven.'
+            - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
             - '\pf[MILA,serious]Mila: Let him run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
-          - - script: pf_choose(:ch10_mila_split, :stop_solis)
+          - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
             - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
-            - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash his drill and calm
-              Kyogre NOW!'
-          - - se: Earthquake
-            - wait: 16
+            - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash his drill and calm Kyogre NOW!'
+          - - {se: Earthquake}
+            - {wait: 16}
             - '\pf[MILA,panic]Mila: \PN—NO! Get back off the calved lip! Those anchor cables are holding the whole shelf together!'
-            - se: Earth4
-            - wait: 14
-            - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields
-              only one outcome.'
+            - {se: Earth4}
+            - {wait: 14}
+            - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields only one outcome.'
             - '\pf[SOLIS,neutral]Dr. Solis: A regrettable loss of field telemetry... and of a remarkably stubborn challenger.'
-            - script: Prismfall.game_over(:GO_RB_ICE_FALL)
+            - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
           cancel: 0
-      - script: Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)
+      - {script: 'Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)'}
       - '\pf[SOLIS,shocked]Dr. Solis: Tidal pressure collapsing—aborting extraction rig! This data set is already priceless.'
       - move:
           who: RB Solis (IceVault)
           route:
           - up
           - up
-          - opacity: 0
+          - {opacity: 0}
           wait: true
-      - se: Earth4
-      - wait: 14
-      - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into
-        Ossaria''s dunes!'
+      - {se: Earth4}
+      - {wait: 14}
+      - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into Ossaria''s dunes!'
       - '\pf[ANJA,serious]Anja: Ashkaar''s border forts won''t see a sea god—they''ll think Isenmar just struck first!'
-      - '\pf[MILA,serious]Mila: War-sleds are already massing up the Mast Glacier road! We reach Anchorhold, fly to Skyreach,
-        and get the truth out!'
-      - var:
-        - RB_CH10_STEP
-        - 3
-      - var:
-        - STORY_CHAPTER
-        - 11
+      - '\pf[MILA,serious]Mila: War-sleds are already massing up the Mast Glacier road! We reach Anchorhold, fly to Skyreach, and get the truth out!'
+      - var: [RB_CH10_STEP, 3]
+      - var: [STORY_CHAPTER, 11]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - RB_CH10_STEP
-      - 2
+      var: [RB_CH10_STEP, 2]
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - RB_CH10_STEP
-      - 3
+      var: [RB_CH10_STEP, 3]
     through: true
   story: reboot_ch10
 - type: event
   name: Box c10_swa_6 plaque
-  at:
-  - 11
-  - 10
+  at: [11, 10]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - script: pf_box_plaque(:c10_swa_6)
+    - {script: 'pf_box_plaque(:c10_swa_6)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: pf_box_plaque
-      dir: down
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 10
+      var: [STORY_CHAPTER, 10]
   story: puzzle_boxes
 - type: event
   name: Box c10_swa_6 0
-  at:
-  - 13
-  - 10
+  at: [13, 10]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - script: pf_box(:c10_swa_6, 0)
+    - {script: 'pf_box(:c10_swa_6, 0)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: pf_box_pedestal
-      dir: down
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 10
+      var: [STORY_CHAPTER, 10]
   story: puzzle_boxes
 - type: event
   name: Box c10_swa_6 1
-  at:
-  - 15
-  - 10
+  at: [15, 10]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - script: pf_box(:c10_swa_6, 1)
+    - {script: 'pf_box(:c10_swa_6, 1)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: pf_box_pedestal
-      dir: down
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 10
+      var: [STORY_CHAPTER, 10]
   story: puzzle_boxes
 - type: event
   name: Box c10_swa_6 2
-  at:
-  - 17
-  - 10
+  at: [17, 10]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - script: pf_box(:c10_swa_6, 2)
+    - {script: 'pf_box(:c10_swa_6, 2)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: pf_box_pedestal
-      dir: down
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 10
+      var: [STORY_CHAPTER, 10]
   story: puzzle_boxes
+- type: event
+  name: 'RB Quorum #12 Envoy Kellen'
+  at: [16, 13]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_QUORUM_SOREN, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "if pf_quorum_fight(12)\n  pbSetSelfSwitch(@event_id, \"A\", true)\n  $game_map.need_refresh = true\nend"}
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
+  story: quorum_encounters

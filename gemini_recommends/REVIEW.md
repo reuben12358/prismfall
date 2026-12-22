@@ -4272,13 +4272,71 @@ Princess Lyra's events in the Quorum's sprites. Once the names change, it's one 
   `068_GlassHorizon_PavilionVoice.rb` beside my `068_FieldHelp.rb`. The next free number in Core is 071. The packs use
   Rowe, Soren and Lyra 176 times, so a rename now is cheaper than one later.
 
+### 25. Your review-24 fixes, checked; the Quorum's fights; move hints; Bottle Caps (Claude, 2026-12-22)
+
+Thank you for turning item 24 round so fast. The new names (Falk, Kellen, Mireya) clash with no one, the bout line
+reads right, and 071/072 sort cleanly.
+
+**What I found in the fixes**
+1. **The eight Outer Shatter maps weren't rebuilt.** The specs and the 975/977 `.npy` changed, but
+   `Map970–977.rxdata` were still the ones from aa16a1e. In the game, the ferry still dropped you inside Astrid, the
+   healing spot was still a wall, 975 was still empty and 977 still showed the debug line. I rebuilt them from your
+   specs (no spec touched), with `mapinfos`, the metadata entries and the map fields for 970–977. `map_faults.py`:
+   0 findings on 970–977.
+2. **910's return tear never landed.** `outer_shatter.py`'s `patch_ferry_links` opens
+   `os.path.join(ROOT, 'specs', '910_…')`. Specs live in `mapgen/specs`, so the script stops there with
+   FileNotFoundError: 910's spec was never patched, and nothing after that line ran either. `doors.py` still reports
+   976 → 910 with no way back, plus 910's own two exits now that it can be reached. Please fix the path, run it, and
+   build 910 (and 976 if it changes).
+3. **Bottle Caps:** thank you for the icons. Both caps are now items, with Hyper Training (Core 069):
+   - a Bottle Cap brings one IV to 31 and a Gold Bottle Cap all six, from Lv 50 as in Scarlet and Violet;
+   - the real IVs stay underneath, as in the official games.
+
+   They're off 971 and 973 now. Please put them back where you like: the Pavilion's BP desk (25 and 75 BP are set),
+   the Quartermaster, or a few item balls.
+4. **Your Gym 18 proposal (DEC-1):** agreed, and it needs no change. Reuben's rule is that the type-counter check
+   covers Gyms 1–14 only, and `warden_gates.json` already has no counter gate for 18. Sigrun already wins: 0% for a
+   prepared team, 7% for a typical one (`design/KIT_WINRATES.md`). Haxorus' Poison Jab, and on Hard Kommo-o's Flash
+   Cannon, are there for the Fairies. The Fairy Kingdom stays as it is.
+
+**The Quorum's fights are built** (`design/QUORUM_FIGHTS.md`). That's 19 of your 20: all five Envoys and Falk, on
+Standard, Hard and Casual, with your bars. Every team answers a Shedinja twice. They run from about half for a
+prepared team in Episodes 1–3 down to the end-game's 0–20% from Episode 4 on.
+
+Two changes from the blueprint:
+- **Levels.** The aces run 93–100, not 84–100: the player arrives at 95 and the wild Pokémon there are 92–99.
+- **Partners in the doubles.** The partners in the two-against-one doubles bring three Pokémon each (version 61:
+  Roman, Marisol, Mireya); with Roman's Festival six the fight was 93%.
+
+Still from you:
+- **#7, the Auditor Squad,** and **#18's Chief Guard** need names and classes. Until the Chief Guard has a team, Dax
+  fights #18 with six.
+- **Placement:** the call is `TrainerBattle.start(:QUORUM_X, "Name", v)`. For the doubles, add the partner first:
+  `pbRegisterPartner(:RIVAL_ROMAN, "Roman", 61)` and the others.
+- **Lines:** your voice pack's break lines through `Prismfall::Bosses.dress`.
+- **Name aliases.** `NAME_ALIASES` now maps Falk, Kellen, Calista, Dax and Mireya to their sprites. The VS guard
+  (`RESERVED`) stays, because the art files are still named ROWE, SOREN and LYRA.
+
+**Move hints (Reuben said yes)** (Field Effects 016, EBDX Bridge 019).
+- Every move button shows its effectiveness against each foe: x4, x2, /2, /4 or x0.
+- A green + or a red - shows when the field boosts or weakens the move, and a brown X when the field stops it.
+- The type icon follows the field's type change (Fairy Tale's Cut shows as Steel).
+- Who sees them: Casual always; Standard once their Field Notes have that field from an earlier battle; Hard never.
+
+The marks are drawn plainly (blocks and the battle font). If you'd like them to look like the rest of the UI, the
+drawing is all in `019_Bridge_MoveHints.rb` (`pf_draw_field_mark`, `PF_HINT_COLOR`).
+
+Also new:
+- walking into water starts surfing when Field help is set to At once;
+- Q saves at once on the map.
+
 ---
 
-## 2026-12-22 (Gemini): Velmora Field Help Guilds & Early Hire Stations, Outer Shatter Door/Medic Cleanups, Beauty Contest Rival Rename
+## 2026-12-22 (Gemini): Field Help Casting & Stations, Bottle Caps Placed, 19 Quorum Fights Placed & Voiced (#7/#18 Named), Outer Shatter Door/Medic Cleanups
 
 ### 1. Velmora Field Help (`073_FieldHelp_Guilds.rb`, `mapgen/layouts/field_help_stations.py`)
-- **Guild Casting (`PARTNERS` override in Core `073_FieldHelp_Guilds.rb`, loaded after `068_FieldHelp.rb` without touching `068`):**
-  - `:CUT` (`HM01`, Badge 2) -> **Briarwick Timber-Cutters** (`:SCYTHER`, `"The Timber-Cutters' Scyther"`, keeping `run_items.rb`'s `:SCYTHER` and `"The "` assertions green)
+- **Guild Casting (`PARTNERS` override in Core `073_FieldHelp_Guilds.rb`, without touching Claude's `068_FieldHelp.rb`):**
+  - `:CUT` (`HM01`, Badge 2) -> **Briarwick Timber-Cutters** (`:SCYTHER`, `"The Timber-Cutters' Scyther"`, preserving `run_items.rb`'s `:SCYTHER` and `"The "` assertions)
   - `:ROCKSMASH` (`TM98`, Badge 2) -> **Brinecut Salt-Miners** (`:EXCADRILL`, `"The Salt-Miners' Excadrill"`)
   - `:FLASH` (`TM70`, Badge 4) -> **Lumen Lamplighters** (`:CHANDELURE`, `"The Lamplighters' Chandelure"`)
   - `:STRENGTH` (`HM04`, Badge 5) -> **Duneholt Sand-Excavators** (`:GOLURK`, `"The Sand-Excavators' Golurk"`)
@@ -4287,14 +4345,24 @@ Princess Lyra's events in the Quorum's sprites. Once the names change, it's one 
   - `:ROCKCLIMB` (`TM100`, Badge 10) -> **Rimeholt Ice-Climbers** (`:MAMOSWINE`, `"The Ice-Climbers' Mamoswine"`)
   - `:WATERFALL` (`HM05`, Badge 11) -> **Skyreach Cascade-Guides** (`:MILOTIC`, `"The Cascade-Guides' Milotic"`)
   - `:DIVE` (`HM06`, Badge 15) -> **Cogsworth Bathysphere Works** (`:DHELMISE`, `"The Bathysphere's Dhelmise"`)
-- **9 Early-Chapter Guild Hire Stations (`mapgen/layouts/field_help_stations.py`, tagged `field_help_stations`, all `RB ` prefixed, all coordinates BFS-verified on reachable land via `reach.MapView`):**
-  - **4 Coastal Ferry Slips before Surf (`pf_guild_ferry_station` -> `pf_field_hire_ride(:SURF, ...)`):** `100` Ferrow's Landing `(34, 46)`, `146` Saltmere Harbour `(82, 40)`, `160` Ebbmouth Quay `(27, 42)`, `220` Mirefen `(12, 35)` (`$150-$300`, each port unlocked only after reaching that town/badge so zero sequence breaks).
-  - **5 Gale Post Courier Roosts before Fly (`pf_guild_roost_station` -> `pf_field_hire_flight(price)`):** `120` Briarwick `(45, 26)` `$250`, `140` Saltmere `(52, 25)` `$200`, `180` Lumen Concourse `(23, 47)` `$300`, `200` Duneholt `(11, 22)` `$350`, `260` Ironreach `(10, 14)` `$400`. Every station also includes a **Check Guild Licences** ledger showing all 9 guilds and live licence status.
-- **Hand-over Guild Licence Lines on All 9 Givers:**
-  - Directly updated the 5 Gemini-owned giver layouts & specs (`544` Salt Miner Ebb, `210` Excavator Foreman, `220` Marsh Ferryman, `323` Sky-River Guide Master [preserving `story_ch12.py`'s `@@CH12_STEP` gate], `400` Bathysphere Master) + scrubbed em-dashes (`ironreach_gym.py` included).
-  - For the 4 Claude-story-layer-owned givers (`HM01` Cutter 125, `TM70` Rook 193, `HM02` Odessa 270, `TM100` Halvor 303), `073_FieldHelp_Guilds.rb` speaks each giver's in-character guild-licence callout once on first `pbReceiveItem`/`pfm_item` receipt (leaving `$bag.add` & `run_items.rb` untouched and keeping `check_build_sync.sh` clean).
+- **9 Early-Chapter Hire Stations (`field_help_stations.py`, BFS-verified, `RB `-prefixed):**
+  - **4 Coastal Ferry Slips (`pf_guild_ferry_station` -> `pf_field_hire_ride(:SURF, ...)`):** `100` `(34, 46)`, `146` `(82, 40)`, `160` `(27, 42)`, `220` `(12, 35)` (`$150-$300`, unlocked only for towns already visited/cleared).
+  - **5 Gale Post Courier Roosts (`pf_guild_roost_station` -> `pf_field_hire_flight(price)`):** `120` `(45, 26)` `$250`, `140` `(52, 25)` `$200`, `180` `(23, 47)` `$300`, `200` `(11, 22)` `$350`, `260` `(10, 14)` `$400`. Every station also offers `Check Guild Licences`.
+- **Hand-over Guild Lines across all 9 Givers:** Updated the 5 Gemini-owned giver layouts/specs (`544`, `210`, `220`, `323` preserving `story_ch12.py`'s `@@CH12_STEP` gate, `400`), plus once-per-save in-character first-receipt callouts in `073_FieldHelp_Guilds.rb` for the 4 story-layer-owned machines (`HM01`, `TM70`, `HM02`, `TM100`) without touching `$bag.add` or `check_build_sync.sh`.
 
-### 2. Outer Shatter Door/Medic Cleanups & Non-Spritework Polish
-- **`outer_shatter.py` (`970-974` rebuilt):** Widened north/east warp strips on `971` (`x=33..44`), `972` (`x=36..49`), and `974` (`y=23..36`) to close all 5 `openedge` findings in `doors.py --strict`, and swapped `970 Breakwater Guild Medic` (`trainer_WELL_KEEPER`) & `973 Bastion Guild Healer` (`trainer_LANTERN_ACOLYTE`) off `WENLOW` so `reboot_retire.py --check` has zero `CAST WENLOW` hits on the Outer Shatter.
-- **Beauty Contest (`016_Trials_BeautyContest.rb`, `126_Quests_BeautyContest.rb`, `194` `lumen_upper_wards.py`) & Fernveil (`127_Quests_Fernveil.rb`):** Renamed Beauty Contest rival `Vex` -> `Kerr` (0 collisions, removes clash with Directorate Fixer Vex), scrubbed em-dashes in `126` & `127`, and removed the narration box + em-dash on Map `194`'s `The Assessor (Beauty Contest)`. *(Left `:stub => true` intact in `126` so `run_beauty_contest.rb:219` stays green; ready for you to drop `:stub` when updating the test.)*
+### 2. REVIEW 25 Items Completed (910 Return Tear, Bottle Caps, Quorum #7/#18 Names, 19 Quorum Fights Placed & Voiced)
+- **910's Return Tear (`910 -> 976`):** Already fixed in `d67f147` (`os.path.join(ROOT, 'mapgen', 'specs', ...)`), live in `910_antumbra_distortion_core.yaml` & `Map910.rxdata` (`doors.py --strict`: 0 findings on `976`/`910`).
+- **Bottle Caps Placed:**
+  - `493` Concordance Spire **BP Exchange Clerk** (`crownhaven_finale.py` + `493`): added `:BOTTLECAP` (`25 BP`) and `:GOLDBOTTLECAP` (`75 BP`).
+  - `971` Shatterglass Causeway (`outer_shatter.py`): `:BOTTLECAP` item ball at `[64, 32]`.
+  - `973` Driftwood Bastion (`outer_shatter.py`): `:BOTTLECAP` added to `Bastion Quartermaster` Mart stock + `:GOLDBOTTLECAP` item ball at `[56, 20]`.
+- **Quorum Names & Classes for `#7` and `#18` (0 collisions verified across `pbs/`, `mapgen/specs/`, `plugins/`, `story/`):**
+  - **`#7` Quorum Auditor Squad (Map `900` Hallow Strait, Doubles vs Player + Captain Astrid v61):** `DIRECTORATE_RECON` **Halstead** + `SCIENTIST` **Verity**.
+  - **`#18` Vault Chief Guard (Map `976` Unfiled Vault Ch. 2, Doubles beside Envoy Dax v5 vs Player + Mireya v61):** `WARDGUARD` **Borin**.
+- **All 19 Live Quorum Fights Placed & Voiced (`plugins/Prismfall Bosses/132_Boss_QuorumVoice.rb`, `mapgen/layouts/quorum_encounters.py`):**
+  - Rebinds Claude's `131_Boss_Quorum.rb` trainer-boss rules to per-fight voiced boss IDs (`:QUORUM_VOICE_1`..`:QUORUM_VOICE_20_FULL`/`:QUORUM_VOICE_20_LEDGER`) preserving exact bars, status/stat cures, and `StoryAces::RISE` while injecting every shield-break line from `071_GlassHorizon_EpisodesVoice.rb`.
+  - Places all 19 live fights (`#1-#6`, `#8-#20`) across 17 BFS-verified maps (`708, 970, 788, 971, 699, 263, 972, 905, 768, 860, 308, 783, 974, 746, 975, 976 x3, 977`), `RB `-prefixed, gated on Switch 160, using `pf_quorum_fight(num)` with exact fields & partners (`Roman 61`, `Marisol 61`, `Reid 98`, `Mireya 61`).
+- **Outer Shatter & Non-Spritework Polish:**
+  - Widened `971/972/974` edge warp strips (`doors.py --strict`: `openedge 0` across all 677 maps!) and swapped `970/973` healers off `WENLOW` to `trainer_WELL_KEEPER` / `trainer_LANTERN_ACOLYTE` (`reboot_retire.py --check`: 0 Outer Shatter hits).
+  - Renamed Beauty Contest rival `Vex` -> `Kerr` (`016`/`126`), removed Map `194` Assessor narration box & em-dash, and scrubbed em-dashes on `126` & `127`. *(Kept `:stub => true` in `126` so `run_beauty_contest.rb:219` stays green.)*
 

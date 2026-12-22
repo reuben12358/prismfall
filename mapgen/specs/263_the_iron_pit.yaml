@@ -466,8 +466,8 @@ events:
   - graphic: {sprite: NPC 15, dir: left}
     trigger: action
     move: fixed
-    commands: ['WELCOME TO THE IRON PIT, FOLKS! MINED OUT IN THE AUREL ERA, PACKED RED WITH HONEST SAND!', 'EIGHTEEN BANNERS ON THE NORTH DAIS FOR
-        THE CONCLAVE, AND THREE IRONREACH OPEN STANDOUTS WAITING RIGHT INSIDE THE RAILS!']
+    commands: ['WELCOME TO THE IRON PIT, FOLKS! MINED OUT IN THE AUREL ERA, PACKED RED WITH HONEST SAND!', 'EIGHTEEN BANNERS ON THE NORTH DAIS FOR THE CONCLAVE, AND
+        THREE IRONREACH OPEN STANDOUTS WAITING RIGHT INSIDE THE RAILS!']
 - type: event
   name: Garret
   at: [35, 21]
@@ -535,8 +535,8 @@ events:
   - graphic: {sprite: NPC 21, dir: down}
     trigger: action
     move: fixed
-    commands: ['Pit Clerk: Commander Hollis has called the roll of all eighteen Wardens — sixteen at the long table behind me, two watching from the galleries,
-        as tradition permits.', 'Pit Clerk: Even Warden Kaito gave his full address to the assembly: ''Here.'' Shortest speech in Iron Pit records.']
+    commands: ['Pit Clerk: Commander Hollis has called the roll of all eighteen Wardens — sixteen at the long table behind me, two watching from the galleries, as
+        tradition permits.', 'Pit Clerk: Even Warden Kaito gave his full address to the assembly: ''Here.'' Shortest speech in Iron Pit records.']
 - type: event
   name: Accord Observer
   at: [25, 6]
@@ -575,10 +575,10 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: "if $game_switches && $game_switches[195]\n  pbMessage(_INTL(\"IRON PIT — CHALK BRACKET BOARD (in Nell's neatest hand): Round 1: Dunmore · Round\
-        \ 2: Ysa · Semifinal: Old Gristle · Final: Roman Vance (underlined twice in red chalk).\"))\nelse\n  pbMessage(_INTL(\"IRON PIT — CHALK BRACKET BOARD\
-        \ (in Nell's neatest hand): Round 1: Dunmore · Round 2: Ysa · Semifinal: Old Gristle · Final: Kestrel Vane (TEAM COMPOST — crossed out twice and rewritten\
-        \ neatly).\"))\nend"}
+    - {script: "if $game_switches && $game_switches[195]\n  pbMessage(_INTL(\"IRON PIT — CHALK BRACKET BOARD (in Nell's neatest hand): Round 1: Dunmore · Round 2:\
+        \ Ysa · Semifinal: Old Gristle · Final: Roman Vance (underlined twice in red chalk).\"))\nelse\n  pbMessage(_INTL(\"IRON PIT — CHALK BRACKET BOARD (in Nell's\
+        \ neatest hand): Round 1: Dunmore · Round 2: Ysa · Semifinal: Old Gristle · Final: Kestrel Vane (TEAM COMPOST — crossed out twice and rewritten neatly).\"\
+        ))\nend"}
 - type: sign
   name: Conclave Dais Plaque West
   at: [11, 5]
@@ -3356,3 +3356,21 @@ events:
     move: fixed
     commands:
     - {script: 'pf_trial_talk(:TRIAL_NA_GARRET)'}
+- type: event
+  name: 'RB Quorum #6 Envoy Dax'
+  at: [20, 17]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_QUORUM_DAX, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "if pf_quorum_fight(6)\n  pbSetSelfSwitch(@event_id, \"A\", true)\n  $game_map.need_refresh = true\nend"}
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
+  story: quorum_encounters
