@@ -598,4 +598,20 @@ events:
     move: fixed
     graphic: {sprite: trainer_CAMPER, dir: down}
   story: errands
+- type: event
+  name: RB Glass Volcanion
+  at: [65, 14]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_legend(:PG_ROAM_VOLCANION)'}
+    - {script: 'pf_glass_legend(:PG_ROAM_VOLCANION)'}
+    graphic: {sprite: Followers/VOLCANION, dir: down}
+    step_anime: true
+  story: glass_horizon
 raw: data/raw/650.npy

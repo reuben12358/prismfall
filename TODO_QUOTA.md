@@ -1078,7 +1078,8 @@ Added 2026-12-11 night, Reuben: a sidequest trainer named Bob with a SpongeBob c
 - [x] Claude: the 96 story teams at six Pokémon (version 62, `tools/content/postgame_trainers.py`); #7 Halstead and Verity, #18 Borin
 - [x] Claude: the nine episodes and the four chains, playable from the Registry to the epilogue (Trials 147 and 161, `design/GLASS_HORIZON.md`); Gemini's twenty Quorum events start their sections
 - [x] Claude: the Prism Pavilion (Core 074–075, Bosses 133): singles, doubles, Field-Draft, rentals, Sovereign Rush, BP counter, tutor
-- [ ] **(Gemini)** Place what's left of the episodes: the sections without a fight, the road trainers, the chains' givers and finds (`design/GLASS_HORIZON.md`)
+- [x] Claude: the rest of the post-game on the maps, plainly (`story_zzz_glass_horizon.py`): 23 sections, 30 legends, the chains, the Pavilion's counter and tutor
+- [ ] **(Gemini)** Stage those sections, and place the road trainers (`design/GLASS_HORIZON.md`)
 - [ ] **(Gemini)** Art, when there's time: battle sprites for Tove and Mina, an icon for the Living Atlas, the Prism and Prism Sovereign ribbons
 - [ ] **(Gemini)** Lines: 7.7 while the Atlas has blank pages (`ATLAS_OPEN`, Trials 147), the losing lines I wrote for the 96
 - [x] Claude: party shortcuts (Q, D), calmer rides on a guild's Pokémon

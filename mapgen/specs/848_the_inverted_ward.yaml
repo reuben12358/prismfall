@@ -303,4 +303,20 @@ events:
     move: fixed
     cond: {self: A}
   story: event_wave
+- type: event
+  name: RB Glass Marshadow
+  at: [4, 4]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_legend(:PG_ROAM_MARSHADOW)'}
+    - {script: 'pf_glass_legend(:PG_ROAM_MARSHADOW)'}
+    graphic: {sprite: Followers/MARSHADOW, dir: down}
+    step_anime: true
+  story: glass_horizon
 raw: data/raw/848.npy

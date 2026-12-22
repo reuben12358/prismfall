@@ -144,4 +144,19 @@ events:
     - {comment: 'Condition: glass_fight(7)'}
     - {script: pf_quorum_fight(7)}
   story: quorum_encounters
+- type: event
+  name: RB Glass 4.1 Odessa
+  at: [14, 47]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass(4, 1)'}
+    - {script: 'pf_glass(4, 1)'}
+    graphic: {sprite: ODESSA, dir: down}
+  story: glass_horizon
 raw: data/raw/900.npy

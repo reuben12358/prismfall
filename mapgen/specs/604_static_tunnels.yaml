@@ -276,3 +276,19 @@ events:
     cond:
       var: [STORY_CHAPTER, 5]
   story: optional_areas
+- type: event
+  name: RB Glass Raikou
+  at: [36, 30]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_legend(:PG_ROAM_RAIKOU)'}
+    - {script: 'pf_glass_legend(:PG_ROAM_RAIKOU)'}
+    graphic: {sprite: Followers/RAIKOU, dir: down}
+    step_anime: true
+  story: glass_horizon

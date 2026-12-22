@@ -177,30 +177,44 @@ class << DemoRun
   end
 
   # walk to a tile over plain floor only (never across ice, which would slide)
+  # Walk to (tx, ty). The route is searched once and followed; it's searched again only if the player isn't on it (a wild
+  # battle's step, an event in the way). Searching at every step took minutes on a 150-tile road.
   def g_floor_to(tx, ty, limit = 3000)
     f = 0
+    path = nil                                       # cell => the direction to take from it
+    stuck = 0
     loop do
       g_idle
-      return true if $game_player.x == tx && $game_player.y == ty
-      start = [$game_player.x, $game_player.y]
-      first = { start => nil }
-      q = [start]
-      dir = nil
-      until q.empty? || dir
-        c = q.shift
-        G_DIRS.each do |d, (dx, dy)|
-          n = [c[0] + dx, c[1] + dy]
-          next if first.key?(n) || !$game_player.passable?(c[0], c[1], d)
-          next if $game_map.terrain_tag(n[0], n[1]).ice && n != [tx, ty]
-          first[n] = first[c] || d
-          (dir = first[n]; break) if n == [tx, ty]
-          q << n
+      here = [$game_player.x, $game_player.y]
+      return true if here == [tx, ty]
+      path = nil if path && (!path.key?(here) || stuck > 0)
+      if !path
+        from = { here => nil }
+        q = [here]
+        until q.empty? || from.key?([tx, ty])
+          c = q.shift
+          G_DIRS.each do |d, (dx, dy)|
+            n = [c[0] + dx, c[1] + dy]
+            next if from.key?(n) || !$game_player.passable?(c[0], c[1], d)
+            next if $game_map.terrain_tag(n[0], n[1]).ice && n != [tx, ty]
+            from[n] = [c, d]
+            q << n
+          end
+        end
+        return false if !from.key?([tx, ty])
+        path = {}
+        n = [tx, ty]
+        while from[n]
+          c, d = from[n]
+          path[c] = d
+          n = c
         end
       end
-      return false if !dir
-      $game_player.move_generic(dir)
+      $game_player.move_generic(path[here])
+      g_idle
+      stuck = ([$game_player.x, $game_player.y] == here) ? stuck + 1 : 0
       f += 1
-      return false if f > limit
+      return false if f > limit || stuck > 20
     end
   end
 

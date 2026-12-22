@@ -356,15 +356,15 @@
 | **Valen's Order** `PG_ZYGARDE` | 22 | `switch(285)` | Ilsa · Valen's memorial (the Basilica garden) (483) | ★ · 98 | The Cell on the plinth, and every other Cell in Velmora. **Twist:** Zygarde Complete; already the PC's if ZYGARDE_CHOOSES (P3), then this is its 100% form. S289. | ABILITYPATCH, EXPCANDYXL x4; +5 pts |  | wired |
 | **Echoes of Distant Worlds** `PG_BOX_LEGENDS` | 22 | `switch(285)` | Larch · the Registry board (493) | ★ · 98 | Three sets of things that were never Velmora's: Creation and Life, Light and Crown, Tera and Apex. **Twist:** The box legends in three anomaly sets, each with a cameo or Warden guide. S290-S292. | ADAMANTCRYSTAL, LUSTROUSGLOBE, PPMAX x2; +5 pts |  | wired |
 | **The 18-Plate Convergence** `PG_ARCEUS` | 22 | `switch(285) && switch(267) && !switch(265); after PG_WEATHER_TRIO, PG_TAO_TRIO, PG_GIRATINA, PG_ZYGARDE` | the eighteen Wardens · the Prism Arena (491) | ★ · 100 | On the Ring where Valen held it, the eighteen Wardens kneel at the pylons again, empty-handed this time, because they want to see. **Twist:** Arceus Lv 100 with the Legend Plate, 4 bars, :catch => :last_bar. Never on the Ruin Route (S265), never after the Gilded Chain. S294. | MASTERBALL, ABILITYPATCH x2; +5 pts |  | wired |
-| **Episode 1: The Open Harbor** `PG_EP1` | 22 | `switch(160) && switch(270) && !switch(265)` | Dorian ·  (491) | ★ · 93 | Dorian has opened Crownhaven's opera without a censor for the first time. He's kept you a seat. | $20000, BOTTLECAP x2; +3 pts | [:POSTGAME] | wired |
-| **Episode 2: Braille & Mirrors** `PG_EP2` | 22 | `switch(160) && switch(270) && !switch(265); after PG_EP1` | Mila ·  (788) | ★ · 94 | The Braille at Stonesleep is warm to the touch. Mila and Sahar are in the nave. | $20000, ABILITYCAPSULE, BOTTLECAP x2; +3 pts | [:POSTGAME] | wired |
-| **Episode 3: Null & Iron Scrolls** `PG_EP3` | 22 | `switch(160) && switch(270) && !switch(265); after PG_EP2` | Roman ·  (699) | ★ · 95 | The bulkhead at the old Black Site has blown. Roman and Maren are going in. | $25000, PPMAX x2, BOTTLECAP x3; +3 pts | [:POSTGAME] | wired |
-| **Episode 4: Wings Over Hallow Strait** `PG_EP4` | 22 | `switch(160) && switch(270) && !switch(265); after PG_EP3` | Odessa ·  (900) | ★ · 96 | Three winged gales have broken out over the peaks. Odessa has their bearings. | $25000, ABILITYPATCH; +3 pts | [:POSTGAME] | wired |
+| **Episode 1: The Open Harbor** `PG_EP1` | 22 | `switch(160) && switch(270) && !switch(265)` | Dorian ·  (491) | ★ · 93 | Crownhaven's opera opens tonight without a censor. Dorian kept you a seat. | $20000, BOTTLECAP x2; +3 pts | [:POSTGAME] | wired |
+| **Episode 2: Braille & Mirrors** `PG_EP2` | 22 | `switch(160) && switch(270) && !switch(265); after PG_EP1` | Mila ·  (788) | ★ · 94 | The Braille at Stonesleep is warm to the touch. Try the west chamber. | $20000, ABILITYCAPSULE, BOTTLECAP x2; +3 pts | [:POSTGAME] | wired |
+| **Episode 3: Null & Iron Scrolls** `PG_EP3` | 22 | `switch(160) && switch(270) && !switch(265); after PG_EP2` | Roman ·  (699) | ★ · 95 | The bulkhead at the old Black Site has blown. Roman is going in. | $25000, PPMAX x2, BOTTLECAP x3; +3 pts | [:POSTGAME] | wired |
+| **Episode 4: Wings Over Hallow Strait** `PG_EP4` | 22 | `switch(160) && switch(270) && !switch(265); after PG_EP3` | Odessa ·  (900) | ★ · 96 | Three winged gales broke out over the peaks. Odessa is at Hallow Strait. | $25000, ABILITYPATCH; +3 pts | [:POSTGAME] | wired |
 | **Episode 5: Canopy & Moon** `PG_EP5` | 22 | `switch(160) && switch(270) && !switch(265); after PG_EP4` | Ysolde ·  (768) | ★ · 97 | Half the Dreaming Quarter hasn't woken since midnight. Find Ysolde. | $30000, GOLDBOTTLECAP; +3 pts | [:POSTGAME] | wired |
-| **Episode 6: Tempest & Ember** `PG_EP6` | 22 | `switch(160) && switch(270) && !switch(265); after PG_EP5` | Rook ·  (742) | ★ · 98 | Three beasts are running the Static Tunnels, the Undersands road and Lake Rime. Rook and Anja are at Mirror Mere. | $30000, ABILITYPATCH, PPMAX x3; +3 pts | [:POSTGAME] | wired |
-| **Episode 7: Truth, Ideals & Starfall** `PG_EP7` | 22 | `switch(160) && switch(270) && !switch(265); after PG_EP6` | Tamsin ·  (973) | ★ · 99 | Five of the Wardens have each found something quiet. Tamsin and Bastian have the list, at Driftwood Bastion. | $40000, GOLDBOTTLECAP, BEASTBALL x10; +3 pts | [:POSTGAME] | wired |
-| **Episode 8: The Unfiled Vault** `PG_EP8` | 22 | `switch(160) && switch(270) && !switch(265); after PG_EP7` | Harlan ·  (491) | ★ · 100 | Orin Vey has asked for a parole hearing. Harlan is holding it at Crownhaven. | $40000, ABILITYPATCH, GOLDBOTTLECAP; +3 pts | [:POSTGAME] | wired |
-| **Episode 9: The Nineteenth Dais** `PG_EP9` | 22 | `switch(160) && switch(270) && !switch(265); after PG_EP8` | Reid ·  (491) | ★ · 101 | The Champion Defence: five challengers at the Prism Arena, one after another. | $100000, GOLDBOTTLECAP x2; +3 pts | [:POSTGAME] | wired |
+| **Episode 6: Tempest & Ember** `PG_EP6` | 22 | `switch(160) && switch(270) && !switch(265); after PG_EP5` | Rook ·  (742) | ★ · 98 | Three beasts are running the old circuit. Rook is at Mirror Mere. | $30000, ABILITYPATCH, PPMAX x3; +3 pts | [:POSTGAME] | wired |
+| **Episode 7: Truth, Ideals & Starfall** `PG_EP7` | 22 | `switch(160) && switch(270) && !switch(265); after PG_EP6` | Tamsin ·  (973) | ★ · 99 | Five Wardens each found something quiet. Tamsin is at Driftwood Bastion. | $40000, GOLDBOTTLECAP, BEASTBALL x10; +3 pts | [:POSTGAME] | wired |
+| **Episode 8: The Unfiled Vault** `PG_EP8` | 22 | `switch(160) && switch(270) && !switch(265); after PG_EP7` | Harlan ·  (491) | ★ · 100 | Orin Vey asked for a parole hearing, at the Prism Arena in Crownhaven. | $40000, ABILITYPATCH, GOLDBOTTLECAP; +3 pts | [:POSTGAME] | wired |
+| **Episode 9: The Nineteenth Dais** `PG_EP9` | 22 | `switch(160) && switch(270) && !switch(265); after PG_EP8` | Reid ·  (491) | ★ · 101 | Five challengers want the Champion's title. The Prism Arena, Crownhaven. | $100000, GOLDBOTTLECAP x2; +3 pts | [:POSTGAME] | wired |
 | **The Living Atlas** `PG_CHAIN_ATLAS` | 22 | `switch(160) && switch(270) && !switch(265)` | Professor Larch ·  (970) | ★ · 93 | Fill 150 pages of the Living Atlas, then see Professor Larch on Breakwater Reach. | +3 pts | [:POSTGAME] | wired |
 | **The Unfiled Ledger** `PG_CHAIN_LEDGER` | 22 | `switch(160) && switch(270) && !switch(265)` | Broker Maren ·  (973) | ★ · 93 | Falk's first siphon cache is humming under Lumen's Lowlight. Break it. | +3 pts | [:POSTGAME] | wired |
 | **The Seven Hearths** `PG_CHAIN_HEARTHS` | 22 | `switch(160) && switch(270) && !switch(265)` | Marisol ·  (140) | ★ · 93 | Saltmere's breakwater crew needs three lengths of salvaged timber. | +3 pts | [:POSTGAME] | wired |
@@ -13024,9 +13024,9 @@ On the Ring where Valen held it, the eighteen Wardens kneel at the pylons again,
 
 *Chapter 22 · Dorian,  (map 491) · rank 1 · 3 points · unlock `switch(160) && switch(270) && !switch(265)`*
 
-Dorian has opened Crownhaven's opera without a censor for the first time. He's kept you a seat.
+Crownhaven's opera opens tonight without a censor. Dorian kept you a seat.
 
-**Quest log steps:** `s1`: Dorian has opened Crownhaven's opera without a censor for the first time. He's kept you a seat. · `s2`: Elowen's three border stones have been humming since dawn. Juno is on the lane. · `s3`: Someone drilled the border stones and went on to the Bride Grove. Follow the brass shavings. · `s4`: Black mochi is seeping up under the Moon Market. Corvin and Nyx are in the Underveil. · `s5`: Captain Astrid sails for Breakwater Reach, in the Outer Shatter. Meet her at Ferrow's pier. · `s6`: Professor Larch is unpacking on Breakwater Reach's terrace.
+**Quest log steps:** `s1`: Crownhaven's opera opens tonight without a censor. Dorian kept you a seat. · `s2`: Elowen's border stones are humming. Juno is on the Ferrymen's Mile. · `s3`: Brass shavings lead from the border stones to the Bride Grove. · `s4`: Black mochi is seeping up under the Moon Market. Find Corvin there. · `s5`: Sail with Captain Astrid from Ferrow's pier to Breakwater Reach. · `s6`: Professor Larch is unpacking on Breakwater Reach's terrace.
 
 **Reward:** $20000, BOTTLECAP x2; +3 pts. **Touches:** [:POSTGAME].
 
@@ -13034,9 +13034,9 @@ Dorian has opened Crownhaven's opera without a censor for the first time. He's k
 
 *Chapter 22 · Mila,  (map 788) · rank 1 · 3 points · unlock `switch(160) && switch(270) && !switch(265)`*
 
-The Braille at Stonesleep is warm to the touch. Mila and Sahar are in the nave.
+The Braille at Stonesleep is warm to the touch. Try the west chamber.
 
-**Quest log steps:** `s1`: The Braille at Stonesleep is warm to the touch. Mila and Sahar are in the nave. · `s2`: Fresh copper wire runs on from Stonesleep. Calista is after the other titans. · `s3`: Two younger titans, one of thunder and one of fang, keep the last vault shut. Start with Mentor Tove. · `s4`: The three mirror lakes have stopped reflecting the sky. Ilsa is waiting by the water in Lucent. · `s5`: Cross the Shatterglass Causeway, north out of Breakwater Reach. · `s6`: Someone in an obsidian cloak is standing on the causeway's north bridge.
+**Quest log steps:** `s1`: The Braille at Stonesleep is warm to the touch. Try the west chamber. · `s2`: Copper wire runs on through Stonesleep. Calista is after the titans. · `s3`: Two younger titans keep Stonesleep's last vault shut. · `s4`: Three mirror lakes stopped reflecting the sky. Ilsa is in the Speculum. · `s5`: Cross the Shatterglass Causeway, north out of Breakwater Reach. · `s6`: Someone in an obsidian cloak is waiting on the causeway's north bridge.
 
 **Reward:** $20000, ABILITYCAPSULE, BOTTLECAP x2; +3 pts. **Touches:** [:POSTGAME].
 
@@ -13044,9 +13044,9 @@ The Braille at Stonesleep is warm to the touch. Mila and Sahar are in the nave.
 
 *Chapter 22 · Roman,  (map 699) · rank 1 · 3 points · unlock `switch(160) && switch(270) && !switch(265)`*
 
-The bulkhead at the old Black Site has blown. Roman and Maren are going in.
+The bulkhead at the old Black Site has blown. Roman is going in.
 
-**Quest log steps:** `s1`: The bulkhead at the old Black Site has blown. Roman and Maren are going in. · `s2`: Quorum demolition is coming through the Black Site's archive wall. · `s3`: Kaito has opened the Iron Pit: five rounds, one after another. · `s4`: Three horned silhouettes went down the old mine shafts. Kaito and Juno have marked where. · `s5`: Dax is back at the Iron Pit's archive wing, with a crew. Roman wants you beside him. · `s6`: Maren wants everyone at Driftwood Bastion. The clues fit together.
+**Quest log steps:** `s1`: The bulkhead at the old Black Site has blown. Roman is going in. · `s2`: Quorum demolition is coming through the Black Site's archive wall. · `s3`: Kaito has opened the Iron Pit: five rounds, one after another. · `s4`: Three horned silhouettes went down the old mine shafts. Ask Kaito. · `s5`: Dax is back at the Iron Pit, with a crew. Roman wants you beside him. · `s6`: Maren wants everyone at Driftwood Bastion. The clues fit together.
 
 **Reward:** $25000, PPMAX x2, BOTTLECAP x3; +3 pts. **Touches:** [:POSTGAME].
 
@@ -13054,9 +13054,9 @@ The bulkhead at the old Black Site has blown. Roman and Maren are going in.
 
 *Chapter 22 · Odessa,  (map 900) · rank 1 · 3 points · unlock `switch(160) && switch(270) && !switch(265)`*
 
-Three winged gales have broken out over the peaks. Odessa has their bearings.
+Three winged gales broke out over the peaks. Odessa is at Hallow Strait.
 
-**Quest log steps:** `s1`: Three winged gales have broken out over the peaks. Odessa has their bearings. · `s2`: A Quorum siphon barge lies at anchor in Hallow Strait. Astrid is going to board it. · `s3`: Marisol knows where the Eon pair and Manaphy are sheltering: Tide-Vault Shoals, and the strait. · `s4`: The water churned white between the reef bridges. Kellen is down there. · `s5`: Kellen has ringed Shardfall's four altars. Stand before each Guardian first. · `s6`: Kellen's flagship has dropped anchor off Shardfall. Marisol won't let you go alone.
+**Quest log steps:** `s1`: Three winged gales broke out over the peaks. Odessa is at Hallow Strait. · `s2`: A Quorum siphon barge lies in Hallow Strait. Astrid means to board it. · `s3`: Marisol is at Tide-Vault Shoals. Something is sheltering in the deep. · `s4`: The water churned white between Tide-Vault's reef bridges. · `s5`: Four altars, four Guardians. Captain Edda sails to the Shardfall Isles. · `s6`: Kellen's flagship has dropped anchor off the Shardfall Isles.
 
 **Reward:** $25000, ABILITYPATCH; +3 pts. **Touches:** [:POSTGAME].
 
@@ -13066,7 +13066,7 @@ Three winged gales have broken out over the peaks. Odessa has their bearings.
 
 Half the Dreaming Quarter hasn't woken since midnight. Find Ysolde.
 
-**Quest log steps:** `s1`: Half the Dreaming Quarter hasn't woken since midnight. Find Ysolde. · `s2`: Someone was laughing in the Dreaming Quarter's square. It wasn't a dream. · `s3`: Something is mending the Gloamwood. Celestine is under the silver canopy. · `s4`: Rings are opening out of thin air in the Moon Market. Nyx and Corvin want a word. · `s5`: Mireya has walked into the Gloamwood alone. · `s6`: Chief Haru and Mina have found an old harvest crown stirring in the Hoarwood.
+**Quest log steps:** `s1`: Half the Dreaming Quarter hasn't woken since midnight. Find Ysolde. · `s2`: Someone is laughing in the Dreaming Quarter's square. It isn't a dream. · `s3`: Something is mending the Gloamwood. Celestine is under its canopy. · `s4`: Rings are opening out of thin air in the Moon Market. Nyx saw one. · `s5`: Mireya has walked into the Gloamwood alone. · `s6`: An old harvest crown is stirring in the Hoarwood.
 
 **Reward:** $30000, GOLDBOTTLECAP; +3 pts. **Touches:** [:POSTGAME].
 
@@ -13074,9 +13074,9 @@ Half the Dreaming Quarter hasn't woken since midnight. Find Ysolde.
 
 *Chapter 22 · Rook,  (map 742) · rank 1 · 3 points · unlock `switch(160) && switch(270) && !switch(265)`*
 
-Three beasts are running the Static Tunnels, the Undersands road and Lake Rime. Rook and Anja are at Mirror Mere.
+Three beasts are running the old circuit. Rook is at Mirror Mere.
 
-**Quest log steps:** `s1`: Three beasts are running the Static Tunnels, the Undersands road and Lake Rime. Rook and Anja are at Mirror Mere. · `s2`: Quorum ice-breakers have rammed the shelf at the Whalebone Vault. · `s3`: Drills have gone through Cinderhorn's vent wall. Brann says to pack heat-gloves. · `s4`: Dust is climbing out of the Undersands. Dax is trying to wake what sleeps under them. · `s5`: Sea and earth woke on one day. Sigrun is waiting on the summit at Skyreach. · `s6`: Arch-Auditor Falk is standing on Ashen Atoll's obsidian bridge. He asked for you by name. · `s7`: Four disaster seals cracked, one in each of four kingdoms. Settle them before they spread.
+**Quest log steps:** `s1`: Three beasts are running the old circuit. Rook is at Mirror Mere. · `s2`: Quorum ice-breakers have rammed the shelf at the Whalebone Vault. · `s3`: Drills have gone through Cinderhorn's vent wall. Brann needs a hand. · `s4`: Dust is climbing out of the Undersands. Dax is trying to wake it. · `s5`: Sea and earth woke on one day. Climb to Skyreach's summit. · `s6`: Falk is on Ashen Atoll's obsidian bridge. He asked for you by name. · `s7`: Four disaster seals have cracked. Ask in Duneholt's bazaar.
 
 **Reward:** $30000, ABILITYPATCH, PPMAX x3; +3 pts. **Touches:** [:POSTGAME].
 
@@ -13084,9 +13084,9 @@ Three beasts are running the Static Tunnels, the Undersands road and Lake Rime. 
 
 *Chapter 22 · Tamsin,  (map 973) · rank 1 · 3 points · unlock `switch(160) && switch(270) && !switch(265)`*
 
-Five of the Wardens have each found something quiet. Tamsin and Bastian have the list, at Driftwood Bastion.
+Five Wardens each found something quiet. Tamsin is at Driftwood Bastion.
 
-**Quest log steps:** `s1`: Five of the Wardens have each found something quiet. Tamsin and Bastian have the list, at Driftwood Bastion. · `s2`: Black lightning and white fire over Stormwatch. Rook and Sigrun are already on the roof. · `s3`: One last Quorum officer is holding Stormwatch's roof: Dax. · `s4`: Climb Starfall Observatory, north of Driftwood Bastion, and line up its three lenses. · `s5`: Seven rifts hang over the Observatory's lenses. Steady them one by one. · `s6`: Mireya is on the astrolabe ring. She has a question, and only one way to ask it. · `s7`: Professor Larch wants to see you on Breakwater Reach before anyone goes near the Vault.
+**Quest log steps:** `s1`: Five Wardens each found something quiet. Tamsin is at Driftwood Bastion. · `s2`: Black lightning and white fire over Stormwatch. Rook is on the roof. · `s3`: One last Quorum officer is holding Stormwatch's roof. · `s4`: Climb Starfall Observatory, north of Driftwood Bastion. · `s5`: Seven rifts hang over Starfall Observatory. Larch is watching them. · `s6`: Mireya is on Starfall's astrolabe ring. She has a question for you. · `s7`: Professor Larch wants you on Breakwater Reach, before the Vault.
 
 **Reward:** $40000, GOLDBOTTLECAP, BEASTBALL x10; +3 pts. **Touches:** [:POSTGAME].
 
@@ -13094,9 +13094,9 @@ Five of the Wardens have each found something quiet. Tamsin and Bastian have the
 
 *Chapter 22 · Harlan,  (map 491) · rank 1 · 3 points · unlock `switch(160) && switch(270) && !switch(265)`*
 
-Orin Vey has asked for a parole hearing. Harlan is holding it at Crownhaven.
+Orin Vey asked for a parole hearing, at the Prism Arena in Crownhaven.
 
-**Quest log steps:** `s1`: Orin Vey has asked for a parole hearing. Harlan is holding it at Crownhaven. · `s2`: The Unfiled Vault, under Ashen Atoll's north blast-door. Kellen and Calista hold the first chamber. · `s3`: The Vault's second chamber: Dax, and the Chief Guard. Mireya walks it with you. · `s4`: Falk's core has torn a way through to Antumbra. Something is looking back out of it. · `s5`: The Vault's third chamber. Falk is at the console. · `s6`: Four Cores have to sing before Crownhaven's terrace is answered. Harlan and Mina are keeping watch.
+**Quest log steps:** `s1`: Orin Vey asked for a parole hearing, at the Prism Arena in Crownhaven. · `s2`: The Unfiled Vault, under Ashen Atoll. Two Envoys hold the first chamber. · `s3`: The Vault's second chamber. Mireya walks it with you. · `s4`: Falk's core tore a way through to Antumbra. Something is looking back. · `s5`: The Vault's third chamber. Falk is at the console. · `s6`: Four Cores, one guardian. Harlan is keeping watch in Upper Crownhaven.
 
 **Reward:** $40000, ABILITYPATCH, GOLDBOTTLECAP; +3 pts. **Touches:** [:POSTGAME].
 
@@ -13104,9 +13104,9 @@ Orin Vey has asked for a parole hearing. Harlan is holding it at Crownhaven.
 
 *Chapter 22 · Reid,  (map 491) · rank 1 · 3 points · unlock `switch(160) && switch(270) && !switch(265)`*
 
-The Champion Defence: five challengers at the Prism Arena, one after another.
+Five challengers want the Champion's title. The Prism Arena, Crownhaven.
 
-**Quest log steps:** `s1`: The Champion Defence: five challengers at the Prism Arena, one after another. · `s2`: Three of Falk's auditors have locked the sky-bridge north of Starfall. · `s3`: The Nineteenth Dais. Every Warden in Velmora is on the outer ring. · `s4`: Falk stands under the black spire with the Null-Crown. · `s5`: Step onto the golden sunburst. It came down of its own free will. · `s6`: Sunset at Ferrow's Landing. Everyone is on the pier.
+**Quest log steps:** `s1`: Five challengers want the Champion's title. The Prism Arena, Crownhaven. · `s2`: Falk's last auditors have locked the sky-bridge north of Starfall. · `s3`: The Nineteenth Dais. Every Warden in Velmora is on the outer ring. · `s4`: Falk stands under the black spire with the Null-Crown. · `s5`: Something came down onto the golden sunburst, of its own free will. · `s6`: Sunset at Ferrow's Landing. Everyone is on the quay.
 
 **Reward:** $100000, GOLDBOTTLECAP x2; +3 pts. **Touches:** [:POSTGAME].
 

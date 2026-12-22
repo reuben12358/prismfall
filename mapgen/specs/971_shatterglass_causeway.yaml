@@ -183,4 +183,19 @@ events:
     - {comment: 'Condition: glass_fight(4)'}
     - {script: pf_quorum_fight(4)}
   story: quorum_encounters
+- type: event
+  name: RB Glass 2.5 Maren
+  at: [38, 27]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass(2, 5)'}
+    - {script: 'pf_glass(2, 5)'}
+    graphic: {sprite: trainer_BROKER_MAREN, dir: down}
+  story: glass_horizon
 raw: data/raw/971.npy

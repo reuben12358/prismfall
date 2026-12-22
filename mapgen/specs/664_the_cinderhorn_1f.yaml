@@ -274,4 +274,19 @@ events:
     cond:
       var: [STORY_CHAPTER, 8]
   story: optional_areas
+- type: event
+  name: RB Glass 6.3 Brann
+  at: [29, 45]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass(6, 3)'}
+    - {script: 'pf_glass(6, 3)'}
+    graphic: {sprite: BRANN, dir: down}
+  story: glass_horizon
 raw: data/raw/664.npy

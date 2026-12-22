@@ -341,4 +341,23 @@ events:
     - {comment: 'Condition: glass_fight(14)'}
     - {script: pf_quorum_fight(14)}
   story: quorum_encounters
+- type: event
+  name: RB Glass Siphon Cache 4 guard
+  at: [10, 30]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_find(:PG_CHAIN_LEDGER, 4)'}
+    - {script: "if pf_glass_find(:PG_CHAIN_LEDGER)\n  pbSetSelfSwitch(@event_id, \"A\", true)\nend"}
+    graphic: {sprite: trainer_DIRECTORATE_RECON, dir: down}
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
+  story: glass_horizon
 raw: data/raw/974.npy

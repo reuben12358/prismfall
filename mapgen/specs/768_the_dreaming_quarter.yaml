@@ -284,4 +284,35 @@ events:
     - {comment: 'Condition: glass_fight(10)'}
     - {script: pf_quorum_fight(10)}
   story: quorum_encounters
+- type: event
+  name: RB Glass 5.1 Ysolde
+  at: [32, 24]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass(5, 1)'}
+    - {script: 'pf_glass(5, 1)'}
+    graphic: {sprite: YSOLDE, dir: down}
+  story: glass_horizon
+- type: event
+  name: RB Glass Cresselia
+  at: [5, 46]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_legend(:PG_ROAM_CRESSELIA)'}
+    - {script: 'pf_glass_legend(:PG_ROAM_CRESSELIA)'}
+    graphic: {sprite: Followers/CRESSELIA, dir: down}
+    step_anime: true
+  story: glass_horizon
 raw: data/raw/768.npy

@@ -42,842 +42,585 @@ tileset: 61
 events:
 - type: warp
   name: Descend to Cinderhorn 2F 1
-  at:
-  - 26
-  - 46
-  to:
-    map: 665
-    x: 27
-    y: 8
-    dir: down
+  at: [26, 46]
+  to: {map: 665, x: 27, y: 8, dir: down}
   se: Door exit
 - type: warp
   name: Descend to Cinderhorn 2F 2
-  at:
-  - 27
-  - 46
-  to:
-    map: 665
-    x: 27
-    y: 8
-    dir: down
+  at: [27, 46]
+  to: {map: 665, x: 27, y: 8, dir: down}
   se: Door exit
 - type: warp
   name: Descend to Cinderhorn 2F 3
-  at:
-  - 28
-  - 46
-  to:
-    map: 665
-    x: 27
-    y: 8
-    dir: down
+  at: [28, 46]
+  to: {map: 665, x: 27, y: 8, dir: down}
   se: Door exit
 - type: event
   name: Bridge Caldera C1 1
-  at:
-  - 11
-  - 24
+  at: [11, 24]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 558
-    graphic:
-      tile: 24393
+  - cond: {switch: 558}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C1 2
-  at:
-  - 12
-  - 24
+  at: [12, 24]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 558
-    graphic:
-      tile: 24393
+  - cond: {switch: 558}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C1 3
-  at:
-  - 13
-  - 24
+  at: [13, 24]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 558
-    graphic:
-      tile: 24393
+  - cond: {switch: 558}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C1 4
-  at:
-  - 11
-  - 25
+  at: [11, 25]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 558
-    graphic:
-      tile: 24393
+  - cond: {switch: 558}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C1 5
-  at:
-  - 12
-  - 25
+  at: [12, 25]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 558
-    graphic:
-      tile: 24393
+  - cond: {switch: 558}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C1 6
-  at:
-  - 13
-  - 25
+  at: [13, 25]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 558
-    graphic:
-      tile: 24393
+  - cond: {switch: 558}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C1 7
-  at:
-  - 11
-  - 26
+  at: [11, 26]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 558
-    graphic:
-      tile: 24393
+  - cond: {switch: 558}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C1 8
-  at:
-  - 12
-  - 26
+  at: [12, 26]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 558
-    graphic:
-      tile: 24393
+  - cond: {switch: 558}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C1 9
-  at:
-  - 13
-  - 26
+  at: [13, 26]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 558
-    graphic:
-      tile: 24393
+  - cond: {switch: 558}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C2 1
-  at:
-  - 26
-  - 35
+  at: [26, 35]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 559
-    graphic:
-      tile: 24393
+  - cond: {switch: 559}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C2 2
-  at:
-  - 27
-  - 35
+  at: [27, 35]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 559
-    graphic:
-      tile: 24393
+  - cond: {switch: 559}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C2 3
-  at:
-  - 28
-  - 35
+  at: [28, 35]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 559
-    graphic:
-      tile: 24393
+  - cond: {switch: 559}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C2 4
-  at:
-  - 26
-  - 36
+  at: [26, 36]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 559
-    graphic:
-      tile: 24393
+  - cond: {switch: 559}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C2 5
-  at:
-  - 27
-  - 36
+  at: [27, 36]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 559
-    graphic:
-      tile: 24393
+  - cond: {switch: 559}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C2 6
-  at:
-  - 28
-  - 36
+  at: [28, 36]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 559
-    graphic:
-      tile: 24393
+  - cond: {switch: 559}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C2 7
-  at:
-  - 26
-  - 37
+  at: [26, 37]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 559
-    graphic:
-      tile: 24393
+  - cond: {switch: 559}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C2 8
-  at:
-  - 27
-  - 37
+  at: [27, 37]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 559
-    graphic:
-      tile: 24393
+  - cond: {switch: 559}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C2 9
-  at:
-  - 28
-  - 37
+  at: [28, 37]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 559
-    graphic:
-      tile: 24393
+  - cond: {switch: 559}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C2 10
-  at:
-  - 26
-  - 38
+  at: [26, 38]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 559
-    graphic:
-      tile: 24393
+  - cond: {switch: 559}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C2 11
-  at:
-  - 27
-  - 38
+  at: [27, 38]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 559
-    graphic:
-      tile: 24393
+  - cond: {switch: 559}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C2 12
-  at:
-  - 28
-  - 38
+  at: [28, 38]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 559
-    graphic:
-      tile: 24393
+  - cond: {switch: 559}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C2 13
-  at:
-  - 26
-  - 39
+  at: [26, 39]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 559
-    graphic:
-      tile: 24393
+  - cond: {switch: 559}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C2 14
-  at:
-  - 27
-  - 39
+  at: [27, 39]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 559
-    graphic:
-      tile: 24393
+  - cond: {switch: 559}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C2 15
-  at:
-  - 28
-  - 39
+  at: [28, 39]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 559
-    graphic:
-      tile: 24393
+  - cond: {switch: 559}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C2 16
-  at:
-  - 26
-  - 40
+  at: [26, 40]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 559
-    graphic:
-      tile: 24393
+  - cond: {switch: 559}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C2 17
-  at:
-  - 27
-  - 40
+  at: [27, 40]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 559
-    graphic:
-      tile: 24393
+  - cond: {switch: 559}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C2 18
-  at:
-  - 28
-  - 40
+  at: [28, 40]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 559
-    graphic:
-      tile: 24393
+  - cond: {switch: 559}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C3 1
-  at:
-  - 26
-  - 26
+  at: [26, 26]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 560
-    graphic:
-      tile: 24393
+  - cond: {switch: 560}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C3 2
-  at:
-  - 27
-  - 26
+  at: [27, 26]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 560
-    graphic:
-      tile: 24393
+  - cond: {switch: 560}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C3 3
-  at:
-  - 28
-  - 26
+  at: [28, 26]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 560
-    graphic:
-      tile: 24393
+  - cond: {switch: 560}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C3 4
-  at:
-  - 26
-  - 27
+  at: [26, 27]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 560
-    graphic:
-      tile: 24393
+  - cond: {switch: 560}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C3 5
-  at:
-  - 27
-  - 27
+  at: [27, 27]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 560
-    graphic:
-      tile: 24393
+  - cond: {switch: 560}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C3 6
-  at:
-  - 28
-  - 27
+  at: [28, 27]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 560
-    graphic:
-      tile: 24393
+  - cond: {switch: 560}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C3 7
-  at:
-  - 26
-  - 28
+  at: [26, 28]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 560
-    graphic:
-      tile: 24393
+  - cond: {switch: 560}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C3 8
-  at:
-  - 27
-  - 28
+  at: [27, 28]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 560
-    graphic:
-      tile: 24393
+  - cond: {switch: 560}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C3 9
-  at:
-  - 28
-  - 28
+  at: [28, 28]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 560
-    graphic:
-      tile: 24393
+  - cond: {switch: 560}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C3 10
-  at:
-  - 26
-  - 29
+  at: [26, 29]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 560
-    graphic:
-      tile: 24393
+  - cond: {switch: 560}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C3 11
-  at:
-  - 27
-  - 29
+  at: [27, 29]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 560
-    graphic:
-      tile: 24393
+  - cond: {switch: 560}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Caldera C3 12
-  at:
-  - 28
-  - 29
+  at: [28, 29]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 560
-    graphic:
-      tile: 24393
+  - cond: {switch: 560}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Summit Caldera Rest Brazier
-  at:
-  - 31
-  - 43
+  at: [31, 43]
   pages:
   - trigger: action
     commands:
-    - script: "if pbConfirmMessage(_INTL(\"An eternal summit brazier glows against the open sky above Cindervault.\\nRest\
-        \ your Pokémon by its warm light?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn { $player.heal_party if\
-        \ $player }\n  pbMessage(_INTL(\"Warmth surges through your team. Your Pokémon are completely restored!\"))\nend"
+    - {script: "if pbConfirmMessage(_INTL(\"An eternal summit brazier glows against the open sky above Cindervault.\\nRest your Pokémon by its warm light?\"))\n \
+        \ pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"Warmth surges through your team. Your Pokémon are\
+        \ completely restored!\"))\nend"}
 - type: event
   name: Caldera Summit Pressure Dial
-  at:
-  - 21
-  - 43
+  at: [21, 43]
   pages:
   - trigger: action
     commands:
-    - script: 'base_p = ($game_variables[110] == 1 ? 2 : 0)
+    - {script: 'base_p = ($game_variables[110] == 1 ? 2 : 0)
 
         cur_p = $game_variables[556]
 
-        cur_p = base_p if cur_p == 0 && base_p > 0 && !$game_switches[556] && !$game_switches[557] && !$game_switches[558]
-        && !$game_switches[559] && !$game_switches[560]
+        cur_p = base_p if cur_p == 0 && base_p > 0 && !$game_switches[556] && !$game_switches[557] && !$game_switches[558] && !$game_switches[559] && !$game_switches[560]
 
         b1 = $game_switches[556] ? "DRY" : "LAVA"
 
@@ -889,269 +632,210 @@ events:
 
         c3 = $game_switches[560] ? "DRY" : "LAVA"
 
-        pbMessage(_INTL("CINDERHORN PRESSURE GAUGE: {1}/5 (Blowout at 5/5)\n2F Pools: B1={2} · B2={3} | Caldera: C1={4} ·
-        C2={5} · C3={6}", cur_p, b1, b2, c1, c2, c3))
+        pbMessage(_INTL("CINDERHORN PRESSURE GAUGE: {1}/5 (Blowout at 5/5)\n2F Pools: B1={2} · B2={3} | Caldera: C1={4} · C2={5} · C3={6}", cur_p, b1, b2, c1, c2,
+        c3))
 
-        '
+        '}
 - type: event
   name: Heatran (Summit Caldera Static Lv 70)
-  at:
-  - 27
-  - 17
+  at: [27, 17]
   pages:
-  - graphic:
-      sprite: Followers/HEATRAN
-      dir: down
+  - graphic: {sprite: Followers/HEATRAN, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: "Pokemon.play_cry(:HEATRAN, 0, 95, 95) rescue nil\nif $game_switches[160]\n  pbMessage(_INTL(\"The molten core\
-        \ of the Cinderhorn surges white-orange! HEATRAN rises from the Summit Brazier Altar in a wave of roaring magma!\"\
-        ))\n  if pbConfirmMessage(_INTL(\"Stand your ground and battle HEATRAN?\"))\n    setBattleRule(\"field\", :VOLCANIC)\
-        \ rescue nil\n    setBattleRule(\"cannotRun\")\n    setBattleRule(\"outcomeVar\", 97)\n    WildBattle.start(:HEATRAN,\
-        \ 70)\n    if [1, 4].include?($game_variables[97])\n      $game_switches[783] = true\n      pbMessage(_INTL(\"The\
-        \ caldera's roar settles to a deep, steady heartbeat beneath your boots. You claim a Heat Rock and a Fire Stone from\
-        \ the altar!\"))\n      pbReceiveItem(:HEATROCK)\n      pbReceiveItem(:FIRESTONE)\n    end\n  else\n    pbMessage(_INTL(\"\
-        Heatran settles back behind the blazing Summit Brazier, iron claws glowing against obsidian.\"))\n  end\nelse\n  pbMessage(_INTL(\"\
-        Deep inside the Summit Brazier Altar, an ancient iron-and-magma titan slumbers calmly in the Cinderhorn's heart.\"\
-        ))\nend"
+    - {script: "Pokemon.play_cry(:HEATRAN, 0, 95, 95) rescue nil\nif $game_switches[160]\n  pbMessage(_INTL(\"The molten core of the Cinderhorn surges white-orange!\
+        \ HEATRAN rises from the Summit Brazier Altar in a wave of roaring magma!\"))\n  if pbConfirmMessage(_INTL(\"Stand your ground and battle HEATRAN?\"))\n \
+        \   setBattleRule(\"field\", :VOLCANIC) rescue nil\n    setBattleRule(\"cannotRun\")\n    setBattleRule(\"outcomeVar\", 97)\n    WildBattle.start(:HEATRAN,\
+        \ 70)\n    if [1, 4].include?($game_variables[97])\n      $game_switches[783] = true\n      pbMessage(_INTL(\"The caldera's roar settles to a deep, steady\
+        \ heartbeat beneath your boots. You claim a Heat Rock and a Fire Stone from the altar!\"))\n      pbReceiveItem(:HEATROCK)\n      pbReceiveItem(:FIRESTONE)\n\
+        \    end\n  else\n    pbMessage(_INTL(\"Heatran settles back behind the blazing Summit Brazier, iron claws glowing against obsidian.\"))\n  end\nelse\n  pbMessage(_INTL(\"\
+        Deep inside the Summit Brazier Altar, an ancient iron-and-magma titan slumbers calmly in the Cinderhorn's heart.\"))\nend"}
     story: legend_gates
-  - cond:
-      switch: 783
+  - cond: {switch: 783}
     trigger: action
     through: true
-    commands:
-    - The obsidian summit pedestal still radiates the deep, calm warmth of Heatran's volcanic heart.
+    commands: ['The obsidian summit pedestal still radiates the deep, calm warmth of Heatran''s volcanic heart.']
     story: legend_gates
 - type: sign
   name: Summit Brazier Altar
-  at:
-  - 27
-  - 21
+  at: [27, 21]
   post: false
   text: THE SUMMIT BRAZIER ALTAR — Crown of Mt. Cinder. "Where the Flame Plate first warmed Ashkaar's stone."
 - type: event
   name: Meridian Geothermal Tap Survey Rig
-  at:
-  - 46
-  - 26
+  at: [46, 26]
   pages:
   - trigger: action
     commands:
-    - script: "pbMessage(_INTL(\"DIRECTORATE GEOTHERMAL SURVEY RIG — CALDERA RIM STATION (Linked to Tap No. 7 below Cindervault).\"\
-        ))\nst = $game_variables[110]\nif st == 1\n  pbMessage(_INTL(\"Log Readout: 'VENTED BY WARDEN BRANN — Ash fallout\
-        \ heavy; caldera baseline pressure elevated to 2/5.'\"))\nelsif st == 2\n  pbMessage(_INTL(\"Log Readout: 'DIRECTORATE DAMPERS ACTIVE — Geothermal draw nominal; anomalous cold-flame Bleed expanding east toward Emberfall.'\"))\nelse\n\
-        \  pbMessage(_INTL(\"Log Readout: 'CALDERA MONITORING — Flame Plate thermal draw stable; watch summit pressure vents\
-        \ during excavation.'\"))\nend"
+    - {script: "pbMessage(_INTL(\"DIRECTORATE GEOTHERMAL SURVEY RIG — CALDERA RIM STATION (Linked to Tap No. 7 below Cindervault).\"))\nst = $game_variables[110]\n\
+        if st == 1\n  pbMessage(_INTL(\"Log Readout: 'VENTED BY WARDEN BRANN — Ash fallout heavy; caldera baseline pressure elevated to 2/5.'\"))\nelsif st == 2\n\
+        \  pbMessage(_INTL(\"Log Readout: 'DIRECTORATE DAMPERS ACTIVE — Geothermal draw nominal; anomalous cold-flame Bleed expanding east toward Emberfall.'\"))\n\
+        else\n  pbMessage(_INTL(\"Log Readout: 'CALDERA MONITORING — Flame Plate thermal draw stable; watch summit pressure vents during excavation.'\"))\nend"}
 - type: trainer
   name: Cooltrainer Dorn
-  at:
-  - 36
-  - 13
+  at: [36, 13]
   sprite: trainer_COOLTRAINER_M
   dir: left
   sight: 4
-  trainer:
-  - COOLTRAINER_M
-  - Dorn
-  intro: 'Cooltrainer Dorn: You actually solved the Cinderhorn vents and made it all the way to the open summit! Let''s duel
-    above the clouds!'
+  trainer: [COOLTRAINER_M, Dorn]
+  intro: 'Cooltrainer Dorn: You actually solved the Cinderhorn vents and made it all the way to the open summit! Let''s duel above the clouds!'
   after: 'Cooltrainer Dorn: Top of the Cinderhorn. Nowhere to go but down.'
   field: VOLCANIC
 - type: item
   name: Item 666 TM26 Earthquake
-  at:
-  - 16
-  - 25
+  at: [16, 25]
   item: TM26
 - type: item
   name: Relic Sunscale
-  at:
-  - 16
-  - 23
+  at: [16, 23]
   item: SUNSCALE
   story: relics
 - type: item
   name: Hidden 666 FullRestore
-  at:
-  - 27
-  - 12
+  at: [27, 12]
   item: FULLRESTORE
   hidden: true
 - type: sign
   name: Caldera Rim Sign
-  at:
-  - 24
-  - 47
+  at: [24, 47]
   post: false
-  text: THE CINDERHORN CALDERA — Open Summit Crater. ↑ Summit Brazier Altar (drain C2 & C3 on 2F) · ← Mastery Ledge (drain
-    C1 on 2F) · ↓ Cinderhorn 2F.
+  text: THE CINDERHORN CALDERA — Open Summit Crater. ↑ Summit Brazier Altar (drain C2 & C3 on 2F) · ← Mastery Ledge (drain C1 on 2F) · ↓ Cinderhorn 2F.
 - type: event
   name: Box c08_tog_8 plaque
-  at:
-  - 15
-  - 2
+  at: [15, 2]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - script: pf_box_plaque(:c08_tog_8)
+    - {script: 'pf_box_plaque(:c08_tog_8)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: pf_box_plaque
-      dir: down
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 8
+      var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
 - type: event
   name: Box c08_tog_8 0
-  at:
-  - 17
-  - 2
+  at: [17, 2]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - script: pf_box(:c08_tog_8, 0)
+    - {script: 'pf_box(:c08_tog_8, 0)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: pf_suncourt_lamp
-      dir: down
+    graphic: {sprite: pf_suncourt_lamp, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 8
+      var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
 - type: event
   name: Box c08_tog_8 1
-  at:
-  - 19
-  - 2
+  at: [19, 2]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - script: pf_box(:c08_tog_8, 1)
+    - {script: 'pf_box(:c08_tog_8, 1)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: pf_suncourt_lamp
-      dir: down
+    graphic: {sprite: pf_suncourt_lamp, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 8
+      var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
 - type: event
   name: Box c08_tog_8 2
-  at:
-  - 21
-  - 2
+  at: [21, 2]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - script: pf_box(:c08_tog_8, 2)
+    - {script: 'pf_box(:c08_tog_8, 2)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: pf_suncourt_lamp
-      dir: down
+    graphic: {sprite: pf_suncourt_lamp, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 8
+      var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
 - type: event
   name: Box c08_tog_8 3
-  at:
-  - 23
-  - 2
+  at: [23, 2]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - script: pf_box(:c08_tog_8, 3)
+    - {script: 'pf_box(:c08_tog_8, 3)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: pf_suncourt_lamp
-      dir: down
+    graphic: {sprite: pf_suncourt_lamp, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 8
+      var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
 - type: event
   name: Box c08_tog_8 4
-  at:
-  - 25
-  - 2
+  at: [25, 2]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - script: pf_box(:c08_tog_8, 4)
+    - {script: 'pf_box(:c08_tog_8, 4)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: pf_suncourt_lamp
-      dir: down
+    graphic: {sprite: pf_suncourt_lamp, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 8
+      var: [STORY_CHAPTER, 8]
   story: puzzle_boxes
 - type: event
   name: ER lost ER_C08_1
-  at:
-  - 44
-  - 35
+  at: [44, 35]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - comment: 'Condition: quest_step(:ER_C08_1) == :ask'
-    - script: pf_trial_talk(:ER_C08_1_LOST)
+    - {comment: 'Condition: quest_step(:ER_C08_1) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C08_1_LOST)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: Object ball
-      dir: down
+    graphic: {sprite: Object ball, dir: down}
   story: errands
 - type: event
   name: OA way in Cinderhorn Caldera Brand Den
-  at:
-  - 49
-  - 24
+  at: [49, 24]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - script: "if pbConfirmMessage(_INTL(\"Cinderhorn Caldera Brand Den: a warm, ash-dusted cleft. Go in?\"))\n  pbSEPlay(\"\
-        Door enter\", 80, 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 669\n    $game_temp.player_new_x\
-        \ = 19\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\n\
-        end"
+    - {script: "if pbConfirmMessage(_INTL(\"Cinderhorn Caldera Brand Den: a warm, ash-dusted cleft. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n \
+        \ pbFadeOutIn do\n    $game_temp.player_new_map_id = 669\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic:
-      sprite: pf_oa_ashkaar
-      dir: down
+    graphic: {sprite: pf_oa_ashkaar, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 8
+      var: [STORY_CHAPTER, 8]
   story: optional_areas
+- type: event
+  name: RB Glass Heatran
+  at: [50, 4]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_legend(:PG_ROAM_HEATRAN)'}
+    - {script: 'pf_glass_legend(:PG_ROAM_HEATRAN)'}
+    graphic: {sprite: Followers/HEATRAN, dir: down}
+    step_anime: true
+  story: glass_horizon
 raw: data/raw/666.npy

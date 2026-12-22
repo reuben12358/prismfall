@@ -602,6 +602,47 @@ events:
   at: [53, 36]
   item: TM15
   story: kit_items
+- type: event
+  name: 'RB Glass Vigil: Harlan on the terrace'
+  at: [35, 31]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_chain(:PG_CHAIN_VIGIL) == 4'}
+    - {script: 'pf_glass_chain(:PG_CHAIN_VIGIL)'}
+    graphic: {sprite: HARLAN, dir: down}
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass(8, 6)'}
+    - {script: 'pf_glass(8, 6) if !pf_glass_chain(:PG_CHAIN_VIGIL)'}
+    graphic: {sprite: HARLAN, dir: down}
+  story: glass_horizon
+- type: event
+  name: RB Glass Zygarde Core 4
+  at: [30, 26]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_find(:PG_CHAIN_VIGIL, 4)'}
+    - {script: "if pf_glass_find(:PG_CHAIN_VIGIL)\n  pbSetSelfSwitch(@event_id, \"A\", true)\nend"}
+    graphic: {sprite: Followers/ZYGARDE_1, dir: down}
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
+  story: glass_horizon
 raw: data/raw/483.npy
 fog:
   name: prismfall_glass

@@ -2348,3 +2348,18 @@ events:
     commands:
     - {script: 'pf_guild_ferry_station(:FERROW)'}
   story: field_help_stations
+- type: event
+  name: RB Glass 9.6 Juno
+  at: [41, 39]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass(9, 6)'}
+    - {script: 'pf_glass(9, 6)'}
+    graphic: {sprite: JUNO, dir: down}
+  story: glass_horizon

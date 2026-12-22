@@ -1776,3 +1776,19 @@ events:
     commands:
     - {script: 'pf_guild_roost_station("Briarwick", 250)'}
   story: field_help_stations
+- type: event
+  name: RB Glass Jirachi
+  at: [25, 11]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_legend(:PG_ROAM_JIRACHI)'}
+    - {script: 'pf_glass_legend(:PG_ROAM_JIRACHI)'}
+    graphic: {sprite: Followers/JIRACHI, dir: down}
+    step_anime: true
+  story: glass_horizon

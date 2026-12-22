@@ -1576,4 +1576,50 @@ events:
     cond:
       var: [STORY_CHAPTER, 16]
   story: errands
+- type: event
+  name: RB Glass 1.4 Corvin
+  at: [17, 13]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass(1, 4)'}
+    - {script: 'pf_glass(1, 4)'}
+    graphic: {sprite: CORVIN, dir: down}
+  story: glass_horizon
+- type: event
+  name: RB Glass 5.4 Nyx
+  at: [21, 11]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass(5, 4)'}
+    - {script: 'pf_glass(5, 4)'}
+    graphic: {sprite: NYX, dir: down}
+  story: glass_horizon
+- type: event
+  name: RB Glass Hoopa
+  at: [41, 25]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_legend(:PG_ROAM_HOOPA)'}
+    - {script: 'pf_glass_legend(:PG_ROAM_HOOPA)'}
+    graphic: {sprite: Followers/HOOPA, dir: down}
+    step_anime: true
+  story: glass_horizon
 raw: data/raw/423.npy

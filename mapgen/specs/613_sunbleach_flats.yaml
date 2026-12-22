@@ -627,3 +627,19 @@ events:
     move: fixed
     cond: {self: A}
   story: gifts_statics
+- type: event
+  name: RB Glass Entei
+  at: [104, 58]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_legend(:PG_ROAM_ENTEI)'}
+    - {script: 'pf_glass_legend(:PG_ROAM_ENTEI)'}
+    graphic: {sprite: Followers/ENTEI, dir: down}
+    step_anime: true
+  story: glass_horizon

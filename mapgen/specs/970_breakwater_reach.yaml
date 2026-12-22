@@ -103,6 +103,30 @@ events:
     - {text: '\pf[LARCH,happy]Professor Larch: Welcome to the Outer Shatter Registry Annex, Champion!'}
     - {text: '\pf[LARCH,neutral]Professor Larch: Sixty-nine ancient resonance signatures have woken across Velmora and these outer islands. Fill the Living Atlas
         as we chart them.'}
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_chain(:PG_CHAIN_ATLAS) > 0'}
+    - {script: 'pf_glass_chain(:PG_CHAIN_ATLAS)'}
+    graphic: {sprite: LARCH, dir: down}
+    story: glass_horizon
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass(1, 6)'}
+    - {script: 'pf_glass(1, 6)'}
+    graphic: {sprite: LARCH, dir: down}
+    story: glass_horizon
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass(7, 7)'}
+    - {script: 'pf_glass(7, 7)'}
+    graphic: {sprite: LARCH, dir: down}
+    story: glass_horizon
 - type: event
   name: Breakwater Guild Medic
   at: [44, 18]
@@ -133,6 +157,14 @@ events:
     commands:
     - {text: 'Broker Maren: That splintered hull on the east reef belongs to the Unseen Quorum. Ex-Directorate black-budget auditors working off Orin''s old vaults.'}
     - {text: 'Broker Maren: Follow the causeway north to Driftwood Bastion when you''re ready.'}
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_chain(:PG_CHAIN_LEDGER) > 0'}
+    - {script: 'pf_glass_chain(:PG_CHAIN_LEDGER)'}
+    graphic: {sprite: MAREN, dir: down}
+    story: glass_horizon
 - type: event
   name: Breakwater Deckhand
   at: [39, 31]
@@ -182,4 +214,53 @@ events:
     - {comment: 'Condition: glass_fight(2)'}
     - {script: pf_quorum_fight(2)}
   story: quorum_encounters
+- type: event
+  name: 'RB Glass Vigil: Harlan'
+  at: [28, 25]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_chain(:PG_CHAIN_VIGIL) >= 1 && glass_chain(:PG_CHAIN_VIGIL) <= 3'}
+    - {script: 'pf_glass_chain(:PG_CHAIN_VIGIL)'}
+    graphic: {sprite: HARLAN, dir: down}
+  story: glass_horizon
+- type: event
+  name: RB Glass Zygarde Core 1
+  at: [45, 27]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_find(:PG_CHAIN_VIGIL, 1)'}
+    - {script: "if pf_glass_find(:PG_CHAIN_VIGIL)\n  pbSetSelfSwitch(@event_id, \"A\", true)\nend"}
+    graphic: {sprite: Followers/ZYGARDE_1, dir: down}
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
+  story: glass_horizon
+- type: event
+  name: RB Glass Core Enforcer tutor
+  at: [24, 25]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_open(:coreenforcer)'}
+    - {script: 'pbMessage(_INTL("Harlan sent you? Then show me your Zygarde.")) if !pf_core_enforcer_tutor'}
+    graphic: {sprite: NPC 06, dir: down}
+  story: glass_horizon
 raw: data/raw/970.npy

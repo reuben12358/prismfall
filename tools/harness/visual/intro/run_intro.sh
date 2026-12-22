@@ -33,6 +33,8 @@ cp "$KIT/pbs/trainer_types.txt" "$G/PBS/trainer_types_prismfall.txt"   # current
 rm -f "$G/Data/trainer_types.dat"                                         # a missing .dat makes Essentials recompile PBS
 cp "$KIT/pbs/trainers.txt" "$G/PBS/trainers_prismfall.txt"             # current trainers (Ch8 Hammer/Lieutenant)
 rm -f "$G/Data/trainers.dat"
+cp "$KIT/pbs/items_fields.txt" "$G/PBS/items_prismfall.txt"; rm -f "$G/Data/items.dat"          # current items and ribbons
+cp "$KIT/pbs/ribbons_prismfall.txt" "$G/PBS/"; rm -f "$G/Data/ribbons.dat"
 cp "$KIT/pbs/encounters.txt" "$G/PBS/encounters_prismfall.txt"         # current wild tables (the assembled copy's go stale)
 cp "$KIT/pbs/encounters_badgetiers.txt" "$G/PBS/encounters_badgetiers.txt"
 rm -f "$G/Data/encounters.dat"

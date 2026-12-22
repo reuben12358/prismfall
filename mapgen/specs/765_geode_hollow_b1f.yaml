@@ -492,4 +492,20 @@ events:
     trigger: action
     through: true
     commands: []
+- type: event
+  name: RB Glass Deoxys
+  at: [45, 10]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_legend(:PG_ROAM_DEOXYS)'}
+    - {script: 'pf_glass_legend(:PG_ROAM_DEOXYS)'}
+    graphic: {sprite: Followers/DEOXYS, dir: down}
+    step_anime: true
+  story: glass_horizon
 raw: data/raw/765.npy

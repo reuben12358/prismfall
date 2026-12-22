@@ -195,4 +195,86 @@ events:
     - {comment: 'Condition: glass_fight(11)'}
     - {script: pf_quorum_fight(11)}
   story: quorum_encounters
+- type: event
+  name: RB Glass 5.3 Celestine
+  at: [46, 27]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass(5, 3)'}
+    - {script: 'pf_glass(5, 3)'}
+    graphic: {sprite: CELESTINE, dir: down}
+  story: glass_horizon
+- type: event
+  name: RB Glass Diancie
+  at: [103, 55]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_legend(:PG_ROAM_DIANCIE)'}
+    - {script: 'pf_glass_legend(:PG_ROAM_DIANCIE)'}
+    graphic: {sprite: Followers/DIANCIE, dir: down}
+    step_anime: true
+  story: glass_horizon
+- type: event
+  name: RB Glass Shaymin
+  at: [9, 59]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_legend(:PG_ROAM_SHAYMIN)'}
+    - {script: 'pf_glass_legend(:PG_ROAM_SHAYMIN)'}
+    graphic: {sprite: Followers/SHAYMIN, dir: down}
+    step_anime: true
+  story: glass_horizon
+- type: event
+  name: RB Glass Celebi
+  at: [95, 9]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_legend(:PG_ROAM_CELEBI)'}
+    - {script: 'pf_glass_legend(:PG_ROAM_CELEBI)'}
+    graphic: {sprite: Followers/CELEBI, dir: down}
+    step_anime: true
+  story: glass_horizon
+- type: event
+  name: RB Glass Zygarde Core 3
+  at: [5, 13]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_find(:PG_CHAIN_VIGIL, 3)'}
+    - {script: "if pf_glass_find(:PG_CHAIN_VIGIL)\n  pbSetSelfSwitch(@event_id, \"A\", true)\nend"}
+    graphic: {sprite: Followers/ZYGARDE_1, dir: down}
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
+  story: glass_horizon
 raw: data/raw/860.npy

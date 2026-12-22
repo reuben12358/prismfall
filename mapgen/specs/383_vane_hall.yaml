@@ -584,4 +584,20 @@ events:
     through: true
   at: [15, 7]
   story: ch15
+- type: event
+  name: RB Glass Darkrai
+  at: [24, 8]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_legend(:PG_ROAM_DARKRAI)'}
+    - {script: 'pf_glass_legend(:PG_ROAM_DARKRAI)'}
+    graphic: {sprite: Followers/DARKRAI, dir: down}
+    step_anime: true
+  story: glass_horizon
 raw: data/raw/383.npy

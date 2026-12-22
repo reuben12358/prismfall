@@ -164,4 +164,38 @@ events:
     - {comment: 'Condition: glass_fight(8)'}
     - {script: pf_quorum_fight(8)}
   story: quorum_encounters
+- type: event
+  name: RB Glass 4.3 Marisol
+  at: [39, 33]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass(4, 3)'}
+    - {script: 'pf_glass(4, 3)'}
+    graphic: {sprite: MARISOL, dir: down}
+  story: glass_horizon
+- type: event
+  name: RB Glass Siphon Cache 2 guard
+  at: [48, 4]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_find(:PG_CHAIN_LEDGER, 2)'}
+    - {script: "if pf_glass_find(:PG_CHAIN_LEDGER)\n  pbSetSelfSwitch(@event_id, \"A\", true)\nend"}
+    graphic: {sprite: trainer_DIRECTORATE_RECON, dir: down}
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
+  story: glass_horizon
 raw: data/raw/972.npy

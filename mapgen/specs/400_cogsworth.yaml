@@ -1760,4 +1760,20 @@ events:
     cond:
       var: [STORY_CHAPTER, 15]
   story: errands
+- type: event
+  name: RB Glass Zeraora
+  at: [80, 63]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_legend(:PG_ROAM_ZERAORA)'}
+    - {script: 'pf_glass_legend(:PG_ROAM_ZERAORA)'}
+    graphic: {sprite: Followers/ZERAORA, dir: down}
+    step_anime: true
+  story: glass_horizon
 raw: data/raw/400.npy

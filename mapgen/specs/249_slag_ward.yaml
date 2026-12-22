@@ -639,3 +639,22 @@ events:
     move: fixed
     graphic: {sprite: Object ball, dir: down}
   story: errands
+- type: event
+  name: RB Glass Siphon Cache 3 guard
+  at: [39, 21]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_find(:PG_CHAIN_LEDGER, 3)'}
+    - {script: "if pf_glass_find(:PG_CHAIN_LEDGER)\n  pbSetSelfSwitch(@event_id, \"A\", true)\nend"}
+    graphic: {sprite: trainer_DIRECTORATE_RECON, dir: down}
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
+  story: glass_horizon

@@ -698,4 +698,20 @@ events:
     cond:
       var: [STORY_CHAPTER, 12]
   story: errands
+- type: event
+  name: RB Glass Mew
+  at: [40, 14]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_legend(:PG_ROAM_MEW)'}
+    - {script: 'pf_glass_legend(:PG_ROAM_MEW)'}
+    graphic: {sprite: Followers/MEW, dir: down}
+    step_anime: true
+  story: glass_horizon
 raw: data/raw/340.npy

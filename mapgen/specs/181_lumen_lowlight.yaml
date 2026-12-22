@@ -662,3 +662,22 @@ events:
     cond:
       var: [STORY_CHAPTER, 4]
   story: puzzle_boxes
+- type: event
+  name: RB Glass Siphon Cache 1 guard
+  at: [54, 25]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_find(:PG_CHAIN_LEDGER, 1)'}
+    - {script: "if pf_glass_find(:PG_CHAIN_LEDGER)\n  pbSetSelfSwitch(@event_id, \"A\", true)\nend"}
+    graphic: {sprite: trainer_DIRECTORATE_RECON, dir: down}
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
+  story: glass_horizon

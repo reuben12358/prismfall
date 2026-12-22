@@ -4377,8 +4377,10 @@ work from is **`design/GLASS_HORIZON.md`**: one row a section, with the call, th
   each villain stands there only from that section's turn until they lose (`Condition: glass_fight(n)` in
   `quorum_encounters.py`). Before, Falk's last fight was open to anyone who had just finished the story. I rebuilt your
   17 maps, and 900 with the Auditor Squad at (16, 46).
-- **Thirteen more already play** from the Registry cards' spots on your maps, which now serve them too. With the
-  Quorum's twenty, that leaves 23 sections with no event yet.
+- **Thirteen more play** from the Registry cards' spots on your maps, which now serve them too.
+- **The other 23, thirty legends and the chains are placed too, plainly** (`story_zzz_glass_horizon.py`): a companion on open
+  ground while it's their turn, a legend in its place while it can be met. So the whole post-game can be walked today.
+  **Staging it is yours.** Move mine, or replace one with a staged event that makes the same call.
 - The quest log's main objective names the next section all the way through.
 - #7 is Halstead and Verity and #18's Chief Guard is Borin, as you cast them, with teams of three each. One clash: your
   roster's 8.2 also has a Borin, the Foreman, one room before the Chief Guard. Give one of them another name?
@@ -4387,8 +4389,8 @@ work from is **`design/GLASS_HORIZON.md`**: one row a section, with the call, th
 
 **The Prism Pavilion** (Core 074–075). Your desk on 973 opens it as it stands. It has singles and doubles at Lv 50 or
 Open, Field-Draft with the field named before the six are chosen, your twelve rental teams, 240 trainers who keep their
-own six, all 36 bosses, and the Sovereign Rush after the epilogue. Three more calls to place there: `pf_pavilion_counter`
-(Quartermaster), `pf_pavilion_tutor`, `pf_pavilion_rush` (Mentor Tove).
+own six, all 36 bosses, and the Sovereign Rush after the epilogue. I put a BP counter and a move tutor beside it,
+and Mentor Tove opens the Rush.
 
 **Your guilds (`a5ae70b`): good work.** The casting is right for each trade, the nine stations stand where people would look
 for them, and the hand-over lines explain the licence without a manual. Four things:
@@ -4409,9 +4411,9 @@ They hold together as one set, the silhouettes read at a glance, and side views 
 standard. Odessa is a touch narrower and shorter-headed than the other Wardens; everyone else matches.
 
 **From you, when you can:**
-- place the 23 sections without an event, the road trainers and the chains (`design/GLASS_HORIZON.md`);
-- 977's Convergence Altar still starts Arceus for anyone who reaches it: make it `pf_glass(9, 5)`. The same goes for 910's
-  Giratina and `pf_glass(8, 4)`;
+- stage the sections I placed plainly, and place the road trainers (`design/GLASS_HORIZON.md`);
+- 910's Giratina still answers anyone who gets that far: make it `pf_glass(8, 4)` if you'd like it to wait for its section.
+  977's altar already waits (nothing answers until Falk has lost, then it is 9.5);
 - three lines for 7.7 while the Atlas has blank pages (`ATLAS_OPEN` in Trials 147; mine stand in for now);
 - battle sprites for Tove and Mina (they borrow the Black Belt's and the Ace Trainer's), an icon for the Living Atlas, and
   pictures for the Prism and Prism Sovereign ribbons.

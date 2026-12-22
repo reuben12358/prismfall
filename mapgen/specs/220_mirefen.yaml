@@ -2108,3 +2108,90 @@ events:
     commands:
     - {script: 'pf_guild_ferry_station(:MIREFEN)'}
   story: field_help_stations
+- type: event
+  name: 'RB Glass Hearth 2: Corvin'
+  at: [29, 20]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_chain(:PG_CHAIN_HEARTHS) == 2'}
+    - {script: 'pf_glass_chain(:PG_CHAIN_HEARTHS)'}
+    graphic: {sprite: CORVIN, dir: down}
+  story: glass_horizon
+- type: event
+  name: RB Glass Bog-herbs 1
+  at: [4, 7]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_find(:PG_CHAIN_HEARTHS, 2)'}
+    - {script: "if pf_glass_find(:PG_CHAIN_HEARTHS)\n  pbSetSelfSwitch(@event_id, \"A\", true)\nend"}
+    graphic: {sprite: Object ball, dir: down}
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
+  story: glass_horizon
+- type: event
+  name: RB Glass Bog-herbs 2
+  at: [6, 30]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_find(:PG_CHAIN_HEARTHS, 2)'}
+    - {script: "if pf_glass_find(:PG_CHAIN_HEARTHS)\n  pbSetSelfSwitch(@event_id, \"A\", true)\nend"}
+    graphic: {sprite: Object ball, dir: down}
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
+  story: glass_horizon
+- type: event
+  name: RB Glass Bog-herbs 3
+  at: [4, 18]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_find(:PG_CHAIN_HEARTHS, 2)'}
+    - {script: "if pf_glass_find(:PG_CHAIN_HEARTHS)\n  pbSetSelfSwitch(@event_id, \"A\", true)\nend"}
+    graphic: {sprite: Object ball, dir: down}
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
+  story: glass_horizon
+- type: event
+  name: RB Glass Bottle Cap exchange
+  at: [24, 19]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_open(:caps)'}
+    - {script: pf_bottle_cap_exchange}
+    graphic: {sprite: NPC 15, dir: down}
+  story: glass_horizon

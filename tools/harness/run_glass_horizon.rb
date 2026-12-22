@@ -70,6 +70,46 @@ end
 GH::TRAINERS.each_value { |list| list.each { |t, nm, ver, *_r| bad << "no team for #{t} #{nm}" if !load_ok.call(t, nm, ver) } }
 check("the 20 fights and the #{GH::TRAINERS.values.sum(&:length)} trainers all have a team in the three difficulties", bad.empty?, bad.first(6).join(" | "))
 
+# --- the maps ------------------------------------------------------------------------------------------------------
+# Every section, legend, chain part and service has an event on a built map that calls it, with a page condition the
+# game can read (mapgen/layouts/quorum_encounters.py, story_zzz_glass_horizon.py, and the Registry cards' spots).
+root = File.expand_path("../../maps_out/Data", __dir__)
+calls = Hash.new { |h, k| h[k] = [] }
+bad = []
+Dir[File.join(root, "Map[0-9][0-9][0-9].rxdata")].sort.each do |f|
+  raw = File.binread(f)
+  next if raw !~ /pf_(glass|quorum_fight|trial_talk|registry_roamer|pavilion|champion|mint|bottle|egg_move|core_enf)/
+  mid = f[/Map(\d+)/, 1].to_i
+  iv = lambda { |o, n| o.instance_variable_get(n) }      # the harness's RPG classes don't read what they load
+  iv.call(Marshal.load(raw), :@events).each_value do |ev|
+    iv.call(ev, :@pages).each do |pg|
+      list = iv.call(pg, :@list).map { |c| [iv.call(c, :@code), iv.call(c, :@parameters)] }
+      cond = list[0][0] == 108 ? list[0][1][0].to_s[/\ACondition:\s*(.+)/, 1] : nil
+      bad << "#{mid} #{iv.call(ev, :@name)}: #{cond}" if cond && cond =~ /glass/ && !Prismfall::Conditions.valid?(cond)
+      list.each { |code, pr| pr[0].to_s.scan(/pf_[a-z_]+(?:\([^)]*\))?/) { |x| calls[x] << mid } if [355, 655].include?(code) }
+    end
+  end
+end
+spots = GH::HOSTS.select { |k, _r| calls.key?("pf_trial_talk(:#{k})") }.values.flatten(1).map { |e, c, _h| "#{e}.#{c}" }
+lost = GH::SECTIONS.keys.reject do |k|
+  e, c = k.split(".")
+  calls.key?("pf_glass(#{e}, #{c})") || spots.include?(k) || (GH::SECTIONS[k][:fight] && calls.key?("pf_quorum_fight(#{GH::SECTIONS[k][:fight]})"))
+end
+check("every section starts somewhere on a built map", lost.empty? && bad.empty?, "no event: #{lost.join(' ')}; conditions: #{bad.first(3)}")
+lost = GH::SECTIONS.flat_map do |k, s|
+  hosted = GH::HOSTS.values.flatten(1).any? { |e, c, h| "#{e}.#{c}" == k && h == :here }
+  (hosted ? [] : Array(s[:first]) + (s[:apart] ? s[:legends] : [])).reject do |id|
+    calls.key?("pf_glass_legend(:#{id})") || calls.key?("pf_registry_roamer(:#{id.to_s.sub('PG_ROAM_', '')})") ||
+      (GH::LEGEND_SPOTS.key(id) && calls.key?("pf_trial_talk(:#{GH::LEGEND_SPOTS.key(id)})"))
+  end
+end
+check("every legend that lives somewhere stands there", lost.empty?, lost.inspect)
+CHAIN_CALLS = CH::PARTS.keys.map { |id| "pf_glass_chain(:#{id})" } + %w[pf_mint_stall pf_bottle_cap_exchange pf_egg_move_tutor
+               pf_core_enforcer_tutor pf_champion_defence pf_pavilion_counter pf_pavilion_tutor pf_pavilion_rush]
+finds = CH::PARTS.select { |_id, ps| ps[1][:find] }.to_h { |id, ps| [id, ps.values.sum { |x| x[:find] }] }
+check("the chains' givers, everything there is to find, and what they open", CHAIN_CALLS.all? { |c| calls.key?(c) } &&
+      finds.all? { |id, n| calls["pf_glass_find(:#{id})"].length == n }, [CHAIN_CALLS.reject { |c| calls.key?(c) }, finds.map { |id, n| [id, n, calls["pf_glass_find(:#{id})"].length] }].inspect)
+
 # --- guards -----------------------------------------------------------------------------------------------------
 $player.party = [[:GARCHOMP, 100], [:SCIZOR, 100], [:ROTOM, 100], [:TOGEKISS, 100], [:TYRANITAR, 100], [:MILOTIC, 100]].map { |sp, l| Pokemon.new(sp, l) }
 18.times { |i| $player.badges[i] = true }
@@ -162,7 +202,7 @@ EM.set_status(:PG_FEZANDIPITI, :caught)
 due = GH.settle_due
 GH.settle
 check("1.2: three stones, one met outside the runner; the last closes the section",
-      left.include?("Okidogi") && left.include?("north border stone") && again == true && gone == false && due && GH.current == [1, 3], [left, again, gone, due, GH.current].inspect)
+      left.include?("Okidogi") && left.include?("north stone") && left.include?("2 more") && again == true && gone == false && due && GH.current == [1, 3], [left, again, gone, due, GH.current].inspect)
 later = pf_glass_legend(:PG_GROUDON)
 check("a legend whose section hasn't come yet doesn't answer", later == false && EM.status(:PG_GROUDON).nil?)
 

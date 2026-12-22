@@ -174,4 +174,42 @@ events:
   at: [18, 21]
   item: STARPIECE
   hidden: true
+- type: event
+  name: RB Glass Gala guest 3
+  at: [9, 25]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_find(:PG_CHAIN_HEARTHS, 4)'}
+    - {script: "if pf_glass_find(:PG_CHAIN_HEARTHS)\n  pbSetSelfSwitch(@event_id, \"A\", true)\nend"}
+    graphic: {sprite: NPC 22, dir: down}
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
+  story: glass_horizon
+- type: event
+  name: RB Glass Gala guest 4
+  at: [38, 18]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_find(:PG_CHAIN_HEARTHS, 4)'}
+    - {script: "if pf_glass_find(:PG_CHAIN_HEARTHS)\n  pbSetSelfSwitch(@event_id, \"A\", true)\nend"}
+    graphic: {sprite: NPC 10, dir: down}
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
+  story: glass_horizon
 raw: data/raw/497.npy

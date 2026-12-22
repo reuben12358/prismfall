@@ -159,6 +159,14 @@ events:
     commands:
     - {text: 'Mentor Tove: Good to see you standing tall in Driftwood Bastion, Champion. The Prism Pavilion is where Velmora''s finest test their mettle.'}
     - {text: 'Mentor Tove: Beat thirty-five challengers and Wardens, and I''ll step onto the floor myself for the thirty-sixth.'}
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_done(9, 6)'}
+    - {script: pf_pavilion_rush}
+    graphic: {sprite: TOVE, dir: down}
+    story: glass_horizon
 - type: event
   name: Bastion Guild Healer
   at: [14, 43]
@@ -215,4 +223,64 @@ events:
   at: [36, 36]
   item: RARECANDY
   hidden: true
+- type: event
+  name: RB Glass 3.6 Maren
+  at: [20, 43]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass(3, 6)'}
+    - {script: 'pf_glass(3, 6)'}
+    graphic: {sprite: trainer_BROKER_MAREN, dir: down}
+  story: glass_horizon
+- type: event
+  name: RB Glass 7.1 Tamsin
+  at: [23, 42]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass(7, 1)'}
+    - {script: 'pf_glass(7, 1)'}
+    graphic: {sprite: TAMSIN, dir: down}
+  story: glass_horizon
+- type: event
+  name: RB Glass Pavilion BP counter
+  at: [26, 17]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: switch(160)'}
+    - {script: pf_pavilion_counter}
+    graphic: {sprite: NPC 15, dir: down}
+  story: glass_horizon
+- type: event
+  name: RB Glass Pavilion move tutor
+  at: [22, 27]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: switch(160)'}
+    - {script: pf_pavilion_tutor}
+    graphic: {sprite: trainer_LANTERN_ACOLYTE, dir: down}
+  story: glass_horizon
 raw: data/raw/973.npy

@@ -607,4 +607,20 @@ events:
     cond:
       var: [STORY_CHAPTER, 9]
   story: optional_areas
+- type: event
+  name: RB Glass Virizion
+  at: [76, 57]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_legend(:PG_ROAM_VIRIZION)'}
+    - {script: 'pf_glass_legend(:PG_ROAM_VIRIZION)'}
+    graphic: {sprite: Followers/VIRIZION, dir: down}
+    step_anime: true
+  story: glass_horizon
 raw: data/raw/682.npy

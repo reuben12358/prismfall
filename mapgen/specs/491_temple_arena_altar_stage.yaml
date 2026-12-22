@@ -2165,4 +2165,79 @@ events:
     cond:
       var: [RB_CH20_STEP, 1]
   story: reboot_ch20
+- type: event
+  name: RB Glass 1.1 Dorian
+  at: [9, 12]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass(1, 1)'}
+    - {script: 'pf_glass(1, 1)'}
+    graphic: {sprite: DORIAN, dir: down}
+  story: glass_horizon
+- type: event
+  name: RB Glass 8.1 Orin
+  at: [16, 12]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass(8, 1)'}
+    - {script: 'pf_glass(8, 1)'}
+    graphic: {sprite: ORIN, dir: down}
+  story: glass_horizon
+- type: event
+  name: RB Glass 9.1 Reid
+  at: [14, 10]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass(9, 1)'}
+    - {script: 'pf_glass(9, 1)'}
+    graphic: {sprite: REID, dir: down}
+  story: glass_horizon
+- type: event
+  name: 'RB Glass Hearth 4: Dorian'
+  at: [7, 10]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_chain(:PG_CHAIN_HEARTHS) == 4'}
+    - {script: 'pf_glass_chain(:PG_CHAIN_HEARTHS)'}
+    graphic: {sprite: DORIAN, dir: down}
+  story: glass_horizon
+- type: event
+  name: 'RB Glass Champion Defence: Harlan'
+  at: [17, 12]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_done(9, 6)'}
+    - {script: pf_champion_defence}
+    graphic: {sprite: HARLAN, dir: down}
+  story: glass_horizon
 raw: data/raw/491.npy

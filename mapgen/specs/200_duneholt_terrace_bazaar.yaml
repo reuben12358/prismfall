@@ -1223,3 +1223,92 @@ events:
     commands:
     - {script: 'pf_guild_roost_station("Duneholt", 350)'}
   story: field_help_stations
+- type: event
+  name: 'RB Glass Hearth 3: Sahar'
+  at: [31, 23]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_chain(:PG_CHAIN_HEARTHS) == 3'}
+    - {script: 'pf_glass_chain(:PG_CHAIN_HEARTHS)'}
+    graphic: {sprite: SAHAR, dir: down}
+  story: glass_horizon
+- type: event
+  name: RB Glass Jammed valve 1
+  at: [22, 9]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_find(:PG_CHAIN_HEARTHS, 3)'}
+    - {script: "if pf_glass_find(:PG_CHAIN_HEARTHS)\n  pbSetSelfSwitch(@event_id, \"A\", true)\nend"}
+    graphic: {sprite: Object ball, dir: down}
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
+  story: glass_horizon
+- type: event
+  name: RB Glass Jammed valve 2
+  at: [13, 37]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_find(:PG_CHAIN_HEARTHS, 3)'}
+    - {script: "if pf_glass_find(:PG_CHAIN_HEARTHS)\n  pbSetSelfSwitch(@event_id, \"A\", true)\nend"}
+    graphic: {sprite: Object ball, dir: down}
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
+  story: glass_horizon
+- type: event
+  name: RB Glass Jammed valve 3
+  at: [25, 7]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_find(:PG_CHAIN_HEARTHS, 3)'}
+    - {script: "if pf_glass_find(:PG_CHAIN_HEARTHS)\n  pbSetSelfSwitch(@event_id, \"A\", true)\nend"}
+    graphic: {sprite: Object ball, dir: down}
+  - cond: {self: A}
+    trigger: action
+    through: true
+    commands: []
+  story: glass_horizon
+- type: event
+  name: RB Glass Egg-move elder
+  at: [35, 23]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_open(:eggmoves)'}
+    - {script: 'pbMessage(_INTL("There are things a Pokémon is born knowing, and forgets. Whose shall we wake?"))
+
+        pf_egg_move_tutor'}
+    graphic: {sprite: NPC 19, dir: down}
+  story: glass_horizon

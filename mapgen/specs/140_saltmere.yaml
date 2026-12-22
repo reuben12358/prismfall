@@ -1694,3 +1694,35 @@ events:
     commands:
     - {script: 'pf_guild_roost_station("Saltmere", 200)'}
   story: field_help_stations
+- type: event
+  name: 'RB Glass Hearth 1: Marisol'
+  at: [66, 50]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_chain(:PG_CHAIN_HEARTHS) == 1'}
+    - {script: 'pf_glass_chain(:PG_CHAIN_HEARTHS)'}
+    graphic: {sprite: MARISOL, dir: down}
+  story: glass_horizon
+- type: event
+  name: RB Glass Mint stall
+  at: [62, 50]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_open(:mints)'}
+    - {script: 'pbMessage(_INTL("Any nature you like, love. It is all in the leaf."))
+
+        pf_mint_stall'}
+    graphic: {sprite: NPC 04, dir: down}
+  story: glass_horizon

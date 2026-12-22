@@ -37,15 +37,21 @@ pack's (Core 071), word for word.
 | `pf_pavilion_desk`, `pf_pavilion_rush`, `pf_pavilion_counter`, `pf_pavilion_tutor` | the Prism Pavilion |
 | page condition `glass(3, 2)` / `glass_done(3, 2)` | show someone only while a section is on, or after it |
 
-## What is left to place
+## On the maps
 
-- **Placed:** the twenty sections with a Quorum fight. Gemini's events (`mapgen/layouts/quorum_encounters.py`) call
-  `pf_quorum_fight(n)`, which plays the whole section. The villain stands there from the section's turn until they lose.
-- **Plays already:** sections that run from spots the maps have, because those events use the Registry cards'
-  `pf_trial_talk` keys. Put a staged event with `pf_glass` where you'd rather have it; the old spot steps aside by itself
-  once the section is over.
-- **To place, one event each:** 1.1, 1.2, 1.4, 1.6, 2.5, 3.6, 4.1, 4.3, 5.1, 5.3, 5.4, 6.1, 6.3, 7.1, 7.4, 7.5, 7.7, 8.1, 9.1, 9.2, 9.3, 9.5, 9.6. A legend in its own place is a `pf_glass_legend` event; the
-  Eon pair and Manaphy have theirs on 900 and 901.
+Everything the story needs is placed and walkable, start to finish:
+- **Twenty sections with a Quorum fight:** Gemini's `mapgen/layouts/quorum_encounters.py`. `pf_quorum_fight(n)` plays the whole
+  section, and the villain stands there from its turn until they lose.
+- **Thirteen sections** at the spots the Registry cards already had (`pf_trial_talk` keys). They're marked **Plays already**.
+- **The other 23 sections, thirty legends, the four chains and what they open:** my plain layer,
+  `mapgen/layouts/story_zzz_glass_horizon.py`. One companion waits on open ground while it's their section's turn; a legend
+  stands in its place while it can be met.
+
+**For Gemini: stage it.** Mine are people standing in a good spot, and no more. Move one by changing its line in `AT`, or
+replace it with a staged event that makes the same call and drop mine from the layer. `run_glass_horizon.rb` reads the
+built maps and fails if a section, a legend or a chain part has lost its event.
+
+**Still to place: the road trainers.**
 
 Road trainers are ordinary trainers: `TrainerBattle.start(:CLASS, "Name", 62)`, with the field from the table in Trials 146
 (`setBattleRule("field", :X)`), and `setBattleRule("double")` where it says double.
@@ -155,18 +161,18 @@ Road trainers are ordinary trainers: `TrainerBattle.start(:CLASS, "Name", 62)`, 
 
 | Part | Opens after | Giver (`pf_glass_chain`) | To find (`pf_glass_find`) | Pays |
 |---|---|---|---|---|
-| Living Atlas 1–4 | 1.6, 3.6, 5.6, 7.6 | Larch, 970 | nothing to place: 150, 300, 500, 900 pages | Exp. Charm and 30 Ultra Balls; 2 Ability Patches and 5 Rare Candies; Master Ball and 2 Gold Bottle Caps; Shiny Charm, the Living Atlas, and Larch's own six |
-| Unfiled Ledger 1 | 2.5 | Maren, 973 | the cache under Lumen's Lowlight, 181 (guard: Ansgar) | $50,000, Choice Scarf |
-| Unfiled Ledger 2 | 4.6 | Maren or Astrid, 973 | the reef cache, 972 (Hesketh) | Choice Specs, Ability Capsule |
-| Unfiled Ledger 3 | 6.7 | Maren, 973 | the furnace tap, 249 (Lisk) | Life Orb, Assault Vest |
-| Unfiled Ledger 4 | 8.1 | Maren or Astrid, 973 | the Master Relay, 974 (Orme) | Falk's last fight loses a barrier |
-| Seven Hearths 1 | 2.5 | Marisol, 140 | 3 lengths of timber, on or near 146 | 2 Pearl Strings, the Mint stall |
-| Seven Hearths 2 | 4.6 | Corvin, 220 | 3 bundles of bog-herbs | 2 Bottle Caps, the Bottle Cap exchange |
-| Seven Hearths 3 | 6.7 | Sahar, 200 | 3 jammed valves | 2 PP Max, the egg-move tutor |
-| Seven Hearths 4 | 8.1 | Dorian, 491 | 4 invitations to hand over | the Prism Ribbon, and the extra epilogue |
-| Quiet Vigil 1–4 | 1.6, 3.6, 5.6, 8.4 | Harlan and Mina, 970 (4: 491) | a Core each: 970 or 527, 661, 860, 491 | 5 Rare Candies; the Zygarde Cube; PP Max and the Core Enforcer tutor; opens 8.6 |
+| Living Atlas 1–4 | 1.6, 3.6, 5.6, 7.6 | Larch, 970 | nothing to find: 150, 300, 500, 900 pages | Exp. Charm and 30 Ultra Balls; 2 Ability Patches and 5 Rare Candies; Master Ball and 2 Gold Bottle Caps; Shiny Charm, the Living Atlas, and Larch's own six |
+| Unfiled Ledger 1 | 2.5 | Maren, 970 | the cache under Lumen's Lowlight, 181 (guard: Ansgar) | $50,000, Choice Scarf |
+| Unfiled Ledger 2 | 4.6 | Maren, 970 | the reef cache, 972 (Hesketh) | Choice Specs, Ability Capsule |
+| Unfiled Ledger 3 | 6.7 | Maren, 970 | the furnace tap, 249 (Lisk) | Life Orb, Assault Vest |
+| Unfiled Ledger 4 | 8.1 | Maren, 970 | the Master Relay, 974 (Orme) | Falk's last fight loses a barrier |
+| Seven Hearths 1 | 2.5 | Marisol, 140 | 3 lengths of timber, 146 | 2 Pearl Strings, the Mint stall |
+| Seven Hearths 2 | 4.6 | Corvin, 220 | 3 bundles of bog-herbs, 220 | 2 Bottle Caps, the Bottle Cap exchange |
+| Seven Hearths 3 | 6.7 | Sahar, 200 | 3 jammed valves, 200 | 2 PP Max, the egg-move tutor |
+| Seven Hearths 4 | 8.1 | Dorian, 491 | 4 invitations to hand over, 496 and 497 | the Prism Ribbon, and the extra epilogue |
+| Quiet Vigil 1–4 | 1.6, 3.6, 5.6, 8.4 | Harlan, 970 (part 4 on 483) | a Core each: 970, 661, 860, 483 | 5 Rare Candies; the Zygarde Cube; PP Max and the Core Enforcer tutor; opens 8.6 |
 
-The guard's fight is part of `pf_glass_find`; there is nobody extra to place for it.
+The guard's fight is part of `pf_glass_find`.
 
 ## Choices I made where the blueprint left room
 

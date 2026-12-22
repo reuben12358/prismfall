@@ -309,4 +309,161 @@ events:
     - {comment: 'Condition: glass_fight(16)'}
     - {script: pf_quorum_fight(16)}
   story: quorum_encounters
+- type: event
+  name: RB Glass 7.4 Daro
+  at: [35, 17]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass(7, 4)'}
+    - {script: 'pf_glass(7, 4)'}
+    graphic: {sprite: trainer_RADICAL_DARO, dir: down}
+  story: glass_horizon
+- type: event
+  name: RB Glass 7.5 Larch
+  at: [30, 28]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass(7, 5)'}
+    - {script: 'pf_glass(7, 5)'}
+    graphic: {sprite: LARCH, dir: down}
+  story: glass_horizon
+- type: event
+  name: RB Glass 9.2 Mireya
+  at: [36, 8]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass(9, 2)'}
+    - {script: 'pf_glass(9, 2)'}
+    graphic: {sprite: trainer_QUORUM_LYRA, dir: down}
+  story: glass_horizon
+- type: event
+  name: RB Glass Nihilego
+  at: [64, 26]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_legend(:PG_NIHILEGO)'}
+    - {script: 'pf_glass_legend(:PG_NIHILEGO)'}
+    graphic: {sprite: Followers/NIHILEGO, dir: down}
+    step_anime: true
+  story: glass_horizon
+- type: event
+  name: RB Glass Poipole
+  at: [8, 21]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_legend(:PG_POIPOLE)'}
+    - {script: 'pf_glass_legend(:PG_POIPOLE)'}
+    graphic: {sprite: Followers/POIPOLE, dir: down}
+    step_anime: true
+  story: glass_horizon
+- type: event
+  name: RB Glass Walkingwake
+  at: [48, 51]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_legend(:PG_WALKINGWAKE)'}
+    - {script: 'pf_glass_legend(:PG_WALKINGWAKE)'}
+    graphic: {sprite: Followers/WALKINGWAKE, dir: down}
+    step_anime: true
+  story: glass_horizon
+- type: event
+  name: RB Glass Ironleaves
+  at: [24, 51]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_legend(:PG_IRONLEAVES)'}
+    - {script: 'pf_glass_legend(:PG_IRONLEAVES)'}
+    graphic: {sprite: Followers/IRONLEAVES, dir: down}
+    step_anime: true
+  story: glass_horizon
+- type: event
+  name: RB Glass Dialga
+  at: [17, 35]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_legend(:PG_DIALGA)'}
+    - {script: 'pf_glass_legend(:PG_DIALGA)'}
+    graphic: {sprite: Followers/DIALGA, dir: down}
+    step_anime: true
+  story: glass_horizon
+- type: event
+  name: RB Glass Palkia
+  at: [52, 36]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_legend(:PG_PALKIA)'}
+    - {script: 'pf_glass_legend(:PG_PALKIA)'}
+    graphic: {sprite: Followers/PALKIA, dir: down}
+    step_anime: true
+  story: glass_horizon
+- type: event
+  name: RB Glass Necrozma
+  at: [48, 11]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_legend(:PG_NECROZMA)'}
+    - {script: 'pf_glass_legend(:PG_NECROZMA)'}
+    graphic: {sprite: Followers/NECROZMA, dir: down}
+    step_anime: true
+  story: glass_horizon
 raw: data/raw/975.npy

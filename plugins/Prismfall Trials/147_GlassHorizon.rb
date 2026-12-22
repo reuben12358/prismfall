@@ -17,7 +17,11 @@
 #   Script: pf_champion_defence         after the epilogue: the five rounds again, the last seat drawn by lot
 #   Script: pf_mint_stall, pf_bottle_cap_exchange, pf_egg_move_tutor, pf_core_enforcer_tutor   what the chains open
 #   Page condition: glass(3, 2)         true while section 3.2 is the one to do; glass_done(3, 2) once it's over;
-#                                       glass_fight(5) while the Quorum's fight #5 is still to be won
+#                                       glass_fight(5) while the Quorum's fight #5 is still to be won;
+#                                       glass_legend(:PG_X) while that legend is standing there;
+#                                       glass_chain(:PG_CHAIN_X) == 2 while its giver has part 2 to talk about;
+#                                       glass_find(:PG_CHAIN_X, 2) while part 2's things are still to be found;
+#                                       glass_open(:mints) once a chain has opened that service
 #
 # Which section comes next is also the main objective in the quest log once the story is over.
 # The placed trainers of each section are ordinary map trainers (version 62; table in 146, "episode.section").
@@ -34,123 +38,124 @@ module Prismfall
     # :legends  who has to be met                             or before the legends where there is no fight
     # :first    legends met before the climax        :apart   the legends stand in their own places (pf_glass_legend)
     # :gift     given                                :rounds  :pit / :defence / :guard
-    # :needs    a chain that must be done first      :log     what the quest log says
+    # :needs    a chain that must be done first      :log     what the quest log says (two lines of the pinned box)
+    # :title    the log's title, where the voice pack's reads like an outline or gives the end away
     SECTIONS = {
       "1.1" => { :legends => [:PG_MELOETTA], :split => 2,
-                 :log => "Dorian has opened Crownhaven's opera without a censor for the first time. He's kept you a seat." },
+                 :log => "Crownhaven's opera opens tonight without a censor. Dorian kept you a seat." },
       "1.2" => { :legends => [:PG_OKIDOGI, :PG_MUNKIDORI, :PG_FEZANDIPITI], :apart => true, :split => 2,
-                 :log => "Elowen's three border stones have been humming since dawn. Juno is on the lane." },
+                 :log => "Elowen's border stones are humming. Juno is on the Ferrymen's Mile." },
       "1.3" => { :fight => 1, :split => 1, :legends => [:PG_OGERPON],
-                 :log => "Someone drilled the border stones and went on to the Bride Grove. Follow the brass shavings." },
+                 :log => "Brass shavings lead from the border stones to the Bride Grove." },
       "1.4" => { :legends => [:PG_PECHARUNT], :split => 2,
-                 :log => "Black mochi is seeping up under the Moon Market. Corvin and Nyx are in the Underveil." },
+                 :log => "Black mochi is seeping up under the Moon Market. Find Corvin there." },
       "1.5" => { :fight => 2, :split => 2,
-                 :log => "Captain Astrid sails for Breakwater Reach, in the Outer Shatter. Meet her at Ferrow's pier." },
+                 :title => "Breakwater Reach", :log => "Sail with Captain Astrid from Ferrow's pier to Breakwater Reach." },
       "1.6" => { :log => "Professor Larch is unpacking on Breakwater Reach's terrace." },
 
       "2.1" => { :legends => [:PG_REGIROCK], :split => 2,
-                 :log => "The Braille at Stonesleep is warm to the touch. Mila and Sahar are in the nave." },
+                 :log => "The Braille at Stonesleep is warm to the touch. Try the west chamber." },
       "2.2" => { :fight => 3, :split => 1, :legends => [:PG_REGICE, :PG_REGISTEEL], :apart => true,
-                 :log => "Fresh copper wire runs on from Stonesleep. Calista is after the other titans." },
+                 :title => "Copper Wire", :log => "Copper wire runs on through Stonesleep. Calista is after the titans." },
       "2.3" => { :first => [:PG_REGIELEKI, :PG_REGIDRAGO], :legends => [:PG_REGIGIGAS], :split => 2,
-                 :log => "Two younger titans, one of thunder and one of fang, keep the last vault shut. Start with Mentor Tove." },
+                 :log => "Two younger titans keep Stonesleep's last vault shut." },
       "2.4" => { :legends => [:PG_UXIE, :PG_MESPRIT, :PG_AZELF], :apart => true, :split => 2,
-                 :log => "The three mirror lakes have stopped reflecting the sky. Ilsa is waiting by the water in Lucent." },
+                 :log => "Three mirror lakes stopped reflecting the sky. Ilsa is in the Speculum." },
       "2.5" => { :log => "Cross the Shatterglass Causeway, north out of Breakwater Reach." },
       "2.6" => { :fight => 4,
-                 :log => "Someone in an obsidian cloak is standing on the causeway's north bridge." },
+                 :log => "Someone in an obsidian cloak is waiting on the causeway's north bridge." },
 
       "3.1" => { :gift => :PG_TYPENULL, :split => 1,
-                 :log => "The bulkhead at the old Black Site has blown. Roman and Maren are going in." },
+                 :log => "The bulkhead at the old Black Site has blown. Roman is going in." },
       "3.2" => { :fight => 5, :split => 1, :legends => [:PG_GENESECT],
                  :log => "Quorum demolition is coming through the Black Site's archive wall." },
       "3.3" => { :rounds => :pit, :gift => :PG_KUBFU,
                  :log => "Kaito has opened the Iron Pit: five rounds, one after another." },
       "3.4" => { :legends => [:PG_ROAM_COBALION, :PG_ROAM_TERRAKION, :PG_ROAM_VIRIZION], :apart => true, :split => 2,
-                 :log => "Three horned silhouettes went down the old mine shafts. Kaito and Juno have marked where." },
+                 :log => "Three horned silhouettes went down the old mine shafts. Ask Kaito." },
       "3.5" => { :fight => 6,
-                 :log => "Dax is back at the Iron Pit's archive wing, with a crew. Roman wants you beside him." },
-      "3.6" => { :log => "Maren wants everyone at Driftwood Bastion. The clues fit together." },
+                 :log => "Dax is back at the Iron Pit, with a crew. Roman wants you beside him." },
+      "3.6" => { :title => "Driftwood Bastion", :log => "Maren wants everyone at Driftwood Bastion. The clues fit together." },
 
       "4.1" => { :legends => [:PG_ROAM_ARTICUNO, :PG_ROAM_ZAPDOS, :PG_ROAM_MOLTRES], :apart => true, :split => 1,
-                 :log => "Three winged gales have broken out over the peaks. Odessa has their bearings." },
+                 :log => "Three winged gales broke out over the peaks. Odessa is at Hallow Strait." },
       "4.2" => { :fight => 7, :split => 1,
-                 :log => "A Quorum siphon barge lies at anchor in Hallow Strait. Astrid is going to board it." },
+                 :log => "A Quorum siphon barge lies in Hallow Strait. Astrid means to board it." },
       "4.3" => { :legends => [:PG_ROAM_LATIAS, :PG_ROAM_LATIOS, :PG_ROAM_MANAPHY], :apart => true, :split => 1,
-                 :log => "Marisol knows where the Eon pair and Manaphy are sheltering: Tide-Vault Shoals, and the strait." },
+                 :log => "Marisol is at Tide-Vault Shoals. Something is sheltering in the deep." },
       "4.4" => { :fight => 8,
-                 :log => "The water churned white between the reef bridges. Kellen is down there." },
+                 :log => "The water churned white between Tide-Vault's reef bridges." },
       "4.5" => { :legends => [:PG_TAPUKOKO, :PG_TAPULELE, :PG_TAPUBULU, :PG_TAPUFINI], :apart => true,
-                 :log => "Kellen has ringed Shardfall's four altars. Stand before each Guardian first." },
+                 :log => "Four altars, four Guardians. Captain Edda sails to the Shardfall Isles." },
       "4.6" => { :fight => 9,
-                 :log => "Kellen's flagship has dropped anchor off Shardfall. Marisol won't let you go alone." },
+                 :log => "Kellen's flagship has dropped anchor off the Shardfall Isles." },
 
       "5.1" => { :legends => [:PG_ROAM_DARKRAI, :PG_ROAM_CRESSELIA], :apart => true, :split => 1,
-                 :log => "Half the Dreaming Quarter hasn't woken since midnight. Find Ysolde." },
+                 :title => "The Dreaming Quarter", :log => "Half the Dreaming Quarter hasn't woken since midnight. Find Ysolde." },
       "5.2" => { :fight => 10,
-                 :log => "Someone was laughing in the Dreaming Quarter's square. It wasn't a dream." },
+                 :title => "The Laugh in the Square", :log => "Someone is laughing in the Dreaming Quarter's square. It isn't a dream." },
       "5.3" => { :legends => [:PG_ROAM_DIANCIE, :PG_ROAM_SHAYMIN, :PG_ROAM_CELEBI], :apart => true, :split => 1,
-                 :log => "Something is mending the Gloamwood. Celestine is under the silver canopy." },
+                 :log => "Something is mending the Gloamwood. Celestine is under its canopy." },
       "5.4" => { :legends => [:PG_ROAM_HOOPA, :PG_ROAM_MARSHADOW], :apart => true, :split => 1,
-                 :log => "Rings are opening out of thin air in the Moon Market. Nyx and Corvin want a word." },
+                 :log => "Rings are opening out of thin air in the Moon Market. Nyx saw one." },
       "5.5" => { :fight => 11, :split => 1,
                  :log => "Mireya has walked into the Gloamwood alone." },
       "5.6" => { :legends => [:PG_GLASTRIER, :PG_SPECTRIER, :PG_CALYREX], :apart => true, :split => 1,
-                 :log => "Chief Haru and Mina have found an old harvest crown stirring in the Hoarwood." },
+                 :log => "An old harvest crown is stirring in the Hoarwood." },
 
       "6.1" => { :legends => [:PG_ROAM_RAIKOU, :PG_ROAM_ENTEI, :PG_ROAM_SUICUNE], :apart => true, :split => 1,
-                 :log => "Three beasts are running the Static Tunnels, the Undersands road and Lake Rime. Rook and Anja are at Mirror Mere." },
+                 :log => "Three beasts are running the old circuit. Rook is at Mirror Mere." },
       "6.2" => { :fight => 12, :legends => [:PG_KYOGRE],
                  :log => "Quorum ice-breakers have rammed the shelf at the Whalebone Vault." },
       "6.3" => { :legends => [:PG_ROAM_HEATRAN, :PG_ROAM_VOLCANION], :apart => true,
-                 :log => "Drills have gone through Cinderhorn's vent wall. Brann says to pack heat-gloves." },
+                 :log => "Drills have gone through Cinderhorn's vent wall. Brann needs a hand." },
       "6.4" => { :fight => 13, :split => 1, :legends => [:PG_GROUDON],
-                 :log => "Dust is climbing out of the Undersands. Dax is trying to wake what sleeps under them." },
+                 :log => "Dust is climbing out of the Undersands. Dax is trying to wake it." },
       "6.5" => { :legends => [:PG_RAYQUAZA], :split => 1,
-                 :log => "Sea and earth woke on one day. Sigrun is waiting on the summit at Skyreach." },
+                 :log => "Sea and earth woke on one day. Climb to Skyreach's summit." },
       "6.6" => { :fight => 14, :split => 1,
-                 :log => "Arch-Auditor Falk is standing on Ashen Atoll's obsidian bridge. He asked for you by name." },
+                 :title => "Ashen Atoll", :log => "Falk is on Ashen Atoll's obsidian bridge. He asked for you by name." },
       "6.7" => { :legends => [:PG_WOCHIEN, :PG_CHIENPAO, :PG_TINGLU, :PG_CHIYU], :apart => true, :split => 1,
-                 :log => "Four disaster seals cracked, one in each of four kingdoms. Settle them before they spread." },
+                 :log => "Four disaster seals have cracked. Ask in Duneholt's bazaar." },
 
       "7.1" => { :legends => [:PG_ROAM_VICTINI, :PG_ROAM_JIRACHI, :PG_ROAM_ZERAORA, :PG_ROAM_MEW, :PG_ROAM_DEOXYS],
                  :apart => true,
-                 :log => "Five of the Wardens have each found something quiet. Tamsin and Bastian have the list, at Driftwood Bastion." },
+                 :log => "Five Wardens each found something quiet. Tamsin is at Driftwood Bastion." },
       "7.2" => { :legends => [:PG_ZEKROM, :PG_RESHIRAM, :PG_KYUREM], :apart => true,
-                 :log => "Black lightning and white fire over Stormwatch. Rook and Sigrun are already on the roof." },
+                 :log => "Black lightning and white fire over Stormwatch. Rook is on the roof." },
       "7.3" => { :fight => 15,
-                 :log => "One last Quorum officer is holding Stormwatch's roof: Dax." },
-      "7.4" => { :log => "Climb Starfall Observatory, north of Driftwood Bastion, and line up its three lenses." },
+                 :title => "The Last Breaker", :log => "One last Quorum officer is holding Stormwatch's roof." },
+      "7.4" => { :title => "Starfall Observatory", :log => "Climb Starfall Observatory, north of Driftwood Bastion." },
       "7.5" => { :legends => [:PG_NIHILEGO, :PG_POIPOLE, :PG_WALKINGWAKE, :PG_IRONLEAVES, :PG_DIALGA, :PG_PALKIA,
                               :PG_NECROZMA], :apart => true,
-                 :log => "Seven rifts hang over the Observatory's lenses. Steady them one by one." },
+                 :log => "Seven rifts hang over Starfall Observatory. Larch is watching them." },
       "7.6" => { :fight => 16,
-                 :log => "Mireya is on the astrolabe ring. She has a question, and only one way to ask it." },
-      "7.7" => { :log => "Professor Larch wants to see you on Breakwater Reach before anyone goes near the Vault." },
+                 :log => "Mireya is on Starfall's astrolabe ring. She has a question for you." },
+      "7.7" => { :title => "The Living Atlas", :log => "Professor Larch wants you on Breakwater Reach, before the Vault." },
 
-      "8.1" => { :log => "Orin Vey has asked for a parole hearing. Harlan is holding it at Crownhaven." },
+      "8.1" => { :title => "The Parole Hearing", :log => "Orin Vey asked for a parole hearing, at the Prism Arena in Crownhaven." },
       "8.2" => { :fight => 17, :split => 1,
-                 :log => "The Unfiled Vault, under Ashen Atoll's north blast-door. Kellen and Calista hold the first chamber." },
+                 :title => "The Unfiled Vault", :log => "The Unfiled Vault, under Ashen Atoll. Two Envoys hold the first chamber." },
       "8.3" => { :fight => 18, :split => 1,
-                 :log => "The Vault's second chamber: Dax, and the Chief Guard. Mireya walks it with you." },
+                 :title => "The Hall of Mirrors", :log => "The Vault's second chamber. Mireya walks it with you." },
       "8.4" => { :legends => [:PG_GIRATINA], :split => 1,
-                 :log => "Falk's core has torn a way through to Antumbra. Something is looking back out of it." },
+                 :log => "Falk's core tore a way through to Antumbra. Something is looking back." },
       "8.5" => { :fight => 19,
-                 :log => "The Vault's third chamber. Falk is at the console." },
+                 :title => "The Containment Core", :log => "The Vault's third chamber. Falk is at the console." },
       "8.6" => { :needs => :PG_CHAIN_VIGIL, :legends => [:PG_ZYGARDE], :split => 1,
-                 :log => "Four Cores have to sing before Crownhaven's terrace is answered. Harlan and Mina are keeping watch." },
+                 :title => "The Quiet Vigil", :log => "Four Cores, one guardian. Harlan is keeping watch in Upper Crownhaven." },
 
       "9.1" => { :rounds => :defence, :split => 1,
-                 :log => "The Champion Defence: five challengers at the Prism Arena, one after another." },
+                 :title => "The Champion Defence", :log => "Five challengers want the Champion's title. The Prism Arena, Crownhaven." },
       "9.2" => { :rounds => :guard,
-                 :log => "Three of Falk's auditors have locked the sky-bridge north of Starfall." },
+                 :title => "The Sky-Bridge", :log => "Falk's last auditors have locked the sky-bridge north of Starfall." },
       "9.3" => { :log => "The Nineteenth Dais. Every Warden in Velmora is on the outer ring." },
       "9.4" => { :fight => 20,
-                 :log => "Falk stands under the black spire with the Null-Crown." },
+                 :title => "The Null-Crown", :log => "Falk stands under the black spire with the Null-Crown." },
       "9.5" => { :legends => [:PG_ARCEUS], :split => 1,
-                 :log => "Step onto the golden sunburst. It came down of its own free will." },
+                 :title => "The Convergence", :log => "Something came down onto the golden sunburst, of its own free will." },
       "9.6" => { :rounds => :epilogue,
-                 :log => "Sunset at Ferrow's Landing. Everyone is on the pier." }
+                 :title => "Sunset at Ferrow's Landing", :log => "Sunset at Ferrow's Landing. Everyone is on the quay." }
     }.freeze
 
     # The Quorum's fights by the blueprint's number (teams: tools/content/quorum_teams.py)
@@ -195,6 +200,20 @@ module Prismfall
 
     SETTLED = [:caught, :joined, :won, :gifted].freeze
     GONE    = [:caught, :joined, :gifted].freeze      # it isn't standing there any more
+
+    # Where it stands on the maps, when the Registry's own note says it another way.
+    PLACES = {
+      :PG_OKIDOGI => "the Bride Grove's north stone", :PG_MUNKIDORI => "the Bride Grove's east stone",
+      :PG_FEZANDIPITI => "the Bride Grove's south stone", :PG_REGICE => "Stonesleep", :PG_REGISTEEL => "Stonesleep",
+      :PG_REGIELEKI => "Stonesleep", :PG_REGIDRAGO => "Stonesleep", :PG_UXIE => "Mirror Mere", :PG_MESPRIT => "the Speculum",
+      :PG_AZELF => "the Speculum", :PG_ROAM_ZAPDOS => "the Conductors' Causeway", :PG_ROAM_ENTEI => "Sunbleach Flats",
+      :PG_ROAM_SUICUNE => "Rimeholt's harbour", :PG_ROAM_DEOXYS => "Geode Hollow", :PG_ROAM_MARSHADOW => "the Inverted Ward",
+      :PG_ROAM_JIRACHI => "Briarwick's shrine", :PG_ROAM_MEW => "Lucent", :PG_ROAM_ZERAORA => "Cogsworth",
+      :PG_ROAM_VICTINI => "the Lantern Theatre", :PG_ROAM_HOOPA => "the Moon Market", :PG_ROAM_VOLCANION => "Scaldwater",
+      :PG_NIHILEGO => "Starfall Observatory", :PG_POIPOLE => "Starfall Observatory", :PG_WALKINGWAKE => "Starfall Observatory",
+      :PG_IRONLEAVES => "Starfall Observatory", :PG_DIALGA => "Starfall Observatory", :PG_PALKIA => "Starfall Observatory",
+      :PG_NECROZMA => "Starfall Observatory"
+    }.freeze
 
     # Spots the maps already have, from the Registry's cards (pf_trial_talk keys): the episodes use them too, before the
     # card's own scene. LEGEND_SPOTS: the legend that stands there. HOSTS: the sections whose main event it is; :here
@@ -514,6 +533,7 @@ module Prismfall
 
       # "the Whalebone Vault", from the event's own :where ("Odessa: the Hoarwood", "the Whalebone Vault (308)")
       def legend_place(id)
+        return Prismfall::GlassHorizon::PLACES[id] if Prismfall::GlassHorizon::PLACES[id]
         w = Prismfall::EventMons.get(id)[:where].to_s
         w = w.split(": ", 2).last if w =~ /\A[A-Z][a-z]+: /
         w = w.sub(/: [A-Z][a-z]+\z/, "").sub(/: Sigrun tests you first\z/, "")
@@ -551,11 +571,14 @@ module Prismfall
         return q && (tr.active?(q) || tr.done?(q)) ? true : false
       end
 
+      # Is it standing in its place now?
+      def legend_here?(id); return !GONE.include?(status(id)) && legend_ready?(id); end
+
       # Script: pf_glass_legend(:PG_X), at the place where it stands.
       def legend(id)
         id = id.to_sym
         raise ArgumentError, "Unknown legend #{id.inspect}" if !Prismfall::EventMons.exists?(id)
-        return false if GONE.include?(status(id)) || !legend_ready?(id)
+        return false if !legend_here?(id)
         return true if tr.pick(_INTL("Step up to {1}?", legend_name(id)), ["Yes", "Not yet"], 1) != 0
         Prismfall::EventMons.battle(id)
         settle
@@ -592,11 +615,12 @@ module Prismfall
         if stage(ep, sec) > 0
           left = (Array(s[:first]) + Array(s[:legends])).reject { |id| settled?(id) }
           if !left.empty? && (s[:apart] || s[:first])
-            text = _INTL("Still to meet: {1}.", left.map { |id| "#{legend_name(id)}, #{legend_place(id)}" }.join("; "))
+            first = "#{legend_name(left[0])} (#{legend_place(left[0])})"
+            text = (left.length > 1) ? _INTL("Still to meet: {1}, and {2} more.", first, left.length - 1) : _INTL("Still to meet: {1}.", first)
           end
         end
         return { :heading => _INTL("Episode {1} · {2}", ep, _INTL(EPISODES[ep])),
-                 :title => _INTL(voice.episode_section(ep, sec)[:title]), :text => text }
+                 :title => _INTL(s[:title] || voice.episode_section(ep, sec)[:title]), :text => text }
       end
     end
 
@@ -738,6 +762,16 @@ module Prismfall
           return true
         end
 
+        # The part its giver has something to say about (to offer, check or pay), or 0.
+        def business(id)
+          return 0 if tr.done?(id)
+          n = part(id)
+          return (accepted?(id, n) || open?(id, n)) ? n : 0
+        end
+
+        # Is there still something to find for part n?
+        def looking?(id, n); return part(id) == n && accepted?(id, n) && !ready?(id, n); end
+
         # A service a part opened (:mints, :caps, :eggmoves, :coreenforcer)
         def opened?(what)
           PARTS.each do |id, parts|
@@ -852,6 +886,10 @@ if defined?(Prismfall::Conditions::FUNCTIONS)
   Prismfall::Conditions::FUNCTIONS["glass"]      = [2, proc { |ep, sec| Prismfall::GlassHorizon.current?(ep, sec) }]
   Prismfall::Conditions::FUNCTIONS["glass_done"] = [2, proc { |ep, sec| Prismfall::GlassHorizon.done?(ep, sec) }]
   Prismfall::Conditions::FUNCTIONS["glass_fight"] = [1, proc { |n| Prismfall::GlassHorizon.fight_due?(n) }]
+  Prismfall::Conditions::FUNCTIONS["glass_legend"] = [1, proc { |id| Prismfall::GlassHorizon.legend_here?(id) }]
+  Prismfall::Conditions::FUNCTIONS["glass_chain"] = [1, proc { |id| Prismfall::GlassHorizon::Chains.business(id) }]
+  Prismfall::Conditions::FUNCTIONS["glass_find"]  = [2, proc { |id, n| Prismfall::GlassHorizon::Chains.looking?(id, n) }]
+  Prismfall::Conditions::FUNCTIONS["glass_open"]  = [1, proc { |what| Prismfall::GlassHorizon::Chains.opened?(what) }]
 end
 
 #===============================================================================

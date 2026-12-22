@@ -461,4 +461,20 @@ events:
     cond:
       var: [STORY_CHAPTER, 10]
   story: optional_areas
+- type: event
+  name: RB Glass Articuno
+  at: [74, 113]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_legend(:PG_ROAM_ARTICUNO)'}
+    - {script: 'pf_glass_legend(:PG_ROAM_ARTICUNO)'}
+    graphic: {sprite: Followers/ARTICUNO, dir: down}
+    step_anime: true
+  story: glass_horizon
 raw: data/raw/701.npy

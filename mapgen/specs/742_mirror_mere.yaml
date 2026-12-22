@@ -396,4 +396,19 @@ events:
       var: [CH13_STEP, 2]
   at: [0, 0]
   story: ch13
+- type: event
+  name: RB Glass 6.1 Rook
+  at: [33, 14]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass(6, 1)'}
+    - {script: 'pf_glass(6, 1)'}
+    graphic: {sprite: ROOK, dir: down}
+  story: glass_horizon
 raw: data/raw/742.npy

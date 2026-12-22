@@ -3371,3 +3371,19 @@ events:
     - {comment: 'Condition: glass_fight(6)'}
     - {script: pf_quorum_fight(6)}
   story: quorum_encounters
+- type: event
+  name: RB Glass Cobalion
+  at: [36, 28]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_legend(:PG_ROAM_COBALION)'}
+    - {script: 'pf_glass_legend(:PG_ROAM_COBALION)'}
+    graphic: {sprite: Followers/COBALION, dir: down}
+    step_anime: true
+  story: glass_horizon

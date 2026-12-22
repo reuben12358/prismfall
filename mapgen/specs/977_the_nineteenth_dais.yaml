@@ -147,6 +147,24 @@ events:
         \ freely.\"))\n  if pbConfirmMessage(_INTL(\"Step before the Convergence Altar?\"))\n    if defined?(Prismfall::EventMons) && Prismfall::EventMons.exists?(:PG_ARCEUS)\n\
         \      res = Prismfall::EventMons.battle(:PG_ARCEUS)\n      $game_switches[294] = true if [:caught, :joined, :won].include?(res)\n    else\n      pbMessage(_INTL(\"\
         The radiant crest shimmers - awaiting the final Convergence registry.\"))\n    end\n  end\nend"}
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: !glass_done(9, 4)'}
+    - {script: 'pbMessage(_INTL("Eighteen obelisks, and one altar with nothing on it. The light above it holds still."))'}
+    graphic: {sprite: pf_road_lantern_lit, dir: down}
+    step_anime: true
+    story: glass_horizon
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass(9, 5)'}
+    - {script: 'pf_glass(9, 5)'}
+    graphic: {sprite: pf_road_lantern_lit, dir: down}
+    step_anime: true
+    story: glass_horizon
 - type: event
   name: RB Champion Harlan (Dais Watch)
   at: [28, 45]
@@ -181,4 +199,19 @@ events:
     - {comment: 'Condition: glass_fight(20)'}
     - {script: pf_quorum_fight(20)}
   story: quorum_encounters
+- type: event
+  name: RB Glass 9.3 Dorian
+  at: [24, 42]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass(9, 3)'}
+    - {script: 'pf_glass(9, 3)'}
+    graphic: {sprite: DORIAN, dir: down}
+  story: glass_horizon
 raw: data/raw/977.npy
