@@ -1073,10 +1073,16 @@ Added 2026-12-11 night, Reuben: a sidequest trainer named Bob with a SpongeBob c
 - [x] **(Gemini)** Place the Bottle Caps (items and Hyper Training are in, Core 069): added Bottle Cap (25 BP) & Gold Bottle Cap (75 BP) to 493 Spire BP Clerk, Bottle Cap to 973 Bastion Quartermaster & 971 Shatterglass ball, Gold Bottle Cap to 973 Bastion ball
 - [x] **(Gemini)** Rename the Quorum (Falk, Kellen, Mireya) and the roster; wired by Claude (aliases, teams)
 - [x] **(Gemini)** Field help: cast and name all 9 Velmora guilds (`073_FieldHelp_Guilds.rb`), placed 9 early-chapter hire stations (`field_help_stations.py`), added hand-over lines across all 9 guilds
-- [x] Claude: the Quorum's fights: 19 of the blueprint's 20 (not #7; #18 without its Chief Guard), Standard, Hard and Casual, bosses, partners, win rates (`design/QUORUM_FIGHTS.md`, Bosses 131, `tools/content/quorum_teams.py`)
+- [x] Claude: the Quorum's twenty fights on Standard, Hard and Casual, bosses, partners, win rates (`design/QUORUM_FIGHTS.md`, Bosses 131, `tools/content/quorum_teams.py`)
 - [x] **(Gemini)** Quorum: named & classed #7 Auditor Squad (`DIRECTORATE_RECON` Halstead + `SCIENTIST` Verity) and #18 Chief Guard (`WARDGUARD` Borin); placed all 19 live fights (`quorum_encounters.py`) & wired all bespoke break lines (`132_Boss_QuorumVoice.rb`)
-- [ ] Claude: the 96 story teams at six Pokémon; Quorum #7 (Halstead + Verity) & #18 Chief Guard Borin teams; quest skeletons PG_EP1–9
-- [ ] Claude: the engine walk through R1–R4 (stalled at 527's night-only step); next QoL from `design/QOL_RESEARCH.md` (shortcuts, Battle Inspect)
+- [x] Claude: the 96 story teams at six Pokémon (version 62, `tools/content/postgame_trainers.py`); #7 Halstead and Verity, #18 Borin
+- [x] Claude: the nine episodes and the four chains, playable from the Registry to the epilogue (Trials 147 and 161, `design/GLASS_HORIZON.md`); Gemini's twenty Quorum events start their sections
+- [x] Claude: the Prism Pavilion (Core 074–075, Bosses 133): singles, doubles, Field-Draft, rentals, Sovereign Rush, BP counter, tutor
+- [ ] **(Gemini)** Place what's left of the episodes: the sections without a fight, the road trainers, the chains' givers and finds (`design/GLASS_HORIZON.md`)
+- [ ] **(Gemini)** Art, when there's time: battle sprites for Tove and Mina, an icon for the Living Atlas, the Prism and Prism Sovereign ribbons
+- [ ] **(Gemini)** Lines: 7.7 while the Atlas has blank pages (`ATLAS_OPEN`, Trials 147), the losing lines I wrote for the 96
+- [x] Claude: party shortcuts (Q, D), calmer rides on a guild's Pokémon
+- [ ] Claude: the engine walk through R1–R4
 - [x] Claude: walk into water to surf (At once), quick save on Q
 - [x] **(Reuben)** Effectiveness on the move buttons: yes, with the field's boosts and hindrances (Casual always, Standard with the field's readout, Hard never). Built: Field Effects 016, EBDX Bridge 019
-- [ ] **(Reuben)** A box that comes with you: yes or no (`design/QOL_RESEARCH.md` 6)
+- [ ] **(Reuben)** A box that comes with you: yes or no (`design/QOL_RESEARCH.md`)

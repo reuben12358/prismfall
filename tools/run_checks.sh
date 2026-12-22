@@ -77,6 +77,7 @@ check base_sync_current      120 "not current" "$PY" -I tools/gen_base_sync.py -
 check pokemon_by_badge       300 "out of date" "$PY" -I tools/availability/by_badge.py --check
 check hub_spots              300 "OUT OF DATE" "$PY" -I tools/audit/hub_spots.py --check
 check quorum_teams           120 "OUT OF DATE" "$PY" -I tools/content/quorum_teams.py --check
+check postgame_trainers      120 "OUT OF DATE" "$PY" -I tools/content/postgame_trainers.py --check
 check extra_rooms            300 "[1-9][0-9]* failure" "$PY" -I tools/audit/extra_rooms.py
 check road_rooms             300 "[1-9][0-9]* failure" "$PY" -I tools/audit/road_rooms.py
 # side content per chapter against Reborn / Rejuvenation (design/CONTENT_BY_CHAPTER.md): never below what we had

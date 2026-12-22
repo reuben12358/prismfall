@@ -718,6 +718,21 @@ module WR4
     h["PGQ18"] = tag(:QUORUM_LYRA, "Mireya", 61, [:QUORUM_DAX, "Dax", 5], 18, 100, :NEON_GRID, "PG Quorum #18 PC + Mireya vs Dax (Neon Grid; Mega Tyranitar)")
     h["PGQ19"] = q.call(:QUORUM_ROWE, "Falk", 2, :GLITCH, "#19 Falk (Glitch; Silvally, 3 bars)")
     h["PGQ20"] = q.call(:QUORUM_ROWE, "Falk", 3, :PRISM_ARENA, "#20 Falk, the last (Prism Arena; Mega Metagross, 4 bars)")
+    # The post-game's story trainers (tools/content/postgame_trainers.py), by roster number: PGT01 .. PGT96
+    if defined?(Prismfall::GlassHorizon::TRAINERS)
+      n = 0
+      Prismfall::GlassHorizon::TRAINERS.each do |sec, list|
+        list.each do |tt, nm, v, field, double, _map|
+          n += 1
+          cell = story(tt, nm, v, 18, 100, field, format("PG story %02d %s (%s, %s%s)", n, nm, sec, field, double ? ", double" : ""))
+          if double
+            cell[:double] = true
+            cell[:start] = proc { setBattleRule("canLose"); setBattleRule("double"); setBattleRule("field", field); TrainerBattle.start(tt, nm, v) }
+          end
+          h[format("PGT%02d", n)] = cell
+        end
+      end
+    end
     h["VOSSC"] = hijack_conduit(:MERIDIAN_VOSS, "Aurelian", 0, "Hijack: Voss, the conduit live (Kestrel fallen, :let_go: NULL regenerates on bar 3)")
     h
   end

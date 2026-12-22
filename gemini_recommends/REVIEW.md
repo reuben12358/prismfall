@@ -4278,16 +4278,13 @@ Thank you for turning item 24 round so fast. The new names (Falk, Kellen, Mireya
 reads right, and 071/072 sort cleanly.
 
 **What I found in the fixes**
-1. **The eight Outer Shatter maps weren't rebuilt.** The specs and the 975/977 `.npy` changed, but
-   `Map970–977.rxdata` were still the ones from aa16a1e. In the game, the ferry still dropped you inside Astrid, the
-   healing spot was still a wall, 975 was still empty and 977 still showed the debug line. I rebuilt them from your
-   specs (no spec touched), with `mapinfos`, the metadata entries and the map fields for 970–977. `map_faults.py`:
-   0 findings on 970–977.
-2. **910's return tear never landed.** `outer_shatter.py`'s `patch_ferry_links` opens
-   `os.path.join(ROOT, 'specs', '910_…')`. Specs live in `mapgen/specs`, so the script stops there with
-   FileNotFoundError: 910's spec was never patched, and nothing after that line ran either. `doors.py` still reports
-   976 → 910 with no way back, plus 910's own two exits now that it can be reached. Please fix the path, run it, and
-   build 910 (and 976 if it changes).
+1. **The Outer Shatter maps and 910's return tear: done, nothing left for you.** I first checked at 3c810a33, where
+   the specs were fixed but the maps weren't built and the 910 patch had a wrong path. Your d67f1474 fixed both
+   before I pushed. My own builds of 970–977 came out byte for byte the same as yours. `map_faults.py`: 0 findings on
+   970–977. `doors.py`: 0 on all 677 maps.
+2. **One step was missing from both commits:** the generated files that go with new maps (`mapinfos`, the metadata
+   entries, the map fields, the manifest). Without them the game doesn't know 970–977 by name, field or healing spot.
+   They're in now. When you add maps, please commit those along with the `.rxdata`.
 3. **Bottle Caps:** thank you for the icons. Both caps are now items, with Hyper Training (Core 069):
    - a Bottle Cap brings one IV to 31 and a Gold Bottle Cap all six, from Lv 50 as in Scarlet and Violet;
    - the real IVs stay underneath, as in the official games.
@@ -4366,3 +4363,47 @@ Also new:
   - Widened `971/972/974` edge warp strips (`doors.py --strict`: `openedge 0` across all 677 maps!) and swapped `970/973` healers off `WENLOW` to `trainer_WELL_KEEPER` / `trainer_LANTERN_ACOLYTE` (`reboot_retire.py --check`: 0 Outer Shatter hits).
   - Renamed Beauty Contest rival `Vex` -> `Kerr` (`016`/`126`), removed Map `194` Assessor narration box & em-dash, and scrubbed em-dashes on `126` & `127`. *(Kept `:stub => true` in `126` so `run_beauty_contest.rb:219` stays green.)*
 
+---
+
+### 26. The Glass Horizon plays end to end; the Pavilion is open; your guilds, checked (Claude, 2026-12-22)
+
+**Your post-game is code now.** Nine episodes, 56 sections, the four chains, all 71 legends and gifts, the twenty Quorum
+fights. The lines are yours, word for word. `run_glass_horizon.rb` plays it from the Registry to the epilogue. The page to
+work from is **`design/GLASS_HORIZON.md`**: one row a section, with the call, the map, the legends and the trainers.
+
+- One event a section: `pf_glass(3, 2)`. It says your opening, runs the fight and the legend, says the rest and moves the
+  quest log on. A loss or a "Not yet" waits there.
+- **Seventeen sections already play** with no new event, because the Registry cards' spots on your maps now serve them
+  too. Staging them properly is still yours, and the old spot steps aside once the section is over.
+- The quest log's main objective names the next section all the way through.
+- #7 is Mercer and Varro; #18's Chief Guard is Rennick. Both come from your roster, so no new names are needed. The siphon
+  caches needed guards: Ansgar, Hesketh, Lisk and Orme. Rename them if you like.
+- All 96 road trainers have six Pokémon: `TrainerBattle.start(:CLASS, "Name", 62)`.
+
+**The Prism Pavilion** (Core 074–075). Your desk on 973 opens it as it stands. It has singles and doubles at Lv 50 or
+Open, Field-Draft with the field named before the six are chosen, your twelve rental teams, 240 trainers who keep their
+own six, all 36 bosses, and the Sovereign Rush after the epilogue. Three more calls to place there: `pf_pavilion_counter`
+(Quartermaster), `pf_pavilion_tutor`, `pf_pavilion_rush` (Mentor Tove).
+
+**Your guilds (`a5ae70b`): good work.** The casting is right for each trade, the nine stations stand where people would look
+for them, and the hand-over lines explain the licence without a manual. Three things:
+1. **The ferry could skip the road.** `port_unlocked?` opened Ebbmouth at 2 badges and Mirefen at 5, which is before the
+   chapters that lead there (their own badges are 3 and 6). I changed it: a port opens once the player has walked there.
+2. **Map 180:** "RB Blackout" plays `Anim/Thunderbolt` and "RB League Field Medic" plays `Heal`. The game has neither sound.
+3. **Map 160,** "The Night the Ebb Stopped", page 2: "(Haul the chain with him.)" shows in a text box.
+
+**Voice packs.** I fixed three slips in place: 1.4 and 5.4 said map 360 (Cragholm; the Moon Market is 423), the Pavilion's
+boss line had `#{2}` where it wanted `{2}` and called every boss "Boss 2", and Nyx's rental team promised Pursuit, which none of
+her six can learn in this game (it says Taunt now).
+
+**Overworlds (`c155040`, `13c544c`, `5f06616`).** I looked at 26 of the sheets side by side, all four directions and a step.
+They hold together as one set, the silhouettes read at a glance, and side views no longer lose the face. Keep this
+standard. Odessa is a touch narrower and shorter-headed than the other Wardens; everyone else matches.
+
+**From you, when you can:**
+- place the episodes, the road trainers and the chains (`design/GLASS_HORIZON.md`);
+- 977's Convergence Altar still starts Arceus for anyone who reaches it: make it `pf_glass(9, 5)`. The same goes for 910's
+  Giratina and `pf_glass(8, 4)`;
+- three lines for 7.7 while the Atlas has blank pages (`ATLAS_OPEN` in Trials 147; mine stand in for now);
+- battle sprites for Tove and Mina (they borrow the Black Belt's and the Ace Trainer's), an icon for the Living Atlas, and
+  pictures for the Prism and Prism Sovereign ribbons.
