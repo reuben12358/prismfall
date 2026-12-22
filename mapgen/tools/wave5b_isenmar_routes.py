@@ -518,8 +518,8 @@ def overhaul_map(mid, arr, spec, pas, tt):
             ("hb_wheelhouse", (27, 30), (19, 22)), ("hb_boxes",      (31, 33), (22, 25)),
             ("hb_lamp2",      (32, 34), (18, 21)), ("hb_barrels",    (27, 30), (24, 26)),
             ("hb_crane",      (27, 32), (27, 32)),
-            # Center lock beat (34,58) = x=26..41, y=52..63 (water x=29..37 -> east bank x=38..40, west bank x=26..28!)
-            ("hb_wheelhouse", (37, 39), (53, 55)), ("hb_boxes",      (26, 27), (59, 61)),
+            # Center lock beat (34,58) = x=26..41, y=52..63 (keep wheelhouse clear of stone lock wall!)
+            ("hb_wheelhouse", (40, 44), (52, 56)), ("hb_boxes",      (26, 27), (59, 61)),
             ("hb_lamp2",      (38, 40), (58, 61)), ("pf_lantern",    (26, 28), (53, 56)),
             ("hb_barrels",    (38, 40), (60, 62)), ("fw_boat",       (38, 41), (63, 66)),
             # South lock beat (34,94) = x=26..41, y=88..99 (water x=27..35 -> east bank x=36..40, west bank x=24..26!)
@@ -537,8 +537,92 @@ def overhaul_map(mid, arr, spec, pas, tt):
                     ["hb_lamp2", "hb_barrels", "hb_boxes", "pf_lantern", "pf_g_tree2_ice", "fw_brazier"],
                     placed, spacing=13, allow_water_adj=False)
         dec = scatter_verified_snow_decals(arr, pas, tt, "locks", seed=581)
+        dec += paint_581_frost_grass(arr, prot, pas, tt, seed=581)
 
     return len(placed), dec, scrubbed
+
+
+def paint_581_frost_grass(arr, prot, pas, tt, seed=581):
+    """Paint cohesive, organic 2+ tile-deep frost-sedge tall-grass encounter meadows
+    (TS 52 tile 8331, tag=2 Grass, bush=64) onto open walkable L0=10395 snow banks
+    with a strict 1-tile snow buffer from every solid wall, water quay, tree, or prop."""
+    import random
+    rng = random.Random(seed + 5810)
+    H, W = arr.shape[1], arr.shape[2]
+
+    def tile_is_open_land(y, x):
+        if y < 2 or y >= H - 2 or x < 2 or x >= W - 2:
+            return False
+        t0, t1, t2 = int(arr[0, y, x]), int(arr[1, y, x]), int(arr[2, y, x])
+        if t0 <= 0 or t0 >= len(pas):
+            return False
+        if int(tt[t0]) in (5, 6, 7, 12) or (int(pas[t0]) & 0x0f) == 0x0f:
+            return False
+        if t1 > 0 and t1 < len(pas) and (int(pas[t1]) & 0x0f) == 0x0f:
+            return False
+        if t2 > 0 and t2 < len(pas) and (int(pas[t2]) & 0x0f) == 0x0f:
+            return False
+        return True
+
+    # Strict safe mask: open L0=10395 snow, empty L1/L2, unprotected, AND all 8 neighbors are open land
+    safe = np.zeros((H, W), dtype=bool)
+    for y in range(4, H - 4):
+        for x in range(4, W - 4):
+            if prot[y, x]:
+                continue
+            if arr[0, y, x] != 10395 or arr[1, y, x] != 0 or arr[2, y, x] != 0:
+                continue
+            if all(tile_is_open_land(y + dy, x + dx) for dy in (-1, 0, 1) for dx in (-1, 0, 1)):
+                safe[y, x] = True
+
+    # Keep only cells that belong to at least one 2x2 solid core (eliminates 1-tile strips & singletons!)
+    core = np.zeros((H, W), dtype=bool)
+    for y in range(4, H - 5):
+        for x in range(4, W - 5):
+            if safe[y, x] and safe[y, x + 1] and safe[y + 1, x] and safe[y + 1, x + 1]:
+                core[y:y + 2, x:x + 2] = True
+
+    # Select cohesive organic meadow clusters distributed across north, mid, and south banks
+    # Find connected components of `core`
+    vis = np.zeros((H, W), dtype=bool)
+    comps = []
+    for y in range(4, H - 4):
+        for x in range(4, W - 4):
+            if core[y, x] and not vis[y, x]:
+                q = [(y, x)]
+                vis[y, x] = True
+                pts = []
+                while q:
+                    cy, cx = q.pop()
+                    pts.append((cy, cx))
+                    for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                        ny, nx = cy + dy, cx + dx
+                        if 0 <= ny < H and 0 <= nx < W and core[ny, nx] and not vis[ny, nx]:
+                            vis[ny, nx] = True
+                            q.append((ny, nx))
+                if len(pts) >= 9:
+                    comps.append(pts)
+
+    # Sort largest first, cap each patch to an organic blob of 14..34 contiguous tiles
+    comps.sort(key=len, reverse=True)
+    painted = 0
+    for pts in comps[:10]:
+        if painted >= 220:
+            break
+        cy = sum(p[0] for p in pts) / len(pts)
+        cx = sum(p[1] for p in pts) / len(pts)
+        pts_set = set(pts)
+        # Keep organic solid blob around component center (at most 32 tiles per meadow)
+        pts_sorted = sorted(pts, key=lambda p: (p[0] - cy) ** 2 + (p[1] - cx) ** 2 + rng.uniform(-1.5, 1.5))
+        keep = set(pts_sorted[:min(len(pts_sorted), 30)])
+        # Prune any dangling 1-neighbor spikes so meadow edges stay lush & rounded
+        pruned = {p for p in keep if sum(((p[0] + dy, p[1] + dx) in keep) for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1))) >= 2}
+        if len(pruned) < 6:
+            continue
+        for y, x in pruned:
+            arr[1, y, x] = 8331
+            painted += 1
+    return painted
 
 
 def ensure_581_fog():

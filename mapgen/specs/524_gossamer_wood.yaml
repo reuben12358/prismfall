@@ -964,8 +964,8 @@ events:
         else\n  found = (1..5).count { |i| pfm?(:\"fv_mark_#{i}\") }\n  if found >= 5\n    pbMessage(_INTL(\"Sealed Leaf Scroll: 'Five marks answered. Follow the\
         \ eastern hollow past Woodward's path—the brambles part for those who read the leaves.'\"))\n  else\n    pbMessage(_INTL(\"A wax-sealed cedar scroll hangs\
         \ from a silver-birch twig! Inside, neat brush-strokes read:\"))\n    pbMessage(_INTL(\"'To any traveller carrying two Badges: five leaf-marks are carved\
-        \ into Gossamer Wood's trees. Read all five, and the eastern bramble curtain will open onto Fernveil.'\"))\n    pbMessage(_INTL(\"(Leaf-marks found so far:\
-        \ {1} of 5.)\", found))\n  end\nend"}
+        \ into Gossamer Wood's trees. Read all five, and the eastern bramble curtain will open onto Fernveil.'\"))\n    pbMessage(_INTL(\"Leaf-marks found so far:\
+        \ {1} of 5.\", found))\n  end\nend"}
     trigger: action
     move: fixed
     graphic: {sprite: Object ball, dir: down}

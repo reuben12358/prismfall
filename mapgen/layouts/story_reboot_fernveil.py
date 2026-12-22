@@ -34,7 +34,7 @@ def gossamer_marks():
         '  else\n'
         '    pbMessage(_INTL("A wax-sealed cedar scroll hangs from a silver-birch twig! Inside, neat brush-strokes read:"))\n'
         '    pbMessage(_INTL("\'To any traveller carrying two Badges: five leaf-marks are carved into Gossamer Wood\'s trees. Read all five, and the eastern bramble curtain will open onto Fernveil.\'"))\n'
-        '    pbMessage(_INTL("(Leaf-marks found so far: {1} of 5.)", found))\n'
+        '    pbMessage(_INTL("Leaf-marks found so far: {1} of 5.", found))\n'
         '  end\n'
         'end'
     )
