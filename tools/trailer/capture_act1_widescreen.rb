@@ -623,6 +623,40 @@ module WideCap
         $game_player.opacity = 255
       end
 
+      # 13. w14_ferrow_glide (Map 100 — Pure sweeping sunlit waterfront glide, ZERO robotic player walking!)
+      if want_clip?("w14_ferrow_glide")
+        $game_variables[102] = 1; $game_variables[150] = 3
+        warp_to(100, 34, 52, 8, Tone.new(6, 4, -4, 0), lights: 0.0, erase_names: [
+          "rb pier arrival", "rb pier steps", "lantern rope", "boy (pier)", "boy's mother",
+          "woman with crate", "rb harbor guide", "captain edda", "aurelian", "odo"
+        ])
+        $game_player.opacity = 0
+        find_ev("rb reid")&.turn_down
+        find_ev("rb mina")&.turn_down
+        lock_cam_center(31.0, 52.8)
+        step_frames(12)
+        start_rec("w14_ferrow_glide")
+        pan_cam_step(31.0, 52.8, 35.2, 51.6, 220) # 110f = 3.67s smooth sunlit waterfront glide!
+        stop_rec
+        $game_player.opacity = 255
+      end
+
+      # 14. w15_lumen_dusk_glide (Map 180 — Sweeping warm-lamp dusk glide up grand Lumen Plaza before blackout!)
+      if want_clip?("w15_lumen_dusk_glide")
+        $game_variables[102] = 4; $game_variables[153] = 2
+        warp_to(180, 46, 24, 8, Tone.new(-16, -14, -4, 10), lights: 1.15, erase_names: [
+          "rb blackout", "rb night tone", "field medic", "rotom drone", "cheer captain",
+          "rb reid", "rb mina", "rb tessa", "rb mila", "rb rook"
+        ])
+        $game_player.opacity = 0
+        lock_cam_center(46.0, 27.5)
+        step_frames(14)
+        start_rec("w15_lumen_dusk_glide")
+        pan_cam_step(46.0, 27.5, 46.0, 21.5, 210) # 105f = 3.50s slow upward glide past glowing lamps & plaza!
+        stop_rec
+        $game_player.opacity = 255
+      end
+
       log("WIDE_CAP_V3_ALL_DONE")
     rescue Exception => e
       raise if e.is_a?(SystemExit)
