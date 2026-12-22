@@ -136,4 +136,18 @@
   9. **Prestige micro-typography in 90%+ pure black/white negative space + 1-second stinger** (Zygarde emerald hex-eyes).
   10. **One recurring geometric visual motif linking every act** (Ecological Directorate 8-point gold sunburst across Festival Slip → `186 Exhibition Hall` floor mosaic → Gossamer Wood Manifest → Rupture Split → Relief Airship hull → Orin Vey payoff).
 
+### 2026-12-22 — Mainline (Gen 3–5), Fangame (Reborn/Desolation) & RPG (Chrono Trigger) Overworld Sprite Forensics
+- **Primary Sources Audited Pixel-by-Pixel:**
+  - **Gen 3 GBA (`pret/pokeemerald` & `pret/pokefirered`):** `Red, Leaf, Blue, Giovanni, Oak, Steven, Wallace, Wally` — `14–16×19–21` native (`11–15` colors), `52–58%` head height, `Head Width >= Torso Width`, `+1px` contact bob, `d12=0.19–0.34`, `l12=0.19–0.30`.
+  - **Gen 4 DS (`pret/pokeplatinum` & `pret/pokeheartgold`):** `Cynthia, Cyrus, Barry, Caitlin, Candice, Fantina, Ethan, Lyra, Silver, Lance, Morty, Blue` — `16–27×24–30` native (`9–15` colors), sculpted hair flares breaking tile width, `2×3` sclera+iris eyes, crisp dark colored outlines (`oL=20–45`).
+  - **Gen 5 DS (BW/B2W2 Essentials rips):** `18–22×26–29` native (`14–16` colors), athletic scissoring stride (`d12=0.22–0.42`, `l12=0.19–0.33`).
+  - **Top Fangames:** Reborn E19 (`AMARIA, LIN, SHELLY, TITANIA`, `14–17×19–21`, `16–20` colors) and **Desolation E6 (`GARRET, NOVA, SHIV`, `14–16×20–22` `exact2x` in `128×192`, `29–37` colors, `oL=18–34`, `d12=0.22–0.27`, `l12=0.10–0.15`)** — exact canvas gold standard for Prismfall.
+  - **SNES RPG Masterpiece (`Chrono Trigger`):** Explosive asymmetric hair/cape silhouettes, full contrapposto lean, and clear limb negative space.
+- **Root Causes Diagnosed & Fixed Across Prismfall's Open Cast (`40` unique characters / `66` charsets, `132` synced files):**
+  1. **FM-1 (`NON-2x` Mixel Stick-Figure Downscales):** All 13 Story Reboot Rev 2.1 Main Cast (`REID, TESSA, MILA, ROMAN, MINA, ORIN, ILANA, VEX, SOLIS, HARLAN, ASTRID, MAREN, DARO` + `trainer_*` mirrors) were `32×48` non-`exact2x` `70–80`-color AI downscales with `6–10px` pinheads narrower than shoulders, half-pixel `0.5px` bob, and `0.20–0.28` L/R asymmetry. Rebuilt natively at `16×24` (`exact2x`) with canonical Portrait/Battle Front fidelity + `LARCH`, `HOLLIS`, `AURELIUS` (fixing dark espresso hair vs legacy blonde), `trainer_NINJA_KUNOICHI` (fixing `9×21` `0`-bob toothpick), and `trainer_CANTOR` (fixing `oL=86` ghost outline).
+  2. **FM-2 (Exterior vs Interior Line Inversion):** Masterpieces use **dark hue-shifted exterior contours (`lum 20–36`, `0%` pure `#000000`)** so white coats (`SOLIS`) and pale hair (`ASTRID, LARCH, ORIN, HOLLIS`) pop cleanly, while using **soft colored interior seams** inside garments (preventing black zebra noise).
+  3. **FM-3 (Cramped `1×2` Eyes & Frozen Left Walks):** Upgraded rebuilt cast to crisp symmetric `2×2` sclera+iris eyes (`x=5..6` & `x=9..10`), rounded side craniums with `3px` face depth, outward `D1/D3` contrapposto arm pump, and true `L1/L3` scissor strides (`d12 >= 0.20`, `l12 >= 0.16`). Surgically upgraded `TOVE`, `PLAYER_B/D`, open Wardens (`DORIAN, TAMSIN, MARISOL, SAHAR, ODESSA`), `HROTHGAR`, and 13 severe pure-black/ghost-outline open NPCs/classes with discrete 4-swatch hue-shifted outlines (`<= 27` colors, `0%` pure `#000000`).
+  4. **Locked Gym Leader Note (Untouched per Law 5):** Locked Gym Leaders `NYX`, `ANJA`, `ROOK`, `CORVIN`, `BRANN`, `BASTIAN`, `MAGNUS`, `YSOLDE`, `CELESTINE`, `ROWAN` were intentionally left untouched; `NYX`/`ANJA`/`ROOK` exhibit legacy narrow/procedural/frozen-walk OW traits if Reuben later authorizes unlocking their OWs.
+
+
 
