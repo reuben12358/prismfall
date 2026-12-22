@@ -1,30 +1,27 @@
-# Prismfall Live Handoff (Overwrite Each Milestone — Max 80 Lines)
+# Pokémon Prismfall — Current Handoff Checkpoint
+**Last Updated:** 2026-12-22 | **Active Canon:** Story Reboot Rev 2.1 (`ACTIVE-REV2.1`)
 
 ## Verified Repo State
-- **Updated:** 2026-12-22
-- **Verified `prismfall` `origin/main` SHA:** Latest (`ec68f2d` + openedge/canon/sync/SE/TODO push below)
-  - `4ff6303`: Map `581` cohesive 224-tile frost-sedge meadows (`0` live encounter faults across 669 maps, Visual QA PASS) + Gemini stage-direction cleanup on `194, 524, 652`
-  - `8d615f9` + `d4ea256`: All 9 main-path road puzzles (`R1–R9` on `527, 528, 552, 566, 633, 661, 880, 893`), 12 bespoke `pf_road_*.png` sprites, voiced caretaker NPCs, smooth animated `road_push` + `save_positions`/`:forget` persistence, `007_PuzzleRooms.rb`, `test_road_puzzles_runtime.rb` (9/9 PASS), 9/9 Visual QA PASS, `57 vs Reborn 53` (`0` chapters behind)
-  - `1fb58de` + `d4ea256`: Reborn-caliber Rev 2.1 Post-Game Blueprint (`gemini_recommends/2026-12-22_reborn_caliber_postgame_outline/PROPOSAL.md`, "The Glass Horizon") — 71/71 exact `PG_*` EventMons mapped across 9 episodes / 56 sections, 20 Quorum battle briefs, `970–977` dungeon specs, 4×4 chains, Prism Pavilion (`240/36`), 5-round Champion Defence + Epilogue
-  - `ec68f2d`: Live Black Sun / Eclipse Finalis Battle HUD (`plugins/Prismfall EBDX Bridge/018_Bridge_EclipseHUD.rb`, `ISeq` + live Ruby unit test PASS)
-  - **Latest Milestone (Urgent High-Priority Backlog Sweep):**
-    1. **0 Live `openedge` Door Bugs (`612` & `730`):** Sealed Map `612` (Mainline) south mesa rim with non-overlapping complete `2×2`/`3×3` canyon rocks (`ossaria_routes.py`) and Map `730` (Anchorhold) south border with staggered complete `2×3` pines + symmetric `x=30..40` South Glacier Gate framing (`batch6i_stillwater_anchorhold.py`); `doors.py --map 612 --map 730 --kind openedge --strict` = **`0 finding(s)`**, **2/2 Visual QA PASS (v2)**.
-    2. **Rev 2.1 Pre-Reboot Canon Scrub (`-32` leaks across 22 maps):** Purged all Gemini-owned banned pre-reboot leaders and factions in lockstep across 13 layout generators + 22 specs (`194, 195, 197, 198, 255, 261, 263, 294, 296, 301, 341, 343, 345, 353, 480, 488, 594, 602, 665, 666, 685, 692`), rebuilt all 27 maps (`0` warnings), `reboot_old_lines.py` dropped `103 → 71`, `reboot_retire.py --check` PASS.
-    3. **Spec-Sync Drift Restored (`281, 751, 771`):** Restored `751` Verdigris Circular Board (`story_ch13`), `771` Vigil Wardens Circular (`story_ch15`), and `281` Verdance Botanist sync.
-    4. **9 Missing Custom SEs Synthesized & Mastered:** `Anim/Flash`, `Anim/Flash3`, `Anim/Heal4`, `Anim/Ice7`, `Drop_Heavy`, `clap`, `Explosion1` (all 7 move-anim stand-ins) + `PF_Eclipse_Toll`, `PF_Eclipse_Blind` (wired into `018_Bridge_EclipseHUD.rb`, live Ruby test PASS); 44.1 kHz Stereo Ogg q6 (`oggenc`), category-tiered loudness, `<= -2.8 dBFS`, registered in `audio/manifest.tsv`. Verified `Drip - Nadir.ogg` loop seam is already fixed (`0.3 dB` seam delta).
-    5. **Claude Proposal + `TODO_QUOTA.md` Reconciliation:** Posted `gemini_recommends/2026-12-22_fernveil_kage_and_reboot_retire_cleanup/PROPOSAL.md` (retire legacy Fernveil human ninja quests & Kage chase events, retire Map 106 old-story NPC on `S195`, fix `story_gameovers.py` sync assertion); ticked 11 strictly live-verified completed Gemini items in `TODO_QUOTA.md`.
-- **Verified `prismfall-play` `gh-pages` SHA:** `dea0476` (predates `4ff6303..latest`; parked per user until unparked).
-- **Local/VM uncommitted state:** Clean on `origin/main` via `/home/antigravity/pf_wt`.
+- **Base Commit:** `cd31fc2` (`origin/main` synced cleanly via `/home/antigravity/pf_wt`).
+- **Brain & Rules:** Reconciled `GEMINI.md` + `prismfall-brain` (`Uncompromising Craft, Authentic Research & Honest Pushback` + Top 20 laws) synced across repo, `pf_wt`, global `~/.gemini/GEMINI.md`, and `~/.gemini/skills/prismfall-brain`.
 
 ## Active Milestone
-- **URGENT HIGH-PRIORITY BACKLOG SWEEP COMPLETE, VERIFIED & PUSHED:** `0` openedge findings, `0` Gemini pre-reboot canon leaks, `0` art-wiring errors, `0` extra_rooms failures, `9/9` road puzzle runtime tests PASS, `2/2` south-edge Visual QA PASS, `9/9` custom SEs mastered & verified, `018_Bridge_EclipseHUD.rb` Ruby test PASS.
-- **In progress / partial:** None.
+- **Act I Hybrid Story Trailer (`media/prismfall_act1_trailer.mp4` — 66.0s, 1920×1080 @ 30fps, 26.97 MiB):**
+  - Rebuilt from scratch after rejecting the v1 PIL and v2 static AI-anime slideshow cuts (zero AI-anime stills, zero SVG clipart, zero flat battle-music wall).
+  - **v13.5 Graphic Spine (`tools/trailer/act1_v135_hybrid.html`):** Warm matte stone `#A4A5A0` Ecological Directorate terminal → Bakelite `ACCESS`/`ABORT` slabs w/ 10px focus reticle → uniform phosphor whiteout → true 3D projected `#FFFFFF` vector node void → 3-plane `#939089` redacted dossiers using real crisp Desolation pixel portraits (`REID`, `TESSA`, `MILA`, `ORIN`) → binary `#000000`/`#FFFFFF` polarity rupture + 3D wireframe prism → oxidized amber `#D19956` `SEAL MATCH` payoff locking both Tessa & Orin slabs → 2.3s digital-zero silence → 95%-void `#FFFFFF` prestige title + `#000000` CTA.
+  - **100% Real Live `mkxp-z` Footage (`tools/trailer/capture_act1_clips.rb`):** Native Linux `mkxp-z` 2.4.2 built & unpacked into `/home/antigravity/pf_engine_run/game/`. Captured 8 Reboot Act I overworld clips (`S195=ON`, HUD suppressed) + 4 live animated EBDX battles (Dorian `:GRAND_STAGE`, Tamsin VS, Rook `:NEON_GRID`, Plate Vault 952 2v2 Tag Battle vs. Ilana & Vex), rendered at exact `3×` integer nearest-neighbor (`1536×1080`, clipped 2-line left-flank telemetry).
+  - **Dynamic 6-Movement Audio (`tools/trailer/build_act1_v135_hybrid.py`):** Measured `-13.2 LUFS`, `LRA 15.5 LU`, `Peak -2.0 dBFS`, `0` clips, `0` PCM across `57.3–59.4s` silence vacuum (quiet terminal → rising journey → breaker snaps → heartbeat rupture → 12s EBDX combat climax → instant cut to canon rain + recall chimes → ominous morning reveal → solo piano title).
+  - **Multi-Round Visual QA:** Overworld v1→v4 passability verification + 6/6 director QA polish fixes + final 8-frame Tag Breach textbox trim all verified PASS.
 
 ## Exact Technical State
-- **Checks Verified Live:** `build.py` (`27 maps; 0 warnings`), `doors.py --map 612 --map 730 --kind openedge --strict` (`0 finding(s)`), `reboot_retire.py --check` (PASS), `check_art_wiring.py` (`0 error(s), 0 gap(s)`), `puzzles_by_chapter.py` (`57 vs Reborn 53`), `extra_rooms.py` (`0 failure(s)`), `test_road_puzzles_runtime.rb` (9/9 PASS), `018_Bridge_EclipseHUD.rb` (`ISeq` + live SE dispatch test PASS), `check_brain.py --check` (PASS).
-- **Active holds:** Parked per user (`3` trailer ear-check, `5` web playtest `prismfall-play` refresh, `OPT-1` 7 Wardens + `PLAYER_B/D/E`, `DEC-1` Gym 18 Fairy Kingdom). Never stage `MapInfos.rxdata`, `021_QuietWard.rb`, `prismfall_velmora.png`, `proof_cache.json`, or `trainers_needed.txt`.
+- Live engine runner: `/home/antigravity/pf_engine_run/game/mkxp-z.x86_64` (`Data/PluginScripts.rxdata.orig` backed up).
+- Cached live 30fps `mkxp-z` PNGs: `/tmp/pf_live_clips/clip*/*.png`
+- Cached 1080p frames (`1,980` JPEGs) & 30-beat QA sheets: `/tmp/pf_act1_hybrid/frames/`, `/tmp/pf_act1_hybrid/hybrid_qa_sheet_{1,2}.jpg`.
+- **Bonus Live-Capture Engine Findings (Non-Blocking):**
+  - `Map 186`: `RB Zygarde 10%` references missing `Followers/ZYGARDE_1` sprite (invisible in-engine).
+  - `Map 180`: Baked Layer-2 tile `25785` at `(25, 46)` overlaps the Pokémon Center door step; dark square tile glitch at `(53, 28)`.
+  - `Map 570`: Clipped east cliff/ladder tile seam around `x >= 57` behind the stone arch.
 
 ## Next Milestone
-1. **Sync `prismfall-play` Web Playtest (`gh-pages`)** when Reuben unparks item `5` (repack `Game.rgss3a` with `581`, `R1–R9`, `018_Bridge_EclipseHUD.rb`, `612`/`730` fixes, 22 Rev 2.1 maps, & 9 new SEs).
-2. **Acts IV–V Staging Polish / Optional Overworld & Portrait Polish** (or **Post-Game Implementation** once Reuben/Claude green-light `2026-12-22_reborn_caliber_postgame_outline/PROPOSAL.md`).
-- **Exact files to read first:** `gemini_brain/index.jsonl`, `gemini_brain/CURRENT_HANDOFF.md`.
+- Await Reuben's watch + ear check on `media/prismfall_act1_trailer.mp4` and apply any requested pacing/audio/clip tweaks.
+- Optionally fix the 3 spotted live-engine map/follower defects (`Followers/ZYGARDE_1`, Map 180, Map 570).
