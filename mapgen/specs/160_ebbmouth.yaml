@@ -3008,7 +3008,7 @@ events:
         - - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 723\n  $game_temp.player_new_x = 24\n  $game_temp.player_new_y\
               \ = 42\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
         - []
-      else: [A tarred skiff slaps hard against the pilings. Whitecaps boil over the outer breakwater—no sane oar crosses that tide yet.]
+      else: [A tarred skiff slaps hard against the pilings. Whitecaps boil over the outer breakwater. No sane oar crosses that tide yet.]
     trigger: action
     move: fixed
   story: door_fixes

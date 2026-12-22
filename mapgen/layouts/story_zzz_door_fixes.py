@@ -344,7 +344,7 @@ def new():
     mp.add(ev('Grotto skiff', (49, 39), page([{'if': '$player.badge_count >= 10', 'then': [
         "A tarred skiff tugs gently at its mooring ring beneath the quay. The ebb is slack enough to slip past the breakwater into the sea caves.",
         {'choices': ['Row out to the Sea Grotto.', 'Leave it.'], 'branches': [[go(723, 24, 42, 'up', 'Door exit')], []]}],
-        'else': ["A tarred skiff slaps hard against the pilings. Whitecaps boil over the outer breakwater—no sane oar crosses that tide yet."]}])))
+        'else': ["A tarred skiff slaps hard against the pilings. Whitecaps boil over the outer breakwater. No sane oar crosses that tide yet."]}])))
 
 
 # ------------------------------------------------------------------------------------------------------------ EARLY
@@ -352,7 +352,7 @@ EARLY = [  # (spec, map, event name prefix, STORY_CHAPTER a reboot save needs, t
     ('200_duneholt_terrace_bazaar.yaml', 200, 'West to Dry Tide', 14, "Heavy iron bars lock the west Sandgate. Drift-sand has piled half up the timbers since the last caravan."),
     ('680_the_rootdeep.yaml', 680, 'North Trail to Mothwell', 17, "A fresh mudslide chokes the north ravine, marked with surveyor's red hemp until the wardens clear the scree."),
     ('634_wormwood_lea.yaml', 634, 'South-West to Pilgrim Pass', 19, "A braided bronze chain hangs across the Pilgrim Pass, its Accord wax seal still unbroken until the Festival summons."),
-    ('670_glasswake.yaml', 670, 'West to Ashkaar Siege Camp', 18, "Ashkaar outriders bar the west cutting with crossed lances—no civilian passage while the camp drums beat."),
+    ('670_glasswake.yaml', 670, 'West to Ashkaar Siege Camp', 18, "Ashkaar outriders bar the west cutting with crossed lances. No civilian passage while the camp drums beat."),
     ('673_the_wyrmtongue.yaml', 673, 'North to Cinder Cape Warfort', 18, "Dominion pickets stand shoulder to shoulder across the basalt causeway, waving every traveller south of the cape."),
     ('721_the_mast_glacier.yaml', 721, 'East War-Road to Skaldfast Outer Walls', 18, "Isenmar shield-bearers hold the glacial bridgehead, turning all non-military traffic back from Skaldfast's outer curtain."),
 ]
