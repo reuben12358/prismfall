@@ -1,6 +1,7 @@
 #===============================================================================
 # Prismfall - plan the boss wave: new wild boss encounters per chapter (Claude, 2026-12-21)
-#   PRISM_RUN_DIR=<private run copy> ruby tools/content/plan_bosses.rb [--write]
+#   PRISM_RUN_DIR=<private run copy> ruby tools/content/plan_bosses.rb [--write] [--keep]
+#   --keep: the wave as registered now (placed and voiced by ID): only the Shedinja rule is applied to its moves
 #
 # Reuben, 2026-12-21: "as u said, we need both, so do both!" (boss fights per chapter against Rejuvenation's,
 # design/benchmarks/boss_fights.json). Part two: new encounters. PLAN below is how many each chapter gets: enough that
@@ -146,8 +147,62 @@ def boss_ability(sp, form)
   (d.abilities + d.hidden_abilities).uniq.find { |a| !BAD_ABILITY.include?(a) }
 end
 
+# Reuben, 2026-12-19: "every major fight in the game after the availability of shedinja needs to have some way to not
+# get cheesed by a shedinja" (tools/harness/run_shedinja.rb: Lv 70 and up). A boss at that level without an answer to
+# Wonder Guard trades its weakest move for the best answer it can learn: a hit of a type Shedinja is weak to, else
+# damage that isn't a hit (Stealth Rock, Toxic, Will-O-Wisp ...), else a move that takes Wonder Guard away (Gastro
+# Acid, Worry Seed, Simple Beam, Entrainment; not Skill Swap, which fails against Wonder Guard). Its other moves stay as they are.
+SHED_SE = %i[FIRE FLYING ROCK GHOST DARK].freeze
+SHED_INDIRECT = %i[STEALTHROCK TOXIC WILLOWISP SANDSTORM TOXICSPIKES SPIKES LEECHSEED POISONPOWDER PERISHSONG DESTINYBOND].freeze
+SHED_PIERCE = %i[MOLDBREAKER TERAVOLT TURBOBLAZE SANDSTREAM].freeze
+SHED_ABILITY = %i[GASTROACID WORRYSEED SIMPLEBEAM ENTRAINMENT].freeze   # take Wonder Guard away: the last resort
+def shedinja_answer?(moves, ability, types)
+  return true if SHED_PIERCE.include?(ability)
+  moves.any? do |m|
+    md = GameData::Move.get(m)
+    SHED_INDIRECT.include?(m) || SHED_ABILITY.include?(m) || %i[SUNSTEELSTRIKE MOONGEISTBEAM PHOTONGEYSER].include?(m) ||
+      (m == :CURSE && types.include?(:GHOST)) || (md.category != 2 && md.power.to_i > 1 && SHED_SE.include?(md.type))
+  end
+end
+
+def with_shedinja_answer(sp, form, level, moves, ability, tms = true)
+  d = GameData::Species.get_species_form(sp, form)
+  return moves if level < 70 || shedinja_answer?(moves, ability, d.types)
+  learn = d.moves.select { |l, _m| l <= level }.map { |_l, m| m }
+  learn = (learn + d.tutor_moves).uniq if tms
+  learn = (learn + d.egg_moves + (GameData::Species.get(d.get_baby_species).egg_moves rescue [])).uniq if tms   # its egg moves too, for this
+  info = learn.map { |m| GameData::Move.get(m) }.reject { |m| AWKWARD.include?(m.id) || moves.include?(m.id) }
+  phys = d.base_stats[:ATTACK] >= d.base_stats[:SPECIAL_ATTACK]
+  rate = lambda { |m| m.power.to_i * [m.accuracy.to_i, 100].min / 100.0 * (d.types.include?(m.type) ? 1.5 : 1.0) * (((m.category == 0) == phys) ? 1.0 : 0.6) }
+  hit = info.select { |m| m.category != 2 && m.power.to_i > 1 && SHED_SE.include?(m.type) }.max_by { |m| rate.call(m) }
+  ans = hit || (SHED_INDIRECT + SHED_ABILITY).map { |id| info.find { |m| m.id == id } }.compact.first
+  return moves if !ans   # nothing it can learn: run_shedinja reports it
+  mds = moves.map { |m| GameData::Move.get(m) }
+  stab = mds.select { |m| m.category != 2 && d.types.include?(m.type) }
+  out = mds.reject { |m| stab.length == 1 && stab.include?(m) }   # never its only STAB
+  weakest = out.min_by { |m| m.category == 2 ? -1 : rate.call(m) }   # a status move first, then the weakest hit
+  return moves.map { |m| m == weakest.id ? ans.id : m }
+end
+
 slots = []
+if ARGV.include?("--keep")
+  # The wave as it is (Gemini placed and voiced it by ID): species, level, ability and map kept; only the Shedinja rule
+  # applied to its moves
+  Prismfall::Bosses.ids.select { |i| i.to_s.start_with?("WAVE_C") }.sort.each do |id|
+    b = Prismfall::Bosses.get(id)
+    ch = id.to_s[/WAVE_C(\d+)/, 1].to_i
+    desc = b[:description].to_s
+    mname, mid = desc[/suggested for (.*) \((\d+)\)/, 1], desc[/\((\d+)\)/, 1].to_i
+    m = maps.find { |x| x["id"] == mid } || {}
+    sp, form = b[:species], b[:form].to_i
+    types = GameData::Species.get_species_form(sp, form).types
+    slots << { :ch => ch, :map => mid, :map_name => mname, :kind => m["kind"], :field => b[:field], :species => sp,
+               :form => form, :level => b[:level], :ability => b[:ability], :types => types,
+               :moves => with_shedinja_answer(sp, form, b[:level], b[:moves], b[:ability], ch >= 5), :id_keep => id }
+  end
+end
 PLAN.each do |ch, n|
+  break if ARGV.include?("--keep")
   seg = [ch - 1, 18].min   # Chapter 20 is fought on Chapter 19's maps (Crownhaven); segment 19 is the post-game
   cands = maps.select { |m| m["segment"] == seg && %w[dungeon route bleed_zone].include?(m["kind"]) && !TAKEN.include?(m["id"]) && !wild[m["id"]].empty? && !slots.any? { |x| x[:map] == m["id"] } }
   cands = cands.sort_by { |m| [%w[dungeon bleed_zone route].index(m["kind"]), -wild[m["id"]].uniq.size] }
@@ -161,7 +216,8 @@ PLAN.each do |ch, n|
     lv = cap_for(ch)
     types = GameData::Species.get_species_form(sp, form).types
     slots << { :ch => ch, :map => m["id"], :map_name => m["name"], :kind => m["kind"], :field => m["field"],
-               :species => sp, :form => form, :level => lv, :moves => moves_for(sp, form, lv, ch >= 5),
+               :species => sp, :form => form, :level => lv,
+               :moves => with_shedinja_answer(sp, form, lv, moves_for(sp, form, lv, ch >= 5), boss_ability(sp, form), ch >= 5),
                :ability => boss_ability(sp, form), :types => types }
     used << sp
     picked += 1
@@ -170,7 +226,7 @@ PLAN.each do |ch, n|
 end
 
 slots.each_with_index do |s, i|
-  s[:id] = "WAVE_C%02d_%s" % [s[:ch], s[:species]]
+  s[:id] = s[:id_keep] || "WAVE_C%02d_%s" % [s[:ch], s[:species]]
   puts format("SLOT ch%-2d %-28s %-10s %-3d %s | %s (%d) %s", s[:ch], s[:id], s[:species], s[:level], s[:moves].join("/"),
               s[:map_name], s[:map], s[:field])
 end
@@ -240,7 +296,7 @@ if ARGV.include?("--write")
         "of the same map's wild table too (tell me, and I'll rebuild it). `tools/audit/boss_count.rb` counts each one as",
         "soon as it is on a built map, in the chapter its map (or its page's chapter condition) puts it.",
         "", "| Ch | ID | Species | Lv | Moves | Suggested map |", "|---|---|---|---|---|---|"]
-  slots.each { |s| md << "| #{s[:ch]} | `#{s[:id]}` | #{s[:species]}#{s[:form] != 0 ? ' (Velmoran)' : ''} | #{s[:level]} | #{s[:moves].join(', ')} | #{s[:map]} #{s[:map_name]} (#{s[:kind]}#{s[:field] ? ', ' + s[:field] : ''}) |" }
+  slots.each { |s| md << "| #{s[:ch]} | `#{s[:id]}` | #{s[:species]}#{s[:form] != 0 ? ' (Velmoran)' : ''} | #{s[:level]} | #{s[:moves].join(', ')} | #{s[:map]} #{s[:map_name]} (#{s[:kind]}#{s[:field] ? ', ' + s[:field].to_s : ''}) |" }
   File.write(File.join(ROOT, "design", "BOSS_WAVE.md"), md.join("\n") + "\n")
   puts "wrote #{slots.size} bosses"
 end

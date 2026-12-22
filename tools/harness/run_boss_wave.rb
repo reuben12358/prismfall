@@ -4,7 +4,7 @@
 #
 # Every new boss encounter of the wave, as data and in a real battle:
 #   data     a real, non-legendary species at a stage it can be at its level (by evolving, or met wild there); every move
-#            learnable by it (level-up by then; from Act II also TM / tutor); one bar on Casual, two (a shield) on Standard and Hard,
+#            learnable by it (level-up by then; from Act II also TM / tutor / egg); one bar on Casual, two (a shield) on Standard and Hard,
 #            Act I's too (a lone boss Pokemon may have a shield there); not catchable
 #   battle   started as an event starts it (Prismfall::Bosses.wild_battle) on Standard; a Lv 100 Mewtwo that can't be
 #            knocked out attacks it: no engine error, and its shield breaks and the break does its thing
@@ -38,7 +38,7 @@ ids.each do |id|
   sp = GameData::Species.get_species_form(d[:species], d[:form].to_i)
   bad << "#{id}: legendary" if (sp.flags & %w[Legendary Mythical UltraBeast Paradox]).any?
   learn = sp.moves.select { |l, _m| l <= d[:level] }.map { |_l, m| m }
-  learn = (learn + sp.tutor_moves).uniq if ch >= 5   # Act I: level-up moves only
+  learn = (learn + sp.tutor_moves + sp.egg_moves + (GameData::Species.get(sp.get_baby_species).egg_moves rescue [])).uniq if ch >= 5   # Act I: level-up moves only
   (d[:moves] - learn).each { |m| bad << "#{id}: can't learn #{m}" }
   # a stage it can be at its level: no level evolution above it into this species
   prev = GameData::Species.keys.find do |k|

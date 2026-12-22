@@ -24,18 +24,18 @@ module Prismfall
   end
 end
 
-Prismfall::Bosses.register(:WAVE_C01_SQUAWKABILLY, {
-  :species       => :SQUAWKABILLY,
+Prismfall::Bosses.register(:WAVE_C01_FIDOUGH, {
+  :species       => :FIDOUGH,
   :level         => 14,
-  :moves         => [:QUICKATTACK, :PECK, :AERIALACE, :TORMENT],
-  :ability       => :INTIMIDATE,
+  :moves         => [:COVET, :BITE, :TACKLE, :LICK],
+  :ability       => :OWNTEMPO,
   :bars          => { :CASUAL => 1, :STANDARD => 2, :HARD => 2 },
   :stat_mults    => { :CASUAL => { :HP => 1.0 }, :STANDARD => { :HP => 1.1 }, :HARD => { :HP => 1.2, :SPEED => 1.05 } },
   :catch         => false,
   :can_lose      => true,
   :break_message => "{1} shrugs off the blow!",
-  :on_break      => {:cure_status => true, :reset_stats => :negative, :stats => {:DEFENSE => 1, :SPECIAL_DEFENSE => 1}},
-  :description   => "Boss wave, Chapter 1: suggested for Lacecliff Walk Rootway (533); optional, driven off, not catchable"
+  :on_break      => {:cure_status => true, :reset_stats => :negative, :terrain => :Misty},
+  :description   => "Boss wave, Chapter 1: suggested for Marram Down Rootway (532); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C01_KRICKETUNE, {
@@ -53,20 +53,6 @@ Prismfall::Bosses.register(:WAVE_C01_KRICKETUNE, {
   :description   => "Boss wave, Chapter 1: suggested for Windfall Row Burrow (519); optional, driven off, not catchable"
 })
 
-Prismfall::Bosses.register(:WAVE_C01_FIDOUGH, {
-  :species       => :FIDOUGH,
-  :level         => 14,
-  :moves         => [:COVET, :BITE, :TACKLE, :LICK],
-  :ability       => :OWNTEMPO,
-  :bars          => { :CASUAL => 1, :STANDARD => 2, :HARD => 2 },
-  :stat_mults    => { :CASUAL => { :HP => 1.0 }, :STANDARD => { :HP => 1.1 }, :HARD => { :HP => 1.2, :SPEED => 1.05 } },
-  :catch         => false,
-  :can_lose      => true,
-  :break_message => "{1} shrugs off the blow!",
-  :on_break      => {:cure_status => true, :reset_stats => :negative, :terrain => :Misty},
-  :description   => "Boss wave, Chapter 1: suggested for Marram Down Rootway (532); optional, driven off, not catchable"
-})
-
 Prismfall::Bosses.register(:WAVE_C01_SKWOVET, {
   :species       => :SKWOVET,
   :level         => 14,
@@ -81,19 +67,18 @@ Prismfall::Bosses.register(:WAVE_C01_SKWOVET, {
   :description   => "Boss wave, Chapter 1: suggested for Windfall Row Hollow (517); optional, driven off, not catchable"
 })
 
-Prismfall::Bosses.register(:WAVE_C02_VOLCARONA, {
-  :species       => :VOLCARONA,
-  :level         => 27,
-  :moves         => [:FIERYDANCE, :BUGBITE, :DOUBLEEDGE, :QUIVERDANCE],
-  :ability       => :FLAMEBODY,
+Prismfall::Bosses.register(:WAVE_C01_SQUAWKABILLY, {
+  :species       => :SQUAWKABILLY,
+  :level         => 14,
+  :moves         => [:QUICKATTACK, :PECK, :AERIALACE, :TORMENT],
+  :ability       => :INTIMIDATE,
   :bars          => { :CASUAL => 1, :STANDARD => 2, :HARD => 2 },
   :stat_mults    => { :CASUAL => { :HP => 1.0 }, :STANDARD => { :HP => 1.1 }, :HARD => { :HP => 1.2, :SPEED => 1.05 } },
   :catch         => false,
   :can_lose      => true,
-  :field         => :SILKWOOD,
   :break_message => "{1} shrugs off the blow!",
-  :on_break      => {:cure_status => true, :reset_stats => :negative, :stats => {:SPEED => 1, :SPECIAL_ATTACK => 1}},
-  :description   => "Boss wave, Chapter 2: suggested for Gossamer Wood (524); optional, driven off, not catchable"
+  :on_break      => {:cure_status => true, :reset_stats => :negative, :stats => {:DEFENSE => 1, :SPECIAL_DEFENSE => 1}},
+  :description   => "Boss wave, Chapter 1: suggested for Lacecliff Walk Rootway (533); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C02_DACHSBUN, {
@@ -122,6 +107,21 @@ Prismfall::Bosses.register(:WAVE_C02_GREEDENT, {
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :stats => {:DEFENSE => 1, :SPECIAL_DEFENSE => 1}},
   :description   => "Boss wave, Chapter 2: suggested for Gossamer Wood Grotto (515); optional, driven off, not catchable"
+})
+
+Prismfall::Bosses.register(:WAVE_C02_VOLCARONA, {
+  :species       => :VOLCARONA,
+  :level         => 27,
+  :moves         => [:FIERYDANCE, :BUGBITE, :DOUBLEEDGE, :QUIVERDANCE],
+  :ability       => :FLAMEBODY,
+  :bars          => { :CASUAL => 1, :STANDARD => 2, :HARD => 2 },
+  :stat_mults    => { :CASUAL => { :HP => 1.0 }, :STANDARD => { :HP => 1.1 }, :HARD => { :HP => 1.2, :SPEED => 1.05 } },
+  :catch         => false,
+  :can_lose      => true,
+  :field         => :SILKWOOD,
+  :break_message => "{1} shrugs off the blow!",
+  :on_break      => {:cure_status => true, :reset_stats => :negative, :stats => {:SPEED => 1, :SPECIAL_ATTACK => 1}},
+  :description   => "Boss wave, Chapter 2: suggested for Gossamer Wood (524); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C03_FLOATZEL, {
@@ -257,7 +257,7 @@ Prismfall::Bosses.register(:WAVE_C11_LAPRAS, {
 Prismfall::Bosses.register(:WAVE_C12_FLORGES, {
   :species       => :FLORGES,
   :level         => 70,
-  :moves         => [:MOONBLAST, :PETALDANCE, :SYNTHESIS, :ALLURINGVOICE],
+  :moves         => [:MOONBLAST, :PETALDANCE, :WORRYSEED, :ALLURINGVOICE],
   :ability       => :FLOWERVEIL,
   :bars          => { :CASUAL => 1, :STANDARD => 2, :HARD => 2 },
   :stat_mults    => { :CASUAL => { :HP => 0.9 }, :STANDARD => { :HP => 1.0 }, :HARD => { :HP => 1.1, :SPEED => 1.05 } },
@@ -286,7 +286,7 @@ Prismfall::Bosses.register(:WAVE_C13_TYRANITAR, {
 Prismfall::Bosses.register(:WAVE_C14_KOMMOO, {
   :species       => :KOMMOO,
   :level         => 78,
-  :moves         => [:OUTRAGE, :CLOSECOMBAT, :DOUBLEEDGE, :WORKUP],
+  :moves         => [:OUTRAGE, :CLOSECOMBAT, :DOUBLEEDGE, :THROATCHOP],
   :ability       => :BULLETPROOF,
   :bars          => { :CASUAL => 1, :STANDARD => 2, :HARD => 2 },
   :stat_mults    => { :CASUAL => { :HP => 0.9 }, :STANDARD => { :HP => 1.0 }, :HARD => { :HP => 1.1, :SPEED => 1.05 } },
@@ -311,20 +311,6 @@ Prismfall::Bosses.register(:WAVE_C14_RHYPERIOR, {
   :description   => "Boss wave, Chapter 14: suggested for Jawbone Ridge Tomb Cut (776); optional, driven off, not catchable"
 })
 
-Prismfall::Bosses.register(:WAVE_C15_DUSKNOIR, {
-  :species       => :DUSKNOIR,
-  :level         => 82,
-  :moves         => [:POLTERGEIST, :SHADOWBALL, :EARTHQUAKE, :CURSE],
-  :ability       => :PRESSURE,
-  :bars          => { :CASUAL => 1, :STANDARD => 2, :HARD => 2 },
-  :stat_mults    => { :CASUAL => { :HP => 0.9 }, :STANDARD => { :HP => 1.0 }, :HARD => { :HP => 1.1, :SPEED => 1.05 } },
-  :catch         => false,
-  :can_lose      => true,
-  :break_message => "{1} shrugs off the blow!",
-  :on_break      => {:cure_status => true, :reset_stats => :negative, :stats => {:ATTACK => 1, :SPECIAL_ATTACK => 1}},
-  :description   => "Boss wave, Chapter 15: suggested for Noonless Road Mirror Den (823); optional, driven off, not catchable"
-})
-
 Prismfall::Bosses.register(:WAVE_C15_CHANDELURE, {
   :species       => :CHANDELURE,
   :level         => 82,
@@ -339,32 +325,33 @@ Prismfall::Bosses.register(:WAVE_C15_CHANDELURE, {
   :description   => "Boss wave, Chapter 15: suggested for Noonless Road Shade Grotto (835); optional, driven off, not catchable"
 })
 
-Prismfall::Bosses.register(:WAVE_C15_MANDIBUZZ, {
-  :species       => :MANDIBUZZ,
+Prismfall::Bosses.register(:WAVE_C15_CROBAT, {
+  :species       => :CROBAT,
   :level         => 82,
-  :moves         => [:BRAVEBIRD, :FOULPLAY, :DOUBLEEDGE, :IRONDEFENSE],
-  :ability       => :BIGPECKS,
+  :moves         => [:BRAVEBIRD, :CROSSPOISON, :DOUBLEEDGE, :AGILITY],
+  :ability       => :INNERFOCUS,
+  :bars          => { :CASUAL => 1, :STANDARD => 2, :HARD => 2 },
+  :stat_mults    => { :CASUAL => { :HP => 0.9 }, :STANDARD => { :HP => 1.0 }, :HARD => { :HP => 1.1, :SPEED => 1.05 } },
+  :catch         => false,
+  :can_lose      => true,
+  :field         => :CAVE,
+  :break_message => "{1} shrugs off the blow!",
+  :on_break      => {:cure_status => true, :reset_stats => :negative, :stats => {:ATTACK => 1, :SPECIAL_ATTACK => 1}},
+  :description   => "Boss wave, Chapter 15: suggested for Barrow of the Wardens (804); optional, driven off, not catchable"
+})
+
+Prismfall::Bosses.register(:WAVE_C15_DUSKNOIR, {
+  :species       => :DUSKNOIR,
+  :level         => 82,
+  :moves         => [:POLTERGEIST, :SHADOWBALL, :EARTHQUAKE, :CURSE],
+  :ability       => :PRESSURE,
   :bars          => { :CASUAL => 1, :STANDARD => 2, :HARD => 2 },
   :stat_mults    => { :CASUAL => { :HP => 0.9 }, :STANDARD => { :HP => 1.0 }, :HARD => { :HP => 1.1, :SPEED => 1.05 } },
   :catch         => false,
   :can_lose      => true,
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :stats => {:ATTACK => 1, :SPECIAL_ATTACK => 1}},
-  :description   => "Boss wave, Chapter 15: suggested for Noonless Road Wraith Den (843); optional, driven off, not catchable"
-})
-
-Prismfall::Bosses.register(:WAVE_C15_MAGNEZONE, {
-  :species       => :MAGNEZONE,
-  :level         => 82,
-  :moves         => [:THUNDERBOLT, :FLASHCANNON, :TRIATTACK, :IRONDEFENSE],
-  :ability       => :MAGNETPULL,
-  :bars          => { :CASUAL => 1, :STANDARD => 2, :HARD => 2 },
-  :stat_mults    => { :CASUAL => { :HP => 0.9 }, :STANDARD => { :HP => 1.0 }, :HARD => { :HP => 1.1, :SPEED => 1.05 } },
-  :catch         => false,
-  :can_lose      => true,
-  :break_message => "{1} shrugs off the blow!",
-  :on_break      => {:cure_status => true, :reset_stats => :negative, :terrain => :Electric},
-  :description   => "Boss wave, Chapter 15: suggested for Slag Mesa Burrow (817); optional, driven off, not catchable"
+  :description   => "Boss wave, Chapter 15: suggested for Noonless Road Mirror Den (823); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C15_HIPPOWDON, {
@@ -384,7 +371,7 @@ Prismfall::Bosses.register(:WAVE_C15_HIPPOWDON, {
 Prismfall::Bosses.register(:WAVE_C15_KLINKLANG, {
   :species       => :KLINKLANG,
   :level         => 82,
-  :moves         => [:FLASHCANNON, :WILDCHARGE, :IRONDEFENSE, :FACADE],
+  :moves         => [:FLASHCANNON, :WILDCHARGE, :ASSURANCE, :FACADE],
   :ability       => :PLUS,
   :bars          => { :CASUAL => 1, :STANDARD => 2, :HARD => 2 },
   :stat_mults    => { :CASUAL => { :HP => 0.9 }, :STANDARD => { :HP => 1.0 }, :HARD => { :HP => 1.1, :SPEED => 1.05 } },
@@ -409,34 +396,32 @@ Prismfall::Bosses.register(:WAVE_C15_KROOKODILE, {
   :description   => "Boss wave, Chapter 15: suggested for Slag Mesa Fernhole (847); optional, driven off, not catchable"
 })
 
-Prismfall::Bosses.register(:WAVE_C15_CROBAT, {
-  :species       => :CROBAT,
+Prismfall::Bosses.register(:WAVE_C15_MAGNEZONE, {
+  :species       => :MAGNEZONE,
   :level         => 82,
-  :moves         => [:BRAVEBIRD, :CROSSPOISON, :DOUBLEEDGE, :AGILITY],
-  :ability       => :INNERFOCUS,
+  :moves         => [:THUNDERBOLT, :FLASHCANNON, :TRIATTACK, :ROLLOUT],
+  :ability       => :MAGNETPULL,
   :bars          => { :CASUAL => 1, :STANDARD => 2, :HARD => 2 },
   :stat_mults    => { :CASUAL => { :HP => 0.9 }, :STANDARD => { :HP => 1.0 }, :HARD => { :HP => 1.1, :SPEED => 1.05 } },
   :catch         => false,
   :can_lose      => true,
-  :field         => :CAVE,
   :break_message => "{1} shrugs off the blow!",
-  :on_break      => {:cure_status => true, :reset_stats => :negative, :stats => {:ATTACK => 1, :SPECIAL_ATTACK => 1}},
-  :description   => "Boss wave, Chapter 15: suggested for Barrow of the Wardens (804); optional, driven off, not catchable"
+  :on_break      => {:cure_status => true, :reset_stats => :negative, :terrain => :Electric},
+  :description   => "Boss wave, Chapter 15: suggested for Slag Mesa Burrow (817); optional, driven off, not catchable"
 })
 
-Prismfall::Bosses.register(:WAVE_C16_KINGDRA, {
-  :species       => :KINGDRA,
-  :level         => 85,
-  :moves         => [:WAVECRASH, :OUTRAGE, :DOUBLEEDGE, :AGILITY],
-  :ability       => :SWIFTSWIM,
+Prismfall::Bosses.register(:WAVE_C15_MANDIBUZZ, {
+  :species       => :MANDIBUZZ,
+  :level         => 82,
+  :moves         => [:BRAVEBIRD, :FOULPLAY, :DOUBLEEDGE, :IRONDEFENSE],
+  :ability       => :BIGPECKS,
   :bars          => { :CASUAL => 1, :STANDARD => 2, :HARD => 2 },
   :stat_mults    => { :CASUAL => { :HP => 0.9 }, :STANDARD => { :HP => 1.0 }, :HARD => { :HP => 1.1, :SPEED => 1.05 } },
   :catch         => false,
   :can_lose      => true,
-  :field         => :UNDERWATER,
   :break_message => "{1} shrugs off the blow!",
-  :on_break      => {:cure_status => true, :reset_stats => :negative, :weather => :Rain},
-  :description   => "Boss wave, Chapter 16: suggested for Under the Drownings (822); optional, driven off, not catchable"
+  :on_break      => {:cure_status => true, :reset_stats => :negative, :stats => {:ATTACK => 1, :SPECIAL_ATTACK => 1}},
+  :description   => "Boss wave, Chapter 15: suggested for Noonless Road Wraith Den (843); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C16_DHELMISE, {
@@ -454,40 +439,10 @@ Prismfall::Bosses.register(:WAVE_C16_DHELMISE, {
   :description   => "Boss wave, Chapter 16: suggested for Aurelia - Drowned Spires (824); optional, driven off, not catchable"
 })
 
-Prismfall::Bosses.register(:WAVE_C16_SEISMITOAD, {
-  :species       => :SEISMITOAD,
-  :level         => 85,
-  :moves         => [:EARTHQUAKE, :LIQUIDATION, :POWERWHIP, :STOMPINGTANTRUM],
-  :ability       => :SWIFTSWIM,
-  :bars          => { :CASUAL => 1, :STANDARD => 2, :HARD => 2 },
-  :stat_mults    => { :CASUAL => { :HP => 0.9 }, :STANDARD => { :HP => 1.0 }, :HARD => { :HP => 1.1, :SPEED => 1.05 } },
-  :catch         => false,
-  :can_lose      => true,
-  :field         => :CAVE,
-  :break_message => "{1} shrugs off the blow!",
-  :on_break      => {:cure_status => true, :reset_stats => :negative, :weather => :Rain},
-  :description   => "Boss wave, Chapter 16: suggested for Aurelia - Air Halls (825); optional, driven off, not catchable"
-})
-
-Prismfall::Bosses.register(:WAVE_C16_METAGROSS, {
-  :species       => :METAGROSS,
-  :level         => 85,
-  :moves         => [:PSYCHICFANGS, :METEORMASH, :DOUBLEEDGE, :HONECLAWS],
-  :ability       => :CLEARBODY,
-  :bars          => { :CASUAL => 1, :STANDARD => 2, :HARD => 2 },
-  :stat_mults    => { :CASUAL => { :HP => 0.9 }, :STANDARD => { :HP => 1.0 }, :HARD => { :HP => 1.1, :SPEED => 1.05 } },
-  :catch         => false,
-  :can_lose      => true,
-  :field         => :CAVE,
-  :break_message => "{1} shrugs off the blow!",
-  :on_break      => {:cure_status => true, :reset_stats => :negative, :stats => {:DEFENSE => 1, :SPECIAL_DEFENSE => 1}},
-  :description   => "Boss wave, Chapter 16: suggested for Aurelia - Gilded Throne Vault (826); optional, driven off, not catchable"
-})
-
 Prismfall::Bosses.register(:WAVE_C16_DURALUDON, {
   :species       => :DURALUDON,
   :level         => 85,
-  :moves         => [:DRACOMETEOR, :FLASHCANNON, :THUNDERBOLT, :HONECLAWS],
+  :moves         => [:DRACOMETEOR, :FLASHCANNON, :THUNDERBOLT, :DARKPULSE],
   :ability       => :LIGHTMETAL,
   :bars          => { :CASUAL => 1, :STANDARD => 2, :HARD => 2 },
   :stat_mults    => { :CASUAL => { :HP => 0.9 }, :STANDARD => { :HP => 1.0 }, :HARD => { :HP => 1.1, :SPEED => 1.05 } },
@@ -499,24 +454,55 @@ Prismfall::Bosses.register(:WAVE_C16_DURALUDON, {
   :description   => "Boss wave, Chapter 16: suggested for Ironbloom (828); optional, driven off, not catchable"
 })
 
-Prismfall::Bosses.register(:WAVE_C17_TOGEKISS, {
-  :species       => :TOGEKISS,
-  :level         => 88,
-  :moves         => [:DAZZLINGGLEAM, :AIRSLASH, :FIREBLAST, :AMNESIA],
-  :ability       => :HUSTLE,
+Prismfall::Bosses.register(:WAVE_C16_KINGDRA, {
+  :species       => :KINGDRA,
+  :level         => 85,
+  :moves         => [:WAVECRASH, :OUTRAGE, :DOUBLEEDGE, :HURRICANE],
+  :ability       => :SWIFTSWIM,
   :bars          => { :CASUAL => 1, :STANDARD => 2, :HARD => 2 },
   :stat_mults    => { :CASUAL => { :HP => 0.9 }, :STANDARD => { :HP => 1.0 }, :HARD => { :HP => 1.1, :SPEED => 1.05 } },
   :catch         => false,
   :can_lose      => true,
+  :field         => :UNDERWATER,
   :break_message => "{1} shrugs off the blow!",
-  :on_break      => {:cure_status => true, :reset_stats => :negative, :terrain => :Misty},
-  :description   => "Boss wave, Chapter 17: suggested for Gloamwood Verge Rootway (854); optional, driven off, not catchable"
+  :on_break      => {:cure_status => true, :reset_stats => :negative, :weather => :Rain},
+  :description   => "Boss wave, Chapter 16: suggested for Under the Drownings (822); optional, driven off, not catchable"
+})
+
+Prismfall::Bosses.register(:WAVE_C16_METAGROSS, {
+  :species       => :METAGROSS,
+  :level         => 85,
+  :moves         => [:PSYCHICFANGS, :METEORMASH, :DOUBLEEDGE, :STONEEDGE],
+  :ability       => :CLEARBODY,
+  :bars          => { :CASUAL => 1, :STANDARD => 2, :HARD => 2 },
+  :stat_mults    => { :CASUAL => { :HP => 0.9 }, :STANDARD => { :HP => 1.0 }, :HARD => { :HP => 1.1, :SPEED => 1.05 } },
+  :catch         => false,
+  :can_lose      => true,
+  :field         => :CAVE,
+  :break_message => "{1} shrugs off the blow!",
+  :on_break      => {:cure_status => true, :reset_stats => :negative, :stats => {:DEFENSE => 1, :SPECIAL_DEFENSE => 1}},
+  :description   => "Boss wave, Chapter 16: suggested for Aurelia - Gilded Throne Vault (826); optional, driven off, not catchable"
+})
+
+Prismfall::Bosses.register(:WAVE_C16_SEISMITOAD, {
+  :species       => :SEISMITOAD,
+  :level         => 85,
+  :moves         => [:EARTHQUAKE, :LIQUIDATION, :ROCKSLIDE, :STOMPINGTANTRUM],
+  :ability       => :SWIFTSWIM,
+  :bars          => { :CASUAL => 1, :STANDARD => 2, :HARD => 2 },
+  :stat_mults    => { :CASUAL => { :HP => 0.9 }, :STANDARD => { :HP => 1.0 }, :HARD => { :HP => 1.1, :SPEED => 1.05 } },
+  :catch         => false,
+  :can_lose      => true,
+  :field         => :CAVE,
+  :break_message => "{1} shrugs off the blow!",
+  :on_break      => {:cure_status => true, :reset_stats => :negative, :weather => :Rain},
+  :description   => "Boss wave, Chapter 16: suggested for Aurelia - Air Halls (825); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C17_GARDEVOIR, {
   :species       => :GARDEVOIR,
   :level         => 88,
-  :moves         => [:MOONBLAST, :PSYCHIC, :ENERGYBALL, :CALMMIND],
+  :moves         => [:MOONBLAST, :PSYCHIC, :ENERGYBALL, :SHADOWBALL],
   :ability       => :SYNCHRONIZE,
   :bars          => { :CASUAL => 1, :STANDARD => 2, :HARD => 2 },
   :stat_mults    => { :CASUAL => { :HP => 0.9 }, :STANDARD => { :HP => 1.0 }, :HARD => { :HP => 1.1, :SPEED => 1.05 } },
@@ -570,10 +556,24 @@ Prismfall::Bosses.register(:WAVE_C17_OBSTAGOON, {
   :description   => "Boss wave, Chapter 17: suggested for Blindwater Fernhole (853); optional, driven off, not catchable"
 })
 
+Prismfall::Bosses.register(:WAVE_C17_TOGEKISS, {
+  :species       => :TOGEKISS,
+  :level         => 88,
+  :moves         => [:DAZZLINGGLEAM, :AIRSLASH, :FIREBLAST, :AMNESIA],
+  :ability       => :HUSTLE,
+  :bars          => { :CASUAL => 1, :STANDARD => 2, :HARD => 2 },
+  :stat_mults    => { :CASUAL => { :HP => 0.9 }, :STANDARD => { :HP => 1.0 }, :HARD => { :HP => 1.1, :SPEED => 1.05 } },
+  :catch         => false,
+  :can_lose      => true,
+  :break_message => "{1} shrugs off the blow!",
+  :on_break      => {:cure_status => true, :reset_stats => :negative, :terrain => :Misty},
+  :description   => "Boss wave, Chapter 17: suggested for Gloamwood Verge Rootway (854); optional, driven off, not catchable"
+})
+
 Prismfall::Bosses.register(:WAVE_C18_GARCHOMP, {
   :species       => :GARCHOMP,
   :level         => 90,
-  :moves         => [:OUTRAGE, :EARTHQUAKE, :DOUBLEEDGE, :HONECLAWS],
+  :moves         => [:OUTRAGE, :EARTHQUAKE, :DOUBLEEDGE, :CRUNCH],
   :ability       => :SANDVEIL,
   :bars          => { :CASUAL => 1, :STANDARD => 2, :HARD => 2 },
   :stat_mults    => { :CASUAL => { :HP => 0.9 }, :STANDARD => { :HP => 1.0 }, :HARD => { :HP => 1.1, :SPEED => 1.05 } },
@@ -599,19 +599,19 @@ Prismfall::Bosses.register(:WAVE_C18_SALAMENCE, {
   :description   => "Boss wave, Chapter 18: suggested for Wyrmscar Ash Hollow (869); optional, driven off, not catchable"
 })
 
-Prismfall::Bosses.register(:WAVE_C19_NOIVERN, {
-  :species       => :NOIVERN,
+Prismfall::Bosses.register(:WAVE_C19_AERODACTYL, {
+  :species       => :AERODACTYL,
   :level         => 95,
-  :moves         => [:DRACOMETEOR, :HURRICANE, :BOOMBURST, :MOONLIGHT],
-  :ability       => :FRISK,
+  :moves         => [:STONEEDGE, :WINGATTACK, :DOUBLEEDGE, :AGILITY],
+  :ability       => :ROCKHEAD,
   :bars          => { :CASUAL => 1, :STANDARD => 2, :HARD => 2 },
   :stat_mults    => { :CASUAL => { :HP => 0.9 }, :STANDARD => { :HP => 1.0 }, :HARD => { :HP => 1.1, :SPEED => 1.05 } },
   :catch         => false,
   :can_lose      => true,
-  :field         => :CAVE,
+  :field         => :MOUNTAIN,
   :break_message => "{1} shrugs off the blow!",
-  :on_break      => {:cure_status => true, :reset_stats => :negative, :stats => {:SPEED => 1, :SPECIAL_ATTACK => 1}},
-  :description   => "Boss wave, Chapter 19: suggested for Sovereign's Ascent 1F (884); optional, driven off, not catchable"
+  :on_break      => {:cure_status => true, :reset_stats => :negative, :weather => :Sandstorm},
+  :description   => "Boss wave, Chapter 19: suggested for Sovereign's Ascent Summit (886); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C19_DRAGONITE, {
@@ -629,25 +629,10 @@ Prismfall::Bosses.register(:WAVE_C19_DRAGONITE, {
   :description   => "Boss wave, Chapter 19: suggested for Sovereign's Ascent 2F (885); optional, driven off, not catchable"
 })
 
-Prismfall::Bosses.register(:WAVE_C19_AERODACTYL, {
-  :species       => :AERODACTYL,
-  :level         => 95,
-  :moves         => [:STONEEDGE, :WINGATTACK, :DOUBLEEDGE, :AGILITY],
-  :ability       => :ROCKHEAD,
-  :bars          => { :CASUAL => 1, :STANDARD => 2, :HARD => 2 },
-  :stat_mults    => { :CASUAL => { :HP => 0.9 }, :STANDARD => { :HP => 1.0 }, :HARD => { :HP => 1.1, :SPEED => 1.05 } },
-  :catch         => false,
-  :can_lose      => true,
-  :field         => :MOUNTAIN,
-  :break_message => "{1} shrugs off the blow!",
-  :on_break      => {:cure_status => true, :reset_stats => :negative, :weather => :Sandstorm},
-  :description   => "Boss wave, Chapter 19: suggested for Sovereign's Ascent Summit (886); optional, driven off, not catchable"
-})
-
 Prismfall::Bosses.register(:WAVE_C19_MILOTIC, {
   :species       => :MILOTIC,
   :level         => 95,
-  :moves         => [:SURF, :AQUATAIL, :ICEBEAM, :RECOVER],
+  :moves         => [:SURF, :AQUATAIL, :ICEBEAM, :BRUTALSWING],
   :ability       => :MARVELSCALE,
   :bars          => { :CASUAL => 1, :STANDARD => 2, :HARD => 2 },
   :stat_mults    => { :CASUAL => { :HP => 0.9 }, :STANDARD => { :HP => 1.0 }, :HARD => { :HP => 1.1, :SPEED => 1.05 } },
@@ -659,19 +644,19 @@ Prismfall::Bosses.register(:WAVE_C19_MILOTIC, {
   :description   => "Boss wave, Chapter 19: suggested for The Glassfall Scar (888); optional, driven off, not catchable"
 })
 
-Prismfall::Bosses.register(:WAVE_C20_MAMOSWINE, {
-  :species       => :MAMOSWINE,
+Prismfall::Bosses.register(:WAVE_C19_NOIVERN, {
+  :species       => :NOIVERN,
   :level         => 95,
-  :moves         => [:EARTHQUAKE, :ICEFANG, :THRASH, :AMNESIA],
-  :ability       => :OBLIVIOUS,
+  :moves         => [:DRACOMETEOR, :HURRICANE, :BOOMBURST, :MOONLIGHT],
+  :ability       => :FRISK,
   :bars          => { :CASUAL => 1, :STANDARD => 2, :HARD => 2 },
   :stat_mults    => { :CASUAL => { :HP => 0.9 }, :STANDARD => { :HP => 1.0 }, :HARD => { :HP => 1.1, :SPEED => 1.05 } },
   :catch         => false,
   :can_lose      => true,
-  :field         => :MOUNTAIN,
+  :field         => :CAVE,
   :break_message => "{1} shrugs off the blow!",
-  :on_break      => {:cure_status => true, :reset_stats => :negative, :weather => :Hail},
-  :description   => "Boss wave, Chapter 20: suggested for The Pilgrim Pass (880); optional, driven off, not catchable"
+  :on_break      => {:cure_status => true, :reset_stats => :negative, :stats => {:SPEED => 1, :SPECIAL_ATTACK => 1}},
+  :description   => "Boss wave, Chapter 19: suggested for Sovereign's Ascent 1F (884); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C20_AGGRON, {
@@ -687,4 +672,19 @@ Prismfall::Bosses.register(:WAVE_C20_AGGRON, {
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :stats => {:DEFENSE => 1, :SPECIAL_DEFENSE => 1}},
   :description   => "Boss wave, Chapter 20: suggested for Dominar's Toll (892); optional, driven off, not catchable"
+})
+
+Prismfall::Bosses.register(:WAVE_C20_MAMOSWINE, {
+  :species       => :MAMOSWINE,
+  :level         => 95,
+  :moves         => [:EARTHQUAKE, :ICEFANG, :THRASH, :STONEEDGE],
+  :ability       => :OBLIVIOUS,
+  :bars          => { :CASUAL => 1, :STANDARD => 2, :HARD => 2 },
+  :stat_mults    => { :CASUAL => { :HP => 0.9 }, :STANDARD => { :HP => 1.0 }, :HARD => { :HP => 1.1, :SPEED => 1.05 } },
+  :catch         => false,
+  :can_lose      => true,
+  :field         => :MOUNTAIN,
+  :break_message => "{1} shrugs off the blow!",
+  :on_break      => {:cure_status => true, :reset_stats => :negative, :weather => :Hail},
+  :description   => "Boss wave, Chapter 20: suggested for The Pilgrim Pass (880); optional, driven off, not catchable"
 })

@@ -15,7 +15,9 @@
 #   damage that is not a hit: Toxic, Will-O-Wisp, Poison Powder, Toxic Spikes, Stealth Rock, Spikes, Sandstorm or
 #   Sand Stream, Leech Seed, a Ghost's Curse, Perish Song, Destiny Bond;
 #   a move or ability that ignores abilities: Mold Breaker, Teravolt, Turboblaze, Sunsteel Strike, Moongeist Beam,
-#   Photon Geyser.
+#   Photon Geyser;
+#   a move that takes Wonder Guard away: Gastro Acid, Worry Seed, Simple Beam, Entrainment (2026-12-22; Skill Swap
+#   fails against Wonder Guard; the probe below has the AI do it to a Shedinja).
 # The AI uses such a move against Wonder Guard (Base Fixes 011).
 #===============================================================================
 require "json"
@@ -28,6 +30,7 @@ SE_TYPES  = %i[FIRE FLYING ROCK GHOST DARK].freeze
 INDIRECT  = %i[TOXIC WILLOWISP POISONPOWDER TOXICSPIKES STEALTHROCK SPIKES SANDSTORM LEECHSEED PERISHSONG DESTINYBOND].freeze
 PIERCE_MV = %i[SUNSTEELSTRIKE MOONGEISTBEAM PHOTONGEYSER].freeze
 PIERCE_AB = %i[MOLDBREAKER TERAVOLT TURBOBLAZE SANDSTREAM].freeze
+UNGUARD   = %i[GASTROACID WORRYSEED SIMPLEBEAM ENTRAINMENT].freeze   # Wonder Guard taken away (2026-12-22)
 MAJOR     = /\A(LEADER|RIVAL|CHAMPION|COMMANDER|DIRECTOR|DOCTOR|FIXER|RADICAL|CAPTAIN|ARCEUS)_/
 FLOOR     = 70
 
@@ -36,7 +39,7 @@ def answer_of(pkmn)
   pkmn.moves.each do |m|
     next if !m || !m.id
     md = GameData::Move.get(m.id)
-    return "#{m.id}" if INDIRECT.include?(m.id) || PIERCE_MV.include?(m.id)
+    return "#{m.id}" if INDIRECT.include?(m.id) || PIERCE_MV.include?(m.id) || UNGUARD.include?(m.id)
     return "#{m.id}" if m.id == :CURSE && pkmn.hasType?(:GHOST)
     next if md.status?
     t = md.type
@@ -133,8 +136,31 @@ fights.each do |key, where|
   end
 end
 
+# The probe for the moves that take Wonder Guard away: a boss with nothing else (the Wire-Bloom Florges: Moonblast,
+# Petal Dance, Worry Seed, Alluring Voice) against a player's lone Shedinja. It has to take the ability away and win.
+probe_ok = true
+if defined?(Prismfall::Bosses) && Prismfall::Bosses.exists?(:WAVE_C12_FLORGES)
+  load File.join(HARNESS_DIR, "log_scene.rb")
+  wins = 0
+  3.times do |seed|
+    Harness.new_game_state
+    sh = Pokemon.new(:SHEDINJA, 70)
+    sh.forget_all_moves
+    %i[SHADOWCLAW XSCISSOR SWORDSDANCE PROTECT].each { |m| sh.learn_move(m) }
+    sh.ability = :WONDERGUARD
+    sh.calc_stats; sh.heal
+    $player.party = [sh]
+    log = Harness.run_battle("Shedinja probe #{seed}", :seed => seed + 1) { Prismfall::Bosses.wild_battle(:WAVE_C12_FLORGES, :can_lose => true) }
+    wins += 1 if log.errors.empty? && log.text.include?("Worry Seed") && log.outcome == 2
+    puts "  probe #{seed}: outcome #{log.outcome}, #{log.turns} turns, Worry Seed #{log.text.include?('Worry Seed')}, errors #{log.errors.length}" if ENV["PROBE_DEBUG"]
+    File.write("/tmp/shed_probe_#{seed}.txt", log.text) if ENV["PROBE_DEBUG"]
+  end
+  probe_ok = wins == 3
+  puts "#{probe_ok ? 'ok  ' : 'NONE'} probe: the Florges boss took Wonder Guard off a lone Shedinja and beat it in #{wins} of 3 battles"
+end
+
 bad = rows.reject { |r| r[2] }
 rows.sort.each { |r| puts format("%-4s %-46s %-40s %s", r[2] ? "ok" : "NONE", r[0][0, 46], r[1][0, 40], r[2].to_s) } if ARGV.include?("--all")
 puts "\n#{rows.length} major teams at Lv #{FLOOR}+ checked, #{bad.length} failed (fewer answers to Wonder Guard than needed: two for a team of three or more)"
 bad.each { |r| puts "  NONE #{r[0]}   (#{r[1]})  has: #{r[3].empty? ? 'nothing' : r[3].join(', ')}" }
-exit(bad.empty? ? 0 : 1)
+exit(bad.empty? && probe_ok ? 0 : 1)
