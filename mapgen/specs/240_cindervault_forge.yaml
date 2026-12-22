@@ -1403,3 +1403,110 @@ events:
     cond:
       var: [STORY_CHAPTER, 7]
   story: errands
+- type: event
+  name: RB Vex offer (Cindervault)
+  at: [26, 25]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - '\pf[VEX,neutral]Vex: You walk the south gate road a lot. The watch like it. Makes them feel looked after.'
+    - 'Vex: Tonight I''d like you to walk somewhere else. That''s the whole job. Walk somewhere else.'
+    - '\pf[VEX,smug]Vex: Fifty thousand. And a band I''ve got no use for. I don''t hit things myself.'
+    - choices: [Walk somewhere else., No., 'What''s coming through?']
+      branches:
+      - - {script: 'Prismfall::Tipping.take(:vex_cindervault)'}
+        - tone: [-255, -255, -255, 0, 12]
+        - {wait: 20}
+        - You have a nice dinner on the other side of town.
+        - Around ten, somebody starts ringing a bell, and doesn't stop.
+        - tone: [0, 0, 0, 0, 16]
+        - tone: [-255, -255, -255, 0, 12]
+        - {wait: 6}
+        - selfswitch: [A, true]
+        - tone: [0, 0, 0, 0, 16]
+      - - {script: 'Prismfall::Tipping.leave(:vex_cindervault)'}
+        - '\pf[VEX,deadpan]Vex: Then I never asked.'
+        - tone: [-255, -255, -255, 0, 12]
+        - {wait: 6}
+        - selfswitch: [A, true]
+        - tone: [0, 0, 0, 0, 16]
+      - - '\pf[VEX,deadpan]Vex: If I told you, you''d have to have an opinion.'
+        - choices: [Walk somewhere else., No.]
+          branches:
+          - - {script: 'Prismfall::Tipping.take(:vex_cindervault)'}
+            - tone: [-255, -255, -255, 0, 12]
+            - {wait: 20}
+            - You have a nice dinner on the other side of town.
+            - Around ten, somebody starts ringing a bell, and doesn't stop.
+            - tone: [0, 0, 0, 0, 16]
+            - tone: [-255, -255, -255, 0, 12]
+            - {wait: 6}
+            - selfswitch: [A, true]
+            - tone: [0, 0, 0, 0, 16]
+          - - {script: 'Prismfall::Tipping.leave(:vex_cindervault)'}
+            - '\pf[VEX,deadpan]Vex: Then I never asked.'
+            - tone: [-255, -255, -255, 0, 12]
+            - {wait: 6}
+            - selfswitch: [A, true]
+            - tone: [0, 0, 0, 0, 16]
+          cancel: 1
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: VEX, dir: left}
+    cond:
+      var: [RB_CH7_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 8]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: tipping_point
+- type: event
+  name: RB Mirefen Orderly
+  at: [20, 24]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::Tipping.took?(:vex_mirefen)
+      then:
+      - selfswitch: [A, true]
+      else:
+      - selfswitch: [D, true]
+    trigger: parallel
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 7]
+    through: true
+  - commands:
+    - if: $game_self_switches[[$game_map.map_id, @event_id, "B"]]
+      then: ['Mirefen Orderly: She keeps saying how nice they were.']
+      else:
+      - 'Mirefen Orderly: Do you sell... no, of course you don''t. Sorry. I''m asking everybody.'
+      - 'Mirefen Orderly: We had four crates on Monday. Corvin''s been cutting doses in half since Wednesday. He hasn''t slept.'
+      - 'Mirefen Orderly: The nurse was at the door the whole time. She was talking to somebody about the gym.'
+      - selfswitch: [B, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 17, dir: down}
+    cond:
+      self: A
+      var: [STORY_CHAPTER, 7]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: D}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 9]
+  story: tipping_point

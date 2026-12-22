@@ -145,43 +145,89 @@ events:
       - '\pf[HARLAN,shocked]Champion Harlan: Zygarde—! No, that dampener''s tearing its cells apart—hold together!!'
       - '\pf[ORIN,neutral]Director Orin: Even the Guardian of Order answers to the full Jewel. Step aside, Harlan—don''t make me break you too.'
       - {script: 'Prismfall::StageTableau.hide'}
-      - 'WARNING: This is the ONLY Point of No Return for the Ruin Route ("The Hollow Jewel"). Seizing the Mind Plate permanently turns every rival, Warden, and Director
-        Orin against you across Acts IV–V!'
-      - choices: [Pull Champion Harlan clear and retreat, Shatter both barriers and SEIZE the Mind Plate, Lower your Poké Balls and kneel to Orin's Mandate]
-        branches:
-        - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
-          - {se: Cries/ZYGARDE}
-          - {wait: 12}
-          - '\pf[HARLAN,shocked]Champion Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
-          - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
-          - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
-          - move:
-              who: RB Orin (Throne)
-              route:
-              - up
-              - up
-              - {opacity: 0}
-              wait: true
-          - '\pf[HARLAN,sad]Champion Harlan: ...Hah. You saved Zygarde''s core, kid. If that dampener had finished its cycle, it would''ve stayed split.'
-          - '\pf[HARLAN,serious]Champion Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
-          - 'Champion Harlan: Take Antumbra Gate B south into Cragholm and Ossaria. Rally the Wardens before he binds all seventeen!'
-          - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
-        - - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
-          - {script: Prismfall.start_ruin_route(true)}
-          - {se: Anim/Psychic}
-          - {wait: 14}
-          - '\pf[HARLAN,shocked]Champion Harlan: \PN—?! What are you DOING?! Drop it—that raw resonance will tear Velmora right down the seam!'
-          - '\pf[ORIN,shocked]Director Orin: ...No. That isn''t mercy, and it isn''t order. You don''t want to save them OR rebuild the Jewel.'
-          - '\pf[ORIN,angry]Director Orin: You''re shattering both of our hands... because you want the throne for yourself!'
-          - '\pf[MILA,panic]Mila: \PN—STOP! Look at me—drop the Plate! That''s NOT the trainer I walked out of Frostwick with!'
-          - '\pf[HARLAN,angry]Champion Harlan: ...Hear me, \PN. Every Warden, every rival, and even Orin himself will stand in your path from tonight on.'
-          - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
-        - - '\pf[HARLAN,shocked]Champion Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
-          - '\pf[HARLAN,sad]Champion Harlan: I thought you were the one who wouldn''t trade Velmora''s voice for a quiet cage...'
-          - '\pf[ORIN,happy]Director Orin: A remarkably wise surrender, \PN. Few challengers recognize the shape of history before it crushes them.'
-          - '\pf[ORIN,neutral]Director Orin: Rise. Seal Zygarde''s cells in brass—the Mandate holds, and Act Four will never need to dawn.'
-          - {script: 'Prismfall.game_over(:GO_RB_ORIN_COMPACT)'}
-        cancel: 0
+      - if: Prismfall::Tipping.tipped?
+        then:
+        - {se: Door close}
+        - Somebody is clapping, slowly, behind one of the mirrors.
+        - '\pf[VEX,smug]Vex: Don''t mind me. I only came to see which one of them you''d pick.'
+        - 'Vex: Two old men, fighting over who gets to keep it. Twelve years of this. Neither of them has looked at you once.'
+        - if: Prismfall::Tipping.took?(:vex_lumen)
+          then: ['\pf[VEX,neutral]Vex: You took the winter money in Lumen. It was written on the envelope.']
+        - if: Prismfall::Tipping.took?(:vex_mirefen)
+          then: ['\pf[VEX,neutral]Vex: You held a nurse at her own door while I emptied the shelves behind her.']
+        - if: Prismfall::Tipping.took?(:vex_cindervault)
+          then: ['\pf[VEX,neutral]Vex: You had a nice dinner while the south gate burned.']
+        - if: Prismfall::Tipping.took?(:vex_verdance)
+          then: ['\pf[VEX,neutral]Vex: You let a boy who waters ferns carry it for you.']
+        - if: Prismfall::Tipping.took?(:vex_skyreach)
+          then: ['\pf[VEX,neutral]Vex: You gave me a woman''s name, and you didn''t make me ask twice.']
+        - if: pf_chose?(:ch8_reids_bridge, :let_cross)
+          then: ['Vex: You stood on a bridge and let your friend walk over to us.']
+        - '\pf[VEX,deadpan]Vex: And every time, you came out the next morning and they cheered.'
+        - 'Vex: You know what that makes you? The only person in this room who''s any good at this.'
+        - '\pf[VEX,smug]Vex: So stop carrying it for other people. Take it.'
+        - choices: [Pull Harlan clear., Take it., Kneel to Orin.]
+          branches:
+          - - '\pf[VEX,deadpan]Vex: ...After all that. Huh.'
+            - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
+            - {se: Cries/ZYGARDE}
+            - {wait: 12}
+            - '\pf[HARLAN,shocked]Champion Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
+            - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
+            - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
+            - move:
+                who: RB Orin (Throne)
+                route:
+                - up
+                - up
+                - {opacity: 0}
+                wait: true
+            - '\pf[HARLAN,sad]Champion Harlan: ...Hah. You saved Zygarde''s core, kid. If that dampener had finished its cycle, it would''ve stayed split.'
+            - '\pf[HARLAN,serious]Champion Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
+            - 'Champion Harlan: Take Antumbra Gate B south into Cragholm and Ossaria. Rally the Wardens before he binds all seventeen!'
+            - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
+          - - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
+            - {script: Prismfall.start_ruin_route(true)}
+            - {se: Anim/Psychic}
+            - {wait: 14}
+            - '\pf[HARLAN,shocked]Champion Harlan: \PN—?! What are you DOING?! Drop it—that raw resonance will tear Velmora right down the seam!'
+            - '\pf[ORIN,shocked]Director Orin: ...No. That isn''t mercy, and it isn''t order. You don''t want to save them OR rebuild the Jewel.'
+            - '\pf[ORIN,angry]Director Orin: You''re shattering both of our hands... because you want the throne for yourself!'
+            - '\pf[MILA,panic]Mila: \PN—STOP! Look at me—drop the Plate! That''s NOT the trainer I walked out of Frostwick with!'
+            - '\pf[HARLAN,angry]Champion Harlan: ...Hear me, \PN. Every Warden, every rival, and even Orin himself will stand in your path from tonight on.'
+            - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
+          - - '\pf[HARLAN,shocked]Champion Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
+            - '\pf[HARLAN,sad]Champion Harlan: I thought you were the one who wouldn''t trade Velmora''s voice for a quiet cage...'
+            - '\pf[ORIN,happy]Director Orin: A remarkably wise surrender, \PN. Few challengers recognize the shape of history before it crushes them.'
+            - '\pf[ORIN,neutral]Director Orin: Rise. Seal Zygarde''s cells in brass—the Mandate holds, and Act Four will never need to dawn.'
+            - {script: 'Prismfall.game_over(:GO_RB_ORIN_COMPACT)'}
+          cancel: 0
+        else:
+        - choices: [Pull Champion Harlan clear and retreat, Lower your Poké Balls and kneel to Orin's Mandate]
+          branches:
+          - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
+            - {se: Cries/ZYGARDE}
+            - {wait: 12}
+            - '\pf[HARLAN,shocked]Champion Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
+            - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
+            - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
+            - move:
+                who: RB Orin (Throne)
+                route:
+                - up
+                - up
+                - {opacity: 0}
+                wait: true
+            - '\pf[HARLAN,sad]Champion Harlan: ...Hah. You saved Zygarde''s core, kid. If that dampener had finished its cycle, it would''ve stayed split.'
+            - '\pf[HARLAN,serious]Champion Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
+            - 'Champion Harlan: Take Antumbra Gate B south into Cragholm and Ossaria. Rally the Wardens before he binds all seventeen!'
+            - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
+          - - '\pf[HARLAN,shocked]Champion Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
+            - '\pf[HARLAN,sad]Champion Harlan: I thought you were the one who wouldn''t trade Velmora''s voice for a quiet cage...'
+            - '\pf[ORIN,happy]Director Orin: A remarkably wise surrender, \PN. Few challengers recognize the shape of history before it crushes them.'
+            - '\pf[ORIN,neutral]Director Orin: Rise. Seal Zygarde''s cells in brass—the Mandate holds, and Act Four will never need to dawn.'
+            - {script: 'Prismfall.game_over(:GO_RB_ORIN_COMPACT)'}
+          cancel: 0
       - var: [RB_CH12_STEP, 2]
       - var: [STORY_ACT, 4]
       - var: [STORY_CHAPTER, 13]
@@ -240,43 +286,89 @@ events:
       - '\pf[HARLAN,shocked]Champion Harlan: Zygarde—! No, that dampener''s tearing its cells apart—hold together!!'
       - '\pf[ORIN,neutral]Director Orin: Even the Guardian of Order answers to the full Jewel. Step aside, Harlan—don''t make me break you too.'
       - {script: 'Prismfall::StageTableau.hide'}
-      - 'WARNING: This is the ONLY Point of No Return for the Ruin Route ("The Hollow Jewel"). Seizing the Mind Plate permanently turns every rival, Warden, and Director
-        Orin against you across Acts IV–V!'
-      - choices: [Pull Champion Harlan clear and retreat, Shatter both barriers and SEIZE the Mind Plate, Lower your Poké Balls and kneel to Orin's Mandate]
-        branches:
-        - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
-          - {se: Cries/ZYGARDE}
-          - {wait: 12}
-          - '\pf[HARLAN,shocked]Champion Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
-          - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
-          - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
-          - move:
-              who: RB Orin (Throne)
-              route:
-              - up
-              - up
-              - {opacity: 0}
-              wait: true
-          - '\pf[HARLAN,sad]Champion Harlan: ...Hah. You saved Zygarde''s core, kid. If that dampener had finished its cycle, it would''ve stayed split.'
-          - '\pf[HARLAN,serious]Champion Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
-          - 'Champion Harlan: Take Antumbra Gate B south into Cragholm and Ossaria. Rally the Wardens before he binds all seventeen!'
-          - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
-        - - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
-          - {script: Prismfall.start_ruin_route(true)}
-          - {se: Anim/Psychic}
-          - {wait: 14}
-          - '\pf[HARLAN,shocked]Champion Harlan: \PN—?! What are you DOING?! Drop it—that raw resonance will tear Velmora right down the seam!'
-          - '\pf[ORIN,shocked]Director Orin: ...No. That isn''t mercy, and it isn''t order. You don''t want to save them OR rebuild the Jewel.'
-          - '\pf[ORIN,angry]Director Orin: You''re shattering both of our hands... because you want the throne for yourself!'
-          - '\pf[MILA,panic]Mila: \PN—STOP! Look at me—drop the Plate! That''s NOT the trainer I walked out of Frostwick with!'
-          - '\pf[HARLAN,angry]Champion Harlan: ...Hear me, \PN. Every Warden, every rival, and even Orin himself will stand in your path from tonight on.'
-          - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
-        - - '\pf[HARLAN,shocked]Champion Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
-          - '\pf[HARLAN,sad]Champion Harlan: I thought you were the one who wouldn''t trade Velmora''s voice for a quiet cage...'
-          - '\pf[ORIN,happy]Director Orin: A remarkably wise surrender, \PN. Few challengers recognize the shape of history before it crushes them.'
-          - '\pf[ORIN,neutral]Director Orin: Rise. Seal Zygarde''s cells in brass—the Mandate holds, and Act Four will never need to dawn.'
-          - {script: 'Prismfall.game_over(:GO_RB_ORIN_COMPACT)'}
-        cancel: 0
+      - if: Prismfall::Tipping.tipped?
+        then:
+        - {se: Door close}
+        - Somebody is clapping, slowly, behind one of the mirrors.
+        - '\pf[VEX,smug]Vex: Don''t mind me. I only came to see which one of them you''d pick.'
+        - 'Vex: Two old men, fighting over who gets to keep it. Twelve years of this. Neither of them has looked at you once.'
+        - if: Prismfall::Tipping.took?(:vex_lumen)
+          then: ['\pf[VEX,neutral]Vex: You took the winter money in Lumen. It was written on the envelope.']
+        - if: Prismfall::Tipping.took?(:vex_mirefen)
+          then: ['\pf[VEX,neutral]Vex: You held a nurse at her own door while I emptied the shelves behind her.']
+        - if: Prismfall::Tipping.took?(:vex_cindervault)
+          then: ['\pf[VEX,neutral]Vex: You had a nice dinner while the south gate burned.']
+        - if: Prismfall::Tipping.took?(:vex_verdance)
+          then: ['\pf[VEX,neutral]Vex: You let a boy who waters ferns carry it for you.']
+        - if: Prismfall::Tipping.took?(:vex_skyreach)
+          then: ['\pf[VEX,neutral]Vex: You gave me a woman''s name, and you didn''t make me ask twice.']
+        - if: pf_chose?(:ch8_reids_bridge, :let_cross)
+          then: ['Vex: You stood on a bridge and let your friend walk over to us.']
+        - '\pf[VEX,deadpan]Vex: And every time, you came out the next morning and they cheered.'
+        - 'Vex: You know what that makes you? The only person in this room who''s any good at this.'
+        - '\pf[VEX,smug]Vex: So stop carrying it for other people. Take it.'
+        - choices: [Pull Harlan clear., Take it., Kneel to Orin.]
+          branches:
+          - - '\pf[VEX,deadpan]Vex: ...After all that. Huh.'
+            - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
+            - {se: Cries/ZYGARDE}
+            - {wait: 12}
+            - '\pf[HARLAN,shocked]Champion Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
+            - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
+            - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
+            - move:
+                who: RB Orin (Throne)
+                route:
+                - up
+                - up
+                - {opacity: 0}
+                wait: true
+            - '\pf[HARLAN,sad]Champion Harlan: ...Hah. You saved Zygarde''s core, kid. If that dampener had finished its cycle, it would''ve stayed split.'
+            - '\pf[HARLAN,serious]Champion Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
+            - 'Champion Harlan: Take Antumbra Gate B south into Cragholm and Ossaria. Rally the Wardens before he binds all seventeen!'
+            - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
+          - - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
+            - {script: Prismfall.start_ruin_route(true)}
+            - {se: Anim/Psychic}
+            - {wait: 14}
+            - '\pf[HARLAN,shocked]Champion Harlan: \PN—?! What are you DOING?! Drop it—that raw resonance will tear Velmora right down the seam!'
+            - '\pf[ORIN,shocked]Director Orin: ...No. That isn''t mercy, and it isn''t order. You don''t want to save them OR rebuild the Jewel.'
+            - '\pf[ORIN,angry]Director Orin: You''re shattering both of our hands... because you want the throne for yourself!'
+            - '\pf[MILA,panic]Mila: \PN—STOP! Look at me—drop the Plate! That''s NOT the trainer I walked out of Frostwick with!'
+            - '\pf[HARLAN,angry]Champion Harlan: ...Hear me, \PN. Every Warden, every rival, and even Orin himself will stand in your path from tonight on.'
+            - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
+          - - '\pf[HARLAN,shocked]Champion Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
+            - '\pf[HARLAN,sad]Champion Harlan: I thought you were the one who wouldn''t trade Velmora''s voice for a quiet cage...'
+            - '\pf[ORIN,happy]Director Orin: A remarkably wise surrender, \PN. Few challengers recognize the shape of history before it crushes them.'
+            - '\pf[ORIN,neutral]Director Orin: Rise. Seal Zygarde''s cells in brass—the Mandate holds, and Act Four will never need to dawn.'
+            - {script: 'Prismfall.game_over(:GO_RB_ORIN_COMPACT)'}
+          cancel: 0
+        else:
+        - choices: [Pull Champion Harlan clear and retreat, Lower your Poké Balls and kneel to Orin's Mandate]
+          branches:
+          - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
+            - {se: Cries/ZYGARDE}
+            - {wait: 12}
+            - '\pf[HARLAN,shocked]Champion Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
+            - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
+            - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
+            - move:
+                who: RB Orin (Throne)
+                route:
+                - up
+                - up
+                - {opacity: 0}
+                wait: true
+            - '\pf[HARLAN,sad]Champion Harlan: ...Hah. You saved Zygarde''s core, kid. If that dampener had finished its cycle, it would''ve stayed split.'
+            - '\pf[HARLAN,serious]Champion Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
+            - 'Champion Harlan: Take Antumbra Gate B south into Cragholm and Ossaria. Rally the Wardens before he binds all seventeen!'
+            - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
+          - - '\pf[HARLAN,shocked]Champion Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
+            - '\pf[HARLAN,sad]Champion Harlan: I thought you were the one who wouldn''t trade Velmora''s voice for a quiet cage...'
+            - '\pf[ORIN,happy]Director Orin: A remarkably wise surrender, \PN. Few challengers recognize the shape of history before it crushes them.'
+            - '\pf[ORIN,neutral]Director Orin: Rise. Seal Zygarde''s cells in brass—the Mandate holds, and Act Four will never need to dawn.'
+            - {script: 'Prismfall.game_over(:GO_RB_ORIN_COMPACT)'}
+          cancel: 0
       - var: [RB_CH12_STEP, 2]
       - var: [STORY_ACT, 4]
       - var: [STORY_CHAPTER, 13]
@@ -316,43 +408,89 @@ events:
       - '\pf[HARLAN,shocked]Champion Harlan: Zygarde—! No, that dampener''s tearing its cells apart—hold together!!'
       - '\pf[ORIN,neutral]Director Orin: Even the Guardian of Order answers to the full Jewel. Step aside, Harlan—don''t make me break you too.'
       - {script: 'Prismfall::StageTableau.hide'}
-      - 'WARNING: This is the ONLY Point of No Return for the Ruin Route ("The Hollow Jewel"). Seizing the Mind Plate permanently turns every rival, Warden, and Director
-        Orin against you across Acts IV–V!'
-      - choices: [Pull Champion Harlan clear and retreat, Shatter both barriers and SEIZE the Mind Plate, Lower your Poké Balls and kneel to Orin's Mandate]
-        branches:
-        - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
-          - {se: Cries/ZYGARDE}
-          - {wait: 12}
-          - '\pf[HARLAN,shocked]Champion Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
-          - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
-          - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
-          - move:
-              who: RB Orin (Throne)
-              route:
-              - up
-              - up
-              - {opacity: 0}
-              wait: true
-          - '\pf[HARLAN,sad]Champion Harlan: ...Hah. You saved Zygarde''s core, kid. If that dampener had finished its cycle, it would''ve stayed split.'
-          - '\pf[HARLAN,serious]Champion Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
-          - 'Champion Harlan: Take Antumbra Gate B south into Cragholm and Ossaria. Rally the Wardens before he binds all seventeen!'
-          - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
-        - - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
-          - {script: Prismfall.start_ruin_route(true)}
-          - {se: Anim/Psychic}
-          - {wait: 14}
-          - '\pf[HARLAN,shocked]Champion Harlan: \PN—?! What are you DOING?! Drop it—that raw resonance will tear Velmora right down the seam!'
-          - '\pf[ORIN,shocked]Director Orin: ...No. That isn''t mercy, and it isn''t order. You don''t want to save them OR rebuild the Jewel.'
-          - '\pf[ORIN,angry]Director Orin: You''re shattering both of our hands... because you want the throne for yourself!'
-          - '\pf[MILA,panic]Mila: \PN—STOP! Look at me—drop the Plate! That''s NOT the trainer I walked out of Frostwick with!'
-          - '\pf[HARLAN,angry]Champion Harlan: ...Hear me, \PN. Every Warden, every rival, and even Orin himself will stand in your path from tonight on.'
-          - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
-        - - '\pf[HARLAN,shocked]Champion Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
-          - '\pf[HARLAN,sad]Champion Harlan: I thought you were the one who wouldn''t trade Velmora''s voice for a quiet cage...'
-          - '\pf[ORIN,happy]Director Orin: A remarkably wise surrender, \PN. Few challengers recognize the shape of history before it crushes them.'
-          - '\pf[ORIN,neutral]Director Orin: Rise. Seal Zygarde''s cells in brass—the Mandate holds, and Act Four will never need to dawn.'
-          - {script: 'Prismfall.game_over(:GO_RB_ORIN_COMPACT)'}
-        cancel: 0
+      - if: Prismfall::Tipping.tipped?
+        then:
+        - {se: Door close}
+        - Somebody is clapping, slowly, behind one of the mirrors.
+        - '\pf[VEX,smug]Vex: Don''t mind me. I only came to see which one of them you''d pick.'
+        - 'Vex: Two old men, fighting over who gets to keep it. Twelve years of this. Neither of them has looked at you once.'
+        - if: Prismfall::Tipping.took?(:vex_lumen)
+          then: ['\pf[VEX,neutral]Vex: You took the winter money in Lumen. It was written on the envelope.']
+        - if: Prismfall::Tipping.took?(:vex_mirefen)
+          then: ['\pf[VEX,neutral]Vex: You held a nurse at her own door while I emptied the shelves behind her.']
+        - if: Prismfall::Tipping.took?(:vex_cindervault)
+          then: ['\pf[VEX,neutral]Vex: You had a nice dinner while the south gate burned.']
+        - if: Prismfall::Tipping.took?(:vex_verdance)
+          then: ['\pf[VEX,neutral]Vex: You let a boy who waters ferns carry it for you.']
+        - if: Prismfall::Tipping.took?(:vex_skyreach)
+          then: ['\pf[VEX,neutral]Vex: You gave me a woman''s name, and you didn''t make me ask twice.']
+        - if: pf_chose?(:ch8_reids_bridge, :let_cross)
+          then: ['Vex: You stood on a bridge and let your friend walk over to us.']
+        - '\pf[VEX,deadpan]Vex: And every time, you came out the next morning and they cheered.'
+        - 'Vex: You know what that makes you? The only person in this room who''s any good at this.'
+        - '\pf[VEX,smug]Vex: So stop carrying it for other people. Take it.'
+        - choices: [Pull Harlan clear., Take it., Kneel to Orin.]
+          branches:
+          - - '\pf[VEX,deadpan]Vex: ...After all that. Huh.'
+            - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
+            - {se: Cries/ZYGARDE}
+            - {wait: 12}
+            - '\pf[HARLAN,shocked]Champion Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
+            - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
+            - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
+            - move:
+                who: RB Orin (Throne)
+                route:
+                - up
+                - up
+                - {opacity: 0}
+                wait: true
+            - '\pf[HARLAN,sad]Champion Harlan: ...Hah. You saved Zygarde''s core, kid. If that dampener had finished its cycle, it would''ve stayed split.'
+            - '\pf[HARLAN,serious]Champion Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
+            - 'Champion Harlan: Take Antumbra Gate B south into Cragholm and Ossaria. Rally the Wardens before he binds all seventeen!'
+            - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
+          - - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
+            - {script: Prismfall.start_ruin_route(true)}
+            - {se: Anim/Psychic}
+            - {wait: 14}
+            - '\pf[HARLAN,shocked]Champion Harlan: \PN—?! What are you DOING?! Drop it—that raw resonance will tear Velmora right down the seam!'
+            - '\pf[ORIN,shocked]Director Orin: ...No. That isn''t mercy, and it isn''t order. You don''t want to save them OR rebuild the Jewel.'
+            - '\pf[ORIN,angry]Director Orin: You''re shattering both of our hands... because you want the throne for yourself!'
+            - '\pf[MILA,panic]Mila: \PN—STOP! Look at me—drop the Plate! That''s NOT the trainer I walked out of Frostwick with!'
+            - '\pf[HARLAN,angry]Champion Harlan: ...Hear me, \PN. Every Warden, every rival, and even Orin himself will stand in your path from tonight on.'
+            - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
+          - - '\pf[HARLAN,shocked]Champion Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
+            - '\pf[HARLAN,sad]Champion Harlan: I thought you were the one who wouldn''t trade Velmora''s voice for a quiet cage...'
+            - '\pf[ORIN,happy]Director Orin: A remarkably wise surrender, \PN. Few challengers recognize the shape of history before it crushes them.'
+            - '\pf[ORIN,neutral]Director Orin: Rise. Seal Zygarde''s cells in brass—the Mandate holds, and Act Four will never need to dawn.'
+            - {script: 'Prismfall.game_over(:GO_RB_ORIN_COMPACT)'}
+          cancel: 0
+        else:
+        - choices: [Pull Champion Harlan clear and retreat, Lower your Poké Balls and kneel to Orin's Mandate]
+          branches:
+          - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
+            - {se: Cries/ZYGARDE}
+            - {wait: 12}
+            - '\pf[HARLAN,shocked]Champion Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
+            - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
+            - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
+            - move:
+                who: RB Orin (Throne)
+                route:
+                - up
+                - up
+                - {opacity: 0}
+                wait: true
+            - '\pf[HARLAN,sad]Champion Harlan: ...Hah. You saved Zygarde''s core, kid. If that dampener had finished its cycle, it would''ve stayed split.'
+            - '\pf[HARLAN,serious]Champion Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
+            - 'Champion Harlan: Take Antumbra Gate B south into Cragholm and Ossaria. Rally the Wardens before he binds all seventeen!'
+            - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
+          - - '\pf[HARLAN,shocked]Champion Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
+            - '\pf[HARLAN,sad]Champion Harlan: I thought you were the one who wouldn''t trade Velmora''s voice for a quiet cage...'
+            - '\pf[ORIN,happy]Director Orin: A remarkably wise surrender, \PN. Few challengers recognize the shape of history before it crushes them.'
+            - '\pf[ORIN,neutral]Director Orin: Rise. Seal Zygarde''s cells in brass—the Mandate holds, and Act Four will never need to dawn.'
+            - {script: 'Prismfall.game_over(:GO_RB_ORIN_COMPACT)'}
+          cancel: 0
       - var: [RB_CH12_STEP, 2]
       - var: [STORY_ACT, 4]
       - var: [STORY_CHAPTER, 13]
@@ -393,43 +531,89 @@ events:
       - '\pf[HARLAN,shocked]Champion Harlan: Zygarde—! No, that dampener''s tearing its cells apart—hold together!!'
       - '\pf[ORIN,neutral]Director Orin: Even the Guardian of Order answers to the full Jewel. Step aside, Harlan—don''t make me break you too.'
       - {script: 'Prismfall::StageTableau.hide'}
-      - 'WARNING: This is the ONLY Point of No Return for the Ruin Route ("The Hollow Jewel"). Seizing the Mind Plate permanently turns every rival, Warden, and Director
-        Orin against you across Acts IV–V!'
-      - choices: [Pull Champion Harlan clear and retreat, Shatter both barriers and SEIZE the Mind Plate, Lower your Poké Balls and kneel to Orin's Mandate]
-        branches:
-        - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
-          - {se: Cries/ZYGARDE}
-          - {wait: 12}
-          - '\pf[HARLAN,shocked]Champion Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
-          - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
-          - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
-          - move:
-              who: RB Orin (Throne)
-              route:
-              - up
-              - up
-              - {opacity: 0}
-              wait: true
-          - '\pf[HARLAN,sad]Champion Harlan: ...Hah. You saved Zygarde''s core, kid. If that dampener had finished its cycle, it would''ve stayed split.'
-          - '\pf[HARLAN,serious]Champion Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
-          - 'Champion Harlan: Take Antumbra Gate B south into Cragholm and Ossaria. Rally the Wardens before he binds all seventeen!'
-          - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
-        - - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
-          - {script: Prismfall.start_ruin_route(true)}
-          - {se: Anim/Psychic}
-          - {wait: 14}
-          - '\pf[HARLAN,shocked]Champion Harlan: \PN—?! What are you DOING?! Drop it—that raw resonance will tear Velmora right down the seam!'
-          - '\pf[ORIN,shocked]Director Orin: ...No. That isn''t mercy, and it isn''t order. You don''t want to save them OR rebuild the Jewel.'
-          - '\pf[ORIN,angry]Director Orin: You''re shattering both of our hands... because you want the throne for yourself!'
-          - '\pf[MILA,panic]Mila: \PN—STOP! Look at me—drop the Plate! That''s NOT the trainer I walked out of Frostwick with!'
-          - '\pf[HARLAN,angry]Champion Harlan: ...Hear me, \PN. Every Warden, every rival, and even Orin himself will stand in your path from tonight on.'
-          - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
-        - - '\pf[HARLAN,shocked]Champion Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
-          - '\pf[HARLAN,sad]Champion Harlan: I thought you were the one who wouldn''t trade Velmora''s voice for a quiet cage...'
-          - '\pf[ORIN,happy]Director Orin: A remarkably wise surrender, \PN. Few challengers recognize the shape of history before it crushes them.'
-          - '\pf[ORIN,neutral]Director Orin: Rise. Seal Zygarde''s cells in brass—the Mandate holds, and Act Four will never need to dawn.'
-          - {script: 'Prismfall.game_over(:GO_RB_ORIN_COMPACT)'}
-        cancel: 0
+      - if: Prismfall::Tipping.tipped?
+        then:
+        - {se: Door close}
+        - Somebody is clapping, slowly, behind one of the mirrors.
+        - '\pf[VEX,smug]Vex: Don''t mind me. I only came to see which one of them you''d pick.'
+        - 'Vex: Two old men, fighting over who gets to keep it. Twelve years of this. Neither of them has looked at you once.'
+        - if: Prismfall::Tipping.took?(:vex_lumen)
+          then: ['\pf[VEX,neutral]Vex: You took the winter money in Lumen. It was written on the envelope.']
+        - if: Prismfall::Tipping.took?(:vex_mirefen)
+          then: ['\pf[VEX,neutral]Vex: You held a nurse at her own door while I emptied the shelves behind her.']
+        - if: Prismfall::Tipping.took?(:vex_cindervault)
+          then: ['\pf[VEX,neutral]Vex: You had a nice dinner while the south gate burned.']
+        - if: Prismfall::Tipping.took?(:vex_verdance)
+          then: ['\pf[VEX,neutral]Vex: You let a boy who waters ferns carry it for you.']
+        - if: Prismfall::Tipping.took?(:vex_skyreach)
+          then: ['\pf[VEX,neutral]Vex: You gave me a woman''s name, and you didn''t make me ask twice.']
+        - if: pf_chose?(:ch8_reids_bridge, :let_cross)
+          then: ['Vex: You stood on a bridge and let your friend walk over to us.']
+        - '\pf[VEX,deadpan]Vex: And every time, you came out the next morning and they cheered.'
+        - 'Vex: You know what that makes you? The only person in this room who''s any good at this.'
+        - '\pf[VEX,smug]Vex: So stop carrying it for other people. Take it.'
+        - choices: [Pull Harlan clear., Take it., Kneel to Orin.]
+          branches:
+          - - '\pf[VEX,deadpan]Vex: ...After all that. Huh.'
+            - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
+            - {se: Cries/ZYGARDE}
+            - {wait: 12}
+            - '\pf[HARLAN,shocked]Champion Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
+            - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
+            - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
+            - move:
+                who: RB Orin (Throne)
+                route:
+                - up
+                - up
+                - {opacity: 0}
+                wait: true
+            - '\pf[HARLAN,sad]Champion Harlan: ...Hah. You saved Zygarde''s core, kid. If that dampener had finished its cycle, it would''ve stayed split.'
+            - '\pf[HARLAN,serious]Champion Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
+            - 'Champion Harlan: Take Antumbra Gate B south into Cragholm and Ossaria. Rally the Wardens before he binds all seventeen!'
+            - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
+          - - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
+            - {script: Prismfall.start_ruin_route(true)}
+            - {se: Anim/Psychic}
+            - {wait: 14}
+            - '\pf[HARLAN,shocked]Champion Harlan: \PN—?! What are you DOING?! Drop it—that raw resonance will tear Velmora right down the seam!'
+            - '\pf[ORIN,shocked]Director Orin: ...No. That isn''t mercy, and it isn''t order. You don''t want to save them OR rebuild the Jewel.'
+            - '\pf[ORIN,angry]Director Orin: You''re shattering both of our hands... because you want the throne for yourself!'
+            - '\pf[MILA,panic]Mila: \PN—STOP! Look at me—drop the Plate! That''s NOT the trainer I walked out of Frostwick with!'
+            - '\pf[HARLAN,angry]Champion Harlan: ...Hear me, \PN. Every Warden, every rival, and even Orin himself will stand in your path from tonight on.'
+            - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
+          - - '\pf[HARLAN,shocked]Champion Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
+            - '\pf[HARLAN,sad]Champion Harlan: I thought you were the one who wouldn''t trade Velmora''s voice for a quiet cage...'
+            - '\pf[ORIN,happy]Director Orin: A remarkably wise surrender, \PN. Few challengers recognize the shape of history before it crushes them.'
+            - '\pf[ORIN,neutral]Director Orin: Rise. Seal Zygarde''s cells in brass—the Mandate holds, and Act Four will never need to dawn.'
+            - {script: 'Prismfall.game_over(:GO_RB_ORIN_COMPACT)'}
+          cancel: 0
+        else:
+        - choices: [Pull Champion Harlan clear and retreat, Lower your Poké Balls and kneel to Orin's Mandate]
+          branches:
+          - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
+            - {se: Cries/ZYGARDE}
+            - {wait: 12}
+            - '\pf[HARLAN,shocked]Champion Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
+            - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
+            - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
+            - move:
+                who: RB Orin (Throne)
+                route:
+                - up
+                - up
+                - {opacity: 0}
+                wait: true
+            - '\pf[HARLAN,sad]Champion Harlan: ...Hah. You saved Zygarde''s core, kid. If that dampener had finished its cycle, it would''ve stayed split.'
+            - '\pf[HARLAN,serious]Champion Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
+            - 'Champion Harlan: Take Antumbra Gate B south into Cragholm and Ossaria. Rally the Wardens before he binds all seventeen!'
+            - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
+          - - '\pf[HARLAN,shocked]Champion Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
+            - '\pf[HARLAN,sad]Champion Harlan: I thought you were the one who wouldn''t trade Velmora''s voice for a quiet cage...'
+            - '\pf[ORIN,happy]Director Orin: A remarkably wise surrender, \PN. Few challengers recognize the shape of history before it crushes them.'
+            - '\pf[ORIN,neutral]Director Orin: Rise. Seal Zygarde''s cells in brass—the Mandate holds, and Act Four will never need to dawn.'
+            - {script: 'Prismfall.game_over(:GO_RB_ORIN_COMPACT)'}
+          cancel: 0
       - var: [RB_CH12_STEP, 2]
       - var: [STORY_ACT, 4]
       - var: [STORY_CHAPTER, 13]
@@ -470,43 +654,89 @@ events:
       - '\pf[HARLAN,shocked]Champion Harlan: Zygarde—! No, that dampener''s tearing its cells apart—hold together!!'
       - '\pf[ORIN,neutral]Director Orin: Even the Guardian of Order answers to the full Jewel. Step aside, Harlan—don''t make me break you too.'
       - {script: 'Prismfall::StageTableau.hide'}
-      - 'WARNING: This is the ONLY Point of No Return for the Ruin Route ("The Hollow Jewel"). Seizing the Mind Plate permanently turns every rival, Warden, and Director
-        Orin against you across Acts IV–V!'
-      - choices: [Pull Champion Harlan clear and retreat, Shatter both barriers and SEIZE the Mind Plate, Lower your Poké Balls and kneel to Orin's Mandate]
-        branches:
-        - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
-          - {se: Cries/ZYGARDE}
-          - {wait: 12}
-          - '\pf[HARLAN,shocked]Champion Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
-          - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
-          - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
-          - move:
-              who: RB Orin (Throne)
-              route:
-              - up
-              - up
-              - {opacity: 0}
-              wait: true
-          - '\pf[HARLAN,sad]Champion Harlan: ...Hah. You saved Zygarde''s core, kid. If that dampener had finished its cycle, it would''ve stayed split.'
-          - '\pf[HARLAN,serious]Champion Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
-          - 'Champion Harlan: Take Antumbra Gate B south into Cragholm and Ossaria. Rally the Wardens before he binds all seventeen!'
-          - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
-        - - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
-          - {script: Prismfall.start_ruin_route(true)}
-          - {se: Anim/Psychic}
-          - {wait: 14}
-          - '\pf[HARLAN,shocked]Champion Harlan: \PN—?! What are you DOING?! Drop it—that raw resonance will tear Velmora right down the seam!'
-          - '\pf[ORIN,shocked]Director Orin: ...No. That isn''t mercy, and it isn''t order. You don''t want to save them OR rebuild the Jewel.'
-          - '\pf[ORIN,angry]Director Orin: You''re shattering both of our hands... because you want the throne for yourself!'
-          - '\pf[MILA,panic]Mila: \PN—STOP! Look at me—drop the Plate! That''s NOT the trainer I walked out of Frostwick with!'
-          - '\pf[HARLAN,angry]Champion Harlan: ...Hear me, \PN. Every Warden, every rival, and even Orin himself will stand in your path from tonight on.'
-          - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
-        - - '\pf[HARLAN,shocked]Champion Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
-          - '\pf[HARLAN,sad]Champion Harlan: I thought you were the one who wouldn''t trade Velmora''s voice for a quiet cage...'
-          - '\pf[ORIN,happy]Director Orin: A remarkably wise surrender, \PN. Few challengers recognize the shape of history before it crushes them.'
-          - '\pf[ORIN,neutral]Director Orin: Rise. Seal Zygarde''s cells in brass—the Mandate holds, and Act Four will never need to dawn.'
-          - {script: 'Prismfall.game_over(:GO_RB_ORIN_COMPACT)'}
-        cancel: 0
+      - if: Prismfall::Tipping.tipped?
+        then:
+        - {se: Door close}
+        - Somebody is clapping, slowly, behind one of the mirrors.
+        - '\pf[VEX,smug]Vex: Don''t mind me. I only came to see which one of them you''d pick.'
+        - 'Vex: Two old men, fighting over who gets to keep it. Twelve years of this. Neither of them has looked at you once.'
+        - if: Prismfall::Tipping.took?(:vex_lumen)
+          then: ['\pf[VEX,neutral]Vex: You took the winter money in Lumen. It was written on the envelope.']
+        - if: Prismfall::Tipping.took?(:vex_mirefen)
+          then: ['\pf[VEX,neutral]Vex: You held a nurse at her own door while I emptied the shelves behind her.']
+        - if: Prismfall::Tipping.took?(:vex_cindervault)
+          then: ['\pf[VEX,neutral]Vex: You had a nice dinner while the south gate burned.']
+        - if: Prismfall::Tipping.took?(:vex_verdance)
+          then: ['\pf[VEX,neutral]Vex: You let a boy who waters ferns carry it for you.']
+        - if: Prismfall::Tipping.took?(:vex_skyreach)
+          then: ['\pf[VEX,neutral]Vex: You gave me a woman''s name, and you didn''t make me ask twice.']
+        - if: pf_chose?(:ch8_reids_bridge, :let_cross)
+          then: ['Vex: You stood on a bridge and let your friend walk over to us.']
+        - '\pf[VEX,deadpan]Vex: And every time, you came out the next morning and they cheered.'
+        - 'Vex: You know what that makes you? The only person in this room who''s any good at this.'
+        - '\pf[VEX,smug]Vex: So stop carrying it for other people. Take it.'
+        - choices: [Pull Harlan clear., Take it., Kneel to Orin.]
+          branches:
+          - - '\pf[VEX,deadpan]Vex: ...After all that. Huh.'
+            - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
+            - {se: Cries/ZYGARDE}
+            - {wait: 12}
+            - '\pf[HARLAN,shocked]Champion Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
+            - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
+            - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
+            - move:
+                who: RB Orin (Throne)
+                route:
+                - up
+                - up
+                - {opacity: 0}
+                wait: true
+            - '\pf[HARLAN,sad]Champion Harlan: ...Hah. You saved Zygarde''s core, kid. If that dampener had finished its cycle, it would''ve stayed split.'
+            - '\pf[HARLAN,serious]Champion Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
+            - 'Champion Harlan: Take Antumbra Gate B south into Cragholm and Ossaria. Rally the Wardens before he binds all seventeen!'
+            - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
+          - - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
+            - {script: Prismfall.start_ruin_route(true)}
+            - {se: Anim/Psychic}
+            - {wait: 14}
+            - '\pf[HARLAN,shocked]Champion Harlan: \PN—?! What are you DOING?! Drop it—that raw resonance will tear Velmora right down the seam!'
+            - '\pf[ORIN,shocked]Director Orin: ...No. That isn''t mercy, and it isn''t order. You don''t want to save them OR rebuild the Jewel.'
+            - '\pf[ORIN,angry]Director Orin: You''re shattering both of our hands... because you want the throne for yourself!'
+            - '\pf[MILA,panic]Mila: \PN—STOP! Look at me—drop the Plate! That''s NOT the trainer I walked out of Frostwick with!'
+            - '\pf[HARLAN,angry]Champion Harlan: ...Hear me, \PN. Every Warden, every rival, and even Orin himself will stand in your path from tonight on.'
+            - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
+          - - '\pf[HARLAN,shocked]Champion Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
+            - '\pf[HARLAN,sad]Champion Harlan: I thought you were the one who wouldn''t trade Velmora''s voice for a quiet cage...'
+            - '\pf[ORIN,happy]Director Orin: A remarkably wise surrender, \PN. Few challengers recognize the shape of history before it crushes them.'
+            - '\pf[ORIN,neutral]Director Orin: Rise. Seal Zygarde''s cells in brass—the Mandate holds, and Act Four will never need to dawn.'
+            - {script: 'Prismfall.game_over(:GO_RB_ORIN_COMPACT)'}
+          cancel: 0
+        else:
+        - choices: [Pull Champion Harlan clear and retreat, Lower your Poké Balls and kneel to Orin's Mandate]
+          branches:
+          - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
+            - {se: Cries/ZYGARDE}
+            - {wait: 12}
+            - '\pf[HARLAN,shocked]Champion Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
+            - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
+            - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
+            - move:
+                who: RB Orin (Throne)
+                route:
+                - up
+                - up
+                - {opacity: 0}
+                wait: true
+            - '\pf[HARLAN,sad]Champion Harlan: ...Hah. You saved Zygarde''s core, kid. If that dampener had finished its cycle, it would''ve stayed split.'
+            - '\pf[HARLAN,serious]Champion Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
+            - 'Champion Harlan: Take Antumbra Gate B south into Cragholm and Ossaria. Rally the Wardens before he binds all seventeen!'
+            - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
+          - - '\pf[HARLAN,shocked]Champion Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
+            - '\pf[HARLAN,sad]Champion Harlan: I thought you were the one who wouldn''t trade Velmora''s voice for a quiet cage...'
+            - '\pf[ORIN,happy]Director Orin: A remarkably wise surrender, \PN. Few challengers recognize the shape of history before it crushes them.'
+            - '\pf[ORIN,neutral]Director Orin: Rise. Seal Zygarde''s cells in brass—the Mandate holds, and Act Four will never need to dawn.'
+            - {script: 'Prismfall.game_over(:GO_RB_ORIN_COMPACT)'}
+          cancel: 0
       - var: [RB_CH12_STEP, 2]
       - var: [STORY_ACT, 4]
       - var: [STORY_CHAPTER, 13]

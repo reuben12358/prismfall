@@ -2045,3 +2045,45 @@ events:
     graphic: {sprite: Followers/SUICUNE, dir: down}
     step_anime: true
   story: glass_horizon
+- type: event
+  name: RB Wendell
+  at: [20, 23]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::Tipping.took?(:vex_verdance)
+      then:
+      - selfswitch: [A, true]
+      else:
+      - selfswitch: [D, true]
+    trigger: parallel
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 10]
+    through: true
+  - commands:
+    - if: $game_self_switches[[$game_map.map_id, @event_id, "B"]]
+      then: ['Wendell: It''s all right. I''m good with people, too.']
+      else:
+      - 'Wendell: I water ferns. I was good at it. They said the book doesn''t lie.'
+      - 'Wendell: Warden Juno cried. That was the worst bit. I wish she''d shouted.'
+      - 'Wendell: Do they have ferns up here?'
+      - selfswitch: [B, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 05, dir: down}
+    cond:
+      self: A
+      var: [STORY_CHAPTER, 10]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: D}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 12]
+  story: tipping_point

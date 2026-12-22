@@ -2,7 +2,7 @@
 # The Ruin route in the real engine (Claude, 2026-12-22; story/61-70, mapgen/layouts/story_reboot_ch12..20.py): the walk
 # seizes the Mind Plate at the Veiled Throne and plays Chapters 13-20 as the whole of Velmora's enemy. Loaded by
 # 010_RebootCh1Walk.rb when RB_RUIN=1; replaces the legs of 050 whose road differs.
-#   RB_RUIN=1 RB_ACTS45=1 ACT1_FROM=rb23 RB_PICK="SEIZE the Mind Plate" ACT1_FAST=300 RUN_TIMEOUT=7200 \
+#   RB_RUIN=1 RB_ACTS45=1 ACT1_FROM=rb23 RB_PICK="^Take it" ACT1_FAST=300 RUN_TIMEOUT=7200 \
 #     bash tools/harness/visual/intro/run_intro.sh --capture $PWD/tools/harness/visual/rb_ch1/010_RebootCh1Walk.rb --plan rbch1walk
 # Its saves are kept apart (prismfall_chain/ruin_saves); ACT1_FROM=rb25..rb31 goes on from one of them. RESULT "ruin ChN"
 # counts the fights since the choice.
@@ -20,6 +20,14 @@ end
 class << DemoRun
   def w_ruin_tally(label)
     log("RESULT ruin #{label}: battles so far #{Act1.battles.length - Act1.ruin_battle0.to_i}; #{w_state45}")
+  end
+
+  # the saves are from before the tipping point (Core 079): four of Vex's offers taken puts this one over the line
+  alias ruin_w_rb23 w_rb23
+  def w_rb23
+    Prismfall::Tipping::OFFERS.keys.first(4).each { |k| pf_choose(k, :took) if !Prismfall::Tipping.asked?(k) }
+    log("RESULT TIPPING POINT: weight #{Prismfall::Tipping.weight}, over the line: #{Prismfall::Tipping.tipped?}")
+    ruin_w_rb23
   end
 
   alias ruin_w_rb24 w_rb24

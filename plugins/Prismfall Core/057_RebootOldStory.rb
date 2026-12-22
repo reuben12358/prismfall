@@ -167,7 +167,6 @@ module Prismfall
     WORLD_GAME_OVERS = [
       :GO_CURTAIN_CALL,       # 547 Dame Rosamund
       :GO_FAIR_BARGAIN,       # 440 Lantern-Moth Vendor (GO_FAIR_BARGAIN)
-      :GO_OVERTIME,           # 406 The cage
       :GO_SINKFIELD,          # 628 The Glint on the Sand (GO_SINKFIELD)
       :GO_THE_THRONE,         # 826 The Gilded Throne (GO_THE_THRONE)
     ].freeze

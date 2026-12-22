@@ -7,10 +7,13 @@ for us?"
 The story is Rev 2.1's (`story/61`–`70`, `gemini_recommends/2026-12-15_story-reboot-act1-to-3/PROPOSAL.md` 12.6). The old
 story's route ("Seven Crowns, Zero Light", `story/12`, `43`, `44`) is only on saves begun before 2026-12-22.
 
+> **The story of this route changed the same night: `design/RUIN_OUTLINE.md`.** You get there by a tipping point (Core 079), with
+> Vex's help, and nobody knows it was you until Chapter 15. This file is about the fights, which stay.
+
 ## What happens
 
-You take the Mind Plate at the end of Chapter 12 instead of pulling Harlan clear. From there you take all seventeen
-yourself, and everybody you ever met, Orin included, ends up on the same side against you.
+As built. You take the Mind Plate at the end of Chapter 12 instead of pulling Harlan clear, if you're past the tipping point.
+From there you take all seventeen yourself, and everybody you ever met, Orin included, ends up on the same side against you.
 
 | Ch | What you do | Who tries to stop you |
 |---|---|---|
@@ -112,9 +115,8 @@ The target is twelve hours of its own, and hard in more ways than numbers.
 
 **Mine (fights, quests, rules)**
 1. **Six bosses only this route has,** one a chapter from 13 to 18, each guarding a Plate. Several bars, no catching, and a
-   mechanic that turns your habits against you. First ideas:
+   mechanic that turns your habits against you, never who is on your team. First ideas:
    - one that copies the moves you use most;
-   - one that locks out the Pokémon that has done the most for you;
    - one that remembers how you beat it and changes its answer on the second try.
 2. **The kingdoms fight back.** Wardguard patrols on the roads once you hold ten Plates; the ordinary trainers of a
    kingdom you robbed come back at full strength.
@@ -122,7 +124,7 @@ The target is twelve hours of its own, and hard in more ways than numbers.
 
 **Gemini's (scenes, places, words)**
 1. **A raid for each Plate:** a real place to break into, with its own puzzle. Today you walk up and take it.
-2. **Somebody else's eyes, three times:** Ysolde the night you break the vigil, Mila on the way to Underveil, Harlan before
-   the steps. You play the people who are losing to you.
+2. **Somebody else's eyes, three times:** Tessa after Chapter 14, Mila before the steps, Harlan waking up. You play the people
+   who are losing to you.
 3. **The world notices.** Shops shut, towns empty, old friends don't answer. Today only the prices and the light change.
 4. **About 10,000 more words.** The bones are good. Celestine turning her back without a word is the best beat on the route.

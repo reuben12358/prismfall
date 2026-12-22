@@ -15,7 +15,12 @@
 - [ ] **The Ruin route past Renegade's ten hours** (Reuben, 2026-12-22; `design/RUIN_ROUTE.md`). Done: counted and measured;
   the old story's leftovers off it; the Wardens' last stands on it; nobody holds back (Bosses 134: a rule from the story for
   everybody, Hard teams and Hard's thinking on Standard, four and four in Ch19-20). Next, Claude: six guardian bosses,
-  patrols. **(Gemini)** raids, three playable sections, the world noticing, the lines in Bosses 134 (REVIEW 29).
+  patrols. **(Gemini)** the lines in Bosses 134 (REVIEW 29).
+- [ ] **Ruin's new outline** (Reuben, 2026-12-22; `design/RUIN_OUTLINE.md`). Done: the tipping point (Core 079: five offers from
+  Vex, the five people they hurt, three friends who notice, the gate at the Veiled Throne). **(Gemini)** Chapters 12-16 rewritten
+  so nobody knows, the crew, Tessa's, Mila's and Harlan's playable sections (REVIEW 31). Next, Claude, as scenes land: Vex's
+  and Daro's Ruin fights, the crew beside you, guardians.
+- [x] **Every ending and how to reach it** (Reuben, 2026-12-22): `design/ENDINGS.md`. Overtime off the Ledger's count.
 - [x] **Later characters, fought early** (Reuben, 2026-12-22; `design/EARLY_FACES.md`, Trials 020): six optional fights in
   Ch3, 5, 6, 8, 10 and 11. **(Gemini)** lines, staging, and the off-screen ones (REVIEW 30).
 

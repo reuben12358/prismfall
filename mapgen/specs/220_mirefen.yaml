@@ -2280,3 +2280,90 @@ events:
     move: fixed
     cond: {self: A}
   story: early_faces
+- type: event
+  name: RB Vex offer (Mirefen)
+  at: [39, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - '\pf[VEX,neutral]Vex: Relax. I''m done with the doc''s precious mud. I''m here about the clinic''s back door.'
+    - 'Vex: Ten minutes. He''s down at the docks. The nurse likes you, and you''re standing right where she''d come out.'
+    - '\pf[VEX,smug]Vex: I take three crates. One of them falls in your bag. You know what that stuff costs on the road.'
+    - choices: [Keep her talking., No.]
+      branches:
+      - - {script: 'Prismfall::Tipping.take(:vex_mirefen)'}
+        - You ask the nurse about the gym. She has a lot to say about the gym.
+        - tone: [-255, -255, -255, 0, 12]
+        - {wait: 20}
+        - Behind her, very quietly, a door closes.
+        - tone: [0, 0, 0, 0, 16]
+        - tone: [-255, -255, -255, 0, 12]
+        - {wait: 6}
+        - selfswitch: [A, true]
+        - tone: [0, 0, 0, 0, 16]
+      - - {script: 'Prismfall::Tipping.leave(:vex_mirefen)'}
+        - '\pf[VEX,deadpan]Vex: Fine. It''s a heavy door anyway.'
+        - tone: [-255, -255, -255, 0, 12]
+        - {wait: 6}
+        - selfswitch: [A, true]
+        - tone: [0, 0, 0, 0, 16]
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: VEX, dir: left}
+    cond:
+      var: [RB_CH6_STEP, 3]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 7]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: tipping_point
+- type: event
+  name: RB Lowlight Nurse
+  at: [35, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::Tipping.took?(:vex_lumen)
+      then:
+      - selfswitch: [A, true]
+      else:
+      - selfswitch: [D, true]
+    trigger: parallel
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 6]
+    through: true
+  - commands:
+    - if: $game_self_switches[[$game_map.map_id, @event_id, "B"]]
+      then: ['Lowlight Nurse: It had LOWLIGHT CLINIC written on it. It was the first thing on the pile.']
+      else:
+      - 'Lowlight Nurse: I walked here from Lumen. Somebody told me the doctor gives things away.'
+      - 'Lowlight Nurse: We had enough put by for the winter. It was in the vault. We thought that was the safe place.'
+      - 'Lowlight Nurse: They got their Plate, and then they took forty children''s coats on the way out. Who does that?'
+      - selfswitch: [B, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 16, dir: up}
+    cond:
+      self: A
+      var: [STORY_CHAPTER, 6]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: D}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 8]
+  story: tipping_point

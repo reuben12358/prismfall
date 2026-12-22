@@ -951,4 +951,92 @@ events:
     graphic: {sprite: trainer_ENGINEER, dir: down}
     cond: {self: A}
   story: event_wave
+- type: event
+  name: RB Vex offer (Skyreach)
+  at: [16, 22]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - '\pf[VEX,neutral]Vex: So they''ve got your face on a wall now. Mine''s been up for years. You get used to it.'
+    - 'Vex: Somebody in this town carries letters past the checkpoints. For people like us. In her coat.'
+    - '\pf[VEX,smug]Vex: Give them a name and they''ve got something better to look at than you. I don''t need you to do anything. What''s she called?'
+    - choices: [Tell him., Say nothing.]
+      branches:
+      - - {script: 'Prismfall::Tipping.take(:vex_skyreach)'}
+        - It's only a name. It takes less than a second to say.
+        - '\pf[VEX,neutral]Vex: ...Huh. I figured you''d make me ask twice.'
+        - tone: [-255, -255, -255, 0, 12]
+        - {wait: 6}
+        - selfswitch: [A, true]
+        - tone: [0, 0, 0, 0, 16]
+      - - {script: 'Prismfall::Tipping.leave(:vex_skyreach)'}
+        - '\pf[VEX,deadpan]Vex: Then keep your collar up.'
+        - tone: [-255, -255, -255, 0, 12]
+        - {wait: 6}
+        - selfswitch: [A, true]
+        - tone: [0, 0, 0, 0, 16]
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: VEX, dir: right}
+    cond:
+      var: [RB_CH11_STEP, 2]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 12]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: tipping_point
+- type: event
+  name: RB Roman (notices)
+  at: [24, 22]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::Tipping.count >= 3
+      then:
+      - selfswitch: [A, true]
+      else:
+      - selfswitch: [D, true]
+    trigger: parallel
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 12]
+    through: true
+  - commands:
+    - '\pf[ROMAN,deadpan]Roman: Five Badges ago you were counting coins for Potions.'
+    - 'Roman: I know what a circuit purse pays, and I know what''s on your shelf. I can add.'
+    - '\pf[ROMAN,neutral]Roman: I''m not asking. I just want you to know that I can add.'
+    - tone: [-255, -255, -255, 0, 12]
+    - {wait: 6}
+    - selfswitch: [C, true]
+    - tone: [0, 0, 0, 0, 16]
+    trigger: action
+    move: fixed
+    graphic: {sprite: ROMAN, dir: left}
+    cond:
+      self: A
+      var: [STORY_CHAPTER, 12]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: D}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 13]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: C}
+  story: tipping_point
 raw: data/raw/320.npy

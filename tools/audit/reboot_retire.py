@@ -147,6 +147,11 @@ def scan():
     return retire, kept
 
 
+# maps a reboot save can't walk into: their game overs don't count (Claude, 2026-12-22: with Overtime in the list, the
+# Ledger could never be full)
+SHUT = {406: "Strade Works' engine core: its door, on 405, is the old Chapter 16's and is retired"}
+
+
 def world_game_overs(retire):
     """Old game overs a reboot save can still earn: an event that is not retired, on a page that needs nothing of the
     old story, calls them. The reboot's Ledger counts these beside its own (Core 059)."""
@@ -154,6 +159,7 @@ def world_game_overs(retire):
     out = {}
     for f in sorted(glob.glob(os.path.join(ROOT, 'maps_out', 'Data', 'Map[0-9][0-9][0-9].rxdata'))):
         mid = int(os.path.basename(f)[3:6])
+        if mid in SHUT: continue
         m = M.load_file(f)
         for ev in m.events.values():
             nm = ev.name or ''

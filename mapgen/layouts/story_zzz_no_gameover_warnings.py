@@ -9,8 +9,8 @@ Three of the reboot's chapter layers put a WARNING: box in front of a Game Over:
 
 This layer takes those boxes out of the built events, wherever they are, and is safe to run again (it runs after the
 chapter layers, which write them afresh, until the lines are deleted there: gemini_recommends/REVIEW.md, 2026-12-19).
-The one WARNING: that stays is the Ruin Route's point of no return at the Veiled Throne (349): it locks a route, it
-does not end the game.
+The Ruin Route's WARNING: at the Veiled Throne (349) went on 2026-12-22: story_zzz_tipping_point.py, which puts the
+tipping point in its place.
 
 A game over earned chapters earlier is not a dead save: the game keeps a save per chapter and the Game Over screen
 offers "Go back to a chapter" (plugins/Prismfall Core/056_ChapterSaves.rb).

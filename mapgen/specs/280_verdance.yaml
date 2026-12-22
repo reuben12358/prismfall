@@ -1311,3 +1311,98 @@ events:
     cond:
       var: [STORY_CHAPTER, 9]
   story: puzzle_boxes
+- type: event
+  name: RB Vex offer (Verdance)
+  at: [51, 41]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - '\pf[VEX,smug]Vex: Heard you held the line. They''d let you into any room in this town. Except the strongroom.'
+    - 'Vex: Six numbers. They belong to a boy called Wendell who waters the ferns. The book''ll say it was him.'
+    - '\pf[VEX,neutral]Vex: He won''t know what they''re talking about, and they''ll believe him. Probably. He''s got an honest face.'
+    - choices: [Take the numbers., Leave the boy out of it.]
+      branches:
+      - - {script: 'Prismfall::Tipping.take(:vex_verdance)'}
+        - tone: [-255, -255, -255, 0, 12]
+        - {wait: 20}
+        - The door opens on the first try. The book beside it fills itself in.
+        - WENDELL. 11:40.
+        - tone: [0, 0, 0, 0, 16]
+        - tone: [-255, -255, -255, 0, 12]
+        - {wait: 6}
+        - selfswitch: [A, true]
+        - tone: [0, 0, 0, 0, 16]
+      - - {script: 'Prismfall::Tipping.leave(:vex_verdance)'}
+        - '\pf[VEX,deadpan]Vex: It''s always somebody, kid. You just don''t usually hear the name.'
+        - tone: [-255, -255, -255, 0, 12]
+        - {wait: 6}
+        - selfswitch: [A, true]
+        - tone: [0, 0, 0, 0, 16]
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: VEX, dir: down}
+    cond:
+      var: [RB_CH9_STEP, 2]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 10]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: tipping_point
+- type: event
+  name: RB Juno (notices)
+  at: [48, 45]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::Tipping.count >= 3
+      then:
+      - selfswitch: [A, true]
+      else:
+      - selfswitch: [D, true]
+    trigger: parallel
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 10]
+    through: true
+  - commands:
+    - '\pf[JUNO,sad]Juno: Are you sleeping?'
+    - 'Juno: You keep looking like you''re about to say something, and then you don''t.'
+    - '\pf[JUNO,neutral]Juno: You could just tell me. Whatever it is. I''d much rather hear it from you.'
+    - choices: [I'm fine.]
+      branches:
+      - ['\pf[JUNO,happy]Juno: Okay.', '\pf[JUNO,neutral]Juno: ...Okay. I believe you.']
+      cancel: 0
+    - tone: [-255, -255, -255, 0, 12]
+    - {wait: 6}
+    - selfswitch: [C, true]
+    - tone: [0, 0, 0, 0, 16]
+    trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: down}
+    cond:
+      self: A
+      var: [STORY_CHAPTER, 10]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: D}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 11]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: C}
+  story: tipping_point

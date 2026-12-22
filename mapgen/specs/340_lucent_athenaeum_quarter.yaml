@@ -714,4 +714,46 @@ events:
     graphic: {sprite: Followers/MEW, dir: down}
     step_anime: true
   story: glass_horizon
+- type: event
+  name: RB Courier's Girl
+  at: [25, 32]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::Tipping.took?(:vex_skyreach)
+      then:
+      - selfswitch: [A, true]
+      else:
+      - selfswitch: [D, true]
+    trigger: parallel
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 12]
+    through: true
+  - commands:
+    - if: $game_self_switches[[$game_map.map_id, @event_id, "B"]]
+      then: ['Courier''s Girl: I''m not worried. I''m just standing here.']
+      else:
+      - 'Courier''s Girl: Are you from the Gale Post? My mum does the north route. She''s four days late.'
+      - 'Courier''s Girl: She''s never late. She says people are waiting, so you can''t be.'
+      - 'Courier''s Girl: If you see her, tell her I''ve been doing the lamps.'
+      - selfswitch: [B, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 03, dir: down}
+    cond:
+      self: A
+      var: [STORY_CHAPTER, 12]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: D}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: tipping_point
 raw: data/raw/340.npy

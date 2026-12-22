@@ -1140,3 +1140,91 @@ events:
     move: fixed
     cond: {self: A}
   story: early_faces
+- type: event
+  name: RB Woman with a Blanket
+  at: [14, 11]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::Tipping.took?(:vex_cindervault)
+      then:
+      - selfswitch: [A, true]
+      else:
+      - selfswitch: [D, true]
+    trigger: parallel
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 8]
+    through: true
+  - commands:
+    - if: $game_self_switches[[$game_map.map_id, @event_id, "B"]]
+      then: ['Woman with a Blanket: It''s cold, isn''t it, for somewhere underground.']
+      else:
+      - 'Woman with a Blanket: We''re from the lodgings by the south gate. In Cindervault. The ones that aren''t there now.'
+      - 'Woman with a Blanket: Nobody died. People keep saying that to me.'
+      - 'Woman with a Blanket: The watch say the road was empty. Somebody usually walks it. That night nobody did.'
+      - selfswitch: [B, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 19, dir: down}
+    cond:
+      self: A
+      var: [STORY_CHAPTER, 8]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: D}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 10]
+  story: tipping_point
+- type: event
+  name: RB Tessa (notices)
+  at: [18, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::Tipping.count >= 2
+      then:
+      - selfswitch: [A, true]
+      else:
+      - selfswitch: [D, true]
+    trigger: parallel
+    move: fixed
+    cond:
+      var: [RB_CH8_STEP, 1]
+    through: true
+  - commands:
+    - She closes her notebook when she sees you.
+    - '\pf[TESSA,neutral]Tessa: Nothing. Just notes.'
+    - '\pf[TESSA,deadpan]Tessa: You''ve got new things. No, they''re nice. I was only wondering where you shop.'
+    - tone: [-255, -255, -255, 0, 12]
+    - {wait: 6}
+    - selfswitch: [C, true]
+    - tone: [0, 0, 0, 0, 16]
+    trigger: action
+    move: fixed
+    graphic: {sprite: TESSA, dir: right}
+    cond:
+      self: A
+      var: [RB_CH8_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: D}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 9]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: C}
+  story: tipping_point

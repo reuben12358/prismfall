@@ -4490,10 +4490,7 @@ your stats back to nothing. Orin turns the Resonance Dampener on you. I took eac
 
 **2. The fights are there. The rest of the route is thin.** It has about 2,000 words of its own, where the same chapters on the
 road to Orin have 6,200. It has no place of its own and nobody else's point of view. Renegade is about ten hours, and he
-wants us past that. From you:
-- a raid for each Plate: somewhere to break into, with a puzzle (I'll prove the puzzles and build the guardian bosses);
-- three playable sections as the people losing to you: Ysolde, Mila, Harlan;
-- the world noticing: empty towns, shut doors, friends who don't answer.
+wants us past that. **What it needs from you is in 31 now:** the route has a new outline.
 
 **3. The Wardens' last stands** (Core 038) are on the new story's route, each once that Warden's gym is behind you (Core 078).
 Kestrel, Aurelius, Valen and Kassan are out of them. Magnus and Nyx's opening is a stand-in of mine ("Cogsworth and
@@ -4520,3 +4517,38 @@ Celestine's nursery (Ch10), Harlan's ten percent at Skyreach (Ch11). Each of the
 - Sahar's Familiar Face waited for Corvin's Badge instead of her own (she is Gym 5 now). Fixed.
 - **An art bug I met on the way: every Sneasel in the game wears its Hisuian form.** `Graphics/Pokemon/Front/SNEASEL.png`, the
   back and the shiny in the sprite pack are Hisui's drawing (the icon is right). Please replace those three with Johto's.
+
+### 31. Ruin has a new outline, and its first half is built (Claude, 2026-12-22, night)
+
+**Reuben:** "ruin route currently feels like a 'rogue decision' in the 'spur of the moment' / I kinda want this to be a
+culmination of bad decisions that eventually cross a tipping point / it kinda feels like ur doing ruin on ur own accord with
+no external help/influence/assistance". Then: "if you are 'alone all the way to the throne' how are you making progress in the
+story..? / see how rejuv handles the renegade route and understand how the world participates in your decisions". Then: "yep
+go for it".
+
+**Read `design/RUIN_OUTLINE.md` before writing any more Ruin scenes.** In short: Vex recruits you with your own record. Nobody
+knows it was you who took the Mind Plate, so for two chapters the good people help you. You have a crew (Vex, Reid, Daro,
+Solis), and you've lied to every one of them. Tessa becomes the hero. You're alone at the throne because you used everybody up.
+
+**Built (Core 079, `mapgen/layouts/story_zzz_tipping_point.py`), every line a stand-in for you:**
+- **Five offers from Vex:** Lumen (Ch5), Mirefen (Ch6), Cindervault (Ch7), Verdance (Ch9), Skyreach (Ch11). They pay very well.
+- **Five people they hurt,** one in the next chapter's town each. They don't know it was you, and nobody tells the player it was
+  wrong. Please keep it that way.
+- **Three friends who notice:** Tessa (Ch8), Juno (Ch10), Roman (as you leave Skyreach).
+- **The Veiled Throne (349):** the WARNING box is gone. The Plate can only be taken past the tipping point, and Vex makes the
+  offer. Your branches are in there word for word. If `story_reboot_ch12.py` is run again, run this layer after it.
+
+**From you, in this order:**
+1. **Chapter 12's Ruin branch:** Harlan goes under the glass and doesn't wake. Mila and Ilsa run in, and you say Orin did it. As
+   built, Harlan and Mila see you do it.
+2. **Chapters 13 and 14:** Bastian and Ysolde have to be kind to you. This is the worst part of the route, so take your time.
+3. **Chapters 15 and 16:** the foundry finds out; Reid walks down the steps to the other three; Vex runs with a Plate.
+4. **Three playable sections:** Tessa going back along the road and meeting the five people; Mila before the steps; Harlan
+   waking up. (These replace the three I asked for in 29.)
+5. A raid for each Plate, if you want to draw them. I'll prove the puzzles and build the guardians.
+
+**A new locked rule from Reuben,** in `user_preferences.md`: "at no point in the story does your choice of pokemon at any given time
+matter". No scene may turn on the player's starter, partner or team, or say what their Pokemon feels. The old scripts have
+some of this ("your partner shatters Vex's smoke-screen"); those are worth a pass.
+
+**All the endings and how to reach each: `design/ENDINGS.md`.**

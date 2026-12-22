@@ -1564,3 +1564,50 @@ events:
     commands:
     - {script: 'pf_guild_roost_station("Lumen City", 300)'}
   story: field_help_stations
+- type: event
+  name: RB Vex offer (Lumen)
+  at: [24, 37]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - '\pf[VEX,smug]Vex: Easy, rookie. I''m off the clock. So are you, by the look of it.'
+    - 'Vex: Funny thing about the other night. We took one thing out of that vault. One. And we left the door open.'
+    - '\pf[VEX,neutral]Vex: There''s a drawer in there with money in it. Nobody''s counted it yet. When they do, they''ll say it was me.'
+    - 'Vex: So it''s gone either way. Only question is whether it buys you something decent for the road.'
+    - choices: [Go back for it., Leave it.]
+      branches:
+      - - {script: 'Prismfall::Tipping.take(:vex_lumen)'}
+        - tone: [-255, -255, -255, 0, 12]
+        - {wait: 20}
+        - You're in and out in four minutes. Nobody looks at you twice. You're the one who fought for the vault.
+        - There's an envelope on top with something written on it. You don't stop to read it.
+        - tone: [0, 0, 0, 0, 16]
+        - '\pf[VEX,smug]Vex: See? Sky''s still up there.'
+        - tone: [-255, -255, -255, 0, 12]
+        - {wait: 6}
+        - selfswitch: [A, true]
+        - tone: [0, 0, 0, 0, 16]
+      - - {script: 'Prismfall::Tipping.leave(:vex_lumen)'}
+        - '\pf[VEX,deadpan]Vex: Suit yourself. Somebody''ll have it by lunch.'
+        - tone: [-255, -255, -255, 0, 12]
+        - {wait: 6}
+        - selfswitch: [A, true]
+        - tone: [0, 0, 0, 0, 16]
+      cancel: 1
+    trigger: action
+    move: fixed
+    graphic: {sprite: VEX, dir: up}
+    cond:
+      var: [STORY_CHAPTER, 5]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 6]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: tipping_point
