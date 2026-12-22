@@ -23,8 +23,8 @@
 # gives that for real), two berries from each berry plant, and one of each held item its Marts sell when the money
 # is spare (three times the price). Before each battle every Pokemon without an item gets the best it has: a Life
 # Orb, Leftovers, Expert Belt, Assault Vest or a Choice item (no status move), Focus Sash, its STAB type booster,
-# Shell Bell, a berry. Each TM (used up when taught, FieldUse = TR) goes to the highest-level member that can learn
-# it, when the move is stronger than its weakest.
+# Shell Bell, a berry. Each TM goes to every member, highest level first, that can learn it and is stronger for it
+# (TMs are reusable, Core 067; a single-use one would go to the first only).
 # When it loses a fight the story does not let it lose: it is healed (the blackout), pays the blackout's money,
 # trains on the last grass it saw (RB_GRIND real wild battles) and tries again; after RB_TRIES losses the fight is
 # marked a WALL and passed, so the rest of the act can still be measured.
@@ -335,14 +335,17 @@ module RealRun
         d = mv && GameData::Move.try_get(mv)
         next if !d || d.category == 2 || d.power.to_i <= 1
         next if GameData::Item.get(tm).is_HM?
-        pk = team.find do |p|
-          next false if !p.compatible_with_move?(d.id) || p.hasMove?(d.id)
-          p.numMoves < 4 || forget_index(p, d.id) >= 0
+        used_up = GameData::Item.get(tm).consumed_after_use?
+        team.each do |pk|
+          next if !pk.compatible_with_move?(d.id) || pk.hasMove?(d.id)
+          next if pk.numMoves >= 4 && forget_index(pk, d.id) < 0
+          if pk.numMoves < 4 then pk.learn_move(d.id) else pk.moves[forget_index(pk, d.id)] = Pokemon::Move.new(d.id) end
+          note("kit_tm", :tm => tm.to_s, :to => pk.species.to_s)
+          if used_up
+            $bag.remove(tm)
+            break
+          end
         end
-        next if !pk
-        if pk.numMoves < 4 then pk.learn_move(d.id) else pk.moves[forget_index(pk, d.id)] = Pokemon::Move.new(d.id) end
-        $bag.remove(tm) if GameData::Item.get(tm).consumed_after_use?
-        note("kit_tm", :tm => tm.to_s, :to => pk.species.to_s)
       end
       team.each do |pk|
         next if pk.item_id

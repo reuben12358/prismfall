@@ -3,7 +3,7 @@
 #   PRISM_RUN_DIR=<private run copy> ruby tools/audit/road_kit.rb [--write]
 #
 # What a reboot save can have in its Bag by each chapter's end: from the built maps, item balls (pbItemBall), items
-# given (pbReceiveItem: gifts, rewards, the gyms' TMs; pf_mega_stone / pf_z_crystal), and the Poke Marts' stock
+# given (pbReceiveItem and the maps' pfm_item: gifts, rewards, the gyms' TMs; pf_mega_stone / pf_z_crystal), the Marts' stock
 # (pbPokemonMart), and the berry plants (pbPickBerry, they grow back); and from the data, the side quests' rewards
 # (every outcome's, and the items their scenes hand over), the Trials' rank rewards (at the soonest chapter a rank's
 # points can be paid), the puzzle boxes' rewards and the gift Pokemon's held items (all optional: "all" only). The Mega Ring and
@@ -170,8 +170,10 @@ Dir[File.join(ROOT, "maps_out", "Data", "Map[0-9][0-9][0-9].rxdata")].sort.each 
         scripts << [str.dup, [ch_stack.last[1], 20].min]
       end
       scripts.each do |str, ch|
+        gate = cond_ch(str)                      # a gate inside the script itself ("if $player.badge_count >= 16")
+        ch = [[ch, gate].max, 20].min if gate
         road = road?(mid, ch, maps)
-        str.scan(/(pbItemBall|pbReceiveItem|pf_mega_stone|pf_z_crystal)\(\s*:(\w+)(?:\s*,\s*(\d+))?/) do |call, id, n|
+        str.scan(/(pbItemBall|pbReceiveItem|pfm_item|pf_mega_stone|pf_z_crystal)\(\s*:(\w+)(?:\s*,\s*(\d+))?/) do |call, id, n|
           k, v = classify(id.to_sym)
           next if !k
           how = call == "pbItemBall" ? " (item ball)" : ""

@@ -169,6 +169,19 @@ events:
     move: fixed
     commands: ['Ice-Climber Halvor: We test pitons along the east curtain of the Icewall every morning before the sun hits it.', 'Ice-Climber Halvor: Once you''ve
         got Warden Anja''s Sounding Badge, ask around the wall — a good Rock Climb harness gets you down sheer faces as cleanly as up.']
+  - cond: {switch: 195}
+    commands:
+    - if: $player.badge_count >= 10
+      then:
+      - 'Ice-Climber Halvor: We''re climbing down today, not up. Same rope.'
+      - {script: 'pbReceiveItem(:TM100)'}
+      - selfswitch: [A, true]
+      else: ['Ice-Climber Halvor: We test pitons along the east curtain of the Icewall every morning before the sun hits it.', 'Ice-Climber Halvor: Once you''ve got
+          Warden Anja''s Sounding Badge, ask around the wall — a good Rock Climb harness gets you down sheer faces as cleanly as up.']
+    graphic: {sprite: NPC 18, dir: up}
+    move: fixed
+    trigger: action
+    story: licences
   - commands:
     - 'Ice-Climber Halvor: We''re climbing down today, not up. Same rope.'
     - {script: 'pbReceiveItem(:TM100)'}

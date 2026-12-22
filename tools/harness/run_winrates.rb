@@ -447,8 +447,8 @@ module WR
     offsets = f[:offsets] || [1, 1, 2, 2, 3]   # starter at the cap; the rest a little behind it
     catches.each_with_index { |sp, i| list << [sp, f[:cap] - (PREP ? 0 : offsets[i % offsets.size])] }   # prepared = grinded to the cap
     party = list.map { |sp, lv| mon(sp, lv, rng, f[:pool]) }
-    if Kit.game?   # the game's TMs by then (Kit): each attack a member can learn replaces its weakest when stronger;
-      # a TM is used up when taught, so each copy goes to one member
+    if Kit.game?   # the game's TMs by then (Kit): each attack a member can learn replaces its weakest when stronger
+      # (TMs are reusable; the purse would ration them if they were single-use)
       purse = Kit::Purse.new(f[:badges].to_i, PREP, true)
       Kit.tms(f[:badges].to_i, PREP).map { |m| GameData::Move.get(m) }.select { |d| d.power.to_i > 1 && d.category != 2 }
          .sort_by { |d| -d.power }.each do |d|

@@ -25,8 +25,7 @@
 #   by role; from the Ring (PrismfallMega::RING_BADGES) one Mega (the best member with a stone out by then) and one Z-crystal.
 # 2026-12-22: the TMs, held items, stones and crystals are now the game's own by then (tools/harness/kit.rb, from
 #   tools/audit/road_kit.rb over the built maps and the quest data): a typical team takes the road's, a prepared one
-#   everything a save can reach. A TM is used up when taught (the base's TMs are FieldUse = TR, as in Scarlet and
-#   Violet), so each copy goes to one team member (a mart's to as many as want it). Several assumed above come later or not at all (no Sitrus Berry anywhere, Leftovers
+#   everything a save can reach. TMs are reusable (Core 067): once found, every member that can learn one may. Several assumed above come later or not at all (no Sitrus Berry anywhere, Leftovers
 #   on the road only in Crownhaven, a Life Orb in Chapter 17); others sooner. PRISM_KIT=assumed: the lists above.
 #===============================================================================
 load File.join(HARNESS_DIR, "kit.rb")
@@ -207,7 +206,7 @@ module WR4
   def self.pick_moves(pk, b, prepared, foe, double, rng, fmods = {})
     sd = pk.species_data
     learned = sd.moves.select { |lv, _m| lv <= pk.level }.map { |_lv, m| m }
-    # a TM the game gave is used up when taught (Kit): a copy already taught to a teammate is gone
+    # a TM the game gave (Kit): reusable, so the purse never runs out of one; were TMs single-use, a copy taught is gone
     pool = (learned + tms(b, prepared).select { |m| pk.compatible_with_move?(m) && (!@tm_purse || @tm_purse.has?(m)) }).uniq - HM_ONLY
     attacks = pool.select { |m| move_power(m) > 0 }
     chosen = []

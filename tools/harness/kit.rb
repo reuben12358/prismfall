@@ -60,11 +60,22 @@ module Kit
     return @held[[b, prepared]] ||= count(b, prepared, "held")
   end
 
-  # The TMs by then (their moves). TMs here are used up when taught (FieldUse = TR, as in Scarlet and Violet), so
-  # tm_copies says how many times each can be taught; tms is the list.
+  # The TMs by then (their moves), and how many times each can be taught. TMs are reusable (Core 067, Reuben
+  # 2026-12-22: the base's are FieldUse = TR, used up when taught): once found, as often as wanted. If the game's
+  # TMs were ever single-use again, each copy found would teach once.
   def self.tm_copies(b, prepared)
     @tmc ||= {}
-    return @tmc[[b, prepared]] ||= count(b, prepared, "tm")
+    return @tmc[[b, prepared]] ||= begin
+      c = count(b, prepared, "tm")
+      c.transform_values! { 99 } if reusable_tms?
+      c
+    end
+  end
+
+  def self.reusable_tms?
+    return @reusable if !@reusable.nil?
+    it = GameData::Item.try_get(:TM01)
+    return (@reusable = it ? !it.consumed_after_use? : true)
   end
 
   def self.tms(b, prepared); return tm_copies(b, prepared).keys; end
