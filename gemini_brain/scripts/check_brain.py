@@ -232,6 +232,8 @@ def run_check(wt_path: Path) -> int:
         gtext = ROOT_GEMINI_MD.read_text(encoding="utf-8")
         if "## Work Efficiently" not in gtext or "Every turn re-sends the whole conversation" not in gtext:
             errors.append("Root GEMINI.md missing verbatim v2.35 Work Efficiently rule")
+        if "## Uncompromising Craft, Authentic Research & Honest Pushback" not in gtext:
+            errors.append("Root GEMINI.md missing Uncompromising Craft, Authentic Research & Honest Pushback startup rule")
 
     if not HANDOFF_FILE.exists():
         errors.append(f"Missing handoff file: {HANDOFF_FILE}")
