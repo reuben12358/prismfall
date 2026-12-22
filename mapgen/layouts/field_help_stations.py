@@ -7,7 +7,7 @@ and Gale Post Corviknight flights before Fly (Badge 8), using Claude's
 068_FieldHelp.rb hire helpers via 073_FieldHelp_Guilds.rb:
 
   Coastal Bog-Ferrymen Charter Slips (pf_guild_ferry_station):
-    - 100 Ferrow's Landing              @ (34, 46)  -> Saltmere / Ebbmouth / Mirefen
+    - 100 Ferrow's Landing              @ (40, 46)  -> Saltmere / Ebbmouth / Mirefen
     - 146 Saltmere Harbour & Breakwater @ (82, 40)  -> Ferrow / Ebbmouth / Mirefen
     - 160 Ebbmouth                      @ (27, 42)  -> Ferrow / Saltmere / Mirefen
     - 220 Mirefen                       @ (12, 35)  -> Ebbmouth / Saltmere / Ferrow
@@ -49,7 +49,7 @@ def _station_event(name, at, sprite, direction, script):
 STATIONS = [
     # Coastal Ferry Slips (before Surf)
     ('100_ferrows_landing.yaml', 100, _station_event(
-        'RB Guild Ferryman (Pier)', (34, 46), 'trainer_SAILOR', 'down',
+        'RB Guild Ferryman (Pier)', (40, 46), 'trainer_SAILOR', 'down',
         'pf_guild_ferry_station(:FERROW)'
     )),
     ('146_saltmere_harbour.yaml', 146, _station_event(

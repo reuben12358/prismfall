@@ -39,9 +39,13 @@ pack's (Core 071), word for word.
 
 ## What is left to place
 
-Seventeen sections already play from spots the maps have, because those events use the Registry cards' `pf_trial_talk`
-keys. They're marked **Plays already**: put a staged event with `pf_glass` where you'd rather have it, and the old spot
-steps aside by itself once the section is over. The others need one event each.
+- **Placed:** the twenty sections with a Quorum fight. Gemini's events (`mapgen/layouts/quorum_encounters.py`) call
+  `pf_quorum_fight(n)`, which plays the whole section. The villain stands there from the section's turn until they lose.
+- **Plays already:** sections that run from spots the maps have, because those events use the Registry cards'
+  `pf_trial_talk` keys. Put a staged event with `pf_glass` where you'd rather have it; the old spot steps aside by itself
+  once the section is over.
+- **To place, one event each:** 1.1, 1.2, 1.4, 1.6, 2.5, 3.6, 4.1, 4.3, 5.1, 5.3, 5.4, 6.1, 6.3, 7.1, 7.4, 7.5, 7.7, 8.1, 9.1, 9.2, 9.3, 9.5, 9.6. A legend in its own place is a `pf_glass_legend` event; the
+  Eon pair and Manaphy have theirs on 900 and 901.
 
 Road trainers are ordinary trainers: `TrainerBattle.start(:CLASS, "Name", 62)`, with the field from the table in Trials 146
 (`setBattleRule("field", :X)`), and `setBattleRule("double")` where it says double.
@@ -52,9 +56,9 @@ Road trainers are ordinary trainers: `TrainerBattle.start(:CLASS, "Name", 62)`, 
 |---|---|---|---|
 | 1.1 Opening Night at Crownhaven Opera | `pf_glass(1, 1)`, 491 Temple-Arena of the Blessing - Altar Stage (Meloetta) |  | Mireille (`:OCTAVE_SINGER`, 491); Seraphine (`:BEAUTY`, 491) |
 | 1.2 The Three Border Stones | `pf_glass(1, 2)`, 520 The Ferrymen's Mile | `:PG_OKIDOGI` Elowen's north border stone; `:PG_MUNKIDORI` Elowen's east border stone; `:PG_FEZANDIPITI` Elowen's south border stone | Cedric (`:POKEMONRANGER_M`, 524); Linnea (`:POKEMONRANGER_F`, 527); Briar (`:AROMALADY`, 540) |
-| 1.3 The Bride Tree | **Plays already** from `PG_BRIDE_TREE_OGRE`. `pf_glass(1, 3)`, 708 The Bride Grove (Quorum #1; Ogerpon) |  |  |
+| 1.3 The Bride Tree | **Placed** (`quorum_encounters.py`). `pf_glass(1, 3)`, 708 The Bride Grove (Quorum #1; Ogerpon) |  |  |
 | 1.4 The Bitter Mochi Seal | `pf_glass(1, 4)`, 423 Underveil - Moon Market (Pecharunt) |  | Kovacs (`:MOON_BROKER`, 420); Cinder (`:LAMP_RUNNER`, 844) |
-| 1.5 Crossing to Breakwater Reach | `pf_glass(1, 5)`, 970 Breakwater Reach (Quorum #2) |  | Torvald (`:SAILOR`, 970); Brigg (`:HARPOONER`, 970); Varro (`:DIRECTORATE_RECON`, 970) |
+| 1.5 Crossing to Breakwater Reach | **Placed** (`quorum_encounters.py`). `pf_glass(1, 5)`, 970 Breakwater Reach (Quorum #2) |  | Torvald (`:SAILOR`, 970); Brigg (`:HARPOONER`, 970); Varro (`:DIRECTORATE_RECON`, 970) |
 | 1.6 Larch's Registry Annex | `pf_glass(1, 6)`, 970 Breakwater Reach |  |  |
 
 ### Episode 2: Braille & Mirrors
@@ -62,21 +66,21 @@ Road trainers are ordinary trainers: `TrainerBattle.start(:CLASS, "Name", 62)`, 
 | Section | Main call, on map | Legends in their own places (`pf_glass_legend`) | Road trainers (version 62) |
 |---|---|---|---|
 | 2.1 Stonesleep Awakening | **Plays already** from `PG_REGI_ROCK`. `pf_glass(2, 1)`, 788 Stonesleep (Regirock) |  | Cassel (`:RUINMANIAC`, 788); Nerea (`:PSYCHIC_F`, 788); Orson (`:HIKER`, 788) |
-| 2.2 Calista in the Vaults | `pf_glass(2, 2)`, 308 Whalebone Keep - Ice Vault (Quorum #3) | `:PG_REGICE` the Whalebone Vault; `:PG_REGISTEEL` the Cogsworth core | Henrik (`:ENGINEER`, 308); Dr. Valeska (`:SCIENTIST`, 240) |
+| 2.2 Calista in the Vaults | **Placed** (`quorum_encounters.py`). `pf_glass(2, 2)`, 308 Whalebone Keep - Ice Vault (Quorum #3) | `:PG_REGICE` the Whalebone Vault; `:PG_REGISTEEL` the Cogsworth core | Henrik (`:ENGINEER`, 308); Dr. Valeska (`:SCIENTIST`, 240) |
 | 2.3 Lightning & Fang | **Plays already** from `PG_REGI_GIGAS`. `pf_glass(2, 3)`, 788 Stonesleep (Regigigas) | `:PG_REGIELEKI` the Static Tunnels, the electromagnet chamber; `:PG_REGIDRAGO` the Wyrmscar, the dragon-fang chamber | Voltair (`:ROCKER`, 606); Draven (`:WYRM_RIDER`, 864) |
 | 2.4 The Three Mirror Lakes | **Plays already** from `PG_DASK_ILSA`. `pf_glass(2, 4)`, 742 Mirror Mere | `:PG_UXIE` Mirror Mere (Lucent); `:PG_MESPRIT` Lake Rime; `:PG_AZELF` Lake Sallow |  |
 | 2.5 Shatterglass Causeway | `pf_glass(2, 5)`, 971 Shatterglass Causeway |  | Caelum (`:COOLTRAINER_M`, 971); Freya (`:COOLTRAINER_F`, 971); Halcyon (`:BIRDKEEPER`, 971); Mercer (`:DIRECTORATE_RECON`, 971) |
-| 2.6 The Glass Duel | `pf_glass(2, 6)`, 971 Shatterglass Causeway (Quorum #4) |  |  |
+| 2.6 The Glass Duel | **Placed** (`quorum_encounters.py`). `pf_glass(2, 6)`, 971 Shatterglass Causeway (Quorum #4) |  |  |
 
 ### Episode 3: Null & Iron Scrolls
 
 | Section | Main call, on map | Legends in their own places (`pf_glass_legend`) | Road trainers (version 62) |
 |---|---|---|---|
 | 3.1 The Black Site Cradle | **Plays already** from `PG_BLACK_SITE_DOOR`, `PG_NULL_CRADLE`. `pf_glass(3, 1)`, 699 Meridian Black Site (gift: Type: Null) |  | Unit-09 (`:GILDER_AUTOMATON`, 699); Dr. Kovács (`:SCIENTIST`, 699); Tarrant (`:ENGINEER`, 699) |
-| 3.2 Prototype Bay Breach | **Plays already** from `PG_NULL_ARCHIVE`. `pf_glass(3, 2)`, 699 Meridian Black Site (Quorum #5; Genesect) |  |  |
+| 3.2 Prototype Bay Breach | **Placed** (`quorum_encounters.py`). `pf_glass(3, 2)`, 699 Meridian Black Site (Quorum #5; Genesect) |  |  |
 | 3.3 The Five-Round Iron Pit | **Plays already** from `PG_KAITO_PIT`. `pf_glass(3, 3)`, 263 The Iron Pit (gift: Kubfu; rounds) |  | none to place: the call runs the rounds |
 | 3.4 The Three Swords of Justice | **Plays already** from `PG_KAITO_PIT`. `pf_glass(3, 4)`, 263 The Iron Pit | `:PG_ROAM_COBALION` the shafts above the Iron Pit; `:PG_ROAM_TERRAKION` the Long Drop; `:PG_ROAM_VIRIZION` the Royal Chase | Goro (`:BLACKBELT`, 263); Ivo (`:THORNGUARD`, 566) |
-| 3.5 Iron Pit Archive Defence | **Plays already** from `PG_KAITO_PIT`. `pf_glass(3, 5)`, 263 The Iron Pit (Quorum #6) |  | Kragg (`:FOREMAN`, 263); Bram (`:DIRECTORATE_RECON`, 263) |
+| 3.5 Iron Pit Archive Defence | **Placed** (`quorum_encounters.py`). `pf_glass(3, 5)`, 263 The Iron Pit (Quorum #6) |  | Kragg (`:FOREMAN`, 263); Bram (`:DIRECTORATE_RECON`, 263) |
 | 3.6 Bastion Recon | `pf_glass(3, 6)`, 973 Driftwood Bastion |  |  |
 
 ### Episode 4: Wings Over Hallow Strait
@@ -84,21 +88,21 @@ Road trainers are ordinary trainers: `TrainerBattle.start(:CLASS, "Name", 62)`, 
 | Section | Main call, on map | Legends in their own places (`pf_glass_legend`) | Road trainers (version 62) |
 |---|---|---|---|
 | 4.1 The Three Winged Gales | `pf_glass(4, 1)`, 900 Hallow Strait | `:PG_ROAM_ARTICUNO` the Hoarwood; `:PG_ROAM_ZAPDOS` the Stormfront; `:PG_ROAM_MOLTRES` the Cinderhorn | Svala (`:BIRDKEEPER`, 701); Torin (`:POKEMONRANGER_M`, 746); Darion (`:ASHKAAR_EMBER_RIDER`, 664) |
-| 4.2 Boarding the Siphon Barge | `pf_glass(4, 2)`, 900 Hallow Strait (Quorum #7) |  | Cormac (`:SAILOR`, 900); Driskell (`:HARPOONER`, 900) |
+| 4.2 Boarding the Siphon Barge | **Placed** (`quorum_encounters.py`). `pf_glass(4, 2)`, 900 Hallow Strait (Quorum #7) |  | Cormac (`:SAILOR`, 900); Driskell (`:HARPOONER`, 900) |
 | 4.3 Tide-Vault Shoals | `pf_glass(4, 3)`, 972 Tide-Vault Shoals | `:PG_ROAM_LATIAS` the Hallow Strait; `:PG_ROAM_LATIOS` the Hallow Strait; `:PG_ROAM_MANAPHY` the Hallow Strait seabed | Pelagios (`:SWIMMER_M`, 972); Ondine (`:SWIMMER_F`, 972); Ahab (`:FISHERMAN`, 972); Marina (`:COOLTRAINER_F`, 972); Vespera (`:DIRECTORATE_RECON`, 972) |
-| 4.4 Reef Ambush | `pf_glass(4, 4)`, 972 Tide-Vault Shoals (Quorum #8) |  |  |
+| 4.4 Reef Ambush | **Placed** (`quorum_encounters.py`). `pf_glass(4, 4)`, 972 Tide-Vault Shoals (Quorum #8) |  |  |
 | 4.5 The Four Island Guardians | **Plays already** from `TRIAL_PG_TAPUS`. `pf_glass(4, 5)`, 905 Shardfall Isles | `:PG_TAPUKOKO` Shardfall East Monolith; `:PG_TAPULELE` Shardfall North Monolith; `:PG_TAPUBULU` Shardfall South Monolith; `:PG_TAPUFINI` Shardfall West Monolith |  |
-| 4.6 Storm Over Shardfall | `pf_glass(4, 6)`, 905 Shardfall Isles (Quorum #9) |  |  |
+| 4.6 Storm Over Shardfall | **Placed** (`quorum_encounters.py`). `pf_glass(4, 6)`, 905 Shardfall Isles (Quorum #9) |  |  |
 
 ### Episode 5: Canopy & Moon
 
 | Section | Main call, on map | Legends in their own places (`pf_glass_legend`) | Road trainers (version 62) |
 |---|---|---|---|
 | 5.1 Vane Hall & The Dreaming Quarter | `pf_glass(5, 1)`, 768 The Dreaming Quarter | `:PG_ROAM_DARKRAI` Vane Hall, the music room; `:PG_ROAM_CRESSELIA` the Dreaming Quarter | Verena (`:CHANNELER`, 383); Morpheus (`:PSYCHIC_M`, 768); Hypatia (`:PSYCHIC_F`, 768) |
-| 5.2 Calista's Nightmare Trap | `pf_glass(5, 2)`, 768 The Dreaming Quarter (Quorum #10) |  |  |
+| 5.2 Calista's Nightmare Trap | **Placed** (`quorum_encounters.py`). `pf_glass(5, 2)`, 768 The Dreaming Quarter (Quorum #10) |  |  |
 | 5.3 The Gloamwood Clearing | `pf_glass(5, 3)`, 860 The Gloamwood | `:PG_ROAM_DIANCIE` the Gloamwood; `:PG_ROAM_SHAYMIN` the Gloamwood clearing; `:PG_ROAM_CELEBI` the oldest tree in the Gloamwood | Silene (`:AROMALADY`, 860); Genevieve (`:LADY`, 860); Orlaith (`:POKEMONRANGER_F`, 860) |
 | 5.4 Moon Market & Quiet Ward | `pf_glass(5, 4)`, 423 Underveil - Moon Market | `:PG_ROAM_HOOPA` a ring for sale in the Moon Market; `:PG_ROAM_MARSHADOW` the Quiet Ward's shadows | Silks (`:MOON_BROKER`, 420); Corvus (`:EMBALMER`, 620) |
-| 5.5 Mireya Under the New Moon | `pf_glass(5, 5)`, 860 The Gloamwood (Quorum #11) |  | Halstead (`:DIRECTORATE_RECON`, 860); Dr. Lind (`:SCIENTIST`, 860); Caspian (`:COOLTRAINER_M`, 860) |
+| 5.5 Mireya Under the New Moon | **Placed** (`quorum_encounters.py`). `pf_glass(5, 5)`, 860 The Gloamwood (Quorum #11) |  | Halstead (`:DIRECTORATE_RECON`, 860); Dr. Lind (`:SCIENTIST`, 860); Caspian (`:COOLTRAINER_M`, 860) |
 | 5.6 The Harvest Crown | **Plays already** from `PG_HARVEST_KING`. `pf_glass(5, 6)`, 701 The Hoarwood | `:PG_GLASTRIER` the Hoarwood: Anja's half of the song; `:PG_SPECTRIER` the Obsidian Barrows: Ysolde's half; `:PG_CALYREX` the Hoarwood's old harvest field |  |
 
 ### Episode 6: Tempest & Ember
@@ -106,11 +110,11 @@ Road trainers are ordinary trainers: `TrainerBattle.start(:CLASS, "Name", 62)`, 
 | Section | Main call, on map | Legends in their own places (`pf_glass_legend`) | Road trainers (version 62) |
 |---|---|---|---|
 | 6.1 The Three Beasts of Velmora | `pf_glass(6, 1)`, 742 Mirror Mere | `:PG_ROAM_RAIKOU` the Static Tunnels; `:PG_ROAM_ENTEI` the Undersands road; `:PG_ROAM_SUICUNE` Lake Rime at dawn | Faraday (`:POKEMONRANGER_M`, 606); Tarik (`:ASHKAAR_EMBER_RIDER`, 783); Bjorn (`:ISENMAR_HIRDMAN`, 300) |
-| 6.2 Whalebone Vault Siege | **Plays already** from `PG_VAULT_KYOGRE`. `pf_glass(6, 2)`, 308 Whalebone Keep - Ice Vault (Quorum #12; Kyogre) |  |  |
+| 6.2 Whalebone Vault Siege | **Placed** (`quorum_encounters.py`). `pf_glass(6, 2)`, 308 Whalebone Keep - Ice Vault (Quorum #12; Kyogre) |  |  |
 | 6.3 Cinderhorn & Scaldwater | `pf_glass(6, 3)`, 664 The Cinderhorn 1F | `:PG_ROAM_HEATRAN` the Cinderhorn caldera; `:PG_ROAM_VOLCANION` the Scaldwater vents | Vulcan (`:FOREMAN`, 664); Calder (`:HIKER`, 974) |
-| 6.4 Undersands Breach | **Plays already** from `PG_UNDERSANDS`. `pf_glass(6, 4)`, 783 Duneholt Undersands (Quorum #13; Groudon) |  |  |
+| 6.4 Undersands Breach | **Placed** (`quorum_encounters.py`). `pf_glass(6, 4)`, 783 Duneholt Undersands (Quorum #13; Groudon) |  |  |
 | 6.5 Skyreach Summit | **Plays already** from `PG_SKYREACH_SUMMIT`. `pf_glass(6, 5)`, 746 Stormwatch Spire Roof (Rayquaza) |  | Aethel (`:CANTOR`, 746); Peregrine (`:BIRDKEEPER`, 746) |
-| 6.6 Ashen Atoll & Falk's Gambit | `pf_glass(6, 6)`, 974 Ashen Atoll (Quorum #14) |  | Ignis (`:COOLTRAINER_M`, 974); Sienna (`:COOLTRAINER_F`, 974); Commander Darian (`:ASHKAAR_OFFICER`, 974); Rourke (`:DIRECTORATE_RECON`, 974) |
+| 6.6 Ashen Atoll & Falk's Gambit | **Placed** (`quorum_encounters.py`). `pf_glass(6, 6)`, 974 Ashen Atoll (Quorum #14) |  | Ignis (`:COOLTRAINER_M`, 974); Sienna (`:COOLTRAINER_F`, 974); Commander Darian (`:ASHKAAR_OFFICER`, 974); Rourke (`:DIRECTORATE_RECON`, 974) |
 | 6.7 The Ruin Shrines | **Plays already** from `TRIAL_PG_RUIN_QUARTET`. `pf_glass(6, 7)`, 974 Ashen Atoll | `:PG_WOCHIEN` Elowen Ruin Shrine; `:PG_CHIENPAO` Isenmar Ruin Shrine; `:PG_TINGLU` Ossaria Ruin Shrine; `:PG_CHIYU` Ashkaar Ruin Shrine |  |
 
 ### Episode 7: Truth, Ideals & Starfall
@@ -119,10 +123,10 @@ Road trainers are ordinary trainers: `TrainerBattle.start(:CLASS, "Name", 62)`, 
 |---|---|---|---|
 | 7.1 Wishes, Sparks & Thoughts | `pf_glass(7, 1)`, 973 Driftwood Bastion | `:PG_ROAM_VICTINI` the Lantern Theatre's lucky seat; `:PG_ROAM_JIRACHI` a wish-tag on the Lantern Rope; `:PG_ROAM_ZERAORA` the Cogsworth grid at night; `:PG_ROAM_MEW` a thought nobody in Lucent is thinking; `:PG_ROAM_DEOXYS` the meteor in the Crystal Cavern | Dr. Kepler (`:SCIENTIST`, 975); Tycho (`:SUPERNERD`, 975) |
 | 7.2 The Tao Trio Awakening | **Plays already** from `TRIAL_PG_TAO_TRIO`. `pf_glass(7, 2)`, 746 Stormwatch Spire Roof | `:PG_ZEKROM` the Stormwatch Spire roof; `:PG_RESHIRAM` the Wyrmscar depths; `:PG_KYUREM` the Frostfang core |  |
-| 7.3 Dax's Last Stand | **Plays already** from `TRIAL_PG_TAO_TRIO`. `pf_glass(7, 3)`, 746 Stormwatch Spire Roof (Quorum #15) |  | Nolan (`:ENGINEER`, 746); Griggs (`:DIRECTORATE_RECON`, 746); Hendrix (`:ROCKER`, 746) |
+| 7.3 Dax's Last Stand | **Placed** (`quorum_encounters.py`). `pf_glass(7, 3)`, 746 Stormwatch Spire Roof (Quorum #15) |  | Nolan (`:ENGINEER`, 746); Griggs (`:DIRECTORATE_RECON`, 746); Hendrix (`:ROCKER`, 746) |
 | 7.4 Starfall Observatory Ascent | `pf_glass(7, 4)`, 975 Starfall Observatory |  | Orion (`:COOLTRAINER_M`, 975); Astraea (`:COOLTRAINER_F`, 975); Riven (`:PSYCHIC_F`, 975); Draco (`:WYRM_RIDER`, 975); Lyris & Castor (`:COOLCOUPLE`, double, 975); Vesperis (`:LANTERN_ACOLYTE`, 975) |
 | 7.5 Rifts of Space, Time & Paradox | `pf_glass(7, 5)`, 975 Starfall Observatory | `:PG_NIHILEGO` Gravenmoor Rift Core; `:PG_POIPOLE` The Eleventh Bleed Rift; `:PG_WALKINGWAKE` Shardfall Deep Crater (Past Echo); `:PG_IRONLEAVES` Shardfall Deep Crater (Future Echo); `:PG_DIALGA` Creation Anomaly (Temporal Rift); `:PG_PALKIA` Creation Anomaly (Spatial Rift); `:PG_NECROZMA` Light Anomaly (Prism Rift) |  |
-| 7.6 Mireya Under Starlight | `pf_glass(7, 6)`, 975 Starfall Observatory (Quorum #16) |  |  |
+| 7.6 Mireya Under Starlight | **Placed** (`quorum_encounters.py`). `pf_glass(7, 6)`, 975 Starfall Observatory (Quorum #16) |  |  |
 | 7.7 Atlas Complete | `pf_glass(7, 7)`, 970 Breakwater Reach |  |  |
 
 ### Episode 8: The Unfiled Vault
@@ -130,10 +134,10 @@ Road trainers are ordinary trainers: `TrainerBattle.start(:CLASS, "Name", 62)`, 
 | Section | Main call, on map | Legends in their own places (`pf_glass_legend`) | Road trainers (version 62) |
 |---|---|---|---|
 | 8.1 Parole Testimony & Vault Entry | `pf_glass(8, 1)`, 491 Temple-Arena of the Blessing - Altar Stage |  | Callum (`:WARDGUARD`, 976); Sterling (`:DIRECTORATE_RECON`, 976); Garrick (`:THORNWATCH`, 976); Sentinel-XII (`:GILDER_AUTOMATON`, 976) |
-| 8.2 Chamber 1: Resonance Switch-Rails | `pf_glass(8, 2)`, 976 The Unfiled Vault (Quorum #17) |  | Alaric (`:ENGINEER`, 976); Dr. Mirek (`:SCIENTIST`, 976); Borin (`:FOREMAN`, 976); Linus (`:SUPERNERD`, 976) |
-| 8.3 Chamber 2: Null-Shield Mirrors | `pf_glass(8, 3)`, 976 The Unfiled Vault (Quorum #18) |  | Aurelian (`:PSYCHIC_M`, 976); Valkyrie (`:COOLTRAINER_F`, 976); Darius (`:COOLTRAINER_M`, 976); Rennick (`:DIRECTORATE_RECON`, 976) |
+| 8.2 Chamber 1: Resonance Switch-Rails | **Placed** (`quorum_encounters.py`). `pf_glass(8, 2)`, 976 The Unfiled Vault (Quorum #17) |  | Alaric (`:ENGINEER`, 976); Dr. Mirek (`:SCIENTIST`, 976); Borin (`:FOREMAN`, 976); Linus (`:SUPERNERD`, 976) |
+| 8.3 Chamber 2: Null-Shield Mirrors | **Placed** (`quorum_encounters.py`). `pf_glass(8, 3)`, 976 The Unfiled Vault (Quorum #18) |  | Aurelian (`:PSYCHIC_M`, 976); Valkyrie (`:COOLTRAINER_F`, 976); Darius (`:COOLTRAINER_M`, 976); Rennick (`:DIRECTORATE_RECON`, 976) |
 | 8.4 The Distortion Tear | **Plays already** from `TRIAL_PG_GIRATINA`. `pf_glass(8, 4)`, 910 Antumbra - Distortion Core (Giratina) |  |  |
-| 8.5 Chamber 3: Glitch-Phase Core | `pf_glass(8, 5)`, 976 The Unfiled Vault (Quorum #19) |  |  |
+| 8.5 Chamber 3: Glitch-Phase Core | **Placed** (`quorum_encounters.py`). `pf_glass(8, 5)`, 976 The Unfiled Vault (Quorum #19) |  |  |
 | 8.6 The Quiet Vigil Complete | **Plays already** from `TRIAL_PG_ZYGARDE`. `pf_glass(8, 6)`, 491 Temple-Arena of the Blessing - Altar Stage (Zygarde) |  |  |
 
 ### Episode 9: The Nineteenth Dais
@@ -143,7 +147,7 @@ Road trainers are ordinary trainers: `TrainerBattle.start(:CLASS, "Name", 62)`, 
 | 9.1 The Five-Round Champion Defence | `pf_glass(9, 1)`, 491 Temple-Arena of the Blessing - Altar Stage (rounds) |  | none to place: the call runs the rounds |
 | 9.2 The Outer Honor Guard | `pf_glass(9, 2)`, 975 Starfall Observatory (rounds) |  | none to place: the call runs the rounds |
 | 9.3 The Eighteen Obelisks | `pf_glass(9, 3)`, 977 The Nineteenth Dais |  |  |
-| 9.4 Final Post-Game Boss: Arch-Auditor Valerius Falk | `pf_glass(9, 4)`, 977 The Nineteenth Dais (Quorum #20) |  |  |
+| 9.4 Final Post-Game Boss: Arch-Auditor Valerius Falk | **Placed** (`quorum_encounters.py`). `pf_glass(9, 4)`, 977 The Nineteenth Dais (Quorum #20) |  |  |
 | 9.5 The Convergence: Arceus | `pf_glass(9, 5)`, 977 The Nineteenth Dais (Arceus) |  |  |
 | 9.6 Grand Epilogue | `pf_glass(9, 6)`, 100 Ferrow's Landing |  |  |
 

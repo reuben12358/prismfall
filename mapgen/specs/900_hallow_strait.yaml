@@ -129,4 +129,19 @@ events:
         \ to Breakwater Reach (Outer Shatter)?\"))\n    pbSEPlay(\"Door enter\", 80, 100) rescue nil\n    pbFadeOutIn do\n      $game_temp.player_new_map_id = 970;\
         \ $game_temp.player_new_x = 32; $game_temp.player_new_y = 43; $game_temp.player_new_direction = 8; $scene.transfer_player\n    end\n  end\nend"}
   story: outer_shatter_ferry
+- type: event
+  name: 'RB Quorum #7 Auditor Halstead'
+  at: [16, 46]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_DIRECTORATE_RECON, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {comment: 'Condition: glass_fight(7)'}
+    - {script: pf_quorum_fight(7)}
+  story: quorum_encounters
 raw: data/raw/900.npy

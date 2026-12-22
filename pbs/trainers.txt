@@ -61370,8 +61370,8 @@ Pokemon = EXCADRILL,87
     IV = 16
     EV = 0
 #-------------------------------
-# Quorum #7 (WATER_SURFACE, double): Mercer, ace PELIPPER Lv 95 with 2 bars on Standard and Hard
-[DIRECTORATE_RECON,Mercer,1]
+# Quorum #7 (WATER_SURFACE, double): Halstead, ace PELIPPER Lv 95 with 2 bars on Standard and Hard
+[DIRECTORATE_RECON,Halstead,1]
 Items = FULLRESTORE,FULLRESTORE
 LoseText = Shields down. Log it as weather.
 Pokemon = GRIMMSNARL,93
@@ -61396,7 +61396,7 @@ Pokemon = PELIPPER,95
     IV = 31
     EV = 4,0,0,252,252,0
 #-------------------------------
-[DIRECTORATE_RECON,Mercer,101]
+[DIRECTORATE_RECON,Halstead,101]
 Items = FULLRESTORE,FULLRESTORE,FULLRESTORE
 LoseText = Shields down. Log it as weather.
 Pokemon = GRIMMSNARL,95
@@ -61421,7 +61421,7 @@ Pokemon = PELIPPER,97
     IV = 31
     EV = 4,0,0,252,252,0
 #-------------------------------
-[DIRECTORATE_RECON,Mercer,201]
+[DIRECTORATE_RECON,Halstead,201]
 Items = HYPERPOTION
 LoseText = Shields down. Log it as weather.
 Pokemon = GRIMMSNARL,85
@@ -61446,10 +61446,10 @@ Pokemon = PELIPPER,87
     IV = 16
     EV = 0
 #-------------------------------
-# Quorum #7 (WATER_SURFACE, double): Varro, ace ARCHALUDON Lv 95 with 2 bars on Standard and Hard
-[DIRECTORATE_RECON,Varro,1]
+# Quorum #7 (WATER_SURFACE, double): Verity, ace ARCHALUDON Lv 95 with 2 bars on Standard and Hard
+[SCIENTIST,Verity,1]
 Items = FULLRESTORE,FULLRESTORE
-LoseText = The winch is lost. Noting the time. Again.
+LoseText = The winch is lost. I had it at ninety percent.
 Pokemon = POLITOED,93
     Moves = SCALD,ICEBEAM,HELPINGHAND,PROTECT
     Ability = DRIZZLE
@@ -61472,9 +61472,9 @@ Pokemon = ARCHALUDON,95
     IV = 31
     EV = 4,0,0,252,252,0
 #-------------------------------
-[DIRECTORATE_RECON,Varro,101]
+[SCIENTIST,Verity,101]
 Items = FULLRESTORE,FULLRESTORE,FULLRESTORE
-LoseText = The winch is lost. Noting the time. Again.
+LoseText = The winch is lost. I had it at ninety percent.
 Pokemon = POLITOED,95
     Moves = SCALD,ICEBEAM,HELPINGHAND,PROTECT
     Ability = DRIZZLE
@@ -61497,9 +61497,9 @@ Pokemon = ARCHALUDON,97
     IV = 31
     EV = 4,0,0,252,252,0
 #-------------------------------
-[DIRECTORATE_RECON,Varro,201]
+[SCIENTIST,Verity,201]
 Items = HYPERPOTION
-LoseText = The winch is lost. Noting the time. Again.
+LoseText = The winch is lost. I had it at ninety percent.
 Pokemon = POLITOED,85
     Moves = SCALD,ICEBEAM,HELPINGHAND,PROTECT
     Ability = DRIZZLE
@@ -63016,8 +63016,8 @@ Pokemon = TYRANITAR,91
     IV = 16
     EV = 0
 #-------------------------------
-# Quorum #18 (NEON_GRID, double): Rennick, ace METAGROSS Lv 99 with 2 bars on Standard and Hard
-[DIRECTORATE_RECON,Rennick,1]
+# Quorum #18 (NEON_GRID, double): Borin, ace METAGROSS Lv 99 with 2 bars on Standard and Hard
+[WARDGUARD,Borin,1]
 Items = FULLRESTORE,FULLRESTORE
 LoseText = Inner ring's open. Go on, then.
 Pokemon = CORVIKNIGHT,97
@@ -63042,7 +63042,7 @@ Pokemon = METAGROSS,99
     IV = 31
     EV = 4,252,0,252,0,0
 #-------------------------------
-[DIRECTORATE_RECON,Rennick,101]
+[WARDGUARD,Borin,101]
 Items = FULLRESTORE,FULLRESTORE,FULLRESTORE
 LoseText = Inner ring's open. Go on, then.
 Pokemon = CORVIKNIGHT,99
@@ -63067,7 +63067,7 @@ Pokemon = METAGROSS,100
     IV = 31
     EV = 4,252,0,252,0,0
 #-------------------------------
-[DIRECTORATE_RECON,Rennick,201]
+[WARDGUARD,Borin,201]
 Items = HYPERPOTION
 LoseText = Inner ring's open. Go on, then.
 Pokemon = CORVIKNIGHT,89

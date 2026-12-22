@@ -411,11 +411,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if pf_quorum_fight(17)\n  pbSetSelfSwitch(@event_id, \"A\", true)\n  $game_map.need_refresh = true\nend"}
-  - cond: {self: A}
-    trigger: action
-    through: true
-    commands: []
+    - {comment: 'Condition: glass_fight(17)'}
+    - {script: pf_quorum_fight(17)}
   story: quorum_encounters
 - type: event
   name: 'RB Quorum #18 Envoy Dax'
@@ -429,11 +426,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if pf_quorum_fight(18)\n  pbSetSelfSwitch(@event_id, \"A\", true)\n  $game_map.need_refresh = true\nend"}
-  - cond: {self: A}
-    trigger: action
-    through: true
-    commands: []
+    - {comment: 'Condition: glass_fight(18)'}
+    - {script: pf_quorum_fight(18)}
   story: quorum_encounters
 - type: event
   name: 'RB Quorum #19 Arch-Auditor Falk'
@@ -447,10 +441,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if pf_quorum_fight(19)\n  pbSetSelfSwitch(@event_id, \"A\", true)\n  $game_map.need_refresh = true\nend"}
-  - cond: {self: A}
-    trigger: action
-    through: true
-    commands: []
+    - {comment: 'Condition: glass_fight(19)'}
+    - {script: pf_quorum_fight(19)}
   story: quorum_encounters
 raw: data/raw/976.npy

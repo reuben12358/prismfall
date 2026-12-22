@@ -30,8 +30,8 @@ placed or not.
 **Two against one.** In #6, #9 and #18 the player has a partner, and the Quorum has one trainer. Each partner brings
 three Pokémon (version 61: Roman, Marisol, Mireya), so the Quorum's six face six, not twelve. With Roman's Festival
 six beside them, prepared teams won #6 93% of the time. In #17, Reid brings his own three (version 98) against
-Kellen's three and Calista's three. #7's Auditor Squad is Mercer and Varro from Gemini's roster, three each, with Captain
-Astrid (three) beside the player. #18 is Dax with three and the Vault's Chief Guard, Rennick, with three.
+Kellen's three and Calista's three. #7's Auditor Squad is Halstead and Verity, three each, with Captain Astrid (three) beside
+the player. #18 is Dax with three and the Vault's Chief Guard, Borin, with three.
 
 ## Win rates
 
@@ -45,7 +45,7 @@ Standard, 5 seeds per starter (15 fights per cell, about ±13 points). The playe
 | 4 | Mireya (Glass Dunes; Dragapult 94) | 0% | 27% |
 | 5 | Dax (Glitch; Magnezone 94) | 7% | 67% |
 | 6 | Dax vs PC + Roman (Factory; Excadrill 95) | 13% | 53% |
-| 7 | Mercer and Varro vs PC + Astrid (Water Surface; Pelipper and Archaludon 95, 2 bars each) | 0% | 13% |
+| 7 | Halstead and Verity vs PC + Astrid (Water Surface; Pelipper and Archaludon 95, 2 bars each) | 0% | 13% |
 | 8 | Kellen (Underwater; Palafin 95) | 0% | 0% |
 | 9 | Kellen vs PC + Marisol (Stormfront; Iron Bundle 96) | 0% | 13% |
 | 10 | Calista (Mindscape; Mega Gardevoir 96) | 0% | 7% |
@@ -56,7 +56,7 @@ Standard, 5 seeds per starter (15 fights per cell, about ±13 points). The playe
 | 15 | Dax (Stormfront; Mega Aggron 97) | 0% | 13% |
 | 16 | Mireya (Starlight; Mega Salamence 98, 3 bars) | 0% | 0% |
 | 17 | Kellen and Calista vs PC + Reid (Factory; 3 bars each) | 0% | 0% |
-| 18 | Dax and Rennick vs PC + Mireya (Neon Grid; Mega Tyranitar 99, 3 bars; Metagross 99, 2 bars) | 0% | 0% |
+| 18 | Dax and Borin vs PC + Mireya (Neon Grid; Mega Tyranitar 99, 3 bars; Metagross 99, 2 bars) | 0% | 0% |
 | 19 | Falk (Glitch; Silvally 99, 3 bars) | 0% | 13% |
 | 20 | Falk, the last (Prism Arena; Mega Metagross 100, 4 bars) | 0% | 0% |
 

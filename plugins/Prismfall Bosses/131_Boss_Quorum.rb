@@ -16,12 +16,12 @@ module Prismfall
       FIGHTS = [
         [:QUORUM_CALISTA, "Calista", 1, 2], [:QUORUM_SOREN, "Kellen", 1, 2], [:QUORUM_CALISTA, "Calista", 2, 2],
         [:QUORUM_LYRA, "Mireya", 1, 2], [:QUORUM_DAX, "Dax", 1, 2], [:QUORUM_DAX, "Dax", 2, 2],
-        [:DIRECTORATE_RECON, "Mercer", 1, 2], [:DIRECTORATE_RECON, "Varro", 1, 2],
+        [:DIRECTORATE_RECON, "Halstead", 1, 2], [:SCIENTIST, "Verity", 1, 2],
         [:QUORUM_SOREN, "Kellen", 2, 2], [:QUORUM_SOREN, "Kellen", 3, 2], [:QUORUM_CALISTA, "Calista", 3, 2],
         [:QUORUM_LYRA, "Mireya", 2, 2], [:QUORUM_SOREN, "Kellen", 4, 2], [:QUORUM_DAX, "Dax", 3, 2],
         [:QUORUM_ROWE, "Falk", 1, 3], [:QUORUM_DAX, "Dax", 4, 2], [:QUORUM_LYRA, "Mireya", 3, 3],
         [:QUORUM_SOREN, "Kellen", 5, 3], [:QUORUM_CALISTA, "Calista", 4, 3], [:QUORUM_DAX, "Dax", 5, 3],
-        [:DIRECTORATE_RECON, "Rennick", 1, 2],
+        [:WARDGUARD, "Borin", 1, 2],
         [:QUORUM_ROWE, "Falk", 2, 3], [:QUORUM_ROWE, "Falk", 3, 4]
       ].freeze
 

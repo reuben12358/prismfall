@@ -1,17 +1,13 @@
 #!/usr/bin/env python3
-"""Place all 19 live Unseen Quorum post-game boss fights (Gemini, 2026-12-22).
+"""Place the twenty Unseen Quorum post-game boss fights (Gemini, 2026-12-22; #7 and the sections by Claude).
 
 Places idempotent, tagged ('quorum_encounters') RB-prefixed post-game events
-for fights #1-#6 and #8-#20 (every fight built by Claude in quorum_teams.py
-and Bosses 131; #7 Auditor Squad waits on Claude adding Halstead + Verity).
+for fights #1-#20 (teams: quorum_teams.py; bosses: Bosses 131 and 132).
 
 Each event:
-  - Appears only after Post-Game unlocks (Switch 160 = true)
-  - Calls pf_quorum_fight(num) (132_Boss_QuorumVoice.rb), which plays 071's
-    pre-battle dialogue, sets the exact quorum_teams.py field, registers the
-    exact v61/v98 partner for doubles (#6 Roman, #9 Marisol, #17 Reid, #18
-    Mireya), starts TrainerBattle.start(:QUORUM_X, "Name", v), plays 071's
-    post-battle line, sets pfm_set(:pg_quorum_N), and flips self-switch A.
+  - Stands there only while its section of the Glass Horizon is the one to do (Condition: glass_fight(num))
+  - Calls pf_quorum_fight(num) (132_Boss_QuorumVoice.rb), which plays the section (Trials 147): its opening, the
+    fight with its partner and field, the lines after it, the legend it was over, and the quest log's next step
   - Uses BFS-verified open land tiles (>= 4 open neighbors, >= 3 tiles from any
     warp/door) checked via mapgen/reach.MapView.
 """
@@ -24,30 +20,26 @@ import storylayer as SL  # noqa: E402
 TAG = 'quorum_encounters'
 
 
+# glass_fight(n) (Trials 147): the fight's section is the one to do and the fight isn't won yet. A villain from Episode 6
+# isn't on the map in Episode 1, and one who has lost has gone (Claude, 2026-12-22, REVIEW 26).
+
+
 def _quorum_event(num, label, at, sprite, direction='down'):
-    script = (
-        f'if pf_quorum_fight({num})\n'
-        '  pbSetSelfSwitch(@event_id, "A", true)\n'
-        '  $game_map.need_refresh = true\n'
-        'end'
-    )
     return {
         'type': 'event',
         'name': f'RB Quorum #{num} {label}',
         'at': list(at),
         'pages': [
-            # Page 0: hidden before post-game (Switch 160)
+            # Page 0: nobody there, before the section and after it
             {'trigger': 'action', 'through': True, 'commands': []},
-            # Page 1: active post-game Quorum encounter
+            # Page 1: the section's own time
             {
                 'cond': {'switch': 160},
                 'graphic': {'sprite': sprite, 'dir': direction},
                 'trigger': 'action',
                 'move': 'fixed',
-                'commands': [{'script': script}],
+                'commands': [{'comment': f'Condition: glass_fight({num})'}, {'script': f'pf_quorum_fight({num})'}],
             },
-            # Page 2: defeated (steps aside)
-            {'cond': {'self': 'A'}, 'trigger': 'action', 'through': True, 'commands': []},
         ],
     }
 
@@ -60,6 +52,7 @@ PLACEMENTS = [
     ('971_shatterglass_causeway.yaml',   971,  4, 'Envoy Mireya',        (38, 24), 'trainer_QUORUM_LYRA',    'down'),
     ('699_meridian_black_site.yaml',     699,  5, 'Envoy Dax',           (27, 27), 'trainer_QUORUM_DAX',     'down'),
     ('263_the_iron_pit.yaml',            263,  6, 'Envoy Dax',           (20, 17), 'trainer_QUORUM_DAX',     'down'),
+    ('900_hallow_strait.yaml',           900,  7, 'Auditor Halstead',    (16, 46), 'trainer_DIRECTORATE_RECON', 'right'),
     ('972_tide_vault_shoals.yaml',       972,  8, 'Envoy Kellen',        (40, 26), 'trainer_QUORUM_SOREN',   'down'),
     ('905_shardfall_isles.yaml',         905,  9, 'Envoy Kellen',        (18, 37), 'trainer_QUORUM_SOREN',   'down'),
     ('768_the_dreaming_quarter.yaml',    768, 10, 'Envoy Calista',       (34, 26), 'trainer_QUORUM_CALISTA', 'down'),

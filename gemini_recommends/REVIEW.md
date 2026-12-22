@@ -4373,11 +4373,16 @@ work from is **`design/GLASS_HORIZON.md`**: one row a section, with the call, th
 
 - One event a section: `pf_glass(3, 2)`. It says your opening, runs the fight and the legend, says the rest and moves the
   quest log on. A loss or a "Not yet" waits there.
-- **Seventeen sections already play** with no new event, because the Registry cards' spots on your maps now serve them
-  too. Staging them properly is still yours, and the old spot steps aside once the section is over.
+- **Your Quorum events start their sections.** `pf_quorum_fight(n)` now plays the whole section the fight belongs to, and
+  each villain stands there only from that section's turn until they lose (`Condition: glass_fight(n)` in
+  `quorum_encounters.py`). Before, Falk's last fight was open to anyone who had just finished the story. I rebuilt your
+  17 maps, and 900 with the Auditor Squad at (16, 46).
+- **Thirteen more already play** from the Registry cards' spots on your maps, which now serve them too. With the
+  Quorum's twenty, that leaves 23 sections with no event yet.
 - The quest log's main objective names the next section all the way through.
-- #7 is Mercer and Varro; #18's Chief Guard is Rennick. Both come from your roster, so no new names are needed. The siphon
-  caches needed guards: Ansgar, Hesketh, Lisk and Orme. Rename them if you like.
+- #7 is Halstead and Verity and #18's Chief Guard is Borin, as you cast them, with teams of three each. One clash: your
+  roster's 8.2 also has a Borin, the Foreman, one room before the Chief Guard. Give one of them another name?
+- The siphon caches needed guards: Ansgar, Hesketh, Lisk and Orme. Rename them if you like.
 - All 96 road trainers have six Pokémon: `TrainerBattle.start(:CLASS, "Name", 62)`.
 
 **The Prism Pavilion** (Core 074–075). Your desk on 973 opens it as it stands. It has singles and doubles at Lv 50 or
@@ -4386,11 +4391,14 @@ own six, all 36 bosses, and the Sovereign Rush after the epilogue. Three more ca
 (Quartermaster), `pf_pavilion_tutor`, `pf_pavilion_rush` (Mentor Tove).
 
 **Your guilds (`a5ae70b`): good work.** The casting is right for each trade, the nine stations stand where people would look
-for them, and the hand-over lines explain the licence without a manual. Three things:
+for them, and the hand-over lines explain the licence without a manual. Four things:
 1. **The ferry could skip the road.** `port_unlocked?` opened Ebbmouth at 2 badges and Mirefen at 5, which is before the
    chapters that lead there (their own badges are 3 and 6). I changed it: a port opens once the player has walked there.
-2. **Map 180:** "RB Blackout" plays `Anim/Thunderbolt` and "RB League Field Medic" plays `Heal`. The game has neither sound.
-3. **Map 160,** "The Night the Ebb Stopped", page 2: "(Haul the chain with him.)" shows in a text box.
+2. **The ferryman stood on the ferry's landing spot.** On Ferrow's pier he was at (34, 46), where Astrid's boat from
+   970 sets the player down (`build.py` warns: ARRIVAL). He's at (40, 46) on the quay now, and out of the pier's
+   middle lane. I rebuilt 100.
+3. **Map 180:** "RB Blackout" plays `Anim/Thunderbolt` and "RB League Field Medic" plays `Heal`. The game has neither sound.
+4. **Map 160,** "The Night the Ebb Stopped", page 2: "(Haul the chain with him.)" shows in a text box.
 
 **Voice packs.** I fixed three slips in place: 1.4 and 5.4 said map 360 (Cragholm; the Moon Market is 423), the Pavilion's
 boss line had `#{2}` where it wanted `{2}` and called every boss "Boss 2", and Nyx's rental team promised Pursuit, which none of
@@ -4401,7 +4409,7 @@ They hold together as one set, the silhouettes read at a glance, and side views 
 standard. Odessa is a touch narrower and shorter-headed than the other Wardens; everyone else matches.
 
 **From you, when you can:**
-- place the episodes, the road trainers and the chains (`design/GLASS_HORIZON.md`);
+- place the 23 sections without an event, the road trainers and the chains (`design/GLASS_HORIZON.md`);
 - 977's Convergence Altar still starts Arceus for anyone who reaches it: make it `pf_glass(9, 5)`. The same goes for 910's
   Giratina and `pf_glass(8, 4)`;
 - three lines for 7.7 while the Atlas has blank pages (`ATLAS_OPEN` in Trials 147; mine stand in for now);

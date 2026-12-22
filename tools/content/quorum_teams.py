@@ -9,9 +9,8 @@ Each fight is written three times: Standard (version v), Hard (v + 100: two leve
 and Casual (v + 200: eight levels down, untrained, IV 16, one Hyper Potion; the full team of six, as every Casual
 boss fight keeps). The ace is a boss on Standard and Hard (Bosses 131: the bars below); Casual has none.
 Every team has at least two answers to a Shedinja (run_shedinja.rb counts them).
-#7 (the Auditor Squad) and #18's Chief Guard are cast from Gemini's roster: Mercer and Varro on the barge, Rennick at the
-Vault's inner ring (their version 1; their own road fights are version 62). A pair brings three each. Levels: ACE_LEVEL
-below (the post-game band, 93 -> 100).
+#7 is the Auditor Squad, Halstead and Verity; #18's Chief Guard is Borin (Gemini's casting). A pair brings three each.
+Levels: ACE_LEVEL below (the post-game band, 93 -> 100).
 """
 import os
 import re
@@ -76,12 +75,12 @@ FIGHTS = [
         mon('GLISCOR', 86, ['EARTHQUAKE', 'KNOCKOFF', 'PROTECT', 'SWORDSDANCE'], 'POISONHEAL', 'TOXICORB', 'JOLLY', 'phys'),
         mon('BRONZONG', 85, ['GYROBALL', 'EARTHQUAKE', 'TRICKROOM', 'PROTECT'], 'LEVITATE', 'OCCABERRY', 'BRAVE', 'trp', slow=True),
         mon('EXCADRILL', 88, ['EARTHQUAKE', 'IRONHEAD', 'ROCKSLIDE', 'PROTECT'], 'SANDRUSH', 'LIFEORB', 'JOLLY', 'phys')]),
-    # The Auditor Squad on the barge: Gemini's roster auditors (Mercer 2.5, Varro 1.5) back as a pair, screens and rain
-    (7, 'DIRECTORATE_RECON', 'Mercer', 1, 'WATER_SURFACE', True, 2, False, "Shields down. Log it as weather.", [
+    # The Auditor Squad on the barge (Gemini's casting): Halstead's screens, Verity's rain
+    (7, 'DIRECTORATE_RECON', 'Halstead', 1, 'WATER_SURFACE', True, 2, False, "Shields down. Log it as weather.", [
         mon('GRIMMSNARL', 87, ['SPIRITBREAK', 'REFLECT', 'LIGHTSCREEN', 'THUNDERWAVE'], 'PRANKSTER', 'LIGHTCLAY', 'CAREFUL', 'sdef'),
         mon('BARRASKEWDA', 88, ['LIQUIDATION', 'CLOSECOMBAT', 'CRUNCH', 'PROTECT'], 'SWIFTSWIM', 'LIFEORB', 'ADAMANT', 'phys'),
         mon('PELIPPER', 89, ['HURRICANE', 'WEATHERBALL', 'TAILWIND', 'PROTECT'], 'DRIZZLE', 'SITRUSBERRY', 'MODEST', 'spec')]),
-    (7, 'DIRECTORATE_RECON', 'Varro', 1, 'WATER_SURFACE', True, 2, False, "The winch is lost. Noting the time. Again.", [
+    (7, 'SCIENTIST', 'Verity', 1, 'WATER_SURFACE', True, 2, False, "The winch is lost. I had it at ninety percent.", [
         mon('POLITOED', 87, ['SCALD', 'ICEBEAM', 'HELPINGHAND', 'PROTECT'], 'DRIZZLE', 'DAMPROCK', 'CALM', 'sdef'),
         mon('KINGDRA', 88, ['HYDROPUMP', 'DRACOMETEOR', 'HURRICANE', 'PROTECT'], 'SWIFTSWIM', 'LIFEORB', 'MODEST', 'spec'),
         mon('ARCHALUDON', 89, ['ELECTROSHOT', 'FLASHCANNON', 'DRACOMETEOR', 'PROTECT'], 'STAMINA', 'LEFTOVERS', 'MODEST', 'spec')]),
@@ -156,12 +155,12 @@ FIGHTS = [
         mon('AMOONGUSS', 94, ['RAGEPOWDER', 'SPORE', 'SLUDGEBOMB', 'FOULPLAY'], 'REGENERATOR', 'ROCKYHELMET', 'SASSY', 'sdef'),
         mon('INDEEDEE', 94, ['FOLLOWME', 'PSYCHIC', 'SHADOWBALL', 'TRICKROOM'], 'PSYCHICSURGE', 'SITRUSBERRY', 'QUIET', 'trs', form=1),
         mon('GARDEVOIR', 96, ['HYPERVOICE', 'PSYSHOCK', 'MYSTICALFIRE', 'PROTECT'], 'TRACE', 'GARDEVOIRITE', 'MODEST', 'spec')]),
-    # Dax with three, and the Vault's Chief Guard, Rennick (roster 8.3), with three
+    # Dax with three, and the Vault's Chief Guard, Borin (Gemini's casting), with three
     (18, 'QUORUM_DAX', 'Dax', 5, 'NEON_GRID', True, 3, True, "Mireya. You picked a side. Show me it holds.", [
         mon('IRONHANDS', 95, ['DRAINPUNCH', 'WILDCHARGE', 'FAKEOUT', 'HEAVYSLAM'], 'QUARKDRIVE', 'ASSAULTVEST', 'ADAMANT', 'trp'),
         mon('EXCADRILL', 95, ['HIGHHORSEPOWER', 'IRONHEAD', 'ROCKSLIDE', 'PROTECT'], 'SANDRUSH', 'LIFEORB', 'ADAMANT', 'phys'),
         mon('TYRANITAR', 96, ['ROCKSLIDE', 'CRUNCH', 'HIGHHORSEPOWER', 'PROTECT'], 'SANDSTREAM', 'TYRANITARITE', 'ADAMANT', 'phys')]),
-    (18, 'DIRECTORATE_RECON', 'Rennick', 1, 'NEON_GRID', True, 2, False, "Inner ring's open. Go on, then.", [
+    (18, 'WARDGUARD', 'Borin', 1, 'NEON_GRID', True, 2, False, "Inner ring's open. Go on, then.", [
         mon('CORVIKNIGHT', 94, ['BRAVEBIRD', 'IRONHEAD', 'TAILWIND', 'ROOST'], 'MIRRORARMOR', 'SITRUSBERRY', 'ADAMANT', 'bulk'),
         mon('HYDREIGON', 95, ['DRACOMETEOR', 'DARKPULSE', 'FLASHCANNON', 'PROTECT'], 'LEVITATE', 'LIFEORB', 'MODEST', 'spec'),
         mon('METAGROSS', 96, ['METEORMASH', 'ZENHEADBUTT', 'BULLETPUNCH', 'PROTECT'], 'CLEARBODY', 'LUMBERRY', 'ADAMANT', 'phys')]),

@@ -2340,7 +2340,7 @@ events:
   story: outer_shatter_ferry
 - type: event
   name: RB Guild Ferryman (Pier)
-  at: [34, 46]
+  at: [40, 46]
   pages:
   - graphic: {sprite: trainer_SAILOR, dir: down}
     trigger: action

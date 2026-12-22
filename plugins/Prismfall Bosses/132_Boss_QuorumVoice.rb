@@ -23,7 +23,7 @@ return unless defined?(Prismfall::Bosses) && defined?(Prismfall::Bosses::Quorum)
 module Prismfall
   module Bosses
     module QuorumVoice
-      # Map fight # (1..20, excluding #7 Auditor Squad until Claude builds team)
+      # Map fight # (1..20)
       # to exact 131 rule key(s), trainer call, field, double flag, and partner.
       ENCOUNTERS = {
         1  => { :rule => :QUORUM_CALISTA_1, :type => :QUORUM_CALISTA, :name => "Calista", :ver => 1,
@@ -39,6 +39,11 @@ module Prismfall
         6  => { :rule => :QUORUM_DAX_2,     :type => :QUORUM_DAX,     :name => "Dax",     :ver => 2,
                 :field => :FACTORY,       :double => true,  :bars => 2,
                 :partner => [:RIVAL_ROMAN, "Roman", 61] },
+        7  => { :rule => :QUORUM_HALSTEAD_1, :rule2 => :QUORUM_VERITY_1,
+                :type => :DIRECTORATE_RECON, :name => "Halstead", :ver => 1,
+                :type2 => :SCIENTIST,        :name2 => "Verity",  :ver2 => 1,
+                :field => :WATER_SURFACE, :double => true,  :bars => 2,
+                :partner => [:CAPTAIN_ASTRID, "Astrid", 61] },
         8  => { :rule => :QUORUM_KELLEN_2,  :type => :QUORUM_SOREN,   :name => "Kellen",  :ver => 2,
                 :field => :UNDERWATER,    :double => false, :bars => 2 },
         9  => { :rule => :QUORUM_KELLEN_3,  :type => :QUORUM_SOREN,   :name => "Kellen",  :ver => 3,
@@ -64,6 +69,7 @@ module Prismfall
                 :field => :FACTORY,         :double => true, :bars => 3,
                 :partner => [:RIVAL_REID, "Reid", 98] },
         18 => { :rule => :QUORUM_DAX_5,     :type => :QUORUM_DAX,     :name => "Dax",     :ver => 5,
+                :type2 => :WARDGUARD,       :name2 => "Borin", :ver2 => 1,
                 :field => :NEON_GRID,     :double => true,  :bars => 3,
                 :partner => [:QUORUM_LYRA, "Mireya", 61] },
         19 => { :rule => :QUORUM_FALK_2,    :type => :QUORUM_ROWE,    :name => "Falk",    :ver => 2,
@@ -83,21 +89,15 @@ module Prismfall
         return Prismfall::GlassHorizonVoice::QUORUM_BATTLES[num]
       end
 
-      def self.build_voiced_boss(boss_id, bars, lines)
-        breaks = {}
+      # The boss 131 gave this fight (its bars, its rise, Falk's change of field), with the fight's own lines on its breaks.
+      def self.build_voiced_boss(boss_id, base_id, lines)
+        base = Prismfall::Bosses.get(base_id).reject { |k, _v| k == :id }
+        breaks = (base[:breaks] || {}).transform_values(&:dup)
         Array(lines).each_with_index do |raw, idx|
-          breaks[idx + 1] = { :messages => [clean_battle_line(raw)] }
+          (breaks[idx + 1] ||= {})[:messages] = [clean_battle_line(raw)]
         end
-        Prismfall::Bosses.register(boss_id, {
-          :bars          => bars,
-          :break_message => "{1}'s shield shattered!",
-          :on_break      => {
-            :cure_status => true,
-            :reset_stats => :negative,
-            :proc        => Prismfall::Bosses::StoryAces::RISE
-          },
-          :breaks        => breaks
-        })
+        on_break = (base[:on_break] || {}).reject { |k, _v| k == :messages }      # "won't go down yet!" gives way to the line
+        Prismfall::Bosses.register(boss_id, base.merge(:on_break => on_break, :breaks => breaks))
         return boss_id
       end
 
@@ -107,18 +107,18 @@ module Prismfall
           v = voice_entry(num)
           next if !v
           if num == 20
-            full_id   = build_voiced_boss(:QUORUM_VOICE_20_FULL,   4, v[:shield_break])
-            ledger_id = build_voiced_boss(:QUORUM_VOICE_20_LEDGER, 3, v[:shield_break_ledger] || v[:shield_break])
+            full_id   = build_voiced_boss(:QUORUM_VOICE_20_FULL,   :QUORUM_ACE_4BAR, v[:shield_break])
+            ledger_id = build_voiced_boss(:QUORUM_VOICE_20_LEDGER, :QUORUM_ACE_LEDGER, v[:shield_break_ledger] || v[:shield_break])
             rules[cfg[:rule]][:boss]        = full_id   if rules[cfg[:rule]]
             rules[cfg[:rule_ledger]][:boss] = ledger_id if rules[cfg[:rule_ledger]]
           elsif num == 17
             lines = Array(v[:shield_break])
-            k_id = build_voiced_boss(:QUORUM_VOICE_17_KELLEN,  3, [lines[0], lines[0]].compact)
-            c_id = build_voiced_boss(:QUORUM_VOICE_17_CALISTA, 3, [lines[1] || lines[0], lines[1] || lines[0]].compact)
+            k_id = build_voiced_boss(:QUORUM_VOICE_17_KELLEN,  :QUORUM_ACE_3BAR, [lines[0], lines[0]].compact)
+            c_id = build_voiced_boss(:QUORUM_VOICE_17_CALISTA, :QUORUM_ACE_3BAR, [lines[1] || lines[0], lines[1] || lines[0]].compact)
             rules[cfg[:rule]][:boss]  = k_id if rules[cfg[:rule]]
             rules[cfg[:rule2]][:boss] = c_id if rules[cfg[:rule2]]
           else
-            bid = build_voiced_boss(:"QUORUM_VOICE_#{num}", cfg[:bars], v[:shield_break])
+            bid = build_voiced_boss(:"QUORUM_VOICE_#{num}", Prismfall::Bosses::Quorum.boss_id(cfg[:bars]), v[:shield_break])
             rules[cfg[:rule]][:boss] = bid if rules[cfg[:rule]]
           end
         end
@@ -163,6 +163,12 @@ end
 
 Prismfall::Bosses::QuorumVoice.install_voices!
 
+# In the game the fight is part of its section (Trials 147): the event plays the whole of it, and nothing out of turn.
+# true once it's over (the event sets its self switch then).
 def pf_quorum_fight(num)
-  return Prismfall::Bosses::QuorumVoice.run_encounter(num)
+  gh = defined?(Prismfall::GlassHorizon) ? Prismfall::GlassHorizon : nil
+  return Prismfall::Bosses::QuorumVoice.run_encounter(num) if !gh
+  ep, sec = gh.fight_section(num)
+  gh.run(ep, sec) if gh.current?(ep, sec)
+  return gh.done?(ep, sec)
 end

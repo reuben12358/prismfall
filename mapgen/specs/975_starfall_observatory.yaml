@@ -306,10 +306,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if pf_quorum_fight(16)\n  pbSetSelfSwitch(@event_id, \"A\", true)\n  $game_map.need_refresh = true\nend"}
-  - cond: {self: A}
-    trigger: action
-    through: true
-    commands: []
+    - {comment: 'Condition: glass_fight(16)'}
+    - {script: pf_quorum_fight(16)}
   story: quorum_encounters
 raw: data/raw/975.npy

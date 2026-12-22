@@ -166,10 +166,18 @@ check("1.2: three stones, one met outside the runner; the last closes the sectio
 later = pf_glass_legend(:PG_GROUDON)
 check("a legend whose section hasn't come yet doesn't answer", later == false && EM.status(:PG_GROUDON).nil?)
 
-# 1.3: a lost fight comes back at the fight
+# 1.3: a lost fight comes back at the fight. Its event (Gemini's quorum_encounters.py) stands there until it is won
+due = lambda { |n| Prismfall::Conditions.evaluate("glass_fight(#{n})") }
+before = [due.call(1), due.call(2), pf_quorum_fight(2)]
 $lose = ["Calista"]
-r1 = pf_glass(1, 3)
-r2 = pf_glass(1, 3)
+r1 = pf_quorum_fight(1) ? :done : :stopped
+between = due.call(1)
+$picks = [1]                                     # Ogerpon: not yet
+r2 = pf_quorum_fight(1)
+gone = due.call(1)
+r2 = pf_quorum_fight(1) ? :done : :stopped
+check("the villain's event: there from the section's turn until the fight is won, and no other's before its own",
+      before == [true, false, false] && between == true && gone == false, [before, between, gone].inspect)
 check("1.3: Calista, lost once, then Ogerpon", r1 == :stopped && r2 == :done && $fought.last(3).map(&:first) == ["Calista", "Calista", :PG_OGERPON], $fought.last(3).inspect)
 
 chain_talk = lambda do |id, want|
@@ -227,14 +235,14 @@ check("all nine episodes to the end", stuck.empty? && GH.finished?, stuck.first(
 hosted = GH::HOSTS.values.flatten(1).map { |e, c, _h| "#{e}.#{c}" }.uniq - ["1.3", "8.6"]      # 1.3 was played above
 check("the spots the maps already have play their sections (#{hosted.length})", (hosted - $hosted).empty?, (hosted - $hosted).inspect)
 order = $fought.map(&:first).select { |x| x.is_a?(String) }
-quorum = %w[Kellen Calista Mireya Dax Dax Mercer+Varro Kellen Kellen Calista Mireya Kellen Dax Falk Dax Mireya Kellen+Calista Dax+Rennick Falk]
+quorum = %w[Kellen Calista Mireya Dax Dax Halstead+Verity Kellen Kellen Calista Mireya Kellen Dax Falk Dax Mireya Kellen+Calista Dax+Borin Falk]
 want = quorum.dup
 order.each { |x| want.shift if want.first == x }
 check("the Quorum in the blueprint's order, Falk last of all", want.empty? && $fought.count { |f| f[0] == "Falk" } == 3, want.inspect)
 partners = $fought.select { |f| f[2] }.map { |f| [f[0], f[2]] }
-check("a partner in every double", partners == [["Dax", "Roman"], ["Mercer+Varro", "Astrid"], ["Kellen", "Marisol"], ["Kellen+Calista", "Reid"], ["Dax+Rennick", "Mireya"]], partners.inspect)
-check("every fight's own lines: the shield breaks and the loss, without the portrait command",
-      $fought.select { |f| f[3] && f[4] }.length >= 19 && $fought.none? { |f| f[4].to_s =~ /\\pf|\A(Falk|Kellen|Calista|Dax|Mireya):/ })
+check("a partner in every double", partners == [["Dax", "Roman"], ["Halstead+Verity", "Astrid"], ["Kellen", "Marisol"], ["Kellen+Calista", "Reid"], ["Dax+Borin", "Mireya"]], partners.inspect)
+check("every fight's own line on the loss, without the portrait command",
+      $fought.select { |f| f[4] }.length >= 19 && $fought.none? { |f| f[4].to_s =~ /\\pf|\A(Falk|Kellen|Calista|Dax|Mireya):/ })
 legends = $fought.map(&:first).select { |x| x.is_a?(Symbol) }
 check("each legend was met (#{legends.uniq.length})", ours.reject { |id| [:PG_TYPENULL, :PG_KUBFU, :PG_FEZANDIPITI].include?(id) }.all? { |id| legends.include?(id) } &&
       EM.status(:PG_TYPENULL) == :gifted && EM.status(:PG_KUBFU) == :gifted)

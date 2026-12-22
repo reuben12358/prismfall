@@ -16,7 +16,8 @@
 #                                       event counts once; true when it counted (set the self switch then)
 #   Script: pf_champion_defence         after the epilogue: the five rounds again, the last seat drawn by lot
 #   Script: pf_mint_stall, pf_bottle_cap_exchange, pf_egg_move_tutor, pf_core_enforcer_tutor   what the chains open
-#   Page condition: glass(3, 2)         true while section 3.2 is the one to do; glass_done(3, 2) once it's over
+#   Page condition: glass(3, 2)         true while section 3.2 is the one to do; glass_done(3, 2) once it's over;
+#                                       glass_fight(5) while the Quorum's fight #5 is still to be won
 #
 # Which section comes next is also the main objective in the quest log once the story is over.
 # The placed trainers of each section are ordinary map trainers (version 62; table in 146, "episode.section").
@@ -160,7 +161,7 @@ module Prismfall
       4  => { :foes => [[:QUORUM_LYRA, "Mireya", 1]] },
       5  => { :foes => [[:QUORUM_DAX, "Dax", 1]] },
       6  => { :foes => [[:QUORUM_DAX, "Dax", 2]], :partner => [:RIVAL_ROMAN, "Roman", 61] },
-      7  => { :foes => [[:DIRECTORATE_RECON, "Mercer", 1], [:DIRECTORATE_RECON, "Varro", 1]],
+      7  => { :foes => [[:DIRECTORATE_RECON, "Halstead", 1], [:SCIENTIST, "Verity", 1]],
               :partner => [:CAPTAIN_ASTRID, "Astrid", 61] },
       8  => { :foes => [[:QUORUM_SOREN, "Kellen", 2]] },
       9  => { :foes => [[:QUORUM_SOREN, "Kellen", 3]], :partner => [:LEADER_MARISOL, "Marisol", 61] },
@@ -172,7 +173,7 @@ module Prismfall
       15 => { :foes => [[:QUORUM_DAX, "Dax", 4]] },
       16 => { :foes => [[:QUORUM_LYRA, "Mireya", 3]] },
       17 => { :foes => [[:QUORUM_SOREN, "Kellen", 5], [:QUORUM_CALISTA, "Calista", 4]], :partner => [:RIVAL_REID, "Reid", 98] },
-      18 => { :foes => [[:QUORUM_DAX, "Dax", 5], [:DIRECTORATE_RECON, "Rennick", 1]], :partner => [:QUORUM_LYRA, "Mireya", 61] },
+      18 => { :foes => [[:QUORUM_DAX, "Dax", 5], [:WARDGUARD, "Borin", 1]], :partner => [:QUORUM_LYRA, "Mireya", 61] },
       19 => { :foes => [[:QUORUM_ROWE, "Falk", 2]] },
       20 => { :foes => [[:QUORUM_ROWE, "Falk", 3]] }
     }.freeze
@@ -394,16 +395,21 @@ module Prismfall
       #-------------------------------------------------------------------------
       # The Quorum
       #-------------------------------------------------------------------------
+      def fight_section(n); return SECTIONS.keys.find { |k| SECTIONS[k][:fight] == n }.split(".").map(&:to_i); end
+
+      # Its section is the one to do, and it isn't won yet: the villain is standing there.
+      def fight_due?(n)
+        ep, sec = fight_section(n)
+        return false if !current?(ep, sec)
+        return stage(ep, sec) <= pieces(key(ep, sec)).index { |p| p[0] == :fight }
+      end
+
       def fight(n)
         f = FIGHTS[n]
         v = voice.quorum_battle(n)
         ledger = (n == 20 && Prismfall::Bosses::Quorum.ledger_done?)
-        lines((ledger && v[:pre_battle_ledger]) || v[:pre_battle])
-        speech = {}
-        Array((ledger && v[:shield_break_ledger]) || v[:shield_break]).each_with_index do |l, i|
-          speech["bossBreak#{i + 1}"] = battle_line(l)
-        end
-        return false if !battle(f[:foes], v[:field], :partner => f[:partner], :lose_text => battle_line(v[:defeat]), :speech => speech)
+        lines((ledger && v[:pre_battle_ledger]) || v[:pre_battle])      # the shield-break lines: Bosses 132
+        return false if !battle(f[:foes], v[:field], :partner => f[:partner], :lose_text => battle_line(v[:defeat]))
         lines(v[:post_battle])
         return true
       end
@@ -845,6 +851,7 @@ end
 if defined?(Prismfall::Conditions::FUNCTIONS)
   Prismfall::Conditions::FUNCTIONS["glass"]      = [2, proc { |ep, sec| Prismfall::GlassHorizon.current?(ep, sec) }]
   Prismfall::Conditions::FUNCTIONS["glass_done"] = [2, proc { |ep, sec| Prismfall::GlassHorizon.done?(ep, sec) }]
+  Prismfall::Conditions::FUNCTIONS["glass_fight"] = [1, proc { |n| Prismfall::GlassHorizon.fight_due?(n) }]
 end
 
 #===============================================================================
