@@ -196,3 +196,43 @@ def pf_field_hire_flight(price)
   pbFlyToNewLocation(Prismfall::FieldHelp.partner(:FLY) || $player.party.first, :FLY)
   return true
 end
+
+#-------------------------------------------------------------------------------
+# With Field help set to At once, walking into surfable water starts surfing (design/QOL_RESEARCH.md 3): the bump is
+# noted, and the next frame on the map calls pbSurf, which asks nothing at once and does nothing if no one (party or
+# licensed guild) can surf there yet.
+#-------------------------------------------------------------------------------
+module Prismfall
+  module FieldHelp
+    class << self
+      attr_accessor :bump_surf_pending
+
+      def bump_surf_check(player)
+        return if !at_once? || player.move_route_forcing || $PokemonGlobal.surfing || $PokemonGlobal.diving
+        return if $game_temp.in_menu || $game_temp.message_window_showing
+        return if $game_map.metadata&.always_bicycle
+        return if !player.pbFacingTerrainTag.can_surf_freely
+        return if !$game_map.passable?(player.x, player.y, player.direction, player)
+        self.bump_surf_pending = true
+      end
+
+      def bump_surf_run
+        return if !bump_surf_pending
+        self.bump_surf_pending = false
+        return if !$scene.is_a?(Scene_Map) || $game_player.moving? || pbMapInterpreterRunning?
+        return if !$game_player.pbFacingTerrainTag.can_surf_freely
+        pbSurf
+      end
+    end
+  end
+end
+
+class Game_Player
+  alias pf_fh_bump_into_object bump_into_object unless method_defined?(:pf_fh_bump_into_object)
+  def bump_into_object
+    pf_fh_bump_into_object
+    Prismfall::FieldHelp.bump_surf_check(self) rescue nil
+  end
+end
+
+EventHandlers.add(:on_frame_update, :pf_bump_surf, proc { Prismfall::FieldHelp.bump_surf_run })

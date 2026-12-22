@@ -5,7 +5,7 @@
 # Reuben, 2026-12-19: "every major fight in the game after the availability of shedinja needs to have some way to
 # not get cheesed by a shedinja". Nincada is in the grass from Badge 12 on (pbs/encounters_badgetiers.txt, Lv 70-73),
 # so every major fight with a Pokemon at Lv 70 or more is checked: the Wardens, the rivals, the story's named bosses,
-# the bound legends and the Eighteen, on every difficulty, as the reboot's events start them (and the Eighteen and the
+# the bound legends and the Eighteen, the post-game's Unseen Quorum (placed or not), on every difficulty, as the reboot's events start them (and the Eighteen and the
 # rival's memory, which code starts). Events on a reboot save: the reboot's own and the old ones it keeps.
 # A team of three or more needs two members with an answer (knock the one out first and Shedinja walls the rest).
 # In tools/run_checks.sh.
@@ -31,7 +31,7 @@ INDIRECT  = %i[TOXIC WILLOWISP POISONPOWDER TOXICSPIKES STEALTHROCK SPIKES SANDS
 PIERCE_MV = %i[SUNSTEELSTRIKE MOONGEISTBEAM PHOTONGEYSER].freeze
 PIERCE_AB = %i[MOLDBREAKER TERAVOLT TURBOBLAZE SANDSTREAM].freeze
 UNGUARD   = %i[GASTROACID WORRYSEED SIMPLEBEAM ENTRAINMENT].freeze   # Wonder Guard taken away (2026-12-22)
-MAJOR     = /\A(LEADER|RIVAL|CHAMPION|COMMANDER|DIRECTOR|DOCTOR|FIXER|RADICAL|CAPTAIN|ARCEUS)_/
+MAJOR     = /\A(LEADER|RIVAL|CHAMPION|COMMANDER|DIRECTOR|DOCTOR|FIXER|RADICAL|CAPTAIN|ARCEUS|QUORUM)_/
 FLOOR     = 70
 
 def answer_of(pkmn)
@@ -88,6 +88,11 @@ Dir[File.join(__dir__, "..", "..", "mapgen", "specs", "*.yaml")].sort.each do |f
 end
 
 fights[[:trio]] = "the Trio Keepers (Bosses 125, placed by Gemini)" if defined?(Prismfall::TrioGauntlet)
+# The Unseen Quorum (post-game, Bosses 131): checked before Gemini places them
+GameData::Trainer.each do |t|
+  next if !t.trainer_type.to_s.start_with?("QUORUM_") || t.version >= 100
+  fights[[:trainer, t.trainer_type, t.real_name, t.version]] ||= "the Quorum (tools/content/quorum_teams.py)"
+end
 
 rows = []
 fights.each do |key, where|

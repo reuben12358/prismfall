@@ -6,6 +6,8 @@
 #                    the Pokémon could know by its level and its first moves, as the Reminder's own screen gives it
 #   Nickname         rename one of your own Pokémon (not one traded in or received with an owner of its own)
 #   Strengths        its IVs and EVs, plainly (Rejuvenation's IV/EV checker)
+# And quick save (Rejuvenation): Q on the map saves at once, wherever the pause menu's Save would be offered. A new
+# game over an old save goes through the usual save screen and its warning. Options > "Quick save (Q)" turns it off.
 #===============================================================================
 module Prismfall
   module PartyQoL
@@ -69,4 +71,64 @@ MenuHandlers.add(:party_menu, :pf_strengths, {
   "effect"    => proc { |screen, party, party_idx|
     Prismfall::PartyQoL.strengths_text(party[party_idx]).each { |t| pbMessage(t) { screen.scene.pbUpdate } }
   }
+})
+
+#-------------------------------------------------------------------------------
+# Quick save
+#-------------------------------------------------------------------------------
+module Prismfall
+  module QuickSave
+    module_function
+
+    def on?
+      return !$PokemonSystem.respond_to?(:pf_quick_save) || $PokemonSystem.pf_quick_save == 0
+    end
+
+    # Where the pause menu would offer Save, and the map is still (no event, message, menu or step under way).
+    def allowed?
+      return false if !$game_system || $game_system.save_disabled
+      return false if (pbInSafari? rescue false) || (pbInBugContest? rescue false)
+      return false if $game_temp.in_menu || $game_temp.message_window_showing || $game_temp.in_battle
+      return false if pbMapInterpreterRunning? || ($game_player.respond_to?(:moving?) && $game_player.moving?)
+      return true
+    end
+
+    def save!
+      if SaveData.exists? && $game_temp.begun_new_game
+        pbSaveScreen        # the other file's warning
+        return
+      end
+      pbSEPlay("GUI save choice")
+      if Game.save
+        pbMessage("\\se[]" + _INTL("{1} saved the game.", $player.name) + "\\me[GUI save game]\\wtnp[20]")
+      else
+        pbMessage("\\se[]" + _INTL("Save failed.") + "\\wtnp[30]")
+      end
+    end
+
+    def frame
+      return if !on? || !Input.trigger?(Input::AUX1) || !$scene.is_a?(Scene_Map)
+      return if !allowed?
+      save!
+    end
+  end
+end
+
+EventHandlers.add(:on_frame_update, :pf_quick_save, proc { Prismfall::QuickSave.frame })
+
+class PokemonSystem
+  attr_writer :pf_quick_save
+  def pf_quick_save
+    return @pf_quick_save || 0
+  end
+end
+
+MenuHandlers.add(:options_menu, :pf_quick_save, {
+  "name"        => _INTL("Quick save (Q)"),
+  "order"       => 88,
+  "type"        => EnumOption,
+  "parameters"  => [_INTL("On"), _INTL("Off")],
+  "description" => _INTL("Press Q on the map to save at once."),
+  "get_proc"    => proc { next $PokemonSystem.pf_quick_save },
+  "set_proc"    => proc { |value, _scene| $PokemonSystem.pf_quick_save = value }
 })

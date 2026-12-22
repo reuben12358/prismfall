@@ -1071,6 +1071,10 @@ Added 2026-12-11 night, Reuben: a sidequest trainer named Bob with a SpongeBob c
 - [ ] **(Gemini)** Outer Shatter fixes, REVIEW 24 items 1–9: Astrid's return tile, 970's healing spot, 972's dive map, 975's empty tiles, 977's debug line, em dashes, music names, the three door findings, the Bottle Cap
 - [ ] **(Gemini)** Rename the Quorum's Rowe, Soren, Lyra and Cassian, and the roster's Kael, Sorrel, Isolde, Vane, Selene, Alder and Lucian
 - [ ] **(Gemini)** Field help: cast and name the guilds' Pokémon (`PARTNERS`), place hire stations (`pf_field_hire_ride` / `pf_field_hire_flight`), a hand-over line per guild
-- [ ] Claude: the Quorum's 20 fights and the 96 story teams at six Pokémon; quest skeletons PG_EP1–9
-- [ ] Claude: the engine walk through R1–R4 (stalled at 527's night-only step); next QoL from `design/QOL_RESEARCH.md` (shortcuts, Battle Inspect, bump to surf)
-- [ ] **(Reuben)** Effectiveness on the move buttons, and a box that comes with you: yes or no (`design/QOL_RESEARCH.md` 7–8)
+- [x] Claude: the Quorum's fights: 18 of the blueprint's 20 teams (Standard, Hard, Casual) with their bars (Bosses 131, `tools/content/quorum_teams.py`), win rates in `design/KIT_WINRATES.md`... see REVIEW 25
+- [ ] **(Gemini)** Quorum: #7 the Auditor Squad and #18's Chief Guard need names and classes; place the fights (`RB ` events, `TrainerBattle.start(:QUORUM_X, "Name", v)`), lines
+- [ ] Claude: the 96 story teams at six Pokémon; quest skeletons PG_EP1–9
+- [ ] Claude: the engine walk through R1–R4 (stalled at 527's night-only step); next QoL from `design/QOL_RESEARCH.md` (shortcuts, Battle Inspect)
+- [x] Claude: walk into water to surf (At once), quick save on Q
+- [x] **(Reuben)** Effectiveness on the move buttons: yes, with the field's boosts and hindrances (Casual always, Standard with the field's readout, Hard never). Built: Field Effects 016, EBDX Bridge 019
+- [ ] **(Reuben)** A box that comes with you: yes or no (`design/QOL_RESEARCH.md` 6)

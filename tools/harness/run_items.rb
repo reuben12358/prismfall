@@ -9,6 +9,8 @@
 #              nobody does; a party Pokémon that knows the move goes first; Fly from the Town Map; the "At once"
 #              option answers the routine's own question; the hire services are there
 #   party      (Core 069) Remember moves (only with something to remember), Nickname (only your own), Strengths
+#   quick save (Core 069) Q on a still map saves at once; not where the pause menu would refuse
+#   water      (Core 068) with Field help at At once, walking into surfable water starts surfing
 #   speed      (Core 070) the game's clock runs x2/x3/x4 only while on, never backwards; play time, a timed choice and
 #              a locked scene keep real time; Off means the key does nothing
 #===============================================================================
@@ -125,6 +127,61 @@ t = Q.strengths_text(pk)
 check("Strengths: six IVs, six EVs and the total", t.join(" ").scan(/HP|Attack|Defense|Sp\. Atk|Sp\. Def|Speed/).length == 12 &&
       t.last.include?("Total"))
 check("the party menu has all three", %i[pf_remember_moves pf_nickname pf_strengths].all? { |o| enum_has(:party_menu, o) })
+
+#--- quick save -----------------------------------------------------------------------------------------------------
+QS = Prismfall::QuickSave
+$game_system ||= Game_System.new
+$game_system.save_disabled = false
+open_ok = QS.allowed?
+$game_system.save_disabled = true
+blocked = !QS.allowed?
+$game_system.save_disabled = false
+saved = 0
+had_game_save = Game.respond_to?(:pf_test_real_save)
+class << Game
+  alias pf_test_real_save save unless method_defined?(:pf_test_real_save)
+end
+Game.define_singleton_method(:save) { |*_a, **_k| saved += 1; true }
+$game_temp.begun_new_game = false
+alias pf_test_pbMessage pbMessage
+def pbMessage(*_a, **_k); nil; end
+QS.save!
+alias pbMessage pf_test_pbMessage
+Game.define_singleton_method(:save) { |*a, **k| pf_test_real_save(*a, **k) }
+check("quick save: allowed on a still map, not where saving is disabled, and it saves", open_ok && blocked && saved == 1,
+      "open #{open_ok}, blocked #{blocked}, saved #{saved}")
+check("Options has Quick save", enum_has(:options_menu, :pf_quick_save))
+
+#--- walking into water ---------------------------------------------------------------------------------------------
+FH2 = Prismfall::FieldHelp
+fake = Object.new
+def fake.move_route_forcing; false; end
+def fake.x; 5; end
+def fake.y; 5; end
+def fake.direction; 2; end
+water = Struct.new(:can_surf_freely).new(true)
+def fake.tag=(t); @tag = t; end
+def fake.pbFacingTerrainTag; @tag; end
+fake.tag = water
+$game_map ||= Object.new
+had_passable = $game_map.respond_to?(:passable?)
+$game_map.define_singleton_method(:passable?) { |*_a| true } if !had_passable
+$PokemonGlobal.surfing = false
+$PokemonSystem.pf_field_help = 0
+FH2.bump_surf_pending = false
+FH2.bump_surf_check(fake)
+asked = FH2.bump_surf_pending
+$PokemonSystem.pf_field_help = 1
+FH2.bump_surf_check(fake)
+at_once = FH2.bump_surf_pending
+FH2.bump_surf_pending = false
+fake.tag = Struct.new(:can_surf_freely).new(false)
+FH2.bump_surf_check(fake)
+dry = FH2.bump_surf_pending
+check("walking into water starts surfing only with Field help at At once, and only at water",
+      !asked && at_once && !dry, "ask #{asked}, at once #{at_once}, dry #{dry}")
+FH2.bump_surf_pending = false
+$PokemonSystem.pf_field_help = 0
 
 #--- speed-up ---------------------------------------------------------------------------------------------------------
 GS = Prismfall::GameSpeed

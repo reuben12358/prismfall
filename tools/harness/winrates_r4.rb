@@ -694,6 +694,30 @@ module WR4
     h["VOSS"] = story(:MERIDIAN_VOSS, "Aurelian", 0, 18, 100, :PRISM_ARENA, "Hijack: Voss (Prism Arena; Mega Ampharos)")
     h["KING"] = story(:GILDED_AURELIUS, "Aurelius", 0, 18, 100, :PRISM_ARENA, "Hijack (Ruin): Gilded King Aurelius (Prism Arena)")
     h["QH"] = story(:MERIDIAN_QUENT, "Percival", 99, 18, 100, :PRISM_ARENA, "Hijack: Quent (Prism Arena; Mega Metagross)")
+    # The post-game: the Unseen Quorum (Bosses 131, tools/content/quorum_teams.py), at the cap of 100
+    q = lambda do |tt, nm, v, field, label|
+      story(tt, nm, v, 18, 100, field, "PG Quorum #{label}")
+    end
+    h["PGQ1"]  = q.call(:QUORUM_CALISTA, "Calista", 1, :FLOWER_GARDEN, "#1 Calista (Flower Garden; Glimmora)")
+    h["PGQ2"]  = q.call(:QUORUM_SOREN, "Soren", 1, :BEACH, "#2 Soren (Beach; Basculegion)")
+    h["PGQ3"]  = q.call(:QUORUM_CALISTA, "Calista", 2, :CAVE, "#3 Calista (Cave, Trick Room; Hatterene)")
+    h["PGQ4"]  = q.call(:QUORUM_LYRA, "Lyra", 1, :GLASS_DUNES, "#4 Lyra (Glass Dunes; Dragapult)")
+    h["PGQ5"]  = q.call(:QUORUM_DAX, "Dax", 1, :GLITCH, "#5 Dax (Glitch; Magnezone)")
+    h["PGQ6"]  = tag(:RIVAL_ROMAN, "Roman", 95, [:QUORUM_DAX, "Dax", 2], 18, 100, :FACTORY, "PG Quorum #6 PC + Roman vs Dax (Factory; Excadrill)")
+    h["PGQ8"]  = q.call(:QUORUM_SOREN, "Soren", 2, :UNDERWATER, "#8 Soren (Underwater; Palafin)")
+    h["PGQ9"]  = tag(:LEADER_MARISOL, "Marisol", 19, [:QUORUM_SOREN, "Soren", 3], 18, 100, :STORMFRONT, "PG Quorum #9 PC + Marisol vs Soren (Stormfront; Iron Bundle)")
+    h["PGQ10"] = q.call(:QUORUM_CALISTA, "Calista", 3, :MINDSCAPE, "#10 Calista (Mindscape; Mega Gardevoir)")
+    h["PGQ11"] = q.call(:QUORUM_LYRA, "Lyra", 2, :NEW_MOON, "#11 Lyra (New Moon; Kingambit)")
+    h["PGQ12"] = q.call(:QUORUM_SOREN, "Soren", 4, :FROZEN_LAKE, "#12 Soren (Frozen Lake; Baxcalibur)")
+    h["PGQ13"] = q.call(:QUORUM_DAX, "Dax", 3, :DESERT, "#13 Dax (Desert; Mega Tyranitar)")
+    h["PGQ14"] = q.call(:QUORUM_ROWE, "Rowe", 1, :VOLCANIC, "#14 Rowe (Volcanic; Mega Metagross, 3 bars)")
+    h["PGQ15"] = q.call(:QUORUM_DAX, "Dax", 4, :STORMFRONT, "#15 Dax (Stormfront; Mega Aggron)")
+    h["PGQ16"] = q.call(:QUORUM_LYRA, "Lyra", 3, :STARLIGHT, "#16 Lyra (Starlight; Mega Salamence, 3 bars)")
+    h["PGQ17"] = tag(:RIVAL_REID, "Reid", 98, [:QUORUM_SOREN, "Soren", 5, :QUORUM_CALISTA, "Calista", 4], 18, 100, :FACTORY,
+                     "PG Quorum #17 PC + Reid vs Soren and Calista (Factory; 3 bars each)")
+    h["PGQ18"] = tag(:QUORUM_LYRA, "Lyra", 3, [:QUORUM_DAX, "Dax", 5], 18, 100, :NEON_GRID, "PG Quorum #18 PC + Lyra vs Dax (Neon Grid; Mega Tyranitar)")
+    h["PGQ19"] = q.call(:QUORUM_ROWE, "Rowe", 2, :GLITCH, "#19 Rowe (Glitch; Silvally, 3 bars)")
+    h["PGQ20"] = q.call(:QUORUM_ROWE, "Rowe", 3, :PRISM_ARENA, "#20 Rowe, the last (Prism Arena; Mega Metagross, 4 bars)")
     h["VOSSC"] = hijack_conduit(:MERIDIAN_VOSS, "Aurelian", 0, "Hijack: Voss, the conduit live (Kestrel fallen, :let_go: NULL regenerates on bar 3)")
     h
   end
