@@ -343,6 +343,11 @@ module Prismfall
       :GO_RB_GILDED_SEAT => {
         :title   => "The Gilded Seat",
         :epitaph => "You accepted Director Orin's hand. The winters stopped, the tides froze smooth, and no child ever stepped off a ferry to find their own road again."
+      },
+      # Ruin, Ch16 (story_zzz_ruin_endings.py; stand-in words, Gemini's to rewrite)
+      :GO_RB_THE_BOAT => {
+        :title   => "The Boat",
+        :epitaph => "The buyer paid in cash. Nobody across the water had ever heard of Velmora, and after a few winters there was no reason they should. Some nights there was a light on the horizon where a light shouldn't be. Vex never turned round to look."
       }
     }
 
@@ -501,6 +506,10 @@ module Prismfall
         background :color, color: [0, 0, 0]
         title "RUIN ENDING \u2014 THE HOLLOW JEWEL"
         text "Empty Plinth \u2014 Postgame Ruin World Unlocked"
+      end
+      Prismfall::Cutscene.define(:PF_RB_ENDING_PUT_BACK) do   # Ruin, Ch20: the last chance not to
+        background :color, color: [0, 0, 0]
+        title "PUT IT BACK"
       end
     end
 

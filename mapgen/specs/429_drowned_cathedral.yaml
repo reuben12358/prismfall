@@ -127,6 +127,33 @@ events:
         - '\pf[NYX,happy]Nyx: Clean finish, \PN. Step into Underveil Gym for Badge Sixteen—fair warning, I fight Doubles and never play nice.'
         - '\pf[NYX,neutral]Nyx: Oh—and Warden Brann hauled half an anvil down the Hanging Stair just to wait by my doors for you.'
         - var: [RB_CH16_STEP, 2]
+    - if: $game_variables[165] == 1 && Prismfall::Tallies.ruin?
+      then:
+      - 'Narration: There''s a boat tied up inside the cathedral, between the pews. Vex is loading it.'
+      - '\pf[VEX,smug]Vex: You''re late. I already got the Dread Plate. You''re welcome.'
+      - 'Vex: There''s a man across the outer sea who''ll take the lot. He didn''t even ask what they are. He asked how many.'
+      - '\pf[VEX,neutral]Vex: Think about it. No Harlan. No Orin. Nobody who''s ever heard of you. You''d never have to explain any of it.'
+      - 'Vex: There''s room for two. I checked.'
+      - choices: [Get in the boat., Give me the Plate.]
+        branches:
+        - - {se: Door close}
+          - You get in the boat.
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
+          - {script: 'Prismfall.game_over(:GO_RB_THE_BOAT)'}
+        - - '\pf[VEX,deadpan]Vex: ...Yeah. I figured. You never did know when you''d won.'
+          - '\pf[VEX,smug]Vex: Then I''m keeping it. Don''t take it personally. I''d rob my own mother, and I like her.'
+          - if: setBattleRule("field", :NEW_MOON); Prismfall::Bosses::RuinRoute.empty_bag; TrainerBattle.start(:FIXER_VEX, "Vex", 6)
+            then:
+            - '\pf[VEX,sad]Vex: You want to know something funny? I''m the only one who''d have stayed.'
+            - tone: [-255, -255, -255, 0, 18]
+            - {wait: 18}
+            - var: [RB_CH16_STEP, 2]
+            - {script: $player.heal_party}
+            - tone: [0, 0, 0, 0, 18]
+            - {wait: 18}
+            - 'Narration: The boat goes out with its lamp off. The Dread Plate is still warm where he was holding it.'
+        cancel: 1
     trigger: action
     move: fixed
     graphic: {sprite: VEX, dir: down}
@@ -145,12 +172,24 @@ events:
   - commands: []
     trigger: action
     move: fixed
+  - commands:
+    - if: Prismfall::Tallies.ruin?
+      then:
+      - selfswitch: [D, true]
+      else:
+      - selfswitch: [A, true]
+    trigger: parallel
+    move: fixed
+    cond:
+      var: [RB_CH16_STEP, 1]
+    through: true
   - commands: ['\pf[NYX,serious]Nyx: Vex is cornered up on the altar. I''ve got the south arch bolted—go end it.']
     trigger: action
     move: fixed
     graphic: {sprite: NYX, dir: up}
     cond:
       var: [RB_CH16_STEP, 1]
+      self: A
   - commands: []
     trigger: action
     move: fixed
@@ -192,6 +231,33 @@ events:
         - '\pf[NYX,happy]Nyx: Clean finish, \PN. Step into Underveil Gym for Badge Sixteen—fair warning, I fight Doubles and never play nice.'
         - '\pf[NYX,neutral]Nyx: Oh—and Warden Brann hauled half an anvil down the Hanging Stair just to wait by my doors for you.'
         - var: [RB_CH16_STEP, 2]
+    - if: $game_variables[165] == 1 && Prismfall::Tallies.ruin?
+      then:
+      - 'Narration: There''s a boat tied up inside the cathedral, between the pews. Vex is loading it.'
+      - '\pf[VEX,smug]Vex: You''re late. I already got the Dread Plate. You''re welcome.'
+      - 'Vex: There''s a man across the outer sea who''ll take the lot. He didn''t even ask what they are. He asked how many.'
+      - '\pf[VEX,neutral]Vex: Think about it. No Harlan. No Orin. Nobody who''s ever heard of you. You''d never have to explain any of it.'
+      - 'Vex: There''s room for two. I checked.'
+      - choices: [Get in the boat., Give me the Plate.]
+        branches:
+        - - {se: Door close}
+          - You get in the boat.
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
+          - {script: 'Prismfall.game_over(:GO_RB_THE_BOAT)'}
+        - - '\pf[VEX,deadpan]Vex: ...Yeah. I figured. You never did know when you''d won.'
+          - '\pf[VEX,smug]Vex: Then I''m keeping it. Don''t take it personally. I''d rob my own mother, and I like her.'
+          - if: setBattleRule("field", :NEW_MOON); Prismfall::Bosses::RuinRoute.empty_bag; TrainerBattle.start(:FIXER_VEX, "Vex", 6)
+            then:
+            - '\pf[VEX,sad]Vex: You want to know something funny? I''m the only one who''d have stayed.'
+            - tone: [-255, -255, -255, 0, 18]
+            - {wait: 18}
+            - var: [RB_CH16_STEP, 2]
+            - {script: $player.heal_party}
+            - tone: [0, 0, 0, 0, 18]
+            - {wait: 18}
+            - 'Narration: The boat goes out with its lamp off. The Dread Plate is still warm where he was holding it.'
+        cancel: 1
     trigger: touch
     move: fixed
     cond:
@@ -239,6 +305,33 @@ events:
         - '\pf[NYX,happy]Nyx: Clean finish, \PN. Step into Underveil Gym for Badge Sixteen—fair warning, I fight Doubles and never play nice.'
         - '\pf[NYX,neutral]Nyx: Oh—and Warden Brann hauled half an anvil down the Hanging Stair just to wait by my doors for you.'
         - var: [RB_CH16_STEP, 2]
+    - if: $game_variables[165] == 1 && Prismfall::Tallies.ruin?
+      then:
+      - 'Narration: There''s a boat tied up inside the cathedral, between the pews. Vex is loading it.'
+      - '\pf[VEX,smug]Vex: You''re late. I already got the Dread Plate. You''re welcome.'
+      - 'Vex: There''s a man across the outer sea who''ll take the lot. He didn''t even ask what they are. He asked how many.'
+      - '\pf[VEX,neutral]Vex: Think about it. No Harlan. No Orin. Nobody who''s ever heard of you. You''d never have to explain any of it.'
+      - 'Vex: There''s room for two. I checked.'
+      - choices: [Get in the boat., Give me the Plate.]
+        branches:
+        - - {se: Door close}
+          - You get in the boat.
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
+          - {script: 'Prismfall.game_over(:GO_RB_THE_BOAT)'}
+        - - '\pf[VEX,deadpan]Vex: ...Yeah. I figured. You never did know when you''d won.'
+          - '\pf[VEX,smug]Vex: Then I''m keeping it. Don''t take it personally. I''d rob my own mother, and I like her.'
+          - if: setBattleRule("field", :NEW_MOON); Prismfall::Bosses::RuinRoute.empty_bag; TrainerBattle.start(:FIXER_VEX, "Vex", 6)
+            then:
+            - '\pf[VEX,sad]Vex: You want to know something funny? I''m the only one who''d have stayed.'
+            - tone: [-255, -255, -255, 0, 18]
+            - {wait: 18}
+            - var: [RB_CH16_STEP, 2]
+            - {script: $player.heal_party}
+            - tone: [0, 0, 0, 0, 18]
+            - {wait: 18}
+            - 'Narration: The boat goes out with its lamp off. The Dread Plate is still warm where he was holding it.'
+        cancel: 1
     trigger: touch
     move: fixed
     cond:
@@ -286,6 +379,33 @@ events:
         - '\pf[NYX,happy]Nyx: Clean finish, \PN. Step into Underveil Gym for Badge Sixteen—fair warning, I fight Doubles and never play nice.'
         - '\pf[NYX,neutral]Nyx: Oh—and Warden Brann hauled half an anvil down the Hanging Stair just to wait by my doors for you.'
         - var: [RB_CH16_STEP, 2]
+    - if: $game_variables[165] == 1 && Prismfall::Tallies.ruin?
+      then:
+      - 'Narration: There''s a boat tied up inside the cathedral, between the pews. Vex is loading it.'
+      - '\pf[VEX,smug]Vex: You''re late. I already got the Dread Plate. You''re welcome.'
+      - 'Vex: There''s a man across the outer sea who''ll take the lot. He didn''t even ask what they are. He asked how many.'
+      - '\pf[VEX,neutral]Vex: Think about it. No Harlan. No Orin. Nobody who''s ever heard of you. You''d never have to explain any of it.'
+      - 'Vex: There''s room for two. I checked.'
+      - choices: [Get in the boat., Give me the Plate.]
+        branches:
+        - - {se: Door close}
+          - You get in the boat.
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
+          - {script: 'Prismfall.game_over(:GO_RB_THE_BOAT)'}
+        - - '\pf[VEX,deadpan]Vex: ...Yeah. I figured. You never did know when you''d won.'
+          - '\pf[VEX,smug]Vex: Then I''m keeping it. Don''t take it personally. I''d rob my own mother, and I like her.'
+          - if: setBattleRule("field", :NEW_MOON); Prismfall::Bosses::RuinRoute.empty_bag; TrainerBattle.start(:FIXER_VEX, "Vex", 6)
+            then:
+            - '\pf[VEX,sad]Vex: You want to know something funny? I''m the only one who''d have stayed.'
+            - tone: [-255, -255, -255, 0, 18]
+            - {wait: 18}
+            - var: [RB_CH16_STEP, 2]
+            - {script: $player.heal_party}
+            - tone: [0, 0, 0, 0, 18]
+            - {wait: 18}
+            - 'Narration: The boat goes out with its lamp off. The Dread Plate is still warm where he was holding it.'
+        cancel: 1
     trigger: touch
     move: fixed
     cond:
@@ -333,6 +453,33 @@ events:
         - '\pf[NYX,happy]Nyx: Clean finish, \PN. Step into Underveil Gym for Badge Sixteen—fair warning, I fight Doubles and never play nice.'
         - '\pf[NYX,neutral]Nyx: Oh—and Warden Brann hauled half an anvil down the Hanging Stair just to wait by my doors for you.'
         - var: [RB_CH16_STEP, 2]
+    - if: $game_variables[165] == 1 && Prismfall::Tallies.ruin?
+      then:
+      - 'Narration: There''s a boat tied up inside the cathedral, between the pews. Vex is loading it.'
+      - '\pf[VEX,smug]Vex: You''re late. I already got the Dread Plate. You''re welcome.'
+      - 'Vex: There''s a man across the outer sea who''ll take the lot. He didn''t even ask what they are. He asked how many.'
+      - '\pf[VEX,neutral]Vex: Think about it. No Harlan. No Orin. Nobody who''s ever heard of you. You''d never have to explain any of it.'
+      - 'Vex: There''s room for two. I checked.'
+      - choices: [Get in the boat., Give me the Plate.]
+        branches:
+        - - {se: Door close}
+          - You get in the boat.
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
+          - {script: 'Prismfall.game_over(:GO_RB_THE_BOAT)'}
+        - - '\pf[VEX,deadpan]Vex: ...Yeah. I figured. You never did know when you''d won.'
+          - '\pf[VEX,smug]Vex: Then I''m keeping it. Don''t take it personally. I''d rob my own mother, and I like her.'
+          - if: setBattleRule("field", :NEW_MOON); Prismfall::Bosses::RuinRoute.empty_bag; TrainerBattle.start(:FIXER_VEX, "Vex", 6)
+            then:
+            - '\pf[VEX,sad]Vex: You want to know something funny? I''m the only one who''d have stayed.'
+            - tone: [-255, -255, -255, 0, 18]
+            - {wait: 18}
+            - var: [RB_CH16_STEP, 2]
+            - {script: $player.heal_party}
+            - tone: [0, 0, 0, 0, 18]
+            - {wait: 18}
+            - 'Narration: The boat goes out with its lamp off. The Dread Plate is still warm where he was holding it.'
+        cancel: 1
     trigger: touch
     move: fixed
     cond:

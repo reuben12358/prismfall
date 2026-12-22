@@ -23,6 +23,8 @@
 #                 snow doesn't stop.
 #   Reid          "chasing your shadow": every stat you raise, he raises.
 #   Astrid        Isenmar's shields: Reflect and Light Screen from the first round, and again at each broken shield.
+#   Vex           a thief: your Bag was empty before you walked in, and the first hit each of yours takes from him costs
+#                 it whatever it's holding (it all comes back afterwards).
 #   Harlan        Zygarde, "the Guardian of Order": your raised stats go back to nothing at the end of each round, and
 #                 on its last bar it's Complete, at full HP.
 #   Orin          the Resonance Dampener he turned on Zygarde (Ch12): no Mega Evolution and no Z-Power for you, and
@@ -37,7 +39,7 @@ module Prismfall
   module Bosses
     module RuinRoute
       ACES  = [:FIXER_ILANA, :RIVAL_JUNO, :COMMANDER_HOLLIS, :RIVAL_ROMAN, :RIVAL_TESSA, :RIVAL_MILA, :RIVAL_REID,
-               :CAPTAIN_ASTRID, :CHAMPION_HARLAN, :DIRECTOR_ORIN].freeze
+               :CAPTAIN_ASTRID, :CHAMPION_HARLAN, :DIRECTOR_ORIN, :FIXER_VEX].freeze
       NAMED = /\A(LEADER|RIVAL|CHAMPION|COMMANDER|CAPTAIN|DIRECTOR|FIXER|DOCTOR)_/
       LAST_STANDS = [1, 96, 101, 196].freeze   # Core 038's Warden versions
       NOTES_MULT     = 0.6
@@ -65,6 +67,8 @@ module Prismfall
         :mila_up      => "Nobody gets left behind. Get up. Get up!",
         :reid_echo    => "Anything you can do. I've been chasing that since the ferry.",
         :astrid_wall  => "Isenmar shields! Lock them!",
+        :vex_bag      => "Go on, check your Bag. I've been in and out of it since Lucent.",
+        :vex_nick     => "Ooh. Shiny. Mine.",
         :harlan_order => "Zygarde keeps the balance. It won't let you tip it.",
         :harlan_last  => "All of it, old friend. Every last cell.",
         :orin_damp    => "I built this to quiet a god. It'll do for you.",
@@ -141,7 +145,7 @@ module Prismfall
           foes = battle.opponent.select { |t| t && ACES.include?(t.trainer_type) }
           if !foes.empty?
             m = { :who => foes.map(&:trainer_type), :foes => foes, :said => {}, :seen => {}, :held => {}, :bonded => {},
-                  :queue => [], :locked_until => -1, :grown => [], :windfalls => 0, :fallen => nil, :pair => battle.opponent.length > 1 }
+                  :queue => [], :locked_until => -1, :grown => [], :windfalls => 0, :touched => [], :robbed => {}, :fallen => nil, :pair => battle.opponent.length > 1 }
             m[:gates]    = foes.any? { |t| t.trainer_type == :RIVAL_JUNO && t.version.to_i % 100 == 8 }
             m[:gloaming] = foes.any? { |t| t.trainer_type == :FIXER_ILANA && t.version.to_i % 100 == 3 }
           end
@@ -203,6 +207,32 @@ module Prismfall
           battle.pbStartTerrain(b, :Grassy, false) if b
         end
         say(battle, m, :orin_damp, :DIRECTOR_ORIN)
+        say(battle, m, :vex_bag, :FIXER_VEX) if battle.rules["prismfall_no_bag_items"]
+      end
+
+      # Vex's fight, before it starts (its event calls this): the Bag's been gone through.
+      def empty_bag
+        setBattleRule("noBagItems") if on?
+        return true
+      end
+
+      # ... and one of his hit one of yours: what it holds is his, once each. Remembered here, taken once the move is over.
+      def touched(user, target)
+        m = memo(user.battle)
+        return if !m || !user.opposes?(target) || target.opposes? || !of?(user.battle, user, :FIXER_VEX)
+        m[:touched] |= [target.index]
+      end
+
+      def pocket(battle, m)
+        while (i = m[:touched].shift)
+          b = battle.battlers[i]
+          next if !b || b.fainted? || m[:robbed][b.pokemon]
+          m[:robbed][b.pokemon] = true
+          next if !b.item || b.unlosableItem?(b.item) || b.hasActiveAbility?(:STICKYHOLD)
+          say(battle, m, :vex_nick, :FIXER_VEX)
+          battle.pbDisplay(Prismfall::Bosses.text("Vex pocketed {1}'s {2}!", b.pbThis(true), b.itemName))
+          b.pbRemoveItem(false)
+        end
       end
 
       def raise_wall(battle, m)
@@ -260,7 +290,9 @@ module Prismfall
 
       def used(user, move)
         m = memo(user.battle)
-        m[:seen][move.id] = true if m && !user.opposes? && move && move.id
+        return if !m
+        m[:seen][move.id] = true if !user.opposes? && move && move.id
+        pocket(user.battle, m) if with?(m, :FIXER_VEX)
       end
 
       # Juno's hold on once at 1 HP (not the bosses: they have their bars).
@@ -614,6 +646,7 @@ class Battle::Move
       ds.pf_noted = true
     end
     pf_ruin_pbReduceDamage(user, target)
+    Prismfall::Bosses::RuinRoute.touched(user, target) if !ds.substitute && ds.hpLost > 0
     return if ds.substitute || ds.hpLost <= 0 || ds.hpLost < target.hp
     return if !Prismfall::Bosses::RuinRoute.holds?(user, target)
     ds.hpLost      -= 1

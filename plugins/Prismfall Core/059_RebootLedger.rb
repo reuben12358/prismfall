@@ -6,14 +6,14 @@
 # cards and never written down (so 'secondferry', which needs an ending in the Ledger, could never be earned).
 #
 #   * reboot saves list the reboot's game overs: its choices (Core 053), its fights (Core 058) and the old world's
-#     that are still out there (Core 057, WORLD_GAME_OVERS); and the reboot's four endings (ENDINGS below).
+#     that are still out there (Core 057, WORLD_GAME_OVERS); and the reboot's five endings (ENDINGS below).
 #   * old-story saves list what they always did. The reboot's entries are ruin_exempt, so the old Ruin Route's
 #     count does not move.
 #   * the post-game opens on a reboot ending, as it did on an old one (Reuben left the call to Claude, 2026-12-19:
 #     the old post-game's legendaries and its Spire were behind S160, which only the retired old finale turned on).
 #     S160 and the narrative's post-game mark are set and the finale cap lifted; what the post-game would show of the
-#     old plot is retired by Core 057 (tools/audit/reboot_retire.py, POSTGAME). The Hollow Jewel ends the game with no
-#     post-game, as the old bad ending did.
+#     old plot is retired by Core 057 (tools/audit/reboot_retire.py, POSTGAME). The Ruin route's two (The Hollow Jewel,
+#     Put It Back) end the game with no post-game, as the old bad ending did.
 #   * a reboot ending is written to the Ledger when its card is shown. pfm_card belongs to the Maps plugin, which
 #     loads after Core, so it is wrapped the first time a map is set up (wrap_ending_cards!).
 #===============================================================================
@@ -24,7 +24,8 @@ module Prismfall
       :END_RB_OPEN_SKY      => { :name => "The Open Sky",      :kind => :good, :card => :PF_RB_ENDING_OPEN_SKY },
       :END_RB_QUIET_VIGIL   => { :name => "The Quiet Vigil",   :kind => :good, :card => :PF_RB_ENDING_QUIET_VIGIL },
       :END_RB_SEVEN_HEARTHS => { :name => "The Seven Hearths", :kind => :good, :card => :PF_RB_ENDING_SEVEN_HEARTHS },
-      :END_RB_HOLLOW_JEWEL  => { :name => "The Hollow Jewel",  :kind => :bad,  :card => :PF_RB_ENDING_RUIN }
+      :END_RB_HOLLOW_JEWEL  => { :name => "The Hollow Jewel",  :kind => :bad,  :card => :PF_RB_ENDING_RUIN },
+      :END_RB_PUT_IT_BACK   => { :name => "Put It Back",       :kind => :grey, :card => :PF_RB_ENDING_PUT_BACK }
     }
 
     def self.own_game_overs
@@ -74,7 +75,7 @@ module Prismfall
     end
 
     def self.open_postgame(id)
-      return if ENDINGS[id] && ENDINGS[id][:kind] == :bad
+      return if ENDINGS[id] && ENDINGS[id][:kind] != :good   # neither of Ruin's
       Prismfall.state.narrative[:postgame] = id
       $game_switches[160] = true if $game_switches
       Prismfall::LevelCap.unlock_finale!(false) if defined?(Prismfall::LevelCap) && Prismfall::LevelCap.respond_to?(:unlock_finale!)

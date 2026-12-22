@@ -236,6 +236,18 @@ log = fight([[:RIVAL_TESSA, "Tessa", 4], [:RIVAL_MILA, "Mila", 4]], :rounds => 3
 check("the first of the pair's to fall gets back up on half", first && up == first.totalhp / 2 && log.text.include?("got back up"), [first && first.species, up, errs(log)].inspect)
 check("and the one beside it rises", rise.to_i >= 1, rise.inspect)
 
+puts "== Vex"
+fresh
+$player.party = [mon(:MEWTWO, [:SPLASH], :hp => BIG), mon(:BLISSEY, [:SPLASH], :hp => BIG)]
+$player.party[0].item = :LEFTOVERS
+kept = nil
+bag = nil
+log = fight([[:FIXER_VEX, "Vex", 6]], :rounds => 3, :rules => proc { RR.empty_bag }, :foe => proc { |bt, i| m = bt.battlers[i].moves.index { |x| x.damagingMove? && x.id != :KNOCKOFF }; m },
+            :probe => proc { |bt, i, _r| kept = bt.battlers[i].item_id; bag = bt.rules["prismfall_no_bag_items"] })
+check("Vex: the Bag's been gone through", bag == true && log.text.include?("check your Bag"), [bag, errs(log)].inspect)
+check("and his first hit costs you what you were holding, until the fight is over", kept.nil? && log.text.scan("Vex pocketed").length == 1 && $player.party[0].item_id == :LEFTOVERS && errs(log).empty?,
+      [kept, $player.party[0].item_id, errs(log)].inspect)
+
 puts "== Harlan"
 fresh
 $player.party = [mon(:MEWTWO, [:SWORDSDANCE, :PSYSTRIKE], :hp => BIG)]

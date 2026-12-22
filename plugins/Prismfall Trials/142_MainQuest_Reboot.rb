@@ -217,9 +217,14 @@ module Prismfall
       return REBOOT_SPIRE if rc == 4 && st == 0 && (pfm?(:rb_ch4_gym_shut) rescue false)        # the gym's note (story_reboot_ch4.py)
       return REBOOT_MORNING if rc == 4 && st == 3 && (pfm?(:rb_ch4_night_over) rescue false)
       if defined?(Prismfall::Tallies) && Prismfall::Tallies.ruin?
+        return ["Drowned Cathedral", "Vex got to the Dread Plate first. He's inside the Drowned Cathedral of Aurel with it."] if rc == 16 && st == 1
         return ["The Last Alliance", "Break through Hollis, Astrid, and Juno at Coronation Road's Eighteen Gates."] if rc == 19 && st == 0
         return ["Basilica Steps", "Defeat Champion Harlan & Zygarde Complete outside the Temple-Arena Grand Portal."] if rc == 19 && st == 1
         return ["The Hollow Jewel", "Shatter the Desperate Alliance and silence Arceus on the Altar Stage."] if rc == 20 && st == 0
+        if rc == 20
+          return ["Home", "You put them back. It's quiet now."] if (pfm?(:rb_ending_put_back) rescue false)
+          return ["The Hollow Jewel", "There's nobody left to ask anything of you."]
+        end
       end
       table = REBOOT_OBJECTIVES[rc] || {}
       key = table.keys.select { |k| k <= st }.max || table.keys.min

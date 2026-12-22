@@ -79,6 +79,8 @@ check hub_spots              300 "OUT OF DATE" "$PY" -I tools/audit/hub_spots.py
 check quorum_teams           120 "OUT OF DATE" "$PY" -I tools/content/quorum_teams.py --check
 check postgame_trainers      120 "OUT OF DATE" "$PY" -I tools/content/postgame_trainers.py --check
 check ruin_rivals           120 "OUT OF DATE" "$PY" -I tools/content/ruin_rivals.py --check
+check ruin_vex              120 "differs"     "$PY" -I tools/content/ruin_vex.py --check
+check festival_web_teams     120 "differs"     "$PY" -I tools/content/festival_web.py --check
 check early_faces_teams      120 "differs"     "$PY" -I tools/content/early_faces.py --check
 check extra_rooms            300 "[1-9][0-9]* failure" "$PY" -I tools/audit/extra_rooms.py
 check road_rooms             300 "[1-9][0-9]* failure" "$PY" -I tools/audit/road_rooms.py

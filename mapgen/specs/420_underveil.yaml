@@ -701,8 +701,8 @@ events:
             then:
             - '\pf[ROMAN,angry]Roman: ...Get up, Reid... get back to Crownhaven... warn Harlan and Orin...'
             - 'Narration: Silence settles over the flooded lantern tiers as you step past all four fallen rivals.'
-            - 'Narration: Inside the empty Drowned Cathedral, you lift the Dread Plate straight from its sunken cradle.'
-            - var: [RB_CH16_STEP, 2]
+            - 'Narration: East of the steps, the doors of the Drowned Cathedral are already open. There''s a lamp lit inside.'
+            - var: [RB_CH16_STEP, 1]
         else:
         - 'Narration: Bioluminescent lanterns shimmer over flooded stone arches where Maren waits beside Warden Nyx.'
         - 'Narration: Before anyone can trade greetings, two puffed-up Directorate ledger-enforcers swagger onto the landing!'
@@ -785,8 +785,8 @@ events:
             then:
             - '\pf[ROMAN,angry]Roman: ...Get up, Reid... get back to Crownhaven... warn Harlan and Orin...'
             - 'Narration: Silence settles over the flooded lantern tiers as you step past all four fallen rivals.'
-            - 'Narration: Inside the empty Drowned Cathedral, you lift the Dread Plate straight from its sunken cradle.'
-            - var: [RB_CH16_STEP, 2]
+            - 'Narration: East of the steps, the doors of the Drowned Cathedral are already open. There''s a lamp lit inside.'
+            - var: [RB_CH16_STEP, 1]
         else:
         - 'Narration: Bioluminescent lanterns shimmer over flooded stone arches where Maren waits beside Warden Nyx.'
         - 'Narration: Before anyone can trade greetings, two puffed-up Directorate ledger-enforcers swagger onto the landing!'
@@ -901,8 +901,8 @@ events:
             then:
             - '\pf[ROMAN,angry]Roman: ...Get up, Reid... get back to Crownhaven... warn Harlan and Orin...'
             - 'Narration: Silence settles over the flooded lantern tiers as you step past all four fallen rivals.'
-            - 'Narration: Inside the empty Drowned Cathedral, you lift the Dread Plate straight from its sunken cradle.'
-            - var: [RB_CH16_STEP, 2]
+            - 'Narration: East of the steps, the doors of the Drowned Cathedral are already open. There''s a lamp lit inside.'
+            - var: [RB_CH16_STEP, 1]
         else:
         - 'Narration: Bioluminescent lanterns shimmer over flooded stone arches where Maren waits beside Warden Nyx.'
         - 'Narration: Before anyone can trade greetings, two puffed-up Directorate ledger-enforcers swagger onto the landing!'
@@ -987,8 +987,8 @@ events:
             then:
             - '\pf[ROMAN,angry]Roman: ...Get up, Reid... get back to Crownhaven... warn Harlan and Orin...'
             - 'Narration: Silence settles over the flooded lantern tiers as you step past all four fallen rivals.'
-            - 'Narration: Inside the empty Drowned Cathedral, you lift the Dread Plate straight from its sunken cradle.'
-            - var: [RB_CH16_STEP, 2]
+            - 'Narration: East of the steps, the doors of the Drowned Cathedral are already open. There''s a lamp lit inside.'
+            - var: [RB_CH16_STEP, 1]
         else:
         - 'Narration: Bioluminescent lanterns shimmer over flooded stone arches where Maren waits beside Warden Nyx.'
         - 'Narration: Before anyone can trade greetings, two puffed-up Directorate ledger-enforcers swagger onto the landing!'
@@ -1073,8 +1073,8 @@ events:
             then:
             - '\pf[ROMAN,angry]Roman: ...Get up, Reid... get back to Crownhaven... warn Harlan and Orin...'
             - 'Narration: Silence settles over the flooded lantern tiers as you step past all four fallen rivals.'
-            - 'Narration: Inside the empty Drowned Cathedral, you lift the Dread Plate straight from its sunken cradle.'
-            - var: [RB_CH16_STEP, 2]
+            - 'Narration: East of the steps, the doors of the Drowned Cathedral are already open. There''s a lamp lit inside.'
+            - var: [RB_CH16_STEP, 1]
         else:
         - 'Narration: Bioluminescent lanterns shimmer over flooded stone arches where Maren waits beside Warden Nyx.'
         - 'Narration: Before anyone can trade greetings, two puffed-up Directorate ledger-enforcers swagger onto the landing!'
@@ -1159,8 +1159,8 @@ events:
             then:
             - '\pf[ROMAN,angry]Roman: ...Get up, Reid... get back to Crownhaven... warn Harlan and Orin...'
             - 'Narration: Silence settles over the flooded lantern tiers as you step past all four fallen rivals.'
-            - 'Narration: Inside the empty Drowned Cathedral, you lift the Dread Plate straight from its sunken cradle.'
-            - var: [RB_CH16_STEP, 2]
+            - 'Narration: East of the steps, the doors of the Drowned Cathedral are already open. There''s a lamp lit inside.'
+            - var: [RB_CH16_STEP, 1]
         else:
         - 'Narration: Bioluminescent lanterns shimmer over flooded stone arches where Maren waits beside Warden Nyx.'
         - 'Narration: Before anyone can trade greetings, two puffed-up Directorate ledger-enforcers swagger onto the landing!'
