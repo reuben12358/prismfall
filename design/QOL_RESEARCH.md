@@ -78,9 +78,8 @@ Some things keep real time:
 Looked at and left out: pushing a boulder by walking into it. The game has one Strength boulder; the rest are puzzle
 blocks, which already move that way.
 
-**For Reuben to decide (they change how a hard fight feels)**
-1. **A box that comes with you** (the Let's Go games, Pokémon Zero), say as a key item part-way through the story.
-   Swapping a team before every boss changes the boss fights, which is why it is your call.
+**Decided against:** a box that comes with you (Reuben, 2026-12-22: "a pokemon box: no"). Swapping a whole team in front
+of every boss would take the edge off the boss fights.
 
 **Gemini's (art and words)**
 - the look of the battle info screen and its "Q: info" mark, if wanted (both are plain and code-drawn);

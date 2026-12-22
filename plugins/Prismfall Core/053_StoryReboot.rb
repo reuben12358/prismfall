@@ -3,19 +3,20 @@
 #-------------------------------------------------------------------------------
 # Rev 2.1's Act I (story/50-53_REBOOT_SCRIPT_CH1-4.md, design/REBOOT_ACT1_BUILD.md) is built on the same maps as the
 # old Act I. Old Act II still expects the old Act I's state, so the two live side by side until the cut-over:
-#   * S195 REBOOT_ACT1 off (every save today): the old Act I plays. Events whose name starts "RB " (the reboot's,
+#   * S195 REBOOT_ACT1 off (only saves begun before 2026-12-22): the old Act I plays. Events whose name starts "RB " (the reboot's,
 #     mapgen/layouts/story_reboot_ch*.py) are taken off each map as it is set up.
 #   * S195 on: the reboot's Act I plays. The old events in RETIRED are taken off instead.
 # Nothing is deleted from a map file: an event is left out of the Game_Map when the map is set up
 # (:on_game_map_setup, before its events exist), so switching S195 and walking onto the map changes which story runs.
-# Debug > Prismfall > "Story reboot: Act I" switches it. The cut-over sets it at New Game and then deletes RETIRED's
-# events for real.
+# New Game turns S195 on (NEW_GAME below, the cut-over of 2026-12-22). Debug > Prismfall > "Story reboot" switches it by
+# hand. RETIRED's events are still in the map files, for the saves that need them.
 #===============================================================================
 module Prismfall
   module Reboot
     SWITCH = 195          # S195 REBOOT_ACT1 (design/FLAGS.md)
-    # The cut-over (Reuben's call): true = every new game plays the new story. Saves already begun keep theirs.
-    NEW_GAME = false
+    # The cut-over: every new game plays the new story (Reuben, 2026-12-22: "new game needs to be on new story!").
+    # Saves already begun keep theirs.
+    NEW_GAME = true
     PREFIX = "RB "
 
     # map id => names of the old Act I story events the reboot replaces there (filled in chapter by chapter, from the

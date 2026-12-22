@@ -527,9 +527,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
         $game_player.center($game_player.x, $game_player.y)
       elsif from.empty?
         Game.start_new                # PrismfallMaps.apply_start_position: the Dovetail's deck
-        $game_switches[195] = true    # S195 REBOOT_ACT1: this save plays the reboot (see the header)
-        $map_factory.setup($game_map.map_id)   # set the deck up again, now with the reboot's events
-        $game_player.center($game_player.x, $game_player.y)
+        # New Game itself turns S195 on (Core 053 NEW_GAME, the cut-over of 2026-12-22); nothing is set by hand here
+        rb = $game_map.events.values.count { |e| e.name.start_with?("RB ") }
+        log("RESULT New Game: S195=#{$game_switches[195] ? 1 : 0}, map #{$game_map.map_id}, #{rb} of its events are the new story's")
+        raise "New Game started the old story" if !$game_switches[195]
       else
         Game.load(SaveData.read_from_file("#{Act1::SAVES}/#{from}.rxdata"))
         $game_system.map_interpreter.setup(nil, 0) if $game_system.map_interpreter.running?

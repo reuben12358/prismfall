@@ -131,8 +131,9 @@ of the split).
     left out instead.
 - **Map files are untouched.** Events are left out of the `Game_Map` as it is set up (`:on_game_map_setup`), so the two
   stories never meet and either can be walked.
-- **Turning it on:** Debug > Prismfall > "Story reboot: Act I". The chain walker turns it on at New Game.
-- **The cut-over:** New Game sets S195; then RETIRED's events and the old Act I layers are deleted for real.
+- **Turning it on:** Debug > Prismfall > "Story reboot: Act I". New Game turns it on.
+- **The cut-over (done 2026-12-22):** New Game sets S195. RETIRED's events and the old layers stay in the files, for
+  saves begun before it.
 - **Each chapter layer** (`story_reboot_chN.py`) names its events `RB …`, steps on V150–V153, and adds what it replaces to
   RETIRED.
 - **Code outside the maps that follows the story (2026-12-16, after a blind playthrough):**

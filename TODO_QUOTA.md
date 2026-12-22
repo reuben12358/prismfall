@@ -103,8 +103,9 @@ replaces `story/00_OVERVIEW.md` and the old chapter scripts once the cut-over la
   directions skipped, badge names and next-stop lines after Gyms 1–4, three off-screen scenes restaged (570, 578, 529).
   Gemini's part is in REVIEW.md (2026-12-16, "A blind playthrough"). Then Gemini's own blind-playtest report and its
   32 voiced filler lines went in, with the Ch1 wild-level ramp (Lacecliff 9–13, Marram Down 12–16).
-- [ ] The cut-over (**one word now:** `NEW_GAME = true` in Core 053, tested both ways; today a new game still starts the OLD story): New Game turns S195 on; retire the old Act I events (the build sheet's table) and re-key Cap Lock's
-  quests to the new chapters. Waiting on Reuben's go-ahead.
+- [x] The cut-over (Reuben, 2026-12-22: "new game needs to be on new story!"): New Game turns S195 on (`NEW_GAME` in
+  Core 053). Saves already begun keep the old story, so its events stay in the map files. All 73 checks run on the new
+  story now, and a New Game was walked in the real engine with nothing set by hand. **(Gemini)** the play build.
 - [x] Act I difficulty, every battle fought (Reuben, 2026-12-16): `RB_REAL=1` on the walker
   (`rb_ch1/020_RealBattles.rb`) and `RG1`–`RG4` in the win-rate test (`winrates_reboot.rb`). Results and changes:
   `design/ACT1_DIFFICULTY.md`. Done: the Exp. All from Larch, Reid's Lv 5 Ember off on Standard, the Saltmere road's
