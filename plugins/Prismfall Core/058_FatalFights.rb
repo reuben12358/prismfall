@@ -31,7 +31,8 @@ module Prismfall
       :KYOGRE_ISENMAR     => :GO_RB_TIDE_TAKES,
       :ZEKROM_ENGINE      => :GO_RB_ENGINE_RUNS,
       :GIRATINA_DEPTHS    => :GO_RB_DEPTHS_OPEN,
-      :RESHIRAM_WYRMREST  => :GO_RB_WYRMREST_BURNS
+      :RESHIRAM_WYRMREST  => :GO_RB_WYRMREST_BURNS,
+      :ZOROARK_CATHEDRAL  => :GO_RB_WATER_CLOSES      # the Ruin Route, Chapter 16 (Bosses 137)
     }
     EIGHTEEN = :GO_RB_FOUND_WANTING        # Bosses 122 calls stand_again? itself, between its three teams
 
@@ -50,6 +51,8 @@ module Prismfall
         :epitaph => "Giratina was not answered beneath the Barrow. The lanterns of Gravenmoor burn upside down now, and no shadow keeps its owner." },
       :GO_RB_WYRMREST_BURNS => { :title => "Wyrmrest Burns",
         :epitaph => "Reshiram was not answered over the Caldera. The snow on the Wyrmspine vanished in a single breath, and the river below it ran as steam." },
+      :GO_RB_WATER_CLOSES => { :title => "The Water Closes",
+        :epitaph => "Something came up out of the Drowned Cathedral with your face on. It was weeks before anybody in Underveil said they liked you better now." },
       :GO_RB_FOUND_WANTING => { :title => "Found Wanting",
         :epitaph => "Eighteen facets looked down and found no answer. Arceus drew the Plates back into the vault of heaven, and left Velmora a very quiet sky." }
     }

@@ -4683,3 +4683,10 @@ there. It's the other way round now, and right on both routes (`142_MainQuest_Re
 yours: `440` in the atmosphere table.
 
 **Still boxes:** Chapter 19 (20) and Chapter 20 (42). They wait for Reuben's answer on the endings.
+
+**A new fight on Ruin, in your black screen** (Ch16, `Bosses 137`). Between the splash and the purple flash there's a Zoroark living on the Dread Plate. It comes up with the
+face of each of the four you've just beaten, one a bar. Lines are stand-ins: "Roman's Kingambit is standing on the water. Roman is still outside, on the steps." If you want to give it a room
+instead of a black screen, the cathedral (429) is right there; tell me and I'll move the fight into it.
+
+**One backdrop, if you have a minute:** the Rimewood (562, 578, 579) is deep in snow and its battles are in a green wood, because Silkwood has one picture. A snowed-in
+`field_silkwood` would fix three maps; name it `field_silkwood_rime` and I'll wire it.

@@ -669,6 +669,7 @@ module WR4
         r
       })
     end
+    h["BZOR"] = wild_boss(:ZOROARK_CATHEDRAL, 85, 15, "Ruin Ch16 the Zoroark under the Drowned Cathedral (New Moon; cap 85)")
     h["BGIR"] = wild_boss(:GIRATINA_DEPTHS, 71, 14, "Ch15 Giratina, Reverse Depths (Inverse; cap 71)")
     h["BZEK"] = wild_boss(:ZEKROM_ENGINE, 75, 15, "Ch16 Zekrom, the Cogsworth Engine (Factory -> Scrapyard; cap 75)")
     h["BORI"] = wild_boss(:GIRATINA_ORIGIN_TRIAL, 71, 14, "Ruin R1 Giratina-Origin trial (Inverse; cap 71; the AI never holds back: the :overpowered road)")

@@ -14,8 +14,7 @@
 
 - [ ] **The Ruin route past Renegade's ten hours** (Reuben, 2026-12-22; `design/RUIN_ROUTE.md`). Done: counted and measured;
   the old story's leftovers off it; the Wardens' last stands on it; nobody holds back (Bosses 134: a rule from the story for
-  everybody, Hard teams and Hard's thinking on Standard, four and four in Ch19-20). Next, Claude: six guardian bosses,
-  patrols. **(Gemini)** the lines in Bosses 134 (REVIEW 29).
+  everybody, Hard teams and Hard's thinking on Standard, four and four in Ch19-20). Next, Claude: patrols. Done 2026-12-23: the guardian of the Dread Plate (Bosses 137); every other Plate has one. **(Gemini)** the lines in Bosses 134 (REVIEW 29).
 - [ ] **Ruin's new outline** (Reuben, 2026-12-22; `design/RUIN_OUTLINE.md`). Done: the tipping point (Core 079: five offers from
   Vex, the five people they hurt, three friends who notice, the gate at the Veiled Throne). **(Gemini)** Chapters 12-16 rewritten
   so nobody knows, the crew, Tessa's, Mila's and Harlan's playable sections (REVIEW 31). Next, Claude, as scenes land: Vex's

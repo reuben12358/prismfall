@@ -860,32 +860,36 @@ events:
             - {wait: 18}
             - {script: 'pbSEPlay("Anim/Water2", 60, 80) rescue nil'}
             - {wait: 24}
-            - {se: Anim/Saint9}
-            - {script: 'pfm_flash(150, 70, 225, 34, 220) rescue nil'}
-            - {wait: 36}
-            - var: [RB_CH16_STEP, 2]
-            - move:
-                who: player
-                route: [turn_down]
-                wait: false
-            - move:
-                who: RB Dread Plate (Underveil)
-                route:
-                - {opacity: 255}
-                wait: true
-            - tone: [0, 0, 0, 0, 18]
-            - {wait: 18}
-            - {wait: 26}
-            - {script: 'pbSEPlay("Anim/Darkness2", 50, 100) rescue nil'}
-            - move:
-                who: RB Dread Plate (Underveil)
-                route:
-                - dir_fix_on
-                - down
-                - {opacity: 0}
-                wait: true
-            - {se: GUI storage put down}
-            - {script: $game_map.autoplay rescue nil}
+            - {script: $player.heal_party}
+            - if: Prismfall::Bosses.wild_battle(:ZOROARK_CATHEDRAL)
+              then:
+              - {wait: 20}
+              - {se: Anim/Saint9}
+              - {script: 'pfm_flash(150, 70, 225, 34, 220) rescue nil'}
+              - {wait: 36}
+              - var: [RB_CH16_STEP, 2]
+              - move:
+                  who: player
+                  route: [turn_down]
+                  wait: false
+              - move:
+                  who: RB Dread Plate (Underveil)
+                  route:
+                  - {opacity: 255}
+                  wait: true
+              - tone: [0, 0, 0, 0, 18]
+              - {wait: 18}
+              - {wait: 26}
+              - {script: 'pbSEPlay("Anim/Darkness2", 50, 100) rescue nil'}
+              - move:
+                  who: RB Dread Plate (Underveil)
+                  route:
+                  - dir_fix_on
+                  - down
+                  - {opacity: 0}
+                  wait: true
+              - {se: GUI storage put down}
+              - {script: $game_map.autoplay rescue nil}
         else:
         - {script: 'r = []
 
@@ -1534,32 +1538,36 @@ events:
             - {wait: 18}
             - {script: 'pbSEPlay("Anim/Water2", 60, 80) rescue nil'}
             - {wait: 24}
-            - {se: Anim/Saint9}
-            - {script: 'pfm_flash(150, 70, 225, 34, 220) rescue nil'}
-            - {wait: 36}
-            - var: [RB_CH16_STEP, 2]
-            - move:
-                who: player
-                route: [turn_down]
-                wait: false
-            - move:
-                who: RB Dread Plate (Underveil)
-                route:
-                - {opacity: 255}
-                wait: true
-            - tone: [0, 0, 0, 0, 18]
-            - {wait: 18}
-            - {wait: 26}
-            - {script: 'pbSEPlay("Anim/Darkness2", 50, 100) rescue nil'}
-            - move:
-                who: RB Dread Plate (Underveil)
-                route:
-                - dir_fix_on
-                - down
-                - {opacity: 0}
-                wait: true
-            - {se: GUI storage put down}
-            - {script: $game_map.autoplay rescue nil}
+            - {script: $player.heal_party}
+            - if: Prismfall::Bosses.wild_battle(:ZOROARK_CATHEDRAL)
+              then:
+              - {wait: 20}
+              - {se: Anim/Saint9}
+              - {script: 'pfm_flash(150, 70, 225, 34, 220) rescue nil'}
+              - {wait: 36}
+              - var: [RB_CH16_STEP, 2]
+              - move:
+                  who: player
+                  route: [turn_down]
+                  wait: false
+              - move:
+                  who: RB Dread Plate (Underveil)
+                  route:
+                  - {opacity: 255}
+                  wait: true
+              - tone: [0, 0, 0, 0, 18]
+              - {wait: 18}
+              - {wait: 26}
+              - {script: 'pbSEPlay("Anim/Darkness2", 50, 100) rescue nil'}
+              - move:
+                  who: RB Dread Plate (Underveil)
+                  route:
+                  - dir_fix_on
+                  - down
+                  - {opacity: 0}
+                  wait: true
+              - {se: GUI storage put down}
+              - {script: $game_map.autoplay rescue nil}
         else:
         - {script: 'r = []
 
@@ -2239,32 +2247,36 @@ events:
             - {wait: 18}
             - {script: 'pbSEPlay("Anim/Water2", 60, 80) rescue nil'}
             - {wait: 24}
-            - {se: Anim/Saint9}
-            - {script: 'pfm_flash(150, 70, 225, 34, 220) rescue nil'}
-            - {wait: 36}
-            - var: [RB_CH16_STEP, 2]
-            - move:
-                who: player
-                route: [turn_down]
-                wait: false
-            - move:
-                who: RB Dread Plate (Underveil)
-                route:
-                - {opacity: 255}
-                wait: true
-            - tone: [0, 0, 0, 0, 18]
-            - {wait: 18}
-            - {wait: 26}
-            - {script: 'pbSEPlay("Anim/Darkness2", 50, 100) rescue nil'}
-            - move:
-                who: RB Dread Plate (Underveil)
-                route:
-                - dir_fix_on
-                - down
-                - {opacity: 0}
-                wait: true
-            - {se: GUI storage put down}
-            - {script: $game_map.autoplay rescue nil}
+            - {script: $player.heal_party}
+            - if: Prismfall::Bosses.wild_battle(:ZOROARK_CATHEDRAL)
+              then:
+              - {wait: 20}
+              - {se: Anim/Saint9}
+              - {script: 'pfm_flash(150, 70, 225, 34, 220) rescue nil'}
+              - {wait: 36}
+              - var: [RB_CH16_STEP, 2]
+              - move:
+                  who: player
+                  route: [turn_down]
+                  wait: false
+              - move:
+                  who: RB Dread Plate (Underveil)
+                  route:
+                  - {opacity: 255}
+                  wait: true
+              - tone: [0, 0, 0, 0, 18]
+              - {wait: 18}
+              - {wait: 26}
+              - {script: 'pbSEPlay("Anim/Darkness2", 50, 100) rescue nil'}
+              - move:
+                  who: RB Dread Plate (Underveil)
+                  route:
+                  - dir_fix_on
+                  - down
+                  - {opacity: 0}
+                  wait: true
+              - {se: GUI storage put down}
+              - {script: $game_map.autoplay rescue nil}
         else:
         - {script: 'r = []
 
@@ -2914,32 +2926,36 @@ events:
             - {wait: 18}
             - {script: 'pbSEPlay("Anim/Water2", 60, 80) rescue nil'}
             - {wait: 24}
-            - {se: Anim/Saint9}
-            - {script: 'pfm_flash(150, 70, 225, 34, 220) rescue nil'}
-            - {wait: 36}
-            - var: [RB_CH16_STEP, 2]
-            - move:
-                who: player
-                route: [turn_down]
-                wait: false
-            - move:
-                who: RB Dread Plate (Underveil)
-                route:
-                - {opacity: 255}
-                wait: true
-            - tone: [0, 0, 0, 0, 18]
-            - {wait: 18}
-            - {wait: 26}
-            - {script: 'pbSEPlay("Anim/Darkness2", 50, 100) rescue nil'}
-            - move:
-                who: RB Dread Plate (Underveil)
-                route:
-                - dir_fix_on
-                - down
-                - {opacity: 0}
-                wait: true
-            - {se: GUI storage put down}
-            - {script: $game_map.autoplay rescue nil}
+            - {script: $player.heal_party}
+            - if: Prismfall::Bosses.wild_battle(:ZOROARK_CATHEDRAL)
+              then:
+              - {wait: 20}
+              - {se: Anim/Saint9}
+              - {script: 'pfm_flash(150, 70, 225, 34, 220) rescue nil'}
+              - {wait: 36}
+              - var: [RB_CH16_STEP, 2]
+              - move:
+                  who: player
+                  route: [turn_down]
+                  wait: false
+              - move:
+                  who: RB Dread Plate (Underveil)
+                  route:
+                  - {opacity: 255}
+                  wait: true
+              - tone: [0, 0, 0, 0, 18]
+              - {wait: 18}
+              - {wait: 26}
+              - {script: 'pbSEPlay("Anim/Darkness2", 50, 100) rescue nil'}
+              - move:
+                  who: RB Dread Plate (Underveil)
+                  route:
+                  - dir_fix_on
+                  - down
+                  - {opacity: 0}
+                  wait: true
+              - {se: GUI storage put down}
+              - {script: $game_map.autoplay rescue nil}
         else:
         - {script: 'r = []
 
@@ -3589,32 +3605,36 @@ events:
             - {wait: 18}
             - {script: 'pbSEPlay("Anim/Water2", 60, 80) rescue nil'}
             - {wait: 24}
-            - {se: Anim/Saint9}
-            - {script: 'pfm_flash(150, 70, 225, 34, 220) rescue nil'}
-            - {wait: 36}
-            - var: [RB_CH16_STEP, 2]
-            - move:
-                who: player
-                route: [turn_down]
-                wait: false
-            - move:
-                who: RB Dread Plate (Underveil)
-                route:
-                - {opacity: 255}
-                wait: true
-            - tone: [0, 0, 0, 0, 18]
-            - {wait: 18}
-            - {wait: 26}
-            - {script: 'pbSEPlay("Anim/Darkness2", 50, 100) rescue nil'}
-            - move:
-                who: RB Dread Plate (Underveil)
-                route:
-                - dir_fix_on
-                - down
-                - {opacity: 0}
-                wait: true
-            - {se: GUI storage put down}
-            - {script: $game_map.autoplay rescue nil}
+            - {script: $player.heal_party}
+            - if: Prismfall::Bosses.wild_battle(:ZOROARK_CATHEDRAL)
+              then:
+              - {wait: 20}
+              - {se: Anim/Saint9}
+              - {script: 'pfm_flash(150, 70, 225, 34, 220) rescue nil'}
+              - {wait: 36}
+              - var: [RB_CH16_STEP, 2]
+              - move:
+                  who: player
+                  route: [turn_down]
+                  wait: false
+              - move:
+                  who: RB Dread Plate (Underveil)
+                  route:
+                  - {opacity: 255}
+                  wait: true
+              - tone: [0, 0, 0, 0, 18]
+              - {wait: 18}
+              - {wait: 26}
+              - {script: 'pbSEPlay("Anim/Darkness2", 50, 100) rescue nil'}
+              - move:
+                  who: RB Dread Plate (Underveil)
+                  route:
+                  - dir_fix_on
+                  - down
+                  - {opacity: 0}
+                  wait: true
+              - {se: GUI storage put down}
+              - {script: $game_map.autoplay rescue nil}
         else:
         - {script: 'r = []
 
@@ -4264,32 +4284,36 @@ events:
             - {wait: 18}
             - {script: 'pbSEPlay("Anim/Water2", 60, 80) rescue nil'}
             - {wait: 24}
-            - {se: Anim/Saint9}
-            - {script: 'pfm_flash(150, 70, 225, 34, 220) rescue nil'}
-            - {wait: 36}
-            - var: [RB_CH16_STEP, 2]
-            - move:
-                who: player
-                route: [turn_down]
-                wait: false
-            - move:
-                who: RB Dread Plate (Underveil)
-                route:
-                - {opacity: 255}
-                wait: true
-            - tone: [0, 0, 0, 0, 18]
-            - {wait: 18}
-            - {wait: 26}
-            - {script: 'pbSEPlay("Anim/Darkness2", 50, 100) rescue nil'}
-            - move:
-                who: RB Dread Plate (Underveil)
-                route:
-                - dir_fix_on
-                - down
-                - {opacity: 0}
-                wait: true
-            - {se: GUI storage put down}
-            - {script: $game_map.autoplay rescue nil}
+            - {script: $player.heal_party}
+            - if: Prismfall::Bosses.wild_battle(:ZOROARK_CATHEDRAL)
+              then:
+              - {wait: 20}
+              - {se: Anim/Saint9}
+              - {script: 'pfm_flash(150, 70, 225, 34, 220) rescue nil'}
+              - {wait: 36}
+              - var: [RB_CH16_STEP, 2]
+              - move:
+                  who: player
+                  route: [turn_down]
+                  wait: false
+              - move:
+                  who: RB Dread Plate (Underveil)
+                  route:
+                  - {opacity: 255}
+                  wait: true
+              - tone: [0, 0, 0, 0, 18]
+              - {wait: 18}
+              - {wait: 26}
+              - {script: 'pbSEPlay("Anim/Darkness2", 50, 100) rescue nil'}
+              - move:
+                  who: RB Dread Plate (Underveil)
+                  route:
+                  - dir_fix_on
+                  - down
+                  - {opacity: 0}
+                  wait: true
+              - {se: GUI storage put down}
+              - {script: $game_map.autoplay rescue nil}
         else:
         - {script: 'r = []
 
@@ -5059,32 +5083,36 @@ events:
             - {wait: 18}
             - {script: 'pbSEPlay("Anim/Water2", 60, 80) rescue nil'}
             - {wait: 24}
-            - {se: Anim/Saint9}
-            - {script: 'pfm_flash(150, 70, 225, 34, 220) rescue nil'}
-            - {wait: 36}
-            - var: [RB_CH16_STEP, 2]
-            - move:
-                who: player
-                route: [turn_down]
-                wait: false
-            - move:
-                who: RB Dread Plate (Underveil)
-                route:
-                - {opacity: 255}
-                wait: true
-            - tone: [0, 0, 0, 0, 18]
-            - {wait: 18}
-            - {wait: 26}
-            - {script: 'pbSEPlay("Anim/Darkness2", 50, 100) rescue nil'}
-            - move:
-                who: RB Dread Plate (Underveil)
-                route:
-                - dir_fix_on
-                - down
-                - {opacity: 0}
-                wait: true
-            - {se: GUI storage put down}
-            - {script: $game_map.autoplay rescue nil}
+            - {script: $player.heal_party}
+            - if: Prismfall::Bosses.wild_battle(:ZOROARK_CATHEDRAL)
+              then:
+              - {wait: 20}
+              - {se: Anim/Saint9}
+              - {script: 'pfm_flash(150, 70, 225, 34, 220) rescue nil'}
+              - {wait: 36}
+              - var: [RB_CH16_STEP, 2]
+              - move:
+                  who: player
+                  route: [turn_down]
+                  wait: false
+              - move:
+                  who: RB Dread Plate (Underveil)
+                  route:
+                  - {opacity: 255}
+                  wait: true
+              - tone: [0, 0, 0, 0, 18]
+              - {wait: 18}
+              - {wait: 26}
+              - {script: 'pbSEPlay("Anim/Darkness2", 50, 100) rescue nil'}
+              - move:
+                  who: RB Dread Plate (Underveil)
+                  route:
+                  - dir_fix_on
+                  - down
+                  - {opacity: 0}
+                  wait: true
+              - {se: GUI storage put down}
+              - {script: $game_map.autoplay rescue nil}
         else:
         - {script: 'r = []
 
@@ -5733,32 +5761,36 @@ events:
             - {wait: 18}
             - {script: 'pbSEPlay("Anim/Water2", 60, 80) rescue nil'}
             - {wait: 24}
-            - {se: Anim/Saint9}
-            - {script: 'pfm_flash(150, 70, 225, 34, 220) rescue nil'}
-            - {wait: 36}
-            - var: [RB_CH16_STEP, 2]
-            - move:
-                who: player
-                route: [turn_down]
-                wait: false
-            - move:
-                who: RB Dread Plate (Underveil)
-                route:
-                - {opacity: 255}
-                wait: true
-            - tone: [0, 0, 0, 0, 18]
-            - {wait: 18}
-            - {wait: 26}
-            - {script: 'pbSEPlay("Anim/Darkness2", 50, 100) rescue nil'}
-            - move:
-                who: RB Dread Plate (Underveil)
-                route:
-                - dir_fix_on
-                - down
-                - {opacity: 0}
-                wait: true
-            - {se: GUI storage put down}
-            - {script: $game_map.autoplay rescue nil}
+            - {script: $player.heal_party}
+            - if: Prismfall::Bosses.wild_battle(:ZOROARK_CATHEDRAL)
+              then:
+              - {wait: 20}
+              - {se: Anim/Saint9}
+              - {script: 'pfm_flash(150, 70, 225, 34, 220) rescue nil'}
+              - {wait: 36}
+              - var: [RB_CH16_STEP, 2]
+              - move:
+                  who: player
+                  route: [turn_down]
+                  wait: false
+              - move:
+                  who: RB Dread Plate (Underveil)
+                  route:
+                  - {opacity: 255}
+                  wait: true
+              - tone: [0, 0, 0, 0, 18]
+              - {wait: 18}
+              - {wait: 26}
+              - {script: 'pbSEPlay("Anim/Darkness2", 50, 100) rescue nil'}
+              - move:
+                  who: RB Dread Plate (Underveil)
+                  route:
+                  - dir_fix_on
+                  - down
+                  - {opacity: 0}
+                  wait: true
+              - {se: GUI storage put down}
+              - {script: $game_map.autoplay rescue nil}
         else:
         - {script: 'r = []
 
@@ -6548,32 +6580,36 @@ events:
             - {wait: 18}
             - {script: 'pbSEPlay("Anim/Water2", 60, 80) rescue nil'}
             - {wait: 24}
-            - {se: Anim/Saint9}
-            - {script: 'pfm_flash(150, 70, 225, 34, 220) rescue nil'}
-            - {wait: 36}
-            - var: [RB_CH16_STEP, 2]
-            - move:
-                who: player
-                route: [turn_down]
-                wait: false
-            - move:
-                who: RB Dread Plate (Underveil)
-                route:
-                - {opacity: 255}
-                wait: true
-            - tone: [0, 0, 0, 0, 18]
-            - {wait: 18}
-            - {wait: 26}
-            - {script: 'pbSEPlay("Anim/Darkness2", 50, 100) rescue nil'}
-            - move:
-                who: RB Dread Plate (Underveil)
-                route:
-                - dir_fix_on
-                - down
-                - {opacity: 0}
-                wait: true
-            - {se: GUI storage put down}
-            - {script: $game_map.autoplay rescue nil}
+            - {script: $player.heal_party}
+            - if: Prismfall::Bosses.wild_battle(:ZOROARK_CATHEDRAL)
+              then:
+              - {wait: 20}
+              - {se: Anim/Saint9}
+              - {script: 'pfm_flash(150, 70, 225, 34, 220) rescue nil'}
+              - {wait: 36}
+              - var: [RB_CH16_STEP, 2]
+              - move:
+                  who: player
+                  route: [turn_down]
+                  wait: false
+              - move:
+                  who: RB Dread Plate (Underveil)
+                  route:
+                  - {opacity: 255}
+                  wait: true
+              - tone: [0, 0, 0, 0, 18]
+              - {wait: 18}
+              - {wait: 26}
+              - {script: 'pbSEPlay("Anim/Darkness2", 50, 100) rescue nil'}
+              - move:
+                  who: RB Dread Plate (Underveil)
+                  route:
+                  - dir_fix_on
+                  - down
+                  - {opacity: 0}
+                  wait: true
+              - {se: GUI storage put down}
+              - {script: $game_map.autoplay rescue nil}
         else:
         - {script: 'r = []
 
@@ -7222,32 +7258,36 @@ events:
             - {wait: 18}
             - {script: 'pbSEPlay("Anim/Water2", 60, 80) rescue nil'}
             - {wait: 24}
-            - {se: Anim/Saint9}
-            - {script: 'pfm_flash(150, 70, 225, 34, 220) rescue nil'}
-            - {wait: 36}
-            - var: [RB_CH16_STEP, 2]
-            - move:
-                who: player
-                route: [turn_down]
-                wait: false
-            - move:
-                who: RB Dread Plate (Underveil)
-                route:
-                - {opacity: 255}
-                wait: true
-            - tone: [0, 0, 0, 0, 18]
-            - {wait: 18}
-            - {wait: 26}
-            - {script: 'pbSEPlay("Anim/Darkness2", 50, 100) rescue nil'}
-            - move:
-                who: RB Dread Plate (Underveil)
-                route:
-                - dir_fix_on
-                - down
-                - {opacity: 0}
-                wait: true
-            - {se: GUI storage put down}
-            - {script: $game_map.autoplay rescue nil}
+            - {script: $player.heal_party}
+            - if: Prismfall::Bosses.wild_battle(:ZOROARK_CATHEDRAL)
+              then:
+              - {wait: 20}
+              - {se: Anim/Saint9}
+              - {script: 'pfm_flash(150, 70, 225, 34, 220) rescue nil'}
+              - {wait: 36}
+              - var: [RB_CH16_STEP, 2]
+              - move:
+                  who: player
+                  route: [turn_down]
+                  wait: false
+              - move:
+                  who: RB Dread Plate (Underveil)
+                  route:
+                  - {opacity: 255}
+                  wait: true
+              - tone: [0, 0, 0, 0, 18]
+              - {wait: 18}
+              - {wait: 26}
+              - {script: 'pbSEPlay("Anim/Darkness2", 50, 100) rescue nil'}
+              - move:
+                  who: RB Dread Plate (Underveil)
+                  route:
+                  - dir_fix_on
+                  - down
+                  - {opacity: 0}
+                  wait: true
+              - {se: GUI storage put down}
+              - {script: $game_map.autoplay rescue nil}
         else:
         - {script: 'r = []
 
@@ -7896,32 +7936,36 @@ events:
             - {wait: 18}
             - {script: 'pbSEPlay("Anim/Water2", 60, 80) rescue nil'}
             - {wait: 24}
-            - {se: Anim/Saint9}
-            - {script: 'pfm_flash(150, 70, 225, 34, 220) rescue nil'}
-            - {wait: 36}
-            - var: [RB_CH16_STEP, 2]
-            - move:
-                who: player
-                route: [turn_down]
-                wait: false
-            - move:
-                who: RB Dread Plate (Underveil)
-                route:
-                - {opacity: 255}
-                wait: true
-            - tone: [0, 0, 0, 0, 18]
-            - {wait: 18}
-            - {wait: 26}
-            - {script: 'pbSEPlay("Anim/Darkness2", 50, 100) rescue nil'}
-            - move:
-                who: RB Dread Plate (Underveil)
-                route:
-                - dir_fix_on
-                - down
-                - {opacity: 0}
-                wait: true
-            - {se: GUI storage put down}
-            - {script: $game_map.autoplay rescue nil}
+            - {script: $player.heal_party}
+            - if: Prismfall::Bosses.wild_battle(:ZOROARK_CATHEDRAL)
+              then:
+              - {wait: 20}
+              - {se: Anim/Saint9}
+              - {script: 'pfm_flash(150, 70, 225, 34, 220) rescue nil'}
+              - {wait: 36}
+              - var: [RB_CH16_STEP, 2]
+              - move:
+                  who: player
+                  route: [turn_down]
+                  wait: false
+              - move:
+                  who: RB Dread Plate (Underveil)
+                  route:
+                  - {opacity: 255}
+                  wait: true
+              - tone: [0, 0, 0, 0, 18]
+              - {wait: 18}
+              - {wait: 26}
+              - {script: 'pbSEPlay("Anim/Darkness2", 50, 100) rescue nil'}
+              - move:
+                  who: RB Dread Plate (Underveil)
+                  route:
+                  - dir_fix_on
+                  - down
+                  - {opacity: 0}
+                  wait: true
+              - {se: GUI storage put down}
+              - {script: $game_map.autoplay rescue nil}
         else:
         - {script: 'r = []
 
@@ -8570,32 +8614,36 @@ events:
             - {wait: 18}
             - {script: 'pbSEPlay("Anim/Water2", 60, 80) rescue nil'}
             - {wait: 24}
-            - {se: Anim/Saint9}
-            - {script: 'pfm_flash(150, 70, 225, 34, 220) rescue nil'}
-            - {wait: 36}
-            - var: [RB_CH16_STEP, 2]
-            - move:
-                who: player
-                route: [turn_down]
-                wait: false
-            - move:
-                who: RB Dread Plate (Underveil)
-                route:
-                - {opacity: 255}
-                wait: true
-            - tone: [0, 0, 0, 0, 18]
-            - {wait: 18}
-            - {wait: 26}
-            - {script: 'pbSEPlay("Anim/Darkness2", 50, 100) rescue nil'}
-            - move:
-                who: RB Dread Plate (Underveil)
-                route:
-                - dir_fix_on
-                - down
-                - {opacity: 0}
-                wait: true
-            - {se: GUI storage put down}
-            - {script: $game_map.autoplay rescue nil}
+            - {script: $player.heal_party}
+            - if: Prismfall::Bosses.wild_battle(:ZOROARK_CATHEDRAL)
+              then:
+              - {wait: 20}
+              - {se: Anim/Saint9}
+              - {script: 'pfm_flash(150, 70, 225, 34, 220) rescue nil'}
+              - {wait: 36}
+              - var: [RB_CH16_STEP, 2]
+              - move:
+                  who: player
+                  route: [turn_down]
+                  wait: false
+              - move:
+                  who: RB Dread Plate (Underveil)
+                  route:
+                  - {opacity: 255}
+                  wait: true
+              - tone: [0, 0, 0, 0, 18]
+              - {wait: 18}
+              - {wait: 26}
+              - {script: 'pbSEPlay("Anim/Darkness2", 50, 100) rescue nil'}
+              - move:
+                  who: RB Dread Plate (Underveil)
+                  route:
+                  - dir_fix_on
+                  - down
+                  - {opacity: 0}
+                  wait: true
+              - {se: GUI storage put down}
+              - {script: $game_map.autoplay rescue nil}
         else:
         - {script: 'r = []
 
