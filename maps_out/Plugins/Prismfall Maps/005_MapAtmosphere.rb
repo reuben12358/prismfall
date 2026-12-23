@@ -457,6 +457,11 @@ module PrismfallMaps
     864 => [8, -8, -12, 6],   # Wyrmscar Rift
     865 => [14, 4, -6, 2],   # Wyrmscar Depths
     868 => [10, 6, 16, 4],   # The Rainbow Scar
+    719 => [-18, -14, 18, 10],   # Yesterday's Road Dusk Hole
+    727 => [10, 0, -12, 4],   # Vertebrae Sunken Cellar
+    729 => [-18, -14, 18, 10],   # Yesterday's Road Gloam Cut
+    875 => [-6, 4, -4, 4],   # Gloamwood Burrow
+    876 => [14, -6, -16, 6],   # Wyrmscar Rift Ember Den
     870 => [8, 2, -6, 0],   # Thornwatch
     871 => [12, 4, -8, 0],   # Thornwatch Pokémon Center
     872 => [12, -2, -10, 4],   # The Wyrmspine
@@ -649,6 +654,10 @@ module PrismfallMaps
     864 => ["prismfall_cave", 0, 36, 0, 200, 1, 0],   # Wyrmscar Rift
     865 => ["prismfall_cave", 0, 28, 1, 200, 0, -1],   # Wyrmscar Depths
     868 => ["prismfall_glass", 0, 42, 1, 200, 1, -1],   # The Rainbow Scar
+    719 => ["prismfall_glass", 0, 18, 1, 150, 1, 0],   # Yesterday's Road Dusk Hole
+    729 => ["prismfall_glass", 0, 18, 1, 150, 1, 0],   # Yesterday's Road Gloam Cut
+    875 => ["prismfall_cave", 0, 24, 0, 150, 1, 0],   # Gloamwood Burrow
+    876 => ["prismfall_cave", 0, 28, 1, 170, 1, -1],   # Wyrmscar Rift Ember Den
     884 => ["prismfall_cave", 0, 40, 0, 200, 1, 0],   # Sovereign's Ascent 1F
     885 => ["prismfall_cave", 0, 36, 0, 200, -1, 0],   # Sovereign's Ascent 2F
     888 => ["prismfall_glass", 0, 48, 1, 200, 1, -1],   # The Glassfall Scar

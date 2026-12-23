@@ -31920,6 +31920,181 @@
    },
    "layout": "The eighteen-obelisk summit, the Null Obelisk and the Convergence Altar.",
    "connections": []
+  },
+  {
+   "origin": "optional_areas",
+   "id": 729,
+   "name": "Yesterday's Road Gloam Cut",
+   "act": 4,
+   "kingdom": "Antumbra",
+   "kind": "dungeon",
+   "size": [
+    38,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 12,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 772,
+     "at": [
+      17,
+      30
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Yesterday's Road, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 727,
+   "name": "Vertebrae Sunken Cellar",
+   "act": 4,
+   "kingdom": "Ossaria",
+   "kind": "dungeon",
+   "size": [
+    30,
+    30
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 12,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 773,
+     "at": [
+      17,
+      98
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Vertebrae, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 719,
+   "name": "Yesterday's Road Dusk Hole",
+   "act": 4,
+   "kingdom": "Antumbra",
+   "kind": "dungeon",
+   "size": [
+    30,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 12,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 772,
+     "at": [
+      21,
+      61
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Yesterday's Road, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 875,
+   "name": "Gloamwood Burrow",
+   "act": 5,
+   "kingdom": "Elowen",
+   "kind": "dungeon",
+   "size": [
+    38,
+    26
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 17,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 860,
+     "at": [
+      75,
+      38
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of The Gloamwood, 3 item balls"
+   ]
+  },
+  {
+   "origin": "optional_areas",
+   "id": 876,
+   "name": "Wyrmscar Rift Ember Den",
+   "act": 5,
+   "kingdom": "Ashkaar",
+   "kind": "dungeon",
+   "size": [
+    30,
+    34
+   ],
+   "tileset": 57,
+   "bgm": "Dungeon - Cave",
+   "segment": 17,
+   "metadata": {
+    "Outdoor": false,
+    "ShowArea": true,
+    "BattleBack": "cave"
+   },
+   "layout": "gen_optional_areas",
+   "connections": [
+    {
+     "type": "door",
+     "name": "way in",
+     "from": 864,
+     "at": [
+      20,
+      32
+     ]
+    }
+   ],
+   "features": [
+    "optional side cave: wild Pokemon of Wyrmscar Rift, 3 item balls"
+   ]
   }
  ]
 }

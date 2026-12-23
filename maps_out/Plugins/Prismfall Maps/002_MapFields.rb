@@ -466,6 +466,7 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[712] = :SNOWY_MOUNTAIN   # The Whalebone Road
   FieldEffects::MAP_FIELDS[713] = :FROZEN_LAKE   # Frostfang Pass Rime Grotto
   FieldEffects::MAP_FIELDS[714] = :FROZEN_LAKE   # Frostfang Pass Frost Den
+  FieldEffects::MAP_FIELDS[719] = :CRYSTAL_CAVERN   # Yesterday's Road Dusk Hole
   FieldEffects::MAP_FIELDS[720] = :SNOWY_MOUNTAIN   # The Thane's Sled-Road
   FieldEffects::MAP_FIELDS[721] = :SNOWY_MOUNTAIN   # The Mast Glacier
   FieldEffects::MAP_FIELDS[722] = :FACTORY   # Cloudstair Cable Cut
@@ -473,7 +474,9 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[724] = :MOUNTAIN   # Cloudstair - Lower
   FieldEffects::MAP_FIELDS[725] = :MOUNTAIN   # Cloudstair - Inner
   FieldEffects::MAP_FIELDS[726] = :MOUNTAIN   # Cloudstair - Summit
+  FieldEffects::MAP_FIELDS[727] = :DESERT   # Vertebrae Sunken Cellar
   FieldEffects::MAP_FIELDS[728] = :BLEED   # Stillwater
+  FieldEffects::MAP_FIELDS[729] = :CRYSTAL_CAVERN   # Yesterday's Road Gloam Cut
   FieldEffects::MAP_FIELDS[730] = :SNOWY_MOUNTAIN   # Anchorhold
   FieldEffects::MAP_FIELDS[731] = :NONE   # Anchorhold Pokémon Center
   FieldEffects::MAP_FIELDS[732] = :STORMFRONT   # The Tetherline
@@ -619,6 +622,8 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[872] = :DRAGONS_DEN   # The Wyrmspine
   FieldEffects::MAP_FIELDS[873] = :CAVE   # Thornwar Marches Hollow
   FieldEffects::MAP_FIELDS[874] = :VOLCANIC   # Wyrmscar Rift Brand Den
+  FieldEffects::MAP_FIELDS[875] = :CAVE   # Gloamwood Burrow
+  FieldEffects::MAP_FIELDS[876] = :VOLCANIC   # Wyrmscar Rift Ember Den
   FieldEffects::MAP_FIELDS[880] = :MOUNTAIN   # The Pilgrim Pass
   FieldEffects::MAP_FIELDS[884] = :CAVE   # Sovereign's Ascent 1F
   FieldEffects::MAP_FIELDS[885] = :CAVE   # Sovereign's Ascent 2F

@@ -3023,6 +3023,13 @@ ShowArea = true
 BattleBack = ice
 SnapEdges = true
 #-------------------------------
+[719]   # Yesterday's Road Dusk Hole
+Name = Yesterday's Road Dusk Hole
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
 [720]   # The Thane's Sled-Road
 Name = The Thane's Sled-Road
 ShowArea = true
@@ -3078,6 +3085,13 @@ Bicycle = true
 MapPosition = 0,19,15
 BattleBack = mountain
 #-------------------------------
+[727]   # Vertebrae Sunken Cellar
+Name = Vertebrae Sunken Cellar
+Outdoor = false
+ShowArea = true
+BattleBack = rocky
+SnapEdges = true
+#-------------------------------
 [728]   # Stillwater
 Name = Stillwater
 ShowArea = true
@@ -3085,6 +3099,13 @@ Outdoor = true
 Bicycle = false
 MapPosition = 0,2,3
 BattleBack = snow
+#-------------------------------
+[729]   # Yesterday's Road Gloam Cut
+Name = Yesterday's Road Gloam Cut
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
 #-------------------------------
 [730]   # Anchorhold
 Name = Anchorhold
@@ -4126,6 +4147,20 @@ SnapEdges = true
 #-------------------------------
 [874]   # Wyrmscar Rift Brand Den
 Name = Wyrmscar Rift Brand Den
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[875]   # Gloamwood Burrow
+Name = Gloamwood Burrow
+Outdoor = false
+ShowArea = true
+BattleBack = cave
+SnapEdges = true
+#-------------------------------
+[876]   # Wyrmscar Rift Ember Den
+Name = Wyrmscar Rift Ember Den
 Outdoor = false
 ShowArea = true
 BattleBack = cave

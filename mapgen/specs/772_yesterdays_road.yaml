@@ -352,4 +352,38 @@ events:
     move: fixed
     cond: {self: A}
   story: event_wave
+- type: event
+  name: OA way in Yesterday's Road Gloam Cut
+  at: [17, 30]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"Yesterday's Road Gloam Cut: a dark hollow that does not reflect your light. Go in?\"))\n  pbSEPlay(\"Door enter\", 80,\
+        \ 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 729\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 29\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_oa_antumbra, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 13]
+  story: optional_areas
+- type: event
+  name: OA way in Yesterday's Road Dusk Hole
+  at: [21, 61]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"Yesterday's Road Dusk Hole: a dark hollow that does not reflect your light. Go in?\"))\n  pbSEPlay(\"Door enter\", 80,\
+        \ 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 719\n    $game_temp.player_new_x = 15\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction\
+        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_oa_antumbra, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 13]
+  story: optional_areas
 raw: data/raw/772.npy

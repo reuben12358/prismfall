@@ -6081,3 +6081,185 @@ areas:
   arrive:
   - 17
   - 21
+- id: 729
+  chapter: 13
+  name: Yesterday's Road Gloam Cut
+  host: 772
+  host_spec: 772_yesterdays_road.yaml
+  door:
+  - 17
+  - 30
+  kingdom: Antumbra
+  seed: 7729
+  size:
+  - 38
+  - 34
+  encounters:
+  - 20,MALAMAR,71,73
+  - 20,MISMAGIUS,71,73
+  - 15,BRONZONG,71,73
+  - 15,SIGILYPH,71,73
+  - 10,HAUNTER,71,73
+  - 10,MAGNETON,71,73
+  - 10,CHANDELURE,71,73
+  items:
+  - - EXPCANDYL
+    - 3
+  - - ABILITYCAPSULE
+    - 1
+  - - DAWNSTONE
+    - 1
+  spec: 729_oa_yesterday_s_road_gloam_cut.yaml
+  arrive:
+  - 19
+  - 29
+- id: 727
+  chapter: 13
+  name: Vertebrae Sunken Cellar
+  host: 773
+  host_spec: 773_the_vertebrae.yaml
+  door:
+  - 17
+  - 98
+  kingdom: Ossaria
+  seed: 7727
+  size:
+  - 30
+  - 30
+  encounters:
+  - 20,GIGALITH,72,74
+  - 20,AGGRON,72,74
+  - 15,SKARMORY,72,74
+  - 15,GLISCOR,72,74
+  - 10,BRONZONG,72,74
+  - 10,TYRANITAR,72,74
+  - 10,EXCADRILL,72,74
+  items:
+  - - EXPCANDYL
+    - 3
+  - - ABILITYCAPSULE
+    - 1
+  - - LEAFSTONE
+    - 1
+  spec: 727_oa_vertebrae_sunken_cellar.yaml
+  arrive:
+  - 15
+  - 25
+- id: 719
+  chapter: 13
+  name: Yesterday's Road Dusk Hole
+  host: 772
+  host_spec: 772_yesterdays_road.yaml
+  door:
+  - 21
+  - 61
+  kingdom: Antumbra
+  seed: 7719
+  size:
+  - 30
+  - 26
+  encounters:
+  - 20,MALAMAR,71,73
+  - 20,MISMAGIUS,71,73
+  - 15,BRONZONG,71,73
+  - 15,SIGILYPH,71,73
+  - 10,HAUNTER,71,73
+  - 10,MAGNETON,71,73
+  - 10,CHANDELURE,71,73
+  items:
+  - - EXPCANDYL
+    - 3
+  - - ABILITYCAPSULE
+    - 1
+  - - SILKSCARF
+    - 1
+  spec: 719_oa_yesterday_s_road_dusk_hole.yaml
+  arrive:
+  - 15
+  - 21
+- id: 875
+  chapter: 18
+  name: Gloamwood Burrow
+  host: 860
+  host_spec: 860_the_gloamwood.yaml
+  door:
+  - 75
+  - 38
+  kingdom: Elowen
+  seed: 7875
+  size:
+  - 38
+  - 26
+  encounters:
+  - 6,FLORGES,85,87
+  - 6,WHIMSICOTT,85,87
+  - 4,TOGEKISS,85,87
+  - 6,GARDEVOIR,85,87
+  - 4,GALLADE,85,87
+  - 6,HATTERENE,85,87
+  - 6,GRIMMSNARL,85,87
+  - 6,ALCREMIE,85,87
+  - 6,SHIINOTIC,85,87
+  - 6,AMOONGUSS,85,87
+  - 6,BRELOOM,85,87
+  - 6,TREVENANT,85,87
+  - 6,LEAVANNY,85,87
+  - 4,VESPIQUEN,85,87
+  - 4,MIMIKYU,85,87
+  - 6,RIBOMBEE,85,87
+  - 6,KLEFKI,85,87
+  - 6,COMFEY,85,87
+  items:
+  - - EXPCANDYXL
+    - 3
+  - - ABILITYPATCH
+    - 1
+  - - TWISTEDSPOON
+    - 1
+  spec: 875_oa_gloamwood_burrow.yaml
+  arrive:
+  - 19
+  - 21
+- id: 876
+  chapter: 18
+  name: Wyrmscar Rift Ember Den
+  host: 864
+  host_spec: 864_wyrmscar_rift.yaml
+  door:
+  - 20
+  - 32
+  kingdom: Ashkaar
+  seed: 7876
+  size:
+  - 30
+  - 34
+  encounters:
+  - 10,FRAXURE,85,88
+  - 8,GABITE,85,88
+  - 8,DRUDDIGON,85,88
+  - 6,SHELGON,85,88
+  - 6,ZWEILOUS,85,88
+  - 6,HAKAMOO,85,88
+  - 6,DRAGONAIR,85,88
+  - 6,SLIGGOO,85,88
+  - 6,DRAKLOAK,85,88
+  - 6,TURTONATOR,85,88
+  - 6,DURALUDON,85,88
+  - 2,GARCHOMP,85,88
+  - 2,DRAGONITE,85,88
+  - 6,NOIVERN,85,88
+  - 4,DRACOZOLT,85,88
+  - 4,DRACOVISH,85,88
+  - 2,FLYGON,85,88
+  - 6,CAMERUPT,85,88
+  items:
+  - - EXPCANDYXL
+    - 3
+  - - ABILITYPATCH
+    - 1
+  - - MIRACLESEED
+    - 1
+  spec: 876_oa_wyrmscar_rift_ember_den.yaml
+  arrive:
+  - 15
+  - 29

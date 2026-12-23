@@ -471,6 +471,7 @@
 712	303	The Whalebone Road
 713	704	Frostfang Pass Rime Grotto
 714	705	Frostfang Pass Frost Den
+719	772	Yesterday's Road Dusk Hole
 720	304	The Thane's Sled-Road
 721	720	The Mast Glacier
 722	724	Cloudstair Cable Cut
@@ -478,7 +479,9 @@
 724	732	Cloudstair - Lower
 725	724	Cloudstair - Inner
 726	320	Cloudstair - Summit
+727	773	Vertebrae Sunken Cellar
 728	720	Stillwater
+729	772	Yesterday's Road Gloam Cut
 730	721	Anchorhold
 731	730	Anchorhold Pokémon Center
 732	323	The Tetherline
@@ -624,6 +627,8 @@
 872	0	The Wyrmspine
 873	861	Thornwar Marches Hollow
 874	864	Wyrmscar Rift Brand Den
+875	860	Gloamwood Burrow
+876	864	Wyrmscar Rift Ember Den
 880	0	The Pilgrim Pass
 884	0	Sovereign's Ascent 1F
 885	0	Sovereign's Ascent 2F
