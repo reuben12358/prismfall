@@ -17,7 +17,7 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
 ## Claude
 
 - [x] **Hollis and Astrid in Chapter 19 (Ruin): can it be won?** Yes, 1 in 22 by a pilot who knows the rules (`design/RUIN_ROUTE.md`). Left as it is.
-- [ ] **The new story, New Game to the end, in one sitting in the real engine.** It has been checked scene by scene and in stretches, never in one go.
+- [x] **The new story, New Game to the end, in one go in the real engine** (2026-12-23): Act I in 40 minutes, Acts II to V in about three hours, one save after another, to The Open Sky. Battles won for the walker, not fought.
 - [ ] **The Ruin route past Renegade's ten hours** (Reuben, 2026-12-22; `design/RUIN_ROUTE.md`). Done: counted and measured;
   the old story's leftovers off it; the Wardens' last stands on it; nobody holds back (Bosses 134: a rule from the story for
   everybody, Hard teams and Hard's thinking on Standard, four and four in Ch19-20). Done 2026-12-23: the patrols (Core 088); the guardian of the Dread Plate (Bosses 137); every other Plate has one. The robbed kingdoms' road trainers come back (Core 089). **(Gemini)** the lines in Bosses 134 (REVIEW 29).
