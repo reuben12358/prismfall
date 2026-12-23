@@ -230,6 +230,27 @@ WR::FIGHTS["EF_SIGRUN"] = { :label => "Ch3 Sigrun on the Gullcry cliffs (one Sal
                       :foe => proc { [*Prismfall::EarlyFaces::FIGHTS[id][:foes][0], 5] }, :start => proc { Prismfall::EarlyFaces.fight(id) } }
 end
 
+# The Ruin Route's patrols (Core 088, 2026-12-23): two at once, on a road of that chapter. PAT<ch>, and PAT<ch>H with the type the
+# test's teams use most already known (the worst case: a one-type player). The fourth patrol's third trainer comes after, on its own: PATT.
+{ 13 => [773, :MOUNTAIN], 15 => [801, :DESERT], 17 => [841, :SILKWOOD], 18 => [872, :MOUNTAIN] }.each do |ch, (map, field)|
+  { "" => nil, "H" => :known }.each do |tail, known|
+    WR::FIGHTS["PAT#{ch}#{tail}"] = { :label => "Ch#{ch} Ruin: a patrol#{known ? ', and they know what you use' : ''} (#{field}, double)", :cap => 0, :badges => ch - 1, :size => 6, :field => field, :r4 => true, :double => true,
+                                      :foe => proc { [:WARDGUARD, "Aldous", 0] },
+                                      :start => proc {
+                                        $game_variables[102] = ch
+                                        $game_map.define_singleton_method(:map_id) { map }
+                                        r = Prismfall::RuinPatrols
+                                        r.book[:hits].clear
+                                        if known
+                                          best = $player.party.flat_map(&:moves).select { |m| m.power.to_i > 1 }.map(&:type).tally.max_by { |_t, n| n }
+                                          r::HEARD_FROM.times { r.hit(best[0]) } if best
+                                        end
+                                        setBattleRule("canLose"); setBattleRule("field", field)
+                                        r.fight(*r.team.first(2))
+                                      } }
+  end
+end
+
 # Ordinary road trainers (2026-12-18). The fought walk of Acts II-III (020_RealBattles.rb) lost 52% of its first tries
 # against the ordinary trainers of the Snowy Mountain roads and 0-7% on most other fields, with the party above them
 # in level. These cells put the same trainers in front of the test's typical team at the cap in force, on their road's
