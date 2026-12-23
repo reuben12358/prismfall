@@ -419,7 +419,8 @@ events:
               route: [down, turn_down]
               wait: true
           - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off Edda''s ferry in Ferrow''s Landing—stop right here!'
-          - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
+          - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
+              :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
             then:
             - {script: 'pfm_set(:rb_ch19_ruin_tag_done)'}
             - {se: Player bump}
@@ -444,7 +445,8 @@ events:
         - if: pfm?(:rb_ch19_ruin_tag_done)
           then:
           - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you—then I have to try!'
-          - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
+          - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
+              :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
             then:
             - move:
                 who: RB Juno (Eighteen Gates)
@@ -516,7 +518,8 @@ events:
             route: [dir_fix_on, down, dir_fix_off]
             wait: true
         - '\pf[HOLLIS,serious]Hollis: Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!'
-        - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
+        - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field", :MOUNTAIN);
+            TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
           then:
           - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a single wasted turn, and not one move thrown out of anger.'
           - {wait: 10}
@@ -607,7 +610,8 @@ events:
               route: [down, turn_down]
               wait: true
           - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off Edda''s ferry in Ferrow''s Landing—stop right here!'
-          - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
+          - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
+              :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
             then:
             - {script: 'pfm_set(:rb_ch19_ruin_tag_done)'}
             - {se: Player bump}
@@ -632,7 +636,8 @@ events:
         - if: pfm?(:rb_ch19_ruin_tag_done)
           then:
           - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you—then I have to try!'
-          - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
+          - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
+              :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
             then:
             - move:
                 who: RB Juno (Eighteen Gates)
@@ -704,7 +709,8 @@ events:
             route: [dir_fix_on, down, dir_fix_off]
             wait: true
         - '\pf[HOLLIS,serious]Hollis: Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!'
-        - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
+        - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field", :MOUNTAIN);
+            TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
           then:
           - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a single wasted turn, and not one move thrown out of anger.'
           - {wait: 10}
@@ -796,7 +802,8 @@ events:
               route: [down, turn_down]
               wait: true
           - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off Edda''s ferry in Ferrow''s Landing—stop right here!'
-          - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
+          - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
+              :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
             then:
             - {script: 'pfm_set(:rb_ch19_ruin_tag_done)'}
             - {se: Player bump}
@@ -821,7 +828,8 @@ events:
         - if: pfm?(:rb_ch19_ruin_tag_done)
           then:
           - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you—then I have to try!'
-          - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
+          - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
+              :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
             then:
             - move:
                 who: RB Juno (Eighteen Gates)
@@ -893,7 +901,8 @@ events:
             route: [dir_fix_on, down, dir_fix_off]
             wait: true
         - '\pf[HOLLIS,serious]Hollis: Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!'
-        - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
+        - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field", :MOUNTAIN);
+            TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
           then:
           - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a single wasted turn, and not one move thrown out of anger.'
           - {wait: 10}
@@ -985,7 +994,8 @@ events:
               route: [down, turn_down]
               wait: true
           - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off Edda''s ferry in Ferrow''s Landing—stop right here!'
-          - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
+          - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
+              :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
             then:
             - {script: 'pfm_set(:rb_ch19_ruin_tag_done)'}
             - {se: Player bump}
@@ -1010,7 +1020,8 @@ events:
         - if: pfm?(:rb_ch19_ruin_tag_done)
           then:
           - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you—then I have to try!'
-          - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
+          - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
+              :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
             then:
             - move:
                 who: RB Juno (Eighteen Gates)
@@ -1082,7 +1093,8 @@ events:
             route: [dir_fix_on, down, dir_fix_off]
             wait: true
         - '\pf[HOLLIS,serious]Hollis: Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!'
-        - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
+        - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field", :MOUNTAIN);
+            TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
           then:
           - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a single wasted turn, and not one move thrown out of anger.'
           - {wait: 10}
@@ -1174,7 +1186,8 @@ events:
               route: [down, turn_down]
               wait: true
           - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off Edda''s ferry in Ferrow''s Landing—stop right here!'
-          - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
+          - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
+              :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
             then:
             - {script: 'pfm_set(:rb_ch19_ruin_tag_done)'}
             - {se: Player bump}
@@ -1199,7 +1212,8 @@ events:
         - if: pfm?(:rb_ch19_ruin_tag_done)
           then:
           - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you—then I have to try!'
-          - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
+          - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
+              :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
             then:
             - move:
                 who: RB Juno (Eighteen Gates)
@@ -1271,7 +1285,8 @@ events:
             route: [dir_fix_on, down, dir_fix_off]
             wait: true
         - '\pf[HOLLIS,serious]Hollis: Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!'
-        - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
+        - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field", :MOUNTAIN);
+            TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
           then:
           - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a single wasted turn, and not one move thrown out of anger.'
           - {wait: 10}
@@ -1363,7 +1378,8 @@ events:
               route: [down, turn_down]
               wait: true
           - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off Edda''s ferry in Ferrow''s Landing—stop right here!'
-          - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
+          - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
+              :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
             then:
             - {script: 'pfm_set(:rb_ch19_ruin_tag_done)'}
             - {se: Player bump}
@@ -1388,7 +1404,8 @@ events:
         - if: pfm?(:rb_ch19_ruin_tag_done)
           then:
           - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you—then I have to try!'
-          - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
+          - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
+              :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
             then:
             - move:
                 who: RB Juno (Eighteen Gates)
@@ -1460,7 +1477,8 @@ events:
             route: [dir_fix_on, down, dir_fix_off]
             wait: true
         - '\pf[HOLLIS,serious]Hollis: Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!'
-        - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
+        - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field", :MOUNTAIN);
+            TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
           then:
           - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a single wasted turn, and not one move thrown out of anger.'
           - {wait: 10}
@@ -1552,7 +1570,8 @@ events:
               route: [down, turn_down]
               wait: true
           - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off Edda''s ferry in Ferrow''s Landing—stop right here!'
-          - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
+          - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
+              :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
             then:
             - {script: 'pfm_set(:rb_ch19_ruin_tag_done)'}
             - {se: Player bump}
@@ -1577,7 +1596,8 @@ events:
         - if: pfm?(:rb_ch19_ruin_tag_done)
           then:
           - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you—then I have to try!'
-          - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
+          - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
+              :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
             then:
             - move:
                 who: RB Juno (Eighteen Gates)
@@ -1649,7 +1669,8 @@ events:
             route: [dir_fix_on, down, dir_fix_off]
             wait: true
         - '\pf[HOLLIS,serious]Hollis: Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!'
-        - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
+        - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field", :MOUNTAIN);
+            TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
           then:
           - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a single wasted turn, and not one move thrown out of anger.'
           - {wait: 10}

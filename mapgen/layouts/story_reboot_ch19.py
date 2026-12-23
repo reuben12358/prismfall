@@ -44,8 +44,9 @@ FADEIN = [{'tone': [0, 0, 0, 0, 18]}, {'wait': 18}]
 TO_CHAPTER_20 = [SETV(5), {'var': ['STORY_CHAPTER', 20]}]
 
 
-def fight(call, field='PRISM_ARENA'):
-    return 'setBattleRule("field", :%s); TrainerBattle.start(%s)' % (field, call)
+def fight(call, field='PRISM_ARENA', looks=''):
+    # `looks`: another field's picture behind it. The road's fights are Mountain, whose picture is a meadow with a waterfall; this is Crownhaven
+    return ('EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:%s)) if defined?(PrismfallEBDX) && defined?(EliteBattle); ' % looks if looks else '') + 'setBattleRule("field", :%s); TrainerBattle.start(%s)' % (field, call)
 
 
 # ---- 893: The Coronation Road — Hollis's final honorable stand / the Last Alliance of Wardens ------------------------
@@ -64,7 +65,7 @@ def coronation_road():
         P('HOLLIS', 'neutral', "I won't hide behind paperwork today. If the Open Sky has steel behind its hope—show it to me here."),
         MV(HOL, ['down']), MV('player', ['dir_fix_on', 'down', 'dir_fix_off']),
         P('HOLLIS', 'serious', "Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!"),
-        IF(fight(':COMMANDER_HOLLIS, "Hollis", 3', 'MOUNTAIN'), [
+        IF(fight(':COMMANDER_HOLLIS, "Hollis", 3', 'MOUNTAIN', 'CITY'), [
             P('HOLLIS', 'deadpan', "...Clean victory. Not a single wasted turn, and not one move thrown out of anger."),
             {'wait': 10}, MV(HOL, ['through_on', 'up', 'left 2', 'turn_right', 'wait 6', {'graphic': ['pose_HOLLIS', 0, 2, 3]}]), {'wait': 14},   # out of your way, and a hand up
             SE('Ferry Foghorn'), SHAKE(2, 4, 24), MV(HOL, [{'graphic': ['HOLLIS', 0, 6, 0]}, 'face_player']),
@@ -79,7 +80,7 @@ def coronation_road():
             P('ASTRID', 'angry', "You stole seven kingdoms' lifeblood and didn't even blink at the refugees burning on the dunes!"),
             MV(JUN_G, ['down', 'turn_down']),
             P('JUNO', 'sad', "...Please, \\PN. For the kid who stepped off Edda's ferry in Ferrow's Landing—stop right here!"),
-            IF(fight(':COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2', 'MOUNTAIN'), [
+            IF(fight(':COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2', 'MOUNTAIN', 'CITY'), [
                 S('pfm_set(:rb_ch19_ruin_tag_done)'),
                 SE('Player bump'), MV(AST_G, ['dir_fix_on', 'left', 'dir_fix_off', 'turn_right'], wait=False), MV(HOL, ['dir_fix_on', 'up', 'dir_fix_off', 'turn_down']), TURN(JUN_G, 'left'),
                 P('ASTRID', 'sad', "...Hold the arch, Juno... don't let them pass..."),
@@ -89,7 +90,7 @@ def coronation_road():
         ]),
         IF('pfm?(:rb_ch19_ruin_tag_done)', [
             P('JUNO', 'angry', "You broke every road we walked together. If nobody else can stop you—then I have to try!"),
-            IF(fight(':RIVAL_JUNO, "Juno", 8', 'MOUNTAIN'), [
+            IF(fight(':RIVAL_JUNO, "Juno", 8', 'MOUNTAIN', 'CITY'), [
                 MV(JUN_G, ['through_on', 'dir_fix_on', 'up', 'right', 'dir_fix_off', {'graphic': ['kneel_JUNO', 0, 8, 0]}]), {'wait': 10},
                 P('JUNO', 'sad', "...I'm sorry, Velmora..."),
                 P('HOLLIS', 'deadpan', "...Gods help Crownhaven."),
