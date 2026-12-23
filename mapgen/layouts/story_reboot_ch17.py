@@ -207,10 +207,12 @@ def gloaming():
         P('CELESTINE', 'happy', "Well fought, both of you. Gloaming Gym's lantern doors are open—come earn your seventeenth badge."),
         walk_off(C, 'down', 'right 10'), walk_off(TE, 'turn_right', 'wait 10', 'down 8'), walk_off(MI, 'wait 4', 'down 9'),
         walk_off(ST, 'wait 14', 'left', 'down 9'), walk_off(RE, 'face_player', 'wait 14', 'left', 'down 9', wait=True),
-        mist_gone(), S('pbScrollMapToPlayer(3)'),
+        mist_gone(), {'tone': [0, 0, 0, 0, 40]}, S('pbScrollMapToPlayer(3)'),
         SETV(1),
     ]
-    canon = [S('pbScrollMapTo(25, 18, 4)')] + proof + ambush + [
+    # Gloaming's paving is dark to begin with, and after nightfall the whole cast were shadows on it: the lamps come up for them
+    lamps_up = S('$game_screen.start_tone_change(Tone.new(34, 30, 22, 0), 40) if PBDayNight.isNight?')
+    canon = [lamps_up, S('pbScrollMapTo(25, 18, 4)')] + proof + ambush + [
         IF('pf_chose?(:ch8_reids_bridge, :cover)', reid_cover,
            [IF('pf_chose?(:ch8_reids_bridge, :let_cross)', reid_defects, mila_steps_up)]),
         S('setBattleRule("field", :FAIRY_TALE)'),

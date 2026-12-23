@@ -993,6 +993,7 @@ events:
         - {script: $game_map.autoplay}
         - var: [RB_CH17_STEP, 1]
         else:
+        - {script: '$game_screen.start_tone_change(Tone.new(34, 30, 22, 0), 40) if PBDayNight.isNight?'}
         - {script: 'pbScrollMapTo(25, 18, 4)'}
         - if: '!pfm?(:rb_ch17_proof_seen)'
           then:
@@ -1686,6 +1687,7 @@ events:
                 - {opacity: 0}
                 wait: true
             - {script: $game_map.fog_name = ""}
+            - tone: [0, 0, 0, 0, 40]
             - {script: pbScrollMapToPlayer(3)}
             - var: [RB_CH17_STEP, 1]
           else:
@@ -1847,6 +1849,7 @@ events:
                 - {opacity: 0}
                 wait: true
             - {script: $game_map.fog_name = ""}
+            - tone: [0, 0, 0, 0, 40]
             - {script: pbScrollMapToPlayer(3)}
             - var: [RB_CH17_STEP, 1]
     trigger: action
@@ -1982,6 +1985,7 @@ events:
         - {script: $game_map.autoplay}
         - var: [RB_CH17_STEP, 1]
         else:
+        - {script: '$game_screen.start_tone_change(Tone.new(34, 30, 22, 0), 40) if PBDayNight.isNight?'}
         - {script: 'pbScrollMapTo(25, 18, 4)'}
         - if: '!pfm?(:rb_ch17_proof_seen)'
           then:
@@ -2675,6 +2679,7 @@ events:
                 - {opacity: 0}
                 wait: true
             - {script: $game_map.fog_name = ""}
+            - tone: [0, 0, 0, 0, 40]
             - {script: pbScrollMapToPlayer(3)}
             - var: [RB_CH17_STEP, 1]
           else:
@@ -2836,6 +2841,7 @@ events:
                 - {opacity: 0}
                 wait: true
             - {script: $game_map.fog_name = ""}
+            - tone: [0, 0, 0, 0, 40]
             - {script: pbScrollMapToPlayer(3)}
             - var: [RB_CH17_STEP, 1]
     trigger: touch
@@ -2952,6 +2958,7 @@ events:
         - {script: $game_map.autoplay}
         - var: [RB_CH17_STEP, 1]
         else:
+        - {script: '$game_screen.start_tone_change(Tone.new(34, 30, 22, 0), 40) if PBDayNight.isNight?'}
         - {script: 'pbScrollMapTo(25, 18, 4)'}
         - if: '!pfm?(:rb_ch17_proof_seen)'
           then:
@@ -3645,6 +3652,7 @@ events:
                 - {opacity: 0}
                 wait: true
             - {script: $game_map.fog_name = ""}
+            - tone: [0, 0, 0, 0, 40]
             - {script: pbScrollMapToPlayer(3)}
             - var: [RB_CH17_STEP, 1]
           else:
@@ -3806,6 +3814,7 @@ events:
                 - {opacity: 0}
                 wait: true
             - {script: $game_map.fog_name = ""}
+            - tone: [0, 0, 0, 0, 40]
             - {script: pbScrollMapToPlayer(3)}
             - var: [RB_CH17_STEP, 1]
     trigger: touch
@@ -3922,6 +3931,7 @@ events:
         - {script: $game_map.autoplay}
         - var: [RB_CH17_STEP, 1]
         else:
+        - {script: '$game_screen.start_tone_change(Tone.new(34, 30, 22, 0), 40) if PBDayNight.isNight?'}
         - {script: 'pbScrollMapTo(25, 18, 4)'}
         - if: '!pfm?(:rb_ch17_proof_seen)'
           then:
@@ -4615,6 +4625,7 @@ events:
                 - {opacity: 0}
                 wait: true
             - {script: $game_map.fog_name = ""}
+            - tone: [0, 0, 0, 0, 40]
             - {script: pbScrollMapToPlayer(3)}
             - var: [RB_CH17_STEP, 1]
           else:
@@ -4776,6 +4787,7 @@ events:
                 - {opacity: 0}
                 wait: true
             - {script: $game_map.fog_name = ""}
+            - tone: [0, 0, 0, 0, 40]
             - {script: pbScrollMapToPlayer(3)}
             - var: [RB_CH17_STEP, 1]
     trigger: touch
@@ -4892,6 +4904,7 @@ events:
         - {script: $game_map.autoplay}
         - var: [RB_CH17_STEP, 1]
         else:
+        - {script: '$game_screen.start_tone_change(Tone.new(34, 30, 22, 0), 40) if PBDayNight.isNight?'}
         - {script: 'pbScrollMapTo(25, 18, 4)'}
         - if: '!pfm?(:rb_ch17_proof_seen)'
           then:
@@ -5585,6 +5598,7 @@ events:
                 - {opacity: 0}
                 wait: true
             - {script: $game_map.fog_name = ""}
+            - tone: [0, 0, 0, 0, 40]
             - {script: pbScrollMapToPlayer(3)}
             - var: [RB_CH17_STEP, 1]
           else:
@@ -5746,6 +5760,7 @@ events:
                 - {opacity: 0}
                 wait: true
             - {script: $game_map.fog_name = ""}
+            - tone: [0, 0, 0, 0, 40]
             - {script: pbScrollMapToPlayer(3)}
             - var: [RB_CH17_STEP, 1]
     trigger: touch

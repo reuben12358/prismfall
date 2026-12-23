@@ -32,7 +32,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
     @battles = []; @choices = []; @text = ""; @press = nil; @maps = []
     class << self; attr_accessor :battles, :choices, :text, :press, :maps, :snap_next_say, :snap_at, :snap_label; end
     # RB_BLIND=1: what the player sees - screenshots on every new map, every scene's first line, every battle
-    BLIND_DIR = "/home/claude/run_intro/game/Captures/blind"
+    BLIND_DIR = ENV["RB_BLIND_DIR"] || "/home/claude/run_intro/game/Captures/blind"
     @snaps = 0
     def self.snap(label)
       return if ENV["RB_BLIND"] != "1"

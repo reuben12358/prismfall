@@ -89,19 +89,19 @@ class << DemoRun
     [:banner,   13, 0, 930, "RB Bone-Carters White Banner"],
     [:hospice,  14, 0, 384, nil, { :stand => [11, 14] }],
     [:mirror,   14, 2, 806, "RB Mirror trial 2"],
-    [:strade,   15, 0, 400, "RB Roman (Strade gate)"],
-    [:vaultpov, 15, 1, 405, "RB Orin (Vault)", { :pov => 9 }],
+    [:strade,   15, 0, 400, "RB Strade Works gate 2"],
+    [:vaultpov, 15, 1, 405, "RB Drafting table 1", { :pov => 9 }],
     [:foundry,  15, 2, 403, "RB Foundry floor 1"],
     [:foundry2, 15, 2, 403, "RB Foundry floor 1", { :set => { :ch15_roman_deal => :backs_orin } }],
-    [:lanterns, 16, 0, 420, "RB Maren (Lantern tiers)"],
+    [:lanterns, 16, 0, 420, "RB Lantern-tier arch 2"],
     [:cathedral, 16, 1, 429, "RB Vex (Altar)"],
     [:brann,    16, 3, 433, nil, { :stand => [11, 12] }],
     [:tree,     17, 0, 440, "RB Celestine (Great Tree)"],
     [:treereid, 17, 0, 440, "RB Celestine (Great Tree)", { :set => { :ch8_reids_bridge => :cover } }],
-    [:altar,    18, 1, 865, "RB Sigrun (White-Flame altar)"],
+    [:altar,    18, 1, 865, "RB White-Flame altar 3"],
     [:sands,    18, 2, 920, nil, { :stand => [20, 21], :pov => 10 }],
     [:front,    18, 3, 920, "RB Glass Dunes front 1"],
-    [:gates,    19, 0, 893, "RB Hollis (Eighteen Gates)"],
+    [:gates,    19, 0, 893, "RB Eighteen Gates approach 3"],
     [:bench,    19, 1, 495, "RB Harlan (Processional Plaza)"],
     [:round1,   19, 1, 491, "RB Festival ring 1"],
     [:round2,   19, 2, 491, "RB Festival ring 1"],
@@ -115,14 +115,14 @@ class << DemoRun
     [:rdark,     13, 2, 785, "RB Darkglass vault 2"],
     [:rhospice,  14, 0, 380, "RB Hospice door (barred)"],
     [:rmirror,   14, 2, 806, "RB Mirror trial 2"],
-    [:rstrade,   15, 0, 400, "RB Roman (Strade gate)"],
+    [:rstrade,   15, 0, 400, "RB Strade Works gate 2"],
     [:rfoundry,  15, 2, 403, "RB Foundry floor 1"],
-    [:rlanterns, 16, 0, 420, "RB Maren (Lantern tiers)"],
+    [:rlanterns, 16, 0, 420, "RB Lantern-tier arch 2"],
     [:rbrann,    16, 3, 433, nil, { :stand => [11, 12] }],
     [:rtree,     17, 0, 440, "RB Celestine (Great Tree)"],
     [:rcloister, 17, 2, 440, "RB Cloister steps (Ruin) 1"],
-    [:raltar,    18, 1, 865, "RB Sigrun (White-Flame altar)"],
-    [:rgates,    19, 0, 893, "RB Hollis (Eighteen Gates)"],
+    [:raltar,    18, 1, 865, "RB White-Flame altar 3"],
+    [:rgates,    19, 0, 893, "RB Eighteen Gates approach 3"],
     [:rsteps,    19, 1, 495, "RB Basilica steps (Ruin) 1"],
     [:rcrucible, 20, 0, 491, nil, { :stand => [12, 18] }]
   ].freeze
@@ -138,6 +138,9 @@ class << DemoRun
   # the answers a scene is about to ask for: not known yet when it starts
   ASKS = { 1 => { 7 => [:ch1_tide_stone] }, 2 => { 3 => [:tessa_ch2], 4 => [:ch2_moths] }, 4 => { 2 => [:ch4_lumen_split] }, 6 => { 1 => [:ch6_mirefen_strike], 2 => [:ch6_mirefen_strike] },
            8 => { 2 => [:ch8_reids_bridge] }, 9 => { 1 => [:ch9_siege] }, 10 => { 0 => [:ch10_standoff], 2 => [:ch10_mila_split, :ch10_kyogre] }, 12 => { 1 => [:ch12_throne, :ch12_ruin_ponr] } }.freeze
+
+  # one scene that can't be started is a line in the log, not the end of the run
+  def w_fail(msg); raise "FAIL #{msg}"; end
 
   def es_choice(k, v)
     store = Prismfall::Narrative.store[:choices]
