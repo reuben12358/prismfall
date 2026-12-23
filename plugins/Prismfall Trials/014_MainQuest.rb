@@ -235,7 +235,9 @@ module Prismfall
         return
       end
       if @pending && !@banner
-        show_banner(@pending)
+        # what it says now, not what it said before the scene that was in the way (after the last scene of all, nothing)
+        now = current
+        show_banner(now[:title]) if now && !now[:title].to_s.empty?
         @pending = nil
       end
       update_banner

@@ -192,7 +192,8 @@ module Prismfall
       [17, 0] => ["Gloaming", "Leave Underveil by the Throat and cross the Blindwater to Mothwell. Go on over the Gloamwood Verge to Gloaming. The Pixie Plate is under the Great Tree."],
       [19, 0] => ["The Coronation Road", "From Wyrmrest, take the Rainbow Scar and Dominar's Toll to the Pilgrim Pass. Climb the Sovereign's Ascent to the Coronation Road and the Eighteen Gates."],
       [19, 1] => ["The Temple-Arena", "The Eighteen Gates are open. Cross Crownhaven to the Temple-Arena."],
-      [20, 0] => ["The Altar Stage", "Go up to the Altar Stage."]
+      [20, 0] => ["The Altar Stage", "Go up to the Altar Stage."],
+      [20, 1] => ["", "All seventeen are yours."]                          # (no title: nothing slides in to spoil the quiet)
     }.freeze
     REBOOT_MORNING = ["The morning after", "Step out of the Lumen Pokémon Center. Someone's been waiting by the steps."].freeze
     # V119 INTERLUDE_ACTIVE 6..10: Tessa (Ch2), Reid (Ch7), Mila (Ch11), Roman (Ch15), Tessa (Ch18)

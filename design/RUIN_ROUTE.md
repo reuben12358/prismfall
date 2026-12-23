@@ -149,8 +149,8 @@ The target is twelve hours of its own, and hard in more ways than numbers.
    |---|---|---|---|---|
    | Ch14, two of them / one | 100% / 100% | 16% / 61% | 55% / 88% | 11% / 27% |
    | Ch16, two / one | 88% / 94% | 5% / 16% | 11% / 61% | 0% / 0% |
-   | Ch18, two / one | 100% / 100% | 50% / 27% | 88% / 61% | 5% / 27% |
-   | Ch19, two / one | 94% / 100% | 0% / 38% | 33% / 61% | 0% / 0% |
+   | Ch18, two / one | 100% / 100% | 22% / 33% | 88% / 61% | 5% / 27% |
+   | Ch19, two / one | 94% / 100% | 0% / 11% | 33% / 61% | 0% / 0% |
 3. **The last stands become part of the road,** not optional spots, once they have scenes.
 
 **Gemini's (scenes, places, words)**
