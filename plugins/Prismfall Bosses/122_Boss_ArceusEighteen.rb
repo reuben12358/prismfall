@@ -71,6 +71,8 @@ module Prismfall
         # No field. The Altar Stage is the Prism Arena, and the Arena retypes every Multitype Pokemon to the Plate of
         # the last one knocked out: the eighteen would be one type by the second knockout and the teams' cover gone.
         setBattleRule("field", "none")
+        # ... but it's still the arena you're standing in (it was a beach: the picture of a battle with no field and no road)
+        EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:PRISM_ARENA)) if defined?(PrismfallEBDX) && defined?(EliteBattle) && PrismfallEBDX.respond_to?(:environment_for)
         if TrainerBattle.start(TRAINER, TEAMS[i], 0)
           i += 1
           remember(i)

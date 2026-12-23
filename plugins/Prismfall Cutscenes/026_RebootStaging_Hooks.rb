@@ -18,37 +18,12 @@ module Prismfall
     # --------------------------------------------------------------------------
     # 1. The Eighteen — Choir Transitions (Arceus of the Tide / Eclipse / Dawn)
     # --------------------------------------------------------------------------
+    # (2026-12-23, Claude: the two boxes of text before each choir are gone. The six Plates come down off the ring and Arceus is
+    # standing there six times over: Core 090. The colours and the sounds are Gemini's.)
     EIGHTEEN_BEATS = [
-      {
-        flash: Color.new(170, 235, 255, 165),
-        tone:  Tone.new(-10, 6, 22, 18),
-        se:    "Anim/HealBell",
-        pitch: 90,
-        lines: [
-          "Six Type Plates wheel free of the Crucible pillars—salt, frost, lightning, loam, wing, and starlight.",
-          "The First Choir descends onto the marble dais: ARCEUS OF THE TIDE."
-        ]
-      },
-      {
-        flash: Color.new(120, 85, 210, 180),
-        tone:  Tone.new(-38, -32, 18, 42),
-        se:    "Anim/PRSFX- Future Sight2",
-        pitch: 75,
-        lines: [
-          "The sky folds into eclipse. Six darker Plates lock around the altar—iron, venom, gale, shade, night, and wyrm.",
-          "The Second Choir answers the call: ARCEUS OF THE ECLIPSE."
-        ]
-      },
-      {
-        flash: Color.new(255, 235, 175, 200),
-        tone:  Tone.new(18, 10, -8, 12),
-        se:    "Anim/HyperBeam",
-        pitch: 105,
-        lines: [
-          "Five last Plates blaze like sunrise—stone, flame, leaf, fist, and mind—and at their center, unplated and whole, stands the Eighteenth.",
-          "The Final Choir stands before you: ARCEUS OF THE DAWN."
-        ]
-      }
+      { flash: Color.new(170, 235, 255, 165), tone: Tone.new(-10, 6, 22, 18),   se: "Anim/HealBell",             pitch: 90 },
+      { flash: Color.new(120, 85, 210, 180),  tone: Tone.new(-38, -32, 18, 42), se: "Anim/PRSFX- Future Sight2", pitch: 75 },
+      { flash: Color.new(255, 235, 175, 200), tone: Tone.new(18, 10, -8, 12),   se: "Anim/HyperBeam",            pitch: 105 }
     ].freeze
 
     def self.play_eighteen_team(i)
@@ -59,8 +34,10 @@ module Prismfall
         $game_screen.start_tone_change(beat[:tone], 16) rescue nil
       end
       pbSEPlay(beat[:se], 85, beat[:pitch]) rescue nil
-      12.times { Graphics.update; Input.update; $game_screen&.update } if defined?(Graphics)
-      beat[:lines].each { |line| pbMessage(_INTL(line)) }
+      if defined?(pf_plates)
+        pf_plates(:quiet)
+        pf_plates(:choir, i.to_i)
+      end
       if $game_screen && i.to_i == 2
         $game_screen.start_tone_change(Tone.new(0, 0, 0, 0), 14) rescue nil
       end
@@ -69,48 +46,30 @@ module Prismfall
     # --------------------------------------------------------------------------
     # 2. The Rival's Memory — Past vs. Present Fracture Cuts (All 5 Rivals)
     # --------------------------------------------------------------------------
+    # (2026-12-23, Claude: the two boxes that told you it was the past are gone. The place behind the fight changes, and so does
+    # who they send out; the rival says the rest themselves when it's now again.)
     RIVAL_MEMORY_LINES = {
       :RIVAL_REID => {
-        then_begins: [
-          "A seam of bright salt-light cracks across the marble arena—",
-          "The roar of Crownhaven falls away to gull-cries and creaking pilings: Ferrow's pier, two starters, and the whole road ahead."
-        ],
         now_resumes: [
           "\\pf[REID,happy]Reid: Still remember that first throw on Ferrow's pier, \\PN? Let's finish what we started!"
         ]
       },
       :RIVAL_ROMAN => {
-        then_begins: [
-          "The Festival floodlights fracture into lantern-smoke and road dust—",
-          "Back to the first wager you ever struck with Roman Vance, before the Mandate had a name for either of you."
-        ],
         now_resumes: [
           "\\pf[ROMAN,smug]Roman: Good memory, \\PN. Now watch what that wager paid for."
         ]
       },
       :RIVAL_JUNO => {
-        then_begins: [
-          "The stadium air shimmers into wildflower dusk—",
-          "Back to the first road where Juno Hale stepped into your path with a grin and a sketch-book."
-        ],
         now_resumes: [
           "\\pf[JUNO,happy]Juno: Funny how much taller our shadows got since that day. Ready for the second half, \\PN?"
         ]
       },
       :RIVAL_TESSA => {
-        then_begins: [
-          "The arena walls dissolve into shoreline fog and salt spray—",
-          "Back to the first time Tessa lowered her guard enough to fight you honestly."
-        ],
         now_resumes: [
           "\\pf[TESSA,serious]Tessa: No more running from the past. Show me everything the road taught you!"
         ]
       },
       :RIVAL_MILA => {
-        then_begins: [
-          "The arena floor frosts over into the quiet mist of Rimewood—",
-          "The first time you and Mila fought side by side, holding a frozen lane together at dawn."
-        ],
         now_resumes: [
           "\\pf[MILA,happy]Mila: That morning in Rimewood feels a lifetime ago, \\PN... Now let's see who we became!"
         ]
@@ -128,7 +87,6 @@ module Prismfall
         end
         pbSEPlay("Anim/PRSFX- Future Sight2", 85, 85) rescue nil
         10.times { Graphics.update; Input.update; $game_screen&.update } if defined?(Graphics)
-        lines[:then_begins].each { |l| pbMessage(_INTL(l)) }
       when :then_ends
         if $game_screen
           $game_screen.start_flash(Color.new(230, 245, 255, 150), 10) rescue nil

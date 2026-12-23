@@ -197,8 +197,10 @@ def ferrow():
                   page([N('Mina', "Bring me back a Playhouse ticket stub too!")], 'MINA', 'up', cond=AT(4)))]       # filler
             + [extra(LIL[3:], (35, 50), 'Followers/LILLIPUP', 'up', AT(3), AT(4), hidden=False, step=True)]
             + strips('RB Pier steps', [(33, 47), (34, 47), (35, 47)], AT(3), [IF('%s == 3' % V, pier)])
-            + [ev('RB Net-mender', (2, 32), page(porch, 'NPC 10', 'left')),
-               ev('RB Closed case', (2, 33), page(case))]   # on the porch rail: a solid tile, used from beside it
+            # Tessa's brother, on the terrace of the west house, and his case on the rail (a solid tile, used from beside it). Until 2026-12-23 they
+            # stood at (2, 32), which was a porch before the town was redrawn and has been the bushes behind the lighthouse since.
+            + [ev('RB Net-mender', (13, 31), page(porch, 'NPC 10', 'down')),
+               ev('RB Closed case', (13, 33), page(case))]
             + harbor_master())
 
 

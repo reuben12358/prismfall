@@ -2,7 +2,7 @@
 # Every scene of the new story in the real engine, one after another, without walking between them (Claude, 2026-12-23):
 # a still before it starts, one per line, one every MOTION frames while people are moving, and one when it's over.
 # Loaded by 010_RebootCh1Walk.rb when RB_SCENES is set: RB_SCENES=canon|ruin; RB_SCENES_ONLY=13,14 (chapters) or
-# lifts,dark (names); RB_MOTION=26 frames between stills (0: none); RB_KNOWN=1..3 which of three histories the player has.
+# lifts,dark (names); RB_MOTION=26 frames between stills (0: none); RB_GAP=24 stills at most between two lines; RB_KNOWN=1..3 which of three histories the player has.
 #   RB_SCENES=canon RB_SCENES_ONLY=13,14 RB_BLIND=1 ACT1_FROM=rb23 ACT1_UNTIL=rb23 ACT1_FAST=300 RUN=<engine copy> \
 #     bash tools/harness/visual/intro/run_intro.sh --capture $PWD/tools/harness/visual/rb_ch1/010_RebootCh1Walk.rb --plan rbch1walk
 #===============================================================================
@@ -14,7 +14,7 @@ module Act1
       return if !@filming || MOTION <= 0
       @mtick = @mtick.to_i + 1
       busy = $game_system&.map_interpreter&.running? && !$game_temp.message_window_showing && !$game_temp.in_battle && !$game_temp.player_transferring
-      return if !busy || @mtick - @mlast.to_i < MOTION || @gap.to_i >= 24
+      return if !busy || @mtick - @mlast.to_i < MOTION || @gap.to_i >= (ENV["RB_GAP"] || "24").to_i
       return if $game_screen.tone.red <= -240
       @mlast = @mtick
       @gap = @gap.to_i + 1
@@ -111,11 +111,14 @@ class << DemoRun
     [:round2,   19, 2, 491, "RB Festival ring 1"],
     [:round3,   19, 3, 491, "RB Festival ring 1"],
     [:round4,   19, 4, 491, "RB Festival ring 1"],
-    [:crucible, 20, 0, 491, nil, { :stand => [12, 18] }]
+    [:crucible, 20, 0, 491, nil, { :stand => [12, 18] }],
+    [:vigil,    20, 0, 491, nil, { :stand => [12, 18], :pick => "Quiet Vigil", :flags => [:rb_ch20_tag_done, :rb_ch20_orin_done], :set => { :ch20_seat => :refuse } }],
+    [:hearths,  20, 0, 491, nil, { :stand => [12, 18], :pick => "Seven Hearths", :flags => [:rb_ch20_tag_done, :rb_ch20_orin_done], :set => { :ch20_seat => :refuse } }]
   ].freeze
   SCENES_RUIN = [
     [:patrol,   13, 0, 773, nil, { :stand => [18, 91], :pace => 200 }],
-    [:patrol18, 18, 1, 872, nil, { :stand => [20, 40], :pace => 200, :flags => [] }],
+    [:patrol18, 18, 1, 872, nil, { :stand => [44, 33], :pace => 200 }],
+    [:again,    18, 1, 520, nil, { :stand => [26, 69], :pace => 60, :flags => [:rb_ruin_ilana_done] }],            # the first road of all, once the Pixie Plate's gone
     [:rthrone,   12, 1, 349, "RB Throne climax 2", { :pick => "^The Plate, for me|The Plate\\.", :set => { :ch12_ruin_ponr => nil } }],
     [:rlifts,    13, 0, 363, "RB Bastian (Lifts)"],
     [:rdark,     13, 2, 785, "RB Darkglass vault 2"],
