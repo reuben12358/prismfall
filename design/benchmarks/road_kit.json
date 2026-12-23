@@ -7939,6 +7939,15 @@
     },
     {
       "ch": 16,
+      "kind": "key",
+      "id": "MEGARING",
+      "n": 1,
+      "road": true,
+      "where": "433 Underveil Gym - Warden Arena",
+      "gym": true
+    },
+    {
+      "ch": 16,
       "kind": "tm",
       "id": "DARKPULSE",
       "n": 1,
