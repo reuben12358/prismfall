@@ -103,7 +103,7 @@ Out, sleep, Taunt or Haze on purpose, and a person can. If somebody plays the ro
 
 **Looked at again, 2026-12-23.** Half of it was the pilot: with Roman in front, it aimed fire at the Corviknight and hit a Tyranitar with it, every turn. `winrates_knows.rb` (`PRISM_KNOWS=1`) is one that has met the
 rules before, and `search_planned.rb` swaps the team one Pokemon at a time looking for one that wins. **Roman and Tessa have been beaten now,** 2 of 22 with a Tsareena beside the Fighting types (nobody uses
-priority on her side), so it's a very hard fight and not a wall. **Hollis and Astrid still haven't,** but the best team left them 2.3 of their eight on average (0 of 18; it was 3 before). Neither was made easier.
+priority on her side), so it's a very hard fight and not a wall. **Hollis and Astrid have too,** once in 22 (Eelektross and Lanturn on Discharge, Brick Break for the wall, a Volcarona and a Metagross with it); on average 2.8 of their eight are left. Neither was made easier.
 
 The Wardens' last stands, one bout at a time, before the sigils: Ysolde 37%, Dorian 50%, Bastian 63%, Kaito 80%, Tamsin
 and Juno 97%. In the game they come back to back with no Bag and half a heal.

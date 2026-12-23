@@ -16,7 +16,7 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
 
 ## Claude
 
-- [ ] **Hollis and Astrid in Chapter 19 (Ruin): can it be won?** Never yet in tests (`design/RUIN_ROUTE.md`). If not, a way through, not an easier fight.
+- [x] **Hollis and Astrid in Chapter 19 (Ruin): can it be won?** Yes, 1 in 22 by a pilot who knows the rules (`design/RUIN_ROUTE.md`). Left as it is.
 - [ ] **The new story, New Game to the end, in one sitting in the real engine.** It has been checked scene by scene and in stretches, never in one go.
 - [ ] **The Ruin route past Renegade's ten hours** (Reuben, 2026-12-22; `design/RUIN_ROUTE.md`). Done: counted and measured;
   the old story's leftovers off it; the Wardens' last stands on it; nobody holds back (Bosses 134: a rule from the story for
@@ -27,8 +27,7 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
   and Daro's Ruin fights, the crew beside you, guardians.
 - [ ] The model player has no held items and no TMs. A third kind of run that equips what the road hands out would
   sit between this floor and the win-rate test's typical team.
-- [ ] Cap Lock's side quests still carry the old story's chapter numbers (`:chapter`). The gyms come in the same order, so
-  the caps should be the same; check them against the new chapters.
+- [x] Cap Lock's chapters against the new story: 29 of 31 quests with a fight were right, two fixed (2026-12-23).
 - [ ] **(Claude)** Ilsa's PBS team has no Gardevoir, but the Ch13 script and the sakuga give her a Mega Gardevoir. Align only with Reuben's OK (her gym is balanced).
 - [ ] **(Gemini)** **Velmoran forms wave 2 art** (Reuben, 2026-12-13): the same asset set as v19 for BALTOY_1, CLAYDOL_1 (Ossaria, Rock/Ghost tomb idols), MURKROW_1, HONCHKROW_1 (Crownhaven, Steel/Dark gilt crows), KRICKETOT_1, KRICKETUNE_1 (Bug/Steel choir bells). Sketches and palettes in `design/VELMORA_FORMS.md`.
 - [ ] **Pass 2 (Claude refines Claude's own maps):** every row in `mapgen/REFINE_QUEUE.md`. Tap Chamber 255 done 2026-11-26 (the crisis staged, actors leave on self switches, every branch and the lose path checked in the engine: `tools/harness/visual/ch8/007_TapCapture.rb`; its Ch8 neighbours 244/249 have their story layer, `mapgen/layouts/story_ch8.py`). Still open: the stage-direction pass: bracketed narration becomes move routes, emotes and screen effects (`design/MAPGEN.md`).
