@@ -182,38 +182,305 @@ events:
   story: sakuga
 - type: event
   name: RB Brann (Underveil Gym)
-  at: [11, 10]
+  at: [13, 18]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin'}
+    - '\pf[BRANN,happy]Brann: After. Go on. She doesn''t like to be kept.'
+    trigger: action
+    move: fixed
+    graphic: {sprite: pose_BRANN, dir: down}
+    cond:
+      var: [RB_CH16_STEP, 2]
+    step_anime: true
+    speed: 1
+  - commands:
     - if: $game_variables[165] == 3 && Prismfall::Tallies.ruin?
       then:
+      - if: $game_player.y < 12
+        then:
+        - if: $game_player.y < 5
+          then:
+          - {script: 'r = []
+
+              x, y = $game_player.x, $game_player.y
+
+              r += [PBMoveRoute::RIGHT] * [12 - x, 0].max + [PBMoveRoute::LEFT] * [x - 12, 0].max
+
+              x = 12
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_DOWN], true)'}
+          - {waitmove: true}
+        - {script: 'r = []
+
+            x, y = $game_player.x, $game_player.y
+
+            r += [PBMoveRoute::DOWN] * [6 - y, 0].max + [PBMoveRoute::UP] * [y - 6, 0].max
+
+            y = 6
+
+            r += [PBMoveRoute::RIGHT] * [11 - x, 0].max + [PBMoveRoute::LEFT] * [x - 11, 0].max
+
+            x = 11
+
+            r += [PBMoveRoute::DOWN] * [8 - y, 0].max + [PBMoveRoute::UP] * [y - 8, 0].max
+
+            y = 8
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_DOWN], true)'}
+        - {waitmove: true}
+        - {se: Door enter}
+        - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+        - {wait: 5}
+        - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Brann (Underveil Gym)
+            route:
+            - {speed: 4}
+            - left
+            - left
+            - left
+            - up
+            - up
+            - up
+            - up
+            - up
+            - up
+            - up
+            wait: true
+        - {wait: 10}
+        else:
+        - {script: 'pfm_event("RB Iron box").moveto(12, 18) rescue nil'}
+        - {script: 'pfm_event("RB Mega Ring").moveto(12, 18) rescue nil'}
+        - {script: 'r = []
+
+            x, y = $game_player.x, $game_player.y
+
+            r += [PBMoveRoute::DOWN] * [18 - y, 0].max + [PBMoveRoute::UP] * [y - 18, 0].max
+
+            y = 18
+
+            r += [PBMoveRoute::RIGHT] * [11 - x, 0].max + [PBMoveRoute::LEFT] * [x - 11, 0].max
+
+            x = 11
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_RIGHT], true)'}
+        - {waitmove: true}
+        - move:
+            who: RB Brann (Underveil Gym)
+            route: [turn_left]
+            wait: true
       - '\pf[BRANN,angry]Brann: I''d made you this before I heard.'
+      - if: $game_player.y < 12
+        then:
+        - {script: 'pfm_event("RB Iron box").moveto(11, 10) rescue nil'}
+      - move:
+          who: RB Iron box
+          route:
+          - {opacity: 255}
+          wait: true
+      - {se: GUI storage put down}
+      - {wait: 8}
+      - move:
+          who: RB Brann (Underveil Gym)
+          route: [turn_down]
+          wait: true
       - 'Brann: I don''t un-make things. So take it. There''s Cindervault iron in the rim. You can look at that when it gets quiet.'
+      - if: $game_player.y < 12
+        then:
+        - move:
+            who: player
+            route: [down]
+            wait: true
+      - {wait: 4}
+      - move:
+          who: RB Iron box
+          route:
+          - {opacity: 0}
+          wait: true
       - {script: 'pbReceiveItem(:MEGARING) if !$bag.has?(:MEGARING)'}
       - '\pf[BRANN,serious]Brann: Don''t come to my forge.'
+      - if: $game_player.y < 12
+        then:
+        - move:
+            who: RB Brann (Underveil Gym)
+            route:
+            - {speed: 3}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - {opacity: 0}
+            wait: true
+        - {se: Door exit}
+      - tone: [-255, -255, -255, 0, 18]
+      - {wait: 18}
       - {script: 'pfm_card(:PF_RB_ACT4_END, "END OF ACT IV", "The Mirror Underground & The Crucible")'}
       - var: [RB_CH16_STEP, 4]
       - var: [STORY_ACT, 5]
       - var: [STORY_CHAPTER, 17]
+      - tone: [0, 0, 0, 0, 18]
+      - {wait: 18}
     - if: $game_variables[165] == 3 && !Prismfall::Tallies.ruin?
       then:
-      - 'Narration: Warden Brann waits beside the Gym doors, turning a small, soot-warmed iron box in his scarred hands.'
+      - if: $game_player.y < 12
+        then:
+        - {script: 'pfm_event("RB Mega Ring").moveto(11, 7) rescue nil'}
+        - if: $game_player.y < 5
+          then:
+          - {script: 'r = []
+
+              x, y = $game_player.x, $game_player.y
+
+              r += [PBMoveRoute::RIGHT] * [12 - x, 0].max + [PBMoveRoute::LEFT] * [x - 12, 0].max
+
+              x = 12
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_DOWN], true)'}
+          - {waitmove: true}
+        - {script: 'r = []
+
+            x, y = $game_player.x, $game_player.y
+
+            r += [PBMoveRoute::DOWN] * [7 - y, 0].max + [PBMoveRoute::UP] * [y - 7, 0].max
+
+            y = 7
+
+            r += [PBMoveRoute::RIGHT] * [10 - x, 0].max + [PBMoveRoute::LEFT] * [x - 10, 0].max
+
+            x = 10
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_RIGHT], true)'}
+        - {waitmove: true}
+        - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+        - {wait: 5}
+        - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Brann (Underveil Gym)
+            route:
+            - {speed: 4}
+            - left
+            - up
+            - up
+            - up
+            - up
+            - up
+            - up
+            - {speed: 3}
+            - up
+            - up
+            - up
+            - up
+            - up
+            - turn_left
+            wait: true
+        else:
+        - {script: 'pfm_event("RB Iron box").moveto(12, 18) rescue nil'}
+        - {script: 'pfm_event("RB Mega Ring").moveto(12, 18) rescue nil'}
+        - {script: 'r = []
+
+            x, y = $game_player.x, $game_player.y
+
+            r += [PBMoveRoute::DOWN] * [18 - y, 0].max + [PBMoveRoute::UP] * [y - 18, 0].max
+
+            y = 18
+
+            r += [PBMoveRoute::RIGHT] * [11 - x, 0].max + [PBMoveRoute::LEFT] * [x - 11, 0].max
+
+            x = 11
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_RIGHT], true)'}
+        - {waitmove: true}
+        - move:
+            who: RB Brann (Underveil Gym)
+            route: [turn_left]
+            wait: true
+      - {wait: 6}
+      - move:
+          who: RB Iron box
+          route:
+          - {opacity: 255}
+          wait: true
+      - {script: 'pbSEPlay("GUI storage put down", 60, 70) rescue nil'}
+      - {wait: 8}
       - '\pf[BRANN,happy]Brann: Sixteen badges'' worth of soot, frost, and bruised knuckles. Told you in Cindervault good steel doesn''t crack—it tempers.'
-      - 'Narration: He clicks the latch open. Inside rests a hand-beaten band of dark hearth-iron set with a luminous Key Stone.'
+      - {se: Anim/metal}
+      - move:
+          who: RB Iron box
+          route:
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Mega Ring
+          route:
+          - {opacity: 255}
+          wait: true
+      - {script: 'pbSEPlay("Anim/Shiny sparkle", 70, 100) rescue nil'}
+      - {wait: 20}
       - '\pf[BRANN,neutral]Brann: Stayed up three nights over my own hearth-fire beating that band flat—couldn''t let some Crownhaven jeweler touch it.'
       - '\pf[BRANN,happy]Brann: Folded a sliver of Cindervault iron right into the rim, so you never forget which towns stood at your back.'
       - '\pf[BRANN,serious]Brann: Hold out your wrist, \PN. A Warden doesn''t forge a Mega Ring for just any challenger. You earned every hammer-strike.'
+      - {script: 'pbSEPlay("Anim/metal", 50, 140) rescue nil'}
+      - move:
+          who: RB Mega Ring
+          route:
+          - dir_fix_on
+          - {speed: 2}
+          - left
+          - {opacity: 0}
+          wait: true
       - {script: 'Prismfall::Trials.complete(:AS_FORGE_REMEMBERS, nil, false) rescue nil'}
       - {script: 'pbReceiveItem(:MEGARING) if !$bag.has?(:MEGARING)'}
       - '\pf[BRANN,serious]Brann: Crownhaven''s clock is running thin. Use that bond well—Act Five won''t wait for anyone to catch their breath.'
       - if: Prismfall::Tallies.ignition?
         then:
-        - tone: [-130, -130, -110, 0, 10]
+        - {script: 'pbSEPlay("Anim/Earth5", 70, 80) rescue nil'}
+        - {script: 'pfm_shake(2, 6, 24) rescue nil'}
+        - tone: [-60, -58, -10, 20, 3]
+        - {wait: 5}
+        - tone: [0, 0, 0, 0, 3]
+        - {wait: 6}
+        - tone: [-60, -58, -10, 20, 3]
+        - {wait: 5}
+        - tone: [0, 0, 0, 0, 3]
+        - {wait: 6}
+        - move:
+            who: RB Brann (Underveil Gym)
+            route: [turn_up]
+            wait: false
+        - move:
+            who: player
+            route: [turn_up]
+            wait: true
+        - {wait: 10}
+        - {script: "if $game_screen\n  begin\n    ($pf_view || []).each { |s| s.dispose }\n    $pf_view = [Sprite.new(Spriteset_Map.viewport), Sprite.new(Spriteset_Map.viewport)]\n\
+            \    back, pic = $pf_view\n    $pf_view.each { |s| s.opacity = 0 }\n    back.bitmap = Bitmap.new(Graphics.width + 64, Graphics.height + 64)\n    back.bitmap.fill_rect(0,\
+            \ 0, back.bitmap.width, back.bitmap.height, Color.new(0, 0, 0))\n    back.x = back.y = -32\n    back.z = 8000\n    pic.bitmap = RPG::Cache.load_bitmap(\"\
+            Graphics/Panoramas/\", \"pano_underveil_chasm\")\n    pic.z = 8001\n  rescue StandardError\n    ($pf_view || []).each { |s| s.dispose }\n    $pf_view\
+            \ = nil\n  end\nend"}
+        - {script: "if $game_screen\n  begin\n    15.times { |i| $pf_view.each { |s| s.opacity = (i + 1) * 17 }; pbWait(0.04) }\n  rescue StandardError\n    ($pf_view\
+            \ || []).each { |s| s.dispose }\n    $pf_view = nil\n  end\nend"}
+        - {wait: 16}
         - {se: Anim/HyperBeam}
-        - {wait: 24}
+        - {script: "if $game_screen\n  begin\n    beam = Sprite.new(Spriteset_Map.viewport)\n    $pf_view.push(beam)\n    beam.bitmap = Bitmap.new(44, 114)\n    [[0,\
+            \ 255, 150, 40, 70], [6, 255, 184, 70, 150], [12, 255, 226, 140, 230], [18, 255, 252, 236, 255]].each { |x, r, g, b, a| beam.bitmap.fill_rect(x, 0, 44\
+            \ - (x * 2), 114, Color.new(r, g, b, a)) }\n    beam.x, beam.y, beam.oy, beam.z = 246, 126, 114, 8002\n    $pf_view[1].tone = Tone.new(-40, -44, -64,\
+            \ 0)\n    12.times { |i| beam.zoom_y = (i + 1) / 12.0; pbWait(0.03) }\n  rescue StandardError\n    ($pf_view || []).each { |s| s.dispose }\n    $pf_view\
+            \ = nil\n  end\nend"}
+        - {script: 'pfm_flash(255, 228, 160, 30, 235) rescue nil'}
+        - {script: 'pfm_shake(4, 6, 60) rescue nil'}
+        - {wait: 44}
+        - tone: [-104, -108, -100, 0, 10]
+        - {wait: 8}
+        - {script: "if $game_screen\n  begin\n    15.times { |i| $pf_view.each { |s| s.opacity = 255 - ((i + 1) * 17) }; pbWait(0.04) }\n    $pf_view.each { |s| s.dispose\
+            \ }\n    $pf_view = nil\n  rescue StandardError\n    ($pf_view || []).each { |s| s.dispose }\n    $pf_view = nil\n  end\nend"}
         - '\pf[BRANN,shocked]Brann: The Crucible. He''s lighting it. He''s not even waiting for the Festival!'
         - '\pf[BRANN,panic]Brann: I asked Maren. I sent to Verdance, and Frostwick, and everybody else I could think of.'
         - '\pf[BRANN,sad]Brann: ...Nobody''s coming, \PN. I don''t know what to tell you. Nobody''s coming.'
@@ -222,9 +489,46 @@ events:
         else:
         - if: Prismfall::Tallies.held_down?
           then:
-          - tone: [-130, -130, -110, 0, 10]
+          - {script: 'pbSEPlay("Anim/Earth5", 70, 80) rescue nil'}
+          - {script: 'pfm_shake(2, 6, 24) rescue nil'}
+          - tone: [-60, -58, -10, 20, 3]
+          - {wait: 5}
+          - tone: [0, 0, 0, 0, 3]
+          - {wait: 6}
+          - tone: [-60, -58, -10, 20, 3]
+          - {wait: 5}
+          - tone: [0, 0, 0, 0, 3]
+          - {wait: 6}
+          - move:
+              who: RB Brann (Underveil Gym)
+              route: [turn_up]
+              wait: false
+          - move:
+              who: player
+              route: [turn_up]
+              wait: true
+          - {wait: 10}
+          - {script: "if $game_screen\n  begin\n    ($pf_view || []).each { |s| s.dispose }\n    $pf_view = [Sprite.new(Spriteset_Map.viewport), Sprite.new(Spriteset_Map.viewport)]\n\
+              \    back, pic = $pf_view\n    $pf_view.each { |s| s.opacity = 0 }\n    back.bitmap = Bitmap.new(Graphics.width + 64, Graphics.height + 64)\n    back.bitmap.fill_rect(0,\
+              \ 0, back.bitmap.width, back.bitmap.height, Color.new(0, 0, 0))\n    back.x = back.y = -32\n    back.z = 8000\n    pic.bitmap = RPG::Cache.load_bitmap(\"\
+              Graphics/Panoramas/\", \"pano_underveil_chasm\")\n    pic.z = 8001\n  rescue StandardError\n    ($pf_view || []).each { |s| s.dispose }\n    $pf_view\
+              \ = nil\n  end\nend"}
+          - {script: "if $game_screen\n  begin\n    15.times { |i| $pf_view.each { |s| s.opacity = (i + 1) * 17 }; pbWait(0.04) }\n  rescue StandardError\n    ($pf_view\
+              \ || []).each { |s| s.dispose }\n    $pf_view = nil\n  end\nend"}
+          - {wait: 16}
           - {se: Anim/HyperBeam}
-          - {wait: 24}
+          - {script: "if $game_screen\n  begin\n    beam = Sprite.new(Spriteset_Map.viewport)\n    $pf_view.push(beam)\n    beam.bitmap = Bitmap.new(44, 114)\n  \
+              \  [[0, 255, 150, 40, 70], [6, 255, 184, 70, 150], [12, 255, 226, 140, 230], [18, 255, 252, 236, 255]].each { |x, r, g, b, a| beam.bitmap.fill_rect(x,\
+              \ 0, 44 - (x * 2), 114, Color.new(r, g, b, a)) }\n    beam.x, beam.y, beam.oy, beam.z = 246, 126, 114, 8002\n    $pf_view[1].tone = Tone.new(-40, -44,\
+              \ -64, 0)\n    12.times { |i| beam.zoom_y = (i + 1) / 12.0; pbWait(0.03) }\n  rescue StandardError\n    ($pf_view || []).each { |s| s.dispose }\n  \
+              \  $pf_view = nil\n  end\nend"}
+          - {script: 'pfm_flash(255, 228, 160, 30, 235) rescue nil'}
+          - {script: 'pfm_shake(4, 6, 60) rescue nil'}
+          - {wait: 44}
+          - tone: [-104, -108, -100, 0, 10]
+          - {wait: 8}
+          - {script: "if $game_screen\n  begin\n    15.times { |i| $pf_view.each { |s| s.opacity = 255 - ((i + 1) * 17) }; pbWait(0.04) }\n    $pf_view.each { |s|\
+              \ s.dispose }\n    $pf_view = nil\n  rescue StandardError\n    ($pf_view || []).each { |s| s.dispose }\n    $pf_view = nil\n  end\nend"}
           - '\pf[BRANN,shocked]Brann: The Crucible. He''s lighting it. He hasn''t got all of them yet, and he''s lighting it anyway!'
           - if: Prismfall::Tallies.turned_out?(:nadir)
             then:
@@ -234,7 +538,18 @@ events:
                 route:
                 - {opacity: 255}
                 wait: true
-            - {wait: 12}
+            - if: $game_player.y < 12
+              then:
+              - move:
+                  who: RB Maren (Underveil Gym)
+                  route: [up, up, up, turn_left]
+                  wait: true
+              else:
+              - move:
+                  who: RB Maren (Underveil Gym)
+                  route: [down, down, down, down]
+                  wait: true
+            - {wait: 6}
             - '\pf[MAREN,neutral]Maren: Sit down, big man. It won''t catch.'
             - 'Maren: It wants feeding, that thing, and everything it eats goes up on barges. Every one between here and the top''s got a chain through it. My lot,
               and some who aren''t my lot. It''ll starve.'
@@ -253,18 +568,87 @@ events:
             - 'Mila''s Grandmother: So we''ve tipped it down the mountain and put the stoves out. It''s perishing, so hurry up.'
           - tone: [0, 0, 0, 0, 24]
           - {wait: 24}
+          - {script: "if $game_screen\n  begin\n    ($pf_view || []).each { |s| s.dispose }\n    $pf_view = [Sprite.new(Spriteset_Map.viewport), Sprite.new(Spriteset_Map.viewport)]\n\
+              \    back, pic = $pf_view\n    $pf_view.each { |s| s.opacity = 0 }\n    back.bitmap = Bitmap.new(Graphics.width + 64, Graphics.height + 64)\n    back.bitmap.fill_rect(0,\
+              \ 0, back.bitmap.width, back.bitmap.height, Color.new(0, 0, 0))\n    back.x = back.y = -32\n    back.z = 8000\n    pic.bitmap = RPG::Cache.load_bitmap(\"\
+              Graphics/Panoramas/\", \"pano_underveil_chasm\")\n    pic.z = 8001\n  rescue StandardError\n    ($pf_view || []).each { |s| s.dispose }\n    $pf_view\
+              \ = nil\n  end\nend"}
+          - {script: "if $game_screen\n  begin\n    beam = Sprite.new(Spriteset_Map.viewport)\n    $pf_view.push(beam)\n    beam.bitmap = Bitmap.new(44, 114)\n  \
+              \  [[0, 255, 150, 40, 70], [6, 255, 184, 70, 150], [12, 255, 226, 140, 230], [18, 255, 252, 236, 255]].each { |x, r, g, b, a| beam.bitmap.fill_rect(x,\
+              \ 0, 44 - (x * 2), 114, Color.new(r, g, b, a)) }\n    beam.x, beam.y, beam.oy, beam.z = 246, 126, 114, 8002\n    $pf_view[1].tone = Tone.new(-40, -44,\
+              \ -64, 0)\n    beam.opacity = 0\n  rescue StandardError\n    ($pf_view || []).each { |s| s.dispose }\n    $pf_view = nil\n  end\nend"}
+          - {script: "if $game_screen\n  begin\n    15.times { |i| $pf_view.each { |s| s.opacity = (i + 1) * 17 }; pbWait(0.04) }\n  rescue StandardError\n    ($pf_view\
+              \ || []).each { |s| s.dispose }\n    $pf_view = nil\n  end\nend"}
+          - {wait: 14}
+          - {script: "if $game_screen\n  begin\n    24.times { |i| $pf_view[2].opacity = (i.even? ? 235 : 150) - (i * 6); pbWait(0.05) }\n    $pf_view.pop.dispose\n\
+              \    10.times { |i| $pf_view[1].tone = Tone.new(-36 + (i * 4), -40 + (i * 4.4), -58 + (i * 6.4), 0); pbWait(0.05) }\n  rescue StandardError\n    ($pf_view\
+              \ || []).each { |s| s.dispose }\n    $pf_view = nil\n  end\nend"}
+          - {wait: 20}
           - '\pf[BRANN,shocked]Brann: ...It''s gone out.'
           - '\pf[BRANN,happy]Brann: Nobody told them to do that. I didn''t tell them to do that.'
           - 'Brann: That was you, \PN. Not today. A good while back.'
-          else: ['Narration: Far above the cliffs, Crownhaven''s skyline stays dark—enough Plates held beyond Orin''s reach to keep the Crucible cold.']
+          - {script: "if $game_screen\n  begin\n    15.times { |i| $pf_view.each { |s| s.opacity = 255 - ((i + 1) * 17) }; pbWait(0.04) }\n    $pf_view.each { |s|\
+              \ s.dispose }\n    $pf_view = nil\n  rescue StandardError\n    ($pf_view || []).each { |s| s.dispose }\n    $pf_view = nil\n  end\nend"}
+          - move:
+              who: RB Brann (Underveil Gym)
+              route: [turn_left]
+              wait: false
+          - move:
+              who: player
+              route: [turn_right]
+              wait: true
+          else:
+          - {script: 'pbSEPlay("Anim/Earth5", 70, 80) rescue nil'}
+          - {script: 'pfm_shake(2, 6, 24) rescue nil'}
+          - tone: [-60, -58, -10, 20, 3]
+          - {wait: 5}
+          - tone: [0, 0, 0, 0, 3]
+          - {wait: 6}
+          - tone: [-60, -58, -10, 20, 3]
+          - {wait: 5}
+          - tone: [0, 0, 0, 0, 3]
+          - {wait: 6}
+          - move:
+              who: RB Brann (Underveil Gym)
+              route: [turn_up]
+              wait: false
+          - move:
+              who: player
+              route: [turn_up]
+              wait: true
+          - {wait: 10}
+          - {script: "if $game_screen\n  begin\n    ($pf_view || []).each { |s| s.dispose }\n    $pf_view = [Sprite.new(Spriteset_Map.viewport), Sprite.new(Spriteset_Map.viewport)]\n\
+              \    back, pic = $pf_view\n    $pf_view.each { |s| s.opacity = 0 }\n    back.bitmap = Bitmap.new(Graphics.width + 64, Graphics.height + 64)\n    back.bitmap.fill_rect(0,\
+              \ 0, back.bitmap.width, back.bitmap.height, Color.new(0, 0, 0))\n    back.x = back.y = -32\n    back.z = 8000\n    pic.bitmap = RPG::Cache.load_bitmap(\"\
+              Graphics/Panoramas/\", \"pano_underveil_chasm\")\n    pic.z = 8001\n  rescue StandardError\n    ($pf_view || []).each { |s| s.dispose }\n    $pf_view\
+              \ = nil\n  end\nend"}
+          - {script: "if $game_screen\n  begin\n    15.times { |i| $pf_view.each { |s| s.opacity = (i + 1) * 17 }; pbWait(0.04) }\n  rescue StandardError\n    ($pf_view\
+              \ || []).each { |s| s.dispose }\n    $pf_view = nil\n  end\nend"}
+          - '\pf[BRANN,neutral]Brann: That way''s Crownhaven. Watch the sky.'
+          - {wait: 70}
+          - '\pf[BRANN,happy]Brann: ...Nothing. Good. He hasn''t got enough of them to start the thing.'
+          - {script: "if $game_screen\n  begin\n    15.times { |i| $pf_view.each { |s| s.opacity = 255 - ((i + 1) * 17) }; pbWait(0.04) }\n    $pf_view.each { |s|\
+              \ s.dispose }\n    $pf_view = nil\n  rescue StandardError\n    ($pf_view || []).each { |s| s.dispose }\n    $pf_view = nil\n  end\nend"}
+          - move:
+              who: RB Brann (Underveil Gym)
+              route: [turn_left]
+              wait: false
+          - move:
+              who: player
+              route: [turn_right]
+              wait: true
         - '\pf[BRANN,happy]Brann: The Blind Road north to Gloaming is open, \PN. Go finish it—every forge in Velmora''s burning for you.'
+        - tone: [-255, -255, -255, 0, 18]
+        - {wait: 18}
         - {script: 'pfm_card(:PF_RB_ACT4_END, "END OF ACT IV", "The Mirror Underground & The Crucible")'}
         - var: [RB_CH16_STEP, 4]
         - var: [STORY_ACT, 5]
         - var: [STORY_CHAPTER, 17]
+        - tone: [0, 0, 0, 0, 18]
+        - {wait: 18}
     trigger: autorun
     move: fixed
-    graphic: {sprite: BRANN, dir: down}
+    graphic: {sprite: BRANN, dir: up}
     cond:
       var: [RB_CH16_STEP, 3]
   - commands: []
@@ -337,5 +721,46 @@ events:
     cond:
       var: [RB_CH16_STEP, 4]
   story: who_you_become
+- type: event
+  name: RB Iron box
+  at: [11, 7]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH16_STEP, 3]
+    through: true
+    graphic: {tile: 26022, opacity: 0}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH16_STEP, 4]
+  story: reboot_ch16
+- type: event
+  name: RB Mega Ring
+  at: [12, 7]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_synchro_collar_spark, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH16_STEP, 3]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH16_STEP, 4]
+  story: reboot_ch16
 raw: data/raw/433.npy
 fog: {name: prismfall_cave, opacity: 24, blend: 0, zoom: 150, sx: 1, sy: 0}

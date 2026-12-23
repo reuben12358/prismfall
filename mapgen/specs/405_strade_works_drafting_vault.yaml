@@ -483,65 +483,18 @@ events:
   story: ch16
 - type: event
   name: RB Orin (Vault)
-  at: [13, 8]
+  at: [12, 3]
   pages:
   - commands: []
     trigger: action
     move: fixed
-  - commands:
-    - if: $game_variables[164] == 1 && pf_interlude?(9)
-      then:
-      - tone: [0, 0, 0, 0, 18]
-      - {wait: 18}
-      - 'Narration: Inside the oil-scented Drafting Vault, Roman pulls back a canvas tarp over Dr. Solis''s red-ink Crucible annex.'
-      - '\pf[ROMAN,shocked]Roman: ...Hold on. Page four isn''t a load-balancer at all!'
-      - 'Roman: This secondary bypass vents lethal thermal overload straight into Cogsworth''s lower foundry wards!'
-      - 'Narration: Quiet footsteps echo from the upper catwalk as Director Orin steps out of the iron shadow.'
-      - '\pf[ORIN,neutral]Director Orin: Acceptable thermal margin, Roman. The lower blocks clear in twenty minutes.'
-      - 'Director Orin: Once the Bound Jewel locks, no Velmoran furnace will ever starve through winter again.'
-      - '\pf[ORIN,serious]Director Orin: Harlan failed the test in Lucent because he mistook sentiment for stewardship. Velmora needs spine, not apologies.'
-      - '\pf[ORIN,happy]Director Orin: You have clarity and zero illusions. Stand with the Mandate, and the Champion''s seat is yours before the Equinox.'
-      - if: pf_chose?(:ch15_roman_deal, :clean)
-        then:
-        - 'Narration: Roman studies the red-ink annex for one silent beat—then snaps the binder shut.'
-        - '\pf[ROMAN,deadpan]Roman: ...Pass.'
-        - '\pf[ORIN,shocked]Director Orin: Excuse me?'
-        - '\pf[ROMAN,smug]Roman: You heard me. If I want the Champion''s chair, I''ll take it on the bracket—not after you clear \PN out of my lane.'
-        - '\pf[ROMAN,serious]Roman: And more than that—I despise sloppy math. Anyone writing off three housing blocks as ''thermal margin'' is a hack.'
-        - 'Narration: Roman slides the steel-clipped folder across the table straight to Warden Magnus in the doorway.'
-        - '\pf[ROMAN,serious]Roman: Read page four, Magnus. Your shiny new partner wired your own city to fry.'
-        - '\pf[MAGNUS,angry]Magnus: ...Well, well. Dr. Solis swore up and down she only touched the main busbar.'
-        - '\pf[MAGNUS,deadpan]Magnus: Never trust a shiny theorist with a soldering iron. You call this ''stabilizing'' my wards, Director?'
-        - '\pf[ORIN,neutral]Director Orin: Careful, Warden. Strade Works already signed the Mandate charter.'
-        - '\pf[MAGNUS,smug]Magnus: And *my* hands poured every conduit under this floor, Director. I know these relays blindfolded.'
-        - 'Magnus: Good luck guessing which secondary breaker I ''accidentally'' cross-wire when the real test comes.'
-        - '\pf[MAGNUS,serious]Magnus: Thank you, boy. Keep walking straight—you''ve got sharper eyes than half my foremen.'
-        - move:
-            who: RB Orin (Vault)
-            route:
-            - up
-            - {opacity: 0}
-            wait: true
-        else:
-        - 'Narration: Roman''s jaw tightens as he stares down at the red-ink schematics, closing the folder slowly.'
-        - if: Prismfall::Tallies.roman_clean?
-          then: ['\pf[ROMAN,serious]Roman: I watched \PN play it straight all year, and lose to me anyway. Clean hands don''t finish anything.']
-          else: ['\pf[ROMAN,serious]Roman: I watched \PN bend the rules on that bridge the second it got personal. Everyone preaches clean hands till it hurts.']
-        - '\pf[ROMAN,deadpan]Roman: If nobody else on this circuit has the spine to finish the job, fine. Evacuate those blocks—and I''ll take the seat.'
-        - '\pf[ORIN,happy]Director Orin: A refreshing lack of theatrics. Commander Hollis will keep the Foundry Floor clear of interruptions.'
-        - '\pf[MAGNUS,serious]Magnus: ...Hmph. Don''t mistake my silence for applause, Director. Just keep my turbines standing.'
-      - tone: [-255, -255, -255, 0, 18]
-      - {wait: 18}
-      - {script: pf_interlude_end}
-      - var: [RB_CH15_STEP, 2]
-      - transfer: {map: 403, x: 22, y: 31, dir: up}
-      - tone: [0, 0, 0, 0, 18]
-      - {wait: 18}
+  - commands: []
     trigger: action
     move: fixed
-    graphic: {sprite: ORIN, dir: down}
+    graphic: {sprite: ORIN, dir: down, opacity: 0}
     cond:
       var: [INTERLUDE_ACTIVE, 9]
+    through: true
   - commands: []
     trigger: action
     move: fixed
@@ -550,7 +503,7 @@ events:
   story: reboot_ch15
 - type: event
   name: RB Magnus (Vault)
-  at: [11, 8]
+  at: [19, 11]
   pages:
   - commands: []
     trigger: action
@@ -558,7 +511,7 @@ events:
   - commands: ['\pf[MAGNUS,serious]Magnus: Touch my calipers without asking, boy, and I''ll weld your boots down. These are my relays—speak plainly.']
     trigger: action
     move: fixed
-    graphic: {sprite: MAGNUS, dir: down}
+    graphic: {sprite: MAGNUS, dir: right}
     cond:
       var: [INTERLUDE_ACTIVE, 9]
   - commands: []
@@ -580,25 +533,155 @@ events:
       then:
       - tone: [0, 0, 0, 0, 18]
       - {wait: 18}
-      - 'Narration: Inside the oil-scented Drafting Vault, Roman pulls back a canvas tarp over Dr. Solis''s red-ink Crucible annex.'
+      - {script: 'r = []
+
+          x, y = $game_player.x, $game_player.y
+
+          r += [PBMoveRoute::RIGHT] * [12 - x, 0].max + [PBMoveRoute::LEFT] * [x - 12, 0].max
+
+          x = 12
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+      - {waitmove: true}
+      - {se: Anim/Wrap}
+      - {script: 'pfm_event("RB Crucible folder").moveto(13, 9) rescue nil'}
+      - move:
+          who: RB Crucible folder
+          route:
+          - {opacity: 255}
+          wait: false
+      - move:
+          who: RB Dust sheet
+          route:
+          - {speed: 4}
+          - right
+          - {opacity: 170}
+          - right
+          - {opacity: 70}
+          - right
+          - {opacity: 0}
+          wait: true
+      - {wait: 12}
+      - {se: GUI pokedex open}
+      - {script: 'Prismfall::StageTableau.show("pf_c16_blueprint", 1.0)'}
+      - {se: GUI summary change page}
+      - {script: '$game_screen.pictures[Prismfall::StageTableau::PIC_ID].show("pf_c16_blueprint", 0, -512, -60, 200, 200, 255, 0) if pbResolveBitmap("Graphics/Pictures/pf_c16_blueprint")'}
+      - {wait: 13}
+      - {se: GUI summary change page}
+      - {script: '$game_screen.pictures[Prismfall::StageTableau::PIC_ID].show("pf_c16_blueprint", 0, -60, -150, 200, 200, 255, 0) if pbResolveBitmap("Graphics/Pictures/pf_c16_blueprint")'}
+      - {wait: 13}
+      - {se: GUI summary change page}
+      - {script: '$game_screen.pictures[Prismfall::StageTableau::PIC_ID].show("pf_c16_blueprint", 0, -690, -768, 300, 300, 255, 0) if pbResolveBitmap("Graphics/Pictures/pf_c16_blueprint")'}
+      - {script: '$game_screen.pictures[Prismfall::StageTableau::PIC_ID].start_tone_change(Tone.new(120, -60, -90, 0), 0)'}
+      - {script: 'pbSEPlay("Anim/Stare", 70, 70) rescue nil'}
+      - {wait: 22}
       - '\pf[ROMAN,shocked]Roman: ...Hold on. Page four isn''t a load-balancer at all!'
       - 'Roman: This secondary bypass vents lethal thermal overload straight into Cogsworth''s lower foundry wards!'
-      - 'Narration: Quiet footsteps echo from the upper catwalk as Director Orin steps out of the iron shadow.'
+      - {script: 'pfm_event("RB Page four").moveto(13, 9) rescue nil'}
+      - move:
+          who: RB Page four
+          route:
+          - {opacity: 255}
+          wait: true
+      - {script: 'Prismfall::StageTableau.hide'}
+      - move:
+          who: RB Magnus (Vault)
+          route: [wait 4, turn_left]
+          wait: true
+      - {wait: 12}
+      - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+      - {wait: 8}
+      - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+      - {wait: 8}
+      - move:
+          who: RB Orin (Vault)
+          route:
+          - {opacity: 50}
+          - down
+          - {opacity: 110}
+          - down
+          - {opacity: 180}
+          - down
+          - {opacity: 255}
+          - down
+          - down
+          - right
+          - turn_down
+          wait: false
+      - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+      - {wait: 5}
+      - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+      - {wait: 5}
+      - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+      - {wait: 5}
+      - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+      - {wait: 5}
+      - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+      - {wait: 5}
+      - {waitmove: true}
+      - {wait: 6}
       - '\pf[ORIN,neutral]Director Orin: Acceptable thermal margin, Roman. The lower blocks clear in twenty minutes.'
       - 'Director Orin: Once the Bound Jewel locks, no Velmoran furnace will ever starve through winter again.'
       - '\pf[ORIN,serious]Director Orin: Harlan failed the test in Lucent because he mistook sentiment for stewardship. Velmora needs spine, not apologies.'
       - '\pf[ORIN,happy]Director Orin: You have clarity and zero illusions. Stand with the Mandate, and the Champion''s seat is yours before the Equinox.'
       - if: pf_chose?(:ch15_roman_deal, :clean)
         then:
-        - 'Narration: Roman studies the red-ink annex for one silent beat—then snaps the binder shut.'
+        - {wait: 40}
+        - {se: Anim/Knock}
+        - move:
+            who: RB Page four
+            route:
+            - {opacity: 0}
+            wait: true
+        - {wait: 10}
         - '\pf[ROMAN,deadpan]Roman: ...Pass.'
         - '\pf[ORIN,shocked]Director Orin: Excuse me?'
         - '\pf[ROMAN,smug]Roman: You heard me. If I want the Champion''s chair, I''ll take it on the bracket—not after you clear \PN out of my lane.'
         - '\pf[ROMAN,serious]Roman: And more than that—I despise sloppy math. Anyone writing off three housing blocks as ''thermal margin'' is a hack.'
-        - 'Narration: Roman slides the steel-clipped folder across the table straight to Warden Magnus in the doorway.'
+        - move:
+            who: player
+            route: [turn_right]
+            wait: true
+        - {se: Strength push}
+        - move:
+            who: RB Page four
+            route:
+            - {speed: 5}
+            - right
+            - right
+            - right
+            wait: false
+        - move:
+            who: RB Crucible folder
+            route:
+            - {speed: 5}
+            - right
+            - right
+            - right
+            wait: true
         - '\pf[ROMAN,serious]Roman: Read page four, Magnus. Your shiny new partner wired your own city to fry.'
+        - move:
+            who: RB Magnus (Vault)
+            route: [up, left, left, left, turn_up]
+            wait: true
+        - {wait: 6}
+        - {se: GUI pokedex open}
+        - move:
+            who: RB Page four
+            route:
+            - {opacity: 255}
+            wait: true
+        - {wait: 36}
         - '\pf[MAGNUS,angry]Magnus: ...Well, well. Dr. Solis swore up and down she only touched the main busbar.'
+        - move:
+            who: RB Magnus (Vault)
+            route: [turn_left]
+            wait: true
         - '\pf[MAGNUS,deadpan]Magnus: Never trust a shiny theorist with a soldering iron. You call this ''stabilizing'' my wards, Director?'
+        - move:
+            who: RB Orin (Vault)
+            route: [turn_right]
+            wait: true
         - '\pf[ORIN,neutral]Director Orin: Careful, Warden. Strade Works already signed the Mandate charter.'
         - '\pf[MAGNUS,smug]Magnus: And *my* hands poured every conduit under this floor, Director. I know these relays blindfolded.'
         - 'Magnus: Good luck guessing which secondary breaker I ''accidentally'' cross-wire when the real test comes.'
@@ -606,17 +689,55 @@ events:
         - move:
             who: RB Orin (Vault)
             route:
+            - turn_up
+            - up
+            - up
+            - {opacity: 190}
+            - up
+            - {opacity: 110}
+            - up
+            - {opacity: 40}
             - up
             - {opacity: 0}
             wait: true
+        - {se: Door slide}
+        - {wait: 10}
         else:
-        - 'Narration: Roman''s jaw tightens as he stares down at the red-ink schematics, closing the folder slowly.'
+        - {wait: 30}
+        - {script: 'pbSEPlay("GUI pokedex open", 45, 70) rescue nil'}
+        - move:
+            who: RB Page four
+            route:
+            - {opacity: 170}
+            - wait 2
+            - {opacity: 85}
+            - wait 2
+            - {opacity: 0}
+            wait: true
+        - {wait: 10}
+        - {script: 'pbSEPlay("GUI storage put down", 60, 70) rescue nil'}
+        - {wait: 12}
         - if: Prismfall::Tallies.roman_clean?
           then: ['\pf[ROMAN,serious]Roman: I watched \PN play it straight all year, and lose to me anyway. Clean hands don''t finish anything.']
           else: ['\pf[ROMAN,serious]Roman: I watched \PN bend the rules on that bridge the second it got personal. Everyone preaches clean hands till it hurts.']
         - '\pf[ROMAN,deadpan]Roman: If nobody else on this circuit has the spine to finish the job, fine. Evacuate those blocks—and I''ll take the seat.'
+        - {script: 'pbSEPlay("Strength push", 45, 80) rescue nil'}
+        - {wait: 6}
+        - move:
+            who: RB Crucible folder
+            route:
+            - up
+            - {opacity: 0}
+            wait: true
+        - {script: 'pbSEPlay("GUI storage pick up", 70, 100) rescue nil'}
+        - {wait: 8}
         - '\pf[ORIN,happy]Director Orin: A refreshing lack of theatrics. Commander Hollis will keep the Foundry Floor clear of interruptions.'
         - '\pf[MAGNUS,serious]Magnus: ...Hmph. Don''t mistake my silence for applause, Director. Just keep my turbines standing.'
+        - move:
+            who: RB Magnus (Vault)
+            route: [turn_right]
+            wait: true
+        - {wait: 16}
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
       - {script: pf_interlude_end}
@@ -649,25 +770,155 @@ events:
       then:
       - tone: [0, 0, 0, 0, 18]
       - {wait: 18}
-      - 'Narration: Inside the oil-scented Drafting Vault, Roman pulls back a canvas tarp over Dr. Solis''s red-ink Crucible annex.'
+      - {script: 'r = []
+
+          x, y = $game_player.x, $game_player.y
+
+          r += [PBMoveRoute::RIGHT] * [12 - x, 0].max + [PBMoveRoute::LEFT] * [x - 12, 0].max
+
+          x = 12
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+      - {waitmove: true}
+      - {se: Anim/Wrap}
+      - {script: 'pfm_event("RB Crucible folder").moveto(13, 9) rescue nil'}
+      - move:
+          who: RB Crucible folder
+          route:
+          - {opacity: 255}
+          wait: false
+      - move:
+          who: RB Dust sheet
+          route:
+          - {speed: 4}
+          - right
+          - {opacity: 170}
+          - right
+          - {opacity: 70}
+          - right
+          - {opacity: 0}
+          wait: true
+      - {wait: 12}
+      - {se: GUI pokedex open}
+      - {script: 'Prismfall::StageTableau.show("pf_c16_blueprint", 1.0)'}
+      - {se: GUI summary change page}
+      - {script: '$game_screen.pictures[Prismfall::StageTableau::PIC_ID].show("pf_c16_blueprint", 0, -512, -60, 200, 200, 255, 0) if pbResolveBitmap("Graphics/Pictures/pf_c16_blueprint")'}
+      - {wait: 13}
+      - {se: GUI summary change page}
+      - {script: '$game_screen.pictures[Prismfall::StageTableau::PIC_ID].show("pf_c16_blueprint", 0, -60, -150, 200, 200, 255, 0) if pbResolveBitmap("Graphics/Pictures/pf_c16_blueprint")'}
+      - {wait: 13}
+      - {se: GUI summary change page}
+      - {script: '$game_screen.pictures[Prismfall::StageTableau::PIC_ID].show("pf_c16_blueprint", 0, -690, -768, 300, 300, 255, 0) if pbResolveBitmap("Graphics/Pictures/pf_c16_blueprint")'}
+      - {script: '$game_screen.pictures[Prismfall::StageTableau::PIC_ID].start_tone_change(Tone.new(120, -60, -90, 0), 0)'}
+      - {script: 'pbSEPlay("Anim/Stare", 70, 70) rescue nil'}
+      - {wait: 22}
       - '\pf[ROMAN,shocked]Roman: ...Hold on. Page four isn''t a load-balancer at all!'
       - 'Roman: This secondary bypass vents lethal thermal overload straight into Cogsworth''s lower foundry wards!'
-      - 'Narration: Quiet footsteps echo from the upper catwalk as Director Orin steps out of the iron shadow.'
+      - {script: 'pfm_event("RB Page four").moveto(13, 9) rescue nil'}
+      - move:
+          who: RB Page four
+          route:
+          - {opacity: 255}
+          wait: true
+      - {script: 'Prismfall::StageTableau.hide'}
+      - move:
+          who: RB Magnus (Vault)
+          route: [wait 4, turn_left]
+          wait: true
+      - {wait: 12}
+      - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+      - {wait: 8}
+      - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+      - {wait: 8}
+      - move:
+          who: RB Orin (Vault)
+          route:
+          - {opacity: 50}
+          - down
+          - {opacity: 110}
+          - down
+          - {opacity: 180}
+          - down
+          - {opacity: 255}
+          - down
+          - down
+          - right
+          - turn_down
+          wait: false
+      - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+      - {wait: 5}
+      - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+      - {wait: 5}
+      - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+      - {wait: 5}
+      - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+      - {wait: 5}
+      - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+      - {wait: 5}
+      - {waitmove: true}
+      - {wait: 6}
       - '\pf[ORIN,neutral]Director Orin: Acceptable thermal margin, Roman. The lower blocks clear in twenty minutes.'
       - 'Director Orin: Once the Bound Jewel locks, no Velmoran furnace will ever starve through winter again.'
       - '\pf[ORIN,serious]Director Orin: Harlan failed the test in Lucent because he mistook sentiment for stewardship. Velmora needs spine, not apologies.'
       - '\pf[ORIN,happy]Director Orin: You have clarity and zero illusions. Stand with the Mandate, and the Champion''s seat is yours before the Equinox.'
       - if: pf_chose?(:ch15_roman_deal, :clean)
         then:
-        - 'Narration: Roman studies the red-ink annex for one silent beat—then snaps the binder shut.'
+        - {wait: 40}
+        - {se: Anim/Knock}
+        - move:
+            who: RB Page four
+            route:
+            - {opacity: 0}
+            wait: true
+        - {wait: 10}
         - '\pf[ROMAN,deadpan]Roman: ...Pass.'
         - '\pf[ORIN,shocked]Director Orin: Excuse me?'
         - '\pf[ROMAN,smug]Roman: You heard me. If I want the Champion''s chair, I''ll take it on the bracket—not after you clear \PN out of my lane.'
         - '\pf[ROMAN,serious]Roman: And more than that—I despise sloppy math. Anyone writing off three housing blocks as ''thermal margin'' is a hack.'
-        - 'Narration: Roman slides the steel-clipped folder across the table straight to Warden Magnus in the doorway.'
+        - move:
+            who: player
+            route: [turn_right]
+            wait: true
+        - {se: Strength push}
+        - move:
+            who: RB Page four
+            route:
+            - {speed: 5}
+            - right
+            - right
+            - right
+            wait: false
+        - move:
+            who: RB Crucible folder
+            route:
+            - {speed: 5}
+            - right
+            - right
+            - right
+            wait: true
         - '\pf[ROMAN,serious]Roman: Read page four, Magnus. Your shiny new partner wired your own city to fry.'
+        - move:
+            who: RB Magnus (Vault)
+            route: [up, left, left, left, turn_up]
+            wait: true
+        - {wait: 6}
+        - {se: GUI pokedex open}
+        - move:
+            who: RB Page four
+            route:
+            - {opacity: 255}
+            wait: true
+        - {wait: 36}
         - '\pf[MAGNUS,angry]Magnus: ...Well, well. Dr. Solis swore up and down she only touched the main busbar.'
+        - move:
+            who: RB Magnus (Vault)
+            route: [turn_left]
+            wait: true
         - '\pf[MAGNUS,deadpan]Magnus: Never trust a shiny theorist with a soldering iron. You call this ''stabilizing'' my wards, Director?'
+        - move:
+            who: RB Orin (Vault)
+            route: [turn_right]
+            wait: true
         - '\pf[ORIN,neutral]Director Orin: Careful, Warden. Strade Works already signed the Mandate charter.'
         - '\pf[MAGNUS,smug]Magnus: And *my* hands poured every conduit under this floor, Director. I know these relays blindfolded.'
         - 'Magnus: Good luck guessing which secondary breaker I ''accidentally'' cross-wire when the real test comes.'
@@ -675,17 +926,55 @@ events:
         - move:
             who: RB Orin (Vault)
             route:
+            - turn_up
+            - up
+            - up
+            - {opacity: 190}
+            - up
+            - {opacity: 110}
+            - up
+            - {opacity: 40}
             - up
             - {opacity: 0}
             wait: true
+        - {se: Door slide}
+        - {wait: 10}
         else:
-        - 'Narration: Roman''s jaw tightens as he stares down at the red-ink schematics, closing the folder slowly.'
+        - {wait: 30}
+        - {script: 'pbSEPlay("GUI pokedex open", 45, 70) rescue nil'}
+        - move:
+            who: RB Page four
+            route:
+            - {opacity: 170}
+            - wait 2
+            - {opacity: 85}
+            - wait 2
+            - {opacity: 0}
+            wait: true
+        - {wait: 10}
+        - {script: 'pbSEPlay("GUI storage put down", 60, 70) rescue nil'}
+        - {wait: 12}
         - if: Prismfall::Tallies.roman_clean?
           then: ['\pf[ROMAN,serious]Roman: I watched \PN play it straight all year, and lose to me anyway. Clean hands don''t finish anything.']
           else: ['\pf[ROMAN,serious]Roman: I watched \PN bend the rules on that bridge the second it got personal. Everyone preaches clean hands till it hurts.']
         - '\pf[ROMAN,deadpan]Roman: If nobody else on this circuit has the spine to finish the job, fine. Evacuate those blocks—and I''ll take the seat.'
+        - {script: 'pbSEPlay("Strength push", 45, 80) rescue nil'}
+        - {wait: 6}
+        - move:
+            who: RB Crucible folder
+            route:
+            - up
+            - {opacity: 0}
+            wait: true
+        - {script: 'pbSEPlay("GUI storage pick up", 70, 100) rescue nil'}
+        - {wait: 8}
         - '\pf[ORIN,happy]Director Orin: A refreshing lack of theatrics. Commander Hollis will keep the Foundry Floor clear of interruptions.'
         - '\pf[MAGNUS,serious]Magnus: ...Hmph. Don''t mistake my silence for applause, Director. Just keep my turbines standing.'
+        - move:
+            who: RB Magnus (Vault)
+            route: [turn_right]
+            wait: true
+        - {wait: 16}
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
       - {script: pf_interlude_end}
@@ -718,25 +1007,155 @@ events:
       then:
       - tone: [0, 0, 0, 0, 18]
       - {wait: 18}
-      - 'Narration: Inside the oil-scented Drafting Vault, Roman pulls back a canvas tarp over Dr. Solis''s red-ink Crucible annex.'
+      - {script: 'r = []
+
+          x, y = $game_player.x, $game_player.y
+
+          r += [PBMoveRoute::RIGHT] * [12 - x, 0].max + [PBMoveRoute::LEFT] * [x - 12, 0].max
+
+          x = 12
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+      - {waitmove: true}
+      - {se: Anim/Wrap}
+      - {script: 'pfm_event("RB Crucible folder").moveto(13, 9) rescue nil'}
+      - move:
+          who: RB Crucible folder
+          route:
+          - {opacity: 255}
+          wait: false
+      - move:
+          who: RB Dust sheet
+          route:
+          - {speed: 4}
+          - right
+          - {opacity: 170}
+          - right
+          - {opacity: 70}
+          - right
+          - {opacity: 0}
+          wait: true
+      - {wait: 12}
+      - {se: GUI pokedex open}
+      - {script: 'Prismfall::StageTableau.show("pf_c16_blueprint", 1.0)'}
+      - {se: GUI summary change page}
+      - {script: '$game_screen.pictures[Prismfall::StageTableau::PIC_ID].show("pf_c16_blueprint", 0, -512, -60, 200, 200, 255, 0) if pbResolveBitmap("Graphics/Pictures/pf_c16_blueprint")'}
+      - {wait: 13}
+      - {se: GUI summary change page}
+      - {script: '$game_screen.pictures[Prismfall::StageTableau::PIC_ID].show("pf_c16_blueprint", 0, -60, -150, 200, 200, 255, 0) if pbResolveBitmap("Graphics/Pictures/pf_c16_blueprint")'}
+      - {wait: 13}
+      - {se: GUI summary change page}
+      - {script: '$game_screen.pictures[Prismfall::StageTableau::PIC_ID].show("pf_c16_blueprint", 0, -690, -768, 300, 300, 255, 0) if pbResolveBitmap("Graphics/Pictures/pf_c16_blueprint")'}
+      - {script: '$game_screen.pictures[Prismfall::StageTableau::PIC_ID].start_tone_change(Tone.new(120, -60, -90, 0), 0)'}
+      - {script: 'pbSEPlay("Anim/Stare", 70, 70) rescue nil'}
+      - {wait: 22}
       - '\pf[ROMAN,shocked]Roman: ...Hold on. Page four isn''t a load-balancer at all!'
       - 'Roman: This secondary bypass vents lethal thermal overload straight into Cogsworth''s lower foundry wards!'
-      - 'Narration: Quiet footsteps echo from the upper catwalk as Director Orin steps out of the iron shadow.'
+      - {script: 'pfm_event("RB Page four").moveto(13, 9) rescue nil'}
+      - move:
+          who: RB Page four
+          route:
+          - {opacity: 255}
+          wait: true
+      - {script: 'Prismfall::StageTableau.hide'}
+      - move:
+          who: RB Magnus (Vault)
+          route: [wait 4, turn_left]
+          wait: true
+      - {wait: 12}
+      - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+      - {wait: 8}
+      - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+      - {wait: 8}
+      - move:
+          who: RB Orin (Vault)
+          route:
+          - {opacity: 50}
+          - down
+          - {opacity: 110}
+          - down
+          - {opacity: 180}
+          - down
+          - {opacity: 255}
+          - down
+          - down
+          - right
+          - turn_down
+          wait: false
+      - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+      - {wait: 5}
+      - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+      - {wait: 5}
+      - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+      - {wait: 5}
+      - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+      - {wait: 5}
+      - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+      - {wait: 5}
+      - {waitmove: true}
+      - {wait: 6}
       - '\pf[ORIN,neutral]Director Orin: Acceptable thermal margin, Roman. The lower blocks clear in twenty minutes.'
       - 'Director Orin: Once the Bound Jewel locks, no Velmoran furnace will ever starve through winter again.'
       - '\pf[ORIN,serious]Director Orin: Harlan failed the test in Lucent because he mistook sentiment for stewardship. Velmora needs spine, not apologies.'
       - '\pf[ORIN,happy]Director Orin: You have clarity and zero illusions. Stand with the Mandate, and the Champion''s seat is yours before the Equinox.'
       - if: pf_chose?(:ch15_roman_deal, :clean)
         then:
-        - 'Narration: Roman studies the red-ink annex for one silent beat—then snaps the binder shut.'
+        - {wait: 40}
+        - {se: Anim/Knock}
+        - move:
+            who: RB Page four
+            route:
+            - {opacity: 0}
+            wait: true
+        - {wait: 10}
         - '\pf[ROMAN,deadpan]Roman: ...Pass.'
         - '\pf[ORIN,shocked]Director Orin: Excuse me?'
         - '\pf[ROMAN,smug]Roman: You heard me. If I want the Champion''s chair, I''ll take it on the bracket—not after you clear \PN out of my lane.'
         - '\pf[ROMAN,serious]Roman: And more than that—I despise sloppy math. Anyone writing off three housing blocks as ''thermal margin'' is a hack.'
-        - 'Narration: Roman slides the steel-clipped folder across the table straight to Warden Magnus in the doorway.'
+        - move:
+            who: player
+            route: [turn_right]
+            wait: true
+        - {se: Strength push}
+        - move:
+            who: RB Page four
+            route:
+            - {speed: 5}
+            - right
+            - right
+            - right
+            wait: false
+        - move:
+            who: RB Crucible folder
+            route:
+            - {speed: 5}
+            - right
+            - right
+            - right
+            wait: true
         - '\pf[ROMAN,serious]Roman: Read page four, Magnus. Your shiny new partner wired your own city to fry.'
+        - move:
+            who: RB Magnus (Vault)
+            route: [up, left, left, left, turn_up]
+            wait: true
+        - {wait: 6}
+        - {se: GUI pokedex open}
+        - move:
+            who: RB Page four
+            route:
+            - {opacity: 255}
+            wait: true
+        - {wait: 36}
         - '\pf[MAGNUS,angry]Magnus: ...Well, well. Dr. Solis swore up and down she only touched the main busbar.'
+        - move:
+            who: RB Magnus (Vault)
+            route: [turn_left]
+            wait: true
         - '\pf[MAGNUS,deadpan]Magnus: Never trust a shiny theorist with a soldering iron. You call this ''stabilizing'' my wards, Director?'
+        - move:
+            who: RB Orin (Vault)
+            route: [turn_right]
+            wait: true
         - '\pf[ORIN,neutral]Director Orin: Careful, Warden. Strade Works already signed the Mandate charter.'
         - '\pf[MAGNUS,smug]Magnus: And *my* hands poured every conduit under this floor, Director. I know these relays blindfolded.'
         - 'Magnus: Good luck guessing which secondary breaker I ''accidentally'' cross-wire when the real test comes.'
@@ -744,17 +1163,55 @@ events:
         - move:
             who: RB Orin (Vault)
             route:
+            - turn_up
+            - up
+            - up
+            - {opacity: 190}
+            - up
+            - {opacity: 110}
+            - up
+            - {opacity: 40}
             - up
             - {opacity: 0}
             wait: true
+        - {se: Door slide}
+        - {wait: 10}
         else:
-        - 'Narration: Roman''s jaw tightens as he stares down at the red-ink schematics, closing the folder slowly.'
+        - {wait: 30}
+        - {script: 'pbSEPlay("GUI pokedex open", 45, 70) rescue nil'}
+        - move:
+            who: RB Page four
+            route:
+            - {opacity: 170}
+            - wait 2
+            - {opacity: 85}
+            - wait 2
+            - {opacity: 0}
+            wait: true
+        - {wait: 10}
+        - {script: 'pbSEPlay("GUI storage put down", 60, 70) rescue nil'}
+        - {wait: 12}
         - if: Prismfall::Tallies.roman_clean?
           then: ['\pf[ROMAN,serious]Roman: I watched \PN play it straight all year, and lose to me anyway. Clean hands don''t finish anything.']
           else: ['\pf[ROMAN,serious]Roman: I watched \PN bend the rules on that bridge the second it got personal. Everyone preaches clean hands till it hurts.']
         - '\pf[ROMAN,deadpan]Roman: If nobody else on this circuit has the spine to finish the job, fine. Evacuate those blocks—and I''ll take the seat.'
+        - {script: 'pbSEPlay("Strength push", 45, 80) rescue nil'}
+        - {wait: 6}
+        - move:
+            who: RB Crucible folder
+            route:
+            - up
+            - {opacity: 0}
+            wait: true
+        - {script: 'pbSEPlay("GUI storage pick up", 70, 100) rescue nil'}
+        - {wait: 8}
         - '\pf[ORIN,happy]Director Orin: A refreshing lack of theatrics. Commander Hollis will keep the Foundry Floor clear of interruptions.'
         - '\pf[MAGNUS,serious]Magnus: ...Hmph. Don''t mistake my silence for applause, Director. Just keep my turbines standing.'
+        - move:
+            who: RB Magnus (Vault)
+            route: [turn_right]
+            wait: true
+        - {wait: 16}
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
       - {script: pf_interlude_end}
@@ -773,4 +1230,64 @@ events:
     cond:
       var: [RB_CH15_STEP, 2]
     through: true
+  story: reboot_ch15
+- type: event
+  name: RB Crucible folder
+  at: [12, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [INTERLUDE_ACTIVE, 9]
+    through: true
+    graphic: {tile: 26022, opacity: 0}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 2]
+  story: reboot_ch15
+- type: event
+  name: RB Page four
+  at: [14, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [INTERLUDE_ACTIVE, 9]
+    through: true
+    graphic: {tile: 26021, opacity: 0}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 2]
+  story: reboot_ch15
+- type: event
+  name: RB Dust sheet
+  at: [13, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [INTERLUDE_ACTIVE, 9]
+    through: true
+    graphic: {tile: 24181, opacity: 255}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 2]
   story: reboot_ch15

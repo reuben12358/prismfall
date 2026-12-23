@@ -1192,7 +1192,7 @@ events:
   at: [45, 37]
 - type: event
   name: RB Roman (Strade gate)
-  at: [66, 35]
+  at: [66, 34]
   pages:
   - commands: []
     trigger: action
@@ -1202,25 +1202,130 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Commander Hollis and Roman block the Strade Works gantry shoulder-to-shoulder—united against you!'
+        - {script: 'r = []
+
+            x, y = $game_player.x, $game_player.y
+
+            r += [PBMoveRoute::DOWN] * [36 - y, 0].max + [PBMoveRoute::UP] * [y - 36, 0].max
+
+            y = 36
+
+            r += [PBMoveRoute::RIGHT] * [66 - x, 0].max + [PBMoveRoute::LEFT] * [x - 66, 0].max
+
+            x = 66
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+        - {waitmove: true}
+        - {se: Door exit}
+        - move:
+            who: RB Hollis (Strade gate)
+            route:
+            - {opacity: 90}
+            - wait 2
+            - {opacity: 170}
+            - wait 2
+            - {opacity: 255}
+            - down
+            - turn_down
+            wait: false
+        - move:
+            who: RB Roman (Strade gate)
+            route: [wait 6, down, turn_down]
+            wait: true
+        - {se: Anim/metal}
+        - {wait: 8}
         - '\pf[HOLLIS,angry]Commander Hollis: Cogsworth is sealed against you, \PN. You aren''t tearing another Plate out of Velmora!'
+        - move:
+            who: RB Roman (Strade gate)
+            route: [turn_right]
+            wait: true
         - '\pf[ROMAN,angry]Roman: Never thought I''d share a barricade with a Mandate brass-hat...'
+        - move:
+            who: RB Roman (Strade gate)
+            route: [turn_down]
+            wait: true
         - '\pf[ROMAN,deadpan]Roman: Congratulations, \PN. You actually managed to make Hollis the reasonable option!'
         - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :RIVAL_ROMAN, "Roman", 4)
           then:
           - '\pf[HOLLIS,angry]Commander Hollis: Tch—barricade''s breached! Alert the Foundry Floor!'
-          - 'Narration: You force your way past both downed teams straight into Strade Works.'
-          - var: [RB_CH15_STEP, 2]
+          - {se: Anim/Crash}
+          - {script: 'pfm_shake(5, 9, 16) rescue nil'}
+          - move:
+              who: RB Roman (Strade gate)
+              route: [dir_fix_on, left, dir_fix_off]
+              wait: false
+          - move:
+              who: RB Hollis (Strade gate)
+              route: [dir_fix_on, right, dir_fix_off]
+              wait: false
+          - move:
+              who: RB Barricade 2
+              route: [turn_up]
+              wait: false
+          - move:
+              who: RB Barricade 3
+              route: [turn_up]
+              wait: true
+          - {wait: 10}
+          - move:
+              who: player
+              route: [through_on, up, up, right, turn_up]
+              wait: false
+          - move:
+              who: RB Roman (Strade gate)
+              route: [wait 8, turn_right]
+              wait: false
+          - move:
+              who: RB Hollis (Strade gate)
+              route: [wait 8, turn_left]
+              wait: true
+          - {se: Door enter}
+          - move:
+              who: player
+              route: [up, through_off]
+              wait: true
           - tone: [-255, -255, -255, 0, 18]
           - {wait: 18}
+          - var: [RB_CH15_STEP, 2]
           - transfer: {map: 403, x: 22, y: 31, dir: up}
           - tone: [0, 0, 0, 0, 18]
           - {wait: 18}
         else:
-        - 'Narration: Commander Hollis''s iron barricades ring Strade Works while furnace-steam roars behind the soot-black glass.'
-        - 'Narration: Roman steps down from the gantry with arms folded, sharp-eyed and coiled like a steel spring.'
+        - {script: 'r = []
+
+            x, y = $game_player.x, $game_player.y
+
+            r += [PBMoveRoute::DOWN] * [36 - y, 0].max + [PBMoveRoute::UP] * [y - 36, 0].max
+
+            y = 36
+
+            r += [PBMoveRoute::RIGHT] * [66 - x, 0].max + [PBMoveRoute::LEFT] * [x - 66, 0].max
+
+            x = 66
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+        - {waitmove: true}
+        - {se: Anim/Steam}
+        - {script: 'pfm_shake(2, 8, 14) rescue nil'}
+        - tone: [46, 18, -14, 6, 7]
+        - {wait: 12}
+        - tone: [0, 0, 0, 0, 12]
+        - {wait: 6}
+        - move:
+            who: RB Roman (Strade gate)
+            route: [wait 6, down, turn_down]
+            wait: true
+        - {wait: 6}
         - '\pf[ROMAN,serious]Roman: Look who finally crawled out of Antumbra''s fog. Thought Ysolde''s ghosts might''ve slowed you down.'
+        - move:
+            who: RB Roman (Strade gate)
+            route: [turn_up]
+            wait: true
         - 'Roman: Magnus let Dr. Solis bolt Orin''s Crucible core straight onto Cogsworth''s Iron Plate inside.'
+        - move:
+            who: RB Roman (Strade gate)
+            route: [turn_down]
+            wait: true
         - '\pf[ROMAN,smug]Roman: Don''t look shocked—Magnus doesn''t love Crownhaven. He just loves furnaces that don''t starve for a century.'
         - '\pf[ROMAN,neutral]Roman: And Director Orin just invited me up to the Drafting Vault with a shiny brass chair and a neat pitch.'
         - '\pf[ROMAN,serious]Roman: Before I walk in there and give him my answer, I want one honest metric—not Tessa''s notes or Reid''s guilt.'
@@ -1233,6 +1338,17 @@ events:
           else: ['\pf[ROMAN,smug]Roman: All conviction, half a tempo too slow. That''s what I thought—stay behind the barricades.']
         - {script: 'pf_choose(:ch15_roman_deal, (Prismfall::Tallies.roman_clean? && pfm?(:rb_ch15_beat_roman)) ? :clean : :backs_orin)'}
         - {script: $player.heal_party}
+        - move:
+            who: RB Roman (Strade gate)
+            route: [through_on, up, right, turn_up, wait 4]
+            wait: true
+        - {se: Door enter}
+        - move:
+            who: RB Roman (Strade gate)
+            route:
+            - up
+            - {opacity: 0}
+            wait: true
         - tone: [-255, -255, -255, 0, 18]
         - {wait: 18}
         - {script: 'pfm_card(:PF_RB_ROMAN_CARD, "SIDE STORY — STRADE WORKS FOUNDRY", "ROMAN")'}
@@ -1265,25 +1381,130 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Commander Hollis and Roman block the Strade Works gantry shoulder-to-shoulder—united against you!'
+        - {script: 'r = []
+
+            x, y = $game_player.x, $game_player.y
+
+            r += [PBMoveRoute::DOWN] * [36 - y, 0].max + [PBMoveRoute::UP] * [y - 36, 0].max
+
+            y = 36
+
+            r += [PBMoveRoute::RIGHT] * [66 - x, 0].max + [PBMoveRoute::LEFT] * [x - 66, 0].max
+
+            x = 66
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+        - {waitmove: true}
+        - {se: Door exit}
+        - move:
+            who: RB Hollis (Strade gate)
+            route:
+            - {opacity: 90}
+            - wait 2
+            - {opacity: 170}
+            - wait 2
+            - {opacity: 255}
+            - down
+            - turn_down
+            wait: false
+        - move:
+            who: RB Roman (Strade gate)
+            route: [wait 6, down, turn_down]
+            wait: true
+        - {se: Anim/metal}
+        - {wait: 8}
         - '\pf[HOLLIS,angry]Commander Hollis: Cogsworth is sealed against you, \PN. You aren''t tearing another Plate out of Velmora!'
+        - move:
+            who: RB Roman (Strade gate)
+            route: [turn_right]
+            wait: true
         - '\pf[ROMAN,angry]Roman: Never thought I''d share a barricade with a Mandate brass-hat...'
+        - move:
+            who: RB Roman (Strade gate)
+            route: [turn_down]
+            wait: true
         - '\pf[ROMAN,deadpan]Roman: Congratulations, \PN. You actually managed to make Hollis the reasonable option!'
         - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :RIVAL_ROMAN, "Roman", 4)
           then:
           - '\pf[HOLLIS,angry]Commander Hollis: Tch—barricade''s breached! Alert the Foundry Floor!'
-          - 'Narration: You force your way past both downed teams straight into Strade Works.'
-          - var: [RB_CH15_STEP, 2]
+          - {se: Anim/Crash}
+          - {script: 'pfm_shake(5, 9, 16) rescue nil'}
+          - move:
+              who: RB Roman (Strade gate)
+              route: [dir_fix_on, left, dir_fix_off]
+              wait: false
+          - move:
+              who: RB Hollis (Strade gate)
+              route: [dir_fix_on, right, dir_fix_off]
+              wait: false
+          - move:
+              who: RB Barricade 2
+              route: [turn_up]
+              wait: false
+          - move:
+              who: RB Barricade 3
+              route: [turn_up]
+              wait: true
+          - {wait: 10}
+          - move:
+              who: player
+              route: [through_on, up, up, right, turn_up]
+              wait: false
+          - move:
+              who: RB Roman (Strade gate)
+              route: [wait 8, turn_right]
+              wait: false
+          - move:
+              who: RB Hollis (Strade gate)
+              route: [wait 8, turn_left]
+              wait: true
+          - {se: Door enter}
+          - move:
+              who: player
+              route: [up, through_off]
+              wait: true
           - tone: [-255, -255, -255, 0, 18]
           - {wait: 18}
+          - var: [RB_CH15_STEP, 2]
           - transfer: {map: 403, x: 22, y: 31, dir: up}
           - tone: [0, 0, 0, 0, 18]
           - {wait: 18}
         else:
-        - 'Narration: Commander Hollis''s iron barricades ring Strade Works while furnace-steam roars behind the soot-black glass.'
-        - 'Narration: Roman steps down from the gantry with arms folded, sharp-eyed and coiled like a steel spring.'
+        - {script: 'r = []
+
+            x, y = $game_player.x, $game_player.y
+
+            r += [PBMoveRoute::DOWN] * [36 - y, 0].max + [PBMoveRoute::UP] * [y - 36, 0].max
+
+            y = 36
+
+            r += [PBMoveRoute::RIGHT] * [66 - x, 0].max + [PBMoveRoute::LEFT] * [x - 66, 0].max
+
+            x = 66
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+        - {waitmove: true}
+        - {se: Anim/Steam}
+        - {script: 'pfm_shake(2, 8, 14) rescue nil'}
+        - tone: [46, 18, -14, 6, 7]
+        - {wait: 12}
+        - tone: [0, 0, 0, 0, 12]
+        - {wait: 6}
+        - move:
+            who: RB Roman (Strade gate)
+            route: [wait 6, down, turn_down]
+            wait: true
+        - {wait: 6}
         - '\pf[ROMAN,serious]Roman: Look who finally crawled out of Antumbra''s fog. Thought Ysolde''s ghosts might''ve slowed you down.'
+        - move:
+            who: RB Roman (Strade gate)
+            route: [turn_up]
+            wait: true
         - 'Roman: Magnus let Dr. Solis bolt Orin''s Crucible core straight onto Cogsworth''s Iron Plate inside.'
+        - move:
+            who: RB Roman (Strade gate)
+            route: [turn_down]
+            wait: true
         - '\pf[ROMAN,smug]Roman: Don''t look shocked—Magnus doesn''t love Crownhaven. He just loves furnaces that don''t starve for a century.'
         - '\pf[ROMAN,neutral]Roman: And Director Orin just invited me up to the Drafting Vault with a shiny brass chair and a neat pitch.'
         - '\pf[ROMAN,serious]Roman: Before I walk in there and give him my answer, I want one honest metric—not Tessa''s notes or Reid''s guilt.'
@@ -1296,6 +1517,17 @@ events:
           else: ['\pf[ROMAN,smug]Roman: All conviction, half a tempo too slow. That''s what I thought—stay behind the barricades.']
         - {script: 'pf_choose(:ch15_roman_deal, (Prismfall::Tallies.roman_clean? && pfm?(:rb_ch15_beat_roman)) ? :clean : :backs_orin)'}
         - {script: $player.heal_party}
+        - move:
+            who: RB Roman (Strade gate)
+            route: [through_on, up, right, turn_up, wait 4]
+            wait: true
+        - {se: Door enter}
+        - move:
+            who: RB Roman (Strade gate)
+            route:
+            - up
+            - {opacity: 0}
+            wait: true
         - tone: [-255, -255, -255, 0, 18]
         - {wait: 18}
         - {script: 'pfm_card(:PF_RB_ROMAN_CARD, "SIDE STORY — STRADE WORKS FOUNDRY", "ROMAN")'}
@@ -1329,25 +1561,130 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Commander Hollis and Roman block the Strade Works gantry shoulder-to-shoulder—united against you!'
+        - {script: 'r = []
+
+            x, y = $game_player.x, $game_player.y
+
+            r += [PBMoveRoute::DOWN] * [36 - y, 0].max + [PBMoveRoute::UP] * [y - 36, 0].max
+
+            y = 36
+
+            r += [PBMoveRoute::RIGHT] * [66 - x, 0].max + [PBMoveRoute::LEFT] * [x - 66, 0].max
+
+            x = 66
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+        - {waitmove: true}
+        - {se: Door exit}
+        - move:
+            who: RB Hollis (Strade gate)
+            route:
+            - {opacity: 90}
+            - wait 2
+            - {opacity: 170}
+            - wait 2
+            - {opacity: 255}
+            - down
+            - turn_down
+            wait: false
+        - move:
+            who: RB Roman (Strade gate)
+            route: [wait 6, down, turn_down]
+            wait: true
+        - {se: Anim/metal}
+        - {wait: 8}
         - '\pf[HOLLIS,angry]Commander Hollis: Cogsworth is sealed against you, \PN. You aren''t tearing another Plate out of Velmora!'
+        - move:
+            who: RB Roman (Strade gate)
+            route: [turn_right]
+            wait: true
         - '\pf[ROMAN,angry]Roman: Never thought I''d share a barricade with a Mandate brass-hat...'
+        - move:
+            who: RB Roman (Strade gate)
+            route: [turn_down]
+            wait: true
         - '\pf[ROMAN,deadpan]Roman: Congratulations, \PN. You actually managed to make Hollis the reasonable option!'
         - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :RIVAL_ROMAN, "Roman", 4)
           then:
           - '\pf[HOLLIS,angry]Commander Hollis: Tch—barricade''s breached! Alert the Foundry Floor!'
-          - 'Narration: You force your way past both downed teams straight into Strade Works.'
-          - var: [RB_CH15_STEP, 2]
+          - {se: Anim/Crash}
+          - {script: 'pfm_shake(5, 9, 16) rescue nil'}
+          - move:
+              who: RB Roman (Strade gate)
+              route: [dir_fix_on, left, dir_fix_off]
+              wait: false
+          - move:
+              who: RB Hollis (Strade gate)
+              route: [dir_fix_on, right, dir_fix_off]
+              wait: false
+          - move:
+              who: RB Barricade 2
+              route: [turn_up]
+              wait: false
+          - move:
+              who: RB Barricade 3
+              route: [turn_up]
+              wait: true
+          - {wait: 10}
+          - move:
+              who: player
+              route: [through_on, up, up, right, turn_up]
+              wait: false
+          - move:
+              who: RB Roman (Strade gate)
+              route: [wait 8, turn_right]
+              wait: false
+          - move:
+              who: RB Hollis (Strade gate)
+              route: [wait 8, turn_left]
+              wait: true
+          - {se: Door enter}
+          - move:
+              who: player
+              route: [up, through_off]
+              wait: true
           - tone: [-255, -255, -255, 0, 18]
           - {wait: 18}
+          - var: [RB_CH15_STEP, 2]
           - transfer: {map: 403, x: 22, y: 31, dir: up}
           - tone: [0, 0, 0, 0, 18]
           - {wait: 18}
         else:
-        - 'Narration: Commander Hollis''s iron barricades ring Strade Works while furnace-steam roars behind the soot-black glass.'
-        - 'Narration: Roman steps down from the gantry with arms folded, sharp-eyed and coiled like a steel spring.'
+        - {script: 'r = []
+
+            x, y = $game_player.x, $game_player.y
+
+            r += [PBMoveRoute::DOWN] * [36 - y, 0].max + [PBMoveRoute::UP] * [y - 36, 0].max
+
+            y = 36
+
+            r += [PBMoveRoute::RIGHT] * [66 - x, 0].max + [PBMoveRoute::LEFT] * [x - 66, 0].max
+
+            x = 66
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+        - {waitmove: true}
+        - {se: Anim/Steam}
+        - {script: 'pfm_shake(2, 8, 14) rescue nil'}
+        - tone: [46, 18, -14, 6, 7]
+        - {wait: 12}
+        - tone: [0, 0, 0, 0, 12]
+        - {wait: 6}
+        - move:
+            who: RB Roman (Strade gate)
+            route: [wait 6, down, turn_down]
+            wait: true
+        - {wait: 6}
         - '\pf[ROMAN,serious]Roman: Look who finally crawled out of Antumbra''s fog. Thought Ysolde''s ghosts might''ve slowed you down.'
+        - move:
+            who: RB Roman (Strade gate)
+            route: [turn_up]
+            wait: true
         - 'Roman: Magnus let Dr. Solis bolt Orin''s Crucible core straight onto Cogsworth''s Iron Plate inside.'
+        - move:
+            who: RB Roman (Strade gate)
+            route: [turn_down]
+            wait: true
         - '\pf[ROMAN,smug]Roman: Don''t look shocked—Magnus doesn''t love Crownhaven. He just loves furnaces that don''t starve for a century.'
         - '\pf[ROMAN,neutral]Roman: And Director Orin just invited me up to the Drafting Vault with a shiny brass chair and a neat pitch.'
         - '\pf[ROMAN,serious]Roman: Before I walk in there and give him my answer, I want one honest metric—not Tessa''s notes or Reid''s guilt.'
@@ -1360,6 +1697,17 @@ events:
           else: ['\pf[ROMAN,smug]Roman: All conviction, half a tempo too slow. That''s what I thought—stay behind the barricades.']
         - {script: 'pf_choose(:ch15_roman_deal, (Prismfall::Tallies.roman_clean? && pfm?(:rb_ch15_beat_roman)) ? :clean : :backs_orin)'}
         - {script: $player.heal_party}
+        - move:
+            who: RB Roman (Strade gate)
+            route: [through_on, up, right, turn_up, wait 4]
+            wait: true
+        - {se: Door enter}
+        - move:
+            who: RB Roman (Strade gate)
+            route:
+            - up
+            - {opacity: 0}
+            wait: true
         - tone: [-255, -255, -255, 0, 18]
         - {wait: 18}
         - {script: 'pfm_card(:PF_RB_ROMAN_CARD, "SIDE STORY — STRADE WORKS FOUNDRY", "ROMAN")'}
@@ -1393,25 +1741,130 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Commander Hollis and Roman block the Strade Works gantry shoulder-to-shoulder—united against you!'
+        - {script: 'r = []
+
+            x, y = $game_player.x, $game_player.y
+
+            r += [PBMoveRoute::DOWN] * [36 - y, 0].max + [PBMoveRoute::UP] * [y - 36, 0].max
+
+            y = 36
+
+            r += [PBMoveRoute::RIGHT] * [66 - x, 0].max + [PBMoveRoute::LEFT] * [x - 66, 0].max
+
+            x = 66
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+        - {waitmove: true}
+        - {se: Door exit}
+        - move:
+            who: RB Hollis (Strade gate)
+            route:
+            - {opacity: 90}
+            - wait 2
+            - {opacity: 170}
+            - wait 2
+            - {opacity: 255}
+            - down
+            - turn_down
+            wait: false
+        - move:
+            who: RB Roman (Strade gate)
+            route: [wait 6, down, turn_down]
+            wait: true
+        - {se: Anim/metal}
+        - {wait: 8}
         - '\pf[HOLLIS,angry]Commander Hollis: Cogsworth is sealed against you, \PN. You aren''t tearing another Plate out of Velmora!'
+        - move:
+            who: RB Roman (Strade gate)
+            route: [turn_right]
+            wait: true
         - '\pf[ROMAN,angry]Roman: Never thought I''d share a barricade with a Mandate brass-hat...'
+        - move:
+            who: RB Roman (Strade gate)
+            route: [turn_down]
+            wait: true
         - '\pf[ROMAN,deadpan]Roman: Congratulations, \PN. You actually managed to make Hollis the reasonable option!'
         - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :RIVAL_ROMAN, "Roman", 4)
           then:
           - '\pf[HOLLIS,angry]Commander Hollis: Tch—barricade''s breached! Alert the Foundry Floor!'
-          - 'Narration: You force your way past both downed teams straight into Strade Works.'
-          - var: [RB_CH15_STEP, 2]
+          - {se: Anim/Crash}
+          - {script: 'pfm_shake(5, 9, 16) rescue nil'}
+          - move:
+              who: RB Roman (Strade gate)
+              route: [dir_fix_on, left, dir_fix_off]
+              wait: false
+          - move:
+              who: RB Hollis (Strade gate)
+              route: [dir_fix_on, right, dir_fix_off]
+              wait: false
+          - move:
+              who: RB Barricade 2
+              route: [turn_up]
+              wait: false
+          - move:
+              who: RB Barricade 3
+              route: [turn_up]
+              wait: true
+          - {wait: 10}
+          - move:
+              who: player
+              route: [through_on, up, up, right, turn_up]
+              wait: false
+          - move:
+              who: RB Roman (Strade gate)
+              route: [wait 8, turn_right]
+              wait: false
+          - move:
+              who: RB Hollis (Strade gate)
+              route: [wait 8, turn_left]
+              wait: true
+          - {se: Door enter}
+          - move:
+              who: player
+              route: [up, through_off]
+              wait: true
           - tone: [-255, -255, -255, 0, 18]
           - {wait: 18}
+          - var: [RB_CH15_STEP, 2]
           - transfer: {map: 403, x: 22, y: 31, dir: up}
           - tone: [0, 0, 0, 0, 18]
           - {wait: 18}
         else:
-        - 'Narration: Commander Hollis''s iron barricades ring Strade Works while furnace-steam roars behind the soot-black glass.'
-        - 'Narration: Roman steps down from the gantry with arms folded, sharp-eyed and coiled like a steel spring.'
+        - {script: 'r = []
+
+            x, y = $game_player.x, $game_player.y
+
+            r += [PBMoveRoute::DOWN] * [36 - y, 0].max + [PBMoveRoute::UP] * [y - 36, 0].max
+
+            y = 36
+
+            r += [PBMoveRoute::RIGHT] * [66 - x, 0].max + [PBMoveRoute::LEFT] * [x - 66, 0].max
+
+            x = 66
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+        - {waitmove: true}
+        - {se: Anim/Steam}
+        - {script: 'pfm_shake(2, 8, 14) rescue nil'}
+        - tone: [46, 18, -14, 6, 7]
+        - {wait: 12}
+        - tone: [0, 0, 0, 0, 12]
+        - {wait: 6}
+        - move:
+            who: RB Roman (Strade gate)
+            route: [wait 6, down, turn_down]
+            wait: true
+        - {wait: 6}
         - '\pf[ROMAN,serious]Roman: Look who finally crawled out of Antumbra''s fog. Thought Ysolde''s ghosts might''ve slowed you down.'
+        - move:
+            who: RB Roman (Strade gate)
+            route: [turn_up]
+            wait: true
         - 'Roman: Magnus let Dr. Solis bolt Orin''s Crucible core straight onto Cogsworth''s Iron Plate inside.'
+        - move:
+            who: RB Roman (Strade gate)
+            route: [turn_down]
+            wait: true
         - '\pf[ROMAN,smug]Roman: Don''t look shocked—Magnus doesn''t love Crownhaven. He just loves furnaces that don''t starve for a century.'
         - '\pf[ROMAN,neutral]Roman: And Director Orin just invited me up to the Drafting Vault with a shiny brass chair and a neat pitch.'
         - '\pf[ROMAN,serious]Roman: Before I walk in there and give him my answer, I want one honest metric—not Tessa''s notes or Reid''s guilt.'
@@ -1424,6 +1877,17 @@ events:
           else: ['\pf[ROMAN,smug]Roman: All conviction, half a tempo too slow. That''s what I thought—stay behind the barricades.']
         - {script: 'pf_choose(:ch15_roman_deal, (Prismfall::Tallies.roman_clean? && pfm?(:rb_ch15_beat_roman)) ? :clean : :backs_orin)'}
         - {script: $player.heal_party}
+        - move:
+            who: RB Roman (Strade gate)
+            route: [through_on, up, right, turn_up, wait 4]
+            wait: true
+        - {se: Door enter}
+        - move:
+            who: RB Roman (Strade gate)
+            route:
+            - up
+            - {opacity: 0}
+            wait: true
         - tone: [-255, -255, -255, 0, 18]
         - {wait: 18}
         - {script: 'pfm_card(:PF_RB_ROMAN_CARD, "SIDE STORY — STRADE WORKS FOUNDRY", "ROMAN")'}
@@ -1457,25 +1921,130 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Commander Hollis and Roman block the Strade Works gantry shoulder-to-shoulder—united against you!'
+        - {script: 'r = []
+
+            x, y = $game_player.x, $game_player.y
+
+            r += [PBMoveRoute::DOWN] * [36 - y, 0].max + [PBMoveRoute::UP] * [y - 36, 0].max
+
+            y = 36
+
+            r += [PBMoveRoute::RIGHT] * [66 - x, 0].max + [PBMoveRoute::LEFT] * [x - 66, 0].max
+
+            x = 66
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+        - {waitmove: true}
+        - {se: Door exit}
+        - move:
+            who: RB Hollis (Strade gate)
+            route:
+            - {opacity: 90}
+            - wait 2
+            - {opacity: 170}
+            - wait 2
+            - {opacity: 255}
+            - down
+            - turn_down
+            wait: false
+        - move:
+            who: RB Roman (Strade gate)
+            route: [wait 6, down, turn_down]
+            wait: true
+        - {se: Anim/metal}
+        - {wait: 8}
         - '\pf[HOLLIS,angry]Commander Hollis: Cogsworth is sealed against you, \PN. You aren''t tearing another Plate out of Velmora!'
+        - move:
+            who: RB Roman (Strade gate)
+            route: [turn_right]
+            wait: true
         - '\pf[ROMAN,angry]Roman: Never thought I''d share a barricade with a Mandate brass-hat...'
+        - move:
+            who: RB Roman (Strade gate)
+            route: [turn_down]
+            wait: true
         - '\pf[ROMAN,deadpan]Roman: Congratulations, \PN. You actually managed to make Hollis the reasonable option!'
         - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :RIVAL_ROMAN, "Roman", 4)
           then:
           - '\pf[HOLLIS,angry]Commander Hollis: Tch—barricade''s breached! Alert the Foundry Floor!'
-          - 'Narration: You force your way past both downed teams straight into Strade Works.'
-          - var: [RB_CH15_STEP, 2]
+          - {se: Anim/Crash}
+          - {script: 'pfm_shake(5, 9, 16) rescue nil'}
+          - move:
+              who: RB Roman (Strade gate)
+              route: [dir_fix_on, left, dir_fix_off]
+              wait: false
+          - move:
+              who: RB Hollis (Strade gate)
+              route: [dir_fix_on, right, dir_fix_off]
+              wait: false
+          - move:
+              who: RB Barricade 2
+              route: [turn_up]
+              wait: false
+          - move:
+              who: RB Barricade 3
+              route: [turn_up]
+              wait: true
+          - {wait: 10}
+          - move:
+              who: player
+              route: [through_on, up, up, right, turn_up]
+              wait: false
+          - move:
+              who: RB Roman (Strade gate)
+              route: [wait 8, turn_right]
+              wait: false
+          - move:
+              who: RB Hollis (Strade gate)
+              route: [wait 8, turn_left]
+              wait: true
+          - {se: Door enter}
+          - move:
+              who: player
+              route: [up, through_off]
+              wait: true
           - tone: [-255, -255, -255, 0, 18]
           - {wait: 18}
+          - var: [RB_CH15_STEP, 2]
           - transfer: {map: 403, x: 22, y: 31, dir: up}
           - tone: [0, 0, 0, 0, 18]
           - {wait: 18}
         else:
-        - 'Narration: Commander Hollis''s iron barricades ring Strade Works while furnace-steam roars behind the soot-black glass.'
-        - 'Narration: Roman steps down from the gantry with arms folded, sharp-eyed and coiled like a steel spring.'
+        - {script: 'r = []
+
+            x, y = $game_player.x, $game_player.y
+
+            r += [PBMoveRoute::DOWN] * [36 - y, 0].max + [PBMoveRoute::UP] * [y - 36, 0].max
+
+            y = 36
+
+            r += [PBMoveRoute::RIGHT] * [66 - x, 0].max + [PBMoveRoute::LEFT] * [x - 66, 0].max
+
+            x = 66
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+        - {waitmove: true}
+        - {se: Anim/Steam}
+        - {script: 'pfm_shake(2, 8, 14) rescue nil'}
+        - tone: [46, 18, -14, 6, 7]
+        - {wait: 12}
+        - tone: [0, 0, 0, 0, 12]
+        - {wait: 6}
+        - move:
+            who: RB Roman (Strade gate)
+            route: [wait 6, down, turn_down]
+            wait: true
+        - {wait: 6}
         - '\pf[ROMAN,serious]Roman: Look who finally crawled out of Antumbra''s fog. Thought Ysolde''s ghosts might''ve slowed you down.'
+        - move:
+            who: RB Roman (Strade gate)
+            route: [turn_up]
+            wait: true
         - 'Roman: Magnus let Dr. Solis bolt Orin''s Crucible core straight onto Cogsworth''s Iron Plate inside.'
+        - move:
+            who: RB Roman (Strade gate)
+            route: [turn_down]
+            wait: true
         - '\pf[ROMAN,smug]Roman: Don''t look shocked—Magnus doesn''t love Crownhaven. He just loves furnaces that don''t starve for a century.'
         - '\pf[ROMAN,neutral]Roman: And Director Orin just invited me up to the Drafting Vault with a shiny brass chair and a neat pitch.'
         - '\pf[ROMAN,serious]Roman: Before I walk in there and give him my answer, I want one honest metric—not Tessa''s notes or Reid''s guilt.'
@@ -1488,6 +2057,17 @@ events:
           else: ['\pf[ROMAN,smug]Roman: All conviction, half a tempo too slow. That''s what I thought—stay behind the barricades.']
         - {script: 'pf_choose(:ch15_roman_deal, (Prismfall::Tallies.roman_clean? && pfm?(:rb_ch15_beat_roman)) ? :clean : :backs_orin)'}
         - {script: $player.heal_party}
+        - move:
+            who: RB Roman (Strade gate)
+            route: [through_on, up, right, turn_up, wait 4]
+            wait: true
+        - {se: Door enter}
+        - move:
+            who: RB Roman (Strade gate)
+            route:
+            - up
+            - {opacity: 0}
+            wait: true
         - tone: [-255, -255, -255, 0, 18]
         - {wait: 18}
         - {script: 'pfm_card(:PF_RB_ROMAN_CARD, "SIDE STORY — STRADE WORKS FOUNDRY", "ROMAN")'}
@@ -1836,4 +2416,121 @@ events:
     cond:
       var: [STORY_CHAPTER, 17]
   story: who_you_become
+- type: event
+  name: RB Hollis (Strade gate)
+  at: [67, 34]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: HOLLIS, dir: down, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 15]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 1]
+  story: reboot_ch15
+- type: event
+  name: RB Barricade 1
+  at: [63, 34]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_barricade_grille, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 1]
+  story: reboot_ch15
+- type: event
+  name: RB Barricade 2
+  at: [64, 34]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_barricade_grille, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 15]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 1]
+  story: reboot_ch15
+- type: event
+  name: RB Barricade 3
+  at: [68, 34]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_barricade_grille, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 1]
+  story: reboot_ch15
+- type: event
+  name: RB Barricade 4
+  at: [69, 34]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_barricade_grille, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 15]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 1]
+  story: reboot_ch15
+- type: event
+  name: RB Barricade 5
+  at: [70, 34]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_barricade_grille, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 1]
+  story: reboot_ch15
 raw: data/raw/400.npy
