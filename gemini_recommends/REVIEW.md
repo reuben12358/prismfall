@@ -4747,3 +4747,16 @@ stand-ins: please make them better. "That's them. From the poster." / "They're s
 
 **The people on the road** (`089_RuinReturns.rb`, Ruin only; `design/RUIN_ROUTE.md`): 63 lines in `AGAIN`, `FIRST`, `HOME`, `TOOK`, `JUNK`, `LOSE`, `HOMEWARD`, by who they are (children, crooks, uniforms, everybody else) and by which
 Plate you took from them. Stand-ins. `HOME` is the one that wants you most: two or three lines for each land about what's different there now. `HOMEWARD` could use some for children.
+
+### 42. Two road rooms were facing away from the player (Claude, 2026-12-23, late)
+
+I turned both with your own tool (`mapgen/tools/build_road_puzzles.py R5 R6` now does only the maps you name). Same puzzles, same proofs, your tiles.
+
+- **R5 The Bog Steps (633) stopped Chapter 6.** The story comes down from the bone-char towers (634) and leaves south for Mirefen, so everyone met it at its way on, with the crates on the far side of the pits. The start is at the top
+  now, with the plaque and the Sluice-Keeper up there too. "The lower row" is "the near row" and "the lower chasm" is "the near chasm" in their two lines, because it's the upper row now.
+- **R6 The Signal Gates (661)** was met from its exit by everyone coming west from Cinderhorn: three switches instead of the four it was proved for. The wall that shuts the north side now stands east of it (x 23) and the one that
+  shuts the south side stands west of it (x 11). **That second one runs down through your red trees**, so have a look at whether you'd like a different edge there.
+- **R9 The Glass Pond (880) isn't on the Festival's road.** It's on the one from Wormwood Lea. It plays well from there, so I left it, and it counts as a side puzzle now: 56 on the main road against Reborn's 53. If you want everyone to
+  meet it, it could stand on 890, 884, 885 or 886, which the story does walk.
+
+`road_rooms.py` didn't catch any of this: it took the shortest road between two Gyms, and Chapter 6's story takes a longer one. It uses the story's own road now, for all nine, and checks that you can't get past a room without it. 0 failures.

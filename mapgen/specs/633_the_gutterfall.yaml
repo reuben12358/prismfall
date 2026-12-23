@@ -1019,17 +1019,17 @@ events:
   story: event_wave
 - type: event
   name: R5 Plaque
-  at: [49, 60]
+  at: [49, 50]
   pages:
   - graphic: {sprite: pf_box_plaque, dir: down}
     trigger: action
     move: fixed
     commands:
-    - {script: 'pbMessage(_INTL("THE BOG STEPS — Deep mire sinkholes swallow crates to form solid bridges. Fill the lower row first, then carry the second crate across."))'}
+    - {script: 'pbMessage(_INTL("THE BOG STEPS — Deep mire sinkholes swallow crates to form solid bridges. Fill the near row first, then carry the second crate across."))'}
   story: road_puzzles
 - type: event
   name: R5 Reset Lever
-  at: [52, 59]
+  at: [50, 51]
   pages:
   - graphic: {sprite: pf_box_lever, dir: down}
     trigger: action
@@ -1039,22 +1039,6 @@ events:
   story: road_puzzles
 - type: event
   name: R5 Hole 0
-  at: [50, 53]
-  pages:
-  - graphic: {sprite: pf_road_pit, dir: down}
-    trigger: action
-    move: fixed
-    commands:
-    - {script: pbMessage(_INTL("A deep sinkhole bars the step. Push a crate into it to bridge the gap."))}
-  - cond: {self: A}
-    graphic: {sprite: pf_road_pit_filled, dir: down}
-    trigger: touch
-    through: true
-    move: fixed
-    commands: []
-  story: road_puzzles
-- type: event
-  name: R5 Hole 1
   at: [49, 55]
   pages:
   - graphic: {sprite: pf_road_pit, dir: down}
@@ -1070,7 +1054,7 @@ events:
     commands: []
   story: road_puzzles
 - type: event
-  name: R5 Hole 2
+  name: R5 Hole 1
   at: [50, 55]
   pages:
   - graphic: {sprite: pf_road_pit, dir: down}
@@ -1086,7 +1070,7 @@ events:
     commands: []
   story: road_puzzles
 - type: event
-  name: R5 Hole 3
+  name: R5 Hole 2
   at: [52, 55]
   pages:
   - graphic: {sprite: pf_road_pit, dir: down}
@@ -1102,7 +1086,7 @@ events:
     commands: []
   story: road_puzzles
 - type: event
-  name: R5 Hole 4
+  name: R5 Hole 3
   at: [53, 55]
   pages:
   - graphic: {sprite: pf_road_pit, dir: down}
@@ -1118,14 +1102,30 @@ events:
     commands: []
   story: road_puzzles
 - type: event
+  name: R5 Hole 4
+  at: [52, 57]
+  pages:
+  - graphic: {sprite: pf_road_pit, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: pbMessage(_INTL("A deep sinkhole bars the step. Push a crate into it to bridge the gap."))}
+  - cond: {self: A}
+    graphic: {sprite: pf_road_pit_filled, dir: down}
+    trigger: touch
+    through: true
+    move: fixed
+    commands: []
+  story: road_puzzles
+- type: event
   name: R5 Crate 0
-  at: [49, 57]
+  at: [49, 53]
   pages:
   - graphic: {sprite: pf_road_crate, dir: down}
     trigger: action
     move: fixed
     commands:
-    - {script: 'PrismfallPuzzles.road_push(:r5, 633, @event_id, "R5", [[48,52],[49,52],[50,52],[52,52],[53,52],[54,52],[50,53],[48,54],[49,54],[50,54],[51,54],[52,54],[53,54],[54,54],[49,55],[50,55],[52,55],[53,55],[48,56],[49,56],[50,56],[51,56],[52,56],[53,56],[54,56],[48,57],[49,57],[50,57],[51,57],[52,57],[53,57],[54,57],[48,58],[49,58],[50,58],[53,58],[54,58]],
+    - {script: 'PrismfallPuzzles.road_push(:r5, 633, @event_id, "R5", [[48,52],[49,52],[52,52],[53,52],[54,52],[48,53],[49,53],[50,53],[51,53],[52,53],[53,53],[54,53],[48,54],[49,54],[50,54],[51,54],[52,54],[53,54],[54,54],[49,55],[50,55],[52,55],[53,55],[48,56],[49,56],[50,56],[51,56],[52,56],[53,56],[54,56],[52,57],[48,58],[49,58],[50,58],[52,58],[53,58],[54,58]],
         []) # moveto'}
   - cond: {self: A}
     trigger: touch
@@ -1135,13 +1135,13 @@ events:
   story: road_puzzles
 - type: event
   name: R5 Crate 1
-  at: [53, 57]
+  at: [53, 53]
   pages:
   - graphic: {sprite: pf_road_crate, dir: down}
     trigger: action
     move: fixed
     commands:
-    - {script: 'PrismfallPuzzles.road_push(:r5, 633, @event_id, "R5", [[48,52],[49,52],[50,52],[52,52],[53,52],[54,52],[50,53],[48,54],[49,54],[50,54],[51,54],[52,54],[53,54],[54,54],[49,55],[50,55],[52,55],[53,55],[48,56],[49,56],[50,56],[51,56],[52,56],[53,56],[54,56],[48,57],[49,57],[50,57],[51,57],[52,57],[53,57],[54,57],[48,58],[49,58],[50,58],[53,58],[54,58]],
+    - {script: 'PrismfallPuzzles.road_push(:r5, 633, @event_id, "R5", [[48,52],[49,52],[52,52],[53,52],[54,52],[48,53],[49,53],[50,53],[51,53],[52,53],[53,53],[54,53],[48,54],[49,54],[50,54],[51,54],[52,54],[53,54],[54,54],[49,55],[50,55],[52,55],[53,55],[48,56],[49,56],[50,56],[51,56],[52,56],[53,56],[54,56],[52,57],[48,58],[49,58],[50,58],[52,58],[53,58],[54,58]],
         []) # moveto'}
   - cond: {self: A}
     trigger: touch
@@ -1151,13 +1151,13 @@ events:
   story: road_puzzles
 - type: event
   name: R5 Gutterfall Sluice-Keeper
-  at: [53, 60]
+  at: [53, 50]
   pages:
-  - graphic: {sprite: trainer_DIRECTORATE_RECON, dir: down}
+  - graphic: {sprite: trainer_DIRECTORATE_RECON, dir: up}
     trigger: action
     move: fixed
     commands:
-    - {script: 'pbMessage(_INTL("Mire sinkholes swallowed the old catwalk planks. Drop the first crate into the lower chasm to form a bridge, then roll the second
+    - {script: 'pbMessage(_INTL("Mire sinkholes swallowed the old catwalk planks. Drop the first crate into the near chasm to form a bridge, then roll the second
         straight over its back."))'}
   story: road_puzzles
 - type: berry

@@ -30,6 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import content_by_chapter as C  # noqa: E402  (maps, the walked road, the chapters' story steps)
+from road_rooms import ROOM_ROAD, STORY_ROAD  # noqa: E402  (the story's own roads; the room that stands on another one)
 
 BENCH = os.path.join(ROOT, 'design', 'benchmarks', 'main_puzzles.json')
 OUT = os.path.join(ROOT, 'design', 'PUZZLES_BY_CHAPTER.md')
@@ -94,6 +95,7 @@ def count():
         req[ch] = C.story_step_maps(ch) | {mid for mid, m in by.items() if m.get('segment') == ch - 1 and m['name'].lower() in quest}
         if ch in C.CHAPTERS:
             req[ch] |= C.walked(adj, 109 if ch == 1 else C.GYM_ROOM[ch - 1], C.GYM_ROOM[ch])
+        req[ch] |= set(STORY_ROAD.get(ch, []))
     main = {ch: [] for ch in range(1, 21)}
     side = {ch: [] for ch in range(1, 21)}
     planned = {ch: [] for ch in range(1, 21)}
@@ -107,7 +109,8 @@ def count():
         if kind == 'road':
             if mid and C.built(mid) is not None:
                 ch = C.chapter_of_map(by, mid)
-                (main if ch in req and mid in req[ch] else side)[min(ch, 20)].append(label)
+                on = ch in req and mid in req[ch] and rid not in ROOM_ROAD   # R9: on the Pass, but not on the Festival's road
+                (main if on else side)[min(ch, 20)].append(label)
             else:
                 planned[gym].append(label)
             continue

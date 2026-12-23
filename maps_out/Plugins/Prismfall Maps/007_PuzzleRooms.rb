@@ -787,7 +787,7 @@ if defined?(PrismfallPuzzles)
   PrismfallPuzzles.room(:r5, {
     :name => "The Bog Steps",
     :map => 633,
-    :start => [51, 58, 8],
+    :start => [51, 52, 2],
     :reset => { :forget => ["r5"] },
     :home => ["R5 Crate"],
   })

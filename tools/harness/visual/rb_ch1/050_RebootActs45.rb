@@ -222,6 +222,7 @@ class << DemoRun
     # Crownhaven and comes at the Eighteen Gates from inside the city.)
     w_fly(460, 15, 35, "from the Rimed Sands back to Wyrmrest") if $game_map.map_id == 920
     w_via(868, 892, 880, 890, 884, 885, 886, 893, anchor: [893, 52, 48])
+    r_rooms_here                                             # the Crown of Lanterns (R7) stands before the Gates
     w_scene("Ch19 Hollis at the Eighteen Gates (V168 1)", at: [51, 16], anchor: [893, 51, 19], limit: 90000,
             force: proc { $game_variables[168] = 1; $game_map.need_refresh = true }) { $game_variables[168] >= 1 }
     w_path(480, anchor: [480, 45, 72])

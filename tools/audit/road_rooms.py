@@ -15,8 +15,10 @@ this reads the built maps (maps_out/Data) and checks that the room on the map is
     (gates open, sinkholes filled, crates gone from the way), it can, and so can ground beyond it that couldn't be
     reached before
   - the right way round: where the chapter's road arrives on the map (from the map before it on the walked road:
-    tools/audit/content_by_chapter.py), the player can walk to the room's start; a room built facing the other way
-    meets the player with its shut gate
+    STORY_ROAD where the story's own way is longer than the shortest one, else tools/audit/content_by_chapter.py), the
+    player can walk to the room's start without going through its exit; a room built facing the other way meets the
+    player with its shut gate, or lets them play it backwards
+  - on the road: from there the next map can't be reached except through the room's exit, and can once it is open
 Exit 1 on any failure.
 
     python3 -I tools/audit/road_rooms.py
@@ -108,6 +110,15 @@ def most_open(V, m, pre):
     return V
 
 
+def deck(V, x, y):
+    """a plain bridge deck laid over water: the engine asks the topmost tile that lies on the ground, and it is walkable"""
+    for z in (2, 1):
+        t = int(V.L[z, y, x])
+        if t and int(V.pri[t]) == 0:
+            return (int(V.pas[t]) & 0x0f) == 0
+    return False
+
+
 def flood(V, start, ice=True, blocked=()):
     """walking (no Surf), sliding on ice as the game does: on an ice tile the player goes on until it can't.
     blocked: cells the player may not enter (the room's exit, to look for a way round it)"""
@@ -118,7 +129,7 @@ def flood(V, start, ice=True, blocked=()):
         for (dx, dy), b in BIT.items():
             ob = BIT[(-dx, -dy)]
             nx, ny = x + dx, y + dy
-            if not V.valid(nx, ny) or V.water(nx, ny) or (nx, ny) in blocked:
+            if not V.valid(nx, ny) or V.water(nx, ny) and not deck(V, nx, ny) or (nx, ny) in blocked:
                 continue
             if not (V.ok(x, y, b, False) and V.ok(nx, ny, ob, True)):
                 continue
@@ -323,8 +334,21 @@ def lantern_room(rid, spec, room, src):
           'the gate\'s sides %s; reached from the start %s; gained %d cells once lit' % (sides, near, len(solved - before)))
 
 
+# The story's own road where it isn't the shortest one between the two Gyms: the maps in the order the real engine's
+# walk from New Game crosses them (2026-12-23). Chapter 6's shortest road (363, 223) never touches the Gutterfall, so
+# R5 was built facing away from everyone who came down to it from 634 and nothing here said so.
+# R9 stands on another road, from Wormwood Lea to the Pilgrim Pass: the Festival's own road (892, 880, 890) passes it by.
+STORY_ROAD = {2: [150, 147, 140, 541, 552, 540, 524, 120, 130],
+              3: [130, 120, 566, 577, 570, 578, 562, 561, 160, 170],
+              6: [625, 624, 620, 632, 621, 630, 634, 633, 220, 230],
+              19: [460, 868, 892, 880, 890, 884, 885, 886, 893, 480]}
+ROOM_ROAD = {'R9': [634, 880, 890]}
+
+
 def road_order(ch):
-    """the chapter's walked road, in order (content_by_chapter.walked, kept as a list)"""
+    """the chapter's walked road, in order (STORY_ROAD, or content_by_chapter.walked kept as a list)"""
+    if ch in STORY_ROAD:
+        return STORY_ROAD[ch]
     import content_by_chapter as C
     from collections import deque
     if ch not in C.CHAPTERS:
@@ -369,12 +393,17 @@ def arrivals(mid, frm):
                 for c in pg.list:
                     if c.code == 201 and c.parameters[0] == 0 and c.parameters[1] == mid:
                         cells.append((c.parameters[2], c.parameters[3]))
-    return cells
+                    elif c.code in (355, 655):                      # a door that moves the player by script
+                        txt = ' '.join(str(k.parameters[0].decode() if isinstance(k.parameters[0], bytes) else k.parameters[0])
+                                       for k in pg.list if k.code in (355, 655))
+                        cells += [(int(x), int(y)) for x, y in re.findall(
+                            r'player_new_map_id = %d\s+\$game_temp\.player_new_x = (\d+)\s+\$game_temp\.player_new_y = (\d+)' % mid, txt)]
+    return sorted(set(cells))
 
 
 def oriented(rid, spec, room):
     """the chapter's road arrives on the room's start side"""
-    order = road_order(spec['chapter'])
+    order = ROOM_ROAD.get(rid) or road_order(spec['chapter'])
     mid = spec['map']
     name = '%s %s (%d)' % (rid, spec['name'], mid)
     if not order or mid not in order or order.index(mid) == 0:
@@ -387,13 +416,50 @@ def oriented(rid, spec, room):
     if not land:
         print('INFO %s: no landing found from %d' % (name, frm))
         return
-    seen = set()
-    for c in land:
-        if c not in seen:
-            seen |= flood(V, c)
     start = (room['start'][0], room['start'][1])
-    check('%s: the road arrives from %d on the start side (the room is met at its start, not at its shut way on)'
-          % (name, frm), start in seen)
+    if 'rows' in spec:
+        g = P.Grid(spec['rows'])
+        ex = {(start[0] - g.start[0] + x, start[1] - g.start[1] + y) for x, y in g.exit}
+    else:
+        ex = {(e.x, e.y) for e in load(mid).events.values() if nm(e) == rid + ' Gate'}
+
+    def from_road(V, blocked=()):
+        seen = set()
+        for c in land:
+            if c not in seen:
+                seen |= flood(V, c, blocked=blocked)
+        return seen
+    check('%s: the road arrives from %d on the start side (the room is met at its start, not at its way on)'
+          % (name, frm), start in from_road(V, ex))
+    if order.index(mid) + 1 >= len(order):
+        return
+    to = order[order.index(mid) + 1]
+    out = leaving(mid, to)
+    others = [r for r, sp in P.ROAD.items() if sp.get('map') == mid and r != rid]
+    Vo = view(mid)
+    for r in others + [rid]:
+        most_open(Vo, load(mid), r)
+    beyond = from_road(Vo, ex)
+    check('%s: the road on to %d goes only through the room' % (name, to), not any(c in beyond for c in out),
+          'reached without it: %s' % [c for c in out if c in beyond][:3])
+    open_ = from_road(Vo)
+    check('%s: with the room open the road goes on to %d' % (name, to), any(c in open_ for c in out), out[:3])
+
+
+def leaving(mid, to):
+    """the cells of map mid that take the player to map to: a transfer's own cell, or the border of a connection"""
+    import yaml
+    import glob as _g
+    m = load(mid)
+    cells = [(ev.x, ev.y) for ev in m.events.values() for pg in ev.pages for c in pg.list
+             if c.code == 201 and c.parameters[0] == 0 and c.parameters[1] == to
+             or c.code in (355, 655) and 'player_new_map_id = %d' % to in str(c.parameters)]
+    for f in _g.glob(os.path.join(ROOT, 'mapgen', 'specs', '%03d_*.yaml' % mid)):
+        for c in (yaml.safe_load(open(f, encoding='utf-8')) or {}).get('connections') or []:
+            if c.get('to') == to:
+                cells += {'W': [(0, y) for y in range(m.height)], 'E': [(m.width - 1, y) for y in range(m.height)],
+                          'N': [(x, 0) for x in range(m.width)], 'S': [(x, m.height - 1) for x in range(m.width)]}[c['dir']]
+    return sorted(set(cells))
 
 
 def main():

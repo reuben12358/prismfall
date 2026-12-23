@@ -21,10 +21,12 @@ directly across each chapter's walked road with:
   R9 The Glass Pond        Ch 19 Map 880 The Pilgrim Pass      (TS 55, 11x10 at ox=89, oy=4)
 
 Usage:
-    python3 mapgen/tools/build_road_puzzles.py
+    python3 mapgen/tools/build_road_puzzles.py            # all nine
+    python3 mapgen/tools/build_road_puzzles.py R5 R6      # only these rooms' maps
 """
 import copy
 import glob
+import io
 import os
 import subprocess
 import sys
@@ -88,9 +90,9 @@ PLACEMENTS = {
            'plaque_text': "THE TWO PLATES — Push both cargo crates onto the brass plates flanking the canyon pillar to raise the north gate."},
     'R5': {'map': 633, 'ox': 47, 'oy': 51, 'seal': 'row', 'choke_y': 55,
            'npc': ('R5 Gutterfall Sluice-Keeper', 'trainer_DIRECTORATE_RECON',
-                   "Mire sinkholes swallowed the old catwalk planks. Drop the first crate into the lower chasm to form a bridge, then roll the second straight over its back."),
-           'plaque_text': "THE BOG STEPS — Deep mire sinkholes swallow crates to form solid bridges. Fill the lower row first, then carry the second crate across."},
-    'R6': {'map': 661, 'ox': 11, 'oy': 31, 'seal': 'col',
+                   "Mire sinkholes swallowed the old catwalk planks. Drop the first crate into the near chasm to form a bridge, then roll the second straight over its back."),
+           'plaque_text': "THE BOG STEPS — Deep mire sinkholes swallow crates to form solid bridges. Fill the near row first, then carry the second crate across."},
+    'R6': {'map': 661, 'ox': 11, 'oy': 31, 'seal': 'col', 'flip_ew': True,   # the road comes west from Cinderhorn (660)
            'npc': ('R6 Ironway Signalman', 'trainer_FOREMAN',
                    "Red rails stand open first; blue rails stand shut. Every split pad flips the whole junction — pick your order before you box yourself behind blue steel."),
            'plaque_text': "THE SIGNAL GATES — Red gates stand open first; blue gates stand shut. Step on the red-blue switch pads in order to clear the Ironway."},
@@ -137,9 +139,9 @@ def _plaque_ev(name, at, text):
     }])
 
 
-def _npc_ev(name, sprite, at, text):
+def _npc_ev(name, sprite, at, text, face='down'):
     return _ev(name, at, [{
-        'graphic': {'sprite': sprite, 'dir': 'down'},
+        'graphic': {'sprite': sprite, 'dir': face},
         'trigger': 'action',
         'move': 'fixed',
         'commands': [{'script': f'pbMessage(_INTL("{text.replace(chr(34), chr(39))}"))'}],
@@ -359,21 +361,22 @@ def build_grid_compound(rid, arr, ox, oy, tiles, plaque_text, existing_evs, npc_
     ex, ey = exit_xy
     sx, sy = start_xy
 
-    if ey == oy + 1:
-        door_n = (ex, oy)
+    # door_s is the start's door and door_n the exit's. Where the road comes down from the north (R5) the start sits
+    # on the top row and the exit on the bottom one, and the two doors open the other way.
+    turned = sy < ey
+    s_out, n_out = (-1, +1) if turned else (+1, -1)
+    if turned:
+        door_n = (ex, oy + H_box - 1) if ey == oy + H_box - 2 else (ex, ey)
+        door_s = (sx, oy) if sy == oy + 1 else (sx, sy)
     else:
-        door_n = (ex, ey)
-    _paint_door_apron(arr, door_n[0], door_n[1], -1, fl, existing_evs, box)
+        door_n = (ex, oy) if ey == oy + 1 else (ex, ey)
+        door_s = (sx, oy + H_box - 1) if sy == oy + H_box - 2 else (sx, sy)
+    _paint_door_apron(arr, door_n[0], door_n[1], n_out, fl, existing_evs, box)
+    _paint_door_apron(arr, door_s[0], door_s[1], s_out, fl, existing_evs, box)
 
-    if sy == oy + H_box - 2:
-        door_s = (sx, oy + H_box - 1)
-    else:
-        door_s = (sx, sy)
-    _paint_door_apron(arr, door_s[0], door_s[1], +1, fl, existing_evs, box)
-
-    # Plaque cleanly OUTSIDE the south entrance (2 tiles west of door_s on paved apron!)
+    # Plaque cleanly OUTSIDE the start's door (2 tiles west of door_s on paved apron!)
     px = door_s[0] - 2 if door_s[0] - 2 >= ox else door_s[0] + 2
-    py = oy + H_box
+    py = oy - 1 if turned else oy + H_box
     plaque_at = (px, py)
     _clear_approach(arr, px, py, fl)
 
@@ -387,10 +390,10 @@ def build_grid_compound(rid, arr, ox, oy, tiles, plaque_text, existing_evs, npc_
     evs = [_plaque_ev(f'{rid} Plaque', plaque_at, plaque_text)]
     if npc_cfg:
         nx = door_s[0] + 2 if door_s[0] + 2 < ox + W_box - 1 else door_s[0] + 1
-        ny = oy + H_box
+        ny = py
         if (nx, ny) not in existing_evs and (nx, ny) != plaque_at:
             _clear_approach(arr, nx, ny, fl)
-            evs.append(_npc_ev(npc_cfg[0], npc_cfg[1], (nx, ny), npc_cfg[2]))
+            evs.append(_npc_ev(npc_cfg[0], npc_cfg[1], (nx, ny), npc_cfg[2], 'up' if turned else 'down'))
 
     # Mount the solid Reset Lever on an adjacent '#' wall tile right beside R so that the R
     # floor cell itself stays 100% WALKABLE (matching road.py's proof on R2, R6, R9!).
@@ -487,7 +490,7 @@ def build_grid_compound(rid, arr, ox, oy, tiles, plaque_text, existing_evs, npc_
     return {
         'events': evs,
         'box': box,
-        'start': [int(sx), int(sy), 8],
+        'start': [int(sx), int(sy), 2 if turned else 8],
         'door_n': door_n,
         'door_s': door_s,
     }
@@ -627,7 +630,7 @@ def seal_choke_wing(arr, spec, box, door_n, door_s, axis, tiles, pas, tt, mid,
                 if oy + hb < H and (dx, oy + hb) not in evs:
                     _clear_approach(arr, dx, oy + hb, fl)
 
-        if mid == 661:
+        if mid == 661 and not flip_ew:
             for yy in range(27, 31):
                 arr[1, yy, 11] = wl
                 arr[2, yy, 11] = 0
@@ -648,10 +651,15 @@ BASE_RAW_COMMIT = '4ff6303'
 
 
 def main():
+    """all nine rooms, or only the maps of the rooms named on the command line (build_road_puzzles.py R5 R6)"""
     tsets = R.tilesets()
+    named = {a.upper() for a in sys.argv[1:]}
+    assert named <= set(PLACEMENTS), 'no such room: %s' % sorted(named - set(PLACEMENTS))
+    maps = {PLACEMENTS[r]['map'] for r in (named or PLACEMENTS)}
     by_map = {}
     for rid, cfg in PLACEMENTS.items():
-        by_map.setdefault(cfg['map'], []).append(rid)
+        if cfg['map'] in maps:
+            by_map.setdefault(cfg['map'], []).append(rid)
 
     results = {}
     for mid, rids in sorted(by_map.items()):
@@ -660,8 +668,9 @@ def main():
         pas, tt = tsets[tid]['passages'], tsets[tid]['terrain_tags']
         raw_path = os.path.join(RAW_DIR, f'{mid}.npy')
         # Always restore clean pre-road-puzzle base raw terrain before stamping R1..R9!
-        subprocess.run(['git', 'checkout', BASE_RAW_COMMIT, '--', f'mapgen/data/raw/{mid}.npy'], cwd=ROOT, check=True)
-        arr = np.load(raw_path).astype(np.int32)
+        base = subprocess.run(['git', 'show', f'{BASE_RAW_COMMIT}:mapgen/data/raw/{mid}.npy'], cwd=ROOT, check=True,
+                              capture_output=True).stdout
+        arr = np.load(io.BytesIO(base)).astype(np.int32)
         tiles = BIOME_TILES[mid]
         existing_evs = {tuple(e['at']) for e in (spec.get('events') or []) if e.get('at')
                         and not str(e.get('name', '')).startswith(('R1 ', 'R2 ', 'R3 ', 'R4 ', 'R5 ', 'R6 ', 'R7 ', 'R8 ', 'R9 '))}
@@ -684,7 +693,7 @@ def main():
         np.save(raw_path, arr)
         SL.patch(spec_fname, mid, map_events, tag=TAG)
 
-    print('Building all 8 road-puzzle maps...')
+    print('Building %d road-puzzle map(s)...' % len(by_map))
     targets = set(by_map.keys())
     specs = []
     for f in sorted(glob.glob(os.path.join(SPEC_DIR, '*.yaml'))):
@@ -722,7 +731,7 @@ def main():
     sheet = Image.new('RGB', (512 * 3, 384 * 3), (20, 20, 26))
     draw = ImageDraw.Draw(sheet)
     rendered_cache = {}
-    for idx, rid in enumerate(['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9']):
+    for idx, rid in enumerate(r for r in ('R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9') if r in results):
         mid, res = results[rid]
         if mid not in rendered_cache:
             m2 = M.load_file(os.path.join(OUT_DIR, 'Map%03d.rxdata' % mid))

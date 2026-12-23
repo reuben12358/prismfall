@@ -193,21 +193,21 @@ puts "PASS R4 (The Two Plates): solve + map re-entry restore! + reset verified"
 
 # ---- R5: The Bog Steps (Map 633) ----
 sc = load_spec_map(633)
-# Push Crate 0 up 2 into Hole 1 (row y=55, col x=49), then bring Crate 1 across it into Hole 0 (x=50, y=53)
-push_crate(sc, "R5 Crate 0", 8) # up to (49,56)
-push_crate(sc, "R5 Crate 0", 8) # up into Hole 1 at (49,55)!
-assert_eq(self_a(633, "R5 Hole 1"), true, "R5 lower hole filled by Crate 0")
+# The start is on the north side. Crate 0 down 1, right 3, down into Hole 2 (52,55); then Crate 1 left 1 and down
+# over the filled Hole 2 into Hole 4 (52,57): the proof's own shortest solution.
+push_crate(sc, "R5 Crate 0", 2)
+3.times { push_crate(sc, "R5 Crate 0", 6) }
+push_crate(sc, "R5 Crate 0", 2)
+assert_eq(self_a(633, "R5 Hole 2"), true, "R5 near hole filled by Crate 0")
 assert_eq(self_a(633, "R5 Crate 0"), true, "R5 Crate 0 sunk into hole")
-# Move Crate 1 left 4 to (49,57), up 3 OVER the filled Hole 1 at (49,55) to (49,54), right 1 to (50,54), up 1 into Hole 0 (50,53)!
-4.times { push_crate(sc, "R5 Crate 1", 4) }
-3.times { push_crate(sc, "R5 Crate 1", 8) }
-push_crate(sc, "R5 Crate 1", 6)
-push_crate(sc, "R5 Crate 1", 8)
-assert_eq(self_a(633, "R5 Hole 0"), true, "R5 upper hole filled by Crate 1 crossing filled lower hole!")
-assert_eq(self_a(633, "R5 Crate 1"), true, "R5 Crate 1 sunk into upper hole")
+push_crate(sc, "R5 Crate 1", 4)
+4.times { push_crate(sc, "R5 Crate 1", 2) }
+assert_eq(self_a(633, "R5 Hole 4"), true, "R5 far hole filled by Crate 1 crossing the filled near hole!")
+assert_eq(self_a(633, "R5 Crate 1"), true, "R5 Crate 1 sunk into far hole")
 pfp_reset(:r5)
-assert_eq(self_a(633, "R5 Hole 0"), false, "R5 reset clears upper hole")
-assert_eq(self_a(633, "R5 Hole 1"), false, "R5 reset clears lower hole")
+assert_eq([$game_player.x, $game_player.y, $game_player.direction], [51, 52, 2], "R5 reset returns to S, facing the room")
+assert_eq(self_a(633, "R5 Hole 4"), false, "R5 reset clears far hole")
+assert_eq(self_a(633, "R5 Hole 2"), false, "R5 reset clears near hole")
 assert_eq(self_a(633, "R5 Crate 0"), false, "R5 reset restores Crate 0")
 puts "PASS R5 (The Bog Steps): 2-crate bridge cascade + reset verified"
 

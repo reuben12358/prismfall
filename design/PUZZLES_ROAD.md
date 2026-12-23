@@ -65,23 +65,23 @@ Suggested maps: 561, 566, 577. Two crates onto two plates, one each side of a pi
 
 ## R5 The Bog Steps · Chapter 6 · 5/10
 
-Suggested maps: 632, 633, 634, 620. Sinkholes take a crate and become ground; the first crate crosses the lower row, the second has to be brought over it to fill the single hole above. Ten pushes.
+Suggested maps: 632, 633, 634, 620. Sinkholes take a crate and become ground; the first crate crosses the near row, the second has to be brought over it to fill the single hole beyond. Ten pushes. The road comes down from the north (634 to 633 to Mirefen), so the start is at the top.
 
 ```
 #########
-#...E...#
-###H#####
+#..RS...#
+#.C...C.#
 #.......#
 ##HH#HH##
 #.......#
-#.C...C.#
-#...SR..#
+#####H###
+#...E...#
 #########
 ```
 
 ## R6 The Signal Gates · Chapter 8 · 5/10
 
-Suggested maps: 661, 635, 660, 672. Red and blue gates; stepping onto a switch flips which colour stands open (it starts red). Four switch steps, in the right order of approach.
+Suggested maps: 661, 635, 660, 672. Red and blue gates; stepping onto a switch flips which colour stands open (it starts red). Four switch steps, in the right order of approach. The road comes west from Cinderhorn (660), so the start's door opens east and the exit's west.
 
 ```
 #############

@@ -22,7 +22,7 @@ module Act1
     :r2 => ['LLUrRrRUUU', [0, -4]],
     :r3 => ['URDRULURR', [0, -6]],
     :r4 => ['ULUULdDRDlLRRRUrRURdDULLLUU', [0, -5]],
-    :r5 => ['RRuURUlLlLlLDLuULLDrRDRuUuUuUuUUUR', [0, -6]],
+    :r5 => ['LLdDLDrRrRrRURdDRRUlLULdDdDdDdDDDL', [0, 6]],
     :r6 => ['URRRUUUULLLRLLLLLL', [-5, -5]],
     :r7 => [[0, 1, 2, 3, 5, 6, 7, 8], nil],
     :r8 => ['uULUrRDRuULLLLDrRrRrRDRuUuUuUuUDDRRDlLDLuUuUuUuUuUuUUUL', [0, -8]],

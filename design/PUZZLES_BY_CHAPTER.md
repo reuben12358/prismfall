@@ -4,39 +4,39 @@
 
 | Ch | Ours | (side) | Road rooms to place | Reborn | Rejuvenation | Ours, running | With the road rooms | Reborn, running | Rejuvenation, running |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | 1 | (1) | 2 | 1 | 2 | 1 | 3 | 1 | 2 |
-| 2 | 1 | (4) | 1 | 1 | 1 | 2 | 5 | 2 | 3 |
-| 3 | 3 | (3) | 1 | 3 | 3 | 5 | 9 | 5 | 6 |
-| 4 | 4 | (0) | 0 | 1 | 1 | 9 | 13 | 6 | 7 |
-| 5 | 1 | (0) | 0 | 3 | 1 | 10 | 14 | 9 | 8 |
-| 6 | 3 | (1) | 1 | 4 | 1 | 13 | 18 | 13 | 9 |
-| 7 | 2 | (1) | 0 | 0 | 4 | 15 | 20 | 13 | 13 |
-| 8 | 4 | (1) | 1 | 6 | 4 | 19 | 25 | 19 | 17 |
-| 9 | 3 | (1) | 0 | 1 | 1 | 22 | 28 | 20 | 18 |
-| 10 | 3 | (1) | 0 | 3 | 2 | 25 | 31 | 23 | 20 |
-| 11 | 3 | (1) | 0 | 3 | 2 | 28 | 34 | 26 | 22 |
-| 12 | 3 | (1) | 0 | 1 | 2 | 31 | 37 | 27 | 24 |
-| 13 | 3 | (1) | 0 | 1 | 3 | 34 | 40 | 28 | 27 |
-| 14 | 3 | (0) | 0 | 2 | 1 | 37 | 43 | 30 | 28 |
-| 15 | 2 | (0) | 0 | 6 | 4 | 39 | 45 | 36 | 32 |
-| 16 | 2 | (0) | 0 | 1 | 1 | 41 | 47 | 37 | 33 |
-| 17 | 3 | (0) | 0 | 2 | 3 | 44 | 50 | 39 | 36 |
-| 18 | 4 | (0) | 0 | 1 | 0 | 48 | 54 | 40 | 36 |
-| 19 | 0 | (0) | 3 | 13 | 0 | 48 | 57 | 53 | 36 |
-| 20 | 0 | (0) | 0 | 0 | 0 | 48 | 57 | 53 | 36 |
+| 1 | 3 | (1) | 0 | 1 | 2 | 3 | 3 | 1 | 2 |
+| 2 | 2 | (4) | 0 | 1 | 1 | 5 | 5 | 2 | 3 |
+| 3 | 4 | (3) | 0 | 3 | 3 | 9 | 9 | 5 | 6 |
+| 4 | 4 | (0) | 0 | 1 | 1 | 13 | 13 | 6 | 7 |
+| 5 | 1 | (0) | 0 | 3 | 1 | 14 | 14 | 9 | 8 |
+| 6 | 4 | (1) | 0 | 4 | 1 | 18 | 18 | 13 | 9 |
+| 7 | 2 | (1) | 0 | 0 | 4 | 20 | 20 | 13 | 13 |
+| 8 | 5 | (1) | 0 | 6 | 4 | 25 | 25 | 19 | 17 |
+| 9 | 3 | (1) | 0 | 1 | 1 | 28 | 28 | 20 | 18 |
+| 10 | 3 | (1) | 0 | 3 | 2 | 31 | 31 | 23 | 20 |
+| 11 | 3 | (1) | 0 | 3 | 2 | 34 | 34 | 26 | 22 |
+| 12 | 3 | (1) | 0 | 1 | 2 | 37 | 37 | 27 | 24 |
+| 13 | 3 | (1) | 0 | 1 | 3 | 40 | 40 | 28 | 27 |
+| 14 | 3 | (0) | 0 | 2 | 1 | 43 | 43 | 30 | 28 |
+| 15 | 2 | (0) | 0 | 6 | 4 | 45 | 45 | 36 | 32 |
+| 16 | 2 | (0) | 0 | 1 | 1 | 47 | 47 | 37 | 33 |
+| 17 | 3 | (0) | 0 | 2 | 3 | 50 | 50 | 39 | 36 |
+| 18 | 4 | (0) | 0 | 1 | 0 | 54 | 54 | 40 | 36 |
+| 19 | 2 | (1) | 0 | 13 | 0 | 56 | 56 | 53 | 36 |
+| 20 | 0 | (0) | 0 | 0 | 0 | 56 | 56 | 53 | 36 |
 
-At or behind the higher running total: 1, 2, 3, 6, 8, 19, 20. With the road rooms (`mapgen/puzzles/road.py`, `design/PUZZLES_ROAD.md`) on their maps: none.
+At or behind the higher running total: none. With the road rooms (`mapgen/puzzles/road.py`, `design/PUZZLES_ROAD.md`) on their maps: none.
 
 ## Ours, room by room
 
-- **Chapter 1** (1): ph_theatre (154). Side: d1_chime (522)
-- **Chapter 2** (1): lh_canopy (131). Side: d4_points (544); d5_stair_hall (546); d5_portrait_gallery (546); d5_dining_room (546)
-- **Chapter 3** (3): d7_frost_loom (562); g3_practice (170); g3_basin (171-173). Side: d2_lantern_hollow (525); d2_cocoons (525); d3_anchors (548)
+- **Chapter 1** (3): ph_theatre (154); road R1 The Four Lanterns (Chapter 1, map 527); road R2 The Salt Crate (Chapter 1, map 528). Side: d1_chime (522)
+- **Chapter 2** (2): lh_canopy (131); road R3 The Frost Pond (Chapter 2, map 552). Side: d4_points (544); d5_stair_hall (546); d5_portrait_gallery (546); d5_dining_room (546)
+- **Chapter 3** (4): d7_frost_loom (562); g3_practice (170); g3_basin (171-173); road R4 The Two Plates (Chapter 3, map 566). Side: d2_lantern_hollow (525); d2_cocoons (525); d3_anchors (548)
 - **Chapter 4** (4): g4_192 (Live Wire Hall); g4_190 (Switchroom); g4_191 (Breadboard Hall); g4_193 (the Core)
 - **Chapter 5** (1): g5_dig (Entrance + Dunes + Under-Dig)
-- **Chapter 6** (3): g6_230 (Entrance, TEACH; g6_231 (Dispensary, TWIST; g6_232 (Sludge Gallery, COMBINE. Side: g6_quiet (Quiet Alcove, MASTERY
+- **Chapter 6** (4): g6_230 (Entrance, TEACH; g6_231 (Dispensary, TWIST; g6_232 (Sludge Gallery, COMBINE; road R5 The Bog Steps (Chapter 6, map 633). Side: g6_quiet (Quiet Alcove, MASTERY
 - **Chapter 7** (2): g7_250 (Entrance); g7_foundry (Pour Floor + Mould Floor). Side: g7_foundry (Pour Floor + Mould Floor) MASTERY vault
-- **Chapter 8** (4): Gym 8 271 west (the pillar) [built map]; Gym 8 271 east (the rope lines) [built map]; Gym 8 272 boulders and plates [built map]; Gym 8 273 the gauntlet [built map]. Side: Gym 8 273 Marrowgate (mastery) [built map]
+- **Chapter 8** (5): Gym 8 271 west (the pillar) [built map]; Gym 8 271 east (the rope lines) [built map]; Gym 8 272 boulders and plates [built map]; Gym 8 273 the gauntlet [built map]; road R6 The Signal Gates (Chapter 8, map 661). Side: Gym 8 273 Marrowgate (mastery) [built map]
 - **Chapter 9** (3): Gym 9 290 [built map]; Gym 9 291 [built map]; Gym 9 292 [built map]. Side: Gym 9 292 Bride Bower [built map]
 - **Chapter 10** (3): g10_310 (Boathouse, TEACH) [built map]; g10_311 (Ice Hall, TWIST; g10_312 (Crackwalk, COMBINE. Side: g10_315 (The Sounding, MASTERY) [built map]
 - **Chapter 11** (3): g11_330 (Hangar, TEACH; g11_331 (Gust Deck, TWIST; g11_332 (Mail Chute, COMBINE. Side: g11_archive (Dead-Letter Archive, MASTERY
@@ -47,6 +47,7 @@ At or behind the higher running total: 1, 2, 3, 6, 8, 19, 20. With the road room
 - **Chapter 16** (2): g16_431 Gallery of Shadows; g16_432 The Vault
 - **Chapter 17** (3): g17_450_453 Storybook Cloister (Red Path + Midnight Ballroom + Eight P; g17_450_453 Storybook Cloister (Red Path + Midnight Ballroom + Eight P; g17_450_453 Storybook Cloister (Red Path + Midnight Ballroom + Eight P
 - **Chapter 18** (4): g18_470_473 Wyrmrest Den (Teach Scale + Wyrm Spine + Statue Court + Ho; g18_470_473 Wyrmrest Den (Teach Scale + Wyrm Spine + Statue Court + Ho; g18_470_473 Wyrmrest Den (Teach Scale + Wyrm Spine + Statue Court + Ho; g18_470_473 Wyrmrest Den (Teach Scale + Wyrm Spine + Statue Court + Ho
+- **Chapter 19** (2): road R7 The Crown of Lanterns (Chapter 19, map 893); road R8 The Pilgrim Sinkholes (Chapter 19, map 880). Side: road R9 The Glass Pond (Chapter 19, map 880)
 
 ## Reborn and Rejuvenation, stretch by stretch
 

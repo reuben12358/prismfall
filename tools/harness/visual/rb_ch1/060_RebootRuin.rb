@@ -107,6 +107,7 @@ class << DemoRun
   def w_rb30
     w_save("rb30")
     w_via(864, 460, 868, 892, 880, 890, 884, 885, 886, 893, anchor: [893, 52, 48])
+    r_rooms_here                                             # the Crown of Lanterns (R7) stands before the Gates
     w_scene("Ruin Ch19 Hollis, Astrid and Juno at the Eighteen Gates (V168 1)", at: [51, 16], anchor: [893, 51, 19], limit: 120000,
             force: proc { $game_variables[168] = 1; $game_map.need_refresh = true }) { $game_variables[168] >= 1 }
     w_path(480, anchor: [480, 45, 72])
