@@ -153,7 +153,21 @@ class Battle::Move
 end
 
 class Battle::Scene
-  if method_defined?(:pbInitSprites)
+  if method_defined?(:loadWildBitmaps)            # Elite Battle DX draws a wild Pokemon from the party, not from what it looks like
+    alias __pf_drowned_wild loadWildBitmaps unless method_defined?(:__pf_drowned_wild)
+    def loadWildBitmaps
+      ret = __pf_drowned_wild
+      @battle.battlers.each do |b|
+        next if !b || !Prismfall::DrownedFaces.mine?(b) || !b.effects[PBEffects::Illusion]
+        spr = @sprites["pokemon_#{b.index}"]
+        next if !spr
+        spr.setPokemonBitmap(b.displayPokemon, false)
+        spr.tone = Tone.new(-255, -255, -255, -255)
+        spr.visible = true
+      end
+      return ret
+    end
+  elsif method_defined?(:pbInitSprites)
     alias __pf_drowned_sprites pbInitSprites unless method_defined?(:__pf_drowned_sprites)
     def pbInitSprites(*args)
       ret = __pf_drowned_sprites(*args)

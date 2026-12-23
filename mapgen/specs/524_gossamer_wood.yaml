@@ -465,9 +465,93 @@ events:
   - commands:
     - if: '!pfm?(:sq12_tamsin_met)'
       then:
+      - {script: '# walk 31 35 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 31).abs.times { r.push((px > 31) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 35).abs.times { r.push((py > 35) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Tamsin
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Juno
+          route: [turn_right]
+          wait: false
+      - {se: Cries/SEWADDLE}
+      - move:
+          who: RB Loose brood 1 (Clearing)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 255}
+          - jump: [0, 1]
+          - wait 6
+          - turn_up
+          wait: false
+      - move:
+          who: RB Loose brood 2 (Clearing)
+          route:
+          - through_on
+          - wait 6
+          - {opacity: 255}
+          - jump: [0, 1]
+          - wait 6
+          - turn_up
+          wait: false
+      - move:
+          who: RB Loose brood 3 (Clearing)
+          route:
+          - through_on
+          - wait 12
+          - {opacity: 255}
+          - jump: [0, 1]
+          - wait 6
+          - turn_up
+          wait: false
+      - {waitmove: true}
+      - move:
+          who: RB Loose brood 1 (Clearing)
+          route:
+          - wait 0
+          - up 5
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Loose brood 2 (Clearing)
+          route:
+          - wait 5
+          - up 5
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Loose brood 3 (Clearing)
+          route:
+          - wait 10
+          - up 5
+          - {opacity: 0}
+          wait: false
       - '\pf[TAMSIN,sad]Tamsin: Easy now, little ones... north through the high boughs. Nobody''s cutting your canopy.'
       - '\pf[JUNO,neutral]Juno: Tamsin, listen to this root-bark—it''s humming!'
+      - {se: Anim/Earth1}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(1, 3, 40) : $game_screen.start_shake(1, 3, 40)'}
+      - move:
+          who: RB Tamsin
+          route: [turn_right]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Juno
+          route: [turn_left]
+          wait: true
       - 'Juno: Same faint tremor my aunt''s notes logged off Saltmere''s tide-charts last month.'
+      - anim: [RB Tamsin, 3]
+      - {wait: 8}
       - {script: 'pfm_face("RB Tamsin", :player) rescue nil'}
       - '\pf[TAMSIN,neutral]Tamsin: Oh—a circuit challenger. Mind your footing; my silk-moth colonies are bolting out of the south grove.'
       - {script: 'pfm_face("RB Juno", :player) rescue nil'}
@@ -537,9 +621,93 @@ events:
   - commands:
     - if: '!pfm?(:sq12_tamsin_met)'
       then:
+      - {script: '# walk 31 35 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 31).abs.times { r.push((px > 31) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 35).abs.times { r.push((py > 35) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Tamsin
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Juno
+          route: [turn_right]
+          wait: false
+      - {se: Cries/SEWADDLE}
+      - move:
+          who: RB Loose brood 1 (Clearing)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 255}
+          - jump: [0, 1]
+          - wait 6
+          - turn_up
+          wait: false
+      - move:
+          who: RB Loose brood 2 (Clearing)
+          route:
+          - through_on
+          - wait 6
+          - {opacity: 255}
+          - jump: [0, 1]
+          - wait 6
+          - turn_up
+          wait: false
+      - move:
+          who: RB Loose brood 3 (Clearing)
+          route:
+          - through_on
+          - wait 12
+          - {opacity: 255}
+          - jump: [0, 1]
+          - wait 6
+          - turn_up
+          wait: false
+      - {waitmove: true}
+      - move:
+          who: RB Loose brood 1 (Clearing)
+          route:
+          - wait 0
+          - up 5
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Loose brood 2 (Clearing)
+          route:
+          - wait 5
+          - up 5
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Loose brood 3 (Clearing)
+          route:
+          - wait 10
+          - up 5
+          - {opacity: 0}
+          wait: false
       - '\pf[TAMSIN,sad]Tamsin: Easy now, little ones... north through the high boughs. Nobody''s cutting your canopy.'
       - '\pf[JUNO,neutral]Juno: Tamsin, listen to this root-bark—it''s humming!'
+      - {se: Anim/Earth1}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(1, 3, 40) : $game_screen.start_shake(1, 3, 40)'}
+      - move:
+          who: RB Tamsin
+          route: [turn_right]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Juno
+          route: [turn_left]
+          wait: true
       - 'Juno: Same faint tremor my aunt''s notes logged off Saltmere''s tide-charts last month.'
+      - anim: [RB Tamsin, 3]
+      - {wait: 8}
       - {script: 'pfm_face("RB Tamsin", :player) rescue nil'}
       - '\pf[TAMSIN,neutral]Tamsin: Oh—a circuit challenger. Mind your footing; my silk-moth colonies are bolting out of the south grove.'
       - {script: 'pfm_face("RB Juno", :player) rescue nil'}
@@ -609,9 +777,93 @@ events:
   - commands:
     - if: '!pfm?(:sq12_tamsin_met)'
       then:
+      - {script: '# walk 31 35 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 31).abs.times { r.push((px > 31) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 35).abs.times { r.push((py > 35) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Tamsin
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Juno
+          route: [turn_right]
+          wait: false
+      - {se: Cries/SEWADDLE}
+      - move:
+          who: RB Loose brood 1 (Clearing)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 255}
+          - jump: [0, 1]
+          - wait 6
+          - turn_up
+          wait: false
+      - move:
+          who: RB Loose brood 2 (Clearing)
+          route:
+          - through_on
+          - wait 6
+          - {opacity: 255}
+          - jump: [0, 1]
+          - wait 6
+          - turn_up
+          wait: false
+      - move:
+          who: RB Loose brood 3 (Clearing)
+          route:
+          - through_on
+          - wait 12
+          - {opacity: 255}
+          - jump: [0, 1]
+          - wait 6
+          - turn_up
+          wait: false
+      - {waitmove: true}
+      - move:
+          who: RB Loose brood 1 (Clearing)
+          route:
+          - wait 0
+          - up 5
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Loose brood 2 (Clearing)
+          route:
+          - wait 5
+          - up 5
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Loose brood 3 (Clearing)
+          route:
+          - wait 10
+          - up 5
+          - {opacity: 0}
+          wait: false
       - '\pf[TAMSIN,sad]Tamsin: Easy now, little ones... north through the high boughs. Nobody''s cutting your canopy.'
       - '\pf[JUNO,neutral]Juno: Tamsin, listen to this root-bark—it''s humming!'
+      - {se: Anim/Earth1}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(1, 3, 40) : $game_screen.start_shake(1, 3, 40)'}
+      - move:
+          who: RB Tamsin
+          route: [turn_right]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Juno
+          route: [turn_left]
+          wait: true
       - 'Juno: Same faint tremor my aunt''s notes logged off Saltmere''s tide-charts last month.'
+      - anim: [RB Tamsin, 3]
+      - {wait: 8}
       - {script: 'pfm_face("RB Tamsin", :player) rescue nil'}
       - '\pf[TAMSIN,neutral]Tamsin: Oh—a circuit challenger. Mind your footing; my silk-moth colonies are bolting out of the south grove.'
       - {script: 'pfm_face("RB Juno", :player) rescue nil'}
@@ -646,9 +898,93 @@ events:
   - commands:
     - if: '!pfm?(:sq12_tamsin_met)'
       then:
+      - {script: '# walk 31 35 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 31).abs.times { r.push((px > 31) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 35).abs.times { r.push((py > 35) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Tamsin
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Juno
+          route: [turn_right]
+          wait: false
+      - {se: Cries/SEWADDLE}
+      - move:
+          who: RB Loose brood 1 (Clearing)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 255}
+          - jump: [0, 1]
+          - wait 6
+          - turn_up
+          wait: false
+      - move:
+          who: RB Loose brood 2 (Clearing)
+          route:
+          - through_on
+          - wait 6
+          - {opacity: 255}
+          - jump: [0, 1]
+          - wait 6
+          - turn_up
+          wait: false
+      - move:
+          who: RB Loose brood 3 (Clearing)
+          route:
+          - through_on
+          - wait 12
+          - {opacity: 255}
+          - jump: [0, 1]
+          - wait 6
+          - turn_up
+          wait: false
+      - {waitmove: true}
+      - move:
+          who: RB Loose brood 1 (Clearing)
+          route:
+          - wait 0
+          - up 5
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Loose brood 2 (Clearing)
+          route:
+          - wait 5
+          - up 5
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Loose brood 3 (Clearing)
+          route:
+          - wait 10
+          - up 5
+          - {opacity: 0}
+          wait: false
       - '\pf[TAMSIN,sad]Tamsin: Easy now, little ones... north through the high boughs. Nobody''s cutting your canopy.'
       - '\pf[JUNO,neutral]Juno: Tamsin, listen to this root-bark—it''s humming!'
+      - {se: Anim/Earth1}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(1, 3, 40) : $game_screen.start_shake(1, 3, 40)'}
+      - move:
+          who: RB Tamsin
+          route: [turn_right]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Juno
+          route: [turn_left]
+          wait: true
       - 'Juno: Same faint tremor my aunt''s notes logged off Saltmere''s tide-charts last month.'
+      - anim: [RB Tamsin, 3]
+      - {wait: 8}
       - {script: 'pfm_face("RB Tamsin", :player) rescue nil'}
       - '\pf[TAMSIN,neutral]Tamsin: Oh—a circuit challenger. Mind your footing; my silk-moth colonies are bolting out of the south grove.'
       - {script: 'pfm_face("RB Juno", :player) rescue nil'}
@@ -683,9 +1019,93 @@ events:
   - commands:
     - if: '!pfm?(:sq12_tamsin_met)'
       then:
+      - {script: '# walk 31 35 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 31).abs.times { r.push((px > 31) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 35).abs.times { r.push((py > 35) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Tamsin
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Juno
+          route: [turn_right]
+          wait: false
+      - {se: Cries/SEWADDLE}
+      - move:
+          who: RB Loose brood 1 (Clearing)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 255}
+          - jump: [0, 1]
+          - wait 6
+          - turn_up
+          wait: false
+      - move:
+          who: RB Loose brood 2 (Clearing)
+          route:
+          - through_on
+          - wait 6
+          - {opacity: 255}
+          - jump: [0, 1]
+          - wait 6
+          - turn_up
+          wait: false
+      - move:
+          who: RB Loose brood 3 (Clearing)
+          route:
+          - through_on
+          - wait 12
+          - {opacity: 255}
+          - jump: [0, 1]
+          - wait 6
+          - turn_up
+          wait: false
+      - {waitmove: true}
+      - move:
+          who: RB Loose brood 1 (Clearing)
+          route:
+          - wait 0
+          - up 5
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Loose brood 2 (Clearing)
+          route:
+          - wait 5
+          - up 5
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Loose brood 3 (Clearing)
+          route:
+          - wait 10
+          - up 5
+          - {opacity: 0}
+          wait: false
       - '\pf[TAMSIN,sad]Tamsin: Easy now, little ones... north through the high boughs. Nobody''s cutting your canopy.'
       - '\pf[JUNO,neutral]Juno: Tamsin, listen to this root-bark—it''s humming!'
+      - {se: Anim/Earth1}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(1, 3, 40) : $game_screen.start_shake(1, 3, 40)'}
+      - move:
+          who: RB Tamsin
+          route: [turn_right]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Juno
+          route: [turn_left]
+          wait: true
       - 'Juno: Same faint tremor my aunt''s notes logged off Saltmere''s tide-charts last month.'
+      - anim: [RB Tamsin, 3]
+      - {wait: 8}
       - {script: 'pfm_face("RB Tamsin", :player) rescue nil'}
       - '\pf[TAMSIN,neutral]Tamsin: Oh—a circuit challenger. Mind your footing; my silk-moth colonies are bolting out of the south grove.'
       - {script: 'pfm_face("RB Juno", :player) rescue nil'}
@@ -720,9 +1140,93 @@ events:
   - commands:
     - if: '!pfm?(:sq12_tamsin_met)'
       then:
+      - {script: '# walk 31 35 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 31).abs.times { r.push((px > 31) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 35).abs.times { r.push((py > 35) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Tamsin
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Juno
+          route: [turn_right]
+          wait: false
+      - {se: Cries/SEWADDLE}
+      - move:
+          who: RB Loose brood 1 (Clearing)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 255}
+          - jump: [0, 1]
+          - wait 6
+          - turn_up
+          wait: false
+      - move:
+          who: RB Loose brood 2 (Clearing)
+          route:
+          - through_on
+          - wait 6
+          - {opacity: 255}
+          - jump: [0, 1]
+          - wait 6
+          - turn_up
+          wait: false
+      - move:
+          who: RB Loose brood 3 (Clearing)
+          route:
+          - through_on
+          - wait 12
+          - {opacity: 255}
+          - jump: [0, 1]
+          - wait 6
+          - turn_up
+          wait: false
+      - {waitmove: true}
+      - move:
+          who: RB Loose brood 1 (Clearing)
+          route:
+          - wait 0
+          - up 5
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Loose brood 2 (Clearing)
+          route:
+          - wait 5
+          - up 5
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Loose brood 3 (Clearing)
+          route:
+          - wait 10
+          - up 5
+          - {opacity: 0}
+          wait: false
       - '\pf[TAMSIN,sad]Tamsin: Easy now, little ones... north through the high boughs. Nobody''s cutting your canopy.'
       - '\pf[JUNO,neutral]Juno: Tamsin, listen to this root-bark—it''s humming!'
+      - {se: Anim/Earth1}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(1, 3, 40) : $game_screen.start_shake(1, 3, 40)'}
+      - move:
+          who: RB Tamsin
+          route: [turn_right]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Juno
+          route: [turn_left]
+          wait: true
       - 'Juno: Same faint tremor my aunt''s notes logged off Saltmere''s tide-charts last month.'
+      - anim: [RB Tamsin, 3]
+      - {wait: 8}
       - {script: 'pfm_face("RB Tamsin", :player) rescue nil'}
       - '\pf[TAMSIN,neutral]Tamsin: Oh—a circuit challenger. Mind your footing; my silk-moth colonies are bolting out of the south grove.'
       - {script: 'pfm_face("RB Juno", :player) rescue nil'}
@@ -757,9 +1261,93 @@ events:
   - commands:
     - if: '!pfm?(:sq12_tamsin_met)'
       then:
+      - {script: '# walk 31 35 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 31).abs.times { r.push((px > 31) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 35).abs.times { r.push((py > 35) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Tamsin
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Juno
+          route: [turn_right]
+          wait: false
+      - {se: Cries/SEWADDLE}
+      - move:
+          who: RB Loose brood 1 (Clearing)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 255}
+          - jump: [0, 1]
+          - wait 6
+          - turn_up
+          wait: false
+      - move:
+          who: RB Loose brood 2 (Clearing)
+          route:
+          - through_on
+          - wait 6
+          - {opacity: 255}
+          - jump: [0, 1]
+          - wait 6
+          - turn_up
+          wait: false
+      - move:
+          who: RB Loose brood 3 (Clearing)
+          route:
+          - through_on
+          - wait 12
+          - {opacity: 255}
+          - jump: [0, 1]
+          - wait 6
+          - turn_up
+          wait: false
+      - {waitmove: true}
+      - move:
+          who: RB Loose brood 1 (Clearing)
+          route:
+          - wait 0
+          - up 5
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Loose brood 2 (Clearing)
+          route:
+          - wait 5
+          - up 5
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Loose brood 3 (Clearing)
+          route:
+          - wait 10
+          - up 5
+          - {opacity: 0}
+          wait: false
       - '\pf[TAMSIN,sad]Tamsin: Easy now, little ones... north through the high boughs. Nobody''s cutting your canopy.'
       - '\pf[JUNO,neutral]Juno: Tamsin, listen to this root-bark—it''s humming!'
+      - {se: Anim/Earth1}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(1, 3, 40) : $game_screen.start_shake(1, 3, 40)'}
+      - move:
+          who: RB Tamsin
+          route: [turn_right]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Juno
+          route: [turn_left]
+          wait: true
       - 'Juno: Same faint tremor my aunt''s notes logged off Saltmere''s tide-charts last month.'
+      - anim: [RB Tamsin, 3]
+      - {wait: 8}
       - {script: 'pfm_face("RB Tamsin", :player) rescue nil'}
       - '\pf[TAMSIN,neutral]Tamsin: Oh—a circuit challenger. Mind your footing; my silk-moth colonies are bolting out of the south grove.'
       - {script: 'pfm_face("RB Juno", :player) rescue nil'}
@@ -794,9 +1382,93 @@ events:
   - commands:
     - if: '!pfm?(:sq12_tamsin_met)'
       then:
+      - {script: '# walk 31 35 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 31).abs.times { r.push((px > 31) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 35).abs.times { r.push((py > 35) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Tamsin
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Juno
+          route: [turn_right]
+          wait: false
+      - {se: Cries/SEWADDLE}
+      - move:
+          who: RB Loose brood 1 (Clearing)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 255}
+          - jump: [0, 1]
+          - wait 6
+          - turn_up
+          wait: false
+      - move:
+          who: RB Loose brood 2 (Clearing)
+          route:
+          - through_on
+          - wait 6
+          - {opacity: 255}
+          - jump: [0, 1]
+          - wait 6
+          - turn_up
+          wait: false
+      - move:
+          who: RB Loose brood 3 (Clearing)
+          route:
+          - through_on
+          - wait 12
+          - {opacity: 255}
+          - jump: [0, 1]
+          - wait 6
+          - turn_up
+          wait: false
+      - {waitmove: true}
+      - move:
+          who: RB Loose brood 1 (Clearing)
+          route:
+          - wait 0
+          - up 5
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Loose brood 2 (Clearing)
+          route:
+          - wait 5
+          - up 5
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Loose brood 3 (Clearing)
+          route:
+          - wait 10
+          - up 5
+          - {opacity: 0}
+          wait: false
       - '\pf[TAMSIN,sad]Tamsin: Easy now, little ones... north through the high boughs. Nobody''s cutting your canopy.'
       - '\pf[JUNO,neutral]Juno: Tamsin, listen to this root-bark—it''s humming!'
+      - {se: Anim/Earth1}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(1, 3, 40) : $game_screen.start_shake(1, 3, 40)'}
+      - move:
+          who: RB Tamsin
+          route: [turn_right]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Juno
+          route: [turn_left]
+          wait: true
       - 'Juno: Same faint tremor my aunt''s notes logged off Saltmere''s tide-charts last month.'
+      - anim: [RB Tamsin, 3]
+      - {wait: 8}
       - {script: 'pfm_face("RB Tamsin", :player) rescue nil'}
       - '\pf[TAMSIN,neutral]Tamsin: Oh—a circuit challenger. Mind your footing; my silk-moth colonies are bolting out of the south grove.'
       - {script: 'pfm_face("RB Juno", :player) rescue nil'}
@@ -1262,3 +1934,60 @@ events:
     move: fixed
     commands: []
   story: kit_items
+- type: event
+  name: RB Loose brood 1 (Clearing)
+  at: [30, 31]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/SEWADDLE, dir: up, opacity: 0}
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH2_STEP, 1]
+  story: reboot_ch2
+- type: event
+  name: RB Loose brood 2 (Clearing)
+  at: [31, 30]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/SEWADDLE, dir: up, opacity: 0}
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH2_STEP, 1]
+  story: reboot_ch2
+- type: event
+  name: RB Loose brood 3 (Clearing)
+  at: [29, 31]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/SEWADDLE, dir: up, opacity: 0}
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH2_STEP, 1]
+  story: reboot_ch2

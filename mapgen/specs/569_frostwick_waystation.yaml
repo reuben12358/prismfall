@@ -67,25 +67,87 @@ events:
   - commands:
     - tone: [0, 0, 0, 0, 16]
     - {wait: 16}
+    - {se: Anim/Wind1}
+    - move:
+        who: RB Mila (waystation)
+        route:
+        - turn_down
+        - jump: [0, 0]
+        wait: true
     - '\pf[MILA,happy]Mila: Ha! Caught another live one, Gran! Circuit badge clip and everything—still walking upright!'
     - 'Mila''s Grandmother: Sit down by the stove before you melt onto my floor, child. Here—drink while it''s hot.'
+    - move:
+        who: RB Mila (waystation)
+        route: [through_on, right 2, up, turn_left]
+        wait: true
+    - {script: '# walk 10 10 up x
+
+        px, py, r = $game_player.x, $game_player.y, []
+
+        (px - 10).abs.times { r.push((px > 10) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+        (py - 10).abs.times { r.push((py > 10) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+        pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+    - {waitmove: true}
+    - move:
+        who: Mila's Grandmother
+        route: [face_player]
+        wait: true
+    - {se: GUI storage put down}
+    - {wait: 8}
+    - move:
+        who: player
+        route: [turn_right]
+        wait: true
     - '\pf[MILA,neutral]Mila: I''m Mila. Gran and I keep the Hoar Road waystation open whenever the sky loses its mind.'
     - 'Mila: Which shouldn''t happen in spring! Ice like this belongs on Whalebone Road, not Spinners'' Rise.'
     - 'Mila''s Grandmother: Third freak squall since the thaw started. And Crownhaven cut our salt-cart budget last autumn anyway.'
+    - move:
+        who: RB Mila (waystation)
+        route:
+        - turn_up
+        - jump: [0, 0]
+        wait: true
     - '\pf[MILA,angry]Mila: "Low traffic volume," their letter said! Easy to say from a heated glass tower!'
+    - {wait: 6}
+    - move:
+        who: RB Mila (waystation)
+        route: [face_player]
+        wait: true
     - '\pf[MILA,neutral]Mila: Sorry—didn''t mean to shout your boots dry. What''s your name, traveller?'
     - '\pf[MILA,happy]Mila: \PN! Good name. Look, Rimewood Path''s socked in solid till sunrise—bunk''s free tonight.'
     - 'Mila: Rest your team by the fire. Soon as the wind drops at dawn, I''ve gotta check the ridge trail above town.'
+    - {se: Anim/Wind1}
+    - move:
+        who: RB Mila (waystation)
+        route: [turn_up]
+        wait: true
+    - {wait: 8}
     - 'Mila: Heard a wild herd calling on the ledges before the hail—can''t leave ''em boxed in by snowdrifts.'
+    - move:
+        who: RB Mila (waystation)
+        route: [face_player]
+        wait: true
     - choices: [I'll come with you at dawn., 'Are you heading for Ebbmouth too?']
       branches:
-      - ['\pf[MILA,happy]Mila: Yeah?! Now you''re talking! Two trainers clear a ridge drift twice as fast as one!']
+      - - move:
+            who: RB Mila (waystation)
+            route:
+            - jump: [0, 0]
+            wait: true
+        - '\pf[MILA,happy]Mila: Yeah?! Now you''re talking! Two trainers clear a ridge drift twice as fast as one!'
       - ['\pf[MILA,neutral]Mila: Maybe further than Ebbmouth, honestly. Been thinking about it all winter.']
       cancel: 0
     - tone: [-255, -255, -255, 0, 30]
     - {wait: 40}
     - {se: Heal}
     - {heal: true}
+    - {script: '$game_player.moveto(5, 9)'}
+    - move:
+        who: player
+        route: [turn_right]
+        wait: true
     - var: [RB_CH3_STEP, 1]
     - selfswitch: [A, true]
     - tone: [0, 0, 0, 0, 30]

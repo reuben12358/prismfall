@@ -126,7 +126,7 @@ events:
       - '\pf[MILA,angry]Mila: Ignite a war?! You just woke a sea god under Lake Rime and wrote it down as FIELD DATA!'
       - '\pf[MILA,serious]Mila: Not a chance, Doc! Crownhaven''s spent ten years burying the truth—you''re not shutting us up in mid-air!'
       - '\pf[SOLIS,serious]Dr. Solis: Pity. I had hoped reason might prevail at altitude. Very well—let us collect a second dataset.'
-      - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:DOCTOR_SOLIS, "Dr. Solis", 1)
+      - if: setBattleRule("field", :MOUNTAIN); EliteBattle.set(:nextBattleBack, :SKY) if defined?(EliteBattle); TrainerBattle.start(:DOCTOR_SOLIS, "Dr. Solis", 1)
         then:
         - '\pf[SOLIS,shocked]Dr. Solis: ...Fascinating. Your team''s oxygen-thin adaptation exceeds every projection in my ledger.'
         - '\pf[SOLIS,serious]Dr. Solis: My propulsion fins are icing over—retreating. Enjoy the clouds while Skyreach''s airspace remains open.'

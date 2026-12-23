@@ -57,7 +57,13 @@ module Prismfall
       "Anim/Psychic"      => ["SE", "Anim/Psych Up"],
       "Anim/Blizzard"     => ["SE", "Anim/Ice8"],
       "Weather/Hail"      => ["SE", "Anim/Ice1"],
-      "item_get"          => ["ME", "Item get"]
+      "item_get"          => ["ME", "Item get"],
+      "Heal"              => ["ME", "Pkmn healing"],
+      "Potion"            => ["SE", "Use item in party"],
+      "Anim/Barrier"      => ["SE", "Anim/Defense Curl"],
+      "Anim/Bell1"        => ["SE", "Anim/HealBell"],
+      "Anim/Darkness4"    => ["SE", "Anim/Darkness6"],
+      "Anim/PRSFX- Future Sight2" => ["SE", "Anim/Psych Up"]
     }
     # asked-for BGS name => stock BGS (a loop), else nil to play nothing
     BGS = {

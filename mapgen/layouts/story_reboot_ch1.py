@@ -288,15 +288,24 @@ PICKER = ("gens = (1..9).to_a\ng = pbMessage(_INTL(\"Which region's partners?\")
 
 
 def station():
-    scene = [P('LARCH', 'happy', "Ah—there's our ferry arrival! Come in, come in. Mind the wet boots on the kelp samples."),
+    from story_reboot_ch13 import BUBBLE, TURN, WALK, GONE, extra      # the stage business (that file imports this one)
+    LAR, BALLS = 'RB Professor Larch', ['RB Partner ball %d (Station)' % i for i in (1, 2, 3)]
+    to_table = [MV(LAR, ['through_on', 'up 2', 'right', 'turn_down']), *WALK(19, 11, 'up')]
+    back_round = MV(LAR, ['through_on', 'left', 'down 2', 'face_player'])
+    scene = [MV(LAR, ['turn_right', 'wait 10']), BUBBLE(LAR, 3), {'wait': 10}, TURN(LAR, 'face_player'),
+             P('LARCH', 'happy', "Ah—there's our ferry arrival! Come in, come in. Mind the wet boots on the kelp samples."),
              N('Prof. Larch', 'Imelda Larch. I run the coastal field station here and handle rookie circuit kits.'),
              P('LARCH', 'neutral', "Velmora's seven kingdoms haven't hosted a Festival of Champions in ten years."),
              N('Prof. Larch', 'Eighteen Wardens, eighteen very different ways of raising Pokémon.'),
+             TURN(LAR, 'left'),
              N('Prof. Larch', 'And right now, the whole coast is waking up early—spring blooms three weeks off schedule.'),
+             TURN(LAR, 'face_player'),
              P('LARCH', 'happy', 'Which is a headache for my notebooks, and a wonderful year to walk the road!'),
              N('Prof. Larch', "Step up to the table, \\PN. Your first partner's waiting."),
+             *to_table, SE('GUI storage put down'), *[MV(n, [{'opacity': 255}, {'jump': [0, 0]}], wait=False) for n in BALLS], {'wait': 14},
              S(PICKER),
-             IF('!pfm?(:starter_picked)', [N('Prof. Larch', "Take your time. They're not going anywhere."), {'exit': True}]),  # filler
+             IF('!pfm?(:starter_picked)', [N('Prof. Larch', "Take your time. They're not going anywhere."), *[GONE(n, wait=False) for n in BALLS], back_round, {'exit': True}]),  # filler
+             SE('GUI storage pick up'), GONE(BALLS[0]),
              P('LARCH', 'happy', "Good eye. Look how steady they are already—that one's going to keep up with you."),
              N('Prof. Larch', 'Take these before you bolt out the door: five Poké Balls and a fresh Pokédex.'),
              S('$player.has_pokedex = true'), '\\me[Key item get]\\PN received the Pokédex!',
@@ -306,22 +315,29 @@ def station():
              # of 2026-12-16, design/ACT1_DIFFICULTY.md).
              N('Prof. Larch', "And clip this League Exp. All to your strap—your whole team learns together on Velmora's roads."),
              S('$player.has_exp_all = true'), '\\me[Key item get]\\PN activated the Exp. All! The whole party shares Exp. Points now!',
+             *[GONE(n, wait=False) for n in BALLS[1:]], back_round, TURN('player', 'left'),
              P('LARCH', 'neutral', "Saltmere's Playhouse is your first stop north up the Strand Road—Gym One, Dorian Pell."),
              N('Prof. Larch', "Careful down on the pier before you leave; Reid's been pacing the planks since dawn."),
              P('LARCH', 'happy', "Try not to let him talk your ear off. Good luck out there, \\PN!"),
              {'switch': ['CH1_STARTER_GOT', True]}, SETV(3)]
     after = [P('LARCH', 'neutral', "Saltmere's Playhouse is your first stop north up the Strand Road—Gym One, Dorian Pell.")]
     return [ev('RB Professor Larch', (18, 10), page([IF('%s == 2' % V, scene, after)], 'trainer_PROFESSOR', 'down'),
-               page(after, 'trainer_PROFESSOR', 'down', cond=AT(3)))]
+               page(after, 'trainer_PROFESSOR', 'down', cond=AT(3)))] + [extra(n[3:], at, 'Object ball', 'down', AT(2), AT(3))
+                                                                         for n, at in zip(BALLS, ((19, 10), (20, 10), (19, 9)))]
 
 
 # ---- 521: Windfall Row (optional) ------------------------------------------------------------------------------------
 def windfall():
-    spar = [P('JUNO', 'neutral', "Three weeks early... and the nectar's twice as sweet as last spring."),
+    from story_reboot_ch13 import BUBBLE, TURN, extra
+    JUN, PET = 'RB Juno', 'RB Petilil (Windfall)'
+    spar = [MV(JUN, ['turn_up', 'wait 8']), SE('Cries/PETILIL'), MV(PET, [{'jump': [1, 0]}, {'jump': [-1, 0]}], wait=False),
+            P('JUNO', 'neutral', "Three weeks early... and the nectar's twice as sweet as last spring."),
+            BUBBLE(JUN, 3), {'wait': 8}, TURN(JUN, 'face_player'),
             P('JUNO', 'happy', 'Oh! Hullo! Another new circuit face—and you actually took the side road!'),
             N('Juno', "I'm Juno Hale. Botanical courier out of Elowen—mostly hauling seed-slips and arguing with weather charts."),
             S('pfm_set(:ch1_juno_met)'),             # Gossamer Wood (story_reboot_ch2.py) greets you as an old face
             P('JUNO', 'neutral', 'The orchards along Windfall Row are blooming way ahead of the frost calendar.'),
+            SE('Cries/PETILIL'), MV(PET, [{'jump': [0, 0]}, {'jump': [1, 0]}, {'jump': [0, 0]}, {'jump': [-1, 0]}, 'turn_down'], wait=False),
             N('Juno', "My Petilil's been bouncing off the baskets all morning."),
             P('JUNO', 'happy', 'Want a quick friendly spar before you head back to the coast? Great way to stretch your legs!'),
             CH(["Sure, let's battle!", 'Maybe later.'],
@@ -349,6 +365,7 @@ def windfall():
                  [N('Orchard Keeper', "That bruiser's been hogging our sap-row since sunrise!")])]
     return [ev('RB Juno', (58, 57), page([IF('pfm?(:ch1_juno_j0_done)', done, spar)], 'JUNO', 'down'),
                page(HIDE, cond={'var': ['STORY_CHAPTER', 2]})),
+            extra(PET[3:], (59, 57), 'Followers/PETILIL', 'down', None, {'var': ['STORY_CHAPTER', 2]}, hidden=False, step=True),
             ev('RB Orchard Heracross', (41, 24), page(hera, 'Followers/HERACROSS', 'left', step=True),
                page(HIDE, cond={'self': 'A'})),
             ev('RB Orchard Keeper', (44, 25), page(keeper, 'NPC 06', 'left'))]

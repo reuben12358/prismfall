@@ -4047,162 +4047,104 @@ tileset: 34
 raw: data/raw/103.npy
 events:
 - type: exit
-  at:
-  - 14
-  - 15
+  at: [14, 15]
   link: FL_LAB
 - type: event
   name: Professor Larch
   pages:
-  - commands:
-    - '\pf[LARCH,neutral]Larch: Customs first, child. Meridian gets cross if anyone skips the queue.'
+  - commands: ['\pf[LARCH,neutral]Larch: Customs first, child. Meridian gets cross if anyone skips the queue.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_PROFESSOR
-      dir: up
-    cond:
-      switch: LARCH_AT_TIDEWATCH
+    graphic: {sprite: trainer_PROFESSOR, dir: up}
+    cond: {switch: LARCH_AT_TIDEWATCH}
   - commands:
-    - 'A cluttered station: tide charts, brass instruments, a stove with a blackened kettle. Juno is at a bench, labeling
-      seed packets, back turned.'
-    - '\pf[LARCH,neutral,,Professor Larch]Larch: If that''s the kelp man, the answer is still yes, and I don''t care what
-      he''s offering.'
+    - 'A cluttered station: tide charts, brass instruments, a stove with a blackened kettle. Juno is at a bench, labeling seed packets, back turned.'
+    - '\pf[LARCH,neutral,,Professor Larch]Larch: If that''s the kelp man, the answer is still yes, and I don''t care what he''s offering.'
     - move:
         who: Professor Larch
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
-    - wait: 40
+    - {wait: 40}
     - '\pf[LARCH,shocked,,Professor Larch]Larch: ...Oh.'
     - '\pf[LARCH,neutral,,Professor Larch]Larch: You''ve got her chin. Give me the letter.'
     - You hand over Mum's letter. Larch reads it.
-    - wait: 90
+    - {wait: 90}
     - She folds it very carefully and puts it on the bench.
     - '\pf[LARCH,sad,,Professor Larch]Larch: Last winter. And nobody told me until you were already on a boat.'
     - '\pf[LARCH,neutral,,Professor Larch]Larch: Your mother was the bravest coward I ever knew. Sit.'
     - Larch pours two cups from the kettle. The liquid is dark green.
     - '\pf[LARCH,neutral,,Professor Larch]Larch: Drink. It''s disgusting.'
-    - choices:
-      - Drink it.
-      - Pretend to drink it.
-      - '...'
+    - choices: [Drink it., Pretend to drink it., '...']
       branches:
-      - - It tastes like a harbor at low tide. You keep it down. Barely.
-        - '\pf[LARCH,happy,,Professor Larch]Larch: Ha! Nobody finishes the first one. Ines didn''t.'
-      - - '\pf[LARCH,deadpan,,Professor Larch]Larch: I''ve watched forty people pretend. You''re the worst at it.'
-      - - '\pf[LARCH,deadpan,,Professor Larch]Larch: It doesn''t get better if you stare at it. I''ve tried.'
+      - [It tastes like a harbor at low tide. You keep it down. Barely., '\pf[LARCH,happy,,Professor Larch]Larch: Ha! Nobody finishes the first one. Ines didn''t.']
+      - ['\pf[LARCH,deadpan,,Professor Larch]Larch: I''ve watched forty people pretend. You''re the worst at it.']
+      - ['\pf[LARCH,deadpan,,Professor Larch]Larch: It doesn''t get better if you stare at it. I''ve tried.']
       cancel: 3
-    - '\pf[LARCH,neutral,,Professor Larch]Larch: She told you nothing, I take it. "Go to Imelda." That''s Ines. Hand me a
-      child and a mystery and die before I can shout at her.'
+    - '\pf[LARCH,neutral,,Professor Larch]Larch: She told you nothing, I take it. "Go to Imelda." That''s Ines. Hand me a child and a mystery and die before I can
+      shout at her.'
     - '\pf[LARCH,neutral,,Professor Larch]Larch: Did they scan you at the dock?'
-    - choices:
-      - Yes.
-      - It said NULL.
+    - choices: [Yes., It said NULL.]
       branches:
-      - - '\pf[LARCH,angry,anger,Professor Larch]Larch: She wrote ONE instruction about that. ...Not your fault. What did
-          it say?'
-      - - '\pf[LARCH,neutral,,Professor Larch]Larch: ...'
+      - ['\pf[LARCH,angry,anger,Professor Larch]Larch: She wrote ONE instruction about that. ...Not your fault. What did it say?']
+      - ['\pf[LARCH,neutral,,Professor Larch]Larch: ...']
       cancel: 0
     - '\pf[LARCH,neutral,,Professor Larch]Larch: Null. Right. Well. That''s that, then.'
     - move:
         who: Juno
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
     - A seed packet slides off the bench.
     - '\pf[JUNO,shocked,,Juno]Juno: Professor, is this— are they— is this the ferry person?!'
-    - '\pf[LARCH,deadpan,,Professor Larch]Larch: This is \PN. \PN, this is Juno Hale, my assistant. She''ll tell you about
-      larches now. I can''t stop her. Nobody can.'
-    - '\pf[JUNO,happy,,Juno]Juno: Did you know larches are the only conifers that drop their needles? Every winter they look
-      dead. They''re not!'
-    - '\pf[JUNO,happy,,Juno]Juno: They''re just letting go so they don''t snap. Professor says it''s the most sensible thing
-      a tree''s ever done.'
+    - '\pf[LARCH,deadpan,,Professor Larch]Larch: This is \PN. \PN, this is Juno Hale, my assistant. She''ll tell you about larches now. I can''t stop her. Nobody
+      can.'
+    - '\pf[JUNO,happy,,Juno]Juno: Did you know larches are the only conifers that drop their needles? Every winter they look dead. They''re not!'
+    - '\pf[JUNO,happy,,Juno]Juno: They''re just letting go so they don''t snap. Professor says it''s the most sensible thing a tree''s ever done.'
     - '\pf[LARCH,deadpan,,Professor Larch]Larch: I said it once. In 296.'
-    - '\pf[LARCH,neutral,,Professor Larch]Larch: Right. You can''t walk Velmora with empty pockets. Come through to the Sanctuary.
-      Both of you.'
+    - '\pf[LARCH,neutral,,Professor Larch]Larch: Right. You can''t walk Velmora with empty pockets. Come through to the Sanctuary. Both of you.'
     - move:
         who: Professor Larch
-        route:
-        - through_on
-        - right
-        - right
-        - right
-        - right
-        - right
-        - right
-        - through_off
-        - turn_down
+        route: [through_on, right, right, right, right, right, right, through_off, turn_down]
         wait: true
-    - script: pfm_quest_done(:mums_letter)
-    - script: pbSetSelfSwitch(%EV[Starter table]%, "A", true)
-    - selfswitch:
-      - A
-      - true
+    - {script: 'pfm_quest_done(:mums_letter)'}
+    - {script: 'pbSetSelfSwitch(%EV[Starter table]%, "A", true)'}
+    - selfswitch: [A, true]
     trigger: autorun
     move: fixed
-    graphic:
-      sprite: trainer_PROFESSOR
-      dir: up
-    cond:
-      switch: PRO_SCANNED_NULL
-  - commands:
-    - '\pf[LARCH,neutral]Larch: Through here. The Sanctuary. Pick a partner, I''ve got kelp boiling.'
+    graphic: {sprite: trainer_PROFESSOR, dir: up}
+    cond: {switch: PRO_SCANNED_NULL}
+  - commands: ['\pf[LARCH,neutral]Larch: Through here. The Sanctuary. Pick a partner, I''ve got kelp boiling.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_PROFESSOR
-      dir: down
-    cond:
-      self: A
-  - commands:
-    - '\pf[LARCH,neutral]Larch: Look after that one. And mind Kestrel. He bites, but only when he''s frightened.'
+    graphic: {sprite: trainer_PROFESSOR, dir: down}
+    cond: {self: A}
+  - commands: ['\pf[LARCH,neutral]Larch: Look after that one. And mind Kestrel. He bites, but only when he''s frightened.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_PROFESSOR
-      dir: down
-    cond:
-      switch: CH1_STARTER_GOT
-  - commands:
-    - '\pf[LARCH,neutral]Larch: Lecture One. I''m numbering them. Sit down before you fall down.'
+    graphic: {sprite: trainer_PROFESSOR, dir: down}
+    cond: {switch: CH1_STARTER_GOT}
+  - commands: ['\pf[LARCH,neutral]Larch: Lecture One. I''m numbering them. Sit down before you fall down.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_PROFESSOR
-      dir: down
-    cond:
-      switch: CH1_ORCHARD_DONE
-  at:
-  - 9
-  - 6
+    graphic: {sprite: trainer_PROFESSOR, dir: down}
+    cond: {switch: CH1_ORCHARD_DONE}
+  at: [9, 6]
 - type: event
   name: Juno
   pages:
-  - commands:
-    - '\pf[JUNO,happy]Juno: Seed packets! Every one labelled! Mostly correctly!'
+  - commands: ['\pf[JUNO,happy]Juno: Seed packets! Every one labelled! Mostly correctly!']
     trigger: action
     move: fixed
-    graphic:
-      sprite: JUNO
-      dir: up
-  - commands:
-    - '\pf[JUNO,happy]Juno: You''ve got a partner! I''ve got a partner! Everyone''s got a partner except the kettle!'
+    graphic: {sprite: JUNO, dir: up}
+  - commands: ['\pf[JUNO,happy]Juno: You''ve got a partner! I''ve got a partner! Everyone''s got a partner except the kettle!']
     trigger: action
     move: fixed
-    graphic:
-      sprite: JUNO
-      dir: down
-    cond:
-      switch: CH1_STARTER_GOT
+    graphic: {sprite: JUNO, dir: down}
+    cond: {switch: CH1_STARTER_GOT}
   - commands: []
     trigger: action
     move: fixed
-    cond:
-      switch: CH1_K1_DONE
-  at:
-  - 8
-  - 9
+    cond: {switch: CH1_K1_DONE}
+  at: [8, 9]
 - type: event
   name: Kestrel (loft)
   pages:
@@ -4213,77 +4155,56 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    cond:
-      switch: CH1_STARTER_GOT
-  at:
-  - 13
-  - 8
+    cond: {switch: CH1_STARTER_GOT}
+  at: [13, 8]
 - type: event
   name: Starter table
   pages:
-  - commands:
-    - Small Pokémon from every corner of the world, in pens and on perches. Better wait for the Professor.
+  - commands: ['Small Pokémon from every corner of the world, in pens and on perches. Better wait for the Professor.']
     trigger: action
     move: fixed
   - commands:
     - if: '!pfm?(:sanctuary_speech)'
       then:
-      - script: pfm_set(:sanctuary_speech)
+      - {script: 'pfm_set(:sanctuary_speech)'}
       - A glasshouse full of small Pokémon from every corner of the world, in pens and on perches.
-      - '\pf[LARCH,neutral,,Professor Larch]Larch: The Wayfarer Sanctuary. Twenty years of colleagues abroad sending me Pokémon
-        that weren''t born here, so I could watch how the Imprints take hold of them.'
-      - '\pf[LARCH,neutral,,Professor Larch]Larch: They all pick up a tint in a few weeks. Every one. I''ve never had one
-        that didn''t.'
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: The Wayfarer Sanctuary. Twenty years of colleagues abroad sending me Pokémon that weren''t born here, so I could
+        watch how the Imprints take hold of them.'
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: They all pick up a tint in a few weeks. Every one. I''ve never had one that didn''t.'
       - '\pf[LARCH,neutral,dots,Professor Larch]Larch: ...Never had one.'
-      - '\pf[LARCH,neutral,,Professor Larch]Larch: Pick a partner. Any of them. Take your time, it''s the only decision today
-        I trust you with.'
-    - script: "gens = (1..9).to_a\ng = pbMessage(_INTL(\"Which region's partners?\"), gens.map { |n| _INTL(\"Generation {1}\"\
-        , n) }, -1)\nif g >= 0\n  gen = gens[g]\n  lines = (0..2).map { |s| Prismfall::Rival.line(gen, s) }\n  names = lines.each_with_index.map\
-        \ { |l, i| [_INTL(\"Grass: \"), _INTL(\"Fire: \"), _INTL(\"Water: \")][i] + GameData::Species.get(l[0]).name }\n \
-        \ s = pbMessage(_INTL(\"Pick a partner.\"), names + [_INTL(\"Back\")], 3)\n  if s >= 0 && s < 3 && pbAddPokemon(lines[s][0],\
-        \ 5)\n    Prismfall.record_starter($player.party[-1], gen: gen, slot: s)\n    pfm_set(:starter_picked)\n  end\nend\n"
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Pick a partner. Any of them. Take your time, it''s the only decision today I trust you with.'
+    - {script: "gens = (1..9).to_a\ng = pbMessage(_INTL(\"Which region's partners?\"), gens.map { |n| _INTL(\"Generation {1}\", n) }, -1)\nif g >= 0\n  gen = gens[g]\n\
+        \  lines = (0..2).map { |s| Prismfall::Rival.line(gen, s) }\n  names = lines.each_with_index.map { |l, i| [_INTL(\"Grass: \"), _INTL(\"Fire: \"), _INTL(\"\
+        Water: \")][i] + GameData::Species.get(l[0]).name }\n  s = pbMessage(_INTL(\"Pick a partner.\"), names + [_INTL(\"Back\")], 3)\n  if s >= 0 && s < 3 && pbAddPokemon(lines[s][0],\
+        \ 5)\n    Prismfall.record_starter($player.party[-1], gen: gen, slot: s)\n    pfm_set(:starter_picked)\n  end\nend\n"}
     - if: '!pfm?(:starter_picked)'
       then:
       - '\pf[LARCH,neutral,,Professor Larch]Larch: Take your time. They''re not going anywhere. Most of them can''t.'
-      - exit: true
+      - {exit: true}
     - '\pf[LARCH,happy,,Professor Larch]Larch: Good. It liked you before you chose it. I was watching.'
-    - script: $player.has_pokedex = true
+    - {script: $player.has_pokedex = true}
     - \me[Key item get]\PN received the Pokédex!
     - Fitted with a Meridian Imprint Reader. Larch has put tape over half of it.
-    - script: pfm_item(:POKEBALL, 10)
-    - '\pf[LARCH,neutral,,Professor Larch]Larch: And ten Poké Balls. Fill out a full team of six in the tall grass north of
-      the lane whenever you''re ready.'
+    - {script: 'pfm_item(:POKEBALL, 10)'}
+    - '\pf[LARCH,neutral,,Professor Larch]Larch: And ten Poké Balls. Fill out a full team of six in the tall grass north of the lane whenever you''re ready.'
     - '\pf[JUNO,happy,,Juno]Juno: Oh, I don''t need one from the table — I brought my own partner from Uncle Rowan''s garden!'
     - move:
         who: Juno
-        route:
-        - right
-        - right
-        - turn_up
-        - wait 10
-        - face_player
+        route: [right, right, turn_up, wait 10, face_player]
         wait: true
-    - '\pf[JUNO,happy,,Juno]Juno: Meet Sweetpea! She''s a Level 5 Bounsweet, and she''s been bouncing in her Poké Ball all
-      morning!'
+    - '\pf[JUNO,happy,,Juno]Juno: Meet Sweetpea! She''s a Level 5 Bounsweet, and she''s been bouncing in her Poké Ball all morning!'
     - '\pf[JUNO,happy,,Juno]Juno: Come on, \PN — let''s give your new partner its very first battle right here!'
     - if: setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 0)
-      then:
-      - '\pf[JUNO,happy,,Juno]Juno: Whoa, you two clicked right away! Sweetpea''s already grinning — she loves a tough match!'
-      else:
-      - '\pf[JUNO,happy,,Juno]Juno: Hehe, Sweetpea''s been practicing in the greenhouse all month! Don''t worry, your partner
-        fought great!'
-    - heal: true
-    - se: Player fall
+      then: ['\pf[JUNO,happy,,Juno]Juno: Whoa, you two clicked right away! Sweetpea''s already grinning — she loves a tough match!']
+      else: ['\pf[JUNO,happy,,Juno]Juno: Hehe, Sweetpea''s been practicing in the greenhouse all month! Don''t worry, your partner fought great!']
+    - {heal: true}
+    - {se: Player fall}
     - A crash from the loft. Hay falls.
     - move:
         who: Kestrel (loft)
         route:
-        - graphic:
-          - trainer_RIVAL1
-          - 0
-          - 2
-          - 0
-        - opacity: 255
+        - graphic: [trainer_RIVAL1, 0, 2, 0]
+        - {opacity: 255}
         - through_on
         - down
         - down
@@ -4291,71 +4212,43 @@ events:
         wait: true
     - '\pf[LARCH,angry,shock,Professor Larch]Larch: Kestrel Vane. How long have you been sleeping in my hayloft?'
     - '\pf[KESTREL,deadpan,,Kestrel (loft)]Kestrel: Since Gran changed the lighthouse lock. So, Tuesday.'
-    - '\pf[KESTREL,neutral,,Kestrel (loft)]Kestrel: You''re handing out partners to ferry tourists now? I''ve asked you for
-      one for two years.'
+    - '\pf[KESTREL,neutral,,Kestrel (loft)]Kestrel: You''re handing out partners to ferry tourists now? I''ve asked you for one for two years.'
     - '\pf[LARCH,neutral,,Professor Larch]Larch: You asked me twice, and both times you''d just set something on fire.'
-    - '\pf[KESTREL,smug,,Kestrel (loft)]Kestrel: One of those was an accident. And while you were stalling, I caught and trained
-      five of my own up on the cliffs.'
+    - '\pf[KESTREL,smug,,Kestrel (loft)]Kestrel: One of those was an accident. And while you were stalling, I caught and trained five of my own up on the cliffs.'
     - move:
         who: Kestrel (loft)
-        route:
-        - down
-        - right
-        - turn_up
+        route: [down, right, turn_up]
         wait: true
-    - script: 'sp = GameData::Species.get(Prismfall::Rival.rival_starter_species(:KESTREL)).name
+    - {script: 'sp = GameData::Species.get(Prismfall::Rival.rival_starter_species(:KESTREL)).name
 
-        pbMessage("\\pf[KESTREL,smug,,Kestrel (loft)]Kestrel: " + _INTL("This one. {1}. That makes six.", sp))'
+        pbMessage("\\pf[KESTREL,smug,,Kestrel (loft)]Kestrel: " + _INTL("This one. {1}. That makes six.", sp))'}
     - '\pf[JUNO,angry,,Juno]Juno: You only picked that because it beats theirs!'
     - '\pf[KESTREL,deadpan,,Kestrel (loft)]Kestrel: Yes. Fair fights are for people who can afford to lose.'
-    - anim:
-      - Professor Larch
-      - 3
-    - wait: 30
+    - anim: [Professor Larch, 3]
+    - {wait: 30}
     - '\pf[LARCH,sad,dots,Professor Larch]Larch: ...Take it. Your mother would''ve done the same thing, with the same face.'
     - '\pf[KESTREL,angry,anger,Kestrel (loft)]Kestrel: Don''t talk about her.'
     - move:
         who: Kestrel (loft)
-        route:
-        - through_on
-        - down
-        - down
-        - down
-        - left
-        - left
-        - left
-        - left
-        - left
-        - left
-        - left
-        - down
-        - down
-        - turn_up
+        route: [through_on, down, down, down, left, left, left, left, left, left, left, down, down, turn_up]
         wait: true
-    - '\pf[KESTREL,neutral,,Kestrel (loft)]Kestrel: Ferry kid. I''m going to drill this one up to speed with the rest of my
-      team. Meet me outside when you think you can handle six at Level 20.'
+    - '\pf[KESTREL,neutral,,Kestrel (loft)]Kestrel: Ferry kid. I''m going to drill this one up to speed with the rest of my team. Meet me outside when you think you
+      can handle six at Level 20.'
     - move:
         who: Kestrel (loft)
         route:
         - down
-        - opacity: 0
+        - {opacity: 0}
         wait: true
-    - switch:
-      - CH1_STARTER_GOT
-      - true
+    - switch: [CH1_STARTER_GOT, true]
     trigger: action
     move: fixed
-    cond:
-      self: A
-  - commands:
-    - The pens are quieter now. One of the little ones keeps looking at the door.
+    cond: {self: A}
+  - commands: [The pens are quieter now. One of the little ones keeps looking at the door.]
     trigger: action
     move: fixed
-    cond:
-      switch: CH1_STARTER_GOT
-  at:
-  - 20
-  - 10
+    cond: {switch: CH1_STARTER_GOT}
+  at: [20, 10]
 - type: event
   name: Rowan Ashby
   pages:
@@ -4366,153 +4259,300 @@ events:
     - if: '!pfm?(:rowan_met)'
       then:
       - A tall, weathered man is sorting seed trays. Soil under his nails. A small, sickly Phantump sits on his shoulder.
-      - '\pf[JUNO,happy,,Juno (station)]Juno: Uncle Rowan! This is \PN! They came on the ferry and they beat Kestrel — or
-        nearly — and we''re a team now!'
-      - '\pf[ROWAN,happy,,Rowan Ashby]Rowan: Are you, now. Rowan Ashby. I keep the garden at Verdance, and this one''s aunt
-        kept me.'
-      - '\pf[ROWAN,neutral,,Rowan Ashby]Rowan: I came down for seed stock. And to check on the Professor''s tea plants. They''re
-        thriving. I can''t account for it.'
+      - '\pf[JUNO,happy,,Juno (station)]Juno: Uncle Rowan! This is \PN! They came on the ferry and they beat Kestrel — or nearly — and we''re a team now!'
+      - '\pf[ROWAN,happy,,Rowan Ashby]Rowan: Are you, now. Rowan Ashby. I keep the garden at Verdance, and this one''s aunt kept me.'
+      - '\pf[ROWAN,neutral,,Rowan Ashby]Rowan: I came down for seed stock. And to check on the Professor''s tea plants. They''re thriving. I can''t account for it.'
       - '\pf[LARCH,deadpan,,Professor Larch]Larch: Spite.'
-      - '\pf[ROWAN,neutral,,Rowan Ashby]Rowan: This is a Phantump. I found it up past Briarwick, in a wood that''s gone to
-        glass. It was sitting in a glass tree, crying.'
+      - '\pf[ROWAN,neutral,,Rowan Ashby]Rowan: This is a Phantump. I found it up past Briarwick, in a wood that''s gone to glass. It was sitting in a glass tree,
+        crying.'
       - '\pf[ROWAN,sad,,Rowan Ashby]Rowan: Its tree couldn''t die properly, you see. So it couldn''t either.'
       - '\pf[JUNO,sad,,Juno (station)]Juno: That''s so sad...'
-      - '\pf[ROWAN,neutral,,Rowan Ashby]Rowan: It''s not sad that things die, Juno. Everything that grows must be allowed
-        to. That''s what makes room.'
+      - '\pf[ROWAN,neutral,,Rowan Ashby]Rowan: It''s not sad that things die, Juno. Everything that grows must be allowed to. That''s what makes room.'
       - '\pf[ROWAN,neutral,,Rowan Ashby]Rowan: What''s sad is when they''re not let.'
       - The Phantump drifts off his shoulder and hovers in front of you. It stops shivering.
       - '\pf[ROWAN,shocked,,Rowan Ashby]Rowan: ...Well. It hasn''t gone near anyone but me in a month.'
       - '\pf[ROWAN,neutral,,Rowan Ashby]Rowan: She''d have liked you.'
-      - choices:
-        - Who?
-        - '...'
+      - choices: ['Who?', '...']
         branches:
-        - - '\pf[ROWAN,sad,,Rowan Ashby]Rowan: My wife. Elin. ...She''s still in the garden. Come and see it someday.'
-        - - '\pf[ROWAN,neutral,,Rowan Ashby]Rowan: Hm. You''re a good listener. It''s rarer than badges.'
+        - ['\pf[ROWAN,sad,,Rowan Ashby]Rowan: My wife. Elin. ...She''s still in the garden. Come and see it someday.']
+        - ['\pf[ROWAN,neutral,,Rowan Ashby]Rowan: Hm. You''re a good listener. It''s rarer than badges.']
         cancel: 2
-      - script: pfm_item(:MIRACLESEED, 1)
+      - {script: 'pfm_item(:MIRACLESEED, 1)'}
       - From the Warden of Verdance's own stock.
-      - script: pfm_set(:rowan_met)
-      else:
-      - '\pf[ROWAN,neutral]Rowan: The gate at the dock gave me green, same as every year. Twenty-four years of green. A man
-        could get tired of a color.'
+      - {script: 'pfm_set(:rowan_met)'}
+      else: ['\pf[ROWAN,neutral]Rowan: The gate at the dock gave me green, same as every year. Twenty-four years of green. A man could get tired of a color.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_POKEMONRANGER_M
-      dir: right
-    cond:
-      switch: CH1_K1_DONE
-  at:
-  - 17
-  - 10
+    graphic: {sprite: trainer_POKEMONRANGER_M, dir: right}
+    cond: {switch: CH1_K1_DONE}
+  at: [17, 10]
 - type: event
   name: Juno (station)
   pages:
   - commands: []
     trigger: action
     move: fixed
-  - commands:
-    - '\pf[JUNO,happy]Juno: Uncle Rowan says the Phantump likes you. It only likes him and compost.'
+  - commands: ['\pf[JUNO,happy]Juno: Uncle Rowan says the Phantump likes you. It only likes him and compost.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: JUNO
-      dir: left
-    cond:
-      switch: CH1_K1_DONE
+    graphic: {sprite: JUNO, dir: left}
+    cond: {switch: CH1_K1_DONE}
   - commands: []
     trigger: action
     move: fixed
-    cond:
-      switch: CH1_ORCHARD_DONE
-  at:
-  - 19
-  - 11
+    cond: {switch: CH1_ORCHARD_DONE}
+  at: [19, 11]
 - type: sign
   name: Station bookshelf
   post: false
   text: '"Field safety, rule one, underlined three times: NEVER TAKE A TINTED PERSON PAST A VEIL."'
-  at:
-  - 4
-  - 5
+  at: [4, 5]
 - type: sign
   name: Imprint scanner
   post: false
   text: 'An Imprint scanner hums quietly. Its last reading: NULL.'
-  at:
-  - 12
-  - 5
+  at: [12, 5]
 - type: sign
   name: Kettle
   post: false
   text: A blackened kettle. Something dark green is stewing in it. It smells like low tide, on purpose.
-  at:
-  - 14
-  - 5
+  at: [14, 5]
 - type: event
   name: RB Professor Larch
-  at:
-  - 18
-  - 10
+  at: [18, 10]
   pages:
   - commands:
     - if: $game_variables[150] == 2
       then:
+      - move:
+          who: RB Professor Larch
+          route: [turn_right, wait 10]
+          wait: true
+      - anim: [RB Professor Larch, 3]
+      - {wait: 10}
+      - move:
+          who: RB Professor Larch
+          route: [face_player]
+          wait: true
       - '\pf[LARCH,happy]Prof. Larch: Ah—there''s our ferry arrival! Come in, come in. Mind the wet boots on the kelp samples.'
       - 'Prof. Larch: Imelda Larch. I run the coastal field station here and handle rookie circuit kits.'
       - '\pf[LARCH,neutral]Prof. Larch: Velmora''s seven kingdoms haven''t hosted a Festival of Champions in ten years.'
       - 'Prof. Larch: Eighteen Wardens, eighteen very different ways of raising Pokémon.'
+      - move:
+          who: RB Professor Larch
+          route: [turn_left]
+          wait: true
       - 'Prof. Larch: And right now, the whole coast is waking up early—spring blooms three weeks off schedule.'
+      - move:
+          who: RB Professor Larch
+          route: [face_player]
+          wait: true
       - '\pf[LARCH,happy]Prof. Larch: Which is a headache for my notebooks, and a wonderful year to walk the road!'
       - 'Prof. Larch: Step up to the table, \PN. Your first partner''s waiting.'
-      - script: "gens = (1..9).to_a\ng = pbMessage(_INTL(\"Which region's partners?\"), gens.map { |n| _INTL(\"Generation\
-          \ {1}\", n) }, -1)\nif g >= 0\n  gen = gens[g]\n  lines = (0..2).map { |s| Prismfall::Rival.line(gen, s) }\n  names\
-          \ = lines.each_with_index.map { |l, i| [_INTL(\"Grass: \"), _INTL(\"Fire: \"), _INTL(\"Water: \")][i] + GameData::Species.get(l[0]).name\
-          \ }\n  s = pbMessage(_INTL(\"Pick a partner.\"), names + [_INTL(\"Back\")], 3)\n  if s >= 0 && s < 3 && pbAddPokemon(lines[s][0],\
-          \ 5)\n    Prismfall.record_starter($player.party[-1], gen: gen, slot: s)\n    pfm_set(:starter_picked)\n  end\n\
-          end\n"
+      - move:
+          who: RB Professor Larch
+          route: [through_on, up 2, right, turn_down]
+          wait: true
+      - {script: '# walk 19 11 up y
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (py - 11).abs.times { r.push((py > 11) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          (px - 19).abs.times { r.push((px > 19) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: GUI storage put down}
+      - move:
+          who: RB Partner ball 1 (Station)
+          route:
+          - {opacity: 255}
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Partner ball 2 (Station)
+          route:
+          - {opacity: 255}
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Partner ball 3 (Station)
+          route:
+          - {opacity: 255}
+          - jump: [0, 0]
+          wait: false
+      - {wait: 14}
+      - {script: "gens = (1..9).to_a\ng = pbMessage(_INTL(\"Which region's partners?\"), gens.map { |n| _INTL(\"Generation {1}\", n) }, -1)\nif g >= 0\n  gen = gens[g]\n\
+          \  lines = (0..2).map { |s| Prismfall::Rival.line(gen, s) }\n  names = lines.each_with_index.map { |l, i| [_INTL(\"Grass: \"), _INTL(\"Fire: \"), _INTL(\"\
+          Water: \")][i] + GameData::Species.get(l[0]).name }\n  s = pbMessage(_INTL(\"Pick a partner.\"), names + [_INTL(\"Back\")], 3)\n  if s >= 0 && s < 3 &&\
+          \ pbAddPokemon(lines[s][0], 5)\n    Prismfall.record_starter($player.party[-1], gen: gen, slot: s)\n    pfm_set(:starter_picked)\n  end\nend\n"}
       - if: '!pfm?(:starter_picked)'
         then:
         - 'Prof. Larch: Take your time. They''re not going anywhere.'
-        - exit: true
+        - move:
+            who: RB Partner ball 1 (Station)
+            route:
+            - {opacity: 190}
+            - wait 1
+            - {opacity: 120}
+            - wait 1
+            - {opacity: 50}
+            - wait 1
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Partner ball 2 (Station)
+            route:
+            - {opacity: 190}
+            - wait 1
+            - {opacity: 120}
+            - wait 1
+            - {opacity: 50}
+            - wait 1
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Partner ball 3 (Station)
+            route:
+            - {opacity: 190}
+            - wait 1
+            - {opacity: 120}
+            - wait 1
+            - {opacity: 50}
+            - wait 1
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Professor Larch
+            route: [through_on, left, down 2, face_player]
+            wait: true
+        - {exit: true}
+      - {se: GUI storage pick up}
+      - move:
+          who: RB Partner ball 1 (Station)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: true
       - '\pf[LARCH,happy]Prof. Larch: Good eye. Look how steady they are already—that one''s going to keep up with you.'
       - 'Prof. Larch: Take these before you bolt out the door: five Poké Balls and a fresh Pokédex.'
-      - script: $player.has_pokedex = true
+      - {script: $player.has_pokedex = true}
       - \me[Key item get]\PN received the Pokédex!
-      - script: pbReceiveItem(:POKEBALL, 5)
+      - {script: 'pbReceiveItem(:POKEBALL, 5)'}
       - 'Prof. Larch: And clip this League Exp. All to your strap—your whole team learns together on Velmora''s roads.'
-      - script: $player.has_exp_all = true
+      - {script: $player.has_exp_all = true}
       - \me[Key item get]\PN activated the Exp. All! The whole party shares Exp. Points now!
-      - '\pf[LARCH,neutral]Prof. Larch: Saltmere''s Playhouse is your first stop north up the Strand Road—Gym One, Dorian
-        Pell.'
+      - move:
+          who: RB Partner ball 2 (Station)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Partner ball 3 (Station)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Professor Larch
+          route: [through_on, left, down 2, face_player]
+          wait: true
+      - move:
+          who: player
+          route: [turn_left]
+          wait: true
+      - '\pf[LARCH,neutral]Prof. Larch: Saltmere''s Playhouse is your first stop north up the Strand Road—Gym One, Dorian Pell.'
       - 'Prof. Larch: Careful down on the pier before you leave; Reid''s been pacing the planks since dawn.'
       - '\pf[LARCH,happy]Prof. Larch: Try not to let him talk your ear off. Good luck out there, \PN!'
-      - switch:
-        - CH1_STARTER_GOT
-        - true
-      - var:
-        - RB_CH1_STEP
-        - 3
-      else:
-      - '\pf[LARCH,neutral]Prof. Larch: Saltmere''s Playhouse is your first stop north up the Strand Road—Gym One, Dorian
-        Pell.'
+      - switch: [CH1_STARTER_GOT, true]
+      - var: [RB_CH1_STEP, 3]
+      else: ['\pf[LARCH,neutral]Prof. Larch: Saltmere''s Playhouse is your first stop north up the Strand Road—Gym One, Dorian Pell.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_PROFESSOR
-      dir: down
-  - commands:
-    - '\pf[LARCH,neutral]Prof. Larch: Saltmere''s Playhouse is your first stop north up the Strand Road—Gym One, Dorian Pell.'
+    graphic: {sprite: trainer_PROFESSOR, dir: down}
+  - commands: ['\pf[LARCH,neutral]Prof. Larch: Saltmere''s Playhouse is your first stop north up the Strand Road—Gym One, Dorian Pell.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_PROFESSOR
-      dir: down
+    graphic: {sprite: trainer_PROFESSOR, dir: down}
     cond:
-      var:
-      - RB_CH1_STEP
-      - 3
+      var: [RB_CH1_STEP, 3]
+  story: reboot_ch1
+- type: event
+  name: RB Partner ball 1 (Station)
+  at: [19, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object ball, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH1_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH1_STEP, 3]
+  story: reboot_ch1
+- type: event
+  name: RB Partner ball 2 (Station)
+  at: [20, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object ball, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH1_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH1_STEP, 3]
+  story: reboot_ch1
+- type: event
+  name: RB Partner ball 3 (Station)
+  at: [19, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object ball, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH1_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH1_STEP, 3]
   story: reboot_ch1
 ---
 id: 104

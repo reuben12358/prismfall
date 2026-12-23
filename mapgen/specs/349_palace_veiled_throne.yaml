@@ -697,7 +697,51 @@ events:
             - '\pf[ORIN,shocked]Director Orin: ...No. That isn''t mercy, and it isn''t order. You don''t want to save them OR rebuild the Jewel.'
             - '\pf[ORIN,angry]Director Orin: You''re shattering both of our hands... because you want the throne for yourself!'
             - '\pf[MILA,panic]Mila: \PN—STOP! Look at me—drop the Plate! That''s NOT the trainer I walked out of Frostwick with!'
+            - {se: Earth4}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(6, 11, 20) : $game_screen.start_shake(6, 11, 20)'}
+            - move:
+                who: RB Mila (Throne)
+                route:
+                - through_on
+                - {speed: 5}
+                - right 2
+                - up 2
+                - turn_up
+                wait: true
             - '\pf[MILA,panic]Mila: Harlan, give me your hand! I''ve got you! MOVE!'
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Mila (Throne)
+                route: [dir_fix_on, down, dir_fix_off]
+                wait: false
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, turn_right]
+                wait: true
+            - {waitmove: true}
             - '\pf[HARLAN,angry]Harlan: ...Hear me, \PN. Every Warden, every rival, and even Orin himself will stand in your path from tonight on.'
             - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
           - - move:
@@ -1712,7 +1756,51 @@ events:
             - '\pf[ORIN,shocked]Director Orin: ...No. That isn''t mercy, and it isn''t order. You don''t want to save them OR rebuild the Jewel.'
             - '\pf[ORIN,angry]Director Orin: You''re shattering both of our hands... because you want the throne for yourself!'
             - '\pf[MILA,panic]Mila: \PN—STOP! Look at me—drop the Plate! That''s NOT the trainer I walked out of Frostwick with!'
+            - {se: Earth4}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(6, 11, 20) : $game_screen.start_shake(6, 11, 20)'}
+            - move:
+                who: RB Mila (Throne)
+                route:
+                - through_on
+                - {speed: 5}
+                - right 2
+                - up 2
+                - turn_up
+                wait: true
             - '\pf[MILA,panic]Mila: Harlan, give me your hand! I''ve got you! MOVE!'
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Mila (Throne)
+                route: [dir_fix_on, down, dir_fix_off]
+                wait: false
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, turn_right]
+                wait: true
+            - {waitmove: true}
             - '\pf[HARLAN,angry]Harlan: ...Hear me, \PN. Every Warden, every rival, and even Orin himself will stand in your path from tonight on.'
             - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
           - - move:
@@ -2708,7 +2796,51 @@ events:
             - '\pf[ORIN,shocked]Director Orin: ...No. That isn''t mercy, and it isn''t order. You don''t want to save them OR rebuild the Jewel.'
             - '\pf[ORIN,angry]Director Orin: You''re shattering both of our hands... because you want the throne for yourself!'
             - '\pf[MILA,panic]Mila: \PN—STOP! Look at me—drop the Plate! That''s NOT the trainer I walked out of Frostwick with!'
+            - {se: Earth4}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(6, 11, 20) : $game_screen.start_shake(6, 11, 20)'}
+            - move:
+                who: RB Mila (Throne)
+                route:
+                - through_on
+                - {speed: 5}
+                - right 2
+                - up 2
+                - turn_up
+                wait: true
             - '\pf[MILA,panic]Mila: Harlan, give me your hand! I''ve got you! MOVE!'
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Mila (Throne)
+                route: [dir_fix_on, down, dir_fix_off]
+                wait: false
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, turn_right]
+                wait: true
+            - {waitmove: true}
             - '\pf[HARLAN,angry]Harlan: ...Hear me, \PN. Every Warden, every rival, and even Orin himself will stand in your path from tonight on.'
             - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
           - - move:
@@ -3705,7 +3837,51 @@ events:
             - '\pf[ORIN,shocked]Director Orin: ...No. That isn''t mercy, and it isn''t order. You don''t want to save them OR rebuild the Jewel.'
             - '\pf[ORIN,angry]Director Orin: You''re shattering both of our hands... because you want the throne for yourself!'
             - '\pf[MILA,panic]Mila: \PN—STOP! Look at me—drop the Plate! That''s NOT the trainer I walked out of Frostwick with!'
+            - {se: Earth4}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(6, 11, 20) : $game_screen.start_shake(6, 11, 20)'}
+            - move:
+                who: RB Mila (Throne)
+                route:
+                - through_on
+                - {speed: 5}
+                - right 2
+                - up 2
+                - turn_up
+                wait: true
             - '\pf[MILA,panic]Mila: Harlan, give me your hand! I''ve got you! MOVE!'
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Mila (Throne)
+                route: [dir_fix_on, down, dir_fix_off]
+                wait: false
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, turn_right]
+                wait: true
+            - {waitmove: true}
             - '\pf[HARLAN,angry]Harlan: ...Hear me, \PN. Every Warden, every rival, and even Orin himself will stand in your path from tonight on.'
             - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
           - - move:
@@ -4702,7 +4878,51 @@ events:
             - '\pf[ORIN,shocked]Director Orin: ...No. That isn''t mercy, and it isn''t order. You don''t want to save them OR rebuild the Jewel.'
             - '\pf[ORIN,angry]Director Orin: You''re shattering both of our hands... because you want the throne for yourself!'
             - '\pf[MILA,panic]Mila: \PN—STOP! Look at me—drop the Plate! That''s NOT the trainer I walked out of Frostwick with!'
+            - {se: Earth4}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(6, 11, 20) : $game_screen.start_shake(6, 11, 20)'}
+            - move:
+                who: RB Mila (Throne)
+                route:
+                - through_on
+                - {speed: 5}
+                - right 2
+                - up 2
+                - turn_up
+                wait: true
             - '\pf[MILA,panic]Mila: Harlan, give me your hand! I''ve got you! MOVE!'
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Mila (Throne)
+                route: [dir_fix_on, down, dir_fix_off]
+                wait: false
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, turn_right]
+                wait: true
+            - {waitmove: true}
             - '\pf[HARLAN,angry]Harlan: ...Hear me, \PN. Every Warden, every rival, and even Orin himself will stand in your path from tonight on.'
             - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
           - - move:

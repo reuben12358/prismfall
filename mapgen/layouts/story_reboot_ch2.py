@@ -29,6 +29,7 @@ import yaml
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import storylayer as SL
 from story_reboot_ch1 import P, N, S, IF, CH, MV, SE, HIDE, BACK, page, ev, strips, NAMES
+from story_reboot_ch13 import SHAKE, BUBBLE, TURN, WALK, extra      # the stage business
 
 TAG = 'reboot_ch2'
 STEP = 'RB_CH2_STEP'
@@ -124,10 +125,15 @@ MET_JUNO = 'pfm?(:ch1_juno_met) || pfm?(:ch1_juno_j0_done)'     # Juno's optiona
 
 
 def wood():
-    intro = [P('TAMSIN', 'sad', "Easy now, little ones... north through the high boughs. Nobody's cutting your canopy."),
+    TAM, JUN, SEW = 'RB Tamsin', 'RB Juno', ['RB Loose brood %d (Clearing)' % i for i in (1, 2, 3)]
+    intro = [*WALK(31, 35, 'up', first='x'), TURN(TAM, 'up', wait=False), TURN(JUN, 'right', wait=False), SE('Cries/SEWADDLE'),
+             *[MV(n, ['through_on', 'wait %d' % (6 * i), {'opacity': 255}, {'jump': [0, 1]}, 'wait 6', 'turn_up'], wait=False) for i, n in enumerate(SEW)], {'waitmove': True},
+             *[MV(n, ['wait %d' % (5 * i), 'up 5', {'opacity': 0}], wait=False) for i, n in enumerate(SEW)],
+             P('TAMSIN', 'sad', "Easy now, little ones... north through the high boughs. Nobody's cutting your canopy."),
              P('JUNO', 'neutral', "Tamsin, listen to this root-bark—it's humming!"),
+             SE('Anim/Earth1'), SHAKE(1, 3, 40), TURN(TAM, 'right'), {'wait': 10}, TURN(JUN, 'left'),
              N('Juno', "Same faint tremor my aunt's notes logged off Saltmere's tide-charts last month."),
-             S('pfm_face("RB Tamsin", :player) rescue nil'),
+             BUBBLE(TAM, 3), {'wait': 8}, S('pfm_face("RB Tamsin", :player) rescue nil'),
              P('TAMSIN', 'neutral', 'Oh—a circuit challenger. Mind your footing; my silk-moth colonies are bolting out of the '
                                     'south grove.'),
              S('pfm_face("RB Juno", :player) rescue nil'),
@@ -186,7 +192,7 @@ def wood():
                                                                     'JUNO', 'left'), page(HIDE, cond=AT(1))),
              ev('RB Tessa tracks the hum', (14, 9), page([], through=True),
                 page(hum, cond=AT(3), trigger='autorun', through=True), page(HIDE, cond={'self': 'A'}))]
-            + nest + broods + cordon + [notice])
+            + nest + [extra(n[3:], at, 'Followers/SEWADDLE', 'up', None, AT(1), step=True) for n, at in zip(SEW, ((30, 31), (31, 30), (29, 31)))] + broods + cordon + [notice])
 
 
 # ---- 521: Windfall Row, the forest-road cordon (opens with Tamsin's all-clear) ---------------------------------------

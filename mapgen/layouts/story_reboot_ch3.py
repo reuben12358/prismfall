@@ -23,6 +23,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import storylayer as SL
 from story_reboot_ch1 import P, N, S, IF, CH, MV, SE, HIDE, BACK, page, ev, strips, NAMES
+from story_reboot_ch13 import BUBBLE, TURN, WALK, extra      # the stage business
 from story_reboot_ch2 import clone
 
 TAG = 'reboot_ch3'
@@ -69,22 +70,29 @@ def frostwick():
 
 
 def waystation():
-    night = [{'tone': [0, 0, 0, 0, 16]}, {'wait': 16},
+    # the real room: you've come in at the bottom, Mila is in front of you, her gran is at the table and the bunks are along the west wall
+    MIL, GRAN_EV = 'RB Mila (waystation)', "Mila's Grandmother"
+    night = [{'tone': [0, 0, 0, 0, 16]}, {'wait': 16}, SE('Anim/Wind1'), MV(MIL, ['turn_down', {'jump': [0, 0]}]),
              P('MILA', 'happy', 'Ha! Caught another live one, Gran! Circuit badge clip and everything—still walking upright!'),
              N(GRAN, 'Sit down by the stove before you melt onto my floor, child. Here—drink while it\'s hot.'),
+             MV(MIL, ['through_on', 'right 2', 'up', 'turn_left']), *WALK(10, 10, 'up', first='x'), TURN(GRAN_EV, 'face_player'), SE('GUI storage put down'), {'wait': 8}, TURN('player', 'right'),
              P('MILA', 'neutral', "I'm Mila. Gran and I keep the Hoar Road waystation open whenever the sky loses its mind."),
              N('Mila', "Which shouldn't happen in spring! Ice like this belongs on Whalebone Road, not Spinners' Rise."),
              N(GRAN, "Third freak squall since the thaw started. And Crownhaven cut our salt-cart budget last autumn anyway."),
+             MV(MIL, ['turn_up', {'jump': [0, 0]}]),
              P('MILA', 'angry', '"Low traffic volume," their letter said! Easy to say from a heated glass tower!'),
+             {'wait': 6}, TURN(MIL, 'face_player'),
              P('MILA', 'neutral', "Sorry—didn't mean to shout your boots dry. What's your name, traveller?"),
              P('MILA', 'happy', "\\PN! Good name. Look, Rimewood Path's socked in solid till sunrise—bunk's free tonight."),
              N('Mila', "Rest your team by the fire. Soon as the wind drops at dawn, I've gotta check the ridge trail above town."),
+             SE('Anim/Wind1'), TURN(MIL, 'up'), {'wait': 8},
              N('Mila', "Heard a wild herd calling on the ledges before the hail—can't leave 'em boxed in by snowdrifts."),
+             TURN(MIL, 'face_player'),
              CH(["I'll come with you at dawn.", 'Are you heading for Ebbmouth too?'],
-                [[P('MILA', 'happy', 'Yeah?! Now you\'re talking! Two trainers clear a ridge drift twice as fast as one!')],
+                [[MV(MIL, [{'jump': [0, 0]}]), P('MILA', 'happy', 'Yeah?! Now you\'re talking! Two trainers clear a ridge drift twice as fast as one!')],
                  [P('MILA', 'neutral', 'Maybe further than Ebbmouth, honestly. Been thinking about it all winter.')]], cancel=0),
              {'tone': [-255, -255, -255, 0, 30]}, {'wait': 40},
-             SE('Heal'), {'heal': True},
+             SE('Heal'), {'heal': True}, S('$game_player.moveto(5, 9)'), TURN('player', 'right'),               # up, and out of the bunk
              SETV(1), {'selfswitch': ['A', True]},
              {'tone': [0, 0, 0, 0, 30]}, {'wait': 20}]
     bench = [IF('pfm?(:sq14_sled_pack_done)',

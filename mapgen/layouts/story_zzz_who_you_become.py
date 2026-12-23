@@ -125,21 +125,31 @@ def witness(name, at, sprite, d, start, until, lines, again, unless=RUIN):
 
 # ==== Chapter 2: the moths (130, the Loomhouse; Tessa has just come back from the shrine) ====================================
 def loomhouse():
+    # she can't stand still. (9,12), you below her; Tamsin is only there for the answer that sends for her
+    TES, TAM = 'RB Tessa (Loomhouse)', 'RB Tamsin (Loomhouse)'
+    off, back = MV(TES, ['left 2', 'turn_up']), MV(TES, ['right 2', 'face_player'])
     took_page = [
+        TURN(TES, 'face_player'),
         P('TESSA', 'sad', "I left them on."),
         N('Tessa', "The cages. I had the page in my hand, and I thought, if I touch those switches they'll know somebody's been. So I left them on."),
+        off,
         N('Tessa', "There's a name on it. I'm not saying whose till I'm sure. It's a big name."),
         N('Tessa', "There's twelve moths in there. I counted. I don't know why I counted."),
+        {'wait': 8}, back,
         P('TESSA', 'serious', "They're there till morning. If we go back now we can let them out. Then they'll pack up and run, and this page is all we'll ever have."),
         N('Tessa', "Or we leave it the one night. There's a cart coming at dawn. We follow it, and we find out where else they're doing this."),
     ]
     fought = [
+        TURN(TES, 'face_player'),
         P('TESSA', 'sad', "The cages went up. Both of them. I thought, good. And then I looked inside."),
+        off,
         N('Tessa', "There's twelve moths in there. The doors are wide open, and they won't come out. I tried. They just sit there."),
+        {'wait': 8}, back,
         P('TESSA', 'serious', "And Vex's lot are loading a cart. If we go now we can follow it, and we find out where else they're doing this."),
         N('Tessa', "Or we go back up and stay with the moths. We can't do both. I've been trying to make it both the whole way here."),
     ]
     ask = [
+        TURN(TES, 'up'), {'wait': 6}, TURN(TES, 'face_player'),
         P('TESSA', 'neutral', "Or it's Tamsin's wood. We could just tell Tamsin."),
         N('Tessa', "Say something, \\PN. I'm not good at this part."),
     ]
@@ -153,10 +163,12 @@ def loomhouse():
         N('Tessa', "So that's four more woods. And we know which four, because we waited."),
         P('TESSA', 'sad', "I went back up after. I stood there and held the doors for them. Seven flew."),
         N('Tessa', "The other five wouldn't. They can go any time they like. They just sit there.")]
-    tamsin = [S('pf_choose(:ch2_moths, :tamsin)')] + FADE + [SE('Door slide'), {'wait': 50}, SE('Cries/DUSTOX'), {'wait': 20}] + BACK_IN + [
+    tamsin = [S('pf_choose(:ch2_moths, :tamsin)')] + FADE + [SE('Door slide'), {'wait': 50}, SE('Cries/DUSTOX'), {'wait': 20}, MV(TAM, [{'opacity': 255}, 'turn_left'])] + BACK_IN + [
         P('TESSA', 'shocked', "She didn't ask us who. She didn't ask anything. She said sorry, and took the lamp, and went."),
+        TURN(TAM, 'face_player'), TURN(TES, 'right'),
         P('TAMSIN', 'sad', "Eleven. There were twelve. I'm sorry. I know all of them, so I know which one."),
         P('TAMSIN', 'neutral', "They saw me. The people with the cages. I said it was my wood. I've never said that to anybody before."),
+        MV(TAM, ['through_on', 'turn_up', 'up 5', {'opacity': 0}]), TURN(TES, 'face_player'),
         P('TESSA', 'neutral', "...I think that was right. I think it was right, and I think we've just got her into trouble.")]
     scene = [IF("$game_variables[151] == 4 && !Prismfall::Choices.get(:ch2_moths)",
                 [IF(chose('tessa_ch2', 'ambush'), fought, took_page)] + ask
@@ -167,6 +179,7 @@ def loomhouse():
     return [
         ev('RB Tessa (Loomhouse)', (9, 12), BLANK, page(scene, 'TESSA', 'down', cond={'var': ['RB_CH2_STEP', 4]}, trigger='autorun'),
            page([], cond={'self': 'A'})),
+        extra(TAM[3:], (10, 12), 'TAMSIN', 'down', {'var': ['RB_CH2_STEP', 4]}, {'var': ['RB_CH2_STEP', 5]}),
         ev('RB Moth (Loomhouse)', (6, 8), BLANK,
            page([IF(chose('ch2_moths', 'them'), [{'selfswitch': ['A', True]}])], cond={'var': ['RB_CH2_STEP', 5]}, trigger='parallel', through=True),
            page(moth, 'Followers/DUSTOX', 'down', cond={'var': ['RB_CH2_STEP', 5], 'self': 'A'}, step=True)),
@@ -529,7 +542,8 @@ def throne():
             if not (isinstance(c, dict) and c.get('if') == 'Prismfall::Tipping.tipped?'): continue
             pitch, over = c['then'][:-1], c['then'][-1]
             under = c['else'][-1]
-            take, kneel = Put().at('Every Warden, every rival, and even Orin himself', [P('MILA', 'panic', "Harlan, give me your hand! I've got you! MOVE!")], 'before')(over['branches'][1]), over['branches'][2]
+            take, kneel = Put().at('Every Warden, every rival, and even Orin himself', [SE('Earth4'), SHAKE(6, 11, 20), MV(MI, ['through_on', {'speed': 5}, 'right 2', 'up 2', 'turn_up']),
+                          P('MILA', 'panic', "Harlan, give me your hand! I've got you! MOVE!"), *clears, MV(MI, ['dir_fix_on', 'down', 'dir_fix_off'], wait=False), MV(HA, ['down', 'turn_right']), {'waitmove': True}], 'before')(over['branches'][1]), over['branches'][2]
             take = [MV('player', ['through_on', {'speed': 5}, 'right 3', {'speed': 3}, 'turn_right', 'through_off']), SE('GUI storage pick up'), GONE(PL), FLASH(200, 90, 230, 200, 14), SHAKE(4, 9, 16),
                     TURN(HA, 'face_player', wait=False), TURN(OR, 'face_player', wait=False), TURN(MI, 'face_player', wait=False), {'waitmove': True}, TURN('player', 'down')] + take
             kneel = [MV(OR, ['through_on', 'left', 'down', 'turn_down'])] + kneel

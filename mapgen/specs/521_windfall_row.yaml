@@ -423,11 +423,38 @@ events:
     - if: pfm?(:ch1_juno_j0_done)
       then: ['\pf[JUNO,neutral]Juno: I''m heading up toward Gossamer Wood next to check Tamsin''s silk-groves. See you around, \PN!']
       else:
+      - move:
+          who: RB Juno
+          route: [turn_up, wait 8]
+          wait: true
+      - {se: Cries/PETILIL}
+      - move:
+          who: RB Petilil (Windfall)
+          route:
+          - jump: [1, 0]
+          - jump: [-1, 0]
+          wait: false
       - '\pf[JUNO,neutral]Juno: Three weeks early... and the nectar''s twice as sweet as last spring.'
+      - anim: [RB Juno, 3]
+      - {wait: 8}
+      - move:
+          who: RB Juno
+          route: [face_player]
+          wait: true
       - '\pf[JUNO,happy]Juno: Oh! Hullo! Another new circuit face—and you actually took the side road!'
       - 'Juno: I''m Juno Hale. Botanical courier out of Elowen—mostly hauling seed-slips and arguing with weather charts.'
       - {script: 'pfm_set(:ch1_juno_met)'}
       - '\pf[JUNO,neutral]Juno: The orchards along Windfall Row are blooming way ahead of the frost calendar.'
+      - {se: Cries/PETILIL}
+      - move:
+          who: RB Petilil (Windfall)
+          route:
+          - jump: [0, 0]
+          - jump: [1, 0]
+          - jump: [0, 0]
+          - jump: [-1, 0]
+          - turn_down
+          wait: false
       - 'Juno: My Petilil''s been bouncing off the baskets all morning.'
       - '\pf[JUNO,happy]Juno: Want a quick friendly spar before you head back to the coast? Great way to stretch your legs!'
       - choices: ['Sure, let''s battle!', Maybe later.]
@@ -757,3 +784,22 @@ events:
     cond:
       var: [STORY_CHAPTER, 1]
   story: optional_areas
+- type: event
+  name: RB Petilil (Windfall)
+  at: [59, 57]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/PETILIL, dir: down}
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 2]
+  story: reboot_ch1

@@ -17,7 +17,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import storylayer as SL
 from story_reboot_ch1 import P, N, S, IF, CH, MV, SE, HIDE, BACK, page, ev, strips, NAMES
-from story_reboot_ch13 import SHAKE, SHOW, GONE, BUBBLE, TURN, extra      # the stage business
+from story_reboot_ch13 import SHAKE, FLASH, SHOW, GONE, BUBBLE, TURN, WALK, FADE, BACK_IN, extra      # the stage business
 
 TAG = 'reboot_ch6'
 STEP = 'RB_CH6_STEP'
@@ -108,16 +108,17 @@ def wormwood_lea():
 # ---- 633: Gutterfall — Bone-Char Filter Tower #1 -------------------------------------------------------------------
 def gutterfall():
     clear = [
-        N('Bone-Char Filter Tower', "Thick brass-sludge and a territorial Garbodor clog the north intake grate!"),
+        SE('Anim/Bubble1'), SE('Cries/GARBODOR'), SHAKE(3, 7, 16), MV('RB Filter Tower 1', ['face_player', {'jump': [0, 0]}, 'wait 4', {'jump': [0, 0]}]),
         IF('Prismfall::Reboot.wild_pair([[:MUK, 45, 0], [:GARBODOR, 46, 0]], :CORROSIVE_MIRE)', [
             SE('Switch'),
             S('pfm_add(:sq_mirefen_filters)'),
             IF('pfm_count(:sq_mirefen_filters) >= 3', [
                 S('pfm_set(:sq_mirefen_filters_done)'),
                 S('pbReceiveItem(:BLACKSLUDGE)'),
-                N('Filter Gauge', "All three Bone-Char Filter Towers are humming clean! Corvin can broker the Third Road in Mirefen!"),
+                N('Filter Gauge', "INTAKES RUNNING: 3 OF 3. FLOW TO INFIRMARY: CLEAR."),
             ], [
-                N('Filter Gauge', "North intake cleared! Clear the remaining clogged Filter Towers around Mirefen."),
+                IF('pfm_count(:sq_mirefen_filters) == 1', [N('Filter Gauge', "INTAKES RUNNING: 1 OF 3. FLOW TO INFIRMARY: BROWN.")],
+                   [N('Filter Gauge', "INTAKES RUNNING: 2 OF 3. FLOW TO INFIRMARY: CLOUDY.")]),
             ]),
             {'selfswitch': ['A', True]},
         ]),
@@ -132,25 +133,55 @@ def gutterfall():
 
 
 # ---- 220: Mirefen — Infirmary Standoff, Filter Towers #2/#3, Strike Choice, Gym Gate -------------------------------
+# Corvin stands between them on his own porch: Maren and two dockers on the canal side, two Directorate inspectors by the wood
+# shed, and his patients on the step behind him, coughing.
+COR, MAR, VEX_M = 'RB Corvin (Infirmary)', 'RB Maren (Infirmary)', 'RB Vex (Mirefen)'
+DOCKERS, INSPECTORS, PATIENTS = (['RB %s %d (Infirmary)' % (w, i) for i in (1, 2)] for w in ('Docker', 'Inspector', 'Wooper'))
+
+
+def coughs():
+    return [SE('Cries/WOOPER')] + [MV(n, ['wait %d' % (4 * i), {'jump': [0, 0]}], wait=False) for i, n in enumerate(PATIENTS)]
+
+
+def they_go(who, route):                       # in file, down to the boardwalk and off
+    return [MV(n, ['through_on', 'wait %d' % (6 * i)] + route + [{'opacity': 0}], wait=False) for i, n in enumerate(who)]
+
+
+TO_THE_BARGES, TO_THE_DOCKS = ['down 4', 'right 7'], ['down 5', 'left 4']
+
+
 def mirefen():
     standoff = [IF('$game_variables[155] == 1', [
+        *WALK(31, 14, 'up', first='x'),
+        MV(MAR, ['right']), MV(INSPECTORS[0], ['left']), SE('Player bump'), MV(MAR, [{'jump': [0, 0]}], wait=False), {'wait': 6}, *coughs(), TURN(COR, 'left'), {'wait': 8},
         P('CORVIN', 'deadpan', "If you two keep shouting on my clinic porch, I'm billing both factions for ear-drops."),
+        TURN(COR, 'right'), *coughs(),
         P('CORVIN', 'serious', "Keep your voices down—my patients are breathing Zenith's blackout runoff!"),
+        *[TURN(n, 'down', wait=False) for n in INSPECTORS],                     # and the inspectors write that down
         P('MAREN', 'angry', 'And Zenith\'s "relief barges" docked with Directorate inspectors counting every crate in Nadir!'),
         N('Maren', "Funny how Crownhaven only finds the stairs to the bottom floor when there's a padlock in their pocket."),
+        *[MV(n, [{'jump': [0, 0]}], wait=False) for n in DOCKERS], *[TURN(n, 'left', wait=False) for n in INSPECTORS],
         N('Maren', "My dockers aren't hauling a single barrel until Crownhaven signs clean-water rights in ink!"),
+        TURN(COR, 'left'),
         P('CORVIN', 'neutral', "I dislike their brass clipboards as much as you do, Maren. Sadly, coughing Wooper can't breathe principles."),
+        MV(MAR, ['right']), MV(INSPECTORS[0], ['dir_fix_on', 'right', 'dir_fix_off']),
         P('MAREN', 'angry', "And my crews can't eat polite promises, doc! Lock stays on the lift till they blink!"),
+        SE('Anim/Water3'), MV(VEX_M, ['through_on', {'opacity': 130}, 'left', {'opacity': 255}, 'left 2', 'turn_left']),
+        *[TURN(n, 'right', wait=False) for n in INSPECTORS + DOCKERS + [MAR, 'player']], TURN(COR, 'right'),
         P('VEX', 'smug', "Real touching speech, Maren. Keep the lift chained all night—makes my work under the bog way quieter."),
         P('CORVIN', 'angry', "Vex! Step away from the marsh intakes—the Toxic Plate vein is the only thing keeping this fen stable!"),
+        *[MV(n, ['through_on', {'speed': 5}, 'left', 'up', 'turn_right'], wait=False) for n in INSPECTORS[:1]],
+        SE('Anim/Bubble1'), SHAKE(4, 7, 22), FLASH(150, 70, 170, 120, 12), *coughs(), MV(MAR, ['left', 'turn_right']),
         P('VEX', 'smug', "Too late, doc! Let's see if Lumen's shiny rookie can swim in corrosive sludge!"),
         IF('setBattleRule("field", :CORROSIVE_MIRE); TrainerBattle.start(:FIXER_VEX, "Vex", 3)', [
             P('VEX', 'angry', "Tch! Fine—keep your stinking bog for an hour!"),
             N('Vex', "Soon as Nadir and Zenith finish chewing each other's throats, I walk right back in!"),
-            MV('RB Vex (Mirefen)', ['down', 'down', 'left', 'left', {'opacity': 0}]),
+            MV(VEX_M, [{'speed': 5}, 'turn_right', 'right 3', {'opacity': 0}]), SE('Anim/Water3'), TURN(COR, 'face_player'), TURN('player', 'up'),
             P('CORVIN', 'serious', "Much obliged, \\PN. Clean dosing under pressure."),
+            MV(MAR, ['turn_left', 'left', 'turn_right'], wait=False), MV(INSPECTORS[0], ['down', 'right', 'turn_left']), TURN(COR, 'left'),
             N('Corvin', "Annoyingly, Vex's diagnosis is right—if Maren and the Zenith convoy don't settle by dusk..."),
             N('Corvin', "...the runoff swamps my intakes and the Toxic Plate fractures straight into Orin's lap."),
+            TURN(COR, 'face_player'),
             P('CORVIN', 'neutral', "There IS a remedy, if you've got strong boots: three Bone-Char Filter Towers sit clogged around Mirefen."),
             N('Corvin', "Flush all three grates, and I can broker a Third Road—clean water without Zenith's collars."),
             P('CORVIN', 'deadpan', "Otherwise, come tell me which stubborn party gets the docks before my last patient turns purple."),
@@ -160,31 +191,40 @@ def mirefen():
 
     strike_branch = [
         S('pf_choose(:ch6_mirefen_strike, :strike)'),
+        *[TURN(n, 'right', wait=False) for n in DOCKERS], *they_go(INSPECTORS, TO_THE_BARGES), *[MV(n, [{'jump': [0, 0]}, 'wait 4', {'jump': [0, 0]}], wait=False) for n in DOCKERS], {'waitmove': True},
+        MV(MAR, ['right', 'turn_right']), TURN(COR, 'left'),
         P('MAREN', 'happy', "You stood with the bottom floor when it counted, \\PN. Nadir doesn't forget a debt."),
         N('Maren', "Flash our chalk-marks when you hit Underveil later—doors open for folks who don't sell us out."),
+        SE('Earth4'), SHAKE(3, 6, 24), SE('Anim/Bubble2'), *coughs(), MV(COR, ['turn_down', 'wait 8', 'face_player']),
         P('CORVIN', 'sad', "The docks stay free—and while we held the steps, Vex's crew tapped the south vein. The Toxic Plate is gone."),
         P('CORVIN', 'neutral', "Bitter medicine, \\PN. My Gym doors are open on the east boardwalk—come earn Badge Six."),
-        SETV(3),
+        *they_go(DOCKERS, TO_THE_DOCKS), MV(MAR, ['through_on', 'left'] + TO_THE_DOCKS + [{'opacity': 0}], wait=False), MV(COR, ['turn_up', 'wait 10']), *FADE, SETV(3), *BACK_IN,
     ]
     convoy_branch = [
         S('pf_choose(:ch6_mirefen_strike, :convoy)'),
+        *they_go(INSPECTORS, TO_THE_BARGES), *[TURN(n, 'left', wait=False) for n in DOCKERS], MV(MAR, ['right', 'turn_right']),
         P('MAREN', 'angry', "Figures! Another Crownhaven badge-clipper signing away our lifts for a pat on the head!"),
         N('Maren', "Remember this dock if you ever come begging in Underveil, rookie—you just torched the bridge."),
+        *they_go(DOCKERS, TO_THE_DOCKS), MV(MAR, ['through_on', 'wait 4', 'left'] + TO_THE_DOCKS + [{'opacity': 0}]), TURN(COR, 'left'), {'wait': 10}, SE('Anim/Water1'), TURN(COR, 'face_player'),
         P('CORVIN', 'sad', "The convoy flushed the basin in an hour—and Directorate inspectors crated the Toxic Plate before the foam settled."),
         P('CORVIN', 'deadpan', "Efficient, tidy, and permanently expensive. My Gym doors are open on the east boardwalk."),
-        SETV(3),
+        MV(COR, ['turn_up', 'wait 10']), *FADE, SETV(3), *BACK_IN,
     ]
     third_branch = [
         S('pf_choose(:ch6_mirefen_strike, :third_road)'),
         P('CORVIN', 'happy', "Hear that hum? All three bone-char towers are pulling crystal-clear!"),
+        *[MV(n, [{'jump': [0, 0]}], wait=False) for n in PATIENTS], MV(INSPECTORS[0], ['left', 'turn_left']), TURN(COR, 'right'), SE('Potion'), MV(INSPECTORS[0], ['wait 16', {'jump': [0, 0]}]),
+        *they_go(INSPECTORS, [{'speed': 5}] + TO_THE_BARGES), {'waitmove': True}, TURN(COR, 'face_player'),
         P('CORVIN', 'deadpan', "I just handed Zenith's lead inspector a cup of filtered mire water to sign our receipt. He forgot his umbrella."),
+        *[MV(n, [{'jump': [0, 0]}, 'wait 4', {'jump': [0, 0]}], wait=False) for n in DOCKERS], MV(MAR, ['right', 'turn_right']),
         P('MAREN', 'happy', "Clean water, open lifts, AND zero Crownhaven collars? Hah—you've got sharper hands than half my brokers!"),
         N('Maren', "Alright, rookie—you earned Nadir's door-key too. Neither Zenith nor Vex has a foothold left here!"),
         P('CORVIN', 'neutral', "The Toxic Plate rests undisturbed below. My Gym doors are open on the east boardwalk—earn Badge Six!"),
-        SETV(3),
+        *they_go(DOCKERS, TO_THE_DOCKS), MV(MAR, ['through_on', 'left'] + TO_THE_DOCKS + [{'opacity': 0}], wait=False), MV(COR, ['turn_up', 'wait 10']), *FADE, SETV(3), *BACK_IN,
     ]
 
     corvin_choice = [
+        SE('Player bump'), *[MV(n, [{'jump': [0, 0]}], wait=False) for n in INSPECTORS + [MAR]], {'wait': 8}, TURN(COR, 'left'), {'wait': 6}, TURN(COR, 'face_player'),
         P('CORVIN', 'serious', "The tide's turning and my tonic kettle's nearly dry, \\PN. How do we break this deadlock?"),
         IF('pfm?(:sq_mirefen_filters_done)',
            [CH(["Open the Bone-Char Filter Towers",
@@ -202,16 +242,17 @@ def mirefen():
 
     def mk_tower(idx, at):
         cmds = [
-            N('Bone-Char Filter Tower', "Oily sludge and wild poison Pokémon are choking the bone-char intake!"),
+            SE('Anim/Bubble1'), SE('Cries/MUK'), SHAKE(3, 7, 16), MV('RB Filter Tower %d' % idx, ['face_player', {'jump': [0, 0]}, 'wait 4', {'jump': [0, 0]}]),
             IF('Prismfall::Reboot.wild_pair([[:MUK, 46, 0], [:GARBODOR, 47, 0]], :CORROSIVE_MIRE)', [
                 SE('Switch'),
                 S('pfm_add(:sq_mirefen_filters)'),
                 IF('pfm_count(:sq_mirefen_filters) >= 3', [
                     S('pfm_set(:sq_mirefen_filters_done)'),
                     S('pbReceiveItem(:BLACKSLUDGE)'),
-                    N('Filter Gauge', "All three Bone-Char Filter Towers are online! Talk to Corvin to broker the Third Road!"),
+                    N('Filter Gauge', "INTAKES RUNNING: 3 OF 3. FLOW TO INFIRMARY: CLEAR."),
                 ], [
-                    N('Filter Gauge', "Intake cleared! Clear the remaining clogged Filter Towers."),
+                    IF('pfm_count(:sq_mirefen_filters) == 1', [N('Filter Gauge', "INTAKES RUNNING: 1 OF 3. FLOW TO INFIRMARY: BROWN.")],
+                   [N('Filter Gauge', "INTAKES RUNNING: 2 OF 3. FLOW TO INFIRMARY: CLOUDY.")]),
                 ]),
                 {'selfswitch': ['A', True]},
             ]),
@@ -243,10 +284,10 @@ def mirefen():
                  P('MAREN', 'angry', "Talk to him when you've got the nerve to call who runs these docks, rookie.")],
                 'MAREN', 'right', cond=AT(2)),
            page(HIDE, cond=AT(3))),
-        ev('RB Vex (Mirefen)', (34, 13),
-           page([]),
-           page(standoff, 'VEX', 'left', cond=AT(1)),
-           page(HIDE, cond=AT(2))),
+        extra(VEX_M[3:], (37, 13), 'VEX', 'left', AT(1), AT(2)),
+        extra(DOCKERS[0][3:], (29, 12), 'trainer_SAILOR', 'right', AT(1), AT(3), hidden=False), extra(DOCKERS[1][3:], (27, 14), 'trainer_HIKER', 'right', AT(1), AT(3), hidden=False),
+        extra(INSPECTORS[0][3:], (33, 13), 'trainer_MERIDIAN_AGENT_M', 'left', AT(1), AT(3), hidden=False), extra(INSPECTORS[1][3:], (33, 12), 'trainer_MERIDIAN_AGENT_F', 'left', AT(1), AT(3), hidden=False),
+        extra(PATIENTS[0][3:], (30, 12), 'Followers/WOOPER', 'down', AT(1), AT(3), hidden=False, step=True), extra(PATIENTS[1][3:], (32, 12), 'Followers/WOOPER', 'down', AT(1), AT(3), hidden=False, step=True),
         mk_tower(2, (12, 22)),
         mk_tower(3, (25, 34)),
         ev('RB Gym door slate', (37, 31),

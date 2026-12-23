@@ -197,23 +197,70 @@ events:
       then:
       - if: pf_chose?(:tessa_ch2, :ambush)
         then:
+        - move:
+            who: RB Tessa (Loomhouse)
+            route:
+            - face_player
+            wait: true
         - '\pf[TESSA,sad]Tessa: The cages went up. Both of them. I thought, good. And then I looked inside.'
+        - move:
+            who: RB Tessa (Loomhouse)
+            route:
+            - left 2
+            - turn_up
+            wait: true
         - 'Tessa: There''s twelve moths in there. The doors are wide open, and they won''t come out. I tried. They just sit
           there.'
+        - wait: 8
+        - move:
+            who: RB Tessa (Loomhouse)
+            route:
+            - right 2
+            - face_player
+            wait: true
         - '\pf[TESSA,serious]Tessa: And Vex''s lot are loading a cart. If we go now we can follow it, and we find out where
           else they''re doing this.'
         - 'Tessa: Or we go back up and stay with the moths. We can''t do both. I''ve been trying to make it both the whole
           way here.'
         else:
+        - move:
+            who: RB Tessa (Loomhouse)
+            route:
+            - face_player
+            wait: true
         - '\pf[TESSA,sad]Tessa: I left them on.'
         - 'Tessa: The cages. I had the page in my hand, and I thought, if I touch those switches they''ll know somebody''s
           been. So I left them on.'
+        - move:
+            who: RB Tessa (Loomhouse)
+            route:
+            - left 2
+            - turn_up
+            wait: true
         - 'Tessa: There''s a name on it. I''m not saying whose till I''m sure. It''s a big name.'
         - 'Tessa: There''s twelve moths in there. I counted. I don''t know why I counted.'
+        - wait: 8
+        - move:
+            who: RB Tessa (Loomhouse)
+            route:
+            - right 2
+            - face_player
+            wait: true
         - '\pf[TESSA,serious]Tessa: They''re there till morning. If we go back now we can let them out. Then they''ll pack
           up and run, and this page is all we''ll ever have.'
         - 'Tessa: Or we leave it the one night. There''s a cart coming at dawn. We follow it, and we find out where else they''re
           doing this.'
+      - move:
+          who: RB Tessa (Loomhouse)
+          route:
+          - turn_up
+          wait: true
+      - wait: 6
+      - move:
+          who: RB Tessa (Loomhouse)
+          route:
+          - face_player
+          wait: true
       - '\pf[TESSA,neutral]Tessa: Or it''s Tamsin''s wood. We could just tell Tamsin.'
       - 'Tessa: Say something, \PN. I''m not good at this part.'
       - choices:
@@ -278,6 +325,12 @@ events:
           - wait: 50
           - se: Cries/DUSTOX
           - wait: 20
+          - move:
+              who: RB Tamsin (Loomhouse)
+              route:
+              - opacity: 255
+              - turn_left
+              wait: true
           - tone:
             - 0
             - 0
@@ -287,9 +340,32 @@ events:
           - wait: 16
           - '\pf[TESSA,shocked]Tessa: She didn''t ask us who. She didn''t ask anything. She said sorry, and took the lamp,
             and went.'
+          - move:
+              who: RB Tamsin (Loomhouse)
+              route:
+              - face_player
+              wait: true
+          - move:
+              who: RB Tessa (Loomhouse)
+              route:
+              - turn_right
+              wait: true
           - '\pf[TAMSIN,sad]Tamsin: Eleven. There were twelve. I''m sorry. I know all of them, so I know which one.'
           - '\pf[TAMSIN,neutral]Tamsin: They saw me. The people with the cages. I said it was my wood. I''ve never said that
             to anybody before.'
+          - move:
+              who: RB Tamsin (Loomhouse)
+              route:
+              - through_on
+              - turn_up
+              - up 5
+              - opacity: 0
+              wait: true
+          - move:
+              who: RB Tessa (Loomhouse)
+              route:
+              - face_player
+              wait: true
           - '\pf[TESSA,neutral]Tessa: ...I think that was right. I think it was right, and I think we''ve just got her into
             trouble.'
         cancel: 0
@@ -366,6 +442,35 @@ events:
       - 5
       self: A
     step_anime: true
+  story: who_you_become
+- type: event
+  name: RB Tamsin (Loomhouse)
+  at:
+  - 10
+  - 12
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: TAMSIN
+      dir: down
+      opacity: 0
+    cond:
+      var:
+      - RB_CH2_STEP
+      - 4
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - RB_CH2_STEP
+      - 5
   story: who_you_become
 ---
 id: 131

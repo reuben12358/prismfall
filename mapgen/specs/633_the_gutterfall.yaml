@@ -810,7 +810,17 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Bone-Char Filter Tower: Thick brass-sludge and a territorial Garbodor clog the north intake grate!'
+    - {se: Anim/Bubble1}
+    - {se: Cries/GARBODOR}
+    - {script: 'defined?(pfm_shake) ? pfm_shake(3, 7, 16) : $game_screen.start_shake(3, 7, 16)'}
+    - move:
+        who: RB Filter Tower 1
+        route:
+        - face_player
+        - jump: [0, 0]
+        - wait 4
+        - jump: [0, 0]
+        wait: true
     - if: Prismfall::Reboot.wild_pair([[:MUK, 45, 0], [:GARBODOR, 46, 0]], :CORROSIVE_MIRE)
       then:
       - {se: Switch}
@@ -819,8 +829,11 @@ events:
         then:
         - {script: 'pfm_set(:sq_mirefen_filters_done)'}
         - {script: 'pbReceiveItem(:BLACKSLUDGE)'}
-        - 'Filter Gauge: All three Bone-Char Filter Towers are humming clean! Corvin can broker the Third Road in Mirefen!'
-        else: ['Filter Gauge: North intake cleared! Clear the remaining clogged Filter Towers around Mirefen.']
+        - 'Filter Gauge: INTAKES RUNNING: 3 OF 3. FLOW TO INFIRMARY: CLEAR.'
+        else:
+        - if: pfm_count(:sq_mirefen_filters) == 1
+          then: ['Filter Gauge: INTAKES RUNNING: 1 OF 3. FLOW TO INFIRMARY: BROWN.']
+          else: ['Filter Gauge: INTAKES RUNNING: 2 OF 3. FLOW TO INFIRMARY: CLOUDY.']
       - selfswitch: [A, true]
     trigger: action
     move: fixed
