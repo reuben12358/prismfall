@@ -158,7 +158,11 @@ module Prismfall
     def meet(event)
       me = here[event.id]
       return false if !me
-      pbNoticePlayer(event)
+      pbExclaim(event)
+      pbTurnTowardEvent($game_player, event)
+      way = path(event, nil)                                      # (pbNoticePlayer only walks in a straight line, and you may have been halfway round a tree)
+      go({ event => (way || []).map { |d| WALK[d] } + [PBMoveRoute::TURN_TOWARD_PLAYER] })
+      pbTurnTowardEvent($game_player, event)
       who = [[event, me]]
       other = company(event)
       who << other if other
@@ -216,7 +220,8 @@ module Prismfall
 
     # The shortest way from `e` to a tile beside you (not the one `first` is on): a list of directions, or nil
     def path(e, first)
-      goal = WAY.values.map { |dx, dy| [$game_player.x + dx, $game_player.y + dy] } - [[first.x, first.y]]
+      goal = WAY.values.map { |dx, dy| [$game_player.x + dx, $game_player.y + dy] }
+      goal -= [[first.x, first.y]] if first
       from = { [e.x, e.y] => nil }
       queue = [[e.x, e.y]]
       while (at = queue.shift)
@@ -231,7 +236,7 @@ module Prismfall
         WAY.each do |d, (dx, dy)|
           to = [at[0] + dx, at[1] + dy]
           next if from.key?(to) || (to[0] - e.x).abs + (to[1] - e.y).abs > NEAR || !e.passable?(at[0], at[1], d)
-          next if to == [$game_player.x, $game_player.y] || to == [first.x, first.y]
+          next if to == [$game_player.x, $game_player.y] || (first && to == [first.x, first.y])
           from[to] = d
           queue << to
         end

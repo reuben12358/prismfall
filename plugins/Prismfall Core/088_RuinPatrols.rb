@@ -204,7 +204,6 @@ module Prismfall
       show(b, sprite_of(foes[1]), px + dx * n + sx, py + dy * n + sy, 10 - from) if b
       go({ a => [PBMoveRoute::CHANGE_SPEED, 5] + [WALK[10 - from]] * (n - 1), b => [PBMoveRoute::CHANGE_SPEED, 5] + [WALK[10 - from]] * (n - 1),
            $game_player => [PBMoveRoute::WAIT, 8, { 2 => PBMoveRoute::TURN_DOWN, 4 => PBMoveRoute::TURN_LEFT, 6 => PBMoveRoute::TURN_RIGHT, 8 => PBMoveRoute::TURN_UP }[from]] })
-      $game_player.direction = from                                # (whatever the step you were in the middle of had to say about it)
       won = meet(foes)
       if won
         go({ a => [PBMoveRoute::CHANGE_SPEED, 5] + [WALK[from]] * [n, 6].min + [PBMoveRoute::OPACITY, 0], b => [PBMoveRoute::CHANGE_SPEED, 5] + [WALK[from]] * [n, 6].min + [PBMoveRoute::OPACITY, 0],

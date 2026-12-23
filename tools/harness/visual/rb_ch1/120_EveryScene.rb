@@ -13,7 +13,10 @@ module Act1
     def motion
       return if !@filming || MOTION <= 0
       @mtick = @mtick.to_i + 1
-      busy = $game_system&.map_interpreter&.running? && !$game_temp.message_window_showing && !$game_temp.in_battle && !$game_temp.player_transferring
+      out = $game_map && $game_map.events.values.any? { |e| e.name.start_with?("RB Patrol") && !e.character_name.empty? }      # (a patrol has no event running it)
+      @gap = 0 if out && !@out
+      @out = out
+      busy = (out || $game_system&.map_interpreter&.running?) && !$game_temp.message_window_showing && !$game_temp.in_battle && !$game_temp.player_transferring
       return if !busy || @mtick - @mlast.to_i < MOTION || @gap.to_i >= (ENV["RB_GAP"] || "24").to_i
       return if $game_screen.tone.red <= -240
       @mlast = @mtick
