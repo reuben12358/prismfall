@@ -1818,6 +1818,16 @@ events:
         - if: pf_chose?(:ch4_lumen_split, :rush_vault)
           then: ['\pf[ROOK,sad]Rook: The square''s still got the marks on it, from that night. I asked you down that vault, and you came. So half of those are mine.']
           else: []
+      - if: pf_chose?(:ch11_broadcast, :all)
+        then: ['\pf[ROOK,sad]Rook: Somebody painted a word on Mina''s door, after the radio. I sent the Guard round with a bucket. Then I went and did most of it
+            myself.']
+        else:
+        - if: pf_chose?(:ch11_broadcast, :spare)
+          then: ['\pf[ROOK,serious]Rook: I know what''s on that page. The one Mila wouldn''t read. People ask me every day, and I look at them and say I don''t.']
+          else:
+          - if: pf_chose?(:ch11_broadcast, :mila)
+            then: ['\pf[ROOK,happy]Rook: There''s a chair outside Mina''s door now. People leave things on it for Reid. Socks, mostly. Somebody left a whole pie.']
+            else: []
       - '\pf[ROOK,serious]Rook: Go on. I''m waiting for him to be in a good mood. I''ve brought a chair.'
       - selfswitch: [B, true]
     trigger: action

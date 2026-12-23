@@ -547,6 +547,25 @@ events:
       - '\pf[ROMAN,smug]Roman: Don''t look so impressed, Frostwick. I''ll keep the lower skybridge quiet—you have a spire to climb.'
       - '\pf[MILA,serious]Mila: Warden Odessa, give me Stormwatch Spire! I''ll broadcast Tessa''s proof to all seven kingdoms while \PN fights you!'
       - '\pf[ODESSA,happy]Odessa: Bold kid. Catch my master roof key—and watch your tail, Vex''s crew was sniffing around the Skybridge lift!'
+      - move:
+          who: RB Mila (Evac)
+          route: [face_player]
+          wait: true
+      - {wait: 6}
+      - '\pf[MILA,serious]Mila: \PN. One thing, before I go up.'
+      - 'Mila: The last page is Ironreach. It says somebody pulled the deep-rail codes. It doesn''t say who. We know who.'
+      - '\pf[MILA,sad]Mila: Mina''s got a radio in her kitchen. I''ve seen it. It''s got a sock on the aerial.'
+      - '\pf[MILA,neutral]Mila: Do I say it was Reid?'
+      - choices: [Say all of it., Leave Reid out of it., 'It''s your broadcast, Mila.']
+        branches:
+        - - {script: 'pf_choose(:ch11_broadcast, :all)'}
+          - '\pf[MILA,serious]Mila: All of it. Okay. ...I''ll say it quick.'
+        - - {script: 'pf_choose(:ch11_broadcast, :spare)'}
+          - '\pf[MILA,neutral]Mila: Then I''ll read up to there and stop. But I''m not going to say that''s the end. If somebody asks me, I''m not lying about it.'
+        - - {script: 'pf_choose(:ch11_broadcast, :mila)'}
+          - '\pf[MILA,shocked]Mila: Mine? ...I was sort of hoping you''d just tell me.'
+          - '\pf[MILA,neutral]Mila: Okay. I''ll know by the time I''m up there.'
+        cancel: 0
       - '\pf[MILA,angry]Mila: Vex can eat a Blizzard if he touches my relay! Hold the deck, \PN—I''m going up!'
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
@@ -619,6 +638,25 @@ events:
       - '\pf[ROMAN,smug]Roman: Don''t look so impressed, Frostwick. I''ll keep the lower skybridge quiet—you have a spire to climb.'
       - '\pf[MILA,serious]Mila: Warden Odessa, give me Stormwatch Spire! I''ll broadcast Tessa''s proof to all seven kingdoms while \PN fights you!'
       - '\pf[ODESSA,happy]Odessa: Bold kid. Catch my master roof key—and watch your tail, Vex''s crew was sniffing around the Skybridge lift!'
+      - move:
+          who: RB Mila (Evac)
+          route: [face_player]
+          wait: true
+      - {wait: 6}
+      - '\pf[MILA,serious]Mila: \PN. One thing, before I go up.'
+      - 'Mila: The last page is Ironreach. It says somebody pulled the deep-rail codes. It doesn''t say who. We know who.'
+      - '\pf[MILA,sad]Mila: Mina''s got a radio in her kitchen. I''ve seen it. It''s got a sock on the aerial.'
+      - '\pf[MILA,neutral]Mila: Do I say it was Reid?'
+      - choices: [Say all of it., Leave Reid out of it., 'It''s your broadcast, Mila.']
+        branches:
+        - - {script: 'pf_choose(:ch11_broadcast, :all)'}
+          - '\pf[MILA,serious]Mila: All of it. Okay. ...I''ll say it quick.'
+        - - {script: 'pf_choose(:ch11_broadcast, :spare)'}
+          - '\pf[MILA,neutral]Mila: Then I''ll read up to there and stop. But I''m not going to say that''s the end. If somebody asks me, I''m not lying about it.'
+        - - {script: 'pf_choose(:ch11_broadcast, :mila)'}
+          - '\pf[MILA,shocked]Mila: Mine? ...I was sort of hoping you''d just tell me.'
+          - '\pf[MILA,neutral]Mila: Okay. I''ll know by the time I''m up there.'
+        cancel: 0
       - '\pf[MILA,angry]Mila: Vex can eat a Blizzard if he touches my relay! Hold the deck, \PN—I''m going up!'
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
@@ -688,6 +726,25 @@ events:
       - '\pf[ROMAN,smug]Roman: Don''t look so impressed, Frostwick. I''ll keep the lower skybridge quiet—you have a spire to climb.'
       - '\pf[MILA,serious]Mila: Warden Odessa, give me Stormwatch Spire! I''ll broadcast Tessa''s proof to all seven kingdoms while \PN fights you!'
       - '\pf[ODESSA,happy]Odessa: Bold kid. Catch my master roof key—and watch your tail, Vex''s crew was sniffing around the Skybridge lift!'
+      - move:
+          who: RB Mila (Evac)
+          route: [face_player]
+          wait: true
+      - {wait: 6}
+      - '\pf[MILA,serious]Mila: \PN. One thing, before I go up.'
+      - 'Mila: The last page is Ironreach. It says somebody pulled the deep-rail codes. It doesn''t say who. We know who.'
+      - '\pf[MILA,sad]Mila: Mina''s got a radio in her kitchen. I''ve seen it. It''s got a sock on the aerial.'
+      - '\pf[MILA,neutral]Mila: Do I say it was Reid?'
+      - choices: [Say all of it., Leave Reid out of it., 'It''s your broadcast, Mila.']
+        branches:
+        - - {script: 'pf_choose(:ch11_broadcast, :all)'}
+          - '\pf[MILA,serious]Mila: All of it. Okay. ...I''ll say it quick.'
+        - - {script: 'pf_choose(:ch11_broadcast, :spare)'}
+          - '\pf[MILA,neutral]Mila: Then I''ll read up to there and stop. But I''m not going to say that''s the end. If somebody asks me, I''m not lying about it.'
+        - - {script: 'pf_choose(:ch11_broadcast, :mila)'}
+          - '\pf[MILA,shocked]Mila: Mine? ...I was sort of hoping you''d just tell me.'
+          - '\pf[MILA,neutral]Mila: Okay. I''ll know by the time I''m up there.'
+        cancel: 0
       - '\pf[MILA,angry]Mila: Vex can eat a Blizzard if he touches my relay! Hold the deck, \PN—I''m going up!'
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
@@ -761,6 +818,25 @@ events:
       - '\pf[ROMAN,smug]Roman: Don''t look so impressed, Frostwick. I''ll keep the lower skybridge quiet—you have a spire to climb.'
       - '\pf[MILA,serious]Mila: Warden Odessa, give me Stormwatch Spire! I''ll broadcast Tessa''s proof to all seven kingdoms while \PN fights you!'
       - '\pf[ODESSA,happy]Odessa: Bold kid. Catch my master roof key—and watch your tail, Vex''s crew was sniffing around the Skybridge lift!'
+      - move:
+          who: RB Mila (Evac)
+          route: [face_player]
+          wait: true
+      - {wait: 6}
+      - '\pf[MILA,serious]Mila: \PN. One thing, before I go up.'
+      - 'Mila: The last page is Ironreach. It says somebody pulled the deep-rail codes. It doesn''t say who. We know who.'
+      - '\pf[MILA,sad]Mila: Mina''s got a radio in her kitchen. I''ve seen it. It''s got a sock on the aerial.'
+      - '\pf[MILA,neutral]Mila: Do I say it was Reid?'
+      - choices: [Say all of it., Leave Reid out of it., 'It''s your broadcast, Mila.']
+        branches:
+        - - {script: 'pf_choose(:ch11_broadcast, :all)'}
+          - '\pf[MILA,serious]Mila: All of it. Okay. ...I''ll say it quick.'
+        - - {script: 'pf_choose(:ch11_broadcast, :spare)'}
+          - '\pf[MILA,neutral]Mila: Then I''ll read up to there and stop. But I''m not going to say that''s the end. If somebody asks me, I''m not lying about it.'
+        - - {script: 'pf_choose(:ch11_broadcast, :mila)'}
+          - '\pf[MILA,shocked]Mila: Mine? ...I was sort of hoping you''d just tell me.'
+          - '\pf[MILA,neutral]Mila: Okay. I''ll know by the time I''m up there.'
+        cancel: 0
       - '\pf[MILA,angry]Mila: Vex can eat a Blizzard if he touches my relay! Hold the deck, \PN—I''m going up!'
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
@@ -833,6 +909,25 @@ events:
       - '\pf[ROMAN,smug]Roman: Don''t look so impressed, Frostwick. I''ll keep the lower skybridge quiet—you have a spire to climb.'
       - '\pf[MILA,serious]Mila: Warden Odessa, give me Stormwatch Spire! I''ll broadcast Tessa''s proof to all seven kingdoms while \PN fights you!'
       - '\pf[ODESSA,happy]Odessa: Bold kid. Catch my master roof key—and watch your tail, Vex''s crew was sniffing around the Skybridge lift!'
+      - move:
+          who: RB Mila (Evac)
+          route: [face_player]
+          wait: true
+      - {wait: 6}
+      - '\pf[MILA,serious]Mila: \PN. One thing, before I go up.'
+      - 'Mila: The last page is Ironreach. It says somebody pulled the deep-rail codes. It doesn''t say who. We know who.'
+      - '\pf[MILA,sad]Mila: Mina''s got a radio in her kitchen. I''ve seen it. It''s got a sock on the aerial.'
+      - '\pf[MILA,neutral]Mila: Do I say it was Reid?'
+      - choices: [Say all of it., Leave Reid out of it., 'It''s your broadcast, Mila.']
+        branches:
+        - - {script: 'pf_choose(:ch11_broadcast, :all)'}
+          - '\pf[MILA,serious]Mila: All of it. Okay. ...I''ll say it quick.'
+        - - {script: 'pf_choose(:ch11_broadcast, :spare)'}
+          - '\pf[MILA,neutral]Mila: Then I''ll read up to there and stop. But I''m not going to say that''s the end. If somebody asks me, I''m not lying about it.'
+        - - {script: 'pf_choose(:ch11_broadcast, :mila)'}
+          - '\pf[MILA,shocked]Mila: Mine? ...I was sort of hoping you''d just tell me.'
+          - '\pf[MILA,neutral]Mila: Okay. I''ll know by the time I''m up there.'
+        cancel: 0
       - '\pf[MILA,angry]Mila: Vex can eat a Blizzard if he touches my relay! Hold the deck, \PN—I''m going up!'
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
@@ -905,6 +1000,25 @@ events:
       - '\pf[ROMAN,smug]Roman: Don''t look so impressed, Frostwick. I''ll keep the lower skybridge quiet—you have a spire to climb.'
       - '\pf[MILA,serious]Mila: Warden Odessa, give me Stormwatch Spire! I''ll broadcast Tessa''s proof to all seven kingdoms while \PN fights you!'
       - '\pf[ODESSA,happy]Odessa: Bold kid. Catch my master roof key—and watch your tail, Vex''s crew was sniffing around the Skybridge lift!'
+      - move:
+          who: RB Mila (Evac)
+          route: [face_player]
+          wait: true
+      - {wait: 6}
+      - '\pf[MILA,serious]Mila: \PN. One thing, before I go up.'
+      - 'Mila: The last page is Ironreach. It says somebody pulled the deep-rail codes. It doesn''t say who. We know who.'
+      - '\pf[MILA,sad]Mila: Mina''s got a radio in her kitchen. I''ve seen it. It''s got a sock on the aerial.'
+      - '\pf[MILA,neutral]Mila: Do I say it was Reid?'
+      - choices: [Say all of it., Leave Reid out of it., 'It''s your broadcast, Mila.']
+        branches:
+        - - {script: 'pf_choose(:ch11_broadcast, :all)'}
+          - '\pf[MILA,serious]Mila: All of it. Okay. ...I''ll say it quick.'
+        - - {script: 'pf_choose(:ch11_broadcast, :spare)'}
+          - '\pf[MILA,neutral]Mila: Then I''ll read up to there and stop. But I''m not going to say that''s the end. If somebody asks me, I''m not lying about it.'
+        - - {script: 'pf_choose(:ch11_broadcast, :mila)'}
+          - '\pf[MILA,shocked]Mila: Mine? ...I was sort of hoping you''d just tell me.'
+          - '\pf[MILA,neutral]Mila: Okay. I''ll know by the time I''m up there.'
+        cancel: 0
       - '\pf[MILA,angry]Mila: Vex can eat a Blizzard if he touches my relay! Hold the deck, \PN—I''m going up!'
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}

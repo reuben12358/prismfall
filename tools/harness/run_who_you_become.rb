@@ -136,13 +136,13 @@ class Play
       $over = s[/:GO_\w+/]
       throw :game_over
     end
-    if s =~ /TrainerBattle\.start|wild_battle|RivalMemory/
+    if s =~ /TrainerBattle\.start|wild_battle|partner_battle|RivalMemory/
       $played << s
       return true
     end
-    return true if s =~ /StageTableau|pfm_card|pbScroll|pfm_face|move_route|pbMoveRoute|heal_party|Trials\.complete|game_screen|start_ruin_route/
+    return true if s =~ /StageTableau|pfm_card|pbScroll|pfm_face|move_route|pbMoveRoute|heal_party|Trials\.complete|game_screen|start_ruin_route|pfm_flash|pfm_shake|fog_|autoplay/
     if s.include?("$game_map.events")             # who is on this map, by name (the harness's own map is an empty one)
-      who = MAPS[@map].map { |id, e| [id, Struct.new(:id, :name).new(id, iv(e, :@name))] }.to_h
+      who = MAPS[@map].map { |id, e| [id, Struct.new(:id, :name, :opacity).new(id, iv(e, :@name), 0)] }.to_h
       $game_map.define_singleton_method(:events) { who }
       $game_map.define_singleton_method(:need_refresh=) { |v| v }
     end
@@ -208,6 +208,22 @@ begin
   end
   check("Kyogre is there to be looked at, and gone next chapter", (fresh({}, 102 => 10, 159 => 2); Play.new(308, find(308, "RB Kyogre (IceVault)"), []).sprite == "Followers/KYOGRE") &&
         (fresh({}, 102 => 11, 159 => 3); Play.new(308, find(308, "RB Kyogre (IceVault)"), []).sprite.empty?))
+
+  puts "== Chapter 11: Mila's broadcast"
+  { "Say all of it." => :all, "Leave Reid out of it." => :spare, "It's your broadcast, Mila." => :mila }.each do |say, v|
+    fresh({}, 102 => 11, 160 => 1)
+    r = play(320, "RB Odessa (Evac)", say)
+    check("#{v}: recorded, and up she goes", C[:ch11_broadcast] == v && $game_variables[160] == 1 && $game_variables[119] == 8, [C[:ch11_broadcast], $game_variables[160], $game_variables[119]].inspect)
+    r = play(746, "RB Vex (Spire)")
+    t = words(r)
+    check("  she says Reid's name on the air only if she's going to", t.include?("His name's Reid") == (v != :spare) && t.include?("not reading you that one") == (v == :spare) && t.include?("a seat at my gran's") == (v == :mila), t[-300, 300])
+    check("  nobody narrates it, and Vex hears it with his siphon frozen", !t.include?("surge live") && t.index("froze my siphon") < t.index("I'm Mila") && t.index("I'm Mila") < t.index("hijacking"))
+    check("  somebody rings in, and it's back to the terrace", t.include?("First call in was") && $game_variables[160] == 2 && !pf_interlude?)
+  end
+  fresh({}, 102 => 11, 160 => 1)
+  pf_interlude_start(8)
+  t = words(play(746, "RB Vex (Spire)"))
+  check("a save from before it was asked hears the pages and nothing about Reid", t.include?("That's all the pages") && !t.include?("Reid"))
 
   puts "== Chapter 12: the throne"
   vex = Prismfall::Tipping::OFFERS.keys.to_h { |k| [k, :took] }
@@ -292,6 +308,7 @@ begin
     :ch9_siege          => [[712, "RB Astrid (Standoff)", { 102 => 10, 159 => 0 }, "Step between both lines for Anja's League arbitration"], [280, "RB Perrin", { 102 => 10 }]],
     :ch10_standoff      => [[363, "RB Anja (Cragholm)", { 102 => 13 }], [893, "RB Hollis (Eighteen Gates)", { 102 => 19, 168 => 0 }]],
     :ch10_kyogre        => [[730, "RB Rimeholt Skipper", { 102 => 11 }], [363, "RB Anja (Cragholm)", { 102 => 13 }]],
+    :ch11_broadcast     => [[400, "RB Rook (Cogsworth)", { 102 => 15 }], [440, "RB Great Tree roots 1", { 102 => 17, 166 => 0 }]],
     :ch12_throne        => [[363, "RB Bastian (Lifts)", { 102 => 13, 162 => 0 }], [893, "RB Ilsa (Coronation Road)", { 102 => 19 }]]
   }
   all = []
@@ -299,7 +316,7 @@ begin
     values = Prismfall::Narrative::CHOICES[key][:values]
     places.each do |map, name, vars, pick|
       lines = values.map do |v|
-        fresh({ key => v }, vars)
+        fresh(key == :ch11_broadcast ? { key => v, :ch8_reids_bridge => :cover } : { key => v }, vars)
         play(map, name) if ["RB Perrin", "RB Rimeholt Skipper", "RB Anja (Cragholm)", "RB Rook (Cogsworth)", "RB Tamsin (Gloaming)", "RB Ilsa (Coronation Road)"].include?(name)   # a witness's first page only looks
         r = play(map, name, *[pick].compact)
         all << words(r)

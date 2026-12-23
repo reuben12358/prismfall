@@ -1621,6 +1621,26 @@ events:
                 wait: true
             - {wait: 10}
             - '\pf[CELESTINE,happy]Celestine: Well fought, both of you. Gloaming Gym''s lantern doors are open—come earn your seventeenth badge.'
+            - if: pf_chose?(:ch8_reids_bridge, :cover) || pf_chose?(:ch8_reids_bridge, :let_cross)
+              then:
+              - if: Prismfall::Choices.get(:ch11_broadcast)
+                then:
+                - move:
+                    who: RB Reid (Great Tree)
+                    route: [face_player]
+                    wait: true
+                - {wait: 8}
+              - if: pf_chose?(:ch11_broadcast, :all)
+                then: ['\pf[REID,neutral]Reid: So everybody in Velmora knows my name now.', '\pf[REID,sad]Reid: ...It''s not how I practised it.']
+                else:
+                - if: pf_chose?(:ch11_broadcast, :spare)
+                  then: ['\pf[REID,neutral]Reid: There was a page Mila wouldn''t read. I was in a noodle shop. Everybody in there was guessing.', '\pf[REID,sad]Reid:
+                      I didn''t say anything. I just paid and left.']
+                  else:
+                  - if: pf_chose?(:ch11_broadcast, :mila)
+                    then: ['\pf[REID,neutral]Reid: I heard Mila. I was in a noodle shop. The whole place went quiet, and I still had a mouthful.', '\pf[REID,happy]Reid:
+                        ...Is there really a seat?']
+                    else: []
             - move:
                 who: RB Celestine (Great Tree)
                 route:
@@ -1762,6 +1782,26 @@ events:
                 wait: true
             - {wait: 10}
             - '\pf[CELESTINE,happy]Celestine: Well fought, both of you. Gloaming Gym''s lantern doors are open—come earn your seventeenth badge.'
+            - if: pf_chose?(:ch8_reids_bridge, :cover) || pf_chose?(:ch8_reids_bridge, :let_cross)
+              then:
+              - if: Prismfall::Choices.get(:ch11_broadcast)
+                then:
+                - move:
+                    who: RB Reid (Great Tree)
+                    route: [face_player]
+                    wait: true
+                - {wait: 8}
+              - if: pf_chose?(:ch11_broadcast, :all)
+                then: ['\pf[REID,neutral]Reid: So everybody in Velmora knows my name now.', '\pf[REID,sad]Reid: ...It''s not how I practised it.']
+                else:
+                - if: pf_chose?(:ch11_broadcast, :spare)
+                  then: ['\pf[REID,neutral]Reid: There was a page Mila wouldn''t read. I was in a noodle shop. Everybody in there was guessing.', '\pf[REID,sad]Reid:
+                      I didn''t say anything. I just paid and left.']
+                  else:
+                  - if: pf_chose?(:ch11_broadcast, :mila)
+                    then: ['\pf[REID,neutral]Reid: I heard Mila. I was in a noodle shop. The whole place went quiet, and I still had a mouthful.', '\pf[REID,happy]Reid:
+                        ...Is there really a seat?']
+                    else: []
             - move:
                 who: RB Celestine (Great Tree)
                 route:
@@ -2570,6 +2610,26 @@ events:
                 wait: true
             - {wait: 10}
             - '\pf[CELESTINE,happy]Celestine: Well fought, both of you. Gloaming Gym''s lantern doors are open—come earn your seventeenth badge.'
+            - if: pf_chose?(:ch8_reids_bridge, :cover) || pf_chose?(:ch8_reids_bridge, :let_cross)
+              then:
+              - if: Prismfall::Choices.get(:ch11_broadcast)
+                then:
+                - move:
+                    who: RB Reid (Great Tree)
+                    route: [face_player]
+                    wait: true
+                - {wait: 8}
+              - if: pf_chose?(:ch11_broadcast, :all)
+                then: ['\pf[REID,neutral]Reid: So everybody in Velmora knows my name now.', '\pf[REID,sad]Reid: ...It''s not how I practised it.']
+                else:
+                - if: pf_chose?(:ch11_broadcast, :spare)
+                  then: ['\pf[REID,neutral]Reid: There was a page Mila wouldn''t read. I was in a noodle shop. Everybody in there was guessing.', '\pf[REID,sad]Reid:
+                      I didn''t say anything. I just paid and left.']
+                  else:
+                  - if: pf_chose?(:ch11_broadcast, :mila)
+                    then: ['\pf[REID,neutral]Reid: I heard Mila. I was in a noodle shop. The whole place went quiet, and I still had a mouthful.', '\pf[REID,happy]Reid:
+                        ...Is there really a seat?']
+                    else: []
             - move:
                 who: RB Celestine (Great Tree)
                 route:
@@ -2711,6 +2771,26 @@ events:
                 wait: true
             - {wait: 10}
             - '\pf[CELESTINE,happy]Celestine: Well fought, both of you. Gloaming Gym''s lantern doors are open—come earn your seventeenth badge.'
+            - if: pf_chose?(:ch8_reids_bridge, :cover) || pf_chose?(:ch8_reids_bridge, :let_cross)
+              then:
+              - if: Prismfall::Choices.get(:ch11_broadcast)
+                then:
+                - move:
+                    who: RB Reid (Great Tree)
+                    route: [face_player]
+                    wait: true
+                - {wait: 8}
+              - if: pf_chose?(:ch11_broadcast, :all)
+                then: ['\pf[REID,neutral]Reid: So everybody in Velmora knows my name now.', '\pf[REID,sad]Reid: ...It''s not how I practised it.']
+                else:
+                - if: pf_chose?(:ch11_broadcast, :spare)
+                  then: ['\pf[REID,neutral]Reid: There was a page Mila wouldn''t read. I was in a noodle shop. Everybody in there was guessing.', '\pf[REID,sad]Reid:
+                      I didn''t say anything. I just paid and left.']
+                  else:
+                  - if: pf_chose?(:ch11_broadcast, :mila)
+                    then: ['\pf[REID,neutral]Reid: I heard Mila. I was in a noodle shop. The whole place went quiet, and I still had a mouthful.', '\pf[REID,happy]Reid:
+                        ...Is there really a seat?']
+                    else: []
             - move:
                 who: RB Celestine (Great Tree)
                 route:
@@ -3500,6 +3580,26 @@ events:
                 wait: true
             - {wait: 10}
             - '\pf[CELESTINE,happy]Celestine: Well fought, both of you. Gloaming Gym''s lantern doors are open—come earn your seventeenth badge.'
+            - if: pf_chose?(:ch8_reids_bridge, :cover) || pf_chose?(:ch8_reids_bridge, :let_cross)
+              then:
+              - if: Prismfall::Choices.get(:ch11_broadcast)
+                then:
+                - move:
+                    who: RB Reid (Great Tree)
+                    route: [face_player]
+                    wait: true
+                - {wait: 8}
+              - if: pf_chose?(:ch11_broadcast, :all)
+                then: ['\pf[REID,neutral]Reid: So everybody in Velmora knows my name now.', '\pf[REID,sad]Reid: ...It''s not how I practised it.']
+                else:
+                - if: pf_chose?(:ch11_broadcast, :spare)
+                  then: ['\pf[REID,neutral]Reid: There was a page Mila wouldn''t read. I was in a noodle shop. Everybody in there was guessing.', '\pf[REID,sad]Reid:
+                      I didn''t say anything. I just paid and left.']
+                  else:
+                  - if: pf_chose?(:ch11_broadcast, :mila)
+                    then: ['\pf[REID,neutral]Reid: I heard Mila. I was in a noodle shop. The whole place went quiet, and I still had a mouthful.', '\pf[REID,happy]Reid:
+                        ...Is there really a seat?']
+                    else: []
             - move:
                 who: RB Celestine (Great Tree)
                 route:
@@ -3641,6 +3741,26 @@ events:
                 wait: true
             - {wait: 10}
             - '\pf[CELESTINE,happy]Celestine: Well fought, both of you. Gloaming Gym''s lantern doors are open—come earn your seventeenth badge.'
+            - if: pf_chose?(:ch8_reids_bridge, :cover) || pf_chose?(:ch8_reids_bridge, :let_cross)
+              then:
+              - if: Prismfall::Choices.get(:ch11_broadcast)
+                then:
+                - move:
+                    who: RB Reid (Great Tree)
+                    route: [face_player]
+                    wait: true
+                - {wait: 8}
+              - if: pf_chose?(:ch11_broadcast, :all)
+                then: ['\pf[REID,neutral]Reid: So everybody in Velmora knows my name now.', '\pf[REID,sad]Reid: ...It''s not how I practised it.']
+                else:
+                - if: pf_chose?(:ch11_broadcast, :spare)
+                  then: ['\pf[REID,neutral]Reid: There was a page Mila wouldn''t read. I was in a noodle shop. Everybody in there was guessing.', '\pf[REID,sad]Reid:
+                      I didn''t say anything. I just paid and left.']
+                  else:
+                  - if: pf_chose?(:ch11_broadcast, :mila)
+                    then: ['\pf[REID,neutral]Reid: I heard Mila. I was in a noodle shop. The whole place went quiet, and I still had a mouthful.', '\pf[REID,happy]Reid:
+                        ...Is there really a seat?']
+                    else: []
             - move:
                 who: RB Celestine (Great Tree)
                 route:
@@ -4430,6 +4550,26 @@ events:
                 wait: true
             - {wait: 10}
             - '\pf[CELESTINE,happy]Celestine: Well fought, both of you. Gloaming Gym''s lantern doors are open—come earn your seventeenth badge.'
+            - if: pf_chose?(:ch8_reids_bridge, :cover) || pf_chose?(:ch8_reids_bridge, :let_cross)
+              then:
+              - if: Prismfall::Choices.get(:ch11_broadcast)
+                then:
+                - move:
+                    who: RB Reid (Great Tree)
+                    route: [face_player]
+                    wait: true
+                - {wait: 8}
+              - if: pf_chose?(:ch11_broadcast, :all)
+                then: ['\pf[REID,neutral]Reid: So everybody in Velmora knows my name now.', '\pf[REID,sad]Reid: ...It''s not how I practised it.']
+                else:
+                - if: pf_chose?(:ch11_broadcast, :spare)
+                  then: ['\pf[REID,neutral]Reid: There was a page Mila wouldn''t read. I was in a noodle shop. Everybody in there was guessing.', '\pf[REID,sad]Reid:
+                      I didn''t say anything. I just paid and left.']
+                  else:
+                  - if: pf_chose?(:ch11_broadcast, :mila)
+                    then: ['\pf[REID,neutral]Reid: I heard Mila. I was in a noodle shop. The whole place went quiet, and I still had a mouthful.', '\pf[REID,happy]Reid:
+                        ...Is there really a seat?']
+                    else: []
             - move:
                 who: RB Celestine (Great Tree)
                 route:
@@ -4571,6 +4711,26 @@ events:
                 wait: true
             - {wait: 10}
             - '\pf[CELESTINE,happy]Celestine: Well fought, both of you. Gloaming Gym''s lantern doors are open—come earn your seventeenth badge.'
+            - if: pf_chose?(:ch8_reids_bridge, :cover) || pf_chose?(:ch8_reids_bridge, :let_cross)
+              then:
+              - if: Prismfall::Choices.get(:ch11_broadcast)
+                then:
+                - move:
+                    who: RB Reid (Great Tree)
+                    route: [face_player]
+                    wait: true
+                - {wait: 8}
+              - if: pf_chose?(:ch11_broadcast, :all)
+                then: ['\pf[REID,neutral]Reid: So everybody in Velmora knows my name now.', '\pf[REID,sad]Reid: ...It''s not how I practised it.']
+                else:
+                - if: pf_chose?(:ch11_broadcast, :spare)
+                  then: ['\pf[REID,neutral]Reid: There was a page Mila wouldn''t read. I was in a noodle shop. Everybody in there was guessing.', '\pf[REID,sad]Reid:
+                      I didn''t say anything. I just paid and left.']
+                  else:
+                  - if: pf_chose?(:ch11_broadcast, :mila)
+                    then: ['\pf[REID,neutral]Reid: I heard Mila. I was in a noodle shop. The whole place went quiet, and I still had a mouthful.', '\pf[REID,happy]Reid:
+                        ...Is there really a seat?']
+                    else: []
             - move:
                 who: RB Celestine (Great Tree)
                 route:
@@ -5360,6 +5520,26 @@ events:
                 wait: true
             - {wait: 10}
             - '\pf[CELESTINE,happy]Celestine: Well fought, both of you. Gloaming Gym''s lantern doors are open—come earn your seventeenth badge.'
+            - if: pf_chose?(:ch8_reids_bridge, :cover) || pf_chose?(:ch8_reids_bridge, :let_cross)
+              then:
+              - if: Prismfall::Choices.get(:ch11_broadcast)
+                then:
+                - move:
+                    who: RB Reid (Great Tree)
+                    route: [face_player]
+                    wait: true
+                - {wait: 8}
+              - if: pf_chose?(:ch11_broadcast, :all)
+                then: ['\pf[REID,neutral]Reid: So everybody in Velmora knows my name now.', '\pf[REID,sad]Reid: ...It''s not how I practised it.']
+                else:
+                - if: pf_chose?(:ch11_broadcast, :spare)
+                  then: ['\pf[REID,neutral]Reid: There was a page Mila wouldn''t read. I was in a noodle shop. Everybody in there was guessing.', '\pf[REID,sad]Reid:
+                      I didn''t say anything. I just paid and left.']
+                  else:
+                  - if: pf_chose?(:ch11_broadcast, :mila)
+                    then: ['\pf[REID,neutral]Reid: I heard Mila. I was in a noodle shop. The whole place went quiet, and I still had a mouthful.', '\pf[REID,happy]Reid:
+                        ...Is there really a seat?']
+                    else: []
             - move:
                 who: RB Celestine (Great Tree)
                 route:
@@ -5501,6 +5681,26 @@ events:
                 wait: true
             - {wait: 10}
             - '\pf[CELESTINE,happy]Celestine: Well fought, both of you. Gloaming Gym''s lantern doors are open—come earn your seventeenth badge.'
+            - if: pf_chose?(:ch8_reids_bridge, :cover) || pf_chose?(:ch8_reids_bridge, :let_cross)
+              then:
+              - if: Prismfall::Choices.get(:ch11_broadcast)
+                then:
+                - move:
+                    who: RB Reid (Great Tree)
+                    route: [face_player]
+                    wait: true
+                - {wait: 8}
+              - if: pf_chose?(:ch11_broadcast, :all)
+                then: ['\pf[REID,neutral]Reid: So everybody in Velmora knows my name now.', '\pf[REID,sad]Reid: ...It''s not how I practised it.']
+                else:
+                - if: pf_chose?(:ch11_broadcast, :spare)
+                  then: ['\pf[REID,neutral]Reid: There was a page Mila wouldn''t read. I was in a noodle shop. Everybody in there was guessing.', '\pf[REID,sad]Reid:
+                      I didn''t say anything. I just paid and left.']
+                  else:
+                  - if: pf_chose?(:ch11_broadcast, :mila)
+                    then: ['\pf[REID,neutral]Reid: I heard Mila. I was in a noodle shop. The whole place went quiet, and I still had a mouthful.', '\pf[REID,happy]Reid:
+                        ...Is there really a seat?']
+                    else: []
             - move:
                 who: RB Celestine (Great Tree)
                 route:
