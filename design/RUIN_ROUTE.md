@@ -101,6 +101,10 @@ Hard is 0% nearly everywhere for a prepared team (Juno at the Gates 3%).
 (three). The one win against Roman and Tessa was a team with a Machamp, which you can't have by then. The pilots don't use Fake
 Out, sleep, Taunt or Haze on purpose, and a person can. If somebody plays the route and finds a wall, it is one of these.
 
+**Looked at again, 2026-12-23.** Half of it was the pilot: with Roman in front, it aimed fire at the Corviknight and hit a Tyranitar with it, every turn. `winrates_knows.rb` (`PRISM_KNOWS=1`) is one that has met the
+rules before, and `search_planned.rb` swaps the team one Pokemon at a time looking for one that wins. **Roman and Tessa have been beaten now,** 2 of 22 with a Tsareena beside the Fighting types (nobody uses
+priority on her side), so it's a very hard fight and not a wall. **Hollis and Astrid still haven't,** but the best team left them about one Pokemon's worth of HP between the two of them. Neither was made easier.
+
 The Wardens' last stands, one bout at a time, before the sigils: Ysolde 37%, Dorian 50%, Bastian 63%, Kaito 80%, Tamsin
 and Juno 97%. In the game they come back to back with no Bag and half a heal.
 
