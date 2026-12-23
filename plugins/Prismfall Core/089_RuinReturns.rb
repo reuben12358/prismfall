@@ -33,7 +33,7 @@ module Prismfall
     # When it's gone: [the chapter it happens in, the step variable and the step it's done at] (or a flag)
     TAKEN = { :MIND => [12], :STONE => [13, 162, 3], :SPOOKY => [14, 163, 3], :IRON => [15, 164, 3], :DREAD => [16, 165, 2], :PIXIE => [17, :rb_ruin_ilana_done], :DRACO => [18, 167, 4] }.freeze
     NOT_THEM = [:REFLECTION, :HOLLOW_GRUNT_F, :HOLLOW_GRUNT_M].freeze
-    SIGHT    = 2            # tiles further than they used to look
+    SIGHT    = 4            # tiles further than they used to look: they are looking for you (the Ruin road walked end to end, 2026-12-23: at 2 most of them only watched you pass)
     NEAR     = 40           # steps away, at most, for somebody else on that road to come too
     CLASSES  = {
       :kid     => %i[YOUNGSTER LASS BUGCATCHER TWINS PICNICKER CAMPER TUBER_F TUBER_M],

@@ -87,7 +87,7 @@ begin
   RR.place(781, map(781))
   check("the road next door being set up doesn't lose them", mine.all? { |k| RR.here.key?(k) })
   pg = m.events[mine[0]].pages.last
-  check("they stand, turn as you go by, and look #{RR::SIGHT} further", pg.trigger == 2 && pg.move_type == 3 && m.events[mine[0]].name =~ /\(5\)/, [pg.trigger, pg.move_type, m.events[mine[0]].name].inspect)
+  check("they stand, turn as you go by, and look #{RR::SIGHT} further", pg.trigger == 2 && pg.move_type == 3 && m.events[mine[0]].name =~ /\(7\)/, [pg.trigger, pg.move_type, m.events[mine[0]].name].inspect)
   check("in their own clothes", pg.graphic.equal?(m.events[mine[0]].pages[0].graphic))
   kept = RR.here.dup
   RR.instance_variable_set(:@on_map, nil)

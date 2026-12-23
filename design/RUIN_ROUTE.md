@@ -146,6 +146,8 @@ The target is twelve hours of its own, and hard in more ways than numbers.
    there again: by Chapter 19 the roads are empty.
    **Their rule: you robbed them, so they rob you.** When one of theirs goes down, the Pokemon that did it loses what it's holding, and the next one they send out is holding it (all yours again
    afterwards). The way through is to bring something nobody wants; they'll take an Iron Ball too, and they have a line for it.
+   Walked end to end in the real engine the same night, from the throne to the pier (battles won for the walker): two or three patrols a chapter, and eight of the road's own people on the way without
+   looking for them (Nadir, the Rift, Dominar's Toll, the Pilgrim Pass). Most only watched the walker pass, so they look four tiles further than they used to now, not two.
    When each land wakes: Lucent's roads after the throne, Ossaria after Darkglass Mine, Gravenmoor's after the Barrow, Zenith after the Crucible, Nadir after Underveil, Elowen after the Great Tree,
    Ashkaar and Isenmar after the White Flame. No Gyms (the Wardens' last stands are there).
 
