@@ -391,36 +391,154 @@ events:
         then:
         - if: '!pfm?(:rb_ch19_ruin_tag_done)'
           then:
-          - 'Narration: Beneath bruised eclipse skies, three rivals who never agreed on anything stand shoulder-to-shoulder at the Arch:'
-          - 'Narration: Commander Hollis, Captain Astrid, and Warden Juno.'
+          - {script: '# walk 51 17 up x
+
+              px, py, r = $game_player.x, $game_player.y, []
+
+              (px - 51).abs.times { r.push((px > 51) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+              (py - 17).abs.times { r.push((py > 17) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+          - {waitmove: true}
+          - {wait: 10}
+          - {script: 'defined?(pfm_shake) ? pfm_shake(1, 4, 30) : $game_screen.start_shake(1, 4, 30)'}
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [down, turn_down]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [down, turn_down]
+              wait: true
+          - {wait: 8}
           - '\pf[HOLLIS,serious]Hollis: I spent ten years fighting Isenmar''s shields—and today I''m proud to stand beside Captain Astrid against you.'
           - '\pf[ASTRID,angry]Captain Astrid: You stole seven kingdoms'' lifeblood and didn''t even blink at the refugees burning on the dunes!'
+          - move:
+              who: RB Juno (Eighteen Gates)
+              route: [down, turn_down]
+              wait: true
           - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off Edda''s ferry in Ferrow''s Landing—stop right here!'
           - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
             then:
             - {script: 'pfm_set(:rb_ch19_ruin_tag_done)'}
+            - {se: Player bump}
+            - move:
+                who: RB Astrid (Eighteen Gates)
+                route: [dir_fix_on, left, dir_fix_off, turn_right]
+                wait: false
+            - move:
+                who: RB Hollis (Eighteen Gates)
+                route: [dir_fix_on, up, dir_fix_off, turn_down]
+                wait: true
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route: [turn_left]
+                wait: true
             - '\pf[ASTRID,sad]Captain Astrid: ...Hold the arch, Juno... don''t let them pass...'
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route: [left, turn_down]
+                wait: true
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch19_ruin_tag_done)
           then:
           - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you—then I have to try!'
           - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
             then:
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route:
+                - through_on
+                - dir_fix_on
+                - up
+                - right
+                - dir_fix_off
+                - graphic: [kneel_JUNO, 0, 8, 0]
+                wait: true
+            - {wait: 10}
             - '\pf[JUNO,sad]Juno: ...I''m sorry, Velmora...'
             - '\pf[HOLLIS,deadpan]Hollis: ...Gods help Crownhaven.'
-            - 'Narration: No horn sounds. You step through the Eighteen Gates alone.'
+            - {wait: 20}
+            - move:
+                who: player
+                route:
+                - through_on
+                - up 4
+                - {opacity: 0}
+                wait: true
+            - tone: [-255, -255, -255, 0, 18]
+            - {wait: 18}
             - var: [RB_CH19_STEP, 1]
+            - {script: '$game_player.moveto(51, 13); $game_player.opacity = 255; $game_player.through = false'}
+            - tone: [0, 0, 0, 0, 18]
+            - {wait: 18}
         else:
-        - 'Narration: Commander Hollis stands alone in full dress coat before the Eighteen Gates Arch—no Mandate troopers behind him.'
+        - {script: '# walk 51 16 up x
+
+            px, py, r = $game_player.x, $game_player.y, []
+
+            (px - 51).abs.times { r.push((px > 51) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+            (py - 16).abs.times { r.push((py > 16) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+        - {waitmove: true}
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route:
+            - graphic: [pose_HOLLIS, 0, 2, 1]
+            - wait 5
+            - graphic: [pose_HOLLIS, 0, 2, 3]
+            - wait 5
+            - graphic: [HOLLIS, 0, 2, 0]
+            wait: true
+        - {wait: 8}
         - '\pf[HOLLIS,neutral]Hollis: Alone this time, \PN. No emergency charter. No sirens. Just one soldier keeping an old promise to his Director.'
         - '\pf[HOLLIS,serious]Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order so the lamps stayed lit.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [turn_up]
+            wait: true
+        - {wait: 10}
         - '\pf[HOLLIS,serious]Hollis: Orin believes only a bound Jewel can keep Velmora standing. You believe Velmora can stand on its own.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [face_player]
+            wait: true
         - '\pf[HOLLIS,neutral]Hollis: I won''t hide behind paperwork today. If the Open Sky has steel behind its hope—show it to me here.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [down]
+            wait: true
+        - move:
+            who: player
+            route: [dir_fix_on, down, dir_fix_off]
+            wait: true
         - '\pf[HOLLIS,serious]Hollis: Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!'
         - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
           then:
           - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a single wasted turn, and not one move thrown out of anger.'
-          - 'Narration: Hollis exhales once, steps cleanly off the center flagstone, and renders a sharp, genuine salute.'
+          - {wait: 10}
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route:
+              - through_on
+              - up
+              - left 2
+              - turn_right
+              - wait 6
+              - graphic: [pose_HOLLIS, 0, 2, 3]
+              wait: true
+          - {wait: 14}
+          - {se: Ferry Foghorn}
+          - {script: 'defined?(pfm_shake) ? pfm_shake(2, 4, 24) : $game_screen.start_shake(2, 4, 24)'}
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route:
+              - graphic: [HOLLIS, 0, 6, 0]
+              - face_player
+              wait: true
           - if: pf_chose?(:ch10_standoff, :astrid)
             then: ['\pf[HOLLIS,neutral]Hollis: You stood with Captain Astrid at the whale-ribs. I wrote you down as an obstruction.', 'Hollis: I''ve been back through
                 the file. You were one. I''m glad somebody was.']
@@ -461,36 +579,154 @@ events:
         then:
         - if: '!pfm?(:rb_ch19_ruin_tag_done)'
           then:
-          - 'Narration: Beneath bruised eclipse skies, three rivals who never agreed on anything stand shoulder-to-shoulder at the Arch:'
-          - 'Narration: Commander Hollis, Captain Astrid, and Warden Juno.'
+          - {script: '# walk 51 17 up x
+
+              px, py, r = $game_player.x, $game_player.y, []
+
+              (px - 51).abs.times { r.push((px > 51) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+              (py - 17).abs.times { r.push((py > 17) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+          - {waitmove: true}
+          - {wait: 10}
+          - {script: 'defined?(pfm_shake) ? pfm_shake(1, 4, 30) : $game_screen.start_shake(1, 4, 30)'}
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [down, turn_down]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [down, turn_down]
+              wait: true
+          - {wait: 8}
           - '\pf[HOLLIS,serious]Hollis: I spent ten years fighting Isenmar''s shields—and today I''m proud to stand beside Captain Astrid against you.'
           - '\pf[ASTRID,angry]Captain Astrid: You stole seven kingdoms'' lifeblood and didn''t even blink at the refugees burning on the dunes!'
+          - move:
+              who: RB Juno (Eighteen Gates)
+              route: [down, turn_down]
+              wait: true
           - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off Edda''s ferry in Ferrow''s Landing—stop right here!'
           - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
             then:
             - {script: 'pfm_set(:rb_ch19_ruin_tag_done)'}
+            - {se: Player bump}
+            - move:
+                who: RB Astrid (Eighteen Gates)
+                route: [dir_fix_on, left, dir_fix_off, turn_right]
+                wait: false
+            - move:
+                who: RB Hollis (Eighteen Gates)
+                route: [dir_fix_on, up, dir_fix_off, turn_down]
+                wait: true
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route: [turn_left]
+                wait: true
             - '\pf[ASTRID,sad]Captain Astrid: ...Hold the arch, Juno... don''t let them pass...'
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route: [left, turn_down]
+                wait: true
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch19_ruin_tag_done)
           then:
           - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you—then I have to try!'
           - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
             then:
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route:
+                - through_on
+                - dir_fix_on
+                - up
+                - right
+                - dir_fix_off
+                - graphic: [kneel_JUNO, 0, 8, 0]
+                wait: true
+            - {wait: 10}
             - '\pf[JUNO,sad]Juno: ...I''m sorry, Velmora...'
             - '\pf[HOLLIS,deadpan]Hollis: ...Gods help Crownhaven.'
-            - 'Narration: No horn sounds. You step through the Eighteen Gates alone.'
+            - {wait: 20}
+            - move:
+                who: player
+                route:
+                - through_on
+                - up 4
+                - {opacity: 0}
+                wait: true
+            - tone: [-255, -255, -255, 0, 18]
+            - {wait: 18}
             - var: [RB_CH19_STEP, 1]
+            - {script: '$game_player.moveto(51, 13); $game_player.opacity = 255; $game_player.through = false'}
+            - tone: [0, 0, 0, 0, 18]
+            - {wait: 18}
         else:
-        - 'Narration: Commander Hollis stands alone in full dress coat before the Eighteen Gates Arch—no Mandate troopers behind him.'
+        - {script: '# walk 51 16 up x
+
+            px, py, r = $game_player.x, $game_player.y, []
+
+            (px - 51).abs.times { r.push((px > 51) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+            (py - 16).abs.times { r.push((py > 16) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+        - {waitmove: true}
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route:
+            - graphic: [pose_HOLLIS, 0, 2, 1]
+            - wait 5
+            - graphic: [pose_HOLLIS, 0, 2, 3]
+            - wait 5
+            - graphic: [HOLLIS, 0, 2, 0]
+            wait: true
+        - {wait: 8}
         - '\pf[HOLLIS,neutral]Hollis: Alone this time, \PN. No emergency charter. No sirens. Just one soldier keeping an old promise to his Director.'
         - '\pf[HOLLIS,serious]Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order so the lamps stayed lit.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [turn_up]
+            wait: true
+        - {wait: 10}
         - '\pf[HOLLIS,serious]Hollis: Orin believes only a bound Jewel can keep Velmora standing. You believe Velmora can stand on its own.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [face_player]
+            wait: true
         - '\pf[HOLLIS,neutral]Hollis: I won''t hide behind paperwork today. If the Open Sky has steel behind its hope—show it to me here.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [down]
+            wait: true
+        - move:
+            who: player
+            route: [dir_fix_on, down, dir_fix_off]
+            wait: true
         - '\pf[HOLLIS,serious]Hollis: Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!'
         - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
           then:
           - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a single wasted turn, and not one move thrown out of anger.'
-          - 'Narration: Hollis exhales once, steps cleanly off the center flagstone, and renders a sharp, genuine salute.'
+          - {wait: 10}
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route:
+              - through_on
+              - up
+              - left 2
+              - turn_right
+              - wait 6
+              - graphic: [pose_HOLLIS, 0, 2, 3]
+              wait: true
+          - {wait: 14}
+          - {se: Ferry Foghorn}
+          - {script: 'defined?(pfm_shake) ? pfm_shake(2, 4, 24) : $game_screen.start_shake(2, 4, 24)'}
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route:
+              - graphic: [HOLLIS, 0, 6, 0]
+              - face_player
+              wait: true
           - if: pf_chose?(:ch10_standoff, :astrid)
             then: ['\pf[HOLLIS,neutral]Hollis: You stood with Captain Astrid at the whale-ribs. I wrote you down as an obstruction.', 'Hollis: I''ve been back through
                 the file. You were one. I''m glad somebody was.']
@@ -532,36 +768,154 @@ events:
         then:
         - if: '!pfm?(:rb_ch19_ruin_tag_done)'
           then:
-          - 'Narration: Beneath bruised eclipse skies, three rivals who never agreed on anything stand shoulder-to-shoulder at the Arch:'
-          - 'Narration: Commander Hollis, Captain Astrid, and Warden Juno.'
+          - {script: '# walk 51 17 up x
+
+              px, py, r = $game_player.x, $game_player.y, []
+
+              (px - 51).abs.times { r.push((px > 51) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+              (py - 17).abs.times { r.push((py > 17) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+          - {waitmove: true}
+          - {wait: 10}
+          - {script: 'defined?(pfm_shake) ? pfm_shake(1, 4, 30) : $game_screen.start_shake(1, 4, 30)'}
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [down, turn_down]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [down, turn_down]
+              wait: true
+          - {wait: 8}
           - '\pf[HOLLIS,serious]Hollis: I spent ten years fighting Isenmar''s shields—and today I''m proud to stand beside Captain Astrid against you.'
           - '\pf[ASTRID,angry]Captain Astrid: You stole seven kingdoms'' lifeblood and didn''t even blink at the refugees burning on the dunes!'
+          - move:
+              who: RB Juno (Eighteen Gates)
+              route: [down, turn_down]
+              wait: true
           - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off Edda''s ferry in Ferrow''s Landing—stop right here!'
           - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
             then:
             - {script: 'pfm_set(:rb_ch19_ruin_tag_done)'}
+            - {se: Player bump}
+            - move:
+                who: RB Astrid (Eighteen Gates)
+                route: [dir_fix_on, left, dir_fix_off, turn_right]
+                wait: false
+            - move:
+                who: RB Hollis (Eighteen Gates)
+                route: [dir_fix_on, up, dir_fix_off, turn_down]
+                wait: true
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route: [turn_left]
+                wait: true
             - '\pf[ASTRID,sad]Captain Astrid: ...Hold the arch, Juno... don''t let them pass...'
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route: [left, turn_down]
+                wait: true
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch19_ruin_tag_done)
           then:
           - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you—then I have to try!'
           - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
             then:
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route:
+                - through_on
+                - dir_fix_on
+                - up
+                - right
+                - dir_fix_off
+                - graphic: [kneel_JUNO, 0, 8, 0]
+                wait: true
+            - {wait: 10}
             - '\pf[JUNO,sad]Juno: ...I''m sorry, Velmora...'
             - '\pf[HOLLIS,deadpan]Hollis: ...Gods help Crownhaven.'
-            - 'Narration: No horn sounds. You step through the Eighteen Gates alone.'
+            - {wait: 20}
+            - move:
+                who: player
+                route:
+                - through_on
+                - up 4
+                - {opacity: 0}
+                wait: true
+            - tone: [-255, -255, -255, 0, 18]
+            - {wait: 18}
             - var: [RB_CH19_STEP, 1]
+            - {script: '$game_player.moveto(51, 13); $game_player.opacity = 255; $game_player.through = false'}
+            - tone: [0, 0, 0, 0, 18]
+            - {wait: 18}
         else:
-        - 'Narration: Commander Hollis stands alone in full dress coat before the Eighteen Gates Arch—no Mandate troopers behind him.'
+        - {script: '# walk 51 16 up x
+
+            px, py, r = $game_player.x, $game_player.y, []
+
+            (px - 51).abs.times { r.push((px > 51) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+            (py - 16).abs.times { r.push((py > 16) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+        - {waitmove: true}
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route:
+            - graphic: [pose_HOLLIS, 0, 2, 1]
+            - wait 5
+            - graphic: [pose_HOLLIS, 0, 2, 3]
+            - wait 5
+            - graphic: [HOLLIS, 0, 2, 0]
+            wait: true
+        - {wait: 8}
         - '\pf[HOLLIS,neutral]Hollis: Alone this time, \PN. No emergency charter. No sirens. Just one soldier keeping an old promise to his Director.'
         - '\pf[HOLLIS,serious]Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order so the lamps stayed lit.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [turn_up]
+            wait: true
+        - {wait: 10}
         - '\pf[HOLLIS,serious]Hollis: Orin believes only a bound Jewel can keep Velmora standing. You believe Velmora can stand on its own.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [face_player]
+            wait: true
         - '\pf[HOLLIS,neutral]Hollis: I won''t hide behind paperwork today. If the Open Sky has steel behind its hope—show it to me here.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [down]
+            wait: true
+        - move:
+            who: player
+            route: [dir_fix_on, down, dir_fix_off]
+            wait: true
         - '\pf[HOLLIS,serious]Hollis: Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!'
         - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
           then:
           - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a single wasted turn, and not one move thrown out of anger.'
-          - 'Narration: Hollis exhales once, steps cleanly off the center flagstone, and renders a sharp, genuine salute.'
+          - {wait: 10}
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route:
+              - through_on
+              - up
+              - left 2
+              - turn_right
+              - wait 6
+              - graphic: [pose_HOLLIS, 0, 2, 3]
+              wait: true
+          - {wait: 14}
+          - {se: Ferry Foghorn}
+          - {script: 'defined?(pfm_shake) ? pfm_shake(2, 4, 24) : $game_screen.start_shake(2, 4, 24)'}
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route:
+              - graphic: [HOLLIS, 0, 6, 0]
+              - face_player
+              wait: true
           - if: pf_chose?(:ch10_standoff, :astrid)
             then: ['\pf[HOLLIS,neutral]Hollis: You stood with Captain Astrid at the whale-ribs. I wrote you down as an obstruction.', 'Hollis: I''ve been back through
                 the file. You were one. I''m glad somebody was.']
@@ -603,36 +957,154 @@ events:
         then:
         - if: '!pfm?(:rb_ch19_ruin_tag_done)'
           then:
-          - 'Narration: Beneath bruised eclipse skies, three rivals who never agreed on anything stand shoulder-to-shoulder at the Arch:'
-          - 'Narration: Commander Hollis, Captain Astrid, and Warden Juno.'
+          - {script: '# walk 51 17 up x
+
+              px, py, r = $game_player.x, $game_player.y, []
+
+              (px - 51).abs.times { r.push((px > 51) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+              (py - 17).abs.times { r.push((py > 17) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+          - {waitmove: true}
+          - {wait: 10}
+          - {script: 'defined?(pfm_shake) ? pfm_shake(1, 4, 30) : $game_screen.start_shake(1, 4, 30)'}
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [down, turn_down]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [down, turn_down]
+              wait: true
+          - {wait: 8}
           - '\pf[HOLLIS,serious]Hollis: I spent ten years fighting Isenmar''s shields—and today I''m proud to stand beside Captain Astrid against you.'
           - '\pf[ASTRID,angry]Captain Astrid: You stole seven kingdoms'' lifeblood and didn''t even blink at the refugees burning on the dunes!'
+          - move:
+              who: RB Juno (Eighteen Gates)
+              route: [down, turn_down]
+              wait: true
           - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off Edda''s ferry in Ferrow''s Landing—stop right here!'
           - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
             then:
             - {script: 'pfm_set(:rb_ch19_ruin_tag_done)'}
+            - {se: Player bump}
+            - move:
+                who: RB Astrid (Eighteen Gates)
+                route: [dir_fix_on, left, dir_fix_off, turn_right]
+                wait: false
+            - move:
+                who: RB Hollis (Eighteen Gates)
+                route: [dir_fix_on, up, dir_fix_off, turn_down]
+                wait: true
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route: [turn_left]
+                wait: true
             - '\pf[ASTRID,sad]Captain Astrid: ...Hold the arch, Juno... don''t let them pass...'
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route: [left, turn_down]
+                wait: true
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch19_ruin_tag_done)
           then:
           - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you—then I have to try!'
           - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
             then:
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route:
+                - through_on
+                - dir_fix_on
+                - up
+                - right
+                - dir_fix_off
+                - graphic: [kneel_JUNO, 0, 8, 0]
+                wait: true
+            - {wait: 10}
             - '\pf[JUNO,sad]Juno: ...I''m sorry, Velmora...'
             - '\pf[HOLLIS,deadpan]Hollis: ...Gods help Crownhaven.'
-            - 'Narration: No horn sounds. You step through the Eighteen Gates alone.'
+            - {wait: 20}
+            - move:
+                who: player
+                route:
+                - through_on
+                - up 4
+                - {opacity: 0}
+                wait: true
+            - tone: [-255, -255, -255, 0, 18]
+            - {wait: 18}
             - var: [RB_CH19_STEP, 1]
+            - {script: '$game_player.moveto(51, 13); $game_player.opacity = 255; $game_player.through = false'}
+            - tone: [0, 0, 0, 0, 18]
+            - {wait: 18}
         else:
-        - 'Narration: Commander Hollis stands alone in full dress coat before the Eighteen Gates Arch—no Mandate troopers behind him.'
+        - {script: '# walk 51 16 up x
+
+            px, py, r = $game_player.x, $game_player.y, []
+
+            (px - 51).abs.times { r.push((px > 51) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+            (py - 16).abs.times { r.push((py > 16) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+        - {waitmove: true}
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route:
+            - graphic: [pose_HOLLIS, 0, 2, 1]
+            - wait 5
+            - graphic: [pose_HOLLIS, 0, 2, 3]
+            - wait 5
+            - graphic: [HOLLIS, 0, 2, 0]
+            wait: true
+        - {wait: 8}
         - '\pf[HOLLIS,neutral]Hollis: Alone this time, \PN. No emergency charter. No sirens. Just one soldier keeping an old promise to his Director.'
         - '\pf[HOLLIS,serious]Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order so the lamps stayed lit.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [turn_up]
+            wait: true
+        - {wait: 10}
         - '\pf[HOLLIS,serious]Hollis: Orin believes only a bound Jewel can keep Velmora standing. You believe Velmora can stand on its own.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [face_player]
+            wait: true
         - '\pf[HOLLIS,neutral]Hollis: I won''t hide behind paperwork today. If the Open Sky has steel behind its hope—show it to me here.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [down]
+            wait: true
+        - move:
+            who: player
+            route: [dir_fix_on, down, dir_fix_off]
+            wait: true
         - '\pf[HOLLIS,serious]Hollis: Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!'
         - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
           then:
           - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a single wasted turn, and not one move thrown out of anger.'
-          - 'Narration: Hollis exhales once, steps cleanly off the center flagstone, and renders a sharp, genuine salute.'
+          - {wait: 10}
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route:
+              - through_on
+              - up
+              - left 2
+              - turn_right
+              - wait 6
+              - graphic: [pose_HOLLIS, 0, 2, 3]
+              wait: true
+          - {wait: 14}
+          - {se: Ferry Foghorn}
+          - {script: 'defined?(pfm_shake) ? pfm_shake(2, 4, 24) : $game_screen.start_shake(2, 4, 24)'}
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route:
+              - graphic: [HOLLIS, 0, 6, 0]
+              - face_player
+              wait: true
           - if: pf_chose?(:ch10_standoff, :astrid)
             then: ['\pf[HOLLIS,neutral]Hollis: You stood with Captain Astrid at the whale-ribs. I wrote you down as an obstruction.', 'Hollis: I''ve been back through
                 the file. You were one. I''m glad somebody was.']
@@ -674,36 +1146,154 @@ events:
         then:
         - if: '!pfm?(:rb_ch19_ruin_tag_done)'
           then:
-          - 'Narration: Beneath bruised eclipse skies, three rivals who never agreed on anything stand shoulder-to-shoulder at the Arch:'
-          - 'Narration: Commander Hollis, Captain Astrid, and Warden Juno.'
+          - {script: '# walk 51 17 up x
+
+              px, py, r = $game_player.x, $game_player.y, []
+
+              (px - 51).abs.times { r.push((px > 51) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+              (py - 17).abs.times { r.push((py > 17) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+          - {waitmove: true}
+          - {wait: 10}
+          - {script: 'defined?(pfm_shake) ? pfm_shake(1, 4, 30) : $game_screen.start_shake(1, 4, 30)'}
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [down, turn_down]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [down, turn_down]
+              wait: true
+          - {wait: 8}
           - '\pf[HOLLIS,serious]Hollis: I spent ten years fighting Isenmar''s shields—and today I''m proud to stand beside Captain Astrid against you.'
           - '\pf[ASTRID,angry]Captain Astrid: You stole seven kingdoms'' lifeblood and didn''t even blink at the refugees burning on the dunes!'
+          - move:
+              who: RB Juno (Eighteen Gates)
+              route: [down, turn_down]
+              wait: true
           - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off Edda''s ferry in Ferrow''s Landing—stop right here!'
           - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
             then:
             - {script: 'pfm_set(:rb_ch19_ruin_tag_done)'}
+            - {se: Player bump}
+            - move:
+                who: RB Astrid (Eighteen Gates)
+                route: [dir_fix_on, left, dir_fix_off, turn_right]
+                wait: false
+            - move:
+                who: RB Hollis (Eighteen Gates)
+                route: [dir_fix_on, up, dir_fix_off, turn_down]
+                wait: true
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route: [turn_left]
+                wait: true
             - '\pf[ASTRID,sad]Captain Astrid: ...Hold the arch, Juno... don''t let them pass...'
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route: [left, turn_down]
+                wait: true
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch19_ruin_tag_done)
           then:
           - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you—then I have to try!'
           - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
             then:
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route:
+                - through_on
+                - dir_fix_on
+                - up
+                - right
+                - dir_fix_off
+                - graphic: [kneel_JUNO, 0, 8, 0]
+                wait: true
+            - {wait: 10}
             - '\pf[JUNO,sad]Juno: ...I''m sorry, Velmora...'
             - '\pf[HOLLIS,deadpan]Hollis: ...Gods help Crownhaven.'
-            - 'Narration: No horn sounds. You step through the Eighteen Gates alone.'
+            - {wait: 20}
+            - move:
+                who: player
+                route:
+                - through_on
+                - up 4
+                - {opacity: 0}
+                wait: true
+            - tone: [-255, -255, -255, 0, 18]
+            - {wait: 18}
             - var: [RB_CH19_STEP, 1]
+            - {script: '$game_player.moveto(51, 13); $game_player.opacity = 255; $game_player.through = false'}
+            - tone: [0, 0, 0, 0, 18]
+            - {wait: 18}
         else:
-        - 'Narration: Commander Hollis stands alone in full dress coat before the Eighteen Gates Arch—no Mandate troopers behind him.'
+        - {script: '# walk 51 16 up x
+
+            px, py, r = $game_player.x, $game_player.y, []
+
+            (px - 51).abs.times { r.push((px > 51) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+            (py - 16).abs.times { r.push((py > 16) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+        - {waitmove: true}
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route:
+            - graphic: [pose_HOLLIS, 0, 2, 1]
+            - wait 5
+            - graphic: [pose_HOLLIS, 0, 2, 3]
+            - wait 5
+            - graphic: [HOLLIS, 0, 2, 0]
+            wait: true
+        - {wait: 8}
         - '\pf[HOLLIS,neutral]Hollis: Alone this time, \PN. No emergency charter. No sirens. Just one soldier keeping an old promise to his Director.'
         - '\pf[HOLLIS,serious]Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order so the lamps stayed lit.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [turn_up]
+            wait: true
+        - {wait: 10}
         - '\pf[HOLLIS,serious]Hollis: Orin believes only a bound Jewel can keep Velmora standing. You believe Velmora can stand on its own.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [face_player]
+            wait: true
         - '\pf[HOLLIS,neutral]Hollis: I won''t hide behind paperwork today. If the Open Sky has steel behind its hope—show it to me here.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [down]
+            wait: true
+        - move:
+            who: player
+            route: [dir_fix_on, down, dir_fix_off]
+            wait: true
         - '\pf[HOLLIS,serious]Hollis: Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!'
         - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
           then:
           - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a single wasted turn, and not one move thrown out of anger.'
-          - 'Narration: Hollis exhales once, steps cleanly off the center flagstone, and renders a sharp, genuine salute.'
+          - {wait: 10}
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route:
+              - through_on
+              - up
+              - left 2
+              - turn_right
+              - wait 6
+              - graphic: [pose_HOLLIS, 0, 2, 3]
+              wait: true
+          - {wait: 14}
+          - {se: Ferry Foghorn}
+          - {script: 'defined?(pfm_shake) ? pfm_shake(2, 4, 24) : $game_screen.start_shake(2, 4, 24)'}
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route:
+              - graphic: [HOLLIS, 0, 6, 0]
+              - face_player
+              wait: true
           - if: pf_chose?(:ch10_standoff, :astrid)
             then: ['\pf[HOLLIS,neutral]Hollis: You stood with Captain Astrid at the whale-ribs. I wrote you down as an obstruction.', 'Hollis: I''ve been back through
                 the file. You were one. I''m glad somebody was.']
@@ -745,36 +1335,154 @@ events:
         then:
         - if: '!pfm?(:rb_ch19_ruin_tag_done)'
           then:
-          - 'Narration: Beneath bruised eclipse skies, three rivals who never agreed on anything stand shoulder-to-shoulder at the Arch:'
-          - 'Narration: Commander Hollis, Captain Astrid, and Warden Juno.'
+          - {script: '# walk 51 17 up x
+
+              px, py, r = $game_player.x, $game_player.y, []
+
+              (px - 51).abs.times { r.push((px > 51) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+              (py - 17).abs.times { r.push((py > 17) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+          - {waitmove: true}
+          - {wait: 10}
+          - {script: 'defined?(pfm_shake) ? pfm_shake(1, 4, 30) : $game_screen.start_shake(1, 4, 30)'}
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [down, turn_down]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [down, turn_down]
+              wait: true
+          - {wait: 8}
           - '\pf[HOLLIS,serious]Hollis: I spent ten years fighting Isenmar''s shields—and today I''m proud to stand beside Captain Astrid against you.'
           - '\pf[ASTRID,angry]Captain Astrid: You stole seven kingdoms'' lifeblood and didn''t even blink at the refugees burning on the dunes!'
+          - move:
+              who: RB Juno (Eighteen Gates)
+              route: [down, turn_down]
+              wait: true
           - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off Edda''s ferry in Ferrow''s Landing—stop right here!'
           - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
             then:
             - {script: 'pfm_set(:rb_ch19_ruin_tag_done)'}
+            - {se: Player bump}
+            - move:
+                who: RB Astrid (Eighteen Gates)
+                route: [dir_fix_on, left, dir_fix_off, turn_right]
+                wait: false
+            - move:
+                who: RB Hollis (Eighteen Gates)
+                route: [dir_fix_on, up, dir_fix_off, turn_down]
+                wait: true
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route: [turn_left]
+                wait: true
             - '\pf[ASTRID,sad]Captain Astrid: ...Hold the arch, Juno... don''t let them pass...'
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route: [left, turn_down]
+                wait: true
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch19_ruin_tag_done)
           then:
           - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you—then I have to try!'
           - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
             then:
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route:
+                - through_on
+                - dir_fix_on
+                - up
+                - right
+                - dir_fix_off
+                - graphic: [kneel_JUNO, 0, 8, 0]
+                wait: true
+            - {wait: 10}
             - '\pf[JUNO,sad]Juno: ...I''m sorry, Velmora...'
             - '\pf[HOLLIS,deadpan]Hollis: ...Gods help Crownhaven.'
-            - 'Narration: No horn sounds. You step through the Eighteen Gates alone.'
+            - {wait: 20}
+            - move:
+                who: player
+                route:
+                - through_on
+                - up 4
+                - {opacity: 0}
+                wait: true
+            - tone: [-255, -255, -255, 0, 18]
+            - {wait: 18}
             - var: [RB_CH19_STEP, 1]
+            - {script: '$game_player.moveto(51, 13); $game_player.opacity = 255; $game_player.through = false'}
+            - tone: [0, 0, 0, 0, 18]
+            - {wait: 18}
         else:
-        - 'Narration: Commander Hollis stands alone in full dress coat before the Eighteen Gates Arch—no Mandate troopers behind him.'
+        - {script: '# walk 51 16 up x
+
+            px, py, r = $game_player.x, $game_player.y, []
+
+            (px - 51).abs.times { r.push((px > 51) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+            (py - 16).abs.times { r.push((py > 16) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+        - {waitmove: true}
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route:
+            - graphic: [pose_HOLLIS, 0, 2, 1]
+            - wait 5
+            - graphic: [pose_HOLLIS, 0, 2, 3]
+            - wait 5
+            - graphic: [HOLLIS, 0, 2, 0]
+            wait: true
+        - {wait: 8}
         - '\pf[HOLLIS,neutral]Hollis: Alone this time, \PN. No emergency charter. No sirens. Just one soldier keeping an old promise to his Director.'
         - '\pf[HOLLIS,serious]Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order so the lamps stayed lit.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [turn_up]
+            wait: true
+        - {wait: 10}
         - '\pf[HOLLIS,serious]Hollis: Orin believes only a bound Jewel can keep Velmora standing. You believe Velmora can stand on its own.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [face_player]
+            wait: true
         - '\pf[HOLLIS,neutral]Hollis: I won''t hide behind paperwork today. If the Open Sky has steel behind its hope—show it to me here.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [down]
+            wait: true
+        - move:
+            who: player
+            route: [dir_fix_on, down, dir_fix_off]
+            wait: true
         - '\pf[HOLLIS,serious]Hollis: Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!'
         - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
           then:
           - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a single wasted turn, and not one move thrown out of anger.'
-          - 'Narration: Hollis exhales once, steps cleanly off the center flagstone, and renders a sharp, genuine salute.'
+          - {wait: 10}
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route:
+              - through_on
+              - up
+              - left 2
+              - turn_right
+              - wait 6
+              - graphic: [pose_HOLLIS, 0, 2, 3]
+              wait: true
+          - {wait: 14}
+          - {se: Ferry Foghorn}
+          - {script: 'defined?(pfm_shake) ? pfm_shake(2, 4, 24) : $game_screen.start_shake(2, 4, 24)'}
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route:
+              - graphic: [HOLLIS, 0, 6, 0]
+              - face_player
+              wait: true
           - if: pf_chose?(:ch10_standoff, :astrid)
             then: ['\pf[HOLLIS,neutral]Hollis: You stood with Captain Astrid at the whale-ribs. I wrote you down as an obstruction.', 'Hollis: I''ve been back through
                 the file. You were one. I''m glad somebody was.']
@@ -816,36 +1524,154 @@ events:
         then:
         - if: '!pfm?(:rb_ch19_ruin_tag_done)'
           then:
-          - 'Narration: Beneath bruised eclipse skies, three rivals who never agreed on anything stand shoulder-to-shoulder at the Arch:'
-          - 'Narration: Commander Hollis, Captain Astrid, and Warden Juno.'
+          - {script: '# walk 51 17 up x
+
+              px, py, r = $game_player.x, $game_player.y, []
+
+              (px - 51).abs.times { r.push((px > 51) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+              (py - 17).abs.times { r.push((py > 17) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+          - {waitmove: true}
+          - {wait: 10}
+          - {script: 'defined?(pfm_shake) ? pfm_shake(1, 4, 30) : $game_screen.start_shake(1, 4, 30)'}
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [down, turn_down]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [down, turn_down]
+              wait: true
+          - {wait: 8}
           - '\pf[HOLLIS,serious]Hollis: I spent ten years fighting Isenmar''s shields—and today I''m proud to stand beside Captain Astrid against you.'
           - '\pf[ASTRID,angry]Captain Astrid: You stole seven kingdoms'' lifeblood and didn''t even blink at the refugees burning on the dunes!'
+          - move:
+              who: RB Juno (Eighteen Gates)
+              route: [down, turn_down]
+              wait: true
           - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off Edda''s ferry in Ferrow''s Landing—stop right here!'
           - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
             then:
             - {script: 'pfm_set(:rb_ch19_ruin_tag_done)'}
+            - {se: Player bump}
+            - move:
+                who: RB Astrid (Eighteen Gates)
+                route: [dir_fix_on, left, dir_fix_off, turn_right]
+                wait: false
+            - move:
+                who: RB Hollis (Eighteen Gates)
+                route: [dir_fix_on, up, dir_fix_off, turn_down]
+                wait: true
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route: [turn_left]
+                wait: true
             - '\pf[ASTRID,sad]Captain Astrid: ...Hold the arch, Juno... don''t let them pass...'
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route: [left, turn_down]
+                wait: true
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch19_ruin_tag_done)
           then:
           - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you—then I have to try!'
           - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
             then:
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route:
+                - through_on
+                - dir_fix_on
+                - up
+                - right
+                - dir_fix_off
+                - graphic: [kneel_JUNO, 0, 8, 0]
+                wait: true
+            - {wait: 10}
             - '\pf[JUNO,sad]Juno: ...I''m sorry, Velmora...'
             - '\pf[HOLLIS,deadpan]Hollis: ...Gods help Crownhaven.'
-            - 'Narration: No horn sounds. You step through the Eighteen Gates alone.'
+            - {wait: 20}
+            - move:
+                who: player
+                route:
+                - through_on
+                - up 4
+                - {opacity: 0}
+                wait: true
+            - tone: [-255, -255, -255, 0, 18]
+            - {wait: 18}
             - var: [RB_CH19_STEP, 1]
+            - {script: '$game_player.moveto(51, 13); $game_player.opacity = 255; $game_player.through = false'}
+            - tone: [0, 0, 0, 0, 18]
+            - {wait: 18}
         else:
-        - 'Narration: Commander Hollis stands alone in full dress coat before the Eighteen Gates Arch—no Mandate troopers behind him.'
+        - {script: '# walk 51 16 up x
+
+            px, py, r = $game_player.x, $game_player.y, []
+
+            (px - 51).abs.times { r.push((px > 51) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+            (py - 16).abs.times { r.push((py > 16) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+        - {waitmove: true}
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route:
+            - graphic: [pose_HOLLIS, 0, 2, 1]
+            - wait 5
+            - graphic: [pose_HOLLIS, 0, 2, 3]
+            - wait 5
+            - graphic: [HOLLIS, 0, 2, 0]
+            wait: true
+        - {wait: 8}
         - '\pf[HOLLIS,neutral]Hollis: Alone this time, \PN. No emergency charter. No sirens. Just one soldier keeping an old promise to his Director.'
         - '\pf[HOLLIS,serious]Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order so the lamps stayed lit.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [turn_up]
+            wait: true
+        - {wait: 10}
         - '\pf[HOLLIS,serious]Hollis: Orin believes only a bound Jewel can keep Velmora standing. You believe Velmora can stand on its own.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [face_player]
+            wait: true
         - '\pf[HOLLIS,neutral]Hollis: I won''t hide behind paperwork today. If the Open Sky has steel behind its hope—show it to me here.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [down]
+            wait: true
+        - move:
+            who: player
+            route: [dir_fix_on, down, dir_fix_off]
+            wait: true
         - '\pf[HOLLIS,serious]Hollis: Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!'
         - if: setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
           then:
           - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a single wasted turn, and not one move thrown out of anger.'
-          - 'Narration: Hollis exhales once, steps cleanly off the center flagstone, and renders a sharp, genuine salute.'
+          - {wait: 10}
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route:
+              - through_on
+              - up
+              - left 2
+              - turn_right
+              - wait 6
+              - graphic: [pose_HOLLIS, 0, 2, 3]
+              wait: true
+          - {wait: 14}
+          - {se: Ferry Foghorn}
+          - {script: 'defined?(pfm_shake) ? pfm_shake(2, 4, 24) : $game_screen.start_shake(2, 4, 24)'}
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route:
+              - graphic: [HOLLIS, 0, 6, 0]
+              - face_player
+              wait: true
           - if: pf_chose?(:ch10_standoff, :astrid)
             then: ['\pf[HOLLIS,neutral]Hollis: You stood with Captain Astrid at the whale-ribs. I wrote you down as an obstruction.', 'Hollis: I''ve been back through
                 the file. You were one. I''m glad somebody was.']
@@ -1118,4 +1944,68 @@ events:
     cond:
       var: [STORY_CHAPTER, 20]
   story: who_you_become
+- type: event
+  name: RB Astrid (Eighteen Gates)
+  at: [50, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) == :ruin'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: ASTRID, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 19]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 1]
+  story: reboot_ch19
+- type: event
+  name: RB Juno (Eighteen Gates)
+  at: [52, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) == :ruin'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 19]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 1]
+  story: reboot_ch19
+- type: event
+  name: RB Hollis stood aside
+  at: [49, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin'}
+    - '\pf[HOLLIS,neutral]Hollis: Go on. I''m off duty.'
+    - 'Hollis: I''ve been standing here trying to think what one does.'
+    trigger: action
+    move: fixed
+    graphic: {sprite: HOLLIS, dir: right}
+    cond:
+      var: [RB_CH19_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 20]
+  story: reboot_ch19
 raw: data/raw/893.npy

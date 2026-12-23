@@ -26,6 +26,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import storylayer as SL
 from story_reboot_ch1 import P, N, S, IF, CH, MV, SE, HIDE, BACK, page, ev, strips, NAMES
+from story_reboot_ch13 import SHAKE, FLASH, SHOW, GONE, BUBBLE, TURN, WALK, extra      # the stage business
+from story_reboot_ch15 import NOT_RUIN, IS_RUIN
 
 TAG = 'reboot_ch19'
 STEP = 'RB_CH19_STEP'
@@ -47,41 +49,51 @@ def fight(call, field='PRISM_ARENA'):
 
 
 # ---- 893: The Coronation Road — Hollis's final honorable stand / the Last Alliance of Wardens ------------------------
+HOL, AST_G, JUN_G = ('RB %s (Eighteen Gates)' % n for n in ('Hollis', 'Astrid', 'Juno'))
+
+
 def coronation_road():
+    # He's alone in the arch, and he's doing his collar again (Ilsa, down the road, told him it was straight).
     canon = [
-        N('Narration', "Commander Hollis stands alone in full dress coat before the Eighteen Gates Arch—no Mandate troopers behind him."),
+        *WALK(51, 16, 'up', first='x'), MV(HOL, [{'graphic': ['pose_HOLLIS', 0, 2, 1]}, 'wait 5', {'graphic': ['pose_HOLLIS', 0, 2, 3]}, 'wait 5', {'graphic': ['HOLLIS', 0, 2, 0]}]), {'wait': 8},
         P('HOLLIS', 'neutral', "Alone this time, \\PN. No emergency charter. No sirens. Just one soldier keeping an old promise to his Director."),
         P('HOLLIS', 'serious', "Ten years I stood between seven kingdoms and winter dark. I signed every ugly order so the lamps stayed lit."),
+        TURN(HOL, 'up'), {'wait': 10},
         P('HOLLIS', 'serious', "Orin believes only a bound Jewel can keep Velmora standing. You believe Velmora can stand on its own."),
+        TURN(HOL, 'face_player'),
         P('HOLLIS', 'neutral', "I won't hide behind paperwork today. If the Open Sky has steel behind its hope—show it to me here."),
+        MV(HOL, ['down']), MV('player', ['dir_fix_on', 'down', 'dir_fix_off']),
         P('HOLLIS', 'serious', "Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!"),
         IF(fight(':COMMANDER_HOLLIS, "Hollis", 3', 'MOUNTAIN'), [
             P('HOLLIS', 'deadpan', "...Clean victory. Not a single wasted turn, and not one move thrown out of anger."),
-            N('Narration', "Hollis exhales once, steps cleanly off the center flagstone, and renders a sharp, genuine salute."),
+            {'wait': 10}, MV(HOL, ['through_on', 'up', 'left 2', 'turn_right', 'wait 6', {'graphic': ['pose_HOLLIS', 0, 2, 3]}]), {'wait': 14},   # out of your way, and a hand up
+            SE('Ferry Foghorn'), SHAKE(2, 4, 24), MV(HOL, [{'graphic': ['HOLLIS', 0, 6, 0]}, 'face_player']),
             P('HOLLIS', 'happy', "The Eighteen Gates are open, Challenger. Go win the Festival—and prove an old soldier wrong."),
             SETV(1),
         ]),
     ]
     ruin = [
         IF('!pfm?(:rb_ch19_ruin_tag_done)', [
-            N('Narration', "Beneath bruised eclipse skies, three rivals who never agreed on anything stand shoulder-to-shoulder at the Arch:"),
-            N('Narration', "Commander Hollis, Captain Astrid, and Warden Juno."),
+            *WALK(51, 17, 'up', first='x'), {'wait': 10}, SHAKE(1, 4, 30), MV(AST_G, ['down', 'turn_down'], wait=False), MV(HOL, ['down', 'turn_down']), {'wait': 8},
             P('HOLLIS', 'serious', "I spent ten years fighting Isenmar's shields—and today I'm proud to stand beside Captain Astrid against you."),
             P('ASTRID', 'angry', "You stole seven kingdoms' lifeblood and didn't even blink at the refugees burning on the dunes!"),
+            MV(JUN_G, ['down', 'turn_down']),
             P('JUNO', 'sad', "...Please, \\PN. For the kid who stepped off Edda's ferry in Ferrow's Landing—stop right here!"),
             IF(fight(':COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2', 'MOUNTAIN'), [
                 S('pfm_set(:rb_ch19_ruin_tag_done)'),
+                SE('Player bump'), MV(AST_G, ['dir_fix_on', 'left', 'dir_fix_off', 'turn_right'], wait=False), MV(HOL, ['dir_fix_on', 'up', 'dir_fix_off', 'turn_down']), TURN(JUN_G, 'left'),
                 P('ASTRID', 'sad', "...Hold the arch, Juno... don't let them pass..."),
+                MV(JUN_G, ['left', 'turn_down']),                                          # and she stands in the middle of it
                 S('$player.heal_party'),
             ]),
         ]),
         IF('pfm?(:rb_ch19_ruin_tag_done)', [
             P('JUNO', 'angry', "You broke every road we walked together. If nobody else can stop you—then I have to try!"),
             IF(fight(':RIVAL_JUNO, "Juno", 8', 'MOUNTAIN'), [
+                MV(JUN_G, ['through_on', 'dir_fix_on', 'up', 'right', 'dir_fix_off', {'graphic': ['kneel_JUNO', 0, 8, 0]}]), {'wait': 10},
                 P('JUNO', 'sad', "...I'm sorry, Velmora..."),
                 P('HOLLIS', 'deadpan', "...Gods help Crownhaven."),
-                N('Narration', "No horn sounds. You step through the Eighteen Gates alone."),
-                SETV(1),
+                {'wait': 20}, MV('player', ['through_on', 'up 4', {'opacity': 0}]), *BLACK, SETV(1), S('$game_player.moveto(51, 13); $game_player.opacity = 255; $game_player.through = false'), *FADEIN,
             ]),
         ]),
     ]
@@ -90,25 +102,33 @@ def coronation_road():
     for e in t:
         e['pages'].append(page([], cond=AT(1), through=True))
     return [
-        ev('RB Hollis (Eighteen Gates)', (51, 14), page([]), page(scene, 'HOLLIS', 'down', cond=CH19), page(HIDE, cond=AT(1))),
+        ev(HOL, (51, 14), page([]), page(scene, 'HOLLIS', 'down', cond=CH19), page(HIDE, cond=AT(1))),
+        extra(AST_G[3:], (50, 14), 'ASTRID', 'down', CH19, AT(1), cond=IS_RUIN, hidden=False), extra(JUN_G[3:], (52, 14), 'JUNO', 'down', CH19, AT(1), cond=IS_RUIN, hidden=False),
+        # where he stepped to, and he's still there on the way back
+        ev('RB Hollis stood aside', (49, 14), page([]),
+           page([{'comment': 'Condition: ' + NOT_RUIN}, P('HOLLIS', 'neutral', "Go on. I'm off duty."), N('Hollis', "I've been standing here trying to think what one does.")], 'HOLLIS', 'right', cond=AT(1)),
+           page(HIDE, cond={'var': ['STORY_CHAPTER', 20]})),
     ] + t
 
 
 # ---- 495: Processional Plaza — Harlan's eve bench (Canon) / Harlan & Zygarde Complete on the Basilica steps (Ruin) --
+HAR_P, ZY_P, ZYC_P = 'RB Harlan (Processional Plaza)', 'RB Zygarde (Processional Plaza)', 'RB Zygarde whole (Processional Plaza)'
+
+
 def processional_plaza():
     ruin = [IF(RUIN + ' && $game_variables[168] == 1', [
-        N('Narration', "No Festival banners. No cheering crowd. Champion Harlan stands alone at the top of the marble steps."),
-        N('Narration', "Behind him, Zygarde has pulled itself back together, every last piece. Its Complete Forme towers in silent emerald fire against the eclipse sky."),
+        *WALK(25, 17, 'up', first='x'), {'wait': 14}, TURN(HAR_P, 'down'), SE('Cries/ZYGARDE'), SHAKE(3, 5, 40), FLASH(90, 230, 130, 150, 16), SHOW(ZYC_P, slow=2), {'wait': 14},
         P('HARLAN', 'angry', "I wished you luck in Lumen, kid—and watched you throw every friend you had into the fire for power!"),
         P('HARLAN', 'sad', "Eighteen badges meant a promise to every town that trusted you. You turned them into a crowbar."),
         P('HARLAN', 'serious', "Zygarde is the Guardian of Order. Neither of us is letting you cross that threshold!"),
         IF(fight(':CHAMPION_HARLAN, "Harlan", 2'), [
+            SE('Cries/ZYGARDE'), GONE(ZYC_P, slow=3), MV(HAR_P, ['through_on', 'dir_fix_on', 'left', 'dir_fix_off', 'turn_right']), {'wait': 8},
             P('HARLAN', 'sad', "...Zygarde... forgive me... I couldn't hold the door..."),
-            N('Narration', "The Grand Portal swings open with a hollow groan onto the silent, empty Prism Arena."),
-        ] + TO_CHAPTER_20),
+            SE('Door enter'), SHAKE(2, 3, 30), MV('player', ['through_on', 'up 3', {'opacity': 0}]), *BLACK, S('$game_player.moveto(25, 14); $game_player.opacity = 255; $game_player.through = false'),
+        ] + TO_CHAPTER_20 + FADEIN),
     ])]
     eve = [IF('!' + RUIN, [
-        N('Narration', "Champion Harlan sits on the lantern-lit bench, Zygarde's small emerald form curled quietly at his boots."),
+        SE('Cries/ZYGARDE'), MV(ZY_P, [{'jump': [0, 0]}, 'face_player']), {'wait': 8}, TURN(HAR_P, 'face_player'),
         P('HARLAN', 'happy', "Opening Day tomorrow. Twelve years wearing this coat, one Opening Day in all of it, and I still can't sleep the night before."),
         P('HARLAN', 'neutral', "Remember backstage in Lumen, \\PN? Three badges on your clip, ground humming under the city."),
         P('HARLAN', 'happy', "I hoped you'd make it to this plaza. Didn't expect you to bring half the continent's hope with you."),
@@ -118,7 +138,9 @@ def processional_plaza():
     for e in t:
         e['pages'].append(page([], cond=AT(5), through=True))
     return [
-        ev('RB Harlan (Processional Plaza)', (25, 15), page([]), page(eve, 'HARLAN', 'down', cond=AT(1)), page(HIDE, cond=AT(2))),
+        ev(HAR_P, (25, 15), page([]), page(eve, 'HARLAN', 'down', cond=AT(1)), page(HIDE, cond=AT(2))),
+        extra(ZY_P[3:], (26, 15), 'Followers/ZYGARDE_1', 'down', AT(1), AT(2), cond=NOT_RUIN, hidden=False, step=True),
+        extra(ZYC_P[3:], (25, 14), 'Followers/ZYGARDE', 'down', AT(1), AT(2), cond=IS_RUIN, step=True),
     ] + t
 
 
@@ -225,9 +247,8 @@ def festival():
         IF(fight(':CHAMPION_HARLAN, "Harlan", 1'), [
             P('HARLAN', 'happy', "...Magnificent! Every single turn earned cleanly!"),
             P('HARLAN', 'happy', "Crownhaven, rise to your feet! Velmora has a new Champion—"),
-            SE('Earth4'), {'wait': 6},
-            N('Narration', "A blinding fracture splits the Altar Stage floor right beneath your boots!"),
-            N('Narration', "Crimson sirens wail across the prism dome as Dr. Solis triggers the Crucible vault below!"),
+            SE('Earth4'), SHAKE(8, 11, 30), {'wait': 10}, SE('Crash'), FLASH(255, 255, 255, 220, 10), MV('player', ['dir_fix_on', 'down', 'dir_fix_off']), SHAKE(8, 12, 40), S('Prismfall::FestivalStands.run'),
+            *[x for _ in range(3) for x in (SE('Battle buzzer'), FLASH(220, 30, 40, 130, 14), {'wait': 14})],          # and that's the alarm, from underneath
             S('$player.heal_party'),
         ] + TO_CHAPTER_20),
     ]

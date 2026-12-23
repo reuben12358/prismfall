@@ -174,7 +174,8 @@ begin
       fresh(mode)
       party = pbLoadTrainer(t, n, v).party
       bad << "#{n} #{mode}: #{party.length} Pokemon" if party.length != 6
-      bad << "#{n} #{mode}: levels #{party.map(&:level).minmax.inspect}" if x != :HARLAN && party.map(&:level).uniq != [{ :STANDARD => 95, :HARD => 96, :CASUAL => 90 }[mode]]
+      bad << "#{n} #{mode}: levels #{party.map(&:level).minmax.inspect}" if x != :HARLAN && mode != :CASUAL && party.map(&:level).uniq != [{ :STANDARD => 95, :HARD => 96 }[mode]]
+      bad << "#{n} #{mode}: levels #{party.map(&:level).minmax.inspect}, trained" if mode == :CASUAL && (!party.map(&:level).all? { |l| l.between?(74, 95) } || party.any? { |pk| pk.ev.values.sum > 0 })   # tools/content/tune_casual.py
       party.each do |pk|
         bad << "#{n} #{mode}: #{pk.species} has #{pk.moves.length} moves" if pk.moves.empty?
         bad << "#{n} #{mode}: #{pk.species} holds nothing" if !pk.item && mode != :CASUAL
@@ -391,6 +392,23 @@ begin
   check("whoever it is walks on, as themselves, and walks off to where they started; so does Harlan",
         foe[0].include?("trainer_ASHKAAR_OFFICER") && steps.call(foe[0].grep(Integer) - [90, 180, 255, 0, 6]) == [4, 0] && steps.call(foe.map { |x| x.grep(Integer) - [90, 180, 255, 0, 6] }) == [0, 0] && steps.call(moved[W::Floor::DAIS]) == [0, 0] &&
         moved[W::Floor::PIECES.keys[0]].length == 2, moved.inspect)
+
+  puts "== who came to watch (Core 087)"
+  st = Prismfall::FestivalStands
+  seats = MAPS[491].values.map { |e| iv(e, :@name) }.grep(/\A#{st::PREFIX}/).map { |n| n.sub(st::PREFIX, "").split.first.to_sym }
+  check("everybody who can come has a seat on 491, and nobody has a seat who can't", seats.uniq.sort == st::EVERYBODY.sort, (st::EVERYBODY - seats).inspect + (seats - st::EVERYBODY).inspect)
+  who_came = some.first(12).map { |h| fresh; live(h, {}); [st::EVERYBODY.select { |w| st.here?(w) }, (1..4).map { |n| st.shouting(n) }] }
+  check("a different crowd for a different story (#{who_came.map { |x| x[0].length }.minmax.join(" to ")} of #{st::EVERYBODY.length})", who_came.map(&:first).uniq.length > 1)
+  check("two of them shout before each round, everybody at most once, and only people who are there",
+        who_came.all? { |here, sh| sh.map(&:length) == [2, 2, 2, 2] && sh.flatten.uniq.length == 8 && (sh.flatten - here).empty? }, who_came.map(&:last).inspect[0, 400])
+  fresh; live(some[0], {})
+  before = $said.length rescue 0
+  3.times { st.shout(2) }
+  check("nobody shouts it again when you lose and come back", W.draw[:shouted] == [2])
+  pf_choose(:ch12_ruin_ponr, :ruin)
+  check("Ruin: nobody", st::EVERYBODY.none? { |w| st.here?(w) } || !Prismfall::Tallies.ruin?)
+  src = File.read(File.join(ROOT, "plugins", "Prismfall Core", "087_FestivalStands.rb")).lines.reject { |l| l =~ /\A\s*#/ }.join
+  check("nothing in it says what your own Pokemon feel, and no long dashes", src !~ /starter|your (first )?partner|your Pok/i && !src.include?("\u2014"))
 
   puts "== old saves and loose ends"
   fresh

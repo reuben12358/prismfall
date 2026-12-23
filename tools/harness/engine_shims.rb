@@ -34,6 +34,7 @@ module Harness
     def move_route_forcing; false; end
     def refresh_charset; end
     def moveto(*_args); end
+    attr_accessor :opacity, :through
     def set_movement_type(*_args); end   # pbUpdateVehicle (reached by some wild-battle paths)
   end
 

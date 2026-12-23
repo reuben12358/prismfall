@@ -310,7 +310,18 @@ events:
   - commands:
     - if: '!Prismfall::Tallies.ruin?'
       then:
-      - 'Narration: Champion Harlan sits on the lantern-lit bench, Zygarde''s small emerald form curled quietly at his boots.'
+      - {se: Cries/ZYGARDE}
+      - move:
+          who: RB Zygarde (Processional Plaza)
+          route:
+          - jump: [0, 0]
+          - face_player
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Harlan (Processional Plaza)
+          route: [face_player]
+          wait: true
       - '\pf[HARLAN,happy]Champion Harlan: Opening Day tomorrow. Twelve years wearing this coat, one Opening Day in all of it, and I still can''t sleep the night
         before.'
       - '\pf[HARLAN,neutral]Champion Harlan: Remember backstage in Lumen, \PN? Three badges on your clip, ground humming under the city.'
@@ -320,18 +331,75 @@ events:
       else:
       - if: Prismfall::Tallies.ruin? && $game_variables[168] == 1
         then:
-        - 'Narration: No Festival banners. No cheering crowd. Champion Harlan stands alone at the top of the marble steps.'
-        - 'Narration: Behind him, Zygarde has pulled itself back together, every last piece. Its Complete Forme towers in silent emerald fire against the eclipse
-          sky.'
+        - {script: '# walk 25 17 up x
+
+            px, py, r = $game_player.x, $game_player.y, []
+
+            (px - 25).abs.times { r.push((px > 25) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+            (py - 17).abs.times { r.push((py > 17) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+        - {waitmove: true}
+        - {wait: 14}
+        - move:
+            who: RB Harlan (Processional Plaza)
+            route: [turn_down]
+            wait: true
+        - {se: Cries/ZYGARDE}
+        - {script: 'defined?(pfm_shake) ? pfm_shake(3, 5, 40) : $game_screen.start_shake(3, 5, 40)'}
+        - {script: 'defined?(pfm_flash) ? pfm_flash(90, 230, 130, 16, 150) : $game_screen.start_flash(Color.new(90, 230, 130, 150), 16)'}
+        - move:
+            who: RB Zygarde whole (Processional Plaza)
+            route:
+            - {opacity: 70}
+            - wait 2
+            - {opacity: 140}
+            - wait 2
+            - {opacity: 200}
+            - wait 2
+            - {opacity: 255}
+            wait: true
+        - {wait: 14}
         - '\pf[HARLAN,angry]Champion Harlan: I wished you luck in Lumen, kid—and watched you throw every friend you had into the fire for power!'
         - '\pf[HARLAN,sad]Champion Harlan: Eighteen badges meant a promise to every town that trusted you. You turned them into a crowbar.'
         - '\pf[HARLAN,serious]Champion Harlan: Zygarde is the Guardian of Order. Neither of us is letting you cross that threshold!'
         - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:CHAMPION_HARLAN, "Harlan", 2)
           then:
+          - {se: Cries/ZYGARDE}
+          - move:
+              who: RB Zygarde whole (Processional Plaza)
+              route:
+              - {opacity: 190}
+              - wait 3
+              - {opacity: 120}
+              - wait 3
+              - {opacity: 50}
+              - wait 3
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: RB Harlan (Processional Plaza)
+              route: [through_on, dir_fix_on, left, dir_fix_off, turn_right]
+              wait: true
+          - {wait: 8}
           - '\pf[HARLAN,sad]Champion Harlan: ...Zygarde... forgive me... I couldn''t hold the door...'
-          - 'Narration: The Grand Portal swings open with a hollow groan onto the silent, empty Prism Arena.'
+          - {se: Door enter}
+          - {script: 'defined?(pfm_shake) ? pfm_shake(2, 3, 30) : $game_screen.start_shake(2, 3, 30)'}
+          - move:
+              who: player
+              route:
+              - through_on
+              - up 3
+              - {opacity: 0}
+              wait: true
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
+          - {script: '$game_player.moveto(25, 14); $game_player.opacity = 255; $game_player.through = false'}
           - var: [RB_CH19_STEP, 5]
           - var: [STORY_CHAPTER, 20]
+          - tone: [0, 0, 0, 0, 18]
+          - {wait: 18}
     trigger: action
     move: fixed
     graphic: {sprite: HARLAN, dir: down}
@@ -354,17 +422,75 @@ events:
   - commands:
     - if: Prismfall::Tallies.ruin? && $game_variables[168] == 1
       then:
-      - 'Narration: No Festival banners. No cheering crowd. Champion Harlan stands alone at the top of the marble steps.'
-      - 'Narration: Behind him, Zygarde has pulled itself back together, every last piece. Its Complete Forme towers in silent emerald fire against the eclipse sky.'
+      - {script: '# walk 25 17 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 25).abs.times { r.push((px > 25) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 17).abs.times { r.push((py > 17) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {wait: 14}
+      - move:
+          who: RB Harlan (Processional Plaza)
+          route: [turn_down]
+          wait: true
+      - {se: Cries/ZYGARDE}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(3, 5, 40) : $game_screen.start_shake(3, 5, 40)'}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(90, 230, 130, 16, 150) : $game_screen.start_flash(Color.new(90, 230, 130, 150), 16)'}
+      - move:
+          who: RB Zygarde whole (Processional Plaza)
+          route:
+          - {opacity: 70}
+          - wait 2
+          - {opacity: 140}
+          - wait 2
+          - {opacity: 200}
+          - wait 2
+          - {opacity: 255}
+          wait: true
+      - {wait: 14}
       - '\pf[HARLAN,angry]Champion Harlan: I wished you luck in Lumen, kid—and watched you throw every friend you had into the fire for power!'
       - '\pf[HARLAN,sad]Champion Harlan: Eighteen badges meant a promise to every town that trusted you. You turned them into a crowbar.'
       - '\pf[HARLAN,serious]Champion Harlan: Zygarde is the Guardian of Order. Neither of us is letting you cross that threshold!'
       - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:CHAMPION_HARLAN, "Harlan", 2)
         then:
+        - {se: Cries/ZYGARDE}
+        - move:
+            who: RB Zygarde whole (Processional Plaza)
+            route:
+            - {opacity: 190}
+            - wait 3
+            - {opacity: 120}
+            - wait 3
+            - {opacity: 50}
+            - wait 3
+            - {opacity: 0}
+            wait: true
+        - move:
+            who: RB Harlan (Processional Plaza)
+            route: [through_on, dir_fix_on, left, dir_fix_off, turn_right]
+            wait: true
+        - {wait: 8}
         - '\pf[HARLAN,sad]Champion Harlan: ...Zygarde... forgive me... I couldn''t hold the door...'
-        - 'Narration: The Grand Portal swings open with a hollow groan onto the silent, empty Prism Arena.'
+        - {se: Door enter}
+        - {script: 'defined?(pfm_shake) ? pfm_shake(2, 3, 30) : $game_screen.start_shake(2, 3, 30)'}
+        - move:
+            who: player
+            route:
+            - through_on
+            - up 3
+            - {opacity: 0}
+            wait: true
+        - tone: [-255, -255, -255, 0, 18]
+        - {wait: 18}
+        - {script: '$game_player.moveto(25, 14); $game_player.opacity = 255; $game_player.through = false'}
         - var: [RB_CH19_STEP, 5]
         - var: [STORY_CHAPTER, 20]
+        - tone: [0, 0, 0, 0, 18]
+        - {wait: 18}
     trigger: touch
     move: fixed
     cond:
@@ -388,17 +514,75 @@ events:
   - commands:
     - if: Prismfall::Tallies.ruin? && $game_variables[168] == 1
       then:
-      - 'Narration: No Festival banners. No cheering crowd. Champion Harlan stands alone at the top of the marble steps.'
-      - 'Narration: Behind him, Zygarde has pulled itself back together, every last piece. Its Complete Forme towers in silent emerald fire against the eclipse sky.'
+      - {script: '# walk 25 17 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 25).abs.times { r.push((px > 25) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 17).abs.times { r.push((py > 17) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {wait: 14}
+      - move:
+          who: RB Harlan (Processional Plaza)
+          route: [turn_down]
+          wait: true
+      - {se: Cries/ZYGARDE}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(3, 5, 40) : $game_screen.start_shake(3, 5, 40)'}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(90, 230, 130, 16, 150) : $game_screen.start_flash(Color.new(90, 230, 130, 150), 16)'}
+      - move:
+          who: RB Zygarde whole (Processional Plaza)
+          route:
+          - {opacity: 70}
+          - wait 2
+          - {opacity: 140}
+          - wait 2
+          - {opacity: 200}
+          - wait 2
+          - {opacity: 255}
+          wait: true
+      - {wait: 14}
       - '\pf[HARLAN,angry]Champion Harlan: I wished you luck in Lumen, kid—and watched you throw every friend you had into the fire for power!'
       - '\pf[HARLAN,sad]Champion Harlan: Eighteen badges meant a promise to every town that trusted you. You turned them into a crowbar.'
       - '\pf[HARLAN,serious]Champion Harlan: Zygarde is the Guardian of Order. Neither of us is letting you cross that threshold!'
       - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:CHAMPION_HARLAN, "Harlan", 2)
         then:
+        - {se: Cries/ZYGARDE}
+        - move:
+            who: RB Zygarde whole (Processional Plaza)
+            route:
+            - {opacity: 190}
+            - wait 3
+            - {opacity: 120}
+            - wait 3
+            - {opacity: 50}
+            - wait 3
+            - {opacity: 0}
+            wait: true
+        - move:
+            who: RB Harlan (Processional Plaza)
+            route: [through_on, dir_fix_on, left, dir_fix_off, turn_right]
+            wait: true
+        - {wait: 8}
         - '\pf[HARLAN,sad]Champion Harlan: ...Zygarde... forgive me... I couldn''t hold the door...'
-        - 'Narration: The Grand Portal swings open with a hollow groan onto the silent, empty Prism Arena.'
+        - {se: Door enter}
+        - {script: 'defined?(pfm_shake) ? pfm_shake(2, 3, 30) : $game_screen.start_shake(2, 3, 30)'}
+        - move:
+            who: player
+            route:
+            - through_on
+            - up 3
+            - {opacity: 0}
+            wait: true
+        - tone: [-255, -255, -255, 0, 18]
+        - {wait: 18}
+        - {script: '$game_player.moveto(25, 14); $game_player.opacity = 255; $game_player.through = false'}
         - var: [RB_CH19_STEP, 5]
         - var: [STORY_CHAPTER, 20]
+        - tone: [0, 0, 0, 0, 18]
+        - {wait: 18}
     trigger: touch
     move: fixed
     cond:
@@ -422,17 +606,75 @@ events:
   - commands:
     - if: Prismfall::Tallies.ruin? && $game_variables[168] == 1
       then:
-      - 'Narration: No Festival banners. No cheering crowd. Champion Harlan stands alone at the top of the marble steps.'
-      - 'Narration: Behind him, Zygarde has pulled itself back together, every last piece. Its Complete Forme towers in silent emerald fire against the eclipse sky.'
+      - {script: '# walk 25 17 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 25).abs.times { r.push((px > 25) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 17).abs.times { r.push((py > 17) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {wait: 14}
+      - move:
+          who: RB Harlan (Processional Plaza)
+          route: [turn_down]
+          wait: true
+      - {se: Cries/ZYGARDE}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(3, 5, 40) : $game_screen.start_shake(3, 5, 40)'}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(90, 230, 130, 16, 150) : $game_screen.start_flash(Color.new(90, 230, 130, 150), 16)'}
+      - move:
+          who: RB Zygarde whole (Processional Plaza)
+          route:
+          - {opacity: 70}
+          - wait 2
+          - {opacity: 140}
+          - wait 2
+          - {opacity: 200}
+          - wait 2
+          - {opacity: 255}
+          wait: true
+      - {wait: 14}
       - '\pf[HARLAN,angry]Champion Harlan: I wished you luck in Lumen, kid—and watched you throw every friend you had into the fire for power!'
       - '\pf[HARLAN,sad]Champion Harlan: Eighteen badges meant a promise to every town that trusted you. You turned them into a crowbar.'
       - '\pf[HARLAN,serious]Champion Harlan: Zygarde is the Guardian of Order. Neither of us is letting you cross that threshold!'
       - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:CHAMPION_HARLAN, "Harlan", 2)
         then:
+        - {se: Cries/ZYGARDE}
+        - move:
+            who: RB Zygarde whole (Processional Plaza)
+            route:
+            - {opacity: 190}
+            - wait 3
+            - {opacity: 120}
+            - wait 3
+            - {opacity: 50}
+            - wait 3
+            - {opacity: 0}
+            wait: true
+        - move:
+            who: RB Harlan (Processional Plaza)
+            route: [through_on, dir_fix_on, left, dir_fix_off, turn_right]
+            wait: true
+        - {wait: 8}
         - '\pf[HARLAN,sad]Champion Harlan: ...Zygarde... forgive me... I couldn''t hold the door...'
-        - 'Narration: The Grand Portal swings open with a hollow groan onto the silent, empty Prism Arena.'
+        - {se: Door enter}
+        - {script: 'defined?(pfm_shake) ? pfm_shake(2, 3, 30) : $game_screen.start_shake(2, 3, 30)'}
+        - move:
+            who: player
+            route:
+            - through_on
+            - up 3
+            - {opacity: 0}
+            wait: true
+        - tone: [-255, -255, -255, 0, 18]
+        - {wait: 18}
+        - {script: '$game_player.moveto(25, 14); $game_player.opacity = 255; $game_player.through = false'}
         - var: [RB_CH19_STEP, 5]
         - var: [STORY_CHAPTER, 20]
+        - tone: [0, 0, 0, 0, 18]
+        - {wait: 18}
     trigger: touch
     move: fixed
     cond:
@@ -456,17 +698,75 @@ events:
   - commands:
     - if: Prismfall::Tallies.ruin? && $game_variables[168] == 1
       then:
-      - 'Narration: No Festival banners. No cheering crowd. Champion Harlan stands alone at the top of the marble steps.'
-      - 'Narration: Behind him, Zygarde has pulled itself back together, every last piece. Its Complete Forme towers in silent emerald fire against the eclipse sky.'
+      - {script: '# walk 25 17 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 25).abs.times { r.push((px > 25) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 17).abs.times { r.push((py > 17) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {wait: 14}
+      - move:
+          who: RB Harlan (Processional Plaza)
+          route: [turn_down]
+          wait: true
+      - {se: Cries/ZYGARDE}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(3, 5, 40) : $game_screen.start_shake(3, 5, 40)'}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(90, 230, 130, 16, 150) : $game_screen.start_flash(Color.new(90, 230, 130, 150), 16)'}
+      - move:
+          who: RB Zygarde whole (Processional Plaza)
+          route:
+          - {opacity: 70}
+          - wait 2
+          - {opacity: 140}
+          - wait 2
+          - {opacity: 200}
+          - wait 2
+          - {opacity: 255}
+          wait: true
+      - {wait: 14}
       - '\pf[HARLAN,angry]Champion Harlan: I wished you luck in Lumen, kid—and watched you throw every friend you had into the fire for power!'
       - '\pf[HARLAN,sad]Champion Harlan: Eighteen badges meant a promise to every town that trusted you. You turned them into a crowbar.'
       - '\pf[HARLAN,serious]Champion Harlan: Zygarde is the Guardian of Order. Neither of us is letting you cross that threshold!'
       - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:CHAMPION_HARLAN, "Harlan", 2)
         then:
+        - {se: Cries/ZYGARDE}
+        - move:
+            who: RB Zygarde whole (Processional Plaza)
+            route:
+            - {opacity: 190}
+            - wait 3
+            - {opacity: 120}
+            - wait 3
+            - {opacity: 50}
+            - wait 3
+            - {opacity: 0}
+            wait: true
+        - move:
+            who: RB Harlan (Processional Plaza)
+            route: [through_on, dir_fix_on, left, dir_fix_off, turn_right]
+            wait: true
+        - {wait: 8}
         - '\pf[HARLAN,sad]Champion Harlan: ...Zygarde... forgive me... I couldn''t hold the door...'
-        - 'Narration: The Grand Portal swings open with a hollow groan onto the silent, empty Prism Arena.'
+        - {se: Door enter}
+        - {script: 'defined?(pfm_shake) ? pfm_shake(2, 3, 30) : $game_screen.start_shake(2, 3, 30)'}
+        - move:
+            who: player
+            route:
+            - through_on
+            - up 3
+            - {opacity: 0}
+            wait: true
+        - tone: [-255, -255, -255, 0, 18]
+        - {wait: 18}
+        - {script: '$game_player.moveto(25, 14); $game_player.opacity = 255; $game_player.through = false'}
         - var: [RB_CH19_STEP, 5]
         - var: [STORY_CHAPTER, 20]
+        - tone: [0, 0, 0, 0, 18]
+        - {wait: 18}
     trigger: touch
     move: fixed
     cond:
@@ -495,6 +795,50 @@ events:
     graphic: {sprite: NPC 20, dir: down}
     cond: {switch: 160}
   story: reboot_postgame
+- type: event
+  name: RB Zygarde (Processional Plaza)
+  at: [26, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/ZYGARDE_1, dir: down}
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 2]
+  story: reboot_ch19
+- type: event
+  name: RB Zygarde whole (Processional Plaza)
+  at: [25, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) == :ruin'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/ZYGARDE, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 2]
+  story: reboot_ch19
 raw: data/raw/495.npy
 fog:
   name: prismfall_seamist

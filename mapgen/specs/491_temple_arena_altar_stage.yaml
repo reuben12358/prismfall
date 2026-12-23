@@ -1411,9 +1411,25 @@ events:
           - '\pf[HARLAN,happy]Champion Harlan: ...Magnificent! Every single turn earned cleanly!'
           - '\pf[HARLAN,happy]Champion Harlan: Crownhaven, rise to your feet! Velmora has a new Champion—'
           - {se: Earth4}
-          - {wait: 6}
-          - 'Narration: A blinding fracture splits the Altar Stage floor right beneath your boots!'
-          - 'Narration: Crimson sirens wail across the prism dome as Dr. Solis triggers the Crucible vault below!'
+          - {script: 'defined?(pfm_shake) ? pfm_shake(8, 11, 30) : $game_screen.start_shake(8, 11, 30)'}
+          - {wait: 10}
+          - {se: Crash}
+          - {script: 'defined?(pfm_flash) ? pfm_flash(255, 255, 255, 10, 220) : $game_screen.start_flash(Color.new(255, 255, 255, 220), 10)'}
+          - move:
+              who: player
+              route: [dir_fix_on, down, dir_fix_off]
+              wait: true
+          - {script: 'defined?(pfm_shake) ? pfm_shake(8, 12, 40) : $game_screen.start_shake(8, 12, 40)'}
+          - {script: 'Prismfall::FestivalStands.run'}
+          - {se: Battle buzzer}
+          - {script: 'defined?(pfm_flash) ? pfm_flash(220, 30, 40, 14, 130) : $game_screen.start_flash(Color.new(220, 30, 40, 130), 14)'}
+          - {wait: 14}
+          - {se: Battle buzzer}
+          - {script: 'defined?(pfm_flash) ? pfm_flash(220, 30, 40, 14, 130) : $game_screen.start_flash(Color.new(220, 30, 40, 130), 14)'}
+          - {wait: 14}
+          - {se: Battle buzzer}
+          - {script: 'defined?(pfm_flash) ? pfm_flash(220, 30, 40, 14, 130) : $game_screen.start_flash(Color.new(220, 30, 40, 130), 14)'}
+          - {wait: 14}
           - {script: $player.heal_party}
           - var: [RB_CH19_STEP, 5]
           - var: [STORY_CHAPTER, 20]
@@ -1483,9 +1499,25 @@ events:
           - '\pf[HARLAN,happy]Champion Harlan: ...Magnificent! Every single turn earned cleanly!'
           - '\pf[HARLAN,happy]Champion Harlan: Crownhaven, rise to your feet! Velmora has a new Champion—'
           - {se: Earth4}
-          - {wait: 6}
-          - 'Narration: A blinding fracture splits the Altar Stage floor right beneath your boots!'
-          - 'Narration: Crimson sirens wail across the prism dome as Dr. Solis triggers the Crucible vault below!'
+          - {script: 'defined?(pfm_shake) ? pfm_shake(8, 11, 30) : $game_screen.start_shake(8, 11, 30)'}
+          - {wait: 10}
+          - {se: Crash}
+          - {script: 'defined?(pfm_flash) ? pfm_flash(255, 255, 255, 10, 220) : $game_screen.start_flash(Color.new(255, 255, 255, 220), 10)'}
+          - move:
+              who: player
+              route: [dir_fix_on, down, dir_fix_off]
+              wait: true
+          - {script: 'defined?(pfm_shake) ? pfm_shake(8, 12, 40) : $game_screen.start_shake(8, 12, 40)'}
+          - {script: 'Prismfall::FestivalStands.run'}
+          - {se: Battle buzzer}
+          - {script: 'defined?(pfm_flash) ? pfm_flash(220, 30, 40, 14, 130) : $game_screen.start_flash(Color.new(220, 30, 40, 130), 14)'}
+          - {wait: 14}
+          - {se: Battle buzzer}
+          - {script: 'defined?(pfm_flash) ? pfm_flash(220, 30, 40, 14, 130) : $game_screen.start_flash(Color.new(220, 30, 40, 130), 14)'}
+          - {wait: 14}
+          - {se: Battle buzzer}
+          - {script: 'defined?(pfm_flash) ? pfm_flash(220, 30, 40, 14, 130) : $game_screen.start_flash(Color.new(220, 30, 40, 130), 14)'}
+          - {wait: 14}
           - {script: $player.heal_party}
           - var: [RB_CH19_STEP, 5]
           - var: [STORY_CHAPTER, 20]
@@ -1555,9 +1587,25 @@ events:
           - '\pf[HARLAN,happy]Champion Harlan: ...Magnificent! Every single turn earned cleanly!'
           - '\pf[HARLAN,happy]Champion Harlan: Crownhaven, rise to your feet! Velmora has a new Champion—'
           - {se: Earth4}
-          - {wait: 6}
-          - 'Narration: A blinding fracture splits the Altar Stage floor right beneath your boots!'
-          - 'Narration: Crimson sirens wail across the prism dome as Dr. Solis triggers the Crucible vault below!'
+          - {script: 'defined?(pfm_shake) ? pfm_shake(8, 11, 30) : $game_screen.start_shake(8, 11, 30)'}
+          - {wait: 10}
+          - {se: Crash}
+          - {script: 'defined?(pfm_flash) ? pfm_flash(255, 255, 255, 10, 220) : $game_screen.start_flash(Color.new(255, 255, 255, 220), 10)'}
+          - move:
+              who: player
+              route: [dir_fix_on, down, dir_fix_off]
+              wait: true
+          - {script: 'defined?(pfm_shake) ? pfm_shake(8, 12, 40) : $game_screen.start_shake(8, 12, 40)'}
+          - {script: 'Prismfall::FestivalStands.run'}
+          - {se: Battle buzzer}
+          - {script: 'defined?(pfm_flash) ? pfm_flash(220, 30, 40, 14, 130) : $game_screen.start_flash(Color.new(220, 30, 40, 130), 14)'}
+          - {wait: 14}
+          - {se: Battle buzzer}
+          - {script: 'defined?(pfm_flash) ? pfm_flash(220, 30, 40, 14, 130) : $game_screen.start_flash(Color.new(220, 30, 40, 130), 14)'}
+          - {wait: 14}
+          - {se: Battle buzzer}
+          - {script: 'defined?(pfm_flash) ? pfm_flash(220, 30, 40, 14, 130) : $game_screen.start_flash(Color.new(220, 30, 40, 130), 14)'}
+          - {wait: 14}
           - {script: $player.heal_party}
           - var: [RB_CH19_STEP, 5]
           - var: [STORY_CHAPTER, 20]
@@ -2001,4 +2049,469 @@ events:
     cond:
       var: [RB_CH19_STEP, 5]
   story: festival_web
+- type: event
+  name: 'RB Stands: SKIPPER'
+  at: [4, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: in_stands(:SKIPPER)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 12, dir: up}
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 5]
+  story: festival_stands
+- type: event
+  name: 'RB Stands: HASK'
+  at: [5, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: in_stands(:HASK)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_SAILOR, dir: up}
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 5]
+  story: festival_stands
+- type: event
+  name: 'RB Stands: EDDA'
+  at: [6, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: in_stands(:EDDA)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 14, dir: up}
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 5]
+  story: festival_stands
+- type: event
+  name: 'RB Stands: TIBB'
+  at: [7, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: in_stands(:TIBB)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 05, dir: up}
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 5]
+  story: festival_stands
+- type: event
+  name: 'RB Stands: GRAN'
+  at: [8, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: in_stands(:GRAN)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 23, dir: up}
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 5]
+  story: festival_stands
+- type: event
+  name: 'RB Stands: MINA'
+  at: [9, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: in_stands(:MINA)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: MINA, dir: up}
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 5]
+  story: festival_stands
+- type: event
+  name: 'RB Stands: NURSE'
+  at: [10, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: in_stands(:NURSE)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 16, dir: up}
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 5]
+  story: festival_stands
+- type: event
+  name: 'RB Stands: LUMEN'
+  at: [14, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: in_stands(:LUMEN)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 02, dir: up}
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 5]
+  story: festival_stands
+- type: event
+  name: 'RB Stands: PERRIN'
+  at: [15, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: in_stands(:PERRIN)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 09, dir: up}
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 5]
+  story: festival_stands
+- type: event
+  name: 'RB Stands: MINER'
+  at: [16, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: in_stands(:MINER)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_HIKER, dir: up}
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 5]
+  story: festival_stands
+- type: event
+  name: 'RB Stands: UNCLE'
+  at: [17, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: in_stands(:UNCLE)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 18, dir: up}
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 5]
+  story: festival_stands
+- type: event
+  name: 'RB Stands: GIRL'
+  at: [18, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: in_stands(:GIRL)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_TWINS, dir: up}
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 5]
+  story: festival_stands
+- type: event
+  name: 'RB Stands: GIRL 2'
+  at: [19, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: in_stands(:GIRL)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/SKIDDO, dir: up}
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 5]
+  story: festival_stands
+- type: event
+  name: 'RB Stands: CLERK'
+  at: [20, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: in_stands(:CLERK)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_MERIDIAN_AGENT_F, dir: up}
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 5]
+  story: festival_stands
+- type: event
+  name: 'RB Stands: SOLDIERS'
+  at: [4, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: in_stands(:SOLDIERS)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_ASHKAAR_OFFICER, dir: up}
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 5]
+  story: festival_stands
+- type: event
+  name: 'RB Stands: SOLDIERS 2'
+  at: [5, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: in_stands(:SOLDIERS)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_ISENMAR_OFFICER, dir: up}
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 5]
+  story: festival_stands
+- type: event
+  name: 'RB Stands: ORCHARD'
+  at: [6, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: in_stands(:ORCHARD)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 06, dir: up}
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 5]
+  story: festival_stands
+- type: event
+  name: 'RB Stands: BAKER'
+  at: [7, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: in_stands(:BAKER)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 11, dir: up}
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 5]
+  story: festival_stands
+- type: event
+  name: 'RB Stands: OCTAVE'
+  at: [17, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: in_stands(:OCTAVE)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_OCTAVE_SINGER, dir: up}
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 5]
+  story: festival_stands
+- type: event
+  name: 'RB Stands: HERDER'
+  at: [18, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: in_stands(:HERDER)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 20, dir: up}
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 5]
+  story: festival_stands
+- type: event
+  name: 'RB Stands: WOOPER'
+  at: [19, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: in_stands(:WOOPER)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/WOOPER, dir: up}
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 5]
+  story: festival_stands
+- type: event
+  name: 'RB Stands: WOOPER 2'
+  at: [20, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: in_stands(:WOOPER)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/WOOPER, dir: up}
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 5]
+  story: festival_stands
 raw: data/raw/491.npy
