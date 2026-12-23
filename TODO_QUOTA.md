@@ -1122,4 +1122,4 @@ Added 2026-12-11 night, Reuben: a sidequest trainer named Bob with a SpongeBob c
 - [x] Claude: the engine walk through R1–R4 (2026-12-22: all four solved in the real engine on the proofs' routes)
 - [x] Claude: walk into water to surf (At once), quick save on Q
 - [x] **(Reuben)** Effectiveness on the move buttons: yes, with the field's boosts and hindrances (Casual always, Standard with the field's readout, Hard never). Built: Field Effects 016, EBDX Bridge 019
-- [ ] **(Reuben)** A box that comes with you: yes or no (`design/QOL_RESEARCH.md`)
+- [x] A box that comes with you: **no** (Reuben, 2026-12-22) (`design/QOL_RESEARCH.md`)
