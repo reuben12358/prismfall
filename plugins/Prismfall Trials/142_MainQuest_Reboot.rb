@@ -173,7 +173,7 @@ module Prismfall
         4 => ["The Pilgrim Pass", "From Wyrmrest, take the Rainbow Scar and Dominar's Toll to the Pilgrim Pass."]
       },
       19 => {
-        0 => ["The Coronation Road", "From Wyrmrest, take the Rainbow Scar and Dominar's Toll to the Pilgrim Pass. Climb the Sovereign's Ascent to the Coronation Road and the Eighteen Gates."],
+        0 => ["The Coronation Road", "Fly south with Sigrun from the Rimed Sands, or walk from Wyrmrest by the Rainbow Scar, the Pilgrim Pass and the Sovereign's Ascent. The Eighteen Gates are at the top of the Coronation Road."],
         1 => ["Opening Day", "The Eighteen Gates are open. The Festival's first round is on the Altar Stage, in Crownhaven's Temple-Arena."],
         2 => ["The quarterfinal", "Go back up to the Altar Stage when you're ready for the next round."],
         3 => ["The semifinal", "Four of you are left. Go back up to the Altar Stage when you're ready."],
@@ -190,6 +190,7 @@ module Prismfall
     REBOOT_RUIN = {
       [15, 0] => ["Cogsworth", "Go back to the Noonless Road, cross the Slag Mesa and follow the Smokestack Parade to Cogsworth. The Iron Plate is inside Strade Works."],
       [17, 0] => ["Gloaming", "Leave Underveil by the Throat and cross the Blindwater to Mothwell. Go on over the Gloamwood Verge to Gloaming. The Pixie Plate is under the Great Tree."],
+      [19, 0] => ["The Coronation Road", "From Wyrmrest, take the Rainbow Scar and Dominar's Toll to the Pilgrim Pass. Climb the Sovereign's Ascent to the Coronation Road and the Eighteen Gates."],
       [19, 1] => ["The Temple-Arena", "The Eighteen Gates are open. Cross Crownhaven to the Temple-Arena."],
       [20, 0] => ["The Altar Stage", "Go up to the Altar Stage."]
     }.freeze
