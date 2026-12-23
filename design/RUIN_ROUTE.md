@@ -20,7 +20,7 @@ From there you take all seventeen yourself, and everybody you ever met, Orin inc
 | 13 | Drill Darkglass Mine for the Stone Plate; Groudon wakes because of you | Ilana, Groudon |
 | 14 | Break Giratina's vigil for the Spooky Plate; Ysolde bars the Hospice to you | Giratina, Juno |
 | 15 | Tear the Iron Plate out of the Crucible | Hollis and Roman, Zekrom |
-| 16 | Climb Underveil's flooded steps | Roman and Tessa, then Reid and Mila |
+| 16 | Climb Underveil's flooded steps, and go down into the drowned cathedral | Roman and Tessa, then Reid and Mila, then what lives on the Dread Plate |
 | 17 | Take the Pixie Plate from under the Great Tree | Ilana, on her own conscience |
 | 18 | Pry the last Plate from the White-Flame altar | Reshiram |
 | 19 | There is no Festival. You walk through the Eighteen Gates alone | Hollis and Astrid, Juno, then Harlan with Zygarde |
@@ -85,6 +85,7 @@ ordinary AI, and one that thinks as the story bosses do (`PRISM_SMART=1`).
 | Ch15 Hollis and Roman | 53% | 0% | 3% |
 | Ch16 Roman and Tessa | 83% | 0% | **0%**, four of their six left |
 | Ch16 Reid and Mila | 70% | 0% | 23% |
+| Ch16 the Zoroark in the cathedral (Bosses 137, new 2026-12-23) | | 0% | 50% (Hard 17%) |
 | Ch17 Ilana | 23% | 7% | 13% |
 | Ch19 Hollis and Astrid | 13% | 0% | **0%**, three of their eight left |
 | Ch19 Juno | 30% | 10% (before her new team) | 14% |
@@ -123,6 +124,10 @@ The target is twelve hours of its own, and hard in more ways than numbers.
    mechanic that turns your habits against you, never who is on your team. First ideas:
    - one that copies the moves you use most;
    - one that remembers how you beat it and changes its answer on the second try.
+
+   **Built (2026-12-23): the Zoroark under the Drowned Cathedral, Chapter 16** (`137_Boss_DrownedFaces.rb`, `run_drowned_faces.rb`). It wears the best partner of
+   each of the four you have just beaten, one a bar, with one of that partner's moves. It is Dark under every face. A hit takes the face off and it finds another a round later; the
+   type that broke a bar does half to the next. Groudon, Giratina, Zekrom and Reshiram hold their own chapters' Plates already; Chapter 17 is Ilana's, and the quiet at the tree is worth more than a sixth fight.
 2. **The kingdoms fight back.** Wardguard patrols on the roads once you hold ten Plates; the ordinary trainers of a
    kingdom you robbed come back at full strength.
 3. **The last stands become part of the road,** not optional spots, once they have scenes.

@@ -189,7 +189,7 @@ events:
   hidden: true
 - type: event
   name: RB Astrid (Standoff)
-  at: [34, 17]
+  at: [33, 17]
   pages:
   - commands: []
     trigger: action
@@ -197,6 +197,57 @@ events:
   - commands:
     - if: $game_variables[159] == 0
       then:
+      - {script: '# walk 36 19 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 36).abs.times { r.push((px > 36) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 19).abs.times { r.push((py > 19) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Cries/WALREIN}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(2, 6, 12) : $game_screen.start_shake(2, 6, 12)'}
+      - move:
+          who: RB Trooper 1 (Standoff)
+          route: [through_on, wait 0, left, turn_left]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route: [through_on, wait 2, left, turn_left]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route: [through_on, wait 4, left, turn_left]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route: [through_on, wait 6, left, turn_left]
+          wait: false
+      - move:
+          who: RB Hollis (Standoff)
+          route: [left, turn_left]
+          wait: true
+      - {se: Anim/metal}
+      - move:
+          who: RB Shield 1 (Standoff)
+          route: [through_on, wait 0, right, turn_right]
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route: [through_on, wait 2, right, turn_right]
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route: [through_on, wait 4, right, turn_right]
+          wait: false
+      - move:
+          who: RB Astrid (Standoff)
+          route: [turn_right]
+          wait: true
+      - {waitmove: true}
+      - {wait: 8}
       - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!'
       - '\pf[ASTRID,serious]Captain Astrid: We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!'
       - '\pf[HOLLIS,neutral]Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
@@ -209,7 +260,71 @@ events:
           else:
           - if: pf_chose?(:ch9_siege, :juno)
             then: ['\pf[HOLLIS,neutral]Hollis: \PN. My men were turned back by forty wild Pokémon in a doorway. I have told them they were right to stop.']
+      - {se: Anim/metal}
+      - move:
+          who: RB Trooper 1 (Standoff)
+          route:
+          - through_on
+          - wait 0
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route:
+          - through_on
+          - wait 6
+          - jump: [0, 0]
+          wait: true
+      - {wait: 6}
       - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' leaves an outer town emptier and your glass vaults heavier!'
+      - {se: Anim/metal}
+      - move:
+          who: RB Shield 1 (Standoff)
+          route: [through_on, wait 0, right]
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route: [through_on, wait 2, right]
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route: [through_on, wait 4, right]
+          wait: false
+      - {se: Cries/WALREIN}
+      - move:
+          who: RB Walrein (Standoff)
+          route:
+          - right
+          - jump: [0, 0]
+          wait: true
+      - move:
+          who: RB Tessa (Standoff)
+          route:
+          - through_on
+          - {speed: 5}
+          - up
+          - turn_right
+          - wait 3
+          - turn_left
+          - wait 3
+          - turn_down
+          - {speed: 3}
+          - through_off
+          wait: true
       - '\pf[TESSA,serious]Tessa: Stop—both of you! Pulling steel under this arch won''t fix a thing—listen to what we found in the Ossuary!'
       - 'Tessa: \PN—we carried those rubbings half the length of Velmora. Tell them right now where you stand!'
       - if: pf_chose?(:ch8_reids_bridge, :cover) || (pf_chose?(:ch1_tide_stone, :turned_in) && pf_chose?(:ch6_mirefen_strike, :convoy))
@@ -229,46 +344,283 @@ events:
         - 'Tessa: Here. The rubbings. Mila should have them. They''ll listen to her before they listen to me.'
         - 'Tessa: Go ahead into Rimeholt. You walk your road—I''ll hold the line for the towns you keep leaving behind.'
         - {script: 'pfm_set(:rb_tessa_split)'}
+        - {se: GUI storage pick up}
         - move:
             who: RB Tessa (Standoff)
             route:
-            - left
-            - left
-            - up
-            - {opacity: 0}
+            - through_on
+            - {speed: 3}
+            - left 5
+            - turn_right
             wait: true
+        - {wait: 10}
       - choices: [Stand beside Captain Astrid's outer line, Step between both lines for Anja's League arbitration, Back Hollis's Mandate inspection order]
         branches:
         - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
+          - move:
+              who: player
+              route: [through_on, left 2, up, turn_right, through_off]
+              wait: true
+          - {se: Anim/metal}
+          - move:
+              who: RB Shield 1 (Standoff)
+              route:
+              - through_on
+              - wait 0
+              - jump: [0, 0]
+              wait: false
+          - move:
+              who: RB Shield 2 (Standoff)
+              route:
+              - through_on
+              - wait 2
+              - jump: [0, 0]
+              wait: false
+          - move:
+              who: RB Shield 3 (Standoff)
+              route:
+              - through_on
+              - wait 4
+              - jump: [0, 0]
+              wait: true
           - '\pf[ASTRID,happy]Captain Astrid: Hah! Now THERE''S a circuit kid with iron in their spine instead of Crownhaven polish!'
           - '\pf[HOLLIS,deadpan]Hollis: Noted, \PN. I will add your name to the obstruction ledger—right beneath Captain Astrid''s.'
         - - {script: 'pf_choose(:ch10_standoff, :mediate)'}
+          - move:
+              who: player
+              route: [through_on, up, turn_left, wait 4, turn_right, through_off]
+              wait: true
           - '\pf[ASTRID,angry]Captain Astrid: League arbitration... tch. Fine. Warden Anja''s word still means bedrock on Isenmar ice.'
           - '\pf[HOLLIS,neutral]Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
         - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
+          - move:
+              who: player
+              route: [through_on, right, up, turn_left, through_off]
+              wait: true
+          - move:
+              who: RB Trooper 1 (Standoff)
+              route: [through_on, wait 0, left]
+              wait: false
+          - move:
+              who: RB Trooper 2 (Standoff)
+              route: [through_on, wait 2, left]
+              wait: false
+          - move:
+              who: RB Trooper 3 (Standoff)
+              route: [through_on, wait 4, left]
+              wait: false
+          - move:
+              who: RB Trooper 4 (Standoff)
+              route: [through_on, wait 6, left]
+              wait: true
           - '\pf[HOLLIS,neutral]Hollis: Sensible. Finally, someone on this road understands chain of command. Stand down, Captain.'
           - '\pf[ASTRID,angry]Captain Astrid: Carry Crownhaven''s banner across our ribs, \PN. Just remember who you backed when the shelf breaks.'
         cancel: 0
+      - {se: Anim/Ice5}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(200, 230, 255, 14, 150) : $game_screen.start_flash(Color.new(200, 230, 255, 150), 14)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 16) : $game_screen.start_shake(5, 10, 16)'}
+      - {wait: 6}
+      - move:
+          who: RB Astrid (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Hollis (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Tessa (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: player
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Shield 1 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 1 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route: [turn_up]
+          wait: false
+      - {waitmove: true}
+      - move:
+          who: RB Anja (Standoff)
+          route:
+          - through_on
+          - {opacity: 255}
+          - {speed: 4}
+          - down 4
+          - {speed: 3}
+          wait: false
+      - move:
+          who: RB Anja's Froslass (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - {opacity: 255}
+          - {speed: 4}
+          - down 4
+          wait: true
       - '\pf[ANJA,angry]Anja: Enough! Both columns drop your arms—nobody spills blood beneath Rimeholt''s whale-ribs!'
       - '\pf[ANJA,serious]Anja: The road stays under League peace until dawn. \PN, bring your boots to Lake Hall and earn Badge Ten.'
       - move:
+          who: RB Trooper 1 (Standoff)
+          route:
+          - through_on
+          - wait 0
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route:
+          - through_on
+          - wait 6
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
           who: RB Hollis (Standoff)
           route:
-          - down
-          - down
+          - through_on
+          - wait 8
+          - turn_right
+          - right 7
           - {opacity: 0}
-          wait: true
+          wait: false
+      - move:
+          who: RB Shield 1 (Standoff)
+          route:
+          - through_on
+          - wait 0
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Walrein (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
       - move:
           who: RB Astrid (Standoff)
           route:
-          - up
-          - up
+          - through_on
+          - wait 10
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - if: pfm?(:rb_tessa_split)
+        then:
+        - move:
+            who: RB Tessa (Standoff)
+            route:
+            - through_on
+            - face_player
+            - wait 14
+            - turn_left
+            - left 6
+            - {opacity: 0}
+            wait: false
+        else:
+        - move:
+            who: RB Tessa (Standoff)
+            route:
+            - through_on
+            - face_player
+            - wait 14
+            - turn_up
+            - up 5
+            - {opacity: 0}
+            wait: false
+      - move:
+          who: RB Anja's Froslass (Standoff)
+          route:
+          - through_on
+          - wait 12
+          - turn_up
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Anja (Standoff)
+          route:
+          - through_on
+          - wait 16
+          - turn_up
+          - up 5
           - {opacity: 0}
           wait: true
+      - {waitmove: true}
       - var: [RB_CH10_STEP, 1]
     trigger: action
     move: fixed
-    graphic: {sprite: ASTRID, dir: down}
+    graphic: {sprite: ASTRID, dir: right}
     cond:
       var: [STORY_CHAPTER, 10]
   - commands: []
@@ -279,7 +631,7 @@ events:
   story: reboot_ch10
 - type: event
   name: RB Hollis (Standoff)
-  at: [37, 17]
+  at: [38, 17]
   pages:
   - commands: []
     trigger: action
@@ -287,6 +639,57 @@ events:
   - commands:
     - if: $game_variables[159] == 0
       then:
+      - {script: '# walk 36 19 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 36).abs.times { r.push((px > 36) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 19).abs.times { r.push((py > 19) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Cries/WALREIN}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(2, 6, 12) : $game_screen.start_shake(2, 6, 12)'}
+      - move:
+          who: RB Trooper 1 (Standoff)
+          route: [through_on, wait 0, left, turn_left]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route: [through_on, wait 2, left, turn_left]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route: [through_on, wait 4, left, turn_left]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route: [through_on, wait 6, left, turn_left]
+          wait: false
+      - move:
+          who: RB Hollis (Standoff)
+          route: [left, turn_left]
+          wait: true
+      - {se: Anim/metal}
+      - move:
+          who: RB Shield 1 (Standoff)
+          route: [through_on, wait 0, right, turn_right]
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route: [through_on, wait 2, right, turn_right]
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route: [through_on, wait 4, right, turn_right]
+          wait: false
+      - move:
+          who: RB Astrid (Standoff)
+          route: [turn_right]
+          wait: true
+      - {waitmove: true}
+      - {wait: 8}
       - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!'
       - '\pf[ASTRID,serious]Captain Astrid: We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!'
       - '\pf[HOLLIS,neutral]Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
@@ -299,7 +702,71 @@ events:
           else:
           - if: pf_chose?(:ch9_siege, :juno)
             then: ['\pf[HOLLIS,neutral]Hollis: \PN. My men were turned back by forty wild Pokémon in a doorway. I have told them they were right to stop.']
+      - {se: Anim/metal}
+      - move:
+          who: RB Trooper 1 (Standoff)
+          route:
+          - through_on
+          - wait 0
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route:
+          - through_on
+          - wait 6
+          - jump: [0, 0]
+          wait: true
+      - {wait: 6}
       - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' leaves an outer town emptier and your glass vaults heavier!'
+      - {se: Anim/metal}
+      - move:
+          who: RB Shield 1 (Standoff)
+          route: [through_on, wait 0, right]
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route: [through_on, wait 2, right]
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route: [through_on, wait 4, right]
+          wait: false
+      - {se: Cries/WALREIN}
+      - move:
+          who: RB Walrein (Standoff)
+          route:
+          - right
+          - jump: [0, 0]
+          wait: true
+      - move:
+          who: RB Tessa (Standoff)
+          route:
+          - through_on
+          - {speed: 5}
+          - up
+          - turn_right
+          - wait 3
+          - turn_left
+          - wait 3
+          - turn_down
+          - {speed: 3}
+          - through_off
+          wait: true
       - '\pf[TESSA,serious]Tessa: Stop—both of you! Pulling steel under this arch won''t fix a thing—listen to what we found in the Ossuary!'
       - 'Tessa: \PN—we carried those rubbings half the length of Velmora. Tell them right now where you stand!'
       - if: pf_chose?(:ch8_reids_bridge, :cover) || (pf_chose?(:ch1_tide_stone, :turned_in) && pf_chose?(:ch6_mirefen_strike, :convoy))
@@ -319,46 +786,283 @@ events:
         - 'Tessa: Here. The rubbings. Mila should have them. They''ll listen to her before they listen to me.'
         - 'Tessa: Go ahead into Rimeholt. You walk your road—I''ll hold the line for the towns you keep leaving behind.'
         - {script: 'pfm_set(:rb_tessa_split)'}
+        - {se: GUI storage pick up}
         - move:
             who: RB Tessa (Standoff)
             route:
-            - left
-            - left
-            - up
-            - {opacity: 0}
+            - through_on
+            - {speed: 3}
+            - left 5
+            - turn_right
             wait: true
+        - {wait: 10}
       - choices: [Stand beside Captain Astrid's outer line, Step between both lines for Anja's League arbitration, Back Hollis's Mandate inspection order]
         branches:
         - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
+          - move:
+              who: player
+              route: [through_on, left 2, up, turn_right, through_off]
+              wait: true
+          - {se: Anim/metal}
+          - move:
+              who: RB Shield 1 (Standoff)
+              route:
+              - through_on
+              - wait 0
+              - jump: [0, 0]
+              wait: false
+          - move:
+              who: RB Shield 2 (Standoff)
+              route:
+              - through_on
+              - wait 2
+              - jump: [0, 0]
+              wait: false
+          - move:
+              who: RB Shield 3 (Standoff)
+              route:
+              - through_on
+              - wait 4
+              - jump: [0, 0]
+              wait: true
           - '\pf[ASTRID,happy]Captain Astrid: Hah! Now THERE''S a circuit kid with iron in their spine instead of Crownhaven polish!'
           - '\pf[HOLLIS,deadpan]Hollis: Noted, \PN. I will add your name to the obstruction ledger—right beneath Captain Astrid''s.'
         - - {script: 'pf_choose(:ch10_standoff, :mediate)'}
+          - move:
+              who: player
+              route: [through_on, up, turn_left, wait 4, turn_right, through_off]
+              wait: true
           - '\pf[ASTRID,angry]Captain Astrid: League arbitration... tch. Fine. Warden Anja''s word still means bedrock on Isenmar ice.'
           - '\pf[HOLLIS,neutral]Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
         - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
+          - move:
+              who: player
+              route: [through_on, right, up, turn_left, through_off]
+              wait: true
+          - move:
+              who: RB Trooper 1 (Standoff)
+              route: [through_on, wait 0, left]
+              wait: false
+          - move:
+              who: RB Trooper 2 (Standoff)
+              route: [through_on, wait 2, left]
+              wait: false
+          - move:
+              who: RB Trooper 3 (Standoff)
+              route: [through_on, wait 4, left]
+              wait: false
+          - move:
+              who: RB Trooper 4 (Standoff)
+              route: [through_on, wait 6, left]
+              wait: true
           - '\pf[HOLLIS,neutral]Hollis: Sensible. Finally, someone on this road understands chain of command. Stand down, Captain.'
           - '\pf[ASTRID,angry]Captain Astrid: Carry Crownhaven''s banner across our ribs, \PN. Just remember who you backed when the shelf breaks.'
         cancel: 0
+      - {se: Anim/Ice5}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(200, 230, 255, 14, 150) : $game_screen.start_flash(Color.new(200, 230, 255, 150), 14)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 16) : $game_screen.start_shake(5, 10, 16)'}
+      - {wait: 6}
+      - move:
+          who: RB Astrid (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Hollis (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Tessa (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: player
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Shield 1 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 1 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route: [turn_up]
+          wait: false
+      - {waitmove: true}
+      - move:
+          who: RB Anja (Standoff)
+          route:
+          - through_on
+          - {opacity: 255}
+          - {speed: 4}
+          - down 4
+          - {speed: 3}
+          wait: false
+      - move:
+          who: RB Anja's Froslass (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - {opacity: 255}
+          - {speed: 4}
+          - down 4
+          wait: true
       - '\pf[ANJA,angry]Anja: Enough! Both columns drop your arms—nobody spills blood beneath Rimeholt''s whale-ribs!'
       - '\pf[ANJA,serious]Anja: The road stays under League peace until dawn. \PN, bring your boots to Lake Hall and earn Badge Ten.'
       - move:
+          who: RB Trooper 1 (Standoff)
+          route:
+          - through_on
+          - wait 0
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route:
+          - through_on
+          - wait 6
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
           who: RB Hollis (Standoff)
           route:
-          - down
-          - down
+          - through_on
+          - wait 8
+          - turn_right
+          - right 7
           - {opacity: 0}
-          wait: true
+          wait: false
+      - move:
+          who: RB Shield 1 (Standoff)
+          route:
+          - through_on
+          - wait 0
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Walrein (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
       - move:
           who: RB Astrid (Standoff)
           route:
-          - up
-          - up
+          - through_on
+          - wait 10
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - if: pfm?(:rb_tessa_split)
+        then:
+        - move:
+            who: RB Tessa (Standoff)
+            route:
+            - through_on
+            - face_player
+            - wait 14
+            - turn_left
+            - left 6
+            - {opacity: 0}
+            wait: false
+        else:
+        - move:
+            who: RB Tessa (Standoff)
+            route:
+            - through_on
+            - face_player
+            - wait 14
+            - turn_up
+            - up 5
+            - {opacity: 0}
+            wait: false
+      - move:
+          who: RB Anja's Froslass (Standoff)
+          route:
+          - through_on
+          - wait 12
+          - turn_up
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Anja (Standoff)
+          route:
+          - through_on
+          - wait 16
+          - turn_up
+          - up 5
           - {opacity: 0}
           wait: true
+      - {waitmove: true}
       - var: [RB_CH10_STEP, 1]
     trigger: action
     move: fixed
-    graphic: {sprite: HOLLIS, dir: down}
+    graphic: {sprite: HOLLIS, dir: left}
     cond:
       var: [STORY_CHAPTER, 10]
   - commands: []
@@ -377,6 +1081,57 @@ events:
   - commands:
     - if: $game_variables[159] == 0
       then:
+      - {script: '# walk 36 19 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 36).abs.times { r.push((px > 36) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 19).abs.times { r.push((py > 19) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Cries/WALREIN}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(2, 6, 12) : $game_screen.start_shake(2, 6, 12)'}
+      - move:
+          who: RB Trooper 1 (Standoff)
+          route: [through_on, wait 0, left, turn_left]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route: [through_on, wait 2, left, turn_left]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route: [through_on, wait 4, left, turn_left]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route: [through_on, wait 6, left, turn_left]
+          wait: false
+      - move:
+          who: RB Hollis (Standoff)
+          route: [left, turn_left]
+          wait: true
+      - {se: Anim/metal}
+      - move:
+          who: RB Shield 1 (Standoff)
+          route: [through_on, wait 0, right, turn_right]
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route: [through_on, wait 2, right, turn_right]
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route: [through_on, wait 4, right, turn_right]
+          wait: false
+      - move:
+          who: RB Astrid (Standoff)
+          route: [turn_right]
+          wait: true
+      - {waitmove: true}
+      - {wait: 8}
       - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!'
       - '\pf[ASTRID,serious]Captain Astrid: We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!'
       - '\pf[HOLLIS,neutral]Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
@@ -389,7 +1144,71 @@ events:
           else:
           - if: pf_chose?(:ch9_siege, :juno)
             then: ['\pf[HOLLIS,neutral]Hollis: \PN. My men were turned back by forty wild Pokémon in a doorway. I have told them they were right to stop.']
+      - {se: Anim/metal}
+      - move:
+          who: RB Trooper 1 (Standoff)
+          route:
+          - through_on
+          - wait 0
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route:
+          - through_on
+          - wait 6
+          - jump: [0, 0]
+          wait: true
+      - {wait: 6}
       - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' leaves an outer town emptier and your glass vaults heavier!'
+      - {se: Anim/metal}
+      - move:
+          who: RB Shield 1 (Standoff)
+          route: [through_on, wait 0, right]
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route: [through_on, wait 2, right]
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route: [through_on, wait 4, right]
+          wait: false
+      - {se: Cries/WALREIN}
+      - move:
+          who: RB Walrein (Standoff)
+          route:
+          - right
+          - jump: [0, 0]
+          wait: true
+      - move:
+          who: RB Tessa (Standoff)
+          route:
+          - through_on
+          - {speed: 5}
+          - up
+          - turn_right
+          - wait 3
+          - turn_left
+          - wait 3
+          - turn_down
+          - {speed: 3}
+          - through_off
+          wait: true
       - '\pf[TESSA,serious]Tessa: Stop—both of you! Pulling steel under this arch won''t fix a thing—listen to what we found in the Ossuary!'
       - 'Tessa: \PN—we carried those rubbings half the length of Velmora. Tell them right now where you stand!'
       - if: pf_chose?(:ch8_reids_bridge, :cover) || (pf_chose?(:ch1_tide_stone, :turned_in) && pf_chose?(:ch6_mirefen_strike, :convoy))
@@ -409,46 +1228,283 @@ events:
         - 'Tessa: Here. The rubbings. Mila should have them. They''ll listen to her before they listen to me.'
         - 'Tessa: Go ahead into Rimeholt. You walk your road—I''ll hold the line for the towns you keep leaving behind.'
         - {script: 'pfm_set(:rb_tessa_split)'}
+        - {se: GUI storage pick up}
         - move:
             who: RB Tessa (Standoff)
             route:
-            - left
-            - left
-            - up
-            - {opacity: 0}
+            - through_on
+            - {speed: 3}
+            - left 5
+            - turn_right
             wait: true
+        - {wait: 10}
       - choices: [Stand beside Captain Astrid's outer line, Step between both lines for Anja's League arbitration, Back Hollis's Mandate inspection order]
         branches:
         - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
+          - move:
+              who: player
+              route: [through_on, left 2, up, turn_right, through_off]
+              wait: true
+          - {se: Anim/metal}
+          - move:
+              who: RB Shield 1 (Standoff)
+              route:
+              - through_on
+              - wait 0
+              - jump: [0, 0]
+              wait: false
+          - move:
+              who: RB Shield 2 (Standoff)
+              route:
+              - through_on
+              - wait 2
+              - jump: [0, 0]
+              wait: false
+          - move:
+              who: RB Shield 3 (Standoff)
+              route:
+              - through_on
+              - wait 4
+              - jump: [0, 0]
+              wait: true
           - '\pf[ASTRID,happy]Captain Astrid: Hah! Now THERE''S a circuit kid with iron in their spine instead of Crownhaven polish!'
           - '\pf[HOLLIS,deadpan]Hollis: Noted, \PN. I will add your name to the obstruction ledger—right beneath Captain Astrid''s.'
         - - {script: 'pf_choose(:ch10_standoff, :mediate)'}
+          - move:
+              who: player
+              route: [through_on, up, turn_left, wait 4, turn_right, through_off]
+              wait: true
           - '\pf[ASTRID,angry]Captain Astrid: League arbitration... tch. Fine. Warden Anja''s word still means bedrock on Isenmar ice.'
           - '\pf[HOLLIS,neutral]Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
         - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
+          - move:
+              who: player
+              route: [through_on, right, up, turn_left, through_off]
+              wait: true
+          - move:
+              who: RB Trooper 1 (Standoff)
+              route: [through_on, wait 0, left]
+              wait: false
+          - move:
+              who: RB Trooper 2 (Standoff)
+              route: [through_on, wait 2, left]
+              wait: false
+          - move:
+              who: RB Trooper 3 (Standoff)
+              route: [through_on, wait 4, left]
+              wait: false
+          - move:
+              who: RB Trooper 4 (Standoff)
+              route: [through_on, wait 6, left]
+              wait: true
           - '\pf[HOLLIS,neutral]Hollis: Sensible. Finally, someone on this road understands chain of command. Stand down, Captain.'
           - '\pf[ASTRID,angry]Captain Astrid: Carry Crownhaven''s banner across our ribs, \PN. Just remember who you backed when the shelf breaks.'
         cancel: 0
+      - {se: Anim/Ice5}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(200, 230, 255, 14, 150) : $game_screen.start_flash(Color.new(200, 230, 255, 150), 14)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 16) : $game_screen.start_shake(5, 10, 16)'}
+      - {wait: 6}
+      - move:
+          who: RB Astrid (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Hollis (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Tessa (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: player
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Shield 1 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 1 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route: [turn_up]
+          wait: false
+      - {waitmove: true}
+      - move:
+          who: RB Anja (Standoff)
+          route:
+          - through_on
+          - {opacity: 255}
+          - {speed: 4}
+          - down 4
+          - {speed: 3}
+          wait: false
+      - move:
+          who: RB Anja's Froslass (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - {opacity: 255}
+          - {speed: 4}
+          - down 4
+          wait: true
       - '\pf[ANJA,angry]Anja: Enough! Both columns drop your arms—nobody spills blood beneath Rimeholt''s whale-ribs!'
       - '\pf[ANJA,serious]Anja: The road stays under League peace until dawn. \PN, bring your boots to Lake Hall and earn Badge Ten.'
       - move:
+          who: RB Trooper 1 (Standoff)
+          route:
+          - through_on
+          - wait 0
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route:
+          - through_on
+          - wait 6
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
           who: RB Hollis (Standoff)
           route:
-          - down
-          - down
+          - through_on
+          - wait 8
+          - turn_right
+          - right 7
           - {opacity: 0}
-          wait: true
+          wait: false
+      - move:
+          who: RB Shield 1 (Standoff)
+          route:
+          - through_on
+          - wait 0
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Walrein (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
       - move:
           who: RB Astrid (Standoff)
           route:
-          - up
-          - up
+          - through_on
+          - wait 10
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - if: pfm?(:rb_tessa_split)
+        then:
+        - move:
+            who: RB Tessa (Standoff)
+            route:
+            - through_on
+            - face_player
+            - wait 14
+            - turn_left
+            - left 6
+            - {opacity: 0}
+            wait: false
+        else:
+        - move:
+            who: RB Tessa (Standoff)
+            route:
+            - through_on
+            - face_player
+            - wait 14
+            - turn_up
+            - up 5
+            - {opacity: 0}
+            wait: false
+      - move:
+          who: RB Anja's Froslass (Standoff)
+          route:
+          - through_on
+          - wait 12
+          - turn_up
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Anja (Standoff)
+          route:
+          - through_on
+          - wait 16
+          - turn_up
+          - up 5
           - {opacity: 0}
           wait: true
+      - {waitmove: true}
       - var: [RB_CH10_STEP, 1]
     trigger: action
     move: fixed
-    graphic: {sprite: TESSA, dir: down}
+    graphic: {sprite: TESSA, dir: up}
     cond:
       var: [STORY_CHAPTER, 10]
   - commands: []
@@ -468,6 +1524,57 @@ events:
   - commands:
     - if: $game_variables[159] == 0
       then:
+      - {script: '# walk 36 19 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 36).abs.times { r.push((px > 36) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 19).abs.times { r.push((py > 19) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Cries/WALREIN}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(2, 6, 12) : $game_screen.start_shake(2, 6, 12)'}
+      - move:
+          who: RB Trooper 1 (Standoff)
+          route: [through_on, wait 0, left, turn_left]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route: [through_on, wait 2, left, turn_left]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route: [through_on, wait 4, left, turn_left]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route: [through_on, wait 6, left, turn_left]
+          wait: false
+      - move:
+          who: RB Hollis (Standoff)
+          route: [left, turn_left]
+          wait: true
+      - {se: Anim/metal}
+      - move:
+          who: RB Shield 1 (Standoff)
+          route: [through_on, wait 0, right, turn_right]
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route: [through_on, wait 2, right, turn_right]
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route: [through_on, wait 4, right, turn_right]
+          wait: false
+      - move:
+          who: RB Astrid (Standoff)
+          route: [turn_right]
+          wait: true
+      - {waitmove: true}
+      - {wait: 8}
       - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!'
       - '\pf[ASTRID,serious]Captain Astrid: We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!'
       - '\pf[HOLLIS,neutral]Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
@@ -480,7 +1587,71 @@ events:
           else:
           - if: pf_chose?(:ch9_siege, :juno)
             then: ['\pf[HOLLIS,neutral]Hollis: \PN. My men were turned back by forty wild Pokémon in a doorway. I have told them they were right to stop.']
+      - {se: Anim/metal}
+      - move:
+          who: RB Trooper 1 (Standoff)
+          route:
+          - through_on
+          - wait 0
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route:
+          - through_on
+          - wait 6
+          - jump: [0, 0]
+          wait: true
+      - {wait: 6}
       - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' leaves an outer town emptier and your glass vaults heavier!'
+      - {se: Anim/metal}
+      - move:
+          who: RB Shield 1 (Standoff)
+          route: [through_on, wait 0, right]
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route: [through_on, wait 2, right]
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route: [through_on, wait 4, right]
+          wait: false
+      - {se: Cries/WALREIN}
+      - move:
+          who: RB Walrein (Standoff)
+          route:
+          - right
+          - jump: [0, 0]
+          wait: true
+      - move:
+          who: RB Tessa (Standoff)
+          route:
+          - through_on
+          - {speed: 5}
+          - up
+          - turn_right
+          - wait 3
+          - turn_left
+          - wait 3
+          - turn_down
+          - {speed: 3}
+          - through_off
+          wait: true
       - '\pf[TESSA,serious]Tessa: Stop—both of you! Pulling steel under this arch won''t fix a thing—listen to what we found in the Ossuary!'
       - 'Tessa: \PN—we carried those rubbings half the length of Velmora. Tell them right now where you stand!'
       - if: pf_chose?(:ch8_reids_bridge, :cover) || (pf_chose?(:ch1_tide_stone, :turned_in) && pf_chose?(:ch6_mirefen_strike, :convoy))
@@ -500,42 +1671,279 @@ events:
         - 'Tessa: Here. The rubbings. Mila should have them. They''ll listen to her before they listen to me.'
         - 'Tessa: Go ahead into Rimeholt. You walk your road—I''ll hold the line for the towns you keep leaving behind.'
         - {script: 'pfm_set(:rb_tessa_split)'}
+        - {se: GUI storage pick up}
         - move:
             who: RB Tessa (Standoff)
             route:
-            - left
-            - left
-            - up
-            - {opacity: 0}
+            - through_on
+            - {speed: 3}
+            - left 5
+            - turn_right
             wait: true
+        - {wait: 10}
       - choices: [Stand beside Captain Astrid's outer line, Step between both lines for Anja's League arbitration, Back Hollis's Mandate inspection order]
         branches:
         - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
+          - move:
+              who: player
+              route: [through_on, left 2, up, turn_right, through_off]
+              wait: true
+          - {se: Anim/metal}
+          - move:
+              who: RB Shield 1 (Standoff)
+              route:
+              - through_on
+              - wait 0
+              - jump: [0, 0]
+              wait: false
+          - move:
+              who: RB Shield 2 (Standoff)
+              route:
+              - through_on
+              - wait 2
+              - jump: [0, 0]
+              wait: false
+          - move:
+              who: RB Shield 3 (Standoff)
+              route:
+              - through_on
+              - wait 4
+              - jump: [0, 0]
+              wait: true
           - '\pf[ASTRID,happy]Captain Astrid: Hah! Now THERE''S a circuit kid with iron in their spine instead of Crownhaven polish!'
           - '\pf[HOLLIS,deadpan]Hollis: Noted, \PN. I will add your name to the obstruction ledger—right beneath Captain Astrid''s.'
         - - {script: 'pf_choose(:ch10_standoff, :mediate)'}
+          - move:
+              who: player
+              route: [through_on, up, turn_left, wait 4, turn_right, through_off]
+              wait: true
           - '\pf[ASTRID,angry]Captain Astrid: League arbitration... tch. Fine. Warden Anja''s word still means bedrock on Isenmar ice.'
           - '\pf[HOLLIS,neutral]Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
         - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
+          - move:
+              who: player
+              route: [through_on, right, up, turn_left, through_off]
+              wait: true
+          - move:
+              who: RB Trooper 1 (Standoff)
+              route: [through_on, wait 0, left]
+              wait: false
+          - move:
+              who: RB Trooper 2 (Standoff)
+              route: [through_on, wait 2, left]
+              wait: false
+          - move:
+              who: RB Trooper 3 (Standoff)
+              route: [through_on, wait 4, left]
+              wait: false
+          - move:
+              who: RB Trooper 4 (Standoff)
+              route: [through_on, wait 6, left]
+              wait: true
           - '\pf[HOLLIS,neutral]Hollis: Sensible. Finally, someone on this road understands chain of command. Stand down, Captain.'
           - '\pf[ASTRID,angry]Captain Astrid: Carry Crownhaven''s banner across our ribs, \PN. Just remember who you backed when the shelf breaks.'
         cancel: 0
+      - {se: Anim/Ice5}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(200, 230, 255, 14, 150) : $game_screen.start_flash(Color.new(200, 230, 255, 150), 14)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 16) : $game_screen.start_shake(5, 10, 16)'}
+      - {wait: 6}
+      - move:
+          who: RB Astrid (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Hollis (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Tessa (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: player
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Shield 1 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 1 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route: [turn_up]
+          wait: false
+      - {waitmove: true}
+      - move:
+          who: RB Anja (Standoff)
+          route:
+          - through_on
+          - {opacity: 255}
+          - {speed: 4}
+          - down 4
+          - {speed: 3}
+          wait: false
+      - move:
+          who: RB Anja's Froslass (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - {opacity: 255}
+          - {speed: 4}
+          - down 4
+          wait: true
       - '\pf[ANJA,angry]Anja: Enough! Both columns drop your arms—nobody spills blood beneath Rimeholt''s whale-ribs!'
       - '\pf[ANJA,serious]Anja: The road stays under League peace until dawn. \PN, bring your boots to Lake Hall and earn Badge Ten.'
       - move:
+          who: RB Trooper 1 (Standoff)
+          route:
+          - through_on
+          - wait 0
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route:
+          - through_on
+          - wait 6
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
           who: RB Hollis (Standoff)
           route:
-          - down
-          - down
+          - through_on
+          - wait 8
+          - turn_right
+          - right 7
           - {opacity: 0}
-          wait: true
+          wait: false
+      - move:
+          who: RB Shield 1 (Standoff)
+          route:
+          - through_on
+          - wait 0
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Walrein (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
       - move:
           who: RB Astrid (Standoff)
           route:
-          - up
-          - up
+          - through_on
+          - wait 10
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - if: pfm?(:rb_tessa_split)
+        then:
+        - move:
+            who: RB Tessa (Standoff)
+            route:
+            - through_on
+            - face_player
+            - wait 14
+            - turn_left
+            - left 6
+            - {opacity: 0}
+            wait: false
+        else:
+        - move:
+            who: RB Tessa (Standoff)
+            route:
+            - through_on
+            - face_player
+            - wait 14
+            - turn_up
+            - up 5
+            - {opacity: 0}
+            wait: false
+      - move:
+          who: RB Anja's Froslass (Standoff)
+          route:
+          - through_on
+          - wait 12
+          - turn_up
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Anja (Standoff)
+          route:
+          - through_on
+          - wait 16
+          - turn_up
+          - up 5
           - {opacity: 0}
           wait: true
+      - {waitmove: true}
       - var: [RB_CH10_STEP, 1]
     trigger: touch
     move: fixed
@@ -560,6 +1968,57 @@ events:
   - commands:
     - if: $game_variables[159] == 0
       then:
+      - {script: '# walk 36 19 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 36).abs.times { r.push((px > 36) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 19).abs.times { r.push((py > 19) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Cries/WALREIN}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(2, 6, 12) : $game_screen.start_shake(2, 6, 12)'}
+      - move:
+          who: RB Trooper 1 (Standoff)
+          route: [through_on, wait 0, left, turn_left]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route: [through_on, wait 2, left, turn_left]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route: [through_on, wait 4, left, turn_left]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route: [through_on, wait 6, left, turn_left]
+          wait: false
+      - move:
+          who: RB Hollis (Standoff)
+          route: [left, turn_left]
+          wait: true
+      - {se: Anim/metal}
+      - move:
+          who: RB Shield 1 (Standoff)
+          route: [through_on, wait 0, right, turn_right]
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route: [through_on, wait 2, right, turn_right]
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route: [through_on, wait 4, right, turn_right]
+          wait: false
+      - move:
+          who: RB Astrid (Standoff)
+          route: [turn_right]
+          wait: true
+      - {waitmove: true}
+      - {wait: 8}
       - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!'
       - '\pf[ASTRID,serious]Captain Astrid: We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!'
       - '\pf[HOLLIS,neutral]Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
@@ -572,7 +2031,71 @@ events:
           else:
           - if: pf_chose?(:ch9_siege, :juno)
             then: ['\pf[HOLLIS,neutral]Hollis: \PN. My men were turned back by forty wild Pokémon in a doorway. I have told them they were right to stop.']
+      - {se: Anim/metal}
+      - move:
+          who: RB Trooper 1 (Standoff)
+          route:
+          - through_on
+          - wait 0
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route:
+          - through_on
+          - wait 6
+          - jump: [0, 0]
+          wait: true
+      - {wait: 6}
       - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' leaves an outer town emptier and your glass vaults heavier!'
+      - {se: Anim/metal}
+      - move:
+          who: RB Shield 1 (Standoff)
+          route: [through_on, wait 0, right]
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route: [through_on, wait 2, right]
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route: [through_on, wait 4, right]
+          wait: false
+      - {se: Cries/WALREIN}
+      - move:
+          who: RB Walrein (Standoff)
+          route:
+          - right
+          - jump: [0, 0]
+          wait: true
+      - move:
+          who: RB Tessa (Standoff)
+          route:
+          - through_on
+          - {speed: 5}
+          - up
+          - turn_right
+          - wait 3
+          - turn_left
+          - wait 3
+          - turn_down
+          - {speed: 3}
+          - through_off
+          wait: true
       - '\pf[TESSA,serious]Tessa: Stop—both of you! Pulling steel under this arch won''t fix a thing—listen to what we found in the Ossuary!'
       - 'Tessa: \PN—we carried those rubbings half the length of Velmora. Tell them right now where you stand!'
       - if: pf_chose?(:ch8_reids_bridge, :cover) || (pf_chose?(:ch1_tide_stone, :turned_in) && pf_chose?(:ch6_mirefen_strike, :convoy))
@@ -592,42 +2115,279 @@ events:
         - 'Tessa: Here. The rubbings. Mila should have them. They''ll listen to her before they listen to me.'
         - 'Tessa: Go ahead into Rimeholt. You walk your road—I''ll hold the line for the towns you keep leaving behind.'
         - {script: 'pfm_set(:rb_tessa_split)'}
+        - {se: GUI storage pick up}
         - move:
             who: RB Tessa (Standoff)
             route:
-            - left
-            - left
-            - up
-            - {opacity: 0}
+            - through_on
+            - {speed: 3}
+            - left 5
+            - turn_right
             wait: true
+        - {wait: 10}
       - choices: [Stand beside Captain Astrid's outer line, Step between both lines for Anja's League arbitration, Back Hollis's Mandate inspection order]
         branches:
         - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
+          - move:
+              who: player
+              route: [through_on, left 2, up, turn_right, through_off]
+              wait: true
+          - {se: Anim/metal}
+          - move:
+              who: RB Shield 1 (Standoff)
+              route:
+              - through_on
+              - wait 0
+              - jump: [0, 0]
+              wait: false
+          - move:
+              who: RB Shield 2 (Standoff)
+              route:
+              - through_on
+              - wait 2
+              - jump: [0, 0]
+              wait: false
+          - move:
+              who: RB Shield 3 (Standoff)
+              route:
+              - through_on
+              - wait 4
+              - jump: [0, 0]
+              wait: true
           - '\pf[ASTRID,happy]Captain Astrid: Hah! Now THERE''S a circuit kid with iron in their spine instead of Crownhaven polish!'
           - '\pf[HOLLIS,deadpan]Hollis: Noted, \PN. I will add your name to the obstruction ledger—right beneath Captain Astrid''s.'
         - - {script: 'pf_choose(:ch10_standoff, :mediate)'}
+          - move:
+              who: player
+              route: [through_on, up, turn_left, wait 4, turn_right, through_off]
+              wait: true
           - '\pf[ASTRID,angry]Captain Astrid: League arbitration... tch. Fine. Warden Anja''s word still means bedrock on Isenmar ice.'
           - '\pf[HOLLIS,neutral]Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
         - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
+          - move:
+              who: player
+              route: [through_on, right, up, turn_left, through_off]
+              wait: true
+          - move:
+              who: RB Trooper 1 (Standoff)
+              route: [through_on, wait 0, left]
+              wait: false
+          - move:
+              who: RB Trooper 2 (Standoff)
+              route: [through_on, wait 2, left]
+              wait: false
+          - move:
+              who: RB Trooper 3 (Standoff)
+              route: [through_on, wait 4, left]
+              wait: false
+          - move:
+              who: RB Trooper 4 (Standoff)
+              route: [through_on, wait 6, left]
+              wait: true
           - '\pf[HOLLIS,neutral]Hollis: Sensible. Finally, someone on this road understands chain of command. Stand down, Captain.'
           - '\pf[ASTRID,angry]Captain Astrid: Carry Crownhaven''s banner across our ribs, \PN. Just remember who you backed when the shelf breaks.'
         cancel: 0
+      - {se: Anim/Ice5}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(200, 230, 255, 14, 150) : $game_screen.start_flash(Color.new(200, 230, 255, 150), 14)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 16) : $game_screen.start_shake(5, 10, 16)'}
+      - {wait: 6}
+      - move:
+          who: RB Astrid (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Hollis (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Tessa (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: player
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Shield 1 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 1 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route: [turn_up]
+          wait: false
+      - {waitmove: true}
+      - move:
+          who: RB Anja (Standoff)
+          route:
+          - through_on
+          - {opacity: 255}
+          - {speed: 4}
+          - down 4
+          - {speed: 3}
+          wait: false
+      - move:
+          who: RB Anja's Froslass (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - {opacity: 255}
+          - {speed: 4}
+          - down 4
+          wait: true
       - '\pf[ANJA,angry]Anja: Enough! Both columns drop your arms—nobody spills blood beneath Rimeholt''s whale-ribs!'
       - '\pf[ANJA,serious]Anja: The road stays under League peace until dawn. \PN, bring your boots to Lake Hall and earn Badge Ten.'
       - move:
+          who: RB Trooper 1 (Standoff)
+          route:
+          - through_on
+          - wait 0
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route:
+          - through_on
+          - wait 6
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
           who: RB Hollis (Standoff)
           route:
-          - down
-          - down
+          - through_on
+          - wait 8
+          - turn_right
+          - right 7
           - {opacity: 0}
-          wait: true
+          wait: false
+      - move:
+          who: RB Shield 1 (Standoff)
+          route:
+          - through_on
+          - wait 0
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Walrein (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
       - move:
           who: RB Astrid (Standoff)
           route:
-          - up
-          - up
+          - through_on
+          - wait 10
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - if: pfm?(:rb_tessa_split)
+        then:
+        - move:
+            who: RB Tessa (Standoff)
+            route:
+            - through_on
+            - face_player
+            - wait 14
+            - turn_left
+            - left 6
+            - {opacity: 0}
+            wait: false
+        else:
+        - move:
+            who: RB Tessa (Standoff)
+            route:
+            - through_on
+            - face_player
+            - wait 14
+            - turn_up
+            - up 5
+            - {opacity: 0}
+            wait: false
+      - move:
+          who: RB Anja's Froslass (Standoff)
+          route:
+          - through_on
+          - wait 12
+          - turn_up
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Anja (Standoff)
+          route:
+          - through_on
+          - wait 16
+          - turn_up
+          - up 5
           - {opacity: 0}
           wait: true
+      - {waitmove: true}
       - var: [RB_CH10_STEP, 1]
     trigger: touch
     move: fixed
@@ -652,6 +2412,57 @@ events:
   - commands:
     - if: $game_variables[159] == 0
       then:
+      - {script: '# walk 36 19 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 36).abs.times { r.push((px > 36) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 19).abs.times { r.push((py > 19) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Cries/WALREIN}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(2, 6, 12) : $game_screen.start_shake(2, 6, 12)'}
+      - move:
+          who: RB Trooper 1 (Standoff)
+          route: [through_on, wait 0, left, turn_left]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route: [through_on, wait 2, left, turn_left]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route: [through_on, wait 4, left, turn_left]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route: [through_on, wait 6, left, turn_left]
+          wait: false
+      - move:
+          who: RB Hollis (Standoff)
+          route: [left, turn_left]
+          wait: true
+      - {se: Anim/metal}
+      - move:
+          who: RB Shield 1 (Standoff)
+          route: [through_on, wait 0, right, turn_right]
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route: [through_on, wait 2, right, turn_right]
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route: [through_on, wait 4, right, turn_right]
+          wait: false
+      - move:
+          who: RB Astrid (Standoff)
+          route: [turn_right]
+          wait: true
+      - {waitmove: true}
+      - {wait: 8}
       - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!'
       - '\pf[ASTRID,serious]Captain Astrid: We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!'
       - '\pf[HOLLIS,neutral]Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
@@ -664,7 +2475,71 @@ events:
           else:
           - if: pf_chose?(:ch9_siege, :juno)
             then: ['\pf[HOLLIS,neutral]Hollis: \PN. My men were turned back by forty wild Pokémon in a doorway. I have told them they were right to stop.']
+      - {se: Anim/metal}
+      - move:
+          who: RB Trooper 1 (Standoff)
+          route:
+          - through_on
+          - wait 0
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route:
+          - through_on
+          - wait 6
+          - jump: [0, 0]
+          wait: true
+      - {wait: 6}
       - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' leaves an outer town emptier and your glass vaults heavier!'
+      - {se: Anim/metal}
+      - move:
+          who: RB Shield 1 (Standoff)
+          route: [through_on, wait 0, right]
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route: [through_on, wait 2, right]
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route: [through_on, wait 4, right]
+          wait: false
+      - {se: Cries/WALREIN}
+      - move:
+          who: RB Walrein (Standoff)
+          route:
+          - right
+          - jump: [0, 0]
+          wait: true
+      - move:
+          who: RB Tessa (Standoff)
+          route:
+          - through_on
+          - {speed: 5}
+          - up
+          - turn_right
+          - wait 3
+          - turn_left
+          - wait 3
+          - turn_down
+          - {speed: 3}
+          - through_off
+          wait: true
       - '\pf[TESSA,serious]Tessa: Stop—both of you! Pulling steel under this arch won''t fix a thing—listen to what we found in the Ossuary!'
       - 'Tessa: \PN—we carried those rubbings half the length of Velmora. Tell them right now where you stand!'
       - if: pf_chose?(:ch8_reids_bridge, :cover) || (pf_chose?(:ch1_tide_stone, :turned_in) && pf_chose?(:ch6_mirefen_strike, :convoy))
@@ -684,42 +2559,279 @@ events:
         - 'Tessa: Here. The rubbings. Mila should have them. They''ll listen to her before they listen to me.'
         - 'Tessa: Go ahead into Rimeholt. You walk your road—I''ll hold the line for the towns you keep leaving behind.'
         - {script: 'pfm_set(:rb_tessa_split)'}
+        - {se: GUI storage pick up}
         - move:
             who: RB Tessa (Standoff)
             route:
-            - left
-            - left
-            - up
-            - {opacity: 0}
+            - through_on
+            - {speed: 3}
+            - left 5
+            - turn_right
             wait: true
+        - {wait: 10}
       - choices: [Stand beside Captain Astrid's outer line, Step between both lines for Anja's League arbitration, Back Hollis's Mandate inspection order]
         branches:
         - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
+          - move:
+              who: player
+              route: [through_on, left 2, up, turn_right, through_off]
+              wait: true
+          - {se: Anim/metal}
+          - move:
+              who: RB Shield 1 (Standoff)
+              route:
+              - through_on
+              - wait 0
+              - jump: [0, 0]
+              wait: false
+          - move:
+              who: RB Shield 2 (Standoff)
+              route:
+              - through_on
+              - wait 2
+              - jump: [0, 0]
+              wait: false
+          - move:
+              who: RB Shield 3 (Standoff)
+              route:
+              - through_on
+              - wait 4
+              - jump: [0, 0]
+              wait: true
           - '\pf[ASTRID,happy]Captain Astrid: Hah! Now THERE''S a circuit kid with iron in their spine instead of Crownhaven polish!'
           - '\pf[HOLLIS,deadpan]Hollis: Noted, \PN. I will add your name to the obstruction ledger—right beneath Captain Astrid''s.'
         - - {script: 'pf_choose(:ch10_standoff, :mediate)'}
+          - move:
+              who: player
+              route: [through_on, up, turn_left, wait 4, turn_right, through_off]
+              wait: true
           - '\pf[ASTRID,angry]Captain Astrid: League arbitration... tch. Fine. Warden Anja''s word still means bedrock on Isenmar ice.'
           - '\pf[HOLLIS,neutral]Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
         - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
+          - move:
+              who: player
+              route: [through_on, right, up, turn_left, through_off]
+              wait: true
+          - move:
+              who: RB Trooper 1 (Standoff)
+              route: [through_on, wait 0, left]
+              wait: false
+          - move:
+              who: RB Trooper 2 (Standoff)
+              route: [through_on, wait 2, left]
+              wait: false
+          - move:
+              who: RB Trooper 3 (Standoff)
+              route: [through_on, wait 4, left]
+              wait: false
+          - move:
+              who: RB Trooper 4 (Standoff)
+              route: [through_on, wait 6, left]
+              wait: true
           - '\pf[HOLLIS,neutral]Hollis: Sensible. Finally, someone on this road understands chain of command. Stand down, Captain.'
           - '\pf[ASTRID,angry]Captain Astrid: Carry Crownhaven''s banner across our ribs, \PN. Just remember who you backed when the shelf breaks.'
         cancel: 0
+      - {se: Anim/Ice5}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(200, 230, 255, 14, 150) : $game_screen.start_flash(Color.new(200, 230, 255, 150), 14)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 16) : $game_screen.start_shake(5, 10, 16)'}
+      - {wait: 6}
+      - move:
+          who: RB Astrid (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Hollis (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Tessa (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: player
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Shield 1 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 1 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route: [turn_up]
+          wait: false
+      - {waitmove: true}
+      - move:
+          who: RB Anja (Standoff)
+          route:
+          - through_on
+          - {opacity: 255}
+          - {speed: 4}
+          - down 4
+          - {speed: 3}
+          wait: false
+      - move:
+          who: RB Anja's Froslass (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - {opacity: 255}
+          - {speed: 4}
+          - down 4
+          wait: true
       - '\pf[ANJA,angry]Anja: Enough! Both columns drop your arms—nobody spills blood beneath Rimeholt''s whale-ribs!'
       - '\pf[ANJA,serious]Anja: The road stays under League peace until dawn. \PN, bring your boots to Lake Hall and earn Badge Ten.'
       - move:
+          who: RB Trooper 1 (Standoff)
+          route:
+          - through_on
+          - wait 0
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route:
+          - through_on
+          - wait 6
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
           who: RB Hollis (Standoff)
           route:
-          - down
-          - down
+          - through_on
+          - wait 8
+          - turn_right
+          - right 7
           - {opacity: 0}
-          wait: true
+          wait: false
+      - move:
+          who: RB Shield 1 (Standoff)
+          route:
+          - through_on
+          - wait 0
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Walrein (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
       - move:
           who: RB Astrid (Standoff)
           route:
-          - up
-          - up
+          - through_on
+          - wait 10
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - if: pfm?(:rb_tessa_split)
+        then:
+        - move:
+            who: RB Tessa (Standoff)
+            route:
+            - through_on
+            - face_player
+            - wait 14
+            - turn_left
+            - left 6
+            - {opacity: 0}
+            wait: false
+        else:
+        - move:
+            who: RB Tessa (Standoff)
+            route:
+            - through_on
+            - face_player
+            - wait 14
+            - turn_up
+            - up 5
+            - {opacity: 0}
+            wait: false
+      - move:
+          who: RB Anja's Froslass (Standoff)
+          route:
+          - through_on
+          - wait 12
+          - turn_up
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Anja (Standoff)
+          route:
+          - through_on
+          - wait 16
+          - turn_up
+          - up 5
           - {opacity: 0}
           wait: true
+      - {waitmove: true}
       - var: [RB_CH10_STEP, 1]
     trigger: touch
     move: fixed
@@ -744,6 +2856,57 @@ events:
   - commands:
     - if: $game_variables[159] == 0
       then:
+      - {script: '# walk 36 19 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 36).abs.times { r.push((px > 36) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 19).abs.times { r.push((py > 19) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Cries/WALREIN}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(2, 6, 12) : $game_screen.start_shake(2, 6, 12)'}
+      - move:
+          who: RB Trooper 1 (Standoff)
+          route: [through_on, wait 0, left, turn_left]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route: [through_on, wait 2, left, turn_left]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route: [through_on, wait 4, left, turn_left]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route: [through_on, wait 6, left, turn_left]
+          wait: false
+      - move:
+          who: RB Hollis (Standoff)
+          route: [left, turn_left]
+          wait: true
+      - {se: Anim/metal}
+      - move:
+          who: RB Shield 1 (Standoff)
+          route: [through_on, wait 0, right, turn_right]
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route: [through_on, wait 2, right, turn_right]
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route: [through_on, wait 4, right, turn_right]
+          wait: false
+      - move:
+          who: RB Astrid (Standoff)
+          route: [turn_right]
+          wait: true
+      - {waitmove: true}
+      - {wait: 8}
       - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!'
       - '\pf[ASTRID,serious]Captain Astrid: We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!'
       - '\pf[HOLLIS,neutral]Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
@@ -756,7 +2919,71 @@ events:
           else:
           - if: pf_chose?(:ch9_siege, :juno)
             then: ['\pf[HOLLIS,neutral]Hollis: \PN. My men were turned back by forty wild Pokémon in a doorway. I have told them they were right to stop.']
+      - {se: Anim/metal}
+      - move:
+          who: RB Trooper 1 (Standoff)
+          route:
+          - through_on
+          - wait 0
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route:
+          - through_on
+          - wait 6
+          - jump: [0, 0]
+          wait: true
+      - {wait: 6}
       - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' leaves an outer town emptier and your glass vaults heavier!'
+      - {se: Anim/metal}
+      - move:
+          who: RB Shield 1 (Standoff)
+          route: [through_on, wait 0, right]
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route: [through_on, wait 2, right]
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route: [through_on, wait 4, right]
+          wait: false
+      - {se: Cries/WALREIN}
+      - move:
+          who: RB Walrein (Standoff)
+          route:
+          - right
+          - jump: [0, 0]
+          wait: true
+      - move:
+          who: RB Tessa (Standoff)
+          route:
+          - through_on
+          - {speed: 5}
+          - up
+          - turn_right
+          - wait 3
+          - turn_left
+          - wait 3
+          - turn_down
+          - {speed: 3}
+          - through_off
+          wait: true
       - '\pf[TESSA,serious]Tessa: Stop—both of you! Pulling steel under this arch won''t fix a thing—listen to what we found in the Ossuary!'
       - 'Tessa: \PN—we carried those rubbings half the length of Velmora. Tell them right now where you stand!'
       - if: pf_chose?(:ch8_reids_bridge, :cover) || (pf_chose?(:ch1_tide_stone, :turned_in) && pf_chose?(:ch6_mirefen_strike, :convoy))
@@ -776,42 +3003,279 @@ events:
         - 'Tessa: Here. The rubbings. Mila should have them. They''ll listen to her before they listen to me.'
         - 'Tessa: Go ahead into Rimeholt. You walk your road—I''ll hold the line for the towns you keep leaving behind.'
         - {script: 'pfm_set(:rb_tessa_split)'}
+        - {se: GUI storage pick up}
         - move:
             who: RB Tessa (Standoff)
             route:
-            - left
-            - left
-            - up
-            - {opacity: 0}
+            - through_on
+            - {speed: 3}
+            - left 5
+            - turn_right
             wait: true
+        - {wait: 10}
       - choices: [Stand beside Captain Astrid's outer line, Step between both lines for Anja's League arbitration, Back Hollis's Mandate inspection order]
         branches:
         - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
+          - move:
+              who: player
+              route: [through_on, left 2, up, turn_right, through_off]
+              wait: true
+          - {se: Anim/metal}
+          - move:
+              who: RB Shield 1 (Standoff)
+              route:
+              - through_on
+              - wait 0
+              - jump: [0, 0]
+              wait: false
+          - move:
+              who: RB Shield 2 (Standoff)
+              route:
+              - through_on
+              - wait 2
+              - jump: [0, 0]
+              wait: false
+          - move:
+              who: RB Shield 3 (Standoff)
+              route:
+              - through_on
+              - wait 4
+              - jump: [0, 0]
+              wait: true
           - '\pf[ASTRID,happy]Captain Astrid: Hah! Now THERE''S a circuit kid with iron in their spine instead of Crownhaven polish!'
           - '\pf[HOLLIS,deadpan]Hollis: Noted, \PN. I will add your name to the obstruction ledger—right beneath Captain Astrid''s.'
         - - {script: 'pf_choose(:ch10_standoff, :mediate)'}
+          - move:
+              who: player
+              route: [through_on, up, turn_left, wait 4, turn_right, through_off]
+              wait: true
           - '\pf[ASTRID,angry]Captain Astrid: League arbitration... tch. Fine. Warden Anja''s word still means bedrock on Isenmar ice.'
           - '\pf[HOLLIS,neutral]Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
         - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
+          - move:
+              who: player
+              route: [through_on, right, up, turn_left, through_off]
+              wait: true
+          - move:
+              who: RB Trooper 1 (Standoff)
+              route: [through_on, wait 0, left]
+              wait: false
+          - move:
+              who: RB Trooper 2 (Standoff)
+              route: [through_on, wait 2, left]
+              wait: false
+          - move:
+              who: RB Trooper 3 (Standoff)
+              route: [through_on, wait 4, left]
+              wait: false
+          - move:
+              who: RB Trooper 4 (Standoff)
+              route: [through_on, wait 6, left]
+              wait: true
           - '\pf[HOLLIS,neutral]Hollis: Sensible. Finally, someone on this road understands chain of command. Stand down, Captain.'
           - '\pf[ASTRID,angry]Captain Astrid: Carry Crownhaven''s banner across our ribs, \PN. Just remember who you backed when the shelf breaks.'
         cancel: 0
+      - {se: Anim/Ice5}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(200, 230, 255, 14, 150) : $game_screen.start_flash(Color.new(200, 230, 255, 150), 14)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 16) : $game_screen.start_shake(5, 10, 16)'}
+      - {wait: 6}
+      - move:
+          who: RB Astrid (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Hollis (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Tessa (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: player
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Shield 1 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 1 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route: [turn_up]
+          wait: false
+      - {waitmove: true}
+      - move:
+          who: RB Anja (Standoff)
+          route:
+          - through_on
+          - {opacity: 255}
+          - {speed: 4}
+          - down 4
+          - {speed: 3}
+          wait: false
+      - move:
+          who: RB Anja's Froslass (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - {opacity: 255}
+          - {speed: 4}
+          - down 4
+          wait: true
       - '\pf[ANJA,angry]Anja: Enough! Both columns drop your arms—nobody spills blood beneath Rimeholt''s whale-ribs!'
       - '\pf[ANJA,serious]Anja: The road stays under League peace until dawn. \PN, bring your boots to Lake Hall and earn Badge Ten.'
       - move:
+          who: RB Trooper 1 (Standoff)
+          route:
+          - through_on
+          - wait 0
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route:
+          - through_on
+          - wait 6
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
           who: RB Hollis (Standoff)
           route:
-          - down
-          - down
+          - through_on
+          - wait 8
+          - turn_right
+          - right 7
           - {opacity: 0}
-          wait: true
+          wait: false
+      - move:
+          who: RB Shield 1 (Standoff)
+          route:
+          - through_on
+          - wait 0
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Walrein (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
       - move:
           who: RB Astrid (Standoff)
           route:
-          - up
-          - up
+          - through_on
+          - wait 10
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - if: pfm?(:rb_tessa_split)
+        then:
+        - move:
+            who: RB Tessa (Standoff)
+            route:
+            - through_on
+            - face_player
+            - wait 14
+            - turn_left
+            - left 6
+            - {opacity: 0}
+            wait: false
+        else:
+        - move:
+            who: RB Tessa (Standoff)
+            route:
+            - through_on
+            - face_player
+            - wait 14
+            - turn_up
+            - up 5
+            - {opacity: 0}
+            wait: false
+      - move:
+          who: RB Anja's Froslass (Standoff)
+          route:
+          - through_on
+          - wait 12
+          - turn_up
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Anja (Standoff)
+          route:
+          - through_on
+          - wait 16
+          - turn_up
+          - up 5
           - {opacity: 0}
           wait: true
+      - {waitmove: true}
       - var: [RB_CH10_STEP, 1]
     trigger: touch
     move: fixed
@@ -836,6 +3300,57 @@ events:
   - commands:
     - if: $game_variables[159] == 0
       then:
+      - {script: '# walk 36 19 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 36).abs.times { r.push((px > 36) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 19).abs.times { r.push((py > 19) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Cries/WALREIN}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(2, 6, 12) : $game_screen.start_shake(2, 6, 12)'}
+      - move:
+          who: RB Trooper 1 (Standoff)
+          route: [through_on, wait 0, left, turn_left]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route: [through_on, wait 2, left, turn_left]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route: [through_on, wait 4, left, turn_left]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route: [through_on, wait 6, left, turn_left]
+          wait: false
+      - move:
+          who: RB Hollis (Standoff)
+          route: [left, turn_left]
+          wait: true
+      - {se: Anim/metal}
+      - move:
+          who: RB Shield 1 (Standoff)
+          route: [through_on, wait 0, right, turn_right]
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route: [through_on, wait 2, right, turn_right]
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route: [through_on, wait 4, right, turn_right]
+          wait: false
+      - move:
+          who: RB Astrid (Standoff)
+          route: [turn_right]
+          wait: true
+      - {waitmove: true}
+      - {wait: 8}
       - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!'
       - '\pf[ASTRID,serious]Captain Astrid: We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!'
       - '\pf[HOLLIS,neutral]Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
@@ -848,7 +3363,71 @@ events:
           else:
           - if: pf_chose?(:ch9_siege, :juno)
             then: ['\pf[HOLLIS,neutral]Hollis: \PN. My men were turned back by forty wild Pokémon in a doorway. I have told them they were right to stop.']
+      - {se: Anim/metal}
+      - move:
+          who: RB Trooper 1 (Standoff)
+          route:
+          - through_on
+          - wait 0
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route:
+          - through_on
+          - wait 6
+          - jump: [0, 0]
+          wait: true
+      - {wait: 6}
       - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' leaves an outer town emptier and your glass vaults heavier!'
+      - {se: Anim/metal}
+      - move:
+          who: RB Shield 1 (Standoff)
+          route: [through_on, wait 0, right]
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route: [through_on, wait 2, right]
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route: [through_on, wait 4, right]
+          wait: false
+      - {se: Cries/WALREIN}
+      - move:
+          who: RB Walrein (Standoff)
+          route:
+          - right
+          - jump: [0, 0]
+          wait: true
+      - move:
+          who: RB Tessa (Standoff)
+          route:
+          - through_on
+          - {speed: 5}
+          - up
+          - turn_right
+          - wait 3
+          - turn_left
+          - wait 3
+          - turn_down
+          - {speed: 3}
+          - through_off
+          wait: true
       - '\pf[TESSA,serious]Tessa: Stop—both of you! Pulling steel under this arch won''t fix a thing—listen to what we found in the Ossuary!'
       - 'Tessa: \PN—we carried those rubbings half the length of Velmora. Tell them right now where you stand!'
       - if: pf_chose?(:ch8_reids_bridge, :cover) || (pf_chose?(:ch1_tide_stone, :turned_in) && pf_chose?(:ch6_mirefen_strike, :convoy))
@@ -868,42 +3447,279 @@ events:
         - 'Tessa: Here. The rubbings. Mila should have them. They''ll listen to her before they listen to me.'
         - 'Tessa: Go ahead into Rimeholt. You walk your road—I''ll hold the line for the towns you keep leaving behind.'
         - {script: 'pfm_set(:rb_tessa_split)'}
+        - {se: GUI storage pick up}
         - move:
             who: RB Tessa (Standoff)
             route:
-            - left
-            - left
-            - up
-            - {opacity: 0}
+            - through_on
+            - {speed: 3}
+            - left 5
+            - turn_right
             wait: true
+        - {wait: 10}
       - choices: [Stand beside Captain Astrid's outer line, Step between both lines for Anja's League arbitration, Back Hollis's Mandate inspection order]
         branches:
         - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
+          - move:
+              who: player
+              route: [through_on, left 2, up, turn_right, through_off]
+              wait: true
+          - {se: Anim/metal}
+          - move:
+              who: RB Shield 1 (Standoff)
+              route:
+              - through_on
+              - wait 0
+              - jump: [0, 0]
+              wait: false
+          - move:
+              who: RB Shield 2 (Standoff)
+              route:
+              - through_on
+              - wait 2
+              - jump: [0, 0]
+              wait: false
+          - move:
+              who: RB Shield 3 (Standoff)
+              route:
+              - through_on
+              - wait 4
+              - jump: [0, 0]
+              wait: true
           - '\pf[ASTRID,happy]Captain Astrid: Hah! Now THERE''S a circuit kid with iron in their spine instead of Crownhaven polish!'
           - '\pf[HOLLIS,deadpan]Hollis: Noted, \PN. I will add your name to the obstruction ledger—right beneath Captain Astrid''s.'
         - - {script: 'pf_choose(:ch10_standoff, :mediate)'}
+          - move:
+              who: player
+              route: [through_on, up, turn_left, wait 4, turn_right, through_off]
+              wait: true
           - '\pf[ASTRID,angry]Captain Astrid: League arbitration... tch. Fine. Warden Anja''s word still means bedrock on Isenmar ice.'
           - '\pf[HOLLIS,neutral]Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
         - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
+          - move:
+              who: player
+              route: [through_on, right, up, turn_left, through_off]
+              wait: true
+          - move:
+              who: RB Trooper 1 (Standoff)
+              route: [through_on, wait 0, left]
+              wait: false
+          - move:
+              who: RB Trooper 2 (Standoff)
+              route: [through_on, wait 2, left]
+              wait: false
+          - move:
+              who: RB Trooper 3 (Standoff)
+              route: [through_on, wait 4, left]
+              wait: false
+          - move:
+              who: RB Trooper 4 (Standoff)
+              route: [through_on, wait 6, left]
+              wait: true
           - '\pf[HOLLIS,neutral]Hollis: Sensible. Finally, someone on this road understands chain of command. Stand down, Captain.'
           - '\pf[ASTRID,angry]Captain Astrid: Carry Crownhaven''s banner across our ribs, \PN. Just remember who you backed when the shelf breaks.'
         cancel: 0
+      - {se: Anim/Ice5}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(200, 230, 255, 14, 150) : $game_screen.start_flash(Color.new(200, 230, 255, 150), 14)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 16) : $game_screen.start_shake(5, 10, 16)'}
+      - {wait: 6}
+      - move:
+          who: RB Astrid (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Hollis (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Tessa (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: player
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Shield 1 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 1 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route: [turn_up]
+          wait: false
+      - {waitmove: true}
+      - move:
+          who: RB Anja (Standoff)
+          route:
+          - through_on
+          - {opacity: 255}
+          - {speed: 4}
+          - down 4
+          - {speed: 3}
+          wait: false
+      - move:
+          who: RB Anja's Froslass (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - {opacity: 255}
+          - {speed: 4}
+          - down 4
+          wait: true
       - '\pf[ANJA,angry]Anja: Enough! Both columns drop your arms—nobody spills blood beneath Rimeholt''s whale-ribs!'
       - '\pf[ANJA,serious]Anja: The road stays under League peace until dawn. \PN, bring your boots to Lake Hall and earn Badge Ten.'
       - move:
+          who: RB Trooper 1 (Standoff)
+          route:
+          - through_on
+          - wait 0
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route:
+          - through_on
+          - wait 6
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
           who: RB Hollis (Standoff)
           route:
-          - down
-          - down
+          - through_on
+          - wait 8
+          - turn_right
+          - right 7
           - {opacity: 0}
-          wait: true
+          wait: false
+      - move:
+          who: RB Shield 1 (Standoff)
+          route:
+          - through_on
+          - wait 0
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Walrein (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
       - move:
           who: RB Astrid (Standoff)
           route:
-          - up
-          - up
+          - through_on
+          - wait 10
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - if: pfm?(:rb_tessa_split)
+        then:
+        - move:
+            who: RB Tessa (Standoff)
+            route:
+            - through_on
+            - face_player
+            - wait 14
+            - turn_left
+            - left 6
+            - {opacity: 0}
+            wait: false
+        else:
+        - move:
+            who: RB Tessa (Standoff)
+            route:
+            - through_on
+            - face_player
+            - wait 14
+            - turn_up
+            - up 5
+            - {opacity: 0}
+            wait: false
+      - move:
+          who: RB Anja's Froslass (Standoff)
+          route:
+          - through_on
+          - wait 12
+          - turn_up
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Anja (Standoff)
+          route:
+          - through_on
+          - wait 16
+          - turn_up
+          - up 5
           - {opacity: 0}
           wait: true
+      - {waitmove: true}
       - var: [RB_CH10_STEP, 1]
     trigger: touch
     move: fixed
@@ -928,6 +3744,57 @@ events:
   - commands:
     - if: $game_variables[159] == 0
       then:
+      - {script: '# walk 36 19 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 36).abs.times { r.push((px > 36) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 19).abs.times { r.push((py > 19) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Cries/WALREIN}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(2, 6, 12) : $game_screen.start_shake(2, 6, 12)'}
+      - move:
+          who: RB Trooper 1 (Standoff)
+          route: [through_on, wait 0, left, turn_left]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route: [through_on, wait 2, left, turn_left]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route: [through_on, wait 4, left, turn_left]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route: [through_on, wait 6, left, turn_left]
+          wait: false
+      - move:
+          who: RB Hollis (Standoff)
+          route: [left, turn_left]
+          wait: true
+      - {se: Anim/metal}
+      - move:
+          who: RB Shield 1 (Standoff)
+          route: [through_on, wait 0, right, turn_right]
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route: [through_on, wait 2, right, turn_right]
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route: [through_on, wait 4, right, turn_right]
+          wait: false
+      - move:
+          who: RB Astrid (Standoff)
+          route: [turn_right]
+          wait: true
+      - {waitmove: true}
+      - {wait: 8}
       - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!'
       - '\pf[ASTRID,serious]Captain Astrid: We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!'
       - '\pf[HOLLIS,neutral]Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
@@ -940,7 +3807,71 @@ events:
           else:
           - if: pf_chose?(:ch9_siege, :juno)
             then: ['\pf[HOLLIS,neutral]Hollis: \PN. My men were turned back by forty wild Pokémon in a doorway. I have told them they were right to stop.']
+      - {se: Anim/metal}
+      - move:
+          who: RB Trooper 1 (Standoff)
+          route:
+          - through_on
+          - wait 0
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route:
+          - through_on
+          - wait 6
+          - jump: [0, 0]
+          wait: true
+      - {wait: 6}
       - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' leaves an outer town emptier and your glass vaults heavier!'
+      - {se: Anim/metal}
+      - move:
+          who: RB Shield 1 (Standoff)
+          route: [through_on, wait 0, right]
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route: [through_on, wait 2, right]
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route: [through_on, wait 4, right]
+          wait: false
+      - {se: Cries/WALREIN}
+      - move:
+          who: RB Walrein (Standoff)
+          route:
+          - right
+          - jump: [0, 0]
+          wait: true
+      - move:
+          who: RB Tessa (Standoff)
+          route:
+          - through_on
+          - {speed: 5}
+          - up
+          - turn_right
+          - wait 3
+          - turn_left
+          - wait 3
+          - turn_down
+          - {speed: 3}
+          - through_off
+          wait: true
       - '\pf[TESSA,serious]Tessa: Stop—both of you! Pulling steel under this arch won''t fix a thing—listen to what we found in the Ossuary!'
       - 'Tessa: \PN—we carried those rubbings half the length of Velmora. Tell them right now where you stand!'
       - if: pf_chose?(:ch8_reids_bridge, :cover) || (pf_chose?(:ch1_tide_stone, :turned_in) && pf_chose?(:ch6_mirefen_strike, :convoy))
@@ -960,42 +3891,279 @@ events:
         - 'Tessa: Here. The rubbings. Mila should have them. They''ll listen to her before they listen to me.'
         - 'Tessa: Go ahead into Rimeholt. You walk your road—I''ll hold the line for the towns you keep leaving behind.'
         - {script: 'pfm_set(:rb_tessa_split)'}
+        - {se: GUI storage pick up}
         - move:
             who: RB Tessa (Standoff)
             route:
-            - left
-            - left
-            - up
-            - {opacity: 0}
+            - through_on
+            - {speed: 3}
+            - left 5
+            - turn_right
             wait: true
+        - {wait: 10}
       - choices: [Stand beside Captain Astrid's outer line, Step between both lines for Anja's League arbitration, Back Hollis's Mandate inspection order]
         branches:
         - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
+          - move:
+              who: player
+              route: [through_on, left 2, up, turn_right, through_off]
+              wait: true
+          - {se: Anim/metal}
+          - move:
+              who: RB Shield 1 (Standoff)
+              route:
+              - through_on
+              - wait 0
+              - jump: [0, 0]
+              wait: false
+          - move:
+              who: RB Shield 2 (Standoff)
+              route:
+              - through_on
+              - wait 2
+              - jump: [0, 0]
+              wait: false
+          - move:
+              who: RB Shield 3 (Standoff)
+              route:
+              - through_on
+              - wait 4
+              - jump: [0, 0]
+              wait: true
           - '\pf[ASTRID,happy]Captain Astrid: Hah! Now THERE''S a circuit kid with iron in their spine instead of Crownhaven polish!'
           - '\pf[HOLLIS,deadpan]Hollis: Noted, \PN. I will add your name to the obstruction ledger—right beneath Captain Astrid''s.'
         - - {script: 'pf_choose(:ch10_standoff, :mediate)'}
+          - move:
+              who: player
+              route: [through_on, up, turn_left, wait 4, turn_right, through_off]
+              wait: true
           - '\pf[ASTRID,angry]Captain Astrid: League arbitration... tch. Fine. Warden Anja''s word still means bedrock on Isenmar ice.'
           - '\pf[HOLLIS,neutral]Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
         - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
+          - move:
+              who: player
+              route: [through_on, right, up, turn_left, through_off]
+              wait: true
+          - move:
+              who: RB Trooper 1 (Standoff)
+              route: [through_on, wait 0, left]
+              wait: false
+          - move:
+              who: RB Trooper 2 (Standoff)
+              route: [through_on, wait 2, left]
+              wait: false
+          - move:
+              who: RB Trooper 3 (Standoff)
+              route: [through_on, wait 4, left]
+              wait: false
+          - move:
+              who: RB Trooper 4 (Standoff)
+              route: [through_on, wait 6, left]
+              wait: true
           - '\pf[HOLLIS,neutral]Hollis: Sensible. Finally, someone on this road understands chain of command. Stand down, Captain.'
           - '\pf[ASTRID,angry]Captain Astrid: Carry Crownhaven''s banner across our ribs, \PN. Just remember who you backed when the shelf breaks.'
         cancel: 0
+      - {se: Anim/Ice5}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(200, 230, 255, 14, 150) : $game_screen.start_flash(Color.new(200, 230, 255, 150), 14)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 16) : $game_screen.start_shake(5, 10, 16)'}
+      - {wait: 6}
+      - move:
+          who: RB Astrid (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Hollis (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Tessa (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: player
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Shield 1 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 1 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route: [turn_up]
+          wait: false
+      - {waitmove: true}
+      - move:
+          who: RB Anja (Standoff)
+          route:
+          - through_on
+          - {opacity: 255}
+          - {speed: 4}
+          - down 4
+          - {speed: 3}
+          wait: false
+      - move:
+          who: RB Anja's Froslass (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - {opacity: 255}
+          - {speed: 4}
+          - down 4
+          wait: true
       - '\pf[ANJA,angry]Anja: Enough! Both columns drop your arms—nobody spills blood beneath Rimeholt''s whale-ribs!'
       - '\pf[ANJA,serious]Anja: The road stays under League peace until dawn. \PN, bring your boots to Lake Hall and earn Badge Ten.'
       - move:
+          who: RB Trooper 1 (Standoff)
+          route:
+          - through_on
+          - wait 0
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 2 (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 3 (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 4 (Standoff)
+          route:
+          - through_on
+          - wait 6
+          - turn_right
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
           who: RB Hollis (Standoff)
           route:
-          - down
-          - down
+          - through_on
+          - wait 8
+          - turn_right
+          - right 7
           - {opacity: 0}
-          wait: true
+          wait: false
+      - move:
+          who: RB Shield 1 (Standoff)
+          route:
+          - through_on
+          - wait 0
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Shield 2 (Standoff)
+          route:
+          - through_on
+          - wait 2
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Shield 3 (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Walrein (Standoff)
+          route:
+          - through_on
+          - wait 4
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
       - move:
           who: RB Astrid (Standoff)
           route:
-          - up
-          - up
+          - through_on
+          - wait 10
+          - turn_left
+          - left 6
+          - {opacity: 0}
+          wait: false
+      - if: pfm?(:rb_tessa_split)
+        then:
+        - move:
+            who: RB Tessa (Standoff)
+            route:
+            - through_on
+            - face_player
+            - wait 14
+            - turn_left
+            - left 6
+            - {opacity: 0}
+            wait: false
+        else:
+        - move:
+            who: RB Tessa (Standoff)
+            route:
+            - through_on
+            - face_player
+            - wait 14
+            - turn_up
+            - up 5
+            - {opacity: 0}
+            wait: false
+      - move:
+          who: RB Anja's Froslass (Standoff)
+          route:
+          - through_on
+          - wait 12
+          - turn_up
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Anja (Standoff)
+          route:
+          - through_on
+          - wait 16
+          - turn_up
+          - up 5
           - {opacity: 0}
           wait: true
+      - {waitmove: true}
       - var: [RB_CH10_STEP, 1]
     trigger: touch
     move: fixed
@@ -1051,4 +4219,206 @@ events:
     move: fixed
     graphic: {sprite: NPC 21, dir: up}
   story: fernveil
+- type: event
+  name: RB Shield 1 (Standoff)
+  at: [31, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_ISENMAR_SOLDIER_M, dir: right}
+    cond:
+      var: [STORY_CHAPTER, 10]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH10_STEP, 1]
+  story: reboot_ch10
+- type: event
+  name: RB Shield 2 (Standoff)
+  at: [31, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_ISENMAR_SOLDIER_M, dir: right}
+    cond:
+      var: [STORY_CHAPTER, 10]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH10_STEP, 1]
+  story: reboot_ch10
+- type: event
+  name: RB Shield 3 (Standoff)
+  at: [31, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_ISENMAR_SOLDIER_M, dir: right}
+    cond:
+      var: [STORY_CHAPTER, 10]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH10_STEP, 1]
+  story: reboot_ch10
+- type: event
+  name: RB Trooper 1 (Standoff)
+  at: [40, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_MERIDIAN_AGENT_M, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 10]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH10_STEP, 1]
+  story: reboot_ch10
+- type: event
+  name: RB Trooper 2 (Standoff)
+  at: [40, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_MERIDIAN_AGENT_F, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 10]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH10_STEP, 1]
+  story: reboot_ch10
+- type: event
+  name: RB Trooper 3 (Standoff)
+  at: [40, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_MERIDIAN_AGENT_M, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 10]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH10_STEP, 1]
+  story: reboot_ch10
+- type: event
+  name: RB Trooper 4 (Standoff)
+  at: [40, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_MERIDIAN_AGENT_F, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 10]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH10_STEP, 1]
+  story: reboot_ch10
+- type: event
+  name: RB Walrein (Standoff)
+  at: [31, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/WALREIN, dir: right}
+    cond:
+      var: [STORY_CHAPTER, 10]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH10_STEP, 1]
+  story: reboot_ch10
+- type: event
+  name: RB Anja (Standoff)
+  at: [35, 11]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: ANJA, dir: down, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 10]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH10_STEP, 1]
+  story: reboot_ch10
+- type: event
+  name: RB Anja's Froslass (Standoff)
+  at: [36, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/FROSLASS, dir: down, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 10]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH10_STEP, 1]
+  story: reboot_ch10
 raw: data/raw/712.npy

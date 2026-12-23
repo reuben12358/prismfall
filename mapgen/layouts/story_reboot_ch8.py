@@ -20,6 +20,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import storylayer as SL
 from story_reboot_ch1 import P, N, S, IF, CH, MV, SE, HIDE, BACK, page, ev, strips, NAMES
+from story_reboot_ch13 import SHAKE, FLASH, BUBBLE, TURN, WALK, extra      # the stage business
 
 TAG = 'reboot_ch8'
 STEP = 'RB_CH8_STEP'
@@ -34,16 +35,26 @@ CLEAR = {'tone': [0, 0, 0, 0, 20]}
 
 
 # ---- 260: Ironreach — Kaito & Commander Hollis (Scene 8.1) ---------------------------------------------------------
+KAITO_I, HOLLIS_I = 'RB Kaito (Ironreach)', 'RB Hollis (Ironreach)'
+MINERS, ESCORT = ['RB Miner %d (Ironreach)' % i for i in (1, 2)], ['RB Trooper %d (Ironreach)' % i for i in (1, 2)]
+
+
 def ironreach():
     scene = [IF('$game_variables[157] == 0', [
+        *WALK(33, 14, 'up', first='x'), {'wait': 6},
         P('HOLLIS', 'neutral', "Warden Kaito. Under Crownhaven's Emergency Charter, the Directorate is inspecting every deep-shaft Plate."),
         N('Commander Hollis', "Your signature on this transfer ledger saves everyone ink, delay, and unnecessary friction."),
+        SE('GUI storage put down'), MV(HOLLIS_I, ['left', 'wait 12']), {'wait': 14},                # he holds it out. Nobody takes it
+        *[MV(n, ['through_on', 'wait %d' % (4 * i), {'opacity': 130}, 'down', {'opacity': 255}, 'turn_right'], wait=False) for i, n in enumerate(MINERS)], SE('Mining hammer'), {'waitmove': True},
         P('KAITO', 'serious', "My miners cut these shafts by lantern-light, Commander. Three generations of Ironreach bone in this rock."),
         N('Kaito', "No outside boots ride my cage down to the Fist Plate without my seal—and my hand isn't signing."),
         P('HOLLIS', 'deadpan', "A stirring speech, Warden. Unfortunately, your seal answers to the Festival Council, not sentiment."),
+        MV(HOLLIS_I, ['dir_fix_on', 'right', 'dir_fix_off']), SE('GUI storage pick up'), {'wait': 6},
         N('Commander Hollis', "You have forty-eight hours to reconsider before my engineers bring their own keys."),
+        TURN(HOLLIS_I, 'face_player'),
         P('HOLLIS', 'neutral', "Ah—\\PN. Clean footwork in Lumen. Keep your paperwork current; the Mandate moves quickly."),
-        MV('RB Hollis (Ironreach)', ['down', 'down', 'down', {'opacity': 0}]),
+        MV(HOLLIS_I, ['through_on', 'right', 'down 4', {'opacity': 0}], wait=False), *[MV(n, ['through_on', 'wait %d' % (6 + 4 * i), 'left', 'down 4', {'opacity': 0}], wait=(i == 1)) for i, n in enumerate(ESCORT)],
+        {'waitmove': True}, *[MV(n, ['turn_down', 'wait 6', 'up', {'opacity': 0}], wait=False) for n in MINERS], TURN(KAITO_I, 'face_player'),
         P('KAITO', 'serious', "Polite soldiers are the most dangerous kind, \\PN. They never raise their voice while they bolt the gate."),
         N('Kaito', "When paper doesn't open a shaft, folks like Hollis send someone quieter after sundown."),
         P('KAITO', 'happy', "Come down into the Iron Pit. Let's see if your stance holds firmer than Hollis's charter!"),
@@ -58,8 +69,10 @@ def ironreach():
     for e in t:
         e['pages'].append(page([], cond=AT(1), through=True))
     return [
-        ev('RB Kaito (Ironreach)', (32, 13), page([], 'KAITO', 'down'), page(scene, 'KAITO', 'down', cond=CH8), page(HIDE, cond=AT(1))),
-        ev('RB Hollis (Ironreach)', (34, 13), page([]), page(scene, 'HOLLIS', 'down', cond=CH8), page(HIDE, cond=AT(1))),
+        ev('RB Kaito (Ironreach)', (32, 13), page([], 'KAITO', 'down'), page(scene, 'KAITO', 'right', cond=CH8), page(HIDE, cond=AT(1))),
+        ev('RB Hollis (Ironreach)', (34, 13), page([]), page(scene, 'HOLLIS', 'left', cond=CH8), page(HIDE, cond=AT(1))),
+        extra(MINERS[0][3:], (31, 12), 'trainer_HIKER', 'down', CH8, AT(1)), extra(MINERS[1][3:], (33, 11), 'trainer_ENGINEER', 'down', CH8, AT(1)),
+        extra(ESCORT[0][3:], (36, 13), 'trainer_MERIDIAN_AGENT_M', 'left', CH8, AT(1), hidden=False), extra(ESCORT[1][3:], (36, 14), 'trainer_MERIDIAN_AGENT_F', 'left', CH8, AT(1), hidden=False),
         ev('RB Gym 8 gate', (21, 36), page(gym_shut, cond=CH8, trigger='touch', through=True), page([], cond=AT(1), through=True)),
     ] + t
 

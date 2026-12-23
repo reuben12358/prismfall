@@ -46,11 +46,11 @@ class << DemoRun
   # name, chapter, step of that chapter, map, event (nil: it starts by itself; [x, y]: stand there first), and
   #   pick: the answers to give, pov: which interlude it belongs to, set: story keys
   SCENES_CANON = [
-    [:opening,   1, 0, 109, nil, { :stand => [16, 14] }],
+    [:opening,   1, 0, 109, nil, { :stand => [16, 14], :self => [109, "RB Opening", "A"] }],
     [:larch,     1, 2, 103, "RB Professor Larch"],
     [:pier,      1, 3, 100, "RB Pier steps 1"],
     [:wingull,   1, 4, 520, "RB Road check 1"],
-    [:orin1,     1, 5, 146, nil, { :stand => [10, 40] }],
+    [:orin1,     1, 5, 146, nil, { :stand => [44, 1] }],
     [:standoff,  1, 6, 146, "RB Standoff W 1"],
     [:tidestone, 1, 7, 149, "RB Tide Stone"],
     [:tessa1,    1, 9, 541, "RB Tessa (check)"],
@@ -62,9 +62,8 @@ class << DemoRun
     [:dawn,      3, 1, 578, nil, { :stand => [4, 86] }],
     [:marisol,   3, 2, 160, "RB Marisol (pier)"],
     [:gala,      4, 0, 186, "RB Harlan"],
-    [:blackout,  4, 2, 180, nil, { :stand => [40, 34] }],
-    [:vault,     4, 3, 952, nil, { :stand => [12, 16] }],
-    [:morning,   4, 3, 182, nil, { :stand => [10, 10], :set => { :ch4_lumen_split => :hold_square } }],
+    [:blackout,  4, 2, 180, nil, { :stand => [40, 34] }],                                # and on through the night to the morning
+    [:rushvault, 4, 2, 180, nil, { :stand => [40, 34], :pick => "Rush|vault" }],
     [:romanwall, 5, 0, 613, "RB Roman"],
     [:mural,     5, 1, 207, "RB Dr. Solis"],
     [:frieze,    5, 3, 625, "RB Dr. Solis (Vault)"],
@@ -79,10 +78,12 @@ class << DemoRun
     [:siege,     9, 1, 280, "RB Juno (Siege)"],
     [:border,   10, 0, 712, "RB Astrid (Standoff)"],
     [:icevault, 10, 2, 308, "RB Solis (IceVault)"],
-    [:airship,  11, 0, 733, nil, { :stand => [12, 12] }],
+    [:airship,  11, 0, 733, nil, { :stand => [11, 11] }],
     [:evac,     11, 1, 320, "RB Odessa (Evac)"],
     [:relay,    11, 1, 746, "RB Vex (Spire)", { :pov => 8 }],
-    [:throne,   12, 1, 349, "RB Harlan (Throne)", { :pick => "Harlan\\." }],
+    [:throne,   12, 1, 349, "RB Throne climax 2", { :pick => "Harlan\\." }],
+    [:throne2,  12, 1, 349, "RB Throne climax 2", { :pick => "The Plate\\." }],
+    [:throne3,  12, 1, 349, "RB Throne climax 1", { :pick => "Zygarde\\." }],
     [:lifts,    13, 0, 363, "RB Bastian (Lifts)"],
     [:dark,     13, 2, 785, "RB Darkglass vault 2"],
     [:darkreid, 13, 2, 785, "RB Darkglass vault 2", { :set => { :ch8_reids_bridge => :let_cross } }],
@@ -110,7 +111,7 @@ class << DemoRun
     [:crucible, 20, 0, 491, nil, { :stand => [12, 18] }]
   ].freeze
   SCENES_RUIN = [
-    [:rthrone,   12, 1, 349, "RB Harlan (Throne)", { :pick => "^The Plate, for me|The Plate\\.", :set => { :ch12_ruin_ponr => nil } }],
+    [:rthrone,   12, 1, 349, "RB Throne climax 2", { :pick => "^The Plate, for me|The Plate\\.", :set => { :ch12_ruin_ponr => nil } }],
     [:rlifts,    13, 0, 363, "RB Bastian (Lifts)"],
     [:rdark,     13, 2, 785, "RB Darkglass vault 2"],
     [:rhospice,  14, 0, 380, "RB Hospice door (barred)"],
@@ -192,11 +193,16 @@ class << DemoRun
       ((ASKS[ch] || {})[st] || []).each { |k| es_choice(k, nil) }
       (o[:set] || {}).each { |k, v| es_choice(k, v) }
       $game_self_switches.instance_variable_get(:@data).delete_if { |k, _v| k[0] == map }
+      PrismfallMaps.flags.delete_if { |k, _v| k.to_s[/\Arb_ch(\d+)_/, 1].to_i >= ch }     # what the save remembers of this chapter and the ones after
       $game_variables[102] = ch
       (1..20).each { |c| $game_variables[149 + c] = (c < ch) ? 99 : ((c == ch) ? st : 0) }
       ENV["RB_PICK"] = o[:pick].to_s
       pf_interlude_start(o[:pov]) if o[:pov]
       w_jump(394, 12, 12) if $game_map.map_id == map       # the same map twice running: it has to be loaded afresh
+      if o[:self]
+        id_of = load_data(format("Data/Map%03d.rxdata", o[:self][0])).events.values.find { |e| e.name == o[:self][1] }&.id
+        $game_self_switches[[o[:self][0], id_of, o[:self][2]]] = true
+      end
       begin
         n = Act1.lines.to_i
         Act1.gap = 0

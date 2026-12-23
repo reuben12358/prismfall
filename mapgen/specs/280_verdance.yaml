@@ -751,10 +751,93 @@ events:
   - commands:
     - if: $game_variables[158] == 1
       then:
+      - {script: '# walk 46 50 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 46).abs.times { r.push((px > 46) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 50).abs.times { r.push((py > 50) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: Bridge warden
+          route: [through_on, up 2, turn_down, through_off]
+          wait: false
+      - {se: Anim/metal}
+      - move:
+          who: RB Trooper 1 (Siege)
+          route: [through_on, wait 0, right]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Siege)
+          route: [through_on, wait 2, right]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Siege)
+          route: [through_on, wait 4, right]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Siege)
+          route: [through_on, wait 6, right]
+          wait: false
+      - move:
+          who: RB Hollis (Siege)
+          route: [right]
+          wait: true
+      - {se: Cries/TSAREENA}
+      - move:
+          who: RB Tsareena (Siege)
+          route:
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Juno (Siege)
+          route:
+          - turn_left
+          - jump: [0, 0]
+          wait: true
       - '\pf[JUNO,angry]Juno: Not one step further across this bridge, Hollis! Verdance doesn''t sign its roots over to a clipboard!'
       - '\pf[HOLLIS,neutral]Hollis: Lower your voice, Warden Hale. Mandate Four is already sealed by the Festival Council.'
+      - {se: Anim/Explosion1}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(255, 190, 120, 12, 70) : $game_screen.start_flash(Color.new(255, 190, 120, 70), 12)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(3, 8, 18) : $game_screen.start_shake(3, 8, 18)'}
+      - move:
+          who: RB Juno (Siege)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: RB Tsareena (Siege)
+          route: [turn_right]
+          wait: true
+      - {wait: 8}
       - '\pf[HOLLIS,deadpan]Hollis: My vanguard is at your east gates, and my breach team is heading for the Rootdeep. Choose wisely.'
+      - move:
+          who: RB Weavile (Siege)
+          route:
+          - through_on
+          - wait 2
+          - {opacity: 255}
+          - left 4
+          - down
+          - turn_down
+          wait: false
+      - move:
+          who: RB Roman (Siege)
+          route:
+          - through_on
+          - {opacity: 255}
+          - left 4
+          - down 2
+          - face_player
+          - through_off
+          wait: true
       - '\pf[ROMAN,smug]Roman: Aw, look—our rising star arrived right on cue. Tough spot, \PN: save the stone or save the people?'
+      - move:
+          who: RB Juno (Siege)
+          route: [face_player]
+          wait: true
       - '\pf[JUNO,panic]Juno: \PN! Hollis split his column on purpose—he''s pushing into the Rootdeep vault for our Meadow Plate!'
       - '\pf[JUNO,angry]Juno: And Roman''s leading the Directorate vanguard straight against the east Market Gates!'
       - '\pf[JUNO,serious]Juno: I can hold one front with Tsareena, you hold the other. Call your line—and don''t look back!'
@@ -762,10 +845,72 @@ events:
         branches:
         - - {script: 'pf_choose(:ch9_siege, :vault)'}
           - '\pf[JUNO,serious]Juno: Then the Market Gates are mine! Hold the roots, \PN—don''t let him set one boot on that stone!'
+          - move:
+              who: RB Tsareena (Siege)
+              route:
+              - through_on
+              - wait 2
+              - {speed: 5}
+              - up 2
+              - right 6
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Juno (Siege)
+              route:
+              - through_on
+              - {speed: 5}
+              - up 3
+              - right 7
+              - {opacity: 0}
+              wait: true
           - '\pf[ROMAN,smug]Roman: Oh good—I get the Warden herself. Try to keep up with the stonework, Juno.'
+          - move:
+              who: RB Weavile (Siege)
+              route:
+              - through_on
+              - wait 3
+              - up
+              - right 6
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Roman (Siege)
+              route:
+              - through_on
+              - turn_up
+              - up
+              - right 7
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: RB Hollis (Siege)
+              route: [turn_right, right, face_player]
+              wait: true
+          - move:
+              who: player
+              route: [turn_left]
+              wait: true
           - '\pf[HOLLIS,neutral]Hollis: Clean triage, \PN. You went straight for the strategic heart instead of the loud distraction.'
           - '\pf[HOLLIS,serious]Hollis: Under Emergency Mandate Four, the Meadow Plate transfers to Crownhaven custody. Step aside.'
           - 'Commander Hollis: I have no quarrel with you. I served beside Wardens before you owned a pair of road boots.'
+          - {se: Anim/metal}
+          - move:
+              who: RB Trooper 1 (Siege)
+              route: [through_on, wait 0, right, turn_right]
+              wait: false
+          - move:
+              who: RB Trooper 2 (Siege)
+              route: [through_on, wait 2, right, turn_right]
+              wait: false
+          - move:
+              who: RB Trooper 3 (Siege)
+              route: [through_on, wait 4, right, turn_right]
+              wait: false
+          - move:
+              who: RB Trooper 4 (Siege)
+              route: [through_on, wait 6, right, turn_right]
+              wait: true
           - '\pf[HOLLIS,deadpan]Hollis: ...Very well. Let us see what eight badges look like against a standing column.'
           - if: setBattleRule("field", :MEADOW); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 1)
             then:
@@ -773,12 +918,78 @@ events:
             - '\pf[HOLLIS,neutral]Hollis: Mandate units—withdraw from the vault. We do not spend good soldiers on a stalemate.'
             - 'Commander Hollis: Hold your ground well, \PN. Shame you are defending a house whose foundations are already sinking.'
             - move:
+                who: RB Trooper 1 (Siege)
+                route:
+                - through_on
+                - wait 0
+                - turn_left
+                - left 7
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Trooper 2 (Siege)
+                route:
+                - through_on
+                - wait 2
+                - turn_left
+                - left 7
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Trooper 3 (Siege)
+                route:
+                - through_on
+                - wait 4
+                - turn_left
+                - left 7
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Trooper 4 (Siege)
+                route:
+                - through_on
+                - wait 6
+                - turn_left
+                - left 7
+                - {opacity: 0}
+                wait: false
+            - move:
                 who: RB Hollis (Siege)
                 route:
-                - down
-                - down
+                - through_on
+                - wait 6
+                - turn_left
+                - left 8
                 - {opacity: 0}
                 wait: true
+            - {se: Anim/Explosion1}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(2, 6, 14) : $game_screen.start_shake(2, 6, 14)'}
+            - {wait: 14}
+            - move:
+                who: player
+                route: [turn_up]
+                wait: true
+            - move:
+                who: RB Tsareena (Siege)
+                route:
+                - through_on
+                - wait 3
+                - {opacity: 255}
+                - {speed: 4}
+                - left 7
+                - down 3
+                wait: false
+            - move:
+                who: RB Juno (Siege)
+                route:
+                - through_on
+                - {opacity: 255}
+                - {speed: 5}
+                - left 7
+                - down 3
+                - face_player
+                wait: true
+            - {wait: 6}
             - '\pf[JUNO,sad]Juno: Hah... you actually pushed him back! Sorry—I''m covered in gate soot.'
             - '\pf[JUNO,angry]Juno: Roman''s squad chewed up the old cedar arches at the east gate, and the bakers are ready to riot...'
             - '\pf[JUNO,happy]Juno: ...but the Meadow Plate is STILL rooted in Verdance''s earth! You held the vault, \PN!'
@@ -788,7 +999,79 @@ events:
             - var: [RB_CH9_STEP, 2]
         - - {script: 'pf_choose(:ch9_siege, :gates)'}
           - '\pf[JUNO,serious]Juno: Keep Roman off the market stalls, \PN! I''m diving south to the Rootdeep—he''s NOT getting our Plate!'
+          - move:
+              who: RB Tsareena (Siege)
+              route:
+              - through_on
+              - wait 2
+              - {speed: 5}
+              - left
+              - down 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Juno (Siege)
+              route:
+              - through_on
+              - {speed: 5}
+              - left
+              - down 8
+              - {opacity: 0}
+              wait: true
           - '\pf[HOLLIS,neutral]Hollis: Predictable. Proceed to the Rootdeep vault—maintain formation.'
+          - move:
+              who: RB Trooper 1 (Siege)
+              route:
+              - through_on
+              - wait 0
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 2 (Siege)
+              route:
+              - through_on
+              - wait 2
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 3 (Siege)
+              route:
+              - through_on
+              - wait 4
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 4 (Siege)
+              route:
+              - through_on
+              - wait 6
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Hollis (Siege)
+              route:
+              - through_on
+              - wait 6
+              - turn_left
+              - left 8
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: RB Roman (Siege)
+              route: [through_on, down, face_player, through_off]
+              wait: true
+          - move:
+              who: player
+              route: [turn_right]
+              wait: true
           - '\pf[ROMAN,smug]Roman: Look who sprinted straight for the crowd over the stone. Eight badges and you still can''t help yourself.'
           - '\pf[ROMAN,deadpan]Roman: Relax—I''m not wearing Orin''s badge. I just wanted a front-row seat to see if you grew teeth since Duneholt.'
           - '\pf[ROMAN,serious]Roman: You want to play hero for the fruit stalls, \PN? Fine. Show me you''re more than speeches!'
@@ -798,12 +1081,50 @@ events:
             - '\pf[ROMAN,angry]Roman: Fine, fine—the gate''s yours! Vanguard, fall back—nobody''s touching their precious lanterns.'
             - '\pf[ROMAN,smug]Roman: Catch your breath and listen toward the Rootdeep, hero. Hollis doesn''t miss appointments.'
             - move:
+                who: RB Weavile (Siege)
+                route:
+                - through_on
+                - wait 4
+                - up
+                - right 6
+                - {opacity: 0}
+                wait: false
+            - move:
                 who: RB Roman (Siege)
                 route:
-                - right
-                - right
+                - through_on
+                - turn_right
+                - up 2
+                - right 7
                 - {opacity: 0}
                 wait: true
+            - {se: Earthquake}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(4, 5, 30) : $game_screen.start_shake(4, 5, 30)'}
+            - {wait: 24}
+            - move:
+                who: player
+                route: [turn_down]
+                wait: true
+            - {wait: 14}
+            - move:
+                who: RB Tsareena (Siege)
+                route:
+                - through_on
+                - wait 3
+                - {opacity: 255}
+                - {speed: 4}
+                - up 7
+                wait: false
+            - move:
+                who: RB Juno (Siege)
+                route:
+                - through_on
+                - {opacity: 255}
+                - {speed: 5}
+                - up 7
+                - face_player
+                wait: true
+            - {wait: 6}
             - '\pf[JUNO,sad]Juno: \PN... not a single townsfolk took a scratch at the gates. Every stall on the terrace is standing.'
             - '\pf[JUNO,angry]Juno: I threw everything Tsareena had at his flank—and Hollis still walked clean past me to the Meadow Plate.'
             - '\pf[JUNO,serious]Juno: It burns, \PN. It really burns. But Verdance didn''t fold today, and neither am I.'
@@ -816,6 +1137,55 @@ events:
           - '\pf[HOLLIS,deadpan]Hollis: You are leaving it unguarded, Warden Hale.'
           - '\pf[JUNO,serious]Juno: I''m leaving it alone. That''s different.'
           - '\pf[HOLLIS,neutral]Hollis: ...Proceed to the Rootdeep.'
+          - move:
+              who: RB Trooper 1 (Siege)
+              route:
+              - through_on
+              - wait 0
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 2 (Siege)
+              route:
+              - through_on
+              - wait 2
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 3 (Siege)
+              route:
+              - through_on
+              - wait 4
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 4 (Siege)
+              route:
+              - through_on
+              - wait 6
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Hollis (Siege)
+              route:
+              - through_on
+              - wait 6
+              - turn_left
+              - left 8
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: RB Roman (Siege)
+              route: [through_on, down, face_player, through_off]
+              wait: true
           - '\pf[ROMAN,smug]Roman: Both of you, at my gate. So who''s minding the stone?'
           - '\pf[ROMAN,deadpan]Roman: Relax—I''m not wearing Orin''s badge. I just wanted a front-row seat to see if you grew teeth since Duneholt.'
           - '\pf[ROMAN,serious]Roman: You want to play hero for the fruit stalls, \PN? Fine. Show me you''re more than speeches!'
@@ -824,10 +1194,21 @@ events:
             - '\pf[ROMAN,shocked]Roman: ...Tch. Alright, that switch-in was actually sharp.'
             - '\pf[ROMAN,angry]Roman: Fine, fine, the gate''s yours. Vanguard, fall back. Nobody''s touching their precious lanterns.'
             - move:
+                who: RB Weavile (Siege)
+                route:
+                - through_on
+                - wait 4
+                - up
+                - right 6
+                - {opacity: 0}
+                wait: false
+            - move:
                 who: RB Roman (Siege)
                 route:
-                - right
-                - right
+                - through_on
+                - turn_right
+                - up 2
+                - right 7
                 - {opacity: 0}
                 wait: true
             - {se: Earthquake}
@@ -840,13 +1221,6 @@ events:
             - '\pf[HOLLIS,neutral]Hollis: Hollis, for the Director. My team can''t get into the vault. It''s occupied. ...No, sir. Not by people.'
             - 'Commander Hollis: By everything, sir. Everything that lives down there. They''re standing in the doorway. ...No, sir. I won''t be giving that order.'
             - '\pf[JUNO,happy]Juno: They stood in front of it! Nobody even asked them!'
-            - move:
-                who: RB Hollis (Siege)
-                route:
-                - down
-                - down
-                - {opacity: 0}
-                wait: true
             - tone: [-255, -255, -255, 0, 16]
             - {wait: 20}
             - tone: [0, 0, 0, 0, 16]
@@ -858,7 +1232,7 @@ events:
         cancel: 0
     trigger: action
     move: fixed
-    graphic: {sprite: JUNO, dir: down}
+    graphic: {sprite: JUNO, dir: left}
     cond:
       var: [RB_CH9_STEP, 1]
   - commands: []
@@ -869,15 +1243,496 @@ events:
   story: reboot_ch9
 - type: event
   name: RB Hollis (Siege)
-  at: [44, 47]
+  at: [43, 48]
   pages:
   - commands: []
     trigger: action
     move: fixed
-  - commands: []
+  - commands:
+    - if: $game_variables[158] == 1
+      then:
+      - {script: '# walk 46 50 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 46).abs.times { r.push((px > 46) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 50).abs.times { r.push((py > 50) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: Bridge warden
+          route: [through_on, up 2, turn_down, through_off]
+          wait: false
+      - {se: Anim/metal}
+      - move:
+          who: RB Trooper 1 (Siege)
+          route: [through_on, wait 0, right]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Siege)
+          route: [through_on, wait 2, right]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Siege)
+          route: [through_on, wait 4, right]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Siege)
+          route: [through_on, wait 6, right]
+          wait: false
+      - move:
+          who: RB Hollis (Siege)
+          route: [right]
+          wait: true
+      - {se: Cries/TSAREENA}
+      - move:
+          who: RB Tsareena (Siege)
+          route:
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Juno (Siege)
+          route:
+          - turn_left
+          - jump: [0, 0]
+          wait: true
+      - '\pf[JUNO,angry]Juno: Not one step further across this bridge, Hollis! Verdance doesn''t sign its roots over to a clipboard!'
+      - '\pf[HOLLIS,neutral]Hollis: Lower your voice, Warden Hale. Mandate Four is already sealed by the Festival Council.'
+      - {se: Anim/Explosion1}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(255, 190, 120, 12, 70) : $game_screen.start_flash(Color.new(255, 190, 120, 70), 12)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(3, 8, 18) : $game_screen.start_shake(3, 8, 18)'}
+      - move:
+          who: RB Juno (Siege)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: RB Tsareena (Siege)
+          route: [turn_right]
+          wait: true
+      - {wait: 8}
+      - '\pf[HOLLIS,deadpan]Hollis: My vanguard is at your east gates, and my breach team is heading for the Rootdeep. Choose wisely.'
+      - move:
+          who: RB Weavile (Siege)
+          route:
+          - through_on
+          - wait 2
+          - {opacity: 255}
+          - left 4
+          - down
+          - turn_down
+          wait: false
+      - move:
+          who: RB Roman (Siege)
+          route:
+          - through_on
+          - {opacity: 255}
+          - left 4
+          - down 2
+          - face_player
+          - through_off
+          wait: true
+      - '\pf[ROMAN,smug]Roman: Aw, look—our rising star arrived right on cue. Tough spot, \PN: save the stone or save the people?'
+      - move:
+          who: RB Juno (Siege)
+          route: [face_player]
+          wait: true
+      - '\pf[JUNO,panic]Juno: \PN! Hollis split his column on purpose—he''s pushing into the Rootdeep vault for our Meadow Plate!'
+      - '\pf[JUNO,angry]Juno: And Roman''s leading the Directorate vanguard straight against the east Market Gates!'
+      - '\pf[JUNO,serious]Juno: I can hold one front with Tsareena, you hold the other. Call your line—and don''t look back!'
+      - choices: [Hold the Rootdeep Vault against Hollis, Hold the Market Gates against Roman, 'It''s your town, Juno. You call it.']
+        branches:
+        - - {script: 'pf_choose(:ch9_siege, :vault)'}
+          - '\pf[JUNO,serious]Juno: Then the Market Gates are mine! Hold the roots, \PN—don''t let him set one boot on that stone!'
+          - move:
+              who: RB Tsareena (Siege)
+              route:
+              - through_on
+              - wait 2
+              - {speed: 5}
+              - up 2
+              - right 6
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Juno (Siege)
+              route:
+              - through_on
+              - {speed: 5}
+              - up 3
+              - right 7
+              - {opacity: 0}
+              wait: true
+          - '\pf[ROMAN,smug]Roman: Oh good—I get the Warden herself. Try to keep up with the stonework, Juno.'
+          - move:
+              who: RB Weavile (Siege)
+              route:
+              - through_on
+              - wait 3
+              - up
+              - right 6
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Roman (Siege)
+              route:
+              - through_on
+              - turn_up
+              - up
+              - right 7
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: RB Hollis (Siege)
+              route: [turn_right, right, face_player]
+              wait: true
+          - move:
+              who: player
+              route: [turn_left]
+              wait: true
+          - '\pf[HOLLIS,neutral]Hollis: Clean triage, \PN. You went straight for the strategic heart instead of the loud distraction.'
+          - '\pf[HOLLIS,serious]Hollis: Under Emergency Mandate Four, the Meadow Plate transfers to Crownhaven custody. Step aside.'
+          - 'Commander Hollis: I have no quarrel with you. I served beside Wardens before you owned a pair of road boots.'
+          - {se: Anim/metal}
+          - move:
+              who: RB Trooper 1 (Siege)
+              route: [through_on, wait 0, right, turn_right]
+              wait: false
+          - move:
+              who: RB Trooper 2 (Siege)
+              route: [through_on, wait 2, right, turn_right]
+              wait: false
+          - move:
+              who: RB Trooper 3 (Siege)
+              route: [through_on, wait 4, right, turn_right]
+              wait: false
+          - move:
+              who: RB Trooper 4 (Siege)
+              route: [through_on, wait 6, right, turn_right]
+              wait: true
+          - '\pf[HOLLIS,deadpan]Hollis: ...Very well. Let us see what eight badges look like against a standing column.'
+          - if: setBattleRule("field", :MEADOW); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 1)
+            then:
+            - '\pf[HOLLIS,deadpan]Hollis: Impressive discipline. Four minutes past schedule, and your line still hasn''t buckled.'
+            - '\pf[HOLLIS,neutral]Hollis: Mandate units—withdraw from the vault. We do not spend good soldiers on a stalemate.'
+            - 'Commander Hollis: Hold your ground well, \PN. Shame you are defending a house whose foundations are already sinking.'
+            - move:
+                who: RB Trooper 1 (Siege)
+                route:
+                - through_on
+                - wait 0
+                - turn_left
+                - left 7
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Trooper 2 (Siege)
+                route:
+                - through_on
+                - wait 2
+                - turn_left
+                - left 7
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Trooper 3 (Siege)
+                route:
+                - through_on
+                - wait 4
+                - turn_left
+                - left 7
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Trooper 4 (Siege)
+                route:
+                - through_on
+                - wait 6
+                - turn_left
+                - left 7
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Hollis (Siege)
+                route:
+                - through_on
+                - wait 6
+                - turn_left
+                - left 8
+                - {opacity: 0}
+                wait: true
+            - {se: Anim/Explosion1}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(2, 6, 14) : $game_screen.start_shake(2, 6, 14)'}
+            - {wait: 14}
+            - move:
+                who: player
+                route: [turn_up]
+                wait: true
+            - move:
+                who: RB Tsareena (Siege)
+                route:
+                - through_on
+                - wait 3
+                - {opacity: 255}
+                - {speed: 4}
+                - left 7
+                - down 3
+                wait: false
+            - move:
+                who: RB Juno (Siege)
+                route:
+                - through_on
+                - {opacity: 255}
+                - {speed: 5}
+                - left 7
+                - down 3
+                - face_player
+                wait: true
+            - {wait: 6}
+            - '\pf[JUNO,sad]Juno: Hah... you actually pushed him back! Sorry—I''m covered in gate soot.'
+            - '\pf[JUNO,angry]Juno: Roman''s squad chewed up the old cedar arches at the east gate, and the bakers are ready to riot...'
+            - '\pf[JUNO,happy]Juno: ...but the Meadow Plate is STILL rooted in Verdance''s earth! You held the vault, \PN!'
+            - '\pf[JUNO,sad]Juno: ...Perrin''s oven was right under that arch. It was lit.'
+            - 'Juno: He''s fine. He keeps saying he''s fine. He''s stood out in the road, holding a tray.'
+            - '\pf[JUNO,serious]Juno: No tears, no favours. I''m Verdance''s Warden now—meet me inside Verdance Gym and earn Badge Nine cleanly!'
+            - var: [RB_CH9_STEP, 2]
+        - - {script: 'pf_choose(:ch9_siege, :gates)'}
+          - '\pf[JUNO,serious]Juno: Keep Roman off the market stalls, \PN! I''m diving south to the Rootdeep—he''s NOT getting our Plate!'
+          - move:
+              who: RB Tsareena (Siege)
+              route:
+              - through_on
+              - wait 2
+              - {speed: 5}
+              - left
+              - down 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Juno (Siege)
+              route:
+              - through_on
+              - {speed: 5}
+              - left
+              - down 8
+              - {opacity: 0}
+              wait: true
+          - '\pf[HOLLIS,neutral]Hollis: Predictable. Proceed to the Rootdeep vault—maintain formation.'
+          - move:
+              who: RB Trooper 1 (Siege)
+              route:
+              - through_on
+              - wait 0
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 2 (Siege)
+              route:
+              - through_on
+              - wait 2
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 3 (Siege)
+              route:
+              - through_on
+              - wait 4
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 4 (Siege)
+              route:
+              - through_on
+              - wait 6
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Hollis (Siege)
+              route:
+              - through_on
+              - wait 6
+              - turn_left
+              - left 8
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: RB Roman (Siege)
+              route: [through_on, down, face_player, through_off]
+              wait: true
+          - move:
+              who: player
+              route: [turn_right]
+              wait: true
+          - '\pf[ROMAN,smug]Roman: Look who sprinted straight for the crowd over the stone. Eight badges and you still can''t help yourself.'
+          - '\pf[ROMAN,deadpan]Roman: Relax—I''m not wearing Orin''s badge. I just wanted a front-row seat to see if you grew teeth since Duneholt.'
+          - '\pf[ROMAN,serious]Roman: You want to play hero for the fruit stalls, \PN? Fine. Show me you''re more than speeches!'
+          - if: setBattleRule("field", :CITY); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 2)
+            then:
+            - '\pf[ROMAN,shocked]Roman: ...Tch. Alright—that switch-in was actually sharp.'
+            - '\pf[ROMAN,angry]Roman: Fine, fine—the gate''s yours! Vanguard, fall back—nobody''s touching their precious lanterns.'
+            - '\pf[ROMAN,smug]Roman: Catch your breath and listen toward the Rootdeep, hero. Hollis doesn''t miss appointments.'
+            - move:
+                who: RB Weavile (Siege)
+                route:
+                - through_on
+                - wait 4
+                - up
+                - right 6
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Roman (Siege)
+                route:
+                - through_on
+                - turn_right
+                - up 2
+                - right 7
+                - {opacity: 0}
+                wait: true
+            - {se: Earthquake}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(4, 5, 30) : $game_screen.start_shake(4, 5, 30)'}
+            - {wait: 24}
+            - move:
+                who: player
+                route: [turn_down]
+                wait: true
+            - {wait: 14}
+            - move:
+                who: RB Tsareena (Siege)
+                route:
+                - through_on
+                - wait 3
+                - {opacity: 255}
+                - {speed: 4}
+                - up 7
+                wait: false
+            - move:
+                who: RB Juno (Siege)
+                route:
+                - through_on
+                - {opacity: 255}
+                - {speed: 5}
+                - up 7
+                - face_player
+                wait: true
+            - {wait: 6}
+            - '\pf[JUNO,sad]Juno: \PN... not a single townsfolk took a scratch at the gates. Every stall on the terrace is standing.'
+            - '\pf[JUNO,angry]Juno: I threw everything Tsareena had at his flank—and Hollis still walked clean past me to the Meadow Plate.'
+            - '\pf[JUNO,serious]Juno: It burns, \PN. It really burns. But Verdance didn''t fold today, and neither am I.'
+            - 'Juno: I''m Verdance''s Warden now—not the nervous kid from the orchard. Meet me inside Verdance Gym for Badge Nine!'
+            - var: [RB_CH9_STEP, 2]
+        - - {script: 'pf_choose(:ch9_siege, :juno)'}
+          - '\pf[JUNO,shocked]Juno: Me?! I''ve been Warden for about an hour!'
+          - '\pf[JUNO,panic]Juno: Okay. Um. Okay. The roots were here before any of us. They don''t need me. The market does.'
+          - '\pf[JUNO,serious]Juno: So we both go to the gates. And nobody goes to the vault. Nobody.'
+          - '\pf[HOLLIS,deadpan]Hollis: You are leaving it unguarded, Warden Hale.'
+          - '\pf[JUNO,serious]Juno: I''m leaving it alone. That''s different.'
+          - '\pf[HOLLIS,neutral]Hollis: ...Proceed to the Rootdeep.'
+          - move:
+              who: RB Trooper 1 (Siege)
+              route:
+              - through_on
+              - wait 0
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 2 (Siege)
+              route:
+              - through_on
+              - wait 2
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 3 (Siege)
+              route:
+              - through_on
+              - wait 4
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 4 (Siege)
+              route:
+              - through_on
+              - wait 6
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Hollis (Siege)
+              route:
+              - through_on
+              - wait 6
+              - turn_left
+              - left 8
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: RB Roman (Siege)
+              route: [through_on, down, face_player, through_off]
+              wait: true
+          - '\pf[ROMAN,smug]Roman: Both of you, at my gate. So who''s minding the stone?'
+          - '\pf[ROMAN,deadpan]Roman: Relax—I''m not wearing Orin''s badge. I just wanted a front-row seat to see if you grew teeth since Duneholt.'
+          - '\pf[ROMAN,serious]Roman: You want to play hero for the fruit stalls, \PN? Fine. Show me you''re more than speeches!'
+          - if: setBattleRule("field", :CITY); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 2)
+            then:
+            - '\pf[ROMAN,shocked]Roman: ...Tch. Alright, that switch-in was actually sharp.'
+            - '\pf[ROMAN,angry]Roman: Fine, fine, the gate''s yours. Vanguard, fall back. Nobody''s touching their precious lanterns.'
+            - move:
+                who: RB Weavile (Siege)
+                route:
+                - through_on
+                - wait 4
+                - up
+                - right 6
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Roman (Siege)
+                route:
+                - through_on
+                - turn_right
+                - up 2
+                - right 7
+                - {opacity: 0}
+                wait: true
+            - {se: Earthquake}
+            - {wait: 18}
+            - {se: Cries/TORTERRA}
+            - {wait: 20}
+            - '\pf[JUNO,shocked]Juno: That''s not us. That''s coming from the Rootdeep. What IS that?'
+            - {se: Phone}
+            - {wait: 10}
+            - '\pf[HOLLIS,neutral]Hollis: Hollis, for the Director. My team can''t get into the vault. It''s occupied. ...No, sir. Not by people.'
+            - 'Commander Hollis: By everything, sir. Everything that lives down there. They''re standing in the doorway. ...No, sir. I won''t be giving that order.'
+            - '\pf[JUNO,happy]Juno: They stood in front of it! Nobody even asked them!'
+            - tone: [-255, -255, -255, 0, 16]
+            - {wait: 20}
+            - tone: [0, 0, 0, 0, 16]
+            - {wait: 16}
+            - '\pf[JUNO,sad]Juno: I went down after, to say thank you. They won''t let me in, either. The roots have grown right across.'
+            - 'Juno: So it''s safe. It just isn''t ours any more. I''m still working out if I''m allowed to be sad about that.'
+            - '\pf[JUNO,serious]Juno: Right. Okay. You were kind to me just now, and I''m still not giving you Badge Nine. Come and get it.'
+            - var: [RB_CH9_STEP, 2]
+        cancel: 0
     trigger: action
     move: fixed
-    graphic: {sprite: HOLLIS, dir: down}
+    graphic: {sprite: HOLLIS, dir: right}
     cond:
       var: [RB_CH9_STEP, 1]
   - commands: []
@@ -888,7 +1743,7 @@ events:
   story: reboot_ch9
 - type: event
   name: RB Roman (Siege)
-  at: [47, 47]
+  at: [51, 45]
   pages:
   - commands: []
     trigger: action
@@ -896,9 +1751,10 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic: {sprite: ROMAN, dir: down}
+    graphic: {sprite: ROMAN, dir: left, opacity: 0}
     cond:
       var: [RB_CH9_STEP, 1]
+    through: true
   - commands: []
     trigger: action
     move: fixed
@@ -916,10 +1772,93 @@ events:
   - commands:
     - if: $game_variables[158] == 1
       then:
+      - {script: '# walk 46 50 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 46).abs.times { r.push((px > 46) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 50).abs.times { r.push((py > 50) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: Bridge warden
+          route: [through_on, up 2, turn_down, through_off]
+          wait: false
+      - {se: Anim/metal}
+      - move:
+          who: RB Trooper 1 (Siege)
+          route: [through_on, wait 0, right]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Siege)
+          route: [through_on, wait 2, right]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Siege)
+          route: [through_on, wait 4, right]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Siege)
+          route: [through_on, wait 6, right]
+          wait: false
+      - move:
+          who: RB Hollis (Siege)
+          route: [right]
+          wait: true
+      - {se: Cries/TSAREENA}
+      - move:
+          who: RB Tsareena (Siege)
+          route:
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Juno (Siege)
+          route:
+          - turn_left
+          - jump: [0, 0]
+          wait: true
       - '\pf[JUNO,angry]Juno: Not one step further across this bridge, Hollis! Verdance doesn''t sign its roots over to a clipboard!'
       - '\pf[HOLLIS,neutral]Hollis: Lower your voice, Warden Hale. Mandate Four is already sealed by the Festival Council.'
+      - {se: Anim/Explosion1}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(255, 190, 120, 12, 70) : $game_screen.start_flash(Color.new(255, 190, 120, 70), 12)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(3, 8, 18) : $game_screen.start_shake(3, 8, 18)'}
+      - move:
+          who: RB Juno (Siege)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: RB Tsareena (Siege)
+          route: [turn_right]
+          wait: true
+      - {wait: 8}
       - '\pf[HOLLIS,deadpan]Hollis: My vanguard is at your east gates, and my breach team is heading for the Rootdeep. Choose wisely.'
+      - move:
+          who: RB Weavile (Siege)
+          route:
+          - through_on
+          - wait 2
+          - {opacity: 255}
+          - left 4
+          - down
+          - turn_down
+          wait: false
+      - move:
+          who: RB Roman (Siege)
+          route:
+          - through_on
+          - {opacity: 255}
+          - left 4
+          - down 2
+          - face_player
+          - through_off
+          wait: true
       - '\pf[ROMAN,smug]Roman: Aw, look—our rising star arrived right on cue. Tough spot, \PN: save the stone or save the people?'
+      - move:
+          who: RB Juno (Siege)
+          route: [face_player]
+          wait: true
       - '\pf[JUNO,panic]Juno: \PN! Hollis split his column on purpose—he''s pushing into the Rootdeep vault for our Meadow Plate!'
       - '\pf[JUNO,angry]Juno: And Roman''s leading the Directorate vanguard straight against the east Market Gates!'
       - '\pf[JUNO,serious]Juno: I can hold one front with Tsareena, you hold the other. Call your line—and don''t look back!'
@@ -927,10 +1866,72 @@ events:
         branches:
         - - {script: 'pf_choose(:ch9_siege, :vault)'}
           - '\pf[JUNO,serious]Juno: Then the Market Gates are mine! Hold the roots, \PN—don''t let him set one boot on that stone!'
+          - move:
+              who: RB Tsareena (Siege)
+              route:
+              - through_on
+              - wait 2
+              - {speed: 5}
+              - up 2
+              - right 6
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Juno (Siege)
+              route:
+              - through_on
+              - {speed: 5}
+              - up 3
+              - right 7
+              - {opacity: 0}
+              wait: true
           - '\pf[ROMAN,smug]Roman: Oh good—I get the Warden herself. Try to keep up with the stonework, Juno.'
+          - move:
+              who: RB Weavile (Siege)
+              route:
+              - through_on
+              - wait 3
+              - up
+              - right 6
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Roman (Siege)
+              route:
+              - through_on
+              - turn_up
+              - up
+              - right 7
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: RB Hollis (Siege)
+              route: [turn_right, right, face_player]
+              wait: true
+          - move:
+              who: player
+              route: [turn_left]
+              wait: true
           - '\pf[HOLLIS,neutral]Hollis: Clean triage, \PN. You went straight for the strategic heart instead of the loud distraction.'
           - '\pf[HOLLIS,serious]Hollis: Under Emergency Mandate Four, the Meadow Plate transfers to Crownhaven custody. Step aside.'
           - 'Commander Hollis: I have no quarrel with you. I served beside Wardens before you owned a pair of road boots.'
+          - {se: Anim/metal}
+          - move:
+              who: RB Trooper 1 (Siege)
+              route: [through_on, wait 0, right, turn_right]
+              wait: false
+          - move:
+              who: RB Trooper 2 (Siege)
+              route: [through_on, wait 2, right, turn_right]
+              wait: false
+          - move:
+              who: RB Trooper 3 (Siege)
+              route: [through_on, wait 4, right, turn_right]
+              wait: false
+          - move:
+              who: RB Trooper 4 (Siege)
+              route: [through_on, wait 6, right, turn_right]
+              wait: true
           - '\pf[HOLLIS,deadpan]Hollis: ...Very well. Let us see what eight badges look like against a standing column.'
           - if: setBattleRule("field", :MEADOW); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 1)
             then:
@@ -938,12 +1939,78 @@ events:
             - '\pf[HOLLIS,neutral]Hollis: Mandate units—withdraw from the vault. We do not spend good soldiers on a stalemate.'
             - 'Commander Hollis: Hold your ground well, \PN. Shame you are defending a house whose foundations are already sinking.'
             - move:
+                who: RB Trooper 1 (Siege)
+                route:
+                - through_on
+                - wait 0
+                - turn_left
+                - left 7
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Trooper 2 (Siege)
+                route:
+                - through_on
+                - wait 2
+                - turn_left
+                - left 7
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Trooper 3 (Siege)
+                route:
+                - through_on
+                - wait 4
+                - turn_left
+                - left 7
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Trooper 4 (Siege)
+                route:
+                - through_on
+                - wait 6
+                - turn_left
+                - left 7
+                - {opacity: 0}
+                wait: false
+            - move:
                 who: RB Hollis (Siege)
                 route:
-                - down
-                - down
+                - through_on
+                - wait 6
+                - turn_left
+                - left 8
                 - {opacity: 0}
                 wait: true
+            - {se: Anim/Explosion1}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(2, 6, 14) : $game_screen.start_shake(2, 6, 14)'}
+            - {wait: 14}
+            - move:
+                who: player
+                route: [turn_up]
+                wait: true
+            - move:
+                who: RB Tsareena (Siege)
+                route:
+                - through_on
+                - wait 3
+                - {opacity: 255}
+                - {speed: 4}
+                - left 7
+                - down 3
+                wait: false
+            - move:
+                who: RB Juno (Siege)
+                route:
+                - through_on
+                - {opacity: 255}
+                - {speed: 5}
+                - left 7
+                - down 3
+                - face_player
+                wait: true
+            - {wait: 6}
             - '\pf[JUNO,sad]Juno: Hah... you actually pushed him back! Sorry—I''m covered in gate soot.'
             - '\pf[JUNO,angry]Juno: Roman''s squad chewed up the old cedar arches at the east gate, and the bakers are ready to riot...'
             - '\pf[JUNO,happy]Juno: ...but the Meadow Plate is STILL rooted in Verdance''s earth! You held the vault, \PN!'
@@ -953,7 +2020,79 @@ events:
             - var: [RB_CH9_STEP, 2]
         - - {script: 'pf_choose(:ch9_siege, :gates)'}
           - '\pf[JUNO,serious]Juno: Keep Roman off the market stalls, \PN! I''m diving south to the Rootdeep—he''s NOT getting our Plate!'
+          - move:
+              who: RB Tsareena (Siege)
+              route:
+              - through_on
+              - wait 2
+              - {speed: 5}
+              - left
+              - down 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Juno (Siege)
+              route:
+              - through_on
+              - {speed: 5}
+              - left
+              - down 8
+              - {opacity: 0}
+              wait: true
           - '\pf[HOLLIS,neutral]Hollis: Predictable. Proceed to the Rootdeep vault—maintain formation.'
+          - move:
+              who: RB Trooper 1 (Siege)
+              route:
+              - through_on
+              - wait 0
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 2 (Siege)
+              route:
+              - through_on
+              - wait 2
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 3 (Siege)
+              route:
+              - through_on
+              - wait 4
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 4 (Siege)
+              route:
+              - through_on
+              - wait 6
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Hollis (Siege)
+              route:
+              - through_on
+              - wait 6
+              - turn_left
+              - left 8
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: RB Roman (Siege)
+              route: [through_on, down, face_player, through_off]
+              wait: true
+          - move:
+              who: player
+              route: [turn_right]
+              wait: true
           - '\pf[ROMAN,smug]Roman: Look who sprinted straight for the crowd over the stone. Eight badges and you still can''t help yourself.'
           - '\pf[ROMAN,deadpan]Roman: Relax—I''m not wearing Orin''s badge. I just wanted a front-row seat to see if you grew teeth since Duneholt.'
           - '\pf[ROMAN,serious]Roman: You want to play hero for the fruit stalls, \PN? Fine. Show me you''re more than speeches!'
@@ -963,12 +2102,50 @@ events:
             - '\pf[ROMAN,angry]Roman: Fine, fine—the gate''s yours! Vanguard, fall back—nobody''s touching their precious lanterns.'
             - '\pf[ROMAN,smug]Roman: Catch your breath and listen toward the Rootdeep, hero. Hollis doesn''t miss appointments.'
             - move:
+                who: RB Weavile (Siege)
+                route:
+                - through_on
+                - wait 4
+                - up
+                - right 6
+                - {opacity: 0}
+                wait: false
+            - move:
                 who: RB Roman (Siege)
                 route:
-                - right
-                - right
+                - through_on
+                - turn_right
+                - up 2
+                - right 7
                 - {opacity: 0}
                 wait: true
+            - {se: Earthquake}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(4, 5, 30) : $game_screen.start_shake(4, 5, 30)'}
+            - {wait: 24}
+            - move:
+                who: player
+                route: [turn_down]
+                wait: true
+            - {wait: 14}
+            - move:
+                who: RB Tsareena (Siege)
+                route:
+                - through_on
+                - wait 3
+                - {opacity: 255}
+                - {speed: 4}
+                - up 7
+                wait: false
+            - move:
+                who: RB Juno (Siege)
+                route:
+                - through_on
+                - {opacity: 255}
+                - {speed: 5}
+                - up 7
+                - face_player
+                wait: true
+            - {wait: 6}
             - '\pf[JUNO,sad]Juno: \PN... not a single townsfolk took a scratch at the gates. Every stall on the terrace is standing.'
             - '\pf[JUNO,angry]Juno: I threw everything Tsareena had at his flank—and Hollis still walked clean past me to the Meadow Plate.'
             - '\pf[JUNO,serious]Juno: It burns, \PN. It really burns. But Verdance didn''t fold today, and neither am I.'
@@ -981,6 +2158,55 @@ events:
           - '\pf[HOLLIS,deadpan]Hollis: You are leaving it unguarded, Warden Hale.'
           - '\pf[JUNO,serious]Juno: I''m leaving it alone. That''s different.'
           - '\pf[HOLLIS,neutral]Hollis: ...Proceed to the Rootdeep.'
+          - move:
+              who: RB Trooper 1 (Siege)
+              route:
+              - through_on
+              - wait 0
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 2 (Siege)
+              route:
+              - through_on
+              - wait 2
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 3 (Siege)
+              route:
+              - through_on
+              - wait 4
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 4 (Siege)
+              route:
+              - through_on
+              - wait 6
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Hollis (Siege)
+              route:
+              - through_on
+              - wait 6
+              - turn_left
+              - left 8
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: RB Roman (Siege)
+              route: [through_on, down, face_player, through_off]
+              wait: true
           - '\pf[ROMAN,smug]Roman: Both of you, at my gate. So who''s minding the stone?'
           - '\pf[ROMAN,deadpan]Roman: Relax—I''m not wearing Orin''s badge. I just wanted a front-row seat to see if you grew teeth since Duneholt.'
           - '\pf[ROMAN,serious]Roman: You want to play hero for the fruit stalls, \PN? Fine. Show me you''re more than speeches!'
@@ -989,10 +2215,21 @@ events:
             - '\pf[ROMAN,shocked]Roman: ...Tch. Alright, that switch-in was actually sharp.'
             - '\pf[ROMAN,angry]Roman: Fine, fine, the gate''s yours. Vanguard, fall back. Nobody''s touching their precious lanterns.'
             - move:
+                who: RB Weavile (Siege)
+                route:
+                - through_on
+                - wait 4
+                - up
+                - right 6
+                - {opacity: 0}
+                wait: false
+            - move:
                 who: RB Roman (Siege)
                 route:
-                - right
-                - right
+                - through_on
+                - turn_right
+                - up 2
+                - right 7
                 - {opacity: 0}
                 wait: true
             - {se: Earthquake}
@@ -1005,13 +2242,6 @@ events:
             - '\pf[HOLLIS,neutral]Hollis: Hollis, for the Director. My team can''t get into the vault. It''s occupied. ...No, sir. Not by people.'
             - 'Commander Hollis: By everything, sir. Everything that lives down there. They''re standing in the doorway. ...No, sir. I won''t be giving that order.'
             - '\pf[JUNO,happy]Juno: They stood in front of it! Nobody even asked them!'
-            - move:
-                who: RB Hollis (Siege)
-                route:
-                - down
-                - down
-                - {opacity: 0}
-                wait: true
             - tone: [-255, -255, -255, 0, 16]
             - {wait: 20}
             - tone: [0, 0, 0, 0, 16]
@@ -1044,10 +2274,93 @@ events:
   - commands:
     - if: $game_variables[158] == 1
       then:
+      - {script: '# walk 46 50 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 46).abs.times { r.push((px > 46) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 50).abs.times { r.push((py > 50) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: Bridge warden
+          route: [through_on, up 2, turn_down, through_off]
+          wait: false
+      - {se: Anim/metal}
+      - move:
+          who: RB Trooper 1 (Siege)
+          route: [through_on, wait 0, right]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Siege)
+          route: [through_on, wait 2, right]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Siege)
+          route: [through_on, wait 4, right]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Siege)
+          route: [through_on, wait 6, right]
+          wait: false
+      - move:
+          who: RB Hollis (Siege)
+          route: [right]
+          wait: true
+      - {se: Cries/TSAREENA}
+      - move:
+          who: RB Tsareena (Siege)
+          route:
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Juno (Siege)
+          route:
+          - turn_left
+          - jump: [0, 0]
+          wait: true
       - '\pf[JUNO,angry]Juno: Not one step further across this bridge, Hollis! Verdance doesn''t sign its roots over to a clipboard!'
       - '\pf[HOLLIS,neutral]Hollis: Lower your voice, Warden Hale. Mandate Four is already sealed by the Festival Council.'
+      - {se: Anim/Explosion1}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(255, 190, 120, 12, 70) : $game_screen.start_flash(Color.new(255, 190, 120, 70), 12)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(3, 8, 18) : $game_screen.start_shake(3, 8, 18)'}
+      - move:
+          who: RB Juno (Siege)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: RB Tsareena (Siege)
+          route: [turn_right]
+          wait: true
+      - {wait: 8}
       - '\pf[HOLLIS,deadpan]Hollis: My vanguard is at your east gates, and my breach team is heading for the Rootdeep. Choose wisely.'
+      - move:
+          who: RB Weavile (Siege)
+          route:
+          - through_on
+          - wait 2
+          - {opacity: 255}
+          - left 4
+          - down
+          - turn_down
+          wait: false
+      - move:
+          who: RB Roman (Siege)
+          route:
+          - through_on
+          - {opacity: 255}
+          - left 4
+          - down 2
+          - face_player
+          - through_off
+          wait: true
       - '\pf[ROMAN,smug]Roman: Aw, look—our rising star arrived right on cue. Tough spot, \PN: save the stone or save the people?'
+      - move:
+          who: RB Juno (Siege)
+          route: [face_player]
+          wait: true
       - '\pf[JUNO,panic]Juno: \PN! Hollis split his column on purpose—he''s pushing into the Rootdeep vault for our Meadow Plate!'
       - '\pf[JUNO,angry]Juno: And Roman''s leading the Directorate vanguard straight against the east Market Gates!'
       - '\pf[JUNO,serious]Juno: I can hold one front with Tsareena, you hold the other. Call your line—and don''t look back!'
@@ -1055,10 +2368,72 @@ events:
         branches:
         - - {script: 'pf_choose(:ch9_siege, :vault)'}
           - '\pf[JUNO,serious]Juno: Then the Market Gates are mine! Hold the roots, \PN—don''t let him set one boot on that stone!'
+          - move:
+              who: RB Tsareena (Siege)
+              route:
+              - through_on
+              - wait 2
+              - {speed: 5}
+              - up 2
+              - right 6
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Juno (Siege)
+              route:
+              - through_on
+              - {speed: 5}
+              - up 3
+              - right 7
+              - {opacity: 0}
+              wait: true
           - '\pf[ROMAN,smug]Roman: Oh good—I get the Warden herself. Try to keep up with the stonework, Juno.'
+          - move:
+              who: RB Weavile (Siege)
+              route:
+              - through_on
+              - wait 3
+              - up
+              - right 6
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Roman (Siege)
+              route:
+              - through_on
+              - turn_up
+              - up
+              - right 7
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: RB Hollis (Siege)
+              route: [turn_right, right, face_player]
+              wait: true
+          - move:
+              who: player
+              route: [turn_left]
+              wait: true
           - '\pf[HOLLIS,neutral]Hollis: Clean triage, \PN. You went straight for the strategic heart instead of the loud distraction.'
           - '\pf[HOLLIS,serious]Hollis: Under Emergency Mandate Four, the Meadow Plate transfers to Crownhaven custody. Step aside.'
           - 'Commander Hollis: I have no quarrel with you. I served beside Wardens before you owned a pair of road boots.'
+          - {se: Anim/metal}
+          - move:
+              who: RB Trooper 1 (Siege)
+              route: [through_on, wait 0, right, turn_right]
+              wait: false
+          - move:
+              who: RB Trooper 2 (Siege)
+              route: [through_on, wait 2, right, turn_right]
+              wait: false
+          - move:
+              who: RB Trooper 3 (Siege)
+              route: [through_on, wait 4, right, turn_right]
+              wait: false
+          - move:
+              who: RB Trooper 4 (Siege)
+              route: [through_on, wait 6, right, turn_right]
+              wait: true
           - '\pf[HOLLIS,deadpan]Hollis: ...Very well. Let us see what eight badges look like against a standing column.'
           - if: setBattleRule("field", :MEADOW); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 1)
             then:
@@ -1066,12 +2441,78 @@ events:
             - '\pf[HOLLIS,neutral]Hollis: Mandate units—withdraw from the vault. We do not spend good soldiers on a stalemate.'
             - 'Commander Hollis: Hold your ground well, \PN. Shame you are defending a house whose foundations are already sinking.'
             - move:
+                who: RB Trooper 1 (Siege)
+                route:
+                - through_on
+                - wait 0
+                - turn_left
+                - left 7
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Trooper 2 (Siege)
+                route:
+                - through_on
+                - wait 2
+                - turn_left
+                - left 7
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Trooper 3 (Siege)
+                route:
+                - through_on
+                - wait 4
+                - turn_left
+                - left 7
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Trooper 4 (Siege)
+                route:
+                - through_on
+                - wait 6
+                - turn_left
+                - left 7
+                - {opacity: 0}
+                wait: false
+            - move:
                 who: RB Hollis (Siege)
                 route:
-                - down
-                - down
+                - through_on
+                - wait 6
+                - turn_left
+                - left 8
                 - {opacity: 0}
                 wait: true
+            - {se: Anim/Explosion1}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(2, 6, 14) : $game_screen.start_shake(2, 6, 14)'}
+            - {wait: 14}
+            - move:
+                who: player
+                route: [turn_up]
+                wait: true
+            - move:
+                who: RB Tsareena (Siege)
+                route:
+                - through_on
+                - wait 3
+                - {opacity: 255}
+                - {speed: 4}
+                - left 7
+                - down 3
+                wait: false
+            - move:
+                who: RB Juno (Siege)
+                route:
+                - through_on
+                - {opacity: 255}
+                - {speed: 5}
+                - left 7
+                - down 3
+                - face_player
+                wait: true
+            - {wait: 6}
             - '\pf[JUNO,sad]Juno: Hah... you actually pushed him back! Sorry—I''m covered in gate soot.'
             - '\pf[JUNO,angry]Juno: Roman''s squad chewed up the old cedar arches at the east gate, and the bakers are ready to riot...'
             - '\pf[JUNO,happy]Juno: ...but the Meadow Plate is STILL rooted in Verdance''s earth! You held the vault, \PN!'
@@ -1081,7 +2522,79 @@ events:
             - var: [RB_CH9_STEP, 2]
         - - {script: 'pf_choose(:ch9_siege, :gates)'}
           - '\pf[JUNO,serious]Juno: Keep Roman off the market stalls, \PN! I''m diving south to the Rootdeep—he''s NOT getting our Plate!'
+          - move:
+              who: RB Tsareena (Siege)
+              route:
+              - through_on
+              - wait 2
+              - {speed: 5}
+              - left
+              - down 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Juno (Siege)
+              route:
+              - through_on
+              - {speed: 5}
+              - left
+              - down 8
+              - {opacity: 0}
+              wait: true
           - '\pf[HOLLIS,neutral]Hollis: Predictable. Proceed to the Rootdeep vault—maintain formation.'
+          - move:
+              who: RB Trooper 1 (Siege)
+              route:
+              - through_on
+              - wait 0
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 2 (Siege)
+              route:
+              - through_on
+              - wait 2
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 3 (Siege)
+              route:
+              - through_on
+              - wait 4
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 4 (Siege)
+              route:
+              - through_on
+              - wait 6
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Hollis (Siege)
+              route:
+              - through_on
+              - wait 6
+              - turn_left
+              - left 8
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: RB Roman (Siege)
+              route: [through_on, down, face_player, through_off]
+              wait: true
+          - move:
+              who: player
+              route: [turn_right]
+              wait: true
           - '\pf[ROMAN,smug]Roman: Look who sprinted straight for the crowd over the stone. Eight badges and you still can''t help yourself.'
           - '\pf[ROMAN,deadpan]Roman: Relax—I''m not wearing Orin''s badge. I just wanted a front-row seat to see if you grew teeth since Duneholt.'
           - '\pf[ROMAN,serious]Roman: You want to play hero for the fruit stalls, \PN? Fine. Show me you''re more than speeches!'
@@ -1091,12 +2604,50 @@ events:
             - '\pf[ROMAN,angry]Roman: Fine, fine—the gate''s yours! Vanguard, fall back—nobody''s touching their precious lanterns.'
             - '\pf[ROMAN,smug]Roman: Catch your breath and listen toward the Rootdeep, hero. Hollis doesn''t miss appointments.'
             - move:
+                who: RB Weavile (Siege)
+                route:
+                - through_on
+                - wait 4
+                - up
+                - right 6
+                - {opacity: 0}
+                wait: false
+            - move:
                 who: RB Roman (Siege)
                 route:
-                - right
-                - right
+                - through_on
+                - turn_right
+                - up 2
+                - right 7
                 - {opacity: 0}
                 wait: true
+            - {se: Earthquake}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(4, 5, 30) : $game_screen.start_shake(4, 5, 30)'}
+            - {wait: 24}
+            - move:
+                who: player
+                route: [turn_down]
+                wait: true
+            - {wait: 14}
+            - move:
+                who: RB Tsareena (Siege)
+                route:
+                - through_on
+                - wait 3
+                - {opacity: 255}
+                - {speed: 4}
+                - up 7
+                wait: false
+            - move:
+                who: RB Juno (Siege)
+                route:
+                - through_on
+                - {opacity: 255}
+                - {speed: 5}
+                - up 7
+                - face_player
+                wait: true
+            - {wait: 6}
             - '\pf[JUNO,sad]Juno: \PN... not a single townsfolk took a scratch at the gates. Every stall on the terrace is standing.'
             - '\pf[JUNO,angry]Juno: I threw everything Tsareena had at his flank—and Hollis still walked clean past me to the Meadow Plate.'
             - '\pf[JUNO,serious]Juno: It burns, \PN. It really burns. But Verdance didn''t fold today, and neither am I.'
@@ -1109,6 +2660,55 @@ events:
           - '\pf[HOLLIS,deadpan]Hollis: You are leaving it unguarded, Warden Hale.'
           - '\pf[JUNO,serious]Juno: I''m leaving it alone. That''s different.'
           - '\pf[HOLLIS,neutral]Hollis: ...Proceed to the Rootdeep.'
+          - move:
+              who: RB Trooper 1 (Siege)
+              route:
+              - through_on
+              - wait 0
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 2 (Siege)
+              route:
+              - through_on
+              - wait 2
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 3 (Siege)
+              route:
+              - through_on
+              - wait 4
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 4 (Siege)
+              route:
+              - through_on
+              - wait 6
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Hollis (Siege)
+              route:
+              - through_on
+              - wait 6
+              - turn_left
+              - left 8
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: RB Roman (Siege)
+              route: [through_on, down, face_player, through_off]
+              wait: true
           - '\pf[ROMAN,smug]Roman: Both of you, at my gate. So who''s minding the stone?'
           - '\pf[ROMAN,deadpan]Roman: Relax—I''m not wearing Orin''s badge. I just wanted a front-row seat to see if you grew teeth since Duneholt.'
           - '\pf[ROMAN,serious]Roman: You want to play hero for the fruit stalls, \PN? Fine. Show me you''re more than speeches!'
@@ -1117,10 +2717,21 @@ events:
             - '\pf[ROMAN,shocked]Roman: ...Tch. Alright, that switch-in was actually sharp.'
             - '\pf[ROMAN,angry]Roman: Fine, fine, the gate''s yours. Vanguard, fall back. Nobody''s touching their precious lanterns.'
             - move:
+                who: RB Weavile (Siege)
+                route:
+                - through_on
+                - wait 4
+                - up
+                - right 6
+                - {opacity: 0}
+                wait: false
+            - move:
                 who: RB Roman (Siege)
                 route:
-                - right
-                - right
+                - through_on
+                - turn_right
+                - up 2
+                - right 7
                 - {opacity: 0}
                 wait: true
             - {se: Earthquake}
@@ -1133,13 +2744,6 @@ events:
             - '\pf[HOLLIS,neutral]Hollis: Hollis, for the Director. My team can''t get into the vault. It''s occupied. ...No, sir. Not by people.'
             - 'Commander Hollis: By everything, sir. Everything that lives down there. They''re standing in the doorway. ...No, sir. I won''t be giving that order.'
             - '\pf[JUNO,happy]Juno: They stood in front of it! Nobody even asked them!'
-            - move:
-                who: RB Hollis (Siege)
-                route:
-                - down
-                - down
-                - {opacity: 0}
-                wait: true
             - tone: [-255, -255, -255, 0, 16]
             - {wait: 20}
             - tone: [0, 0, 0, 0, 16]
@@ -1172,10 +2776,93 @@ events:
   - commands:
     - if: $game_variables[158] == 1
       then:
+      - {script: '# walk 46 50 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 46).abs.times { r.push((px > 46) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 50).abs.times { r.push((py > 50) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: Bridge warden
+          route: [through_on, up 2, turn_down, through_off]
+          wait: false
+      - {se: Anim/metal}
+      - move:
+          who: RB Trooper 1 (Siege)
+          route: [through_on, wait 0, right]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Siege)
+          route: [through_on, wait 2, right]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Siege)
+          route: [through_on, wait 4, right]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Siege)
+          route: [through_on, wait 6, right]
+          wait: false
+      - move:
+          who: RB Hollis (Siege)
+          route: [right]
+          wait: true
+      - {se: Cries/TSAREENA}
+      - move:
+          who: RB Tsareena (Siege)
+          route:
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Juno (Siege)
+          route:
+          - turn_left
+          - jump: [0, 0]
+          wait: true
       - '\pf[JUNO,angry]Juno: Not one step further across this bridge, Hollis! Verdance doesn''t sign its roots over to a clipboard!'
       - '\pf[HOLLIS,neutral]Hollis: Lower your voice, Warden Hale. Mandate Four is already sealed by the Festival Council.'
+      - {se: Anim/Explosion1}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(255, 190, 120, 12, 70) : $game_screen.start_flash(Color.new(255, 190, 120, 70), 12)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(3, 8, 18) : $game_screen.start_shake(3, 8, 18)'}
+      - move:
+          who: RB Juno (Siege)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: RB Tsareena (Siege)
+          route: [turn_right]
+          wait: true
+      - {wait: 8}
       - '\pf[HOLLIS,deadpan]Hollis: My vanguard is at your east gates, and my breach team is heading for the Rootdeep. Choose wisely.'
+      - move:
+          who: RB Weavile (Siege)
+          route:
+          - through_on
+          - wait 2
+          - {opacity: 255}
+          - left 4
+          - down
+          - turn_down
+          wait: false
+      - move:
+          who: RB Roman (Siege)
+          route:
+          - through_on
+          - {opacity: 255}
+          - left 4
+          - down 2
+          - face_player
+          - through_off
+          wait: true
       - '\pf[ROMAN,smug]Roman: Aw, look—our rising star arrived right on cue. Tough spot, \PN: save the stone or save the people?'
+      - move:
+          who: RB Juno (Siege)
+          route: [face_player]
+          wait: true
       - '\pf[JUNO,panic]Juno: \PN! Hollis split his column on purpose—he''s pushing into the Rootdeep vault for our Meadow Plate!'
       - '\pf[JUNO,angry]Juno: And Roman''s leading the Directorate vanguard straight against the east Market Gates!'
       - '\pf[JUNO,serious]Juno: I can hold one front with Tsareena, you hold the other. Call your line—and don''t look back!'
@@ -1183,10 +2870,72 @@ events:
         branches:
         - - {script: 'pf_choose(:ch9_siege, :vault)'}
           - '\pf[JUNO,serious]Juno: Then the Market Gates are mine! Hold the roots, \PN—don''t let him set one boot on that stone!'
+          - move:
+              who: RB Tsareena (Siege)
+              route:
+              - through_on
+              - wait 2
+              - {speed: 5}
+              - up 2
+              - right 6
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Juno (Siege)
+              route:
+              - through_on
+              - {speed: 5}
+              - up 3
+              - right 7
+              - {opacity: 0}
+              wait: true
           - '\pf[ROMAN,smug]Roman: Oh good—I get the Warden herself. Try to keep up with the stonework, Juno.'
+          - move:
+              who: RB Weavile (Siege)
+              route:
+              - through_on
+              - wait 3
+              - up
+              - right 6
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Roman (Siege)
+              route:
+              - through_on
+              - turn_up
+              - up
+              - right 7
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: RB Hollis (Siege)
+              route: [turn_right, right, face_player]
+              wait: true
+          - move:
+              who: player
+              route: [turn_left]
+              wait: true
           - '\pf[HOLLIS,neutral]Hollis: Clean triage, \PN. You went straight for the strategic heart instead of the loud distraction.'
           - '\pf[HOLLIS,serious]Hollis: Under Emergency Mandate Four, the Meadow Plate transfers to Crownhaven custody. Step aside.'
           - 'Commander Hollis: I have no quarrel with you. I served beside Wardens before you owned a pair of road boots.'
+          - {se: Anim/metal}
+          - move:
+              who: RB Trooper 1 (Siege)
+              route: [through_on, wait 0, right, turn_right]
+              wait: false
+          - move:
+              who: RB Trooper 2 (Siege)
+              route: [through_on, wait 2, right, turn_right]
+              wait: false
+          - move:
+              who: RB Trooper 3 (Siege)
+              route: [through_on, wait 4, right, turn_right]
+              wait: false
+          - move:
+              who: RB Trooper 4 (Siege)
+              route: [through_on, wait 6, right, turn_right]
+              wait: true
           - '\pf[HOLLIS,deadpan]Hollis: ...Very well. Let us see what eight badges look like against a standing column.'
           - if: setBattleRule("field", :MEADOW); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 1)
             then:
@@ -1194,12 +2943,78 @@ events:
             - '\pf[HOLLIS,neutral]Hollis: Mandate units—withdraw from the vault. We do not spend good soldiers on a stalemate.'
             - 'Commander Hollis: Hold your ground well, \PN. Shame you are defending a house whose foundations are already sinking.'
             - move:
+                who: RB Trooper 1 (Siege)
+                route:
+                - through_on
+                - wait 0
+                - turn_left
+                - left 7
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Trooper 2 (Siege)
+                route:
+                - through_on
+                - wait 2
+                - turn_left
+                - left 7
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Trooper 3 (Siege)
+                route:
+                - through_on
+                - wait 4
+                - turn_left
+                - left 7
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Trooper 4 (Siege)
+                route:
+                - through_on
+                - wait 6
+                - turn_left
+                - left 7
+                - {opacity: 0}
+                wait: false
+            - move:
                 who: RB Hollis (Siege)
                 route:
-                - down
-                - down
+                - through_on
+                - wait 6
+                - turn_left
+                - left 8
                 - {opacity: 0}
                 wait: true
+            - {se: Anim/Explosion1}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(2, 6, 14) : $game_screen.start_shake(2, 6, 14)'}
+            - {wait: 14}
+            - move:
+                who: player
+                route: [turn_up]
+                wait: true
+            - move:
+                who: RB Tsareena (Siege)
+                route:
+                - through_on
+                - wait 3
+                - {opacity: 255}
+                - {speed: 4}
+                - left 7
+                - down 3
+                wait: false
+            - move:
+                who: RB Juno (Siege)
+                route:
+                - through_on
+                - {opacity: 255}
+                - {speed: 5}
+                - left 7
+                - down 3
+                - face_player
+                wait: true
+            - {wait: 6}
             - '\pf[JUNO,sad]Juno: Hah... you actually pushed him back! Sorry—I''m covered in gate soot.'
             - '\pf[JUNO,angry]Juno: Roman''s squad chewed up the old cedar arches at the east gate, and the bakers are ready to riot...'
             - '\pf[JUNO,happy]Juno: ...but the Meadow Plate is STILL rooted in Verdance''s earth! You held the vault, \PN!'
@@ -1209,7 +3024,79 @@ events:
             - var: [RB_CH9_STEP, 2]
         - - {script: 'pf_choose(:ch9_siege, :gates)'}
           - '\pf[JUNO,serious]Juno: Keep Roman off the market stalls, \PN! I''m diving south to the Rootdeep—he''s NOT getting our Plate!'
+          - move:
+              who: RB Tsareena (Siege)
+              route:
+              - through_on
+              - wait 2
+              - {speed: 5}
+              - left
+              - down 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Juno (Siege)
+              route:
+              - through_on
+              - {speed: 5}
+              - left
+              - down 8
+              - {opacity: 0}
+              wait: true
           - '\pf[HOLLIS,neutral]Hollis: Predictable. Proceed to the Rootdeep vault—maintain formation.'
+          - move:
+              who: RB Trooper 1 (Siege)
+              route:
+              - through_on
+              - wait 0
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 2 (Siege)
+              route:
+              - through_on
+              - wait 2
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 3 (Siege)
+              route:
+              - through_on
+              - wait 4
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 4 (Siege)
+              route:
+              - through_on
+              - wait 6
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Hollis (Siege)
+              route:
+              - through_on
+              - wait 6
+              - turn_left
+              - left 8
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: RB Roman (Siege)
+              route: [through_on, down, face_player, through_off]
+              wait: true
+          - move:
+              who: player
+              route: [turn_right]
+              wait: true
           - '\pf[ROMAN,smug]Roman: Look who sprinted straight for the crowd over the stone. Eight badges and you still can''t help yourself.'
           - '\pf[ROMAN,deadpan]Roman: Relax—I''m not wearing Orin''s badge. I just wanted a front-row seat to see if you grew teeth since Duneholt.'
           - '\pf[ROMAN,serious]Roman: You want to play hero for the fruit stalls, \PN? Fine. Show me you''re more than speeches!'
@@ -1219,12 +3106,50 @@ events:
             - '\pf[ROMAN,angry]Roman: Fine, fine—the gate''s yours! Vanguard, fall back—nobody''s touching their precious lanterns.'
             - '\pf[ROMAN,smug]Roman: Catch your breath and listen toward the Rootdeep, hero. Hollis doesn''t miss appointments.'
             - move:
+                who: RB Weavile (Siege)
+                route:
+                - through_on
+                - wait 4
+                - up
+                - right 6
+                - {opacity: 0}
+                wait: false
+            - move:
                 who: RB Roman (Siege)
                 route:
-                - right
-                - right
+                - through_on
+                - turn_right
+                - up 2
+                - right 7
                 - {opacity: 0}
                 wait: true
+            - {se: Earthquake}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(4, 5, 30) : $game_screen.start_shake(4, 5, 30)'}
+            - {wait: 24}
+            - move:
+                who: player
+                route: [turn_down]
+                wait: true
+            - {wait: 14}
+            - move:
+                who: RB Tsareena (Siege)
+                route:
+                - through_on
+                - wait 3
+                - {opacity: 255}
+                - {speed: 4}
+                - up 7
+                wait: false
+            - move:
+                who: RB Juno (Siege)
+                route:
+                - through_on
+                - {opacity: 255}
+                - {speed: 5}
+                - up 7
+                - face_player
+                wait: true
+            - {wait: 6}
             - '\pf[JUNO,sad]Juno: \PN... not a single townsfolk took a scratch at the gates. Every stall on the terrace is standing.'
             - '\pf[JUNO,angry]Juno: I threw everything Tsareena had at his flank—and Hollis still walked clean past me to the Meadow Plate.'
             - '\pf[JUNO,serious]Juno: It burns, \PN. It really burns. But Verdance didn''t fold today, and neither am I.'
@@ -1237,6 +3162,55 @@ events:
           - '\pf[HOLLIS,deadpan]Hollis: You are leaving it unguarded, Warden Hale.'
           - '\pf[JUNO,serious]Juno: I''m leaving it alone. That''s different.'
           - '\pf[HOLLIS,neutral]Hollis: ...Proceed to the Rootdeep.'
+          - move:
+              who: RB Trooper 1 (Siege)
+              route:
+              - through_on
+              - wait 0
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 2 (Siege)
+              route:
+              - through_on
+              - wait 2
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 3 (Siege)
+              route:
+              - through_on
+              - wait 4
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 4 (Siege)
+              route:
+              - through_on
+              - wait 6
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Hollis (Siege)
+              route:
+              - through_on
+              - wait 6
+              - turn_left
+              - left 8
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: RB Roman (Siege)
+              route: [through_on, down, face_player, through_off]
+              wait: true
           - '\pf[ROMAN,smug]Roman: Both of you, at my gate. So who''s minding the stone?'
           - '\pf[ROMAN,deadpan]Roman: Relax—I''m not wearing Orin''s badge. I just wanted a front-row seat to see if you grew teeth since Duneholt.'
           - '\pf[ROMAN,serious]Roman: You want to play hero for the fruit stalls, \PN? Fine. Show me you''re more than speeches!'
@@ -1245,10 +3219,21 @@ events:
             - '\pf[ROMAN,shocked]Roman: ...Tch. Alright, that switch-in was actually sharp.'
             - '\pf[ROMAN,angry]Roman: Fine, fine, the gate''s yours. Vanguard, fall back. Nobody''s touching their precious lanterns.'
             - move:
+                who: RB Weavile (Siege)
+                route:
+                - through_on
+                - wait 4
+                - up
+                - right 6
+                - {opacity: 0}
+                wait: false
+            - move:
                 who: RB Roman (Siege)
                 route:
-                - right
-                - right
+                - through_on
+                - turn_right
+                - up 2
+                - right 7
                 - {opacity: 0}
                 wait: true
             - {se: Earthquake}
@@ -1261,13 +3246,6 @@ events:
             - '\pf[HOLLIS,neutral]Hollis: Hollis, for the Director. My team can''t get into the vault. It''s occupied. ...No, sir. Not by people.'
             - 'Commander Hollis: By everything, sir. Everything that lives down there. They''re standing in the doorway. ...No, sir. I won''t be giving that order.'
             - '\pf[JUNO,happy]Juno: They stood in front of it! Nobody even asked them!'
-            - move:
-                who: RB Hollis (Siege)
-                route:
-                - down
-                - down
-                - {opacity: 0}
-                wait: true
             - tone: [-255, -255, -255, 0, 16]
             - {wait: 20}
             - tone: [0, 0, 0, 0, 16]
@@ -1300,10 +3278,93 @@ events:
   - commands:
     - if: $game_variables[158] == 1
       then:
+      - {script: '# walk 46 50 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 46).abs.times { r.push((px > 46) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 50).abs.times { r.push((py > 50) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: Bridge warden
+          route: [through_on, up 2, turn_down, through_off]
+          wait: false
+      - {se: Anim/metal}
+      - move:
+          who: RB Trooper 1 (Siege)
+          route: [through_on, wait 0, right]
+          wait: false
+      - move:
+          who: RB Trooper 2 (Siege)
+          route: [through_on, wait 2, right]
+          wait: false
+      - move:
+          who: RB Trooper 3 (Siege)
+          route: [through_on, wait 4, right]
+          wait: false
+      - move:
+          who: RB Trooper 4 (Siege)
+          route: [through_on, wait 6, right]
+          wait: false
+      - move:
+          who: RB Hollis (Siege)
+          route: [right]
+          wait: true
+      - {se: Cries/TSAREENA}
+      - move:
+          who: RB Tsareena (Siege)
+          route:
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Juno (Siege)
+          route:
+          - turn_left
+          - jump: [0, 0]
+          wait: true
       - '\pf[JUNO,angry]Juno: Not one step further across this bridge, Hollis! Verdance doesn''t sign its roots over to a clipboard!'
       - '\pf[HOLLIS,neutral]Hollis: Lower your voice, Warden Hale. Mandate Four is already sealed by the Festival Council.'
+      - {se: Anim/Explosion1}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(255, 190, 120, 12, 70) : $game_screen.start_flash(Color.new(255, 190, 120, 70), 12)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(3, 8, 18) : $game_screen.start_shake(3, 8, 18)'}
+      - move:
+          who: RB Juno (Siege)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: RB Tsareena (Siege)
+          route: [turn_right]
+          wait: true
+      - {wait: 8}
       - '\pf[HOLLIS,deadpan]Hollis: My vanguard is at your east gates, and my breach team is heading for the Rootdeep. Choose wisely.'
+      - move:
+          who: RB Weavile (Siege)
+          route:
+          - through_on
+          - wait 2
+          - {opacity: 255}
+          - left 4
+          - down
+          - turn_down
+          wait: false
+      - move:
+          who: RB Roman (Siege)
+          route:
+          - through_on
+          - {opacity: 255}
+          - left 4
+          - down 2
+          - face_player
+          - through_off
+          wait: true
       - '\pf[ROMAN,smug]Roman: Aw, look—our rising star arrived right on cue. Tough spot, \PN: save the stone or save the people?'
+      - move:
+          who: RB Juno (Siege)
+          route: [face_player]
+          wait: true
       - '\pf[JUNO,panic]Juno: \PN! Hollis split his column on purpose—he''s pushing into the Rootdeep vault for our Meadow Plate!'
       - '\pf[JUNO,angry]Juno: And Roman''s leading the Directorate vanguard straight against the east Market Gates!'
       - '\pf[JUNO,serious]Juno: I can hold one front with Tsareena, you hold the other. Call your line—and don''t look back!'
@@ -1311,10 +3372,72 @@ events:
         branches:
         - - {script: 'pf_choose(:ch9_siege, :vault)'}
           - '\pf[JUNO,serious]Juno: Then the Market Gates are mine! Hold the roots, \PN—don''t let him set one boot on that stone!'
+          - move:
+              who: RB Tsareena (Siege)
+              route:
+              - through_on
+              - wait 2
+              - {speed: 5}
+              - up 2
+              - right 6
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Juno (Siege)
+              route:
+              - through_on
+              - {speed: 5}
+              - up 3
+              - right 7
+              - {opacity: 0}
+              wait: true
           - '\pf[ROMAN,smug]Roman: Oh good—I get the Warden herself. Try to keep up with the stonework, Juno.'
+          - move:
+              who: RB Weavile (Siege)
+              route:
+              - through_on
+              - wait 3
+              - up
+              - right 6
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Roman (Siege)
+              route:
+              - through_on
+              - turn_up
+              - up
+              - right 7
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: RB Hollis (Siege)
+              route: [turn_right, right, face_player]
+              wait: true
+          - move:
+              who: player
+              route: [turn_left]
+              wait: true
           - '\pf[HOLLIS,neutral]Hollis: Clean triage, \PN. You went straight for the strategic heart instead of the loud distraction.'
           - '\pf[HOLLIS,serious]Hollis: Under Emergency Mandate Four, the Meadow Plate transfers to Crownhaven custody. Step aside.'
           - 'Commander Hollis: I have no quarrel with you. I served beside Wardens before you owned a pair of road boots.'
+          - {se: Anim/metal}
+          - move:
+              who: RB Trooper 1 (Siege)
+              route: [through_on, wait 0, right, turn_right]
+              wait: false
+          - move:
+              who: RB Trooper 2 (Siege)
+              route: [through_on, wait 2, right, turn_right]
+              wait: false
+          - move:
+              who: RB Trooper 3 (Siege)
+              route: [through_on, wait 4, right, turn_right]
+              wait: false
+          - move:
+              who: RB Trooper 4 (Siege)
+              route: [through_on, wait 6, right, turn_right]
+              wait: true
           - '\pf[HOLLIS,deadpan]Hollis: ...Very well. Let us see what eight badges look like against a standing column.'
           - if: setBattleRule("field", :MEADOW); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 1)
             then:
@@ -1322,12 +3445,78 @@ events:
             - '\pf[HOLLIS,neutral]Hollis: Mandate units—withdraw from the vault. We do not spend good soldiers on a stalemate.'
             - 'Commander Hollis: Hold your ground well, \PN. Shame you are defending a house whose foundations are already sinking.'
             - move:
+                who: RB Trooper 1 (Siege)
+                route:
+                - through_on
+                - wait 0
+                - turn_left
+                - left 7
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Trooper 2 (Siege)
+                route:
+                - through_on
+                - wait 2
+                - turn_left
+                - left 7
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Trooper 3 (Siege)
+                route:
+                - through_on
+                - wait 4
+                - turn_left
+                - left 7
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Trooper 4 (Siege)
+                route:
+                - through_on
+                - wait 6
+                - turn_left
+                - left 7
+                - {opacity: 0}
+                wait: false
+            - move:
                 who: RB Hollis (Siege)
                 route:
-                - down
-                - down
+                - through_on
+                - wait 6
+                - turn_left
+                - left 8
                 - {opacity: 0}
                 wait: true
+            - {se: Anim/Explosion1}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(2, 6, 14) : $game_screen.start_shake(2, 6, 14)'}
+            - {wait: 14}
+            - move:
+                who: player
+                route: [turn_up]
+                wait: true
+            - move:
+                who: RB Tsareena (Siege)
+                route:
+                - through_on
+                - wait 3
+                - {opacity: 255}
+                - {speed: 4}
+                - left 7
+                - down 3
+                wait: false
+            - move:
+                who: RB Juno (Siege)
+                route:
+                - through_on
+                - {opacity: 255}
+                - {speed: 5}
+                - left 7
+                - down 3
+                - face_player
+                wait: true
+            - {wait: 6}
             - '\pf[JUNO,sad]Juno: Hah... you actually pushed him back! Sorry—I''m covered in gate soot.'
             - '\pf[JUNO,angry]Juno: Roman''s squad chewed up the old cedar arches at the east gate, and the bakers are ready to riot...'
             - '\pf[JUNO,happy]Juno: ...but the Meadow Plate is STILL rooted in Verdance''s earth! You held the vault, \PN!'
@@ -1337,7 +3526,79 @@ events:
             - var: [RB_CH9_STEP, 2]
         - - {script: 'pf_choose(:ch9_siege, :gates)'}
           - '\pf[JUNO,serious]Juno: Keep Roman off the market stalls, \PN! I''m diving south to the Rootdeep—he''s NOT getting our Plate!'
+          - move:
+              who: RB Tsareena (Siege)
+              route:
+              - through_on
+              - wait 2
+              - {speed: 5}
+              - left
+              - down 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Juno (Siege)
+              route:
+              - through_on
+              - {speed: 5}
+              - left
+              - down 8
+              - {opacity: 0}
+              wait: true
           - '\pf[HOLLIS,neutral]Hollis: Predictable. Proceed to the Rootdeep vault—maintain formation.'
+          - move:
+              who: RB Trooper 1 (Siege)
+              route:
+              - through_on
+              - wait 0
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 2 (Siege)
+              route:
+              - through_on
+              - wait 2
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 3 (Siege)
+              route:
+              - through_on
+              - wait 4
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 4 (Siege)
+              route:
+              - through_on
+              - wait 6
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Hollis (Siege)
+              route:
+              - through_on
+              - wait 6
+              - turn_left
+              - left 8
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: RB Roman (Siege)
+              route: [through_on, down, face_player, through_off]
+              wait: true
+          - move:
+              who: player
+              route: [turn_right]
+              wait: true
           - '\pf[ROMAN,smug]Roman: Look who sprinted straight for the crowd over the stone. Eight badges and you still can''t help yourself.'
           - '\pf[ROMAN,deadpan]Roman: Relax—I''m not wearing Orin''s badge. I just wanted a front-row seat to see if you grew teeth since Duneholt.'
           - '\pf[ROMAN,serious]Roman: You want to play hero for the fruit stalls, \PN? Fine. Show me you''re more than speeches!'
@@ -1347,12 +3608,50 @@ events:
             - '\pf[ROMAN,angry]Roman: Fine, fine—the gate''s yours! Vanguard, fall back—nobody''s touching their precious lanterns.'
             - '\pf[ROMAN,smug]Roman: Catch your breath and listen toward the Rootdeep, hero. Hollis doesn''t miss appointments.'
             - move:
+                who: RB Weavile (Siege)
+                route:
+                - through_on
+                - wait 4
+                - up
+                - right 6
+                - {opacity: 0}
+                wait: false
+            - move:
                 who: RB Roman (Siege)
                 route:
-                - right
-                - right
+                - through_on
+                - turn_right
+                - up 2
+                - right 7
                 - {opacity: 0}
                 wait: true
+            - {se: Earthquake}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(4, 5, 30) : $game_screen.start_shake(4, 5, 30)'}
+            - {wait: 24}
+            - move:
+                who: player
+                route: [turn_down]
+                wait: true
+            - {wait: 14}
+            - move:
+                who: RB Tsareena (Siege)
+                route:
+                - through_on
+                - wait 3
+                - {opacity: 255}
+                - {speed: 4}
+                - up 7
+                wait: false
+            - move:
+                who: RB Juno (Siege)
+                route:
+                - through_on
+                - {opacity: 255}
+                - {speed: 5}
+                - up 7
+                - face_player
+                wait: true
+            - {wait: 6}
             - '\pf[JUNO,sad]Juno: \PN... not a single townsfolk took a scratch at the gates. Every stall on the terrace is standing.'
             - '\pf[JUNO,angry]Juno: I threw everything Tsareena had at his flank—and Hollis still walked clean past me to the Meadow Plate.'
             - '\pf[JUNO,serious]Juno: It burns, \PN. It really burns. But Verdance didn''t fold today, and neither am I.'
@@ -1365,6 +3664,55 @@ events:
           - '\pf[HOLLIS,deadpan]Hollis: You are leaving it unguarded, Warden Hale.'
           - '\pf[JUNO,serious]Juno: I''m leaving it alone. That''s different.'
           - '\pf[HOLLIS,neutral]Hollis: ...Proceed to the Rootdeep.'
+          - move:
+              who: RB Trooper 1 (Siege)
+              route:
+              - through_on
+              - wait 0
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 2 (Siege)
+              route:
+              - through_on
+              - wait 2
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 3 (Siege)
+              route:
+              - through_on
+              - wait 4
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Trooper 4 (Siege)
+              route:
+              - through_on
+              - wait 6
+              - turn_left
+              - left 7
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Hollis (Siege)
+              route:
+              - through_on
+              - wait 6
+              - turn_left
+              - left 8
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: RB Roman (Siege)
+              route: [through_on, down, face_player, through_off]
+              wait: true
           - '\pf[ROMAN,smug]Roman: Both of you, at my gate. So who''s minding the stone?'
           - '\pf[ROMAN,deadpan]Roman: Relax—I''m not wearing Orin''s badge. I just wanted a front-row seat to see if you grew teeth since Duneholt.'
           - '\pf[ROMAN,serious]Roman: You want to play hero for the fruit stalls, \PN? Fine. Show me you''re more than speeches!'
@@ -1373,10 +3721,21 @@ events:
             - '\pf[ROMAN,shocked]Roman: ...Tch. Alright, that switch-in was actually sharp.'
             - '\pf[ROMAN,angry]Roman: Fine, fine, the gate''s yours. Vanguard, fall back. Nobody''s touching their precious lanterns.'
             - move:
+                who: RB Weavile (Siege)
+                route:
+                - through_on
+                - wait 4
+                - up
+                - right 6
+                - {opacity: 0}
+                wait: false
+            - move:
                 who: RB Roman (Siege)
                 route:
-                - right
-                - right
+                - through_on
+                - turn_right
+                - up 2
+                - right 7
                 - {opacity: 0}
                 wait: true
             - {se: Earthquake}
@@ -1389,13 +3748,6 @@ events:
             - '\pf[HOLLIS,neutral]Hollis: Hollis, for the Director. My team can''t get into the vault. It''s occupied. ...No, sir. Not by people.'
             - 'Commander Hollis: By everything, sir. Everything that lives down there. They''re standing in the doorway. ...No, sir. I won''t be giving that order.'
             - '\pf[JUNO,happy]Juno: They stood in front of it! Nobody even asked them!'
-            - move:
-                who: RB Hollis (Siege)
-                route:
-                - down
-                - down
-                - {opacity: 0}
-                wait: true
             - tone: [-255, -255, -255, 0, 16]
             - {wait: 20}
             - tone: [0, 0, 0, 0, 16]
@@ -1706,3 +4058,124 @@ events:
     cond:
       var: [STORY_CHAPTER, 20]
   story: who_you_become
+- type: event
+  name: RB Weavile (Siege)
+  at: [52, 46]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/WEAVILE, dir: left, opacity: 0}
+    cond:
+      var: [RB_CH9_STEP, 1]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH9_STEP, 2]
+  story: reboot_ch9
+- type: event
+  name: RB Tsareena (Siege)
+  at: [46, 47]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/TSAREENA, dir: left}
+    cond:
+      var: [RB_CH9_STEP, 1]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH9_STEP, 2]
+  story: reboot_ch9
+- type: event
+  name: RB Trooper 1 (Siege)
+  at: [42, 48]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_MERIDIAN_AGENT_M, dir: right}
+    cond:
+      var: [RB_CH9_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH9_STEP, 2]
+  story: reboot_ch9
+- type: event
+  name: RB Trooper 2 (Siege)
+  at: [41, 48]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_MERIDIAN_AGENT_F, dir: right}
+    cond:
+      var: [RB_CH9_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH9_STEP, 2]
+  story: reboot_ch9
+- type: event
+  name: RB Trooper 3 (Siege)
+  at: [40, 48]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_MERIDIAN_AGENT_M, dir: right}
+    cond:
+      var: [RB_CH9_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH9_STEP, 2]
+  story: reboot_ch9
+- type: event
+  name: RB Trooper 4 (Siege)
+  at: [39, 48]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_MERIDIAN_AGENT_F, dir: right}
+    cond:
+      var: [RB_CH9_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH9_STEP, 2]
+  story: reboot_ch9

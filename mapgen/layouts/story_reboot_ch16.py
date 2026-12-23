@@ -6,7 +6,7 @@ Every event here is named "RB ..." and only exists on a save with S195 REBOOT_AC
 Steps (V165 RB_CH16_STEP, Cap 85, Nyx Gym 16):
   0 Underveil (420), the lantern-tier arch: Canon: Maren's welcome (happy if you struck / took the third road at
     Mirefen, angry if you ran the convoy) + deadpan joint slay vs Directorate enforcers + Nyx's break-in alarm -> 1
-    Ruin: the four rivals hold the steps: double RIVAL_ROMAN 5 + RIVAL_TESSA 3, then RIVAL_REID 4 + RIVAL_MILA 2
+    Ruin: the four rivals hold the steps: double RIVAL_ROMAN 5 + RIVAL_TESSA 3, then RIVAL_REID 4 + RIVAL_MILA 2, then the Zoroark in the cathedral
     (the first win is flagged so a blackout doesn't replay it) -> the Dread Plate                       -> 2
   1 Drowned Cathedral (429), Canon: FIXER_VEX 5 on :NEW_MOON -> Vex locked up, the Dread Plate stays safe -> 2
   2 Underveil Gym 16 (433, Nyx): badge hook in 053_StoryReboot.rb                                        -> 3
@@ -220,11 +220,14 @@ def underveil():
             ] + BLACK + [
                 # the cathedral, in the dark: a door, water, and something purple coming up out of it
                 SE('Door enter'), {'wait': 16}, SOFT('Anim/Water2', 60), {'wait': 18}, SOFT('Anim/Water2', 60, 80), {'wait': 24},
-                SE('Anim/Saint9'), FLASH(150, 70, 225, 220, 34), {'wait': 36},
-                SETV(2), MV('player', ['turn_down'], wait=False), MV(DREAD, [{'opacity': 255}]),
-            ] + FADEIN + [
-                {'wait': 26}, SOFT('Anim/Darkness2', 50), MV(DREAD, ['dir_fix_on', 'down', {'opacity': 0}]), SE('GUI storage put down'),
-                S('$game_map.autoplay rescue nil'),
+                # what lives on it (Bosses 137). Losing to it is a game over, so there is no way back up the steps without the Plate
+                S('$player.heal_party'), IF('Prismfall::Bosses.wild_battle(:ZOROARK_CATHEDRAL)', [
+                    {'wait': 20}, SE('Anim/Saint9'), FLASH(150, 70, 225, 220, 34), {'wait': 36},
+                    SETV(2), MV('player', ['turn_down'], wait=False), MV(DREAD, [{'opacity': 255}]),
+                ] + FADEIN + [
+                    {'wait': 26}, SOFT('Anim/Darkness2', 50), MV(DREAD, ['dir_fix_on', 'down', {'opacity': 0}]), SE('GUI storage put down'),
+                    S('$game_map.autoplay rescue nil'),
+                ]),
             ]),
         ]),
     ]

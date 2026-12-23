@@ -43,6 +43,7 @@ module WRPlanned
     "R15HOLROM"   => [HARIYAMA, BLAZIKEN, INCINEROAR, EXCADRILL, LUCARIO, ARCANINE],             # Fighting into the one who stands in front
     "R16ROMTES"   => [AZUMARILL, POLIWRATH, HARIYAMA, BLAZIKEN, MAGNEZONE, EXCADRILL],           # Fighting and a Fairy for the Dark, their sand, your Fighting; two moves a turn, never the same twice
     "R16REIMIL"   => [ARCANINE, BLAZIKEN, CHANDELURE, SCIZOR, METAGROSS, SYLVEON],              # Fire at the snow, nothing that boosts
+    "BZOR"        => [SCIZOR, CONKELDURR, AZUMARILL, HARIYAMA, SYLVEON, LUCARIO],               # it is always Dark: Bug, Fighting and Fairy, and priority for the paper it's made of
     "R17ILA_R"    => [GHOLDENGO, METAGROSS, SCIZOR, SKELEDIRGE, EXCADRILL, MAMOSWINE],
     "R19HOLAST_R" => [EELEKTROSS, LANTURN2, SWAMPERT, MILOTIC, EXCADRILL, CONKELDURR],             # Discharge past a partner it can't hurt, a Brick Break for the wall
     "R19JUN_R"    => [GHOLDENGO, TALONFLAME, SKELEDIRGE, METAGROSS, VOLCARONA, SCIZOR],

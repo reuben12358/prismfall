@@ -35,6 +35,7 @@ import story_reboot_ch10 as C10
 import story_reboot_ch11 as C11
 import story_reboot_ch12 as C12
 import story_reboot_ch13 as C13
+from story_reboot_ch13 import SHAKE, FLASH, BUBBLE, TURN, WALK, GONE, extra      # the stage business
 import story_reboot_ch16 as C16
 import story_reboot_ch17 as C17
 import story_reboot_ch19 as C19
@@ -220,18 +221,18 @@ def verdance():
         P('JUNO', 'serious', "So we both go to the gates. And nobody goes to the vault. Nobody."),
         P('HOLLIS', 'deadpan', "You are leaving it unguarded, Warden Hale."),
         P('JUNO', 'serious', "I'm leaving it alone. That's different."),
-        P('HOLLIS', 'neutral', "...Proceed to the Rootdeep."),
+        P('HOLLIS', 'neutral', "...Proceed to the Rootdeep."), *C9.OUT_WEST,
+        MV(C9.ROMAN_S, ['through_on', 'down', 'face_player', 'through_off']),
     ] + taunt + [IF(fight_if['if'], [
         P('ROMAN', 'shocked', "...Tch. Alright, that switch-in was actually sharp."),
         P('ROMAN', 'angry', "Fine, fine, the gate's yours. Vanguard, fall back. Nobody's touching their precious lanterns."),
-        MV('RB Roman (Siege)', ['right', 'right', {'opacity': 0}]),
+        MV(C9.WEAV_S, ['through_on', 'wait 4', 'up', 'right 6', {'opacity': 0}], wait=False), MV(C9.ROMAN_S, ['through_on', 'turn_right', 'up 2', 'right 7', {'opacity': 0}]),
         SE('Earthquake'), {'wait': 18}, SE('Cries/TORTERRA'), {'wait': 20},
         P('JUNO', 'shocked', "That's not us. That's coming from the Rootdeep. What IS that?"),
         SE('Phone'), {'wait': 10},
         P('HOLLIS', 'neutral', "Hollis, for the Director. My team can't get into the vault. It's occupied. ...No, sir. Not by people."),
         N('Commander Hollis', "By everything, sir. Everything that lives down there. They're standing in the doorway. ...No, sir. I won't be giving that order."),
         P('JUNO', 'happy', "They stood in front of it! Nobody even asked them!"),
-        MV('RB Hollis (Siege)', ['down', 'down', {'opacity': 0}]),
     ] + FADE + BACK_IN + [
         P('JUNO', 'sad', "I went down after, to say thank you. They won't let me in, either. The roots have grown right across."),
         N('Juno', "So it's safe. It just isn't ours any more. I'm still working out if I'm allowed to be sad about that."),
@@ -445,11 +446,21 @@ def spire_roof():
 
 # ==== Chapter 12: you can only reach one (349) ================================================================================
 def throne():
-    SMALL, MI = 'RB Zygarde small (Throne)', 'RB Mila (Throne)'
+    # You're brought to (13,17). The Plate jumps to (17,17), four steps from you and six from Orin; the arch comes down across Harlan;
+    # Zygarde goes under the west lamps in pieces (there's one sprite for that until somebody draws a cell).
+    SMALL, MI, HA, OR, PL = 'RB Zygarde small (Throne)', 'RB Mila (Throne)', 'RB Harlan (Throne)', 'RB Orin (Throne)', 'RB Mind Plate (Throne)'
+    GLASS = ['RB Arch %d (Throne)' % i for i in (1, 2, 3)]
+    drops = [MV(n, ['through_on', 'wait %d' % (3 * i), {'opacity': 255}, {'jump': [0, 3]}], wait=False) for i, n in enumerate(GLASS)]
+    clears = [MV(n, ['wait %d' % (2 * i), 'turn_up', 'wait 4', {'opacity': 0}], wait=False) for i, n in enumerate(GLASS)]
+    orin_takes = [MV(OR, ['through_on', 'right 3', 'down 3', 'turn_down']), SE('GUI storage pick up'), GONE(PL)]
+    to_harlan = [MV('player', ['through_on', {'speed': 5}, 'left', 'up 2', {'speed': 3}, 'turn_up', 'through_off'])]
     SL.patch(spec_of(349), 349, C12.veiled_throne(), tag=C12.TAG)      # the scene as Gemini wrote it, then Vex's gate (079)
     TIP.patch_throne()
     fall = [
-        SE('Earthquake'), S('$game_screen.start_shake(5, 9, 24)'), {'wait': 14}, SE('Cries/ZYGARDE'), go('RB Zygarde (Throne)'), show(SMALL), show(MI),
+        *WALK(13, 17, 'up', first='x'),
+        SE('Earthquake'), SHAKE(6, 9, 24), MV(OR, ['dir_fix_on', 'up', 'dir_fix_off']), {'wait': 14}, SE('Crash'), FLASH(255, 255, 255, 200, 10), *drops, {'waitmove': True}, SHAKE(8, 12, 12),
+        SE('Cries/ZYGARDE'), go('RB Zygarde (Throne)'), show(SMALL), MV(SMALL, ['through_on', {'speed': 5}, 'left', 'down', 'left 2', 'turn_right'], wait=False),
+        SE('Anim/metal'), MV(PL, ['through_on', {'opacity': 255}, {'jump': [1, 5]}]), show(MI), MV(MI, ['through_on', {'speed': 5}, 'up 4', 'turn_up']),
         P('MILA', 'panic', "Harlan! The arch! It's coming down on top of you!"),
         P('HARLAN', 'panic', "Never mind me! Zygarde's in bits, he's all over the floor, and that machine's still pulling at him!"),
         P('ORIN', 'neutral', "The Mind Plate has come out of its setting, \\PN. It's four steps from you, and six from me."),
@@ -462,15 +473,17 @@ def throne():
     def line(words): return next(c for c in canon if isinstance(c, str) and words in c)
     first = [S('pf_choose(:ch12_ruin_ponr, :canon)')]
     south = [line('Take Antumbra Gate B south')] + [c for c in canon if 'pfm_card' in str(c)]
-    orin_goes = MV('RB Orin (Throne)', ['up', 'up', {'opacity': 0}])
+    orin_goes = MV(OR, ['through_on', 'turn_down', 'right', 'down 8', {'opacity': 0}])               # past you, and out by the way you came in
     harlan = first + [
         S('pf_choose(:ch12_throne, :harlan)'),
-        SE('Earth4'), {'wait': 12},
+        *to_harlan, SE('Earth4'), SHAKE(5, 10, 18), *clears, {'waitmove': True}, MV(HA, ['down', 'left', 'turn_right']), {'wait': 6},
+        *orin_takes, TURN(OR, 'left', wait=False), TURN('player', 'right'),
         line('You stepped straight under that falling mirror arch'),
         line('Still choosing one battered man'),
         line('I respect the reflex'),
-        orin_goes,
+        orin_goes, TURN(HA, 'left'), MV(HA, ['down', 'turn_left']), TURN('player', 'left'),
         P('HARLAN', 'sad', "Where is he? Help me look. He goes in the cracks when he's frightened. Look in the cracks."),
+        MV(MI, ['through_on', 'turn_left', 'left', 'turn_up']), {'wait': 10}, MV(SMALL, [{'jump': [0, 0]}, 'turn_down']),
         P('MILA', 'sad', "There's one here. It's tiny. It's... hello. It's all right."),
         N('Champion Harlan', "That's one. There's meant to be a hundred."),
         P('HARLAN', 'neutral', "You should've let it land on me, kid. ...No. Don't listen to that. Thank you."),
@@ -478,11 +491,13 @@ def throne():
     ] + south
     plate = first + [
         S('pf_choose(:ch12_throne, :plate)'),
-        SE('Earth4'), {'wait': 12},
+        MV(MI, ['through_on', {'speed': 5}, 'right 2', 'up 2', 'turn_up'], wait=False), MV('player', ['through_on', {'speed': 5}, 'right 3', {'speed': 3}, 'turn_right', 'through_off']),
+        SE('GUI storage pick up'), GONE(PL), SE('Earth4'), SHAKE(5, 10, 18), TURN('player', 'left'), {'wait': 10},
         P('MILA', 'panic', "I've got him! I've got Harlan! Keep going, \\PN, keep going!"),
+        *clears, MV(HA, ['down', 'turn_right'], wait=False), {'waitmove': True}, MV(OR, ['turn_right', 'right', 'face_player']), TURN('player', 'up'),
         P('ORIN', 'neutral', "...Four steps. Well done."),
         P('ORIN', 'serious', "It's what I would have done. I'd like you to think about that, on the road."),
-        orin_goes,
+        orin_goes, *WALK(14, 15, 'left', first='x'), TURN(MI, 'right', wait=False), TURN(HA, 'right'),
         P('HARLAN', 'sad', "Is it whole? The Plate? ...Good. Then one of us kept hold of something."),
         N('Champion Harlan', "I've got three bits of him in my coat. I can't find the rest. I can't lift this arm to look."),
         P('MILA', 'sad', "I'm not cross. I just saw which way you ran."),
@@ -490,12 +505,15 @@ def throne():
     ] + south
     zygarde = first + [
         S('pf_choose(:ch12_throne, :zygarde)'),
-        SE('Earth4'), {'wait': 12},
+        MV('player', ['through_on', {'speed': 5}, 'left 3', 'up', {'speed': 3}, 'turn_left', 'through_off']), SE('Cries/ZYGARDE'), MV(SMALL, [{'jump': [0, 0]}]),
+        SE('Earth4'), SHAKE(8, 12, 22), *[MV(n, [{'jump': [0, 0]}], wait=False) for n in GLASS], {'wait': 8}, TURN('player', 'up'), MV(MI, ['turn_up', {'jump': [0, 0]}]),
         P('MILA', 'panic', "HARLAN!"),
+        *orin_takes, TURN(OR, 'left'),
         P('ORIN', 'neutral', "You went past a man to get to it. I don't say that as an insult. I only want to remember it properly."),
-        orin_goes,
-        SE('Cries/ZYGARDE'), {'wait': 16},
+        orin_goes, GONE(SMALL, wait=False), {'wait': 14},
+        SE('Cries/ZYGARDE'), SHAKE(2, 5, 30), *[MV(n, ['dir_fix_on', {'speed': 1}, 'up'], wait=False) for n in GLASS], {'wait': 16},
         P('MILA', 'shocked', "\\PN, the glass is moving. The glass on top of him. That's Zygarde! There's hardly any of it, and it's lifting the whole arch!"),
+        *clears, {'waitmove': True}, MV('RB Zygarde (Throne)', ['turn_right', {'opacity': 90}, 'wait 3', {'opacity': 180}, 'wait 3', {'opacity': 255}]), TURN(HA, 'left'),
         P('HARLAN', 'sad', "Easy. Easy, boy. Leave it, it's only a leg."),
         P('HARLAN', 'happy', "...He's all here? You got all of him? Then I've got nothing to complain about."),
         line("Orin's got the Mind Plate now"),
@@ -512,6 +530,9 @@ def throne():
             pitch, over = c['then'][:-1], c['then'][-1]
             under = c['else'][-1]
             take, kneel = Put().at('Every Warden, every rival, and even Orin himself', [P('MILA', 'panic', "Harlan, give me your hand! I've got you! MOVE!")], 'before')(over['branches'][1]), over['branches'][2]
+            take = [MV('player', ['through_on', {'speed': 5}, 'right 3', {'speed': 3}, 'turn_right', 'through_off']), SE('GUI storage pick up'), GONE(PL), FLASH(200, 90, 230, 200, 14), SHAKE(4, 9, 16),
+                    TURN(HA, 'face_player', wait=False), TURN(OR, 'face_player', wait=False), TURN(MI, 'face_player', wait=False), {'waitmove': True}, TURN('player', 'down')] + take
+            kneel = [MV(OR, ['through_on', 'left', 'down', 'turn_down'])] + kneel
             n += 1
             return cmds[:i] + [IF('Prismfall::Tipping.tipped?', pitch)] + fall + [IF(
                 'Prismfall::Tipping.tipped?',
@@ -525,8 +546,9 @@ def throne():
     at1, at2 = {'cond': {'var': ['RB_CH12_STEP', 1]}}, {'cond': {'var': ['RB_CH12_STEP', 2]}}
     SL.patch(spec_of(349), 349, [
         ev(SMALL, (11, 15), BLANK, page([], 'Followers/ZYGARDE_1', 'right', opacity=0, through=True, **at1), page([], **at2)),
-        ev(MI, (16, 17), BLANK, page([], 'MILA', 'left', opacity=0, through=True, **at1), page([], **at2)),
-    ], tag=TAG)
+        ev(MI, (10, 21), BLANK, page([], 'MILA', 'up', opacity=0, through=True, **at1), page([], **at2)),
+        extra(PL[3:], (16, 12), 'pf_mirror_plate', 'up', at1['cond'], at2['cond'], step=True),
+    ] + [extra(n[3:], at, 'pf_cave_%s_L' % look, 'down', at1['cond'], at2['cond']) for n, at, look in zip(GLASS, ((11, 10), (12, 10), (13, 10)), ('rock', 'boulder', 'rock'))], tag=TAG)
 
 
 # ==== Frostwick, if you stayed for Solis (569): Gran is at Cragholm, and somebody has to mind the pups =========================

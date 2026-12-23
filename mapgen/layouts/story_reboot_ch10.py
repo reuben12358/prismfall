@@ -23,6 +23,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import storylayer as SL
 from story_reboot_ch1 import P, N, S, IF, CH, MV, SE, HIDE, BACK, page, ev, strips, NAMES
+from story_reboot_ch13 import SHAKE, FLASH, BUBBLE, TURN, WALK, extra      # the stage business
 
 TAG = 'reboot_ch10'
 STEP = 'RB_CH10_STEP'
@@ -38,6 +39,17 @@ SPLIT_COND = ('pf_chose?(:ch8_reids_bridge, :cover) || '
 
 
 # ---- 712: Whalebone Road — Border Standoff & Tessa Split Check (Scene 10.1) ----------------------------------------
+# Two lines across the road, Isenmar's on the west with a Walrein in it and Crownhaven's on the east, and nobody between
+# them but Tessa. Anja comes down from the arch to end it.
+ASTRID, HOLLIS, TESSA_712, ANJA_712 = ('RB %s (Standoff)' % n for n in ('Astrid', 'Hollis', 'Tessa', 'Anja'))
+SHIELDS, COLUMN = ['RB Shield %d (Standoff)' % i for i in (1, 2, 3)], ['RB Trooper %d (Standoff)' % i for i in (1, 2, 3, 4)]
+WALREIN, ANJAS = 'RB Walrein (Standoff)', "RB Anja's Froslass (Standoff)"
+
+
+def every(who, route, wait=True):
+    return [MV(n, ['through_on', 'wait %d' % (i * 2)] + route, wait and n == who[-1]) for i, n in enumerate(who)]
+
+
 def whalebone_road():
     tessa_split = [
         P('TESSA', 'shocked', "...Wait. Stop. Why am I even looking at you to answer that?!"),
@@ -52,34 +64,47 @@ def whalebone_road():
         N('Tessa', "Here. The rubbings. Mila should have them. They'll listen to her before they listen to me."),
         N('Tessa', "Go ahead into Rimeholt. You walk your road—I'll hold the line for the towns you keep leaving behind."),
         S('pfm_set(:rb_tessa_split)'),
-        MV('RB Tessa (Standoff)', ['left', 'left', 'up', {'opacity': 0}]),
+        SE('GUI storage pick up'), MV(TESSA_712, ['through_on', {'speed': 3}, 'left 5', 'turn_right']), {'wait': 10},      # she goes and stands with them
     ]
     standoff = [IF('$game_variables[159] == 0', [
+    ] + WALK(36, 19, 'up', first='x') + [
+        SE('Cries/WALREIN'), SHAKE(2, 6, 12), *every(COLUMN, ['left', 'turn_left'], wait=False), MV(HOLLIS, ['left', 'turn_left']), SE('Anim/metal'),
+        *every(SHIELDS, ['right', 'turn_right'], wait=False), MV(ASTRID, ['turn_right']), {'waitmove': True}, {'wait': 8},
         P('ASTRID', 'angry', "One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!"),
         P('ASTRID', 'serious', "We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!"),
         P('HOLLIS', 'neutral', "Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime's bedrock together."),
         P('HOLLIS', 'deadpan', "Emergency Mandate Four covers the Icicle Plate. Lower your shields before your riders freeze in place."),
+        SE('Anim/metal'), *every(COLUMN, [{'jump': [0, 0]}]), {'wait': 6},
         P('ASTRID', 'angry', "Funny how every Crownhaven 'inspection' leaves an outer town emptier and your glass vaults heavier!"),
+        SE('Anim/metal'), *every(SHIELDS, ['right'], wait=False), SE('Cries/WALREIN'), MV(WALREIN, ['right', {'jump': [0, 0]}]),
+        MV(TESSA_712, ['through_on', {'speed': 5}, 'up', 'turn_right', 'wait 3', 'turn_left', 'wait 3', 'turn_down', {'speed': 3}, 'through_off']),
         P('TESSA', 'serious', "Stop—both of you! Pulling steel under this arch won't fix a thing—listen to what we found in the Ossuary!"),
         N('Tessa', "\\PN—we carried those rubbings half the length of Velmora. Tell them right now where you stand!"),
         IF(SPLIT_COND, tessa_split),
         CH(["Stand beside Captain Astrid's outer line",
             "Step between both lines for Anja's League arbitration",
             "Back Hollis's Mandate inspection order"],
-           [[S('pf_choose(:ch10_standoff, :astrid)'),
+           [[S('pf_choose(:ch10_standoff, :astrid)'), MV('player', ['through_on', 'left 2', 'up', 'turn_right', 'through_off']), SE('Anim/metal'), *every(SHIELDS, [{'jump': [0, 0]}]),
              P('ASTRID', 'happy', "Hah! Now THERE'S a circuit kid with iron in their spine instead of Crownhaven polish!"),
              P('HOLLIS', 'deadpan', "Noted, \\PN. I will add your name to the obstruction ledger—right beneath Captain Astrid's.")],
-            [S('pf_choose(:ch10_standoff, :mediate)'),
+            [S('pf_choose(:ch10_standoff, :mediate)'), MV('player', ['through_on', 'up', 'turn_left', 'wait 4', 'turn_right', 'through_off']),
              P('ASTRID', 'angry', "League arbitration... tch. Fine. Warden Anja's word still means bedrock on Isenmar ice."),
              P('HOLLIS', 'neutral', "Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.")],
-            [S('pf_choose(:ch10_standoff, :hollis)'),
+            [S('pf_choose(:ch10_standoff, :hollis)'), MV('player', ['through_on', 'right', 'up', 'turn_left', 'through_off']), *every(COLUMN, ['left']),
              P('HOLLIS', 'neutral', "Sensible. Finally, someone on this road understands chain of command. Stand down, Captain."),
              P('ASTRID', 'angry', "Carry Crownhaven's banner across our ribs, \\PN. Just remember who you backed when the shelf breaks.")]],
            cancel=0),
+        SE('Anim/Ice5'), FLASH(200, 230, 255, 150, 14), SHAKE(5, 10, 16), {'wait': 6},              # a crack right across the road
+        *[TURN(n, 'up', wait=False) for n in [ASTRID, HOLLIS, TESSA_712, 'player'] + SHIELDS + COLUMN], {'waitmove': True},
+        MV(ANJA_712, ['through_on', {'opacity': 255}, {'speed': 4}, 'down 4', {'speed': 3}], wait=False), MV(ANJAS, ['through_on', 'wait 2', {'opacity': 255}, {'speed': 4}, 'down 4']),
         P('ANJA', 'angry', "Enough! Both columns drop your arms—nobody spills blood beneath Rimeholt's whale-ribs!"),
         P('ANJA', 'serious', "The road stays under League peace until dawn. \\PN, bring your boots to Lake Hall and earn Badge Ten."),
-        MV('RB Hollis (Standoff)', ['down', 'down', {'opacity': 0}]),
-        MV('RB Astrid (Standoff)', ['up', 'up', {'opacity': 0}]),
+        *every(COLUMN, ['turn_right', 'right 6', {'opacity': 0}], wait=False), MV(HOLLIS, ['through_on', 'wait 8', 'turn_right', 'right 7', {'opacity': 0}], wait=False),
+        *every(SHIELDS, ['turn_left', 'left 6', {'opacity': 0}], wait=False), MV(WALREIN, ['through_on', 'wait 4', 'turn_left', 'left 6', {'opacity': 0}], wait=False),
+        MV(ASTRID, ['through_on', 'wait 10', 'turn_left', 'left 6', {'opacity': 0}], wait=False),
+        IF('pfm?(:rb_tessa_split)', [MV(TESSA_712, ['through_on', 'face_player', 'wait 14', 'turn_left', 'left 6', {'opacity': 0}], wait=False)],
+           [MV(TESSA_712, ['through_on', 'face_player', 'wait 14', 'turn_up', 'up 5', {'opacity': 0}], wait=False)]),
+        MV(ANJAS, ['through_on', 'wait 12', 'turn_up', 'up 4', {'opacity': 0}], wait=False), MV(ANJA_712, ['through_on', 'wait 16', 'turn_up', 'up 5', {'opacity': 0}]), {'waitmove': True},
         SETV(1),
     ])]
 
@@ -87,10 +112,15 @@ def whalebone_road():
     for e in t:
         e['pages'].append(page([], cond=AT(1), through=True))
     return [
-        ev('RB Astrid (Standoff)', (34, 17), page([]), page(standoff, 'ASTRID', 'down', cond=CH10), page(HIDE, cond=AT(1))),
-        ev('RB Hollis (Standoff)', (37, 17), page([]), page(standoff, 'HOLLIS', 'down', cond=CH10), page(HIDE, cond=AT(1))),
-        ev('RB Tessa (Standoff)', (35, 18), page([]), page(standoff, 'TESSA', 'down', cond=CH10), page(HIDE, cond=AT(1))),
-    ] + t
+        ev('RB Astrid (Standoff)', (33, 17), page([]), page(standoff, 'ASTRID', 'right', cond=CH10), page(HIDE, cond=AT(1))),
+        ev('RB Hollis (Standoff)', (38, 17), page([]), page(standoff, 'HOLLIS', 'left', cond=CH10), page(HIDE, cond=AT(1))),
+        ev('RB Tessa (Standoff)', (35, 18), page([]), page(standoff, 'TESSA', 'up', cond=CH10), page(HIDE, cond=AT(1))),
+    ] + t + [
+        extra(n[3:], at, 'trainer_ISENMAR_SOLDIER_M', 'right', CH10, AT(1), hidden=False) for n, at in zip(SHIELDS, ((31, 16), (31, 17), (31, 18)))] + [
+        extra(n[3:], at, look, 'left', CH10, AT(1), hidden=False) for n, at, look in zip(COLUMN, ((40, 15), (40, 16), (40, 17), (40, 18)), ('trainer_MERIDIAN_AGENT_M', 'trainer_MERIDIAN_AGENT_F') * 2)] + [
+        extra(WALREIN[3:], (31, 15), 'Followers/WALREIN', 'right', CH10, AT(1), hidden=False, step=True),
+        extra(ANJA_712[3:], (35, 11), 'ANJA', 'down', CH10, AT(1)), extra(ANJAS[3:], (36, 10), 'Followers/FROSLASS', 'down', CH10, AT(1), step=True),
+    ]
 
 
 # ---- 300: Rimeholt — Travelling Octave #4 (Vaporeon Specialist) ----------------------------------------------------
