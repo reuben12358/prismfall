@@ -63,6 +63,8 @@ begin
   $game_variables[102] = 14
   300.times { RP.step }
   check("the next chapter there's a new one", calls.length == 4)
+  [1, 2, 3].each { |i| at(roads[i]); 300.times { RP.step } }
+  check("two a chapter, and then they keep away", calls.length == 6, calls.inspect)
   fresh(:STANDARD); at(roads[0]); calls.clear
   200.times { RP.step if calls.empty? }
   5.times { RP.step }
@@ -87,7 +89,7 @@ begin
         bad << "#{ch}/#{m}: #{t.map { |x| x.party.length }.inspect}" if t.any? { |x| x.party.length != want }
         all = t.flat_map(&:party)
         bad << "#{ch}/#{m}: twice the same #{all.map(&:species).tally.select { |_k, v| v > 1 }}" if all.map(&:species).uniq.length != all.length
-        lv = { :CASUAL => cap - 10, :STANDARD => cap - 1, :HARD => cap }[mode]
+        lv = { :CASUAL => cap - 8, :STANDARD => cap - 1, :HARD => cap }[mode]
         bad << "#{mode} #{ch}: level #{all.map(&:level).uniq} not #{lv}" if all.map(&:level).uniq != [lv]
         bad << "#{mode} #{ch}: trained" if mode == :CASUAL && all.any? { |p| p.ev.values.sum > 0 || p.iv.values.max > 20 }
         bad << "#{ch}/#{m}: a Mega Stone" if all.any? { |p| p.item&.flags.to_a.include?("MegaStone") }

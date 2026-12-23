@@ -114,6 +114,8 @@ class << DemoRun
     [:crucible, 20, 0, 491, nil, { :stand => [12, 18] }]
   ].freeze
   SCENES_RUIN = [
+    [:patrol,   13, 0, 773, nil, { :stand => [18, 91], :pace => 200 }],
+    [:patrol18, 18, 1, 872, nil, { :stand => [20, 40], :pace => 200, :flags => [] }],
     [:rthrone,   12, 1, 349, "RB Throne climax 2", { :pick => "^The Plate, for me|The Plate\\.", :set => { :ch12_ruin_ponr => nil } }],
     [:rlifts,    13, 0, 363, "RB Bastian (Lifts)"],
     [:rdark,     13, 2, 785, "RB Darkglass vault 2"],
@@ -213,6 +215,13 @@ class << DemoRun
         if who.nil?
           Act1.filming = true
           w_jump(map, *o[:stand])
+          d = 6
+          o[:pace].to_i.times do                          # up and down the road until somebody says something
+            break if Act1.lines.to_i > n
+            d = 10 - d if !$game_player.passable?($game_player.x, $game_player.y, d)
+            (d == 6) ? $game_player.move_right : $game_player.move_left
+            w_run(40, 2) { !$game_player.moving? }
+          end
         else
           w_jump(map, *(o[:stand] || [2, 2]))
           $game_map.need_refresh = true

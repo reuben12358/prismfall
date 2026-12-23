@@ -6,7 +6,7 @@
 # the road at a run, and it's two against you. No text says so. The bird is the warning: get off that road before they come
 # (another map, a cave, a house) and nobody finds you, though the next road's bird comes sooner.
 #
-# One patrol a road a chapter. They're the kingdom's own people in the kingdom's own colours, and by the Glass Dunes it's one of
+# One patrol a road and two a chapter: after that the posts have heard, and keep their distance. They're the kingdom's own people in the kingdom's own colours, and by the Glass Dunes it's one of
 # each side, together. The part that's meant to be unfair (Reuben, 2026-12-22: "dont ease trainers on ruin route, give it ur best
 # attempt at pure bullshit while being lore 'accurate'"; RUIN_ROUTE.md: "a mechanic that turns your habits against you, never
 # who is on your team"): THEY TALK TO EACH OTHER. Whatever type you've been hitting people with most since the throne, they've
@@ -23,6 +23,7 @@ module Prismfall
     COME       = 26          # steps after it before they're here
     HEARD_FROM = 6           # hits with one type before it's what you're known for
     THIRD_FROM = 4           # the patrol that has a third
+    A_CHAPTER  = 2           # patrols beaten before they leave you alone till the next one
     NAMES      = ["RB Patrol 1", "RB Patrol 2", "RB Patrol 3"].freeze
     BIRD       = "RB Patrol bird"
     IDS        = { NAMES[0] => 9861, NAMES[1] => 9862, NAMES[2] => 9863, BIRD => 9864 }.freeze
@@ -97,7 +98,7 @@ module Prismfall
     def forget; @map = nil; @steps = 0; @seen = nil; end
 
     def step
-      return forget if !on? || !road? || book[:done][[$game_map.map_id, chapter]]
+      return forget if !on? || !road? || book[:done][[$game_map.map_id, chapter]] || book[:done].keys.count { |k| k[1] == chapter } >= A_CHAPTER
       if @map != $game_map.map_id
         book[:early] += 1 if @seen                    # you got off the last road in time: this one's quicker
         forget
@@ -250,7 +251,7 @@ module Prismfall
 
     def level
       cap = Prismfall::LevelCap.current
-      return [cap - 10, 1].max if Prismfall::Difficulty.casual?
+      return [cap - 8, 1].max if Prismfall::Difficulty.casual?
       return [cap - (Prismfall::Difficulty.hard? ? 0 : 1), GameData::GrowthRate.max_level].min
     end
 
