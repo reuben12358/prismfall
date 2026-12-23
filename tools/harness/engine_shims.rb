@@ -19,6 +19,8 @@ module Harness
     def initialize(id); @map_id = id; end
     def metadata; @meta ||= FakeMapMeta.new; end
     def name; "Harness Arena"; end
+    def display_x; 0; end
+    def display_y; 0; end
     def events; {}; end
     def update; end
   end
@@ -30,12 +32,13 @@ module Harness
     def map_id; $game_map.map_id; end
     def x; 0; end
     def y; 0; end
-    def direction; 2; end
+    def direction; @direction || 2; end
     def move_route_forcing; false; end
     def refresh_charset; end
     def moveto(*_args); end
     def turn_generic(*_args); end
-    attr_accessor :opacity, :through
+    attr_accessor :opacity, :through, :transparent
+    attr_writer :direction
     def set_movement_type(*_args); end   # pbUpdateVehicle (reached by some wild-battle paths)
   end
 

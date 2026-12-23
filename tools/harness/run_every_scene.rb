@@ -41,6 +41,8 @@ def setBattleRule(*_a); true; end
 def (Prismfall).choose_difficulty(*_a); true; end
 # The Festival's web (Core 082) picks who and starts the match itself: all of its round is played, and the match is won and lost.
 Prismfall::FestivalWeb.define_singleton_method(:fight) { |*_a| $playing.decide(2, "fight") == 0 }
+# The Plates over the arena (Core 090) take their time by the clock: here they're already there (they have a test of their own)
+Prismfall::SeventeenPlates.define_singleton_method(:over) { |_n, &b| b.call(1.0) } if defined?(Prismfall::SeventeenPlates)
 class Stop < StandardError; end
 Person = Struct.new(:id, :name, :opacity, :x, :y, :direction, :map_id, :character_name, :pages) do      # somebody on the map, standing where they start
   def method_missing(m, *a); m.to_s.end_with?("=") ? a[0] : (m.to_s.end_with?("?") ? false : nil); end
@@ -52,7 +54,7 @@ class Tiles; def [](*_a); 0; end; def []=(*_a); end; def xsize; 100; end; def ys
 class Scene
   attr_reader :arity, :said, :trail, :last
   # what only draws, sounds or moves: nothing here can be wrong without a screen, so it isn't run
-  DRAWS = /StageTableau|pfm_card|pbScroll|pfm_face|pbMoveRoute|game_screen|pfm_flash|pfm_shake|fog_|autoplay|pbBGM|pbSEPlay|pbBGS|pbMEPlay|pbWait|pbShowPicture|Graphics\.|pbCaveEntrance|pbCaveExit|pbFadeOut|pbCommonEvent|spriteset|Cutscenes?\.|Movies?\.|set_followers|pbSetSelfSwitch.*nil|weather|follower/i
+  DRAWS = /StageTableau|pf_plates|pfm_card|pbScroll|pfm_face|pbMoveRoute|game_screen|pfm_flash|pfm_shake|fog_|autoplay|pbBGM|pbSEPlay|pbBGS|pbMEPlay|pbWait|pbShowPicture|Graphics\.|pbCaveEntrance|pbCaveExit|pbFadeOut|pbCommonEvent|spriteset|Cutscenes?\.|Movies?\.|set_followers|pbSetSelfSwitch.*nil|weather|follower/i
 
   def initialize(map, events, event, page, path)
     @map, @events, @event, @page, @path = map, events, event, page, path
