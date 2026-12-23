@@ -4,10 +4,10 @@
 # For the Ruin route's fights nobody has beaten in the tests (design/RUIN_ROUTE.md). Starts from the planned team (winrates_planned.rb),
 # swaps one Pokemon at a time for another the road has by then (design/pokemon_by_badge.csv; a set the game's own trainers use, no
 # legendaries, one Mega at most and only once there's a ring), and keeps what gets further. Then the best team fights 18 fresh
-# seeds. The pilot is the boss AI (PRISM_SMART), which doesn't know the plan: read it as "at least".
+# seeds. The pilot knows the route's rules (winrates_knows.rb) and not the plan: read it as "at least".
 #===============================================================================
 fight = ENV["SEARCH"] or abort "SEARCH=<fight>"
-ENV["PRISM_FIGHTS"] = "none"; ENV["PRISM_RUIN"] = "1"; ENV["PRISM_PLANNED"] = "1"; ENV["PRISM_SMART"] = "1"
+ENV["PRISM_FIGHTS"] = "none"; ENV["PRISM_RUIN"] = "1"; ENV["PRISM_PLANNED"] = "1"; ENV["PRISM_KNOWS"] = "1"
 ENV["PRISM_MODES"] ||= "STANDARD"; ENV["PRISM_OUT"] ||= "/tmp/search_#{fight}"
 require "csv"
 load File.join(__dir__, "run_winrates.rb")
@@ -57,6 +57,8 @@ def run_search(fight)
   score = lambda { |team, seeds| rs = seeds.map { |s| duel(team, s) }; [rs.count { |r| r[0] } * 3.0 - rs.sum { |r| r[2] } / rs.length, rs.count { |r| r[0] }] }
   rng = Random.new((ENV["RNG"] || "1").to_i)
   best = WRPlanned::TEAMS[fight].dup
+  # START=HERACROSS,STOUTLAND: begin with these in the first places (their sturdiest sets)
+  ENV["START"].to_s.split(",").each_with_index { |x, i| (st = POOL.select { |y| y[:species] == x.to_sym }.max_by { |y| y[:tier] }) && best[i] = st }
   seeds = (1..4).map { |i| 91_000 + i }
   top, w = score.call(best, seeds)
   puts format("start %.2f (%d/4): %s", top, w, best.map(&name).join(", "))

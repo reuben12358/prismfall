@@ -490,6 +490,7 @@ load File.join(HARNESS_DIR, "winrates_r4.rb")
 WR4.fights.each { |k, v| WR::FIGHTS[k] = v }
 load File.join(HARNESS_DIR, "winrates_reboot.rb")   # the story reboot's Act I: RG1-RG4 (+C, +U), RR2, RT1
 load File.join(HARNESS_DIR, "winrates_planned.rb")  # PRISM_PLANNED=1: a team built for each of the Ruin route's fights
+load File.join(HARNESS_DIR, "winrates_knows.rb")    # PRISM_KNOWS=1: a pilot who has met the Ruin route's rules before
 
 Harness.new_game_state
 if ENV["PRISM_FOE_NOZ"] == "1"
