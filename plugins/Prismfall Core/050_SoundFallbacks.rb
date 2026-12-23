@@ -49,7 +49,15 @@ module Prismfall
       "Anim/EchoedVoice"  => ["SE", "Anim/Uproar"],
       "Anim/MetalClaw"    => ["SE", "Anim/Slash"],
       "Anim/Hypnosis"     => ["SE", "Anim/Confuse"],
-      "Horse"             => ["SE", "Anim/Take Down"]
+      "Horse"             => ["SE", "Anim/Take Down"],
+      # 2026-12-23: the new story asks for these. A phone never rang, and Ilana's and Zekrom's thunder was silent
+      "Phone"             => ["SE", "Itemfinder"],
+      "Anim/Thunderbolt"  => ["SE", "Anim/Thunder9"],
+      "Anim/Thunder Wave" => ["SE", "Anim/Thunder4"],
+      "Anim/Psychic"      => ["SE", "Anim/Psych Up"],
+      "Anim/Blizzard"     => ["SE", "Anim/Ice8"],
+      "Weather/Hail"      => ["SE", "Anim/Ice1"],
+      "item_get"          => ["ME", "Item get"]
     }
     # asked-for BGS name => stock BGS (a loop), else nil to play nothing
     BGS = {

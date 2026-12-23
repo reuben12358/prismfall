@@ -167,7 +167,7 @@ def caves():
                  CH(["Let's spar.", "I'll leave you to it."],
                     [[IF('setBattleRule("canLose"); TrainerBattle.start(:BURGLAR, "Corvo")',
                          [N('Hooded Scout', "Hah! Sharp eyes, sharper leads. Maren's gonna want to meet you when you hit Mirefen."),
-                          N('Hooded Scout', "Take this Black Sludge—and flash this Smuggler's Pass at Nadir's backroom door in Act Two."),
+                          N('Hooded Scout', "Take this Black Sludge—and flash this Smuggler's Pass at Nadir's backroom door, if you ever get that far down."),
                           S('pbReceiveItem(:BLACKSLUDGE)'), S('pbReceiveItem(:SMUGGLERSPASS)'),
                           S('pfm_set(:sq17_maren_scout_done)')],
                          [N('Hooded Scout', "Too green for Nadir's tunnels yet. Come back when your team can hold the dark."), {'heal': True}])],  # Gemini, CH2_4_FILLER_LINES.md

@@ -197,7 +197,7 @@ def festival():
                 P('REID', 'serious', "Eighteen badges solo. Every bruise since the Ore-Bridge, carried on my own back."),
                 P('REID', 'angry', "Didn't need your pity on that bridge, and I don't need it under these lights. Fight me!"),
                 IF(fight(':RIVAL_REID, "Reid", 95'), [
-                    N('Narration', "Reid stares at the sunlit marble for a long second—then exhales his first real smile since Act II."),
+                    N('Narration', "Reid stares at the sunlit marble for a long second—then exhales his first real smile since Lumen."),
                     P('REID', 'happy', "...Heh. Still half a step faster than me."),
                     P('REID', 'serious', "Don't waste it, \\PN. Go beat Harlan—for both of us."),
                 ] + next_round(4)),

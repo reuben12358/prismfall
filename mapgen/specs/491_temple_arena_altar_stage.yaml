@@ -1480,7 +1480,7 @@ events:
             - '\pf[REID,angry]Reid: Didn''t need your pity on that bridge, and I don''t need it under these lights. Fight me!'
             - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_REID, "Reid", 95)
               then:
-              - 'Narration: Reid stares at the sunlit marble for a long second—then exhales his first real smile since Act II.'
+              - 'Narration: Reid stares at the sunlit marble for a long second—then exhales his first real smile since Lumen.'
               - '\pf[REID,happy]Reid: ...Heh. Still half a step faster than me.'
               - '\pf[REID,serious]Reid: Don''t waste it, \PN. Go beat Harlan—for both of us.'
               - {script: $player.heal_party}
@@ -1665,7 +1665,7 @@ events:
             - '\pf[REID,angry]Reid: Didn''t need your pity on that bridge, and I don''t need it under these lights. Fight me!'
             - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_REID, "Reid", 95)
               then:
-              - 'Narration: Reid stares at the sunlit marble for a long second—then exhales his first real smile since Act II.'
+              - 'Narration: Reid stares at the sunlit marble for a long second—then exhales his first real smile since Lumen.'
               - '\pf[REID,happy]Reid: ...Heh. Still half a step faster than me.'
               - '\pf[REID,serious]Reid: Don''t waste it, \PN. Go beat Harlan—for both of us.'
               - {script: $player.heal_party}
@@ -1850,7 +1850,7 @@ events:
             - '\pf[REID,angry]Reid: Didn''t need your pity on that bridge, and I don''t need it under these lights. Fight me!'
             - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_REID, "Reid", 95)
               then:
-              - 'Narration: Reid stares at the sunlit marble for a long second—then exhales his first real smile since Act II.'
+              - 'Narration: Reid stares at the sunlit marble for a long second—then exhales his first real smile since Lumen.'
               - '\pf[REID,happy]Reid: ...Heh. Still half a step faster than me.'
               - '\pf[REID,serious]Reid: Don''t waste it, \PN. Go beat Harlan—for both of us.'
               - {script: $player.heal_party}

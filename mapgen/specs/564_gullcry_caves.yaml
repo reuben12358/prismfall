@@ -302,7 +302,7 @@ events:
         - - if: setBattleRule("canLose"); TrainerBattle.start(:BURGLAR, "Corvo")
             then:
             - 'Hooded Scout: Hah! Sharp eyes, sharper leads. Maren''s gonna want to meet you when you hit Mirefen.'
-            - 'Hooded Scout: Take this Black Sludge—and flash this Smuggler''s Pass at Nadir''s backroom door in Act Two.'
+            - 'Hooded Scout: Take this Black Sludge—and flash this Smuggler''s Pass at Nadir''s backroom door, if you ever get that far down.'
             - {script: 'pbReceiveItem(:BLACKSLUDGE)'}
             - {script: 'pbReceiveItem(:SMUGGLERSPASS)'}
             - {script: 'pfm_set(:sq17_maren_scout_done)'}

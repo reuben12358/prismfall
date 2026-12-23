@@ -111,7 +111,7 @@ def arcade():
                                               'through the night!'),
                     S('pbReceiveItem(:LIGHTCLAY)'),
                     N('Arcade Floor Manager', 'Funny—that third Rotom kept staring at your Pokédex.'),
-                    N('Arcade Floor Manager', "Leave your number; if it won't settle by Act Three, I'll call with a Rotom Catalog!"),
+                    N('Arcade Floor Manager', "Leave your number. If it won't settle, I'll call you with a Rotom Catalog!"),
                     S('pfm_set(:sq18_arcade_rotom_done)'), S('$game_map.need_refresh = true')],
                    [N('Arcade Floor Manager', 'Those little plasma gremlins bolted out of the basement relays the minute the grid '
                                               'flickered!'),

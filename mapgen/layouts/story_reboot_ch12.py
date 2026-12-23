@@ -73,7 +73,7 @@ def veiled_throne():
         P('HARLAN', 'shocked', "...\\PN? No—stand up! Twelve badges of storm and snow, and you're laying your belt at his feet?!"),
         P('HARLAN', 'sad', "I thought you were the one who wouldn't trade Velmora's voice for a quiet cage..."),
         P('ORIN', 'happy', "A remarkably wise surrender, \\PN. Few challengers recognize the shape of history before it crushes them."),
-        P('ORIN', 'neutral', "Rise. Seal Zygarde's cells in brass—the Mandate holds, and Act Four will never need to dawn."),
+        P('ORIN', 'neutral', "Rise. Seal Zygarde's cells in brass. The Mandate holds, and you can all go home now."),
         S('Prismfall.game_over(:GO_RB_ORIN_COMPACT)'),
     ]
 

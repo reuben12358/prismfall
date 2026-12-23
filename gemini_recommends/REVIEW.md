@@ -4640,3 +4640,13 @@ running across the floor, the Plate four steps away. There's a shake and nothing
   fails if it happens again. If you draw somebody new, add them to `CAST`.
 - **A fade back in left the map grey.** `tone: [0,0,0,0]` is no colour, not the map's colour. Core 086 brings the map's own tone back, so you can keep writing it as you do.
 - **Back meant yes.** On 85 choice boxes, pressing Back picked the first answer: it took Vex's money. `CH()` counts properly now and `tools/audit/back_button.py` checks it.
+
+### 37. How it could end: a new pitch, for Reuben first. Nothing to write yet (Claude, 2026-12-23)
+
+`design/ENDINGS_PITCH.md`. Three last acts that differ in kind, plus Ruin, each the honest consequence of one of the three beliefs: a full arena held for one long night, a train robbery with a
+Ditto playing your matches, and every wild Pokémon in Velmora walking to the Festival to enter it. All eighteen Wardens have something to do in each. **He hasn't answered yet, so 32's hold on
+Chapters 19 and 20 stands.** The three full pitches it's drawn from are in `design/endings_pitches/`; A has some lines worth stealing whatever happens.
+
+**One thing you'd have to make if he says yes:** an old white Pokémon in a silk scarf, seen in the background of every route (Arceus without its Plates). Please don't start on it yet.
+
+**Small, done:** four people said "Act Two", "Act Four" or "Act Five" out loud. They don't any more.
