@@ -194,47 +194,295 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Sigrun plants herself before the White-Flame altar in iron silence, cloak whipping in the rising heat.'
+        - if: $game_player.y == 10
+          then:
+          - move:
+              who: player
+              route: [right]
+              wait: true
+        - {script: 'm = PBMoveRoute; dx = 19 - $game_player.x; dy = 14 - $game_player.y   # walk 19,14 8 y
+
+            across = [dx < 0 ? m::LEFT : m::RIGHT] * dx.abs
+
+            down = [dy < 0 ? m::UP : m::DOWN] * dy.abs
+
+            pbMoveRoute($game_player, down + across + [m::TURN_UP])'}
+        - {waitmove: true}
+        - {script: 'pbScrollMapTo(19, 11, 3)'}
+        - move:
+            who: RB Sigrun (White-Flame altar)
+            route: [through_on, down, down, right 3, turn_down]
+            wait: true
+        - tone: [34, 10, -22, 0, 30]
+        - {se: Anim/Wind1}
+        - {wait: 26}
         - '\pf[SIGRUN,angry]Sigrun: Sixteen stolen Plates wasn''t enough for you. Even a dragon knows when a hunter has lost their soul.'
-        - 'Narration: The canyon ignites around her in blinding amber light, forcing Sigrun back from the altar stone.'
         - {se: Anim/HyperBeam}
+        - {script: 'pfm_flash(255, 180, 80, 18, 230)'}
+        - {script: 'pfm_shake(6, 10, 24)'}
+        - move:
+            who: RB Sigrun (White-Flame altar)
+            route:
+            - dir_fix_on
+            - jump: [-2, 0]
+            - dir_fix_off
+            - graphic: [kneel_SIGRUN, 0, 6, 0]
+            wait: true
+        - {se: Anim/Slam}
         - {wait: 10}
+        - {script: 'pfm_shake(4, 9, 34)'}
+        - {script: 'pfm_flash(255, 240, 205, 16, 220)'}
+        - tone: [80, 66, 40, 0, 14]
+        - move:
+            who: RB Reshiram (White-Flame altar)
+            route:
+            - through_on
+            - {opacity: 90}
+            - down
+            - {opacity: 180}
+            - down
+            - {opacity: 255}
+            wait: true
+        - {se: Cries/RESHIRAM}
+        - {wait: 14}
+        - {script: 'pfm_shake(5, 10, 40)'}
+        - {se: Anim/Fire5}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - 'Narration: RESHIRAM unfurls snow-white wings over the Draco Plate, its scorching white fire turned squarely on you!'
         - {script: 'Prismfall::StageTableau.hide'}
+        - {se: Cries/RESHIRAM}
+        - move:
+            who: RB Reshiram (White-Flame altar)
+            route:
+            - {speed: 5}
+            - down
+            wait: true
+        - {script: 'pfm_flash(255, 245, 225, 10, 210)'}
+        - {script: 'pfm_shake(6, 11, 12)'}
+        - {wait: 8}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
-          - 'Narration: Reshiram''s golden flame splinters into drifting ash. You pry the final Draco Plate from the stone.'
-          - 'Narration: Far below Wyrmscar''s rim, smoke climbs off the burning Glass Dunes. You don''t even glance down.'
-          - 'Narration: All seventeen Plates hang heavy at your side. The Pilgrim Pass is open.'
+          - tone: [-10, -16, -20, 90, 24]
+          - {se: Anim/Fire1}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - through_on
+              - {opacity: 150}
+              - wait 3
+              - {opacity: 210}
+              wait: true
+          - {wait: 3}
+          - {se: Anim/Fire1}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - through_on
+              - {opacity: 90}
+              - wait 3
+              - {opacity: 160}
+              wait: true
+          - {wait: 3}
+          - {se: Anim/Fire1}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - through_on
+              - {opacity: 50}
+              - wait 3
+              - {opacity: 0}
+              wait: true
+          - {wait: 3}
+          - {wait: 16}
+          - move:
+              who: player
+              route: [through_on, left, up 4, turn_right, through_off]
+              wait: true
+          - {wait: 8}
+          - {se: Rock Smash}
+          - {script: 'pfm_shake(3, 9, 8)'}
+          - move:
+              who: RB Draco Plate (White-Flame altar)
+              route:
+              - through_on
+              - dir_fix_on
+              - jump: [0, 0]
+              - wait 4
+              - jump: [-1, 0]
+              - {opacity: 0}
+              wait: true
+          - {se: Mining item get}
+          - tone: [-46, -44, -34, 110, 30]
+          - {wait: 30}
+          - move:
+              who: RB Sigrun (White-Flame altar)
+              route: [turn_right]
+              wait: true
+          - '\pf[SIGRUN,sad]Sigrun: My father''s down on those dunes. They''re on fire. ...You''re not even going to look.'
+          - move:
+              who: player
+              route: [through_on, down 4, through_off]
+              wait: true
+          - '\pf[SIGRUN,neutral]Sigrun: That''s all seventeen, then. The Pilgrim Pass is open. I told them to stand aside. I''d like some of them to live.'
+          - move:
+              who: player
+              route: [right, down, down, down]
+              wait: true
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
           - var: [RB_CH18_STEP, 4]
           - var: [STORY_CHAPTER, 19]
+          - tone: [0, 0, 0, 0, 18]
+          - {wait: 18}
         else:
-        - 'Narration: Amber heat shimmers off the vitrified canyon walls where the indigo-gold Draco Plate hums beneath ash.'
+        - if: $game_player.y == 10
+          then:
+          - move:
+              who: player
+              route: [right]
+              wait: true
+        - {script: 'm = PBMoveRoute; dx = 19 - $game_player.x; dy = 13 - $game_player.y   # walk 19,13 8 y
+
+            across = [dx < 0 ? m::LEFT : m::RIGHT] * dx.abs
+
+            down = [dy < 0 ? m::UP : m::DOWN] * dy.abs
+
+            pbMoveRoute($game_player, down + across + [m::TURN_UP])'}
+        - {waitmove: true}
+        - {script: 'pbScrollMapTo(19, 11, 3)'}
+        - tone: [40, 18, -22, 0, 24]
+        - {se: Anim/Saint7}
+        - anim: [RB Draco Plate (White-Flame altar), 7]
+        - {wait: 20}
+        - move:
+            who: RB Sigrun (White-Flame altar)
+            route: [down, right, turn_up]
+            wait: true
         - '\pf[SIGRUN,serious]Sigrun: Ancient Ashkaar lords swore their oaths on this stone, \PN—because the White Flame burns every lie away.'
         - '\pf[SIGRUN,neutral]Sigrun: My father Hrothgar marched down onto those dunes thinking steel alone makes a king. Let''s wake an older judge.'
         - {se: Anim/HyperBeam}
         - {wait: 10}
+        - {script: 'pfm_shake(4, 9, 34)'}
+        - {script: 'pfm_flash(255, 240, 205, 16, 220)'}
+        - tone: [80, 66, 40, 0, 14]
+        - move:
+            who: RB Reshiram (White-Flame altar)
+            route:
+            - through_on
+            - {opacity: 90}
+            - down
+            - {opacity: 180}
+            - down
+            - {opacity: 255}
+            wait: true
+        - {se: Cries/RESHIRAM}
+        - {wait: 14}
+        - {script: 'pfm_shake(5, 10, 40)'}
+        - {se: Anim/Fire5}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - 'Narration: Above the glowing Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!'
-        - 'Narration: The canyon roars like a waking furnace—blinding, pure, and fierce enough to turn the ash-clouds silver.'
         - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!'
         - '\pf[SIGRUN,serious]Sigrun: Stand your ground, Challenger! Answer the White Flame with everything you carried here!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
-          - 'Narration: The golden blaze settles into a warm halo. Reshiram lowers its radiant crest before you in solemn respect.'
+          - tone: [44, 26, -8, 0, 30]
+          - {wait: 30}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 5}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 11}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 16}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 19}
+              - wait 2
+              wait: true
+          - {wait: 24}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 14}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 7}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 0}
+              - wait 2
+              wait: true
           - '\pf[SIGRUN,happy]Sigrun: ...Not a single step back. Even my father would''ve dropped his lance watching that.'
+          - move:
+              who: RB Sigrun (White-Flame altar)
+              route: [turn_right]
+              wait: true
           - '\pf[SIGRUN,serious]Sigrun: Climb aboard, \PN! Reshiram''s wings can carry us straight south over Ossaria''s war-front!'
-          - 'Narration: Reshiram spreads its luminous wings and rockets out of Wyrmscar into the storm-lit sky.'
+          - move:
+              who: RB Sigrun (White-Flame altar)
+              route:
+              - through_on
+              - up
+              - up
+              - right
+              - {se: Player jump}
+              - jump: [1, -1]
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: player
+              route:
+              - through_on
+              - left
+              - up
+              - up
+              - up
+              - {se: Player jump}
+              - jump: [1, -1]
+              - through_off
+              wait: true
+          - {transparent: 0}
+          - {wait: 8}
+          - {se: Cries/RESHIRAM}
+          - {wait: 16}
+          - {script: 'pfm_shake(4, 9, 16)'}
+          - {se: Anim/Whirlwind}
+          - {script: 'pfm_flash(255, 250, 235, 12, 180)'}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - turn_up
+              - {speed: 4}
+              - up
+              - up
+              - {speed: 5}
+              - up 8
+              - {opacity: 0}
+              wait: true
+          - {se: Fly}
           - var: [RB_CH18_STEP, 2]
-          - tone: [-255, -255, -255, 0, 18]
-          - {wait: 18}
+          - {script: pfm_fade_out(18)}
+          - {transparent: 1}
           - {script: 'pfm_card(:PF_RB_TESSA_FRONT_CARD, "SIDE STORY — THE GLASS DUNES FRONT", "TESSA")'}
           - {script: pf_interlude_start(10)}
           - transfer: {map: 920, x: 20, y: 24, dir: up}
-          - tone: [0, 0, 0, 0, 18]
-          - {wait: 18}
     trigger: action
     move: fixed
     graphic: {sprite: SIGRUN, dir: down}
@@ -259,47 +507,295 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Sigrun plants herself before the White-Flame altar in iron silence, cloak whipping in the rising heat.'
+        - if: $game_player.y == 10
+          then:
+          - move:
+              who: player
+              route: [right]
+              wait: true
+        - {script: 'm = PBMoveRoute; dx = 19 - $game_player.x; dy = 14 - $game_player.y   # walk 19,14 8 y
+
+            across = [dx < 0 ? m::LEFT : m::RIGHT] * dx.abs
+
+            down = [dy < 0 ? m::UP : m::DOWN] * dy.abs
+
+            pbMoveRoute($game_player, down + across + [m::TURN_UP])'}
+        - {waitmove: true}
+        - {script: 'pbScrollMapTo(19, 11, 3)'}
+        - move:
+            who: RB Sigrun (White-Flame altar)
+            route: [through_on, down, down, right 3, turn_down]
+            wait: true
+        - tone: [34, 10, -22, 0, 30]
+        - {se: Anim/Wind1}
+        - {wait: 26}
         - '\pf[SIGRUN,angry]Sigrun: Sixteen stolen Plates wasn''t enough for you. Even a dragon knows when a hunter has lost their soul.'
-        - 'Narration: The canyon ignites around her in blinding amber light, forcing Sigrun back from the altar stone.'
         - {se: Anim/HyperBeam}
+        - {script: 'pfm_flash(255, 180, 80, 18, 230)'}
+        - {script: 'pfm_shake(6, 10, 24)'}
+        - move:
+            who: RB Sigrun (White-Flame altar)
+            route:
+            - dir_fix_on
+            - jump: [-2, 0]
+            - dir_fix_off
+            - graphic: [kneel_SIGRUN, 0, 6, 0]
+            wait: true
+        - {se: Anim/Slam}
         - {wait: 10}
+        - {script: 'pfm_shake(4, 9, 34)'}
+        - {script: 'pfm_flash(255, 240, 205, 16, 220)'}
+        - tone: [80, 66, 40, 0, 14]
+        - move:
+            who: RB Reshiram (White-Flame altar)
+            route:
+            - through_on
+            - {opacity: 90}
+            - down
+            - {opacity: 180}
+            - down
+            - {opacity: 255}
+            wait: true
+        - {se: Cries/RESHIRAM}
+        - {wait: 14}
+        - {script: 'pfm_shake(5, 10, 40)'}
+        - {se: Anim/Fire5}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - 'Narration: RESHIRAM unfurls snow-white wings over the Draco Plate, its scorching white fire turned squarely on you!'
         - {script: 'Prismfall::StageTableau.hide'}
+        - {se: Cries/RESHIRAM}
+        - move:
+            who: RB Reshiram (White-Flame altar)
+            route:
+            - {speed: 5}
+            - down
+            wait: true
+        - {script: 'pfm_flash(255, 245, 225, 10, 210)'}
+        - {script: 'pfm_shake(6, 11, 12)'}
+        - {wait: 8}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
-          - 'Narration: Reshiram''s golden flame splinters into drifting ash. You pry the final Draco Plate from the stone.'
-          - 'Narration: Far below Wyrmscar''s rim, smoke climbs off the burning Glass Dunes. You don''t even glance down.'
-          - 'Narration: All seventeen Plates hang heavy at your side. The Pilgrim Pass is open.'
+          - tone: [-10, -16, -20, 90, 24]
+          - {se: Anim/Fire1}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - through_on
+              - {opacity: 150}
+              - wait 3
+              - {opacity: 210}
+              wait: true
+          - {wait: 3}
+          - {se: Anim/Fire1}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - through_on
+              - {opacity: 90}
+              - wait 3
+              - {opacity: 160}
+              wait: true
+          - {wait: 3}
+          - {se: Anim/Fire1}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - through_on
+              - {opacity: 50}
+              - wait 3
+              - {opacity: 0}
+              wait: true
+          - {wait: 3}
+          - {wait: 16}
+          - move:
+              who: player
+              route: [through_on, left, up 4, turn_right, through_off]
+              wait: true
+          - {wait: 8}
+          - {se: Rock Smash}
+          - {script: 'pfm_shake(3, 9, 8)'}
+          - move:
+              who: RB Draco Plate (White-Flame altar)
+              route:
+              - through_on
+              - dir_fix_on
+              - jump: [0, 0]
+              - wait 4
+              - jump: [-1, 0]
+              - {opacity: 0}
+              wait: true
+          - {se: Mining item get}
+          - tone: [-46, -44, -34, 110, 30]
+          - {wait: 30}
+          - move:
+              who: RB Sigrun (White-Flame altar)
+              route: [turn_right]
+              wait: true
+          - '\pf[SIGRUN,sad]Sigrun: My father''s down on those dunes. They''re on fire. ...You''re not even going to look.'
+          - move:
+              who: player
+              route: [through_on, down 4, through_off]
+              wait: true
+          - '\pf[SIGRUN,neutral]Sigrun: That''s all seventeen, then. The Pilgrim Pass is open. I told them to stand aside. I''d like some of them to live.'
+          - move:
+              who: player
+              route: [right, down, down, down]
+              wait: true
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
           - var: [RB_CH18_STEP, 4]
           - var: [STORY_CHAPTER, 19]
+          - tone: [0, 0, 0, 0, 18]
+          - {wait: 18}
         else:
-        - 'Narration: Amber heat shimmers off the vitrified canyon walls where the indigo-gold Draco Plate hums beneath ash.'
+        - if: $game_player.y == 10
+          then:
+          - move:
+              who: player
+              route: [right]
+              wait: true
+        - {script: 'm = PBMoveRoute; dx = 19 - $game_player.x; dy = 13 - $game_player.y   # walk 19,13 8 y
+
+            across = [dx < 0 ? m::LEFT : m::RIGHT] * dx.abs
+
+            down = [dy < 0 ? m::UP : m::DOWN] * dy.abs
+
+            pbMoveRoute($game_player, down + across + [m::TURN_UP])'}
+        - {waitmove: true}
+        - {script: 'pbScrollMapTo(19, 11, 3)'}
+        - tone: [40, 18, -22, 0, 24]
+        - {se: Anim/Saint7}
+        - anim: [RB Draco Plate (White-Flame altar), 7]
+        - {wait: 20}
+        - move:
+            who: RB Sigrun (White-Flame altar)
+            route: [down, right, turn_up]
+            wait: true
         - '\pf[SIGRUN,serious]Sigrun: Ancient Ashkaar lords swore their oaths on this stone, \PN—because the White Flame burns every lie away.'
         - '\pf[SIGRUN,neutral]Sigrun: My father Hrothgar marched down onto those dunes thinking steel alone makes a king. Let''s wake an older judge.'
         - {se: Anim/HyperBeam}
         - {wait: 10}
+        - {script: 'pfm_shake(4, 9, 34)'}
+        - {script: 'pfm_flash(255, 240, 205, 16, 220)'}
+        - tone: [80, 66, 40, 0, 14]
+        - move:
+            who: RB Reshiram (White-Flame altar)
+            route:
+            - through_on
+            - {opacity: 90}
+            - down
+            - {opacity: 180}
+            - down
+            - {opacity: 255}
+            wait: true
+        - {se: Cries/RESHIRAM}
+        - {wait: 14}
+        - {script: 'pfm_shake(5, 10, 40)'}
+        - {se: Anim/Fire5}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - 'Narration: Above the glowing Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!'
-        - 'Narration: The canyon roars like a waking furnace—blinding, pure, and fierce enough to turn the ash-clouds silver.'
         - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!'
         - '\pf[SIGRUN,serious]Sigrun: Stand your ground, Challenger! Answer the White Flame with everything you carried here!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
-          - 'Narration: The golden blaze settles into a warm halo. Reshiram lowers its radiant crest before you in solemn respect.'
+          - tone: [44, 26, -8, 0, 30]
+          - {wait: 30}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 5}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 11}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 16}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 19}
+              - wait 2
+              wait: true
+          - {wait: 24}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 14}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 7}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 0}
+              - wait 2
+              wait: true
           - '\pf[SIGRUN,happy]Sigrun: ...Not a single step back. Even my father would''ve dropped his lance watching that.'
+          - move:
+              who: RB Sigrun (White-Flame altar)
+              route: [turn_right]
+              wait: true
           - '\pf[SIGRUN,serious]Sigrun: Climb aboard, \PN! Reshiram''s wings can carry us straight south over Ossaria''s war-front!'
-          - 'Narration: Reshiram spreads its luminous wings and rockets out of Wyrmscar into the storm-lit sky.'
+          - move:
+              who: RB Sigrun (White-Flame altar)
+              route:
+              - through_on
+              - up
+              - up
+              - right
+              - {se: Player jump}
+              - jump: [1, -1]
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: player
+              route:
+              - through_on
+              - left
+              - up
+              - up
+              - up
+              - {se: Player jump}
+              - jump: [1, -1]
+              - through_off
+              wait: true
+          - {transparent: 0}
+          - {wait: 8}
+          - {se: Cries/RESHIRAM}
+          - {wait: 16}
+          - {script: 'pfm_shake(4, 9, 16)'}
+          - {se: Anim/Whirlwind}
+          - {script: 'pfm_flash(255, 250, 235, 12, 180)'}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - turn_up
+              - {speed: 4}
+              - up
+              - up
+              - {speed: 5}
+              - up 8
+              - {opacity: 0}
+              wait: true
+          - {se: Fly}
           - var: [RB_CH18_STEP, 2]
-          - tone: [-255, -255, -255, 0, 18]
-          - {wait: 18}
+          - {script: pfm_fade_out(18)}
+          - {transparent: 1}
           - {script: 'pfm_card(:PF_RB_TESSA_FRONT_CARD, "SIDE STORY — THE GLASS DUNES FRONT", "TESSA")'}
           - {script: pf_interlude_start(10)}
           - transfer: {map: 920, x: 20, y: 24, dir: up}
-          - tone: [0, 0, 0, 0, 18]
-          - {wait: 18}
     trigger: touch
     move: fixed
     cond:
@@ -325,47 +821,295 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Sigrun plants herself before the White-Flame altar in iron silence, cloak whipping in the rising heat.'
+        - if: $game_player.y == 10
+          then:
+          - move:
+              who: player
+              route: [right]
+              wait: true
+        - {script: 'm = PBMoveRoute; dx = 19 - $game_player.x; dy = 14 - $game_player.y   # walk 19,14 8 y
+
+            across = [dx < 0 ? m::LEFT : m::RIGHT] * dx.abs
+
+            down = [dy < 0 ? m::UP : m::DOWN] * dy.abs
+
+            pbMoveRoute($game_player, down + across + [m::TURN_UP])'}
+        - {waitmove: true}
+        - {script: 'pbScrollMapTo(19, 11, 3)'}
+        - move:
+            who: RB Sigrun (White-Flame altar)
+            route: [through_on, down, down, right 3, turn_down]
+            wait: true
+        - tone: [34, 10, -22, 0, 30]
+        - {se: Anim/Wind1}
+        - {wait: 26}
         - '\pf[SIGRUN,angry]Sigrun: Sixteen stolen Plates wasn''t enough for you. Even a dragon knows when a hunter has lost their soul.'
-        - 'Narration: The canyon ignites around her in blinding amber light, forcing Sigrun back from the altar stone.'
         - {se: Anim/HyperBeam}
+        - {script: 'pfm_flash(255, 180, 80, 18, 230)'}
+        - {script: 'pfm_shake(6, 10, 24)'}
+        - move:
+            who: RB Sigrun (White-Flame altar)
+            route:
+            - dir_fix_on
+            - jump: [-2, 0]
+            - dir_fix_off
+            - graphic: [kneel_SIGRUN, 0, 6, 0]
+            wait: true
+        - {se: Anim/Slam}
         - {wait: 10}
+        - {script: 'pfm_shake(4, 9, 34)'}
+        - {script: 'pfm_flash(255, 240, 205, 16, 220)'}
+        - tone: [80, 66, 40, 0, 14]
+        - move:
+            who: RB Reshiram (White-Flame altar)
+            route:
+            - through_on
+            - {opacity: 90}
+            - down
+            - {opacity: 180}
+            - down
+            - {opacity: 255}
+            wait: true
+        - {se: Cries/RESHIRAM}
+        - {wait: 14}
+        - {script: 'pfm_shake(5, 10, 40)'}
+        - {se: Anim/Fire5}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - 'Narration: RESHIRAM unfurls snow-white wings over the Draco Plate, its scorching white fire turned squarely on you!'
         - {script: 'Prismfall::StageTableau.hide'}
+        - {se: Cries/RESHIRAM}
+        - move:
+            who: RB Reshiram (White-Flame altar)
+            route:
+            - {speed: 5}
+            - down
+            wait: true
+        - {script: 'pfm_flash(255, 245, 225, 10, 210)'}
+        - {script: 'pfm_shake(6, 11, 12)'}
+        - {wait: 8}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
-          - 'Narration: Reshiram''s golden flame splinters into drifting ash. You pry the final Draco Plate from the stone.'
-          - 'Narration: Far below Wyrmscar''s rim, smoke climbs off the burning Glass Dunes. You don''t even glance down.'
-          - 'Narration: All seventeen Plates hang heavy at your side. The Pilgrim Pass is open.'
+          - tone: [-10, -16, -20, 90, 24]
+          - {se: Anim/Fire1}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - through_on
+              - {opacity: 150}
+              - wait 3
+              - {opacity: 210}
+              wait: true
+          - {wait: 3}
+          - {se: Anim/Fire1}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - through_on
+              - {opacity: 90}
+              - wait 3
+              - {opacity: 160}
+              wait: true
+          - {wait: 3}
+          - {se: Anim/Fire1}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - through_on
+              - {opacity: 50}
+              - wait 3
+              - {opacity: 0}
+              wait: true
+          - {wait: 3}
+          - {wait: 16}
+          - move:
+              who: player
+              route: [through_on, left, up 4, turn_right, through_off]
+              wait: true
+          - {wait: 8}
+          - {se: Rock Smash}
+          - {script: 'pfm_shake(3, 9, 8)'}
+          - move:
+              who: RB Draco Plate (White-Flame altar)
+              route:
+              - through_on
+              - dir_fix_on
+              - jump: [0, 0]
+              - wait 4
+              - jump: [-1, 0]
+              - {opacity: 0}
+              wait: true
+          - {se: Mining item get}
+          - tone: [-46, -44, -34, 110, 30]
+          - {wait: 30}
+          - move:
+              who: RB Sigrun (White-Flame altar)
+              route: [turn_right]
+              wait: true
+          - '\pf[SIGRUN,sad]Sigrun: My father''s down on those dunes. They''re on fire. ...You''re not even going to look.'
+          - move:
+              who: player
+              route: [through_on, down 4, through_off]
+              wait: true
+          - '\pf[SIGRUN,neutral]Sigrun: That''s all seventeen, then. The Pilgrim Pass is open. I told them to stand aside. I''d like some of them to live.'
+          - move:
+              who: player
+              route: [right, down, down, down]
+              wait: true
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
           - var: [RB_CH18_STEP, 4]
           - var: [STORY_CHAPTER, 19]
+          - tone: [0, 0, 0, 0, 18]
+          - {wait: 18}
         else:
-        - 'Narration: Amber heat shimmers off the vitrified canyon walls where the indigo-gold Draco Plate hums beneath ash.'
+        - if: $game_player.y == 10
+          then:
+          - move:
+              who: player
+              route: [right]
+              wait: true
+        - {script: 'm = PBMoveRoute; dx = 19 - $game_player.x; dy = 13 - $game_player.y   # walk 19,13 8 y
+
+            across = [dx < 0 ? m::LEFT : m::RIGHT] * dx.abs
+
+            down = [dy < 0 ? m::UP : m::DOWN] * dy.abs
+
+            pbMoveRoute($game_player, down + across + [m::TURN_UP])'}
+        - {waitmove: true}
+        - {script: 'pbScrollMapTo(19, 11, 3)'}
+        - tone: [40, 18, -22, 0, 24]
+        - {se: Anim/Saint7}
+        - anim: [RB Draco Plate (White-Flame altar), 7]
+        - {wait: 20}
+        - move:
+            who: RB Sigrun (White-Flame altar)
+            route: [down, right, turn_up]
+            wait: true
         - '\pf[SIGRUN,serious]Sigrun: Ancient Ashkaar lords swore their oaths on this stone, \PN—because the White Flame burns every lie away.'
         - '\pf[SIGRUN,neutral]Sigrun: My father Hrothgar marched down onto those dunes thinking steel alone makes a king. Let''s wake an older judge.'
         - {se: Anim/HyperBeam}
         - {wait: 10}
+        - {script: 'pfm_shake(4, 9, 34)'}
+        - {script: 'pfm_flash(255, 240, 205, 16, 220)'}
+        - tone: [80, 66, 40, 0, 14]
+        - move:
+            who: RB Reshiram (White-Flame altar)
+            route:
+            - through_on
+            - {opacity: 90}
+            - down
+            - {opacity: 180}
+            - down
+            - {opacity: 255}
+            wait: true
+        - {se: Cries/RESHIRAM}
+        - {wait: 14}
+        - {script: 'pfm_shake(5, 10, 40)'}
+        - {se: Anim/Fire5}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - 'Narration: Above the glowing Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!'
-        - 'Narration: The canyon roars like a waking furnace—blinding, pure, and fierce enough to turn the ash-clouds silver.'
         - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!'
         - '\pf[SIGRUN,serious]Sigrun: Stand your ground, Challenger! Answer the White Flame with everything you carried here!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
-          - 'Narration: The golden blaze settles into a warm halo. Reshiram lowers its radiant crest before you in solemn respect.'
+          - tone: [44, 26, -8, 0, 30]
+          - {wait: 30}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 5}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 11}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 16}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 19}
+              - wait 2
+              wait: true
+          - {wait: 24}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 14}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 7}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 0}
+              - wait 2
+              wait: true
           - '\pf[SIGRUN,happy]Sigrun: ...Not a single step back. Even my father would''ve dropped his lance watching that.'
+          - move:
+              who: RB Sigrun (White-Flame altar)
+              route: [turn_right]
+              wait: true
           - '\pf[SIGRUN,serious]Sigrun: Climb aboard, \PN! Reshiram''s wings can carry us straight south over Ossaria''s war-front!'
-          - 'Narration: Reshiram spreads its luminous wings and rockets out of Wyrmscar into the storm-lit sky.'
+          - move:
+              who: RB Sigrun (White-Flame altar)
+              route:
+              - through_on
+              - up
+              - up
+              - right
+              - {se: Player jump}
+              - jump: [1, -1]
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: player
+              route:
+              - through_on
+              - left
+              - up
+              - up
+              - up
+              - {se: Player jump}
+              - jump: [1, -1]
+              - through_off
+              wait: true
+          - {transparent: 0}
+          - {wait: 8}
+          - {se: Cries/RESHIRAM}
+          - {wait: 16}
+          - {script: 'pfm_shake(4, 9, 16)'}
+          - {se: Anim/Whirlwind}
+          - {script: 'pfm_flash(255, 250, 235, 12, 180)'}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - turn_up
+              - {speed: 4}
+              - up
+              - up
+              - {speed: 5}
+              - up 8
+              - {opacity: 0}
+              wait: true
+          - {se: Fly}
           - var: [RB_CH18_STEP, 2]
-          - tone: [-255, -255, -255, 0, 18]
-          - {wait: 18}
+          - {script: pfm_fade_out(18)}
+          - {transparent: 1}
           - {script: 'pfm_card(:PF_RB_TESSA_FRONT_CARD, "SIDE STORY — THE GLASS DUNES FRONT", "TESSA")'}
           - {script: pf_interlude_start(10)}
           - transfer: {map: 920, x: 20, y: 24, dir: up}
-          - tone: [0, 0, 0, 0, 18]
-          - {wait: 18}
     trigger: touch
     move: fixed
     cond:
@@ -391,47 +1135,295 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Sigrun plants herself before the White-Flame altar in iron silence, cloak whipping in the rising heat.'
+        - if: $game_player.y == 10
+          then:
+          - move:
+              who: player
+              route: [right]
+              wait: true
+        - {script: 'm = PBMoveRoute; dx = 19 - $game_player.x; dy = 14 - $game_player.y   # walk 19,14 8 y
+
+            across = [dx < 0 ? m::LEFT : m::RIGHT] * dx.abs
+
+            down = [dy < 0 ? m::UP : m::DOWN] * dy.abs
+
+            pbMoveRoute($game_player, down + across + [m::TURN_UP])'}
+        - {waitmove: true}
+        - {script: 'pbScrollMapTo(19, 11, 3)'}
+        - move:
+            who: RB Sigrun (White-Flame altar)
+            route: [through_on, down, down, right 3, turn_down]
+            wait: true
+        - tone: [34, 10, -22, 0, 30]
+        - {se: Anim/Wind1}
+        - {wait: 26}
         - '\pf[SIGRUN,angry]Sigrun: Sixteen stolen Plates wasn''t enough for you. Even a dragon knows when a hunter has lost their soul.'
-        - 'Narration: The canyon ignites around her in blinding amber light, forcing Sigrun back from the altar stone.'
         - {se: Anim/HyperBeam}
+        - {script: 'pfm_flash(255, 180, 80, 18, 230)'}
+        - {script: 'pfm_shake(6, 10, 24)'}
+        - move:
+            who: RB Sigrun (White-Flame altar)
+            route:
+            - dir_fix_on
+            - jump: [-2, 0]
+            - dir_fix_off
+            - graphic: [kneel_SIGRUN, 0, 6, 0]
+            wait: true
+        - {se: Anim/Slam}
         - {wait: 10}
+        - {script: 'pfm_shake(4, 9, 34)'}
+        - {script: 'pfm_flash(255, 240, 205, 16, 220)'}
+        - tone: [80, 66, 40, 0, 14]
+        - move:
+            who: RB Reshiram (White-Flame altar)
+            route:
+            - through_on
+            - {opacity: 90}
+            - down
+            - {opacity: 180}
+            - down
+            - {opacity: 255}
+            wait: true
+        - {se: Cries/RESHIRAM}
+        - {wait: 14}
+        - {script: 'pfm_shake(5, 10, 40)'}
+        - {se: Anim/Fire5}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - 'Narration: RESHIRAM unfurls snow-white wings over the Draco Plate, its scorching white fire turned squarely on you!'
         - {script: 'Prismfall::StageTableau.hide'}
+        - {se: Cries/RESHIRAM}
+        - move:
+            who: RB Reshiram (White-Flame altar)
+            route:
+            - {speed: 5}
+            - down
+            wait: true
+        - {script: 'pfm_flash(255, 245, 225, 10, 210)'}
+        - {script: 'pfm_shake(6, 11, 12)'}
+        - {wait: 8}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
-          - 'Narration: Reshiram''s golden flame splinters into drifting ash. You pry the final Draco Plate from the stone.'
-          - 'Narration: Far below Wyrmscar''s rim, smoke climbs off the burning Glass Dunes. You don''t even glance down.'
-          - 'Narration: All seventeen Plates hang heavy at your side. The Pilgrim Pass is open.'
+          - tone: [-10, -16, -20, 90, 24]
+          - {se: Anim/Fire1}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - through_on
+              - {opacity: 150}
+              - wait 3
+              - {opacity: 210}
+              wait: true
+          - {wait: 3}
+          - {se: Anim/Fire1}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - through_on
+              - {opacity: 90}
+              - wait 3
+              - {opacity: 160}
+              wait: true
+          - {wait: 3}
+          - {se: Anim/Fire1}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - through_on
+              - {opacity: 50}
+              - wait 3
+              - {opacity: 0}
+              wait: true
+          - {wait: 3}
+          - {wait: 16}
+          - move:
+              who: player
+              route: [through_on, left, up 4, turn_right, through_off]
+              wait: true
+          - {wait: 8}
+          - {se: Rock Smash}
+          - {script: 'pfm_shake(3, 9, 8)'}
+          - move:
+              who: RB Draco Plate (White-Flame altar)
+              route:
+              - through_on
+              - dir_fix_on
+              - jump: [0, 0]
+              - wait 4
+              - jump: [-1, 0]
+              - {opacity: 0}
+              wait: true
+          - {se: Mining item get}
+          - tone: [-46, -44, -34, 110, 30]
+          - {wait: 30}
+          - move:
+              who: RB Sigrun (White-Flame altar)
+              route: [turn_right]
+              wait: true
+          - '\pf[SIGRUN,sad]Sigrun: My father''s down on those dunes. They''re on fire. ...You''re not even going to look.'
+          - move:
+              who: player
+              route: [through_on, down 4, through_off]
+              wait: true
+          - '\pf[SIGRUN,neutral]Sigrun: That''s all seventeen, then. The Pilgrim Pass is open. I told them to stand aside. I''d like some of them to live.'
+          - move:
+              who: player
+              route: [right, down, down, down]
+              wait: true
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
           - var: [RB_CH18_STEP, 4]
           - var: [STORY_CHAPTER, 19]
+          - tone: [0, 0, 0, 0, 18]
+          - {wait: 18}
         else:
-        - 'Narration: Amber heat shimmers off the vitrified canyon walls where the indigo-gold Draco Plate hums beneath ash.'
+        - if: $game_player.y == 10
+          then:
+          - move:
+              who: player
+              route: [right]
+              wait: true
+        - {script: 'm = PBMoveRoute; dx = 19 - $game_player.x; dy = 13 - $game_player.y   # walk 19,13 8 y
+
+            across = [dx < 0 ? m::LEFT : m::RIGHT] * dx.abs
+
+            down = [dy < 0 ? m::UP : m::DOWN] * dy.abs
+
+            pbMoveRoute($game_player, down + across + [m::TURN_UP])'}
+        - {waitmove: true}
+        - {script: 'pbScrollMapTo(19, 11, 3)'}
+        - tone: [40, 18, -22, 0, 24]
+        - {se: Anim/Saint7}
+        - anim: [RB Draco Plate (White-Flame altar), 7]
+        - {wait: 20}
+        - move:
+            who: RB Sigrun (White-Flame altar)
+            route: [down, right, turn_up]
+            wait: true
         - '\pf[SIGRUN,serious]Sigrun: Ancient Ashkaar lords swore their oaths on this stone, \PN—because the White Flame burns every lie away.'
         - '\pf[SIGRUN,neutral]Sigrun: My father Hrothgar marched down onto those dunes thinking steel alone makes a king. Let''s wake an older judge.'
         - {se: Anim/HyperBeam}
         - {wait: 10}
+        - {script: 'pfm_shake(4, 9, 34)'}
+        - {script: 'pfm_flash(255, 240, 205, 16, 220)'}
+        - tone: [80, 66, 40, 0, 14]
+        - move:
+            who: RB Reshiram (White-Flame altar)
+            route:
+            - through_on
+            - {opacity: 90}
+            - down
+            - {opacity: 180}
+            - down
+            - {opacity: 255}
+            wait: true
+        - {se: Cries/RESHIRAM}
+        - {wait: 14}
+        - {script: 'pfm_shake(5, 10, 40)'}
+        - {se: Anim/Fire5}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - 'Narration: Above the glowing Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!'
-        - 'Narration: The canyon roars like a waking furnace—blinding, pure, and fierce enough to turn the ash-clouds silver.'
         - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!'
         - '\pf[SIGRUN,serious]Sigrun: Stand your ground, Challenger! Answer the White Flame with everything you carried here!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
-          - 'Narration: The golden blaze settles into a warm halo. Reshiram lowers its radiant crest before you in solemn respect.'
+          - tone: [44, 26, -8, 0, 30]
+          - {wait: 30}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 5}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 11}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 16}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 19}
+              - wait 2
+              wait: true
+          - {wait: 24}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 14}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 7}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 0}
+              - wait 2
+              wait: true
           - '\pf[SIGRUN,happy]Sigrun: ...Not a single step back. Even my father would''ve dropped his lance watching that.'
+          - move:
+              who: RB Sigrun (White-Flame altar)
+              route: [turn_right]
+              wait: true
           - '\pf[SIGRUN,serious]Sigrun: Climb aboard, \PN! Reshiram''s wings can carry us straight south over Ossaria''s war-front!'
-          - 'Narration: Reshiram spreads its luminous wings and rockets out of Wyrmscar into the storm-lit sky.'
+          - move:
+              who: RB Sigrun (White-Flame altar)
+              route:
+              - through_on
+              - up
+              - up
+              - right
+              - {se: Player jump}
+              - jump: [1, -1]
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: player
+              route:
+              - through_on
+              - left
+              - up
+              - up
+              - up
+              - {se: Player jump}
+              - jump: [1, -1]
+              - through_off
+              wait: true
+          - {transparent: 0}
+          - {wait: 8}
+          - {se: Cries/RESHIRAM}
+          - {wait: 16}
+          - {script: 'pfm_shake(4, 9, 16)'}
+          - {se: Anim/Whirlwind}
+          - {script: 'pfm_flash(255, 250, 235, 12, 180)'}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - turn_up
+              - {speed: 4}
+              - up
+              - up
+              - {speed: 5}
+              - up 8
+              - {opacity: 0}
+              wait: true
+          - {se: Fly}
           - var: [RB_CH18_STEP, 2]
-          - tone: [-255, -255, -255, 0, 18]
-          - {wait: 18}
+          - {script: pfm_fade_out(18)}
+          - {transparent: 1}
           - {script: 'pfm_card(:PF_RB_TESSA_FRONT_CARD, "SIDE STORY — THE GLASS DUNES FRONT", "TESSA")'}
           - {script: pf_interlude_start(10)}
           - transfer: {map: 920, x: 20, y: 24, dir: up}
-          - tone: [0, 0, 0, 0, 18]
-          - {wait: 18}
     trigger: touch
     move: fixed
     cond:
@@ -457,47 +1449,295 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Sigrun plants herself before the White-Flame altar in iron silence, cloak whipping in the rising heat.'
+        - if: $game_player.y == 10
+          then:
+          - move:
+              who: player
+              route: [right]
+              wait: true
+        - {script: 'm = PBMoveRoute; dx = 19 - $game_player.x; dy = 14 - $game_player.y   # walk 19,14 8 y
+
+            across = [dx < 0 ? m::LEFT : m::RIGHT] * dx.abs
+
+            down = [dy < 0 ? m::UP : m::DOWN] * dy.abs
+
+            pbMoveRoute($game_player, down + across + [m::TURN_UP])'}
+        - {waitmove: true}
+        - {script: 'pbScrollMapTo(19, 11, 3)'}
+        - move:
+            who: RB Sigrun (White-Flame altar)
+            route: [through_on, down, down, right 3, turn_down]
+            wait: true
+        - tone: [34, 10, -22, 0, 30]
+        - {se: Anim/Wind1}
+        - {wait: 26}
         - '\pf[SIGRUN,angry]Sigrun: Sixteen stolen Plates wasn''t enough for you. Even a dragon knows when a hunter has lost their soul.'
-        - 'Narration: The canyon ignites around her in blinding amber light, forcing Sigrun back from the altar stone.'
         - {se: Anim/HyperBeam}
+        - {script: 'pfm_flash(255, 180, 80, 18, 230)'}
+        - {script: 'pfm_shake(6, 10, 24)'}
+        - move:
+            who: RB Sigrun (White-Flame altar)
+            route:
+            - dir_fix_on
+            - jump: [-2, 0]
+            - dir_fix_off
+            - graphic: [kneel_SIGRUN, 0, 6, 0]
+            wait: true
+        - {se: Anim/Slam}
         - {wait: 10}
+        - {script: 'pfm_shake(4, 9, 34)'}
+        - {script: 'pfm_flash(255, 240, 205, 16, 220)'}
+        - tone: [80, 66, 40, 0, 14]
+        - move:
+            who: RB Reshiram (White-Flame altar)
+            route:
+            - through_on
+            - {opacity: 90}
+            - down
+            - {opacity: 180}
+            - down
+            - {opacity: 255}
+            wait: true
+        - {se: Cries/RESHIRAM}
+        - {wait: 14}
+        - {script: 'pfm_shake(5, 10, 40)'}
+        - {se: Anim/Fire5}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - 'Narration: RESHIRAM unfurls snow-white wings over the Draco Plate, its scorching white fire turned squarely on you!'
         - {script: 'Prismfall::StageTableau.hide'}
+        - {se: Cries/RESHIRAM}
+        - move:
+            who: RB Reshiram (White-Flame altar)
+            route:
+            - {speed: 5}
+            - down
+            wait: true
+        - {script: 'pfm_flash(255, 245, 225, 10, 210)'}
+        - {script: 'pfm_shake(6, 11, 12)'}
+        - {wait: 8}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
-          - 'Narration: Reshiram''s golden flame splinters into drifting ash. You pry the final Draco Plate from the stone.'
-          - 'Narration: Far below Wyrmscar''s rim, smoke climbs off the burning Glass Dunes. You don''t even glance down.'
-          - 'Narration: All seventeen Plates hang heavy at your side. The Pilgrim Pass is open.'
+          - tone: [-10, -16, -20, 90, 24]
+          - {se: Anim/Fire1}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - through_on
+              - {opacity: 150}
+              - wait 3
+              - {opacity: 210}
+              wait: true
+          - {wait: 3}
+          - {se: Anim/Fire1}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - through_on
+              - {opacity: 90}
+              - wait 3
+              - {opacity: 160}
+              wait: true
+          - {wait: 3}
+          - {se: Anim/Fire1}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - through_on
+              - {opacity: 50}
+              - wait 3
+              - {opacity: 0}
+              wait: true
+          - {wait: 3}
+          - {wait: 16}
+          - move:
+              who: player
+              route: [through_on, left, up 4, turn_right, through_off]
+              wait: true
+          - {wait: 8}
+          - {se: Rock Smash}
+          - {script: 'pfm_shake(3, 9, 8)'}
+          - move:
+              who: RB Draco Plate (White-Flame altar)
+              route:
+              - through_on
+              - dir_fix_on
+              - jump: [0, 0]
+              - wait 4
+              - jump: [-1, 0]
+              - {opacity: 0}
+              wait: true
+          - {se: Mining item get}
+          - tone: [-46, -44, -34, 110, 30]
+          - {wait: 30}
+          - move:
+              who: RB Sigrun (White-Flame altar)
+              route: [turn_right]
+              wait: true
+          - '\pf[SIGRUN,sad]Sigrun: My father''s down on those dunes. They''re on fire. ...You''re not even going to look.'
+          - move:
+              who: player
+              route: [through_on, down 4, through_off]
+              wait: true
+          - '\pf[SIGRUN,neutral]Sigrun: That''s all seventeen, then. The Pilgrim Pass is open. I told them to stand aside. I''d like some of them to live.'
+          - move:
+              who: player
+              route: [right, down, down, down]
+              wait: true
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
           - var: [RB_CH18_STEP, 4]
           - var: [STORY_CHAPTER, 19]
+          - tone: [0, 0, 0, 0, 18]
+          - {wait: 18}
         else:
-        - 'Narration: Amber heat shimmers off the vitrified canyon walls where the indigo-gold Draco Plate hums beneath ash.'
+        - if: $game_player.y == 10
+          then:
+          - move:
+              who: player
+              route: [right]
+              wait: true
+        - {script: 'm = PBMoveRoute; dx = 19 - $game_player.x; dy = 13 - $game_player.y   # walk 19,13 8 y
+
+            across = [dx < 0 ? m::LEFT : m::RIGHT] * dx.abs
+
+            down = [dy < 0 ? m::UP : m::DOWN] * dy.abs
+
+            pbMoveRoute($game_player, down + across + [m::TURN_UP])'}
+        - {waitmove: true}
+        - {script: 'pbScrollMapTo(19, 11, 3)'}
+        - tone: [40, 18, -22, 0, 24]
+        - {se: Anim/Saint7}
+        - anim: [RB Draco Plate (White-Flame altar), 7]
+        - {wait: 20}
+        - move:
+            who: RB Sigrun (White-Flame altar)
+            route: [down, right, turn_up]
+            wait: true
         - '\pf[SIGRUN,serious]Sigrun: Ancient Ashkaar lords swore their oaths on this stone, \PN—because the White Flame burns every lie away.'
         - '\pf[SIGRUN,neutral]Sigrun: My father Hrothgar marched down onto those dunes thinking steel alone makes a king. Let''s wake an older judge.'
         - {se: Anim/HyperBeam}
         - {wait: 10}
+        - {script: 'pfm_shake(4, 9, 34)'}
+        - {script: 'pfm_flash(255, 240, 205, 16, 220)'}
+        - tone: [80, 66, 40, 0, 14]
+        - move:
+            who: RB Reshiram (White-Flame altar)
+            route:
+            - through_on
+            - {opacity: 90}
+            - down
+            - {opacity: 180}
+            - down
+            - {opacity: 255}
+            wait: true
+        - {se: Cries/RESHIRAM}
+        - {wait: 14}
+        - {script: 'pfm_shake(5, 10, 40)'}
+        - {se: Anim/Fire5}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - 'Narration: Above the glowing Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!'
-        - 'Narration: The canyon roars like a waking furnace—blinding, pure, and fierce enough to turn the ash-clouds silver.'
         - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!'
         - '\pf[SIGRUN,serious]Sigrun: Stand your ground, Challenger! Answer the White Flame with everything you carried here!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
-          - 'Narration: The golden blaze settles into a warm halo. Reshiram lowers its radiant crest before you in solemn respect.'
+          - tone: [44, 26, -8, 0, 30]
+          - {wait: 30}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 5}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 11}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 16}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 19}
+              - wait 2
+              wait: true
+          - {wait: 24}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 14}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 7}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 0}
+              - wait 2
+              wait: true
           - '\pf[SIGRUN,happy]Sigrun: ...Not a single step back. Even my father would''ve dropped his lance watching that.'
+          - move:
+              who: RB Sigrun (White-Flame altar)
+              route: [turn_right]
+              wait: true
           - '\pf[SIGRUN,serious]Sigrun: Climb aboard, \PN! Reshiram''s wings can carry us straight south over Ossaria''s war-front!'
-          - 'Narration: Reshiram spreads its luminous wings and rockets out of Wyrmscar into the storm-lit sky.'
+          - move:
+              who: RB Sigrun (White-Flame altar)
+              route:
+              - through_on
+              - up
+              - up
+              - right
+              - {se: Player jump}
+              - jump: [1, -1]
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: player
+              route:
+              - through_on
+              - left
+              - up
+              - up
+              - up
+              - {se: Player jump}
+              - jump: [1, -1]
+              - through_off
+              wait: true
+          - {transparent: 0}
+          - {wait: 8}
+          - {se: Cries/RESHIRAM}
+          - {wait: 16}
+          - {script: 'pfm_shake(4, 9, 16)'}
+          - {se: Anim/Whirlwind}
+          - {script: 'pfm_flash(255, 250, 235, 12, 180)'}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - turn_up
+              - {speed: 4}
+              - up
+              - up
+              - {speed: 5}
+              - up 8
+              - {opacity: 0}
+              wait: true
+          - {se: Fly}
           - var: [RB_CH18_STEP, 2]
-          - tone: [-255, -255, -255, 0, 18]
-          - {wait: 18}
+          - {script: pfm_fade_out(18)}
+          - {transparent: 1}
           - {script: 'pfm_card(:PF_RB_TESSA_FRONT_CARD, "SIDE STORY — THE GLASS DUNES FRONT", "TESSA")'}
           - {script: pf_interlude_start(10)}
           - transfer: {map: 920, x: 20, y: 24, dir: up}
-          - tone: [0, 0, 0, 0, 18]
-          - {wait: 18}
     trigger: touch
     move: fixed
     cond:
@@ -523,47 +1763,295 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Sigrun plants herself before the White-Flame altar in iron silence, cloak whipping in the rising heat.'
+        - if: $game_player.y == 10
+          then:
+          - move:
+              who: player
+              route: [right]
+              wait: true
+        - {script: 'm = PBMoveRoute; dx = 19 - $game_player.x; dy = 14 - $game_player.y   # walk 19,14 8 y
+
+            across = [dx < 0 ? m::LEFT : m::RIGHT] * dx.abs
+
+            down = [dy < 0 ? m::UP : m::DOWN] * dy.abs
+
+            pbMoveRoute($game_player, down + across + [m::TURN_UP])'}
+        - {waitmove: true}
+        - {script: 'pbScrollMapTo(19, 11, 3)'}
+        - move:
+            who: RB Sigrun (White-Flame altar)
+            route: [through_on, down, down, right 3, turn_down]
+            wait: true
+        - tone: [34, 10, -22, 0, 30]
+        - {se: Anim/Wind1}
+        - {wait: 26}
         - '\pf[SIGRUN,angry]Sigrun: Sixteen stolen Plates wasn''t enough for you. Even a dragon knows when a hunter has lost their soul.'
-        - 'Narration: The canyon ignites around her in blinding amber light, forcing Sigrun back from the altar stone.'
         - {se: Anim/HyperBeam}
+        - {script: 'pfm_flash(255, 180, 80, 18, 230)'}
+        - {script: 'pfm_shake(6, 10, 24)'}
+        - move:
+            who: RB Sigrun (White-Flame altar)
+            route:
+            - dir_fix_on
+            - jump: [-2, 0]
+            - dir_fix_off
+            - graphic: [kneel_SIGRUN, 0, 6, 0]
+            wait: true
+        - {se: Anim/Slam}
         - {wait: 10}
+        - {script: 'pfm_shake(4, 9, 34)'}
+        - {script: 'pfm_flash(255, 240, 205, 16, 220)'}
+        - tone: [80, 66, 40, 0, 14]
+        - move:
+            who: RB Reshiram (White-Flame altar)
+            route:
+            - through_on
+            - {opacity: 90}
+            - down
+            - {opacity: 180}
+            - down
+            - {opacity: 255}
+            wait: true
+        - {se: Cries/RESHIRAM}
+        - {wait: 14}
+        - {script: 'pfm_shake(5, 10, 40)'}
+        - {se: Anim/Fire5}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - 'Narration: RESHIRAM unfurls snow-white wings over the Draco Plate, its scorching white fire turned squarely on you!'
         - {script: 'Prismfall::StageTableau.hide'}
+        - {se: Cries/RESHIRAM}
+        - move:
+            who: RB Reshiram (White-Flame altar)
+            route:
+            - {speed: 5}
+            - down
+            wait: true
+        - {script: 'pfm_flash(255, 245, 225, 10, 210)'}
+        - {script: 'pfm_shake(6, 11, 12)'}
+        - {wait: 8}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
-          - 'Narration: Reshiram''s golden flame splinters into drifting ash. You pry the final Draco Plate from the stone.'
-          - 'Narration: Far below Wyrmscar''s rim, smoke climbs off the burning Glass Dunes. You don''t even glance down.'
-          - 'Narration: All seventeen Plates hang heavy at your side. The Pilgrim Pass is open.'
+          - tone: [-10, -16, -20, 90, 24]
+          - {se: Anim/Fire1}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - through_on
+              - {opacity: 150}
+              - wait 3
+              - {opacity: 210}
+              wait: true
+          - {wait: 3}
+          - {se: Anim/Fire1}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - through_on
+              - {opacity: 90}
+              - wait 3
+              - {opacity: 160}
+              wait: true
+          - {wait: 3}
+          - {se: Anim/Fire1}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - through_on
+              - {opacity: 50}
+              - wait 3
+              - {opacity: 0}
+              wait: true
+          - {wait: 3}
+          - {wait: 16}
+          - move:
+              who: player
+              route: [through_on, left, up 4, turn_right, through_off]
+              wait: true
+          - {wait: 8}
+          - {se: Rock Smash}
+          - {script: 'pfm_shake(3, 9, 8)'}
+          - move:
+              who: RB Draco Plate (White-Flame altar)
+              route:
+              - through_on
+              - dir_fix_on
+              - jump: [0, 0]
+              - wait 4
+              - jump: [-1, 0]
+              - {opacity: 0}
+              wait: true
+          - {se: Mining item get}
+          - tone: [-46, -44, -34, 110, 30]
+          - {wait: 30}
+          - move:
+              who: RB Sigrun (White-Flame altar)
+              route: [turn_right]
+              wait: true
+          - '\pf[SIGRUN,sad]Sigrun: My father''s down on those dunes. They''re on fire. ...You''re not even going to look.'
+          - move:
+              who: player
+              route: [through_on, down 4, through_off]
+              wait: true
+          - '\pf[SIGRUN,neutral]Sigrun: That''s all seventeen, then. The Pilgrim Pass is open. I told them to stand aside. I''d like some of them to live.'
+          - move:
+              who: player
+              route: [right, down, down, down]
+              wait: true
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
           - var: [RB_CH18_STEP, 4]
           - var: [STORY_CHAPTER, 19]
+          - tone: [0, 0, 0, 0, 18]
+          - {wait: 18}
         else:
-        - 'Narration: Amber heat shimmers off the vitrified canyon walls where the indigo-gold Draco Plate hums beneath ash.'
+        - if: $game_player.y == 10
+          then:
+          - move:
+              who: player
+              route: [right]
+              wait: true
+        - {script: 'm = PBMoveRoute; dx = 19 - $game_player.x; dy = 13 - $game_player.y   # walk 19,13 8 y
+
+            across = [dx < 0 ? m::LEFT : m::RIGHT] * dx.abs
+
+            down = [dy < 0 ? m::UP : m::DOWN] * dy.abs
+
+            pbMoveRoute($game_player, down + across + [m::TURN_UP])'}
+        - {waitmove: true}
+        - {script: 'pbScrollMapTo(19, 11, 3)'}
+        - tone: [40, 18, -22, 0, 24]
+        - {se: Anim/Saint7}
+        - anim: [RB Draco Plate (White-Flame altar), 7]
+        - {wait: 20}
+        - move:
+            who: RB Sigrun (White-Flame altar)
+            route: [down, right, turn_up]
+            wait: true
         - '\pf[SIGRUN,serious]Sigrun: Ancient Ashkaar lords swore their oaths on this stone, \PN—because the White Flame burns every lie away.'
         - '\pf[SIGRUN,neutral]Sigrun: My father Hrothgar marched down onto those dunes thinking steel alone makes a king. Let''s wake an older judge.'
         - {se: Anim/HyperBeam}
         - {wait: 10}
+        - {script: 'pfm_shake(4, 9, 34)'}
+        - {script: 'pfm_flash(255, 240, 205, 16, 220)'}
+        - tone: [80, 66, 40, 0, 14]
+        - move:
+            who: RB Reshiram (White-Flame altar)
+            route:
+            - through_on
+            - {opacity: 90}
+            - down
+            - {opacity: 180}
+            - down
+            - {opacity: 255}
+            wait: true
+        - {se: Cries/RESHIRAM}
+        - {wait: 14}
+        - {script: 'pfm_shake(5, 10, 40)'}
+        - {se: Anim/Fire5}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - 'Narration: Above the glowing Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!'
-        - 'Narration: The canyon roars like a waking furnace—blinding, pure, and fierce enough to turn the ash-clouds silver.'
         - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!'
         - '\pf[SIGRUN,serious]Sigrun: Stand your ground, Challenger! Answer the White Flame with everything you carried here!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
-          - 'Narration: The golden blaze settles into a warm halo. Reshiram lowers its radiant crest before you in solemn respect.'
+          - tone: [44, 26, -8, 0, 30]
+          - {wait: 30}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 5}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 11}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 16}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 19}
+              - wait 2
+              wait: true
+          - {wait: 24}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 14}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 7}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 0}
+              - wait 2
+              wait: true
           - '\pf[SIGRUN,happy]Sigrun: ...Not a single step back. Even my father would''ve dropped his lance watching that.'
+          - move:
+              who: RB Sigrun (White-Flame altar)
+              route: [turn_right]
+              wait: true
           - '\pf[SIGRUN,serious]Sigrun: Climb aboard, \PN! Reshiram''s wings can carry us straight south over Ossaria''s war-front!'
-          - 'Narration: Reshiram spreads its luminous wings and rockets out of Wyrmscar into the storm-lit sky.'
+          - move:
+              who: RB Sigrun (White-Flame altar)
+              route:
+              - through_on
+              - up
+              - up
+              - right
+              - {se: Player jump}
+              - jump: [1, -1]
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: player
+              route:
+              - through_on
+              - left
+              - up
+              - up
+              - up
+              - {se: Player jump}
+              - jump: [1, -1]
+              - through_off
+              wait: true
+          - {transparent: 0}
+          - {wait: 8}
+          - {se: Cries/RESHIRAM}
+          - {wait: 16}
+          - {script: 'pfm_shake(4, 9, 16)'}
+          - {se: Anim/Whirlwind}
+          - {script: 'pfm_flash(255, 250, 235, 12, 180)'}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - turn_up
+              - {speed: 4}
+              - up
+              - up
+              - {speed: 5}
+              - up 8
+              - {opacity: 0}
+              wait: true
+          - {se: Fly}
           - var: [RB_CH18_STEP, 2]
-          - tone: [-255, -255, -255, 0, 18]
-          - {wait: 18}
+          - {script: pfm_fade_out(18)}
+          - {transparent: 1}
           - {script: 'pfm_card(:PF_RB_TESSA_FRONT_CARD, "SIDE STORY — THE GLASS DUNES FRONT", "TESSA")'}
           - {script: pf_interlude_start(10)}
           - transfer: {map: 920, x: 20, y: 24, dir: up}
-          - tone: [0, 0, 0, 0, 18]
-          - {wait: 18}
     trigger: touch
     move: fixed
     cond:
@@ -589,47 +2077,295 @@ events:
       then:
       - if: Prismfall::Tallies.ruin?
         then:
-        - 'Narration: Sigrun plants herself before the White-Flame altar in iron silence, cloak whipping in the rising heat.'
+        - if: $game_player.y == 10
+          then:
+          - move:
+              who: player
+              route: [right]
+              wait: true
+        - {script: 'm = PBMoveRoute; dx = 19 - $game_player.x; dy = 14 - $game_player.y   # walk 19,14 8 y
+
+            across = [dx < 0 ? m::LEFT : m::RIGHT] * dx.abs
+
+            down = [dy < 0 ? m::UP : m::DOWN] * dy.abs
+
+            pbMoveRoute($game_player, down + across + [m::TURN_UP])'}
+        - {waitmove: true}
+        - {script: 'pbScrollMapTo(19, 11, 3)'}
+        - move:
+            who: RB Sigrun (White-Flame altar)
+            route: [through_on, down, down, right 3, turn_down]
+            wait: true
+        - tone: [34, 10, -22, 0, 30]
+        - {se: Anim/Wind1}
+        - {wait: 26}
         - '\pf[SIGRUN,angry]Sigrun: Sixteen stolen Plates wasn''t enough for you. Even a dragon knows when a hunter has lost their soul.'
-        - 'Narration: The canyon ignites around her in blinding amber light, forcing Sigrun back from the altar stone.'
         - {se: Anim/HyperBeam}
+        - {script: 'pfm_flash(255, 180, 80, 18, 230)'}
+        - {script: 'pfm_shake(6, 10, 24)'}
+        - move:
+            who: RB Sigrun (White-Flame altar)
+            route:
+            - dir_fix_on
+            - jump: [-2, 0]
+            - dir_fix_off
+            - graphic: [kneel_SIGRUN, 0, 6, 0]
+            wait: true
+        - {se: Anim/Slam}
         - {wait: 10}
+        - {script: 'pfm_shake(4, 9, 34)'}
+        - {script: 'pfm_flash(255, 240, 205, 16, 220)'}
+        - tone: [80, 66, 40, 0, 14]
+        - move:
+            who: RB Reshiram (White-Flame altar)
+            route:
+            - through_on
+            - {opacity: 90}
+            - down
+            - {opacity: 180}
+            - down
+            - {opacity: 255}
+            wait: true
+        - {se: Cries/RESHIRAM}
+        - {wait: 14}
+        - {script: 'pfm_shake(5, 10, 40)'}
+        - {se: Anim/Fire5}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - 'Narration: RESHIRAM unfurls snow-white wings over the Draco Plate, its scorching white fire turned squarely on you!'
         - {script: 'Prismfall::StageTableau.hide'}
+        - {se: Cries/RESHIRAM}
+        - move:
+            who: RB Reshiram (White-Flame altar)
+            route:
+            - {speed: 5}
+            - down
+            wait: true
+        - {script: 'pfm_flash(255, 245, 225, 10, 210)'}
+        - {script: 'pfm_shake(6, 11, 12)'}
+        - {wait: 8}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
-          - 'Narration: Reshiram''s golden flame splinters into drifting ash. You pry the final Draco Plate from the stone.'
-          - 'Narration: Far below Wyrmscar''s rim, smoke climbs off the burning Glass Dunes. You don''t even glance down.'
-          - 'Narration: All seventeen Plates hang heavy at your side. The Pilgrim Pass is open.'
+          - tone: [-10, -16, -20, 90, 24]
+          - {se: Anim/Fire1}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - through_on
+              - {opacity: 150}
+              - wait 3
+              - {opacity: 210}
+              wait: true
+          - {wait: 3}
+          - {se: Anim/Fire1}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - through_on
+              - {opacity: 90}
+              - wait 3
+              - {opacity: 160}
+              wait: true
+          - {wait: 3}
+          - {se: Anim/Fire1}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - through_on
+              - {opacity: 50}
+              - wait 3
+              - {opacity: 0}
+              wait: true
+          - {wait: 3}
+          - {wait: 16}
+          - move:
+              who: player
+              route: [through_on, left, up 4, turn_right, through_off]
+              wait: true
+          - {wait: 8}
+          - {se: Rock Smash}
+          - {script: 'pfm_shake(3, 9, 8)'}
+          - move:
+              who: RB Draco Plate (White-Flame altar)
+              route:
+              - through_on
+              - dir_fix_on
+              - jump: [0, 0]
+              - wait 4
+              - jump: [-1, 0]
+              - {opacity: 0}
+              wait: true
+          - {se: Mining item get}
+          - tone: [-46, -44, -34, 110, 30]
+          - {wait: 30}
+          - move:
+              who: RB Sigrun (White-Flame altar)
+              route: [turn_right]
+              wait: true
+          - '\pf[SIGRUN,sad]Sigrun: My father''s down on those dunes. They''re on fire. ...You''re not even going to look.'
+          - move:
+              who: player
+              route: [through_on, down 4, through_off]
+              wait: true
+          - '\pf[SIGRUN,neutral]Sigrun: That''s all seventeen, then. The Pilgrim Pass is open. I told them to stand aside. I''d like some of them to live.'
+          - move:
+              who: player
+              route: [right, down, down, down]
+              wait: true
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
           - var: [RB_CH18_STEP, 4]
           - var: [STORY_CHAPTER, 19]
+          - tone: [0, 0, 0, 0, 18]
+          - {wait: 18}
         else:
-        - 'Narration: Amber heat shimmers off the vitrified canyon walls where the indigo-gold Draco Plate hums beneath ash.'
+        - if: $game_player.y == 10
+          then:
+          - move:
+              who: player
+              route: [right]
+              wait: true
+        - {script: 'm = PBMoveRoute; dx = 19 - $game_player.x; dy = 13 - $game_player.y   # walk 19,13 8 y
+
+            across = [dx < 0 ? m::LEFT : m::RIGHT] * dx.abs
+
+            down = [dy < 0 ? m::UP : m::DOWN] * dy.abs
+
+            pbMoveRoute($game_player, down + across + [m::TURN_UP])'}
+        - {waitmove: true}
+        - {script: 'pbScrollMapTo(19, 11, 3)'}
+        - tone: [40, 18, -22, 0, 24]
+        - {se: Anim/Saint7}
+        - anim: [RB Draco Plate (White-Flame altar), 7]
+        - {wait: 20}
+        - move:
+            who: RB Sigrun (White-Flame altar)
+            route: [down, right, turn_up]
+            wait: true
         - '\pf[SIGRUN,serious]Sigrun: Ancient Ashkaar lords swore their oaths on this stone, \PN—because the White Flame burns every lie away.'
         - '\pf[SIGRUN,neutral]Sigrun: My father Hrothgar marched down onto those dunes thinking steel alone makes a king. Let''s wake an older judge.'
         - {se: Anim/HyperBeam}
         - {wait: 10}
+        - {script: 'pfm_shake(4, 9, 34)'}
+        - {script: 'pfm_flash(255, 240, 205, 16, 220)'}
+        - tone: [80, 66, 40, 0, 14]
+        - move:
+            who: RB Reshiram (White-Flame altar)
+            route:
+            - through_on
+            - {opacity: 90}
+            - down
+            - {opacity: 180}
+            - down
+            - {opacity: 255}
+            wait: true
+        - {se: Cries/RESHIRAM}
+        - {wait: 14}
+        - {script: 'pfm_shake(5, 10, 40)'}
+        - {se: Anim/Fire5}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - 'Narration: Above the glowing Draco Plate, RESHIRAM unfurls snow-white wings, igniting a towering pillar of golden fire!'
-        - 'Narration: The canyon roars like a waking furnace—blinding, pure, and fierce enough to turn the ash-clouds silver.'
         - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!'
         - '\pf[SIGRUN,serious]Sigrun: Stand your ground, Challenger! Answer the White Flame with everything you carried here!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
-          - 'Narration: The golden blaze settles into a warm halo. Reshiram lowers its radiant crest before you in solemn respect.'
+          - tone: [44, 26, -8, 0, 30]
+          - {wait: 30}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 5}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 11}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 16}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 19}
+              - wait 2
+              wait: true
+          - {wait: 24}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 14}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 7}
+              - wait 2
+              wait: true
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - {script: self.y_offset = 0}
+              - wait 2
+              wait: true
           - '\pf[SIGRUN,happy]Sigrun: ...Not a single step back. Even my father would''ve dropped his lance watching that.'
+          - move:
+              who: RB Sigrun (White-Flame altar)
+              route: [turn_right]
+              wait: true
           - '\pf[SIGRUN,serious]Sigrun: Climb aboard, \PN! Reshiram''s wings can carry us straight south over Ossaria''s war-front!'
-          - 'Narration: Reshiram spreads its luminous wings and rockets out of Wyrmscar into the storm-lit sky.'
+          - move:
+              who: RB Sigrun (White-Flame altar)
+              route:
+              - through_on
+              - up
+              - up
+              - right
+              - {se: Player jump}
+              - jump: [1, -1]
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: player
+              route:
+              - through_on
+              - left
+              - up
+              - up
+              - up
+              - {se: Player jump}
+              - jump: [1, -1]
+              - through_off
+              wait: true
+          - {transparent: 0}
+          - {wait: 8}
+          - {se: Cries/RESHIRAM}
+          - {wait: 16}
+          - {script: 'pfm_shake(4, 9, 16)'}
+          - {se: Anim/Whirlwind}
+          - {script: 'pfm_flash(255, 250, 235, 12, 180)'}
+          - move:
+              who: RB Reshiram (White-Flame altar)
+              route:
+              - turn_up
+              - {speed: 4}
+              - up
+              - up
+              - {speed: 5}
+              - up 8
+              - {opacity: 0}
+              wait: true
+          - {se: Fly}
           - var: [RB_CH18_STEP, 2]
-          - tone: [-255, -255, -255, 0, 18]
-          - {wait: 18}
+          - {script: pfm_fade_out(18)}
+          - {transparent: 1}
           - {script: 'pfm_card(:PF_RB_TESSA_FRONT_CARD, "SIDE STORY — THE GLASS DUNES FRONT", "TESSA")'}
           - {script: pf_interlude_start(10)}
           - transfer: {map: 920, x: 20, y: 24, dir: up}
-          - tone: [0, 0, 0, 0, 18]
-          - {wait: 18}
     trigger: touch
     move: fixed
     cond:
@@ -659,4 +2395,45 @@ events:
     cond:
       var: [STORY_CHAPTER, 18]
   story: optional_areas
+- type: event
+  name: RB Reshiram (White-Flame altar)
+  at: [19, 7]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pfw_reshiram, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH18_STEP, 1]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH18_STEP, 2]
+  story: reboot_ch18
+- type: event
+  name: RB Draco Plate (White-Flame altar)
+  at: [19, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_g14_plate, dir: left}
+    cond:
+      var: [RB_CH18_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH18_STEP, 2]
+  story: reboot_ch18
 raw: data/raw/865.npy
