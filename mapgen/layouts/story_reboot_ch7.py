@@ -20,6 +20,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import storylayer as SL
 from story_reboot_ch1 import P, N, S, IF, CH, MV, SE, HIDE, BACK, page, ev, strips, NAMES
+from story_reboot_ch13 import SHAKE, FLASH, BUBBLE, TURN, WALK, extra      # the stage business
 
 TAG = 'reboot_ch7'
 STEP = 'RB_CH7_STEP'
@@ -34,19 +35,32 @@ FADEIN = [{'tone': [0, 0, 0, 0, 18]}, {'wait': 18}]
 
 
 # ---- 240: Cindervault — Foundry Gate vs Daro (7.1) & Post-Gym Cut to Reid POV (7.2) --------------------------------
+# Daro has a hand on the intake lever and two of his at his back; Brann is between them and it.
+BRANN_F, DARO_F, LEVER_F = 'RB Brann (Forge)', 'RB Daro (Forge)', 'RB Intake lever (Forge)'
+HIS = ['RB Radical %d (Forge)' % i for i in (1, 2)]
+HOT, COOL = {'tone': [38, -12, -40, 10, 10]}, {'tone': [0, 0, 0, 0, 16]}
+
+
 def cindervault():
     gate_scene = [IF('$game_variables[156] == 0', [
+        MV('player', ['turn_up']), SE('Anim/Fire1'), SHAKE(1, 6, 14), {'wait': 6},
         P('DARO', 'angry', "Lumen went dark, Brann! Crownhaven bled our vents dry all winter while Ashkaar families burned floorboards!"),
         N('Daro', "Crack the Caldera intake NOW—let the Flame Plate shatter before Orin's clean-coat thieves march down here!"),
+        SE('Switch'), TURN(LEVER_F, 'right'), SE('Anim/Fire2'), HOT, SHAKE(4, 8, 22), *[MV(n, [{'jump': [0, 0]}], wait=False) for n in HIS], {'wait': 10},
+        MV(BRANN_F, ['turn_right', {'jump': [0, 0]}]), SE('Anim/metal'), TURN(LEVER_F, 'left'), COOL, {'wait': 8},                        # he hauls it back
         P('BRANN', 'angry', "Listen to yourself, Daro! Pull that pin and molten slag floods the Slag Ward in ninety seconds!"),
         N('Brann', "Three hundred miners are eating supper down there—YOUR neighbors, YOUR cousins! You call burying them freedom?!"),
         P('DARO', 'angry', "Better buried on our own iron than chained to Zenith's valves!"),
+        TURN(DARO_F, 'face_player', wait=False), *[TURN(n, 'face_player', wait=False) for n in HIS], {'waitmove': True},
         N('Daro', "And YOU—badge-clipper from Lumen! Keep walking or step onto the grates!"),
+        *WALK(28, 35, 'up', first='x'), MV(BRANN_F, ['turn_down']), MV('player', ['up', 'turn_right']),
         P('BRANN', 'serious', "Stand beside me, \\PN! Nobody cracks Cindervault's hearth on my shift!"),
         IF('setBattleRule("field", :VOLCANIC); TrainerBattle.start(:RADICAL_DARO, "Daro", 1)', [
             P('DARO', 'angry', "Tch... fine! Keep your precious foundry tonight, Brann! See how long Crownhaven lets you hold it!"),
             N('Daro', "We're taking the Ashmarch west—we'll see how brave your little circuit stars are out in the ash!"),
-            MV('RB Daro (Forge)', ['left', 'left', 'left', 'down', {'opacity': 0}]),
+            *[MV(n, ['through_on', 'wait %d' % (4 * i), {'speed': 4}, 'down 3', 'left 5', {'opacity': 0}], wait=False) for i, n in enumerate(HIS)],
+            MV(DARO_F, ['through_on', {'speed': 4}, 'down 3', 'left 6', {'opacity': 0}]), {'wait': 8},
+            MV(BRANN_F, ['turn_right', 'wait 6']), SE('Mining hammer'), MV(LEVER_F, [{'jump': [0, 0]}]), {'wait': 6}, MV(BRANN_F, ['face_player']),   # he knocks the pin in with his fist
             P('BRANN', 'serious', "Good iron in your stance, kid. You didn't flinch when the heat climbed."),
             N('Brann', "Daro's half-right about Crownhaven's winters—and dead wrong about burning his own kin to prove it."),
             N('Brann', "A smith doesn't crack his own anvil just because he hates the landlord."),
@@ -76,6 +90,9 @@ def cindervault():
     return [
         ev('RB Brann (Forge)', (28, 33), page([], 'BRANN', 'down'), page(gate_scene, 'BRANN', 'down', cond=CH7), page(HIDE, cond=AT(1))),
         ev('RB Daro (Forge)', (29, 34), page([]), page(gate_scene, 'DARO', 'up', cond=CH7), page(HIDE, cond=AT(1))),
+        extra(LEVER_F[3:], (29, 33), 'pf_box_lever', 'left', CH7, AT(1), hidden=False),
+        extra(HIS[0][3:], (27, 34), 'trainer_ASHKAAR_SOLDIER_M', 'right', CH7, AT(1), hidden=False),
+        extra(HIS[1][3:], (27, 35), 'trainer_ASHKAAR_SOLDIER_F', 'up', CH7, AT(1), hidden=False),
         ev('RB Gym 7 gate', (21, 3), page(gym_shut, cond=CH7, trigger='touch', through=True), page([], cond=AT(1), through=True)),
         ev('RB Cut to Reid POV', (1, 1),
            page([]),

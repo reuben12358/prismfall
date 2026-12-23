@@ -141,6 +141,7 @@ def verdance():
     ]
     siege = [IF('$game_variables[158] == 1', [
     ] + WALK(46, 50, 'up', first='x') + [
+        MV('Bridge warden', ['through_on', 'up 2', 'turn_down', 'through_off'], wait=False),                       # nobody asked him to stand between those two
         SE('Anim/metal'), *march(COLUMN, ['right'], wait=False), MV(HOLLIS_S, ['right']), SE('Cries/TSAREENA'), MV(TSAR_S, [{'jump': [0, 0]}], wait=False), MV(JUNO_S, ['turn_left', {'jump': [0, 0]}]),
         P('JUNO', 'angry', "Not one step further across this bridge, Hollis! Verdance doesn't sign its roots over to a clipboard!"),
         P('HOLLIS', 'neutral', "Lower your voice, Warden Hale. Mandate Four is already sealed by the Festival Council."),

@@ -140,11 +140,15 @@ class Play
       $played << s
       return true
     end
-    return true if s =~ /StageTableau|pfm_card|pbScroll|pfm_face|move_route|pbMoveRoute|heal_party|Trials\.complete|game_screen|start_ruin_route|pfm_flash|pfm_shake|fog_|autoplay/
+    return true if s =~ /StageTableau|pfm_card|pbScroll|pfm_face|move_route|pbMoveRoute|heal_party|Trials\.complete|game_screen|start_ruin_route|pfm_flash|pfm_shake|fog_|autoplay|pbTurnTowardEvent/
     if s.include?("$game_map.events")             # who is on this map, by name (the harness's own map is an empty one)
-      who = MAPS[@map].map { |id, e| [id, Struct.new(:id, :name, :opacity).new(id, iv(e, :@name), 0)] }.to_h
+      who = MAPS[@map].map { |id, e| [id, Struct.new(:id, :name, :opacity) { def moveto(*_a); end }.new(id, iv(e, :@name), 0)] }.to_h
       $game_map.define_singleton_method(:events) { who }
       $game_map.define_singleton_method(:need_refresh=) { |v| v }
+    end
+    if $game_player
+      $game_player.define_singleton_method(:passable?) { |*_a| true }
+      $game_player.define_singleton_method(:moveto) { |*_a| nil }
     end
     @interp ||= Interpreter.new.tap { |x| x.instance_variable_set(:@map_id, @map); x.instance_variable_set(:@event_id, @event_id) }
     return @interp.instance_eval(s)

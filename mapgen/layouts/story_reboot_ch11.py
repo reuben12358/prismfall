@@ -22,6 +22,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import storylayer as SL
 from story_reboot_ch1 import P, N, S, IF, CH, MV, SE, HIDE, BACK, page, ev, strips, NAMES
+from story_reboot_ch13 import SHAKE, FLASH, BUBBLE, TURN, WALK, extra      # the stage business
 
 TAG = 'reboot_ch11'
 STEP = 'RB_CH11_STEP'
@@ -53,27 +54,39 @@ def anchorhold():
 
 
 # ---- 733: Airship Windcutter Deck — Dr. Solis Boarding Battle (Scene 11.1) -----------------------------------------
+SOLIS_D, MILA_D, PORYGON, BOARDERS = 'RB Solis (Deck)', 'RB Mila (Deck)', 'RB Porygon-Z (Deck)', ['RB Boarder %d (Deck)' % i for i in (1, 2)]
+
+
 def windcutter():
     scene = [IF('$game_variables[160] == 0', FADEIN + [
+        SE('Anim/Wind1'), SHAKE(4, 5, 40), MV(MILA_D, [{'jump': [0, 0]}, 'turn_right'], wait=False), MV('player', ['turn_right']), {'waitmove': True},
         P('MILA', 'shocked', "Hold the rail—Directorate interceptor off starboard! Who flies into a sixty-knot crosswind like that?!"),
+        SE('Fly'), SHAKE(5, 9, 14), *[MV(n, ['through_on', 'wait %d' % (3 * i), {'opacity': 255}, {'jump': [-3, 0]}, 'turn_left'], wait=False) for i, n in enumerate(BOARDERS)],
+        MV(SOLIS_D, ['through_on', 'wait 8', {'opacity': 255}, {'jump': [-4, 0]}, 'wait 4', 'left 4', 'turn_left']), SE('Cries/PORYGONZ'),
+        MV(PORYGON, ['through_on', {'opacity': 120}, 'left 4', {'opacity': 255}, 'left 4', 'turn_left']), {'wait': 6},
         P('SOLIS', 'neutral', "Good afternoon, \\PN. Excuse the unscheduled boarding—the turbulence at this ceiling is quite bracing."),
         P('SOLIS', 'serious', "Director Orin would prefer Tessa's incomplete Ossuary rubbings did not reach Skyreach's broadcast tower."),
         N('Dr. Solis', "Broadcast half-understood ruin texts to seven frightened kingdoms, and you will ignite a border war by dusk."),
         P('SOLIS', 'neutral', "Hand over the folio peacefully, and my escort will guide your clipper safely into Zenith airspace."),
+        SE('Anim/Wind1'), SHAKE(3, 5, 24), MV(MILA_D, ['right', 'turn_right']),
         P('MILA', 'angry', "Ignite a war?! You just woke a sea god under Lake Rime and wrote it down as FIELD DATA!"),
         P('MILA', 'serious', "Not a chance, Doc! Crownhaven's spent ten years burying the truth—you're not shutting us up in mid-air!"),
         P('SOLIS', 'serious', "Pity. I had hoped reason might prevail at altitude. Very well—let us collect a second dataset."),
         IF('setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:DOCTOR_SOLIS, "Dr. Solis", 1)', [
             P('SOLIS', 'shocked', "...Fascinating. Your team's oxygen-thin adaptation exceeds every projection in my ledger."),
             P('SOLIS', 'serious', "My propulsion fins are icing over—retreating. Enjoy the clouds while Skyreach's airspace remains open."),
-            MV('RB Solis (Deck)', ['right', 'right', 'up', {'opacity': 0}]),
+            SE('Anim/Ice5'), *[MV(n, ['through_on', 'turn_right', {'speed': 4}, 'right 3', {'jump': [3, 0]}, {'opacity': 0}], wait=False) for n in BOARDERS],
+            MV(PORYGON, ['through_on', 'wait 6', 'turn_right', {'speed': 4}, 'right 6', {'opacity': 0}], wait=False),
+            MV(SOLIS_D, ['through_on', 'wait 4', 'turn_right', 'right 5', 'turn_left', 'wait 10', {'jump': [3, 0]}, {'opacity': 0}]), SE('Fly'), SHAKE(4, 6, 20), {'waitmove': True},
             P('MILA', 'happy', "Ha! Let her chew on that dataset! Look ahead, \\PN—Skyreach's brass masts are breaking through the fog!"),
             SETV(1),
         ] + BLACK + [{'transfer': {'map': 320, 'x': 20, 'y': 32, 'dir': 'up'}}] + FADEIN),
     ])]
     return [
         ev('RB Solis Boarding', (1, 1), page([]), page(scene, cond=CH11, trigger='autorun'), page(HIDE, cond=AT(1))),
-        ev('RB Solis (Deck)', (21, 11), page([]), page([], 'SOLIS', 'left', cond=CH11), page(HIDE, cond=AT(1))),
+        extra(SOLIS_D[3:], (26, 11), 'SOLIS', 'left', CH11, AT(1)),
+        extra(PORYGON[3:], (25, 10), 'Followers/PORYGONZ', 'left', CH11, AT(1), step=True),
+        extra(BOARDERS[0][3:], (25, 9), 'trainer_MERIDIAN_AGENT_M', 'left', CH11, AT(1)), extra(BOARDERS[1][3:], (25, 12), 'trainer_MERIDIAN_AGENT_F', 'left', CH11, AT(1)),
         ev('RB Mila (Deck)', (12, 12), page([]), page([], 'MILA', 'right', cond=CH11), page(HIDE, cond=AT(1))),
     ]
 

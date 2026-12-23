@@ -78,10 +78,12 @@ class << DemoRun
     [:siege,     9, 1, 280, "RB Juno (Siege)"],
     [:border,   10, 0, 712, "RB Astrid (Standoff)"],
     [:icevault, 10, 2, 308, "RB Solis (IceVault)"],
-    [:airship,  11, 0, 733, nil, { :stand => [12, 12] }],
+    [:airship,  11, 0, 733, nil, { :stand => [11, 11] }],
     [:evac,     11, 1, 320, "RB Odessa (Evac)"],
     [:relay,    11, 1, 746, "RB Vex (Spire)", { :pov => 8 }],
-    [:throne,   12, 1, 349, "RB Harlan (Throne)", { :pick => "Harlan\\." }],
+    [:throne,   12, 1, 349, "RB Throne climax 2", { :pick => "Harlan\\." }],
+    [:throne2,  12, 1, 349, "RB Throne climax 2", { :pick => "The Plate\\." }],
+    [:throne3,  12, 1, 349, "RB Throne climax 1", { :pick => "Zygarde\\." }],
     [:lifts,    13, 0, 363, "RB Bastian (Lifts)"],
     [:dark,     13, 2, 785, "RB Darkglass vault 2"],
     [:darkreid, 13, 2, 785, "RB Darkglass vault 2", { :set => { :ch8_reids_bridge => :let_cross } }],
@@ -109,7 +111,7 @@ class << DemoRun
     [:crucible, 20, 0, 491, nil, { :stand => [12, 18] }]
   ].freeze
   SCENES_RUIN = [
-    [:rthrone,   12, 1, 349, "RB Harlan (Throne)", { :pick => "^The Plate, for me|The Plate\\.", :set => { :ch12_ruin_ponr => nil } }],
+    [:rthrone,   12, 1, 349, "RB Throne climax 2", { :pick => "^The Plate, for me|The Plate\\.", :set => { :ch12_ruin_ponr => nil } }],
     [:rlifts,    13, 0, 363, "RB Bastian (Lifts)"],
     [:rdark,     13, 2, 785, "RB Darkglass vault 2"],
     [:rhospice,  14, 0, 380, "RB Hospice door (barred)"],

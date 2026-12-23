@@ -761,6 +761,10 @@ events:
 
           pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
       - {waitmove: true}
+      - move:
+          who: Bridge warden
+          route: [through_on, up 2, turn_down, through_off]
+          wait: false
       - {se: Anim/metal}
       - move:
           who: RB Trooper 1 (Siege)
@@ -1257,6 +1261,10 @@ events:
 
           pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
       - {waitmove: true}
+      - move:
+          who: Bridge warden
+          route: [through_on, up 2, turn_down, through_off]
+          wait: false
       - {se: Anim/metal}
       - move:
           who: RB Trooper 1 (Siege)
@@ -1774,6 +1782,10 @@ events:
 
           pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
       - {waitmove: true}
+      - move:
+          who: Bridge warden
+          route: [through_on, up 2, turn_down, through_off]
+          wait: false
       - {se: Anim/metal}
       - move:
           who: RB Trooper 1 (Siege)
@@ -2272,6 +2284,10 @@ events:
 
           pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
       - {waitmove: true}
+      - move:
+          who: Bridge warden
+          route: [through_on, up 2, turn_down, through_off]
+          wait: false
       - {se: Anim/metal}
       - move:
           who: RB Trooper 1 (Siege)
@@ -2770,6 +2786,10 @@ events:
 
           pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
       - {waitmove: true}
+      - move:
+          who: Bridge warden
+          route: [through_on, up 2, turn_down, through_off]
+          wait: false
       - {se: Anim/metal}
       - move:
           who: RB Trooper 1 (Siege)
@@ -3268,6 +3288,10 @@ events:
 
           pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
       - {waitmove: true}
+      - move:
+          who: Bridge warden
+          route: [through_on, up 2, turn_down, through_off]
+          wait: false
       - {se: Anim/metal}
       - move:
           who: RB Trooper 1 (Siege)

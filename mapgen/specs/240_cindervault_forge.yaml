@@ -960,25 +960,131 @@ events:
   - commands:
     - if: $game_variables[156] == 0
       then:
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {se: Anim/Fire1}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(1, 6, 14) : $game_screen.start_shake(1, 6, 14)'}
+      - {wait: 6}
       - '\pf[DARO,angry]Daro: Lumen went dark, Brann! Crownhaven bled our vents dry all winter while Ashkaar families burned floorboards!'
       - 'Daro: Crack the Caldera intake NOW—let the Flame Plate shatter before Orin''s clean-coat thieves march down here!'
+      - {se: Switch}
+      - move:
+          who: RB Intake lever (Forge)
+          route: [turn_right]
+          wait: true
+      - {se: Anim/Fire2}
+      - tone: [38, -12, -40, 10, 10]
+      - {script: 'defined?(pfm_shake) ? pfm_shake(4, 8, 22) : $game_screen.start_shake(4, 8, 22)'}
+      - move:
+          who: RB Radical 1 (Forge)
+          route:
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Radical 2 (Forge)
+          route:
+          - jump: [0, 0]
+          wait: false
+      - {wait: 10}
+      - move:
+          who: RB Brann (Forge)
+          route:
+          - turn_right
+          - jump: [0, 0]
+          wait: true
+      - {se: Anim/metal}
+      - move:
+          who: RB Intake lever (Forge)
+          route: [turn_left]
+          wait: true
+      - tone: [0, 0, 0, 0, 16]
+      - {wait: 8}
       - '\pf[BRANN,angry]Brann: Listen to yourself, Daro! Pull that pin and molten slag floods the Slag Ward in ninety seconds!'
       - 'Brann: Three hundred miners are eating supper down there—YOUR neighbors, YOUR cousins! You call burying them freedom?!'
       - '\pf[DARO,angry]Daro: Better buried on our own iron than chained to Zenith''s valves!'
+      - move:
+          who: RB Daro (Forge)
+          route: [face_player]
+          wait: false
+      - move:
+          who: RB Radical 1 (Forge)
+          route: [face_player]
+          wait: false
+      - move:
+          who: RB Radical 2 (Forge)
+          route: [face_player]
+          wait: false
+      - {waitmove: true}
       - 'Daro: And YOU—badge-clipper from Lumen! Keep walking or step onto the grates!'
+      - {script: '# walk 28 35 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 28).abs.times { r.push((px > 28) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 35).abs.times { r.push((py > 35) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Brann (Forge)
+          route: [turn_down]
+          wait: true
+      - move:
+          who: player
+          route: [up, turn_right]
+          wait: true
       - '\pf[BRANN,serious]Brann: Stand beside me, \PN! Nobody cracks Cindervault''s hearth on my shift!'
       - if: setBattleRule("field", :VOLCANIC); TrainerBattle.start(:RADICAL_DARO, "Daro", 1)
         then:
         - '\pf[DARO,angry]Daro: Tch... fine! Keep your precious foundry tonight, Brann! See how long Crownhaven lets you hold it!'
         - 'Daro: We''re taking the Ashmarch west—we''ll see how brave your little circuit stars are out in the ash!'
         - move:
+            who: RB Radical 1 (Forge)
+            route:
+            - through_on
+            - wait 0
+            - {speed: 4}
+            - down 3
+            - left 5
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Radical 2 (Forge)
+            route:
+            - through_on
+            - wait 4
+            - {speed: 4}
+            - down 3
+            - left 5
+            - {opacity: 0}
+            wait: false
+        - move:
             who: RB Daro (Forge)
             route:
-            - left
-            - left
-            - left
-            - down
+            - through_on
+            - {speed: 4}
+            - down 3
+            - left 6
             - {opacity: 0}
+            wait: true
+        - {wait: 8}
+        - move:
+            who: RB Brann (Forge)
+            route: [turn_right, wait 6]
+            wait: true
+        - {se: Mining hammer}
+        - move:
+            who: RB Intake lever (Forge)
+            route:
+            - jump: [0, 0]
+            wait: true
+        - {wait: 6}
+        - move:
+            who: RB Brann (Forge)
+            route: [face_player]
             wait: true
         - '\pf[BRANN,serious]Brann: Good iron in your stance, kid. You didn''t flinch when the heat climbed.'
         - 'Brann: Daro''s half-right about Crownhaven''s winters—and dead wrong about burning his own kin to prove it.'
@@ -1006,25 +1112,131 @@ events:
   - commands:
     - if: $game_variables[156] == 0
       then:
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {se: Anim/Fire1}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(1, 6, 14) : $game_screen.start_shake(1, 6, 14)'}
+      - {wait: 6}
       - '\pf[DARO,angry]Daro: Lumen went dark, Brann! Crownhaven bled our vents dry all winter while Ashkaar families burned floorboards!'
       - 'Daro: Crack the Caldera intake NOW—let the Flame Plate shatter before Orin''s clean-coat thieves march down here!'
+      - {se: Switch}
+      - move:
+          who: RB Intake lever (Forge)
+          route: [turn_right]
+          wait: true
+      - {se: Anim/Fire2}
+      - tone: [38, -12, -40, 10, 10]
+      - {script: 'defined?(pfm_shake) ? pfm_shake(4, 8, 22) : $game_screen.start_shake(4, 8, 22)'}
+      - move:
+          who: RB Radical 1 (Forge)
+          route:
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Radical 2 (Forge)
+          route:
+          - jump: [0, 0]
+          wait: false
+      - {wait: 10}
+      - move:
+          who: RB Brann (Forge)
+          route:
+          - turn_right
+          - jump: [0, 0]
+          wait: true
+      - {se: Anim/metal}
+      - move:
+          who: RB Intake lever (Forge)
+          route: [turn_left]
+          wait: true
+      - tone: [0, 0, 0, 0, 16]
+      - {wait: 8}
       - '\pf[BRANN,angry]Brann: Listen to yourself, Daro! Pull that pin and molten slag floods the Slag Ward in ninety seconds!'
       - 'Brann: Three hundred miners are eating supper down there—YOUR neighbors, YOUR cousins! You call burying them freedom?!'
       - '\pf[DARO,angry]Daro: Better buried on our own iron than chained to Zenith''s valves!'
+      - move:
+          who: RB Daro (Forge)
+          route: [face_player]
+          wait: false
+      - move:
+          who: RB Radical 1 (Forge)
+          route: [face_player]
+          wait: false
+      - move:
+          who: RB Radical 2 (Forge)
+          route: [face_player]
+          wait: false
+      - {waitmove: true}
       - 'Daro: And YOU—badge-clipper from Lumen! Keep walking or step onto the grates!'
+      - {script: '# walk 28 35 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 28).abs.times { r.push((px > 28) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 35).abs.times { r.push((py > 35) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Brann (Forge)
+          route: [turn_down]
+          wait: true
+      - move:
+          who: player
+          route: [up, turn_right]
+          wait: true
       - '\pf[BRANN,serious]Brann: Stand beside me, \PN! Nobody cracks Cindervault''s hearth on my shift!'
       - if: setBattleRule("field", :VOLCANIC); TrainerBattle.start(:RADICAL_DARO, "Daro", 1)
         then:
         - '\pf[DARO,angry]Daro: Tch... fine! Keep your precious foundry tonight, Brann! See how long Crownhaven lets you hold it!'
         - 'Daro: We''re taking the Ashmarch west—we''ll see how brave your little circuit stars are out in the ash!'
         - move:
+            who: RB Radical 1 (Forge)
+            route:
+            - through_on
+            - wait 0
+            - {speed: 4}
+            - down 3
+            - left 5
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Radical 2 (Forge)
+            route:
+            - through_on
+            - wait 4
+            - {speed: 4}
+            - down 3
+            - left 5
+            - {opacity: 0}
+            wait: false
+        - move:
             who: RB Daro (Forge)
             route:
-            - left
-            - left
-            - left
-            - down
+            - through_on
+            - {speed: 4}
+            - down 3
+            - left 6
             - {opacity: 0}
+            wait: true
+        - {wait: 8}
+        - move:
+            who: RB Brann (Forge)
+            route: [turn_right, wait 6]
+            wait: true
+        - {se: Mining hammer}
+        - move:
+            who: RB Intake lever (Forge)
+            route:
+            - jump: [0, 0]
+            wait: true
+        - {wait: 6}
+        - move:
+            who: RB Brann (Forge)
+            route: [face_player]
             wait: true
         - '\pf[BRANN,serious]Brann: Good iron in your stance, kid. You didn''t flinch when the heat climbed.'
         - 'Brann: Daro''s half-right about Crownhaven''s winters—and dead wrong about burning his own kin to prove it.'
@@ -1101,25 +1313,131 @@ events:
   - commands:
     - if: $game_variables[156] == 0
       then:
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {se: Anim/Fire1}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(1, 6, 14) : $game_screen.start_shake(1, 6, 14)'}
+      - {wait: 6}
       - '\pf[DARO,angry]Daro: Lumen went dark, Brann! Crownhaven bled our vents dry all winter while Ashkaar families burned floorboards!'
       - 'Daro: Crack the Caldera intake NOW—let the Flame Plate shatter before Orin''s clean-coat thieves march down here!'
+      - {se: Switch}
+      - move:
+          who: RB Intake lever (Forge)
+          route: [turn_right]
+          wait: true
+      - {se: Anim/Fire2}
+      - tone: [38, -12, -40, 10, 10]
+      - {script: 'defined?(pfm_shake) ? pfm_shake(4, 8, 22) : $game_screen.start_shake(4, 8, 22)'}
+      - move:
+          who: RB Radical 1 (Forge)
+          route:
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Radical 2 (Forge)
+          route:
+          - jump: [0, 0]
+          wait: false
+      - {wait: 10}
+      - move:
+          who: RB Brann (Forge)
+          route:
+          - turn_right
+          - jump: [0, 0]
+          wait: true
+      - {se: Anim/metal}
+      - move:
+          who: RB Intake lever (Forge)
+          route: [turn_left]
+          wait: true
+      - tone: [0, 0, 0, 0, 16]
+      - {wait: 8}
       - '\pf[BRANN,angry]Brann: Listen to yourself, Daro! Pull that pin and molten slag floods the Slag Ward in ninety seconds!'
       - 'Brann: Three hundred miners are eating supper down there—YOUR neighbors, YOUR cousins! You call burying them freedom?!'
       - '\pf[DARO,angry]Daro: Better buried on our own iron than chained to Zenith''s valves!'
+      - move:
+          who: RB Daro (Forge)
+          route: [face_player]
+          wait: false
+      - move:
+          who: RB Radical 1 (Forge)
+          route: [face_player]
+          wait: false
+      - move:
+          who: RB Radical 2 (Forge)
+          route: [face_player]
+          wait: false
+      - {waitmove: true}
       - 'Daro: And YOU—badge-clipper from Lumen! Keep walking or step onto the grates!'
+      - {script: '# walk 28 35 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 28).abs.times { r.push((px > 28) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 35).abs.times { r.push((py > 35) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Brann (Forge)
+          route: [turn_down]
+          wait: true
+      - move:
+          who: player
+          route: [up, turn_right]
+          wait: true
       - '\pf[BRANN,serious]Brann: Stand beside me, \PN! Nobody cracks Cindervault''s hearth on my shift!'
       - if: setBattleRule("field", :VOLCANIC); TrainerBattle.start(:RADICAL_DARO, "Daro", 1)
         then:
         - '\pf[DARO,angry]Daro: Tch... fine! Keep your precious foundry tonight, Brann! See how long Crownhaven lets you hold it!'
         - 'Daro: We''re taking the Ashmarch west—we''ll see how brave your little circuit stars are out in the ash!'
         - move:
+            who: RB Radical 1 (Forge)
+            route:
+            - through_on
+            - wait 0
+            - {speed: 4}
+            - down 3
+            - left 5
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Radical 2 (Forge)
+            route:
+            - through_on
+            - wait 4
+            - {speed: 4}
+            - down 3
+            - left 5
+            - {opacity: 0}
+            wait: false
+        - move:
             who: RB Daro (Forge)
             route:
-            - left
-            - left
-            - left
-            - down
+            - through_on
+            - {speed: 4}
+            - down 3
+            - left 6
             - {opacity: 0}
+            wait: true
+        - {wait: 8}
+        - move:
+            who: RB Brann (Forge)
+            route: [turn_right, wait 6]
+            wait: true
+        - {se: Mining hammer}
+        - move:
+            who: RB Intake lever (Forge)
+            route:
+            - jump: [0, 0]
+            wait: true
+        - {wait: 6}
+        - move:
+            who: RB Brann (Forge)
+            route: [face_player]
             wait: true
         - '\pf[BRANN,serious]Brann: Good iron in your stance, kid. You didn''t flinch when the heat climbed.'
         - 'Brann: Daro''s half-right about Crownhaven''s winters—and dead wrong about burning his own kin to prove it.'
@@ -1149,25 +1467,131 @@ events:
   - commands:
     - if: $game_variables[156] == 0
       then:
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {se: Anim/Fire1}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(1, 6, 14) : $game_screen.start_shake(1, 6, 14)'}
+      - {wait: 6}
       - '\pf[DARO,angry]Daro: Lumen went dark, Brann! Crownhaven bled our vents dry all winter while Ashkaar families burned floorboards!'
       - 'Daro: Crack the Caldera intake NOW—let the Flame Plate shatter before Orin''s clean-coat thieves march down here!'
+      - {se: Switch}
+      - move:
+          who: RB Intake lever (Forge)
+          route: [turn_right]
+          wait: true
+      - {se: Anim/Fire2}
+      - tone: [38, -12, -40, 10, 10]
+      - {script: 'defined?(pfm_shake) ? pfm_shake(4, 8, 22) : $game_screen.start_shake(4, 8, 22)'}
+      - move:
+          who: RB Radical 1 (Forge)
+          route:
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Radical 2 (Forge)
+          route:
+          - jump: [0, 0]
+          wait: false
+      - {wait: 10}
+      - move:
+          who: RB Brann (Forge)
+          route:
+          - turn_right
+          - jump: [0, 0]
+          wait: true
+      - {se: Anim/metal}
+      - move:
+          who: RB Intake lever (Forge)
+          route: [turn_left]
+          wait: true
+      - tone: [0, 0, 0, 0, 16]
+      - {wait: 8}
       - '\pf[BRANN,angry]Brann: Listen to yourself, Daro! Pull that pin and molten slag floods the Slag Ward in ninety seconds!'
       - 'Brann: Three hundred miners are eating supper down there—YOUR neighbors, YOUR cousins! You call burying them freedom?!'
       - '\pf[DARO,angry]Daro: Better buried on our own iron than chained to Zenith''s valves!'
+      - move:
+          who: RB Daro (Forge)
+          route: [face_player]
+          wait: false
+      - move:
+          who: RB Radical 1 (Forge)
+          route: [face_player]
+          wait: false
+      - move:
+          who: RB Radical 2 (Forge)
+          route: [face_player]
+          wait: false
+      - {waitmove: true}
       - 'Daro: And YOU—badge-clipper from Lumen! Keep walking or step onto the grates!'
+      - {script: '# walk 28 35 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 28).abs.times { r.push((px > 28) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 35).abs.times { r.push((py > 35) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Brann (Forge)
+          route: [turn_down]
+          wait: true
+      - move:
+          who: player
+          route: [up, turn_right]
+          wait: true
       - '\pf[BRANN,serious]Brann: Stand beside me, \PN! Nobody cracks Cindervault''s hearth on my shift!'
       - if: setBattleRule("field", :VOLCANIC); TrainerBattle.start(:RADICAL_DARO, "Daro", 1)
         then:
         - '\pf[DARO,angry]Daro: Tch... fine! Keep your precious foundry tonight, Brann! See how long Crownhaven lets you hold it!'
         - 'Daro: We''re taking the Ashmarch west—we''ll see how brave your little circuit stars are out in the ash!'
         - move:
+            who: RB Radical 1 (Forge)
+            route:
+            - through_on
+            - wait 0
+            - {speed: 4}
+            - down 3
+            - left 5
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Radical 2 (Forge)
+            route:
+            - through_on
+            - wait 4
+            - {speed: 4}
+            - down 3
+            - left 5
+            - {opacity: 0}
+            wait: false
+        - move:
             who: RB Daro (Forge)
             route:
-            - left
-            - left
-            - left
-            - down
+            - through_on
+            - {speed: 4}
+            - down 3
+            - left 6
             - {opacity: 0}
+            wait: true
+        - {wait: 8}
+        - move:
+            who: RB Brann (Forge)
+            route: [turn_right, wait 6]
+            wait: true
+        - {se: Mining hammer}
+        - move:
+            who: RB Intake lever (Forge)
+            route:
+            - jump: [0, 0]
+            wait: true
+        - {wait: 6}
+        - move:
+            who: RB Brann (Forge)
+            route: [face_player]
             wait: true
         - '\pf[BRANN,serious]Brann: Good iron in your stance, kid. You didn''t flinch when the heat climbed.'
         - 'Brann: Daro''s half-right about Crownhaven''s winters—and dead wrong about burning his own kin to prove it.'
@@ -1510,3 +1934,63 @@ events:
     cond:
       var: [STORY_CHAPTER, 9]
   story: tipping_point
+- type: event
+  name: RB Intake lever (Forge)
+  at: [29, 33]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_box_lever, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 7]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 1]
+  story: reboot_ch7
+- type: event
+  name: RB Radical 1 (Forge)
+  at: [27, 34]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: right}
+    cond:
+      var: [STORY_CHAPTER, 7]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 1]
+  story: reboot_ch7
+- type: event
+  name: RB Radical 2 (Forge)
+  at: [27, 35]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_ASHKAAR_SOLDIER_F, dir: up}
+    cond:
+      var: [STORY_CHAPTER, 7]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 1]
+  story: reboot_ch7

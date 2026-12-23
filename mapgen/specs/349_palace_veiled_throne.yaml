@@ -166,9 +166,51 @@ events:
         - '\pf[VEX,deadpan]Vex: And every time, you came out the next morning and they cheered.'
         - 'Vex: You know what that makes you? The only person in this room who''s any good at this.'
         - '\pf[VEX,smug]Vex: So stop carrying it for other people. Take it.'
+      - {script: '# walk 13 17 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 13).abs.times { r.push((px > 13) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 17).abs.times { r.push((py > 17) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
       - {se: Earthquake}
-      - {script: '$game_screen.start_shake(5, 9, 24)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(6, 9, 24) : $game_screen.start_shake(6, 9, 24)'}
+      - move:
+          who: RB Orin (Throne)
+          route: [dir_fix_on, up, dir_fix_off]
+          wait: true
       - {wait: 14}
+      - {se: Crash}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(255, 255, 255, 10, 200) : $game_screen.start_flash(Color.new(255, 255, 255, 200), 10)'}
+      - move:
+          who: RB Arch 1 (Throne)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 255}
+          - jump: [0, 3]
+          wait: false
+      - move:
+          who: RB Arch 2 (Throne)
+          route:
+          - through_on
+          - wait 3
+          - {opacity: 255}
+          - jump: [0, 3]
+          wait: false
+      - move:
+          who: RB Arch 3 (Throne)
+          route:
+          - through_on
+          - wait 6
+          - {opacity: 255}
+          - jump: [0, 3]
+          wait: false
+      - {waitmove: true}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(8, 12, 12) : $game_screen.start_shake(8, 12, 12)'}
       - {se: Cries/ZYGARDE}
       - move:
           who: RB Zygarde (Throne)
@@ -181,9 +223,35 @@ events:
           - {opacity: 255}
           wait: true
       - move:
+          who: RB Zygarde small (Throne)
+          route:
+          - through_on
+          - {speed: 5}
+          - left
+          - down
+          - left 2
+          - turn_right
+          wait: false
+      - {se: Anim/metal}
+      - move:
+          who: RB Mind Plate (Throne)
+          route:
+          - through_on
+          - {opacity: 255}
+          - jump: [1, 5]
+          wait: true
+      - move:
           who: RB Mila (Throne)
           route:
           - {opacity: 255}
+          wait: true
+      - move:
+          who: RB Mila (Throne)
+          route:
+          - through_on
+          - {speed: 5}
+          - up 4
+          - turn_up
           wait: true
       - '\pf[MILA,panic]Mila: Harlan! The arch! It''s coming down on top of you!'
       - '\pf[HARLAN,panic]Harlan: Never mind me! Zygarde''s in bits, he''s all over the floor, and that machine''s still pulling at him!'
@@ -197,19 +265,109 @@ events:
           - - '\pf[VEX,deadpan]Vex: ...After all that. Huh.'
             - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :harlan)'}
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - left
+                - up 2
+                - {speed: 3}
+                - turn_up
+                - through_off
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 18) : $game_screen.start_shake(5, 10, 18)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, left, turn_right]
+                wait: true
+            - {wait: 6}
+            - move:
+                who: RB Orin (Throne)
+                route: [through_on, right 3, down 3, turn_down]
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_left]
+                wait: false
+            - move:
+                who: player
+                route: [turn_right]
+                wait: true
             - '\pf[HARLAN,shocked]Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
             - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
             - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
                 wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_left]
+                wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, turn_left]
+                wait: true
+            - move:
+                who: player
+                route: [turn_left]
+                wait: true
             - '\pf[HARLAN,sad]Harlan: Where is he? Help me look. He goes in the cracks when he''s frightened. Look in the cracks.'
+            - move:
+                who: RB Mila (Throne)
+                route: [through_on, turn_left, left, turn_up]
+                wait: true
+            - {wait: 10}
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - jump: [0, 0]
+                - turn_down
+                wait: true
             - '\pf[MILA,sad]Mila: There''s one here. It''s tiny. It''s... hello. It''s all right.'
             - 'Champion Harlan: That''s one. There''s meant to be a hundred.'
             - '\pf[HARLAN,neutral]Harlan: You should''ve let it land on me, kid. ...No. Don''t listen to that. Thank you.'
@@ -219,17 +377,110 @@ events:
           - - '\pf[VEX,deadpan]Vex: ...After all that. Huh.'
             - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :plate)'}
+            - move:
+                who: RB Mila (Throne)
+                route:
+                - through_on
+                - {speed: 5}
+                - right 2
+                - up 2
+                - turn_up
+                wait: false
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - right 3
+                - {speed: 3}
+                - turn_right
+                - through_off
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 18) : $game_screen.start_shake(5, 10, 18)'}
+            - move:
+                who: player
+                route: [turn_left]
+                wait: true
+            - {wait: 10}
             - '\pf[MILA,panic]Mila: I''ve got him! I''ve got Harlan! Keep going, \PN, keep going!'
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, turn_right]
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_right, right, face_player]
+                wait: true
+            - move:
+                who: player
+                route: [turn_up]
+                wait: true
             - '\pf[ORIN,neutral]Director Orin: ...Four steps. Well done.'
             - '\pf[ORIN,serious]Director Orin: It''s what I would have done. I''d like you to think about that, on the road.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
+                wait: true
+            - {script: '# walk 14 15 left x
+
+                px, py, r = $game_player.x, $game_player.y, []
+
+                (px - 14).abs.times { r.push((px > 14) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+                (py - 15).abs.times { r.push((py > 15) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+                pbMoveRoute($game_player, r + [PBMoveRoute::TURN_LEFT])'}
+            - {waitmove: true}
+            - move:
+                who: RB Mila (Throne)
+                route: [turn_right]
+                wait: false
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_right]
                 wait: true
             - '\pf[HARLAN,sad]Harlan: Is it whole? The Plate? ...Good. Then one of us kept hold of something.'
             - 'Champion Harlan: I''ve got three bits of him in my coat. I can''t find the rest. I can''t lift this arm to look.'
@@ -240,26 +491,205 @@ events:
           - - '\pf[VEX,deadpan]Vex: ...After all that. Huh.'
             - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :zygarde)'}
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - left 3
+                - up
+                - {speed: 3}
+                - turn_left
+                - through_off
+                wait: true
+            - {se: Cries/ZYGARDE}
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - jump: [0, 0]
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(8, 12, 22) : $game_screen.start_shake(8, 12, 22)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - {wait: 8}
+            - move:
+                who: player
+                route: [turn_up]
+                wait: true
+            - move:
+                who: RB Mila (Throne)
+                route:
+                - turn_up
+                - jump: [0, 0]
+                wait: true
             - '\pf[MILA,panic]Mila: HARLAN!'
+            - move:
+                who: RB Orin (Throne)
+                route: [through_on, right 3, down 3, turn_down]
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_left]
+                wait: true
             - '\pf[ORIN,neutral]Director Orin: You went past a man to get to it. I don''t say that as an insult. I only want to remember it properly.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
                 wait: true
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: false
+            - {wait: 14}
             - {se: Cries/ZYGARDE}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(2, 5, 30) : $game_screen.start_shake(2, 5, 30)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
             - {wait: 16}
             - '\pf[MILA,shocked]Mila: \PN, the glass is moving. The glass on top of him. That''s Zygarde! There''s hardly any of it, and it''s lifting the whole arch!'
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Zygarde (Throne)
+                route:
+                - turn_right
+                - {opacity: 90}
+                - wait 3
+                - {opacity: 180}
+                - wait 3
+                - {opacity: 255}
+                wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_left]
+                wait: true
             - '\pf[HARLAN,sad]Harlan: Easy. Easy, boy. Leave it, it''s only a leg.'
             - '\pf[HARLAN,happy]Harlan: ...He''s all here? You got all of him? Then I''ve got nothing to complain about.'
             - '\pf[HARLAN,serious]Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
             - 'Champion Harlan: Take Antumbra Gate B south into Cragholm and Ossaria. Rally the Wardens before he binds all seventeen!'
             - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
-          - - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
+          - - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - right 3
+                - {speed: 3}
+                - turn_right
+                - through_off
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
+            - {script: 'defined?(pfm_flash) ? pfm_flash(200, 90, 230, 14, 200) : $game_screen.start_flash(Color.new(200, 90, 230, 200), 14)'}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(4, 9, 16) : $game_screen.start_shake(4, 9, 16)'}
+            - move:
+                who: RB Harlan (Throne)
+                route: [face_player]
+                wait: false
+            - move:
+                who: RB Orin (Throne)
+                route: [face_player]
+                wait: false
+            - move:
+                who: RB Mila (Throne)
+                route: [face_player]
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: player
+                route: [turn_down]
+                wait: true
+            - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
             - {script: Prismfall.start_ruin_route(true)}
             - {se: Anim/Psychic}
             - {wait: 14}
@@ -270,7 +700,11 @@ events:
             - '\pf[MILA,panic]Mila: Harlan, give me your hand! I''ve got you! MOVE!'
             - '\pf[HARLAN,angry]Harlan: ...Hear me, \PN. Every Warden, every rival, and even Orin himself will stand in your path from tonight on.'
             - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
-          - - '\pf[HARLAN,shocked]Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
+          - - move:
+                who: RB Orin (Throne)
+                route: [through_on, left, down, turn_down]
+                wait: true
+            - '\pf[HARLAN,shocked]Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
             - '\pf[HARLAN,sad]Harlan: I thought you were the one who wouldn''t trade Velmora''s voice for a quiet cage...'
             - '\pf[ORIN,happy]Director Orin: A remarkably wise surrender, \PN. Few challengers recognize the shape of history before it crushes them.'
             - '\pf[ORIN,neutral]Director Orin: Rise. Seal Zygarde''s cells in brass. The Mandate holds, and you can all go home now.'
@@ -281,19 +715,109 @@ events:
           branches:
           - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :harlan)'}
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - left
+                - up 2
+                - {speed: 3}
+                - turn_up
+                - through_off
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 18) : $game_screen.start_shake(5, 10, 18)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, left, turn_right]
+                wait: true
+            - {wait: 6}
+            - move:
+                who: RB Orin (Throne)
+                route: [through_on, right 3, down 3, turn_down]
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_left]
+                wait: false
+            - move:
+                who: player
+                route: [turn_right]
+                wait: true
             - '\pf[HARLAN,shocked]Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
             - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
             - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
                 wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_left]
+                wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, turn_left]
+                wait: true
+            - move:
+                who: player
+                route: [turn_left]
+                wait: true
             - '\pf[HARLAN,sad]Harlan: Where is he? Help me look. He goes in the cracks when he''s frightened. Look in the cracks.'
+            - move:
+                who: RB Mila (Throne)
+                route: [through_on, turn_left, left, turn_up]
+                wait: true
+            - {wait: 10}
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - jump: [0, 0]
+                - turn_down
+                wait: true
             - '\pf[MILA,sad]Mila: There''s one here. It''s tiny. It''s... hello. It''s all right.'
             - 'Champion Harlan: That''s one. There''s meant to be a hundred.'
             - '\pf[HARLAN,neutral]Harlan: You should''ve let it land on me, kid. ...No. Don''t listen to that. Thank you.'
@@ -302,17 +826,110 @@ events:
             - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
           - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :plate)'}
+            - move:
+                who: RB Mila (Throne)
+                route:
+                - through_on
+                - {speed: 5}
+                - right 2
+                - up 2
+                - turn_up
+                wait: false
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - right 3
+                - {speed: 3}
+                - turn_right
+                - through_off
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 18) : $game_screen.start_shake(5, 10, 18)'}
+            - move:
+                who: player
+                route: [turn_left]
+                wait: true
+            - {wait: 10}
             - '\pf[MILA,panic]Mila: I''ve got him! I''ve got Harlan! Keep going, \PN, keep going!'
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, turn_right]
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_right, right, face_player]
+                wait: true
+            - move:
+                who: player
+                route: [turn_up]
+                wait: true
             - '\pf[ORIN,neutral]Director Orin: ...Four steps. Well done.'
             - '\pf[ORIN,serious]Director Orin: It''s what I would have done. I''d like you to think about that, on the road.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
+                wait: true
+            - {script: '# walk 14 15 left x
+
+                px, py, r = $game_player.x, $game_player.y, []
+
+                (px - 14).abs.times { r.push((px > 14) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+                (py - 15).abs.times { r.push((py > 15) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+                pbMoveRoute($game_player, r + [PBMoveRoute::TURN_LEFT])'}
+            - {waitmove: true}
+            - move:
+                who: RB Mila (Throne)
+                route: [turn_right]
+                wait: false
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_right]
                 wait: true
             - '\pf[HARLAN,sad]Harlan: Is it whole? The Plate? ...Good. Then one of us kept hold of something.'
             - 'Champion Harlan: I''ve got three bits of him in my coat. I can''t find the rest. I can''t lift this arm to look.'
@@ -322,20 +939,158 @@ events:
             - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
           - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :zygarde)'}
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - left 3
+                - up
+                - {speed: 3}
+                - turn_left
+                - through_off
+                wait: true
+            - {se: Cries/ZYGARDE}
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - jump: [0, 0]
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(8, 12, 22) : $game_screen.start_shake(8, 12, 22)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - {wait: 8}
+            - move:
+                who: player
+                route: [turn_up]
+                wait: true
+            - move:
+                who: RB Mila (Throne)
+                route:
+                - turn_up
+                - jump: [0, 0]
+                wait: true
             - '\pf[MILA,panic]Mila: HARLAN!'
+            - move:
+                who: RB Orin (Throne)
+                route: [through_on, right 3, down 3, turn_down]
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_left]
+                wait: true
             - '\pf[ORIN,neutral]Director Orin: You went past a man to get to it. I don''t say that as an insult. I only want to remember it properly.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
                 wait: true
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: false
+            - {wait: 14}
             - {se: Cries/ZYGARDE}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(2, 5, 30) : $game_screen.start_shake(2, 5, 30)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
             - {wait: 16}
             - '\pf[MILA,shocked]Mila: \PN, the glass is moving. The glass on top of him. That''s Zygarde! There''s hardly any of it, and it''s lifting the whole arch!'
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Zygarde (Throne)
+                route:
+                - turn_right
+                - {opacity: 90}
+                - wait 3
+                - {opacity: 180}
+                - wait 3
+                - {opacity: 255}
+                wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_left]
+                wait: true
             - '\pf[HARLAN,sad]Harlan: Easy. Easy, boy. Leave it, it''s only a leg.'
             - '\pf[HARLAN,happy]Harlan: ...He''s all here? You got all of him? Then I''ve got nothing to complain about.'
             - '\pf[HARLAN,serious]Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
@@ -426,9 +1181,51 @@ events:
         - '\pf[VEX,deadpan]Vex: And every time, you came out the next morning and they cheered.'
         - 'Vex: You know what that makes you? The only person in this room who''s any good at this.'
         - '\pf[VEX,smug]Vex: So stop carrying it for other people. Take it.'
+      - {script: '# walk 13 17 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 13).abs.times { r.push((px > 13) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 17).abs.times { r.push((py > 17) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
       - {se: Earthquake}
-      - {script: '$game_screen.start_shake(5, 9, 24)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(6, 9, 24) : $game_screen.start_shake(6, 9, 24)'}
+      - move:
+          who: RB Orin (Throne)
+          route: [dir_fix_on, up, dir_fix_off]
+          wait: true
       - {wait: 14}
+      - {se: Crash}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(255, 255, 255, 10, 200) : $game_screen.start_flash(Color.new(255, 255, 255, 200), 10)'}
+      - move:
+          who: RB Arch 1 (Throne)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 255}
+          - jump: [0, 3]
+          wait: false
+      - move:
+          who: RB Arch 2 (Throne)
+          route:
+          - through_on
+          - wait 3
+          - {opacity: 255}
+          - jump: [0, 3]
+          wait: false
+      - move:
+          who: RB Arch 3 (Throne)
+          route:
+          - through_on
+          - wait 6
+          - {opacity: 255}
+          - jump: [0, 3]
+          wait: false
+      - {waitmove: true}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(8, 12, 12) : $game_screen.start_shake(8, 12, 12)'}
       - {se: Cries/ZYGARDE}
       - move:
           who: RB Zygarde (Throne)
@@ -441,9 +1238,35 @@ events:
           - {opacity: 255}
           wait: true
       - move:
+          who: RB Zygarde small (Throne)
+          route:
+          - through_on
+          - {speed: 5}
+          - left
+          - down
+          - left 2
+          - turn_right
+          wait: false
+      - {se: Anim/metal}
+      - move:
+          who: RB Mind Plate (Throne)
+          route:
+          - through_on
+          - {opacity: 255}
+          - jump: [1, 5]
+          wait: true
+      - move:
           who: RB Mila (Throne)
           route:
           - {opacity: 255}
+          wait: true
+      - move:
+          who: RB Mila (Throne)
+          route:
+          - through_on
+          - {speed: 5}
+          - up 4
+          - turn_up
           wait: true
       - '\pf[MILA,panic]Mila: Harlan! The arch! It''s coming down on top of you!'
       - '\pf[HARLAN,panic]Harlan: Never mind me! Zygarde''s in bits, he''s all over the floor, and that machine''s still pulling at him!'
@@ -457,19 +1280,109 @@ events:
           - - '\pf[VEX,deadpan]Vex: ...After all that. Huh.'
             - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :harlan)'}
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - left
+                - up 2
+                - {speed: 3}
+                - turn_up
+                - through_off
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 18) : $game_screen.start_shake(5, 10, 18)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, left, turn_right]
+                wait: true
+            - {wait: 6}
+            - move:
+                who: RB Orin (Throne)
+                route: [through_on, right 3, down 3, turn_down]
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_left]
+                wait: false
+            - move:
+                who: player
+                route: [turn_right]
+                wait: true
             - '\pf[HARLAN,shocked]Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
             - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
             - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
                 wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_left]
+                wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, turn_left]
+                wait: true
+            - move:
+                who: player
+                route: [turn_left]
+                wait: true
             - '\pf[HARLAN,sad]Harlan: Where is he? Help me look. He goes in the cracks when he''s frightened. Look in the cracks.'
+            - move:
+                who: RB Mila (Throne)
+                route: [through_on, turn_left, left, turn_up]
+                wait: true
+            - {wait: 10}
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - jump: [0, 0]
+                - turn_down
+                wait: true
             - '\pf[MILA,sad]Mila: There''s one here. It''s tiny. It''s... hello. It''s all right.'
             - 'Champion Harlan: That''s one. There''s meant to be a hundred.'
             - '\pf[HARLAN,neutral]Harlan: You should''ve let it land on me, kid. ...No. Don''t listen to that. Thank you.'
@@ -479,17 +1392,110 @@ events:
           - - '\pf[VEX,deadpan]Vex: ...After all that. Huh.'
             - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :plate)'}
+            - move:
+                who: RB Mila (Throne)
+                route:
+                - through_on
+                - {speed: 5}
+                - right 2
+                - up 2
+                - turn_up
+                wait: false
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - right 3
+                - {speed: 3}
+                - turn_right
+                - through_off
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 18) : $game_screen.start_shake(5, 10, 18)'}
+            - move:
+                who: player
+                route: [turn_left]
+                wait: true
+            - {wait: 10}
             - '\pf[MILA,panic]Mila: I''ve got him! I''ve got Harlan! Keep going, \PN, keep going!'
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, turn_right]
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_right, right, face_player]
+                wait: true
+            - move:
+                who: player
+                route: [turn_up]
+                wait: true
             - '\pf[ORIN,neutral]Director Orin: ...Four steps. Well done.'
             - '\pf[ORIN,serious]Director Orin: It''s what I would have done. I''d like you to think about that, on the road.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
+                wait: true
+            - {script: '# walk 14 15 left x
+
+                px, py, r = $game_player.x, $game_player.y, []
+
+                (px - 14).abs.times { r.push((px > 14) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+                (py - 15).abs.times { r.push((py > 15) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+                pbMoveRoute($game_player, r + [PBMoveRoute::TURN_LEFT])'}
+            - {waitmove: true}
+            - move:
+                who: RB Mila (Throne)
+                route: [turn_right]
+                wait: false
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_right]
                 wait: true
             - '\pf[HARLAN,sad]Harlan: Is it whole? The Plate? ...Good. Then one of us kept hold of something.'
             - 'Champion Harlan: I''ve got three bits of him in my coat. I can''t find the rest. I can''t lift this arm to look.'
@@ -500,26 +1506,205 @@ events:
           - - '\pf[VEX,deadpan]Vex: ...After all that. Huh.'
             - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :zygarde)'}
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - left 3
+                - up
+                - {speed: 3}
+                - turn_left
+                - through_off
+                wait: true
+            - {se: Cries/ZYGARDE}
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - jump: [0, 0]
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(8, 12, 22) : $game_screen.start_shake(8, 12, 22)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - {wait: 8}
+            - move:
+                who: player
+                route: [turn_up]
+                wait: true
+            - move:
+                who: RB Mila (Throne)
+                route:
+                - turn_up
+                - jump: [0, 0]
+                wait: true
             - '\pf[MILA,panic]Mila: HARLAN!'
+            - move:
+                who: RB Orin (Throne)
+                route: [through_on, right 3, down 3, turn_down]
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_left]
+                wait: true
             - '\pf[ORIN,neutral]Director Orin: You went past a man to get to it. I don''t say that as an insult. I only want to remember it properly.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
                 wait: true
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: false
+            - {wait: 14}
             - {se: Cries/ZYGARDE}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(2, 5, 30) : $game_screen.start_shake(2, 5, 30)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
             - {wait: 16}
             - '\pf[MILA,shocked]Mila: \PN, the glass is moving. The glass on top of him. That''s Zygarde! There''s hardly any of it, and it''s lifting the whole arch!'
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Zygarde (Throne)
+                route:
+                - turn_right
+                - {opacity: 90}
+                - wait 3
+                - {opacity: 180}
+                - wait 3
+                - {opacity: 255}
+                wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_left]
+                wait: true
             - '\pf[HARLAN,sad]Harlan: Easy. Easy, boy. Leave it, it''s only a leg.'
             - '\pf[HARLAN,happy]Harlan: ...He''s all here? You got all of him? Then I''ve got nothing to complain about.'
             - '\pf[HARLAN,serious]Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
             - 'Champion Harlan: Take Antumbra Gate B south into Cragholm and Ossaria. Rally the Wardens before he binds all seventeen!'
             - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
-          - - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
+          - - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - right 3
+                - {speed: 3}
+                - turn_right
+                - through_off
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
+            - {script: 'defined?(pfm_flash) ? pfm_flash(200, 90, 230, 14, 200) : $game_screen.start_flash(Color.new(200, 90, 230, 200), 14)'}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(4, 9, 16) : $game_screen.start_shake(4, 9, 16)'}
+            - move:
+                who: RB Harlan (Throne)
+                route: [face_player]
+                wait: false
+            - move:
+                who: RB Orin (Throne)
+                route: [face_player]
+                wait: false
+            - move:
+                who: RB Mila (Throne)
+                route: [face_player]
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: player
+                route: [turn_down]
+                wait: true
+            - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
             - {script: Prismfall.start_ruin_route(true)}
             - {se: Anim/Psychic}
             - {wait: 14}
@@ -530,7 +1715,11 @@ events:
             - '\pf[MILA,panic]Mila: Harlan, give me your hand! I''ve got you! MOVE!'
             - '\pf[HARLAN,angry]Harlan: ...Hear me, \PN. Every Warden, every rival, and even Orin himself will stand in your path from tonight on.'
             - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
-          - - '\pf[HARLAN,shocked]Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
+          - - move:
+                who: RB Orin (Throne)
+                route: [through_on, left, down, turn_down]
+                wait: true
+            - '\pf[HARLAN,shocked]Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
             - '\pf[HARLAN,sad]Harlan: I thought you were the one who wouldn''t trade Velmora''s voice for a quiet cage...'
             - '\pf[ORIN,happy]Director Orin: A remarkably wise surrender, \PN. Few challengers recognize the shape of history before it crushes them.'
             - '\pf[ORIN,neutral]Director Orin: Rise. Seal Zygarde''s cells in brass. The Mandate holds, and you can all go home now.'
@@ -541,19 +1730,109 @@ events:
           branches:
           - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :harlan)'}
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - left
+                - up 2
+                - {speed: 3}
+                - turn_up
+                - through_off
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 18) : $game_screen.start_shake(5, 10, 18)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, left, turn_right]
+                wait: true
+            - {wait: 6}
+            - move:
+                who: RB Orin (Throne)
+                route: [through_on, right 3, down 3, turn_down]
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_left]
+                wait: false
+            - move:
+                who: player
+                route: [turn_right]
+                wait: true
             - '\pf[HARLAN,shocked]Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
             - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
             - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
                 wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_left]
+                wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, turn_left]
+                wait: true
+            - move:
+                who: player
+                route: [turn_left]
+                wait: true
             - '\pf[HARLAN,sad]Harlan: Where is he? Help me look. He goes in the cracks when he''s frightened. Look in the cracks.'
+            - move:
+                who: RB Mila (Throne)
+                route: [through_on, turn_left, left, turn_up]
+                wait: true
+            - {wait: 10}
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - jump: [0, 0]
+                - turn_down
+                wait: true
             - '\pf[MILA,sad]Mila: There''s one here. It''s tiny. It''s... hello. It''s all right.'
             - 'Champion Harlan: That''s one. There''s meant to be a hundred.'
             - '\pf[HARLAN,neutral]Harlan: You should''ve let it land on me, kid. ...No. Don''t listen to that. Thank you.'
@@ -562,17 +1841,110 @@ events:
             - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
           - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :plate)'}
+            - move:
+                who: RB Mila (Throne)
+                route:
+                - through_on
+                - {speed: 5}
+                - right 2
+                - up 2
+                - turn_up
+                wait: false
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - right 3
+                - {speed: 3}
+                - turn_right
+                - through_off
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 18) : $game_screen.start_shake(5, 10, 18)'}
+            - move:
+                who: player
+                route: [turn_left]
+                wait: true
+            - {wait: 10}
             - '\pf[MILA,panic]Mila: I''ve got him! I''ve got Harlan! Keep going, \PN, keep going!'
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, turn_right]
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_right, right, face_player]
+                wait: true
+            - move:
+                who: player
+                route: [turn_up]
+                wait: true
             - '\pf[ORIN,neutral]Director Orin: ...Four steps. Well done.'
             - '\pf[ORIN,serious]Director Orin: It''s what I would have done. I''d like you to think about that, on the road.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
+                wait: true
+            - {script: '# walk 14 15 left x
+
+                px, py, r = $game_player.x, $game_player.y, []
+
+                (px - 14).abs.times { r.push((px > 14) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+                (py - 15).abs.times { r.push((py > 15) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+                pbMoveRoute($game_player, r + [PBMoveRoute::TURN_LEFT])'}
+            - {waitmove: true}
+            - move:
+                who: RB Mila (Throne)
+                route: [turn_right]
+                wait: false
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_right]
                 wait: true
             - '\pf[HARLAN,sad]Harlan: Is it whole? The Plate? ...Good. Then one of us kept hold of something.'
             - 'Champion Harlan: I''ve got three bits of him in my coat. I can''t find the rest. I can''t lift this arm to look.'
@@ -582,20 +1954,158 @@ events:
             - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
           - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :zygarde)'}
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - left 3
+                - up
+                - {speed: 3}
+                - turn_left
+                - through_off
+                wait: true
+            - {se: Cries/ZYGARDE}
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - jump: [0, 0]
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(8, 12, 22) : $game_screen.start_shake(8, 12, 22)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - {wait: 8}
+            - move:
+                who: player
+                route: [turn_up]
+                wait: true
+            - move:
+                who: RB Mila (Throne)
+                route:
+                - turn_up
+                - jump: [0, 0]
+                wait: true
             - '\pf[MILA,panic]Mila: HARLAN!'
+            - move:
+                who: RB Orin (Throne)
+                route: [through_on, right 3, down 3, turn_down]
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_left]
+                wait: true
             - '\pf[ORIN,neutral]Director Orin: You went past a man to get to it. I don''t say that as an insult. I only want to remember it properly.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
                 wait: true
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: false
+            - {wait: 14}
             - {se: Cries/ZYGARDE}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(2, 5, 30) : $game_screen.start_shake(2, 5, 30)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
             - {wait: 16}
             - '\pf[MILA,shocked]Mila: \PN, the glass is moving. The glass on top of him. That''s Zygarde! There''s hardly any of it, and it''s lifting the whole arch!'
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Zygarde (Throne)
+                route:
+                - turn_right
+                - {opacity: 90}
+                - wait 3
+                - {opacity: 180}
+                - wait 3
+                - {opacity: 255}
+                wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_left]
+                wait: true
             - '\pf[HARLAN,sad]Harlan: Easy. Easy, boy. Leave it, it''s only a leg.'
             - '\pf[HARLAN,happy]Harlan: ...He''s all here? You got all of him? Then I''ve got nothing to complain about.'
             - '\pf[HARLAN,serious]Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
@@ -667,9 +2177,51 @@ events:
         - '\pf[VEX,deadpan]Vex: And every time, you came out the next morning and they cheered.'
         - 'Vex: You know what that makes you? The only person in this room who''s any good at this.'
         - '\pf[VEX,smug]Vex: So stop carrying it for other people. Take it.'
+      - {script: '# walk 13 17 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 13).abs.times { r.push((px > 13) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 17).abs.times { r.push((py > 17) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
       - {se: Earthquake}
-      - {script: '$game_screen.start_shake(5, 9, 24)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(6, 9, 24) : $game_screen.start_shake(6, 9, 24)'}
+      - move:
+          who: RB Orin (Throne)
+          route: [dir_fix_on, up, dir_fix_off]
+          wait: true
       - {wait: 14}
+      - {se: Crash}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(255, 255, 255, 10, 200) : $game_screen.start_flash(Color.new(255, 255, 255, 200), 10)'}
+      - move:
+          who: RB Arch 1 (Throne)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 255}
+          - jump: [0, 3]
+          wait: false
+      - move:
+          who: RB Arch 2 (Throne)
+          route:
+          - through_on
+          - wait 3
+          - {opacity: 255}
+          - jump: [0, 3]
+          wait: false
+      - move:
+          who: RB Arch 3 (Throne)
+          route:
+          - through_on
+          - wait 6
+          - {opacity: 255}
+          - jump: [0, 3]
+          wait: false
+      - {waitmove: true}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(8, 12, 12) : $game_screen.start_shake(8, 12, 12)'}
       - {se: Cries/ZYGARDE}
       - move:
           who: RB Zygarde (Throne)
@@ -682,9 +2234,35 @@ events:
           - {opacity: 255}
           wait: true
       - move:
+          who: RB Zygarde small (Throne)
+          route:
+          - through_on
+          - {speed: 5}
+          - left
+          - down
+          - left 2
+          - turn_right
+          wait: false
+      - {se: Anim/metal}
+      - move:
+          who: RB Mind Plate (Throne)
+          route:
+          - through_on
+          - {opacity: 255}
+          - jump: [1, 5]
+          wait: true
+      - move:
           who: RB Mila (Throne)
           route:
           - {opacity: 255}
+          wait: true
+      - move:
+          who: RB Mila (Throne)
+          route:
+          - through_on
+          - {speed: 5}
+          - up 4
+          - turn_up
           wait: true
       - '\pf[MILA,panic]Mila: Harlan! The arch! It''s coming down on top of you!'
       - '\pf[HARLAN,panic]Harlan: Never mind me! Zygarde''s in bits, he''s all over the floor, and that machine''s still pulling at him!'
@@ -698,19 +2276,109 @@ events:
           - - '\pf[VEX,deadpan]Vex: ...After all that. Huh.'
             - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :harlan)'}
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - left
+                - up 2
+                - {speed: 3}
+                - turn_up
+                - through_off
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 18) : $game_screen.start_shake(5, 10, 18)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, left, turn_right]
+                wait: true
+            - {wait: 6}
+            - move:
+                who: RB Orin (Throne)
+                route: [through_on, right 3, down 3, turn_down]
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_left]
+                wait: false
+            - move:
+                who: player
+                route: [turn_right]
+                wait: true
             - '\pf[HARLAN,shocked]Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
             - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
             - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
                 wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_left]
+                wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, turn_left]
+                wait: true
+            - move:
+                who: player
+                route: [turn_left]
+                wait: true
             - '\pf[HARLAN,sad]Harlan: Where is he? Help me look. He goes in the cracks when he''s frightened. Look in the cracks.'
+            - move:
+                who: RB Mila (Throne)
+                route: [through_on, turn_left, left, turn_up]
+                wait: true
+            - {wait: 10}
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - jump: [0, 0]
+                - turn_down
+                wait: true
             - '\pf[MILA,sad]Mila: There''s one here. It''s tiny. It''s... hello. It''s all right.'
             - 'Champion Harlan: That''s one. There''s meant to be a hundred.'
             - '\pf[HARLAN,neutral]Harlan: You should''ve let it land on me, kid. ...No. Don''t listen to that. Thank you.'
@@ -720,17 +2388,110 @@ events:
           - - '\pf[VEX,deadpan]Vex: ...After all that. Huh.'
             - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :plate)'}
+            - move:
+                who: RB Mila (Throne)
+                route:
+                - through_on
+                - {speed: 5}
+                - right 2
+                - up 2
+                - turn_up
+                wait: false
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - right 3
+                - {speed: 3}
+                - turn_right
+                - through_off
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 18) : $game_screen.start_shake(5, 10, 18)'}
+            - move:
+                who: player
+                route: [turn_left]
+                wait: true
+            - {wait: 10}
             - '\pf[MILA,panic]Mila: I''ve got him! I''ve got Harlan! Keep going, \PN, keep going!'
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, turn_right]
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_right, right, face_player]
+                wait: true
+            - move:
+                who: player
+                route: [turn_up]
+                wait: true
             - '\pf[ORIN,neutral]Director Orin: ...Four steps. Well done.'
             - '\pf[ORIN,serious]Director Orin: It''s what I would have done. I''d like you to think about that, on the road.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
+                wait: true
+            - {script: '# walk 14 15 left x
+
+                px, py, r = $game_player.x, $game_player.y, []
+
+                (px - 14).abs.times { r.push((px > 14) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+                (py - 15).abs.times { r.push((py > 15) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+                pbMoveRoute($game_player, r + [PBMoveRoute::TURN_LEFT])'}
+            - {waitmove: true}
+            - move:
+                who: RB Mila (Throne)
+                route: [turn_right]
+                wait: false
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_right]
                 wait: true
             - '\pf[HARLAN,sad]Harlan: Is it whole? The Plate? ...Good. Then one of us kept hold of something.'
             - 'Champion Harlan: I''ve got three bits of him in my coat. I can''t find the rest. I can''t lift this arm to look.'
@@ -741,26 +2502,205 @@ events:
           - - '\pf[VEX,deadpan]Vex: ...After all that. Huh.'
             - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :zygarde)'}
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - left 3
+                - up
+                - {speed: 3}
+                - turn_left
+                - through_off
+                wait: true
+            - {se: Cries/ZYGARDE}
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - jump: [0, 0]
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(8, 12, 22) : $game_screen.start_shake(8, 12, 22)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - {wait: 8}
+            - move:
+                who: player
+                route: [turn_up]
+                wait: true
+            - move:
+                who: RB Mila (Throne)
+                route:
+                - turn_up
+                - jump: [0, 0]
+                wait: true
             - '\pf[MILA,panic]Mila: HARLAN!'
+            - move:
+                who: RB Orin (Throne)
+                route: [through_on, right 3, down 3, turn_down]
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_left]
+                wait: true
             - '\pf[ORIN,neutral]Director Orin: You went past a man to get to it. I don''t say that as an insult. I only want to remember it properly.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
                 wait: true
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: false
+            - {wait: 14}
             - {se: Cries/ZYGARDE}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(2, 5, 30) : $game_screen.start_shake(2, 5, 30)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
             - {wait: 16}
             - '\pf[MILA,shocked]Mila: \PN, the glass is moving. The glass on top of him. That''s Zygarde! There''s hardly any of it, and it''s lifting the whole arch!'
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Zygarde (Throne)
+                route:
+                - turn_right
+                - {opacity: 90}
+                - wait 3
+                - {opacity: 180}
+                - wait 3
+                - {opacity: 255}
+                wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_left]
+                wait: true
             - '\pf[HARLAN,sad]Harlan: Easy. Easy, boy. Leave it, it''s only a leg.'
             - '\pf[HARLAN,happy]Harlan: ...He''s all here? You got all of him? Then I''ve got nothing to complain about.'
             - '\pf[HARLAN,serious]Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
             - 'Champion Harlan: Take Antumbra Gate B south into Cragholm and Ossaria. Rally the Wardens before he binds all seventeen!'
             - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
-          - - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
+          - - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - right 3
+                - {speed: 3}
+                - turn_right
+                - through_off
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
+            - {script: 'defined?(pfm_flash) ? pfm_flash(200, 90, 230, 14, 200) : $game_screen.start_flash(Color.new(200, 90, 230, 200), 14)'}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(4, 9, 16) : $game_screen.start_shake(4, 9, 16)'}
+            - move:
+                who: RB Harlan (Throne)
+                route: [face_player]
+                wait: false
+            - move:
+                who: RB Orin (Throne)
+                route: [face_player]
+                wait: false
+            - move:
+                who: RB Mila (Throne)
+                route: [face_player]
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: player
+                route: [turn_down]
+                wait: true
+            - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
             - {script: Prismfall.start_ruin_route(true)}
             - {se: Anim/Psychic}
             - {wait: 14}
@@ -771,7 +2711,11 @@ events:
             - '\pf[MILA,panic]Mila: Harlan, give me your hand! I''ve got you! MOVE!'
             - '\pf[HARLAN,angry]Harlan: ...Hear me, \PN. Every Warden, every rival, and even Orin himself will stand in your path from tonight on.'
             - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
-          - - '\pf[HARLAN,shocked]Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
+          - - move:
+                who: RB Orin (Throne)
+                route: [through_on, left, down, turn_down]
+                wait: true
+            - '\pf[HARLAN,shocked]Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
             - '\pf[HARLAN,sad]Harlan: I thought you were the one who wouldn''t trade Velmora''s voice for a quiet cage...'
             - '\pf[ORIN,happy]Director Orin: A remarkably wise surrender, \PN. Few challengers recognize the shape of history before it crushes them.'
             - '\pf[ORIN,neutral]Director Orin: Rise. Seal Zygarde''s cells in brass. The Mandate holds, and you can all go home now.'
@@ -782,19 +2726,109 @@ events:
           branches:
           - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :harlan)'}
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - left
+                - up 2
+                - {speed: 3}
+                - turn_up
+                - through_off
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 18) : $game_screen.start_shake(5, 10, 18)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, left, turn_right]
+                wait: true
+            - {wait: 6}
+            - move:
+                who: RB Orin (Throne)
+                route: [through_on, right 3, down 3, turn_down]
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_left]
+                wait: false
+            - move:
+                who: player
+                route: [turn_right]
+                wait: true
             - '\pf[HARLAN,shocked]Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
             - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
             - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
                 wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_left]
+                wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, turn_left]
+                wait: true
+            - move:
+                who: player
+                route: [turn_left]
+                wait: true
             - '\pf[HARLAN,sad]Harlan: Where is he? Help me look. He goes in the cracks when he''s frightened. Look in the cracks.'
+            - move:
+                who: RB Mila (Throne)
+                route: [through_on, turn_left, left, turn_up]
+                wait: true
+            - {wait: 10}
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - jump: [0, 0]
+                - turn_down
+                wait: true
             - '\pf[MILA,sad]Mila: There''s one here. It''s tiny. It''s... hello. It''s all right.'
             - 'Champion Harlan: That''s one. There''s meant to be a hundred.'
             - '\pf[HARLAN,neutral]Harlan: You should''ve let it land on me, kid. ...No. Don''t listen to that. Thank you.'
@@ -803,17 +2837,110 @@ events:
             - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
           - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :plate)'}
+            - move:
+                who: RB Mila (Throne)
+                route:
+                - through_on
+                - {speed: 5}
+                - right 2
+                - up 2
+                - turn_up
+                wait: false
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - right 3
+                - {speed: 3}
+                - turn_right
+                - through_off
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 18) : $game_screen.start_shake(5, 10, 18)'}
+            - move:
+                who: player
+                route: [turn_left]
+                wait: true
+            - {wait: 10}
             - '\pf[MILA,panic]Mila: I''ve got him! I''ve got Harlan! Keep going, \PN, keep going!'
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, turn_right]
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_right, right, face_player]
+                wait: true
+            - move:
+                who: player
+                route: [turn_up]
+                wait: true
             - '\pf[ORIN,neutral]Director Orin: ...Four steps. Well done.'
             - '\pf[ORIN,serious]Director Orin: It''s what I would have done. I''d like you to think about that, on the road.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
+                wait: true
+            - {script: '# walk 14 15 left x
+
+                px, py, r = $game_player.x, $game_player.y, []
+
+                (px - 14).abs.times { r.push((px > 14) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+                (py - 15).abs.times { r.push((py > 15) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+                pbMoveRoute($game_player, r + [PBMoveRoute::TURN_LEFT])'}
+            - {waitmove: true}
+            - move:
+                who: RB Mila (Throne)
+                route: [turn_right]
+                wait: false
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_right]
                 wait: true
             - '\pf[HARLAN,sad]Harlan: Is it whole? The Plate? ...Good. Then one of us kept hold of something.'
             - 'Champion Harlan: I''ve got three bits of him in my coat. I can''t find the rest. I can''t lift this arm to look.'
@@ -823,20 +2950,158 @@ events:
             - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
           - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :zygarde)'}
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - left 3
+                - up
+                - {speed: 3}
+                - turn_left
+                - through_off
+                wait: true
+            - {se: Cries/ZYGARDE}
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - jump: [0, 0]
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(8, 12, 22) : $game_screen.start_shake(8, 12, 22)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - {wait: 8}
+            - move:
+                who: player
+                route: [turn_up]
+                wait: true
+            - move:
+                who: RB Mila (Throne)
+                route:
+                - turn_up
+                - jump: [0, 0]
+                wait: true
             - '\pf[MILA,panic]Mila: HARLAN!'
+            - move:
+                who: RB Orin (Throne)
+                route: [through_on, right 3, down 3, turn_down]
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_left]
+                wait: true
             - '\pf[ORIN,neutral]Director Orin: You went past a man to get to it. I don''t say that as an insult. I only want to remember it properly.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
                 wait: true
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: false
+            - {wait: 14}
             - {se: Cries/ZYGARDE}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(2, 5, 30) : $game_screen.start_shake(2, 5, 30)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
             - {wait: 16}
             - '\pf[MILA,shocked]Mila: \PN, the glass is moving. The glass on top of him. That''s Zygarde! There''s hardly any of it, and it''s lifting the whole arch!'
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Zygarde (Throne)
+                route:
+                - turn_right
+                - {opacity: 90}
+                - wait 3
+                - {opacity: 180}
+                - wait 3
+                - {opacity: 255}
+                wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_left]
+                wait: true
             - '\pf[HARLAN,sad]Harlan: Easy. Easy, boy. Leave it, it''s only a leg.'
             - '\pf[HARLAN,happy]Harlan: ...He''s all here? You got all of him? Then I''ve got nothing to complain about.'
             - '\pf[HARLAN,serious]Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
@@ -909,9 +3174,51 @@ events:
         - '\pf[VEX,deadpan]Vex: And every time, you came out the next morning and they cheered.'
         - 'Vex: You know what that makes you? The only person in this room who''s any good at this.'
         - '\pf[VEX,smug]Vex: So stop carrying it for other people. Take it.'
+      - {script: '# walk 13 17 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 13).abs.times { r.push((px > 13) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 17).abs.times { r.push((py > 17) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
       - {se: Earthquake}
-      - {script: '$game_screen.start_shake(5, 9, 24)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(6, 9, 24) : $game_screen.start_shake(6, 9, 24)'}
+      - move:
+          who: RB Orin (Throne)
+          route: [dir_fix_on, up, dir_fix_off]
+          wait: true
       - {wait: 14}
+      - {se: Crash}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(255, 255, 255, 10, 200) : $game_screen.start_flash(Color.new(255, 255, 255, 200), 10)'}
+      - move:
+          who: RB Arch 1 (Throne)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 255}
+          - jump: [0, 3]
+          wait: false
+      - move:
+          who: RB Arch 2 (Throne)
+          route:
+          - through_on
+          - wait 3
+          - {opacity: 255}
+          - jump: [0, 3]
+          wait: false
+      - move:
+          who: RB Arch 3 (Throne)
+          route:
+          - through_on
+          - wait 6
+          - {opacity: 255}
+          - jump: [0, 3]
+          wait: false
+      - {waitmove: true}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(8, 12, 12) : $game_screen.start_shake(8, 12, 12)'}
       - {se: Cries/ZYGARDE}
       - move:
           who: RB Zygarde (Throne)
@@ -924,9 +3231,35 @@ events:
           - {opacity: 255}
           wait: true
       - move:
+          who: RB Zygarde small (Throne)
+          route:
+          - through_on
+          - {speed: 5}
+          - left
+          - down
+          - left 2
+          - turn_right
+          wait: false
+      - {se: Anim/metal}
+      - move:
+          who: RB Mind Plate (Throne)
+          route:
+          - through_on
+          - {opacity: 255}
+          - jump: [1, 5]
+          wait: true
+      - move:
           who: RB Mila (Throne)
           route:
           - {opacity: 255}
+          wait: true
+      - move:
+          who: RB Mila (Throne)
+          route:
+          - through_on
+          - {speed: 5}
+          - up 4
+          - turn_up
           wait: true
       - '\pf[MILA,panic]Mila: Harlan! The arch! It''s coming down on top of you!'
       - '\pf[HARLAN,panic]Harlan: Never mind me! Zygarde''s in bits, he''s all over the floor, and that machine''s still pulling at him!'
@@ -940,19 +3273,109 @@ events:
           - - '\pf[VEX,deadpan]Vex: ...After all that. Huh.'
             - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :harlan)'}
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - left
+                - up 2
+                - {speed: 3}
+                - turn_up
+                - through_off
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 18) : $game_screen.start_shake(5, 10, 18)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, left, turn_right]
+                wait: true
+            - {wait: 6}
+            - move:
+                who: RB Orin (Throne)
+                route: [through_on, right 3, down 3, turn_down]
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_left]
+                wait: false
+            - move:
+                who: player
+                route: [turn_right]
+                wait: true
             - '\pf[HARLAN,shocked]Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
             - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
             - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
                 wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_left]
+                wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, turn_left]
+                wait: true
+            - move:
+                who: player
+                route: [turn_left]
+                wait: true
             - '\pf[HARLAN,sad]Harlan: Where is he? Help me look. He goes in the cracks when he''s frightened. Look in the cracks.'
+            - move:
+                who: RB Mila (Throne)
+                route: [through_on, turn_left, left, turn_up]
+                wait: true
+            - {wait: 10}
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - jump: [0, 0]
+                - turn_down
+                wait: true
             - '\pf[MILA,sad]Mila: There''s one here. It''s tiny. It''s... hello. It''s all right.'
             - 'Champion Harlan: That''s one. There''s meant to be a hundred.'
             - '\pf[HARLAN,neutral]Harlan: You should''ve let it land on me, kid. ...No. Don''t listen to that. Thank you.'
@@ -962,17 +3385,110 @@ events:
           - - '\pf[VEX,deadpan]Vex: ...After all that. Huh.'
             - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :plate)'}
+            - move:
+                who: RB Mila (Throne)
+                route:
+                - through_on
+                - {speed: 5}
+                - right 2
+                - up 2
+                - turn_up
+                wait: false
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - right 3
+                - {speed: 3}
+                - turn_right
+                - through_off
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 18) : $game_screen.start_shake(5, 10, 18)'}
+            - move:
+                who: player
+                route: [turn_left]
+                wait: true
+            - {wait: 10}
             - '\pf[MILA,panic]Mila: I''ve got him! I''ve got Harlan! Keep going, \PN, keep going!'
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, turn_right]
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_right, right, face_player]
+                wait: true
+            - move:
+                who: player
+                route: [turn_up]
+                wait: true
             - '\pf[ORIN,neutral]Director Orin: ...Four steps. Well done.'
             - '\pf[ORIN,serious]Director Orin: It''s what I would have done. I''d like you to think about that, on the road.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
+                wait: true
+            - {script: '# walk 14 15 left x
+
+                px, py, r = $game_player.x, $game_player.y, []
+
+                (px - 14).abs.times { r.push((px > 14) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+                (py - 15).abs.times { r.push((py > 15) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+                pbMoveRoute($game_player, r + [PBMoveRoute::TURN_LEFT])'}
+            - {waitmove: true}
+            - move:
+                who: RB Mila (Throne)
+                route: [turn_right]
+                wait: false
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_right]
                 wait: true
             - '\pf[HARLAN,sad]Harlan: Is it whole? The Plate? ...Good. Then one of us kept hold of something.'
             - 'Champion Harlan: I''ve got three bits of him in my coat. I can''t find the rest. I can''t lift this arm to look.'
@@ -983,26 +3499,205 @@ events:
           - - '\pf[VEX,deadpan]Vex: ...After all that. Huh.'
             - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :zygarde)'}
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - left 3
+                - up
+                - {speed: 3}
+                - turn_left
+                - through_off
+                wait: true
+            - {se: Cries/ZYGARDE}
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - jump: [0, 0]
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(8, 12, 22) : $game_screen.start_shake(8, 12, 22)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - {wait: 8}
+            - move:
+                who: player
+                route: [turn_up]
+                wait: true
+            - move:
+                who: RB Mila (Throne)
+                route:
+                - turn_up
+                - jump: [0, 0]
+                wait: true
             - '\pf[MILA,panic]Mila: HARLAN!'
+            - move:
+                who: RB Orin (Throne)
+                route: [through_on, right 3, down 3, turn_down]
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_left]
+                wait: true
             - '\pf[ORIN,neutral]Director Orin: You went past a man to get to it. I don''t say that as an insult. I only want to remember it properly.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
                 wait: true
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: false
+            - {wait: 14}
             - {se: Cries/ZYGARDE}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(2, 5, 30) : $game_screen.start_shake(2, 5, 30)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
             - {wait: 16}
             - '\pf[MILA,shocked]Mila: \PN, the glass is moving. The glass on top of him. That''s Zygarde! There''s hardly any of it, and it''s lifting the whole arch!'
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Zygarde (Throne)
+                route:
+                - turn_right
+                - {opacity: 90}
+                - wait 3
+                - {opacity: 180}
+                - wait 3
+                - {opacity: 255}
+                wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_left]
+                wait: true
             - '\pf[HARLAN,sad]Harlan: Easy. Easy, boy. Leave it, it''s only a leg.'
             - '\pf[HARLAN,happy]Harlan: ...He''s all here? You got all of him? Then I''ve got nothing to complain about.'
             - '\pf[HARLAN,serious]Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
             - 'Champion Harlan: Take Antumbra Gate B south into Cragholm and Ossaria. Rally the Wardens before he binds all seventeen!'
             - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
-          - - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
+          - - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - right 3
+                - {speed: 3}
+                - turn_right
+                - through_off
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
+            - {script: 'defined?(pfm_flash) ? pfm_flash(200, 90, 230, 14, 200) : $game_screen.start_flash(Color.new(200, 90, 230, 200), 14)'}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(4, 9, 16) : $game_screen.start_shake(4, 9, 16)'}
+            - move:
+                who: RB Harlan (Throne)
+                route: [face_player]
+                wait: false
+            - move:
+                who: RB Orin (Throne)
+                route: [face_player]
+                wait: false
+            - move:
+                who: RB Mila (Throne)
+                route: [face_player]
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: player
+                route: [turn_down]
+                wait: true
+            - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
             - {script: Prismfall.start_ruin_route(true)}
             - {se: Anim/Psychic}
             - {wait: 14}
@@ -1013,7 +3708,11 @@ events:
             - '\pf[MILA,panic]Mila: Harlan, give me your hand! I''ve got you! MOVE!'
             - '\pf[HARLAN,angry]Harlan: ...Hear me, \PN. Every Warden, every rival, and even Orin himself will stand in your path from tonight on.'
             - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
-          - - '\pf[HARLAN,shocked]Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
+          - - move:
+                who: RB Orin (Throne)
+                route: [through_on, left, down, turn_down]
+                wait: true
+            - '\pf[HARLAN,shocked]Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
             - '\pf[HARLAN,sad]Harlan: I thought you were the one who wouldn''t trade Velmora''s voice for a quiet cage...'
             - '\pf[ORIN,happy]Director Orin: A remarkably wise surrender, \PN. Few challengers recognize the shape of history before it crushes them.'
             - '\pf[ORIN,neutral]Director Orin: Rise. Seal Zygarde''s cells in brass. The Mandate holds, and you can all go home now.'
@@ -1024,19 +3723,109 @@ events:
           branches:
           - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :harlan)'}
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - left
+                - up 2
+                - {speed: 3}
+                - turn_up
+                - through_off
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 18) : $game_screen.start_shake(5, 10, 18)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, left, turn_right]
+                wait: true
+            - {wait: 6}
+            - move:
+                who: RB Orin (Throne)
+                route: [through_on, right 3, down 3, turn_down]
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_left]
+                wait: false
+            - move:
+                who: player
+                route: [turn_right]
+                wait: true
             - '\pf[HARLAN,shocked]Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
             - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
             - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
                 wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_left]
+                wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, turn_left]
+                wait: true
+            - move:
+                who: player
+                route: [turn_left]
+                wait: true
             - '\pf[HARLAN,sad]Harlan: Where is he? Help me look. He goes in the cracks when he''s frightened. Look in the cracks.'
+            - move:
+                who: RB Mila (Throne)
+                route: [through_on, turn_left, left, turn_up]
+                wait: true
+            - {wait: 10}
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - jump: [0, 0]
+                - turn_down
+                wait: true
             - '\pf[MILA,sad]Mila: There''s one here. It''s tiny. It''s... hello. It''s all right.'
             - 'Champion Harlan: That''s one. There''s meant to be a hundred.'
             - '\pf[HARLAN,neutral]Harlan: You should''ve let it land on me, kid. ...No. Don''t listen to that. Thank you.'
@@ -1045,17 +3834,110 @@ events:
             - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
           - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :plate)'}
+            - move:
+                who: RB Mila (Throne)
+                route:
+                - through_on
+                - {speed: 5}
+                - right 2
+                - up 2
+                - turn_up
+                wait: false
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - right 3
+                - {speed: 3}
+                - turn_right
+                - through_off
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 18) : $game_screen.start_shake(5, 10, 18)'}
+            - move:
+                who: player
+                route: [turn_left]
+                wait: true
+            - {wait: 10}
             - '\pf[MILA,panic]Mila: I''ve got him! I''ve got Harlan! Keep going, \PN, keep going!'
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, turn_right]
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_right, right, face_player]
+                wait: true
+            - move:
+                who: player
+                route: [turn_up]
+                wait: true
             - '\pf[ORIN,neutral]Director Orin: ...Four steps. Well done.'
             - '\pf[ORIN,serious]Director Orin: It''s what I would have done. I''d like you to think about that, on the road.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
+                wait: true
+            - {script: '# walk 14 15 left x
+
+                px, py, r = $game_player.x, $game_player.y, []
+
+                (px - 14).abs.times { r.push((px > 14) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+                (py - 15).abs.times { r.push((py > 15) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+                pbMoveRoute($game_player, r + [PBMoveRoute::TURN_LEFT])'}
+            - {waitmove: true}
+            - move:
+                who: RB Mila (Throne)
+                route: [turn_right]
+                wait: false
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_right]
                 wait: true
             - '\pf[HARLAN,sad]Harlan: Is it whole? The Plate? ...Good. Then one of us kept hold of something.'
             - 'Champion Harlan: I''ve got three bits of him in my coat. I can''t find the rest. I can''t lift this arm to look.'
@@ -1065,20 +3947,158 @@ events:
             - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
           - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :zygarde)'}
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - left 3
+                - up
+                - {speed: 3}
+                - turn_left
+                - through_off
+                wait: true
+            - {se: Cries/ZYGARDE}
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - jump: [0, 0]
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(8, 12, 22) : $game_screen.start_shake(8, 12, 22)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - {wait: 8}
+            - move:
+                who: player
+                route: [turn_up]
+                wait: true
+            - move:
+                who: RB Mila (Throne)
+                route:
+                - turn_up
+                - jump: [0, 0]
+                wait: true
             - '\pf[MILA,panic]Mila: HARLAN!'
+            - move:
+                who: RB Orin (Throne)
+                route: [through_on, right 3, down 3, turn_down]
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_left]
+                wait: true
             - '\pf[ORIN,neutral]Director Orin: You went past a man to get to it. I don''t say that as an insult. I only want to remember it properly.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
                 wait: true
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: false
+            - {wait: 14}
             - {se: Cries/ZYGARDE}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(2, 5, 30) : $game_screen.start_shake(2, 5, 30)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
             - {wait: 16}
             - '\pf[MILA,shocked]Mila: \PN, the glass is moving. The glass on top of him. That''s Zygarde! There''s hardly any of it, and it''s lifting the whole arch!'
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Zygarde (Throne)
+                route:
+                - turn_right
+                - {opacity: 90}
+                - wait 3
+                - {opacity: 180}
+                - wait 3
+                - {opacity: 255}
+                wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_left]
+                wait: true
             - '\pf[HARLAN,sad]Harlan: Easy. Easy, boy. Leave it, it''s only a leg.'
             - '\pf[HARLAN,happy]Harlan: ...He''s all here? You got all of him? Then I''ve got nothing to complain about.'
             - '\pf[HARLAN,serious]Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
@@ -1151,9 +4171,51 @@ events:
         - '\pf[VEX,deadpan]Vex: And every time, you came out the next morning and they cheered.'
         - 'Vex: You know what that makes you? The only person in this room who''s any good at this.'
         - '\pf[VEX,smug]Vex: So stop carrying it for other people. Take it.'
+      - {script: '# walk 13 17 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 13).abs.times { r.push((px > 13) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 17).abs.times { r.push((py > 17) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
       - {se: Earthquake}
-      - {script: '$game_screen.start_shake(5, 9, 24)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(6, 9, 24) : $game_screen.start_shake(6, 9, 24)'}
+      - move:
+          who: RB Orin (Throne)
+          route: [dir_fix_on, up, dir_fix_off]
+          wait: true
       - {wait: 14}
+      - {se: Crash}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(255, 255, 255, 10, 200) : $game_screen.start_flash(Color.new(255, 255, 255, 200), 10)'}
+      - move:
+          who: RB Arch 1 (Throne)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 255}
+          - jump: [0, 3]
+          wait: false
+      - move:
+          who: RB Arch 2 (Throne)
+          route:
+          - through_on
+          - wait 3
+          - {opacity: 255}
+          - jump: [0, 3]
+          wait: false
+      - move:
+          who: RB Arch 3 (Throne)
+          route:
+          - through_on
+          - wait 6
+          - {opacity: 255}
+          - jump: [0, 3]
+          wait: false
+      - {waitmove: true}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(8, 12, 12) : $game_screen.start_shake(8, 12, 12)'}
       - {se: Cries/ZYGARDE}
       - move:
           who: RB Zygarde (Throne)
@@ -1166,9 +4228,35 @@ events:
           - {opacity: 255}
           wait: true
       - move:
+          who: RB Zygarde small (Throne)
+          route:
+          - through_on
+          - {speed: 5}
+          - left
+          - down
+          - left 2
+          - turn_right
+          wait: false
+      - {se: Anim/metal}
+      - move:
+          who: RB Mind Plate (Throne)
+          route:
+          - through_on
+          - {opacity: 255}
+          - jump: [1, 5]
+          wait: true
+      - move:
           who: RB Mila (Throne)
           route:
           - {opacity: 255}
+          wait: true
+      - move:
+          who: RB Mila (Throne)
+          route:
+          - through_on
+          - {speed: 5}
+          - up 4
+          - turn_up
           wait: true
       - '\pf[MILA,panic]Mila: Harlan! The arch! It''s coming down on top of you!'
       - '\pf[HARLAN,panic]Harlan: Never mind me! Zygarde''s in bits, he''s all over the floor, and that machine''s still pulling at him!'
@@ -1182,19 +4270,109 @@ events:
           - - '\pf[VEX,deadpan]Vex: ...After all that. Huh.'
             - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :harlan)'}
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - left
+                - up 2
+                - {speed: 3}
+                - turn_up
+                - through_off
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 18) : $game_screen.start_shake(5, 10, 18)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, left, turn_right]
+                wait: true
+            - {wait: 6}
+            - move:
+                who: RB Orin (Throne)
+                route: [through_on, right 3, down 3, turn_down]
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_left]
+                wait: false
+            - move:
+                who: player
+                route: [turn_right]
+                wait: true
             - '\pf[HARLAN,shocked]Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
             - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
             - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
                 wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_left]
+                wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, turn_left]
+                wait: true
+            - move:
+                who: player
+                route: [turn_left]
+                wait: true
             - '\pf[HARLAN,sad]Harlan: Where is he? Help me look. He goes in the cracks when he''s frightened. Look in the cracks.'
+            - move:
+                who: RB Mila (Throne)
+                route: [through_on, turn_left, left, turn_up]
+                wait: true
+            - {wait: 10}
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - jump: [0, 0]
+                - turn_down
+                wait: true
             - '\pf[MILA,sad]Mila: There''s one here. It''s tiny. It''s... hello. It''s all right.'
             - 'Champion Harlan: That''s one. There''s meant to be a hundred.'
             - '\pf[HARLAN,neutral]Harlan: You should''ve let it land on me, kid. ...No. Don''t listen to that. Thank you.'
@@ -1204,17 +4382,110 @@ events:
           - - '\pf[VEX,deadpan]Vex: ...After all that. Huh.'
             - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :plate)'}
+            - move:
+                who: RB Mila (Throne)
+                route:
+                - through_on
+                - {speed: 5}
+                - right 2
+                - up 2
+                - turn_up
+                wait: false
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - right 3
+                - {speed: 3}
+                - turn_right
+                - through_off
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 18) : $game_screen.start_shake(5, 10, 18)'}
+            - move:
+                who: player
+                route: [turn_left]
+                wait: true
+            - {wait: 10}
             - '\pf[MILA,panic]Mila: I''ve got him! I''ve got Harlan! Keep going, \PN, keep going!'
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, turn_right]
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_right, right, face_player]
+                wait: true
+            - move:
+                who: player
+                route: [turn_up]
+                wait: true
             - '\pf[ORIN,neutral]Director Orin: ...Four steps. Well done.'
             - '\pf[ORIN,serious]Director Orin: It''s what I would have done. I''d like you to think about that, on the road.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
+                wait: true
+            - {script: '# walk 14 15 left x
+
+                px, py, r = $game_player.x, $game_player.y, []
+
+                (px - 14).abs.times { r.push((px > 14) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+                (py - 15).abs.times { r.push((py > 15) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+                pbMoveRoute($game_player, r + [PBMoveRoute::TURN_LEFT])'}
+            - {waitmove: true}
+            - move:
+                who: RB Mila (Throne)
+                route: [turn_right]
+                wait: false
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_right]
                 wait: true
             - '\pf[HARLAN,sad]Harlan: Is it whole? The Plate? ...Good. Then one of us kept hold of something.'
             - 'Champion Harlan: I''ve got three bits of him in my coat. I can''t find the rest. I can''t lift this arm to look.'
@@ -1225,26 +4496,205 @@ events:
           - - '\pf[VEX,deadpan]Vex: ...After all that. Huh.'
             - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :zygarde)'}
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - left 3
+                - up
+                - {speed: 3}
+                - turn_left
+                - through_off
+                wait: true
+            - {se: Cries/ZYGARDE}
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - jump: [0, 0]
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(8, 12, 22) : $game_screen.start_shake(8, 12, 22)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - {wait: 8}
+            - move:
+                who: player
+                route: [turn_up]
+                wait: true
+            - move:
+                who: RB Mila (Throne)
+                route:
+                - turn_up
+                - jump: [0, 0]
+                wait: true
             - '\pf[MILA,panic]Mila: HARLAN!'
+            - move:
+                who: RB Orin (Throne)
+                route: [through_on, right 3, down 3, turn_down]
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_left]
+                wait: true
             - '\pf[ORIN,neutral]Director Orin: You went past a man to get to it. I don''t say that as an insult. I only want to remember it properly.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
                 wait: true
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: false
+            - {wait: 14}
             - {se: Cries/ZYGARDE}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(2, 5, 30) : $game_screen.start_shake(2, 5, 30)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
             - {wait: 16}
             - '\pf[MILA,shocked]Mila: \PN, the glass is moving. The glass on top of him. That''s Zygarde! There''s hardly any of it, and it''s lifting the whole arch!'
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Zygarde (Throne)
+                route:
+                - turn_right
+                - {opacity: 90}
+                - wait 3
+                - {opacity: 180}
+                - wait 3
+                - {opacity: 255}
+                wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_left]
+                wait: true
             - '\pf[HARLAN,sad]Harlan: Easy. Easy, boy. Leave it, it''s only a leg.'
             - '\pf[HARLAN,happy]Harlan: ...He''s all here? You got all of him? Then I''ve got nothing to complain about.'
             - '\pf[HARLAN,serious]Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
             - 'Champion Harlan: Take Antumbra Gate B south into Cragholm and Ossaria. Rally the Wardens before he binds all seventeen!'
             - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
-          - - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
+          - - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - right 3
+                - {speed: 3}
+                - turn_right
+                - through_off
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
+            - {script: 'defined?(pfm_flash) ? pfm_flash(200, 90, 230, 14, 200) : $game_screen.start_flash(Color.new(200, 90, 230, 200), 14)'}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(4, 9, 16) : $game_screen.start_shake(4, 9, 16)'}
+            - move:
+                who: RB Harlan (Throne)
+                route: [face_player]
+                wait: false
+            - move:
+                who: RB Orin (Throne)
+                route: [face_player]
+                wait: false
+            - move:
+                who: RB Mila (Throne)
+                route: [face_player]
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: player
+                route: [turn_down]
+                wait: true
+            - {script: 'pf_choose(:ch12_ruin_ponr, :ruin)'}
             - {script: Prismfall.start_ruin_route(true)}
             - {se: Anim/Psychic}
             - {wait: 14}
@@ -1255,7 +4705,11 @@ events:
             - '\pf[MILA,panic]Mila: Harlan, give me your hand! I''ve got you! MOVE!'
             - '\pf[HARLAN,angry]Harlan: ...Hear me, \PN. Every Warden, every rival, and even Orin himself will stand in your path from tonight on.'
             - {script: 'pfm_card(:PF_RB_ACT3_RUIN, "END OF ACT III — RUIN", "The Hollow Jewel")'}
-          - - '\pf[HARLAN,shocked]Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
+          - - move:
+                who: RB Orin (Throne)
+                route: [through_on, left, down, turn_down]
+                wait: true
+            - '\pf[HARLAN,shocked]Harlan: ...\PN? No—stand up! Twelve badges of storm and snow, and you''re laying your belt at his feet?!'
             - '\pf[HARLAN,sad]Harlan: I thought you were the one who wouldn''t trade Velmora''s voice for a quiet cage...'
             - '\pf[ORIN,happy]Director Orin: A remarkably wise surrender, \PN. Few challengers recognize the shape of history before it crushes them.'
             - '\pf[ORIN,neutral]Director Orin: Rise. Seal Zygarde''s cells in brass. The Mandate holds, and you can all go home now.'
@@ -1266,19 +4720,109 @@ events:
           branches:
           - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :harlan)'}
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - left
+                - up 2
+                - {speed: 3}
+                - turn_up
+                - through_off
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 18) : $game_screen.start_shake(5, 10, 18)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, left, turn_right]
+                wait: true
+            - {wait: 6}
+            - move:
+                who: RB Orin (Throne)
+                route: [through_on, right 3, down 3, turn_down]
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_left]
+                wait: false
+            - move:
+                who: player
+                route: [turn_right]
+                wait: true
             - '\pf[HARLAN,shocked]Harlan: Whoa—\PN! You stepped straight under that falling mirror arch—!'
             - '\pf[ORIN,neutral]Director Orin: Still choosing one battered man over the arithmetic of a whole continent, \PN?'
             - '\pf[ORIN,serious]Director Orin: I respect the reflex—truly. Keep running south to Ossaria. The Crucible finishes either way.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
                 wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_left]
+                wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, turn_left]
+                wait: true
+            - move:
+                who: player
+                route: [turn_left]
+                wait: true
             - '\pf[HARLAN,sad]Harlan: Where is he? Help me look. He goes in the cracks when he''s frightened. Look in the cracks.'
+            - move:
+                who: RB Mila (Throne)
+                route: [through_on, turn_left, left, turn_up]
+                wait: true
+            - {wait: 10}
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - jump: [0, 0]
+                - turn_down
+                wait: true
             - '\pf[MILA,sad]Mila: There''s one here. It''s tiny. It''s... hello. It''s all right.'
             - 'Champion Harlan: That''s one. There''s meant to be a hundred.'
             - '\pf[HARLAN,neutral]Harlan: You should''ve let it land on me, kid. ...No. Don''t listen to that. Thank you.'
@@ -1287,17 +4831,110 @@ events:
             - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
           - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :plate)'}
+            - move:
+                who: RB Mila (Throne)
+                route:
+                - through_on
+                - {speed: 5}
+                - right 2
+                - up 2
+                - turn_up
+                wait: false
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - right 3
+                - {speed: 3}
+                - turn_right
+                - through_off
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(5, 10, 18) : $game_screen.start_shake(5, 10, 18)'}
+            - move:
+                who: player
+                route: [turn_left]
+                wait: true
+            - {wait: 10}
             - '\pf[MILA,panic]Mila: I''ve got him! I''ve got Harlan! Keep going, \PN, keep going!'
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Harlan (Throne)
+                route: [down, turn_right]
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_right, right, face_player]
+                wait: true
+            - move:
+                who: player
+                route: [turn_up]
+                wait: true
             - '\pf[ORIN,neutral]Director Orin: ...Four steps. Well done.'
             - '\pf[ORIN,serious]Director Orin: It''s what I would have done. I''d like you to think about that, on the road.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
+                wait: true
+            - {script: '# walk 14 15 left x
+
+                px, py, r = $game_player.x, $game_player.y, []
+
+                (px - 14).abs.times { r.push((px > 14) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+                (py - 15).abs.times { r.push((py > 15) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+                pbMoveRoute($game_player, r + [PBMoveRoute::TURN_LEFT])'}
+            - {waitmove: true}
+            - move:
+                who: RB Mila (Throne)
+                route: [turn_right]
+                wait: false
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_right]
                 wait: true
             - '\pf[HARLAN,sad]Harlan: Is it whole? The Plate? ...Good. Then one of us kept hold of something.'
             - 'Champion Harlan: I''ve got three bits of him in my coat. I can''t find the rest. I can''t lift this arm to look.'
@@ -1307,20 +4944,158 @@ events:
             - {script: 'pfm_card(:PF_RB_ACT3_END, "END OF ACT III", "The Mandate & The Thaw")'}
           - - {script: 'pf_choose(:ch12_ruin_ponr, :canon)'}
             - {script: 'pf_choose(:ch12_throne, :zygarde)'}
+            - move:
+                who: player
+                route:
+                - through_on
+                - {speed: 5}
+                - left 3
+                - up
+                - {speed: 3}
+                - turn_left
+                - through_off
+                wait: true
+            - {se: Cries/ZYGARDE}
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - jump: [0, 0]
+                wait: true
             - {se: Earth4}
-            - {wait: 12}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(8, 12, 22) : $game_screen.start_shake(8, 12, 22)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - jump: [0, 0]
+                wait: false
+            - {wait: 8}
+            - move:
+                who: player
+                route: [turn_up]
+                wait: true
+            - move:
+                who: RB Mila (Throne)
+                route:
+                - turn_up
+                - jump: [0, 0]
+                wait: true
             - '\pf[MILA,panic]Mila: HARLAN!'
+            - move:
+                who: RB Orin (Throne)
+                route: [through_on, right 3, down 3, turn_down]
+                wait: true
+            - {se: GUI storage pick up}
+            - move:
+                who: RB Mind Plate (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: true
+            - move:
+                who: RB Orin (Throne)
+                route: [turn_left]
+                wait: true
             - '\pf[ORIN,neutral]Director Orin: You went past a man to get to it. I don''t say that as an insult. I only want to remember it properly.'
             - move:
                 who: RB Orin (Throne)
                 route:
-                - up
-                - up
+                - through_on
+                - turn_down
+                - right
+                - down 8
                 - {opacity: 0}
                 wait: true
+            - move:
+                who: RB Zygarde small (Throne)
+                route:
+                - {opacity: 190}
+                - wait 1
+                - {opacity: 120}
+                - wait 1
+                - {opacity: 50}
+                - wait 1
+                - {opacity: 0}
+                wait: false
+            - {wait: 14}
             - {se: Cries/ZYGARDE}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(2, 5, 30) : $game_screen.start_shake(2, 5, 30)'}
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - dir_fix_on
+                - {speed: 1}
+                - up
+                wait: false
             - {wait: 16}
             - '\pf[MILA,shocked]Mila: \PN, the glass is moving. The glass on top of him. That''s Zygarde! There''s hardly any of it, and it''s lifting the whole arch!'
+            - move:
+                who: RB Arch 1 (Throne)
+                route:
+                - wait 0
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 2 (Throne)
+                route:
+                - wait 2
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Arch 3 (Throne)
+                route:
+                - wait 4
+                - turn_up
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - {waitmove: true}
+            - move:
+                who: RB Zygarde (Throne)
+                route:
+                - turn_right
+                - {opacity: 90}
+                - wait 3
+                - {opacity: 180}
+                - wait 3
+                - {opacity: 255}
+                wait: true
+            - move:
+                who: RB Harlan (Throne)
+                route: [turn_left]
+                wait: true
             - '\pf[HARLAN,sad]Harlan: Easy. Easy, boy. Leave it, it''s only a leg.'
             - '\pf[HARLAN,happy]Harlan: ...He''s all here? You got all of him? Then I''ve got nothing to complain about.'
             - '\pf[HARLAN,serious]Harlan: Orin''s got the Mind Plate now—and once he carries it south, his Crucible moves into endgame.'
@@ -1369,7 +5144,7 @@ events:
   story: who_you_become
 - type: event
   name: RB Mila (Throne)
-  at: [16, 17]
+  at: [10, 21]
   pages:
   - commands: []
     trigger: action
@@ -1377,7 +5152,88 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic: {sprite: MILA, dir: left, opacity: 0}
+    graphic: {sprite: MILA, dir: up, opacity: 0}
+    cond:
+      var: [RB_CH12_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH12_STEP, 2]
+  story: who_you_become
+- type: event
+  name: RB Mind Plate (Throne)
+  at: [16, 12]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_mirror_plate, dir: up, opacity: 0}
+    cond:
+      var: [RB_CH12_STEP, 1]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH12_STEP, 2]
+  story: who_you_become
+- type: event
+  name: RB Arch 1 (Throne)
+  at: [11, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_cave_rock_L, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH12_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH12_STEP, 2]
+  story: who_you_become
+- type: event
+  name: RB Arch 2 (Throne)
+  at: [12, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_cave_boulder_L, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH12_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH12_STEP, 2]
+  story: who_you_become
+- type: event
+  name: RB Arch 3 (Throne)
+  at: [13, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_cave_rock_L, dir: down, opacity: 0}
     cond:
       var: [RB_CH12_STEP, 1]
     through: true

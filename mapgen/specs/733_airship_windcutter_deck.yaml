@@ -56,11 +56,73 @@ events:
       then:
       - tone: [0, 0, 0, 0, 18]
       - {wait: 18}
+      - {se: Anim/Wind1}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(4, 5, 40) : $game_screen.start_shake(4, 5, 40)'}
+      - move:
+          who: RB Mila (Deck)
+          route:
+          - jump: [0, 0]
+          - turn_right
+          wait: false
+      - move:
+          who: player
+          route: [turn_right]
+          wait: true
+      - {waitmove: true}
       - '\pf[MILA,shocked]Mila: Hold the rail—Directorate interceptor off starboard! Who flies into a sixty-knot crosswind like that?!'
+      - {se: Fly}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(5, 9, 14) : $game_screen.start_shake(5, 9, 14)'}
+      - move:
+          who: RB Boarder 1 (Deck)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 255}
+          - jump: [-3, 0]
+          - turn_left
+          wait: false
+      - move:
+          who: RB Boarder 2 (Deck)
+          route:
+          - through_on
+          - wait 3
+          - {opacity: 255}
+          - jump: [-3, 0]
+          - turn_left
+          wait: false
+      - move:
+          who: RB Solis (Deck)
+          route:
+          - through_on
+          - wait 8
+          - {opacity: 255}
+          - jump: [-4, 0]
+          - wait 4
+          - left 4
+          - turn_left
+          wait: true
+      - {se: Cries/PORYGONZ}
+      - move:
+          who: RB Porygon-Z (Deck)
+          route:
+          - through_on
+          - {opacity: 120}
+          - left 4
+          - {opacity: 255}
+          - left 4
+          - turn_left
+          wait: true
+      - {wait: 6}
       - '\pf[SOLIS,neutral]Dr. Solis: Good afternoon, \PN. Excuse the unscheduled boarding—the turbulence at this ceiling is quite bracing.'
       - '\pf[SOLIS,serious]Dr. Solis: Director Orin would prefer Tessa''s incomplete Ossuary rubbings did not reach Skyreach''s broadcast tower.'
       - 'Dr. Solis: Broadcast half-understood ruin texts to seven frightened kingdoms, and you will ignite a border war by dusk.'
       - '\pf[SOLIS,neutral]Dr. Solis: Hand over the folio peacefully, and my escort will guide your clipper safely into Zenith airspace.'
+      - {se: Anim/Wind1}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(3, 5, 24) : $game_screen.start_shake(3, 5, 24)'}
+      - move:
+          who: RB Mila (Deck)
+          route: [right, turn_right]
+          wait: true
       - '\pf[MILA,angry]Mila: Ignite a war?! You just woke a sea god under Lake Rime and wrote it down as FIELD DATA!'
       - '\pf[MILA,serious]Mila: Not a chance, Doc! Crownhaven''s spent ten years burying the truth—you''re not shutting us up in mid-air!'
       - '\pf[SOLIS,serious]Dr. Solis: Pity. I had hoped reason might prevail at altitude. Very well—let us collect a second dataset.'
@@ -68,14 +130,52 @@ events:
         then:
         - '\pf[SOLIS,shocked]Dr. Solis: ...Fascinating. Your team''s oxygen-thin adaptation exceeds every projection in my ledger.'
         - '\pf[SOLIS,serious]Dr. Solis: My propulsion fins are icing over—retreating. Enjoy the clouds while Skyreach''s airspace remains open.'
+        - {se: Anim/Ice5}
+        - move:
+            who: RB Boarder 1 (Deck)
+            route:
+            - through_on
+            - turn_right
+            - {speed: 4}
+            - right 3
+            - jump: [3, 0]
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Boarder 2 (Deck)
+            route:
+            - through_on
+            - turn_right
+            - {speed: 4}
+            - right 3
+            - jump: [3, 0]
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Porygon-Z (Deck)
+            route:
+            - through_on
+            - wait 6
+            - turn_right
+            - {speed: 4}
+            - right 6
+            - {opacity: 0}
+            wait: false
         - move:
             who: RB Solis (Deck)
             route:
-            - right
-            - right
-            - up
+            - through_on
+            - wait 4
+            - turn_right
+            - right 5
+            - turn_left
+            - wait 10
+            - jump: [3, 0]
             - {opacity: 0}
             wait: true
+        - {se: Fly}
+        - {script: 'defined?(pfm_shake) ? pfm_shake(4, 6, 20) : $game_screen.start_shake(4, 6, 20)'}
+        - {waitmove: true}
         - '\pf[MILA,happy]Mila: Ha! Let her chew on that dataset! Look ahead, \PN—Skyreach''s brass masts are breaking through the fog!'
         - var: [RB_CH11_STEP, 1]
         - tone: [-255, -255, -255, 0, 18]
@@ -95,7 +195,7 @@ events:
   story: reboot_ch11
 - type: event
   name: RB Solis (Deck)
-  at: [21, 11]
+  at: [26, 11]
   pages:
   - commands: []
     trigger: action
@@ -103,9 +203,10 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic: {sprite: SOLIS, dir: left}
+    graphic: {sprite: SOLIS, dir: left, opacity: 0}
     cond:
       var: [STORY_CHAPTER, 11]
+    through: true
   - commands: []
     trigger: action
     move: fixed
@@ -125,6 +226,67 @@ events:
     graphic: {sprite: MILA, dir: right}
     cond:
       var: [STORY_CHAPTER, 11]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH11_STEP, 1]
+  story: reboot_ch11
+- type: event
+  name: RB Porygon-Z (Deck)
+  at: [25, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/PORYGONZ, dir: left, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 11]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH11_STEP, 1]
+  story: reboot_ch11
+- type: event
+  name: RB Boarder 1 (Deck)
+  at: [25, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_MERIDIAN_AGENT_M, dir: left, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 11]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH11_STEP, 1]
+  story: reboot_ch11
+- type: event
+  name: RB Boarder 2 (Deck)
+  at: [25, 12]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_MERIDIAN_AGENT_F, dir: left, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 11]
+    through: true
   - commands: []
     trigger: action
     move: fixed
