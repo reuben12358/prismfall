@@ -1101,5 +1101,6 @@ load "/home/claude/prismfall/tools/harness/visual/rb_ch1/070_GymBlind.rb" if ENV
 load "/home/claude/prismfall/tools/harness/visual/rb_ch1/095_EarlyFaces.rb" if ENV["RB_EARLY"] == "1"
 load "/home/claude/prismfall/tools/harness/visual/rb_ch1/100_TippingPoint.rb" if ENV["RB_TIP"].to_s != ""
 load "/home/claude/prismfall/tools/harness/visual/rb_ch1/110_WhoYouBecome.rb" if ENV["RB_WYB"].to_s != ""
+load "/home/claude/prismfall/tools/harness/visual/rb_ch1/120_EveryScene.rb" if ENV["RB_SCENES"].to_s != ""
 # RB_REAL=1: every battle is fought, not auto-won (the Act I difficulty walk)
 load "/home/claude/prismfall/tools/harness/visual/rb_ch1/020_RealBattles.rb" if ENV["RB_REAL"] == "1"
