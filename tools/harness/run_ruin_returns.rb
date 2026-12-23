@@ -89,6 +89,12 @@ begin
   pg = m.events[mine[0]].pages.last
   check("they stand, turn as you go by, and look #{RR::SIGHT} further", pg.trigger == 2 && pg.move_type == 3 && m.events[mine[0]].name =~ /\(5\)/, [pg.trigger, pg.move_type, m.events[mine[0]].name].inspect)
   check("in their own clothes", pg.graphic.equal?(m.events[mine[0]].pages[0].graphic))
+  kept = RR.here.dup
+  RR.instance_variable_set(:@on_map, nil)
+  Object.send(:alias_method, :__rr_load_data, :load_data)
+  Object.send(:define_method, :load_data) { |f| f =~ /Data\/Map(\d+)/ ? map($1.to_i) : __rr_load_data(f) }
+  check("and they know who they are after you've saved there and come back", RR.here == kept && kept.length == mine.length, [RR.here.length, kept.length].inspect)
+  Object.send(:alias_method, :load_data, :__rr_load_data)
   RR.gone[[id, mine[0]]] = true
   m = map(id); RR.place(id, m)
   pg = m.events[mine[0]].pages.last

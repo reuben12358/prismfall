@@ -100,7 +100,7 @@ module Prismfall
     def gone; return (Prismfall.state.narrative[:ruin_returns] ||= {}); end
 
     #--- who's on this map ------------------------------------------------------------------------------------------------------
-    # [page index, trainer type, name, version] of a road trainer's fight, or nil
+    # [page index, trainer type, name, version, the field if the event names one] of a road trainer's fight, or nil
     def fight_of(rpg)
       return nil if !rpg.name[/trainer\(\d+\)/i] || rpg.name[/\ARB (?!Trainer)/]
       rpg.pages.each_with_index do |page, i|
@@ -113,27 +113,39 @@ module Prismfall
         type, name, version = $1.to_sym, $2, $3.to_i
         next if NOT_THEM.include?(type) || (defined?(Prismfall::Bosses::RuinRoute) && Prismfall::Bosses::RuinRoute.named?(type))
         return nil if !GameData::Trainer.exists?(type, name, version)
-        return [i, type, name, version]
+        field = text[/setBattleRule\("field",\s*:(\w+)\)/, 1]
+        return [i, type, name, version, field && field.to_sym]
       end
       return nil
     end
 
+    # event id => { :type, :name, :version, :met, :plate } for everybody on this map who has got up again, from the map's own data
+    def who_waits(map_id, events)
+      plate = land(map_id)
+      return {} if !on? || !plate || !taken?(plate)
+      ret = {}
+      events.each_value do |rpg|
+        f = fight_of(rpg)
+        next if !f || gone[[map_id, rpg.id]]
+        ret[rpg.id] = { :page => f[0], :type => f[1], :name => f[2], :version => f[3], :field => f[4], :met => ($game_self_switches[[map_id, rpg.id, "A"]] ? true : false), :plate => plate }
+      end
+      return ret
+    end
+
     # As the map is set up: whoever lives here stands there and turns as you pass; whoever has gone home isn't there
     def place(map_id, map)
-      (@on_map ||= {})[map_id] = {}                       # (the maps next door are set up too, and they'd wipe this one's)
-      return if !on?
-      plate = land(map_id)
-      return if !plate || !taken?(plate)
+      waiting = who_waits(map_id, map.events)
+      (@on_map ||= {})[map_id] = waiting                  # (the maps next door are set up too: each has its own)
       map.events.each_value do |rpg|
-        f = fight_of(rpg)
-        next if !f
+        h = waiting[rpg.id]
+        away = !h && on? && gone[[map_id, rpg.id]]
+        next if !h && !away
         page = RPG::Event::Page.new
-        if gone[[map_id, rpg.id]]
+        if away
           page.through = true
           page.list = [RPG::EventCommand.new(0, 0, [])]
         else
-          old = rpg.pages[f[0]]
-          page.graphic = old.graphic
+          page.graphic = rpg.pages[h[:page]].graphic
           page.trigger = 2
           page.move_type = 3
           page.move_speed = 4
@@ -145,14 +157,17 @@ module Prismfall
           page.move_route = route
           page.list = [RPG::EventCommand.new(355, 0, ["pf_ruin_return"]), RPG::EventCommand.new(0, 0, [])]
           rpg.name = rpg.name.sub(/(trainer\()(\d+)/i) { "#{$1}#{$2.to_i + SIGHT}" }
-          met = $game_self_switches[[map_id, rpg.id, "A"]] ? true : false
-          @on_map[map_id][rpg.id] = { :type => f[1], :name => f[2], :version => f[3], :met => met, :plate => plate }
         end
         rpg.pages.push(page)
       end
     end
 
-    def here; return ((@on_map ||= {})[$game_map.map_id] ||= {}); end
+    # Who's waiting on the map you're on. A loaded save has the map as it was, already set up, so they're looked up again.
+    def here
+      id = $game_map.map_id
+      @on_map ||= {}
+      return @on_map[id] ||= who_waits(id, load_data(format("Data/Map%03d.rxdata", id)).events)
+    end
 
     #--- one of them has seen you --------------------------------------------------------------------------------------------------
     def meet(event)
@@ -169,6 +184,7 @@ module Prismfall
       foes = who.each_with_index.map { |(_e, h), i| build(h, who.length, (i == 1) ? @last : nil).tap { |t| @last = t } }
       talk(who, foes)
       setBattleRule("double") if foes.length == 2
+      setBattleRule("field", me[:field]) if me[:field]                  # (the ground it was fought on the first time)
       won = fight(foes)
       return false if !won
       say(foes[0], pick(HOMEWARD, foes[0]))
