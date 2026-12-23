@@ -93,29 +93,115 @@ events:
   - commands:
     - if: $game_variables[154] == 1
       then:
+      - {script: '# walk 25 7 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 25).abs.times { r.push((px > 25) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 7).abs.times { r.push((py > 7) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Player bump}
+      - move:
+          who: RB Tessa (Mural)
+          route:
+          - right
+          - jump: [0, 0]
+          wait: true
+      - {wait: 6}
       - '\pf[TESSA,shocked]Tessa: Hold it right there! Those brass calipers—that''s the Directorate''s crest!'
+      - {se: GUI storage put down}
+      - {wait: 8}
+      - move:
+          who: RB Dr. Solis
+          route: [turn_down]
+          wait: true
       - '\pf[SOLIS,neutral]Dr. Solis: Sharp eyes. Dr. Solis, Ecological Directorate—Field Archivist.'
       - 'Dr. Solis: And you two must be the persistent pair from Lumen''s concourse.'
       - '\pf[SOLIS,happy]Dr. Solis: Breathe, Miss Tessa. I am taking charcoal rubbings of sandstone, not prying it off the wall.'
       - 'Dr. Solis: Since you ran all the way up the stairs, do at least look at Mural Three.'
+      - move:
+          who: RB Dr. Solis
+          route: [turn_up]
+          wait: true
+      - move:
+          who: RB Tessa (Mural)
+          route: [turn_up]
+          wait: true
+      - {wait: 16}
       - '\pf[SOLIS,neutral]Dr. Solis: Eighteen facets—seventeen elemental Plates ringed around one blank keystone. The Jewel of Life.'
+      - move:
+          who: RB Tessa (Mural)
+          route: [turn_right]
+          wait: true
       - '\pf[TESSA,angry]Tessa: Save the museum tour! Your people stole Lumen''s Zap Plate and left half a million citizens in the dark!'
+      - move:
+          who: RB Dr. Solis
+          route: [turn_down]
+          wait: true
       - '\pf[SOLIS,neutral]Dr. Solis: We stabilized a dangerously overloaded municipal drain, child. There is a meaningful difference.'
       - 'Dr. Solis: A leaking dam rarely writes a thank-you letter to the engineer who pulls the sluice.'
       - '\pf[TESSA,deadpan]Tessa: Funny—engineers usually tell the town before they pocket the dam and sell them lamps the next morning.'
       - '\pf[SOLIS,happy]Dr. Solis: Touché. You really should consider archival law after the Festival, Miss Tessa.'
+      - {se: GUI storage pick up}
+      - move:
+          who: RB Dr. Solis
+          route: [through_on, right, turn_down]
+          wait: true
       - '\pf[SOLIS,neutral]Dr. Solis: When Warden Sahar finishes testing your footing, tell her the canyon strata are already slipping.'
+      - move:
+          who: RB Archive tag (Mural)
+          route:
+          - {opacity: 255}
+          wait: true
       - move:
           who: RB Dr. Solis
           route:
-          - right
-          - right
-          - right
-          - right
+          - down
+          - right 5
           - {opacity: 0}
           wait: true
+      - move:
+          who: RB Tessa (Mural)
+          route: [face_player]
+          wait: true
+      - move:
+          who: RB Tessa (Mural)
+          route:
+          - jump: [0, 0]
+          wait: true
       - '\pf[TESSA,angry]Tessa: Unbelievable! She talks about robbing a city like she''s shelving dusty notebooks!'
+      - {wait: 8}
+      - move:
+          who: RB Tessa (Mural)
+          route: [turn_right]
+          wait: true
+      - anim: [RB Tessa (Mural), 3]
+      - {wait: 14}
       - '\pf[TESSA,shocked]Tessa: ...Wait a second. \PN—look by the base of the plinth. She dropped a red-wax archive tag!'
+      - move:
+          who: RB Tessa (Mural)
+          route: [through_on, right, up]
+          wait: true
+      - {se: GUI storage pick up}
+      - move:
+          who: RB Archive tag (Mural)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Tessa (Mural)
+          route: [turn_down]
+          wait: true
       - 'Tessa: "DIRECTORATE FIELD SURVEY — OSSUARY OF DUNES."'
       - '\pf[TESSA,serious]Tessa: Look at the date stamp, \PN. SIX MONTHS BEFORE LUMEN''S BLACKOUT.'
       - 'Tessa: Orin didn''t improvise that relief airship—they''ve been charting every Plate since last autumn!'
@@ -142,29 +228,115 @@ events:
   - commands:
     - if: $game_variables[154] == 1
       then:
+      - {script: '# walk 25 7 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 25).abs.times { r.push((px > 25) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 7).abs.times { r.push((py > 7) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Player bump}
+      - move:
+          who: RB Tessa (Mural)
+          route:
+          - right
+          - jump: [0, 0]
+          wait: true
+      - {wait: 6}
       - '\pf[TESSA,shocked]Tessa: Hold it right there! Those brass calipers—that''s the Directorate''s crest!'
+      - {se: GUI storage put down}
+      - {wait: 8}
+      - move:
+          who: RB Dr. Solis
+          route: [turn_down]
+          wait: true
       - '\pf[SOLIS,neutral]Dr. Solis: Sharp eyes. Dr. Solis, Ecological Directorate—Field Archivist.'
       - 'Dr. Solis: And you two must be the persistent pair from Lumen''s concourse.'
       - '\pf[SOLIS,happy]Dr. Solis: Breathe, Miss Tessa. I am taking charcoal rubbings of sandstone, not prying it off the wall.'
       - 'Dr. Solis: Since you ran all the way up the stairs, do at least look at Mural Three.'
+      - move:
+          who: RB Dr. Solis
+          route: [turn_up]
+          wait: true
+      - move:
+          who: RB Tessa (Mural)
+          route: [turn_up]
+          wait: true
+      - {wait: 16}
       - '\pf[SOLIS,neutral]Dr. Solis: Eighteen facets—seventeen elemental Plates ringed around one blank keystone. The Jewel of Life.'
+      - move:
+          who: RB Tessa (Mural)
+          route: [turn_right]
+          wait: true
       - '\pf[TESSA,angry]Tessa: Save the museum tour! Your people stole Lumen''s Zap Plate and left half a million citizens in the dark!'
+      - move:
+          who: RB Dr. Solis
+          route: [turn_down]
+          wait: true
       - '\pf[SOLIS,neutral]Dr. Solis: We stabilized a dangerously overloaded municipal drain, child. There is a meaningful difference.'
       - 'Dr. Solis: A leaking dam rarely writes a thank-you letter to the engineer who pulls the sluice.'
       - '\pf[TESSA,deadpan]Tessa: Funny—engineers usually tell the town before they pocket the dam and sell them lamps the next morning.'
       - '\pf[SOLIS,happy]Dr. Solis: Touché. You really should consider archival law after the Festival, Miss Tessa.'
+      - {se: GUI storage pick up}
+      - move:
+          who: RB Dr. Solis
+          route: [through_on, right, turn_down]
+          wait: true
       - '\pf[SOLIS,neutral]Dr. Solis: When Warden Sahar finishes testing your footing, tell her the canyon strata are already slipping.'
+      - move:
+          who: RB Archive tag (Mural)
+          route:
+          - {opacity: 255}
+          wait: true
       - move:
           who: RB Dr. Solis
           route:
-          - right
-          - right
-          - right
-          - right
+          - down
+          - right 5
           - {opacity: 0}
           wait: true
+      - move:
+          who: RB Tessa (Mural)
+          route: [face_player]
+          wait: true
+      - move:
+          who: RB Tessa (Mural)
+          route:
+          - jump: [0, 0]
+          wait: true
       - '\pf[TESSA,angry]Tessa: Unbelievable! She talks about robbing a city like she''s shelving dusty notebooks!'
+      - {wait: 8}
+      - move:
+          who: RB Tessa (Mural)
+          route: [turn_right]
+          wait: true
+      - anim: [RB Tessa (Mural), 3]
+      - {wait: 14}
       - '\pf[TESSA,shocked]Tessa: ...Wait a second. \PN—look by the base of the plinth. She dropped a red-wax archive tag!'
+      - move:
+          who: RB Tessa (Mural)
+          route: [through_on, right, up]
+          wait: true
+      - {se: GUI storage pick up}
+      - move:
+          who: RB Archive tag (Mural)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Tessa (Mural)
+          route: [turn_down]
+          wait: true
       - 'Tessa: "DIRECTORATE FIELD SURVEY — OSSUARY OF DUNES."'
       - '\pf[TESSA,serious]Tessa: Look at the date stamp, \PN. SIX MONTHS BEFORE LUMEN''S BLACKOUT.'
       - 'Tessa: Orin didn''t improvise that relief airship—they''ve been charting every Plate since last autumn!'
@@ -192,29 +364,115 @@ events:
   - commands:
     - if: $game_variables[154] == 1
       then:
+      - {script: '# walk 25 7 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 25).abs.times { r.push((px > 25) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 7).abs.times { r.push((py > 7) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Player bump}
+      - move:
+          who: RB Tessa (Mural)
+          route:
+          - right
+          - jump: [0, 0]
+          wait: true
+      - {wait: 6}
       - '\pf[TESSA,shocked]Tessa: Hold it right there! Those brass calipers—that''s the Directorate''s crest!'
+      - {se: GUI storage put down}
+      - {wait: 8}
+      - move:
+          who: RB Dr. Solis
+          route: [turn_down]
+          wait: true
       - '\pf[SOLIS,neutral]Dr. Solis: Sharp eyes. Dr. Solis, Ecological Directorate—Field Archivist.'
       - 'Dr. Solis: And you two must be the persistent pair from Lumen''s concourse.'
       - '\pf[SOLIS,happy]Dr. Solis: Breathe, Miss Tessa. I am taking charcoal rubbings of sandstone, not prying it off the wall.'
       - 'Dr. Solis: Since you ran all the way up the stairs, do at least look at Mural Three.'
+      - move:
+          who: RB Dr. Solis
+          route: [turn_up]
+          wait: true
+      - move:
+          who: RB Tessa (Mural)
+          route: [turn_up]
+          wait: true
+      - {wait: 16}
       - '\pf[SOLIS,neutral]Dr. Solis: Eighteen facets—seventeen elemental Plates ringed around one blank keystone. The Jewel of Life.'
+      - move:
+          who: RB Tessa (Mural)
+          route: [turn_right]
+          wait: true
       - '\pf[TESSA,angry]Tessa: Save the museum tour! Your people stole Lumen''s Zap Plate and left half a million citizens in the dark!'
+      - move:
+          who: RB Dr. Solis
+          route: [turn_down]
+          wait: true
       - '\pf[SOLIS,neutral]Dr. Solis: We stabilized a dangerously overloaded municipal drain, child. There is a meaningful difference.'
       - 'Dr. Solis: A leaking dam rarely writes a thank-you letter to the engineer who pulls the sluice.'
       - '\pf[TESSA,deadpan]Tessa: Funny—engineers usually tell the town before they pocket the dam and sell them lamps the next morning.'
       - '\pf[SOLIS,happy]Dr. Solis: Touché. You really should consider archival law after the Festival, Miss Tessa.'
+      - {se: GUI storage pick up}
+      - move:
+          who: RB Dr. Solis
+          route: [through_on, right, turn_down]
+          wait: true
       - '\pf[SOLIS,neutral]Dr. Solis: When Warden Sahar finishes testing your footing, tell her the canyon strata are already slipping.'
+      - move:
+          who: RB Archive tag (Mural)
+          route:
+          - {opacity: 255}
+          wait: true
       - move:
           who: RB Dr. Solis
           route:
-          - right
-          - right
-          - right
-          - right
+          - down
+          - right 5
           - {opacity: 0}
           wait: true
+      - move:
+          who: RB Tessa (Mural)
+          route: [face_player]
+          wait: true
+      - move:
+          who: RB Tessa (Mural)
+          route:
+          - jump: [0, 0]
+          wait: true
       - '\pf[TESSA,angry]Tessa: Unbelievable! She talks about robbing a city like she''s shelving dusty notebooks!'
+      - {wait: 8}
+      - move:
+          who: RB Tessa (Mural)
+          route: [turn_right]
+          wait: true
+      - anim: [RB Tessa (Mural), 3]
+      - {wait: 14}
       - '\pf[TESSA,shocked]Tessa: ...Wait a second. \PN—look by the base of the plinth. She dropped a red-wax archive tag!'
+      - move:
+          who: RB Tessa (Mural)
+          route: [through_on, right, up]
+          wait: true
+      - {se: GUI storage pick up}
+      - move:
+          who: RB Archive tag (Mural)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Tessa (Mural)
+          route: [turn_down]
+          wait: true
       - 'Tessa: "DIRECTORATE FIELD SURVEY — OSSUARY OF DUNES."'
       - '\pf[TESSA,serious]Tessa: Look at the date stamp, \PN. SIX MONTHS BEFORE LUMEN''S BLACKOUT.'
       - 'Tessa: Orin didn''t improvise that relief airship—they''ve been charting every Plate since last autumn!'
@@ -243,29 +501,115 @@ events:
   - commands:
     - if: $game_variables[154] == 1
       then:
+      - {script: '# walk 25 7 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 25).abs.times { r.push((px > 25) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 7).abs.times { r.push((py > 7) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Player bump}
+      - move:
+          who: RB Tessa (Mural)
+          route:
+          - right
+          - jump: [0, 0]
+          wait: true
+      - {wait: 6}
       - '\pf[TESSA,shocked]Tessa: Hold it right there! Those brass calipers—that''s the Directorate''s crest!'
+      - {se: GUI storage put down}
+      - {wait: 8}
+      - move:
+          who: RB Dr. Solis
+          route: [turn_down]
+          wait: true
       - '\pf[SOLIS,neutral]Dr. Solis: Sharp eyes. Dr. Solis, Ecological Directorate—Field Archivist.'
       - 'Dr. Solis: And you two must be the persistent pair from Lumen''s concourse.'
       - '\pf[SOLIS,happy]Dr. Solis: Breathe, Miss Tessa. I am taking charcoal rubbings of sandstone, not prying it off the wall.'
       - 'Dr. Solis: Since you ran all the way up the stairs, do at least look at Mural Three.'
+      - move:
+          who: RB Dr. Solis
+          route: [turn_up]
+          wait: true
+      - move:
+          who: RB Tessa (Mural)
+          route: [turn_up]
+          wait: true
+      - {wait: 16}
       - '\pf[SOLIS,neutral]Dr. Solis: Eighteen facets—seventeen elemental Plates ringed around one blank keystone. The Jewel of Life.'
+      - move:
+          who: RB Tessa (Mural)
+          route: [turn_right]
+          wait: true
       - '\pf[TESSA,angry]Tessa: Save the museum tour! Your people stole Lumen''s Zap Plate and left half a million citizens in the dark!'
+      - move:
+          who: RB Dr. Solis
+          route: [turn_down]
+          wait: true
       - '\pf[SOLIS,neutral]Dr. Solis: We stabilized a dangerously overloaded municipal drain, child. There is a meaningful difference.'
       - 'Dr. Solis: A leaking dam rarely writes a thank-you letter to the engineer who pulls the sluice.'
       - '\pf[TESSA,deadpan]Tessa: Funny—engineers usually tell the town before they pocket the dam and sell them lamps the next morning.'
       - '\pf[SOLIS,happy]Dr. Solis: Touché. You really should consider archival law after the Festival, Miss Tessa.'
+      - {se: GUI storage pick up}
+      - move:
+          who: RB Dr. Solis
+          route: [through_on, right, turn_down]
+          wait: true
       - '\pf[SOLIS,neutral]Dr. Solis: When Warden Sahar finishes testing your footing, tell her the canyon strata are already slipping.'
+      - move:
+          who: RB Archive tag (Mural)
+          route:
+          - {opacity: 255}
+          wait: true
       - move:
           who: RB Dr. Solis
           route:
-          - right
-          - right
-          - right
-          - right
+          - down
+          - right 5
           - {opacity: 0}
           wait: true
+      - move:
+          who: RB Tessa (Mural)
+          route: [face_player]
+          wait: true
+      - move:
+          who: RB Tessa (Mural)
+          route:
+          - jump: [0, 0]
+          wait: true
       - '\pf[TESSA,angry]Tessa: Unbelievable! She talks about robbing a city like she''s shelving dusty notebooks!'
+      - {wait: 8}
+      - move:
+          who: RB Tessa (Mural)
+          route: [turn_right]
+          wait: true
+      - anim: [RB Tessa (Mural), 3]
+      - {wait: 14}
       - '\pf[TESSA,shocked]Tessa: ...Wait a second. \PN—look by the base of the plinth. She dropped a red-wax archive tag!'
+      - move:
+          who: RB Tessa (Mural)
+          route: [through_on, right, up]
+          wait: true
+      - {se: GUI storage pick up}
+      - move:
+          who: RB Archive tag (Mural)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Tessa (Mural)
+          route: [turn_down]
+          wait: true
       - 'Tessa: "DIRECTORATE FIELD SURVEY — OSSUARY OF DUNES."'
       - '\pf[TESSA,serious]Tessa: Look at the date stamp, \PN. SIX MONTHS BEFORE LUMEN''S BLACKOUT.'
       - 'Tessa: Orin didn''t improvise that relief airship—they''ve been charting every Plate since last autumn!'
@@ -294,29 +638,115 @@ events:
   - commands:
     - if: $game_variables[154] == 1
       then:
+      - {script: '# walk 25 7 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 25).abs.times { r.push((px > 25) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 7).abs.times { r.push((py > 7) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Player bump}
+      - move:
+          who: RB Tessa (Mural)
+          route:
+          - right
+          - jump: [0, 0]
+          wait: true
+      - {wait: 6}
       - '\pf[TESSA,shocked]Tessa: Hold it right there! Those brass calipers—that''s the Directorate''s crest!'
+      - {se: GUI storage put down}
+      - {wait: 8}
+      - move:
+          who: RB Dr. Solis
+          route: [turn_down]
+          wait: true
       - '\pf[SOLIS,neutral]Dr. Solis: Sharp eyes. Dr. Solis, Ecological Directorate—Field Archivist.'
       - 'Dr. Solis: And you two must be the persistent pair from Lumen''s concourse.'
       - '\pf[SOLIS,happy]Dr. Solis: Breathe, Miss Tessa. I am taking charcoal rubbings of sandstone, not prying it off the wall.'
       - 'Dr. Solis: Since you ran all the way up the stairs, do at least look at Mural Three.'
+      - move:
+          who: RB Dr. Solis
+          route: [turn_up]
+          wait: true
+      - move:
+          who: RB Tessa (Mural)
+          route: [turn_up]
+          wait: true
+      - {wait: 16}
       - '\pf[SOLIS,neutral]Dr. Solis: Eighteen facets—seventeen elemental Plates ringed around one blank keystone. The Jewel of Life.'
+      - move:
+          who: RB Tessa (Mural)
+          route: [turn_right]
+          wait: true
       - '\pf[TESSA,angry]Tessa: Save the museum tour! Your people stole Lumen''s Zap Plate and left half a million citizens in the dark!'
+      - move:
+          who: RB Dr. Solis
+          route: [turn_down]
+          wait: true
       - '\pf[SOLIS,neutral]Dr. Solis: We stabilized a dangerously overloaded municipal drain, child. There is a meaningful difference.'
       - 'Dr. Solis: A leaking dam rarely writes a thank-you letter to the engineer who pulls the sluice.'
       - '\pf[TESSA,deadpan]Tessa: Funny—engineers usually tell the town before they pocket the dam and sell them lamps the next morning.'
       - '\pf[SOLIS,happy]Dr. Solis: Touché. You really should consider archival law after the Festival, Miss Tessa.'
+      - {se: GUI storage pick up}
+      - move:
+          who: RB Dr. Solis
+          route: [through_on, right, turn_down]
+          wait: true
       - '\pf[SOLIS,neutral]Dr. Solis: When Warden Sahar finishes testing your footing, tell her the canyon strata are already slipping.'
+      - move:
+          who: RB Archive tag (Mural)
+          route:
+          - {opacity: 255}
+          wait: true
       - move:
           who: RB Dr. Solis
           route:
-          - right
-          - right
-          - right
-          - right
+          - down
+          - right 5
           - {opacity: 0}
           wait: true
+      - move:
+          who: RB Tessa (Mural)
+          route: [face_player]
+          wait: true
+      - move:
+          who: RB Tessa (Mural)
+          route:
+          - jump: [0, 0]
+          wait: true
       - '\pf[TESSA,angry]Tessa: Unbelievable! She talks about robbing a city like she''s shelving dusty notebooks!'
+      - {wait: 8}
+      - move:
+          who: RB Tessa (Mural)
+          route: [turn_right]
+          wait: true
+      - anim: [RB Tessa (Mural), 3]
+      - {wait: 14}
       - '\pf[TESSA,shocked]Tessa: ...Wait a second. \PN—look by the base of the plinth. She dropped a red-wax archive tag!'
+      - move:
+          who: RB Tessa (Mural)
+          route: [through_on, right, up]
+          wait: true
+      - {se: GUI storage pick up}
+      - move:
+          who: RB Archive tag (Mural)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Tessa (Mural)
+          route: [turn_down]
+          wait: true
       - 'Tessa: "DIRECTORATE FIELD SURVEY — OSSUARY OF DUNES."'
       - '\pf[TESSA,serious]Tessa: Look at the date stamp, \PN. SIX MONTHS BEFORE LUMEN''S BLACKOUT.'
       - 'Tessa: Orin didn''t improvise that relief airship—they''ve been charting every Plate since last autumn!'
@@ -350,3 +780,23 @@ events:
     graphic: {sprite: Object rock, dir: down}
     cond: {switch: 195}
   story: reboot_extra_puzzles
+- type: event
+  name: RB Archive tag (Mural)
+  at: [25, 5]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_letter_flutter, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH5_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 2]
+  story: reboot_ch5

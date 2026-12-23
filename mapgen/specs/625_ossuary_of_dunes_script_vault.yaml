@@ -131,25 +131,194 @@ events:
   - commands:
     - if: $game_variables[154] == 3
       then:
+      - {script: '# walk 16 12 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 16).abs.times { r.push((px > 16) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 12).abs.times { r.push((py > 12) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Tessa (Vault)
+          route:
+          - {speed: 5}
+          - up
+          - jump: [0, 0]
+          - turn_up
+          wait: true
       - '\pf[TESSA,angry]Tessa: Nowhere left to smooth-talk, Dr. Solis! Six-month-old Directorate seals—right under Sahar''s dunes!'
       - 'Tessa: You''ve been mapping every buried Plate in Velmora since before the Festival even opened!'
       - '\pf[SOLIS,neutral]Dr. Solis: Correct. And if you quiet your pulse for five seconds, listen to the Unown around this frieze.'
+      - move:
+          who: RB Dr. Solis (Vault)
+          route: [turn_up]
+          wait: true
+      - move:
+          who: RB Tessa (Vault)
+          route: [turn_up]
+          wait: true
+      - {wait: 14}
+      - {se: Cries/UNOWN}
+      - move:
+          who: RB Unown 1 (Vault)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 200}
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Unown 2 (Vault)
+          route:
+          - through_on
+          - wait 5
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 200}
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Unown 3 (Vault)
+          route:
+          - through_on
+          - wait 10
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 200}
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Unown 4 (Vault)
+          route:
+          - through_on
+          - wait 15
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 200}
+          - jump: [0, 0]
+          wait: false
+      - {waitmove: true}
+      - {wait: 20}
       - 'Dr. Solis: They are not greeting us, Miss Tessa. They are mourning a cracked foundation.'
+      - {se: Anim/Earth1}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(3, 6, 26) : $game_screen.start_shake(3, 6, 26)'}
+      - {wait: 14}
+      - move:
+          who: RB Dr. Solis (Vault)
+          route: [turn_down]
+          wait: true
       - '\pf[SOLIS,serious]Dr. Solis: Velmora''s seventeen buried Plates are fracturing faster than any proud Warden cares to admit.'
       - 'Dr. Solis: Leave them scattered under seven quarrelling towns, and the sea-caves, dunes, and glaciers fail in a decade.'
       - '\pf[SOLIS,neutral]Dr. Solis: Rebind the Jewel at Crownhaven''s Crucible, and Velmora endures—even if every Warden curses our name.'
+      - move:
+          who: RB Tessa (Vault)
+          route:
+          - jump: [0, 0]
+          wait: true
       - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven living kingdoms and call it rescue!'
       - '\pf[TESSA,angry]Tessa: If a glacier cracks or a marsh poisons tomorrow, do you just write the town off as a rounding error?!'
       - '\pf[SOLIS,serious]Dr. Solis: If we do nothing, all seven fall together—and nobody remains to grade our manners.'
+      - {se: GUI storage put down}
+      - move:
+          who: RB Survey folio (Vault)
+          route:
+          - {opacity: 255}
+          wait: true
+      - move:
+          who: RB Dr. Solis (Vault)
+          route: [through_on, right, turn_down]
+          wait: true
       - '\pf[SOLIS,neutral]Dr. Solis: Walk the Leach Road south toward Mirefen, children. The blackout runoff is already poisoning the fen.'
       - 'Dr. Solis: Measure the water yourself. Then tell me the old ward-lines are still holding.'
       - {se: Anim/Teleport}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(230, 230, 255, 10, 170) : $game_screen.start_flash(Color.new(230, 230, 255, 170), 10)'}
       - move:
           who: RB Dr. Solis (Vault)
           route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
           - {opacity: 0}
           wait: true
+      - move:
+          who: RB Unown 1 (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Unown 2 (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Unown 3 (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Unown 4 (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - {wait: 14}
       - '\pf[TESSA,shocked]Tessa: ...She left her survey folio right on the stone! No—she didn''t drop it.'
+      - move:
+          who: RB Tessa (Vault)
+          route: [through_on, up, turn_right]
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Tessa (Vault)
+          route: [right, turn_up]
+          wait: true
+      - {se: GUI storage pick up}
+      - move:
+          who: RB Survey folio (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Tessa (Vault)
+          route: [turn_down]
+          wait: true
       - '\pf[TESSA,serious]Tessa: She WANTED us to read the coordinates. That''s what scares me, \PN—she actually believes her own math.'
       - 'Tessa: If anyone in Velmora can catch a half-truth buried in soil readings, it''s Juno.'
       - '\pf[TESSA,neutral]Tessa: She''s sampling runoff on Wormwood Lea south of here. Let''s bring this straight to Mirefen!'
@@ -176,25 +345,194 @@ events:
   - commands:
     - if: $game_variables[154] == 3
       then:
+      - {script: '# walk 16 12 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 16).abs.times { r.push((px > 16) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 12).abs.times { r.push((py > 12) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Tessa (Vault)
+          route:
+          - {speed: 5}
+          - up
+          - jump: [0, 0]
+          - turn_up
+          wait: true
       - '\pf[TESSA,angry]Tessa: Nowhere left to smooth-talk, Dr. Solis! Six-month-old Directorate seals—right under Sahar''s dunes!'
       - 'Tessa: You''ve been mapping every buried Plate in Velmora since before the Festival even opened!'
       - '\pf[SOLIS,neutral]Dr. Solis: Correct. And if you quiet your pulse for five seconds, listen to the Unown around this frieze.'
+      - move:
+          who: RB Dr. Solis (Vault)
+          route: [turn_up]
+          wait: true
+      - move:
+          who: RB Tessa (Vault)
+          route: [turn_up]
+          wait: true
+      - {wait: 14}
+      - {se: Cries/UNOWN}
+      - move:
+          who: RB Unown 1 (Vault)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 200}
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Unown 2 (Vault)
+          route:
+          - through_on
+          - wait 5
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 200}
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Unown 3 (Vault)
+          route:
+          - through_on
+          - wait 10
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 200}
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Unown 4 (Vault)
+          route:
+          - through_on
+          - wait 15
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 200}
+          - jump: [0, 0]
+          wait: false
+      - {waitmove: true}
+      - {wait: 20}
       - 'Dr. Solis: They are not greeting us, Miss Tessa. They are mourning a cracked foundation.'
+      - {se: Anim/Earth1}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(3, 6, 26) : $game_screen.start_shake(3, 6, 26)'}
+      - {wait: 14}
+      - move:
+          who: RB Dr. Solis (Vault)
+          route: [turn_down]
+          wait: true
       - '\pf[SOLIS,serious]Dr. Solis: Velmora''s seventeen buried Plates are fracturing faster than any proud Warden cares to admit.'
       - 'Dr. Solis: Leave them scattered under seven quarrelling towns, and the sea-caves, dunes, and glaciers fail in a decade.'
       - '\pf[SOLIS,neutral]Dr. Solis: Rebind the Jewel at Crownhaven''s Crucible, and Velmora endures—even if every Warden curses our name.'
+      - move:
+          who: RB Tessa (Vault)
+          route:
+          - jump: [0, 0]
+          wait: true
       - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven living kingdoms and call it rescue!'
       - '\pf[TESSA,angry]Tessa: If a glacier cracks or a marsh poisons tomorrow, do you just write the town off as a rounding error?!'
       - '\pf[SOLIS,serious]Dr. Solis: If we do nothing, all seven fall together—and nobody remains to grade our manners.'
+      - {se: GUI storage put down}
+      - move:
+          who: RB Survey folio (Vault)
+          route:
+          - {opacity: 255}
+          wait: true
+      - move:
+          who: RB Dr. Solis (Vault)
+          route: [through_on, right, turn_down]
+          wait: true
       - '\pf[SOLIS,neutral]Dr. Solis: Walk the Leach Road south toward Mirefen, children. The blackout runoff is already poisoning the fen.'
       - 'Dr. Solis: Measure the water yourself. Then tell me the old ward-lines are still holding.'
       - {se: Anim/Teleport}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(230, 230, 255, 10, 170) : $game_screen.start_flash(Color.new(230, 230, 255, 170), 10)'}
       - move:
           who: RB Dr. Solis (Vault)
           route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
           - {opacity: 0}
           wait: true
+      - move:
+          who: RB Unown 1 (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Unown 2 (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Unown 3 (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Unown 4 (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - {wait: 14}
       - '\pf[TESSA,shocked]Tessa: ...She left her survey folio right on the stone! No—she didn''t drop it.'
+      - move:
+          who: RB Tessa (Vault)
+          route: [through_on, up, turn_right]
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Tessa (Vault)
+          route: [right, turn_up]
+          wait: true
+      - {se: GUI storage pick up}
+      - move:
+          who: RB Survey folio (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Tessa (Vault)
+          route: [turn_down]
+          wait: true
       - '\pf[TESSA,serious]Tessa: She WANTED us to read the coordinates. That''s what scares me, \PN—she actually believes her own math.'
       - 'Tessa: If anyone in Velmora can catch a half-truth buried in soil readings, it''s Juno.'
       - '\pf[TESSA,neutral]Tessa: She''s sampling runoff on Wormwood Lea south of here. Let''s bring this straight to Mirefen!'
@@ -222,25 +560,194 @@ events:
   - commands:
     - if: $game_variables[154] == 3
       then:
+      - {script: '# walk 16 12 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 16).abs.times { r.push((px > 16) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 12).abs.times { r.push((py > 12) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Tessa (Vault)
+          route:
+          - {speed: 5}
+          - up
+          - jump: [0, 0]
+          - turn_up
+          wait: true
       - '\pf[TESSA,angry]Tessa: Nowhere left to smooth-talk, Dr. Solis! Six-month-old Directorate seals—right under Sahar''s dunes!'
       - 'Tessa: You''ve been mapping every buried Plate in Velmora since before the Festival even opened!'
       - '\pf[SOLIS,neutral]Dr. Solis: Correct. And if you quiet your pulse for five seconds, listen to the Unown around this frieze.'
+      - move:
+          who: RB Dr. Solis (Vault)
+          route: [turn_up]
+          wait: true
+      - move:
+          who: RB Tessa (Vault)
+          route: [turn_up]
+          wait: true
+      - {wait: 14}
+      - {se: Cries/UNOWN}
+      - move:
+          who: RB Unown 1 (Vault)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 200}
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Unown 2 (Vault)
+          route:
+          - through_on
+          - wait 5
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 200}
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Unown 3 (Vault)
+          route:
+          - through_on
+          - wait 10
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 200}
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Unown 4 (Vault)
+          route:
+          - through_on
+          - wait 15
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 200}
+          - jump: [0, 0]
+          wait: false
+      - {waitmove: true}
+      - {wait: 20}
       - 'Dr. Solis: They are not greeting us, Miss Tessa. They are mourning a cracked foundation.'
+      - {se: Anim/Earth1}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(3, 6, 26) : $game_screen.start_shake(3, 6, 26)'}
+      - {wait: 14}
+      - move:
+          who: RB Dr. Solis (Vault)
+          route: [turn_down]
+          wait: true
       - '\pf[SOLIS,serious]Dr. Solis: Velmora''s seventeen buried Plates are fracturing faster than any proud Warden cares to admit.'
       - 'Dr. Solis: Leave them scattered under seven quarrelling towns, and the sea-caves, dunes, and glaciers fail in a decade.'
       - '\pf[SOLIS,neutral]Dr. Solis: Rebind the Jewel at Crownhaven''s Crucible, and Velmora endures—even if every Warden curses our name.'
+      - move:
+          who: RB Tessa (Vault)
+          route:
+          - jump: [0, 0]
+          wait: true
       - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven living kingdoms and call it rescue!'
       - '\pf[TESSA,angry]Tessa: If a glacier cracks or a marsh poisons tomorrow, do you just write the town off as a rounding error?!'
       - '\pf[SOLIS,serious]Dr. Solis: If we do nothing, all seven fall together—and nobody remains to grade our manners.'
+      - {se: GUI storage put down}
+      - move:
+          who: RB Survey folio (Vault)
+          route:
+          - {opacity: 255}
+          wait: true
+      - move:
+          who: RB Dr. Solis (Vault)
+          route: [through_on, right, turn_down]
+          wait: true
       - '\pf[SOLIS,neutral]Dr. Solis: Walk the Leach Road south toward Mirefen, children. The blackout runoff is already poisoning the fen.'
       - 'Dr. Solis: Measure the water yourself. Then tell me the old ward-lines are still holding.'
       - {se: Anim/Teleport}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(230, 230, 255, 10, 170) : $game_screen.start_flash(Color.new(230, 230, 255, 170), 10)'}
       - move:
           who: RB Dr. Solis (Vault)
           route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
           - {opacity: 0}
           wait: true
+      - move:
+          who: RB Unown 1 (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Unown 2 (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Unown 3 (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Unown 4 (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - {wait: 14}
       - '\pf[TESSA,shocked]Tessa: ...She left her survey folio right on the stone! No—she didn''t drop it.'
+      - move:
+          who: RB Tessa (Vault)
+          route: [through_on, up, turn_right]
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Tessa (Vault)
+          route: [right, turn_up]
+          wait: true
+      - {se: GUI storage pick up}
+      - move:
+          who: RB Survey folio (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Tessa (Vault)
+          route: [turn_down]
+          wait: true
       - '\pf[TESSA,serious]Tessa: She WANTED us to read the coordinates. That''s what scares me, \PN—she actually believes her own math.'
       - 'Tessa: If anyone in Velmora can catch a half-truth buried in soil readings, it''s Juno.'
       - '\pf[TESSA,neutral]Tessa: She''s sampling runoff on Wormwood Lea south of here. Let''s bring this straight to Mirefen!'
@@ -269,25 +776,194 @@ events:
   - commands:
     - if: $game_variables[154] == 3
       then:
+      - {script: '# walk 16 12 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 16).abs.times { r.push((px > 16) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 12).abs.times { r.push((py > 12) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Tessa (Vault)
+          route:
+          - {speed: 5}
+          - up
+          - jump: [0, 0]
+          - turn_up
+          wait: true
       - '\pf[TESSA,angry]Tessa: Nowhere left to smooth-talk, Dr. Solis! Six-month-old Directorate seals—right under Sahar''s dunes!'
       - 'Tessa: You''ve been mapping every buried Plate in Velmora since before the Festival even opened!'
       - '\pf[SOLIS,neutral]Dr. Solis: Correct. And if you quiet your pulse for five seconds, listen to the Unown around this frieze.'
+      - move:
+          who: RB Dr. Solis (Vault)
+          route: [turn_up]
+          wait: true
+      - move:
+          who: RB Tessa (Vault)
+          route: [turn_up]
+          wait: true
+      - {wait: 14}
+      - {se: Cries/UNOWN}
+      - move:
+          who: RB Unown 1 (Vault)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 200}
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Unown 2 (Vault)
+          route:
+          - through_on
+          - wait 5
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 200}
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Unown 3 (Vault)
+          route:
+          - through_on
+          - wait 10
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 200}
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Unown 4 (Vault)
+          route:
+          - through_on
+          - wait 15
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 200}
+          - jump: [0, 0]
+          wait: false
+      - {waitmove: true}
+      - {wait: 20}
       - 'Dr. Solis: They are not greeting us, Miss Tessa. They are mourning a cracked foundation.'
+      - {se: Anim/Earth1}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(3, 6, 26) : $game_screen.start_shake(3, 6, 26)'}
+      - {wait: 14}
+      - move:
+          who: RB Dr. Solis (Vault)
+          route: [turn_down]
+          wait: true
       - '\pf[SOLIS,serious]Dr. Solis: Velmora''s seventeen buried Plates are fracturing faster than any proud Warden cares to admit.'
       - 'Dr. Solis: Leave them scattered under seven quarrelling towns, and the sea-caves, dunes, and glaciers fail in a decade.'
       - '\pf[SOLIS,neutral]Dr. Solis: Rebind the Jewel at Crownhaven''s Crucible, and Velmora endures—even if every Warden curses our name.'
+      - move:
+          who: RB Tessa (Vault)
+          route:
+          - jump: [0, 0]
+          wait: true
       - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven living kingdoms and call it rescue!'
       - '\pf[TESSA,angry]Tessa: If a glacier cracks or a marsh poisons tomorrow, do you just write the town off as a rounding error?!'
       - '\pf[SOLIS,serious]Dr. Solis: If we do nothing, all seven fall together—and nobody remains to grade our manners.'
+      - {se: GUI storage put down}
+      - move:
+          who: RB Survey folio (Vault)
+          route:
+          - {opacity: 255}
+          wait: true
+      - move:
+          who: RB Dr. Solis (Vault)
+          route: [through_on, right, turn_down]
+          wait: true
       - '\pf[SOLIS,neutral]Dr. Solis: Walk the Leach Road south toward Mirefen, children. The blackout runoff is already poisoning the fen.'
       - 'Dr. Solis: Measure the water yourself. Then tell me the old ward-lines are still holding.'
       - {se: Anim/Teleport}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(230, 230, 255, 10, 170) : $game_screen.start_flash(Color.new(230, 230, 255, 170), 10)'}
       - move:
           who: RB Dr. Solis (Vault)
           route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
           - {opacity: 0}
           wait: true
+      - move:
+          who: RB Unown 1 (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Unown 2 (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Unown 3 (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Unown 4 (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - {wait: 14}
       - '\pf[TESSA,shocked]Tessa: ...She left her survey folio right on the stone! No—she didn''t drop it.'
+      - move:
+          who: RB Tessa (Vault)
+          route: [through_on, up, turn_right]
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Tessa (Vault)
+          route: [right, turn_up]
+          wait: true
+      - {se: GUI storage pick up}
+      - move:
+          who: RB Survey folio (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Tessa (Vault)
+          route: [turn_down]
+          wait: true
       - '\pf[TESSA,serious]Tessa: She WANTED us to read the coordinates. That''s what scares me, \PN—she actually believes her own math.'
       - 'Tessa: If anyone in Velmora can catch a half-truth buried in soil readings, it''s Juno.'
       - '\pf[TESSA,neutral]Tessa: She''s sampling runoff on Wormwood Lea south of here. Let''s bring this straight to Mirefen!'
@@ -316,25 +992,194 @@ events:
   - commands:
     - if: $game_variables[154] == 3
       then:
+      - {script: '# walk 16 12 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 16).abs.times { r.push((px > 16) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 12).abs.times { r.push((py > 12) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Tessa (Vault)
+          route:
+          - {speed: 5}
+          - up
+          - jump: [0, 0]
+          - turn_up
+          wait: true
       - '\pf[TESSA,angry]Tessa: Nowhere left to smooth-talk, Dr. Solis! Six-month-old Directorate seals—right under Sahar''s dunes!'
       - 'Tessa: You''ve been mapping every buried Plate in Velmora since before the Festival even opened!'
       - '\pf[SOLIS,neutral]Dr. Solis: Correct. And if you quiet your pulse for five seconds, listen to the Unown around this frieze.'
+      - move:
+          who: RB Dr. Solis (Vault)
+          route: [turn_up]
+          wait: true
+      - move:
+          who: RB Tessa (Vault)
+          route: [turn_up]
+          wait: true
+      - {wait: 14}
+      - {se: Cries/UNOWN}
+      - move:
+          who: RB Unown 1 (Vault)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 200}
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Unown 2 (Vault)
+          route:
+          - through_on
+          - wait 5
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 200}
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Unown 3 (Vault)
+          route:
+          - through_on
+          - wait 10
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 200}
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Unown 4 (Vault)
+          route:
+          - through_on
+          - wait 15
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 200}
+          - jump: [0, 0]
+          wait: false
+      - {waitmove: true}
+      - {wait: 20}
       - 'Dr. Solis: They are not greeting us, Miss Tessa. They are mourning a cracked foundation.'
+      - {se: Anim/Earth1}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(3, 6, 26) : $game_screen.start_shake(3, 6, 26)'}
+      - {wait: 14}
+      - move:
+          who: RB Dr. Solis (Vault)
+          route: [turn_down]
+          wait: true
       - '\pf[SOLIS,serious]Dr. Solis: Velmora''s seventeen buried Plates are fracturing faster than any proud Warden cares to admit.'
       - 'Dr. Solis: Leave them scattered under seven quarrelling towns, and the sea-caves, dunes, and glaciers fail in a decade.'
       - '\pf[SOLIS,neutral]Dr. Solis: Rebind the Jewel at Crownhaven''s Crucible, and Velmora endures—even if every Warden curses our name.'
+      - move:
+          who: RB Tessa (Vault)
+          route:
+          - jump: [0, 0]
+          wait: true
       - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven living kingdoms and call it rescue!'
       - '\pf[TESSA,angry]Tessa: If a glacier cracks or a marsh poisons tomorrow, do you just write the town off as a rounding error?!'
       - '\pf[SOLIS,serious]Dr. Solis: If we do nothing, all seven fall together—and nobody remains to grade our manners.'
+      - {se: GUI storage put down}
+      - move:
+          who: RB Survey folio (Vault)
+          route:
+          - {opacity: 255}
+          wait: true
+      - move:
+          who: RB Dr. Solis (Vault)
+          route: [through_on, right, turn_down]
+          wait: true
       - '\pf[SOLIS,neutral]Dr. Solis: Walk the Leach Road south toward Mirefen, children. The blackout runoff is already poisoning the fen.'
       - 'Dr. Solis: Measure the water yourself. Then tell me the old ward-lines are still holding.'
       - {se: Anim/Teleport}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(230, 230, 255, 10, 170) : $game_screen.start_flash(Color.new(230, 230, 255, 170), 10)'}
       - move:
           who: RB Dr. Solis (Vault)
           route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
           - {opacity: 0}
           wait: true
+      - move:
+          who: RB Unown 1 (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Unown 2 (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Unown 3 (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Unown 4 (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - {wait: 14}
       - '\pf[TESSA,shocked]Tessa: ...She left her survey folio right on the stone! No—she didn''t drop it.'
+      - move:
+          who: RB Tessa (Vault)
+          route: [through_on, up, turn_right]
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Tessa (Vault)
+          route: [right, turn_up]
+          wait: true
+      - {se: GUI storage pick up}
+      - move:
+          who: RB Survey folio (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Tessa (Vault)
+          route: [turn_down]
+          wait: true
       - '\pf[TESSA,serious]Tessa: She WANTED us to read the coordinates. That''s what scares me, \PN—she actually believes her own math.'
       - 'Tessa: If anyone in Velmora can catch a half-truth buried in soil readings, it''s Juno.'
       - '\pf[TESSA,neutral]Tessa: She''s sampling runoff on Wormwood Lea south of here. Let''s bring this straight to Mirefen!'
@@ -363,25 +1208,194 @@ events:
   - commands:
     - if: $game_variables[154] == 3
       then:
+      - {script: '# walk 16 12 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 16).abs.times { r.push((px > 16) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 12).abs.times { r.push((py > 12) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Tessa (Vault)
+          route:
+          - {speed: 5}
+          - up
+          - jump: [0, 0]
+          - turn_up
+          wait: true
       - '\pf[TESSA,angry]Tessa: Nowhere left to smooth-talk, Dr. Solis! Six-month-old Directorate seals—right under Sahar''s dunes!'
       - 'Tessa: You''ve been mapping every buried Plate in Velmora since before the Festival even opened!'
       - '\pf[SOLIS,neutral]Dr. Solis: Correct. And if you quiet your pulse for five seconds, listen to the Unown around this frieze.'
+      - move:
+          who: RB Dr. Solis (Vault)
+          route: [turn_up]
+          wait: true
+      - move:
+          who: RB Tessa (Vault)
+          route: [turn_up]
+          wait: true
+      - {wait: 14}
+      - {se: Cries/UNOWN}
+      - move:
+          who: RB Unown 1 (Vault)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 200}
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Unown 2 (Vault)
+          route:
+          - through_on
+          - wait 5
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 200}
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Unown 3 (Vault)
+          route:
+          - through_on
+          - wait 10
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 200}
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Unown 4 (Vault)
+          route:
+          - through_on
+          - wait 15
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 200}
+          - jump: [0, 0]
+          wait: false
+      - {waitmove: true}
+      - {wait: 20}
       - 'Dr. Solis: They are not greeting us, Miss Tessa. They are mourning a cracked foundation.'
+      - {se: Anim/Earth1}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(3, 6, 26) : $game_screen.start_shake(3, 6, 26)'}
+      - {wait: 14}
+      - move:
+          who: RB Dr. Solis (Vault)
+          route: [turn_down]
+          wait: true
       - '\pf[SOLIS,serious]Dr. Solis: Velmora''s seventeen buried Plates are fracturing faster than any proud Warden cares to admit.'
       - 'Dr. Solis: Leave them scattered under seven quarrelling towns, and the sea-caves, dunes, and glaciers fail in a decade.'
       - '\pf[SOLIS,neutral]Dr. Solis: Rebind the Jewel at Crownhaven''s Crucible, and Velmora endures—even if every Warden curses our name.'
+      - move:
+          who: RB Tessa (Vault)
+          route:
+          - jump: [0, 0]
+          wait: true
       - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven living kingdoms and call it rescue!'
       - '\pf[TESSA,angry]Tessa: If a glacier cracks or a marsh poisons tomorrow, do you just write the town off as a rounding error?!'
       - '\pf[SOLIS,serious]Dr. Solis: If we do nothing, all seven fall together—and nobody remains to grade our manners.'
+      - {se: GUI storage put down}
+      - move:
+          who: RB Survey folio (Vault)
+          route:
+          - {opacity: 255}
+          wait: true
+      - move:
+          who: RB Dr. Solis (Vault)
+          route: [through_on, right, turn_down]
+          wait: true
       - '\pf[SOLIS,neutral]Dr. Solis: Walk the Leach Road south toward Mirefen, children. The blackout runoff is already poisoning the fen.'
       - 'Dr. Solis: Measure the water yourself. Then tell me the old ward-lines are still holding.'
       - {se: Anim/Teleport}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(230, 230, 255, 10, 170) : $game_screen.start_flash(Color.new(230, 230, 255, 170), 10)'}
       - move:
           who: RB Dr. Solis (Vault)
           route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
           - {opacity: 0}
           wait: true
+      - move:
+          who: RB Unown 1 (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Unown 2 (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Unown 3 (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Unown 4 (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - {wait: 14}
       - '\pf[TESSA,shocked]Tessa: ...She left her survey folio right on the stone! No—she didn''t drop it.'
+      - move:
+          who: RB Tessa (Vault)
+          route: [through_on, up, turn_right]
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Tessa (Vault)
+          route: [right, turn_up]
+          wait: true
+      - {se: GUI storage pick up}
+      - move:
+          who: RB Survey folio (Vault)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Tessa (Vault)
+          route: [turn_down]
+          wait: true
       - '\pf[TESSA,serious]Tessa: She WANTED us to read the coordinates. That''s what scares me, \PN—she actually believes her own math.'
       - 'Tessa: If anyone in Velmora can catch a half-truth buried in soil readings, it''s Juno.'
       - '\pf[TESSA,neutral]Tessa: She''s sampling runoff on Wormwood Lea south of here. Let''s bring this straight to Mirefen!'
@@ -398,4 +1412,108 @@ events:
     cond:
       var: [RB_CH5_STEP, 4]
     through: true
+  story: reboot_ch5
+- type: event
+  name: RB Survey folio (Vault)
+  at: [16, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_letter_flutter, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH5_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 4]
+  story: reboot_ch5
+- type: event
+  name: RB Unown 1 (Vault)
+  at: [14, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/UNOWN_7, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH5_STEP, 3]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 4]
+  story: reboot_ch5
+- type: event
+  name: RB Unown 2 (Vault)
+  at: [15, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/UNOWN_14, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH5_STEP, 3]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 4]
+  story: reboot_ch5
+- type: event
+  name: RB Unown 3 (Vault)
+  at: [17, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/UNOWN_12, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH5_STEP, 3]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 4]
+  story: reboot_ch5
+- type: event
+  name: RB Unown 4 (Vault)
+  at: [18, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/UNOWN_4, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH5_STEP, 3]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 4]
   story: reboot_ch5

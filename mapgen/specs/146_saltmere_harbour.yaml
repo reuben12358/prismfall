@@ -754,7 +754,7 @@ events:
   story: reboot_ch1
 - type: event
   name: RB Dorian (standoff)
-  at: [50, 61]
+  at: [45, 62]
   pages:
   - commands: []
     trigger: action
@@ -836,7 +836,7 @@ events:
   - commands: []
     trigger: action
     move: fixed
-  - commands: ['Surveyor: Not now, kid.']
+  - commands: ['Not now, kid.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 21, dir: left}
@@ -859,20 +859,59 @@ events:
   - commands:
     - if: $game_variables[150] == 6
       then:
+      - {script: '$game_player.turn_generic(($game_player.x < 53) ? 6 : 4)'}
+      - move:
+          who: RB Foreman Hask
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {se: Player bump}
+      - move:
+          who: RB Surveyor Orlo
+          route: [dir_fix_on, right, dir_fix_off]
+          wait: false
+      - move:
+          who: RB Dockworker
+          route:
+          - jump: [0, 0]
+          wait: true
       - 'Foreman Hask: Tell your fancy foundation to read a harbour chart! That grotto''s been our nursery forty years!'
+      - move:
+          who: RB Surveyor Orlo
+          route: [left]
+          wait: true
       - 'Surveyor Orlo: We have a signed Directorate ecological survey permit—we''re only logging baseline stone resonance!'
       - 'Foreman Hask: Last time clerks "logged" our rocks, half the reef went quiet for a season!'
       - move:
           who: RB Dorian (standoff)
           route:
+          - through_on
           - {opacity: 255}
+          - {speed: 4}
+          - right 5
+          - up
           - right
+          wait: true
+      - move:
+          who: RB Foreman Hask
+          route: [turn_left]
           wait: true
       - '\pf[DORIAN,happy]Dorian: Easy, gentlemen! Save the roaring for my matinee—my ticket holders actually pay for drama!'
       - '\pf[DORIAN,neutral]Dorian: Hask, lower the boat-hook. Orlo, put that clipboard away before the gulls eat it.'
+      - move:
+          who: RB Foreman Hask
+          route:
+          - jump: [0, 0]
+          wait: true
       - 'Foreman Hask: Dorian, stay out of it—this ain''t stage business!'
       - '\pf[DORIAN,serious]Dorian: Everything on Saltmere''s quay is my business, Hask. Half my balcony seats belong to your crew.'
       - 'Dorian: And half my town lives off that tide. If the water''s pulling wrong, shouting on wet rock fixes nothing.'
+      - move:
+          who: RB Dorian (standoff)
+          route: [face_player]
+          wait: true
+      - anim: [RB Dorian (standoff), 3]
+      - {wait: 12}
       - '\pf[DORIAN,happy,,RB Dorian (standoff)]Dorian: Ah—fresh blood! Just who I needed: an impartial circuit trainer with zero harbour grudges!'
       - 'Dorian: The tide''s dropping out of the sea-cave mouth right now.'
       - 'Dorian: Go down, see what''s stirring up the reef, and bring me back the truth.'
@@ -880,9 +919,54 @@ events:
       - 'Foreman Hask: Hmph. Kid steps into our cave, kid meets the crew. Fair warning.'
       - tone: [-34, -20, 0, 0, 20]
       - {wait: 24}
+      - {se: Anim/Water5}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(2, 4, 24) : $game_screen.start_shake(2, 4, 24)'}
       - {script: pf_tide_open!}
       - tone: [0, 0, 0, 0, 20]
       - {wait: 20}
+      - move:
+          who: RB Foreman Hask
+          route:
+          - through_on
+          - right
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Surveyor Orlo
+          route:
+          - through_on
+          - left
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Dockworker
+          route:
+          - through_on
+          - wait 10
+          - right
+          - up 2
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Surveyor
+          route:
+          - through_on
+          - wait 10
+          - left
+          - up 2
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Dorian (standoff)
+          route:
+          - through_on
+          - left
+          - down
+          - left 5
+          - {opacity: 0}
+          wait: true
       - var: [RB_CH1_STEP, 7]
     trigger: touch
     move: fixed
@@ -901,20 +985,59 @@ events:
   - commands:
     - if: $game_variables[150] == 6
       then:
+      - {script: '$game_player.turn_generic(($game_player.x < 53) ? 6 : 4)'}
+      - move:
+          who: RB Foreman Hask
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {se: Player bump}
+      - move:
+          who: RB Surveyor Orlo
+          route: [dir_fix_on, right, dir_fix_off]
+          wait: false
+      - move:
+          who: RB Dockworker
+          route:
+          - jump: [0, 0]
+          wait: true
       - 'Foreman Hask: Tell your fancy foundation to read a harbour chart! That grotto''s been our nursery forty years!'
+      - move:
+          who: RB Surveyor Orlo
+          route: [left]
+          wait: true
       - 'Surveyor Orlo: We have a signed Directorate ecological survey permit—we''re only logging baseline stone resonance!'
       - 'Foreman Hask: Last time clerks "logged" our rocks, half the reef went quiet for a season!'
       - move:
           who: RB Dorian (standoff)
           route:
+          - through_on
           - {opacity: 255}
+          - {speed: 4}
+          - right 5
+          - up
           - right
+          wait: true
+      - move:
+          who: RB Foreman Hask
+          route: [turn_left]
           wait: true
       - '\pf[DORIAN,happy]Dorian: Easy, gentlemen! Save the roaring for my matinee—my ticket holders actually pay for drama!'
       - '\pf[DORIAN,neutral]Dorian: Hask, lower the boat-hook. Orlo, put that clipboard away before the gulls eat it.'
+      - move:
+          who: RB Foreman Hask
+          route:
+          - jump: [0, 0]
+          wait: true
       - 'Foreman Hask: Dorian, stay out of it—this ain''t stage business!'
       - '\pf[DORIAN,serious]Dorian: Everything on Saltmere''s quay is my business, Hask. Half my balcony seats belong to your crew.'
       - 'Dorian: And half my town lives off that tide. If the water''s pulling wrong, shouting on wet rock fixes nothing.'
+      - move:
+          who: RB Dorian (standoff)
+          route: [face_player]
+          wait: true
+      - anim: [RB Dorian (standoff), 3]
+      - {wait: 12}
       - '\pf[DORIAN,happy,,RB Dorian (standoff)]Dorian: Ah—fresh blood! Just who I needed: an impartial circuit trainer with zero harbour grudges!'
       - 'Dorian: The tide''s dropping out of the sea-cave mouth right now.'
       - 'Dorian: Go down, see what''s stirring up the reef, and bring me back the truth.'
@@ -922,9 +1045,54 @@ events:
       - 'Foreman Hask: Hmph. Kid steps into our cave, kid meets the crew. Fair warning.'
       - tone: [-34, -20, 0, 0, 20]
       - {wait: 24}
+      - {se: Anim/Water5}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(2, 4, 24) : $game_screen.start_shake(2, 4, 24)'}
       - {script: pf_tide_open!}
       - tone: [0, 0, 0, 0, 20]
       - {wait: 20}
+      - move:
+          who: RB Foreman Hask
+          route:
+          - through_on
+          - right
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Surveyor Orlo
+          route:
+          - through_on
+          - left
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Dockworker
+          route:
+          - through_on
+          - wait 10
+          - right
+          - up 2
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Surveyor
+          route:
+          - through_on
+          - wait 10
+          - left
+          - up 2
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Dorian (standoff)
+          route:
+          - through_on
+          - left
+          - down
+          - left 5
+          - {opacity: 0}
+          wait: true
       - var: [RB_CH1_STEP, 7]
     trigger: touch
     move: fixed
@@ -943,20 +1111,59 @@ events:
   - commands:
     - if: $game_variables[150] == 6
       then:
+      - {script: '$game_player.turn_generic(($game_player.x < 53) ? 6 : 4)'}
+      - move:
+          who: RB Foreman Hask
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {se: Player bump}
+      - move:
+          who: RB Surveyor Orlo
+          route: [dir_fix_on, right, dir_fix_off]
+          wait: false
+      - move:
+          who: RB Dockworker
+          route:
+          - jump: [0, 0]
+          wait: true
       - 'Foreman Hask: Tell your fancy foundation to read a harbour chart! That grotto''s been our nursery forty years!'
+      - move:
+          who: RB Surveyor Orlo
+          route: [left]
+          wait: true
       - 'Surveyor Orlo: We have a signed Directorate ecological survey permit—we''re only logging baseline stone resonance!'
       - 'Foreman Hask: Last time clerks "logged" our rocks, half the reef went quiet for a season!'
       - move:
           who: RB Dorian (standoff)
           route:
+          - through_on
           - {opacity: 255}
+          - {speed: 4}
+          - right 5
+          - up
           - right
+          wait: true
+      - move:
+          who: RB Foreman Hask
+          route: [turn_left]
           wait: true
       - '\pf[DORIAN,happy]Dorian: Easy, gentlemen! Save the roaring for my matinee—my ticket holders actually pay for drama!'
       - '\pf[DORIAN,neutral]Dorian: Hask, lower the boat-hook. Orlo, put that clipboard away before the gulls eat it.'
+      - move:
+          who: RB Foreman Hask
+          route:
+          - jump: [0, 0]
+          wait: true
       - 'Foreman Hask: Dorian, stay out of it—this ain''t stage business!'
       - '\pf[DORIAN,serious]Dorian: Everything on Saltmere''s quay is my business, Hask. Half my balcony seats belong to your crew.'
       - 'Dorian: And half my town lives off that tide. If the water''s pulling wrong, shouting on wet rock fixes nothing.'
+      - move:
+          who: RB Dorian (standoff)
+          route: [face_player]
+          wait: true
+      - anim: [RB Dorian (standoff), 3]
+      - {wait: 12}
       - '\pf[DORIAN,happy,,RB Dorian (standoff)]Dorian: Ah—fresh blood! Just who I needed: an impartial circuit trainer with zero harbour grudges!'
       - 'Dorian: The tide''s dropping out of the sea-cave mouth right now.'
       - 'Dorian: Go down, see what''s stirring up the reef, and bring me back the truth.'
@@ -964,9 +1171,54 @@ events:
       - 'Foreman Hask: Hmph. Kid steps into our cave, kid meets the crew. Fair warning.'
       - tone: [-34, -20, 0, 0, 20]
       - {wait: 24}
+      - {se: Anim/Water5}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(2, 4, 24) : $game_screen.start_shake(2, 4, 24)'}
       - {script: pf_tide_open!}
       - tone: [0, 0, 0, 0, 20]
       - {wait: 20}
+      - move:
+          who: RB Foreman Hask
+          route:
+          - through_on
+          - right
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Surveyor Orlo
+          route:
+          - through_on
+          - left
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Dockworker
+          route:
+          - through_on
+          - wait 10
+          - right
+          - up 2
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Surveyor
+          route:
+          - through_on
+          - wait 10
+          - left
+          - up 2
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Dorian (standoff)
+          route:
+          - through_on
+          - left
+          - down
+          - left 5
+          - {opacity: 0}
+          wait: true
       - var: [RB_CH1_STEP, 7]
     trigger: touch
     move: fixed
@@ -985,20 +1237,59 @@ events:
   - commands:
     - if: $game_variables[150] == 6
       then:
+      - {script: '$game_player.turn_generic(($game_player.x < 53) ? 6 : 4)'}
+      - move:
+          who: RB Foreman Hask
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {se: Player bump}
+      - move:
+          who: RB Surveyor Orlo
+          route: [dir_fix_on, right, dir_fix_off]
+          wait: false
+      - move:
+          who: RB Dockworker
+          route:
+          - jump: [0, 0]
+          wait: true
       - 'Foreman Hask: Tell your fancy foundation to read a harbour chart! That grotto''s been our nursery forty years!'
+      - move:
+          who: RB Surveyor Orlo
+          route: [left]
+          wait: true
       - 'Surveyor Orlo: We have a signed Directorate ecological survey permit—we''re only logging baseline stone resonance!'
       - 'Foreman Hask: Last time clerks "logged" our rocks, half the reef went quiet for a season!'
       - move:
           who: RB Dorian (standoff)
           route:
+          - through_on
           - {opacity: 255}
+          - {speed: 4}
+          - right 5
+          - up
           - right
+          wait: true
+      - move:
+          who: RB Foreman Hask
+          route: [turn_left]
           wait: true
       - '\pf[DORIAN,happy]Dorian: Easy, gentlemen! Save the roaring for my matinee—my ticket holders actually pay for drama!'
       - '\pf[DORIAN,neutral]Dorian: Hask, lower the boat-hook. Orlo, put that clipboard away before the gulls eat it.'
+      - move:
+          who: RB Foreman Hask
+          route:
+          - jump: [0, 0]
+          wait: true
       - 'Foreman Hask: Dorian, stay out of it—this ain''t stage business!'
       - '\pf[DORIAN,serious]Dorian: Everything on Saltmere''s quay is my business, Hask. Half my balcony seats belong to your crew.'
       - 'Dorian: And half my town lives off that tide. If the water''s pulling wrong, shouting on wet rock fixes nothing.'
+      - move:
+          who: RB Dorian (standoff)
+          route: [face_player]
+          wait: true
+      - anim: [RB Dorian (standoff), 3]
+      - {wait: 12}
       - '\pf[DORIAN,happy,,RB Dorian (standoff)]Dorian: Ah—fresh blood! Just who I needed: an impartial circuit trainer with zero harbour grudges!'
       - 'Dorian: The tide''s dropping out of the sea-cave mouth right now.'
       - 'Dorian: Go down, see what''s stirring up the reef, and bring me back the truth.'
@@ -1006,9 +1297,54 @@ events:
       - 'Foreman Hask: Hmph. Kid steps into our cave, kid meets the crew. Fair warning.'
       - tone: [-34, -20, 0, 0, 20]
       - {wait: 24}
+      - {se: Anim/Water5}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(2, 4, 24) : $game_screen.start_shake(2, 4, 24)'}
       - {script: pf_tide_open!}
       - tone: [0, 0, 0, 0, 20]
       - {wait: 20}
+      - move:
+          who: RB Foreman Hask
+          route:
+          - through_on
+          - right
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Surveyor Orlo
+          route:
+          - through_on
+          - left
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Dockworker
+          route:
+          - through_on
+          - wait 10
+          - right
+          - up 2
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Surveyor
+          route:
+          - through_on
+          - wait 10
+          - left
+          - up 2
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Dorian (standoff)
+          route:
+          - through_on
+          - left
+          - down
+          - left 5
+          - {opacity: 0}
+          wait: true
       - var: [RB_CH1_STEP, 7]
     trigger: touch
     move: fixed
@@ -1027,20 +1363,59 @@ events:
   - commands:
     - if: $game_variables[150] == 6
       then:
+      - {script: '$game_player.turn_generic(($game_player.x < 53) ? 6 : 4)'}
+      - move:
+          who: RB Foreman Hask
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {se: Player bump}
+      - move:
+          who: RB Surveyor Orlo
+          route: [dir_fix_on, right, dir_fix_off]
+          wait: false
+      - move:
+          who: RB Dockworker
+          route:
+          - jump: [0, 0]
+          wait: true
       - 'Foreman Hask: Tell your fancy foundation to read a harbour chart! That grotto''s been our nursery forty years!'
+      - move:
+          who: RB Surveyor Orlo
+          route: [left]
+          wait: true
       - 'Surveyor Orlo: We have a signed Directorate ecological survey permit—we''re only logging baseline stone resonance!'
       - 'Foreman Hask: Last time clerks "logged" our rocks, half the reef went quiet for a season!'
       - move:
           who: RB Dorian (standoff)
           route:
+          - through_on
           - {opacity: 255}
+          - {speed: 4}
+          - right 5
+          - up
           - right
+          wait: true
+      - move:
+          who: RB Foreman Hask
+          route: [turn_left]
           wait: true
       - '\pf[DORIAN,happy]Dorian: Easy, gentlemen! Save the roaring for my matinee—my ticket holders actually pay for drama!'
       - '\pf[DORIAN,neutral]Dorian: Hask, lower the boat-hook. Orlo, put that clipboard away before the gulls eat it.'
+      - move:
+          who: RB Foreman Hask
+          route:
+          - jump: [0, 0]
+          wait: true
       - 'Foreman Hask: Dorian, stay out of it—this ain''t stage business!'
       - '\pf[DORIAN,serious]Dorian: Everything on Saltmere''s quay is my business, Hask. Half my balcony seats belong to your crew.'
       - 'Dorian: And half my town lives off that tide. If the water''s pulling wrong, shouting on wet rock fixes nothing.'
+      - move:
+          who: RB Dorian (standoff)
+          route: [face_player]
+          wait: true
+      - anim: [RB Dorian (standoff), 3]
+      - {wait: 12}
       - '\pf[DORIAN,happy,,RB Dorian (standoff)]Dorian: Ah—fresh blood! Just who I needed: an impartial circuit trainer with zero harbour grudges!'
       - 'Dorian: The tide''s dropping out of the sea-cave mouth right now.'
       - 'Dorian: Go down, see what''s stirring up the reef, and bring me back the truth.'
@@ -1048,9 +1423,54 @@ events:
       - 'Foreman Hask: Hmph. Kid steps into our cave, kid meets the crew. Fair warning.'
       - tone: [-34, -20, 0, 0, 20]
       - {wait: 24}
+      - {se: Anim/Water5}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(2, 4, 24) : $game_screen.start_shake(2, 4, 24)'}
       - {script: pf_tide_open!}
       - tone: [0, 0, 0, 0, 20]
       - {wait: 20}
+      - move:
+          who: RB Foreman Hask
+          route:
+          - through_on
+          - right
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Surveyor Orlo
+          route:
+          - through_on
+          - left
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Dockworker
+          route:
+          - through_on
+          - wait 10
+          - right
+          - up 2
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Surveyor
+          route:
+          - through_on
+          - wait 10
+          - left
+          - up 2
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Dorian (standoff)
+          route:
+          - through_on
+          - left
+          - down
+          - left 5
+          - {opacity: 0}
+          wait: true
       - var: [RB_CH1_STEP, 7]
     trigger: touch
     move: fixed
@@ -1069,20 +1489,59 @@ events:
   - commands:
     - if: $game_variables[150] == 6
       then:
+      - {script: '$game_player.turn_generic(($game_player.x < 53) ? 6 : 4)'}
+      - move:
+          who: RB Foreman Hask
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {se: Player bump}
+      - move:
+          who: RB Surveyor Orlo
+          route: [dir_fix_on, right, dir_fix_off]
+          wait: false
+      - move:
+          who: RB Dockworker
+          route:
+          - jump: [0, 0]
+          wait: true
       - 'Foreman Hask: Tell your fancy foundation to read a harbour chart! That grotto''s been our nursery forty years!'
+      - move:
+          who: RB Surveyor Orlo
+          route: [left]
+          wait: true
       - 'Surveyor Orlo: We have a signed Directorate ecological survey permit—we''re only logging baseline stone resonance!'
       - 'Foreman Hask: Last time clerks "logged" our rocks, half the reef went quiet for a season!'
       - move:
           who: RB Dorian (standoff)
           route:
+          - through_on
           - {opacity: 255}
+          - {speed: 4}
+          - right 5
+          - up
           - right
+          wait: true
+      - move:
+          who: RB Foreman Hask
+          route: [turn_left]
           wait: true
       - '\pf[DORIAN,happy]Dorian: Easy, gentlemen! Save the roaring for my matinee—my ticket holders actually pay for drama!'
       - '\pf[DORIAN,neutral]Dorian: Hask, lower the boat-hook. Orlo, put that clipboard away before the gulls eat it.'
+      - move:
+          who: RB Foreman Hask
+          route:
+          - jump: [0, 0]
+          wait: true
       - 'Foreman Hask: Dorian, stay out of it—this ain''t stage business!'
       - '\pf[DORIAN,serious]Dorian: Everything on Saltmere''s quay is my business, Hask. Half my balcony seats belong to your crew.'
       - 'Dorian: And half my town lives off that tide. If the water''s pulling wrong, shouting on wet rock fixes nothing.'
+      - move:
+          who: RB Dorian (standoff)
+          route: [face_player]
+          wait: true
+      - anim: [RB Dorian (standoff), 3]
+      - {wait: 12}
       - '\pf[DORIAN,happy,,RB Dorian (standoff)]Dorian: Ah—fresh blood! Just who I needed: an impartial circuit trainer with zero harbour grudges!'
       - 'Dorian: The tide''s dropping out of the sea-cave mouth right now.'
       - 'Dorian: Go down, see what''s stirring up the reef, and bring me back the truth.'
@@ -1090,9 +1549,54 @@ events:
       - 'Foreman Hask: Hmph. Kid steps into our cave, kid meets the crew. Fair warning.'
       - tone: [-34, -20, 0, 0, 20]
       - {wait: 24}
+      - {se: Anim/Water5}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(2, 4, 24) : $game_screen.start_shake(2, 4, 24)'}
       - {script: pf_tide_open!}
       - tone: [0, 0, 0, 0, 20]
       - {wait: 20}
+      - move:
+          who: RB Foreman Hask
+          route:
+          - through_on
+          - right
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Surveyor Orlo
+          route:
+          - through_on
+          - left
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Dockworker
+          route:
+          - through_on
+          - wait 10
+          - right
+          - up 2
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Surveyor
+          route:
+          - through_on
+          - wait 10
+          - left
+          - up 2
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Dorian (standoff)
+          route:
+          - through_on
+          - left
+          - down
+          - left 5
+          - {opacity: 0}
+          wait: true
       - var: [RB_CH1_STEP, 7]
     trigger: touch
     move: fixed

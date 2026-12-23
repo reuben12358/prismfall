@@ -287,16 +287,74 @@ events:
   - commands:
     - if: pf_interlude?(8) && $game_variables[160] == 1
       then:
+      - {script: '# walk 17 22 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 17).abs.times { r.push((px > 17) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 22).abs.times { r.push((py > 22) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Anim/metal}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(2, 9, 8) : $game_screen.start_shake(2, 9, 8)'}
+      - {wait: 10}
+      - {se: Anim/metal}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(2, 9, 8) : $game_screen.start_shake(2, 9, 8)'}
+      - {wait: 8}
+      - {se: Cries/LIEPARD}
+      - move:
+          who: RB Liepard (Spire)
+          route: [turn_down]
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Vex (Spire)
+          route: [turn_down]
+          wait: true
       - '\pf[VEX,smug]Vex: Well, well—the frost-kid from the ridge! All by yourself without your shiny circuit escort?'
       - '\pf[VEX,smug]Vex: Figured I''d clamp a siphon onto Skyreach''s Sky Plate relay while Odessa''s busy playing ferry captain!'
+      - move:
+          who: player
+          route:
+          - jump: [0, 0]
+          wait: true
       - '\pf[MILA,angry]Mila: Get your greasy hands off that switchboard, Vex! I didn''t hike out of a whiteout to watch you mute seven kingdoms!'
       - '\pf[MILA,serious]Mila: Crownhaven treated Frostwick like a footnote my whole life. Tonight EVERY receiver in Velmora hears the truth!'
       - '\pf[VEX,angry]Vex: Big mouth for a kid standing on an icy roof! Fine—let''s see if your frost holds up in a stormfront!'
       - if: setBattleRule("field", :STORMFRONT); setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 4)
         then: []
         else: []
+      - {se: Cries/FROSMOTH}
+      - move:
+          who: RB Frosmoth (Spire)
+          route:
+          - through_on
+          - {opacity: 255}
+          - jump: [0, -1]
+          - turn_right
+          wait: true
       - {se: Anim/Blizzard}
-      - {wait: 16}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(190, 225, 255, 16, 220) : $game_screen.start_flash(Color.new(190, 225, 255, 220), 16)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(4, 8, 24) : $game_screen.start_shake(4, 8, 24)'}
+      - move:
+          who: RB Vex (Spire)
+          route:
+          - dir_fix_on
+          - jump: [1, 0]
+          - dir_fix_off
+          - turn_down
+          wait: false
+      - move:
+          who: RB Liepard (Spire)
+          route:
+          - {speed: 5}
+          - through_on
+          - right 2
+          - {opacity: 0}
+          wait: true
+      - {wait: 12}
       - '\pf[MILA,angry]Mila: Frosmoth—BLIZZARD right onto the siphon clamp! Now flip Odessa''s master relay!'
       - '\pf[VEX,shocked]Vex: Crazy frost-brat! You just froze my siphon clean through the housing!'
       - {se: Phone}
@@ -339,8 +397,11 @@ events:
       - move:
           who: RB Vex (Spire)
           route:
-          - up
-          - up
+          - through_on
+          - {speed: 5}
+          - right
+          - down
+          - right 5
           - {opacity: 0}
           wait: true
       - tone: [-255, -255, -255, 0, 18]
@@ -364,7 +425,7 @@ events:
       - '\pf[ODESSA,smug]Odessa: Good thing you fly well under pressure. Step inside Skyreach Gym—you still owe me a Doubles match for Badge Eleven!'
     trigger: action
     move: fixed
-    graphic: {sprite: VEX, dir: down}
+    graphic: {sprite: VEX, dir: up}
     cond:
       var: [INTERLUDE_ACTIVE, 8]
   - commands: []
@@ -384,16 +445,74 @@ events:
   - commands:
     - if: pf_interlude?(8) && $game_variables[160] == 1
       then:
+      - {script: '# walk 17 22 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 17).abs.times { r.push((px > 17) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 22).abs.times { r.push((py > 22) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Anim/metal}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(2, 9, 8) : $game_screen.start_shake(2, 9, 8)'}
+      - {wait: 10}
+      - {se: Anim/metal}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(2, 9, 8) : $game_screen.start_shake(2, 9, 8)'}
+      - {wait: 8}
+      - {se: Cries/LIEPARD}
+      - move:
+          who: RB Liepard (Spire)
+          route: [turn_down]
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Vex (Spire)
+          route: [turn_down]
+          wait: true
       - '\pf[VEX,smug]Vex: Well, well—the frost-kid from the ridge! All by yourself without your shiny circuit escort?'
       - '\pf[VEX,smug]Vex: Figured I''d clamp a siphon onto Skyreach''s Sky Plate relay while Odessa''s busy playing ferry captain!'
+      - move:
+          who: player
+          route:
+          - jump: [0, 0]
+          wait: true
       - '\pf[MILA,angry]Mila: Get your greasy hands off that switchboard, Vex! I didn''t hike out of a whiteout to watch you mute seven kingdoms!'
       - '\pf[MILA,serious]Mila: Crownhaven treated Frostwick like a footnote my whole life. Tonight EVERY receiver in Velmora hears the truth!'
       - '\pf[VEX,angry]Vex: Big mouth for a kid standing on an icy roof! Fine—let''s see if your frost holds up in a stormfront!'
       - if: setBattleRule("field", :STORMFRONT); setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 4)
         then: []
         else: []
+      - {se: Cries/FROSMOTH}
+      - move:
+          who: RB Frosmoth (Spire)
+          route:
+          - through_on
+          - {opacity: 255}
+          - jump: [0, -1]
+          - turn_right
+          wait: true
       - {se: Anim/Blizzard}
-      - {wait: 16}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(190, 225, 255, 16, 220) : $game_screen.start_flash(Color.new(190, 225, 255, 220), 16)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(4, 8, 24) : $game_screen.start_shake(4, 8, 24)'}
+      - move:
+          who: RB Vex (Spire)
+          route:
+          - dir_fix_on
+          - jump: [1, 0]
+          - dir_fix_off
+          - turn_down
+          wait: false
+      - move:
+          who: RB Liepard (Spire)
+          route:
+          - {speed: 5}
+          - through_on
+          - right 2
+          - {opacity: 0}
+          wait: true
+      - {wait: 12}
       - '\pf[MILA,angry]Mila: Frosmoth—BLIZZARD right onto the siphon clamp! Now flip Odessa''s master relay!'
       - '\pf[VEX,shocked]Vex: Crazy frost-brat! You just froze my siphon clean through the housing!'
       - {se: Phone}
@@ -436,8 +555,11 @@ events:
       - move:
           who: RB Vex (Spire)
           route:
-          - up
-          - up
+          - through_on
+          - {speed: 5}
+          - right
+          - down
+          - right 5
           - {opacity: 0}
           wait: true
       - tone: [-255, -255, -255, 0, 18]
@@ -482,16 +604,74 @@ events:
   - commands:
     - if: pf_interlude?(8) && $game_variables[160] == 1
       then:
+      - {script: '# walk 17 22 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 17).abs.times { r.push((px > 17) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 22).abs.times { r.push((py > 22) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Anim/metal}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(2, 9, 8) : $game_screen.start_shake(2, 9, 8)'}
+      - {wait: 10}
+      - {se: Anim/metal}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(2, 9, 8) : $game_screen.start_shake(2, 9, 8)'}
+      - {wait: 8}
+      - {se: Cries/LIEPARD}
+      - move:
+          who: RB Liepard (Spire)
+          route: [turn_down]
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Vex (Spire)
+          route: [turn_down]
+          wait: true
       - '\pf[VEX,smug]Vex: Well, well—the frost-kid from the ridge! All by yourself without your shiny circuit escort?'
       - '\pf[VEX,smug]Vex: Figured I''d clamp a siphon onto Skyreach''s Sky Plate relay while Odessa''s busy playing ferry captain!'
+      - move:
+          who: player
+          route:
+          - jump: [0, 0]
+          wait: true
       - '\pf[MILA,angry]Mila: Get your greasy hands off that switchboard, Vex! I didn''t hike out of a whiteout to watch you mute seven kingdoms!'
       - '\pf[MILA,serious]Mila: Crownhaven treated Frostwick like a footnote my whole life. Tonight EVERY receiver in Velmora hears the truth!'
       - '\pf[VEX,angry]Vex: Big mouth for a kid standing on an icy roof! Fine—let''s see if your frost holds up in a stormfront!'
       - if: setBattleRule("field", :STORMFRONT); setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 4)
         then: []
         else: []
+      - {se: Cries/FROSMOTH}
+      - move:
+          who: RB Frosmoth (Spire)
+          route:
+          - through_on
+          - {opacity: 255}
+          - jump: [0, -1]
+          - turn_right
+          wait: true
       - {se: Anim/Blizzard}
-      - {wait: 16}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(190, 225, 255, 16, 220) : $game_screen.start_flash(Color.new(190, 225, 255, 220), 16)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(4, 8, 24) : $game_screen.start_shake(4, 8, 24)'}
+      - move:
+          who: RB Vex (Spire)
+          route:
+          - dir_fix_on
+          - jump: [1, 0]
+          - dir_fix_off
+          - turn_down
+          wait: false
+      - move:
+          who: RB Liepard (Spire)
+          route:
+          - {speed: 5}
+          - through_on
+          - right 2
+          - {opacity: 0}
+          wait: true
+      - {wait: 12}
       - '\pf[MILA,angry]Mila: Frosmoth—BLIZZARD right onto the siphon clamp! Now flip Odessa''s master relay!'
       - '\pf[VEX,shocked]Vex: Crazy frost-brat! You just froze my siphon clean through the housing!'
       - {se: Phone}
@@ -534,8 +714,11 @@ events:
       - move:
           who: RB Vex (Spire)
           route:
-          - up
-          - up
+          - through_on
+          - {speed: 5}
+          - right
+          - down
+          - right 5
           - {opacity: 0}
           wait: true
       - tone: [-255, -255, -255, 0, 18]
@@ -580,16 +763,74 @@ events:
   - commands:
     - if: pf_interlude?(8) && $game_variables[160] == 1
       then:
+      - {script: '# walk 17 22 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 17).abs.times { r.push((px > 17) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 22).abs.times { r.push((py > 22) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Anim/metal}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(2, 9, 8) : $game_screen.start_shake(2, 9, 8)'}
+      - {wait: 10}
+      - {se: Anim/metal}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(2, 9, 8) : $game_screen.start_shake(2, 9, 8)'}
+      - {wait: 8}
+      - {se: Cries/LIEPARD}
+      - move:
+          who: RB Liepard (Spire)
+          route: [turn_down]
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Vex (Spire)
+          route: [turn_down]
+          wait: true
       - '\pf[VEX,smug]Vex: Well, well—the frost-kid from the ridge! All by yourself without your shiny circuit escort?'
       - '\pf[VEX,smug]Vex: Figured I''d clamp a siphon onto Skyreach''s Sky Plate relay while Odessa''s busy playing ferry captain!'
+      - move:
+          who: player
+          route:
+          - jump: [0, 0]
+          wait: true
       - '\pf[MILA,angry]Mila: Get your greasy hands off that switchboard, Vex! I didn''t hike out of a whiteout to watch you mute seven kingdoms!'
       - '\pf[MILA,serious]Mila: Crownhaven treated Frostwick like a footnote my whole life. Tonight EVERY receiver in Velmora hears the truth!'
       - '\pf[VEX,angry]Vex: Big mouth for a kid standing on an icy roof! Fine—let''s see if your frost holds up in a stormfront!'
       - if: setBattleRule("field", :STORMFRONT); setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 4)
         then: []
         else: []
+      - {se: Cries/FROSMOTH}
+      - move:
+          who: RB Frosmoth (Spire)
+          route:
+          - through_on
+          - {opacity: 255}
+          - jump: [0, -1]
+          - turn_right
+          wait: true
       - {se: Anim/Blizzard}
-      - {wait: 16}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(190, 225, 255, 16, 220) : $game_screen.start_flash(Color.new(190, 225, 255, 220), 16)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(4, 8, 24) : $game_screen.start_shake(4, 8, 24)'}
+      - move:
+          who: RB Vex (Spire)
+          route:
+          - dir_fix_on
+          - jump: [1, 0]
+          - dir_fix_off
+          - turn_down
+          wait: false
+      - move:
+          who: RB Liepard (Spire)
+          route:
+          - {speed: 5}
+          - through_on
+          - right 2
+          - {opacity: 0}
+          wait: true
+      - {wait: 12}
       - '\pf[MILA,angry]Mila: Frosmoth—BLIZZARD right onto the siphon clamp! Now flip Odessa''s master relay!'
       - '\pf[VEX,shocked]Vex: Crazy frost-brat! You just froze my siphon clean through the housing!'
       - {se: Phone}
@@ -632,8 +873,11 @@ events:
       - move:
           who: RB Vex (Spire)
           route:
-          - up
-          - up
+          - through_on
+          - {speed: 5}
+          - right
+          - down
+          - right 5
           - {opacity: 0}
           wait: true
       - tone: [-255, -255, -255, 0, 18]
@@ -820,4 +1064,46 @@ events:
     - {comment: 'Condition: glass_fight(15)'}
     - {script: pf_quorum_fight(15)}
   story: quorum_encounters
+- type: event
+  name: RB Liepard (Spire)
+  at: [18, 20]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/LIEPARD, dir: up}
+    cond:
+      var: [INTERLUDE_ACTIVE, 8]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH11_STEP, 2]
+  story: reboot_ch11
+- type: event
+  name: RB Frosmoth (Spire)
+  at: [16, 23]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/FROSMOTH, dir: up, opacity: 0}
+    cond:
+      var: [INTERLUDE_ACTIVE, 8]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH11_STEP, 2]
+  story: reboot_ch11
 raw: data/raw/746.npy

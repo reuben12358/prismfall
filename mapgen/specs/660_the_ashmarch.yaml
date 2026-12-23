@@ -561,52 +561,287 @@ events:
   - commands:
     - if: pf_interlude?(7) && $game_variables[156] == 1
       then:
+      - {script: '# walk 58 35 left y
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (py - 35).abs.times { r.push((py > 35) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          (px - 58).abs.times { r.push((px > 58) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_LEFT])'}
+      - {waitmove: true}
+      - {se: Player bump}
+      - move:
+          who: RB Radical 1 (Ashmarch)
+          route: [face_player]
+          wait: false
+      - move:
+          who: RB Radical 2 (Ashmarch)
+          route: [face_player]
+          wait: false
+      - move:
+          who: RB Daro (Ashmarch)
+          route:
+          - jump: [0, 0]
+          - turn_right
+          wait: true
       - '\pf[DARO,smug]Daro: Well, look who wandered off the leash! Didn''t you fold in Lumen, red-scarf?'
       - 'Daro: Heard some grey-coat kid flattened you on Sunbleach Flats too. Looking for a third beating?'
       - '\pf[REID,angry]Reid: Keep my name out of your mouth and send ''em out!'
       - if: setBattleRule("field", :VOLCANIC); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)
         then: []
         else: []
+      - {se: Cries/STOUTLAND}
+      - move:
+          who: RB Reid's Stoutland (Ashmarch)
+          route:
+          - {opacity: 255}
+          - dir_fix_on
+          - right
+          - dir_fix_off
+          - turn_left
+          wait: true
+      - {wait: 6}
+      - {se: Player jump}
+      - move:
+          who: RB Radical 3 (Ashmarch)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 255}
+          - jump: [0, 2]
+          - turn_down
+          wait: false
+      - move:
+          who: RB Radical 4 (Ashmarch)
+          route:
+          - through_on
+          - wait 5
+          - {opacity: 255}
+          - jump: [0, 2]
+          - turn_down
+          wait: false
+      - move:
+          who: RB Radical 5 (Ashmarch)
+          route:
+          - through_on
+          - wait 10
+          - {opacity: 255}
+          - jump: [0, 2]
+          - turn_down
+          wait: false
+      - move:
+          who: RB Radical 6 (Ashmarch)
+          route:
+          - through_on
+          - wait 15
+          - {opacity: 255}
+          - jump: [0, 2]
+          - turn_down
+          wait: false
+      - {waitmove: true}
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
       - '\pf[REID,panic]Reid: Wait—there''s six more on the ridge?! Stoutland—hold on—don''t drop now—!'
       - {se: Anim/Psychic}
-      - {wait: 16}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(210, 120, 230, 14, 190) : $game_screen.start_flash(Color.new(210, 120, 230, 190), 14)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(3, 9, 16) : $game_screen.start_shake(3, 9, 16)'}
+      - move:
+          who: RB Radical 3 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - move:
+          who: RB Radical 4 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - move:
+          who: RB Radical 5 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - move:
+          who: RB Radical 6 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - move:
+          who: RB Radical 1 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - move:
+          who: RB Radical 2 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - {wait: 10}
+      - {se: Cries/GARDEVOIR}
+      - move:
+          who: RB Gardevoir (Ashmarch)
+          route:
+          - {opacity: 70}
+          - wait 1
+          - {opacity: 140}
+          - wait 1
+          - {opacity: 200}
+          - wait 1
+          - {opacity: 255}
+          wait: false
       - move:
           who: RB Ilana (Ashmarch)
           route:
+          - through_on
           - {opacity: 255}
-          - down
-          - down
+          - down 2
+          - turn_left
           wait: true
       - '\pf[ILANA,neutral]Ilana: Step back. Your quarrel is not with a circuit runner.'
       - '\pf[DARO,angry]Daro: Directorate fixer?! Tch—pull back, boys! We''re not tangling with her Gardevoir in open ash!'
       - move:
+          who: RB Radical 1 (Ashmarch)
+          route:
+          - through_on
+          - wait 0
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Radical 2 (Ashmarch)
+          route:
+          - through_on
+          - wait 2
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Radical 3 (Ashmarch)
+          route:
+          - through_on
+          - wait 4
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Radical 4 (Ashmarch)
+          route:
+          - through_on
+          - wait 6
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Radical 5 (Ashmarch)
+          route:
+          - through_on
+          - wait 8
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Radical 6 (Ashmarch)
+          route:
+          - through_on
+          - wait 10
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
           who: RB Daro (Ashmarch)
           route:
-          - up
-          - up
-          - left
+          - through_on
+          - {speed: 5}
+          - left 2
+          - up 5
           - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Ilana (Ashmarch)
+          route: [face_player]
+          wait: true
+      - move:
+          who: player
+          route: [turn_left]
           wait: true
       - '\pf[REID,angry]Reid: ...I didn''t ask for your help! You''re the one who wrecked my team in Lumen—in front of my sister!'
       - '\pf[ILANA,neutral]Ilana: I didn''t wreck your team, Reid. I showed you the gap between enthusiasm and preparation.'
       - 'Ilana: And just now you stood down six armed radicals with an exhausted team without taking a step back.'
+      - move:
+          who: player
+          route: [turn_right]
+          wait: true
+      - {wait: 10}
       - '\pf[ILANA,happy]Ilana: Look at the road behind you. Crownhaven already picked \PN as its favorite story.'
       - 'Ilana: Roman barely remembers your name. Meanwhile Mina''s block in Lumen still flickers dark every midnight.'
       - '\pf[ILANA,neutral]Ilana: The Wardens hand out speeches and tin badges. Director Orin hands out power—and I deliver results.'
+      - move:
+          who: RB Ilana (Ashmarch)
+          route: [down, turn_right]
+          wait: true
+      - move:
+          who: player
+          route: [turn_left]
+          wait: true
+      - {wait: 6}
       - '\pf[ILANA,happy]Ilana: Stop being \PN''s warm-up act, Reid. Take my hand, and come work where results actually matter.'
       - choices: [Refuse Ilana — walk back to Cindervault alone, Take Ilana's hand on the spot]
         branches:
-        - - '\pf[REID,sad]Reid: ...No. I''m not trading my friends for a clean coat.'
+        - - move:
+              who: player
+              route: [dir_fix_on, right, dir_fix_off]
+              wait: true
+          - '\pf[REID,sad]Reid: ...No. I''m not trading my friends for a clean coat.'
           - '\pf[REID,serious]Reid: Whatever''s broken in Lumen, I''ll fix it without selling out \PN.'
           - '\pf[ILANA,neutral]Ilana: Admirable. And exhausting.'
           - '\pf[ILANA,happy]Ilana: Nobody asked you to betray anyone tonight, Reid. Just remember who actually showed up on this road.'
           - 'Ilana: When tin badges stop feeling like enough, you know which frequency to call.'
           - move:
+              who: RB Gardevoir (Ashmarch)
+              route:
+              - through_on
+              - wait 6
+              - turn_up
+              - up 3
+              - {opacity: 0}
+              wait: false
+          - move:
               who: RB Ilana (Ashmarch)
               route:
-              - up
-              - up
+              - through_on
+              - up 5
               - {opacity: 0}
+              wait: true
+          - {wait: 14}
+          - {se: Cries/STOUTLAND}
+          - move:
+              who: RB Reid's Stoutland (Ashmarch)
+              route: [turn_right]
+              wait: true
+          - move:
+              who: player
+              route: [turn_down]
               wait: true
           - '\pf[REID,sad]Reid: ...Shut up. I don''t need her. I don''t need ANY of them...'
           - tone: [-255, -255, -255, 0, 18]
@@ -664,52 +899,287 @@ events:
   - commands:
     - if: pf_interlude?(7) && $game_variables[156] == 1
       then:
+      - {script: '# walk 58 35 left y
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (py - 35).abs.times { r.push((py > 35) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          (px - 58).abs.times { r.push((px > 58) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_LEFT])'}
+      - {waitmove: true}
+      - {se: Player bump}
+      - move:
+          who: RB Radical 1 (Ashmarch)
+          route: [face_player]
+          wait: false
+      - move:
+          who: RB Radical 2 (Ashmarch)
+          route: [face_player]
+          wait: false
+      - move:
+          who: RB Daro (Ashmarch)
+          route:
+          - jump: [0, 0]
+          - turn_right
+          wait: true
       - '\pf[DARO,smug]Daro: Well, look who wandered off the leash! Didn''t you fold in Lumen, red-scarf?'
       - 'Daro: Heard some grey-coat kid flattened you on Sunbleach Flats too. Looking for a third beating?'
       - '\pf[REID,angry]Reid: Keep my name out of your mouth and send ''em out!'
       - if: setBattleRule("field", :VOLCANIC); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)
         then: []
         else: []
+      - {se: Cries/STOUTLAND}
+      - move:
+          who: RB Reid's Stoutland (Ashmarch)
+          route:
+          - {opacity: 255}
+          - dir_fix_on
+          - right
+          - dir_fix_off
+          - turn_left
+          wait: true
+      - {wait: 6}
+      - {se: Player jump}
+      - move:
+          who: RB Radical 3 (Ashmarch)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 255}
+          - jump: [0, 2]
+          - turn_down
+          wait: false
+      - move:
+          who: RB Radical 4 (Ashmarch)
+          route:
+          - through_on
+          - wait 5
+          - {opacity: 255}
+          - jump: [0, 2]
+          - turn_down
+          wait: false
+      - move:
+          who: RB Radical 5 (Ashmarch)
+          route:
+          - through_on
+          - wait 10
+          - {opacity: 255}
+          - jump: [0, 2]
+          - turn_down
+          wait: false
+      - move:
+          who: RB Radical 6 (Ashmarch)
+          route:
+          - through_on
+          - wait 15
+          - {opacity: 255}
+          - jump: [0, 2]
+          - turn_down
+          wait: false
+      - {waitmove: true}
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
       - '\pf[REID,panic]Reid: Wait—there''s six more on the ridge?! Stoutland—hold on—don''t drop now—!'
       - {se: Anim/Psychic}
-      - {wait: 16}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(210, 120, 230, 14, 190) : $game_screen.start_flash(Color.new(210, 120, 230, 190), 14)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(3, 9, 16) : $game_screen.start_shake(3, 9, 16)'}
+      - move:
+          who: RB Radical 3 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - move:
+          who: RB Radical 4 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - move:
+          who: RB Radical 5 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - move:
+          who: RB Radical 6 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - move:
+          who: RB Radical 1 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - move:
+          who: RB Radical 2 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - {wait: 10}
+      - {se: Cries/GARDEVOIR}
+      - move:
+          who: RB Gardevoir (Ashmarch)
+          route:
+          - {opacity: 70}
+          - wait 1
+          - {opacity: 140}
+          - wait 1
+          - {opacity: 200}
+          - wait 1
+          - {opacity: 255}
+          wait: false
       - move:
           who: RB Ilana (Ashmarch)
           route:
+          - through_on
           - {opacity: 255}
-          - down
-          - down
+          - down 2
+          - turn_left
           wait: true
       - '\pf[ILANA,neutral]Ilana: Step back. Your quarrel is not with a circuit runner.'
       - '\pf[DARO,angry]Daro: Directorate fixer?! Tch—pull back, boys! We''re not tangling with her Gardevoir in open ash!'
       - move:
+          who: RB Radical 1 (Ashmarch)
+          route:
+          - through_on
+          - wait 0
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Radical 2 (Ashmarch)
+          route:
+          - through_on
+          - wait 2
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Radical 3 (Ashmarch)
+          route:
+          - through_on
+          - wait 4
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Radical 4 (Ashmarch)
+          route:
+          - through_on
+          - wait 6
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Radical 5 (Ashmarch)
+          route:
+          - through_on
+          - wait 8
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Radical 6 (Ashmarch)
+          route:
+          - through_on
+          - wait 10
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
           who: RB Daro (Ashmarch)
           route:
-          - up
-          - up
-          - left
+          - through_on
+          - {speed: 5}
+          - left 2
+          - up 5
           - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Ilana (Ashmarch)
+          route: [face_player]
+          wait: true
+      - move:
+          who: player
+          route: [turn_left]
           wait: true
       - '\pf[REID,angry]Reid: ...I didn''t ask for your help! You''re the one who wrecked my team in Lumen—in front of my sister!'
       - '\pf[ILANA,neutral]Ilana: I didn''t wreck your team, Reid. I showed you the gap between enthusiasm and preparation.'
       - 'Ilana: And just now you stood down six armed radicals with an exhausted team without taking a step back.'
+      - move:
+          who: player
+          route: [turn_right]
+          wait: true
+      - {wait: 10}
       - '\pf[ILANA,happy]Ilana: Look at the road behind you. Crownhaven already picked \PN as its favorite story.'
       - 'Ilana: Roman barely remembers your name. Meanwhile Mina''s block in Lumen still flickers dark every midnight.'
       - '\pf[ILANA,neutral]Ilana: The Wardens hand out speeches and tin badges. Director Orin hands out power—and I deliver results.'
+      - move:
+          who: RB Ilana (Ashmarch)
+          route: [down, turn_right]
+          wait: true
+      - move:
+          who: player
+          route: [turn_left]
+          wait: true
+      - {wait: 6}
       - '\pf[ILANA,happy]Ilana: Stop being \PN''s warm-up act, Reid. Take my hand, and come work where results actually matter.'
       - choices: [Refuse Ilana — walk back to Cindervault alone, Take Ilana's hand on the spot]
         branches:
-        - - '\pf[REID,sad]Reid: ...No. I''m not trading my friends for a clean coat.'
+        - - move:
+              who: player
+              route: [dir_fix_on, right, dir_fix_off]
+              wait: true
+          - '\pf[REID,sad]Reid: ...No. I''m not trading my friends for a clean coat.'
           - '\pf[REID,serious]Reid: Whatever''s broken in Lumen, I''ll fix it without selling out \PN.'
           - '\pf[ILANA,neutral]Ilana: Admirable. And exhausting.'
           - '\pf[ILANA,happy]Ilana: Nobody asked you to betray anyone tonight, Reid. Just remember who actually showed up on this road.'
           - 'Ilana: When tin badges stop feeling like enough, you know which frequency to call.'
           - move:
+              who: RB Gardevoir (Ashmarch)
+              route:
+              - through_on
+              - wait 6
+              - turn_up
+              - up 3
+              - {opacity: 0}
+              wait: false
+          - move:
               who: RB Ilana (Ashmarch)
               route:
-              - up
-              - up
+              - through_on
+              - up 5
               - {opacity: 0}
+              wait: true
+          - {wait: 14}
+          - {se: Cries/STOUTLAND}
+          - move:
+              who: RB Reid's Stoutland (Ashmarch)
+              route: [turn_right]
+              wait: true
+          - move:
+              who: player
+              route: [turn_down]
               wait: true
           - '\pf[REID,sad]Reid: ...Shut up. I don''t need her. I don''t need ANY of them...'
           - tone: [-255, -255, -255, 0, 18]
@@ -749,52 +1219,287 @@ events:
   - commands:
     - if: pf_interlude?(7) && $game_variables[156] == 1
       then:
+      - {script: '# walk 58 35 left y
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (py - 35).abs.times { r.push((py > 35) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          (px - 58).abs.times { r.push((px > 58) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_LEFT])'}
+      - {waitmove: true}
+      - {se: Player bump}
+      - move:
+          who: RB Radical 1 (Ashmarch)
+          route: [face_player]
+          wait: false
+      - move:
+          who: RB Radical 2 (Ashmarch)
+          route: [face_player]
+          wait: false
+      - move:
+          who: RB Daro (Ashmarch)
+          route:
+          - jump: [0, 0]
+          - turn_right
+          wait: true
       - '\pf[DARO,smug]Daro: Well, look who wandered off the leash! Didn''t you fold in Lumen, red-scarf?'
       - 'Daro: Heard some grey-coat kid flattened you on Sunbleach Flats too. Looking for a third beating?'
       - '\pf[REID,angry]Reid: Keep my name out of your mouth and send ''em out!'
       - if: setBattleRule("field", :VOLCANIC); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)
         then: []
         else: []
+      - {se: Cries/STOUTLAND}
+      - move:
+          who: RB Reid's Stoutland (Ashmarch)
+          route:
+          - {opacity: 255}
+          - dir_fix_on
+          - right
+          - dir_fix_off
+          - turn_left
+          wait: true
+      - {wait: 6}
+      - {se: Player jump}
+      - move:
+          who: RB Radical 3 (Ashmarch)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 255}
+          - jump: [0, 2]
+          - turn_down
+          wait: false
+      - move:
+          who: RB Radical 4 (Ashmarch)
+          route:
+          - through_on
+          - wait 5
+          - {opacity: 255}
+          - jump: [0, 2]
+          - turn_down
+          wait: false
+      - move:
+          who: RB Radical 5 (Ashmarch)
+          route:
+          - through_on
+          - wait 10
+          - {opacity: 255}
+          - jump: [0, 2]
+          - turn_down
+          wait: false
+      - move:
+          who: RB Radical 6 (Ashmarch)
+          route:
+          - through_on
+          - wait 15
+          - {opacity: 255}
+          - jump: [0, 2]
+          - turn_down
+          wait: false
+      - {waitmove: true}
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
       - '\pf[REID,panic]Reid: Wait—there''s six more on the ridge?! Stoutland—hold on—don''t drop now—!'
       - {se: Anim/Psychic}
-      - {wait: 16}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(210, 120, 230, 14, 190) : $game_screen.start_flash(Color.new(210, 120, 230, 190), 14)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(3, 9, 16) : $game_screen.start_shake(3, 9, 16)'}
+      - move:
+          who: RB Radical 3 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - move:
+          who: RB Radical 4 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - move:
+          who: RB Radical 5 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - move:
+          who: RB Radical 6 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - move:
+          who: RB Radical 1 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - move:
+          who: RB Radical 2 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - {wait: 10}
+      - {se: Cries/GARDEVOIR}
+      - move:
+          who: RB Gardevoir (Ashmarch)
+          route:
+          - {opacity: 70}
+          - wait 1
+          - {opacity: 140}
+          - wait 1
+          - {opacity: 200}
+          - wait 1
+          - {opacity: 255}
+          wait: false
       - move:
           who: RB Ilana (Ashmarch)
           route:
+          - through_on
           - {opacity: 255}
-          - down
-          - down
+          - down 2
+          - turn_left
           wait: true
       - '\pf[ILANA,neutral]Ilana: Step back. Your quarrel is not with a circuit runner.'
       - '\pf[DARO,angry]Daro: Directorate fixer?! Tch—pull back, boys! We''re not tangling with her Gardevoir in open ash!'
       - move:
+          who: RB Radical 1 (Ashmarch)
+          route:
+          - through_on
+          - wait 0
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Radical 2 (Ashmarch)
+          route:
+          - through_on
+          - wait 2
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Radical 3 (Ashmarch)
+          route:
+          - through_on
+          - wait 4
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Radical 4 (Ashmarch)
+          route:
+          - through_on
+          - wait 6
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Radical 5 (Ashmarch)
+          route:
+          - through_on
+          - wait 8
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Radical 6 (Ashmarch)
+          route:
+          - through_on
+          - wait 10
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
           who: RB Daro (Ashmarch)
           route:
-          - up
-          - up
-          - left
+          - through_on
+          - {speed: 5}
+          - left 2
+          - up 5
           - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Ilana (Ashmarch)
+          route: [face_player]
+          wait: true
+      - move:
+          who: player
+          route: [turn_left]
           wait: true
       - '\pf[REID,angry]Reid: ...I didn''t ask for your help! You''re the one who wrecked my team in Lumen—in front of my sister!'
       - '\pf[ILANA,neutral]Ilana: I didn''t wreck your team, Reid. I showed you the gap between enthusiasm and preparation.'
       - 'Ilana: And just now you stood down six armed radicals with an exhausted team without taking a step back.'
+      - move:
+          who: player
+          route: [turn_right]
+          wait: true
+      - {wait: 10}
       - '\pf[ILANA,happy]Ilana: Look at the road behind you. Crownhaven already picked \PN as its favorite story.'
       - 'Ilana: Roman barely remembers your name. Meanwhile Mina''s block in Lumen still flickers dark every midnight.'
       - '\pf[ILANA,neutral]Ilana: The Wardens hand out speeches and tin badges. Director Orin hands out power—and I deliver results.'
+      - move:
+          who: RB Ilana (Ashmarch)
+          route: [down, turn_right]
+          wait: true
+      - move:
+          who: player
+          route: [turn_left]
+          wait: true
+      - {wait: 6}
       - '\pf[ILANA,happy]Ilana: Stop being \PN''s warm-up act, Reid. Take my hand, and come work where results actually matter.'
       - choices: [Refuse Ilana — walk back to Cindervault alone, Take Ilana's hand on the spot]
         branches:
-        - - '\pf[REID,sad]Reid: ...No. I''m not trading my friends for a clean coat.'
+        - - move:
+              who: player
+              route: [dir_fix_on, right, dir_fix_off]
+              wait: true
+          - '\pf[REID,sad]Reid: ...No. I''m not trading my friends for a clean coat.'
           - '\pf[REID,serious]Reid: Whatever''s broken in Lumen, I''ll fix it without selling out \PN.'
           - '\pf[ILANA,neutral]Ilana: Admirable. And exhausting.'
           - '\pf[ILANA,happy]Ilana: Nobody asked you to betray anyone tonight, Reid. Just remember who actually showed up on this road.'
           - 'Ilana: When tin badges stop feeling like enough, you know which frequency to call.'
           - move:
+              who: RB Gardevoir (Ashmarch)
+              route:
+              - through_on
+              - wait 6
+              - turn_up
+              - up 3
+              - {opacity: 0}
+              wait: false
+          - move:
               who: RB Ilana (Ashmarch)
               route:
-              - up
-              - up
+              - through_on
+              - up 5
               - {opacity: 0}
+              wait: true
+          - {wait: 14}
+          - {se: Cries/STOUTLAND}
+          - move:
+              who: RB Reid's Stoutland (Ashmarch)
+              route: [turn_right]
+              wait: true
+          - move:
+              who: player
+              route: [turn_down]
               wait: true
           - '\pf[REID,sad]Reid: ...Shut up. I don''t need her. I don''t need ANY of them...'
           - tone: [-255, -255, -255, 0, 18]
@@ -834,52 +1539,287 @@ events:
   - commands:
     - if: pf_interlude?(7) && $game_variables[156] == 1
       then:
+      - {script: '# walk 58 35 left y
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (py - 35).abs.times { r.push((py > 35) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          (px - 58).abs.times { r.push((px > 58) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_LEFT])'}
+      - {waitmove: true}
+      - {se: Player bump}
+      - move:
+          who: RB Radical 1 (Ashmarch)
+          route: [face_player]
+          wait: false
+      - move:
+          who: RB Radical 2 (Ashmarch)
+          route: [face_player]
+          wait: false
+      - move:
+          who: RB Daro (Ashmarch)
+          route:
+          - jump: [0, 0]
+          - turn_right
+          wait: true
       - '\pf[DARO,smug]Daro: Well, look who wandered off the leash! Didn''t you fold in Lumen, red-scarf?'
       - 'Daro: Heard some grey-coat kid flattened you on Sunbleach Flats too. Looking for a third beating?'
       - '\pf[REID,angry]Reid: Keep my name out of your mouth and send ''em out!'
       - if: setBattleRule("field", :VOLCANIC); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)
         then: []
         else: []
+      - {se: Cries/STOUTLAND}
+      - move:
+          who: RB Reid's Stoutland (Ashmarch)
+          route:
+          - {opacity: 255}
+          - dir_fix_on
+          - right
+          - dir_fix_off
+          - turn_left
+          wait: true
+      - {wait: 6}
+      - {se: Player jump}
+      - move:
+          who: RB Radical 3 (Ashmarch)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 255}
+          - jump: [0, 2]
+          - turn_down
+          wait: false
+      - move:
+          who: RB Radical 4 (Ashmarch)
+          route:
+          - through_on
+          - wait 5
+          - {opacity: 255}
+          - jump: [0, 2]
+          - turn_down
+          wait: false
+      - move:
+          who: RB Radical 5 (Ashmarch)
+          route:
+          - through_on
+          - wait 10
+          - {opacity: 255}
+          - jump: [0, 2]
+          - turn_down
+          wait: false
+      - move:
+          who: RB Radical 6 (Ashmarch)
+          route:
+          - through_on
+          - wait 15
+          - {opacity: 255}
+          - jump: [0, 2]
+          - turn_down
+          wait: false
+      - {waitmove: true}
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
       - '\pf[REID,panic]Reid: Wait—there''s six more on the ridge?! Stoutland—hold on—don''t drop now—!'
       - {se: Anim/Psychic}
-      - {wait: 16}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(210, 120, 230, 14, 190) : $game_screen.start_flash(Color.new(210, 120, 230, 190), 14)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(3, 9, 16) : $game_screen.start_shake(3, 9, 16)'}
+      - move:
+          who: RB Radical 3 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - move:
+          who: RB Radical 4 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - move:
+          who: RB Radical 5 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - move:
+          who: RB Radical 6 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - move:
+          who: RB Radical 1 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - move:
+          who: RB Radical 2 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - {wait: 10}
+      - {se: Cries/GARDEVOIR}
+      - move:
+          who: RB Gardevoir (Ashmarch)
+          route:
+          - {opacity: 70}
+          - wait 1
+          - {opacity: 140}
+          - wait 1
+          - {opacity: 200}
+          - wait 1
+          - {opacity: 255}
+          wait: false
       - move:
           who: RB Ilana (Ashmarch)
           route:
+          - through_on
           - {opacity: 255}
-          - down
-          - down
+          - down 2
+          - turn_left
           wait: true
       - '\pf[ILANA,neutral]Ilana: Step back. Your quarrel is not with a circuit runner.'
       - '\pf[DARO,angry]Daro: Directorate fixer?! Tch—pull back, boys! We''re not tangling with her Gardevoir in open ash!'
       - move:
+          who: RB Radical 1 (Ashmarch)
+          route:
+          - through_on
+          - wait 0
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Radical 2 (Ashmarch)
+          route:
+          - through_on
+          - wait 2
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Radical 3 (Ashmarch)
+          route:
+          - through_on
+          - wait 4
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Radical 4 (Ashmarch)
+          route:
+          - through_on
+          - wait 6
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Radical 5 (Ashmarch)
+          route:
+          - through_on
+          - wait 8
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Radical 6 (Ashmarch)
+          route:
+          - through_on
+          - wait 10
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
           who: RB Daro (Ashmarch)
           route:
-          - up
-          - up
-          - left
+          - through_on
+          - {speed: 5}
+          - left 2
+          - up 5
           - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Ilana (Ashmarch)
+          route: [face_player]
+          wait: true
+      - move:
+          who: player
+          route: [turn_left]
           wait: true
       - '\pf[REID,angry]Reid: ...I didn''t ask for your help! You''re the one who wrecked my team in Lumen—in front of my sister!'
       - '\pf[ILANA,neutral]Ilana: I didn''t wreck your team, Reid. I showed you the gap between enthusiasm and preparation.'
       - 'Ilana: And just now you stood down six armed radicals with an exhausted team without taking a step back.'
+      - move:
+          who: player
+          route: [turn_right]
+          wait: true
+      - {wait: 10}
       - '\pf[ILANA,happy]Ilana: Look at the road behind you. Crownhaven already picked \PN as its favorite story.'
       - 'Ilana: Roman barely remembers your name. Meanwhile Mina''s block in Lumen still flickers dark every midnight.'
       - '\pf[ILANA,neutral]Ilana: The Wardens hand out speeches and tin badges. Director Orin hands out power—and I deliver results.'
+      - move:
+          who: RB Ilana (Ashmarch)
+          route: [down, turn_right]
+          wait: true
+      - move:
+          who: player
+          route: [turn_left]
+          wait: true
+      - {wait: 6}
       - '\pf[ILANA,happy]Ilana: Stop being \PN''s warm-up act, Reid. Take my hand, and come work where results actually matter.'
       - choices: [Refuse Ilana — walk back to Cindervault alone, Take Ilana's hand on the spot]
         branches:
-        - - '\pf[REID,sad]Reid: ...No. I''m not trading my friends for a clean coat.'
+        - - move:
+              who: player
+              route: [dir_fix_on, right, dir_fix_off]
+              wait: true
+          - '\pf[REID,sad]Reid: ...No. I''m not trading my friends for a clean coat.'
           - '\pf[REID,serious]Reid: Whatever''s broken in Lumen, I''ll fix it without selling out \PN.'
           - '\pf[ILANA,neutral]Ilana: Admirable. And exhausting.'
           - '\pf[ILANA,happy]Ilana: Nobody asked you to betray anyone tonight, Reid. Just remember who actually showed up on this road.'
           - 'Ilana: When tin badges stop feeling like enough, you know which frequency to call.'
           - move:
+              who: RB Gardevoir (Ashmarch)
+              route:
+              - through_on
+              - wait 6
+              - turn_up
+              - up 3
+              - {opacity: 0}
+              wait: false
+          - move:
               who: RB Ilana (Ashmarch)
               route:
-              - up
-              - up
+              - through_on
+              - up 5
               - {opacity: 0}
+              wait: true
+          - {wait: 14}
+          - {se: Cries/STOUTLAND}
+          - move:
+              who: RB Reid's Stoutland (Ashmarch)
+              route: [turn_right]
+              wait: true
+          - move:
+              who: player
+              route: [turn_down]
               wait: true
           - '\pf[REID,sad]Reid: ...Shut up. I don''t need her. I don''t need ANY of them...'
           - tone: [-255, -255, -255, 0, 18]
@@ -919,52 +1859,287 @@ events:
   - commands:
     - if: pf_interlude?(7) && $game_variables[156] == 1
       then:
+      - {script: '# walk 58 35 left y
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (py - 35).abs.times { r.push((py > 35) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          (px - 58).abs.times { r.push((px > 58) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_LEFT])'}
+      - {waitmove: true}
+      - {se: Player bump}
+      - move:
+          who: RB Radical 1 (Ashmarch)
+          route: [face_player]
+          wait: false
+      - move:
+          who: RB Radical 2 (Ashmarch)
+          route: [face_player]
+          wait: false
+      - move:
+          who: RB Daro (Ashmarch)
+          route:
+          - jump: [0, 0]
+          - turn_right
+          wait: true
       - '\pf[DARO,smug]Daro: Well, look who wandered off the leash! Didn''t you fold in Lumen, red-scarf?'
       - 'Daro: Heard some grey-coat kid flattened you on Sunbleach Flats too. Looking for a third beating?'
       - '\pf[REID,angry]Reid: Keep my name out of your mouth and send ''em out!'
       - if: setBattleRule("field", :VOLCANIC); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)
         then: []
         else: []
+      - {se: Cries/STOUTLAND}
+      - move:
+          who: RB Reid's Stoutland (Ashmarch)
+          route:
+          - {opacity: 255}
+          - dir_fix_on
+          - right
+          - dir_fix_off
+          - turn_left
+          wait: true
+      - {wait: 6}
+      - {se: Player jump}
+      - move:
+          who: RB Radical 3 (Ashmarch)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 255}
+          - jump: [0, 2]
+          - turn_down
+          wait: false
+      - move:
+          who: RB Radical 4 (Ashmarch)
+          route:
+          - through_on
+          - wait 5
+          - {opacity: 255}
+          - jump: [0, 2]
+          - turn_down
+          wait: false
+      - move:
+          who: RB Radical 5 (Ashmarch)
+          route:
+          - through_on
+          - wait 10
+          - {opacity: 255}
+          - jump: [0, 2]
+          - turn_down
+          wait: false
+      - move:
+          who: RB Radical 6 (Ashmarch)
+          route:
+          - through_on
+          - wait 15
+          - {opacity: 255}
+          - jump: [0, 2]
+          - turn_down
+          wait: false
+      - {waitmove: true}
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
       - '\pf[REID,panic]Reid: Wait—there''s six more on the ridge?! Stoutland—hold on—don''t drop now—!'
       - {se: Anim/Psychic}
-      - {wait: 16}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(210, 120, 230, 14, 190) : $game_screen.start_flash(Color.new(210, 120, 230, 190), 14)'}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(3, 9, 16) : $game_screen.start_shake(3, 9, 16)'}
+      - move:
+          who: RB Radical 3 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - move:
+          who: RB Radical 4 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - move:
+          who: RB Radical 5 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - move:
+          who: RB Radical 6 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - move:
+          who: RB Radical 1 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - move:
+          who: RB Radical 2 (Ashmarch)
+          route:
+          - dir_fix_on
+          - jump: [0, -1]
+          - dir_fix_off
+          wait: false
+      - {wait: 10}
+      - {se: Cries/GARDEVOIR}
+      - move:
+          who: RB Gardevoir (Ashmarch)
+          route:
+          - {opacity: 70}
+          - wait 1
+          - {opacity: 140}
+          - wait 1
+          - {opacity: 200}
+          - wait 1
+          - {opacity: 255}
+          wait: false
       - move:
           who: RB Ilana (Ashmarch)
           route:
+          - through_on
           - {opacity: 255}
-          - down
-          - down
+          - down 2
+          - turn_left
           wait: true
       - '\pf[ILANA,neutral]Ilana: Step back. Your quarrel is not with a circuit runner.'
       - '\pf[DARO,angry]Daro: Directorate fixer?! Tch—pull back, boys! We''re not tangling with her Gardevoir in open ash!'
       - move:
+          who: RB Radical 1 (Ashmarch)
+          route:
+          - through_on
+          - wait 0
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Radical 2 (Ashmarch)
+          route:
+          - through_on
+          - wait 2
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Radical 3 (Ashmarch)
+          route:
+          - through_on
+          - wait 4
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Radical 4 (Ashmarch)
+          route:
+          - through_on
+          - wait 6
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Radical 5 (Ashmarch)
+          route:
+          - through_on
+          - wait 8
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Radical 6 (Ashmarch)
+          route:
+          - through_on
+          - wait 10
+          - {speed: 5}
+          - up 4
+          - {opacity: 0}
+          wait: false
+      - move:
           who: RB Daro (Ashmarch)
           route:
-          - up
-          - up
-          - left
+          - through_on
+          - {speed: 5}
+          - left 2
+          - up 5
           - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Ilana (Ashmarch)
+          route: [face_player]
+          wait: true
+      - move:
+          who: player
+          route: [turn_left]
           wait: true
       - '\pf[REID,angry]Reid: ...I didn''t ask for your help! You''re the one who wrecked my team in Lumen—in front of my sister!'
       - '\pf[ILANA,neutral]Ilana: I didn''t wreck your team, Reid. I showed you the gap between enthusiasm and preparation.'
       - 'Ilana: And just now you stood down six armed radicals with an exhausted team without taking a step back.'
+      - move:
+          who: player
+          route: [turn_right]
+          wait: true
+      - {wait: 10}
       - '\pf[ILANA,happy]Ilana: Look at the road behind you. Crownhaven already picked \PN as its favorite story.'
       - 'Ilana: Roman barely remembers your name. Meanwhile Mina''s block in Lumen still flickers dark every midnight.'
       - '\pf[ILANA,neutral]Ilana: The Wardens hand out speeches and tin badges. Director Orin hands out power—and I deliver results.'
+      - move:
+          who: RB Ilana (Ashmarch)
+          route: [down, turn_right]
+          wait: true
+      - move:
+          who: player
+          route: [turn_left]
+          wait: true
+      - {wait: 6}
       - '\pf[ILANA,happy]Ilana: Stop being \PN''s warm-up act, Reid. Take my hand, and come work where results actually matter.'
       - choices: [Refuse Ilana — walk back to Cindervault alone, Take Ilana's hand on the spot]
         branches:
-        - - '\pf[REID,sad]Reid: ...No. I''m not trading my friends for a clean coat.'
+        - - move:
+              who: player
+              route: [dir_fix_on, right, dir_fix_off]
+              wait: true
+          - '\pf[REID,sad]Reid: ...No. I''m not trading my friends for a clean coat.'
           - '\pf[REID,serious]Reid: Whatever''s broken in Lumen, I''ll fix it without selling out \PN.'
           - '\pf[ILANA,neutral]Ilana: Admirable. And exhausting.'
           - '\pf[ILANA,happy]Ilana: Nobody asked you to betray anyone tonight, Reid. Just remember who actually showed up on this road.'
           - 'Ilana: When tin badges stop feeling like enough, you know which frequency to call.'
           - move:
+              who: RB Gardevoir (Ashmarch)
+              route:
+              - through_on
+              - wait 6
+              - turn_up
+              - up 3
+              - {opacity: 0}
+              wait: false
+          - move:
               who: RB Ilana (Ashmarch)
               route:
-              - up
-              - up
+              - through_on
+              - up 5
               - {opacity: 0}
+              wait: true
+          - {wait: 14}
+          - {se: Cries/STOUTLAND}
+          - move:
+              who: RB Reid's Stoutland (Ashmarch)
+              route: [turn_right]
+              wait: true
+          - move:
+              who: player
+              route: [turn_down]
               wait: true
           - '\pf[REID,sad]Reid: ...Shut up. I don''t need her. I don''t need ANY of them...'
           - tone: [-255, -255, -255, 0, 18]
@@ -1098,4 +2273,166 @@ events:
     cond:
       var: [STORY_CHAPTER, 8]
   story: optional_areas
+- type: event
+  name: RB Gardevoir (Ashmarch)
+  at: [58, 32]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/GARDEVOIR, dir: down, opacity: 0}
+    cond:
+      var: [INTERLUDE_ACTIVE, 7]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 2]
+  story: reboot_ch7
+- type: event
+  name: RB Reid's Stoutland (Ashmarch)
+  at: [57, 36]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/STOUTLAND, dir: left, opacity: 0}
+    cond:
+      var: [INTERLUDE_ACTIVE, 7]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 2]
+  story: reboot_ch7
+- type: event
+  name: RB Radical 1 (Ashmarch)
+  at: [56, 33]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_BLACKBELT, dir: right}
+    cond:
+      var: [INTERLUDE_ACTIVE, 7]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 2]
+  story: reboot_ch7
+- type: event
+  name: RB Radical 2 (Ashmarch)
+  at: [56, 37]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_BLACKBELT, dir: right}
+    cond:
+      var: [INTERLUDE_ACTIVE, 7]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 2]
+  story: reboot_ch7
+- type: event
+  name: RB Radical 3 (Ashmarch)
+  at: [54, 30]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_BLACKBELT, dir: down, opacity: 0}
+    cond:
+      var: [INTERLUDE_ACTIVE, 7]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 2]
+  story: reboot_ch7
+- type: event
+  name: RB Radical 4 (Ashmarch)
+  at: [56, 30]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_BURGLAR, dir: down, opacity: 0}
+    cond:
+      var: [INTERLUDE_ACTIVE, 7]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 2]
+  story: reboot_ch7
+- type: event
+  name: RB Radical 5 (Ashmarch)
+  at: [60, 30]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_BLACKBELT, dir: down, opacity: 0}
+    cond:
+      var: [INTERLUDE_ACTIVE, 7]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 2]
+  story: reboot_ch7
+- type: event
+  name: RB Radical 6 (Ashmarch)
+  at: [62, 30]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_BURGLAR, dir: down, opacity: 0}
+    cond:
+      var: [INTERLUDE_ACTIVE, 7]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 2]
+  story: reboot_ch7
 raw: data/raw/660.npy

@@ -502,50 +502,265 @@ events:
   - commands:
     - if: $game_variables[160] == 1 && !pf_interlude?
       then:
+      - {script: '# walk 20 13 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 20).abs.times { r.push((px > 20) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 13).abs.times { r.push((py > 13) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Ferry Foghorn}
+      - move:
+          who: RB Passenger 1 (Evac)
+          route:
+          - through_on
+          - wait 0
+          - {speed: 4}
+          - left 11
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Passenger 2 (Evac)
+          route:
+          - through_on
+          - wait 7
+          - {speed: 4}
+          - left 11
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Passenger 3 (Evac)
+          route:
+          - through_on
+          - wait 14
+          - {speed: 4}
+          - left 11
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Odessa (Evac)
+          route: [turn_left]
+          wait: true
+      - {wait: 14}
+      - move:
+          who: RB Odessa (Evac)
+          route: [turn_down]
+          wait: true
       - '\pf[ODESSA,happy]Odessa: Welcome to Skyreach, \PN! Watch your boots—Mandate warrants are blowing up the Tetherline like gulls.'
       - '\pf[ODESSA,serious]Odessa: I''m scrambling civilian skiffs off the lower decks before Crownhaven tries to lock my gantries.'
+      - anim: [RB Mila (Evac), 3]
+      - {wait: 10}
+      - move:
+          who: RB Mila (Evac)
+          route: [dir_fix_on, left, dir_fix_off, turn_right]
+          wait: true
+      - move:
+          who: RB Roman (Evac)
+          route: [turn_left]
+          wait: true
       - '\pf[MILA,shocked]Mila: Wait—ROMAN?! What on earth are YOU doing standing beside Warden Odessa?!'
       - '\pf[ROMAN,deadpan]Roman: Relax, Frostwick. I''m not here for a reunion hug. I just prefer my skyways un-drowned.'
       - '\pf[ODESSA,happy]Odessa: Easy, kid. He talks like a cranky tax auditor, but he cleared three civilian piers before breakfast.'
+      - {se: Player jump}
+      - move:
+          who: RB Air-Marshal A
+          route:
+          - through_on
+          - {opacity: 255}
+          - {speed: 4}
+          - right 3
+          - up
+          wait: false
+      - move:
+          who: RB Air-Marshal B
+          route:
+          - through_on
+          - {opacity: 255}
+          - {speed: 4}
+          - left 4
+          - up
+          wait: true
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
+      - move:
+          who: RB Odessa (Evac)
+          route: [turn_down]
+          wait: false
+      - move:
+          who: RB Mila (Evac)
+          route: [turn_down]
+          wait: false
+      - move:
+          who: RB Roman (Evac)
+          route: [turn_down]
+          wait: false
       - 'Air-Marshal Vance: HALT, CITIZENS! Directorate Flight Authority! Step clear of the Gym terrace immediately!'
+      - move:
+          who: RB Air-Marshal B
+          route:
+          - jump: [0, 0]
+          wait: true
       - 'Air-Marshal Cragg: You''re looking at top graduates of Crownhaven''s Sky-Guard! Sixty combined flight hours of elite—'
       - '\pf[ODESSA,deadpan]Odessa: Sixty hours combined? Cute. That''s almost a slow Tuesday up here.'
       - '\pf[ROMAN,deadpan]Roman: Thirty each. Assuming neither of them got airsick on the Tetherline lift.'
+      - move:
+          who: RB Air-Marshal A
+          route:
+          - jump: [0, 0]
+          - jump: [0, 0]
+          wait: true
       - 'Air-Marshal Vance: How DARE—we have regulation brass megaphones AND stamped impound warrants! Stand down or—'
+      - move:
+          who: RB Odessa (Evac)
+          route: [turn_right]
+          wait: true
+      - move:
+          who: RB Roman (Evac)
+          route: [turn_left]
+          wait: true
       - '\pf[ODESSA,smug]Odessa: Left collar or right collar, city boy?'
       - '\pf[ROMAN,smug]Roman: I''ll take the one waving the clipboard. You take the louder one.'
+      - move:
+          who: RB Odessa (Evac)
+          route: [turn_down]
+          wait: false
+      - move:
+          who: RB Roman (Evac)
+          route: [turn_down]
+          wait: true
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
       - {se: Fly}
       - {se: Cries/KILOWATTREL}
-      - {wait: 10}
+      - move:
+          who: RB Kilowattrel (Evac)
+          route:
+          - through_on
+          - {opacity: 255}
+          - {speed: 6}
+          - right 10
+          - {opacity: 0}
+          wait: false
+      - {wait: 6}
+      - {se: Anim/gust}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(4, 9, 14) : $game_screen.start_shake(4, 9, 14)'}
+      - move:
+          who: RB Air-Marshal A
+          route:
+          - jump: [-1, 1]
+          - turn_up
+          wait: true
+      - {wait: 6}
       - {se: Cries/WEAVILE}
-      - {wait: 12}
+      - move:
+          who: RB Weavile (Evac)
+          route:
+          - through_on
+          - {opacity: 255}
+          - {speed: 6}
+          - down
+          - left
+          - down 2
+          - turn_up
+          wait: true
+      - {se: Anim/Slash}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(255, 255, 255, 6, 170) : $game_screen.start_flash(Color.new(255, 255, 255, 170), 6)'}
+      - move:
+          who: RB Air-Marshal B
+          route:
+          - jump: [1, 1]
+          - turn_up
+          wait: true
+      - {wait: 8}
       - 'Air-Marshal Vance: GAAH—MY HAT! MY WARRANT—IT''S BLOWING STRAIGHT INTO ISENMAR!!'
       - 'Air-Marshal Cragg: WAIT—MY MEGAPHONE''S IN TWO HALVES! TACTICAL DESCENT—RETREAT!!'
       - move:
           who: RB Air-Marshal A
           route:
           - through_on
-          - down
-          - down
-          - left
-          - down
+          - {speed: 5}
+          - left 4
+          - down 4
           - {opacity: 0}
           wait: false
       - move:
           who: RB Air-Marshal B
           route:
           - through_on
-          - down
-          - down
-          - right
+          - {speed: 5}
+          - down 3
+          - left 6
           - down
           - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Weavile (Evac)
+          route:
+          - up 2
+          - right
+          - up
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - move:
+          who: RB Odessa (Evac)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: RB Roman (Evac)
+          route: [turn_left]
           wait: true
       - '\pf[ODESSA,happy]Odessa: Crisp tailwind, clean clip. Ten out of ten form.'
+      - move:
+          who: RB Roman (Evac)
+          route: [face_player]
+          wait: true
       - '\pf[ROMAN,deadpan]Roman: Sloppy dismount from the loud one. Seven out of ten. Do try to keep up, \PN.'
       - '\pf[MILA,shocked]Mila: ...Did you two just bounce two Mandate Marshals off the terrace without breaking stride?!'
+      - move:
+          who: RB Roman (Evac)
+          route: [turn_left]
+          wait: true
+      - move:
+          who: RB Mila (Evac)
+          route: [turn_right]
+          wait: true
       - '\pf[ROMAN,smug]Roman: Don''t look so impressed, Frostwick. I''ll keep the lower skybridge quiet—you have a spire to climb.'
+      - move:
+          who: RB Roman (Evac)
+          route:
+          - through_on
+          - down
+          - right 5
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Mila (Evac)
+          route: [right]
+          wait: true
+      - move:
+          who: RB Odessa (Evac)
+          route: [turn_left]
+          wait: true
       - '\pf[MILA,serious]Mila: Warden Odessa, give me Stormwatch Spire! I''ll broadcast Tessa''s proof to all seven kingdoms while \PN fights you!'
+      - {se: Player jump}
+      - move:
+          who: RB Mila (Evac)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {se: GUI storage pick up}
       - '\pf[ODESSA,happy]Odessa: Bold kid. Catch my master roof key—and watch your tail, Vex''s crew was sniffing around the Skybridge lift!'
       - move:
           who: RB Mila (Evac)
@@ -567,6 +782,16 @@ events:
           - '\pf[MILA,neutral]Mila: Okay. I''ll know by the time I''m up there.'
         cancel: 0
       - '\pf[MILA,angry]Mila: Vex can eat a Blizzard if he touches my relay! Hold the deck, \PN—I''m going up!'
+      - move:
+          who: RB Mila (Evac)
+          route:
+          - through_on
+          - {speed: 5}
+          - down
+          - left 5
+          - down 3
+          - {opacity: 0}
+          wait: true
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
       - {script: 'pfm_card(:PF_RB_MILA_CARD, "SIDE STORY — STORMWATCH SPIRE", "MILA")'}
@@ -593,50 +818,265 @@ events:
   - commands:
     - if: $game_variables[160] == 1 && !pf_interlude?
       then:
+      - {script: '# walk 20 13 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 20).abs.times { r.push((px > 20) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 13).abs.times { r.push((py > 13) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Ferry Foghorn}
+      - move:
+          who: RB Passenger 1 (Evac)
+          route:
+          - through_on
+          - wait 0
+          - {speed: 4}
+          - left 11
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Passenger 2 (Evac)
+          route:
+          - through_on
+          - wait 7
+          - {speed: 4}
+          - left 11
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Passenger 3 (Evac)
+          route:
+          - through_on
+          - wait 14
+          - {speed: 4}
+          - left 11
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Odessa (Evac)
+          route: [turn_left]
+          wait: true
+      - {wait: 14}
+      - move:
+          who: RB Odessa (Evac)
+          route: [turn_down]
+          wait: true
       - '\pf[ODESSA,happy]Odessa: Welcome to Skyreach, \PN! Watch your boots—Mandate warrants are blowing up the Tetherline like gulls.'
       - '\pf[ODESSA,serious]Odessa: I''m scrambling civilian skiffs off the lower decks before Crownhaven tries to lock my gantries.'
+      - anim: [RB Mila (Evac), 3]
+      - {wait: 10}
+      - move:
+          who: RB Mila (Evac)
+          route: [dir_fix_on, left, dir_fix_off, turn_right]
+          wait: true
+      - move:
+          who: RB Roman (Evac)
+          route: [turn_left]
+          wait: true
       - '\pf[MILA,shocked]Mila: Wait—ROMAN?! What on earth are YOU doing standing beside Warden Odessa?!'
       - '\pf[ROMAN,deadpan]Roman: Relax, Frostwick. I''m not here for a reunion hug. I just prefer my skyways un-drowned.'
       - '\pf[ODESSA,happy]Odessa: Easy, kid. He talks like a cranky tax auditor, but he cleared three civilian piers before breakfast.'
+      - {se: Player jump}
+      - move:
+          who: RB Air-Marshal A
+          route:
+          - through_on
+          - {opacity: 255}
+          - {speed: 4}
+          - right 3
+          - up
+          wait: false
+      - move:
+          who: RB Air-Marshal B
+          route:
+          - through_on
+          - {opacity: 255}
+          - {speed: 4}
+          - left 4
+          - up
+          wait: true
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
+      - move:
+          who: RB Odessa (Evac)
+          route: [turn_down]
+          wait: false
+      - move:
+          who: RB Mila (Evac)
+          route: [turn_down]
+          wait: false
+      - move:
+          who: RB Roman (Evac)
+          route: [turn_down]
+          wait: false
       - 'Air-Marshal Vance: HALT, CITIZENS! Directorate Flight Authority! Step clear of the Gym terrace immediately!'
+      - move:
+          who: RB Air-Marshal B
+          route:
+          - jump: [0, 0]
+          wait: true
       - 'Air-Marshal Cragg: You''re looking at top graduates of Crownhaven''s Sky-Guard! Sixty combined flight hours of elite—'
       - '\pf[ODESSA,deadpan]Odessa: Sixty hours combined? Cute. That''s almost a slow Tuesday up here.'
       - '\pf[ROMAN,deadpan]Roman: Thirty each. Assuming neither of them got airsick on the Tetherline lift.'
+      - move:
+          who: RB Air-Marshal A
+          route:
+          - jump: [0, 0]
+          - jump: [0, 0]
+          wait: true
       - 'Air-Marshal Vance: How DARE—we have regulation brass megaphones AND stamped impound warrants! Stand down or—'
+      - move:
+          who: RB Odessa (Evac)
+          route: [turn_right]
+          wait: true
+      - move:
+          who: RB Roman (Evac)
+          route: [turn_left]
+          wait: true
       - '\pf[ODESSA,smug]Odessa: Left collar or right collar, city boy?'
       - '\pf[ROMAN,smug]Roman: I''ll take the one waving the clipboard. You take the louder one.'
+      - move:
+          who: RB Odessa (Evac)
+          route: [turn_down]
+          wait: false
+      - move:
+          who: RB Roman (Evac)
+          route: [turn_down]
+          wait: true
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
       - {se: Fly}
       - {se: Cries/KILOWATTREL}
-      - {wait: 10}
+      - move:
+          who: RB Kilowattrel (Evac)
+          route:
+          - through_on
+          - {opacity: 255}
+          - {speed: 6}
+          - right 10
+          - {opacity: 0}
+          wait: false
+      - {wait: 6}
+      - {se: Anim/gust}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(4, 9, 14) : $game_screen.start_shake(4, 9, 14)'}
+      - move:
+          who: RB Air-Marshal A
+          route:
+          - jump: [-1, 1]
+          - turn_up
+          wait: true
+      - {wait: 6}
       - {se: Cries/WEAVILE}
-      - {wait: 12}
+      - move:
+          who: RB Weavile (Evac)
+          route:
+          - through_on
+          - {opacity: 255}
+          - {speed: 6}
+          - down
+          - left
+          - down 2
+          - turn_up
+          wait: true
+      - {se: Anim/Slash}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(255, 255, 255, 6, 170) : $game_screen.start_flash(Color.new(255, 255, 255, 170), 6)'}
+      - move:
+          who: RB Air-Marshal B
+          route:
+          - jump: [1, 1]
+          - turn_up
+          wait: true
+      - {wait: 8}
       - 'Air-Marshal Vance: GAAH—MY HAT! MY WARRANT—IT''S BLOWING STRAIGHT INTO ISENMAR!!'
       - 'Air-Marshal Cragg: WAIT—MY MEGAPHONE''S IN TWO HALVES! TACTICAL DESCENT—RETREAT!!'
       - move:
           who: RB Air-Marshal A
           route:
           - through_on
-          - down
-          - down
-          - left
-          - down
+          - {speed: 5}
+          - left 4
+          - down 4
           - {opacity: 0}
           wait: false
       - move:
           who: RB Air-Marshal B
           route:
           - through_on
-          - down
-          - down
-          - right
+          - {speed: 5}
+          - down 3
+          - left 6
           - down
           - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Weavile (Evac)
+          route:
+          - up 2
+          - right
+          - up
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - move:
+          who: RB Odessa (Evac)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: RB Roman (Evac)
+          route: [turn_left]
           wait: true
       - '\pf[ODESSA,happy]Odessa: Crisp tailwind, clean clip. Ten out of ten form.'
+      - move:
+          who: RB Roman (Evac)
+          route: [face_player]
+          wait: true
       - '\pf[ROMAN,deadpan]Roman: Sloppy dismount from the loud one. Seven out of ten. Do try to keep up, \PN.'
       - '\pf[MILA,shocked]Mila: ...Did you two just bounce two Mandate Marshals off the terrace without breaking stride?!'
+      - move:
+          who: RB Roman (Evac)
+          route: [turn_left]
+          wait: true
+      - move:
+          who: RB Mila (Evac)
+          route: [turn_right]
+          wait: true
       - '\pf[ROMAN,smug]Roman: Don''t look so impressed, Frostwick. I''ll keep the lower skybridge quiet—you have a spire to climb.'
+      - move:
+          who: RB Roman (Evac)
+          route:
+          - through_on
+          - down
+          - right 5
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Mila (Evac)
+          route: [right]
+          wait: true
+      - move:
+          who: RB Odessa (Evac)
+          route: [turn_left]
+          wait: true
       - '\pf[MILA,serious]Mila: Warden Odessa, give me Stormwatch Spire! I''ll broadcast Tessa''s proof to all seven kingdoms while \PN fights you!'
+      - {se: Player jump}
+      - move:
+          who: RB Mila (Evac)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {se: GUI storage pick up}
       - '\pf[ODESSA,happy]Odessa: Bold kid. Catch my master roof key—and watch your tail, Vex''s crew was sniffing around the Skybridge lift!'
       - move:
           who: RB Mila (Evac)
@@ -658,6 +1098,16 @@ events:
           - '\pf[MILA,neutral]Mila: Okay. I''ll know by the time I''m up there.'
         cancel: 0
       - '\pf[MILA,angry]Mila: Vex can eat a Blizzard if he touches my relay! Hold the deck, \PN—I''m going up!'
+      - move:
+          who: RB Mila (Evac)
+          route:
+          - through_on
+          - {speed: 5}
+          - down
+          - left 5
+          - down 3
+          - {opacity: 0}
+          wait: true
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
       - {script: 'pfm_card(:PF_RB_MILA_CARD, "SIDE STORY — STORMWATCH SPIRE", "MILA")'}
@@ -681,50 +1131,265 @@ events:
   - commands:
     - if: $game_variables[160] == 1 && !pf_interlude?
       then:
+      - {script: '# walk 20 13 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 20).abs.times { r.push((px > 20) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 13).abs.times { r.push((py > 13) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Ferry Foghorn}
+      - move:
+          who: RB Passenger 1 (Evac)
+          route:
+          - through_on
+          - wait 0
+          - {speed: 4}
+          - left 11
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Passenger 2 (Evac)
+          route:
+          - through_on
+          - wait 7
+          - {speed: 4}
+          - left 11
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Passenger 3 (Evac)
+          route:
+          - through_on
+          - wait 14
+          - {speed: 4}
+          - left 11
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Odessa (Evac)
+          route: [turn_left]
+          wait: true
+      - {wait: 14}
+      - move:
+          who: RB Odessa (Evac)
+          route: [turn_down]
+          wait: true
       - '\pf[ODESSA,happy]Odessa: Welcome to Skyreach, \PN! Watch your boots—Mandate warrants are blowing up the Tetherline like gulls.'
       - '\pf[ODESSA,serious]Odessa: I''m scrambling civilian skiffs off the lower decks before Crownhaven tries to lock my gantries.'
+      - anim: [RB Mila (Evac), 3]
+      - {wait: 10}
+      - move:
+          who: RB Mila (Evac)
+          route: [dir_fix_on, left, dir_fix_off, turn_right]
+          wait: true
+      - move:
+          who: RB Roman (Evac)
+          route: [turn_left]
+          wait: true
       - '\pf[MILA,shocked]Mila: Wait—ROMAN?! What on earth are YOU doing standing beside Warden Odessa?!'
       - '\pf[ROMAN,deadpan]Roman: Relax, Frostwick. I''m not here for a reunion hug. I just prefer my skyways un-drowned.'
       - '\pf[ODESSA,happy]Odessa: Easy, kid. He talks like a cranky tax auditor, but he cleared three civilian piers before breakfast.'
+      - {se: Player jump}
+      - move:
+          who: RB Air-Marshal A
+          route:
+          - through_on
+          - {opacity: 255}
+          - {speed: 4}
+          - right 3
+          - up
+          wait: false
+      - move:
+          who: RB Air-Marshal B
+          route:
+          - through_on
+          - {opacity: 255}
+          - {speed: 4}
+          - left 4
+          - up
+          wait: true
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
+      - move:
+          who: RB Odessa (Evac)
+          route: [turn_down]
+          wait: false
+      - move:
+          who: RB Mila (Evac)
+          route: [turn_down]
+          wait: false
+      - move:
+          who: RB Roman (Evac)
+          route: [turn_down]
+          wait: false
       - 'Air-Marshal Vance: HALT, CITIZENS! Directorate Flight Authority! Step clear of the Gym terrace immediately!'
+      - move:
+          who: RB Air-Marshal B
+          route:
+          - jump: [0, 0]
+          wait: true
       - 'Air-Marshal Cragg: You''re looking at top graduates of Crownhaven''s Sky-Guard! Sixty combined flight hours of elite—'
       - '\pf[ODESSA,deadpan]Odessa: Sixty hours combined? Cute. That''s almost a slow Tuesday up here.'
       - '\pf[ROMAN,deadpan]Roman: Thirty each. Assuming neither of them got airsick on the Tetherline lift.'
+      - move:
+          who: RB Air-Marshal A
+          route:
+          - jump: [0, 0]
+          - jump: [0, 0]
+          wait: true
       - 'Air-Marshal Vance: How DARE—we have regulation brass megaphones AND stamped impound warrants! Stand down or—'
+      - move:
+          who: RB Odessa (Evac)
+          route: [turn_right]
+          wait: true
+      - move:
+          who: RB Roman (Evac)
+          route: [turn_left]
+          wait: true
       - '\pf[ODESSA,smug]Odessa: Left collar or right collar, city boy?'
       - '\pf[ROMAN,smug]Roman: I''ll take the one waving the clipboard. You take the louder one.'
+      - move:
+          who: RB Odessa (Evac)
+          route: [turn_down]
+          wait: false
+      - move:
+          who: RB Roman (Evac)
+          route: [turn_down]
+          wait: true
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
       - {se: Fly}
       - {se: Cries/KILOWATTREL}
-      - {wait: 10}
+      - move:
+          who: RB Kilowattrel (Evac)
+          route:
+          - through_on
+          - {opacity: 255}
+          - {speed: 6}
+          - right 10
+          - {opacity: 0}
+          wait: false
+      - {wait: 6}
+      - {se: Anim/gust}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(4, 9, 14) : $game_screen.start_shake(4, 9, 14)'}
+      - move:
+          who: RB Air-Marshal A
+          route:
+          - jump: [-1, 1]
+          - turn_up
+          wait: true
+      - {wait: 6}
       - {se: Cries/WEAVILE}
-      - {wait: 12}
+      - move:
+          who: RB Weavile (Evac)
+          route:
+          - through_on
+          - {opacity: 255}
+          - {speed: 6}
+          - down
+          - left
+          - down 2
+          - turn_up
+          wait: true
+      - {se: Anim/Slash}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(255, 255, 255, 6, 170) : $game_screen.start_flash(Color.new(255, 255, 255, 170), 6)'}
+      - move:
+          who: RB Air-Marshal B
+          route:
+          - jump: [1, 1]
+          - turn_up
+          wait: true
+      - {wait: 8}
       - 'Air-Marshal Vance: GAAH—MY HAT! MY WARRANT—IT''S BLOWING STRAIGHT INTO ISENMAR!!'
       - 'Air-Marshal Cragg: WAIT—MY MEGAPHONE''S IN TWO HALVES! TACTICAL DESCENT—RETREAT!!'
       - move:
           who: RB Air-Marshal A
           route:
           - through_on
-          - down
-          - down
-          - left
-          - down
+          - {speed: 5}
+          - left 4
+          - down 4
           - {opacity: 0}
           wait: false
       - move:
           who: RB Air-Marshal B
           route:
           - through_on
-          - down
-          - down
-          - right
+          - {speed: 5}
+          - down 3
+          - left 6
           - down
           - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Weavile (Evac)
+          route:
+          - up 2
+          - right
+          - up
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - move:
+          who: RB Odessa (Evac)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: RB Roman (Evac)
+          route: [turn_left]
           wait: true
       - '\pf[ODESSA,happy]Odessa: Crisp tailwind, clean clip. Ten out of ten form.'
+      - move:
+          who: RB Roman (Evac)
+          route: [face_player]
+          wait: true
       - '\pf[ROMAN,deadpan]Roman: Sloppy dismount from the loud one. Seven out of ten. Do try to keep up, \PN.'
       - '\pf[MILA,shocked]Mila: ...Did you two just bounce two Mandate Marshals off the terrace without breaking stride?!'
+      - move:
+          who: RB Roman (Evac)
+          route: [turn_left]
+          wait: true
+      - move:
+          who: RB Mila (Evac)
+          route: [turn_right]
+          wait: true
       - '\pf[ROMAN,smug]Roman: Don''t look so impressed, Frostwick. I''ll keep the lower skybridge quiet—you have a spire to climb.'
+      - move:
+          who: RB Roman (Evac)
+          route:
+          - through_on
+          - down
+          - right 5
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Mila (Evac)
+          route: [right]
+          wait: true
+      - move:
+          who: RB Odessa (Evac)
+          route: [turn_left]
+          wait: true
       - '\pf[MILA,serious]Mila: Warden Odessa, give me Stormwatch Spire! I''ll broadcast Tessa''s proof to all seven kingdoms while \PN fights you!'
+      - {se: Player jump}
+      - move:
+          who: RB Mila (Evac)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {se: GUI storage pick up}
       - '\pf[ODESSA,happy]Odessa: Bold kid. Catch my master roof key—and watch your tail, Vex''s crew was sniffing around the Skybridge lift!'
       - move:
           who: RB Mila (Evac)
@@ -746,6 +1411,16 @@ events:
           - '\pf[MILA,neutral]Mila: Okay. I''ll know by the time I''m up there.'
         cancel: 0
       - '\pf[MILA,angry]Mila: Vex can eat a Blizzard if he touches my relay! Hold the deck, \PN—I''m going up!'
+      - move:
+          who: RB Mila (Evac)
+          route:
+          - through_on
+          - {speed: 5}
+          - down
+          - left 5
+          - down 3
+          - {opacity: 0}
+          wait: true
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
       - {script: 'pfm_card(:PF_RB_MILA_CARD, "SIDE STORY — STORMWATCH SPIRE", "MILA")'}
@@ -773,50 +1448,265 @@ events:
   - commands:
     - if: $game_variables[160] == 1 && !pf_interlude?
       then:
+      - {script: '# walk 20 13 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 20).abs.times { r.push((px > 20) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 13).abs.times { r.push((py > 13) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Ferry Foghorn}
+      - move:
+          who: RB Passenger 1 (Evac)
+          route:
+          - through_on
+          - wait 0
+          - {speed: 4}
+          - left 11
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Passenger 2 (Evac)
+          route:
+          - through_on
+          - wait 7
+          - {speed: 4}
+          - left 11
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Passenger 3 (Evac)
+          route:
+          - through_on
+          - wait 14
+          - {speed: 4}
+          - left 11
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Odessa (Evac)
+          route: [turn_left]
+          wait: true
+      - {wait: 14}
+      - move:
+          who: RB Odessa (Evac)
+          route: [turn_down]
+          wait: true
       - '\pf[ODESSA,happy]Odessa: Welcome to Skyreach, \PN! Watch your boots—Mandate warrants are blowing up the Tetherline like gulls.'
       - '\pf[ODESSA,serious]Odessa: I''m scrambling civilian skiffs off the lower decks before Crownhaven tries to lock my gantries.'
+      - anim: [RB Mila (Evac), 3]
+      - {wait: 10}
+      - move:
+          who: RB Mila (Evac)
+          route: [dir_fix_on, left, dir_fix_off, turn_right]
+          wait: true
+      - move:
+          who: RB Roman (Evac)
+          route: [turn_left]
+          wait: true
       - '\pf[MILA,shocked]Mila: Wait—ROMAN?! What on earth are YOU doing standing beside Warden Odessa?!'
       - '\pf[ROMAN,deadpan]Roman: Relax, Frostwick. I''m not here for a reunion hug. I just prefer my skyways un-drowned.'
       - '\pf[ODESSA,happy]Odessa: Easy, kid. He talks like a cranky tax auditor, but he cleared three civilian piers before breakfast.'
+      - {se: Player jump}
+      - move:
+          who: RB Air-Marshal A
+          route:
+          - through_on
+          - {opacity: 255}
+          - {speed: 4}
+          - right 3
+          - up
+          wait: false
+      - move:
+          who: RB Air-Marshal B
+          route:
+          - through_on
+          - {opacity: 255}
+          - {speed: 4}
+          - left 4
+          - up
+          wait: true
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
+      - move:
+          who: RB Odessa (Evac)
+          route: [turn_down]
+          wait: false
+      - move:
+          who: RB Mila (Evac)
+          route: [turn_down]
+          wait: false
+      - move:
+          who: RB Roman (Evac)
+          route: [turn_down]
+          wait: false
       - 'Air-Marshal Vance: HALT, CITIZENS! Directorate Flight Authority! Step clear of the Gym terrace immediately!'
+      - move:
+          who: RB Air-Marshal B
+          route:
+          - jump: [0, 0]
+          wait: true
       - 'Air-Marshal Cragg: You''re looking at top graduates of Crownhaven''s Sky-Guard! Sixty combined flight hours of elite—'
       - '\pf[ODESSA,deadpan]Odessa: Sixty hours combined? Cute. That''s almost a slow Tuesday up here.'
       - '\pf[ROMAN,deadpan]Roman: Thirty each. Assuming neither of them got airsick on the Tetherline lift.'
+      - move:
+          who: RB Air-Marshal A
+          route:
+          - jump: [0, 0]
+          - jump: [0, 0]
+          wait: true
       - 'Air-Marshal Vance: How DARE—we have regulation brass megaphones AND stamped impound warrants! Stand down or—'
+      - move:
+          who: RB Odessa (Evac)
+          route: [turn_right]
+          wait: true
+      - move:
+          who: RB Roman (Evac)
+          route: [turn_left]
+          wait: true
       - '\pf[ODESSA,smug]Odessa: Left collar or right collar, city boy?'
       - '\pf[ROMAN,smug]Roman: I''ll take the one waving the clipboard. You take the louder one.'
+      - move:
+          who: RB Odessa (Evac)
+          route: [turn_down]
+          wait: false
+      - move:
+          who: RB Roman (Evac)
+          route: [turn_down]
+          wait: true
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
       - {se: Fly}
       - {se: Cries/KILOWATTREL}
-      - {wait: 10}
+      - move:
+          who: RB Kilowattrel (Evac)
+          route:
+          - through_on
+          - {opacity: 255}
+          - {speed: 6}
+          - right 10
+          - {opacity: 0}
+          wait: false
+      - {wait: 6}
+      - {se: Anim/gust}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(4, 9, 14) : $game_screen.start_shake(4, 9, 14)'}
+      - move:
+          who: RB Air-Marshal A
+          route:
+          - jump: [-1, 1]
+          - turn_up
+          wait: true
+      - {wait: 6}
       - {se: Cries/WEAVILE}
-      - {wait: 12}
+      - move:
+          who: RB Weavile (Evac)
+          route:
+          - through_on
+          - {opacity: 255}
+          - {speed: 6}
+          - down
+          - left
+          - down 2
+          - turn_up
+          wait: true
+      - {se: Anim/Slash}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(255, 255, 255, 6, 170) : $game_screen.start_flash(Color.new(255, 255, 255, 170), 6)'}
+      - move:
+          who: RB Air-Marshal B
+          route:
+          - jump: [1, 1]
+          - turn_up
+          wait: true
+      - {wait: 8}
       - 'Air-Marshal Vance: GAAH—MY HAT! MY WARRANT—IT''S BLOWING STRAIGHT INTO ISENMAR!!'
       - 'Air-Marshal Cragg: WAIT—MY MEGAPHONE''S IN TWO HALVES! TACTICAL DESCENT—RETREAT!!'
       - move:
           who: RB Air-Marshal A
           route:
           - through_on
-          - down
-          - down
-          - left
-          - down
+          - {speed: 5}
+          - left 4
+          - down 4
           - {opacity: 0}
           wait: false
       - move:
           who: RB Air-Marshal B
           route:
           - through_on
-          - down
-          - down
-          - right
+          - {speed: 5}
+          - down 3
+          - left 6
           - down
           - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Weavile (Evac)
+          route:
+          - up 2
+          - right
+          - up
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - move:
+          who: RB Odessa (Evac)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: RB Roman (Evac)
+          route: [turn_left]
           wait: true
       - '\pf[ODESSA,happy]Odessa: Crisp tailwind, clean clip. Ten out of ten form.'
+      - move:
+          who: RB Roman (Evac)
+          route: [face_player]
+          wait: true
       - '\pf[ROMAN,deadpan]Roman: Sloppy dismount from the loud one. Seven out of ten. Do try to keep up, \PN.'
       - '\pf[MILA,shocked]Mila: ...Did you two just bounce two Mandate Marshals off the terrace without breaking stride?!'
+      - move:
+          who: RB Roman (Evac)
+          route: [turn_left]
+          wait: true
+      - move:
+          who: RB Mila (Evac)
+          route: [turn_right]
+          wait: true
       - '\pf[ROMAN,smug]Roman: Don''t look so impressed, Frostwick. I''ll keep the lower skybridge quiet—you have a spire to climb.'
+      - move:
+          who: RB Roman (Evac)
+          route:
+          - through_on
+          - down
+          - right 5
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Mila (Evac)
+          route: [right]
+          wait: true
+      - move:
+          who: RB Odessa (Evac)
+          route: [turn_left]
+          wait: true
       - '\pf[MILA,serious]Mila: Warden Odessa, give me Stormwatch Spire! I''ll broadcast Tessa''s proof to all seven kingdoms while \PN fights you!'
+      - {se: Player jump}
+      - move:
+          who: RB Mila (Evac)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {se: GUI storage pick up}
       - '\pf[ODESSA,happy]Odessa: Bold kid. Catch my master roof key—and watch your tail, Vex''s crew was sniffing around the Skybridge lift!'
       - move:
           who: RB Mila (Evac)
@@ -838,6 +1728,16 @@ events:
           - '\pf[MILA,neutral]Mila: Okay. I''ll know by the time I''m up there.'
         cancel: 0
       - '\pf[MILA,angry]Mila: Vex can eat a Blizzard if he touches my relay! Hold the deck, \PN—I''m going up!'
+      - move:
+          who: RB Mila (Evac)
+          route:
+          - through_on
+          - {speed: 5}
+          - down
+          - left 5
+          - down 3
+          - {opacity: 0}
+          wait: true
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
       - {script: 'pfm_card(:PF_RB_MILA_CARD, "SIDE STORY — STORMWATCH SPIRE", "MILA")'}
@@ -856,89 +1756,18 @@ events:
   story: reboot_ch11
 - type: event
   name: RB Air-Marshal A
-  at: [19, 14]
+  at: [16, 15]
   pages:
   - commands: []
     trigger: action
     move: fixed
-  - commands:
-    - if: $game_variables[160] == 1 && !pf_interlude?
-      then:
-      - '\pf[ODESSA,happy]Odessa: Welcome to Skyreach, \PN! Watch your boots—Mandate warrants are blowing up the Tetherline like gulls.'
-      - '\pf[ODESSA,serious]Odessa: I''m scrambling civilian skiffs off the lower decks before Crownhaven tries to lock my gantries.'
-      - '\pf[MILA,shocked]Mila: Wait—ROMAN?! What on earth are YOU doing standing beside Warden Odessa?!'
-      - '\pf[ROMAN,deadpan]Roman: Relax, Frostwick. I''m not here for a reunion hug. I just prefer my skyways un-drowned.'
-      - '\pf[ODESSA,happy]Odessa: Easy, kid. He talks like a cranky tax auditor, but he cleared three civilian piers before breakfast.'
-      - 'Air-Marshal Vance: HALT, CITIZENS! Directorate Flight Authority! Step clear of the Gym terrace immediately!'
-      - 'Air-Marshal Cragg: You''re looking at top graduates of Crownhaven''s Sky-Guard! Sixty combined flight hours of elite—'
-      - '\pf[ODESSA,deadpan]Odessa: Sixty hours combined? Cute. That''s almost a slow Tuesday up here.'
-      - '\pf[ROMAN,deadpan]Roman: Thirty each. Assuming neither of them got airsick on the Tetherline lift.'
-      - 'Air-Marshal Vance: How DARE—we have regulation brass megaphones AND stamped impound warrants! Stand down or—'
-      - '\pf[ODESSA,smug]Odessa: Left collar or right collar, city boy?'
-      - '\pf[ROMAN,smug]Roman: I''ll take the one waving the clipboard. You take the louder one.'
-      - {se: Fly}
-      - {se: Cries/KILOWATTREL}
-      - {wait: 10}
-      - {se: Cries/WEAVILE}
-      - {wait: 12}
-      - 'Air-Marshal Vance: GAAH—MY HAT! MY WARRANT—IT''S BLOWING STRAIGHT INTO ISENMAR!!'
-      - 'Air-Marshal Cragg: WAIT—MY MEGAPHONE''S IN TWO HALVES! TACTICAL DESCENT—RETREAT!!'
-      - move:
-          who: RB Air-Marshal A
-          route:
-          - through_on
-          - down
-          - down
-          - left
-          - down
-          - {opacity: 0}
-          wait: false
-      - move:
-          who: RB Air-Marshal B
-          route:
-          - through_on
-          - down
-          - down
-          - right
-          - down
-          - {opacity: 0}
-          wait: true
-      - '\pf[ODESSA,happy]Odessa: Crisp tailwind, clean clip. Ten out of ten form.'
-      - '\pf[ROMAN,deadpan]Roman: Sloppy dismount from the loud one. Seven out of ten. Do try to keep up, \PN.'
-      - '\pf[MILA,shocked]Mila: ...Did you two just bounce two Mandate Marshals off the terrace without breaking stride?!'
-      - '\pf[ROMAN,smug]Roman: Don''t look so impressed, Frostwick. I''ll keep the lower skybridge quiet—you have a spire to climb.'
-      - '\pf[MILA,serious]Mila: Warden Odessa, give me Stormwatch Spire! I''ll broadcast Tessa''s proof to all seven kingdoms while \PN fights you!'
-      - '\pf[ODESSA,happy]Odessa: Bold kid. Catch my master roof key—and watch your tail, Vex''s crew was sniffing around the Skybridge lift!'
-      - move:
-          who: RB Mila (Evac)
-          route: [face_player]
-          wait: true
-      - {wait: 6}
-      - '\pf[MILA,serious]Mila: \PN. One thing, before I go up.'
-      - 'Mila: The last page is Ironreach. It says somebody pulled the deep-rail codes. It doesn''t say who. We know who.'
-      - '\pf[MILA,sad]Mila: Mina''s got a radio in her kitchen. I''ve seen it. It''s got a sock on the aerial.'
-      - '\pf[MILA,neutral]Mila: Do I say it was Reid?'
-      - choices: [Say all of it., Leave Reid out of it., 'It''s your broadcast, Mila.']
-        branches:
-        - - {script: 'pf_choose(:ch11_broadcast, :all)'}
-          - '\pf[MILA,serious]Mila: All of it. Okay. ...I''ll say it quick.'
-        - - {script: 'pf_choose(:ch11_broadcast, :spare)'}
-          - '\pf[MILA,neutral]Mila: Then I''ll read up to there and stop. But I''m not going to say that''s the end. If somebody asks me, I''m not lying about it.'
-        - - {script: 'pf_choose(:ch11_broadcast, :mila)'}
-          - '\pf[MILA,shocked]Mila: Mine? ...I was sort of hoping you''d just tell me.'
-          - '\pf[MILA,neutral]Mila: Okay. I''ll know by the time I''m up there.'
-        cancel: 0
-      - '\pf[MILA,angry]Mila: Vex can eat a Blizzard if he touches my relay! Hold the deck, \PN—I''m going up!'
-      - tone: [-255, -255, -255, 0, 18]
-      - {wait: 18}
-      - {script: 'pfm_card(:PF_RB_MILA_CARD, "SIDE STORY — STORMWATCH SPIRE", "MILA")'}
-      - {script: pf_interlude_start(8)}
-      - transfer: {map: 744, x: 10, y: 22, dir: up}
+  - commands: []
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 20, dir: up}
+    graphic: {sprite: trainer_MERIDIAN_AGENT_M, dir: right, opacity: 0}
     cond:
       var: [RB_CH11_STEP, 1]
+    through: true
   - commands: []
     trigger: action
     move: fixed
@@ -947,89 +1776,18 @@ events:
   story: reboot_ch11
 - type: event
   name: RB Air-Marshal B
-  at: [21, 14]
+  at: [25, 15]
   pages:
   - commands: []
     trigger: action
     move: fixed
-  - commands:
-    - if: $game_variables[160] == 1 && !pf_interlude?
-      then:
-      - '\pf[ODESSA,happy]Odessa: Welcome to Skyreach, \PN! Watch your boots—Mandate warrants are blowing up the Tetherline like gulls.'
-      - '\pf[ODESSA,serious]Odessa: I''m scrambling civilian skiffs off the lower decks before Crownhaven tries to lock my gantries.'
-      - '\pf[MILA,shocked]Mila: Wait—ROMAN?! What on earth are YOU doing standing beside Warden Odessa?!'
-      - '\pf[ROMAN,deadpan]Roman: Relax, Frostwick. I''m not here for a reunion hug. I just prefer my skyways un-drowned.'
-      - '\pf[ODESSA,happy]Odessa: Easy, kid. He talks like a cranky tax auditor, but he cleared three civilian piers before breakfast.'
-      - 'Air-Marshal Vance: HALT, CITIZENS! Directorate Flight Authority! Step clear of the Gym terrace immediately!'
-      - 'Air-Marshal Cragg: You''re looking at top graduates of Crownhaven''s Sky-Guard! Sixty combined flight hours of elite—'
-      - '\pf[ODESSA,deadpan]Odessa: Sixty hours combined? Cute. That''s almost a slow Tuesday up here.'
-      - '\pf[ROMAN,deadpan]Roman: Thirty each. Assuming neither of them got airsick on the Tetherline lift.'
-      - 'Air-Marshal Vance: How DARE—we have regulation brass megaphones AND stamped impound warrants! Stand down or—'
-      - '\pf[ODESSA,smug]Odessa: Left collar or right collar, city boy?'
-      - '\pf[ROMAN,smug]Roman: I''ll take the one waving the clipboard. You take the louder one.'
-      - {se: Fly}
-      - {se: Cries/KILOWATTREL}
-      - {wait: 10}
-      - {se: Cries/WEAVILE}
-      - {wait: 12}
-      - 'Air-Marshal Vance: GAAH—MY HAT! MY WARRANT—IT''S BLOWING STRAIGHT INTO ISENMAR!!'
-      - 'Air-Marshal Cragg: WAIT—MY MEGAPHONE''S IN TWO HALVES! TACTICAL DESCENT—RETREAT!!'
-      - move:
-          who: RB Air-Marshal A
-          route:
-          - through_on
-          - down
-          - down
-          - left
-          - down
-          - {opacity: 0}
-          wait: false
-      - move:
-          who: RB Air-Marshal B
-          route:
-          - through_on
-          - down
-          - down
-          - right
-          - down
-          - {opacity: 0}
-          wait: true
-      - '\pf[ODESSA,happy]Odessa: Crisp tailwind, clean clip. Ten out of ten form.'
-      - '\pf[ROMAN,deadpan]Roman: Sloppy dismount from the loud one. Seven out of ten. Do try to keep up, \PN.'
-      - '\pf[MILA,shocked]Mila: ...Did you two just bounce two Mandate Marshals off the terrace without breaking stride?!'
-      - '\pf[ROMAN,smug]Roman: Don''t look so impressed, Frostwick. I''ll keep the lower skybridge quiet—you have a spire to climb.'
-      - '\pf[MILA,serious]Mila: Warden Odessa, give me Stormwatch Spire! I''ll broadcast Tessa''s proof to all seven kingdoms while \PN fights you!'
-      - '\pf[ODESSA,happy]Odessa: Bold kid. Catch my master roof key—and watch your tail, Vex''s crew was sniffing around the Skybridge lift!'
-      - move:
-          who: RB Mila (Evac)
-          route: [face_player]
-          wait: true
-      - {wait: 6}
-      - '\pf[MILA,serious]Mila: \PN. One thing, before I go up.'
-      - 'Mila: The last page is Ironreach. It says somebody pulled the deep-rail codes. It doesn''t say who. We know who.'
-      - '\pf[MILA,sad]Mila: Mina''s got a radio in her kitchen. I''ve seen it. It''s got a sock on the aerial.'
-      - '\pf[MILA,neutral]Mila: Do I say it was Reid?'
-      - choices: [Say all of it., Leave Reid out of it., 'It''s your broadcast, Mila.']
-        branches:
-        - - {script: 'pf_choose(:ch11_broadcast, :all)'}
-          - '\pf[MILA,serious]Mila: All of it. Okay. ...I''ll say it quick.'
-        - - {script: 'pf_choose(:ch11_broadcast, :spare)'}
-          - '\pf[MILA,neutral]Mila: Then I''ll read up to there and stop. But I''m not going to say that''s the end. If somebody asks me, I''m not lying about it.'
-        - - {script: 'pf_choose(:ch11_broadcast, :mila)'}
-          - '\pf[MILA,shocked]Mila: Mine? ...I was sort of hoping you''d just tell me.'
-          - '\pf[MILA,neutral]Mila: Okay. I''ll know by the time I''m up there.'
-        cancel: 0
-      - '\pf[MILA,angry]Mila: Vex can eat a Blizzard if he touches my relay! Hold the deck, \PN—I''m going up!'
-      - tone: [-255, -255, -255, 0, 18]
-      - {wait: 18}
-      - {script: 'pfm_card(:PF_RB_MILA_CARD, "SIDE STORY — STORMWATCH SPIRE", "MILA")'}
-      - {script: pf_interlude_start(8)}
-      - transfer: {map: 744, x: 10, y: 22, dir: up}
+  - commands: []
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 21, dir: up}
+    graphic: {sprite: trainer_MERIDIAN_AGENT_F, dir: left, opacity: 0}
     cond:
       var: [RB_CH11_STEP, 1]
+    through: true
   - commands: []
     trigger: action
     move: fixed
@@ -1153,4 +1911,106 @@ events:
     move: fixed
     cond: {self: C}
   story: tipping_point
+- type: event
+  name: RB Kilowattrel (Evac)
+  at: [13, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/KILOWATTREL, dir: right, opacity: 0}
+    cond:
+      var: [RB_CH11_STEP, 1]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH11_STEP, 2]
+  story: reboot_ch11
+- type: event
+  name: RB Weavile (Evac)
+  at: [22, 12]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/WEAVILE, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH11_STEP, 1]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH11_STEP, 2]
+  story: reboot_ch11
+- type: event
+  name: RB Passenger 1 (Evac)
+  at: [23, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 04, dir: left}
+    cond:
+      var: [RB_CH11_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH11_STEP, 2]
+  story: reboot_ch11
+- type: event
+  name: RB Passenger 2 (Evac)
+  at: [25, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 25, dir: left}
+    cond:
+      var: [RB_CH11_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH11_STEP, 2]
+  story: reboot_ch11
+- type: event
+  name: RB Passenger 3 (Evac)
+  at: [25, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_TWINS, dir: left}
+    cond:
+      var: [RB_CH11_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH11_STEP, 2]
+  story: reboot_ch11
 raw: data/raw/320.npy

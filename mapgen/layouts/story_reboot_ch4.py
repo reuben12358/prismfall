@@ -28,6 +28,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import storylayer as SL
 from story_reboot_ch1 import P, N, S, IF, CH, MV, SE, HIDE, BACK, page, ev, strips, NAMES
+from story_reboot_ch13 import SHAKE, FLASH, TURN, extra      # the stage business
 from story_reboot_ch2 import spec_event
 
 TAG = 'reboot_ch4'
@@ -189,29 +190,39 @@ def concourse():
         MV('RB Ilana (square)', ['through_on', 'left', 'left', 'left', {'opacity': 0}]),
         S('pfm_set(:rb_ch4_square)'), S('$game_map.need_refresh = true')] + BLACK + [S('pfm_set(:rb_ch4_night_over)'),
                                                  {'transfer': {'map': 182, 'x': 12, 'y': 15, 'dir': 'up'}}])]
+    # The street outside the Center. The relief ship comes down off to the left: Orin first, Ilana and Milotic behind him, his people
+    # with the lamps; half the street comes to look. Tessa's next to you by then.
+    ROM, ORI, TES, MIL, ILA, MILO = 'RB Roman', 'RB Orin (airship)', 'RB Tessa (morning)', 'RB Mila (morning)', 'RB Ilana (morning)', 'RB Milotic (morning)'
+    CRATE, LAMPS, HANDS, CROWD = 'RB Relief crate', ['RB Relief lamp %d' % i for i in (1, 2)], ['RB Relief hand %d' % i for i in (1, 2)], ['RB Onlooker %d' % i for i in (1, 2, 3, 4)]
     morning = [IF('$game_variables[153] < 4', [
-        {'wait': 10},
+        {'wait': 10}, TURN('player', 'right'), TURN(ROM, 'left'),
         P('ROMAN', 'deadpan', 'Four rookies and a Gym Leader, and two thieves still walked out with what they came for.'),
         N('Roman', "Don't look at me like that. I'm not blaming you for being weak—you're four badges in."),
         P('ROMAN', 'neutral', 'I\'m blaming whoever told your friend inside that enthusiasm beats preparation.'),
         N('Roman', 'Roman. Heading west onto the Brass Road toward Duneholt.'),
         P('ROMAN', 'smug', "If you're still walking this circuit next week, \\PN, don't bring speeches. Bring six real Pokémon."),
-        MV('RB Roman', ['through_on', 'left', 'left', 'left', 'left', 'left', {'opacity': 0}]),
-        SE('Fly'), {'wait': 20},
-        MV('RB Orin (airship)', [{'opacity': 255}]),
+        MV(ROM, ['through_on', 'down 2', 'left 11', {'opacity': 0}]), TURN('player', 'left'),
+        SE('Fly'), SHAKE(4, 5, 40), {'wait': 26}, *[MV(n, ['through_on', 'wait %d' % (4 * i), {'speed': 4}, 'left 5', 'turn_left'], wait=False) for i, n in enumerate(CROWD)],
+        MV(TES, ['right', 'turn_left']), *[MV(n, ['through_on', {'opacity': 255}, 'right %d' % k, 'turn_right'], wait=False) for n, k in zip(HANDS, (2, 3))],
+        MV(ILA, ['through_on', 'wait 26', {'opacity': 255}, 'right 3', 'turn_right'], wait=False), MV(MILO, ['through_on', 'wait 34', {'opacity': 255}, 'right 2', 'down', 'right', 'turn_right'], wait=False),
+        MV(ORI, ['through_on', {'opacity': 255}, 'right 5', 'turn_right']), {'waitmove': True}, SE('GUI storage put down'), *[MV(n, [{'opacity': 255}], wait=False) for n in [CRATE] + LAMPS], {'wait': 8},
         P('ORIN', 'neutral', 'Warden Rook. Citizens of Lumen. Our generators are wired to every clinic and housing block.'),
         N('Orin', 'Last night proves one hard truth: Velmora\'s old sanctuaries can no longer sit unguarded.'),
         N('Orin', "Tomorrow I am asking Crownhaven's Council to charter an Emergency Safety Mandate."),
         N('Orin', 'No city in Velmora should ever wake up in the dark again.'),
+        SE('Switch'), *[MV(n, ['turn_right', 'wait 3', 'turn_up'], wait=False) for n in LAMPS], FLASH(255, 230, 160, 130, 16), {'wait': 8}, SE('Crowd cheer'),
+        *[MV(n, ['wait %d' % (2 * i), {'jump': [0, 0]}, 'wait 3', {'jump': [0, 0]}], wait=False) for i, n in enumerate(CROWD)], {'waitmove': True}, TURN(MIL, 'left'),
         P('MILA', 'neutral', '...Well. At least somebody in Crownhaven actually showed up with real lamps instead of letters.'),
         IF('pf_chose?(:tessa_ch2, :ledger)',
-           [P('TESSA', 'shocked', '...\\PN. Look at the crate beside his boot.'),
+           [MV(TES, ['turn_right', 'wait 6', 'turn_left']),
+            P('TESSA', 'shocked', '...\\PN. Look at the crate beside his boot.'),
             N('Tessa', 'Same Directorate wax crest. Same ink stamp as the resonance cages in Gossamer Wood.'),
             P('TESSA', 'serious', 'The man handing out emergency lamps is the exact man who paid to steal the Zap Plate.')],
            [SE('Cries/MILOTIC'),
             P('TESSA', 'shocked', "...\\PN. Don't move. Look at the ramp."),
             N('Tessa', 'That Milotic—that\'s the exact Pokémon that threw up the mist in Gossamer Wood when Vex ambushed me.'),
             P('TESSA', 'serious', "The woman who tore Reid apart last night just stepped off Director Orin Vey's relief ship.")]),
+        TURN(TES, 'right'), TURN('player', 'left'),
         P('TESSA', 'serious', 'Say nothing out loud—half this square is cheering for him right now.'),
         N('Tessa', "Nobody's going to believe four rookies without proof that holds up in Crownhaven."),
         P('TESSA', 'neutral', "Next road west leads to Duneholt. Somebody there has to know what a Plate's for."),
@@ -221,7 +232,7 @@ def concourse():
         {'var': ['STORY_ACT', 2]}, {'var': ['STORY_CHAPTER', 5]},
         {'tone': [0, 0, 0, 0, 30]}])]
     night = C('var(153) >= 2 && !map_flag(:rb_ch4_night_over)')
-    gym_shut = [N('Gym attendant', "Rook's up at the Lumen Spire for the Exhibition preview! Circuit Gym's locked till he's back."),  # Gemini, CH2_4_FILLER_LINES.md
+    gym_shut = [("Rook's up at the Lumen Spire for the Exhibition preview! Circuit Gym's locked till he's back."),  # Gemini, CH2_4_FILLER_LINES.md
                 S('pfm_set(:rb_ch4_gym_shut)'),          # the Main Quest's next line (Trials 142): up the Spire
                 BACK]
     west = [SE('Door exit'), {'tone': [-255, -255, -255, 0, 10]}, {'wait': 10},
@@ -248,8 +259,13 @@ def concourse():
             + [ev('RB Morning after', (4, 1), page([]),
                   page([C('map_flag(:rb_ch4_reid_bench)')] + morning, trigger='autorun'), page(HIDE, cond=AT(4))),
                ev('RB Roman', (28, 46), page([]), page([C('map_flag(:rb_ch4_reid_bench)')], 'ROMAN', 'left'), page(HIDE, cond=AT(4))),
-               ev('RB Orin (airship)', (24, 48), page([]), page([C('map_flag(:rb_ch4_reid_bench)')], 'ORIN', 'up', opacity=0),
+               ev('RB Orin (airship)', (17, 47), page([]), page([C('map_flag(:rb_ch4_reid_bench)')], 'ORIN', 'right', opacity=0, through=True),
                   page(HIDE, cond=AT(4))),
+               *[extra(n[3:], at, sp, d, AT(3), AT(4), cond='map_flag(:rb_ch4_reid_bench)', hidden=h, step=n == MILO)
+                 for n, at, sp, d, h in [(ILA, (17, 47), 'ILANA', 'right', True), (MILO, (17, 47), 'Followers/MILOTIC', 'right', True), (CRATE, (22, 48), 'pf_road_crate', 'down', True),
+                                         (LAMPS[0], (21, 46), 'pf_suncourt_lamp', 'down', True), (LAMPS[1], (23, 48), 'pf_suncourt_lamp', 'down', True),
+                                         (HANDS[0], (17, 46), 'trainer_MERIDIAN_AGENT_M', 'right', True), (HANDS[1], (17, 46), 'trainer_MERIDIAN_AGENT_F', 'right', True),
+                                         (CROWD[0], (34, 47), 'NPC 04', 'left', False), (CROWD[1], (34, 48), 'NPC 11', 'left', False), (CROWD[2], (35, 46), 'NPC 09', 'left', False), (CROWD[3], (35, 48), 'NPC 19', 'left', False)]],
                ev('RB Tessa (morning)', (23, 46), page([]), page([C('map_flag(:rb_ch4_reid_bench)')], 'TESSA', 'right'),
                   page(HIDE, cond=AT(4))),
                ev('RB Mila (morning)', (27, 47), page([]), page([C('map_flag(:rb_ch4_reid_bench)')], 'MILA', 'left'),

@@ -418,6 +418,8 @@ def lacecliff():
 
 # ---- 146: Saltmere harbour -------------------------------------------------------------------------------------------
 def harbour():
+    from story_reboot_ch13 import SHAKE, BUBBLE, TURN
+    HAS, DOC, ORL, SUR, DOR = 'RB Foreman Hask', 'RB Dockworker', 'RB Surveyor Orlo', 'RB Surveyor', 'RB Dorian (standoff)'
     orin = [IF('%s == 5' % V, [
         SE('Cries/FINNEON'), {'wait': 30},
         MV('RB Orin', ['turn_up']),
@@ -435,33 +437,39 @@ def harbour():
         MV('RB Orin', ['through_on', 'up', 'up', 'up', 'up', 'up', 'up', 'up']),
         SETV(6)]), {'selfswitch': ['A', True]}]
     standoff = [
+        S('$game_player.turn_generic(($game_player.x < 53) ? 6 : 4)'), MV(HAS, [{'jump': [0, 0]}]), SE('Player bump'), MV(ORL, ['dir_fix_on', 'right', 'dir_fix_off'], wait=False), MV(DOC, [{'jump': [0, 0]}]),
         N('Foreman Hask', "Tell your fancy foundation to read a harbour chart! That grotto's been our nursery forty years!"),
+        MV(ORL, ['left']),
         N('Surveyor Orlo', "We have a signed Directorate ecological survey permit—we're only logging baseline stone resonance!"),
         N('Foreman Hask', 'Last time clerks "logged" our rocks, half the reef went quiet for a season!'),
-        MV('RB Dorian (standoff)', [{'opacity': 255}, 'right']),
+        MV(DOR, ['through_on', {'opacity': 255}, {'speed': 4}, 'right 5', 'up', 'right']), TURN(HAS, 'left'),
         P('DORIAN', 'happy', 'Easy, gentlemen! Save the roaring for my matinee—my ticket holders actually pay for drama!'),
         P('DORIAN', 'neutral', 'Hask, lower the boat-hook. Orlo, put that clipboard away before the gulls eat it.'),
+        MV(HAS, [{'jump': [0, 0]}]),
         N('Foreman Hask', "Dorian, stay out of it—this ain't stage business!"),
         P('DORIAN', 'serious', "Everything on Saltmere's quay is my business, Hask. Half my balcony seats belong to your crew."),
         N('Dorian', "And half my town lives off that tide. If the water's pulling wrong, shouting on wet rock fixes nothing."),
+        TURN(DOR, 'face_player'), BUBBLE(DOR, 3), {'wait': 12},
         P('DORIAN', 'happy', 'Ah—fresh blood! Just who I needed: an impartial circuit trainer with zero harbour grudges!', '', 'RB Dorian (standoff)'),
         N('Dorian', "The tide's dropping out of the sea-cave mouth right now."),
         N('Dorian', 'Go down, see what\'s stirring up the reef, and bring me back the truth.'),
         N('Dorian', "If you settle my docks, I'll raise the Playhouse curtain for your Gym match myself!"),
         N('Foreman Hask', 'Hmph. Kid steps into our cave, kid meets the crew. Fair warning.'),
         {'tone': [-34, -20, 0, 0, 20]}, {'wait': 24},
-        S('pf_tide_open!'),
+        SE('Anim/Water5'), SHAKE(2, 4, 24), S('pf_tide_open!'),
         {'tone': [0, 0, 0, 0, 20]}, {'wait': 20},
+        # both sides go in ahead of you, and Dorian goes back to his matinee
+        MV(HAS, ['through_on', 'right', 'up', {'opacity': 0}], wait=False), MV(ORL, ['through_on', 'left', 'up', {'opacity': 0}], wait=False), MV(DOC, ['through_on', 'wait 10', 'right', 'up 2', {'opacity': 0}], wait=False),
+        MV(SUR, ['through_on', 'wait 10', 'left', 'up 2', {'opacity': 0}], wait=False), MV(DOR, ['through_on', 'left', 'down', 'left 5', {'opacity': 0}]),
         SETV(7)]
     crowd = [('RB Foreman Hask', (52, 61), 'trainer_SAILOR', 'right'), ('RB Dockworker', (52, 62), 'NPC 20', 'right'),
              ('RB Surveyor Orlo', (55, 61), 'trainer_SCIENTIST', 'left'), ('RB Surveyor', (55, 62), 'NPC 21', 'left')]
     return ([ev('RB Orin', (47, 8), page([]), page([], 'ORIN', 'down', cond=AT(5)), page(HIDE, cond=AT(6))),
              ev('RB Orin on the harbour', (1, 2), page([]), page(orin, cond=AT(5), trigger='autorun'),
                 page(HIDE, cond={'self': 'A'})),
-             ev('RB Dorian (standoff)', (50, 61), page([]), page([], 'DORIAN', 'right', cond=AT(5), through=True, opacity=0),
+             ev('RB Dorian (standoff)', (45, 62), page([]), page([], 'DORIAN', 'right', cond=AT(5), through=True, opacity=0),
                 page(HIDE, cond=AT(7)))]
-            + [ev(n, at, page([]), page([N('Foreman Hask' if 'Hask' in n else ('Surveyor Orlo' if 'Orlo' in n else n[3:]),
-                                         "Not now, kid.")], spr, d, cond=AT(5)), page(HIDE, cond=AT(7)))      # filler
+            + [ev(n, at, page([]), page([N('Foreman Hask', "Not now, kid.") if 'Hask' in n else (N('Surveyor Orlo', "Not now, kid.") if 'Orlo' in n else "Not now, kid.")], spr, d, cond=AT(5)), page(HIDE, cond=AT(7)))      # filler
                for n, at, spr, d in crowd]
             + strips('RB Standoff W', [(49, 60), (49, 61), (49, 62)], AT(6), [IF('%s == 6' % V, standoff)])
             + strips('RB Standoff E', [(57, 60), (57, 61), (57, 62)], AT(6), [IF('%s == 6' % V, standoff)])
@@ -470,29 +478,44 @@ def harbour():
 
 # ---- 149: the sea cave -----------------------------------------------------------------------------------------------
 def cave():
+    from story_reboot_ch13 import SHAKE, FLASH, TURN, extra
+    HAS, ORL, KRAB = 'RB Hask (stone)', 'RB Orlo (stone)', ['RB Krabby %d (stone)' % i for i in (1, 2, 3)]
+    crabs = [SE('Cries/KRABBY')] + [MV(n, ['wait %d' % (4 * i), {'jump': [0, 0]}, 'wait 3', {'jump': [0, 0]}], wait=False) for i, n in enumerate(KRAB)] + [{'wait': 16}]
+    out_l, out_r = ['through_on', 'down 6', {'opacity': 0}], ['through_on', 'down 3', 'left', 'down 3', {'opacity': 0}]
     stone = [IF('%s == 7' % V, [
-        MV('RB Hask (stone)', ['up']), MV('RB Orlo (stone)', ['up']),
+        MV(HAS, ['through_on', 'up 3'], wait=False), MV(ORL, ['through_on', 'up 3']), {'wait': 6}, SE('PC access'), {'wait': 14}, MV(ORL, [{'jump': [0, 0]}]),       # one each side of you
         N('Scientist Orlo', '...Flatline. Zero active output. Wait—the log stamps say this conduit went dormant forty years ago!'),
+        TURN(HAS, 'right'),
         N('Foreman Hask', 'Course it\'s quiet! My grandfather watched the glow fade when I was in short trousers.'),
         N('Scientist Orlo', 'Impossible! Our Directorate models say coastal biomes collapse once a Plate relay dies—'),
         N('Foreman Hask', 'Open your eyes, clipboard! Look at the pools!'),
+        TURN(HAS, 'down'), TURN(ORL, 'down'), TURN('player', 'down'), *crabs,
         N('Foreman Hask', "Kelp's thick, Krabby are fat, reef's thriving without a lick of ancient magic!"),
+        TURN(ORL, 'up'), TURN('player', 'up'), SE('Anim/Earth1'), FLASH(120, 190, 255, 90, 24), {'wait': 20},
         N('Scientist Orlo', 'Still... the dormant frequency etching is intact.'),
         N('Scientist Orlo', "It maps straight up the coast to Ebbmouth's Splash Plate."),
+        TURN(ORL, 'left'), TURN('player', 'right'), SE('GUI storage put down'),
         N('Scientist Orlo', "Hand this slate to the Harbour Office and I'll sign over their dockmaster key."),
+        TURN(HAS, 'right'), MV(HAS, [{'jump': [0, 0]}]), TURN('player', 'left'),
         N('Foreman Hask', "Don't do it, kid. Hand that reading to Crownhaven's clerks and they'll dredge our cove by summer."),
         N('Foreman Hask', 'Bury that survey reading and cut a quiet deal with us instead.'),
         N('Foreman Hask', "You'll have every dockhand in Saltmere packing the Playhouse to cheer your Gym match!"),
         CH(['Hand the survey to the Harbour Office.', 'Cut a quiet deal with the dockworkers.'],
            [[S('pf_choose(:ch1_tide_stone, :turned_in)'),
+             TURN('player', 'right'), SE('GUI storage pick up'),
              N('Scientist Orlo', 'Sensible choice. The Directorate appreciates lawful reporting. Here—the Harbour Office spare key.'),
              S('pbReceiveItem(:SALTMEREHARBOURKEY)'),
+             TURN(HAS, 'left'), {'wait': 14}, TURN(HAS, 'right'), TURN('player', 'left'),
              N('Foreman Hask', "...Should've known better than to trust a shiny badge clip."),
-             N('Foreman Hask', "Don't expect the docks to clap when you step on Dorian's stage, kid.")],
+             N('Foreman Hask', "Don't expect the docks to clap when you step on Dorian's stage, kid."),
+             MV(HAS, out_l), MV(ORL, out_r)],
             [S('pf_choose(:ch1_tide_stone, :deal)'),
+             TURN('player', 'right'), MV(ORL, [{'jump': [0, 0]}]),
              N('Scientist Orlo', "You're obstructing a Directorate ecological log! ...Fine. I'll file the site as empty rock."),
+             MV(ORL, out_r), TURN('player', 'left'), MV(HAS, [{'jump': [0, 0]}, {'jump': [0, 0]}]),
              N('Foreman Hask', "Ha! Now THAT'S a trainer with eyes in their head!"),
-             N('Foreman Hask', 'Keep that quiet stone between us, kid—and save us front-row seats at the Playhouse!')]], cancel=0),
+             N('Foreman Hask', 'Keep that quiet stone between us, kid—and save us front-row seats at the Playhouse!'),
+             MV(HAS, out_l)]], cancel=0),
         SETV(8)],
         ['A sea-worn pillar of pale blue stone. Quiet, and the pools around it are full.'])]               # filler
     # sight trainers: Essentials sees a trainer by "Trainer(N)" in the event's name; "RB " first for 053
@@ -512,7 +535,8 @@ def cave():
     return (trainers
             + [ev('RB Tide Stone', (18, 5), page(stone)),
                ev('RB Hask (stone)', (17, 9), page([]), page([], 'trainer_SAILOR', 'up', cond=AT(7)), page(HIDE, cond=AT(8))),
-               ev('RB Orlo (stone)', (19, 9), page([]), page([], 'trainer_SCIENTIST', 'up', cond=AT(7)), page(HIDE, cond=AT(8)))])
+               ev('RB Orlo (stone)', (19, 9), page([]), page([], 'trainer_SCIENTIST', 'up', cond=AT(7)), page(HIDE, cond=AT(8)))]
+            + [extra(n[3:], at, 'Followers/KRABBY', 'down', None, {'var': ['STORY_CHAPTER', 99]}, hidden=False, step=True, through=False) for n, at in zip(KRAB, ((14, 8), (21, 7), (22, 8)))])
 
 
 # ---- 147: Old Town, the Playhouse door and the Travelling Octave #1 -------------------------------------------------------

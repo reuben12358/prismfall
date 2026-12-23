@@ -1183,6 +1183,14 @@ events:
     - if: $game_variables[153] < 4
       then:
       - {wait: 10}
+      - move:
+          who: player
+          route: [turn_right]
+          wait: true
+      - move:
+          who: RB Roman
+          route: [turn_left]
+          wait: true
       - '\pf[ROMAN,deadpan]Roman: Four rookies and a Gym Leader, and two thieves still walked out with what they came for.'
       - 'Roman: Don''t look at me like that. I''m not blaming you for being weak—you''re four badges in.'
       - '\pf[ROMAN,neutral]Roman: I''m blaming whoever told your friend inside that enthusiasm beats preparation.'
@@ -1192,33 +1200,195 @@ events:
           who: RB Roman
           route:
           - through_on
-          - left
-          - left
-          - left
-          - left
-          - left
+          - down 2
+          - left 11
           - {opacity: 0}
           wait: true
+      - move:
+          who: player
+          route: [turn_left]
+          wait: true
       - {se: Fly}
-      - {wait: 20}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(4, 5, 40) : $game_screen.start_shake(4, 5, 40)'}
+      - {wait: 26}
+      - move:
+          who: RB Onlooker 1
+          route:
+          - through_on
+          - wait 0
+          - {speed: 4}
+          - left 5
+          - turn_left
+          wait: false
+      - move:
+          who: RB Onlooker 2
+          route:
+          - through_on
+          - wait 4
+          - {speed: 4}
+          - left 5
+          - turn_left
+          wait: false
+      - move:
+          who: RB Onlooker 3
+          route:
+          - through_on
+          - wait 8
+          - {speed: 4}
+          - left 5
+          - turn_left
+          wait: false
+      - move:
+          who: RB Onlooker 4
+          route:
+          - through_on
+          - wait 12
+          - {speed: 4}
+          - left 5
+          - turn_left
+          wait: false
+      - move:
+          who: RB Tessa (morning)
+          route: [right, turn_left]
+          wait: true
+      - move:
+          who: RB Relief hand 1
+          route:
+          - through_on
+          - {opacity: 255}
+          - right 2
+          - turn_right
+          wait: false
+      - move:
+          who: RB Relief hand 2
+          route:
+          - through_on
+          - {opacity: 255}
+          - right 3
+          - turn_right
+          wait: false
+      - move:
+          who: RB Ilana (morning)
+          route:
+          - through_on
+          - wait 26
+          - {opacity: 255}
+          - right 3
+          - turn_right
+          wait: false
+      - move:
+          who: RB Milotic (morning)
+          route:
+          - through_on
+          - wait 34
+          - {opacity: 255}
+          - right 2
+          - down
+          - right
+          - turn_right
+          wait: false
       - move:
           who: RB Orin (airship)
           route:
+          - through_on
           - {opacity: 255}
+          - right 5
+          - turn_right
           wait: true
+      - {waitmove: true}
+      - {se: GUI storage put down}
+      - move:
+          who: RB Relief crate
+          route:
+          - {opacity: 255}
+          wait: false
+      - move:
+          who: RB Relief lamp 1
+          route:
+          - {opacity: 255}
+          wait: false
+      - move:
+          who: RB Relief lamp 2
+          route:
+          - {opacity: 255}
+          wait: false
+      - {wait: 8}
       - '\pf[ORIN,neutral]Orin: Warden Rook. Citizens of Lumen. Our generators are wired to every clinic and housing block.'
       - 'Orin: Last night proves one hard truth: Velmora''s old sanctuaries can no longer sit unguarded.'
       - 'Orin: Tomorrow I am asking Crownhaven''s Council to charter an Emergency Safety Mandate.'
       - 'Orin: No city in Velmora should ever wake up in the dark again.'
+      - {se: Switch}
+      - move:
+          who: RB Relief lamp 1
+          route: [turn_right, wait 3, turn_up]
+          wait: false
+      - move:
+          who: RB Relief lamp 2
+          route: [turn_right, wait 3, turn_up]
+          wait: false
+      - {script: 'defined?(pfm_flash) ? pfm_flash(255, 230, 160, 16, 130) : $game_screen.start_flash(Color.new(255, 230, 160, 130), 16)'}
+      - {wait: 8}
+      - {se: Crowd cheer}
+      - move:
+          who: RB Onlooker 1
+          route:
+          - wait 0
+          - jump: [0, 0]
+          - wait 3
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Onlooker 2
+          route:
+          - wait 2
+          - jump: [0, 0]
+          - wait 3
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Onlooker 3
+          route:
+          - wait 4
+          - jump: [0, 0]
+          - wait 3
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Onlooker 4
+          route:
+          - wait 6
+          - jump: [0, 0]
+          - wait 3
+          - jump: [0, 0]
+          wait: false
+      - {waitmove: true}
+      - move:
+          who: RB Mila (morning)
+          route: [turn_left]
+          wait: true
       - '\pf[MILA,neutral]Mila: ...Well. At least somebody in Crownhaven actually showed up with real lamps instead of letters.'
       - if: pf_chose?(:tessa_ch2, :ledger)
-        then: ['\pf[TESSA,shocked]Tessa: ...\PN. Look at the crate beside his boot.', 'Tessa: Same Directorate wax crest. Same ink stamp as the resonance cages in
-            Gossamer Wood.', '\pf[TESSA,serious]Tessa: The man handing out emergency lamps is the exact man who paid to steal the Zap Plate.']
+        then:
+        - move:
+            who: RB Tessa (morning)
+            route: [turn_right, wait 6, turn_left]
+            wait: true
+        - '\pf[TESSA,shocked]Tessa: ...\PN. Look at the crate beside his boot.'
+        - 'Tessa: Same Directorate wax crest. Same ink stamp as the resonance cages in Gossamer Wood.'
+        - '\pf[TESSA,serious]Tessa: The man handing out emergency lamps is the exact man who paid to steal the Zap Plate.'
         else:
         - {se: Cries/MILOTIC}
         - '\pf[TESSA,shocked]Tessa: ...\PN. Don''t move. Look at the ramp.'
         - 'Tessa: That Milotic—that''s the exact Pokémon that threw up the mist in Gossamer Wood when Vex ambushed me.'
         - '\pf[TESSA,serious]Tessa: The woman who tore Reid apart last night just stepped off Director Orin Vey''s relief ship.'
+      - move:
+          who: RB Tessa (morning)
+          route: [turn_right]
+          wait: true
+      - move:
+          who: player
+          route: [turn_left]
+          wait: true
       - '\pf[TESSA,serious]Tessa: Say nothing out loud—half this square is cheering for him right now.'
       - 'Tessa: Nobody''s going to believe four rookies without proof that holds up in Crownhaven.'
       - '\pf[TESSA,neutral]Tessa: Next road west leads to Duneholt. Somebody there has to know what a Plate''s for.'
@@ -1258,7 +1428,7 @@ events:
   story: reboot_ch4
 - type: event
   name: RB Orin (airship)
-  at: [24, 48]
+  at: [17, 47]
   pages:
   - commands: []
     trigger: action
@@ -1267,7 +1437,8 @@ events:
     - {comment: 'Condition: map_flag(:rb_ch4_reid_bench)'}
     trigger: action
     move: fixed
-    graphic: {sprite: ORIN, dir: up, opacity: 0}
+    graphic: {sprite: ORIN, dir: right, opacity: 0}
+    through: true
   - commands: []
     trigger: action
     move: fixed
@@ -1611,3 +1782,235 @@ events:
     move: fixed
     cond: {self: A}
   story: tipping_point
+- type: event
+  name: RB Ilana (morning)
+  at: [17, 47]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: map_flag(:rb_ch4_reid_bench)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: ILANA, dir: right, opacity: 0}
+    cond:
+      var: [RB_CH4_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH4_STEP, 4]
+  story: reboot_ch4
+- type: event
+  name: RB Milotic (morning)
+  at: [17, 47]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: map_flag(:rb_ch4_reid_bench)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/MILOTIC, dir: right, opacity: 0}
+    cond:
+      var: [RB_CH4_STEP, 3]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH4_STEP, 4]
+  story: reboot_ch4
+- type: event
+  name: RB Relief crate
+  at: [22, 48]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: map_flag(:rb_ch4_reid_bench)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_road_crate, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH4_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH4_STEP, 4]
+  story: reboot_ch4
+- type: event
+  name: RB Relief lamp 1
+  at: [21, 46]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: map_flag(:rb_ch4_reid_bench)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_suncourt_lamp, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH4_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH4_STEP, 4]
+  story: reboot_ch4
+- type: event
+  name: RB Relief lamp 2
+  at: [23, 48]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: map_flag(:rb_ch4_reid_bench)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_suncourt_lamp, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH4_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH4_STEP, 4]
+  story: reboot_ch4
+- type: event
+  name: RB Relief hand 1
+  at: [17, 46]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: map_flag(:rb_ch4_reid_bench)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_MERIDIAN_AGENT_M, dir: right, opacity: 0}
+    cond:
+      var: [RB_CH4_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH4_STEP, 4]
+  story: reboot_ch4
+- type: event
+  name: RB Relief hand 2
+  at: [17, 46]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: map_flag(:rb_ch4_reid_bench)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_MERIDIAN_AGENT_F, dir: right, opacity: 0}
+    cond:
+      var: [RB_CH4_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH4_STEP, 4]
+  story: reboot_ch4
+- type: event
+  name: RB Onlooker 1
+  at: [34, 47]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: map_flag(:rb_ch4_reid_bench)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 04, dir: left}
+    cond:
+      var: [RB_CH4_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH4_STEP, 4]
+  story: reboot_ch4
+- type: event
+  name: RB Onlooker 2
+  at: [34, 48]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: map_flag(:rb_ch4_reid_bench)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 11, dir: left}
+    cond:
+      var: [RB_CH4_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH4_STEP, 4]
+  story: reboot_ch4
+- type: event
+  name: RB Onlooker 3
+  at: [35, 46]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: map_flag(:rb_ch4_reid_bench)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 09, dir: left}
+    cond:
+      var: [RB_CH4_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH4_STEP, 4]
+  story: reboot_ch4
+- type: event
+  name: RB Onlooker 4
+  at: [35, 48]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: map_flag(:rb_ch4_reid_bench)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 19, dir: left}
+    cond:
+      var: [RB_CH4_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH4_STEP, 4]
+  story: reboot_ch4

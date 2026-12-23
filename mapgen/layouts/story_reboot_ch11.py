@@ -92,33 +92,54 @@ def windcutter():
 
 
 # ---- 320: Skyreach Mast Ward — Odessa & Roman Joint-Slay Beat + Cut to Mila POV (Scene 11.2) -----------------------
+# The skiffs are loading behind you; Odessa is on the gym steps with Roman next to her. The two marshals come up from both sides
+# of the terrace, and leave faster.
+ODE, MIL_E, ROM_E, MAR_A, MAR_B = 'RB Odessa (Evac)', 'RB Mila (Evac)', 'RB Roman (Evac)', 'RB Air-Marshal A', 'RB Air-Marshal B'
+KILO, WEAV, LEAVING = 'RB Kilowattrel (Evac)', 'RB Weavile (Evac)', ['RB Passenger %d (Evac)' % i for i in (1, 2, 3)]
+
+
 def skyreach_mast():
     evac = [IF('$game_variables[160] == 1 && !pf_interlude?', [
+        *WALK(20, 13, 'up', first='x'), SE('Ferry Foghorn'), *[MV(n, ['through_on', 'wait %d' % (7 * i), {'speed': 4}, 'left 11', {'opacity': 0}], wait=False) for i, n in enumerate(LEAVING)],
+        TURN(ODE, 'left'), {'wait': 14}, TURN(ODE, 'down'),
         P('ODESSA', 'happy', "Welcome to Skyreach, \\PN! Watch your boots—Mandate warrants are blowing up the Tetherline like gulls."),
         P('ODESSA', 'serious', "I'm scrambling civilian skiffs off the lower decks before Crownhaven tries to lock my gantries."),
+        BUBBLE(MIL_E, 3), {'wait': 10}, MV(MIL_E, ['dir_fix_on', 'left', 'dir_fix_off', 'turn_right']), TURN(ROM_E, 'left'),
         P('MILA', 'shocked', "Wait—ROMAN?! What on earth are YOU doing standing beside Warden Odessa?!"),
         P('ROMAN', 'deadpan', "Relax, Frostwick. I'm not here for a reunion hug. I just prefer my skyways un-drowned."),
         P('ODESSA', 'happy', "Easy, kid. He talks like a cranky tax auditor, but he cleared three civilian piers before breakfast."),
+        SE('Player jump'), MV(MAR_A, ['through_on', {'opacity': 255}, {'speed': 4}, 'right 3', 'up'], wait=False), MV(MAR_B, ['through_on', {'opacity': 255}, {'speed': 4}, 'left 4', 'up']),
+        TURN('player', 'down'), *[TURN(n, 'down', wait=False) for n in (ODE, MIL_E, ROM_E)],
         N('Air-Marshal Vance', "HALT, CITIZENS! Directorate Flight Authority! Step clear of the Gym terrace immediately!"),
+        MV(MAR_B, [{'jump': [0, 0]}]),
         N('Air-Marshal Cragg', "You're looking at top graduates of Crownhaven's Sky-Guard! Sixty combined flight hours of elite—"),
         P('ODESSA', 'deadpan', "Sixty hours combined? Cute. That's almost a slow Tuesday up here."),
         P('ROMAN', 'deadpan', "Thirty each. Assuming neither of them got airsick on the Tetherline lift."),
+        MV(MAR_A, [{'jump': [0, 0]}, {'jump': [0, 0]}]),
         N('Air-Marshal Vance', "How DARE—we have regulation brass megaphones AND stamped impound warrants! Stand down or—"),
+        TURN(ODE, 'right'), TURN(ROM_E, 'left'),
         P('ODESSA', 'smug', "Left collar or right collar, city boy?"),
         P('ROMAN', 'smug', "I'll take the one waving the clipboard. You take the louder one."),
-        SE('Fly'), SE('Cries/KILOWATTREL'), {'wait': 10},
-        SE('Cries/WEAVILE'), {'wait': 12},
+        TURN(ODE, 'down', wait=False), TURN(ROM_E, 'down'), TURN('player', 'down'),
+        SE('Fly'), SE('Cries/KILOWATTREL'), MV(KILO, ['through_on', {'opacity': 255}, {'speed': 6}, 'right 10', {'opacity': 0}], wait=False), {'wait': 6},
+        SE('Anim/gust'), SHAKE(4, 9, 14), MV(MAR_A, [{'jump': [-1, 1]}, 'turn_up']), {'wait': 6},
+        SE('Cries/WEAVILE'), MV(WEAV, ['through_on', {'opacity': 255}, {'speed': 6}, 'down', 'left', 'down 2', 'turn_up']), SE('Anim/Slash'), FLASH(255, 255, 255, 170, 6), MV(MAR_B, [{'jump': [1, 1]}, 'turn_up']), {'wait': 8},
         N('Air-Marshal Vance', "GAAH—MY HAT! MY WARRANT—IT'S BLOWING STRAIGHT INTO ISENMAR!!"),
         N('Air-Marshal Cragg', "WAIT—MY MEGAPHONE'S IN TWO HALVES! TACTICAL DESCENT—RETREAT!!"),
-        MV('RB Air-Marshal A', ['through_on', 'down', 'down', 'left', 'down', {'opacity': 0}], wait=False),
-        MV('RB Air-Marshal B', ['through_on', 'down', 'down', 'right', 'down', {'opacity': 0}]),
+        MV(MAR_A, ['through_on', {'speed': 5}, 'left 4', 'down 4', {'opacity': 0}], wait=False), MV(MAR_B, ['through_on', {'speed': 5}, 'down 3', 'left 6', 'down', {'opacity': 0}], wait=False),
+        MV(WEAV, ['up 2', 'right', 'up', {'opacity': 0}]), {'waitmove': True}, TURN('player', 'up'), TURN(ODE, 'right', wait=False), TURN(ROM_E, 'left'),
         P('ODESSA', 'happy', "Crisp tailwind, clean clip. Ten out of ten form."),
+        TURN(ROM_E, 'face_player'),
         P('ROMAN', 'deadpan', "Sloppy dismount from the loud one. Seven out of ten. Do try to keep up, \\PN."),
         P('MILA', 'shocked', "...Did you two just bounce two Mandate Marshals off the terrace without breaking stride?!"),
+        TURN(ROM_E, 'left'), TURN(MIL_E, 'right'),
         P('ROMAN', 'smug', "Don't look so impressed, Frostwick. I'll keep the lower skybridge quiet—you have a spire to climb."),
+        MV(ROM_E, ['through_on', 'down', 'right 5', {'opacity': 0}], wait=False), MV(MIL_E, ['right']), TURN(ODE, 'left'),
         P('MILA', 'serious', "Warden Odessa, give me Stormwatch Spire! I'll broadcast Tessa's proof to all seven kingdoms while \\PN fights you!"),
+        SE('Player jump'), MV(MIL_E, [{'jump': [0, 0]}]), SE('GUI storage pick up'),
         P('ODESSA', 'happy', "Bold kid. Catch my master roof key—and watch your tail, Vex's crew was sniffing around the Skybridge lift!"),
         P('MILA', 'angry', "Vex can eat a Blizzard if he touches my relay! Hold the deck, \\PN—I'm going up!"),
+        MV(MIL_E, ['through_on', {'speed': 5}, 'down', 'left 5', 'down 3', {'opacity': 0}]),
     ] + BLACK + [
         S('pfm_card(:PF_RB_MILA_CARD, "SIDE STORY — STORMWATCH SPIRE", "MILA")'),
         S('pf_interlude_start(8)'),
@@ -128,8 +149,9 @@ def skyreach_mast():
         ev('RB Odessa (Evac)', (20, 12), page([]), page(evac, 'ODESSA', 'down', cond=AT(1)), page(HIDE, cond=AT(2))),
         ev('RB Mila (Evac)', (19, 12), page([]), page(evac, 'MILA', 'right', cond=AT(1)), page(HIDE, cond=AT(2))),
         ev('RB Roman (Evac)', (21, 12), page([]), page(evac, 'ROMAN', 'left', cond=AT(1)), page(HIDE, cond=AT(2))),
-        ev('RB Air-Marshal A', (19, 14), page([]), page(evac, 'NPC 20', 'up', cond=AT(1)), page(HIDE, cond=AT(2))),
-        ev('RB Air-Marshal B', (21, 14), page([]), page(evac, 'NPC 21', 'up', cond=AT(1)), page(HIDE, cond=AT(2))),
+        extra(MAR_A[3:], (16, 15), 'trainer_MERIDIAN_AGENT_M', 'right', AT(1), AT(2)), extra(MAR_B[3:], (25, 15), 'trainer_MERIDIAN_AGENT_F', 'left', AT(1), AT(2)),
+        extra(KILO[3:], (13, 14), 'Followers/KILOWATTREL', 'right', AT(1), AT(2), step=True), extra(WEAV[3:], (22, 12), 'Followers/WEAVILE', 'down', AT(1), AT(2), step=True),
+        *[extra(n[3:], at, sp, 'left', AT(1), AT(2), hidden=False) for n, at, sp in zip(LEAVING, ((23, 15), (25, 14), (25, 15)), ('NPC 04', 'NPC 25', 'trainer_TWINS'))],
         ev('RB Gym door slate', (20, 13),
            page(evac, cond=AT(1), trigger='touch', through=True),
            page([], cond=AT(2), through=True)),
@@ -152,21 +174,27 @@ def spire_1f():
 
 
 # ---- 746: Stormwatch Spire Roof — Mila vs Vex at Switchboard (Scene 11.3) ------------------------------------------
+VEX_S, LIE, FRO = 'RB Vex (Spire)', 'RB Liepard (Spire)', 'RB Frosmoth (Spire)'
+
+
 def spire_roof():
     scene = [IF('pf_interlude?(8) && $game_variables[160] == 1', [
+        *WALK(17, 22, 'up', first='x'), SE('Anim/metal'), SHAKE(2, 9, 8), {'wait': 10}, SE('Anim/metal'), SHAKE(2, 9, 8), {'wait': 8}, SE('Cries/LIEPARD'), TURN(LIE, 'down'), {'wait': 8}, TURN(VEX_S, 'down'),
         P('VEX', 'smug', "Well, well—the frost-kid from the ridge! All by yourself without your shiny circuit escort?"),
         P('VEX', 'smug', "Figured I'd clamp a siphon onto Skyreach's Sky Plate relay while Odessa's busy playing ferry captain!"),
+        MV('player', [{'jump': [0, 0]}]),
         P('MILA', 'angry', "Get your greasy hands off that switchboard, Vex! I didn't hike out of a whiteout to watch you mute seven kingdoms!"),
         P('MILA', 'serious', "Crownhaven treated Frostwick like a footnote my whole life. Tonight EVERY receiver in Velmora hears the truth!"),
         P('VEX', 'angry', "Big mouth for a kid standing on an icy roof! Fine—let's see if your frost holds up in a stormfront!"),
         IF('setBattleRule("field", :STORMFRONT); setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 4)', [], []),
-        SE('Anim/Blizzard'), {'wait': 16},
+        SE('Cries/FROSMOTH'), MV(FRO, ['through_on', {'opacity': 255}, {'jump': [0, -1]}, 'turn_right']),
+        SE('Anim/Blizzard'), FLASH(190, 225, 255, 220, 16), SHAKE(4, 8, 24), MV(VEX_S, ['dir_fix_on', {'jump': [1, 0]}, 'dir_fix_off', 'turn_down'], wait=False), MV(LIE, [{'speed': 5}, 'through_on', 'right 2', {'opacity': 0}]), {'wait': 12},
         P('MILA', 'angry', "Frosmoth—BLIZZARD right onto the siphon clamp! Now flip Odessa's master relay!"),
         SE('Phone'), {'wait': 10},
         N('Broadcast Relay', "Tessa's Ossuary proofs surge live across every Velmora receiver—from Ferrow's docks to Ashkaar's forts!"),
         P('VEX', 'shocked', "Crazy frost-brat! You just froze my siphon clean through the housing!"),
         P('VEX', 'angry', "Laugh while you can! Orin's already hijacking the carrier wave—by midnight you're ALL wanted fugitives!"),
-        MV('RB Vex (Spire)', ['up', 'up', {'opacity': 0}]),
+        MV(VEX_S, ['through_on', {'speed': 5}, 'right', 'down', 'right 5', {'opacity': 0}]),
     ] + BLACK + [
         S('pf_interlude_end'),
         SETV(2),
@@ -180,7 +208,8 @@ def spire_roof():
     for e in t:
         e['pages'].append(page([], cond=AT(2), through=True))
     return [
-        ev('RB Vex (Spire)', (17, 20), page([]), page(scene, 'VEX', 'down', cond=INTER8), page(HIDE, cond=AT(2))),
+        ev(VEX_S, (17, 20), page([]), page(scene, 'VEX', 'up', cond=INTER8), page(HIDE, cond=AT(2))),
+        extra(LIE[3:], (18, 20), 'Followers/LIEPARD', 'up', INTER8, AT(2), hidden=False, step=True), extra(FRO[3:], (16, 23), 'Followers/FROSMOTH', 'up', INTER8, AT(2), step=True),
     ] + t
 
 

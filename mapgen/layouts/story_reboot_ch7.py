@@ -20,7 +20,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import storylayer as SL
 from story_reboot_ch1 import P, N, S, IF, CH, MV, SE, HIDE, BACK, page, ev, strips, NAMES
-from story_reboot_ch13 import SHAKE, FLASH, BUBBLE, TURN, WALK, extra      # the stage business
+from story_reboot_ch13 import SHAKE, FLASH, SHOW, GONE, BUBBLE, TURN, WALK, extra      # the stage business
 
 TAG = 'reboot_ch7'
 STEP = 'RB_CH7_STEP'
@@ -102,6 +102,10 @@ def cindervault():
 
 
 # ---- 660: The Ashmarch — Playable POV #2 REID (Loadout 7, Scene 7.2) -----------------------------------------------
+DARO_A, ILA_A, GARD, STOUT = 'RB Daro (Ashmarch)', 'RB Ilana (Ashmarch)', 'RB Gardevoir (Ashmarch)', "RB Reid's Stoutland (Ashmarch)"
+CREW, RIDGE = ['RB Radical %d (Ashmarch)' % i for i in (1, 2)], ['RB Radical %d (Ashmarch)' % i for i in (3, 4, 5, 6)]
+
+
 def ashmarch():
     reid_start = FADEIN + [
         P('REID', 'sad', "Six to zero in Lumen. Didn't even scratch Ilana's lead. And Mina saw every second of it."),
@@ -111,12 +115,13 @@ def ashmarch():
         {'selfswitch': ['A', True]},
     ]
     refuse_branch = [
+        MV('player', ['dir_fix_on', 'right', 'dir_fix_off']),
         P('REID', 'sad', "...No. I'm not trading my friends for a clean coat."),
         P('REID', 'serious', "Whatever's broken in Lumen, I'll fix it without selling out \\PN."),
         P('ILANA', 'neutral', "Admirable. And exhausting."),
         P('ILANA', 'happy', "Nobody asked you to betray anyone tonight, Reid. Just remember who actually showed up on this road."),
         N('Ilana', "When tin badges stop feeling like enough, you know which frequency to call."),
-        MV('RB Ilana (Ashmarch)', ['up', 'up', {'opacity': 0}]),
+        MV(GARD, ['through_on', 'wait 6', 'turn_up', 'up 3', {'opacity': 0}], wait=False), MV(ILA_A, ['through_on', 'up 5', {'opacity': 0}]), {'wait': 14}, SE('Cries/STOUTLAND'), MV(STOUT, ['turn_right']), TURN('player', 'down'),
         P('REID', 'sad', "...Shut up. I don't need her. I don't need ANY of them..."),
     ] + BLACK + [
         S('pf_interlude_end'),
@@ -134,22 +139,27 @@ def ashmarch():
     ]
 
     ambush = [IF('pf_interlude?(7) && $game_variables[156] == 1', [
+        *WALK(58, 35, 'left', first='y'), SE('Player bump'), *[TURN(n, 'face_player', wait=False) for n in CREW], MV(DARO_A, [{'jump': [0, 0]}, 'turn_right']),
         P('DARO', 'smug', "Well, look who wandered off the leash! Didn't you fold in Lumen, red-scarf?"),
         N('Daro', "Heard some grey-coat kid flattened you on Sunbleach Flats too. Looking for a third beating?"),
         P('REID', 'angry', "Keep my name out of your mouth and send 'em out!"),
         IF('setBattleRule("field", :VOLCANIC); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)', [], []),
+        SE('Cries/STOUTLAND'), MV(STOUT, [{'opacity': 255}, 'dir_fix_on', 'right', 'dir_fix_off', 'turn_left']), {'wait': 6}, SE('Player jump'),
+        *[MV(n, ['through_on', 'wait %d' % (5 * i), {'opacity': 255}, {'jump': [0, 2]}, 'turn_down'], wait=False) for i, n in enumerate(RIDGE)], {'waitmove': True}, TURN('player', 'up'),
         P('REID', 'panic', "Wait—there's six more on the ridge?! Stoutland—hold on—don't drop now—!"),
-        SE('Anim/Psychic'), {'wait': 16},
-        MV('RB Ilana (Ashmarch)', [{'opacity': 255}, 'down', 'down']),
+        SE('Anim/Psychic'), FLASH(210, 120, 230, 190, 14), SHAKE(3, 9, 16), *[MV(n, ['dir_fix_on', {'jump': [0, -1]}, 'dir_fix_off'], wait=False) for n in RIDGE + CREW], {'wait': 10},
+        SE('Cries/GARDEVOIR'), SHOW(GARD, wait=False), MV(ILA_A, ['through_on', {'opacity': 255}, 'down 2', 'turn_left']),
         P('ILANA', 'neutral', "Step back. Your quarrel is not with a circuit runner."),
         P('DARO', 'angry', "Directorate fixer?! Tch—pull back, boys! We're not tangling with her Gardevoir in open ash!"),
-        MV('RB Daro (Ashmarch)', ['up', 'up', 'left', {'opacity': 0}]),
+        *[MV(n, ['through_on', 'wait %d' % (2 * i), {'speed': 5}, 'up 4', {'opacity': 0}], wait=False) for i, n in enumerate(CREW + RIDGE)], MV(DARO_A, ['through_on', {'speed': 5}, 'left 2', 'up 5', {'opacity': 0}]), TURN(ILA_A, 'face_player'), TURN('player', 'left'),
         P('REID', 'angry', "...I didn't ask for your help! You're the one who wrecked my team in Lumen—in front of my sister!"),
         P('ILANA', 'neutral', "I didn't wreck your team, Reid. I showed you the gap between enthusiasm and preparation."),
         N('Ilana', "And just now you stood down six armed radicals with an exhausted team without taking a step back."),
+        TURN('player', 'right'), {'wait': 10},
         P('ILANA', 'happy', "Look at the road behind you. Crownhaven already picked \\PN as its favorite story."),
         N('Ilana', "Roman barely remembers your name. Meanwhile Mina's block in Lumen still flickers dark every midnight."),
         P('ILANA', 'neutral', "The Wardens hand out speeches and tin badges. Director Orin hands out power—and I deliver results."),
+        MV(ILA_A, ['down', 'turn_right']), TURN('player', 'left'), {'wait': 6},                                                  # near enough to take it
         P('ILANA', 'happy', "Stop being \\PN's warm-up act, Reid. Take my hand, and come work where results actually matter."),
         CH(["Refuse Ilana — walk back to Cindervault alone",
             "Take Ilana's hand on the spot"],
@@ -167,6 +177,9 @@ def ashmarch():
            page(HIDE, cond={'self': 'A'})),
         ev('RB Daro (Ashmarch)', (56, 35), page([]), page(ambush, 'DARO', 'right', cond=inter7), page(HIDE, cond=AT(2))),
         ev('RB Ilana (Ashmarch)', (57, 32), page([]), page([], 'ILANA', 'down', cond=inter7, opacity=0), page(HIDE, cond=AT(2))),
+        extra(GARD[3:], (58, 32), 'Followers/GARDEVOIR', 'down', inter7, AT(2), step=True), extra(STOUT[3:], (57, 36), 'Followers/STOUTLAND', 'left', inter7, AT(2), step=True),
+        *[extra(n[3:], at, 'trainer_BLACKBELT', 'right', inter7, AT(2), hidden=False) for n, at in zip(CREW, ((56, 33), (56, 37)))],
+        *[extra(n[3:], at, sp, 'down', inter7, AT(2)) for n, at, sp in zip(RIDGE, ((54, 30), (56, 30), (60, 30), (62, 30)), ('trainer_BLACKBELT', 'trainer_BURGLAR', 'trainer_BLACKBELT', 'trainer_BURGLAR'))],
     ] + t
 
 

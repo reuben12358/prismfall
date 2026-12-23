@@ -20,6 +20,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import storylayer as SL
 from story_reboot_ch1 import P, N, S, IF, CH, MV, SE, HIDE, BACK, page, ev, strips, NAMES
+from story_reboot_ch13 import SHAKE, FLASH, GONE, BUBBLE, TURN, WALK, extra      # the stage business
 
 TAG = 'reboot_ch5'
 STEP = 'RB_CH5_STEP'
@@ -32,6 +33,9 @@ CH5 = {'var': ['STORY_CHAPTER', 5]}
 
 
 # ---- 613: Sunbleach Flats — Roman's Wall (Scene 5.1) ---------------------------------------------------------------
+ROM_W, WEA_W = 'RB Roman', 'RB Roman Weavile'
+
+
 def sunbleach():
     win = [
         P('ROMAN', 'serious', "...Hmph. You actually read the switch-ins instead of panicking."),
@@ -43,13 +47,13 @@ def sunbleach():
     lose = [
         P('ROMAN', 'smug', "Told you. Lumen wasn't a fluke—you're still half a step slow for the inner circuit."),
         N('Roman', "Here. Patch your roster up—I want a real match next time, not a charity sweep."),
-        SE('Heal'), {'heal': True},
+        MV(ROM_W, ['down']), SE('GUI storage pick up'), SE('Heal'), {'heal': True}, MV(ROM_W, ['up', 'turn_down']),
         P('ROMAN', 'neutral', "Go earn Badge Five off Sahar and figure out what your sixth slot is actually for."),
         N('Roman', "Next time we cross paths, I'm not pulling punches early."),
     ]
     scene = [IF('$game_variables[154] == 0', [
-        SE('Cries/WEAVILE'),
-        S('pfm_face("RB Roman", :player) rescue nil'),
+        *WALK(53, 5, 'up', first='x'), SE('Cries/WEAVILE'), MV(WEA_W, ['face_player', {'jump': [0, 0]}]), {'wait': 10},      # it sees you first; he takes his time
+        TURN(ROM_W, 'face_player'),
         P('ROMAN', 'smug', "Took you long enough. Even the sand-crabs crossed the Brass Road faster than you."),
         N('Roman', "Your red-scarf friend beat you to this ridge by twelve hours, by the way."),
         P('ROMAN', 'deadpan', "Marched into my six-on-six swinging like Lumen never happened. Didn't even take two of mine."),
@@ -59,10 +63,11 @@ def sunbleach():
              N('Roman', "Relax—I didn't hurt his team. I just refused to pretend enthusiasm beats math.")],
             [P('ROMAN', 'smug', "Ha. Now THAT'S an attitude I can actually respect. Saves us both five minutes of sermon.")]],
            cancel=0),
+        MV(WEA_W, ['through_on', 'down', 'left', 'turn_down']), SE('Cries/WEAVILE'),
         P('ROMAN', 'smug', "Let's see if you're made of sturdier brick than he is, \\PN. Full six. No excuses."),
         IF('setBattleRule("field", :DESERT); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 1)',
            win, lose),
-        MV('RB Roman', ['right', 'right', 'right', 'right', {'opacity': 0}]),
+        MV(WEA_W, ['through_on', {'speed': 4}, 'right', 'down 6', {'opacity': 0}], wait=False), MV(ROM_W, ['through_on', 'right', 'down 7', {'opacity': 0}]),       # past you, back the way you came
         SETV(1),
     ])]
     t = strips('RB Roman wall', [(x, 5) for x in range(51, 56)], CH5, scene)
@@ -76,23 +81,34 @@ def sunbleach():
 
 
 # ---- 207: Elector's Palace Mural Gallery — Dr. Solis & Tessa at Mural III (Scene 5.2) ------------------------------
+SOL_G, TES_G, TAG_G = 'RB Dr. Solis', 'RB Tessa (Mural)', 'RB Archive tag (Mural)'
+
+
 def mural_gallery():
     scene = [IF('$game_variables[154] == 1', [
+        *WALK(25, 7, 'up', first='x'), SE('Player bump'), MV(TES_G, ['right', {'jump': [0, 0]}]), {'wait': 6},                    # Solis doesn't look round yet
         P('TESSA', 'shocked', "Hold it right there! Those brass calipers—that's the Directorate's crest!"),
+        SE('GUI storage put down'), {'wait': 8}, TURN(SOL_G, 'down'),
         P('SOLIS', 'neutral', "Sharp eyes. Dr. Solis, Ecological Directorate—Field Archivist."),
         N('Dr. Solis', "And you two must be the persistent pair from Lumen's concourse."),
         P('SOLIS', 'happy', "Breathe, Miss Tessa. I am taking charcoal rubbings of sandstone, not prying it off the wall."),
         N('Dr. Solis', "Since you ran all the way up the stairs, do at least look at Mural Three."),
+        TURN(SOL_G, 'up'), TURN(TES_G, 'up'), {'wait': 16},
         P('SOLIS', 'neutral', "Eighteen facets—seventeen elemental Plates ringed around one blank keystone. The Jewel of Life."),
+        TURN(TES_G, 'right'),
         P('TESSA', 'angry', "Save the museum tour! Your people stole Lumen's Zap Plate and left half a million citizens in the dark!"),
+        TURN(SOL_G, 'down'),
         P('SOLIS', 'neutral', "We stabilized a dangerously overloaded municipal drain, child. There is a meaningful difference."),
         N('Dr. Solis', "A leaking dam rarely writes a thank-you letter to the engineer who pulls the sluice."),
         P('TESSA', 'deadpan', "Funny—engineers usually tell the town before they pocket the dam and sell them lamps the next morning."),
         P('SOLIS', 'happy', "Touché. You really should consider archival law after the Festival, Miss Tessa."),
+        SE('GUI storage pick up'), MV(SOL_G, ['through_on', 'right', 'turn_down']),
         P('SOLIS', 'neutral', "When Warden Sahar finishes testing your footing, tell her the canyon strata are already slipping."),
-        MV('RB Dr. Solis', ['right', 'right', 'right', 'right', {'opacity': 0}]),
+        MV(TAG_G, [{'opacity': 255}]), MV(SOL_G, ['down', 'right 5', {'opacity': 0}]), TURN(TES_G, 'face_player'), MV(TES_G, [{'jump': [0, 0]}]),
         P('TESSA', 'angry', "Unbelievable! She talks about robbing a city like she's shelving dusty notebooks!"),
+        {'wait': 8}, TURN(TES_G, 'right'), BUBBLE(TES_G, 3), {'wait': 14},
         P('TESSA', 'shocked', "...Wait a second. \\PN—look by the base of the plinth. She dropped a red-wax archive tag!"),
+        MV(TES_G, ['through_on', 'right', 'up']), SE('GUI storage pick up'), GONE(TAG_G), {'wait': 8}, TURN(TES_G, 'down'),
         N('Tessa', '"DIRECTORATE FIELD SURVEY — OSSUARY OF DUNES."'),
         P('TESSA', 'serious', "Look at the date stamp, \\PN. SIX MONTHS BEFORE LUMEN'S BLACKOUT."),
         N('Tessa', "Orin didn't improvise that relief airship—they've been charting every Plate since last autumn!"),
@@ -105,6 +121,7 @@ def mural_gallery():
     return [
         ev('RB Dr. Solis', (25, 5), page([]), page(scene, 'SOLIS', 'up', cond=AT(1)), page(HIDE, cond=AT(2))),
         ev('RB Tessa (Mural)', (23, 6), page([]), page(scene, 'TESSA', 'right', cond=AT(1)), page(HIDE, cond=AT(2))),
+        extra(TAG_G[3:], (25, 5), 'pf_letter_flutter', 'down', AT(1), AT(2)),
     ] + t
 
 
@@ -124,23 +141,32 @@ def duneholt():
 
 
 # ---- 625: Ossuary of Dunes Script Vault — Unown Frieze & Solis's Proof (Scene 5.3) ---------------------------------
+SOL_V, TES_V, FOLIO, UNOWN = 'RB Dr. Solis (Vault)', 'RB Tessa (Vault)', 'RB Survey folio (Vault)', ['RB Unown %d (Vault)' % i for i in (1, 2, 3, 4)]
+
+
 def script_vault():
     scene = [IF('$game_variables[154] == 3', [
+        *WALK(16, 12, 'up', first='x'), MV(TES_V, [{'speed': 5}, 'up', {'jump': [0, 0]}, 'turn_up']),
         P('TESSA', 'angry', "Nowhere left to smooth-talk, Dr. Solis! Six-month-old Directorate seals—right under Sahar's dunes!"),
         N('Tessa', "You've been mapping every buried Plate in Velmora since before the Festival even opened!"),
         P('SOLIS', 'neutral', "Correct. And if you quiet your pulse for five seconds, listen to the Unown around this frieze."),
+        TURN(SOL_V, 'up'), TURN(TES_V, 'up'), {'wait': 14}, SE('Cries/UNOWN'), *[MV(n, ['through_on', 'wait %d' % (5 * i), {'opacity': 90}, 'wait 3', {'opacity': 200}, {'jump': [0, 0]}], wait=False) for i, n in enumerate(UNOWN)],
+        {'waitmove': True}, {'wait': 20},
         N('Dr. Solis', "They are not greeting us, Miss Tessa. They are mourning a cracked foundation."),
+        SE('Anim/Earth1'), SHAKE(3, 6, 26), {'wait': 14}, TURN(SOL_V, 'down'),
         P('SOLIS', 'serious', "Velmora's seventeen buried Plates are fracturing faster than any proud Warden cares to admit."),
         N('Dr. Solis', "Leave them scattered under seven quarrelling towns, and the sea-caves, dunes, and glaciers fail in a decade."),
         P('SOLIS', 'neutral', "Rebind the Jewel at Crownhaven's Crucible, and Velmora endures—even if every Warden curses our name."),
+        MV(TES_V, [{'jump': [0, 0]}]),
         P('TESSA', 'shocked', "You can't rip the climate anchors out of seven living kingdoms and call it rescue!"),
         P('TESSA', 'angry', "If a glacier cracks or a marsh poisons tomorrow, do you just write the town off as a rounding error?!"),
         P('SOLIS', 'serious', "If we do nothing, all seven fall together—and nobody remains to grade our manners."),
+        SE('GUI storage put down'), MV(FOLIO, [{'opacity': 255}]), MV(SOL_V, ['through_on', 'right', 'turn_down']),
         P('SOLIS', 'neutral', "Walk the Leach Road south toward Mirefen, children. The blackout runoff is already poisoning the fen."),
         N('Dr. Solis', "Measure the water yourself. Then tell me the old ward-lines are still holding."),
-        SE('Anim/Teleport'),
-        MV('RB Dr. Solis (Vault)', [{'opacity': 0}]),
+        SE('Anim/Teleport'), FLASH(230, 230, 255, 170, 10), GONE(SOL_V), *[GONE(n, wait=False) for n in UNOWN], {'wait': 14},
         P('TESSA', 'shocked', "...She left her survey folio right on the stone! No—she didn't drop it."),
+        MV(TES_V, ['through_on', 'up', 'turn_right']), {'wait': 8}, MV(TES_V, ['right', 'turn_up']), SE('GUI storage pick up'), GONE(FOLIO), TURN(TES_V, 'down'),
         P('TESSA', 'serious', "She WANTED us to read the coordinates. That's what scares me, \\PN—she actually believes her own math."),
         N('Tessa', "If anyone in Velmora can catch a half-truth buried in soil readings, it's Juno."),
         P('TESSA', 'neutral', "She's sampling runoff on Wormwood Lea south of here. Let's bring this straight to Mirefen!"),
@@ -153,6 +179,9 @@ def script_vault():
     return [
         ev('RB Dr. Solis (Vault)', (16, 10), page([]), page(scene, 'SOLIS', 'down', cond=AT(3)), page(HIDE, cond=AT(4))),
         ev('RB Tessa (Vault)', (15, 13), page([]), page(scene, 'TESSA', 'up', cond=AT(3)), page(HIDE, cond=AT(4))),
+        extra(FOLIO[3:], (16, 10), 'pf_letter_flutter', 'down', AT(3), AT(4)),
+        # they hang over the frieze, two on each side of her. Read them (nobody in the scene does)
+        *[extra(n[3:], at, 'Followers/UNOWN_%d' % (ord(c) - 65), 'down', AT(3), AT(4), step=True) for n, at, c in zip(UNOWN, ((14, 9), (15, 9), (17, 9), (18, 9)), 'HOME')],
     ] + t
 
 

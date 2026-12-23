@@ -65,34 +65,186 @@ events:
       then:
       - move:
           who: RB Hask (stone)
-          route: [up]
-          wait: true
+          route: [through_on, up 3]
+          wait: false
       - move:
           who: RB Orlo (stone)
-          route: [up]
+          route: [through_on, up 3]
+          wait: true
+      - {wait: 6}
+      - {se: PC access}
+      - {wait: 14}
+      - move:
+          who: RB Orlo (stone)
+          route:
+          - jump: [0, 0]
           wait: true
       - 'Scientist Orlo: ...Flatline. Zero active output. Wait—the log stamps say this conduit went dormant forty years ago!'
+      - move:
+          who: RB Hask (stone)
+          route: [turn_right]
+          wait: true
       - 'Foreman Hask: Course it''s quiet! My grandfather watched the glow fade when I was in short trousers.'
       - 'Scientist Orlo: Impossible! Our Directorate models say coastal biomes collapse once a Plate relay dies—'
       - 'Foreman Hask: Open your eyes, clipboard! Look at the pools!'
+      - move:
+          who: RB Hask (stone)
+          route: [turn_down]
+          wait: true
+      - move:
+          who: RB Orlo (stone)
+          route: [turn_down]
+          wait: true
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
+      - {se: Cries/KRABBY}
+      - move:
+          who: RB Krabby 1 (stone)
+          route:
+          - wait 0
+          - jump: [0, 0]
+          - wait 3
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Krabby 2 (stone)
+          route:
+          - wait 4
+          - jump: [0, 0]
+          - wait 3
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Krabby 3 (stone)
+          route:
+          - wait 8
+          - jump: [0, 0]
+          - wait 3
+          - jump: [0, 0]
+          wait: false
+      - {wait: 16}
       - 'Foreman Hask: Kelp''s thick, Krabby are fat, reef''s thriving without a lick of ancient magic!'
+      - move:
+          who: RB Orlo (stone)
+          route: [turn_up]
+          wait: true
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {se: Anim/Earth1}
+      - {script: 'defined?(pfm_flash) ? pfm_flash(120, 190, 255, 24, 90) : $game_screen.start_flash(Color.new(120, 190, 255, 90), 24)'}
+      - {wait: 20}
       - 'Scientist Orlo: Still... the dormant frequency etching is intact.'
       - 'Scientist Orlo: It maps straight up the coast to Ebbmouth''s Splash Plate.'
+      - move:
+          who: RB Orlo (stone)
+          route: [turn_left]
+          wait: true
+      - move:
+          who: player
+          route: [turn_right]
+          wait: true
+      - {se: GUI storage put down}
       - 'Scientist Orlo: Hand this slate to the Harbour Office and I''ll sign over their dockmaster key.'
+      - move:
+          who: RB Hask (stone)
+          route: [turn_right]
+          wait: true
+      - move:
+          who: RB Hask (stone)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - move:
+          who: player
+          route: [turn_left]
+          wait: true
       - 'Foreman Hask: Don''t do it, kid. Hand that reading to Crownhaven''s clerks and they''ll dredge our cove by summer.'
       - 'Foreman Hask: Bury that survey reading and cut a quiet deal with us instead.'
       - 'Foreman Hask: You''ll have every dockhand in Saltmere packing the Playhouse to cheer your Gym match!'
       - choices: [Hand the survey to the Harbour Office., Cut a quiet deal with the dockworkers.]
         branches:
         - - {script: 'pf_choose(:ch1_tide_stone, :turned_in)'}
+          - move:
+              who: player
+              route: [turn_right]
+              wait: true
+          - {se: GUI storage pick up}
           - 'Scientist Orlo: Sensible choice. The Directorate appreciates lawful reporting. Here—the Harbour Office spare key.'
           - {script: 'pbReceiveItem(:SALTMEREHARBOURKEY)'}
+          - move:
+              who: RB Hask (stone)
+              route: [turn_left]
+              wait: true
+          - {wait: 14}
+          - move:
+              who: RB Hask (stone)
+              route: [turn_right]
+              wait: true
+          - move:
+              who: player
+              route: [turn_left]
+              wait: true
           - 'Foreman Hask: ...Should''ve known better than to trust a shiny badge clip.'
           - 'Foreman Hask: Don''t expect the docks to clap when you step on Dorian''s stage, kid.'
+          - move:
+              who: RB Hask (stone)
+              route:
+              - through_on
+              - down 6
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: RB Orlo (stone)
+              route:
+              - through_on
+              - down 3
+              - left
+              - down 3
+              - {opacity: 0}
+              wait: true
         - - {script: 'pf_choose(:ch1_tide_stone, :deal)'}
+          - move:
+              who: player
+              route: [turn_right]
+              wait: true
+          - move:
+              who: RB Orlo (stone)
+              route:
+              - jump: [0, 0]
+              wait: true
           - 'Scientist Orlo: You''re obstructing a Directorate ecological log! ...Fine. I''ll file the site as empty rock.'
+          - move:
+              who: RB Orlo (stone)
+              route:
+              - through_on
+              - down 3
+              - left
+              - down 3
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: player
+              route: [turn_left]
+              wait: true
+          - move:
+              who: RB Hask (stone)
+              route:
+              - jump: [0, 0]
+              - jump: [0, 0]
+              wait: true
           - 'Foreman Hask: Ha! Now THAT''S a trainer with eyes in their head!'
           - 'Foreman Hask: Keep that quiet stone between us, kid—and save us front-row seats at the Playhouse!'
+          - move:
+              who: RB Hask (stone)
+              route:
+              - through_on
+              - down 6
+              - {opacity: 0}
+              wait: true
         cancel: 0
       - var: [RB_CH1_STEP, 8]
       else: ['A sea-worn pillar of pale blue stone. Quiet, and the pools around it are full.']
@@ -198,3 +350,57 @@ events:
     cond:
       var: [STORY_CHAPTER, 1]
   story: optional_areas
+- type: event
+  name: RB Krabby 1 (stone)
+  at: [14, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/KRABBY, dir: down}
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 99]
+  story: reboot_ch1
+- type: event
+  name: RB Krabby 2 (stone)
+  at: [21, 7]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/KRABBY, dir: down}
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 99]
+  story: reboot_ch1
+- type: event
+  name: RB Krabby 3 (stone)
+  at: [22, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/KRABBY, dir: down}
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 99]
+  story: reboot_ch1
