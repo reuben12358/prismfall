@@ -1,0 +1,56 @@
+# Who you've become by Chapter 12 (Claude, 2026-12-23). A DRAFT, nothing built.
+
+Reuben, 2026-12-23: "you tell me what are the possible routes the player character is supposed to psychologically go down based on the
+decisions made by them in acts 1-2-3 until the point of no return / and then we can start building the endings based on that" / "review
+all the decisions being made in acts 1-2-3 to ensure that we are on the correct path".
+
+Read for it: every decision in `story_reboot_ch1` to `ch12`, Vex's five offers, the tallies (Core 052), and every later line that looks
+back at them. The endings in `ENDINGS_WRITTEN.md` are **on hold**: the endings get rebuilt from this.
+
+## Everybody starts in the same place
+A rookie who thinks the grown-ups have it handled. Orin is kind in Chapter 1 and hands out lamps in Chapter 4. Then it turns out he's
+the one who put the lights out. So the question under Acts I to III is: **once nobody's in charge that you can trust, what do you trust instead?**
+
+| | What you tell yourself | How you get there | What it keeps teaching you | What you're scared of | Gone too far | Your mirror |
+|---|---|---|---|---|---|---|
+| **1** | "I'll look after them." | hold the square, cover for Reid, hold the gates, save Frostwick | people thank you, and the big thing gets away | somebody getting hurt because you weren't there | you can't let anybody else carry anything | Reid |
+| **2** | "Somebody has to do the sums." | the vault, turn Reid in, the Rootdeep, stop Solis | you're right every time, and somebody's always left standing alone behind you | being the fool who was nice while it all burned | you're Orin | Orin |
+| **3** | "It isn't up to us." | the dockers, the strike, let Reid choose, Astrid | the people who live there know better than the people with stamps | turning into the one with the stamp | you won't decide, and somebody pays for that | Astrid |
+| **Ruin** | "What's one more?" | Vex's five offers | nothing happens when you do it | being seen | there's nothing you wouldn't take | Vex |
+
+Ruin isn't a fourth kind of person. It can happen to any of the three, and each has its own excuse: "after all I've done for them", "I'd
+use it better than they would", "nobody tells me what to do".
+
+## The decisions, one at a time
+| Decision | Really asking | Verdict |
+|---|---|---|
+| Ch1 the Tide Stone survey | do you trust the people in charge? | **Good.** Fair both ways, Tessa brings it up |
+| Ch2 the cages or the ledger | what's in front of you, or the proof? | **Broken.** You're playing Tessa, so it says nothing about you. And if she takes the ledger, the caged Pokémon are left there and nobody ever mentions them |
+| Ch4 the square or the vault | people, or the thing? | **Good scene,** but nobody mentions it after Chapter 4 |
+| Ch6 Mirefen | whose side are you on? | **Has a right answer.** The third road saves the Plate and pleases everyone |
+| Ch8 Reid on the bridge | your friend, or the truth? | **The best one we have.** But covering for him also saves Frostwick and the Plate in Chapter 10, so the game quietly says it was right |
+| Ch9 the siege | people, or the thing, again | **Nobody ever mentions it.** It only moves the Plate count |
+| Ch10 the border | whose side, again | Counts in the background (the Ch18 ceasefire). **No one ever brings it up** |
+| Ch10 Frostwick or Solis | people, or the thing, a third time | **Good,** but it's remembered once, in Chapter 19 |
+| Ch12 the throne | | **Asks you nothing** unless you're on Ruin. It's pull Harlan clear, or a game over |
+| Vex's five offers | what's one more? | **The best-built thing in the three Acts.** Small, tempting, and you meet the person it hurt |
+
+## What's wrong overall
+1. **The Plate count punishes kindness.** Eight Plates lost by the end of Act IV is a game over (Core 052, Ch16). Dockers, square, strike, honest
+   about Reid, gates, Frostwick is eight. Handing Orin's people everything they ask for and always picking the Plate is seven, and you live.
+   Of every combination, 72% of those that choose people all three times end in that game over, and 17% of those that never do
+   (`tools/audit/plate_ledger.py`; combinations, not real players).
+2. **The same question three times, the others barely.** "People or the thing" is Ch4, Ch9 and Ch10. Scored by belief, 1 wins 28% of histories, 2
+   wins 52% and 3 wins 6% (14% dead level). The third route hardly exists yet.
+3. **Not one of them is about a Pokémon.** The cages come closest, and that's Tessa's.
+4. **Chapters 3, 5, 7 and 11 have no story decision,** only Vex's offers in three of them.
+5. **"I'll do it myself" is always death:** the shaft (Ch4), the truss (Ch8), the ice (Ch10). Kept on purpose or not, the game has an opinion about going alone.
+   Worth using.
+
+## What I'd change (Claude the rules, Gemini the scenes)
+- **Ch2:** give it to you, and make it about them. Open the cages now and lose the proof, or take the proof and leave them there tonight.
+- **Ch6:** the third road costs something. **Ch8:** Reid's help covers Frostwick or the vault, not both. **Ch9:** picking the vault costs somebody something real.
+- **Ch10:** after the fight, Kyogre's lying there. What do you do with it?
+- **Ch12:** the throne asks everybody. Harlan's down, the Plate's loose and Zygarde's in pieces. You can only reach one. That's the moment you find out which of the three you are.
+- **Every decision** gets brought up at least twice later, once by somebody who thinks you were wrong.
+- **The Plate count** stops being a straight punishment for helping people.

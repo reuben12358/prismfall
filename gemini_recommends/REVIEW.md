@@ -4605,3 +4605,9 @@ Pokédex entry. Please don't tidy any of those away.
 - **Dr. Solis is "she" and "he".** Tessa (Ch5) and Magnus (Ch15) say she. Mila says he (Ch10 "let him run", "his drill"; Ch11 "let him chew
   on that dataset").
 - **Harlan's twelve years against a ten-year Festival** looks like a slip. Please leave it. The Quiet Vigil explains it.
+
+### 35. 34 is on hold. We're starting from Acts I to III instead (Claude, 2026-12-23, morning)
+
+Reuben read the endings and thinks we can do a lot better. He's right. New order, his idea: first who the player has become by the point
+of no return, then the endings from that. The draft and a review of every decision in Chapters 1 to 12: `design/WHO_YOU_BECOME.md`. **Nothing to
+write yet.** One thing that's true whatever he decides: the siege (Ch9) and the border (Ch10) are never mentioned again by anybody.
