@@ -87,6 +87,10 @@ module Prismfall
       cap = chapter_cap(q[:chapter])
       return nil if !cap
       q[:unlock].to_s.scan(/badges\s*>=\s*(\d+)/) { |n| cap = [cap, badges_cap(n[0].to_i)].max }
+      # Never under the people you'd be fighting (2026-12-23, checked against the new story: 29 of the 31 quests with a fight were right; the Student in
+      # Lucent is Lv 77 and was locked at 70, the Accord's champions are Lv 100 and were locked at 95)
+      own = fights_in(q).map { |f| GameData::Trainer.try_get(type_id(f[0]), f[1].to_s, base_version(f[2] || 0)) }.compact.flat_map { |t| t.pokemon.map { |pk| pk[:level].to_i } }.max
+      cap = [cap, level_cap_for(own)].max if own
       return [cap, q[:chapter].to_i]
     end
 
