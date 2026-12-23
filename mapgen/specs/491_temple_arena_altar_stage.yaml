@@ -1315,7 +1315,12 @@ events:
   name: 'Quest: The 18-Plate Convergence'
   at: [11, 8]
   pages:
-  - graphic: {sprite: NPC 14, dir: down}
+  - trigger: action
+    through: true
+    move: fixed
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: NPC 14, dir: down}
     trigger: action
     move: fixed
     commands:
@@ -1635,105 +1640,491 @@ events:
         then:
         - if: '!pfm?(:rb_ch20_ruin_f1)'
           then:
-          - 'Narration: Inside the empty amphitheater beneath the eclipse sky, five figures stand before the Crucible plinth.'
-          - 'Narration: Director Orin Vey stands shoulder-to-shoulder with Reid, Tessa, Mila, and Roman.'
+          - {script: "e = pfm_event(\"RB Tessa (Ruin plinth)\")\nif e\n  e.moveto(10, 9)\n  e.direction = 2\n  e.opacity = 255\nend"}
+          - {script: "e = pfm_event(\"RB Mila (Ruin plinth)\")\nif e\n  e.moveto(11, 9)\n  e.direction = 2\n  e.opacity = 255\nend"}
+          - {script: "e = pfm_event(\"RB Orin (Ruin plinth)\")\nif e\n  e.moveto(12, 9)\n  e.direction = 2\n  e.opacity = 255\nend"}
+          - {script: "e = pfm_event(\"RB Reid (Ruin plinth)\")\nif e\n  e.moveto(13, 9)\n  e.direction = 2\n  e.opacity = 255\nend"}
+          - {script: "e = pfm_event(\"RB Roman (Ruin plinth)\")\nif e\n  e.moveto(14, 9)\n  e.direction = 2\n  e.opacity = 255\nend"}
+          - {script: '# walk 12 13 up x
+
+              px, py, r = $game_player.x, $game_player.y, []
+
+              (px - 12).abs.times { r.push((px > 12) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+              (py - 13).abs.times { r.push((py > 13) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+          - {waitmove: true}
+          - {wait: 20}
           - '\pf[ORIN,serious]Director Orin: Funny how history rhymes, \PN. All five of us spent a year at each other''s throats...'
+          - move:
+              who: RB Orin (Ruin plinth)
+              route: [turn_left, wait 5, turn_right, wait 5, turn_down]
+              wait: true
           - '\pf[ORIN,angry]Director Orin: ...until you showed us what a real tyrant looks like.'
+          - move:
+              who: RB Reid (Ruin plinth)
+              route: [down]
+              wait: true
           - '\pf[REID,sad]Reid: I gave up everything chasing your shadow—and I''d still rather lose beside them than win like you!'
+          - move:
+              who: RB Tessa (Ruin plinth)
+              route: [down]
+              wait: true
           - '\pf[TESSA,angry]Tessa: You aren''t touching the Jewel! Not while one of us can still throw a Poké Ball!'
+          - move:
+              who: RB Mila (Ruin plinth)
+              route: [down]
+              wait: true
           - '\pf[MILA,serious]Mila: We started this circuit together—and we''re ending it together if that''s what it takes!'
+          - move:
+              who: RB Roman (Ruin plinth)
+              route: [down]
+              wait: true
           - '\pf[ROMAN,angry]Roman: Shut up and battle, \PN! Let''s finish this!'
+          - move:
+              who: RB Tessa (Ruin plinth)
+              route: [down, turn_down]
+              wait: false
+          - move:
+              who: RB Mila (Ruin plinth)
+              route: [down, turn_down]
+              wait: true
           - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_TESSA, "Tessa", 4, :RIVAL_MILA, "Mila", 4)
             then:
             - {script: 'pfm_set(:rb_ch20_ruin_f1)'}
+            - move:
+                who: RB Mila (Ruin plinth)
+                route: [dir_fix_on, up, dir_fix_off]
+                wait: false
+            - move:
+                who: RB Tessa (Ruin plinth)
+                route: [dir_fix_on, up, dir_fix_off, turn_right]
+                wait: true
             - '\pf[TESSA,sad]Tessa: ...Don''t let them past you, Reid...'
+            - move:
+                who: RB Tessa (Ruin plinth)
+                route:
+                - through_on
+                - {speed: 3}
+                - left
+                - up 3
+                - right 2
+                - turn_down
+                wait: true
+            - move:
+                who: RB Mila (Ruin plinth)
+                route:
+                - through_on
+                - {speed: 3}
+                - up 3
+                - turn_down
+                wait: true
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch20_ruin_f1) && !pfm?(:rb_ch20_ruin_f2)
           then:
-          - 'Narration: Roman steps in front of Tessa and Mila''s fallen line, coat torn, eyes burning cold.'
+          - {script: "e = pfm_event(\"RB Tessa (Ruin plinth)\")\nif e\n  e.moveto(11, 7)\n  e.direction = 2\n  e.opacity = 255\nend"}
+          - {script: "e = pfm_event(\"RB Mila (Ruin plinth)\")\nif e\n  e.moveto(10, 7)\n  e.direction = 2\n  e.opacity = 255\nend"}
+          - {script: "e = pfm_event(\"RB Orin (Ruin plinth)\")\nif e\n  e.moveto(12, 9)\n  e.direction = 2\n  e.opacity = 255\nend"}
+          - {script: "e = pfm_event(\"RB Reid (Ruin plinth)\")\nif e\n  e.moveto(13, 10)\n  e.direction = 2\n  e.opacity = 255\nend"}
+          - {script: "e = pfm_event(\"RB Roman (Ruin plinth)\")\nif e\n  e.moveto(14, 10)\n  e.direction = 2\n  e.opacity = 255\nend"}
+          - {script: '# walk 12 13 up x
+
+              px, py, r = $game_player.x, $game_player.y, []
+
+              (px - 12).abs.times { r.push((px > 12) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+              (py - 13).abs.times { r.push((py > 13) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+          - {waitmove: true}
+          - move:
+              who: RB Roman (Ruin plinth)
+              route: [through_on, left 2, down, turn_down]
+              wait: true
+          - {wait: 10}
           - '\pf[ROMAN,angry]Roman: Told you back in Lumen to bring six real Pokémon. Never thought I''d wish you hadn''t.'
+          - move:
+              who: RB Reid (Ruin plinth)
+              route: [down, turn_down]
+              wait: true
           - '\pf[REID,angry]Reid: One last push, Roman—shoulder to shoulder! For Ferrow''s Landing!'
           - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:RIVAL_REID, "Reid", 6, :RIVAL_ROMAN, "Roman", 6)
             then:
             - {script: 'pfm_set(:rb_ch20_ruin_f2)'}
+            - move:
+                who: RB Roman (Ruin plinth)
+                route: [dir_fix_on, left, dir_fix_off, turn_right]
+                wait: true
+            - move:
+                who: RB Reid (Ruin plinth)
+                route: [turn_right, wait 8]
+                wait: true
             - '\pf[REID,sad]Reid: ...Mina... I''m sorry...'
+            - move:
+                who: RB Roman (Ruin plinth)
+                route:
+                - through_on
+                - {speed: 3}
+                - left 2
+                - up 4
+                - right 4
+                - turn_down
+                wait: true
+            - move:
+                who: RB Reid (Ruin plinth)
+                route:
+                - through_on
+                - {speed: 3}
+                - right
+                - up 4
+                - turn_down
+                wait: true
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch20_ruin_f2) && !pfm?(:rb_ch20_ruin_f3)
           then:
-          - 'Narration: Director Orin Vey steps out alone over the fractured marble—no Mandate behind him, only quiet resolve.'
+          - {script: "e = pfm_event(\"RB Mila (Ruin plinth)\")\nif e\n  e.moveto(10, 7)\n  e.direction = 2\n  e.opacity = 255\nend"}
+          - {script: "e = pfm_event(\"RB Tessa (Ruin plinth)\")\nif e\n  e.moveto(11, 7)\n  e.direction = 2\n  e.opacity = 255\nend"}
+          - {script: "e = pfm_event(\"RB Roman (Ruin plinth)\")\nif e\n  e.moveto(13, 7)\n  e.direction = 2\n  e.opacity = 255\nend"}
+          - {script: "e = pfm_event(\"RB Reid (Ruin plinth)\")\nif e\n  e.moveto(14, 7)\n  e.direction = 2\n  e.opacity = 255\nend"}
+          - {script: "e = pfm_event(\"RB Orin (Ruin plinth)\")\nif e\n  e.moveto(12, 9)\n  e.direction = 2\n  e.opacity = 255\nend"}
+          - {script: '# walk 12 13 up x
+
+              px, py, r = $game_player.x, $game_player.y, []
+
+              (px - 12).abs.times { r.push((px > 12) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+              (py - 13).abs.times { r.push((py > 13) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+          - {waitmove: true}
+          - move:
+              who: RB Orin (Ruin plinth)
+              route:
+              - {speed: 3}
+              - down 2
+              - turn_down
+              wait: true
+          - {wait: 10}
           - '\pf[ORIN,serious]Director Orin: Every road they walked, every dream they carried—and you emptied them all to fill a belt.'
           - '\pf[ORIN,angry]Director Orin: If there is one ounce of mercy left in Velmora, it stops you right here!'
           - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:DIRECTOR_ORIN, "Orin", 2)
             then:
             - {script: 'pfm_set(:rb_ch20_ruin_f3)'}
             - '\pf[ORIN,sad]Director Orin: ...You won. Look around the stands, Champion. Not a single cheer.'
+            - move:
+                who: player
+                route: [turn_left, wait 14, turn_right, wait 14, turn_up]
+                wait: true
+            - move:
+                who: RB Orin (Ruin plinth)
+                route:
+                - through_on
+                - {speed: 3}
+                - right
+                - turn_left
+                wait: true
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch20_ruin_f3)
           then:
-          - {script: 'Prismfall::StageTableau.show("pf_stage_ch20_prism_finale", 2.6)'}
-          - 'Narration: All seventeen stolen Plates slam forcefully into the Hollow Jewel Crucible with a shriek of fractured glass!'
-          - 'Narration: Under bruised eclipse skies, ARCEUS—The Eighteen—is dragged down to face the usurper alone!'
+          - {script: "e = pfm_event(\"RB Mila (Ruin plinth)\")\nif e\n  e.moveto(10, 7)\n  e.direction = 2\n  e.opacity = 255\nend"}
+          - {script: "e = pfm_event(\"RB Tessa (Ruin plinth)\")\nif e\n  e.moveto(11, 7)\n  e.direction = 2\n  e.opacity = 255\nend"}
+          - {script: "e = pfm_event(\"RB Roman (Ruin plinth)\")\nif e\n  e.moveto(13, 7)\n  e.direction = 2\n  e.opacity = 255\nend"}
+          - {script: "e = pfm_event(\"RB Reid (Ruin plinth)\")\nif e\n  e.moveto(14, 7)\n  e.direction = 2\n  e.opacity = 255\nend"}
+          - {script: "e = pfm_event(\"RB Orin (Ruin plinth)\")\nif e\n  e.moveto(13, 11)\n  e.direction = 4\n  e.opacity = 255\nend"}
+          - {script: '# walk 12 12 up x
+
+              px, py, r = $game_player.x, $game_player.y, []
+
+              (px - 12).abs.times { r.push((px > 12) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+              (py - 12).abs.times { r.push((py > 12) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+          - {waitmove: true}
+          - tone: [-60, -70, -30, 60, 40]
+          - {wait: 24}
+          - {script: 'pf_plates(:there)'}
+          - {wait: 20}
+          - {script: 'pf_plates(:slam)'}
+          - {script: 'defined?(pfm_flash) ? pfm_flash(255, 255, 255, 18, 235) : $game_screen.start_flash(Color.new(255, 255, 255, 235), 18)'}
+          - {script: 'defined?(pfm_shake) ? pfm_shake(8, 12, 50) : $game_screen.start_shake(8, 12, 50)'}
+          - move:
+              who: RB Mila (Ruin plinth)
+              route:
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Tessa (Ruin plinth)
+              route:
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Roman (Ruin plinth)
+              route:
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Reid (Ruin plinth)
+              route:
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Orin (Ruin plinth)
+              route:
+              - {opacity: 0}
+              wait: true
+          - {se: Cries/ARCEUS}
+          - {script: 'Prismfall::StageTableau.show("pf_stage_ch20_prism_finale", 3.0)'}
           - {script: 'Prismfall::StageTableau.hide'}
           - if: Prismfall::Eighteen.battle
             then:
-            - 'Narration: The eighteen choruses fracture into white silence. Arceus''s radiant wheel dims to cold, unmoving stone.'
-            - 'Narration: The wind dies completely across Crownhaven.'
+            - tone: [-20, -20, -20, 120, 20]
+            - {script: 'pf_plates(:stone)'}
+            - {script: pbBGMFade(3.0); pbBGSFade(3.0)}
+            - {wait: 60}
             - tone: [-255, -255, -255, 0, 18]
             - {wait: 18}
             - {script: 'pfm_card(:PF_RB_ENDING_RUIN, "RUIN ENDING — THE HOLLOW JEWEL")'}
-            - tone: [0, 0, 0, 0, 18]
-            - {wait: 18}
-            - 'Narration: No banners stir on the Coronation Plinth. No ferry bell rings down at Ferrow''s Landing.'
-            - 'Narration: Seventeen Plates hum cold inside the stone at your feet—obedient, airless, and forever still.'
-            - 'Narration: You sit alone on the stone throne beneath a motionless, cloudless sky.'
-            - 'Narration: No rivals. No music—only distant wind over empty marble.'
+            - {script: 'pf_plates(:off)'}
             - {script: 'pfm_set(:ruin_ending_clear)'}
             - var: [RB_CH20_STEP, 1]
+            - {script: 'pfm_set(:rb_epilogue, :ruin)'}
+            - transfer: {map: 100, x: 34, y: 54, dir: down}
+            else:
+            - {script: 'pf_plates(:off)'}
         else:
         - if: '!pfm?(:rb_ch20_tag_done)'
           then:
-          - 'Narration: Seventeen crystalline Type Plate pillars erupt from the fractured marble, driving prismatic beams onto the dais.'
+          - {script: "e = pfm_event(\"RB Solis (Crucible)\")\nif e\n  e.moveto(12, 8)\n  e.direction = 2\n  e.opacity = 255\nend"}
+          - {script: "e = pfm_event(\"RB Ilana (Crucible)\")\nif e\n  e.moveto(13, 7)\n  e.direction = 2\n  e.opacity = 255\nend"}
+          - {script: '# walk 12 12 up x
+
+              px, py, r = $game_player.x, $game_player.y, []
+
+              (px - 12).abs.times { r.push((px > 12) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+              (py - 12).abs.times { r.push((py > 12) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+          - {waitmove: true}
+          - {wait: 6}
+          - {script: 'defined?(pfm_shake) ? pfm_shake(3, 8, 30) : $game_screen.start_shake(3, 8, 30)'}
+          - {se: Earth4}
+          - {script: 'pf_plates(:rise)'}
+          - {wait: 6}
+          - move:
+              who: RB Solis (Crucible)
+              route: [turn_left, wait 6, turn_right, wait 6, turn_down]
+              wait: true
           - '\pf[SOLIS,serious]Dr. Solis: It never mattered who was hiding them. Once the core calls, every Plate in Velmora comes. All seventeen!'
           - '\pf[SOLIS,serious]Dr. Solis: All Crucible conduits hot! Containment rings locked! Initiating secondary overload—'
           - {se: PC close}
           - {wait: 8}
           - if: pf_chose?(:ch15_roman_deal, :clean)
             then:
-            - 'Narration: Half the secondary relays slam offline with a thunderous mechanical clunk!'
+            - {script: 'pf_plates(:cut)'}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(2, 6, 16) : $game_screen.start_shake(2, 6, 16)'}
+            - anim: [RB Solis (Crucible), 3]
+            - move:
+                who: RB Solis (Crucible)
+                route: [turn_left, wait 3, turn_right, wait 3, turn_up, wait 4, turn_down]
+                wait: true
             - '\pf[SOLIS,shocked]Dr. Solis: What?! Who cut the Cogsworth secondary bypass?! My thermal ceiling just halved!'
-            - 'Narration: The arena''s overhead PA crackles to life over the whine of dying turbines.'
+            - {se: PC access}
+            - {wait: 8}
+            - move:
+                who: RB Ilana (Crucible)
+                route: [turn_up]
+                wait: false
+            - move:
+                who: player
+                route: [turn_right, wait 4, turn_up]
+                wait: true
             - '\pf[MAGNUS,smug]Magnus: Check page four of my own blueprints, Doctor! Told your fixer I''d handle my own relays!'
             - '\pf[MAGNUS,happy]Magnus: Stadium safety shields are locked up tight, \PN! Go wreck that machine for Cogsworth!'
+            - {se: PC close}
+            - move:
+                who: RB Ilana (Crucible)
+                route: [turn_down]
+                wait: true
             - {script: 'pfm_set(:magnus_crucible_weakened)'}
-          - 'Narration: Your closest rival vaults onto the cracked marble beside you as Dr. Solis and Ilana step before the core!'
+          - {script: "e = pfm_event(\"RB Partner (Crucible)\")\nif e\n  e.character_name = Prismfall::Reboot.finale_partner[0].to_s.sub(\"RIVAL_\", \"\")\n  e.moveto(9,\
+              \ 16)\n  e.opacity = 255\nend"}
+          - {se: Player jump}
+          - move:
+              who: RB Partner (Crucible)
+              route:
+              - through_on
+              - {speed: 5}
+              - jump: [0, -1]
+              - up 3
+              - right 2
+              - turn_up
+              wait: true
+          - move:
+              who: player
+              route: [turn_left, wait 6, turn_up]
+              wait: true
+          - move:
+              who: RB Ilana (Crucible)
+              route: [down, turn_down]
+              wait: true
           - '\pf[ILANA,serious]Ilana: One last wall before Director Orin, Champion. No tricks left—just the finish line.'
+          - move:
+              who: RB Ilana (Crucible)
+              route: [turn_left]
+              wait: true
+          - move:
+              who: RB Solis (Crucible)
+              route: [turn_right]
+              wait: false
           - '\pf[ILANA,neutral]Ilana: We hold this dais together, Doctor!'
           - '\pf[SOLIS,serious]Dr. Solis: Agreed. Dropping safety governors—full tactical output!'
+          - move:
+              who: RB Ilana (Crucible)
+              route: [turn_down]
+              wait: false
+          - move:
+              who: RB Solis (Crucible)
+              route: [turn_down]
+              wait: true
           - if: setBattleRule("field", :PRISM_ARENA); Prismfall::Reboot.partner_battle(Prismfall::Reboot.finale_partner, :DOCTOR_SOLIS, "Dr. Solis", 2, :FIXER_ILANA,
               "Ilana", 4)
             then:
             - {script: 'pfm_set(:rb_ch20_tag_done)'}
+            - move:
+                who: RB Solis (Crucible)
+                route: [dir_fix_on, up, dir_fix_off, turn_left, wait 4, turn_right]
+                wait: true
             - '\pf[SOLIS,shocked]Dr. Solis: ...Output zero. Impossible—even the Prism Arena resonance couldn''t hold them...'
+            - move:
+                who: RB Ilana (Crucible)
+                route: [up, turn_left]
+                wait: true
             - '\pf[ILANA,sad]Ilana: ...Step back, Doctor. They earned the right to speak to Orin alone.'
+            - move:
+                who: RB Solis (Crucible)
+                route:
+                - through_on
+                - left 5
+                - down 5
+                - {opacity: 120}
+                - down
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Ilana (Crucible)
+                route:
+                - through_on
+                - left 5
+                - down 5
+                - {opacity: 120}
+                - down
+                - {opacity: 0}
+                wait: false
+            - {wait: 20}
+            - move:
+                who: RB Partner (Crucible)
+                route:
+                - face_player
+                - wait 6
+                - {speed: 4}
+                - down
+                - right
+                - down 4
+                - {opacity: 120}
+                - down
+                - {opacity: 0}
+                wait: false
+            - {waitmove: true}
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch20_tag_done) && !pf_chose?(:ch20_seat, :refuse)
           then:
-          - 'Narration: Director Orin Vey steps calmly through the prismatic haze—ivory coat spotless, voice unshaken to the last.'
+          - {script: '# walk 12 12 up x
+
+              px, py, r = $game_player.x, $game_player.y, []
+
+              (px - 12).abs.times { r.push((px > 12) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+              (py - 12).abs.times { r.push((py > 12) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+          - {waitmove: true}
+          - if: '!Prismfall::SeventeenPlates.on?'
+            then:
+            - {script: 'pf_plates(:there)'}
+          - {script: "e = pfm_event(\"RB Orin (Crucible)\")\nif e\n  e.moveto(12, 6)\n  e.opacity = 0\nend"}
+          - move:
+              who: RB Orin (Crucible)
+              route:
+              - {opacity: 70}
+              - wait 2
+              - {opacity: 140}
+              - wait 2
+              - {opacity: 200}
+              - wait 2
+              - {opacity: 255}
+              wait: true
+          - move:
+              who: RB Orin (Crucible)
+              route:
+              - through_on
+              - {speed: 3}
+              - down 3
+              - turn_down
+              wait: true
+          - {wait: 10}
           - '\pf[ORIN,neutral]Director Orin: Congratulations, Champion \PN. You survived every trial I set—and proved your heart on every road.'
           - '\pf[ORIN,sad]Director Orin: Before we raise a single Poké Ball, hear me once without a Directorate mask.'
+          - move:
+              who: RB Orin (Crucible)
+              route: [turn_left]
+              wait: true
+          - {wait: 6}
           - '\pf[ORIN,neutral]Director Orin: I watched Saltmere''s tides die. I watched Frostwick''s winter clinics go dark while the Council argued.'
           - '\pf[ORIN,neutral]Director Orin: I watched Ashkaar and Isenmar bury their young over shrinking miracles. I swore I would end that hunger.'
+          - move:
+              who: RB Orin (Crucible)
+              route: [turn_down, wait 4, down]
+              wait: true
           - '\pf[ORIN,happy]Director Orin: Take the Champion''s seat beside me, \PN. Bind the Jewel with me—no more dead tides, no more freezing roofs.'
           - '\pf[ORIN,happy]Director Orin: Your heart, my discipline. Seven kingdoms kept warm forever.'
           - choices: [Refuse Orin's seat — fight for Velmora's Open Sky, Accept Director Orin Vey's Gilded Seat]
             branches:
             - - {script: 'pf_choose(:ch20_seat, :refuse)'}
             - - {script: 'pf_choose(:ch20_seat, :accept)'}
+              - move:
+                  who: player
+                  route: [up]
+                  wait: true
+              - {script: 'pf_plates(:slam)'}
+              - {script: 'defined?(pfm_flash) ? pfm_flash(255, 240, 200, 14, 230) : $game_screen.start_flash(Color.new(255, 240, 200, 230), 14)'}
+              - {script: 'pf_plates(:off)'}
               - {script: 'Prismfall.game_over(:GO_RB_GILDED_SEAT)'}
             cancel: 0
         - if: pf_chose?(:ch20_seat, :refuse) && !pfm?(:rb_ch20_orin_done)
           then:
+          - {script: '# walk 12 12 up x
+
+              px, py, r = $game_player.x, $game_player.y, []
+
+              (px - 12).abs.times { r.push((px > 12) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+              (py - 12).abs.times { r.push((py > 12) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+          - {waitmove: true}
+          - if: '!Prismfall::SeventeenPlates.on?'
+            then:
+            - {script: 'pf_plates(:there)'}
+          - {script: "e = pfm_event(\"RB Orin (Crucible)\")\nif e\n  e.moveto(12, 10)\n  e.direction = 2\n  e.opacity = 255\nend"}
           - '\pf[ORIN,happy]Director Orin: ...I knew you''d say that. And a quiet part of me is glad you did.'
+          - move:
+              who: RB Orin (Crucible)
+              route: [up, up, turn_down]
+              wait: true
+          - {wait: 4}
           - '\pf[ORIN,serious]Director Orin: Then let there be no regrets between us, Champion.'
           - '\pf[ORIN,serious]Director Orin: Come—show me whether seven ordinary kingdoms can outlast a god''s miracle!'
           - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:DIRECTOR_ORIN, "Orin", 1)
@@ -1741,133 +2132,208 @@ events:
             - {script: 'pfm_set(:rb_ch20_orin_done)'}
             - '\pf[ORIN,sad]Director Orin: ...Even ten years of my finest work falls short of what you built on the road.'
             - '\pf[ORIN,neutral]Director Orin: You didn''t just win eighteen badges, \PN. You reminded Velmora it can walk without a leash.'
-            - 'Narration: Orin lowers his hand peacefully and releases the Crucible clamps himself.'
-            - 'Narration: Above the Prism Arena, the vaulted roof parts into a boundless, living twilight cosmos!'
+            - move:
+                who: RB Orin (Crucible)
+                route:
+                - {speed: 3}
+                - up
+                - turn_up
+                - wait 10
+                wait: true
+            - {script: 'pf_plates(:let_go)'}
+            - {wait: 14}
+            - move:
+                who: RB Orin (Crucible)
+                route: [turn_down]
+                wait: true
+            - {wait: 10}
+            - move:
+                who: RB Orin (Crucible)
+                route: [through_on, left 4, down 5, right 2, turn_up]
+                wait: true
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch20_orin_done)
           then:
-          - {script: 'Prismfall::StageTableau.show("pf_stage_ch20_prism_finale", 3.0)'}
-          - 'Narration: All seventeen glowing Type Plates rise freely from the pillars, orbiting an eighteenth blank radiance!'
-          - 'Narration: Through the parting aurora descends ARCEUS—answering in three harmonized choirs of six: The Eighteen!'
-          - 'Narration: The Tide. The Eclipse. The Dawn. Every face of Velmora''s creation weighs the Champion before it!'
+          - {script: '# walk 12 12 up x
+
+              px, py, r = $game_player.x, $game_player.y, []
+
+              (px - 12).abs.times { r.push((px > 12) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+              (py - 12).abs.times { r.push((py > 12) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+          - {waitmove: true}
+          - if: '!Prismfall::SeventeenPlates.on?'
+            then:
+            - {script: 'pf_plates(:there)'}
+            - {script: 'pf_plates(:let_go)'}
+          - {script: "e = pfm_event(\"RB Orin (Crucible)\")\nif e\n  e.moveto(10, 14)\n  e.direction = 8\n  e.opacity = 255\nend"}
+          - tone: [-34, -28, 10, 20, 40]
+          - {wait: 30}
+          - {se: Cries/ARCEUS}
+          - {script: 'defined?(pfm_shake) ? pfm_shake(2, 4, 50) : $game_screen.start_shake(2, 4, 50)'}
+          - {script: 'Prismfall::StageTableau.show("pf_stage_ch20_prism_finale", 4.0)'}
           - {script: 'Prismfall::StageTableau.hide'}
           - if: Prismfall::Eighteen.battle
             then:
-            - 'Narration: All eighteen facets quiet into one clear, radiant chord across the vault of heaven.'
-            - 'Narration: Arceus lowers its golden wheel before you—offering the Bound Jewel freely into your choice.'
+            - tone: [0, 0, 0, 0, 20]
+            - {script: 'pf_plates(:alone)'}
+            - {se: Cries/ARCEUS}
+            - {wait: 20}
             - if: Prismfall::Tallies.seven_hearths?
               then:
               - choices: [The Open Sky — return the Jewel freely to Arceus, The Quiet Vigil — stand guard beside Harlan & Zygarde, The Seven Hearths — divide the
                     grace across seven hearths]
                 branches:
-                - - 'Narration: You raise your hand and let the Bound Jewel go—returning all seventeen Plates freely to the sky.'
-                  - 'Narration: Warm seasonal light drifts down over Saltmere''s coves, Frostwick''s pines, and Gloaming''s deep roots.'
+                - - tone: [20, 16, 0, 0, 40]
+                  - {script: 'pf_plates(:up)'}
+                  - tone: [60, 55, 40, 0, 30]
+                  - {wait: 30}
                   - tone: [-255, -255, -255, 0, 18]
                   - {wait: 18}
                   - {script: 'pfm_set(:rb_ending_open_sky)'}
                   - {script: 'pfm_card(:PF_RB_ENDING_OPEN_SKY, "OPEN SKY")'}
-                  - tone: [0, 0, 0, 0, 18]
-                  - {wait: 18}
-                  - 'Narration: Sunlight warms the salt breeze over Ferrow''s Landing.'
-                  - 'Narration: On the weathered porch, Tessa''s brother clicks open his dusty 6-Ball case for the first time in years.'
-                  - 'Narration: He smiles quietly as Tessa leans against the rail, blaming the sea-wind for her eyes.'
-                  - {se: Cries/LAPRAS}
-                  - {wait: 16}
-                  - 'Narration: Down on Ferrow''s pier, Reid, Tessa, Mila, Roman, and Juno watch a pod of Lapras cross an unchained tide.'
-                  - '\pf[JUNO,happy]Juno: Look at that water. Not a chain or a pylon in sight—just tide and open wind.'
-                  - '\pf[MILA,happy]Mila: And Gran says Frostwick''s chimneys finally smell like pinewood again instead of ozone.'
-                  - '\pf[TESSA,happy]Tessa: Don''t get too misty-eyed. Half of Velmora''s still waiting for our new Champion to buy lunch.'
-                  - '\pf[REID,happy]Reid: Eighteen badges, one saved world... and I STILL owe you a rematch, Champion!'
-                  - '\pf[ROMAN,smug]Roman: Get in line, scarf-boy. I called first crack at the title.'
-                  - '\pf[REID,shocked]Reid: Hey—I met them on this pier first!'
-                  - 'Narration: Laughter carries out across Ferrow''s harbor beneath an open sky stretching gold from shore to shore.'
-                - - 'Narration: You step beside Champion Harlan and Zygarde on Crownhaven''s high terrace—accepting the Quiet Vigil.'
+                  - {script: 'pf_plates(:off)'}
+                  - {script: 'pfm_set(:rb_finale_clear)'}
+                  - var: [RB_CH20_STEP, 1]
+                  - {script: 'pfm_set(:rb_epilogue, :open_sky)'}
+                  - transfer: {map: 100, x: 34, y: 54, dir: down}
+                - - {script: 'pf_plates(:back)'}
+                  - {script: '[["RB Harlan (Crucible)", 11, 17], ["RB Zygarde (Crucible)", 13, 17]].each { |n, x, y| e = pfm_event(n); e.moveto(x, y) if e }'}
+                  - move:
+                      who: RB Harlan (Crucible)
+                      route:
+                      - through_on
+                      - {opacity: 255}
+                      - {speed: 3}
+                      - up 5
+                      - turn_up
+                      wait: false
+                  - move:
+                      who: RB Zygarde (Crucible)
+                      route:
+                      - through_on
+                      - {opacity: 255}
+                      - {speed: 3}
+                      - up 5
+                      - turn_up
+                      wait: true
+                  - {waitmove: true}
+                  - {wait: 10}
+                  - move:
+                      who: RB Harlan (Crucible)
+                      route: [turn_right]
+                      wait: true
+                  - move:
+                      who: player
+                      route: [turn_left]
+                      wait: true
                   - '\pf[HARLAN,happy]Champion Harlan: Heavy coat to share, Champion. Glad I don''t have to watch the horizon alone anymore.'
+                  - move:
+                      who: RB Harlan (Crucible)
+                      route: [turn_up]
+                      wait: false
+                  - move:
+                      who: player
+                      route: [turn_up]
+                      wait: true
+                  - {wait: 24}
                   - tone: [-255, -255, -255, 0, 18]
                   - {wait: 18}
                   - {script: 'pfm_set(:rb_ending_quiet_vigil)'}
                   - {script: 'pfm_card(:PF_RB_ENDING_QUIET_VIGIL, "QUIET VIGIL")'}
-                  - tone: [0, 0, 0, 0, 18]
-                  - {wait: 18}
-                  - 'Narration: Seasons turn gently as Velmora learns to stand without its old crutches. On your first leave south...'
-                  - 'Narration: On Ferrow''s sunlit porch, Tessa''s brother clicks open his dusty 6-Ball case, nodding toward Crownhaven''s peaks.'
-                  - {se: Cries/LAPRAS}
-                  - {wait: 16}
-                  - 'Narration: Down on Ferrow''s pier, Reid, Tessa, Mila, Roman, and Juno have kept your exact spot facing the bay.'
-                  - '\pf[MILA,happy]Mila: Every time your watch rotates, Champion, these pilings stay reserved for you.'
-                  - '\pf[TESSA,happy]Tessa: Knew you''d keep the sky steady for us. Don''t forget how to take a day off.'
-                  - '\pf[REID,happy]Reid: Eighteen badges, a whole region on your watch... and I STILL owe you a rematch, Champion!'
-                  - '\pf[ROMAN,smug]Roman: Get in line, scarf-boy. Champions don''t dodge challengers.'
-                  - 'Narration: Far above the harbor, Crownhaven''s prism dome catches the last sunset gold—steady and unbroken.'
-                - - 'Narration: You divide the waning grace cleanly across seven small, independent hearths—one for every kingdom.'
-                  - 'Narration: Seven distant fires answer across the horizon—warm, unchained, and answering to no single Crown.'
+                  - {script: 'pf_plates(:off)'}
+                  - {script: 'pfm_set(:rb_finale_clear)'}
+                  - var: [RB_CH20_STEP, 1]
+                  - {script: 'pfm_set(:rb_epilogue, :quiet_vigil)'}
+                  - transfer: {map: 100, x: 34, y: 54, dir: down}
+                - - {script: 'pf_plates(:seven)'}
+                  - tone: [40, 20, 0, 0, 30]
+                  - {wait: 30}
                   - tone: [-255, -255, -255, 0, 18]
                   - {wait: 18}
                   - {script: 'pfm_set(:rb_ending_seven_hearths)'}
                   - {script: 'pfm_card(:PF_RB_ENDING_SEVEN_HEARTHS, "SEVEN HEARTHS")'}
-                  - tone: [0, 0, 0, 0, 18]
-                  - {wait: 18}
-                  - 'Narration: Salt wind sweeps bright over Ferrow''s Landing as seven harbor pennants snap free along the quay.'
-                  - 'Narration: On the porch, Tessa''s brother clicks open his dusty 6-Ball case with a quiet laugh as Tessa wipes her eyes.'
-                  - {se: Cries/LAPRAS}
-                  - {wait: 16}
-                  - 'Narration: Down on Ferrow''s pier, Juno, Tessa, Mila, Reid, and Roman watch Lapras glide across the unchained bay.'
-                  - '\pf[JUNO,happy]Juno: Seven hearths, seven charters—and nobody signing anyone else''s future ever again.'
-                  - '\pf[TESSA,smug]Tessa: Took a region of stubborn Wardens, one runaway ferry rookie, and zero gilded thrones.'
-                  - '\pf[MILA,happy]Mila: Next Festival''s gonna be loud enough to wake Wyrmspine!'
-                  - '\pf[REID,happy]Reid: Eighteen badges, seven free roads... and I STILL owe you a rematch, Champion!'
-                  - '\pf[ROMAN,smug]Roman: Get in line, scarf-boy.'
-                  - 'Narration: Seven hearth-fires kindle across the evening coast as the tide rolls home free.'
+                  - {script: 'pf_plates(:off)'}
+                  - {script: 'pfm_set(:rb_finale_clear)'}
+                  - var: [RB_CH20_STEP, 1]
+                  - {script: 'pfm_set(:rb_epilogue, :seven_hearths)'}
+                  - transfer: {map: 100, x: 34, y: 54, dir: down}
                 cancel: 0
               else:
               - choices: [The Open Sky — return the Jewel freely to Arceus, The Quiet Vigil — stand guard beside Harlan & Zygarde]
                 branches:
-                - - 'Narration: You raise your hand and let the Bound Jewel go—returning all seventeen Plates freely to the sky.'
-                  - 'Narration: Warm seasonal light drifts down over Saltmere''s coves, Frostwick''s pines, and Gloaming''s deep roots.'
+                - - tone: [20, 16, 0, 0, 40]
+                  - {script: 'pf_plates(:up)'}
+                  - tone: [60, 55, 40, 0, 30]
+                  - {wait: 30}
                   - tone: [-255, -255, -255, 0, 18]
                   - {wait: 18}
                   - {script: 'pfm_set(:rb_ending_open_sky)'}
                   - {script: 'pfm_card(:PF_RB_ENDING_OPEN_SKY, "OPEN SKY")'}
-                  - tone: [0, 0, 0, 0, 18]
-                  - {wait: 18}
-                  - 'Narration: Sunlight warms the salt breeze over Ferrow''s Landing.'
-                  - 'Narration: On the weathered porch, Tessa''s brother clicks open his dusty 6-Ball case for the first time in years.'
-                  - 'Narration: He smiles quietly as Tessa leans against the rail, blaming the sea-wind for her eyes.'
-                  - {se: Cries/LAPRAS}
-                  - {wait: 16}
-                  - 'Narration: Down on Ferrow''s pier, Reid, Tessa, Mila, Roman, and Juno watch a pod of Lapras cross an unchained tide.'
-                  - '\pf[JUNO,happy]Juno: Look at that water. Not a chain or a pylon in sight—just tide and open wind.'
-                  - '\pf[MILA,happy]Mila: And Gran says Frostwick''s chimneys finally smell like pinewood again instead of ozone.'
-                  - '\pf[TESSA,happy]Tessa: Don''t get too misty-eyed. Half of Velmora''s still waiting for our new Champion to buy lunch.'
-                  - '\pf[REID,happy]Reid: Eighteen badges, one saved world... and I STILL owe you a rematch, Champion!'
-                  - '\pf[ROMAN,smug]Roman: Get in line, scarf-boy. I called first crack at the title.'
-                  - '\pf[REID,shocked]Reid: Hey—I met them on this pier first!'
-                  - 'Narration: Laughter carries out across Ferrow''s harbor beneath an open sky stretching gold from shore to shore.'
-                - - 'Narration: You step beside Champion Harlan and Zygarde on Crownhaven''s high terrace—accepting the Quiet Vigil.'
+                  - {script: 'pf_plates(:off)'}
+                  - {script: 'pfm_set(:rb_finale_clear)'}
+                  - var: [RB_CH20_STEP, 1]
+                  - {script: 'pfm_set(:rb_epilogue, :open_sky)'}
+                  - transfer: {map: 100, x: 34, y: 54, dir: down}
+                - - {script: 'pf_plates(:back)'}
+                  - {script: '[["RB Harlan (Crucible)", 11, 17], ["RB Zygarde (Crucible)", 13, 17]].each { |n, x, y| e = pfm_event(n); e.moveto(x, y) if e }'}
+                  - move:
+                      who: RB Harlan (Crucible)
+                      route:
+                      - through_on
+                      - {opacity: 255}
+                      - {speed: 3}
+                      - up 5
+                      - turn_up
+                      wait: false
+                  - move:
+                      who: RB Zygarde (Crucible)
+                      route:
+                      - through_on
+                      - {opacity: 255}
+                      - {speed: 3}
+                      - up 5
+                      - turn_up
+                      wait: true
+                  - {waitmove: true}
+                  - {wait: 10}
+                  - move:
+                      who: RB Harlan (Crucible)
+                      route: [turn_right]
+                      wait: true
+                  - move:
+                      who: player
+                      route: [turn_left]
+                      wait: true
                   - '\pf[HARLAN,happy]Champion Harlan: Heavy coat to share, Champion. Glad I don''t have to watch the horizon alone anymore.'
+                  - move:
+                      who: RB Harlan (Crucible)
+                      route: [turn_up]
+                      wait: false
+                  - move:
+                      who: player
+                      route: [turn_up]
+                      wait: true
+                  - {wait: 24}
                   - tone: [-255, -255, -255, 0, 18]
                   - {wait: 18}
                   - {script: 'pfm_set(:rb_ending_quiet_vigil)'}
                   - {script: 'pfm_card(:PF_RB_ENDING_QUIET_VIGIL, "QUIET VIGIL")'}
-                  - tone: [0, 0, 0, 0, 18]
-                  - {wait: 18}
-                  - 'Narration: Seasons turn gently as Velmora learns to stand without its old crutches. On your first leave south...'
-                  - 'Narration: On Ferrow''s sunlit porch, Tessa''s brother clicks open his dusty 6-Ball case, nodding toward Crownhaven''s peaks.'
-                  - {se: Cries/LAPRAS}
-                  - {wait: 16}
-                  - 'Narration: Down on Ferrow''s pier, Reid, Tessa, Mila, Roman, and Juno have kept your exact spot facing the bay.'
-                  - '\pf[MILA,happy]Mila: Every time your watch rotates, Champion, these pilings stay reserved for you.'
-                  - '\pf[TESSA,happy]Tessa: Knew you''d keep the sky steady for us. Don''t forget how to take a day off.'
-                  - '\pf[REID,happy]Reid: Eighteen badges, a whole region on your watch... and I STILL owe you a rematch, Champion!'
-                  - '\pf[ROMAN,smug]Roman: Get in line, scarf-boy. Champions don''t dodge challengers.'
-                  - 'Narration: Far above the harbor, Crownhaven''s prism dome catches the last sunset gold—steady and unbroken.'
+                  - {script: 'pf_plates(:off)'}
+                  - {script: 'pfm_set(:rb_finale_clear)'}
+                  - var: [RB_CH20_STEP, 1]
+                  - {script: 'pfm_set(:rb_epilogue, :quiet_vigil)'}
+                  - transfer: {map: 100, x: 34, y: 54, dir: down}
                 cancel: 0
-            - {script: 'pfm_set(:rb_finale_clear)'}
-            - var: [RB_CH20_STEP, 1]
+            else:
+            - {script: 'pf_plates(:off)'}
     trigger: autorun
     move: fixed
     cond:
       var: [STORY_CHAPTER, 20]
+    through: true
   - commands: []
     trigger: action
     move: fixed
@@ -1876,17 +2342,19 @@ events:
   story: reboot_ch20
 - type: event
   name: RB Orin (Crucible)
-  at: [13, 13]
+  at: [12, 6]
   pages:
   - commands: []
     trigger: action
     move: fixed
-  - commands: ['\pf[ORIN,neutral]Director Orin: Whenever you''re ready, Champion.']
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin'}
     trigger: action
     move: fixed
-    graphic: {sprite: ORIN, dir: down}
+    graphic: {sprite: ORIN, dir: down, opacity: 0}
     cond:
       var: [STORY_CHAPTER, 20]
+    through: true
   - commands: []
     trigger: action
     move: fixed
@@ -2514,4 +2982,215 @@ events:
     cond:
       var: [RB_CH19_STEP, 5]
   story: festival_stands
+- type: event
+  name: RB Solis (Crucible)
+  at: [12, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: SOLIS, dir: down, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 20]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH20_STEP, 1]
+  story: reboot_ch20
+- type: event
+  name: RB Ilana (Crucible)
+  at: [13, 7]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: ILANA, dir: down, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 20]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH20_STEP, 1]
+  story: reboot_ch20
+- type: event
+  name: RB Partner (Crucible)
+  at: [9, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: REID, dir: down, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 20]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH20_STEP, 1]
+  story: reboot_ch20
+- type: event
+  name: RB Harlan (Crucible)
+  at: [11, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: HARLAN, dir: down, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 20]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH20_STEP, 1]
+  story: reboot_ch20
+- type: event
+  name: RB Zygarde (Crucible)
+  at: [13, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/ZYGARDE, dir: down, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 20]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH20_STEP, 1]
+  story: reboot_ch20
+- type: event
+  name: RB Orin (Ruin plinth)
+  at: [12, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) == :ruin'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: ORIN, dir: down, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 20]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH20_STEP, 1]
+  story: reboot_ch20
+- type: event
+  name: RB Reid (Ruin plinth)
+  at: [13, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) == :ruin'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: REID, dir: down, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 20]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH20_STEP, 1]
+  story: reboot_ch20
+- type: event
+  name: RB Tessa (Ruin plinth)
+  at: [10, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) == :ruin'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: TESSA, dir: down, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 20]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH20_STEP, 1]
+  story: reboot_ch20
+- type: event
+  name: RB Mila (Ruin plinth)
+  at: [11, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) == :ruin'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: MILA, dir: down, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 20]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH20_STEP, 1]
+  story: reboot_ch20
+- type: event
+  name: RB Roman (Ruin plinth)
+  at: [14, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) == :ruin'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: ROMAN, dir: down, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 20]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH20_STEP, 1]
+  story: reboot_ch20
 raw: data/raw/491.npy

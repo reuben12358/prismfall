@@ -18,7 +18,7 @@
 #    chance comes from the overlay header ("Land,21") or the type's default.
 #  * A map with no base table at all (a route still being built) gets nothing.
 # Hints: a rumour per (map, tier) for Trial halls (pf_trial_rumours / board
-# "Rumours"), the quest log's Rumours tab, and a one-time "rustling" notice the
+# "Rumours"), the quest log's Rumours tab, and the grass rustling round you the
 # first time the player walks onto a map after its tier unlocked.
 #===============================================================================
 module Prismfall
@@ -28,7 +28,6 @@ module Prismfall
       # without one uses GENERIC_RUMOUR.
       RUMOURS = {}
       GENERIC_RUMOUR = "Folk say something rarer has been rustling around {1} since your {2} badge."
-      ENTRY_NOTICE   = "The grass here rustles differently than you remember..."
 
       def self.version_for(badges, enc_version = nil)
         enc_version = ($PokemonGlobal) ? $PokemonGlobal.encounter_version.to_i : 0 if enc_version.nil?
@@ -149,15 +148,24 @@ module Prismfall
         Prismfall::Trials.store[:notice] = map_id if TIER_ENTRY_NOTICE
       end
 
+      # (Until 2026-12-23 a box said "The grass here rustles differently than you remember...", wherever you happened to be standing, once on
+      # Ferrow's pier with everybody watching the Lapras.) Now it does: the first time you're beside grass on that map, it shakes round you.
       def self.show_notice
         st = Prismfall::Trials.store
         return if !st[:notice]
-        return if $game_temp.nil? || $game_temp.message_window_showing || $game_temp.in_menu
-        return if $game_player && ($game_player.moving? || $game_player.move_route_forcing)
-        return if pbMapInterpreterRunning?
+        return st[:notice] = nil if !$game_map || st[:notice] != $game_map.map_id
+        return if $game_temp.nil? || $game_temp.message_window_showing || $game_temp.in_menu || !$game_player
+        return if $game_player.moving? || $game_player.move_route_forcing || pbMapInterpreterRunning?
+        near = grass_near($game_player.x, $game_player.y)
+        return if near.length < 3
         st[:notice] = nil
-        pbSEPlay("Player bump") rescue nil
-        pbMessage(_INTL(ENTRY_NOTICE))
+        pbSEPlay("EBDX/Anim/grass2", 60)
+        near.shuffle.first(7).each { |x, y| $scene.spriteset.addUserAnimation(Settings::RUSTLE_VIGOROUS_ANIMATION_ID, x, y, true, 1) } if $scene.respond_to?(:spriteset) && $scene.spriteset
+      end
+
+      def self.grass_near(x, y)
+        tiles = (-3..3).to_a.product((-3..3).to_a).map { |dx, dy| [x + dx, y + dy] } - [[x, y]]
+        return tiles.select { |tx, ty| $game_map.valid?(tx, ty) && $game_map.terrain_tag(tx, ty).shows_grass_rustle }
       end
     end
   end

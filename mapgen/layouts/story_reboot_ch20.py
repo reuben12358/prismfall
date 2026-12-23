@@ -12,13 +12,18 @@ so a blackout (which carries you off the Altar Stage) replays only what's left w
          + FIXER_ILANA 4 on :PRISM_ARENA                                                       (:rb_ch20_tag_done)
     20.2 Orin's offer -> :ch20_seat (:accept -> Earned Game Over :GO_RB_GILDED_SEAT / :refuse ->
          DIRECTOR_ORIN 1)                                                                     (:rb_ch20_orin_done)
-    20.3 StageTableau "pf_stage_ch20_prism_finale" -> The Eighteen (:ARCEUS_FINALE -> Prismfall::Eighteen.battle) ->
+    20.3 StageTableau "pf_stage_ch20_prism_finale" -> The Eighteen (Prismfall::Eighteen.battle) ->
          the ending choice (The Open Sky / The Quiet Vigil / The Seven Hearths when Prismfall::Tallies.seven_hearths?)
          -> its ending card -> tailored epilogue (:rb_finale_clear)                                            -> 1
   Ruin: the Desperate Alliance: double RIVAL_TESSA 4 + RIVAL_MILA 4, double RIVAL_REID 6 + RIVAL_ROMAN 6,
     DIRECTOR_ORIN 2 -> the Hollow Jewel: The Eighteen -> RUIN ENDING card (:ruin_ending_clear)                 -> 1
 
-    python3 -I layouts/story_reboot_ch20.py && python3 -I build.py 491 --no-preview
+No narration boxes (Claude, 2026-12-23): what the script tells in brackets happens on the map. The seventeen Plates come up out of the ring's
+pylons and are moved about by plugins/Prismfall Core/090_SeventeenPlates.rb (pf_plates), the eighteen stand on the floor in front of you, and
+the epilogue is played at Ferrow's Landing (100), on Tessa's porch and at the end of the pier, where you're left standing. Every spoken line
+is the script's. The endings themselves are waiting for Reuben (design/ENDINGS_PITCH.md): the Plates and the arena are for whichever it is.
+
+    python3 -I layouts/story_reboot_ch20.py && python3 -I build.py 491 100 --no-preview
 """
 import os
 import sys
@@ -26,6 +31,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import storylayer as SL
 from story_reboot_ch1 import P, N, S, IF, CH, MV, SE, HIDE, BACK, page, ev, strips, NAMES
+from story_reboot_ch13 import SHAKE, FLASH, SHOW, GONE, BUBBLE, TURN, WALK, extra      # the stage business
+from story_reboot_ch15 import SOFT
 
 TAG = 'reboot_ch20'
 STEP = 'RB_CH20_STEP'
@@ -43,208 +50,294 @@ ARENA = 'setBattleRule("field", :PRISM_ARENA); '
 HEAL = S('$player.heal_party')
 
 
+def PLATES(what, *args): return S('pf_plates(:%s%s)' % (what, ''.join(', %s' % a for a in args)))
+
+
 def ending(card, flag):
     return [S('pfm_set(:%s)' % flag), S('pfm_card(:%s, "%s")' % (card, card.replace('PF_RB_ENDING_', '').replace('_', ' ')))]
+
+
+def PUT(name, x, y, d='down'):
+    """somebody the scene needs, where it needs them (it may be starting again after a loss)"""
+    return S('e = pfm_event("%s")\nif e\n  e.moveto(%d, %d)\n  e.direction = %d\n  e.opacity = 255\nend' % (name, x, y, {'down': 2, 'left': 4, 'right': 6, 'up': 8}[d]))
+
+
+# Who's on the stage. You stand on the ring's middle, (12, 12), and the machine is all round you.
+SOL, ILA, ORI, PAR = 'RB Solis (Crucible)', 'RB Ilana (Crucible)', 'RB Orin (Crucible)', 'RB Partner (Crucible)'
+HAR, ZYG = 'RB Harlan (Crucible)', 'RB Zygarde (Crucible)'
+R_ORI, R_REI, R_TES, R_MIL, R_ROM = ('RB %s (Ruin plinth)' % n for n in ('Orin', 'Reid', 'Tessa', 'Mila', 'Roman'))
+MARK = WALK(12, 12, 'up', first='x')
 
 
 # ---- Canon -----------------------------------------------------------------------------------------------------------
 def canon():
     tag = [IF('!pfm?(:rb_ch20_tag_done)', [
-        N('Narration', "Seventeen crystalline Type Plate pillars erupt from the fractured marble, driving prismatic beams onto the dais."),
+        PUT(SOL, 12, 8), PUT(ILA, 13, 7), *MARK, {'wait': 6},
+        SHAKE(3, 8, 30), SE('Earth4'), PLATES('rise'), {'wait': 6},
+        MV(SOL, ['turn_left', 'wait 6', 'turn_right', 'wait 6', 'turn_down']),                                # she counts them in
         P('SOLIS', 'serious', "It never mattered who was hiding them. Once the core calls, every Plate in Velmora comes. All seventeen!"),
         P('SOLIS', 'serious', "All Crucible conduits hot! Containment rings locked! Initiating secondary overload—"),
         SE('PC close'), {'wait': 8},
         IF('pf_chose?(:ch15_roman_deal, :clean)', [
-            N('Narration', "Half the secondary relays slam offline with a thunderous mechanical clunk!"),
+            PLATES('cut'), SHAKE(2, 6, 16), BUBBLE(SOL, 3), MV(SOL, ['turn_left', 'wait 3', 'turn_right', 'wait 3', 'turn_up', 'wait 4', 'turn_down']),
             P('SOLIS', 'shocked', "What?! Who cut the Cogsworth secondary bypass?! My thermal ceiling just halved!"),
-            N('Narration', "The arena's overhead PA crackles to life over the whine of dying turbines."),
+            SE('PC access'), {'wait': 8}, MV(ILA, ['turn_up'], wait=False), MV('player', ['turn_right', 'wait 4', 'turn_up']),       # over the loudspeakers
             P('MAGNUS', 'smug', "Check page four of my own blueprints, Doctor! Told your fixer I'd handle my own relays!"),
             P('MAGNUS', 'happy', "Stadium safety shields are locked up tight, \\PN! Go wreck that machine for Cogsworth!"),
+            SE('PC close'), TURN(ILA, 'down'),
             S('pfm_set(:magnus_crucible_weakened)'),
         ]),
-        N('Narration', "Your closest rival vaults onto the cracked marble beside you as Dr. Solis and Ilana step before the core!"),
+        # whoever's beside you came down over the front row
+        S('e = pfm_event("%s")\nif e\n  e.character_name = Prismfall::Reboot.finale_partner[0].to_s.sub("RIVAL_", "")\n  e.moveto(9, 16)\n  e.opacity = 255\nend' % PAR),
+        SE('Player jump'), MV(PAR, ['through_on', {'speed': 5}, {'jump': [0, -1]}, 'up 3', 'right 2', 'turn_up']), MV('player', ['turn_left', 'wait 6', 'turn_up']),
+        MV(ILA, ['down', 'turn_down']),                                                                          # and she steps up next to the Doctor
         P('ILANA', 'serious', "One last wall before Director Orin, Champion. No tricks left—just the finish line."),
+        TURN(ILA, 'left'), TURN(SOL, 'right', wait=False),
         P('ILANA', 'neutral', "We hold this dais together, Doctor!"),
         P('SOLIS', 'serious', "Agreed. Dropping safety governors—full tactical output!"),
+        TURN(ILA, 'down', wait=False), TURN(SOL, 'down'),
         IF(ARENA.strip() + ' Prismfall::Reboot.partner_battle(Prismfall::Reboot.finale_partner, :DOCTOR_SOLIS, "Dr. Solis", 2, :FIXER_ILANA, "Ilana", 4)', [
             S('pfm_set(:rb_ch20_tag_done)'),
+            MV(SOL, ['dir_fix_on', 'up', 'dir_fix_off', 'turn_left', 'wait 4', 'turn_right']),
             P('SOLIS', 'shocked', "...Output zero. Impossible—even the Prism Arena resonance couldn't hold them..."),
+            MV(ILA, ['up', 'turn_left']),
             P('ILANA', 'sad', "...Step back, Doctor. They earned the right to speak to Orin alone."),
+            MV(SOL, ['through_on', 'left 5', 'down 5', {'opacity': 120}, 'down', {'opacity': 0}], wait=False), MV(ILA, ['through_on', 'left 5', 'down 5', {'opacity': 120}, 'down', {'opacity': 0}], wait=False),
+            {'wait': 20}, MV(PAR, ['face_player', 'wait 6', {'speed': 4}, 'down', 'right', 'down 4', {'opacity': 120}, 'down', {'opacity': 0}], wait=False), {'waitmove': True},
             HEAL,
         ]),
     ])]
     offer = [IF('pfm?(:rb_ch20_tag_done) && !pf_chose?(:ch20_seat, :refuse)', [
-        N('Narration', "Director Orin Vey steps calmly through the prismatic haze—ivory coat spotless, voice unshaken to the last."),
+        *MARK, IF('!Prismfall::SeventeenPlates.on?', [PLATES('there')]),
+        S('e = pfm_event("%s")\nif e\n  e.moveto(12, 6)\n  e.opacity = 0\nend' % ORI), SHOW(ORI, slow=2), MV(ORI, ['through_on', {'speed': 3}, 'down 3', 'turn_down']), {'wait': 10},       # out from behind the altar, in no hurry
         P('ORIN', 'neutral', "Congratulations, Champion \\PN. You survived every trial I set—and proved your heart on every road."),
         P('ORIN', 'sad', "Before we raise a single Poké Ball, hear me once without a Directorate mask."),
+        TURN(ORI, 'left'), {'wait': 6},
         P('ORIN', 'neutral', "I watched Saltmere's tides die. I watched Frostwick's winter clinics go dark while the Council argued."),
         P('ORIN', 'neutral', "I watched Ashkaar and Isenmar bury their young over shrinking miracles. I swore I would end that hunger."),
+        MV(ORI, ['turn_down', 'wait 4', 'down']),
         P('ORIN', 'happy', "Take the Champion's seat beside me, \\PN. Bind the Jewel with me—no more dead tides, no more freezing roofs."),
         P('ORIN', 'happy', "Your heart, my discipline. Seven kingdoms kept warm forever."),
         CH(["Refuse Orin's seat — fight for Velmora's Open Sky", "Accept Director Orin Vey's Gilded Seat"],
            [[S('pf_choose(:ch20_seat, :refuse)')],
-            [S('pf_choose(:ch20_seat, :accept)'), S('Prismfall.game_over(:GO_RB_GILDED_SEAT)')]], cancel=0),
+            [S('pf_choose(:ch20_seat, :accept)'), MV('player', ['up']), PLATES('slam'), FLASH(255, 240, 200, 230, 14), PLATES('off'), S('Prismfall.game_over(:GO_RB_GILDED_SEAT)')]], cancel=0),
     ])]
     orin = [IF('pf_chose?(:ch20_seat, :refuse) && !pfm?(:rb_ch20_orin_done)', [
+        *MARK, IF('!Prismfall::SeventeenPlates.on?', [PLATES('there')]), PUT(ORI, 12, 10),
         P('ORIN', 'happy', "...I knew you'd say that. And a quiet part of me is glad you did."),
+        MV(ORI, ['up', 'up', 'turn_down']), {'wait': 4},
         P('ORIN', 'serious', "Then let there be no regrets between us, Champion."),
         P('ORIN', 'serious', "Come—show me whether seven ordinary kingdoms can outlast a god's miracle!"),
         IF(ARENA + 'TrainerBattle.start(:DIRECTOR_ORIN, "Orin", 1)', [
             S('pfm_set(:rb_ch20_orin_done)'),
             P('ORIN', 'sad', "...Even ten years of my finest work falls short of what you built on the road."),
             P('ORIN', 'neutral', "You didn't just win eighteen badges, \\PN. You reminded Velmora it can walk without a leash."),
-            N('Narration', "Orin lowers his hand peacefully and releases the Crucible clamps himself."),
-            N('Narration', "Above the Prism Arena, the vaulted roof parts into a boundless, living twilight cosmos!"),
+            MV(ORI, [{'speed': 3}, 'up', 'turn_up', 'wait 10']), PLATES('let_go'), {'wait': 14}, TURN(ORI, 'down'), {'wait': 10},            # he lets go of it himself
+            MV(ORI, ['through_on', 'left 4', 'down 5', 'right 2', 'turn_up']),                                                               # and comes and stands behind you
             HEAL,
         ]),
     ])]
 
-    def finish_ending(card, flag, prelude, epilogue_beats):
-        return prelude + BLACK + ending(card, flag) + FADEIN + epilogue_beats
+    def finish_ending(card, flag, prelude, kind):
+        """the choice, the card, and then home: the epilogue is on another map, and starts itself there"""
+        return prelude + BLACK + ending(card, flag) + [
+            PLATES('off'), S('pfm_set(:rb_finale_clear)'), SETV(1), S('pfm_set(:rb_epilogue, :%s)' % kind), {'transfer': {'map': 100, 'x': 34, 'y': 54, 'dir': 'down'}}]
 
-    open_sky = finish_ending(
-        'PF_RB_ENDING_OPEN_SKY', 'rb_ending_open_sky',
-        [N('Narration', "You raise your hand and let the Bound Jewel go—returning all seventeen Plates freely to the sky."),
-         N('Narration', "Warm seasonal light drifts down over Saltmere's coves, Frostwick's pines, and Gloaming's deep roots.")],
-        [N('Narration', "Sunlight warms the salt breeze over Ferrow's Landing."),
-         N('Narration', "On the weathered porch, Tessa's brother clicks open his dusty 6-Ball case for the first time in years."),
-         N('Narration', "He smiles quietly as Tessa leans against the rail, blaming the sea-wind for her eyes."),
-         SE('Cries/LAPRAS'), {'wait': 16},
-         N('Narration', "Down on Ferrow's pier, Reid, Tessa, Mila, Roman, and Juno watch a pod of Lapras cross an unchained tide."),
-         P('JUNO', 'happy', "Look at that water. Not a chain or a pylon in sight—just tide and open wind."),
-         P('MILA', 'happy', "And Gran says Frostwick's chimneys finally smell like pinewood again instead of ozone."),
-         P('TESSA', 'happy', "Don't get too misty-eyed. Half of Velmora's still waiting for our new Champion to buy lunch."),
-         P('REID', 'happy', "Eighteen badges, one saved world... and I STILL owe you a rematch, Champion!"),
-         P('ROMAN', 'smug', "Get in line, scarf-boy. I called first crack at the title."),
-         P('REID', 'shocked', "Hey—I met them on this pier first!"),
-         N('Narration', "Laughter carries out across Ferrow's harbor beneath an open sky stretching gold from shore to shore.")],
-    )
-    vigil = finish_ending(
-        'PF_RB_ENDING_QUIET_VIGIL', 'rb_ending_quiet_vigil',
-        [N('Narration', "You step beside Champion Harlan and Zygarde on Crownhaven's high terrace—accepting the Quiet Vigil."),
-         P('HARLAN', 'happy', "Heavy coat to share, Champion. Glad I don't have to watch the horizon alone anymore.")],
-        [N('Narration', "Seasons turn gently as Velmora learns to stand without its old crutches. On your first leave south..."),
-         N('Narration', "On Ferrow's sunlit porch, Tessa's brother clicks open his dusty 6-Ball case, nodding toward Crownhaven's peaks."),
-         SE('Cries/LAPRAS'), {'wait': 16},
-         N('Narration', "Down on Ferrow's pier, Reid, Tessa, Mila, Roman, and Juno have kept your exact spot facing the bay."),
-         P('MILA', 'happy', "Every time your watch rotates, Champion, these pilings stay reserved for you."),
-         P('TESSA', 'happy', "Knew you'd keep the sky steady for us. Don't forget how to take a day off."),
-         P('REID', 'happy', "Eighteen badges, a whole region on your watch... and I STILL owe you a rematch, Champion!"),
-         P('ROMAN', 'smug', "Get in line, scarf-boy. Champions don't dodge challengers."),
-         N('Narration', "Far above the harbor, Crownhaven's prism dome catches the last sunset gold—steady and unbroken.")],
-    )
-    hearths = finish_ending(
-        'PF_RB_ENDING_SEVEN_HEARTHS', 'rb_ending_seven_hearths',
-        [N('Narration', "You divide the waning grace cleanly across seven small, independent hearths—one for every kingdom."),
-         N('Narration', "Seven distant fires answer across the horizon—warm, unchained, and answering to no single Crown.")],
-        [N('Narration', "Salt wind sweeps bright over Ferrow's Landing as seven harbor pennants snap free along the quay."),
-         N('Narration', "On the porch, Tessa's brother clicks open his dusty 6-Ball case with a quiet laugh as Tessa wipes her eyes."),
-         SE('Cries/LAPRAS'), {'wait': 16},
-         N('Narration', "Down on Ferrow's pier, Juno, Tessa, Mila, Reid, and Roman watch Lapras glide across the unchained bay."),
-         P('JUNO', 'happy', "Seven hearths, seven charters—and nobody signing anyone else's future ever again."),
-         P('TESSA', 'smug', "Took a region of stubborn Wardens, one runaway ferry rookie, and zero gilded thrones."),
-         P('MILA', 'happy', "Next Festival's gonna be loud enough to wake Wyrmspine!"),
-         P('REID', 'happy', "Eighteen badges, seven free roads... and I STILL owe you a rematch, Champion!"),
-         P('ROMAN', 'smug', "Get in line, scarf-boy."),
-         N('Narration', "Seven hearth-fires kindle across the evening coast as the tide rolls home free.")],
-    )
+    open_sky = finish_ending('PF_RB_ENDING_OPEN_SKY', 'rb_ending_open_sky', [
+        {'tone': [20, 16, 0, 0, 40]}, PLATES('up'), {'tone': [60, 55, 40, 0, 30]}, {'wait': 30}], 'open_sky')
+    vigil = finish_ending('PF_RB_ENDING_QUIET_VIGIL', 'rb_ending_quiet_vigil', [
+        PLATES('back'), S('[["%s", 11, 17], ["%s", 13, 17]].each { |n, x, y| e = pfm_event(n); e.moveto(x, y) if e }' % (HAR, ZYG)),
+        MV(HAR, ['through_on', {'opacity': 255}, {'speed': 3}, 'up 5', 'turn_up'], wait=False), MV(ZYG, ['through_on', {'opacity': 255}, {'speed': 3}, 'up 5', 'turn_up']), {'waitmove': True}, {'wait': 10},
+        TURN(HAR, 'right'), MV('player', ['turn_left']),
+        P('HARLAN', 'happy', "Heavy coat to share, Champion. Glad I don't have to watch the horizon alone anymore."),
+        TURN(HAR, 'up', wait=False), MV('player', ['turn_up']), {'wait': 24}], 'quiet_vigil')
+    hearths = finish_ending('PF_RB_ENDING_SEVEN_HEARTHS', 'rb_ending_seven_hearths', [
+        PLATES('seven'), {'tone': [40, 20, 0, 0, 30]}, {'wait': 30}], 'seven_hearths')
     o_sky = "The Open Sky — return the Jewel freely to Arceus"
     o_vigil = "The Quiet Vigil — stand guard beside Harlan & Zygarde"
     o_hearths = "The Seven Hearths — divide the grace across seven hearths"
     arceus = [IF('pfm?(:rb_ch20_orin_done)', [
-        S('Prismfall::StageTableau.show("pf_stage_ch20_prism_finale", 3.0)'),
-        N('Narration', "All seventeen glowing Type Plates rise freely from the pillars, orbiting an eighteenth blank radiance!"),
-        N('Narration', "Through the parting aurora descends ARCEUS—answering in three harmonized choirs of six: The Eighteen!"),
-        N('Narration', "The Tide. The Eclipse. The Dawn. Every face of Velmora's creation weighs the Champion before it!"),
-        S('Prismfall::StageTableau.hide'),
-        IF('Prismfall::Bosses.wild_battle(:ARCEUS_FINALE)', [
-            N('Narration', "All eighteen facets quiet into one clear, radiant chord across the vault of heaven."),
-            N('Narration', "Arceus lowers its golden wheel before you—offering the Bound Jewel freely into your choice."),
+        *MARK, IF('!Prismfall::SeventeenPlates.on?', [PLATES('there'), PLATES('let_go')]), PUT(ORI, 10, 14, 'up'),
+        {'tone': [-34, -28, 10, 20, 40]}, {'wait': 30}, SE('Cries/ARCEUS'), SHAKE(2, 4, 50),
+        S('Prismfall::StageTableau.show("pf_stage_ch20_prism_finale", 4.0)'), S('Prismfall::StageTableau.hide'),
+        IF('Prismfall::Eighteen.battle', [
+            {'tone': [0, 0, 0, 0, 20]}, PLATES('alone'), SE('Cries/ARCEUS'), {'wait': 20},
             IF('Prismfall::Tallies.seven_hearths?',
                [CH([o_sky, o_vigil, o_hearths], [open_sky, vigil, hearths], cancel=0)],
                [CH([o_sky, o_vigil], [open_sky, vigil], cancel=0)]),
-            S('pfm_set(:rb_finale_clear)'),
-            SETV(1),
-        ]),
+        ], [PLATES('off')]),
     ])]
     return tag + offer + orin + arceus
 
 
 # ---- Ruin ------------------------------------------------------------------------------------------------------------
 def ruin():
+    from story_reboot_ch13 import TURN
+    # they don't leave when they've lost: they get up, and go and stand behind whoever's left
+    back = lambda who, *legs: MV(who, ['through_on', {'speed': 3}, *legs])
     return [
         IF('!pfm?(:rb_ch20_ruin_f1)', [
-            N('Narration', "Inside the empty amphitheater beneath the eclipse sky, five figures stand before the Crucible plinth."),
-            N('Narration', "Director Orin Vey stands shoulder-to-shoulder with Reid, Tessa, Mila, and Roman."),
+            *[PUT(w, x, 9) for w, x in ((R_TES, 10), (R_MIL, 11), (R_ORI, 12), (R_REI, 13), (R_ROM, 14))],
+            *WALK(12, 13, 'up', first='x'), {'wait': 20},
             P('ORIN', 'serious', "Funny how history rhymes, \\PN. All five of us spent a year at each other's throats..."),
+            MV(R_ORI, ['turn_left', 'wait 5', 'turn_right', 'wait 5', 'turn_down']),
             P('ORIN', 'angry', "...until you showed us what a real tyrant looks like."),
+            MV(R_REI, ['down']),
             P('REID', 'sad', "I gave up everything chasing your shadow—and I'd still rather lose beside them than win like you!"),
+            MV(R_TES, ['down']),
             P('TESSA', 'angry', "You aren't touching the Jewel! Not while one of us can still throw a Poké Ball!"),
+            MV(R_MIL, ['down']),
             P('MILA', 'serious', "We started this circuit together—and we're ending it together if that's what it takes!"),
+            MV(R_ROM, ['down']),
             P('ROMAN', 'angry', "Shut up and battle, \\PN! Let's finish this!"),
+            MV(R_TES, ['down', 'turn_down'], wait=False), MV(R_MIL, ['down', 'turn_down']),
             IF(ARENA + 'TrainerBattle.start(:RIVAL_TESSA, "Tessa", 4, :RIVAL_MILA, "Mila", 4)', [
                 S('pfm_set(:rb_ch20_ruin_f1)'),
+                MV(R_MIL, ['dir_fix_on', 'up', 'dir_fix_off'], wait=False), MV(R_TES, ['dir_fix_on', 'up', 'dir_fix_off', 'turn_right']),
                 P('TESSA', 'sad', "...Don't let them past you, Reid..."),
+                back(R_TES, 'left', 'up 3', 'right 2', 'turn_down'), back(R_MIL, 'up 3', 'turn_down'),
                 HEAL,
             ]),
         ]),
         IF('pfm?(:rb_ch20_ruin_f1) && !pfm?(:rb_ch20_ruin_f2)', [
-            N('Narration', "Roman steps in front of Tessa and Mila's fallen line, coat torn, eyes burning cold."),
+            *[PUT(w, x, y) for w, x, y in ((R_TES, 11, 7), (R_MIL, 10, 7), (R_ORI, 12, 9), (R_REI, 13, 10), (R_ROM, 14, 10))],
+            *WALK(12, 13, 'up', first='x'),
+            MV(R_ROM, ['through_on', 'left 2', 'down', 'turn_down']), {'wait': 10},                                  # in front of the two of them, and in your way
             P('ROMAN', 'angry', "Told you back in Lumen to bring six real Pokémon. Never thought I'd wish you hadn't."),
+            MV(R_REI, ['down', 'turn_down']),
             P('REID', 'angry', "One last push, Roman—shoulder to shoulder! For Ferrow's Landing!"),
             IF(ARENA + 'TrainerBattle.start(:RIVAL_REID, "Reid", 6, :RIVAL_ROMAN, "Roman", 6)', [
                 S('pfm_set(:rb_ch20_ruin_f2)'),
+                MV(R_ROM, ['dir_fix_on', 'left', 'dir_fix_off', 'turn_right']), MV(R_REI, ['turn_right', 'wait 8']),
                 P('REID', 'sad', "...Mina... I'm sorry..."),
+                back(R_ROM, 'left 2', 'up 4', 'right 4', 'turn_down'), back(R_REI, 'right', 'up 4', 'turn_down'),
                 HEAL,
             ]),
         ]),
         IF('pfm?(:rb_ch20_ruin_f2) && !pfm?(:rb_ch20_ruin_f3)', [
-            N('Narration', "Director Orin Vey steps out alone over the fractured marble—no Mandate behind him, only quiet resolve."),
+            *[PUT(w, x, 7) for w, x in ((R_MIL, 10), (R_TES, 11), (R_ROM, 13), (R_REI, 14))], PUT(R_ORI, 12, 9),
+            *WALK(12, 13, 'up', first='x'), MV(R_ORI, [{'speed': 3}, 'down 2', 'turn_down']), {'wait': 10},
             P('ORIN', 'serious', "Every road they walked, every dream they carried—and you emptied them all to fill a belt."),
             P('ORIN', 'angry', "If there is one ounce of mercy left in Velmora, it stops you right here!"),
             IF(ARENA + 'TrainerBattle.start(:DIRECTOR_ORIN, "Orin", 2)', [
                 S('pfm_set(:rb_ch20_ruin_f3)'),
                 P('ORIN', 'sad', "...You won. Look around the stands, Champion. Not a single cheer."),
+                MV('player', ['turn_left', 'wait 14', 'turn_right', 'wait 14', 'turn_up']),                          # you do
+                MV(R_ORI, ['through_on', {'speed': 3}, 'right', 'turn_left']),                                            # and he gets out of the way
                 HEAL,
             ]),
         ]),
         IF('pfm?(:rb_ch20_ruin_f3)', [
-            S('Prismfall::StageTableau.show("pf_stage_ch20_prism_finale", 2.6)'),
-            N('Narration', "All seventeen stolen Plates slam forcefully into the Hollow Jewel Crucible with a shriek of fractured glass!"),
-            N('Narration', "Under bruised eclipse skies, ARCEUS—The Eighteen—is dragged down to face the usurper alone!"),
-            S('Prismfall::StageTableau.hide'),
-            IF('Prismfall::Bosses.wild_battle(:ARCEUS_FINALE)', [
-                N('Narration', "The eighteen choruses fracture into white silence. Arceus's radiant wheel dims to cold, unmoving stone."),
-                N('Narration', "The wind dies completely across Crownhaven."),
+            *[PUT(w, x, 7) for w, x in ((R_MIL, 10), (R_TES, 11), (R_ROM, 13), (R_REI, 14))], PUT(R_ORI, 13, 11, 'left'),
+            *WALK(12, 12, 'up', first='x'), {'tone': [-60, -70, -30, 60, 40]}, {'wait': 24},
+            PLATES('there'), {'wait': 20}, PLATES('slam'), FLASH(255, 255, 255, 235, 18), SHAKE(8, 12, 50),
+            MV(R_MIL, [{'opacity': 0}], wait=False), MV(R_TES, [{'opacity': 0}], wait=False), MV(R_ROM, [{'opacity': 0}], wait=False), MV(R_REI, [{'opacity': 0}], wait=False), MV(R_ORI, [{'opacity': 0}]),
+            SE('Cries/ARCEUS'), S('Prismfall::StageTableau.show("pf_stage_ch20_prism_finale", 3.0)'), S('Prismfall::StageTableau.hide'),
+            IF('Prismfall::Eighteen.battle', [
+                {'tone': [-20, -20, -20, 120, 20]}, PLATES('stone'), S('pbBGMFade(3.0); pbBGSFade(3.0)'), {'wait': 60},
             ] + BLACK + [
                 S('pfm_card(:PF_RB_ENDING_RUIN, "RUIN ENDING — THE HOLLOW JEWEL")'),
-            ] + FADEIN + [
-                N('Narration', "No banners stir on the Coronation Plinth. No ferry bell rings down at Ferrow's Landing."),
-                N('Narration', "Seventeen Plates hum cold inside the stone at your feet—obedient, airless, and forever still."),
-                N('Narration', "You sit alone on the stone throne beneath a motionless, cloudless sky."),
-                N('Narration', "No rivals. No music—only distant wind over empty marble."),
-                S('pfm_set(:ruin_ending_clear)'),
-                SETV(1),
-            ]),
+                PLATES('off'), S('pfm_set(:ruin_ending_clear)'), SETV(1), S('pfm_set(:rb_epilogue, :ruin)'), {'transfer': {'map': 100, 'x': 34, 'y': 54, 'dir': 'down'}},
+            ], [PLATES('off')]),
         ]),
     ]
 
 
 def altar_finale():
     scene = [IF('$game_variables[169] == 0', [IF(RUIN, ruin(), canon())])]
+    is_ruin, not_ruin = 'choice(:ch12_ruin_ponr) == :ruin', 'choice(:ch12_ruin_ponr) != :ruin'
+    here = lambda who, at, sprite, cond, **kw: extra(who[3:], at, sprite, 'down', CH20, AT(1), cond=cond, **kw)
     return [
         ev('RB Crucible finale (Altar Stage)', (11, 13), page([]),
-           page(scene, cond=CH20, trigger='autorun'),
+           page(scene, cond=CH20, trigger='autorun', through=True),
            page(HIDE, cond=AT(1))),
-        ev('RB Orin (Crucible)', (13, 13), page([]),
-           page([P('ORIN', 'neutral', "Whenever you're ready, Champion.")], 'ORIN', 'down', cond=CH20),
-           page(HIDE, cond=AT(1))),
+        here(ORI, (12, 6), 'ORIN', not_ruin), here(SOL, (12, 8), 'SOLIS', not_ruin), here(ILA, (13, 7), 'ILANA', not_ruin), here(PAR, (9, 16), 'REID', not_ruin),
+        here(HAR, (11, 17), 'HARLAN', not_ruin), here(ZYG, (13, 17), 'Followers/ZYGARDE', not_ruin, step=True),
+        here(R_ORI, (12, 9), 'ORIN', is_ruin), here(R_REI, (13, 9), 'REID', is_ruin), here(R_TES, (10, 9), 'TESSA', is_ruin), here(R_MIL, (11, 9), 'MILA', is_ruin), here(R_ROM, (14, 9), 'ROMAN', is_ruin),
     ]
+
+
+# ---- 100: Ferrow's Landing, afterwards. Tessa's porch, and the end of the pier, where you're left standing. -------------------------
+E_TES, E_BALL, E_BRO = 'RB Tessa (epilogue porch)', 'RB Ball (epilogue porch)', 'RB Net-mender'
+FIVE = {'REID': ('RB Reid (epilogue)', (33, 53), 'right'), 'ROMAN': ('RB Roman (epilogue)', (35, 53), 'left'), 'JUNO': ('RB Juno (epilogue)', (33, 56), 'down'),
+        'TESSA': ('RB Tessa (epilogue)', (35, 55), 'left'), 'MILA': ('RB Mila (epilogue)', (33, 55), 'down')}
+POD = ['RB Lapras %d (epilogue)' % i for i in (1, 2, 3)]
+
+
+def epilogue():
+    who = {k: v[0] for k, v in FIVE.items()}
+    EP = 'pfm_get(:rb_epilogue)'
+    lines = {
+        'open_sky': [
+            P('JUNO', 'happy', "Look at that water. Not a chain or a pylon in sight—just tide and open wind."),
+            TURN(who['MILA'], 'right'),
+            P('MILA', 'happy', "And Gran says Frostwick's chimneys finally smell like pinewood again instead of ozone."),
+            TURN(who['TESSA'], 'face_player'),
+            P('TESSA', 'happy', "Don't get too misty-eyed. Half of Velmora's still waiting for our new Champion to buy lunch."),
+            MV(who['REID'], ['face_player', {'jump': [0, 0]}]),
+            P('REID', 'happy', "Eighteen badges, one saved world... and I STILL owe you a rematch, Champion!"),
+            TURN(who['ROMAN'], 'left'),
+            P('ROMAN', 'smug', "Get in line, scarf-boy. I called first crack at the title."),
+            MV(who['REID'], ['turn_right', {'jump': [0, 0]}]),
+            P('REID', 'shocked', "Hey—I met them on this pier first!")],
+        'quiet_vigil': [
+            MV(who['MILA'], ['face_player', {'jump': [0, 0]}]),
+            P('MILA', 'happy', "Every time your watch rotates, Champion, these pilings stay reserved for you."),
+            TURN(who['TESSA'], 'face_player'),
+            P('TESSA', 'happy', "Knew you'd keep the sky steady for us. Don't forget how to take a day off."),
+            MV(who['REID'], ['face_player', {'jump': [0, 0]}]),
+            P('REID', 'happy', "Eighteen badges, a whole region on your watch... and I STILL owe you a rematch, Champion!"),
+            TURN(who['ROMAN'], 'left'),
+            P('ROMAN', 'smug', "Get in line, scarf-boy. Champions don't dodge challengers.")],
+        'seven_hearths': [
+            P('JUNO', 'happy', "Seven hearths, seven charters—and nobody signing anyone else's future ever again."),
+            TURN(who['TESSA'], 'face_player'),
+            P('TESSA', 'smug', "Took a region of stubborn Wardens, one runaway ferry rookie, and zero gilded thrones."),
+            MV(who['MILA'], ['face_player', {'jump': [0, 0]}]),
+            P('MILA', 'happy', "Next Festival's gonna be loud enough to wake Wyrmspine!"),
+            MV(who['REID'], ['face_player', {'jump': [0, 0]}]),
+            P('REID', 'happy', "Eighteen badges, seven free roads... and I STILL owe you a rematch, Champion!"),
+            TURN(who['ROMAN'], 'left'),
+            P('ROMAN', 'smug', "Get in line, scarf-boy.")],
+    }
+    swim = [MV(p, ['through_on', {'speed': 3}, 'right %d' % n], wait=False) for p, n in zip(POD, (12, 12, 10))]
+    light = {'open_sky': [12, 6, -6, 0], 'quiet_vigil': [40, 6, -34, 0], 'seven_hearths': [34, 0, -20, 0]}
+    good = [
+        # the porch: your eyes are there, and you aren't
+        S('$game_player.transparent = true; $game_player.moveto(12, 33)'),
+        S('[["%s", 12, 32, 4], ["%s", 13, 31, 2]].each { |n, x, y, d| e = pfm_event(n); (e.moveto(x, y); e.direction = d; e.opacity = 255) if e }' % (E_TES, E_BRO)),
+        *[IF('%s == :%s' % (EP, k), [{'tone': v + [24]}]) for k, v in light.items()], S('PrismfallStaging.black = false'), {'wait': 30},
+        MV(E_BRO, ['through_on', 'down', 'turn_down']), {'wait': 12}, SOFT('Battle catch click', 80), {'wait': 8},                       # the case on the rail: one click
+        MV(E_BALL, [{'opacity': 255}, {'jump': [0, 0]}]), SOFT('Battle ball drop', 60), {'wait': 14},
+        MV(E_TES, ['turn_right', 'wait 10']), {'wait': 8}, TURN(E_BRO, 'left'), {'wait': 10}, TURN(E_TES, 'left'), {'wait': 26},                     # she looks, and then she's got something in her eye
+        *BLACK,
+        # and the pier
+        S('$game_player.moveto(34, 54); $game_player.direction = 2; $game_player.transparent = false'),
+        *[S('e = pfm_event("%s"); e.opacity = 255 if e' % v[0]) for v in FIVE.values()], *[S('e = pfm_event("%s"); e.opacity = 255 if e' % p) for p in POD],
+        *[IF('%s == :%s' % (EP, k), [{'tone': v + [24]}]) for k, v in light.items()], S('PrismfallStaging.black = false'), {'wait': 16},
+        *swim, {'wait': 40}, SE('Cries/LAPRAS'), {'wait': 40},
+        *[IF('%s == :%s' % (EP, k), v) for k, v in lines.items()],
+        {'wait': 20}, TURN(who['ROMAN'], 'down', wait=False), TURN(who['REID'], 'down', wait=False), TURN(who['MILA'], 'down', wait=False), TURN(who['TESSA'], 'down', wait=False), MV('player', ['turn_down']),
+        SE('Cries/LAPRAS'), {'wait': 70}, *BLACK, S('pfm_set(:rb_epilogue, nil); $game_map.need_refresh = true'), {'wait': 10}, *FADEIN, S('PrismfallStaging.black = false')]
+    # Ruin: the pier you came in on. The tide's in, and there isn't anybody. Nothing is said about it.
+    empty = [
+        S('$game_map.events.each_value { |e| e.opacity = 0 if !e.character_name.to_s.empty? }; pbBGMStop; pbBGSStop'),
+        {'tone': [-30, -34, -10, 170, 40]}, S('PrismfallStaging.black = false'), {'wait': 50},
+        MV('player', ['turn_left', 'wait 24', 'turn_right', 'wait 24', 'turn_up', 'wait 30']), MV('player', [{'speed': 2}, 'up 3', 'wait 30', 'turn_down', 'wait 40']),
+        *BLACK, S('pfm_set(:rb_epilogue, nil); $game_map.need_refresh = true'), {'transfer': {'map': 491, 'x': 12, 'y': 9, 'dir': 'down'}}, *FADEIN, S('PrismfallStaging.black = false')]
+    good_only = 'map_flag(:rb_epilogue)'
+    there = {'var': [STEP, 1]}
+    look = lambda name, at, sprite, d, **kw: ev(name, at, page([]), page([{'comment': 'Condition: ' + good_only}], sprite, d, cond=there, through=True, opacity=0, **kw))
+    return [ev('RB Epilogue', (30, 58), page([]), page([{'comment': 'Condition: ' + good_only}, IF('%s == :ruin' % EP, empty, good)], cond=there, trigger='autorun', through=True)),
+            look(E_TES, (12, 32), 'TESSA', 'left'), look(E_BALL, (13, 33), 'Object ball', 'down')] + \
+           [look(n, at, k, d) for k, (n, at, d) in FIVE.items()] + \
+           [look(p, at, 'Followers/LAPRAS', 'right', step=True) for p, at in zip(POD, ((18, 54), (16, 56), (20, 57)))]
 
 
 def main():
     SL.patch('491_temple_arena_altar_stage.yaml', 491, altar_finale(), tag=TAG)
-    print('story_reboot_ch20: 491 patched cleanly')
+    SL.patch('100_ferrows_landing.yaml', 100, epilogue(), tag=TAG)
+    print('story_reboot_ch20: 491, 100 patched cleanly')
 
 
 if __name__ == '__main__':

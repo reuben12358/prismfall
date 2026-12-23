@@ -27,8 +27,8 @@ module Prismfall
     NAMES      = ["RB Patrol 1", "RB Patrol 2", "RB Patrol 3"].freeze
     BIRD       = "RB Patrol bird"
     IDS        = { NAMES[0] => 9861, NAMES[1] => 9862, NAMES[2] => 9863, BIRD => 9864 }.freeze
-    # Story maps with an army of their own on them
-    NOT_HERE   = [893, 920].freeze
+    # Story maps with an army of their own on them, and two towns
+    NOT_HERE   = [360, 400, 893, 920].freeze
 
     # chapter => who comes: [trainer type, names] twice, the bird, and what types they raise
     WHO = {
@@ -69,11 +69,12 @@ module Prismfall
 
     def chapter; return $game_variables[102].to_i; end
 
-    # A road: outdoors, with grass, and nobody else's story on it
+    # A road: outdoors, with grass on it or people waiting to battle (the Wyrmspine is bare rock), and nobody else's story there
     def road?(map_id = $game_map.map_id)
       return false if NOT_HERE.include?(map_id)
       meta = GameData::MapMetadata.try_get(map_id)
       return false if !meta || !meta.outdoor_map
+      return true if defined?(Prismfall::RuinReturns) && Prismfall::RuinReturns.land(map_id)
       return !GameData::Encounter.get(map_id, ($PokemonGlobal.encounter_version rescue 0)).nil?
     end
 
@@ -278,7 +279,7 @@ module Prismfall
 
     # n sets, one a species: this garrison's types first; if they've heard about you, the ones that don't mind it before those
     def sets(n, types, avoid, r)
-      pool = Spire::SETS.select { |s| (s[:tier] - tier).abs <= 1 && (s[:types] & types).any? && !avoid.include?(s[:species]) && !stone?(s) }
+      pool = Spire::SETS.select { |s| (s[:tier] - tier).abs <= 1 && (s[:types] & types).any? && !avoid.include?(s[:species]) && fit?(s) }
       t = heard
       order = pool.group_by { |s| s[:species] }.to_a.shuffle(random: r)
       order = order.sort_by.with_index { |(_sp, a), i| [t ? Effectiveness.calculate(t, *a[0][:types]) : 0, i] } if t
@@ -286,6 +287,9 @@ module Prismfall
       picks = order.first(half) + order.drop(half).shuffle(random: r).first(n - half)
       return picks.map { |_sp, a| a[r.rand(a.length)] }.sort_by { |s| s[:tier] }
     end
+
+    # Ordinary people's Pokemon: no legendaries, nothing out of the Outer Shatter
+    def fit?(set); return !stone?(set) && !(Prismfall.respond_to?(:legendary_species?) && Prismfall.legendary_species?(set[:species])); end
 
     # Mega Stones are for people with names
     def stone?(set); return GameData::Item.try_get(set[:item])&.flags.to_a.include?("MegaStone"); end

@@ -93,6 +93,7 @@ begin
         bad << "#{mode} #{ch}: level #{all.map(&:level).uniq} not #{lv}" if all.map(&:level).uniq != [lv]
         bad << "#{mode} #{ch}: trained" if mode == :CASUAL && all.any? { |p| p.ev.values.sum > 0 || p.iv.values.max > 20 }
         bad << "#{ch}/#{m}: a Mega Stone" if all.any? { |p| p.item&.flags.to_a.include?("MegaStone") }
+        bad << "#{ch}/#{m}: a legendary" if all.any? { |p| Prismfall.legendary_species?(p.species) }
         bad << "#{ch}/#{m}: no moves" if all.any? { |p| p.moves.empty? }
         bad << "#{ch}/#{m}: same name twice" if t.map(&:name).uniq.length != t.length
         all.each { |p| seen[p.species] += 1 }

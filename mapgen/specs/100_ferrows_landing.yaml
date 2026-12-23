@@ -2481,16 +2481,16 @@ events:
   story: reboot_ch1
 - type: event
   name: RB Net-mender
-  at: [2, 32]
+  at: [13, 31]
   pages:
   - commands: ['Net-Mender: ...Afternoon.', 'Net-Mender: Careful of the hooks by the rail. Tide brings in half the bay''s driftwood.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 10, dir: left}
+    graphic: {sprite: NPC 10, dir: down}
   story: reboot_ch1
 - type: event
   name: RB Closed case
-  at: [2, 33]
+  at: [13, 33]
   pages:
   - commands:
     - 'Net-Mender: Don''t mind the box. Old habit—easier to keep it by the door than throw it out.'
@@ -2684,3 +2684,413 @@ events:
     cond:
       var: [RB_CH1_STEP, 4]
   story: reboot_ch1
+- type: event
+  name: RB Epilogue
+  at: [30, 58]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: map_flag(:rb_epilogue)'}
+    - if: pfm_get(:rb_epilogue) == :ruin
+      then:
+      - {script: '$game_map.events.each_value { |e| e.opacity = 0 if !e.character_name.to_s.empty? }; pbBGMStop; pbBGSStop'}
+      - tone: [-30, -34, -10, 170, 40]
+      - {script: PrismfallStaging.black = false}
+      - {wait: 50}
+      - move:
+          who: player
+          route: [turn_left, wait 24, turn_right, wait 24, turn_up, wait 30]
+          wait: true
+      - move:
+          who: player
+          route:
+          - {speed: 2}
+          - up 3
+          - wait 30
+          - turn_down
+          - wait 40
+          wait: true
+      - tone: [-255, -255, -255, 0, 18]
+      - {wait: 18}
+      - {script: 'pfm_set(:rb_epilogue, nil); $game_map.need_refresh = true'}
+      - transfer: {map: 491, x: 12, y: 9, dir: down}
+      - tone: [0, 0, 0, 0, 18]
+      - {wait: 18}
+      - {script: PrismfallStaging.black = false}
+      else:
+      - {script: '$game_player.transparent = true; $game_player.moveto(12, 33)'}
+      - {script: '[["RB Tessa (epilogue porch)", 12, 32, 4], ["RB Net-mender", 13, 31, 2]].each { |n, x, y, d| e = pfm_event(n); (e.moveto(x, y); e.direction = d;
+          e.opacity = 255) if e }'}
+      - if: pfm_get(:rb_epilogue) == :open_sky
+        then:
+        - tone: [12, 6, -6, 0, 24]
+      - if: pfm_get(:rb_epilogue) == :quiet_vigil
+        then:
+        - tone: [40, 6, -34, 0, 24]
+      - if: pfm_get(:rb_epilogue) == :seven_hearths
+        then:
+        - tone: [34, 0, -20, 0, 24]
+      - {script: PrismfallStaging.black = false}
+      - {wait: 30}
+      - move:
+          who: RB Net-mender
+          route: [through_on, down, turn_down]
+          wait: true
+      - {wait: 12}
+      - {script: 'pbSEPlay("Battle catch click", 80, 100) rescue nil'}
+      - {wait: 8}
+      - move:
+          who: RB Ball (epilogue porch)
+          route:
+          - {opacity: 255}
+          - jump: [0, 0]
+          wait: true
+      - {script: 'pbSEPlay("Battle ball drop", 60, 100) rescue nil'}
+      - {wait: 14}
+      - move:
+          who: RB Tessa (epilogue porch)
+          route: [turn_right, wait 10]
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Net-mender
+          route: [turn_left]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Tessa (epilogue porch)
+          route: [turn_left]
+          wait: true
+      - {wait: 26}
+      - tone: [-255, -255, -255, 0, 18]
+      - {wait: 18}
+      - {script: '$game_player.moveto(34, 54); $game_player.direction = 2; $game_player.transparent = false'}
+      - {script: e = pfm_event("RB Reid (epilogue)"); e.opacity = 255 if e}
+      - {script: e = pfm_event("RB Roman (epilogue)"); e.opacity = 255 if e}
+      - {script: e = pfm_event("RB Juno (epilogue)"); e.opacity = 255 if e}
+      - {script: e = pfm_event("RB Tessa (epilogue)"); e.opacity = 255 if e}
+      - {script: e = pfm_event("RB Mila (epilogue)"); e.opacity = 255 if e}
+      - {script: e = pfm_event("RB Lapras 1 (epilogue)"); e.opacity = 255 if e}
+      - {script: e = pfm_event("RB Lapras 2 (epilogue)"); e.opacity = 255 if e}
+      - {script: e = pfm_event("RB Lapras 3 (epilogue)"); e.opacity = 255 if e}
+      - if: pfm_get(:rb_epilogue) == :open_sky
+        then:
+        - tone: [12, 6, -6, 0, 24]
+      - if: pfm_get(:rb_epilogue) == :quiet_vigil
+        then:
+        - tone: [40, 6, -34, 0, 24]
+      - if: pfm_get(:rb_epilogue) == :seven_hearths
+        then:
+        - tone: [34, 0, -20, 0, 24]
+      - {script: PrismfallStaging.black = false}
+      - {wait: 16}
+      - move:
+          who: RB Lapras 1 (epilogue)
+          route:
+          - through_on
+          - {speed: 3}
+          - right 12
+          wait: false
+      - move:
+          who: RB Lapras 2 (epilogue)
+          route:
+          - through_on
+          - {speed: 3}
+          - right 12
+          wait: false
+      - move:
+          who: RB Lapras 3 (epilogue)
+          route:
+          - through_on
+          - {speed: 3}
+          - right 10
+          wait: false
+      - {wait: 40}
+      - {se: Cries/LAPRAS}
+      - {wait: 40}
+      - if: pfm_get(:rb_epilogue) == :open_sky
+        then:
+        - '\pf[JUNO,happy]Juno: Look at that water. Not a chain or a pylon in sight—just tide and open wind.'
+        - move:
+            who: RB Mila (epilogue)
+            route: [turn_right]
+            wait: true
+        - '\pf[MILA,happy]Mila: And Gran says Frostwick''s chimneys finally smell like pinewood again instead of ozone.'
+        - move:
+            who: RB Tessa (epilogue)
+            route: [face_player]
+            wait: true
+        - '\pf[TESSA,happy]Tessa: Don''t get too misty-eyed. Half of Velmora''s still waiting for our new Champion to buy lunch.'
+        - move:
+            who: RB Reid (epilogue)
+            route:
+            - face_player
+            - jump: [0, 0]
+            wait: true
+        - '\pf[REID,happy]Reid: Eighteen badges, one saved world... and I STILL owe you a rematch, Champion!'
+        - move:
+            who: RB Roman (epilogue)
+            route: [turn_left]
+            wait: true
+        - '\pf[ROMAN,smug]Roman: Get in line, scarf-boy. I called first crack at the title.'
+        - move:
+            who: RB Reid (epilogue)
+            route:
+            - turn_right
+            - jump: [0, 0]
+            wait: true
+        - '\pf[REID,shocked]Reid: Hey—I met them on this pier first!'
+      - if: pfm_get(:rb_epilogue) == :quiet_vigil
+        then:
+        - move:
+            who: RB Mila (epilogue)
+            route:
+            - face_player
+            - jump: [0, 0]
+            wait: true
+        - '\pf[MILA,happy]Mila: Every time your watch rotates, Champion, these pilings stay reserved for you.'
+        - move:
+            who: RB Tessa (epilogue)
+            route: [face_player]
+            wait: true
+        - '\pf[TESSA,happy]Tessa: Knew you''d keep the sky steady for us. Don''t forget how to take a day off.'
+        - move:
+            who: RB Reid (epilogue)
+            route:
+            - face_player
+            - jump: [0, 0]
+            wait: true
+        - '\pf[REID,happy]Reid: Eighteen badges, a whole region on your watch... and I STILL owe you a rematch, Champion!'
+        - move:
+            who: RB Roman (epilogue)
+            route: [turn_left]
+            wait: true
+        - '\pf[ROMAN,smug]Roman: Get in line, scarf-boy. Champions don''t dodge challengers.'
+      - if: pfm_get(:rb_epilogue) == :seven_hearths
+        then:
+        - '\pf[JUNO,happy]Juno: Seven hearths, seven charters—and nobody signing anyone else''s future ever again.'
+        - move:
+            who: RB Tessa (epilogue)
+            route: [face_player]
+            wait: true
+        - '\pf[TESSA,smug]Tessa: Took a region of stubborn Wardens, one runaway ferry rookie, and zero gilded thrones.'
+        - move:
+            who: RB Mila (epilogue)
+            route:
+            - face_player
+            - jump: [0, 0]
+            wait: true
+        - '\pf[MILA,happy]Mila: Next Festival''s gonna be loud enough to wake Wyrmspine!'
+        - move:
+            who: RB Reid (epilogue)
+            route:
+            - face_player
+            - jump: [0, 0]
+            wait: true
+        - '\pf[REID,happy]Reid: Eighteen badges, seven free roads... and I STILL owe you a rematch, Champion!'
+        - move:
+            who: RB Roman (epilogue)
+            route: [turn_left]
+            wait: true
+        - '\pf[ROMAN,smug]Roman: Get in line, scarf-boy.'
+      - {wait: 20}
+      - move:
+          who: RB Roman (epilogue)
+          route: [turn_down]
+          wait: false
+      - move:
+          who: RB Reid (epilogue)
+          route: [turn_down]
+          wait: false
+      - move:
+          who: RB Mila (epilogue)
+          route: [turn_down]
+          wait: false
+      - move:
+          who: RB Tessa (epilogue)
+          route: [turn_down]
+          wait: false
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
+      - {se: Cries/LAPRAS}
+      - {wait: 70}
+      - tone: [-255, -255, -255, 0, 18]
+      - {wait: 18}
+      - {script: 'pfm_set(:rb_epilogue, nil); $game_map.need_refresh = true'}
+      - {wait: 10}
+      - tone: [0, 0, 0, 0, 18]
+      - {wait: 18}
+      - {script: PrismfallStaging.black = false}
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [RB_CH20_STEP, 1]
+    through: true
+  story: reboot_ch20
+- type: event
+  name: RB Tessa (epilogue porch)
+  at: [12, 32]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: map_flag(:rb_epilogue)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: TESSA, dir: left, opacity: 0}
+    cond:
+      var: [RB_CH20_STEP, 1]
+    through: true
+  story: reboot_ch20
+- type: event
+  name: RB Ball (epilogue porch)
+  at: [13, 33]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: map_flag(:rb_epilogue)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object ball, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH20_STEP, 1]
+    through: true
+  story: reboot_ch20
+- type: event
+  name: RB Reid (epilogue)
+  at: [33, 53]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: map_flag(:rb_epilogue)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: REID, dir: right, opacity: 0}
+    cond:
+      var: [RB_CH20_STEP, 1]
+    through: true
+  story: reboot_ch20
+- type: event
+  name: RB Roman (epilogue)
+  at: [35, 53]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: map_flag(:rb_epilogue)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: ROMAN, dir: left, opacity: 0}
+    cond:
+      var: [RB_CH20_STEP, 1]
+    through: true
+  story: reboot_ch20
+- type: event
+  name: RB Juno (epilogue)
+  at: [33, 56]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: map_flag(:rb_epilogue)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH20_STEP, 1]
+    through: true
+  story: reboot_ch20
+- type: event
+  name: RB Tessa (epilogue)
+  at: [35, 55]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: map_flag(:rb_epilogue)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: TESSA, dir: left, opacity: 0}
+    cond:
+      var: [RB_CH20_STEP, 1]
+    through: true
+  story: reboot_ch20
+- type: event
+  name: RB Mila (epilogue)
+  at: [33, 55]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: map_flag(:rb_epilogue)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: MILA, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH20_STEP, 1]
+    through: true
+  story: reboot_ch20
+- type: event
+  name: RB Lapras 1 (epilogue)
+  at: [18, 54]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: map_flag(:rb_epilogue)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/LAPRAS, dir: right, opacity: 0}
+    cond:
+      var: [RB_CH20_STEP, 1]
+    through: true
+    step_anime: true
+  story: reboot_ch20
+- type: event
+  name: RB Lapras 2 (epilogue)
+  at: [16, 56]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: map_flag(:rb_epilogue)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/LAPRAS, dir: right, opacity: 0}
+    cond:
+      var: [RB_CH20_STEP, 1]
+    through: true
+    step_anime: true
+  story: reboot_ch20
+- type: event
+  name: RB Lapras 3 (epilogue)
+  at: [20, 57]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: map_flag(:rb_epilogue)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/LAPRAS, dir: right, opacity: 0}
+    cond:
+      var: [RB_CH20_STEP, 1]
+    through: true
+    step_anime: true
+  story: reboot_ch20

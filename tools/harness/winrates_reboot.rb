@@ -251,6 +251,27 @@ end
   end
 end
 
+# The people on the road who come back on Ruin (Core 089, 2026-12-23): RET<ch> two of them at once, RET<ch>1 one on their own. Who, by the map
+# they stand on: [trainer type, name, version].
+{ 14 => [780, :STONE, :MOUNTAIN, [:HIKER, "Gunnar"], [:COOLTRAINER_F, "Rosalind"]], 16 => [403, :IRON, nil, [:FOREMAN, "Briggs"], [:SCIENTIST, "Pask"]],
+  18 => [634, :PIXIE, :MEADOW, [:AROMALADY, "Melisande"], [:FISHERMAN, "Aylmer"]], 19 => [520, :PIXIE, nil, [:YOUNGSTER, "Pim"], [:LASS, "Dory"]] }.each do |ch, (map, plate, field, *who)|
+  [2, 1].each do |n|
+    WR::FIGHTS["RET#{ch}#{(n == 1) ? '1' : ''}"] = { :label => "Ch#{ch} Ruin: #{who.first(n).map(&:last).join(' and ')} again (#{n})", :cap => 0, :badges => ch - 1, :size => 6, :field => field, :r4 => true, :double => n == 2,
+                                                      :foe => proc { [:WARDGUARD, "Aldous", 0] },
+                                                      :start => proc {
+                                                        $game_variables[102] = ch
+                                                        $game_map.define_singleton_method(:map_id) { map }
+                                                        r = Prismfall::RuinReturns
+                                                        hs = who.first(n).map { |t, nm| { :type => t, :name => nm, :version => 0, :met => true, :plate => plate } }
+                                                        foes = [r.build(hs[0], n)]
+                                                        foes << r.build(hs[1], n, foes[0]) if n == 2
+                                                        setBattleRule("canLose"); setBattleRule("double") if n == 2
+                                                        setBattleRule("field", field) if field
+                                                        r.fight(foes)
+                                                      } }
+  end
+end
+
 # Ordinary road trainers (2026-12-18). The fought walk of Acts II-III (020_RealBattles.rb) lost 52% of its first tries
 # against the ordinary trainers of the Snowy Mountain roads and 0-7% on most other fields, with the party above them
 # in level. These cells put the same trainers in front of the test's typical team at the cap in force, on their road's
