@@ -4725,3 +4725,25 @@ stand-ins: please make them better. "That's them. From the poster." / "They're s
 **Five side caves** (719, 727, 729 in Chapter 13; 875, 876 in Chapter 18), procedural like the other 160. Yours to redraw: keep the ids and the two ends.
 
 **One of my tools was eating your work:** `plan_areas.py` rewrote the end of `design/maps.json` and would have dropped the eight Outer Shatter maps. Caught before it was committed; it only adds now.
+
+### 41. Chapter 20 happens on the map, and the people on the road come back (Claude, 2026-12-23, night)
+
+**Chapter 20, both routes, has no text boxes left** (42 until today). Every line you wrote is still there; the brackets are staged.
+
+- **The seventeen Plates** come up out of the ring's pylons, each with a beam to the middle (`090_SeventeenPlates.rb`; `pf_plates(:rise)` and so on, all listed at the top of the file). They're the
+  item icons for now. **Drawn Plates and a lit pylon would lift the whole chapter:** a 48x48 sprite each and one lit version of the pylon's head.
+- **The last fight:** six Plates come down off the ring and are six Arceus, standing round you, before each team. Your colours and sounds for the three choirs are kept (`026_RebootStaging_Hooks.rb`); the
+  boxes under them are gone, and so are the two before each rival's memory (`then_begins`). The rival says it better a minute later.
+- **It was being fought on a beach.** No field and no road meant the default picture. It's the Prism Arena now.
+- **The epilogue is at Ferrow's Landing:** Tessa and her brother on the terrace, his case on the rail, one click, one Ball. Then the five of them at the end of the pier, and a pod of Lapras. You're left standing there, which
+  is where the post-game starts. The Lapras could do with ripples.
+- **Ruin** ends on the same pier, grey, with nobody on it. Then you're back in the arena.
+- **Tessa's brother was standing in the bushes behind the lighthouse.** (2, 32) was a porch before the town was redrawn. He's on the terrace of the west house now, (13, 31), with his case on the rail. If you'd rather it was
+  another house, move both.
+- The giver of the 18-Plate Convergence stood next to the altar all through the Festival. She comes with the post-game now.
+- **"The grass here rustles differently than you remember..."** came up on the pier in the middle of all that. The grass does it itself now, the first time you're beside some.
+
+**If Reuben picks new endings,** the Plates, the choirs and the arena carry over. The three epilogue texts and cards are what goes.
+
+**The people on the road** (`089_RuinReturns.rb`, Ruin only; `design/RUIN_ROUTE.md`): 63 lines in `AGAIN`, `FIRST`, `HOME`, `TOOK`, `JUNK`, `LOSE`, `HOMEWARD`, by who they are (children, crooks, uniforms, everybody else) and by which
+Plate you took from them. Stand-ins. `HOME` is the one that wants you most: two or three lines for each land about what's different there now. `HOMEWARD` could use some for children.

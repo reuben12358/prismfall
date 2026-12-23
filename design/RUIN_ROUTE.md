@@ -134,12 +134,28 @@ The target is twelve hours of its own, and hard in more ways than numbers.
    **The patrols are built (2026-12-23, `Core 088`, `run_ruin_patrols.rb`).** From Chapter 13, on any road with grass: a bird with a ring on its leg comes down, looks at you and goes; twenty-six
    steps later two of the local garrison run up and it's two against you. Nothing says so. Get off that road in time and nobody finds you. They tell each other what type you hit people with, so
    they send Pokémon that don't mind it, and whoever does is holding the Berry. The fourth patrol has a third trainer, straight after, no rest. Two a chapter. Measured over 18 fights each: on Standard
-   6-17% for the test's unprepared team and 11-67% for a prepared one (Gym 18 is 3%), on Hard 0-6%, on Casual about 90%. Since the roads can be left, every one of them can be avoided. **Left:** the ordinary trainers coming back.
+   6-17% for the test's unprepared team and 11-67% for a prepared one (Gym 18 is 3%), on Hard 0-6%, on Casual about 90%. Since the roads can be left, every one of them can be avoided.
+
+   **The people on the road come back, too (2026-12-23, `Core 089`, `run_ruin_returns.rb`).** You take a Plate, and the ordinary trainers of that land get up again: 363 people on 133 maps, the
+   hiker, the twins, the boy from the first road of all. They don't shout and run. They stand where they always stood and turn as you go by. Come within sight and they walk over, and whoever else
+   is on that road comes running, so it's nearly always two against you. They have the Pokemon they had when you met, grown up, at your cap. Beat them and they go home, and nobody ever stands
+   there again: by Chapter 19 the roads are empty.
+   **Their rule: you robbed them, so they rob you.** When one of theirs goes down, the Pokemon that did it loses what it's holding, and the next one they send out is holding it (all yours again
+   afterwards). The way through is to bring something nobody wants; they'll take an Iron Ball too, and they have a line for it.
+   When each land wakes: Lucent's roads after the throne, Ossaria after Darkglass Mine, Gravenmoor's after the Barrow, Zenith after the Crucible, Nadir after Underveil, Elowen after the Great Tree,
+   Ashkaar and Isenmar after the White Flame. No Gyms (the Wardens' last stands are there).
+
+   | 18 fights each | Casual | Standard | Standard, prepared | Hard |
+   |---|---|---|---|---|
+   | Ch14, two of them / one | 100% / 100% | 16% / 61% | 55% / 88% | 11% / 27% |
+   | Ch16, two / one | 88% / 94% | 5% / 16% | 11% / 61% | 0% / 0% |
+   | Ch18, two / one | 100% / 100% | 50% / 27% | 88% / 61% | 5% / 27% |
+   | Ch19, two / one | 94% / 100% | 0% / 38% | 33% / 61% | 0% / 0% |
 3. **The last stands become part of the road,** not optional spots, once they have scenes.
 
 **Gemini's (scenes, places, words)**
 1. **A raid for each Plate:** a real place to break into, with its own puzzle. Today you walk up and take it.
 2. **Somebody else's eyes, four times:** Tessa after Chapter 14, Mila before the steps, Reid going door to door, Harlan waking up. You play the people
    who are losing to you.
-3. **The world notices.** Shops shut, towns empty, old friends don't answer. Today only the prices and the light change.
+3. **The world notices.** Shops shut, towns empty, old friends don't answer. Today the prices and the light change, and the roads empty behind you (Core 089).
 4. **About 10,000 more words.** The bones are good. Celestine turning her back without a word is the best beat on the route.

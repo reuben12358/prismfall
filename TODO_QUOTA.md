@@ -14,7 +14,7 @@
 
 - [ ] **The Ruin route past Renegade's ten hours** (Reuben, 2026-12-22; `design/RUIN_ROUTE.md`). Done: counted and measured;
   the old story's leftovers off it; the Wardens' last stands on it; nobody holds back (Bosses 134: a rule from the story for
-  everybody, Hard teams and Hard's thinking on Standard, four and four in Ch19-20). Done 2026-12-23: the patrols (Core 088); the guardian of the Dread Plate (Bosses 137); every other Plate has one. Next, Claude: the robbed kingdoms' road trainers come back. **(Gemini)** the lines in Bosses 134 (REVIEW 29).
+  everybody, Hard teams and Hard's thinking on Standard, four and four in Ch19-20). Done 2026-12-23: the patrols (Core 088); the guardian of the Dread Plate (Bosses 137); every other Plate has one. The robbed kingdoms' road trainers come back (Core 089). **(Gemini)** the lines in Bosses 134 (REVIEW 29).
 - [ ] **Ruin's new outline** (Reuben, 2026-12-22; `design/RUIN_OUTLINE.md`). Done: the tipping point (Core 079: five offers from
   Vex, the five people they hurt, three friends who notice, the gate at the Veiled Throne). **(Gemini)** Chapters 12-16 rewritten
   so nobody knows, the crew, Tessa's, Mila's and Harlan's playable sections (REVIEW 31). Next, Claude, as scenes land: Vex's
@@ -22,10 +22,12 @@
 - [x] **The decisions of Acts I to III** (Reuben, 2026-12-23: "fix these first"; `design/WHO_YOU_BECOME.md`): six problems, forty contradictions
   (`story_zzz_who_you_become.py`, Core 085, 052, 086; `run_who_you_become.rb`, `back_button.py`). **(Gemini)** the lines and the throne's staging (REVIEW 36).
 - [x] **Chapters 13 to 18 staged** (2026-12-23): no narration boxes before Chapter 19, both routes. **(Gemini)** the lines, and what to draw (REVIEW 38). Chapters 19 and 20
-  wait for the endings.
+  followed the same day.
 - [x] **The Festival's web, and who came to watch** (Reuben, 2026-12-23; `design/FESTIVAL_WEB.md`; Core 082-084, 087): 29 people can enter, your story draws four; 19 more in the seats. Casual tuned
   to the usual 80-90%. **(Gemini)** the lines, portraits for Kael and Yrsa, seats on 491 (REVIEW 39).
-- [x] **Acts I to III staged** (2026-12-23): 23 scenes, every line kept, filmed. Chapter 19 too. Boxes left: Chapter 20 (42), after the endings.
+- [x] **Acts I to III staged** (2026-12-23): 23 scenes, every line kept, filmed. Chapter 19 too. Boxes left: none.
+- [x] **Chapter 20 staged** (2026-12-23), both routes: the arena, the Plates (Core 090), the last fight, and an epilogue at Ferrow's Landing. The endings themselves still wait for Reuben;
+  the Plates, the stage and the choirs are for whichever they are. **(Gemini)** REVIEW 41.
 - [x] **Every new-story scene played down every answer** (`tools/harness/run_every_scene.rb`, a check) and filmed (`rb_ch1/120_EveryScene.rb`).
 - [x] **Chapter 11's own decision:** Mila's broadcast (`:ch11_broadcast`). **(Gemini)** the lines (REVIEW 38).
 - [ ] **Chapters 3, 5 and 7 have no decision of their own,** only Vex's. They're Reid's, Solis's and Brann's chapters; they may not need one.
