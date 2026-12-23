@@ -12,7 +12,9 @@ those two calls in the built ring events, in place:
     TrainerBattle.start(:RIVAL_ROMAN, "Roman", 95)   ->   Prismfall::RivalMemory.duel(:RIVAL_ROMAN, "Roman", 95)
 
 Both return true on a win, so the rounds around them are untouched (plugins/Prismfall Bosses/123_Boss_RivalMemory.rb
-has the fight). Safe to run again; it runs after the chapter layer.
+has the fight). Safe to run again; it runs after the chapter layer. Since 2026-12-23 the web picks who you meet, and
+story_zzz_festival_web.py puts one call in place of each round: Prismfall::FestivalWeb.fight sends its rivals through the same
+duel, so there is nothing left here to swap once it has run.
 
     python3 -I layouts/story_zzz_rival_memory.py && python3 -I build.py 491 --no-preview
 """
@@ -64,7 +66,8 @@ def main():
             chunks[ci] = SL._events_chunk(lines, at, evs, ci == len(chunks) - 1)
             total += n
     if total: open(path, 'w', encoding='utf-8').write('\n---\n'.join(chunks))
-    if not total and not left: raise SystemExit('rival_memory: map %d has no semifinal call to swap' % MAP)
+    web = any('FestivalWeb.round(' in chunk for chunk in chunks)      # the web has taken the rounds over (082): its rivals go through duel there
+    if not total and not left and not web: raise SystemExit('rival_memory: map %d has no semifinal call to swap' % MAP)
     print('%d: %d call(s) swapped, %d in place' % (MAP, total, left))
 
 

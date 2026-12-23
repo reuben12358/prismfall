@@ -292,11 +292,22 @@ begin
   end
   check("stayed for Solis: Mila's gran is not at the waystation, and somebody minds the pups", look.call({ :ch10_mila_split => :stop_solis }, { 102 => 11 }, 569, "RB Sled-Pack Girl", "Mila's Grandmother", "RB Sled-Pack Girl") == [false, true])
   check("  saved it: she's by her stove", look.call({ :ch10_mila_split => :save_frostwick }, { 102 => 11 }, 569, "RB Sled-Pack Girl", "Mila's Grandmother", "RB Sled-Pack Girl") == [true, false])
+  web = Prismfall::FestivalWeb                    # who comes is the web's (Core 082, run_festival_web.rb): here, what the throne left him with
+  web.define_singleton_method(:fight) { |who, n| $played << [who, n]; true }
+  heard = []
+  Object.send(:define_method, :pbMessage) { |t, *_a| heard << t.to_s; 0 }
   { :harlan => true, :plate => true, :zygarde => false }.each do |v, lost|
-    fresh({ :ch12_throne => v, :ch12_ruin_ponr => :canon }, 102 => 19, 168 => 4)
-    r = play(491, "RB Festival ring 1")
-    check("  #{v}: #{lost ? 'the missing pieces of Zygarde come back at the Festival' : 'Zygarde was never in pieces'}", words(r).include?("the rest of him") == lost && words(r).include?("Complete Forme"), words(r)[0, 160])
+    [[:HARLAN, lost], [:REID, false]].each do |last, pieces|
+      fresh({ :ch12_throne => v, :ch12_ruin_ponr => :canon }, 102 => 19, 168 => 4)
+      Prismfall.state.narrative[:festival_web] = web.make.merge(:foes => [:DORIAN, :TAMSIN, :ROOK, last], :why => {})
+      heard.clear
+      r = play(491, "RB Festival ring 1")
+      check("  #{v}, #{last} in the final: #{pieces ? 'the missing pieces of Zygarde come back' : (last == :HARLAN ? 'Zygarde was never in pieces' : 'no Zygarde, and nobody looks for it')}",
+            heard.join(" ").include?("the rest of him") == pieces && heard.join(" ").include?("that is ZYGARDE") == (last == :HARLAN) && $played == [[last, 4]] &&
+            words(r).include?("Velmora has a new Champion") && $game_variables[102] == 20, heard.join(" ")[0, 200])
+    end
   end
+  Object.send(:define_method, :pbMessage) { |*_a| 0 }
   { { :ch8_reids_bridge => :cover } => "to my face!", { :ch8_reids_bridge => :turn_in, :ch1_tide_stone => :turned_in, :ch6_mirefen_strike => :convoy } => "signed Saltmere over" }.each do |h, line|
     fresh(h, 102 => 10, 159 => 0)
     r = play(712, "RB Astrid (Standoff)", "Step between both lines for Anja's League arbitration")

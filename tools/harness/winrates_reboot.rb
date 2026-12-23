@@ -195,6 +195,23 @@ duo.call("R16REIMIL", [:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2], 15, :NEW
 duo.call("R20TESMIL", [:RIVAL_TESSA, "Tessa", 4, :RIVAL_MILA, "Mila", 4], 18, :PRISM_ARENA, "Ch20 Ruin Route: Tessa and Mila (Prism Arena, double)")
 duo.call("R20REIROM", [:RIVAL_REID, "Reid", 6, :RIVAL_ROMAN, "Roman", 6], 18, :PRISM_ARENA, "Ch20 Ruin Route: Reid and Roman (Prism Arena, double)")
 duo.call("R19HOLAST_R", [:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2], 18, :MOUNTAIN, "Ch19 Hollis and Astrid at the Eighteen Gates, Ruin Route (Mountain, double)")
+# Ch19, the Festival (Core 082-084): anybody the web can send. FW_REID as they come in the first three rounds (their ace on two
+# bars), FWF_REID in the final (their Hard team, three bars). The rivals' three stages (Bosses 123) aren't staged here: all six at once.
+Prismfall::FestivalWeb::PEOPLE.each do |who, d|
+  tt, nm, v = d[:trainer]
+  { "FW" => [2, 0], "FWF" => [4, (who == :HARLAN) ? 0 : 100] }.each do |key, (n, more)|
+    WR::FIGHTS["#{key}_#{who}"] = WR4.story(tt, nm, v, 18, 0, :PRISM_ARENA, "Ch19 #{nm}, #{n == 4 ? 'the final' : 'the first rounds'} (Prism Arena)").merge(
+      :start => proc {
+        setBattleRule("canLose"); setBattleRule("field", :PRISM_ARENA)
+        begin
+          Prismfall::FestivalWeb.fighting = n
+          TrainerBattle.start(tt, nm, v + (Prismfall::Difficulty.standard? ? more : 0))
+        ensure
+          Prismfall::FestivalWeb.fighting = nil
+        end
+      })
+  end
+end
 WR::FIGHTS["R20TAG"] = WR4.tag(:RIVAL_REID, "Reid", 98, [:DOCTOR_SOLIS, "Dr. Solis", 2, :FIXER_ILANA, "Ilana", 4], 18, 0,
                                :PRISM_ARENA, "Ch20 the tag battle: Reid beside you vs Dr. Solis and Ilana (Prism Arena)")
 

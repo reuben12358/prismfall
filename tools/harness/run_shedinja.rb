@@ -88,6 +88,7 @@ Dir[File.join(__dir__, "..", "..", "mapgen", "specs", "*.yaml")].sort.each do |f
 end
 
 fights[[:trio]] = "the Trio Keepers (Bosses 125, placed by Gemini)" if defined?(Prismfall::TrioGauntlet)
+Prismfall::FestivalWeb::PEOPLE.each_value { |pe| fights[[:trainer, *pe[:trainer]]] ||= "491 the Festival (Core 082 picks who)" }
 # The Unseen Quorum (post-game, Bosses 131): checked before Gemini places them
 GameData::Trainer.each do |t|
   next if !t.trainer_type.to_s.start_with?("QUORUM_") || t.version >= 100

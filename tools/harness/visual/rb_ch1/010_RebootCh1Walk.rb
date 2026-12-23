@@ -1102,5 +1102,6 @@ load "/home/claude/prismfall/tools/harness/visual/rb_ch1/095_EarlyFaces.rb" if E
 load "/home/claude/prismfall/tools/harness/visual/rb_ch1/100_TippingPoint.rb" if ENV["RB_TIP"].to_s != ""
 load "/home/claude/prismfall/tools/harness/visual/rb_ch1/110_WhoYouBecome.rb" if ENV["RB_WYB"].to_s != ""
 load "/home/claude/prismfall/tools/harness/visual/rb_ch1/120_EveryScene.rb" if ENV["RB_SCENES"].to_s != ""
+load (ENV["RB_KIT"] || "/home/claude/prismfall") + "/tools/harness/visual/rb_ch1/130_FestivalWeb.rb" if ENV["RB_WEB"].to_s != ""      # RB_KIT: another worktree
 # RB_REAL=1: every battle is fought, not auto-won (the Act I difficulty walk)
 load "/home/claude/prismfall/tools/harness/visual/rb_ch1/020_RealBattles.rb" if ENV["RB_REAL"] == "1"
