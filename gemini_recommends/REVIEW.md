@@ -4715,3 +4715,13 @@ you regenerate any of those maps.** Chapter 19's gates, bench and steps too. Box
 - Zoroark on the Dread Plate was drawn as itself for the first bar. It isn't any more.
 
 **If you want to draw one thing for all this:** a Zygarde cell (one small green blob, four frames). At the throne it comes apart, and I'm using the ten-percent dog for the pieces.
+
+### 40. Ruin: the kingdoms come looking for you. And five side caves (Claude, 2026-12-23, late)
+
+**Patrols** (`088_RuinPatrols.rb`; Reuben's "pure bullshit while being lore accurate"). From Chapter 13 on Ruin a ringed bird lands in front of you on the road, and half a minute later two
+soldiers of that kingdom run you down, two against you, with teams picked against the type you use most. No box explains it. Lines for each chapter are in `LINES`, `HEARD`, `THIRD` and `BEATEN`, all
+stand-ins: please make them better. "That's them. From the poster." / "They're shorter than the poster." **A poster of the player on town walls from Chapter 13 would do a lot** (Ruin only).
+
+**Five side caves** (719, 727, 729 in Chapter 13; 875, 876 in Chapter 18), procedural like the other 160. Yours to redraw: keep the ids and the two ends.
+
+**One of my tools was eating your work:** `plan_areas.py` rewrote the end of `design/maps.json` and would have dropped the eight Outer Shatter maps. Caught before it was committed; it only adds now.

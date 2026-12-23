@@ -130,6 +130,11 @@ The target is twelve hours of its own, and hard in more ways than numbers.
    type that broke a bar does half to the next. Groudon, Giratina, Zekrom and Reshiram hold their own chapters' Plates already; Chapter 17 is Ilana's, and the quiet at the tree is worth more than a sixth fight.
 2. **The kingdoms fight back.** Wardguard patrols on the roads once you hold ten Plates; the ordinary trainers of a
    kingdom you robbed come back at full strength.
+
+   **The patrols are built (2026-12-23, `Core 088`, `run_ruin_patrols.rb`).** From Chapter 13, on any road with grass: a bird with a ring on its leg comes down, looks at you and goes; twenty-six
+   steps later two of the local garrison run up and it's two against you. Nothing says so. Get off that road in time and nobody finds you. They tell each other what type you hit people with, so
+   they send Pokémon that don't mind it, and whoever does is holding the Berry. The fourth patrol has a third trainer, straight after, no rest. Two a chapter. Measured over 18 fights each: on Standard
+   6-17% for the test's unprepared team and 11-67% for a prepared one (Gym 18 is 3%), on Hard 0-6%, on Casual about 90%. Since the roads can be left, every one of them can be avoided. **Left:** the ordinary trainers coming back.
 3. **The last stands become part of the road,** not optional spots, once they have scenes.
 
 **Gemini's (scenes, places, words)**
