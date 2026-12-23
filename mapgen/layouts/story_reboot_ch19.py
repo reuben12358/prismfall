@@ -67,7 +67,7 @@ def coronation_road():
             N('Narration', "Beneath bruised eclipse skies, three rivals who never agreed on anything stand shoulder-to-shoulder at the Arch:"),
             N('Narration', "Commander Hollis, Captain Astrid, and Warden Juno."),
             P('HOLLIS', 'serious', "I spent ten years fighting Isenmar's shields—and today I'm proud to stand beside Captain Astrid against you."),
-            P('ASTRID', 'angry', "You stole seventeen kingdoms' lifeblood and didn't even blink at the refugees burning on the dunes!"),
+            P('ASTRID', 'angry', "You stole seven kingdoms' lifeblood and didn't even blink at the refugees burning on the dunes!"),
             P('JUNO', 'sad', "...Please, \\PN. For the kid who stepped off Edda's ferry in Ferrow's Landing—stop right here!"),
             IF(fight(':COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2', 'MOUNTAIN'), [
                 S('pfm_set(:rb_ch19_ruin_tag_done)'),
@@ -98,8 +98,8 @@ def coronation_road():
 def processional_plaza():
     ruin = [IF(RUIN + ' && $game_variables[168] == 1', [
         N('Narration', "No Festival banners. No cheering crowd. Champion Harlan stands alone at the top of the marble steps."),
-        N('Narration', "Behind him, Zygarde Complete Forme towers in silent emerald fire against the eclipse sky."),
-        P('HARLAN', 'angry', "I pulled you clear in Lumen, kid—and watched you throw every friend you had into the fire for power!"),
+        N('Narration', "Behind him, Zygarde has pulled itself back together, every last piece. Its Complete Forme towers in silent emerald fire against the eclipse sky."),
+        P('HARLAN', 'angry', "I wished you luck in Lumen, kid—and watched you throw every friend you had into the fire for power!"),
         P('HARLAN', 'sad', "Eighteen badges meant a promise to every town that trusted you. You turned them into a crowbar."),
         P('HARLAN', 'serious', "Zygarde is the Guardian of Order. Neither of us is letting you cross that threshold!"),
         IF(fight(':CHAMPION_HARLAN, "Harlan", 2'), [
@@ -109,8 +109,8 @@ def processional_plaza():
     ])]
     eve = [IF('!' + RUIN, [
         N('Narration', "Champion Harlan sits on the lantern-lit bench, Zygarde's small emerald form curled quietly at his boots."),
-        P('HARLAN', 'happy', "Opening Day tomorrow. Twelve years wearing this coat, and I still can't sleep the night before."),
-        P('HARLAN', 'neutral', "Remember backstage in Lumen, \\PN? Four badges on your clip, ground humming under the city."),
+        P('HARLAN', 'happy', "Opening Day tomorrow. Twelve years wearing this coat, one Opening Day in all of it, and I still can't sleep the night before."),
+        P('HARLAN', 'neutral', "Remember backstage in Lumen, \\PN? Three badges on your clip, ground humming under the city."),
         P('HARLAN', 'happy', "I hoped you'd make it to this plaza. Didn't expect you to bring half the continent's hope with you."),
         P('HARLAN', 'serious', "Whatever happens when that bell rings tomorrow—you already walked the road the right way."),
     ], ruin)]
@@ -118,7 +118,7 @@ def processional_plaza():
     for e in t:
         e['pages'].append(page([], cond=AT(5), through=True))
     return [
-        ev('RB Harlan (Processional Plaza)', (25, 15), page([]), page(eve, 'HARLAN', 'down', cond=AT(1)), page(HIDE, cond=AT(5))),
+        ev('RB Harlan (Processional Plaza)', (25, 15), page([]), page(eve, 'HARLAN', 'down', cond=AT(1)), page(HIDE, cond=AT(2))),
     ] + t
 
 
@@ -132,7 +132,7 @@ def festival():
         N('Narration', "ROUND OF SIXTEEN! Sunlight floods the Prism Arena as seven kingdoms' banners roar in the rafters."),
         IF('Prismfall::Tallies.outer_autonomy < 3', [
             N('Stadium Announcer', "Entering the south ring—Verdance's own Warden, JUNO HALE!"),
-            P('JUNO', 'happy', "From Windfall Row's mossy paths all the way to Crownhaven's spotlights! Look at us, \\PN!"),
+            P('JUNO', 'happy', "From Gossamer Wood's mossy paths all the way to Crownhaven's spotlights! Look at us, \\PN!"),
             P('JUNO', 'serious', "Whole orchard's watching on the crystal screens—so don't hold back a single move!"),
             IF(fight(':RIVAL_JUNO, "Juno", 95'), [
                 P('JUNO', 'happy', "Ha! What a rush! Keep climbing, \\PN—I'll be screaming from the front row!"),
@@ -150,7 +150,8 @@ def festival():
         N('Narration', "QUARTERFINALS! The stadium floor thrums as the prism spotlights snap onto the center ring."),
         IF('Prismfall::Tallies.tessa_splits?', [
             N('Stadium Announcer', "From Ferrow's Landing and the Outer Resistance—challenger TESSA!"),
-            P('TESSA', 'serious', "You broke my trust on that bridge, \\PN—so I'm not stepping aside for your tidy happy ending."),
+            IF('pf_chose?(:ch8_reids_bridge, :cover)', [P('TESSA', 'serious', "You broke my trust on that bridge, \\PN—so I'm not stepping aside for your tidy happy ending.")],
+               [P('TESSA', 'serious', "You signed away two towns, \\PN, so I'm not stepping aside for your tidy happy ending.")]),
             P('TESSA', 'angry', "We started on the same salt road. Now prove your conviction can beat mine face-to-face!"),
             IF(fight(':RIVAL_TESSA, "Tessa", 95'), [
                 P('TESSA', 'neutral', "...Alright. You didn't flinch once."),
@@ -212,6 +213,10 @@ def festival():
     final = [
         N('Narration', "GRAND FINAL! The entire Prism Arena rises in a thunderous wave as Champion Harlan steps onto the dais."),
         SE('Cries/ZYGARDE'), {'wait': 12},
+        IF('pf_chose?(:ch12_throne, :harlan) || pf_chose?(:ch12_throne, :plate)', [       # the pieces nobody could find
+            P('HARLAN', 'shocked', "...Is that...? That's him. That's the rest of him! He's coming in over the seats!"),
+            P('HARLAN', 'happy', "Every last one of you. Took you long enough."),
+        ]),
         N('Narration', "Beside him, Zygarde surges in blazing emerald light into its full Complete Forme!"),
         P('HARLAN', 'happy', "Twelve years I held this floor waiting for a challenger who looked past the crown."),
         P('HARLAN', 'neutral', "Every road you walked—Saltmere, Frostwick, Underveil, the Glass Dunes—brought the whole region into these stands."),

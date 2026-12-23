@@ -76,7 +76,7 @@ events:
             - up
             - {opacity: 0}
             wait: true
-        - '\pf[MILA,happy]Mila: Ha! Let him chew on that dataset! Look ahead, \PN—Skyreach''s brass masts are breaking through the fog!'
+        - '\pf[MILA,happy]Mila: Ha! Let her chew on that dataset! Look ahead, \PN—Skyreach''s brass masts are breaking through the fog!'
         - var: [RB_CH11_STEP, 1]
         - tone: [-255, -255, -255, 0, 18]
         - {wait: 18}

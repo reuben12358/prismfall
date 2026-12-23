@@ -46,7 +46,11 @@ def P(who, expr, text, emote='', ev=''):
 def N(name, text): return '%s: %s' % (name, text)
 def S(code): return {'script': code}
 def IF(cond, then, els=None): return {'if': cond, 'then': then, **({'else': els} if els is not None else {})}
-def CH(opts, branches, cancel=None): return {'choices': opts, 'branches': branches, 'cancel': len(opts) - 1 if cancel is None else cancel}
+def CH(opts, branches, cancel=None):
+    """`cancel`: what the Back button picks, counted from 0 (left out: the last option); 0: Back does nothing, you have to answer.
+    RPG Maker counts from 1. Until 2026-12-23 the number went through as it was, so Back picked the option BEFORE the one
+    meant: "Yes" on every yes/no box of the new story, Vex's offers included (tools/audit/back_button.py)"""
+    return {'choices': opts, 'branches': branches, 'cancel': len(opts) if cancel is None else cancel and cancel + 1}
 def MV(who, route, wait=True): return {'move': {'who': who, 'route': route, 'wait': wait}}
 def SE(name): return {'se': name}
 def SETV(n): return {'var': [STEP, n]}
@@ -498,7 +502,7 @@ def cave():
 def oldtown():
     wren = [IF('!pfm?(:octave_1_done)', [
         N('Wren', 'Shh—hear how calm she is? People think Mimikyu only rattle when nobody\'s looking.'),
-        N('Wren', "I'm Wren—first voice of the Travelling Octave. Eight specialists, eight kingdoms, one harmony."),
+        N('Wren', "I'm Wren—first voice of the Travelling Octave. Eight specialists, seven kingdoms, one harmony."),
         N('Wren', "You've got a good ear for a rookie. I'll bank a Leaf Stone on your Octave tally right now."),
         N('Wren', 'Meet my seven peers across Velmora—in Antumbra, our sixth voice will entrust you with an Eevee!'),
         S('Prismfall::Reboot.octave_bank(1, :LEAFSTONE)'), S('pfm_set(:octave_1_done)')],

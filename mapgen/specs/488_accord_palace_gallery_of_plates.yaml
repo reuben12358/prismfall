@@ -239,4 +239,17 @@ events:
   at: [8, 12]
   item: STARPIECE
   hidden: true
+- type: event
+  name: RB Gallery Curator
+  at: [21, 13]
+  pages:
+  - commands:
+    - if: Prismfall::Tallies.ruin?
+      then: ['Gallery Curator: Every plinth''s been empty since the Mandate. I hear you know where some of them are.']
+      else: ['Gallery Curator: Eighteen plinths, seventeen Plates. Nobody''s ever told me what the last one was for.', 'Gallery Curator: Every one of them''s been
+          empty since the Mandate. I still dust them. It''s in the job.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 14, dir: right}
+  story: who_you_become
 raw: data/raw/488.npy

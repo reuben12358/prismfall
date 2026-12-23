@@ -2200,7 +2200,7 @@ events:
       - ['Net-Mender: ...Keep your own pace. Crownhaven''s loud enough without letting it tell you what you''re worth.', 'Net-Mender: My little sister''s already
           up the road somewhere. Red scarf, sharp mouth.', 'Net-Mender: If she acts like she doesn''t care whether she wins, don''t buy it.']
       - ['Net-Mender: Smartest thing anyone''s said on this porch all week.']
-      cancel: 1
+      cancel: 2
     - {script: 'pfm_set(:sq07_tessa_porch_found)'}
     trigger: action
     move: fixed

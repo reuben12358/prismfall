@@ -862,7 +862,7 @@ events:
             - {script: 'pfm_set(:rb_octave7_done)'}
             else: ['Octave Singer (Moon): The shadows outlasted your cadence. Rest beneath the lanterns and try again.']
         - ['Octave Singer (Moon): The dark is patient. Return when you wish to sing.']
-        cancel: 1
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_OCTAVE_SINGER, dir: down}

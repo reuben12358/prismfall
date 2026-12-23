@@ -977,7 +977,7 @@ events:
         - {wait: 6}
         - selfswitch: [A, true]
         - tone: [0, 0, 0, 0, 16]
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: VEX, dir: right}

@@ -129,7 +129,7 @@ def reverse_depths():
         N('Narration', "Giratina lowers its bone-gold crest—not in wrath, but in solemn, crushing weight. Prove your answer in silence."),
         IF('Prismfall::Bosses.wild_battle(:GIRATINA_DEPTHS)', [
             N('Narration', "The drifting arches settle. Defeated cleanly, Giratina bows its vast head once toward you."),
-            N('Narration', "Shadow folds cleanly around the Spooky Plate and draws it deep into the rift—sealed beyond Orin's reach forever."),
+            N('Narration', "Shadow folds cleanly around the Spooky Plate and draws it deep into the rift, a long way past Orin's reach."),
         ] + done),
     ]
     juno = [
@@ -137,7 +137,7 @@ def reverse_depths():
         N('Narration', "Juno sprints out of the Barrow portal—coat frost-bitten, breathless, tears shining in the violet glow!"),
         P('JUNO', 'angry', "STOP! \\PN—I rode all the way from Verdance hoping every single rumor was a lie!"),
         P('JUNO', 'sad', "Everyone told me you shattered Lucent's throne. I told them they were wrong—I told them I *knew* you!"),
-        N('Juno', "Remember Windfall Row?! Remember laughing about who'd hit Crownhaven's gate first?!"),
+        N('Juno', "Remember Gossamer Wood?! Remember laughing about who'd hit Crownhaven's gate first?!"),
         P('JUNO', 'angry', "Look at your hands, \\PN! Put down the Spooky Plate—or you're going straight through ME!"),
         IF('setBattleRule("field", :HOLLOW_CATHEDRAL); TrainerBattle.start(:RIVAL_JUNO, "Juno", 7)', [
             P('JUNO', 'crying', "...I couldn't stop you. Even with everything I learned since Ferrow's Landing..."),

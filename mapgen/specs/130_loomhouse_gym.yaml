@@ -183,6 +183,190 @@ events:
       else:
       - 'Mother Loom''s first loom. The warp stops mid-row: up, down, up, down, up - and then nothing, as if she meant to
         come back to it.'
+- type: event
+  name: RB Tessa (Loomhouse)
+  at:
+  - 9
+  - 12
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: $game_variables[151] == 4 && !Prismfall::Choices.get(:ch2_moths)
+      then:
+      - if: pf_chose?(:tessa_ch2, :ambush)
+        then:
+        - '\pf[TESSA,sad]Tessa: The cages went up. Both of them. I thought, good. And then I looked inside.'
+        - 'Tessa: There''s twelve moths in there. The doors are wide open, and they won''t come out. I tried. They just sit
+          there.'
+        - '\pf[TESSA,serious]Tessa: And Vex''s lot are loading a cart. If we go now we can follow it, and we find out where
+          else they''re doing this.'
+        - 'Tessa: Or we go back up and stay with the moths. We can''t do both. I''ve been trying to make it both the whole
+          way here.'
+        else:
+        - '\pf[TESSA,sad]Tessa: I left them on.'
+        - 'Tessa: The cages. I had the page in my hand, and I thought, if I touch those switches they''ll know somebody''s
+          been. So I left them on.'
+        - 'Tessa: There''s a name on it. I''m not saying whose till I''m sure. It''s a big name.'
+        - 'Tessa: There''s twelve moths in there. I counted. I don''t know why I counted.'
+        - '\pf[TESSA,serious]Tessa: They''re there till morning. If we go back now we can let them out. Then they''ll pack
+          up and run, and this page is all we''ll ever have.'
+        - 'Tessa: Or we leave it the one night. There''s a cart coming at dawn. We follow it, and we find out where else they''re
+          doing this.'
+      - '\pf[TESSA,neutral]Tessa: Or it''s Tamsin''s wood. We could just tell Tamsin.'
+      - 'Tessa: Say something, \PN. I''m not good at this part.'
+      - choices:
+        - Go to the moths.
+        - Follow the cart.
+        - Tell Tamsin.
+        branches:
+        - - script: pf_choose(:ch2_moths, :them)
+          - tone:
+            - -255
+            - -255
+            - -255
+            - 0
+            - 16
+          - wait: 20
+          - se: Door slide
+          - wait: 20
+          - se: Cries/DUSTOX
+          - wait: 30
+          - tone:
+            - 0
+            - 0
+            - 0
+            - 0
+            - 16
+          - wait: 16
+          - '\pf[TESSA,happy]Tessa: Ten of them flew. Ten''s good. Ten''s really good.'
+          - 'Tessa: The other two sort of sat on my sleeve until it got light. They''re with the nurse.'
+          - '\pf[TESSA,neutral]Tessa: Vex''s lot have cleared out. Crates, cables, everything. They even took the string.'
+          - 'Tessa: ...No, I''d do it again. I''d just like to know where the carts went.'
+        - - script: pf_choose(:ch2_moths, :proof)
+          - tone:
+            - -255
+            - -255
+            - -255
+            - 0
+            - 16
+          - wait: 20
+          - se: Door slide
+          - wait: 50
+          - tone:
+            - 0
+            - 0
+            - 0
+            - 0
+            - 16
+          - wait: 16
+          - '\pf[TESSA,serious]Tessa: The river. There''s a barge with no name on it, and four more sets of cages on the deck.
+            I''ve got every stop it makes.'
+          - 'Tessa: So that''s four more woods. And we know which four, because we waited.'
+          - '\pf[TESSA,sad]Tessa: I went back up after. I stood there and held the doors for them. Seven flew.'
+          - 'Tessa: The other five wouldn''t. They can go any time they like. They just sit there.'
+        - - script: pf_choose(:ch2_moths, :tamsin)
+          - tone:
+            - -255
+            - -255
+            - -255
+            - 0
+            - 16
+          - wait: 20
+          - se: Door slide
+          - wait: 50
+          - se: Cries/DUSTOX
+          - wait: 20
+          - tone:
+            - 0
+            - 0
+            - 0
+            - 0
+            - 16
+          - wait: 16
+          - '\pf[TESSA,shocked]Tessa: She didn''t ask us who. She didn''t ask anything. She said sorry, and took the lamp,
+            and went.'
+          - '\pf[TAMSIN,sad]Tamsin: Eleven. There were twelve. I''m sorry. I know all of them, so I know which one.'
+          - '\pf[TAMSIN,neutral]Tamsin: They saw me. The people with the cages. I said it was my wood. I''ve never said that
+            to anybody before.'
+          - '\pf[TESSA,neutral]Tessa: ...I think that was right. I think it was right, and I think we''ve just got her into
+            trouble.'
+        cancel: 0
+      - tone:
+        - -255
+        - -255
+        - -255
+        - 0
+        - 16
+      - wait: 20
+      - selfswitch:
+        - A
+        - true
+      - tone:
+        - 0
+        - 0
+        - 0
+        - 0
+        - 16
+      - wait: 16
+      else:
+      - selfswitch:
+        - A
+        - true
+    trigger: autorun
+    move: fixed
+    graphic:
+      sprite: TESSA
+      dir: down
+    cond:
+      var:
+      - RB_CH2_STEP
+      - 4
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      self: A
+  story: who_you_become
+- type: event
+  name: RB Moth (Loomhouse)
+  at:
+  - 6
+  - 8
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: pf_chose?(:ch2_moths, :them)
+      then:
+      - selfswitch:
+        - A
+        - true
+    trigger: parallel
+    move: fixed
+    cond:
+      var:
+      - RB_CH2_STEP
+      - 5
+    through: true
+  - commands:
+    - se: Cries/DUSTOX
+    - 'Weaver Tibb: It came in behind you, and it''s been sat there ever since. I''ve given it some wool. I don''t know if
+      they like wool.'
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: Followers/DUSTOX
+      dir: down
+    cond:
+      var:
+      - RB_CH2_STEP
+      - 5
+      self: A
+    step_anime: true
+  story: who_you_become
 ---
 id: 131
 name: Loomhouse Gym - The Canopy
@@ -461,6 +645,12 @@ events:
       - if: '!(Prismfall::Reboot.act1? rescue false)'
         then:
         - Tamsin stands at the top of the hollow, among the webs. She has stopped fidgeting.
+      - if: (Prismfall::Reboot.act1? rescue false) && pf_chose?(:ch2_moths, :tamsin)
+        then:
+        - '\pf[TAMSIN,sad]Tamsin: Sorry. I haven''t slept. I''m all right.'
+      - if: (Prismfall::Reboot.act1? rescue false)
+        then:
+        - '\pf[TAMSIN,neutral]Tamsin: Your friend''s been. The loud one. He won, and he said to tell you. He said it twice.'
       - '\pf[TAMSIN,neutral]Tamsin: Gran wove the looms downstairs. She never came up here. She said the Bugs had better hands
         than hers, and she was right.'
       - '\pf[TAMSIN,sad]Tamsin: She held this village together for fifty years with thread and shouting. I''ve had it since

@@ -89,14 +89,14 @@ def gloaming():
     ]
     reid_cover = [
         N('Narration', "Reid vaults straight between Celestine and Ilana, Mega-band catching the moonlight on his wrist!"),
-        P('REID', 'happy', "Remember Lumen's vault, Ilana?! Six-nothing, right? I replayed every turn you took all winter!"),
-        P('REID', 'serious', "You told me standing in a doorway wasn't enough. Let's see how you handle BOTH of us now!"),
-        P('ILANA', 'serious', "...You stopped rushing blindly through doorways, Reid. Show me what you built!"),
+        P('REID', 'happy', "Remember Lumen, Ilana?! Six-nothing, right? I've replayed every turn you took since!"),
+        P('REID', 'serious', "You told me enthusiasm wasn't preparation. Let's see how you handle BOTH of us now!"),
+        P('ILANA', 'serious', "...You stopped rushing in, Reid. Good. Show me what you built!"),
     ]
     reid_defects = [
-        N('Narration', "Reid steps out of the silver mist beside Ilana—then turns his Stoutland squarely between her and Celestine!"),
-        P('ILANA', 'shocked', "Reid?! Stand down—that is a direct order!"),
-        P('REID', 'angry', "I watched you nearly drop a cavern roof on Cragholm's refugees, Ilana! I'm done taking orders!"),
+        N('Narration', "Reid comes out of the silver mist at a run, and his Stoutland plants itself squarely between Ilana and Celestine!"),
+        P('ILANA', 'shocked', "Reid. You walked out on me in Cragholm. I thought you'd gone home."),
+        P('REID', 'angry', "I watched you nearly drop a cavern roof on Cragholm's refugees, Ilana! I'm not going home while you're still doing this!"),
         P('REID', 'sad', "...I know I've got a lot to answer for, \\PN. Save the lecture for after we beat her."),
         P('REID', 'serious', "Right now, let's end this together!"),
     ]
@@ -148,7 +148,7 @@ def gloaming():
         IF('setBattleRule("field", :FAIRY_TALE); TrainerBattle.start(%s)' % ILANA_FIGHT, [
             S('pfm_set(:rb_ruin_ilana_done)'),
             P('ILANA', 'sad', "...Not even a hesitation. Gods help whatever's left at Wyrmrest..."),
-            N('Narration', "Ilana falls. You walk back to the Great Tree and tear the Pixie Plate from beneath its roots."),
+            N('Narration', "Ilana falls. In the case behind her is every Plate the Directorate had left. You walk back to the Great Tree and take the Pixie Plate as well."),
         ]),
     ])]
     t2 = strips('RB Cloister steps (Ruin)', [(x, 16) for x in (60, 61, 62)], AT(2), ruin_ilana)
@@ -168,7 +168,7 @@ def gloamwood_verge():
                   N('Octave Singer (Ribbon)', "Every ribbon answers a heartbeat. Will you dance the final measure with my Sylveon?"),
                   CH(['Accept the Ribbon test.', 'Not yet.'],
                      [[IF('Prismfall::Reboot.wild_pair([[:SYLVEON, 86, 0]], :FAIRY_TALE)',
-                          [N('Octave Singer (Ribbon)', "A flawless final tempo! Not a single note dropped across all eight kingdoms."),
+                          [N('Octave Singer (Ribbon)', "A flawless final tempo! Not a single note dropped across all seven kingdoms."),
                            N('Octave Singer (Ribbon)', "Hold that song close. After the Festival, the Crownhaven Gauntlet will open for you."),
                            S('pfm_set(:rb_octave8_done)')],
                           [N('Octave Singer (Ribbon)', "The ribbons slipped this time. Catch your breath under the trees and try again.")])],

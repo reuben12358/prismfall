@@ -1601,12 +1601,28 @@ events:
       - '\pf[ROOK,angry]Rook: Called a dawn quorum while half the outer delegates were still on the sleepers. Didn''t even let them vote!'
       - 'Rook: Directorate troops walked straight into Briarwick at sunrise and crated up Tamsin''s Insect Plate.'
       - '\pf[ROOK,sad]Rook: Didn''t even break a lock—just handed Tamsin a stamped receipt and called it protective custody.'
+      - if: pf_chose?(:ch2_moths, :tamsin)
+        then: ['Rook: They went to her first. She told them to their faces it was her wood, back in the spring, and somebody wrote it down.']
+        else: []
+      - 'Rook: Same in Duneholt. Sahar went for her lunch, and the Earth Plate was gone.'
+      - if: pf_chose?(:ch1_tide_stone, :turned_in)
+        then: ['Rook: And Ebbmouth. Somebody had given them a survey, so they knew where to dig.']
+      - if: pf_chose?(:ch8_reids_bridge, :let_cross)
+        then: ['Rook: And Ironreach. They already had the codes.']
       - '\pf[ROOK,serious]Rook: Worse: Commander Hollis is already crossing the Root Road into Verdance for the Meadow Plate!'
       - 'Rook: And get this—Roman''s riding flank on his east column. I don''t think he''s there for the scenery.'
       - '\pf[ROOK,happy]Rook: Oh—before my Arcade buddy hijacks the speaker again, I beamed the Rotom Catalog over your signal!'
       - 'Rook: That third plasma gremlin from Lumen kept pinging your Pokédex. Figure you need the backup more than my tills!'
       - {script: 'pbReceiveItem(:ROTOMCATALOG) if !$bag.has?(:ROTOMCATALOG)'}
+      - if: pf_chose?(:ch2_moths, :them)
+        then: ['\pf[ROOK,neutral]Rook: Tessa, about those cages. The rest of them never turned up. I''ve had people looking since Lumen.']
+        else:
+        - if: pf_chose?(:ch2_moths, :proof)
+          then: ['\pf[ROOK,happy]Rook: And Tessa, your map was right! Four more woods, and we''ve got every cage open. The last lot came out on Tuesday!']
+          else: []
       - '\pf[ROOK,serious]Rook: Give Hollis hell for me, \PN. And tell Juno Lumen''s keeping a lantern lit for Verdance.'
+      - if: pf_chose?(:ch8_reids_bridge, :let_cross)
+        then: ['Tessa: I got as far as the Rootdeep on my own. Don''t say anything. We''ll do this, and then we''ll talk about the bridge.']
       - '\pf[TESSA,angry]Tessa: Tamsin didn''t even get a warning... Orin''s done pretending the Festival Council is a partnership.'
       - '\pf[TESSA,serious]Tessa: Juno just stepped into Verdance''s mantle, and Hollis is already on her bridge. No detours—let''s run!'
       - var: [RB_CH9_STEP, 1]
@@ -1636,7 +1652,7 @@ events:
           then:
           - selfswitch: [A, true]
       - []
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: Followers/MUNNA, dir: down}

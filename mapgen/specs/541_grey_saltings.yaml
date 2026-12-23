@@ -361,7 +361,7 @@ events:
             - {heal: true}
           - {script: 'pfm_set(:ch1_tessa_check_done)'}
         - ['\pf[TESSA,deadpan]Tessa: Suit yourself. I''m heading for Gossamer Wood—something''s spooked the moth nests up there.']
-        cancel: 1
+        cancel: 2
       - move:
           who: RB Tessa (check)
           route: [through_on, up, up, up, up, up, up]
@@ -412,7 +412,7 @@ events:
             - {heal: true}
           - {script: 'pfm_set(:ch1_tessa_check_done)'}
         - ['\pf[TESSA,deadpan]Tessa: Suit yourself. I''m heading for Gossamer Wood—something''s spooked the moth nests up there.']
-        cancel: 1
+        cancel: 2
       - move:
           who: RB Tessa (check)
           route: [through_on, up, up, up, up, up, up]
@@ -458,7 +458,7 @@ events:
             - {heal: true}
           - {script: 'pfm_set(:ch1_tessa_check_done)'}
         - ['\pf[TESSA,deadpan]Tessa: Suit yourself. I''m heading for Gossamer Wood—something''s spooked the moth nests up there.']
-        cancel: 1
+        cancel: 2
       - move:
           who: RB Tessa (check)
           route: [through_on, up, up, up, up, up, up]
@@ -504,7 +504,7 @@ events:
             - {heal: true}
           - {script: 'pfm_set(:ch1_tessa_check_done)'}
         - ['\pf[TESSA,deadpan]Tessa: Suit yourself. I''m heading for Gossamer Wood—something''s spooked the moth nests up there.']
-        cancel: 1
+        cancel: 2
       - move:
           who: RB Tessa (check)
           route: [through_on, up, up, up, up, up, up]
@@ -550,7 +550,7 @@ events:
             - {heal: true}
           - {script: 'pfm_set(:ch1_tessa_check_done)'}
         - ['\pf[TESSA,deadpan]Tessa: Suit yourself. I''m heading for Gossamer Wood—something''s spooked the moth nests up there.']
-        cancel: 1
+        cancel: 2
       - move:
           who: RB Tessa (check)
           route: [through_on, up, up, up, up, up, up]
@@ -596,7 +596,7 @@ events:
             - {heal: true}
           - {script: 'pfm_set(:ch1_tessa_check_done)'}
         - ['\pf[TESSA,deadpan]Tessa: Suit yourself. I''m heading for Gossamer Wood—something''s spooked the moth nests up there.']
-        cancel: 1
+        cancel: 2
       - move:
           who: RB Tessa (check)
           route: [through_on, up, up, up, up, up, up]
@@ -642,7 +642,7 @@ events:
             - {heal: true}
           - {script: 'pfm_set(:ch1_tessa_check_done)'}
         - ['\pf[TESSA,deadpan]Tessa: Suit yourself. I''m heading for Gossamer Wood—something''s spooked the moth nests up there.']
-        cancel: 1
+        cancel: 2
       - move:
           who: RB Tessa (check)
           route: [through_on, up, up, up, up, up, up]
@@ -721,7 +721,7 @@ events:
           then:
           - selfswitch: [A, true]
       - []
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: Followers/ZANGOOSE, dir: down}

@@ -1546,11 +1546,16 @@ events:
           - '\pf[CORVIN,deadpan]Corvin: I just handed Zenith''s lead inspector a cup of filtered mire water to sign our receipt. He forgot his umbrella.'
           - '\pf[MAREN,happy]Maren: Clean water, open lifts, AND zero Crownhaven collars? Hah—you''ve got sharper hands than half my brokers!'
           - 'Maren: Alright, rookie—you earned Nadir''s door-key too. Neither Zenith nor Vex has a foothold left here!'
+          - '\pf[CORVIN,neutral]Corvin: There''s a price, since nobody''s asked. Those barges came for our marsh salts, for Lumen''s lamps. The towers have just filtered
+            them out.'
+          - 'Corvin: So the barges went home empty. It''ll be a dark few weeks up there. They aren''t my patients. I did think about it, for what that''s worth.'
           - '\pf[CORVIN,neutral]Corvin: The Toxic Plate rests undisturbed below. My Gym doors are open on the east boardwalk—earn Badge Six!'
           - var: [RB_CH6_STEP, 3]
         - - {script: 'pf_choose(:ch6_mirefen_strike, :strike)'}
           - '\pf[MAREN,happy]Maren: You stood with the bottom floor when it counted, \PN. Nadir doesn''t forget a debt.'
           - 'Maren: Flash our chalk-marks when you hit Underveil later—doors open for folks who don''t sell us out.'
+          - '\pf[CORVIN,neutral]Corvin: The barges went home empty, you''ll have noticed. They came for our marsh salts. It''s what goes in Lumen''s lamps.'
+          - 'Corvin: It''ll be a dark few weeks up there. They aren''t my patients. I did think about it, for what that''s worth.'
           - '\pf[CORVIN,sad]Corvin: The docks stay free—and while we held the steps, Vex''s crew tapped the south vein. The Toxic Plate is gone.'
           - '\pf[CORVIN,neutral]Corvin: Bitter medicine, \PN. My Gym doors are open on the east boardwalk—come earn Badge Six.'
           - var: [RB_CH6_STEP, 3]
@@ -1561,13 +1566,15 @@ events:
           - '\pf[CORVIN,deadpan]Corvin: Efficient, tidy, and permanently expensive. My Gym doors are open on the east boardwalk.'
           - var: [RB_CH6_STEP, 3]
         - []
-        cancel: 3
+        cancel: 4
       else:
       - choices: [Back Maren's dock strike, Back Zenith's relief convoy, Wait—I'll check the 3 Filter Towers first.]
         branches:
         - - {script: 'pf_choose(:ch6_mirefen_strike, :strike)'}
           - '\pf[MAREN,happy]Maren: You stood with the bottom floor when it counted, \PN. Nadir doesn''t forget a debt.'
           - 'Maren: Flash our chalk-marks when you hit Underveil later—doors open for folks who don''t sell us out.'
+          - '\pf[CORVIN,neutral]Corvin: The barges went home empty, you''ll have noticed. They came for our marsh salts. It''s what goes in Lumen''s lamps.'
+          - 'Corvin: It''ll be a dark few weeks up there. They aren''t my patients. I did think about it, for what that''s worth.'
           - '\pf[CORVIN,sad]Corvin: The docks stay free—and while we held the steps, Vex''s crew tapped the south vein. The Toxic Plate is gone.'
           - '\pf[CORVIN,neutral]Corvin: Bitter medicine, \PN. My Gym doors are open on the east boardwalk—come earn Badge Six.'
           - var: [RB_CH6_STEP, 3]
@@ -1578,7 +1585,7 @@ events:
           - '\pf[CORVIN,deadpan]Corvin: Efficient, tidy, and permanently expensive. My Gym doors are open on the east boardwalk.'
           - var: [RB_CH6_STEP, 3]
         - ['\pf[CORVIN,neutral]Corvin: Good instinct. One intake sits up by the Gutterfall lift; two more line Mirefen''s west and south wharves.']
-        cancel: 2
+        cancel: 3
     trigger: action
     move: fixed
     graphic: {sprite: CORVIN, dir: down}
@@ -2072,7 +2079,7 @@ events:
           - 'Boatwright: Keep your teeth off their backpack straps, little sparkplug.'
           - selfswitch: [A, true]
       - ['Boatwright: Suit yourself—I''ll be over here tying double knots.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: NPC 10, dir: down}
@@ -2264,7 +2271,7 @@ events:
         - tone: [0, 0, 0, 0, 24]
         - 'Lamplighter: ...They''re all lit. What did you do?'
       - ['Lamplighter: Then we''ll both stand here.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: NPC 19, dir: down}
@@ -2309,7 +2316,7 @@ events:
         - {wait: 6}
         - selfswitch: [A, true]
         - tone: [0, 0, 0, 0, 16]
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: VEX, dir: left}

@@ -146,7 +146,7 @@ events:
             - {script: 'pfm_set(:rb_octave2_done)'}
             else: ['Octave Singer (Noon): The noon glare threw off your timing—step into the shade and try again whenever you''re ready.']
         - []
-        cancel: 1
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_OCTAVE_SINGER, dir: down}

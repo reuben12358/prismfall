@@ -43,7 +43,7 @@ def lift_galleries():
         P('BASTIAN', 'serious', "Easy now, folks! These cables hauled three hundred tons of iron before the Mandate had a name."),
         N('Bastian', "They'll hold your carts, your goats, and your uncle's tea kettle—just stop leaning on the brake!"),
         N('Refugee', "Warden, the east cage is creaking—and someone's coming down the Spinefall stairs!"),
-        P('BASTIAN', 'neutral', "Eh? Speak to my right side, lad! Left ear stayed down in Seam Four back in '08!"),
+        P('BASTIAN', 'neutral', "Eh? Speak to my right side, lad! Left ear stayed down in Seam Four when I was your age!"),
         P('BASTIAN', 'happy', "Hah! \\PN! Heard Orin plastered fugitive notices across Zenith with your face on 'em."),
         N('Bastian', "Good! They spelled my name wrong on the last safety citation, too. Might frame yours beside it."),
         P('BASTIAN', 'serious', "Jokes aside... word reached us from Lucent. Harlan's hurt, the glass throne's down, and Orin's running hot."),

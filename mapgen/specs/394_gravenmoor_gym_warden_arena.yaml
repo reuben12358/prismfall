@@ -120,12 +120,12 @@ events:
     commands:
     - '\pf[YSOLDE,neutral,,RB Ysolde]Ysolde: Morwen taught me in this room. She''d stand there, where you are.'
     - 'Ysolde: She said the dead fight beside the living here, so you''d better be worth fighting beside.'
-    - '\pf[YSOLDE,sad,,RB Ysolde]Ysolde: I''m going to fight you, and then he''s going to do something I can''t stop.'
-    - 'Ysolde: I want you to know I tried. Win, please. It''ll be easier for you after.'
     - if: '(Prismfall.gym_battle(pfm_gym(:LEADER_YSOLDE), double: true) ? true : false)'
       then:
       - '\pf[YSOLDE,neutral,,RB Ysolde]Ysolde: There. Morwen''s room has a new name in it.'
-      - '\pf[YSOLDE,neutral,,RB Ysolde]Ysolde: Badge Fourteen is yours. Now walk east down the Noonless Road into the Barrow of the Wardens.'
+      - if: Prismfall::Tallies.ruin?
+        then: ['\pf[YSOLDE,neutral,,RB Ysolde]Ysolde: Badge Fourteen. It''s yours. I''d rather it wasn''t.']
+        else: ['\pf[YSOLDE,neutral,,RB Ysolde]Ysolde: Badge Fourteen is yours. Now walk east down the Noonless Road into the Barrow of the Wardens.']
       - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_YSOLDE))'}
       - \PN received the KNELL BADGE.
       - {script: 'pbReceiveItem(:TM30)'}
@@ -137,15 +137,19 @@ events:
           who: RB Ysolde
           route: [turn_up, wait 10, turn_down]
           wait: true
-      - '\pf[YSOLDE,panic,exclaim,RB Ysolde]Ysolde: He''s started. Come on.'
-      - '\pf[YSOLDE,serious,,RB Ysolde]Ysolde: No Directorate troops can cross into the Reverse Depths. Only Giratina watches over the Spooky Plate there—and it judges
-        every visitor by heart.'
+      - if: Prismfall::Tallies.ruin?
+        then: ['\pf[YSOLDE,sad,,RB Ysolde]Ysolde: There''s a lamp lit in here for whoever it was that got off that boat. I haven''t put it out.']
+        else: ['\pf[YSOLDE,serious,,RB Ysolde]Ysolde: No Directorate troops can cross into the Reverse Depths. Only Giratina watches over the Spooky Plate there—and
+            it judges every visitor by heart.']
       - selfswitch: [A, true]
   - trigger: action
     move: fixed
     graphic: {sprite: YSOLDE, dir: down}
-    commands: ['\pf[YSOLDE,serious,,RB Ysolde]Ysolde: No Directorate troops can cross into the Reverse Depths. Only Giratina watches over the Spooky Plate there—and
-        it judges every visitor by heart.']
+    commands:
+    - if: Prismfall::Tallies.ruin?
+      then: ['\pf[YSOLDE,sad,,RB Ysolde]Ysolde: There''s a lamp lit in here for whoever it was that got off that boat. I haven''t put it out.']
+      else: ['\pf[YSOLDE,serious,,RB Ysolde]Ysolde: No Directorate troops can cross into the Reverse Depths. Only Giratina watches over the Spooky Plate there—and
+          it judges every visitor by heart.']
     cond: {self: A}
   story: reboot_gyms45
 raw: data/raw/394.npy

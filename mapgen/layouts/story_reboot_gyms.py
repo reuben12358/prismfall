@@ -26,7 +26,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import storylayer as SL
 from story_act1_walk import spec_events
-from story_reboot_ch1 import P, N, S, page, ev, BACK, NAMES
+from story_reboot_ch1 import IF, P, N, S, page, ev, BACK, NAMES
 
 TAG = 'reboot_gyms'
 NAMES.update({'SAHAR': 'Sahar', 'CORVIN': 'Corvin', 'BRANN': 'Brann', 'KAITO': 'Kaito', 'ANJA': 'Anja',
@@ -55,12 +55,34 @@ OLD = ('sings', 'singing', 'never sang', 'chord', 'Imelda', 'Sovereign', 'Uncle 
        'let it grow', 'kind or tactical', 'Midnight', 'The seal', 'Reading Hall', 'and a Bleed', 'hand them to a clerk',
        'joke in there about Wardens', 'not going to make it', 'checked. Twice', 'sheathed for ten years',
        'One more thing', 'the lake breathes', 'legs in the bedrock', 'Everything you carry is strange', 'He wrote back',
-       'The Meadow badge is yours')      # Juno hands the badge over twice otherwise (her old line, then the script's)
+       'The Meadow badge is yours', "do something I can't stop", 'you to know I tried', "He's started")      # Juno hands the badge over twice otherwise (her old line, then the script's)
 OLD_SCRIPT = ('@@CH', 'pf_quests', 'pfm_quest', 'Memory)', 'Cries/LUCARIO')
 FADE = 'pfm_fade_out'                                                                     # with the walk outside
 OLD_IF = ('pf_choice', '$game_switches[', '_STEP', '$game_variables[129]', '$game_variables[345] >= 3')
 LEVEL = re.compile(r"\s*(?:And that badge|It's the bedside manner)[^.]*level[^.]*\.")   # the old curve's caps
 MAPREF = re.compile(r"\s*\((?:Map\s*)?`?\d[\d\s→`]*\)")                                 # "(Map 624)", "(`635`)"
+
+
+RUIN = 'Prismfall::Tallies.ruin?'
+# What the last six Wardens say with the badge, and after it, to a player on Ruin. Until 2026-12-23 they were as warm as
+# ever: Sigrun told the player with sixteen stolen Plates that every Warden in Velmora stood behind them. Stand-ins, for Gemini.
+ON_RUIN = {
+    13: [('BASTIAN', 'serious', "Badge Thirteen. League law. I'll not break it, even for you."),
+         ('BASTIAN', 'serious', "Up the stairs. Don't look at the people on your way.")],
+    14: [('YSOLDE', 'neutral', "Badge Fourteen. It's yours. I'd rather it wasn't."),
+         ('YSOLDE', 'sad', "There's a lamp lit in here for whoever it was that got off that boat. I haven't put it out.")],
+    15: [('MAGNUS', 'serious', "Badge Fifteen. You broke my steel fair."),
+         ('MAGNUS', 'deadpan', "I've built worse things than you. I always knew how to turn them off.")],
+    16: [('NYX', 'serious', "Badge Sixteen. Everybody down here's done something. I've never had one stand there and not be sorry."),
+         ('NYX', 'neutral', "Brann's outside. He carried it all the way down before he heard.")],
+    17: [('CELESTINE', 'sad', "Badge Seventeen. Take it quickly, please."),
+         ('CELESTINE', 'neutral', "I had a whole speech. It was about mercy. I can't find it.")],
+    18: [('SIGRUN', 'angry', "Badge Eighteen. Every Warden signed that pass before they knew what you were."),
+         ('SIGRUN', 'serious', "There's an altar up there, and a judge on it. I'll be standing in front of both.")],
+}
+# Bastian's lines after the badge are played upstairs at the lifts (story_reboot_ch13.py), and were heard twice word for word.
+AFTER = {13: [('BASTIAN', 'happy', "Badge Thirteen. You've got good boots on you, kid."),
+              ('BASTIAN', 'serious', "Get yourself up to the lifts, \\PN. I'm right behind you.")]}
 
 
 def script_lines(fname, heading):
@@ -69,6 +91,7 @@ def script_lines(fname, heading):
     body = src[src.index(heading):]
     body = body[body.index('```') + 3:]
     body = body[:body.index('```')]
+    body = body.split('--- IF RUIN')[0]          # Bastian said both roads' lines to everybody (2026-12-23)
     out, mood = [], None
     for ln in body.splitlines():
         m = re.match(r'\[portrait:\s*(\w+),\s*(\w+)\]', ln.strip())
@@ -103,11 +126,20 @@ def warden(n):
     def say(l):
         return P(l[0], l[1], l[2], '', name) if l[0] else N(l[1], l[2])
     first, rest = say(lines[0]), [say(l) for l in lines[1:]]
+    if n in AFTER: first, rest = say(AFTER[n][0]), [say(l) for l in AFTER[n][1:]]
+    if n in ON_RUIN:                     # the last six Wardens are fought after the throne (Ch12)
+        first = IF(RUIN, [say(ON_RUIN[n][0])], [first])
+        rest = [IF(RUIN, [say(ON_RUIN[n][1])], rest)]
 
     def fix(text):
         # Corvin hands over TM06 Toxic (design/WORLD.md's gym TM table) and then describes Poison Jab
         text = text.replace('Poison Jab. Close in, quick, and they go home feeling worse.',
                             'Toxic. A small dose that grows every turn. They go home feeling worse.')
+        # the old story's Valen and his seals, in Sigrun's mouth
+        text = text.replace("I held back for two years waiting to see if Valen was right about you! Not one inch today!",
+                            "I've been holding back since the war started! Not one inch today!")
+        text = text.replace(" — and for the record, Valen was right about you.", ".")
+        text = text.replace("Velmora wears eighteen divine Plates", "Velmora wears seventeen divine Plates")
         return LEVEL.sub('', text).replace(old_name, name)
 
     def walk(cs, top=False):

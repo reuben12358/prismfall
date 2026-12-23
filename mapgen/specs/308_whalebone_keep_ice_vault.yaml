@@ -237,7 +237,8 @@ events:
         - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full, \PN!'
         - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you drop out of?!'
         - '\pf[REID,serious]Reid: Tracked Solis''s drill freight north from the Ironway—and rode ahead to bolt Gran''s shutters myself!'
-        - '\pf[REID,happy]Reid: Me and Frostwick''s sled-pack are holding the Hoarwood pass right now. Nobody touches that stove on my watch!'
+        - '\pf[REID,happy]Reid: Frostwick''s sled-pack is holding the Hoarwood pass right now, and I''m going straight back to them. Nobody touches that stove on
+          my watch!'
         - 'Reid: Guess covering for me wasn''t such a bad bet after all, huh? Tear Solis''s rig apart and calm that sea god—GO!'
         - move:
             who: RB Reid (IceVault)
@@ -253,7 +254,7 @@ events:
           - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
             - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first, every single time!'
             - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
-            - '\pf[MILA,serious]Mila: Let him run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
+            - '\pf[MILA,serious]Mila: Let her run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
           - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
             - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
             - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash his drill and calm Kyogre NOW!'
@@ -267,7 +268,9 @@ events:
             - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
           cancel: 0
       - {script: 'Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)'}
-      - '\pf[SOLIS,shocked]Dr. Solis: Tidal pressure collapsing—aborting extraction rig! This data set is already priceless.'
+      - if: pf_chose?(:ch10_mila_split, :save_frostwick)
+        then: ['\pf[SOLIS,neutral]Dr. Solis: Tidal pressure collapsing. No matter. The Plate is already crated, and this data set is priceless.']
+        else: ['\pf[SOLIS,shocked]Dr. Solis: Tidal pressure collapsing—aborting extraction rig! This data set is already priceless.']
       - move:
           who: RB Solis (IceVault)
           route:
@@ -275,10 +278,118 @@ events:
           - up
           - {opacity: 0}
           wait: true
-      - {se: Earth4}
-      - {wait: 14}
-      - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into Ossaria''s dunes!'
+      - {script: 'pbScrollMapTo(16, 16, 4)'}
+      - {wait: 8}
+      - {se: Anim/Water3}
+      - move:
+          who: RB Kyogre (IceVault)
+          route:
+          - {opacity: 255}
+          wait: true
+      - {se: Cries/KYOGRE}
+      - {wait: 30}
+      - '\pf[MILA,shocked]Mila: It''s not doing anything. It''s just looking at us.'
+      - move:
+          who: RB Anja (IceVault)
+          route:
+          - {opacity: 255}
+          wait: true
+      - '\pf[ANJA,neutral]Anja: That''s been asleep under our harbour since before there was a harbour. My mother taught me to skate on top of it.'
+      - '\pf[MILA,sad]Mila: It''s worn out, Anja. Look at it. It doesn''t even know what year it is.'
+      - '\pf[ANJA,serious]Anja: I can ice it back over. It''d take me an hour. It goes down again, and nobody ever has to be afraid of it.'
+      - '\pf[MILA,angry]Mila: It only just woke up!'
+      - '\pf[ANJA,deadpan]Anja: Or the sea''s that way. Behind a wall I''d rather keep.'
+      - 'Anja: You stopped it, \PN, so it''s up to you. I''ll do it, whatever it is. I might not like it.'
+      - choices: [Open the sea wall., Put it back to sleep., Leave it be.]
+        branches:
+        - - {script: 'pf_choose(:ch10_kyogre, :sea)'}
+          - '\pf[ANJA,sad]Anja: That wall''s older than the town. ...All right. Mind your heads.'
+          - {se: Earthquake}
+          - {wait: 24}
+          - {se: Cries/KYOGRE}
+          - {wait: 20}
+          - move:
+              who: RB Kyogre (IceVault)
+              route:
+              - {opacity: 0}
+              wait: true
+          - {script: pbScrollMapToPlayer(4)}
+          - '\pf[MILA,happy]Mila: It looked back! Did you see? It looked back at us!'
+          - '\pf[ANJA,deadpan]Anja: I saw. It was taking my harbour with it.'
+          - {se: Earth4}
+          - {wait: 14}
+          - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into Ossaria''s dunes!'
+        - - {script: 'pf_choose(:ch10_kyogre, :sleep)'}
+          - '\pf[ANJA,serious]Anja: Right. Nobody talk to it.'
+          - tone: [-255, -255, -255, 0, 16]
+          - {wait: 20}
+          - {se: Anim/Ice2}
+          - {wait: 40}
+          - {se: Cries/KYOGRE}
+          - {wait: 40}
+          - move:
+              who: RB Kyogre (IceVault)
+              route:
+              - {opacity: 0}
+              wait: true
+          - {script: pbScrollMapToPlayer(6)}
+          - tone: [0, 0, 0, 0, 16]
+          - {wait: 16}
+          - '\pf[MILA,sad]Mila: It was looking at us the whole time.'
+          - '\pf[ANJA,neutral]Anja: I know. I was looking back.'
+          - {se: Earth4}
+          - {wait: 14}
+          - '\pf[ANJA,shocked]Anja: That''s the shelf. It turned over, going down. It''s sheared the whole southern shelf clean across the strait, into Ossaria''s
+            dunes!'
+        - - {script: 'pf_choose(:ch10_kyogre, :stay)'}
+          - '\pf[ANJA,neutral]Anja: ...So we just sit here?'
+          - if: pf_chose?(:ch10_mila_split, :save_frostwick)
+            then: ['\pf[MILA,serious]Mila: Ten minutes. Then I''m going down that hill to Gran with you or without you.']
+            else:
+            - if: pf_chose?(:ch10_mila_split, :stop_solis)
+              then: ['\pf[MILA,sad]Mila: Gran''s under that storm, and I left her there. ...Ten minutes. Then I''m going, and nobody talk to me on the way.']
+              else: ['\pf[MILA,neutral]Mila: Yeah. I think we just sit here.']
+          - tone: [-255, -255, -255, 0, 16]
+          - {wait: 20}
+          - {wait: 80}
+          - {se: Anim/Water1}
+          - {wait: 20}
+          - move:
+              who: RB Kyogre (IceVault)
+              route:
+              - {opacity: 0}
+              wait: true
+          - {script: pbScrollMapToPlayer(6)}
+          - tone: [0, 0, 0, 0, 16]
+          - {wait: 16}
+          - '\pf[ANJA,shocked]Anja: It''s gone. I looked down to pour the tea, and it''s gone.'
+          - '\pf[MILA,happy]Mila: It went under the wall! It could''ve gone the whole time!'
+          - '\pf[ANJA,neutral]Anja: Then what was it waiting for?'
+          - {se: Earth4}
+          - {wait: 14}
+          - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into Ossaria''s dunes!'
+        cancel: 0
       - '\pf[ANJA,serious]Anja: Ashkaar''s border forts won''t see a sea god—they''ll think Isenmar just struck first!'
+      - if: pf_chose?(:ch10_mila_split, :save_frostwick)
+        then:
+        - tone: [-255, -255, -255, 0, 16]
+        - {wait: 20}
+        - {se: Door exit}
+        - {wait: 30}
+        - tone: [0, 0, 0, 0, 16]
+        - {wait: 16}
+        - '\pf[MILA,happy]Mila: Every stove in Frostwick''s still lit. Gran says you can stop holding your breath.'
+        else:
+        - if: pf_chose?(:ch10_mila_split, :stop_solis)
+          then:
+          - tone: [-255, -255, -255, 0, 16]
+          - {wait: 20}
+          - {se: Door exit}
+          - {wait: 30}
+          - tone: [0, 0, 0, 0, 16]
+          - {wait: 16}
+          - '\pf[MILA,sad]Mila: They all got out. The waystation didn''t. I''ll talk about it when I can.'
+          else: []
       - '\pf[MILA,serious]Mila: War-sleds are already massing up the Mast Glacier road! We reach Anchorhold, fly to Skyreach, and get the truth out!'
       - var: [RB_CH10_STEP, 3]
       - var: [STORY_CHAPTER, 11]
@@ -328,7 +439,8 @@ events:
         - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full, \PN!'
         - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you drop out of?!'
         - '\pf[REID,serious]Reid: Tracked Solis''s drill freight north from the Ironway—and rode ahead to bolt Gran''s shutters myself!'
-        - '\pf[REID,happy]Reid: Me and Frostwick''s sled-pack are holding the Hoarwood pass right now. Nobody touches that stove on my watch!'
+        - '\pf[REID,happy]Reid: Frostwick''s sled-pack is holding the Hoarwood pass right now, and I''m going straight back to them. Nobody touches that stove on
+          my watch!'
         - 'Reid: Guess covering for me wasn''t such a bad bet after all, huh? Tear Solis''s rig apart and calm that sea god—GO!'
         - move:
             who: RB Reid (IceVault)
@@ -344,7 +456,7 @@ events:
           - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
             - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first, every single time!'
             - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
-            - '\pf[MILA,serious]Mila: Let him run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
+            - '\pf[MILA,serious]Mila: Let her run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
           - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
             - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
             - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash his drill and calm Kyogre NOW!'
@@ -358,7 +470,9 @@ events:
             - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
           cancel: 0
       - {script: 'Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)'}
-      - '\pf[SOLIS,shocked]Dr. Solis: Tidal pressure collapsing—aborting extraction rig! This data set is already priceless.'
+      - if: pf_chose?(:ch10_mila_split, :save_frostwick)
+        then: ['\pf[SOLIS,neutral]Dr. Solis: Tidal pressure collapsing. No matter. The Plate is already crated, and this data set is priceless.']
+        else: ['\pf[SOLIS,shocked]Dr. Solis: Tidal pressure collapsing—aborting extraction rig! This data set is already priceless.']
       - move:
           who: RB Solis (IceVault)
           route:
@@ -366,10 +480,118 @@ events:
           - up
           - {opacity: 0}
           wait: true
-      - {se: Earth4}
-      - {wait: 14}
-      - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into Ossaria''s dunes!'
+      - {script: 'pbScrollMapTo(16, 16, 4)'}
+      - {wait: 8}
+      - {se: Anim/Water3}
+      - move:
+          who: RB Kyogre (IceVault)
+          route:
+          - {opacity: 255}
+          wait: true
+      - {se: Cries/KYOGRE}
+      - {wait: 30}
+      - '\pf[MILA,shocked]Mila: It''s not doing anything. It''s just looking at us.'
+      - move:
+          who: RB Anja (IceVault)
+          route:
+          - {opacity: 255}
+          wait: true
+      - '\pf[ANJA,neutral]Anja: That''s been asleep under our harbour since before there was a harbour. My mother taught me to skate on top of it.'
+      - '\pf[MILA,sad]Mila: It''s worn out, Anja. Look at it. It doesn''t even know what year it is.'
+      - '\pf[ANJA,serious]Anja: I can ice it back over. It''d take me an hour. It goes down again, and nobody ever has to be afraid of it.'
+      - '\pf[MILA,angry]Mila: It only just woke up!'
+      - '\pf[ANJA,deadpan]Anja: Or the sea''s that way. Behind a wall I''d rather keep.'
+      - 'Anja: You stopped it, \PN, so it''s up to you. I''ll do it, whatever it is. I might not like it.'
+      - choices: [Open the sea wall., Put it back to sleep., Leave it be.]
+        branches:
+        - - {script: 'pf_choose(:ch10_kyogre, :sea)'}
+          - '\pf[ANJA,sad]Anja: That wall''s older than the town. ...All right. Mind your heads.'
+          - {se: Earthquake}
+          - {wait: 24}
+          - {se: Cries/KYOGRE}
+          - {wait: 20}
+          - move:
+              who: RB Kyogre (IceVault)
+              route:
+              - {opacity: 0}
+              wait: true
+          - {script: pbScrollMapToPlayer(4)}
+          - '\pf[MILA,happy]Mila: It looked back! Did you see? It looked back at us!'
+          - '\pf[ANJA,deadpan]Anja: I saw. It was taking my harbour with it.'
+          - {se: Earth4}
+          - {wait: 14}
+          - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into Ossaria''s dunes!'
+        - - {script: 'pf_choose(:ch10_kyogre, :sleep)'}
+          - '\pf[ANJA,serious]Anja: Right. Nobody talk to it.'
+          - tone: [-255, -255, -255, 0, 16]
+          - {wait: 20}
+          - {se: Anim/Ice2}
+          - {wait: 40}
+          - {se: Cries/KYOGRE}
+          - {wait: 40}
+          - move:
+              who: RB Kyogre (IceVault)
+              route:
+              - {opacity: 0}
+              wait: true
+          - {script: pbScrollMapToPlayer(6)}
+          - tone: [0, 0, 0, 0, 16]
+          - {wait: 16}
+          - '\pf[MILA,sad]Mila: It was looking at us the whole time.'
+          - '\pf[ANJA,neutral]Anja: I know. I was looking back.'
+          - {se: Earth4}
+          - {wait: 14}
+          - '\pf[ANJA,shocked]Anja: That''s the shelf. It turned over, going down. It''s sheared the whole southern shelf clean across the strait, into Ossaria''s
+            dunes!'
+        - - {script: 'pf_choose(:ch10_kyogre, :stay)'}
+          - '\pf[ANJA,neutral]Anja: ...So we just sit here?'
+          - if: pf_chose?(:ch10_mila_split, :save_frostwick)
+            then: ['\pf[MILA,serious]Mila: Ten minutes. Then I''m going down that hill to Gran with you or without you.']
+            else:
+            - if: pf_chose?(:ch10_mila_split, :stop_solis)
+              then: ['\pf[MILA,sad]Mila: Gran''s under that storm, and I left her there. ...Ten minutes. Then I''m going, and nobody talk to me on the way.']
+              else: ['\pf[MILA,neutral]Mila: Yeah. I think we just sit here.']
+          - tone: [-255, -255, -255, 0, 16]
+          - {wait: 20}
+          - {wait: 80}
+          - {se: Anim/Water1}
+          - {wait: 20}
+          - move:
+              who: RB Kyogre (IceVault)
+              route:
+              - {opacity: 0}
+              wait: true
+          - {script: pbScrollMapToPlayer(6)}
+          - tone: [0, 0, 0, 0, 16]
+          - {wait: 16}
+          - '\pf[ANJA,shocked]Anja: It''s gone. I looked down to pour the tea, and it''s gone.'
+          - '\pf[MILA,happy]Mila: It went under the wall! It could''ve gone the whole time!'
+          - '\pf[ANJA,neutral]Anja: Then what was it waiting for?'
+          - {se: Earth4}
+          - {wait: 14}
+          - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into Ossaria''s dunes!'
+        cancel: 0
       - '\pf[ANJA,serious]Anja: Ashkaar''s border forts won''t see a sea god—they''ll think Isenmar just struck first!'
+      - if: pf_chose?(:ch10_mila_split, :save_frostwick)
+        then:
+        - tone: [-255, -255, -255, 0, 16]
+        - {wait: 20}
+        - {se: Door exit}
+        - {wait: 30}
+        - tone: [0, 0, 0, 0, 16]
+        - {wait: 16}
+        - '\pf[MILA,happy]Mila: Every stove in Frostwick''s still lit. Gran says you can stop holding your breath.'
+        else:
+        - if: pf_chose?(:ch10_mila_split, :stop_solis)
+          then:
+          - tone: [-255, -255, -255, 0, 16]
+          - {wait: 20}
+          - {se: Door exit}
+          - {wait: 30}
+          - tone: [0, 0, 0, 0, 16]
+          - {wait: 16}
+          - '\pf[MILA,sad]Mila: They all got out. The waystation didn''t. I''ll talk about it when I can.'
+          else: []
       - '\pf[MILA,serious]Mila: War-sleds are already massing up the Mast Glacier road! We reach Anchorhold, fly to Skyreach, and get the truth out!'
       - var: [RB_CH10_STEP, 3]
       - var: [STORY_CHAPTER, 11]
@@ -439,7 +661,8 @@ events:
         - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full, \PN!'
         - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you drop out of?!'
         - '\pf[REID,serious]Reid: Tracked Solis''s drill freight north from the Ironway—and rode ahead to bolt Gran''s shutters myself!'
-        - '\pf[REID,happy]Reid: Me and Frostwick''s sled-pack are holding the Hoarwood pass right now. Nobody touches that stove on my watch!'
+        - '\pf[REID,happy]Reid: Frostwick''s sled-pack is holding the Hoarwood pass right now, and I''m going straight back to them. Nobody touches that stove on
+          my watch!'
         - 'Reid: Guess covering for me wasn''t such a bad bet after all, huh? Tear Solis''s rig apart and calm that sea god—GO!'
         - move:
             who: RB Reid (IceVault)
@@ -455,7 +678,7 @@ events:
           - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
             - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first, every single time!'
             - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
-            - '\pf[MILA,serious]Mila: Let him run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
+            - '\pf[MILA,serious]Mila: Let her run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
           - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
             - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
             - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash his drill and calm Kyogre NOW!'
@@ -469,7 +692,9 @@ events:
             - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
           cancel: 0
       - {script: 'Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)'}
-      - '\pf[SOLIS,shocked]Dr. Solis: Tidal pressure collapsing—aborting extraction rig! This data set is already priceless.'
+      - if: pf_chose?(:ch10_mila_split, :save_frostwick)
+        then: ['\pf[SOLIS,neutral]Dr. Solis: Tidal pressure collapsing. No matter. The Plate is already crated, and this data set is priceless.']
+        else: ['\pf[SOLIS,shocked]Dr. Solis: Tidal pressure collapsing—aborting extraction rig! This data set is already priceless.']
       - move:
           who: RB Solis (IceVault)
           route:
@@ -477,10 +702,118 @@ events:
           - up
           - {opacity: 0}
           wait: true
-      - {se: Earth4}
-      - {wait: 14}
-      - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into Ossaria''s dunes!'
+      - {script: 'pbScrollMapTo(16, 16, 4)'}
+      - {wait: 8}
+      - {se: Anim/Water3}
+      - move:
+          who: RB Kyogre (IceVault)
+          route:
+          - {opacity: 255}
+          wait: true
+      - {se: Cries/KYOGRE}
+      - {wait: 30}
+      - '\pf[MILA,shocked]Mila: It''s not doing anything. It''s just looking at us.'
+      - move:
+          who: RB Anja (IceVault)
+          route:
+          - {opacity: 255}
+          wait: true
+      - '\pf[ANJA,neutral]Anja: That''s been asleep under our harbour since before there was a harbour. My mother taught me to skate on top of it.'
+      - '\pf[MILA,sad]Mila: It''s worn out, Anja. Look at it. It doesn''t even know what year it is.'
+      - '\pf[ANJA,serious]Anja: I can ice it back over. It''d take me an hour. It goes down again, and nobody ever has to be afraid of it.'
+      - '\pf[MILA,angry]Mila: It only just woke up!'
+      - '\pf[ANJA,deadpan]Anja: Or the sea''s that way. Behind a wall I''d rather keep.'
+      - 'Anja: You stopped it, \PN, so it''s up to you. I''ll do it, whatever it is. I might not like it.'
+      - choices: [Open the sea wall., Put it back to sleep., Leave it be.]
+        branches:
+        - - {script: 'pf_choose(:ch10_kyogre, :sea)'}
+          - '\pf[ANJA,sad]Anja: That wall''s older than the town. ...All right. Mind your heads.'
+          - {se: Earthquake}
+          - {wait: 24}
+          - {se: Cries/KYOGRE}
+          - {wait: 20}
+          - move:
+              who: RB Kyogre (IceVault)
+              route:
+              - {opacity: 0}
+              wait: true
+          - {script: pbScrollMapToPlayer(4)}
+          - '\pf[MILA,happy]Mila: It looked back! Did you see? It looked back at us!'
+          - '\pf[ANJA,deadpan]Anja: I saw. It was taking my harbour with it.'
+          - {se: Earth4}
+          - {wait: 14}
+          - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into Ossaria''s dunes!'
+        - - {script: 'pf_choose(:ch10_kyogre, :sleep)'}
+          - '\pf[ANJA,serious]Anja: Right. Nobody talk to it.'
+          - tone: [-255, -255, -255, 0, 16]
+          - {wait: 20}
+          - {se: Anim/Ice2}
+          - {wait: 40}
+          - {se: Cries/KYOGRE}
+          - {wait: 40}
+          - move:
+              who: RB Kyogre (IceVault)
+              route:
+              - {opacity: 0}
+              wait: true
+          - {script: pbScrollMapToPlayer(6)}
+          - tone: [0, 0, 0, 0, 16]
+          - {wait: 16}
+          - '\pf[MILA,sad]Mila: It was looking at us the whole time.'
+          - '\pf[ANJA,neutral]Anja: I know. I was looking back.'
+          - {se: Earth4}
+          - {wait: 14}
+          - '\pf[ANJA,shocked]Anja: That''s the shelf. It turned over, going down. It''s sheared the whole southern shelf clean across the strait, into Ossaria''s
+            dunes!'
+        - - {script: 'pf_choose(:ch10_kyogre, :stay)'}
+          - '\pf[ANJA,neutral]Anja: ...So we just sit here?'
+          - if: pf_chose?(:ch10_mila_split, :save_frostwick)
+            then: ['\pf[MILA,serious]Mila: Ten minutes. Then I''m going down that hill to Gran with you or without you.']
+            else:
+            - if: pf_chose?(:ch10_mila_split, :stop_solis)
+              then: ['\pf[MILA,sad]Mila: Gran''s under that storm, and I left her there. ...Ten minutes. Then I''m going, and nobody talk to me on the way.']
+              else: ['\pf[MILA,neutral]Mila: Yeah. I think we just sit here.']
+          - tone: [-255, -255, -255, 0, 16]
+          - {wait: 20}
+          - {wait: 80}
+          - {se: Anim/Water1}
+          - {wait: 20}
+          - move:
+              who: RB Kyogre (IceVault)
+              route:
+              - {opacity: 0}
+              wait: true
+          - {script: pbScrollMapToPlayer(6)}
+          - tone: [0, 0, 0, 0, 16]
+          - {wait: 16}
+          - '\pf[ANJA,shocked]Anja: It''s gone. I looked down to pour the tea, and it''s gone.'
+          - '\pf[MILA,happy]Mila: It went under the wall! It could''ve gone the whole time!'
+          - '\pf[ANJA,neutral]Anja: Then what was it waiting for?'
+          - {se: Earth4}
+          - {wait: 14}
+          - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into Ossaria''s dunes!'
+        cancel: 0
       - '\pf[ANJA,serious]Anja: Ashkaar''s border forts won''t see a sea god—they''ll think Isenmar just struck first!'
+      - if: pf_chose?(:ch10_mila_split, :save_frostwick)
+        then:
+        - tone: [-255, -255, -255, 0, 16]
+        - {wait: 20}
+        - {se: Door exit}
+        - {wait: 30}
+        - tone: [0, 0, 0, 0, 16]
+        - {wait: 16}
+        - '\pf[MILA,happy]Mila: Every stove in Frostwick''s still lit. Gran says you can stop holding your breath.'
+        else:
+        - if: pf_chose?(:ch10_mila_split, :stop_solis)
+          then:
+          - tone: [-255, -255, -255, 0, 16]
+          - {wait: 20}
+          - {se: Door exit}
+          - {wait: 30}
+          - tone: [0, 0, 0, 0, 16]
+          - {wait: 16}
+          - '\pf[MILA,sad]Mila: They all got out. The waystation didn''t. I''ll talk about it when I can.'
+          else: []
       - '\pf[MILA,serious]Mila: War-sleds are already massing up the Mast Glacier road! We reach Anchorhold, fly to Skyreach, and get the truth out!'
       - var: [RB_CH10_STEP, 3]
       - var: [STORY_CHAPTER, 11]
@@ -532,7 +865,8 @@ events:
         - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full, \PN!'
         - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you drop out of?!'
         - '\pf[REID,serious]Reid: Tracked Solis''s drill freight north from the Ironway—and rode ahead to bolt Gran''s shutters myself!'
-        - '\pf[REID,happy]Reid: Me and Frostwick''s sled-pack are holding the Hoarwood pass right now. Nobody touches that stove on my watch!'
+        - '\pf[REID,happy]Reid: Frostwick''s sled-pack is holding the Hoarwood pass right now, and I''m going straight back to them. Nobody touches that stove on
+          my watch!'
         - 'Reid: Guess covering for me wasn''t such a bad bet after all, huh? Tear Solis''s rig apart and calm that sea god—GO!'
         - move:
             who: RB Reid (IceVault)
@@ -548,7 +882,7 @@ events:
           - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
             - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first, every single time!'
             - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
-            - '\pf[MILA,serious]Mila: Let him run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
+            - '\pf[MILA,serious]Mila: Let her run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
           - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
             - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
             - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash his drill and calm Kyogre NOW!'
@@ -562,7 +896,9 @@ events:
             - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
           cancel: 0
       - {script: 'Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)'}
-      - '\pf[SOLIS,shocked]Dr. Solis: Tidal pressure collapsing—aborting extraction rig! This data set is already priceless.'
+      - if: pf_chose?(:ch10_mila_split, :save_frostwick)
+        then: ['\pf[SOLIS,neutral]Dr. Solis: Tidal pressure collapsing. No matter. The Plate is already crated, and this data set is priceless.']
+        else: ['\pf[SOLIS,shocked]Dr. Solis: Tidal pressure collapsing—aborting extraction rig! This data set is already priceless.']
       - move:
           who: RB Solis (IceVault)
           route:
@@ -570,10 +906,118 @@ events:
           - up
           - {opacity: 0}
           wait: true
-      - {se: Earth4}
-      - {wait: 14}
-      - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into Ossaria''s dunes!'
+      - {script: 'pbScrollMapTo(16, 16, 4)'}
+      - {wait: 8}
+      - {se: Anim/Water3}
+      - move:
+          who: RB Kyogre (IceVault)
+          route:
+          - {opacity: 255}
+          wait: true
+      - {se: Cries/KYOGRE}
+      - {wait: 30}
+      - '\pf[MILA,shocked]Mila: It''s not doing anything. It''s just looking at us.'
+      - move:
+          who: RB Anja (IceVault)
+          route:
+          - {opacity: 255}
+          wait: true
+      - '\pf[ANJA,neutral]Anja: That''s been asleep under our harbour since before there was a harbour. My mother taught me to skate on top of it.'
+      - '\pf[MILA,sad]Mila: It''s worn out, Anja. Look at it. It doesn''t even know what year it is.'
+      - '\pf[ANJA,serious]Anja: I can ice it back over. It''d take me an hour. It goes down again, and nobody ever has to be afraid of it.'
+      - '\pf[MILA,angry]Mila: It only just woke up!'
+      - '\pf[ANJA,deadpan]Anja: Or the sea''s that way. Behind a wall I''d rather keep.'
+      - 'Anja: You stopped it, \PN, so it''s up to you. I''ll do it, whatever it is. I might not like it.'
+      - choices: [Open the sea wall., Put it back to sleep., Leave it be.]
+        branches:
+        - - {script: 'pf_choose(:ch10_kyogre, :sea)'}
+          - '\pf[ANJA,sad]Anja: That wall''s older than the town. ...All right. Mind your heads.'
+          - {se: Earthquake}
+          - {wait: 24}
+          - {se: Cries/KYOGRE}
+          - {wait: 20}
+          - move:
+              who: RB Kyogre (IceVault)
+              route:
+              - {opacity: 0}
+              wait: true
+          - {script: pbScrollMapToPlayer(4)}
+          - '\pf[MILA,happy]Mila: It looked back! Did you see? It looked back at us!'
+          - '\pf[ANJA,deadpan]Anja: I saw. It was taking my harbour with it.'
+          - {se: Earth4}
+          - {wait: 14}
+          - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into Ossaria''s dunes!'
+        - - {script: 'pf_choose(:ch10_kyogre, :sleep)'}
+          - '\pf[ANJA,serious]Anja: Right. Nobody talk to it.'
+          - tone: [-255, -255, -255, 0, 16]
+          - {wait: 20}
+          - {se: Anim/Ice2}
+          - {wait: 40}
+          - {se: Cries/KYOGRE}
+          - {wait: 40}
+          - move:
+              who: RB Kyogre (IceVault)
+              route:
+              - {opacity: 0}
+              wait: true
+          - {script: pbScrollMapToPlayer(6)}
+          - tone: [0, 0, 0, 0, 16]
+          - {wait: 16}
+          - '\pf[MILA,sad]Mila: It was looking at us the whole time.'
+          - '\pf[ANJA,neutral]Anja: I know. I was looking back.'
+          - {se: Earth4}
+          - {wait: 14}
+          - '\pf[ANJA,shocked]Anja: That''s the shelf. It turned over, going down. It''s sheared the whole southern shelf clean across the strait, into Ossaria''s
+            dunes!'
+        - - {script: 'pf_choose(:ch10_kyogre, :stay)'}
+          - '\pf[ANJA,neutral]Anja: ...So we just sit here?'
+          - if: pf_chose?(:ch10_mila_split, :save_frostwick)
+            then: ['\pf[MILA,serious]Mila: Ten minutes. Then I''m going down that hill to Gran with you or without you.']
+            else:
+            - if: pf_chose?(:ch10_mila_split, :stop_solis)
+              then: ['\pf[MILA,sad]Mila: Gran''s under that storm, and I left her there. ...Ten minutes. Then I''m going, and nobody talk to me on the way.']
+              else: ['\pf[MILA,neutral]Mila: Yeah. I think we just sit here.']
+          - tone: [-255, -255, -255, 0, 16]
+          - {wait: 20}
+          - {wait: 80}
+          - {se: Anim/Water1}
+          - {wait: 20}
+          - move:
+              who: RB Kyogre (IceVault)
+              route:
+              - {opacity: 0}
+              wait: true
+          - {script: pbScrollMapToPlayer(6)}
+          - tone: [0, 0, 0, 0, 16]
+          - {wait: 16}
+          - '\pf[ANJA,shocked]Anja: It''s gone. I looked down to pour the tea, and it''s gone.'
+          - '\pf[MILA,happy]Mila: It went under the wall! It could''ve gone the whole time!'
+          - '\pf[ANJA,neutral]Anja: Then what was it waiting for?'
+          - {se: Earth4}
+          - {wait: 14}
+          - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into Ossaria''s dunes!'
+        cancel: 0
       - '\pf[ANJA,serious]Anja: Ashkaar''s border forts won''t see a sea god—they''ll think Isenmar just struck first!'
+      - if: pf_chose?(:ch10_mila_split, :save_frostwick)
+        then:
+        - tone: [-255, -255, -255, 0, 16]
+        - {wait: 20}
+        - {se: Door exit}
+        - {wait: 30}
+        - tone: [0, 0, 0, 0, 16]
+        - {wait: 16}
+        - '\pf[MILA,happy]Mila: Every stove in Frostwick''s still lit. Gran says you can stop holding your breath.'
+        else:
+        - if: pf_chose?(:ch10_mila_split, :stop_solis)
+          then:
+          - tone: [-255, -255, -255, 0, 16]
+          - {wait: 20}
+          - {se: Door exit}
+          - {wait: 30}
+          - tone: [0, 0, 0, 0, 16]
+          - {wait: 16}
+          - '\pf[MILA,sad]Mila: They all got out. The waystation didn''t. I''ll talk about it when I can.'
+          else: []
       - '\pf[MILA,serious]Mila: War-sleds are already massing up the Mast Glacier road! We reach Anchorhold, fly to Skyreach, and get the truth out!'
       - var: [RB_CH10_STEP, 3]
       - var: [STORY_CHAPTER, 11]
@@ -625,7 +1069,8 @@ events:
         - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full, \PN!'
         - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you drop out of?!'
         - '\pf[REID,serious]Reid: Tracked Solis''s drill freight north from the Ironway—and rode ahead to bolt Gran''s shutters myself!'
-        - '\pf[REID,happy]Reid: Me and Frostwick''s sled-pack are holding the Hoarwood pass right now. Nobody touches that stove on my watch!'
+        - '\pf[REID,happy]Reid: Frostwick''s sled-pack is holding the Hoarwood pass right now, and I''m going straight back to them. Nobody touches that stove on
+          my watch!'
         - 'Reid: Guess covering for me wasn''t such a bad bet after all, huh? Tear Solis''s rig apart and calm that sea god—GO!'
         - move:
             who: RB Reid (IceVault)
@@ -641,7 +1086,7 @@ events:
           - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
             - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first, every single time!'
             - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
-            - '\pf[MILA,serious]Mila: Let him run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
+            - '\pf[MILA,serious]Mila: Let her run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
           - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
             - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
             - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash his drill and calm Kyogre NOW!'
@@ -655,7 +1100,9 @@ events:
             - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
           cancel: 0
       - {script: 'Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)'}
-      - '\pf[SOLIS,shocked]Dr. Solis: Tidal pressure collapsing—aborting extraction rig! This data set is already priceless.'
+      - if: pf_chose?(:ch10_mila_split, :save_frostwick)
+        then: ['\pf[SOLIS,neutral]Dr. Solis: Tidal pressure collapsing. No matter. The Plate is already crated, and this data set is priceless.']
+        else: ['\pf[SOLIS,shocked]Dr. Solis: Tidal pressure collapsing—aborting extraction rig! This data set is already priceless.']
       - move:
           who: RB Solis (IceVault)
           route:
@@ -663,10 +1110,118 @@ events:
           - up
           - {opacity: 0}
           wait: true
-      - {se: Earth4}
-      - {wait: 14}
-      - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into Ossaria''s dunes!'
+      - {script: 'pbScrollMapTo(16, 16, 4)'}
+      - {wait: 8}
+      - {se: Anim/Water3}
+      - move:
+          who: RB Kyogre (IceVault)
+          route:
+          - {opacity: 255}
+          wait: true
+      - {se: Cries/KYOGRE}
+      - {wait: 30}
+      - '\pf[MILA,shocked]Mila: It''s not doing anything. It''s just looking at us.'
+      - move:
+          who: RB Anja (IceVault)
+          route:
+          - {opacity: 255}
+          wait: true
+      - '\pf[ANJA,neutral]Anja: That''s been asleep under our harbour since before there was a harbour. My mother taught me to skate on top of it.'
+      - '\pf[MILA,sad]Mila: It''s worn out, Anja. Look at it. It doesn''t even know what year it is.'
+      - '\pf[ANJA,serious]Anja: I can ice it back over. It''d take me an hour. It goes down again, and nobody ever has to be afraid of it.'
+      - '\pf[MILA,angry]Mila: It only just woke up!'
+      - '\pf[ANJA,deadpan]Anja: Or the sea''s that way. Behind a wall I''d rather keep.'
+      - 'Anja: You stopped it, \PN, so it''s up to you. I''ll do it, whatever it is. I might not like it.'
+      - choices: [Open the sea wall., Put it back to sleep., Leave it be.]
+        branches:
+        - - {script: 'pf_choose(:ch10_kyogre, :sea)'}
+          - '\pf[ANJA,sad]Anja: That wall''s older than the town. ...All right. Mind your heads.'
+          - {se: Earthquake}
+          - {wait: 24}
+          - {se: Cries/KYOGRE}
+          - {wait: 20}
+          - move:
+              who: RB Kyogre (IceVault)
+              route:
+              - {opacity: 0}
+              wait: true
+          - {script: pbScrollMapToPlayer(4)}
+          - '\pf[MILA,happy]Mila: It looked back! Did you see? It looked back at us!'
+          - '\pf[ANJA,deadpan]Anja: I saw. It was taking my harbour with it.'
+          - {se: Earth4}
+          - {wait: 14}
+          - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into Ossaria''s dunes!'
+        - - {script: 'pf_choose(:ch10_kyogre, :sleep)'}
+          - '\pf[ANJA,serious]Anja: Right. Nobody talk to it.'
+          - tone: [-255, -255, -255, 0, 16]
+          - {wait: 20}
+          - {se: Anim/Ice2}
+          - {wait: 40}
+          - {se: Cries/KYOGRE}
+          - {wait: 40}
+          - move:
+              who: RB Kyogre (IceVault)
+              route:
+              - {opacity: 0}
+              wait: true
+          - {script: pbScrollMapToPlayer(6)}
+          - tone: [0, 0, 0, 0, 16]
+          - {wait: 16}
+          - '\pf[MILA,sad]Mila: It was looking at us the whole time.'
+          - '\pf[ANJA,neutral]Anja: I know. I was looking back.'
+          - {se: Earth4}
+          - {wait: 14}
+          - '\pf[ANJA,shocked]Anja: That''s the shelf. It turned over, going down. It''s sheared the whole southern shelf clean across the strait, into Ossaria''s
+            dunes!'
+        - - {script: 'pf_choose(:ch10_kyogre, :stay)'}
+          - '\pf[ANJA,neutral]Anja: ...So we just sit here?'
+          - if: pf_chose?(:ch10_mila_split, :save_frostwick)
+            then: ['\pf[MILA,serious]Mila: Ten minutes. Then I''m going down that hill to Gran with you or without you.']
+            else:
+            - if: pf_chose?(:ch10_mila_split, :stop_solis)
+              then: ['\pf[MILA,sad]Mila: Gran''s under that storm, and I left her there. ...Ten minutes. Then I''m going, and nobody talk to me on the way.']
+              else: ['\pf[MILA,neutral]Mila: Yeah. I think we just sit here.']
+          - tone: [-255, -255, -255, 0, 16]
+          - {wait: 20}
+          - {wait: 80}
+          - {se: Anim/Water1}
+          - {wait: 20}
+          - move:
+              who: RB Kyogre (IceVault)
+              route:
+              - {opacity: 0}
+              wait: true
+          - {script: pbScrollMapToPlayer(6)}
+          - tone: [0, 0, 0, 0, 16]
+          - {wait: 16}
+          - '\pf[ANJA,shocked]Anja: It''s gone. I looked down to pour the tea, and it''s gone.'
+          - '\pf[MILA,happy]Mila: It went under the wall! It could''ve gone the whole time!'
+          - '\pf[ANJA,neutral]Anja: Then what was it waiting for?'
+          - {se: Earth4}
+          - {wait: 14}
+          - '\pf[ANJA,shocked]Anja: Kyogre''s parting wake just sheared Isenmar''s southern shelf clean across the strait into Ossaria''s dunes!'
+        cancel: 0
       - '\pf[ANJA,serious]Anja: Ashkaar''s border forts won''t see a sea god—they''ll think Isenmar just struck first!'
+      - if: pf_chose?(:ch10_mila_split, :save_frostwick)
+        then:
+        - tone: [-255, -255, -255, 0, 16]
+        - {wait: 20}
+        - {se: Door exit}
+        - {wait: 30}
+        - tone: [0, 0, 0, 0, 16]
+        - {wait: 16}
+        - '\pf[MILA,happy]Mila: Every stove in Frostwick''s still lit. Gran says you can stop holding your breath.'
+        else:
+        - if: pf_chose?(:ch10_mila_split, :stop_solis)
+          then:
+          - tone: [-255, -255, -255, 0, 16]
+          - {wait: 20}
+          - {se: Door exit}
+          - {wait: 30}
+          - tone: [0, 0, 0, 0, 16]
+          - {wait: 16}
+          - '\pf[MILA,sad]Mila: They all got out. The waystation didn''t. I''ll talk about it when I can.'
+          else: []
       - '\pf[MILA,serious]Mila: War-sleds are already massing up the Mast Glacier road! We reach Anchorhold, fly to Skyreach, and get the truth out!'
       - var: [RB_CH10_STEP, 3]
       - var: [STORY_CHAPTER, 11]
@@ -757,3 +1312,43 @@ events:
     - {comment: 'Condition: glass_fight(12)'}
     - {script: pf_quorum_fight(12)}
   story: quorum_encounters
+- type: event
+  name: RB Kyogre (IceVault)
+  at: [16, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/KYOGRE, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH10_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH10_STEP, 3]
+  story: who_you_become
+- type: event
+  name: RB Anja (IceVault)
+  at: [17, 20]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: ANJA, dir: up, opacity: 0}
+    cond:
+      var: [RB_CH10_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH10_STEP, 3]
+  story: who_you_become

@@ -1362,7 +1362,7 @@ events:
           - 'Ferryman''s Daughter: Go see the real sea, Panpour! And try not to soak any Gym Leaders before the first turn!'
           - selfswitch: [A, true]
       - ['Ferryman''s Daughter: Fair enough—he''ll just stay here terrorizing the lunch-pails until you''re ready.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: NPC 09, dir: down}

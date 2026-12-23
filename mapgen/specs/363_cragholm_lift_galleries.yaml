@@ -2033,17 +2033,32 @@ events:
             onto my decks while Ossaria''s refugees are catching their breath.', '\pf[BASTIAN,serious]Bastian: League law says a challenger gets a badge match. Fine—I''ll
             meet you on the Cragholm shale.', '\pf[BASTIAN,angry]Bastian: Don''t ask for soup, blankets, or a hand on the stairs after. Rock''s patient, \PN—and it
             remembers who cracked it.']
-        else: ['Narration: Refugees from Ossaria''s war-front pack the iron lift landings while rusted hoist chains groan overhead.', 'Narration: Warden Bastian braces
-            a jammed cable-winch with one broad forearm, shouting calmly over the din.', '\pf[BASTIAN,serious]Bastian: Easy now, folks! These cables hauled three
-            hundred tons of iron before the Mandate had a name.', 'Bastian: They''ll hold your carts, your goats, and your uncle''s tea kettle—just stop leaning on
-            the brake!', 'Refugee: Warden, the east cage is creaking—and someone''s coming down the Spinefall stairs!', '\pf[BASTIAN,neutral]Bastian: Eh? Speak to
-            my right side, lad! Left ear stayed down in Seam Four back in ''08!', '\pf[BASTIAN,happy]Bastian: Hah! \PN! Heard Orin plastered fugitive notices across
-            Zenith with your face on ''em.', 'Bastian: Good! They spelled my name wrong on the last safety citation, too. Might frame yours beside it.', '\pf[BASTIAN,serious]Bastian:
-            Jokes aside... word reached us from Lucent. Harlan''s hurt, the glass throne''s down, and Orin''s running hot.', 'Bastian: Half the Dune road is pouring
-            into Cragholm looking for roof-stone thick enough to wait out a war.', '\pf[BASTIAN,neutral]Bastian: Rock''s patient, \PN. Empires shout themselves hoarse;
-            granite just waits for ''em to run out of breath.', 'Bastian: Orin thinks if he hammers Velmora hard enough, it''ll sit still. Every miner knows what
-            a hammered fault does.', '\pf[BASTIAN,happy]Bastian: Step into Cragholm Gym when you''re ready for Badge Thirteen. Show me if your footing holds on real
-            shale.', '\pf[BASTIAN,serious]Bastian: Then we talk business—the lower seam under Darkglass Mine''s been humming wrong since dawn.']
+        else:
+        - 'Narration: Refugees from Ossaria''s war-front pack the iron lift landings while rusted hoist chains groan overhead.'
+        - 'Narration: Warden Bastian braces a jammed cable-winch with one broad forearm, shouting calmly over the din.'
+        - '\pf[BASTIAN,serious]Bastian: Easy now, folks! These cables hauled three hundred tons of iron before the Mandate had a name.'
+        - 'Bastian: They''ll hold your carts, your goats, and your uncle''s tea kettle—just stop leaning on the brake!'
+        - 'Refugee: Warden, the east cage is creaking—and someone''s coming down the Spinefall stairs!'
+        - '\pf[BASTIAN,neutral]Bastian: Eh? Speak to my right side, lad! Left ear stayed down in Seam Four when I was your age!'
+        - '\pf[BASTIAN,happy]Bastian: Hah! \PN! Heard Orin plastered fugitive notices across Zenith with your face on ''em.'
+        - 'Bastian: Good! They spelled my name wrong on the last safety citation, too. Might frame yours beside it.'
+        - if: pf_chose?(:ch12_throne, :harlan)
+          then: ['\pf[BASTIAN,serious]Bastian: Jokes aside... word reached us from Lucent. Harlan''s in one piece, thanks to you. Zygarde isn''t. The old lad''s been
+              two days on his hands and knees, looking for the rest.']
+          else:
+          - if: pf_chose?(:ch12_throne, :plate)
+            then: ['\pf[BASTIAN,serious]Bastian: Jokes aside... word reached us from Lucent. Ilsa''s got her Plate back, and she''s not let go of it since. And Harlan''s
+                got his arm in a sling, and nobody''ll tell me how.']
+            else:
+            - if: pf_chose?(:ch12_throne, :zygarde)
+              then: ['\pf[BASTIAN,serious]Bastian: Jokes aside... word reached us from Lucent. Harlan''s leg''s broken in two places. And Zygarde won''t let anybody
+                  near the bed but the nurse.']
+              else: ['\pf[BASTIAN,serious]Bastian: Jokes aside... word reached us from Lucent. Harlan''s hurt, the glass throne''s down, and Orin''s running hot.']
+        - 'Bastian: Half the Dune road is pouring into Cragholm looking for roof-stone thick enough to wait out a war.'
+        - '\pf[BASTIAN,neutral]Bastian: Rock''s patient, \PN. Empires shout themselves hoarse; granite just waits for ''em to run out of breath.'
+        - 'Bastian: Orin thinks if he hammers Velmora hard enough, it''ll sit still. Every miner knows what a hammered fault does.'
+        - '\pf[BASTIAN,happy]Bastian: Step into Cragholm Gym when you''re ready for Badge Thirteen. Show me if your footing holds on real shale.'
+        - '\pf[BASTIAN,serious]Bastian: Then we talk business—the lower seam under Darkglass Mine''s been humming wrong since dawn.'
       - var: [RB_CH13_STEP, 1]
     trigger: action
     move: fixed
@@ -2095,17 +2110,32 @@ events:
             onto my decks while Ossaria''s refugees are catching their breath.', '\pf[BASTIAN,serious]Bastian: League law says a challenger gets a badge match. Fine—I''ll
             meet you on the Cragholm shale.', '\pf[BASTIAN,angry]Bastian: Don''t ask for soup, blankets, or a hand on the stairs after. Rock''s patient, \PN—and it
             remembers who cracked it.']
-        else: ['Narration: Refugees from Ossaria''s war-front pack the iron lift landings while rusted hoist chains groan overhead.', 'Narration: Warden Bastian braces
-            a jammed cable-winch with one broad forearm, shouting calmly over the din.', '\pf[BASTIAN,serious]Bastian: Easy now, folks! These cables hauled three
-            hundred tons of iron before the Mandate had a name.', 'Bastian: They''ll hold your carts, your goats, and your uncle''s tea kettle—just stop leaning on
-            the brake!', 'Refugee: Warden, the east cage is creaking—and someone''s coming down the Spinefall stairs!', '\pf[BASTIAN,neutral]Bastian: Eh? Speak to
-            my right side, lad! Left ear stayed down in Seam Four back in ''08!', '\pf[BASTIAN,happy]Bastian: Hah! \PN! Heard Orin plastered fugitive notices across
-            Zenith with your face on ''em.', 'Bastian: Good! They spelled my name wrong on the last safety citation, too. Might frame yours beside it.', '\pf[BASTIAN,serious]Bastian:
-            Jokes aside... word reached us from Lucent. Harlan''s hurt, the glass throne''s down, and Orin''s running hot.', 'Bastian: Half the Dune road is pouring
-            into Cragholm looking for roof-stone thick enough to wait out a war.', '\pf[BASTIAN,neutral]Bastian: Rock''s patient, \PN. Empires shout themselves hoarse;
-            granite just waits for ''em to run out of breath.', 'Bastian: Orin thinks if he hammers Velmora hard enough, it''ll sit still. Every miner knows what
-            a hammered fault does.', '\pf[BASTIAN,happy]Bastian: Step into Cragholm Gym when you''re ready for Badge Thirteen. Show me if your footing holds on real
-            shale.', '\pf[BASTIAN,serious]Bastian: Then we talk business—the lower seam under Darkglass Mine''s been humming wrong since dawn.']
+        else:
+        - 'Narration: Refugees from Ossaria''s war-front pack the iron lift landings while rusted hoist chains groan overhead.'
+        - 'Narration: Warden Bastian braces a jammed cable-winch with one broad forearm, shouting calmly over the din.'
+        - '\pf[BASTIAN,serious]Bastian: Easy now, folks! These cables hauled three hundred tons of iron before the Mandate had a name.'
+        - 'Bastian: They''ll hold your carts, your goats, and your uncle''s tea kettle—just stop leaning on the brake!'
+        - 'Refugee: Warden, the east cage is creaking—and someone''s coming down the Spinefall stairs!'
+        - '\pf[BASTIAN,neutral]Bastian: Eh? Speak to my right side, lad! Left ear stayed down in Seam Four when I was your age!'
+        - '\pf[BASTIAN,happy]Bastian: Hah! \PN! Heard Orin plastered fugitive notices across Zenith with your face on ''em.'
+        - 'Bastian: Good! They spelled my name wrong on the last safety citation, too. Might frame yours beside it.'
+        - if: pf_chose?(:ch12_throne, :harlan)
+          then: ['\pf[BASTIAN,serious]Bastian: Jokes aside... word reached us from Lucent. Harlan''s in one piece, thanks to you. Zygarde isn''t. The old lad''s been
+              two days on his hands and knees, looking for the rest.']
+          else:
+          - if: pf_chose?(:ch12_throne, :plate)
+            then: ['\pf[BASTIAN,serious]Bastian: Jokes aside... word reached us from Lucent. Ilsa''s got her Plate back, and she''s not let go of it since. And Harlan''s
+                got his arm in a sling, and nobody''ll tell me how.']
+            else:
+            - if: pf_chose?(:ch12_throne, :zygarde)
+              then: ['\pf[BASTIAN,serious]Bastian: Jokes aside... word reached us from Lucent. Harlan''s leg''s broken in two places. And Zygarde won''t let anybody
+                  near the bed but the nurse.']
+              else: ['\pf[BASTIAN,serious]Bastian: Jokes aside... word reached us from Lucent. Harlan''s hurt, the glass throne''s down, and Orin''s running hot.']
+        - 'Bastian: Half the Dune road is pouring into Cragholm looking for roof-stone thick enough to wait out a war.'
+        - '\pf[BASTIAN,neutral]Bastian: Rock''s patient, \PN. Empires shout themselves hoarse; granite just waits for ''em to run out of breath.'
+        - 'Bastian: Orin thinks if he hammers Velmora hard enough, it''ll sit still. Every miner knows what a hammered fault does.'
+        - '\pf[BASTIAN,happy]Bastian: Step into Cragholm Gym when you''re ready for Badge Thirteen. Show me if your footing holds on real shale.'
+        - '\pf[BASTIAN,serious]Bastian: Then we talk business—the lower seam under Darkglass Mine''s been humming wrong since dawn.'
       - var: [RB_CH13_STEP, 1]
     trigger: touch
     move: fixed
@@ -2136,17 +2166,32 @@ events:
             onto my decks while Ossaria''s refugees are catching their breath.', '\pf[BASTIAN,serious]Bastian: League law says a challenger gets a badge match. Fine—I''ll
             meet you on the Cragholm shale.', '\pf[BASTIAN,angry]Bastian: Don''t ask for soup, blankets, or a hand on the stairs after. Rock''s patient, \PN—and it
             remembers who cracked it.']
-        else: ['Narration: Refugees from Ossaria''s war-front pack the iron lift landings while rusted hoist chains groan overhead.', 'Narration: Warden Bastian braces
-            a jammed cable-winch with one broad forearm, shouting calmly over the din.', '\pf[BASTIAN,serious]Bastian: Easy now, folks! These cables hauled three
-            hundred tons of iron before the Mandate had a name.', 'Bastian: They''ll hold your carts, your goats, and your uncle''s tea kettle—just stop leaning on
-            the brake!', 'Refugee: Warden, the east cage is creaking—and someone''s coming down the Spinefall stairs!', '\pf[BASTIAN,neutral]Bastian: Eh? Speak to
-            my right side, lad! Left ear stayed down in Seam Four back in ''08!', '\pf[BASTIAN,happy]Bastian: Hah! \PN! Heard Orin plastered fugitive notices across
-            Zenith with your face on ''em.', 'Bastian: Good! They spelled my name wrong on the last safety citation, too. Might frame yours beside it.', '\pf[BASTIAN,serious]Bastian:
-            Jokes aside... word reached us from Lucent. Harlan''s hurt, the glass throne''s down, and Orin''s running hot.', 'Bastian: Half the Dune road is pouring
-            into Cragholm looking for roof-stone thick enough to wait out a war.', '\pf[BASTIAN,neutral]Bastian: Rock''s patient, \PN. Empires shout themselves hoarse;
-            granite just waits for ''em to run out of breath.', 'Bastian: Orin thinks if he hammers Velmora hard enough, it''ll sit still. Every miner knows what
-            a hammered fault does.', '\pf[BASTIAN,happy]Bastian: Step into Cragholm Gym when you''re ready for Badge Thirteen. Show me if your footing holds on real
-            shale.', '\pf[BASTIAN,serious]Bastian: Then we talk business—the lower seam under Darkglass Mine''s been humming wrong since dawn.']
+        else:
+        - 'Narration: Refugees from Ossaria''s war-front pack the iron lift landings while rusted hoist chains groan overhead.'
+        - 'Narration: Warden Bastian braces a jammed cable-winch with one broad forearm, shouting calmly over the din.'
+        - '\pf[BASTIAN,serious]Bastian: Easy now, folks! These cables hauled three hundred tons of iron before the Mandate had a name.'
+        - 'Bastian: They''ll hold your carts, your goats, and your uncle''s tea kettle—just stop leaning on the brake!'
+        - 'Refugee: Warden, the east cage is creaking—and someone''s coming down the Spinefall stairs!'
+        - '\pf[BASTIAN,neutral]Bastian: Eh? Speak to my right side, lad! Left ear stayed down in Seam Four when I was your age!'
+        - '\pf[BASTIAN,happy]Bastian: Hah! \PN! Heard Orin plastered fugitive notices across Zenith with your face on ''em.'
+        - 'Bastian: Good! They spelled my name wrong on the last safety citation, too. Might frame yours beside it.'
+        - if: pf_chose?(:ch12_throne, :harlan)
+          then: ['\pf[BASTIAN,serious]Bastian: Jokes aside... word reached us from Lucent. Harlan''s in one piece, thanks to you. Zygarde isn''t. The old lad''s been
+              two days on his hands and knees, looking for the rest.']
+          else:
+          - if: pf_chose?(:ch12_throne, :plate)
+            then: ['\pf[BASTIAN,serious]Bastian: Jokes aside... word reached us from Lucent. Ilsa''s got her Plate back, and she''s not let go of it since. And Harlan''s
+                got his arm in a sling, and nobody''ll tell me how.']
+            else:
+            - if: pf_chose?(:ch12_throne, :zygarde)
+              then: ['\pf[BASTIAN,serious]Bastian: Jokes aside... word reached us from Lucent. Harlan''s leg''s broken in two places. And Zygarde won''t let anybody
+                  near the bed but the nurse.']
+              else: ['\pf[BASTIAN,serious]Bastian: Jokes aside... word reached us from Lucent. Harlan''s hurt, the glass throne''s down, and Orin''s running hot.']
+        - 'Bastian: Half the Dune road is pouring into Cragholm looking for roof-stone thick enough to wait out a war.'
+        - '\pf[BASTIAN,neutral]Bastian: Rock''s patient, \PN. Empires shout themselves hoarse; granite just waits for ''em to run out of breath.'
+        - 'Bastian: Orin thinks if he hammers Velmora hard enough, it''ll sit still. Every miner knows what a hammered fault does.'
+        - '\pf[BASTIAN,happy]Bastian: Step into Cragholm Gym when you''re ready for Badge Thirteen. Show me if your footing holds on real shale.'
+        - '\pf[BASTIAN,serious]Bastian: Then we talk business—the lower seam under Darkglass Mine''s been humming wrong since dawn.'
       - var: [RB_CH13_STEP, 1]
     trigger: touch
     move: fixed
@@ -2177,17 +2222,32 @@ events:
             onto my decks while Ossaria''s refugees are catching their breath.', '\pf[BASTIAN,serious]Bastian: League law says a challenger gets a badge match. Fine—I''ll
             meet you on the Cragholm shale.', '\pf[BASTIAN,angry]Bastian: Don''t ask for soup, blankets, or a hand on the stairs after. Rock''s patient, \PN—and it
             remembers who cracked it.']
-        else: ['Narration: Refugees from Ossaria''s war-front pack the iron lift landings while rusted hoist chains groan overhead.', 'Narration: Warden Bastian braces
-            a jammed cable-winch with one broad forearm, shouting calmly over the din.', '\pf[BASTIAN,serious]Bastian: Easy now, folks! These cables hauled three
-            hundred tons of iron before the Mandate had a name.', 'Bastian: They''ll hold your carts, your goats, and your uncle''s tea kettle—just stop leaning on
-            the brake!', 'Refugee: Warden, the east cage is creaking—and someone''s coming down the Spinefall stairs!', '\pf[BASTIAN,neutral]Bastian: Eh? Speak to
-            my right side, lad! Left ear stayed down in Seam Four back in ''08!', '\pf[BASTIAN,happy]Bastian: Hah! \PN! Heard Orin plastered fugitive notices across
-            Zenith with your face on ''em.', 'Bastian: Good! They spelled my name wrong on the last safety citation, too. Might frame yours beside it.', '\pf[BASTIAN,serious]Bastian:
-            Jokes aside... word reached us from Lucent. Harlan''s hurt, the glass throne''s down, and Orin''s running hot.', 'Bastian: Half the Dune road is pouring
-            into Cragholm looking for roof-stone thick enough to wait out a war.', '\pf[BASTIAN,neutral]Bastian: Rock''s patient, \PN. Empires shout themselves hoarse;
-            granite just waits for ''em to run out of breath.', 'Bastian: Orin thinks if he hammers Velmora hard enough, it''ll sit still. Every miner knows what
-            a hammered fault does.', '\pf[BASTIAN,happy]Bastian: Step into Cragholm Gym when you''re ready for Badge Thirteen. Show me if your footing holds on real
-            shale.', '\pf[BASTIAN,serious]Bastian: Then we talk business—the lower seam under Darkglass Mine''s been humming wrong since dawn.']
+        else:
+        - 'Narration: Refugees from Ossaria''s war-front pack the iron lift landings while rusted hoist chains groan overhead.'
+        - 'Narration: Warden Bastian braces a jammed cable-winch with one broad forearm, shouting calmly over the din.'
+        - '\pf[BASTIAN,serious]Bastian: Easy now, folks! These cables hauled three hundred tons of iron before the Mandate had a name.'
+        - 'Bastian: They''ll hold your carts, your goats, and your uncle''s tea kettle—just stop leaning on the brake!'
+        - 'Refugee: Warden, the east cage is creaking—and someone''s coming down the Spinefall stairs!'
+        - '\pf[BASTIAN,neutral]Bastian: Eh? Speak to my right side, lad! Left ear stayed down in Seam Four when I was your age!'
+        - '\pf[BASTIAN,happy]Bastian: Hah! \PN! Heard Orin plastered fugitive notices across Zenith with your face on ''em.'
+        - 'Bastian: Good! They spelled my name wrong on the last safety citation, too. Might frame yours beside it.'
+        - if: pf_chose?(:ch12_throne, :harlan)
+          then: ['\pf[BASTIAN,serious]Bastian: Jokes aside... word reached us from Lucent. Harlan''s in one piece, thanks to you. Zygarde isn''t. The old lad''s been
+              two days on his hands and knees, looking for the rest.']
+          else:
+          - if: pf_chose?(:ch12_throne, :plate)
+            then: ['\pf[BASTIAN,serious]Bastian: Jokes aside... word reached us from Lucent. Ilsa''s got her Plate back, and she''s not let go of it since. And Harlan''s
+                got his arm in a sling, and nobody''ll tell me how.']
+            else:
+            - if: pf_chose?(:ch12_throne, :zygarde)
+              then: ['\pf[BASTIAN,serious]Bastian: Jokes aside... word reached us from Lucent. Harlan''s leg''s broken in two places. And Zygarde won''t let anybody
+                  near the bed but the nurse.']
+              else: ['\pf[BASTIAN,serious]Bastian: Jokes aside... word reached us from Lucent. Harlan''s hurt, the glass throne''s down, and Orin''s running hot.']
+        - 'Bastian: Half the Dune road is pouring into Cragholm looking for roof-stone thick enough to wait out a war.'
+        - '\pf[BASTIAN,neutral]Bastian: Rock''s patient, \PN. Empires shout themselves hoarse; granite just waits for ''em to run out of breath.'
+        - 'Bastian: Orin thinks if he hammers Velmora hard enough, it''ll sit still. Every miner knows what a hammered fault does.'
+        - '\pf[BASTIAN,happy]Bastian: Step into Cragholm Gym when you''re ready for Badge Thirteen. Show me if your footing holds on real shale.'
+        - '\pf[BASTIAN,serious]Bastian: Then we talk business—the lower seam under Darkglass Mine''s been humming wrong since dawn.'
       - var: [RB_CH13_STEP, 1]
     trigger: touch
     move: fixed
@@ -2218,7 +2278,7 @@ events:
           - 'Gallery Scholar: Go find a theorem these dusty lifts can''t hold, old friend.'
           - selfswitch: [A, true]
       - ['Gallery Scholar: Take your time. It''s currently levitating my inkwell out of spite.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: NPC 22, dir: down}
@@ -2230,4 +2290,110 @@ events:
     graphic: {sprite: NPC 22, dir: down}
     cond: {self: A}
   story: gifts_statics
+- type: event
+  name: RB Anja (Cragholm)
+  at: [28, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::Tallies.ruin?
+      then:
+      - selfswitch: [D, true]
+      else:
+      - selfswitch: [A, true]
+    trigger: parallel
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 13]
+    through: true
+  - commands:
+    - if: $game_self_switches[[$game_map.map_id, @event_id, "B"]]
+      then: ['\pf[ANJA,neutral]Anja: Thirty-nine. One more came in while we were talking.']
+      else:
+      - '\pf[ANJA,neutral]Anja: Thirty-eight from Rimeholt. The rest wouldn''t leave their boats.'
+      - if: pf_chose?(:ch10_kyogre, :sea)
+        then: ['Anja: There''s no sea wall now, so there''s no harbour. It came past every evening, after, and had a look at us.', '\pf[ANJA,sad]Anja: I said I might
+            not like it, and I don''t. The little ones waved at it.']
+        else:
+        - if: pf_chose?(:ch10_kyogre, :sleep)
+          then: ['Anja: It''s still under. I went and stood on it, the night before we left. It turned over.', '\pf[ANJA,sad]Anja: It isn''t asleep, you know. It''s
+              just being quiet.']
+          else:
+          - if: pf_chose?(:ch10_kyogre, :stay)
+            then: ['Anja: It came back. Every evening, to the same bit of ice, as if one of us was meant to say something.', '\pf[ANJA,neutral]Anja: Nobody''d put
+                a boat out with it sat there, and we live on fish. So here we are.']
+            else: []
+      - if: pf_chose?(:ch10_standoff, :astrid)
+        then: ['\pf[ANJA,neutral]Anja: You stood with Astrid at the ribs. She tells everybody. I''d have liked there to be one person that day who wasn''t standing
+            with somebody.']
+        else:
+        - if: pf_chose?(:ch10_standoff, :mediate)
+          then: ['\pf[ANJA,neutral]Anja: You asked for me, at the ribs. People don''t ask for me. They shout, and then I turn up.']
+          else:
+          - if: pf_chose?(:ch10_standoff, :hollis)
+            then: ['\pf[ANJA,serious]Anja: You stood with Hollis at the ribs. He was very polite when he shut that road. It''s the road these people would have walked
+                out on.']
+            else: []
+      - selfswitch: [B, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: ANJA, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 13]
+      self: A
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: D}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 15]
+  story: who_you_become
+- type: event
+  name: RB Mila's Grandmother (Cragholm)
+  at: [20, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::Tallies.ruin? || !pf_chose?(:ch10_mila_split, :stop_solis)
+      then:
+      - selfswitch: [D, true]
+      else:
+      - selfswitch: [A, true]
+    trigger: parallel
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 13]
+    through: true
+  - commands:
+    - if: $game_self_switches[[$game_map.map_id, @event_id, "B"]]
+      then: ['Mila''s Grandmother: They do a good thick wall here. I''ll give them that.']
+      else:
+      - 'Mila''s Grandmother: It''s you. Sit down. You look terrible.'
+      - 'Mila''s Grandmother: The roof came down on the stove. It''s all right. It was a very old stove.'
+      - 'Mila''s Grandmother: Mila says it was us or the whole coast, and you picked the coast. I can count. I''d have picked it.'
+      - 'Mila''s Grandmother: I''d have liked to be asked, though.'
+      - selfswitch: [B, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 23, dir: right}
+    cond:
+      var: [STORY_CHAPTER, 13]
+      self: A
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: D}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 15]
+  story: who_you_become
 raw: data/raw/363.npy

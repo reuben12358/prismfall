@@ -199,16 +199,26 @@ events:
       then:
       - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!'
       - '\pf[ASTRID,serious]Captain Astrid: We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!'
-      - '\pf[HOLLIS,neutral]Commander Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
-      - '\pf[HOLLIS,deadpan]Commander Hollis: Emergency Mandate Four covers the Icicle Plate. Lower your shields before your riders freeze in place.'
+      - '\pf[HOLLIS,neutral]Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
+      - '\pf[HOLLIS,deadpan]Hollis: Emergency Mandate Four covers the Icicle Plate. Lower your shields before your riders freeze in place.'
+      - if: pf_chose?(:ch9_siege, :vault)
+        then: ['\pf[HOLLIS,neutral]Hollis: \PN. You held a vault and let a gate burn. I wrote it up as sound. I have since met the baker.']
+        else:
+        - if: pf_chose?(:ch9_siege, :gates)
+          then: ['\pf[HOLLIS,neutral]Hollis: \PN. You gave me a Plate to save nine market stalls. There isn''t a form for that. I looked.']
+          else:
+          - if: pf_chose?(:ch9_siege, :juno)
+            then: ['\pf[HOLLIS,neutral]Hollis: \PN. My men were turned back by forty wild Pokémon in a doorway. I have told them they were right to stop.']
       - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' leaves an outer town emptier and your glass vaults heavier!'
       - '\pf[TESSA,serious]Tessa: Stop—both of you! Pulling steel under this arch won''t fix a thing—listen to what we found in the Ossuary!'
       - 'Tessa: \PN—we carried those rubbings half the length of Velmora. Tell them right now where you stand!'
       - if: pf_chose?(:ch8_reids_bridge, :cover) || (pf_chose?(:ch1_tide_stone, :turned_in) && pf_chose?(:ch6_mirefen_strike, :convoy))
         then:
         - '\pf[TESSA,shocked]Tessa: ...Wait. Stop. Why am I even looking at you to answer that?!'
-        - '\pf[TESSA,sad]Tessa: We patched up a bruised Wingull together on the Strand Road, \PN. I thought we were on the same side.'
-        - '\pf[TESSA,angry]Tessa: Then you covered up Reid''s theft to my face—or signed outer towns over to Crownhaven whenever it got ugly!'
+        - '\pf[TESSA,sad]Tessa: We stood over a bruised Wingull together on the Strand Road, \PN. I thought we were on the same side.'
+        - if: pf_chose?(:ch8_reids_bridge, :cover)
+          then: ['\pf[TESSA,angry]Tessa: Then you covered up Reid''s theft, and you did it to my face!']
+          else: ['\pf[TESSA,angry]Tessa: Then you signed Saltmere over to Crownhaven, and Mirefen after it, whenever it got ugly!']
         - '\pf[TESSA,sad]Tessa: I kept telling myself you had a plan. That if I just kept running beside you, you''d stop compromising.'
         - '\pf[TESSA,angry]Tessa: Captain Astrid—if Isenmar''s outer resistance has room for one more trainer, I''m done making excuses for them!'
         - 'Tessa: And \PN—I''m not throwing away everything we dug out of that Ossuary. Step forward, and you go through me!'
@@ -216,6 +226,7 @@ events:
           then: []
           else: []
         - '\pf[TESSA,sad]Tessa: ...That''s it, then. I''m not even angry anymore, \PN. Just tired of guessing which version of you shows up.'
+        - 'Tessa: Here. The rubbings. Mila should have them. They''ll listen to her before they listen to me.'
         - 'Tessa: Go ahead into Rimeholt. You walk your road—I''ll hold the line for the towns you keep leaving behind.'
         - {script: 'pfm_set(:rb_tessa_split)'}
         - move:
@@ -230,14 +241,14 @@ events:
         branches:
         - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
           - '\pf[ASTRID,happy]Captain Astrid: Hah! Now THERE''S a circuit kid with iron in their spine instead of Crownhaven polish!'
-          - '\pf[HOLLIS,deadpan]Commander Hollis: Noted, \PN. I will add your name to the obstruction ledger—right beneath Captain Astrid''s.'
+          - '\pf[HOLLIS,deadpan]Hollis: Noted, \PN. I will add your name to the obstruction ledger—right beneath Captain Astrid''s.'
         - - {script: 'pf_choose(:ch10_standoff, :mediate)'}
           - '\pf[ASTRID,angry]Captain Astrid: League arbitration... tch. Fine. Warden Anja''s word still means bedrock on Isenmar ice.'
-          - '\pf[HOLLIS,neutral]Commander Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
+          - '\pf[HOLLIS,neutral]Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
         - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
-          - '\pf[HOLLIS,neutral]Commander Hollis: Sensible. Finally, someone on this road understands chain of command. Stand down, Captain.'
+          - '\pf[HOLLIS,neutral]Hollis: Sensible. Finally, someone on this road understands chain of command. Stand down, Captain.'
           - '\pf[ASTRID,angry]Captain Astrid: Carry Crownhaven''s banner across our ribs, \PN. Just remember who you backed when the shelf breaks.'
-        cancel: 1
+        cancel: 0
       - '\pf[ANJA,angry]Anja: Enough! Both columns drop your arms—nobody spills blood beneath Rimeholt''s whale-ribs!'
       - '\pf[ANJA,serious]Anja: The road stays under League peace until dawn. \PN, bring your boots to Lake Hall and earn Badge Ten.'
       - move:
@@ -278,16 +289,26 @@ events:
       then:
       - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!'
       - '\pf[ASTRID,serious]Captain Astrid: We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!'
-      - '\pf[HOLLIS,neutral]Commander Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
-      - '\pf[HOLLIS,deadpan]Commander Hollis: Emergency Mandate Four covers the Icicle Plate. Lower your shields before your riders freeze in place.'
+      - '\pf[HOLLIS,neutral]Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
+      - '\pf[HOLLIS,deadpan]Hollis: Emergency Mandate Four covers the Icicle Plate. Lower your shields before your riders freeze in place.'
+      - if: pf_chose?(:ch9_siege, :vault)
+        then: ['\pf[HOLLIS,neutral]Hollis: \PN. You held a vault and let a gate burn. I wrote it up as sound. I have since met the baker.']
+        else:
+        - if: pf_chose?(:ch9_siege, :gates)
+          then: ['\pf[HOLLIS,neutral]Hollis: \PN. You gave me a Plate to save nine market stalls. There isn''t a form for that. I looked.']
+          else:
+          - if: pf_chose?(:ch9_siege, :juno)
+            then: ['\pf[HOLLIS,neutral]Hollis: \PN. My men were turned back by forty wild Pokémon in a doorway. I have told them they were right to stop.']
       - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' leaves an outer town emptier and your glass vaults heavier!'
       - '\pf[TESSA,serious]Tessa: Stop—both of you! Pulling steel under this arch won''t fix a thing—listen to what we found in the Ossuary!'
       - 'Tessa: \PN—we carried those rubbings half the length of Velmora. Tell them right now where you stand!'
       - if: pf_chose?(:ch8_reids_bridge, :cover) || (pf_chose?(:ch1_tide_stone, :turned_in) && pf_chose?(:ch6_mirefen_strike, :convoy))
         then:
         - '\pf[TESSA,shocked]Tessa: ...Wait. Stop. Why am I even looking at you to answer that?!'
-        - '\pf[TESSA,sad]Tessa: We patched up a bruised Wingull together on the Strand Road, \PN. I thought we were on the same side.'
-        - '\pf[TESSA,angry]Tessa: Then you covered up Reid''s theft to my face—or signed outer towns over to Crownhaven whenever it got ugly!'
+        - '\pf[TESSA,sad]Tessa: We stood over a bruised Wingull together on the Strand Road, \PN. I thought we were on the same side.'
+        - if: pf_chose?(:ch8_reids_bridge, :cover)
+          then: ['\pf[TESSA,angry]Tessa: Then you covered up Reid''s theft, and you did it to my face!']
+          else: ['\pf[TESSA,angry]Tessa: Then you signed Saltmere over to Crownhaven, and Mirefen after it, whenever it got ugly!']
         - '\pf[TESSA,sad]Tessa: I kept telling myself you had a plan. That if I just kept running beside you, you''d stop compromising.'
         - '\pf[TESSA,angry]Tessa: Captain Astrid—if Isenmar''s outer resistance has room for one more trainer, I''m done making excuses for them!'
         - 'Tessa: And \PN—I''m not throwing away everything we dug out of that Ossuary. Step forward, and you go through me!'
@@ -295,6 +316,7 @@ events:
           then: []
           else: []
         - '\pf[TESSA,sad]Tessa: ...That''s it, then. I''m not even angry anymore, \PN. Just tired of guessing which version of you shows up.'
+        - 'Tessa: Here. The rubbings. Mila should have them. They''ll listen to her before they listen to me.'
         - 'Tessa: Go ahead into Rimeholt. You walk your road—I''ll hold the line for the towns you keep leaving behind.'
         - {script: 'pfm_set(:rb_tessa_split)'}
         - move:
@@ -309,14 +331,14 @@ events:
         branches:
         - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
           - '\pf[ASTRID,happy]Captain Astrid: Hah! Now THERE''S a circuit kid with iron in their spine instead of Crownhaven polish!'
-          - '\pf[HOLLIS,deadpan]Commander Hollis: Noted, \PN. I will add your name to the obstruction ledger—right beneath Captain Astrid''s.'
+          - '\pf[HOLLIS,deadpan]Hollis: Noted, \PN. I will add your name to the obstruction ledger—right beneath Captain Astrid''s.'
         - - {script: 'pf_choose(:ch10_standoff, :mediate)'}
           - '\pf[ASTRID,angry]Captain Astrid: League arbitration... tch. Fine. Warden Anja''s word still means bedrock on Isenmar ice.'
-          - '\pf[HOLLIS,neutral]Commander Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
+          - '\pf[HOLLIS,neutral]Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
         - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
-          - '\pf[HOLLIS,neutral]Commander Hollis: Sensible. Finally, someone on this road understands chain of command. Stand down, Captain.'
+          - '\pf[HOLLIS,neutral]Hollis: Sensible. Finally, someone on this road understands chain of command. Stand down, Captain.'
           - '\pf[ASTRID,angry]Captain Astrid: Carry Crownhaven''s banner across our ribs, \PN. Just remember who you backed when the shelf breaks.'
-        cancel: 1
+        cancel: 0
       - '\pf[ANJA,angry]Anja: Enough! Both columns drop your arms—nobody spills blood beneath Rimeholt''s whale-ribs!'
       - '\pf[ANJA,serious]Anja: The road stays under League peace until dawn. \PN, bring your boots to Lake Hall and earn Badge Ten.'
       - move:
@@ -357,16 +379,26 @@ events:
       then:
       - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!'
       - '\pf[ASTRID,serious]Captain Astrid: We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!'
-      - '\pf[HOLLIS,neutral]Commander Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
-      - '\pf[HOLLIS,deadpan]Commander Hollis: Emergency Mandate Four covers the Icicle Plate. Lower your shields before your riders freeze in place.'
+      - '\pf[HOLLIS,neutral]Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
+      - '\pf[HOLLIS,deadpan]Hollis: Emergency Mandate Four covers the Icicle Plate. Lower your shields before your riders freeze in place.'
+      - if: pf_chose?(:ch9_siege, :vault)
+        then: ['\pf[HOLLIS,neutral]Hollis: \PN. You held a vault and let a gate burn. I wrote it up as sound. I have since met the baker.']
+        else:
+        - if: pf_chose?(:ch9_siege, :gates)
+          then: ['\pf[HOLLIS,neutral]Hollis: \PN. You gave me a Plate to save nine market stalls. There isn''t a form for that. I looked.']
+          else:
+          - if: pf_chose?(:ch9_siege, :juno)
+            then: ['\pf[HOLLIS,neutral]Hollis: \PN. My men were turned back by forty wild Pokémon in a doorway. I have told them they were right to stop.']
       - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' leaves an outer town emptier and your glass vaults heavier!'
       - '\pf[TESSA,serious]Tessa: Stop—both of you! Pulling steel under this arch won''t fix a thing—listen to what we found in the Ossuary!'
       - 'Tessa: \PN—we carried those rubbings half the length of Velmora. Tell them right now where you stand!'
       - if: pf_chose?(:ch8_reids_bridge, :cover) || (pf_chose?(:ch1_tide_stone, :turned_in) && pf_chose?(:ch6_mirefen_strike, :convoy))
         then:
         - '\pf[TESSA,shocked]Tessa: ...Wait. Stop. Why am I even looking at you to answer that?!'
-        - '\pf[TESSA,sad]Tessa: We patched up a bruised Wingull together on the Strand Road, \PN. I thought we were on the same side.'
-        - '\pf[TESSA,angry]Tessa: Then you covered up Reid''s theft to my face—or signed outer towns over to Crownhaven whenever it got ugly!'
+        - '\pf[TESSA,sad]Tessa: We stood over a bruised Wingull together on the Strand Road, \PN. I thought we were on the same side.'
+        - if: pf_chose?(:ch8_reids_bridge, :cover)
+          then: ['\pf[TESSA,angry]Tessa: Then you covered up Reid''s theft, and you did it to my face!']
+          else: ['\pf[TESSA,angry]Tessa: Then you signed Saltmere over to Crownhaven, and Mirefen after it, whenever it got ugly!']
         - '\pf[TESSA,sad]Tessa: I kept telling myself you had a plan. That if I just kept running beside you, you''d stop compromising.'
         - '\pf[TESSA,angry]Tessa: Captain Astrid—if Isenmar''s outer resistance has room for one more trainer, I''m done making excuses for them!'
         - 'Tessa: And \PN—I''m not throwing away everything we dug out of that Ossuary. Step forward, and you go through me!'
@@ -374,6 +406,7 @@ events:
           then: []
           else: []
         - '\pf[TESSA,sad]Tessa: ...That''s it, then. I''m not even angry anymore, \PN. Just tired of guessing which version of you shows up.'
+        - 'Tessa: Here. The rubbings. Mila should have them. They''ll listen to her before they listen to me.'
         - 'Tessa: Go ahead into Rimeholt. You walk your road—I''ll hold the line for the towns you keep leaving behind.'
         - {script: 'pfm_set(:rb_tessa_split)'}
         - move:
@@ -388,14 +421,14 @@ events:
         branches:
         - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
           - '\pf[ASTRID,happy]Captain Astrid: Hah! Now THERE''S a circuit kid with iron in their spine instead of Crownhaven polish!'
-          - '\pf[HOLLIS,deadpan]Commander Hollis: Noted, \PN. I will add your name to the obstruction ledger—right beneath Captain Astrid''s.'
+          - '\pf[HOLLIS,deadpan]Hollis: Noted, \PN. I will add your name to the obstruction ledger—right beneath Captain Astrid''s.'
         - - {script: 'pf_choose(:ch10_standoff, :mediate)'}
           - '\pf[ASTRID,angry]Captain Astrid: League arbitration... tch. Fine. Warden Anja''s word still means bedrock on Isenmar ice.'
-          - '\pf[HOLLIS,neutral]Commander Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
+          - '\pf[HOLLIS,neutral]Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
         - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
-          - '\pf[HOLLIS,neutral]Commander Hollis: Sensible. Finally, someone on this road understands chain of command. Stand down, Captain.'
+          - '\pf[HOLLIS,neutral]Hollis: Sensible. Finally, someone on this road understands chain of command. Stand down, Captain.'
           - '\pf[ASTRID,angry]Captain Astrid: Carry Crownhaven''s banner across our ribs, \PN. Just remember who you backed when the shelf breaks.'
-        cancel: 1
+        cancel: 0
       - '\pf[ANJA,angry]Anja: Enough! Both columns drop your arms—nobody spills blood beneath Rimeholt''s whale-ribs!'
       - '\pf[ANJA,serious]Anja: The road stays under League peace until dawn. \PN, bring your boots to Lake Hall and earn Badge Ten.'
       - move:
@@ -437,16 +470,26 @@ events:
       then:
       - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!'
       - '\pf[ASTRID,serious]Captain Astrid: We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!'
-      - '\pf[HOLLIS,neutral]Commander Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
-      - '\pf[HOLLIS,deadpan]Commander Hollis: Emergency Mandate Four covers the Icicle Plate. Lower your shields before your riders freeze in place.'
+      - '\pf[HOLLIS,neutral]Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
+      - '\pf[HOLLIS,deadpan]Hollis: Emergency Mandate Four covers the Icicle Plate. Lower your shields before your riders freeze in place.'
+      - if: pf_chose?(:ch9_siege, :vault)
+        then: ['\pf[HOLLIS,neutral]Hollis: \PN. You held a vault and let a gate burn. I wrote it up as sound. I have since met the baker.']
+        else:
+        - if: pf_chose?(:ch9_siege, :gates)
+          then: ['\pf[HOLLIS,neutral]Hollis: \PN. You gave me a Plate to save nine market stalls. There isn''t a form for that. I looked.']
+          else:
+          - if: pf_chose?(:ch9_siege, :juno)
+            then: ['\pf[HOLLIS,neutral]Hollis: \PN. My men were turned back by forty wild Pokémon in a doorway. I have told them they were right to stop.']
       - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' leaves an outer town emptier and your glass vaults heavier!'
       - '\pf[TESSA,serious]Tessa: Stop—both of you! Pulling steel under this arch won''t fix a thing—listen to what we found in the Ossuary!'
       - 'Tessa: \PN—we carried those rubbings half the length of Velmora. Tell them right now where you stand!'
       - if: pf_chose?(:ch8_reids_bridge, :cover) || (pf_chose?(:ch1_tide_stone, :turned_in) && pf_chose?(:ch6_mirefen_strike, :convoy))
         then:
         - '\pf[TESSA,shocked]Tessa: ...Wait. Stop. Why am I even looking at you to answer that?!'
-        - '\pf[TESSA,sad]Tessa: We patched up a bruised Wingull together on the Strand Road, \PN. I thought we were on the same side.'
-        - '\pf[TESSA,angry]Tessa: Then you covered up Reid''s theft to my face—or signed outer towns over to Crownhaven whenever it got ugly!'
+        - '\pf[TESSA,sad]Tessa: We stood over a bruised Wingull together on the Strand Road, \PN. I thought we were on the same side.'
+        - if: pf_chose?(:ch8_reids_bridge, :cover)
+          then: ['\pf[TESSA,angry]Tessa: Then you covered up Reid''s theft, and you did it to my face!']
+          else: ['\pf[TESSA,angry]Tessa: Then you signed Saltmere over to Crownhaven, and Mirefen after it, whenever it got ugly!']
         - '\pf[TESSA,sad]Tessa: I kept telling myself you had a plan. That if I just kept running beside you, you''d stop compromising.'
         - '\pf[TESSA,angry]Tessa: Captain Astrid—if Isenmar''s outer resistance has room for one more trainer, I''m done making excuses for them!'
         - 'Tessa: And \PN—I''m not throwing away everything we dug out of that Ossuary. Step forward, and you go through me!'
@@ -454,6 +497,7 @@ events:
           then: []
           else: []
         - '\pf[TESSA,sad]Tessa: ...That''s it, then. I''m not even angry anymore, \PN. Just tired of guessing which version of you shows up.'
+        - 'Tessa: Here. The rubbings. Mila should have them. They''ll listen to her before they listen to me.'
         - 'Tessa: Go ahead into Rimeholt. You walk your road—I''ll hold the line for the towns you keep leaving behind.'
         - {script: 'pfm_set(:rb_tessa_split)'}
         - move:
@@ -468,14 +512,14 @@ events:
         branches:
         - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
           - '\pf[ASTRID,happy]Captain Astrid: Hah! Now THERE''S a circuit kid with iron in their spine instead of Crownhaven polish!'
-          - '\pf[HOLLIS,deadpan]Commander Hollis: Noted, \PN. I will add your name to the obstruction ledger—right beneath Captain Astrid''s.'
+          - '\pf[HOLLIS,deadpan]Hollis: Noted, \PN. I will add your name to the obstruction ledger—right beneath Captain Astrid''s.'
         - - {script: 'pf_choose(:ch10_standoff, :mediate)'}
           - '\pf[ASTRID,angry]Captain Astrid: League arbitration... tch. Fine. Warden Anja''s word still means bedrock on Isenmar ice.'
-          - '\pf[HOLLIS,neutral]Commander Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
+          - '\pf[HOLLIS,neutral]Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
         - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
-          - '\pf[HOLLIS,neutral]Commander Hollis: Sensible. Finally, someone on this road understands chain of command. Stand down, Captain.'
+          - '\pf[HOLLIS,neutral]Hollis: Sensible. Finally, someone on this road understands chain of command. Stand down, Captain.'
           - '\pf[ASTRID,angry]Captain Astrid: Carry Crownhaven''s banner across our ribs, \PN. Just remember who you backed when the shelf breaks.'
-        cancel: 1
+        cancel: 0
       - '\pf[ANJA,angry]Anja: Enough! Both columns drop your arms—nobody spills blood beneath Rimeholt''s whale-ribs!'
       - '\pf[ANJA,serious]Anja: The road stays under League peace until dawn. \PN, bring your boots to Lake Hall and earn Badge Ten.'
       - move:
@@ -518,16 +562,26 @@ events:
       then:
       - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!'
       - '\pf[ASTRID,serious]Captain Astrid: We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!'
-      - '\pf[HOLLIS,neutral]Commander Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
-      - '\pf[HOLLIS,deadpan]Commander Hollis: Emergency Mandate Four covers the Icicle Plate. Lower your shields before your riders freeze in place.'
+      - '\pf[HOLLIS,neutral]Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
+      - '\pf[HOLLIS,deadpan]Hollis: Emergency Mandate Four covers the Icicle Plate. Lower your shields before your riders freeze in place.'
+      - if: pf_chose?(:ch9_siege, :vault)
+        then: ['\pf[HOLLIS,neutral]Hollis: \PN. You held a vault and let a gate burn. I wrote it up as sound. I have since met the baker.']
+        else:
+        - if: pf_chose?(:ch9_siege, :gates)
+          then: ['\pf[HOLLIS,neutral]Hollis: \PN. You gave me a Plate to save nine market stalls. There isn''t a form for that. I looked.']
+          else:
+          - if: pf_chose?(:ch9_siege, :juno)
+            then: ['\pf[HOLLIS,neutral]Hollis: \PN. My men were turned back by forty wild Pokémon in a doorway. I have told them they were right to stop.']
       - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' leaves an outer town emptier and your glass vaults heavier!'
       - '\pf[TESSA,serious]Tessa: Stop—both of you! Pulling steel under this arch won''t fix a thing—listen to what we found in the Ossuary!'
       - 'Tessa: \PN—we carried those rubbings half the length of Velmora. Tell them right now where you stand!'
       - if: pf_chose?(:ch8_reids_bridge, :cover) || (pf_chose?(:ch1_tide_stone, :turned_in) && pf_chose?(:ch6_mirefen_strike, :convoy))
         then:
         - '\pf[TESSA,shocked]Tessa: ...Wait. Stop. Why am I even looking at you to answer that?!'
-        - '\pf[TESSA,sad]Tessa: We patched up a bruised Wingull together on the Strand Road, \PN. I thought we were on the same side.'
-        - '\pf[TESSA,angry]Tessa: Then you covered up Reid''s theft to my face—or signed outer towns over to Crownhaven whenever it got ugly!'
+        - '\pf[TESSA,sad]Tessa: We stood over a bruised Wingull together on the Strand Road, \PN. I thought we were on the same side.'
+        - if: pf_chose?(:ch8_reids_bridge, :cover)
+          then: ['\pf[TESSA,angry]Tessa: Then you covered up Reid''s theft, and you did it to my face!']
+          else: ['\pf[TESSA,angry]Tessa: Then you signed Saltmere over to Crownhaven, and Mirefen after it, whenever it got ugly!']
         - '\pf[TESSA,sad]Tessa: I kept telling myself you had a plan. That if I just kept running beside you, you''d stop compromising.'
         - '\pf[TESSA,angry]Tessa: Captain Astrid—if Isenmar''s outer resistance has room for one more trainer, I''m done making excuses for them!'
         - 'Tessa: And \PN—I''m not throwing away everything we dug out of that Ossuary. Step forward, and you go through me!'
@@ -535,6 +589,7 @@ events:
           then: []
           else: []
         - '\pf[TESSA,sad]Tessa: ...That''s it, then. I''m not even angry anymore, \PN. Just tired of guessing which version of you shows up.'
+        - 'Tessa: Here. The rubbings. Mila should have them. They''ll listen to her before they listen to me.'
         - 'Tessa: Go ahead into Rimeholt. You walk your road—I''ll hold the line for the towns you keep leaving behind.'
         - {script: 'pfm_set(:rb_tessa_split)'}
         - move:
@@ -549,14 +604,14 @@ events:
         branches:
         - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
           - '\pf[ASTRID,happy]Captain Astrid: Hah! Now THERE''S a circuit kid with iron in their spine instead of Crownhaven polish!'
-          - '\pf[HOLLIS,deadpan]Commander Hollis: Noted, \PN. I will add your name to the obstruction ledger—right beneath Captain Astrid''s.'
+          - '\pf[HOLLIS,deadpan]Hollis: Noted, \PN. I will add your name to the obstruction ledger—right beneath Captain Astrid''s.'
         - - {script: 'pf_choose(:ch10_standoff, :mediate)'}
           - '\pf[ASTRID,angry]Captain Astrid: League arbitration... tch. Fine. Warden Anja''s word still means bedrock on Isenmar ice.'
-          - '\pf[HOLLIS,neutral]Commander Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
+          - '\pf[HOLLIS,neutral]Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
         - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
-          - '\pf[HOLLIS,neutral]Commander Hollis: Sensible. Finally, someone on this road understands chain of command. Stand down, Captain.'
+          - '\pf[HOLLIS,neutral]Hollis: Sensible. Finally, someone on this road understands chain of command. Stand down, Captain.'
           - '\pf[ASTRID,angry]Captain Astrid: Carry Crownhaven''s banner across our ribs, \PN. Just remember who you backed when the shelf breaks.'
-        cancel: 1
+        cancel: 0
       - '\pf[ANJA,angry]Anja: Enough! Both columns drop your arms—nobody spills blood beneath Rimeholt''s whale-ribs!'
       - '\pf[ANJA,serious]Anja: The road stays under League peace until dawn. \PN, bring your boots to Lake Hall and earn Badge Ten.'
       - move:
@@ -599,16 +654,26 @@ events:
       then:
       - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!'
       - '\pf[ASTRID,serious]Captain Astrid: We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!'
-      - '\pf[HOLLIS,neutral]Commander Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
-      - '\pf[HOLLIS,deadpan]Commander Hollis: Emergency Mandate Four covers the Icicle Plate. Lower your shields before your riders freeze in place.'
+      - '\pf[HOLLIS,neutral]Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
+      - '\pf[HOLLIS,deadpan]Hollis: Emergency Mandate Four covers the Icicle Plate. Lower your shields before your riders freeze in place.'
+      - if: pf_chose?(:ch9_siege, :vault)
+        then: ['\pf[HOLLIS,neutral]Hollis: \PN. You held a vault and let a gate burn. I wrote it up as sound. I have since met the baker.']
+        else:
+        - if: pf_chose?(:ch9_siege, :gates)
+          then: ['\pf[HOLLIS,neutral]Hollis: \PN. You gave me a Plate to save nine market stalls. There isn''t a form for that. I looked.']
+          else:
+          - if: pf_chose?(:ch9_siege, :juno)
+            then: ['\pf[HOLLIS,neutral]Hollis: \PN. My men were turned back by forty wild Pokémon in a doorway. I have told them they were right to stop.']
       - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' leaves an outer town emptier and your glass vaults heavier!'
       - '\pf[TESSA,serious]Tessa: Stop—both of you! Pulling steel under this arch won''t fix a thing—listen to what we found in the Ossuary!'
       - 'Tessa: \PN—we carried those rubbings half the length of Velmora. Tell them right now where you stand!'
       - if: pf_chose?(:ch8_reids_bridge, :cover) || (pf_chose?(:ch1_tide_stone, :turned_in) && pf_chose?(:ch6_mirefen_strike, :convoy))
         then:
         - '\pf[TESSA,shocked]Tessa: ...Wait. Stop. Why am I even looking at you to answer that?!'
-        - '\pf[TESSA,sad]Tessa: We patched up a bruised Wingull together on the Strand Road, \PN. I thought we were on the same side.'
-        - '\pf[TESSA,angry]Tessa: Then you covered up Reid''s theft to my face—or signed outer towns over to Crownhaven whenever it got ugly!'
+        - '\pf[TESSA,sad]Tessa: We stood over a bruised Wingull together on the Strand Road, \PN. I thought we were on the same side.'
+        - if: pf_chose?(:ch8_reids_bridge, :cover)
+          then: ['\pf[TESSA,angry]Tessa: Then you covered up Reid''s theft, and you did it to my face!']
+          else: ['\pf[TESSA,angry]Tessa: Then you signed Saltmere over to Crownhaven, and Mirefen after it, whenever it got ugly!']
         - '\pf[TESSA,sad]Tessa: I kept telling myself you had a plan. That if I just kept running beside you, you''d stop compromising.'
         - '\pf[TESSA,angry]Tessa: Captain Astrid—if Isenmar''s outer resistance has room for one more trainer, I''m done making excuses for them!'
         - 'Tessa: And \PN—I''m not throwing away everything we dug out of that Ossuary. Step forward, and you go through me!'
@@ -616,6 +681,7 @@ events:
           then: []
           else: []
         - '\pf[TESSA,sad]Tessa: ...That''s it, then. I''m not even angry anymore, \PN. Just tired of guessing which version of you shows up.'
+        - 'Tessa: Here. The rubbings. Mila should have them. They''ll listen to her before they listen to me.'
         - 'Tessa: Go ahead into Rimeholt. You walk your road—I''ll hold the line for the towns you keep leaving behind.'
         - {script: 'pfm_set(:rb_tessa_split)'}
         - move:
@@ -630,14 +696,14 @@ events:
         branches:
         - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
           - '\pf[ASTRID,happy]Captain Astrid: Hah! Now THERE''S a circuit kid with iron in their spine instead of Crownhaven polish!'
-          - '\pf[HOLLIS,deadpan]Commander Hollis: Noted, \PN. I will add your name to the obstruction ledger—right beneath Captain Astrid''s.'
+          - '\pf[HOLLIS,deadpan]Hollis: Noted, \PN. I will add your name to the obstruction ledger—right beneath Captain Astrid''s.'
         - - {script: 'pf_choose(:ch10_standoff, :mediate)'}
           - '\pf[ASTRID,angry]Captain Astrid: League arbitration... tch. Fine. Warden Anja''s word still means bedrock on Isenmar ice.'
-          - '\pf[HOLLIS,neutral]Commander Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
+          - '\pf[HOLLIS,neutral]Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
         - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
-          - '\pf[HOLLIS,neutral]Commander Hollis: Sensible. Finally, someone on this road understands chain of command. Stand down, Captain.'
+          - '\pf[HOLLIS,neutral]Hollis: Sensible. Finally, someone on this road understands chain of command. Stand down, Captain.'
           - '\pf[ASTRID,angry]Captain Astrid: Carry Crownhaven''s banner across our ribs, \PN. Just remember who you backed when the shelf breaks.'
-        cancel: 1
+        cancel: 0
       - '\pf[ANJA,angry]Anja: Enough! Both columns drop your arms—nobody spills blood beneath Rimeholt''s whale-ribs!'
       - '\pf[ANJA,serious]Anja: The road stays under League peace until dawn. \PN, bring your boots to Lake Hall and earn Badge Ten.'
       - move:
@@ -680,16 +746,26 @@ events:
       then:
       - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!'
       - '\pf[ASTRID,serious]Captain Astrid: We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!'
-      - '\pf[HOLLIS,neutral]Commander Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
-      - '\pf[HOLLIS,deadpan]Commander Hollis: Emergency Mandate Four covers the Icicle Plate. Lower your shields before your riders freeze in place.'
+      - '\pf[HOLLIS,neutral]Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
+      - '\pf[HOLLIS,deadpan]Hollis: Emergency Mandate Four covers the Icicle Plate. Lower your shields before your riders freeze in place.'
+      - if: pf_chose?(:ch9_siege, :vault)
+        then: ['\pf[HOLLIS,neutral]Hollis: \PN. You held a vault and let a gate burn. I wrote it up as sound. I have since met the baker.']
+        else:
+        - if: pf_chose?(:ch9_siege, :gates)
+          then: ['\pf[HOLLIS,neutral]Hollis: \PN. You gave me a Plate to save nine market stalls. There isn''t a form for that. I looked.']
+          else:
+          - if: pf_chose?(:ch9_siege, :juno)
+            then: ['\pf[HOLLIS,neutral]Hollis: \PN. My men were turned back by forty wild Pokémon in a doorway. I have told them they were right to stop.']
       - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' leaves an outer town emptier and your glass vaults heavier!'
       - '\pf[TESSA,serious]Tessa: Stop—both of you! Pulling steel under this arch won''t fix a thing—listen to what we found in the Ossuary!'
       - 'Tessa: \PN—we carried those rubbings half the length of Velmora. Tell them right now where you stand!'
       - if: pf_chose?(:ch8_reids_bridge, :cover) || (pf_chose?(:ch1_tide_stone, :turned_in) && pf_chose?(:ch6_mirefen_strike, :convoy))
         then:
         - '\pf[TESSA,shocked]Tessa: ...Wait. Stop. Why am I even looking at you to answer that?!'
-        - '\pf[TESSA,sad]Tessa: We patched up a bruised Wingull together on the Strand Road, \PN. I thought we were on the same side.'
-        - '\pf[TESSA,angry]Tessa: Then you covered up Reid''s theft to my face—or signed outer towns over to Crownhaven whenever it got ugly!'
+        - '\pf[TESSA,sad]Tessa: We stood over a bruised Wingull together on the Strand Road, \PN. I thought we were on the same side.'
+        - if: pf_chose?(:ch8_reids_bridge, :cover)
+          then: ['\pf[TESSA,angry]Tessa: Then you covered up Reid''s theft, and you did it to my face!']
+          else: ['\pf[TESSA,angry]Tessa: Then you signed Saltmere over to Crownhaven, and Mirefen after it, whenever it got ugly!']
         - '\pf[TESSA,sad]Tessa: I kept telling myself you had a plan. That if I just kept running beside you, you''d stop compromising.'
         - '\pf[TESSA,angry]Tessa: Captain Astrid—if Isenmar''s outer resistance has room for one more trainer, I''m done making excuses for them!'
         - 'Tessa: And \PN—I''m not throwing away everything we dug out of that Ossuary. Step forward, and you go through me!'
@@ -697,6 +773,7 @@ events:
           then: []
           else: []
         - '\pf[TESSA,sad]Tessa: ...That''s it, then. I''m not even angry anymore, \PN. Just tired of guessing which version of you shows up.'
+        - 'Tessa: Here. The rubbings. Mila should have them. They''ll listen to her before they listen to me.'
         - 'Tessa: Go ahead into Rimeholt. You walk your road—I''ll hold the line for the towns you keep leaving behind.'
         - {script: 'pfm_set(:rb_tessa_split)'}
         - move:
@@ -711,14 +788,14 @@ events:
         branches:
         - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
           - '\pf[ASTRID,happy]Captain Astrid: Hah! Now THERE''S a circuit kid with iron in their spine instead of Crownhaven polish!'
-          - '\pf[HOLLIS,deadpan]Commander Hollis: Noted, \PN. I will add your name to the obstruction ledger—right beneath Captain Astrid''s.'
+          - '\pf[HOLLIS,deadpan]Hollis: Noted, \PN. I will add your name to the obstruction ledger—right beneath Captain Astrid''s.'
         - - {script: 'pf_choose(:ch10_standoff, :mediate)'}
           - '\pf[ASTRID,angry]Captain Astrid: League arbitration... tch. Fine. Warden Anja''s word still means bedrock on Isenmar ice.'
-          - '\pf[HOLLIS,neutral]Commander Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
+          - '\pf[HOLLIS,neutral]Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
         - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
-          - '\pf[HOLLIS,neutral]Commander Hollis: Sensible. Finally, someone on this road understands chain of command. Stand down, Captain.'
+          - '\pf[HOLLIS,neutral]Hollis: Sensible. Finally, someone on this road understands chain of command. Stand down, Captain.'
           - '\pf[ASTRID,angry]Captain Astrid: Carry Crownhaven''s banner across our ribs, \PN. Just remember who you backed when the shelf breaks.'
-        cancel: 1
+        cancel: 0
       - '\pf[ANJA,angry]Anja: Enough! Both columns drop your arms—nobody spills blood beneath Rimeholt''s whale-ribs!'
       - '\pf[ANJA,serious]Anja: The road stays under League peace until dawn. \PN, bring your boots to Lake Hall and earn Badge Ten.'
       - move:
@@ -761,16 +838,26 @@ events:
       then:
       - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!'
       - '\pf[ASTRID,serious]Captain Astrid: We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!'
-      - '\pf[HOLLIS,neutral]Commander Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
-      - '\pf[HOLLIS,deadpan]Commander Hollis: Emergency Mandate Four covers the Icicle Plate. Lower your shields before your riders freeze in place.'
+      - '\pf[HOLLIS,neutral]Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
+      - '\pf[HOLLIS,deadpan]Hollis: Emergency Mandate Four covers the Icicle Plate. Lower your shields before your riders freeze in place.'
+      - if: pf_chose?(:ch9_siege, :vault)
+        then: ['\pf[HOLLIS,neutral]Hollis: \PN. You held a vault and let a gate burn. I wrote it up as sound. I have since met the baker.']
+        else:
+        - if: pf_chose?(:ch9_siege, :gates)
+          then: ['\pf[HOLLIS,neutral]Hollis: \PN. You gave me a Plate to save nine market stalls. There isn''t a form for that. I looked.']
+          else:
+          - if: pf_chose?(:ch9_siege, :juno)
+            then: ['\pf[HOLLIS,neutral]Hollis: \PN. My men were turned back by forty wild Pokémon in a doorway. I have told them they were right to stop.']
       - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' leaves an outer town emptier and your glass vaults heavier!'
       - '\pf[TESSA,serious]Tessa: Stop—both of you! Pulling steel under this arch won''t fix a thing—listen to what we found in the Ossuary!'
       - 'Tessa: \PN—we carried those rubbings half the length of Velmora. Tell them right now where you stand!'
       - if: pf_chose?(:ch8_reids_bridge, :cover) || (pf_chose?(:ch1_tide_stone, :turned_in) && pf_chose?(:ch6_mirefen_strike, :convoy))
         then:
         - '\pf[TESSA,shocked]Tessa: ...Wait. Stop. Why am I even looking at you to answer that?!'
-        - '\pf[TESSA,sad]Tessa: We patched up a bruised Wingull together on the Strand Road, \PN. I thought we were on the same side.'
-        - '\pf[TESSA,angry]Tessa: Then you covered up Reid''s theft to my face—or signed outer towns over to Crownhaven whenever it got ugly!'
+        - '\pf[TESSA,sad]Tessa: We stood over a bruised Wingull together on the Strand Road, \PN. I thought we were on the same side.'
+        - if: pf_chose?(:ch8_reids_bridge, :cover)
+          then: ['\pf[TESSA,angry]Tessa: Then you covered up Reid''s theft, and you did it to my face!']
+          else: ['\pf[TESSA,angry]Tessa: Then you signed Saltmere over to Crownhaven, and Mirefen after it, whenever it got ugly!']
         - '\pf[TESSA,sad]Tessa: I kept telling myself you had a plan. That if I just kept running beside you, you''d stop compromising.'
         - '\pf[TESSA,angry]Tessa: Captain Astrid—if Isenmar''s outer resistance has room for one more trainer, I''m done making excuses for them!'
         - 'Tessa: And \PN—I''m not throwing away everything we dug out of that Ossuary. Step forward, and you go through me!'
@@ -778,6 +865,7 @@ events:
           then: []
           else: []
         - '\pf[TESSA,sad]Tessa: ...That''s it, then. I''m not even angry anymore, \PN. Just tired of guessing which version of you shows up.'
+        - 'Tessa: Here. The rubbings. Mila should have them. They''ll listen to her before they listen to me.'
         - 'Tessa: Go ahead into Rimeholt. You walk your road—I''ll hold the line for the towns you keep leaving behind.'
         - {script: 'pfm_set(:rb_tessa_split)'}
         - move:
@@ -792,14 +880,14 @@ events:
         branches:
         - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
           - '\pf[ASTRID,happy]Captain Astrid: Hah! Now THERE''S a circuit kid with iron in their spine instead of Crownhaven polish!'
-          - '\pf[HOLLIS,deadpan]Commander Hollis: Noted, \PN. I will add your name to the obstruction ledger—right beneath Captain Astrid''s.'
+          - '\pf[HOLLIS,deadpan]Hollis: Noted, \PN. I will add your name to the obstruction ledger—right beneath Captain Astrid''s.'
         - - {script: 'pf_choose(:ch10_standoff, :mediate)'}
           - '\pf[ASTRID,angry]Captain Astrid: League arbitration... tch. Fine. Warden Anja''s word still means bedrock on Isenmar ice.'
-          - '\pf[HOLLIS,neutral]Commander Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
+          - '\pf[HOLLIS,neutral]Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
         - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
-          - '\pf[HOLLIS,neutral]Commander Hollis: Sensible. Finally, someone on this road understands chain of command. Stand down, Captain.'
+          - '\pf[HOLLIS,neutral]Hollis: Sensible. Finally, someone on this road understands chain of command. Stand down, Captain.'
           - '\pf[ASTRID,angry]Captain Astrid: Carry Crownhaven''s banner across our ribs, \PN. Just remember who you backed when the shelf breaks.'
-        cancel: 1
+        cancel: 0
       - '\pf[ANJA,angry]Anja: Enough! Both columns drop your arms—nobody spills blood beneath Rimeholt''s whale-ribs!'
       - '\pf[ANJA,serious]Anja: The road stays under League peace until dawn. \PN, bring your boots to Lake Hall and earn Badge Ten.'
       - move:
@@ -842,16 +930,26 @@ events:
       then:
       - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!'
       - '\pf[ASTRID,serious]Captain Astrid: We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!'
-      - '\pf[HOLLIS,neutral]Commander Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
-      - '\pf[HOLLIS,deadpan]Commander Hollis: Emergency Mandate Four covers the Icicle Plate. Lower your shields before your riders freeze in place.'
+      - '\pf[HOLLIS,neutral]Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
+      - '\pf[HOLLIS,deadpan]Hollis: Emergency Mandate Four covers the Icicle Plate. Lower your shields before your riders freeze in place.'
+      - if: pf_chose?(:ch9_siege, :vault)
+        then: ['\pf[HOLLIS,neutral]Hollis: \PN. You held a vault and let a gate burn. I wrote it up as sound. I have since met the baker.']
+        else:
+        - if: pf_chose?(:ch9_siege, :gates)
+          then: ['\pf[HOLLIS,neutral]Hollis: \PN. You gave me a Plate to save nine market stalls. There isn''t a form for that. I looked.']
+          else:
+          - if: pf_chose?(:ch9_siege, :juno)
+            then: ['\pf[HOLLIS,neutral]Hollis: \PN. My men were turned back by forty wild Pokémon in a doorway. I have told them they were right to stop.']
       - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' leaves an outer town emptier and your glass vaults heavier!'
       - '\pf[TESSA,serious]Tessa: Stop—both of you! Pulling steel under this arch won''t fix a thing—listen to what we found in the Ossuary!'
       - 'Tessa: \PN—we carried those rubbings half the length of Velmora. Tell them right now where you stand!'
       - if: pf_chose?(:ch8_reids_bridge, :cover) || (pf_chose?(:ch1_tide_stone, :turned_in) && pf_chose?(:ch6_mirefen_strike, :convoy))
         then:
         - '\pf[TESSA,shocked]Tessa: ...Wait. Stop. Why am I even looking at you to answer that?!'
-        - '\pf[TESSA,sad]Tessa: We patched up a bruised Wingull together on the Strand Road, \PN. I thought we were on the same side.'
-        - '\pf[TESSA,angry]Tessa: Then you covered up Reid''s theft to my face—or signed outer towns over to Crownhaven whenever it got ugly!'
+        - '\pf[TESSA,sad]Tessa: We stood over a bruised Wingull together on the Strand Road, \PN. I thought we were on the same side.'
+        - if: pf_chose?(:ch8_reids_bridge, :cover)
+          then: ['\pf[TESSA,angry]Tessa: Then you covered up Reid''s theft, and you did it to my face!']
+          else: ['\pf[TESSA,angry]Tessa: Then you signed Saltmere over to Crownhaven, and Mirefen after it, whenever it got ugly!']
         - '\pf[TESSA,sad]Tessa: I kept telling myself you had a plan. That if I just kept running beside you, you''d stop compromising.'
         - '\pf[TESSA,angry]Tessa: Captain Astrid—if Isenmar''s outer resistance has room for one more trainer, I''m done making excuses for them!'
         - 'Tessa: And \PN—I''m not throwing away everything we dug out of that Ossuary. Step forward, and you go through me!'
@@ -859,6 +957,7 @@ events:
           then: []
           else: []
         - '\pf[TESSA,sad]Tessa: ...That''s it, then. I''m not even angry anymore, \PN. Just tired of guessing which version of you shows up.'
+        - 'Tessa: Here. The rubbings. Mila should have them. They''ll listen to her before they listen to me.'
         - 'Tessa: Go ahead into Rimeholt. You walk your road—I''ll hold the line for the towns you keep leaving behind.'
         - {script: 'pfm_set(:rb_tessa_split)'}
         - move:
@@ -873,14 +972,14 @@ events:
         branches:
         - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
           - '\pf[ASTRID,happy]Captain Astrid: Hah! Now THERE''S a circuit kid with iron in their spine instead of Crownhaven polish!'
-          - '\pf[HOLLIS,deadpan]Commander Hollis: Noted, \PN. I will add your name to the obstruction ledger—right beneath Captain Astrid''s.'
+          - '\pf[HOLLIS,deadpan]Hollis: Noted, \PN. I will add your name to the obstruction ledger—right beneath Captain Astrid''s.'
         - - {script: 'pf_choose(:ch10_standoff, :mediate)'}
           - '\pf[ASTRID,angry]Captain Astrid: League arbitration... tch. Fine. Warden Anja''s word still means bedrock on Isenmar ice.'
-          - '\pf[HOLLIS,neutral]Commander Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
+          - '\pf[HOLLIS,neutral]Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
         - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
-          - '\pf[HOLLIS,neutral]Commander Hollis: Sensible. Finally, someone on this road understands chain of command. Stand down, Captain.'
+          - '\pf[HOLLIS,neutral]Hollis: Sensible. Finally, someone on this road understands chain of command. Stand down, Captain.'
           - '\pf[ASTRID,angry]Captain Astrid: Carry Crownhaven''s banner across our ribs, \PN. Just remember who you backed when the shelf breaks.'
-        cancel: 1
+        cancel: 0
       - '\pf[ANJA,angry]Anja: Enough! Both columns drop your arms—nobody spills blood beneath Rimeholt''s whale-ribs!'
       - '\pf[ANJA,serious]Anja: The road stays under League peace until dawn. \PN, bring your boots to Lake Hall and earn Badge Ten.'
       - move:
@@ -926,7 +1025,7 @@ events:
           then:
           - selfswitch: [A, true]
       - []
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: Followers/ARCTOVISH, dir: down}

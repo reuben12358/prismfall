@@ -954,7 +954,7 @@ events:
             - {script: 'pfm_set(:rb_octave6_done)'}
             else: ['Octave Singer (Frost): The frost outlasted your rhythm. Warm your hands by a lantern and try again.']
         - ['Octave Singer (Frost): No rush. The snow holds its note until you''re ready.']
-        cancel: 1
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_OCTAVE_SINGER, dir: down}
@@ -1002,7 +1002,7 @@ events:
           - 'Foxfire Lamplighter: Stay close to their heels when the wind turns sharp, little ember.'
           - selfswitch: [A, true]
       - ['Foxfire Lamplighter: I''ll keep its wick sheltered under my cloak until you''re ready.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: NPC 07, dir: down}

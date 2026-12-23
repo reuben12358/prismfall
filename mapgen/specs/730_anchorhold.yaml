@@ -355,7 +355,7 @@ events:
         - {wait: 18}
         - transfer: {map: 733, x: 11, y: 11, dir: right}
       - []
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: NPC 10, dir: down}
@@ -449,4 +449,64 @@ events:
     cond:
       var: [STORY_CHAPTER, 11]
   story: errands
+- type: event
+  name: RB Rimeholt Skipper
+  at: [30, 27]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::Tallies.ruin?
+      then:
+      - selfswitch: [D, true]
+      else:
+      - selfswitch: [A, true]
+    trigger: parallel
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 11]
+    through: true
+  - commands:
+    - if: $game_self_switches[[$game_map.map_id, @event_id, "B"]]
+      then:
+      - if: pf_chose?(:ch10_kyogre, :sea)
+        then: ['Rimeholt Skipper: It''s a big sea. You''d think there''d be room.']
+        else:
+        - if: pf_chose?(:ch10_kyogre, :sleep)
+          then: ['Rimeholt Skipper: Don''t tell me. I''ve got to sleep tonight.']
+          else:
+          - if: pf_chose?(:ch10_kyogre, :stay)
+            then: ['Rimeholt Skipper: It''s got to eat, though. I keep thinking about that. We''ve got to eat, too.']
+            else: ['Rimeholt Skipper: Mind the ropes.']
+      else:
+      - if: pf_chose?(:ch10_kyogre, :sea)
+        then: ['Rimeholt Skipper: You''re the one who let it out. My brother''s boat was in that harbour.', 'Rimeholt Skipper: He wasn''t on it. He keeps going down
+            to look at where it was.']
+        else:
+        - if: pf_chose?(:ch10_kyogre, :sleep)
+          then: ['Rimeholt Skipper: They say it''s back under. Good. I''ve got to go over the top of it tonight.', 'Rimeholt Skipper: ...What''s it like? Does it
+              look up?']
+          else:
+          - if: pf_chose?(:ch10_kyogre, :stay)
+            then: ['Rimeholt Skipper: It went past us last night. Bigger than the boat. It didn''t touch us. It went round.', 'Rimeholt Skipper: I''ve had the lamps
+                off since. You wouldn''t shine a light in somebody''s eyes.']
+            else: ['Rimeholt Skipper: There''s no harbour to go home to. So here I am.']
+      - selfswitch: [B, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 12, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 11]
+      self: A
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: D}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 14]
+  story: who_you_become
 raw: data/raw/730.npy

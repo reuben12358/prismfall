@@ -67,7 +67,7 @@ def windcutter():
             P('SOLIS', 'shocked', "...Fascinating. Your team's oxygen-thin adaptation exceeds every projection in my ledger."),
             P('SOLIS', 'serious', "My propulsion fins are icing over—retreating. Enjoy the clouds while Skyreach's airspace remains open."),
             MV('RB Solis (Deck)', ['right', 'right', 'up', {'opacity': 0}]),
-            P('MILA', 'happy', "Ha! Let him chew on that dataset! Look ahead, \\PN—Skyreach's brass masts are breaking through the fog!"),
+            P('MILA', 'happy', "Ha! Let her chew on that dataset! Look ahead, \\PN—Skyreach's brass masts are breaking through the fog!"),
             SETV(1),
         ] + BLACK + [{'transfer': {'map': 320, 'x': 20, 'y': 32, 'dir': 'up'}}] + FADEIN),
     ])]

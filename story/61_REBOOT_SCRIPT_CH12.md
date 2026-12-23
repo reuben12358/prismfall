@@ -14,8 +14,7 @@
 [portrait: ILSA, neutral]
 [name: Ilsa] Twelve reflections, and not one blinked out of turn. Badge Twelve is yours, \PN.
 [portrait: ILSA, serious]
-[name: Ilsa] Now hurry to the Palace of Glass (`347 → 348 → 349`). Champion Harlan arrived ten minutes ago...
-[name: Ilsa] ...and Director Orin Vey walked right behind him without an escort.
+[name: Ilsa] Now hurry to the Palace of Glass (`347 → 348 → 349`). I'll tell you why outside.
 (SET `RB_CH12_STEP = 1`. Palace of Glass `347–349` unlocks.)
 ```
 

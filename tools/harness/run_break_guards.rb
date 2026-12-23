@@ -251,15 +251,18 @@ ledger = {}
 T = Prismfall::Tallies
 T.singleton_class.send(:alias_method, :__pf_test_choice, :choice)
 T.singleton_class.send(:define_method, :choice) { |k| ledger[k] }
-check("no choices made: 6 Plates lost (the 5 always lost + Toxic), no Game Over, no warning",
-      T.plates_lost.length == 6 && !T.ignition? && !T.warn_plate?, T.plates_lost.inspect)
+check("no choices made: 6 Plates lost (the 4 always lost, Mind and Toxic), no Game Over; one more would be",
+      T.plates_lost.length == 6 && !T.ignition? && T.warn_plate?, T.plates_lost.inspect)
 ledger[:ch6_mirefen_strike] = :third_road
 check("  the third road at Mirefen keeps the Toxic Plate", T.plates_lost.length == 5 && !T.plate_lost?(:TOXIC))
 ledger[:ch6_mirefen_strike] = :convoy
 ledger[:ch1_tide_stone] = :turned_in
-check("  turned in at the Tide Stone: Splash lost too (7), and the next Plate choice warns", T.plates_lost.length == 7 && T.warn_plate? && !T.ignition?)
+check("  the Mind Plate kept at the throne: one fewer", (ledger[:ch12_throne] = :plate; n = T.plates_lost.length; ledger.delete(:ch12_throne); n == 6))
+check("  turned in at the Tide Stone: Splash lost too (7), and nobody to come: the Premature Crucible Ignition", T.plates_lost.length == 7 && T.ignition?)
 ledger[:ch8_reids_bridge] = :let_cross
-check("  let Reid cross: 8 lost, the Premature Crucible Ignition", T.ignition?)
+check("  let Reid cross: 8 lost", T.plates_lost.length == 8 && T.ignition?)
+check("  but one town you stood with is enough to stop it", [[:ch6_mirefen_strike, :strike], [:ch6_mirefen_strike, :third_road], [:ch9_siege, :gates], [:ch10_mila_split, :save_frostwick], [:ch10_mila_split, :reid_returns]].all? { |k, v|
+  was = ledger[k]; ledger[k] = v; ok = !T.ignition? && T.held_down?; ledger[k] = was; ok })
 ledger[:ch12_ruin_ponr] = :ruin
 check("  on the Ruin Route the ledger doesn't apply", !T.ignition? && !T.warn_plate?)
 ledger.delete(:ch12_ruin_ponr)
@@ -278,6 +281,27 @@ check("Astrid's respect needs the standoff and the White Banner", T.astrid_respe
       (ledger[:ch10_standoff] = :hollis; !T.astrid_respect?(true)))
 T.singleton_class.send(:alias_method, :choice, :__pf_test_choice)
 check("  with the real ledger and no reboot choices made, nothing is lost but the 6", T.plates_lost.length == 6)
+
+# --- 5b. Fades keep the map's mood (Core 086) ------------------------------------------------------------------------
+load File.join(__dir__, "..", "..", "maps_out", "Plugins", "Prismfall Maps", "005_MapAtmosphere.rb") if !defined?(PrismfallMaps::MAP_TONES)
+mood = lambda do |map, r, g, b, gray = 0|
+  $game_map.instance_variable_set(:@map_id, map)
+  scr = Game_Screen.new
+  scr.start_tone_change(Tone.new(r, g, b, gray), 0)
+  [scr.tone.red, scr.tone.green, scr.tone.blue, scr.tone.gray].map(&:to_i)
+end
+was_map = $game_map.map_id
+check("a scene that fades back in on a tinted map comes back to the map's own colour", mood.call(130, 0, 0, 0) == PrismfallMaps::MAP_TONES[130] && mood.call(433, 0, 0, 0) == PrismfallMaps::MAP_TONES[433],
+      [mood.call(130, 0, 0, 0), mood.call(433, 0, 0, 0)].inspect)
+check("  black is still black, and a map with no colour of its own comes back plain", mood.call(130, -255, -255, -255) == [-255, -255, -255, 0] &&
+      (plain = (1..999).find { |m| !PrismfallMaps::MAP_TONES.key?(m) }) && mood.call(plain, 0, 0, 0) == [0, 0, 0, 0])
+$game_map.instance_variable_set(:@map_id, was_map)
+
+# --- 5c. Everybody the story gives a face to, and who has one drawn, shows it (Cutscenes 014 CAST) ---------------------
+drawn = Dir[File.join(__dir__, "..", "..", "{graphics,art/out/Graphics}", "Portraits", "*.png")].map { |f| File.basename(f, ".png") }.uniq
+said = Dir[File.join(__dir__, "..", "..", "mapgen", "specs", "*.yaml")].flat_map { |f| File.read(f, encoding: "UTF-8").scan(/\\pfb?\[([A-Z_]+)/).flatten }.uniq
+hidden = said.select { |id| drawn.any? { |d| d == id || d.start_with?("#{id}_") } && !Prismfall::Portrait.cast?(id) }
+check("nobody's portrait is drawn and then never shown (Harlan had no face until 2026-12-23)", hidden.empty?, hidden.inspect)
 
 # --- 6. The Old Claw (Prismfall Bosses 118): side quest #11's boss, at the cap so a catch obeys ----------------------
 claw = Prismfall::Bosses.exists?(:SALTMERE_KINGLER) ? Prismfall::Bosses.create_pokemon(:SALTMERE_KINGLER, nil) : nil

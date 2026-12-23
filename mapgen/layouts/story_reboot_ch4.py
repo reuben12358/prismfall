@@ -214,7 +214,7 @@ def concourse():
             P('TESSA', 'serious', "The woman who tore Reid apart last night just stepped off Director Orin Vey's relief ship.")]),
         P('TESSA', 'serious', 'Say nothing out loud—half this square is cheering for him right now.'),
         N('Tessa', "Nobody's going to believe four rookies without proof that holds up in Crownhaven."),
-        P('TESSA', 'neutral', 'Next road west leads to Duneholt—where those strange Unown rubbings point.'),
+        P('TESSA', 'neutral', "Next road west leads to Duneholt. Somebody there has to know what a Plate's for."),
         N('Tessa', "We keep climbing, find out why Orin's pulling these Plates, and refuse to let him write the ending."),
         SETV(4)] + BLACK + [
         S('pfm_card(:PF_RB_ACT1_END, "END OF ACT I", "Before the Ice Breaks")'),
@@ -315,7 +315,7 @@ def center():
            [N('Reid', 'You drove her out of the vault with Rook.'),
             N('Reid', 'Then she walked right into my lap, and Mina watched me fold in thirty seconds.')]),
         P('REID', 'neutral', "Don't give me the pep talk, \\PN. Seriously—don't."),
-        N('Reid', "I'll put Mina back on the Ferrow ferry later. Then... catch up on the Brass Road, I guess."),
+        N('Reid', "Mina's staying on with our aunt, down in the south wards. I'll see her settled. Then... catch up on the Brass Road, I guess."),
         P('REID', 'sad', "Go ahead outside. Someone's been waiting by the steps."),
         {'heal': True},
         S('pfm_set(:rb_ch4_reid_bench)'), S('$game_map.need_refresh = true')])]

@@ -155,7 +155,7 @@ BATTLE: [:FIXER_VEX, "Vex", 4] — Field: :STORMFRONT · 5 mons at Lv 64–67 (c
 [portrait: ODESSA, serious]
 [name: Odessa] Well flown, \PN—Badge Eleven is yours!
 [portrait: ODESSA, serious]
-[name: Odessa] Bad news: Orin hijacked the same frequency thirty seconds after Mila's broadcast. He branded your whole crew Mandate fugitives.
+[name: Odessa] With your face on every wall in Zenith, the front door's no good to you.
 [portrait: ODESSA, happy]
 [name: Odessa] Take my Mirror Mere Gate A key. Slip through Conductors' Causeway (`740`) and Looking-Glass Wood (`752`) into Antumbra—Warden Ilsa in Lucent will hear you out.
 (SET `RB_CH11_STEP = 3`, `V102 STORY_CHAPTER = 12`.)

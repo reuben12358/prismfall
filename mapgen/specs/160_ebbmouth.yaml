@@ -2989,7 +2989,7 @@ events:
           - transfer: {map: 146, x: 48, y: 10, dir: up}
           - tone: [0, 0, 0, 0, 16]
         - []
-        cancel: 1
+        cancel: 2
       else: ['Packet Skipper: Salt-pans are clear and my boilers are hot, kid—but I only ship Badge Three trainers across the bay.']
     trigger: action
     move: fixed

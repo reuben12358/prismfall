@@ -102,7 +102,8 @@ def drafting_vault():
     ]
     backs = [
         N('Narration', "Roman's jaw tightens as he stares down at the red-ink schematics, closing the folder slowly."),
-        P('ROMAN', 'serious', "I watched \\PN bend the rules on that bridge the second it got personal. Everyone preaches clean hands till it hurts."),
+        IF('Prismfall::Tallies.roman_clean?', [P('ROMAN', 'serious', "I watched \\PN play it straight all year, and lose to me anyway. Clean hands don't finish anything.")],
+           [P('ROMAN', 'serious', "I watched \\PN bend the rules on that bridge the second it got personal. Everyone preaches clean hands till it hurts.")]),
         P('ROMAN', 'deadpan', "If nobody else on this circuit has the spine to finish the job, fine. Evacuate those blocks—and I'll take the seat."),
         P('ORIN', 'happy', "A refreshing lack of theatrics. Commander Hollis will keep the Foundry Floor clear of interruptions."),
         P('MAGNUS', 'serious', "...Hmph. Don't mistake my silence for applause, Director. Just keep my turbines standing."),

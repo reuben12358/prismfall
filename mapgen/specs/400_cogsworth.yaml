@@ -1776,4 +1776,64 @@ events:
     graphic: {sprite: Followers/ZERAORA, dir: down}
     step_anime: true
   story: glass_horizon
+- type: event
+  name: RB Rook (Cogsworth)
+  at: [60, 36]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::Tallies.ruin?
+      then:
+      - selfswitch: [D, true]
+      else:
+      - selfswitch: [A, true]
+    trigger: parallel
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 15]
+    through: true
+  - commands:
+    - if: $game_self_switches[[$game_map.map_id, @event_id, "B"]]
+      then: ['\pf[ROOK,deadpan]Rook: Still not here.']
+      else:
+      - '\pf[ROOK,happy]Rook: Hey, it''s you! ...I''m not here. If Magnus asks, I''m not here.'
+      - 'Rook: I came up to beg him for cells. Half of Lumen''s running on what''s in people''s torches.'
+      - if: pf_chose?(:ch6_mirefen_strike, :convoy)
+        then: ['\pf[ROOK,neutral]Rook: That barge from Mirefen did one street. So now everybody on it has got everybody else''s kids round for tea. Every night. It''s
+            sort of great.']
+        else:
+        - if: pf_chose?(:ch6_mirefen_strike, :strike)
+          then: ['\pf[ROOK,sad]Rook: That barge we sent to Mirefen came back empty. I know why. I still had to stand up in the square and say so, and it was a very
+              full square.']
+          else:
+          - if: pf_chose?(:ch6_mirefen_strike, :third_road)
+            then: ['\pf[ROOK,sad]Rook: That barge we sent to Mirefen came back empty. I know why. I still had to stand up in the square and say so, and it was a very
+                full square.']
+            else: []
+      - if: pf_chose?(:ch4_lumen_split, :hold_square)
+        then: ['\pf[ROOK,happy]Rook: They still talk about you in the square, you know. There''s a kid who does you. He does the arms.']
+        else:
+        - if: pf_chose?(:ch4_lumen_split, :rush_vault)
+          then: ['\pf[ROOK,sad]Rook: The square''s still got the marks on it, from that night. I asked you down that vault, and you came. So half of those are mine.']
+          else: []
+      - '\pf[ROOK,serious]Rook: Go on. I''m waiting for him to be in a good mood. I''ve brought a chair.'
+      - selfswitch: [B, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: ROOK, dir: right}
+    cond:
+      var: [STORY_CHAPTER, 15]
+      self: A
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: D}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 17]
+  story: who_you_become
 raw: data/raw/400.npy

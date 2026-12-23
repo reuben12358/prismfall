@@ -34,6 +34,11 @@ events:
     commands: ['Mila''s Grandmother: Pull up to the hearth, dear. Storm''s blowing hard off the Hoar Road — there''s hot broth on the kettle and warm blankets for
         your Pokémon.']
     graphic: {sprite: NPC 23, dir: down}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: D}
+    story: who_you_become
 - type: event
   name: Sled-Pack Bench (#14)
   at: [8, 8]
@@ -137,4 +142,54 @@ events:
     move: fixed
     cond:
       var: [RB_CH3_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: D}
+    story: who_you_become
   story: reboot_ch3
+- type: event
+  name: RB Sled-Pack Girl
+  at: [10, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+      then:
+      - selfswitch: [D, true]
+      else:
+      - selfswitch: [A, true]
+      - {script: '$game_map.events.values.each { |e| $game_self_switches[[569, e.id, ''D'']] = true if ["Mila''s Grandmother", "RB Sled-Pack Bench"].include?(e.name)
+          }
+
+          $game_map.need_refresh = true'}
+    trigger: parallel
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 11]
+    through: true
+  - commands:
+    - if: $game_self_switches[[$game_map.map_id, @event_id, "B"]]
+      then: ['Sled-Pack Girl: If you see her, tell her I''ve counted them every night. They''re all here.']
+      else:
+      - 'Sled-Pack Girl: She''s not here. The roof came down on the stove. They''ve gone south, her and the old ones.'
+      - 'Sled-Pack Girl: I said I''d stay for the pups. Somebody''s got to. They keep waiting by the stove, and there isn''t one.'
+      - selfswitch: [B, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 03, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 11]
+      self: A
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: D}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 21]
+  story: who_you_become

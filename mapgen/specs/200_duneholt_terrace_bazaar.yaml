@@ -1144,7 +1144,7 @@ events:
           - 'Spice-Seller: Good riddance—and hey, don''t eat the Trainer''s Berries behind their back!'
           - selfswitch: [A, true]
       - ['Spice-Seller: Fine, fine—I''ll just lock the cardamom jar and pray until you swing back.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: NPC 15, dir: down}
@@ -1333,7 +1333,7 @@ events:
         - selfswitch: [A, true]
         - tone: [0, 0, 0, 0, 24]
       - ['Ice-Seller: Suit yourself. We''ll be a puddle by noon.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: ANJA, dir: down}

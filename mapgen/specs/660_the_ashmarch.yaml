@@ -538,7 +538,7 @@ events:
     - tone: [0, 0, 0, 0, 18]
     - {wait: 18}
     - '\pf[REID,sad]Reid: Six to zero in Lumen. Didn''t even scratch Ilana''s lead. And Mina saw every second of it.'
-    - '\pf[REID,serious]Reid: Then Roman chewed through my team on Sunbleach Flats without even switching out his opener.'
+    - '\pf[REID,serious]Reid: Then Roman took my whole team apart on Sunbleach Flats. I got one of his. One.'
     - '\pf[REID,angry]Reid: Everybody keeps looking past me for \PN! ''Sit tight, Reid—\PN will handle it!'''
     - '\pf[REID,serious]Reid: Not tonight. I clear Daro''s ambush off the Ashmarch myself, and nobody calls me dead weight again.'
     - selfswitch: [A, true]

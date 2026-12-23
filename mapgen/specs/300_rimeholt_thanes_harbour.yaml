@@ -1928,7 +1928,7 @@ events:
             - {script: 'pfm_set(:rb_octave4_done)'}
             else: ['Octave Singer (Tide): The swell caught you off balance—warm your gloves by the hearth and try again.']
         - []
-        cancel: 1
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_OCTAVE_SINGER, dir: down}

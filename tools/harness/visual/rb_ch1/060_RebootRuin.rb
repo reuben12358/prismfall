@@ -2,7 +2,7 @@
 # The Ruin route in the real engine (Claude, 2026-12-22; story/61-70, mapgen/layouts/story_reboot_ch12..20.py): the walk
 # seizes the Mind Plate at the Veiled Throne and plays Chapters 13-20 as the whole of Velmora's enemy. Loaded by
 # 010_RebootCh1Walk.rb when RB_RUIN=1; replaces the legs of 050 whose road differs.
-#   RB_RUIN=1 RB_ACTS45=1 ACT1_FROM=rb23 RB_PICK="^Take it" ACT1_FAST=300 RUN_TIMEOUT=7200 \
+#   RB_RUIN=1 RB_ACTS45=1 ACT1_FROM=rb23 RB_PICK="^The Plate, for me" ACT1_FAST=300 RUN_TIMEOUT=7200 \
 #     bash tools/harness/visual/intro/run_intro.sh --capture $PWD/tools/harness/visual/rb_ch1/010_RebootCh1Walk.rb --plan rbch1walk
 # Its saves are kept apart (prismfall_chain/ruin_saves); ACT1_FROM=rb25..rb31 goes on from one of them. RESULT "ruin ChN"
 # counts the fights since the choice.

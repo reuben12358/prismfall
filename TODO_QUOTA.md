@@ -20,6 +20,9 @@
   Vex, the five people they hurt, three friends who notice, the gate at the Veiled Throne). **(Gemini)** Chapters 12-16 rewritten
   so nobody knows, the crew, Tessa's, Mila's and Harlan's playable sections (REVIEW 31). Next, Claude, as scenes land: Vex's
   and Daro's Ruin fights, the crew beside you, guardians.
+- [x] **The decisions of Acts I to III** (Reuben, 2026-12-23: "fix these first"; `design/WHO_YOU_BECOME.md`): six problems, forty contradictions
+  (`story_zzz_who_you_become.py`, Core 085, 052, 086; `run_who_you_become.rb`, `back_button.py`). **(Gemini)** the lines and the throne's staging (REVIEW 36).
+- [ ] **Chapters 3, 5, 7 and 11 have no decision of their own,** only Vex's. Worth one each, if Reuben agrees.
 - [ ] **The four endings, from scratch** (Reuben, 2026-12-23 05:07; `design/ENDINGS_WRITTEN.md`, and a Claude Doc he can comment on). Written, not
   agreed. If yes: four new fights (Orin's six Velmoran Pokémon, Roman against the crowd, the Net-Mender with the friendship bonus, Stoutland
   on the pier), the seven answers (`tools/audit/hearths_asked.py`), the second name screen, Ruin's last screen, three post-games.

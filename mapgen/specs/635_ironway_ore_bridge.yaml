@@ -120,6 +120,20 @@ events:
       - '\pf[ILANA,neutral]Ilana: Lower your voice, Reid. Rain carries sound straight up to the treeline.'
       - 'Ilana: Good evening, \PN. Let''s see whether you care more about Warden rules or Lumen''s grid.'
       - '\pf[REID,sad]Reid: Listen to me! Lumen''s south wards are STILL on dying cells—Mina''s block went dark twice this week!'
+      - if: pf_chose?(:ch6_mirefen_strike, :convoy)
+        then: ['Reid: The barge from Mirefen got through, and it did one street. One. Mina''s on the next one over.']
+        else:
+        - if: pf_chose?(:ch6_mirefen_strike, :strike)
+          then: ['\pf[REID,angry]Reid: There was a barge went down to Mirefen for the salts. It came back empty. You were THERE, \PN. You were standing on the dock.']
+          else:
+          - if: pf_chose?(:ch6_mirefen_strike, :third_road)
+            then: ['\pf[REID,angry]Reid: There was a barge went down to Mirefen for the salts. It came back empty. You were THERE, \PN. You were standing on the dock.']
+      - if: pf_chose?(:ch4_lumen_split, :hold_square)
+        then: ['\pf[REID,sad]Reid: I went down that hatch in Lumen on my own and lost six to nothing. You held the square. Mina still tells people about you.']
+        else:
+        - if: pf_chose?(:ch4_lumen_split, :rush_vault)
+          then: ['\pf[REID,sad]Reid: You went down that vault, and I told the whole square it''d be fine. Then she walked in, and Mina watched me lose in about thirty
+              seconds.']
       - '\pf[REID,angry]Reid: Ilana swore the Fist Plate''s charge stabilizes the whole south grid by sunrise—nobody in Ironreach gets hurt!'
       - '\pf[ILANA,happy]Ilana: Precisely. One brass cipher, zero casualties, and warm lamps on your friend''s street.'
       - '\pf[REID,panic]Reid: And I can''t keep trailing two towns behind you like a shadow, \PN! Just once, let me fix something!'
@@ -250,6 +264,20 @@ events:
       - '\pf[ILANA,neutral]Ilana: Lower your voice, Reid. Rain carries sound straight up to the treeline.'
       - 'Ilana: Good evening, \PN. Let''s see whether you care more about Warden rules or Lumen''s grid.'
       - '\pf[REID,sad]Reid: Listen to me! Lumen''s south wards are STILL on dying cells—Mina''s block went dark twice this week!'
+      - if: pf_chose?(:ch6_mirefen_strike, :convoy)
+        then: ['Reid: The barge from Mirefen got through, and it did one street. One. Mina''s on the next one over.']
+        else:
+        - if: pf_chose?(:ch6_mirefen_strike, :strike)
+          then: ['\pf[REID,angry]Reid: There was a barge went down to Mirefen for the salts. It came back empty. You were THERE, \PN. You were standing on the dock.']
+          else:
+          - if: pf_chose?(:ch6_mirefen_strike, :third_road)
+            then: ['\pf[REID,angry]Reid: There was a barge went down to Mirefen for the salts. It came back empty. You were THERE, \PN. You were standing on the dock.']
+      - if: pf_chose?(:ch4_lumen_split, :hold_square)
+        then: ['\pf[REID,sad]Reid: I went down that hatch in Lumen on my own and lost six to nothing. You held the square. Mina still tells people about you.']
+        else:
+        - if: pf_chose?(:ch4_lumen_split, :rush_vault)
+          then: ['\pf[REID,sad]Reid: You went down that vault, and I told the whole square it''d be fine. Then she walked in, and Mina watched me lose in about thirty
+              seconds.']
       - '\pf[REID,angry]Reid: Ilana swore the Fist Plate''s charge stabilizes the whole south grid by sunrise—nobody in Ironreach gets hurt!'
       - '\pf[ILANA,happy]Ilana: Precisely. One brass cipher, zero casualties, and warm lamps on your friend''s street.'
       - '\pf[REID,panic]Reid: And I can''t keep trailing two towns behind you like a shadow, \PN! Just once, let me fix something!'
@@ -393,7 +421,9 @@ events:
     - if: pfm?(:rb_ch8_sigbox_done)
       then: [The quarry signal box clicks cleanly on its backup relay.]
       else:
-      - Ilana's brass frequency cipher is still jammed inside the relay housing!
+      - if: pf_chose?(:ch8_reids_bridge, :let_cross)
+        then: ['There''s an empty slot in the relay housing, where a cipher was. Somebody left their tools.']
+        else: [Ilana's brass frequency cipher is still jammed inside the relay housing!]
       - {script: 'pbReceiveItem(:METALCOAT)'}
       - {script: 'pbReceiveItem(:TM73)'}
       - {script: 'pfm_set(:rb_ch8_sigbox_done)'}
@@ -420,6 +450,20 @@ events:
       - '\pf[ILANA,neutral]Ilana: Lower your voice, Reid. Rain carries sound straight up to the treeline.'
       - 'Ilana: Good evening, \PN. Let''s see whether you care more about Warden rules or Lumen''s grid.'
       - '\pf[REID,sad]Reid: Listen to me! Lumen''s south wards are STILL on dying cells—Mina''s block went dark twice this week!'
+      - if: pf_chose?(:ch6_mirefen_strike, :convoy)
+        then: ['Reid: The barge from Mirefen got through, and it did one street. One. Mina''s on the next one over.']
+        else:
+        - if: pf_chose?(:ch6_mirefen_strike, :strike)
+          then: ['\pf[REID,angry]Reid: There was a barge went down to Mirefen for the salts. It came back empty. You were THERE, \PN. You were standing on the dock.']
+          else:
+          - if: pf_chose?(:ch6_mirefen_strike, :third_road)
+            then: ['\pf[REID,angry]Reid: There was a barge went down to Mirefen for the salts. It came back empty. You were THERE, \PN. You were standing on the dock.']
+      - if: pf_chose?(:ch4_lumen_split, :hold_square)
+        then: ['\pf[REID,sad]Reid: I went down that hatch in Lumen on my own and lost six to nothing. You held the square. Mina still tells people about you.']
+        else:
+        - if: pf_chose?(:ch4_lumen_split, :rush_vault)
+          then: ['\pf[REID,sad]Reid: You went down that vault, and I told the whole square it''d be fine. Then she walked in, and Mina watched me lose in about thirty
+              seconds.']
       - '\pf[REID,angry]Reid: Ilana swore the Fist Plate''s charge stabilizes the whole south grid by sunrise—nobody in Ironreach gets hurt!'
       - '\pf[ILANA,happy]Ilana: Precisely. One brass cipher, zero casualties, and warm lamps on your friend''s street.'
       - '\pf[REID,panic]Reid: And I can''t keep trailing two towns behind you like a shadow, \PN! Just once, let me fix something!'
@@ -552,6 +596,20 @@ events:
       - '\pf[ILANA,neutral]Ilana: Lower your voice, Reid. Rain carries sound straight up to the treeline.'
       - 'Ilana: Good evening, \PN. Let''s see whether you care more about Warden rules or Lumen''s grid.'
       - '\pf[REID,sad]Reid: Listen to me! Lumen''s south wards are STILL on dying cells—Mina''s block went dark twice this week!'
+      - if: pf_chose?(:ch6_mirefen_strike, :convoy)
+        then: ['Reid: The barge from Mirefen got through, and it did one street. One. Mina''s on the next one over.']
+        else:
+        - if: pf_chose?(:ch6_mirefen_strike, :strike)
+          then: ['\pf[REID,angry]Reid: There was a barge went down to Mirefen for the salts. It came back empty. You were THERE, \PN. You were standing on the dock.']
+          else:
+          - if: pf_chose?(:ch6_mirefen_strike, :third_road)
+            then: ['\pf[REID,angry]Reid: There was a barge went down to Mirefen for the salts. It came back empty. You were THERE, \PN. You were standing on the dock.']
+      - if: pf_chose?(:ch4_lumen_split, :hold_square)
+        then: ['\pf[REID,sad]Reid: I went down that hatch in Lumen on my own and lost six to nothing. You held the square. Mina still tells people about you.']
+        else:
+        - if: pf_chose?(:ch4_lumen_split, :rush_vault)
+          then: ['\pf[REID,sad]Reid: You went down that vault, and I told the whole square it''d be fine. Then she walked in, and Mina watched me lose in about thirty
+              seconds.']
       - '\pf[REID,angry]Reid: Ilana swore the Fist Plate''s charge stabilizes the whole south grid by sunrise—nobody in Ironreach gets hurt!'
       - '\pf[ILANA,happy]Ilana: Precisely. One brass cipher, zero casualties, and warm lamps on your friend''s street.'
       - '\pf[REID,panic]Reid: And I can''t keep trailing two towns behind you like a shadow, \PN! Just once, let me fix something!'
@@ -684,6 +742,20 @@ events:
       - '\pf[ILANA,neutral]Ilana: Lower your voice, Reid. Rain carries sound straight up to the treeline.'
       - 'Ilana: Good evening, \PN. Let''s see whether you care more about Warden rules or Lumen''s grid.'
       - '\pf[REID,sad]Reid: Listen to me! Lumen''s south wards are STILL on dying cells—Mina''s block went dark twice this week!'
+      - if: pf_chose?(:ch6_mirefen_strike, :convoy)
+        then: ['Reid: The barge from Mirefen got through, and it did one street. One. Mina''s on the next one over.']
+        else:
+        - if: pf_chose?(:ch6_mirefen_strike, :strike)
+          then: ['\pf[REID,angry]Reid: There was a barge went down to Mirefen for the salts. It came back empty. You were THERE, \PN. You were standing on the dock.']
+          else:
+          - if: pf_chose?(:ch6_mirefen_strike, :third_road)
+            then: ['\pf[REID,angry]Reid: There was a barge went down to Mirefen for the salts. It came back empty. You were THERE, \PN. You were standing on the dock.']
+      - if: pf_chose?(:ch4_lumen_split, :hold_square)
+        then: ['\pf[REID,sad]Reid: I went down that hatch in Lumen on my own and lost six to nothing. You held the square. Mina still tells people about you.']
+        else:
+        - if: pf_chose?(:ch4_lumen_split, :rush_vault)
+          then: ['\pf[REID,sad]Reid: You went down that vault, and I told the whole square it''d be fine. Then she walked in, and Mina watched me lose in about thirty
+              seconds.']
       - '\pf[REID,angry]Reid: Ilana swore the Fist Plate''s charge stabilizes the whole south grid by sunrise—nobody in Ironreach gets hurt!'
       - '\pf[ILANA,happy]Ilana: Precisely. One brass cipher, zero casualties, and warm lamps on your friend''s street.'
       - '\pf[REID,panic]Reid: And I can''t keep trailing two towns behind you like a shadow, \PN! Just once, let me fix something!'
@@ -816,6 +888,20 @@ events:
       - '\pf[ILANA,neutral]Ilana: Lower your voice, Reid. Rain carries sound straight up to the treeline.'
       - 'Ilana: Good evening, \PN. Let''s see whether you care more about Warden rules or Lumen''s grid.'
       - '\pf[REID,sad]Reid: Listen to me! Lumen''s south wards are STILL on dying cells—Mina''s block went dark twice this week!'
+      - if: pf_chose?(:ch6_mirefen_strike, :convoy)
+        then: ['Reid: The barge from Mirefen got through, and it did one street. One. Mina''s on the next one over.']
+        else:
+        - if: pf_chose?(:ch6_mirefen_strike, :strike)
+          then: ['\pf[REID,angry]Reid: There was a barge went down to Mirefen for the salts. It came back empty. You were THERE, \PN. You were standing on the dock.']
+          else:
+          - if: pf_chose?(:ch6_mirefen_strike, :third_road)
+            then: ['\pf[REID,angry]Reid: There was a barge went down to Mirefen for the salts. It came back empty. You were THERE, \PN. You were standing on the dock.']
+      - if: pf_chose?(:ch4_lumen_split, :hold_square)
+        then: ['\pf[REID,sad]Reid: I went down that hatch in Lumen on my own and lost six to nothing. You held the square. Mina still tells people about you.']
+        else:
+        - if: pf_chose?(:ch4_lumen_split, :rush_vault)
+          then: ['\pf[REID,sad]Reid: You went down that vault, and I told the whole square it''d be fine. Then she walked in, and Mina watched me lose in about thirty
+              seconds.']
       - '\pf[REID,angry]Reid: Ilana swore the Fist Plate''s charge stabilizes the whole south grid by sunrise—nobody in Ironreach gets hurt!'
       - '\pf[ILANA,happy]Ilana: Precisely. One brass cipher, zero casualties, and warm lamps on your friend''s street.'
       - '\pf[REID,panic]Reid: And I can''t keep trailing two towns behind you like a shadow, \PN! Just once, let me fix something!'
@@ -948,6 +1034,20 @@ events:
       - '\pf[ILANA,neutral]Ilana: Lower your voice, Reid. Rain carries sound straight up to the treeline.'
       - 'Ilana: Good evening, \PN. Let''s see whether you care more about Warden rules or Lumen''s grid.'
       - '\pf[REID,sad]Reid: Listen to me! Lumen''s south wards are STILL on dying cells—Mina''s block went dark twice this week!'
+      - if: pf_chose?(:ch6_mirefen_strike, :convoy)
+        then: ['Reid: The barge from Mirefen got through, and it did one street. One. Mina''s on the next one over.']
+        else:
+        - if: pf_chose?(:ch6_mirefen_strike, :strike)
+          then: ['\pf[REID,angry]Reid: There was a barge went down to Mirefen for the salts. It came back empty. You were THERE, \PN. You were standing on the dock.']
+          else:
+          - if: pf_chose?(:ch6_mirefen_strike, :third_road)
+            then: ['\pf[REID,angry]Reid: There was a barge went down to Mirefen for the salts. It came back empty. You were THERE, \PN. You were standing on the dock.']
+      - if: pf_chose?(:ch4_lumen_split, :hold_square)
+        then: ['\pf[REID,sad]Reid: I went down that hatch in Lumen on my own and lost six to nothing. You held the square. Mina still tells people about you.']
+        else:
+        - if: pf_chose?(:ch4_lumen_split, :rush_vault)
+          then: ['\pf[REID,sad]Reid: You went down that vault, and I told the whole square it''d be fine. Then she walked in, and Mina watched me lose in about thirty
+              seconds.']
       - '\pf[REID,angry]Reid: Ilana swore the Fist Plate''s charge stabilizes the whole south grid by sunrise—nobody in Ironreach gets hurt!'
       - '\pf[ILANA,happy]Ilana: Precisely. One brass cipher, zero casualties, and warm lamps on your friend''s street.'
       - '\pf[REID,panic]Reid: And I can''t keep trailing two towns behind you like a shadow, \PN! Just once, let me fix something!'
@@ -1078,7 +1178,7 @@ events:
           then:
           - selfswitch: [A, true]
       - []
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: Followers/INKAY, dir: down}

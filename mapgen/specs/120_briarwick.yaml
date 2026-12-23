@@ -1593,7 +1593,7 @@ events:
           - 'Lullaby Singer: Hold the chorus steady for them, little balloon. Just watch the windows on the high notes.'
           - selfswitch: [A, true]
       - ['Lullaby Singer: No hurry. It''ll keep humming against my lantern until a bolder road comes by.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: NPC 13, dir: down}

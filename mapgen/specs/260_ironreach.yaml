@@ -857,7 +857,7 @@ events:
           - 'Lamp Lineman: Aha! Let there be light—and let it be somebody else''s battery bill!'
           - selfswitch: [A, true]
       - ['Lamp Lineman: All right, all right—I''ll keep carrying spare fuses until you come back.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: NPC 19, dir: down}
@@ -1082,12 +1082,12 @@ events:
         - {script: 'Prismfall::EarlyFaces.gone("RB Early Magnus")'}
         - tone: [0, 0, 0, 0, 24]
       - ['Kaito: Wise. They''ll still be here.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: BASTIAN, dir: right}
     cond:
-      var: [STORY_CHAPTER, 8]
+      var: [RB_CH8_STEP, 1]
   - commands: []
     trigger: action
     move: fixed
@@ -1124,12 +1124,12 @@ events:
         - {script: 'Prismfall::EarlyFaces.gone("RB Early Magnus")'}
         - tone: [0, 0, 0, 0, 24]
       - ['Kaito: Wise. They''ll still be here.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: MAGNUS, dir: left}
     cond:
-      var: [STORY_CHAPTER, 8]
+      var: [RB_CH8_STEP, 1]
   - commands: []
     trigger: action
     move: fixed

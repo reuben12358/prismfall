@@ -310,7 +310,7 @@ events:
             - 'Hooded Scout: Too green for Nadir''s tunnels yet. Come back when your team can hold the dark.'
             - {heal: true}
         - ['Hooded Scout: Smart. Chalk marks aren''t for tourists.']
-        cancel: 1
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_BURGLAR, dir: down}

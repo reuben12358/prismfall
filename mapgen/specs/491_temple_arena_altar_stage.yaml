@@ -1371,7 +1371,7 @@ events:
         - if: Prismfall::Tallies.outer_autonomy < 3
           then:
           - 'Stadium Announcer: Entering the south ring—Verdance''s own Warden, JUNO HALE!'
-          - '\pf[JUNO,happy]Juno: From Windfall Row''s mossy paths all the way to Crownhaven''s spotlights! Look at us, \PN!'
+          - '\pf[JUNO,happy]Juno: From Gossamer Wood''s mossy paths all the way to Crownhaven''s spotlights! Look at us, \PN!'
           - '\pf[JUNO,serious]Juno: Whole orchard''s watching on the crystal screens—so don''t hold back a single move!'
           - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_JUNO, "Juno", 95)
             then:
@@ -1403,7 +1403,9 @@ events:
         - if: Prismfall::Tallies.tessa_splits?
           then:
           - 'Stadium Announcer: From Ferrow''s Landing and the Outer Resistance—challenger TESSA!'
-          - '\pf[TESSA,serious]Tessa: You broke my trust on that bridge, \PN—so I''m not stepping aside for your tidy happy ending.'
+          - if: pf_chose?(:ch8_reids_bridge, :cover)
+            then: ['\pf[TESSA,serious]Tessa: You broke my trust on that bridge, \PN—so I''m not stepping aside for your tidy happy ending.']
+            else: ['\pf[TESSA,serious]Tessa: You signed away two towns, \PN, so I''m not stepping aside for your tidy happy ending.']
           - '\pf[TESSA,angry]Tessa: We started on the same salt road. Now prove your conviction can beat mine face-to-face!'
           - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_TESSA, "Tessa", 95)
             then:
@@ -1506,6 +1508,9 @@ events:
         - 'Narration: GRAND FINAL! The entire Prism Arena rises in a thunderous wave as Champion Harlan steps onto the dais.'
         - {se: Cries/ZYGARDE}
         - {wait: 12}
+        - if: pf_chose?(:ch12_throne, :harlan) || pf_chose?(:ch12_throne, :plate)
+          then: ['\pf[HARLAN,shocked]Champion Harlan: ...Is that...? That''s him. That''s the rest of him! He''s coming in over the seats!', '\pf[HARLAN,happy]Champion
+              Harlan: Every last one of you. Took you long enough.']
         - 'Narration: Beside him, Zygarde surges in blazing emerald light into its full Complete Forme!'
         - '\pf[HARLAN,happy]Champion Harlan: Twelve years I held this floor waiting for a challenger who looked past the crown.'
         - '\pf[HARLAN,neutral]Champion Harlan: Every road you walked—Saltmere, Frostwick, Underveil, the Glass Dunes—brought the whole region into these stands.'
@@ -1551,7 +1556,7 @@ events:
         - if: Prismfall::Tallies.outer_autonomy < 3
           then:
           - 'Stadium Announcer: Entering the south ring—Verdance''s own Warden, JUNO HALE!'
-          - '\pf[JUNO,happy]Juno: From Windfall Row''s mossy paths all the way to Crownhaven''s spotlights! Look at us, \PN!'
+          - '\pf[JUNO,happy]Juno: From Gossamer Wood''s mossy paths all the way to Crownhaven''s spotlights! Look at us, \PN!'
           - '\pf[JUNO,serious]Juno: Whole orchard''s watching on the crystal screens—so don''t hold back a single move!'
           - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_JUNO, "Juno", 95)
             then:
@@ -1583,7 +1588,9 @@ events:
         - if: Prismfall::Tallies.tessa_splits?
           then:
           - 'Stadium Announcer: From Ferrow''s Landing and the Outer Resistance—challenger TESSA!'
-          - '\pf[TESSA,serious]Tessa: You broke my trust on that bridge, \PN—so I''m not stepping aside for your tidy happy ending.'
+          - if: pf_chose?(:ch8_reids_bridge, :cover)
+            then: ['\pf[TESSA,serious]Tessa: You broke my trust on that bridge, \PN—so I''m not stepping aside for your tidy happy ending.']
+            else: ['\pf[TESSA,serious]Tessa: You signed away two towns, \PN, so I''m not stepping aside for your tidy happy ending.']
           - '\pf[TESSA,angry]Tessa: We started on the same salt road. Now prove your conviction can beat mine face-to-face!'
           - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_TESSA, "Tessa", 95)
             then:
@@ -1686,6 +1693,9 @@ events:
         - 'Narration: GRAND FINAL! The entire Prism Arena rises in a thunderous wave as Champion Harlan steps onto the dais.'
         - {se: Cries/ZYGARDE}
         - {wait: 12}
+        - if: pf_chose?(:ch12_throne, :harlan) || pf_chose?(:ch12_throne, :plate)
+          then: ['\pf[HARLAN,shocked]Champion Harlan: ...Is that...? That''s him. That''s the rest of him! He''s coming in over the seats!', '\pf[HARLAN,happy]Champion
+              Harlan: Every last one of you. Took you long enough.']
         - 'Narration: Beside him, Zygarde surges in blazing emerald light into its full Complete Forme!'
         - '\pf[HARLAN,happy]Champion Harlan: Twelve years I held this floor waiting for a challenger who looked past the crown.'
         - '\pf[HARLAN,neutral]Champion Harlan: Every road you walked—Saltmere, Frostwick, Underveil, the Glass Dunes—brought the whole region into these stands.'
@@ -1731,7 +1741,7 @@ events:
         - if: Prismfall::Tallies.outer_autonomy < 3
           then:
           - 'Stadium Announcer: Entering the south ring—Verdance''s own Warden, JUNO HALE!'
-          - '\pf[JUNO,happy]Juno: From Windfall Row''s mossy paths all the way to Crownhaven''s spotlights! Look at us, \PN!'
+          - '\pf[JUNO,happy]Juno: From Gossamer Wood''s mossy paths all the way to Crownhaven''s spotlights! Look at us, \PN!'
           - '\pf[JUNO,serious]Juno: Whole orchard''s watching on the crystal screens—so don''t hold back a single move!'
           - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_JUNO, "Juno", 95)
             then:
@@ -1763,7 +1773,9 @@ events:
         - if: Prismfall::Tallies.tessa_splits?
           then:
           - 'Stadium Announcer: From Ferrow''s Landing and the Outer Resistance—challenger TESSA!'
-          - '\pf[TESSA,serious]Tessa: You broke my trust on that bridge, \PN—so I''m not stepping aside for your tidy happy ending.'
+          - if: pf_chose?(:ch8_reids_bridge, :cover)
+            then: ['\pf[TESSA,serious]Tessa: You broke my trust on that bridge, \PN—so I''m not stepping aside for your tidy happy ending.']
+            else: ['\pf[TESSA,serious]Tessa: You signed away two towns, \PN, so I''m not stepping aside for your tidy happy ending.']
           - '\pf[TESSA,angry]Tessa: We started on the same salt road. Now prove your conviction can beat mine face-to-face!'
           - if: setBattleRule("field", :PRISM_ARENA); Prismfall::RivalMemory.duel(:RIVAL_TESSA, "Tessa", 95)
             then:
@@ -1866,6 +1878,9 @@ events:
         - 'Narration: GRAND FINAL! The entire Prism Arena rises in a thunderous wave as Champion Harlan steps onto the dais.'
         - {se: Cries/ZYGARDE}
         - {wait: 12}
+        - if: pf_chose?(:ch12_throne, :harlan) || pf_chose?(:ch12_throne, :plate)
+          then: ['\pf[HARLAN,shocked]Champion Harlan: ...Is that...? That''s him. That''s the rest of him! He''s coming in over the seats!', '\pf[HARLAN,happy]Champion
+              Harlan: Every last one of you. Took you long enough.']
         - 'Narration: Beside him, Zygarde surges in blazing emerald light into its full Complete Forme!'
         - '\pf[HARLAN,happy]Champion Harlan: Twelve years I held this floor waiting for a challenger who looked past the crown.'
         - '\pf[HARLAN,neutral]Champion Harlan: Every road you walked—Saltmere, Frostwick, Underveil, the Glass Dunes—brought the whole region into these stands.'
@@ -1966,6 +1981,7 @@ events:
         - if: '!pfm?(:rb_ch20_tag_done)'
           then:
           - 'Narration: Seventeen crystalline Type Plate pillars erupt from the fractured marble, driving prismatic beams onto the dais.'
+          - '\pf[SOLIS,serious]Dr. Solis: It never mattered who was hiding them. Once the core calls, every Plate in Velmora comes. All seventeen!'
           - '\pf[SOLIS,serious]Dr. Solis: All Crucible conduits hot! Containment rings locked! Initiating secondary overload—'
           - {se: PC close}
           - {wait: 8}

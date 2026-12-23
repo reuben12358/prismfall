@@ -141,7 +141,8 @@ def ore_bridge():
 
     sig_box = [IF('pfm?(:rb_ch8_sigbox_done)',
                   ['The quarry signal box clicks cleanly on its backup relay.'],
-                  ['Ilana\'s brass frequency cipher is still jammed inside the relay housing!',
+                  [IF('pf_chose?(:ch8_reids_bridge, :let_cross)', ["There's an empty slot in the relay housing, where a cipher was. Somebody left their tools."],
+                      ['Ilana\'s brass frequency cipher is still jammed inside the relay housing!']),
                    S('pbReceiveItem(:METALCOAT)'),
                    S('pbReceiveItem(:TM73)'),
                    S('pfm_set(:rb_ch8_sigbox_done)')])]

@@ -99,7 +99,7 @@ def rimed_sands():
             [P('SIGRUN', 'neutral', "I'll wait by the glass ridge whenever you're ready to fly south.")]], cancel=1),
     ]
     battle_of_dunes = [IF('$game_variables[167] == 3 && !' + RUIN, [
-        N('Narration', "Reshiram's white-gold torrent meets Kyogre's receding flood-sea straight across the canyon floor!"),
+        N('Narration', "Reshiram's white-gold torrent meets the flood off Isenmar's broken shelf, straight across the canyon floor!"),
         N('Narration', "A wall of silver steam roars skyward, fusing miles of soaked desert sand into gleaming bottle-green glass."),
         IF('Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))', [
             N('Narration', "On the frozen ridge, Captain Astrid plants the Bone-Carters' White Banner high against the clearing sky."),
@@ -113,7 +113,7 @@ def rimed_sands():
             P('SIGRUN', 'happy', "You saved thousands of lives today, \\PN—not just by winning battles, by earning their trust!"),
             P('TESSA', 'happy', "Looks like the road to Crownhaven's open after all. Don't keep the Festival waiting, \\PN."),
         ] + DONE + fly_offer, [
-            N('Narration', "Without Astrid's respect and the Bone-Carters' White Banner, neither army lowers its weapons!"),
+            N('Narration', "Nobody on either ridge has a reason to stop, and neither army lowers its weapons!"),
             N('Narration', "Through the blowing steam, Ashkaar lances and Isenmar shield-columns close fast on the evacuation berms."),
             P('TESSA', 'angry', "Their flanks are pinching the medical sleds! If we bolt straight through the center, those civilians get crushed!"),
             P('SIGRUN', 'serious', "Two full marshals on either ridge, \\PN. Do we dig in and hold the sled-line, or force the center road?"),

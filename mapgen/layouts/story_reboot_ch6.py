@@ -62,7 +62,7 @@ def wormwood_lea():
         SE('Door exit'),
         P('JUNO', 'happy', "...Okay, that felt way too good. Remind me never to get on your bad side, Tessa."),
         P('TESSA', 'happy', "Please. You delivered the dust-cap line without blinking. I barely had to lift a finger."),
-        P('JUNO', 'neutral', "Now—before you drop down to Mirefen, let's see how sharp your team got since Windfall Row!"),
+        P('JUNO', 'neutral', "Now—before you drop down to Mirefen, let's see how sharp your team got since Gossamer Wood!"),
         N('Juno', "Marsh grass rewards patience, \\PN. Show me what five badges taught you!"),
         IF('setBattleRule("field", :SWAMP); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 6)',
            win, lose),

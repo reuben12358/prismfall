@@ -395,7 +395,7 @@ events:
       - {se: Door exit}
       - '\pf[JUNO,happy]Juno: ...Okay, that felt way too good. Remind me never to get on your bad side, Tessa.'
       - '\pf[TESSA,happy]Tessa: Please. You delivered the dust-cap line without blinking. I barely had to lift a finger.'
-      - '\pf[JUNO,neutral]Juno: Now—before you drop down to Mirefen, let''s see how sharp your team got since Windfall Row!'
+      - '\pf[JUNO,neutral]Juno: Now—before you drop down to Mirefen, let''s see how sharp your team got since Gossamer Wood!'
       - 'Juno: Marsh grass rewards patience, \PN. Show me what five badges taught you!'
       - if: setBattleRule("field", :SWAMP); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 6)
         then: ['\pf[JUNO,happy]Juno: Whoa—you didn''t even blink when the mire slowed your switches!', 'Juno: Corvin''s going to have a field day with you—just don''t
@@ -452,7 +452,7 @@ events:
       - {se: Door exit}
       - '\pf[JUNO,happy]Juno: ...Okay, that felt way too good. Remind me never to get on your bad side, Tessa.'
       - '\pf[TESSA,happy]Tessa: Please. You delivered the dust-cap line without blinking. I barely had to lift a finger.'
-      - '\pf[JUNO,neutral]Juno: Now—before you drop down to Mirefen, let''s see how sharp your team got since Windfall Row!'
+      - '\pf[JUNO,neutral]Juno: Now—before you drop down to Mirefen, let''s see how sharp your team got since Gossamer Wood!'
       - 'Juno: Marsh grass rewards patience, \PN. Show me what five badges taught you!'
       - if: setBattleRule("field", :SWAMP); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 6)
         then: ['\pf[JUNO,happy]Juno: Whoa—you didn''t even blink when the mire slowed your switches!', 'Juno: Corvin''s going to have a field day with you—just don''t
@@ -510,7 +510,7 @@ events:
       - {se: Door exit}
       - '\pf[JUNO,happy]Juno: ...Okay, that felt way too good. Remind me never to get on your bad side, Tessa.'
       - '\pf[TESSA,happy]Tessa: Please. You delivered the dust-cap line without blinking. I barely had to lift a finger.'
-      - '\pf[JUNO,neutral]Juno: Now—before you drop down to Mirefen, let''s see how sharp your team got since Windfall Row!'
+      - '\pf[JUNO,neutral]Juno: Now—before you drop down to Mirefen, let''s see how sharp your team got since Gossamer Wood!'
       - 'Juno: Marsh grass rewards patience, \PN. Show me what five badges taught you!'
       - if: setBattleRule("field", :SWAMP); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 6)
         then: ['\pf[JUNO,happy]Juno: Whoa—you didn''t even blink when the mire slowed your switches!', 'Juno: Corvin''s going to have a field day with you—just don''t
@@ -568,7 +568,7 @@ events:
       - {se: Door exit}
       - '\pf[JUNO,happy]Juno: ...Okay, that felt way too good. Remind me never to get on your bad side, Tessa.'
       - '\pf[TESSA,happy]Tessa: Please. You delivered the dust-cap line without blinking. I barely had to lift a finger.'
-      - '\pf[JUNO,neutral]Juno: Now—before you drop down to Mirefen, let''s see how sharp your team got since Windfall Row!'
+      - '\pf[JUNO,neutral]Juno: Now—before you drop down to Mirefen, let''s see how sharp your team got since Gossamer Wood!'
       - 'Juno: Marsh grass rewards patience, \PN. Show me what five badges taught you!'
       - if: setBattleRule("field", :SWAMP); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 6)
         then: ['\pf[JUNO,happy]Juno: Whoa—you didn''t even blink when the mire slowed your switches!', 'Juno: Corvin''s going to have a field day with you—just don''t
@@ -626,7 +626,7 @@ events:
       - {se: Door exit}
       - '\pf[JUNO,happy]Juno: ...Okay, that felt way too good. Remind me never to get on your bad side, Tessa.'
       - '\pf[TESSA,happy]Tessa: Please. You delivered the dust-cap line without blinking. I barely had to lift a finger.'
-      - '\pf[JUNO,neutral]Juno: Now—before you drop down to Mirefen, let''s see how sharp your team got since Windfall Row!'
+      - '\pf[JUNO,neutral]Juno: Now—before you drop down to Mirefen, let''s see how sharp your team got since Gossamer Wood!'
       - 'Juno: Marsh grass rewards patience, \PN. Show me what five badges taught you!'
       - if: setBattleRule("field", :SWAMP); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 6)
         then: ['\pf[JUNO,happy]Juno: Whoa—you didn''t even blink when the mire slowed your switches!', 'Juno: Corvin''s going to have a field day with you—just don''t
@@ -684,7 +684,7 @@ events:
       - {se: Door exit}
       - '\pf[JUNO,happy]Juno: ...Okay, that felt way too good. Remind me never to get on your bad side, Tessa.'
       - '\pf[TESSA,happy]Tessa: Please. You delivered the dust-cap line without blinking. I barely had to lift a finger.'
-      - '\pf[JUNO,neutral]Juno: Now—before you drop down to Mirefen, let''s see how sharp your team got since Windfall Row!'
+      - '\pf[JUNO,neutral]Juno: Now—before you drop down to Mirefen, let''s see how sharp your team got since Gossamer Wood!'
       - 'Juno: Marsh grass rewards patience, \PN. Show me what five badges taught you!'
       - if: setBattleRule("field", :SWAMP); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 6)
         then: ['\pf[JUNO,happy]Juno: Whoa—you didn''t even blink when the mire slowed your switches!', 'Juno: Corvin''s going to have a field day with you—just don''t

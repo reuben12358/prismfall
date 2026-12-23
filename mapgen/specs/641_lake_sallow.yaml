@@ -383,7 +383,7 @@ events:
             - {script: 'pfm_set(:rb_octave3_done)'}
             else: ['Octave Singer (Sulfur): Too much steam today—catch your breath by the reeds and try again.']
         - []
-        cancel: 1
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_OCTAVE_SINGER, dir: down}
@@ -704,7 +704,7 @@ events:
           then:
           - selfswitch: [A, true]
       - []
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: Followers/SLAKOTH, dir: down}

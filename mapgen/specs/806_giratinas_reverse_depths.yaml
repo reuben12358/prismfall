@@ -269,7 +269,7 @@ events:
           - 'Narration: Juno sprints out of the Barrow portal—coat frost-bitten, breathless, tears shining in the violet glow!'
           - '\pf[JUNO,angry]Juno: STOP! \PN—I rode all the way from Verdance hoping every single rumor was a lie!'
           - '\pf[JUNO,sad]Juno: Everyone told me you shattered Lucent''s throne. I told them they were wrong—I told them I *knew* you!'
-          - 'Juno: Remember Windfall Row?! Remember laughing about who''d hit Crownhaven''s gate first?!'
+          - 'Juno: Remember Gossamer Wood?! Remember laughing about who''d hit Crownhaven''s gate first?!'
           - '\pf[JUNO,angry]Juno: Look at your hands, \PN! Put down the Spooky Plate—or you''re going straight through ME!'
           - if: setBattleRule("field", :HOLLOW_CATHEDRAL); TrainerBattle.start(:RIVAL_JUNO, "Juno", 7)
             then:
@@ -297,7 +297,7 @@ events:
         - if: Prismfall::Bosses.wild_battle(:GIRATINA_DEPTHS)
           then:
           - 'Narration: The drifting arches settle. Defeated cleanly, Giratina bows its vast head once toward you.'
-          - 'Narration: Shadow folds cleanly around the Spooky Plate and draws it deep into the rift—sealed beyond Orin''s reach forever.'
+          - 'Narration: Shadow folds cleanly around the Spooky Plate and draws it deep into the rift, a long way past Orin''s reach.'
           - var: [RB_CH14_STEP, 3]
           - var: [STORY_CHAPTER, 15]
     trigger: touch
@@ -340,7 +340,7 @@ events:
           - 'Narration: Juno sprints out of the Barrow portal—coat frost-bitten, breathless, tears shining in the violet glow!'
           - '\pf[JUNO,angry]Juno: STOP! \PN—I rode all the way from Verdance hoping every single rumor was a lie!'
           - '\pf[JUNO,sad]Juno: Everyone told me you shattered Lucent''s throne. I told them they were wrong—I told them I *knew* you!'
-          - 'Juno: Remember Windfall Row?! Remember laughing about who''d hit Crownhaven''s gate first?!'
+          - 'Juno: Remember Gossamer Wood?! Remember laughing about who''d hit Crownhaven''s gate first?!'
           - '\pf[JUNO,angry]Juno: Look at your hands, \PN! Put down the Spooky Plate—or you''re going straight through ME!'
           - if: setBattleRule("field", :HOLLOW_CATHEDRAL); TrainerBattle.start(:RIVAL_JUNO, "Juno", 7)
             then:
@@ -368,7 +368,7 @@ events:
         - if: Prismfall::Bosses.wild_battle(:GIRATINA_DEPTHS)
           then:
           - 'Narration: The drifting arches settle. Defeated cleanly, Giratina bows its vast head once toward you.'
-          - 'Narration: Shadow folds cleanly around the Spooky Plate and draws it deep into the rift—sealed beyond Orin''s reach forever.'
+          - 'Narration: Shadow folds cleanly around the Spooky Plate and draws it deep into the rift, a long way past Orin''s reach.'
           - var: [RB_CH14_STEP, 3]
           - var: [STORY_CHAPTER, 15]
     trigger: touch
@@ -411,7 +411,7 @@ events:
           - 'Narration: Juno sprints out of the Barrow portal—coat frost-bitten, breathless, tears shining in the violet glow!'
           - '\pf[JUNO,angry]Juno: STOP! \PN—I rode all the way from Verdance hoping every single rumor was a lie!'
           - '\pf[JUNO,sad]Juno: Everyone told me you shattered Lucent''s throne. I told them they were wrong—I told them I *knew* you!'
-          - 'Juno: Remember Windfall Row?! Remember laughing about who''d hit Crownhaven''s gate first?!'
+          - 'Juno: Remember Gossamer Wood?! Remember laughing about who''d hit Crownhaven''s gate first?!'
           - '\pf[JUNO,angry]Juno: Look at your hands, \PN! Put down the Spooky Plate—or you''re going straight through ME!'
           - if: setBattleRule("field", :HOLLOW_CATHEDRAL); TrainerBattle.start(:RIVAL_JUNO, "Juno", 7)
             then:
@@ -439,7 +439,7 @@ events:
         - if: Prismfall::Bosses.wild_battle(:GIRATINA_DEPTHS)
           then:
           - 'Narration: The drifting arches settle. Defeated cleanly, Giratina bows its vast head once toward you.'
-          - 'Narration: Shadow folds cleanly around the Spooky Plate and draws it deep into the rift—sealed beyond Orin''s reach forever.'
+          - 'Narration: Shadow folds cleanly around the Spooky Plate and draws it deep into the rift, a long way past Orin''s reach.'
           - var: [RB_CH14_STEP, 3]
           - var: [STORY_CHAPTER, 15]
     trigger: touch
@@ -482,7 +482,7 @@ events:
           - 'Narration: Juno sprints out of the Barrow portal—coat frost-bitten, breathless, tears shining in the violet glow!'
           - '\pf[JUNO,angry]Juno: STOP! \PN—I rode all the way from Verdance hoping every single rumor was a lie!'
           - '\pf[JUNO,sad]Juno: Everyone told me you shattered Lucent''s throne. I told them they were wrong—I told them I *knew* you!'
-          - 'Juno: Remember Windfall Row?! Remember laughing about who''d hit Crownhaven''s gate first?!'
+          - 'Juno: Remember Gossamer Wood?! Remember laughing about who''d hit Crownhaven''s gate first?!'
           - '\pf[JUNO,angry]Juno: Look at your hands, \PN! Put down the Spooky Plate—or you''re going straight through ME!'
           - if: setBattleRule("field", :HOLLOW_CATHEDRAL); TrainerBattle.start(:RIVAL_JUNO, "Juno", 7)
             then:
@@ -510,7 +510,7 @@ events:
         - if: Prismfall::Bosses.wild_battle(:GIRATINA_DEPTHS)
           then:
           - 'Narration: The drifting arches settle. Defeated cleanly, Giratina bows its vast head once toward you.'
-          - 'Narration: Shadow folds cleanly around the Spooky Plate and draws it deep into the rift—sealed beyond Orin''s reach forever.'
+          - 'Narration: Shadow folds cleanly around the Spooky Plate and draws it deep into the rift, a long way past Orin''s reach.'
           - var: [RB_CH14_STEP, 3]
           - var: [STORY_CHAPTER, 15]
     trigger: touch

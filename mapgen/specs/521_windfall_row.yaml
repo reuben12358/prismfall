@@ -443,7 +443,7 @@ events:
           - {script: 'pfm_set(:ch1_juno_j0_done)'}
           - '\pf[JUNO,neutral]Juno: I''m heading up toward Gossamer Wood next to check Tamsin''s silk-groves. See you around, \PN!'
         - ['\pf[JUNO,happy]Juno: No rush! I''ll be right here arguing with these apple blossoms whenever you''re ready.']
-        cancel: 1
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: JUNO, dir: down}

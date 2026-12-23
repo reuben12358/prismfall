@@ -603,7 +603,7 @@ events:
       - - 'Snom: Snom-snom!'
         - {script: 'WildBattle.start(:SNOM, 30)'}
       - []
-      cancel: 1
+      cancel: 2
     - move:
         who: self
         route:

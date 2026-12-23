@@ -4,7 +4,7 @@
 # Reuben, 2026-12-22: Ruin is "a culmination of bad decisions that eventually cross a tipping point", with outside help, and
 # "at no point in the story does your choice of pokemon at any given time matter". Checks: what weighs, and how much; no way
 # over the line without Vex; each offer pays once; every scene is on its map for its chapter, and not in the old story; the
-# Veiled Throne offers the Plate only over the line, always lets you save Harlan, and warns about nothing.
+# Veiled Throne lets you take the Plate for yourself only over the line, always lets you save Harlan, and warns about nothing.
 #===============================================================================
 load File.join(__dir__, "boot.rb")
 load File.join(HARNESS_DIR, "log_scene.rb")
@@ -110,13 +110,13 @@ strips = maps[349].select { |e| text.call(e).include?("start_ruin_route") }
 strips.each do |e|
   list = iv.call(iv.call(e, :@pages)[1], :@list).map { |c| [iv.call(c, :@code), iv.call(c, :@indent), iv.call(c, :@parameters)] }
   asks = list.select { |c, _i, _p| c == 102 }.map { |_c, _i, p| p[0] }
-  gate = list.index { |c, _i, p| c == 111 && p.join.include?("Tipping.tipped?") }
+  gate = list.rindex { |c, _i, p| c == 111 && p.join.include?("Tipping.tipped?") }      # the first one is Vex's speech; the last one holds the choices
   fork = gate && list.index.with_index { |(c, i, _p), n| n > gate && c == 411 && i == list[gate][1] }
   over = gate && fork ? list[gate...fork] : []
   under = fork ? list[fork..] : []
   pick = lambda { |l| l.select { |c, _i, _p| c == 102 }.map { |_c, _i, p| p[0] } }
-  check("#{iv.call(e, :@name)}: the Plate is only there over the line", gate && pick.call(over) == [["Pull Harlan clear.", "Take it.", "Kneel to Orin."]] &&
-        pick.call(under).length == 1 && pick.call(under)[0].length == 2 && over.to_s.include?("start_ruin_route") && !under.to_s.include?("start_ruin_route"), asks.inspect)
+  check("#{iv.call(e, :@name)}: the Plate is only there over the line", gate && pick.call(over) == [["Harlan.", "The Plate, for Ilsa.", "Zygarde.", "The Plate, for me.", "Kneel to Orin."]] &&
+        pick.call(under).length == 1 && pick.call(under)[0].length == 4 && over.to_s.include?("start_ruin_route") && !under.to_s.include?("start_ruin_route"), asks.inspect)
   check("  Harlan can be saved either way, nothing is warned about, and the scene ends the chapter once", over.to_s.include?(":ch12_ruin_ponr, :canon") && under.to_s.include?(":ch12_ruin_ponr, :canon") &&
         !list.to_s.include?("WARNING") && list.count { |c, _i, p| c == 122 && p[0] == 102 } == 1)
 end

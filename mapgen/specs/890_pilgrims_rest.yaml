@@ -253,7 +253,7 @@ events:
               else: ['Keeper Vael: The cairn still remembers your name, Champion. Return whenever you want another three-stone trial.']
             else: ['Keeper Vael: Three stones do not yield lightly. Rest at the hostel below and climb back when your team is ready.']
         - ['Keeper Vael: The wind up here is patient. We will be waiting.']
-        cancel: 1
+        cancel: 2
       else:
       - if: Prismfall::TrioGauntlet.ruin?
         then: ['Keeper Vael: The air up here went cold the hour you took the Mind Plate. Even the old trios answered crooked.', 'Keeper Vael: Three Keepers, back
@@ -274,7 +274,7 @@ events:
               else: ['Keeper Vael: The cairn still remembers your name, Champion. Return whenever you want another three-stone trial.']
             else: ['Keeper Vael: Three stones do not yield lightly. Rest at the hostel below and climb back when your team is ready.']
         - ['Keeper Vael: Wise. Pilgrim''s Rest has a healer right down the steps.']
-        cancel: 1
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: NPC 18, dir: down}
@@ -304,7 +304,7 @@ events:
               else: ['Keeper Mira: The cairn still remembers your name, Champion. Return whenever you want another three-stone trial.']
             else: ['Keeper Mira: Three stones do not yield lightly. Rest at the hostel below and climb back when your team is ready.']
         - ['Keeper Mira: The wind up here is patient. We will be waiting.']
-        cancel: 1
+        cancel: 2
       else:
       - if: Prismfall::TrioGauntlet.ruin?
         then: ['Keeper Mira: You walked all the way up here alone. Let''s see if your heart is still beating under all that iron.', 'Keeper Vael: Three Keepers, back
@@ -325,7 +325,7 @@ events:
               else: ['Keeper Mira: The cairn still remembers your name, Champion. Return whenever you want another three-stone trial.']
             else: ['Keeper Mira: Three stones do not yield lightly. Rest at the hostel below and climb back when your team is ready.']
         - ['Keeper Mira: Wise. Pilgrim''s Rest has a healer right down the steps.']
-        cancel: 1
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: NPC 13, dir: down}
@@ -355,7 +355,7 @@ events:
               else: ['Keeper Orson: The cairn still remembers your name, Champion. Return whenever you want another three-stone trial.']
             else: ['Keeper Orson: Three stones do not yield lightly. Rest at the hostel below and climb back when your team is ready.']
         - ['Keeper Orson: The wind up here is patient. We will be waiting.']
-        cancel: 1
+        cancel: 2
       else:
       - if: Prismfall::TrioGauntlet.ruin?
         then: ['Keeper Orson: Every Warden down the mountain tried to stop you. Now try three Keepers and eighteen legends in a row!', 'Keeper Vael: Three Keepers,
@@ -377,7 +377,7 @@ events:
               else: ['Keeper Orson: The cairn still remembers your name, Champion. Return whenever you want another three-stone trial.']
             else: ['Keeper Orson: Three stones do not yield lightly. Rest at the hostel below and climb back when your team is ready.']
         - ['Keeper Orson: Wise. Pilgrim''s Rest has a healer right down the steps.']
-        cancel: 1
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: NPC 19, dir: down}

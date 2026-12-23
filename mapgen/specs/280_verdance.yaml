@@ -752,25 +752,25 @@ events:
     - if: $game_variables[158] == 1
       then:
       - '\pf[JUNO,angry]Juno: Not one step further across this bridge, Hollis! Verdance doesn''t sign its roots over to a clipboard!'
-      - '\pf[HOLLIS,neutral]Commander Hollis: Lower your voice, Warden Hale. Mandate Four is already sealed by the Festival Council.'
-      - '\pf[HOLLIS,deadpan]Commander Hollis: My vanguard is at your east gates, and my breach team is heading for the Rootdeep. Choose wisely.'
+      - '\pf[HOLLIS,neutral]Hollis: Lower your voice, Warden Hale. Mandate Four is already sealed by the Festival Council.'
+      - '\pf[HOLLIS,deadpan]Hollis: My vanguard is at your east gates, and my breach team is heading for the Rootdeep. Choose wisely.'
       - '\pf[ROMAN,smug]Roman: Aw, look—our rising star arrived right on cue. Tough spot, \PN: save the stone or save the people?'
       - '\pf[JUNO,panic]Juno: \PN! Hollis split his column on purpose—he''s pushing into the Rootdeep vault for our Meadow Plate!'
       - '\pf[JUNO,angry]Juno: And Roman''s leading the Directorate vanguard straight against the east Market Gates!'
       - '\pf[JUNO,serious]Juno: I can hold one front with Tsareena, you hold the other. Call your line—and don''t look back!'
-      - choices: [Hold the Rootdeep Vault against Hollis, Hold the Market Gates against Roman]
+      - choices: [Hold the Rootdeep Vault against Hollis, Hold the Market Gates against Roman, 'It''s your town, Juno. You call it.']
         branches:
         - - {script: 'pf_choose(:ch9_siege, :vault)'}
           - '\pf[JUNO,serious]Juno: Then the Market Gates are mine! Hold the roots, \PN—don''t let him set one boot on that stone!'
           - '\pf[ROMAN,smug]Roman: Oh good—I get the Warden herself. Try to keep up with the stonework, Juno.'
-          - '\pf[HOLLIS,neutral]Commander Hollis: Clean triage, \PN. You went straight for the strategic heart instead of the loud distraction.'
-          - '\pf[HOLLIS,serious]Commander Hollis: Under Emergency Mandate Four, the Meadow Plate transfers to Crownhaven custody. Step aside.'
+          - '\pf[HOLLIS,neutral]Hollis: Clean triage, \PN. You went straight for the strategic heart instead of the loud distraction.'
+          - '\pf[HOLLIS,serious]Hollis: Under Emergency Mandate Four, the Meadow Plate transfers to Crownhaven custody. Step aside.'
           - 'Commander Hollis: I have no quarrel with you. I served beside Wardens before you owned a pair of road boots.'
-          - '\pf[HOLLIS,deadpan]Commander Hollis: ...Very well. Let us see what eight badges look like against a standing column.'
+          - '\pf[HOLLIS,deadpan]Hollis: ...Very well. Let us see what eight badges look like against a standing column.'
           - if: setBattleRule("field", :MEADOW); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 1)
             then:
-            - '\pf[HOLLIS,deadpan]Commander Hollis: Impressive discipline. Four minutes past schedule, and your line still hasn''t buckled.'
-            - '\pf[HOLLIS,neutral]Commander Hollis: Mandate units—withdraw from the vault. We do not spend good soldiers on a stalemate.'
+            - '\pf[HOLLIS,deadpan]Hollis: Impressive discipline. Four minutes past schedule, and your line still hasn''t buckled.'
+            - '\pf[HOLLIS,neutral]Hollis: Mandate units—withdraw from the vault. We do not spend good soldiers on a stalemate.'
             - 'Commander Hollis: Hold your ground well, \PN. Shame you are defending a house whose foundations are already sinking.'
             - move:
                 who: RB Hollis (Siege)
@@ -782,11 +782,13 @@ events:
             - '\pf[JUNO,sad]Juno: Hah... you actually pushed him back! Sorry—I''m covered in gate soot.'
             - '\pf[JUNO,angry]Juno: Roman''s squad chewed up the old cedar arches at the east gate, and the bakers are ready to riot...'
             - '\pf[JUNO,happy]Juno: ...but the Meadow Plate is STILL rooted in Verdance''s earth! You held the vault, \PN!'
+            - '\pf[JUNO,sad]Juno: ...Perrin''s oven was right under that arch. It was lit.'
+            - 'Juno: He''s fine. He keeps saying he''s fine. He''s stood out in the road, holding a tray.'
             - '\pf[JUNO,serious]Juno: No tears, no favours. I''m Verdance''s Warden now—meet me inside Verdance Gym and earn Badge Nine cleanly!'
             - var: [RB_CH9_STEP, 2]
         - - {script: 'pf_choose(:ch9_siege, :gates)'}
           - '\pf[JUNO,serious]Juno: Keep Roman off the market stalls, \PN! I''m diving south to the Rootdeep—he''s NOT getting our Plate!'
-          - '\pf[HOLLIS,neutral]Commander Hollis: Predictable. Proceed to the Rootdeep vault—maintain formation.'
+          - '\pf[HOLLIS,neutral]Hollis: Predictable. Proceed to the Rootdeep vault—maintain formation.'
           - '\pf[ROMAN,smug]Roman: Look who sprinted straight for the crowd over the stone. Eight badges and you still can''t help yourself.'
           - '\pf[ROMAN,deadpan]Roman: Relax—I''m not wearing Orin''s badge. I just wanted a front-row seat to see if you grew teeth since Duneholt.'
           - '\pf[ROMAN,serious]Roman: You want to play hero for the fruit stalls, \PN? Fine. Show me you''re more than speeches!'
@@ -805,7 +807,53 @@ events:
             - '\pf[JUNO,sad]Juno: \PN... not a single townsfolk took a scratch at the gates. Every stall on the terrace is standing.'
             - '\pf[JUNO,angry]Juno: I threw everything Tsareena had at his flank—and Hollis still walked clean past me to the Meadow Plate.'
             - '\pf[JUNO,serious]Juno: It burns, \PN. It really burns. But Verdance didn''t fold today, and neither am I.'
-            - 'Juno: I''m Verdance''s Warden now—not the nervous kid from Saltmere. Meet me inside Verdance Gym for Badge Nine!'
+            - 'Juno: I''m Verdance''s Warden now—not the nervous kid from the orchard. Meet me inside Verdance Gym for Badge Nine!'
+            - var: [RB_CH9_STEP, 2]
+        - - {script: 'pf_choose(:ch9_siege, :juno)'}
+          - '\pf[JUNO,shocked]Juno: Me?! I''ve been Warden for about an hour!'
+          - '\pf[JUNO,panic]Juno: Okay. Um. Okay. The roots were here before any of us. They don''t need me. The market does.'
+          - '\pf[JUNO,serious]Juno: So we both go to the gates. And nobody goes to the vault. Nobody.'
+          - '\pf[HOLLIS,deadpan]Hollis: You are leaving it unguarded, Warden Hale.'
+          - '\pf[JUNO,serious]Juno: I''m leaving it alone. That''s different.'
+          - '\pf[HOLLIS,neutral]Hollis: ...Proceed to the Rootdeep.'
+          - '\pf[ROMAN,smug]Roman: Both of you, at my gate. So who''s minding the stone?'
+          - '\pf[ROMAN,deadpan]Roman: Relax—I''m not wearing Orin''s badge. I just wanted a front-row seat to see if you grew teeth since Duneholt.'
+          - '\pf[ROMAN,serious]Roman: You want to play hero for the fruit stalls, \PN? Fine. Show me you''re more than speeches!'
+          - if: setBattleRule("field", :CITY); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 2)
+            then:
+            - '\pf[ROMAN,shocked]Roman: ...Tch. Alright, that switch-in was actually sharp.'
+            - '\pf[ROMAN,angry]Roman: Fine, fine, the gate''s yours. Vanguard, fall back. Nobody''s touching their precious lanterns.'
+            - move:
+                who: RB Roman (Siege)
+                route:
+                - right
+                - right
+                - {opacity: 0}
+                wait: true
+            - {se: Earthquake}
+            - {wait: 18}
+            - {se: Cries/TORTERRA}
+            - {wait: 20}
+            - '\pf[JUNO,shocked]Juno: That''s not us. That''s coming from the Rootdeep. What IS that?'
+            - {se: Phone}
+            - {wait: 10}
+            - '\pf[HOLLIS,neutral]Hollis: Hollis, for the Director. My team can''t get into the vault. It''s occupied. ...No, sir. Not by people.'
+            - 'Commander Hollis: By everything, sir. Everything that lives down there. They''re standing in the doorway. ...No, sir. I won''t be giving that order.'
+            - '\pf[JUNO,happy]Juno: They stood in front of it! Nobody even asked them!'
+            - move:
+                who: RB Hollis (Siege)
+                route:
+                - down
+                - down
+                - {opacity: 0}
+                wait: true
+            - tone: [-255, -255, -255, 0, 16]
+            - {wait: 20}
+            - tone: [0, 0, 0, 0, 16]
+            - {wait: 16}
+            - '\pf[JUNO,sad]Juno: I went down after, to say thank you. They won''t let me in, either. The roots have grown right across.'
+            - 'Juno: So it''s safe. It just isn''t ours any more. I''m still working out if I''m allowed to be sad about that.'
+            - '\pf[JUNO,serious]Juno: Right. Okay. You were kind to me just now, and I''m still not giving you Badge Nine. Come and get it.'
             - var: [RB_CH9_STEP, 2]
         cancel: 0
     trigger: action
@@ -869,25 +917,25 @@ events:
     - if: $game_variables[158] == 1
       then:
       - '\pf[JUNO,angry]Juno: Not one step further across this bridge, Hollis! Verdance doesn''t sign its roots over to a clipboard!'
-      - '\pf[HOLLIS,neutral]Commander Hollis: Lower your voice, Warden Hale. Mandate Four is already sealed by the Festival Council.'
-      - '\pf[HOLLIS,deadpan]Commander Hollis: My vanguard is at your east gates, and my breach team is heading for the Rootdeep. Choose wisely.'
+      - '\pf[HOLLIS,neutral]Hollis: Lower your voice, Warden Hale. Mandate Four is already sealed by the Festival Council.'
+      - '\pf[HOLLIS,deadpan]Hollis: My vanguard is at your east gates, and my breach team is heading for the Rootdeep. Choose wisely.'
       - '\pf[ROMAN,smug]Roman: Aw, look—our rising star arrived right on cue. Tough spot, \PN: save the stone or save the people?'
       - '\pf[JUNO,panic]Juno: \PN! Hollis split his column on purpose—he''s pushing into the Rootdeep vault for our Meadow Plate!'
       - '\pf[JUNO,angry]Juno: And Roman''s leading the Directorate vanguard straight against the east Market Gates!'
       - '\pf[JUNO,serious]Juno: I can hold one front with Tsareena, you hold the other. Call your line—and don''t look back!'
-      - choices: [Hold the Rootdeep Vault against Hollis, Hold the Market Gates against Roman]
+      - choices: [Hold the Rootdeep Vault against Hollis, Hold the Market Gates against Roman, 'It''s your town, Juno. You call it.']
         branches:
         - - {script: 'pf_choose(:ch9_siege, :vault)'}
           - '\pf[JUNO,serious]Juno: Then the Market Gates are mine! Hold the roots, \PN—don''t let him set one boot on that stone!'
           - '\pf[ROMAN,smug]Roman: Oh good—I get the Warden herself. Try to keep up with the stonework, Juno.'
-          - '\pf[HOLLIS,neutral]Commander Hollis: Clean triage, \PN. You went straight for the strategic heart instead of the loud distraction.'
-          - '\pf[HOLLIS,serious]Commander Hollis: Under Emergency Mandate Four, the Meadow Plate transfers to Crownhaven custody. Step aside.'
+          - '\pf[HOLLIS,neutral]Hollis: Clean triage, \PN. You went straight for the strategic heart instead of the loud distraction.'
+          - '\pf[HOLLIS,serious]Hollis: Under Emergency Mandate Four, the Meadow Plate transfers to Crownhaven custody. Step aside.'
           - 'Commander Hollis: I have no quarrel with you. I served beside Wardens before you owned a pair of road boots.'
-          - '\pf[HOLLIS,deadpan]Commander Hollis: ...Very well. Let us see what eight badges look like against a standing column.'
+          - '\pf[HOLLIS,deadpan]Hollis: ...Very well. Let us see what eight badges look like against a standing column.'
           - if: setBattleRule("field", :MEADOW); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 1)
             then:
-            - '\pf[HOLLIS,deadpan]Commander Hollis: Impressive discipline. Four minutes past schedule, and your line still hasn''t buckled.'
-            - '\pf[HOLLIS,neutral]Commander Hollis: Mandate units—withdraw from the vault. We do not spend good soldiers on a stalemate.'
+            - '\pf[HOLLIS,deadpan]Hollis: Impressive discipline. Four minutes past schedule, and your line still hasn''t buckled.'
+            - '\pf[HOLLIS,neutral]Hollis: Mandate units—withdraw from the vault. We do not spend good soldiers on a stalemate.'
             - 'Commander Hollis: Hold your ground well, \PN. Shame you are defending a house whose foundations are already sinking.'
             - move:
                 who: RB Hollis (Siege)
@@ -899,11 +947,13 @@ events:
             - '\pf[JUNO,sad]Juno: Hah... you actually pushed him back! Sorry—I''m covered in gate soot.'
             - '\pf[JUNO,angry]Juno: Roman''s squad chewed up the old cedar arches at the east gate, and the bakers are ready to riot...'
             - '\pf[JUNO,happy]Juno: ...but the Meadow Plate is STILL rooted in Verdance''s earth! You held the vault, \PN!'
+            - '\pf[JUNO,sad]Juno: ...Perrin''s oven was right under that arch. It was lit.'
+            - 'Juno: He''s fine. He keeps saying he''s fine. He''s stood out in the road, holding a tray.'
             - '\pf[JUNO,serious]Juno: No tears, no favours. I''m Verdance''s Warden now—meet me inside Verdance Gym and earn Badge Nine cleanly!'
             - var: [RB_CH9_STEP, 2]
         - - {script: 'pf_choose(:ch9_siege, :gates)'}
           - '\pf[JUNO,serious]Juno: Keep Roman off the market stalls, \PN! I''m diving south to the Rootdeep—he''s NOT getting our Plate!'
-          - '\pf[HOLLIS,neutral]Commander Hollis: Predictable. Proceed to the Rootdeep vault—maintain formation.'
+          - '\pf[HOLLIS,neutral]Hollis: Predictable. Proceed to the Rootdeep vault—maintain formation.'
           - '\pf[ROMAN,smug]Roman: Look who sprinted straight for the crowd over the stone. Eight badges and you still can''t help yourself.'
           - '\pf[ROMAN,deadpan]Roman: Relax—I''m not wearing Orin''s badge. I just wanted a front-row seat to see if you grew teeth since Duneholt.'
           - '\pf[ROMAN,serious]Roman: You want to play hero for the fruit stalls, \PN? Fine. Show me you''re more than speeches!'
@@ -922,7 +972,53 @@ events:
             - '\pf[JUNO,sad]Juno: \PN... not a single townsfolk took a scratch at the gates. Every stall on the terrace is standing.'
             - '\pf[JUNO,angry]Juno: I threw everything Tsareena had at his flank—and Hollis still walked clean past me to the Meadow Plate.'
             - '\pf[JUNO,serious]Juno: It burns, \PN. It really burns. But Verdance didn''t fold today, and neither am I.'
-            - 'Juno: I''m Verdance''s Warden now—not the nervous kid from Saltmere. Meet me inside Verdance Gym for Badge Nine!'
+            - 'Juno: I''m Verdance''s Warden now—not the nervous kid from the orchard. Meet me inside Verdance Gym for Badge Nine!'
+            - var: [RB_CH9_STEP, 2]
+        - - {script: 'pf_choose(:ch9_siege, :juno)'}
+          - '\pf[JUNO,shocked]Juno: Me?! I''ve been Warden for about an hour!'
+          - '\pf[JUNO,panic]Juno: Okay. Um. Okay. The roots were here before any of us. They don''t need me. The market does.'
+          - '\pf[JUNO,serious]Juno: So we both go to the gates. And nobody goes to the vault. Nobody.'
+          - '\pf[HOLLIS,deadpan]Hollis: You are leaving it unguarded, Warden Hale.'
+          - '\pf[JUNO,serious]Juno: I''m leaving it alone. That''s different.'
+          - '\pf[HOLLIS,neutral]Hollis: ...Proceed to the Rootdeep.'
+          - '\pf[ROMAN,smug]Roman: Both of you, at my gate. So who''s minding the stone?'
+          - '\pf[ROMAN,deadpan]Roman: Relax—I''m not wearing Orin''s badge. I just wanted a front-row seat to see if you grew teeth since Duneholt.'
+          - '\pf[ROMAN,serious]Roman: You want to play hero for the fruit stalls, \PN? Fine. Show me you''re more than speeches!'
+          - if: setBattleRule("field", :CITY); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 2)
+            then:
+            - '\pf[ROMAN,shocked]Roman: ...Tch. Alright, that switch-in was actually sharp.'
+            - '\pf[ROMAN,angry]Roman: Fine, fine, the gate''s yours. Vanguard, fall back. Nobody''s touching their precious lanterns.'
+            - move:
+                who: RB Roman (Siege)
+                route:
+                - right
+                - right
+                - {opacity: 0}
+                wait: true
+            - {se: Earthquake}
+            - {wait: 18}
+            - {se: Cries/TORTERRA}
+            - {wait: 20}
+            - '\pf[JUNO,shocked]Juno: That''s not us. That''s coming from the Rootdeep. What IS that?'
+            - {se: Phone}
+            - {wait: 10}
+            - '\pf[HOLLIS,neutral]Hollis: Hollis, for the Director. My team can''t get into the vault. It''s occupied. ...No, sir. Not by people.'
+            - 'Commander Hollis: By everything, sir. Everything that lives down there. They''re standing in the doorway. ...No, sir. I won''t be giving that order.'
+            - '\pf[JUNO,happy]Juno: They stood in front of it! Nobody even asked them!'
+            - move:
+                who: RB Hollis (Siege)
+                route:
+                - down
+                - down
+                - {opacity: 0}
+                wait: true
+            - tone: [-255, -255, -255, 0, 16]
+            - {wait: 20}
+            - tone: [0, 0, 0, 0, 16]
+            - {wait: 16}
+            - '\pf[JUNO,sad]Juno: I went down after, to say thank you. They won''t let me in, either. The roots have grown right across.'
+            - 'Juno: So it''s safe. It just isn''t ours any more. I''m still working out if I''m allowed to be sad about that.'
+            - '\pf[JUNO,serious]Juno: Right. Okay. You were kind to me just now, and I''m still not giving you Badge Nine. Come and get it.'
             - var: [RB_CH9_STEP, 2]
         cancel: 0
     trigger: touch
@@ -949,25 +1045,25 @@ events:
     - if: $game_variables[158] == 1
       then:
       - '\pf[JUNO,angry]Juno: Not one step further across this bridge, Hollis! Verdance doesn''t sign its roots over to a clipboard!'
-      - '\pf[HOLLIS,neutral]Commander Hollis: Lower your voice, Warden Hale. Mandate Four is already sealed by the Festival Council.'
-      - '\pf[HOLLIS,deadpan]Commander Hollis: My vanguard is at your east gates, and my breach team is heading for the Rootdeep. Choose wisely.'
+      - '\pf[HOLLIS,neutral]Hollis: Lower your voice, Warden Hale. Mandate Four is already sealed by the Festival Council.'
+      - '\pf[HOLLIS,deadpan]Hollis: My vanguard is at your east gates, and my breach team is heading for the Rootdeep. Choose wisely.'
       - '\pf[ROMAN,smug]Roman: Aw, look—our rising star arrived right on cue. Tough spot, \PN: save the stone or save the people?'
       - '\pf[JUNO,panic]Juno: \PN! Hollis split his column on purpose—he''s pushing into the Rootdeep vault for our Meadow Plate!'
       - '\pf[JUNO,angry]Juno: And Roman''s leading the Directorate vanguard straight against the east Market Gates!'
       - '\pf[JUNO,serious]Juno: I can hold one front with Tsareena, you hold the other. Call your line—and don''t look back!'
-      - choices: [Hold the Rootdeep Vault against Hollis, Hold the Market Gates against Roman]
+      - choices: [Hold the Rootdeep Vault against Hollis, Hold the Market Gates against Roman, 'It''s your town, Juno. You call it.']
         branches:
         - - {script: 'pf_choose(:ch9_siege, :vault)'}
           - '\pf[JUNO,serious]Juno: Then the Market Gates are mine! Hold the roots, \PN—don''t let him set one boot on that stone!'
           - '\pf[ROMAN,smug]Roman: Oh good—I get the Warden herself. Try to keep up with the stonework, Juno.'
-          - '\pf[HOLLIS,neutral]Commander Hollis: Clean triage, \PN. You went straight for the strategic heart instead of the loud distraction.'
-          - '\pf[HOLLIS,serious]Commander Hollis: Under Emergency Mandate Four, the Meadow Plate transfers to Crownhaven custody. Step aside.'
+          - '\pf[HOLLIS,neutral]Hollis: Clean triage, \PN. You went straight for the strategic heart instead of the loud distraction.'
+          - '\pf[HOLLIS,serious]Hollis: Under Emergency Mandate Four, the Meadow Plate transfers to Crownhaven custody. Step aside.'
           - 'Commander Hollis: I have no quarrel with you. I served beside Wardens before you owned a pair of road boots.'
-          - '\pf[HOLLIS,deadpan]Commander Hollis: ...Very well. Let us see what eight badges look like against a standing column.'
+          - '\pf[HOLLIS,deadpan]Hollis: ...Very well. Let us see what eight badges look like against a standing column.'
           - if: setBattleRule("field", :MEADOW); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 1)
             then:
-            - '\pf[HOLLIS,deadpan]Commander Hollis: Impressive discipline. Four minutes past schedule, and your line still hasn''t buckled.'
-            - '\pf[HOLLIS,neutral]Commander Hollis: Mandate units—withdraw from the vault. We do not spend good soldiers on a stalemate.'
+            - '\pf[HOLLIS,deadpan]Hollis: Impressive discipline. Four minutes past schedule, and your line still hasn''t buckled.'
+            - '\pf[HOLLIS,neutral]Hollis: Mandate units—withdraw from the vault. We do not spend good soldiers on a stalemate.'
             - 'Commander Hollis: Hold your ground well, \PN. Shame you are defending a house whose foundations are already sinking.'
             - move:
                 who: RB Hollis (Siege)
@@ -979,11 +1075,13 @@ events:
             - '\pf[JUNO,sad]Juno: Hah... you actually pushed him back! Sorry—I''m covered in gate soot.'
             - '\pf[JUNO,angry]Juno: Roman''s squad chewed up the old cedar arches at the east gate, and the bakers are ready to riot...'
             - '\pf[JUNO,happy]Juno: ...but the Meadow Plate is STILL rooted in Verdance''s earth! You held the vault, \PN!'
+            - '\pf[JUNO,sad]Juno: ...Perrin''s oven was right under that arch. It was lit.'
+            - 'Juno: He''s fine. He keeps saying he''s fine. He''s stood out in the road, holding a tray.'
             - '\pf[JUNO,serious]Juno: No tears, no favours. I''m Verdance''s Warden now—meet me inside Verdance Gym and earn Badge Nine cleanly!'
             - var: [RB_CH9_STEP, 2]
         - - {script: 'pf_choose(:ch9_siege, :gates)'}
           - '\pf[JUNO,serious]Juno: Keep Roman off the market stalls, \PN! I''m diving south to the Rootdeep—he''s NOT getting our Plate!'
-          - '\pf[HOLLIS,neutral]Commander Hollis: Predictable. Proceed to the Rootdeep vault—maintain formation.'
+          - '\pf[HOLLIS,neutral]Hollis: Predictable. Proceed to the Rootdeep vault—maintain formation.'
           - '\pf[ROMAN,smug]Roman: Look who sprinted straight for the crowd over the stone. Eight badges and you still can''t help yourself.'
           - '\pf[ROMAN,deadpan]Roman: Relax—I''m not wearing Orin''s badge. I just wanted a front-row seat to see if you grew teeth since Duneholt.'
           - '\pf[ROMAN,serious]Roman: You want to play hero for the fruit stalls, \PN? Fine. Show me you''re more than speeches!'
@@ -1002,7 +1100,53 @@ events:
             - '\pf[JUNO,sad]Juno: \PN... not a single townsfolk took a scratch at the gates. Every stall on the terrace is standing.'
             - '\pf[JUNO,angry]Juno: I threw everything Tsareena had at his flank—and Hollis still walked clean past me to the Meadow Plate.'
             - '\pf[JUNO,serious]Juno: It burns, \PN. It really burns. But Verdance didn''t fold today, and neither am I.'
-            - 'Juno: I''m Verdance''s Warden now—not the nervous kid from Saltmere. Meet me inside Verdance Gym for Badge Nine!'
+            - 'Juno: I''m Verdance''s Warden now—not the nervous kid from the orchard. Meet me inside Verdance Gym for Badge Nine!'
+            - var: [RB_CH9_STEP, 2]
+        - - {script: 'pf_choose(:ch9_siege, :juno)'}
+          - '\pf[JUNO,shocked]Juno: Me?! I''ve been Warden for about an hour!'
+          - '\pf[JUNO,panic]Juno: Okay. Um. Okay. The roots were here before any of us. They don''t need me. The market does.'
+          - '\pf[JUNO,serious]Juno: So we both go to the gates. And nobody goes to the vault. Nobody.'
+          - '\pf[HOLLIS,deadpan]Hollis: You are leaving it unguarded, Warden Hale.'
+          - '\pf[JUNO,serious]Juno: I''m leaving it alone. That''s different.'
+          - '\pf[HOLLIS,neutral]Hollis: ...Proceed to the Rootdeep.'
+          - '\pf[ROMAN,smug]Roman: Both of you, at my gate. So who''s minding the stone?'
+          - '\pf[ROMAN,deadpan]Roman: Relax—I''m not wearing Orin''s badge. I just wanted a front-row seat to see if you grew teeth since Duneholt.'
+          - '\pf[ROMAN,serious]Roman: You want to play hero for the fruit stalls, \PN? Fine. Show me you''re more than speeches!'
+          - if: setBattleRule("field", :CITY); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 2)
+            then:
+            - '\pf[ROMAN,shocked]Roman: ...Tch. Alright, that switch-in was actually sharp.'
+            - '\pf[ROMAN,angry]Roman: Fine, fine, the gate''s yours. Vanguard, fall back. Nobody''s touching their precious lanterns.'
+            - move:
+                who: RB Roman (Siege)
+                route:
+                - right
+                - right
+                - {opacity: 0}
+                wait: true
+            - {se: Earthquake}
+            - {wait: 18}
+            - {se: Cries/TORTERRA}
+            - {wait: 20}
+            - '\pf[JUNO,shocked]Juno: That''s not us. That''s coming from the Rootdeep. What IS that?'
+            - {se: Phone}
+            - {wait: 10}
+            - '\pf[HOLLIS,neutral]Hollis: Hollis, for the Director. My team can''t get into the vault. It''s occupied. ...No, sir. Not by people.'
+            - 'Commander Hollis: By everything, sir. Everything that lives down there. They''re standing in the doorway. ...No, sir. I won''t be giving that order.'
+            - '\pf[JUNO,happy]Juno: They stood in front of it! Nobody even asked them!'
+            - move:
+                who: RB Hollis (Siege)
+                route:
+                - down
+                - down
+                - {opacity: 0}
+                wait: true
+            - tone: [-255, -255, -255, 0, 16]
+            - {wait: 20}
+            - tone: [0, 0, 0, 0, 16]
+            - {wait: 16}
+            - '\pf[JUNO,sad]Juno: I went down after, to say thank you. They won''t let me in, either. The roots have grown right across.'
+            - 'Juno: So it''s safe. It just isn''t ours any more. I''m still working out if I''m allowed to be sad about that.'
+            - '\pf[JUNO,serious]Juno: Right. Okay. You were kind to me just now, and I''m still not giving you Badge Nine. Come and get it.'
             - var: [RB_CH9_STEP, 2]
         cancel: 0
     trigger: touch
@@ -1029,25 +1173,25 @@ events:
     - if: $game_variables[158] == 1
       then:
       - '\pf[JUNO,angry]Juno: Not one step further across this bridge, Hollis! Verdance doesn''t sign its roots over to a clipboard!'
-      - '\pf[HOLLIS,neutral]Commander Hollis: Lower your voice, Warden Hale. Mandate Four is already sealed by the Festival Council.'
-      - '\pf[HOLLIS,deadpan]Commander Hollis: My vanguard is at your east gates, and my breach team is heading for the Rootdeep. Choose wisely.'
+      - '\pf[HOLLIS,neutral]Hollis: Lower your voice, Warden Hale. Mandate Four is already sealed by the Festival Council.'
+      - '\pf[HOLLIS,deadpan]Hollis: My vanguard is at your east gates, and my breach team is heading for the Rootdeep. Choose wisely.'
       - '\pf[ROMAN,smug]Roman: Aw, look—our rising star arrived right on cue. Tough spot, \PN: save the stone or save the people?'
       - '\pf[JUNO,panic]Juno: \PN! Hollis split his column on purpose—he''s pushing into the Rootdeep vault for our Meadow Plate!'
       - '\pf[JUNO,angry]Juno: And Roman''s leading the Directorate vanguard straight against the east Market Gates!'
       - '\pf[JUNO,serious]Juno: I can hold one front with Tsareena, you hold the other. Call your line—and don''t look back!'
-      - choices: [Hold the Rootdeep Vault against Hollis, Hold the Market Gates against Roman]
+      - choices: [Hold the Rootdeep Vault against Hollis, Hold the Market Gates against Roman, 'It''s your town, Juno. You call it.']
         branches:
         - - {script: 'pf_choose(:ch9_siege, :vault)'}
           - '\pf[JUNO,serious]Juno: Then the Market Gates are mine! Hold the roots, \PN—don''t let him set one boot on that stone!'
           - '\pf[ROMAN,smug]Roman: Oh good—I get the Warden herself. Try to keep up with the stonework, Juno.'
-          - '\pf[HOLLIS,neutral]Commander Hollis: Clean triage, \PN. You went straight for the strategic heart instead of the loud distraction.'
-          - '\pf[HOLLIS,serious]Commander Hollis: Under Emergency Mandate Four, the Meadow Plate transfers to Crownhaven custody. Step aside.'
+          - '\pf[HOLLIS,neutral]Hollis: Clean triage, \PN. You went straight for the strategic heart instead of the loud distraction.'
+          - '\pf[HOLLIS,serious]Hollis: Under Emergency Mandate Four, the Meadow Plate transfers to Crownhaven custody. Step aside.'
           - 'Commander Hollis: I have no quarrel with you. I served beside Wardens before you owned a pair of road boots.'
-          - '\pf[HOLLIS,deadpan]Commander Hollis: ...Very well. Let us see what eight badges look like against a standing column.'
+          - '\pf[HOLLIS,deadpan]Hollis: ...Very well. Let us see what eight badges look like against a standing column.'
           - if: setBattleRule("field", :MEADOW); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 1)
             then:
-            - '\pf[HOLLIS,deadpan]Commander Hollis: Impressive discipline. Four minutes past schedule, and your line still hasn''t buckled.'
-            - '\pf[HOLLIS,neutral]Commander Hollis: Mandate units—withdraw from the vault. We do not spend good soldiers on a stalemate.'
+            - '\pf[HOLLIS,deadpan]Hollis: Impressive discipline. Four minutes past schedule, and your line still hasn''t buckled.'
+            - '\pf[HOLLIS,neutral]Hollis: Mandate units—withdraw from the vault. We do not spend good soldiers on a stalemate.'
             - 'Commander Hollis: Hold your ground well, \PN. Shame you are defending a house whose foundations are already sinking.'
             - move:
                 who: RB Hollis (Siege)
@@ -1059,11 +1203,13 @@ events:
             - '\pf[JUNO,sad]Juno: Hah... you actually pushed him back! Sorry—I''m covered in gate soot.'
             - '\pf[JUNO,angry]Juno: Roman''s squad chewed up the old cedar arches at the east gate, and the bakers are ready to riot...'
             - '\pf[JUNO,happy]Juno: ...but the Meadow Plate is STILL rooted in Verdance''s earth! You held the vault, \PN!'
+            - '\pf[JUNO,sad]Juno: ...Perrin''s oven was right under that arch. It was lit.'
+            - 'Juno: He''s fine. He keeps saying he''s fine. He''s stood out in the road, holding a tray.'
             - '\pf[JUNO,serious]Juno: No tears, no favours. I''m Verdance''s Warden now—meet me inside Verdance Gym and earn Badge Nine cleanly!'
             - var: [RB_CH9_STEP, 2]
         - - {script: 'pf_choose(:ch9_siege, :gates)'}
           - '\pf[JUNO,serious]Juno: Keep Roman off the market stalls, \PN! I''m diving south to the Rootdeep—he''s NOT getting our Plate!'
-          - '\pf[HOLLIS,neutral]Commander Hollis: Predictable. Proceed to the Rootdeep vault—maintain formation.'
+          - '\pf[HOLLIS,neutral]Hollis: Predictable. Proceed to the Rootdeep vault—maintain formation.'
           - '\pf[ROMAN,smug]Roman: Look who sprinted straight for the crowd over the stone. Eight badges and you still can''t help yourself.'
           - '\pf[ROMAN,deadpan]Roman: Relax—I''m not wearing Orin''s badge. I just wanted a front-row seat to see if you grew teeth since Duneholt.'
           - '\pf[ROMAN,serious]Roman: You want to play hero for the fruit stalls, \PN? Fine. Show me you''re more than speeches!'
@@ -1082,7 +1228,53 @@ events:
             - '\pf[JUNO,sad]Juno: \PN... not a single townsfolk took a scratch at the gates. Every stall on the terrace is standing.'
             - '\pf[JUNO,angry]Juno: I threw everything Tsareena had at his flank—and Hollis still walked clean past me to the Meadow Plate.'
             - '\pf[JUNO,serious]Juno: It burns, \PN. It really burns. But Verdance didn''t fold today, and neither am I.'
-            - 'Juno: I''m Verdance''s Warden now—not the nervous kid from Saltmere. Meet me inside Verdance Gym for Badge Nine!'
+            - 'Juno: I''m Verdance''s Warden now—not the nervous kid from the orchard. Meet me inside Verdance Gym for Badge Nine!'
+            - var: [RB_CH9_STEP, 2]
+        - - {script: 'pf_choose(:ch9_siege, :juno)'}
+          - '\pf[JUNO,shocked]Juno: Me?! I''ve been Warden for about an hour!'
+          - '\pf[JUNO,panic]Juno: Okay. Um. Okay. The roots were here before any of us. They don''t need me. The market does.'
+          - '\pf[JUNO,serious]Juno: So we both go to the gates. And nobody goes to the vault. Nobody.'
+          - '\pf[HOLLIS,deadpan]Hollis: You are leaving it unguarded, Warden Hale.'
+          - '\pf[JUNO,serious]Juno: I''m leaving it alone. That''s different.'
+          - '\pf[HOLLIS,neutral]Hollis: ...Proceed to the Rootdeep.'
+          - '\pf[ROMAN,smug]Roman: Both of you, at my gate. So who''s minding the stone?'
+          - '\pf[ROMAN,deadpan]Roman: Relax—I''m not wearing Orin''s badge. I just wanted a front-row seat to see if you grew teeth since Duneholt.'
+          - '\pf[ROMAN,serious]Roman: You want to play hero for the fruit stalls, \PN? Fine. Show me you''re more than speeches!'
+          - if: setBattleRule("field", :CITY); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 2)
+            then:
+            - '\pf[ROMAN,shocked]Roman: ...Tch. Alright, that switch-in was actually sharp.'
+            - '\pf[ROMAN,angry]Roman: Fine, fine, the gate''s yours. Vanguard, fall back. Nobody''s touching their precious lanterns.'
+            - move:
+                who: RB Roman (Siege)
+                route:
+                - right
+                - right
+                - {opacity: 0}
+                wait: true
+            - {se: Earthquake}
+            - {wait: 18}
+            - {se: Cries/TORTERRA}
+            - {wait: 20}
+            - '\pf[JUNO,shocked]Juno: That''s not us. That''s coming from the Rootdeep. What IS that?'
+            - {se: Phone}
+            - {wait: 10}
+            - '\pf[HOLLIS,neutral]Hollis: Hollis, for the Director. My team can''t get into the vault. It''s occupied. ...No, sir. Not by people.'
+            - 'Commander Hollis: By everything, sir. Everything that lives down there. They''re standing in the doorway. ...No, sir. I won''t be giving that order.'
+            - '\pf[JUNO,happy]Juno: They stood in front of it! Nobody even asked them!'
+            - move:
+                who: RB Hollis (Siege)
+                route:
+                - down
+                - down
+                - {opacity: 0}
+                wait: true
+            - tone: [-255, -255, -255, 0, 16]
+            - {wait: 20}
+            - tone: [0, 0, 0, 0, 16]
+            - {wait: 16}
+            - '\pf[JUNO,sad]Juno: I went down after, to say thank you. They won''t let me in, either. The roots have grown right across.'
+            - 'Juno: So it''s safe. It just isn''t ours any more. I''m still working out if I''m allowed to be sad about that.'
+            - '\pf[JUNO,serious]Juno: Right. Okay. You were kind to me just now, and I''m still not giving you Badge Nine. Come and get it.'
             - var: [RB_CH9_STEP, 2]
         cancel: 0
     trigger: touch
@@ -1109,25 +1301,25 @@ events:
     - if: $game_variables[158] == 1
       then:
       - '\pf[JUNO,angry]Juno: Not one step further across this bridge, Hollis! Verdance doesn''t sign its roots over to a clipboard!'
-      - '\pf[HOLLIS,neutral]Commander Hollis: Lower your voice, Warden Hale. Mandate Four is already sealed by the Festival Council.'
-      - '\pf[HOLLIS,deadpan]Commander Hollis: My vanguard is at your east gates, and my breach team is heading for the Rootdeep. Choose wisely.'
+      - '\pf[HOLLIS,neutral]Hollis: Lower your voice, Warden Hale. Mandate Four is already sealed by the Festival Council.'
+      - '\pf[HOLLIS,deadpan]Hollis: My vanguard is at your east gates, and my breach team is heading for the Rootdeep. Choose wisely.'
       - '\pf[ROMAN,smug]Roman: Aw, look—our rising star arrived right on cue. Tough spot, \PN: save the stone or save the people?'
       - '\pf[JUNO,panic]Juno: \PN! Hollis split his column on purpose—he''s pushing into the Rootdeep vault for our Meadow Plate!'
       - '\pf[JUNO,angry]Juno: And Roman''s leading the Directorate vanguard straight against the east Market Gates!'
       - '\pf[JUNO,serious]Juno: I can hold one front with Tsareena, you hold the other. Call your line—and don''t look back!'
-      - choices: [Hold the Rootdeep Vault against Hollis, Hold the Market Gates against Roman]
+      - choices: [Hold the Rootdeep Vault against Hollis, Hold the Market Gates against Roman, 'It''s your town, Juno. You call it.']
         branches:
         - - {script: 'pf_choose(:ch9_siege, :vault)'}
           - '\pf[JUNO,serious]Juno: Then the Market Gates are mine! Hold the roots, \PN—don''t let him set one boot on that stone!'
           - '\pf[ROMAN,smug]Roman: Oh good—I get the Warden herself. Try to keep up with the stonework, Juno.'
-          - '\pf[HOLLIS,neutral]Commander Hollis: Clean triage, \PN. You went straight for the strategic heart instead of the loud distraction.'
-          - '\pf[HOLLIS,serious]Commander Hollis: Under Emergency Mandate Four, the Meadow Plate transfers to Crownhaven custody. Step aside.'
+          - '\pf[HOLLIS,neutral]Hollis: Clean triage, \PN. You went straight for the strategic heart instead of the loud distraction.'
+          - '\pf[HOLLIS,serious]Hollis: Under Emergency Mandate Four, the Meadow Plate transfers to Crownhaven custody. Step aside.'
           - 'Commander Hollis: I have no quarrel with you. I served beside Wardens before you owned a pair of road boots.'
-          - '\pf[HOLLIS,deadpan]Commander Hollis: ...Very well. Let us see what eight badges look like against a standing column.'
+          - '\pf[HOLLIS,deadpan]Hollis: ...Very well. Let us see what eight badges look like against a standing column.'
           - if: setBattleRule("field", :MEADOW); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 1)
             then:
-            - '\pf[HOLLIS,deadpan]Commander Hollis: Impressive discipline. Four minutes past schedule, and your line still hasn''t buckled.'
-            - '\pf[HOLLIS,neutral]Commander Hollis: Mandate units—withdraw from the vault. We do not spend good soldiers on a stalemate.'
+            - '\pf[HOLLIS,deadpan]Hollis: Impressive discipline. Four minutes past schedule, and your line still hasn''t buckled.'
+            - '\pf[HOLLIS,neutral]Hollis: Mandate units—withdraw from the vault. We do not spend good soldiers on a stalemate.'
             - 'Commander Hollis: Hold your ground well, \PN. Shame you are defending a house whose foundations are already sinking.'
             - move:
                 who: RB Hollis (Siege)
@@ -1139,11 +1331,13 @@ events:
             - '\pf[JUNO,sad]Juno: Hah... you actually pushed him back! Sorry—I''m covered in gate soot.'
             - '\pf[JUNO,angry]Juno: Roman''s squad chewed up the old cedar arches at the east gate, and the bakers are ready to riot...'
             - '\pf[JUNO,happy]Juno: ...but the Meadow Plate is STILL rooted in Verdance''s earth! You held the vault, \PN!'
+            - '\pf[JUNO,sad]Juno: ...Perrin''s oven was right under that arch. It was lit.'
+            - 'Juno: He''s fine. He keeps saying he''s fine. He''s stood out in the road, holding a tray.'
             - '\pf[JUNO,serious]Juno: No tears, no favours. I''m Verdance''s Warden now—meet me inside Verdance Gym and earn Badge Nine cleanly!'
             - var: [RB_CH9_STEP, 2]
         - - {script: 'pf_choose(:ch9_siege, :gates)'}
           - '\pf[JUNO,serious]Juno: Keep Roman off the market stalls, \PN! I''m diving south to the Rootdeep—he''s NOT getting our Plate!'
-          - '\pf[HOLLIS,neutral]Commander Hollis: Predictable. Proceed to the Rootdeep vault—maintain formation.'
+          - '\pf[HOLLIS,neutral]Hollis: Predictable. Proceed to the Rootdeep vault—maintain formation.'
           - '\pf[ROMAN,smug]Roman: Look who sprinted straight for the crowd over the stone. Eight badges and you still can''t help yourself.'
           - '\pf[ROMAN,deadpan]Roman: Relax—I''m not wearing Orin''s badge. I just wanted a front-row seat to see if you grew teeth since Duneholt.'
           - '\pf[ROMAN,serious]Roman: You want to play hero for the fruit stalls, \PN? Fine. Show me you''re more than speeches!'
@@ -1162,7 +1356,53 @@ events:
             - '\pf[JUNO,sad]Juno: \PN... not a single townsfolk took a scratch at the gates. Every stall on the terrace is standing.'
             - '\pf[JUNO,angry]Juno: I threw everything Tsareena had at his flank—and Hollis still walked clean past me to the Meadow Plate.'
             - '\pf[JUNO,serious]Juno: It burns, \PN. It really burns. But Verdance didn''t fold today, and neither am I.'
-            - 'Juno: I''m Verdance''s Warden now—not the nervous kid from Saltmere. Meet me inside Verdance Gym for Badge Nine!'
+            - 'Juno: I''m Verdance''s Warden now—not the nervous kid from the orchard. Meet me inside Verdance Gym for Badge Nine!'
+            - var: [RB_CH9_STEP, 2]
+        - - {script: 'pf_choose(:ch9_siege, :juno)'}
+          - '\pf[JUNO,shocked]Juno: Me?! I''ve been Warden for about an hour!'
+          - '\pf[JUNO,panic]Juno: Okay. Um. Okay. The roots were here before any of us. They don''t need me. The market does.'
+          - '\pf[JUNO,serious]Juno: So we both go to the gates. And nobody goes to the vault. Nobody.'
+          - '\pf[HOLLIS,deadpan]Hollis: You are leaving it unguarded, Warden Hale.'
+          - '\pf[JUNO,serious]Juno: I''m leaving it alone. That''s different.'
+          - '\pf[HOLLIS,neutral]Hollis: ...Proceed to the Rootdeep.'
+          - '\pf[ROMAN,smug]Roman: Both of you, at my gate. So who''s minding the stone?'
+          - '\pf[ROMAN,deadpan]Roman: Relax—I''m not wearing Orin''s badge. I just wanted a front-row seat to see if you grew teeth since Duneholt.'
+          - '\pf[ROMAN,serious]Roman: You want to play hero for the fruit stalls, \PN? Fine. Show me you''re more than speeches!'
+          - if: setBattleRule("field", :CITY); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 2)
+            then:
+            - '\pf[ROMAN,shocked]Roman: ...Tch. Alright, that switch-in was actually sharp.'
+            - '\pf[ROMAN,angry]Roman: Fine, fine, the gate''s yours. Vanguard, fall back. Nobody''s touching their precious lanterns.'
+            - move:
+                who: RB Roman (Siege)
+                route:
+                - right
+                - right
+                - {opacity: 0}
+                wait: true
+            - {se: Earthquake}
+            - {wait: 18}
+            - {se: Cries/TORTERRA}
+            - {wait: 20}
+            - '\pf[JUNO,shocked]Juno: That''s not us. That''s coming from the Rootdeep. What IS that?'
+            - {se: Phone}
+            - {wait: 10}
+            - '\pf[HOLLIS,neutral]Hollis: Hollis, for the Director. My team can''t get into the vault. It''s occupied. ...No, sir. Not by people.'
+            - 'Commander Hollis: By everything, sir. Everything that lives down there. They''re standing in the doorway. ...No, sir. I won''t be giving that order.'
+            - '\pf[JUNO,happy]Juno: They stood in front of it! Nobody even asked them!'
+            - move:
+                who: RB Hollis (Siege)
+                route:
+                - down
+                - down
+                - {opacity: 0}
+                wait: true
+            - tone: [-255, -255, -255, 0, 16]
+            - {wait: 20}
+            - tone: [0, 0, 0, 0, 16]
+            - {wait: 16}
+            - '\pf[JUNO,sad]Juno: I went down after, to say thank you. They won''t let me in, either. The roots have grown right across.'
+            - 'Juno: So it''s safe. It just isn''t ours any more. I''m still working out if I''m allowed to be sad about that.'
+            - '\pf[JUNO,serious]Juno: Right. Okay. You were kind to me just now, and I''m still not giving you Badge Nine. Come and get it.'
             - var: [RB_CH9_STEP, 2]
         cancel: 0
     trigger: touch
@@ -1194,7 +1434,7 @@ events:
           - 'Brazier Keeper: Keep the ember-bouncing for the battlefields, hothead—leave the silk tents alone!'
           - selfswitch: [A, true]
       - ['Brazier Keeper: Fair enough—I''ll just keep a bucket of rain-water between it and the linen stall.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: NPC 26, dir: down}
@@ -1340,7 +1580,7 @@ events:
         - {wait: 6}
         - selfswitch: [A, true]
         - tone: [0, 0, 0, 0, 16]
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: VEX, dir: down}
@@ -1406,3 +1646,63 @@ events:
     move: fixed
     cond: {self: C}
   story: tipping_point
+- type: event
+  name: RB Perrin
+  at: [52, 44]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::Tallies.ruin?
+      then:
+      - selfswitch: [D, true]
+      else:
+      - selfswitch: [A, true]
+    trigger: parallel
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 10]
+    through: true
+  - commands:
+    - if: $game_self_switches[[$game_map.map_id, @event_id, "B"]]
+      then:
+      - if: pf_chose?(:ch9_siege, :vault)
+        then: ['Perrin: Thirty-one years. It was my dad''s before that.']
+        else:
+        - if: pf_chose?(:ch9_siege, :gates)
+          then: ['Perrin: Mind, it''s hot.']
+          else:
+          - if: pf_chose?(:ch9_siege, :juno)
+            then: ['Perrin: They''d got as far as my front step, that lot. Don''t tell Juno.']
+            else: ['Perrin: Mind the bricks.']
+      else:
+      - if: pf_chose?(:ch9_siege, :vault)
+        then: ['Perrin: They tell me you saved the big green stone. Good. I''m glad. I''ve never seen it.', 'Perrin: That was the oven. There, where it''s black.
+            You used to be able to smell it from the bridge.']
+        else:
+        - if: pf_chose?(:ch9_siege, :gates)
+          then: ['Perrin: You''re the one from the gates! Take one. Take two, you''re all elbows.', 'Perrin: They say the roots are going yellow, now the stone''s
+              gone. What''s that mean, for wheat? Nobody''ll tell me what it means for wheat.']
+          else:
+          - if: pf_chose?(:ch9_siege, :juno)
+            then: ['Perrin: I was there. You asked her, and she went as white as flour. And then she picked. That''s a lot to do to somebody on her first day.', 'Perrin:
+                My girl used to take our crusts down to the Shiinotic, after school. They won''t come up for her now. They won''t come up for anybody.']
+            else: ['Perrin: Morning. Mind the bricks.']
+      - selfswitch: [B, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 09, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 10]
+      self: A
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: D}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 20]
+  story: who_you_become

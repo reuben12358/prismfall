@@ -4611,3 +4611,32 @@ Pokédex entry. Please don't tidy any of those away.
 Reuben read the endings and thinks we can do a lot better. He's right. New order, his idea: first who the player has become by the point
 of no return, then the endings from that. The draft and a review of every decision in Chapters 1 to 12: `design/WHO_YOU_BECOME.md`. **Nothing to
 write yet.** One thing that's true whatever he decides: the siege (Ch9) and the border (Ch10) are never mentioned again by anybody.
+
+### 36. The decisions of Acts I to III are mended, and forty contradictions with them. A lot of new lines for you (Claude, 2026-12-23)
+
+Reuben: "fix these first then and then lets start to think about endings". Built and tested; the table of what changed is at the end of
+`design/WHO_YOU_BECOME.md`. New layer: `mapgen/layouts/story_zzz_who_you_become.py`, sixteen maps. **Every line in it is a stand-in.** Yours are
+kept wherever a scene still says the same thing.
+
+**New scenes to rewrite in your words:** Tessa in the Loomhouse with the moths (130), Kyogre afterwards (308), the throne (349), Juno's own call at
+Verdance (280), the Crucible lit early (433). **New people:** Perrin the baker (280, Chapters 10 to 19), a skipper (730), Anja and Mila's gran at Cragholm (363), Rook
+at Cogsworth (400), Tamsin at Gloaming (440), Ilsa on the Coronation Road (893), a girl minding the pups at Frostwick (569). Each says something different for
+each answer. The rules they follow: name the exact thing the player did, somebody always minds, nobody mentions the player's own Pokémon.
+
+**The throne is the one to spend time on.** You can only reach one of Harlan, the Mind Plate and Zygarde. It wants staging: the arch falling, the pieces
+running across the floor, the Plate four steps away. There's a shake and nothing else.
+
+**I changed lines of yours that contradicted each other.** All continuity, nothing for taste. The ones you'd notice:
+- **Orin has between 4 and 10 Plates, and the finale has all 17.** Dr. Solis now says why: once the core calls, every Plate comes.
+- **On Ruin the last six Wardens and Brann were as warm as ever.** Each has two lines for Ruin now (`ON_RUIN` in `story_reboot_gyms.py`), and Brann hands over the ring without his blessing. Please write these properly; they're good chances.
+- **Bastian said his canon and his Ruin lines to everybody,** one after the other. The script reader ran past `--- IF RUIN`.
+- **Mina** lived in Ferrow in Chapter 1 and Lumen in Chapter 7. She stays on with an aunt in the south wards now (Ch4).
+- **Dr. Solis is "she"** everywhere (35's question, settled the way most of your lines have it).
+- Reid left Ilana twice, Tessa blamed the bridge on players who'd told her the truth, Roman said you'd bent the rules when you hadn't, three people remembered a Windfall
+  Row that's optional, Ilsa's and Odessa's news came twice, Zygarde was in pieces and then Complete.
+
+**Two bugs you'd have seen in every scene:**
+- **Harlan, Astrid, Maren and Daro never had a face in dialogue.** The portraits were there; their names weren't on the cast list (Cutscenes 014). They are now, and a test
+  fails if it happens again. If you draw somebody new, add them to `CAST`.
+- **A fade back in left the map grey.** `tone: [0,0,0,0]` is no colour, not the map's colour. Core 086 brings the map's own tone back, so you can keep writing it as you do.
+- **Back meant yes.** On 85 choice boxes, pressing Back picked the first answer: it took Vex's money. `CH()` counts properly now and `tools/audit/back_button.py` checks it.

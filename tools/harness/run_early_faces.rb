@@ -181,7 +181,9 @@ where.each do |n, (map, from, till)|
   pages = iv.call(e, :@pages)
   conds = pages.map { |p| iv.call(p, :@condition) }
   vars = conds.map { |c| iv.call(c, :@variable_valid) ? [iv.call(c, :@variable_id), iv.call(c, :@variable_value)] : nil }
-  check("#{n} is on map #{map} from Chapter #{from} until #{till}, and gone once fought", vars[1] == [102, from] && vars[2] == [102, till] &&
+  # Bastian and Magnus come after Kaito has faced Hollis (RB_CH8_STEP 1), or he'd be in two places at once
+  starts = (%w[Bastian Magnus].include?(n)) ? [157, 1] : [102, from]
+  check("#{n} is on map #{map} from Chapter #{from} until #{till}, and gone once fought", vars[1] == starts && vars[2] == [102, till] &&
         iv.call(conds[3], :@self_switch_valid) && iv.call(conds[3], :@self_switch_ch) == "A", vars.inspect)
   calls += pages.flat_map { |p| iv.call(p, :@list).map { |c| iv.call(c, :@parameters).join(" ") } }.join(" ").scan(/EarlyFaces\.fight\(:(\w+)\)/).flatten
 end

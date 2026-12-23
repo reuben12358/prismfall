@@ -522,11 +522,14 @@ events:
             - up
             - {opacity: 0}
             wait: true
-        else: ['Narration: Roman''s jaw tightens as he stares down at the red-ink schematics, closing the folder slowly.', '\pf[ROMAN,serious]Roman: I watched \PN
-            bend the rules on that bridge the second it got personal. Everyone preaches clean hands till it hurts.', '\pf[ROMAN,deadpan]Roman: If nobody else on this
-            circuit has the spine to finish the job, fine. Evacuate those blocks—and I''ll take the seat.', '\pf[ORIN,happy]Director Orin: A refreshing lack of theatrics.
-            Commander Hollis will keep the Foundry Floor clear of interruptions.', '\pf[MAGNUS,serious]Magnus: ...Hmph. Don''t mistake my silence for applause, Director.
-            Just keep my turbines standing.']
+        else:
+        - 'Narration: Roman''s jaw tightens as he stares down at the red-ink schematics, closing the folder slowly.'
+        - if: Prismfall::Tallies.roman_clean?
+          then: ['\pf[ROMAN,serious]Roman: I watched \PN play it straight all year, and lose to me anyway. Clean hands don''t finish anything.']
+          else: ['\pf[ROMAN,serious]Roman: I watched \PN bend the rules on that bridge the second it got personal. Everyone preaches clean hands till it hurts.']
+        - '\pf[ROMAN,deadpan]Roman: If nobody else on this circuit has the spine to finish the job, fine. Evacuate those blocks—and I''ll take the seat.'
+        - '\pf[ORIN,happy]Director Orin: A refreshing lack of theatrics. Commander Hollis will keep the Foundry Floor clear of interruptions.'
+        - '\pf[MAGNUS,serious]Magnus: ...Hmph. Don''t mistake my silence for applause, Director. Just keep my turbines standing.'
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
       - {script: pf_interlude_end}
@@ -606,11 +609,14 @@ events:
             - up
             - {opacity: 0}
             wait: true
-        else: ['Narration: Roman''s jaw tightens as he stares down at the red-ink schematics, closing the folder slowly.', '\pf[ROMAN,serious]Roman: I watched \PN
-            bend the rules on that bridge the second it got personal. Everyone preaches clean hands till it hurts.', '\pf[ROMAN,deadpan]Roman: If nobody else on this
-            circuit has the spine to finish the job, fine. Evacuate those blocks—and I''ll take the seat.', '\pf[ORIN,happy]Director Orin: A refreshing lack of theatrics.
-            Commander Hollis will keep the Foundry Floor clear of interruptions.', '\pf[MAGNUS,serious]Magnus: ...Hmph. Don''t mistake my silence for applause, Director.
-            Just keep my turbines standing.']
+        else:
+        - 'Narration: Roman''s jaw tightens as he stares down at the red-ink schematics, closing the folder slowly.'
+        - if: Prismfall::Tallies.roman_clean?
+          then: ['\pf[ROMAN,serious]Roman: I watched \PN play it straight all year, and lose to me anyway. Clean hands don''t finish anything.']
+          else: ['\pf[ROMAN,serious]Roman: I watched \PN bend the rules on that bridge the second it got personal. Everyone preaches clean hands till it hurts.']
+        - '\pf[ROMAN,deadpan]Roman: If nobody else on this circuit has the spine to finish the job, fine. Evacuate those blocks—and I''ll take the seat.'
+        - '\pf[ORIN,happy]Director Orin: A refreshing lack of theatrics. Commander Hollis will keep the Foundry Floor clear of interruptions.'
+        - '\pf[MAGNUS,serious]Magnus: ...Hmph. Don''t mistake my silence for applause, Director. Just keep my turbines standing.'
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
       - {script: pf_interlude_end}
@@ -672,11 +678,14 @@ events:
             - up
             - {opacity: 0}
             wait: true
-        else: ['Narration: Roman''s jaw tightens as he stares down at the red-ink schematics, closing the folder slowly.', '\pf[ROMAN,serious]Roman: I watched \PN
-            bend the rules on that bridge the second it got personal. Everyone preaches clean hands till it hurts.', '\pf[ROMAN,deadpan]Roman: If nobody else on this
-            circuit has the spine to finish the job, fine. Evacuate those blocks—and I''ll take the seat.', '\pf[ORIN,happy]Director Orin: A refreshing lack of theatrics.
-            Commander Hollis will keep the Foundry Floor clear of interruptions.', '\pf[MAGNUS,serious]Magnus: ...Hmph. Don''t mistake my silence for applause, Director.
-            Just keep my turbines standing.']
+        else:
+        - 'Narration: Roman''s jaw tightens as he stares down at the red-ink schematics, closing the folder slowly.'
+        - if: Prismfall::Tallies.roman_clean?
+          then: ['\pf[ROMAN,serious]Roman: I watched \PN play it straight all year, and lose to me anyway. Clean hands don''t finish anything.']
+          else: ['\pf[ROMAN,serious]Roman: I watched \PN bend the rules on that bridge the second it got personal. Everyone preaches clean hands till it hurts.']
+        - '\pf[ROMAN,deadpan]Roman: If nobody else on this circuit has the spine to finish the job, fine. Evacuate those blocks—and I''ll take the seat.'
+        - '\pf[ORIN,happy]Director Orin: A refreshing lack of theatrics. Commander Hollis will keep the Foundry Floor clear of interruptions.'
+        - '\pf[MAGNUS,serious]Magnus: ...Hmph. Don''t mistake my silence for applause, Director. Just keep my turbines standing.'
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
       - {script: pf_interlude_end}
@@ -738,11 +747,14 @@ events:
             - up
             - {opacity: 0}
             wait: true
-        else: ['Narration: Roman''s jaw tightens as he stares down at the red-ink schematics, closing the folder slowly.', '\pf[ROMAN,serious]Roman: I watched \PN
-            bend the rules on that bridge the second it got personal. Everyone preaches clean hands till it hurts.', '\pf[ROMAN,deadpan]Roman: If nobody else on this
-            circuit has the spine to finish the job, fine. Evacuate those blocks—and I''ll take the seat.', '\pf[ORIN,happy]Director Orin: A refreshing lack of theatrics.
-            Commander Hollis will keep the Foundry Floor clear of interruptions.', '\pf[MAGNUS,serious]Magnus: ...Hmph. Don''t mistake my silence for applause, Director.
-            Just keep my turbines standing.']
+        else:
+        - 'Narration: Roman''s jaw tightens as he stares down at the red-ink schematics, closing the folder slowly.'
+        - if: Prismfall::Tallies.roman_clean?
+          then: ['\pf[ROMAN,serious]Roman: I watched \PN play it straight all year, and lose to me anyway. Clean hands don''t finish anything.']
+          else: ['\pf[ROMAN,serious]Roman: I watched \PN bend the rules on that bridge the second it got personal. Everyone preaches clean hands till it hurts.']
+        - '\pf[ROMAN,deadpan]Roman: If nobody else on this circuit has the spine to finish the job, fine. Evacuate those blocks—and I''ll take the seat.'
+        - '\pf[ORIN,happy]Director Orin: A refreshing lack of theatrics. Commander Hollis will keep the Foundry Floor clear of interruptions.'
+        - '\pf[MAGNUS,serious]Magnus: ...Hmph. Don''t mistake my silence for applause, Director. Just keep my turbines standing.'
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
       - {script: pf_interlude_end}

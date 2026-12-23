@@ -134,9 +134,9 @@ BATTLE: Partner [:RIVAL_MILA, "Mila", 3] (Lv 86–88) vs. [:FIXER_ILANA, "Ilana"
 ```
 (Live Gym 17 Doubles battle stands: Tinkaton 87, Alcremie 88, Mawile 88, Mimikyu 89, Togekiss 89, Sylveon 91; TM21 Moonblast/Dazzling Gleam + Badge 17.)
 [portrait: CELESTINE, happy]
-[name: Celestine] Seventeen badges—and one untouched Plate left on Wyrmrest's peak.
+[name: Celestine] Seventeen badges, and one Warden left, up on Wyrmrest's peak.
 [portrait: CELESTINE, serious]
-[name: Celestine] Hurry east through the Gloamwood (`860 → 861 → 872 → 460 Wyrmrest`). The Glass Dunes war-front is about to break!
+[name: Celestine] Hurry east through the Gloamwood. The Glass Dunes war-front is about to break!
 (SET `RB_CH17_STEP = 2`, `V102 STORY_CHAPTER = 18` via `053_StoryReboot.rb` badge hook.)
 ```
 

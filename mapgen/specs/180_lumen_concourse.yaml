@@ -1221,7 +1221,7 @@ events:
         - '\pf[TESSA,serious]Tessa: The woman who tore Reid apart last night just stepped off Director Orin Vey''s relief ship.'
       - '\pf[TESSA,serious]Tessa: Say nothing out loud—half this square is cheering for him right now.'
       - 'Tessa: Nobody''s going to believe four rookies without proof that holds up in Crownhaven.'
-      - '\pf[TESSA,neutral]Tessa: Next road west leads to Duneholt—where those strange Unown rubbings point.'
+      - '\pf[TESSA,neutral]Tessa: Next road west leads to Duneholt. Somebody there has to know what a Plate''s for.'
       - 'Tessa: We keep climbing, find out why Orin''s pulling these Plates, and refuse to let him write the ending.'
       - var: [RB_CH4_STEP, 4]
       - tone: [-255, -255, -255, 0, 20]
@@ -1504,7 +1504,7 @@ events:
           - 'Cheer Captain: Minun! When the stadium goes dead quiet, you be the spark that brings the crowd back!'
           - selfswitch: [A, true]
       - ['Cheer Captain: No sweat! Five-six-seven-eight—we''ll be right here drilling the chorus!']
-      cancel: 2
+      cancel: 3
     trigger: action
     move: fixed
     graphic: {sprite: NPC 05, dir: down}
@@ -1532,7 +1532,7 @@ events:
           then:
           - selfswitch: [A, true]
       - []
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: Followers/ESPURR, dir: down}
@@ -1595,7 +1595,7 @@ events:
         - {wait: 6}
         - selfswitch: [A, true]
         - tone: [0, 0, 0, 0, 16]
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: VEX, dir: up}

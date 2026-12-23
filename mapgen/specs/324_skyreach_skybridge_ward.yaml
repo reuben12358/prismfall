@@ -279,7 +279,7 @@ events:
             - {script: 'pfm_set(:rb_octave5_done)'}
             else: ['Octave Singer (Gale): Too quick in the crosswind—catch your footing and try again.']
         - []
-        cancel: 1
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_OCTAVE_SINGER, dir: down}
@@ -385,7 +385,7 @@ events:
         - {script: 'Prismfall::EarlyFaces.gone("RB Early Zygarde")'}
         - tone: [0, 0, 0, 0, 24]
       - ['Harlan: No shame in that. We''ll be here till the humming stops.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: HARLAN, dir: down}

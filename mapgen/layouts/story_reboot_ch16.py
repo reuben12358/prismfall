@@ -166,7 +166,20 @@ def drowned_cathedral():
 
 # ---- 433: Underveil Gym — Brann's Mega Ring & the end-of-Act-IV Plates ledger ---------------------------------------
 def underveil_gym():
-    scene = [IF('$game_variables[165] == 3', [
+    act4_end = [
+        S('pfm_card(:PF_RB_ACT4_END, "END OF ACT IV", "The Mirror Underground & The Crucible")'),
+        SETV(4),
+        {'var': ['STORY_ACT', 5]},
+        {'var': ['STORY_CHAPTER', 17]},
+    ]
+    # Ruin (Claude, 2026-12-23): until now Brann gave the player who'd just taken the Dread Plate his blessing
+    ruin = [
+        P('BRANN', 'angry', "I'd made you this before I heard."),
+        N('Brann', "I don't un-make things. So take it. There's Cindervault iron in the rim. You can look at that when it gets quiet."),
+        S('pbReceiveItem(:MEGARING) if !$bag.has?(:MEGARING)'),
+        P('BRANN', 'serious', "Don't come to my forge."),
+    ] + act4_end
+    scene = [IF('$game_variables[165] == 3 && ' + RUIN, ruin), IF('$game_variables[165] == 3 && !' + RUIN, [
         N('Narration', "Warden Brann waits beside the Gym doors, turning a small, soot-warmed iron box in his scarred hands."),
         P('BRANN', 'happy', "Sixteen badges' worth of soot, frost, and bruised knuckles. Told you in Cindervault good steel doesn't crack—it tempers."),
         N('Narration', "He clicks the latch open. Inside rests a hand-beaten band of dark hearth-iron set with a luminous Key Stone."),
@@ -186,11 +199,7 @@ def underveil_gym():
         ], [
             N('Narration', "Far above the cliffs, Crownhaven's skyline stays dark—enough Plates held beyond Orin's reach to keep the Crucible cold."),
             P('BRANN', 'happy', "The Blind Road north to Gloaming is open, \\PN. Go finish it—every forge in Velmora's burning for you."),
-            S('pfm_card(:PF_RB_ACT4_END, "END OF ACT IV", "The Mirror Underground & The Crucible")'),
-            SETV(4),
-            {'var': ['STORY_ACT', 5]},
-            {'var': ['STORY_CHAPTER', 17]},
-        ]),
+        ] + act4_end),
     ])]
     return [
         ev('RB Brann (Underveil Gym)', (11, 10), page([]),

@@ -37,9 +37,9 @@ def leave(others=()):
     return [DARK, {'wait': 8}, GONE] + [S('Prismfall::EarlyFaces.gone("%s")' % o) for o in others] + [LIGHT]
 
 
-def face(name, at, sprite, d, first, until, talk, step=False):
+def face(name, at, sprite, d, first, until, talk, step=False, start=None):
     """there from chapter `first` until chapter `until` begins, and gone once fought"""
-    return ev('RB ' + name, at, page([]), page(talk, sprite, d, cond=ch(first), step=step), page([], cond=ch(until)),
+    return ev('RB ' + name, at, page([]), page(talk, sprite, d, cond=start or ch(first), step=step), page([], cond=ch(until)),
               page([], cond={'self': 'A'}))
 
 
@@ -115,7 +115,7 @@ def ironreach():
                 P('BASTIAN', 'neutral', "Steel held because the rock was standing in front of it, you lamppost."),
                 P('KAITO', 'neutral', "...They'll go on until supper. Come and find me in the pit when you've got your breath.")])
     talk += choice("Let's settle it.", 'Leave them to it.', go + leave(['RB Early Magnus']), [N('Kaito', "Wise. They'll still be here.")])
-    return [face('Early Bastian', (21, 12), 'BASTIAN', 'right', 8, 9, talk), face('Early Magnus', (23, 12), 'MAGNUS', 'left', 8, 9, talk)]
+    return [face('Early Bastian', (21, 12), 'BASTIAN', 'right', 8, 9, talk, start={'var': ['RB_CH8_STEP', 1]}), face('Early Magnus', (23, 12), 'MAGNUS', 'left', 8, 9, talk, start={'var': ['RB_CH8_STEP', 1]})]
 
 
 def sled_market():

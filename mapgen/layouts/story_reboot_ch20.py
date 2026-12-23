@@ -51,6 +51,7 @@ def ending(card, flag):
 def canon():
     tag = [IF('!pfm?(:rb_ch20_tag_done)', [
         N('Narration', "Seventeen crystalline Type Plate pillars erupt from the fractured marble, driving prismatic beams onto the dais."),
+        P('SOLIS', 'serious', "It never mattered who was hiding them. Once the core calls, every Plate in Velmora comes. All seventeen!"),
         P('SOLIS', 'serious', "All Crucible conduits hot! Containment rings locked! Initiating secondary overload—"),
         SE('PC close'), {'wait': 8},
         IF('pf_chose?(:ch15_roman_deal, :clean)', [

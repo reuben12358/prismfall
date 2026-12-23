@@ -88,7 +88,7 @@ def cindervault():
 def ashmarch():
     reid_start = FADEIN + [
         P('REID', 'sad', "Six to zero in Lumen. Didn't even scratch Ilana's lead. And Mina saw every second of it."),
-        P('REID', 'serious', "Then Roman chewed through my team on Sunbleach Flats without even switching out his opener."),
+        P('REID', 'serious', "Then Roman took my whole team apart on Sunbleach Flats. I got one of his. One."),
         P('REID', 'angry', "Everybody keeps looking past me for \\PN! 'Sit tight, Reid—\\PN will handle it!'"),
         P('REID', 'serious', "Not tonight. I clear Daro's ambush off the Ashmarch myself, and nobody calls me dead weight again."),
         {'selfswitch': ['A', True]},

@@ -3550,7 +3550,7 @@ events:
         then: ['Reid: You held the square. Kept Mina safe. And I ran down those stairs like a hero and fell flat on my face.']
         else: ['Reid: You drove her out of the vault with Rook.', 'Reid: Then she walked right into my lap, and Mina watched me fold in thirty seconds.']
       - '\pf[REID,neutral]Reid: Don''t give me the pep talk, \PN. Seriously—don''t.'
-      - 'Reid: I''ll put Mina back on the Ferrow ferry later. Then... catch up on the Brass Road, I guess.'
+      - 'Reid: Mina''s staying on with our aunt, down in the south wards. I''ll see her settled. Then... catch up on the Brass Road, I guess.'
       - '\pf[REID,sad]Reid: Go ahead outside. Someone''s been waiting by the steps.'
       - {heal: true}
       - {script: 'pfm_set(:rb_ch4_reid_bench)'}

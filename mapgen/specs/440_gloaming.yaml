@@ -968,15 +968,15 @@ events:
         - '\pf[CELESTINE,deadpan]Celestine: Ah. Now *here* is a guest who remembers to knock—even if she uses a beam to do it.'
         - '\pf[ILANA,serious]Ilana: Step away from the Pixie Plate, Celestine. Director Orin requires the outer pair before dusk.'
         - if: pf_chose?(:ch8_reids_bridge, :cover)
-          then: ['Narration: Reid vaults straight between Celestine and Ilana, Mega-band catching the moonlight on his wrist!', '\pf[REID,happy]Reid: Remember Lumen''s
-              vault, Ilana?! Six-nothing, right? I replayed every turn you took all winter!', '\pf[REID,serious]Reid: You told me standing in a doorway wasn''t enough.
-              Let''s see how you handle BOTH of us now!', '\pf[ILANA,serious]Ilana: ...You stopped rushing blindly through doorways, Reid. Show me what you built!']
+          then: ['Narration: Reid vaults straight between Celestine and Ilana, Mega-band catching the moonlight on his wrist!', '\pf[REID,happy]Reid: Remember Lumen,
+              Ilana?! Six-nothing, right? I''ve replayed every turn you took since!', '\pf[REID,serious]Reid: You told me enthusiasm wasn''t preparation. Let''s see
+              how you handle BOTH of us now!', '\pf[ILANA,serious]Ilana: ...You stopped rushing in, Reid. Good. Show me what you built!']
           else:
           - if: pf_chose?(:ch8_reids_bridge, :let_cross)
-            then: ['Narration: Reid steps out of the silver mist beside Ilana—then turns his Stoutland squarely between her and Celestine!', '\pf[ILANA,shocked]Ilana:
-                Reid?! Stand down—that is a direct order!', '\pf[REID,angry]Reid: I watched you nearly drop a cavern roof on Cragholm''s refugees, Ilana! I''m done
-                taking orders!', '\pf[REID,sad]Reid: ...I know I''ve got a lot to answer for, \PN. Save the lecture for after we beat her.', '\pf[REID,serious]Reid:
-                Right now, let''s end this together!']
+            then: ['Narration: Reid comes out of the silver mist at a run, and his Stoutland plants itself squarely between Ilana and Celestine!', '\pf[ILANA,shocked]Ilana:
+                Reid. You walked out on me in Cragholm. I thought you''d gone home.', '\pf[REID,angry]Reid: I watched you nearly drop a cavern roof on Cragholm''s
+                refugees, Ilana! I''m not going home while you''re still doing this!', '\pf[REID,sad]Reid: ...I know I''ve got a lot to answer for, \PN. Save the
+                lecture for after we beat her.', '\pf[REID,serious]Reid: Right now, let''s end this together!']
             else: ['Narration: Mila plants her boots firmly beside you, scarf snapping in the moonlit wind.', '\pf[MILA,serious]Mila: Heard Reid tore straight toward
                 Crownhaven alone—eighteen badges and wouldn''t look anyone in the eye.', '\pf[MILA,angry]Mila: Fine by me! He can brood all the way to the gates—YOU
                 and ME are taking Ilana right here!', '\pf[ILANA,neutral]Ilana: Frostwick''s stubborn streak, right to the last mile. Come on, then.']
@@ -1120,15 +1120,15 @@ events:
         - '\pf[CELESTINE,deadpan]Celestine: Ah. Now *here* is a guest who remembers to knock—even if she uses a beam to do it.'
         - '\pf[ILANA,serious]Ilana: Step away from the Pixie Plate, Celestine. Director Orin requires the outer pair before dusk.'
         - if: pf_chose?(:ch8_reids_bridge, :cover)
-          then: ['Narration: Reid vaults straight between Celestine and Ilana, Mega-band catching the moonlight on his wrist!', '\pf[REID,happy]Reid: Remember Lumen''s
-              vault, Ilana?! Six-nothing, right? I replayed every turn you took all winter!', '\pf[REID,serious]Reid: You told me standing in a doorway wasn''t enough.
-              Let''s see how you handle BOTH of us now!', '\pf[ILANA,serious]Ilana: ...You stopped rushing blindly through doorways, Reid. Show me what you built!']
+          then: ['Narration: Reid vaults straight between Celestine and Ilana, Mega-band catching the moonlight on his wrist!', '\pf[REID,happy]Reid: Remember Lumen,
+              Ilana?! Six-nothing, right? I''ve replayed every turn you took since!', '\pf[REID,serious]Reid: You told me enthusiasm wasn''t preparation. Let''s see
+              how you handle BOTH of us now!', '\pf[ILANA,serious]Ilana: ...You stopped rushing in, Reid. Good. Show me what you built!']
           else:
           - if: pf_chose?(:ch8_reids_bridge, :let_cross)
-            then: ['Narration: Reid steps out of the silver mist beside Ilana—then turns his Stoutland squarely between her and Celestine!', '\pf[ILANA,shocked]Ilana:
-                Reid?! Stand down—that is a direct order!', '\pf[REID,angry]Reid: I watched you nearly drop a cavern roof on Cragholm''s refugees, Ilana! I''m done
-                taking orders!', '\pf[REID,sad]Reid: ...I know I''ve got a lot to answer for, \PN. Save the lecture for after we beat her.', '\pf[REID,serious]Reid:
-                Right now, let''s end this together!']
+            then: ['Narration: Reid comes out of the silver mist at a run, and his Stoutland plants itself squarely between Ilana and Celestine!', '\pf[ILANA,shocked]Ilana:
+                Reid. You walked out on me in Cragholm. I thought you''d gone home.', '\pf[REID,angry]Reid: I watched you nearly drop a cavern roof on Cragholm''s
+                refugees, Ilana! I''m not going home while you''re still doing this!', '\pf[REID,sad]Reid: ...I know I''ve got a lot to answer for, \PN. Save the
+                lecture for after we beat her.', '\pf[REID,serious]Reid: Right now, let''s end this together!']
             else: ['Narration: Mila plants her boots firmly beside you, scarf snapping in the moonlit wind.', '\pf[MILA,serious]Mila: Heard Reid tore straight toward
                 Crownhaven alone—eighteen badges and wouldn''t look anyone in the eye.', '\pf[MILA,angry]Mila: Fine by me! He can brood all the way to the gates—YOU
                 and ME are taking Ilana right here!', '\pf[ILANA,neutral]Ilana: Frostwick''s stubborn streak, right to the last mile. Come on, then.']
@@ -1253,15 +1253,15 @@ events:
         - '\pf[CELESTINE,deadpan]Celestine: Ah. Now *here* is a guest who remembers to knock—even if she uses a beam to do it.'
         - '\pf[ILANA,serious]Ilana: Step away from the Pixie Plate, Celestine. Director Orin requires the outer pair before dusk.'
         - if: pf_chose?(:ch8_reids_bridge, :cover)
-          then: ['Narration: Reid vaults straight between Celestine and Ilana, Mega-band catching the moonlight on his wrist!', '\pf[REID,happy]Reid: Remember Lumen''s
-              vault, Ilana?! Six-nothing, right? I replayed every turn you took all winter!', '\pf[REID,serious]Reid: You told me standing in a doorway wasn''t enough.
-              Let''s see how you handle BOTH of us now!', '\pf[ILANA,serious]Ilana: ...You stopped rushing blindly through doorways, Reid. Show me what you built!']
+          then: ['Narration: Reid vaults straight between Celestine and Ilana, Mega-band catching the moonlight on his wrist!', '\pf[REID,happy]Reid: Remember Lumen,
+              Ilana?! Six-nothing, right? I''ve replayed every turn you took since!', '\pf[REID,serious]Reid: You told me enthusiasm wasn''t preparation. Let''s see
+              how you handle BOTH of us now!', '\pf[ILANA,serious]Ilana: ...You stopped rushing in, Reid. Good. Show me what you built!']
           else:
           - if: pf_chose?(:ch8_reids_bridge, :let_cross)
-            then: ['Narration: Reid steps out of the silver mist beside Ilana—then turns his Stoutland squarely between her and Celestine!', '\pf[ILANA,shocked]Ilana:
-                Reid?! Stand down—that is a direct order!', '\pf[REID,angry]Reid: I watched you nearly drop a cavern roof on Cragholm''s refugees, Ilana! I''m done
-                taking orders!', '\pf[REID,sad]Reid: ...I know I''ve got a lot to answer for, \PN. Save the lecture for after we beat her.', '\pf[REID,serious]Reid:
-                Right now, let''s end this together!']
+            then: ['Narration: Reid comes out of the silver mist at a run, and his Stoutland plants itself squarely between Ilana and Celestine!', '\pf[ILANA,shocked]Ilana:
+                Reid. You walked out on me in Cragholm. I thought you''d gone home.', '\pf[REID,angry]Reid: I watched you nearly drop a cavern roof on Cragholm''s
+                refugees, Ilana! I''m not going home while you''re still doing this!', '\pf[REID,sad]Reid: ...I know I''ve got a lot to answer for, \PN. Save the
+                lecture for after we beat her.', '\pf[REID,serious]Reid: Right now, let''s end this together!']
             else: ['Narration: Mila plants her boots firmly beside you, scarf snapping in the moonlit wind.', '\pf[MILA,serious]Mila: Heard Reid tore straight toward
                 Crownhaven alone—eighteen badges and wouldn''t look anyone in the eye.', '\pf[MILA,angry]Mila: Fine by me! He can brood all the way to the gates—YOU
                 and ME are taking Ilana right here!', '\pf[ILANA,neutral]Ilana: Frostwick''s stubborn streak, right to the last mile. Come on, then.']
@@ -1386,15 +1386,15 @@ events:
         - '\pf[CELESTINE,deadpan]Celestine: Ah. Now *here* is a guest who remembers to knock—even if she uses a beam to do it.'
         - '\pf[ILANA,serious]Ilana: Step away from the Pixie Plate, Celestine. Director Orin requires the outer pair before dusk.'
         - if: pf_chose?(:ch8_reids_bridge, :cover)
-          then: ['Narration: Reid vaults straight between Celestine and Ilana, Mega-band catching the moonlight on his wrist!', '\pf[REID,happy]Reid: Remember Lumen''s
-              vault, Ilana?! Six-nothing, right? I replayed every turn you took all winter!', '\pf[REID,serious]Reid: You told me standing in a doorway wasn''t enough.
-              Let''s see how you handle BOTH of us now!', '\pf[ILANA,serious]Ilana: ...You stopped rushing blindly through doorways, Reid. Show me what you built!']
+          then: ['Narration: Reid vaults straight between Celestine and Ilana, Mega-band catching the moonlight on his wrist!', '\pf[REID,happy]Reid: Remember Lumen,
+              Ilana?! Six-nothing, right? I''ve replayed every turn you took since!', '\pf[REID,serious]Reid: You told me enthusiasm wasn''t preparation. Let''s see
+              how you handle BOTH of us now!', '\pf[ILANA,serious]Ilana: ...You stopped rushing in, Reid. Good. Show me what you built!']
           else:
           - if: pf_chose?(:ch8_reids_bridge, :let_cross)
-            then: ['Narration: Reid steps out of the silver mist beside Ilana—then turns his Stoutland squarely between her and Celestine!', '\pf[ILANA,shocked]Ilana:
-                Reid?! Stand down—that is a direct order!', '\pf[REID,angry]Reid: I watched you nearly drop a cavern roof on Cragholm''s refugees, Ilana! I''m done
-                taking orders!', '\pf[REID,sad]Reid: ...I know I''ve got a lot to answer for, \PN. Save the lecture for after we beat her.', '\pf[REID,serious]Reid:
-                Right now, let''s end this together!']
+            then: ['Narration: Reid comes out of the silver mist at a run, and his Stoutland plants itself squarely between Ilana and Celestine!', '\pf[ILANA,shocked]Ilana:
+                Reid. You walked out on me in Cragholm. I thought you''d gone home.', '\pf[REID,angry]Reid: I watched you nearly drop a cavern roof on Cragholm''s
+                refugees, Ilana! I''m not going home while you''re still doing this!', '\pf[REID,sad]Reid: ...I know I''ve got a lot to answer for, \PN. Save the
+                lecture for after we beat her.', '\pf[REID,serious]Reid: Right now, let''s end this together!']
             else: ['Narration: Mila plants her boots firmly beside you, scarf snapping in the moonlit wind.', '\pf[MILA,serious]Mila: Heard Reid tore straight toward
                 Crownhaven alone—eighteen badges and wouldn''t look anyone in the eye.', '\pf[MILA,angry]Mila: Fine by me! He can brood all the way to the gates—YOU
                 and ME are taking Ilana right here!', '\pf[ILANA,neutral]Ilana: Frostwick''s stubborn streak, right to the last mile. Come on, then.']
@@ -1519,15 +1519,15 @@ events:
         - '\pf[CELESTINE,deadpan]Celestine: Ah. Now *here* is a guest who remembers to knock—even if she uses a beam to do it.'
         - '\pf[ILANA,serious]Ilana: Step away from the Pixie Plate, Celestine. Director Orin requires the outer pair before dusk.'
         - if: pf_chose?(:ch8_reids_bridge, :cover)
-          then: ['Narration: Reid vaults straight between Celestine and Ilana, Mega-band catching the moonlight on his wrist!', '\pf[REID,happy]Reid: Remember Lumen''s
-              vault, Ilana?! Six-nothing, right? I replayed every turn you took all winter!', '\pf[REID,serious]Reid: You told me standing in a doorway wasn''t enough.
-              Let''s see how you handle BOTH of us now!', '\pf[ILANA,serious]Ilana: ...You stopped rushing blindly through doorways, Reid. Show me what you built!']
+          then: ['Narration: Reid vaults straight between Celestine and Ilana, Mega-band catching the moonlight on his wrist!', '\pf[REID,happy]Reid: Remember Lumen,
+              Ilana?! Six-nothing, right? I''ve replayed every turn you took since!', '\pf[REID,serious]Reid: You told me enthusiasm wasn''t preparation. Let''s see
+              how you handle BOTH of us now!', '\pf[ILANA,serious]Ilana: ...You stopped rushing in, Reid. Good. Show me what you built!']
           else:
           - if: pf_chose?(:ch8_reids_bridge, :let_cross)
-            then: ['Narration: Reid steps out of the silver mist beside Ilana—then turns his Stoutland squarely between her and Celestine!', '\pf[ILANA,shocked]Ilana:
-                Reid?! Stand down—that is a direct order!', '\pf[REID,angry]Reid: I watched you nearly drop a cavern roof on Cragholm''s refugees, Ilana! I''m done
-                taking orders!', '\pf[REID,sad]Reid: ...I know I''ve got a lot to answer for, \PN. Save the lecture for after we beat her.', '\pf[REID,serious]Reid:
-                Right now, let''s end this together!']
+            then: ['Narration: Reid comes out of the silver mist at a run, and his Stoutland plants itself squarely between Ilana and Celestine!', '\pf[ILANA,shocked]Ilana:
+                Reid. You walked out on me in Cragholm. I thought you''d gone home.', '\pf[REID,angry]Reid: I watched you nearly drop a cavern roof on Cragholm''s
+                refugees, Ilana! I''m not going home while you''re still doing this!', '\pf[REID,sad]Reid: ...I know I''ve got a lot to answer for, \PN. Save the
+                lecture for after we beat her.', '\pf[REID,serious]Reid: Right now, let''s end this together!']
             else: ['Narration: Mila plants her boots firmly beside you, scarf snapping in the moonlit wind.', '\pf[MILA,serious]Mila: Heard Reid tore straight toward
                 Crownhaven alone—eighteen badges and wouldn''t look anyone in the eye.', '\pf[MILA,angry]Mila: Fine by me! He can brood all the way to the gates—YOU
                 and ME are taking Ilana right here!', '\pf[ILANA,neutral]Ilana: Frostwick''s stubborn streak, right to the last mile. Come on, then.']
@@ -1596,7 +1596,7 @@ events:
         then:
         - {script: 'pfm_set(:rb_ruin_ilana_done)'}
         - '\pf[ILANA,sad]Ilana: ...Not even a hesitation. Gods help whatever''s left at Wyrmrest...'
-        - 'Narration: Ilana falls. You walk back to the Great Tree and tear the Pixie Plate from beneath its roots.'
+        - 'Narration: Ilana falls. In the case behind her is every Plate the Directorate had left. You walk back to the Great Tree and take the Pixie Plate as well.'
     trigger: touch
     move: fixed
     cond:
@@ -1624,7 +1624,7 @@ events:
         then:
         - {script: 'pfm_set(:rb_ruin_ilana_done)'}
         - '\pf[ILANA,sad]Ilana: ...Not even a hesitation. Gods help whatever''s left at Wyrmrest...'
-        - 'Narration: Ilana falls. You walk back to the Great Tree and tear the Pixie Plate from beneath its roots.'
+        - 'Narration: Ilana falls. In the case behind her is every Plate the Directorate had left. You walk back to the Great Tree and take the Pixie Plate as well.'
     trigger: touch
     move: fixed
     cond:
@@ -1652,7 +1652,7 @@ events:
         then:
         - {script: 'pfm_set(:rb_ruin_ilana_done)'}
         - '\pf[ILANA,sad]Ilana: ...Not even a hesitation. Gods help whatever''s left at Wyrmrest...'
-        - 'Narration: Ilana falls. You walk back to the Great Tree and tear the Pixie Plate from beneath its roots.'
+        - 'Narration: Ilana falls. In the case behind her is every Plate the Directorate had left. You walk back to the Great Tree and take the Pixie Plate as well.'
     trigger: touch
     move: fixed
     cond:
@@ -1895,4 +1895,58 @@ events:
     cond:
       var: [STORY_CHAPTER, 17]
   story: errands
+- type: event
+  name: RB Tamsin (Gloaming)
+  at: [28, 19]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::Tallies.ruin?
+      then:
+      - selfswitch: [D, true]
+      else:
+      - selfswitch: [A, true]
+    trigger: parallel
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 17]
+    through: true
+  - commands:
+    - if: $game_self_switches[[$game_map.map_id, @event_id, "B"]]
+      then: ['\pf[TAMSIN,deadpan]Tamsin: I''m going to go and stand by the tree now.']
+      else:
+      - '\pf[TAMSIN,panic]Tamsin: Sorry! Hello. Sorry. I''m not following you. I''m visiting. Celestine said I could.'
+      - if: pf_chose?(:ch2_moths, :them)
+        then: ['Tamsin: I found out it was you. With the cages.', '\pf[TAMSIN,happy]Tamsin: There''s one that comes to the window. It''s got a bent wing. It''s ever
+            so rude. I thought you''d like to know about the rude one.', '\pf[TAMSIN,sad]Tamsin: There''s a wood past Dyers'' Ford that''s gone quiet. No moths at
+            all. I think that''s where one of the other carts had been.']
+        else:
+        - if: pf_chose?(:ch2_moths, :proof)
+          then: ['Tamsin: Tessa showed me her map. Four other woods. We got every one of them open, because you waited.', '\pf[TAMSIN,sad]Tamsin: Five of ours never
+              went back up in the trees. They sit on the shrine steps. I take them their tea.', 'Tamsin: You should know about the five. That''s all. Sorry.']
+          else:
+          - if: pf_chose?(:ch2_moths, :tamsin)
+            then: ['Tamsin: You could have just done it yourself. The cages. You came and got me.', '\pf[TAMSIN,neutral]Tamsin: Nobody''s ever come and got me.',
+              '\pf[TAMSIN,sad]Tamsin: They came to me first, after that. I think it was because I''d said it was mine. I''d still rather you''d told me. Sorry. I''ve
+                thought about it, and I would.']
+            else: ['Tamsin: She says there''s a moth here that only comes out when nobody''s sorry. I''ve been here since Tuesday.']
+      - selfswitch: [B, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: TAMSIN, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 17]
+      self: A
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: D}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 19]
+  story: who_you_become
 raw: data/raw/440.npy

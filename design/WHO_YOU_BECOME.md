@@ -1,4 +1,6 @@
-# Who you've become by Chapter 12 (Claude, 2026-12-23). A DRAFT, nothing built.
+# Who you've become by Chapter 12 (Claude, 2026-12-23)
+
+**Built the same day** ("fix these first then and then lets start to think about endings"). What changed is at the end, under "Fixed".
 
 Reuben, 2026-12-23: "you tell me what are the possible routes the player character is supposed to psychologically go down based on the
 decisions made by them in acts 1-2-3 until the point of no return / and then we can start building the endings based on that" / "review
@@ -21,7 +23,7 @@ the one who put the lights out. So the question under Acts I to III is: **once n
 Ruin isn't a fourth kind of person. It can happen to any of the three, and each has its own excuse: "after all I've done for them", "I'd
 use it better than they would", "nobody tells me what to do".
 
-## The decisions, one at a time
+## The decisions, one at a time (as they were that morning)
 | Decision | Really asking | Verdict |
 |---|---|---|
 | Ch1 the Tide Stone survey | do you trust the people in charge? | **Good.** Fair both ways, Tessa brings it up |
@@ -35,7 +37,7 @@ use it better than they would", "nobody tells me what to do".
 | Ch12 the throne | | **Asks you nothing** unless you're on Ruin. It's pull Harlan clear, or a game over |
 | Vex's five offers | what's one more? | **The best-built thing in the three Acts.** Small, tempting, and you meet the person it hurt |
 
-## What's wrong overall
+## What was wrong overall
 1. **The Plate count punishes kindness.** Eight Plates lost by the end of Act IV is a game over (Core 052, Ch16). Dockers, square, strike, honest
    about Reid, gates, Frostwick is eight. Handing Orin's people everything they ask for and always picking the Plate is seven, and you live.
    Of every combination, 72% of those that choose people all three times end in that game over, and 17% of those that never do
@@ -54,3 +56,21 @@ use it better than they would", "nobody tells me what to do".
 - **Ch12:** the throne asks everybody. Harlan's down, the Plate's loose and Zygarde's in pieces. You can only reach one. That's the moment you find out which of the three you are.
 - **Every decision** gets brought up at least twice later, once by somebody who thinks you were wrong.
 - **The Plate count** stops being a straight punishment for helping people.
+
+## Fixed (2026-12-23)
+`mapgen/layouts/story_zzz_who_you_become.py`, Core 085 and 052. Test: `run_who_you_become.rb` plays every answer of every scene on the built maps. Seen in
+the real engine with `RB_WYB=1|2|3`.
+
+| Was wrong | Now |
+|---|---|
+| Kindness ended the game | When Orin tries the Crucible early (Ch16), whoever you stood with turns out: Nadir's dockers, Verdance's market, Frostwick. The game over is only for the player **nobody comes for** who has also lost seven Plates. It was 42% of all combinations and most of them were kind players; it's 2.6%, and none who chose people twice |
+| The throne asked nothing | Harlan, the Mind Plate or Zygarde. You can only reach one. All three live; what it costs them is with them until Chapter 19 |
+| People or the Plate, three times | Verdance has a third answer: "It's your town, Juno. You call it." |
+| Mirefen's right answer | Those barges came for Lumen's lamps. Reid says so in Chapter 8, and Rook in Chapter 15 |
+| The vault cost nothing | Perrin's oven was under that arch |
+| No decision about a Pokémon | The moths in the cages (Ch2, yours now), Kyogre after the fight (Ch10), Zygarde (Ch12) |
+| Nobody brings it up | Everybody does: Hollis, Perrin, Reid, Rook, a skipper, Anja, Bastian, Mila's gran, Tamsin, Ilsa. Five of those are Gym Leaders who used to vanish after their own chapter |
+| The third belief hardly existed (28 / 52 / 6, 14% dead level) | 35 / 36 / 29 over every history, and a tie always goes to what you did at the throne |
+
+Left alone: covering for Reid still saves Frostwick in Chapter 10. It already costs you Tessa, in the same chapter. Chapters 3, 5, 7 and 11 still have no
+decision of their own.

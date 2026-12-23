@@ -790,7 +790,7 @@ events:
           branches:
           - - {script: 'pf_event_gift(:RB_GULLCRY_WATTREL)'}
           - []
-          cancel: 1
+          cancel: 2
         - {script: 'pfm_set(:sq15_cliff_nest_done)'}
         else:
         - move:
@@ -904,7 +904,7 @@ events:
         - {script: 'Prismfall::EarlyFaces.gone("RB Early Salamence")'}
         - tone: [0, 0, 0, 0, 24]
       - ['Dragon Rider: Good. That''s the first thing I''d teach you.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: SIGRUN, dir: left}

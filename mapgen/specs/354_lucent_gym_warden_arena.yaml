@@ -126,14 +126,12 @@ events:
 
           pfm_glow(40, 50, 80, 14, 10)'}
       - {script: 'pbReceiveItem(:TM29)'}
-      - '\pf[ILSA,serious,,RB Ilsa]Ilsa: Now hurry to the Palace of Glass. Champion Harlan arrived ten minutes ago...'
-      - 'Ilsa: ...and Director Orin Vey walked right behind him without an escort.'
+      - '\pf[ILSA,serious,,RB Ilsa]Ilsa: Now hurry to the Palace of Glass. I''ll tell you why outside.'
       - selfswitch: [A, true]
   - trigger: action
     move: fixed
     graphic: {sprite: ILSA, dir: down}
-    commands: ['\pf[ILSA,serious,,RB Ilsa]Ilsa: Now hurry to the Palace of Glass. Champion Harlan arrived ten minutes ago...', 'Ilsa: ...and Director Orin Vey walked
-        right behind him without an escort.']
+    commands: ['\pf[ILSA,serious,,RB Ilsa]Ilsa: Now hurry to the Palace of Glass. I''ll tell you why outside.']
     cond: {self: A}
   story: reboot_gyms
 fog: {name: prismfall_glass, opacity: 20, blend: 1, zoom: 150, sx: 1, sy: 0}

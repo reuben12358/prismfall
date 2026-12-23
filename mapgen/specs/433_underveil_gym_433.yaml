@@ -188,7 +188,17 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - if: $game_variables[165] == 3
+    - if: $game_variables[165] == 3 && Prismfall::Tallies.ruin?
+      then:
+      - '\pf[BRANN,angry]Brann: I''d made you this before I heard.'
+      - 'Brann: I don''t un-make things. So take it. There''s Cindervault iron in the rim. You can look at that when it gets quiet.'
+      - {script: 'pbReceiveItem(:MEGARING) if !$bag.has?(:MEGARING)'}
+      - '\pf[BRANN,serious]Brann: Don''t come to my forge.'
+      - {script: 'pfm_card(:PF_RB_ACT4_END, "END OF ACT IV", "The Mirror Underground & The Crucible")'}
+      - var: [RB_CH16_STEP, 4]
+      - var: [STORY_ACT, 5]
+      - var: [STORY_CHAPTER, 17]
+    - if: $game_variables[165] == 3 && !Prismfall::Tallies.ruin?
       then:
       - 'Narration: Warden Brann waits beside the Gym doors, turning a small, soot-warmed iron box in his scarred hands.'
       - '\pf[BRANN,happy]Brann: Sixteen badges'' worth of soot, frost, and bruised knuckles. Told you in Cindervault good steel doesn''t crack—it tempers.'
@@ -201,15 +211,52 @@ events:
       - '\pf[BRANN,serious]Brann: Crownhaven''s clock is running thin. Use that bond well—Act Five won''t wait for anyone to catch their breath.'
       - if: Prismfall::Tallies.ignition?
         then:
-        - 'Narration: Every lantern along Underveil''s stone ceiling flickers dead at once.'
+        - tone: [-130, -130, -110, 0, 10]
         - {se: Anim/HyperBeam}
-        - {wait: 20}
-        - 'Narration: Through the high cavern fissures, a blinding pillar of white-gold energy tears skyward above Crownhaven!'
-        - 'Narration: Eight stolen Plates lock into place inside Orin''s Crucible ahead of schedule—igniting before you ever reach Gloaming.'
+        - {wait: 24}
+        - '\pf[BRANN,shocked]Brann: The Crucible. He''s lighting it. He''s not even waiting for the Festival!'
+        - '\pf[BRANN,panic]Brann: I asked Maren. I sent to Verdance, and Frostwick, and everybody else I could think of.'
+        - '\pf[BRANN,sad]Brann: ...Nobody''s coming, \PN. I don''t know what to tell you. Nobody''s coming.'
         - '\pf[BRANN,shocked]Brann: ...No. Too many Plates slipped through our hands. The Crucible''s already firing—we ran out of time!'
         - {script: 'Prismfall.game_over(:GO_RB_CRUCIBLE_EARLY)'}
         else:
-        - 'Narration: Far above the cliffs, Crownhaven''s skyline stays dark—enough Plates held beyond Orin''s reach to keep the Crucible cold.'
+        - if: Prismfall::Tallies.held_down?
+          then:
+          - tone: [-130, -130, -110, 0, 10]
+          - {se: Anim/HyperBeam}
+          - {wait: 24}
+          - '\pf[BRANN,shocked]Brann: The Crucible. He''s lighting it. He hasn''t got all of them yet, and he''s lighting it anyway!'
+          - if: Prismfall::Tallies.turned_out?(:nadir)
+            then:
+            - {se: Door slide}
+            - move:
+                who: RB Maren (Underveil Gym)
+                route:
+                - {opacity: 255}
+                wait: true
+            - {wait: 12}
+            - '\pf[MAREN,neutral]Maren: Sit down, big man. It won''t catch.'
+            - 'Maren: It wants feeding, that thing, and everything it eats goes up on barges. Every one between here and the top''s got a chain through it. My lot,
+              and some who aren''t my lot. It''ll starve.'
+          - if: Prismfall::Tallies.turned_out?(:verdance)
+            then:
+            - {se: Phone}
+            - {wait: 10}
+            - '\pf[JUNO,happy]Juno: \PN! Can you hear me? It''s loud! It''s everybody! There''s a coal train for him, and the whole market''s sat down on the rail
+              line!'
+            - 'Juno: Perrin''s emptied the oven! He says nobody''s stopping a train hungry!'
+          - if: Prismfall::Tallies.turned_out?(:frostwick)
+            then:
+            - {se: Phone}
+            - {wait: 10}
+            - 'Mila''s Grandmother: It''s Mila''s gran. He sent up to Frostwick for our firewood.'
+            - 'Mila''s Grandmother: So we''ve tipped it down the mountain and put the stoves out. It''s perishing, so hurry up.'
+          - tone: [0, 0, 0, 0, 24]
+          - {wait: 24}
+          - '\pf[BRANN,shocked]Brann: ...It''s gone out.'
+          - '\pf[BRANN,happy]Brann: Nobody told them to do that. I didn''t tell them to do that.'
+          - 'Brann: That was you, \PN. Not today. A good while back.'
+          else: ['Narration: Far above the cliffs, Crownhaven''s skyline stays dark—enough Plates held beyond Orin''s reach to keep the Crucible cold.']
         - '\pf[BRANN,happy]Brann: The Blind Road north to Gloaming is open, \PN. Go finish it—every forge in Velmora''s burning for you.'
         - {script: 'pfm_card(:PF_RB_ACT4_END, "END OF ACT IV", "The Mirror Underground & The Crucible")'}
         - var: [RB_CH16_STEP, 4]
@@ -249,19 +296,46 @@ events:
           wait: true
       - {wait: 10}
       - '\pf[NYX,neutral,,RB Nyx]Nyx: Paid in full.'
-      - '\pf[NYX,serious,,RB Nyx]Nyx: Badge Sixteen. Don''t leave yet.'
+      - if: Prismfall::Tallies.ruin?
+        then: ['\pf[NYX,serious,,RB Nyx]Nyx: Badge Sixteen. Everybody down here''s done something. I''ve never had one stand there and not be sorry.']
+        else: ['\pf[NYX,serious,,RB Nyx]Nyx: Badge Sixteen. Don''t leave yet.']
       - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_NYX))'}
       - \PN received the VEIL BADGE.
       - {script: 'pbReceiveItem(:TM79)'}
       - {wait: 12}
       - {script: pfm_fade_in(12)}
-      - '\pf[NYX,serious,,RB Nyx]Nyx: Brann came down from Cindervault this morning. He''s been waiting for you.'
+      - if: Prismfall::Tallies.ruin?
+        then: ['\pf[NYX,neutral,,RB Nyx]Nyx: Brann''s outside. He carried it all the way down before he heard.']
+        else: ['\pf[NYX,serious,,RB Nyx]Nyx: Brann came down from Cindervault this morning. He''s been waiting for you.']
       - selfswitch: [A, true]
   - trigger: action
     move: fixed
     graphic: {sprite: NYX, dir: down}
-    commands: ['\pf[NYX,serious,,RB Nyx]Nyx: Brann came down from Cindervault this morning. He''s been waiting for you.']
+    commands:
+    - if: Prismfall::Tallies.ruin?
+      then: ['\pf[NYX,neutral,,RB Nyx]Nyx: Brann''s outside. He carried it all the way down before he heard.']
+      else: ['\pf[NYX,serious,,RB Nyx]Nyx: Brann came down from Cindervault this morning. He''s been waiting for you.']
     cond: {self: A}
   story: reboot_gyms45
+- type: event
+  name: RB Maren (Underveil Gym)
+  at: [13, 12]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: MAREN, dir: left, opacity: 0}
+    cond:
+      var: [RB_CH16_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH16_STEP, 4]
+  story: who_you_become
 raw: data/raw/433.npy
 fog: {name: prismfall_cave, opacity: 24, blend: 0, zoom: 150, sx: 1, sy: 0}

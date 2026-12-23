@@ -998,7 +998,7 @@ events:
     - if: '!pfm?(:octave_1_done)'
       then:
       - 'Wren: Shh—hear how calm she is? People think Mimikyu only rattle when nobody''s looking.'
-      - 'Wren: I''m Wren—first voice of the Travelling Octave. Eight specialists, eight kingdoms, one harmony.'
+      - 'Wren: I''m Wren—first voice of the Travelling Octave. Eight specialists, seven kingdoms, one harmony.'
       - 'Wren: You''ve got a good ear for a rookie. I''ll bank a Leaf Stone on your Octave tally right now.'
       - 'Wren: Meet my seven peers across Velmora—in Antumbra, our sixth voice will entrust you with an Eevee!'
       - {script: 'Prismfall::Reboot.octave_bank(1, :LEAFSTONE)'}

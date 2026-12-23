@@ -108,6 +108,7 @@ module Prismfall
               "Quent", "Thistle (raid)", "Cowl 1", "Councillor Sallow", "Cowl 2", "Service lift", "The Tenth Year Gala"],
       193 => ["Rook"],
       952 => ["Larch (3 a.m.)", "Cradle", "Mourner", "The Shatter"],
+      488 => ["Gallery Curator"],       # the old Festival's eighteen Plates (story_zzz_who_you_become.py stands a new one there)
       # Act II — Chapter 5 (story/54_REBOOT_SCRIPT_CH5.md, mapgen/layouts/story_reboot_ch5.py)
       624 => ["Into the Ossuary", "Sahar (companion)", "Unown in the wall 1", "Unown in the wall 2",
               "Unown in the wall 3", "Unown in the wall 4"],
@@ -334,7 +335,7 @@ module Prismfall
       # Acts IV-V choice game overs
       :GO_RB_CRUCIBLE_EARLY => {
         :title   => "Premature Crucible Ignition",
-        :epitaph => "Eight Type Plates reached Crownhaven before you crossed into Gloaming. The Bound Jewel fired early, sealing Velmora under motionless light."
+        :epitaph => "Too many Type Plates reached Crownhaven before you crossed into Gloaming. The Bound Jewel fired early, sealing Velmora under motionless light."
       },
       :GO_RB_WARFRONT => {
         :title   => "Warfront Collapse",

@@ -454,12 +454,12 @@ events:
         branches:
         - - if: Prismfall::Reboot.wild_pair([[:SYLVEON, 86, 0]], :FAIRY_TALE)
             then:
-            - 'Octave Singer (Ribbon): A flawless final tempo! Not a single note dropped across all eight kingdoms.'
+            - 'Octave Singer (Ribbon): A flawless final tempo! Not a single note dropped across all seven kingdoms.'
             - 'Octave Singer (Ribbon): Hold that song close. After the Festival, the Crownhaven Gauntlet will open for you.'
             - {script: 'pfm_set(:rb_octave8_done)'}
             else: ['Octave Singer (Ribbon): The ribbons slipped this time. Catch your breath under the trees and try again.']
         - []
-        cancel: 1
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_OCTAVE_SINGER, dir: down}
@@ -482,7 +482,7 @@ events:
           then:
           - selfswitch: [A, true]
       - []
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: Followers/URSALUNA, dir: down}

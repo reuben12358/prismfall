@@ -117,18 +117,25 @@ events:
       then:
       - {script: 'pbSEPlay("GUI storage put down", 60, 150) rescue nil'}
       - '\pf[MAGNUS,neutral,,RB Magnus]Magnus: Within tolerance. Yours, not mine.'
-      - '\pf[MAGNUS,serious,,RB Magnus]Magnus: Badge Fifteen. Steel that held under pressure.'
+      - if: Prismfall::Tallies.ruin?
+        then: ['\pf[MAGNUS,serious,,RB Magnus]Magnus: Badge Fifteen. You broke my steel fair.']
+        else: ['\pf[MAGNUS,serious,,RB Magnus]Magnus: Badge Fifteen. Steel that held under pressure.']
       - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_MAGNUS))'}
       - \PN received the TOLERANCE BADGE.
       - {script: 'pbReceiveItem(:TM91)'}
       - 'Magnus: The bathysphere works will fit you for a diving suit.'
       - 'Magnus: The canals here go down further than people think. Most things do.'
-      - '\pf[MAGNUS,serious,,RB Magnus]Magnus: The Hanging Stair down to Underveil is open to you, \PN.'
+      - if: Prismfall::Tallies.ruin?
+        then: ['\pf[MAGNUS,deadpan,,RB Magnus]Magnus: I''ve built worse things than you. I always knew how to turn them off.']
+        else: ['\pf[MAGNUS,serious,,RB Magnus]Magnus: The Hanging Stair down to Underveil is open to you, \PN.']
       - selfswitch: [A, true]
   - trigger: action
     move: fixed
     graphic: {sprite: MAGNUS, dir: down}
-    commands: ['\pf[MAGNUS,serious,,RB Magnus]Magnus: The Hanging Stair down to Underveil is open to you, \PN.']
+    commands:
+    - if: Prismfall::Tallies.ruin?
+      then: ['\pf[MAGNUS,deadpan,,RB Magnus]Magnus: I''ve built worse things than you. I always knew how to turn them off.']
+      else: ['\pf[MAGNUS,serious,,RB Magnus]Magnus: The Hanging Stair down to Underveil is open to you, \PN.']
     cond: {self: A}
   story: reboot_gyms45
 raw: data/raw/413.npy
