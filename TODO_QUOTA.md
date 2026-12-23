@@ -22,7 +22,11 @@
   and Daro's Ruin fights, the crew beside you, guardians.
 - [x] **The decisions of Acts I to III** (Reuben, 2026-12-23: "fix these first"; `design/WHO_YOU_BECOME.md`): six problems, forty contradictions
   (`story_zzz_who_you_become.py`, Core 085, 052, 086; `run_who_you_become.rb`, `back_button.py`). **(Gemini)** the lines and the throne's staging (REVIEW 36).
-- [ ] **Chapters 3, 5, 7 and 11 have no decision of their own,** only Vex's. Worth one each, if Reuben agrees.
+- [x] **Chapters 13 to 18 staged** (2026-12-23): no narration boxes before Chapter 19, both routes. **(Gemini)** the lines, and what to draw (REVIEW 38). Chapters 19 and 20
+  wait for the endings.
+- [x] **Every new-story scene played down every answer** (`tools/harness/run_every_scene.rb`, a check) and filmed (`rb_ch1/120_EveryScene.rb`).
+- [x] **Chapter 11's own decision:** Mila's broadcast (`:ch11_broadcast`). **(Gemini)** the lines (REVIEW 38).
+- [ ] **Chapters 3, 5 and 7 have no decision of their own,** only Vex's. They're Reid's, Solis's and Brann's chapters; they may not need one.
 - [ ] **How it could end** (Reuben, 2026-12-23; `design/ENDINGS_PITCH.md`, and a Claude Doc he can comment on). Pitched, **waiting for his answer.** It replaces
   `design/ENDINGS_WRITTEN.md`. If yes: the Full House's night (a clock, sending people, borrowed Pokémon in a fight), Page Four, the walk, Ruin's grass; **(Gemini)** the scenes and the old white Pokémon.
 - [ ] **The three routes** (Reuben, 2026-12-23; `design/ROUTES.md`, a draft; what it rests on: `design/CHOICE_STUDY.md`,

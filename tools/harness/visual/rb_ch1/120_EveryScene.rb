@@ -157,6 +157,20 @@ class << DemoRun
     return nil
   end
 
+  # step towards a touch strip until something happens, and no further (a door that puts you back outside would be
+  # walked into for ever by w_to)
+  def es_walk_into(ev)
+    6.times do
+      dx, dy = ev.x - $game_player.x, ev.y - $game_player.y
+      break if dx.zero? && dy.zero?
+      d = dy.abs >= dx.abs ? (dy > 0 ? 2 : 8) : (dx > 0 ? 6 : 4)
+      $game_player.move_generic(d)
+      w_run(60, 2) { $game_system.map_interpreter.running? || !$game_player.moving? }
+      w_run(8, 4) { $game_system.map_interpreter.running? }
+      return if $game_system.map_interpreter.running? || $game_temp.message_window_showing
+    end
+  end
+
   def w_rb23
     ruin = ENV["RB_SCENES"] == "ruin"
     only = ENV["RB_SCENES_ONLY"].to_s.split(",")
@@ -200,7 +214,7 @@ class << DemoRun
           Act1.snap("#{id}_before")
           Act1.filming = true
           if Act1.lines.to_i == n && !w_busy?
-            ev.trigger == 0 ? w_do(who, :use, 60000) : w_to(ev.x, ev.y, "scene #{id}")
+            ev.trigger == 0 ? w_do(who, :use, 60000) : es_walk_into(ev)
           end
         end
         quiet = 0
