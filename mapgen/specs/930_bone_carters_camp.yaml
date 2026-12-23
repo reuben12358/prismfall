@@ -324,22 +324,377 @@ events:
         - - 'Caravan-mother: Hah—now that''s good sense! Grab a rail, keep your head low, and hang on when we hit the ridge!'
           - {se: Door enter}
           - tone: [-255, -255, -255, 0, 18]
-          - {wait: 18}
+          - {wait: 20}
+          - move:
+              who: RB Bone-Carters White Banner
+              route:
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: RB Caravan-mother (road)
+              route:
+              - {opacity: 255}
+              - {speed: 2}
+              wait: false
+          - move:
+              who: RB Sled mule 1 (road)
+              route:
+              - {opacity: 255}
+              - {speed: 2}
+              wait: false
+          - move:
+              who: RB Sled 1 (road)
+              route:
+              - {opacity: 255}
+              - {speed: 2}
+              wait: false
+          - move:
+              who: RB Isenmar boy (road)
+              route:
+              - {opacity: 255}
+              - {speed: 2}
+              wait: false
+          - move:
+              who: RB Sled mule 2 (road)
+              route:
+              - {opacity: 255}
+              - {speed: 2}
+              wait: false
+          - move:
+              who: RB Sled 2 (road)
+              route:
+              - {opacity: 255}
+              - {speed: 2}
+              wait: false
+          - move:
+              who: RB Ashkaar boy (road)
+              route:
+              - {opacity: 255}
+              - {speed: 2}
+              wait: false
+          - move:
+              who: RB Sled mule 3 (road)
+              route:
+              - {opacity: 255}
+              - {speed: 2}
+              wait: false
+          - move:
+              who: RB Sled 3 (road)
+              route:
+              - {opacity: 255}
+              - {speed: 2}
+              wait: false
+          - transfer: {map: 930, x: 10, y: 17, dir: left}
+          - {se: Strength push}
           - tone: [0, 0, 0, 0, 18]
           - {wait: 18}
-          - 'Narration: Halfway across the shell-pocked dunes, heat-haze splits open around a charging Ashkaar outrider!'
+          - move:
+              who: RB Caravan-mother (road)
+              route: [left 2]
+              wait: false
+          - move:
+              who: RB Sled mule 1 (road)
+              route: [left 2]
+              wait: false
+          - move:
+              who: RB Sled 1 (road)
+              route: [left 2]
+              wait: false
+          - move:
+              who: RB Isenmar boy (road)
+              route: [left 2]
+              wait: false
+          - move:
+              who: RB Sled mule 2 (road)
+              route: [left 2]
+              wait: false
+          - move:
+              who: RB Sled 2 (road)
+              route: [left 2]
+              wait: false
+          - move:
+              who: RB Ashkaar boy (road)
+              route: [left 2]
+              wait: false
+          - move:
+              who: RB Sled mule 3 (road)
+              route: [left 2]
+              wait: false
+          - move:
+              who: RB Sled 3 (road)
+              route: [left 2]
+              wait: false
+          - move:
+              who: player
+              route:
+              - {speed: 2}
+              - left 2
+              - {speed: 3}
+              wait: true
+          - {waitmove: true}
+          - {se: Strength push}
+          - {wait: 10}
+          - tone: [70, 34, -20, 0, 8]
+          - {se: Anim/Wind1}
+          - {se: Cries/HOUNDOOM}
+          - move:
+              who: RB Houndoom (road)
+              route:
+              - {speed: 5}
+              - {opacity: 110}
+              - right
+              - {opacity: 255}
+              - right 2
+              wait: false
+          - move:
+              who: RB Camerupt (road)
+              route:
+              - {speed: 4}
+              - {opacity: 110}
+              - right
+              - {opacity: 255}
+              - right
+              wait: false
+          - move:
+              who: RB Sled-Raider (road)
+              route:
+              - {speed: 4}
+              - {opacity: 110}
+              - right
+              - {opacity: 255}
+              - right 3
+              wait: true
+          - move:
+              who: RB Sled mule 1 (road)
+              route:
+              - jump: [0, 0]
+              wait: false
+          - move:
+              who: RB Sled mule 2 (road)
+              route:
+              - jump: [0, 0]
+              wait: false
+          - move:
+              who: RB Sled mule 3 (road)
+              route:
+              - jump: [0, 0]
+              wait: false
+          - {waitmove: true}
+          - tone: [0, 0, 0, 0, 12]
+          - {wait: 8}
           - 'Ashkaar Sled-Raider: Halt those runners! Everything crossing the Dry Tide pays toll to the Ember Host!'
+          - move:
+              who: RB Ashkaar boy (road)
+              route:
+              - turn_down
+              - jump: [0, 0]
+              wait: true
           - 'Caravan-mother: Try reading the white cross on the tarp, genius—half the boys on sled two are *yours*!'
+          - move:
+              who: RB Sled-Raider (road)
+              route: [right]
+              wait: true
+          - {se: Cries/CAMERUPT}
           - 'Ashkaar Sled-Raider: Save the speeches, carter! Drop the crates or watch your wheels burn!'
+          - move:
+              who: RB Caravan-mother (road)
+              route:
+              - {speed: 3}
+              - up
+              - turn_left
+              wait: true
+          - move:
+              who: player
+              route: [left 2]
+              wait: true
+          - {wait: 6}
           - if: setBattleRule("field", :DESERT); TrainerBattle.start(:ASHKAAR_SOLDIER_M, "Sled-Raider")
             then:
             - 'Ashkaar Sled-Raider: Gah—fine! Pull back! Tell the quartermaster those carters hired a monster!'
+            - move:
+                who: RB Camerupt (road)
+                route:
+                - {speed: 4}
+                - left 2
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Houndoom (road)
+                route:
+                - {speed: 5}
+                - left 3
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Sled-Raider (road)
+                route:
+                - {speed: 4}
+                - left 5
+                - {opacity: 0}
+                wait: true
+            - {waitmove: true}
+            - move:
+                who: RB Ashkaar boy (road)
+                route: [turn_left]
+                wait: true
+            - move:
+                who: RB Caravan-mother (road)
+                route: [face_player]
+                wait: false
+            - move:
+                who: player
+                route: [turn_up]
+                wait: true
             - 'Caravan-mother: Sleds through, axles intact, every patient still breathing—and that boy''s gonna hear it from his own medic!'
             - 'Caravan-mother: Here—take the White Banner, \PN. Fly it where the armies meet, and folks will actually stop to listen.'
             - {script: 'pfm_set(:sq_bone_carters_banner_done)'}
             - {se: Item get}
-            else: ['Caravan-mother: Easy—we swung the runners wide and made it back to camp in one piece.', 'Caravan-mother: Patch your team up and grab some tea.
-                The sleds will wait for you.']
+            - {wait: 20}
+            - tone: [-255, -255, -255, 0, 18]
+            - {wait: 20}
+            - move:
+                who: RB Caravan-mother (road)
+                route:
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Sled mule 1 (road)
+                route:
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Sled 1 (road)
+                route:
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Isenmar boy (road)
+                route:
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Sled mule 2 (road)
+                route:
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Sled 2 (road)
+                route:
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Ashkaar boy (road)
+                route:
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Sled mule 3 (road)
+                route:
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Sled 3 (road)
+                route:
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Sled-Raider (road)
+                route:
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Houndoom (road)
+                route:
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Camerupt (road)
+                route:
+                - {opacity: 0}
+                wait: false
+            - move:
+                who: RB Bone-Carters White Banner
+                route:
+                - {opacity: 255}
+                wait: true
+            - transfer: {map: 930, x: 10, y: 13, dir: up}
+            - tone: [0, 0, 0, 0, 18]
+            - {wait: 18}
+            else:
+            - if: $game_map.map_id == 930
+              then:
+              - tone: [-255, -255, -255, 0, 18]
+              - {wait: 20}
+              - move:
+                  who: RB Caravan-mother (road)
+                  route:
+                  - {opacity: 0}
+                  wait: false
+              - move:
+                  who: RB Sled mule 1 (road)
+                  route:
+                  - {opacity: 0}
+                  wait: false
+              - move:
+                  who: RB Sled 1 (road)
+                  route:
+                  - {opacity: 0}
+                  wait: false
+              - move:
+                  who: RB Isenmar boy (road)
+                  route:
+                  - {opacity: 0}
+                  wait: false
+              - move:
+                  who: RB Sled mule 2 (road)
+                  route:
+                  - {opacity: 0}
+                  wait: false
+              - move:
+                  who: RB Sled 2 (road)
+                  route:
+                  - {opacity: 0}
+                  wait: false
+              - move:
+                  who: RB Ashkaar boy (road)
+                  route:
+                  - {opacity: 0}
+                  wait: false
+              - move:
+                  who: RB Sled mule 3 (road)
+                  route:
+                  - {opacity: 0}
+                  wait: false
+              - move:
+                  who: RB Sled 3 (road)
+                  route:
+                  - {opacity: 0}
+                  wait: false
+              - move:
+                  who: RB Sled-Raider (road)
+                  route:
+                  - {opacity: 0}
+                  wait: false
+              - move:
+                  who: RB Houndoom (road)
+                  route:
+                  - {opacity: 0}
+                  wait: false
+              - move:
+                  who: RB Camerupt (road)
+                  route:
+                  - {opacity: 0}
+                  wait: false
+              - move:
+                  who: RB Bone-Carters White Banner
+                  route:
+                  - {opacity: 255}
+                  wait: true
+              - transfer: {map: 930, x: 10, y: 13, dir: up}
+              - tone: [0, 0, 0, 0, 18]
+              - {wait: 18}
+            - 'Caravan-mother: Easy—we swung the runners wide and made it back to camp in one piece.'
+            - 'Caravan-mother: Patch your team up and grab some tea. The sleds will wait for you.'
         - ['Caravan-mother: Fair enough. Check your potions first—the sand out there isn''t forgiving.']
         cancel: 2
     trigger: action
@@ -512,3 +867,185 @@ events:
     cond:
       var: [STORY_CHAPTER, 14]
   story: errands
+- type: event
+  name: RB Caravan-mother (road)
+  at: [8, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 20, dir: left, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 13]
+    through: true
+  story: reboot_ch13
+- type: event
+  name: RB Sled mule 1 (road)
+  at: [8, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/MUDSDALE, dir: left, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 13]
+    through: true
+  story: reboot_ch13
+- type: event
+  name: RB Sled 1 (road)
+  at: [9, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_minecart, dir: left, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 13]
+    through: true
+  story: reboot_ch13
+- type: event
+  name: RB Isenmar boy (road)
+  at: [10, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pfw_soldier_isenmar, dir: left, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 13]
+    through: true
+  story: reboot_ch13
+- type: event
+  name: RB Sled mule 2 (road)
+  at: [11, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/MUDSDALE, dir: left, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 13]
+    through: true
+  story: reboot_ch13
+- type: event
+  name: RB Sled 2 (road)
+  at: [12, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_minecart, dir: left, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 13]
+    through: true
+  story: reboot_ch13
+- type: event
+  name: RB Ashkaar boy (road)
+  at: [13, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pfw_soldier_ashkaar, dir: left, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 13]
+    through: true
+  story: reboot_ch13
+- type: event
+  name: RB Sled mule 3 (road)
+  at: [14, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/MUDSDALE, dir: left, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 13]
+    through: true
+  story: reboot_ch13
+- type: event
+  name: RB Sled 3 (road)
+  at: [15, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_minecart, dir: left, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 13]
+    through: true
+  story: reboot_ch13
+- type: event
+  name: RB Houndoom (road)
+  at: [0, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/HOUNDOOM, dir: right, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 13]
+    through: true
+    step_anime: true
+  story: reboot_ch13
+- type: event
+  name: RB Camerupt (road)
+  at: [0, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/CAMERUPT, dir: right, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 13]
+    through: true
+    step_anime: true
+  story: reboot_ch13
+- type: event
+  name: RB Sled-Raider (road)
+  at: [0, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: right, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 13]
+    through: true
+  story: reboot_ch13
