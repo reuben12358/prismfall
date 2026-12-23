@@ -185,7 +185,7 @@ module Prismfall
     end
 
     # What each of the four says brought them: { :deed, :via (who told them, or nil), :tone => :bond / :grudge / :respect / :need }.
-    # One of the things that really did (at least NEARLY as much as the biggest), in the mood they're in, all told. Two things you
+    # One of the things that really did (at least NEARLY as much as the biggest), in the mood those things leave them in. Two things you
     # did count for more together, and the four name four different things: somebody who's been beaten to it says the next thing,
     # and changes mood for it if they have to. nil only when nothing you did reaches them.
     def reasons(foes, f, done)
@@ -193,8 +193,8 @@ module Prismfall
       return foes.to_h do |who|
         can = f[who][:why].select { |id, n| n > 0 && (pulls[id][who][:via] ? HEARD[id] : (WORDS[who] || {})[id]) }
         next [who, nil] if can.empty?
-        angry = can.sum { |id, n| tone(id, who) == :grudge ? n : -n } > 0
         near = can.select { |_id, n| n >= can.values.max * NEARLY }
+        angry = near.sum { |id, n| tone(id, who) == :grudge ? n : -n } > 0      # a dozen small kindnesses don't make up for the bridge
         mood, other = near.partition { |id, _n| (tone(id, who) == :grudge) == angry }
         can = [mood, other].map { |x| x.reject { |id, _n| said.include?(id) } }.find { |x| !x.empty? } || near.to_a
         id = can.max_by { |x, n| [Math.sqrt(n) * (PATTERNS[x] ? TOGETHER : 1.0) * (0.7 + "#{who}#{x}#{done.join}".sum % 61 / 100.0), pulls.keys.index(x)] }[0]

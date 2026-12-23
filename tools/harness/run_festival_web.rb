@@ -1,5 +1,5 @@
 #===============================================================================
-# Prismfall Core - headless test of the Festival's web (Core 082-084, Bosses 135, story_zzz_festival_web.py)
+# Prismfall Core - headless test of the Festival's web (Core 082-084, Bosses 136, story_zzz_festival_web.py)
 #   PRISM_RUN_DIR=<private run copy> ruby tools/harness/run_festival_web.rb      (PRISM_COMPILE=1 after a PBS change)
 # Reuben, 2026-12-23: "i want all choices to play a part in the decision of which people we fight for our rounds". Checks:
 #   * every deed is an answer a scene really records or a flag a map really sets, and every answer of every decision is one

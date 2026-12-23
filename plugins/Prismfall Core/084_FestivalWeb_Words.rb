@@ -79,7 +79,10 @@ module Prismfall
       :hollis => "you stood with Hollis at the whale-ribs", :frostwick => "you rode for Frostwick and let a Plate go",
       :stop_solis => "you stayed for the Plate, with that storm coming down on Frostwick", :reid_back => "you let Reid off once, and he turned up for Frostwick",
       :kyogre_sea => "you had the sea wall opened for Kyogre", :kyogre_sleep => "you had Kyogre put back under the ice",
-      :kyogre_stay => "you sat with Kyogre until it was ready to go", :for_harlan => "you went for Harlan when the throne came down",
+      :kyogre_stay => "you sat with Kyogre until it was ready to go", :air_all => "you had Mila read Reid's name out to the whole country",
+      :air_spare => "you had Mila stop her broadcast one page short", :air_mila => "you left it to Mila what went out on the air",
+      :named_twice => "you gave Reid's name to Kaito, and then to everybody with a radio", :hid_page => "you've covered for Reid twice now",
+      :for_harlan => "you went for Harlan when the throne came down",
       :for_plate => "you went for the Plate when the throne came down", :for_zygarde => "you went right past Harlan to get to Zygarde",
       :roman_clean => "Roman turned Orin down because of you", :roman_gone => "Roman took Orin's chair after he'd had a look at you",
       :held_line => "you held the sled line on the Glass Dunes", :ceasefire => "you got two armies to put their spears down",
@@ -153,6 +156,9 @@ module Prismfall
     add.(:ROOK, :third_road, ["neutral", "You cleaned up Mirefen's water. What you cleaned out of it was going in my streetlamps."], ["deadpan", "I'd probably have said yes. It'd have been nice if somebody'd rung."])
     add.(:ROOK, :dark_twice, ["angry", "We went down that vault together and lost the lights. Then my barge came back from Mirefen empty, and that was you as well."], ["neutral", "Twice. I kept telling chat it was bad luck."])
     add.(:ROOK, :convoy, ["happy", "That barge you waved through at Mirefen lit one whole street. They've all got each other's kids round for tea."], ["smug", "They made me a banner. It just says STREET. Let's go!"])
+    add.(:ROOK, :air_all, ["neutral", "After that broadcast somebody painted a word on Mina's door. I was out there with a bucket till two in the morning."], ["deadpan", "You didn't hold the brush. I know. I'm still not feeling very nice."])
+    add.(:ROOK, :air_spare, ["neutral", "I know what's on the page Mila wouldn't read. My whole city asks me, every day, and I look at them and say I don't."], ["deadpan", "I never used to lie to them. So this'll feel good."])
+    add.(:ROOK, :air_mila, ["happy", "After Mila said that about the seat, people started leaving things outside Mina's door for Reid! Socks, mostly. And a pie!"], ["smug", "I'd gone round with a bucket, and nobody needed one. I'm in a great mood. Bad luck!"])
     add.(:ROOK, :vex_lumen, ["sad", "Somebody went back into the vault, after. Took the Lowlight clinic's winter money. I still don't know who."], ["neutral", "So if I win, the purse goes to Lowlight. Sorry about this."])
     add.(:ROOK, :moths_proof, ["happy", "One night's wait, and Tessa's map gave us four more woods! We got every cage open! Chat cried!"], ["smug", "I didn't. I had something in my eye. Come on."])
     add.(:ROOK, :arcade, ["happy", "You talked three Rotoms out of my arcade, and one of them still asks after you. It does your walk."], ["smug", "It does you losing, too. Watch."])
@@ -442,6 +448,11 @@ module Prismfall
     add.(:REID, :third_road, ["neutral", "Mirefen got its water back, and Mina's street didn't get its lamps. You were there. I'm not saying it was wrong."], ["serious", "I'm saying she's scared of the dark. Come on."])
     add.(:REID, :reid_back, ["neutral", "I said on that bridge I'd pay you back. Frostwick was me paying you back."], ["happy", "So we're square. Which means I don't have to be nice about this."])
     add.(:REID, :man_down, ["happy", "You did it again. With Harlan. Somebody's on the floor, and you just go."], ["neutral", "I've been the one on the floor. I know what that looks like from down there. Come on. Full power."])
+    add.(:REID, :air_all, ["sad", "I'd been practising how to tell people. I had it nearly right."], ["angry", "Then it was on every radio in Velmora, and Mila says she asked you first. You could've rung me!"])
+    add.(:REID, :air_spare, ["neutral", "Mila stopped one page short, and the whole country sat there guessing. I should've put my hand up."], ["happy", "I know it was you who told her to stop. So I owe you one, and I'm paying it here."])
+    add.(:REID, :air_mila, ["happy", "Mila said my name on the radio, and then she said there's a seat for me at her gran's. All in one breath."], ["neutral", "She told me you'd left it up to her. Thanks. I'm still going to win."])
+    add.(:REID, :named_twice, ["neutral", "You put Kaito's lanterns on me, on that bridge. Then you had Mila tell everybody with a radio."], ["angry", "Twice. And you never once told me first. Fight me!"])
+    add.(:REID, :hid_page, ["neutral", "You lied for me on the bridge. Then there was a page about me, and you told Mila to leave it out."], ["happy", "That's twice. I'm not letting you carry a third one. Come on!"])
     add.(:REID, :beaten, ["happy", "...Heh. Still half a step faster than me."], ["happy", "Don't waste it, \\PN. Go and win it. For both of us."])
     add.(:REID, :beaten_cold, ["neutral", "...Heh. Still half a step."], ["serious", "I thought it'd feel different if I lost it standing up. It does, a bit. Go on. Go and win."])
     add.(:REID, :crowned, ["happy", "Best battle of my life! I'm not even sad. Is that weird? Go on, put your arm up. They want you to put your arm up."])
@@ -453,6 +464,10 @@ module Prismfall
     add.(:TESSA, :turn_in, ["neutral", "You told the truth on that bridge, and it cost you Reid. I was in the trees. I saw your face."], ["happy", "I never told you I saw. Right. Notebook away."])
     add.(:TESSA, :convoy, ["neutral", "I read what you signed in Mirefen. All of it, both sides. I don't think you did."], ["serious", "You should read things before you sign them. You should also duck."])
     add.(:TESSA, :signed_twice, ["serious", "Saltmere, and then Mirefen. You signed for two towns, and you don't live in either of them."], ["angry", "I walked out on you in the snow over that. I haven't changed my mind."])
+    add.(:TESSA, :air_all, ["neutral", "The last page on my list was about Reid. You told Mila to read it out, and she did."], ["serious", "I cried, and then I ticked it off. It was true. Ready?"])
+    add.(:TESSA, :air_spare, ["serious", "Every page on that list was true. You had Mila stop one short."], ["angry", "I know why. I'd still like to hear you say it. After this."])
+    add.(:TESSA, :air_mila, ["neutral", "You let Mila do my last page her own way. 'I'm still saving him a seat.' That wasn't in my notes."], ["happy", "It was better than my notes. Don't you dare tell anyone I said that."])
+    add.(:TESSA, :hid_page, ["serious", "You lied to me about him on the bridge. Then I wrote it down, and you had Mila skip the page."], ["angry", "I wrote that page. I know exactly what you left out."])
     add.(:TESSA, :moths_proof, ["serious", "You made us wait one night, and we got four more woods. I'd asked you, and you were right, and I hated it."], ["neutral", "I'd like to hate something easier today."])
     add.(:TESSA, :moths_them, ["happy", "Two of those moths slept on my sleeve till it got light. I'd have followed the cart. I think about that."], ["neutral", "I'm not going to be soft about it. Come on."])
     add.(:TESSA, :moths_told, ["neutral", "The cages. It never crossed my mind it was up to Tamsin. It crossed yours."], ["smug", "I've written it down. I've been trying to catch you out ever since."])
@@ -476,6 +491,9 @@ module Prismfall
     add.(:MILA, :kyogre_sea, ["happy", "It looked BACK at us! When the wall opened! I've told everyone! Nobody believes me!"], ["smug", "You were there. You'd better tell them. If you can still talk after this!"])
     add.(:MILA, :kyogre_sleep, ["sad", "It was looking at us the whole time you were deciding. And then we put the lid back on."], ["serious", "I know there were reasons. I just can't stop seeing its eye."])
     add.(:MILA, :kyogre_stay, ["happy", "It could've gone the whole time, and it waited! Because we sat down! That's my favourite thing that's ever happened!"], ["smug", "This'll be my second favourite."])
+    add.(:MILA, :air_all, ["sad", "You said say all of it, so I said all of it. Then somebody painted a word on Mina's door."], ["serious", "It was my voice, so I'm mostly cross with me. You've got the rest."])
+    add.(:MILA, :air_spare, ["happy", "I must've had four hundred people ask me what was on that last page. I said no to every single one!"], ["smug", "You were being kind to him. So I'm really good at saying no now. Watch me!"])
+    add.(:MILA, :air_mila, ["happy", "You said it was my broadcast, and I went up on that roof with my knees knocking, and I DID it!"], ["smug", "Best thing I've ever said out loud. Second best is going to be 'I win'!"])
     add.(:MILA, :hold_square, ["happy", "You stayed in that square with all those people when the lights went. I thought, right. I'm sticking with that one."], ["smug", "And I did! And now I'm going to beat you!"])
     add.(:MILA, :rush_vault, ["neutral", "You went for the vault, and Mina stood in that square and watched Reid lose. She didn't talk for two days. I gave her my coat."], ["serious", "I never told you that. I'm telling you now, and then I'm going to beat you, and then we're fine."])
     add.(:MILA, :let_cross, ["sad", "He asked me if you'd said anything. After the bridge. I said I was sure you'd wanted to."], ["serious", "Did you? No, don't tell me. Fight first."])

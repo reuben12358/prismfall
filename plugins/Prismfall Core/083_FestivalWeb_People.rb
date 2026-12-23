@@ -122,6 +122,9 @@ module Prismfall
       :kyogre_sea   => { :if => [:ch10_kyogre, :sea], :to => { :ANJA => g.(4), :MILA => b.(4), :MARISOL => b.(3), :YRSA => g.(2) } },
       :kyogre_sleep => { :if => [:ch10_kyogre, :sleep], :to => { :MILA => g.(4), :ANJA => r.(3), :BASTIAN => r.(2) } },
       :kyogre_stay  => { :if => [:ch10_kyogre, :stay], :to => { :YSOLDE => r.(4), :MILA => b.(3), :ANJA => g.(3), :LARCH => r.(2) } },
+      :air_all      => { :if => [:ch11_broadcast, :all], :to => { :REID => g.(4), :ROOK => g.(3), :MILA => g.(2), :TESSA => r.(3) } },
+      :air_spare    => { :if => [:ch11_broadcast, :spare], :to => { :TESSA => g.(3), :ROOK => g.(2), :REID => b.(2), :MILA => b.(2) } },
+      :air_mila     => { :if => [:ch11_broadcast, :mila], :to => { :MILA => b.(4), :REID => b.(3), :ROOK => b.(3), :TESSA => r.(2) } },
       :for_harlan   => { :if => [:ch12_throne, :harlan], :to => { :HARLAN => b.(3), :ILSA => g.(4), :MILA => b.(3), :KAITO => r.(3) } },
       :for_plate    => { :if => [:ch12_throne, :plate], :to => { :HARLAN => r.(3), :ILSA => b.(3), :MILA => g.(4), :DARO => g.(3), :MAGNUS => r.(3) } },
       :for_zygarde  => { :if => [:ch12_throne, :zygarde], :to => { :HARLAN => b.(3), :ILSA => g.(3), :LARCH => b.(3), :SIGRUN => r.(3), :MILA => g.(3) } },
@@ -177,11 +180,11 @@ module Prismfall
     # What each of them usually feels by Chapter 19, and how much that varies, over every history (half of the side content
     # done). Measured, not chosen: after changing a deed or a tie, tools/harness/run_festival_web.rb says what they are now.
     USUAL = {
-      :DORIAN => [10.2, 3.8], :TAMSIN => [12.9, 2.3], :MARISOL => [12.8, 3.4], :ROOK => [18.5, 3.2], :SAHAR => [14.6, 3.7], :CORVIN => [12.4, 3.3],
-      :BRANN => [11.3, 4.1], :KAITO => [10.8, 2.2], :ANJA => [15.2, 1.8], :ODESSA => [16.1, 3.4], :ILSA => [14.5, 2.6], :BASTIAN => [11.2, 3.0],
-      :YSOLDE => [9.8, 3.7], :MAGNUS => [10.4, 2.7], :NYX => [12.1, 3.5], :CELESTINE => [11.5, 3.6], :SIGRUN => [11.6, 2.9], :JUNO => [21.0, 3.8],
-      :REID => [22.7, 2.0], :TESSA => [26.7, 3.1], :MILA => [28.3, 2.3], :ROMAN => [14.3, 2.8], :MAREN => [14.3, 2.8], :DARO => [10.2, 3.3],
-      :ASTRID => [17.6, 2.0], :KAEL => [10.4, 1.6], :YRSA => [9.8, 1.3], :LARCH => [16.3, 3.4], :HARLAN => [10.3, 1.8]
+      :DORIAN => [10.7, 3.8], :TAMSIN => [13.8, 2.3], :MARISOL => [13.0, 3.4], :ROOK => [21.4, 3.2], :SAHAR => [15.6, 3.8], :CORVIN => [12.4, 3.3],
+      :BRANN => [11.4, 4.0], :KAITO => [11.4, 2.2], :ANJA => [16.2, 1.8], :ODESSA => [17.2, 3.4], :ILSA => [15.1, 2.6], :BASTIAN => [11.6, 3.1],
+      :YSOLDE => [9.8, 3.7], :MAGNUS => [10.5, 2.8], :NYX => [12.3, 3.5], :CELESTINE => [11.9, 3.6], :SIGRUN => [11.7, 2.9], :JUNO => [22.5, 3.8],
+      :REID => [26.6, 3.1], :TESSA => [29.9, 3.4], :MILA => [31.3, 2.4], :ROMAN => [15.3, 2.9], :MAREN => [14.5, 2.7], :DARO => [10.2, 3.3],
+      :ASTRID => [18.6, 2.0], :KAEL => [10.6, 1.6], :YRSA => [10.1, 1.3], :LARCH => [17.7, 3.4], :HARLAN => [10.7, 1.8]
     }.freeze
 
     # Together they mean something else. A list inside :all: any one of them will do.
@@ -194,6 +197,8 @@ module Prismfall
       :sold_twice     => { :all => [:deal, :convoy], :to => { :MAREN => g.(3), :MARISOL => g.(5) } },
       :signed_twice   => { :all => [:turned_in, :convoy], :to => { :TESSA => g.(3) } },
       :for_reid       => { :all => [:cover, :convoy], :to => { :CORVIN => g.(3) } },
+      :named_twice    => { :all => [:turn_in, :air_all], :to => { :REID => g.(5) } },
+      :hid_page       => { :all => [:cover, :air_spare], :to => { :TESSA => g.(4), :REID => b.(3) } },
       :man_down       => { :all => [:cover, :for_harlan], :to => { :REID => b.(3), :BRANN => b.(3), :KAITO => r.(3) } },
       :stayed_put     => { :all => [:hold_square, :frostwick], :to => { :ROOK => r.(3) } },
       :dark_twice     => { :all => [:rush_vault, [:strike, :third_road]], :to => { :ROOK => g.(4) } },

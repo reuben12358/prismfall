@@ -39,6 +39,8 @@ def setBattleRule(*_a); true; end
 # screens of their own (a shop, a name, the couriers' and ferrymen's lists, a gift's nickname): tested elsewhere
 %i[pbTrainerName pbNoticePlayer pbPokemonMart pbMoveRoute pf_event_gift pf_guild_roost_station pf_guild_ferry_station pbTrainerIntro pbTrainerEnd].each { |m| define_method(m) { |*_a| true } }
 def (Prismfall).choose_difficulty(*_a); true; end
+# The Festival's web (Core 082) picks who and starts the match itself: all of its round is played, and the match is won and lost.
+Prismfall::FestivalWeb.define_singleton_method(:fight) { |*_a| $playing.decide(2, "fight") == 0 }
 class Stop < StandardError; end
 Person = Struct.new(:id, :name, :opacity, :x, :y, :direction, :map_id, :character_name, :pages) do      # somebody on the map, standing where they start
   def method_missing(m, *a); m.to_s.end_with?("=") ? a[0] : (m.to_s.end_with?("?") ? false : nil); end
@@ -136,6 +138,7 @@ class Scene
   end
 
   def value(s)
+    $playing = self
     $game_map.instance_variable_set(:@map_id, @map)
     raise Stop if s =~ /game_over\b|pbStartOver|call_menu|pbEndGame/
     return true if s =~ /\A\s*(#.*\n)?[^\n]*(#{DRAWS.source})/ && s !~ /pf_choose|pfm_set|_battle|\.start\(/

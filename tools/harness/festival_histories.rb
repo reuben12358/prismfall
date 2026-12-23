@@ -1,7 +1,7 @@
 #===============================================================================
 # Every history that reaches the Festival, for run_festival_web.rb and tools/audit/festival_web.rb (Claude, 2026-12-23)
 #-------------------------------------------------------------------------------
-# A history is what a player answered in Chapters 1 to 18. The story's ten decisions are taken in every combination a save
+# A history is what a player answered in Chapters 1 to 18. The story's eleven decisions are taken in every combination a save
 # can really hold; what's around them (Vex's five offers, the side quests, the early fights, the faces met on the road, whether
 # Roman was beaten) is drawn with a fixed seed, from a player who does nearly nothing to one who does everything. Writing a
 # save for each would take hours, so the real readers (Choices.get, pfm?, EarlyFaces.result, FamiliarFaces.met?) look at this
@@ -11,7 +11,7 @@ module Histories
   W    = Prismfall::FestivalWeb
   T    = Prismfall::Tallies
   KEYS = Prismfall::Narrative::CHOICES
-  MAIN = %i[ch1_tide_stone ch2_moths ch4_lumen_split ch6_mirefen_strike ch8_reids_bridge ch9_siege ch10_standoff ch10_mila_split ch10_kyogre ch12_throne].freeze
+  MAIN = %i[ch1_tide_stone ch2_moths ch4_lumen_split ch6_mirefen_strike ch8_reids_bridge ch9_siege ch10_standoff ch10_mila_split ch10_kyogre ch11_broadcast ch12_throne].freeze
   VEX  = Prismfall::Tipping::OFFERS.keys.freeze
   FLAGS = (W::DEEDS.values.map { |d| d[:if] }.grep(Symbol) + [:octave_1_done] + (2..8).map { |i| :"rb_octave#{i}_done" }).freeze
   FACES = Prismfall::FamiliarFaces::CAMEOS.keys.freeze
@@ -82,7 +82,7 @@ module Histories
     end
 
     # The numbers of design/FESTIVAL_WEB.md. `every`: how often the one-answer-changed question is asked.
-    def measure(seed: 23, every: 5)
+    def measure(seed: 23, every: 15)
       m = { :n => 0, :last => Hash.new(0), :met => Hash.new { |x, k| x[k] = [0] * 4 }, :lead => Hash.new { |x, k| x[k] = Hash.new(0) }, :flip => Hash.new { |x, k| x[k] = [0, 0, 0] },
             :mood => Hash.new { |x, k| x[k] = Hash.new(0) }, :said => Hash.new(0), :twice => 0, :silent => 0, :same => 0, :heat => Hash.new { |x, k| x[k] = [] },
             :by => Hash.new { |x, k| x[k] = Hash.new(0) }, :brackets => Hash.new(0), :odd => [] }
