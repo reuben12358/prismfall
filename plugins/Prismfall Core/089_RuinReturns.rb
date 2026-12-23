@@ -120,7 +120,7 @@ module Prismfall
 
     # As the map is set up: whoever lives here stands there and turns as you pass; whoever has gone home isn't there
     def place(map_id, map)
-      @here = {}
+      (@on_map ||= {})[map_id] = {}                       # (the maps next door are set up too, and they'd wipe this one's)
       return if !on?
       plate = land(map_id)
       return if !plate || !taken?(plate)
@@ -146,13 +146,13 @@ module Prismfall
           page.list = [RPG::EventCommand.new(355, 0, ["pf_ruin_return"]), RPG::EventCommand.new(0, 0, [])]
           rpg.name = rpg.name.sub(/(trainer\()(\d+)/i) { "#{$1}#{$2.to_i + SIGHT}" }
           met = $game_self_switches[[map_id, rpg.id, "A"]] ? true : false
-          @here[rpg.id] = { :type => f[1], :name => f[2], :version => f[3], :met => met, :plate => plate }
+          @on_map[map_id][rpg.id] = { :type => f[1], :name => f[2], :version => f[3], :met => met, :plate => plate }
         end
         rpg.pages.push(page)
       end
     end
 
-    def here; return @here ||= {}; end
+    def here; return ((@on_map ||= {})[$game_map.map_id] ||= {}); end
 
     #--- one of them has seen you --------------------------------------------------------------------------------------------------
     def meet(event)

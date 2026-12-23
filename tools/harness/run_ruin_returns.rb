@@ -79,10 +79,13 @@ begin
   puts "== on the map"
   fresh(:STANDARD, 14)
   id = 780
+  at(id)
   m = map(id); before = m.events.transform_values { |e| e.pages.length }
   RR.place(id, m)
   mine = people[id].map(&:first)
   check("each of them gets one more page, over the others, and nobody else does", m.events.all? { |k, e| e.pages.length - before[k] == (mine.include?(k) ? 1 : 0) })
+  RR.place(781, map(781))
+  check("the road next door being set up doesn't lose them", mine.all? { |k| RR.here.key?(k) })
   pg = m.events[mine[0]].pages.last
   check("they stand, turn as you go by, and look #{RR::SIGHT} further", pg.trigger == 2 && pg.move_type == 3 && m.events[mine[0]].name =~ /\(5\)/, [pg.trigger, pg.move_type, m.events[mine[0]].name].inspect)
   check("in their own clothes", pg.graphic.equal?(m.events[mine[0]].pages[0].graphic))
@@ -90,6 +93,7 @@ begin
   m = map(id); RR.place(id, m)
   pg = m.events[mine[0]].pages.last
   check("whoever's gone home isn't there", pg.through && pg.list.length == 1 && !RR.here.key?(mine[0]))
+  at(790)
   m = map(790); before = m.events.values.map { |e| [e.name, e.pages.length] }; RR.place(790, m)
   check("a land with its Plate is as it was", RR.here.empty? && m.events.values.map { |e| [e.name, e.pages.length] } == before)
 
