@@ -2028,18 +2028,186 @@ events:
     - if: $game_variables[162] == 0
       then:
       - if: Prismfall::Tallies.ruin?
-        then: ['Narration: The lift landing falls dead quiet as you step onto the iron grating. Bastian does not let go of the winch.', '\pf[BASTIAN,angry]Bastian:
-            My left ear''s half-gone, kid, and even I can hear Lucent''s stolen Mind Plate screaming in your pack.', 'Bastian: You''ve got nerve bringing that rattle
-            onto my decks while Ossaria''s refugees are catching their breath.', '\pf[BASTIAN,serious]Bastian: League law says a challenger gets a badge match. Fine—I''ll
-            meet you on the Cragholm shale.', '\pf[BASTIAN,angry]Bastian: Don''t ask for soup, blankets, or a hand on the stairs after. Rock''s patient, \PN—and it
-            remembers who cracked it.']
+        then:
+        - move:
+            who: RB Bastian (Lifts)
+            route: [turn_right]
+            wait: true
+        - {se: Elevator end}
+        - {wait: 6}
+        - move:
+            who: RB Refugee Mother (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Refugee Girl (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Skiddo (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Carter (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Mudbray (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Refugee Lad (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Lift Foreman (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Old Man (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Kettle Uncle (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Refugee Man (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Refugee Aunt (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Small Boy (Lifts)
+            route: [face_player]
+            wait: false
+        - {waitmove: true}
+        - {wait: 24}
+        - move:
+            who: RB Refugee Mother (Lifts)
+            route: [down, right, face_player]
+            wait: false
+        - move:
+            who: RB Kettle Uncle (Lifts)
+            route: [turn_left, backward]
+            wait: false
+        - move:
+            who: RB Carter (Lifts)
+            route: [turn_right, backward]
+            wait: false
+        - move:
+            who: RB Refugee Lad (Lifts)
+            route: [turn_up]
+            wait: false
+        - move:
+            who: RB Refugee Girl (Lifts)
+            route: [turn_up]
+            wait: false
+        - {waitmove: true}
+        - {wait: 16}
+        - '\pf[BASTIAN,angry]Bastian: My left ear''s half-gone, kid, and even I can hear Lucent''s stolen Mind Plate screaming in your pack.'
+        - 'Bastian: You''ve got nerve bringing that rattle onto my decks while Ossaria''s refugees are catching their breath.'
+        - move:
+            who: RB Bastian (Lifts)
+            route: [face_player]
+            wait: true
+        - '\pf[BASTIAN,serious]Bastian: League law says a challenger gets a badge match. Fine—I''ll meet you on the Cragholm shale.'
+        - '\pf[BASTIAN,angry]Bastian: Don''t ask for soup, blankets, or a hand on the stairs after. Rock''s patient, \PN—and it remembers who cracked it.'
+        - move:
+            who: RB Bastian (Lifts)
+            route: [turn_right]
+            wait: true
+        - {wait: 6}
         else:
-        - 'Narration: Refugees from Ossaria''s war-front pack the iron lift landings while rusted hoist chains groan overhead.'
-        - 'Narration: Warden Bastian braces a jammed cable-winch with one broad forearm, shouting calmly over the din.'
+        - move:
+            who: RB Bastian (Lifts)
+            route: [turn_right]
+            wait: true
+        - {se: Elevator moving}
+        - {script: 'defined?(pfm_shake) ? pfm_shake(3, 9, 14) : $game_screen.start_shake(3, 9, 14)'}
+        - {wait: 8}
+        - {se: Anim/metal}
+        - move:
+            who: RB Winch (Lifts)
+            route: [step_anime_on]
+            wait: false
+        - move:
+            who: RB Refugee Girl (Lifts)
+            route:
+            - jump: [0, 0]
+            wait: false
+        - move:
+            who: RB Skiddo (Lifts)
+            route:
+            - jump: [0, 0]
+            wait: false
+        - move:
+            who: RB Old Man (Lifts)
+            route: [turn_up]
+            wait: false
+        - move:
+            who: RB Refugee Mother (Lifts)
+            route: [turn_right]
+            wait: false
+        - move:
+            who: RB Carter (Lifts)
+            route: [turn_right]
+            wait: true
+        - move:
+            who: RB Winch (Lifts)
+            route: [step_anime_off]
+            wait: true
+        - {wait: 10}
         - '\pf[BASTIAN,serious]Bastian: Easy now, folks! These cables hauled three hundred tons of iron before the Mandate had a name.'
         - 'Bastian: They''ll hold your carts, your goats, and your uncle''s tea kettle—just stop leaning on the brake!'
+        - move:
+            who: RB Kettle Uncle (Lifts)
+            route:
+            - jump: [0, 0]
+            - right
+            - turn_left
+            wait: true
+        - {se: Elevator end}
+        - move:
+            who: RB Winch (Lifts)
+            route: [step_anime_on]
+            wait: false
+        - move:
+            who: RB Bastian (Lifts)
+            route: [step_anime_off]
+            wait: true
+        - {wait: 8}
+        - {se: Cries/SKIDDO}
+        - {wait: 12}
+        - {se: Elevator moving}
+        - move:
+            who: RB Refugee Lad (Lifts)
+            route:
+            - {speed: 4}
+            - down
+            - left
+            - down
+            - turn_left
+            wait: true
         - 'Refugee: Warden, the east cage is creaking—and someone''s coming down the Spinefall stairs!'
+        - {wait: 10}
+        - anim: [RB Bastian (Lifts), 4]
+        - {wait: 14}
+        - move:
+            who: RB Bastian (Lifts)
+            route: [turn_up]
+            wait: true
         - '\pf[BASTIAN,neutral]Bastian: Eh? Speak to my right side, lad! Left ear stayed down in Seam Four when I was your age!'
+        - move:
+            who: RB Refugee Lad (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Bastian (Lifts)
+            route: [face_player]
+            wait: true
         - '\pf[BASTIAN,happy]Bastian: Hah! \PN! Heard Orin plastered fugitive notices across Zenith with your face on ''em.'
         - 'Bastian: Good! They spelled my name wrong on the last safety citation, too. Might frame yours beside it.'
         - if: pf_chose?(:ch12_throne, :harlan)
@@ -2054,24 +2222,88 @@ events:
               then: ['\pf[BASTIAN,serious]Bastian: Jokes aside... word reached us from Lucent. Harlan''s leg''s broken in two places. And Zygarde won''t let anybody
                   near the bed but the nurse.']
               else: ['\pf[BASTIAN,serious]Bastian: Jokes aside... word reached us from Lucent. Harlan''s hurt, the glass throne''s down, and Orin''s running hot.']
+        - {se: Elevator end}
+        - move:
+            who: RB Newcomer 1 (Lifts)
+            route:
+            - {opacity: 120}
+            - wait 2
+            - {opacity: 255}
+            - down
+            - left 4
+            - down
+            - left 2
+            - down 3
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Newcomer 2 (Lifts)
+            route:
+            - wait 10
+            - {opacity: 120}
+            - wait 2
+            - {opacity: 255}
+            - down
+            - left 6
+            - down
+            - left 2
+            - down 3
+            - {opacity: 0}
+            wait: false
+        - {wait: 16}
         - 'Bastian: Half the Dune road is pouring into Cragholm looking for roof-stone thick enough to wait out a war.'
         - '\pf[BASTIAN,neutral]Bastian: Rock''s patient, \PN. Empires shout themselves hoarse; granite just waits for ''em to run out of breath.'
         - 'Bastian: Orin thinks if he hammers Velmora hard enough, it''ll sit still. Every miner knows what a hammered fault does.'
         - '\pf[BASTIAN,happy]Bastian: Step into Cragholm Gym when you''re ready for Badge Thirteen. Show me if your footing holds on real shale.'
+        - {se: Anim/Earth1}
+        - {script: 'defined?(pfm_shake) ? pfm_shake(1, 5, 20) : $game_screen.start_shake(1, 5, 20)'}
+        - move:
+            who: RB Refugee Girl (Lifts)
+            route: [turn_down]
+            wait: false
+        - move:
+            who: RB Skiddo (Lifts)
+            route:
+            - jump: [0, 0]
+            wait: false
+        - move:
+            who: RB Refugee Lad (Lifts)
+            route: [turn_down]
+            wait: true
+        - {wait: 20}
+        - move:
+            who: RB Bastian (Lifts)
+            route: [turn_down]
+            wait: true
+        - {wait: 8}
+        - move:
+            who: RB Bastian (Lifts)
+            route: [face_player]
+            wait: true
         - '\pf[BASTIAN,serious]Bastian: Then we talk business—the lower seam under Darkglass Mine''s been humming wrong since dawn.'
+        - move:
+            who: RB Refugee Lad (Lifts)
+            route: [up, right, up, turn_down]
+            wait: false
+        - move:
+            who: RB Bastian (Lifts)
+            route: [turn_right]
+            wait: true
+        - {waitmove: true}
       - var: [RB_CH13_STEP, 1]
     trigger: action
     move: fixed
-    graphic: {sprite: BASTIAN, dir: down}
+    graphic: {sprite: BASTIAN, dir: right}
     cond:
       var: [STORY_CHAPTER, 13]
+    step_anime: true
   - commands:
     - if: Prismfall::Tallies.ruin?
       then: ['\pf[BASTIAN,angry]Bastian: Arena''s down the hall. Take your match and get off my lifts.']
       else: ['\pf[BASTIAN,serious]Bastian: Cragholm Gym''s open, \PN. Badge Thirteen first—then we check why Darkglass is groaning.']
     trigger: action
     move: fixed
-    graphic: {sprite: BASTIAN, dir: down}
+    graphic: {sprite: BASTIAN, dir: right}
     cond:
       var: [RB_CH13_STEP, 1]
   - commands:
@@ -2084,7 +2316,7 @@ events:
           snap!']
     trigger: action
     move: fixed
-    graphic: {sprite: BASTIAN, dir: down}
+    graphic: {sprite: BASTIAN, dir: right}
     cond:
       var: [RB_CH13_STEP, 2]
   - commands: []
@@ -2105,18 +2337,186 @@ events:
     - if: $game_variables[162] == 0
       then:
       - if: Prismfall::Tallies.ruin?
-        then: ['Narration: The lift landing falls dead quiet as you step onto the iron grating. Bastian does not let go of the winch.', '\pf[BASTIAN,angry]Bastian:
-            My left ear''s half-gone, kid, and even I can hear Lucent''s stolen Mind Plate screaming in your pack.', 'Bastian: You''ve got nerve bringing that rattle
-            onto my decks while Ossaria''s refugees are catching their breath.', '\pf[BASTIAN,serious]Bastian: League law says a challenger gets a badge match. Fine—I''ll
-            meet you on the Cragholm shale.', '\pf[BASTIAN,angry]Bastian: Don''t ask for soup, blankets, or a hand on the stairs after. Rock''s patient, \PN—and it
-            remembers who cracked it.']
+        then:
+        - move:
+            who: RB Bastian (Lifts)
+            route: [turn_right]
+            wait: true
+        - {se: Elevator end}
+        - {wait: 6}
+        - move:
+            who: RB Refugee Mother (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Refugee Girl (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Skiddo (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Carter (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Mudbray (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Refugee Lad (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Lift Foreman (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Old Man (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Kettle Uncle (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Refugee Man (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Refugee Aunt (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Small Boy (Lifts)
+            route: [face_player]
+            wait: false
+        - {waitmove: true}
+        - {wait: 24}
+        - move:
+            who: RB Refugee Mother (Lifts)
+            route: [down, right, face_player]
+            wait: false
+        - move:
+            who: RB Kettle Uncle (Lifts)
+            route: [turn_left, backward]
+            wait: false
+        - move:
+            who: RB Carter (Lifts)
+            route: [turn_right, backward]
+            wait: false
+        - move:
+            who: RB Refugee Lad (Lifts)
+            route: [turn_up]
+            wait: false
+        - move:
+            who: RB Refugee Girl (Lifts)
+            route: [turn_up]
+            wait: false
+        - {waitmove: true}
+        - {wait: 16}
+        - '\pf[BASTIAN,angry]Bastian: My left ear''s half-gone, kid, and even I can hear Lucent''s stolen Mind Plate screaming in your pack.'
+        - 'Bastian: You''ve got nerve bringing that rattle onto my decks while Ossaria''s refugees are catching their breath.'
+        - move:
+            who: RB Bastian (Lifts)
+            route: [face_player]
+            wait: true
+        - '\pf[BASTIAN,serious]Bastian: League law says a challenger gets a badge match. Fine—I''ll meet you on the Cragholm shale.'
+        - '\pf[BASTIAN,angry]Bastian: Don''t ask for soup, blankets, or a hand on the stairs after. Rock''s patient, \PN—and it remembers who cracked it.'
+        - move:
+            who: RB Bastian (Lifts)
+            route: [turn_right]
+            wait: true
+        - {wait: 6}
         else:
-        - 'Narration: Refugees from Ossaria''s war-front pack the iron lift landings while rusted hoist chains groan overhead.'
-        - 'Narration: Warden Bastian braces a jammed cable-winch with one broad forearm, shouting calmly over the din.'
+        - move:
+            who: RB Bastian (Lifts)
+            route: [turn_right]
+            wait: true
+        - {se: Elevator moving}
+        - {script: 'defined?(pfm_shake) ? pfm_shake(3, 9, 14) : $game_screen.start_shake(3, 9, 14)'}
+        - {wait: 8}
+        - {se: Anim/metal}
+        - move:
+            who: RB Winch (Lifts)
+            route: [step_anime_on]
+            wait: false
+        - move:
+            who: RB Refugee Girl (Lifts)
+            route:
+            - jump: [0, 0]
+            wait: false
+        - move:
+            who: RB Skiddo (Lifts)
+            route:
+            - jump: [0, 0]
+            wait: false
+        - move:
+            who: RB Old Man (Lifts)
+            route: [turn_up]
+            wait: false
+        - move:
+            who: RB Refugee Mother (Lifts)
+            route: [turn_right]
+            wait: false
+        - move:
+            who: RB Carter (Lifts)
+            route: [turn_right]
+            wait: true
+        - move:
+            who: RB Winch (Lifts)
+            route: [step_anime_off]
+            wait: true
+        - {wait: 10}
         - '\pf[BASTIAN,serious]Bastian: Easy now, folks! These cables hauled three hundred tons of iron before the Mandate had a name.'
         - 'Bastian: They''ll hold your carts, your goats, and your uncle''s tea kettle—just stop leaning on the brake!'
+        - move:
+            who: RB Kettle Uncle (Lifts)
+            route:
+            - jump: [0, 0]
+            - right
+            - turn_left
+            wait: true
+        - {se: Elevator end}
+        - move:
+            who: RB Winch (Lifts)
+            route: [step_anime_on]
+            wait: false
+        - move:
+            who: RB Bastian (Lifts)
+            route: [step_anime_off]
+            wait: true
+        - {wait: 8}
+        - {se: Cries/SKIDDO}
+        - {wait: 12}
+        - {se: Elevator moving}
+        - move:
+            who: RB Refugee Lad (Lifts)
+            route:
+            - {speed: 4}
+            - down
+            - left
+            - down
+            - turn_left
+            wait: true
         - 'Refugee: Warden, the east cage is creaking—and someone''s coming down the Spinefall stairs!'
+        - {wait: 10}
+        - anim: [RB Bastian (Lifts), 4]
+        - {wait: 14}
+        - move:
+            who: RB Bastian (Lifts)
+            route: [turn_up]
+            wait: true
         - '\pf[BASTIAN,neutral]Bastian: Eh? Speak to my right side, lad! Left ear stayed down in Seam Four when I was your age!'
+        - move:
+            who: RB Refugee Lad (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Bastian (Lifts)
+            route: [face_player]
+            wait: true
         - '\pf[BASTIAN,happy]Bastian: Hah! \PN! Heard Orin plastered fugitive notices across Zenith with your face on ''em.'
         - 'Bastian: Good! They spelled my name wrong on the last safety citation, too. Might frame yours beside it.'
         - if: pf_chose?(:ch12_throne, :harlan)
@@ -2131,11 +2531,74 @@ events:
               then: ['\pf[BASTIAN,serious]Bastian: Jokes aside... word reached us from Lucent. Harlan''s leg''s broken in two places. And Zygarde won''t let anybody
                   near the bed but the nurse.']
               else: ['\pf[BASTIAN,serious]Bastian: Jokes aside... word reached us from Lucent. Harlan''s hurt, the glass throne''s down, and Orin''s running hot.']
+        - {se: Elevator end}
+        - move:
+            who: RB Newcomer 1 (Lifts)
+            route:
+            - {opacity: 120}
+            - wait 2
+            - {opacity: 255}
+            - down
+            - left 4
+            - down
+            - left 2
+            - down 3
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Newcomer 2 (Lifts)
+            route:
+            - wait 10
+            - {opacity: 120}
+            - wait 2
+            - {opacity: 255}
+            - down
+            - left 6
+            - down
+            - left 2
+            - down 3
+            - {opacity: 0}
+            wait: false
+        - {wait: 16}
         - 'Bastian: Half the Dune road is pouring into Cragholm looking for roof-stone thick enough to wait out a war.'
         - '\pf[BASTIAN,neutral]Bastian: Rock''s patient, \PN. Empires shout themselves hoarse; granite just waits for ''em to run out of breath.'
         - 'Bastian: Orin thinks if he hammers Velmora hard enough, it''ll sit still. Every miner knows what a hammered fault does.'
         - '\pf[BASTIAN,happy]Bastian: Step into Cragholm Gym when you''re ready for Badge Thirteen. Show me if your footing holds on real shale.'
+        - {se: Anim/Earth1}
+        - {script: 'defined?(pfm_shake) ? pfm_shake(1, 5, 20) : $game_screen.start_shake(1, 5, 20)'}
+        - move:
+            who: RB Refugee Girl (Lifts)
+            route: [turn_down]
+            wait: false
+        - move:
+            who: RB Skiddo (Lifts)
+            route:
+            - jump: [0, 0]
+            wait: false
+        - move:
+            who: RB Refugee Lad (Lifts)
+            route: [turn_down]
+            wait: true
+        - {wait: 20}
+        - move:
+            who: RB Bastian (Lifts)
+            route: [turn_down]
+            wait: true
+        - {wait: 8}
+        - move:
+            who: RB Bastian (Lifts)
+            route: [face_player]
+            wait: true
         - '\pf[BASTIAN,serious]Bastian: Then we talk business—the lower seam under Darkglass Mine''s been humming wrong since dawn.'
+        - move:
+            who: RB Refugee Lad (Lifts)
+            route: [up, right, up, turn_down]
+            wait: false
+        - move:
+            who: RB Bastian (Lifts)
+            route: [turn_right]
+            wait: true
+        - {waitmove: true}
       - var: [RB_CH13_STEP, 1]
     trigger: touch
     move: fixed
@@ -2161,18 +2624,186 @@ events:
     - if: $game_variables[162] == 0
       then:
       - if: Prismfall::Tallies.ruin?
-        then: ['Narration: The lift landing falls dead quiet as you step onto the iron grating. Bastian does not let go of the winch.', '\pf[BASTIAN,angry]Bastian:
-            My left ear''s half-gone, kid, and even I can hear Lucent''s stolen Mind Plate screaming in your pack.', 'Bastian: You''ve got nerve bringing that rattle
-            onto my decks while Ossaria''s refugees are catching their breath.', '\pf[BASTIAN,serious]Bastian: League law says a challenger gets a badge match. Fine—I''ll
-            meet you on the Cragholm shale.', '\pf[BASTIAN,angry]Bastian: Don''t ask for soup, blankets, or a hand on the stairs after. Rock''s patient, \PN—and it
-            remembers who cracked it.']
+        then:
+        - move:
+            who: RB Bastian (Lifts)
+            route: [turn_right]
+            wait: true
+        - {se: Elevator end}
+        - {wait: 6}
+        - move:
+            who: RB Refugee Mother (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Refugee Girl (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Skiddo (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Carter (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Mudbray (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Refugee Lad (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Lift Foreman (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Old Man (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Kettle Uncle (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Refugee Man (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Refugee Aunt (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Small Boy (Lifts)
+            route: [face_player]
+            wait: false
+        - {waitmove: true}
+        - {wait: 24}
+        - move:
+            who: RB Refugee Mother (Lifts)
+            route: [down, right, face_player]
+            wait: false
+        - move:
+            who: RB Kettle Uncle (Lifts)
+            route: [turn_left, backward]
+            wait: false
+        - move:
+            who: RB Carter (Lifts)
+            route: [turn_right, backward]
+            wait: false
+        - move:
+            who: RB Refugee Lad (Lifts)
+            route: [turn_up]
+            wait: false
+        - move:
+            who: RB Refugee Girl (Lifts)
+            route: [turn_up]
+            wait: false
+        - {waitmove: true}
+        - {wait: 16}
+        - '\pf[BASTIAN,angry]Bastian: My left ear''s half-gone, kid, and even I can hear Lucent''s stolen Mind Plate screaming in your pack.'
+        - 'Bastian: You''ve got nerve bringing that rattle onto my decks while Ossaria''s refugees are catching their breath.'
+        - move:
+            who: RB Bastian (Lifts)
+            route: [face_player]
+            wait: true
+        - '\pf[BASTIAN,serious]Bastian: League law says a challenger gets a badge match. Fine—I''ll meet you on the Cragholm shale.'
+        - '\pf[BASTIAN,angry]Bastian: Don''t ask for soup, blankets, or a hand on the stairs after. Rock''s patient, \PN—and it remembers who cracked it.'
+        - move:
+            who: RB Bastian (Lifts)
+            route: [turn_right]
+            wait: true
+        - {wait: 6}
         else:
-        - 'Narration: Refugees from Ossaria''s war-front pack the iron lift landings while rusted hoist chains groan overhead.'
-        - 'Narration: Warden Bastian braces a jammed cable-winch with one broad forearm, shouting calmly over the din.'
+        - move:
+            who: RB Bastian (Lifts)
+            route: [turn_right]
+            wait: true
+        - {se: Elevator moving}
+        - {script: 'defined?(pfm_shake) ? pfm_shake(3, 9, 14) : $game_screen.start_shake(3, 9, 14)'}
+        - {wait: 8}
+        - {se: Anim/metal}
+        - move:
+            who: RB Winch (Lifts)
+            route: [step_anime_on]
+            wait: false
+        - move:
+            who: RB Refugee Girl (Lifts)
+            route:
+            - jump: [0, 0]
+            wait: false
+        - move:
+            who: RB Skiddo (Lifts)
+            route:
+            - jump: [0, 0]
+            wait: false
+        - move:
+            who: RB Old Man (Lifts)
+            route: [turn_up]
+            wait: false
+        - move:
+            who: RB Refugee Mother (Lifts)
+            route: [turn_right]
+            wait: false
+        - move:
+            who: RB Carter (Lifts)
+            route: [turn_right]
+            wait: true
+        - move:
+            who: RB Winch (Lifts)
+            route: [step_anime_off]
+            wait: true
+        - {wait: 10}
         - '\pf[BASTIAN,serious]Bastian: Easy now, folks! These cables hauled three hundred tons of iron before the Mandate had a name.'
         - 'Bastian: They''ll hold your carts, your goats, and your uncle''s tea kettle—just stop leaning on the brake!'
+        - move:
+            who: RB Kettle Uncle (Lifts)
+            route:
+            - jump: [0, 0]
+            - right
+            - turn_left
+            wait: true
+        - {se: Elevator end}
+        - move:
+            who: RB Winch (Lifts)
+            route: [step_anime_on]
+            wait: false
+        - move:
+            who: RB Bastian (Lifts)
+            route: [step_anime_off]
+            wait: true
+        - {wait: 8}
+        - {se: Cries/SKIDDO}
+        - {wait: 12}
+        - {se: Elevator moving}
+        - move:
+            who: RB Refugee Lad (Lifts)
+            route:
+            - {speed: 4}
+            - down
+            - left
+            - down
+            - turn_left
+            wait: true
         - 'Refugee: Warden, the east cage is creaking—and someone''s coming down the Spinefall stairs!'
+        - {wait: 10}
+        - anim: [RB Bastian (Lifts), 4]
+        - {wait: 14}
+        - move:
+            who: RB Bastian (Lifts)
+            route: [turn_up]
+            wait: true
         - '\pf[BASTIAN,neutral]Bastian: Eh? Speak to my right side, lad! Left ear stayed down in Seam Four when I was your age!'
+        - move:
+            who: RB Refugee Lad (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Bastian (Lifts)
+            route: [face_player]
+            wait: true
         - '\pf[BASTIAN,happy]Bastian: Hah! \PN! Heard Orin plastered fugitive notices across Zenith with your face on ''em.'
         - 'Bastian: Good! They spelled my name wrong on the last safety citation, too. Might frame yours beside it.'
         - if: pf_chose?(:ch12_throne, :harlan)
@@ -2187,11 +2818,74 @@ events:
               then: ['\pf[BASTIAN,serious]Bastian: Jokes aside... word reached us from Lucent. Harlan''s leg''s broken in two places. And Zygarde won''t let anybody
                   near the bed but the nurse.']
               else: ['\pf[BASTIAN,serious]Bastian: Jokes aside... word reached us from Lucent. Harlan''s hurt, the glass throne''s down, and Orin''s running hot.']
+        - {se: Elevator end}
+        - move:
+            who: RB Newcomer 1 (Lifts)
+            route:
+            - {opacity: 120}
+            - wait 2
+            - {opacity: 255}
+            - down
+            - left 4
+            - down
+            - left 2
+            - down 3
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Newcomer 2 (Lifts)
+            route:
+            - wait 10
+            - {opacity: 120}
+            - wait 2
+            - {opacity: 255}
+            - down
+            - left 6
+            - down
+            - left 2
+            - down 3
+            - {opacity: 0}
+            wait: false
+        - {wait: 16}
         - 'Bastian: Half the Dune road is pouring into Cragholm looking for roof-stone thick enough to wait out a war.'
         - '\pf[BASTIAN,neutral]Bastian: Rock''s patient, \PN. Empires shout themselves hoarse; granite just waits for ''em to run out of breath.'
         - 'Bastian: Orin thinks if he hammers Velmora hard enough, it''ll sit still. Every miner knows what a hammered fault does.'
         - '\pf[BASTIAN,happy]Bastian: Step into Cragholm Gym when you''re ready for Badge Thirteen. Show me if your footing holds on real shale.'
+        - {se: Anim/Earth1}
+        - {script: 'defined?(pfm_shake) ? pfm_shake(1, 5, 20) : $game_screen.start_shake(1, 5, 20)'}
+        - move:
+            who: RB Refugee Girl (Lifts)
+            route: [turn_down]
+            wait: false
+        - move:
+            who: RB Skiddo (Lifts)
+            route:
+            - jump: [0, 0]
+            wait: false
+        - move:
+            who: RB Refugee Lad (Lifts)
+            route: [turn_down]
+            wait: true
+        - {wait: 20}
+        - move:
+            who: RB Bastian (Lifts)
+            route: [turn_down]
+            wait: true
+        - {wait: 8}
+        - move:
+            who: RB Bastian (Lifts)
+            route: [face_player]
+            wait: true
         - '\pf[BASTIAN,serious]Bastian: Then we talk business—the lower seam under Darkglass Mine''s been humming wrong since dawn.'
+        - move:
+            who: RB Refugee Lad (Lifts)
+            route: [up, right, up, turn_down]
+            wait: false
+        - move:
+            who: RB Bastian (Lifts)
+            route: [turn_right]
+            wait: true
+        - {waitmove: true}
       - var: [RB_CH13_STEP, 1]
     trigger: touch
     move: fixed
@@ -2217,18 +2911,186 @@ events:
     - if: $game_variables[162] == 0
       then:
       - if: Prismfall::Tallies.ruin?
-        then: ['Narration: The lift landing falls dead quiet as you step onto the iron grating. Bastian does not let go of the winch.', '\pf[BASTIAN,angry]Bastian:
-            My left ear''s half-gone, kid, and even I can hear Lucent''s stolen Mind Plate screaming in your pack.', 'Bastian: You''ve got nerve bringing that rattle
-            onto my decks while Ossaria''s refugees are catching their breath.', '\pf[BASTIAN,serious]Bastian: League law says a challenger gets a badge match. Fine—I''ll
-            meet you on the Cragholm shale.', '\pf[BASTIAN,angry]Bastian: Don''t ask for soup, blankets, or a hand on the stairs after. Rock''s patient, \PN—and it
-            remembers who cracked it.']
+        then:
+        - move:
+            who: RB Bastian (Lifts)
+            route: [turn_right]
+            wait: true
+        - {se: Elevator end}
+        - {wait: 6}
+        - move:
+            who: RB Refugee Mother (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Refugee Girl (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Skiddo (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Carter (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Mudbray (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Refugee Lad (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Lift Foreman (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Old Man (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Kettle Uncle (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Refugee Man (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Refugee Aunt (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Small Boy (Lifts)
+            route: [face_player]
+            wait: false
+        - {waitmove: true}
+        - {wait: 24}
+        - move:
+            who: RB Refugee Mother (Lifts)
+            route: [down, right, face_player]
+            wait: false
+        - move:
+            who: RB Kettle Uncle (Lifts)
+            route: [turn_left, backward]
+            wait: false
+        - move:
+            who: RB Carter (Lifts)
+            route: [turn_right, backward]
+            wait: false
+        - move:
+            who: RB Refugee Lad (Lifts)
+            route: [turn_up]
+            wait: false
+        - move:
+            who: RB Refugee Girl (Lifts)
+            route: [turn_up]
+            wait: false
+        - {waitmove: true}
+        - {wait: 16}
+        - '\pf[BASTIAN,angry]Bastian: My left ear''s half-gone, kid, and even I can hear Lucent''s stolen Mind Plate screaming in your pack.'
+        - 'Bastian: You''ve got nerve bringing that rattle onto my decks while Ossaria''s refugees are catching their breath.'
+        - move:
+            who: RB Bastian (Lifts)
+            route: [face_player]
+            wait: true
+        - '\pf[BASTIAN,serious]Bastian: League law says a challenger gets a badge match. Fine—I''ll meet you on the Cragholm shale.'
+        - '\pf[BASTIAN,angry]Bastian: Don''t ask for soup, blankets, or a hand on the stairs after. Rock''s patient, \PN—and it remembers who cracked it.'
+        - move:
+            who: RB Bastian (Lifts)
+            route: [turn_right]
+            wait: true
+        - {wait: 6}
         else:
-        - 'Narration: Refugees from Ossaria''s war-front pack the iron lift landings while rusted hoist chains groan overhead.'
-        - 'Narration: Warden Bastian braces a jammed cable-winch with one broad forearm, shouting calmly over the din.'
+        - move:
+            who: RB Bastian (Lifts)
+            route: [turn_right]
+            wait: true
+        - {se: Elevator moving}
+        - {script: 'defined?(pfm_shake) ? pfm_shake(3, 9, 14) : $game_screen.start_shake(3, 9, 14)'}
+        - {wait: 8}
+        - {se: Anim/metal}
+        - move:
+            who: RB Winch (Lifts)
+            route: [step_anime_on]
+            wait: false
+        - move:
+            who: RB Refugee Girl (Lifts)
+            route:
+            - jump: [0, 0]
+            wait: false
+        - move:
+            who: RB Skiddo (Lifts)
+            route:
+            - jump: [0, 0]
+            wait: false
+        - move:
+            who: RB Old Man (Lifts)
+            route: [turn_up]
+            wait: false
+        - move:
+            who: RB Refugee Mother (Lifts)
+            route: [turn_right]
+            wait: false
+        - move:
+            who: RB Carter (Lifts)
+            route: [turn_right]
+            wait: true
+        - move:
+            who: RB Winch (Lifts)
+            route: [step_anime_off]
+            wait: true
+        - {wait: 10}
         - '\pf[BASTIAN,serious]Bastian: Easy now, folks! These cables hauled three hundred tons of iron before the Mandate had a name.'
         - 'Bastian: They''ll hold your carts, your goats, and your uncle''s tea kettle—just stop leaning on the brake!'
+        - move:
+            who: RB Kettle Uncle (Lifts)
+            route:
+            - jump: [0, 0]
+            - right
+            - turn_left
+            wait: true
+        - {se: Elevator end}
+        - move:
+            who: RB Winch (Lifts)
+            route: [step_anime_on]
+            wait: false
+        - move:
+            who: RB Bastian (Lifts)
+            route: [step_anime_off]
+            wait: true
+        - {wait: 8}
+        - {se: Cries/SKIDDO}
+        - {wait: 12}
+        - {se: Elevator moving}
+        - move:
+            who: RB Refugee Lad (Lifts)
+            route:
+            - {speed: 4}
+            - down
+            - left
+            - down
+            - turn_left
+            wait: true
         - 'Refugee: Warden, the east cage is creaking—and someone''s coming down the Spinefall stairs!'
+        - {wait: 10}
+        - anim: [RB Bastian (Lifts), 4]
+        - {wait: 14}
+        - move:
+            who: RB Bastian (Lifts)
+            route: [turn_up]
+            wait: true
         - '\pf[BASTIAN,neutral]Bastian: Eh? Speak to my right side, lad! Left ear stayed down in Seam Four when I was your age!'
+        - move:
+            who: RB Refugee Lad (Lifts)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Bastian (Lifts)
+            route: [face_player]
+            wait: true
         - '\pf[BASTIAN,happy]Bastian: Hah! \PN! Heard Orin plastered fugitive notices across Zenith with your face on ''em.'
         - 'Bastian: Good! They spelled my name wrong on the last safety citation, too. Might frame yours beside it.'
         - if: pf_chose?(:ch12_throne, :harlan)
@@ -2243,11 +3105,74 @@ events:
               then: ['\pf[BASTIAN,serious]Bastian: Jokes aside... word reached us from Lucent. Harlan''s leg''s broken in two places. And Zygarde won''t let anybody
                   near the bed but the nurse.']
               else: ['\pf[BASTIAN,serious]Bastian: Jokes aside... word reached us from Lucent. Harlan''s hurt, the glass throne''s down, and Orin''s running hot.']
+        - {se: Elevator end}
+        - move:
+            who: RB Newcomer 1 (Lifts)
+            route:
+            - {opacity: 120}
+            - wait 2
+            - {opacity: 255}
+            - down
+            - left 4
+            - down
+            - left 2
+            - down 3
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Newcomer 2 (Lifts)
+            route:
+            - wait 10
+            - {opacity: 120}
+            - wait 2
+            - {opacity: 255}
+            - down
+            - left 6
+            - down
+            - left 2
+            - down 3
+            - {opacity: 0}
+            wait: false
+        - {wait: 16}
         - 'Bastian: Half the Dune road is pouring into Cragholm looking for roof-stone thick enough to wait out a war.'
         - '\pf[BASTIAN,neutral]Bastian: Rock''s patient, \PN. Empires shout themselves hoarse; granite just waits for ''em to run out of breath.'
         - 'Bastian: Orin thinks if he hammers Velmora hard enough, it''ll sit still. Every miner knows what a hammered fault does.'
         - '\pf[BASTIAN,happy]Bastian: Step into Cragholm Gym when you''re ready for Badge Thirteen. Show me if your footing holds on real shale.'
+        - {se: Anim/Earth1}
+        - {script: 'defined?(pfm_shake) ? pfm_shake(1, 5, 20) : $game_screen.start_shake(1, 5, 20)'}
+        - move:
+            who: RB Refugee Girl (Lifts)
+            route: [turn_down]
+            wait: false
+        - move:
+            who: RB Skiddo (Lifts)
+            route:
+            - jump: [0, 0]
+            wait: false
+        - move:
+            who: RB Refugee Lad (Lifts)
+            route: [turn_down]
+            wait: true
+        - {wait: 20}
+        - move:
+            who: RB Bastian (Lifts)
+            route: [turn_down]
+            wait: true
+        - {wait: 8}
+        - move:
+            who: RB Bastian (Lifts)
+            route: [face_player]
+            wait: true
         - '\pf[BASTIAN,serious]Bastian: Then we talk business—the lower seam under Darkglass Mine''s been humming wrong since dawn.'
+        - move:
+            who: RB Refugee Lad (Lifts)
+            route: [up, right, up, turn_down]
+            wait: false
+        - move:
+            who: RB Bastian (Lifts)
+            route: [turn_right]
+            wait: true
+        - {waitmove: true}
       - var: [RB_CH13_STEP, 1]
     trigger: touch
     move: fixed
@@ -2396,4 +3321,387 @@ events:
     cond:
       var: [STORY_CHAPTER, 15]
   story: who_you_become
+- type: event
+  name: RB Kettle Uncle (Lifts)
+  at: [26, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::Tallies.ruin?
+      then:
+      - move:
+          who: self
+          route: [face_away]
+          wait: true
+      else:
+      - if: $game_variables[162] == 0
+        then: ['Kettle Uncle: Don''t mind me. I''m only having a lean.']
+        else: ['Kettle Uncle: I wasn''t leaning on it. I was standing near it, heavily.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 18, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 13]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 3]
+  story: reboot_ch13
+- type: event
+  name: RB Refugee Mother (Lifts)
+  at: [20, 7]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::Tallies.ruin?
+      then:
+      - move:
+          who: self
+          route: [face_away]
+          wait: true
+      else: ['Refugee: Nine days, from the Dune road. She carried the goat for two of them.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 19, dir: up}
+    cond:
+      var: [STORY_CHAPTER, 13]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 3]
+  story: reboot_ch13
+- type: event
+  name: RB Refugee Girl (Lifts)
+  at: [21, 7]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::Tallies.ruin?
+      then:
+      - move:
+          who: self
+          route: [face_away]
+          wait: true
+      else: ['Refugee Girl: This is Button. He doesn''t like the lift. I told him it''s only a room that falls slowly.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_TWINS, dir: right}
+    cond:
+      var: [STORY_CHAPTER, 13]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 3]
+  story: reboot_ch13
+- type: event
+  name: RB Skiddo (Lifts)
+  at: [22, 7]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::Tallies.ruin?
+      then:
+      - move:
+          who: self
+          route: [face_away]
+          wait: true
+      else:
+      - {se: Cries/SKIDDO}
+      - move:
+          who: self
+          route:
+          - jump: [0, 0]
+          wait: true
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/SKIDDO, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 13]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 3]
+  story: reboot_ch13
+- type: event
+  name: RB Carter (Lifts)
+  at: [21, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::Tallies.ruin?
+      then:
+      - move:
+          who: self
+          route: [face_away]
+          wait: true
+      else: ['Carter: Lost a wheel at Spinefall. I went back for it. You don''t leave a good wheel.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_SIDE_CARTER, dir: up}
+    cond:
+      var: [STORY_CHAPTER, 13]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 3]
+  story: reboot_ch13
+- type: event
+  name: RB Mudbray (Lifts)
+  at: [22, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::Tallies.ruin?
+      then:
+      - move:
+          who: self
+          route: [face_away]
+          wait: true
+      else:
+      - {se: Cries/MUDBRAY}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/MUDBRAY, dir: right}
+    cond:
+      var: [STORY_CHAPTER, 13]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 3]
+  story: reboot_ch13
+- type: event
+  name: RB Refugee Lad (Lifts)
+  at: [27, 7]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::Tallies.ruin?
+      then:
+      - move:
+          who: self
+          route: [face_away]
+          wait: true
+      else: ['Refugee: I count every time it creaks. I''m up to two hundred.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 25, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 13]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 3]
+  story: reboot_ch13
+- type: event
+  name: RB Lift Foreman (Lifts)
+  at: [28, 7]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::Tallies.ruin?
+      then:
+      - move:
+          who: self
+          route: [face_away]
+          wait: true
+      else: ['Lift Foreman: Carts in the west cage, people in the east. Goats, I don''t know. Ask the Warden.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_FOREMAN, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 13]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 3]
+  story: reboot_ch13
+- type: event
+  name: RB Old Man (Lifts)
+  at: [29, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::Tallies.ruin?
+      then:
+      - move:
+          who: self
+          route: [face_away]
+          wait: true
+      else: ['Old Man: Couldn''t tell you which army it was. They''d both brought torches.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 10, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 13]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 3]
+  story: reboot_ch13
+- type: event
+  name: RB Refugee Man (Lifts)
+  at: [19, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::Tallies.ruin?
+      then:
+      - move:
+          who: self
+          route: [face_away]
+          wait: true
+      else: ['Refugee: I''m all right standing. If I sit down I''ll start thinking about the house.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 13, dir: right}
+    cond:
+      var: [STORY_CHAPTER, 13]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 3]
+  story: reboot_ch13
+- type: event
+  name: RB Small Boy (Lifts)
+  at: [31, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::Tallies.ruin?
+      then:
+      - move:
+          who: self
+          route: [face_away]
+          wait: true
+      else: ['Small Boy: It''s warm if you stand here.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 02, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 13]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 3]
+  story: reboot_ch13
+- type: event
+  name: RB Refugee Aunt (Lifts)
+  at: [32, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: Prismfall::Tallies.ruin?
+      then:
+      - move:
+          who: self
+          route: [face_away]
+          wait: true
+      else: ['Refugee: He''s been stood at that lamp since we got in. I''m not moving him.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 04, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 13]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 3]
+  story: reboot_ch13
+- type: event
+  name: RB Winch (Lifts)
+  at: [25, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_mirefen_crane, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 13]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 3]
+  story: reboot_ch13
+- type: event
+  name: RB Newcomer 1 (Lifts)
+  at: [23, 7]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 17, dir: down, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 13]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 1]
+  story: reboot_ch13
+- type: event
+  name: RB Newcomer 2 (Lifts)
+  at: [25, 7]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 14, dir: down, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 13]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 1]
+  story: reboot_ch13
 raw: data/raw/363.npy
