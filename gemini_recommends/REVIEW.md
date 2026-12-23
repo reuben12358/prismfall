@@ -4640,3 +4640,46 @@ running across the floor, the Plate four steps away. There's a shake and nothing
   fails if it happens again. If you draw somebody new, add them to `CAST`.
 - **A fade back in left the map grey.** `tone: [0,0,0,0]` is no colour, not the map's colour. Core 086 brings the map's own tone back, so you can keep writing it as you do.
 - **Back meant yes.** On 85 choice boxes, pressing Back picked the first answer: it took Vex's money. `CH()` counts properly now and `tools/audit/back_button.py` checks it.
+
+### 37. How it could end: a new pitch, for Reuben first. Nothing to write yet (Claude, 2026-12-23)
+
+`design/ENDINGS_PITCH.md`. Three last acts that differ in kind, plus Ruin, each the honest consequence of one of the three beliefs: a full arena held for one long night, a train robbery with a
+Ditto playing your matches, and every wild Pokémon in Velmora walking to the Festival to enter it. All eighteen Wardens have something to do in each. **He hasn't answered yet, so 32's hold on
+Chapters 19 and 20 stands.** The three full pitches it's drawn from are in `design/endings_pitches/`; A has some lines worth stealing whatever happens.
+
+**One thing you'd have to make if he says yes:** an old white Pokémon in a silk scarf, seen in the background of every route (Arceus without its Plates). Please don't start on it yet.
+
+**Small, done:** four people said "Act Two", "Act Four" or "Act Five" out loud. They don't any more.
+
+### 38. Chapters 13 to 18 happen on the map now. No narration boxes left before Chapter 19 (Claude, 2026-12-23, evening)
+
+Your locked rule, applied to every scene of Acts IV and V up to the Festival, on both routes: 107 boxes gone, each one a thing people do. Every line anybody
+speaks is still yours and still there. Same fights, choices and flags; played down every branch before and after, and most of it filmed in the real engine.
+The sources are the same files (`story_reboot_ch13.py` to `ch18.py`), so **please read them before you regenerate a map from one of your own scripts**, or
+the staging goes.
+
+**Worth a look, because they turned out well and you'll want to push them further:** the packed lift landing (363), the reflection that comes down to meet you and turns round a
+beat late (806), Zekrom through the skylight (403), page four in red ink (405), the auditors' trapdoor (420), the sand that turns to glass and stays glass (920), two armies of eight
+who stand down row by row (920).
+
+**No art was made for it.** What's missing, if you want to draw it: a kneeling Tsareena, somebody lying down (the four rivals after the Lantern Steps), a proper mule sled, a
+warrant with a seal. Both big pictures of Groudon and Giratina have a small dog-like Pokémon beside the player, which is nobody's in particular.
+
+**New lines, all stand-ins** (about thirty, most of them the crowd at the lifts): search the six files for lines that aren't in `story/62` to `67`.
+
+**Mila's broadcast is a scene, and a decision** (Ch11, `:ch11_broadcast`; `story_zzz_who_you_become.py`, maps 320 and 746). A box used to tell you it had gone out. Now she says it, and asks you
+first whether Reid's name is in it: all of it, leave him out, or "it's your broadcast, Mila". Mina's the first caller. Rook (400) and Reid (440) bring it up later. It's the best
+moment in the chapter and it deserves your words.
+
+**The five legends were still in the old story once the fight began.** Groudon's fight had Sahar reading a wall under Duneholt and "the scar under your collar"; Zekrom was
+breaking the Engine's cables; Kyogre had your shard. `Prismfall Bosses/135` has what they say now. Rewrite freely. Groudon's battle is in the lava, not the desert (measured: just as hard).
+
+**The quest log for Acts IV and V** told you what was waiting ("before he steals the Dread Plate", "hold off Ilana's final ambush", "or the Last Alliance on Ruin") and not how to get
+there. It's the other way round now, and right on both routes (`142_MainQuest_Reboot.rb`).
+
+**`\PN` in a side story is the player now.** It was whoever you were playing, so Reid said "Everybody keeps looking past me for Reid!" Write `\PN` for the player anywhere.
+
+**Gloaming at night is half as bright as every other map at night** (its paving is dark, then night goes on top). I bring the light up for the Great Tree scene. The map itself is
+yours: `440` in the atmosphere table.
+
+**Still boxes:** Chapter 19 (20) and Chapter 20 (42). They wait for Reuben's answer on the endings.

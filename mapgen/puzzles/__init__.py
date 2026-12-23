@@ -20,13 +20,15 @@ def modules():
 
 def run_all(verbose=True):
     from .core import verify
+    from .proofcache import remember
     bad = 0; lines = []
     for mod in modules():
-        for make, kw in mod.CHECKS:
-            ok, out = verify(make(), **kw) if callable(make) else make(**kw)
+        short = mod.__name__.rsplit('.', 1)[-1]
+        for i, (make, kw) in enumerate(mod.CHECKS):
+            ok, out = remember('%s.check%d' % (short, i), lambda: verify(make(), **kw) if callable(make) else make(**kw))
             lines += out; bad += 0 if ok else 1
-        for fn in getattr(mod, 'EXTRA', []):
-            ok, out = fn(); lines += out; bad += 0 if ok else 1
+        for i, fn in enumerate(getattr(mod, 'EXTRA', [])):
+            ok, out = remember('%s.extra%d' % (short, i), fn); lines += out; bad += 0 if ok else 1
     if verbose:
         for l in lines: print('PUZZLE', l)
     return bad, lines
@@ -35,7 +37,11 @@ def run_all(verbose=True):
 def run_built(verbose=True):
     """Engine-level proofs on maps_out/Data (see built.py)."""
     from . import built
-    bad, lines = built.run(modules())
+    from .proofcache import remember
+    bad, lines = 0, []
+    for mod in modules():
+        ok, out = remember('built.' + mod.__name__.rsplit('.', 1)[-1], lambda: (lambda r: (r[0] == 0, [r[0]] + r[1]))(built.run([mod])))
+        bad += out[0]; lines += out[1:]
     if verbose:
         for l in lines: print('PUZZLE', l)
     return bad, lines

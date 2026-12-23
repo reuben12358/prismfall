@@ -912,13 +912,55 @@ events:
       then:
       - if: $game_variables[163] == 0
         then:
-        - 'Narration: The hospice latch slides shut from within. Through the narrow shutter, Ysolde''s gaze is cold as winter glass.'
+        - {se: Door close}
+        - {wait: 8}
+        - {se: Switch}
+        - tone: [-62, -64, -36, 60, 16]
+        - move:
+            who: Hospice Duskull
+            route: [face_player, wait 6, backward]
+            wait: false
+        - {wait: 24}
+        - move:
+            who: RB Ysolde (Hospice step)
+            route: [down]
+            wait: true
+        - move:
+            who: RB Ysolde (Hospice step)
+            route:
+            - {opacity: 70}
+            - wait 1
+            - {opacity: 140}
+            - wait 1
+            - {opacity: 200}
+            - wait 1
+            - {opacity: 255}
+            wait: true
+        - {wait: 8}
         - '\pf[YSOLDE,angry]Ysolde: Every paper lamp inside dimmed the moment your shadow crossed the flagstones, \PN.'
         - 'Ysolde: My patients curl under their cots when stolen Plates rattle on your belt.'
         - '\pf[YSOLDE,serious]Ysolde: This roof shelters the bruised—not the hand that bruises them. My hospice is closed to you.'
         - '\pf[YSOLDE,angry]Ysolde: If you want Badge Fourteen, come to the Hollow Cathedral. Take your match and leave Gravenmoor to its dead.'
+        - move:
+            who: RB Ysolde (Hospice step)
+            route:
+            - {opacity: 190}
+            - wait 1
+            - {opacity: 120}
+            - wait 1
+            - {opacity: 50}
+            - wait 1
+            - {opacity: 0}
+            wait: true
+        - {se: Door close}
+        - {wait: 6}
+        - {se: Switch}
+        - tone: [0, 0, 0, 0, 30]
         - var: [RB_CH14_STEP, 1]
-        else: ['Narration: The Lantern Hospice door is barred from inside. Not even the paper lamps flicker.']
+        else:
+        - {se: Anim/Knock}
+        - {wait: 20}
+        - 'Lantern-Sister: We''re not open to you. Please don''t knock. They can hear it''s you.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
     trigger: touch
     move: fixed
@@ -1164,4 +1206,24 @@ events:
     cond:
       var: [STORY_CHAPTER, 14]
   story: errands
+- type: event
+  name: RB Ysolde (Hospice step)
+  at: [65, 35]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: YSOLDE, dir: down, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 14]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 1]
+  story: reboot_ch14
 raw: data/raw/380.npy

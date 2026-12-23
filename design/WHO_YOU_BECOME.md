@@ -74,3 +74,7 @@ the real engine with `RB_WYB=1|2|3`.
 
 Left alone: covering for Reid still saves Frostwick in Chapter 10. It already costs you Tessa, in the same chapter. Chapters 3, 5, 7 and 11 still have no
 decision of their own.
+
+**Chapter 11 has one of its own since the evening of 2026-12-23** (`:ch11_broadcast`). Before Mila goes up to the relay she asks whether to say it was Reid who
+pulled the deep-rail codes. *Say all of it* is sums, *leave Reid out of it* is people, *it's your broadcast, Mila* is land. Mina rings in the same night, Rook brings it up in Chapter 15 and Reid in Chapter
+17. The three beliefs stay even: people 35%, sums 36%, land 29% of 43,740 histories.

@@ -8,6 +8,7 @@ Reuben, 2026-12-23, on the six problems the review found: "fix these first then 
   * Verdance (Ch9) has a third answer: "It's your town, Juno. You call it." It was the third time the story asked people or
     the Plate; now it also asks who gets to decide.
   * Mirefen's third road costs somebody: the barges go home empty, and they were Lumen's. The vault costs a baker his oven.
+  * Mila's broadcast (Ch11, :ch11_broadcast) is heard: she says it herself, and asks you first whether Reid is in it.
   * The Plate count (Core 052): when Orin tries the Crucible early (Ch16) the people you stood with turn out. The Game Over is
     for the player nobody comes for.
   * People bring it up. Every one of these decisions is talked about at least twice later, and somebody always minds.
@@ -17,7 +18,7 @@ in. So run it AFTER story_reboot_ch6, 8, 9, 10, 12, 13, 16, 19 and story_zzz_tip
 Every event is named "RB ..." (the new story only). Lines are stand-ins in voice, for Gemini. Nobody says a word about the
 player's Pokemon, nobody warns you, and there are no narration boxes.
 
-    python3 -I layouts/story_zzz_who_you_become.py && python3 -I build.py 130 220 280 308 349 363 400 433 440 488 569 635 680 712 730 893 --no-preview
+    python3 -I layouts/story_zzz_who_you_become.py && python3 -I build.py 130 220 280 308 320 349 363 400 433 440 488 569 635 680 712 730 746 893 --no-preview
     Test: tools/harness/run_who_you_become.rb
 """
 import os
@@ -31,9 +32,11 @@ import story_reboot_ch6 as C6
 import story_reboot_ch8 as C8
 import story_reboot_ch9 as C9
 import story_reboot_ch10 as C10
+import story_reboot_ch11 as C11
 import story_reboot_ch12 as C12
 import story_reboot_ch13 as C13
 import story_reboot_ch16 as C16
+import story_reboot_ch17 as C17
 import story_reboot_ch19 as C19
 import story_zzz_tipping_point as TIP
 from story_reboot_ch1 import P, N, S, IF, CH, MV, SE, NAMES, page, ev
@@ -41,7 +44,7 @@ from story_zzz_early_faces import spec_of
 
 TAG = 'who_you_become'
 NAMES.update({'TESSA': 'Tessa', 'TAMSIN': 'Tamsin', 'ANJA': 'Anja', 'ROOK': 'Rook', 'ILSA': 'Ilsa', 'MILA': 'Mila', 'JUNO': 'Juno',
-              'MAREN': 'Maren', 'BRANN': 'Brann', 'HOLLIS': 'Hollis', 'CORVIN': 'Corvin', 'REID': 'Reid', 'BASTIAN': 'Bastian', 'VEX': 'Vex'})
+              'CELESTINE': 'Celestine', 'ILANA': 'Ilana', 'ODESSA': 'Odessa', 'ROMAN': 'Roman', 'MAREN': 'Maren', 'BRANN': 'Brann', 'HOLLIS': 'Hollis', 'CORVIN': 'Corvin', 'REID': 'Reid', 'BASTIAN': 'Bastian', 'VEX': 'Vex'})
 GRAN = "Mila's Grandmother"
 BLANK = page([])
 FADE = [{'tone': [-255, -255, -255, 0, 16]}, {'wait': 20}]
@@ -375,6 +378,71 @@ def anchorhold():
                        [N(who, "Mind the ropes.")]))]
 
 
+# ==== Chapter 11: Mila's broadcast (320 the terrace, 746 the roof) ============================================================
+# Tessa's pages are a list, and the last one is the Ore-Bridge. Every radio in Velmora is going to be on, and one of them is
+# Mina's. Until 2026-12-23 a box told you the broadcast had gone out; now you hear it, and what she says at the end is yours.
+def skyreach():
+    asks = [
+        MV('RB Mila (Evac)', ['face_player']), {'wait': 6},
+        P('MILA', 'serious', "\\PN. One thing, before I go up."),
+        N('Mila', "The last page is Ironreach. It says somebody pulled the deep-rail codes. It doesn't say who. We know who."),
+        P('MILA', 'sad', "Mina's got a radio in her kitchen. I've seen it. It's got a sock on the aerial."),
+        P('MILA', 'neutral', "Do I say it was Reid?"),
+        CH(["Say all of it.", "Leave Reid out of it.", "It's your broadcast, Mila."],
+           [[S('pf_choose(:ch11_broadcast, :all)'),
+             P('MILA', 'serious', "All of it. Okay. ...I'll say it quick.")],
+            [S('pf_choose(:ch11_broadcast, :spare)'),
+             P('MILA', 'neutral', "Then I'll read up to there and stop. But I'm not going to say that's the end. If somebody asks me, I'm not lying about it.")],
+            [S('pf_choose(:ch11_broadcast, :mila)'),
+             P('MILA', 'shocked', "Mine? ...I was sort of hoping you'd just tell me."),
+             P('MILA', 'neutral', "Okay. I'll know by the time I'm up there.")]], cancel=0),
+    ]
+    fix = Put().at("Bold kid. Catch my master roof key", asks)
+    edit(320, C11.skyreach_mast(), C11.TAG, fix, 'Skyreach')
+
+
+def spire_roof():
+    page_down = [SE('GUI storage put down'), {'wait': 18}]
+    speech = [
+        SE('PC access'), {'wait': 20}, MV('player', ['turn_up']), {'wait': 14},
+        P('MILA', 'neutral', "Is it on? ...Hello. I'm Mila. I'm from Frostwick. You won't know where that is."),
+        P('MILA', 'serious', "I've got some pages out of a Directorate survey. There's a stamp on them. It's from six months before Lumen went dark."),
+        N('Mila', "They're a list. Lumen's on it. Duneholt's on it, and Mirefen, and Verdance, and us."),
+        P('MILA', 'serious', "So if it's gone wrong where you live, and somebody told you it was the weather, it wasn't. You were on a list."),
+    ] + page_down + by('ch11_broadcast', {
+        'all': [P('MILA', 'sad', "Last page. Ironreach. The codes for the deep rail got pulled by somebody I know. His name's Reid. He's from Ferrow's Landing."),
+                {'wait': 20},
+                N('Mila', "He thought he was keeping the lights on. He wasn't. ...That's everything. That's all the pages.")],
+        'spare': [P('MILA', 'sad', "There's one more page. It's Ironreach."),
+                  {'wait': 34},
+                  P('MILA', 'neutral', "I'm not reading you that one. I'm just telling you there is one."),
+                  P('VEX', 'smug', "Ooh. What's on that one?"),
+                  P('MILA', 'angry', "Shut UP, Vex.")],
+        'mila': [P('MILA', 'neutral', "Last page. It's Ironreach, and it's about my friend. His name's Reid. He pulled the codes, and he was wrong."),
+                 {'wait': 20},
+                 P('MILA', 'happy', "I'm still saving him a seat at my gran's. So he'd better hear this. That's all the pages.")]},
+        [N('Mila', "...That's everything. That's all the pages.")]) + [{'wait': 16}]
+    first_call = by('ch11_broadcast', {
+        'all': [P('ODESSA', 'serious', "First call in was from Lumen. A girl. Mina, she said. She didn't say anything after that. She just stayed on.")],
+        'spare': [P('ODESSA', 'deadpan', "First call in was Rook, down in Lumen, wanting to know what's on the page she wouldn't read. I said the line was bad.")],
+        'mila': [P('ODESSA', 'happy', "First call in was from Lumen. A girl. Mina, she said. She wants to know if your gran does two seats.")]}, [])
+    fix = Put()
+    fix.at("Tessa's Ossuary proofs surge live", speech, 'instead')
+    fix.at("hit every mast in Velmora like a thunderclap", first_call)
+    evs = C11.spire_roof()
+
+    def vex_first(cmds):
+        """his "you just froze my siphon" comes straight after the Blizzard, not after the broadcast"""
+        i = next((n for n, c in enumerate(cmds) if isinstance(c, str) and 'froze my siphon' in c), None)
+        j = next((n for n, c in enumerate(cmds) if isinstance(c, str) and "Tessa's Ossuary proofs" in c), None)
+        if i is None or j is None or i < j: return cmds
+        k = j
+        while not isinstance(cmds[k - 1], str): k -= 1      # before the relay's own noises
+        return cmds[:k] + [cmds[i]] + cmds[k:i] + cmds[i + 1:]
+    evs = [dict(e, pages=[dict(p, commands=walk(p.get('commands') or [], vex_first)) for p in e['pages']]) for e in evs]
+    edit(746, evs, C11.TAG, fix, 'Stormwatch Spire')
+
+
 # ==== Chapter 12: you can only reach one (349) ================================================================================
 def throne():
     SMALL, MI = 'RB Zygarde small (Throne)', 'RB Mila (Throne)'
@@ -539,6 +607,10 @@ def cogsworth():
                     + by('ch4_lumen_split', {
                         'hold_square': [P('ROOK', 'happy', "They still talk about you in the square, you know. There's a kid who does you. He does the arms.")],
                         'rush_vault': [P('ROOK', 'sad', "The square's still got the marks on it, from that night. I asked you down that vault, and you came. So half of those are mine.")]}, [])
+                    + by('ch11_broadcast', {
+                        'all': [P('ROOK', 'sad', "Somebody painted a word on Mina's door, after the radio. I sent the Guard round with a bucket. Then I went and did most of it myself.")],
+                        'spare': [P('ROOK', 'serious', "I know what's on that page. The one Mila wouldn't read. People ask me every day, and I look at them and say I don't.")],
+                        'mila': [P('ROOK', 'happy', "There's a chair outside Mina's door now. People leave things on it for Reid. Socks, mostly. Somebody left a whole pie.")]}, [])
                     + [P('ROOK', 'serious', "Go on. I'm waiting for him to be in a good mood. I've brought a chair.")],
                     [P('ROOK', 'deadpan', "Still not here.")])]
 
@@ -548,11 +620,12 @@ def underveil_gym():
     MA = 'RB Maren (Underveil Gym)'
     source = C16.underveil_gym()
     lit = "The Crucible. He's lighting it. He hasn't got all of them yet, and he's lighting it anyway!"
-    dark = [{'tone': [-130, -130, -110, 0, 10]}, SE('Anim/HyperBeam'), {'wait': 24}]
+    # all three nights look at the same sky (C16): it lights up here, and on the quiet night it doesn't
+    dark = C16.look_up() + C16.lit()
     held = dark + [
         P('BRANN', 'shocked', lit),
         IF("Prismfall::Tallies.turned_out?(:nadir)", [
-            SE('Door slide'), show(MA), {'wait': 12},
+            SE('Door slide'), show(MA), IF(C16.UP_FRONT, [MV(MA, ['up', 'up', 'up', 'turn_left'])], [MV(MA, ['down', 'down', 'down', 'down'])]), {'wait': 6},
             P('MAREN', 'neutral', "Sit down, big man. It won't catch."),
             N('Maren', "It wants feeding, that thing, and everything it eats goes up on barges. Every one between here and the top's got a chain through it. My lot, and some who aren't my lot. It'll starve.")]),
         IF("Prismfall::Tallies.turned_out?(:verdance)", [
@@ -563,11 +636,11 @@ def underveil_gym():
             SE('Phone'), {'wait': 10},
             N(GRAN, "It's Mila's gran. He sent up to Frostwick for our firewood."),
             N(GRAN, "So we've tipped it down the mountain and put the stoves out. It's perishing, so hurry up.")]),
-        {'tone': [0, 0, 0, 0, 24]}, {'wait': 24},
+        {'tone': [0, 0, 0, 0, 24]}, {'wait': 24}, *C16.burns_out(),
         P('BRANN', 'shocked', "...It's gone out."),
         P('BRANN', 'happy', "Nobody told them to do that. I didn't tell them to do that."),
         N('Brann', "That was you, \\PN. Not today. A good while back."),
-    ]
+    ] + C16.look_back()
     alone = dark + [
         P('BRANN', 'shocked', "The Crucible. He's lighting it. He's not even waiting for the Festival!"),
         P('BRANN', 'panic', "I asked Maren. I sent to Verdance, and Frostwick, and everybody else I could think of."),
@@ -579,16 +652,29 @@ def underveil_gym():
             if not (isinstance(c, dict) and c.get('if') == 'Prismfall::Tallies.ignition?'): continue
             over, on = c['then'], c['else']
             keep = [x for x in over if 'Too many Plates slipped through our hands' in str(x) or 'game_over' in str(x)]
-            sky = next(x for x in on if isinstance(x, str) and 'skyline stays dark' in x)
-            if len(keep) != 2: raise SystemExit("story_zzz_who_you_become: Brann's last line isn't there")
+            quiet = C16.quiet_night()                                    # nobody came, and nobody had to: the sky stays dark, and you see it
+            if len(keep) != 2 or on[:len(quiet)] != quiet: raise SystemExit("story_zzz_who_you_become: Brann's last line or the quiet night isn't there")
             fix.done += 1
-            return cmds[:i] + [dict(c, then=alone + keep, **{'else': [IF('Prismfall::Tallies.held_down?', held, [sky])] + [x for x in on if x is not sky]})] + cmds[i + 1:]
+            return cmds[:i] + [dict(c, then=alone + keep, **{'else': [IF('Prismfall::Tallies.held_down?', held, quiet)] + on[len(quiet):]})] + cmds[i + 1:]
         return cmds
     fix.done = 0
     edit(433, source, C16.TAG, fix, 'Underveil Gym')
     if not fix.done: raise SystemExit('story_zzz_who_you_become: no ignition check on 433')
     SL.patch(spec_of(433), 433, [ev(MA, (13, 12), BLANK, page([], 'MAREN', 'left', cond={'var': [C16.STEP, 3]}, opacity=0, through=True),
                                     page([], cond={'var': [C16.STEP, 4]}))], tag=TAG)
+
+
+# ==== Chapter 17: Reid has heard it too (440, the Great Tree, if he's the one beside you) =======================================
+def great_tree():
+    heard = IF('pf_chose?(:ch8_reids_bridge, :cover) || pf_chose?(:ch8_reids_bridge, :let_cross)', [
+        IF('Prismfall::Choices.get(:ch11_broadcast)', [MV('RB Reid (Great Tree)', ['face_player']), {'wait': 8}])] + by('ch11_broadcast', {
+            'all': [P('REID', 'neutral', "So everybody in Velmora knows my name now."),
+                    P('REID', 'sad', "...It's not how I practised it.")],
+            'spare': [P('REID', 'neutral', "There was a page Mila wouldn't read. I was in a noodle shop. Everybody in there was guessing."),
+                      P('REID', 'sad', "I didn't say anything. I just paid and left.")],
+            'mila': [P('REID', 'neutral', "I heard Mila. I was in a noodle shop. The whole place went quiet, and I still had a mouthful."),
+                     P('REID', 'happy', "...Is there really a seat?")]}, []))
+    edit(440, C17.gloaming(), C17.TAG, Put().at("Well fought, both of you.", [heard]), 'the Great Tree')
 
 
 # ==== Chapter 17: Tamsin, who isn't following you (440) =======================================================================
@@ -637,11 +723,11 @@ def coronation_road():
 
 def main():
     SL.patch(spec_of(130), 130, loomhouse(), tag=TAG)
-    for make in (mirefen, ore_bridge, rootdeep, verdance, whalebone_road, ice_vault, waystation, throne, gallery, cragholm, underveil_gym, coronation_road): make()
+    for make in (mirefen, ore_bridge, rootdeep, verdance, whalebone_road, ice_vault, waystation, skyreach, spire_roof, throne, gallery, cragholm, underveil_gym, great_tree, coronation_road): make()
     SL.patch(spec_of(730), 730, anchorhold(), tag=TAG)
     SL.patch(spec_of(400), 400, cogsworth(), tag=TAG)
     SL.patch(spec_of(440), 440, gloaming(), tag=TAG)
-    print('story_zzz_who_you_become: 16 maps')
+    print('story_zzz_who_you_become: 18 maps')
 
 
 if __name__ == '__main__':

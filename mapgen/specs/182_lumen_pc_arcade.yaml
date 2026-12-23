@@ -4856,7 +4856,7 @@ events:
         - 'Arcade Floor Manager: Power''s steady! Take this Light Clay—our PCs and Mart counters stay open right through the night!'
         - {script: 'pbReceiveItem(:LIGHTCLAY)'}
         - 'Arcade Floor Manager: Funny—that third Rotom kept staring at your Pokédex.'
-        - 'Arcade Floor Manager: Leave your number; if it won''t settle by Act Three, I''ll call with a Rotom Catalog!'
+        - 'Arcade Floor Manager: Leave your number. If it won''t settle, I''ll call you with a Rotom Catalog!'
         - {script: 'pfm_set(:sq18_arcade_rotom_done)'}
         - {script: $game_map.need_refresh = true}
         else: ['Arcade Floor Manager: Those little plasma gremlins bolted out of the basement relays the minute the grid flickered!', 'Arcade Floor Manager: Coax

@@ -658,6 +658,17 @@ module WR4
     h["LAD6"] = story(:WYRM_RIDER, "Tova", 0, 18, 90, :DRAGONS_DEN, "Ch20 Grounds Ladder rung 6, Wyrm Rider Tova (Dragon's Den)")
     h["BKYO"] = wild_boss(:KYOGRE_ISENMAR, 55, 10, "Ch12 Kyogre, Isenmar (Frozen Lake -> Water Surface; cap 55)")
     h["BGRO"] = wild_boss(:GROUDON_UNDERSANDS, 67, 13, "Ch14 Groudon, the Undersands (Desert; cap 67)")
+    # the new story's (S195, Bosses 135): Chapter 13, in the lava under Darkglass; BGRB is the same fight in the desert
+    { "BGRA" => [true, "Ch13 Groudon, under Darkglass (Volcanic; cap 74)"], "BGRB" => [false, "Ch13 Groudon, as it was (Desert; cap 74)"] }.each do |id, (on, label)|
+      h[id] = wild_boss(:GROUDON_UNDERSANDS, 74, 13, label).merge(:start => proc {
+        was = $game_switches[195]
+        $game_switches[195] = on
+        setBattleRule("canLose")
+        r = Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS, can_lose: true)
+        $game_switches[195] = was
+        r
+      })
+    end
     h["BGIR"] = wild_boss(:GIRATINA_DEPTHS, 71, 14, "Ch15 Giratina, Reverse Depths (Inverse; cap 71)")
     h["BZEK"] = wild_boss(:ZEKROM_ENGINE, 75, 15, "Ch16 Zekrom, the Cogsworth Engine (Factory -> Scrapyard; cap 75)")
     h["BORI"] = wild_boss(:GIRATINA_ORIGIN_TRIAL, 71, 14, "Ruin R1 Giratina-Origin trial (Inverse; cap 71; the AI never holds back: the :overpowered road)")

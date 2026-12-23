@@ -121,7 +121,7 @@ events:
   text: LANTERN HOSPICE — 'Keep the lamp trimmed until morning. No one crosses the moor alone.'
 - type: event
   name: RB Ysolde (Hospice)
-  at: [14, 11]
+  at: [14, 8]
   pages:
   - commands: []
     trigger: action
@@ -129,29 +129,114 @@ events:
   - commands:
     - if: $game_variables[163] == 0
       then:
-      - 'Narration: Paper lanterns drift softly beside low cots where wild Ghost and Ice Pokémon rest, shivering in quiet warmth.'
-      - 'Narration: Warden Ysolde lowers a brass censer, her voice as unhurried as candlelight in a stone nave.'
+      - move:
+          who: player
+          route: [up 2]
+          wait: true
+      - {wait: 14}
+      - {se: Bell}
+      - {wait: 12}
+      - move:
+          who: RB Snorunt (Hospice)
+          route: [step_anime_off]
+          wait: true
+      - {wait: 16}
+      - {se: Cries/SNORUNT}
+      - {wait: 10}
+      - move:
+          who: RB Ysolde (Hospice)
+          route: [turn_down, wait 4, down 3, face_player]
+          wait: true
       - '\pf[YSOLDE,neutral]Ysolde: Step softly, \PN. Leave the iron clamor of Cragholm on the threshold.'
       - 'Ysolde: Every tremor from Lake Rime and Darkglass rings through Antumbra like a cracked bell.'
       - '\pf[YSOLDE,sad]Ysolde: Crownhaven speaks of the seventeen Plates like weapons, or fuel, or crowns.'
+      - move:
+          who: RB Ysolde (Hospice)
+          route: [turn_up]
+          wait: true
       - 'Ysolde: Here, we sit in the dark beside the creatures who feel each seam tear open.'
+      - {wait: 6}
+      - move:
+          who: RB Ysolde (Hospice)
+          route: [turn_left]
+          wait: true
       - '\pf[YSOLDE,neutral]Ysolde: Another traveller wandered in out of the moor mist an hour ago—stubborn boots, ink-stained sleeves.'
       - if: pfm?(:rb_tessa_split)
-        then: ['Narration: By the misty doorway, Tessa shakes rain from her notebook, looking up with cool, unblinking grit.', '\pf[TESSA,serious]Tessa: Don''t look
-            surprised, \PN. We don''t have to walk together to chase the same ghosts through this fog.', 'Tessa: Directorate scouts turned back from the Barrow steps
-            an hour ago. Whatever''s down there rattled them badly.', '\pf[TESSA,neutral]Tessa: Earn Ysolde''s badge and see for yourself. Just don''t expect me to
-            cover your flank on the way out.']
-        else: ['Narration: By the misty doorway, Tessa wrings cold moor-fog from her scarf, boots caked in pale peat.', '\pf[TESSA,neutral]Tessa: Glad you made it
-            through the fog, \PN. Half the trail-markers out on Downflame Road vanished overnight.', '\pf[TESSA,serious]Tessa: I followed Orin''s survey flags all
-            the way to the Barrow steps—and found out his teams won''t go near the arch.', 'Tessa: Whatever sleeps beneath Gravenmoor actually scares the Directorate.
-            Which tells me we''re in the right place.', '\pf[TESSA,happy]Tessa: Win Ysolde''s badge and steady your squad. I''ll keep an eye on the moor road till
-            you''re back.']
+        then:
+        - {se: Anim/Water2}
+        - move:
+            who: RB Tessa (Hospice)
+            route:
+            - jump: [0, 0]
+            wait: true
+        - {wait: 6}
+        - move:
+            who: player
+            route: [turn_left]
+            wait: true
+        - {wait: 16}
+        - move:
+            who: RB Tessa (Hospice)
+            route: [turn_right]
+            wait: true
+        - '\pf[TESSA,serious]Tessa: Don''t look surprised, \PN. We don''t have to walk together to chase the same ghosts through this fog.'
+        - 'Tessa: Directorate scouts turned back from the Barrow steps an hour ago. Whatever''s down there rattled them badly.'
+        - '\pf[TESSA,neutral]Tessa: Earn Ysolde''s badge and see for yourself. Just don''t expect me to cover your flank on the way out.'
+        - move:
+            who: RB Tessa (Hospice)
+            route:
+            - through_on
+            - down
+            - right 2
+            - down
+            - {opacity: 0}
+            wait: true
+        - {se: Door exit}
+        - {wait: 10}
+        else:
+        - {se: Anim/Water2}
+        - move:
+            who: RB Tessa (Hospice)
+            route:
+            - jump: [0, 0]
+            wait: true
+        - {wait: 6}
+        - move:
+            who: player
+            route: [turn_left]
+            wait: true
+        - move:
+            who: RB Tessa (Hospice)
+            route: [turn_right, right, up, right]
+            wait: true
+        - '\pf[TESSA,neutral]Tessa: Glad you made it through the fog, \PN. Half the trail-markers out on Downflame Road vanished overnight.'
+        - '\pf[TESSA,serious]Tessa: I followed Orin''s survey flags all the way to the Barrow steps—and found out his teams won''t go near the arch.'
+        - 'Tessa: Whatever sleeps beneath Gravenmoor actually scares the Directorate. Which tells me we''re in the right place.'
+        - '\pf[TESSA,happy]Tessa: Win Ysolde''s badge and steady your squad. I''ll keep an eye on the moor road till you''re back.'
+        - move:
+            who: RB Tessa (Hospice)
+            route:
+            - through_on
+            - {speed: 4}
+            - down 3
+            - {opacity: 0}
+            wait: true
+        - {se: Door exit}
+        - {wait: 10}
+      - move:
+          who: RB Ysolde (Hospice)
+          route: [face_player]
+          wait: false
+      - move:
+          who: player
+          route: [turn_right]
+          wait: true
       - '\pf[YSOLDE,happy]Ysolde: The living always hurry so loudly through fog. Meet me inside the Hollow Cathedral when your lantern is steady.'
       - 'Ysolde: Let the quiet test whether you carry anger, \PN—or care.'
       - var: [RB_CH14_STEP, 1]
     trigger: autorun
     move: fixed
-    graphic: {sprite: YSOLDE, dir: down}
+    graphic: {sprite: YSOLDE, dir: up}
     cond:
       var: [STORY_CHAPTER, 14]
   - commands: ['\pf[YSOLDE,neutral]Ysolde: The Hollow Cathedral waits north of the plaza, \PN. Listen to the bells before you knock.']
@@ -165,5 +250,189 @@ events:
     move: fixed
     cond:
       var: [RB_CH14_STEP, 2]
+  story: reboot_ch14
+- type: event
+  name: RB Tessa (Hospice)
+  at: [9, 13]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: TESSA, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 1]
+  story: reboot_ch14
+- type: event
+  name: RB Snorunt (Hospice)
+  at: [14, 7]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/SNORUNT}
+    - move:
+        who: self
+        route: [turn_down]
+        wait: true
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/SNORUNT, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+    step_anime: true
+  - commands:
+    - {se: Cries/SNORUNT}
+    - move:
+        who: self
+        route: [turn_down]
+        wait: true
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/SNORUNT, dir: down}
+    cond:
+      var: [RB_CH14_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 3]
+  story: reboot_ch14
+- type: event
+  name: RB Shuppet (Hospice)
+  at: [5, 7]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/SHUPPET}
+    - move:
+        who: self
+        route: [turn_down]
+        wait: true
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/SHUPPET, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  - commands:
+    - {se: Cries/SHUPPET}
+    - move:
+        who: self
+        route: [turn_down]
+        wait: true
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/SHUPPET, dir: down}
+    cond:
+      var: [RB_CH14_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 3]
+  story: reboot_ch14
+- type: event
+  name: RB Cubchoo (Hospice)
+  at: [5, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/CUBCHOO}
+    - move:
+        who: self
+        route: [turn_down]
+        wait: true
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/CUBCHOO, dir: right}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  - commands:
+    - {se: Cries/CUBCHOO}
+    - move:
+        who: self
+        route: [turn_down]
+        wait: true
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/CUBCHOO, dir: right}
+    cond:
+      var: [RB_CH14_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 3]
+  story: reboot_ch14
+- type: event
+  name: RB Phantump (Hospice)
+  at: [8, 6]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/PHANTUMP}
+    - move:
+        who: self
+        route: [turn_down]
+        wait: true
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/PHANTUMP, dir: up}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  - commands:
+    - {se: Cries/PHANTUMP}
+    - move:
+        who: self
+        route: [turn_down]
+        wait: true
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/PHANTUMP, dir: up}
+    cond:
+      var: [RB_CH14_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 3]
+  story: reboot_ch14
+- type: event
+  name: RB Lampent (Hospice)
+  at: [9, 11]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: custom
+    speed: 1
+    freq: 3
+    through: true
+    step_anime: true
+    cond:
+      var: [STORY_CHAPTER, 14]
+    graphic: {sprite: Followers/LAMPENT, dir: left}
+    route: [left 2, wait 40, up 2, wait 30, right 2, wait 40, down 2, wait 30]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 3]
   story: reboot_ch14
 raw: data/raw/384.npy

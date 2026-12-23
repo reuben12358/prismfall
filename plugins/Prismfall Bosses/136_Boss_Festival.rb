@@ -1,5 +1,5 @@
 #===============================================================================
-# Prismfall Bosses - 135 The Festival's aces (Claude, 2026-12-23; Core 082, design/FESTIVAL_WEB.md)
+# Prismfall Bosses - 136 The Festival's aces (Claude, 2026-12-23; Core 082, design/FESTIVAL_WEB.md)
 #-------------------------------------------------------------------------------
 # Whoever the web sends has their ace shielded, as the rivals' always were at the Festival (126): two bars, and three in the
 # final (four on Hard). Harlan keeps his own (126). Not on Casual, as everywhere. A rival's match is fought in three stages

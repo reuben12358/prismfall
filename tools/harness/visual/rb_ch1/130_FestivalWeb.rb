@@ -7,10 +7,10 @@
 # The histories are the first, second and fourth of tools/audit/festival_web.rb.
 #===============================================================================
 class << DemoRun
-  WEB_KEYS = %i[ch1_tide_stone ch2_moths ch4_lumen_split ch6_mirefen_strike ch8_reids_bridge ch9_siege ch10_standoff ch10_mila_split ch10_kyogre ch12_throne ch15_roman_deal].freeze
-  WEB_SAID = [%i[deal them hold_square third_road cover gates mediate reid_returns sea harlan backs_orin],
-              %i[turned_in proof rush_vault convoy turn_in vault hollis stop_solis sleep plate clean],
-              %i[deal tamsin hold_square strike let_cross juno astrid save_frostwick stay zygarde backs_orin]].freeze
+  WEB_KEYS = %i[ch1_tide_stone ch2_moths ch4_lumen_split ch6_mirefen_strike ch8_reids_bridge ch9_siege ch10_standoff ch10_mila_split ch10_kyogre ch11_broadcast ch12_throne ch15_roman_deal].freeze
+  WEB_SAID = [%i[deal them hold_square third_road cover gates mediate reid_returns sea spare harlan backs_orin],
+              %i[turned_in proof rush_vault convoy turn_in vault hollis stop_solis sleep all plate clean],
+              %i[deal tamsin hold_square strike let_cross juno astrid save_frostwick stay mila zygarde backs_orin]].freeze
 
   def w_rb23
     n = ENV["RB_WEB"].to_i.clamp(1, 3) - 1

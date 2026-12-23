@@ -74,6 +74,21 @@ events:
     step_anime: false
     commands: [Look across the flooded side aisles — you're standing in the upper nave of old Aurelia's cathedral. The crypts below are still underwater., Sahar Ostrand
         spent three nights copying those golden altar mosaics before heading down to Edda's dive barge.]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH16_STEP, 1]
+    story: reboot_ch16
+  - graphic: {sprite: trainer_LANTERN_ACOLYTE, dir: right}
+    trigger: action
+    move: fixed
+    step_anime: false
+    commands: [Look across the flooded side aisles — you're standing in the upper nave of old Aurelia's cathedral. The crypts below are still underwater., Sahar Ostrand
+        spent three nights copying those golden altar mosaics before heading down to Edda's dive barge.]
+    cond:
+      var: [STORY_CHAPTER, 17]
+    story: reboot_ch16
 - type: event
   name: Quiet Mourner
   at: [19, 25]
@@ -103,17 +118,129 @@ events:
   - commands:
     - if: $game_variables[165] == 1 && !Prismfall::Tallies.ruin?
       then:
-      - 'Narration: Vex crouches atop the sunken altar beside a sputtering siphon box, wild-eyed as black water laps the steps.'
-      - 'Narration: Behind you, Warden Nyx swings the iron south-arch gate shut with one gloved hand.'
+      - if: $game_player.y == 13
+        then:
+        - {script: 'r = []
+
+            x, y = $game_player.x, $game_player.y
+
+            r += [PBMoveRoute::RIGHT] * [18 - x, 0].max + [PBMoveRoute::LEFT] * [x - 18, 0].max
+
+            x = 18
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_DOWN], true)'}
+        - {waitmove: true}
+      - {script: 'r = []
+
+          x, y = $game_player.x, $game_player.y
+
+          r += [PBMoveRoute::DOWN] * [16 - y, 0].max + [PBMoveRoute::UP] * [y - 16, 0].max
+
+          y = 16
+
+          r += [PBMoveRoute::RIGHT] * [17 - x, 0].max + [PBMoveRoute::LEFT] * [x - 17, 0].max
+
+          x = 17
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+      - {waitmove: true}
+      - {se: Anim/Paralyze1}
+      - move:
+          who: RB Siphon box
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {wait: 8}
+      - {se: Anim/Paralyze1}
+      - {wait: 6}
+      - {script: 'pbScrollMapTo(17, 26, 5)'}
+      - move:
+          who: RB Nyx (Cathedral)
+          route: [left, turn_down, wait 5]
+          wait: true
+      - {se: Anim/Crash}
+      - move:
+          who: RB South gate (middle)
+          route:
+          - {opacity: 255}
+          wait: true
+      - {script: 'pfm_shake(4, 9, 12) rescue nil'}
+      - {wait: 10}
+      - move:
+          who: RB Nyx (Cathedral)
+          route: [turn_up, wait 6]
+          wait: true
+      - move:
+          who: RB Nyx (Cathedral)
+          route:
+          - right
+          - {speed: 4}
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          wait: false
+      - {script: pbScrollMapToPlayer(5)}
+      - move:
+          who: RB Vex (Altar)
+          route:
+          - jump: [0, 0]
+          - turn_right
+          - wait 2
+          - turn_down
+          wait: true
       - '\pf[VEX,angry]Vex: Stay back, both of you! I know how Orin''s math works—there''s no chair at his table for a street fixer!'
       - '\pf[VEX,smug]Vex: Once that Crucible fires, guys like me get swept under the rug. One Dread Plate buys me a boat off this continent!'
       - '\pf[NYX,deadpan]Nyx: You spent four whole acts slithering through everybody else''s basements, Vex. Funny how they all end in mine.'
       - '\pf[NYX,serious]Nyx: You ran out of tunnels—and out of buyers. Take him down, \PN.'
       - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:FIXER_VEX, "Vex", 5)
         then:
+        - {se: Anim/Paralyze3}
+        - move:
+            who: RB Siphon box
+            route:
+            - step_anime_off
+            - jump: [0, 0]
+            wait: false
+        - move:
+            who: RB Vex (Altar)
+            route: [turn_left, wait 3, turn_right, wait 3, turn_down]
+            wait: true
         - '\pf[VEX,panic]Vex: No—no, my whole squad''s out! Hey, wait—easy! Don''t throw me in Nyx''s lockup, I''ll talk!'
         - '\pf[NYX,smug]Nyx: Dry cell, cold porridge, zero windows—consider it a lovely sabbatical until the Equinox passes.'
         - '\pf[NYX,happy]Nyx: Maren, collect the trash. Velmora''s done tripping over Vex''s errands.'
+        - move:
+            who: RB Maren (Cathedral)
+            route:
+            - {opacity: 255}
+            - {speed: 4}
+            - up
+            - up
+            - up
+            - up
+            - up
+            - up
+            - up
+            - up
+            - up
+            - left
+            wait: true
+        - move:
+            who: RB Vex (Altar)
+            route:
+            - jump: [0, 0]
+            - turn_right
+            wait: true
+        - {wait: 6}
         - tone: [-255, -255, -255, 0, 18]
         - {wait: 18}
         - move:
@@ -121,15 +248,61 @@ events:
             route:
             - {opacity: 0}
             wait: true
+        - move:
+            who: RB Maren (Cathedral)
+            route:
+            - {opacity: 0}
+            wait: true
+        - move:
+            who: RB Siphon box
+            route:
+            - {opacity: 0}
+            wait: true
+        - {se: Door close}
+        - {wait: 16}
         - tone: [0, 0, 0, 0, 18]
         - {wait: 18}
-        - 'Narration: Vex is off the board for good. Beneath the dark water, the Dread Plate rests safely in Underveil.'
+        - {wait: 8}
+        - {se: Anim/Water3}
+        - move:
+            who: RB Dread Plate (Altar)
+            route:
+            - {opacity: 170}
+            - wait 6
+            - {opacity: 110}
+            - wait 6
+            - {opacity: 50}
+            - wait 6
+            - {opacity: 0}
+            wait: true
+        - {wait: 12}
+        - '\pf[NYX,neutral]Nyx: There. Back to bed, darling.'
+        - move:
+            who: RB Nyx (Cathedral)
+            route: [turn_left]
+            wait: true
+        - move:
+            who: player
+            route: [turn_right]
+            wait: true
         - '\pf[NYX,happy]Nyx: Clean finish, \PN. Step into Underveil Gym for Badge Sixteen—fair warning, I fight Doubles and never play nice.'
         - '\pf[NYX,neutral]Nyx: Oh—and Warden Brann hauled half an anvil down the Hanging Stair just to wait by my doors for you.'
+        - move:
+            who: RB Nyx (Cathedral)
+            route:
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - {opacity: 0}
+            wait: true
         - var: [RB_CH16_STEP, 2]
     trigger: action
     move: fixed
-    graphic: {sprite: VEX, dir: down}
+    graphic: {sprite: VEX, dir: left}
     cond:
       var: [RB_CH16_STEP, 1]
   - commands: []
@@ -140,7 +313,7 @@ events:
   story: reboot_ch16
 - type: event
   name: RB Nyx (Cathedral)
-  at: [16, 17]
+  at: [18, 29]
   pages:
   - commands: []
     trigger: action
@@ -148,7 +321,7 @@ events:
   - commands: ['\pf[NYX,serious]Nyx: Vex is cornered up on the altar. I''ve got the south arch bolted—go end it.']
     trigger: action
     move: fixed
-    graphic: {sprite: NYX, dir: up}
+    graphic: {sprite: NYX, dir: left}
     cond:
       var: [RB_CH16_STEP, 1]
   - commands: []
@@ -168,17 +341,129 @@ events:
   - commands:
     - if: $game_variables[165] == 1 && !Prismfall::Tallies.ruin?
       then:
-      - 'Narration: Vex crouches atop the sunken altar beside a sputtering siphon box, wild-eyed as black water laps the steps.'
-      - 'Narration: Behind you, Warden Nyx swings the iron south-arch gate shut with one gloved hand.'
+      - if: $game_player.y == 13
+        then:
+        - {script: 'r = []
+
+            x, y = $game_player.x, $game_player.y
+
+            r += [PBMoveRoute::RIGHT] * [18 - x, 0].max + [PBMoveRoute::LEFT] * [x - 18, 0].max
+
+            x = 18
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_DOWN], true)'}
+        - {waitmove: true}
+      - {script: 'r = []
+
+          x, y = $game_player.x, $game_player.y
+
+          r += [PBMoveRoute::DOWN] * [16 - y, 0].max + [PBMoveRoute::UP] * [y - 16, 0].max
+
+          y = 16
+
+          r += [PBMoveRoute::RIGHT] * [17 - x, 0].max + [PBMoveRoute::LEFT] * [x - 17, 0].max
+
+          x = 17
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+      - {waitmove: true}
+      - {se: Anim/Paralyze1}
+      - move:
+          who: RB Siphon box
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {wait: 8}
+      - {se: Anim/Paralyze1}
+      - {wait: 6}
+      - {script: 'pbScrollMapTo(17, 26, 5)'}
+      - move:
+          who: RB Nyx (Cathedral)
+          route: [left, turn_down, wait 5]
+          wait: true
+      - {se: Anim/Crash}
+      - move:
+          who: RB South gate (middle)
+          route:
+          - {opacity: 255}
+          wait: true
+      - {script: 'pfm_shake(4, 9, 12) rescue nil'}
+      - {wait: 10}
+      - move:
+          who: RB Nyx (Cathedral)
+          route: [turn_up, wait 6]
+          wait: true
+      - move:
+          who: RB Nyx (Cathedral)
+          route:
+          - right
+          - {speed: 4}
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          wait: false
+      - {script: pbScrollMapToPlayer(5)}
+      - move:
+          who: RB Vex (Altar)
+          route:
+          - jump: [0, 0]
+          - turn_right
+          - wait 2
+          - turn_down
+          wait: true
       - '\pf[VEX,angry]Vex: Stay back, both of you! I know how Orin''s math works—there''s no chair at his table for a street fixer!'
       - '\pf[VEX,smug]Vex: Once that Crucible fires, guys like me get swept under the rug. One Dread Plate buys me a boat off this continent!'
       - '\pf[NYX,deadpan]Nyx: You spent four whole acts slithering through everybody else''s basements, Vex. Funny how they all end in mine.'
       - '\pf[NYX,serious]Nyx: You ran out of tunnels—and out of buyers. Take him down, \PN.'
       - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:FIXER_VEX, "Vex", 5)
         then:
+        - {se: Anim/Paralyze3}
+        - move:
+            who: RB Siphon box
+            route:
+            - step_anime_off
+            - jump: [0, 0]
+            wait: false
+        - move:
+            who: RB Vex (Altar)
+            route: [turn_left, wait 3, turn_right, wait 3, turn_down]
+            wait: true
         - '\pf[VEX,panic]Vex: No—no, my whole squad''s out! Hey, wait—easy! Don''t throw me in Nyx''s lockup, I''ll talk!'
         - '\pf[NYX,smug]Nyx: Dry cell, cold porridge, zero windows—consider it a lovely sabbatical until the Equinox passes.'
         - '\pf[NYX,happy]Nyx: Maren, collect the trash. Velmora''s done tripping over Vex''s errands.'
+        - move:
+            who: RB Maren (Cathedral)
+            route:
+            - {opacity: 255}
+            - {speed: 4}
+            - up
+            - up
+            - up
+            - up
+            - up
+            - up
+            - up
+            - up
+            - up
+            - left
+            wait: true
+        - move:
+            who: RB Vex (Altar)
+            route:
+            - jump: [0, 0]
+            - turn_right
+            wait: true
+        - {wait: 6}
         - tone: [-255, -255, -255, 0, 18]
         - {wait: 18}
         - move:
@@ -186,11 +471,57 @@ events:
             route:
             - {opacity: 0}
             wait: true
+        - move:
+            who: RB Maren (Cathedral)
+            route:
+            - {opacity: 0}
+            wait: true
+        - move:
+            who: RB Siphon box
+            route:
+            - {opacity: 0}
+            wait: true
+        - {se: Door close}
+        - {wait: 16}
         - tone: [0, 0, 0, 0, 18]
         - {wait: 18}
-        - 'Narration: Vex is off the board for good. Beneath the dark water, the Dread Plate rests safely in Underveil.'
+        - {wait: 8}
+        - {se: Anim/Water3}
+        - move:
+            who: RB Dread Plate (Altar)
+            route:
+            - {opacity: 170}
+            - wait 6
+            - {opacity: 110}
+            - wait 6
+            - {opacity: 50}
+            - wait 6
+            - {opacity: 0}
+            wait: true
+        - {wait: 12}
+        - '\pf[NYX,neutral]Nyx: There. Back to bed, darling.'
+        - move:
+            who: RB Nyx (Cathedral)
+            route: [turn_left]
+            wait: true
+        - move:
+            who: player
+            route: [turn_right]
+            wait: true
         - '\pf[NYX,happy]Nyx: Clean finish, \PN. Step into Underveil Gym for Badge Sixteen—fair warning, I fight Doubles and never play nice.'
         - '\pf[NYX,neutral]Nyx: Oh—and Warden Brann hauled half an anvil down the Hanging Stair just to wait by my doors for you.'
+        - move:
+            who: RB Nyx (Cathedral)
+            route:
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - {opacity: 0}
+            wait: true
         - var: [RB_CH16_STEP, 2]
     trigger: touch
     move: fixed
@@ -215,17 +546,129 @@ events:
   - commands:
     - if: $game_variables[165] == 1 && !Prismfall::Tallies.ruin?
       then:
-      - 'Narration: Vex crouches atop the sunken altar beside a sputtering siphon box, wild-eyed as black water laps the steps.'
-      - 'Narration: Behind you, Warden Nyx swings the iron south-arch gate shut with one gloved hand.'
+      - if: $game_player.y == 13
+        then:
+        - {script: 'r = []
+
+            x, y = $game_player.x, $game_player.y
+
+            r += [PBMoveRoute::RIGHT] * [18 - x, 0].max + [PBMoveRoute::LEFT] * [x - 18, 0].max
+
+            x = 18
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_DOWN], true)'}
+        - {waitmove: true}
+      - {script: 'r = []
+
+          x, y = $game_player.x, $game_player.y
+
+          r += [PBMoveRoute::DOWN] * [16 - y, 0].max + [PBMoveRoute::UP] * [y - 16, 0].max
+
+          y = 16
+
+          r += [PBMoveRoute::RIGHT] * [17 - x, 0].max + [PBMoveRoute::LEFT] * [x - 17, 0].max
+
+          x = 17
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+      - {waitmove: true}
+      - {se: Anim/Paralyze1}
+      - move:
+          who: RB Siphon box
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {wait: 8}
+      - {se: Anim/Paralyze1}
+      - {wait: 6}
+      - {script: 'pbScrollMapTo(17, 26, 5)'}
+      - move:
+          who: RB Nyx (Cathedral)
+          route: [left, turn_down, wait 5]
+          wait: true
+      - {se: Anim/Crash}
+      - move:
+          who: RB South gate (middle)
+          route:
+          - {opacity: 255}
+          wait: true
+      - {script: 'pfm_shake(4, 9, 12) rescue nil'}
+      - {wait: 10}
+      - move:
+          who: RB Nyx (Cathedral)
+          route: [turn_up, wait 6]
+          wait: true
+      - move:
+          who: RB Nyx (Cathedral)
+          route:
+          - right
+          - {speed: 4}
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          wait: false
+      - {script: pbScrollMapToPlayer(5)}
+      - move:
+          who: RB Vex (Altar)
+          route:
+          - jump: [0, 0]
+          - turn_right
+          - wait 2
+          - turn_down
+          wait: true
       - '\pf[VEX,angry]Vex: Stay back, both of you! I know how Orin''s math works—there''s no chair at his table for a street fixer!'
       - '\pf[VEX,smug]Vex: Once that Crucible fires, guys like me get swept under the rug. One Dread Plate buys me a boat off this continent!'
       - '\pf[NYX,deadpan]Nyx: You spent four whole acts slithering through everybody else''s basements, Vex. Funny how they all end in mine.'
       - '\pf[NYX,serious]Nyx: You ran out of tunnels—and out of buyers. Take him down, \PN.'
       - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:FIXER_VEX, "Vex", 5)
         then:
+        - {se: Anim/Paralyze3}
+        - move:
+            who: RB Siphon box
+            route:
+            - step_anime_off
+            - jump: [0, 0]
+            wait: false
+        - move:
+            who: RB Vex (Altar)
+            route: [turn_left, wait 3, turn_right, wait 3, turn_down]
+            wait: true
         - '\pf[VEX,panic]Vex: No—no, my whole squad''s out! Hey, wait—easy! Don''t throw me in Nyx''s lockup, I''ll talk!'
         - '\pf[NYX,smug]Nyx: Dry cell, cold porridge, zero windows—consider it a lovely sabbatical until the Equinox passes.'
         - '\pf[NYX,happy]Nyx: Maren, collect the trash. Velmora''s done tripping over Vex''s errands.'
+        - move:
+            who: RB Maren (Cathedral)
+            route:
+            - {opacity: 255}
+            - {speed: 4}
+            - up
+            - up
+            - up
+            - up
+            - up
+            - up
+            - up
+            - up
+            - up
+            - left
+            wait: true
+        - move:
+            who: RB Vex (Altar)
+            route:
+            - jump: [0, 0]
+            - turn_right
+            wait: true
+        - {wait: 6}
         - tone: [-255, -255, -255, 0, 18]
         - {wait: 18}
         - move:
@@ -233,11 +676,57 @@ events:
             route:
             - {opacity: 0}
             wait: true
+        - move:
+            who: RB Maren (Cathedral)
+            route:
+            - {opacity: 0}
+            wait: true
+        - move:
+            who: RB Siphon box
+            route:
+            - {opacity: 0}
+            wait: true
+        - {se: Door close}
+        - {wait: 16}
         - tone: [0, 0, 0, 0, 18]
         - {wait: 18}
-        - 'Narration: Vex is off the board for good. Beneath the dark water, the Dread Plate rests safely in Underveil.'
+        - {wait: 8}
+        - {se: Anim/Water3}
+        - move:
+            who: RB Dread Plate (Altar)
+            route:
+            - {opacity: 170}
+            - wait 6
+            - {opacity: 110}
+            - wait 6
+            - {opacity: 50}
+            - wait 6
+            - {opacity: 0}
+            wait: true
+        - {wait: 12}
+        - '\pf[NYX,neutral]Nyx: There. Back to bed, darling.'
+        - move:
+            who: RB Nyx (Cathedral)
+            route: [turn_left]
+            wait: true
+        - move:
+            who: player
+            route: [turn_right]
+            wait: true
         - '\pf[NYX,happy]Nyx: Clean finish, \PN. Step into Underveil Gym for Badge Sixteen—fair warning, I fight Doubles and never play nice.'
         - '\pf[NYX,neutral]Nyx: Oh—and Warden Brann hauled half an anvil down the Hanging Stair just to wait by my doors for you.'
+        - move:
+            who: RB Nyx (Cathedral)
+            route:
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - {opacity: 0}
+            wait: true
         - var: [RB_CH16_STEP, 2]
     trigger: touch
     move: fixed
@@ -262,17 +751,129 @@ events:
   - commands:
     - if: $game_variables[165] == 1 && !Prismfall::Tallies.ruin?
       then:
-      - 'Narration: Vex crouches atop the sunken altar beside a sputtering siphon box, wild-eyed as black water laps the steps.'
-      - 'Narration: Behind you, Warden Nyx swings the iron south-arch gate shut with one gloved hand.'
+      - if: $game_player.y == 13
+        then:
+        - {script: 'r = []
+
+            x, y = $game_player.x, $game_player.y
+
+            r += [PBMoveRoute::RIGHT] * [18 - x, 0].max + [PBMoveRoute::LEFT] * [x - 18, 0].max
+
+            x = 18
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_DOWN], true)'}
+        - {waitmove: true}
+      - {script: 'r = []
+
+          x, y = $game_player.x, $game_player.y
+
+          r += [PBMoveRoute::DOWN] * [16 - y, 0].max + [PBMoveRoute::UP] * [y - 16, 0].max
+
+          y = 16
+
+          r += [PBMoveRoute::RIGHT] * [17 - x, 0].max + [PBMoveRoute::LEFT] * [x - 17, 0].max
+
+          x = 17
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+      - {waitmove: true}
+      - {se: Anim/Paralyze1}
+      - move:
+          who: RB Siphon box
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {wait: 8}
+      - {se: Anim/Paralyze1}
+      - {wait: 6}
+      - {script: 'pbScrollMapTo(17, 26, 5)'}
+      - move:
+          who: RB Nyx (Cathedral)
+          route: [left, turn_down, wait 5]
+          wait: true
+      - {se: Anim/Crash}
+      - move:
+          who: RB South gate (middle)
+          route:
+          - {opacity: 255}
+          wait: true
+      - {script: 'pfm_shake(4, 9, 12) rescue nil'}
+      - {wait: 10}
+      - move:
+          who: RB Nyx (Cathedral)
+          route: [turn_up, wait 6]
+          wait: true
+      - move:
+          who: RB Nyx (Cathedral)
+          route:
+          - right
+          - {speed: 4}
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          wait: false
+      - {script: pbScrollMapToPlayer(5)}
+      - move:
+          who: RB Vex (Altar)
+          route:
+          - jump: [0, 0]
+          - turn_right
+          - wait 2
+          - turn_down
+          wait: true
       - '\pf[VEX,angry]Vex: Stay back, both of you! I know how Orin''s math works—there''s no chair at his table for a street fixer!'
       - '\pf[VEX,smug]Vex: Once that Crucible fires, guys like me get swept under the rug. One Dread Plate buys me a boat off this continent!'
       - '\pf[NYX,deadpan]Nyx: You spent four whole acts slithering through everybody else''s basements, Vex. Funny how they all end in mine.'
       - '\pf[NYX,serious]Nyx: You ran out of tunnels—and out of buyers. Take him down, \PN.'
       - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:FIXER_VEX, "Vex", 5)
         then:
+        - {se: Anim/Paralyze3}
+        - move:
+            who: RB Siphon box
+            route:
+            - step_anime_off
+            - jump: [0, 0]
+            wait: false
+        - move:
+            who: RB Vex (Altar)
+            route: [turn_left, wait 3, turn_right, wait 3, turn_down]
+            wait: true
         - '\pf[VEX,panic]Vex: No—no, my whole squad''s out! Hey, wait—easy! Don''t throw me in Nyx''s lockup, I''ll talk!'
         - '\pf[NYX,smug]Nyx: Dry cell, cold porridge, zero windows—consider it a lovely sabbatical until the Equinox passes.'
         - '\pf[NYX,happy]Nyx: Maren, collect the trash. Velmora''s done tripping over Vex''s errands.'
+        - move:
+            who: RB Maren (Cathedral)
+            route:
+            - {opacity: 255}
+            - {speed: 4}
+            - up
+            - up
+            - up
+            - up
+            - up
+            - up
+            - up
+            - up
+            - up
+            - left
+            wait: true
+        - move:
+            who: RB Vex (Altar)
+            route:
+            - jump: [0, 0]
+            - turn_right
+            wait: true
+        - {wait: 6}
         - tone: [-255, -255, -255, 0, 18]
         - {wait: 18}
         - move:
@@ -280,11 +881,57 @@ events:
             route:
             - {opacity: 0}
             wait: true
+        - move:
+            who: RB Maren (Cathedral)
+            route:
+            - {opacity: 0}
+            wait: true
+        - move:
+            who: RB Siphon box
+            route:
+            - {opacity: 0}
+            wait: true
+        - {se: Door close}
+        - {wait: 16}
         - tone: [0, 0, 0, 0, 18]
         - {wait: 18}
-        - 'Narration: Vex is off the board for good. Beneath the dark water, the Dread Plate rests safely in Underveil.'
+        - {wait: 8}
+        - {se: Anim/Water3}
+        - move:
+            who: RB Dread Plate (Altar)
+            route:
+            - {opacity: 170}
+            - wait 6
+            - {opacity: 110}
+            - wait 6
+            - {opacity: 50}
+            - wait 6
+            - {opacity: 0}
+            wait: true
+        - {wait: 12}
+        - '\pf[NYX,neutral]Nyx: There. Back to bed, darling.'
+        - move:
+            who: RB Nyx (Cathedral)
+            route: [turn_left]
+            wait: true
+        - move:
+            who: player
+            route: [turn_right]
+            wait: true
         - '\pf[NYX,happy]Nyx: Clean finish, \PN. Step into Underveil Gym for Badge Sixteen—fair warning, I fight Doubles and never play nice.'
         - '\pf[NYX,neutral]Nyx: Oh—and Warden Brann hauled half an anvil down the Hanging Stair just to wait by my doors for you.'
+        - move:
+            who: RB Nyx (Cathedral)
+            route:
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - {opacity: 0}
+            wait: true
         - var: [RB_CH16_STEP, 2]
     trigger: touch
     move: fixed
@@ -309,17 +956,129 @@ events:
   - commands:
     - if: $game_variables[165] == 1 && !Prismfall::Tallies.ruin?
       then:
-      - 'Narration: Vex crouches atop the sunken altar beside a sputtering siphon box, wild-eyed as black water laps the steps.'
-      - 'Narration: Behind you, Warden Nyx swings the iron south-arch gate shut with one gloved hand.'
+      - if: $game_player.y == 13
+        then:
+        - {script: 'r = []
+
+            x, y = $game_player.x, $game_player.y
+
+            r += [PBMoveRoute::RIGHT] * [18 - x, 0].max + [PBMoveRoute::LEFT] * [x - 18, 0].max
+
+            x = 18
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_DOWN], true)'}
+        - {waitmove: true}
+      - {script: 'r = []
+
+          x, y = $game_player.x, $game_player.y
+
+          r += [PBMoveRoute::DOWN] * [16 - y, 0].max + [PBMoveRoute::UP] * [y - 16, 0].max
+
+          y = 16
+
+          r += [PBMoveRoute::RIGHT] * [17 - x, 0].max + [PBMoveRoute::LEFT] * [x - 17, 0].max
+
+          x = 17
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+      - {waitmove: true}
+      - {se: Anim/Paralyze1}
+      - move:
+          who: RB Siphon box
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {wait: 8}
+      - {se: Anim/Paralyze1}
+      - {wait: 6}
+      - {script: 'pbScrollMapTo(17, 26, 5)'}
+      - move:
+          who: RB Nyx (Cathedral)
+          route: [left, turn_down, wait 5]
+          wait: true
+      - {se: Anim/Crash}
+      - move:
+          who: RB South gate (middle)
+          route:
+          - {opacity: 255}
+          wait: true
+      - {script: 'pfm_shake(4, 9, 12) rescue nil'}
+      - {wait: 10}
+      - move:
+          who: RB Nyx (Cathedral)
+          route: [turn_up, wait 6]
+          wait: true
+      - move:
+          who: RB Nyx (Cathedral)
+          route:
+          - right
+          - {speed: 4}
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          wait: false
+      - {script: pbScrollMapToPlayer(5)}
+      - move:
+          who: RB Vex (Altar)
+          route:
+          - jump: [0, 0]
+          - turn_right
+          - wait 2
+          - turn_down
+          wait: true
       - '\pf[VEX,angry]Vex: Stay back, both of you! I know how Orin''s math works—there''s no chair at his table for a street fixer!'
       - '\pf[VEX,smug]Vex: Once that Crucible fires, guys like me get swept under the rug. One Dread Plate buys me a boat off this continent!'
       - '\pf[NYX,deadpan]Nyx: You spent four whole acts slithering through everybody else''s basements, Vex. Funny how they all end in mine.'
       - '\pf[NYX,serious]Nyx: You ran out of tunnels—and out of buyers. Take him down, \PN.'
       - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:FIXER_VEX, "Vex", 5)
         then:
+        - {se: Anim/Paralyze3}
+        - move:
+            who: RB Siphon box
+            route:
+            - step_anime_off
+            - jump: [0, 0]
+            wait: false
+        - move:
+            who: RB Vex (Altar)
+            route: [turn_left, wait 3, turn_right, wait 3, turn_down]
+            wait: true
         - '\pf[VEX,panic]Vex: No—no, my whole squad''s out! Hey, wait—easy! Don''t throw me in Nyx''s lockup, I''ll talk!'
         - '\pf[NYX,smug]Nyx: Dry cell, cold porridge, zero windows—consider it a lovely sabbatical until the Equinox passes.'
         - '\pf[NYX,happy]Nyx: Maren, collect the trash. Velmora''s done tripping over Vex''s errands.'
+        - move:
+            who: RB Maren (Cathedral)
+            route:
+            - {opacity: 255}
+            - {speed: 4}
+            - up
+            - up
+            - up
+            - up
+            - up
+            - up
+            - up
+            - up
+            - up
+            - left
+            wait: true
+        - move:
+            who: RB Vex (Altar)
+            route:
+            - jump: [0, 0]
+            - turn_right
+            wait: true
+        - {wait: 6}
         - tone: [-255, -255, -255, 0, 18]
         - {wait: 18}
         - move:
@@ -327,11 +1086,57 @@ events:
             route:
             - {opacity: 0}
             wait: true
+        - move:
+            who: RB Maren (Cathedral)
+            route:
+            - {opacity: 0}
+            wait: true
+        - move:
+            who: RB Siphon box
+            route:
+            - {opacity: 0}
+            wait: true
+        - {se: Door close}
+        - {wait: 16}
         - tone: [0, 0, 0, 0, 18]
         - {wait: 18}
-        - 'Narration: Vex is off the board for good. Beneath the dark water, the Dread Plate rests safely in Underveil.'
+        - {wait: 8}
+        - {se: Anim/Water3}
+        - move:
+            who: RB Dread Plate (Altar)
+            route:
+            - {opacity: 170}
+            - wait 6
+            - {opacity: 110}
+            - wait 6
+            - {opacity: 50}
+            - wait 6
+            - {opacity: 0}
+            wait: true
+        - {wait: 12}
+        - '\pf[NYX,neutral]Nyx: There. Back to bed, darling.'
+        - move:
+            who: RB Nyx (Cathedral)
+            route: [turn_left]
+            wait: true
+        - move:
+            who: player
+            route: [turn_right]
+            wait: true
         - '\pf[NYX,happy]Nyx: Clean finish, \PN. Step into Underveil Gym for Badge Sixteen—fair warning, I fight Doubles and never play nice.'
         - '\pf[NYX,neutral]Nyx: Oh—and Warden Brann hauled half an anvil down the Hanging Stair just to wait by my doors for you.'
+        - move:
+            who: RB Nyx (Cathedral)
+            route:
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - {opacity: 0}
+            wait: true
         - var: [RB_CH16_STEP, 2]
     trigger: touch
     move: fixed
@@ -344,5 +1149,206 @@ events:
     cond:
       var: [RB_CH16_STEP, 2]
     through: true
+  story: reboot_ch16
+- type: event
+  name: RB Siphon box
+  at: [16, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_brass_detonator, dir: left}
+    cond:
+      var: [RB_CH16_STEP, 1]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH16_STEP, 2]
+  story: reboot_ch16
+- type: event
+  name: RB Dread Plate (Altar)
+  at: [16, 13]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_mirror_plate, dir: up}
+    cond:
+      var: [RB_CH16_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH16_STEP, 2]
+  story: reboot_ch16
+- type: event
+  name: RB South gate (west)
+  at: [16, 30]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_barricade_grille, dir: down}
+    cond:
+      var: [RB_CH16_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH16_STEP, 2]
+  story: reboot_ch16
+- type: event
+  name: RB South gate (east)
+  at: [18, 30]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_barricade_grille, dir: down}
+    cond:
+      var: [RB_CH16_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH16_STEP, 2]
+  story: reboot_ch16
+- type: event
+  name: RB South gate (middle)
+  at: [17, 30]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_barricade_grille, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH16_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH16_STEP, 2]
+  story: reboot_ch16
+- type: event
+  name: RB Maren (Cathedral)
+  at: [19, 23]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: MAREN, dir: up, opacity: 0}
+    cond:
+      var: [RB_CH16_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH16_STEP, 2]
+  story: reboot_ch16
+- type: event
+  name: RB Pool ripple 1
+  at: [12, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_hush_ripple, dir: left}
+    cond:
+      var: [RB_CH16_STEP, 1]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH16_STEP, 2]
+  story: reboot_ch16
+- type: event
+  name: RB Pool ripple 2
+  at: [22, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_hush_ripple, dir: left}
+    cond:
+      var: [RB_CH16_STEP, 1]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH16_STEP, 2]
+  story: reboot_ch16
+- type: event
+  name: RB Pool ripple 3
+  at: [11, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_hush_ripple, dir: left}
+    cond:
+      var: [RB_CH16_STEP, 1]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH16_STEP, 2]
+  story: reboot_ch16
+- type: event
+  name: RB Pool ripple 4
+  at: [23, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_hush_ripple, dir: left}
+    cond:
+      var: [RB_CH16_STEP, 1]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH16_STEP, 2]
   story: reboot_ch16
 raw: data/raw/429.npy

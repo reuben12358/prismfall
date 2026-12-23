@@ -54,7 +54,7 @@ is always possible, whatever you've done.
 | The Tide Takes Its Due | Kyogre, Ch10 |
 | The Sands Rise | Groudon, Ch13 |
 | The Depths Open | Giratina, Ch14 |
-| The Engine Runs | Zekrom, Ch15 |
+| The Lamps Stay Lit | Zekrom, Ch15 |
 | Wyrmrest Burns | Reshiram, Ch18 |
 | The Gates Stay Shut | Hollis at the Gates, Ch19 |
 | The Crucible Holds | Orin, Ch20 (both routes) |

@@ -5,6 +5,9 @@ Everything is regenerated from the specs; see design/MAPGEN.md."""
 import sys, os, glob, json, copy
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import yaml
+if yaml.__with_libyaml__:                       # libyaml reads the 300 specs in seconds; the pure Python loader takes minutes
+    yaml.safe_load = lambda f: yaml.load(f, Loader=yaml.CSafeLoader)
+    yaml.safe_load_all = lambda f: yaml.load_all(f, Loader=yaml.CSafeLoader)
 import numpy as np
 import rmarshal as M
 import rjson

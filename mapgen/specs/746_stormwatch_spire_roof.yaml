@@ -298,10 +298,43 @@ events:
       - {se: Anim/Blizzard}
       - {wait: 16}
       - '\pf[MILA,angry]Mila: Frosmoth—BLIZZARD right onto the siphon clamp! Now flip Odessa''s master relay!'
+      - '\pf[VEX,shocked]Vex: Crazy frost-brat! You just froze my siphon clean through the housing!'
       - {se: Phone}
       - {wait: 10}
-      - 'Broadcast Relay: Tessa''s Ossuary proofs surge live across every Velmora receiver—from Ferrow''s docks to Ashkaar''s forts!'
-      - '\pf[VEX,shocked]Vex: Crazy frost-brat! You just froze my siphon clean through the housing!'
+      - {se: PC access}
+      - {wait: 20}
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {wait: 14}
+      - '\pf[MILA,neutral]Mila: Is it on? ...Hello. I''m Mila. I''m from Frostwick. You won''t know where that is.'
+      - '\pf[MILA,serious]Mila: I''ve got some pages out of a Directorate survey. There''s a stamp on them. It''s from six months before Lumen went dark.'
+      - 'Mila: They''re a list. Lumen''s on it. Duneholt''s on it, and Mirefen, and Verdance, and us.'
+      - '\pf[MILA,serious]Mila: So if it''s gone wrong where you live, and somebody told you it was the weather, it wasn''t. You were on a list.'
+      - {se: GUI storage put down}
+      - {wait: 18}
+      - if: pf_chose?(:ch11_broadcast, :all)
+        then:
+        - '\pf[MILA,sad]Mila: Last page. Ironreach. The codes for the deep rail got pulled by somebody I know. His name''s Reid. He''s from Ferrow''s Landing.'
+        - {wait: 20}
+        - 'Mila: He thought he was keeping the lights on. He wasn''t. ...That''s everything. That''s all the pages.'
+        else:
+        - if: pf_chose?(:ch11_broadcast, :spare)
+          then:
+          - '\pf[MILA,sad]Mila: There''s one more page. It''s Ironreach.'
+          - {wait: 34}
+          - '\pf[MILA,neutral]Mila: I''m not reading you that one. I''m just telling you there is one.'
+          - '\pf[VEX,smug]Vex: Ooh. What''s on that one?'
+          - '\pf[MILA,angry]Mila: Shut UP, Vex.'
+          else:
+          - if: pf_chose?(:ch11_broadcast, :mila)
+            then:
+            - '\pf[MILA,neutral]Mila: Last page. It''s Ironreach, and it''s about my friend. His name''s Reid. He pulled the codes, and he was wrong.'
+            - {wait: 20}
+            - '\pf[MILA,happy]Mila: I''m still saving him a seat at my gran''s. So he''d better hear this. That''s all the pages.'
+            else: ['Mila: ...That''s everything. That''s all the pages.']
+      - {wait: 16}
       - '\pf[VEX,angry]Vex: Laugh while you can! Orin''s already hijacking the carrier wave—by midnight you''re ALL wanted fugitives!'
       - move:
           who: RB Vex (Spire)
@@ -318,6 +351,15 @@ events:
       - tone: [0, 0, 0, 0, 18]
       - {wait: 18}
       - '\pf[ODESSA,happy]Odessa: Mila''s broadcast hit every mast in Velmora like a thunderclap! Half the region''s finally wide awake.'
+      - if: pf_chose?(:ch11_broadcast, :all)
+        then: ['\pf[ODESSA,serious]Odessa: First call in was from Lumen. A girl. Mina, she said. She didn''t say anything after that. She just stayed on.']
+        else:
+        - if: pf_chose?(:ch11_broadcast, :spare)
+          then: ['\pf[ODESSA,deadpan]Odessa: First call in was Rook, down in Lumen, wanting to know what''s on the page she wouldn''t read. I said the line was bad.']
+          else:
+          - if: pf_chose?(:ch11_broadcast, :mila)
+            then: ['\pf[ODESSA,happy]Odessa: First call in was from Lumen. A girl. Mina, she said. She wants to know if your gran does two seats.']
+            else: []
       - '\pf[ODESSA,serious]Odessa: Of course, Orin stole the frequency thirty seconds later to brand our whole crew Mandate fugitives.'
       - '\pf[ODESSA,smug]Odessa: Good thing you fly well under pressure. Step inside Skyreach Gym—you still owe me a Doubles match for Badge Eleven!'
     trigger: action
@@ -353,10 +395,43 @@ events:
       - {se: Anim/Blizzard}
       - {wait: 16}
       - '\pf[MILA,angry]Mila: Frosmoth—BLIZZARD right onto the siphon clamp! Now flip Odessa''s master relay!'
+      - '\pf[VEX,shocked]Vex: Crazy frost-brat! You just froze my siphon clean through the housing!'
       - {se: Phone}
       - {wait: 10}
-      - 'Broadcast Relay: Tessa''s Ossuary proofs surge live across every Velmora receiver—from Ferrow''s docks to Ashkaar''s forts!'
-      - '\pf[VEX,shocked]Vex: Crazy frost-brat! You just froze my siphon clean through the housing!'
+      - {se: PC access}
+      - {wait: 20}
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {wait: 14}
+      - '\pf[MILA,neutral]Mila: Is it on? ...Hello. I''m Mila. I''m from Frostwick. You won''t know where that is.'
+      - '\pf[MILA,serious]Mila: I''ve got some pages out of a Directorate survey. There''s a stamp on them. It''s from six months before Lumen went dark.'
+      - 'Mila: They''re a list. Lumen''s on it. Duneholt''s on it, and Mirefen, and Verdance, and us.'
+      - '\pf[MILA,serious]Mila: So if it''s gone wrong where you live, and somebody told you it was the weather, it wasn''t. You were on a list.'
+      - {se: GUI storage put down}
+      - {wait: 18}
+      - if: pf_chose?(:ch11_broadcast, :all)
+        then:
+        - '\pf[MILA,sad]Mila: Last page. Ironreach. The codes for the deep rail got pulled by somebody I know. His name''s Reid. He''s from Ferrow''s Landing.'
+        - {wait: 20}
+        - 'Mila: He thought he was keeping the lights on. He wasn''t. ...That''s everything. That''s all the pages.'
+        else:
+        - if: pf_chose?(:ch11_broadcast, :spare)
+          then:
+          - '\pf[MILA,sad]Mila: There''s one more page. It''s Ironreach.'
+          - {wait: 34}
+          - '\pf[MILA,neutral]Mila: I''m not reading you that one. I''m just telling you there is one.'
+          - '\pf[VEX,smug]Vex: Ooh. What''s on that one?'
+          - '\pf[MILA,angry]Mila: Shut UP, Vex.'
+          else:
+          - if: pf_chose?(:ch11_broadcast, :mila)
+            then:
+            - '\pf[MILA,neutral]Mila: Last page. It''s Ironreach, and it''s about my friend. His name''s Reid. He pulled the codes, and he was wrong.'
+            - {wait: 20}
+            - '\pf[MILA,happy]Mila: I''m still saving him a seat at my gran''s. So he''d better hear this. That''s all the pages.'
+            else: ['Mila: ...That''s everything. That''s all the pages.']
+      - {wait: 16}
       - '\pf[VEX,angry]Vex: Laugh while you can! Orin''s already hijacking the carrier wave—by midnight you''re ALL wanted fugitives!'
       - move:
           who: RB Vex (Spire)
@@ -373,6 +448,15 @@ events:
       - tone: [0, 0, 0, 0, 18]
       - {wait: 18}
       - '\pf[ODESSA,happy]Odessa: Mila''s broadcast hit every mast in Velmora like a thunderclap! Half the region''s finally wide awake.'
+      - if: pf_chose?(:ch11_broadcast, :all)
+        then: ['\pf[ODESSA,serious]Odessa: First call in was from Lumen. A girl. Mina, she said. She didn''t say anything after that. She just stayed on.']
+        else:
+        - if: pf_chose?(:ch11_broadcast, :spare)
+          then: ['\pf[ODESSA,deadpan]Odessa: First call in was Rook, down in Lumen, wanting to know what''s on the page she wouldn''t read. I said the line was bad.']
+          else:
+          - if: pf_chose?(:ch11_broadcast, :mila)
+            then: ['\pf[ODESSA,happy]Odessa: First call in was from Lumen. A girl. Mina, she said. She wants to know if your gran does two seats.']
+            else: []
       - '\pf[ODESSA,serious]Odessa: Of course, Orin stole the frequency thirty seconds later to brand our whole crew Mandate fugitives.'
       - '\pf[ODESSA,smug]Odessa: Good thing you fly well under pressure. Step inside Skyreach Gym—you still owe me a Doubles match for Badge Eleven!'
     trigger: touch
@@ -409,10 +493,43 @@ events:
       - {se: Anim/Blizzard}
       - {wait: 16}
       - '\pf[MILA,angry]Mila: Frosmoth—BLIZZARD right onto the siphon clamp! Now flip Odessa''s master relay!'
+      - '\pf[VEX,shocked]Vex: Crazy frost-brat! You just froze my siphon clean through the housing!'
       - {se: Phone}
       - {wait: 10}
-      - 'Broadcast Relay: Tessa''s Ossuary proofs surge live across every Velmora receiver—from Ferrow''s docks to Ashkaar''s forts!'
-      - '\pf[VEX,shocked]Vex: Crazy frost-brat! You just froze my siphon clean through the housing!'
+      - {se: PC access}
+      - {wait: 20}
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {wait: 14}
+      - '\pf[MILA,neutral]Mila: Is it on? ...Hello. I''m Mila. I''m from Frostwick. You won''t know where that is.'
+      - '\pf[MILA,serious]Mila: I''ve got some pages out of a Directorate survey. There''s a stamp on them. It''s from six months before Lumen went dark.'
+      - 'Mila: They''re a list. Lumen''s on it. Duneholt''s on it, and Mirefen, and Verdance, and us.'
+      - '\pf[MILA,serious]Mila: So if it''s gone wrong where you live, and somebody told you it was the weather, it wasn''t. You were on a list.'
+      - {se: GUI storage put down}
+      - {wait: 18}
+      - if: pf_chose?(:ch11_broadcast, :all)
+        then:
+        - '\pf[MILA,sad]Mila: Last page. Ironreach. The codes for the deep rail got pulled by somebody I know. His name''s Reid. He''s from Ferrow''s Landing.'
+        - {wait: 20}
+        - 'Mila: He thought he was keeping the lights on. He wasn''t. ...That''s everything. That''s all the pages.'
+        else:
+        - if: pf_chose?(:ch11_broadcast, :spare)
+          then:
+          - '\pf[MILA,sad]Mila: There''s one more page. It''s Ironreach.'
+          - {wait: 34}
+          - '\pf[MILA,neutral]Mila: I''m not reading you that one. I''m just telling you there is one.'
+          - '\pf[VEX,smug]Vex: Ooh. What''s on that one?'
+          - '\pf[MILA,angry]Mila: Shut UP, Vex.'
+          else:
+          - if: pf_chose?(:ch11_broadcast, :mila)
+            then:
+            - '\pf[MILA,neutral]Mila: Last page. It''s Ironreach, and it''s about my friend. His name''s Reid. He pulled the codes, and he was wrong.'
+            - {wait: 20}
+            - '\pf[MILA,happy]Mila: I''m still saving him a seat at my gran''s. So he''d better hear this. That''s all the pages.'
+            else: ['Mila: ...That''s everything. That''s all the pages.']
+      - {wait: 16}
       - '\pf[VEX,angry]Vex: Laugh while you can! Orin''s already hijacking the carrier wave—by midnight you''re ALL wanted fugitives!'
       - move:
           who: RB Vex (Spire)
@@ -429,6 +546,15 @@ events:
       - tone: [0, 0, 0, 0, 18]
       - {wait: 18}
       - '\pf[ODESSA,happy]Odessa: Mila''s broadcast hit every mast in Velmora like a thunderclap! Half the region''s finally wide awake.'
+      - if: pf_chose?(:ch11_broadcast, :all)
+        then: ['\pf[ODESSA,serious]Odessa: First call in was from Lumen. A girl. Mina, she said. She didn''t say anything after that. She just stayed on.']
+        else:
+        - if: pf_chose?(:ch11_broadcast, :spare)
+          then: ['\pf[ODESSA,deadpan]Odessa: First call in was Rook, down in Lumen, wanting to know what''s on the page she wouldn''t read. I said the line was bad.']
+          else:
+          - if: pf_chose?(:ch11_broadcast, :mila)
+            then: ['\pf[ODESSA,happy]Odessa: First call in was from Lumen. A girl. Mina, she said. She wants to know if your gran does two seats.']
+            else: []
       - '\pf[ODESSA,serious]Odessa: Of course, Orin stole the frequency thirty seconds later to brand our whole crew Mandate fugitives.'
       - '\pf[ODESSA,smug]Odessa: Good thing you fly well under pressure. Step inside Skyreach Gym—you still owe me a Doubles match for Badge Eleven!'
     trigger: touch
@@ -465,10 +591,43 @@ events:
       - {se: Anim/Blizzard}
       - {wait: 16}
       - '\pf[MILA,angry]Mila: Frosmoth—BLIZZARD right onto the siphon clamp! Now flip Odessa''s master relay!'
+      - '\pf[VEX,shocked]Vex: Crazy frost-brat! You just froze my siphon clean through the housing!'
       - {se: Phone}
       - {wait: 10}
-      - 'Broadcast Relay: Tessa''s Ossuary proofs surge live across every Velmora receiver—from Ferrow''s docks to Ashkaar''s forts!'
-      - '\pf[VEX,shocked]Vex: Crazy frost-brat! You just froze my siphon clean through the housing!'
+      - {se: PC access}
+      - {wait: 20}
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {wait: 14}
+      - '\pf[MILA,neutral]Mila: Is it on? ...Hello. I''m Mila. I''m from Frostwick. You won''t know where that is.'
+      - '\pf[MILA,serious]Mila: I''ve got some pages out of a Directorate survey. There''s a stamp on them. It''s from six months before Lumen went dark.'
+      - 'Mila: They''re a list. Lumen''s on it. Duneholt''s on it, and Mirefen, and Verdance, and us.'
+      - '\pf[MILA,serious]Mila: So if it''s gone wrong where you live, and somebody told you it was the weather, it wasn''t. You were on a list.'
+      - {se: GUI storage put down}
+      - {wait: 18}
+      - if: pf_chose?(:ch11_broadcast, :all)
+        then:
+        - '\pf[MILA,sad]Mila: Last page. Ironreach. The codes for the deep rail got pulled by somebody I know. His name''s Reid. He''s from Ferrow''s Landing.'
+        - {wait: 20}
+        - 'Mila: He thought he was keeping the lights on. He wasn''t. ...That''s everything. That''s all the pages.'
+        else:
+        - if: pf_chose?(:ch11_broadcast, :spare)
+          then:
+          - '\pf[MILA,sad]Mila: There''s one more page. It''s Ironreach.'
+          - {wait: 34}
+          - '\pf[MILA,neutral]Mila: I''m not reading you that one. I''m just telling you there is one.'
+          - '\pf[VEX,smug]Vex: Ooh. What''s on that one?'
+          - '\pf[MILA,angry]Mila: Shut UP, Vex.'
+          else:
+          - if: pf_chose?(:ch11_broadcast, :mila)
+            then:
+            - '\pf[MILA,neutral]Mila: Last page. It''s Ironreach, and it''s about my friend. His name''s Reid. He pulled the codes, and he was wrong.'
+            - {wait: 20}
+            - '\pf[MILA,happy]Mila: I''m still saving him a seat at my gran''s. So he''d better hear this. That''s all the pages.'
+            else: ['Mila: ...That''s everything. That''s all the pages.']
+      - {wait: 16}
       - '\pf[VEX,angry]Vex: Laugh while you can! Orin''s already hijacking the carrier wave—by midnight you''re ALL wanted fugitives!'
       - move:
           who: RB Vex (Spire)
@@ -485,6 +644,15 @@ events:
       - tone: [0, 0, 0, 0, 18]
       - {wait: 18}
       - '\pf[ODESSA,happy]Odessa: Mila''s broadcast hit every mast in Velmora like a thunderclap! Half the region''s finally wide awake.'
+      - if: pf_chose?(:ch11_broadcast, :all)
+        then: ['\pf[ODESSA,serious]Odessa: First call in was from Lumen. A girl. Mina, she said. She didn''t say anything after that. She just stayed on.']
+        else:
+        - if: pf_chose?(:ch11_broadcast, :spare)
+          then: ['\pf[ODESSA,deadpan]Odessa: First call in was Rook, down in Lumen, wanting to know what''s on the page she wouldn''t read. I said the line was bad.']
+          else:
+          - if: pf_chose?(:ch11_broadcast, :mila)
+            then: ['\pf[ODESSA,happy]Odessa: First call in was from Lumen. A girl. Mina, she said. She wants to know if your gran does two seats.']
+            else: []
       - '\pf[ODESSA,serious]Odessa: Of course, Orin stole the frequency thirty seconds later to brand our whole crew Mandate fugitives.'
       - '\pf[ODESSA,smug]Odessa: Good thing you fly well under pressure. Step inside Skyreach Gym—you still owe me a Doubles match for Badge Eleven!'
     trigger: touch
