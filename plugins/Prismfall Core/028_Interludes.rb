@@ -719,3 +719,23 @@ def pf_interlude_end;                   return Prismfall::Interlude.finish;     
 def pf_interlude?(n = nil);             return Prismfall::Interlude.active?(n);            end
 def pf_interlude_heal;                  return Prismfall::Interlude.heal;                  end
 def pf_interlude_title(n);              return Prismfall::Interlude.title(n);              end
+
+# \PN in a side story of the new story (6 on) is still the player: the others are talking about you while you are Reid,
+# Mila, Roman or Tessa, and whose turn it is says their own name in full. The engine puts $player.name there, which is the
+# side character's for as long as it lasts ("Everybody keeps looking past me for Reid!"). (Claude, 2026-12-23)
+module Prismfall
+  module Interlude
+    def self.with_pc_name(message)
+      return message if !message.is_a?(String) || message !~ /\\pn/i || !active? || current.to_i < 6
+      name = (stash || {})[:name].to_s
+      return name.empty? ? message : message.gsub(/\\pn/i) { name }
+    end
+  end
+end
+
+if defined?(pbMessageDisplay)
+  alias pf_interlude_name_pbMessageDisplay pbMessageDisplay unless defined?(pf_interlude_name_pbMessageDisplay)
+  def pbMessageDisplay(msgwindow, message, *args, &block)
+    return pf_interlude_name_pbMessageDisplay(msgwindow, Prismfall::Interlude.with_pc_name(message), *args, &block)
+  end
+end

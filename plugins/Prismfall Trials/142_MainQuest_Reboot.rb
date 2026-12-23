@@ -133,57 +133,66 @@ module Prismfall
         1 => ["The Palace of Glass", "Hurry through the Speculum to the Palace of Glass and its Veiled Throne. Champion Harlan and Director Orin are already inside."],
         2 => ["Act IV: Ossaria", "Act III is over. The South Coachway out of Lucent leads to Cragholm; the Mandate has it shut for now."]
       },
+      # Acts IV and V (Claude, 2026-12-23): the walk, map by map, and nothing about what waits at the end of it. The same
+      # lines serve the Ruin Route wherever they are true of it; REBOOT_RUIN has the others.
       13 => {
-        0 => ["Cragholm Lift Galleries", "Head south from Lucent into Cragholm's Lift Galleries to meet Warden Bastian."],
+        0 => ["Cragholm", "Leave Lucent by Yesterday's Road to Vigil. Cross the Obsidian Barrows and Spinefall Gorge, then climb the Vertebrae to Cragholm. Warden Bastian is at the Lift Galleries."],
         1 => ["Gym 13: Cragholm Gym", "Challenge Warden Bastian inside Cragholm Gym for your thirteenth badge."],
-        2 => ["Darkglass Mine B1F", "Seismic bells are ringing beneath Darkglass Mine—stop the drill on the Stone Plate vein!"],
-        3 => ["South to Gravenmoor", "Cross Hindmoor and Downflame Road to Gravenmoor (optional: help the Bone-Carters on the Dry Tide)."]
+        2 => ["Darkglass Mine", "Something is ringing under the mountain. Take the seam passage down from the Lift Galleries into Darkglass Mine, and go right to the bottom."],
+        3 => ["Gravenmoor", "Climb out of the mine to the Jawbone Ridge and Vigil. Go on over Hindmoor and the Downflame Road to Gravenmoor."]
       },
       14 => {
-        0 => ["Lantern Hospice", "Visit Warden Ysolde at Gravenmoor's Lantern Hospice (or face her at the Cathedral gate)."],
-        1 => ["Gym 14: Hollow Cathedral", "Challenge Warden Ysolde inside Gravenmoor Gym for your fourteenth badge."],
-        2 => ["Reverse Depths", "Walk Noonless Road into the Barrow of the Wardens and face Giratina over the Spooky Plate."],
-        3 => ["East to Cogsworth", "Follow Slag Mesa and Smokestack Parade into Cogsworth."]
+        0 => ["Gravenmoor", "Climb out of the mine to the Jawbone Ridge and Vigil, then go over Hindmoor and the Downflame Road to Gravenmoor. Warden Ysolde keeps the Lantern Hospice there."],
+        1 => ["Gym 14: the Hollow Cathedral", "The Hollow Cathedral stands north of Gravenmoor's plaza. Earn your fourteenth badge from Warden Ysolde."],
+        2 => ["The Barrow of the Wardens", "Take the Noonless Road out of Gravenmoor to the Barrow of the Wardens, and find the way down under its Sanctum."],
+        3 => ["Cogsworth", "Go back to the Noonless Road, cross the Slag Mesa and follow the Smokestack Parade to Cogsworth."]
       },
       15 => {
-        0 => ["Strade Works Gate", "Confront Roman outside Cogsworth's Strade Works Foundry."],
-        1 => ["Drafting Vault", "See what Dr. Solis hid inside Strade Works's Drafting Vault."],
-        2 => ["Foundry Floor", "Calm Zekrom on Strade Works's Foundry Floor."],
+        0 => ["Cogsworth", "Go back to the Noonless Road, cross the Slag Mesa and follow the Smokestack Parade to Cogsworth. Roman is outside the gate of Strade Works."],
+        1 => ["Strade Works", "The gate of Strade Works is open. Go in."],
+        2 => ["The Foundry Floor", "Go in to the Foundry Floor of Strade Works, in Cogsworth."],
         3 => ["Gym 15: Cogsworth Gym", "Challenge Warden Magnus inside Cogsworth Gym for your fifteenth badge."],
-        4 => ["Down to Underveil", "Descend the Hanging Stair into Underveil."]
+        4 => ["Underveil", "Take the Midstair down from Cogsworth to Underveil."]
       },
       16 => {
-        0 => ["Underveil Lantern Tiers", "Meet Maren and Warden Nyx beneath Underveil's Lantern Tiers."],
-        1 => ["Drowned Cathedral", "Corner Vex inside the Drowned Cathedral of Aurel before he steals the Dread Plate."],
+        0 => ["Underveil", "Take the Midstair down from Cogsworth to Underveil's lantern tiers."],
+        1 => ["The Drowned Cathedral", "Somebody has broken into the Drowned Cathedral, past Underveil's lantern tiers. Find out who."],
         2 => ["Gym 16: Underveil Gym", "Earn your sixteenth badge from Warden Nyx inside Underveil Gym."],
-        3 => ["Brann's Forge", "Warden Brann is waiting in Underveil Gym with forged steel for your wrist."],
-        4 => ["Act V: The Blind Road", "Act IV is over. Take The Throat and Blindwater into Gloaming."]
+        3 => ["Brann", "Brann has come all the way from Cindervault. He's waiting for you in Underveil Gym."],
+        4 => ["The Throat", "Act IV is over. Leave Underveil by the Throat and cross the Blindwater."]
       },
       17 => {
-        0 => ["Great Tree Roots", "Meet Warden Celestine beneath Gloaming's Great Tree and hold off Ilana's final ambush."],
-        1 => ["Gym 17: Gloaming Gym", "Challenge Warden Celestine inside Gloaming's Fairy Doubles Cloister for your seventeenth badge."],
-        2 => ["East to Wyrmrest", "Cross Gloamwood and Wyrmspine into Wyrmrest Stronghold."]
+        0 => ["Gloaming", "Leave Underveil by the Throat and cross the Blindwater to Mothwell. Go on over the Gloamwood Verge to Gloaming. Warden Celestine is under the Great Tree."],
+        1 => ["Gym 17: Gloaming Gym", "Earn your seventeenth badge in Gloaming's Cloister. Celestine's matches are double battles."],
+        2 => ["Wyrmrest", "Go through the Gloamwood and over the Thornwar Marches to Thornwatch, then climb the Wyrmspine to Wyrmrest."]
       },
       18 => {
-        0 => ["Gym 18: Wyrmrest Gym", "Challenge Warden Sigrun inside Wyrmrest Gym for your eighteenth and final badge!"],
-        1 => ["Wyrmscar Depths", "Follow Sigrun to the White-Flame Altar in Wyrmscar Depths to wake Reshiram."],
-        2 => ["The Glass Dunes", "Hold or broker peace across the flooded Glass Dunes evacuation front."],
-        3 => ["The Pilgrim Pass", "Ascend Pilgrim Pass and Coronation Road toward Crownhaven."]
+        0 => ["Wyrmrest", "Go through the Gloamwood and over the Thornwar Marches to Thornwatch, then climb the Wyrmspine to Wyrmrest. Warden Sigrun has the last Gym."],
+        1 => ["Wyrmscar Depths", "Go through Wyrmrest into the Wyrmscar Rift, and down to the altar in its depths."],
+        2 => ["The Rimed Sands", "Two armies are closing on the evacuation. Get between them and the sleds."],
+        4 => ["The Pilgrim Pass", "From Wyrmrest, take the Rainbow Scar and Dominar's Toll to the Pilgrim Pass."]
       },
       19 => {
-        0 => ["The Eighteen Gates", "Meet Commander Hollis (or the Last Alliance on Ruin) beneath Coronation Road's Eighteen Gates."],
-        1 => ["Festival: Round of 16", "Step into Crownhaven's Temple-Arena Altar Stage for Opening Day (or face Harlan on the steps)."],
-        2 => ["Festival: Quarterfinals", "Return to the Altar Stage for the Quarterfinals."],
-        3 => ["Festival: Semifinals", "Step onto the Altar Stage for your Semifinal clash."],
-        4 => ["Festival: Grand Final", "Challenge Champion Harlan & Zygarde Complete for Velmora's crown!"],
-        5 => ["The Crucible Awakens", "The Altar Stage is fracturing—face the Crucible climax!"]
+        0 => ["The Coronation Road", "From Wyrmrest, take the Rainbow Scar and Dominar's Toll to the Pilgrim Pass. Climb the Sovereign's Ascent to the Coronation Road and the Eighteen Gates."],
+        1 => ["Opening Day", "The Eighteen Gates are open. The Festival's first round is on the Altar Stage, in Crownhaven's Temple-Arena."],
+        2 => ["The quarterfinal", "Go back up to the Altar Stage when you're ready for the next round."],
+        3 => ["The semifinal", "Four of you are left. Go back up to the Altar Stage when you're ready."],
+        4 => ["The final", "One match left. Go back up to the Altar Stage."],
+        5 => ["Under the stage", "The floor of the Altar Stage is splitting open. Get up there."]
       },
       20 => {
-        0 => ["The Prism Arena Finale", "Confront Director Orin Vey and the 17-Plate Convergence on the Altar Stage."],
+        0 => ["Under the stage", "The floor of the Altar Stage is splitting open. Get up there."],
         1 => ["Champion of Velmora", "Your story across Velmora is complete—Postgame Level Cap 100 is unlocked!"]
       }
     }.freeze
     REBOOT_SPIRE = ["The Lumen Spire", "Rook's Circuit Gym is shut while he's at the Exhibition preview. Find him up the Lumen Spire."].freeze
+    # [chapter, step] on the Ruin Route, where the line above is not true of it
+    REBOOT_RUIN = {
+      [15, 0] => ["Cogsworth", "Go back to the Noonless Road, cross the Slag Mesa and follow the Smokestack Parade to Cogsworth. The Iron Plate is inside Strade Works."],
+      [17, 0] => ["Gloaming", "Leave Underveil by the Throat and cross the Blindwater to Mothwell. Go on over the Gloamwood Verge to Gloaming. The Pixie Plate is under the Great Tree."],
+      [19, 1] => ["The Temple-Arena", "The Eighteen Gates are open. Cross Crownhaven to the Temple-Arena."],
+      [20, 0] => ["The Altar Stage", "Go up to the Altar Stage."]
+    }.freeze
     REBOOT_MORNING = ["The morning after", "Step out of the Lumen Pokémon Center. Someone's been waiting by the steps."].freeze
     # V119 INTERLUDE_ACTIVE 6..10: Tessa (Ch2), Reid (Ch7), Mila (Ch11), Roman (Ch15), Tessa (Ch18)
     REBOOT_INTERLUDES = {
@@ -217,9 +226,8 @@ module Prismfall
       return REBOOT_SPIRE if rc == 4 && st == 0 && (pfm?(:rb_ch4_gym_shut) rescue false)        # the gym's note (story_reboot_ch4.py)
       return REBOOT_MORNING if rc == 4 && st == 3 && (pfm?(:rb_ch4_night_over) rescue false)
       if defined?(Prismfall::Tallies) && Prismfall::Tallies.ruin?
-        return ["The Last Alliance", "Break through Hollis, Astrid, and Juno at Coronation Road's Eighteen Gates."] if rc == 19 && st == 0
-        return ["Basilica Steps", "Defeat Champion Harlan & Zygarde Complete outside the Temple-Arena Grand Portal."] if rc == 19 && st == 1
-        return ["The Hollow Jewel", "Shatter the Desperate Alliance and silence Arceus on the Altar Stage."] if rc == 20 && st == 0
+        gone = REBOOT_RUIN[[rc, st]]
+        return gone if gone
       end
       table = REBOOT_OBJECTIVES[rc] || {}
       key = table.keys.select { |k| k <= st }.max || table.keys.min
