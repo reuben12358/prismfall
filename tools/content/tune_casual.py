@@ -52,6 +52,13 @@ STORY = {
     'TRIO_WILL': [('TRIO_KEEPER', 'Willpower', 0)], 'TRIO_KNOW_R': [('TRIO_KEEPER', 'Knowledge', 1)],
     'TRIO_EMO_R': [('TRIO_KEEPER', 'Emotion', 1)], 'TRIO_WILL_R': [('TRIO_KEEPER', 'Willpower', 1)],
 }
+# Everybody the Festival's web can send (Core 083), 2026-12-23. The levels of the ones tools/content/festival_web.py writes go in its CASUAL table.
+STORY.update({'FW_' + n.upper(): [('LEADER_' + n.upper(), n, 95)] for n in ('Dorian Tamsin Marisol Rook Sahar Corvin Brann Kaito Anja Odessa Ilsa '
+                                                                            'Bastian Ysolde Magnus Nyx Celestine Sigrun').split()})
+STORY.update({'FW_' + n.upper(): [('RIVAL_' + n.upper(), n, 95)] for n in ('Juno', 'Reid', 'Tessa', 'Mila', 'Roman')})
+STORY.update({'FW_MAREN': [('BROKER_MAREN', 'Maren', 95)], 'FW_DARO': [('RADICAL_DARO', 'Daro', 95)], 'FW_ASTRID': [('CAPTAIN_ASTRID', 'Astrid', 1)],
+              'FW_KAEL': [('ASHKAAR_OFFICER', 'Ember-Marshal Kael', 95)], 'FW_YRSA': [('ISENMAR_OFFICER', 'Flood-Marshal Yrsa', 95)],
+              'FW_LARCH': [('LARCH', 'Larch', 95)], 'FW_HARLAN': [('CHAMPION_HARLAN', 'Harlan', 1)]})
 
 
 def foes(key):

@@ -26,10 +26,17 @@ SRC = [('LEADER_' + n.upper(), n, 98, l, []) for n, l in WARDENS.items()] + [
     ('ISENMAR_OFFICER', 'Flood-Marshal Yrsa', 0, 'Shields down. You have it.', [
         ('LAPRAS', 'FREEZEDRY,SURF,THUNDERBOLT,ICESHARD', 'WATERABSORB', 'LEFTOVERS', 'MODEST'), ('LUDICOLO', 'GIGADRAIN,HYDROPUMP,ICEBEAM,FAKEOUT', 'SWIFTSWIM', 'ASSAULTVEST', 'MODEST')])]
 LEVEL = {0: 95, 100: 96, 200: 90}
+# Casual: untrained stats first (IV 20, EV 0, as on every Casual team of Acts IV-V), then as many levels down as it takes to win
+# about 85% (tools/content/tune_casual.py FW_..., 2026-12-23). Six Pokemon and the same moves for everybody.
+CASUAL = {'Dorian': 85, 'Tamsin': 81, 'Marisol': 83, 'Rook': 89, 'Brann': 88, 'Kaito': 89, 'Anja': 87, 'Odessa': 84, 'Ilsa': 88,
+          'Ysolde': 89, 'Magnus': 78, 'Nyx': 87, 'Celestine': 87, 'Sigrun': 78, 'Maren': 85, 'Daro': 84, 'Larch': 82, 'Ember-Marshal Kael': 89}
 SPREAD = {'ADAMANT': '4,252,0,252,0,0', 'JOLLY': '4,252,0,252,0,0', 'MODEST': '4,0,0,252,252,0', 'TIMID': '4,0,0,252,252,0', 'IMPISH': '252,4,252,0,0,0'}
 text = open(P, encoding='utf-8').read()
 body_free = text
 if HEAD in text: body_free = text[:text.index(HEAD)] + text[text.index(TAIL) + len(TAIL):]
+
+
+def level(nm, off): return CASUAL.get(nm, LEVEL[off]) if off == 200 else LEVEL[off]
 
 
 def block(tt, nm, ver, lose, extra, off):
@@ -44,10 +51,10 @@ def block(tt, nm, ver, lose, extra, off):
     mons, cur = [], None
     for l in src:
         m = re.match(r'Pokemon = (\w+),\d+', l)
-        if m: cur = ['Pokemon = %s,%d' % (m.group(1), LEVEL[off])]; mons.append(cur)
+        if m: cur = ['Pokemon = %s,%d' % (m.group(1), level(nm, off))] + (['    IV = 20', '    EV = 0'] if off == 200 else []); mons.append(cur)
         elif l.startswith('    ') and cur and not (off == 200 and re.match(r' +(IV|EV) = ', l)): cur.append(l)
     have = {m[0] for m in mons}
-    new = [['Pokemon = %s,%d' % (sp, LEVEL[off]), '    Moves = ' + mv, '    Ability = ' + ab, '    Item = ' + it, '    Nature = ' + na] for sp, mv, ab, it, na in extra]
+    new = [['Pokemon = %s,%d' % (sp, level(nm, off))] + (['    IV = 20', '    EV = 0'] if off == 200 else []) + ['    Moves = ' + mv, '    Ability = ' + ab, '    Item = ' + it, '    Nature = ' + na] for sp, mv, ab, it, na in extra]
     mons = [m for m in new if m[0] not in have] + mons       # the ace stays last
     if extra and off < 200:                                  # the marshals came off a battlefield: the Festival's training
         out.append('Items = FULLRESTORE')

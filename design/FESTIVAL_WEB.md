@@ -21,7 +21,7 @@ is only there if he said no to Orin. Vex (locked up) and Hollis never play. Harl
 the last pieces of Zygarde come in over the seats (after "went to Harlan" or "went for the Plate"; if you went to Zygarde it never came apart).
 His arm's in a sling after the Plate, he limps after Zygarde, and he's unhurt if you went to him.
 
-**The fights.** Six Pokémon each on every difficulty, level 95 (Hard 96, Casual 90; Harlan 96 to 100). In the final they use their Hard team on Standard too. Their last one has a shield:
+**The fights.** Six Pokémon each on every difficulty, level 95 (Hard 96, Casual 78 to 90; Harlan 96 to 100). In the final they use their Hard team on Standard too. Their last one has a shield:
 two bars, three in the final, four on Hard, none on Casual (Harlan keeps his own two). Juno, Reid, Tessa, Mila and Roman still remember your first
 battle (past against present).
 
@@ -196,8 +196,14 @@ When a friend turns up, how often they're angry: Tessa 71%, Reid 69%, Mila 52%, 
 answers on the bridge hurt Reid, and two of the three hurt Tessa.)
 
 **How hard.** `tools/harness/run_winrates.rb` (`PRISM_FIGHTS=FW_REID,FWF_REID...`): the test's typical team at the cap, the AI on both sides, each opponent on their own (the rivals'
-past-against-present isn't staged there). Before the final it wins 41% on Casual, 4% on Standard and 2% on Hard; the final on Standard 1%. That's where the fights around them are (Gym 18 3%, Orin
-0%, Kael on the Glass Dunes 20%). The kindest first rounds on Standard are Bastian (23%), Brann (17%), Mila and Kael (13%). Harlan is 0% on every difficulty, Casual too, and he can come as early as round one.
+past-against-present isn't staged there). Before the final it wins 87% on Casual (76 to 96, 1,479 fights, new seeds), 4% on Standard and 2% on Hard; the final on Standard 1%. That's where the fights around them are (Gym 18 3%,
+Orin 0%, Kael on the Glass Dunes 20%). The kindest first rounds on Standard are Bastian (23%), Brann (17%), Mila and Kael (13%). Harlan is 0% on Standard and Hard, and he can come as early as round one.
+Casual was 41% at first, and 0% for Harlan: those teams were as well trained as the Standard ones. They're untrained now (IV 20, no EVs), like every other Casual team of Acts IV and V, and up to
+twelve levels down (`tools/content/festival_web.py` CASUAL, `tune_casual.py FW_...`). Same six Pokémon, same moves.
+
+## Who came to watch
+Core 087, `mapgen/layouts/story_zzz_festival_stands.py`. Nineteen people from the road along the arena's south side, each there or not by what you did, two of them shouting before each round. They
+cheer when you win and run when the floor goes. Nobody on Ruin.
 
 ## Where it is
 - `plugins/Prismfall Core/082_FestivalWeb.rb` the web, the rounds and the walking on; `083` the people, who knows whom, and what they mind; `084` every line.
