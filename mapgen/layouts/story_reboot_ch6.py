@@ -17,6 +17,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import storylayer as SL
 from story_reboot_ch1 import P, N, S, IF, CH, MV, SE, HIDE, BACK, page, ev, strips, NAMES
+from story_reboot_ch13 import SHAKE, SHOW, GONE, BUBBLE, TURN, extra      # the stage business
 
 TAG = 'reboot_ch6'
 STEP = 'RB_CH6_STEP'
@@ -29,6 +30,13 @@ CH6 = {'var': ['STORY_CHAPTER', 6]}
 
 
 # ---- 634: Wormwood Lea — Juno J1 Field Proof (Scene 6.1) -----------------------------------------------------------
+# Tessa comes in at your heels, the two surveyors along the bank from the east with their backs to what they're standing in.
+LEA_J, LEA_T, LEA_1, LEA_2, LEA_G, LEA_S = ('RB %s (Lea)' % n for n in ('Juno', 'Tessa', 'Surveyor', 'Junior Surveyor', 'Grimer', 'Surskit'))
+AT_YOUR_HEELS = '''e = $game_map.events[%%EV[%s]%%]
+d = [2, 4, 6, 8].find { |k| $game_player.passable?($game_player.x, $game_player.y, k) } || 2
+e.moveto($game_player.x + { 4 => -1, 6 => 1 }.fetch(d, 0), $game_player.y + { 2 => 1, 8 => -1 }.fetch(d, 0))'''
+
+
 def wormwood_lea():
     win = [
         P('JUNO', 'happy', "Whoa—you didn't even blink when the mire slowed your switches!"),
@@ -40,42 +48,61 @@ def wormwood_lea():
         P('JUNO', 'happy', "There! Fresh moss salve and clean wraps. You're ready for Mirefen's boardwalks."),
     ]
     scene = [IF('$game_variables[155] == 0', [
+        MV('player', ['turn_up']), S(AT_YOUR_HEELS % LEA_T), MV(LEA_T, [{'opacity': 130}, 'wait 2', {'opacity': 255}, 'face_player']),
+        SE('Cries/SURSKIT'), MV(LEA_S, [{'jump': [0, 0]}], wait=False), MV(LEA_J, ['turn_down', {'jump': [0, 0]}]),
         P('JUNO', 'happy', "\\PN! Tessa! Don't step on the creek bank—you HAVE to see these silt cores!"),
+        MV(LEA_T, ['through_on', {'speed': 4}, {'script': 'moveto($game_player.x, $game_player.y + 1)'}, 'left', 'up 2', 'turn_up', 'through_off']),
         N('Juno', "Lumen's blackout surge dumped brass-sludge straight down the Gutterfall into this basin..."),
         P('JUNO', 'neutral', "...and right beside the dead Plate vein, wild emerald moss and Surskit are ALREADY rebuilding the peat!"),
+        TURN(LEA_J, 'right'), MV(LEA_S, ['left', 'turn_down']), {'wait': 8}, TURN(LEA_J, 'face_player'),
         P('TESSA', 'shocked', "Wait—without a Plate humming underneath it? Living soil is knitting itself back together?"),
         P('JUNO', 'happy', "Slowly, messily, and stubbornly—YES! That tears Dr. Solis's neat little chart in half!"),
         N('Juno', "Velmora doesn't wither and die if the Plates rest. The land remembers how to heal itself!"),
-        SE('Player bump'),
+        MV(LEA_1, [{'opacity': 255}, {'speed': 4}, 'left 7', 'turn_left'], wait=False), MV(LEA_2, ['wait 3', {'opacity': 255}, {'speed': 4}, 'left 6', 'turn_left']),
+        SE('Player bump'), MV(LEA_S, ['through_on', {'jump': [-1, -1]}, 'up', {'opacity': 0}], wait=False), BUBBLE(LEA_J), {'waitmove': True},
+        TURN(LEA_J, 'right', wait=False), TURN(LEA_T, 'right', wait=False), TURN('player', 'right'), {'wait': 8},
         N('Directorate Surveyor', "Step off the bank, kids! Directorate Ecological Assessment—official marsh condemnation in progress!"),
         N('Junior Surveyor', "Yeah, pack up the jam jars, sweetheart. Leave hydrology to folks with Crownhaven lapels."),
         N('Directorate Surveyor', "Our resonance meter reads flat zero. This whole mire is clinically dead—prime Zenith reclamation!"),
+        TURN(LEA_T, 'up'), TURN(LEA_J, 'down'), {'wait': 14},                     # the two of them look at each other
         P('TESSA', 'deadpan', "...Juno. Do you want the clipboard, or should I handle the boots?"),
         P('JUNO', 'deadpan', "You take the boots, Tessa. I'd hate to rush the hydrology lecture."),
+        TURN(LEA_T, 'right', wait=False), MV(LEA_J, ['right', 'turn_right']),
         P('JUNO', 'neutral', "First, your resonance probe reads zero because you left the brass dust-cap screwed onto the tip."),
         P('TESSA', 'deadpan', "Second, that 'clinically dead silt' you're posing in is a live Grimer nesting bed. You're ankle-deep."),
-        SE('Switch'),
+        SE('Anim/Water2'), MV(LEA_G, ['wait 4', {'opacity': 90}, 'wait 3', {'opacity': 180}, 'wait 3', {'opacity': 255}]), SE('Cries/GRIMER'),
+        BUBBLE(LEA_2), MV(LEA_2, ['turn_down', {'jump': [0, 0]}, {'jump': [0, 0]}]),
         N('Junior Surveyor', "W-wait—that's not marsh peat?! My pressed trousers—it's bubbling!!"),
         P('JUNO', 'happy', "Third, this 'jam jar' holds spore-moss neutralizing Lumen's copper runoff as we speak. Do keep up."),
         P('TESSA', 'smug', "Also, your lapel pin is upside down. Try the boardwalk next time—less squelching."),
         N('Directorate Surveyor', "Tch—w-we're logging an obstruction memo! Move it, Vance, before it eats through your heels!"),
-        SE('Door exit'),
+        MV(LEA_1, ['through_on', {'speed': 5}, 'right 7', {'opacity': 0}], wait=False), MV(LEA_2, ['through_on', {'speed': 5}, {'jump': [1, 0]}, 'right 6', {'opacity': 0}]),
+        MV(LEA_G, ['turn_left', 'wait 6', {'opacity': 160}, 'wait 3', {'opacity': 70}, 'wait 3', {'opacity': 0}], wait=False), SE('Anim/Water2'), {'waitmove': True},
+        TURN(LEA_J, 'left', wait=False), TURN(LEA_T, 'face_player', wait=False), TURN('player', 'up'), {'wait': 8},
         P('JUNO', 'happy', "...Okay, that felt way too good. Remind me never to get on your bad side, Tessa."),
         P('TESSA', 'happy', "Please. You delivered the dust-cap line without blinking. I barely had to lift a finger."),
+        MV(LEA_J, ['left', 'face_player']),
         P('JUNO', 'neutral', "Now—before you drop down to Mirefen, let's see how sharp your team got since Gossamer Wood!"),
         N('Juno', "Marsh grass rewards patience, \\PN. Show me what five badges taught you!"),
         IF('setBattleRule("field", :SWAMP); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 6)',
            win, lose),
         P('JUNO', 'serious', "Watch your step at Mirefen's lift-docks—Maren's Nadir crew is on strike and Vex was spotted in the fog."),
         N('Juno', "Corvin's holding his clinic porch together with willpower and carbolic soap. Go lend him a hand!"),
-        SETV(1),
+        MV(LEA_T, ['through_on', {'speed': 4}, 'face_player', 'wait 4', 'right 5', {'opacity': 0}], wait=False), MV(LEA_J, ['through_on', 'turn_up', 'wait 4', 'right 3', 'up', {'opacity': 0}]),
+        {'waitmove': True}, SETV(1),
     ])]
     t = strips('RB Juno J1 trigger', [(x, 28) for x in range(22, 27)], CH6, scene)
     for e in t:
         e['pages'].append(page([], cond=AT(1), through=True))
     return [
-        ev('RB Juno (Lea)', (24, 26), page([], 'JUNO', 'down'), page(scene, 'JUNO', 'down', cond=CH6), page(HIDE, cond=AT(1))),
-    ] + t
+        ev(LEA_J, (24, 26), page([], 'JUNO', 'down'), page(scene, 'JUNO', 'right', cond=CH6), page(HIDE, cond=AT(1))),
+    ] + t + [
+        extra(LEA_T[3:], (21, 29), 'TESSA', 'up', CH6, AT(1)),
+        extra(LEA_1[3:], (34, 26), 'trainer_SCIENTIST', 'left', CH6, AT(1)),
+        extra(LEA_2[3:], (34, 27), 'NPC 21', 'left', CH6, AT(1)),
+        extra(LEA_G[3:], (28, 28), 'Followers/GRIMER', 'up', CH6, AT(1), step=True),
+        extra(LEA_S[3:], (26, 26), 'Followers/SURSKIT', 'left', CH6, AT(1), hidden=False, step=True),
+    ]
 
 
 # ---- 633: Gutterfall — Bone-Char Filter Tower #1 -------------------------------------------------------------------

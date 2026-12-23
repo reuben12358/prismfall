@@ -373,28 +373,203 @@ events:
   - commands:
     - if: $game_variables[155] == 0
       then:
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {script: 'e = $game_map.events[%EV[RB Tessa (Lea)]%]
+
+          d = [2, 4, 6, 8].find { |k| $game_player.passable?($game_player.x, $game_player.y, k) } || 2
+
+          e.moveto($game_player.x + { 4 => -1, 6 => 1 }.fetch(d, 0), $game_player.y + { 2 => 1, 8 => -1 }.fetch(d, 0))'}
+      - move:
+          who: RB Tessa (Lea)
+          route:
+          - {opacity: 130}
+          - wait 2
+          - {opacity: 255}
+          - face_player
+          wait: true
+      - {se: Cries/SURSKIT}
+      - move:
+          who: RB Surskit (Lea)
+          route:
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Juno (Lea)
+          route:
+          - turn_down
+          - jump: [0, 0]
+          wait: true
       - '\pf[JUNO,happy]Juno: \PN! Tessa! Don''t step on the creek bank—you HAVE to see these silt cores!'
+      - move:
+          who: RB Tessa (Lea)
+          route:
+          - through_on
+          - {speed: 4}
+          - {script: 'moveto($game_player.x, $game_player.y + 1)'}
+          - left
+          - up 2
+          - turn_up
+          - through_off
+          wait: true
       - 'Juno: Lumen''s blackout surge dumped brass-sludge straight down the Gutterfall into this basin...'
       - '\pf[JUNO,neutral]Juno: ...and right beside the dead Plate vein, wild emerald moss and Surskit are ALREADY rebuilding the peat!'
+      - move:
+          who: RB Juno (Lea)
+          route: [turn_right]
+          wait: true
+      - move:
+          who: RB Surskit (Lea)
+          route: [left, turn_down]
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Juno (Lea)
+          route: [face_player]
+          wait: true
       - '\pf[TESSA,shocked]Tessa: Wait—without a Plate humming underneath it? Living soil is knitting itself back together?'
       - '\pf[JUNO,happy]Juno: Slowly, messily, and stubbornly—YES! That tears Dr. Solis''s neat little chart in half!'
       - 'Juno: Velmora doesn''t wither and die if the Plates rest. The land remembers how to heal itself!'
+      - move:
+          who: RB Surveyor (Lea)
+          route:
+          - {opacity: 255}
+          - {speed: 4}
+          - left 7
+          - turn_left
+          wait: false
+      - move:
+          who: RB Junior Surveyor (Lea)
+          route:
+          - wait 3
+          - {opacity: 255}
+          - {speed: 4}
+          - left 6
+          - turn_left
+          wait: true
       - {se: Player bump}
+      - move:
+          who: RB Surskit (Lea)
+          route:
+          - through_on
+          - jump: [-1, -1]
+          - up
+          - {opacity: 0}
+          wait: false
+      - anim: [RB Juno (Lea), 3]
+      - {waitmove: true}
+      - move:
+          who: RB Juno (Lea)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: RB Tessa (Lea)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: player
+          route: [turn_right]
+          wait: true
+      - {wait: 8}
       - 'Directorate Surveyor: Step off the bank, kids! Directorate Ecological Assessment—official marsh condemnation in progress!'
       - 'Junior Surveyor: Yeah, pack up the jam jars, sweetheart. Leave hydrology to folks with Crownhaven lapels.'
       - 'Directorate Surveyor: Our resonance meter reads flat zero. This whole mire is clinically dead—prime Zenith reclamation!'
+      - move:
+          who: RB Tessa (Lea)
+          route: [turn_up]
+          wait: true
+      - move:
+          who: RB Juno (Lea)
+          route: [turn_down]
+          wait: true
+      - {wait: 14}
       - '\pf[TESSA,deadpan]Tessa: ...Juno. Do you want the clipboard, or should I handle the boots?'
       - '\pf[JUNO,deadpan]Juno: You take the boots, Tessa. I''d hate to rush the hydrology lecture.'
+      - move:
+          who: RB Tessa (Lea)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: RB Juno (Lea)
+          route: [right, turn_right]
+          wait: true
       - '\pf[JUNO,neutral]Juno: First, your resonance probe reads zero because you left the brass dust-cap screwed onto the tip.'
       - '\pf[TESSA,deadpan]Tessa: Second, that ''clinically dead silt'' you''re posing in is a live Grimer nesting bed. You''re ankle-deep.'
-      - {se: Switch}
+      - {se: Anim/Water2}
+      - move:
+          who: RB Grimer (Lea)
+          route:
+          - wait 4
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 180}
+          - wait 3
+          - {opacity: 255}
+          wait: true
+      - {se: Cries/GRIMER}
+      - anim: [RB Junior Surveyor (Lea), 3]
+      - move:
+          who: RB Junior Surveyor (Lea)
+          route:
+          - turn_down
+          - jump: [0, 0]
+          - jump: [0, 0]
+          wait: true
       - 'Junior Surveyor: W-wait—that''s not marsh peat?! My pressed trousers—it''s bubbling!!'
       - '\pf[JUNO,happy]Juno: Third, this ''jam jar'' holds spore-moss neutralizing Lumen''s copper runoff as we speak. Do keep up.'
       - '\pf[TESSA,smug]Tessa: Also, your lapel pin is upside down. Try the boardwalk next time—less squelching.'
       - 'Directorate Surveyor: Tch—w-we''re logging an obstruction memo! Move it, Vance, before it eats through your heels!'
-      - {se: Door exit}
+      - move:
+          who: RB Surveyor (Lea)
+          route:
+          - through_on
+          - {speed: 5}
+          - right 7
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Junior Surveyor (Lea)
+          route:
+          - through_on
+          - {speed: 5}
+          - jump: [1, 0]
+          - right 6
+          - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Grimer (Lea)
+          route:
+          - turn_left
+          - wait 6
+          - {opacity: 160}
+          - wait 3
+          - {opacity: 70}
+          - wait 3
+          - {opacity: 0}
+          wait: false
+      - {se: Anim/Water2}
+      - {waitmove: true}
+      - move:
+          who: RB Juno (Lea)
+          route: [turn_left]
+          wait: false
+      - move:
+          who: RB Tessa (Lea)
+          route: [face_player]
+          wait: false
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {wait: 8}
       - '\pf[JUNO,happy]Juno: ...Okay, that felt way too good. Remind me never to get on your bad side, Tessa.'
       - '\pf[TESSA,happy]Tessa: Please. You delivered the dust-cap line without blinking. I barely had to lift a finger.'
+      - move:
+          who: RB Juno (Lea)
+          route: [left, face_player]
+          wait: true
       - '\pf[JUNO,neutral]Juno: Now—before you drop down to Mirefen, let''s see how sharp your team got since Gossamer Wood!'
       - 'Juno: Marsh grass rewards patience, \PN. Show me what five badges taught you!'
       - if: setBattleRule("field", :SWAMP); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 6)
@@ -407,10 +582,31 @@ events:
         - '\pf[JUNO,happy]Juno: There! Fresh moss salve and clean wraps. You''re ready for Mirefen''s boardwalks.'
       - '\pf[JUNO,serious]Juno: Watch your step at Mirefen''s lift-docks—Maren''s Nadir crew is on strike and Vex was spotted in the fog.'
       - 'Juno: Corvin''s holding his clinic porch together with willpower and carbolic soap. Go lend him a hand!'
+      - move:
+          who: RB Tessa (Lea)
+          route:
+          - through_on
+          - {speed: 4}
+          - face_player
+          - wait 4
+          - right 5
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Juno (Lea)
+          route:
+          - through_on
+          - turn_up
+          - wait 4
+          - right 3
+          - up
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
       - var: [RB_CH6_STEP, 1]
     trigger: action
     move: fixed
-    graphic: {sprite: JUNO, dir: down}
+    graphic: {sprite: JUNO, dir: right}
     cond:
       var: [STORY_CHAPTER, 6]
   - commands: []
@@ -430,28 +626,203 @@ events:
   - commands:
     - if: $game_variables[155] == 0
       then:
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {script: 'e = $game_map.events[%EV[RB Tessa (Lea)]%]
+
+          d = [2, 4, 6, 8].find { |k| $game_player.passable?($game_player.x, $game_player.y, k) } || 2
+
+          e.moveto($game_player.x + { 4 => -1, 6 => 1 }.fetch(d, 0), $game_player.y + { 2 => 1, 8 => -1 }.fetch(d, 0))'}
+      - move:
+          who: RB Tessa (Lea)
+          route:
+          - {opacity: 130}
+          - wait 2
+          - {opacity: 255}
+          - face_player
+          wait: true
+      - {se: Cries/SURSKIT}
+      - move:
+          who: RB Surskit (Lea)
+          route:
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Juno (Lea)
+          route:
+          - turn_down
+          - jump: [0, 0]
+          wait: true
       - '\pf[JUNO,happy]Juno: \PN! Tessa! Don''t step on the creek bank—you HAVE to see these silt cores!'
+      - move:
+          who: RB Tessa (Lea)
+          route:
+          - through_on
+          - {speed: 4}
+          - {script: 'moveto($game_player.x, $game_player.y + 1)'}
+          - left
+          - up 2
+          - turn_up
+          - through_off
+          wait: true
       - 'Juno: Lumen''s blackout surge dumped brass-sludge straight down the Gutterfall into this basin...'
       - '\pf[JUNO,neutral]Juno: ...and right beside the dead Plate vein, wild emerald moss and Surskit are ALREADY rebuilding the peat!'
+      - move:
+          who: RB Juno (Lea)
+          route: [turn_right]
+          wait: true
+      - move:
+          who: RB Surskit (Lea)
+          route: [left, turn_down]
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Juno (Lea)
+          route: [face_player]
+          wait: true
       - '\pf[TESSA,shocked]Tessa: Wait—without a Plate humming underneath it? Living soil is knitting itself back together?'
       - '\pf[JUNO,happy]Juno: Slowly, messily, and stubbornly—YES! That tears Dr. Solis''s neat little chart in half!'
       - 'Juno: Velmora doesn''t wither and die if the Plates rest. The land remembers how to heal itself!'
+      - move:
+          who: RB Surveyor (Lea)
+          route:
+          - {opacity: 255}
+          - {speed: 4}
+          - left 7
+          - turn_left
+          wait: false
+      - move:
+          who: RB Junior Surveyor (Lea)
+          route:
+          - wait 3
+          - {opacity: 255}
+          - {speed: 4}
+          - left 6
+          - turn_left
+          wait: true
       - {se: Player bump}
+      - move:
+          who: RB Surskit (Lea)
+          route:
+          - through_on
+          - jump: [-1, -1]
+          - up
+          - {opacity: 0}
+          wait: false
+      - anim: [RB Juno (Lea), 3]
+      - {waitmove: true}
+      - move:
+          who: RB Juno (Lea)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: RB Tessa (Lea)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: player
+          route: [turn_right]
+          wait: true
+      - {wait: 8}
       - 'Directorate Surveyor: Step off the bank, kids! Directorate Ecological Assessment—official marsh condemnation in progress!'
       - 'Junior Surveyor: Yeah, pack up the jam jars, sweetheart. Leave hydrology to folks with Crownhaven lapels.'
       - 'Directorate Surveyor: Our resonance meter reads flat zero. This whole mire is clinically dead—prime Zenith reclamation!'
+      - move:
+          who: RB Tessa (Lea)
+          route: [turn_up]
+          wait: true
+      - move:
+          who: RB Juno (Lea)
+          route: [turn_down]
+          wait: true
+      - {wait: 14}
       - '\pf[TESSA,deadpan]Tessa: ...Juno. Do you want the clipboard, or should I handle the boots?'
       - '\pf[JUNO,deadpan]Juno: You take the boots, Tessa. I''d hate to rush the hydrology lecture.'
+      - move:
+          who: RB Tessa (Lea)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: RB Juno (Lea)
+          route: [right, turn_right]
+          wait: true
       - '\pf[JUNO,neutral]Juno: First, your resonance probe reads zero because you left the brass dust-cap screwed onto the tip.'
       - '\pf[TESSA,deadpan]Tessa: Second, that ''clinically dead silt'' you''re posing in is a live Grimer nesting bed. You''re ankle-deep.'
-      - {se: Switch}
+      - {se: Anim/Water2}
+      - move:
+          who: RB Grimer (Lea)
+          route:
+          - wait 4
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 180}
+          - wait 3
+          - {opacity: 255}
+          wait: true
+      - {se: Cries/GRIMER}
+      - anim: [RB Junior Surveyor (Lea), 3]
+      - move:
+          who: RB Junior Surveyor (Lea)
+          route:
+          - turn_down
+          - jump: [0, 0]
+          - jump: [0, 0]
+          wait: true
       - 'Junior Surveyor: W-wait—that''s not marsh peat?! My pressed trousers—it''s bubbling!!'
       - '\pf[JUNO,happy]Juno: Third, this ''jam jar'' holds spore-moss neutralizing Lumen''s copper runoff as we speak. Do keep up.'
       - '\pf[TESSA,smug]Tessa: Also, your lapel pin is upside down. Try the boardwalk next time—less squelching.'
       - 'Directorate Surveyor: Tch—w-we''re logging an obstruction memo! Move it, Vance, before it eats through your heels!'
-      - {se: Door exit}
+      - move:
+          who: RB Surveyor (Lea)
+          route:
+          - through_on
+          - {speed: 5}
+          - right 7
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Junior Surveyor (Lea)
+          route:
+          - through_on
+          - {speed: 5}
+          - jump: [1, 0]
+          - right 6
+          - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Grimer (Lea)
+          route:
+          - turn_left
+          - wait 6
+          - {opacity: 160}
+          - wait 3
+          - {opacity: 70}
+          - wait 3
+          - {opacity: 0}
+          wait: false
+      - {se: Anim/Water2}
+      - {waitmove: true}
+      - move:
+          who: RB Juno (Lea)
+          route: [turn_left]
+          wait: false
+      - move:
+          who: RB Tessa (Lea)
+          route: [face_player]
+          wait: false
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {wait: 8}
       - '\pf[JUNO,happy]Juno: ...Okay, that felt way too good. Remind me never to get on your bad side, Tessa.'
       - '\pf[TESSA,happy]Tessa: Please. You delivered the dust-cap line without blinking. I barely had to lift a finger.'
+      - move:
+          who: RB Juno (Lea)
+          route: [left, face_player]
+          wait: true
       - '\pf[JUNO,neutral]Juno: Now—before you drop down to Mirefen, let''s see how sharp your team got since Gossamer Wood!'
       - 'Juno: Marsh grass rewards patience, \PN. Show me what five badges taught you!'
       - if: setBattleRule("field", :SWAMP); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 6)
@@ -464,6 +835,27 @@ events:
         - '\pf[JUNO,happy]Juno: There! Fresh moss salve and clean wraps. You''re ready for Mirefen''s boardwalks.'
       - '\pf[JUNO,serious]Juno: Watch your step at Mirefen''s lift-docks—Maren''s Nadir crew is on strike and Vex was spotted in the fog.'
       - 'Juno: Corvin''s holding his clinic porch together with willpower and carbolic soap. Go lend him a hand!'
+      - move:
+          who: RB Tessa (Lea)
+          route:
+          - through_on
+          - {speed: 4}
+          - face_player
+          - wait 4
+          - right 5
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Juno (Lea)
+          route:
+          - through_on
+          - turn_up
+          - wait 4
+          - right 3
+          - up
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
       - var: [RB_CH6_STEP, 1]
     trigger: touch
     move: fixed
@@ -488,28 +880,203 @@ events:
   - commands:
     - if: $game_variables[155] == 0
       then:
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {script: 'e = $game_map.events[%EV[RB Tessa (Lea)]%]
+
+          d = [2, 4, 6, 8].find { |k| $game_player.passable?($game_player.x, $game_player.y, k) } || 2
+
+          e.moveto($game_player.x + { 4 => -1, 6 => 1 }.fetch(d, 0), $game_player.y + { 2 => 1, 8 => -1 }.fetch(d, 0))'}
+      - move:
+          who: RB Tessa (Lea)
+          route:
+          - {opacity: 130}
+          - wait 2
+          - {opacity: 255}
+          - face_player
+          wait: true
+      - {se: Cries/SURSKIT}
+      - move:
+          who: RB Surskit (Lea)
+          route:
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Juno (Lea)
+          route:
+          - turn_down
+          - jump: [0, 0]
+          wait: true
       - '\pf[JUNO,happy]Juno: \PN! Tessa! Don''t step on the creek bank—you HAVE to see these silt cores!'
+      - move:
+          who: RB Tessa (Lea)
+          route:
+          - through_on
+          - {speed: 4}
+          - {script: 'moveto($game_player.x, $game_player.y + 1)'}
+          - left
+          - up 2
+          - turn_up
+          - through_off
+          wait: true
       - 'Juno: Lumen''s blackout surge dumped brass-sludge straight down the Gutterfall into this basin...'
       - '\pf[JUNO,neutral]Juno: ...and right beside the dead Plate vein, wild emerald moss and Surskit are ALREADY rebuilding the peat!'
+      - move:
+          who: RB Juno (Lea)
+          route: [turn_right]
+          wait: true
+      - move:
+          who: RB Surskit (Lea)
+          route: [left, turn_down]
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Juno (Lea)
+          route: [face_player]
+          wait: true
       - '\pf[TESSA,shocked]Tessa: Wait—without a Plate humming underneath it? Living soil is knitting itself back together?'
       - '\pf[JUNO,happy]Juno: Slowly, messily, and stubbornly—YES! That tears Dr. Solis''s neat little chart in half!'
       - 'Juno: Velmora doesn''t wither and die if the Plates rest. The land remembers how to heal itself!'
+      - move:
+          who: RB Surveyor (Lea)
+          route:
+          - {opacity: 255}
+          - {speed: 4}
+          - left 7
+          - turn_left
+          wait: false
+      - move:
+          who: RB Junior Surveyor (Lea)
+          route:
+          - wait 3
+          - {opacity: 255}
+          - {speed: 4}
+          - left 6
+          - turn_left
+          wait: true
       - {se: Player bump}
+      - move:
+          who: RB Surskit (Lea)
+          route:
+          - through_on
+          - jump: [-1, -1]
+          - up
+          - {opacity: 0}
+          wait: false
+      - anim: [RB Juno (Lea), 3]
+      - {waitmove: true}
+      - move:
+          who: RB Juno (Lea)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: RB Tessa (Lea)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: player
+          route: [turn_right]
+          wait: true
+      - {wait: 8}
       - 'Directorate Surveyor: Step off the bank, kids! Directorate Ecological Assessment—official marsh condemnation in progress!'
       - 'Junior Surveyor: Yeah, pack up the jam jars, sweetheart. Leave hydrology to folks with Crownhaven lapels.'
       - 'Directorate Surveyor: Our resonance meter reads flat zero. This whole mire is clinically dead—prime Zenith reclamation!'
+      - move:
+          who: RB Tessa (Lea)
+          route: [turn_up]
+          wait: true
+      - move:
+          who: RB Juno (Lea)
+          route: [turn_down]
+          wait: true
+      - {wait: 14}
       - '\pf[TESSA,deadpan]Tessa: ...Juno. Do you want the clipboard, or should I handle the boots?'
       - '\pf[JUNO,deadpan]Juno: You take the boots, Tessa. I''d hate to rush the hydrology lecture.'
+      - move:
+          who: RB Tessa (Lea)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: RB Juno (Lea)
+          route: [right, turn_right]
+          wait: true
       - '\pf[JUNO,neutral]Juno: First, your resonance probe reads zero because you left the brass dust-cap screwed onto the tip.'
       - '\pf[TESSA,deadpan]Tessa: Second, that ''clinically dead silt'' you''re posing in is a live Grimer nesting bed. You''re ankle-deep.'
-      - {se: Switch}
+      - {se: Anim/Water2}
+      - move:
+          who: RB Grimer (Lea)
+          route:
+          - wait 4
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 180}
+          - wait 3
+          - {opacity: 255}
+          wait: true
+      - {se: Cries/GRIMER}
+      - anim: [RB Junior Surveyor (Lea), 3]
+      - move:
+          who: RB Junior Surveyor (Lea)
+          route:
+          - turn_down
+          - jump: [0, 0]
+          - jump: [0, 0]
+          wait: true
       - 'Junior Surveyor: W-wait—that''s not marsh peat?! My pressed trousers—it''s bubbling!!'
       - '\pf[JUNO,happy]Juno: Third, this ''jam jar'' holds spore-moss neutralizing Lumen''s copper runoff as we speak. Do keep up.'
       - '\pf[TESSA,smug]Tessa: Also, your lapel pin is upside down. Try the boardwalk next time—less squelching.'
       - 'Directorate Surveyor: Tch—w-we''re logging an obstruction memo! Move it, Vance, before it eats through your heels!'
-      - {se: Door exit}
+      - move:
+          who: RB Surveyor (Lea)
+          route:
+          - through_on
+          - {speed: 5}
+          - right 7
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Junior Surveyor (Lea)
+          route:
+          - through_on
+          - {speed: 5}
+          - jump: [1, 0]
+          - right 6
+          - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Grimer (Lea)
+          route:
+          - turn_left
+          - wait 6
+          - {opacity: 160}
+          - wait 3
+          - {opacity: 70}
+          - wait 3
+          - {opacity: 0}
+          wait: false
+      - {se: Anim/Water2}
+      - {waitmove: true}
+      - move:
+          who: RB Juno (Lea)
+          route: [turn_left]
+          wait: false
+      - move:
+          who: RB Tessa (Lea)
+          route: [face_player]
+          wait: false
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {wait: 8}
       - '\pf[JUNO,happy]Juno: ...Okay, that felt way too good. Remind me never to get on your bad side, Tessa.'
       - '\pf[TESSA,happy]Tessa: Please. You delivered the dust-cap line without blinking. I barely had to lift a finger.'
+      - move:
+          who: RB Juno (Lea)
+          route: [left, face_player]
+          wait: true
       - '\pf[JUNO,neutral]Juno: Now—before you drop down to Mirefen, let''s see how sharp your team got since Gossamer Wood!'
       - 'Juno: Marsh grass rewards patience, \PN. Show me what five badges taught you!'
       - if: setBattleRule("field", :SWAMP); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 6)
@@ -522,6 +1089,27 @@ events:
         - '\pf[JUNO,happy]Juno: There! Fresh moss salve and clean wraps. You''re ready for Mirefen''s boardwalks.'
       - '\pf[JUNO,serious]Juno: Watch your step at Mirefen''s lift-docks—Maren''s Nadir crew is on strike and Vex was spotted in the fog.'
       - 'Juno: Corvin''s holding his clinic porch together with willpower and carbolic soap. Go lend him a hand!'
+      - move:
+          who: RB Tessa (Lea)
+          route:
+          - through_on
+          - {speed: 4}
+          - face_player
+          - wait 4
+          - right 5
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Juno (Lea)
+          route:
+          - through_on
+          - turn_up
+          - wait 4
+          - right 3
+          - up
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
       - var: [RB_CH6_STEP, 1]
     trigger: touch
     move: fixed
@@ -546,28 +1134,203 @@ events:
   - commands:
     - if: $game_variables[155] == 0
       then:
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {script: 'e = $game_map.events[%EV[RB Tessa (Lea)]%]
+
+          d = [2, 4, 6, 8].find { |k| $game_player.passable?($game_player.x, $game_player.y, k) } || 2
+
+          e.moveto($game_player.x + { 4 => -1, 6 => 1 }.fetch(d, 0), $game_player.y + { 2 => 1, 8 => -1 }.fetch(d, 0))'}
+      - move:
+          who: RB Tessa (Lea)
+          route:
+          - {opacity: 130}
+          - wait 2
+          - {opacity: 255}
+          - face_player
+          wait: true
+      - {se: Cries/SURSKIT}
+      - move:
+          who: RB Surskit (Lea)
+          route:
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Juno (Lea)
+          route:
+          - turn_down
+          - jump: [0, 0]
+          wait: true
       - '\pf[JUNO,happy]Juno: \PN! Tessa! Don''t step on the creek bank—you HAVE to see these silt cores!'
+      - move:
+          who: RB Tessa (Lea)
+          route:
+          - through_on
+          - {speed: 4}
+          - {script: 'moveto($game_player.x, $game_player.y + 1)'}
+          - left
+          - up 2
+          - turn_up
+          - through_off
+          wait: true
       - 'Juno: Lumen''s blackout surge dumped brass-sludge straight down the Gutterfall into this basin...'
       - '\pf[JUNO,neutral]Juno: ...and right beside the dead Plate vein, wild emerald moss and Surskit are ALREADY rebuilding the peat!'
+      - move:
+          who: RB Juno (Lea)
+          route: [turn_right]
+          wait: true
+      - move:
+          who: RB Surskit (Lea)
+          route: [left, turn_down]
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Juno (Lea)
+          route: [face_player]
+          wait: true
       - '\pf[TESSA,shocked]Tessa: Wait—without a Plate humming underneath it? Living soil is knitting itself back together?'
       - '\pf[JUNO,happy]Juno: Slowly, messily, and stubbornly—YES! That tears Dr. Solis''s neat little chart in half!'
       - 'Juno: Velmora doesn''t wither and die if the Plates rest. The land remembers how to heal itself!'
+      - move:
+          who: RB Surveyor (Lea)
+          route:
+          - {opacity: 255}
+          - {speed: 4}
+          - left 7
+          - turn_left
+          wait: false
+      - move:
+          who: RB Junior Surveyor (Lea)
+          route:
+          - wait 3
+          - {opacity: 255}
+          - {speed: 4}
+          - left 6
+          - turn_left
+          wait: true
       - {se: Player bump}
+      - move:
+          who: RB Surskit (Lea)
+          route:
+          - through_on
+          - jump: [-1, -1]
+          - up
+          - {opacity: 0}
+          wait: false
+      - anim: [RB Juno (Lea), 3]
+      - {waitmove: true}
+      - move:
+          who: RB Juno (Lea)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: RB Tessa (Lea)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: player
+          route: [turn_right]
+          wait: true
+      - {wait: 8}
       - 'Directorate Surveyor: Step off the bank, kids! Directorate Ecological Assessment—official marsh condemnation in progress!'
       - 'Junior Surveyor: Yeah, pack up the jam jars, sweetheart. Leave hydrology to folks with Crownhaven lapels.'
       - 'Directorate Surveyor: Our resonance meter reads flat zero. This whole mire is clinically dead—prime Zenith reclamation!'
+      - move:
+          who: RB Tessa (Lea)
+          route: [turn_up]
+          wait: true
+      - move:
+          who: RB Juno (Lea)
+          route: [turn_down]
+          wait: true
+      - {wait: 14}
       - '\pf[TESSA,deadpan]Tessa: ...Juno. Do you want the clipboard, or should I handle the boots?'
       - '\pf[JUNO,deadpan]Juno: You take the boots, Tessa. I''d hate to rush the hydrology lecture.'
+      - move:
+          who: RB Tessa (Lea)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: RB Juno (Lea)
+          route: [right, turn_right]
+          wait: true
       - '\pf[JUNO,neutral]Juno: First, your resonance probe reads zero because you left the brass dust-cap screwed onto the tip.'
       - '\pf[TESSA,deadpan]Tessa: Second, that ''clinically dead silt'' you''re posing in is a live Grimer nesting bed. You''re ankle-deep.'
-      - {se: Switch}
+      - {se: Anim/Water2}
+      - move:
+          who: RB Grimer (Lea)
+          route:
+          - wait 4
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 180}
+          - wait 3
+          - {opacity: 255}
+          wait: true
+      - {se: Cries/GRIMER}
+      - anim: [RB Junior Surveyor (Lea), 3]
+      - move:
+          who: RB Junior Surveyor (Lea)
+          route:
+          - turn_down
+          - jump: [0, 0]
+          - jump: [0, 0]
+          wait: true
       - 'Junior Surveyor: W-wait—that''s not marsh peat?! My pressed trousers—it''s bubbling!!'
       - '\pf[JUNO,happy]Juno: Third, this ''jam jar'' holds spore-moss neutralizing Lumen''s copper runoff as we speak. Do keep up.'
       - '\pf[TESSA,smug]Tessa: Also, your lapel pin is upside down. Try the boardwalk next time—less squelching.'
       - 'Directorate Surveyor: Tch—w-we''re logging an obstruction memo! Move it, Vance, before it eats through your heels!'
-      - {se: Door exit}
+      - move:
+          who: RB Surveyor (Lea)
+          route:
+          - through_on
+          - {speed: 5}
+          - right 7
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Junior Surveyor (Lea)
+          route:
+          - through_on
+          - {speed: 5}
+          - jump: [1, 0]
+          - right 6
+          - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Grimer (Lea)
+          route:
+          - turn_left
+          - wait 6
+          - {opacity: 160}
+          - wait 3
+          - {opacity: 70}
+          - wait 3
+          - {opacity: 0}
+          wait: false
+      - {se: Anim/Water2}
+      - {waitmove: true}
+      - move:
+          who: RB Juno (Lea)
+          route: [turn_left]
+          wait: false
+      - move:
+          who: RB Tessa (Lea)
+          route: [face_player]
+          wait: false
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {wait: 8}
       - '\pf[JUNO,happy]Juno: ...Okay, that felt way too good. Remind me never to get on your bad side, Tessa.'
       - '\pf[TESSA,happy]Tessa: Please. You delivered the dust-cap line without blinking. I barely had to lift a finger.'
+      - move:
+          who: RB Juno (Lea)
+          route: [left, face_player]
+          wait: true
       - '\pf[JUNO,neutral]Juno: Now—before you drop down to Mirefen, let''s see how sharp your team got since Gossamer Wood!'
       - 'Juno: Marsh grass rewards patience, \PN. Show me what five badges taught you!'
       - if: setBattleRule("field", :SWAMP); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 6)
@@ -580,6 +1343,27 @@ events:
         - '\pf[JUNO,happy]Juno: There! Fresh moss salve and clean wraps. You''re ready for Mirefen''s boardwalks.'
       - '\pf[JUNO,serious]Juno: Watch your step at Mirefen''s lift-docks—Maren''s Nadir crew is on strike and Vex was spotted in the fog.'
       - 'Juno: Corvin''s holding his clinic porch together with willpower and carbolic soap. Go lend him a hand!'
+      - move:
+          who: RB Tessa (Lea)
+          route:
+          - through_on
+          - {speed: 4}
+          - face_player
+          - wait 4
+          - right 5
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Juno (Lea)
+          route:
+          - through_on
+          - turn_up
+          - wait 4
+          - right 3
+          - up
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
       - var: [RB_CH6_STEP, 1]
     trigger: touch
     move: fixed
@@ -604,28 +1388,203 @@ events:
   - commands:
     - if: $game_variables[155] == 0
       then:
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {script: 'e = $game_map.events[%EV[RB Tessa (Lea)]%]
+
+          d = [2, 4, 6, 8].find { |k| $game_player.passable?($game_player.x, $game_player.y, k) } || 2
+
+          e.moveto($game_player.x + { 4 => -1, 6 => 1 }.fetch(d, 0), $game_player.y + { 2 => 1, 8 => -1 }.fetch(d, 0))'}
+      - move:
+          who: RB Tessa (Lea)
+          route:
+          - {opacity: 130}
+          - wait 2
+          - {opacity: 255}
+          - face_player
+          wait: true
+      - {se: Cries/SURSKIT}
+      - move:
+          who: RB Surskit (Lea)
+          route:
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Juno (Lea)
+          route:
+          - turn_down
+          - jump: [0, 0]
+          wait: true
       - '\pf[JUNO,happy]Juno: \PN! Tessa! Don''t step on the creek bank—you HAVE to see these silt cores!'
+      - move:
+          who: RB Tessa (Lea)
+          route:
+          - through_on
+          - {speed: 4}
+          - {script: 'moveto($game_player.x, $game_player.y + 1)'}
+          - left
+          - up 2
+          - turn_up
+          - through_off
+          wait: true
       - 'Juno: Lumen''s blackout surge dumped brass-sludge straight down the Gutterfall into this basin...'
       - '\pf[JUNO,neutral]Juno: ...and right beside the dead Plate vein, wild emerald moss and Surskit are ALREADY rebuilding the peat!'
+      - move:
+          who: RB Juno (Lea)
+          route: [turn_right]
+          wait: true
+      - move:
+          who: RB Surskit (Lea)
+          route: [left, turn_down]
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Juno (Lea)
+          route: [face_player]
+          wait: true
       - '\pf[TESSA,shocked]Tessa: Wait—without a Plate humming underneath it? Living soil is knitting itself back together?'
       - '\pf[JUNO,happy]Juno: Slowly, messily, and stubbornly—YES! That tears Dr. Solis''s neat little chart in half!'
       - 'Juno: Velmora doesn''t wither and die if the Plates rest. The land remembers how to heal itself!'
+      - move:
+          who: RB Surveyor (Lea)
+          route:
+          - {opacity: 255}
+          - {speed: 4}
+          - left 7
+          - turn_left
+          wait: false
+      - move:
+          who: RB Junior Surveyor (Lea)
+          route:
+          - wait 3
+          - {opacity: 255}
+          - {speed: 4}
+          - left 6
+          - turn_left
+          wait: true
       - {se: Player bump}
+      - move:
+          who: RB Surskit (Lea)
+          route:
+          - through_on
+          - jump: [-1, -1]
+          - up
+          - {opacity: 0}
+          wait: false
+      - anim: [RB Juno (Lea), 3]
+      - {waitmove: true}
+      - move:
+          who: RB Juno (Lea)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: RB Tessa (Lea)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: player
+          route: [turn_right]
+          wait: true
+      - {wait: 8}
       - 'Directorate Surveyor: Step off the bank, kids! Directorate Ecological Assessment—official marsh condemnation in progress!'
       - 'Junior Surveyor: Yeah, pack up the jam jars, sweetheart. Leave hydrology to folks with Crownhaven lapels.'
       - 'Directorate Surveyor: Our resonance meter reads flat zero. This whole mire is clinically dead—prime Zenith reclamation!'
+      - move:
+          who: RB Tessa (Lea)
+          route: [turn_up]
+          wait: true
+      - move:
+          who: RB Juno (Lea)
+          route: [turn_down]
+          wait: true
+      - {wait: 14}
       - '\pf[TESSA,deadpan]Tessa: ...Juno. Do you want the clipboard, or should I handle the boots?'
       - '\pf[JUNO,deadpan]Juno: You take the boots, Tessa. I''d hate to rush the hydrology lecture.'
+      - move:
+          who: RB Tessa (Lea)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: RB Juno (Lea)
+          route: [right, turn_right]
+          wait: true
       - '\pf[JUNO,neutral]Juno: First, your resonance probe reads zero because you left the brass dust-cap screwed onto the tip.'
       - '\pf[TESSA,deadpan]Tessa: Second, that ''clinically dead silt'' you''re posing in is a live Grimer nesting bed. You''re ankle-deep.'
-      - {se: Switch}
+      - {se: Anim/Water2}
+      - move:
+          who: RB Grimer (Lea)
+          route:
+          - wait 4
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 180}
+          - wait 3
+          - {opacity: 255}
+          wait: true
+      - {se: Cries/GRIMER}
+      - anim: [RB Junior Surveyor (Lea), 3]
+      - move:
+          who: RB Junior Surveyor (Lea)
+          route:
+          - turn_down
+          - jump: [0, 0]
+          - jump: [0, 0]
+          wait: true
       - 'Junior Surveyor: W-wait—that''s not marsh peat?! My pressed trousers—it''s bubbling!!'
       - '\pf[JUNO,happy]Juno: Third, this ''jam jar'' holds spore-moss neutralizing Lumen''s copper runoff as we speak. Do keep up.'
       - '\pf[TESSA,smug]Tessa: Also, your lapel pin is upside down. Try the boardwalk next time—less squelching.'
       - 'Directorate Surveyor: Tch—w-we''re logging an obstruction memo! Move it, Vance, before it eats through your heels!'
-      - {se: Door exit}
+      - move:
+          who: RB Surveyor (Lea)
+          route:
+          - through_on
+          - {speed: 5}
+          - right 7
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Junior Surveyor (Lea)
+          route:
+          - through_on
+          - {speed: 5}
+          - jump: [1, 0]
+          - right 6
+          - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Grimer (Lea)
+          route:
+          - turn_left
+          - wait 6
+          - {opacity: 160}
+          - wait 3
+          - {opacity: 70}
+          - wait 3
+          - {opacity: 0}
+          wait: false
+      - {se: Anim/Water2}
+      - {waitmove: true}
+      - move:
+          who: RB Juno (Lea)
+          route: [turn_left]
+          wait: false
+      - move:
+          who: RB Tessa (Lea)
+          route: [face_player]
+          wait: false
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {wait: 8}
       - '\pf[JUNO,happy]Juno: ...Okay, that felt way too good. Remind me never to get on your bad side, Tessa.'
       - '\pf[TESSA,happy]Tessa: Please. You delivered the dust-cap line without blinking. I barely had to lift a finger.'
+      - move:
+          who: RB Juno (Lea)
+          route: [left, face_player]
+          wait: true
       - '\pf[JUNO,neutral]Juno: Now—before you drop down to Mirefen, let''s see how sharp your team got since Gossamer Wood!'
       - 'Juno: Marsh grass rewards patience, \PN. Show me what five badges taught you!'
       - if: setBattleRule("field", :SWAMP); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 6)
@@ -638,6 +1597,27 @@ events:
         - '\pf[JUNO,happy]Juno: There! Fresh moss salve and clean wraps. You''re ready for Mirefen''s boardwalks.'
       - '\pf[JUNO,serious]Juno: Watch your step at Mirefen''s lift-docks—Maren''s Nadir crew is on strike and Vex was spotted in the fog.'
       - 'Juno: Corvin''s holding his clinic porch together with willpower and carbolic soap. Go lend him a hand!'
+      - move:
+          who: RB Tessa (Lea)
+          route:
+          - through_on
+          - {speed: 4}
+          - face_player
+          - wait 4
+          - right 5
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Juno (Lea)
+          route:
+          - through_on
+          - turn_up
+          - wait 4
+          - right 3
+          - up
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
       - var: [RB_CH6_STEP, 1]
     trigger: touch
     move: fixed
@@ -662,28 +1642,203 @@ events:
   - commands:
     - if: $game_variables[155] == 0
       then:
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {script: 'e = $game_map.events[%EV[RB Tessa (Lea)]%]
+
+          d = [2, 4, 6, 8].find { |k| $game_player.passable?($game_player.x, $game_player.y, k) } || 2
+
+          e.moveto($game_player.x + { 4 => -1, 6 => 1 }.fetch(d, 0), $game_player.y + { 2 => 1, 8 => -1 }.fetch(d, 0))'}
+      - move:
+          who: RB Tessa (Lea)
+          route:
+          - {opacity: 130}
+          - wait 2
+          - {opacity: 255}
+          - face_player
+          wait: true
+      - {se: Cries/SURSKIT}
+      - move:
+          who: RB Surskit (Lea)
+          route:
+          - jump: [0, 0]
+          wait: false
+      - move:
+          who: RB Juno (Lea)
+          route:
+          - turn_down
+          - jump: [0, 0]
+          wait: true
       - '\pf[JUNO,happy]Juno: \PN! Tessa! Don''t step on the creek bank—you HAVE to see these silt cores!'
+      - move:
+          who: RB Tessa (Lea)
+          route:
+          - through_on
+          - {speed: 4}
+          - {script: 'moveto($game_player.x, $game_player.y + 1)'}
+          - left
+          - up 2
+          - turn_up
+          - through_off
+          wait: true
       - 'Juno: Lumen''s blackout surge dumped brass-sludge straight down the Gutterfall into this basin...'
       - '\pf[JUNO,neutral]Juno: ...and right beside the dead Plate vein, wild emerald moss and Surskit are ALREADY rebuilding the peat!'
+      - move:
+          who: RB Juno (Lea)
+          route: [turn_right]
+          wait: true
+      - move:
+          who: RB Surskit (Lea)
+          route: [left, turn_down]
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Juno (Lea)
+          route: [face_player]
+          wait: true
       - '\pf[TESSA,shocked]Tessa: Wait—without a Plate humming underneath it? Living soil is knitting itself back together?'
       - '\pf[JUNO,happy]Juno: Slowly, messily, and stubbornly—YES! That tears Dr. Solis''s neat little chart in half!'
       - 'Juno: Velmora doesn''t wither and die if the Plates rest. The land remembers how to heal itself!'
+      - move:
+          who: RB Surveyor (Lea)
+          route:
+          - {opacity: 255}
+          - {speed: 4}
+          - left 7
+          - turn_left
+          wait: false
+      - move:
+          who: RB Junior Surveyor (Lea)
+          route:
+          - wait 3
+          - {opacity: 255}
+          - {speed: 4}
+          - left 6
+          - turn_left
+          wait: true
       - {se: Player bump}
+      - move:
+          who: RB Surskit (Lea)
+          route:
+          - through_on
+          - jump: [-1, -1]
+          - up
+          - {opacity: 0}
+          wait: false
+      - anim: [RB Juno (Lea), 3]
+      - {waitmove: true}
+      - move:
+          who: RB Juno (Lea)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: RB Tessa (Lea)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: player
+          route: [turn_right]
+          wait: true
+      - {wait: 8}
       - 'Directorate Surveyor: Step off the bank, kids! Directorate Ecological Assessment—official marsh condemnation in progress!'
       - 'Junior Surveyor: Yeah, pack up the jam jars, sweetheart. Leave hydrology to folks with Crownhaven lapels.'
       - 'Directorate Surveyor: Our resonance meter reads flat zero. This whole mire is clinically dead—prime Zenith reclamation!'
+      - move:
+          who: RB Tessa (Lea)
+          route: [turn_up]
+          wait: true
+      - move:
+          who: RB Juno (Lea)
+          route: [turn_down]
+          wait: true
+      - {wait: 14}
       - '\pf[TESSA,deadpan]Tessa: ...Juno. Do you want the clipboard, or should I handle the boots?'
       - '\pf[JUNO,deadpan]Juno: You take the boots, Tessa. I''d hate to rush the hydrology lecture.'
+      - move:
+          who: RB Tessa (Lea)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: RB Juno (Lea)
+          route: [right, turn_right]
+          wait: true
       - '\pf[JUNO,neutral]Juno: First, your resonance probe reads zero because you left the brass dust-cap screwed onto the tip.'
       - '\pf[TESSA,deadpan]Tessa: Second, that ''clinically dead silt'' you''re posing in is a live Grimer nesting bed. You''re ankle-deep.'
-      - {se: Switch}
+      - {se: Anim/Water2}
+      - move:
+          who: RB Grimer (Lea)
+          route:
+          - wait 4
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 180}
+          - wait 3
+          - {opacity: 255}
+          wait: true
+      - {se: Cries/GRIMER}
+      - anim: [RB Junior Surveyor (Lea), 3]
+      - move:
+          who: RB Junior Surveyor (Lea)
+          route:
+          - turn_down
+          - jump: [0, 0]
+          - jump: [0, 0]
+          wait: true
       - 'Junior Surveyor: W-wait—that''s not marsh peat?! My pressed trousers—it''s bubbling!!'
       - '\pf[JUNO,happy]Juno: Third, this ''jam jar'' holds spore-moss neutralizing Lumen''s copper runoff as we speak. Do keep up.'
       - '\pf[TESSA,smug]Tessa: Also, your lapel pin is upside down. Try the boardwalk next time—less squelching.'
       - 'Directorate Surveyor: Tch—w-we''re logging an obstruction memo! Move it, Vance, before it eats through your heels!'
-      - {se: Door exit}
+      - move:
+          who: RB Surveyor (Lea)
+          route:
+          - through_on
+          - {speed: 5}
+          - right 7
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Junior Surveyor (Lea)
+          route:
+          - through_on
+          - {speed: 5}
+          - jump: [1, 0]
+          - right 6
+          - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Grimer (Lea)
+          route:
+          - turn_left
+          - wait 6
+          - {opacity: 160}
+          - wait 3
+          - {opacity: 70}
+          - wait 3
+          - {opacity: 0}
+          wait: false
+      - {se: Anim/Water2}
+      - {waitmove: true}
+      - move:
+          who: RB Juno (Lea)
+          route: [turn_left]
+          wait: false
+      - move:
+          who: RB Tessa (Lea)
+          route: [face_player]
+          wait: false
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {wait: 8}
       - '\pf[JUNO,happy]Juno: ...Okay, that felt way too good. Remind me never to get on your bad side, Tessa.'
       - '\pf[TESSA,happy]Tessa: Please. You delivered the dust-cap line without blinking. I barely had to lift a finger.'
+      - move:
+          who: RB Juno (Lea)
+          route: [left, face_player]
+          wait: true
       - '\pf[JUNO,neutral]Juno: Now—before you drop down to Mirefen, let''s see how sharp your team got since Gossamer Wood!'
       - 'Juno: Marsh grass rewards patience, \PN. Show me what five badges taught you!'
       - if: setBattleRule("field", :SWAMP); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 6)
@@ -696,6 +1851,27 @@ events:
         - '\pf[JUNO,happy]Juno: There! Fresh moss salve and clean wraps. You''re ready for Mirefen''s boardwalks.'
       - '\pf[JUNO,serious]Juno: Watch your step at Mirefen''s lift-docks—Maren''s Nadir crew is on strike and Vex was spotted in the fog.'
       - 'Juno: Corvin''s holding his clinic porch together with willpower and carbolic soap. Go lend him a hand!'
+      - move:
+          who: RB Tessa (Lea)
+          route:
+          - through_on
+          - {speed: 4}
+          - face_player
+          - wait 4
+          - right 5
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Juno (Lea)
+          route:
+          - through_on
+          - turn_up
+          - wait 4
+          - right 3
+          - up
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
       - var: [RB_CH6_STEP, 1]
     trigger: touch
     move: fixed
@@ -755,4 +1931,106 @@ events:
     cond:
       var: [STORY_CHAPTER, 6]
   story: puzzle_boxes
+- type: event
+  name: RB Tessa (Lea)
+  at: [21, 29]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: TESSA, dir: up, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 6]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH6_STEP, 1]
+  story: reboot_ch6
+- type: event
+  name: RB Surveyor (Lea)
+  at: [34, 26]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_SCIENTIST, dir: left, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 6]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH6_STEP, 1]
+  story: reboot_ch6
+- type: event
+  name: RB Junior Surveyor (Lea)
+  at: [34, 27]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 21, dir: left, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 6]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH6_STEP, 1]
+  story: reboot_ch6
+- type: event
+  name: RB Grimer (Lea)
+  at: [28, 28]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/GRIMER, dir: up, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 6]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH6_STEP, 1]
+  story: reboot_ch6
+- type: event
+  name: RB Surskit (Lea)
+  at: [26, 26]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/SURSKIT, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 6]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH6_STEP, 1]
+  story: reboot_ch6
 raw: data/raw/634.npy

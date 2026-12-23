@@ -1595,7 +1595,12 @@ events:
       - {se: Phone}
       - {wait: 10}
       - {se: Cries/ROTOM}
+      - anim: [player, 3]
       - {wait: 12}
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
       - '\pf[ROOK,panic]Rook: Hey—get off the mic, little gremlin! \PN, can you hear me through the static?!'
       - '\pf[ROOK,serious]Rook: Keep moving—don''t stop to catch your breath! Orin just rammed an Emergency Mandate through the Council!'
       - '\pf[ROOK,angry]Rook: Called a dawn quorum while half the outer delegates were still on the sleepers. Didn''t even let them vote!'
@@ -1621,10 +1626,39 @@ events:
           then: ['\pf[ROOK,happy]Rook: And Tessa, your map was right! Four more woods, and we''ve got every cage open. The last lot came out on Tuesday!']
           else: []
       - '\pf[ROOK,serious]Rook: Give Hollis hell for me, \PN. And tell Juno Lumen''s keeping a lantern lit for Verdance.'
+      - {se: Phone}
+      - {wait: 8}
+      - {script: 'e = $game_map.events[%EV[RB Tessa (Rootdeep)]%]
+
+          d = [4, 6, 2, 8].find { |k| $game_player.passable?($game_player.x, $game_player.y, k) } || 4
+
+          e.moveto($game_player.x + { 4 => -1, 6 => 1 }.fetch(d, 0), $game_player.y + { 2 => 1, 8 => -1 }.fetch(d, 0))'}
+      - move:
+          who: RB Tessa (Rootdeep)
+          route:
+          - face_player
+          - {opacity: 90}
+          - wait 3
+          - {opacity: 180}
+          - wait 3
+          - {opacity: 255}
+          wait: true
+      - {script: 'pbTurnTowardEvent($game_player, $game_map.events[%EV[RB Tessa (Rootdeep)]%])'}
       - if: pf_chose?(:ch8_reids_bridge, :let_cross)
         then: ['Tessa: I got as far as the Rootdeep on my own. Don''t say anything. We''ll do this, and then we''ll talk about the bridge.']
       - '\pf[TESSA,angry]Tessa: Tamsin didn''t even get a warning... Orin''s done pretending the Festival Council is a partnership.'
       - '\pf[TESSA,serious]Tessa: Juno just stepped into Verdance''s mantle, and Hollis is already on her bridge. No detours—let''s run!'
+      - move:
+          who: RB Tessa (Rootdeep)
+          route:
+          - through_on
+          - {speed: 5}
+          - turn_up
+          - up 3
+          - {opacity: 130}
+          - up
+          - {opacity: 0}
+          wait: true
       - var: [RB_CH9_STEP, 1]
     trigger: autorun
     move: fixed
@@ -1725,4 +1759,24 @@ events:
     cond:
       var: [STORY_CHAPTER, 9]
   story: optional_areas
+- type: event
+  name: RB Tessa (Rootdeep)
+  at: [3, 2]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: TESSA, dir: right, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 9]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH9_STEP, 1]
+  story: reboot_ch9
 raw: data/raw/680.npy

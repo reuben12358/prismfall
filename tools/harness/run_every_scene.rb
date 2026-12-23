@@ -37,7 +37,7 @@ def pbMessage(*_a); 0; end
 def pbConfirmMessage(*_a); true; end
 def setBattleRule(*_a); true; end
 # screens of their own (a shop, a name, the couriers' and ferrymen's lists, a gift's nickname): tested elsewhere
-%i[pbTrainerName pbNoticePlayer pbPokemonMart pbMoveRoute pf_event_gift pf_guild_roost_station pf_guild_ferry_station pbTrainerIntro pbTrainerEnd].each { |m| define_method(m) { |*_a| true } }
+%i[pbTrainerName pbNoticePlayer pbPokemonMart pbMoveRoute pf_event_gift pf_guild_roost_station pf_guild_ferry_station pbTrainerIntro pbTrainerEnd pbTurnTowardEvent].each { |m| define_method(m) { |*_a| true } }
 def (Prismfall).choose_difficulty(*_a); true; end
 class Stop < StandardError; end
 Person = Struct.new(:id, :name, :opacity, :x, :y, :direction, :map_id, :character_name, :pages) do      # somebody on the map, standing where they start
@@ -163,6 +163,7 @@ def ready(choices, vars, ruin)
   $PokemonGlobal.nextBattleBGM = nil if $PokemonGlobal
   $game_switches[195] = true
   $game_player&.instance_variable_set(:@move_route_forcing, false)
+  $game_player&.define_singleton_method(:passable?) { |*_a| true }
   $scene = Nobody.new
   ch = vars[102] || vars.keys.select { |k| STEPS.include?(k) }.map { |k| k - 149 }.max || 1
   $game_variables[102] = ch
