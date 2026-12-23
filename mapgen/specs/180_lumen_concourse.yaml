@@ -1256,7 +1256,7 @@ events:
           route:
           - through_on
           - {opacity: 255}
-          - right 2
+          - right 1
           - turn_right
           wait: false
       - move:
@@ -1264,7 +1264,7 @@ events:
           route:
           - through_on
           - {opacity: 255}
-          - right 3
+          - right 2
           - turn_right
           wait: false
       - move:
@@ -1274,6 +1274,7 @@ events:
           - wait 26
           - {opacity: 255}
           - right 3
+          - down
           - turn_right
           wait: false
       - move:
@@ -1284,7 +1285,6 @@ events:
           - {opacity: 255}
           - right 2
           - down
-          - right
           - turn_right
           wait: false
       - move:
@@ -1293,6 +1293,8 @@ events:
           - through_on
           - {opacity: 255}
           - right 5
+          - down
+          - right 2
           - turn_right
           wait: true
       - {waitmove: true}
@@ -1827,7 +1829,7 @@ events:
   story: reboot_ch4
 - type: event
   name: RB Relief crate
-  at: [22, 48]
+  at: [23, 48]
   pages:
   - commands: []
     trigger: action
@@ -1848,7 +1850,7 @@ events:
   story: reboot_ch4
 - type: event
   name: RB Relief lamp 1
-  at: [21, 46]
+  at: [21, 48]
   pages:
   - commands: []
     trigger: action
@@ -1869,7 +1871,7 @@ events:
   story: reboot_ch4
 - type: event
   name: RB Relief lamp 2
-  at: [23, 48]
+  at: [26, 47]
   pages:
   - commands: []
     trigger: action

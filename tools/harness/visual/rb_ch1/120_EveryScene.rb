@@ -66,6 +66,7 @@ class << DemoRun
     [:gala,      4, 0, 186, "RB Harlan"],
     [:blackout,  4, 2, 180, nil, { :stand => [40, 34] }],                                # and on through the night to the morning
     [:rushvault, 4, 2, 180, nil, { :stand => [40, 34], :pick => "Rush|vault" }],
+    [:morning,   4, 3, 180, nil, { :stand => [25, 46], :flags => [:rb_ch4_vault, :rb_ch4_square, :rb_ch4_night_over, :rb_ch4_reid_bench] }],
     [:romanwall, 5, 0, 613, "RB Roman"],
     [:mural,     5, 1, 207, "RB Dr. Solis"],
     [:frieze,    5, 3, 625, "RB Dr. Solis (Vault)"],
@@ -73,7 +74,7 @@ class << DemoRun
     [:mirefen,   6, 1, 220, "RB Corvin (Infirmary)"],
     [:filters,   6, 2, 220, "RB Corvin (Infirmary)"],
     [:forge,     7, 0, 240, "RB Brann (Forge)"],
-    [:ashmarch,  7, 1, 660, "RB Daro (Ashmarch)", { :pov => 7 }],
+    [:ashmarch,  7, 1, 660, "RB Reid ambush 2", { :pov => 7, :self => [660, "RB Reid POV Start", "A"] }],
     [:kaito,     8, 0, 260, "RB Kaito (Ironreach)"],
     [:bridge,    8, 2, 635, "RB Reid (Bridge)"],
     [:mandate,   9, 0, 680, nil, { :stand => [3, 3] }],
@@ -198,6 +199,7 @@ class << DemoRun
       PrismfallMaps.flags.delete_if { |k, _v| k.to_s[/\Arb_ch(\d+)_/, 1].to_i >= ch }     # what the save remembers of this chapter and the ones after
       $game_variables[102] = ch
       (1..20).each { |c| $game_variables[149 + c] = (c < ch) ? 99 : ((c == ch) ? st : 0) }
+      (o[:flags] || []).each { |k| pfm_set(k) }
       ENV["RB_PICK"] = o[:pick].to_s
       pf_interlude_start(o[:pov]) if o[:pov]
       w_jump(394, 12, 12) if $game_map.map_id == map       # the same map twice running: it has to be loaded afresh
