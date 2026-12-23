@@ -366,36 +366,621 @@ events:
       then:
       - if: pf_chose?(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch15_tag_done)
         then:
+        - {script: 'r = []
+
+            x, y = $game_player.x, $game_player.y
+
+            r += [PBMoveRoute::RIGHT] * [22 - x, 0].max + [PBMoveRoute::LEFT] * [x - 22, 0].max
+
+            x = 22
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+        - {waitmove: true}
+        - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+        - {wait: 4}
+        - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+        - {wait: 4}
+        - move:
+            who: RB Hollis (Foundry)
+            route:
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - right
+            - turn_down
+            wait: false
+        - move:
+            who: RB Magnus (Foundry)
+            route:
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - left
+            - turn_down
+            wait: true
+        - {se: Anim/metal}
+        - {script: 'pfm_shake(3, 10, 8) rescue nil'}
+        - move:
+            who: RB Shutter (Foundry)
+            route:
+            - {opacity: 255}
+            wait: true
+        - {wait: 10}
         - '\pf[HOLLIS,serious]Commander Hollis: Orders from the Director, \PN. The Foundry Floor is sealed until Solis completes the Crucible test-fire.'
         - '\pf[MAGNUS,serious]Magnus: Roman made his call, kid, and my foundries keep ten thousand Cogsworth families fed.'
         - '\pf[MAGNUS,angry]Magnus: I won''t let some touring challenger wreck my grid on a hunch. Step off my steel—or prove you can break it!'
         - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :LEADER_MAGNUS, "Magnus", 50)
           then:
           - {script: 'pfm_set(:rb_ch15_tag_done)'}
+          - {se: Anim/Crash}
+          - {script: 'pfm_shake(4, 9, 12) rescue nil'}
+          - move:
+              who: RB Shutter (Foundry)
+              route: [turn_up, wait 8]
+              wait: true
+          - move:
+              who: RB Hollis (Foundry)
+              route:
+              - turn_left
+              - left
+              - up
+              - left
+              - left
+              - left
+              - left
+              - left
+              - left
+              - left
+              - {opacity: 0}
+              wait: false
+          - {wait: 8}
           - '\pf[MAGNUS,deadpan]Magnus: ...Hmph. Built like an anvil, aren''t you? Fine—go see what Solis actually bolted under my roof.'
+          - move:
+              who: RB Shutter (Foundry)
+              route:
+              - {opacity: 170}
+              - wait 2
+              - {opacity: 85}
+              - wait 2
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Magnus (Foundry)
+              route:
+              - right
+              - up
+              - right
+              - right
+              - right
+              - right
+              - right
+              - right
+              - {opacity: 0}
+              wait: false
+          - {wait: 10}
       - if: '!(pf_chose?(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch15_tag_done))'
         then:
         - if: Prismfall::Tallies.ruin?
-          then: ['Narration: High on the iron catwalk, Roman watches in grim disgust as you tear the Iron Plate straight out of the Crucible frame.', '\pf[ROMAN,serious]Roman:
-              ...Look at what you turned into. Not a Champion—just a louder Orin.', '\pf[ROMAN,angry]Roman: Fine. I''m done waiting on miracles. Tell Reid and the
-              others I''m meeting them in Underveil.']
+          then:
+          - {script: 'r = []
+
+              x, y = $game_player.x, $game_player.y
+
+              r += [PBMoveRoute::RIGHT] * [22 - x, 0].max + [PBMoveRoute::LEFT] * [x - 22, 0].max
+
+              x = 22
+
+              r += [PBMoveRoute::DOWN] * [23 - y, 0].max + [PBMoveRoute::UP] * [y - 23, 0].max
+
+              y = 23
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+          - {waitmove: true}
+          - {se: Mining iron}
+          - {script: 'pfm_shake(2, 10, 6) rescue nil'}
+          - move:
+              who: RB Iron Plate
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 6}
+          - {se: Mining iron}
+          - {script: 'pfm_shake(3, 10, 8) rescue nil'}
+          - move:
+              who: RB Iron Plate
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 4}
+          - move:
+              who: RB Roman (Catwalk)
+              route:
+              - {opacity: 90}
+              - wait 2
+              - {opacity: 170}
+              - wait 2
+              - {opacity: 255}
+              - left
+              - left
+              - down
+              - turn_down
+              wait: false
+          - {script: 'pbScrollMapTo(20, 13, 5)'}
+          - {waitmove: true}
+          - {wait: 10}
+          - '\pf[ROMAN,serious]Roman: ...Look at what you turned into. Not a Champion—just a louder Orin.'
+          - '\pf[ROMAN,angry]Roman: Fine. I''m done waiting on miracles. Tell Reid and the others I''m meeting them in Underveil.'
+          - move:
+              who: RB Roman (Catwalk)
+              route:
+              - turn_up
+              - up
+              - right
+              - right
+              - up
+              - {opacity: 170}
+              - wait 2
+              - {opacity: 85}
+              - wait 2
+              - {opacity: 0}
+              wait: true
+          - {se: Door exit}
+          - {script: 'pbScrollMapTo(22, 23, 5)'}
+          - {wait: 4}
+          - {se: Mining iron}
+          - move:
+              who: RB Iron Plate
+              route:
+              - jump: [0, 0]
+              wait: true
+          else:
+          - {script: 'r = []
+
+              x, y = $game_player.x, $game_player.y
+
+              r += [PBMoveRoute::RIGHT] * [22 - x, 0].max + [PBMoveRoute::LEFT] * [x - 22, 0].max
+
+              x = 22
+
+              r += [PBMoveRoute::DOWN] * [25 - y, 0].max + [PBMoveRoute::UP] * [y - 25, 0].max
+
+              y = 25
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+          - {waitmove: true}
+          - {script: 'pbScrollMapTo(22, 23, 4)'}
+          - {wait: 6}
+          - {se: Switch}
+          - move:
+              who: RB Solis (Foundry)
+              route: [turn_down, wait 6, turn_left]
+              wait: true
+          - {wait: 6}
         - {se: Thunder1}
         - {wait: 12}
-        - 'Narration: Every transformer in Strade Works screams—cobalt arcs whipping across the rafters as the Iron Plate shears loose!'
+        - move:
+            who: RB Crucible pylon W
+            route: [turn_left, step_anime_on]
+            wait: false
+        - move:
+            who: RB Crucible pylon E
+            route: [turn_left, step_anime_on]
+            wait: false
+        - move:
+            who: RB Arc 1
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 2
+            route:
+            - {opacity: 255}
+            wait: false
+        - {se: Anim/Thunder3}
+        - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+        - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Arc 1
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 2
+            route:
+            - {opacity: 0}
+            wait: false
+        - {wait: 3}
+        - move:
+            who: RB Arc 3
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 4
+            route:
+            - {opacity: 255}
+            wait: false
+        - {se: Anim/Thunder3}
+        - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+        - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Arc 3
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 4
+            route:
+            - {opacity: 0}
+            wait: false
+        - {wait: 3}
+        - move:
+            who: RB Iron Plate
+            route: [turn_left]
+            wait: false
+        - move:
+            who: RB Arc 5
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 6
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 1
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 2
+            route:
+            - {opacity: 255}
+            wait: false
+        - {se: Anim/Thunder3}
+        - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+        - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Arc 5
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 6
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 1
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 2
+            route:
+            - {opacity: 0}
+            wait: false
+        - {wait: 3}
+        - {se: Anim/metal}
+        - if: Prismfall::Tallies.ruin?
+          then:
+          - move:
+              who: RB Iron Plate
+              route:
+              - jump: [0, 0]
+              wait: true
+          else:
+          - move:
+              who: RB Iron Plate
+              route:
+              - dir_fix_on
+              - jump: [0, 1]
+              - dir_fix_off
+              wait: true
+        - move:
+            who: RB Arc 3
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 4
+            route:
+            - {opacity: 255}
+            wait: false
+        - {se: Anim/Thunder3}
+        - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+        - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Arc 3
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 4
+            route:
+            - {opacity: 0}
+            wait: false
+        - {wait: 3}
+        - {script: 'pfm_shadow_pass(30, 110) rescue nil'}
+        - {se: Glass Shatter Burst}
+        - {se: Anim/Ice8}
+        - {script: 'pfm_flash(235, 245, 255, 12, 255) rescue nil'}
+        - move:
+            who: RB Skylight glass 1
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Skylight glass 2
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Skylight glass 3
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Skylight glass 4
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Skylight glass 5
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Zekrom (Foundry)
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: true
+        - {se: Mining collapse}
+        - {script: 'pfm_shake(8, 9, 26) rescue nil'}
+        - {script: 'pfm_flash(90, 160, 255, 12, 190) rescue nil'}
+        - {wait: 6}
+        - {se: Cries/ZEKROM}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch15_zekrom", 2.6)'}
-        - 'Narration: Glass shatters overhead! ZEKROM crashes into the storm-lit foundry, cobalt tail-turbine roaring over the furnaces!'
+        - move:
+            who: RB Zekrom (Foundry)
+            route: [step_anime_on]
+            wait: false
         - {script: 'Prismfall::StageTableau.hide'}
         - if: '!Prismfall::Tallies.ruin?'
-          then: ['\pf[SOLIS,shocked]Dr. Solis: Magnificent—no, the voltage spike is off the chart! The Iron Plate core is resonating with the Dragon of Ideals!',
-            '\pf[SOLIS,panic]Dr. Solis: Someone ground that arc before it melts the entire Crucible housing—NOW!']
+          then:
+          - move:
+              who: RB Solis (Foundry)
+              route: [dir_fix_on, right, right, dir_fix_off, turn_left]
+              wait: true
+          - '\pf[SOLIS,shocked]Dr. Solis: Magnificent—no, the voltage spike is off the chart! The Iron Plate core is resonating with the Dragon of Ideals!'
+          - move:
+              who: RB Arc 1
+              route:
+              - {opacity: 255}
+              wait: false
+          - move:
+              who: RB Arc 2
+              route:
+              - {opacity: 255}
+              wait: false
+          - {se: Anim/Thunder3}
+          - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+          - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+          - {wait: 5}
+          - move:
+              who: RB Arc 1
+              route:
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Arc 2
+              route:
+              - {opacity: 0}
+              wait: false
+          - {wait: 3}
+          - '\pf[SOLIS,panic]Dr. Solis: Someone ground that arc before it melts the entire Crucible housing—NOW!'
         - if: Prismfall::Bosses.wild_battle(:ZEKROM_ENGINE)
           then:
-          - 'Narration: With a thunderclap rattling every rivet in Cogsworth, Zekrom blasts up through the broken skylight into the storm!'
+          - {wait: 10}
+          - {se: Cries/ZEKROM}
+          - move:
+              who: RB Zekrom (Foundry)
+              route:
+              - turn_down
+              - wait 20
+              - jump: [0, 0]
+              - turn_up
+              wait: true
+          - {se: Anim/Thunder9}
+          - {script: 'pfm_flash(235, 245, 255, 14, 255) rescue nil'}
+          - {script: 'pfm_shake(8, 9, 30) rescue nil'}
+          - move:
+              who: RB Zekrom (Foundry)
+              route:
+              - {speed: 6}
+              - up
+              - up
+              - up
+              - up
+              - up
+              - up
+              - up
+              - up
+              - up
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: RB Crucible pylon W
+              route:
+              - step_anime_off
+              - graphic: [pf_concordance_pylon, 0, 8, 2]
+              wait: false
+          - move:
+              who: RB Crucible pylon E
+              route:
+              - step_anime_off
+              - graphic: [pf_concordance_pylon, 0, 8, 2]
+              wait: false
+          - {wait: 24}
+          - {script: 'pfm_flash(90, 160, 255, 10, 110) rescue nil'}
+          - {script: 'pbSEPlay("Anim/Thunder1", 45, 70) rescue nil'}
+          - {wait: 20}
           - if: Prismfall::Tallies.ruin?
-            then: ['Narration: You pry the white-hot Iron Plate free of the scorched cradle and drop it into your pack.']
-            else: ['Narration: Through the ozone haze, Dr. Solis snatches the cooling Iron Plate into a lead case and bolts for the freight lift.', 'Narration: Across
-                the smoking floor, Warden Magnus leans on a bent girder, grim-faced and waiting. Cogsworth Gym 15 is open.']
+            then:
+            - {se: Mining iron}
+            - {script: 'pfm_shake(3, 10, 8) rescue nil'}
+            - move:
+                who: RB Iron Plate
+                route:
+                - jump: [0, 0]
+                wait: true
+            - move:
+                who: player
+                route: [turn_down]
+                wait: true
+            - {wait: 24}
+            - {script: 'pbSEPlay("Anim/Fire1", 60, 100) rescue nil'}
+            - move:
+                who: RB Iron Plate
+                route:
+                - dir_fix_on
+                - down
+                - {opacity: 0}
+                wait: true
+            - {se: GUI storage put down}
+            - {wait: 14}
+            else:
+            - tone: [16, 26, 44, 44, 12]
+            - {se: Anim/Steam}
+            - {wait: 14}
+            - move:
+                who: RB Iron Plate
+                route: [turn_down]
+                wait: false
+            - move:
+                who: RB Solis (Foundry)
+                route:
+                - {speed: 4}
+                - down
+                - left
+                - left
+                - left
+                wait: true
+            - {se: Door close}
+            - move:
+                who: RB Iron Plate
+                route:
+                - {opacity: 0}
+                wait: true
+            - {wait: 6}
+            - '\pf[SOLIS,happy]Dr. Solis: Still warm! Oh, that''s lovely. Hold the lift! HOLD the lift!'
+            - move:
+                who: RB Solis (Foundry)
+                route:
+                - {speed: 5}
+                - right
+                - right
+                - right
+                - right
+                - right
+                - right
+                - right
+                - right
+                - right
+                - {opacity: 0}
+                wait: true
+            - {se: Door slide}
+            - {wait: 8}
+            - {se: Elevator end}
+            - tone: [0, 0, 0, 0, 30]
+            - {wait: 16}
+            - move:
+                who: RB Magnus (girder)
+                route:
+                - {opacity: 255}
+                - left
+                - left
+                - left
+                - left
+                - wait 6
+                - turn_up
+                - wait 16
+                - turn_left
+                wait: true
+            - move:
+                who: player
+                route: [turn_right]
+                wait: true
+            - '\pf[MAGNUS,deadpan]Magnus: Eleven tons of glass. I hung that skylight myself.'
+            - '\pf[MAGNUS,serious]Magnus: Gym''s open, when you''ve got your breath. I want to hit something.'
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
+          - {script: pbScrollMapToPlayer(0)}
           - var: [RB_CH15_STEP, 3]
+          - tone: [0, 0, 0, 0, 18]
+          - {wait: 18}
     trigger: touch
     move: fixed
     cond:
@@ -421,36 +1006,621 @@ events:
       then:
       - if: pf_chose?(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch15_tag_done)
         then:
+        - {script: 'r = []
+
+            x, y = $game_player.x, $game_player.y
+
+            r += [PBMoveRoute::RIGHT] * [22 - x, 0].max + [PBMoveRoute::LEFT] * [x - 22, 0].max
+
+            x = 22
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+        - {waitmove: true}
+        - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+        - {wait: 4}
+        - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+        - {wait: 4}
+        - move:
+            who: RB Hollis (Foundry)
+            route:
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - right
+            - turn_down
+            wait: false
+        - move:
+            who: RB Magnus (Foundry)
+            route:
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - left
+            - turn_down
+            wait: true
+        - {se: Anim/metal}
+        - {script: 'pfm_shake(3, 10, 8) rescue nil'}
+        - move:
+            who: RB Shutter (Foundry)
+            route:
+            - {opacity: 255}
+            wait: true
+        - {wait: 10}
         - '\pf[HOLLIS,serious]Commander Hollis: Orders from the Director, \PN. The Foundry Floor is sealed until Solis completes the Crucible test-fire.'
         - '\pf[MAGNUS,serious]Magnus: Roman made his call, kid, and my foundries keep ten thousand Cogsworth families fed.'
         - '\pf[MAGNUS,angry]Magnus: I won''t let some touring challenger wreck my grid on a hunch. Step off my steel—or prove you can break it!'
         - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :LEADER_MAGNUS, "Magnus", 50)
           then:
           - {script: 'pfm_set(:rb_ch15_tag_done)'}
+          - {se: Anim/Crash}
+          - {script: 'pfm_shake(4, 9, 12) rescue nil'}
+          - move:
+              who: RB Shutter (Foundry)
+              route: [turn_up, wait 8]
+              wait: true
+          - move:
+              who: RB Hollis (Foundry)
+              route:
+              - turn_left
+              - left
+              - up
+              - left
+              - left
+              - left
+              - left
+              - left
+              - left
+              - left
+              - {opacity: 0}
+              wait: false
+          - {wait: 8}
           - '\pf[MAGNUS,deadpan]Magnus: ...Hmph. Built like an anvil, aren''t you? Fine—go see what Solis actually bolted under my roof.'
+          - move:
+              who: RB Shutter (Foundry)
+              route:
+              - {opacity: 170}
+              - wait 2
+              - {opacity: 85}
+              - wait 2
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Magnus (Foundry)
+              route:
+              - right
+              - up
+              - right
+              - right
+              - right
+              - right
+              - right
+              - right
+              - {opacity: 0}
+              wait: false
+          - {wait: 10}
       - if: '!(pf_chose?(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch15_tag_done))'
         then:
         - if: Prismfall::Tallies.ruin?
-          then: ['Narration: High on the iron catwalk, Roman watches in grim disgust as you tear the Iron Plate straight out of the Crucible frame.', '\pf[ROMAN,serious]Roman:
-              ...Look at what you turned into. Not a Champion—just a louder Orin.', '\pf[ROMAN,angry]Roman: Fine. I''m done waiting on miracles. Tell Reid and the
-              others I''m meeting them in Underveil.']
+          then:
+          - {script: 'r = []
+
+              x, y = $game_player.x, $game_player.y
+
+              r += [PBMoveRoute::RIGHT] * [22 - x, 0].max + [PBMoveRoute::LEFT] * [x - 22, 0].max
+
+              x = 22
+
+              r += [PBMoveRoute::DOWN] * [23 - y, 0].max + [PBMoveRoute::UP] * [y - 23, 0].max
+
+              y = 23
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+          - {waitmove: true}
+          - {se: Mining iron}
+          - {script: 'pfm_shake(2, 10, 6) rescue nil'}
+          - move:
+              who: RB Iron Plate
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 6}
+          - {se: Mining iron}
+          - {script: 'pfm_shake(3, 10, 8) rescue nil'}
+          - move:
+              who: RB Iron Plate
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 4}
+          - move:
+              who: RB Roman (Catwalk)
+              route:
+              - {opacity: 90}
+              - wait 2
+              - {opacity: 170}
+              - wait 2
+              - {opacity: 255}
+              - left
+              - left
+              - down
+              - turn_down
+              wait: false
+          - {script: 'pbScrollMapTo(20, 13, 5)'}
+          - {waitmove: true}
+          - {wait: 10}
+          - '\pf[ROMAN,serious]Roman: ...Look at what you turned into. Not a Champion—just a louder Orin.'
+          - '\pf[ROMAN,angry]Roman: Fine. I''m done waiting on miracles. Tell Reid and the others I''m meeting them in Underveil.'
+          - move:
+              who: RB Roman (Catwalk)
+              route:
+              - turn_up
+              - up
+              - right
+              - right
+              - up
+              - {opacity: 170}
+              - wait 2
+              - {opacity: 85}
+              - wait 2
+              - {opacity: 0}
+              wait: true
+          - {se: Door exit}
+          - {script: 'pbScrollMapTo(22, 23, 5)'}
+          - {wait: 4}
+          - {se: Mining iron}
+          - move:
+              who: RB Iron Plate
+              route:
+              - jump: [0, 0]
+              wait: true
+          else:
+          - {script: 'r = []
+
+              x, y = $game_player.x, $game_player.y
+
+              r += [PBMoveRoute::RIGHT] * [22 - x, 0].max + [PBMoveRoute::LEFT] * [x - 22, 0].max
+
+              x = 22
+
+              r += [PBMoveRoute::DOWN] * [25 - y, 0].max + [PBMoveRoute::UP] * [y - 25, 0].max
+
+              y = 25
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+          - {waitmove: true}
+          - {script: 'pbScrollMapTo(22, 23, 4)'}
+          - {wait: 6}
+          - {se: Switch}
+          - move:
+              who: RB Solis (Foundry)
+              route: [turn_down, wait 6, turn_left]
+              wait: true
+          - {wait: 6}
         - {se: Thunder1}
         - {wait: 12}
-        - 'Narration: Every transformer in Strade Works screams—cobalt arcs whipping across the rafters as the Iron Plate shears loose!'
+        - move:
+            who: RB Crucible pylon W
+            route: [turn_left, step_anime_on]
+            wait: false
+        - move:
+            who: RB Crucible pylon E
+            route: [turn_left, step_anime_on]
+            wait: false
+        - move:
+            who: RB Arc 1
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 2
+            route:
+            - {opacity: 255}
+            wait: false
+        - {se: Anim/Thunder3}
+        - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+        - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Arc 1
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 2
+            route:
+            - {opacity: 0}
+            wait: false
+        - {wait: 3}
+        - move:
+            who: RB Arc 3
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 4
+            route:
+            - {opacity: 255}
+            wait: false
+        - {se: Anim/Thunder3}
+        - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+        - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Arc 3
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 4
+            route:
+            - {opacity: 0}
+            wait: false
+        - {wait: 3}
+        - move:
+            who: RB Iron Plate
+            route: [turn_left]
+            wait: false
+        - move:
+            who: RB Arc 5
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 6
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 1
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 2
+            route:
+            - {opacity: 255}
+            wait: false
+        - {se: Anim/Thunder3}
+        - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+        - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Arc 5
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 6
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 1
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 2
+            route:
+            - {opacity: 0}
+            wait: false
+        - {wait: 3}
+        - {se: Anim/metal}
+        - if: Prismfall::Tallies.ruin?
+          then:
+          - move:
+              who: RB Iron Plate
+              route:
+              - jump: [0, 0]
+              wait: true
+          else:
+          - move:
+              who: RB Iron Plate
+              route:
+              - dir_fix_on
+              - jump: [0, 1]
+              - dir_fix_off
+              wait: true
+        - move:
+            who: RB Arc 3
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 4
+            route:
+            - {opacity: 255}
+            wait: false
+        - {se: Anim/Thunder3}
+        - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+        - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Arc 3
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 4
+            route:
+            - {opacity: 0}
+            wait: false
+        - {wait: 3}
+        - {script: 'pfm_shadow_pass(30, 110) rescue nil'}
+        - {se: Glass Shatter Burst}
+        - {se: Anim/Ice8}
+        - {script: 'pfm_flash(235, 245, 255, 12, 255) rescue nil'}
+        - move:
+            who: RB Skylight glass 1
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Skylight glass 2
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Skylight glass 3
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Skylight glass 4
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Skylight glass 5
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Zekrom (Foundry)
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: true
+        - {se: Mining collapse}
+        - {script: 'pfm_shake(8, 9, 26) rescue nil'}
+        - {script: 'pfm_flash(90, 160, 255, 12, 190) rescue nil'}
+        - {wait: 6}
+        - {se: Cries/ZEKROM}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch15_zekrom", 2.6)'}
-        - 'Narration: Glass shatters overhead! ZEKROM crashes into the storm-lit foundry, cobalt tail-turbine roaring over the furnaces!'
+        - move:
+            who: RB Zekrom (Foundry)
+            route: [step_anime_on]
+            wait: false
         - {script: 'Prismfall::StageTableau.hide'}
         - if: '!Prismfall::Tallies.ruin?'
-          then: ['\pf[SOLIS,shocked]Dr. Solis: Magnificent—no, the voltage spike is off the chart! The Iron Plate core is resonating with the Dragon of Ideals!',
-            '\pf[SOLIS,panic]Dr. Solis: Someone ground that arc before it melts the entire Crucible housing—NOW!']
+          then:
+          - move:
+              who: RB Solis (Foundry)
+              route: [dir_fix_on, right, right, dir_fix_off, turn_left]
+              wait: true
+          - '\pf[SOLIS,shocked]Dr. Solis: Magnificent—no, the voltage spike is off the chart! The Iron Plate core is resonating with the Dragon of Ideals!'
+          - move:
+              who: RB Arc 1
+              route:
+              - {opacity: 255}
+              wait: false
+          - move:
+              who: RB Arc 2
+              route:
+              - {opacity: 255}
+              wait: false
+          - {se: Anim/Thunder3}
+          - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+          - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+          - {wait: 5}
+          - move:
+              who: RB Arc 1
+              route:
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Arc 2
+              route:
+              - {opacity: 0}
+              wait: false
+          - {wait: 3}
+          - '\pf[SOLIS,panic]Dr. Solis: Someone ground that arc before it melts the entire Crucible housing—NOW!'
         - if: Prismfall::Bosses.wild_battle(:ZEKROM_ENGINE)
           then:
-          - 'Narration: With a thunderclap rattling every rivet in Cogsworth, Zekrom blasts up through the broken skylight into the storm!'
+          - {wait: 10}
+          - {se: Cries/ZEKROM}
+          - move:
+              who: RB Zekrom (Foundry)
+              route:
+              - turn_down
+              - wait 20
+              - jump: [0, 0]
+              - turn_up
+              wait: true
+          - {se: Anim/Thunder9}
+          - {script: 'pfm_flash(235, 245, 255, 14, 255) rescue nil'}
+          - {script: 'pfm_shake(8, 9, 30) rescue nil'}
+          - move:
+              who: RB Zekrom (Foundry)
+              route:
+              - {speed: 6}
+              - up
+              - up
+              - up
+              - up
+              - up
+              - up
+              - up
+              - up
+              - up
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: RB Crucible pylon W
+              route:
+              - step_anime_off
+              - graphic: [pf_concordance_pylon, 0, 8, 2]
+              wait: false
+          - move:
+              who: RB Crucible pylon E
+              route:
+              - step_anime_off
+              - graphic: [pf_concordance_pylon, 0, 8, 2]
+              wait: false
+          - {wait: 24}
+          - {script: 'pfm_flash(90, 160, 255, 10, 110) rescue nil'}
+          - {script: 'pbSEPlay("Anim/Thunder1", 45, 70) rescue nil'}
+          - {wait: 20}
           - if: Prismfall::Tallies.ruin?
-            then: ['Narration: You pry the white-hot Iron Plate free of the scorched cradle and drop it into your pack.']
-            else: ['Narration: Through the ozone haze, Dr. Solis snatches the cooling Iron Plate into a lead case and bolts for the freight lift.', 'Narration: Across
-                the smoking floor, Warden Magnus leans on a bent girder, grim-faced and waiting. Cogsworth Gym 15 is open.']
+            then:
+            - {se: Mining iron}
+            - {script: 'pfm_shake(3, 10, 8) rescue nil'}
+            - move:
+                who: RB Iron Plate
+                route:
+                - jump: [0, 0]
+                wait: true
+            - move:
+                who: player
+                route: [turn_down]
+                wait: true
+            - {wait: 24}
+            - {script: 'pbSEPlay("Anim/Fire1", 60, 100) rescue nil'}
+            - move:
+                who: RB Iron Plate
+                route:
+                - dir_fix_on
+                - down
+                - {opacity: 0}
+                wait: true
+            - {se: GUI storage put down}
+            - {wait: 14}
+            else:
+            - tone: [16, 26, 44, 44, 12]
+            - {se: Anim/Steam}
+            - {wait: 14}
+            - move:
+                who: RB Iron Plate
+                route: [turn_down]
+                wait: false
+            - move:
+                who: RB Solis (Foundry)
+                route:
+                - {speed: 4}
+                - down
+                - left
+                - left
+                - left
+                wait: true
+            - {se: Door close}
+            - move:
+                who: RB Iron Plate
+                route:
+                - {opacity: 0}
+                wait: true
+            - {wait: 6}
+            - '\pf[SOLIS,happy]Dr. Solis: Still warm! Oh, that''s lovely. Hold the lift! HOLD the lift!'
+            - move:
+                who: RB Solis (Foundry)
+                route:
+                - {speed: 5}
+                - right
+                - right
+                - right
+                - right
+                - right
+                - right
+                - right
+                - right
+                - right
+                - {opacity: 0}
+                wait: true
+            - {se: Door slide}
+            - {wait: 8}
+            - {se: Elevator end}
+            - tone: [0, 0, 0, 0, 30]
+            - {wait: 16}
+            - move:
+                who: RB Magnus (girder)
+                route:
+                - {opacity: 255}
+                - left
+                - left
+                - left
+                - left
+                - wait 6
+                - turn_up
+                - wait 16
+                - turn_left
+                wait: true
+            - move:
+                who: player
+                route: [turn_right]
+                wait: true
+            - '\pf[MAGNUS,deadpan]Magnus: Eleven tons of glass. I hung that skylight myself.'
+            - '\pf[MAGNUS,serious]Magnus: Gym''s open, when you''ve got your breath. I want to hit something.'
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
+          - {script: pbScrollMapToPlayer(0)}
           - var: [RB_CH15_STEP, 3]
+          - tone: [0, 0, 0, 0, 18]
+          - {wait: 18}
     trigger: touch
     move: fixed
     cond:
@@ -476,36 +1646,621 @@ events:
       then:
       - if: pf_chose?(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch15_tag_done)
         then:
+        - {script: 'r = []
+
+            x, y = $game_player.x, $game_player.y
+
+            r += [PBMoveRoute::RIGHT] * [22 - x, 0].max + [PBMoveRoute::LEFT] * [x - 22, 0].max
+
+            x = 22
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+        - {waitmove: true}
+        - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+        - {wait: 4}
+        - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+        - {wait: 4}
+        - move:
+            who: RB Hollis (Foundry)
+            route:
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - right
+            - turn_down
+            wait: false
+        - move:
+            who: RB Magnus (Foundry)
+            route:
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - left
+            - turn_down
+            wait: true
+        - {se: Anim/metal}
+        - {script: 'pfm_shake(3, 10, 8) rescue nil'}
+        - move:
+            who: RB Shutter (Foundry)
+            route:
+            - {opacity: 255}
+            wait: true
+        - {wait: 10}
         - '\pf[HOLLIS,serious]Commander Hollis: Orders from the Director, \PN. The Foundry Floor is sealed until Solis completes the Crucible test-fire.'
         - '\pf[MAGNUS,serious]Magnus: Roman made his call, kid, and my foundries keep ten thousand Cogsworth families fed.'
         - '\pf[MAGNUS,angry]Magnus: I won''t let some touring challenger wreck my grid on a hunch. Step off my steel—or prove you can break it!'
         - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :LEADER_MAGNUS, "Magnus", 50)
           then:
           - {script: 'pfm_set(:rb_ch15_tag_done)'}
+          - {se: Anim/Crash}
+          - {script: 'pfm_shake(4, 9, 12) rescue nil'}
+          - move:
+              who: RB Shutter (Foundry)
+              route: [turn_up, wait 8]
+              wait: true
+          - move:
+              who: RB Hollis (Foundry)
+              route:
+              - turn_left
+              - left
+              - up
+              - left
+              - left
+              - left
+              - left
+              - left
+              - left
+              - left
+              - {opacity: 0}
+              wait: false
+          - {wait: 8}
           - '\pf[MAGNUS,deadpan]Magnus: ...Hmph. Built like an anvil, aren''t you? Fine—go see what Solis actually bolted under my roof.'
+          - move:
+              who: RB Shutter (Foundry)
+              route:
+              - {opacity: 170}
+              - wait 2
+              - {opacity: 85}
+              - wait 2
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Magnus (Foundry)
+              route:
+              - right
+              - up
+              - right
+              - right
+              - right
+              - right
+              - right
+              - right
+              - {opacity: 0}
+              wait: false
+          - {wait: 10}
       - if: '!(pf_chose?(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch15_tag_done))'
         then:
         - if: Prismfall::Tallies.ruin?
-          then: ['Narration: High on the iron catwalk, Roman watches in grim disgust as you tear the Iron Plate straight out of the Crucible frame.', '\pf[ROMAN,serious]Roman:
-              ...Look at what you turned into. Not a Champion—just a louder Orin.', '\pf[ROMAN,angry]Roman: Fine. I''m done waiting on miracles. Tell Reid and the
-              others I''m meeting them in Underveil.']
+          then:
+          - {script: 'r = []
+
+              x, y = $game_player.x, $game_player.y
+
+              r += [PBMoveRoute::RIGHT] * [22 - x, 0].max + [PBMoveRoute::LEFT] * [x - 22, 0].max
+
+              x = 22
+
+              r += [PBMoveRoute::DOWN] * [23 - y, 0].max + [PBMoveRoute::UP] * [y - 23, 0].max
+
+              y = 23
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+          - {waitmove: true}
+          - {se: Mining iron}
+          - {script: 'pfm_shake(2, 10, 6) rescue nil'}
+          - move:
+              who: RB Iron Plate
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 6}
+          - {se: Mining iron}
+          - {script: 'pfm_shake(3, 10, 8) rescue nil'}
+          - move:
+              who: RB Iron Plate
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 4}
+          - move:
+              who: RB Roman (Catwalk)
+              route:
+              - {opacity: 90}
+              - wait 2
+              - {opacity: 170}
+              - wait 2
+              - {opacity: 255}
+              - left
+              - left
+              - down
+              - turn_down
+              wait: false
+          - {script: 'pbScrollMapTo(20, 13, 5)'}
+          - {waitmove: true}
+          - {wait: 10}
+          - '\pf[ROMAN,serious]Roman: ...Look at what you turned into. Not a Champion—just a louder Orin.'
+          - '\pf[ROMAN,angry]Roman: Fine. I''m done waiting on miracles. Tell Reid and the others I''m meeting them in Underveil.'
+          - move:
+              who: RB Roman (Catwalk)
+              route:
+              - turn_up
+              - up
+              - right
+              - right
+              - up
+              - {opacity: 170}
+              - wait 2
+              - {opacity: 85}
+              - wait 2
+              - {opacity: 0}
+              wait: true
+          - {se: Door exit}
+          - {script: 'pbScrollMapTo(22, 23, 5)'}
+          - {wait: 4}
+          - {se: Mining iron}
+          - move:
+              who: RB Iron Plate
+              route:
+              - jump: [0, 0]
+              wait: true
+          else:
+          - {script: 'r = []
+
+              x, y = $game_player.x, $game_player.y
+
+              r += [PBMoveRoute::RIGHT] * [22 - x, 0].max + [PBMoveRoute::LEFT] * [x - 22, 0].max
+
+              x = 22
+
+              r += [PBMoveRoute::DOWN] * [25 - y, 0].max + [PBMoveRoute::UP] * [y - 25, 0].max
+
+              y = 25
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+          - {waitmove: true}
+          - {script: 'pbScrollMapTo(22, 23, 4)'}
+          - {wait: 6}
+          - {se: Switch}
+          - move:
+              who: RB Solis (Foundry)
+              route: [turn_down, wait 6, turn_left]
+              wait: true
+          - {wait: 6}
         - {se: Thunder1}
         - {wait: 12}
-        - 'Narration: Every transformer in Strade Works screams—cobalt arcs whipping across the rafters as the Iron Plate shears loose!'
+        - move:
+            who: RB Crucible pylon W
+            route: [turn_left, step_anime_on]
+            wait: false
+        - move:
+            who: RB Crucible pylon E
+            route: [turn_left, step_anime_on]
+            wait: false
+        - move:
+            who: RB Arc 1
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 2
+            route:
+            - {opacity: 255}
+            wait: false
+        - {se: Anim/Thunder3}
+        - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+        - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Arc 1
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 2
+            route:
+            - {opacity: 0}
+            wait: false
+        - {wait: 3}
+        - move:
+            who: RB Arc 3
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 4
+            route:
+            - {opacity: 255}
+            wait: false
+        - {se: Anim/Thunder3}
+        - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+        - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Arc 3
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 4
+            route:
+            - {opacity: 0}
+            wait: false
+        - {wait: 3}
+        - move:
+            who: RB Iron Plate
+            route: [turn_left]
+            wait: false
+        - move:
+            who: RB Arc 5
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 6
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 1
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 2
+            route:
+            - {opacity: 255}
+            wait: false
+        - {se: Anim/Thunder3}
+        - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+        - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Arc 5
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 6
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 1
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 2
+            route:
+            - {opacity: 0}
+            wait: false
+        - {wait: 3}
+        - {se: Anim/metal}
+        - if: Prismfall::Tallies.ruin?
+          then:
+          - move:
+              who: RB Iron Plate
+              route:
+              - jump: [0, 0]
+              wait: true
+          else:
+          - move:
+              who: RB Iron Plate
+              route:
+              - dir_fix_on
+              - jump: [0, 1]
+              - dir_fix_off
+              wait: true
+        - move:
+            who: RB Arc 3
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 4
+            route:
+            - {opacity: 255}
+            wait: false
+        - {se: Anim/Thunder3}
+        - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+        - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Arc 3
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 4
+            route:
+            - {opacity: 0}
+            wait: false
+        - {wait: 3}
+        - {script: 'pfm_shadow_pass(30, 110) rescue nil'}
+        - {se: Glass Shatter Burst}
+        - {se: Anim/Ice8}
+        - {script: 'pfm_flash(235, 245, 255, 12, 255) rescue nil'}
+        - move:
+            who: RB Skylight glass 1
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Skylight glass 2
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Skylight glass 3
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Skylight glass 4
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Skylight glass 5
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Zekrom (Foundry)
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: true
+        - {se: Mining collapse}
+        - {script: 'pfm_shake(8, 9, 26) rescue nil'}
+        - {script: 'pfm_flash(90, 160, 255, 12, 190) rescue nil'}
+        - {wait: 6}
+        - {se: Cries/ZEKROM}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch15_zekrom", 2.6)'}
-        - 'Narration: Glass shatters overhead! ZEKROM crashes into the storm-lit foundry, cobalt tail-turbine roaring over the furnaces!'
+        - move:
+            who: RB Zekrom (Foundry)
+            route: [step_anime_on]
+            wait: false
         - {script: 'Prismfall::StageTableau.hide'}
         - if: '!Prismfall::Tallies.ruin?'
-          then: ['\pf[SOLIS,shocked]Dr. Solis: Magnificent—no, the voltage spike is off the chart! The Iron Plate core is resonating with the Dragon of Ideals!',
-            '\pf[SOLIS,panic]Dr. Solis: Someone ground that arc before it melts the entire Crucible housing—NOW!']
+          then:
+          - move:
+              who: RB Solis (Foundry)
+              route: [dir_fix_on, right, right, dir_fix_off, turn_left]
+              wait: true
+          - '\pf[SOLIS,shocked]Dr. Solis: Magnificent—no, the voltage spike is off the chart! The Iron Plate core is resonating with the Dragon of Ideals!'
+          - move:
+              who: RB Arc 1
+              route:
+              - {opacity: 255}
+              wait: false
+          - move:
+              who: RB Arc 2
+              route:
+              - {opacity: 255}
+              wait: false
+          - {se: Anim/Thunder3}
+          - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+          - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+          - {wait: 5}
+          - move:
+              who: RB Arc 1
+              route:
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Arc 2
+              route:
+              - {opacity: 0}
+              wait: false
+          - {wait: 3}
+          - '\pf[SOLIS,panic]Dr. Solis: Someone ground that arc before it melts the entire Crucible housing—NOW!'
         - if: Prismfall::Bosses.wild_battle(:ZEKROM_ENGINE)
           then:
-          - 'Narration: With a thunderclap rattling every rivet in Cogsworth, Zekrom blasts up through the broken skylight into the storm!'
+          - {wait: 10}
+          - {se: Cries/ZEKROM}
+          - move:
+              who: RB Zekrom (Foundry)
+              route:
+              - turn_down
+              - wait 20
+              - jump: [0, 0]
+              - turn_up
+              wait: true
+          - {se: Anim/Thunder9}
+          - {script: 'pfm_flash(235, 245, 255, 14, 255) rescue nil'}
+          - {script: 'pfm_shake(8, 9, 30) rescue nil'}
+          - move:
+              who: RB Zekrom (Foundry)
+              route:
+              - {speed: 6}
+              - up
+              - up
+              - up
+              - up
+              - up
+              - up
+              - up
+              - up
+              - up
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: RB Crucible pylon W
+              route:
+              - step_anime_off
+              - graphic: [pf_concordance_pylon, 0, 8, 2]
+              wait: false
+          - move:
+              who: RB Crucible pylon E
+              route:
+              - step_anime_off
+              - graphic: [pf_concordance_pylon, 0, 8, 2]
+              wait: false
+          - {wait: 24}
+          - {script: 'pfm_flash(90, 160, 255, 10, 110) rescue nil'}
+          - {script: 'pbSEPlay("Anim/Thunder1", 45, 70) rescue nil'}
+          - {wait: 20}
           - if: Prismfall::Tallies.ruin?
-            then: ['Narration: You pry the white-hot Iron Plate free of the scorched cradle and drop it into your pack.']
-            else: ['Narration: Through the ozone haze, Dr. Solis snatches the cooling Iron Plate into a lead case and bolts for the freight lift.', 'Narration: Across
-                the smoking floor, Warden Magnus leans on a bent girder, grim-faced and waiting. Cogsworth Gym 15 is open.']
+            then:
+            - {se: Mining iron}
+            - {script: 'pfm_shake(3, 10, 8) rescue nil'}
+            - move:
+                who: RB Iron Plate
+                route:
+                - jump: [0, 0]
+                wait: true
+            - move:
+                who: player
+                route: [turn_down]
+                wait: true
+            - {wait: 24}
+            - {script: 'pbSEPlay("Anim/Fire1", 60, 100) rescue nil'}
+            - move:
+                who: RB Iron Plate
+                route:
+                - dir_fix_on
+                - down
+                - {opacity: 0}
+                wait: true
+            - {se: GUI storage put down}
+            - {wait: 14}
+            else:
+            - tone: [16, 26, 44, 44, 12]
+            - {se: Anim/Steam}
+            - {wait: 14}
+            - move:
+                who: RB Iron Plate
+                route: [turn_down]
+                wait: false
+            - move:
+                who: RB Solis (Foundry)
+                route:
+                - {speed: 4}
+                - down
+                - left
+                - left
+                - left
+                wait: true
+            - {se: Door close}
+            - move:
+                who: RB Iron Plate
+                route:
+                - {opacity: 0}
+                wait: true
+            - {wait: 6}
+            - '\pf[SOLIS,happy]Dr. Solis: Still warm! Oh, that''s lovely. Hold the lift! HOLD the lift!'
+            - move:
+                who: RB Solis (Foundry)
+                route:
+                - {speed: 5}
+                - right
+                - right
+                - right
+                - right
+                - right
+                - right
+                - right
+                - right
+                - right
+                - {opacity: 0}
+                wait: true
+            - {se: Door slide}
+            - {wait: 8}
+            - {se: Elevator end}
+            - tone: [0, 0, 0, 0, 30]
+            - {wait: 16}
+            - move:
+                who: RB Magnus (girder)
+                route:
+                - {opacity: 255}
+                - left
+                - left
+                - left
+                - left
+                - wait 6
+                - turn_up
+                - wait 16
+                - turn_left
+                wait: true
+            - move:
+                who: player
+                route: [turn_right]
+                wait: true
+            - '\pf[MAGNUS,deadpan]Magnus: Eleven tons of glass. I hung that skylight myself.'
+            - '\pf[MAGNUS,serious]Magnus: Gym''s open, when you''ve got your breath. I want to hit something.'
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
+          - {script: pbScrollMapToPlayer(0)}
           - var: [RB_CH15_STEP, 3]
+          - tone: [0, 0, 0, 0, 18]
+          - {wait: 18}
     trigger: touch
     move: fixed
     cond:
@@ -593,4 +2348,2985 @@ events:
     cond:
       var: [STORY_CHAPTER, 15]
   story: puzzle_boxes
+- type: event
+  name: RB Hollis (Foundry)
+  at: [20, 23]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: HOLLIS, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 3]
+  story: reboot_ch15
+- type: event
+  name: RB Magnus (Foundry)
+  at: [24, 23]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: MAGNUS, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 3]
+  story: reboot_ch15
+- type: event
+  name: RB Shutter (Foundry)
+  at: [22, 27]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_barricade_grille, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 3]
+  story: reboot_ch15
+- type: event
+  name: RB Crucible pylon W
+  at: [21, 22]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_concordance_pylon, dir: down}
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 3]
+  story: reboot_ch15
+- type: event
+  name: RB Crucible pylon E
+  at: [23, 22]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_concordance_pylon, dir: down}
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 3]
+  story: reboot_ch15
+- type: event
+  name: RB Iron Plate
+  at: [22, 22]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_mirror_plate, dir: down}
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 3]
+  story: reboot_ch15
+- type: event
+  name: RB Solis (Foundry)
+  at: [24, 22]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: SOLIS, dir: left}
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 3]
+  story: reboot_ch15
+- type: event
+  name: RB Roman (Catwalk)
+  at: [21, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: ROMAN, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 3]
+  story: reboot_ch15
+- type: event
+  name: RB Magnus (girder)
+  at: [30, 25]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: MAGNUS, dir: left, opacity: 0}
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 3]
+  story: reboot_ch15
+- type: event
+  name: RB Zekrom (Foundry)
+  at: [22, 13]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/ZEKROM, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 3]
+  story: reboot_ch15
+- type: event
+  name: RB Arc 1
+  at: [18, 20]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+    graphic: {tile: 25966, opacity: 0}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 3]
+  story: reboot_ch15
+- type: event
+  name: RB Arc 2
+  at: [19, 20]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+    graphic: {tile: 25967, opacity: 0}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 3]
+  story: reboot_ch15
+- type: event
+  name: RB Arc 3
+  at: [25, 19]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+    graphic: {tile: 25968, opacity: 0}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 3]
+  story: reboot_ch15
+- type: event
+  name: RB Arc 4
+  at: [26, 19]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+    graphic: {tile: 25969, opacity: 0}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 3]
+  story: reboot_ch15
+- type: event
+  name: RB Arc 5
+  at: [21, 19]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+    graphic: {tile: 25968, opacity: 0}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 3]
+  story: reboot_ch15
+- type: event
+  name: RB Arc 6
+  at: [22, 19]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+    graphic: {tile: 25969, opacity: 0}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 3]
+  story: reboot_ch15
+- type: event
+  name: RB Skylight glass 1
+  at: [20, 13]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+    graphic: {tile: 25824, opacity: 0}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 3]
+  story: reboot_ch15
+- type: event
+  name: RB Skylight glass 2
+  at: [24, 12]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+    graphic: {tile: 25825, opacity: 0}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 3]
+  story: reboot_ch15
+- type: event
+  name: RB Skylight glass 3
+  at: [21, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+    graphic: {tile: 25826, opacity: 0}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 3]
+  story: reboot_ch15
+- type: event
+  name: RB Skylight glass 4
+  at: [25, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+    graphic: {tile: 25824, opacity: 0}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 3]
+  story: reboot_ch15
+- type: event
+  name: RB Skylight glass 5
+  at: [19, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+    graphic: {tile: 25825, opacity: 0}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 3]
+  story: reboot_ch15
+- type: event
+  name: RB Foundry floor 4
+  at: [20, 29]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[164] == 2
+      then:
+      - if: pf_chose?(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch15_tag_done)
+        then:
+        - {script: 'r = []
+
+            x, y = $game_player.x, $game_player.y
+
+            r += [PBMoveRoute::RIGHT] * [22 - x, 0].max + [PBMoveRoute::LEFT] * [x - 22, 0].max
+
+            x = 22
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+        - {waitmove: true}
+        - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+        - {wait: 4}
+        - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+        - {wait: 4}
+        - move:
+            who: RB Hollis (Foundry)
+            route:
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - right
+            - turn_down
+            wait: false
+        - move:
+            who: RB Magnus (Foundry)
+            route:
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - left
+            - turn_down
+            wait: true
+        - {se: Anim/metal}
+        - {script: 'pfm_shake(3, 10, 8) rescue nil'}
+        - move:
+            who: RB Shutter (Foundry)
+            route:
+            - {opacity: 255}
+            wait: true
+        - {wait: 10}
+        - '\pf[HOLLIS,serious]Commander Hollis: Orders from the Director, \PN. The Foundry Floor is sealed until Solis completes the Crucible test-fire.'
+        - '\pf[MAGNUS,serious]Magnus: Roman made his call, kid, and my foundries keep ten thousand Cogsworth families fed.'
+        - '\pf[MAGNUS,angry]Magnus: I won''t let some touring challenger wreck my grid on a hunch. Step off my steel—or prove you can break it!'
+        - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :LEADER_MAGNUS, "Magnus", 50)
+          then:
+          - {script: 'pfm_set(:rb_ch15_tag_done)'}
+          - {se: Anim/Crash}
+          - {script: 'pfm_shake(4, 9, 12) rescue nil'}
+          - move:
+              who: RB Shutter (Foundry)
+              route: [turn_up, wait 8]
+              wait: true
+          - move:
+              who: RB Hollis (Foundry)
+              route:
+              - turn_left
+              - left
+              - up
+              - left
+              - left
+              - left
+              - left
+              - left
+              - left
+              - left
+              - {opacity: 0}
+              wait: false
+          - {wait: 8}
+          - '\pf[MAGNUS,deadpan]Magnus: ...Hmph. Built like an anvil, aren''t you? Fine—go see what Solis actually bolted under my roof.'
+          - move:
+              who: RB Shutter (Foundry)
+              route:
+              - {opacity: 170}
+              - wait 2
+              - {opacity: 85}
+              - wait 2
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Magnus (Foundry)
+              route:
+              - right
+              - up
+              - right
+              - right
+              - right
+              - right
+              - right
+              - right
+              - {opacity: 0}
+              wait: false
+          - {wait: 10}
+      - if: '!(pf_chose?(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch15_tag_done))'
+        then:
+        - if: Prismfall::Tallies.ruin?
+          then:
+          - {script: 'r = []
+
+              x, y = $game_player.x, $game_player.y
+
+              r += [PBMoveRoute::RIGHT] * [22 - x, 0].max + [PBMoveRoute::LEFT] * [x - 22, 0].max
+
+              x = 22
+
+              r += [PBMoveRoute::DOWN] * [23 - y, 0].max + [PBMoveRoute::UP] * [y - 23, 0].max
+
+              y = 23
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+          - {waitmove: true}
+          - {se: Mining iron}
+          - {script: 'pfm_shake(2, 10, 6) rescue nil'}
+          - move:
+              who: RB Iron Plate
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 6}
+          - {se: Mining iron}
+          - {script: 'pfm_shake(3, 10, 8) rescue nil'}
+          - move:
+              who: RB Iron Plate
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 4}
+          - move:
+              who: RB Roman (Catwalk)
+              route:
+              - {opacity: 90}
+              - wait 2
+              - {opacity: 170}
+              - wait 2
+              - {opacity: 255}
+              - left
+              - left
+              - down
+              - turn_down
+              wait: false
+          - {script: 'pbScrollMapTo(20, 13, 5)'}
+          - {waitmove: true}
+          - {wait: 10}
+          - '\pf[ROMAN,serious]Roman: ...Look at what you turned into. Not a Champion—just a louder Orin.'
+          - '\pf[ROMAN,angry]Roman: Fine. I''m done waiting on miracles. Tell Reid and the others I''m meeting them in Underveil.'
+          - move:
+              who: RB Roman (Catwalk)
+              route:
+              - turn_up
+              - up
+              - right
+              - right
+              - up
+              - {opacity: 170}
+              - wait 2
+              - {opacity: 85}
+              - wait 2
+              - {opacity: 0}
+              wait: true
+          - {se: Door exit}
+          - {script: 'pbScrollMapTo(22, 23, 5)'}
+          - {wait: 4}
+          - {se: Mining iron}
+          - move:
+              who: RB Iron Plate
+              route:
+              - jump: [0, 0]
+              wait: true
+          else:
+          - {script: 'r = []
+
+              x, y = $game_player.x, $game_player.y
+
+              r += [PBMoveRoute::RIGHT] * [22 - x, 0].max + [PBMoveRoute::LEFT] * [x - 22, 0].max
+
+              x = 22
+
+              r += [PBMoveRoute::DOWN] * [25 - y, 0].max + [PBMoveRoute::UP] * [y - 25, 0].max
+
+              y = 25
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+          - {waitmove: true}
+          - {script: 'pbScrollMapTo(22, 23, 4)'}
+          - {wait: 6}
+          - {se: Switch}
+          - move:
+              who: RB Solis (Foundry)
+              route: [turn_down, wait 6, turn_left]
+              wait: true
+          - {wait: 6}
+        - {se: Thunder1}
+        - {wait: 12}
+        - move:
+            who: RB Crucible pylon W
+            route: [turn_left, step_anime_on]
+            wait: false
+        - move:
+            who: RB Crucible pylon E
+            route: [turn_left, step_anime_on]
+            wait: false
+        - move:
+            who: RB Arc 1
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 2
+            route:
+            - {opacity: 255}
+            wait: false
+        - {se: Anim/Thunder3}
+        - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+        - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Arc 1
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 2
+            route:
+            - {opacity: 0}
+            wait: false
+        - {wait: 3}
+        - move:
+            who: RB Arc 3
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 4
+            route:
+            - {opacity: 255}
+            wait: false
+        - {se: Anim/Thunder3}
+        - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+        - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Arc 3
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 4
+            route:
+            - {opacity: 0}
+            wait: false
+        - {wait: 3}
+        - move:
+            who: RB Iron Plate
+            route: [turn_left]
+            wait: false
+        - move:
+            who: RB Arc 5
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 6
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 1
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 2
+            route:
+            - {opacity: 255}
+            wait: false
+        - {se: Anim/Thunder3}
+        - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+        - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Arc 5
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 6
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 1
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 2
+            route:
+            - {opacity: 0}
+            wait: false
+        - {wait: 3}
+        - {se: Anim/metal}
+        - if: Prismfall::Tallies.ruin?
+          then:
+          - move:
+              who: RB Iron Plate
+              route:
+              - jump: [0, 0]
+              wait: true
+          else:
+          - move:
+              who: RB Iron Plate
+              route:
+              - dir_fix_on
+              - jump: [0, 1]
+              - dir_fix_off
+              wait: true
+        - move:
+            who: RB Arc 3
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 4
+            route:
+            - {opacity: 255}
+            wait: false
+        - {se: Anim/Thunder3}
+        - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+        - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Arc 3
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 4
+            route:
+            - {opacity: 0}
+            wait: false
+        - {wait: 3}
+        - {script: 'pfm_shadow_pass(30, 110) rescue nil'}
+        - {se: Glass Shatter Burst}
+        - {se: Anim/Ice8}
+        - {script: 'pfm_flash(235, 245, 255, 12, 255) rescue nil'}
+        - move:
+            who: RB Skylight glass 1
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Skylight glass 2
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Skylight glass 3
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Skylight glass 4
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Skylight glass 5
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Zekrom (Foundry)
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: true
+        - {se: Mining collapse}
+        - {script: 'pfm_shake(8, 9, 26) rescue nil'}
+        - {script: 'pfm_flash(90, 160, 255, 12, 190) rescue nil'}
+        - {wait: 6}
+        - {se: Cries/ZEKROM}
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch15_zekrom", 2.6)'}
+        - move:
+            who: RB Zekrom (Foundry)
+            route: [step_anime_on]
+            wait: false
+        - {script: 'Prismfall::StageTableau.hide'}
+        - if: '!Prismfall::Tallies.ruin?'
+          then:
+          - move:
+              who: RB Solis (Foundry)
+              route: [dir_fix_on, right, right, dir_fix_off, turn_left]
+              wait: true
+          - '\pf[SOLIS,shocked]Dr. Solis: Magnificent—no, the voltage spike is off the chart! The Iron Plate core is resonating with the Dragon of Ideals!'
+          - move:
+              who: RB Arc 1
+              route:
+              - {opacity: 255}
+              wait: false
+          - move:
+              who: RB Arc 2
+              route:
+              - {opacity: 255}
+              wait: false
+          - {se: Anim/Thunder3}
+          - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+          - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+          - {wait: 5}
+          - move:
+              who: RB Arc 1
+              route:
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Arc 2
+              route:
+              - {opacity: 0}
+              wait: false
+          - {wait: 3}
+          - '\pf[SOLIS,panic]Dr. Solis: Someone ground that arc before it melts the entire Crucible housing—NOW!'
+        - if: Prismfall::Bosses.wild_battle(:ZEKROM_ENGINE)
+          then:
+          - {wait: 10}
+          - {se: Cries/ZEKROM}
+          - move:
+              who: RB Zekrom (Foundry)
+              route:
+              - turn_down
+              - wait 20
+              - jump: [0, 0]
+              - turn_up
+              wait: true
+          - {se: Anim/Thunder9}
+          - {script: 'pfm_flash(235, 245, 255, 14, 255) rescue nil'}
+          - {script: 'pfm_shake(8, 9, 30) rescue nil'}
+          - move:
+              who: RB Zekrom (Foundry)
+              route:
+              - {speed: 6}
+              - up
+              - up
+              - up
+              - up
+              - up
+              - up
+              - up
+              - up
+              - up
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: RB Crucible pylon W
+              route:
+              - step_anime_off
+              - graphic: [pf_concordance_pylon, 0, 8, 2]
+              wait: false
+          - move:
+              who: RB Crucible pylon E
+              route:
+              - step_anime_off
+              - graphic: [pf_concordance_pylon, 0, 8, 2]
+              wait: false
+          - {wait: 24}
+          - {script: 'pfm_flash(90, 160, 255, 10, 110) rescue nil'}
+          - {script: 'pbSEPlay("Anim/Thunder1", 45, 70) rescue nil'}
+          - {wait: 20}
+          - if: Prismfall::Tallies.ruin?
+            then:
+            - {se: Mining iron}
+            - {script: 'pfm_shake(3, 10, 8) rescue nil'}
+            - move:
+                who: RB Iron Plate
+                route:
+                - jump: [0, 0]
+                wait: true
+            - move:
+                who: player
+                route: [turn_down]
+                wait: true
+            - {wait: 24}
+            - {script: 'pbSEPlay("Anim/Fire1", 60, 100) rescue nil'}
+            - move:
+                who: RB Iron Plate
+                route:
+                - dir_fix_on
+                - down
+                - {opacity: 0}
+                wait: true
+            - {se: GUI storage put down}
+            - {wait: 14}
+            else:
+            - tone: [16, 26, 44, 44, 12]
+            - {se: Anim/Steam}
+            - {wait: 14}
+            - move:
+                who: RB Iron Plate
+                route: [turn_down]
+                wait: false
+            - move:
+                who: RB Solis (Foundry)
+                route:
+                - {speed: 4}
+                - down
+                - left
+                - left
+                - left
+                wait: true
+            - {se: Door close}
+            - move:
+                who: RB Iron Plate
+                route:
+                - {opacity: 0}
+                wait: true
+            - {wait: 6}
+            - '\pf[SOLIS,happy]Dr. Solis: Still warm! Oh, that''s lovely. Hold the lift! HOLD the lift!'
+            - move:
+                who: RB Solis (Foundry)
+                route:
+                - {speed: 5}
+                - right
+                - right
+                - right
+                - right
+                - right
+                - right
+                - right
+                - right
+                - right
+                - {opacity: 0}
+                wait: true
+            - {se: Door slide}
+            - {wait: 8}
+            - {se: Elevator end}
+            - tone: [0, 0, 0, 0, 30]
+            - {wait: 16}
+            - move:
+                who: RB Magnus (girder)
+                route:
+                - {opacity: 255}
+                - left
+                - left
+                - left
+                - left
+                - wait 6
+                - turn_up
+                - wait 16
+                - turn_left
+                wait: true
+            - move:
+                who: player
+                route: [turn_right]
+                wait: true
+            - '\pf[MAGNUS,deadpan]Magnus: Eleven tons of glass. I hung that skylight myself.'
+            - '\pf[MAGNUS,serious]Magnus: Gym''s open, when you''ve got your breath. I want to hit something.'
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
+          - {script: pbScrollMapToPlayer(0)}
+          - var: [RB_CH15_STEP, 3]
+          - tone: [0, 0, 0, 0, 18]
+          - {wait: 18}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 3]
+    through: true
+  story: reboot_ch15
+- type: event
+  name: RB Foundry floor 5
+  at: [24, 29]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[164] == 2
+      then:
+      - if: pf_chose?(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch15_tag_done)
+        then:
+        - {script: 'r = []
+
+            x, y = $game_player.x, $game_player.y
+
+            r += [PBMoveRoute::RIGHT] * [22 - x, 0].max + [PBMoveRoute::LEFT] * [x - 22, 0].max
+
+            x = 22
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+        - {waitmove: true}
+        - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+        - {wait: 4}
+        - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+        - {wait: 4}
+        - move:
+            who: RB Hollis (Foundry)
+            route:
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - right
+            - turn_down
+            wait: false
+        - move:
+            who: RB Magnus (Foundry)
+            route:
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - left
+            - turn_down
+            wait: true
+        - {se: Anim/metal}
+        - {script: 'pfm_shake(3, 10, 8) rescue nil'}
+        - move:
+            who: RB Shutter (Foundry)
+            route:
+            - {opacity: 255}
+            wait: true
+        - {wait: 10}
+        - '\pf[HOLLIS,serious]Commander Hollis: Orders from the Director, \PN. The Foundry Floor is sealed until Solis completes the Crucible test-fire.'
+        - '\pf[MAGNUS,serious]Magnus: Roman made his call, kid, and my foundries keep ten thousand Cogsworth families fed.'
+        - '\pf[MAGNUS,angry]Magnus: I won''t let some touring challenger wreck my grid on a hunch. Step off my steel—or prove you can break it!'
+        - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :LEADER_MAGNUS, "Magnus", 50)
+          then:
+          - {script: 'pfm_set(:rb_ch15_tag_done)'}
+          - {se: Anim/Crash}
+          - {script: 'pfm_shake(4, 9, 12) rescue nil'}
+          - move:
+              who: RB Shutter (Foundry)
+              route: [turn_up, wait 8]
+              wait: true
+          - move:
+              who: RB Hollis (Foundry)
+              route:
+              - turn_left
+              - left
+              - up
+              - left
+              - left
+              - left
+              - left
+              - left
+              - left
+              - left
+              - {opacity: 0}
+              wait: false
+          - {wait: 8}
+          - '\pf[MAGNUS,deadpan]Magnus: ...Hmph. Built like an anvil, aren''t you? Fine—go see what Solis actually bolted under my roof.'
+          - move:
+              who: RB Shutter (Foundry)
+              route:
+              - {opacity: 170}
+              - wait 2
+              - {opacity: 85}
+              - wait 2
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Magnus (Foundry)
+              route:
+              - right
+              - up
+              - right
+              - right
+              - right
+              - right
+              - right
+              - right
+              - {opacity: 0}
+              wait: false
+          - {wait: 10}
+      - if: '!(pf_chose?(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch15_tag_done))'
+        then:
+        - if: Prismfall::Tallies.ruin?
+          then:
+          - {script: 'r = []
+
+              x, y = $game_player.x, $game_player.y
+
+              r += [PBMoveRoute::RIGHT] * [22 - x, 0].max + [PBMoveRoute::LEFT] * [x - 22, 0].max
+
+              x = 22
+
+              r += [PBMoveRoute::DOWN] * [23 - y, 0].max + [PBMoveRoute::UP] * [y - 23, 0].max
+
+              y = 23
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+          - {waitmove: true}
+          - {se: Mining iron}
+          - {script: 'pfm_shake(2, 10, 6) rescue nil'}
+          - move:
+              who: RB Iron Plate
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 6}
+          - {se: Mining iron}
+          - {script: 'pfm_shake(3, 10, 8) rescue nil'}
+          - move:
+              who: RB Iron Plate
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 4}
+          - move:
+              who: RB Roman (Catwalk)
+              route:
+              - {opacity: 90}
+              - wait 2
+              - {opacity: 170}
+              - wait 2
+              - {opacity: 255}
+              - left
+              - left
+              - down
+              - turn_down
+              wait: false
+          - {script: 'pbScrollMapTo(20, 13, 5)'}
+          - {waitmove: true}
+          - {wait: 10}
+          - '\pf[ROMAN,serious]Roman: ...Look at what you turned into. Not a Champion—just a louder Orin.'
+          - '\pf[ROMAN,angry]Roman: Fine. I''m done waiting on miracles. Tell Reid and the others I''m meeting them in Underveil.'
+          - move:
+              who: RB Roman (Catwalk)
+              route:
+              - turn_up
+              - up
+              - right
+              - right
+              - up
+              - {opacity: 170}
+              - wait 2
+              - {opacity: 85}
+              - wait 2
+              - {opacity: 0}
+              wait: true
+          - {se: Door exit}
+          - {script: 'pbScrollMapTo(22, 23, 5)'}
+          - {wait: 4}
+          - {se: Mining iron}
+          - move:
+              who: RB Iron Plate
+              route:
+              - jump: [0, 0]
+              wait: true
+          else:
+          - {script: 'r = []
+
+              x, y = $game_player.x, $game_player.y
+
+              r += [PBMoveRoute::RIGHT] * [22 - x, 0].max + [PBMoveRoute::LEFT] * [x - 22, 0].max
+
+              x = 22
+
+              r += [PBMoveRoute::DOWN] * [25 - y, 0].max + [PBMoveRoute::UP] * [y - 25, 0].max
+
+              y = 25
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+          - {waitmove: true}
+          - {script: 'pbScrollMapTo(22, 23, 4)'}
+          - {wait: 6}
+          - {se: Switch}
+          - move:
+              who: RB Solis (Foundry)
+              route: [turn_down, wait 6, turn_left]
+              wait: true
+          - {wait: 6}
+        - {se: Thunder1}
+        - {wait: 12}
+        - move:
+            who: RB Crucible pylon W
+            route: [turn_left, step_anime_on]
+            wait: false
+        - move:
+            who: RB Crucible pylon E
+            route: [turn_left, step_anime_on]
+            wait: false
+        - move:
+            who: RB Arc 1
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 2
+            route:
+            - {opacity: 255}
+            wait: false
+        - {se: Anim/Thunder3}
+        - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+        - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Arc 1
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 2
+            route:
+            - {opacity: 0}
+            wait: false
+        - {wait: 3}
+        - move:
+            who: RB Arc 3
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 4
+            route:
+            - {opacity: 255}
+            wait: false
+        - {se: Anim/Thunder3}
+        - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+        - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Arc 3
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 4
+            route:
+            - {opacity: 0}
+            wait: false
+        - {wait: 3}
+        - move:
+            who: RB Iron Plate
+            route: [turn_left]
+            wait: false
+        - move:
+            who: RB Arc 5
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 6
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 1
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 2
+            route:
+            - {opacity: 255}
+            wait: false
+        - {se: Anim/Thunder3}
+        - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+        - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Arc 5
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 6
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 1
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 2
+            route:
+            - {opacity: 0}
+            wait: false
+        - {wait: 3}
+        - {se: Anim/metal}
+        - if: Prismfall::Tallies.ruin?
+          then:
+          - move:
+              who: RB Iron Plate
+              route:
+              - jump: [0, 0]
+              wait: true
+          else:
+          - move:
+              who: RB Iron Plate
+              route:
+              - dir_fix_on
+              - jump: [0, 1]
+              - dir_fix_off
+              wait: true
+        - move:
+            who: RB Arc 3
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 4
+            route:
+            - {opacity: 255}
+            wait: false
+        - {se: Anim/Thunder3}
+        - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+        - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Arc 3
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 4
+            route:
+            - {opacity: 0}
+            wait: false
+        - {wait: 3}
+        - {script: 'pfm_shadow_pass(30, 110) rescue nil'}
+        - {se: Glass Shatter Burst}
+        - {se: Anim/Ice8}
+        - {script: 'pfm_flash(235, 245, 255, 12, 255) rescue nil'}
+        - move:
+            who: RB Skylight glass 1
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Skylight glass 2
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Skylight glass 3
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Skylight glass 4
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Skylight glass 5
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Zekrom (Foundry)
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: true
+        - {se: Mining collapse}
+        - {script: 'pfm_shake(8, 9, 26) rescue nil'}
+        - {script: 'pfm_flash(90, 160, 255, 12, 190) rescue nil'}
+        - {wait: 6}
+        - {se: Cries/ZEKROM}
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch15_zekrom", 2.6)'}
+        - move:
+            who: RB Zekrom (Foundry)
+            route: [step_anime_on]
+            wait: false
+        - {script: 'Prismfall::StageTableau.hide'}
+        - if: '!Prismfall::Tallies.ruin?'
+          then:
+          - move:
+              who: RB Solis (Foundry)
+              route: [dir_fix_on, right, right, dir_fix_off, turn_left]
+              wait: true
+          - '\pf[SOLIS,shocked]Dr. Solis: Magnificent—no, the voltage spike is off the chart! The Iron Plate core is resonating with the Dragon of Ideals!'
+          - move:
+              who: RB Arc 1
+              route:
+              - {opacity: 255}
+              wait: false
+          - move:
+              who: RB Arc 2
+              route:
+              - {opacity: 255}
+              wait: false
+          - {se: Anim/Thunder3}
+          - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+          - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+          - {wait: 5}
+          - move:
+              who: RB Arc 1
+              route:
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Arc 2
+              route:
+              - {opacity: 0}
+              wait: false
+          - {wait: 3}
+          - '\pf[SOLIS,panic]Dr. Solis: Someone ground that arc before it melts the entire Crucible housing—NOW!'
+        - if: Prismfall::Bosses.wild_battle(:ZEKROM_ENGINE)
+          then:
+          - {wait: 10}
+          - {se: Cries/ZEKROM}
+          - move:
+              who: RB Zekrom (Foundry)
+              route:
+              - turn_down
+              - wait 20
+              - jump: [0, 0]
+              - turn_up
+              wait: true
+          - {se: Anim/Thunder9}
+          - {script: 'pfm_flash(235, 245, 255, 14, 255) rescue nil'}
+          - {script: 'pfm_shake(8, 9, 30) rescue nil'}
+          - move:
+              who: RB Zekrom (Foundry)
+              route:
+              - {speed: 6}
+              - up
+              - up
+              - up
+              - up
+              - up
+              - up
+              - up
+              - up
+              - up
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: RB Crucible pylon W
+              route:
+              - step_anime_off
+              - graphic: [pf_concordance_pylon, 0, 8, 2]
+              wait: false
+          - move:
+              who: RB Crucible pylon E
+              route:
+              - step_anime_off
+              - graphic: [pf_concordance_pylon, 0, 8, 2]
+              wait: false
+          - {wait: 24}
+          - {script: 'pfm_flash(90, 160, 255, 10, 110) rescue nil'}
+          - {script: 'pbSEPlay("Anim/Thunder1", 45, 70) rescue nil'}
+          - {wait: 20}
+          - if: Prismfall::Tallies.ruin?
+            then:
+            - {se: Mining iron}
+            - {script: 'pfm_shake(3, 10, 8) rescue nil'}
+            - move:
+                who: RB Iron Plate
+                route:
+                - jump: [0, 0]
+                wait: true
+            - move:
+                who: player
+                route: [turn_down]
+                wait: true
+            - {wait: 24}
+            - {script: 'pbSEPlay("Anim/Fire1", 60, 100) rescue nil'}
+            - move:
+                who: RB Iron Plate
+                route:
+                - dir_fix_on
+                - down
+                - {opacity: 0}
+                wait: true
+            - {se: GUI storage put down}
+            - {wait: 14}
+            else:
+            - tone: [16, 26, 44, 44, 12]
+            - {se: Anim/Steam}
+            - {wait: 14}
+            - move:
+                who: RB Iron Plate
+                route: [turn_down]
+                wait: false
+            - move:
+                who: RB Solis (Foundry)
+                route:
+                - {speed: 4}
+                - down
+                - left
+                - left
+                - left
+                wait: true
+            - {se: Door close}
+            - move:
+                who: RB Iron Plate
+                route:
+                - {opacity: 0}
+                wait: true
+            - {wait: 6}
+            - '\pf[SOLIS,happy]Dr. Solis: Still warm! Oh, that''s lovely. Hold the lift! HOLD the lift!'
+            - move:
+                who: RB Solis (Foundry)
+                route:
+                - {speed: 5}
+                - right
+                - right
+                - right
+                - right
+                - right
+                - right
+                - right
+                - right
+                - right
+                - {opacity: 0}
+                wait: true
+            - {se: Door slide}
+            - {wait: 8}
+            - {se: Elevator end}
+            - tone: [0, 0, 0, 0, 30]
+            - {wait: 16}
+            - move:
+                who: RB Magnus (girder)
+                route:
+                - {opacity: 255}
+                - left
+                - left
+                - left
+                - left
+                - wait 6
+                - turn_up
+                - wait 16
+                - turn_left
+                wait: true
+            - move:
+                who: player
+                route: [turn_right]
+                wait: true
+            - '\pf[MAGNUS,deadpan]Magnus: Eleven tons of glass. I hung that skylight myself.'
+            - '\pf[MAGNUS,serious]Magnus: Gym''s open, when you''ve got your breath. I want to hit something.'
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
+          - {script: pbScrollMapToPlayer(0)}
+          - var: [RB_CH15_STEP, 3]
+          - tone: [0, 0, 0, 0, 18]
+          - {wait: 18}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 3]
+    through: true
+  story: reboot_ch15
+- type: event
+  name: RB Foundry floor 6
+  at: [25, 29]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[164] == 2
+      then:
+      - if: pf_chose?(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch15_tag_done)
+        then:
+        - {script: 'r = []
+
+            x, y = $game_player.x, $game_player.y
+
+            r += [PBMoveRoute::RIGHT] * [22 - x, 0].max + [PBMoveRoute::LEFT] * [x - 22, 0].max
+
+            x = 22
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+        - {waitmove: true}
+        - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+        - {wait: 4}
+        - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+        - {wait: 4}
+        - move:
+            who: RB Hollis (Foundry)
+            route:
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - right
+            - turn_down
+            wait: false
+        - move:
+            who: RB Magnus (Foundry)
+            route:
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - left
+            - turn_down
+            wait: true
+        - {se: Anim/metal}
+        - {script: 'pfm_shake(3, 10, 8) rescue nil'}
+        - move:
+            who: RB Shutter (Foundry)
+            route:
+            - {opacity: 255}
+            wait: true
+        - {wait: 10}
+        - '\pf[HOLLIS,serious]Commander Hollis: Orders from the Director, \PN. The Foundry Floor is sealed until Solis completes the Crucible test-fire.'
+        - '\pf[MAGNUS,serious]Magnus: Roman made his call, kid, and my foundries keep ten thousand Cogsworth families fed.'
+        - '\pf[MAGNUS,angry]Magnus: I won''t let some touring challenger wreck my grid on a hunch. Step off my steel—or prove you can break it!'
+        - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :LEADER_MAGNUS, "Magnus", 50)
+          then:
+          - {script: 'pfm_set(:rb_ch15_tag_done)'}
+          - {se: Anim/Crash}
+          - {script: 'pfm_shake(4, 9, 12) rescue nil'}
+          - move:
+              who: RB Shutter (Foundry)
+              route: [turn_up, wait 8]
+              wait: true
+          - move:
+              who: RB Hollis (Foundry)
+              route:
+              - turn_left
+              - left
+              - up
+              - left
+              - left
+              - left
+              - left
+              - left
+              - left
+              - left
+              - {opacity: 0}
+              wait: false
+          - {wait: 8}
+          - '\pf[MAGNUS,deadpan]Magnus: ...Hmph. Built like an anvil, aren''t you? Fine—go see what Solis actually bolted under my roof.'
+          - move:
+              who: RB Shutter (Foundry)
+              route:
+              - {opacity: 170}
+              - wait 2
+              - {opacity: 85}
+              - wait 2
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Magnus (Foundry)
+              route:
+              - right
+              - up
+              - right
+              - right
+              - right
+              - right
+              - right
+              - right
+              - {opacity: 0}
+              wait: false
+          - {wait: 10}
+      - if: '!(pf_chose?(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch15_tag_done))'
+        then:
+        - if: Prismfall::Tallies.ruin?
+          then:
+          - {script: 'r = []
+
+              x, y = $game_player.x, $game_player.y
+
+              r += [PBMoveRoute::RIGHT] * [22 - x, 0].max + [PBMoveRoute::LEFT] * [x - 22, 0].max
+
+              x = 22
+
+              r += [PBMoveRoute::DOWN] * [23 - y, 0].max + [PBMoveRoute::UP] * [y - 23, 0].max
+
+              y = 23
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+          - {waitmove: true}
+          - {se: Mining iron}
+          - {script: 'pfm_shake(2, 10, 6) rescue nil'}
+          - move:
+              who: RB Iron Plate
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 6}
+          - {se: Mining iron}
+          - {script: 'pfm_shake(3, 10, 8) rescue nil'}
+          - move:
+              who: RB Iron Plate
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 4}
+          - move:
+              who: RB Roman (Catwalk)
+              route:
+              - {opacity: 90}
+              - wait 2
+              - {opacity: 170}
+              - wait 2
+              - {opacity: 255}
+              - left
+              - left
+              - down
+              - turn_down
+              wait: false
+          - {script: 'pbScrollMapTo(20, 13, 5)'}
+          - {waitmove: true}
+          - {wait: 10}
+          - '\pf[ROMAN,serious]Roman: ...Look at what you turned into. Not a Champion—just a louder Orin.'
+          - '\pf[ROMAN,angry]Roman: Fine. I''m done waiting on miracles. Tell Reid and the others I''m meeting them in Underveil.'
+          - move:
+              who: RB Roman (Catwalk)
+              route:
+              - turn_up
+              - up
+              - right
+              - right
+              - up
+              - {opacity: 170}
+              - wait 2
+              - {opacity: 85}
+              - wait 2
+              - {opacity: 0}
+              wait: true
+          - {se: Door exit}
+          - {script: 'pbScrollMapTo(22, 23, 5)'}
+          - {wait: 4}
+          - {se: Mining iron}
+          - move:
+              who: RB Iron Plate
+              route:
+              - jump: [0, 0]
+              wait: true
+          else:
+          - {script: 'r = []
+
+              x, y = $game_player.x, $game_player.y
+
+              r += [PBMoveRoute::RIGHT] * [22 - x, 0].max + [PBMoveRoute::LEFT] * [x - 22, 0].max
+
+              x = 22
+
+              r += [PBMoveRoute::DOWN] * [25 - y, 0].max + [PBMoveRoute::UP] * [y - 25, 0].max
+
+              y = 25
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+          - {waitmove: true}
+          - {script: 'pbScrollMapTo(22, 23, 4)'}
+          - {wait: 6}
+          - {se: Switch}
+          - move:
+              who: RB Solis (Foundry)
+              route: [turn_down, wait 6, turn_left]
+              wait: true
+          - {wait: 6}
+        - {se: Thunder1}
+        - {wait: 12}
+        - move:
+            who: RB Crucible pylon W
+            route: [turn_left, step_anime_on]
+            wait: false
+        - move:
+            who: RB Crucible pylon E
+            route: [turn_left, step_anime_on]
+            wait: false
+        - move:
+            who: RB Arc 1
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 2
+            route:
+            - {opacity: 255}
+            wait: false
+        - {se: Anim/Thunder3}
+        - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+        - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Arc 1
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 2
+            route:
+            - {opacity: 0}
+            wait: false
+        - {wait: 3}
+        - move:
+            who: RB Arc 3
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 4
+            route:
+            - {opacity: 255}
+            wait: false
+        - {se: Anim/Thunder3}
+        - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+        - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Arc 3
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 4
+            route:
+            - {opacity: 0}
+            wait: false
+        - {wait: 3}
+        - move:
+            who: RB Iron Plate
+            route: [turn_left]
+            wait: false
+        - move:
+            who: RB Arc 5
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 6
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 1
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 2
+            route:
+            - {opacity: 255}
+            wait: false
+        - {se: Anim/Thunder3}
+        - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+        - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Arc 5
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 6
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 1
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 2
+            route:
+            - {opacity: 0}
+            wait: false
+        - {wait: 3}
+        - {se: Anim/metal}
+        - if: Prismfall::Tallies.ruin?
+          then:
+          - move:
+              who: RB Iron Plate
+              route:
+              - jump: [0, 0]
+              wait: true
+          else:
+          - move:
+              who: RB Iron Plate
+              route:
+              - dir_fix_on
+              - jump: [0, 1]
+              - dir_fix_off
+              wait: true
+        - move:
+            who: RB Arc 3
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 4
+            route:
+            - {opacity: 255}
+            wait: false
+        - {se: Anim/Thunder3}
+        - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+        - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Arc 3
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 4
+            route:
+            - {opacity: 0}
+            wait: false
+        - {wait: 3}
+        - {script: 'pfm_shadow_pass(30, 110) rescue nil'}
+        - {se: Glass Shatter Burst}
+        - {se: Anim/Ice8}
+        - {script: 'pfm_flash(235, 245, 255, 12, 255) rescue nil'}
+        - move:
+            who: RB Skylight glass 1
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Skylight glass 2
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Skylight glass 3
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Skylight glass 4
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Skylight glass 5
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Zekrom (Foundry)
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: true
+        - {se: Mining collapse}
+        - {script: 'pfm_shake(8, 9, 26) rescue nil'}
+        - {script: 'pfm_flash(90, 160, 255, 12, 190) rescue nil'}
+        - {wait: 6}
+        - {se: Cries/ZEKROM}
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch15_zekrom", 2.6)'}
+        - move:
+            who: RB Zekrom (Foundry)
+            route: [step_anime_on]
+            wait: false
+        - {script: 'Prismfall::StageTableau.hide'}
+        - if: '!Prismfall::Tallies.ruin?'
+          then:
+          - move:
+              who: RB Solis (Foundry)
+              route: [dir_fix_on, right, right, dir_fix_off, turn_left]
+              wait: true
+          - '\pf[SOLIS,shocked]Dr. Solis: Magnificent—no, the voltage spike is off the chart! The Iron Plate core is resonating with the Dragon of Ideals!'
+          - move:
+              who: RB Arc 1
+              route:
+              - {opacity: 255}
+              wait: false
+          - move:
+              who: RB Arc 2
+              route:
+              - {opacity: 255}
+              wait: false
+          - {se: Anim/Thunder3}
+          - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+          - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+          - {wait: 5}
+          - move:
+              who: RB Arc 1
+              route:
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Arc 2
+              route:
+              - {opacity: 0}
+              wait: false
+          - {wait: 3}
+          - '\pf[SOLIS,panic]Dr. Solis: Someone ground that arc before it melts the entire Crucible housing—NOW!'
+        - if: Prismfall::Bosses.wild_battle(:ZEKROM_ENGINE)
+          then:
+          - {wait: 10}
+          - {se: Cries/ZEKROM}
+          - move:
+              who: RB Zekrom (Foundry)
+              route:
+              - turn_down
+              - wait 20
+              - jump: [0, 0]
+              - turn_up
+              wait: true
+          - {se: Anim/Thunder9}
+          - {script: 'pfm_flash(235, 245, 255, 14, 255) rescue nil'}
+          - {script: 'pfm_shake(8, 9, 30) rescue nil'}
+          - move:
+              who: RB Zekrom (Foundry)
+              route:
+              - {speed: 6}
+              - up
+              - up
+              - up
+              - up
+              - up
+              - up
+              - up
+              - up
+              - up
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: RB Crucible pylon W
+              route:
+              - step_anime_off
+              - graphic: [pf_concordance_pylon, 0, 8, 2]
+              wait: false
+          - move:
+              who: RB Crucible pylon E
+              route:
+              - step_anime_off
+              - graphic: [pf_concordance_pylon, 0, 8, 2]
+              wait: false
+          - {wait: 24}
+          - {script: 'pfm_flash(90, 160, 255, 10, 110) rescue nil'}
+          - {script: 'pbSEPlay("Anim/Thunder1", 45, 70) rescue nil'}
+          - {wait: 20}
+          - if: Prismfall::Tallies.ruin?
+            then:
+            - {se: Mining iron}
+            - {script: 'pfm_shake(3, 10, 8) rescue nil'}
+            - move:
+                who: RB Iron Plate
+                route:
+                - jump: [0, 0]
+                wait: true
+            - move:
+                who: player
+                route: [turn_down]
+                wait: true
+            - {wait: 24}
+            - {script: 'pbSEPlay("Anim/Fire1", 60, 100) rescue nil'}
+            - move:
+                who: RB Iron Plate
+                route:
+                - dir_fix_on
+                - down
+                - {opacity: 0}
+                wait: true
+            - {se: GUI storage put down}
+            - {wait: 14}
+            else:
+            - tone: [16, 26, 44, 44, 12]
+            - {se: Anim/Steam}
+            - {wait: 14}
+            - move:
+                who: RB Iron Plate
+                route: [turn_down]
+                wait: false
+            - move:
+                who: RB Solis (Foundry)
+                route:
+                - {speed: 4}
+                - down
+                - left
+                - left
+                - left
+                wait: true
+            - {se: Door close}
+            - move:
+                who: RB Iron Plate
+                route:
+                - {opacity: 0}
+                wait: true
+            - {wait: 6}
+            - '\pf[SOLIS,happy]Dr. Solis: Still warm! Oh, that''s lovely. Hold the lift! HOLD the lift!'
+            - move:
+                who: RB Solis (Foundry)
+                route:
+                - {speed: 5}
+                - right
+                - right
+                - right
+                - right
+                - right
+                - right
+                - right
+                - right
+                - right
+                - {opacity: 0}
+                wait: true
+            - {se: Door slide}
+            - {wait: 8}
+            - {se: Elevator end}
+            - tone: [0, 0, 0, 0, 30]
+            - {wait: 16}
+            - move:
+                who: RB Magnus (girder)
+                route:
+                - {opacity: 255}
+                - left
+                - left
+                - left
+                - left
+                - wait 6
+                - turn_up
+                - wait 16
+                - turn_left
+                wait: true
+            - move:
+                who: player
+                route: [turn_right]
+                wait: true
+            - '\pf[MAGNUS,deadpan]Magnus: Eleven tons of glass. I hung that skylight myself.'
+            - '\pf[MAGNUS,serious]Magnus: Gym''s open, when you''ve got your breath. I want to hit something.'
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
+          - {script: pbScrollMapToPlayer(0)}
+          - var: [RB_CH15_STEP, 3]
+          - tone: [0, 0, 0, 0, 18]
+          - {wait: 18}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 3]
+    through: true
+  story: reboot_ch15
+- type: event
+  name: RB Foundry floor 7
+  at: [26, 29]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[164] == 2
+      then:
+      - if: pf_chose?(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch15_tag_done)
+        then:
+        - {script: 'r = []
+
+            x, y = $game_player.x, $game_player.y
+
+            r += [PBMoveRoute::RIGHT] * [22 - x, 0].max + [PBMoveRoute::LEFT] * [x - 22, 0].max
+
+            x = 22
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+        - {waitmove: true}
+        - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+        - {wait: 4}
+        - {script: 'pbSEPlay("Anim/Knock", 40, 70) rescue nil'}
+        - {wait: 4}
+        - move:
+            who: RB Hollis (Foundry)
+            route:
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - right
+            - turn_down
+            wait: false
+        - move:
+            who: RB Magnus (Foundry)
+            route:
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - left
+            - turn_down
+            wait: true
+        - {se: Anim/metal}
+        - {script: 'pfm_shake(3, 10, 8) rescue nil'}
+        - move:
+            who: RB Shutter (Foundry)
+            route:
+            - {opacity: 255}
+            wait: true
+        - {wait: 10}
+        - '\pf[HOLLIS,serious]Commander Hollis: Orders from the Director, \PN. The Foundry Floor is sealed until Solis completes the Crucible test-fire.'
+        - '\pf[MAGNUS,serious]Magnus: Roman made his call, kid, and my foundries keep ten thousand Cogsworth families fed.'
+        - '\pf[MAGNUS,angry]Magnus: I won''t let some touring challenger wreck my grid on a hunch. Step off my steel—or prove you can break it!'
+        - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :LEADER_MAGNUS, "Magnus", 50)
+          then:
+          - {script: 'pfm_set(:rb_ch15_tag_done)'}
+          - {se: Anim/Crash}
+          - {script: 'pfm_shake(4, 9, 12) rescue nil'}
+          - move:
+              who: RB Shutter (Foundry)
+              route: [turn_up, wait 8]
+              wait: true
+          - move:
+              who: RB Hollis (Foundry)
+              route:
+              - turn_left
+              - left
+              - up
+              - left
+              - left
+              - left
+              - left
+              - left
+              - left
+              - left
+              - {opacity: 0}
+              wait: false
+          - {wait: 8}
+          - '\pf[MAGNUS,deadpan]Magnus: ...Hmph. Built like an anvil, aren''t you? Fine—go see what Solis actually bolted under my roof.'
+          - move:
+              who: RB Shutter (Foundry)
+              route:
+              - {opacity: 170}
+              - wait 2
+              - {opacity: 85}
+              - wait 2
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Magnus (Foundry)
+              route:
+              - right
+              - up
+              - right
+              - right
+              - right
+              - right
+              - right
+              - right
+              - {opacity: 0}
+              wait: false
+          - {wait: 10}
+      - if: '!(pf_chose?(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch15_tag_done))'
+        then:
+        - if: Prismfall::Tallies.ruin?
+          then:
+          - {script: 'r = []
+
+              x, y = $game_player.x, $game_player.y
+
+              r += [PBMoveRoute::RIGHT] * [22 - x, 0].max + [PBMoveRoute::LEFT] * [x - 22, 0].max
+
+              x = 22
+
+              r += [PBMoveRoute::DOWN] * [23 - y, 0].max + [PBMoveRoute::UP] * [y - 23, 0].max
+
+              y = 23
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+          - {waitmove: true}
+          - {se: Mining iron}
+          - {script: 'pfm_shake(2, 10, 6) rescue nil'}
+          - move:
+              who: RB Iron Plate
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 6}
+          - {se: Mining iron}
+          - {script: 'pfm_shake(3, 10, 8) rescue nil'}
+          - move:
+              who: RB Iron Plate
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 4}
+          - move:
+              who: RB Roman (Catwalk)
+              route:
+              - {opacity: 90}
+              - wait 2
+              - {opacity: 170}
+              - wait 2
+              - {opacity: 255}
+              - left
+              - left
+              - down
+              - turn_down
+              wait: false
+          - {script: 'pbScrollMapTo(20, 13, 5)'}
+          - {waitmove: true}
+          - {wait: 10}
+          - '\pf[ROMAN,serious]Roman: ...Look at what you turned into. Not a Champion—just a louder Orin.'
+          - '\pf[ROMAN,angry]Roman: Fine. I''m done waiting on miracles. Tell Reid and the others I''m meeting them in Underveil.'
+          - move:
+              who: RB Roman (Catwalk)
+              route:
+              - turn_up
+              - up
+              - right
+              - right
+              - up
+              - {opacity: 170}
+              - wait 2
+              - {opacity: 85}
+              - wait 2
+              - {opacity: 0}
+              wait: true
+          - {se: Door exit}
+          - {script: 'pbScrollMapTo(22, 23, 5)'}
+          - {wait: 4}
+          - {se: Mining iron}
+          - move:
+              who: RB Iron Plate
+              route:
+              - jump: [0, 0]
+              wait: true
+          else:
+          - {script: 'r = []
+
+              x, y = $game_player.x, $game_player.y
+
+              r += [PBMoveRoute::RIGHT] * [22 - x, 0].max + [PBMoveRoute::LEFT] * [x - 22, 0].max
+
+              x = 22
+
+              r += [PBMoveRoute::DOWN] * [25 - y, 0].max + [PBMoveRoute::UP] * [y - 25, 0].max
+
+              y = 25
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP], true)'}
+          - {waitmove: true}
+          - {script: 'pbScrollMapTo(22, 23, 4)'}
+          - {wait: 6}
+          - {se: Switch}
+          - move:
+              who: RB Solis (Foundry)
+              route: [turn_down, wait 6, turn_left]
+              wait: true
+          - {wait: 6}
+        - {se: Thunder1}
+        - {wait: 12}
+        - move:
+            who: RB Crucible pylon W
+            route: [turn_left, step_anime_on]
+            wait: false
+        - move:
+            who: RB Crucible pylon E
+            route: [turn_left, step_anime_on]
+            wait: false
+        - move:
+            who: RB Arc 1
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 2
+            route:
+            - {opacity: 255}
+            wait: false
+        - {se: Anim/Thunder3}
+        - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+        - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Arc 1
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 2
+            route:
+            - {opacity: 0}
+            wait: false
+        - {wait: 3}
+        - move:
+            who: RB Arc 3
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 4
+            route:
+            - {opacity: 255}
+            wait: false
+        - {se: Anim/Thunder3}
+        - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+        - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Arc 3
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 4
+            route:
+            - {opacity: 0}
+            wait: false
+        - {wait: 3}
+        - move:
+            who: RB Iron Plate
+            route: [turn_left]
+            wait: false
+        - move:
+            who: RB Arc 5
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 6
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 1
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 2
+            route:
+            - {opacity: 255}
+            wait: false
+        - {se: Anim/Thunder3}
+        - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+        - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Arc 5
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 6
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 1
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 2
+            route:
+            - {opacity: 0}
+            wait: false
+        - {wait: 3}
+        - {se: Anim/metal}
+        - if: Prismfall::Tallies.ruin?
+          then:
+          - move:
+              who: RB Iron Plate
+              route:
+              - jump: [0, 0]
+              wait: true
+          else:
+          - move:
+              who: RB Iron Plate
+              route:
+              - dir_fix_on
+              - jump: [0, 1]
+              - dir_fix_off
+              wait: true
+        - move:
+            who: RB Arc 3
+            route:
+            - {opacity: 255}
+            wait: false
+        - move:
+            who: RB Arc 4
+            route:
+            - {opacity: 255}
+            wait: false
+        - {se: Anim/Thunder3}
+        - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+        - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+        - {wait: 5}
+        - move:
+            who: RB Arc 3
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Arc 4
+            route:
+            - {opacity: 0}
+            wait: false
+        - {wait: 3}
+        - {script: 'pfm_shadow_pass(30, 110) rescue nil'}
+        - {se: Glass Shatter Burst}
+        - {se: Anim/Ice8}
+        - {script: 'pfm_flash(235, 245, 255, 12, 255) rescue nil'}
+        - move:
+            who: RB Skylight glass 1
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Skylight glass 2
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Skylight glass 3
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Skylight glass 4
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Skylight glass 5
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: false
+        - move:
+            who: RB Zekrom (Foundry)
+            route:
+            - {speed: 6}
+            - {opacity: 255}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            wait: true
+        - {se: Mining collapse}
+        - {script: 'pfm_shake(8, 9, 26) rescue nil'}
+        - {script: 'pfm_flash(90, 160, 255, 12, 190) rescue nil'}
+        - {wait: 6}
+        - {se: Cries/ZEKROM}
+        - {script: 'Prismfall::StageTableau.show("pf_stage_ch15_zekrom", 2.6)'}
+        - move:
+            who: RB Zekrom (Foundry)
+            route: [step_anime_on]
+            wait: false
+        - {script: 'Prismfall::StageTableau.hide'}
+        - if: '!Prismfall::Tallies.ruin?'
+          then:
+          - move:
+              who: RB Solis (Foundry)
+              route: [dir_fix_on, right, right, dir_fix_off, turn_left]
+              wait: true
+          - '\pf[SOLIS,shocked]Dr. Solis: Magnificent—no, the voltage spike is off the chart! The Iron Plate core is resonating with the Dragon of Ideals!'
+          - move:
+              who: RB Arc 1
+              route:
+              - {opacity: 255}
+              wait: false
+          - move:
+              who: RB Arc 2
+              route:
+              - {opacity: 255}
+              wait: false
+          - {se: Anim/Thunder3}
+          - {script: 'pfm_flash(90, 160, 255, 7, 150) rescue nil'}
+          - {script: 'pfm_shake(4, 10, 9) rescue nil'}
+          - {wait: 5}
+          - move:
+              who: RB Arc 1
+              route:
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Arc 2
+              route:
+              - {opacity: 0}
+              wait: false
+          - {wait: 3}
+          - '\pf[SOLIS,panic]Dr. Solis: Someone ground that arc before it melts the entire Crucible housing—NOW!'
+        - if: Prismfall::Bosses.wild_battle(:ZEKROM_ENGINE)
+          then:
+          - {wait: 10}
+          - {se: Cries/ZEKROM}
+          - move:
+              who: RB Zekrom (Foundry)
+              route:
+              - turn_down
+              - wait 20
+              - jump: [0, 0]
+              - turn_up
+              wait: true
+          - {se: Anim/Thunder9}
+          - {script: 'pfm_flash(235, 245, 255, 14, 255) rescue nil'}
+          - {script: 'pfm_shake(8, 9, 30) rescue nil'}
+          - move:
+              who: RB Zekrom (Foundry)
+              route:
+              - {speed: 6}
+              - up
+              - up
+              - up
+              - up
+              - up
+              - up
+              - up
+              - up
+              - up
+              - {opacity: 0}
+              wait: true
+          - move:
+              who: RB Crucible pylon W
+              route:
+              - step_anime_off
+              - graphic: [pf_concordance_pylon, 0, 8, 2]
+              wait: false
+          - move:
+              who: RB Crucible pylon E
+              route:
+              - step_anime_off
+              - graphic: [pf_concordance_pylon, 0, 8, 2]
+              wait: false
+          - {wait: 24}
+          - {script: 'pfm_flash(90, 160, 255, 10, 110) rescue nil'}
+          - {script: 'pbSEPlay("Anim/Thunder1", 45, 70) rescue nil'}
+          - {wait: 20}
+          - if: Prismfall::Tallies.ruin?
+            then:
+            - {se: Mining iron}
+            - {script: 'pfm_shake(3, 10, 8) rescue nil'}
+            - move:
+                who: RB Iron Plate
+                route:
+                - jump: [0, 0]
+                wait: true
+            - move:
+                who: player
+                route: [turn_down]
+                wait: true
+            - {wait: 24}
+            - {script: 'pbSEPlay("Anim/Fire1", 60, 100) rescue nil'}
+            - move:
+                who: RB Iron Plate
+                route:
+                - dir_fix_on
+                - down
+                - {opacity: 0}
+                wait: true
+            - {se: GUI storage put down}
+            - {wait: 14}
+            else:
+            - tone: [16, 26, 44, 44, 12]
+            - {se: Anim/Steam}
+            - {wait: 14}
+            - move:
+                who: RB Iron Plate
+                route: [turn_down]
+                wait: false
+            - move:
+                who: RB Solis (Foundry)
+                route:
+                - {speed: 4}
+                - down
+                - left
+                - left
+                - left
+                wait: true
+            - {se: Door close}
+            - move:
+                who: RB Iron Plate
+                route:
+                - {opacity: 0}
+                wait: true
+            - {wait: 6}
+            - '\pf[SOLIS,happy]Dr. Solis: Still warm! Oh, that''s lovely. Hold the lift! HOLD the lift!'
+            - move:
+                who: RB Solis (Foundry)
+                route:
+                - {speed: 5}
+                - right
+                - right
+                - right
+                - right
+                - right
+                - right
+                - right
+                - right
+                - right
+                - {opacity: 0}
+                wait: true
+            - {se: Door slide}
+            - {wait: 8}
+            - {se: Elevator end}
+            - tone: [0, 0, 0, 0, 30]
+            - {wait: 16}
+            - move:
+                who: RB Magnus (girder)
+                route:
+                - {opacity: 255}
+                - left
+                - left
+                - left
+                - left
+                - wait 6
+                - turn_up
+                - wait 16
+                - turn_left
+                wait: true
+            - move:
+                who: player
+                route: [turn_right]
+                wait: true
+            - '\pf[MAGNUS,deadpan]Magnus: Eleven tons of glass. I hung that skylight myself.'
+            - '\pf[MAGNUS,serious]Magnus: Gym''s open, when you''ve got your breath. I want to hit something.'
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
+          - {script: pbScrollMapToPlayer(0)}
+          - var: [RB_CH15_STEP, 3]
+          - tone: [0, 0, 0, 0, 18]
+          - {wait: 18}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH15_STEP, 3]
+    through: true
+  story: reboot_ch15
 raw: data/raw/403.npy

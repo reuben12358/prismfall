@@ -620,11 +620,12 @@ def underveil_gym():
     MA = 'RB Maren (Underveil Gym)'
     source = C16.underveil_gym()
     lit = "The Crucible. He's lighting it. He hasn't got all of them yet, and he's lighting it anyway!"
-    dark = [{'tone': [-130, -130, -110, 0, 10]}, SE('Anim/HyperBeam'), {'wait': 24}]
+    # all three nights look at the same sky (C16): it lights up here, and on the quiet night it doesn't
+    dark = C16.look_up() + C16.lit()
     held = dark + [
         P('BRANN', 'shocked', lit),
         IF("Prismfall::Tallies.turned_out?(:nadir)", [
-            SE('Door slide'), show(MA), {'wait': 12},
+            SE('Door slide'), show(MA), IF(C16.UP_FRONT, [MV(MA, ['up', 'up', 'up', 'turn_left'])], [MV(MA, ['down', 'down', 'down', 'down'])]), {'wait': 6},
             P('MAREN', 'neutral', "Sit down, big man. It won't catch."),
             N('Maren', "It wants feeding, that thing, and everything it eats goes up on barges. Every one between here and the top's got a chain through it. My lot, and some who aren't my lot. It'll starve.")]),
         IF("Prismfall::Tallies.turned_out?(:verdance)", [
@@ -635,11 +636,11 @@ def underveil_gym():
             SE('Phone'), {'wait': 10},
             N(GRAN, "It's Mila's gran. He sent up to Frostwick for our firewood."),
             N(GRAN, "So we've tipped it down the mountain and put the stoves out. It's perishing, so hurry up.")]),
-        {'tone': [0, 0, 0, 0, 24]}, {'wait': 24},
+        {'tone': [0, 0, 0, 0, 24]}, {'wait': 24}, *C16.burns_out(),
         P('BRANN', 'shocked', "...It's gone out."),
         P('BRANN', 'happy', "Nobody told them to do that. I didn't tell them to do that."),
         N('Brann', "That was you, \\PN. Not today. A good while back."),
-    ]
+    ] + C16.look_back()
     alone = dark + [
         P('BRANN', 'shocked', "The Crucible. He's lighting it. He's not even waiting for the Festival!"),
         P('BRANN', 'panic', "I asked Maren. I sent to Verdance, and Frostwick, and everybody else I could think of."),
@@ -651,10 +652,10 @@ def underveil_gym():
             if not (isinstance(c, dict) and c.get('if') == 'Prismfall::Tallies.ignition?'): continue
             over, on = c['then'], c['else']
             keep = [x for x in over if 'Too many Plates slipped through our hands' in str(x) or 'game_over' in str(x)]
-            sky = next(x for x in on if isinstance(x, str) and 'skyline stays dark' in x)
-            if len(keep) != 2: raise SystemExit("story_zzz_who_you_become: Brann's last line isn't there")
+            quiet = C16.quiet_night()                                    # nobody came, and nobody had to: the sky stays dark, and you see it
+            if len(keep) != 2 or on[:len(quiet)] != quiet: raise SystemExit("story_zzz_who_you_become: Brann's last line or the quiet night isn't there")
             fix.done += 1
-            return cmds[:i] + [dict(c, then=alone + keep, **{'else': [IF('Prismfall::Tallies.held_down?', held, [sky])] + [x for x in on if x is not sky]})] + cmds[i + 1:]
+            return cmds[:i] + [dict(c, then=alone + keep, **{'else': [IF('Prismfall::Tallies.held_down?', held, quiet)] + on[len(quiet):]})] + cmds[i + 1:]
         return cmds
     fix.done = 0
     edit(433, source, C16.TAG, fix, 'Underveil Gym')
