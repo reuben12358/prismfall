@@ -23,6 +23,9 @@
   (`story_zzz_who_you_become.py`, Core 085, 052, 086; `run_who_you_become.rb`, `back_button.py`). **(Gemini)** the lines and the throne's staging (REVIEW 36).
 - [x] **Chapters 13 to 18 staged** (2026-12-23): no narration boxes before Chapter 19, both routes. **(Gemini)** the lines, and what to draw (REVIEW 38). Chapters 19 and 20
   wait for the endings.
+- [x] **The Festival's web, and who came to watch** (Reuben, 2026-12-23; `design/FESTIVAL_WEB.md`; Core 082-084, 087): 29 people can enter, your story draws four; 19 more in the seats. Casual tuned
+  to the usual 80-90%. **(Gemini)** the lines, portraits for Kael and Yrsa, seats on 491 (REVIEW 39).
+- [x] **Acts I to III staged** (2026-12-23): 23 scenes, every line kept, filmed. Chapter 19 too. Boxes left: Chapter 20 (42), after the endings.
 - [x] **Every new-story scene played down every answer** (`tools/harness/run_every_scene.rb`, a check) and filmed (`rb_ch1/120_EveryScene.rb`).
 - [x] **Chapter 11's own decision:** Mila's broadcast (`:ch11_broadcast`). **(Gemini)** the lines (REVIEW 38).
 - [ ] **Chapters 3, 5 and 7 have no decision of their own,** only Vex's. They're Reid's, Solis's and Brann's chapters; they may not need one.

@@ -127,6 +127,8 @@ def deck():
 
 # ---- 100: Ferrow's Landing -------------------------------------------------------------------------------------------
 def ferrow():
+    from story_reboot_ch13 import TURN, extra
+    REI, MIN, LIL = 'RB Reid', 'RB Mina', 'RB Lillipup (pier)'
     arrival = [IF('%s == 1' % V, [SE('Cries/WINGULL'),
                                   N('Harbor Guide', "Welcome to Ferrow's Landing!"),
                                   N('Harbor Guide', "Heading up to Professor Larch's field station? Follow the east lane up the headland!"),
@@ -136,32 +138,39 @@ def ferrow():
              N('Lookout', "Hold up, rookie—you've got empty belt clips!"),
              N('Lookout', "Wild Pokémon on the Strand Road don't wait for introductions."),
              N('Lookout', 'Head up the east hill to Larch Research Station and pick your partner first.')]
-    pier = [N('Mina', "Reid! Look! Fresh belt clip—that's the ferry kid!"),
+    pier = [MV('player', ['turn_down']), MV(MIN, [{'jump': [0, 0]}, {'jump': [0, 0]}], wait=False), SE('Cries/LILLIPUP'), MV(LIL, ['through_on', {'speed': 5}, 'up 2', {'jump': [0, 0]}]),
+            N('Mina', "Reid! Look! Fresh belt clip—that's the ferry kid!"),
             MV('RB Reid', ['up', 'up']),
             P('REID', 'happy', "Hey! You made it off Edda's boat in one piece. I'm Reid—grown up two streets over.", 'exclaim', 'RB Reid'),
             N('Mina', "And I'm Mina. Tell them you're already going to win the Festival, Reid."),
+            TURN(REI, 'down'),
             P('REID', 'blush', 'Mina, come on—let them breathe first!'),
             N('Mina', 'You practiced your speech in the mirror for twenty minutes.'),
+            MV(MIN, [{'jump': [0, 0]}]), TURN(REI, 'up'),
             P('REID', 'happy', 'That was—look, ignore my sister. I just registered this morning too.'),
             N('Reid', "Got my partner Lillipup ready to roll, and I've been itching for a real first match."),
+            SE('Cries/LILLIPUP'), MV(LIL, [{'jump': [0, 0]}, 'turn_up']),
             P('REID', 'neutral', "What do you say, \\PN? One-on-one, right here on the boards before we hit the road?"),
             N('Mina', "Go easy on them, Reid! Their shoes aren't even scuffed yet!"),
             P('REID', 'happy', "Hey, nobody gets better if you pull your punches. Ready? Let's see what you've got!"),
             IF('setBattleRule("canLose"); TrainerBattle.start(:RIVAL_REID, "Reid", 1)',
                [P('REID', 'shocked', 'Whoa—okay! Did NOT see that coming!'),
                 P('REID', 'happy', "Ha! Nice work, \\PN! Lillipup, shake it off—you did great, buddy."),
+                MV(LIL, ['dir_fix_on', 'down', 'dir_fix_off']), MV(MIN, ['up', 'turn_right', {'jump': [0, 0]}]), TURN(REI, 'left'),
                 N('Mina', 'Wait, you lost?! You literally just told Mum you were undefeated!'),
                 P('REID', 'blush', 'I WAS undefeated! That was ten minutes ago!'),
                 P('REID', 'happy', "Seriously though—that felt awesome. If you're that sharp on day one, this circuit's gonna be fun.")],
-               [P('REID', 'happy', 'Yes! Nice finish, Lillipup!'),
+               [SE('Cries/LILLIPUP'), MV(LIL, [{'jump': [0, 0]}, {'jump': [0, 0]}]), P('REID', 'happy', 'Yes! Nice finish, Lillipup!'),
+                MV(MIN, ['up', 'turn_up', {'jump': [0, 0]}]),
                 N('Mina', "See?! Told you! Ferrow's finest, right here!"),
                 P('REID', 'neutral', "Hey, don't sweat it—you had me sweating half the fight."),
                 N('Reid', 'Here, let me patch your partner up quick so you\'re fresh for the Strand Road.'),
                 {'heal': True}]),
+            TURN(REI, 'up'),
             P('REID', 'happy', "I'm heading north through the Strand Road toward Saltmere—gonna catch a couple more partners on the way."),
             N('Mina', "Bring me back a Playhouse ticket stub! And don't forget to eat real food!"),
             P('REID', 'happy', "Yeah, yeah, boss. See you in Saltmere, \\PN—don't fall behind!"),
-            MV('RB Reid', ['through_on', 'up', 'up', 'up', 'up', 'up', 'up']),
+            MV(LIL, ['through_on', 'wait 6', {'speed': 5}, 'up 8', {'opacity': 0}], wait=False), MV(REI, ['through_on', {'speed': 4}, 'up 8', {'opacity': 0}], wait=False), MV('player', ['wait 6', 'turn_up']), MV(MIN, [{'jump': [0, 0]}, 'wait 2', {'jump': [0, 0]}]), {'waitmove': True},
             SETV(4)]
     porch = [N('Net-Mender', '...Afternoon.'),
              N('Net-Mender', "Careful of the hooks by the rail. Tide brings in half the bay's driftwood.")]
@@ -186,6 +195,7 @@ def ferrow():
                ev('RB Mina', (33, 50), page([]),
                   page([N('Mina', "Reid's going to win the whole Festival. He practised the speech.")], 'MINA', 'up', cond=AT(3)),  # filler
                   page([N('Mina', "Bring me back a Playhouse ticket stub too!")], 'MINA', 'up', cond=AT(4)))]       # filler
+            + [extra(LIL[3:], (35, 50), 'Followers/LILLIPUP', 'up', AT(3), AT(4), hidden=False, step=True)]
             + strips('RB Pier steps', [(33, 47), (34, 47), (35, 47)], AT(3), [IF('%s == 3' % V, pier)])
             + [ev('RB Net-mender', (2, 32), page(porch, 'NPC 10', 'left')),
                ev('RB Closed case', (2, 33), page(case))]   # on the porch rail: a solid tile, used from beside it

@@ -2043,6 +2043,25 @@ events:
   - commands:
     - if: $game_variables[150] == 3
       then:
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
+      - move:
+          who: RB Mina
+          route:
+          - jump: [0, 0]
+          - jump: [0, 0]
+          wait: false
+      - {se: Cries/LILLIPUP}
+      - move:
+          who: RB Lillipup (pier)
+          route:
+          - through_on
+          - {speed: 5}
+          - up 2
+          - jump: [0, 0]
+          wait: true
       - 'Mina: Reid! Look! Fresh belt clip—that''s the ferry kid!'
       - move:
           who: RB Reid
@@ -2050,30 +2069,111 @@ events:
           wait: true
       - '\pf[REID,happy,exclaim,RB Reid]Reid: Hey! You made it off Edda''s boat in one piece. I''m Reid—grown up two streets over.'
       - 'Mina: And I''m Mina. Tell them you''re already going to win the Festival, Reid.'
+      - move:
+          who: RB Reid
+          route: [turn_down]
+          wait: true
       - '\pf[REID,blush]Reid: Mina, come on—let them breathe first!'
       - 'Mina: You practiced your speech in the mirror for twenty minutes.'
+      - move:
+          who: RB Mina
+          route:
+          - jump: [0, 0]
+          wait: true
+      - move:
+          who: RB Reid
+          route: [turn_up]
+          wait: true
       - '\pf[REID,happy]Reid: That was—look, ignore my sister. I just registered this morning too.'
       - 'Reid: Got my partner Lillipup ready to roll, and I''ve been itching for a real first match.'
+      - {se: Cries/LILLIPUP}
+      - move:
+          who: RB Lillipup (pier)
+          route:
+          - jump: [0, 0]
+          - turn_up
+          wait: true
       - '\pf[REID,neutral]Reid: What do you say, \PN? One-on-one, right here on the boards before we hit the road?'
       - 'Mina: Go easy on them, Reid! Their shoes aren''t even scuffed yet!'
       - '\pf[REID,happy]Reid: Hey, nobody gets better if you pull your punches. Ready? Let''s see what you''ve got!'
       - if: setBattleRule("canLose"); TrainerBattle.start(:RIVAL_REID, "Reid", 1)
-        then: ['\pf[REID,shocked]Reid: Whoa—okay! Did NOT see that coming!', '\pf[REID,happy]Reid: Ha! Nice work, \PN! Lillipup, shake it off—you did great, buddy.',
-          'Mina: Wait, you lost?! You literally just told Mum you were undefeated!', '\pf[REID,blush]Reid: I WAS undefeated! That was ten minutes ago!', '\pf[REID,happy]Reid:
-            Seriously though—that felt awesome. If you''re that sharp on day one, this circuit''s gonna be fun.']
+        then:
+        - '\pf[REID,shocked]Reid: Whoa—okay! Did NOT see that coming!'
+        - '\pf[REID,happy]Reid: Ha! Nice work, \PN! Lillipup, shake it off—you did great, buddy.'
+        - move:
+            who: RB Lillipup (pier)
+            route: [dir_fix_on, down, dir_fix_off]
+            wait: true
+        - move:
+            who: RB Mina
+            route:
+            - up
+            - turn_right
+            - jump: [0, 0]
+            wait: true
+        - move:
+            who: RB Reid
+            route: [turn_left]
+            wait: true
+        - 'Mina: Wait, you lost?! You literally just told Mum you were undefeated!'
+        - '\pf[REID,blush]Reid: I WAS undefeated! That was ten minutes ago!'
+        - '\pf[REID,happy]Reid: Seriously though—that felt awesome. If you''re that sharp on day one, this circuit''s gonna be fun.'
         else:
+        - {se: Cries/LILLIPUP}
+        - move:
+            who: RB Lillipup (pier)
+            route:
+            - jump: [0, 0]
+            - jump: [0, 0]
+            wait: true
         - '\pf[REID,happy]Reid: Yes! Nice finish, Lillipup!'
+        - move:
+            who: RB Mina
+            route:
+            - up
+            - turn_up
+            - jump: [0, 0]
+            wait: true
         - 'Mina: See?! Told you! Ferrow''s finest, right here!'
         - '\pf[REID,neutral]Reid: Hey, don''t sweat it—you had me sweating half the fight.'
         - 'Reid: Here, let me patch your partner up quick so you''re fresh for the Strand Road.'
         - {heal: true}
+      - move:
+          who: RB Reid
+          route: [turn_up]
+          wait: true
       - '\pf[REID,happy]Reid: I''m heading north through the Strand Road toward Saltmere—gonna catch a couple more partners on the way.'
       - 'Mina: Bring me back a Playhouse ticket stub! And don''t forget to eat real food!'
       - '\pf[REID,happy]Reid: Yeah, yeah, boss. See you in Saltmere, \PN—don''t fall behind!'
       - move:
+          who: RB Lillipup (pier)
+          route:
+          - through_on
+          - wait 6
+          - {speed: 5}
+          - up 8
+          - {opacity: 0}
+          wait: false
+      - move:
           who: RB Reid
-          route: [through_on, up, up, up, up, up, up]
+          route:
+          - through_on
+          - {speed: 4}
+          - up 8
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: player
+          route: [wait 6, turn_up]
           wait: true
+      - move:
+          who: RB Mina
+          route:
+          - jump: [0, 0]
+          - wait 2
+          - jump: [0, 0]
+          wait: true
+      - {waitmove: true}
       - var: [RB_CH1_STEP, 4]
     trigger: touch
     move: fixed
@@ -2092,6 +2192,25 @@ events:
   - commands:
     - if: $game_variables[150] == 3
       then:
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
+      - move:
+          who: RB Mina
+          route:
+          - jump: [0, 0]
+          - jump: [0, 0]
+          wait: false
+      - {se: Cries/LILLIPUP}
+      - move:
+          who: RB Lillipup (pier)
+          route:
+          - through_on
+          - {speed: 5}
+          - up 2
+          - jump: [0, 0]
+          wait: true
       - 'Mina: Reid! Look! Fresh belt clip—that''s the ferry kid!'
       - move:
           who: RB Reid
@@ -2099,30 +2218,111 @@ events:
           wait: true
       - '\pf[REID,happy,exclaim,RB Reid]Reid: Hey! You made it off Edda''s boat in one piece. I''m Reid—grown up two streets over.'
       - 'Mina: And I''m Mina. Tell them you''re already going to win the Festival, Reid.'
+      - move:
+          who: RB Reid
+          route: [turn_down]
+          wait: true
       - '\pf[REID,blush]Reid: Mina, come on—let them breathe first!'
       - 'Mina: You practiced your speech in the mirror for twenty minutes.'
+      - move:
+          who: RB Mina
+          route:
+          - jump: [0, 0]
+          wait: true
+      - move:
+          who: RB Reid
+          route: [turn_up]
+          wait: true
       - '\pf[REID,happy]Reid: That was—look, ignore my sister. I just registered this morning too.'
       - 'Reid: Got my partner Lillipup ready to roll, and I''ve been itching for a real first match.'
+      - {se: Cries/LILLIPUP}
+      - move:
+          who: RB Lillipup (pier)
+          route:
+          - jump: [0, 0]
+          - turn_up
+          wait: true
       - '\pf[REID,neutral]Reid: What do you say, \PN? One-on-one, right here on the boards before we hit the road?'
       - 'Mina: Go easy on them, Reid! Their shoes aren''t even scuffed yet!'
       - '\pf[REID,happy]Reid: Hey, nobody gets better if you pull your punches. Ready? Let''s see what you''ve got!'
       - if: setBattleRule("canLose"); TrainerBattle.start(:RIVAL_REID, "Reid", 1)
-        then: ['\pf[REID,shocked]Reid: Whoa—okay! Did NOT see that coming!', '\pf[REID,happy]Reid: Ha! Nice work, \PN! Lillipup, shake it off—you did great, buddy.',
-          'Mina: Wait, you lost?! You literally just told Mum you were undefeated!', '\pf[REID,blush]Reid: I WAS undefeated! That was ten minutes ago!', '\pf[REID,happy]Reid:
-            Seriously though—that felt awesome. If you''re that sharp on day one, this circuit''s gonna be fun.']
+        then:
+        - '\pf[REID,shocked]Reid: Whoa—okay! Did NOT see that coming!'
+        - '\pf[REID,happy]Reid: Ha! Nice work, \PN! Lillipup, shake it off—you did great, buddy.'
+        - move:
+            who: RB Lillipup (pier)
+            route: [dir_fix_on, down, dir_fix_off]
+            wait: true
+        - move:
+            who: RB Mina
+            route:
+            - up
+            - turn_right
+            - jump: [0, 0]
+            wait: true
+        - move:
+            who: RB Reid
+            route: [turn_left]
+            wait: true
+        - 'Mina: Wait, you lost?! You literally just told Mum you were undefeated!'
+        - '\pf[REID,blush]Reid: I WAS undefeated! That was ten minutes ago!'
+        - '\pf[REID,happy]Reid: Seriously though—that felt awesome. If you''re that sharp on day one, this circuit''s gonna be fun.'
         else:
+        - {se: Cries/LILLIPUP}
+        - move:
+            who: RB Lillipup (pier)
+            route:
+            - jump: [0, 0]
+            - jump: [0, 0]
+            wait: true
         - '\pf[REID,happy]Reid: Yes! Nice finish, Lillipup!'
+        - move:
+            who: RB Mina
+            route:
+            - up
+            - turn_up
+            - jump: [0, 0]
+            wait: true
         - 'Mina: See?! Told you! Ferrow''s finest, right here!'
         - '\pf[REID,neutral]Reid: Hey, don''t sweat it—you had me sweating half the fight.'
         - 'Reid: Here, let me patch your partner up quick so you''re fresh for the Strand Road.'
         - {heal: true}
+      - move:
+          who: RB Reid
+          route: [turn_up]
+          wait: true
       - '\pf[REID,happy]Reid: I''m heading north through the Strand Road toward Saltmere—gonna catch a couple more partners on the way.'
       - 'Mina: Bring me back a Playhouse ticket stub! And don''t forget to eat real food!'
       - '\pf[REID,happy]Reid: Yeah, yeah, boss. See you in Saltmere, \PN—don''t fall behind!'
       - move:
+          who: RB Lillipup (pier)
+          route:
+          - through_on
+          - wait 6
+          - {speed: 5}
+          - up 8
+          - {opacity: 0}
+          wait: false
+      - move:
           who: RB Reid
-          route: [through_on, up, up, up, up, up, up]
+          route:
+          - through_on
+          - {speed: 4}
+          - up 8
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: player
+          route: [wait 6, turn_up]
           wait: true
+      - move:
+          who: RB Mina
+          route:
+          - jump: [0, 0]
+          - wait 2
+          - jump: [0, 0]
+          wait: true
+      - {waitmove: true}
       - var: [RB_CH1_STEP, 4]
     trigger: touch
     move: fixed
@@ -2141,6 +2341,25 @@ events:
   - commands:
     - if: $game_variables[150] == 3
       then:
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
+      - move:
+          who: RB Mina
+          route:
+          - jump: [0, 0]
+          - jump: [0, 0]
+          wait: false
+      - {se: Cries/LILLIPUP}
+      - move:
+          who: RB Lillipup (pier)
+          route:
+          - through_on
+          - {speed: 5}
+          - up 2
+          - jump: [0, 0]
+          wait: true
       - 'Mina: Reid! Look! Fresh belt clip—that''s the ferry kid!'
       - move:
           who: RB Reid
@@ -2148,30 +2367,111 @@ events:
           wait: true
       - '\pf[REID,happy,exclaim,RB Reid]Reid: Hey! You made it off Edda''s boat in one piece. I''m Reid—grown up two streets over.'
       - 'Mina: And I''m Mina. Tell them you''re already going to win the Festival, Reid.'
+      - move:
+          who: RB Reid
+          route: [turn_down]
+          wait: true
       - '\pf[REID,blush]Reid: Mina, come on—let them breathe first!'
       - 'Mina: You practiced your speech in the mirror for twenty minutes.'
+      - move:
+          who: RB Mina
+          route:
+          - jump: [0, 0]
+          wait: true
+      - move:
+          who: RB Reid
+          route: [turn_up]
+          wait: true
       - '\pf[REID,happy]Reid: That was—look, ignore my sister. I just registered this morning too.'
       - 'Reid: Got my partner Lillipup ready to roll, and I''ve been itching for a real first match.'
+      - {se: Cries/LILLIPUP}
+      - move:
+          who: RB Lillipup (pier)
+          route:
+          - jump: [0, 0]
+          - turn_up
+          wait: true
       - '\pf[REID,neutral]Reid: What do you say, \PN? One-on-one, right here on the boards before we hit the road?'
       - 'Mina: Go easy on them, Reid! Their shoes aren''t even scuffed yet!'
       - '\pf[REID,happy]Reid: Hey, nobody gets better if you pull your punches. Ready? Let''s see what you''ve got!'
       - if: setBattleRule("canLose"); TrainerBattle.start(:RIVAL_REID, "Reid", 1)
-        then: ['\pf[REID,shocked]Reid: Whoa—okay! Did NOT see that coming!', '\pf[REID,happy]Reid: Ha! Nice work, \PN! Lillipup, shake it off—you did great, buddy.',
-          'Mina: Wait, you lost?! You literally just told Mum you were undefeated!', '\pf[REID,blush]Reid: I WAS undefeated! That was ten minutes ago!', '\pf[REID,happy]Reid:
-            Seriously though—that felt awesome. If you''re that sharp on day one, this circuit''s gonna be fun.']
+        then:
+        - '\pf[REID,shocked]Reid: Whoa—okay! Did NOT see that coming!'
+        - '\pf[REID,happy]Reid: Ha! Nice work, \PN! Lillipup, shake it off—you did great, buddy.'
+        - move:
+            who: RB Lillipup (pier)
+            route: [dir_fix_on, down, dir_fix_off]
+            wait: true
+        - move:
+            who: RB Mina
+            route:
+            - up
+            - turn_right
+            - jump: [0, 0]
+            wait: true
+        - move:
+            who: RB Reid
+            route: [turn_left]
+            wait: true
+        - 'Mina: Wait, you lost?! You literally just told Mum you were undefeated!'
+        - '\pf[REID,blush]Reid: I WAS undefeated! That was ten minutes ago!'
+        - '\pf[REID,happy]Reid: Seriously though—that felt awesome. If you''re that sharp on day one, this circuit''s gonna be fun.'
         else:
+        - {se: Cries/LILLIPUP}
+        - move:
+            who: RB Lillipup (pier)
+            route:
+            - jump: [0, 0]
+            - jump: [0, 0]
+            wait: true
         - '\pf[REID,happy]Reid: Yes! Nice finish, Lillipup!'
+        - move:
+            who: RB Mina
+            route:
+            - up
+            - turn_up
+            - jump: [0, 0]
+            wait: true
         - 'Mina: See?! Told you! Ferrow''s finest, right here!'
         - '\pf[REID,neutral]Reid: Hey, don''t sweat it—you had me sweating half the fight.'
         - 'Reid: Here, let me patch your partner up quick so you''re fresh for the Strand Road.'
         - {heal: true}
+      - move:
+          who: RB Reid
+          route: [turn_up]
+          wait: true
       - '\pf[REID,happy]Reid: I''m heading north through the Strand Road toward Saltmere—gonna catch a couple more partners on the way.'
       - 'Mina: Bring me back a Playhouse ticket stub! And don''t forget to eat real food!'
       - '\pf[REID,happy]Reid: Yeah, yeah, boss. See you in Saltmere, \PN—don''t fall behind!'
       - move:
+          who: RB Lillipup (pier)
+          route:
+          - through_on
+          - wait 6
+          - {speed: 5}
+          - up 8
+          - {opacity: 0}
+          wait: false
+      - move:
           who: RB Reid
-          route: [through_on, up, up, up, up, up, up]
+          route:
+          - through_on
+          - {speed: 4}
+          - up 8
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: player
+          route: [wait 6, turn_up]
           wait: true
+      - move:
+          who: RB Mina
+          route:
+          - jump: [0, 0]
+          - wait 2
+          - jump: [0, 0]
+          wait: true
+      - {waitmove: true}
       - var: [RB_CH1_STEP, 4]
     trigger: touch
     move: fixed
@@ -2363,3 +2663,24 @@ events:
     - {script: 'pf_glass(9, 6)'}
     graphic: {sprite: JUNO, dir: down}
   story: glass_horizon
+- type: event
+  name: RB Lillipup (pier)
+  at: [35, 50]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/LILLIPUP, dir: up}
+    cond:
+      var: [RB_CH1_STEP, 3]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH1_STEP, 4]
+  story: reboot_ch1

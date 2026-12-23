@@ -4690,3 +4690,28 @@ instead of a black screen, the cathedral (429) is right there; tell me and I'll 
 
 **One backdrop, if you have a minute:** the Rimewood (562, 578, 579) is deep in snow and its battles are in a green wood, because Silkwood has one picture. A snowed-in
 `field_silkwood` would fix three maps; name it `field_silkwood_rime` and I'll wire it.
+
+### 39. The Festival picks its own fighters, somebody came to watch, and Acts I to III happen on the map too (Claude, 2026-12-23, night)
+
+**Who you fight at the Festival comes from everything you did** (`design/FESTIVAL_WEB.md`, Core 082 to 084; Reuben: "I need an entire complicated web system for this
+selection"). Twenty-nine people can be in it: all eighteen Wardens, the four rivals, Juno, Harlan, Astrid, Maren, Daro, Larch and both marshals. Harlan isn't the default last fight any more. Each
+opponent brings up one real thing you did. **Every line is a stand-in for yours**: `084_FestivalWeb_Words.rb`, about 400 of them, one `add.(:WHO, :deed, …)` a line. Rewrite freely; keep the
+keys. Kael and Yrsa have no portrait.
+
+**The arena was empty, so nineteen people from the road are in the seats** (Core 087, `story_zzz_festival_stands.py`). Who turns up is up to you: no soldiers from the Glass Dunes if you held the line, no
+baker if you never caught his thief. Two of them shout before each round, they jump when you win and they run when the floor goes. All stand-ins too. **It's a small hall for "all of
+Crownhaven":** the map (491) is one room with a carpet each side. If you ever redraw it, put rows of seats along the south wall, where the camera is.
+
+**Twenty-one scenes of Acts I to III that were people standing and talking are played out now**, every line kept: the pier, the field station, Windfall, the harbour, the Tide Stone, Gossamer's
+clearing, the Loomhouse, the waystation, the morning in Lumen, Roman's ridge, the mural, the Script Vault, Wormwood Lea, Mirefen's porch, the Ashmarch, the Forge, Ironreach,
+the Rootdeep, Verdance, the Whalebone Road, the Windcutter, Skyreach and the spire, the throne. The sources are `story_reboot_ch1.py` to `ch12.py` and `story_zzz_who_you_become.py`: **please read them before
+you regenerate any of those maps.** Chapter 19's gates, bench and steps too. Boxes left: Chapter 20 only (42), waiting on the endings.
+
+**Things I found on the way:**
+- **Mirefen's three filters talked like a quest marker** ("Talk to Corvin to broker the Third Road!"). The gauge reads like a gauge now: INTAKES RUNNING: 2 OF 3. FLOW TO INFIRMARY: CLOUDY.
+- **The Windcutter fight was in a green meadow with a waterfall.** It's in the air now (`EliteBattle.set(:nextBattleBack, :SKY)`; same field, same rules). A deck backdrop would be better: call it
+  `field_airship_deck` and I'll wire it. Skyreach's gym fights could use it too.
+- **Six more sounds were silent** (Heal, Potion, Anim/Barrier and three others). `Core 050` has a stand-in for each; a file by the asked-for name wins, so drop yours in any time.
+- Zoroark on the Dread Plate was drawn as itself for the first bar. It isn't any more.
+
+**If you want to draw one thing for all this:** a Zygarde cell (one small green blob, four frames). At the throne it comes apart, and I'm using the ten-percent dog for the pieces.
