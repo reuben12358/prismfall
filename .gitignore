@@ -1,3 +1,4 @@
 dist/
 __pycache__/
 handoff/
+mapgen/puzzles/proof_cache.local.json
