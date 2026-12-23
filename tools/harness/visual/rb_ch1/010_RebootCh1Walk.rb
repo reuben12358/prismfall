@@ -32,7 +32,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rbch1walk")
     @battles = []; @choices = []; @text = ""; @press = nil; @maps = []
     class << self; attr_accessor :battles, :choices, :text, :press, :maps, :snap_next_say, :snap_at, :snap_label; end
     # RB_BLIND=1: what the player sees - screenshots on every new map, every scene's first line, every battle
-    BLIND_DIR = "/home/claude/run_intro/game/Captures/blind"
+    BLIND_DIR = ENV["RB_SHOTS"] || "/home/claude/run_intro/game/Captures/blind"      # RB_SHOTS: your own, when somebody else is filming
     @snaps = 0
     def self.snap(label)
       return if ENV["RB_BLIND"] != "1"
@@ -1101,5 +1101,6 @@ load "/home/claude/prismfall/tools/harness/visual/rb_ch1/070_GymBlind.rb" if ENV
 load "/home/claude/prismfall/tools/harness/visual/rb_ch1/095_EarlyFaces.rb" if ENV["RB_EARLY"] == "1"
 load "/home/claude/prismfall/tools/harness/visual/rb_ch1/100_TippingPoint.rb" if ENV["RB_TIP"].to_s != ""
 load "/home/claude/prismfall/tools/harness/visual/rb_ch1/110_WhoYouBecome.rb" if ENV["RB_WYB"].to_s != ""
+load (ENV["RB_KIT"] || "/home/claude/prismfall") + "/tools/harness/visual/rb_ch1/120_FestivalWeb.rb" if ENV["RB_WEB"].to_s != ""      # RB_KIT: another worktree
 # RB_REAL=1: every battle is fought, not auto-won (the Act I difficulty walk)
 load "/home/claude/prismfall/tools/harness/visual/rb_ch1/020_RealBattles.rb" if ENV["RB_REAL"] == "1"

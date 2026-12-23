@@ -73,6 +73,11 @@ def fights_in(text)
   if text =~ /Eighteen\.battle/   # Bosses 122: three Arceus teams, every Pokemon a boss
     Prismfall::Eighteen::TEAMS.each { |t| out << ["The Eighteen: #{t}", "trainer"]; SHIELD["The Eighteen: #{t}"] = bars_of(B.get(:ARCEUS_ASPECT)) >= 2 }
   end
+  text.scan(/FestivalWeb\.round\((\d)\)/) do |(n)|   # Core 082 picks who; Bosses 135 shields their ace, whoever it is
+    label = "Festival round #{n}"
+    out << [label, "trainer"]
+    SHIELD[label] = bars_of(B.get(n == "4" ? :FESTIVAL_FINAL : :FESTIVAL_ACE)) >= 2
+  end
   calls = []
   text.scan(/gym_battle\(\s*(?:(\d+)|pfm_gym\(\s*:(\w+)\s*\))/) do |n, type|
     g = n ? Prismfall.gym(n.to_i) : GYMS_BY_TYPE[type.to_sym]

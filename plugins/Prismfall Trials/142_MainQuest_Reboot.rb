@@ -172,10 +172,10 @@ module Prismfall
       },
       19 => {
         0 => ["The Eighteen Gates", "Meet Commander Hollis (or the Last Alliance on Ruin) beneath Coronation Road's Eighteen Gates."],
-        1 => ["Festival: Round of 16", "Step into Crownhaven's Temple-Arena Altar Stage for Opening Day (or face Harlan on the steps)."],
+        1 => ["Festival: Round of 16", "Step into Crownhaven's Temple-Arena Altar Stage for Opening Day."],      # on Ruin it's Harlan on the steps: reboot_objective
         2 => ["Festival: Quarterfinals", "Return to the Altar Stage for the Quarterfinals."],
         3 => ["Festival: Semifinals", "Step onto the Altar Stage for your Semifinal clash."],
-        4 => ["Festival: Grand Final", "Challenge Champion Harlan & Zygarde Complete for Velmora's crown!"],
+        4 => ["Festival: Grand Final", "One match left. Step onto the Altar Stage for Velmora's crown."],      # whoever the web left standing (Core 082)
         5 => ["The Crucible Awakens", "The Altar Stage is fracturing—face the Crucible climax!"]
       },
       20 => {

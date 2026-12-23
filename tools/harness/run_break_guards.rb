@@ -973,9 +973,21 @@ check("  THEN is fought with the party of that day, can be lost, and gives no Ex
         st[0][3]["field"] == :PRISM_ARENA && st[2][3]["field"] == :PRISM_ARENA && !st[1][3].key?("field") && st[0][3]["moneyGain"] == false,
       [st[1] && st[1][2], st[1] && st[1][3], st[0] && st[0][3], rm[:after]].inspect)
 spec491 = File.read(Dir[File.join(__dir__, "..", "..", "mapgen", "specs", "491_*.yaml")].first)
-rivals_ok = %i[RIVAL_REID RIVAL_ROMAN RIVAL_JUNO RIVAL_TESSA RIVAL_MILA].all? { |r| Prismfall::RivalMemory::RIVALS.include?(r) } &&
-            spec491.scan(/RivalMemory\.duel\(:RIVAL_(\w+)/).flatten.uniq.sort == %w[JUNO MILA REID ROMAN TESSA] &&
-            spec491 !~ /TrainerBattle\.start\(:RIVAL_\w+, "\w+", 95\)/
+rivals = %i[REID ROMAN JUNO TESSA MILA]
+rivals_ok = begin                                                     # since 2026-12-23 the web picks who (Core 082) and starts the match
+  duels = []
+  class << Prismfall::RivalMemory
+    alias __guard_duel duel
+    def duel(*args); $guard_duels << args; return true; end
+  end
+  $guard_duels = duels
+  rivals.each { |r| Prismfall::FestivalWeb.fight(r, 1) }
+  $game_temp.clear_battle_rules
+  duels == rivals.map { |r| Prismfall::FestivalWeb::PEOPLE[r][:trainer] } && duels.all? { |t, _n, v| Prismfall::RivalMemory::RIVALS.include?(t) && v == 95 } &&
+    (1..4).all? { |n| spec491.include?("FestivalWeb.round(#{n})") } && spec491 !~ /TrainerBattle\.start\(:RIVAL_\w+, "\w+", 95\)/
+ensure
+  class << Prismfall::RivalMemory; alias duel __guard_duel; end
+end
 check("  every rival's Festival match is fought this way (Reid, Roman, Juno, Tessa, Mila)", rivals_ok)
 mila = begin
   s195 = $game_switches[195]; v119 = $game_variables[119]; ff = $PokemonGlobal.pf_first_fights

@@ -309,11 +309,14 @@ events:
     move: fixed
   - commands:
     - if: '!Prismfall::Tallies.ruin?'
-      then: ['Narration: Champion Harlan sits on the lantern-lit bench, Zygarde''s small emerald form curled quietly at his boots.', '\pf[HARLAN,happy]Champion Harlan:
-          Opening Day tomorrow. Twelve years wearing this coat, one Opening Day in all of it, and I still can''t sleep the night before.', '\pf[HARLAN,neutral]Champion
-          Harlan: Remember backstage in Lumen, \PN? Three badges on your clip, ground humming under the city.', '\pf[HARLAN,happy]Champion Harlan: I hoped you''d
-          make it to this plaza. Didn''t expect you to bring half the continent''s hope with you.', '\pf[HARLAN,serious]Champion Harlan: Whatever happens when that
-          bell rings tomorrow—you already walked the road the right way.']
+      then:
+      - 'Narration: Champion Harlan sits on the lantern-lit bench, Zygarde''s small emerald form curled quietly at his boots.'
+      - '\pf[HARLAN,happy]Champion Harlan: Opening Day tomorrow. Twelve years wearing this coat, one Opening Day in all of it, and I still can''t sleep the night
+        before.'
+      - '\pf[HARLAN,neutral]Champion Harlan: Remember backstage in Lumen, \PN? Three badges on your clip, ground humming under the city.'
+      - '\pf[HARLAN,happy]Champion Harlan: I hoped you''d make it to this plaza. Didn''t expect you to bring half the continent''s hope with you.'
+      - {script: 'Prismfall::FestivalWeb.lines(Prismfall::FestivalWeb.harlan_says(:bench))'}
+      - '\pf[HARLAN,serious]Champion Harlan: Whatever happens when that bell rings tomorrow—you already walked the road the right way.'
       else:
       - if: Prismfall::Tallies.ruin? && $game_variables[168] == 1
         then:
