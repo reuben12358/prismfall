@@ -101,6 +101,42 @@ Two things in that table are worth a decision, and neither is changed:
   side maps (`tools/audit/exp_budget.py` reaches every gym at the cap by walking all of them); it is not on the road
   the story sends you down. Trainers on a map are Gemini's to place; it is in the review.
 
+## 2026-12-23: the same run with what the road hands out (run G), and what that gear is worth
+
+Run G (`RB_REAL=1 RB_KIT=1`, New Game to the ending on that day's build, 1,652 battles, 0 script errors) plays as run R does, and also picks up
+and uses every held item and TM on the road (`020_RealBattles.rb`): something on 109 maps, nearly all of it type boosters and berries, with five Expert
+Belts, four Assault Vests, one Leftovers, the Choice items and a Focus Sash near the end, and ten TMs.
+
+| Act | Ordinary trainers | Lost on the first try | Fights lost in all | Money, lowest | Money at the end |
+|---|---|---|---|---|---|
+| I | 97 | 2 (2%) | 19 | $800 | $27,635 |
+| II | 71 | 1 (1%) | 26 | $1,695 | $9,451 |
+| III | 71 | 15 (21%) | 58 | $990 | $14,361 |
+| IV | 26 | 4 (15%) | 42 | $579 | $6,389 |
+| V | 48 | 12 (25%) | 72 | $1,224 | $2,176 |
+
+**R and G can't be compared directly.** Four days lie between them, and the bosses and the trainers' thinking both got harder in those days (of the
+five legendaries only Giratina fell in run G; in R each fell on the second try). So the gear was measured on its own: `tools/harness/run_gear_compare.rb` takes
+the 365 trainers run G met, with the party it had walking in, and fights each again four times, same field, same seeds, in four ways.
+
+| First-try wins | Trainers | Nothing held, no TMs | The road's gear | + the four attacks that cover the most | + side maps, quests, shops |
+|---|---|---|---|---|---|
+| Act I | 97 | 99% | 99% | 98% | 99% |
+| Act II | 71 | 97% | 99% | 99% | 98% |
+| Act III | 71 | 75% | 75% | 80% | 76% |
+| Act IV | 26 | 83% | 79% | 94% | 92% |
+| Act V | 48 | 68% | 68% | 73% | 77% |
+| **All ordinary** | **313** | **87%** | **87%** | **90%** | **90%** |
+| **Named fights** | **52** | **5%** | **6%** | **5%** | **4%** |
+
+- **The road's gear is worth nothing you can measure**, and a full set of Leftovers and Life Orbs from the side maps is worth three points in a hundred.
+- **Nobody with a name falls to better equipment.** The three this party can beat (Reid twice, Juno once) it beats with nothing in its hands.
+- **What decides it is which six.** The trainers that still win are the ones that suit this party badly: Isenmar's ice against four Grass, Flying and Ground
+  types, Ashkaar's fire and dragons after that. The walker keeps the six with the highest base stats and never asks what comes next. A person does.
+- So the measure for a Warden stays a team built for the fight (`PRISM_PREPARED=1`, `PRISM_PLANNED=1`), and a walked run is the floor under it.
+
+Nothing was changed for this. The walls are meant to be walls.
+
 ## The road trainers, against the typical team
 
 The model player's party by Act V was Vanilluxe, Cryogonal, Pyroar, Florges, Ampharos, Venusaur: three Ice types

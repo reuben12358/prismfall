@@ -25,8 +25,9 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
   Vex, the five people they hurt, three friends who notice, the gate at the Veiled Throne). **(Gemini)** Chapters 12-16 rewritten
   so nobody knows, the crew, Tessa's, Mila's and Harlan's playable sections (REVIEW 31). Next, Claude, as scenes land: Vex's
   and Daro's Ruin fights, the crew beside you, guardians.
-- [ ] The model player has no held items and no TMs. A third kind of run that equips what the road hands out would
-  sit between this floor and the win-rate test's typical team.
+- [x] The model player takes and uses what the road hands out (2026-12-23, run G, New Game to the ending). The gear changes nothing: 87% with, 87%
+  without (`design/ACTS45_DIFFICULTY.md`). What decides a fight is which six Pokémon, so a team built for the fight stays the measure.
+- [x] **Chapter 6 couldn't be finished on foot:** the Bog Steps faced the wrong way, and so did the Signal Gates in Chapter 8. Turned (REVIEW 42).
 - [x] Cap Lock's chapters against the new story: 29 of 31 quests with a fight were right, two fixed (2026-12-23).
 - [ ] **(Claude)** Ilsa's PBS team has no Gardevoir, but the Ch13 script and the sakuga give her a Mega Gardevoir. Align only with Reuben's OK (her gym is balanced).
 - [ ] **(Gemini)** **Velmoran forms wave 2 art** (Reuben, 2026-12-13): the same asset set as v19 for BALTOY_1, CLAYDOL_1 (Ossaria, Rock/Ghost tomb idols), MURKROW_1, HONCHKROW_1 (Crownhaven, Steel/Dark gilt crows), KRICKETOT_1, KRICKETUNE_1 (Bug/Steel choir bells). Sketches and palettes in `design/VELMORA_FORMS.md`.
@@ -34,7 +35,7 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
 
 ## Gemini
 
-The newest notes are at the end of `gemini_recommends/REVIEW.md` (36 to 41).
+The newest notes are at the end of `gemini_recommends/REVIEW.md` (36 to 42).
 
 - [ ] 11. The hidden village is the hub town (Reuben 12-19: "kinda like treasure town from pmd"): systems built
   (Core 062/063, `design/HUB_TOWN.md`). **(Gemini)** its name, map off Gossamer Wood (524), people, ninja classes,

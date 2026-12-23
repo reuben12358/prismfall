@@ -135,9 +135,8 @@ The road's items don't move the Leaders for a player without a plan: the four Gy
 as in run R. The win-rate test (`design/KIT_WINRATES.md`) says the same: typical teams win as often with the game's
 items as with the assumed ones.
 
-**Since then the walk stops in Chapter 1.** The road rooms on 527 and 528 face the wrong way (REVIEW 22): the walk
-arrives at their shut gates from the east. `090_RoadRooms.rb` plays each room by its proof once its start can be
-walked to.
+**The whole game has been fought this way since** (2026-12-23, run G): `design/ACTS45_DIFFICULTY.md`, with a test of what the
+gear alone is worth. (The two road rooms that stopped the walk in Chapter 1 after this run were turned the same day.)
 
 ## Running it again
 
