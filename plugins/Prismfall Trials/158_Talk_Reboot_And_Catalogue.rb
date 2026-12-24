@@ -23,6 +23,24 @@ module Prismfall
       ] }
     end
 
+    # What somebody says who has a quest for you, but not yet. It used to read the quest's title out ("The Sand Crown — come
+    # back once you've earned a few more seals!"): now it's a person who hasn't got a job for you today.
+    IDLE_LINES = [
+      "Not today, thanks. Ask me again in a while.",
+      "Hm? Oh. No, nothing that wants a Trainer yet.",
+      "I might have something for you one of these days.",
+      "Busy just now. Come by again, though.",
+      "You've the look of somebody on the way somewhere. Go on. I'll still be here.",
+      "I'm still thinking it over. I'll ask you when I've made up my mind."
+    ].freeze
+
+    def self.idle_line(qid, giver)
+      who = giver.to_s
+      return "Nothing new here." if who.empty? || who =~ /petition|board|reflection|wardens/i
+      who = who.sub(/\A(?:the|an?)\s+/i, "")
+      return "#{who[0].upcase}#{who[1..-1]}: #{IDLE_LINES[qid.to_s.sum % IDLE_LINES.length]}"
+    end
+
     # Register a clean TALK key (:TRIAL_<QID>) for every live quest that has :offer / :resolve scenes
     # and isn't already routed by an existing TALK key (e.g. :AN_GIMMIGHOUL_COINS, :ABBESS).
     handled_qids = {}
@@ -55,7 +73,7 @@ module Prismfall
           [qid, "quest_active(:SELF)", :resolve],
           [qid, "quest_done(:SELF)", :after]
         ],
-        :idle => "#{q[:giver] || 'Townsfolk'}: #{q[:title]} — come back once you've earned a few more seals!"
+        :idle => idle_line(qid, q[:giver])
       }
     end
   end

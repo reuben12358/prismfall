@@ -132,7 +132,7 @@ end
 
 Prismfall::Trials.quest(:FAMILIAR_FACES, {
   :trial => :ELOWEN, :title => "Familiar Faces", :giver => "nobody, yet", :map => 100,
-  :where => "anywhere in Act I", :chapter => 1, :board => false, :hidden => true, :points => 3,
+  :where => "anywhere on the road", :chapter => 1, :board => false, :hidden => true, :points => 3,
   :tags => [:cameo],
   :summary => "People you passed on the road before you were anyone. Some of them remember you.",
   :reward => { :money => 10_000, :items => [[:ABILITYPATCH, 1]],

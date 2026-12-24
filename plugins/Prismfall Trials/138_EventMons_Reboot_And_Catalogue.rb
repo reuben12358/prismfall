@@ -114,10 +114,10 @@ pg_legend.call(:PG_KYUREM, :KYUREM, 98, :FROZEN_LAKE, "the Frostfang core", :PG_
 pg_legend.call(:PG_GIRATINA, :GIRATINA, 98, :INVERSE, "the Distortion Core (910)", :PG_GIRATINA,
                "Gravity tips sideways inside the Grave Glass — Giratina Origin uncoils across the last wound!",
                t3_bars, { :form => 1, :item => :GRISEOUSCORE })
-pg_legend.call(:PG_ZYGARDE, :ZYGARDE, 98, :PRISM_ARENA, "Valen's memorial (Crownhaven)", :PG_ZYGARDE,
-               "Green light pours from every corner of Velmora onto Valen's plinth — Zygarde Complete stands before you!",
+pg_legend.call(:PG_ZYGARDE, :ZYGARDE, 98, :PRISM_ARENA, "Harlan's plinth (Crownhaven)", :PG_ZYGARDE,
+               "Green light pours from every corner of Velmora onto Harlan's plinth — Zygarde Complete stands before you!",
                t3_bars, { :form => 2, :ability => :POWERCONSTRUCT })
-pg_legend.call(:PG_ARCEUS, :ARCEUS, 100, :PRISM_ARENA, "the Prism Arena, on the Ring where Valen held it", :PG_ARCEUS,
+pg_legend.call(:PG_ARCEUS, :ARCEUS, 100, :PRISM_ARENA, "the Prism Arena, on the Ring", :PG_ARCEUS,
                "Eighteen empty pylons ring out as one chord — Arceus descends onto the Prism Arena without a single chain!",
                { :CASUAL => 3, :STANDARD => 4, :HARD => 4, :default => 4 })
 

@@ -49210,7 +49210,7 @@ Pokemon = METAGROSS,87
     Nature = ADAMANT
     IV = 28
 #-------------------------------
-[MERIDIAN_AGENT_F,Vex,22]
+[MERIDIAN_AGENT_F,Locke,22]
 LoseText = Cradle bulkhead unlocked. Automated defense offline.
 Pokemon = PORYGONZ,87
     Moves = TRIATTACK,ICEBEAM,THUNDERBOLT,NASTYPLOT
@@ -50470,7 +50470,7 @@ Pokemon = METAGROSS,85
     Nature = ADAMANT
     IV = 10
 #-------------------------------
-[MERIDIAN_AGENT_F,Vex,122]
+[MERIDIAN_AGENT_F,Locke,122]
 LoseText = Cradle bulkhead unlocked. Automated defense offline.
 Pokemon = PORYGONZ,88
     Moves = TRIATTACK,ICEBEAM,THUNDERBOLT,NASTYPLOT
@@ -50488,7 +50488,7 @@ Pokemon = KLINKLANG,89
 # P3 Ruin Route — Seven Crowns, Zero Light (Altered Act IV & Act V Gauntlets)
 #===============================================================================
 #-------------------------------
-[MERIDIAN_AGENT_F,Vex,222]
+[MERIDIAN_AGENT_F,Locke,222]
 LoseText = Cradle bulkhead unlocked. Automated defense offline.
 Pokemon = PORYGONZ,85
     Moves = TRIATTACK,ICEBEAM,THUNDERBOLT,NASTYPLOT

@@ -176,7 +176,7 @@ events:
     - {script: "if (pf_trial_ready?(:OTTOLINE_LAST_RUNG) rescue false)\n  pf_trial_talk(:OTTOLINE_LAST_RUNG)\nelse\n  pbMessage(_INTL(\"Six-Fingers Ottoline: Six\
         \ fingers on the left, none of them idle. Welcome to the Last Rung.\"))\n  pbMessage(_INTL(\"Six-Fingers Ottoline: Chalk jobs for the Gutter Book are pinned\
         \ right beside me on the post. Don't waste my chalk if you can't hold a stance.\"))\n  pbMessage(_INTL(\"Six-Fingers Ottoline: Top shelf inside? Old Wardguard\
-        \ ring-stone. Owner comes in once a year to look at it. Not for sale yet — come back when your badge case sings loud enough.\"))\nend"}
+        \ ring-stone. Owner comes in once a year to look at it. Not for sale yet — come back when you've got enough badges to rattle.\"))\nend"}
   - commands: ['Six-Fingers Ottoline: Board''s shut, love. Nobody takes a chalk job with the whole Conclave voting over their heads.']
     trigger: action
     move: fixed
@@ -191,7 +191,7 @@ events:
     - {script: "if (pf_trial_ready?(:OTTOLINE_LAST_RUNG) rescue false)\n  pf_trial_talk(:OTTOLINE_LAST_RUNG)\nelse\n  pbMessage(_INTL(\"Six-Fingers Ottoline: Six\
         \ fingers on the left, none of them idle. Welcome to the Last Rung.\"))\n  pbMessage(_INTL(\"Six-Fingers Ottoline: Chalk jobs for the Gutter Book are pinned\
         \ right beside me on the post. Don't waste my chalk if you can't hold a stance.\"))\n  pbMessage(_INTL(\"Six-Fingers Ottoline: Top shelf inside? Old Wardguard\
-        \ ring-stone. Owner comes in once a year to look at it. Not for sale yet — come back when your badge case sings loud enough.\"))\nend"}
+        \ ring-stone. Owner comes in once a year to look at it. Not for sale yet — come back when you've got enough badges to rattle.\"))\nend"}
     cond:
       var: [CH9_STEP, 10]
     story: ch9

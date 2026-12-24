@@ -1573,7 +1573,7 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: 'pbMessage(_INTL("MIDSTAIR CLIFFSIDE WAYSTATION BOARD — Act IV Notices:"))
+    - {script: 'pbMessage(_INTL("MIDSTAIR CLIFFSIDE WAYSTATION BOARD. THIS WEEK:"))
 
         pbMessage(_INTL("1. HANGING STAIR: West catwalk rejoins the switchback descent to The Drownings."))
 

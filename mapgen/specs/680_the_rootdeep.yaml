@@ -1779,4 +1779,23 @@ events:
     cond:
       var: [RB_CH9_STEP, 1]
   story: reboot_ch9
+- type: event
+  name: Blown bulkhead (Black Site)
+  at: [41, 21]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - cond: {switch: 160}
+    graphic: {sprite: pf_oa_nadir, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - choices: [Climb through the blown bulkhead., Leave it.]
+      cancel: 2
+      branches:
+      - - {se: Door enter}
+        - transfer: {map: 699, x: 29, y: 49, dir: up}
+      - []
+  story: new_story_lines
 raw: data/raw/680.npy

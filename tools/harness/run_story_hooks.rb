@@ -381,7 +381,8 @@ check("Larch's first post-game talk opens the Registry (S270, V143 = 1)", $game_
 rows = R.board_rows
 check("the board lists the eight Tier 1 cards first, then the sealed tiers",
       rows.first(8).map { |r| r[1] } == R.cards(1) && rows[8][1].nil? && rows[8][0].include?("Tier 2") && rows[9][0].include?("Tier 3"), rows.map { |r| r[1] })
-check("T1-6 needs the cradle key (S180) or Calla alive", tr.state(:PG_TYPENULL) == :locked && ($game_switches[180] = true) && tr.state(:PG_TYPENULL) == :available)
+check("T1-6 comes with the Registry (it waited for a key from the old Chapter 10)", tr.state(:PG_TYPENULL) == :available)
+$game_switches[180] = true
 bosses = em.ids.select { |i| i.to_s.start_with?("PG_") && em.get(i)[:kind] == :boss }
 check("every Registry legend is a bar boss caught on its last bar (#{bosses.length}); the gifts are gifts",
       bosses.all? { |i| em.get(i)[:boss][:catch] == :last_bar } && [:PG_TYPENULL, :PG_KUBFU].all? { |i| em.get(i)[:kind] == :gift })
@@ -411,10 +412,15 @@ $game_switches[265] = true
 check("Ruin world: no Convergence card", R.scope == :ruin && R.board_rows.none? { |r| r[1] == :PG_ARCEUS })
 $game_switches[265] = false
 check("otherwise the Convergence is on the board", R.board_rows.any? { |r| r[1] == :PG_ARCEUS })
+s195 = $game_switches[195]
+$game_switches[195] = true
+check("a new save has no black card: Quent is of the old story", !R.black_card_due?)
+$game_switches[195] = false
 MSG.clear
 tr.answers = [-1]
 R.larch
-check("the black card (S267): S269 on, V143 = 5", $game_switches[269] && $game_variables[143] == 5 && MSG.any? { |m| m.include?("He kept them") })
+$game_switches[195] = s195
+check("the black card (S267), old saves: S269 on, V143 = 5", $game_switches[269] && $game_variables[143] == 5 && MSG.any? { |m| m.include?("He kept them") })
 Prismfall.state.narrative[:postgame] = :END_CONCORD_DAWN
 $game_switches[279] = false
 $game_switches[285] = false

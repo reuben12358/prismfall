@@ -95,6 +95,14 @@ events:
     commands:
     - {se: Door enter}
     - transfer: {map: 788, x: 4, y: 25, dir: right}
+  - cond:
+      var: [STORY_CHAPTER, 14]
+    story: new_story_lines
+    trigger: touch
+    through: true
+    commands:
+    - {se: Door enter}
+    - transfer: {map: 788, x: 4, y: 25, dir: right}
 - type: event
   name: East Collapse Tunnel to Stonesleep 25
   at: [52, 25]
@@ -105,6 +113,14 @@ events:
     - Collapsed volcanic slabs seal the eastern fissure tight. The tunnel will not budge until the deeper chamber shifts.
     - {script: 'pbMoveRoute($game_player, [PBMoveRoute::LEFT], true)'}
   - cond: {switch: 140}
+    trigger: touch
+    through: true
+    commands:
+    - {se: Door enter}
+    - transfer: {map: 788, x: 4, y: 25, dir: right}
+  - cond:
+      var: [STORY_CHAPTER, 14]
+    story: new_story_lines
     trigger: touch
     through: true
     commands:
@@ -125,6 +141,14 @@ events:
     commands:
     - {se: Door enter}
     - transfer: {map: 788, x: 4, y: 25, dir: right}
+  - cond:
+      var: [STORY_CHAPTER, 14]
+    story: new_story_lines
+    trigger: touch
+    through: true
+    commands:
+    - {se: Door enter}
+    - transfer: {map: 788, x: 4, y: 25, dir: right}
 - type: event
   name: East Collapse Tunnel to Stonesleep 27
   at: [52, 27]
@@ -140,6 +164,14 @@ events:
     commands:
     - {se: Door enter}
     - transfer: {map: 788, x: 4, y: 25, dir: right}
+  - cond:
+      var: [STORY_CHAPTER, 14]
+    story: new_story_lines
+    trigger: touch
+    through: true
+    commands:
+    - {se: Door enter}
+    - transfer: {map: 788, x: 4, y: 25, dir: right}
 - type: event
   name: East Collapse Tunnel to Stonesleep 28
   at: [52, 28]
@@ -150,6 +182,14 @@ events:
     - Collapsed volcanic slabs seal the eastern fissure tight. The tunnel will not budge until the deeper chamber shifts.
     - {script: 'pbMoveRoute($game_player, [PBMoveRoute::LEFT], true)'}
   - cond: {switch: 140}
+    trigger: touch
+    through: true
+    commands:
+    - {se: Door enter}
+    - transfer: {map: 788, x: 4, y: 25, dir: right}
+  - cond:
+      var: [STORY_CHAPTER, 14]
+    story: new_story_lines
     trigger: touch
     through: true
     commands:

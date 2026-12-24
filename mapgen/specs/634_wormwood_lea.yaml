@@ -334,7 +334,7 @@ events:
   name: Ironway Ford Sign
   at: [61, 18]
   post: false
-  text: THE IRONWAY FORD — → East across the Leach to 661 The Ironway (Ashkaar ore-rail pass).
+  text: THE IRONWAY FORD — → East across the Leach to The Ironway (Ashkaar ore-rail pass).
 - type: sign
   name: Pilgrim Bridge Shrine
   at: [7, 40]

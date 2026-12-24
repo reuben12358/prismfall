@@ -15,7 +15,7 @@
 tr = Prismfall::Trials
 tr::SPEAKERS.merge!({
   :TEASEL => "Brother Teasel", :HOLLIN => "Sister Hollin", :ALDRETH => "Mother Aldreth",
-  :WENNA => "Wenna", :COLL => "Coll", :KESTREL => "Kestrel", :JUNO => "Juno", :HESPER => "Hesper",
+  :WENNA => "Wenna", :COLL => "Coll", :MINA => "Mina", :JUNO => "Juno", :HESPER => "Hesper",
   :DOCKMASTER => "Dockmaster", :DOBBS => "Dobbs", :FANE => "Marguerite Fane", :BRUSH => "Brush",
   :HETT => "Hett", :TAMSIN => "Tamsin", :STAGEHAND => "Ottilie", :ROPEGIRL => "Rope-skipping girl", :CARAMEL => "Caramel seller",
   :LARCH => "Larch", :DORIAN => "Dorian"
@@ -112,8 +112,7 @@ tr.quest(:EL_TART_THIEF, {
               :loft => "The crumbs lead up into Tidewatch Station's loft.",
               :return => "Tell Wenna what happened to her tarts." },
   :reward => { :money => 200, :items => [[:ORANBERRY, 3]] },
-  :outcomes => { :told => { :effects => "KESTREL-1" } },
-  :touches => "Kestrel bond (+1 if you split the evidence, -1 if you tell on him)",
+  :touches => "Mina, packing for Reid because he won't say he hasn't got any food (2026-12-24; it was Kestrel, of the old story). Reid's flaw, seen early and small",
   :scenes => {
     :offer => [
       [:WENNA, :worried, "Twelve tarts this morning. Nine by the time I'd turned round. Six by the time I'd turned back."],
@@ -143,51 +142,54 @@ tr.quest(:EL_TART_THIEF, {
     ],
     :loft => [
       { :if => "quest_flag(:SELF, :talked)", :then => [
-          "The Nickit peers down from the rafters. Kestrel pretends to be asleep.", { :run => :nickit }, { :end => true }] },
+          "The Nickit peers down from the rafters. Mina pretends to be a hay bale.", { :run => :nickit }, { :end => true }] },
       { :flag => [:talked, true] },
-      { :map => "The Nickit dives into the hay. Kestrel sits up in his bedroll with a bramble tart in each hand." },
-      [:KESTREL, :angry, "What."],
-      [:KESTREL, :annoyed, "...It brings them. I don't ask it to. It just turns up with pastry like I'm some kind of— don't look at me like that."],
-      [:KESTREL, :annoyed, "They're Wenna's? Of course they're Wenna's. Nobody else in this dump can bake."],
-      { :choice => "Kestrel has been eating stolen tarts.", :options => [
-          ["You could have just asked her.", [
-             [:KESTREL, :angry, "Asked. Asked Wenna Hale for charity. While her daughter watches. No."]]],
+      { :map => "The Nickit dives into the hay. Mina sits up out of it with a bramble tart in each hand." },
+      [:MINA, :shocked, "I can explain!"],
+      { :if => "var(102) < 2", :then => [
+          [:MINA, :sad, "They're not for me. They're for Reid. He's packed three shirts, a map and a rope. He hasn't packed any FOOD. He says he'll win some."]],
+        :else => [
+          [:MINA, :sad, "They're not for me. They're for Reid. He wrote. Three pages, and he never said one word about dinner. So I'm posting him some."]] },
+      [:MINA, :deadpan, "You can't win dinner. I've told him. So I'm doing it, and the Nickit's helping, because it's better at it than I am."],
+      { :choice => "Mina has been stealing tarts for her brother.", :options => [
+          ["You could have just asked Wenna.", [
+             [:MINA, :blush, "And say what? 'Please, my brother forgot he eats'? He'd DIE. Everybody on this pier thinks he's got it handled. You can't tell."]]],
           ["Split the evidence?", [
-             "You hold out a hand. Kestrel stares at it, then puts a tart in it.",
-             [:KESTREL, :deadpan, "...Fine. You're an accessory now."], { :effects => "KESTREL+1" }]],
+             "You hold out a hand. Mina thinks about it for a long time, then gives you the smaller one.",
+             [:MINA, :smug, "There. Now you did it too."]]],
           ["I'm telling Wenna.", [
-             [:KESTREL, :angry, "Go on, then. Tell her the Vane boy's a thief. She'll love that. Everyone does."],
+             [:MINA, :panic, "No! Fine. FINE. But say it was me. Don't say who it's for."],
              { :flag => [:told, true] }]]] },
       "The Nickit plants itself in front of its hoard and growls at you, every hair on end.",
-      [:KESTREL, :smug, "It thinks you're after the stash. Fight it if you want it. It likes winners."],
-      [:KESTREL, :deadpan, "Clearly it has awful taste. It picked me."],
+      [:MINA, :smug, "It thinks you're after the stash. You can fight it if you want. It likes people who win."],
+      [:MINA, :happy, "It liked me straight away. I didn't even have to win."],
       { :run => :nickit }
     ],
     :nickit => [
       { :event_battle => :EL_NICKIT,
-        :caught => [[:KESTREL, :neutral, "Huh. It went with you."],
-                    [:KESTREL, :annoyed, "Feed it. It gets mean when it's hungry. So do I. Unrelated."],
+        :caught => [[:MINA, :surprised, "Oh! It went with you."],
+                    [:MINA, :happy, "That's all right, we've got enough tarts. Feed it BEFORE it's hungry. After's too late."],
                     { :step => :return }],
         :won => ["The Nickit scrambles up into the rafters to sulk. It'll come down when it's hungry.",
-                 [:KESTREL, :deadpan, "You knocked out the pastry thief. Real heroic."]],
-        :lost => [[:KESTREL, :smug, "You lost to a pastry thief."], [:KESTREL, :deadpan, "...Don't tell anyone. They'd think less of both of us."]],
+                 [:MINA, :deadpan, "You knocked out a pastry thief. I'm telling everyone."]],
+        :lost => [[:MINA, :happy, "You lost to a NICKIT!"], [:MINA, :smug, "I won't tell. I'll only tell Reid. He needs cheering up."]],
         :fled => [] }
     ],
     :return => [
       [:WENNA, :neutral, "Well? Who's my thief?"],
       { :if => "quest_flag(:SELF, :told)", :then => [
-          "You tell her about the Nickit, and the loft, and Kestrel.",
-          [:WENNA, :sad, "Kestrel. Oh, that boy."],
-          [:WENNA, :neutral, "He's been sleeping in that loft since he was twelve. And I've been baking two dozen too many since about then."],
-          [:WENNA, :neutral, "I thought it was the gulls getting the extras. Turns out it was the right mouth all along."],
+          "You tell her about the Nickit, and the loft, and Mina.",
+          [:WENNA, :sad, "Mina. Oh, that girl. It'll be for her brother, then."],
+          [:WENNA, :neutral, "He came by on the Tuesday and told me he was all sorted. Nobody who's all sorted says it three times."],
+          [:WENNA, :neutral, "I've baked two dozen too many since the day they called the circuit. There's always one who won't ask."],
           { :complete => :told }
         ], :else => [
           "You tell her about the Nickit. Just the Nickit.",
-          [:WENNA, :deadpan, "Mm. And this Nickit's about Kestrel's height, is it? Scowls a lot?"],
-          [:WENNA, :happy, "Don't fret, love. I've known for years. I bake two dozen too many on purpose."],
+          [:WENNA, :deadpan, "Mm. And this Nickit's about Mina's height, is it? Talks a lot?"],
+          [:WENNA, :happy, "Don't fret, love. I bake two dozen too many on purpose, the week the circuit opens. There's always one who won't ask."],
           { :complete => :kept }
         ] },
-      [:WENNA, :neutral, "I'll leave a plate by the station door from now on. Nobody has to ask anybody for anything."]
+      [:WENNA, :neutral, "I'll leave a box by the station door. No name on it. Nobody has to ask anybody for anything."]
     ]
   }
 })
@@ -258,7 +260,7 @@ tr.quest(:EL_SCARECROW, {
 tr.quest(:EL_MASTER_OF_NOTHING, {
   :trial => :ELOWEN, :title => "Master of Nothing", :giver => "the Dockmaster", :map => 107,
   :where => "the Dockmaster's House", :rank => 1, :points => 2, :rec_level => 6, :chapter => 1,
-  :unlock => "switch(101) && switch(103)", :board => true, :tags => [:kindness, :event_mon],
+  :unlock => "switch(103)", :board => true, :tags => [:kindness, :event_mon],
   :summary => "The Dockmaster wants to close the Dovetail's ledger properly. Something is still aboard.",
   # Revision 16: Wattrel is Flying (an answer to Tamsin) and Electric (to Marisol), so the bird stays with the ship;
   # it turns up on the Ebbmouth harbour mast after Badge 3 (:homecoming, TALK key :EBB_MAST).
@@ -293,7 +295,7 @@ tr.quest(:EL_MASTER_OF_NOTHING, {
     :homecoming => [
       { :map => "A Wattrel is perched on the Ebbmouth harbour mast, crackling. It has a strand of tarred rope in its beak." },
       "It's the Dovetail's rigging. It followed the first boat north out of Ferrow's Landing.",
-      "Your badge case hums its three-note chord. The Wattrel's feathers stand up with static, and it drops onto your shoulder like it was always going to.",
+      "The Wattrel looks at you for a while. Then it drops onto your shoulder like it was always going to.",
       { :gift => :EL_WATTREL },
       "(Somewhere in Ferrow's Landing, a ledger line just changed: 'One Wattrel, rehomed.')"
     ]
@@ -473,15 +475,15 @@ tr.quest(:EL_LANTERNS, {
 tr.quest(:EL_PAINT_LOFT, {
   :trial => :ELOWEN, :title => "A Hole in the Sky", :giver => "Marguerite Fane", :map => 145,
   :where => "the Lantern Theatre paint loft", :rank => 1, :points => 1, :rec_level => 13, :chapter => 2,
-  :unlock => "badges >= 1 && switch(108)", :board => true, :tags => [:gift, :event_mon, :comedy],
-  :summary => "The Mourner walked straight through the Pageant's painted sky. The scene-painter needs a new backdrop, and a second opinion.",
+  :unlock => "badges >= 1", :board => true, :tags => [:gift, :event_mon, :comedy],
+  :summary => "A Drifblim went straight through the theatre's painted sky in the middle of the second act. The scene-painter needs a new backdrop, and a second opinion.",
   :steps => { :ask => "Help Marguerite Fane and her Smeargle choose the colours for the new backdrop." },
   :reward => {},
   :touches => "the colours you pick decide the Smeargle's moves (Water/Ice, Ghost, Fairy or Ground coverage); Brush joins you in EL_BRUSH_COMES_HOME (12 badges: Smeargle is A-band, Act IV)",
   :scenes => {
     :offer => [
-      { :map => "The paint loft. A torn backdrop of the Plates falling hangs from the rigging with a person-shaped hole in it." },
-      [:FANE, :angry, "Eleven weeks, that sky took. Eleven. And a man in a bark mask walks through it like a curtain."],
+      { :map => "The paint loft. A torn backdrop of the Plates falling hangs from the rigging with a Drifblim-shaped hole in it." },
+      [:FANE, :angry, "Eleven weeks, that sky took. Eleven. And a Drifblim goes through it like a curtain, with a gentleman from the stalls still holding the string."],
       [:FANE, :sad, "Brush won't paint since. Sulks. Look at him."],
       "A Smeargle sits in the corner with its tail-brush in its mouth, glaring at the hole.",
       [:FANE, :neutral, "He paints whatever moves him. Nothing's moved him since. Tell him what Saltmere looks like to you. Maybe he'll listen to a stranger."],

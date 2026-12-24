@@ -18,6 +18,7 @@ first = {}
   $game_variables[102] = ch
   (1..ch).each { |c| $game_variables[149 + c] = 99 }   # the reboot's chapter steps (V150 + n - 1): this chapter at any point
   $player.badges = Array.new(18) { |i| i < [ch - 1, 18].min }
+  $bag.add(:MEGARING) if ch > 16 && !$bag.has?(:MEGARING)                       # Brann's, once Nyx is beaten (433)
   4.times do
     tr.quest_ids.each do |qid|
       next if first[qid]

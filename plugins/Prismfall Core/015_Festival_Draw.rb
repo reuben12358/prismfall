@@ -127,6 +127,8 @@ module Prismfall
     ]
 
     def self.arceus_variant
+      # the others are ways the old finale could go; on a new save it comes down on its own, after the credits
+      return ARCEUS_VARIANTS.last if defined?(Prismfall::Reboot) && Prismfall::Reboot.act1?
       ARCEUS_VARIANTS.each { |v| return v if v[:condition].nil? || Prismfall::Conditions.evaluate(v[:condition]) }
       return ARCEUS_VARIANTS.last
     end

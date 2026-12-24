@@ -6,6 +6,10 @@
 # page the engine would pick, and follows the page's commands (conditions are evaluated, every answer of a choice is read).
 # Nothing in a condition can be guessed wrong quietly: one that raises is read down both sides and counted.
 #
+# Then all of it again half way through each chapter, with the old story's switches that something live still throws (a Gym's
+# win, a quest) turned on: that is how a scene of the old Chapter 10 was waiting behind Brother Wick. And last the quests: every
+# line of each one a new save can be offered, what its people say when they have nothing for you, and the Main tab.
+#
 # A line is wrong when it says the old story's plot is going on: its people as if they were about (Voss, Valen, Kestrel,
 # Rowan's trial ...), its events (the Fault, the Conclave), or its idea of you (the scar, the tint, the missing piece). Names of
 # places and things that both stories have are fine: new_story_text_allowed.rb says which, and why.
@@ -31,10 +35,12 @@ OLD = /Kestrel|\bVoss\b|\bValen\b|\bDask\b|\bMorwen\b|\bWenlow\b|\bCalla\b|\bQue
 IDEAS = /\byour\schest\b|the\sscar\sgoes|[Yy]our\sscar|missing\spiece|\btint\b(?!ed)|colou?rless\swalker|the\sBoon\b|Unimprinted|Legend\sPlate|\b[Nn]ineteenth\b(?!\sDais|\sPlate)|five-year-old|Concordance\sRing|Blank\sPlate|
          [Ee]ighteen\sPlates|every\sWarden's\sPlate|Tribunal|Hymn\sPage|Imprint\sscan|you\sare\sNULL|Ellery|Chancellor\sHollis|Lucent\sFault|the\sFracture\b|eighteen\sImprints|Swearing\sof|
          The\sCrown\s(?:sings|cracked)|the\syear\sthe\sCrown\sbroke|woke\swith\sthe\srain/x
+# the same names on a sign or a door
+SIGN = /\bKESTREL\b|\bVOSS\b|\bVALEN\b|\bCALLA\b|\bQUENT\b|\bMARCHETTI\b|\bTHISTLE\b|\bTEO\b|\bTHE\sFAULT\b|\bCONCLAVE\b|LANTERN\sHOLLOW|UNIMPRINTED|\bLEGEND\sPLATE|EIGHTEEN\sPLATES/x
 load File.join(__dir__, "new_story_text_allowed.rb")                          # read and judged: ALLOWED_WORDS, ALLOWED
 def old?(id, name, t)
   bare = t.gsub(ALLOWED_WORDS, "")
-  return false if bare !~ OLD && bare !~ IDEAS
+  return false if bare !~ OLD && bare !~ IDEAS && bare !~ SIGN
   return ALLOWED.none? { |m, n, w| m == id && (n.nil? || name.start_with?(n)) && (w.nil? || t.include?(w)) }
 end
 
@@ -50,7 +56,9 @@ def save_at(chapter)
   STEP.each { |n, v| $game_variables[v] = 9 if n < ch || chapter > 20 }
   $game_switches[160] = true if chapter > 20                               # S160: the credits have rolled
   $player.badges = Array.new(18) { |i| i < [ch - 1, 18].min } rescue nil
+  Prismfall::Reboot.sync_world                                             # the Thaw, the dry well, the war: Core 053
 end
+load File.join(__dir__, "new_story_reach_allowed.rb")                         # WOKEN, GONE
 
 class Reader
   attr_reader :said, :unsure, :goes
@@ -221,8 +229,13 @@ ways = Hash.new { |h, k| h[k] = [] }                                       # map
 ids = Dir[File.join(DATA, "Map*.rxdata")].map { |f| f[/Map(\d+)\.rxdata/, 1].to_i }.select { |i| i > 0 }.sort
 ids &= ONLY if ONLY
 maps = ids.map { |id| [id, Marshal.load(File.binread(File.join(DATA, format("Map%03d.rxdata", id))))] }.to_h
-(1..21).each do |chapter|
+(1..42).each do |turn|
+  chapter = (turn - 1) % 21 + 1
   save_at(chapter)
+  if turn > 21                                                               # the second reading
+    WOKEN.each { |x| $game_switches[x] = true }
+    $game_variables[STEP[chapter]] = 4 if STEP[chapter]
+  end
   maps.each do |id, map|
     kept = iv(map, :@events).reject { |_i, ev| Prismfall::Reboot.left_out?(id, iv(ev, :@name)) || Prismfall::Reboot.giver_waiting?(ev) }
     $game_map.instance_variable_set(:@map_id, id) if $game_map
@@ -260,6 +273,42 @@ shut = maps.keys - open_maps.keys
 if !ONLY
   found.delete_if { |(id, _n, _t), _c| !open_maps[id] }
   puts "nothing leads to #{shut.length} maps: #{shut.sort.join(' ')}"
+end
+
+# The quests: Trials and its talk rows. The ones a new save doesn't have are in new_story_reach_allowed.rb's GONE.
+if !ONLY
+  tr = Prismfall::Trials
+  strings = lambda do |o, acc|
+    case o
+    when String then acc << o if o.include?(" ")
+    when Array then o.each { |x| strings.call(x, acc) }
+    when Hash then o.each_value { |x| strings.call(x, acc) }
+    end
+    acc
+  end
+  lines = tr.quest_ids.reject { |q| GONE.key?(q) || tr.get(q)[:stub] }.map { |q| [q.to_s, strings.call(tr.get(q).reject { |k, _v| [:touches, :unlock, :tags, :design].include?(k) }, [])] }
+  lines += tr::TALK.reject { |_k, t| !t[:rows].empty? && t[:rows].all? { |r| GONE.key?(r[0]) } }.map { |k, t| ["talk #{k}", strings.call(t[:idle], [])] }
+  # the Main tab: what it tells you to do, every chapter and every step of it, then after the credits
+  if defined?(Prismfall::MainQuest)
+    main = []
+    (1..21).each do |ch|
+      save_at(ch)
+      (0..(ch > 20 ? 0 : 12)).each do |st|
+        $game_variables[149 + ch] = st if ch <= 20
+        c = Prismfall::MainQuest.current
+        main |= [c[:heading], c[:title], c[:text]]
+        main |= Prismfall::MainQuest.completed | Prismfall::MainQuest.earlier.flatten
+      end
+    end
+    lines << ["main quest", main]
+  end
+  lines.each do |q, ts|
+    ts.uniq.each do |t|
+      t = plain(t)
+      all[[0, q, t]] = (1..21).to_a if opt("--all-text")
+      found[[0, q, t]] = (1..21).to_a if old?(0, q, t)
+    end
+  end
 end
 
 def span(a); a = a.uniq.sort; return a == (1..21).to_a ? "always" : (a.length > 1 && a == (a[0]..a[-1]).to_a ? "ch #{a[0]}-#{a[-1]}" : "ch #{a.join(',')}"); end

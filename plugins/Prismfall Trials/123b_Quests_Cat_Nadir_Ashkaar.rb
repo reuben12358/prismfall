@@ -67,7 +67,7 @@ tr.quest(:NA_CLEAN_WATER, {
           [:CHAR_BURNER, :neutral, "Auditors sealed the carts and fined the alley. Clean manifests, anyway. Take your pay."],
           { :complete => true }
         ]],
-        ["Pass the cart timings to Lantern Hollow. (Hollow+1)", [
+        ["Pass the cart timings to Maren's people.", [
           { :effects => "HOLLOW+1" },
           [:HOLLOW_RUNNER, :neutral, "We'll guard Lock Four's barrels by night. Meridian doesn't get to meter clean water."],
           [:CHAR_BURNER, :neutral, "Funny. The skimming stopped overnight, and the outer alleys aren't sick anymore. Take your fee, no questions asked."],
@@ -218,7 +218,7 @@ tr.quest(:NA_LIFT_STRIKE, {
   :touches => "Meridian vs Hollow standing; Mandate state",
   :scenes => {
     :offer => [
-      [:UNION_STEWARD, :angry, "Three lifts snapped cables last month, and Voss docked our hazard pay for 'maintenance delays'."],
+      [:UNION_STEWARD, :angry, "Three lifts snapped cables last month, and Zenith docked our hazard pay for 'maintenance delays'."],
       [:UNION_STEWARD, :angry, "Every cage between Zenith and Nadir stays braked until they bolt steel safety brakes on the shafts!"],
       [:LIFT_OFFICER, :angry, "Step off the counterweight, kid. Meridian freight moves by sunrise, union or no union."],
       [:UNION_STEWARD, :neutral, "Directorate's marching down Cage Four right now. Pick which side of the shaft you're standing on."],
@@ -228,7 +228,7 @@ tr.quest(:NA_LIFT_STRIKE, {
     :resolve => [
       { :step => :choose },
       { :choice => [:LIFT_OFFICER, :angry, "Well? The cages hang silent over the drop. Whose orders are you carrying?"], :cancel => 3, :options => [
-        ["Stand with the union and drive off the Directorate strikebreakers! (Battle, Hollow+1)", [
+        ["Stand with the union and drive off the Directorate strikebreakers! (Battle)", [
           { :trainer => [:MERIDIAN_DIRECTORATE, "Grane", 0], :field => :FACTORY,
             :won => [
               [:LIFT_OFFICER, :shocked, "Tch... stand down, squad. Tell Meridian Logistics to ship the brake assemblies by noon."],
@@ -340,7 +340,7 @@ tr.quest(:NA_LAMPLIGHTER_KIDS, {
 #===============================================================================
 tr.quest(:NA_SWEETROT, {
   :trial => :NADIR, :title => "Sweetrot", :giver => "a Sweetrot vendor", :map => 423,
-  :where => "the Moon Market, Underveil", :rank => 4, :points => 4, :rec_level => 76, :chapter => 18,
+  :where => "the Moon Market, Underveil", :rank => 4, :points => 4, :rec_level => 76, :chapter => 17,
   :unlock => "switch(150)", :board => true, :tags => [:mystery, :event_mon],
   :summary => "The Sweetrot vendors woke from Pecharunt's spell craving tea. Terrible tea. One cup in particular.",
   :steps => { :ask => "Find the tea the vendors keep asking for.",

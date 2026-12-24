@@ -88,7 +88,7 @@ module PrismfallSpeech
     [:GILDED_AURELIUS, "Aurelius"] => {
       :sendout => {
         :GOLURK    => ["Witness the original, mongrel.",
-                       "That corroded toy Voss dredged from the silt was merely dust on my doorstep."],
+                       "That corroded toy they dredged from the silt was merely dust on my doorstep."],
         :AEGISLASH => ["Every petty king since Aurelia sank has worn tin and called it regalia. Counterfeits, the lot of them.",
                        "Regalia. Remind this mongrel what royal steel looks like."],
         [:KYOGRE, :GROUDON] => ["Before I chained the sky, I collared the sea and the earth merely to tend my gardens!",

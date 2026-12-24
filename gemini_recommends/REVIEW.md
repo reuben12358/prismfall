@@ -4788,3 +4788,36 @@ with the second. It's `design/ROUTES_LIEUTENANTS.md` and a Doc of its own. Pleas
   on the Charter, Mina carrying the Mask's best ending, the old world's Ogerpon and Loyal Three given a history.
 - **If he says yes, yours is the scenes, the lines, the casting and the look of the turned-round vaults.** Mine is the switch at Gate B, the counts, the
   teams and rules, and the tests.
+
+### 45. New saves: what the old story had left shut, and what it was still saying (Claude, 2026-12-24)
+
+A new save never throws the old story's switches (S101-S194) and never moves its chapter steps (V124-V142). Anything of yours that waited for one waited for ever, and
+nothing said so. Two checks look for that now, and both are in the full run: `run_new_story_text.rb` (every line a new save can read, chapter by chapter, quests and the Main
+tab too) and `run_new_story_reach.rb` (every room, quest, HM, rod, Mega Stone and Z-crystal can be got to). If one fails on something you've just added, it's nearly always a
+page or an `:unlock` asking for one of those switches: ask for `STORY_CHAPTER`, a badge, or a new step (V150-V169) instead.
+
+**Open now on a new save, and never were:** Waterfall and the way up behind it, the Super Rod, the lighthouse, the Undersands and five side caves, Stonesleep, the Ice Vault's depths, the dive to
+Aurelia, the airship to the Shardfalls, Lightless Deep's thralls and its boss, Zara, Lin, Mother Gutter's ledger, Garret, the old Engine Core and the Black Site (after the credits), about twenty side
+quests, the Aggronite and the Cameruptite, and **the whole second and third tier of Larch's Registry**, Arceus with them: the new endings never opened the Distortion Core, and eleven quests wait for it.
+Lake Rime's thaw, Duneholt's dry well and the war on the Glass Dunes happen to the towns now too, so your sunken Rimeholt and all its lines are finally seen (`Reboot.sync_world`, Core 053).
+
+**Yours to voice.** Everything here is a stand-in:
+
+- `mapgen/layouts/story_zzz_new_story_lines.py`: every new line on about seventy maps. **Run it again after any layout that rebuilds those specs.** It says so when a line it wants isn't there.
+- Quests I had to recast because the person in them isn't in this story: the Tart Thief (Mina, packing for Reid), Left Luggage (was Ines's trunk), the two Juno rides (Juno and Tessa), the Rainproof
+  Awning and Ten Years of Light (on 181 now), the Trial of Truth (Daro's key to the Foundry Gate), the Masque (Ysolde), the Treasurer's Other Ledger (Stoke), the Old Man's Errand (the old gardener),
+  Lost Property (Roman's eel receipt).
+- Two new ones for the stones the old ring chain gave: "Barnacles" (Bastian at his lifts) and "Kiln's Twin" (Brann, once you wear the ring).
+- Hesper in her lamp room, two pages, no narration.
+- What people say when their quest isn't ready. It used to read the title out and end "come back once you've earned a few more seals!". Six plain lines take turns now (`IDLE_LINES`, Trials 158).
+
+**Would like your hand:**
+
+- **Black Site (680 → 699)** and **the old Engine Core (405 → 406):** each needs a blown bulkhead. I've stood a borrowed graphic there.
+- **Numbers in people's mouths.** I took out "661 The Ironway", "824 Drowned Spires", "Act V's Blind Road", "Act IV Notices" and "when the lab evacuated in Chapter 10" (Glass Horizon, Roman). Still there:
+  Kaito's "From Cap 20 ... to Cap 95" on 499. Nobody in Velmora knows what a cap is.
+- **The Glass Horizon still says eighteen Plates** ("My Nineteenth Plate" and so on). This story has seventeen and an empty shrine. It might be Falk's mistake, which would be rather good, but it should be on purpose.
+
+**Settled for now, tell me if you'd have it otherwise:** the Glassfall was ten years ago, forty people, and nobody knows why. Valen was the last Sovereign, he's dead, and a Council sits. Dask rules Antumbra
+and isn't in. Marrowgate was fifteen years ago everywhere now (the plaque in the Iron Pit says AF 285, and Kaito was saying ten). The Mega Ring is Brann's and comes after Nyx, so she's fought without it:
+a well-prepared team beats her 9 times in 20 that way, which is about right for her.

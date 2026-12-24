@@ -902,11 +902,15 @@ check("the reboot's earned game overs are in the registry the game-over screen r
 old = (defined?(Prismfall::Reboot::OLD_STORY) ? Prismfall::Reboot::OLD_STORY : {})
 check("the old story's fights, scenes and cast are off reboot saves (#{old.size}), and every one is in RETIRED",
       old.size > 100 && old.all? { |(mid, nm), _| Prismfall::Reboot::RETIRED[mid].to_a.include?(nm) } &&
-        Prismfall::Reboot::RETIRED[220].to_a.include?("Zara") &&
-        Prismfall::Reboot::RETIRED[845].to_a.include?("Pecharunt (Lightless Deep Boss)"))
+        old.none? { |(_mid, nm), _| ["Zara", "Pecharunt (Lightless Deep Boss)"].include?(nm) })
+# 2026-12-24: some of what went belonged to nobody's plot, and a new save was only poorer for it
+check("  Zara, Lin and the Lightless Deep's boss are back on new saves",
+      !Prismfall::Reboot::RETIRED[220].to_a.include?("Zara") && !Prismfall::Reboot::RETIRED[910].to_a.include?("Lin") &&
+        !Prismfall::Reboot::RETIRED[845].to_a.include?("Pecharunt (Lightless Deep Boss)"))
 gym_maps = Dir[File.join(__dir__, "..", "..", "mapgen", "specs", "*gym*.yaml")].map { |f| File.basename(f).to_i }
 check("  nothing in a Gym (rooms, trainers, staff), no quest giver, no Warden on the road is among them",
-      old.none? { |(mid, nm), why| gym_maps.include?(mid) || nm.start_with?("Quest:") || nm.start_with?("Familiar Face") } &&
+      # (two quests are played by somebody else on the same map: Garret himself on 263, the Queen's stand on 682)
+      old.none? { |(mid, nm), why| gym_maps.include?(mid) || (nm.start_with?("Quest:") && ![[263, "Quest: Two Lucarios"], [682, "Quest: Gerald"]].include?([mid, nm])) || nm.start_with?("Familiar Face") } &&
         !Prismfall::Reboot::RETIRED[453].to_a.include?("Princess Lyra (Leafeon)") && !Prismfall::Reboot::RETIRED[392].to_a.include?("Trainer(2)") &&
         !Prismfall::Reboot::RETIRED[111].to_a.include?("Warden Kaito Ren") && !Prismfall::Reboot::RETIRED[131].to_a.include?("Tamsin"))
 
@@ -1208,16 +1212,17 @@ check("  a reboot ending is written down when its card is shown", lg[:card] == :
 pg = begin
   s160 = $game_switches[160]; n = Prismfall.state.narrative; pg0 = n[:postgame]; s195 = $game_switches[195]
   $game_switches[195] = true; $game_switches[160] = false; n[:postgame] = nil
+  [266, 268].each { |x| $game_switches[x] = false }
   Prismfall::Reboot.open_postgame(:END_RB_HOLLOW_JEWEL); bad = [$game_switches[160], n[:postgame]]
-  Prismfall::Reboot.open_postgame(:END_RB_OPEN_SKY); good = [$game_switches[160], n[:postgame]]
+  Prismfall::Reboot.open_postgame(:END_RB_OPEN_SKY); good = [$game_switches[160], n[:postgame], $game_switches[266], $game_switches[268]]
   old = Prismfall::Reboot::OLD_STORY.count { |_k, why| why.start_with?("POSTGAME") }
   $game_switches[160] = s160; n[:postgame] = pg0; $game_switches[195] = s195
   { :bad => bad, :good => good, :old => old }
 rescue StandardError => e
   { :err => "#{e.class}: #{e.message}" }
 end
-check("  a good reboot ending opens the post-game (S160); the Hollow Jewel does not; its old-plot pages are retired",
-      pg[:bad] == [false, nil] && pg[:good] == [true, :END_RB_OPEN_SKY] && pg[:old].to_i >= 8, pg.inspect)
+check("  a good reboot ending opens the post-game (S160), the Spire and the Distortion Core; the Hollow Jewel does not; its old-plot pages are retired",
+      pg[:bad] == [false, nil] && pg[:good] == [true, :END_RB_OPEN_SKY, true, true] && pg[:old].to_i >= 6, pg.inspect)
 
 # 2026-12-19, the Tracker (Core 060): "a dex nav ... hunt the same pokemon in the grass". A fake 20x20 meadow.
 tk = begin

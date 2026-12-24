@@ -26,7 +26,7 @@ tr::SPEAKERS.merge!({
 #===============================================================================
 tr.quest(:CR_OCTAVE, {
   :trial => :CROWNHAVEN, :title => "The Eevee Octave", :giver => "Vesper Lindqvist", :map => 145,
-  :where => "backstage at the Lantern Theatre, Saltmere (asked); the Glassfall Memorial Garden, Crownhaven (489)",
+  :where => "backstage at the Lantern Theatre, Saltmere (asked); the Glassfall Memorial Garden, Crownhaven",
   :rank => 1, :points => 5, :rec_level => 90, :chapter => 2, :board => false, :tags => [:gauntlet, :zmove, :event_mon],
   :summary => "Vesper asked you to look in on the eight singers of the Octave as your road takes you through the kingdoms.",
   :steps => { :road => "Look in on the Octave's singers as you travel: Lyra (Briarwick), Aria (Ebbmouth), Cadence (Lumen City), Sona (Duneholt), Noct (Mirefen), Forte (Cindervault), Lento (the Mirror Mere). Carol never leaves Crownhaven.",
@@ -75,8 +75,8 @@ tr.quest(:CR_OCTAVE, {
                  { :map => "The last note. Amen sits down in the grass, very pleased with itself. The singers clap, out of time, on purpose." },
                  [:VESPER, :happy, "That was every note we have. You were worth all of them."],
                  [:VESPER, :neutral, "This Eevee was born in the garden this spring. It hasn't decided anything yet. We'd like it to grow up with you."],
-                 [:VESPER, :neutral, "And this. We sang over it together: a sliver of Glassfall glass, from the night we lost everything, tuned to every Imprint at once."],
-                 [:VESPER, :neutral, "You won't need a cantor's ring for it. That Warden's ring of yours hears it. Its chip is off the Crown's stone, and our glass came out of the night the Crown broke. They know each other."],
+                 [:VESPER, :neutral, "And this. We sang over it together: a sliver of Glassfall glass, from the day we lost everything. It took all eight of us to get a note out of it."],
+                 [:VESPER, :neutral, "You won't need a cantor's ring for it. That ring of Brann Holloway's can hear it from here. Look at it. It's showing off."],
                  { :if => "party_has(:EEVEE)", :then => [
                      [:VESPER, :happy, "It works for Understudy too, if it's still undecided. An Eevee who knows Last Resort and holds that crystal can become everything at once, for a moment."]
                    ] },
@@ -98,7 +98,7 @@ tr.quest(:CR_OCTAVE, {
 #===============================================================================
 tr.quest(:EL_OCTAVE_MOSS, {
   :trial => :ELOWEN, :title => "The Moss Hymn", :giver => "Lyra of the Octave", :map => 120,
-  :where => "under the Lantern House tree, Briarwick; the moss-stone in Gossamer Wood (524)", :rank => 1, :points => 3,
+  :where => "under the Lantern House tree, Briarwick; the moss-stone in Gossamer Wood", :rank => 1, :points => 3,
   :rec_level => 18, :chapter => 3, :unlock => "badges >= 1", :board => true, :tags => [:octave, :spiritual, :duel],
   :summary => "A singer of the Octave has been singing to her Eevee for three days. It will not come down from the moss-stone in Gossamer Wood.",
   :steps => { :ask => "Go with Lyra to the moss-stone in Gossamer Wood.",
@@ -159,7 +159,7 @@ tr.quest(:EL_OCTAVE_MOSS, {
 #===============================================================================
 tr.quest(:IS_OCTAVE_DROWNED_NOTE, {
   :trial => :ISENMAR, :title => "The Drowned Note", :giver => "Aria of the Octave", :map => 160,
-  :where => "the river steps, Ebbmouth; the Mill Quay wheel (167)", :rank => 1, :points => 3, :rec_level => 22,
+  :where => "the river steps, Ebbmouth; the Mill Quay wheel", :rank => 1, :points => 3, :rec_level => 22,
   :chapter => 4, :unlock => "badges >= 2 && var(102) >= 4", :board => true, :tags => [:octave, :search, :duel],
   :summary => "A singer's Vaporeon melted into the Ebb when the river stuttered and hasn't come out. She can still hear it, sometimes.",
   :steps => { :listen => "Listen for Brine's note at three places on the Ebb: the river steps, the fish-market slip and the Mill Quay steps.",
@@ -273,7 +273,7 @@ tr.quest(:ZE_OCTAVE_OFF_BEAT, {
     # After the Shatter (S114) the Lowlight (181) is the glassed 608 and its junctions are gone: Cadence waits on the
     # Concourse (180) from Act II, and the quest goes straight to the duel (24_SCRIPT_CH5 "Notes": the Trials owner's call).
     :after_shatter => [
-      { :map => "The Concourse, after the Shatter. Cadence sits on an upturned paint tin by the lift-grilles, not drumming. Her Jolteon lies across her feet." },
+      { :map => "The Concourse, after the blackout. Cadence sits on an upturned paint tin by the lift-grilles, not drumming. Her Jolteon lies across her feet." },
       [:CADENCE, :sad, "Block 9's dark now. All of it. The junctions went to glass with everything else."],
       [:CADENCE, :neutral, "Snare hasn't sparked since that night. I want to hear it go flat out once, somewhere the lights can take it."],
       { :if => "!quest_active(:SELF)", :then => [{ :accept => true }] },
@@ -287,7 +287,7 @@ tr.quest(:ZE_OCTAVE_OFF_BEAT, {
 #===============================================================================
 tr.quest(:OS_OCTAVE_NOON_BELL, {
   :trial => :OSSARIA, :title => "The Noon Bell", :giver => "Sona of the Octave", :map => 606,
-  :where => "the Temple of the Noon Sun, outside Duneholt (new map 606, off Sunbleach Flats 613; 215 is the Gym 5 Mastery)", :rank => 1, :points => 3,
+  :where => "the Temple of the Noon Sun, outside Duneholt, off the Sunbleach Flats", :rank => 1, :points => 3,
   :rec_level => 30, :chapter => 6, :unlock => "badges >= 4", :board => true, :tags => [:octave, :dig, :duel],
   :summary => "Clay tablet: the old sun temple's light-shaft has filled with sand. Its keeper needs diggers. Its keeper says she knew you'd read this.",
   :steps => { :ask => "Find the keeper of the Temple of the Noon Sun.",
@@ -463,7 +463,7 @@ tr.quest(:AS_OCTAVE_TOO_LOUD, {
 #===============================================================================
 tr.quest(:AN_OCTAVE_STILL_WATER, {
   :trial => :ANTUMBRA, :title => "The Still Water", :giver => "Lento of the Octave (the Rite, read at Glassmere)", :map => 742,
-  :where => "the frozen Mirror Mere, past Glassmere (753)", :rank => 1, :points => 4, :rec_level => 58, :chapter => 13,
+  :where => "the frozen Mirror Mere, past Glassmere", :rank => 1, :points => 4, :rec_level => 58, :chapter => 13,
   :unlock => "badges >= 11", :board => true, :tags => [:octave, :inverse, :duel],
   :summary => "Mirror-writing in the reading-pool: the Mirror Mere froze in summer. Its singer won't leave the ice. Her reflection is under it.",
   :steps => { :ask => "Find the singer on the frozen Mirror Mere.",
@@ -518,8 +518,8 @@ tr.quest(:AN_OCTAVE_STILL_WATER, {
 #===============================================================================
 tr.quest(:CR_OCTAVE_NINTH_VERSE, {
   :trial => :CROWNHAVEN, :title => "The Ninth Verse", :giver => "Carol of the Octave", :map => 489,
-  :where => "the Glassfall Memorial Garden, Crownhaven", :rank => 1, :points => 4, :rec_level => 88, :chapter => 20,
-  :unlock => "switch(155) && octave_helped >= 7", :board => true, :tags => [:octave, :story, :duel],
+  :where => "the Glassfall Memorial Garden, Crownhaven", :rank => 1, :points => 4, :rec_level => 88, :chapter => 19,
+  :unlock => "badges >= 18 && octave_helped >= 7 && choice(:ch12_ruin_ponr) != :ruin", :board => true, :tags => [:octave, :story, :duel],
   :summary => "Petition, sealed in eight waxes: a singer is writing the Octave's Festival song and needs someone who has met them all.",
   :steps => { :ask => "Tell Carol about the other seven singers of the Octave.",
               :duel => "Carol has every verse but the one in the middle, where the fight goes." },
@@ -548,8 +548,8 @@ tr.quest(:CR_OCTAVE_NINTH_VERSE, {
           :LYRA    => { :run => :verse_lyra },    :ARIA  => { :run => :verse_aria },  :CADENCE => { :run => :verse_cadence },
           :SONA    => { :run => :verse_sona },    :NOCT  => { :run => :verse_noct },  :FORTE   => { :run => :verse_forte },
           :LENTO   => { :run => :verse_lento } } },
-      [:CAROL, :neutral, "That's seven. And me, the eighth: the one with no Plate. Ribbon became a Sylveon because it loved me, and I've always thought that meant I was the one without an Imprint."],
-      [:CAROL, :happy, "But listening to you, I think the bond is the Imprint. Everyone you met was saved by somebody staying."],
+      [:CAROL, :neutral, "That's seven. And me, the eighth: the one with no Plate. Ribbon became a Sylveon because it loved me, and I've always thought that meant I was the one who got left out."],
+      [:CAROL, :happy, "But listening to you, I don't think it was ever the Plates. Everyone you met was saved by somebody staying."],
       [:CAROL, :neutral, "Every story needs a fight in the middle, though. That's the verse I can't write. Will you help me with that one too?"],
       { :step => :duel }, { :run => :duel }
     ],

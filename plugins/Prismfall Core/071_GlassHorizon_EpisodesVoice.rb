@@ -228,7 +228,7 @@ module Prismfall
               "\\pf[MAREN,neutral]Broker Maren: The residual security turrets are still firing on stale Directorate codes. Sweep them so we can open the inner cradle."
             ],
             :climax => [
-              "\\pf[ROMAN,surprised]Roman: Look inside the containment glass... a Type: Null, left behind when the lab evacuated in Chapter 10.",
+              "\\pf[ROMAN,surprised]Roman: Look inside the containment glass... a Type: Null, left behind when they evacuated the lab.",
               "\\pf[MAREN,neutral]Broker Maren: Its heavy mask is cracked down the seam, and it's watching you without flinching. Take it with you, Champion."
             ],
             :aftermath => [

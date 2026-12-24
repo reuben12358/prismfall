@@ -203,25 +203,26 @@ tr.quest(:AS_SEVEN_BOUTS, {
 #===============================================================================
 # The Trial of Truth (Ch8, the Hall of Oaths on 247)
 #===============================================================================
-# After "Whose Is It" (244, CH8_STEP 7): the PC heard Envoy Haskar say it in the Hall: "The Dominar told me to take it
-# while everyone was looking at the mountain." Here a Legion officer swears the opposite before the Great Oath-Brazier.
-# Ashkaar judges a lie by combat: contradict him and you fight for your word on the caldera's own field. Silence is
-# honoured (no reward, no shame); agreeing with him is a lie, and lying in the Hall ends the case against you.
+# After Gym 7 (2026-12-24; it was the old story's caldera). In the reboot's scene 7.1 you stand beside Brann at the Foundry
+# Gate and hear Daro say what he came for: "Crack the Caldera intake NOW, let the Flame Plate shatter", with three
+# hundred miners at supper below it, and "Better buried on our own iron". Here a Legion officer swears before the Great
+# Oath-Brazier that Daro only came to talk. Ashkaar judges a lie by combat: contradict him and you fight for your word.
+# Silence is honoured (no reward, no shame); agreeing with him is a lie, and lying in the Hall ends the case against you.
 tr.quest(:AS_TRIAL_OF_TRUTH, {
   :trial => :ASHKAAR, :title => "The Trial of Truth", :giver => "Herald Pyke", :map => 247,
-  :where => "the Hall of Oaths, Pyre Keep", :rank => 3, :points => 4, :rec_level => 41, :chapter => 8,
-  :unlock => "badges >= 6 && switch(120) && var(129) >= 7", :board => true, :tags => [:battle, :moral, :honesty],
-  :summary => "Ashkaar judges a lie by combat. A Legion officer swears that on the night of the caldera crisis the Dominion's hands were clean. You were there.",
+  :where => "the Hall of Oaths, Pyre Keep", :rank => 3, :points => 4, :rec_level => 53, :chapter => 8,
+  :unlock => "badges >= 7", :board => true, :tags => [:battle, :moral, :honesty],
+  :summary => "Ashkaar judges a lie by combat. A Legion officer swears that the night Daro came to Cindervault's Foundry Gate, he only came to talk. You were there.",
   :steps => { :testify => "Testify before the Great Oath-Brazier in the Hall of Oaths.",
               :duel => "Your word contradicts Tribune Halden's. Defend it in the Hall, under oath rules." },
   :reward => { :items => [[:FLAMEORB, 1]] },
   :outcomes => { :silent => { :replace => true } },              # silence is honoured: the points, not the orb
-  :touches => "Caldera result (V110) and the Light Stone (:ch8_lightstone); Ashkaar war politics (S121)",
-  :design => "Whatever you say is a choice with consequences; contradicting the officer starts an ASHKAAR_OFFICER duel on :VOLCANIC under 'oath rules'. Win and the Legion admits the Dominar's order publicly, which nobody in the hall has seen before.",
+  :touches => "Daro at the Foundry Gate (Ch7) and who let him in; Ashkaar war politics",
+  :design => "Whatever you say is a choice with consequences; contradicting the officer starts an ASHKAAR_OFFICER duel on :VOLCANIC under 'oath rules'. Win and the Legion admits it gave Daro the key, which nobody in the hall has heard before.",
   :scenes => {
     :offer => [
-      [:PYKE, :neutral, "The Dominion convenes a Trial of Truth. Tribune Halden of the Legion has sworn an oath about the night of the five bells."],
-      [:PYKE, :neutral, "Every witness who was in Cindervault that night may answer it. You were in Cindervault that night."],
+      [:PYKE, :neutral, "The Dominion convenes a Trial of Truth. Tribune Halden of the Legion has sworn an oath about the night at Cindervault's Foundry Gate."],
+      [:PYKE, :neutral, "Every witness who stood at that gate may answer it. You stood at that gate."],
       [:PYKE, :neutral, "Say true, or say nothing. Both are honoured here. Lying is not."],
       { :choice => "Testify before the brazier?", :options => [
           ["I'll testify.", [{ :accept => true }, { :run => :testify }]],
@@ -229,28 +230,26 @@ tr.quest(:AS_TRIAL_OF_TRUTH, {
     ],
     :testify => [
       { :map => "The Great Oath-Brazier. Tribune Halden stands at it with one palm on the bronze, in red lacquer, very still. The hall is full and very quiet." },
-      [:HALDEN, :neutral, "I swear by the flame: on the night of the five bells, the Dominion's hands were clean."],
-      [:HALDEN, :neutral, "The Meridian put a pipe in our fire. The Hollow poured a lake on it. The Envoy guarded the Light Stone while the city burned, as a friend guards a friend's house."],
-      { :if => "var(110) == 1", :then => [[:HALDEN, :neutral, "Cindervault's forges are cold. That is the Hollow's doing and Zenith's. Not ours."]] },
-      { :if => "var(110) == 2", :then => [[:HALDEN, :neutral, "Zenith has bound the Flame with brass and calls it mended. That is Zenith's doing. Not ours."]] },
-      { :if => "var(110) == 0", :then => [[:HALDEN, :neutral, "A child shut Zenith's tap with their own hands. The Dominion honours it. The Dominion also had no part in what came before."]] },
-      [:PYKE, :neutral, "Witness. You were in the Hearthguild Hall that night. Does his oath stand?"],
+      [:HALDEN, :neutral, "I swear by the flame. Daro of the Ashmarch came to the Foundry Gate that night to talk. He laid no hand on the intake, and he never meant to."],
+      [:HALDEN, :neutral, "He served twelve years in the Legion. He's loud. He has been cold every winter of his life. That isn't treason."],
+      [:HALDEN, :neutral, "And the Legion had no part in it."],
+      [:PYKE, :neutral, "Witness. You stood beside Warden Holloway. Does his oath stand?"],
       { :choice => "What do you say?", :options => [
-          ["Haskar said the Dominar told him to take it.", [
+          ["Daro said to crack the intake and let the Plate shatter.", [
              [:PYKE, :neutral, "...Say it again, for the scribe. Exactly."],
-             "You say it exactly: 'The Dominar told me to take it while everyone was looking at the mountain.' Envoy Haskar's words, to Sigrun, in front of Brann.",
+             "You say it exactly. Then you say what Brann said back, about the three hundred miners eating supper underneath it. Then you say what Daro said to that: 'Better buried on our own iron.'",
              "The hall makes a sound like a held breath. Tribune Halden takes his palm off the bronze.",
              [:HALDEN, :angry, "Then your word and mine can't both stand at this fire. In Ashkaar that's settled the old way."],
              [:PYKE, :neutral, "Oath rules. Steel decides which word stands. Lose, and his oath stands. Win, and the Legion answers for it."],
              { :step => :duel }, { :run => :duel }]],
-          ["I was down at the tap. I'll say nothing.", [
+          ["It was loud, and I was busy. I'll say nothing.", [
              [:PYKE, :neutral, "Say true or say nothing. You said nothing. That is honoured in this hall."],
              [:HALDEN, :neutral, "Then my oath stands."],
              [:PYKE, :neutral, "It stands because nobody answered it. That's not the same as true. The Trial is closed."],
              { :complete => :silent }]],
           ["His oath is true.", [
              "The brazier in the middle of the hall roars up and spits a long tongue of fire straight at the vault.",
-             [:PYKE, :angry, "The flame says otherwise. You were in that hall. You heard the Envoy."],
+             [:PYKE, :angry, "The flame says otherwise. You were at that gate. You heard him."],
              [:PYKE, :neutral, "A witness who lies at the fire is struck from the Trial. Go. Your word is worth nothing here today."],
              { :fail => true }]]] }
     ],
@@ -260,7 +259,8 @@ tr.quest(:AS_TRIAL_OF_TRUTH, {
       { :trainer => [:ASHKAAR_OFFICER, "Halden", 50], :field => :VOLCANIC,
         :won => [
           "Tribune Halden looks at his last Pokémon for a long moment. Then he walks back to the brazier and puts his palm on the bronze again.",
-          [:HALDEN, :sad, "I withdraw my oath. The Envoy took the Light Stone because the Dominar ordered it, while the city burned. The Legion knew."],
+          [:HALDEN, :sad, "I withdraw my oath. The Foundry Gate locks from the inside. Somebody gave Daro a key."],
+          [:HALDEN, :sad, "I gave Daro a key. I have a sister in the Slag Ward. He told me it was to talk."],
           "Nobody in the hall moves. Somewhere in the gallery, an old legionnaire starts to clap, very slowly, and stops because nobody joins in.",
           [:PYKE, :neutral, "Recorded. The Legion has admitted fault before the flame. I have kept this hall for thirty years. I have never written that line."],
           [:PYKE, :neutral, "The Dominion thanks the witness. It will not like you for it. Those are different things here."],

@@ -78,7 +78,7 @@ tr.quest(:EL_STOWAWAYS, {
       [:CRATE_WOMAN, :happy, "There you are! Oh, you horrible things. You stink of customs."],
       [:CRATE_WOMAN, :neutral, "...The Saltmere Harbour Office has one of those machines too. Penny, it's called. It counts everything that comes in."],
       [:CRATE_WOMAN, :sad, "I can't keep them. They're unlisted. If Penny counts them, they go back on a boat that isn't coming."],
-      [:CRATE_WOMAN, :neutral, "You're unlisted too, I hear. NULL. Nobody's counting you. They've picked you; they were in your sleeve before you asked."],
+      [:CRATE_WOMAN, :neutral, "They're not on the manifest, so nobody's going to miss them. They've picked you. They were in your sleeve before you asked."],
       [:CRATE_WOMAN, :neutral, "Not yet, though. Look at them. They'd fit in a thimble, and the roads are all Harbour Offices."],
       [:CRATE_WOMAN, :happy, "I'll keep them in the teapot till they're bigger, and send them on. They'll find you. They found you once."],
       { :gift => :EL_TANDEMAUS },
@@ -93,17 +93,17 @@ tr.quest(:EL_STOWAWAYS, {
 tr.quest(:EL_SAND_CROWN, {
   :trial => :ELOWEN, :title => "The Crown in the Sand", :giver => "the sand-sculptor", :map => 528,
   :where => "the sand Crown on Marram Down", :rank => 1, :points => 3, :rec_level => 18, :chapter => 2,
-  :unlock => "badges >= 1 && switch(108)", :board => true, :tags => [:boss, :event_mon, :spiritual, :comedy],
-  :summary => "Since the Pageant went grey, someone walks out from Saltmere and kicks down the sand Crown on Marram Down every night. Every morning it's back, taller. The sculptor didn't rebuild it.",
+  :unlock => "badges >= 1", :board => true, :tags => [:boss, :event_mon, :spiritual, :comedy],
+  :summary => "Someone walks out from Saltmere and kicks down the sand Crown on Marram Down every night. Every morning it's back, taller. The sculptor didn't rebuild it.",
   :steps => { :ask => "Watch the sand Crown on Marram Down after dark.",
               :report => "Tell the sand-sculptor what has been rebuilding her Crown." },
   :reward => { :items => [[:TM54, 1]] },
   :outcomes => { :centrepiece => { :items => [[:STARDUST, 2]], :effects => "RES+1" } },
-  :touches => "the Pageant hijack (Ch2 key event): Saltmere's anger at the Sovereign; Resonance (Harmony +1 if you leave the Sandygast to be the Crown)",
+  :touches => "Saltmere's ten years without a Festival, or a letter; Resonance (Harmony +1 if you leave the Sandygast to be the Crown)",
   :scenes => {
     :offer => [
-      [:SCULPTOR, :angry, "Every night since the Pageant, somebody walks out from Saltmere and kicks my Crown in."],
-      [:SCULPTOR, :neutral, "'Ask your Sovereign!' they shout. As if the Sovereign's ever been to Marram Down. As if he'd notice a sand Crown."],
+      [:SCULPTOR, :angry, "Every night this week, somebody walks out from Saltmere and kicks my Crown in."],
+      [:SCULPTOR, :neutral, "'Ten years!' they shout. 'Ten years, and NOW you want a Festival!' As if Crownhaven's ever been to Marram Down. As if it'd notice a sand Crown."],
       [:SCULPTOR, :worried, "And every morning it's back. Taller. I didn't rebuild it. I've been sleeping in the wagon with a shovel."],
       [:SCULPTOR, :deadpan, "Something ate the shovel."],
       { :choice => "Watch the Crown tonight?", :options => [
@@ -116,10 +116,10 @@ tr.quest(:EL_SAND_CROWN, {
           "In daylight it's just a very good sand Crown, as tall as you, with a chipped stone in the middle. The sand is warm.",
           "(The sculptor asked you to watch it after dark.)",
           { :end => true }] },
-      { :map => "Moonlight on the dunes. Footsteps on the Saltmere road: a man in a Pageant-goer's good coat, red in the face." },
-      [:HECKLER, :angry, "Ask your Sovereign! ASK HIM! Three hundred years of--"],
+      { :map => "Moonlight on the dunes. Footsteps on the Saltmere road: a man in his good coat, red in the face." },
+      [:HECKLER, :angry, "Ten years! TEN YEARS without a word out of you, and now it's bunting! I'll give you bunt--"],
       "He kicks the Crown. His boot goes in up to the ankle. The sand closes round it.",
-      [:HECKLER, :shocked, "It's got me! The Crown's got me! I take it back! Long live the Sovereign!"],
+      [:HECKLER, :shocked, "It's got me! The Crown's got me! I take it back! It's lovely bunting! LONG LIVE THE BUNTING!"],
       "The sand lets go. He runs all the way back to Saltmere with one boot.",
       "Then the Crown turns round to look at you. There's a shovel handle sticking out of the top of it.",
       { :event_battle => :EL_SANDYGAST,
@@ -163,7 +163,7 @@ tr.quest(:EL_MATRIARCH_HUM, {
   :unlock => "switch(107) && badges >= 8", :board => true, :tags => [:spiritual, :event_mon, :revisit],
   :summary => "Since the Glass Matriarch fell, Mother Aldreth's lantern-loom hums at night. One note, from the direction of Cocoonfall Hollow.",
   :steps => { :ask => "Find what is humming in Cocoonfall Hollow.",
-              :wait => "A small glass cocoon by the Matriarch's nest hums one note under your badge case's chord. It is waiting for a third note (Badge 3)." },
+              :wait => "A small glass cocoon by the Matriarch's nest hums one note. It isn't ready to open (Badge 3)." },
   :reward => { :items => [[:EXPCANDYM, 2]] },
   :touches => "the Glass Matriarch (Ch3 key event) and :ch2_matriarch: a soothed Matriarch's last cocoon hatches to you; a silenced one's is afraid of you",
   :scenes => {
@@ -179,21 +179,21 @@ tr.quest(:EL_MATRIARCH_HUM, {
     :cocoon => [
       { :if => "quest_step(:SELF) == :ask", :then => [
           { :map => "Among the Matriarch's glass cocoons, one is smaller than the others, and warm. It hums." },
-          "You hold your badge case near it. The case answers with its own chord: the Footlight's note and the Weft's.",
-          "The cocoon's note sits just under them, patient, as if it's waiting for a third."] },
+          "You hum the note back, as near as you can get it. The cocoon waits, and hums it again, as if you'd nearly had it.",
+          "It's warmer than it was."] },
       { :if => "badges >= 3", :then => [{ :run => :hatch }], :else => [
-          { :if => "quest_step(:SELF) == :wait", :then => ["The little cocoon hums under the glass. Your case has two notes. It wants three."] },
+          { :if => "quest_step(:SELF) == :wait", :then => ["The little cocoon hums under the glass. It isn't ready."] },
           { :step => :wait }] }
     ],
     :hatch => [
-      "Your badge case sounds three notes together: the Footlight, the Weft, and the new one from Ebbmouth. The cocoon's hum climbs to meet them.",
+      "You hum it again. This time the cocoon hums with you, and climbs, and doesn't stop.",
       "The glass cracks like ice on a pond. A Joltik tumbles out, fizzing, and looks up at you with four bright eyes.",
       { :if => "choice(:ch2_matriarch) == :soothe", :then => [
           "It remembers you. You sat with its mother all night while she calmed.",
-          "It climbs your sleeve and settles in your collar, humming in tune with the case.",
+          "It climbs your sleeve and settles in your collar, still humming.",
           { :gift => :EL_JOLTIK }, { :complete => :soothed }
         ], :else => [
-          "It sees your hand, and the static goes out of its fur. It remembers the hand that emptied its mother.",
+          "It sees your hand, and the static goes out of its fur. It remembers who cut the thread.",
           "It bares its mandibles, and every hair stands up.",
           { :event_battle => :EL_JOLTIK,
             :caught => ["It goes quiet in the ball. Maybe it will hum again, one day.", { :complete => :silenced }],

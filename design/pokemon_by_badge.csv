@@ -514,7 +514,6 @@ Exeggcute,EXEGGCUTE,Grass/Psychic,325,8,Act III,8,Gym 9 Juno Hale,wild,"Prism Fa
 Farfetch'd (form 1),FARFETCHD_1,Fighting,377,8,Act III,8,Gym 9 Juno Hale,wild,"The Royal Chase (grass, 6%, Lv 53-58)",,Juno Hale (Grass),,
 Flabébé,FLABEBE,Fairy,303,8,Act III,8,Gym 9 Juno Hale,wild,"Thistledown Lea (grass, 4%, Lv 54-57, after Badge 8)",,Juno Hale (Grass),,
 Floette,FLOETTE,Fairy,371,8,Act III,8,Gym 9 Juno Hale,wild,"The Briarway (grass, 15%, Lv 54-56)",,Juno Hale (Grass),,
-Floette (form 4),FLOETTE_4,Fairy,371,8,Act III,8,Gym 9 Juno Hale,event,"the Heartgarden, Verdance (gift, Lv 44; quest EL_EVER_BLOOM)",,Juno Hale (Grass),,
 Greavard,GREAVARD,Ghost,290,8,Act III,8,Gym 9 Juno Hale,wild,"Thistledown Manor (cave, 5%, Lv 54-57, after Badge 8)",,Juno Hale (Grass),,
 Grimer (form 1),GRIMER_1,Poison/Dark,325,8,Act III,8,Gym 9 Juno Hale,wild,"Miasma Caverns B1F (cave, 4%, Lv 54-57, after Badge 8)",,Juno Hale (Grass),hits,
 Grubbin,GRUBBIN,Bug,300,8,Act III,8,Gym 9 Juno Hale,wild,"Gossamer Wood (grass, 4%, Lv 54-57, after Badge 8)",,Juno Hale (Grass),hits,
@@ -589,7 +588,6 @@ Darmanitan,DARMANITAN,Fire,480,8,Act III,8,Gym 9 Juno Hale,evolution,from Daruma
 Dragalge,DRAGALGE,Poison/Dragon,494,8,Act III,8,Gym 9 Juno Hale,evolution,from Skrelp,Lv 48,Juno Hale (Grass),hits,
 Exeggutor,EXEGGUTOR,Grass/Psychic,530,8,Act III,8,Gym 9 Juno Hale,evolution,from Exeggcute,Leafstone,Juno Hale (Grass),,
 Florges,FLORGES,Fairy,552,8,Act III,8,Gym 9 Juno Hale,evolution,from Floette,Shinystone,Juno Hale (Grass),,
-Florges (form 4),FLORGES_4,Fairy,552,8,Act III,8,Gym 9 Juno Hale,evolution,from Floette (form 4),Shinystone,Juno Hale (Grass),,
 Galvantula,GALVANTULA,Bug/Electric,472,8,Act III,8,Gym 9 Juno Hale,evolution,from Joltik,Lv 36,Juno Hale (Grass),hits,
 Goodra,GOODRA,Dragon,600,8,Act III,8,Gym 9 Juno Hale,evolution,from Sliggoo,Lv 50,Juno Hale (Grass),,
 Heliolisk,HELIOLISK,Electric/Normal,481,8,Act III,8,Gym 9 Juno Hale,evolution,from Helioptile,Sunstone,Juno Hale (Grass),,
@@ -619,6 +617,7 @@ Zoroark,ZOROARK,Dark,510,8,Act III,8,Gym 9 Juno Hale,evolution,from Zorua,Lv 30,
 Arctovish,ARCTOVISH,Water/Ice,505,9,Act III,9,Gym 10 Anja Sorrel,event,"The Whalebone Road, thawing out of the road-ice (battle, Lv 58; quest None)",,Anja Sorrel (Ice),,
 Brambleghast,BRAMBLEGHAST,Grass/Ghost,480,9,Act III,9,Gym 10 Anja Sorrel,wild,"The Bride Grove (grass, 4%, Lv 60-63)",,Anja Sorrel (Ice),,
 Cryogonal,CRYOGONAL,Ice,515,9,Act III,9,Gym 10 Anja Sorrel,wild,"Frostfang Pass (cave, 8%, Lv 58-62)",,Anja Sorrel (Ice),,
+Floette (form 4),FLOETTE_4,Fairy,371,9,Act III,9,Gym 10 Anja Sorrel,event,"the Heartgarden, Verdance (gift, Lv 44; quest EL_EVER_BLOOM)",,Anja Sorrel (Ice),,
 Gourgeist,GOURGEIST,Ghost/Grass,494,9,Act III,9,Gym 10 Anja Sorrel,wild,"The Bride Grove (grass, 6%, Lv 60-63)",,Anja Sorrel (Ice),,
 Mr. Mime (form 1),MRMIME_1,Ice/Psychic,460,9,Act III,9,Gym 10 Anja Sorrel,wild,"Frostfang Pass (cave, 10%, Lv 58-62)",,Anja Sorrel (Ice),,
 Natu,NATU,Psychic/Flying,320,9,Act III,9,Gym 10 Anja Sorrel,event,"The Gossamer Heartwood Lamps, Gossamer Heartwood (gift, Lv 56; quest None)",,Anja Sorrel (Ice),,
@@ -628,6 +627,7 @@ Sawsbuck (form 3),SAWSBUCK_3,Normal/Grass,475,9,Act III,9,Gym 10 Anja Sorrel,eve
 Tatsugiri (form 1),TATSUGIRI_1,Dragon/Water,475,9,Act III,9,Gym 10 Anja Sorrel,event,"the ice-fishing flats, Rimeholt (gift, Lv 48; quest IS_ELEVEN_YEARS)",,Anja Sorrel (Ice),,
 Trevenant,TREVENANT,Ghost/Grass,474,9,Act III,9,Gym 10 Anja Sorrel,wild,"The Bride Grove (grass, 6%, Lv 60-63)",,Anja Sorrel (Ice),,
 Tyrunt,TYRUNT,Rock/Dragon,362,9,Act III,9,Gym 10 Anja Sorrel,event,"The Snowbriar Dials, Snowbriar (gift, Lv 56; quest None)",,Anja Sorrel (Ice),hits,
+Florges (form 4),FLORGES_4,Fairy,552,9,Act III,9,Gym 10 Anja Sorrel,evolution,from Floette (form 4),Shinystone,Anja Sorrel (Ice),,
 Mr. Rime,MRRIME,Ice/Psychic,520,9,Act III,9,Gym 10 Anja Sorrel,evolution,from Mr. Mime (form 1),Lv 42,Anja Sorrel (Ice),,
 Sandslash (form 1),SANDSLASH_1,Ice/Steel,450,9,Act III,9,Gym 10 Anja Sorrel,evolution,from Sandshrew (form 1),Icestone,Anja Sorrel (Ice),hits,
 Tyrantrum,TYRANTRUM,Rock/Dragon,521,9,Act III,9,Gym 10 Anja Sorrel,evolution,from Tyrunt,Lv 39,Anja Sorrel (Ice),hits,
@@ -917,7 +917,7 @@ Machamp,MACHAMP,Fighting,505,18,Act V,18,Festival,wild,"Sovereign's Ascent 1F (c
 Magmortar,MAGMORTAR,Fire,540,18,Act V,18,Festival,wild,"The Glassfall Scar (grass, 6%, Lv 89-93)",,,,
 Porygon-Z,PORYGONZ,Normal,535,18,Act V,18,Festival,wild,"The Glassfall Scar (grass, 6%, Lv 89-93)",,,,
 Rhyperior,RHYPERIOR,Ground/Rock,535,18,Act V,18,Festival,wild,"Sovereign's Ascent 2F (cave, 6%, Lv 87-92)",,,,
-Arceus,ARCEUS,Normal,720,19,post-game,18,post-game,event,"the Prism Arena, on the Ring where Valen held it (boss, Lv 100; quest PG_ARCEUS)",,,,yes
+Arceus,ARCEUS,Normal,720,19,post-game,18,post-game,event,"the Prism Arena, on the Ring (boss, Lv 100; quest PG_ARCEUS)",,,,yes
 Articuno,ARTICUNO,Ice/Flying,580,19,post-game,18,post-game,event,"Odessa: the Hoarwood (boss, Lv 85; quest PG_ROAMERS)",,,,yes
 Azelf,AZELF,Psychic,580,19,post-game,18,post-game,event,"Lake Sallow (650): Will (boss, Lv 84; quest PG_LAKES)",,,,yes
 Calyrex,CALYREX,Psychic/Grass,500,19,post-game,18,post-game,event,"the Hoarwood's old harvest field (701) (boss, Lv 93; quest PG_CALYREX)",,,,yes
@@ -940,7 +940,7 @@ Heatran,HEATRAN,Fire/Steel,600,19,post-game,18,post-game,event,"Brann: the Cinde
 Hoopa,HOOPA,Psychic/Ghost,600,19,post-game,18,post-game,event,"Nyx: a ring for sale in the Moon Market (boss, Lv 86; quest PG_ROAMERS)",,,,yes
 Iron Leaves,IRONLEAVES,Grass/Psychic,590,19,post-game,18,post-game,event,"Shardfall Deep Crater (Future Echo) (boss, Lv 94; quest PG_PARADOX)",,,,
 Jirachi,JIRACHI,Steel/Psychic,600,19,post-game,18,post-game,event,"Tamsin: a wish-tag on the Lantern Rope (boss, Lv 84; quest PG_ROAMERS)",,,,yes
-Kubfu,KUBFU,Fighting,385,19,post-game,18,post-game,event,"the Iron Pit (263), after five rounds (gift, Lv 80; quest PG_KUBFU)",,,,yes
+Kubfu,KUBFU,Fighting,385,19,post-game,18,post-game,event,"the Iron Pit, after five rounds (gift, Lv 80; quest PG_KUBFU)",,,,yes
 Kyogre,KYOGRE,Water,670,19,post-game,18,post-game,event,"the Vault Depths under Whalebone Keep (318): Anja (boss, Lv 95; quest PG_WEATHER_TRIO)",,,,yes
 Kyurem,KYUREM,Dragon/Ice,660,19,post-game,18,post-game,event,"the Frostfang core (boss, Lv 98; quest PG_TAO_TRIO)",,,,yes
 Latias,LATIAS,Dragon/Psychic,600,19,post-game,18,post-game,event,"Marisol: the Hallow Strait (900) (boss, Lv 86; quest PG_ROAMERS)",,,,yes
@@ -978,7 +978,7 @@ Tapu Lele,TAPULELE,Psychic/Fairy,570,19,post-game,18,post-game,event,"Shardfall 
 Tatsugiri,TATSUGIRI,Dragon/Water,475,19,post-game,18,post-game,wild,"Tide-Vault Shoals (surfing, 15%, Lv 90-98)",,,,
 Terrakion,TERRAKION,Rock/Fighting,580,19,post-game,18,post-game,event,"Kaito: the Long Drop (boss, Lv 86; quest PG_ROAMERS)",,,,yes
 Ting-Lu,TINGLU,Dark/Ground,570,19,post-game,18,post-game,event,"Ossaria Ruin Shrine (boss, Lv 93; quest PG_RUIN_QUARTET)",,,,yes
-Type: Null,TYPENULL,Normal,534,19,post-game,18,post-game,event,"the Meridian Black Site (699), the cradle (gift, Lv 82; quest PG_TYPENULL)",,,,yes
+Type: Null,TYPENULL,Normal,534,19,post-game,18,post-game,event,"the Meridian Black Site, the cradle (gift, Lv 82; quest PG_TYPENULL)",,,,yes
 Uxie,UXIE,Psychic,580,19,post-game,18,post-game,event,"Mirror Mere (Lucent): Knowledge (boss, Lv 84; quest PG_LAKES)",,,,yes
 Victini,VICTINI,Psychic/Fire,600,19,post-game,18,post-game,event,"Dorian: the Lantern Theatre's lucky seat (boss, Lv 84; quest PG_ROAMERS)",,,,yes
 Virizion,VIRIZION,Grass/Fighting,580,19,post-game,18,post-game,event,"Juno: the Royal Chase (boss, Lv 86; quest PG_ROAMERS)",,,,yes
@@ -988,7 +988,7 @@ Wo-Chien,WOCHIEN,Dark/Grass,570,19,post-game,18,post-game,event,"Elowen Ruin Shr
 Zapdos,ZAPDOS,Electric/Flying,580,19,post-game,18,post-game,event,"Odessa: the Stormfront (boss, Lv 85; quest PG_ROAMERS)",,,,yes
 Zekrom,ZEKROM,Dragon/Electric,680,19,post-game,18,post-game,event,"the Stormwatch Spire roof (746): Rook (boss, Lv 95; quest PG_TAO_TRIO)",,,,yes
 Zeraora,ZERAORA,Electric,600,19,post-game,18,post-game,event,"Magnus: the Cogsworth grid at night (boss, Lv 86; quest PG_ROAMERS)",,,,yes
-Zygarde (form 2),ZYGARDE_2,Dragon/Ground,708,19,post-game,18,post-game,event,"Valen's memorial (Crownhaven) (boss, Lv 98; quest PG_ZYGARDE)",,,,yes
+Zygarde (form 2),ZYGARDE_2,Dragon/Ground,708,19,post-game,18,post-game,event,"Harlan's plinth (Crownhaven) (boss, Lv 98; quest PG_ZYGARDE)",,,,yes
 Naganadel,NAGANADEL,Poison/Dragon,540,19,post-game,18,post-game,evolution,from Poipole,HasMove DRAGONPULSE,,,yes
 Silvally,SILVALLY,Normal,570,19,post-game,18,post-game,evolution,from Type: Null,Happiness,,,yes
 Urshifu,URSHIFU,Fighting/Dark,550,19,post-game,18,post-game,evolution,from Kubfu,Event 1,,,yes

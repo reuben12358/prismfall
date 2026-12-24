@@ -155,8 +155,8 @@ events:
         \ pbMessage(_INTL(\"Nyx's velvet-bound Ledger rests under a brass lamp. A neat brass note sits atop the pages:\"))\n  pbMessage(_INTL(\"\\\"Everything has\
         \ a price, sweetheart. Return ONE of the three dossiers you lifted from my Vault, and its matching strongbox clicks open.\\\"\"))\n  cmd = pbMessage(_INTL(\"\
         Which dossier will you sell back to Nyx? (You may only choose ONE!)\"), [\n    _INTL(\"Guard Rotas (unlocks West TM Strongbox)\"),\n    _INTL(\"Sump Barons'\
-        \ Tithe (unlocks Center Seed Strongbox)\"),\n    _INTL(\"Your Own File (unlocks East Lore Strongbox)\"),\n    _INTL(\"Step away for now\")\n  ], 4)\n  if\
-        \ cmd == 0\n    pbSEPlay(\"Mining found all\", 85, 100) rescue nil\n    $game_variables[966] = 1\n    pfm_set(:g16_ledger, :rotas) if defined?(pfm_set)\n\
+        \ Tithe (unlocks Center Seed Strongbox)\"),\n    _INTL(\"The Crucible File (unlocks East Lore Strongbox)\"),\n    _INTL(\"Step away for now\")\n  ], 4)\n\
+        \  if cmd == 0\n    pbSEPlay(\"Mining found all\", 85, 100) rescue nil\n    $game_variables[966] = 1\n    pfm_set(:g16_ledger, :rotas) if defined?(pfm_set)\n\
         \    $game_map.need_refresh = true\n    pbMessage(_INTL(\"You slide the Guard Rotas dossier into the Ledger's brass clasp. A sharp click echoes from the WEST\
         \ strongbox!\"))\n  elsif cmd == 1\n    pbSEPlay(\"Mining found all\", 85, 100) rescue nil\n    $game_variables[966] = 2\n    pfm_set(:g16_ledger, :tithe)\
         \ if defined?(pfm_set)\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"You slide the Sump Barons' Tithe dossier into the Ledger's brass clasp. A\
@@ -178,8 +178,8 @@ events:
         \ pbMessage(_INTL(\"Nyx's velvet-bound Ledger rests under a brass lamp. A neat brass note sits atop the pages:\"))\n  pbMessage(_INTL(\"\\\"Everything has\
         \ a price, sweetheart. Return ONE of the three dossiers you lifted from my Vault, and its matching strongbox clicks open.\\\"\"))\n  cmd = pbMessage(_INTL(\"\
         Which dossier will you sell back to Nyx? (You may only choose ONE!)\"), [\n    _INTL(\"Guard Rotas (unlocks West TM Strongbox)\"),\n    _INTL(\"Sump Barons'\
-        \ Tithe (unlocks Center Seed Strongbox)\"),\n    _INTL(\"Your Own File (unlocks East Lore Strongbox)\"),\n    _INTL(\"Step away for now\")\n  ], 4)\n  if\
-        \ cmd == 0\n    pbSEPlay(\"Mining found all\", 85, 100) rescue nil\n    $game_variables[966] = 1\n    pfm_set(:g16_ledger, :rotas) if defined?(pfm_set)\n\
+        \ Tithe (unlocks Center Seed Strongbox)\"),\n    _INTL(\"The Crucible File (unlocks East Lore Strongbox)\"),\n    _INTL(\"Step away for now\")\n  ], 4)\n\
+        \  if cmd == 0\n    pbSEPlay(\"Mining found all\", 85, 100) rescue nil\n    $game_variables[966] = 1\n    pfm_set(:g16_ledger, :rotas) if defined?(pfm_set)\n\
         \    $game_map.need_refresh = true\n    pbMessage(_INTL(\"You slide the Guard Rotas dossier into the Ledger's brass clasp. A sharp click echoes from the WEST\
         \ strongbox!\"))\n  elsif cmd == 1\n    pbSEPlay(\"Mining found all\", 85, 100) rescue nil\n    $game_variables[966] = 2\n    pfm_set(:g16_ledger, :tithe)\
         \ if defined?(pfm_set)\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"You slide the Sump Barons' Tithe dossier into the Ledger's brass clasp. A\

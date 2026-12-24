@@ -53,16 +53,34 @@ POSTGAME_OLD = re.compile(r'Kestrel|Dask|Sweetrot|Meridian|Voss\b|Calla\b|Choir|
 SCENES = {
     140: ({'Woman from the ferry'}, 'greets you from the old crossing'),
     284: ({'Thornguard Sergeant'}, 'waves the old Warden through'),
+    263: ({'Quest: Two Lucarios'}, 'Garret stands on the same map with the same fight'),
+    483: ({'Ruin Post-Game: The Unimprinted Remnant'}, 'the old Ruin route: nobody can take the contract on a new save'),
+    406: ({'Zekrom (bound)', 'The cage'}, 'the old Engine Core: Zekrom wakes in the new one (Chapter 15); the core opens after the credits'),
     425: ({"Nyx's Courier (Second Barricade)", 'Lantern Protestor', 'Directorate Shield Sentry'} |
           {'Barricade Standoff Trigger %d' % n for n in range(9, 25)} | {'Shield line %d' % n for n in range(1, 7)} |
           {'Lantern crowd %d' % n for n in range(1, 6)}, 'the old stand on Barons Stair, with its game over'),
     440: ({'Envoy Hallgerd (Isenmar)', 'Envoy Tavi (Ashkaar)'}, 'the old peace talks'),
     482: ({'Ch20: Archseer Dask (Veil Gate Stays Shut)'}, 'and sets the chapter'),
     499: ({'Ch20: Day 1 Opening Ceremony Herald'}, 'the old Festival'),
+    698: ({'The Leaderless'}, 'starts the old Chapter 10 for anyone who talks to Brother Wick'),
+    682: ({'Quest: Gerald'}, 'the crown-stand on the same map tells the same story, with the Queen in it'),
     680: ({'Lift Road Branch Trigger %d' % n for n in range(1, 6)}, 'the old Chapter 10, from Chapter 10 on'),
+    783: ({'Groudon Undersands Boss', 'Professor Sahar (Glyph Chamber)'}, 'Groudon wakes in Darkglass Mine now (Chapter 13)'),
     756: ({'The Scar'}, 'plays by itself from Chapter 13 and gives you a scar'),
     826: ({'Nyx Return Line to Sump Docks'}, 'the old Chapter 17'),
     852: ({'Ch18 Throat Gate Beat (Corvin / Wenlow Satchel)'}, 'the old Chapter 18'),
+}
+# Side content the rules above took for the old plot, and isn't (Claude, 2026-12-24, each read through): it stands on its
+# own, the old story only happened to be going on around it.
+KEEP = {
+    106: {'Lin'}, 910: {'Lin'},                                   # the last superboss (CR_LIN, the Ledger Lens)
+    220: {'Zara'}, 423: {'Zara', 'Mother Gutter (Ledger)', 'Sweetrot Echo (Postgame)'},
+    346: {'Dask and Ilsa'},                                       # PG_LAKES
+    # the Lightless Deep: a whole side dungeon, whose boss and sleepers had gone and left an empty room at the bottom
+    844: {'Mother Gutter (First Thrall)'} | {'Thrall %d (%s)' % (n + 1, w) for n, w in enumerate(
+        ('Moon Baker', 'Sump Dockhand', 'Market Porter', 'Tallow Chandler', 'Sewer Runner', 'Stall Clerk', 'Silk Mender', 'Lantern Girl',
+         'Spice Vendor', 'Moon Broker', 'Lamp Runner', 'Gloom Weaver'))},
+    845: {'Pecharunt (Lightless Deep Boss)'} | {'Sanctum Thrall %d' % n for n in range(1, 11)},
 }
 BATTLE = re.compile(r'TrainerBattle\.start\(\s*:(\w+)|Bosses\.wild_battle\(:(\w+)')
 USEFUL = re.compile(r'pbReceiveItem|pbItemBall|pbAddPokemon|pbAddToParty|pf_gift|heal_party|pbPokemonMart|player_new_map_id|'
@@ -137,6 +155,7 @@ def scan():
                         re.fullmatch(r'[A-Z][A-Z_]+', sheet) and not sheet.startswith('NPC') and p0.graphic.opacity != 0:
                     why = 'CAST ' + sheet
             if not why: continue
+            if nm in KEEP.get(mid, ()): kept.append((mid, nm, why, 'side content (KEEP)')); continue
             txt = text_of(ev)
             sheet = ev.pages[0].graphic.character_name or ''
             reason = None
@@ -149,7 +168,7 @@ def scan():
         # the post-game: a page behind S160 (or a script that tests it) that speaks of the old plot
         for ev in m.events.values():
             nm = ev.name or ''
-            if nm.startswith('RB ') or nm in ret[mid] or nm in retire[mid] or not ev.pages: continue
+            if nm.startswith('RB ') or nm in ret[mid] or nm in retire[mid] or not ev.pages or nm in KEEP.get(mid, ()): continue
             if 'Gym' in mapname.get(mid, ''): continue
             for pg in ev.pages:
                 c = pg.condition
@@ -161,6 +180,10 @@ def scan():
                 if ev.id in moved: kept.append((mid, nm, 'POSTGAME ' + hit.group(0), 'a reboot scene moves it')); break
                 retire[mid][nm] = 'POSTGAME ' + hit.group(0)
                 break
+    for mid, names in KEEP.items():
+        there = {ev.name for ev in M.load_file(os.path.join(ROOT, 'maps_out', 'Data', 'Map%03d.rxdata' % mid)).events.values()}
+        for nm in sorted(names):
+            if nm not in there: raise SystemExit('reboot_retire: KEEP names %r, which is not on map %d' % (nm, mid))
     for mid, (names, _why) in SCENES.items():
         m = M.load_file(os.path.join(ROOT, 'maps_out', 'Data', 'Map%03d.rxdata' % mid))
         there = {ev.name for ev in m.events.values()}

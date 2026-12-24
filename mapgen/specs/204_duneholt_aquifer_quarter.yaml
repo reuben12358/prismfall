@@ -758,6 +758,24 @@ events:
     graphic: {sprite: '', dir: down, tile: 18118}
     cond:
       var: [CH14_STEP, 11]
+  - cond:
+      var: [STORY_CHAPTER, 14]
+    story: new_story_lines
+    commands:
+    - if: 'pbRgssExists?("Data/Map783.rxdata") ? true : false'
+      then:
+      - {se: Door enter}
+      - {script: pfm_fade_out(10)}
+      - transfer: {map: 783, x: 27, y: 48, dir: up}
+      - {script: pfm_fade_in(10)}
+      else:
+      - {script: 'pbSEPlay("Anim/Wind1", 60, 40)
+
+          pfm_glow(50, 20, 0, 10, 10)'}
+      - 'Sahar''s Foreman: Ropes aren''t rigged yet. Nobody goes down till the crew''s ready.'
+    trigger: action
+    move: fixed
+    graphic: {sprite: '', dir: down, tile: 18118}
   at: [21, 18]
   story: ch14
 - type: event

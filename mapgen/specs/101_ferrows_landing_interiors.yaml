@@ -4964,90 +4964,52 @@ raw: data/raw/106.npy
 tileset: 34
 events:
 - type: warp
-  at:
-  - 4
-  - 9
-  to:
-    map: 105
-    x: 10
-    y: 7
-    dir: down
+  at: [4, 9]
+  to: {map: 105, x: 10, y: 7, dir: down}
   se: Door exit
 - type: event
   name: Hesper Vane
   pages:
   - commands:
-    - An old woman is polishing the great lamp with a rag. She is shouting down the stairwell.
-    - '\pf[HESPER,angry,,Hesper Vane]Hesper: —and if I find straw in my good boots AGAIN, Kestrel Vane, I''ll—'
+    - {script: 'pbSEPlay("Anim/Wind1", 20, 150)'}
+    - {wait: 10}
+    - '\pf[HESPER,deadpan,,Hesper Vane]Hesper: Thirty years, and it still smears in the one corner.'
     - move:
         who: Hesper Vane
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
-    - anim:
-      - Hesper Vane
-      - 3
-    - The rag drops.
-    - wait: 60
-    - '\pf[HESPER,shocked,shock,Hesper Vane]Hesper: ...'
-    - '\pf[HESPER,angry,,Hesper Vane]Hesper: Who let you up here? Get out. Lighthouse is closed. Sea''s closed. Everything''s
-      closed.'
-    - choices:
-      - Do you know me?
-      - I'm sorry.
-      - '...'
-      branches:
-      - - '\pf[HESPER,angry,,Hesper Vane]Hesper: I don''t know anybody. I''m seventy-eight. I''ve forgotten more people than
-          you''ve met.'
-      - - '\pf[HESPER,sad,,Hesper Vane]Hesper: ...Don''t be sorry. Sorry''s no use to a lamp.'
-      - - '\pf[HESPER,sad,,Hesper Vane]Hesper: Stars. You even stand like— no.'
+    - anim: [Hesper Vane, 3]
+    - {wait: 16}
+    - '\pf[HESPER,annoyed,,Hesper Vane]Hesper: Who let you up here? Lighthouse is closed. Sea''s closed. Did you read the note?'
+    - choices: [The note just said lamp day., I'm sorry., '...']
       cancel: 3
-    - '\pf[HESPER,neutral,,Hesper Vane]Hesper: You''re the one the boy fought on the quay. He came home swearing. That means
-      he liked it.'
-    - '\pf[HESPER,neutral,,Hesper Vane]Hesper: Keep away from him. Everyone who gets near that boy''s mother''s ghost gets
-      hurt.'
+      branches:
+      - ['\pf[HESPER,deadpan,,Hesper Vane]Hesper: ...So it does. I should write a better note.']
+      - ['\pf[HESPER,deadpan,,Hesper Vane]Hesper: Don''t be sorry. Sorry''s no use to a lamp.']
+      - ['\pf[HESPER,deadpan,,Hesper Vane]Hesper: Nothing to say for yourself. Good. The last one sang.']
+    - '\pf[HESPER,neutral,,Hesper Vane]Hesper: Off the packet, then. One of Imelda''s. Eighteen Gyms and a sandwich.'
+    - 'Hesper: Go on. Look at the sea, it''s what people come up for. Don''t touch the lens.'
     - move:
         who: Hesper Vane
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - selfswitch:
-      - A
-      - true
+    - selfswitch: [A, true]
     trigger: autorun
     move: fixed
-    graphic:
-      sprite: NPC 11
-      dir: up
+    graphic: {sprite: NPC 11, dir: up}
+    story: new_story_lines
   - commands:
     - if: pfm?(:saw_mirror) && !pfm?(:hesper_mirror)
       then:
-      - '\pf[HESPER,angry]Hesper: Leave it. It shows the truth crooked, same as everything.'
-      - script: pfm_set(:hesper_mirror)
-      else:
-      - '\pf[HESPER,angry]Hesper: Lighthouse is closed. Sea''s closed. Everything''s closed.'
+      - '\pf[HESPER,deadpan]Hesper: Leave that mirror. It shows the truth crooked, same as everything.'
+      - {script: 'pfm_set(:hesper_mirror)'}
+      else: ['\pf[HESPER,deadpan]Hesper: Still here? The stairs go down as well, you know.']
+    cond: {self: A}
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 11
-      dir: up
-    cond:
-      self: A
-  - commands:
-    - Gran's asleep in her chair. The blanket's slipped, and her pipe's gone out in her hand.
-    trigger: action
-    move: fixed
-    graphic:
-      sprite: NPC 11
-      dir: down
-    cond:
-      var:
-      - INTERLUDE_ACTIVE
-      - 1
-    story: interlude1
-  at:
-  - 6
-  - 7
+    graphic: {sprite: NPC 11, dir: up}
+    story: new_story_lines
+  at: [6, 7]
 - type: event
   name: Lamplight (lamp room)
   pages:
@@ -5055,52 +5017,41 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - script: pfm_fade_in(30)
-    - wait: 30
+    - {script: pfm_fade_in(30)}
+    - {wait: 30}
     - 'Wireless: "...the Lowlight... twelve... the Mandate..."'
-    - wait: 16
+    - {wait: 16}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - se: GUI storage put down
-    - wait: 24
+    - {se: GUI storage put down}
+    - {wait: 24}
     - '\pf[KESTREL,neutral,,PLAYER]Kestrel: Twelve.'
     - move:
         who: player
-        route:
-        - turn_right
+        route: [turn_right]
         wait: true
-    - wait: 10
+    - {wait: 10}
     - 'Kestrel: She''d never. She''d NEVER. Not a city. Not children.'
     - move:
         who: player
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
-    - wait: 14
+    - {wait: 14}
     - '\pf[KESTREL,sad,,PLAYER]Kestrel: ...So it isn''t her. Good. That''s good. That''s what I wanted.'
-    - selfswitch:
-      - A
-      - true
+    - selfswitch: [A, true]
     trigger: autorun
     move: fixed
     cond:
-      var:
-      - INTERLUDE_ACTIVE
-      - 1
+      var: [INTERLUDE_ACTIVE, 1]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - INTERLUDE_ACTIVE
-      - 1
+      var: [INTERLUDE_ACTIVE, 1]
       self: A
-  at:
-  - 0
-  - 0
+  at: [0, 0]
   story: interlude1
 - type: event
   name: Wireless
@@ -5110,19 +5061,13 @@ events:
     move: fixed
   - commands:
     - if: $game_self_switches[[106, %EV[Lamplight (lamp room)]%, 'A']]
-      then:
-      - The wireless. Off. It can stay off.
-      else:
-      - 'Wireless: "...twelve... the Mandate..."'
+      then: [The wireless. Off. It can stay off.]
+      else: ['Wireless: "...twelve... the Mandate..."']
     trigger: action
     move: fixed
     cond:
-      var:
-      - INTERLUDE_ACTIVE
-      - 1
-  at:
-  - 2
-  - 4
+      var: [INTERLUDE_ACTIVE, 1]
+  at: [2, 4]
   story: interlude1
 - type: event
   name: Lamplight finale
@@ -5133,27 +5078,17 @@ events:
   - commands:
     - move:
         who: player
-        route:
-        - right
-        - down
-        - down
-        - turn_down
+        route: [right, down, down, turn_down]
         wait: true
-    - wait: 20
-    - script: pfm_il1_boat
+    - {wait: 20}
+    - {script: pfm_il1_boat}
     - '\pf[KESTREL,deadpan,,PLAYER]Kestrel: Edda. Of course it''s Edda.'
-    - switch:
-      - EDDA_SMUGGLER
-      - true
+    - switch: [EDDA_SMUGGLER, true]
     - move:
         who: player
-        route:
-        - up
-        - up
-        - up
-        - turn_right
+        route: [up, up, up, turn_right]
         wait: true
-    - wait: 40
+    - {wait: 40}
     - He tucks the blanket up round her. She doesn't wake. Or she lets him think she doesn't.
     - '\pf[KESTREL,neutral,,PLAYER]Kestrel: If you''re alive, I''ll find you.'
     - 'Kestrel: And if you''re not, I''ll find whoever said you weren''t.'
@@ -5163,64 +5098,46 @@ events:
         - down
         - left
         - turn_down
-        - se: Door exit
-        - opacity: 170
+        - {se: Door exit}
+        - {opacity: 170}
         - wait 2
-        - opacity: 90
+        - {opacity: 90}
         - wait 2
-        - opacity: 0
+        - {opacity: 0}
         - wait 2
         wait: true
-    - wait: 44
-    - script: pbSEPlay("Door enter", 80, 80)
-    - wait: 50
+    - {wait: 44}
+    - {script: 'pbSEPlay("Door enter", 80, 80)'}
+    - {wait: 50}
     - move:
         who: Hesper Vane
-        route:
-        - wait 10
-        - turn_left
+        route: [wait 10, turn_left]
         wait: true
-    - wait: 16
+    - {wait: 16}
     - '\pf[HESPER,sad,,Hesper Vane]Hesper: Oh, my boy. Don''t.'
-    - wait: 30
-    - script: pfm_fade_out(30)
-    - script: pfm_il1_end
-    - script: pfm_card(:PF_ACT1_END, "END OF ACT I")
-    - var:
-      - CH5_STEP
-      - 13
-    - var:
-      - STORY_ACT
-      - 2
-    - var:
-      - STORY_CHAPTER
-      - 6
-    - script: pf_chapter_card(6) if defined?(pf_chapter_card)
+    - {wait: 30}
+    - {script: pfm_fade_out(30)}
+    - {script: pfm_il1_end}
+    - {script: 'pfm_card(:PF_ACT1_END, "END OF ACT I")'}
+    - var: [CH5_STEP, 13]
+    - var: [STORY_ACT, 2]
+    - var: [STORY_CHAPTER, 6]
+    - {script: 'pf_chapter_card(6) if defined?(pf_chapter_card)'}
     - move:
         who: player
         route:
-        - opacity: 255
+        - {opacity: 255}
         wait: true
-    - selfswitch:
-      - A
-      - false
-    - transfer:
-        map: 182
-        x: 7
-        y: 6
-        dir: down
-    - heal: 0
-    - script: pfm_fade_in(40)
+    - selfswitch: [A, false]
+    - transfer: {map: 182, x: 7, y: 6, dir: down}
+    - {heal: 0}
+    - {script: pfm_fade_in(40)}
     trigger: autorun
     move: fixed
     cond:
-      var:
-      - INTERLUDE_ACTIVE
-      - 1
+      var: [INTERLUDE_ACTIVE, 1]
       self: A
-  at:
-  - 1
-  - 0
+  at: [1, 0]
   story: interlude1
 - type: event
   name: Gallery W
@@ -5232,24 +5149,18 @@ events:
   - commands:
     - if: pfm?(:il1_packed) && !pfm?(:il1_boat)
       then:
-      - script: pfm_set(:il1_boat)
+      - {script: 'pfm_set(:il1_boat)'}
       - move:
           who: player
-          route:
-          - right
-          - turn_down
+          route: [right, turn_down]
           wait: true
-      - script: pbSetSelfSwitch(%EV[Lamplight finale]%, "A", true)
+      - {script: 'pbSetSelfSwitch(%EV[Lamplight finale]%, "A", true)'}
     trigger: touch
     move: fixed
     cond:
-      var:
-      - INTERLUDE_ACTIVE
-      - 1
+      var: [INTERLUDE_ACTIVE, 1]
     through: true
-  at:
-  - 3
-  - 8
+  at: [3, 8]
   story: interlude1
 - type: event
   name: Gallery E
@@ -5261,24 +5172,18 @@ events:
   - commands:
     - if: pfm?(:il1_packed) && !pfm?(:il1_boat)
       then:
-      - script: pfm_set(:il1_boat)
+      - {script: 'pfm_set(:il1_boat)'}
       - move:
           who: player
-          route:
-          - left
-          - turn_down
+          route: [left, turn_down]
           wait: true
-      - script: pbSetSelfSwitch(%EV[Lamplight finale]%, "A", true)
+      - {script: 'pbSetSelfSwitch(%EV[Lamplight finale]%, "A", true)'}
     trigger: touch
     move: fixed
     cond:
-      var:
-      - INTERLUDE_ACTIVE
-      - 1
+      var: [INTERLUDE_ACTIVE, 1]
     through: true
-  at:
-  - 5
-  - 8
+  at: [5, 8]
   story: interlude1
 - type: event
   name: Gallery N
@@ -5290,55 +5195,41 @@ events:
   - commands:
     - if: pfm?(:il1_packed) && !pfm?(:il1_boat)
       then:
-      - script: pfm_set(:il1_boat)
+      - {script: 'pfm_set(:il1_boat)'}
       - move:
           who: player
-          route:
-          - down
-          - turn_down
+          route: [down, turn_down]
           wait: true
-      - script: pbSetSelfSwitch(%EV[Lamplight finale]%, "A", true)
+      - {script: 'pbSetSelfSwitch(%EV[Lamplight finale]%, "A", true)'}
     trigger: touch
     move: fixed
     cond:
-      var:
-      - INTERLUDE_ACTIVE
-      - 1
+      var: [INTERLUDE_ACTIVE, 1]
     through: true
-  at:
-  - 4
-  - 7
+  at: [4, 7]
   story: interlude1
 - type: event
   name: Lin
-  at:
-  - 8
-  - 7
+  at: [8, 7]
   pages:
   - trigger: action
     through: true
     commands: []
-  - cond:
-      switch: 160
-    graphic:
-      sprite: LIN
-      dir: left
+  - cond: {switch: 160}
+    graphic: {sprite: LIN, dir: left}
     trigger: action
     move: fixed
     commands:
-    - script: "if !(defined?(PBDayNight) && PBDayNight.isNight?)\n  pbMessage(_INTL(\"\\\\pf[LIN,deadpan]lin: too bright.\
-        \ come back at night.\"))\nelsif $game_switches[188]\n  pbMessage(_INTL(\"\\\\pf[LIN,neutral]a folded note lies on\
-        \ the brass rail, written entirely in neat lowercase:\"))\n  pbMessage(_INTL(\"\\\\pf[LIN,smug]lin: see you in the\
-        \ next one.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[LIN,neutral]lin: came through the glass the night your god came\
-        \ down. felt it from my side. mine wouldn't follow.\"))\n  if defined?(Prismfall::Ledger) && Prismfall::Ledger.ending_seen?(:END_HOMECOMING)\n\
-        \    pbMessage(_INTL(\"\\\\pf[LIN,neutral]lin: you gave it back. good. i couldn't.\"))\n  elsif defined?(Prismfall::Ledger)\
-        \ && Prismfall::Ledger.ending_seen?(:END_LONG_VIGIL)\n    pbMessage(_INTL(\"\\\\pf[LIN,smug]lin: you kept it. i kept\
-        \ mine too. look at us.\"))\n  elsif defined?(Prismfall::Ledger) && Prismfall::Ledger.ending_seen?(:END_CONCORD_DAWN)\n\
-        \    pbMessage(_INTL(\"\\\\pf[LIN,deadpan]lin: it's quiet, isn't it. for a while.\"))\n  else\n    pbMessage(_INTL(\"\
-        \\\\pf[LIN,neutral]lin: quiet up here. nice lamp. terrible stairs.\"))\n  end\n  if defined?(Prismfall::Ledger) &&\
-        \ !Prismfall::Ledger.game_overs_found.empty?\n    pbMessage(_INTL(\"\\\\pf[LIN,smug]lin: you've done this before,\
-        \ haven't you.\"))\n  end\n  pbMessage(_INTL(\"\\\\pf[LIN,neutral]lin: if you want to see what a real champion looks\
-        \ like, meet me in the distortion core antechamber. don't bring an umbrella.\"))\nend"
+    - {script: "if !(defined?(PBDayNight) && PBDayNight.isNight?)\n  pbMessage(_INTL(\"\\\\pf[LIN,deadpan]lin: too bright. come back at night.\"))\nelsif $game_switches[188]\n\
+        \  pbMessage(_INTL(\"\\\\pf[LIN,neutral]a folded note lies on the brass rail, written entirely in neat lowercase:\"))\n  pbMessage(_INTL(\"\\\\pf[LIN,smug]lin:\
+        \ see you in the next one.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[LIN,neutral]lin: came through the glass the night your god came down. felt it from my side.\
+        \ mine wouldn't follow.\"))\n  if defined?(Prismfall::Ledger) && Prismfall::Ledger.ending_seen?(:END_HOMECOMING)\n    pbMessage(_INTL(\"\\\\pf[LIN,neutral]lin:\
+        \ you gave it back. good. i couldn't.\"))\n  elsif defined?(Prismfall::Ledger) && Prismfall::Ledger.ending_seen?(:END_LONG_VIGIL)\n    pbMessage(_INTL(\"\\\
+        \\pf[LIN,smug]lin: you kept it. i kept mine too. look at us.\"))\n  elsif defined?(Prismfall::Ledger) && Prismfall::Ledger.ending_seen?(:END_CONCORD_DAWN)\n\
+        \    pbMessage(_INTL(\"\\\\pf[LIN,deadpan]lin: it's quiet, isn't it. for a while.\"))\n  else\n    pbMessage(_INTL(\"\\\\pf[LIN,neutral]lin: quiet up here.\
+        \ nice lamp. terrible stairs.\"))\n  end\n  if defined?(Prismfall::Ledger) && !Prismfall::Ledger.game_overs_found.empty?\n    pbMessage(_INTL(\"\\\\pf[LIN,smug]lin:\
+        \ you've done this before, haven't you.\"))\n  end\n  pbMessage(_INTL(\"\\\\pf[LIN,neutral]lin: if you want to see what a real champion looks like, meet me\
+        \ in the distortion core antechamber. don't bring an umbrella.\"))\nend"}
 ---
 id: 107
 name: Dockmaster's House

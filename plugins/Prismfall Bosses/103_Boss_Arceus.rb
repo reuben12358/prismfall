@@ -280,7 +280,7 @@ module Prismfall
       shown = false
       battle.allOtherSideBattlers(boss.index).each do |a|
         next if a.fainted?
-        battle.pbDisplay(text("The shard in your chest hums, and your Pokémon steady!")) if !shown
+        battle.pbDisplay(text("The Ring hums under your feet, and your Pokémon steady!")) if !shown
         shown = true
         a.pbRecoverHP((a.totalhp / 4.0).round) if a.hp < a.totalhp
         a.stages.each_key { |s| a.stages[s] = 0 if a.stages[s] < 0 }
@@ -331,7 +331,7 @@ Prismfall::Bosses.register(:ARCEUS_FINALE, {
   :catch             => false,
   :status_immunity   => true,
   :immunity_last_bar => true,
-  :intro             => ["The eighteen Plates blaze as one... Arceus descends upon Crownhaven!"],
+  :intro             => ["The Plates blaze as one... Arceus descends upon Crownhaven!"],
   :break_message     => "The Plates around {1} crack and reform!",
   :on_break          => [
     # The bar just broken: its refused locks tear free (Bosses 116), before the Plates turn to the next bar.
@@ -347,7 +347,7 @@ Prismfall::Bosses.register(:ARCEUS_FINALE, {
       :reset_stats => :negative, :cure_status => true,
       :proc => proc { |battle, b, st| Prismfall::Bosses.arceus_start_bar(battle, b, st) } },
     { :condition => proc { |_battle, _b, st| Prismfall::Bosses.arceus_legend_final?(st) },
-      :messages => ["Your Legend Plate fragment resonates with Arceus!"],
+      :messages => ["The Plates go dark, one after another. Arceus shines without them!"],
       :reset_stats => :negative, :cure_status => true,
       :proc => proc { |battle, b, st|
         Prismfall::Bosses::ARCEUS_LEGEND_PROC.call(battle, b, st)

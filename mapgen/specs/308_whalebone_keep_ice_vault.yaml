@@ -63,7 +63,7 @@ events:
   at: [15, 30]
   pages:
   - commands:
-    - if: $game_switches[@@CH11_THAW]
+    - if: $game_switches[@@CH11_THAW] || $game_variables[107].to_i >= 1
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 318\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
@@ -84,7 +84,7 @@ events:
   at: [16, 30]
   pages:
   - commands:
-    - if: $game_switches[@@CH11_THAW]
+    - if: $game_switches[@@CH11_THAW] || $game_variables[107].to_i >= 1
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 318\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
@@ -105,7 +105,7 @@ events:
   at: [17, 30]
   pages:
   - commands:
-    - if: $game_switches[@@CH11_THAW]
+    - if: $game_switches[@@CH11_THAW] || $game_variables[107].to_i >= 1
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 318\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}

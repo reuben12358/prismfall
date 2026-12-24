@@ -111,7 +111,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if $game_variables[140].to_i >= 5\n  pbMessage(_INTL(\"Bone-Carter Runner: Warden Sigrun's white dragon touched down west at Elder Ossa's camp before\
+    - {script: "if $game_variables[122].to_i >= 4\n  pbMessage(_INTL(\"Bone-Carter Runner: Warden Sigrun's white dragon touched down west at Elder Ossa's camp before\
         \ dawn. The whole seabed shook when the sky lit over the Glass Dunes.\"))\nelsif $game_variables[122].to_i >= 2\n  pbMessage(_INTL(\"Bone-Carter Runner: Duneholt's\
         \ west gate funnels relief convoys straight down the Dry Tide to our camp. Keep to the shell pavements — the salt-silt eats wheels.\"))\nelse\n  pbMessage(_INTL(\"\
         Bone-Carter Runner: You're standing on the Dry Tide — an old seabed the sea abandoned in a single evening. Follow the white cairns west for our camp, or east\

@@ -36,7 +36,7 @@ mega_teaser = { :if => "!mega_ring", :then => ["The stone is warm, and it hums f
 tr.quest(:OS_RING_DAY, {
   :trial => :OSSARIA, :title => "The Ring-Day", :giver => "Bastian Ore", :map => 363,
   :where => "Bastian's lamp-room, the lowest of the Cragholm Lift Galleries (after Gym 13)", :points => 0, :chapter => 14,
-  :unlock => "badges >= 13 && !mega_ring", :board => false, :hidden => true, :tags => [:story, :mega],
+  :unlock => "!switch(195) && badges >= 13 && !mega_ring", :board => false, :hidden => true, :tags => [:story, :mega],
   :summary => "Bastian wants you in his lamp-room.",
   :steps => { :ask => "Bastian is waiting in his lamp-room in the deep seams." },
   :reward => { :items => [[:SPLITRING, 1], [:AGGRONITE, 1]] },
@@ -83,7 +83,7 @@ tr.quest(:OS_RING_DAY, {
 tr.quest(:AS_BLACKSMITHS_PRIDE, {
   :trial => :ASHKAAR, :title => "Blacksmith's Pride", :giver => "Brann Holloway", :map => 244,
   :where => "the Hearthguild Hall, Cindervault, and Corvin Mott's Infirmary, Mirefen (after the Ring-Day)", :points => 0,
-  :chapter => 15, :unlock => "badges >= 13 && quest_done(:OS_RING_DAY) && !mega_ring", :requires => [:OS_RING_DAY],
+  :chapter => 15, :unlock => "!switch(195) && badges >= 13 && quest_done(:OS_RING_DAY) && !mega_ring", :requires => [:OS_RING_DAY],
   :board => false, :hidden => true, :tags => [:story, :mega],
   :summary => "Bastian says the split ring is Brann's business.",
   :steps => { :ask => "Take the split ring to Brann at the Hearthguild Hall in Cindervault.",
@@ -141,7 +141,7 @@ tr.quest(:AS_BLACKSMITHS_PRIDE, {
 tr.quest(:AS_FORGE_REMEMBERS, {
   :trial => :ASHKAAR, :title => "The Forge Remembers", :giver => "Brann Holloway", :map => 244,
   :where => "the Hearthguild Hall, Cindervault (after Blacksmith's Pride and Gym 15)", :points => 0, :chapter => 17,
-  :unlock => "badges >= 15 && quest_done(:AS_BLACKSMITHS_PRIDE)", :requires => [:AS_BLACKSMITHS_PRIDE], :board => false,
+  :unlock => "!switch(195) && badges >= 15 && quest_done(:AS_BLACKSMITHS_PRIDE)", :requires => [:AS_BLACKSMITHS_PRIDE], :board => false,
   :hidden => true, :tags => [:story, :mega], :summary => "Brann's ring is out of the ash.",
   :steps => { :ask => "Brann wants a word at the Hearthguild." },
   :reward => { :items => [[:MEGARING, 1], [:CAMERUPTITE, 1]] },
@@ -166,6 +166,58 @@ tr.quest(:AS_FORGE_REMEMBERS, {
           [:BRANN, :neutral, "Hear that chime from your pack? Every heartstone you've been carrying just woke up at once. Reckon they've been waiting on this band longer than you have."]] },
       [:BRANN, :deadpan, "That chip still singing at you? ...Don't answer. A man my age sleeps light enough already."]
     ]
+  }
+})
+
+# THE NEW STORY'S TWO (2026-12-24). There the Ring is Brann's, given at Gym 16 (433, story/65), so the Ring-Day,
+# Blacksmith's Pride and The Forge Remembers never start on a new save, and the two stones they carried went with them.
+# Bastian gives his after Darkglass, with what the old Ring-Day explained; Brann gives Kiln's twin once you wear the ring.
+#===============================================================================
+tr.quest(:OS_IRON_HEART, {
+  :trial => :OSSARIA, :title => "Barnacles", :giver => "Bastian Ore", :map => 363,
+  :where => "the Cragholm Lift Galleries (after Darkglass Mine)", :points => 0, :chapter => 14,
+  :unlock => "switch(195) && badges >= 13 && var(162) >= 3 && choice(:ch12_ruin_ponr) != :ruin", :board => false,
+  :tags => [:story, :mega], :summary => "Bastian wants a word at the lifts.",
+  :steps => { :ask => "Bastian is waiting by the Cragholm lifts." },
+  :reward => { :items => [[:AGGRONITE, 1]] },
+  :touches => "What a Mega Stone, a ring and a Z-crystal are, before the ring itself (Gym 16)",
+  :scenes => {
+    :offer => [
+      [:BASTIAN, :neutral, "Stand on my right, \\PN. There. Now you can talk."],
+      [:BASTIAN, :happy, "Flawless cut, that was, down at the gym. Don't tell the cavern I said so. It sulks."],
+      [:BASTIAN, :neutral, "You'll have seen a few Pokémon do it by now. Anja's Glalie. Odessa's bird. My old Amber, in front of everybody. Nobody's told you properly what it is, I'd wager."],
+      [:BASTIAN, :neutral, "It's a stone. 'Mega Stone', if you're from the city. Down here it's a heartstone. One line of Pokémon sits on the same seam for long enough, and it pearls."],
+      [:BASTIAN, :neutral, "Your partner holds the stone, you wear the ring, and for one fight they're what they'd have been if nobody had ever interrupted them."],
+      [:BASTIAN, :deadpan, "One heart to a ring, mind. One a fight, and only for the hand that wears it. Two rings across the floor means two hearts coming at you. Remember that in a double."],
+      [:BASTIAN, :neutral, "The same ring wakes those slivers of coloured glass, if you've been picking them up. One of those a fight, too, and one to a side."],
+      [:BASTIAN, :happy, "Here. Iron heartstone. The Aron down the east seam wear these like barnacles."],
+      { :complete => true },
+      [:BASTIAN, :deadpan, "It's no use to you without a ring, and Brann Holloway makes every one there is. Be nice to Brann."]
+    ],
+    :after => [[:BASTIAN, :deadpan, "Eh? Right side, \\PN. Right side."]]
+  }
+})
+
+tr.quest(:AS_KILNS_TWIN, {
+  :trial => :ASHKAAR, :title => "Kiln's Twin", :giver => "Brann Holloway", :map => 244,
+  :where => "the Hearthguild Hall, Cindervault (once you wear his ring)", :points => 0, :chapter => 17,
+  :unlock => "switch(195) && badges >= 16 && mega_ring && choice(:ch12_ruin_ponr) != :ruin", :board => false,
+  :tags => [:story, :mega], :summary => "Brann has something to go with the ring.",
+  :steps => { :ask => "Brann wants a word at the Hearthguild Hall in Cindervault." },
+  :reward => { :items => [[:CAMERUPTITE, 1]] },
+  :touches => "Brann's Camerupt, Kiln (Gym 7)",
+  :scenes => {
+    :offer => [
+      [:BRANN, :happy, "Look who walked out of the smoke! Sit. Not on that bench, I just pulled tongs off it."],
+      [:BRANN, :neutral, "How's the ring sitting? ...Don't tell me. I'll only want to take it back and do it again."],
+      [:BRANN, :neutral, "Take this to go with it. My Camerupt, Kiln. If you've stood across from her, you remember the smell of singed boots."],
+      [:BRANN, :neutral, "Every heartstone's got a twin buried somewhere. Hers rolled out of the slag chutes this spring, still hot to the glove. This mountain grows 'em like lowland hills grow cobbles."],
+      { :complete => true },
+      { :if => "mega_stones > 1", :then => [
+          [:BRANN, :neutral, "Hear that chime from your pack? Every heartstone you've been carrying woke up when you put that ring on. I reckon they'd been waiting on it longer than you had."]] },
+      [:BRANN, :deadpan, "Go on. She doesn't like me giving her things away. I've told her it's a loan."]
+    ],
+    :after => [[:BRANN, :neutral, "Kiln's asked after the stone twice. I've told her you're looking after it."]]
   }
 })
 

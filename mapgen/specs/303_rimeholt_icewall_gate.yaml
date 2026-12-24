@@ -136,9 +136,9 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if $game_switches[128]\n  pbMessage(_INTL(\"Gate Skald: I told them the ice past the towers was thin. They had a machine that said it was fine. The\
-        \ lake didn't read the machine.\"))\nelse\n  pbMessage(_INTL(\"Gate Skald: Mind the ice past the towers inside the city. It's thin.\"))\n  pbMessage(_INTL(\"\
-        Gate Skald: It's been thin since the summer. They say it's fine. They've got a machine that says it's fine.\"))\nend"}
+    - {script: "if $game_switches[128] || $game_variables[107].to_i >= 1\n  pbMessage(_INTL(\"Gate Skald: I told them the ice past the towers was thin. They had a\
+        \ machine that said it was fine. The lake didn't read the machine.\"))\nelse\n  pbMessage(_INTL(\"Gate Skald: Mind the ice past the towers inside the city.\
+        \ It's thin.\"))\n  pbMessage(_INTL(\"Gate Skald: It's been thin since the summer. They say it's fine. They've got a machine that says it's fine.\"))\nend"}
 - type: event
   name: Icewall Captain
   at: [14, 9]
@@ -147,10 +147,10 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if $game_variables[132] >= 7 || $game_switches[128]\n  pbMessage(_INTL(\"Icewall Captain: By order of Thane Eirik, south-bound family sleds have right\
-        \ of way through the Icewall Gate.\"))\n  pbMessage(_INTL(\"Icewall Captain: Keep your lantern lit — the road south over Frostfang is crowded tonight.\"))\n\
-        else\n  pbMessage(_INTL(\"Icewall Captain: Welcome to Rimeholt. Warden Anja's down on Thane's Harbour drilling the schoolkids — and arguing with a very determined\
-        \ girl from Verdance.\"))\n  pbMessage(_INTL(\"Icewall Captain: Follow the north arch straight out onto the harbour flats.\"))\nend"}
+    - {script: "if $game_variables[107].to_i >= 1\n  pbMessage(_INTL(\"Icewall Captain: By order of Thane Eirik, south-bound family sleds have right of way through\
+        \ the Icewall Gate.\"))\n  pbMessage(_INTL(\"Icewall Captain: Keep your lantern lit — the road south over Frostfang is crowded tonight.\"))\nelse\n  pbMessage(_INTL(\"\
+        Icewall Captain: Welcome to Rimeholt. Warden Anja's down on Thane's Harbour drilling the schoolkids — and arguing with a very determined girl from Verdance.\"\
+        ))\n  pbMessage(_INTL(\"Icewall Captain: Follow the north arch straight out onto the harbour flats.\"))\nend"}
 - type: event
   name: Icewall Sentry
   at: [21, 9]

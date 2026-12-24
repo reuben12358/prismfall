@@ -14,8 +14,10 @@ Every line is a stand-in for Gemini to better (REVIEW 45). The scenes that go ar
   SUB   {map: {event name or its start: [(old words, new words or None)]}}   old words are found inside any string of the
         event, scripts included; None takes the whole message away. Each must be there, or its new words must be already.
   PAGES {(map, event): commands}   the event says only this now
-  MORE  {(map, event): [pages]}     pages on top of the event's own, for something that waited for a step of the old story and so
-        never came: Waterfall's licence, the Super Rod, Garret's fight, the dive to Aurelia, the Stormwatch lift, a Sliver
+  MORE  {(map, event or start*): [pages]}   pages on top of the event's own, for something that waited for a step of the old story and so
+        never came: Waterfall's licence, the Super Rod, Garret's fight, the dive to Aurelia, the Stormwatch lift, the
+        Undersands ('copy': that page's commands; 'like': that whole page, under the new condition)
+  LOCK, FULL, NEW   a door's lock; every page of an event; events the map never had
 
 Run last, after any layer or layout that rebuilds one of these specs:
     python3 -I layouts/story_zzz_new_story_lines.py && python3 -I build.py --no-preview $(python3 -I layouts/story_zzz_new_story_lines.py --maps)
@@ -38,6 +40,11 @@ SCREEN = [('◆ TRIBUNAL DOCKET ◆ — The People of Velmora & The Accord v. Ro
            '◆ TODAY IN THE GLASS COURT ◆ The matter of a boundary wall and its reflection. Third day.')]
 TINT_GATE = [('Papers and tint. Hand on the plate.', 'Papers out. One at a time.')]
 
+THAW = ('$game_switches[128]', '$game_switches[128] || $game_variables[107].to_i >= 1')
+THAW_NAME = ('$game_switches[@@CH11_THAW]', '$game_switches[@@CH11_THAW] || $game_variables[107].to_i >= 1')
+
+CRADLE = ('An empty marble-and-gold cradle waiting for the Opening Ceremony.', 'An empty marble-and-gold cradle.')   # it said so after the credits too
+
 SUB = {
     # ---- Act I and II -------------------------------------------------------------------------------------------------
     100: {'Fishwife': [("The ferry child! Is it true you've no tint at all?", 'You came in on the ferry! Are you here for a Pokémon? Everybody who looks like that is here for a Pokémon.'),
@@ -49,6 +56,7 @@ SUB = {
           'Meridian tech': [("The scanner's calibrated. If it says NULL, you are NULL.", "I read tides for the Directorate. You'd be surprised how little a tide wants to be read.")]},
     140: {'Fishwife': [("You've no tint at all? In Saltmere that's barely worth gossip.", 'Off the ferry, are you? In Saltmere that\'s barely worth gossip.'),
                        ("We're all Blank here. You're just Blanker.", "There's no Plate under this town and there never was. We manage.")]},
+    199: {'East Conduit Console': [('AUTHORIZATION: VOSS / STRADE', 'AUTHORIZATION: VEY / STRADE')]},
     207: {'Mural I ': [('one hand raised as if weighing the sky itself', 'one hand held out, palm up, as if somebody had promised him something')],
           'Mural II ': [('Two colossi tearing at the land — one red from the earth, one blue from the sea — along a western coastline that is now Ossaria\'s Dry Tide. Tiny armies hold golden chains between them.',
                          "A wheel of light coming down over a bare coast that is now Ossaria's Dry Tide. The king is on his knees. Something bright is being put into his hands.")],
@@ -56,6 +64,9 @@ SUB = {
                           'The bright thing by itself, as big as the wall: seventeen colours in a ring around one blank stone. Along the frame runs a line of Unown script, with one glyph chiseled off.')],
           'Mural IV ': [("Eighteen sandstone slabs raised around Duneholt's well after the golden city tipped into the sea.",
                          'Seventeen riders leaving a golden city by seventeen roads, each with a hand inside their coat. Behind them the city is tipping into the sea.')]},
+    214: {'Dry Sinkwell East (Ch14)': [('since Chapter 6', 'since the spring')]},
+    220: {'Zara': [("Whoa — alright, null-kid, you've got serious bite!", "Whoa, alright, topsider, you've got serious bite!")]},
+    260: {'Six-Fingers Ottoline': [('come back when your badge case sings loud enough.', "come back when you've got enough badges to rattle.")]},
     261: {'Mandate scanner arch': [("Meridian is glad you're safe.", "The Directorate is glad you're safe.")]},
     281: {'Mandate scanner arch': [("Meridian is glad you're safe.", "The Directorate is glad you're safe.")]},
     263: {'Garret': [('Walked out of a puddle in the lower shafts when that Conclave glass burst. Looking for my sister — Eden.', 'Walked out of a puddle in the lower shafts a week back. Looking for my sister. Eden.'),
@@ -70,6 +81,12 @@ SUB = {
                                   'Even the root-pickers down here know that much. Everything that grows has to be allowed to die.')]},
     528: {'The Saltmere Beacon': [("The Blank Plate's under there somewhere. Nothing strange ever happens in Saltmere. No Bleed, no glowing rivers, nothing.",
                                    "There isn't a Plate under it. There never was. Nothing strange ever happens in Saltmere. No Bleed, no glowing rivers, nothing.")]},
+    # the Matriarch: you don't drain her, you find the thread the rest hangs from
+    593: {'Hoarding: Festival': [('EIGHTEEN PLATES. ONE CHAMPION.', 'EIGHTEEN BADGES. ONE CHAMPION.')]},
+    548: {'Glass Matriarch': [('Put your hand on it. Make it stop.', 'Cut the thread it hangs from. Make it stop.'),
+                              ('You press your palm to its crystal side.', "Under the nest there's one thread of glass that all the others hang from. You cut it."),
+                              ('Something goes out of it, like water down a drain. Through you. To nowhere.', None)]},
+    831: {'Wayfarer Notice Board': [('WAYSTATION BOARD — Act IV Notices:', 'WAYSTATION BOARD. THIS WEEK:')]},
     612: {'Directorate Checkpoint Officer': TINT_GATE, 'Checkpoint Brass Barrier': TINT_GATE,
           'Mandate Guardhouse Door': [('tint-scanner logs', 'passenger logs')],
           'Mainline Rail Gate': [('Present your tint-clearance', 'Present your papers')],
@@ -89,9 +106,13 @@ SUB = {
                         ('The great beast breaking apart — eighteen lights falling out of it like coloured rain while the golden city tips towers-first into the sea.',
                          'The bright thing breaking under a hammer. Seventeen pieces, each one a different colour, and seventeen riders waiting for them, while the golden city tips towers-first into the sea.')]},
     # ---- Act III ------------------------------------------------------------------------------------------------------
+    303: {'Gate Skald': [('if $game_switches[128]\n', 'if $game_switches[128] || $game_variables[107].to_i >= 1\n')],
+          'Icewall Captain': [('$game_variables[132] >= 7 || $game_switches[128]', '$game_variables[107].to_i >= 1')]},
+    308: {'South to Ice Vault Depths ': [THAW_NAME]},
     323: {'Sky-River Guide Master': [('$game_variables[@@CH12_STEP].to_i < 8', '!$game_switches[195] && $game_variables[@@CH12_STEP].to_i < 8')]},
     324: {'Stormwatch Spire Lift': [('$game_variables[@@CH12_STEP] < 5', '($game_switches[195] ? $game_variables[102].to_i < 12 : $game_variables[@@CH12_STEP] < 5)')]},
-    340: {'Fellows Tower Plaque': [('Closed during the Accord Tribunal.', 'Closed to visitors.')],
+    340: {'Warden Kaito (Marrowgate Reveal)': [('Kaito: Ten years ago at Marrowgate,', 'Kaito: Fifteen years ago at Marrowgate,')],   # AF 285, on the plaque in the Iron Pit
+          'Fellows Tower Plaque': [('Closed during the Accord Tribunal.', 'Closed to visitors.')],
           'Observatory Apprentice': [("Wardens' carriages have been rolling in all morning!", "it's the only building in Lucent that looks the same either way up!")]},
     341: {'Accord Broadcast Screen': [('Lucent Athenaeum Tribunal convenes in the Glass Court (Tribunal Ward, east).', 'The Glass Court (Tribunal Ward, east) sits at ten.')],
           'Accord Coachman': [("Drove the Wardens' delegation straight up from the Crown Road. The Tribunal Ward east of here is packed wall-to-wall with lawyers and press.",
@@ -102,6 +123,7 @@ SUB = {
           'Glass Court Docket Board': [("1. Swearing of Witnesses · 2. Wardens' Record · 3. Unimprinted Testimony · 4. Evening Sentencing.", '1. A boundary wall. 2. The same wall, reflected. 3. Lunch.')],
           'Meridian Lawyer': [('Meridian Lawyer: Director Voss values transparency above all things — provided it stays within Meridian\'s charter.',
                                'Directorate Counsel: The Director values transparency above all things. He asks only that it come through me first.')]},
+    344: {'Brass Orrery Pedestal': [('BRASS ORRERY OF THE EIGHTEEN PLATES — Slowly counter-rotating; its central clear-glass ring has a hairline crack.', 'BRASS ORRERY OF THE SEVENTEEN PLATES. It turns slowly. There is a gap where an eighteenth ring would sit.')]},
     345: {'Concordance Original Vitrine': [('Eighteen Plates bound under one clear stone, inked', 'Seventeen Plates, and who was to keep each of them, inked')]},
     347: {'Veiled Synod Sentry West': [('Archseer Imre Dask and the ring of Synod seats await at the far end inside the Veiled Throne.',
                                         "The six Synod seats are at the far end, inside the Veiled Throne. The Archseer isn't sitting today. His reflection's out here, if you want a word with that.")]},
@@ -118,7 +140,10 @@ SUB = {
     400: {'Shift Foreman': [('Aurelian Voss? Man pays on time.', 'The Director? Man pays on time.')]},
     403: {'Hull Riveter': [("what Voss is building, long as the cheque clears", "what they're building, long as the cheque clears")]},
     421: {'Lantern Runner': [('When the Fault drained the Sump last night,', 'When the tremors drained the Sump,')]},
-    423: {'Rumour Vendor': [('after the Fault shook the Sump', 'after the tremors shook the Sump')]},
+    420: {'Gate to The Throat': [("swallowing the Sump toward Act V's Blind Road", 'swallowing the Sump on its way to the Blind Road')]},
+    423: {'Zara': [('Yo, null-kid! Heard you', 'Yo, topsider! Heard you')],
+          'Mother Gutter (Ledger)': [('Battle Sump Baron Mother Gutter (Lv. 71-73, Corrosive Mire) to close her ledger?', 'Battle Mother Gutter on the Corrosive Mire to close her ledger?')],
+          'Rumour Vendor': [('after the Fault shook the Sump', 'after the tremors shook the Sump')]},
     424: {'Skiff Pilot': [('Half the Sump drained through the Fault last night.', 'Half the Sump drained away in the tremors.')],
           'Sahar Ostrand (Dive Barge)': [('step = $game_variables[138].to_i\n', 'step = $game_variables[138].to_i\nstep = 5 if $game_switches[195] && step < 5 && (pfm_gym_won?(:LEADER_NYX) rescue false)\n'),
                                          ("Princess Maren didn't steal the Crown to rule — she pulled the splinter free so no king could bind the sky again.",
@@ -130,6 +155,10 @@ SUB = {
           'Mosaic IV:': [("'No crown may bind what broke itself to set the land free.'", "'It was lent.'")]},
     432: {'Trainer(2)': [("Left the Hollow for Nyx's New Moon court", "Left the Directorate for Nyx's New Moon court")]},
     440: {'Lantern-Moth Vendor': [('Something rare for the colorless walker?', 'Something rare for a long walker?'), ("the true answer to your mother's final question?", "the true answer to the last thing you wondered before you fell asleep?")]},
+    # you can keep Gerald: he used to stay behind as a pouch of Silver Powder
+    682: {'Gerald (Queen': [("Return Gerald to Queen Maelis? (No = Keep Gerald's favour)", 'Return Gerald to Queen Maelis? (No: he stays with you.)'),
+                            ('pbReceiveItem(:SILVERPOWDER)', 'pf_event_gift(:EL_GERALD)')]},
+    634: {'Ironway Ford Sign': [('to 661 The Ironway', 'to The Ironway')]},
     748: {'First Zygarde Core': [("It chimes softly against the splinter in your chest, recording the Fault's tremor across every Plate in Velmora, and joins your pack.",
                                   'It chimes once, softly, as if it had been counting, and joins your pack.')],
           'Synod Sky-Surveyor': [('When the Fault cracked the Speculum,', 'When the tremors cracked the Speculum,')]},
@@ -143,9 +172,11 @@ SUB = {
           'Hollow Scout (Aid Camp)': [('Hollow Scout: Thistle held the main lift-shaft above — Larch is pinned in the North Gallery! Let me patch your team up before you face Marchetti!',
                                        "Bastian's Runner: Bastian's got the lifts, and he won't let go of them. He sent me down with this. Let me patch your team up before you go any further."),
                                       ('at the Hollow Aid Crate?', 'at the aid crate?'), ('Hollow Scout: Cut the West Relay', "Bastian's Runner: Cut the West Relay")]},
+    810: {'Bone-Carter Waystation Runner (Rest Camp)': [('$game_variables[140].to_i >= 5', '$game_variables[122].to_i >= 4')]},
     820: {'Lift-Hand Baz': [('rattling loose from the Fault', 'rattling loose from the tremors')],
           'Hollow Medic Ivy': [("Good — you're with the ferry kid, aren't you? Hurry down through the Drownings. Mother Gutter's holding the stair.", "Good, you're not. Hurry down through the Drownings. Nyx's people are holding the stair.")]},
-    825: {'The Calloway Iron Door': [(': the Calloway family secret Nyx sold to Voss.', '. The Calloways never told anybody about it.')]},
+    825: {'Floodgate Sluice 1': [('into 824 Drowned Spires', 'into the Drowned Spires')], 'Floodgate Sluice 3': [('into 824 Drowned Spires', 'into the Drowned Spires')],
+          'The Calloway Iron Door': [(': the Calloway family secret Nyx sold to Voss.', '. The Calloways never told anybody about it.')]},
     826: {'Mural I ': [('The fields of Velmora grey under an empty sky, the people starving. Sahar traces the inscription quietly.', 'Bare rock under an empty sky, and thin people looking up at it.')],
           'Mural II ': [('A red giant and a blue giant under a king holding a gold chain, the land torn between flood and drought. \\\\pf[SAHAR,shocked]Sahar: \\"The red one and the blue one. Duneholt\'s glyphs. Isenmar\'s sea. It was *him*.\\"',
                          'A wheel of light, very low. A king on his knees under it, with something bright being put into his hands. He is crying.')],
@@ -185,9 +216,10 @@ SUB = {
                                  ('Eighteen Plates returned to the sky; the nineteenth space holds only memory.', 'This case is kept empty on purpose.'),
                                  ("Empty crystal velvet where the Sovereign's Crown once rested between decades.", 'A golden cradle with new velvet in it, and nothing on the velvet.')],
         'Accord Historian': [("Eighteen Plates make a ring, yet the wheel in Princess Maren's oldest frescoes always had a nineteenth hollow right at the heart.", 'Every plinth in the room is turned to face it. Whatever the seventeen were taken out of, it went there.')]}),
+    434: {"Nyx's Ledger": [('Your Own File (unlocks East Lore Strongbox)', 'The Crucible File (unlocks East Lore Strongbox)')]},
     489: {'Glassfall Memorial Cenotaph': [('the forty who stood beneath the broken Crown', 'the forty who were standing on the wall that night')], 'Vesper': [('We all lost everything the year the Crown broke.', 'We all lost everything the night of the Glassfall.')]},
     490: {'Tunnel Herald': [('lies the Altar Stage and the Concordance Ring.', 'lies the Altar Stage.')]},
-    491: dict({'Pylon %d' % n: [('Plate Plate — ', 'Plate — ')] for n in range(2, 19)}, **{'Pylon 1': [('(Blank Plate Plate — Dorian)', '(Normal — Dorian)')]}),
+    491: dict({'Pylon %d' % n: [('Plate Plate — ', 'Plate — '), CRADLE] for n in range(2, 19)}, **{'Pylon 1': [('(Blank Plate Plate — Dorian)', '(Normal — Dorian)'), CRADLE]}),
     492: {'Accord Treaty Plaque': [('Eighth signatory added, Fallmorn AF 301: the Free Commonwealth of Nadir.', 'All seven signatories confirmed, AF 301. No seat above another.')]},
     493: {'Archive Scholar': [('stored every Tuning ledger', 'stored every Festival ledger')]},
     495: {'Meridian Security E': [("Eighteen-sided glass, Lattice-reinforced foundation — Director Voss spared no expense for this decade's Tuning.", "Eighteen-sided glass, reinforced foundation. The Director spared no expense for this decade's Festival.")]},
@@ -234,6 +266,48 @@ MORE = {
                                  '    $game_temp.player_new_map_id = 732\n    $game_temp.player_new_x = 8\n    $game_temp.player_new_y = 34\n    $game_temp.player_new_direction = 6\n'
                                  '    $scene.transfer_player\n  end\nend'}]}],
 }
+# doors an old step or switch kept shut: the page that opens them, once more, for the new story's own chapter
+OPENS = lambda ch, page=1: [{'cond': {'var': ['STORY_CHAPTER', ch]}, 'like': page}]
+MORE.update({
+    (204, 'Down the Dry Well (Ch14)'): OPENS(14),                        # the Undersands, and five side caves under them
+    (780, 'South-East Trail to Stonesleep *'): OPENS(14), (783, 'East Collapse Tunnel to Stonesleep *'): OPENS(14),
+})
+# ... and a door that only had one lock (the lighthouse waited for the Glassed Orchard, of the old Chapter 1)
+LOCK = {(100, 'Lighthouse door'): {'until': 'CH1_STARTER_GOT', 'text': 'Locked. A note: "LAMP DAY. COME BACK WHEN YOU\'VE SOMETHING TO DO. H.V."'}}
+GO = lambda mid, x, y, d: {'transfer': {'map': mid, 'x': x, 'y': y, 'dir': d}}
+# whole pages, for somebody who has more than one thing to say
+FULL = {
+    (106, 'Hesper Vane'): [
+        {'commands': [
+            {'script': 'pbSEPlay("Anim/Wind1", 20, 150)'}, {'wait': 10},
+            '\\pf[HESPER,deadpan,,Hesper Vane]Hesper: Thirty years, and it still smears in the one corner.',
+            {'move': {'who': 'Hesper Vane', 'route': ['turn_down'], 'wait': True}}, {'anim': ['Hesper Vane', 3]}, {'wait': 16},
+            '\\pf[HESPER,annoyed,,Hesper Vane]Hesper: Who let you up here? Lighthouse is closed. Sea\'s closed. Did you read the note?',
+            {'choices': ['The note just said lamp day.', "I'm sorry.", '...'], 'cancel': 3, 'branches': [
+                ['\\pf[HESPER,deadpan,,Hesper Vane]Hesper: ...So it does. I should write a better note.'],
+                ["\\pf[HESPER,deadpan,,Hesper Vane]Hesper: Don't be sorry. Sorry's no use to a lamp."],
+                ['\\pf[HESPER,deadpan,,Hesper Vane]Hesper: Nothing to say for yourself. Good. The last one sang.']]},
+            "\\pf[HESPER,neutral,,Hesper Vane]Hesper: Off the packet, then. One of Imelda's. Eighteen Gyms and a sandwich.",
+            "Hesper: Go on. Look at the sea, it's what people come up for. Don't touch the lens.",
+            {'move': {'who': 'Hesper Vane', 'route': ['turn_up'], 'wait': True}}, {'selfswitch': ['A', True]}],
+         'trigger': 'autorun', 'move': 'fixed', 'graphic': {'sprite': 'NPC 11', 'dir': 'up'}},
+        {'commands': [{'if': 'pfm?(:saw_mirror) && !pfm?(:hesper_mirror)',
+                       'then': ['\\pf[HESPER,deadpan]Hesper: Leave that mirror. It shows the truth crooked, same as everything.', {'script': 'pfm_set(:hesper_mirror)'}],
+                       'else': ['\\pf[HESPER,deadpan]Hesper: Still here? The stairs go down as well, you know.']}],
+         'cond': {'self': 'A'}, 'trigger': 'action', 'move': 'fixed', 'graphic': {'sprite': 'NPC 11', 'dir': 'up'}}],
+}
+# events the maps never had
+NEW = {
+    680: [{'type': 'event', 'name': 'Blown bulkhead (Black Site)', 'at': [41, 21], 'pages': [     # Glass Horizon 3 and PG_TYPENULL are behind it
+        {'commands': [], 'trigger': 'action', 'move': 'fixed'},
+        {'cond': {'switch': 160}, 'graphic': {'sprite': 'pf_oa_nadir', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed', 'commands': [
+            {'choices': ['Climb through the blown bulkhead.', 'Leave it.'], 'cancel': 2, 'branches': [
+                [{'se': 'Door enter'}, GO(699, 29, 49, 'up')], []]}]}]}],
+    405: [{'type': 'event', 'name': 'Engine Core bulkhead (after the credits)', 'at': [12, 2], 'pages': [   # Registeel (PG_REGIS)
+        {'commands': [], 'trigger': 'action', 'move': 'fixed', 'through': True},
+        {'cond': {'switch': 160}, 'trigger': 'touch', 'move': 'fixed', 'through': True,
+         'commands': [{'se': 'Door enter'}, GO(406, 10, 18, 'up')]}]}],
+}
 TAG = 'new_story_lines'
 
 
@@ -262,7 +336,7 @@ def ruby(s): return s.replace('"', '\\"')
 
 
 def main():
-    wanted = set(SUB) | {m for m, _n in PAGES} | {m for m, _n in MORE}
+    wanted = set(SUB) | set(NEW) | {m for d in (PAGES, MORE, LOCK, FULL) for m, _n in d}
     if '--maps' in sys.argv: print(' '.join(str(m) for m in sorted(wanted))); return
     bad, changed, seen = [], [], set()
     for path, mid, chunk in list(docs()):
@@ -300,13 +374,29 @@ def main():
             e['pages'] = [dict({k: v for k, v in first.items() if k not in ('cond', 'commands')}, commands=copy.deepcopy(cmds))]
         for (m, name), pages in MORE.items():
             if m != mid: continue
+            hits = [e for e in new if e.get('name') == name or (name.endswith('*') and str(e.get('name', '')).startswith(name[:-1]))]
+            if not hits: bad.append('%d: no event %r' % (mid, name)); continue
+            for e in hits:
+                own = [p for p in e['pages'] if p.get('story') != TAG]
+                top = [dict({k: v for k, v in p.items() if k not in ('copy', 'like')}, story=TAG) for p in copy.deepcopy(pages)]
+                for p, q in zip(pages, top):
+                    if 'copy' in p: q['commands'] = copy.deepcopy(own[p['copy']]['commands'])
+                    if 'like' in p:                                          # the whole of that page, under this one's condition
+                        for k, v in own[p['like']].items():
+                            if k not in ('cond', 'if', 'story'): q[k] = copy.deepcopy(v)
+                e['pages'] = own + top
+        for (m, name), lock in LOCK.items():
+            if m != mid: continue
             e = next((e for e in new if e.get('name') == name), None)
             if e is None: bad.append('%d: no event %r' % (mid, name)); continue
-            own = [p for p in e['pages'] if p.get('story') != TAG]
-            top = [dict({k: v for k, v in p.items() if k != 'copy'}, story=TAG) for p in copy.deepcopy(pages)]
-            for p, q in zip(pages, top):
-                if 'copy' in p: q['commands'] = copy.deepcopy(own[p['copy']]['commands'])
-            e['pages'] = own + top
+            e['locked'] = dict(lock)
+        for (m, name), pages in FULL.items():
+            if m != mid: continue
+            e = next((e for e in new if e.get('name') == name), None)
+            if e is None: bad.append('%d: no event %r' % (mid, name)); continue
+            e['pages'] = [dict(p, story=TAG) for p in copy.deepcopy(pages)]
+        for e in NEW.get(mid, []):
+            new = [x for x in new if x.get('name') != e['name']] + [dict(copy.deepcopy(e), story=TAG)]
         if new == evs: continue
         chunks = open(path, encoding='utf-8').read().split('\n---\n')
         i = chunks.index(chunk)

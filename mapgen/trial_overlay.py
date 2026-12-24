@@ -71,10 +71,11 @@ EVENTS = {
           ev('Washing line', '@Woman hanging washing', 'DEED_WASHING', condition='!deed(:fl_washing)'),
           ev('Tipped kelp basket', (31, 45), 'DEED_KELP', condition='!deed(:fl_kelp)'),
           # the laid-up Dovetail can be boarded after Chapter 1 (Master of Nothing): a gangplank at the berth
-          ev('Dovetail gangplank', (34, 52), cond={'switch': 'CH1_ORCHARD_DONE'}, cmds=[
-              'The Dovetail lies at her berth, laid up for the closed strait. A gangplank is down.',
+          ev('Dovetail gangplank', (34, 52), cond=ST, cmds=[
+              "The Dovetail, laid up. The gangplank's down.",
               {'choices': ['Go aboard.', 'Not now.'], 'cancel': 1, 'branches': [[{'transfer': {'map': 109, 'x': 9, 'y': 14, 'dir': 'up'}}], []]}])],
-    103: [ev('Nickit (loft)', '@Kestrel (loft)', 'LOFT_NICKIT', 'Followers/NICKIT', condition='quest_step(:EL_TART_THIEF) == :loft')],
+    103: [ev('Nickit (loft)', '@Kestrel (loft)', 'LOFT_NICKIT', 'Followers/NICKIT', condition='quest_step(:EL_TART_THIEF) == :loft'),
+          ev('Mina (loft)', '@Kestrel (loft)', 'LOFT_NICKIT', 'MINA', condition='quest_step(:EL_TART_THIEF) == :loft')],
     108: [ev('Grant Kiosk P-3NNY', '@Customs officer', 'KIOSK_PENNY', tile=KIOSK, cond=ST),
           ev('Crate 7-B', '@Customs officer', tile=4168, condition='!quest_done(:ZE_FORM_7B)',
              cmds=['Two small flames flicker between the slats. They are very low.'])],
@@ -88,7 +89,7 @@ EVENTS = {
     145: [ev('Prop lantern', '@Prop shelf', 'PROP_LANTERN', 'Followers/KECLEON', condition='quest_step(:EL_LANTERNS) == :search && !quest_flag(:EL_LANTERNS, :prop_room)'),
           ev('Ottilie', (16, 7), 'STAGEHAND', 'NPC 16', condition='!quest_flag(:EL_LANTERNS, :stagehand) || quest_done(:EL_LANTERNS)'),
           ev('Empty stage (silence)', (18, 13), 'SILENCE_STAGE', condition='quest_step(:EL_SOUND_OF_SALTMERE) == :ask && !quest_flag(:EL_SOUND_OF_SALTMERE, :stage)'),
-          ev('Marguerite Fane', '@Torn backdrop', 'FANE', 'NPC 18', cond={'switch': 'CH3_PAGEANT_DONE'}, condition='quest_state(:EL_PAINT_LOFT) != :done')],
+          ev('Marguerite Fane', '@Torn backdrop', 'FANE', 'NPC 18', cond={'var': ['STORY_CHAPTER', 2]}, condition='quest_state(:EL_PAINT_LOFT) != :done')],
     146: [ev('Boat lantern', (39, 37), 'BOAT_LANTERN', condition='quest_step(:EL_LANTERNS) == :search && !quest_flag(:EL_LANTERNS, :boat)'),
           ev('Breakwater end', (84, 61), 'BREAKWATER_END', condition='quest_active(:EL_SOUND_OF_SALTMERE)'),
           ev('Sergeant Brakka', (84, 50), 'BRAKKA', 'NPC 21'),
@@ -120,7 +121,7 @@ EVENTS = {
           ev('Under the wheel', '@Mill Quay steps', 'MILL_WHEEL', condition='quest_step(:IS_OCTAVE_DROWNED_NOTE) == :wheel')],
 }
 PATCHES = {100: {'Wenna Hale': 'WENNA', 'Rope-skipping Girl 1': 'DEED_ROPE', 'Old Sailor': 'DEED_SAILOR'},
-           103: {'Professor Larch': 'LARCH'}, 106: {'Hesper Vane': 'HESPER'}, 107: {'Dockmaster': 'DOCKMASTER'},
+           103: {'Professor Larch': 'LARCH', 'RB Professor Larch': 'LARCH'}, 106: {'Hesper Vane': 'HESPER'}, 107: {'Dockmaster': 'DOCKMASTER'},
            108: {'Customs officer': 'CUSTOMS_OFFICER'}, 523: {'Farmer Hale': 'COLL'}, 140: {'Caramel Seller': 'CARAMEL_SELLER'},
            120: {'Loyal Three shrine': 'SHRINE_SQUARE'}, 123: {'Hett': 'HETT'}, 576: {"Halvard's daughter": 'HALVARD'}}
 
@@ -280,7 +281,15 @@ EVENTS[247] = EVENTS.get(247, []) + [
     ev('Tribune Halden', '@Great Oath-Brazier', 'HALDEN', 'trainer_ASHKAAR_OFFICER', condition='quest_active(:AS_TRIAL_OF_TRUTH)')]
 # The Forge Remembers (Ch17, after the Ring-Day): Brann back at his own table; 244's other Brann events are Ch8 actors.
 EVENTS[244] = EVENTS.get(244, []) + [
-    ev('Brann (Hearthguild)', '@Warden Chair', 'BRANN_HEARTHGUILD', 'trainer_LEADER_BRANN', condition='badges >= 13')]   # Blacksmith's Pride from the Ring-Day
+    ev('Brann (Hearthguild)', '@Warden Chair', 'BRANN_HEARTHGUILD', 'trainer_LEADER_BRANN', condition='badges >= 13 && choice(:ch12_ruin_ponr) != :ruin')]
+# The new story (2026-12-24): Bastian by his lifts once Darkglass is over (OS_IRON_HEART), and the two Lowlight quests whose
+# map (608, the Lowlight after the old story's Shatter) a new save never sees: they're on the Lowlight's own steps now.
+EVENTS[363] = EVENTS.get(363, []) + [
+    ev('Bastian (after Darkglass)', '@RB Bastian (Lifts)', 'BASTIAN_LAMPROOM', 'BASTIAN',
+       condition='switch(195) && badges >= 13 && var(162) >= 3 && choice(:ch12_ruin_ponr) != :ruin')]
+EVENTS[181] = EVENTS.get(181, []) + [
+    ev('Quest: The Rainproof Awning', '@Mr Imrie', 'TRIAL_SQ_DEX_AWNING', 'NPC 14'),
+    ev('Quest: Ten Years of Light', '@Old Jory', 'TRIAL_ZE_LOWLIGHT_LAMPS', 'NPC 20')]
 # Ch18 Mega quests on maps that exist now: Dorian's encore on the Grand Stage (Gym 1's Dorian, 154) and the Causeway
 # Matriarch on the Frostflat Causeway's crown (560; the road is four tiles wide there, so she never shuts it).
 PATCHES[154] = dict(PATCHES.get(154, {}), **{'Dorian': 'DORIAN_ENCORE'})

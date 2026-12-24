@@ -1291,3 +1291,19 @@ events:
     cond:
       var: [RB_CH15_STEP, 2]
   story: reboot_ch15
+- type: event
+  name: Engine Core bulkhead (after the credits)
+  at: [12, 2]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - cond: {switch: 160}
+    trigger: touch
+    move: fixed
+    through: true
+    commands:
+    - {se: Door enter}
+    - transfer: {map: 406, x: 10, y: 18, dir: up}
+  story: new_story_lines

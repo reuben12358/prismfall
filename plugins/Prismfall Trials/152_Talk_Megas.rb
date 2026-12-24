@@ -9,12 +9,14 @@
 #===============================================================================
 Prismfall::Trials::TALK.merge!({
   #--- Cragholm, the Lift Galleries (363): Bastian's lamp-room, the Ring-Day (SPINE Revision 21) ----------
-  :BASTIAN_LAMPROOM => { :rows => [[:OS_RING_DAY, "quest_state(:SELF) == :available", :ringday]],
+  :BASTIAN_LAMPROOM => { :rows => [[:OS_IRON_HEART, "quest_state(:SELF) == :available", :offer], [:OS_IRON_HEART, "quest_done(:SELF)", :after],
+                                   [:OS_RING_DAY, "quest_state(:SELF) == :available", :ringday]],
                          :idle => "Bastian is cleaning a lamp he can't possibly need. He hums, flat, a note behind the tune." },
   #--- Cindervault, the Hearthguild Hall (244): Brann ------------------------------------
   # Blacksmith's Pride (the new band; Wenlow sets the chip, or Brann alone once the Sump Purge has begun, S146), then
   # The Forge Remembers (the Ring and the Cameruptite, 15 badges)
   :BRANN_HEARTHGUILD => { :rows => [
+    [:AS_KILNS_TWIN, "quest_state(:SELF) == :available", :offer], [:AS_KILNS_TWIN, "quest_done(:SELF)", :after],     # the new story
     [:AS_BLACKSMITHS_PRIDE, "quest_state(:SELF) == :available", :split],
     [:AS_BLACKSMITHS_PRIDE, "quest_step(:SELF) == :setter && switch(146)", :alone],
     [:AS_BLACKSMITHS_PRIDE, "quest_step(:SELF) == :setter", :waiting],

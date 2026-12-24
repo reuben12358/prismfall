@@ -446,7 +446,7 @@ events:
     move: fixed
     commands:
     - {script: "if $game_variables[102].to_i < 12\n  pbMessage(_INTL(\"\\\\pf[KAITO,neutral]Kaito: I'm checking the old Accord ledgers at the Athenaeum. Come find\
-        \ me once you've weathered Odessa's storm.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[KAITO,sad]Kaito: Ten years ago at Marrowgate, Meridian demanded an Accord\
+        \ me once you've weathered Odessa's storm.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[KAITO,sad]Kaito: Fifteen years ago at Marrowgate, Meridian demanded an Accord\
         \ Warden certify the Quarantine seal on Ferrow's ferry.\"))\n  pbMessage(_INTL(\"\\\\pf[KAITO,sad]Kaito: I moved my dojo to Ferrow's Landing so I could watch\
         \ the harbour every day. I swore no rookie stepping off that pier would face the League unprepared.\"))\n  pbMessage(_INTL(\"\\\\pf[KAITO,happy]Kaito: You\
         \ outgrew my rookie rack ten badges ago. Meet me at Crownhaven's Festival Grounds — no holding back, full veteran six!\"))\n  pfm_set(:kaito_marrowgate_told)\

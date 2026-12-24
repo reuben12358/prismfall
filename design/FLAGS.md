@@ -16,7 +16,7 @@
 | V104 | LOWLIGHT_STATE | 0 = intact, 1 = Shattered (608 replaces 181), 2 = spreading (Act IV), 3 = healed (Homecoming) | Ch5, Act IV opener, ending |
 | V105 | BRIARWICK_GLASSWOOD | 0 = edge, 1 = receded (Matriarch beaten; the Windfall Row forest-road cordon lifts), 2 = at the looms (Act IV), 3 = gone | Ch3, Act IV, ending |
 | V106 | VERDANCE_BLOOM | 0 = normal, 1 = runaway (Ch10 arrival), 2 = tamed (Juno confirmed), 3 = autumn (Homecoming) | Ch10, ending |
-| V107 | RIMEHOLT_STATE | 0 = frozen, 1 = Thaw (lower town sunk), 2 = rebuilding (epilogue) | Ch11, epilogue |
+| V107 | RIMEHOLT_STATE | 0 = frozen, 1 = Thaw (lower town sunk), 2 = rebuilding (epilogue). On a new save Core 053 `sync_world` moves this, V109 and V122 with the chapters | Ch11, epilogue |
 | V108 | EBB_STATE | 0 = two-way, 1 = stuttering, 2 = stopped (Ch4 night), 3 = restored (Ebbmouth Strike) | Ch4, Ch11 transit |
 | V109 | DUNEHOLT_WELL | 0 = sinking, 1 = dry (Act IV), 2 = refilling (Groudon calmed) | Ch6, Ch14 transit |
 | V110 | CINDERVAULT_STATE | 0 = normal, 1 = ashen (vented), 2 = overdrawn (dampers) | Ch8 (per choice result) |
@@ -149,7 +149,7 @@ Core writes these from NARRATIVE_KEYS only if an event page condition needs one.
 | S263 | PG_HOMECOMING_WORLD | Post-game world uses Homecoming map states (fields fading, the Fixed awake). Set from Core's ending ID |
 | S264 | PG_VIGIL_WORLD | Post-game uses Long Vigil / Borrowed Crown map states |
 | S265 | PG_RUIN_WORLD | Ruin Route aftermath states |
-| S266 | PG_SPIRE_OPEN | Concordance Spire (Battle Tower) open |
+| S266 | PG_SPIRE_OPEN | Concordance Spire (Battle Tower) open. S266 and S268: on a new save, from the credits (Core 053 `sync_world`) |
 | S267 | PG_GAUNTLET_OPEN | Warden's Gauntlet open |
 | S268 | PG_DISTORTION_OPEN | Distortion Core (910) open |
 | S269 | PG_CONCORD_ZERO | Quent's post-game arc started |

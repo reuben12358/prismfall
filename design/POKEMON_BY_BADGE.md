@@ -23,8 +23,8 @@
 | 5 | Act II | 5 | Gym 6 Corvin Mott (Poison, Mirefen) | 48 | 24 | 8 | 442 | 68 |
 | 6 | Act II | 6 | Gym 7 Brann Holloway (Fire, Cindervault) | 52 | 39 | 14 | 481 | 133 |
 | 7 | Act II | 7 | Gym 8 Kaito Ren (Fighting, Ironreach) | 55 | 13 | 2 | 494 | 117 |
-| 8 | Act III | 8 | Gym 9 Juno Hale (Grass, Verdance) | 59 | 123 | 37 | 617 | 241 |
-| 9 | Act III | 9 | Gym 10 Anja Sorrel (Ice, Rimeholt) | 63 | 16 | 4 | 633 | 163 |
+| 8 | Act III | 8 | Gym 9 Juno Hale (Grass, Verdance) | 59 | 121 | 36 | 615 | 241 |
+| 9 | Act III | 9 | Gym 10 Anja Sorrel (Ice, Rimeholt) | 63 | 18 | 5 | 633 | 163 |
 | 10 | Act III | 10 | Gym 11 Odessa Gale (Flying, Skyreach) | 67 | 1 | 0 | 634 | 130 |
 | 11 | Act III | 11 | Gym 12 Ilsa Marr (Psychic, Lucent) | 70 | 7 | 1 | 641 | 147 |
 | 12 | Act IV | 12 | Gym 13 Bastian Ore (Rock, Cragholm) | 74 | 204 | 41 | 845 | 377 |
@@ -595,7 +595,6 @@
 | Farfetch'd (form 1) | Fighting | 377 | wild | The Royal Chase (grass, 6%, Lv 53-58) |  |  |
 | Flabébé | Fairy | 303 | wild | Thistledown Lea (grass, 4%, Lv 54-57, after Badge 8) |  |  |
 | Floette | Fairy | 371 | wild | The Briarway (grass, 15%, Lv 54-56) |  |  |
-| Floette (form 4) | Fairy | 371 | event | the Heartgarden, Verdance (gift, Lv 44; quest EL_EVER_BLOOM) |  |  |
 | Greavard | Ghost | 290 | wild | Thistledown Manor (cave, 5%, Lv 54-57, after Badge 8) |  |  |
 | Grimer (form 1) | Poison/Dark | 325 | wild | Miasma Caverns B1F (cave, 4%, Lv 54-57, after Badge 8) |  | hits |
 | Grubbin | Bug | 300 | wild | Gossamer Wood (grass, 4%, Lv 54-57, after Badge 8) |  | hits |
@@ -670,7 +669,6 @@
 | Dragalge | Poison/Dragon | 494 | evolution | from Skrelp | Lv 48 | hits |
 | Exeggutor | Grass/Psychic | 530 | evolution | from Exeggcute | Leafstone |  |
 | Florges | Fairy | 552 | evolution | from Floette | Shinystone |  |
-| Florges (form 4) | Fairy | 552 | evolution | from Floette (form 4) | Shinystone |  |
 | Galvantula | Bug/Electric | 472 | evolution | from Joltik | Lv 36 | hits |
 | Goodra | Dragon | 600 | evolution | from Sliggoo | Lv 50 |  |
 | Heliolisk | Electric/Normal | 481 | evolution | from Helioptile | Sunstone |  |
@@ -705,6 +703,7 @@
 | Arctovish | Water/Ice | 505 | event | The Whalebone Road, thawing out of the road-ice (battle, Lv 58; quest None) |  |  |
 | Brambleghast | Grass/Ghost | 480 | wild | The Bride Grove (grass, 4%, Lv 60-63) |  |  |
 | Cryogonal | Ice | 515 | wild | Frostfang Pass (cave, 8%, Lv 58-62) |  |  |
+| Floette (form 4) | Fairy | 371 | event | the Heartgarden, Verdance (gift, Lv 44; quest EL_EVER_BLOOM) |  |  |
 | Gourgeist | Ghost/Grass | 494 | wild | The Bride Grove (grass, 6%, Lv 60-63) |  |  |
 | Mr. Mime (form 1) | Ice/Psychic | 460 | wild | Frostfang Pass (cave, 10%, Lv 58-62) |  |  |
 | Natu | Psychic/Flying | 320 | event | The Gossamer Heartwood Lamps, Gossamer Heartwood (gift, Lv 56; quest None) |  |  |
@@ -714,6 +713,7 @@
 | Tatsugiri (form 1) | Dragon/Water | 475 | event | the ice-fishing flats, Rimeholt (gift, Lv 48; quest IS_ELEVEN_YEARS) |  |  |
 | Trevenant | Ghost/Grass | 474 | wild | The Bride Grove (grass, 6%, Lv 60-63) |  |  |
 | Tyrunt | Rock/Dragon | 362 | event | The Snowbriar Dials, Snowbriar (gift, Lv 56; quest None) |  | hits |
+| Florges (form 4) | Fairy | 552 | evolution | from Floette (form 4) | Shinystone |  |
 | Mr. Rime | Ice/Psychic | 520 | evolution | from Mr. Mime (form 1) | Lv 42 |  |
 | Sandslash (form 1) | Ice/Steel | 450 | evolution | from Sandshrew (form 1) | Icestone | hits |
 | Tyrantrum | Rock/Dragon | 521 | evolution | from Tyrunt | Lv 39 | hits |
@@ -1053,7 +1053,7 @@
 
 | Pokémon | Types | BST | How | Where / from | Evolves by | Answers |
 |---|---|---|---|---|---|---|
-| Arceus | Normal | 720 | event | the Prism Arena, on the Ring where Valen held it (boss, Lv 100; quest PG_ARCEUS) |  |  |
+| Arceus | Normal | 720 | event | the Prism Arena, on the Ring (boss, Lv 100; quest PG_ARCEUS) |  |  |
 | Articuno | Ice/Flying | 580 | event | Odessa: the Hoarwood (boss, Lv 85; quest PG_ROAMERS) |  |  |
 | Azelf | Psychic | 580 | event | Lake Sallow (650): Will (boss, Lv 84; quest PG_LAKES) |  |  |
 | Calyrex | Psychic/Grass | 500 | event | the Hoarwood's old harvest field (701) (boss, Lv 93; quest PG_CALYREX) |  |  |
@@ -1076,7 +1076,7 @@
 | Hoopa | Psychic/Ghost | 600 | event | Nyx: a ring for sale in the Moon Market (boss, Lv 86; quest PG_ROAMERS) |  |  |
 | Iron Leaves | Grass/Psychic | 590 | event | Shardfall Deep Crater (Future Echo) (boss, Lv 94; quest PG_PARADOX) |  |  |
 | Jirachi | Steel/Psychic | 600 | event | Tamsin: a wish-tag on the Lantern Rope (boss, Lv 84; quest PG_ROAMERS) |  |  |
-| Kubfu | Fighting | 385 | event | the Iron Pit (263), after five rounds (gift, Lv 80; quest PG_KUBFU) |  |  |
+| Kubfu | Fighting | 385 | event | the Iron Pit, after five rounds (gift, Lv 80; quest PG_KUBFU) |  |  |
 | Kyogre | Water | 670 | event | the Vault Depths under Whalebone Keep (318): Anja (boss, Lv 95; quest PG_WEATHER_TRIO) |  |  |
 | Kyurem | Dragon/Ice | 660 | event | the Frostfang core (boss, Lv 98; quest PG_TAO_TRIO) |  |  |
 | Latias | Dragon/Psychic | 600 | event | Marisol: the Hallow Strait (900) (boss, Lv 86; quest PG_ROAMERS) |  |  |
@@ -1114,7 +1114,7 @@
 | Tatsugiri | Dragon/Water | 475 | wild | Tide-Vault Shoals (surfing, 15%, Lv 90-98) |  |  |
 | Terrakion | Rock/Fighting | 580 | event | Kaito: the Long Drop (boss, Lv 86; quest PG_ROAMERS) |  |  |
 | Ting-Lu | Dark/Ground | 570 | event | Ossaria Ruin Shrine (boss, Lv 93; quest PG_RUIN_QUARTET) |  |  |
-| Type: Null | Normal | 534 | event | the Meridian Black Site (699), the cradle (gift, Lv 82; quest PG_TYPENULL) |  |  |
+| Type: Null | Normal | 534 | event | the Meridian Black Site, the cradle (gift, Lv 82; quest PG_TYPENULL) |  |  |
 | Uxie | Psychic | 580 | event | Mirror Mere (Lucent): Knowledge (boss, Lv 84; quest PG_LAKES) |  |  |
 | Victini | Psychic/Fire | 600 | event | Dorian: the Lantern Theatre's lucky seat (boss, Lv 84; quest PG_ROAMERS) |  |  |
 | Virizion | Grass/Fighting | 580 | event | Juno: the Royal Chase (boss, Lv 86; quest PG_ROAMERS) |  |  |
@@ -1124,7 +1124,7 @@
 | Zapdos | Electric/Flying | 580 | event | Odessa: the Stormfront (boss, Lv 85; quest PG_ROAMERS) |  |  |
 | Zekrom | Dragon/Electric | 680 | event | the Stormwatch Spire roof (746): Rook (boss, Lv 95; quest PG_TAO_TRIO) |  |  |
 | Zeraora | Electric | 600 | event | Magnus: the Cogsworth grid at night (boss, Lv 86; quest PG_ROAMERS) |  |  |
-| Zygarde (form 2) | Dragon/Ground | 708 | event | Valen's memorial (Crownhaven) (boss, Lv 98; quest PG_ZYGARDE) |  |  |
+| Zygarde (form 2) | Dragon/Ground | 708 | event | Harlan's plinth (Crownhaven) (boss, Lv 98; quest PG_ZYGARDE) |  |  |
 | Naganadel | Poison/Dragon | 540 | evolution | from Poipole | HasMove DRAGONPULSE |  |
 | Silvally | Normal | 570 | evolution | from Type: Null | Happiness |  |
 | Urshifu | Fighting/Dark | 550 | evolution | from Kubfu | Event 1 |  |

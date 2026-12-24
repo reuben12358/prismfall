@@ -515,6 +515,41 @@ module Prismfall
       $game_map.need_refresh = true if $game_map
     end
 
+    # The old story's chapter steps, CH4_STEP to CH21_STEP (V128 isn't one: it counts Sweetrot). On a new save they stay
+    # at 0. A few events both stories use still set them (Marisol, when her badge is won), and that was enough to put
+    # half of Ebbmouth back into the old Chapter 4 (Claude, 2026-12-24).
+    OLD_STEPS = ((124..142).to_a - [128]).freeze
+
+    def self.old_step?(id); return act1? && OLD_STEPS.include?(id); end
+
+    # A save made before that has them set already.
+    def self.clear_old_steps
+      return if !act1? || !$game_variables
+      OLD_STEPS.each { |v| $game_variables.pf_set_step(v, 0) if $game_variables[v] != 0 }
+    end
+
+    # What the world looks like, where both stories do the same thing to it: Kyogre breaks Lake Rime's shelf (Chapter 10)
+    # and Rimeholt's lower town goes under; Groudon wakes (Chapter 13) and Duneholt's well runs dry; Ashkaar and Isenmar
+    # march (after Chapter 10) and stop on the Glass Dunes (Chapter 18). The maps have been built for all of it since the
+    # old story, and on a new save nobody ever told them (Claude, 2026-12-24).
+    def self.sync_world
+      return if !act1? || !$game_variables
+      v = $game_variables
+      ch = v[102].to_i
+      up = lambda { |id, n| v[id] = n if v[id].to_i < n }
+      up.call(107, 1) if v[159].to_i >= 3 || ch >= 11                       # RIMEHOLT_STATE: the Thaw
+      up.call(109, 1) if v[162].to_i >= 3 || ch >= 14                       # DUNEHOLT_WELL: dry
+      up.call(122, 2) if ch >= 11                                           # WAR_STATE: declared,
+      up.call(122, 3) if ch >= 16                                           # Skaldfast besieged,
+      up.call(122, 4) if v[167].to_i >= 3 || ch >= 19                       # the Glass Dunes fought,
+      return if !$game_switches || !$game_switches[160]
+      up.call(122, 6)                                                       # and settled
+      up.call(109, 2)                                                       # and the well filling again
+      # The Spire, and the way down to the Distortion Core. The old endings opened these; the new ones never did, and the
+      # Registry's second and third tiers (Trials 013: eleven quests, Arceus last) wait for the Core.
+      [266, 268].each { |s| $game_switches[s] = true }
+    end
+
     # The Mandate is repealed when the credits have rolled (487's Chamberlain says so): its scanners come down.
     MANDATE_OVER = /\AMandate scanner arch/
 
@@ -659,11 +694,21 @@ EventHandlers.add(:prismfall_badge_awarded, :prismfall_story_reboot,
 
 EventHandlers.add(:on_game_map_setup, :prismfall_story_reboot,
   proc { |map_id, map, _tileset|
+    Prismfall::Reboot.clear_old_steps
+    Prismfall::Reboot.sync_world
     Prismfall::Reboot.prune(map_id, map)
     Prismfall::Reboot.define_cards
     Prismfall::Reboot.sync_badges
   }
 )
+
+class Game_Variables
+  alias pf_set_step []= unless method_defined?(:pf_set_step)
+  def []=(id, value)
+    return if Prismfall::Reboot.old_step?(id)
+    pf_set_step(id, value)
+  end
+end
 
 # A new game's switches are fresh at this point and its first map isn't set up yet.
 module SaveData

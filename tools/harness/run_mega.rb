@@ -189,15 +189,19 @@ check("the base's other Mega Stones (#{extra.length} on #{Harness::BASE[:label]}
 bad_rows = pm::STONES.reject { |_s, d| d[:badges].is_a?(Integer) && MAPS[d[:map]] && [:hidden, :item, :quest, :rank, :boss, :puzzle, :story].include?(d[:how]) }
 check("every STONES row has a badge gate, a known map and a known method", bad_rows.empty?, bad_rows.keys.inspect)
 fr = tr.get(:AS_FORGE_REMEMBERS)
-check("the Ring comes at the end of Act IV (Reuben, 2026-12-14): Bastian's Ring-Day (13) gives the split ring, Brann's " \
+check("old saves: the Ring comes at the end of Act IV (Reuben, 2026-12-14): Bastian's Ring-Day (13) gives the split ring, Brann's " \
       "Blacksmith's Pride forges a new band and The Forge Remembers hands the Ring over at 15",
-      pm::RING_BADGES == 15 && pm::STONES[:AGGRONITE][:map] == 363 && pm::STONES[:AGGRONITE][:source] == :OS_RING_DAY &&
+      pm::STONES[:AGGRONITE][:map] == 363 &&
       tr.get(:OS_RING_DAY) && tr.get(:OS_RING_DAY)[:unlock].include?("badges >= 13") &&
       !tr.get(:OS_RING_DAY)[:reward][:items].any? { |i, _n| i == pm::RING } &&
       tr.get(:OS_RING_DAY)[:reward][:items].any? { |i, _n| i == pm::SPLIT_RING } && tr.get(:AS_BLACKSMITHS_PRIDE) &&
       fr && fr[:unlock].include?("badges >= 15") && fr[:reward][:items].any? { |i, _n| i == pm::RING } &&
       GameData::Item.exists?(pm::SPLIT_RING) && GameData::Item.get(pm::SPLIT_RING).is_key_item? &&
       !GameData::Item.get(pm::SPLIT_RING).has_flag?("MegaRing"))
+check("new saves: the Ring is Brann's at Gym 16, and the two stones that came with the old one have quests of their own",
+      pm::RING_BADGES == 16 && [[:AGGRONITE, :OS_IRON_HEART], [:CAMERUPTITE, :AS_KILNS_TWIN]].all? { |st, q|
+        pm::STONES[st][:source] == q && tr.get(q)[:unlock].include?("switch(195)") && tr.get(q)[:reward][:items].map(&:first) == [st] } &&
+      %i[OS_RING_DAY AS_BLACKSMITHS_PRIDE AS_FORGE_REMEMBERS].all? { |q| tr.get(q)[:unlock].start_with?("!switch(195)") })
 
 # Warden answers: warden_gates.json where the trainer designer has set them (R9), else the type chart (super-effective
 # attacking types, plus types immune to the Warden's type).
@@ -222,6 +226,7 @@ end
 # The Ring this late leaves three Wardens: a stone or crystal must not power up an answer to the next RING_HORIZON of
 # them when it becomes usable (the gifts' horizon stays gift_horizon), and an S-rated Mega waits for S_MEGA_BADGES.
 ring_h = pm::RING_HORIZON
+R4_LAST_GYM = 14                            # Reuben: the type-counter rule is for Gyms 1-14
 gate_errors = []
 mega_types = {}
 pm::STONES.each do |stone, d|
@@ -231,7 +236,7 @@ pm::STONES.each do |stone, d|
   usable = [d[:badges], pm::RING_BADGES].max
   (1..ring_h).each do |k|
     n = usable + k
-    next if n > 18 || !answers[n]
+    next if n > R4_LAST_GYM || !answers[n]
     hit = types & answers[n]
     gate_errors << "#{stone} (#{types.join('/')}) usable at #{usable} answers Warden #{n} (#{hit.join(',')})" if !hit.empty?
   end
@@ -246,9 +251,10 @@ check("the S-rated Megas (#{s_megas.length}, peak Smogon tier since Gen 4) wait 
       s_megas.length >= 5 && early_sm.empty?, early_sm.inspect)
 teasers = pm::STONES.select { |_s, d| d[:badges] < pm::RING_BADGES }.keys
 # Reborn hands out 4-5 stones before its ring and Rejuvenation about 6; ours were placed for a ring at 7 badges and the
-# safe ones stay as "hum and wait" collectibles (SPINE Rev 21), so the band is wider.
+# safe ones stay as "hum and wait" collectibles (SPINE Rev 21), so the band is wider; and since the new story gives the
+# Ring after Gym 16 the six found after Magnus wait one gym with them.
 check("stones before the Ring 'hum and wait' (#{teasers.length}): #{teasers.map { |s| GameData::Item.get(s).name }.join(', ')}",
-      teasers.length.between?(6, 14))
+      teasers.length.between?(6, 20))
 s_tier = [:KANGASKHANITE, :MAWILITE, :MEDICHAMITE, :METAGROSSITE, :SALAMENCITE, :GENGARITE, :LOPUNNITE, :GARDEVOIRITE,
           :LUCARIONITE, :TYRANITARITE, :GARCHOMPITE, :ALAKAZITE, :GYARADOSITE, :SCIZORITE, :BLAZIKENITE, :CHARIZARDITEX, :CHARIZARDITEY]
 early_s = s_tier.select { |s| pm::STONES[s][:badges] < 10 }
@@ -533,7 +539,7 @@ zc.each do |cr, d|
   usable = [d[:badges], pm::RING_BADGES].max
   (1..ring_h).each do |k|
     n = usable + k
-    next if n > 18 || !answers[n]
+    next if n > R4_LAST_GYM || !answers[n]
     zerr << "#{cr} (#{t}) usable at #{usable} answers Warden #{n}" if answers[n].include?(t)
   end
   case d[:how]
@@ -718,6 +724,22 @@ t0 = TRANSCRIPT.length
 got = pf_z_crystal(:ICIUMZ)
 check("a world Z-crystal (pf_z_crystal) before the Ring: received once, with its own teaser", got && $bag.has?(:ICIUMZ) &&
       !pf_z_crystal(:ICIUMZ) && TRANSCRIPT[t0..].any? { |l| l.include?("rings very faintly") })
+# The new story: Bastian by his lifts after Darkglass, Brann once you wear his ring. No ring-splitting.
+$game_switches[195] = true
+set_badges(13)
+$game_variables[162] = 2
+check("new save: Bastian has nothing for you before Darkglass is over", !pf_trial_ready?(:BASTIAN_LAMPROOM))
+$game_variables[162] = 3
+check("...and the Aggronite after it", pf_trial_ready?(:BASTIAN_LAMPROOM) && (pf_trial_talk(:BASTIAN_LAMPROOM); $bag.has?(:AGGRONITE)) &&
+      tr.done?(:OS_IRON_HEART) && tr.state(:OS_RING_DAY) == :locked && !$bag.has?(:SPLITRING))
+set_badges(16)
+check("Brann keeps the Cameruptite until you wear the ring", !pf_trial_ready?(:BRANN_HEARTHGUILD))
+$bag.add(:MEGARING)
+check("...then hands it over", pf_trial_ready?(:BRANN_HEARTHGUILD) && (pf_trial_talk(:BRANN_HEARTHGUILD); $bag.has?(:CAMERUPTITE)))
+[:AGGRONITE, :CAMERUPTITE, :MEGARING].each { |i| $bag.remove(i) }
+# The old story's chain, for the saves that are in it.
+$game_switches[195] = false
+[:OS_IRON_HEART, :AS_KILNS_TWIN].each { |q| tr.reset(q) }
 set_badges(12)
 check("the Ring-Day is locked before Gym 13", tr.state(:OS_RING_DAY) == :locked)
 set_badges(13)

@@ -640,7 +640,7 @@ events:
 - type: door
   name: Lighthouse door
   link: FL_LIGHT
-  locked: {until: CH1_ORCHARD_DONE, text: 'Locked. A note: "KESTREL. NO."'}
+  locked: {until: CH1_STARTER_GOT, text: 'Locked. A note: "LAMP DAY. COME BACK WHEN YOU''VE SOMETHING TO DO. H.V."'}
   at: [5, 40]
 - type: event
   name: Kestrel K1

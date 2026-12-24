@@ -217,7 +217,7 @@ events:
     - It turns eight eyes on you. Four of them are glass.
     - boss: {id: GLASS_MATRIARCH, species: GALVANTULA, level: 21, field: BLEED}
     - The Matriarch collapses onto the nest. The ringing drops by half. It thrashes, shedding slivers of crystal.
-    - choices: [Stay with it., Put your hand on it. Make it stop.]
+    - choices: [Stay with it., Cut the thread it hangs from. Make it stop.]
       cancel: 0
       branches:
       - - {script: 'pf_choose(:ch2_matriarch, :soothe)'}
@@ -228,8 +228,7 @@ events:
         - The Matriarch is asleep against your knee. Around you, half the grove has gone to glass in the night. The other half hasn't.
         - The ringing has stopped.
       - - {script: 'pf_choose(:ch2_matriarch, :silence)'}
-        - You press your palm to its crystal side.
-        - Something goes out of it, like water down a drain. Through you. To nowhere.
+        - Under the nest there's one thread of glass that all the others hang from. You cut it.
         - The crystal falls away as dust. The grove stops ringing at once. Not one more tree turns.
         - The Matriarch stands. It is whole. Its eyes are dull as buttons. It doesn't look at you. It doesn't look at anything.
     - switch: [CH2_MATRIARCH_DONE, true]

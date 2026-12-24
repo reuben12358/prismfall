@@ -147,7 +147,7 @@ tr.quest(:EL_ROOTWARD_WAKE, {
 tr.quest(:EL_EVER_BLOOM, {
   :trial => :ELOWEN, :title => "What the Bride Tree Hears", :giver => "Juno", :map => 294,
   :where => "the Heartgarden, Verdance", :rank => 3, :points => 4, :rec_level => 46, :chapter => 10,
-  :unlock => "badges >= 8 && switch(125)", :board => true, :tags => [:bond, :spiritual, :event_mon],
+  :unlock => "badges >= 9", :board => true, :tags => [:bond, :spiritual, :event_mon],
   :summary => "Juno wants to know whether her Aunt Elin can still hear her. The Quiet Way says the Root carries voices. Juno says she'd like proof.",
   :steps => { :ask => "Help Juno carry a message to the Bride Tree the old way: by root, not by word.",
               :roots => "Follow the Heartgarden roots down to the place where they listen." },
@@ -273,7 +273,7 @@ tr.quest(:IS_WHITE_STAG, {
 tr.quest(:IS_SINKING_QUARTER, {
   :trial => :ISENMAR, :title => "The Sinking Quarter", :giver => "a net-mender of Net Row", :map => 309,
   :where => "the Sinking Quarter, Rimeholt", :rank => 3, :points => 4, :rec_level => 52, :chapter => 11,
-  :unlock => "switch(128)", :board => true, :tags => [:escort, :war],
+  :unlock => "badges >= 10", :board => true, :tags => [:escort, :war],
   :summary => "After the Thaw, the lower town is going under. Three families won't leave without their boat, their grandmother and their Lapras, in that order.",
   :steps => { :ask => "Escort the three families up to the Icewall Gate before the tide.",
               :gate => "Get them past the Thane's martial-law checkpoint." },
@@ -391,33 +391,33 @@ tr.quest(:IS_SAGA_OF_THE_ICE, {
 # 7. Ten Years of Light (Ch6, Shattered Lowlight, 608)
 #===============================================================================
 tr.quest(:ZE_LOWLIGHT_LAMPS, {
-  :trial => :ZENITH, :title => "Ten Years of Light", :giver => "a Lowlight lamp-tender", :map => 608,
-  :where => "the Lowlight (Shattered)", :rank => 2, :points => 3, :rec_level => 28, :chapter => 6,
-  :unlock => "switch(114) && badges >= 12", :board => true, :tags => [:kindness, :bleed, :event_mon],
-  :summary => "After the Shatter, someone has been lighting small lamps at the feet of the glassed people. Nobody admits to it.",
+  :trial => :ZENITH, :title => "Ten Years of Light", :giver => "a Lowlight lamp-tender", :map => 181,
+  :where => "the Lowlight, Lumen City", :rank => 2, :points => 3, :rec_level => 28, :chapter => 13,
+  :unlock => "badges >= 12", :board => true, :tags => [:kindness, :event_mon],
+  :summary => "Since the blackout, someone has been lighting small lamps on the Lowlight stairs. Nobody admits to it.",
   :steps => { :ask => "Find who lights the Lowlight lamps.",
-              :shrine => "Visit Dex's shrine at dusk." },
+              :shrine => "Sit on the Lowlight steps at dusk." },
   :reward => { :pokemon => :ZE_DEX_PICHU, :effects => "RES+1" },
-  :touches => "Dex shrine (S164); Homecoming foreshadowing",
+  :touches => "The Rainproof Awning (SQ_DEX_AWNING): the same step, the same dead streetlamp, the same dog",
   :scenes => {
     :offer => [
       [:LAMP_TENDER, :sad, "Ten years I've kept oil in these stairwell lanterns. Nobody ever left me spare wicks."],
-      [:LAMP_TENDER, :sad, "Yet every dusk since the Shatter, little glass bulbs are glowing at the feet of the glassed folk on the stairs."],
-      [:LAMP_TENDER, :neutral, "They always start at young Dex's shrine on the east landing. Whoever lights them runs at the first echo of a boot."],
-      [:LAMP_TENDER, :neutral, "Don't chase it. Whatever it's carrying, it's already afraid of losing one more thing. Sit with it at dusk instead?"],
+      [:LAMP_TENDER, :neutral, "Yet every dusk since the blackout, there's little glass bulbs glowing all the way up the stairs. I never lit them."],
+      [:LAMP_TENDER, :neutral, "They always start at the step where young Dex's Yamper sits. Whoever lights them runs at the first echo of a boot."],
+      [:LAMP_TENDER, :neutral, "Don't chase it. Whatever it is, it came out of the walls the night the power went, same as the rest of us. Sit with it at dusk instead?"],
       { :accept => true },
       { :run => :resolve }
     ],
     :resolve => [
-      { :choice => [:LAMP_TENDER, :neutral, "Dusk is settling over the quiet stairwells. Sit still beside Dex's shrine?"], :cancel => 1, :options => [
-        ["Sit quietly beside Dex's shrine and wait.", [
+      { :choice => [:LAMP_TENDER, :neutral, "Dusk is settling over the stairwells. Sit still on Dex's step?"], :cancel => 1, :options => [
+        ["Sit quietly on the step and wait.", [
           { :step => :shrine },
           { :wait => 0.5 },
-          { :map => "A soot-streaked Pichu creeps out from behind a brick, dragging a wire bulb bigger than its ear, and sets it beside Dex's boot." },
+          { :map => "A soot-streaked Pichu creeps out from behind a brick, dragging a wire bulb bigger than its ear, and sets it down by the Yamper's paw." },
           { :script => proc { |_ctx| Pokemon.play_cry(:PICHU, 0) rescue nil } },
           { :map => "It touches both cheeks to the brass base and lights the bulb gold, then sees your empty, still hands and hops into your palm." },
-          [:LAMP_TENDER, :sad, "...So that's our lamplighter. Not anyone's partner. Just a little thing keeping the dark off Dex."],
-          [:LAMP_TENDER, :happy, "Guess it decided nobody should walk the dark alone. Looks like it picked you to walk with."],
+          [:LAMP_TENDER, :sad, "...So that's our lamplighter. Not anyone's partner. Just a little thing keeping the dark off a dog."],
+          [:LAMP_TENDER, :happy, "Guess it decided nobody should have to wait in the dark on their own. Looks like it picked you to walk with."],
           { :complete => true }
         ]],
         ["I'll return at dusk.", [
@@ -426,7 +426,7 @@ tr.quest(:ZE_LOWLIGHT_LAMPS, {
       ] }
     ],
     :after => [
-      [:LAMP_TENDER, :happy, "The neighbours took over lighting the stair lamps every evening now, so Spark doesn't have to carry it alone."]
+      [:LAMP_TENDER, :happy, "The neighbours light the stair lamps every evening now, so it needn't be one mouse's job."]
     ]
   }
 })
@@ -517,7 +517,7 @@ tr.quest(:ZE_COURIER, {
       { :script => proc { |_ctx| Pokemon.play_cry(:KLEFKI, 0) rescue nil } },
       [:EMBARGO_INSP, :angry, "Hold it, traveller! Hand over that vessel's ignition keys under Meridian Harbour Code."],
       { :choice => [:EMBARGO_INSP, :angry, "The keys. Now. The jingling ones you're pretending not to hear."], :cancel => 2, :options => [
-        ["Pocket the Klefki: \"Never saw any keys, Officer.\" (+Klefki, Hollow+1)", [
+        ["Pocket the Klefki: \"Never saw any keys, Officer.\" (+Klefki)", [
           { :se => "GUI naming confirm" },
           [:ANCHOR_PILOT, :happy, "Spare key's in my boot! Keep the little lockpick, kid. It likes you better anyway!"],
           { :map => "Up on the gangway the pilot cuts the mooring lines, and Wren's Folly lifts into the gale right over the inspector's hat." },

@@ -77,6 +77,7 @@ module Prismfall
       return if ENDINGS[id] && ENDINGS[id][:kind] == :bad
       Prismfall.state.narrative[:postgame] = id
       $game_switches[160] = true if $game_switches
+      Prismfall::Reboot.sync_world if Prismfall::Reboot.respond_to?(:sync_world)   # what the credits open (053)
       Prismfall::LevelCap.unlock_finale!(false) if defined?(Prismfall::LevelCap) && Prismfall::LevelCap.respond_to?(:unlock_finale!)
       $game_map.need_refresh = true if $game_map
     end

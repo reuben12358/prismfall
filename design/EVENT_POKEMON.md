@@ -5,7 +5,7 @@
 > Rules: every event Pokémon carries something its area lacks (a type, ability or move); levels sit just under the cap of its chapter; a knocked-out battle event can be retried (`:on_ko => :retry`) unless stated; boss rewards join at a lower level than the boss; moves are legal (level-up, TM/tutor or egg) except a listed `:special_moves` event move. The headless test checks all of this.
 > **SPINE Revision 16** (`design/DISTRIBUTION_STUDY.md`, `design/warden_gates.json`): the **Badges** column is the fewest badges with which the Pokémon can be obtained (the test recomputes it from the quest unlock, the TALK rows and the scene's own gates). Nothing obtainable with *b* badges is a type answer to Warden *b*+1 or *b*+2 (Dorian: Fighting/Ghost; Tamsin: Fire/Flying/Rock; Marisol: Electric/Grass; Rook: Ground). A spar you can't catch (`:catchable => false`) hands nothing over.
 
-**382 event Pokémon** (381 implemented, the rest designed with data); **51 in Chapters 0–2.**
+**382 event Pokémon** (382 implemented, the rest designed with data); **51 in Chapters 0–2.**
 
 | # | Pokémon | Kind | Ch | Badges | Where (map) | How it plays | Why it's worth having | Quest | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -103,7 +103,7 @@
 | 92 | **Ledyba Lv 32** `BOX_C04_TOG_1` | gift | 4 | 3 | The Sluiceworks Turbine Hall Lamps, Sluiceworks Turbine Hall (585) |  | the reward of a puzzle box; the line's floor is at or under 3 badges |  | implemented |
 | 93 | **Shieldon Lv 32** `BOX_C04_DIA_2` | gift | 4 | 3 | The Lumen City Dials, Lumen City - Lowlight (181) |  | the reward of a puzzle box; the line's floor is at or under 3 badges |  | implemented |
 | 94 | **Blitzle Lv 32** `EW_C04_GIFT_1` | gift | 4 | 3 | Council Messenger, Lumen City - Council Ward (194) |  |  |  | implemented |
-| 95 | **Feebas Lv 24 (ADAPTABILITY)** — TACKLE, MIRRORCOAT, DRAGONBREATH, CONFUSERAY `ZE_BEAUTY_FEEBAS` | gift | 5 | 12 |  () |  | A beauty contest's prize: the Pokemon nobody rates until beauty turns it into Milotic, holding the Prism Scale that does it in a trade. The joke is Keynes's: a beauty contest you win by guessing what everyone else will find beautiful. | The Beauty Contest `ZE_BEAUTY_CONTEST` | designed |
+| 95 | **Feebas Lv 24 (ADAPTABILITY)** — TACKLE, MIRRORCOAT, DRAGONBREATH, CONFUSERAY `ZE_BEAUTY_FEEBAS` | gift | 5 | 12 |  () |  | A beauty contest's prize: the Pokemon nobody rates until beauty turns it into Milotic, holding the Prism Scale that does it in a trade. The joke is Keynes's: a beauty contest you win by guessing what everyone else will find beautiful. | The Beauty Contest `ZE_BEAUTY_CONTEST` | implemented |
 | 96 | **Corsola Lv 24 (CURSEDBODY)** — ASTONISH, DISABLE, SPITE, ANCIENTPOWER `IS_CORSOLA` | wild battle, catch it | 5 | 3 | Ebb Hollow, over the last boundary stone by the eel-weir (Bleed) (588) | Read two boundary stones in the drowned village, then free the third from the white coral | An Imprinted variant found only under the Bleed (as the Orchard's Galarian Ponyta): Cursed Body Galarian Corsola, Cursola at 38. Ghost is no answer to Rook | The Names in Holmsby `IS_EBB_HOLLOW` | implemented |
 | 97 | **Porygon Lv 24 (DOWNLOAD)** — TACKLE, CONVERSION, THUNDERSHOCK, PSYBEAM `ZE_PORYGON` | gift | 5 | 12 | the helpdesk in the Meridian Spire lobby (185) | Cancel the form that cancels the form | Download Porygon (the Upgrade and Dubious Disc lines) in Zenith, Act I. Normal answers neither Rook nor Sahar | Customer Support `ZE_CUSTOMER_SUPPORT` | implemented |
 | 98 | **Pansage Lv 37** `RB_BAZAAR_PANSAGE` | gift | 5 | 4 | Duneholt Terrace Bazaar, the spice-seller (200) |  | Grass; could not be had before (Panpour comes in Act I, Pansear wild at Badge 6) |  | implemented |
@@ -335,9 +335,9 @@
 | 324 | **Uxie Lv 84** `PG_UXIE` | boss battle (guards a reward; doesn't join) | 22 |  | Mirror Mere (Lucent): Knowledge () |  |  | The Three Mirror Lakes `PG_LAKES` | implemented |
 | 325 | **Mesprit Lv 84** `PG_MESPRIT` | boss battle (guards a reward; doesn't join) | 22 |  | Lake Rime (300): Emotion () |  |  | The Three Mirror Lakes `PG_LAKES` | implemented |
 | 326 | **Azelf Lv 84** `PG_AZELF` | boss battle (guards a reward; doesn't join) | 22 |  | Lake Sallow (650): Will () |  |  | The Three Mirror Lakes `PG_LAKES` | implemented |
-| 327 | **Typenull "Null" Lv 82** `PG_TYPENULL` | gift | 22 |  | the Meridian Black Site (699), the cradle () |  | The Ch10 promise (S180 TYPE_NULL_GIFT), kept at last: it remembers the PC's badge case | Project NULL, Unmasked `PG_TYPENULL` | implemented |
+| 327 | **Typenull "Null" Lv 82** `PG_TYPENULL` | gift | 22 |  | the Meridian Black Site, the cradle () |  | The Ch10 promise (S180 TYPE_NULL_GIFT), kept at last: it remembers the PC's badge case | Project NULL, Unmasked `PG_TYPENULL` | implemented |
 | 328 | **Genesect Lv 88** `PG_GENESECT` | boss battle (guards a reward; doesn't join) | 22 |  | the Black Site archive, the prototype bay () |  |  | Project NULL, Unmasked `PG_TYPENULL` | implemented |
-| 329 | **Kubfu Lv 80** `PG_KUBFU` | gift | 22 |  | the Iron Pit (263), after five rounds () |  | Replaces the banned Act IV gift; both scroll towers open with it | The Pit-Dojo Scrolls `PG_KUBFU` | implemented |
+| 329 | **Kubfu Lv 80** `PG_KUBFU` | gift | 22 |  | the Iron Pit, after five rounds () |  | Replaces the banned Act IV gift; both scroll towers open with it | The Pit-Dojo Scrolls `PG_KUBFU` | implemented |
 | 330 | **Heatran Lv 86** `PG_ROAM_HEATRAN` | boss battle (guards a reward; doesn't join) | 22 |  | Brann: the Cinderhorn caldera (664) () |  |  | Roamers, Guardians and Encores `PG_ROAMERS` | implemented |
 | 331 | **Darkrai Lv 86** `PG_ROAM_DARKRAI` | boss battle (guards a reward; doesn't join) | 22 |  | Ysolde: Vane Hall, the music room () |  |  | Roamers, Guardians and Encores `PG_ROAMERS` | implemented |
 | 332 | **Cresselia Lv 86** `PG_ROAM_CRESSELIA` | boss battle (guards a reward; doesn't join) | 22 |  | Ysolde: the Dreaming Quarter (768) () |  |  | Roamers, Guardians and Encores `PG_ROAMERS` | implemented |
@@ -371,8 +371,8 @@
 | 360 | **Reshiram Lv 95** `PG_RESHIRAM` | boss battle (guards a reward; doesn't join) | 22 |  | the Wyrmscar depths: Sigrun tests you first () |  |  | Ideals, Truth and the Husk `PG_TAO_TRIO` | implemented |
 | 361 | **Kyurem Lv 98** `PG_KYUREM` | boss battle (guards a reward; doesn't join) | 22 |  | the Frostfang core () |  |  | Ideals, Truth and the Husk `PG_TAO_TRIO` | implemented |
 | 362 | **Giratina Lv 98** `PG_GIRATINA` | boss battle (guards a reward; doesn't join) | 22 |  | the Distortion Core (910) () |  |  | The Distortion Core `PG_GIRATINA` | implemented |
-| 363 | **Zygarde Lv 98 (POWERCONSTRUCT)** `PG_ZYGARDE` | boss battle (guards a reward; doesn't join) | 22 |  | Valen's memorial (Crownhaven) () |  |  | Valen's Order `PG_ZYGARDE` | implemented |
-| 364 | **Arceus Lv 100** `PG_ARCEUS` | boss battle (guards a reward; doesn't join) | 22 |  | the Prism Arena, on the Ring where Valen held it () |  |  | The 18-Plate Convergence `PG_ARCEUS` | implemented |
+| 363 | **Zygarde Lv 98 (POWERCONSTRUCT)** `PG_ZYGARDE` | boss battle (guards a reward; doesn't join) | 22 |  | Harlan's plinth (Crownhaven) () |  |  | The Order `PG_ZYGARDE` | implemented |
+| 364 | **Arceus Lv 100** `PG_ARCEUS` | boss battle (guards a reward; doesn't join) | 22 |  | the Prism Arena, on the Ring () |  |  | What Was Lent `PG_ARCEUS` | implemented |
 | 365 | **Glastrier Lv 93** `PG_GLASTRIER` | boss battle (guards a reward; doesn't join) | 22 |  | the Hoarwood (701): Anja's half of the song () |  |  | Crown of the Hoarwood `PG_CALYREX` | implemented |
 | 366 | **Spectrier Lv 93** `PG_SPECTRIER` | boss battle (guards a reward; doesn't join) | 22 |  | the Obsidian Barrows (760): Ysolde's half () |  |  | Crown of the Hoarwood `PG_CALYREX` | implemented |
 | 367 | **Calyrex Lv 93** `PG_CALYREX` | boss battle (guards a reward; doesn't join) | 22 |  | the Hoarwood's old harvest field (701) () |  |  | Crown of the Hoarwood `PG_CALYREX` | implemented |

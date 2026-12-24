@@ -290,9 +290,9 @@ events:
         \ Yo! You're the trainer who took down Doctor Mott on his own turf, yeah? Riot Punk Zara — best muralist below the plateau!\"))\n  if pbConfirmMessage(_INTL(\"\
         Zara: Wanna test that Remedy Badge against my crew right here on the stilt-walks?\"))\n    pbMessage(_INTL(\"\\\\pf[ZARA,happy]Zara: That's what I'm talking\
         \ about! Stencil, Voltage — crank it up!\"))\n    setBattleRule(\"canLose\")\n    setBattleRule(\"field\", :CORROSIVE_MIRE) if defined?(FieldEffects)\n  \
-        \  if TrainerBattle.start(:PUNK_ZARA, \"Zara\")\n      pbMessage(_INTL(\"\\\\pf[ZARA,happy]Zara: Whoa — alright, null-kid, you've got serious bite! Here,\
-        \ take this spare Black Sludge for the road.\"))\n      pbReceiveItem(:BLACKSLUDGE)\n      $game_self_switches[[220, @event_id, \"A\"]] = true\n    else\n\
-        \      $player.heal_party if $player\n      pbMessage(_INTL(\"\\\\pf[ZARA,smug]Zara: Ha! Paint's still wet — shake it off and come back for a rematch whenever\
+        \  if TrainerBattle.start(:PUNK_ZARA, \"Zara\")\n      pbMessage(_INTL(\"\\\\pf[ZARA,happy]Zara: Whoa, alright, topsider, you've got serious bite! Here, take\
+        \ this spare Black Sludge for the road.\"))\n      pbReceiveItem(:BLACKSLUDGE)\n      $game_self_switches[[220, @event_id, \"A\"]] = true\n    else\n    \
+        \  $player.heal_party if $player\n      pbMessage(_INTL(\"\\\\pf[ZARA,smug]Zara: Ha! Paint's still wet — shake it off and come back for a rematch whenever\
         \ you're ready!\"))\n    end\n  else\n    pbMessage(_INTL(\"\\\\pf[ZARA,neutral]Zara: No sweat. I'll be right here touching up the Ogre mural when you want\
         \ a real scrap!\"))\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[ZARA,smug]Zara: Riot Punk Zara, tagging Zenith's dirty laundry one boardwalk at a time!\"))\n\
         \  pbMessage(_INTL(\"\\\\pf[ZARA,neutral]Zara: Go grab Corvin's Remedy Badge first — then come back here and I'll give you a real Nadir street battle!\"))\n\

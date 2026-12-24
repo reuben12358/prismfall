@@ -97,13 +97,13 @@ tr.quest(:PG_OGERPON, {
 
 #--- T1-3 ------------------------------------------------------------------------------------------
 tr.quest(:PG_PECHARUNT, {
-  :trial => :POSTGAME, :title => "The Bitter Mochi Seal", :giver => "Corvin (or Mother Gutter)", :map => 423, :where => "the Moon Market (Underveil)",
+  :trial => :POSTGAME, :title => "The Bitter Mochi Seal", :giver => "Mother Gutter", :map => 423, :where => "the Moon Market (Underveil)",
   :points => 3, :rec_level => 86, :chapter => 22, :unlock => pg_open, :tags => [:legend, :boss],
   :summary => "A Sweetrot echo under the Moon Market. Wenlow's notes are the lead: his handwriting, all the way down the margin.",
   :steps => { :ask => "Ask at the Moon Market about the echo.", :tea => "Larch's kelp tea breaks the dormant shell. Ask Larch.",
               :seal => "The Lightless Deep: pour the tea. Seal it, or catch it.", :report => "Go back to the Moon Market." },
   :reward => { :items => [[:BLACKSLUDGE, 1], [:EXPCANDYXL, 2]] },
-  :touches => "S273 PG_T1_PECHARUNT; not Wenlow (he died in Interlude IV): Corvin if CORVIN_FREED, else Mother Gutter",
+  :touches => "S273 PG_T1_PECHARUNT; the Lightless Deep's boss, back for one more",
   :scenes => {
     :offer => [
       { :if => "flag(:CORVIN_FREED)",
@@ -188,22 +188,20 @@ tr.quest(:PG_LAKES, {
 
 #--- T1-6 ------------------------------------------------------------------------------------------
 tr.quest(:PG_TYPENULL, {
-  :trial => :POSTGAME, :title => "Project NULL, Unmasked", :giver => "Calla Wren (or the NULL CRADLE KEY)", :map => 699, :where => "the Meridian Black Site",
-  :points => 4, :rec_level => 88, :chapter => 22, :unlock => pg_open + " && (switch(180) || flag(:CALLA_ALIVE))", :tags => [:legend, :gift, :boss],
-  :summary => "The Black Site's cradle is still sealed, and still powered. Something in it has been waiting since Chapter 10.",
-  :steps => { :ask => "Go to the Black Site door.", :raid => "Through Quent's automated security to the cradle.",
-              :null => "Open the cradle.", :genesect => "The archive: Meridian's first prototype is awake.", :out => "Leave the Black Site." },
+  :trial => :POSTGAME, :title => "Project NULL, Unmasked", :giver => "the sealed cradle", :map => 699, :where => "the Meridian Black Site",
+  :points => 4, :rec_level => 88, :chapter => 22, :unlock => pg_open, :tags => [:legend, :gift, :boss],
+  :summary => "The Black Site's cradle is still sealed, and still powered. Something in it has been waiting for somebody to come back.",
+  :steps => { :ask => "Go to the Black Site door.", :raid => "Through the automated security to the cradle.",
+              :null => "Open the cradle.", :genesect => "The archive: the first prototype is awake.", :out => "Leave the Black Site." },
   :reward => { :items => [[:ABILITYCAPSULE, 1]] },
-  :touches => "S276 PG_T1_TYPENULL; the Ch10 promise (S180) kept; Calla only if CALLA_ALIVE, Kestrel only if not KESTREL_LOST (continuity fix 2)",
+  :touches => "S276 PG_T1_TYPENULL; Glass Horizon 3.1",
   :scenes => {
     :offer => [
-      { :if => "flag(:CALLA_ALIVE)",
-        :then => [[:CALLA, :neutral, "I know the Black Site's codes. I wrote half of them."]],
-        :else => ["The NULL CRADLE KEY turns in the Black Site door. It has been waiting to."] },
+      "The blast door hasn't been locked. Nobody expected anybody to want to come in.",
       { :accept => true }, { :step => :raid }],
     :raid => [
-      { :script => pg_bout.call([[:MERIDIAN_AGENT_M, "Cipher", 22], [:MERIDIAN_AGENT_F, "Vex", 22]], field: :FACTORY) },
-      "The last shutter grinds up. The cradle room is exactly as cold as you remember.",
+      { :script => pg_bout.call([[:MERIDIAN_AGENT_M, "Cipher", 22], [:MERIDIAN_AGENT_F, "Locke", 22]], field: :FACTORY) },
+      "The last shutter grinds up. The cradle room is very cold, and one light is still on.",
       { :step => :null }],
     :cradle => [
       "The cradle opens. It looks at your badge case first. Then at you.",
@@ -214,7 +212,6 @@ tr.quest(:PG_TYPENULL, {
         :caught => [{ :step => :out }], :won => ["It powers down, at last, with nobody's hand on the switch.", { :step => :out }],
         :lost => ["It resets. It has been resetting for years."] }],
     :out => [
-      { :if => "flag(:CALLA_ALIVE)", :then => [[:CALLA, :sad, "I wrote the line that kept it asleep. You've just deleted it. Thank you."]] },
       { :complete => true }]
   }
 })
@@ -317,9 +314,9 @@ stub.call(:PG_GIRATINA, {
   :design => "Giratina Origin Lv 98 with the Griseous Core, :catch => :last_bar; the rifts stop opening after. S288."
 })
 stub.call(:PG_ZYGARDE, {
-  :title => "Valen's Order", :giver => "Ilsa", :map => 483, :where => "Valen's memorial (the Basilica garden)", :rec_level => 98, :points => 5,
+  :title => "The Order", :giver => "Ilsa", :map => 483, :where => "Harlan's plinth (the Basilica garden)", :rec_level => 98, :points => 5,
   :unlock => "switch(285)", :summary => "The Cell on the plinth, and every other Cell in Velmora.",
-  :steps => { :cells => "Gather the Cells from all seven kingdoms.", :order => "Valen's memorial." },
+  :steps => { :cells => "Gather the Cells from all seven kingdoms.", :order => "Harlan's plinth." },
   :design => "Zygarde Complete; already the PC's if ZYGARDE_CHOOSES (P3), then this is its 100% form. S289."
 })
 stub.call(:PG_BOX_LEGENDS, {
@@ -329,9 +326,9 @@ stub.call(:PG_BOX_LEGENDS, {
   :design => "The box legends in three anomaly sets, each with a cameo or Warden guide. S290-S292."
 })
 stub.call(:PG_ARCEUS, {
-  :title => "The 18-Plate Convergence", :giver => "the eighteen Wardens", :map => 491, :where => "the Prism Arena", :rec_level => 100, :points => 5,
+  :title => "What Was Lent", :giver => "the eighteen Wardens", :map => 491, :where => "the Prism Arena", :rec_level => 100, :points => 5,
   :unlock => "switch(285) && switch(267) && !switch(265)", :requires => [:PG_WEATHER_TRIO, :PG_TAO_TRIO, :PG_GIRATINA, :PG_ZYGARDE],
-  :summary => "On the Ring where Valen held it, the eighteen Wardens kneel at the pylons again, empty-handed this time, because they want to see.",
+  :summary => "On the Ring, the eighteen Wardens stand at the pylons, empty-handed, because they want to see.",
   :steps => { :ring => "Stand on the Ring." },
   :design => "Arceus Lv 100 with the Legend Plate, 4 bars, :catch => :last_bar. Never on the Ruin Route (S265), never after the Gilded Chain. S294."
 })

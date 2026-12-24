@@ -474,22 +474,20 @@ check("EL_TART_THIEF available after the starter (S103)", tr.state(:EL_TART_THIE
 scene(:EL_TART_THIEF, :offer, ["Of course."])
 4.times { scene(:EL_TART_THIEF, :sighting) }
 check("four sightings -> loft step", tr.at?(:EL_TART_THIEF, :loft) && tr.chase(:EL_TART_THIEF) == 4, "#{tr.step(:EL_TART_THIEF)} chase=#{tr.chase(:EL_TART_THIEF)}")
-k0 = Prismfall::Bonds.get(:KESTREL)
 srand(777)
 scene(:EL_TART_THIEF, :loft, ["Split the evidence?"])
 first = em.status(:EL_NICKIT)
 check("real wild battle vs Nickit ran", [:won, :lost, :caught].include?(first), first.inspect)
-check("Kestrel +1 for splitting the evidence", Prismfall::Bonds.get(:KESTREL) == k0 + 1, "#{k0} -> #{Prismfall::Bonds.get(:KESTREL)}")
+check("Mina has said who the tarts are for, and splitting the evidence tells nobody", tr.flag(:EL_TART_THIEF, :talked) && !tr.flag(:EL_TART_THIEF, :told))
 if first != :caught
   check("a knocked-out Nickit leaves the quest at the loft (retry)", tr.at?(:EL_TART_THIEF, :loft), tr.step(:EL_TART_THIEF))
   # The headless AI never throws balls: exercise the capture branch by forcing the outcome.
   orig = em.method(:battle)
   em.define_singleton_method(:battle) { |id| set_status(id, :caught); $player.party << build(id); :caught }
-  scene(:EL_TART_THIEF, :loft)   # second visit: no repeat of the Kestrel choice (no double bond)
+  scene(:EL_TART_THIEF, :loft)   # second visit: straight to the Nickit, Mina doesn't say it all again
   em.define_singleton_method(:battle, orig)
 end
 check("capture -> step :return", tr.at?(:EL_TART_THIEF, :return), tr.step(:EL_TART_THIEF))
-check("retrying the loft didn't apply the Kestrel bond twice", Prismfall::Bonds.get(:KESTREL) == k0 + 1, Prismfall::Bonds.get(:KESTREL))
 nickit = $player.party.find { |p| p.isSpecies?(:NICKIT) }
 check("Nickit has Stakeout and Thief", nickit && nickit.ability_id == :STAKEOUT && nickit.hasMove?(:THIEF))
 scene(:EL_TART_THIEF, :return)
@@ -1115,10 +1113,6 @@ check("the 8th seal: the parcel from Saltmere, Tandemaus 'Plus-One' with Pickup 
 badges9.call(0)
 
 # --- Ch2: The Crown in the Sand (boss Sandygast) ---------------------------------------
-$game_switches[108] = false
-badges9.call(1)
-check("Crown in the Sand locked before the Pageant (S108)", tr.state(:EL_SAND_CROWN) == :locked, tr.state(:EL_SAND_CROWN))
-$game_switches[108] = true
 badges9.call(0)
 check("Crown in the Sand locked with 0 badges", tr.state(:EL_SAND_CROWN) == :locked, tr.state(:EL_SAND_CROWN))
 badges9.call(1)
@@ -1230,9 +1224,11 @@ check("a repeated compliment makes it sulk (no progress)", tr.flag(:ZE_FIZZBOLT,
 otalk(:FIZZBOLT_MACHINE)
 check("next visit it forgives you", tr.flag(:ZE_FIZZBOLT, :sulking) == false)
 ["You hum in a lovely key.", "Best machine on the Concourse.", "I like your little dent."].each { |c| otalk(:FIZZBOLT_MACHINE, [c]) }
+s195 = $game_switches[195]; $game_switches[195] = false                    # an old save: a new one has no CH5_STEP (Core 053)
 $game_variables[125] = 8
 check("the machine is shut during the raid (V125 7-12: nothing new between the Gala and the Interlude)", !tr.talk_ready?(:FIZZBOLT_MACHINE))
 $game_variables[125] = 13
+$game_switches[195] = s195
 otalk(:FIZZBOLT_MACHINE, ["You're brave, standing out here all day."])
 check("five different compliments: done, Soda Pop x6 and a Cell Battery", tr.done?(:ZE_FIZZBOLT) && $bag.quantity(:SODAPOP) >= 6 && $bag.has?(:CELLBATTERY))
 
@@ -1372,25 +1368,22 @@ check("every bout runs with the bag shut (noBagItems); bout 4 is a double; bout 
       fought10.all? { |f| f[3] } && last6[2][2] && last6[5][1] == :DRAGONS_DEN && last6[0..4].all? { |f| f[1] == :VOLCANIC },
       last6.inspect)
 # --- The Trial of Truth (247, the Hall of Oaths) ---------------------------------------------------
-$game_switches[120] = false
-$game_variables[129] = 6
-check("Trial of Truth locked before the Caldera Crisis (S120)", tr.state(:AS_TRIAL_OF_TRUTH) == :locked)
-$game_switches[120] = true
-check("still locked until the Light Stone scene (CH8_STEP 7): the witness hasn't heard Haskar yet",
-      tr.state(:AS_TRIAL_OF_TRUTH) == :locked, tr.state(:AS_TRIAL_OF_TRUTH))
-$game_variables[129] = 7
-check("offered by Herald Pyke at CH8_STEP 7", tr.talk_ready?(:HERALD_PYKE) && tr.state(:AS_TRIAL_OF_TRUTH) == :available)
+b_truth = $player.badges.count { |x| x }
+badges9.call(6)
+check("Trial of Truth locked until the Foundry Gate is behind you (Gym 7)", tr.state(:AS_TRIAL_OF_TRUTH) == :locked)
+badges9.call([b_truth, 7].max)
+check("then offered by Herald Pyke", tr.talk_ready?(:HERALD_PYKE) && tr.state(:AS_TRIAL_OF_TRUTH) == :available)
 otalk(:HERALD_PYKE, ["I'll testify.", "His oath is true."])
 check("lying at the brazier fails the Trial (no Flame Orb)", tr.failed?(:AS_TRIAL_OF_TRUTH) && !$bag.has?(:FLAMEORB), tr.state(:AS_TRIAL_OF_TRUTH))
 tr.reset(:AS_TRIAL_OF_TRUTH)
-otalk(:HERALD_PYKE, ["I'll testify.", "I was down at the tap. I'll say nothing."])
+otalk(:HERALD_PYKE, ["I'll testify.", "It was loud, and I was busy. I'll say nothing."])
 check("silence is honoured: done (:silent), no Flame Orb, and Pyke keeps his own lines",
       tr.outcome(:AS_TRIAL_OF_TRUTH) == :silent && !$bag.has?(:FLAMEORB) && !tr.talk_ready?(:HERALD_PYKE), tr.outcome(:AS_TRIAL_OF_TRUTH).inspect)
 tr.reset(:AS_TRIAL_OF_TRUTH)
 fought10.clear
 $player.heal_party
 srand(5150)
-ftalk(:HERALD_PYKE, ["I'll testify.", "Haskar said the Dominar told him to take it."])
+ftalk(:HERALD_PYKE, ["I'll testify.", "Daro said to crack the intake and let the Plate shatter."])
 retry_fight.call(:AS_TRIAL_OF_TRUTH, :HALDEN, [])
 check("the truth contradicts Halden: the oath duel ([ASHKAAR_OFFICER,Halden,50], :VOLCANIC) won -> done, Flame Orb",
       tr.done?(:AS_TRIAL_OF_TRUTH) && tr.outcome(:AS_TRIAL_OF_TRUTH).nil? && $bag.has?(:FLAMEORB) &&
@@ -1428,10 +1421,10 @@ $player.party = [mk(:LUCARIO, 56, [:AURASPHERE, :FLASHCANNON, :CLOSECOMBAT, :NAS
                  mk(:GARCHOMP, 55, [:EARTHQUAKE, :DRAGONCLAW, :CRUNCH, :SWORDSDANCE])]
 badges9.call(9)
 # --- Eleven Years at One Hole (300, Old Torstein) -------------------------------------------------
-$game_variables[132] = 6
-check("Eleven Years waits for the court (CH11_STEP 6: Torstein only talks about fish)", tr.state(:IS_ELEVEN_YEARS) == :locked && !tr.talk_ready?(:TORSTEIN))
-$game_variables[132] = 7
-check("offered by Old Torstein after the court (CH11_STEP 7, 9 badges)", tr.state(:IS_ELEVEN_YEARS) == :available && tr.talk_ready?(:TORSTEIN))
+$game_variables[102] = 10                                                 # the new story's Rimeholt chapter; the old one asked CH11_STEP 6 / 7
+check("Eleven Years waits for the Thaw (Chapter 11; before it Torstein only talks about fish)", tr.state(:IS_ELEVEN_YEARS) == :locked && !tr.talk_ready?(:TORSTEIN))
+$game_variables[102] = 11
+check("offered by Old Torstein after it (9 badges)", tr.state(:IS_ELEVEN_YEARS) == :available && tr.talk_ready?(:TORSTEIN))
 otalk(:TORSTEIN, ["I'll fish it."])
 had_rod = $bag.has?(:SUPERROD)
 $bag.remove(:SUPERROD, 99) if had_rod
@@ -1446,9 +1439,9 @@ check("with the Super Rod: the Tatsugiri (form 1, Commander) comes up and is you
 otalk(:TORSTEIN)
 check("Torstein's after line plays once, then his own lines", !tr.talk_ready?(:TORSTEIN))
 # --- The Harpoon Rite (306 Old Halla -> 300 the hole by Tower Two) ---------------------------------
-$game_variables[132] = 6
-check("the Harpoon Rite waits for the court too (no side content between Gym 10 and the court)", tr.state(:IS_HARPOON_RITE) == :locked)
-$game_variables[132] = 7
+$game_variables[102] = 10
+check("the Harpoon Rite waits for it too", tr.state(:IS_HARPOON_RITE) == :locked)
+$game_variables[102] = 11
 otalk(:HALLA, ["I'll face the Old Bull."])
 check("Old Halla offers it at the Great Tally: step :ask, the rite-harpooner's row is live", tr.at?(:IS_HARPOON_RITE, :ask) && tr.talk_ready?(:OLD_BULL), tr.step(:IS_HARPOON_RITE))
 dn = class << PBDayNight; self; end

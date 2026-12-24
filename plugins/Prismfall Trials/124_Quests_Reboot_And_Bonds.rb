@@ -87,37 +87,39 @@ pf_reboot_simple_quest(tr, :SQ_LAPRAS_SONG, {
   [:EDDA, :happy, "Hear that low hum past the breakwater? Same pod still checks the Dovetail's mooring ropes every foggy evening."]
 ])
 
-# 2. SQ_INES_TRUNK (Prologue, Ch0 — Professor Larch)
+# 2. SQ_INES_TRUNK (Ch1 — Professor Larch). It was your mother's; in this story you're a rookie off a ferry like any
+# other, so it's another rookie's, ten years late for it (2026-12-24)
 pf_reboot_simple_quest(tr, :SQ_INES_TRUNK, {
-  :trial => :ELOWEN, :title => "Ines's Travel Trunk", :giver => "Professor Larch", :map => 103, :where => "Tidewatch Research Station",
-  :rank => 1, :points => 1, :rec_level => 8, :chapter => 0, :unlock => "badges >= 0", :tags => [:lore, :bond],
-  :summary => "Unpack your mother's travel trunk in Tidewatch's spare bunk and examine the faded Choir ticket inside.",
-  :steps => { :ask => "Inspect Ines's travel trunk at Tidewatch Station." },
+  :trial => :ELOWEN, :title => "Left Luggage", :giver => "Professor Larch", :map => 103, :where => "Tidewatch Research Station",
+  :rank => 1, :points => 1, :rec_level => 8, :chapter => 0, :unlock => "badges >= 0", :tags => [:lore],
+  :summary => "A rookie left a trunk in Tidewatch's spare bunk ten years ago and said they'd be back for it in a fortnight.",
+  :steps => { :ask => "Open the trunk in Tidewatch's spare bunk with Larch." },
   :reward => { :items => [[:SOOTHEBELL, 1]] }
 }, [
-  [:LARCH, :neutral, "Before you bolt for the coast road — stop. Your mother's salt-stained trunk is still tucked beside the spare bunk, and the brass hasp finally took oil."],
-  [:LARCH, :sad, "I didn't rummage past the top shawl, though half the Sanctuary starters kept scratching at the cedar lid every time the foghorn blew. Something in the lining hums."],
-  [:LARCH, :neutral, "Look there under the folded sheet music: a faded Crownhaven Prism Choir ticket, inked on the stub in matching silver pen — 'Ines' and 'Morwen Vane — AF 289'."]
+  [:LARCH, :neutral, "Before you bolt for the coast road, stop. I want a witness. There's a trunk beside my spare bunk, and I've finally got the hasp to move."],
+  [:LARCH, :neutral, "A rookie left it here the last Festival year. Same bunk as you. Same boots, nearly. 'Back in a fortnight, Professor, don't let anything nest in it.'"],
+  [:LARCH, :sad, "That was ten years ago. Something's nested in it twice."]
 ], [
-  { :choice => [:LARCH, :neutral, "You're squinting at the stub like your mother used to squint at a sharp note. What's on your mind?"], :cancel => 2, :options => [
-    ["Ask who Morwen Vane was to my mother.", [
-      [:LARCH, :sad, "The finest contralto ever to sneak out of Choir rehearsal early — and once the Ghost Warden of Antumbra. They shared one silver tuning-fork between them."],
-      [:LARCH, :neutral, "When people in Crownhaven stopped saying Morwen's name out loud, Ines never scratched hers off that stub. Keep that in mind if you ever meet her boy on the cliffs."]
+  { :choice => [:LARCH, :neutral, "Shirts. A tide table. And a Festival ticket. Standing room, the last day, AF 290. What are you looking at me like that for?"], :cancel => 2, :options => [
+    ["Ask if they ever wrote.", [
+      [:LARCH, :neutral, "Every town. I had postcards all the way round. Briarwick, Ebbmouth, one from Duneholt with sand still in it."],
+      [:LARCH, :sad, "The last one's from Crownhaven. It says 'You can see EVERYTHING from here.' A lot of people were standing in the good places that day."]
     ]],
-    ["Point out my starter sniffing the brass bell inside.", [
+    ["Fold the shirts back in properly.", [
       { :se => "Anim/HealBell" },
-      [:LARCH, :surprised, "Well now — look at your foreign partner nudging that tarnished bell with its nose! Not a flicker of Imprint static in its fur, either."],
-      [:LARCH, :smug, "Fascinating. A NULL traveler and an overseas starter both drawn to old brass that's never touched a Meridian wire. Remind me to write that down before my kelp tea goes cold."]
+      [:LARCH, :surprised, "...You didn't have to do that."],
+      [:LARCH, :deadpan, "They were folded badly to begin with. That's how I know nobody's been in it. I've been very scientific about not touching it."]
     ]],
-    ["I'll unpack the rest in a minute.", [
-      [:LARCH, :neutral, "Take your time. The trunk's waited ten years; it can manage five minutes."],
+    ["I'll come back to this.", [
+      [:LARCH, :neutral, "Take your time. It's waited ten years. It can manage five minutes."],
       { :end => true }
     ]]
   ] },
   { :se => "Anim/HealBell" },
-  [:LARCH, :happy, "Take the Soothe Bell from beneath the ticket, \\PN. Ines kept it wrapped in felt so it wouldn't ring on the ferry — let it ring on the road now."]
+  [:LARCH, :neutral, "Here. A Soothe Bell, wrapped in a sock so it wouldn't ring on the ferry. It's no use to a trunk. You take it, and let it ring."],
+  [:LARCH, :deadpan, "And write to me. I don't care what you say. Put sand in it."]
 ], [
-  [:LARCH, :neutral, "I locked the Choir stub back inside the dry cedar lining for you. Come drink terrible kelp tea whenever you need a quiet bunk."]
+  [:LARCH, :neutral, "I've put the trunk back by the bunk. I've left the hasp undone, though. In case."]
 ])
 
 # 3. CB_KAITO_1 (Act I, Ch1 — Warden Kaito)
@@ -132,7 +134,7 @@ pf_reboot_simple_quest(tr, :CB_KAITO_1, {
   [:KAITO, :neutral, "Wait. Watch Sawk's hands before it crosses the chalk line. Hear the weave creak?"],
   [:KAITO, :happy, "Pokédex says tying its black belt sends courage straight through its shoulders. Truth is simpler — a tight knot reminds you not to throw a strike you can't stand behind."],
   pf_cry.call(:RIOLU),
-  [:KAITO, :neutral, "Even Riolu's tugging its own little wrist-wrap straight, though it keeps tilting its ears at your chest instead of the mat. Ten minutes of breath-and-footing before dark?"]
+  [:KAITO, :neutral, "Even Riolu's tugging its own little wrist-wrap straight, though it keeps one ear on the door. Ten minutes of breath-and-footing before dark?"]
 ], [
   { :choice => [:KAITO, :neutral, "Heels down. Shoulders loose. Ready to step onto the chalk?"], :cancel => 2, :options => [
     ["Square my feet and match Sawk's exhale.", [
@@ -143,7 +145,7 @@ pf_reboot_simple_quest(tr, :CB_KAITO_1, {
     ]],
     ["Ask why Riolu keeps staring toward the ring gate.", [
       pf_cry.call(:RIOLU),
-      [:KAITO, :sad, "...Sharp eyes. Riolu hates iron latches snapping shut behind it, and your Aura's quiet as deep snow — threw the pup off its rhythm."],
+      [:KAITO, :sad, "...Sharp eyes. Riolu hates iron latches snapping shut behind it, and somebody just bolted the tool shed. It threw the pup off its rhythm."],
       { :se => "Battle damage normal" },
       [:KAITO, :neutral, "Forget the gate. Step in, drop your weight, and breathe out on three. That's better."]
     ]],
@@ -194,39 +196,38 @@ pf_reboot_simple_quest(tr, :PD_MANKEY_ORCHARD, {
   [:ORCHARD_HAND, :happy, "Fence is still standing and the rest of the troop's snoring in the sunny boughs. Best afternoon's peace we've had since Meridian strung that relay."]
 ])
 
-# 5. CB_JUNO_KESTREL_1 (Act I, Ch2 — Juno & Kestrel)
+# 5. CB_JUNO_KESTREL_1 (Act I, Ch2 — Juno & Tessa; it was Kestrel, of the old story, until 2026-12-24: the id stays)
 pf_reboot_simple_quest(tr, :CB_JUNO_KESTREL_1, {
   :trial => :ELOWEN, :title => "Two Seats on the Breakwater", :giver => "Juno", :map => 140, :where => "Saltmere Harbour",
-  :rank => 1, :points => 2, :rec_level => 26, :chapter => 2, :unlock => "badges >= 0", :tags => [:bond],
-  :summary => "Mediate Juno and Kestrel's first twilight clash over Saltmere's harbor lanterns.",
-  :steps => { :ask => "Sit with Juno and Kestrel along the Saltmere breakwater." },
+  :rank => 1, :points => 2, :rec_level => 26, :chapter => 2, :unlock => "badges >= 0 && var(102) < 10", :tags => [:bond],
+  :summary => "Juno and Tessa can't agree who Saltmere's harbour lanterns are for. Neither of them is going to let it go.",
+  :steps => { :ask => "Sit with Juno and Tessa on the Saltmere breakwater." },
   :reward => { :items => [[:EXPCANDYM, 2]], :effects => "JUNO+1" }
 }, [
   pf_cry.call(:BOUNSWEET),
-  [:JUNO, :sad, "\\PN, tell him! Even Sweetpea tried rolling a salt-caramel wrapper onto his boot to cheer him up, and he STILL says nobody lights harbour lanterns for strangers anymore."],
-  [:KESTREL, :angry, "Don't twist my words, Hale. Look at the quay ledger — every drop of whale-oil on this wall is taxed to paying merchant hulls. Nobody burns a wick for people who vanish by morning."],
-  [:JUNO, :neutral, "That Wingull just tried nicking my snack cone and you flicked a pebble to shoo it off without even looking up, Kestrel. You care more than you let on."]
+  [:JUNO, :sad, "\\PN, tell her! Even Sweetpea tried rolling a salt-caramel wrapper onto her boot to cheer her up, and she STILL says nobody ought to light harbour lanterns for strangers."],
+  [:TESSA, :angry, "I didn't say ought. I said who pays. Look at the quay ledger. Every drop of whale-oil on this wall is charged to hulls that dock. Nobody budgets for the ones that don't come back."],
+  [:JUNO, :neutral, "That Wingull just tried nicking my snack cone and you flicked a pebble to shoo it off without even looking up, Tessa. You care more than you let on."]
 ], [
-  { :choice => [:KESTREL, :deadpan, "Hmph. Coat's too thin for this sea-wind anyway. Go on then, \\PN — settle it so she stops lecturing my boots."], :cancel => 2, :options => [
-    ["Back Juno — you light a lamp for whoever still needs the shore.", [
+  { :choice => [:TESSA, :deadpan, "I had a pebble. Go on then, \\PN. Settle it, so she stops lecturing my boots."], :cancel => 2, :options => [
+    ["Back Juno. You light a lamp for whoever still needs the shore.", [
       pf_cry.call(:BOUNSWEET),
-      [:JUNO, :happy, "Yes! Hear that, Kestrel? Sweetpea's doing her little victory spin! Even one lantern on a foggy wall means somebody remembered you were out there."],
-      [:KESTREL, :sad, "...Tch. Stop tapping my coat hem, you ridiculous berry. Fine. Maybe my grandmother still keeps Ferrow's lighthouse burning for the same stubborn reason."]
+      [:JUNO, :happy, "Yes! Hear that, Tessa? Sweetpea's doing her little victory spin! Even one lantern on a foggy wall means somebody remembered you were out there."],
+      [:TESSA, :sad, "...Stop tapping my laces, you ridiculous berry. Fine. My brother used to leave the porch light on till I got in. Nobody paid him for it either."]
     ]],
-    ["Meet Kestrel halfway — oil isn't free, so tend the lights that matter.", [
-      [:KESTREL, :surprised, "...Huh. Didn't expect you to count the cost. Fair enough — waste a lamp and it's dark when the real storm hits."],
-      [:JUNO, :happy, "Wait — that STILL means lighting the breakwater tonight! Look, Kestrel's mouth twitched! You almost smiled, don't hide behind your collar!"]
+    ["Meet Tessa halfway. Oil isn't free, so tend the lights that matter.", [
+      [:TESSA, :surprised, "...Huh. Somebody who can count. Waste a lamp tonight and it's dark when the real storm hits."],
+      [:JUNO, :happy, "Wait, that STILL means lighting the breakwater tonight! Look, Tessa's mouth twitched! You almost smiled, don't hide behind your collar!"]
     ]],
     ["I'll let you two argue with the tide for now.", [
-      [:JUNO, :sad, "Don't leave me alone with Lord Grumpy-Coat! Come sit with us once you're free!"],
+      [:JUNO, :sad, "Don't leave me alone with Lady Ledger! Come sit with us once you're free!"],
       { :end => true }
     ]]
   ] },
-  { :script => proc { |_ctx| pf_bond_add(:KESTREL, 1) if defined?(pf_bond_add) } },
-  [:KESTREL, :neutral, "Keep your voice down, Hale. Here — split these candies with your squad before the sea-mist ruins the paper, \\PN. Don't make a speech about it."],
+  [:TESSA, :neutral, "Keep your voice down, Hale. Here. Split these candies with your team before the sea-mist ruins the paper, \\PN. Don't make a speech about it."],
   [:JUNO, :happy, "See? Best twilight truce in Saltmere! Thanks for sitting on the cold wall with both of us."]
 ], [
-  [:JUNO, :happy, "All twelve harbour lanterns stayed lit past midnight — and I swear I saw Kestrel top off the last wick before he walked back to the inn."]
+  [:JUNO, :happy, "All twelve harbour lanterns stayed lit past midnight, and I swear I saw Tessa top off the last wick before she walked back to the inn."]
 ])
 
 # 6. PD_MIMIKYU_CURTAIN (Act I, Ch2 — Playhouse Seamstress & Dorian)
@@ -349,14 +350,14 @@ pf_reboot_simple_quest(tr, :CB_WENLOW_DOCKS, {
   [:WENLOW, :panic, "Whoa — careful of the gauze roll! Sorry, sorry, dropped my splints twice already! Hey — you're a trainer, right? Can you brace this Pelipper's keel for thirty seconds?"],
   pf_cry.call(:CHANSEY),
   [:WENLOW, :happy, "Good catch, Chansey! Look at her tapping my brass bandage tin with one paw like I'm the clumsy one — okay, fair, I AM the clumsy one. Three Pelipper scraped their wings on the weir when the Ebb river froze mid-tide."],
-  [:WENLOW, :neutral, "My childhood friend Teo says I'm wasting bandages on dock-birds, but Dr. Corvin Mott over in Mirefen promised to read my clinic notes if I keep this tin stocked and my stitches neat."]
+  [:WENLOW, :neutral, "My sister says I'm wasting bandages on dock-birds, but Dr. Corvin Mott over in Mirefen promised to read my clinic notes if I keep this tin stocked and my stitches neat."]
 ], [
   { :choice => [:WENLOW, :neutral, "Chansey's got the ointment jar ready! Give me a hand before this big fellow snaps my thumb off?"], :cancel => 2, :options => [
     ["Steady the eldest Pelipper's bill and hold the wing-splint straight.", [
       pf_cry.call(:CHANSEY),
       pf_cry.call(:PELIPPER),
       [:WENLOW, :happy, "Boom — cleanest figure-eight wrap I've tied all month! Hear that happy bill-clack? Chansey even slid it a spare berry from her pouch."],
-      [:WENLOW, :blush, "You didn't flinch once when it flapped salt in our eyes. Wish Teo had half your patience before he runs off to argue with harbour patrols."]
+      [:WENLOW, :blush, "You didn't flinch once when it flapped salt in our eyes. Wish my sister had half your patience. She counts the bandages."]
     ]],
     ["Ask how his brass bandage tin got that huge dent in the corner.", [
       pf_cry.call(:CHANSEY),
@@ -458,7 +459,7 @@ pf_reboot_simple_quest(tr, :PD_DEX_YAMPER_SPARK, {
   :reward => { :items => [[:CELLBATTERY, 2], [:ORANBERRY, 5]] }
 }, [
   pf_cry.call(:YAMPER),
-  [:DEX, :happy, "HEY! Fizzbolt cold out the bucket — oh wait, you're the trainer with the cool starter! Check out my Yamper barking at that busker's microphone cable!"],
+  [:DEX, :happy, "HEY! Fizzbolt cold out the bucket — oh wait, you're the one from the noodle queue with the good team! Check out my Yamper barking at that busker's microphone cable!"],
   [:DEX, :happy, "Pokédex says Yamper'll chase anything that rolls and pops gold sparks off its tail whenever it wants treats! I swear this little guy could light up all of Lowlight by himself if the upper-city grid ever blinked."],
   [:DEX, :neutral, "C'mon, toss his rubber circuit-ball down the concrete stairs! I'm saving my pitching arm for hauling soda crates tonight!"]
 ], [
@@ -598,76 +599,75 @@ pf_reboot_simple_quest(tr, :PD_MAGNEMITE_OUTAGE, {
 
 # 16. SQ_DEX_AWNING (Act II, Ch6 — Lowlight Carpenter)
 pf_reboot_simple_quest(tr, :SQ_DEX_AWNING, {
-  :trial => :ZENITH, :title => "The Rainproof Awning", :giver => "Lowlight Carpenter", :map => 608, :where => "Lowlight Memorial Step",
+  :trial => :ZENITH, :title => "The Rainproof Awning", :giver => "Lowlight Carpenter", :map => 181, :where => "the Lowlight, Lumen City",
   :rank => 2, :points => 2, :rec_level => 43, :chapter => 6, :unlock => "badges >= 4", :tags => [:kindness, :bond],
-  :summary => "Build a rainproof awning over Dex's memorial step beside his faithful Yamper.",
+  :summary => "Build a rainproof awning over the step where Dex's Yamper is waiting for a streetlamp to come back on.",
   :steps => { :ask => "Help brace the timber awning over the Lowlight steps." },
   :reward => { :items => [[:SHELLBELL, 1]] }
 }, [
   pf_cry.call(:YAMPER),
-  [:LOWLIGHT_CARPENTER, :sad, "Keep your voice low, friend — don't want to startle him. Dex's Yamper hasn't budged off these concrete steps since the Shatter, not even when the cold rain pours straight down his ears."],
-  [:LOWLIGHT_CARPENTER, :neutral, "Some kid in a plain dark hoodie's been sneaking down at three in the morning to leave warm stew beside the Fizzbolt cans, only the wind keeps soaking the little lantern shrine."],
-  [:LOWLIGHT_CARPENTER, :sad, "I milled four cedar posts and a sloped plank roof out of dry crate-wood. If you can hold the north beam plumb while I drive the wooden pegs, that pup won't spend another night shivering."]
+  [:LOWLIGHT_CARPENTER, :neutral, "Keep your voice low, friend, I don't want to startle him. Dex's Yamper hasn't budged off this step since the blackout. That lamp over there went out first, and he's decided it's his job to see it come back."],
+  [:LOWLIGHT_CARPENTER, :neutral, "Dex sits out with him till midnight, with a can of Fizzbolt each. Then his mum fetches the boy in, and the pup stays. Rain and all."],
+  [:LOWLIGHT_CARPENTER, :neutral, "I've milled four cedar posts and a sloped plank roof out of dry crate-wood. If you can hold the north beam plumb while I drive the pegs, that pup won't spend another night shivering."]
 ], [
   { :choice => [:LOWLIGHT_CARPENTER, :neutral, "Drizzle's picking up off the roof-gutters. Ready to raise the awning?"], :cancel => 2, :options => [
     ["Brace the north cedar post straight while he drives the pegs.", [
       { :se => "GUI naming confirm" },
       pf_cry.call(:YAMPER),
-      [:LOWLIGHT_CARPENTER, :happy, "Tight as a ship's mortise! Hear that? Rain's drumming on cedar instead of his back — look at him trot underneath, shake the drops off his ruff, and curl right up by the warm lantern."],
-      [:LOWLIGHT_CARPENTER, :sad, "One small yip, and down went his chin on his paws. Good boy, Yamper. Stay dry till your boy wakes up."]
+      [:LOWLIGHT_CARPENTER, :happy, "Tight as a ship's mortise! Hear that? Rain's drumming on cedar instead of his back. Look at him trot underneath, shake the drops off his ruff, and sit right back down facing the lamp."],
+      [:LOWLIGHT_CARPENTER, :neutral, "One small yip, and down went his chin on his paws. Good boy. Stay dry till it comes back on."]
     ]],
-    ["Set the pegs firm and tuck a dry cloth beside the Fizzbolt shrine.", [
+    ["Set the pegs firm and tuck a dry cloth under the eaves.", [
       { :se => "GUI naming confirm" },
       pf_cry.call(:YAMPER),
-      [:LOWLIGHT_CARPENTER, :sad, "...Look at him sniff your sleeve, then curl straight onto that dry cloth right under the new eaves. You knew Dex before the night broke, didn't you?"],
-      [:LOWLIGHT_CARPENTER, :neutral, "Then we're both keeping his corner dry until he comes back to finish his joke."]
+      [:LOWLIGHT_CARPENTER, :surprised, "...Look at him sniff your sleeve, then curl straight up on that dry cloth. He's got you down as all right."],
+      [:LOWLIGHT_CARPENTER, :deadpan, "That's more than he's decided about me, and I built the thing."]
     ]],
     ["Give me a moment first.", [
       [:LOWLIGHT_CARPENTER, :neutral, "Take your time, friend. Timber's cut and waiting whenever your hands are free."],
       { :end => true }
     ]]
   ] },
-  [:LOWLIGHT_CARPENTER, :happy, "Dry as a hearth now, and the wind can't touch his ears anymore. Take this Shell Bell I found wedged in my toolbox — feels right that it travels with someone who remembers Lowlight."]
+  [:LOWLIGHT_CARPENTER, :happy, "Dry as a hearth now, and the wind can't touch his ears. Take this Shell Bell I found wedged in my toolbox. It ought to travel with somebody who'd stop for a wet dog."]
 ], [
   pf_cry.call(:YAMPER),
-  [:LOWLIGHT_CARPENTER, :neutral, "Awning hasn't leaked a drop, and Yamper's stew bowl was licked clean before dawn again. Whole block watches out for him now."]
+  [:LOWLIGHT_CARPENTER, :neutral, "Awning hasn't leaked a drop. The lamp's still out, and he's still out here. I've stopped telling him it's only a lamp."]
 ])
 
-# 17. CB_JUNO_KESTREL_2 (Act II, Ch7 — Juno & Kestrel)
+# 17. CB_JUNO_KESTREL_2 (Act II, Ch7 — Juno & Tessa; it was Kestrel until 2026-12-24)
 pf_reboot_simple_quest(tr, :CB_JUNO_KESTREL_2, {
   :trial => :OSSARIA, :title => "Two Ghosts in the Sand", :giver => "Juno", :map => 200, :where => "Duneholt Terrace",
-  :rank => 2, :points => 2, :rec_level => 46, :chapter => 7, :unlock => "badges >= 4", :tags => [:bond],
-  :summary => "Share a campfire outside Duneholt's Ossuary as Juno and Kestrel talk about Aunt Elin and Morwen.",
-  :steps => { :ask => "Sit by the Duneholt desert brazier with Juno and Kestrel." },
+  :rank => 2, :points => 2, :rec_level => 46, :chapter => 7, :unlock => "badges >= 4 && var(102) < 10", :tags => [:bond],
+  :summary => "Share a brazier in Duneholt while Juno and Tessa talk about the people they don't talk about.",
+  :steps => { :ask => "Sit by the Duneholt brazier with Juno and Tessa." },
   :reward => { :items => [[:EXPCANDYL, 1]], :effects => "JUNO+2" }
 }, [
   pf_cry.call(:STEENEE),
-  [:JUNO, :sad, "Out here the wind buries everything you build unless you keep digging it back out. Even Sweetpea's been sorting bruised figs beside the brazier just to keep busy — look, she nudged the cleanest one right against Kestrel's knee."],
-  pf_cry.call(:DOUBLADE),
-  [:KESTREL, :sad, "Hear my Doublade humming in its sheath every time the wind crosses the Ossuary? My grandmother gave me Morwen's line, yet half her letters never reached whoever she wrote them to."],
+  [:JUNO, :sad, "Out here the wind buries everything you build unless you keep digging it back out. Even Sweetpea's been sorting bruised figs beside the brazier just to keep busy. Look, she nudged the cleanest one right against Tessa's knee."],
+  pf_cry.call(:FLAAFFY),
+  [:TESSA, :sad, "My brother's got six Poké Balls in a drawer. Crownhaven sent him home and he put them in and shut it. He oils the runners, so it won't squeak if he ever opens it. He thinks I don't know."],
   [:JUNO, :sad, "Aunt Elin's still under the Bride Tree's bloom, and Uncle Rowan hasn't written since Briarwick... Sometimes I'm scared if I stop counting the names, I'll start forgetting what their voices sounded like."]
 ], [
-  { :choice => [:KESTREL, :neutral, "You don't have to fix it, \\PN. Just — tell us straight. Do you think remembering is worth the weight?"], :cancel => 2, :options => [
+  { :choice => [:TESSA, :neutral, "You don't have to fix it, \\PN. Just tell us straight. Is remembering worth the weight?"], :cancel => 2, :options => [
     ["Tell them the people we remember only vanish if we stop carrying them.", [
       pf_cry.call(:STEENEE),
-      [:JUNO, :crying, "Heh... sorry, desert dust in my eyes. Sweetpea agrees — look at her patting your elbow! Then we don't drop a single name, Kestrel. Not Aunt Elin, not your mum."],
-      [:KESTREL, :neutral, "...Yeah. Fair deal, Hale. And stop trying to hand me another fig — actually, fine. Give it here."]
+      [:JUNO, :crying, "Heh... sorry, desert dust in my eyes. Sweetpea agrees, look at her patting your elbow! Then we don't drop a single name, Tessa. Not Aunt Elin, and not your brother's six."],
+      [:TESSA, :neutral, "...Yeah. Deal, Hale. And stop trying to hand me another fig. ...Actually, fine. Give it here."]
     ]],
     ["Sit silent and feed dry brushwood onto the brazier until the sparks climb.", [
-      pf_cry.call(:DOUBLADE),
-      [:KESTREL, :sad, "...Funny. Doublade's sash stopped rattling the second you sat down. Guess you don't need a speech to hold a watch."],
+      pf_cry.call(:FLAAFFY),
+      [:TESSA, :sad, "...Nobody's said anything for ten minutes. Best conversation I've had since Saltmere."],
       [:JUNO, :happy, "Look at that fire catching bright against the sandstone. Thank you for sitting through the quiet with us, \\PN."]
     ]],
     ["Let me stretch my legs and come right back.", [
-      [:JUNO, :neutral, "Brazier's got plenty of kindling left — save yourself a warm stone."],
+      [:JUNO, :neutral, "Brazier's got plenty of kindling left. Save yourself a warm stone."],
       { :end => true }
     ]]
   ] },
-  { :script => proc { |_ctx| pf_bond_add(:KESTREL, 2) if defined?(pf_bond_add) } },
-  [:KESTREL, :neutral, "We're not walking into Duneholt's Ossuary half-asleep. Take this Exp. Candy L — both of us pitched in for it."],
-  [:JUNO, :happy, "Whatever waits under the sand tomorrow, we're facing it together — even if Kestrel pretends he's only here to beat you to the door."]
+  [:TESSA, :neutral, "Nobody walks back out into that desert half-asleep. Take this Exp. Candy L. We both pitched in for it."],
+  [:JUNO, :happy, "Wherever the road goes tomorrow, we're walking it together, even if Tessa pretends she's only here to beat you to the next badge."]
 ], [
-  [:JUNO, :happy, "The embers lasted till sunrise, and Kestrel didn't even complain when Sweetpea fell asleep leaning against his coat sleeve."]
+  [:JUNO, :happy, "The embers lasted till sunrise, and Tessa didn't even complain when Sweetpea fell asleep leaning on her sleeve."]
 ])
 
 # 18. PD_RUNERIGUS_SLAB (Act II, Ch7 — Ossarian Archivist)
@@ -781,7 +781,7 @@ pf_reboot_simple_quest(tr, :PD_SABLEYE_WARD, {
 
 # 21. CB_KAITO_2 (Act II, Ch9 — Warden Kaito)
 pf_reboot_simple_quest(tr, :CB_KAITO_2, {
-  :trial => :ASHKAAR, :title => "The Heavy Latch", :giver => "Warden Kaito", :map => 260, :where => "Ironreach Conclave",
+  :trial => :ASHKAAR, :title => "The Heavy Latch", :giver => "Warden Kaito", :map => 260, :where => "the Last Rung, Ironreach",
   :rank => 3, :points => 3, :rec_level => 55, :chapter => 9, :unlock => "badges >= 6", :tags => [:bond],
   :summary => "Spar with Kaito and Riolu in Ironreach as an iron mine gate clangs shut — awakening Kaito's Marrowgate memory.",
   :steps => { :ask => "Hold a twilight spar beside Kaito in Ironreach." },
@@ -790,7 +790,7 @@ pf_reboot_simple_quest(tr, :CB_KAITO_2, {
   { :se => "Battle damage normal" },
   pf_cry.call(:RIOLU),
   [:KAITO, :sad, "...Hear that iron shaft-latch slam down the tunnel? Look at Riolu — ears flat, whole spine locked up tight. Just like back at the Proving Ring."],
-  [:KAITO, :sad, "Ten years ago at Marrowgate, a quarantine gate made that exact clang when I threw the bolt on Valen's orders. I almost told you in Elowen — then bit my tongue like a coward."],
+  [:KAITO, :sad, "Fifteen years ago at Marrowgate, a quarantine gate made that exact clang when I threw the bolt, because somebody in a palace told me to. I almost told you in Elowen. Then I bit my tongue like a coward."],
   [:KAITO, :neutral, "Not tonight. Spar with me one honest round on the slag stone — remind an old soldier what fighting for the living feels like."]
 ], [
   { :choice => [:KAITO, :neutral, "Riolu's watching your hands, \\PN. Step in?"], :cancel => 2, :options => [
@@ -987,7 +987,7 @@ pg_boss_chain.call(:PG_PARADOX,
   [
     [:LARCH, :surprised, "Hold my thermos — no, don't drink it, that's double-steeped kelp tea and you'll need your wits! Look into the Shardfall deep crater through my fogged spectacles!"],
     [:LARCH, :neutral, "When the Bleed pulled back, it left two living echoes curled at the bottom of the tidal basin — one out of an impossibly ancient past, one humming from a sleek future far beyond our clocks."],
-    [:LARCH, :smug, "Your foreign NULL starter's already tilting its head at the mist. Shall we record both anomalies before my notebook pages warp?"]
+    [:LARCH, :smug, "Your team's already tilting its heads at the mist. Shall we record both anomalies before my notebook pages warp?"]
   ],
   [
     [:PG_WALKINGWAKE, :WATER_SURFACE, [
@@ -1001,7 +1001,7 @@ pg_boss_chain.call(:PG_PARADOX,
   ],
   [
     [:LARCH, :happy, "Extraordinary! Past and future reconciled in a single afternoon — and not one drop of kelp tea spilled on my sleeve!"],
-    [:LARCH, :smug, "Take these Booster Energies and candies, \\PN. Wait until the overseas professors read the footnote on this one."]
+    [:LARCH, :smug, "Take these Booster Energies and candies, \\PN. Wait until the other professors read the footnote on this one."]
   ],
   [
     [:LARCH, :happy, "The Shardfall crater's tide is plain salt water again, and my field monograph is already forty pages past its deadline."]
@@ -1043,7 +1043,7 @@ pg_boss_chain.call(:PG_TAO_TRIO,
 # 28. PG_GIRATINA (Postgame — Archseer Dask)
 pg_boss_chain.call(:PG_GIRATINA,
   [
-    [:DASK, :neutral, "Hold still by the threshold of Vigil's Grave Glass. Look up at the ceiling — your foreign starter's shadow is already walking upside-down above your boots."],
+    [:DASK, :neutral, "Hold still by the threshold of Vigil's Grave Glass. Look up at the ceiling — your own shadow is already walking upside-down above your boots."],
     [:DASK, :sad, "Every Bleed rift in Velmora bled from a single wound that never properly closed. Giratina waits inside the Distortion Core — not as a tyrant, only as a guardian over a tear it could not stitch alone."],
     [:DASK, :neutral, "Remember Antumbra's one rule as you step across the mirror-line: do not look back on the way in."]
   ],
@@ -1066,9 +1066,9 @@ pg_boss_chain.call(:PG_GIRATINA,
 pg_boss_chain.call(:PG_ZYGARDE,
   [
     pf_cry.call(:HATTERENE),
-    [:ILSA, :happy, "Notice anything missing, \\PN? No earmuffs today — and my Hatterene isn't bristling once. For the first time in my life, standing by my father's memorial feels quiet instead of loud."],
-    [:ILSA, :neutral, "Every green Cell across all seven kingdoms has been drifting onto Valen's stone plinth since dawn, glowing like spring fireflies in the Basilica grass."],
-    [:ILSA, :sad, "He carried order like an iron weight because he thought nobody else could bear it. Stand beside me and show Zygarde what order looks like without chains."]
+    [:ILSA, :happy, "Notice anything missing, \\PN? No earmuffs today — and my Hatterene isn't bristling once. It's the first time this garden has ever been quiet for me."],
+    [:ILSA, :neutral, "Every green Cell across all seven kingdoms has been drifting onto Harlan's plinth since dawn. He left his ring here so they'd know where to come."],
+    [:ILSA, :neutral, "He held them together for ten years on his own, and he never once told anybody it was heavy. Stand beside me. Show them somebody else can take a turn."]
   ],
   [
     [:PG_ZYGARDE, :PRISM_ARENA, [
@@ -1077,11 +1077,11 @@ pg_boss_chain.call(:PG_ZYGARDE,
     ]]
   ],
   [
-    [:ILSA, :happy, "Order without chains, and not a single voice in the garden screaming in fear. Hatterene just leaned its brim softly against my shoulder."],
-    [:ILSA, :sad, "...My father called me his little owl at the end. He would have smiled so wide to see Zygarde choose you, \\PN. Take this Ability Patch and candies."]
+    [:ILSA, :happy, "Not a single voice in the garden is frightened. Hatterene just leaned its brim on my shoulder."],
+    [:ILSA, :happy, "Harlan will pretend he isn't pleased. Then he'll ask what you fed it. Take this Ability Patch and these candies, \\PN, before I get sentimental in front of a hat."]
   ],
   [
-    [:ILSA, :happy, "Valen's plinth is warm in the afternoon sun, and the Basilica garden's finally peaceful enough to read a book without earmuffs."]
+    [:ILSA, :happy, "The plinth's warm in the afternoon sun, and I've read four chapters out here without earmuffs."]
   ],
   { :items => [[:ABILITYPATCH, 1], [:EXPCANDYXL, 4]] })
 
@@ -1090,7 +1090,7 @@ pg_boss_chain.call(:PG_BOX_LEGENDS,
   [
     [:LARCH, :panic, "Don't set your teacup down on the Registry counter — the porcelain's been rattling in three-four time since breakfast! Look at my watch: the second hand's ticking backward!"],
     [:LARCH, :neutral, "Three echoes from distant worlds lingered past the Convergence — ripples of Time, Space, and starving Prism light drawn straight toward the open sky over Velmora."],
-    [:LARCH, :smug, "If anyone can steady three visiting myths without breaking my Spire floorboards, it's the fifteen-year-old who wandered off Edda's ferry with a NULL scan and a foreign starter. Ready?"]
+    [:LARCH, :smug, "If anyone can steady three visiting myths without breaking my Spire floorboards, it's the rookie who wandered off Edda's ferry and asked me which way was north. Ready?"]
   ],
   [
     [:PG_DIALGA, :CRYSTAL_CAVERN, [
@@ -1119,11 +1119,11 @@ pg_boss_chain.call(:PG_BOX_LEGENDS,
 pg_boss_chain.call(:PG_ARCEUS,
   [
     pf_cry.call(:LUCARIO),
-    [:KAITO, :neutral, "Look around the Ring, \\PN. All eighteen of us knelt at the pylons again — empty-handed this time. Lucario's standing steady beside my knee, no iron gate between us."],
+    [:KAITO, :neutral, "Look around the Ring, \\PN. All eighteen of us, one to a pylon, and empty-handed. Lucario's standing steady beside my knee, no iron gate between us."],
     pf_cry.call(:TSAREENA),
-    [:JUNO, :happy, "Sweetpea's petals finally caught the autumn breeze right on the flagstones! And look at Dorian's Meloetta humming the opening pitch — the exact silver note of your mother's tuning-fork!"],
-    [:CORVIN, :sad, "I brought Wenlow's old brass bandage tin up to the rail so he wouldn't miss the view. Go on, \\PN — show the sky what this country grew into."],
-    [:CELESTINE, :happy, "Eighteen chords ring free without a single chain or lie. Step onto the Ring where Valen held the door, Champion — Arceus is listening."]
+    [:JUNO, :happy, "Sweetpea's petals finally caught the autumn breeze right on the flagstones! And look at Dorian's Meloetta humming the opening pitch — the exact note the Octave tune to!"],
+    [:CORVIN, :neutral, "Wenlow is at the rail with his bandage tin, in case anybody faints. It'll be him. Go on, \\PN. Show the sky what this country grew into."],
+    [:CELESTINE, :happy, "Eighteen chords ring free without a single chain or lie. Step onto the Ring, Champion. Arceus is listening."]
   ],
   [
     [:PG_ARCEUS, :PRISM_ARENA, [

@@ -68,7 +68,7 @@ end
 em.register(:PG_TYPENULL, {
   :species => :TYPENULL, :level => 82, :kind => :gift, :nickname => "Null", :happiness => 0,
   :obtain_text => "The Black Site cradle",
-  :where => "the Meridian Black Site (699), the cradle", :chapter => 22, :quest => :PG_TYPENULL,
+  :where => "the Meridian Black Site, the cradle", :chapter => 22, :quest => :PG_TYPENULL,
   :why => "The Ch10 promise (S180 TYPE_NULL_GIFT), kept at last: it remembers the PC's badge case"
 })
 legend.call(:PG_GENESECT, :GENESECT, 88, :FACTORY, "the Black Site archive, the prototype bay", :PG_TYPENULL,
@@ -78,7 +78,7 @@ legend.call(:PG_GENESECT, :GENESECT, 88, :FACTORY, "the Black Site archive, the 
 em.register(:PG_KUBFU, {
   :species => :KUBFU, :level => 80, :kind => :gift,
   :obtain_text => "Kaito's Iron Pit",
-  :where => "the Iron Pit (263), after five rounds", :chapter => 22, :quest => :PG_KUBFU,
+  :where => "the Iron Pit, after five rounds", :chapter => 22, :quest => :PG_KUBFU,
   :why => "Replaces the banned Act IV gift; both scroll towers open with it"
 })
 
@@ -123,8 +123,8 @@ end
  [:PG_RESHIRAM, :RESHIRAM, 95, :DRAGONS_DEN, "the Wyrmscar depths: Sigrun tests you first", :PG_TAO_TRIO],
  [:PG_KYUREM, :KYUREM, 98, :FROZEN_LAKE, "the Frostfang core", :PG_TAO_TRIO],
  [:PG_GIRATINA, :GIRATINA, 98, :INVERSE, "the Distortion Core (910)", :PG_GIRATINA],
- [:PG_ZYGARDE, :ZYGARDE, 98, :PRISM_ARENA, "Valen's memorial (Crownhaven)", :PG_ZYGARDE],
- [:PG_ARCEUS, :ARCEUS, 100, :PRISM_ARENA, "the Prism Arena, on the Ring where Valen held it", :PG_ARCEUS]].each do |id, sp, lv, field, where, quest|
+ [:PG_ZYGARDE, :ZYGARDE, 98, :PRISM_ARENA, "Harlan's plinth (Crownhaven)", :PG_ZYGARDE],
+ [:PG_ARCEUS, :ARCEUS, 100, :PRISM_ARENA, "the Prism Arena, on the Ring", :PG_ARCEUS]].each do |id, sp, lv, field, where, quest|
   bars = (sp == :ARCEUS) ? { :CASUAL => 3, :STANDARD => 4, :HARD => 4, :default => 4 }
                          : { :CASUAL => 2, :STANDARD => 3, :HARD => 4, :default => 3 }
   legend.call(id, sp, lv, field, where, quest, :stub => true, :boss => { :bars => bars })

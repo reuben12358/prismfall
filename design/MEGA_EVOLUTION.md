@@ -11,6 +11,9 @@
 > User (Rev 21): "see how late reborn/rejuv give out the mega ring, its usually like later gyms" and "Every important
 > story fight after level 50-55 ish should have mega evolutions", then, of Brann's Mega Camerupt: "he could have one as
 > long as its considered 'Weak'".
+> **2026-12-24, new saves:** there's no split ring in the new story. Brann gives the Mega Ring himself once Nyx is beaten (433, the end of
+> Act IV), so it is worn from **16 badges** (`RING_BADGES`), and Nyx is fought without it: a prepared team wins 9 in 20. The Aggronite is
+> Bastian's (`OS_IRON_HEART`) and the Cameruptite Brann's (`AS_KILNS_TWIN`). What follows is the old story's.
 > **2026-12-14 (user): "push mega-z-ring towards end of act 4 behind a sidequest involving brann and wenlo where he forges
 > the ring for you."** The Ring now comes at **15 badges** (after Magnus, before Nyx; cap 86). The Ring-Day (§4) still
 > plays after Gym 13 and the ring still sings, but it sings its band in half: Bastian gives the **Split Ring**

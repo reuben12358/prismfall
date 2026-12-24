@@ -267,7 +267,7 @@ events:
   name: Brass Orrery Pedestal
   at: [25, 8]
   post: false
-  text: BRASS ORRERY OF THE EIGHTEEN PLATES — Slowly counter-rotating; its central clear-glass ring has a hairline crack.
+  text: BRASS ORRERY OF THE SEVENTEEN PLATES. It turns slowly. There is a gap where an eighteenth ring would sit.
 - type: sign
   name: Great Reading Ledger
   at: [9, 17]

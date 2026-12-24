@@ -190,9 +190,9 @@ module Prismfall
 
         # P1: "There you are. Sit. No, don't sit, look."
         def open_scene
-          pbMessage(_INTL("The Concordance Spire's lobby, finished at last. A board on an easel, covered in pinned notes: eighteen columns, one per kingdom."))
-          larch_say(:happy, "There you are. Sit. No, don't sit, look. Every Warden sent me something. Rumours. Sightings. Things that woke up when the sky closed and didn't go back to sleep.")
-          larch_say(:neutral, "The old ones. The legends. They're not bound any more. They're not anyone's. Some of them want to be found. Some want to be fought. One or two want to be left alone, and I've marked those in red. Respect the red.")
+          pbMessage(_INTL("The Concordance Spire's lobby, finished at last. A board on an easel, covered in pinned notes: eighteen columns, one per Warden."))
+          larch_say(:happy, "There you are. Sit. No, don't sit, look. Every Warden sent me something. Rumours. Sightings. Things that woke up this year and didn't go back to sleep.")
+          larch_say(:neutral, "The old ones. The legends. They're not anyone's. Some of them want to be found. Some want to be fought. One or two want to be left alone, and I've marked those in red. Respect the red.")
           larch_say(:smug, "I'm calling it the Registry. Dorian wanted \"The Grand Tour\". We compromised: I won.")
           set_sw(SWITCH_OPEN)
           $game_variables[VAR_STEP] = 1 if $game_variables && $game_variables[VAR_STEP].to_i < 1
@@ -201,6 +201,7 @@ module Prismfall
         end
 
         def black_card_due?
+          return false if defined?(Prismfall::Reboot) && Prismfall::Reboot.act1?   # Quent is of the old story
           return open? && sw(SWITCH_GAUNTLET) && !sw(SWITCH_CONCORD_ZERO) && scope != :partial
         end
 

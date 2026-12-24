@@ -62,7 +62,7 @@ events:
   - trigger: action
     through: true
     commands:
-    - {script: "cur = $game_switches[572]\npbMessage(_INTL(\"Floodgate 1 (West Basin) — Drains West Hall into 824 Drowned Spires (Air Pocket 1) and opens Sun Court\
+    - {script: "cur = $game_switches[572]\npbMessage(_INTL(\"Floodgate 1 (West Basin) — Drains West Hall into the Drowned Spires (Air Pocket 1) and opens Sun Court\
         \ Light Shaft 1!\"))\npbMessage(_INTL(\"Current status: #{cur ? 'OPEN (Drained)' : 'CLOSED (Sealed)'}.\"))\nif pbConfirmMessage(_INTL(\"#{cur ? 'Close' :\
         \ 'Open'} Floodgate 1?\"))\n  pbSEPlay(\"Mining reveal\", 85, 90) rescue nil\n  $game_switches[572] = !cur\n  pbMessage(_INTL(\"Bronze gears thunder behind\
         \ the glass vaults! Floodgate 1 is now #{$game_switches[572] ? 'OPEN' : 'CLOSED'}.\"))\nend"}
@@ -84,7 +84,7 @@ events:
   - trigger: action
     through: true
     commands:
-    - {script: "cur = $game_switches[574]\npbMessage(_INTL(\"Floodgate 3 (East Basin) — Drains East Hall into 824 Drowned Spires (Air Pocket 3) and opens Sun Court\
+    - {script: "cur = $game_switches[574]\npbMessage(_INTL(\"Floodgate 3 (East Basin) — Drains East Hall into the Drowned Spires (Air Pocket 3) and opens Sun Court\
         \ Light Shaft 3!\"))\npbMessage(_INTL(\"Current status: #{cur ? 'OPEN (Drained)' : 'CLOSED (Sealed)'}.\"))\nif pbConfirmMessage(_INTL(\"#{cur ? 'Close' :\
         \ 'Open'} Floodgate 3?\"))\n  pbSEPlay(\"Mining reveal\", 85, 90) rescue nil\n  $game_switches[574] = !cur\n  pbMessage(_INTL(\"Bronze gears thunder behind\
         \ the glass vaults! Floodgate 3 is now #{$game_switches[574] ? 'OPEN' : 'CLOSED'}.\"))\nend"}

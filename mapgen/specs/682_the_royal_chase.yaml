@@ -188,11 +188,11 @@ events:
     - {script: "if $game_switches[828]\n  pbMessage(_INTL(\"The Queen's gilded crown-stand sits empty on the hunting lodge porch. Page three of Gerald's file reads:\
         \ 'Prefers warm limestone and polite company.'\"))\nelse\n  pbMessage(_INTL(\"Peeking out from inside Queen Maelis's ceremonial hunting crown on its porch\
         \ stand is a single profoundly dignified Scatterbug — GERALD!\"))\n  pbMessage(_INTL(\"\\\\pf[MAELIS,neutral]Queen Maelis (passing on horseback): Ah. Gerald.\
-        \ And you have found all six of Our small creatures.\"))\n  if pbConfirmMessage(_INTL(\"Return Gerald to Queen Maelis? (No = Keep Gerald's favour)\"))\n \
-        \   pbMessage(_INTL(\"\\\\pf[MAELIS,neutral]Maelis: ...Hm. Well. Thank you. We shall remember this. Take this Shiny Stone and Nugget with the Crown's thanks.\"\
-        ))\n    pbReceiveItem(:SHINYSTONE)\n    pbReceiveItem(:NUGGET)\n  else\n    pbMessage(_INTL(\"\\\\pf[MAELIS,neutral]Maelis: Then Gerald has chosen. We shall\
-        \ have his file sent on. All four pages. You'll want to read page three in particular — it concerns warm stones.\"))\n    pbReceiveItem(:SHINYSTONE)\n   \
-        \ pbReceiveItem(:SILVERPOWDER)\n  end\n  $game_switches[828] = true\nend"}
+        \ And you have found all six of Our small creatures.\"))\n  if pbConfirmMessage(_INTL(\"Return Gerald to Queen Maelis? (No: he stays with you.)\"))\n    pbMessage(_INTL(\"\
+        \\\\pf[MAELIS,neutral]Maelis: ...Hm. Well. Thank you. We shall remember this. Take this Shiny Stone and Nugget with the Crown's thanks.\"))\n    pbReceiveItem(:SHINYSTONE)\n\
+        \    pbReceiveItem(:NUGGET)\n  else\n    pbMessage(_INTL(\"\\\\pf[MAELIS,neutral]Maelis: Then Gerald has chosen. We shall have his file sent on. All four\
+        \ pages. You'll want to read page three in particular — it concerns warm stones.\"))\n    pbReceiveItem(:SHINYSTONE)\n    pf_event_gift(:EL_GERALD)\n  end\n\
+        \  $game_switches[828] = true\nend"}
 - type: trainer
   name: Tamer Gawain
   at: [28, 34]

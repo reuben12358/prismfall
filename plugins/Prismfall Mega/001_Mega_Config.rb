@@ -28,12 +28,13 @@ module PrismfallMega
   # (AS_BLACKSMITHS_PRIDE): Brann cuts a new band, his hands won't hold steady on the singing chip, and Wenlow sets it
   # at the Mirefen Infirmary (Brann does it alone if Wenlow is gone). Brann won't hand his best work over until the PC
   # has beaten Magnus's press-steel: "The Forge Remembers" (AS_FORGE_REMEMBERS) gives the Ring at 15 badges, before
-  # Gym 16 (stage 15, Underveil; cap 85).
-  RING_BADGES = 15
+  # Gym 16 (stage 15, Underveil; cap 85). That is the old story. In the new one there is no split ring: Brann gives you
+  # the Mega Ring himself once Nyx is beaten (433, the end of Act IV), so it is worn from 16 badges (Claude, 2026-12-24).
+  RING_BADGES = 16
   SPLIT_RING = :SPLITRING   # Brann's old ring with its band split, from the Ring-Day to the forge (does nothing)
   # Rule R4 for stones and crystals with the Ring this late: when one becomes usable (at max(its badges, RING_BADGES))
-  # it must not power up an answer to the NEXT Warden (one, not the gifts' two: only three Wardens are left at the
-  # Ring), and a Mega rated S (design/POKEMON_STRENGTH.md, peak Smogon tier since Gen 4) waits for Act V (16 badges).
+  # it must not power up an answer to the NEXT Warden (one, not the gifts' two: only two Wardens are left at the
+  # Ring; and the rule stops at Gym 14, Reuben, so with the Ring at 16 it asks nothing of them), and a Mega rated S (design/POKEMON_STRENGTH.md, peak Smogon tier since Gen 4) waits for Act V (16 badges).
   RING_HORIZON = 1
   S_MEGA_BADGES = 16
 
@@ -87,7 +88,7 @@ module PrismfallMega
     :SLOWBRONITE   => { :badges => 10, :how => :hidden, :map => 723, :where => "Ebbmouth Sea Grotto, the tide-pool shelf", :source => :MEGA_STONE_SLOWBRONITE },
     :AERODACTYLITE => { :badges => 12, :how => :quest,  :map => 209, :where => "Sahar's Dig Lab, Duneholt: bring her a revived Aerodactyl", :source => :OS_AMBER_AGAIN },
     # 13 badges: the Ring-Day (Cragholm, after Gym 13), where Bastian gives the split ring and an iron heart to go with it
-    :AGGRONITE     => { :badges => 13, :how => :story,  :map => 363, :where => "Cragholm Lift Galleries, Bastian's lamp-room in the deep seams: with the Mega Ring", :source => :OS_RING_DAY },
+    :AGGRONITE     => { :badges => 13, :how => :story,  :map => 363, :where => "Cragholm Lift Galleries: Bastian, by the lifts, once Darkglass is over", :source => :OS_IRON_HEART },
     :ABOMASITE     => { :badges => 13, :how => :hidden, :map => 701, :where => "The Hoarwood, under the frost-giant pine", :source => :MEGA_STONE_ABOMASITE },
     # 14 badges (after Ysolde)
     :ABSOLITE      => { :badges => 14, :how => :hidden, :map => 801, :where => "The Slag Mesa, under the warning-cairn on the mesa's lip", :source => :MEGA_STONE_ABSOLITE },
@@ -97,7 +98,7 @@ module PrismfallMega
     :SHARPEDONITE  => { :badges => 15, :how => :hidden, :map => 424, :where => "Underveil Sump Docks, a harpooned Sharpedo jaw in the net-loft", :source => :MEGA_STONE_SHARPEDONITE },
     :SWAMPERTITE   => { :badges => 15, :how => :hidden, :map => 821, :where => "The Drownings, a mud-bank islet (Surf)", :source => :MEGA_STONE_SWAMPERTITE },
     :CHARIZARDITEY => { :badges => 15, :how => :hidden, :map => 832, :where => "The Brink, the wind-scoured ledge above the drop", :source => :MEGA_STONE_CHARIZARDITEY },
-    :CAMERUPTITE   => { :badges => 15, :how => :quest,  :map => 244, :where => "Hearthguild Hall, Cindervault: Brann's spare", :source => :AS_FORGE_REMEMBERS },
+    :CAMERUPTITE   => { :badges => 16, :how => :quest,  :map => 244, :where => "Hearthguild Hall, Cindervault: Brann, once you wear his ring", :source => :AS_KILNS_TWIN },
     :CHARIZARDITEX => { :badges => 15, :how => :boss,   :map => 248, :where => "Pyre Keep Dragon Roosts: Old Cinder, a retired Legion war-Charizard", :source => :AS_OLD_CINDER },
     :GYARADOSITE   => { :badges => 15, :how => :hidden, :map => 824, :where => "Aurelia - Drowned Spires, the flooded bell (Dive)", :source => :MEGA_STONE_GYARADOSITE },
     :HOUNDOOMINITE => { :badges => 15, :how => :quest,  :map => 423, :where => "Underveil Moon Market: the Barons' kennel (Gutter Book)", :source => :NA_MOON_MARKET_DOGS },

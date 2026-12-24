@@ -8,20 +8,19 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
 
 ## Reuben decides
 
-- [ ] **Four routes, from scratch** (Reuben, 2026-12-24; `design/ROUTES_FOUR.md`, and a Claude Doc he can comment on): the Watch, the Reckoning, the Hearths, and Ruin on
-  Renegade's method. **Waiting for his five answers.** Nothing gets built before them. It replaces the pitch below.
 - [ ] **The four routes, started over** (Reuben, 2026-12-24 20:16: "from scratch, not rehash what u wrote previously"; `design/ROUTES_LIEUTENANTS.md`,
   and its own Claude Doc). One lieutenant is what's left after Orin on each route: the Mask (Reid, Ilana, Ogerpon), the Charter (Tessa and Roman, Hollis,
   the White Flame), the Thaw (Mila and Juno, Solis, Kyogre and four more), the Hollow Jewel (Vex, Giratina, Reid last). Thirteen endings. **Waiting for his six
-  answers.** Nothing gets built before them. If it's the one, `ROUTES_FOUR.md` and the three before it get marked as replaced.
-- [ ] ~~How it could end~~ (2026-12-23; `design/ENDINGS_PITCH.md`). Superseded by the line above, unless he says otherwise. It replaces
-  `design/ENDINGS_WRITTEN.md`. If yes: the Full House's night (a clock, sending people, borrowed Pokémon in a fight), Page Four, the walk, Ruin's grass; **(Gemini)** the scenes and the old white Pokémon.
+  answers.** Nothing gets built before them. If it's the one, `ROUTES_FOUR.md`, `ENDINGS_PITCH.md` and the ones before them get marked as replaced.
 - [ ] **Chapters 3, 5 and 7 have no decision of their own,** only Vex's. They're Reid's, Solis's and Brann's chapters; they may not need one.
 - [ ] **(Gemini)** `tools/audio/compose_kestrel_v9_ost.py` still writes the deleted Echoes / Last Stand tracks (mark superseded); `story/39` line 394 still describes the v9 still plates; peak-check the stacked SE beats in 017.
-- [ ] **(Reuben)** Two results of the measurement are left as they are until you say otherwise. On **Hard** the Rift pair (Hjal & Ama, Deep Earth, with Icicle Crash) beats six level-matched Pokemon 59 times in 60; it was 19 in 60. The Wardguard's ladder rung on **Casual** went from 3 losses in 60 to 19 (the Chess Board's Pawn and Queen, not his moves). Both are one table edit in `tools/trainer_field_sets.py`.
 
 ## Claude
 
+- [x] **What the old story left shut on a new save** (2026-12-24; REVIEW 45). Every room, quest, HM, rod and stone can be got to, or is in
+  `tools/harness/new_story_reach_allowed.rb` with the reason; no line a new save reads is the old story's (`run_new_story_text.rb`). Both are in the full run.
+- [x] **Balance calls** (2026-12-24, Reuben: "everything related to the games balance is upto u to fix"). The Exp Surge Drill stays free and unlimited: the cap is what holds you back, and a hard
+  game that makes you change your team shouldn't make you grind to do it. Hjal & Ama stay as they are on Hard. Aldous on Casual is 51 of 60 now, so he stays too. The Mega Ring is worn from 16 badges.
 - [x] **Hollis and Astrid in Chapter 19 (Ruin): can it be won?** Yes, 1 in 22 by a pilot who knows the rules (`design/RUIN_ROUTE.md`). Left as it is.
 - [x] **The new story, New Game to the end, in one go in the real engine** (2026-12-23): Act I in 40 minutes, Acts II to V in about three hours, one save after another, to The Open Sky. Battles won for the walker, not fought.
   Walked again with the opposite choices, to The Quiet Vigil. Both walks were pushed past two shut roads (Chapters 6 and 8, below), which I first took for the walker's fault.
@@ -43,8 +42,9 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
 
 ## Gemini
 
-The newest notes are at the end of `gemini_recommends/REVIEW.md` (36 to 42).
+The newest notes are at the end of `gemini_recommends/REVIEW.md` (36 to 45).
 
+- [ ] **(Gemini)** REVIEW 45: the stand-in lines and recast quests on new saves, a bulkhead for the Black Site and the Engine Core, "Cap 20" out of Kaito's mouth, and whether Falk's eighteen Plates are his mistake.
 - [ ] 11. The hidden village is the hub town (Reuben 12-19: "kinda like treasure town from pmd"): systems built
   (Core 062/063, `design/HUB_TOWN.md`). **(Gemini)** its name, map off Gossamer Wood (524), people, ninja classes,
   the five parts' scenes. Then Claude: trainers, quest steps, the Froakie, prizes.
@@ -61,7 +61,6 @@ The newest notes are at the end of `gemini_recommends/REVIEW.md` (36 to 42).
 - [ ] **(Gemini)** The cause is still there: a layout that regenerates a spec drops whatever a story layer put on it, and nothing fails. Run `bash tools/check_build_sync.sh` before a push that regenerates specs; it lists what a re-run of the layers would change. After today's restore it reports 5 built maps that differ from a fresh build of their spec (420 422 424 590 611) and three specs where a layer would now delete lines you wrote: the TM lines of the Warden events on 293 and 313, and Juno's scene at the Bride Tree on 708 (a layer would replace it with `pf_trial_talk`). I have not touched those; do not run `tools/rerun_story_layers.sh` blind until they are sorted.
 - [ ] **(Gemini)** 7.1: ~~map 340 has three unreachable events and 64 cut-off tiles~~ (fixed 2026-12-16: `Observatory Apprentice` → `[26, 36]`, `Warden Kaito (Marrowgate Reveal)` → `[40, 30]`, rebuilt cleanly). 4.13: Volcarona at Lv 29 in Gossamer Wood and twelve more under-levelled evolutions (`pbs/encounters.txt`).
 - [ ] **(Gemini) Pass 3:** after pass 2, Gemini refines each map in that queue.
-- [ ] **(Reuben)** Kaito Dojo Exp Surge Drill: unlimited free Blissey/Audino at cap-2 from Badge 1. Keep, limit per badge, or reduce yield?
 - [ ] **(Gemini)** Sprite review (`gemini_recommends/2026-12-13_claude-sprite-review/README.md`): redraw Young and Overdrive Kestrel; replace the shared 2 px stretch idle on all 93 trainer strips; rim-light the dark cast; bring the imported cameos, Juno's portraits and Celestine into the house style.
 - [ ] **(Gemini)** v12 review (`gemini_recommends/REVIEW.md`, 2026-12-13): SFX loudness tiers instead of a flat -18 LUFS; real body poses in the `pf_pose_*` sheets; one contact exchange per sakuga scene; the redrawn overworlds' darker palette and style split; say whether story/36's new Nyx greeting replaces the live one and where Kaito's dojo nod goes; the `017:1341` double-dispose.
 - [ ] **(Gemini)** v13 review (`gemini_recommends/REVIEW.md`, 2026-12-13): `Battle - Kestrel.ogg` fades out at 237-245 s with no loop tags (cut on a bar or tag a loop); `:CH09_ROWAN_UNMASKING_SAKUGA` → a no-dialogue shot-4 insert on 264 (IR-1 is already live there); `:CH11_KYOGRE_HARBOR_SAKUGA` → map 300 with Anja and Juno, no Valen or Marisol, ending into the fight; restore `trainer_LEADER_SIGRUN`'s gym outfit; Kaito's skin from his battle sprite; mark each of the 12 trial scripts "voice pass" or "rework" (all 12 quests are already live) and drop the `[name: System]` boxes. (Manifest duplicate that hid the new Kestrel ogg: fixed by Claude.)
@@ -85,7 +84,7 @@ The newest notes are at the end of `gemini_recommends/REVIEW.md` (36 to 42).
 - [ ] **(Gemini)** Decide on the other open doors into later chapters (670 -> 924, 673 -> 927, 926 -> 931, 806 -> 910, 634 -> 661): gate them or fix their `segment` in `design/maps.json`.
 - [ ] **(Gemini)** Nyx's nod on 433 and the Echo's line on 806 were dropped when the layers re-ran: put back in the
   layouts if wanted (no brackets).
-- [ ] **(Gemini)** Every-map pass (`docs/MAP_FAULTS.md`, REVIEW "Every map"): ways into the 23 unreachable maps (Lumen Arcade 2F first: the stones and Linking Cord), grass or Cave tables for the 7 dead wild tables, tables or no grass on the 21 empty routes, the 202 stage-direction boxes, 821's "branch pending" line.
+- [ ] **(Gemini)** Every-map pass (`docs/MAP_FAULTS.md`, REVIEW "Every map"): counted again 2026-12-24: the few it still calls unreached are behind puzzle rooms its walk can't follow, or the old story's; no dead wild tables. What's left is the stage-direction boxes.
 - [ ] **(Gemini)** Carry the 420 gate landing, the text tidy and Shelly's win-only reward into `underveil_town.py`, the 49 maps' layouts and `deepwood.py`; ~~make the PF_ sound stings (050_SoundFallbacks stands in)~~ (`PF_Foundry_Bell`, `PF_Bell_Break`, `PF_Mask_Crack`, `PF_Badge_Chord_18` all live in `audio/gemini_cc0/SE/` & `audio/manifest.tsv`).
 - [ ] **(Gemini)** ~~Voice Blacksmith's Pride, the Ring-Day's split and The Forge Remembers; `Graphics/Items/SPLITRING.png`~~ (voiced + `SPLITRING.png` live, run_mega 94/94); optional staging for the split and the forge; carry the stone gates into the 12 layouts; regenerate the walkthrough; settle S179 `WENLOW_ALIVE` (never set).
 - [ ] **(Gemini)** Voice the 108 new badge-tier rumours and the 17 trimmed ones, Brush's return and the paint loft's new ending, the Fossil Tech's amber line and the Hallowed Stone's cold line; carry 181/209/585/625/685 into your layouts; regenerate `pbs/encounters.txt` from the moved tables.

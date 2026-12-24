@@ -60,7 +60,7 @@ module Prismfall
           "What he never advertises is that he pays the lease on these timber halls out of his own Warden pension. No guild dues, no Accord sponsors, no locked doors."
         ],
         post_ch13: [
-          "Now that Lucent's Tribunal spoke Marrowgate's name aloud, the cedar boards of these Elowen halls make a different kind of sense.",
+          "Now that he's said Marrowgate's name aloud, the cedar boards of these Elowen halls make a different kind of sense.",
           "Kaito built his first public ring right after AF 285 — and insisted every single hall be fitted with sliding cedar doors. Not one iron latch in the whole network.",
           "He never stopped trying to build places where a trainer's strength belonged to the people standing inside, not the seal on a decree."
         ]
@@ -97,7 +97,7 @@ module Prismfall
           "He turned a rigged wager-ring into a public training floor. Even Mother Gutter's runners wipe their boots before stepping onto Kaito's crimson mat."
         ],
         post_ch13: [
-          "When the Fault broke and Meridian locked the Mandate lifts, Kaito's Nadir dojos stayed lit on hand-cranked lamps.",
+          "When the Mandate locked the lifts, Kaito's Nadir dojos stayed lit on hand-cranked lamps.",
           "He knew better than anyone what happens when the upper cities seal a gate on the people below. Here in Nadir, his mats are the one Accord promise nobody ever broke."
         ]
       },
@@ -122,7 +122,7 @@ module Prismfall
         ],
         post_ch13: [
           "In Rimeholt, where people remember every lost ship by name, nobody mocked Kaito when Marrowgate came to light.",
-          "They looked at the twenty years of quiet service he poured into every harbor and coal-town since AF 285, and kept the dojo stove burning for him anyway."
+          "They looked at the fifteen years of quiet service he poured into every harbor and coal-town since AF 285, and kept the dojo stove burning for him anyway."
         ]
       },
       ANTUMBRA: {
@@ -133,8 +133,8 @@ module Prismfall
           "Kaito carved a single line onto this hall's cedar beam: 'Train until your judgment is heavier than any seal.'"
         ],
         post_ch13: [
-          "At Lucent's Tribunal, Kaito didn't hide behind Valen's order or his years of service. He named Marrowgate, named the year AF 285, and laid his own badge on the stone.",
-          "And look at the cedar beam above this ring — he carved that vow twenty years before anyone else knew why: 'Train until your judgment is heavier than any seal.'"
+          "In Lucent, with the ledger open in front of him, Kaito didn't hide behind anybody's order or his years of service. He named Marrowgate, and he named the year.",
+          "And look at the cedar beam above this ring — he carved that vow fifteen years before anyone else knew why: 'Train until your judgment is heavier than any seal.'"
         ]
       },
       CROWNHAVEN: {
@@ -145,8 +145,8 @@ module Prismfall
           "Before the Festival bracket begins, Kaito still slips in at dawn to sweep the mat himself."
         ],
         post_ch13: [
-          "Through the Mandate, the Fault, and the twilight over Crownhaven, Kaito's eighteen dojos never closed for a single day.",
-          "Trainers from every kingdom of Velmora stand shoulder to shoulder on these mats now. Whatever Kaito broke in AF 285, he spent twenty years building a world strong enough to mend it."
+          "Through the Mandate and the war and every dark night over Crownhaven, Kaito's eighteen dojos never closed for a single day.",
+          "Trainers from every kingdom of Velmora stand shoulder to shoulder on these mats now. Whatever Kaito broke in AF 285, he spent fifteen years building a world strong enough to mend it."
         ]
       }
     }.freeze
@@ -438,7 +438,8 @@ module Prismfall
           pbMEPlay("Pkmn healing") rescue nil
           pbMessage(_INTL("Your Pokémon are restored to full vigor. Step back onto the mats whenever you're ready!"))
         when 1
-          post_tribunal = ($game_variables && $game_variables[134].to_i >= 8)
+          # he has told it: at the old story's Tribunal, or to you in the Athenaeum (340, the new Chapter 12)
+          post_tribunal = ($game_variables && $game_variables[134].to_i >= 8) || (respond_to?(:pfm_get, true) && pfm_get(:kaito_marrowgate_told))
           lines = post_tribunal ? lore[:post_ch13] : lore[:pre_ch13]
           pbMessage(_INTL("— {1} —", lore[:title]))
           lines.each { |ln| pbMessage(_INTL("{1}", ln)) }

@@ -28,7 +28,7 @@ tr::SPEAKERS.merge!({
   :LOST_CLERK     => "Lost-Property Clerk",
   :FENWRIGHT      => "Clerk-Superior Fenwright",
   :BASILICA_STEW  => "Basilica Steward",
-  :VALEN_SQ       => "Valen Corrigan"
+  :OLD_GARDENER       => "Old Gardener"
 })
 
 #===============================================================================
@@ -177,7 +177,7 @@ tr.quest(:OS_TOMB_FREIGHT, {
           [:FREIGHT_FORE, :neutral, "Manifest stays clean, Meridian pays our yard bonus. Here's your cut, $3,500."],
           { :complete => true }
         ]],
-        ["Copy the Unown inscription and leak the smuggling manifest to the Hollow press. (Hollow+1)", [
+        ["Copy the Unown inscription and leak the smuggling manifest to the Underveil printers.", [
           { :effects => "HOLLOW+1" },
           [:FREIGHT_FORE, :shocked, "By morning half of Duneholt was reading that manifest! Yard's loud, but Meridian backed off — here's your $3,500."],
           { :complete => true }
@@ -304,32 +304,32 @@ tr.quest(:OS_UNOWN_MURALS, {
   :steps => { :ask => "Find the missing Unown letter in the Ossuary of Dunes.",
               :read => "Read the corrected inscription." },
   :reward => { :items => [[:TM28, 1]] },
-  :touches => "Lore (Prismfall, Legend Plate seed)",
+  :touches => "Lore: the seventeen Plates were LENT (PROPOSAL 1), and somebody took the word off the wall. The blank stone is the Pilgrim Pass's eighteenth shrine",
   :scenes => {
     :offer => [
       [:NASRIN_VAEL, :neutral, "Every schoolchild in Ossaria recites the same stone line. Except the grammar on our oldest frieze doesn't scan."],
-      [:NASRIN_VAEL, :neutral, "It reads 'EIGHTEE_ SHARDS HELD THE SKY - _I_ETEE_ FELL.' One Unown glyph has flaked out of every gap. The same one."],
+      [:NASRIN_VAEL, :neutral, "It reads 'SEVE_TEE_ WERE LE_T - _O_E CAME BACK.' One Unown glyph has flaked out of every gap. The same one."],
       [:NASRIN_VAEL, :happy, "Find the glyph that fits the stone, and let's hear what the desert actually wrote."],
       { :accept => true },
       { :run => :resolve }
     ],
     :resolve => [
-      { :choice => [:NASRIN_VAEL, :neutral, "Which single Unown letter completes 'EIGHTEE_ SHARDS HELD THE SKY - _I_ETEE_ FELL'?"], :cancel => 3, :options => [
-        ["Unown N: 'EIGHTEEN SHARDS HELD THE SKY - NINETEEN FELL.'", [
+      { :choice => [:NASRIN_VAEL, :neutral, "Which single Unown letter completes 'SEVE_TEE_ WERE LE_T - _O_E CAME BACK'?"], :cancel => 3, :options => [
+        ["Unown N: 'SEVENTEEN WERE LENT - NONE CAME BACK.'", [
           { :step => :read },
           { :se => "Anim/HealBell" },
           { :map => "The Unown-N rubbing slots into the frieze. Blue light and loose golden sand ripple along the whole wall, uncovering a second line." },
-          [:NASRIN_VAEL, :shocked, "...Wait. Read the last clause again. Not eighteen."],
-          [:NASRIN_VAEL, :shocked, "'Nineteen fell. Eighteen were counted; the nineteenth walked.'"],
-          [:NASRIN_VAEL, :sad, "Warden Sahar's tablets stop at eighteen. Whoever chiselled this over wanted the nineteenth forgotten."],
-          [:NASRIN_VAEL, :neutral, "Keep this TM. And keep your eyes open if you ever meet something the Plates won't name."],
+          [:NASRIN_VAEL, :shocked, "...Lent. It says LENT."],
+          [:NASRIN_VAEL, :shocked, "'Seventeen were lent. None came back. One stone was left bare, so that somebody would ask why.'"],
+          [:NASRIN_VAEL, :sad, "Every schoolbook in Ossaria says the Plates were given to us. Somebody took one letter off this wall, and it's been a gift for three hundred years."],
+          [:NASRIN_VAEL, :neutral, "Keep this TM. And if you ever find a shrine with nothing in it, stop and look at it for a minute."],
           { :complete => true }
         ]],
         ["Unown S.", [
-          [:NASRIN_VAEL, :neutral, "'EIGHTEES' doesn't scan in Old Ossarian. Look closely at the number after seventeen!"]
+          [:NASRIN_VAEL, :neutral, "'SEVESTEES' doesn't scan in Old Ossarian. Look closely at the number after sixteen!"]
         ]],
         ["Unown R.", [
-          [:NASRIN_VAEL, :neutral, "Almost. Sound out 'EIGHTEE_' and '_I_ETEE_' aloud!"]
+          [:NASRIN_VAEL, :neutral, "Almost. Sound out 'SEVE_TEE_' and '_O_E' aloud!"]
         ]],
         ["Let me study the frieze a moment.", [
           [:NASRIN_VAEL, :neutral, "Take your time. It's waited a millennium."]]
@@ -337,7 +337,7 @@ tr.quest(:OS_UNOWN_MURALS, {
       ] }
     ],
     :after => [
-      [:NASRIN_VAEL, :neutral, "'The nineteenth walked.' I still catch myself staring at that restored N when the gallery closes."]
+      [:NASRIN_VAEL, :neutral, "'Lent.' Four letters. I still catch myself staring at that N when the gallery closes."]
     ]
   }
 })
@@ -348,7 +348,7 @@ tr.quest(:OS_UNOWN_MURALS, {
 tr.quest(:OS_UNDERSANDS, {
   :trial => :OSSARIA, :title => "Where the Well Went", :giver => "Sahar's foreman", :map => 783,
   :where => "the Duneholt Undersands", :rank => 4, :points => 4, :rec_level => 62, :chapter => 14,
-  :unlock => "badges >= 12 && switch(137)", :board => true, :tags => [:dungeon, :escort],
+  :unlock => "badges >= 13", :board => true, :tags => [:dungeon, :escort],
   :summary => "Duneholt's well is dry. The diggers think the water went down. They want someone to follow it.",
   :steps => { :ask => "Escort the dig crew into the Undersands.",
               :spring => "Find where the water went." },
@@ -574,7 +574,7 @@ tr.quest(:AN_ECHO_HALL, {
           { :se => "Anim/HealBell" },
           [:SAFFI_IVARNE, :happy, "It chimed! That's one."]
         ]],
-        ["\"Why does Valen wear one grey glove?\"", [
+        ["\"Why does Ilsa read standing up?\"", [
           [:SAFFI_IVARNE, :sad, "The glass frosted over. Wrong question. From the first answer, please."],
           { :end => true }
         ]],
@@ -583,14 +583,14 @@ tr.quest(:AN_ECHO_HALL, {
           { :end => true }
         ]]
       ] },
-      [:SPECULUM_ECHO, :neutral, "'...Not because he was cruel. Because the Crown cracks faster whenever two people love the wearer.'"],
+      [:SPECULUM_ECHO, :neutral, "'...Not because they'd forgotten. Because giving it back would have meant saying it was never theirs.'"],
       { :choice => [:SAFFI_IVARNE, :neutral, "And that one?"], :cancel => 3, :options => [
-        ["\"Why did Valen push his own daughter away?\"", [
+        ["\"Why didn't the old rulers return the Jewel?\"", [
           { :se => "Anim/HealBell" },
           [:SAFFI_IVARNE, :happy, "Two. The glass is warming."]
         ]],
-        ["\"Why does Voss want the Lattice?\"", [
-          [:SAFFI_IVARNE, :neutral, "Wrong man. Look closer to the throne. From the first answer, please."],
+        ["\"Why was the Jewel lent to them at all?\"", [
+          [:SAFFI_IVARNE, :neutral, "Right Jewel, wrong end of the story. From the first answer, please."],
           { :end => true }
         ]],
         ["\"Why does Sigrun fight with her father?\"", [
@@ -606,8 +606,8 @@ tr.quest(:AN_ECHO_HALL, {
       { :choice => [:SAFFI_IVARNE, :neutral, "Last one."], :cancel => 2, :options => [
         ["\"Why doesn't the Speculum show my reflection?\"", [
           { :se => "Anim/HealBell" },
-          { :map => "The mirror flashes warm silver, and for one heartbeat shows a quiet silhouette holding eighteen stars." },
-          [:SAFFI_IVARNE, :shocked, "Did you see that? Someone holding eighteen stars. Not you. Not me."],
+          { :map => "The mirror flashes warm silver, and for one heartbeat shows a quiet silhouette with one hand held out, empty." },
+          [:SAFFI_IVARNE, :shocked, "Did you see that? Somebody holding their hand out. Not you. Not me."],
           [:SAFFI_IVARNE, :neutral, "...And it's stopped answering early. Just plain glass again."],
           [:SAFFI_IVARNE, :sad, "Whatever was leaning on the other side of the pane, I think it only wanted to know someone was listening."],
           [:SAFFI_IVARNE, :happy, "Take this TM. And if you see Provost Ilsa on the Athenaeum steps, maybe don't tell her the mirrors talk."],
@@ -677,7 +677,7 @@ tr.quest(:AN_SHADOWS_UP, {
 tr.quest(:AN_BEHIND_THE_GLASS, {
   :trial => :ANTUMBRA, :title => "Behind the Glass", :giver => "Archseer Dask's reflection", :map => 347,
   :where => "the Palace of Glass, Lucent", :rank => 5, :points => 5, :rec_level => 70, :chapter => 15,
-  :unlock => "badges >= 14 && switch(143)", :board => true, :tags => [:final_trial, :spiritual],
+  :unlock => "badges >= 14", :board => true, :tags => [:final_trial, :spiritual],
   :summary => "Antumbra's last rite: spend one night as your own reflection.",
   :steps => { :ask => "Step through the Archseer's mirror.",
               :night => "Live one night on the wrong side of the glass." },
@@ -696,7 +696,7 @@ tr.quest(:AN_BEHIND_THE_GLASS, {
           { :step => :night },
           { :se => "Anim/HealBell" },
           "Everything turns left-handed. Cool silver light hums around you as your own double leans casually against the other side of the glass, watching you.",
-          [:SELF_MIRROR, :neutral, "Finally my turn to talk. Eighteen Locks, a broken ferry, half a continent yelling at you — and you still check every trash can for spare berries."],
+          [:SELF_MIRROR, :neutral, "Finally my turn to talk. Fourteen badges, one damp ferry, half a continent shouting at you, and you still check every bin for spare berries."],
           [:SELF_MIRROR, :sad, "Tell me honestly, while nobody else can hear through the glass: when we reach Crownhaven, are we doing this for Velmora... or because we're scared of what happens if we stop?"],
           { :choice => "Answer your own reflection.", :cancel => 1, :options => [
             ["\"Both. Being scared doesn't mean we let them break the world.\"", [
@@ -711,7 +711,7 @@ tr.quest(:AN_BEHIND_THE_GLASS, {
             ]]
           ] },
           "Dawn turns the silver pane warm gold. Your reflection presses its right palm to your left, and you step cleanly back into the Palace of Glass.",
-          [:DASK_MIRROR, :happy, "Most travellers flinch from their own eyes before midnight. You stayed until morning. Take this Ability Patch — Sovereign Witness of Antumbra."],
+          [:DASK_MIRROR, :happy, "Most travellers flinch from their own eyes before midnight. You stayed until morning. Take this Ability Patch, Witness of Antumbra."],
           { :complete => true }
         ]],
         ["Not tonight.", [
@@ -842,35 +842,35 @@ tr.quest(:CR_EIGHTEEN_SHRINES, {
 #===============================================================================
 tr.quest(:CR_LOST_PROPERTY, {
   :trial => :CROWNHAVEN, :title => "Lost Property", :giver => "the lost-property clerk", :map => 499,
-  :where => "the Court of Eight Pavilions", :rank => 1, :points => 2, :rec_level => 88, :chapter => 20,
-  :unlock => "switch(155)", :board => true, :tags => [:comedy],
+  :where => "the Court of Eight Pavilions", :rank => 1, :points => 2, :rec_level => 88, :chapter => 19,
+  :unlock => "badges >= 18 && choice(:ch12_ruin_ponr) != :ruin", :board => true, :tags => [:comedy],
   :summary => "The Festival lost-property tent has one item. Every day. It's an eel receipt.",
   :steps => { :ask => "Find out whose eel receipt keeps turning up.",
               :return => "Return it." },
-  :reward => { :items => [[:RARECANDY, 2]], :effects => "KESTREL+1" },
-  :touches => "Kestrel bond (+1); Ebbmouth's 'THE BOY (4 EELS, DAILY)'",
+  :reward => { :items => [[:RARECANDY, 2]] },
+  :touches => "Roman never lies (PROPOSAL 3A). It has never been this inconvenient (2026-12-24; it was Kestrel, of the old story)",
   :scenes => {
     :offer => [
-      [:LOST_CLERK, :sad, "Every single morning of the Festival, somebody sweeps up the exact same folded paper slip outside the arena gate: 'EBBMOUTH PIER — THE BOY (4 EELS, DAILY)'."],
-      [:LOST_CLERK, :neutral, "It's faded from sixteen weeks in someone's coat pocket. Any idea who keeps dropping it?"],
+      [:LOST_CLERK, :sad, "Every single morning of the Festival, somebody sweeps up the exact same folded paper slip outside the arena gate: 'EBBMOUTH PIER. FOUR EELS, DAILY. ON THE SLATE.'"],
+      [:LOST_CLERK, :neutral, "It's gone soft from months in someone's coat pocket. Any idea who keeps dropping it?"],
       { :accept => true },
       { :run => :resolve }
     ],
     :resolve => [
       { :step => :return },
-      [:KESTREL, :angry, "What? No, that's NOT mine! Why on earth would I carry a greasy Ebbmouth eel stub all the way to Crownhaven?!"],
-      { :choice => "Kestrel is furiously pretending he's never seen the receipt.", :cancel => 1, :options => [
-        ["Point quietly to the Ebbmouth date stamped on the corner — the day you shared lunch on the pier.", [
-          [:KESTREL, :shocked, "...Oh. Shut up."],
-          "His glare softens half an inch. He reaches out, takes the battered paper slip very carefully between two fingers, and tucks it back into his inside breast pocket.",
-          [:KESTREL, :sad, "...They were good eels, okay? Don't tell Juno."],
+      [:ROMAN, :annoyed, "What do you want? I've got a match."],
+      { :choice => "The slip fits the fold in Roman's breast pocket exactly.", :cancel => 1, :options => [
+        ["Ask him, very simply, if it's his.", [
+          [:ROMAN, :deadpan, "..."],
+          [:ROMAN, :deadpan, "It's a receipt."],
+          [:ROMAN, :annoyed, "...Yes. It's mine. I had eels in Ebbmouth. Every day for a week. They were extremely good eels, and I'd do it again."],
+          [:ROMAN, :blush, "I intend to go back and pay the slate. Give me that. And if Reid ever hears about this, I'll know who it was."],
           [:LOST_CLERK, :happy, "Mystery solved at last! Take these two Rare Candies from the unclaimed bin!"],
           { :complete => true }
         ]],
-        ["Tease him: 'Four eels a day is impressive.'", [
-          [:KESTREL, :angry, "Give me that!"],
-          "He snatches the receipt — then folds it with suspiciously gentle care before tucking it safely inside his coat.",
-          [:KESTREL, :neutral, "...Thanks for bringing it back."],
+        ["Tell him four eels a day is impressive.", [
+          [:ROMAN, :surprised, "...It was five on the Sunday."],
+          [:ROMAN, :annoyed, "I didn't have to tell you that. Why did I tell you that? Give it here."],
           [:LOST_CLERK, :happy, "Glad it found its owner! Take these two Rare Candies!"],
           { :complete => true }
         ]]
@@ -887,8 +887,8 @@ tr.quest(:CR_LOST_PROPERTY, {
 #===============================================================================
 tr.quest(:CR_DELEGATION_DISPUTE, {
   :trial => :CROWNHAVEN, :title => "The Pavilion Line", :giver => "Clerk-Superior Amadeus Fenwright", :map => 499,
-  :where => "the Court of Eight Pavilions", :rank => 2, :points => 3, :rec_level => 88, :chapter => 20,
-  :unlock => "switch(155)", :board => true, :tags => [:politics, :comedy],
+  :where => "the Court of Eight Pavilions", :rank => 2, :points => 3, :rec_level => 88, :chapter => 19,
+  :unlock => "badges >= 18 && choice(:ch12_ruin_ponr) != :ruin", :board => true, :tags => [:politics, :comedy],
   :summary => "Ashkaar's pavilion is four inches over the line into Isenmar's. Neither delegation will speak to the other. Both will speak to you.",
   :steps => { :ask => "Carry messages between the Ashkaar and Isenmar pavilions.",
               :settle => "Settle the four inches." },
@@ -931,8 +931,8 @@ tr.quest(:CR_DELEGATION_DISPUTE, {
 #===============================================================================
 tr.quest(:CR_MASQUE_INVITES, {
   :trial => :CROWNHAVEN, :title => "Invitations to the Masque", :giver => "the Basilica steward", :map => 483,
-  :where => "the Basilica Close", :rank => 2, :points => 3, :rec_level => 88, :chapter => 20,
-  :unlock => "switch(156)", :board => true, :tags => [:delivery, :social],
+  :where => "the Basilica Close", :rank => 2, :points => 3, :rec_level => 88, :chapter => 19,
+  :unlock => "badges >= 18 && choice(:ch12_ruin_ponr) != :ruin", :board => true, :tags => [:delivery, :social],
   :summary => "Deliver eight invitations to the Night of Masques. One recipient doesn't exist. One is dead. One is you.",
   :steps => { :ask => "Deliver the eight Masque invitations around Crownhaven.",
               :last => "The last invitation has your name on it." },
@@ -948,10 +948,10 @@ tr.quest(:CR_MASQUE_INVITES, {
       { :choice => [:BASILICA_STEW, :neutral, "Ready to deliver the eight Masque invitations across the delegations?"], :cancel => 1, :options => [
         ["Deliver the envelopes round the Basilica Close.", [
           { :step => :last },
-          "Five envelopes land cleanly in the hands of smiling Wardens and envoys. Envelope Six is addressed to 'The Envoy of the Nineteenth Kingdom' — an empty marble plinth.",
-          "Envelope Seven bears a faded silver name: 'MORWEN VANE'. Kestrel stops dead beside the colonnade as he sees it in your hand.",
-          [:KESTREL, :sad, "...They still print one for her every year, out of habit. Leave it by the Basilica candles. She'd laugh at the gold ink."],
-          "Only Envelope Eight remains — heavy wax seal, your own name penned in Valen Corrigan's steady hand.",
+          "Five envelopes land cleanly in the hands of smiling Wardens and envoys. Envelope Six is addressed to 'The Keeper of the Eighteenth Plate'. There isn't one. There's an empty marble plinth, and a very old habit.",
+          "Envelope Seven bears a faded silver name: 'MORWEN VANE'. Warden Ysolde stops dead beside the colonnade when she sees it in your hand.",
+          [:YSOLDE, :sad, "...They still print one for her every year, out of habit. She taught me everything I know. Leave it by the Basilica candles. She'd laugh at the gold ink."],
+          "Only Envelope Eight remains: heavy wax seal, and your own name, spelled right for once.",
           [:BASILICA_STEW, :happy, "All eight accounted for — and we'll see you beneath the lanterns tonight. Take these two Rare Candies with the Basilica's thanks."],
           { :complete => true }
         ]],
@@ -967,50 +967,50 @@ tr.quest(:CR_MASQUE_INVITES, {
 })
 
 #===============================================================================
-# 40. The Chancellor's Other Ledger (Ch20, Accord Palace, 486)
+# 40. The Treasurer's Other Ledger (Ch20, Accord Palace, 486)
 #===============================================================================
 tr.quest(:CR_HOLLIS_LEDGER, {
-  :trial => :CROWNHAVEN, :title => "The Chancellor's Other Ledger", :giver => "an anonymous petition", :map => 486,
-  :where => "the Accord Palace", :rank => 3, :points => 4, :rec_level => 90, :chapter => 20,
-  :unlock => "switch(155)", :board => true, :tags => [:mystery, :stealth, :politics],
-  :summary => "An unsigned petition, sealed with all eighteen kingdom seals: Chancellor Hollis keeps a second ledger.",
-  :steps => { :ask => "Find the Chancellor's second ledger in the Accord Palace.",
+  :trial => :CROWNHAVEN, :title => "The Treasurer's Other Ledger", :giver => "an anonymous petition", :map => 486,
+  :where => "the Accord Palace", :rank => 3, :points => 4, :rec_level => 90, :chapter => 19,
+  :unlock => "badges >= 18 && choice(:ch12_ruin_ponr) != :ruin", :board => true, :tags => [:mystery, :stealth, :politics],
+  :summary => "An unsigned petition, sealed with all eighteen kingdom seals: Treasurer Stoke keeps a second ledger.",
+  :steps => { :ask => "Find the Treasurer's second ledger in the Accord Palace.",
               :choose => "Who gets the ledger?" },
   :reward => { :money => 12000 },
-  :touches => "Hollis's arrest in the epilogue; ACCORD / MERIDIAN standing",
+  :touches => "ACCORD / MERIDIAN standing (2026-12-24: he was Chancellor Hollis; Commander Hollis of the Mandate is somebody else)",
   :scenes => {
     :offer => [
-      "An unsigned parchment rests on the petition desk, stamped carefully with all eighteen kingdom wax seals: 'Chancellor Hollis keeps a second, private ledger behind the blue tapestry in his reception study.'",
+      "An unsigned parchment rests on the petition desk, stamped carefully with all eighteen kingdom wax seals: 'Treasurer Stoke keeps a second, private ledger behind the blue tapestry in his reception study.'",
       [:FENWRIGHT, :sad, "...Ah. You found my unsigned petition. I've left one on that desk every Festival for thirty years waiting for someone brave enough to pick it up."],
       { :accept => true },
       { :run => :resolve }
     ],
     :resolve => [
       { :step => :choose },
-      "While the palace string quartet plays loud in the ballroom, you slip behind the blue velvet tapestry and pull a bound black account book from Hollis's hidden wall-safe — listing decades of kickbacks, rigged grain levies, and silent Meridian payoffs.",
-      { :choice => "You hold Chancellor Hollis's secret second ledger. Who gets it?", :cancel => 3, :options => [
+      "While the palace string quartet plays loud in the ballroom, you slip behind the blue velvet tapestry and pull a bound black account book from Stoke's hidden wall-safe — listing decades of kickbacks, rigged grain levies, and silent Meridian payoffs.",
+      { :choice => "You hold Treasurer Stoke's second ledger. Who gets it?", :cancel => 3, :options => [
         ["Hand it straight to the Accord Council and Clerk-Superior Fenwright! (Accord+2, Harmony+1)", [
           { :effects => "ACCORD+2 RES+1" },
           [:FENWRIGHT, :happy, "Thirty years of waiting — and tonight the handcuffs click! The Crown Treasury awards a $12,000 whistleblower bounty, every copper earned!"],
           { :complete => true }
         ]],
-        ["Publish copies straight to Lantern Hollow's street printers! (Hollow+2)", [
+        ["Publish copies straight to Crownhaven's street printers!", [
           { :effects => "HOLLOW+2" },
-          [:FENWRIGHT, :shocked, "Every baker and docker in Crownhaven is reading Hollis's figures over breakfast! Bold — very bold! Here is your $12,000 stipend."],
+          [:FENWRIGHT, :shocked, "Every baker and docker in Crownhaven is reading Stoke's figures over breakfast! Bold — very bold! Here is your $12,000 stipend."],
           { :complete => true }
         ]],
         ["Turn it quietly over to Meridian's compliance desk as leverage. (Meridian+2)", [
           { :effects => "MERIDIAN+2" },
-          [:FENWRIGHT, :sad, "Meridian will bury the pages that name them — though Hollis is still finished. Here's your $12,000 fee."],
+          [:FENWRIGHT, :sad, "Meridian will bury the pages that name them — though Stoke is still finished. Here's your $12,000 fee."],
           { :complete => true }
         ]],
         ["Hide the ledger in your bag for a moment.", [
-          [:FENWRIGHT, :sad, "Don't sit on it long — Hollis checks that wall-safe every midnight."]]
+          [:FENWRIGHT, :sad, "Don't sit on it long — Stoke checks that wall-safe every midnight."]]
         ]
       ] }
     ],
     :after => [
-      [:FENWRIGHT, :happy, "Chancellor Hollis's desk is already being cleared out. Thirty years worth the wait!"]
+      [:FENWRIGHT, :happy, "Treasurer Stoke's desk is already being cleared out. Thirty years worth the wait!"]
     ]
   }
 })
@@ -1019,39 +1019,39 @@ tr.quest(:CR_HOLLIS_LEDGER, {
 # 41. An Old Man's Errand (Ch20, Memorial Garden, 489)
 #===============================================================================
 tr.quest(:CR_VALENS_ERRAND, {
-  :trial => :CROWNHAVEN, :title => "An Old Man's Errand", :giver => "Valen Corrigan", :map => 489,
-  :where => "the Memorial Garden", :rank => 3, :points => 4, :rec_level => 90, :chapter => 20,
-  :unlock => "switch(158)", :board => true, :tags => [:bond, :kindness],
-  :summary => "Valen asks you, not as Sovereign, to fetch something from the Memorial Garden that he can't bend down to pick up any more.",
-  :steps => { :ask => "Find the stone Valen means in the Memorial Garden.",
+  :trial => :CROWNHAVEN, :title => "An Old Man's Errand", :giver => "the old gardener", :map => 489,
+  :where => "the Memorial Garden", :rank => 3, :points => 4, :rec_level => 90, :chapter => 19,
+  :unlock => "badges >= 18 && choice(:ch12_ruin_ponr) != :ruin", :board => true, :tags => [:kindness],
+  :summary => "The Memorial Garden's old gardener would like something fetched that he can't bend down to pick up any more.",
+  :steps => { :ask => "Find the stone the gardener means in the Memorial Garden.",
               :give => "Bring it to him." },
-  :reward => { :items => [[:PPMAX, 1]], :effects => "VALEN+2" },
-  :touches => "Valen bond (+2) before the Final",
+  :reward => { :items => [[:PPMAX, 1]], :effects => "RES+1" },
+  :touches => "The Glassfall, from somebody who was only there for the hedges (2026-12-24; it was Sovereign Valen, who is dead in this story)",
   :scenes => {
     :offer => [
-      [:VALEN_SQ, :sad, "Not as Sovereign, child — just as an old man whose knees stopped cooperating three winters ago."],
-      [:VALEN_SQ, :neutral, "Down beside the third willow in the Memorial Garden sits a small flat river-stone from AF 290. Would you pick it up and bring it to my bench?"],
+      [:OLD_GARDENER, :neutral, "You've got good knees. I had good knees. They stopped cooperating three winters ago."],
+      [:OLD_GARDENER, :neutral, "Down by the third willow there's a small flat river-stone. AF 290, it says, if the moss hasn't had it. Would you pick it up and bring it to my bench?"],
       { :accept => true },
       { :run => :resolve }
     ],
     :resolve => [
-      { :choice => [:VALEN_SQ, :neutral, "Step down to the third willow beside the quiet pool?"], :cancel => 1, :options => [
-        ["Pick up the weathered AF 290 river-stone and bring it to Valen.", [
+      { :choice => [:OLD_GARDENER, :neutral, "Third willow, by the pool. Not the second one. The second one's Mrs Aldous."], :cancel => 1, :options => [
+        ["Fetch the river-stone from the third willow.", [
           { :step => :give },
           { :se => "Anim/HealBell" },
-          "You brush dry willow leaves off the smooth slate marker. Carved shallowly along its rim in silver-filled script is the date 'AF 290' — and your own mother's name.",
-          "You walk back without asking a single question and lay the warm stone gently into Valen Corrigan's palms.",
-          [:VALEN_SQ, :sad, "...Thank you. Truly... thank you."],
-          "He doesn't explain. He closes his weathered fingers around the stone, watches the garden pool a long quiet moment, and presses a PP Max into your sleeve.",
+          "It's a slate, no bigger than a hand. Somebody has cut a date into it, and a name, and then a pair of garden shears, quite badly.",
+          [:OLD_GARDENER, :sad, "...There. Thank you. I cut that. I'm better with hedges."],
+          [:OLD_GARDENER, :neutral, "We'd done the roses for the last day. She went up to the front to see if you could see them from the good places. I said I'd mind the barrow."],
+          [:OLD_GARDENER, :neutral, "They keep it lovely, the forty in there. Marble, all their names. She's on it, spelled right. But she'd have wanted one with shears."],
           { :complete => true }
         ]],
         ["Give me a minute.", [
-          [:VALEN_SQ, :neutral, "I'll stay right here on this bench."]]
+          [:OLD_GARDENER, :neutral, "I'm not going anywhere. That's rather the trouble."]]
         ]
       ] }
     ],
     :after => [
-      [:VALEN_SQ, :happy, "Thank you again for my errand, child. Whatever happens on the Arena tomorrow, remember who walked beside you."]
+      [:OLD_GARDENER, :neutral, "If you're ever up there yourself, in front of everybody, have a look at the roses for me. I never did find out if you could see them."]
     ]
   }
 })
