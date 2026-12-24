@@ -54,8 +54,8 @@ events:
     commands:
     - {script: "pbMessage(_INTL(\"CHARTER OF THE SEVEN-KINGDOM ACCORD (AF 0) — Inscribed in Aurelian gold:\"))\npbMessage(_INTL(\"\\\"Under the Peace of Plates, no\
         \ kingdom shall raise steel within Crownhaven during the seven days of the Festival. All delegations walk equal beneath the Sovereign's roof.\\\"\"))\nif\
-        \ $game_switches[160]\n  pbMessage(_INTL(\"A fresh bronze amendment is bolted neatly below: \\\"Eighth signatory added, Fallmorn AF 301: the Free Commonwealth\
-        \ of Nadir.\\\"\"))\nend"}
+        \ $game_switches[160]\n  pbMessage(_INTL(\"A fresh bronze amendment is bolted neatly below: \\\"All seven signatories confirmed, AF 301. No seat above another.\\\
+        \"\"))\nend"}
 - type: event
   name: Honor Guard West
   at: [4, 11]

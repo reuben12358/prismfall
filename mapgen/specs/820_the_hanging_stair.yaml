@@ -157,7 +157,7 @@ events:
   dir: up
   sight: 3
   trainer: [BLACKBELT, Baz, 81]
-  intro: Hold it! Half these bolts are rattling loose from the Fault — let's test your balance before you go lower!
+  intro: Hold it! Half these bolts are rattling loose from the tremors — let's test your balance before you go lower!
   after: Solid stance. Keep left at the mid-landing if you need Midstair's Pokémon Center!
   field: SCRAPYARD
 - type: trainer
@@ -178,7 +178,7 @@ events:
   sight: 3
   trainer: [POKEMONRANGER_F, Ivy, 81]
   intro: Out of the way — I'm running bandages down to Underveil! Prove you're not Directorate first!
-  after: Good — you're with the ferry kid, aren't you? Hurry down through the Drownings. Mother Gutter's holding the stair.
+  after: Good, you're not. Hurry down through the Drownings. Nyx's people are holding the stair.
   field: SCRAPYARD
 - type: event
   name: Refugee Mother

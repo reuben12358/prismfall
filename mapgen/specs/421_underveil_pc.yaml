@@ -2269,8 +2269,8 @@ events:
   - graphic: {sprite: NPC 28, dir: up}
     trigger: action
     move: fixed
-    commands: ['Lantern Runner: Half of Underveil is built straight onto the upper spires of drowned Aurelia. When the Fault drained the Sump last night, the old
-        gold showed through the mud.']
+    commands: ['Lantern Runner: Half of Underveil is built straight onto the upper spires of drowned Aurelia. When the tremors drained the Sump, the old gold showed
+        through the mud.']
 - type: event
   name: Whisper Courier
   at: [21, 9]

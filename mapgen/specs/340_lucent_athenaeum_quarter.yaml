@@ -264,7 +264,7 @@ events:
   name: Fellows Tower Plaque
   at: [41, 11]
   post: false
-  text: UPPER LECTORS' TOWER — Closed during the Accord Tribunal.
+  text: UPPER LECTORS' TOWER — Closed to visitors.
 - type: event
   name: Gate Scholar
   at: [5, 25]
@@ -325,7 +325,8 @@ events:
         \ fragments into The Shattered Sky?\"))\n      pbFadeOutIn do\n        $game_temp.player_new_map_id = 748\n        $game_temp.player_new_x = 18\n        $game_temp.player_new_y\
         \ = 33\n        $game_temp.player_new_direction = 8\n        $scene.transfer_player\n      end\n    end\n  else\n    pbMessage(_INTL(\"Observatory Apprentice:\
         \ Synod surveyors are still rigging ropes up to the floating fragments of the Shattered Sky.\"))\n  end\nelse\n  pbMessage(_INTL(\"Observatory Apprentice:\
-        \ Follow the east avenue into the Tribunal Ward if you want to see the Glass Court Rotunda — Wardens' carriages have been rolling in all morning!\"))\nend"}
+        \ Follow the east avenue into the Tribunal Ward if you want to see the Glass Court Rotunda — it's the only building in Lucent that looks the same either way\
+        \ up!\"))\nend"}
 - type: event
   name: Plaza Espeon
   at: [15, 22]

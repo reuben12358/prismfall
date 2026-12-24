@@ -173,12 +173,12 @@ events:
   name: Mural I — The Gilded King
   at: [9, 18]
   post: false
-  text: 'MURAL I: A king in gold on a throne under a sun, one hand raised as if weighing the sky itself. Below him, white domes and a harbour. His face has been scratched
-    out with a chisel — all but the corner of a smile they missed. (Sahar''s note: ''He isn''t praying. He''s giving the sun an order.'')'
+  text: 'MURAL I: A king in gold on a throne under a sun, one hand held out, palm up, as if somebody had promised him something. Below him, white domes and a harbour.
+    His face has been scratched out with a chisel — all but the corner of a smile they missed. (Sahar''s note: ''He isn''t praying. He''s giving the sun an order.'')'
   pages:
   - commands:
-    - 'A king in gold, on a throne under a sun, one hand raised as if weighing the sky itself. Below him, his city: towers and domes and a harbour full of ships.
-      His face has been scratched out, very carefully, by someone with a chisel and a lot of time: all but the corner of a smile they missed.'
+    - 'A king in gold, on a throne under a sun, one hand held out, palm up, as if somebody had promised him something. Below him, his city: towers and domes and a
+      harbour full of ships. His face has been scratched out, very carefully, by someone with a chisel and a lot of time: all but the corner of a smile they missed.'
     - if: $game_variables[126] == 6
       then:
       - '\pf[SAHAR,neutral,,Sahar (companion)]Sahar: A golden king. There''s only one golden king in the old songs.'
@@ -227,12 +227,12 @@ events:
   name: Mural II — Year of Two Weathers
   at: [17, 16]
   post: false
-  text: 'MURAL II: Two titans tearing at the land — one red rising out of the earth with fire in its back, one blue rising out of the sea with the tide in its arms.
-    Between them, tiny armies hold golden chains along what is now Ossaria''s western Dry Tide.'
+  text: 'MURAL II: Bare rock, and a wheel of light coming down over it. The king is on his knees, very small. Something bright is being put into his hands. Behind
+    him people are already planting things.'
   pages:
   - commands:
-    - 'Two titans tearing at the land: one red, rising out of the earth with fire in its back; one blue, rising out of the sea with the tide in its arms. Between
-      them, the king''s armies, very small, holding chains.'
+    - Bare rock, and a wheel of light coming down over it. The king is on his knees, very small. Something bright is being put into his hands. Behind him people are
+      already planting things.
     - if: $game_variables[126] == 6
       then:
       - 'Sahar: The Year of Two Weathers.'
@@ -287,12 +287,12 @@ events:
   name: Mural III — The Eighteen-Lit Beast
   at: [34, 18]
   post: false
-  text: 'MURAL III: A great beast ringed by eighteen coloured lights, bound in a chain of eighteen golden locks held by the tiny figure of the golden king. Unown
-    letters shift across the frame — spelling a warning someone tried to bury.'
+  text: 'MURAL III: Green hills, orchards, boats. The wheel of light has come back, and it is waiting. The king is on his throne with the bright thing in his lap,
+    and he is looking the other way. Unown letters shift across the frame — spelling a warning someone tried to bury.'
   pages:
   - commands:
-    - 'A great beast with a ring of eighteen lights round its body, radiant, enormous, and round it a chain: eighteen golden locks, one on each light. The king''s
-      tiny figure holds the end of the chain.'
+    - Green hills, orchards, boats. The wheel of light has come back, and it is waiting. The king is on his throne with the bright thing in his lap, and he is looking
+      the other way.
     - if: $game_variables[126] == 6
       then:
       - '\pf[SAHAR,shocked,dots,Sahar (companion)]Sahar: ...Eighteen locks. One for each.'
@@ -339,12 +339,12 @@ events:
   name: Mural IV — The Falling Lights
   at: [18, 6]
   post: false
-  text: 'MURAL IV: The great beast breaking apart — eighteen lights falling out of it like coloured rain while the golden city tips towers-first into the sea. Three
-    hundred years later, Zenith was built on its roof.'
+  text: 'MURAL IV: The bright thing breaking under a hammer. Seventeen pieces, each one a different colour, and seventeen riders waiting for them, while the golden
+    city tips towers-first into the sea. Three hundred years later, Zenith was built on its roof.'
   pages:
   - commands:
-    - The beast breaking apart. The eighteen lights falling out of it like rain, each one a different colour. Under them, the golden city tipping into the sea, towers
-      first.
+    - The bright thing breaking under a hammer. Seventeen pieces, each one a different colour, and seventeen riders waiting for them. Under it all, the golden city
+      tipping into the sea, towers first.
     - if: $game_variables[126] == 6
       then:
       - '\pf[SAHAR,sad,,Sahar (companion)]Sahar: And the lights fell. Eighteen of them. Onto all of us.'

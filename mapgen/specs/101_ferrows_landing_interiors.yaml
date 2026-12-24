@@ -5359,32 +5359,23 @@ tileset: 34
 raw: data/raw/107.npy
 events:
 - type: exit
-  at:
-  - 8
-  - 12
+  at: [8, 12]
   link: FL_DOCK
 - type: event
   name: Dockmaster
   pages:
-  - commands:
-    - 'Dockmaster: Thirty ferries a month, then one, then none. I''m the Dockmaster of a dock that''s master of nothing.'
+  - commands: ['Dockmaster: Thirty ferries a month, then one, then none. I''m the Dockmaster of a dock that''s master of nothing.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 12
-      dir: down
-  at:
-  - 5
-  - 7
+    graphic: {sprite: NPC 12, dir: down}
+  at: [5, 7]
 - type: sign
   name: Dockmaster's ledger
   post: false
-  text: '"AF 290, night crossing, unscheduled. Capt. Morrow. Two passengers, one a child. Fare: paid in kind."
+  text: '"AF 299, night crossing, unscheduled. Capt. Morrow. Six crates, no names on them. Fare: paid in full, in advance."
 
     The entry has been crossed out twice. You can still read it.'
-  at:
-  - 7
-  - 5
+  at: [7, 5]
 ---
 id: 108
 name: Quarantine Customs Hall
@@ -5405,23 +5396,17 @@ tileset: 34
 raw: data/raw/108.npy
 events:
 - type: exit
-  at:
-  - 12
-  - 15
+  at: [12, 15]
   link: FL_CUSTOMS
 - type: npc
   name: Customs officer
-  at:
-  - 6
-  - 7
+  at: [6, 7]
   sprite: trainer_SAILOR
   dir: down
-  text: Meridian Concord customs. Hold still for the Imprint scan... that's odd.
+  text: Festival traffic only this week. Anything to declare? No. Nobody ever has.
 - type: npc
   name: Meridian tech
-  at:
-  - 15
-  - 7
+  at: [15, 7]
   sprite: trainer_SCIENTIST
   dir: down
-  text: The scanner's calibrated. If it says NULL, you are NULL.
+  text: I read tides for the Directorate. You'd be surprised how little a tide wants to be read.

@@ -307,7 +307,7 @@ events:
   post: false
   text: 'DARKGLASS MINE HEADFRAME.
 
-    Directorate seal: CLOSED BY MANDATE. (A warm Lantern Hollow lantern hangs defiantly on the nail.)'
+    Directorate seal: CLOSED BY MANDATE. (Somebody has hung a lit lantern on the nail, right over the word CLOSED.)'
 - type: sign
   name: SE Stonesleep Rim Sign
   at: [74, 53]

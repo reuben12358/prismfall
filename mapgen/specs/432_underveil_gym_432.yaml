@@ -241,7 +241,7 @@ events:
   dir: right
   sprite: trainer_COOLTRAINER_F
   trainer: [COOLTRAINER_F, Lucasta, 81]
-  intro: 'Defector Lucasta: Left the Hollow for Nyx''s New Moon court — and my Dark partners thrive in this vault!'
+  intro: 'Defector Lucasta: Left the Directorate for Nyx''s New Moon court — and my Dark partners thrive in this vault!'
   after: 'Defector Lucasta: You cut straight through the illusion! Take Dossier C once you hold A and B.'
   rules: ['setBattleRule("field", :NEW_MOON)']
 - type: event

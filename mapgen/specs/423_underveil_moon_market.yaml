@@ -1310,7 +1310,7 @@ events:
     move: fixed
     commands:
     - {script: "if $game_switches[963]\n  pbMessage(_INTL(\"Rumour Vendor: Pleasure trading secrets! That prism splinter hummed every time a lantern swung past my\
-        \ stall.\"))\nelse\n  pbMessage(_INTL(\"Rumour Vendor: Found a singing glass sliver wedged under my stall beam after the Fault shook the Sump. Money's useless\
+        \ stall.\"))\nelse\n  pbMessage(_INTL(\"Rumour Vendor: Found a singing glass sliver wedged under my stall beam after the tremors shook the Sump. Money's useless\
         \ today — trade me a rumour from topside for it?\"))\n  if pbConfirmMessage(_INTL(\"Share a rumour from Cogsworth & Lumen City in exchange for Nadir Glassfall\
         \ Sliver (3/5)?\"))\n    pbMessage(_INTL(\"Rumour Vendor: Strade Works building an eighteen-lock ring?! Worth ten slivers! Here — take it, and keep it dry!\"\
         ))\n    pfm_item(:GLASSFALL_SLIVER, 1, \"Glassfall Sliver\") if defined?(pfm_item)\n    pbReceiveItem(:STARPIECE)\n    $game_switches[963] = true\n    pbMessage(_INTL(\"\

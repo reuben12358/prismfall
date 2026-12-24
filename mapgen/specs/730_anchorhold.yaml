@@ -85,6 +85,17 @@ events:
     cond:
       var: [CH11_STEP, 10]
     story: ch11
+  - cond:
+      var: [STORY_CHAPTER, 12]
+    graphic: {sprite: NPC 18, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - 'Gale Post Loader: Mail run''s leaving for the Tetherline. There''s room for one, if you don''t mind sitting on it.'
+    - {script: "if pbConfirmMessage(_INTL(\"Ride the mail run across to the Tetherline?\"))\n  pbSEPlay(\"Door exit\", 85, 100) rescue nil\n  pbFadeOutIn do\n   \
+        \ $game_temp.player_new_map_id = 732\n    $game_temp.player_new_x = 8\n    $game_temp.player_new_y = 34\n    $game_temp.player_new_direction = 6\n    $scene.transfer_player\n\
+        \  end\nend"}
+    story: new_story_lines
 - type: sign
   name: LARCH SPEAKS TONIGHT Banner
   at: [26, 13]

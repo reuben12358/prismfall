@@ -82,7 +82,7 @@ events:
         \ organ! The Choir remembers every note of our match.\"))\n  elsif pbConfirmMessage(_INTL(\"Cantor Anselm: I hold the twelfth rung of the Festival Grounds\
         \ Ladder here in the consecrated Basilica. Shall we test your harmony?\"))\n    pf_ladder(:CANTOR)\n  else\n    pbMessage(_INTL(\"Cantor Anselm: Whenever\
         \ your team is tuned and ready, the nave welcomes a worthy duel.\"))\n  end\nelse\n  pbMessage(_INTL(\"Cantor Anselm: Eighteen windows, eighteen voices —\
-        \ and one clear pane in the centre for the Unimprinted.\"))\nend"}
+        \ and one clear pane in the centre. Nobody's ever told me who that's for.\"))\nend"}
 - type: event
   name: Vestry Archivist
   at: [7, 20]

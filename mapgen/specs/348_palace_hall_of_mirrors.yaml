@@ -150,7 +150,7 @@ events:
     move: fixed
     commands:
     - {text: 'Glass-Keeper: Every mirror in this gallery was cast from Mirror Mere sand before the Glassfall.'}
-    - {text: 'Glass-Keeper: Lately the silvering clouds whenever a strong mind walks past. Archseer Dask says the Glass hasn''t been this thin since AF 290.'}
+    - {text: 'Glass-Keeper: Lately the silvering clouds whenever a strong mind walks past. Archseer Dask says the Glass hasn''t been this thin in his lifetime.'}
 - type: event
   name: Synod Novice Orin
   at: [33, 11]
@@ -159,8 +159,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {text: 'Novice Orin: Archseer Imre Dask and the Veiled Synod hold court straight through the east arch.'}
-    - {text: 'Novice Orin: ...Tell me honestly — did you see wings at the edge of the second alcove? Nobody else admits to seeing them.'}
+    - {text: 'Novice Ivo: The Veiled Synod holds court straight through the east arch.'}
+    - {text: 'Novice Ivo: ...Tell me honestly — did you see wings at the edge of the second alcove? Nobody else admits to seeing them.'}
 - type: sign
   name: Hall of Mirrors Plaque
   at: [4, 6]

@@ -984,8 +984,8 @@ events:
           - jump: [0, 0]
           wait: true
       - {script: 'pbSEPlay("Player bump", 50, 140)'}
-      else: ['\pf[WENLOW,happy,,Medic Wenlow]Wenlow: Doctor Corvin''s... away. I''m in charge! Of everything. I''ve read the book twice. The second time I understood
-          about half.']
+      else: ['\pf[WENLOW,happy,,Medic Wenlow]Wenlow: Doctor Corvin sent me up with the blankets. I''m in charge! Of the blankets. There''s two hundred. I''ve counted
+          them twice, and the second time there were more.']
     - {script: 'pfm_fade_out(8)
 
         $player.heal_party

@@ -440,7 +440,7 @@ events:
   - graphic: {sprite: trainer_FOREMAN, dir: left}
     trigger: action
     move: fixed
-    commands: ['Aurelian Voss? Man pays on time. You''d be surprised how much a city forgives a man who pays on time.', 'If you''re challenging Magnus Strade up on
+    commands: ['The Director? Man pays on time. You''d be surprised how much a city forgives a man who pays on time.', 'If you''re challenging Magnus Strade up on
         the north summit, pack Fire moves — on a Factory floor, crucible heat softens Steel plating!']
 - type: event
   name: Tram Conductor

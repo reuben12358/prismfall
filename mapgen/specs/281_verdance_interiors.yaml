@@ -3432,153 +3432,99 @@ tiles:
 events:
 - type: exit
   name: Exit West
-  at:
-  - 11
-  - 17
+  at: [11, 17]
   link: C280_PC
-  arrive:
-  - 12
-  - 16
-  - up
+  arrive: [12, 16, up]
 - type: exit
   name: Exit Center
-  at:
-  - 12
-  - 17
+  at: [12, 17]
   link: C280_PC
-  arrive:
-  - 12
-  - 16
-  - up
+  arrive: [12, 16, up]
 - type: exit
   name: Exit East
-  at:
-  - 13
-  - 17
+  at: [13, 17]
   link: C280_PC
-  arrive:
-  - 12
-  - 16
-  - up
+  arrive: [12, 16, up]
 - type: event
   name: Accord Broadcast Screen
-  at:
-  - 19
-  - 2
+  at: [19, 2]
   pages:
   - trigger: action
     commands:
-    - script: 'pbMessage(_INTL("ACCORD BROADCAST — Verdance Market Terraces: Glasshouse Ward shutters opened for morning sun.
-        Pilgrims bound for the Cathedral of the Evergreen please use the east terrace stair."))'
+    - {script: 'pbMessage(_INTL("ACCORD BROADCAST — Verdance Market Terraces: Glasshouse Ward shutters opened for morning sun. Pilgrims bound for the Cathedral of
+        the Evergreen please use the east terrace stair."))'}
   - commands:
     - 'GAZETTE: JUNO HALE CONFIRMED: PLATE ACCEPTS 15-YEAR-OLD'
     - if: pf_choice(:ch10_succession_stance) == :accord
-      then:
-      - 'GAZETTE: NULL WITNESS BACKS SOVEREIGN'
+      then: ['GAZETTE: NULL WITNESS BACKS SOVEREIGN']
       else:
       - if: pf_choice(:ch10_succession_stance) == :kingdoms
-        then:
-        - 'GAZETTE: NULL WITNESS: GIVE THEM TO THE CROWNS'
+        then: ['GAZETTE: NULL WITNESS: GIVE THEM TO THE CROWNS']
         else:
         - if: pf_choice(:ch10_succession_stance) == :nobody
-          then:
-          - 'GAZETTE: ''NOBODY'', SAYS THE NULL'
+          then: ['GAZETTE: ''NOBODY'', SAYS THE NULL']
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH10_STEP
-      - 10
+      var: [CH10_STEP, 10]
     story: ch10
 - type: event
   name: Wardens Circular Board
-  at:
-  - 22
-  - 14
+  at: [22, 14]
   pages:
   - trigger: action
     commands:
-    - script: 'pbMessage(_INTL("WARDENS'' CIRCULAR — Elowen Conservatory: Briar Hall and the Cathedral stand above the Market
-        Terraces. Keep status cures ready from Verdance Mart before entering the Heartgarden."))'
-  - commands:
-    - WARDEN CIRCULAR — GALE POST RELAY, WARDENS ONLY. (Somebody has left it on the public board.)
-    - 'ODESSA: relay test. is this thing on. who''s still talking to who after ironreach'
-    - 'DORIAN: *Enter, stage left, seventeen Wardens, not looking at each other.*'
-    - 'ILSA: Corvin, stop composing that. We can all feel you composing it.'
-    - 'CORVIN: I wasn''t going to send it.'
-    - 'CORVIN: I''ve sent it.'
-    - 'CORVIN: Disregard.'
-    - 'BASTIAN: Re: Saltmere harvest supper invitation (AF 299). Yes please.'
-    - 'ANJA: Toes.'
+    - {script: 'pbMessage(_INTL("WARDENS'' CIRCULAR — Elowen Conservatory: Briar Hall and the Cathedral stand above the Market Terraces. Keep status cures ready from
+        Verdance Mart before entering the Heartgarden."))'}
+  - commands: ['WARDEN CIRCULAR — GALE POST RELAY, WARDENS ONLY. (Somebody has left it on the public board.)', 'ODESSA: relay test. is this thing on. who''s still
+        talking to who after ironreach', 'DORIAN: *Enter, stage left, seventeen Wardens, not looking at each other.*', 'ILSA: Corvin, stop composing that. We can
+        all feel you composing it.', 'CORVIN: I wasn''t going to send it.', 'CORVIN: I''ve sent it.', 'CORVIN: Disregard.', 'BASTIAN: Re: Saltmere harvest supper
+        invitation (AF 299). Yes please.', 'ANJA: Toes.']
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH10_STEP
-      - 3
+      var: [CH10_STEP, 3]
     story: ch10
 - type: event
   name: Guest Rest Bench
-  at:
-  - 3
-  - 10
+  at: [3, 10]
   pages:
   - trigger: action
     commands:
-    - script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n \
-        \ pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"\
-        ))\nend"
+    - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
+        \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
 - type: event
   name: Guest Rest Bench East
-  at:
-  - 4
-  - 10
+  at: [4, 10]
   pages:
   - trigger: action
     commands:
-    - script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n \
-        \ pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"\
-        ))\nend"
+    - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
+        \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
 - type: event
   name: Conservatory Botanist
-  at:
-  - 6
-  - 12
+  at: [6, 12]
   pages:
-  - graphic:
-      sprite: NPC 20
-      dir: left
+  - graphic: {sprite: NPC 20, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - Sunlit glass walls and real indoor turf keep our conservatory canopy and flowerbeds blooming all year round.
+    commands: [Sunlit glass walls and real indoor turf keep our conservatory canopy and flowerbeds blooming all year round.]
 - type: event
   name: Pilgrim
-  at:
-  - 17
-  - 12
+  at: [17, 12]
   pages:
-  - graphic:
-      sprite: NPC 11
-      dir: right
+  - graphic: {sprite: NPC 11, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - Eighteen windows in the cathedral, and they left one clear.
+    commands: ['Eighteen windows in the cathedral, and they left one clear.']
 - type: event
   name: Herbalist Apprentice
-  at:
-  - 19
-  - 6
+  at: [19, 6]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: right
+  - graphic: {sprite: NPC 14, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - We dry fresh chamomile and pecha petals right beside the lily pond here — and Verdance Mart outside carries full League
-      tonics!
+    commands: [We dry fresh chamomile and pecha petals right beside the lily pond here — and Verdance Mart outside carries full League tonics!]
 - type: event
   name: Sleep (night)
   pages:
@@ -3586,47 +3532,34 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - script: pfm_fade_out(0)
+    - {script: pfm_fade_out(0)}
     - move:
         who: player
         route:
-        - script: moveto(12, 7)
+        - {script: 'moveto(12, 7)'}
         - turn_up
         wait: true
-    - script: pfm_fade_in(16)
+    - {script: pfm_fade_in(16)}
     - 'Nurse: You look done in. There''s a cot in the back. Go on.'
-    - script: pfm_fade_out(40)
-    - wait: 20
-    - script: pfm_set(:ch10_night)
-    - selfswitch:
-      - A
-      - true
-    - transfer:
-        map: 294
-        x: 11
-        y: 8
-        dir: up
+    - {script: pfm_fade_out(40)}
+    - {wait: 20}
+    - {script: 'pfm_set(:ch10_night)'}
+    - selfswitch: [A, true]
+    - transfer: {map: 294, x: 11, y: 8, dir: up}
     trigger: autorun
     move: fixed
     cond:
-      var:
-      - CH10_STEP
-      - 11
+      var: [CH10_STEP, 11]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
   - commands: []
     trigger: action
     move: fixed
     cond:
-      self: A
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var:
-      - CH10_STEP
-      - 12
-  at:
-  - 0
-  - 0
+      var: [CH10_STEP, 12]
+  at: [0, 0]
   story: ch10
 - type: event
   name: Mandate scanner arch 1
@@ -3636,33 +3569,27 @@ events:
     move: fixed
     through: true
   - commands:
-    - script: 'pbSEPlay("Mining ping", 60, 130)
+    - {script: 'pbSEPlay("Mining ping", 60, 130)
 
         pbWait(0.12)
 
-        pbSEPlay("Mining ping", 60, 110)'
+        pbSEPlay("Mining ping", 60, 110)'}
     - if: '!pfm?(:pc_arch)'
       then:
       - if: pf_choice(:pro_fellowship) == :accept
-        then:
-        - ◆ FELLOWSHIP PRIORITY GUEST ◆ Welcome back, \PN. Meridian is glad you're safe.
-        else:
-        - ◆ PRIORITY GUEST ◆ Welcome back, \PN. Meridian is glad you're safe.
+        then: ['◆ FELLOWSHIP PRIORITY GUEST ◆ Welcome back, \PN. The Directorate is glad you''re safe.']
+        else: ['◆ PRIORITY GUEST ◆ Welcome back, \PN. The Directorate is glad you''re safe.']
       - 'Nurse: They put them in every Center last week. Under the Mandate.'
       - 'Nurse: It''s very polite. It says hello to everyone by name.'
       - 'Nurse: It says hello to me by name.'
       - '\pfe[dots]Nurse: I''ve never told it my name.'
-      - script: pfm_set(:pc_arch)
+      - {script: 'pfm_set(:pc_arch)'}
     trigger: touch
     move: fixed
     cond:
-      var:
-      - STORY_ACT
-      - 3
+      var: [STORY_ACT, 3]
     through: true
-  at:
-  - 11
-  - 16
+  at: [11, 16]
   story: ch10
 - type: event
   name: Mandate scanner arch 2
@@ -3672,33 +3599,27 @@ events:
     move: fixed
     through: true
   - commands:
-    - script: 'pbSEPlay("Mining ping", 60, 130)
+    - {script: 'pbSEPlay("Mining ping", 60, 130)
 
         pbWait(0.12)
 
-        pbSEPlay("Mining ping", 60, 110)'
+        pbSEPlay("Mining ping", 60, 110)'}
     - if: '!pfm?(:pc_arch)'
       then:
       - if: pf_choice(:pro_fellowship) == :accept
-        then:
-        - ◆ FELLOWSHIP PRIORITY GUEST ◆ Welcome back, \PN. Meridian is glad you're safe.
-        else:
-        - ◆ PRIORITY GUEST ◆ Welcome back, \PN. Meridian is glad you're safe.
+        then: ['◆ FELLOWSHIP PRIORITY GUEST ◆ Welcome back, \PN. The Directorate is glad you''re safe.']
+        else: ['◆ PRIORITY GUEST ◆ Welcome back, \PN. The Directorate is glad you''re safe.']
       - 'Nurse: They put them in every Center last week. Under the Mandate.'
       - 'Nurse: It''s very polite. It says hello to everyone by name.'
       - 'Nurse: It says hello to me by name.'
       - '\pfe[dots]Nurse: I''ve never told it my name.'
-      - script: pfm_set(:pc_arch)
+      - {script: 'pfm_set(:pc_arch)'}
     trigger: touch
     move: fixed
     cond:
-      var:
-      - STORY_ACT
-      - 3
+      var: [STORY_ACT, 3]
     through: true
-  at:
-  - 12
-  - 16
+  at: [12, 16]
   story: ch10
 - type: event
   name: Mandate scanner arch 3
@@ -3708,33 +3629,27 @@ events:
     move: fixed
     through: true
   - commands:
-    - script: 'pbSEPlay("Mining ping", 60, 130)
+    - {script: 'pbSEPlay("Mining ping", 60, 130)
 
         pbWait(0.12)
 
-        pbSEPlay("Mining ping", 60, 110)'
+        pbSEPlay("Mining ping", 60, 110)'}
     - if: '!pfm?(:pc_arch)'
       then:
       - if: pf_choice(:pro_fellowship) == :accept
-        then:
-        - ◆ FELLOWSHIP PRIORITY GUEST ◆ Welcome back, \PN. Meridian is glad you're safe.
-        else:
-        - ◆ PRIORITY GUEST ◆ Welcome back, \PN. Meridian is glad you're safe.
+        then: ['◆ FELLOWSHIP PRIORITY GUEST ◆ Welcome back, \PN. The Directorate is glad you''re safe.']
+        else: ['◆ PRIORITY GUEST ◆ Welcome back, \PN. The Directorate is glad you''re safe.']
       - 'Nurse: They put them in every Center last week. Under the Mandate.'
       - 'Nurse: It''s very polite. It says hello to everyone by name.'
       - 'Nurse: It says hello to me by name.'
       - '\pfe[dots]Nurse: I''ve never told it my name.'
-      - script: pfm_set(:pc_arch)
+      - {script: 'pfm_set(:pc_arch)'}
     trigger: touch
     move: fixed
     cond:
-      var:
-      - STORY_ACT
-      - 3
+      var: [STORY_ACT, 3]
     through: true
-  at:
-  - 13
-  - 16
+  at: [13, 16]
   story: ch10
 - type: event
   name: Walking Papers
@@ -3744,28 +3659,20 @@ events:
     move: fixed
     through: true
   - commands:
-    - wait: 20
+    - {wait: 20}
     - if: pf_flag(:JUNO_ESTRANGED)
-      then:
-      - '"Gone ahead to Rimeholt by the mail-sled. Don''t wait for me. — J."'
-      - 'Nurse: She asked me if you''d slept well. Then she said not to tell you she asked.'
+      then: ['"Gone ahead to Rimeholt by the mail-sled. Don''t wait for me. — J."', 'Nurse: She asked me if you''d slept well. Then she said not to tell you she asked.']
       else:
       - move:
           who: Juno (Walking Papers)
           route:
-          - graphic:
-            - JUNO
-            - 0
-            - 4
-            - 0
-          - opacity: 255
+          - graphic: [JUNO, 0, 4, 0]
+          - {opacity: 255}
           wait: true
       - '\pf[JUNO,panic,,Juno (Walking Papers)]Juno: "—the Greenward bloc believes that sustainable Imprint stewardship is—"'
       - 'Juno: no. "—believes in—" no.'
-      - script: pfm_face("Juno (Walking Papers)", :player)
-      - anim:
-        - Juno (Walking Papers)
-        - 3
+      - {script: 'pfm_face("Juno (Walking Papers)", :player)'}
+      - anim: [Juno (Walking Papers), 3]
       - 'Juno: Hi. Morning. Hi.'
       - '\pf[JUNO,neutral,,Juno (Walking Papers)]Juno: I''m going north.'
       - 'Juno: The northern Wardens haven''t answered a single letter, so I''m going to stand in their halls till they do.'
@@ -3776,43 +3683,32 @@ events:
       - 'Juno: If you want. You don''t have to.'
       - move:
           who: Juno (Walking Papers)
-          route:
-          - turn_down
+          route: [turn_down]
           wait: true
-      - wait: 20
-      - script: pfm_juno_join(:hart_road, "Juno (Walking Papers)")
-    - script: "$PokemonGlobal.pf_quests.delete(:ch6_eighteen_roads) rescue nil\nif !pfm_quest(:eighteen_roads, \"Eighteen\
-        \ Roads\", \"North up the Hart Road to Rimeholt, Isenmar's capital on the frozen lake.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text]\
-        \ = \"North up the Hart Road to Rimeholt, Isenmar's capital on the frozen lake.\"\n  pbMessage(\"\\\\se[GUI save choice]\"\
-        \ + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — North up the Hart Road to Rimeholt, Isenmar's capital on the frozen\
-        \ lake.\"))\nend"
-    - selfswitch:
-      - A
-      - true
+      - {wait: 20}
+      - {script: 'pfm_juno_join(:hart_road, "Juno (Walking Papers)")'}
+    - {script: "$PokemonGlobal.pf_quests.delete(:ch6_eighteen_roads) rescue nil\nif !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"North up the Hart Road to Rimeholt,\
+        \ Isenmar's capital on the frozen lake.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"North up the Hart Road to Rimeholt, Isenmar's capital on\
+        \ the frozen lake.\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — North up the Hart Road to Rimeholt, Isenmar's\
+        \ capital on the frozen lake.\"))\nend"}
+    - selfswitch: [A, true]
     trigger: autorun
     move: fixed
     cond:
-      var:
-      - STORY_CHAPTER
-      - 11
+      var: [STORY_CHAPTER, 11]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      self: A
+      var: [CH11_STEP, 1]
     through: true
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var:
-      - CH11_STEP
-      - 1
-    through: true
-  at:
-  - 1
-  - 1
+  at: [1, 1]
   story: ch11
 - type: event
   name: Juno (Walking Papers)
@@ -3825,13 +3721,9 @@ events:
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH11_STEP
-      - 1
+      var: [CH11_STEP, 1]
     through: true
-  at:
-  - 14
-  - 15
+  at: [14, 15]
   story: ch11
 take_events:
 - template: pokecenter

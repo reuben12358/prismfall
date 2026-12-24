@@ -506,8 +506,8 @@ events:
   pages:
   - commands:
     - {script: 'pfm_audience(:fishwife)'}
-    - You've no tint at all? In Saltmere that's barely worth gossip.
-    - We're all Blank here. You're just Blanker.
+    - Off the ferry, are you? In Saltmere that's barely worth gossip.
+    - There's no Plate under this town and there never was. We manage.
     trigger: action
     move: fixed
     graphic: {sprite: trainer_FISHERMAN, dir: down}

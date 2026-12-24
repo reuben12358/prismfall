@@ -22,26 +22,25 @@ events:
   post: false
   text: 'TOMB OF PRINCESS MAREN OF AURELIA — FIRST SOVEREIGN (AF 0 – AF 84).
 
-    ''She broke her father''s Gilded Chain, raised the Concordance Ring, and authored the Hymn of Return so one day a bearer might give the sky back freely.'''
+    ''She opened her father''s vault, signed the Concordance, and wrote the Hymn of Return, so that one day somebody might give it back.'''
 - type: sign
   name: Maren Epitaph
   at: [18, 28]
   post: false
   text: 'CARVED BENEATH MAREN''S CROWN SEAL:
 
-    ''The Boon was my bribe to the kings — a reward grand enough that the strongest soul in Velmora would volunteer to carry a weight that shortens every life it
-    touches.'''
+    ''The Festival was my bribe to the kings. Once in ten years, whoever wins it may stand in front of all of you and be listened to. I could not get them to agree
+    to more.'''
 - type: sign
   name: Second Sovereign Tomb
   at: [12, 14]
   post: false
-  text: SOVEREIGN ALDRIC II (AF 84 – AF 142) — 'Bore the Crown six times. His right hand turned to clear prism glass before his fiftieth year.'
+  text: SOVEREIGN ALDRIC II (AF 84 – AF 142) — 'Opened six Festivals. Was asked at every one of them when it would be given back, and said soon.'
 - type: sign
   name: Fifth Sovereign Tomb
   at: [23, 14]
   post: false
-  text: SOVEREIGN SERAPHINA V (AF 190 – AF 238) — 'Sealed the Marrowgate breach in silence and forbade the Choir from singing the third verse until an Unimprinted
-    walked.'
+  text: SOVEREIGN SERAPHINA V (AF 190 – AF 238) — 'Sealed the Marrowgate breach in silence and forbade the Choir to sing the third verse.'
 - type: sign
   name: Ninth Sovereign Tomb
   at: [12, 20]
@@ -51,26 +50,21 @@ events:
   name: Old Wardens Cenotaph
   at: [4, 15]
   post: false
-  text: CENOTAPH OF THE FIRST EIGHTEEN WARDENS (AF 0) — 'Eighteen hands carried eighteen shards away from drowned Aurelia so no single throne could forge the Chain
-    again.'
+  text: CENOTAPH OF THE FIRST EIGHTEEN WARDENS (AF 0) — 'Seventeen of them carried a Plate away from drowned Aurelia, so that no single throne could hold them all
+    again. The eighteenth went home with empty hands and was made a Warden anyway.'
 - type: event
   name: AF 290 Sealed Archive
   at: [31, 18]
   pages:
   - trigger: action
-    commands:
-    - {script: "pbMessage(_INTL(\"SEALED ARCHIVE OF AF 290 — GLASSFALL INQUEST RECORD (UNREDACTED):\"))\npbMessage(_INTL(\"\\\"The Tuning did not fail because Warden\
-        \ Morwen Vane dropped her Plate. The Concordance Ring fractured because the Crown was already cracked, and a five-year-old child stood inside the arc.\\\"\
-        \"))\npbMessage(_INTL(\"\\\"Morwen stepped between the child and the falling light. Sovereign Valen sealed this ledger under his third Boon so the seven crowns\
-        \ would not tear the Plates from the earth.\\\"\"))\nif !$game_switches[628]\n  $game_switches[628] = true\n  pbMessage(_INTL(\"You close the cold silver\
-        \ clasp carefully. Every piece of the last ten years fits together now.\"))\nend"}
+    commands: ['SEALED ARCHIVE, AF 290. The clasp''s been cut. The drawer''s empty, and there isn''t any dust in it.']
 - type: sign
   name: Unmarked Vigil Stone
   at: [18, 45]
   post: false
   text: 'An unmarked plinth of pale Ferrow granite set quietly beside the reflection spring.
 
-    Fresh beeswax has run down one corner—someone has kept a taper lit here long after the Choir sealed the AF 290 records.'
+    Fresh beeswax has run down one corner—someone has kept a taper lit here for a long time.'
 - type: event
   name: Crypt Keeper
   at: [16, 15]
@@ -79,9 +73,9 @@ events:
     trigger: action
     move: fixed
     step_anime: false
-    commands: ['Crypt Keeper: Every Sovereign before Valen rests down here in cool silence. Look closely at the dates on their stones — the Blessing never gave anyone
-        a long life.', 'Crypt Keeper: Princess Maren lies at the southern spring. Beyond her tomb lies an old sunken basin where the water never ripples — hardly
-        a soul walks down that causeway anymore.']
+    commands: ['Crypt Keeper: Every Sovereign before Valen rests down here in cool silence. Valen was the last, and he isn''t down here. The Council never could agree
+        on the stone. They''ve not agreed on another Sovereign, either.', 'Crypt Keeper: Princess Maren lies at the southern spring. Beyond her tomb lies an old sunken
+        basin where the water never ripples — hardly a soul walks down that causeway anymore.']
 - type: event
   name: Choir Historian
   at: [28, 18]

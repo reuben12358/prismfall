@@ -515,9 +515,13 @@ module Prismfall
       $game_map.need_refresh = true if $game_map
     end
 
+    # The Mandate is repealed when the credits have rolled (487's Chamberlain says so): its scanners come down.
+    MANDATE_OVER = /\AMandate scanner arch/
+
     # Which events of map `map_id` stay out of the Game_Map, by name.
     def self.left_out?(map_id, name)
       name = name.to_s
+      return true if act1? && $game_switches[160] && name =~ MANDATE_OVER
       return (RETIRED[map_id] || []).include?(name) if act1?
       return name.start_with?(PREFIX)
     end

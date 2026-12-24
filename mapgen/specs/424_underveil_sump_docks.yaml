@@ -42,25 +42,25 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "step = $game_variables[138].to_i\nif step < 5\n  pbMessage(_INTL(\"\\\\pf[SAHAR,happy]Sahar: Checking every brass seal twice! Once you've settled\
-        \ things with Warden Nyx up in the Moon Market, come right back — we're diving into three hundred years of drowned Aurelia!\"))\nelsif step <= 6\n  pbSEPlay(\"\
-        GUI storage put down\", 75, 115) rescue nil\n  pbMessage(_INTL(\"\\\\pf[SAHAR,happy]Sahar: Three hundred years. I've waited my whole LIFE. Bastian sends his\
-        \ love — he said 'eh?' when I asked for a message, so I made one up.\"))\n  pbMessage(_INTL(\"\\\\pf[EDDA,neutral]Edda: Rules. You go down, you come up. Anybody\
-        \ who doesn't come up, I don't wait for. That's not cruelty, that's tide tables.\"))\n  pbMessage(_INTL(\"\\\\pf[SAHAR,sad]Sahar: And don't touch anything\
-        \ gold. ANYTHING. I'm serious. The Gilders made gold that WANTS things.\"))\n  $game_variables[138] = 7\n  $game_map.need_refresh = true\n  if pbConfirmMessage(_INTL(\"\
-        Descend with Sahar into the Drowned Spires of Aurelia?\"))\n    if pbRgssExists?(\"Data/Map824.rxdata\")\n      pbSEPlay(\"Anim/Dive\", 85, 100) rescue nil\n\
-        \      pbFadeOutIn do\n        $game_temp.player_new_map_id = 824\n        $game_temp.player_new_x = 24\n        $game_temp.player_new_y = 24\n        $game_temp.player_new_direction\
-        \ = 2\n        $scene.transfer_player\n      end\n    else\n      pbMessage(_INTL(\"DROWNED SPIRES OF AURELIA — The dive bell winch hums above the green depths;\
-        \ the submerged Aurelian galleries await final charting.\"))\n    end\n  end\nelse\n  cmd = pbMessage(_INTL(\"\\\\pf[SAHAR,happy]Sahar: Brass seals tight\
-        \ and tide tables checked! What's the plan?\"), [\n    _INTL(\"Dive to the Drowned Spires\"),\n    _INTL(\"Hangout: Sahar's Field Notes\"),\n    _INTL(\"\
-        Not right now\")\n  ], 3)\n  if cmd == 0\n    if pbRgssExists?(\"Data/Map824.rxdata\")\n      pbSEPlay(\"Anim/Dive\", 85, 100) rescue nil\n      pbFadeOutIn\
-        \ do\n        $game_temp.player_new_map_id = 824\n        $game_temp.player_new_x = 24\n        $game_temp.player_new_y = 24\n        $game_temp.player_new_direction\
-        \ = 2\n        $scene.transfer_player\n      end\n    else\n      pbMessage(_INTL(\"DROWNED SPIRES OF AURELIA — The brass dive bell swings gently above the\
-        \ green sump water, ready for the Aurelia expedition.\"))\n    end\n  elsif cmd == 1\n    idx = $game_variables[964].to_i\n    notes = [\n      \"Sahar (Field\
-        \ Note #1): The Gilded King wasn't just a tyrant — his engineers cast chains tuned to the Plates themselves.\",\n      \"Sahar (Field Note #2): Every tower\
-        \ in Underveil is actually the roof of an Aurelian spire. We've been standing on a drowned crown.\",\n      \"Sahar (Field Note #3): Princess Maren didn't\
-        \ steal the Crown to rule — she pulled the splinter free so no king could bind the sky again.\"\n    ]\n    pbMessage(_INTL(\"{1}\", notes[idx % notes.length]))\n\
-        \    $game_variables[964] = idx + 1\n  end\nend"}
+    - {script: "step = $game_variables[138].to_i\nstep = 5 if $game_switches[195] && step < 5 && (pfm_gym_won?(:LEADER_NYX) rescue false)\nif step < 5\n  pbMessage(_INTL(\"\
+        \\\\pf[SAHAR,happy]Sahar: Checking every brass seal twice! Once you've settled things with Warden Nyx up in the Moon Market, come right back — we're diving\
+        \ into three hundred years of drowned Aurelia!\"))\nelsif step <= 6\n  pbSEPlay(\"GUI storage put down\", 75, 115) rescue nil\n  pbMessage(_INTL(\"\\\\pf[SAHAR,happy]Sahar:\
+        \ Three hundred years. I've waited my whole LIFE. Bastian sends his love — he said 'eh?' when I asked for a message, so I made one up.\"))\n  pbMessage(_INTL(\"\
+        \\\\pf[EDDA,neutral]Edda: Rules. You go down, you come up. Anybody who doesn't come up, I don't wait for. That's not cruelty, that's tide tables.\"))\n  pbMessage(_INTL(\"\
+        \\\\pf[SAHAR,sad]Sahar: And don't touch anything gold. ANYTHING. I'm serious. The Gilders made gold that WANTS things.\"))\n  $game_variables[138] = 7\n \
+        \ $game_map.need_refresh = true\n  if pbConfirmMessage(_INTL(\"Descend with Sahar into the Drowned Spires of Aurelia?\"))\n    if pbRgssExists?(\"Data/Map824.rxdata\"\
+        )\n      pbSEPlay(\"Anim/Dive\", 85, 100) rescue nil\n      pbFadeOutIn do\n        $game_temp.player_new_map_id = 824\n        $game_temp.player_new_x =\
+        \ 24\n        $game_temp.player_new_y = 24\n        $game_temp.player_new_direction = 2\n        $scene.transfer_player\n      end\n    else\n      pbMessage(_INTL(\"\
+        DROWNED SPIRES OF AURELIA — The dive bell winch hums above the green depths; the submerged Aurelian galleries await final charting.\"))\n    end\n  end\n\
+        else\n  cmd = pbMessage(_INTL(\"\\\\pf[SAHAR,happy]Sahar: Brass seals tight and tide tables checked! What's the plan?\"), [\n    _INTL(\"Dive to the Drowned\
+        \ Spires\"),\n    _INTL(\"Hangout: Sahar's Field Notes\"),\n    _INTL(\"Not right now\")\n  ], 3)\n  if cmd == 0\n    if pbRgssExists?(\"Data/Map824.rxdata\"\
+        )\n      pbSEPlay(\"Anim/Dive\", 85, 100) rescue nil\n      pbFadeOutIn do\n        $game_temp.player_new_map_id = 824\n        $game_temp.player_new_x =\
+        \ 24\n        $game_temp.player_new_y = 24\n        $game_temp.player_new_direction = 2\n        $scene.transfer_player\n      end\n    else\n      pbMessage(_INTL(\"\
+        DROWNED SPIRES OF AURELIA — The brass dive bell swings gently above the green sump water, ready for the Aurelia expedition.\"))\n    end\n  elsif cmd == 1\n\
+        \    idx = $game_variables[964].to_i\n    notes = [\n      \"Sahar (Field Note #1): The Gilded King wasn't just a tyrant — his engineers cast chains tuned\
+        \ to the Plates themselves.\",\n      \"Sahar (Field Note #2): Every tower in Underveil is actually the roof of an Aurelian spire. We've been standing on\
+        \ a drowned crown.\",\n      \"Sahar (Field Note #3): Princess Maren didn't take the seventeen to keep them. She took them so that nobody else could.\"\n\
+        \    ]\n    pbMessage(_INTL(\"{1}\", notes[idx % notes.length]))\n    $game_variables[964] = idx + 1\n  end\nend"}
 - type: event
   name: Edda (Sump Docks)
   at: [25, 28]
@@ -156,7 +156,7 @@ events:
     trigger: action
     move: fixed
     step_anime: false
-    commands: ['Skiff Pilot: Half the Sump drained through the Fault last night. You can see the tops of drowned Aurelian spires sticking up south of the piers!']
+    commands: ['Skiff Pilot: Half the Sump drained away in the tremors. You can see the tops of drowned Aurelian spires sticking up south of the piers!']
 - type: item
   name: Item 424 DiveBall
   at: [7, 7]

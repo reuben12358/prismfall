@@ -2030,16 +2030,16 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: 'pbMessage(_INTL("ACCORD BROADCAST — Ironreach Pit Quarter: Warden Kaito Ren''s Iron Pit stands open east of the plaza. Long Drop cage lift
-        on priority schedule."))'}
+    - {script: 'pbMessage(_INTL("ACCORD BROADCAST — Ironreach Pit Quarter: Warden Kaito Ren''s Iron Pit stands open east of the plaza. Long Drop cage lift on priority
+        schedule."))'}
 - type: event
   name: Wardens Circular Board
   at: [15, 14]
   pages:
   - trigger: action
     commands:
-    - {script: 'pbMessage(_INTL("WARDENS'' CIRCULAR — Ironreach Shaft Branch: Warden Kaito Ren''s Gym sits south of the plaza. Challenger exhibition brackets are posted
-        outside the Pit rails."))'}
+    - {script: 'pbMessage(_INTL("WARDENS'' CIRCULAR — Ironreach Shaft Branch: Warden Kaito Ren''s Gym sits south of the plaza. Challenger exhibition brackets are
+        posted outside the Pit rails."))'}
 - type: event
   name: Guest Rest Bench
   at: [3, 12]
@@ -2184,8 +2184,8 @@ events:
     - if: '!pfm?(:pc_arch)'
       then:
       - if: pf_choice(:pro_fellowship) == :accept
-        then: ['◆ FELLOWSHIP PRIORITY GUEST ◆ Welcome back, \PN. Meridian is glad you''re safe.']
-        else: ['◆ PRIORITY GUEST ◆ Welcome back, \PN. Meridian is glad you''re safe.']
+        then: ['◆ FELLOWSHIP PRIORITY GUEST ◆ Welcome back, \PN. The Directorate is glad you''re safe.']
+        else: ['◆ PRIORITY GUEST ◆ Welcome back, \PN. The Directorate is glad you''re safe.']
       - 'Nurse: They put them in every Center last week. Under the Mandate.'
       - 'Nurse: It''s very polite. It says hello to everyone by name.'
       - 'Nurse: It says hello to me by name.'
@@ -2214,8 +2214,8 @@ events:
     - if: '!pfm?(:pc_arch)'
       then:
       - if: pf_choice(:pro_fellowship) == :accept
-        then: ['◆ FELLOWSHIP PRIORITY GUEST ◆ Welcome back, \PN. Meridian is glad you''re safe.']
-        else: ['◆ PRIORITY GUEST ◆ Welcome back, \PN. Meridian is glad you''re safe.']
+        then: ['◆ FELLOWSHIP PRIORITY GUEST ◆ Welcome back, \PN. The Directorate is glad you''re safe.']
+        else: ['◆ PRIORITY GUEST ◆ Welcome back, \PN. The Directorate is glad you''re safe.']
       - 'Nurse: They put them in every Center last week. Under the Mandate.'
       - 'Nurse: It''s very polite. It says hello to everyone by name.'
       - 'Nurse: It says hello to me by name.'
@@ -2244,8 +2244,8 @@ events:
     - if: '!pfm?(:pc_arch)'
       then:
       - if: pf_choice(:pro_fellowship) == :accept
-        then: ['◆ FELLOWSHIP PRIORITY GUEST ◆ Welcome back, \PN. Meridian is glad you''re safe.']
-        else: ['◆ PRIORITY GUEST ◆ Welcome back, \PN. Meridian is glad you''re safe.']
+        then: ['◆ FELLOWSHIP PRIORITY GUEST ◆ Welcome back, \PN. The Directorate is glad you''re safe.']
+        else: ['◆ PRIORITY GUEST ◆ Welcome back, \PN. The Directorate is glad you''re safe.']
       - 'Nurse: They put them in every Center last week. Under the Mandate.'
       - 'Nurse: It''s very polite. It says hello to everyone by name.'
       - 'Nurse: It says hello to me by name.'
@@ -2274,8 +2274,8 @@ events:
     - if: '!pfm?(:pc_arch)'
       then:
       - if: pf_choice(:pro_fellowship) == :accept
-        then: ['◆ FELLOWSHIP PRIORITY GUEST ◆ Welcome back, \PN. Meridian is glad you''re safe.']
-        else: ['◆ PRIORITY GUEST ◆ Welcome back, \PN. Meridian is glad you''re safe.']
+        then: ['◆ FELLOWSHIP PRIORITY GUEST ◆ Welcome back, \PN. The Directorate is glad you''re safe.']
+        else: ['◆ PRIORITY GUEST ◆ Welcome back, \PN. The Directorate is glad you''re safe.']
       - 'Nurse: They put them in every Center last week. Under the Mandate.'
       - 'Nurse: It''s very polite. It says hello to everyone by name.'
       - 'Nurse: It says hello to me by name.'
@@ -2304,8 +2304,8 @@ events:
     - if: '!pfm?(:pc_arch)'
       then:
       - if: pf_choice(:pro_fellowship) == :accept
-        then: ['◆ FELLOWSHIP PRIORITY GUEST ◆ Welcome back, \PN. Meridian is glad you''re safe.']
-        else: ['◆ PRIORITY GUEST ◆ Welcome back, \PN. Meridian is glad you''re safe.']
+        then: ['◆ FELLOWSHIP PRIORITY GUEST ◆ Welcome back, \PN. The Directorate is glad you''re safe.']
+        else: ['◆ PRIORITY GUEST ◆ Welcome back, \PN. The Directorate is glad you''re safe.']
       - 'Nurse: They put them in every Center last week. Under the Mandate.'
       - 'Nurse: It''s very polite. It says hello to everyone by name.'
       - 'Nurse: It says hello to me by name.'

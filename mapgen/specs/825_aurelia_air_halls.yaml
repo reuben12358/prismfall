@@ -94,8 +94,8 @@ events:
   pages:
   - trigger: action
     through: true
-    commands: ['A plain iron door set in the golden palace wall, with no handle and no lock — only a crescent moon scratched deep into the iron.', 'It stands propped
-        open. Beyond lies a short dry stone stair leading down from Underveil: the Calloway family secret Nyx sold to Voss.']
+    commands: ['A plain iron door set in the golden palace wall, with no handle and no lock — only a crescent moon scratched deep into the iron.', It stands propped
+        open. Beyond lies a short dry stone stair leading down from Underveil. The Calloways never told anybody about it.]
 - type: event
   name: Klefki Doorkeeper
   at: [12, 9]

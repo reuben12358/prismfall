@@ -49,7 +49,7 @@ events:
   at: [27, 0]
   pages:
   - commands:
-    - if: $game_variables[@@CH12_STEP] < 5
+    - if: '($game_switches[195] ? $game_variables[102].to_i < 12 : $game_variables[@@CH12_STEP] < 5)'
       then:
       - 'Relay Engineer: Stormwatch Spire''s upper maintenance catwalk is sealed by Directorate curfew until midnight. Only relay crews and Wardens are cleared up
         there!'
@@ -68,7 +68,7 @@ events:
   at: [28, 0]
   pages:
   - commands:
-    - if: $game_variables[@@CH12_STEP] < 5
+    - if: '($game_switches[195] ? $game_variables[102].to_i < 12 : $game_variables[@@CH12_STEP] < 5)'
       then:
       - 'Relay Engineer: Stormwatch Spire''s upper maintenance catwalk is sealed by Directorate curfew until midnight. Only relay crews and Wardens are cleared up
         there!'
@@ -87,7 +87,7 @@ events:
   at: [29, 0]
   pages:
   - commands:
-    - if: $game_variables[@@CH12_STEP] < 5
+    - if: '($game_switches[195] ? $game_variables[102].to_i < 12 : $game_variables[@@CH12_STEP] < 5)'
       then:
       - 'Relay Engineer: Stormwatch Spire''s upper maintenance catwalk is sealed by Directorate curfew until midnight. Only relay crews and Wardens are cleared up
         there!'

@@ -35,26 +35,26 @@ events:
   name: Mural I — The Gilded King
   at: [7, 4]
   post: false
-  text: 'MURAL I: A golden king under a burning sun, one hand raised as if weighing the sky itself. Below him, white domes and a harbour. Someone has painted fresh
-    ochre over old chisel-scratches across his face.'
+  text: 'MURAL I: A golden king under a burning sun, one hand held out, palm up, as if somebody had promised him something. Below him, white domes and a harbour.
+    Someone has painted fresh ochre over old chisel-scratches across his face.'
 - type: sign
   name: Mural II — Year of Two Weathers
   at: [16, 4]
   post: false
-  text: 'MURAL II: Two colossi tearing at the land — one red from the earth, one blue from the sea — along a western coastline that is now Ossaria''s Dry Tide. Tiny
-    armies hold golden chains between them.'
+  text: 'MURAL II: A wheel of light coming down over a bare coast that is now Ossaria''s Dry Tide. The king is on his knees. Something bright is being put into his
+    hands.'
 - type: sign
   name: Mural III — The Eighteen-Lit Beast
   at: [25, 4]
   post: false
-  text: 'MURAL III: A towering beast ringed in eighteen coloured lights, bound by a chain of eighteen golden locks held by the golden king. Along the stone frame
-    runs a line of Unown script — one single glyph chiseled blank.'
+  text: 'MURAL III: The bright thing by itself, as big as the wall: seventeen colours in a ring around one blank stone. Along the frame runs a line of Unown script,
+    with one glyph chiseled off.'
 - type: sign
   name: Mural IV — The First Electors
   at: [34, 4]
   post: false
-  text: 'MURAL IV: Eighteen sandstone slabs raised around Duneholt''s well after the golden city tipped into the sea. A brass plaque screwed underneath reads: ''CLOSED
-    FOR RESTORATION BY ORDER OF HIS EXCELLENCY IDRIS KASSAN.'''
+  text: 'MURAL IV: Seventeen riders leaving a golden city by seventeen roads, each with a hand inside their coat. Behind them the city is tipping into the sea. A
+    brass plaque screwed underneath reads: ''CLOSED FOR RESTORATION BY ORDER OF HIS EXCELLENCY IDRIS KASSAN.'''
 - type: event
   name: Curator-Elect Nasrin Vael
   at: [26, 7]

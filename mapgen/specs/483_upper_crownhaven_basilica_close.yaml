@@ -37,7 +37,7 @@ events:
   name: Basilica Chapterhouse
   at: [51, 13]
   post: false
-  text: BASILICA CHAPTERHOUSE — Record books of every Tuning since AF 0 are preserved behind sealed oak doors.
+  text: BASILICA CHAPTERHOUSE — Record books of every Festival since AF 0 are preserved behind sealed oak doors.
 - type: warp
   name: Accord Palace Gate
   at: [11, 26]

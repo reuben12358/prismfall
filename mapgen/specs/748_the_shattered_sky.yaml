@@ -39,18 +39,16 @@ events:
     commands:
     - {script: "if $game_switches[745]\n  pbMessage(_INTL(\"A soft emerald hexagon still glows in the fractured marble where you attuned the first Zygarde Core.\"\
         ))\nelse\n  $game_switches[745] = true\n  pbSEPlay(\"Cries/ZYGARDE\", 85, 100)\n  $game_screen.start_flash(Color.new(100, 255, 160, 190), 18)\n  pbMessage(_INTL(\"\
-        Resting inside the golden sky-astrolabe is a tiny, pulsing emerald organism — the FIRST ZYGARDE CORE!\"))\n  pbMessage(_INTL(\"It chimes softly against the\
-        \ splinter in your chest, recording the Fault's tremor across every Plate in Velmora, and joins your pack.\"))\n  pbReceiveItem(:EXPCANDYL)\n  pbReceiveItem(:BIGROOT)\n\
-        end"}
+        Resting inside the golden sky-astrolabe is a tiny, pulsing emerald organism — the FIRST ZYGARDE CORE!\"))\n  pbMessage(_INTL(\"It chimes once, softly, as\
+        \ if it had been counting, and joins your pack.\"))\n  pbReceiveItem(:EXPCANDYL)\n  pbReceiveItem(:BIGROOT)\nend"}
   - if: {switch: 745}
     trigger: action
     through: true
     commands:
     - {script: "if $game_switches[745]\n  pbMessage(_INTL(\"A soft emerald hexagon still glows in the fractured marble where you attuned the first Zygarde Core.\"\
         ))\nelse\n  $game_switches[745] = true\n  pbSEPlay(\"Cries/ZYGARDE\", 85, 100)\n  $game_screen.start_flash(Color.new(100, 255, 160, 190), 18)\n  pbMessage(_INTL(\"\
-        Resting inside the golden sky-astrolabe is a tiny, pulsing emerald organism — the FIRST ZYGARDE CORE!\"))\n  pbMessage(_INTL(\"It chimes softly against the\
-        \ splinter in your chest, recording the Fault's tremor across every Plate in Velmora, and joins your pack.\"))\n  pbReceiveItem(:EXPCANDYL)\n  pbReceiveItem(:BIGROOT)\n\
-        end"}
+        Resting inside the golden sky-astrolabe is a tiny, pulsing emerald organism — the FIRST ZYGARDE CORE!\"))\n  pbMessage(_INTL(\"It chimes once, softly, as\
+        \ if it had been counting, and joins your pack.\"))\n  pbReceiveItem(:EXPCANDYL)\n  pbReceiveItem(:BIGROOT)\nend"}
 - type: trainer
   name: Sky-Seer Astra
   at: [46, 35]
@@ -84,7 +82,7 @@ events:
   - graphic: {sprite: NPC 14, dir: left}
     trigger: action
     move: fixed
-    commands: ['Sky-Surveyor: Careful on the iron grates between the fragments! When the Fault cracked the Speculum, whole pieces of Lucent''s sky-city stayed hanging
+    commands: ['Sky-Surveyor: Careful on the iron grates between the fragments! When the tremors cracked the Speculum, whole pieces of Lucent''s sky-city stayed hanging
         in the Bleed.', 'Sky-Surveyor: Step back onto the broken colonnade south of here whenever you want to climb down to Lucent''s Athenaeum Quarter.']
 - type: event
   name: Drifting Minior

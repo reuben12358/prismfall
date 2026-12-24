@@ -2221,9 +2221,8 @@ events:
     commands:
     - {script: "if $game_switches[137]\n  pbMessage(_INTL(\"ACCORD BROADCAST: ◆ SEISMIC ALERT ◆ Tremors recorded on all eighteen Imprints. Coastal recession reported\
         \ off Zenith.\"))\nelsif $game_variables[134].to_i >= 8\n  pbMessage(_INTL(\"\\\\pf[VOSS,sad]Director Voss (Screen): 'If any Meridian contractor acted outside\
-        \ the law, they acted alone. I am appalled. I've ordered a full inquiry.'\"))\n  pbMessage(_INTL(\"TICKER: ◆ DIRECTORATE APPROVAL +4 · 'DIRECTOR'S CANDOUR PRAISED'\
-        \ ◆\"))\nelse\n  pbMessage(_INTL(\"ACCORD BROADCAST: Lucent Athenaeum Tribunal convenes in the Glass Court (Tribunal Ward, east). Keep noise below hall threshold.\"\
-        ))\nend"}
+        \ the law, they acted alone. I am appalled. I've ordered a full inquiry.'\"))\n  pbMessage(_INTL(\"TICKER: ◆ DIRECTORATE APPROVAL +4 · 'DIRECTOR'S CANDOUR\
+        \ PRAISED' ◆\"))\nelse\n  pbMessage(_INTL(\"ACCORD BROADCAST: The Glass Court (Tribunal Ward, east) sits at ten. Keep noise below hall threshold.\"))\nend"}
 - type: event
   name: Wardens Circular Board
   at: [16, 14]
@@ -2319,8 +2318,8 @@ events:
   - graphic: {sprite: NPC 20, dir: left}
     trigger: action
     move: fixed
-    commands: ['Coachman: Drove the Wardens'' delegation straight up from the Crown Road. The Tribunal Ward east of here is packed wall-to-wall with lawyers and press.',
-      'Coachman: If you need a quiet hour before tomorrow''s session, that cushioned reflection alcove on the west side is open to guests.']
+    commands: ['Coachman: Drove a party straight up from the Crown Road. Not one of them said a word the whole way. You notice, when it''s that sort of quiet.', 'Coachman:
+        If you need a quiet hour, that cushioned reflection alcove on the west side is open to guests.']
 - type: event
   name: Archive Clerk
   at: [20, 13]

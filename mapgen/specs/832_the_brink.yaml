@@ -201,7 +201,7 @@ events:
     trigger: action
     move: fixed
     commands: ['Cordon Engineer: That violet veil east of here seals off Ironbloom — an old Gilder foundry where Cogsworth''s Steel Imprint went wild.', 'Cordon Engineer:
-        Our suits blister within ten paces. Only an Unimprinted trainer can walk straight through.']
+        Our suits blister within ten paces. You''d want a strong team and a good reason. I''ve got a suit and a clipboard.']
 - type: sign
   name: Brink Promenade Sign
   at: [62, 13]

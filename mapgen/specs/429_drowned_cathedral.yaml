@@ -48,22 +48,22 @@ events:
   name: 'Mosaic I: The Blight'
   at: [12, 6]
   post: false
-  text: 'GOLD MOSAIC I: Grey fields under a silent sky, and a king forging a golden chain to drag the two weathers down.'
+  text: 'GOLD MOSAIC I: Bare rock under a silent sky, and a king with both hands held up, asking.'
 - type: sign
   name: 'Mosaic II: The Breaking'
   at: [22, 6]
   post: false
-  text: 'GOLD MOSAIC II: Eighteen white-robed Choir singers raising one chord until the golden chain shatters — and the city sinks beneath green water.'
+  text: 'GOLD MOSAIC II: Seventeen riders leaving a golden city by seventeen gates, and the city going down behind them into green water.'
 - type: sign
   name: 'Mosaic III: Princess Maren'
   at: [4, 20]
   post: false
-  text: 'WEST TRANSEPT MOSAIC: A young princess in a torn crown lifting a colorless splinter from the wreck of a golden hand.'
+  text: 'WEST TRANSEPT MOSAIC: A young princess in a torn crown, kneeling in the wreck with both hands open. There is nothing in them.'
 - type: sign
   name: 'Mosaic IV: The Unbound'
   at: [30, 20]
   post: false
-  text: 'EAST TRANSEPT MOSAIC: ''No crown may bind what broke itself to set the land free.'' (Half-submerged beneath centuries of sump salt.)'
+  text: 'EAST TRANSEPT MOSAIC: ''It was lent.'' (Half-submerged beneath centuries of sump salt.)'
 - type: event
   name: Cathedral Archivist
   at: [15, 13]

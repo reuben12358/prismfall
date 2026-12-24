@@ -12,6 +12,8 @@ Read for it on 2026-12-24, in the repo: `story/62`-`70` (the reboot scripts of C
 `design/WHO_YOU_BECOME.md`, `design/RUIN_ROUTE.md`, `design/WORLD.md` (the glass gates, Ossaria, the maps of the front). Every quoted
 line said to be built was checked word for word against the layers (`/home/claude/scripts/quote_check.py`); one was wrong and is fixed
 (Ilana to Reid in Chapter 7).
+The play was first written up as if it were new: it is the game's own *Loyal Three* (150, 120, 121), and the retired story had already
+made the Ogre the wronged one. Corrected the same evening, and said on the page.
 
 ## The one idea
 
@@ -74,9 +76,9 @@ You saved the towns, so the Mandate can’t have them. It builds a hero to take 
 
 **The new one is Ilana’s.** In Chapter 7 she told Reid that Crownhaven had already picked you “as its favorite story.” Now she writes him a better one. Handbills in Chapter 13. His own voice on Lumen’s screens in Chapter 15, saying it was you who broke the Champion at Lucent. The ceasefire credited to him in Chapter 18. By the Festival the city is papered with his face.
 
-**The old one is Elowen’s.** Its oldest play is *The Three and the Ogre*, and Dorian’s playhouse in Saltmere puts it on every spring. An ogre of the wood steals the Jewel. Three champions of the crown hunt her to the Great Tree, tear four stolen faces off her, and save it.
+**The old one is Elowen’s,** and it’s already all over the game. It’s *The Loyal Three*. The poster in Pell Playhouse reads “Three faithful hounds! One wicked Ogre! Bring the children!” Briarwick keeps a shrine: a dog, a monkey and a pheasant over a broken ogre mask. The old man on the bridge says the Three drove the Ogre out of that wood, and then: “Nobody’s grandfather SAW it, mind.” In a child’s copy of the play the last page is torn out, and somebody has drawn the Ogre a little house.
 
-What happened: when the day came to give the Jewel back and the rulers wouldn’t, a Pokémon who had lived in that wood before any of them picked it up and started walking uphill with it. Three men caught her under the Great Tree. It broke in their hands. That is the shattering. The rulers scattered the pieces and commissioned a play.
+The props already hint she was wronged. What this route adds is what for. When the day came to give the Jewel back and the rulers wouldn’t, a Pokémon who had lived in that wood before any of them picked it up and started walking uphill with it. The crown sent its three hounds after her. They caught her under the Great Tree, and it broke between them. That is the shattering. The rulers scattered the pieces, commissioned a play and put up a shrine.
 
 She’s Ogerpon. She has been asleep in the roots of the Great Tree ever since, and her four masks are the four colours she was holding when it broke.
 
@@ -148,7 +150,7 @@ The fight wakes what’s in the roots. A small masked Pokémon is sitting on a b
 
 ### How it ends
 
-- **The Ogre’s Errand.** You gave it to her, and Reid is beside you. She walks it up the Coronation Road with the two of you either side, three hundred years late. Harlan asks the crowd who won the Festival and no two people say the same name. Next spring Dorian puts the play on with the third act fixed, and Reid asks to be cast as one of the three. Ilana is in the back row for it.
+- **The Ogre’s Errand.** You gave it to her, and Reid is beside you. She walks it up the Coronation Road with the two of you either side, three hundred years late. Harlan asks the crowd who won the Festival and no two people say the same name. Next spring Dorian puts the play on with the third act fixed, and Reid asks to be cast as one of the hounds. Ilana is in the back row for it.
 - **The Poster.** You gave it to her, and Reid wasn’t reached. The debt is paid. The posters stay up. Within ten years there’s a statue of Reid of Ferrow’s Landing carrying the Jewel up the road. He’s Champion, he’s good at it, and he doesn’t come home. Mina lives with Mila’s gran.
 - **The Heavy Coat.** You carried it yourself. Arceus takes it out of your hands, the crowd gets its hero, and next spring there’s a new play with you in it. Ogerpon goes back into the wood. Nobody ever learns the old play was wrong. Harlan gives you his coat because he can’t think of a reason not to.
 
@@ -159,7 +161,7 @@ In all three the Legendaries Orin’s people woke go quiet once the Jewel is hom
 - Scenes: Gate B, the echo, Ilana in the vault, Orin on the stair, Ogerpon waking, the oath-stone, Mina on the stage, the walk up the road, three endings. Three short scenes with Mina.
 - Fights: Ilana and Reid as a pair (their teams exist). Ilana alone at Lv 100.
 - One count (Mina’s) and one choice (who carries it).
-- One small change in Chapter 1: the play on at Dorian’s playhouse is this one.
+- Nothing in Chapter 1: the poster, the shrine, the old man and the torn book are already there.
 
 ## The Charter: Tessa’s and Roman’s route
 
@@ -560,6 +562,7 @@ The order I’d build in:
 
 ### What’s weak
 
+- **Two ideas have an echo in the retired story.** It already had a wronged Ogre and a play that lies about her (the Mask), and its own Ruin route also ended behind a mirror, in a pact with a king who isn’t in this story any more (the Hollow Jewel). What’s new here is what the Ogre was carrying, the vaults entered from behind, the orders, and Reid walking your road. If either still feels like a repeat, tell me and I’ll replace it.
 - **Three new pieces of history have to be true at once.** Ogerpon’s errand, the old ones lying on the pieces, and glass that keeps what you did. I’ve checked them against each other and against every built line quoted on this page. I haven’t checked them against every line of Acts I to III.
 - **The Thaw invents the most.** Two things in the game carry it: Kyogre waiting at the ice, and the ribs on the Rib Road. The rest is new.
 - **The Charter splits on the coat.** A player who refuses it watches most of the route from outside, and that half is thinner.
@@ -575,7 +578,7 @@ The order I’d build in:
 1. **The spine.** After Orin, one lieutenant is what’s left, a different one on each route, and Orin is never the last fight. Yes or no?
 2. **The Thaw: may a Legendary die?** In New Ribs the unanswered ones don’t get up. If yes, they should be missing from the Registry after that ending.
 3. **The Charter: the coat.** Do you want the player able to wear the Mandate’s coat for seven chapters?
-4. **The Mask: Ogerpon.** Velmora’s oldest play is a lie about the Pokémon who tried to pay its debt. That changes what the old world’s Loyal Three were.
+4. **The Mask: Ogerpon.** Velmora’s oldest play is a lie about the Pokémon who tried to pay its debt. The retired story already had the Ogre wronged and the play a lie, so that half isn’t new. The new half is that she was carrying the Jewel home, and that this is how it broke. Is that enough of its own?
 5. **The Hollow Jewel: the glass and the orders.** You stop walking in by the front door, and respectable people are paying you.
 6. **The Keeper’s price.** Four Legendaries at Lv 100, back to back with no rest, for deciding on their behalf.
 

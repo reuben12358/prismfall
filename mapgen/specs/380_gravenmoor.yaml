@@ -528,7 +528,7 @@ events:
     move: fixed
     commands:
     - {script: "if (defined?(pf_trial_ready?) && (pf_trial_ready?(:AN_GIMMIGHOUL_COINS) rescue false))\n  pf_trial_talk(:AN_GIMMIGHOUL_COINS)\nelse\n  pbMessage(_INTL(\"\
-        Lantern-Priest: Forgive my staring, traveler — every dusk since the Fault, old bronze Gimmighoul coins have been turning up in Gravenmoor's collection plates.\"\
+        Lantern-Priest: Forgive my staring, traveler — every dusk since the tremors, old bronze Gimmighoul coins have been turning up in Gravenmoor's collection plates.\"\
         ))\n  pbMessage(_INTL(\"Lantern-Priest: Nine hundred and ninety-nine of them, stacked neat as tithes! Somewhere out in Antumbra, a chest Gimmighoul has decided\
         \ to become a parishioner.\"))\n  pbMessage(_INTL(\"Lantern-Priest: Bring word to the Antumbra Trials board if you follow the coin trail — the parish keeps\
         \ a bar of Relic Gold waiting for whoever settles its accounts.\"))\nend"}
@@ -666,7 +666,7 @@ events:
   - graphic: {sprite: NPC 18, dir: down, opacity: 255}
     trigger: action
     move: fixed
-    commands: ['Lantern-Priest: Since the Fault they''ve started *noticing* us. A child echo asked me the time yesterday.', 'Lantern-Priest: I told her. She said
+    commands: ['Lantern-Priest: Since the tremors they''ve started *noticing* us. A child echo asked me the time yesterday.', 'Lantern-Priest: I told her. She said
         ''thank you''. In two hundred years she''s never said thank you.']
 - type: event
   name: Graveyard Sexton

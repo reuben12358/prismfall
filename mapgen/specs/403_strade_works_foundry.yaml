@@ -285,7 +285,7 @@ events:
   - graphic: {sprite: trainer_FOREMAN, dir: up}
     trigger: action
     move: fixed
-    commands: ['Riveter: Airship hulls on the north gantry, mystery steel rings in the vault upstairs... Nobody tells the night shift what Voss is building, long
+    commands: ['Riveter: Airship hulls on the north gantry, mystery steel rings in the vault upstairs... Nobody tells the night shift what they''re building, long
         as the cheque clears.']
 - type: item
   name: Item 403 MetalCoat

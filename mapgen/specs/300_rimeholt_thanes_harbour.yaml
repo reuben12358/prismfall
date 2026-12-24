@@ -373,6 +373,22 @@ events:
     graphic: {sprite: NPC 20, dir: down}
     cond: {self: A}
     story: ch11
+  - cond:
+      var: [STORY_CHAPTER, 11]
+    graphic: {sprite: NPC 20, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - 'Ice-Fisher: Water''s open everywhere. Might as well fish it.'
+    - {script: 'pbReceiveItem(:SUPERROD)'}
+    - selfswitch: [A, true]
+    story: new_story_lines
+  - cond: {self: A}
+    graphic: {sprite: NPC 20, dir: down}
+    trigger: action
+    move: fixed
+    commands: ['Ice-Fisher: Water''s open everywhere. Might as well fish it.']
+    story: new_story_lines
 - type: event
   name: Harpooner Watch
   at: [4, 23]

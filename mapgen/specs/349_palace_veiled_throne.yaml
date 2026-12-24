@@ -114,7 +114,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {text: 'Court Herald: You enter the Veiled Throne of Antumbra. Speak plainly before Archseer Imre Dask and the six Elders of the Synod.'}
+    - {text: 'Court Herald: You enter the Veiled Throne of Antumbra. The Archseer isn''t sitting today. Speak plainly to the six Elders anyway.'}
 - type: sign
   name: Synod Charter Plaque
   at: [10, 22]

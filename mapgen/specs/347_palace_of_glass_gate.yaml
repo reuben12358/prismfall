@@ -91,7 +91,7 @@ events:
     trigger: action
     move: fixed
     commands: ['Synod Sentry: Beyond the Gatehouse doors stretches the Hall of Mirrors, where your reflection walks two beats behind your boots.', 'Synod Sentry:
-        Archseer Imre Dask and the ring of Synod seats await at the far end inside the Veiled Throne.']
+        The six Synod seats are at the far end, inside the Veiled Throne. The Archseer isn''t sitting today. His reflection''s out here, if you want a word with that.']
 - type: event
   name: Veiled Synod Sentry East
   at: [21, 15]

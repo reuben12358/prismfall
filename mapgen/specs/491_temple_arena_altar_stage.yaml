@@ -39,774 +39,774 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(1) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 1 (Blank Plate Plate — Dorian): The golden\
-        \ lock lies open and warm. Dorian released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 1 (Blank Plate Plate —\
-        \ Dorian): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 1 (Blank Plate Plate — Dorian):\
-        \ The Normal reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 1 (Blank Plate Plate — Dorian): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(1) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 1 (Normal — Dorian): The golden lock lies open\
+        \ and warm. Dorian released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 1 (Normal — Dorian): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 1 (Normal — Dorian): The Normal reliquary burns bright inside\
+        \ the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 1 (Normal — Dorian): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"))\n\
+        end"}
   - cond: {self: A}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(1) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 1 (Blank Plate Plate — Dorian): The golden\
-        \ lock lies open and warm. Dorian released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 1 (Blank Plate Plate —\
-        \ Dorian): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 1 (Blank Plate Plate — Dorian):\
-        \ The Normal reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 1 (Blank Plate Plate — Dorian): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(1) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 1 (Normal — Dorian): The golden lock lies open\
+        \ and warm. Dorian released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 1 (Normal — Dorian): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 1 (Normal — Dorian): The Normal reliquary burns bright inside\
+        \ the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 1 (Normal — Dorian): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"))\n\
+        end"}
   - cond: {self: B}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(1) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 1 (Blank Plate Plate — Dorian): The golden\
-        \ lock lies open and warm. Dorian released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 1 (Blank Plate Plate —\
-        \ Dorian): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 1 (Blank Plate Plate — Dorian):\
-        \ The Normal reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 1 (Blank Plate Plate — Dorian): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(1) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 1 (Normal — Dorian): The golden lock lies open\
+        \ and warm. Dorian released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 1 (Normal — Dorian): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 1 (Normal — Dorian): The Normal reliquary burns bright inside\
+        \ the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 1 (Normal — Dorian): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"))\n\
+        end"}
   - cond: {self: C}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(1) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 1 (Blank Plate Plate — Dorian): The golden\
-        \ lock lies open and warm. Dorian released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 1 (Blank Plate Plate —\
-        \ Dorian): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 1 (Blank Plate Plate — Dorian):\
-        \ The Normal reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 1 (Blank Plate Plate — Dorian): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(1) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 1 (Normal — Dorian): The golden lock lies open\
+        \ and warm. Dorian released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 1 (Normal — Dorian): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 1 (Normal — Dorian): The Normal reliquary burns bright inside\
+        \ the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 1 (Normal — Dorian): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"))\n\
+        end"}
   - cond: {self: D}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(1) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 1 (Blank Plate Plate — Dorian): The golden\
-        \ lock lies open and warm. Dorian released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 1 (Blank Plate Plate —\
-        \ Dorian): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 1 (Blank Plate Plate — Dorian):\
-        \ The Normal reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 1 (Blank Plate Plate — Dorian): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(1) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 1 (Normal — Dorian): The golden lock lies open\
+        \ and warm. Dorian released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 1 (Normal — Dorian): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 1 (Normal — Dorian): The Normal reliquary burns bright inside\
+        \ the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 1 (Normal — Dorian): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"))\n\
+        end"}
 - type: event
   name: Pylon 2
   at: [8, 5]
   pages:
   - trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(2) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate Plate — Tamsin): The golden\
-        \ lock lies open and warm. Tamsin released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate Plate —\
-        \ Tamsin): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate Plate — Tamsin):\
-        \ The Bug reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate Plate — Tamsin): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(2) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate — Tamsin): The golden lock\
+        \ lies open and warm. Tamsin released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate — Tamsin): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate — Tamsin): The Bug reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate — Tamsin): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: A}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(2) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate Plate — Tamsin): The golden\
-        \ lock lies open and warm. Tamsin released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate Plate —\
-        \ Tamsin): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate Plate — Tamsin):\
-        \ The Bug reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate Plate — Tamsin): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(2) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate — Tamsin): The golden lock\
+        \ lies open and warm. Tamsin released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate — Tamsin): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate — Tamsin): The Bug reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate — Tamsin): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: B}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(2) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate Plate — Tamsin): The golden\
-        \ lock lies open and warm. Tamsin released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate Plate —\
-        \ Tamsin): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate Plate — Tamsin):\
-        \ The Bug reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate Plate — Tamsin): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(2) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate — Tamsin): The golden lock\
+        \ lies open and warm. Tamsin released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate — Tamsin): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate — Tamsin): The Bug reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate — Tamsin): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: C}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(2) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate Plate — Tamsin): The golden\
-        \ lock lies open and warm. Tamsin released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate Plate —\
-        \ Tamsin): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate Plate — Tamsin):\
-        \ The Bug reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate Plate — Tamsin): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(2) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate — Tamsin): The golden lock\
+        \ lies open and warm. Tamsin released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate — Tamsin): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate — Tamsin): The Bug reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate — Tamsin): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: D}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(2) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate Plate — Tamsin): The golden\
-        \ lock lies open and warm. Tamsin released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate Plate —\
-        \ Tamsin): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate Plate — Tamsin):\
-        \ The Bug reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate Plate — Tamsin): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(2) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate — Tamsin): The golden lock\
+        \ lies open and warm. Tamsin released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate — Tamsin): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate — Tamsin): The Bug reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 2 (Insect Plate — Tamsin): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
 - type: event
   name: Pylon 3
   at: [10, 5]
   pages:
   - trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(3) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate Plate — Marisol): The golden\
-        \ lock lies open and warm. Marisol released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate Plate\
-        \ — Marisol): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate Plate —\
-        \ Marisol): The Water reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate Plate — Marisol): An empty\
-        \ marble-and-gold cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(3) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate — Marisol): The golden lock\
+        \ lies open and warm. Marisol released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate — Marisol):\
+        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate — Marisol): The Water\
+        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate — Marisol): An empty marble-and-gold cradle waiting\
+        \ for the Opening Ceremony.\"))\nend"}
   - cond: {self: A}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(3) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate Plate — Marisol): The golden\
-        \ lock lies open and warm. Marisol released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate Plate\
-        \ — Marisol): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate Plate —\
-        \ Marisol): The Water reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate Plate — Marisol): An empty\
-        \ marble-and-gold cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(3) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate — Marisol): The golden lock\
+        \ lies open and warm. Marisol released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate — Marisol):\
+        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate — Marisol): The Water\
+        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate — Marisol): An empty marble-and-gold cradle waiting\
+        \ for the Opening Ceremony.\"))\nend"}
   - cond: {self: B}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(3) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate Plate — Marisol): The golden\
-        \ lock lies open and warm. Marisol released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate Plate\
-        \ — Marisol): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate Plate —\
-        \ Marisol): The Water reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate Plate — Marisol): An empty\
-        \ marble-and-gold cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(3) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate — Marisol): The golden lock\
+        \ lies open and warm. Marisol released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate — Marisol):\
+        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate — Marisol): The Water\
+        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate — Marisol): An empty marble-and-gold cradle waiting\
+        \ for the Opening Ceremony.\"))\nend"}
   - cond: {self: C}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(3) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate Plate — Marisol): The golden\
-        \ lock lies open and warm. Marisol released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate Plate\
-        \ — Marisol): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate Plate —\
-        \ Marisol): The Water reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate Plate — Marisol): An empty\
-        \ marble-and-gold cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(3) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate — Marisol): The golden lock\
+        \ lies open and warm. Marisol released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate — Marisol):\
+        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate — Marisol): The Water\
+        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate — Marisol): An empty marble-and-gold cradle waiting\
+        \ for the Opening Ceremony.\"))\nend"}
   - cond: {self: D}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(3) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate Plate — Marisol): The golden\
-        \ lock lies open and warm. Marisol released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate Plate\
-        \ — Marisol): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate Plate —\
-        \ Marisol): The Water reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate Plate — Marisol): An empty\
-        \ marble-and-gold cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(3) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate — Marisol): The golden lock\
+        \ lies open and warm. Marisol released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate — Marisol):\
+        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate — Marisol): The Water\
+        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 3 (Splash Plate — Marisol): An empty marble-and-gold cradle waiting\
+        \ for the Opening Ceremony.\"))\nend"}
 - type: event
   name: Pylon 4
   at: [14, 5]
   pages:
   - trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(4) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate Plate — Rook): The golden lock\
-        \ lies open and warm. Rook released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate Plate — Rook): Scorched\
-        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate Plate — Rook): The Electric reliquary\
-        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate Plate — Rook): An empty marble-and-gold cradle waiting for the\
-        \ Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(4) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate — Rook): The golden lock lies\
+        \ open and warm. Rook released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate — Rook): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate — Rook): The Electric reliquary burns bright\
+        \ inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate — Rook): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"\
+        ))\nend"}
   - cond: {self: A}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(4) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate Plate — Rook): The golden lock\
-        \ lies open and warm. Rook released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate Plate — Rook): Scorched\
-        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate Plate — Rook): The Electric reliquary\
-        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate Plate — Rook): An empty marble-and-gold cradle waiting for the\
-        \ Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(4) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate — Rook): The golden lock lies\
+        \ open and warm. Rook released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate — Rook): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate — Rook): The Electric reliquary burns bright\
+        \ inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate — Rook): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"\
+        ))\nend"}
   - cond: {self: B}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(4) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate Plate — Rook): The golden lock\
-        \ lies open and warm. Rook released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate Plate — Rook): Scorched\
-        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate Plate — Rook): The Electric reliquary\
-        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate Plate — Rook): An empty marble-and-gold cradle waiting for the\
-        \ Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(4) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate — Rook): The golden lock lies\
+        \ open and warm. Rook released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate — Rook): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate — Rook): The Electric reliquary burns bright\
+        \ inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate — Rook): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"\
+        ))\nend"}
   - cond: {self: C}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(4) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate Plate — Rook): The golden lock\
-        \ lies open and warm. Rook released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate Plate — Rook): Scorched\
-        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate Plate — Rook): The Electric reliquary\
-        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate Plate — Rook): An empty marble-and-gold cradle waiting for the\
-        \ Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(4) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate — Rook): The golden lock lies\
+        \ open and warm. Rook released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate — Rook): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate — Rook): The Electric reliquary burns bright\
+        \ inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate — Rook): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"\
+        ))\nend"}
   - cond: {self: D}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(4) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate Plate — Rook): The golden lock\
-        \ lies open and warm. Rook released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate Plate — Rook): Scorched\
-        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate Plate — Rook): The Electric reliquary\
-        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate Plate — Rook): An empty marble-and-gold cradle waiting for the\
-        \ Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(4) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate — Rook): The golden lock lies\
+        \ open and warm. Rook released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate — Rook): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate — Rook): The Electric reliquary burns bright\
+        \ inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 4 (Zap Plate — Rook): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"\
+        ))\nend"}
 - type: event
   name: Pylon 5
   at: [16, 5]
   pages:
   - trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(5) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate Plate — Sahar): The golden lock\
-        \ lies open and warm. Sahar released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate Plate — Sahar):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate Plate — Sahar): The\
-        \ Ground reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate Plate — Sahar): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(5) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate — Sahar): The golden lock lies\
+        \ open and warm. Sahar released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate — Sahar): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate — Sahar): The Ground reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate — Sahar): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: A}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(5) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate Plate — Sahar): The golden lock\
-        \ lies open and warm. Sahar released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate Plate — Sahar):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate Plate — Sahar): The\
-        \ Ground reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate Plate — Sahar): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(5) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate — Sahar): The golden lock lies\
+        \ open and warm. Sahar released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate — Sahar): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate — Sahar): The Ground reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate — Sahar): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: B}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(5) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate Plate — Sahar): The golden lock\
-        \ lies open and warm. Sahar released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate Plate — Sahar):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate Plate — Sahar): The\
-        \ Ground reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate Plate — Sahar): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(5) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate — Sahar): The golden lock lies\
+        \ open and warm. Sahar released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate — Sahar): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate — Sahar): The Ground reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate — Sahar): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: C}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(5) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate Plate — Sahar): The golden lock\
-        \ lies open and warm. Sahar released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate Plate — Sahar):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate Plate — Sahar): The\
-        \ Ground reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate Plate — Sahar): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(5) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate — Sahar): The golden lock lies\
+        \ open and warm. Sahar released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate — Sahar): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate — Sahar): The Ground reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate — Sahar): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: D}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(5) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate Plate — Sahar): The golden lock\
-        \ lies open and warm. Sahar released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate Plate — Sahar):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate Plate — Sahar): The\
-        \ Ground reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate Plate — Sahar): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(5) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate — Sahar): The golden lock lies\
+        \ open and warm. Sahar released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate — Sahar): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate — Sahar): The Ground reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 5 (Earth Plate — Sahar): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
 - type: event
   name: Pylon 6
   at: [18, 6]
   pages:
   - trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(6) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate Plate — Corvin): The golden\
-        \ lock lies open and warm. Corvin released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate Plate —\
-        \ Corvin): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate Plate — Corvin):\
-        \ The Poison reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate Plate — Corvin): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(6) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate — Corvin): The golden lock lies\
+        \ open and warm. Corvin released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate — Corvin): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate — Corvin): The Poison reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate — Corvin): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: A}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(6) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate Plate — Corvin): The golden\
-        \ lock lies open and warm. Corvin released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate Plate —\
-        \ Corvin): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate Plate — Corvin):\
-        \ The Poison reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate Plate — Corvin): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(6) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate — Corvin): The golden lock lies\
+        \ open and warm. Corvin released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate — Corvin): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate — Corvin): The Poison reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate — Corvin): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: B}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(6) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate Plate — Corvin): The golden\
-        \ lock lies open and warm. Corvin released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate Plate —\
-        \ Corvin): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate Plate — Corvin):\
-        \ The Poison reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate Plate — Corvin): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(6) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate — Corvin): The golden lock lies\
+        \ open and warm. Corvin released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate — Corvin): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate — Corvin): The Poison reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate — Corvin): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: C}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(6) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate Plate — Corvin): The golden\
-        \ lock lies open and warm. Corvin released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate Plate —\
-        \ Corvin): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate Plate — Corvin):\
-        \ The Poison reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate Plate — Corvin): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(6) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate — Corvin): The golden lock lies\
+        \ open and warm. Corvin released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate — Corvin): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate — Corvin): The Poison reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate — Corvin): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: D}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(6) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate Plate — Corvin): The golden\
-        \ lock lies open and warm. Corvin released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate Plate —\
-        \ Corvin): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate Plate — Corvin):\
-        \ The Poison reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate Plate — Corvin): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(6) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate — Corvin): The golden lock lies\
+        \ open and warm. Corvin released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate — Corvin): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate — Corvin): The Poison reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 6 (Toxic Plate — Corvin): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
 - type: event
   name: Pylon 7
   at: [19, 8]
   pages:
   - trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(7) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate Plate — Brann): The golden lock\
-        \ lies open and warm. Brann released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate Plate — Brann):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate Plate — Brann): The\
-        \ Fire reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate Plate — Brann): An empty marble-and-gold cradle\
-        \ waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(7) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate — Brann): The golden lock lies\
+        \ open and warm. Brann released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate — Brann): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate — Brann): The Fire reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate — Brann): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: A}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(7) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate Plate — Brann): The golden lock\
-        \ lies open and warm. Brann released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate Plate — Brann):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate Plate — Brann): The\
-        \ Fire reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate Plate — Brann): An empty marble-and-gold cradle\
-        \ waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(7) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate — Brann): The golden lock lies\
+        \ open and warm. Brann released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate — Brann): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate — Brann): The Fire reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate — Brann): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: B}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(7) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate Plate — Brann): The golden lock\
-        \ lies open and warm. Brann released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate Plate — Brann):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate Plate — Brann): The\
-        \ Fire reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate Plate — Brann): An empty marble-and-gold cradle\
-        \ waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(7) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate — Brann): The golden lock lies\
+        \ open and warm. Brann released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate — Brann): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate — Brann): The Fire reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate — Brann): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: C}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(7) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate Plate — Brann): The golden lock\
-        \ lies open and warm. Brann released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate Plate — Brann):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate Plate — Brann): The\
-        \ Fire reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate Plate — Brann): An empty marble-and-gold cradle\
-        \ waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(7) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate — Brann): The golden lock lies\
+        \ open and warm. Brann released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate — Brann): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate — Brann): The Fire reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate — Brann): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: D}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(7) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate Plate — Brann): The golden lock\
-        \ lies open and warm. Brann released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate Plate — Brann):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate Plate — Brann): The\
-        \ Fire reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate Plate — Brann): An empty marble-and-gold cradle\
-        \ waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(7) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate — Brann): The golden lock lies\
+        \ open and warm. Brann released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate — Brann): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate — Brann): The Fire reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 7 (Flame Plate — Brann): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
 - type: event
   name: Pylon 8
   at: [19, 10]
   pages:
   - trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(8) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate Plate — Kaito): The golden lock\
-        \ lies open and warm. Kaito released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate Plate — Kaito):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate Plate — Kaito): The Fighting\
-        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate Plate — Kaito): An empty marble-and-gold cradle waiting\
-        \ for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(8) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate — Kaito): The golden lock lies\
+        \ open and warm. Kaito released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate — Kaito): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate — Kaito): The Fighting reliquary burns bright\
+        \ inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate — Kaito): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"\
+        ))\nend"}
   - cond: {self: A}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(8) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate Plate — Kaito): The golden lock\
-        \ lies open and warm. Kaito released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate Plate — Kaito):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate Plate — Kaito): The Fighting\
-        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate Plate — Kaito): An empty marble-and-gold cradle waiting\
-        \ for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(8) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate — Kaito): The golden lock lies\
+        \ open and warm. Kaito released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate — Kaito): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate — Kaito): The Fighting reliquary burns bright\
+        \ inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate — Kaito): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"\
+        ))\nend"}
   - cond: {self: B}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(8) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate Plate — Kaito): The golden lock\
-        \ lies open and warm. Kaito released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate Plate — Kaito):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate Plate — Kaito): The Fighting\
-        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate Plate — Kaito): An empty marble-and-gold cradle waiting\
-        \ for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(8) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate — Kaito): The golden lock lies\
+        \ open and warm. Kaito released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate — Kaito): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate — Kaito): The Fighting reliquary burns bright\
+        \ inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate — Kaito): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"\
+        ))\nend"}
   - cond: {self: C}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(8) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate Plate — Kaito): The golden lock\
-        \ lies open and warm. Kaito released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate Plate — Kaito):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate Plate — Kaito): The Fighting\
-        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate Plate — Kaito): An empty marble-and-gold cradle waiting\
-        \ for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(8) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate — Kaito): The golden lock lies\
+        \ open and warm. Kaito released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate — Kaito): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate — Kaito): The Fighting reliquary burns bright\
+        \ inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate — Kaito): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"\
+        ))\nend"}
   - cond: {self: D}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(8) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate Plate — Kaito): The golden lock\
-        \ lies open and warm. Kaito released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate Plate — Kaito):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate Plate — Kaito): The Fighting\
-        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate Plate — Kaito): An empty marble-and-gold cradle waiting\
-        \ for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(8) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate — Kaito): The golden lock lies\
+        \ open and warm. Kaito released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate — Kaito): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate — Kaito): The Fighting reliquary burns bright\
+        \ inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 8 (Fist Plate — Kaito): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"\
+        ))\nend"}
 - type: event
   name: Pylon 9
   at: [19, 12]
   pages:
   - trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(9) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate Plate — Juno): The golden lock\
-        \ lies open and warm. Juno released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate Plate — Juno):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate Plate — Juno): The\
-        \ Grass reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate Plate — Juno): An empty marble-and-gold cradle\
-        \ waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(9) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate — Juno): The golden lock lies\
+        \ open and warm. Juno released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate — Juno): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate — Juno): The Grass reliquary burns bright\
+        \ inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate — Juno): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"\
+        ))\nend"}
   - cond: {self: A}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(9) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate Plate — Juno): The golden lock\
-        \ lies open and warm. Juno released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate Plate — Juno):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate Plate — Juno): The\
-        \ Grass reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate Plate — Juno): An empty marble-and-gold cradle\
-        \ waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(9) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate — Juno): The golden lock lies\
+        \ open and warm. Juno released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate — Juno): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate — Juno): The Grass reliquary burns bright\
+        \ inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate — Juno): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"\
+        ))\nend"}
   - cond: {self: B}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(9) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate Plate — Juno): The golden lock\
-        \ lies open and warm. Juno released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate Plate — Juno):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate Plate — Juno): The\
-        \ Grass reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate Plate — Juno): An empty marble-and-gold cradle\
-        \ waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(9) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate — Juno): The golden lock lies\
+        \ open and warm. Juno released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate — Juno): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate — Juno): The Grass reliquary burns bright\
+        \ inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate — Juno): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"\
+        ))\nend"}
   - cond: {self: C}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(9) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate Plate — Juno): The golden lock\
-        \ lies open and warm. Juno released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate Plate — Juno):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate Plate — Juno): The\
-        \ Grass reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate Plate — Juno): An empty marble-and-gold cradle\
-        \ waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(9) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate — Juno): The golden lock lies\
+        \ open and warm. Juno released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate — Juno): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate — Juno): The Grass reliquary burns bright\
+        \ inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate — Juno): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"\
+        ))\nend"}
   - cond: {self: D}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(9) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate Plate — Juno): The golden lock\
-        \ lies open and warm. Juno released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate Plate — Juno):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate Plate — Juno): The\
-        \ Grass reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate Plate — Juno): An empty marble-and-gold cradle\
-        \ waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(9) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate — Juno): The golden lock lies\
+        \ open and warm. Juno released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate — Juno): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate — Juno): The Grass reliquary burns bright\
+        \ inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 9 (Meadow Plate — Juno): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"\
+        ))\nend"}
 - type: event
   name: Pylon 10
   at: [18, 14]
   pages:
   - trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(10) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate Plate — Anja): The golden\
-        \ lock lies open and warm. Anja released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate Plate —\
-        \ Anja): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate Plate — Anja):\
-        \ The Ice reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate Plate — Anja): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(10) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate — Anja): The golden lock\
+        \ lies open and warm. Anja released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate — Anja): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate — Anja): The Ice reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate — Anja): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: A}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(10) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate Plate — Anja): The golden\
-        \ lock lies open and warm. Anja released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate Plate —\
-        \ Anja): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate Plate — Anja):\
-        \ The Ice reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate Plate — Anja): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(10) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate — Anja): The golden lock\
+        \ lies open and warm. Anja released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate — Anja): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate — Anja): The Ice reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate — Anja): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: B}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(10) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate Plate — Anja): The golden\
-        \ lock lies open and warm. Anja released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate Plate —\
-        \ Anja): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate Plate — Anja):\
-        \ The Ice reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate Plate — Anja): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(10) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate — Anja): The golden lock\
+        \ lies open and warm. Anja released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate — Anja): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate — Anja): The Ice reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate — Anja): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: C}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(10) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate Plate — Anja): The golden\
-        \ lock lies open and warm. Anja released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate Plate —\
-        \ Anja): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate Plate — Anja):\
-        \ The Ice reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate Plate — Anja): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(10) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate — Anja): The golden lock\
+        \ lies open and warm. Anja released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate — Anja): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate — Anja): The Ice reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate — Anja): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: D}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(10) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate Plate — Anja): The golden\
-        \ lock lies open and warm. Anja released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate Plate —\
-        \ Anja): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate Plate — Anja):\
-        \ The Ice reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate Plate — Anja): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(10) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate — Anja): The golden lock\
+        \ lies open and warm. Anja released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate — Anja): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate — Anja): The Ice reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 10 (Icicle Plate — Anja): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
 - type: event
   name: Pylon 11
   at: [16, 15]
   pages:
   - trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(11) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate Plate — Odessa): The golden\
-        \ lock lies open and warm. Odessa released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate Plate — Odessa):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate Plate — Odessa): The\
-        \ Flying reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate Plate — Odessa): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(11) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate — Odessa): The golden lock lies\
+        \ open and warm. Odessa released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate — Odessa): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate — Odessa): The Flying reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate — Odessa): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: A}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(11) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate Plate — Odessa): The golden\
-        \ lock lies open and warm. Odessa released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate Plate — Odessa):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate Plate — Odessa): The\
-        \ Flying reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate Plate — Odessa): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(11) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate — Odessa): The golden lock lies\
+        \ open and warm. Odessa released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate — Odessa): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate — Odessa): The Flying reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate — Odessa): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: B}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(11) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate Plate — Odessa): The golden\
-        \ lock lies open and warm. Odessa released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate Plate — Odessa):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate Plate — Odessa): The\
-        \ Flying reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate Plate — Odessa): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(11) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate — Odessa): The golden lock lies\
+        \ open and warm. Odessa released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate — Odessa): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate — Odessa): The Flying reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate — Odessa): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: C}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(11) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate Plate — Odessa): The golden\
-        \ lock lies open and warm. Odessa released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate Plate — Odessa):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate Plate — Odessa): The\
-        \ Flying reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate Plate — Odessa): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(11) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate — Odessa): The golden lock lies\
+        \ open and warm. Odessa released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate — Odessa): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate — Odessa): The Flying reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate — Odessa): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: D}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(11) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate Plate — Odessa): The golden\
-        \ lock lies open and warm. Odessa released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate Plate — Odessa):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate Plate — Odessa): The\
-        \ Flying reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate Plate — Odessa): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(11) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate — Odessa): The golden lock lies\
+        \ open and warm. Odessa released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate — Odessa): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate — Odessa): The Flying reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 11 (Sky Plate — Odessa): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
 - type: event
   name: Pylon 12
   at: [14, 15]
   pages:
   - trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(12) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate Plate — Ilsa): The golden lock\
-        \ lies open and warm. Ilsa released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate Plate — Ilsa):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate Plate — Ilsa): The Psychic\
-        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate Plate — Ilsa): An empty marble-and-gold cradle waiting\
-        \ for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(12) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate — Ilsa): The golden lock lies\
+        \ open and warm. Ilsa released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate — Ilsa): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate — Ilsa): The Psychic reliquary burns bright\
+        \ inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate — Ilsa): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"\
+        ))\nend"}
   - cond: {self: A}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(12) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate Plate — Ilsa): The golden lock\
-        \ lies open and warm. Ilsa released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate Plate — Ilsa):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate Plate — Ilsa): The Psychic\
-        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate Plate — Ilsa): An empty marble-and-gold cradle waiting\
-        \ for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(12) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate — Ilsa): The golden lock lies\
+        \ open and warm. Ilsa released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate — Ilsa): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate — Ilsa): The Psychic reliquary burns bright\
+        \ inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate — Ilsa): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"\
+        ))\nend"}
   - cond: {self: B}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(12) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate Plate — Ilsa): The golden lock\
-        \ lies open and warm. Ilsa released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate Plate — Ilsa):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate Plate — Ilsa): The Psychic\
-        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate Plate — Ilsa): An empty marble-and-gold cradle waiting\
-        \ for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(12) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate — Ilsa): The golden lock lies\
+        \ open and warm. Ilsa released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate — Ilsa): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate — Ilsa): The Psychic reliquary burns bright\
+        \ inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate — Ilsa): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"\
+        ))\nend"}
   - cond: {self: C}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(12) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate Plate — Ilsa): The golden lock\
-        \ lies open and warm. Ilsa released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate Plate — Ilsa):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate Plate — Ilsa): The Psychic\
-        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate Plate — Ilsa): An empty marble-and-gold cradle waiting\
-        \ for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(12) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate — Ilsa): The golden lock lies\
+        \ open and warm. Ilsa released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate — Ilsa): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate — Ilsa): The Psychic reliquary burns bright\
+        \ inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate — Ilsa): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"\
+        ))\nend"}
   - cond: {self: D}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(12) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate Plate — Ilsa): The golden lock\
-        \ lies open and warm. Ilsa released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate Plate — Ilsa):\
-        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate Plate — Ilsa): The Psychic\
-        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate Plate — Ilsa): An empty marble-and-gold cradle waiting\
-        \ for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(12) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate — Ilsa): The golden lock lies\
+        \ open and warm. Ilsa released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate — Ilsa): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate — Ilsa): The Psychic reliquary burns bright\
+        \ inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 12 (Mind Plate — Ilsa): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"\
+        ))\nend"}
 - type: event
   name: Pylon 13
   at: [10, 15]
   pages:
   - trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(13) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate Plate — Bastian): The golden\
-        \ lock lies open and warm. Bastian released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate Plate\
-        \ — Bastian): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate Plate —\
-        \ Bastian): The Rock reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate Plate — Bastian): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(13) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate — Bastian): The golden lock\
+        \ lies open and warm. Bastian released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate — Bastian):\
+        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate — Bastian): The Rock\
+        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate — Bastian): An empty marble-and-gold cradle waiting\
+        \ for the Opening Ceremony.\"))\nend"}
   - cond: {self: A}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(13) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate Plate — Bastian): The golden\
-        \ lock lies open and warm. Bastian released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate Plate\
-        \ — Bastian): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate Plate —\
-        \ Bastian): The Rock reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate Plate — Bastian): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(13) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate — Bastian): The golden lock\
+        \ lies open and warm. Bastian released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate — Bastian):\
+        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate — Bastian): The Rock\
+        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate — Bastian): An empty marble-and-gold cradle waiting\
+        \ for the Opening Ceremony.\"))\nend"}
   - cond: {self: B}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(13) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate Plate — Bastian): The golden\
-        \ lock lies open and warm. Bastian released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate Plate\
-        \ — Bastian): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate Plate —\
-        \ Bastian): The Rock reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate Plate — Bastian): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(13) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate — Bastian): The golden lock\
+        \ lies open and warm. Bastian released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate — Bastian):\
+        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate — Bastian): The Rock\
+        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate — Bastian): An empty marble-and-gold cradle waiting\
+        \ for the Opening Ceremony.\"))\nend"}
   - cond: {self: C}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(13) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate Plate — Bastian): The golden\
-        \ lock lies open and warm. Bastian released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate Plate\
-        \ — Bastian): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate Plate —\
-        \ Bastian): The Rock reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate Plate — Bastian): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(13) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate — Bastian): The golden lock\
+        \ lies open and warm. Bastian released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate — Bastian):\
+        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate — Bastian): The Rock\
+        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate — Bastian): An empty marble-and-gold cradle waiting\
+        \ for the Opening Ceremony.\"))\nend"}
   - cond: {self: D}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(13) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate Plate — Bastian): The golden\
-        \ lock lies open and warm. Bastian released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate Plate\
-        \ — Bastian): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate Plate —\
-        \ Bastian): The Rock reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate Plate — Bastian): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(13) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate — Bastian): The golden lock\
+        \ lies open and warm. Bastian released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate — Bastian):\
+        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate — Bastian): The Rock\
+        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 13 (Stone Plate — Bastian): An empty marble-and-gold cradle waiting\
+        \ for the Opening Ceremony.\"))\nend"}
 - type: event
   name: Pylon 14
   at: [8, 15]
   pages:
   - trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(14) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate Plate — Ysolde): The golden\
-        \ lock lies open and warm. Ysolde released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate Plate\
-        \ — Ysolde): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate Plate —\
-        \ Ysolde): The Ghost reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate Plate — Ysolde): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(14) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate — Ysolde): The golden lock\
+        \ lies open and warm. Ysolde released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate — Ysolde):\
+        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate — Ysolde): The Ghost\
+        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate — Ysolde): An empty marble-and-gold cradle waiting\
+        \ for the Opening Ceremony.\"))\nend"}
   - cond: {self: A}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(14) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate Plate — Ysolde): The golden\
-        \ lock lies open and warm. Ysolde released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate Plate\
-        \ — Ysolde): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate Plate —\
-        \ Ysolde): The Ghost reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate Plate — Ysolde): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(14) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate — Ysolde): The golden lock\
+        \ lies open and warm. Ysolde released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate — Ysolde):\
+        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate — Ysolde): The Ghost\
+        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate — Ysolde): An empty marble-and-gold cradle waiting\
+        \ for the Opening Ceremony.\"))\nend"}
   - cond: {self: B}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(14) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate Plate — Ysolde): The golden\
-        \ lock lies open and warm. Ysolde released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate Plate\
-        \ — Ysolde): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate Plate —\
-        \ Ysolde): The Ghost reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate Plate — Ysolde): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(14) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate — Ysolde): The golden lock\
+        \ lies open and warm. Ysolde released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate — Ysolde):\
+        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate — Ysolde): The Ghost\
+        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate — Ysolde): An empty marble-and-gold cradle waiting\
+        \ for the Opening Ceremony.\"))\nend"}
   - cond: {self: C}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(14) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate Plate — Ysolde): The golden\
-        \ lock lies open and warm. Ysolde released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate Plate\
-        \ — Ysolde): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate Plate —\
-        \ Ysolde): The Ghost reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate Plate — Ysolde): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(14) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate — Ysolde): The golden lock\
+        \ lies open and warm. Ysolde released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate — Ysolde):\
+        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate — Ysolde): The Ghost\
+        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate — Ysolde): An empty marble-and-gold cradle waiting\
+        \ for the Opening Ceremony.\"))\nend"}
   - cond: {self: D}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(14) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate Plate — Ysolde): The golden\
-        \ lock lies open and warm. Ysolde released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate Plate\
-        \ — Ysolde): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate Plate —\
-        \ Ysolde): The Ghost reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate Plate — Ysolde): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(14) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate — Ysolde): The golden lock\
+        \ lies open and warm. Ysolde released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate — Ysolde):\
+        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate — Ysolde): The Ghost\
+        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 14 (Spooky Plate — Ysolde): An empty marble-and-gold cradle waiting\
+        \ for the Opening Ceremony.\"))\nend"}
 - type: event
   name: Pylon 15
   at: [6, 14]
   pages:
   - trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(15) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate Plate — Magnus): The golden\
-        \ lock lies open and warm. Magnus released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate Plate —\
-        \ Magnus): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate Plate — Magnus):\
-        \ The Steel reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate Plate — Magnus): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(15) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate — Magnus): The golden lock\
+        \ lies open and warm. Magnus released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate — Magnus): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate — Magnus): The Steel reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate — Magnus): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: A}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(15) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate Plate — Magnus): The golden\
-        \ lock lies open and warm. Magnus released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate Plate —\
-        \ Magnus): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate Plate — Magnus):\
-        \ The Steel reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate Plate — Magnus): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(15) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate — Magnus): The golden lock\
+        \ lies open and warm. Magnus released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate — Magnus): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate — Magnus): The Steel reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate — Magnus): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: B}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(15) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate Plate — Magnus): The golden\
-        \ lock lies open and warm. Magnus released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate Plate —\
-        \ Magnus): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate Plate — Magnus):\
-        \ The Steel reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate Plate — Magnus): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(15) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate — Magnus): The golden lock\
+        \ lies open and warm. Magnus released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate — Magnus): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate — Magnus): The Steel reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate — Magnus): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: C}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(15) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate Plate — Magnus): The golden\
-        \ lock lies open and warm. Magnus released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate Plate —\
-        \ Magnus): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate Plate — Magnus):\
-        \ The Steel reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate Plate — Magnus): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(15) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate — Magnus): The golden lock\
+        \ lies open and warm. Magnus released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate — Magnus): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate — Magnus): The Steel reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate — Magnus): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: D}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(15) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate Plate — Magnus): The golden\
-        \ lock lies open and warm. Magnus released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate Plate —\
-        \ Magnus): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate Plate — Magnus):\
-        \ The Steel reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate Plate — Magnus): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(15) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate — Magnus): The golden lock\
+        \ lies open and warm. Magnus released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate — Magnus): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate — Magnus): The Steel reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 15 (Iron Plate — Magnus): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
 - type: event
   name: Pylon 16
   at: [5, 12]
   pages:
   - trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(16) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate Plate — Nyx): The golden lock\
-        \ lies open and warm. Nyx released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate Plate — Nyx): Scorched\
-        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate Plate — Nyx): The Dark reliquary\
-        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate Plate — Nyx): An empty marble-and-gold cradle waiting for\
-        \ the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(16) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate — Nyx): The golden lock lies\
+        \ open and warm. Nyx released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate — Nyx): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate — Nyx): The Dark reliquary burns bright\
+        \ inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate — Nyx): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"\
+        ))\nend"}
   - cond: {self: A}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(16) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate Plate — Nyx): The golden lock\
-        \ lies open and warm. Nyx released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate Plate — Nyx): Scorched\
-        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate Plate — Nyx): The Dark reliquary\
-        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate Plate — Nyx): An empty marble-and-gold cradle waiting for\
-        \ the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(16) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate — Nyx): The golden lock lies\
+        \ open and warm. Nyx released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate — Nyx): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate — Nyx): The Dark reliquary burns bright\
+        \ inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate — Nyx): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"\
+        ))\nend"}
   - cond: {self: B}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(16) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate Plate — Nyx): The golden lock\
-        \ lies open and warm. Nyx released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate Plate — Nyx): Scorched\
-        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate Plate — Nyx): The Dark reliquary\
-        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate Plate — Nyx): An empty marble-and-gold cradle waiting for\
-        \ the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(16) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate — Nyx): The golden lock lies\
+        \ open and warm. Nyx released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate — Nyx): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate — Nyx): The Dark reliquary burns bright\
+        \ inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate — Nyx): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"\
+        ))\nend"}
   - cond: {self: C}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(16) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate Plate — Nyx): The golden lock\
-        \ lies open and warm. Nyx released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate Plate — Nyx): Scorched\
-        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate Plate — Nyx): The Dark reliquary\
-        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate Plate — Nyx): An empty marble-and-gold cradle waiting for\
-        \ the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(16) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate — Nyx): The golden lock lies\
+        \ open and warm. Nyx released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate — Nyx): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate — Nyx): The Dark reliquary burns bright\
+        \ inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate — Nyx): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"\
+        ))\nend"}
   - cond: {self: D}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(16) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate Plate — Nyx): The golden lock\
-        \ lies open and warm. Nyx released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate Plate — Nyx): Scorched\
-        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate Plate — Nyx): The Dark reliquary\
-        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate Plate — Nyx): An empty marble-and-gold cradle waiting for\
-        \ the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(16) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate — Nyx): The golden lock lies\
+        \ open and warm. Nyx released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate — Nyx): Scorched violet-dark\
+        \ where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate — Nyx): The Dark reliquary burns bright\
+        \ inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 16 (Dread Plate — Nyx): An empty marble-and-gold cradle waiting for the Opening Ceremony.\"\
+        ))\nend"}
 - type: event
   name: Pylon 17
   at: [5, 10]
   pages:
   - trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(17) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate Plate — Celestine): The golden\
-        \ lock lies open and warm. Celestine released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate Plate\
-        \ — Celestine): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate Plate\
-        \ — Celestine): The Fairy reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate Plate — Celestine): An\
-        \ empty marble-and-gold cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(17) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate — Celestine): The golden lock\
+        \ lies open and warm. Celestine released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate — Celestine):\
+        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate — Celestine): The Fairy\
+        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate — Celestine): An empty marble-and-gold cradle waiting\
+        \ for the Opening Ceremony.\"))\nend"}
   - cond: {self: A}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(17) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate Plate — Celestine): The golden\
-        \ lock lies open and warm. Celestine released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate Plate\
-        \ — Celestine): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate Plate\
-        \ — Celestine): The Fairy reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate Plate — Celestine): An\
-        \ empty marble-and-gold cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(17) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate — Celestine): The golden lock\
+        \ lies open and warm. Celestine released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate — Celestine):\
+        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate — Celestine): The Fairy\
+        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate — Celestine): An empty marble-and-gold cradle waiting\
+        \ for the Opening Ceremony.\"))\nend"}
   - cond: {self: B}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(17) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate Plate — Celestine): The golden\
-        \ lock lies open and warm. Celestine released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate Plate\
-        \ — Celestine): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate Plate\
-        \ — Celestine): The Fairy reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate Plate — Celestine): An\
-        \ empty marble-and-gold cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(17) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate — Celestine): The golden lock\
+        \ lies open and warm. Celestine released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate — Celestine):\
+        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate — Celestine): The Fairy\
+        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate — Celestine): An empty marble-and-gold cradle waiting\
+        \ for the Opening Ceremony.\"))\nend"}
   - cond: {self: C}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(17) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate Plate — Celestine): The golden\
-        \ lock lies open and warm. Celestine released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate Plate\
-        \ — Celestine): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate Plate\
-        \ — Celestine): The Fairy reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate Plate — Celestine): An\
-        \ empty marble-and-gold cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(17) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate — Celestine): The golden lock\
+        \ lies open and warm. Celestine released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate — Celestine):\
+        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate — Celestine): The Fairy\
+        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate — Celestine): An empty marble-and-gold cradle waiting\
+        \ for the Opening Ceremony.\"))\nend"}
   - cond: {self: D}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(17) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate Plate — Celestine): The golden\
-        \ lock lies open and warm. Celestine released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate Plate\
-        \ — Celestine): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate Plate\
-        \ — Celestine): The Fairy reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate Plate — Celestine): An\
-        \ empty marble-and-gold cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(17) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate — Celestine): The golden lock\
+        \ lies open and warm. Celestine released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate — Celestine):\
+        \ Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate — Celestine): The Fairy\
+        \ reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 17 (Pixie Plate — Celestine): An empty marble-and-gold cradle waiting\
+        \ for the Opening Ceremony.\"))\nend"}
 - type: event
   name: Pylon 18
   at: [5, 8]
   pages:
   - trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(18) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate Plate — Sigrun): The golden\
-        \ lock lies open and warm. Sigrun released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate Plate —\
-        \ Sigrun): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate Plate — Sigrun):\
-        \ The Dragon reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate Plate — Sigrun): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(18) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate — Sigrun): The golden lock\
+        \ lies open and warm. Sigrun released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate — Sigrun): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate — Sigrun): The Dragon reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate — Sigrun): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: A}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(18) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate Plate — Sigrun): The golden\
-        \ lock lies open and warm. Sigrun released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate Plate —\
-        \ Sigrun): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate Plate — Sigrun):\
-        \ The Dragon reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate Plate — Sigrun): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(18) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate — Sigrun): The golden lock\
+        \ lies open and warm. Sigrun released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate — Sigrun): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate — Sigrun): The Dragon reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate — Sigrun): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: B}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(18) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate Plate — Sigrun): The golden\
-        \ lock lies open and warm. Sigrun released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate Plate —\
-        \ Sigrun): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate Plate — Sigrun):\
-        \ The Dragon reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate Plate — Sigrun): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(18) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate — Sigrun): The golden lock\
+        \ lies open and warm. Sigrun released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate — Sigrun): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate — Sigrun): The Dragon reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate — Sigrun): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: C}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(18) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate Plate — Sigrun): The golden\
-        \ lock lies open and warm. Sigrun released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate Plate —\
-        \ Sigrun): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate Plate — Sigrun):\
-        \ The Dragon reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate Plate — Sigrun): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(18) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate — Sigrun): The golden lock\
+        \ lies open and warm. Sigrun released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate — Sigrun): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate — Sigrun): The Dragon reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate — Sigrun): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
   - cond: {self: D}
     trigger: action
     commands:
-    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(18) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate Plate — Sigrun): The golden\
-        \ lock lies open and warm. Sigrun released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate Plate —\
-        \ Sigrun): Scorched violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate Plate — Sigrun):\
-        \ The Dragon reliquary burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate Plate — Sigrun): An empty marble-and-gold\
-        \ cradle waiting for the Opening Ceremony.\"))\nend"}
+    - {script: "st = (defined?(pf_lock_state) ? pf_lock_state(18) : nil)\nif st == :released\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate — Sigrun): The golden lock\
+        \ lies open and warm. Sigrun released the Plate freely.\"))\nelsif st == :refused || st == :forced\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate — Sigrun): Scorched\
+        \ violet-dark where the golden lock was torn apart.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate — Sigrun): The Dragon reliquary\
+        \ burns bright inside the Concordance Ring.\"))\nelse\n  pbMessage(_INTL(\"PYLON 18 (Draco Plate — Sigrun): An empty marble-and-gold cradle waiting for the\
+        \ Opening Ceremony.\"))\nend"}
 - type: event
   name: Valen
   at: [12, 7]

@@ -514,7 +514,7 @@ for nm in ('Boy (town)', "Boy's Mother (town)", 'Woman with crate (town)'):
 
 # ===================================================================================================== 101-108 interiors
 NURSE_FL = 'Welcome! We heal Pokémon for free. We can\'t do anything about feelings, but there\'s tea.'
-NURSE_BW = 'We heal for free. The scanner at the door is new. It told me I\'m "Insect, Briarwick". I\'ve lived here forty years, I\'d worked it out.'
+NURSE_BW = 'We heal for free. Mind the step on your way out. It catches everybody.'
 NO_MON = [IF('$player.party_count == 0', ["\\rOh, you don't have one yet! Come back when you do. I'll act surprised.", {'exit': True}])]
 
 add(101, talk('Trainer at PC', 'NPC 17', 'down', [N('Trainer', 'They put a weather chime on our Center door last week too. Mine rings "gale warning" every time I come in. I KNOW, door.')]))

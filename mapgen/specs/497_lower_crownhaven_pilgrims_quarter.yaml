@@ -128,8 +128,8 @@ events:
     commands:
     - {script: "if $game_switches[160]\n  pbMessage(_INTL(\"Pilgrim Grandmother: My granddaughter squeezed my hand at dawn. Ten years of glass — and she remembered\
         \ every lullaby I sang to her.\"))\nelse\n  pbMessage(_INTL(\"Pilgrim Grandmother: My granddaughter was caught at the edge of the Glassfall ten years ago.\
-        \ The Accord tells us the Tuning keeps the rest safe, so we fold paper stars and wait.\"))\n  pbMessage(_INTL(\"Pilgrim Grandmother: Doctor Corvin wrote to\
-        \ us once — said the Fixed still dream. So we tell them good stories every night, just in case they're listening.\"))\nend"}
+        \ The Council says it can't happen twice. So we fold paper stars, and we wait.\"))\n  pbMessage(_INTL(\"Pilgrim Grandmother: Doctor Corvin wrote to us once\
+        \ — said the Fixed still dream. So we tell them good stories every night, just in case they're listening.\"))\nend"}
 - type: event
   name: Retired Mason
   at: [24, 21]
@@ -138,8 +138,9 @@ events:
     trigger: action
     move: fixed
     step_anime: false
-    commands: ['Retired Mason: Up on Basilica Close it''s all white marble and trumpet fanfare. Down here in the Pilgrims'' Quarter we remember what ten years of
-        the Tuning actually cost ordinary folk.', 'Retired Mason: Look out for one another — that''s the only law that never cracked in three hundred years.']
+    commands: ['Retired Mason: Up on Basilica Close it''s all white marble and trumpet fanfare. Down here in the Pilgrims'' Quarter we remember who was standing on
+        that wall ten years ago. It wasn''t anybody with a trumpet.', 'Retired Mason: Look out for one another — that''s the only law that never cracked in three
+        hundred years.']
 - type: event
   name: Pilgrim Child
   at: [15, 22]

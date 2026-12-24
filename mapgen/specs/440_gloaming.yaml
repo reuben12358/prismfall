@@ -504,8 +504,8 @@ events:
     - {script: 'pbSEPlay("Ring Glass Harmonic", 65, 130) rescue nil
 
         pfm_flash(255, 220, 140, 12, 110)'}
-    - 'Moth Vendor: Something rare for the colorless walker? Fresh from the twilight eaves.'
-    - 'Moth Vendor: How about the true answer to your mother''s final question?'
+    - 'Moth Vendor: Something rare for a long walker? Fresh from the twilight eaves.'
+    - 'Moth Vendor: How about the true answer to the last thing you wondered before you fell asleep?'
     - choices: [Buy it., Ask what it costs., Walk on.]
       branches:
       - - 'Moth Vendor: Oh, lovely. No need to trouble yourself asking the price. You''ll pay nicely either way.'

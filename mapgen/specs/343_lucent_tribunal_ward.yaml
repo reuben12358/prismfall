@@ -52,7 +52,7 @@ events:
             \ Fault. Accord bailiffs are clearing shattered panes from the steps.\"))\nelsif $game_variables[134].to_i == 7\n  pbMessage(_INTL(\"THE GLASS COURT ROTUNDA\
             \ — The gallery doors gleam beneath the clear glass dome. Within, eighteen choristers wait behind Sovereign Valen's white chair.\"))\n  pbMessage(_INTL(\"\
             Court Bailiff: 'Witnesses and Wardens are taking their seats — the tribunal docket is set for morning!'\"))\nelse\n  pbMessage(_INTL(\"THE GLASS COURT\
-            \ ROTUNDA — Accord High Tribunal Chamber. Presiding: Sovereign Valen. Hosting: Provost Ilsa Marr.\"))\nend"}
+            \ ROTUNDA — Accord High Tribunal Chamber. Presiding: Provost Ilsa Marr.\"))\nend"}
     trigger: action
     move: fixed
     story: ch13
@@ -63,11 +63,11 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[137]\n  pbMessage(_INTL(\"ACCORD BROADCAST SCREEN: ◆ SEISMIC FAULT BULLETIN ◆ — Tremor recorded across all eighteen Plates. South\
-        \ coast tides receding off Zenith; drowned spires visible in the Sump.\"))\n  pbMessage(_INTL(\"TICKER: ◆ ALL DIRECTORATE OPERATIONS UNDER EMERGENCY REVIEW ·\
-        \ SPECULUM FRACTURE LINE REPORTED ABOVE LUCENT ◆\"))\nelsif $game_variables[134].to_i >= 8\n  pbMessage(_INTL(\"\\\\pf[VOSS,sad]Director Voss (Screen): 'If\
-        \ any Meridian contractor acted outside the law, they acted alone. I am appalled. I've ordered a full inquiry. The Fellowship will cooperate in every way.'\"\
-        ))\n  pbMessage(_INTL(\"TICKER: ◆ DIRECTORATE APPROVAL +4 · 'DIRECTOR'S CANDOUR PRAISED' ◆\"))\nelse\n  pbMessage(_INTL(\"ACCORD BROADCAST SCREEN: ◆ TRIBUNAL\
-        \ DOCKET ◆ — The People of Velmora & The Accord v. Rowan Ashby, Warden of the Meadow Plate.\"))\n  pbMessage(_INTL(\"TICKER: ◆ PUBLIC GALLERY OPEN · WARDENS'\
+        \ coast tides receding off Zenith; drowned spires visible in the Sump.\"))\n  pbMessage(_INTL(\"TICKER: ◆ ALL DIRECTORATE OPERATIONS UNDER EMERGENCY REVIEW\
+        \ · SPECULUM FRACTURE LINE REPORTED ABOVE LUCENT ◆\"))\nelsif $game_variables[134].to_i >= 8\n  pbMessage(_INTL(\"\\\\pf[VOSS,sad]Director Voss (Screen):\
+        \ 'If any Meridian contractor acted outside the law, they acted alone. I am appalled. I've ordered a full inquiry. The Fellowship will cooperate in every\
+        \ way.'\"))\n  pbMessage(_INTL(\"TICKER: ◆ DIRECTORATE APPROVAL +4 · 'DIRECTOR'S CANDOUR PRAISED' ◆\"))\nelse\n  pbMessage(_INTL(\"ACCORD BROADCAST SCREEN:\
+        \ ◆ TODAY IN THE GLASS COURT ◆ The matter of a boundary wall and its reflection. Third day.\"))\n  pbMessage(_INTL(\"TICKER: ◆ PUBLIC GALLERY OPEN · WARDENS'\
         \ ROW SEATING RESERVED ◆\"))\nend"}
 - type: event
   name: Accord Broadcast Screen 2
@@ -76,11 +76,11 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[137]\n  pbMessage(_INTL(\"ACCORD BROADCAST SCREEN: ◆ SEISMIC FAULT BULLETIN ◆ — Tremor recorded across all eighteen Plates. South\
-        \ coast tides receding off Zenith; drowned spires visible in the Sump.\"))\n  pbMessage(_INTL(\"TICKER: ◆ ALL DIRECTORATE OPERATIONS UNDER EMERGENCY REVIEW ·\
-        \ SPECULUM FRACTURE LINE REPORTED ABOVE LUCENT ◆\"))\nelsif $game_variables[134].to_i >= 8\n  pbMessage(_INTL(\"\\\\pf[VOSS,sad]Director Voss (Screen): 'If\
-        \ any Meridian contractor acted outside the law, they acted alone. I am appalled. I've ordered a full inquiry. The Fellowship will cooperate in every way.'\"\
-        ))\n  pbMessage(_INTL(\"TICKER: ◆ DIRECTORATE APPROVAL +4 · 'DIRECTOR'S CANDOUR PRAISED' ◆\"))\nelse\n  pbMessage(_INTL(\"ACCORD BROADCAST SCREEN: ◆ TRIBUNAL\
-        \ DOCKET ◆ — The People of Velmora & The Accord v. Rowan Ashby, Warden of the Meadow Plate.\"))\n  pbMessage(_INTL(\"TICKER: ◆ PUBLIC GALLERY OPEN · WARDENS'\
+        \ coast tides receding off Zenith; drowned spires visible in the Sump.\"))\n  pbMessage(_INTL(\"TICKER: ◆ ALL DIRECTORATE OPERATIONS UNDER EMERGENCY REVIEW\
+        \ · SPECULUM FRACTURE LINE REPORTED ABOVE LUCENT ◆\"))\nelsif $game_variables[134].to_i >= 8\n  pbMessage(_INTL(\"\\\\pf[VOSS,sad]Director Voss (Screen):\
+        \ 'If any Meridian contractor acted outside the law, they acted alone. I am appalled. I've ordered a full inquiry. The Fellowship will cooperate in every\
+        \ way.'\"))\n  pbMessage(_INTL(\"TICKER: ◆ DIRECTORATE APPROVAL +4 · 'DIRECTOR'S CANDOUR PRAISED' ◆\"))\nelse\n  pbMessage(_INTL(\"ACCORD BROADCAST SCREEN:\
+        \ ◆ TODAY IN THE GLASS COURT ◆ The matter of a boundary wall and its reflection. Third day.\"))\n  pbMessage(_INTL(\"TICKER: ◆ PUBLIC GALLERY OPEN · WARDENS'\
         \ ROW SEATING RESERVED ◆\"))\nend"}
 - type: event
   name: Accord Broadcast Screen 3
@@ -89,11 +89,11 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[137]\n  pbMessage(_INTL(\"ACCORD BROADCAST SCREEN: ◆ SEISMIC FAULT BULLETIN ◆ — Tremor recorded across all eighteen Plates. South\
-        \ coast tides receding off Zenith; drowned spires visible in the Sump.\"))\n  pbMessage(_INTL(\"TICKER: ◆ ALL DIRECTORATE OPERATIONS UNDER EMERGENCY REVIEW ·\
-        \ SPECULUM FRACTURE LINE REPORTED ABOVE LUCENT ◆\"))\nelsif $game_variables[134].to_i >= 8\n  pbMessage(_INTL(\"\\\\pf[VOSS,sad]Director Voss (Screen): 'If\
-        \ any Meridian contractor acted outside the law, they acted alone. I am appalled. I've ordered a full inquiry. The Fellowship will cooperate in every way.'\"\
-        ))\n  pbMessage(_INTL(\"TICKER: ◆ DIRECTORATE APPROVAL +4 · 'DIRECTOR'S CANDOUR PRAISED' ◆\"))\nelse\n  pbMessage(_INTL(\"ACCORD BROADCAST SCREEN: ◆ TRIBUNAL\
-        \ DOCKET ◆ — The People of Velmora & The Accord v. Rowan Ashby, Warden of the Meadow Plate.\"))\n  pbMessage(_INTL(\"TICKER: ◆ PUBLIC GALLERY OPEN · WARDENS'\
+        \ coast tides receding off Zenith; drowned spires visible in the Sump.\"))\n  pbMessage(_INTL(\"TICKER: ◆ ALL DIRECTORATE OPERATIONS UNDER EMERGENCY REVIEW\
+        \ · SPECULUM FRACTURE LINE REPORTED ABOVE LUCENT ◆\"))\nelsif $game_variables[134].to_i >= 8\n  pbMessage(_INTL(\"\\\\pf[VOSS,sad]Director Voss (Screen):\
+        \ 'If any Meridian contractor acted outside the law, they acted alone. I am appalled. I've ordered a full inquiry. The Fellowship will cooperate in every\
+        \ way.'\"))\n  pbMessage(_INTL(\"TICKER: ◆ DIRECTORATE APPROVAL +4 · 'DIRECTOR'S CANDOUR PRAISED' ◆\"))\nelse\n  pbMessage(_INTL(\"ACCORD BROADCAST SCREEN:\
+        \ ◆ TODAY IN THE GLASS COURT ◆ The matter of a boundary wall and its reflection. Third day.\"))\n  pbMessage(_INTL(\"TICKER: ◆ PUBLIC GALLERY OPEN · WARDENS'\
         \ ROW SEATING RESERVED ◆\"))\nend"}
 - type: event
   name: Accord Broadcast Screen 4
@@ -102,11 +102,11 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[137]\n  pbMessage(_INTL(\"ACCORD BROADCAST SCREEN: ◆ SEISMIC FAULT BULLETIN ◆ — Tremor recorded across all eighteen Plates. South\
-        \ coast tides receding off Zenith; drowned spires visible in the Sump.\"))\n  pbMessage(_INTL(\"TICKER: ◆ ALL DIRECTORATE OPERATIONS UNDER EMERGENCY REVIEW ·\
-        \ SPECULUM FRACTURE LINE REPORTED ABOVE LUCENT ◆\"))\nelsif $game_variables[134].to_i >= 8\n  pbMessage(_INTL(\"\\\\pf[VOSS,sad]Director Voss (Screen): 'If\
-        \ any Meridian contractor acted outside the law, they acted alone. I am appalled. I've ordered a full inquiry. The Fellowship will cooperate in every way.'\"\
-        ))\n  pbMessage(_INTL(\"TICKER: ◆ DIRECTORATE APPROVAL +4 · 'DIRECTOR'S CANDOUR PRAISED' ◆\"))\nelse\n  pbMessage(_INTL(\"ACCORD BROADCAST SCREEN: ◆ TRIBUNAL\
-        \ DOCKET ◆ — The People of Velmora & The Accord v. Rowan Ashby, Warden of the Meadow Plate.\"))\n  pbMessage(_INTL(\"TICKER: ◆ PUBLIC GALLERY OPEN · WARDENS'\
+        \ coast tides receding off Zenith; drowned spires visible in the Sump.\"))\n  pbMessage(_INTL(\"TICKER: ◆ ALL DIRECTORATE OPERATIONS UNDER EMERGENCY REVIEW\
+        \ · SPECULUM FRACTURE LINE REPORTED ABOVE LUCENT ◆\"))\nelsif $game_variables[134].to_i >= 8\n  pbMessage(_INTL(\"\\\\pf[VOSS,sad]Director Voss (Screen):\
+        \ 'If any Meridian contractor acted outside the law, they acted alone. I am appalled. I've ordered a full inquiry. The Fellowship will cooperate in every\
+        \ way.'\"))\n  pbMessage(_INTL(\"TICKER: ◆ DIRECTORATE APPROVAL +4 · 'DIRECTOR'S CANDOUR PRAISED' ◆\"))\nelse\n  pbMessage(_INTL(\"ACCORD BROADCAST SCREEN:\
+        \ ◆ TODAY IN THE GLASS COURT ◆ The matter of a boundary wall and its reflection. Third day.\"))\n  pbMessage(_INTL(\"TICKER: ◆ PUBLIC GALLERY OPEN · WARDENS'\
         \ ROW SEATING RESERVED ◆\"))\nend"}
 - type: sign
   name: Athenaeum Return Sign
@@ -117,7 +117,7 @@ events:
   name: Glass Court Docket Board
   at: [26, 16]
   post: false
-  text: 'GLASS COURT ORDER OF BUSINESS: 1. Swearing of Witnesses · 2. Wardens'' Record · 3. Unimprinted Testimony · 4. Evening Sentencing.'
+  text: 'GLASS COURT ORDER OF BUSINESS: 1. A boundary wall. 2. The same wall, reflected. 3. Lunch.'
 - type: sign
   name: Chancery Wing Plaque
   at: [13, 10]
@@ -183,8 +183,8 @@ events:
   - graphic: {sprite: trainer_MERIDIAN_AGENT_M, dir: left}
     trigger: action
     move: fixed
-    commands: ['Directorate Counsel: Purely procedural, I assure you. Whatever salvaged brass anybody drags out of Ironreach or Skyreach is wholly circumstantial!', 'Meridian
-        Lawyer: Director Voss values transparency above all things — provided it stays within Meridian''s charter.']
+    commands: ['Directorate Counsel: Purely procedural, I assure you. Whatever salvaged brass anybody drags out of Ironreach or Skyreach is wholly circumstantial!',
+      'Directorate Counsel: The Director values transparency above all things. He asks only that it come through me first.']
 - type: event
   name: Press Reporter
   at: [26, 23]
@@ -192,8 +192,12 @@ events:
   - graphic: {sprite: NPC 14, dir: up}
     trigger: action
     move: fixed
-    commands: ['Press Reporter: Did you hear? Hierophant Ellery brought a full row of white-robed Prism Choir choristers to witness the swearing!', 'Press Reporter:
-        Between you and me, the Meadow Warden doesn''t look like a man begging for pardon.']
+    commands:
+    - if: $game_variables[102].to_i >= 13
+      then: ['Press Reporter: Something happened up at the Palace of Glass, and nobody will say what.', 'Press Reporter: I''ve asked six people. I''ve had seven answers.
+          One of them was true. That''s the trouble with this job.']
+      else: ['Press Reporter: Champion Harlan went up to the Palace of Glass this morning, and he didn''t stop to talk.', 'Press Reporter: He always stops to talk.
+          He once stopped to talk in the middle of a final.']
 - type: event
   name: Hierophant Chorister
   at: [33, 21]

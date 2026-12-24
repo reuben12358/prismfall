@@ -241,7 +241,7 @@ events:
     trigger: action
     move: fixed
     step_anime: false
-    commands: ['Archive Scholar: For three hundred years, this Spire stored every Tuning ledger from Princess Maren onward — the oldest white stone in Crownhaven.',
+    commands: ['Archive Scholar: For three hundred years, this Spire stored every Festival ledger from Princess Maren onward — the oldest white stone in Crownhaven.',
       'Archive Scholar: Now its upper chamber serves as the Concordance Spire Arena, where Wardens and Challengers test pure skill without Plates or Fields.']
 - type: event
   name: 'Quest: Echoes of Distant Worlds'

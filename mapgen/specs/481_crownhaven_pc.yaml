@@ -2192,7 +2192,7 @@ events:
     trigger: action
     move: fixed
     step_anime: false
-    commands: ['Chronicler: Have you walked the Eighteen Gates north of here yet? Each banner honours one of the eighteen Plates and its Warden.', 'Chronicler: The
+    commands: ['Chronicler: Have you walked the Eighteen Gates north of here yet? Each banner honours one of the eighteen Gyms and its Warden.', 'Chronicler: The
         Sovereign''s Throne Room and the Gallery of Plates both lie up in Accord Palace beyond Basilica Close.']
 - type: event
   name: Choir Pianist

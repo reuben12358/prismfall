@@ -122,16 +122,7 @@ events:
   at: [26, 22]
   pages:
   - trigger: action
-    commands:
-    - {script: "if $game_variables[119].to_i == 5\n  mask = $game_variables[620].to_i\n  ch = pbMessage(_INTL(\"Valen's mahogany desk. Three sheets of cream vellum\
-        \ wait by a guttering candle.\"), [\n    _INTL(\"1. Letter to Ilsa\"), _INTL(\"2. Letter to Morwen's son\"), _INTL(\"3. Letter to whoever wears it next\"\
-        ), _INTL(\"Step back\")\n  ], 4)\n  if ch == 0\n    if $game_switches[227]\n      pbMessage(_INTL(\"Valen looks across at Ilsa, asleep on the camp bed under\
-        \ his coat. He tears the letter cleanly in half. He doesn't need it.\"))\n    else\n      pbMessage(_INTL(\"He writes two careful lines to his daughter, folds\
-        \ the vellum twice, and presses his signet into the warm wax.\"))\n    end\n    $game_variables[620] = mask | 1\n  elsif ch == 1\n    pbMessage(_INTL(\"\\\
-        \"Kestrel. I'm not asking you to forgive me. I'm asking you to be better at this than I was. It won't be hard.\\\" Sealed.\"))\n    $game_variables[620] =\
-        \ mask | 2\n  elsif ch == 2\n    pbMessage(_INTL(\"\\\"To whoever wears it next: It's heavier on the second day. Nobody tells you that. I'm telling you.\\\
-        \" Sealed.\"))\n    $game_variables[620] = mask | 4\n  end\nelse\n  pbMessage(_INTL(\"Sovereign Valen's writing desk. Neat wax seals, an inkwell, and three\
-        \ folded letters weighted beneath a silver paper-knife.\"))\nend"}
+    commands: [The last Sovereign's writing desk. The inkwell's dry. There's a ring on the wood where somebody has been putting down a cup.]
 - type: event
   name: Sanctum Window Sill
   at: [28, 14]
@@ -170,7 +161,7 @@ events:
   name: Sovereign Seat
   at: [16, 6]
   post: false
-  text: THE SOVEREIGN SEAT OF VELMORA — Carved of Aurelian white stone and gilded bronze. Its armrests are worn smooth by ten generations of crystal-marked hands.
+  text: THE SOVEREIGN SEAT OF VELMORA — Carved of Aurelian white stone and gilded bronze. Its armrests are worn smooth by ten generations of hands.
 - type: item
   name: Item Nugget
   at: [10, 27]

@@ -229,7 +229,7 @@ events:
   dir: left
   sight: 3
   trainer: [MERIDIAN_DIRECTORATE, Grane]
-  intro: Halt! Darkglass Mine is under Meridian Directorate cordon! Director Marchetti went down to the lower shaft after Professor Larch — nobody follows!
+  intro: Halt! Darkglass Mine is under Directorate cordon! The bores are running in the lower shaft, and nobody goes down till they stop!
   after: Noted. Your name goes straight onto the Directorate list... go ahead down into the lower shaft if you dare.
   field: DARK_CRYSTAL
 - type: event

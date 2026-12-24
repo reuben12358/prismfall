@@ -2677,8 +2677,7 @@ take_events:
   - 14
   - 4
   replace_text:
-    \rHello, and welcome to the Pokémon Center.: \rWe heal for free. The scanner at the door is new. It told me I'm "Insect,
-      Briarwick". I've lived here forty years, I'd worked it out.
+    \rHello, and welcome to the Pokémon Center.: \rWe heal for free. Mind the step on your way out. It catches everybody.
   prepend:
   - if: $player.party_count == 0
     then:

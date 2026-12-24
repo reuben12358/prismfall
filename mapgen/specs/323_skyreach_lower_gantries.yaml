@@ -119,7 +119,7 @@ events:
     move: fixed
     commands:
     - {script: "if $game_self_switches[[323, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Sky-River Guide: With HM05 Waterfall and Odessa's Postmark Badge, the Cascade-Guides'\
-        \ Milotic climbs any cascade at your call. Safe climbs, flyer!\"))\nelsif (pfm_gym_won?(:LEADER_ODESSA) rescue false) && $game_variables[@@CH12_STEP].to_i\
+        \ Milotic climbs any cascade at your call. Safe climbs, flyer!\"))\nelsif (pfm_gym_won?(:LEADER_ODESSA) rescue false) && !$game_switches[195] && $game_variables[@@CH12_STEP].to_i\
         \ < 8\n  pbMessage(_INTL(\"Sky-River Guide: Not tonight, flyer. Curfew. Barges go up the sky-rivers at first light.\"))\nelsif (pfm_gym_won?(:LEADER_ODESSA)\
         \ rescue false)\n  pbMessage(_INTL(\"Sky-River Guide: Well I'll be! That's Odessa's Postmark Badge on your coat! You actually kept your feet on the Captain's\
         \ Deck!\"))\n  pbMessage(_INTL(\"Sky-River Guide: By Gale Post charter, anyone who clears the Stormfront gets our sky-river rigging. Take this!\"))\n  pbReceiveItem(:HM05)\n\

@@ -13,6 +13,7 @@ from a map: like RETIRED, the events are left out of a map only while S195 is on
           (OLD_BOSSES). The Gym Leaders' own events are not old: the reboot fights Gyms 1-16 through them.
   NAME    an event named for the old plot's own people (OLD_NAMES) that a reboot save can see
   STEPS   an old scene a reboot save can start that sets an old step variable (tools/audit/reboot_moves.py)
+  SCENE   an old scene named in SCENES
   CAST    a named character (own charset, first page unconditional) who stands there whatever the story says
 
 Kept, and listed with the reason: side-quest givers (they wait for their quest, Core 053), cameos, anything that
@@ -47,6 +48,22 @@ KEEP_NAMES = re.compile(r'^Familiar Face ')                    # the Wardens see
 # The post-game (S160) opens on a reboot ending too (Core 059, 2026-12-19). What it opens that speaks of the old plot:
 POSTGAME_OLD = re.compile(r'Kestrel|Dask|Sweetrot|Meridian|Voss\b|Calla\b|Choir|\bLin\b|Zenith|Unimprinted|Imprint|'
                           r'Thrall|Hesper|Valen Memorial|Ilsa Memorial|memorial|Valen')
+# Whole scenes of the old plot the rules above can't see, read one by one (tools/harness/run_new_story_text.rb found
+# them, 2026-12-24): most start by STORY_CHAPTER, which both stories count with, so a new save walked into them.
+SCENES = {
+    140: ({'Woman from the ferry'}, 'greets you from the old crossing'),
+    284: ({'Thornguard Sergeant'}, 'waves the old Warden through'),
+    425: ({"Nyx's Courier (Second Barricade)", 'Lantern Protestor', 'Directorate Shield Sentry'} |
+          {'Barricade Standoff Trigger %d' % n for n in range(9, 25)} | {'Shield line %d' % n for n in range(1, 7)} |
+          {'Lantern crowd %d' % n for n in range(1, 6)}, 'the old stand on Barons Stair, with its game over'),
+    440: ({'Envoy Hallgerd (Isenmar)', 'Envoy Tavi (Ashkaar)'}, 'the old peace talks'),
+    482: ({'Ch20: Archseer Dask (Veil Gate Stays Shut)'}, 'and sets the chapter'),
+    499: ({'Ch20: Day 1 Opening Ceremony Herald'}, 'the old Festival'),
+    680: ({'Lift Road Branch Trigger %d' % n for n in range(1, 6)}, 'the old Chapter 10, from Chapter 10 on'),
+    756: ({'The Scar'}, 'plays by itself from Chapter 13 and gives you a scar'),
+    826: ({'Nyx Return Line to Sump Docks'}, 'the old Chapter 17'),
+    852: ({'Ch18 Throat Gate Beat (Corvin / Wenlow Satchel)'}, 'the old Chapter 18'),
+}
 BATTLE = re.compile(r'TrainerBattle\.start\(\s*:(\w+)|Bosses\.wild_battle\(:(\w+)')
 USEFUL = re.compile(r'pbReceiveItem|pbItemBall|pbAddPokemon|pbAddToParty|pf_gift|heal_party|pbPokemonMart|player_new_map_id|'
                     r'pf_trial|Trials\.|pbHiddenMoveAnimation|pbPokeCenterPC|Relics\.')
@@ -144,6 +161,12 @@ def scan():
                 if ev.id in moved: kept.append((mid, nm, 'POSTGAME ' + hit.group(0), 'a reboot scene moves it')); break
                 retire[mid][nm] = 'POSTGAME ' + hit.group(0)
                 break
+    for mid, (names, _why) in SCENES.items():
+        m = M.load_file(os.path.join(ROOT, 'maps_out', 'Data', 'Map%03d.rxdata' % mid))
+        there = {ev.name for ev in m.events.values()}
+        for nm in sorted(names):
+            if nm not in there: raise SystemExit('reboot_retire: SCENES names %r, which is not on map %d' % (nm, mid))
+            if nm not in ret[mid]: retire[mid][nm] = 'SCENE'
     return retire, kept
 
 

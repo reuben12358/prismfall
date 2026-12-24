@@ -1544,8 +1544,8 @@ events:
     story: ch13
   - commands:
     - WARDENS' CIRCULAR — GALE POST RELAY, WARDENS ONLY.
-    - 'JUNO: LUCENT BY THE MERE. TRIBUNAL IN FIVE DAYS. I''VE WRITTEN THE SPEECH ELEVEN TIMES.'
-    - 'KAITO: Stop at ten.'
+    - 'JUNO: DID EVERYBODY FEEL THAT. PLEASE ANSWER EVEN IF YOU DIDN''T FEEL IT.'
+    - 'KAITO: Felt it.'
     - {script: 'pbMessage(_INTL("VERDIGRIS FOUNDRY & BORDERLAND CIRCULAR:"))
 
         pbMessage(_INTL("BELL-FOUNDER NOTICE: Master Corin''s forty-year rain-copper bell is ready on the Upper Terrace! Stop by to ring it."))

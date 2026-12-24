@@ -1665,7 +1665,7 @@ events:
     commands:
     - {script: 'pbMessage(_INTL("GALE POST DISPATCH BOARD: Siege lines hold along the Rimed Sands; Ashkaar dragons patrol the Glass Dunes."))
 
-        pbMessage(_INTL("ANTUMBRA NOTICE: Keep lanterns trimmed after dusk. Echoes along Gravenmoor lane have grown louder since the Fault."))
+        pbMessage(_INTL("ANTUMBRA NOTICE: Keep lanterns trimmed after dusk. Echoes along Gravenmoor lane have grown louder since the tremors."))
 
         '}
 - type: event

@@ -46,7 +46,7 @@ events:
   - trigger: action
     through: true
     commands:
-    - {script: 'pbMessage(_INTL("MURAL I (Gold & Lapis): The fields of Velmora grey under an empty sky, the people starving. Sahar traces the inscription quietly."))
+    - {script: 'pbMessage(_INTL("MURAL I (Gold & Lapis): Bare rock under an empty sky, and thin people looking up at it."))
 
         $game_variables[720] = ($game_variables[720].to_i | 1)
 
@@ -58,8 +58,7 @@ events:
   - trigger: action
     through: true
     commands:
-    - {script: 'pbMessage(_INTL("MURAL II: A red giant and a blue giant under a king holding a gold chain, the land torn between flood and drought. \\pf[SAHAR,shocked]Sahar:
-        \"The red one and the blue one. Duneholt''s glyphs. Isenmar''s sea. It was *him*.\""))
+    - {script: 'pbMessage(_INTL("MURAL II: A wheel of light, very low. A king on his knees under it, with something bright being put into his hands. He is crying."))
 
         $game_variables[720] = ($game_variables[720].to_i | 2)
 
@@ -71,7 +70,8 @@ events:
   - trigger: action
     through: true
     commands:
-    - {script: 'pbMessage(_INTL("MURAL III: A god of every colour, kneeling, bound in gold links beneath the same crowned king."))
+    - {script: 'pbMessage(_INTL("MURAL III: The same fields, green, and full of people. The same king, older, on a gold throne. The bright thing is in his lap and
+        he has both arms round it."))
 
         $game_variables[720] = ($game_variables[720].to_i | 4)
 
@@ -83,7 +83,7 @@ events:
   - trigger: action
     through: true
     commands:
-    - {script: 'pbMessage(_INTL("MURAL IV: Eighteen figures in Choir white singing in unison, the bound god raising its head to listen."))
+    - {script: 'pbMessage(_INTL("MURAL IV: The wheel of light has come back. It is waiting. Everybody in the picture is looking at something else."))
 
         $game_variables[720] = ($game_variables[720].to_i | 8)
 
@@ -95,7 +95,8 @@ events:
   - trigger: action
     through: true
     commands:
-    - {script: 'pbMessage(_INTL("MURAL V: The colours flying out of the god in eighteen blazing arcs as the golden capital of Aurelia collapses into the sea."))
+    - {script: 'pbMessage(_INTL("MURAL V: The bright thing in seventeen pieces, and seventeen riders going seventeen ways, as the golden capital of Aurelia slides
+        into the sea."))
 
         $game_variables[720] = ($game_variables[720].to_i | 16)
 
@@ -107,8 +108,8 @@ events:
   - trigger: action
     through: true
     commands:
-    - {script: 'pbMessage(_INTL("MURAL VI: A girl in a torn crown kneeling in the wreck of a golden hand, pulling out a splinter of no colour at all. \\pf[SAHAR,neutral]Sahar:
-        \"Princess Maren.\""))
+    - {script: 'pbMessage(_INTL("MURAL VI: A girl in a torn crown kneeling in the wreck of a golden hand. Both of hers are open, and there is nothing in them. The
+        painter has written PRINCESS MAREN underneath, and then, smaller: she asked."))
 
         $game_variables[720] = ($game_variables[720].to_i | 32)
 
@@ -156,20 +157,8 @@ events:
   pages:
   - trigger: action
     through: true
-    commands:
-    - {script: "if $game_switches[148]\n  if $game_switches[147]\n    pbMessage(_INTL(\"Only scorched cable-marks remain on the golden dais where Voss's salvage crew\
-        \ winched out the keystone cradle.\"))\n  else\n    pbMessage(_INTL(\"The broken golden hand pulses gently in eighteen faint colours, answering the Legend\
-        \ Plate splinter in your chest.\"))\n  end\nelse\n  pbMessage(_INTL(\"In the center of the Sun Court rises a golden hand, open, palm up, the size of a door\
-        \ — the keystone cradle. Its fingertips are broken, as if something was torn out of them.\"))\n  pbMessage(_INTL(\"You step toward it. Under your collar,\
-        \ the scar goes hot, then cold, then not a temperature at all.\"))\n  pbSEPlay(\"Heal party\", 90, 85) rescue nil\n  pbMessage(_INTL(\"Eighteen colours bloom\
-        \ around the Sun Court walls, lamp after lamp, answering the glow through your coat!\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,shocked]Nyx (soaked to the knees\
-        \ in a borrowed dive suit on the stair behind you): Oh.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,sad]Nyx: Oh, darling. You're the missing piece.\"))\n  pbMessage(_INTL(\"\
-        \\\\pf[SAHAR,neutral]Sahar (kneeling at the cradle's base with her lamp): \\\"Here rests the One that is every color and none.\\\"\"))\n  pbMessage(_INTL(\"\
-        \\\\pf[SAHAR,sad]Sahar: It's the Legend Plate. The god's heart. The one that held the other eighteen together — and you've got a piece of it in you.\"))\n\
-        \  pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]...I know. I think I always knew. I just didn't have the word.\"))\n  $game_switches[148] = true\n  $game_variables[138]\
-        \ = 8 if $game_variables[138].to_i < 8\n  $game_map.need_refresh = true\n  pbSEPlay(\"Anim/Fire5\", 90, 125) rescue nil\n  $game_screen.start_shake(5, 7,\
-        \ 16) rescue nil\n  $game_screen.start_flash(Color.new(240, 250, 255, 200), 16) rescue nil\n  pbWait(0.45)\n  pbMessage(_INTL(\"A white cutting-torch hisses\
-        \ against the north-east dome wall! Approach Voss on the upper dais!\"))\nend"}
+    commands: ['A golden hand, open, palm up, the size of a door. The fingertips are broken, as if somebody had to take something out of it in a hurry.', 'The palm
+        is worn smooth in the middle, where something round sat for a very long time.']
 - type: event
   name: The Gilded Throne (GO_THE_THRONE)
   at: [22, 11]
@@ -179,9 +168,7 @@ events:
     - Sit on the throne?
     - choices: [Sit., Don't.]
       branches:
-      - - '\pf[SAHAR,panic]Sahar: Don''t touch anything gold. *Anything*. Please.'
-        - 'Sahar: I mean it more than I''ve ever meant anything.'
-        - {script: 'pbSEPlay("Mining ping", 60, 150) rescue nil'}
+      - - {script: 'pbSEPlay("Mining ping", 60, 150) rescue nil'}
         - {script: 'pfm_shake(1, 20, 8)'}
         - {wait: 12}
         - {script: pf_warn("The armrests' fingers are twitching.")}

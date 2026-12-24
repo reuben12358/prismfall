@@ -2,7 +2,7 @@
 id: 733
 name: Airship Windcutter - Deck
 parent: 730
-bgm: Battle! Rival
+bgm: Route - Zenith
 map_audio: {bgm: Route - Zenith, bgs: Wind - Isenmar, bgs_volume: 75}
 field: STORMFRONT
 tone: [-10, -4, 14, 8]

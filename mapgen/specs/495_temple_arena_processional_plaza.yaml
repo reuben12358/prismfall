@@ -271,7 +271,7 @@ events:
     trigger: action
     move: fixed
     step_anime: false
-    commands: ['Eighteen-sided glass, Lattice-reinforced foundation — Director Voss spared no expense for this decade''s Tuning.']
+    commands: ['Eighteen-sided glass, reinforced foundation. The Director spared no expense for this decade''s Festival.']
 - type: event
   name: Festival Spectator
   at: [10, 33]

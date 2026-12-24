@@ -207,10 +207,10 @@ events:
     move: fixed
     commands:
     - {script: "if $game_switches[165]\n  pbMessage(_INTL(\"Thornguard Sentinel: By order of Her Majesty Queen Maelis Thorne, the Heartgarden is under royal cordon\
-        \ pending the Meadow Plate succession.\"))\n  pbMessage(_INTL(\"Thornguard Sentinel: ...You're the one from Ironreach, aren't you? Her Majesty left instructions\
-        \ to let you pass. Mind the tulips.\"))\nelsif $game_switches[125]\n  pbMessage(_INTL(\"Thornguard Sentinel: Warden Hale told Her Majesty to get our boots\
-        \ off her tulips — and we've been posted politely outside the rose beds ever since.\"))\nelse\n  pbMessage(_INTL(\"Thornguard Sentinel: The Heartgarden sits\
-        \ on Crown soil, though even the Queen lowers her voice under the Bride Tree.\"))\nend"}
+        \ pending the Meadow Plate succession.\"))\n  pbMessage(_INTL(\"Thornguard Sentinel: ...Her Majesty left instructions to let challengers pass. Mind the tulips.\"\
+        ))\nelsif $game_switches[125]\n  pbMessage(_INTL(\"Thornguard Sentinel: Warden Hale told Her Majesty to get our boots off her tulips — and we've been posted\
+        \ politely outside the rose beds ever since.\"))\nelse\n  pbMessage(_INTL(\"Thornguard Sentinel: The Heartgarden sits on Crown soil, though even the Queen\
+        \ lowers her voice under the Bride Tree.\"))\nend"}
   - commands: []
     trigger: action
     move: fixed

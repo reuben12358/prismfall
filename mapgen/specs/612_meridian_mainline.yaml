@@ -52,7 +52,7 @@ events:
   pages:
   - graphic: {tile: 25935}
     trigger: action
-    commands: [MERIDIAN SECURITY DIRECTORATE — MAINLINE CHECKPOINT POST. Brass manifest ledgers and tint-scanner logs are stacked behind the bolted steel shutter.]
+    commands: [MERIDIAN SECURITY DIRECTORATE — MAINLINE CHECKPOINT POST. Brass manifest ledgers and passenger logs are stacked behind the bolted steel shutter.]
   fixed: true
 - type: warp
   name: To Static Tunnels (604)
@@ -156,7 +156,7 @@ events:
   name: Directorate Checkpoint Officer
   at: [56, 33]
   pages:
-  - commands: [Mandate checkpoint. Papers and tint. Hand on the plate.]
+  - commands: [Mandate checkpoint. Papers out. One at a time.]
     trigger: action
     move: fixed
     graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: down}
@@ -212,7 +212,7 @@ events:
   name: Checkpoint Brass Barrier
   at: [58, 34]
   pages:
-  - commands: [Mandate checkpoint. Papers and tint. Hand on the plate.]
+  - commands: [Mandate checkpoint. Papers out. One at a time.]
     trigger: action
     move: fixed
     graphic: {sprite: '', dir: down, tile: 25935}
@@ -229,7 +229,7 @@ events:
   name: 'Checkpoint Brass Barrier '
   at: [58, 35]
   pages:
-  - commands: [Mandate checkpoint. Papers and tint. Hand on the plate.]
+  - commands: [Mandate checkpoint. Papers out. One at a time.]
     trigger: action
     move: fixed
     graphic: {sprite: '', dir: down, tile: 25935}
@@ -246,7 +246,7 @@ events:
   name: 'Checkpoint Brass Barrier  '
   at: [58, 36]
   pages:
-  - commands: [Mandate checkpoint. Papers and tint. Hand on the plate.]
+  - commands: [Mandate checkpoint. Papers out. One at a time.]
     trigger: action
     move: fixed
     graphic: {sprite: '', dir: down, tile: 25935}
@@ -263,7 +263,7 @@ events:
   name: 'Checkpoint Brass Barrier   '
   at: [58, 37]
   pages:
-  - commands: [Mandate checkpoint. Papers and tint. Hand on the plate.]
+  - commands: [Mandate checkpoint. Papers out. One at a time.]
     trigger: action
     move: fixed
     graphic: {sprite: '', dir: down, tile: 25935}
@@ -282,7 +282,7 @@ events:
   pages:
   - graphic: {tile: 25935}
     trigger: action
-    commands: [MERIDIAN TRACK BARRIER — Locked while the Mainline Checkpoint is active. Present your tint-clearance on the service road below.]
+    commands: [MERIDIAN TRACK BARRIER — Locked while the Mainline Checkpoint is active. Present your papers on the service road below.]
   - cond: {switch: 576}
     graphic: {tile: 25936}
     through: true
@@ -294,7 +294,7 @@ events:
   pages:
   - graphic: {tile: 25935}
     trigger: action
-    commands: [MERIDIAN TRACK BARRIER — Locked while the Mainline Checkpoint is active. Present your tint-clearance on the service road below.]
+    commands: [MERIDIAN TRACK BARRIER — Locked while the Mainline Checkpoint is active. Present your papers on the service road below.]
   - cond: {switch: 576}
     graphic: {tile: 25936}
     through: true
@@ -367,7 +367,7 @@ events:
   - graphic: {sprite: NPC 25, dir: right}
     trigger: action
     move: fixed
-    commands: [Been waiting since six in the morning with six sacks of Briarwick flax! And they still haven't stamped my tint-slip.]
+    commands: [Been waiting since six in the morning with six sacks of Briarwick flax! And they still haven't stamped my slip.]
   fixed: true
 - type: event
   name: Queued Pedlar
@@ -376,7 +376,7 @@ events:
   - graphic: {sprite: NPC 18, dir: right}
     trigger: action
     move: fixed
-    commands: ['Pedlar: Used to be you could walk off Lumen''s plateau in an hour. Now there''s brass barriers and tint-plates at every gantry.']
+    commands: ['Pedlar: Used to be you could walk off Lumen''s plateau in an hour. Now there''s brass barriers at every gantry.']
   fixed: true
 - type: event
   name: Rail Inspector
