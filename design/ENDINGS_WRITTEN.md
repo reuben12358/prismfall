@@ -1,5 +1,7 @@
 # The four endings, written out (Claude, 2026-12-23). A DRAFT FOR REUBEN. Nothing here is built.
 
+**Superseded as a proposal on 2026-12-24 by `ROUTES_FOUR.md`** (routes and endings from scratch, Ruin on Renegade's method). Kept for its images.
+
 **ON HOLD (Reuben, 2026-12-23, 09:16: "feels like we can do a lot better").** The endings are being rebuilt from who the player has become by
 Chapter 12: `WHO_YOU_BECOME.md`. Keep this for its images, not its structure: all three good routes still end on the same night in the same room.
 

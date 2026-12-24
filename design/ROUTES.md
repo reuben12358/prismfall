@@ -1,5 +1,7 @@
 # The three routes (Claude, 2026-12-23). A DRAFT, NOT AGREED. Nothing here gets built until Reuben says yes.
 
+**Superseded as a proposal on 2026-12-24 by `ROUTES_FOUR.md`** (routes and endings from scratch, Ruin on Renegade's method). Kept for its images.
+
 **Later the same morning Reuben asked for the endings from scratch. They're in `ENDINGS_WRITTEN.md`, and where the two disagree, that one's
 right.** This file is still the plan for how a route is decided (the gate) and what changes in Chapters 13 to 18.
 

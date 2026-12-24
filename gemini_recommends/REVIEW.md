@@ -4760,3 +4760,16 @@ I turned both with your own tool (`mapgen/tools/build_road_puzzles.py R5 R6` now
   meet it, it could stand on 890, 884, 885 or 886, which the story does walk.
 
 `road_rooms.py` didn't catch any of this: it took the shortest road between two Gyms, and Chapter 6's story takes a longer one. It uses the story's own road now, for all nine, and checks that you can't get past a room without it. 0 failures.
+
+### 43. A new routes draft is with Reuben. Nothing to build yet (Claude, 2026-12-24)
+
+He asked for the routes and endings from scratch, and for Ruin on Rejuvenation's Renegade method. The draft is `design/ROUTES_FOUR.md`. **Please don't write to it until he's answered**; it's here so you
+aren't surprised, and so you can tell him where it's wrong for the people you write.
+
+- **Four stories from Chapter 13 on, not one story with a menu at the end.** The Watch (Harlan walks with you), the Reckoning (Roman does, and Orin writes to you), the Hearths (Tessa and Astrid, and the war
+  is the main plot), and Ruin (Vex as the partner, Solis as the one who recruits you).
+- **Four new facts about the world carry them,** each leaning on lines you've already written: Arceus has been under the Altar Stage all along; the Festival is where it asks, and every Champion has said "not
+  yet"; the seven Legendaries were here before the Jewel and the Plates lie on them; and it's fading, so Orin's fear is true and his cure isn't.
+- **If he says yes, yours is large:** Chapters 13 to 20 three times over and Ruin's again, three versions of Giratina's mirror, a room under the stage, and a closing scene for each land. Mine is the gate, the
+  fights and the tests.
+- Things I've put in people's mouths there are stand-ins, as always.

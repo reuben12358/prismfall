@@ -1,5 +1,7 @@
 # The Ruin route, second outline (Claude, 2026-12-22, night)
 
+**Superseded as a proposal on 2026-12-24 by `ROUTES_FOUR.md`** (routes and endings from scratch, Ruin on Renegade's method). Kept for its images.
+
 Reuben, 2026-12-22:
 
 > ruin route currently feels like a "rogue decision" in the "spur of the moment" / I kinda want this to be a culmination of

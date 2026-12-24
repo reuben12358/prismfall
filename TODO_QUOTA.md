@@ -8,7 +8,9 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
 
 ## Reuben decides
 
-- [ ] **How it could end** (Reuben, 2026-12-23; `design/ENDINGS_PITCH.md`, and a Claude Doc he can comment on). Pitched, **waiting for his answer.** It replaces
+- [ ] **Four routes, from scratch** (Reuben, 2026-12-24; `design/ROUTES_FOUR.md`, and a Claude Doc he can comment on): the Watch, the Reckoning, the Hearths, and Ruin on
+  Renegade's method. **Waiting for his five answers.** Nothing gets built before them. It replaces the pitch below.
+- [ ] ~~How it could end~~ (2026-12-23; `design/ENDINGS_PITCH.md`). Superseded by the line above, unless he says otherwise. It replaces
   `design/ENDINGS_WRITTEN.md`. If yes: the Full House's night (a clock, sending people, borrowed Pokémon in a fight), Page Four, the walk, Ruin's grass; **(Gemini)** the scenes and the old white Pokémon.
 - [ ] **Chapters 3, 5 and 7 have no decision of their own,** only Vex's. They're Reid's, Solis's and Brann's chapters; they may not need one.
 - [ ] **(Gemini)** `tools/audio/compose_kestrel_v9_ost.py` still writes the deleted Echoes / Last Stand tracks (mark superseded); `story/39` line 394 still describes the v9 still plates; peak-check the stacked SE beats in 017.
