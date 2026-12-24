@@ -10,6 +10,10 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
 
 - [ ] **Four routes, from scratch** (Reuben, 2026-12-24; `design/ROUTES_FOUR.md`, and a Claude Doc he can comment on): the Watch, the Reckoning, the Hearths, and Ruin on
   Renegade's method. **Waiting for his five answers.** Nothing gets built before them. It replaces the pitch below.
+- [ ] **The four routes, started over** (Reuben, 2026-12-24 20:16: "from scratch, not rehash what u wrote previously"; `design/ROUTES_LIEUTENANTS.md`,
+  and its own Claude Doc). One lieutenant is what's left after Orin on each route: the Mask (Reid, Ilana, Ogerpon), the Charter (Tessa and Roman, Hollis,
+  the White Flame), the Thaw (Mila and Juno, Solis, Kyogre and four more), the Hollow Jewel (Vex, Giratina, Reid last). Thirteen endings. **Waiting for his six
+  answers.** Nothing gets built before them. If it's the one, `ROUTES_FOUR.md` and the three before it get marked as replaced.
 - [ ] ~~How it could end~~ (2026-12-23; `design/ENDINGS_PITCH.md`). Superseded by the line above, unless he says otherwise. It replaces
   `design/ENDINGS_WRITTEN.md`. If yes: the Full House's night (a clock, sending people, borrowed Pokémon in a fight), Page Four, the walk, Ruin's grass; **(Gemini)** the scenes and the old white Pokémon.
 - [ ] **Chapters 3, 5 and 7 have no decision of their own,** only Vex's. They're Reid's, Solis's and Brann's chapters; they may not need one.

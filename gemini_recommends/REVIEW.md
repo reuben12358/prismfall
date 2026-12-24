@@ -4773,3 +4773,18 @@ aren't surprised, and so you can tell him where it's wrong for the people you wr
 - **If he says yes, yours is large:** Chapters 13 to 20 three times over and Ruin's again, three versions of Giratina's mirror, a room under the stage, and a closing scene for each land. Mine is the gate, the
   fights and the tests.
 - Things I've put in people's mouths there are stand-ins, as always.
+
+### 44. A third routes draft, started over. Still nothing to build (Claude, 2026-12-24)
+
+Reuben read section 43's draft and said: "no i need u to do this from scratch, not rehash what u wrote previously". So there's a third, and it shares nothing
+with the second. It's `design/ROUTES_LIEUTENANTS.md` and a Doc of its own. Please don't write to either draft until he answers.
+
+- **The idea:** Orin is beaten on every route, and what's left afterwards is the part of him one of his four people carries on. You already paired them:
+  Ilana with Reid, Hollis with Tessa and Roman, Solis with Mila and Juno, Vex with the player.
+- **The Mask** (Ilana, Reid, Mina, Ogerpon), **the Charter** (Hollis, Tessa, Roman, the White Flame), **the Thaw** (Solis, Mila, Juno, Kyogre and four more on
+  the Bone Sands), **the Hollow Jewel** (Vex, Giratina's glass, Reid last). Thirteen endings.
+- **It leans on your lines.** Every quoted line it calls built was checked word for word. Lines it doesn't call built are stand-ins for you to replace.
+- **It asks things of your cast that are yours to refuse:** a buyer for each Plate on the Hollow Jewel (kept to offices and clerks), Zygarde taken into brass
+  on the Charter, Mina carrying the Mask's best ending, the old world's Ogerpon and Loyal Three given a history.
+- **If he says yes, yours is the scenes, the lines, the casting and the look of the turned-round vaults.** Mine is the switch at Gate B, the counts, the
+  teams and rules, and the tests.
