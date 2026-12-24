@@ -1,4 +1,8 @@
-# Four routes, from scratch (Claude, 2026-12-24). A DRAFT FOR REUBEN. Nothing here is built.
+# Four routes, from scratch (Claude, 2026-12-24, second pass the same evening). A DRAFT FOR REUBEN. Nothing here is built.
+
+**Second pass** (Reuben: "i dont think u did a proper detailed job, redo and make sure ur ironing out all the details, nooks and crannies"): the Doc now has six tabs
+(Overview, World and rules, The Watch, The Reckoning, The Hearths, The Hollow Jewel, Festival and build sheet) with every chapter scene by scene. The rules that came out of it are
+at the end of this file, under "Ironed out". Where the summary above them disagrees, the end of the file is right.
 
 Reuben, 2026-12-24: "lets rethink the different routes and endings, from scratch as well as rethink the ruin route to be something along
 the lines of the renegade route from rejuv, i dont want copy pastas, i dont want stories repeated, i want original ideas based on the lore
@@ -14,7 +18,7 @@ Lines in quotation marks that aren't already in the game are examples. The writi
 ## At a glance
 
 Velmora owes a Pokémon its heart, and the debt falls due at this Festival. Who you became in Acts I to III decides which of four stories
-Acts IV and V tell. Nobody picks from a menu. Eleven endings, plus a closing scene per land in two routes.
+Acts IV and V tell. Nobody picks from a menu. Thirteen endings, plus a closing scene per land in two routes.
 
 | Route | For the player who | Walks with you | Last enemy | Velmora stands on |
 |---|---|---|---|---|
@@ -35,8 +39,8 @@ Acts IV and V tell. Nobody picks from a menu. Eleven endings, plus a closing sce
    Harlan "held the same sky for twelve years"; "the Champion's seat is yours before the Equinox". **Found on the Watch.**
 3. **The seven were here first.** Kyogre, Groudon, Reshiram, Zekrom, Giratina, Zygarde and Elowen's Ogerpon fought over Velmora; that's why
    it was bare. The Jewel put them to sleep. The founders said no out of fear of them, then broke the Jewel and laid a Plate on each so the no
-   couldn't be taken back. *Hooks:* each wakes the day its Plate is pulled; Saltmere's stone and Gloaming's Plate went quiet harmlessly and
-   nothing sleeps under either; Sigrun's "older judge". **Found on the Hearths.**
+   couldn't be taken back. *Hooks:* each wakes the day its Plate is pulled; Ogerpon has slept on under Gloaming's Plate while it faded for a
+   hundred years (a slow return wakes nobody, a sudden one wakes all seven); Sigrun's "older judge". **Found on the Hearths.**
 4. **It's running out.** Arceus fades without its Plates and they fade with it. This is the last asking it has the strength for. If it dies
    unanswered, all seventeen go dark in a night. Orin's fear is true; his cure cuts the Jewel from its maker, kills it, and buys one lifetime.
    *Hooks:* "bleed quieter every winter" (Orin, Ch12), "fail in a decade" (Solis, Ch5), "humming louder than it did ten years ago" (Harlan,
@@ -86,12 +90,12 @@ Roman at Gate B: Orin's sum has a hole in it and he can't find it. Orin writes t
 | 17 | Celestine's hundred years of records are the one good number |
 | 18 | What two kingdoms do to each other over a shrinking miracle |
 | 19 | Orin's Festival, his officers in the draw. Heading for **Harlan** |
-| 20 | Solis fires it anyway. Arceus comes up on a hook, blind: the Eighteen, to cut it loose. Then **Orin**, no machine, six Velmoran Pokémon he raised by hand |
+| 20 | Solis fires it anyway. Arceus comes up on a hook, blind: the Eighteen, to cut it loose. Then **Orin**, no machine, his built six |
 
 What takes the Jewel's place: the Crucible turned round, one dampener to keep all seven asleep, with Zekrom at its heart.
 
 - **The Second Loan** (record clean by Roman's built rule): Zekrom is asked, and stays. Every Equinox the Champion asks again and must be ready for no.
-- **The Lamps Stay Lit** (not clean): nobody asks. It's in harness. Everything works.
+- **The Harness** (not clean, or the ledger short; the first name collided with the built Zekrom game over): nobody asks. It's in harness. Everything works.
 - **The Gilded Seat:** take Orin's chair. One warm lifetime, something dead under the stage. A game over today; an ending here.
 
 ## The Hearths (land)
@@ -163,3 +167,58 @@ The full tables (twelve leads in four routes, eighteen Wardens in three) are in 
 
 Weakest points: seven fights without your own team on the Watch; a Legendary still doing a job in the Reckoning's best ending; the war has
 to carry an act; three times the writing.
+
+## Ironed out (second pass)
+
+**History.** The last Festival was twelve years ago (Harlan's and Orin's "twelve years"); this one is two years late because Orin, as Patron, postponed it twice, and the lender has been
+stirring since: that's the hum and the leaning Plates. Larch's "ten years" (Ch1) would become twelve. The rite: the old Champion asks the new one "Champion of Velmora, is the land whole?";
+the customary answer is "Not yet. I'll keep it till it is." Arceus never speaks on any route. The promise (first altar, Drowned Cathedral), example wording: "What I lend, I lend whole. /
+Grow by it. / When the land can stand, bring it back to where I gave it. / I will wait there."
+
+**The seven.** Kyogre (Isenmar, Icicle, wakes Ch10); Groudon (Ossaria, Stone, Ch13); Giratina (Antumbra, Spooky; never slept, shut behind the mirrors); Zekrom (Zenith, Iron, Ch15); Reshiram
+(Ashkaar, Draco, Ch18, woken by Sigrun); Zygarde (Nadir, Dread; woke itself twelve years ago and went to Harlan); Ogerpon (Elowen, Pixie; still asleep).
+
+**Why Orin can fire with 4 to 10 Plates.** The Crucible binds the lender, and the Plates follow; the lender is only awake during the asking. So he fires at the oath, and an early firing (Ch16) can't take.
+
+**The gate.** `route` is written once at Gate B from `Beliefs.lead` (Core 085), Ruin overriding. Waiting there: Harlan (Watch); Roman (Reckoning); Tessa, else Astrid, Maren, Juno (Hearths); Solis (Ruin).
+
+**Three new three-way choices,** like built `:ch10_kyogre`: Groudon (Ch13), Zekrom (Ch15), Reshiram (Ch18): bed it down (the town pays now), drive it off (another town's problem later), leave it
+be. Watch and Reckoning ask all three; Hearths only Zekrom.
+
+**Thirteen endings and their conditions.**
+
+| Route | Ending | Condition |
+|---|---|---|
+| Watch | The Watch | "it's whole", the Eighteen beaten, 4+ of 7 stands held |
+| Watch | The Long Night | the same, 3 or fewer |
+| Watch | The Quiet Vigil | "not yet" |
+| Reckoning | The Second Loan | `roman_clean?` and Roman beaten in Ch15, and all 6 ledger entries |
+| Reckoning | The Harness | anything less |
+| Reckoning | The Gilded Seat | `:ch20_seat = :accept` (a game over today) |
+| Hearths | The Seven Hearths | stood at the Toll, Hrothgar and the Eighteen beaten, 4+ hearths lit |
+| Hearths | The Scattering | the same, 3 or fewer |
+| Hearths | The Dominion | stepped back at the Toll |
+| Ruin | The Boat / The Gates Hold / Put It Back / The Hollow Jewel | yes to Vex in Ch16 / the third Gates fight won as the defenders / at the open floor / otherwise |
+
+**Watch.** Zygarde's pieces: 20 places (11 story deeds, 9 side quests; the list is in the Doc), 5 pieces each, brought by the person it was done for; each of Vex's offers taken removes one;
++4 if you went to Zygarde at the throne; 0 to 6 = 10%, 7 to 13 = 50%, 14+ = Complete, and that is the Zygarde Harlan fights Orin with (played as Harlan). `:w14_echo` (tell / keep) moves Mila
+and Reid in the web. Seven stands, each fought once on every difficulty, played as the Warden with whoever comes: Anja (+Mila, else Astrid) v Kyogre; Bastian (+Sahar) v Groudon; Ysolde (+Ilsa) v
+Giratina; Magnus (+Rook, else Roman) v Zekrom; Sigrun (+Brann, +Kael on a ceasefire) v Reshiram; Juno (+Celestine, +Tamsin) v Ogerpon; Nyx (+Maren) v the built Zoroark. Bedded = 2 bars, left = 3,
+driven = 4 and it comes back at the land's other Gym town (Marisol, Sahar, Odessa, Brann). All Lv 100.
+
+**Reckoning.** Roman stays if clean, else leaves in Ch15 (built `:backs_orin`) and Larch walks with you. Five letters from Orin (straight / refuse / please him); three straight answers and he
+fights without the Crucible's help and pleads guilty at Lucent. Six ledger entries: count book (Ch13, missable), the founders' sum (Ch14), the Crucible's three numbers (Ch15), the promise (Ch16,
+an Unown puzzle), Celestine's roll (Ch17, missable), the Bone-Carters' tally (Ch18, missable). Ilana steps back in Ch17 if you hold four. Orin keeps his built team (the standing rule on Velmoran forms).
+
+**Hearths.** Four decisions (miners Ch13, Maren's court Ch16, the elder Ch18, the Toll Ch20), each with a hand-it-back answer; right in Nadir, wrong on the dunes; all three handed back and only
+Sigrun stands with you. Orin fires early in Ch16 always, is beaten by the camp (Ilana at the stair head, 6 at Lv 84 to 87) and never fought. The Festival is a trial by champions: the 8 entrants who
+think worst of you are the Crown's side. Hrothgar is a new Lv 100 boss; Roman and Hollis hold the Gates (played as Roman). A hearth is lit by two of three (table in the Doc).
+
+**Ruin.** Count: built weights + moths left caged (1) + six or more grudges in the web (1); at least two points must be Vex's offers. Solis is the buyer and the recruiter. The quiet: until the
+Ch15 test people can't doubt you, Pokémon in towns turn away, Ysolde, Juno and Mila's gran see first through theirs; never a line about the player's own Pokémon. The test: Solis turns Orin's
+dampener on the Mind Plate for a minute in front of your friends. All seventeen accounted for: Mind (Ch12), Stone (Ch13, handed over), Spooky (Ch14), the Mandate's hoard (Ch15), Dread (Ch16), Pixie
+(Ch17; Ogerpon wakes and runs to Juno, which is her built orchard), Draco (Ch18), and the rest by the badge-as-key last stands (five to make: Brann, Odessa, Marisol, Corvin, Anja). Zygarde picks
+the fondest of Reid, Tessa, Mila; 5 pieces per Plate taken. The Gates are played as the defenders; fights 1 and 2 carry damage into 3. From Ch15 you may set the field of any Plate you hold.
+
+**Built lines that change:** Larch (Ch1); Harlan awake at the Ruin throne; "everybody knows" in Ruin Ch13 to 16; the Echo gets three echoes; the early firing is unconditional on the Hearths; Juno's
+and Harlan's lines at the Ruin Gates; the rite finished (Watch) or skipped (Hearths); Orin's seat an ending; the ending menu on 491 gone; four stagings of the Eighteen.
