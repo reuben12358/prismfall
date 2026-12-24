@@ -175,6 +175,8 @@ SUB = {
     810: {'Bone-Carter Waystation Runner (Rest Camp)': [('$game_variables[140].to_i >= 5', '$game_variables[122].to_i >= 4')]},
     820: {'Lift-Hand Baz': [('rattling loose from the Fault', 'rattling loose from the tremors')],
           'Hollow Medic Ivy': [("Good — you're with the ferry kid, aren't you? Hurry down through the Drownings. Mother Gutter's holding the stair.", "Good, you're not. Hurry down through the Drownings. Nyx's people are holding the stair.")]},
+    # the Accord's opinion of you isn't kept in this story: sixteen badges is a standing
+    821: {'Coastwatch Archive Door': [('if acc >= 4\n', 'if acc >= 4 || ($game_switches[195] && $player.badge_count >= 16)\n')]},
     825: {'Floodgate Sluice 1': [('into 824 Drowned Spires', 'into the Drowned Spires')], 'Floodgate Sluice 3': [('into 824 Drowned Spires', 'into the Drowned Spires')],
           'The Calloway Iron Door': [(': the Calloway family secret Nyx sold to Voss.', '. The Calloways never told anybody about it.')]},
     826: {'Mural I ': [('The fields of Velmora grey under an empty sky, the people starving. Sahar traces the inscription quietly.', 'Bare rock under an empty sky, and thin people looking up at it.')],
@@ -270,6 +272,9 @@ MORE = {
 OPENS = lambda ch, page=1: [{'cond': {'var': ['STORY_CHAPTER', ch]}, 'like': page}]
 MORE.update({
     (204, 'Down the Dry Well (Ch14)'): OPENS(14),                        # the Undersands, and five side caves under them
+    # Ysolde introduces you to Aldous, who died in AF 211 and would like his door back. It hangs on nobody's plot but his own.
+    (380, 'Ysolde by Aldous (Ch15 Comedy)'): [{'cond': {'var': ['STORY_CHAPTER', 15]}, 'like': 1, 'robbed':
+        '\\pf[YSOLDE,sad]Ysolde: He waved at you. He waves at everybody. Please don\'t read anything into it.'}],
     (780, 'South-East Trail to Stonesleep *'): OPENS(14), (783, 'East Collapse Tunnel to Stonesleep *'): OPENS(14),
 })
 # ... and a door that only had one lock (the lighthouse waited for the Glassed Orchard, of the old Chapter 1)
@@ -378,12 +383,14 @@ def main():
             if not hits: bad.append('%d: no event %r' % (mid, name)); continue
             for e in hits:
                 own = [p for p in e['pages'] if p.get('story') != TAG]
-                top = [dict({k: v for k, v in p.items() if k not in ('copy', 'like')}, story=TAG) for p in copy.deepcopy(pages)]
+                top = [dict({k: v for k, v in p.items() if k not in ('copy', 'like', 'robbed')}, story=TAG) for p in copy.deepcopy(pages)]
                 for p, q in zip(pages, top):
                     if 'copy' in p: q['commands'] = copy.deepcopy(own[p['copy']]['commands'])
                     if 'like' in p:                                          # the whole of that page, under this one's condition
                         for k, v in own[p['like']].items():
                             if k not in ('cond', 'if', 'story'): q[k] = copy.deepcopy(v)
+                    if 'robbed' in p:                                        # what they say instead to somebody who took their Plate
+                        q['commands'] = [{'if': 'Prismfall::Tallies.ruin?', 'then': [p['robbed']], 'else': q['commands']}]
                 e['pages'] = own + top
         for (m, name), lock in LOCK.items():
             if m != mid: continue

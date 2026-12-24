@@ -519,6 +519,42 @@ events:
     cond:
       var: [CH15_STEP, 6]
     story: ch15
+  - cond:
+      var: [STORY_CHAPTER, 15]
+    story: new_story_lines
+    commands:
+    - if: Prismfall::Tallies.ruin?
+      then: ['\pf[YSOLDE,sad]Ysolde: He waved at you. He waves at everybody. Please don''t read anything into it.']
+      else:
+      - if: pfm?(:an_aldous_done)
+        then: ['\pf[YSOLDE,sad]Ysolde: Oh. Oh, he''s gone. That''s — I''ll miss him. Isn''t that ridiculous. Nobody''s ever left before.']
+        else:
+        - if: pfm?(:an_aldous_started)
+          then: ['Ysolde: The town plan of AF 211 is in the Hospice archive. His door is somewhere in Vane Hall.']
+          else:
+          - '\pf[YSOLDE,neutral]Ysolde: This is Aldous. He died in AF 211. He''d like to say hello.'
+          - move:
+              who: 'Echo: Aldous'
+              route: [step_anime_on, wait 30, step_anime_off]
+              wait: true
+          - '\pf[YSOLDE,sad]Ysolde: He''s waving at where the door used to be. They do that.'
+          - choices: ['Hello, Aldous.']
+            branches:
+            - []
+            cancel: 1
+          - move:
+              who: 'Echo: Aldous'
+              route:
+              - jump: [0, 0]
+              wait: true
+          - '\pf[YSOLDE,happy]Ysolde: Oh, he''s delighted. He''ll talk about that for decades.'
+          - '\pf[YSOLDE,deadpan]Ysolde: He will, literally, say "someone said hello" every evening at six until the moor wears away. I do apologize in advance to
+            my successors.'
+          - {script: 'pfm_set(:an_aldous_started)'}
+          - {script: 'pfm_quest(:an_aldous_door, "Aldous''s Door", "Aldous waves at where his door used to be. The town plan of AF 211 is in the Hospice archive.")'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: YSOLDE, dir: right}
 - type: event
   name: Synod Lantern-Priest (AN_GIMMIGHOUL_COINS)
   at: [72, 20]

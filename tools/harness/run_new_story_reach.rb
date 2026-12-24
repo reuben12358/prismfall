@@ -10,6 +10,8 @@
 #   QUESTS  every quest that isn't a stub can be offered (its :unlock comes true) and every scene its talk rows name has
 #           somebody live and reachable to play it, or it is in GONE with the reason
 #   THINGS  every HM, rod, Mega Stone and Z-crystal is handed out by something live
+#   FLAGS   a map's own flag (pfm_set), a choice (pf_choose) or a carried thing that something live asks for is set, made or
+#           given by something live, or is in FLAG_OK with the reason. (Ysolde's ghost and his front door were lost to one.)
 # It never says a thing CAN be had for sure (a puzzle might be in the way); it says when it can't.
 #===============================================================================
 load File.join(__dir__, "boot.rb")
@@ -290,6 +292,23 @@ wanted.each do |i, what|
   bad << "THING  #{i} (#{what}): nothing a new save can use gives it (#{[src[:how], src[:map], src[:source]].compact.join(' ')})"
 end
 
+#--- FLAGS ---------------------------------------------------------------------
+READS = /pfm\?\(\s*:(\w+)|pfm_get\(\s*:(\w+)|pfm_has\?\(\s*:(\w+)|(?:pf_)?choice\(\s*:(\w+)|pf_standing\(\s*:(\w+)|bag\.has\?\(\s*:(\w+)/
+SETS = /pfm_set\(\s*:(\w+)|pfm_inc\w*\(\s*:(\w+)|pfm_item\(\s*:(\w+)|pf_mega_stone\(\s*:(\w+)|pf_choose\(\s*:(\w+)|Choices\.make\(\s*:(\w+)|pbReceiveItem\(\s*:(\w+)|pbItemBall\(\s*:(\w+)|bag\.add\(\s*:(\w+)|\[:([A-Z0-9_]+), \d+\]/
+has_set = {}
+asked = Hash.new { |h, k| h[k] = [] }
+plug.each { |f| File.read(f, encoding: "utf-8").scan(SETS) { |a| has_set[a.compact[0]] = true } }
+asks = lambda { |t, e| t.to_s.scan(READS) { |a| asked[a.compact[0]] |= ["#{e.map} #{e.name}"] } }
+ifs = lambda { |list, e| list.each { |o| (asks.call(o[1][1], e) if o[1][0] == 12; w = way(o[1]); ifs.call(o[2], e) if w != :never; ifs.call(o[3], e) if w != :always) if o[0] == :if } }
+got.each_key { |id| maps[id].each { |e| e.pages.each { |p|
+  next if !page?(p)
+  ifs.call(p.ops, e)
+  each_op(p.ops) { |k, a| (a.scan(SETS) { |m| has_set[m.compact[0]] = true }; asks.call(a, e) if !shut_script?(a)) if k == :script } } } }
+asked.sort.each do |f, evs|
+  next if has_set[f] || FLAG_OK.any? { |k, _why| k === f }
+  bad << "FLAG   #{f}: asked for by #{evs.first(3).join(', ')}#{" (+#{evs.length - 3})" if evs.length > 3}, and nothing a new save can use ever sets it"
+end
+
 (opt("--host") || "").split(",").each { |k| puts "#{k}: #{(host[k] + runs[k]).join(" | ")}" }
 if (w = opt("--why"))
   w = w.to_i
@@ -300,5 +319,5 @@ puts "old switches something live throws: #{$on.keys.select { |k| OLD_SWITCHES.i
 live = $on.keys.select { |k| OLD_SWITCHES.include?(k) }.sort
 bad << "WOKEN  new_story_reach_allowed.rb says #{WOKEN.sort.inspect}, it is #{live.inspect}" if live != WOKEN.sort
 puts bad
-puts "#{got.length} of #{maps.length} maps, #{ok_quest.count { |_q, v| v }} of #{ok_quest.length} quests, #{wanted.length} tools and stones looked at; #{bad.length} fault(s)"
+puts "#{got.length} of #{maps.length} maps, #{ok_quest.count { |_q, v| v }} of #{ok_quest.length} quests, #{wanted.length} tools and stones, #{asked.length} flags looked at; #{bad.length} fault(s)"
 exit(bad.empty? || ARGV.include?("--list") ? 0 : 1)

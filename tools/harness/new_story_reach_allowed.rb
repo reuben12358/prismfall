@@ -40,4 +40,20 @@ BY_CODE = {
   :FAMILIAR_FACES => "Trials 018", :SQ_BOB => "Trials 019", :ZE_BEAUTY_CONTEST => "Trials 126", :SQ_OPEN_MATS => "Core 044b"
 }
 
+# Flags, choices and carried things that something live asks for and nothing live sets. What's behind each was read.
+FLAG_OK = {
+  /\Ach6_mural[1-4]\z/ => "the four murals set them by number",
+  "rb_ch7_gym_won" => "Core 053 sets it when Brann is beaten",
+  "fv_welcomed" => "Fernveil's path opens by its five marks too",
+  "sakuga_ch17_nyx" => "one line of Nyx's about a raid that isn't in this story",
+  "ch13_court" => "the old tribunal's benches and doors: they say something else",
+  "ch13_kaito" => "the same benches", "ch2_close" => "Larch's second letter, about the old Matriarch", "ch4_teo" => "a reed-cutter's old line",
+  "ch11_anja" => "one margin note", "war_warning" => "a reply from Valen", "war_climax" => "the old war front", "war_legend" => "the same",
+  "ch6_drillsite" => "an arrest for the old Duneholt raid", "ch14_thistle_held" => "Thistle on the Darkglass road",
+  "pro_fellowship" => "a Meridian card from the old ferry", "fellowship_off" => "the same card, at the Mart",
+  "WICKS_LETTER" => "a letter for old Rowan's cell", "wicks_letter_delivered" => "the same", "GALAINVITATION" => "the old Gala's shop",
+  "HOLLOW" => "a password from the old Lantern Hollow", "ACCORD" => "the Coastwatch door asks for sixteen badges now",
+  "vane_step" => "the model ferry in the nursery has its own way in on a new save"
+}
+
 NO_THING = {}                                               # { :ITEM => why a new save can't have it }

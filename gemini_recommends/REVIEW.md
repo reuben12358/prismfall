@@ -4797,7 +4797,7 @@ tab too) and `run_new_story_reach.rb` (every room, quest, HM, rod, Mega Stone an
 page or an `:unlock` asking for one of those switches: ask for `STORY_CHAPTER`, a badge, or a new step (V150-V169) instead.
 
 **Open now on a new save, and never were:** Waterfall and the way up behind it, the Super Rod, the lighthouse, the Undersands and five side caves, Stonesleep, the Ice Vault's depths, the dive to
-Aurelia, the airship to the Shardfalls, Lightless Deep's thralls and its boss, Zara, Lin, Mother Gutter's ledger, Garret, the old Engine Core and the Black Site (after the credits), about twenty side
+Aurelia, the airship to the Shardfalls, Ysolde's ghost Aldous and his front door, the Coastwatch archive, Lightless Deep's thralls and its boss, Zara, Lin, Mother Gutter's ledger, Garret, the old Engine Core and the Black Site (after the credits), about twenty side
 quests, the Aggronite and the Cameruptite, and **the whole second and third tier of Larch's Registry**, Arceus with them: the new endings never opened the Distortion Core, and eleven quests wait for it.
 Lake Rime's thaw, Duneholt's dry well and the war on the Glass Dunes happen to the towns now too, so your sunken Rimeholt and all its lines are finally seen (`Reboot.sync_world`, Core 053).
 
