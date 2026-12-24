@@ -162,7 +162,7 @@ end
 #--- ROOMS ---------------------------------------------------------------------
 ways = Hash.new { |h, k| h[k] = {} }
 scripts = Hash.new { |h, k| h[k] = [] }                                        # map => [[event, script], ...] on pages that can show
-WARP = /new_map_id\s*=\s*(\d+)|(?:pf\w*_warp|pfm_warp\w*|transfer_map|pfp_warp|pfm_goto|pf_goto|pfm_transfer\w*)\(\s*(\d+)/
+WARP = /new_map_id\s*=\s*(\d+)|(?:pf\w*_warp|pfm_warp\w*|transfer_map|pfp_warp|pfp_swap_map|pfm_goto|pf_goto|pfm_transfer\w*)\(\s*(\d+)/
 maps.each do |id, evs|
   evs.each { |e| e.pages.each { |p|
     next if !page?(p)

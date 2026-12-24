@@ -83,7 +83,10 @@ SUB = {
                                    "There isn't a Plate under it. There never was. Nothing strange ever happens in Saltmere. No Bleed, no glowing rivers, nothing.")]},
     # the Matriarch: you don't drain her, you find the thread the rest hangs from
     593: {'Hoarding: Festival': [('EIGHTEEN PLATES. ONE CHAMPION.', 'EIGHTEEN BADGES. ONE CHAMPION.')]},
-    525: {'Crystal silk': [('pf_choice(:ch2_tamsin)', 'pf_choice(:ch2_tamsin) || pfm_has?(:MOTHERLOOMSSHUTTLE)')],
+    # Cocoonfall Hollow on a new save: you go in alone. The old escort (Juno and Tamsin at the Veil) and their goodbye on
+    # the way out are the old Chapter 3's (Kestrel, the Pageant, forty eggs for Uncle Rowan).
+    525: {'Crystal silk': [('pf_choice(:ch2_tamsin)', 'pf_choice(:ch2_tamsin) || pfm_has?(:MOTHERLOOMSSHUTTLE)'),
+                           ("$game_self_switches[[548, 0, 'ESCORT']] = true", "$game_self_switches[[548, 0, 'ESCORT']] = true if !$game_switches[195]")],
           'Glassed Masquerain': [('WildBattle.start(:MASQUERAIN, 19)', 'WildBattle.start(:MASQUERAIN, 31)')]},
     578: {'Stantler stag': [('WildBattle.start(:STANTLER, 19)', 'WildBattle.start(:STANTLER, 31)')]},
     # levels from when these were the first chapter's side rooms: the grass beside them is 23 to 26 now
@@ -91,7 +94,11 @@ SUB = {
     546: {'Scene 1': [('WildBattle.start(:GASTLY, 13)', 'WildBattle.start(:GASTLY, 23)')], 'Scene 2': [('WildBattle.start(:MISDREAVUS, 13)', 'WildBattle.start(:MISDREAVUS, 23)')],
           'Scene 3': [('WildBattle.start(:DUSKULL, 13)', 'WildBattle.start(:DUSKULL, 23)')]},
     547: {'Greavard': [('WildBattle.start(:GREAVARD, 16)', 'WildBattle.start(:GREAVARD, 24)')]},
-    548: {'Tamsin': [("I can't cross it. Nobody can. ...Except you, apparently. Gran would have had words for that.", "It never opened for me. It's her shuttle, and it opened for you. Gran would have had words for that.")],
+    548: {'Veil': [("$game_self_switches[[548, 0, 'OUTRO']]", "$game_self_switches[[548, 0, 'OUTRO']] || $game_switches[195]"),
+                   # the line that throws OUTRO holds the same words: put it back as it was (keep this pair second)
+                   ("$game_self_switches[[548, 0, 'OUTRO']] || $game_switches[195] = true", "$game_self_switches[[548, 0, 'OUTRO']] = true")],
+          # her old line back as it was: she isn't there on a new save
+          'Tamsin': [("It never opened for me. It's her shuttle, and it opened for you. Gran would have had words for that.", "I can't cross it. Nobody can. ...Except you, apparently. Gran would have had words for that.")],
           'Glass Matriarch': [('Put your hand on it. Make it stop.', 'Cut the thread it hangs from. Make it stop.'),
                               ('You press your palm to its crystal side.', "Under the nest there's one thread of glass that all the others hang from. You cut it."),
                               ('Something goes out of it, like water down a drain. Through you. To nowhere.', None)]},

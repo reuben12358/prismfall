@@ -4830,7 +4830,7 @@ shut door; the rest is yours.
 **Fixed (mine):**
 
 - **Cocoonfall Hollow was sealed on a new save.** Its silk and anchors wanted the old loft scene's choice. Tamsin hands over Mother Loom's shuttle after her badge now (`gen_loomhouse.py`, two stand-in
-  lines built from your own "It was Gran's shuttle" line), and the crystal silk on 525 takes the shuttle. Her line in the Hollow no longer says only you can cross.
+  lines built from your own "It was Gran's shuttle" line), and the crystal silk on 525 takes the shuttle. On a new save you go in alone: the old escort at the Veil and the goodbye on the way out are the old Chapter 3's (Kestrel, the Pageant, forty eggs for Uncle Rowan), so they stay off for S195.
 - **The Glass Matriarch had no boss entry,** so she was a plain wild Galvantula at Lv 21 in grass that is 29 to 32. She is Bosses 138 now: Lv 33, two bars, her level-up moves.
 - **Fights left on the old level curve:** the Crabrawler ring (15/15/16 -> 23/23/24), the manor's three scene ghosts (13 -> 23), the attic Greavard (16 -> 24), the armchair ghosts (15 -> 23), the
   Glassed Masquerain and the Rimewood stag (19 -> 31). Badge tiers 1 to 4 were still on the old caps too (13-16, 17-20, 21-24, 25-28): 24-27, 29-32, 34-37, 38-41 now, by `design/BADGE_TIERS.md`'s own rule.
@@ -4840,9 +4840,16 @@ shut door; the rest is yours.
 
 - **The Matriarch's scene still ends on the old Plate.** "A sliver of green light sinks back into the roots" and the FIELD NOTES box "ask Tamsin where the Plate is". In this story Ilana is already working
   the Insect Plate's spur behind the shrine on 529. Either the Hollow is where the spur runs to, or those two lines go. The FIELD NOTES box is a narration box either way.
-- **Stand-ins to voice:** Tamsin's two shuttle lines (131), and hers in the Hollow (548): "It never opened for me. It's her shuttle, and it opened for you. Gran would have had words for that."
+- **Stand-ins to voice:** Tamsin's two shuttle lines (131). If you want her or Juno at the Hollow in this story, the Veil needs a new scene; nobody is there now.
 - **Dye-Master Hollis** at the Dyers' Ford shares a name with Hollis.
 - **A red scarf on two people.** Tessa wears it (the Net-Mender, Vex's "red scarf", script 50). Brann's Chapter 7 line "a kid in a red scarf" means Reid.
 - **Chapter 1 errands that ask for Pokemon from later:** the Harbour Kid wants a Shinx (wild from Badge 3), the Ghost-Hunter a Shuppet (Badge 1). They can wait in the log, or ask for something on the road.
 - **`:ringing_wood`** is opened by the old loft scene and nothing ever closes it. New saves don't get it.
+- **"Plate Vault 952"** is a map number in Rook's mouth, three times in the Chapter 4 blackout and once in the choice itself ("Rush Plate Vault 952 with Rook.").
+- **Shelly in the Deepwood** says "You just... walked in. Where I'm from, nobody walks into the sick places and comes out the same." In this story anyone can walk in there.
+
+**The text check was reading one side of your choices.** `run_new_story_text.rb` took a condition like `pf_choice(:ch2_matriarch) == :soothe` as it stood on a fresh save (off), so the other
+side was never read: that is how the Kestrel line sat unseen. It reads both sides now of anything the player's own doing decides (a flag, choice or item a new save can come by, a badge, a quest,
+the party), and it no longer drops maps it couldn't see a door to (the manor's attic, the Tidelock's upper basins, the Ossuary's vault were going unread with the old story's rooms). 43,532 conditions
+read both ways, and the Hollow's was the only old line behind one.
 

@@ -16,6 +16,11 @@
 # To fix one: a line goes in mapgen/layouts/story_zzz_new_story_lines.py, a whole scene in reboot_retire.py's SCENES.
 #===============================================================================
 require "timeout"
+require "rbconfig"
+# What a new save can set by playing (map flags, choices, carried things), asked before this one boots: the two never
+# use the run copy at once. A condition on one of these is read down both sides (test, below).
+SETTABLE = IO.popen([RbConfig.ruby, File.join(__dir__, "new_story_settable.rb")], err: File::NULL, &:read)[/^SETTABLE (.*)$/, 1].to_s.split
+abort "run_new_story_text: new_story_settable.rb gave nothing" if SETTABLE.empty?
 load File.join(__dir__, "boot.rb")
 load File.expand_path("../../maps_out/Plugins/Prismfall Maps/006_MapStory.rb", __dir__) if !respond_to?(:pfm_set, true)
 
@@ -60,6 +65,8 @@ def save_at(chapter)
 end
 load File.join(__dir__, "new_story_reach_allowed.rb")                         # WOKEN, GONE
 
+STATE_NAMES = /pfm\?\(\s*:(\w+)|pfm_get\(\s*:(\w+)|pfm_count\(\s*:(\w+)|pfm_has\?\(\s*:(\w+)|(?:pf_)?choice\(\s*:(\w+)|pf_chose\?\(\s*:(\w+)|Choices\.(?:get|chose\?)\(\s*:(\w+)|bag\.has\?\(\s*:(\w+)/
+STATE_ASKS  = /badge_count|pfm_gym_won\?|quest_(?:step|done|active)|pfm_quest|Tallies\.|Beliefs\.|pf_standing|able_pokemon_count|party\.|has_species\?|game_self_switches\[\[/
 class Reader
   attr_reader :said, :unsure, :goes
 
@@ -92,6 +99,10 @@ class Reader
     return @interp.instance_eval(s)
   end
 
+  def played?(s)
+    return s.scan(STATE_NAMES).flatten.compact.any? { |k| SETTABLE.include?(k) } || s =~ STATE_ASKS
+  end
+
   # true, false, or nil when it can't be told without playing it
   def test(prm)
     case prm[0]
@@ -103,6 +114,18 @@ class Reader
     when 12
       s = prm[1].to_s
       return nil if s =~ /Battle|battle|pbReceive|pbItemBall|pbConfirm|rand|pbMessage|pf_choose|pbAsk|TrainerBattle|heal|pbAdd|pbTrade|pbHidden|=(?!=|~)(?<![=!<>]=)/
+      # Something the player does decides it: a flag, choice or thing a new save can come by, a badge, a quest, who's
+      # in the party. Either side may be read. (A name nothing live sets is the old story's: that one stays as it stands.)
+      # Joined by "and", one part that is the story's own and off settles it (an old chapter's step, a flag nothing sets).
+      if played?(s)
+        if s.include?("||")                 # joined by "or": one part that is the story's own and on settles it
+          return nil if s.include?("&&")
+          return true if s.split("||").any? { |t| !played?(t) && ((!!ask(t)) rescue false) == true }
+          return nil
+        end
+        return false if s.split("&&").any? { |t| !played?(t) && ((!!ask(t)) rescue true) == false }
+        return nil
+      end
       !!ask(s)
     end
   rescue StandardError, ScriptError
@@ -269,10 +292,14 @@ queue = [start]
 while (m = queue.shift)
   ways[m].each { |n| (open_maps[n] = true; queue << n) if !open_maps[n] && maps[n] }
 end
-shut = maps.keys - open_maps.keys
+# That count is rough (a door behind a puzzle's switch isn't seen), so it is only printed. What is left out of the
+# verdict is what run_new_story_reach.rb's SHUT names, each with its reason: the manor's attic, the Tidelock's upper
+# basins and the Ossuary's vault were being dropped with the old story's rooms, unread.
+rough = maps.keys - open_maps.keys
+shut = maps.keys.select { |m| SHUT.key?(m) }
 if !ONLY
   found.delete_if { |(id, _n, _t), _c| !open_maps[id] }
-  puts "nothing leads to #{shut.length} maps: #{shut.sort.join(' ')}"
+  puts "left out (SHUT): #{shut.sort.join(' ')}; no door seen to: #{(rough - shut).sort.join(' ')}"
 end
 
 # The quests: Trials and its talk rows. The ones a new save doesn't have are in new_story_reach_allowed.rb's GONE.

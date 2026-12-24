@@ -53,7 +53,7 @@ events:
     - if: pf_choice(:ch2_tamsin) || pfm_has?(:MOTHERLOOMSSHUTTLE)
       then:
       - You hold up Mother Loom's shuttle. The crystal silk unpicks itself, thread by thread, and lets you through.
-      - {script: '$game_self_switches[[548, 0, ''ESCORT'']] = true'}
+      - {script: '$game_self_switches[[548, 0, ''ESCORT'']] = true if !$game_switches[195]'}
       - selfswitch: [A, true]
       else: ['Silk turned to glass, hard as a pane. Something beyond it is ringing. Tamsin might know how to open it.']
   - cond: {self: A}

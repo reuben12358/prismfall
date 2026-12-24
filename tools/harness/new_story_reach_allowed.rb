@@ -10,7 +10,6 @@ EXTRA_WAYS = {}                                             # { map => { map => 
 # Rooms of the old story, and one that was never one
 SHUT = {
   166 => "Teo Reyes's cellar (the old Chapter 4)",
-  172 => "the Tidelock Gym's second basin: the gym was cut down to three rooms and nothing has led here since",
   264 => "the Reliquary (the Conclave's vote, the old Chapter 9)",
   265 => "the old Aurel shafts, the same night",
   409 => "a Directorate cell (the old Chapter 16)",
