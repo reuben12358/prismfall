@@ -255,13 +255,13 @@ tr.quest(:ER_C01_9, {
   } })
 tr.quest(:ER_C01_10, {
   :trial => :ELOWEN, :title => "Ranger Supplies", :giver => "Cliff Ranger", :map => 527, :where => "Lacecliff Walk", :rank => 1, :points => 1,
-  :chapter => 1, :unlock => "badges >= 0", :tags => [:errand, :fetch], :summary => "Bring the cliff ranger 4 Ultra Balls.",
-  :steps => { :ask => "Bring the cliff ranger 4 Ultra Balls." },
-  :reward => { :money => 300, :items => [[:GREATBALL, 3]] },
+  :chapter => 1, :unlock => "badges >= 0", :tags => [:errand, :fetch], :summary => "Bring the cliff ranger 4 Great Balls.",
+  :steps => { :ask => "Bring the cliff ranger 4 Great Balls." },
+  :reward => { :money => 300, :items => [[:SUPERPOTION, 3]] },
   :scenes => {
-    :offer => [[:ER_C01_10_G, :neutral, "Rough swells toss bruised sea-Pokémon onto Lacecliff ledges every storm, and plain Poké Balls snap open before I can haul 'em to the Center."], [:ER_C01_10_G, :neutral, "Could you fetch me 4 Ultra Balls so I can lift 'em off the rocks safely?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_10_G, :neutral, "Solid work—four Ultra Balls will keep the whole cliff beat covered."]]], ["Not now.", [[:ER_C01_10_G, :neutral, "Understood. I'll make do with splints and climbing rope till then."]]]] }],
-    :turnin => [{ :if => "item_qty(:ULTRABALL) >= 4", :then => [{ :take => [:ULTRABALL, 4] }, [:ER_C01_10_G, :neutral, "Four crisp Ultra Balls—that's four stranded Pokémon guaranteed a safe ride to Nurse Joy. Take this!"], { :complete => true }], :else => [[:ER_C01_10_G, :neutral, "Still looking for those 4 Ultra Balls? Grab four at a Poké Mart when you're in town."]] }],
-    :after => [[:ER_C01_10_G, :neutral, "Lifted a battered Wingull off the lower ledge yesterday. Your Ultra Ball snapped shut clean on the first toss."]]
+    :offer => [[:ER_C01_10_G, :neutral, "Rough swells toss bruised sea-Pokémon onto Lacecliff ledges every storm, and plain Poké Balls snap open before I can haul 'em to the Center."], [:ER_C01_10_G, :neutral, "Could you fetch me 4 Great Balls so I can lift 'em off the rocks safely?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_10_G, :neutral, "Solid work—four Great Balls will keep the whole cliff beat covered."]]], ["Not now.", [[:ER_C01_10_G, :neutral, "Understood. I'll make do with splints and climbing rope till then."]]]] }],
+    :turnin => [{ :if => "item_qty(:GREATBALL) >= 4", :then => [{ :take => [:GREATBALL, 4] }, [:ER_C01_10_G, :neutral, "Four crisp Great Balls—that's four stranded Pokémon guaranteed a safe ride to Nurse Joy. Take this!"], { :complete => true }], :else => [[:ER_C01_10_G, :neutral, "Still looking for those 4 Great Balls? Grab four at a Poké Mart when you're in town."]] }],
+    :after => [[:ER_C01_10_G, :neutral, "Lifted a battered Wingull off the lower ledge yesterday. Your Great Ball snapped shut clean on the first toss."]]
   } })
 tr.quest(:ER_C01_11, {
   :trial => :ELOWEN, :title => "Who Haunts Old Town?", :giver => "Old Town Ghost-Hunter", :map => 147, :where => "Saltmere - Old Town", :rank => 1, :points => 1,
@@ -463,12 +463,12 @@ tr.quest(:ER_C03_7, {
   } })
 tr.quest(:ER_C03_8, {
   :trial => :ISENMAR, :title => "Cliff Rescue", :giver => "Gullcry Rescuer", :map => 561, :where => "Gullcry Cliffs", :rank => 1, :points => 1,
-  :chapter => 3, :unlock => "badges >= 2", :tags => [:errand, :fetch], :summary => "Bring the rescuer 4 Ultra Balls.",
-  :steps => { :ask => "Bring the rescuer 4 Ultra Balls." },
+  :chapter => 3, :unlock => "badges >= 2", :tags => [:errand, :fetch], :summary => "Bring the rescuer 4 Great Balls.",
+  :steps => { :ask => "Bring the rescuer 4 Great Balls." },
   :reward => { :money => 600, :items => [[:EXPCANDYS, 3]] },
   :scenes => {
-    :offer => [[:ER_C03_8_G, :neutral, "Gullcry gales whip young Pokémon clean off the sea-stacks, and I need sturdy Ultra Balls to snag 'em before the surf hits."], [:ER_C03_8_G, :neutral, "Could you bring me 4 Ultra Balls before the evening squall blows in?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C03_8_G, :neutral, "Right on—four Ultra Balls, and I'll hold the rope-post right here."]]], ["Not now.", [[:ER_C03_8_G, :neutral, "Fair enough. Hope the gulls keep their claws tight till then."]]]] }],
-    :turnin => [{ :if => "item_qty(:ULTRABALL) >= 4", :then => [{ :take => [:ULTRABALL, 4] }, [:ER_C03_8_G, :neutral, "Four Ultra Balls—solid steel grip for rough Isenmar winds! Take your share, friend!"], { :complete => true }], :else => [[:ER_C03_8_G, :neutral, "Still chasing those 4 Ultra Balls? Grab four at a Poké Mart before the next gale hits."]] }],
+    :offer => [[:ER_C03_8_G, :neutral, "Gullcry gales whip young Pokémon clean off the sea-stacks, and I need sturdy Great Balls to snag 'em before the surf hits."], [:ER_C03_8_G, :neutral, "Could you bring me 4 Great Balls before the evening squall blows in?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C03_8_G, :neutral, "Right on—four Great Balls, and I'll hold the rope-post right here."]]], ["Not now.", [[:ER_C03_8_G, :neutral, "Fair enough. Hope the gulls keep their claws tight till then."]]]] }],
+    :turnin => [{ :if => "item_qty(:GREATBALL) >= 4", :then => [{ :take => [:GREATBALL, 4] }, [:ER_C03_8_G, :neutral, "Four Great Balls—solid steel grip for rough Isenmar winds! Take your share, friend!"], { :complete => true }], :else => [[:ER_C03_8_G, :neutral, "Still chasing those 4 Great Balls? Grab four at a Poké Mart before the next gale hits."]] }],
     :after => [[:ER_C03_8_G, :neutral, "Snagged a tumbling Wingull off a sheer drop yesterday. Bit my thumb to say thanks."]]
   } })
 tr.quest(:ER_C03_9, {

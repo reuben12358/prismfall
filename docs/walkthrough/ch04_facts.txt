@@ -1,0 +1,458 @@
+# CHAPTER 4: Lights Out in Lumen  | badges held 3, level cap 40
+GYM 4: {:index=>4, :type=>:ELECTRIC, :city=>"Lumen City", :warden=>"Rook Calder", :trainer_name=>"Rook", :trainer_type=>:LEADER_ROOK, :field=>:NEON_GRID, :cap=>40, :version=>0}
+CHOICE KEY ch4_lumen_split: [:hold_square, :rush_vault] Ch4: Lumen's blackout - hold the square or rush the vault
+
+## AS WALKED
+  You obtained TM03 Water Pulse!
+  Marisol: Water Pulse. Hits like a wave, leaves 'em seasick.
+  Marisol: And that badge is the Guild's word, and the Accord's, that Pokémon up to level forty will heed you.
+OBJECTIVE: The Lock Road: Ebbmouth's towpath gate is open. Take the Lock Road east to Lumen City and its Circuit Gym.
+  Marisol: Towpath gate's open for you now. The Lock Road runs east, all the way to Lumen.
+
+== 160 Ebbmouth (from 174 (10,9) to (46,14))
+  * Gym 3: badge 3, V152 4, Chapter 4: map=160 pos=46,14 ACT=1 CH=4 RB1=9 RB2=5 RB3=4 RB4=0 AUD=0 S195=1 S101-115=001000000000000 badges=3 frames=21 t=1470
+
+== 580 The Reedholms (from 160 (58,35) to (1,44))
+  Aksel: Pole's jammed in the silt and my boots are soaked! Let's settle this on the planks!
+  BATTLE SAILOR/Aksel/0
+
+== 592 The Icecutters' Haul (from 580 (110,46) to (0,36))
+  Nils: My haul-sled went sideways off the ice-track — care for a battle while I right it?
+  BATTLE CAMPER/Nils/0
+  Bodil: Picket line's cold work! A proper battle will keep the frost off our mittens!
+  BATTLE HIKER/Bodil/0
+  Torsten: Twelve hours a day sawing river-ice builds iron fists! Show me your stance!
+  BATTLE BLACKBELT/Torsten/0
+
+== 590 Brassfall (from 592 (110,36) to (0,20))
+
+== 581 The Icefall Locks (from 590 (40,20) to (0,104))
+  Brede: Four lock stairs and icy spray the whole way up — prove you've got your sea legs!
+  BATTLE SAILOR/Brede/0
+
+== 595 Coppice Ride (from 581 (72,19) to (0,39))
+  BATTLE wild STOUTLAND
+  BATTLE wild SQUAWKABILLY
+
+== 594 Wallshadow Row (from 595 (109,34) to (1,41))
+  Hob: Mind the Accord's tithe wagons! My hounds keep the road clear—show me your footing!
+  BATTLE TAMER/Hob/0
+  Meg & Peg: Two roads! Two barns! Two of us! Ready for a Crown Road double battle?
+  BATTLE TWINS/Meg & Peg/0
+
+== 593 The Arc-Lamp Mile (from 594 (149,40) to (1,20))
+  Jax: Hear that hum? The whole Mile's wired to Lumen's Neon Grid! Electric moves sing out here—let's crank it up!
+  BATTLE ROCKER/Jax/0
+  Coralie: Waiting on the Lumen Tramway is terribly dull—care to entertain me while Stop 3 stays empty?
+  BATTLE BEAUTY/Coralie/0
+
+== 582 Lumen West Gate (from 593 (109,39) to (2,11))
+
+== 180 Lumen City - Concourse (from 582 (8,12) to (5,56))
+  Rook's up at the Lumen Spire for the Exhibition preview! Circuit Gym's locked till he's back.
+OBJECTIVE: The Lumen Spire: Rook's Circuit Gym is shut while he's at the Exhibition preview. Find him up the Lumen Spire.
+
+== 185 Meridian Spire - Lobby (from 180 (85,11) to (12,15))
+
+== 186 Meridian Spire - Gala Hall (from 185 (12,5) to (13,17))
+  Harlan: Lost the main corridor? Exhibition floor's one flight down.
+  Harlan: ...Four badges on the clip, or working on the fourth?
+  CHOICE ["Working on Lumen's Gym.", "What kind of Pokémon is that?"] -> picked "Working on Lumen's Gym."
+  Harlan: Rook's good. Doesn't waste motion. Listen to his tempo when the lights shift.
+  Harlan: Ground under this city's humming louder than it did ten years ago.
+  Harlan: Win your badge cleanly, <you>. And keep your team rested tonight.
+OBJECTIVE: Gym 4: the Circuit Gym: Rook is back. Earn your fourth badge at the Circuit Gym, on the west side of the Concourse.
+
+== 185 Meridian Spire - Lobby (from 186 (13,19) to (12,6))
+
+== 180 Lumen City - Concourse (from 185 (12,16) to (85,12))
+
+== 190 Circuit Gym - Switchroom (from 180 (14,21) to (10,13))
+
+== 191 Circuit Gym - Breadboard Hall (from 190 (10,5) to (13,23))
+
+== 192 Circuit Gym - Blackout Grid (from 191 (21,5) to (6,26))
+  A drone-shaped gap in the wire. Dock Rotom here?
+  CHOICE ["Yes", "No"] -> picked "Yes"
+  Rotom slots into the gap. The wire hums and the gate's latch clacks open.
+  Rotom is humming in the socket. Call it back?
+  CHOICE ["Yes", "No"] -> picked "Yes"
+  A drone-shaped gap in the wire. Dock Rotom here?
+  CHOICE ["Yes", "No"] -> picked "Yes"
+  Power runs through the open gate and all the way across the hall. Somewhere north, a heavy lock clacks open.
+  Rotom is humming in the socket. Call it back?
+  CHOICE ["Yes", "No"] -> picked "Yes"
+
+== 193 Circuit Gym - Core (from 192 (20,5) to (10,18))
+  You turn the last node onto the Spire main. The arena door opens. In the corner of the ceiling, the drone's red light has been on the whole time.
+  PA (Rook): Rotom. Cut the feed. ...That bit's not for chat, buddy. Cut it.
+  Rook: Welcome to the stream! Chat, say hi to the challenger!
+  Rook: Chat says hi. Chat says you look tired. Chat says drink water.
+  Rook: Chat also says I'm gonna sweep you six-nil.
+  Rook: Chat says you're cute. Chat also says you're gonna lose. Chat's wrong a lot. Let's see which bit.
+  Rook: Neon Grid's live! Every circuit in this room is on my side. Stay charged, Lumen!
+  BATTLE LEADER_ROOK/Rook/0
+  Rook: ...Chat is now saying they "always believed in the challenger".
+  Rook: You LIARS! I have the LOGS!
+  You received the ARCLIGHT BADGE.
+  The level cap is now Lv. 44.
+  You obtained TM57 Charge Beam!
+OBJECTIVE: Lights out: Something's wrong out on the Concourse. Go and see.
+  You obtained TM70 Flash!
+  Rook: Bonus perk on TM70: hold it with my Arclight Badge and the Lumen Lamplighters' Chandelure lights dark caves the second you walk in. Zero move slots burned!
+  Rook: Charge Beam: builds spark while you stay on the offensive. Flash, so you can see in the places I can't. And that badge means Pokémon up to level forty-four'll heed 
+
+== 192 Circuit Gym - Blackout Grid (from 193 (10,19) to (21,6))
+
+== 191 Circuit Gym - Breadboard Hall (from 192 (6,27) to (20,6))
+
+== 190 Circuit Gym - Switchroom (from 191 (13,24) to (10,6))
+
+== 180 Lumen City - Concourse (from 190 (10,14) to (14,22))
+  Mina: Reid! The lights—something's shaking under the street!
+  Rook: Everybody off the tram tracks! Someone just tripped the deep-vault breakers under the Spire!
+  Tessa: ...The Lumen Exhibition pull.
+  Mila: Wait—you knew?! Never mind, half the square's boxed in by panicked Electric-types!
+  Rook: Listen tight! That breach isn't a grid fault—somebody's cutting straight into Plate Vault 952!
+  Rook: Mila, Tessa—can you hold the east alley so civilians get clear of the sparking wilds?
+  Mila: Count on it! Come on, Mudsdale—nobody gets left behind in this dark!
+  Tessa: Right behind you. Watch the west fountain, Reid!
+  Rook: I need ONE trainer down in Plate Vault 952 with me right now—and ONE holding Mina's side of the square!
+  Reid: You call it, <you>! Whichever post you don't take, I've got covered!
+  CHOICE ["Hold Mina's square with the civilians.", "Rush Plate Vault 952 with Rook.", "Dive down the service shaft alone before Rook grounds the grid."] -> picked "Hold Mina's square with the civilians."
+  Reid: Got it! Stay with <you>, Mina—I'll beat those thieves straight to the vault door!
+  Mina: Reid, wait for Warden Rook! Don't run ahead by yourself!
+  Reid: Hey—when have I ever lost a sprint? Right behind you, Rook!
+OBJECTIVE: Plate Vault 952: Take the Lumen Spire's service lift down to Plate Vault 952, with Rook.
+  Rook: <you>! Reid went through the vault hatch alone! Get down here NOW!
+
+== 952 952_meridian_plate_vault (from 180 (85,13) to (12,17))
+  Reid: ...No. Come on, Stoutland—get up—one more hit—
+  Ilana: Six. Clean sweep. Put your partner away before it actually gets hurt, boy.
+  Reid: Don't—you don't just walk out with—
+  Rook: Reid! Get back behind the pillar!
+  Vex: Look who finally found the stairs. Gym Leader and the rookie!
+  Ilana: Keep them off the lift for ninety seconds, Vex. I have our Plate.
+  Rook: Not on my watch, lady! <you>—two-on-two! Cut off their exit!
+  BATTLE FIXER_ILANA/Ilana/1 + FIXER_VEX/Vex/2
+  Vex: Tch. Take the win. We already took what we came for!
+  Ilana: Well played, Warden. It doesn't change the outcome.
+  Rook: ...Gone. Straight up the service shaft!
+
+== 182 Lumen City Pokémon Center (from 952 (12,17) to (12,15))
+OBJECTIVE: The morning after: Step out of the Lumen Pokémon Center. Someone's been waiting by the steps.
+  Reid: ...Hey, <you>.
+  Reid: Nurse Joy said they're fine. Not even bruised. Just... didn't stand a chance.
+  Reid: Six to zero. Didn't even scratch her first Pokémon.
+  Reid: You held the square. Kept Mina safe. And I ran down those stairs like a hero and fell flat on my face.
+  Reid: Don't give me the pep talk, <you>. Seriously—don't.
+  Reid: Mina's staying on with our aunt, down in the south wards. I'll see her settled. Then... catch up on the Brass Road, I guess.
+  Reid: Go ahead outside. Someone's been waiting by the steps.
+
+== 180 Lumen City - Concourse (from 182 (12,17) to (25,45))
+  Roman: Four rookies and a Gym Leader, and two thieves still walked out with what they came for.
+  Roman: Don't look at me like that. I'm not blaming you for being weak—you're four badges in.
+  Roman: I'm blaming whoever told your friend inside that enthusiasm beats preparation.
+  Roman: Roman. Heading west onto the Brass Road toward Duneholt.
+  Roman: If you're still walking this circuit next week, <you>, don't bring speeches. Bring six real Pokémon.
+  Orin: Warden Rook. Citizens of Lumen. Our generators are wired to every clinic and housing block.
+  Orin: Last night proves one hard truth: Velmora's old sanctuaries can no longer sit unguarded.
+  Orin: Tomorrow I am asking Crownhaven's Council to charter an Emergency Safety Mandate.
+  Orin: No city in Velmora should ever wake up in the dark again.
+  Mila: ...Well. At least somebody in Crownhaven actually showed up with real lamps instead of letters.
+  Tessa: ...<you>. Look at the crate beside his boot.
+  Tessa: Same Directorate wax crest. Same ink stamp as the resonance cages in Gossamer Wood.
+  Tessa: The man handing out emergency lamps is the exact man who paid to steal the Zap Plate.
+  Tessa: Say nothing out loud—half this square is cheering for him right now.
+  Tessa: Nobody's going to believe four rookies without proof that holds up in Crownhaven.
+  Tessa: Next road west leads to Duneholt. Somebody there has to know what a Plate's for.
+  Tessa: We keep climbing, find out why Orin's pulling these Plates, and refuse to let him write the ending.
+OBJECTIVE: The Brass Road: Act I is over. Take the Brass Road west out of Lumen toward Duneholt.
+
+## AREAS (first visited this chapter)
+### 580 The Reedholms
+WILD
+  Land: Psyduck 32-36 (14%), Buizel 32-36 (12%), Snom 32-37 (12%), Bergmite 32-37 (11%), Cubchoo 32-37 (11%), Eiscue 32-37 (11%), Sealeo 32-37 (11%), Surskit 32-36 (10%), Wiglett 32-36 (8%)
+  Water: Seel 39 (25%), Spheal 39 (25%), Surskit 39 (20%), Tympole 39 (20%), Palpitoad 39 (10%)
+  OldRod: Corsola 31-36 (33%), Finneon 31-36 (33%), Goldeen 31-36 (30%), Relicanth 31-36 (4%)
+  GoodRod: Basculin 34-39 (34%), Goldeen 34-39 (32%), Corsola 34-39 (31%), Finneon 34-39 (3%)
+  SuperRod: Whiscash 39 (30%), Seaking 39 (25%), Basculin 39 (20%), Seismitoad 39 (15%), Corsola 39 (10%)
+  after Badge 4: Land: Tympole 41-44; OldRod: Tympole 41-44, Barboach 41-44; GoodRod: Chewtle 41-44, Barboach 41-44
+  after Badge 12: Land: Wooper 70-73, Lotad 70-73, Azurill 70-73, Croagunk 70-73, Shellos 70-73; Water: Lotad 70-73, Wooper 70-73; OldRod: Magikarp 70-73; SuperRod: Gyarados 70-73
+TRAINERS
+  (19,39) Trainer(4): Youngster Jorun {HC}: Azurill 32, Wooper (Paldean) 34, Whismur 35, Furret 36
+  (42,22) Trainer(2): Pokémon Breeder Solveig {HC}: Oshawott 30, Mudkip 31, Piplup 32, Squirtle 32, Totodile 34
+  (44,52) Trainer(4): Fisherman Tarjei {HC}: Wiglett 32, Luvdisc 35, Lombre 36
+  (86,42) Trainer(4): Sailor Aksel {HC}: Lotad 30, Dewpider 35, Shellder 36
+  (70,45) Trainer(4): Bird Keeper Sunniva {HC}: Zubat 32, Butterfree 35, Mothim 36
+ITEMS: Net Ball (73,75); Damp Rock (46,15); Super Potion (93,19); Great Ball (17,68)
+HIDDEN: Big Pearl (66,75)
+DOORS: Ebbmouth [160] (0,42); Voltaic Sluiceworks [584] (18,14); Ebb Hollow [588] (9,71)
+QUEST (12,71) Fisher at the Veil: "The Names in Holmsby" [IS_EBB_HOLLOW] ch5, badges >= 3 | In AF 296 the Ebb lifted itself off its bed over Holmsby and never put itself down. Everyone walked out under it. Their names are still cut on the village's boundary stones, under the Bleed, and the T | Walk into Ebb Hollow and read the names off Holmsby's boundary stones. > The last stone is by the old eel-weir, under something white. > Bring the names back to the fisher at the Veil. | reward: Exp. Candy M x2, Big Pearl +3 ISENMAR
+
+### 592 The Icecutters' Haul
+TRAINERS
+  (16,33) Trainer(4): Camper Nils {HC}: Patrat 32, Slakoth 35, Gumshoos 36
+  (59,37) Trainer(4): Hiker Bodil {HC}: Snom 34, Mudbray 36
+  (92,33) Trainer(4): Black Belt Torsten {HC}: Tyrogue 34, Pawmo 36
+ITEMS: Never-Melt Ice (91,16); Ice Heal (59,52); Great Ball (27,15); Super Repel (74,53)
+HIDDEN: Revive (83,49)
+
+### 590 Brassfall
+TRAINERS
+  (9,27) Trainer(3): Engineer Corwin {HC}: Mareep 31, Pachirisu 36
+  (30,29) Trainer(3): Pokémon Breeder Ingvild {HC}: Tepig 33, Chimchar 33, Cyndaquil 33, Charmander 34, Torchic 35
+ITEMS: Hyper Potion (17,29)
+HIDDEN: Star Piece (35,29)
+DOORS: Brassfall Pokémon Center [591] (11,21); Brassfall Union Hall [596] (10,10); The Icefall Locks [581] (32,9)
+PUZZLE BOXES: c04_seq_3
+
+### 581 The Icefall Locks
+WILD
+  Land: Pawmi 34-37 (10%), Wattrel 34-37 (10%), Hoothoot 34-38 (8%), Kricketot 34-38 (8%), Skwovet 34-38 (8%), Spinarak 34-38 (8%), Voltorb 34-38 (8%), Yamper 34-37 (8%), Bergmite 34-38 (6%), Dedenne 34-38 (6%), Pachirisu 34-38 (6%), Tadbulb 34-38 (6%), Minun 34-38 (4%), Plusle 34-38 (4%)
+  after Badge 8: Land: Togedemaru 54-57
+  after Badge 12: Land: Magnemite 70-73, Diglett 70-73, Snover 70-73
+TRAINERS
+  (20,100) Trainer(4): Sailor Brede {HC}: Quaxly 30, Sobble 31, Froakie 32, Popplio 34
+  (22,51) Trainer(4): Engineer Hartley {HC}: Tinkatink 34, Geodude (Alolan) 35, Plusle 36
+  (50,19) Trainer(3): Cool Trainer Ylva {HC}: Poliwag 32, Smoochum 35, Panpour 36
+  (55,19) Trainer(3): Pokémon Ranger Alwin {HC}: Gossifleur 32, Bellsprout 35, Wormadam 36
+ITEMS: Super Repel (11,108); Icy Rock (25,34); Ultra Ball (59,80); Revive (13,64)
+HIDDEN: Magnet (20,34)
+DOORS: Brassfall [590] (14,17)
+
+### 595 Coppice Ride
+WILD
+  Land: Deerling 34-36 (27%), Squawkabilly 34-36 (22%), Stoutland 34-36 (21%), Eiscue 34-36 (10%), Furfrou 34-36 (10%), Skiddo 34-36 (10%)
+  LandNight: Eiscue 34-36 (22%), Furfrou 34-36 (22%), Skiddo 34-36 (21%), Deerling 34-36 (15%), Squawkabilly 34-36 (10%), Stoutland 34-36 (10%)
+TRAINERS
+  (18,34) Trainer(4): Gentleman Osric {HC}: Spearow 32, Pidove 35, Watchog 36
+  (48,34) Trainer(4): Pokémon Ranger Hazel {HC}: Snivy 30, Treecko 31, Bulbasaur 32, Chikorita 32, Turtwig 34
+  (55,53) Trainer(4): Camper Wat {HC}: Fennekin 30, Fuecoco 31, Scorbunny 32, Litten 34
+  (84,23) Trainer(4): Bug Catcher Perkin {HC}: Nymble 32, Burmy 35, Venipede 36
+  (98,34) Trainer(4): Picnicker Tansy {HC}: Seedot 30, Bounsweet 32, Hoppip 35
+ITEMS: Miracle Seed (87,56); Great Ball (17,52); Energy Root (47,18); Super Potion (88,19)
+HIDDEN: Tiny Mushroom (72,57)
+
+### 594 Wallshadow Row
+WILD
+  Land: Deerling 33-35 (27%), Chatot 33-35 (22%), Stoutland 33-35 (21%), Sealeo 33-35 (10%), Skiddo 33-35 (10%), Tauros 33-35 (10%)
+  LandNight: Sealeo 33-35 (22%), Tauros 33-35 (22%), Skiddo 33-35 (21%), Deerling 33-35 (15%), Chatot 33-35 (10%), Stoutland 33-35 (10%)
+TRAINERS
+  (64,32) Trainer(4): Aroma Lady Linnet {HC}: Grookey 30, Sprigatito 31, Chespin 32, Rowlet 34
+  (51,46) Trainer(4): Youngster Hodge {HC}: Rattata 32, Nidoran♂ 21, Zigzagoon (Galarian) 34, Linoone 36
+  (31,46) Trainer(4): Lass Marigold {HC}: Ralts 32, Nidoran♀ 21, Yungoos 35
+  (88,37) Trainer(4): Tamer Hob {HC}: Poochyena 32, Purrloin 35, Raticate 36
+  (129,44) Trainer(4): Twins Meg & Peg {HC}: Pidgey 34, Hoothoot 36
+ITEMS: Super Potion (22,65); Great Ball (76,70); Miracle Seed (117,19); Revive (76,18)
+DOORS: The Arc-Lamp Mile [593] (149,38)
+
+### 593 The Arc-Lamp Mile
+WILD
+  Land: Shinx 34-37 (20%), Yamper 34-37 (20%), Pawmi 34-37 (15%), Voltorb 34-38 (12%), Hoothoot 34-38 (11%), Skwovet 34-38 (11%), Spinarak 34-38 (11%)
+  LandNight: Voltorb 34-37 (20%), Hoothoot 34-38 (17%), Spinarak 34-38 (17%), Skwovet 34-38 (16%), Shinx 34-37 (15%), Yamper 34-37 (15%)
+  after Badge 4: Land: Klink 41-44; LandNight: Klink 41-44
+  after Badge 8: LandNight: Joltik 54-57
+  after Badge 12: Land: Rookidee 70-73, Magnemite 70-73, Bounsweet 70-73; LandNight: Magnemite 70-73
+TRAINERS
+  (52,36) Trainer(4): Rocker Jax {HC}: Lechonk 32, Pikachu 35, Charjabug 36
+  (62,46) Trainer(4): Juggler Fitch {HC}: Munna 32, Espurr 35, Kadabra 36
+  (79,36) Trainer(4): Beauty Coralie {HC}: Starly 30, Snubbull 35, Wigglytuff 36
+  (41,17) Trainer(4): Scientist Morley {HC}: Wynaut 31, Abra 32, Beldum 35
+ITEMS: Super Potion (10,52); Magnet (85,14); Paralyze Heal (65,55)
+DOORS: Lumen West Gate [582] (109,39)
+
+### 582 Lumen West Gate
+DOORS: Lumen City - Concourse [180] (8,12); The Arc-Lamp Mile [593] (1,11)
+
+### 180 Lumen City - Concourse
+ITEMS: X Speed (94,61)
+POKEMON: RB Cheer Captain (50,31): gift Plusle Lv 32 (Ch4+) [RB_CHEER_PLUSLE]
+  RB Cheer Captain (50,31): gift Minun Lv 32 (Ch4+) [RB_CHEER_MINUN]
+  RB Espurr (74,20): battle Espurr Lv 34 (Ch4+) [RB_CONCOURSE_ESPURR]
+DOORS: Meridian Spire - Lobby [185] (85,12); Lumen Apartment [189] (32,6); Circuit Gym - Switchroom [190] (14,22); Lumen City Pokémon Center [182] (25,45); Lumen Arcade Dept. Store 1F [183] (40,45); Glide Cycle Shop [187] (53,45); Lumen West Gate [582] (5,56); Lumen Fossil Lab [188] (25,56); 952_meridian_plate_vault [952] (85,13); The Meridian Mainline [612] (0,32); Lumen City - Spire District [195] (91,13)
+QUEST (48,36) Quest: Product Recall: "Product Recall" [ZE_ROTOM_RECALL] ch5, badges >= 3, rank 2 | Five display appliances have walked off the shop floor. They were not supposed to be able to walk. | Round up the five possessed appliances on both floors. > The last one is hiding in the staff kitchen, pretending to be a kettle. | reward: Exp. Candy M x2, Rotom Catalog +3 ZENITH
+QUEST (47,35) Quest: Tape & Lens: "Tape & Lens" [CB_ROOK_TAMSIN_1] ch5, badges >= 3, rank 2 | Help Tamsin mend Rook's torn holo-jacket hem before the Lumen Gala while she roasts his camera persona. | Fetch insulated silk thread for Tamsin and Rook in Lumen Plaza. | reward: Magnet +2 ZENITH
+QUEST (49,35) Quest: Static Fetch: "Static Fetch" [PD_DEX_YAMPER_SPARK] ch5, badges >= 3, rank 2 | Play fetch along Lowlight's alley steps with Dex and his energetic Yamper. | Toss a rubber circuit-ball for Dex's Yamper. | reward: Cell Battery x2, Oran Berry x5 +2 ZENITH
+QUEST (30,29) Fizzbolt machine: "The Machine Wants Compliments" [ZE_FIZZBOLT] ch5, badges >= 3 | A Lumen vending machine has gained sentience from the free current and only sells Fizzbolt to people who compliment it. | Pay the Fizzbolt machine five different compliments. It knows when you've said one before. | reward: Soda Pop x6, Cell Battery +2 ZENITH
+QUEST (73,37) Cadence (Concourse): "Off the Beat" [ZE_OCTAVE_OFF_BEAT] ch5, badges >= 3 | CALL FOR PROPOSALS #0031: NOISE COMPLIANCE, LOWLIGHT BLOCK 9. A STREET DRUMMER'S JOLTEON BLACKS OUT THE BLOCK. BOUNTY: $800. | Find the drummer on the Lowlight steps. > Cadence's Jolteon syncs to her drumming, and the Lattice syncs to it. Shift the three Lattice junction boxes on Block 9 off her beat. > The block stayed lit. Cadence wants to play it out properly. | reward: $800, Cell Battery x2, (fault: $800) +3 ZENITH
+(9 more page(s) open in later chapters)
+
+### 185 Meridian Spire - Lobby
+DOORS: Lumen City - Concourse [180] (12,16); Meridian Spire - Gala Hall [186] (12,5); Meridian Spire - Executive Gallery [198] (14,5)
+QUEST (15,10) Helpdesk Rotom: "Customer Support" [ZE_CUSTOMER_SUPPORT] ch5, badges >= 12 | Walk a form through the Spire's three lobby desks. The form is to cancel the form. | Get Form 0 (Cancellation of Form 0) stamped at Records, Approvals and Compliance. > Every desk has stamped it. Take Form 0 back to the helpdesk. | reward: Porygon Lv 24 +3 ZENITH
+
+### 186 Meridian Spire - Gala Hall
+DOORS: Meridian Spire - Lobby [185] (13,19)
+
+### 190 Circuit Gym - Switchroom
+TRAINERS
+  (16,12) Trainer(3): Engineer Volta {HC}: Magnemite 35, Pawmi 35
+DOORS: Lumen City - Concourse [180] (10,14); Circuit Gym - Breadboard Hall [191] (10,5)
+
+### 191 Circuit Gym - Breadboard Hall
+TRAINERS
+  (8,13) Trainer(3): Super Nerd Ohm {HC}: Voltorb 35, Tadbulb 36
+  (19,18) Trainer(3): Scientist Faraday {HC}: Elekid 36, Blitzle 36
+DOORS: Circuit Gym - Blackout Grid [192] (21,5); Circuit Gym - Switchroom [190] (13,24)
+
+### 192 Circuit Gym - Blackout Grid
+TRAINERS
+  (4,20) Trainer(3): Engineer Kirch {HC}: Chinchou 36, Flaaffy 36, Joltik 38
+  (23,22) Trainer(3): Rocker Amp {HC}: Toxel 36, Pichu 36, Electrike 38
+  (23,13) Trainer(3): Engineer Tesla {HC}: Magnemite 38, Luxio 38, Wattrel 39
+DOORS: Circuit Gym - Core [193] (20,5); Circuit Gym - Breadboard Hall [191] (6,27)
+
+### 193 Circuit Gym - Core
+TRAINERS
+  (10,7) RB Rook: Holo-Idol Rook {HC}: Kilowattrel 39 [@Focus Sash; Volt Absorb; Electroweb/Air Slash/Tailwind/Volt Switch] | Luxray 38 [@Shuca Berry; Intimidate; Wild Charge/Crunch/Ice Fang/Volt Switch] | Heliolisk 39 [@Synthetic Seed; Dry Skin; Thunderbolt/Hyper Voice/Grass Knot/Eerie Impulse] | Toxtricity 40 [@Throat Spray; Punk Rock; Discharge/Sludge Bomb/Hyper Voice/Eerie Impulse] | Pawmot 39 [@Air Balloon; Volt Absorb; Thunder Punch/Close Combat/Ice Punch/Fake Out] | Rotom (Wash Rotom) 40 [@Rindo Berry; Levitate; Thunderbolt/Hydro Pump/Hex/Will-O-Wisp]
+GIVEN: RB Rook: TM57; RB Rook: TM70
+DOORS: Circuit Gym - Blackout Grid [192] (10,19)
+
+### 952 952_meridian_plate_vault
+TRAINERS
+  (2,18) RB Plate Vault: Fixer Ilana (v1) {HC}: Togetic 41 [Dazzling Gleam/Air Cutter/Heat Wave/Nasty Plot] | Milotic 42 [Surf/Muddy Water/Ice Beam/Recover] | Gabite 42 [Earthquake/Dragon Claw/Iron Tail/Swords Dance] | Gardevoir 43 [@Sitrus Berry; Psychic/Dazzling Gleam/Hyper Voice/Calm Mind]
+  (2,18) RB Plate Vault: Fixer Vex (v2) {HC}: Liepard 39 [Foul Play/Throat Chop/Iron Tail/Thunder Wave] | Krokorok 39 [Earthquake/Foul Play/Stone Edge/Protect] | Ariados 40 [X-Scissor/Poison Jab/Foul Play/Swords Dance] | Skuntank 41 [@Black Sludge; Foul Play/Poison Jab/Iron Tail/Toxic]
+DOORS: 951_meridian_service_lifts [951] (12,18); Lumen City Pokémon Center [182] (2,18); Lumen City - Concourse [180] (2,18)
+
+### 182 Lumen City Pokémon Center
+DOORS: Lumen City - Concourse [180] (11,17)
+
+## SEEN AGAIN: 160 Ebbmouth
+
+## OFF THE ROAD (this chapter's other maps)
+### 181 Lumen City - Lowlight
+HIDDEN: Cell Battery (55,38)
+PUZZLE BOXES: c04_dia_2
+
+### 183 Lumen Arcade Dept. Store 1F
+GIVEN: RB Arcade Floor Manager: Light Clay
+SHOPS: Mart: Poké Ball, Great Ball, Ultra Ball, Potion, Super Potion, Hyper Potion, Max Potion, Full Restore, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Full Heal, Escape Rope, Repel, Super Repel, Max Repel
+  Mart: Poké Ball, Great Ball, Ultra Ball, Potion, Super Potion, Hyper Potion, Max Potion, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Full Heal, Escape Rope, Repel, Super Repel, Max Repel
+  Mart: Poké Ball, Great Ball, Ultra Ball, Potion, Super Potion, Hyper Potion, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Full Heal, Escape Rope, Repel, Super Repel, Max Repel
+  Mart: Poké Ball, Great Ball, Potion, Super Potion, Hyper Potion, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Escape Rope, Repel, Super Repel
+  Mart: Poké Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Escape Rope, Repel
+  Mart: Poké Ball, Potion
+DOORS: Lumen City - Concourse [180] (4,8); Lumen Arcade Dept. Store 2F [184] (17,6)
+
+### 184 Lumen Arcade Dept. Store 2F
+SHOPS: TM & Evo Clerk: TM17, TM73, TM10, Thunder Stone, Fire Stone, Water Stone, Leaf Stone, Linking Cord
+  Vitamin Clerk: HP Up, Protein, Iron, Calcium, Zinc, Carbos, Power Weight, Power Bracer, Power Belt, Power Lens, Power Band, Power Anklet
+DOORS: Lumen Arcade Dept. Store 1F [183] (19,2)
+
+### 187 Glide Cycle Shop
+GIVEN: Shopkeeper: Bicycle
+DOORS: Lumen City - Concourse [180] (6,9)
+
+### 188 Lumen Fossil Lab
+DOORS: Lumen City - Concourse [180] (6,9)
+
+### 189 Lumen Apartment
+DOORS: Lumen City - Concourse [180] (6,9)
+
+### 194 Lumen City - Council Ward
+ITEMS: Full Heal (43,35)
+POKEMON: EW Council Messenger (19,22): gift Blitzle Lv 32 (Ch4+) [EW_C04_GIFT_1]
+DOORS: Zenith Council Hall - Council Chamber [197] (24,8); Lumen City - Concourse [180] (22,39)
+
+### 195 Lumen City - Spire District
+ITEMS: X Speed (4,44)
+DOORS: Meridian Spire - Lobby [185] (22,12); Lumen City - Concourse [180] (0,33)
+
+### 196 Lumen City - Skyport Terrace
+ITEMS: Hyper Potion (4,29)
+DOORS: Skyport Customs [959] (20,6); Lumen City - Concourse [180] (18,35)
+
+### 197 Zenith Council Hall - Council Chamber
+DOORS: Lumen City - Council Ward [194] (15,22)
+
+### 198 Meridian Spire - Executive Gallery
+DOORS: Meridian Spire - Lobby [185] (15,18); Meridian Spire - Dark Stone Core [199] (28,2)
+
+### 199 Meridian Spire - Dark Stone Core
+DOORS: Meridian Spire - Executive Gallery [198] (12,24)
+
+### 584 Voltaic Sluiceworks
+WILD
+  Cave: Cufant 34-38 (13%), Hoothoot 34-38 (13%), Orthworm 34-38 (13%), Mawile 34-38 (12%), Phantump 34-38 (12%), Tadbulb 34-38 (11%), Voltorb 34-38 (10%), Grimer 34-38 (8%), Trubbish 34-38 (8%)
+  Water: Tynamo 39 (30%), Buizel 39 (25%), Wailmer 39 (25%), Psyduck 39 (20%)
+  OldRod: Basculin 33-38 (50%), Finneon 33-38 (50%)
+  GoodRod: Finneon 34-39 (40%), Krabby 34-39 (40%), Basculin 34-39 (20%)
+  SuperRod: Eelektrik 39 (40%), Lanturn 39 (40%), Finneon 39 (20%)
+  after Badge 4: Cave: Klink 41-44, Toxel 41-44; OldRod: Tynamo 41-44; GoodRod: Tynamo 41-44
+  after Badge 8: Cave: Joltik 54-57, Koffing 54-57; Water: Chinchou 54-57, Lanturn 54-57; GoodRod: Chinchou 54-57
+  after Badge 12: Cave: Magnemite 70-73, Ferroseed 70-73; OldRod: Magikarp 70-73; SuperRod: Gyarados 70-73
+TRAINERS
+  (10,22) Trainer(4): Super Nerd Elwin {HC}: Tynamo 36, Minun 38
+  (30,10) Trainer(4): Burglar Nix {HC}: Rattata (Alolan) 34, Ekans 35, Dustox 36, Beedrill 38
+ITEMS: Thunder Stone (3,4); Elemental Seed (35,27); Super Potion (27,25)
+HIDDEN: Quick Ball (15,5)
+STATIC: RB Sluice-Coil Eelektross (15,11): boss Sluice-Coil Eelektross Eelektross Lv 38, 2 bar(s), SCRAPYARD [Wild Charge/Discharge/Thrash/Coil]
+DOORS: The Reedholms [580] (20,31); Sluiceworks Turbine Hall [585] (38,4)
+
+### 585 Sluiceworks Turbine Hall
+WILD
+  Cave: Grimer 36-39 (16%), Hoothoot 36-39 (16%), Mawile 36-39 (16%), Phantump 36-39 (16%), Tadbulb 36-39 (16%), Cufant 36-39 (10%), Orthworm 36-39 (10%)
+  after Badge 4: Cave: Klink 41-44, Toxel 41-44
+  after Badge 8: Cave: Togedemaru 54-57, Varoom 54-57
+  after Badge 12: Cave: Magnemite 70-73, Ferroseed 70-73, Porygon 70-73, Elekid 70-73
+ITEMS: Cell Battery (26,4); Synthetic Seed (8,16)
+HIDDEN: Ultra Ball (21,15)
+STATIC: Wild Rotom (15,6): Rotom Lv 58
+DOORS: Voltaic Sluiceworks [584] (1,20)
+PUZZLE BOXES: c04_tog_1
+
+### 588 Ebb Hollow
+WILD
+  Land: Bergmite 36-39 (11%), Cubchoo 36-39 (11%), Eiscue 36-39 (11%), Sealeo 36-39 (11%), Snom 36-39 (11%), Clamperl 36-39 (10%), Finneon 36-39 (10%), Luvdisc 36-39 (10%), Wishiwashi 36-39 (10%), Castform 36-39 (5%)
+  after Badge 8: Land: Bruxish 54-57, Chinchou 54-57
+  after Badge 12: Land: Frillish 70-73, Feebas 70-73, Magikarp 70-73, Alomomola 70-73, Horsea 70-73
+  after Badge 16: Land: Finizen 82-85
+ITEMS: TM49 (4,4); Magical Seed (21,25)
+HIDDEN: Big Pearl (8,4)
+DOORS: The Reedholms [580] (33,15)
+
+### 591 Brassfall Pokémon Center
+SHOPS: Center Supply Clerk: Poké Ball, Great Ball, Net Ball, Super Potion, Hyper Potion, Antidote, Paralyze Heal, Ice Heal, Super Repel, Escape Rope
+DOORS: Brassfall [590] (9,15)
+
+### 959 Skyport Customs
+DOORS: Lumen City - Skyport Terrace [196] (8,10)
+
+### 596 Brassfall Union Hall
+DOORS: Brassfall [590] (8,10)
+
+### 940 Lumen Spire - Service Shafts
+GIVEN: X6 Vault Lockbox (Eviolite): Eviolite
+DOORS: Meridian Spire - Lobby [185] (10,24)
+
+### 587 Icefall Locks Burrow
+WILD
+  Cave: Pawmi 34-37 (10%), Wattrel 34-37 (10%), Hoothoot 34-38 (8%), Kricketot 34-38 (8%), Skwovet 34-38 (8%), Spinarak 34-38 (8%), Voltorb 34-38 (8%), Yamper 34-37 (8%), Bergmite 34-38 (6%), Dedenne 34-38 (6%), Pachirisu 34-38 (6%), Tadbulb 34-38 (6%), Minun 34-38 (4%), Plusle 34-38 (4%)
+ITEMS: Ultra Ball (12,8); Exp. Candy M (15,11); Metal Coat (18,8)
+
+### 589 Reedholms Drift Hollow
+WILD
+  Cave: Psyduck 32-36 (14%), Buizel 32-36 (12%), Snom 32-37 (12%), Bergmite 32-37 (11%), Cubchoo 32-37 (11%), Eiscue 32-37 (11%), Sealeo 32-37 (11%), Surskit 32-36 (10%), Wiglett 32-36 (8%)
+ITEMS: Ultra Ball (22,9); Exp. Candy M (31,11); Wise Glasses (26,12)
+
+### 597 Arc-Lamp Mile Den
+WILD
+  Cave: Shinx 34-37 (20%), Yamper 34-37 (20%), Pawmi 34-37 (15%), Voltorb 34-38 (12%), Hoothoot 34-38 (11%), Skwovet 34-38 (11%), Spinarak 34-38 (11%)
+ITEMS: Ultra Ball (6,8); Exp. Candy M (8,16); Silver Powder (14,11)
+
+### 598 Sluiceworks Turbine Hall Burrow
+WILD
+  Cave: Grimer 36-39 (16%), Hoothoot 36-39 (16%), Mawile 36-39 (16%), Phantump 36-39 (16%), Tadbulb 36-39 (16%), Cufant 36-39 (10%), Orthworm 36-39 (10%)
+ITEMS: Ultra Ball (5,11); Exp. Candy M (16,8); Never-Melt Ice (4,16)
+
+### 599 Voltaic Sluiceworks Burrow
+WILD
+  Cave: Cufant 34-38 (13%), Hoothoot 34-38 (13%), Orthworm 34-38 (13%), Mawile 34-38 (12%), Phantump 34-38 (12%), Tadbulb 34-38 (11%), Voltorb 34-38 (10%), Grimer 34-38 (8%), Trubbish 34-38 (8%)
+ITEMS: Ultra Ball (10,7); Exp. Candy M (18,8); Dawn Stone (22,11)
+
+### 607 Icefall Locks Den
+WILD
+  Cave: Pawmi 34-37 (10%), Wattrel 34-37 (10%), Hoothoot 34-38 (8%), Kricketot 34-38 (8%), Skwovet 34-38 (8%), Spinarak 34-38 (8%), Voltorb 34-38 (8%), Yamper 34-37 (8%), Bergmite 34-38 (6%), Dedenne 34-38 (6%), Pachirisu 34-38 (6%), Tadbulb 34-38 (6%), Minun 34-38 (4%), Plusle 34-38 (4%)
+ITEMS: Ultra Ball (7,9); Exp. Candy M (8,17); Fire Stone (12,19)
+

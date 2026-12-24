@@ -15,86 +15,86 @@
 #===============================================================================
 [100,102] # Ferrow's Landing - after Badge 2
 OldRod
-    3,LUVDISC,17,20
+    3,LUVDISC,29,32
 [100,104] # Ferrow's Landing - after Badge 4
 GoodRod
     5,CHEWTLE,41,44
     4,CLAUNCHER,41,44
 [520,102] # The Ferrymen's Mile - after Badge 2
 Land
-    4,FARFETCHD,17,20
-    3,AUDINO,17,20
+    4,FARFETCHD,29,32
+    3,AUDINO,29,32
 [520,104] # The Ferrymen's Mile - after Badge 4
 Land
-    3,STUFFUL,25,28
+    3,STUFFUL,38,41
 LandNight
     3,MURKROW,41,44
 [521,101] # Windfall Row - after Badge 1
 Land
-    4,APPLIN,13,16
-    3,SKIDDO,13,16
+    4,APPLIN,24,27
+    3,SKIDDO,24,27
 [521,102] # Windfall Row - after Badge 2
 Land
-    3,HOPPIP,17,20
+    3,HOPPIP,29,32
 [521,103] # Windfall Row - after Badge 3
 Land
-    4,CACNEA,21,24
-    3,PAWMI,21,24
+    4,CACNEA,34,37
+    3,PAWMI,34,37
 [521,104] # Windfall Row - after Badge 4
 Land
-    3,FOMANTIS,25,28
+    3,FOMANTIS,38,41
 LandNight
     5,ODDISH,41,44
 [527,101] # Lacecliff Walk - after Badge 1
 Land
-    3,SPEAROW,13,16
+    3,SPEAROW,24,27
 [527,102] # Lacecliff Walk - after Badge 2
 Land
-    3,PYUKUMUKU,17,20
+    3,PYUKUMUKU,29,32
 [527,104] # Lacecliff Walk - after Badge 4
 Land
-    3,RELICANTH,25,28
+    3,RELICANTH,38,41
     5,CUTIEFLY,41,44
     5,MINCCINO,41,44
     3,BINACLE,41,44
     3,WIMPOD,41,44
 [528,101] # Marram Down - after Badge 1
 Land
-    3,BUNEARY,13,16
+    3,BUNEARY,24,27
 [528,102] # Marram Down - after Badge 2
 Land
-    3,ROLYCOLY,17,20
-    3,CACNEA,17,20
+    3,ROLYCOLY,29,32
+    3,CACNEA,29,32
 [528,103] # Marram Down - after Badge 3
 Land
-    3,MARACTUS,21,24
+    3,MARACTUS,34,37
 [528,104] # Marram Down - after Badge 4
 Land
-    2,TROPIUS,25,28
+    2,TROPIUS,38,41
     4,DWEBBLE,41,44
 LandNight
     2,DWEBBLE,41,44
 [140,101] # Saltmere - after Badge 1
 OldRod
-    3,CLAMPERL,13,16
+    3,CLAMPERL,24,27
 [140,104] # Saltmere - after Badge 4
 GoodRod
-    2,DHELMISE,25,28
+    2,DHELMISE,38,41
     3,CLAMPERL,41,44
 #===============================================================================
 # THE WEAVERS' ROAD, the Gym 2 leg (segment 1: Saltmere North Gate -> the Grey Saltings -> the Dyers' Ford -> Thistledown Lea -> Gossamer Wood -> Briarwick)
 #===============================================================================
 [541,102] # The Grey Saltings - after Badge 2
 Land
-    4,KRABBY,17,20
-    3,DUCKLETT,17,20
+    4,KRABBY,29,32
+    3,DUCKLETT,29,32
 [541,103] # The Grey Saltings - after Badge 3
 Land
-    3,VELUZA,21,24
-    3,PYUKUMUKU,21,24
+    3,VELUZA,34,37
+    3,PYUKUMUKU,34,37
 [541,104] # The Grey Saltings - after Badge 4
 Land
-    2,WIMPOD,25,28
+    2,WIMPOD,38,41
     5,MINCCINO,41,44
     4,DWEBBLE,41,44
 LandNight
@@ -105,26 +105,26 @@ RockSmash
     5,BINACLE,41,44
 [544,102] # Brinecut Mine 1F - after Badge 2
 Cave
-    2,CARBINK,17,20
+    2,CARBINK,29,32
 [544,104] # Brinecut Mine 1F - after Badge 4
 Cave
-    2,STONJOURNER,25,28
+    2,STONJOURNER,38,41
     5,WHISMUR,41,44
     5,MEDITITE,41,44
     3,BRONZOR,41,44
 [545,102] # Brinecut Mine B1F - after Badge 2
 Cave
-    3,NOSEPASS,17,20
+    3,NOSEPASS,29,32
 [545,103] # Brinecut Mine B1F - after Badge 3
 Cave
-    3,CARKOL,21,24
+    3,CARKOL,34,37
 [545,104] # Brinecut Mine B1F - after Badge 4
 Cave
     5,WHISMUR,41,44
     5,MEDITITE,41,44
 [552,104] # The Dyers' Ford - after Badge 4
 Land
-    3,FLAAFFY,25,28
+    3,FLAAFFY,38,41
 LandNight
     5,ODDISH,41,44
 GoodRod
@@ -132,15 +132,15 @@ GoodRod
     5,BARBOACH,41,44
 [540,102] # Thistledown Lea - after Badge 2
 Land
-    4,DEERLING,17,20
-    3,HOPPIP,17,20
+    4,DEERLING,29,32
+    3,HOPPIP,29,32
 [540,103] # Thistledown Lea - after Badge 3
 Land
-    3,TAUROS,21,24
-    3,GIRAFARIG,21,24
+    3,TAUROS,34,37
+    3,GIRAFARIG,34,37
 [540,104] # Thistledown Lea - after Badge 4
 Land
-    3,BOUFFALANT,25,28
+    3,BOUFFALANT,38,41
 LandNight
     5,ODDISH,41,44
     5,SNUBBULL,41,44
@@ -151,13 +151,13 @@ GoodRod
     5,BARBOACH,41,44
 [546,104] # Thistledown Manor - after Badge 4
 Cave
-    2,DRIFLOON,25,28
+    2,DRIFLOON,38,41
 [524,103] # Gossamer Wood - after Badge 3
 Land
-    3,SURSKIT,21,24
+    3,SURSKIT,34,37
 [524,104] # Gossamer Wood - after Badge 4
 Land
-    3,BRAMBLIN,25,28
+    3,BRAMBLIN,38,41
     5,CUTIEFLY,41,44
     5,PETILIL,41,44
 #===============================================================================
@@ -169,69 +169,69 @@ HeadbuttLow
     5,SHELMET,41,44
 [525,103] # Gossamer Deepwood - after Badge 3
 Land
-    3,FOMANTIS,21,24
+    3,FOMANTIS,34,37
 [525,104] # Gossamer Deepwood - after Badge 4
 Land
-    3,PHANTUMP,25,28
-    2,SHIINOTIC,25,28
+    3,PHANTUMP,38,41
+    2,SHIINOTIC,38,41
 [548,103] # Cocoonfall Hollow (Bleed) - after Badge 3
 Land
-    3,BERGMITE,21,24
-    2,CARBINK,21,24
+    3,BERGMITE,34,37
+    2,CARBINK,34,37
 [548,104] # Cocoonfall Hollow (Bleed) - after Badge 4
 Land
-    3,FROSMOTH,25,28
+    3,FROSMOTH,38,41
 #===============================================================================
 # NORTH TO EBBMOUTH, the Gym 3 leg (segment 2: Spinners' Rise -> Frostwick Pass -> Frostwick -> Rimewood Path -> the Rimewood -> Gullcry Cliffs -> Ebbmouth; side road: Frostflat Causeway, The Rehearsal)
 #===============================================================================
 [566,103] # Spinners' Rise - after Badge 3
 Land
-    3,PONYTA,21,24
-    3,FOMANTIS,21,24
+    3,PONYTA,34,37
+    3,FOMANTIS,34,37
 [566,104] # Spinners' Rise - after Badge 4
 Land
-    3,DUBWOOL,25,28
+    3,DUBWOOL,38,41
 [577,104] # Frostwick Pass - after Badge 4
 Land
-    3,BOUFFALANT,25,28
-    2,CETODDLE,25,28
+    3,BOUFFALANT,38,41
+    2,CETODDLE,38,41
     5,VANILLITE,41,44
 LandNight
     5,SMOOCHUM,41,44
     5,VANILLITE,41,44
 [570,104] # Frostwick - after Badge 4
 GoodRod
-    2,VELUZA,25,28
+    2,VELUZA,38,41
     5,BARBOACH,41,44
 [578,103] # Rimewood Path - after Badge 3
 Land
-    3,DODUO,21,24
+    3,DODUO,34,37
 [578,104] # Rimewood Path - after Badge 4
 Land
-    2,FROSMOTH,25,28
-    2,STANTLER,25,28
+    2,FROSMOTH,38,41
+    2,STANTLER,38,41
     5,VANILLITE,41,44
     3,SMOOCHUM,41,44
 [579,103] # The Wolfsrime - after Badge 3
 Land
-    3,CUBCHOO,21,24
+    3,CUBCHOO,34,37
 [579,104] # The Wolfsrime - after Badge 4
 Land
-    2,STANTLER,25,28
-    2,BERGMITE,25,28
+    2,STANTLER,38,41
+    2,BERGMITE,38,41
     5,VANILLITE,41,44
 [562,103] # The Rimewood - after Badge 3
 Land
-    3,EISCUE,21,24
+    3,EISCUE,34,37
 [562,104] # The Rimewood - after Badge 4
 Land
-    3,SPHEAL,25,28
-    2,MILCERY,25,28
+    3,SPHEAL,38,41
+    2,MILCERY,38,41
     5,VANILLITE,41,44
     5,SMOOCHUM,41,44
 [563,103] # Rimewood Glade - after Badge 3
 Land
-    3,MILCERY,21,24
+    3,MILCERY,34,37
 [563,104] # Rimewood Glade - after Badge 4
 Land
     5,SMOOCHUM,41,44
@@ -243,10 +243,10 @@ LandNight
     5,DEWGONG,41,44
 [560,103] # Frostflat Causeway - after Badge 3
 Land
-    3,EISCUE,21,24
+    3,EISCUE,34,37
 [560,104] # Frostflat Causeway - after Badge 4
 Land
-    3,BOUFFALANT,25,28
+    3,BOUFFALANT,38,41
     5,CETODDLE,41,44
 LandNight
     5,SMOOCHUM,41,44
@@ -256,19 +256,19 @@ Land
     5,MINCCINO,41,44
 [561,103] # Gullcry Cliffs - after Badge 3
 Land
-    3,FLAMIGO,21,24
-    3,WATTREL,21,24
+    3,FLAMIGO,34,37
+    3,WATTREL,34,37
 [561,104] # Gullcry Cliffs - after Badge 4
 Land
-    2,DRAMPA,25,28
+    2,DRAMPA,38,41
 GoodRod
     5,CLAUNCHER,41,44
 [564,103] # Gullcry Caves 1F - after Badge 3
 Cave
-    3,EISCUE,21,24
+    3,EISCUE,34,37
 [564,104] # Gullcry Caves 1F - after Badge 4
 Cave
-    2,RELICANTH,25,28
+    2,RELICANTH,38,41
     5,WIMPOD,41,44
     5,BINACLE,41,44
     3,CLAUNCHER,41,44
@@ -279,7 +279,7 @@ Cave
     5,CETODDLE,41,44
 [160,104] # Ebbmouth - after Badge 4
 GoodRod
-    3,CORSOLA,25,28
+    3,CORSOLA,38,41
     5,BARBOACH,41,44
 #===============================================================================
 # RELOCATED EARLY PSEUDO-LEGENDS (coordinator, 2026-11-19): at most four on Chapter 0-4 maps, each where it fits and at

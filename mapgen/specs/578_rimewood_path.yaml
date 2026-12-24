@@ -354,7 +354,7 @@ events:
     - {script: 'Pokemon.play_cry(:STANTLER, 0, 90, 95) rescue nil'}
     - {script: 'pfm_shake(3, 8, 10)'}
     - 'The stag lowers its antlers. The herd does not move: this is between you and him.'
-    - {script: 'WildBattle.start(:STANTLER, 19)'}
+    - {script: 'WildBattle.start(:STANTLER, 31)'}
     - selfswitch: [A, true]
   - cond: {self: A}
     graphic: {sprite: Followers/STANTLER, dir: left}

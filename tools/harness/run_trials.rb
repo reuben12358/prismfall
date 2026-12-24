@@ -609,7 +609,7 @@ check("sampling: tier species ~#{(100.0 * 7 / w_total).round(1)}% of Land encoun
       "#{rare}/4000 (expected ~#{expect.round})")
 lv = []
 200.times { s, l = pe.choose_wild_pokemon(:Land); lv << l if [:FARFETCHD, :AUDINO].include?(s) }
-check("tier levels 17-20", lv.all? { |l| l.between?(17, 20) } && !lv.empty?, lv.minmax.inspect)
+check("tier levels 29-32", lv.all? { |l| l.between?(29, 32) } && !lv.empty?, lv.minmax.inspect)
 bt.on_enter(520)
 check("entering 520 again after the badge queues the 'rustling' notice", tr.store[:notice] == 520)
 tr.store[:notice] = nil

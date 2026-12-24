@@ -790,6 +790,11 @@ events:
         then:
         - '\pf[TAMSIN,neutral]Tamsin: Briarwick''s north gate will let you through now. Spinners'' Rise climbs up onto the
           Hoar Road.'
+        - '\pf[TAMSIN,neutral]Tamsin: One more thing. The Deepwood''s been ringing since spring. It comes from Cocoonfall
+          Hollow, past the silk that''s gone to glass.'
+        - '\pf[TAMSIN,neutral]Tamsin: Take this. It was Gran''s shuttle. It''s only wood. But she never dropped a thread while
+          she held it.'
+        - script: pfm_item(:MOTHERLOOMSSHUTTLE, 1, "Mother Loom's Shuttle")
         - selfswitch:
           - A
           - true

@@ -279,7 +279,7 @@ tr.quest(:IS_EBB_HOLLOW, {
   :where => "the Bleed Veil on the Reedholms' south bank", :rank => 1, :points => 3, :rec_level => 25, :chapter => 5,
   :unlock => "badges >= 3", :board => true, :tags => [:bleed, :event_mon, :saga],
   :summary => "In AF 296 the Ebb lifted itself off its bed over Holmsby and never put itself down. Everyone walked out under it. Their names are still cut on the village's boundary stones, under the Bleed, and the Tally has never counted them.",
-  :steps => { :ask => "Walk into Ebb Hollow (only you can) and read the names off Holmsby's boundary stones.",
+  :steps => { :ask => "Walk into Ebb Hollow and read the names off Holmsby's boundary stones.",
               :coral => "The last stone is by the old eel-weir, under something white.",
               :return => "Bring the names back to the fisher at the Veil." },
   :reward => { :items => [[:EXPCANDYM, 2], [:BIGPEARL, 1]] },

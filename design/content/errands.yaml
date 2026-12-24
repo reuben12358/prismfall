@@ -279,25 +279,25 @@ errands:
   - 29
   - 50
   giver_spec: 527_lacecliff_walk.yaml
-  item: ULTRABALL
+  item: GREATBALL
   qty: 4
   trial: ELOWEN
   reward:
     money: 300
     items:
-    - - GREATBALL
+    - - SUPERPOTION
       - 3
   giver: Cliff Ranger
   sprite: trainer_POKEMONRANGER_M
   title: Ranger Supplies
-  summary: Bring the cliff ranger 4 Ultra Balls.
+  summary: Bring the cliff ranger 4 Great Balls.
   offer:
   - Rough swells toss bruised sea-Pokémon onto Lacecliff ledges every storm, and plain Poké Balls snap open before I can haul 'em to the Center.
-  - Could you fetch me 4 Ultra Balls so I can lift 'em off the rocks safely?
-  waiting: Still looking for those 4 Ultra Balls? Grab four at a Poké Mart when you're in town.
-  done: Four crisp Ultra Balls—that's four stranded Pokémon guaranteed a safe ride to Nurse Joy. Take this!
-  after: Lifted a battered Wingull off the lower ledge yesterday. Your Ultra Ball snapped shut clean on the first toss.
-  accept: Solid work—four Ultra Balls will keep the whole cliff beat covered.
+  - Could you fetch me 4 Great Balls so I can lift 'em off the rocks safely?
+  waiting: Still looking for those 4 Great Balls? Grab four at a Poké Mart when you're in town.
+  done: Four crisp Great Balls—that's four stranded Pokémon guaranteed a safe ride to Nurse Joy. Take this!
+  after: Lifted a battered Wingull off the lower ledge yesterday. Your Great Ball snapped shut clean on the first toss.
+  accept: Solid work—four Great Balls will keep the whole cliff beat covered.
   decline: Understood. I'll make do with splints and climbing rope till then.
 - id: ER_C01_11
   kind: show
@@ -871,7 +871,7 @@ errands:
   - 13
   - 84
   giver_spec: 561_route6.yaml
-  item: ULTRABALL
+  item: GREATBALL
   qty: 4
   trial: ISENMAR
   reward:
@@ -882,14 +882,14 @@ errands:
   giver: Gullcry Rescuer
   sprite: trainer_ISENMAR_HIRDMAN
   title: Cliff Rescue
-  summary: Bring the rescuer 4 Ultra Balls.
+  summary: Bring the rescuer 4 Great Balls.
   offer:
-  - Gullcry gales whip young Pokémon clean off the sea-stacks, and I need sturdy Ultra Balls to snag 'em before the surf hits.
-  - Could you bring me 4 Ultra Balls before the evening squall blows in?
-  waiting: Still chasing those 4 Ultra Balls? Grab four at a Poké Mart before the next gale hits.
-  done: Four Ultra Balls—solid steel grip for rough Isenmar winds! Take your share, friend!
+  - Gullcry gales whip young Pokémon clean off the sea-stacks, and I need sturdy Great Balls to snag 'em before the surf hits.
+  - Could you bring me 4 Great Balls before the evening squall blows in?
+  waiting: Still chasing those 4 Great Balls? Grab four at a Poké Mart before the next gale hits.
+  done: Four Great Balls—solid steel grip for rough Isenmar winds! Take your share, friend!
   after: Snagged a tumbling Wingull off a sheer drop yesterday. Bit my thumb to say thanks.
-  accept: Right on—four Ultra Balls, and I'll hold the rope-post right here.
+  accept: Right on—four Great Balls, and I'll hold the rope-post right here.
   decline: Fair enough. Hope the gulls keep their claws tight till then.
 - id: ER_C03_9
   kind: show

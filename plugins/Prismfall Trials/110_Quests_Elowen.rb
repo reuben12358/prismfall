@@ -590,7 +590,7 @@ tr.quest(:EL_GLASS_FOAL, {
   :where => "the Ferrow's Landing wayshrine", :rank => 1, :points => 3, :rec_level => 15, :chapter => 2,
   :unlock => "badges >= 1 && (switch(105) or switch(195))", :board => true, :tags => [:spiritual, :chase, :event_mon, :bleed],
   :summary => "Since your badge, folk on the orchard lane hear chiming at night, like hooves on glass.",
-  :steps => { :ask => "Go into the Glassed Orchard (only you can) and follow the chiming.",
+  :steps => { :ask => "Go into the Glassed Orchard and follow the chiming.",
               :follow => "Follow the glass hoofprints deeper into the Orchard.",
               :foal => "The hoofprints end at the oldest glassed tree." },
   :reward => { :items => [[:MOONSTONE, 1]] },

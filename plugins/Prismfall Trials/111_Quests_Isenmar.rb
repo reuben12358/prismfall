@@ -255,7 +255,7 @@ tr.quest(:EL_REHEARSAL, {
   :where => "the Half-Tally, Frostwick", :rank => 2, :points => 3, :rec_level => 20, :chapter => 4,
   :unlock => "badges >= 2 && var(102) >= 4", :board => true, :tags => [:spiritual, :mystery, :event_mon, :bleed],
   :summary => "Off the Frostflat Causeway, a stretch of road replays five seconds of a wagon crash, over and over. Something out there is practising a tragedy.",
-  :steps => { :ask => "Go into The Rehearsal (only you can) and watch the loop. Find out what doesn't belong.",
+  :steps => { :ask => "Go into The Rehearsal and watch the loop. Find out what doesn't belong.",
               :loop => "Watch the loop three times. Each time, something is a little different.",
               :finish => "You know who is playing every part. Finish the scene." },
   :reward => { :items => [[:SPELLTAG, 1]] },

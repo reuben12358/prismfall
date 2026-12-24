@@ -24,7 +24,7 @@ events:
     - Something under a dust sheet wags its tail.
     - {script: 'setBattleRule("disablePokeBalls") if $player.badge_count < 8   # line floor
 
-        WildBattle.start(:GREAVARD, 16)'}
+        WildBattle.start(:GREAVARD, 24)'}
     - selfswitch: [A, true]
   - cond: {self: A}
     commands: []

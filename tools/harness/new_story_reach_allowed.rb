@@ -3,7 +3,7 @@
 
 # Old switches (S101-S194) that something a new save meets still throws, mostly a Gym's win or a quest. The reach check works
 # them out and compares; the text check turns them on for its second reading.
-WOKEN = [103, 107, 110, 150, 171, 176, 177, 180, 181, 183, 186, 188, 189].freeze
+WOKEN = [103, 107, 150, 171, 176, 177, 180, 181, 183, 186, 188, 189].freeze
 
 EXTRA_WAYS = {}                                             # { map => { map => why } }: ways in that no event or edge shows
 
@@ -47,6 +47,7 @@ FLAG_OK = {
   "fv_welcomed" => "Fernveil's path opens by its five marks too",
   "sakuga_ch17_nyx" => "one line of Nyx's about a raid that isn't in this story",
   "ch13_court" => "the old tribunal's benches and doors: they say something else",
+  "ch2_tamsin" => "the old loft scene's choice; the same doors open for Mother Loom's shuttle, which Tamsin gives a new save",
   "ch13_kaito" => "the same benches", "ch2_close" => "Larch's second letter, about the old Matriarch", "ch4_teo" => "a reed-cutter's old line",
   "ch11_anja" => "one margin note", "war_warning" => "a reply from Valen", "war_climax" => "the old war front", "war_legend" => "the same",
   "ch6_drillsite" => "an arrest for the old Duneholt raid", "ch14_thistle_held" => "Thistle on the Darkglass road",

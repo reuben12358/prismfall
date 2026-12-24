@@ -289,7 +289,7 @@ stub.call(:OS_SINKFIELD, {
   :trial => :OSSARIA, :title => "Something in the Sinkholes", :giver => "a Sinkwells water-carrier", :map => 628, :where => "Sinkfield",
   :rank => 2, :points => 4, :rec_level => 31, :chapter => 7, :unlock => "badges >= 5", :tags => [:boss, :rescue, :bleed, :event_mon],
   :summary => "Something flat and grinning is dragging water-carriers' Pokemon into the Sinkfield sinkholes.",
-  :steps => { :ask => "Go into Sinkfield (only you can) and find what's in the sinkholes.", :boss => "It's waiting where the sand moves." },
+  :steps => { :ask => "Go into Sinkfield and find what's in the sinkholes.", :boss => "It's waiting where the sand moves." },
   :reward => { :pokemon => :OS_STUNFISK }, :touches => "Bleed zone; Imprinted variant",
   :design => "Boss Galarian Stunfisk (trap-jaw) on :DESERT/:BLEED that hides in random sinkholes between turns of a little overworld puzzle; beaten, it gives back the carriers' Pokemon and joins."
 })

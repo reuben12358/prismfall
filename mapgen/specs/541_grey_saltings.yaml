@@ -241,13 +241,13 @@ events:
         cancel: 2
         branches:
         - - {script: setBattleRule("cannotRun")}
-          - if: WildBattle.start(:CRABRAWLER, 15)
+          - if: WildBattle.start(:CRABRAWLER, 23)
             then:
             - {script: setBattleRule("cannotRun")}
-            - if: WildBattle.start(:CRABRAWLER, 15)
+            - if: WildBattle.start(:CRABRAWLER, 23)
               then:
               - {script: setBattleRule("cannotRun")}
-              - if: WildBattle.start(:CRABRAWLER, 16)
+              - if: WildBattle.start(:CRABRAWLER, 24)
                 then:
                 - 'Ring Boss: Champion! Here''s the bucket.'
                 - It contains a KING'S ROCK.

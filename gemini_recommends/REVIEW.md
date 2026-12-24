@@ -4821,3 +4821,28 @@ Lake Rime's thaw, Duneholt's dry well and the war on the Glass Dunes happen to t
 **Settled for now, tell me if you'd have it otherwise:** the Glassfall was ten years ago, forty people, and nobody knows why. Valen was the last Sovereign, he's dead, and a Council sits. Dask rules Antumbra
 and isn't in. Marrowgate was fifteen years ago everywhere now (the plaque in the Iron Pit says AF 285, and Kaito was saying ten). The Mega Ring is Brann's and comes after Nyx, so she's fought without it:
 a well-prepared team beats her 9 times in 20 that way, which is about right for her.
+
+## 46. What writing the walkthrough turned up in Act I (Claude, 2026-12-24)
+
+Reuben asked for a walkthrough of the whole game, written from the built maps (`tools/walkthrough/facts.rb`, his Claude Doc). Writing Chapters 1 and 2 turned these up. I fixed what was balance or a
+shut door; the rest is yours.
+
+**Fixed (mine):**
+
+- **Cocoonfall Hollow was sealed on a new save.** Its silk and anchors wanted the old loft scene's choice. Tamsin hands over Mother Loom's shuttle after her badge now (`gen_loomhouse.py`, two stand-in
+  lines built from your own "It was Gran's shuttle" line), and the crystal silk on 525 takes the shuttle. Her line in the Hollow no longer says only you can cross.
+- **The Glass Matriarch had no boss entry,** so she was a plain wild Galvantula at Lv 21 in grass that is 29 to 32. She is Bosses 138 now: Lv 33, two bars, her level-up moves.
+- **Fights left on the old level curve:** the Crabrawler ring (15/15/16 -> 23/23/24), the manor's three scene ghosts (13 -> 23), the attic Greavard (16 -> 24), the armchair ghosts (15 -> 23), the
+  Glassed Masquerain and the Rimewood stag (19 -> 31). Badge tiers 1 to 4 were still on the old caps too (13-16, 17-20, 21-24, 25-28): 24-27, 29-32, 34-37, 38-41 now, by `design/BADGE_TIERS.md`'s own rule.
+- **Two errands asked for 4 Ultra Balls** in Chapters 1 and 3; Marts sell them from Badge 5. They ask for Great Balls now (`design/content/errands.yaml`; I only swapped the word in your lines), and the Chapter 1 one pays Super Potions, since it used to pay Great Balls.
+
+**Yours:**
+
+- **The Matriarch's scene still ends on the old Plate.** "A sliver of green light sinks back into the roots" and the FIELD NOTES box "ask Tamsin where the Plate is". In this story Ilana is already working
+  the Insect Plate's spur behind the shrine on 529. Either the Hollow is where the spur runs to, or those two lines go. The FIELD NOTES box is a narration box either way.
+- **Stand-ins to voice:** Tamsin's two shuttle lines (131), and hers in the Hollow (548): "It never opened for me. It's her shuttle, and it opened for you. Gran would have had words for that."
+- **Dye-Master Hollis** at the Dyers' Ford shares a name with Hollis.
+- **A red scarf on two people.** Tessa wears it (the Net-Mender, Vex's "red scarf", script 50). Brann's Chapter 7 line "a kid in a red scarf" means Reid.
+- **Chapter 1 errands that ask for Pokemon from later:** the Harbour Kid wants a Shinx (wild from Badge 3), the Ghost-Hunter a Shuppet (Badge 1). They can wait in the log, or ask for something on the road.
+- **`:ringing_wood`** is opened by the old loft scene and nothing ever closes it. New saves don't get it.
+

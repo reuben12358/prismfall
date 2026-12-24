@@ -50,7 +50,7 @@ events:
   - graphic: {sprite: pf_silk_curtain, dir: left}
     dir_fix: true
     commands:
-    - if: pf_choice(:ch2_tamsin)
+    - if: pf_choice(:ch2_tamsin) || pfm_has?(:MOTHERLOOMSSHUTTLE)
       then:
       - You hold up Mother Loom's shuttle. The crystal silk unpicks itself, thread by thread, and lets you through.
       - {script: '$game_self_switches[[548, 0, ''ESCORT'']] = true'}
@@ -117,7 +117,7 @@ events:
 
           setBattleRule("canLose")
 
-          WildBattle.start(:MASQUERAIN, 19)'}
+          WildBattle.start(:MASQUERAIN, 31)'}
       - The Masquerain folds its glass wings and settles on the water. The ringing stops.
       - {script: '$game_self_switches[[525, 0, ''MASQ'']] = true'}
       - selfswitch: [A, true]

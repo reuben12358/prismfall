@@ -201,14 +201,14 @@ tr.quest(:OS_SINKFIELD, {
   :where => "Sinkfield", :rank => 2, :points => 4, :rec_level => 31, :chapter => 7,
   :unlock => "badges >= 5", :board => true, :tags => [:boss, :rescue, :bleed, :event_mon],
   :summary => "Something flat and grinning is dragging water-carriers' Pokemon into the Sinkfield sinkholes.",
-  :steps => { :ask => "Go into Sinkfield (only you can) and find what's in the sinkholes.",
+  :steps => { :ask => "Go into Sinkfield and find what's in the sinkholes.",
               :boss => "It's waiting where the sand moves." },
   :reward => { :pokemon => :OS_STUNFISK },
   :touches => "Bleed zone; Imprinted variant",
   :scenes => {
     :offer => [
       [:WATER_CARRIER, :panic, "Something flat, iron-toothed, and grinning is hiding in the Sinkfield sand funnels — dragging our water-carriers' Pokémon right underground!"],
-      [:WATER_CARRIER, :sad, "The Bleed distortion keeps normal teams out, so only you can walk straight onto the shifting sand. Please flush it out!"],
+      [:WATER_CARRIER, :sad, "Nobody here will set foot on that sand since it started moving. You've got the badges for it. Please flush it out!"],
       { :accept => true },
       { :run => :resolve }
     ],

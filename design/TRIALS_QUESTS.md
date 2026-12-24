@@ -43,7 +43,7 @@
 | **The Shepherd's Lunch** `ER_C01_7` | 1 | `badges >= 0` | Marram Shepherd · Marram Down (528) | ★ ·  | Take the shepherd's lunch to her brother on Windfall Row. | $300, GREATBALL x3; +1 pts |  | wired |
 | **A Hook in the Cave** `ER_C01_8` | 1 | `badges >= 0` | Fisher Tam · The Ferrymen's Mile (520) | ★ ·  | Find Tam's lucky hook in the Saltmere sea-cave. | $300, GREATBALL x3; +1 pts |  | wired |
 | **Poison in the Patch** `ER_C01_9` | 1 | `badges >= 0` | Herb Gatherer · Marram Down (528) | ★ ·  | Show the herb gatherer a Poison-type Pokémon. | $300, GREATBALL x3; +1 pts |  | wired |
-| **Ranger Supplies** `ER_C01_10` | 1 | `badges >= 0` | Cliff Ranger · Lacecliff Walk (527) | ★ ·  | Bring the cliff ranger 4 Ultra Balls. | $300, GREATBALL x3; +1 pts |  | wired |
+| **Ranger Supplies** `ER_C01_10` | 1 | `badges >= 0` | Cliff Ranger · Lacecliff Walk (527) | ★ ·  | Bring the cliff ranger 4 Great Balls. | $300, SUPERPOTION x3; +1 pts |  | wired |
 | **Who Haunts Old Town?** `ER_C01_11` | 1 | `badges >= 0` | Old Town Ghost-Hunter · Saltmere - Old Town (147) | ★ ·  | Show the ghost-hunter a Shuppet. | $300, GREATBALL x3; +1 pts |  | wired |
 | **Fresh from the Market** `ER_C01_12` | 1 | `badges >= 0` | Market Fishmonger · Saltmere - Promenade & Market (140) | ★ ·  | Take the fishmonger's order to the harbour cook. | $300, GREATBALL x3; +1 pts |  | wired |
 | **The Last Plank** `EL_LAST_PLANK` | 2 | `badges >= 12` | the lantern rope (Brother Teasel's hand) · the empty ferry berth (100) | ★ · 26 | Every morning a Timburr carries a plank down to the empty berth and nails it in. Every night the tide takes it. Teasel's note: "Help it finish." | POTION x2; +2 pts | none; a Fighting type only after Dorian's badge (Badge 2 post-Reboot: no Fighting answer before Dorian) | wired |
@@ -132,7 +132,7 @@
 
 | Quest | Ch | Unlock | Giver · where (map) | Rank · Rec Lv | What happens | Reward | Touches | Status |
 |---|---|---|---|---|---|---|---|---|
-| **Cliff Rescue** `ER_C03_8` | 3 | `badges >= 2` | Gullcry Rescuer · Gullcry Cliffs (561) | ★ ·  | Bring the rescuer 4 Ultra Balls. | $600, EXPCANDYS x3; +1 pts |  | wired |
+| **Cliff Rescue** `ER_C03_8` | 3 | `badges >= 2` | Gullcry Rescuer · Gullcry Cliffs (561) | ★ ·  | Bring the rescuer 4 Great Balls. | $600, EXPCANDYS x3; +1 pts |  | wired |
 | **Two Hearths, One Pot** `IS_TWO_HEARTHS` | 4 | `badges >= 2 && var(102) >= 4` | Brenna and Sigvald · the Two Hearths inn, Frostwick (573) | ★ · 16 | The Two Hearths has two fireplaces, two cooks and one cooking contest that has lasted nineteen years. Both cooks want you to fetch their secret ingredient. | HONEY x3, LAVACOOKIE x2; one_pot: RARECANDY; +2 pts (+2 The Quiet Way) | Joint Trial (Elowen + Isenmar points); WORLD.md's Frostwick sidequest 'The Two Hearths' | wired |
 | **The Oathbound Parcel** `IS_OATH_PARCEL` | 4 | `badges >= 2 && var(102) >= 4` | Ingrith · the Half-Tally, Frostwick (573) | ★ · 17 | Carry a sealed oath-parcel from Frostwick to the Net Loft in Ebbmouth. In Isenmar a carried oath is not opened. Not ever. | $500; +3 pts | Isenmar 'oath' flavour: opening it costs a Trial point and earns you a very rude verse | wired |
 | **A Deed for the Skald** `IS_SKALDS_SAGA` | 4 | `badges >= 2 && var(102) >= 4` | Bersi Gullsong · the Ebbmouth Net Loft (160) | ★ · 19 | The Ebb Guild feast is tonight and Bersi has no new saga. He needs a deed. Any deed. He'll handle the exaggerating. | MYSTICWATER; bully: MARISOL+1; tall_tale: POTION; +2 pts | Marisol bond (+1 for flattening Gorm, who she can't touch because he's Guild) | wired |
@@ -1062,7 +1062,7 @@ A koan: find the sound Saltmere makes when nobody is performing.
 
 Since your badge, folk on the orchard lane hear chiming at night, like hooves on glass.
 
-**Quest log steps:** `ask`: Go into the Glassed Orchard (only you can) and follow the chiming. · `follow`: Follow the glass hoofprints deeper into the Orchard. · `foal`: The hoofprints end at the oldest glassed tree.
+**Quest log steps:** `ask`: Go into the Glassed Orchard and follow the chiming. · `follow`: Follow the glass hoofprints deeper into the Orchard. · `foal`: The hoofprints end at the oldest glassed tree.
 
 **Reward:** MOONSTONE; +3 pts. **Touches:** Resonance (Harmony +1 if you approach slowly).
 
@@ -1303,7 +1303,7 @@ Somebody is stealing finished silk straight off the drying racks at night. Hett 
 
 Off the Frostflat Causeway, a stretch of road replays five seconds of a wagon crash, over and over. Something out there is practising a tragedy.
 
-**Quest log steps:** `ask`: Go into The Rehearsal (only you can) and watch the loop. Find out what doesn't belong. · `loop`: Watch the loop three times. Each time, something is a little different. · `finish`: You know who is playing every part. Finish the scene.
+**Quest log steps:** `ask`: Go into The Rehearsal and watch the loop. Find out what doesn't belong. · `loop`: Watch the loop three times. Each time, something is a little different. · `finish`: You know who is playing every part. Finish the scene.
 
 **Reward:** SPELLTAG; +3 pts. **Touches:** Resonance (Harmony +1).
 
@@ -2982,35 +2982,35 @@ Show the herb gatherer a Poison-type Pokémon.
 
 *Chapter 1 · Cliff Ranger, Lacecliff Walk (map 527) · rank 1 · 1 points · unlock `badges >= 0`*
 
-Bring the cliff ranger 4 Ultra Balls.
+Bring the cliff ranger 4 Great Balls.
 
-**Quest log steps:** `ask`: Bring the cliff ranger 4 Ultra Balls.
+**Quest log steps:** `ask`: Bring the cliff ranger 4 Great Balls.
 
-**Reward:** $300, GREATBALL x3; +1 pts. **Touches:** .
+**Reward:** $300, SUPERPOTION x3; +1 pts. **Touches:** .
 
 **Scene `offer`** (event: `pf_quest_run(:ER_C01_10, :offer)`)
 
 - **Cliff Ranger** _(neutral)_: Rough swells toss bruised sea-Pokémon onto Lacecliff ledges every storm, and plain Poké Balls snap open before I can haul 'em to the Center.
-- **Cliff Ranger** _(neutral)_: Could you fetch me 4 Ultra Balls so I can lift 'em off the rocks safely?
+- **Cliff Ranger** _(neutral)_: Could you fetch me 4 Great Balls so I can lift 'em off the rocks safely?
 - **CHOICE:** Help?
   - > I'll do it.
     - [quest accepted]
-    - **Cliff Ranger** _(neutral)_: Solid work—four Ultra Balls will keep the whole cliff beat covered.
+    - **Cliff Ranger** _(neutral)_: Solid work—four Great Balls will keep the whole cliff beat covered.
   - > Not now.
     - **Cliff Ranger** _(neutral)_: Understood. I'll make do with splints and climbing rope till then.
 
 **Scene `turnin`** (event: `pf_quest_run(:ER_C01_10, :turnin)`)
 
-- [if `item_qty(:ULTRABALL) >= 4`]
-  - [hand over ULTRABALL]
-  - **Cliff Ranger** _(neutral)_: Four crisp Ultra Balls—that's four stranded Pokémon guaranteed a safe ride to Nurse Joy. Take this!
+- [if `item_qty(:GREATBALL) >= 4`]
+  - [hand over GREATBALL]
+  - **Cliff Ranger** _(neutral)_: Four crisp Great Balls—that's four stranded Pokémon guaranteed a safe ride to Nurse Joy. Take this!
   - [quest complete]
 - [else]
-  - **Cliff Ranger** _(neutral)_: Still looking for those 4 Ultra Balls? Grab four at a Poké Mart when you're in town.
+  - **Cliff Ranger** _(neutral)_: Still looking for those 4 Great Balls? Grab four at a Poké Mart when you're in town.
 
 **Scene `after`** (event: `pf_quest_run(:ER_C01_10, :after)`)
 
-- **Cliff Ranger** _(neutral)_: Lifted a battered Wingull off the lower ledge yesterday. Your Ultra Ball snapped shut clean on the first toss.
+- **Cliff Ranger** _(neutral)_: Lifted a battered Wingull off the lower ledge yesterday. Your Great Ball snapped shut clean on the first toss.
 
 #### Who Haunts Old Town? (`ER_C01_11`)
 
@@ -5024,7 +5024,7 @@ A Kangaskhan the size of a hut has taken the Frostflat Causeway.
 
 In AF 296 the Ebb lifted itself off its bed over Holmsby and never put itself down. Everyone walked out under it. Their names are still cut on the village's boundary stones, under the Bleed, and the Tally has never counted them.
 
-**Quest log steps:** `ask`: Walk into Ebb Hollow (only you can) and read the names off Holmsby's boundary stones. · `coral`: The last stone is by the old eel-weir, under something white. · `return`: Bring the names back to the fisher at the Veil.
+**Quest log steps:** `ask`: Walk into Ebb Hollow and read the names off Holmsby's boundary stones. · `coral`: The last stone is by the old eel-weir, under something white. · `return`: Bring the names back to the fisher at the Veil.
 
 **Reward:** EXPCANDYM x2, BIGPEARL; +3 pts. **Touches:** the Bleed's reach (Ch5's key event is the Lowlight's wound; this is an old scar of the same kind); the Tally Mast at Ebbmouth.
 
@@ -5462,31 +5462,31 @@ Investigate the Froslass Yuki-onna myth on Lake Rime — discovering a grieving 
 
 *Chapter 3 · Gullcry Rescuer, Gullcry Cliffs (map 561) · rank 1 · 1 points · unlock `badges >= 2`*
 
-Bring the rescuer 4 Ultra Balls.
+Bring the rescuer 4 Great Balls.
 
-**Quest log steps:** `ask`: Bring the rescuer 4 Ultra Balls.
+**Quest log steps:** `ask`: Bring the rescuer 4 Great Balls.
 
 **Reward:** $600, EXPCANDYS x3; +1 pts. **Touches:** .
 
 **Scene `offer`** (event: `pf_quest_run(:ER_C03_8, :offer)`)
 
-- **Gullcry Rescuer** _(neutral)_: Gullcry gales whip young Pokémon clean off the sea-stacks, and I need sturdy Ultra Balls to snag 'em before the surf hits.
-- **Gullcry Rescuer** _(neutral)_: Could you bring me 4 Ultra Balls before the evening squall blows in?
+- **Gullcry Rescuer** _(neutral)_: Gullcry gales whip young Pokémon clean off the sea-stacks, and I need sturdy Great Balls to snag 'em before the surf hits.
+- **Gullcry Rescuer** _(neutral)_: Could you bring me 4 Great Balls before the evening squall blows in?
 - **CHOICE:** Help?
   - > I'll do it.
     - [quest accepted]
-    - **Gullcry Rescuer** _(neutral)_: Right on—four Ultra Balls, and I'll hold the rope-post right here.
+    - **Gullcry Rescuer** _(neutral)_: Right on—four Great Balls, and I'll hold the rope-post right here.
   - > Not now.
     - **Gullcry Rescuer** _(neutral)_: Fair enough. Hope the gulls keep their claws tight till then.
 
 **Scene `turnin`** (event: `pf_quest_run(:ER_C03_8, :turnin)`)
 
-- [if `item_qty(:ULTRABALL) >= 4`]
-  - [hand over ULTRABALL]
-  - **Gullcry Rescuer** _(neutral)_: Four Ultra Balls—solid steel grip for rough Isenmar winds! Take your share, friend!
+- [if `item_qty(:GREATBALL) >= 4`]
+  - [hand over GREATBALL]
+  - **Gullcry Rescuer** _(neutral)_: Four Great Balls—solid steel grip for rough Isenmar winds! Take your share, friend!
   - [quest complete]
 - [else]
-  - **Gullcry Rescuer** _(neutral)_: Still chasing those 4 Ultra Balls? Grab four at a Poké Mart before the next gale hits.
+  - **Gullcry Rescuer** _(neutral)_: Still chasing those 4 Great Balls? Grab four at a Poké Mart before the next gale hits.
 
 **Scene `after`** (event: `pf_quest_run(:ER_C03_8, :after)`)
 
@@ -9483,14 +9483,14 @@ A locked railway car bound for Lumen is heavier than its manifest. Meridian says
 
 Something flat and grinning is dragging water-carriers' Pokemon into the Sinkfield sinkholes.
 
-**Quest log steps:** `ask`: Go into Sinkfield (only you can) and find what's in the sinkholes. · `boss`: It's waiting where the sand moves.
+**Quest log steps:** `ask`: Go into Sinkfield and find what's in the sinkholes. · `boss`: It's waiting where the sand moves.
 
 **Reward:** Galarian Stunfisk Lv 31 (MIMICRY); +4 pts. **Touches:** Bleed zone; Imprinted variant.
 
 **Scene `offer`** (event: `pf_quest_run(:OS_SINKFIELD, :offer)`)
 
 - **Sinkwells Water-Carrier** _(panic)_: Something flat, iron-toothed, and grinning is hiding in the Sinkfield sand funnels — dragging our water-carriers' Pokémon right underground!
-- **Sinkwells Water-Carrier** _(sad)_: The Bleed distortion keeps normal teams out, so only you can walk straight onto the shifting sand. Please flush it out!
+- **Sinkwells Water-Carrier** _(sad)_: Nobody here will set foot on that sand since it started moving. You've got the badges for it. Please flush it out!
 - [quest accepted]
 - [continue: resolve]
 

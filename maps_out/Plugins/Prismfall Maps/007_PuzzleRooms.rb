@@ -232,7 +232,7 @@ if defined?(PrismfallPuzzles)
     def caught(z)
       pbSEPlay("Exclaim", 100) rescue nil
       pbMessage(_INTL("The armchair lunges! Its cushion splits, and something pours out of the stuffing!"))
-      sp = [[:GASTLY, 15], [:SHUPPET, 15], [:DUSKULL, 15]][rand(3)]
+      sp = [[:GASTLY, 23], [:SHUPPET, 23], [:DUSKULL, 23]][rand(3)]
       WildBattle.start(sp[0], sp[1])
       return if $game_map.map_id != 546
       pbFadeOutIn {

@@ -61,7 +61,7 @@
         "heal": {
           "POTION": 99,
           "REVIVE": 1,
-          "SUPERPOTION": 12
+          "SUPERPOTION": 13
         }
       }
     },
@@ -15698,6 +15698,15 @@
       "n": 1,
       "road": false,
       "where": "quest FV_CROWN",
+      "gym": false
+    },
+    {
+      "ch": 1,
+      "kind": "heal",
+      "id": "SUPERPOTION",
+      "n": 1,
+      "road": false,
+      "where": "quest ER_C01_10",
       "gym": false
     },
     {

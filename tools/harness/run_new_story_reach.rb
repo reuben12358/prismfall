@@ -109,6 +109,9 @@ def way(prm)
     return [0 == prm[3], 0 >= prm[3], 0 <= prm[3], 0 > prm[3], 0 < prm[3], 0 != prm[3]][prm[4]] ? :always : :never
   when 12
     s = prm[1].to_s.strip
+    # "is this the new story?" is always yes here: the branch for old saves isn't read
+    return :never if s =~ /\A!\s*\(?\s*(?:defined\?\(Prismfall::Reboot\)\s*&&\s*)?Prismfall::Reboot\.act1\?(?:\s+rescue\s+\w+)?\s*\)?\z/ || s =~ /\A!\s*\(?\$game_switches(?:\s*&&\s*\$game_switches)?\[195\]\)?\z/
+    return :always if s =~ /\A\(?\s*(?:defined\?\(Prismfall::Reboot\)\s*&&\s*)?Prismfall::Reboot\.act1\?(?:\s+rescue\s+\w+)?\s*\)?\z/ || s =~ /\A\(?\$game_switches(?:\s*&&\s*\$game_switches)?\[195\]\)?\z/
     if (m = /\A\$game_switches\[(\d+)\]\z/.match(s)) then return sw?(m[1].to_i) ? nil : :never end
     if (m = /\A\(*\$game_variables\[(?:@@)?(\w+)\](?:\.to_i)?\s*(>=|==|>)\s*(\d+)\)*(\s*&&.*)?\z/m.match(s))
       v = m[1] =~ /\A\d+\z/ ? m[1].to_i : STEP_NAME[m[1]]

@@ -204,11 +204,11 @@ events:
       - - '"WRONG PLAY!" The ghost''s Pokémon lunges out of the dark!'
         - {script: 'setBattleRule("disablePokeBalls") if $player.badge_count < 12   # line floor
 
-            WildBattle.start(:GASTLY, 13)'}
+            WildBattle.start(:GASTLY, 23)'}
       - - '"LINE?! Off with them!"'
         - {script: 'setBattleRule("disablePokeBalls") if $player.badge_count < 12   # line floor
 
-            WildBattle.start(:GASTLY, 13)'}
+            WildBattle.start(:GASTLY, 23)'}
   - cond: {self: A}
     commands: [Only a cold spot where the actor stood.]
 - type: event
@@ -227,11 +227,11 @@ events:
       - - '"HOW DARE YOU."'
         - {script: 'setBattleRule("disablePokeBalls") if $player.badge_count < 8   # line floor
 
-            WildBattle.start(:MISDREAVUS, 13)'}
+            WildBattle.start(:MISDREAVUS, 23)'}
       - - '"A mime? In MY production?"'
         - {script: 'setBattleRule("disablePokeBalls") if $player.badge_count < 8   # line floor
 
-            WildBattle.start(:MISDREAVUS, 13)'}
+            WildBattle.start(:MISDREAVUS, 23)'}
   - cond: {self: A}
     commands: [A faint scent of greasepaint lingers.]
 - type: event
@@ -250,11 +250,11 @@ events:
       - - '"EMPTY?!"'
         - {script: 'setBattleRule("disablePokeBalls") if $player.badge_count < 12   # line floor
 
-            WildBattle.start(:DUSKULL, 13)'}
+            WildBattle.start(:DUSKULL, 23)'}
       - - '"Props are NOT for keeping!"'
         - {script: 'setBattleRule("disablePokeBalls") if $player.badge_count < 12   # line floor
 
-            WildBattle.start(:DUSKULL, 13)'}
+            WildBattle.start(:DUSKULL, 23)'}
   - cond: {self: A}
     commands: [Freshly turned earth on the conservatory tiles.]
 - type: event

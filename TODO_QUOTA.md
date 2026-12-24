@@ -17,6 +17,11 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
 
 ## Claude
 
+- [ ] **The walkthrough** (Reuben, 2026-12-25: "a bigjra style walkthrough for my game so far with everything in detail"). His Claude Doc, written a chapter at a time from the built game
+  (`tools/walkthrough/facts.rb`; real-engine walk transcripts with `RB_BLIND=1`). Done: how to read it, Chapters 1 and 2. What it turns up gets fixed if it's mine (REVIEW 46) and listed for him at the doc's end.
+- [ ] **Scripted fights still under their own grass** (found 2026-12-24 by comparing every `WildBattle.start` with its map's table; Act I's are fixed). To look at one by one as the walkthrough reaches
+  them: 625 Unown 33 (grass 43+), 658 Lapras 36 (43+), 663 Sudowoodo 40 (50+), 664 Druddigon 40 (49+), 685 Sableye 44 (55+), 688 Timburr 42 (56+), 701 Sawsbuck 48 (58+), 708 Ogerpon 50 (60+),
+  824 Relicanth 72 (80+), 825 Klefki 72 (81+), 845 Pecharunt 77 fallback (82+), 901 Manaphy 84 and Latios 86 (92+).
 - [x] **What the old story left shut on a new save** (2026-12-24; REVIEW 45). Every room, quest, HM, rod and stone can be got to, or is in
   `tools/harness/new_story_reach_allowed.rb` with the reason; no line a new save reads is the old story's (`run_new_story_text.rb`). Both are in the full run.
 - [x] **Balance calls** (2026-12-24, Reuben: "everything related to the games balance is upto u to fix"). The Exp Surge Drill stays free and unlimited: the cap is what holds you back, and a hard

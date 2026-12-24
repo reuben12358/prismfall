@@ -1,0 +1,585 @@
+# CHAPTER 3: Whiteout & Saltwater  | badges held 2, level cap 35
+GYM 3: {:index=>3, :type=>:WATER, :city=>"Ebbmouth", :warden=>"Marisol Reyes", :trainer_name=>"Marisol", :trainer_type=>:LEADER_MARISOL, :field=>:WATER_SURFACE, :cap=>35, :version=>0}
+
+## AS WALKED
+OBJECTIVE: The Hoar Road: Follow the Hoar Road over Frostwick Pass and down into Frostwick. The weather is turning.
+
+== 566 Spinners' Rise (from 120 (53,-1) to (39,119))
+  * road room R4 The Two Plates: at its start 39,82, playing the proof's route
+  Every plate locks down! The road gate slides open!
+  * gym R4: 27 keys, map=566 pos=39,77
+  * road room R4 The Two Plates solved: map=566 pos=39,77
+  BATTLE wild SEWADDLE
+
+== 577 Frostwick Pass (from 566 (45,-1) to (33,95))
+
+== 570 Frostwick (from 577 (-1,40) to (59,26))
+  Mila: Hey! Idiot on the pass! Get inside before your ears snap off!
+
+== 569 Frostwick Storm Waystation (from 570 (59,26) to (10,13))
+  Mila: Ha! Caught another live one, Gran! Circuit badge clip and everything—still walking upright!
+  Mila's Grandmother: Sit down by the stove before you melt onto my floor, child. Here—drink while it's hot.
+  Mila: I'm Mila. Gran and I keep the Hoar Road waystation open whenever the sky loses its mind.
+  Mila: Which shouldn't happen in spring! Ice like this belongs on Whalebone Road, not Spinners' Rise.
+  Mila's Grandmother: Third freak squall since the thaw started. And Crownhaven cut our salt-cart budget last autumn anyway.
+  Mila: "Low traffic volume," their letter said! Easy to say from a heated glass tower!
+  Mila: Sorry—didn't mean to shout your boots dry. What's your name, traveller?
+  Mila: <you>! Good name. Look, Rimewood Path's socked in solid till sunrise—bunk's free tonight.
+  Mila: Rest your team by the fire. Soon as the wind drops at dawn, I've gotta check the ridge trail above town.
+  Mila: Heard a wild herd calling on the ledges before the hail—can't leave 'em boxed in by snowdrifts.
+  CHOICE ["I'll come with you at dawn.", "Are you heading for Ebbmouth too?"] -> picked "I'll come with you at dawn."
+  Mila: Yeah?! Now you're talking! Two trainers clear a ridge drift twice as fast as one!
+OBJECTIVE: The dawn ridge: Mila is checking the ridge trail above town at dawn: Rimewood Path, north of Frostwick.
+
+== 570 Frostwick (from 569 (10,14) to (40,35))
+
+== 578 Rimewood Path (from 570 (28,-1) to (41,87))
+  Mila: There they are! Poor things got hemmed in when the drift slid last night!
+  Mila: Careful—two big bruisers on the outer rim are panicking and charging anything that moves!
+  Mila: Stand beside me, <you>! We clear the ridge together and open a lane down into the valley!
+  BATTLE wild SNOVER
+  Mila: We did it! Every last one off the ridge!
+  Mila: Look at that—didn't even lose a single boot in the slush. You fight clean, <you>!
+  Mila: Gran's told me for two years that writing polite letters to Crownhaven changes nothing.
+  Mila: Nobody in the capital even looks at a map north of Briarwick unless someone forces them to.
+  Mila: So I'm coming with you. Not tagging along—registering for the Festival circuit myself!
+  Mila: Put Frostwick's storm waystation on Crownhaven's stage, and they'll remember outer towns exist!
+  Mila: Let me pack my sled-bag and kiss Gran goodbye—I'll catch up to you down in Ebbmouth!
+OBJECTIVE: Ebbmouth: The ridge is clear. Go north through the Rimewood and the Gullcry Cliffs to Ebbmouth.
+
+== 562 The Rimewood (from 578 (39,-1) to (29,55))
+  Bugs sleep in the ice here! I'm waking them up!
+  BATTLE BUGCATCHER/Pell/0
+  Two of us! Two Pokémon! Two kingdoms! Two-on-two!
+  BATTLE TWINS/Ana & Ida/0
+
+== 561 Gullcry Cliffs (from 562 (15,-1) to (13,129))
+
+== 564 Gullcry Caves 1F (from 561 (6,76) to (7,38))
+  BATTLE wild BERGMITE
+  The sea comes in over the bar! The surge picks you up and drops you, soaked, on the rocks.
+  BATTLE wild SNOM
+  BATTLE wild CUBCHOO
+
+== 561 Gullcry Cliffs (from 564 (32,0) to (6,50))
+
+== 160 Ebbmouth (from 561 (13,-1) to (23,53))
+  Ebbmouth Skipper: Three weeks of drifting sea-ice clogging our Lapras lanes, and now Isenmar wants harbour tolls raised?!
+  Northern Factor: Those manifests came straight off Captain Astrid's desk in Rimeholt!
+  Northern Factor: Northern shelves are cracking early—Astrid's ships burn double oil just keeping lanes open!
+  Marisol: Enough shouting over wet ledger paper! You're both screaming at the wrong pier!
+  Marisol: Captain Astrid's no pirate. If she's doubling Lake Rime patrols, there's a reason.
+  Marisol: Deep currents are running hot from the south—same rogue swell Saltmere logged last week!
+  Marisol: Look at the tide-marks on my pilings!
+  Marisol: Ah—a challenger with two shiny badges and dry boots. Don't stay dry long in Ebbmouth.
+  Marisol: Marisol. Warden of Tidelock Gym—and apparently part-time harbour referee this week.
+  Marisol: Tell Astrid's clerk I'll sign the toll waiver myself once the cable-crews clear the quay.
+  Northern Factor: Fair enough, Warden. I'll send word north to Rimeholt tonight.
+  Marisol: Come find me inside Tidelock Pool when you've got your sea-legs, <you>.
+  Marisol: Beat my waves, and Badge Three opens the Coastal Packet—and the Lock Road straight to Lumen!
+  The water is a deep blue color... Would you like to use Surf on it?
+  CHOICE ["Yes", "No"] -> picked "Yes"
+  Wren used Surf!
+OBJECTIVE: Gym 3: the Tidelock: Marisol's Tidelock Gym is open in Ebbmouth. Earn your third badge.
+
+== 170 Tidelock Gym - Lock Hall (from 160 (46,12) to (11,18))
+  The lock gate swings shut across the channel.
+  The practice lock fills. The raft lifts off its berth and drifts inland.
+
+== 171 Tidelock Gym - Basins (Low Water) (from 170 (11,5) to (14,24))
+  Sluice wheel E, union-stamped: it raises the water.
+  CHOICE ["Turn it", "Leave it"] -> picked "Turn it"
+
+== 172 Tidelock Gym - Basins (Mid Water) (from 171 (25,23) to (25,23))
+  The sluices roar. The basins are at mid water now.
+  Mid-water! Best fishing level!
+  BATTLE FISHERMAN/Oskar/0
+  Rafting is cheating! Battle!
+  BATTLE SWIMMER_M/Leif/0
+  Far off across the basin, the lock gate swings shut across the south channel.
+  Sluice wheel E, union-stamped: it raises the water.
+  CHOICE ["Turn it", "Leave it"] -> picked "Turn it"
+
+== 173 Tidelock Gym - Basins (High Water) (from 172 (24,22) to (24,22))
+  The sluices roar. The basins are at high water now.
+  The raft lifts and drifts inland on the current.
+  Sluice wheel W, union-stamped: it lowers the water.
+  CHOICE ["Turn it", "Leave it"] -> picked "Turn it"
+
+== 172 Tidelock Gym - Basins (Mid Water) (from 173 (4,22) to (4,22))
+  The sluices roar. The basins are at mid water now.
+  Sluice wheel C swings the basins between mid and high water.
+  CHOICE ["Turn it", "Leave it"] -> picked "Turn it"
+
+== 173 Tidelock Gym - Basins (High Water) (from 172 (14,12) to (14,12))
+  The sluices roar. The basins are at high water now.
+  The Race takes you! The current runs you north across the basin...
+  Top of the tide! Show me your sea legs!
+  BATTLE SAILOR/Bjorn/0
+
+== 174 Tidelock Gym - Warden's Pool (from 173 (14,2) to (10,16))
+  Marisol: The Ebb runs both ways. Always has. Lately it can't decide.
+  Marisol: My river, my rules.
+  Marisol: Water lifts what floats and drowns what doesn't. So float, kid!
+  BATTLE LEADER_MARISOL/Marisol/0
+  Marisol: ...
+  Marisol: HA! Tides take it, you rode it both ways!
+  You received the TIDETURN BADGE.
+  The level cap is now Lv. 40.
+
+## AREAS (first visited this chapter)
+### 566 Spinners' Rise
+WILD
+  Land: Wooloo 27-30 (19%), Skiddo 27-30 (16%), Deerling 27-30 (15%), Sewaddle 27-30 (13%), Hoothoot 27-30 (7%), Spinarak 27-30 (7%), Kricketot 27-30 (6%), Skwovet 27-30 (6%), Snom 28-30 (6%), Tauros 29-31 (5%)
+  LandNight: Hoothoot 27-30 (21%), Spinarak 27-30 (19%), Wooloo 27-30 (13%), Kricketot 27-30 (11%), Snom 28-30 (10%), Sewaddle 27-30 (8%), Kricketune 28-30 (5%), Noctowl 32-33 (5%), Fidough 27-30 (4%), Skwovet 27-30 (4%)
+  after Badge 3: Land: Ponyta 34-37, Fomantis 34-37
+  after Badge 4: Land: Dubwool 38-41
+  after Badge 8: Land: Swablu 54-57, Flabébé 54-57, Miltank 54-57
+  after Badge 12: Land: Masquerain 70-73, Swinub 70-73; LandNight: Masquerain 70-73, Swinub 70-73
+ITEMS: Soft Sand (15,61); Spinner's Spool (60,91); Super Potion (24,40); Repel (70,20)
+HIDDEN: Stardust (36,10)
+GIVEN: Ram Race finish 1: Quick Claw
+  Ram Race finish 2: Quick Claw
+  Ram Race finish 3: Quick Claw
+  Ram Race finish 4: Quick Claw
+  Ram Race finish 5: Quick Claw
+  Ram Race finish 6: Quick Claw
+  Ram Race finish 7: Quick Claw
+POKEMON: EW Fernveil Genin (22,93): gift Pidgey Lv 27 (Ch3+) [EW_C03_GIFT_5]
+BERRIES: Aspear Berry x2, Lum Berry x2
+QUEST (42,41) ER Spinner Ilse (Ch3+): "The Lost Spindle" [ER_C03_1] ch3, badges >= 2 | Find Ilse's spindle at the Rehearsal. | Find Ilse's spindle at the Rehearsal. > Bring it back to Spinner Ilse. | reward: $600, Exp. Candy S x3 +1 ELOWEN
+QUEST (53,13) ER Rise Spinner: "Wool for the Spinners" [ER_C03_5] ch3, badges >= 2 | Take the guide's wool bundle to the spinners on Spinners' Rise. | Take the guide's wool bundle to the spinners on Spinners' Rise. > Tell Frostwick Pass Guide it was delivered. | reward: $600, Exp. Candy S x3 +1 ELOWEN
+(4 more page(s) open in later chapters)
+
+### 577 Frostwick Pass
+WILD
+  Land: Cubchoo 28-32 (14%), Snom 28-31 (14%), Deerling 28-32 (12%), Bergmite 28-32 (10%), Delibird 28-32 (10%), Hoothoot 28-32 (9%), Spinarak 28-32 (9%), Buneary 28-32 (8%), Morelull 28-32 (8%), Stantler 30-32 (6%)
+  LandNight: Cubchoo 28-32 (14%), Snom 28-31 (14%), Buneary 28-32 (12%), Deerling 28-32 (12%), Hoothoot 28-32 (12%), Morelull 28-32 (11%), Stantler 28-32 (11%), Spinarak 28-31 (8%), Delibird 28-32 (6%)
+  after Badge 4: Land: Bouffalant 38-41, Cetoddle 38-41, Vanillite 41-44; LandNight: Smoochum 41-44, Vanillite 41-44
+  after Badge 8: Land: Teddiursa 54-57, Absol 54-57
+  after Badge 12: Land: Snorunt 70-73, Swinub 70-73, Sneasel 70-73; LandNight: Snorunt 70-73, Swinub 70-73
+TRAINERS
+  (36,82) Trainer(4): Twins Kari & Kaia {HC}: Swinub 27, Snom 30
+  (25,66) Trainer(4): Pokémon Ranger Liv {HC}: Deerling 30, Cubchoo 30
+  (33,37) Trainer(4): Camper Eirik {HC}: Snorunt 28, Swinub 30
+  (37,16) Trainer(4): Black Belt Hrodgar {HC}: Cubchoo 30, Snorunt 30, Stantler 31
+ITEMS: Soothe Bell (59,20); Ice Heal (8,56); Super Potion (64,45)
+HIDDEN: Never-Melt Ice (47,28)
+STONES: Icium Z (69,57) Z-Crystal: ICIUMZ
+QUEST (27,11) ER Pass Guide Edda: "Herbs for the Pass" [ER_C03_10] ch3, badges >= 2 | Take the herbalist's cold-herbs to the guide at Frostwick Pass. | Take the herbalist's cold-herbs to the guide at Frostwick Pass. > Tell Glade Herbalist it was delivered. | reward: $600, Exp. Candy S x3 +1 ELOWEN
+(4 more page(s) open in later chapters)
+
+### 570 Frostwick
+WILD
+  OldRod: Sealeo 27-32 (50%), Goldeen 27-32 (30%), Basculin 27-32 (20%)
+  GoodRod: Goldeen 32-34 (35%), Sealeo 32-34 (30%), Spheal 32-34 (30%), Basculin 32-34 (5%)
+  SuperRod: Seaking 34 (30%), Goldeen 34 (25%), Whiscash 34 (25%), Sealeo 34 (20%)
+  after Badge 4: GoodRod: Veluza 38-41, Barboach 41-44
+  after Badge 12: OldRod: Magikarp 70-73; GoodRod: Arrokuda 70-73, Feebas 70-73; SuperRod: Barraskewda 70-73
+HIDDEN: Snowball (40,41); Never-Melt Ice (22,10)
+POKEMON: EW Frostwick Beekeeper (51,43): gift Combee Lv 27 (Ch3+) [EW_C03_GIFT_3]
+  EW Frostwick Courier (40,12): gift Pidove Lv 27 (Ch3+) [EW_C03_GIFT_7]
+  EW Frostwick Trader (26,28): trade Squawkabilly Lv 27 for your Weedle (Ch3+) [EW_C03_TRADE_4]
+STATIC: RB Stray Snom 3 (46,29): Snom Lv 30
+DOORS: Rime-silk Loft [574] (5,9); The Two Hearths [573] (19,21); The Exchange [572] (40,21); Border House [575] (48,21); Frostwick Pokémon Center [571] (6,34); Halvard's Smokehouse [576] (55,34); Frostwick Storm Waystation [569] (40,34)
+(4 more page(s) open in later chapters)
+
+### 569 Frostwick Storm Waystation
+ITEMS: Moomoo Milk (18,9)
+GIVEN: RB Sled-Pack Bench: Never-Melt Ice (Ch3+)
+DOORS: Frostwick [570] (10,14)
+(3 more page(s) open in later chapters)
+
+### 578 Rimewood Path
+WILD
+  Land: Cubchoo 28-32 (14%), Buneary 28-32 (12%), Deerling 28-32 (12%), Hoothoot 28-32 (11%), Stantler 28-32 (11%), Delibird 28-32 (10%), Morelull 28-32 (10%), Snom 28-31 (8%), Sewaddle 28-31 (6%), Spinarak 28-31 (6%)
+  LandNight: Morelull 28-32 (14%), Cubchoo 28-32 (12%), Spinarak 28-31 (12%), Hoothoot 28-32 (10%), Snom 28-32 (10%), Stantler 28-32 (10%), Bergmite 28-32 (9%), Deerling 28-32 (9%), Delibird 28-32 (9%), Buneary 28-32 (5%)
+  after Badge 3: Land: Doduo 34-37
+  after Badge 4: Land: Frosmoth 38-41, Stantler 38-41, Vanillite 41-44, Smoochum 41-44
+  after Badge 8: Land: Teddiursa 54-57; LandNight: Teddiursa 54-57
+  after Badge 12: Land: Snover 70-73, Swinub 70-73; LandNight: Snorunt 70-73, Snover 70-73, Swinub 70-73, Sneasel 70-73
+TRAINERS
+  (35,79) Trainer(4): Hiker Ottar {HC}: Teddiursa 30, Swinub 30
+  (36,61) Trainer(4): Pokémon Ranger Ketil {HC}: Buneary 30, Cubchoo 30
+  (43,37) Trainer(4): Camper Brand {HC}: Snover 30, Vanillite 30, Carkol 30
+  (37,30) Trainer(4): Picnicker Hild {HC}: Combee 30, Teddiursa 30, Deerling 31
+  (39,9) Trainer(4): Cool Trainer Ragna {HC}: Sneasel 31, Snover 31, Morelull 32
+ITEMS: Silk Scarf (70,35); Revive (17,50); Ice Heal (70,2); Charcoal (10,52); Super Potion (66,73)
+HIDDEN: Never-Melt Ice (20,27); Pearl (3,49)
+GIVEN: The Lantern Birch: Never-Melt Ice
+POKEMON: EW static SWOOBAT (46,61): battle Swoobat Lv 27 (Ch3+) [EW_C03_STATIC_3]
+STATIC: Stantler stag (67,3): Stantler Lv 31
+BERRIES: Aspear Berry x2
+QUEST (25,60) ER Rimewood Child (Ch3+): "A Round Pokémon" [ER_C03_9] ch3, badges >= 2 | Show the child a Spheal. | Show the child a Spheal. | reward: $600, Exp. Candy S x3 +1 ELOWEN
+
+### 562 The Rimewood
+WILD
+  Land: Snom 28-31 (12%), Bergmite 28-32 (8%), Cubchoo 28-32 (8%), Deerling 28-32 (8%), Delibird 28-32 (8%), Dunsparce 28-32 (8%), Eiscue 28-32 (8%), Hoothoot 28-32 (8%), Morelull 28-32 (8%), Spinarak 28-32 (8%), Buneary 28-32 (7%), Tarountula 28-31 (6%), Stantler 30-32 (3%)
+  LandNight: Snom 28-31 (15%), Bergmite 28-32 (10%), Buneary 28-32 (10%), Cubchoo 28-32 (10%), Deerling 28-32 (10%), Delibird 28-32 (10%), Hoothoot 28-32 (10%), Morelull 28-32 (10%), Spinarak 28-31 (10%), Stantler 30-32 (5%)
+  after Badge 3: Land: Eiscue 34-37
+  after Badge 4: Land: Spheal 38-41, Milcery 38-41, Vanillite 41-44, Smoochum 41-44
+  after Badge 8: Land: Teddiursa 54-57, Absol 54-57; LandNight: Teddiursa 54-57
+  after Badge 12: Land: Snover 70-73, Swinub 70-73; LandNight: Snorunt 70-73, Snover 70-73, Sneasel 70-73
+TRAINERS
+  (14,47) Trainer(4): Bug Catcher Pell {HC}: Snom 28, Tarountula 30
+  (32,38) Trainer(4): Pokémon Ranger Orla {HC}: Deerling 28, Snover 30, Stantler 31
+  (10,26) Trainer(4): Hiker Ulf {HC}: Teddiursa 28, Bergmite 30
+  (36,20) Trainer(4): Camper Rook {HC}: Cubchoo 28, Sneasel 30
+  (22,8) Trainer(4): Twins Ana & Ida {HC}: Morelull 30, Snorunt 30
+ITEMS: Ice Heal (41,47); Night-Watch Feather (8,34); Ice Stone (26,33)
+HIDDEN: TM07 (37,7)
+GIVEN: Trapper's cache: Snowball x2
+POKEMON: EW Rimewood Trapper (4,32): gift Surskit Lv 1 (Ch3+) [EW_C03_EGG_2]
+DOORS: Rimewood Glade [563] (47,24); The Wolfsrime [579] (47,26)
+PUZZLE BOXES: c03_tog_1
+QUEST (17,4) ER Rimewood Fortune-Teller (Ch3+): "Reading the Future" [ER_C03_7] ch3, badges >= 2 | Show the fortune-teller a Psychic-type Pokémon. | Show the fortune-teller a Psychic-type Pokémon. | reward: $600, Exp. Candy S x3 +1 ELOWEN
+QUEST (31,31) Frost hive: "Two Hearths, One Pot" [IS_TWO_HEARTHS] ch4, badges >= 2 && var(102) >= 4 | The Two Hearths has two fireplaces, two cooks and one cooking contest that has lasted nineteen years. Both cooks want you to fetch their secret ingredient. | Brenna wants wild honey from the Rimewood hives. Sigvald wants smoked eel from Halvard's Smokehouse. > You have the honey and the eel. Go back to the Two Hearths. | reward: Honey x3, Lava Cookie x2, (one_pot: Rare Candy) +2 ISENMAR
+
+### 561 Gullcry Cliffs
+WILD
+  Land: Ducklett 28-31 (12%), Cubchoo 28-31 (10%), Snom 28-31 (10%), Surskit 28-31 (10%), Bergmite 28-31 (9%), Delibird 28-31 (9%), Eiscue 28-31 (9%), Krabby 28-31 (9%), Cramorant 29-32 (8%), Oricorio 29-32 (8%), Chatot 29-32 (6%)
+  Water: Seel 34 (30%), Spheal 34 (30%), Ducklett 34 (20%), Cramorant 34 (10%), Swanna 34 (10%)
+  OldRod: Corsola 28-32 (50%), Finneon 28-32 (30%), Wishiwashi 28-32 (20%)
+  GoodRod: Clamperl 30-34 (25%), Corsola 30-34 (25%), Finneon 30-34 (25%), Relicanth 30-34 (25%)
+  SuperRod: Clawitzer 34 (25%), Corsola 34 (25%), Finneon 34 (25%), Drednaw 34 (15%), Relicanth 34 (10%)
+  after Badge 3: Land: Flamigo 34-37, Wattrel 34-37
+  after Badge 4: Land: Drampa 38-41; GoodRod: Clauncher 41-44
+  after Badge 8: Land: Taillow 54-57; GoodRod: Carvanha 54-57
+  after Badge 12: Land: Wingull 70-73, Azurill 70-73, Wooper 70-73, Snorunt 70-73, Pelipper 70-73; Water: Tentacool 70-73, Wingull 70-73; OldRod: Magikarp 70-73; GoodRod: Staryu 70-73; SuperRod: Staryu 70-73
+  after Badge 16: GoodRod: Shellder 82-85
+TRAINERS
+  (20,108) Trainer(4): Bird Keeper Wren {HC}: Taillow 27, Ducklett 30, Chatot 30
+  (38,80) Trainer(4): Sailor Haldor {HC}: Wingull 28, Spheal 30
+  (22,30) Trainer(4): Cool Trainer Astrid {HC}: Oricorio 30, Cramorant 30, Snorunt 30
+  (44,50) Trainer(4): Fisherman Kjell {HC}: Magikarp 27, Finneon 30, Wooper 30
+ITEMS: Great Ball (5,120); Mystic Water (52,52); Ether (40,28)
+HIDDEN: Never-Melt Ice (38,6); Pearl (48,116); Ice Heal (34,84)
+GIVEN: Cramorant: Big Pearl; RB Cliff Watcher: Heavy-Duty Boots
+POKEMON: RB Cliff Watcher (38,48): gift Wattrel Lv 26 [RB_GULLCRY_WATTREL]; EW static NOCTOWL (48,4): battle Noctowl Lv 27 (Ch3+) [EW_C03_STATIC_2]
+STATIC: RB Cliff Watcher (38,48): boss the nest-bully Kilowattrel Kilowattrel Lv 32, 1 bar(s) [Electro Ball/Spark/Dual Wingbeat/Roost]
+DOORS: Gullcry Caves 1F [564] (6,49)
+QUEST (13,84) ER Gullcry Rescuer (Ch3+): "Cliff Rescue" [ER_C03_8] ch3, badges >= 2 | Bring the rescuer 4 Great Balls. | Bring the rescuer 4 Great Balls. | reward: $600, Exp. Candy S x3 +1 ISENMAR
+QUEST (15,9) Parcel rattle: "The Oathbound Parcel" [IS_OATH_PARCEL] ch4, badges >= 2 && var(102) >= 4 | Carry a sealed oath-parcel from Frostwick to the Net Loft in Ebbmouth. In Isenmar a carried oath is not opened. Not ever. | Carry Ingrith's sealed parcel to Bersi Gullsong at the Ebbmouth Net Loft. Do not open it. > Deliver the parcel (or what's left of it) to Bersi in Ebbmouth. | reward: $500 +3 ISENMAR
+QUEST (36,107) Old Asta: "The Egg Thief of Gullcry" [IS_EGG_THIEF] ch4, badges >= 3 && var(102) >= 4, rank 2 | Something is taking eggs off the Gullcry ledges. Old Asta wants it stopped. Then she wants it stopped harder. | Climb to the high egg ledges on the Gullcry Cliffs and find the egg thief. > Tell Old Asta what was really happening to her eggs. | reward: $1000, (let_go: Exp. Candy M) +3 ISENMAR
+(2 more page(s) open in later chapters)
+
+### 564 Gullcry Caves 1F
+WILD
+  Cave: Spheal 28-32 (12%), Cubchoo 28-32 (11%), Snom 28-32 (11%), Bergmite 28-32 (10%), Delibird 28-32 (10%), Eiscue 28-32 (10%), Krabby 28-32 (10%), Seel 28-32 (10%), Clobbopus 28-32 (8%), Corsola 28-32 (8%)
+  Water: Buizel 34 (40%), Seel 34 (30%), Spheal 34 (20%), Sealeo 34 (10%)
+  OldRod: Corsola 28-33 (50%), Finneon 28-33 (50%)
+  GoodRod: Clamperl 32-34 (30%), Finneon 32-34 (25%), Relicanth 32-34 (25%), Corsola 32-34 (20%)
+  SuperRod: Clamperl 34 (30%), Qwilfish 34 (25%), Dewgong 34 (20%), Relicanth 34 (15%), Corsola 34 (10%)
+  after Badge 3: Cave: Eiscue 34-37
+  after Badge 4: Cave: Relicanth 38-41, Wimpod 41-44, Binacle 41-44, Clauncher 41-44
+  after Badge 8: Cave: Dewpider 54-57; GoodRod: Qwilfish 54-57
+  after Badge 12: Cave: Zubat 70-73, Slowpoke 70-73; Water: Tentacool 70-73; OldRod: Magikarp 70-73, Tentacool 70-73
+  after Badge 16: GoodRod: Shellder 82-85
+TRAINERS
+  (36,15) Trainer(4): Hiker Torvald {HC}: Binacle 30, Clobbopus 31
+  (21,15) RB Hooded Scout: Burglar Corvo {HC}: Liepard 31, Thievul 32, Skuntank 33
+ITEMS: Revive (44,17); Big Pearl (27,17); Potion (36,31); Heart Scale (26,34)
+HIDDEN: Pearl (27,33)
+GIVEN: RB Hooded Scout: Black Sludge; RB Hooded Scout: Smuggler's Pass
+POKEMON: EW static PYUKUMUKU (9,14): battle Pyukumuku Lv 27 (Ch3+) [EW_C03_STATIC_4]
+STATIC: RB Riptide Floatzel (34,17): boss Riptide Floatzel Floatzel Lv 33, 2 bar(s), CAVE [Crunch/Ice Fang/Bite/Aqua Jet]
+DOORS: Gullcry Cliffs [561] (7,39); Gullcry Caves B1F [565] (29,5)
+
+### 160 Ebbmouth
+WILD
+  Water: Psyduck 34 (25%), Buizel 34 (20%), Seel 34 (18%), Spheal 34 (17%), Chewtle 34 (15%), Drednaw 34 (5%)
+  OldRod: Corsola 29-34 (60%), Goldeen 29-34 (25%), Finneon 29-34 (15%)
+  GoodRod: Basculin 32-34 (35%), Corsola 32-34 (30%), Finneon 32-34 (30%), Relicanth 32-34 (5%)
+  SuperRod: Drednaw 34 (25%), Whiscash 34 (25%), Corsola 34 (14%), Finneon 34 (13%), Relicanth 34 (13%), Seaking 34 (10%)
+  after Badge 4: GoodRod: Corsola 38-41, Barboach 41-44
+  after Badge 8: GoodRod: Corphish 54-57
+  after Badge 12: Water: Tentacool 70-73, Wooper 70-73; OldRod: Magikarp 70-73; GoodRod: Arrokuda 70-73, Feebas 70-73; SuperRod: Feebas 70-73, Barraskewda 70-73, Gyarados 70-73
+ITEMS: Fresh Water (6,48)
+HIDDEN: Net Ball (57,43)
+GIVEN: RB Wharf Mechanic: TM43
+POKEMON: EW Pearl Diver (57,16): gift Clamperl Lv 27 (Ch3+) [EW_C03_GIFT_1]
+  EW Ebbmouth Fisher (49,19): gift Finneon Lv 27 (Ch3+) [EW_C03_GIFT_6]
+  EW Ebbmouth Child (23,51): gift Psyduck Lv 1 (Ch3+) [EW_C03_EGG_1]
+STATIC: RB Wharf Mechanic (51,46): Lanturn 33 + Electrode 33 (double)
+SHOPS: RB Specialty Clerk: Net Ball, Dive Ball, Lure Ball, Water Stone
+DOORS: Reyes House [164] (6,8); Net-mender's House [165] (14,8); Ebbmouth Pokémon Center [161] (7,20); Ebbmouth Mart [162] (14,21); Anglers' Guild [163] (9,35); Tidelock Gym - Lock Hall [170] (46,13);  [168] (52,26); The Reedholms [580] (59,35); Saltmere - Harbour & Breakwater [146] (53,36)
+QUEST (28,29) Quest: The Bandage Tin: "The Bandage Tin" [CB_WENLOW_DOCKS] ch4, badges >= 2, rank 2 | Help 17-year-old dock-medic Wenlow treat injured Pelipper after the Ebb river stalls. | Help Wenlow tend the dock Pelipper using his dented brass bandage tin. | reward: Hyper Potion x3, Full Heal x2 +2 ISENMAR
+QUEST (30,29) Quest: The Stalled Pod: "The Stalled Pod" [PD_WAILMER_TIDE] ch4, badges >= 2, rank 2 | Guide a stranded playful Wailmer pod back past the stalled Ebbmouth sluice. | Signal the Wailmer pod through the open channel. | reward: Lure Ball x3, Wailmer Lv 32 +2 ISENMAR
+QUEST (21,29) Gorm: "A Deed for the Skald" [IS_SKALDS_SAGA] ch4, badges >= 2 && var(102) >= 4 | The Ebb Guild feast is tonight and Bersi has no new saga. He needs a deed. Any deed. He'll handle the exaggerating. | Do something saga-worthy in Ebbmouth: beat Gorm the dock bully, or out-fish Old Gudrun (catch 3 Water-type Pokemon). > Go back to the Net Loft for the feast. | reward: Mystic Water, (tall_tale: Potion) +2 ISENMAR
+QUEST (25,39) Grant Kiosk P-3NNY/2: "The Lattice Hums Wrong" [ZE_LATTICE_HUM] ch4, badges >= 2 && var(102) >= 4 | CALL FOR PROPOSALS #0003: ACOUSTIC SURVEY OF THE EBBMOUTH TIDAL LATTICE DURING 'STUTTER EVENTS'. RECORDER PROVIDED. | Record the Lattice's hum at the three mill-wheels on the Ebb (the upper wheel, the Guild wheel, the Mill Quay wheel). > You have three recordings. Decide who gets the data. | reward: $300, (meridian: $1500), (larch: Exp. Candy S) +3 ZENITH
+QUEST (25,39) Grant Kiosk P-3NNY/2: "Field Survey: Coastal" [ZE_FIELD_SURVEY] ch2, switch(103) or (switch(195) and var(150) >= 3) | CALL FOR PROPOSALS #0002: RECORD BATTLES ON THREE (3) DIFFERENT FIELDS. DATA IS THE CURRENCY OF THE FUTURE. SO IS CURRENCY. | Battle on three different fields (your Field Notes count them), then report to any P-3NNY kiosk. | reward: Exp. Candy S x3 +2 ZENITH
+QUEST (51,36) Harbour mast Wattrel: "Master of Nothing" [EL_MASTER_OF_NOTHING] ch1, switch(103) | The Dockmaster wants to close the Dovetail's ledger properly. Something is still aboard. | Search the laid-up Dovetail for whatever is still living aboard. > Tell the Dockmaster what you found. | reward: Potion x2 +2 ELOWEN
+QUEST (24,38) Aria: "The Drowned Note" [IS_OCTAVE_DROWNED_NOTE] ch4, badges >= 2 && var(102) >= 4 | A singer's Vaporeon melted into the Ebb when the river stuttered and hasn't come out. She can still hear it, sometimes. | Listen for Brine's note at three places on the Ebb: the river steps, the fish-market slip and the Mill Quay steps. > Aria thinks Brine is hiding under the Mill Quay wheel. > Brine is back. Bersi wants a fight for the saga. | reward: $1200, Shell Bell +3 ISENMAR
+
+### 170 Tidelock Gym - Lock Hall
+TRAINERS
+  (7,15) Trainer(3): Fisherman Gunnar {HC}: Goldeen 28, Barboach 30
+DOORS: Ebbmouth [160] (11,19); Tidelock Gym - Basins (Low Water) [171] (11,5)
+
+### 171 Tidelock Gym - Basins (Low Water)
+TRAINERS
+  (8,12) Trainer(3): Swimmer Ingrid {HC}: Buizel 30, Chewtle 30
+ITEMS: Net Ball (26,11)
+DOORS: Tidelock Gym - Lock Hall [170] (14,25); Tidelock Gym - Warden's Pool [174] (14,2)
+
+### 172 Tidelock Gym - Basins (Mid Water)
+TRAINERS
+  (2,13) Trainer(3): Swimmer Leif {HC}: Arrokuda 31, Psyduck 31
+  (21,23) Trainer(3): Fisherman Oskar {HC}: Barboach 31, Corphish 31
+ITEMS: Super Potion (16,10)
+DOORS: Tidelock Gym - Lock Hall [170] (14,25); Tidelock Gym - Warden's Pool [174] (14,2)
+
+### 173 Tidelock Gym - Basins (High Water)
+TRAINERS
+  (17,4) Trainer(3): Sailor Bjorn {HC}: Wingull 31, Chinchou 32
+DOORS: Tidelock Gym - Lock Hall [170] (14,25); Tidelock Gym - Warden's Pool [174] (14,2)
+
+### 174 Tidelock Gym - Warden's Pool
+TRAINERS
+  (10,8) Marisol: Union Boss Marisol {HC}: Pelipper 33 [@Damp Rock; Drizzle; Water Pulse/Air Slash/Roost/Tailwind] | Lanturn 33 [@Sitrus Berry; Volt Absorb; Water Pulse/Discharge/Confuse Ray/Stockpile] | Gastrodon 34 [@Leftovers; Storm Drain; Muddy Water/Earth Power/Recover/Yawn] | Floatzel 34 [@Mystic Water; Swift Swim; Aqua Jet/Liquidation/Ice Punch/Crunch] | Crawdaunt 34 [@Sitrus Berry; Adaptability; Liquidation/Knock Off/Aqua Jet/Swords Dance] | Gyarados 35 [@Elemental Seed; Intimidate; Waterfall/Crunch/Ice Fang/Dragon Dance]
+GIVEN: Marisol: TM03
+DOORS: Tidelock Gym - Basins (High Water) [173] (10,18); Ebbmouth [160] (10,18)
+
+
+## OFF THE ROAD (this chapter's other maps)
+### 132 Loomhouse Gym - Canopy Lofts
+TRAINERS
+  (13,21) Trainer(2): Bug Catcher Hamish {HC}: Spidops 31, Spinarak 31
+  (20,15) Trainer(2): Pokémon Ranger Ash {HC}: Dottler 31, Beautifly 32
+ITEMS: Silver Powder (11,5)
+DOORS: Loomhouse Gym - The Canopy [131] (2,24); Loomhouse Upper Lofts - Granny's Knot [134] (22,2)
+
+### 134 Loomhouse Upper Lofts - Granny's Knot
+GIVEN: Granny's chest: Telluric Seed x2; Granny's chest: Silk Scarf
+DOORS: Loomhouse Gym - Canopy Lofts [132] (9,12)
+
+### 151 Pell Playhouse - Revolving Stage
+TRAINERS
+  (2,8) Trainer(2): Juggler Pierrot {HC}: Aipom 31, Spinda 31
+  (2,11) Trainer(2): Lady Odette {HC}: Buneary 31, Furfrou 32
+  (21,8) Trainer(2): Gentleman Reginald {HC}: Herdier 31, Furfrou 31
+GIVEN: Upstage door: Magical Seed x2; Upstage door: PP Up
+DOORS: Pell Playhouse - Fly Loft [152] (2,4); Pell Playhouse - The Grand Stage [154] (12,2)
+
+### 152 Pell Playhouse - Fly Loft
+ITEMS: Super Potion (8,4)
+DOORS: Pell Playhouse - Revolving Stage [151] (2,4); Pell Playhouse - Dressing Rooms [153] (14,4)
+
+### 153 Pell Playhouse - Dressing Rooms
+GIVEN: Prop chest: Magical Seed x2; Prop chest: PP Up
+DOORS: Pell Playhouse - Fly Loft [152] (9,12)
+
+### 161 Ebbmouth Pokémon Center
+DOORS: Ebbmouth [160] (9,15)
+
+### 162 Ebbmouth Mart
+SHOPS: Mart: Poké Ball, Great Ball, Ultra Ball, Potion, Super Potion, Hyper Potion, Max Potion, Full Restore, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Full Heal, Escape Rope, Repel, Super Repel, Max Repel
+  Mart: Poké Ball, Great Ball, Ultra Ball, Potion, Super Potion, Hyper Potion, Max Potion, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Full Heal, Escape Rope, Repel, Super Repel, Max Repel
+  Mart: Poké Ball, Great Ball, Ultra Ball, Potion, Super Potion, Hyper Potion, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Full Heal, Escape Rope, Repel, Super Repel, Max Repel
+  Mart: Poké Ball, Great Ball, Potion, Super Potion, Hyper Potion, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Escape Rope, Repel, Super Repel
+  Mart: Poké Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Escape Rope, Repel
+  Mart: Poké Ball, Potion
+DOORS: Ebbmouth [160] (4,8)
+
+### 163 Anglers' Guild
+GIVEN: Guildmaster: Good Rod
+DOORS: Ebbmouth [160] (3,9)
+
+### 164 Reyes House
+DOORS: Ebbmouth [160] (6,8)
+
+### 165 Net-mender's House
+DOORS: Ebbmouth [160] (6,8)
+
+### 167 Ebbmouth - Mill Quay
+TRAINERS
+  (25,25) RB Poachers' tank: Sailor Corran {HC}: Kingler 32, Pelipper 31
+  (25,25) RB Poachers' tank: Biker Dace {HC}: Crawdaunt 33, Thievul 31
+ITEMS: Super Potion (37,28)
+HIDDEN: Heart Scale (2,17)
+POKEMON: RB Poachers' tank (25,25): gift Goldeen (Velmoran) Lv 25 [RB_POACHED_GOLDEEN]
+  RB Dock Tough 1 (24,24): gift Goldeen (Velmoran) Lv 25 [RB_POACHED_GOLDEEN]
+  RB Dock Tough 2 (26,24): gift Goldeen (Velmoran) Lv 25 [RB_POACHED_GOLDEEN]
+  EW Mill Quay Porter (36,17): gift Delibird Lv 27 (Ch3+) [EW_C03_GIFT_4]
+  EW Quay Crabber (36,21): trade Krabby Lv 27 for your Spearow (Ch3+) [EW_C03_TRADE_1]
+  EW Quay Romantic (37,24): trade Luvdisc Lv 27 for your Wishiwashi (Ch3+) [EW_C03_TRADE_3]
+
+### 525 Gossamer Deepwood
+WILD
+  Land: Deerling 29-31 (12%), Ledyba 29-31 (12%), Paras 29-31 (12%), Kricketot 29-31 (11%), Rellor 29-31 (11%), Skiddo 29-31 (11%), Hoothoot 29-32 (7%), Spinarak 29-32 (7%), Fidough 29-32 (6%), Skwovet 29-32 (6%), Pinsir 30-32 (5%)
+  Water: Surskit 34 (40%), Psyduck 34 (25%), Wailmer 34 (25%), Masquerain 34 (10%)
+  OldRod: Masquerain 28-32 (50%), Goldeen 28-32 (35%), Surskit 28-32 (15%)
+  GoodRod: Goldeen 30-34 (30%), Masquerain 30-34 (25%), Surskit 30-34 (25%), Basculin 30-34 (20%)
+  SuperRod: Seaking 34 (30%), Basculin 34 (25%), Masquerain 34 (23%), Surskit 34 (22%)
+  after Badge 3: Land: Fomantis 34-37
+  after Badge 4: Land: Phantump 38-41, Shiinotic 38-41
+  after Badge 12: Land: Yanma 70-73, Scyther 70-73, Eevee 70-73, Masquerain 70-73, Tangela 70-73; Water: Lotad 70-73, Lombre 70-73; OldRod: Poliwag 70-73; GoodRod: Poliwag 70-73, Lotad 70-73; SuperRod: Poliwhirl 70-73, Lombre 70-73
+TRAINERS
+  (31,7) Trainer(4): Bug Catcher Linden {HC}: Nincada 30, Ledian (Velmoran) 30, Rellor 31
+  (26,20) Trainer(4): Poké Maniac Ferris {HC}: Paras 30, Nincada 30, Yanma 31
+  (34,29) Trainer(4): Pokémon Ranger Sorrel {HC}: Deerling 30, Skiddo 31
+ITEMS: Silver Powder (35,5); Star Glove (3,5); Ether (16,6); TM19 (31,2)
+HIDDEN: Super Potion (40,31); Tiny Mushroom (5,29)
+GIVEN: Shelly: Silver Powder; Shelly: Bright Powder
+POKEMON: EW static LEDIAN (19,29): battle Ledian Lv 27 (Ch3+) [EW_C03_STATIC_1]
+STATIC: Glassed Masquerain (23,34): Masquerain Lv 31
+DOORS: Gossamer Wood [524] (0,18); Cocoonfall Hollow [548] (43,20)
+QUEST (30,20) Moth nests: "The Silkthief" [EL_SILKTHIEF] ch3, badges >= 2, rank 2 | Somebody is stealing finished silk straight off the drying racks at night. Hett has a theory, and it has eight legs. | Find out where Briarwick's silk is going. Hett thinks the Deepwood. > Silk threads lead to the old moth nests in Gossamer Deepwood. > Tell Hett what you found. | reward: $800, (guardian: Silver Powder) +3 ELOWEN
+
+### 548 Cocoonfall Hollow
+WILD
+  Land: Hoothoot 29-32 (12%), Kricketot 29-32 (12%), Snom 29-32 (12%), Spinarak 29-32 (12%), Fidough 29-32 (11%), Skwovet 29-32 (11%), Illumise 29-32 (10%), Rellor 29-32 (10%), Volbeat 29-32 (10%)
+  after Badge 3: Land: Bergmite 34-37, Carbink 34-37
+  after Badge 4: Land: Frosmoth 38-41
+  after Badge 8: Land: Dewpider 54-57, Durant 54-57, Shuckle 54-57, Skorupi 54-57, Nymble 54-57, Joltik 54-57, Charjabug 54-57
+  after Badge 12: Land: Masquerain 70-73
+  after Badge 16: Land: Larvesta 82-85
+ITEMS: TM81 (25,6)
+STATIC: Glass Matriarch (19,5): Galvantula Lv 21
+  Glass Matriarch (19,5): boss the Glass Matriarch Galvantula Lv 33, 2 bar(s), BLEED [Electro Ball/Bug Bite/Sucker Punch/Thunder Wave]
+DOORS: Gossamer Deepwood [525] (0,16)
+QUEST (17,16) ER lost ER_C03_6: "The Lost Horn" [ER_C03_6] ch3, badges >= 2 | Find the hunter's horn in Cocoonfall Hollow. | Find the hunter's horn in Cocoonfall Hollow. > Bring it back to Wolfsrime Hunter. | reward: $600, Exp. Candy S x3 +1 ELOWEN
+QUEST (26,21) Humming cocoon: "The Note Under the Glass" [EL_MATRIARCH_HUM] ch3, switch(107) && badges >= 8 | Since the Glass Matriarch fell, Mother Aldreth's lantern-loom hums at night. One note, from the direction of Cocoonfall Hollow. | Find what is humming in Cocoonfall Hollow. > A small glass cocoon by the Matriarch's nest hums one note. It isn't ready to open (Badge 3). | reward: Exp. Candy M x2 +3 ELOWEN
+
+### 560 Frostflat Causeway
+WILD
+  Land: Glameow 27-30 (12%), Spheal 27-30 (10%), Dunsparce 27-30 (8%), Skitty 27-30 (8%), Spinda 27-30 (8%), Wiglett 27-30 (8%), Cubchoo 27-31 (6%), Deerling 27-31 (6%), Delibird 28-31 (6%), Hoothoot 27-31 (6%), Snom 27-30 (6%), Stantler 27-31 (6%), Spinarak 27-31 (5%), Tauros 28-31 (5%)
+  LandNight: Cubchoo 27-30 (12%), Stantler 27-30 (12%), Deerling 27-30 (11%), Dunsparce 27-30 (10%), Glameow 27-30 (10%), Hoothoot 27-30 (10%), Snom 27-30 (10%), Spheal 27-30 (10%), Spinda 27-30 (10%), Wiglett 27-30 (5%)
+  after Badge 3: Land: Eiscue 34-37
+  after Badge 4: Land: Bouffalant 38-41, Cetoddle 41-44; LandNight: Smoochum 41-44, Cetoddle 41-44
+  after Badge 8: Land: Miltank 54-57, Kangaskhan 54-57, Absol 54-57
+  after Badge 12: Land: Snorunt 70-73, Swinub 70-73, Sneasel 70-73; LandNight: Snorunt 70-73
+TRAINERS
+  (48,10) Trainer(4): Picnicker Sela {HC}: Skitty 27, Phanpy 30
+  (41,20) Trainer(4): Hiker Halvor {HC}: Nacli 30, Swinub 31
+  (9,21) Trainer(4): Lass Tilde {HC}: Swinub 27, Snom 30
+  (18,10) Trainer(4): Sailor Haakon {HC}: Spheal 25, Cetoddle 28
+  (26,21) Trainer(4): Bird Keeper Ailsa {HC}: Wingull 25, Delibird 28
+ITEMS: Super Potion (56,6); Ice Heal (3,8); Heal Powder (45,23)
+HIDDEN: Soft Sand (56,23)
+POKEMON: EW Fernveil Messenger (12,20): gift Chatot Lv 27 (Ch3+) [EW_C03_GIFT_2]
+DOORS: The Rehearsal [568] (30,29)
+PUZZLE BOXES: c03_dia_2
+QUEST (57,14) ER Causeway Surveyor (Ch3+): "Pointing North" [ER_C03_4] ch3, badges >= 2 | Show the surveyor a Nosepass. | Show the surveyor a Nosepass. | reward: $600, Exp. Candy S x3 +1 ELOWEN
+
+### 563 Rimewood Glade
+WILD
+  Land: Snom 29-32 (18%), Hoothoot 29-32 (12%), Buneary 29-32 (11%), Delibird 29-32 (11%), Morelull 29-32 (11%), Spinarak 29-32 (11%), Cubchoo 29-32 (8%), Deerling 29-32 (8%), Eiscue 30-32 (5%), Stantler 30-32 (5%)
+  LandNight: Snom 29-32 (19%), Cubchoo 29-32 (11%), Hoothoot 29-32 (11%), Morelull 29-32 (11%), Spinarak 29-32 (11%), Delibird 29-32 (10%), Buneary 29-32 (9%), Deerling 29-32 (8%), Eiscue 30-32 (5%), Stantler 30-32 (5%)
+  after Badge 3: Land: Milcery 34-37
+  after Badge 4: Land: Smoochum 41-44, Vanillite 41-44, Dewgong 41-44; LandNight: Vanillite 41-44, Smoochum 41-44, Dewgong 41-44
+  after Badge 8: Land: Joltik 54-57, Spritzee 54-57, Flabébé 54-57; LandNight: Spritzee 54-57, Joltik 54-57
+  after Badge 12: Land: Snover 70-73, Hatenna 70-73; LandNight: Snover 70-73
+TRAINERS
+  (20,24) Trainer(4): Pokémon Ranger Sigurd {HC}: Stantler 30, Cryogonal 31
+ITEMS: Never-Melt Ice (19,13)
+HIDDEN: Revive (30,2)
+POKEMON: EW Glade Forager (30,17): gift Wurmple Lv 27 (Ch3+) [EW_C03_GIFT_8]
+DOORS: The Rimewood [562] (0,15)
+QUEST (14,15) ER Glade Keeper (Ch3+): "Greening the Glade" [ER_C03_2] ch3, badges >= 2 | Show the glade keeper a Grass-type Pokémon. | Show the glade keeper a Grass-type Pokémon. | reward: $600, Exp. Candy S x3 +1 ELOWEN
+
+### 565 Gullcry Caves B1F
+WILD
+  Cave: Spheal 30-33 (14%), Bergmite 30-33 (12%), Cubchoo 30-33 (12%), Delibird 30-33 (12%), Eiscue 30-33 (11%), Krabby 30-33 (11%), Corsola 30-33 (10%), Seel 30-33 (10%), Clobbopus 30-33 (8%)
+  Water: Seel 34 (30%), Spheal 34 (30%), Buizel 34 (14%), Drednaw 34 (13%), Psyduck 34 (13%)
+  after Badge 4: Cave: Wimpod 41-44, Tynamo 41-44, Cetoddle 41-44
+  after Badge 8: Cave: Dewpider 54-57; Water: Chinchou 54-57, Lanturn 54-57
+  after Badge 12: Cave: Zubat 70-73, Mareanie 70-73, Frillish 70-73, Slowpoke 70-73; Water: Tentacool 70-73
+ITEMS: TM55 (3,26); Shell Bell (28,26); Floe Pearl (16,16); Heart Scale (4,15)
+HIDDEN: Pearl (24,26)
+POKEMON: EW static WUGTRIO (3,22): battle Wugtrio Lv 27 (Ch3+) [EW_C03_STATIC_5]
+DOORS: Gullcry Caves 1F [564] (16,1)
+
+### 568 The Rehearsal
+WILD
+  Land: Ditto 30-33 (12%), Fidough 30-33 (11%), Hoothoot 30-33 (11%), Kricketot 30-33 (11%), Skwovet 30-33 (11%), Spinarak 30-33 (11%), Audino 30-33 (10%), Mime Jr. 30-33 (8%), Castform 31-33 (5%), Furfrou 31-33 (5%), Girafarig 31-33 (5%)
+  after Badge 4: Land: Minccino 41-44
+  after Badge 8: Land: Kecleon 54-57, Zorua 54-57, Indeedee 54-57, Tandemaus 54-57, Mimikyu 54-57
+  after Badge 12: Land: Smeargle 70-73, Porygon 70-73, Impidimp 70-73
+ITEMS: TM10 (31,9)
+HIDDEN: Stardust (29,4)
+DOORS: Frostflat Causeway [560] (16,0)
+
+### 571 Frostwick Pokémon Center
+DOORS: Frostwick [570] (9,15)
+
+### 572 The Exchange
+SHOPS: Mart: Poké Ball, Great Ball, Ultra Ball, Potion, Super Potion, Hyper Potion, Max Potion, Full Restore, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Full Heal, Escape Rope, Repel, Super Repel, Max Repel
+  Mart: Poké Ball, Great Ball, Ultra Ball, Potion, Super Potion, Hyper Potion, Max Potion, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Full Heal, Escape Rope, Repel, Super Repel, Max Repel
+  Mart: Poké Ball, Great Ball, Ultra Ball, Potion, Super Potion, Hyper Potion, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Full Heal, Escape Rope, Repel, Super Repel, Max Repel
+  Mart: Poké Ball, Great Ball, Potion, Super Potion, Hyper Potion, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Escape Rope, Repel, Super Repel
+  Mart: Poké Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Escape Rope, Repel
+  Mart: Poké Ball, Potion
+DOORS: Frostwick [570] (10,12)
+
+### 573 The Two Hearths
+DOORS: Frostwick [570] (13,14)
+QUEST (12,6) Sister Maelon: "The Rehearsal" [EL_REHEARSAL] ch4, badges >= 2 && var(102) >= 4, rank 2 | Off the Frostflat Causeway, a stretch of road replays five seconds of a wagon crash, over and over. Something out there is practising a tragedy. | Go into The Rehearsal and watch the loop. Find out what doesn't belong. > Watch the loop three times. Each time, something is a little different. > You know who is playing every part. Finish the scene. | reward: Spell Tag +3 ELOWEN
+
+### 574 Rime-silk Loft
+ITEMS: Silk Scarf (11,10)
+DOORS: Frostwick [570] (8,13)
+
+### 575 Border House
+DOORS: Frostwick [570] (10,12)
+
+### 576 Halvard's Smokehouse
+DOORS: Frostwick [570] (7,11)
+
+### 579 The Wolfsrime
+WILD
+  Land: Cubchoo 28-32 (14%), Buneary 28-32 (12%), Deerling 28-32 (12%), Hoothoot 28-32 (12%), Snom 28-31 (12%), Morelull 28-32 (8%), Spinarak 28-31 (8%), Stantler 28-32 (8%), Bergmite 28-32 (7%), Delibird 28-32 (7%)
+  LandNight: Hoothoot 28-32 (18%), Deerling 28-32 (16%), Stantler 28-32 (16%), Cubchoo 28-32 (14%), Spinarak 28-31 (14%), Morelull 28-32 (12%), Snom 28-31 (10%)
+  after Badge 3: Land: Cubchoo 34-37
+  after Badge 4: Land: Stantler 38-41, Bergmite 38-41, Vanillite 41-44
+  after Badge 8: Land: Teddiursa 54-57; LandNight: Teddiursa 54-57
+  after Badge 12: Land: Snover 70-73, Swinub 70-73, Sneasel 70-73; LandNight: Snorunt 70-73
+ITEMS: Snowball (60,16); Ether (18,48); Super Potion (66,72)
+HIDDEN: Big Mushroom (28,24); Tiny Mushroom (64,20)
+POKEMON: EW Fernveil Academy Student (25,47): trade Pikipek Lv 27 for your Oricorio (Ch3+) [EW_C03_TRADE_2]
+DOORS: Frostwick Pass [577] (40,87); The Rimewood [562] (36,0)
+QUEST (22,47) Old drover: "Bracken Comes In" [EL_DROVERS_BELL] ch4, badges >= 8 && var(102) >= 4 | Every autumn the old drover's da rang the bell on the Wolfsrime to call his dog in off the fell. The last autumn, Bracken never came. Something still answers the bell. | Ring the drover's bell up the Wolfsrime and follow whatever answers it. > Bring Bracken down to the old drover by the cold kiln. | reward: TM65 +2 ELOWEN
+QUEST (41,42) ER Wolfsrime Trapper (Ch3+): "Frostbite" [ER_C03_3] ch3, badges >= 2 | Bring the trapper 3 Ice Heals. | Bring the trapper 3 Ice Heals. | reward: $600, Exp. Candy S x3 +1 ELOWEN
+
+### 530 Fernveil
+POKEMON: Shedinja (Veil-Gate Shrine) (16,24): gift Froakie Lv 67 [FV_FROAKIE]; Shedinja (Veil-Gate Shrine) (16,24): gift Shedinja Lv 63 [FV_SHEDINJA]
+DOORS: Fernveil - Healing Lodge [531] (18,15)
+
+### 531 Fernveil - Healing Lodge
+DOORS: Fernveil [530] (10,14)
+
+### 583 Frostwick Pass Fernhole
+WILD
+  Cave: Cubchoo 28-32 (14%), Snom 28-31 (14%), Deerling 28-32 (12%), Bergmite 28-32 (10%), Delibird 28-32 (10%), Hoothoot 28-32 (9%), Spinarak 28-32 (9%), Buneary 28-32 (8%), Morelull 28-32 (8%), Stantler 30-32 (6%)
+ITEMS: Exp. Candy S (8,6); Heart Scale (30,10); Thunder Stone (25,8)
+
+### 559 Rimewood Burrow
+WILD
+  Cave: Snom 28-31 (12%), Bergmite 28-32 (8%), Cubchoo 28-32 (8%), Deerling 28-32 (8%), Delibird 28-32 (8%), Dunsparce 28-32 (8%), Eiscue 28-32 (8%), Hoothoot 28-32 (8%), Morelull 28-32 (8%), Spinarak 28-32 (8%), Buneary 28-32 (7%), Tarountula 28-31 (6%), Stantler 30-32 (3%)
+ITEMS: Exp. Candy S (9,10); Heart Scale (19,12); Soft Sand (6,17)
+
+### 567 Gullcry Caves Icefall
+WILD
+  Cave: Spheal 28-32 (12%), Cubchoo 28-32 (11%), Snom 28-32 (11%), Bergmite 28-32 (10%), Delibird 28-32 (10%), Eiscue 28-32 (10%), Krabby 28-32 (10%), Seel 28-32 (10%), Clobbopus 28-32 (8%), Corsola 28-32 (8%)
+ITEMS: Exp. Candy S (20,7); Heart Scale (12,6); Soft Sand (17,11)
+
+### 558 Gullcry Caves Ice Hole
+WILD
+  Cave: Spheal 30-33 (14%), Bergmite 30-33 (12%), Cubchoo 30-33 (12%), Delibird 30-33 (12%), Eiscue 30-33 (11%), Krabby 30-33 (11%), Corsola 30-33 (10%), Seel 30-33 (10%), Clobbopus 30-33 (8%)
+ITEMS: Exp. Candy S (5,20); Heart Scale (8,23); Poison Barb (27,22)
+
+### 557 Gullcry Cliffs Ice Hole
+WILD
+  Cave: Ducklett 28-31 (12%), Cubchoo 28-31 (10%), Snom 28-31 (10%), Surskit 28-31 (10%), Bergmite 28-31 (9%), Delibird 28-31 (9%), Eiscue 28-31 (9%), Krabby 28-31 (9%), Cramorant 29-32 (8%), Oricorio 29-32 (8%), Chatot 29-32 (6%)
+ITEMS: Exp. Candy S (7,9); Heart Scale (6,15); Water Stone (17,8)
+
+### 586 Rimewood Path Burrow
+WILD
+  Cave: Cubchoo 28-32 (14%), Buneary 28-32 (12%), Deerling 28-32 (12%), Hoothoot 28-32 (11%), Stantler 28-32 (11%), Delibird 28-32 (10%), Morelull 28-32 (10%), Snom 28-31 (8%), Sewaddle 28-31 (6%), Spinarak 28-31 (6%)
+ITEMS: Exp. Candy S (7,13); Heart Scale (10,10); Miracle Seed (22,9)
+
+### 556 Spinners' Rise Fernhole
+WILD
+  Cave: Wooloo 27-30 (19%), Skiddo 27-30 (16%), Deerling 27-30 (15%), Sewaddle 27-30 (13%), Hoothoot 27-30 (7%), Spinarak 27-30 (7%), Kricketot 27-30 (6%), Skwovet 27-30 (6%), Snom 28-30 (6%), Tauros 29-31 (5%)
+ITEMS: Exp. Candy S (5,12); Heart Scale (9,10); Fire Stone (23,9)
+

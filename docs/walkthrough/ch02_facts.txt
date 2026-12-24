@@ -1,0 +1,413 @@
+# CHAPTER 2: Threads Under Tension  | badges held 1, level cap 30
+GYM 2: {:index=>2, :type=>:BUG, :city=>"Briarwick", :warden=>"Tamsin Loom", :trainer_name=>"Tamsin", :trainer_type=>:LEADER_TAMSIN, :field=>:SILKWOOD, :cap=>30, :version=>0, :double=>true}
+CHOICE KEY tessa_ch2: [:ambush, :ledger] Ch2 (Tessa): the shrine ambush
+
+## AS WALKED
+OBJECTIVE: Gossamer Wood: Cross the Grey Saltings, the Dyers' Ford and Thistledown Lea to reach Gossamer Wood.
+  My floaty is a Wailmer! No it's not. It's a floaty.
+  BATTLE TUBER_F/Pip/0
+
+== 552 The Dyers' Ford (from 541 (37,-1) to (41,71))
+  * road room R3 The Frost Pond: at its start 38,60, playing the proof's route
+  * gym R3: 9 keys, map=552 pos=38,54
+  * road room R3 The Frost Pond solved: map=552 pos=38,54
+
+== 540 Thistledown Lea (from 552 (39,-1) to (20,63))
+
+== 524 Gossamer Wood (from 540 (130,32) to (0,52))
+  Tamsin: Easy now, little ones... north through the high boughs. Nobody's cutting your canopy.
+  Juno: Tamsin, listen to this root-bark—it's humming!
+  Juno: Same faint tremor my aunt's notes logged off Saltmere's tide-charts last month.
+  Tamsin: Oh—a circuit challenger. Mind your footing; my silk-moth colonies are bolting out of the south grove.
+  Juno: Oh—hullo! I'm Juno Hale, botanical courier. Fancy meeting a trainer under half a tonne of spider-silk!
+  Juno: Tamsin shut the Loomhouse till these nests settle. Something south spooked the whole brood.
+  Tamsin: Wild Bug-types don't abandon healthy cocoon-trees for no reason.
+  Tamsin: Lend me two steady hands? Help guide these three stray broods north along the lanterns.
+  Tamsin: Three silk broods wandered south. Follow the paper lanterns and guide them home gently.
+  BATTLE wild SPINARAK
+  BATTLE wild SEWADDLE
+  Tamsin: There. Hear the branches go quiet again? Thank you—both of you.
+  Tamsin: Take this Silver Powder and a Moon Stone—freshly shed from the upper boughs.
+  You obtained a pile of Silver Powder!
+  You obtained a Moon Stone!
+  Juno: Still bothers me, though. Moss doesn't hum on its own—something deeper under Briarwick is vibrating.
+  Juno: I'm taking root-cuttings south toward Wormwood Lea next. If you find out what shook these woods, tell me!
+  Tamsin: The Loomhouse is open again, <you>—and I've unlatched the Windfall shortcut gate.
+  Tamsin: Come find me on the Canopy floor when you're ready for Badge Two.
+OBJECTIVE: Briarwick: The broods are home. Follow the trail through Gossamer Wood to Briarwick.
+
+== 120 Briarwick (from 524 (44,0) to (35,62))
+  Briarwick Kid: Four straight matches without even calling a switch?! Where'd you learn to battle like that?
+  Reid: Ha—just keeping pace with my partners! Here, grab a Berry for your Caterpie, buddy.
+  Reid: <you>! Perfect timing! Just finished sweeping a road-warm-up gauntlet in the square!
+  Reid: Got my whole squad rolling now—picked up Shinx, Buizel, and a stubborn Mudbray on the way up.
+  Reid: Look, before we both step into Tamsin's Loomhouse—let's run it back for real. Four-on-four!
+  Reid: No holding back this time. Show me what Dorian's badge taught you!
+  BATTLE RIVAL_REID/Reid/2
+  Reid: ...Huh. You've been training.
+  Reid: Good! Means I have to work harder—would've been boring if I ran away with the whole circuit!
+  Reid: Still, I'm feeling sharp. Come on—let's go sign in at the Loomhouse before Tamsin locks up for tea!
+OBJECTIVE: The Loomhouse: Tamsin is back. Go into the Loomhouse, Briarwick's gym.
+  Reid: Whoa, look at the silk rigs in here! I'm grabbing first warm-up mat—see you at the top, <you>!
+
+== 130 Loomhouse Gym - Lobby (from 120 (36,11) to (9,14))
+
+== 524 Gossamer Wood (from 130 (9,14) to (12,7))
+  Tessa: Reid can brag in the lobby all afternoon.
+  Tessa: Silk-moths don't bolt out of ancient trees because of bad weather.
+OBJECTIVE: The hum in the wood: You are Tessa. Something behind the old shrine in Gossamer Wood is scaring the silk-moths.
+  Tessa: There it is. Right behind the old stone shrine.
+  Tessa: Come on, Flaaffy. Let's see who's rattling Briarwick's roots.
+
+== 529 Tessa's Woodland Shrine (from 524 (12,6) to (17,28))
+  Ilana: Reading holds steady at thirty-eight percent. Clean harmonic across the Insect Plate spur.
+  Vex: Great. Can we pack the noisy toys before some Gym brat wanders off the trail?
+  Ilana: Patience, Vex. We're only testing the harmonic before the Lumen Exhibition pull.
+  Ilana: Once Lumen's Zap Plate drops, nobody in Elowen will care about a dozen spooked moths.
+  Vex: Whatever pays. Tell the patrols to sweep the lower bend—I smell wet boots.
+  Tessa: ...Lumen Exhibition? Zap Plate? What are they—
+  Tessa: Two patrols on the bend. And a shipping crate sitting wide open by the east stone.
+  Tessa: I can sneak past the sightlines and lift that ledger—or walk straight up and smash those cages myself.
+  Tessa: ...Wait. I know that crest.
+  Tessa: That's the Ecological Directorate seal. Director Orin Vey's own foundation.
+  Tessa: Signed for three resonance rigs—shipped straight to Lumen City.
+  Tessa: Forget shouting at thugs in the dark. Paper doesn't lie.
+  Tessa: Let's get back to Briarwick before they realize this page is gone.
+
+== 130 Loomhouse Gym - Lobby (from 529 (23,10) to (9,13))
+  Tessa: I left them on.
+  Tessa: The cages. I had the page in my hand, and I thought, if I touch those switches they'll know somebody's been. So I left them on.
+  Tessa: There's a name on it. I'm not saying whose till I'm sure. It's a big name.
+  Tessa: There's twelve moths in there. I counted. I don't know why I counted.
+  Tessa: They're there till morning. If we go back now we can let them out. Then they'll pack up and run, and this page is all we'll ever have.
+  Tessa: Or we leave it the one night. There's a cart coming at dawn. We follow it, and we find out where else they're doing this.
+OBJECTIVE: Gym 2: the Loomhouse: Climb the Loomhouse to the Canopy and earn your second badge from Tamsin.
+  Tessa: Or it's Tamsin's wood. We could just tell Tamsin.
+  Tessa: Say something, <you>. I'm not good at this part.
+  CHOICE ["Go to the moths.", "Follow the cart.", "Tell Tamsin."] -> picked "Go to the moths."
+  Tessa: Ten of them flew. Ten's good. Ten's really good.
+  Tessa: The other two sort of sat on my sleeve until it got light. They're with the nurse.
+  Tessa: Vex's lot have cleared out. Crates, cables, everything. They even took the string.
+  Tessa: ...No, I'd do it again. I'd just like to know where the carts went.
+
+== 131 Loomhouse Gym - The Canopy (from 130 (15,4) to (12,33))
+  Mind the webs. I bounced into the net twice. It's very comfortable.
+  BATTLE LASS/Orla/0
+  The Joltik sparks! The charge runs the whole gold strand, and every web hanging on it flips: slack snaps taut, taut sags slack.
+  The Joltik sparks! The charge runs the whole blue strand, and every web hanging on it flips: slack snaps taut, taut sags slack.
+  Tamsin: Gran wove the looms downstairs. She never came up here. She said the Bugs had better hands than hers, and she was right.
+  Tamsin: She held this village together for fifty years with thread and shouting. I've had it since spring. I can't shout.
+  Tamsin: Dorian goes first because he makes people brave. I go second because by then you think you know what a gym is.
+  Tamsin: But I can hold a thread. So can they. We spun this whole hollow together, the Bugs and me. Don't you dare tear it.
+  BATTLE LEADER_TAMSIN/Tamsin/0
+  Tamsin: ...It held, and you still came through it.
+  Tamsin: That's allowed. Gran said a good web always leaves one way through, for the right one. I didn't think I'd ever meet one.
+  You received the WEFT BADGE.
+  The level cap is now Lv. 35.
+  You obtained TM101 Struggle Bug!
+OBJECTIVE: The Hoar Road: Briarwick's north gate is open. Climb Spinners' Rise onto the Hoar Road.
+  Tamsin: Struggle Bug. Small threads still pull the loud ones down.
+  Tamsin: That's the Accord's word that Pokémon up to level thirty-five will heed you. And the Cutter will give you Cut now. He'll say no first. Wait for the second answer.
+  Tamsin: Briarwick's north gate will let you through now. Spinners' Rise climbs up onto the Hoar Road.
+  Far below the ledge, Tamsin's safety net sways in the dark. Drop into it?
+  CHOICE ["Drop.", "Not yet."] -> picked "Drop."
+  You drop into Tamsin's safety net, far below.
+  The net lowers you, very gently, all the way back to the bottom of the hollow. A card is pinned to it: "Sorry! — T.L."
+
+== 130 Loomhouse Gym - Lobby (from 131 (12,34) to (15,6))
+
+== 120 Briarwick (from 130 (9,15) to (36,12))
+
+## AREAS (first visited this chapter)
+### 552 The Dyers' Ford
+WILD
+  Land: Hoothoot 23-26 (16%), Spinarak 23-26 (16%), Kricketot 23-26 (15%), Sentret 23-26 (11%), Bidoof 23-26 (10%), Ducklett 23-26 (8%), Skiddo 23-26 (8%), Smoliv 23-26 (8%), Surskit 23-26 (8%)
+  LandNight: Illumise 23-26 (16%), Skwovet 23-26 (16%), Volbeat 23-26 (16%), Hoothoot 23-26 (13%), Spinarak 23-26 (11%), Kricketot 23-26 (10%), Morelull 23-26 (10%), Bidoof 23-26 (8%)
+  Water: Ducklett 29 (30%), Buizel 29 (25%), Wailmer 29 (25%), Psyduck 29 (20%)
+  OldRod: Goldeen 23-26 (50%), Basculin 23-26 (35%), Finneon 23-26 (15%)
+  GoodRod: Basculin 29 (35%), Goldeen 29 (35%), Finneon 29 (13%), Krabby 29 (12%), Wiglett 29 (5%)
+  SuperRod: Basculin 29 (35%), Seaking 29 (35%), Finneon 29 (15%), Whiscash 29 (15%)
+  after Badge 4: Land: Flaaffy 38-41; LandNight: Oddish 41-44; GoodRod: Chewtle 41-44, Barboach 41-44
+  after Badge 8: Land: Flabébé 54-57, Spritzee 54-57, Dewpider 54-57
+  after Badge 12: Land: Cottonee 70-73, Azurill 70-73, Wooper 70-73, Smeargle 70-73, Lotad 70-73; Water: Marill 70-73, Azumarill 70-73; OldRod: Poliwag 70-73; GoodRod: Poliwag 70-73; SuperRod: Poliwhirl 70-73
+TRAINERS
+  (48,13) Trainer(4): Painter Morwenna {HC}: Ledyba (Velmoran) 21, Litleo 24
+  (60,12) Trainer(4): Painter Ash {HC}: Oddish 21, Marill 24
+ITEMS: TM44 (57,3); Potion (10,50); Super Potion (69,45)
+HIDDEN: Antidote (43,3)
+GIVEN: RB Dye Merchant: Shed Shell; RB Dye Merchant: TM89
+POKEMON: RB Lickitung (38,30): battle Lickitung Lv 24 (Ch2+) [RB_FORD_LICKITUNG]
+  EW Dye-Ford Washer (34,12): gift Rellor Lv 22 (Ch2+) [EW_C02_GIFT_5]
+  EW Ford Painter (49,64): trade Spinda Lv 22 for your Caterpie (Ch2+) [EW_C02_TRADE_2]
+  EW Ferryhand (50,50): gift Buizel Lv 1 (Ch2+) [EW_C02_EGG_2]
+STATIC: RB Dye Merchant (41,30): boss the willow-drop Ariados Ariados Lv 27, 1 bar(s), MEADOW [Bug Bite/Night Shade/Shadow Sneak/Infestation]
+BERRIES: Pecha Berry x2, Lum Berry x2
+DOORS: Saltmere - Promenade & Market [140] (72,26)
+QUEST (61,27) Hound shrine: "Three Loyal, Three Knots" [EL_THREE_KNOTS] ch3, badges >= 1 | A pilgrimage: re-tie the silk knots at the three wayshrines of the Loyal Three, and answer what each shrine asks. | Tie a silk knot at the river shrine at the Dyers' Ford, the shrine in Gossamer Wood, and the Loyal Three shrine in Briarwick. > All three knots are tied. Go back to Mother Aldreth. | reward: Magical Seed x2 +3 ELOWEN
+QUEST (20,18) ER Dye-Master Hollis: "Salt for the Ford" [ER_C02_1] ch2, badges >= 1 | Take Morwen's salt sack to the dyers at the ford. | Take Morwen's salt sack to the dyers at the ford. > Tell Salt-Rake Morwen it was delivered. | reward: $450, Great Ball x3 +1 ELOWEN
+QUEST (44,15) ER Ford Healer (Ch2+): "Bandages and Potions" [ER_C02_4] ch2, badges >= 1 | Bring the ford healer 3 Super Potions. | Bring the ford healer 3 Super Potions. | reward: $450, Great Ball x3 +1 ELOWEN
+QUEST (17,48) ER Ford Dyer (Ch2+): "Bug Dye" [ER_C02_8] ch2, badges >= 1 | Show the dyer a Bug-type Pokémon. | Show the dyer a Bug-type Pokémon. | reward: $450, Great Ball x3 +1 ELOWEN
+
+### 540 Thistledown Lea
+WILD
+  Land: Doduo 24-27 (14%), Sentret 24-27 (14%), Sunkern 24-27 (14%), Bidoof 25-27 (11%), Spearow 24-27 (11%), Hoothoot 24-28 (9%), Kricketot 24-28 (9%), Skwovet 24-28 (9%), Spinarak 24-28 (9%)
+  LandNight: Fidough 24-28 (10%), Gossifleur 24-28 (10%), Hoothoot 24-27 (10%), Kricketot 24-27 (10%), Morelull 24-27 (10%), Patrat 24-27 (10%), Purrloin 24-27 (10%), Skwovet 24-28 (10%), Spinarak 24-28 (10%), Stunky 24-27 (10%)
+  Water: Psyduck 29 (40%), Buizel 29 (25%), Wailmer 29 (20%), Floatzel 29 (10%), Golduck 29 (5%)
+  OldRod: Goldeen 24-27 (60%), Finneon 24-27 (20%), Krabby 24-27 (20%)
+  GoodRod: Goldeen 29 (40%), Basculin 29 (25%), Finneon 29 (15%), Krabby 29 (15%), Wiglett 29 (5%)
+  SuperRod: Seaking 29 (30%), Whiscash 29 (30%), Drednaw 29 (20%), Basculin 29 (10%), Finneon 29 (10%)
+  after Badge 2: Land: Deerling 29-32, Hoppip 29-32
+  after Badge 3: Land: Tauros 34-37, Girafarig 34-37
+  after Badge 4: Land: Bouffalant 38-41; LandNight: Oddish 41-44, Snubbull 41-44; OldRod: Tympole 41-44; GoodRod: Chewtle 41-44, Barboach 41-44
+  after Badge 8: Land: Flabébé 54-57, Mankey 54-57, Pancham 54-57; LandNight: Mankey 54-57, Venonat 54-57, Misdreavus 54-57
+  after Badge 12: Land: Cottonee 70-73, Riolu 70-73; Water: Marill 70-73; OldRod: Poliwag 70-73; GoodRod: Poliwag 70-73; SuperRod: Gyarados 70-73
+TRAINERS
+  (52,38) Trainer(4): Picnicker Edie {HC}: Oddish 22, Budew 22, Smoliv 25
+  (36,32) Trainer(4): Picnicker Bryony {HC}: Flabébé 22, Cottonee 25, Sunkern 25
+  (74,46) Trainer(4): Fisherman Hale {HC}: Magikarp 22, Goldeen (Velmoran) 25, Tympole 25
+  (92,28) Trainer(4): Twins Bel & Bea {HC}: Mankey 24, Pancham 24
+  (112,34) Trainer(4): Youngster Corin {HC}: Sentret 19, Bidoof 22, Doduo 25
+ITEMS: Super Potion (118,27); Fiddle Bow (4,34); Great Ball (70,52)
+HIDDEN: Great Ball (26,59); Rare Bone (86,3)
+POKEMON: EW Shepherd (107,38): gift Sentret Lv 22 (Ch2+) [EW_C02_GIFT_6]
+  EW Herbalist (28,6): gift Shroodle Lv 22 (Ch2+) [EW_C02_GIFT_7]
+  EW Ranger (74,24): gift Yungoos Lv 1 (Ch2+) [EW_C02_EGG_1]
+BERRIES: Cheri Berry x2, Sitrus Berry x2
+DOORS: Brinecut Mine 1F [544] (9,25); Thistledown Manor [546] (66,9)
+QUEST (92,24) ER Thistledown Miner (Ch2+): "The Lost Pickaxe" [ER_C02_2] ch2, badges >= 1 | Find the miner's pickaxe in the Brinecut Mine. | Find the miner's pickaxe in the Brinecut Mine. > Bring it back to Thistledown Miner. | reward: $450, Great Ball x3 +1 ELOWEN
+QUEST (48,35) ER Thistledown Botanist (Ch2+): "A Floating Flower" [ER_C02_5] ch2, badges >= 1 | Show the botanist a Hoppip. | Show the botanist a Hoppip. | reward: $450, Great Ball x3 +1 ELOWEN
+QUEST (101,38) ER Thistledown Child (Ch2+): "The Lost Doll" [ER_C02_7] ch2, badges >= 1 | Find the child's rag doll in the Brinecut Mine. | Find the child's rag doll in the Brinecut Mine. > Bring it back to Thistledown Child. | reward: $450, Great Ball x3 +1 ELOWEN
+
+### 524 Gossamer Wood
+WILD
+  Land: Caterpie 25-27 (13%), Weedle 25-27 (13%), Scatterbug 25-27 (11%), Wurmple 25-27 (10%), Blipbug 25-28 (8%), Sewaddle 26-28 (8%), Hoothoot 26-28 (7%), Spinarak 26-28 (7%), Fidough 26-28 (6%), Kricketot 26-28 (6%), Skwovet 26-28 (6%), Seedot 26-28 (5%)
+  LandNight: Spinarak 25-28 (16%), Skwovet 26-28 (13%), Tarountula 25-27 (13%), Fidough 26-28 (12%), Gossifleur 26-28 (11%), Hoothoot 26-28 (10%), Kricketot 25-27 (10%), Morelull 26-28 (10%), Phantump 27-28 (5%)
+  HeadbuttLow: Burmy 26-28 (30%), Combee 26-28 (24%), Cherubi 26-28 (23%), Squawkabilly 26-28 (23%)
+  HeadbuttHigh: Combee 26-28 (45%), Cherubi 26-28 (18%), Squawkabilly 26-28 (18%), Burmy 26-28 (16%), Pinsir 27-28 (3%)
+  after Badge 3: Land: Surskit 34-37
+  after Badge 4: Land: Bramblin 38-41, Cutiefly 41-44, Petilil 41-44; LandNight: Oddish 41-44; HeadbuttLow: Shelmet 41-44
+  after Badge 8: Land: Grubbin 54-57, Joltik 54-57; LandNight: Venonat 54-57; HeadbuttLow: Karrablast 54-57
+  after Badge 12: Land: Shroomish 70-73, Budew 70-73, Venipede 70-73, Scyther 70-73; LandNight: Foongus 70-73; HeadbuttLow: Pineco 70-73; HeadbuttHigh: Pineco 70-73, Heracross 70-73
+  after Badge 16: Land: Larvesta 82-85
+TRAINERS
+  (35,32) Trainer(4): Twins Mo & Jo {HC}: Karrablast 25, Shelmet 25
+  (26,68) Trainer(4): Bug Catcher Tobin {HC}: Spewpa 22, Spinarak 25, Venonat 28
+  (46,45) Trainer(4): Bug Catcher Reed {HC}: Dottler 22, Grubbin 25
+  (40,16) Trainer(4): Aroma Lady Petra {HC}: Cutiefly 22, Petilil 25, Budew 25
+  (14,52) Trainer(4): Camper Bram {HC}: Nuzleaf 22, Shroomish 25, Sizzlipede 28
+ITEMS: Miracle Seed (78,14); Repel (8,82); Potion (74,50); Ether (33,36)
+HIDDEN: Net Ball x2 (18,12)
+GIVEN: RB Tamsin: Silver Powder; RB Tamsin: Moon Stone; Mega Stone: HERACRONITE: Heracronite
+STONES: Heracronite (80,83) Mega Stone: HERACRONITE
+POKEMON: EW static GIRAFARIG (63,47): battle Girafarig Lv 22 (Ch2+) [EW_C02_STATIC_4]
+STATIC: RB Sun-Loom Volcarona (69,13): boss Sun-Loom Volcarona Volcarona Lv 27, 2 bar(s), SILKWOOD [Fiery Dance/Bug Bite/Double-Edge/Quiver Dance]
+DOORS: Windfall Row [521] (41,109); Briarwick [120] (44,0); Gossamer Deepwood [525] (89,48); Woodward's Hut [526] (70,51); Tessa's Woodland Shrine [529] (12,6)
+PUZZLE BOXES: c02_dia_2
+QUEST (78,86) Sap tree duel: "The Horn and the Pincer" [EL_HORN_AND_PINCER] ch3, badges >= 2 | Two great Bug Pokémon are fighting over the sap tree on the old trail. The trail has been blocked for a week. | Find the sap tree on the old trail in Gossamer Wood and end the fight. | reward: Honey x2 +2 ELOWEN
+QUEST (50,47) Quest: Frost-Dew Cluster: "Frost-Dew Cluster" [PD_SNOM_FROSTLOOM] ch3, badges >= 1 | Rescue a shivering Snom cluster feeding on crystalline frost-dew at the edge of the Glasswood. | Clear fallen glass twigs from the Snom feeding hollow in Gossamer Wood. | reward: Never-Melt Ice, Snom Lv 26 +2 ELOWEN
+QUEST (73,11) Moss-stone: "The Moss Hymn" [EL_OCTAVE_MOSS] ch3, badges >= 1 | A singer of the Octave has been singing to her Eevee for three days. It will not come down from the moss-stone in Gossamer Wood. | Go with Lyra to the moss-stone in Gossamer Wood. > Lyra's Eevee won't come down from the moss-stone. Mother Aldreth says: stop singing at it. > Moss came down a Leafeon. Lyra wants a duel so it knows it can stand on its own. | reward: $800, Big Root +3 ELOWEN
+(7 more page(s) open in later chapters)
+
+### 120 Briarwick
+TRAINERS
+  (33,60) RB Briarwick gate 1 (Ch2+): Rival Reid (v2) {HC}: Luxio 25 [Spark/Thunder Fang/Play Rough/Thunder Wave] | Mudbray 25 [Stomping Tantrum/Bulldoze/Body Slam/Protect] | Floatzel 26 [Aqua Tail/Liquidation/Body Slam/Bulk Up] | Herdier 27 [@Sitrus Berry; Play Rough/Retaliate/Bite/Work Up]
+HIDDEN: X Attack (28,21); Tiny Mushroom (14,38)
+GIVEN: Grandmother knitting: Silk Scarf
+POKEMON: RB Lullaby Singer (37,38): gift Igglybuff Lv 22 (Ch2+) [RB_BRIARWICK_IGGLYBUFF]
+  EW Weaver (32,29): gift Mawile Lv 22 (Ch2+) [EW_C02_GIFT_1]
+  EW Confectioner (20,44): gift Milcery Lv 22 (Ch2+) [EW_C02_GIFT_2]
+  EW Night Watchman (61,15): gift Patrat Lv 22 (Ch2+) [EW_C02_GIFT_3]
+  EW Circus Hand (41,28): gift Cufant Lv 1 (Ch2+) [EW_C02_EGG_3]
+DOORS: Loomhouse Gym - Lobby [130] (36,12); Weavers' Guildhall [123] (17,26); Briarwick Pokémon Center [121] (47,25); Treetop House [124] (60,23); Briarwick Mart [122] (29,43); Loomhouse Gym - The Spindle [133] (58,42); Cutter's House [125] (42,50);  [126] (26,8); Gossamer Wood [524] (35,63)
+QUEST (36,31) Quest: The Moth's Weight: "The Moth's Weight" [CB_TAMSIN_1] ch3, badges >= 1 | Help Warden Tamsin sort her grandmother's heirloom loom patterns without tearing the silk. | Sort the Briarwick heirloom loom ledgers with Tamsin. | reward: Silk Scarf +2 ELOWEN
+QUEST (20,54) ER Briarwick Gardener (Ch2+): "Moles in the Garden" [ER_C02_3] ch2, badges >= 1 | Show the gardener a Ground-type Pokémon. | Show the gardener a Ground-type Pokémon. | reward: $450, Great Ball x3 +1 ELOWEN
+QUEST (63,56) ER Briarwick Dyer: "Salt for Briarwick" [ER_C02_6] ch2, badges >= 1 | Take the trader's salt to the Briarwick weaver. | Take the trader's salt to the Briarwick weaver. > Tell Grey Saltings Trader it was delivered. | reward: $450, Great Ball x3 +1 ELOWEN
+QUEST (9,29) ER Briarwick Pigeon-Fancier (Ch2+): "A Pidove for the Loft" [ER_C02_10] ch2, badges >= 1 | Show the pigeon-fancier a Pidove. | Show the pigeon-fancier a Pidove. | reward: $450, Great Ball x3 +1 ELOWEN
+
+### 130 Loomhouse Gym - Lobby
+ITEMS: Potion (17,7)
+DOORS: Briarwick [120] (9,15); Loomhouse Gym - The Canopy [131] (15,4); Gossamer Wood [524] (10,13)
+
+### 529 Tessa's Woodland Shrine
+TRAINERS
+  (17,8) RB Ilana (Ch2+): Fixer Vex (v1) {HC}: Liepard 27 [Throat Chop/Knock Off/Play Rough/Thunder Wave] | Krokorok 28 [Crunch/Stomping Tantrum/Aqua Tail/Protect] | Ariados 29 [X-Scissor/Poison Jab/Throat Chop/Swords Dance]
+POKEMON: EW static BIBAREL (25,21): battle Bibarel Lv 22 (Ch2+) [EW_C02_STATIC_1]
+DOORS: Loomhouse Gym - Lobby [130] (17,8); Gossamer Wood [524] (17,29)
+
+### 131 Loomhouse Gym - The Canopy
+TRAINERS
+  (17,5) Tamsin: Silkweaver Tamsin {HC}: Masquerain 28 [@Sitrus Berry; Intimidate; Air Cutter/Struggle Bug/Bubble Beam/Quiver Dance] | Araquanid 28 [@Mystic Water; Water Bubble; Liquidation/Bug Bite/Bite/Aqua Ring] | Crustle 29 [@Hard Stone; Sturdy; Rock Slide/X-Scissor/Stealth Rock/Protect] | Ribombee 29 [@Sitrus Berry; Shield Dust; Pollen Puff/Dazzling Gleam/Stun Spore/Calm Mind] | Lokix 29 [@Silver Powder; Swarm; Lunge/Assurance/Low Kick/U-turn] | Leavanny 30 [@Telluric Seed; Chlorophyll; Seed Bomb/X-Scissor/Swords Dance/Protect]
+  (22,6) Trainer(3): Gentleman Bram {HC}: Kakuna 21, Venonat 24, Sewaddle 27
+  (4,24) Trainer(3): Bug Catcher Nell {HC}: Silcoon 23, Sewaddle 23, Spinarak 26
+  (20,17) Trainer(3): Lass Orla {HC}: Cascoon 23, Ledyba 23, Vivillon 26
+GIVEN: Tamsin: TM101
+DOORS: Loomhouse Gym - Lobby [130] (12,34); Loomhouse Gym - Canopy Lofts [132] (20,2)
+
+
+## OFF THE ROAD (this chapter's other maps)
+### 121 Briarwick Pokémon Center
+GIVEN: Gale Post desk: Potion x2
+DOORS: Briarwick [120] (9,15)
+
+### 122 Briarwick Mart
+SHOPS: Mart: Poké Ball, Great Ball, Ultra Ball, Potion, Super Potion, Hyper Potion, Max Potion, Full Restore, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Full Heal, Escape Rope, Repel, Super Repel, Max Repel
+  Mart: Poké Ball, Great Ball, Ultra Ball, Potion, Super Potion, Hyper Potion, Max Potion, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Full Heal, Escape Rope, Repel, Super Repel, Max Repel
+  Mart: Poké Ball, Great Ball, Ultra Ball, Potion, Super Potion, Hyper Potion, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Full Heal, Escape Rope, Repel, Super Repel, Max Repel
+  Mart: Poké Ball, Great Ball, Potion, Super Potion, Hyper Potion, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Escape Rope, Repel, Super Repel
+  Mart: Poké Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Escape Rope, Repel
+  Mart: Poké Ball, Potion
+DOORS: Briarwick [120] (8,12)
+
+### 123 Weavers' Guildhall
+GIVEN: Hett: Big Root
+DOORS: Briarwick [120] (10,14)
+QUEST (8,7) Hett: "The Silkthief" [EL_SILKTHIEF] ch3, badges >= 2, rank 2 | Somebody is stealing finished silk straight off the drying racks at night. Hett has a theory, and it has eight legs. | Find out where Briarwick's silk is going. Hett thinks the Deepwood. > Silk threads lead to the old moth nests in Gossamer Deepwood. > Tell Hett what you found. | reward: $800, (guardian: Silver Powder) +3 ELOWEN
+
+### 124 Treetop House
+DOORS: Briarwick [120] (7,12)
+
+### 125 Cutter's House
+GIVEN: Cutter: HM01
+DOORS: Briarwick [120] (7,12)
+
+### 133 Loomhouse Gym - The Spindle
+ITEMS: Silk Scarf (4,13)
+DOORS: Briarwick [120] (8,15)
+
+### 526 Woodward's Hut
+GIVEN: Woodward: Potion x3
+DOORS: Gossamer Wood [524] (7,12)
+
+### 542 The Brinewife's Rest
+DOORS: The Grey Saltings [541] (8,12)
+
+### 544 Brinecut Mine 1F
+WILD
+  Cave: Mawile 23-27 (18%), Phantump 23-27 (18%), Hoothoot 23-27 (17%), Shuppet 23-27 (17%), Spinarak 23-27 (17%), Woobat 23-26 (13%)
+  RockSmash: Mawile 25-29 (32%), Phantump 25-29 (32%), Woobat 25-29 (31%), Klawf 27-29 (5%)
+  after Badge 2: Cave: Carbink 29-32
+  after Badge 4: Cave: Stonjourner 38-41, Whismur 41-44, Meditite 41-44, Bronzor 41-44
+  after Badge 8: Cave: Varoom 54-57, Roggenrola 54-57; RockSmash: Roggenrola 54-57, Shuckle 54-57
+  after Badge 12: Cave: Zubat 70-73, Timburr 70-73, Nacli 70-73, Diglett 70-73, Drilbur 70-73, Glimmet 70-73; RockSmash: Nacli 70-73
+  after Badge 16: Cave: Machop 82-85
+TRAINERS
+  (30,28) Trainer(4): Hiker Bram {HC}: Geodude 24, Roggenrola 25, Nacli 25
+  (17,6) Trainer(3): Black Belt Taro {HC}: Machop 22, Timburr 25
+  (44,7) Trainer(4): Black Belt Saul {HC}: Machop 22, Crabrawler 25
+ITEMS: Hard Stone (4,6); Escape Rope (37,29); Ether (43,34)
+HIDDEN: Revive (45,13)
+GIVEN: Salt Miner Ebb: TM98
+POKEMON: EW static FURRET (28,11): battle Furret Lv 22 (Ch2+) [EW_C02_STATIC_3]
+DOORS: The Grey Saltings [541] (10,37); Thistledown Lea [540] (42,0); Brinecut Mine B1F [545] (30,6)
+PUZZLE BOXES: c02_seq_3
+
+### 545 Brinecut Mine B1F
+WILD
+  Cave: Phantump 25-28 (16%), Hoothoot 25-28 (15%), Shuppet 25-28 (15%), Skwovet 25-28 (15%), Spinarak 25-28 (15%), Mawile 26-28 (12%), Woobat 25-28 (12%)
+  Water: Barboach 29 (50%), Buizel 29 (25%), Wailmer 29 (25%)
+  after Badge 2: Cave: Nosepass 29-32
+  after Badge 3: Cave: Carkol 34-37
+  after Badge 4: Cave: Whismur 41-44, Meditite 41-44
+  after Badge 8: Cave: Aron 54-57, Onix 54-57, Tinkatink 54-57
+  after Badge 12: Cave: Zubat 70-73, Timburr 70-73, Sableye 70-73, Nacli 70-73, Naclstack 70-73; Water: Wooper 70-73, Quagsire 70-73
+  after Badge 16: Cave: Machop 82-85
+TRAINERS
+  (27,25) Trainer(4): Hiker Gorse {HC}: Aron 22, Nosepass 25
+  (11,6) Trainer(3): Hiker Holt {HC}: Roggenrola 22, Nacli 22, Woobat 25
+ITEMS: Old Amber (32,14); Super Potion (37,26)
+HIDDEN: Nugget (31,17)
+DOORS: Brinecut Mine 1F [544] (7,4)
+
+### 546 Thistledown Manor
+WILD
+  Cave: Shuppet 23-26 (20%), Phantump 23-26 (15%), Hoothoot 23-27 (13%), Kricketot 23-27 (13%), Mawile 23-27 (13%), Skwovet 23-27 (13%), Spinarak 23-27 (13%)
+  after Badge 4: Cave: Drifloon 38-41
+  after Badge 8: Cave: Greavard 54-57, Misdreavus 54-57
+  after Badge 12: Cave: Duskull 70-73, Sinistea 70-73, Gastly 70-73, Litwick 70-73
+  after Badge 16: Cave: Honedge 82-85
+TRAINERS
+  (47,11) Trainer(4): Channeler Mireille {HC}: Gastly 22, Shuppet 22, Sinistea 25
+ITEMS: Cleanse Tag (16,35)
+POKEMON: EW static DELCATTY (27,16): battle Delcatty Lv 22 (Ch2+) [EW_C02_STATIC_2]
+STATIC: Scene 1 (30,11): Gastly Lv 23; Scene 2 (6,20): Misdreavus Lv 23; Scene 3 (6,34): Duskull Lv 23
+DOORS: Thistledown Lea [540] (28,39); Thistledown Manor - Attic [547] (49,23)
+
+### 547 Thistledown Manor - Attic
+ITEMS: Revive (19,5)
+GIVEN: Dame Rosamund: Spell Tag
+POKEMON: Dame Rosamund (17,5): gift Sinistea Lv 14 [EL_SINISTEA]
+STATIC: Greavard (10,11): Greavard Lv 24
+DOORS: Thistledown Manor [546] (4,14)
+
+### 543 Thistledown Manor Fernhole
+WILD
+  Cave: Shuppet 23-26 (20%), Phantump 23-26 (15%), Hoothoot 23-27 (13%), Kricketot 23-27 (13%), Mawile 23-27 (13%), Skwovet 23-27 (13%), Spinarak 23-27 (13%)
+ITEMS: Great Ball (6,6); Exp. Candy S (11,9); Miracle Seed (15,7)
+
+### 539 Thistledown Lea Burrow
+WILD
+  Cave: Doduo 24-27 (14%), Sentret 24-27 (14%), Sunkern 24-27 (14%), Bidoof 25-27 (11%), Spearow 24-27 (11%), Hoothoot 24-28 (9%), Kricketot 24-28 (9%), Skwovet 24-28 (9%), Spinarak 24-28 (9%)
+ITEMS: Great Ball (8,21); Exp. Candy S (14,18); Soft Sand (19,17)
+
+### 538 Grey Saltings Rootway
+WILD
+  Cave: Buneary 23-26 (14%), Crabrawler 23-26 (13%), Squawkabilly 23-26 (13%), Hoothoot 23-26 (11%), Fidough 23-26 (10%), Kricketot 23-26 (10%), Skwovet 23-26 (10%), Spinarak 23-26 (10%), Surskit 23-26 (9%)
+ITEMS: Great Ball (23,6); Exp. Candy S (5,11); Dragon Fang (23,12)
+
+### 516 Gossamer Wood Fernhole
+WILD
+  Cave: Caterpie 25-27 (13%), Weedle 25-27 (13%), Scatterbug 25-27 (11%), Wurmple 25-27 (10%), Blipbug 25-28 (8%), Sewaddle 26-28 (8%), Hoothoot 26-28 (7%), Spinarak 26-28 (7%), Fidough 26-28 (6%), Kricketot 26-28 (6%), Skwovet 26-28 (6%), Seedot 26-28 (5%)
+ITEMS: Great Ball (31,16); Exp. Candy S (25,16); Leaf Stone (13,17)
+STATIC: RB Fernhole Dachsbun (9,14): boss Fernhole Dachsbun Dachsbun Lv 27, 2 bar(s) [Play Rough/Covet/Work Up/Bite]
+
+### 549 Brinecut Mine Hollow
+WILD
+  Cave: Phantump 25-28 (16%), Hoothoot 25-28 (15%), Shuppet 25-28 (15%), Skwovet 25-28 (15%), Spinarak 25-28 (15%), Mawile 26-28 (12%), Woobat 25-28 (12%)
+ITEMS: Great Ball (10,6); Exp. Candy S (23,6); Thunder Stone (6,15)
+
+### 550 Brinecut Mine Grotto
+WILD
+  Cave: Mawile 23-27 (18%), Phantump 23-27 (18%), Hoothoot 23-27 (17%), Shuppet 23-27 (17%), Spinarak 23-27 (17%), Woobat 23-26 (13%)
+ITEMS: Great Ball (22,9); Exp. Candy S (6,10); Magnet (19,12)
+
+### 551 Dyers' Ford Burrow
+WILD
+  Cave: Hoothoot 23-26 (16%), Spinarak 23-26 (16%), Kricketot 23-26 (15%), Sentret 23-26 (11%), Bidoof 23-26 (10%), Ducklett 23-26 (8%), Skiddo 23-26 (8%), Smoliv 23-26 (8%), Surskit 23-26 (8%)
+ITEMS: Great Ball (8,7); Exp. Candy S (30,8); Silver Powder (26,10)
+
+### 553 Thistledown Manor Grotto
+WILD
+  Cave: Shuppet 23-26 (20%), Phantump 23-26 (15%), Hoothoot 23-27 (13%), Kricketot 23-27 (13%), Mawile 23-27 (13%), Skwovet 23-27 (13%), Spinarak 23-27 (13%)
+ITEMS: Great Ball (7,9); Exp. Candy S (21,9); Ice Stone (7,15)
+
+### 537 Thistledown Lea Hollow
+WILD
+  Cave: Doduo 24-27 (14%), Sentret 24-27 (14%), Sunkern 24-27 (14%), Bidoof 25-27 (11%), Spearow 24-27 (11%), Hoothoot 24-28 (9%), Kricketot 24-28 (9%), Skwovet 24-28 (9%), Spinarak 24-28 (9%)
+ITEMS: Great Ball (14,6); Exp. Candy S (4,20); Wise Glasses (24,11)
+
+### 536 Grey Saltings Den
+WILD
+  Cave: Buneary 23-26 (14%), Crabrawler 23-26 (13%), Squawkabilly 23-26 (13%), Hoothoot 23-26 (11%), Fidough 23-26 (10%), Kricketot 23-26 (10%), Skwovet 23-26 (10%), Spinarak 23-26 (10%), Surskit 23-26 (9%)
+ITEMS: Great Ball (18,6); Exp. Candy S (23,8); Weakness Policy (19,11)
+
+### 515 Gossamer Wood Grotto
+WILD
+  Cave: Caterpie 25-27 (13%), Weedle 25-27 (13%), Scatterbug 25-27 (11%), Wurmple 25-27 (10%), Blipbug 25-28 (8%), Sewaddle 26-28 (8%), Hoothoot 26-28 (7%), Spinarak 26-28 (7%), Fidough 26-28 (6%), Kricketot 26-28 (6%), Skwovet 26-28 (6%), Seedot 26-28 (5%)
+ITEMS: Great Ball (7,11); Exp. Candy S (11,9); Silver Powder (21,7)
+STATIC: RB Grotto-King Greedent (26,14): boss Grotto-King Greedent Greedent Lv 27, 2 bar(s) [Body Slam/Bite/Covet/Tackle]
+
+### 554 Brinecut Mine Fernhole
+WILD
+  Cave: Phantump 25-28 (16%), Hoothoot 25-28 (15%), Shuppet 25-28 (15%), Skwovet 25-28 (15%), Spinarak 25-28 (15%), Mawile 26-28 (12%), Woobat 25-28 (12%)
+ITEMS: Great Ball (8,8); Exp. Candy S (25,6); Quick Claw (12,10)
+
+### 535 Brinecut Mine Den
+WILD
+  Cave: Mawile 23-27 (18%), Phantump 23-27 (18%), Hoothoot 23-27 (17%), Shuppet 23-27 (17%), Spinarak 23-27 (17%), Woobat 23-26 (13%)
+ITEMS: Great Ball (5,8); Exp. Candy S (29,11); Ice Stone (13,10)
+
+### 555 Dyers' Ford Den
+WILD
+  Cave: Hoothoot 23-26 (16%), Spinarak 23-26 (16%), Kricketot 23-26 (15%), Sentret 23-26 (11%), Bidoof 23-26 (10%), Ducklett 23-26 (8%), Skiddo 23-26 (8%), Smoliv 23-26 (8%), Surskit 23-26 (8%)
+ITEMS: Great Ball (5,23); Exp. Candy S (13,18); Moon Stone (8,26)
+

@@ -1,0 +1,557 @@
+# CHAPTER 1: Low Tide, Open Road  | badges held 0, level cap 25
+GYM 1: {:index=>1, :type=>:NORMAL, :city=>"Saltmere", :warden=>"Dorian Pell", :trainer_name=>"Dorian", :trainer_type=>:LEADER_DORIAN, :field=>:GRAND_STAGE, :cap=>25, :version=>0, :double=>false}
+CHOICE KEY ch1_tide_stone: [:turned_in, :deal] Ch1: the Tide Stone survey - the Harbour Office or the dockworkers
+
+## AS WALKED
+
+== 109 The Dovetail - Deck (from 110 (7,11) to (15,11))
+  Edda: There's the mainland, kid. Smell that? Kelp, tar, and bad decisions.
+  Edda: First time crossing into Velmora?
+  CHOICE ["Starting the Gym circuit.", "Just seeing the region."] -> picked "Starting the Gym circuit."
+  Edda: Figured. Every ten years the Festival brings fresh boots off my gangplank.
+  Edda: Eighteen Gyms across seven kingdoms. Most folks stop counting around six.
+  Edda: Take one piece of free advice before the bell rings.
+  Edda: Stop by Imelda Larch's field station up on the headland first—get your starter registered.
+  Edda: Town's half-asleep till noon, and the Strand Road's no place to walk empty-handed.
+  Deckhand: Lines out! Ferrow's Landing, starboard side!
+  Edda: Mind the gap, <you>. And don't let the harbor kids talk you out of your lunch.
+  -- step 1 (RB Opening)
+  Harbor Guide: Welcome to Ferrow's Landing!
+
+== 100 Ferrow's Landing (from 109 (9,15) to (34,55))
+OBJECTIVE: Ferrow's Landing: You've arrived. Step off the Dovetail onto Ferrow's pier.
+  Harbor Guide: Heading up to Professor Larch's field station? Follow the east lane up the headland!
+  -- step 2 (RB Pier arrival)
+OBJECTIVE: A first partner: Professor Larch is waiting at the Larch Research Station. Pick your first partner.
+
+== 103 Larch Research Station (from 100 (53,10) to (14,14))
+  Prof. Larch: Ah—there's our ferry arrival! Come in, come in. Mind the wet boots on the kelp samples.
+  Prof. Larch: Imelda Larch. I run the coastal field station here and handle rookie circuit kits.
+  Prof. Larch: Velmora's seven kingdoms haven't hosted a Festival of Champions in ten years.
+  Prof. Larch: Eighteen Wardens, eighteen very different ways of raising Pokémon.
+  Prof. Larch: And right now, the whole coast is waking up early—spring blooms three weeks off schedule.
+  Prof. Larch: Which is a headache for my notebooks, and a wonderful year to walk the road!
+  Prof. Larch: Step up to the table, <you>. Your first partner's waiting.
+  CHOICE ["Generation 1", "Generation 2", "Generation 3", "Generation 4", "Generation 5", "Generation 6", "Generation 7", "Generation 8", "Generation 9"] -> picked "Generation 1"
+  CHOICE ["Grass: Bulbasaur", "Fire: Charmander", "Water: Squirtle", "Back"] -> picked "Grass: Bulbasaur"
+  Wren obtained Bulbasaur!
+  CHOICE ["Yes", "No"] -> picked "No"
+  Prof. Larch: Good eye. Look how steady they are already—that one's going to keep up with you.
+  Prof. Larch: Take these before you bolt out the door: five Poké Balls and a fresh Pokédex.
+  <you> received the Pokédex!
+  You obtained 5 Poké Balls!
+  Prof. Larch: And clip this League Exp. All to your strap—your whole team learns together on Velmora's roads.
+  <you> activated the Exp. All! The whole party shares Exp. Points now!
+  Prof. Larch: Saltmere's Playhouse is your first stop north up the Strand Road—Gym One, Dorian Pell.
+  Prof. Larch: Careful down on the pier before you leave; Reid's been pacing the planks since dawn.
+  Prof. Larch: Try not to let him talk your ear off. Good luck out there, <you>!
+  -- step 3 (RB Professor Larch)
+OBJECTIVE: Ferrow's pier: Reid is down on Ferrow's pier. Go and say hello.
+
+== 100 Ferrow's Landing (from 103 (14,15) to (53,11))
+  Mina: Reid! Look! Fresh belt clip—that's the ferry kid!
+  Reid: Hey! You made it off Edda's boat in one piece. I'm Reid—grown up two streets over.
+  Mina: And I'm Mina. Tell them you're already going to win the Festival, Reid.
+  Reid: Mina, come on—let them breathe first!
+  Mina: You practiced your speech in the mirror for twenty minutes.
+  Reid: That was—look, ignore my sister. I just registered this morning too.
+  Reid: Got my partner Lillipup ready to roll, and I've been itching for a real first match.
+  Reid: What do you say, <you>? One-on-one, right here on the boards before we hit the road?
+  Mina: Go easy on them, Reid! Their shoes aren't even scuffed yet!
+  Reid: Hey, nobody gets better if you pull your punches. Ready? Let's see what you've got!
+  BATTLE RIVAL_REID/Reid/1
+  Reid: Whoa—okay! Did NOT see that coming!
+  Reid: Ha! Nice work, <you>! Lillipup, shake it off—you did great, buddy.
+  Mina: Wait, you lost?! You literally just told Mum you were undefeated!
+  Reid: I WAS undefeated! That was ten minutes ago!
+  Reid: Seriously though—that felt awesome. If you're that sharp on day one, this circuit's gonna be fun.
+  Reid: I'm heading north through the Strand Road toward Saltmere—gonna catch a couple more partners on the way.
+  Mina: Bring me back a Playhouse ticket stub! And don't forget to eat real food!
+  Reid: Yeah, yeah, boss. See you in Saltmere, <you>—don't fall behind!
+  -- step 4 (RB Pier steps 3)
+OBJECTIVE: The Ferrymen's Mile: Head north out of Ferrow's Landing onto the Ferrymen's Mile.
+
+== 520 The Ferrymen's Mile (from 100 (35,-1) to (18,109))
+  Reid: Hey, <you>! Beat you to—oh. Hey, Tessa! Didn't know you were running the circuit this year!
+  Tessa: I'm not "running" anything, Reid. I'm walking north.
+  Tessa: And one of your bright-eyed Ferrow rookies left a bruised Wingull in the ditch ten minutes ago.
+  Reid: Hey, that wasn't me! I heal my wilds if I knock 'em out!
+  Tessa: Didn't say it was you. Said it's what happens when everyone treats the road like a scoreboard.
+  Tessa: You're the ferry kid. <you>, right?
+  Tessa: If you're going to fight your way to Saltmere, carry spare potions and watch where you step.
+  Reid: Come on, Tessa, loosen up a little! We're finally on the circuit together—
+  Tessa: We're heading to the same town. That's not "together."
+  Tessa: Saltmere's tide is acting weird past Marram Down anyway. Try not to get washed off the rocks.
+  Reid: ...Okay, yeah. Still prickly.
+  Reid: She's alright once you get past the glare, promise. Come on—race you to Saltmere!
+  -- step 5 (RB Road check 6)
+OBJECTIVE: Saltmere: Follow the coast west over Lacecliff Walk and Marram Down to Saltmere's harbour.
+
+== 527 Lacecliff Walk (from 520 (-1,73) to (139,23))
+  BATTLE wild PIKIPEK
+  BATTLE wild HOPPIP
+  BATTLE wild HOPPIP
+  * road room R1 The Four Lanterns: at its start 60,27, playing the proof's route
+  * gym R1 lantern 0: map=527 pos=58,26
+  * gym R1 lantern 1: map=527 pos=59,26
+  Every lantern burns bright! The road gate slides open!
+  * gym R1 lantern 2: map=527 pos=61,26
+  * road room R1 The Four Lanterns solved: map=527 pos=61,26
+
+== 528 Marram Down (from 527 (-1,21) to (109,33))
+  * road room R2 The Salt Crate: at its start 98,34, playing the proof's route
+  Every plate locks down! The road gate slides open!
+  * gym R2: 10 keys, map=528 pos=98,30
+  * road room R2 The Salt Crate solved: map=528 pos=98,30
+
+== 140 Saltmere - Promenade & Market (from 528 (-1,38) to (87,44))
+
+== 146 Saltmere - Harbour & Breakwater (from 140 (61,71) to (47,1))
+  Orin: Good afternoon. You walk quietly—I barely heard your boots on the cobbles.
+  Orin: Forgive the damp coat. Low swells have been tossing reef Pokémon up onto the stones all week.
+  Orin: Orin Vey. Ecological Directorate—and, this year, patron of Crownhaven's Festival.
+  Orin: You've got a fresh circuit badge clip. Heading for Dorian's Playhouse?
+  CHOICE ["Yes, challenging Gym 1.", "What's wrong with the tide?"] -> picked "Yes, challenging Gym 1."
+  Orin: Good. Dorian puts on a show, yes, but he teaches rookies to read a room.
+  Orin: More trainers ought to learn that before they reach the high roads.
+  Orin: I have a meeting with the harbour clerk before dusk, so I'll leave you to the sea breeze.
+  Orin: Mind the wet stone, <you>. I hope I see your name on the Crownhaven bracket come autumn.
+  -- step 6 (RB Orin on the harbour)
+OBJECTIVE: Trouble on the breakwater: A crowd is squaring off on Saltmere's breakwater. Go and see.
+  Foreman Hask: Tell your fancy foundation to read a harbour chart! That grotto's been our nursery forty years!
+  Surveyor Orlo: We have a signed Directorate ecological survey permit—we're only logging baseline stone resonance!
+  Foreman Hask: Last time clerks "logged" our rocks, half the reef went quiet for a season!
+  Dorian: Easy, gentlemen! Save the roaring for my matinee—my ticket holders actually pay for drama!
+  Dorian: Hask, lower the boat-hook. Orlo, put that clipboard away before the gulls eat it.
+  Foreman Hask: Dorian, stay out of it—this ain't stage business!
+  Dorian: Everything on Saltmere's quay is my business, Hask. Half my balcony seats belong to your crew.
+  Dorian: And half my town lives off that tide. If the water's pulling wrong, shouting on wet rock fixes nothing.
+  Dorian: Ah—fresh blood! Just who I needed: an impartial circuit trainer with zero harbour grudges!
+  Dorian: The tide's dropping out of the sea-cave mouth right now.
+  Dorian: Go down, see what's stirring up the reef, and bring me back the truth.
+  Dorian: If you settle my docks, I'll raise the Playhouse curtain for your Gym match myself!
+  Foreman Hask: Hmph. Kid steps into our cave, kid meets the crew. Fair warning.
+  -- step 7 (RB Standoff E 1)
+
+== 149 Saltmere Tidal Sea-Cave 1F (from 146 (54,60) to (18,29))
+OBJECTIVE: The sea-cave: The tide is out. Go down into Saltmere's tidal sea-cave.
+  Told Dorian fair and square—outsiders don't poke around our nursery unchallenged!
+  BATTLE SAILOR/Hask/0
+  Whole grotto's been humming since the swell dropped. Let's see if you can handle reef water!
+  BATTLE FISHERMAN/Tolly/0
+  Hold it! Directorate survey clearance required past this shelf—step back or prove your rank!
+  BATTLE SCIENTIST/Orlo/0
+  Scientist Orlo: ...Flatline. Zero active output. Wait—the log stamps say this conduit went dormant forty years ago!
+  Foreman Hask: Course it's quiet! My grandfather watched the glow fade when I was in short trousers.
+  Scientist Orlo: Impossible! Our Directorate models say coastal biomes collapse once a Plate relay dies—
+  Foreman Hask: Open your eyes, clipboard! Look at the pools!
+  Foreman Hask: Kelp's thick, Krabby are fat, reef's thriving without a lick of ancient magic!
+  Scientist Orlo: Still... the dormant frequency etching is intact.
+  Scientist Orlo: It maps straight up the coast to Ebbmouth's Splash Plate.
+  Scientist Orlo: Hand this slate to the Harbour Office and I'll sign over their dockmaster key.
+  Foreman Hask: Don't do it, kid. Hand that reading to Crownhaven's clerks and they'll dredge our cove by summer.
+  Foreman Hask: Bury that survey reading and cut a quiet deal with us instead.
+  Foreman Hask: You'll have every dockhand in Saltmere packing the Playhouse to cheer your Gym match!
+  CHOICE ["Hand the survey to the Harbour Office.", "Cut a quiet deal with the dockworkers."] -> picked "Hand the survey to the Harbour Office."
+  Scientist Orlo: Sensible choice. The Directorate appreciates lawful reporting. Here—the Harbour Office spare key.
+  You obtained a Harbour Office Key!
+  Foreman Hask: ...Should've known better than to trust a shiny badge clip.
+  Foreman Hask: Don't expect the docks to clap when you step on Dorian's stage, kid.
+  -- step 8 (RB Tide Stone)
+OBJECTIVE: Gym 1: the Pell Playhouse: Dorian Pell's Playhouse is open in Saltmere's Old Town. Earn your first badge.
+
+== 146 Saltmere - Harbour & Breakwater (from 149 (17,30) to (53,61))
+
+== 140 Saltmere - Promenade & Market (from 146 (47,0) to (61,70))
+
+== 147 Saltmere - Old Town (from 140 (14,71) to (45,1))
+
+== 150 Pell Playhouse - Foyer (from 147 (27,32) to (12,13))
+
+== 154 Pell Playhouse - The Grand Stage (from 150 (12,6) to (12,28))
+  FIELD NOTES: GRAND STAGE - the audience reacts. Sound moves and dances earn applause, and applause lifts the next move. Nothing on this stage is real, which is the point.
+  A challenger in the aisle! The show starts NOW!
+  BATTLE JUGGLER/Florian/0
+  Every great entrance needs a rival. Tonight, that's me.
+  BATTLE BEAUTY/Rosalind/0
+  You haul on the rope. The house curtain flies out, the footlights come up - and there he is.
+  Dorian: Enter, stage left, our brave challenger! To thunderous applause!
+  Dorian: Your first Warden. Your first field. Your first audience. I envy you, darling. You only get one of each.
+  Dorian: On my stage the house loves a show. Sing, dance, dazzle them, and they'll carry you. Bore them, and they'll let you fall.
+  Dorian: Shall we give them something to remember?
+  Dorian: A sparse house. Intimate. Every seat a front-row seat. We'll make them remember us anyway.
+  BATTLE LEADER_DORIAN/Dorian/0
+  Dorian: ...They're standing. Look at them. They're on their FEET.
+  Dorian: Bravo! BRAVO! Oh, I'm crying, don't look, it's the footlights.
+  You received the FOOTLIGHT BADGE.
+  The level cap is now Lv. 30.
+  -- step 9 (Dorian)
+  You obtained TM10 Work Up!
+OBJECTIVE: The Weavers' Road: Saltmere's north gate is open to you. Take the Weavers' Road north over the Grey Saltings.
+  Dorian: Work Up. Every great performance begins before the curtain rises. Warm up well — the second act only gets louder.
+  Dorian: That badge is the Accord's word that Pokémon up to level thirty will heed you. Briarwick's will let you cut the dead wood, when you've earned it. They have a man 
+  Dorian: Now off you go, darling. The north gate's open to you, and the Weavers' Road won't walk itself.
+
+== 150 Pell Playhouse - Foyer (from 154 (12,29) to (12,6))
+
+== 147 Saltmere - Old Town (from 150 (12,14) to (27,33))
+
+== 140 Saltmere - Promenade & Market (from 147 (41,0) to (10,70))
+
+== 541 The Grey Saltings (from 140 (43,-1) to (30,109))
+  Tessa: Badge One already. Faster than I figured.
+  Tessa: Heard you handed the cave survey straight to the Harbour Office.
+  Tessa: Neat and lawful. Hope that shiny key's worth the glare you got from the docks.
+  Tessa: Weavers' Road hits harder than the Strand—Bug-types in the reeds and worse past the ford.
+  Tessa: Want a real road check before you march into Briarwick, or are you saving your potions?
+  CHOICE ["Test me. Let's battle!", "Not right now."] -> picked "Test me. Let's battle!"
+  Tessa: Alright. Don't blink.
+  BATTLE RIVAL_TESSA/Tessa/1
+  Tessa: ...Fine. You can stay on the road.
+  Tessa: You don't panic when your lead takes a hit. Keep that habit—you're gonna need it.
+
+## AREAS (first visited this chapter)
+### 109 The Dovetail - Deck
+HIDDEN: Potion (27,12)
+DOORS: The Dovetail - Cabin [110] (15,10); Ferrow's Landing [100] (9,15)
+QUEST (24,13) Woman with crate: "Two Unlisted" [EL_STOWAWAYS] ch0,  | On the last ferry, a passenger's crate squeaks. Twice. In harmony. She would be grateful if nobody mentioned it to customs. | Find the woman with the crate in Ferrow's Landing, once you have a Pokemon of your own. > Her crate came open at the customs gate. Two mice are loose somewhere warm in the Quarantine Customs Hall. > Bring the mice back to the woman with the crate, by the Ferro | reward: Oran Berry x2 +2 ELOWEN
+QUEST (12,9) Wattrel nest: "Master of Nothing" [EL_MASTER_OF_NOTHING] ch1, switch(103) | The Dockmaster wants to close the Dovetail's ledger properly. Something is still aboard. | Search the laid-up Dovetail for whatever is still living aboard. > Tell the Dockmaster what you found. | reward: Potion x2 +2 ELOWEN
+
+### 100 Ferrow's Landing
+WILD
+  Water: Wiglett 19 (22%), Drednaw 19 (21%), Finneon 19 (21%), Krabby 19 (21%), Wailmer 19 (15%)
+  OldRod: Finneon 10-15 (50%), Krabby 11-15 (30%), Wiglett 10-15 (20%)
+  GoodRod: Krabby 19 (30%), Finneon 19 (28%), Wailmer 19 (27%), Wiglett 19 (15%)
+  SuperRod: Kingler 19 (20%), Lumineon 19 (20%), Drednaw 19 (15%), Finneon 19 (14%), Krabby 19 (13%), Wiglett 19 (13%), Mantine 19 (5%)
+  after Badge 2: OldRod: Luvdisc 29-32
+  after Badge 4: GoodRod: Chewtle 41-44, Clauncher 41-44
+  after Badge 8: OldRod: Chinchou 54-57; GoodRod: Skrelp 54-57
+  after Badge 12: Water: Tentacool 70-73, Wingull 70-73, Pelipper 70-73, Tentacruel 70-73; OldRod: Tentacool 70-73, Horsea 70-73; GoodRod: Arrokuda 70-73, Staryu 70-73; SuperRod: Barraskewda 70-73, Staryu 70-73, Gyarados 70-73
+  after Badge 16: Water: Finizen 82-85; GoodRod: Shellder 82-85
+TRAINERS
+  (33,47) RB Pier steps 1 (Ch1+): Rival Reid (v1) {HC}: Lillipup 5 [Leer/Tackle]
+HIDDEN: Oran Berry (37,43); Pearl (52,46)
+GIVEN: Odo: Old Rod; Girl with Wingull: Sharp Beak; Lamplighter: Charcoal; RB Harbor Master: Mystic Water
+POKEMON: EW Ferry Porter (17,10): gift Dunsparce Lv 7 (Ch1+) [EW_C01_GIFT_4]; EW Dockside Busker (45,9): trade Glameow Lv 7 for your Illumise (Ch1+) [EW_C01_TRADE_1]
+DOORS: Ferrow's Landing Pokémon Center [101] (24,14); Tidewater Inn [104] (11,30); Ferrow's Landing Mart [102] (46,28); Larch Research Station [103] (53,11); Quarantine Customs Hall [108] (22,44); Dockmaster's House [107] (44,43); 111_accord_proving_ring [111] (56,37); Ferrow Lighthouse 1F [105] (5,40); Hallow Strait [900] (35,56); Temple-Arena of the Blessing - Altar Stage [491] (30,58); The Dovetail - Deck [109] (34,45)
+QUEST (39,44) Wenna Hale: "The Tart Thief" [EL_TART_THIEF] ch1, switch(103) | Someone keeps stealing Wenna Hale's bramble tarts. Brother Teasel's note on the lantern: "The thief is hungry, not wicked." | Wenna's tarts keep vanishing. Watch the stall. > A Nickit with jam on its whiskers! Follow it round Ferrow's Landing. > The crumbs lead up into Tidewatch Station's loft. > Tell Wenna what happened to her tarts. | reward: $200, Oran Berry x3 +2 ELOWEN
+QUEST (39,44) Wenna Hale: "The Scarecrow Walks" [EL_SCARECROW] ch1, switch(103) or (switch(195) and var(150) >= 3) | Coll Hale's scarecrow keeps moving to a different field. Coll did not build a scarecrow. | Look at the 'scarecrow' in the Hale orchard on Windfall Row. Don't let it see you looking. > It hates the rain. Ask Wenna in Ferrow's Landing for her Squirt Bottle. > Water the scarecrow. | reward: (spooked: $300), (spared: Miracle Seed) +2 ELOWEN
+QUEST (52,31) ER Postmistress Orla (Ch1+): "A Letter for Old Town" [ER_C01_2] ch1, badges >= 0 | Take Orla's letter to Bess in Saltmere's Old Town. | Take Orla's letter to Bess in Saltmere's Old Town. > Tell Postmistress Orla it was delivered. | reward: $300, Great Ball x3 +1 ELOWEN
+QUEST (38,46) Brother Teasel: "The First Lesson" [EL_FIRST_LESSON] ch1, switch(103) or (switch(195) and var(150) >= 3) | Do one kind thing in Ferrow's Landing that nobody asked you to do. Then go back to Brother Teasel. | Do one kind thing nobody asks of you. Don't tell Brother Teasel what it was. > You did something. Go back to the wayshrine. | reward: Oran Berry x2 +2 ELOWEN
+QUEST (38,46) Brother Teasel: "The Orchard Sings" [EL_GLASS_FOAL] ch2, badges >= 1 && (switch(105) or switch(195)) | Since your badge, folk on the orchard lane hear chiming at night, like hooves on glass. | Go into the Glassed Orchard and follow the chiming. > Follow the glass hoofprints deeper into the Orchard. > The hoofprints end at the oldest glassed tree. | reward: Moon Stone +3 ELOWEN
+(14 more page(s) open in later chapters)
+
+### 103 Larch Research Station
+GIVEN: RB Professor Larch: Poké Ball x5
+DOORS: Ferrow's Landing [100] (14,15)
+QUEST (18,10) RB Professor Larch: "Form 7-B" [ZE_FORM_7B] ch1, switch(103) | CALL FOR PROPOSALS #0001: DISPOSAL OF UNCLAIMED LIVESTOCK, CRATE 7-B. BOUNTY: $500. | Read Crate 7-B's paperwork at the customs kiosk. > Form 7-C (adoption) needs three stamps: Tidewatch Station, the Dockmaster, and the customs duty officer. > The Charcadet in Crate 7-B is freezing. Take it up to the lighthouse lamp. Hesper keeps it there until | reward: (disposed: $500), (adopted: Potion) +2 ZENITH
+
+### 520 The Ferrymen's Mile
+WILD
+  Land: Skwovet 3-5 (21%), Lechonk 3-5 (16%), Lillipup 3-5 (16%), Pikipek 4-6 (13%), Wooloo 4-6 (13%), Yungoos 3-5 (9%), Hoothoot 3-6 (6%), Spinarak 3-6 (6%)
+  LandNight: Hoothoot 3-5 (21%), Skwovet 3-5 (21%), Nickit 3-5 (16%), Lillipup 3-5 (15%), Tarountula 3-5 (15%), Rattata 3-5 (8%), Spinarak 3-5 (4%)
+  after Badge 2: Land: Farfetch'd 29-32, Audino 29-32
+  after Badge 4: Land: Stufful 38-41; LandNight: Murkrow 41-44
+  after Badge 8: Land: Teddiursa 54-57, Swablu 54-57; LandNight: Zorua 54-57
+  after Badge 12: Land: Rookidee 70-73, Fletchling 70-73, Hawlucha 70-73, Togepi 70-73
+  after Badge 16: Land: Munchlax 82-85
+TRAINERS
+  (26,66) Trainer(4): Youngster Pim {HC}: Scatterbug 4, Bidoof 5
+  (29,46) Trainer(4): Lass Dory {HC}: Fletchling 5
+  (36,22) Trainer(4): Youngster Pip {HC}: Lillipup 4, Skwovet 5
+  (25,34) Trainer(4): Lass Wren {HC}: Pikipek 4, Fletchling 5
+ITEMS: Potion (10,99); Poké Ball (50,12); Potion (8,50); Revive (10,97)
+HIDDEN: Potion (12,59); Big Pearl (8,98)
+GIVEN: RB Shepherd: Silk Scarf; RB Shepherd: Oran Berry x3
+POKEMON: RB Ferryman's Daughter (30,54): gift Panpour Lv 10 (Ch1+) [RB_FERRY_PANPOUR]
+BERRIES: Oran Berry x4, Pecha Berry x2, Cheri Berry x2
+DOORS: Ferrow's Landing [100] (15,108)
+QUEST (46,16) ER Ferryman Bryn (Ch1+): "The Lost Lantern" [ER_C01_3] ch1, badges >= 0 | Find Bryn's ferry lantern in the Saltmere sea-cave. | Find Bryn's ferry lantern in the Saltmere sea-cave. > Bring it back to Ferryman Bryn. | reward: $300, Great Ball x3 +1 ELOWEN
+QUEST (47,102) ER Ferry Medic (Ch1+): "Stocking the Ferry" [ER_C01_5] ch1, badges >= 0 | Bring the ferry medic 3 Potions. | Bring the ferry medic 3 Potions. | reward: $300, Great Ball x3 +1 ELOWEN
+QUEST (38,8) ER Fisher Tam (Ch1+): "A Hook in the Cave" [ER_C01_8] ch1, badges >= 0 | Find Tam's lucky hook in the Saltmere sea-cave. | Find Tam's lucky hook in the Saltmere sea-cave. > Bring it back to Fisher Tam. | reward: $300, Great Ball x3 +1 ELOWEN
+
+### 527 Lacecliff Walk
+WILD
+  Land: Pikipek 7-10 (15%), Buneary 7-10 (12%), Skwovet 7-10 (12%), Fidough 7-10 (10%), Hoothoot 7-10 (10%), Kricketot 7-10 (10%), Spinarak 7-10 (10%), Squawkabilly 8-10 (9%), Krabby 7-10 (7%), Hoppip 7-10 (5%)
+  LandNight: Hoothoot 7-10 (20%), Skwovet 7-10 (15%), Spinarak 7-10 (15%), Fidough 7-10 (10%), Krabby 7-10 (10%), Kricketot 7-10 (10%), Meowth 7-10 (10%), Volbeat 7-10 (10%)
+  OldRod: Wiglett 9-12 (40%), Finneon 9-12 (30%), Krabby 9-12 (30%)
+  GoodRod: Finneon 19 (28%), Wailmer 19 (27%), Wiglett 19 (25%), Krabby 19 (20%)
+  after Badge 1: Land: Spearow 24-27
+  after Badge 2: Land: Pyukumuku 29-32
+  after Badge 4: Land: Relicanth 38-41, Cutiefly 41-44, Minccino 41-44, Binacle 41-44, Wimpod 41-44
+  after Badge 8: LandNight: Noibat 54-57; OldRod: Corphish 54-57; GoodRod: Corphish 54-57
+  after Badge 12: Land: Wingull 70-73, Shellos 70-73, Skarmory 70-73; LandNight: Wingull 70-73; GoodRod: Staryu 70-73
+  after Badge 16: GoodRod: Shellder 82-85
+TRAINERS
+  (93,46) Trainer(4): Fisherman Bryn {HC}: Magikarp 7, Finneon 8, Wingull 8
+  (38,45) Trainer(4): Picnicker Moll {HC}: Bunnelby 9, Sandygast 10
+  (30,9) Trainer(4): Hiker Dunstan {HC}: Rolycoly 10, Nacli 11
+ITEMS: Potion (121,41); Poké Ball (12,6); Super Potion (97,48); Ether (68,33); Pearl (26,44); Big Pearl (26,46); Super Potion (30,44)
+HIDDEN: Pearl (44,10); Nugget (126,8); Shell Bell (73,46)
+GIVEN: RB Waxed crate: Black Glasses
+POKEMON: EW static BEEDRILL (119,29): battle Beedrill Lv 7 (Ch1+) [EW_C01_STATIC_3]
+BERRIES: Sitrus Berry x2
+QUEST (28,45) Dobbs the shell-gatherer: "The Tide-Pool Feud" [EL_TIDE_POOL_FEUD] ch2, badges >= 1 | A Crabrawler and a Clobbopus have been fighting over one rock for three days. The shell-gatherers can't reach the pools. | Settle the feud at the big tide-pool below Lacecliff Walk. | reward: Super Potion x2 +2 ELOWEN
+QUEST (100,37) ER Lacecliff Birdwatcher (Ch1+): "Cliffside Chorus" [ER_C01_6] ch1, badges >= 0 | Show the birdwatcher a Kricketot. | Show the birdwatcher a Kricketot. | reward: $300, Great Ball x3 +1 ELOWEN
+QUEST (29,50) ER Cliff Ranger (Ch1+): "Ranger Supplies" [ER_C01_10] ch1, badges >= 0 | Bring the cliff ranger 4 Great Balls. | Bring the cliff ranger 4 Great Balls. | reward: $300, Super Potion x3 +1 ELOWEN
+
+### 528 Marram Down
+WILD
+  Land: Gossifleur 9-12 (16%), Hoothoot 9-12 (12%), Smoliv 9-12 (12%), Spinarak 9-12 (12%), Skwovet 9-12 (11%), Lillipup 9-12 (10%), Meowth 9-12 (10%), Kricketot 9-12 (9%), Fidough 9-12 (8%)
+  LandNight: Spinarak 9-12 (20%), Volbeat 9-12 (16%), Hoothoot 9-12 (13%), Illumise 9-12 (11%), Kricketot 9-12 (11%), Skwovet 9-12 (8%), Fidough 9-12 (7%), Gossifleur 9-12 (7%), Lillipup 9-12 (7%)
+  after Badge 1: Land: Buneary 24-27
+  after Badge 2: Land: Rolycoly 29-32, Cacnea 29-32
+  after Badge 3: Land: Maractus 34-37
+  after Badge 4: Land: Tropius 38-41, Dwebble 41-44; LandNight: Dwebble 41-44
+  after Badge 8: Land: Tandemaus 54-57, Nymble 54-57, Helioptile 54-57; LandNight: Nymble 54-57, Tandemaus 54-57
+  after Badge 12: Land: Wingull 70-73, Nacli 70-73, Bunnelby 70-73; LandNight: Nacli 70-73
+TRAINERS
+  (73,41) Trainer(4): Juggler Hounds {HC}: Lillipup 11, Yamper 12
+  (91,24) Trainer(4): Bird Keeper Lark {HC}: Pikipek 10, Rookidee 11
+  (10,40) Trainer(4): Pokémon Ranger Sedge {HC}: Dwebble 12, Nacli 12, Wooloo 13
+ITEMS: Sandcastle Shell (8,64); Great Ball (101,18); Repel (24,24); Escape Rope (36,15)
+HIDDEN: Soft Sand (51,64); Stardust (70,4)
+GIVEN: The Prompter's Box: Normal Gem
+POKEMON: EW static ARIADOS (79,35): battle Ariados Lv 7 (Ch1+) [EW_C01_STATIC_2]
+BERRIES: Leppa Berry x2
+QUEST (44,63) Sand-sculptor: "The Crown in the Sand" [EL_SAND_CROWN] ch2, badges >= 1 | Someone walks out from Saltmere and kicks down the sand Crown on Marram Down every night. Every morning it's back, taller. The sculptor didn't rebuild it. | Watch the sand Crown on Marram Down after dark. > Tell the sand-sculptor what has been rebuilding her Crown. | reward: TM54, (centrepiece: Stardust) +3 ELOWEN
+QUEST (15,61) ER Marram Shepherd (Ch1+): "The Shepherd's Lunch" [ER_C01_7] ch1, badges >= 0 | Take the shepherd's lunch to her brother on Windfall Row. | Take the shepherd's lunch to her brother on Windfall Row. > Tell Marram Shepherd it was delivered. | reward: $300, Great Ball x3 +1 ELOWEN
+QUEST (105,32) ER Herb Gatherer (Ch1+): "Poison in the Patch" [ER_C01_9] ch1, badges >= 0 | Show the herb gatherer a Poison-type Pokémon. | Show the herb gatherer a Poison-type Pokémon. | reward: $300, Great Ball x3 +1 ELOWEN
+
+### 140 Saltmere - Promenade & Market
+WILD
+  Water: Drednaw 19 (27%), Finneon 19 (27%), Krabby 19 (26%), Wailmer 19 (20%)
+  OldRod: Finneon 15-19 (50%), Krabby 15-19 (25%), Wiglett 15-19 (25%)
+  GoodRod: Finneon 19 (25%), Krabby 19 (25%), Wailmer 19 (25%), Wiglett 19 (25%)
+  SuperRod: Basculin 19 (25%), Finneon 19 (25%), Krabby 19 (25%), Lanturn 19 (25%)
+  after Badge 1: OldRod: Clamperl 24-27
+  after Badge 4: GoodRod: Dhelmise 38-41, Clamperl 41-44
+  after Badge 8: GoodRod: Carvanha 54-57, Chinchou 54-57, Bruxish 54-57
+  after Badge 12: Water: Tentacool 70-73, Wingull 70-73, Pelipper 70-73; OldRod: Tentacool 70-73, Horsea 70-73; GoodRod: Horsea 70-73, Frillish 70-73; SuperRod: Seadra 70-73
+  after Badge 16: GoodRod: Shellder 82-85; SuperRod: Shellder 82-85; OldRod: Finizen 82-85
+HIDDEN: Lemonade (31,39)
+GIVEN: RB Saltmere Baker: Amulet Coin
+POKEMON: EW Net-Mender (15,53): gift Bidoof Lv 7 (Ch1+) [EW_C01_GIFT_1]
+  EW Market Grocer (79,46): trade Lechonk Lv 7 for your Spinarak (Ch1+) [EW_C01_TRADE_2]
+  EW Coin-Counter (71,21): gift Meowth Lv 1 (Ch1+) [EW_C01_EGG_2]
+DOORS: Lantern Theatre [145] (34,24); 148_trial_interiors [148] (25,24); Saltmere Pokémon Center [141] (54,24); Saltmere Mart [142] (60,24); Saltwife's House [144] (23,49); Saltmere - Old Town [147] (9,71); Saltmere - Harbour & Breakwater [146] (56,71)
+QUEST (30,38) Caramel Seller: "The Borrowed Lanterns" [EL_LANTERNS] ch2, switch(103) or (switch(195) and var(150) >= 3) | The theatre district keeps 'borrowing' the Lantern House's lanterns as props. Five are missing before the Night of Floating. | Find the five borrowed lanterns around Saltmere. > Take the lanterns back to Sister Hollin. | reward: Silk Scarf, (left_one: $400) +3 ELOWEN
+QUEST (30,38) Caramel Seller: "The Sound of Saltmere" [EL_SOUND_OF_SALTMERE] ch2, badges >= 12 | A koan: find the sound Saltmere makes when nobody is performing. | Find three true silences in Saltmere. Stand still in each and listen. > Take the three silences to the very end of the breakwater. | reward:  +3 ELOWEN
+QUEST (45,36) Quest: Two Seats on the Breakwater: "Two Seats on the Breakwater" [CB_JUNO_KESTREL_1] ch2, badges >= 0 && var(102) < 10 | Juno and Tessa can't agree who Saltmere's harbour lanterns are for. Neither of them is going to let it go. | Sit with Juno and Tessa on the Saltmere breakwater. | reward: Exp. Candy M x2 +2 ELOWEN
+QUEST (43,37) Quest: The Velvet Rag: "The Velvet Rag" [PD_MIMIKYU_CURTAIN] ch2, badges >= 0 | Help a lonely Thistledown Mimikyu mend a velvet theatre-cloak out of Dorian's scrap curtain. | Carry scrap velvet from Saltmere Playhouse to patch the Mimikyu's disguise. | reward: Spell Tag +2 ELOWEN
+QUEST (42,36) Vesper (Saltmere): "The Eevee Octave" [CR_OCTAVE] ch2,  | Vesper asked you to look in on the eight singers of the Octave as your road takes you through the kingdoms. | Look in on the Octave's singers as you travel: Lyra (Briarwick), Aria (Ebbmouth), Cadence (Lumen City), Sona (Duneholt), Noct (Mirefen), Forte (Cindervault), Lento (the Mirror Mere). Carol never leaves Crownhaven. > All eight singers have had your help. Vesper | reward: Eevium Z, Eevee Lv 70 +5 CROWNHAVEN
+QUEST (26,37) ER Market Fishmonger (Ch1+): "Fresh from the Market" [ER_C01_12] ch1, badges >= 0 | Take the fishmonger's order to the harbour cook. | Take the fishmonger's order to the harbour cook. > Tell Market Fishmonger it was delivered. | reward: $300, Great Ball x3 +1 ELOWEN
+(3 more page(s) open in later chapters)
+
+### 146 Saltmere - Harbour & Breakwater
+HIDDEN: Stardust (23,61)
+POKEMON: EW Harbour Forecaster (75,6): gift Castform Lv 7 (Ch1+) [EW_C01_GIFT_3]; EW Harbour Kennel Hand (78,6): gift Lillipup Lv 1 (Ch1+) [EW_C01_EGG_1]
+STATIC: RB Nickit Final (28,62): Nickit Lv 18
+DOORS: Saltmere Harbour Office [143] (55,21); Saltmere - Promenade & Market [140] (42,0); Saltmere Tidal Sea-Cave 1F [149] (53,60); Ebbmouth [160] (48,9)
+QUEST (32,8) ER Harbour Kid (Ch1+): "Sparks on the Breakwater" [ER_C01_1] ch1, badges >= 0 | Show the harbour kid a Shinx. | Show the harbour kid a Shinx. | reward: $300, Great Ball x3 +1 ELOWEN
+
+### 149 Saltmere Tidal Sea-Cave 1F
+WILD
+  Cave: Krabby 12-16 (32%), Wiglett 12-16 (27%), Woobat 12-16 (26%), Spinarak 12-16 (15%)
+  Water: Finneon 14-16 (60%), Remoraid 14-16 (40%)
+  OldRod: Krabby 13-15 (60%), Finneon 13-15 (40%)
+TRAINERS
+  (20,25) RB Trainer(3) Sailor Hask: Sailor Hask {HC}: Krabby 14, Buizel 15
+  (22,17) RB Trainer(5) Fisherman Tolly: Fisherman Tolly {HC}: Finneon 15, Remoraid 15, Wiglett 16
+  (16,11) RB Trainer(2) Scientist Orlo: Scientist Orlo {HC}: Voltorb 16, Woobat 17
+ITEMS: Pearl (23,15)
+HIDDEN: Fresh Water (13,6)
+GIVEN: RB Tide Stone: Harbour Office Key
+DOORS: Saltmere - Harbour & Breakwater [146] (17,30); Saltmere Sea-Cave - Deep Pool [155] (6,13)
+(3 more page(s) open in later chapters)
+
+### 147 Saltmere - Old Town
+POKEMON: EW Lamplighter (54,20): gift Buneary Lv 7 (Ch1+) [EW_C01_GIFT_2]; EW Baker (51,43): gift Fidough Lv 7 (Ch1+) [EW_C01_GIFT_5]
+DOORS: Pell Playhouse - Foyer [150] (27,33); Saltmere - Promenade & Market [140] (40,0)
+QUEST (18,49) ER Old Town Ghost-Hunter (Ch1+): "Who Haunts Old Town?" [ER_C01_11] ch1, badges >= 0 | Show the ghost-hunter a Shuppet. | Show the ghost-hunter a Shuppet. | reward: $300, Great Ball x3 +1 ELOWEN
+
+### 150 Pell Playhouse - Foyer
+DOORS: Saltmere - Old Town [147] (12,14); Pell Playhouse - The Grand Stage [154] (12,5)
+
+### 154 Pell Playhouse - The Grand Stage
+TRAINERS
+  (12,7) Dorian: Pageant Master Dorian {HC}: Smeargle 22 [@Sitrus Berry; Own Tempo; Fake Out/Pay Day/Encore/Parting Shot] | Chatot 23 [@Sitrus Berry; Tangled Feet; Chatter/Round/Encore/Roost] | Zorua (Hisuian) 23 [@Sitrus Berry; Illusion; Shadow Ball/Swift/Shadow Sneak/Snarl] | Ditto 23 [@Quick Powder; Imposter; Transform] | Kecleon 24 [@Sitrus Berry; Protean; Sucker Punch/Shadow Sneak/Drain Punch/Fake Out] | Meloetta 25 [@Sitrus Berry; Serene Grace; Relic Song/Hyper Voice/Psyshock/Dazzling Gleam]
+  (11,25) Trainer(2): Juggler Florian {HC}: Minccino 17, Spinda 18
+  (13,20) Trainer(2): Beauty Rosalind {HC}: Skitty 18, Floette 19
+  (1,18) Trainer(3): Juggler Ambrose {HC}: Aipom 19, Herdier 20
+GIVEN: Dorian: TM10
+DOORS: Pell Playhouse - Foyer [150] (12,29); Pell Playhouse - Revolving Stage [151] (2,10)
+
+### 541 The Grey Saltings
+WILD
+  Land: Buneary 23-26 (14%), Crabrawler 23-26 (13%), Squawkabilly 23-26 (13%), Hoothoot 23-26 (11%), Fidough 23-26 (10%), Kricketot 23-26 (10%), Skwovet 23-26 (10%), Spinarak 23-26 (10%), Surskit 23-26 (9%)
+  LandNight: Tarountula 23-26 (18%), Hoothoot 23-26 (14%), Spinarak 23-26 (14%), Volbeat 23-26 (14%), Fidough 23-26 (8%), Gossifleur 23-26 (8%), Illumise 23-26 (8%), Kricketot 23-26 (8%), Skwovet 23-26 (8%)
+  Water: Wailmer 29 (22%), Buizel 29 (21%), Drednaw 29 (21%), Psyduck 29 (21%), Mantyke 29 (15%)
+  OldRod: Remoraid 23-27 (50%), Finneon 23-27 (35%), Krabby 23-27 (15%)
+  GoodRod: Krabby 29 (30%), Remoraid 29 (25%), Finneon 29 (23%), Basculin 29 (22%)
+  SuperRod: Kingler 29 (25%), Octillery 29 (25%), Qwilfish 29 (25%), Dragalge 29 (15%), Lanturn 29 (10%)
+  RockSmash: Phantump 25-29 (34%), Klawf 25-29 (33%), Mawile 25-29 (33%)
+  after Badge 2: Land: Krabby 29-32, Ducklett 29-32
+  after Badge 3: Land: Veluza 34-37, Pyukumuku 34-37
+  after Badge 4: Land: Wimpod 38-41, Minccino 41-44, Dwebble 41-44; LandNight: Minccino 41-44, Dwebble 41-44; RockSmash: Dwebble 41-44, Binacle 41-44
+  after Badge 8: Land: Tandemaus 54-57, Nymble 54-57; LandNight: Tandemaus 54-57; GoodRod: Corphish 54-57, Skrelp 54-57
+  after Badge 12: Land: Nacli 70-73, Bunnelby 70-73, Mareanie 70-73; LandNight: Nacli 70-73; Water: Tentacool 70-73, Wingull 70-73, Shellos 70-73, Gastrodon 70-73; RockSmash: Nacli 70-73
+TRAINERS
+  (28,58) Trainer(4): Sailor Morrow {HC}: Finneon 23, Remoraid 23, Crabrawler 23
+  (38,72) Trainer(4): Tuber Pip {HC}: Surskit 22, Minccino 23
+  (36,34) Trainer(4): Camper Ned {HC}: Bunnelby 22, Nacli 23
+  (33,105) RB Tessa (check) (Ch1+): Rival Tessa (v1) {HC}: Flaaffy 26 [Thunderbolt/Volt Switch/Dazzling Gleam/Thunder Wave] | Swadloon 27 [Lunge/Seed Bomb/Facade/Synthesis] | Herdier 28 [@Oran Berry; Strength/Retaliate/Play Rough/Thunder Wave]
+ITEMS: Big Pearl (3,85); Potion (10,34); Great Ball (60,12)
+HIDDEN: Big Pearl (16,22); Stardust (5,82); Nugget (52,6); Pearl (14,100)
+GIVEN: Ring Boss: King's Rock; RB Salt-Pan Warden: TM18; RB Wreckers' cache: Nugget; RB Wreckers' cache: Rare Candy; RB Wreckers' cache: Heart Scale
+POKEMON: RB Zangoose (35,55): battle Zangoose Lv 18 (Ch1+) [RB_SALTINGS_ZANGOOSE]
+STATIC: Ring Boss (45,101): Crabrawler Lv 24; Ring Boss (45,101): Crabrawler Lv 23; RB Salt-Pan Warden (28,60): Drifloon 25 + Grimer 27 (double)
+DOORS: Brinecut Mine 1F [544] (52,35); The Brinewife's Rest [542] (12,58)
+(14 more page(s) open in later chapters)
+
+
+## OFF THE ROAD (this chapter's other maps)
+### 101 Ferrow's Landing Pokémon Center
+DOORS: Ferrow's Landing [100] (9,15)
+
+### 102 Ferrow's Landing Mart
+SHOPS: Mart: Poké Ball, Great Ball, Ultra Ball, Potion, Super Potion, Hyper Potion, Max Potion, Full Restore, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Full Heal, Escape Rope, Repel, Super Repel, Max Repel
+  Mart: Poké Ball, Great Ball, Ultra Ball, Potion, Super Potion, Hyper Potion, Max Potion, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Full Heal, Escape Rope, Repel, Super Repel, Max Repel
+  Mart: Poké Ball, Great Ball, Ultra Ball, Potion, Super Potion, Hyper Potion, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Full Heal, Escape Rope, Repel, Super Repel, Max Repel
+  Mart: Poké Ball, Great Ball, Potion, Super Potion, Hyper Potion, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Escape Rope, Repel, Super Repel
+  Mart: Poké Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Escape Rope, Repel
+  Mart: Poké Ball, Potion
+DOORS: Ferrow's Landing [100] (8,12)
+
+### 104 Tidewater Inn
+DOORS: Ferrow's Landing [100] (10,14)
+
+### 105 Ferrow Lighthouse 1F
+DOORS: Ferrow's Landing [100] (7,12); Ferrow Lighthouse Lamp Room [106] (11,6)
+
+### 106 Ferrow Lighthouse Lamp Room
+DOORS: Ferrow Lighthouse 1F [105] (4,9)
+
+### 107 Dockmaster's House
+DOORS: Ferrow's Landing [100] (8,12)
+
+### 108 Quarantine Customs Hall
+DOORS: Ferrow's Landing [100] (12,15)
+QUEST (7,6) Grant Kiosk P-3NNY: "Field Survey: Coastal" [ZE_FIELD_SURVEY] ch2, switch(103) or (switch(195) and var(150) >= 3) | CALL FOR PROPOSALS #0002: RECORD BATTLES ON THREE (3) DIFFERENT FIELDS. DATA IS THE CURRENCY OF THE FUTURE. SO IS CURRENCY. | Battle on three different fields (your Field Notes count them), then report to any P-3NNY kiosk. | reward: Exp. Candy S x3 +2 ZENITH
+
+### 141 Saltmere Pokémon Center
+DOORS: Saltmere - Promenade & Market [140] (11,17)
+
+### 142 Saltmere Mart
+SHOPS: Mart: Poké Ball, Great Ball, Ultra Ball, Potion, Super Potion, Hyper Potion, Max Potion, Full Restore, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Full Heal, Escape Rope, Repel, Super Repel, Max Repel
+  Mart: Poké Ball, Great Ball, Ultra Ball, Potion, Super Potion, Hyper Potion, Max Potion, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Full Heal, Escape Rope, Repel, Super Repel, Max Repel
+  Mart: Poké Ball, Great Ball, Ultra Ball, Potion, Super Potion, Hyper Potion, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Full Heal, Escape Rope, Repel, Super Repel, Max Repel
+  Mart: Poké Ball, Great Ball, Potion, Super Potion, Hyper Potion, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Escape Rope, Repel, Super Repel
+  Mart: Poké Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Escape Rope, Repel
+  Mart: Poké Ball, Potion
+DOORS: Saltmere - Promenade & Market [140] (4,8)
+
+### 143 Saltmere Harbour Office
+DOORS: Saltmere - Harbour & Breakwater [146] (11,13)
+
+### 144 Saltwife's House
+DOORS: Saltmere - Promenade & Market [140] (9,12)
+
+### 145 Lantern Theatre
+DOORS: Saltmere - Promenade & Market [140] (18,24)
+(1 more page(s) open in later chapters)
+
+### 521 Windfall Row
+WILD
+  Land: Pidove 5-7 (19%), Smoliv 5-8 (13%), Gossifleur 5-7 (11%), Hoothoot 5-7 (11%), Skwovet 5-7 (11%), Spinarak 5-7 (11%), Kricketot 5-7 (10%), Fidough 5-7 (9%), Pidgey 5-7 (5%)
+  LandNight: Hoothoot 5-7 (15%), Meowth 5-8 (15%), Spinarak 5-7 (15%), Skwovet 5-7 (12%), Fidough 5-7 (11%), Gossifleur 5-7 (11%), Kricketot 5-7 (11%), Poochyena 5-7 (10%)
+  HeadbuttLow: Combee 5-8 (30%), Squawkabilly 5-8 (23%), Hoothoot 5-8 (22%), Burmy 5-8 (20%), Cherubi 5-8 (5%)
+  HeadbuttHigh: Combee 5-8 (30%), Burmy 5-8 (25%), Cherubi 5-8 (25%), Squawkabilly 6-8 (20%)
+  after Badge 1: Land: Applin 24-27, Skiddo 24-27
+  after Badge 2: Land: Hoppip 29-32
+  after Badge 3: Land: Cacnea 34-37, Pawmi 34-37
+  after Badge 4: Land: Fomantis 38-41; LandNight: Oddish 41-44
+  after Badge 8: Land: Nidoran♀ 54-57, Nidoran♂ 54-57, Zigzagoon 54-57; LandNight: Nidoran♀ 54-57, Nidoran♂ 54-57, Nymble 54-57; HeadbuttLow: Aipom 54-57; HeadbuttHigh: Aipom 54-57, Shuckle 54-57
+  after Badge 12: Land: Bounsweet 70-73, Eevee 70-73, Scyther 70-73; HeadbuttLow: Pineco 70-73; HeadbuttHigh: Pineco 70-73
+TRAINERS
+  (46,30) Trainer(4): Bug Catcher Wim {HC}: Wurmple 6, Spinarak 6, Combee 7
+  (76,44) Trainer(4): Picnicker Ada {HC}: Oddish 6, Budew 7
+  (22,18) Trainer(3): Camper Joss {HC}: Zigzagoon 6, Shinx 7
+  (84,36) Trainer(4): Bug Catcher Dell {HC}: Weedle 6, Caterpie 6, Metapod 7
+  (104,40) Trainer(4): Picnicker Mae {HC}: Fidough 7, Smoliv 7
+  (58,57) RB Juno: Flower Girl Juno (v5) {HC}: Petilil 8 [Absorb/Stun Spore] | Bounsweet 9 [Rapid Spin/Play Nice/Splash]
+ITEMS: Poké Ball (14,36); Potion (114,46); Miracle Seed (91,62)
+HIDDEN: Oran Berry (80,20)
+GIVEN: RB Juno: Super Potion x2
+POKEMON: EW static KRICKETUNE (9,57): battle Kricketune Lv 7 (Ch1+) [EW_C01_STATIC_1]
+STATIC: RB Orchard Heracross (41,24): boss the orchard bruiser Heracross Lv 10, 1 bar(s), MEADOW [Arm Thrust/Fury Attack/Leer/Endure]
+BERRIES: Pecha Berry x2, Oran Berry x2
+DOORS: Gossamer Wood [524] (0,10); The Glassed Orchard [522] (61,23); Hale Farmhouse [523] (50,44)
+PUZZLE BOXES: c01_dia_2
+QUEST (60,35) Quest: Orchard Troop: "Orchard Troop" [PD_MANKEY_ORCHARD] ch1, badges >= 8 | Calm a furious wild Mankey troop agitated by a Meridian Lattice hum along Hale's Bramble. | Share calm berries with the Mankey troop on Windfall Row. | reward: Pecha Berry x5, Mankey Lv 14 +2 ELOWEN
+QUEST (36,40) ER Potter Hesk (Ch1+): "Clay Underfoot" [ER_C01_4] ch1, badges >= 0 | Show the potter a Ground-type Pokémon. | Show the potter a Ground-type Pokémon. | reward: $300, Great Ball x3 +1 ELOWEN
+(11 more page(s) open in later chapters)
+
+### 522 The Glassed Orchard
+STATIC: Wild Carbink (38,6): Carbink Lv 20
+DOORS: Windfall Row [521] (0,37)
+(1 more page(s) open in later chapters)
+
+### 523 Hale Farmhouse
+DOORS: Windfall Row [521] (10,13)
+(2 more page(s) open in later chapters)
+
+### 155 Saltmere Sea-Cave - Deep Pool
+WILD
+  Cave: Krabby 19-22 (37%), Wiglett 19-22 (32%), Woobat 19-22 (31%)
+  Water: Remoraid 20-22 (50%), Finneon 20-22 (30%), Krabby 20-22 (20%)
+ITEMS: Scope Lens (4,21); Rare Candy (23,21)
+STATIC: Deep Pool Boss Spot (Kingler) (14,14): Kingler Lv 25
+  Deep Pool Boss Spot (Kingler) (14,14): boss the Old Claw Kingler Lv 25, 2 bar(s), CAVE [Crabhammer/Metal Claw/Mud Shot/Harden] CATCHABLE
+DOORS: Saltmere Tidal Sea-Cave 1F [149] (14,3)
+PUZZLE BOXES: c01_tog_1
+
+### 519 Windfall Row Burrow
+WILD
+  Cave: Pidove 5-7 (19%), Smoliv 5-8 (13%), Gossifleur 5-7 (11%), Hoothoot 5-7 (11%), Skwovet 5-7 (11%), Spinarak 5-7 (11%), Kricketot 5-7 (10%), Fidough 5-7 (9%), Pidgey 5-7 (5%)
+ITEMS: Great Ball (15,7); Super Potion (4,15); Mystic Water (21,11)
+STATIC: RB Velmoran Kricketune (19,12): boss Velmoran Kricketune Kricketune (Velmoran) Lv 14, 2 bar(s) [Struggle Bug/Sing/Metal Sound/Growl]
+
+### 532 Marram Down Rootway
+WILD
+  Cave: Gossifleur 9-12 (16%), Hoothoot 9-12 (12%), Smoliv 9-12 (12%), Spinarak 9-12 (12%), Skwovet 9-12 (11%), Lillipup 9-12 (10%), Meowth 9-12 (10%), Kricketot 9-12 (9%), Fidough 9-12 (8%)
+ITEMS: Great Ball (20,10); Super Potion (5,11); Ice Stone (10,10)
+STATIC: RB Hearth-Root Fidough (12,11): boss Hearth-Root Fidough Fidough Lv 14, 2 bar(s) [Covet/Bite/Tackle/Lick]
+
+### 533 Lacecliff Walk Rootway
+WILD
+  Cave: Pikipek 7-10 (15%), Buneary 7-10 (12%), Skwovet 7-10 (12%), Fidough 7-10 (10%), Hoothoot 7-10 (10%), Kricketot 7-10 (10%), Spinarak 7-10 (10%), Squawkabilly 8-10 (9%), Krabby 7-10 (7%), Hoppip 7-10 (5%)
+ITEMS: Great Ball (5,10); Super Potion (10,11); Dragon Fang (13,8)
+STATIC: RB Cliff-Crest Squawkabilly (9,18): boss Cliff-Crest Squawkabilly Squawkabilly Lv 14, 2 bar(s) [Quick Attack/Peck/Aerial Ace/Torment]
+
+### 518 Ferrymen's Mile Grotto
+WILD
+  Cave: Skwovet 3-5 (21%), Lechonk 3-5 (16%), Lillipup 3-5 (16%), Pikipek 4-6 (13%), Wooloo 4-6 (13%), Yungoos 3-5 (9%), Hoothoot 3-6 (6%), Spinarak 3-6 (6%)
+ITEMS: Great Ball (30,8); Super Potion (8,11); Moon Stone (13,10)
+
+### 156 Saltmere Tidal Sea-Cave Fernhole
+WILD
+  Cave: Krabby 12-16 (32%), Wiglett 12-16 (27%), Woobat 12-16 (26%), Spinarak 12-16 (15%)
+ITEMS: Great Ball (13,14); Super Potion (17,12); Fire Stone (21,9)
+
+### 157 Saltmere Sea-Cave Fernhole
+WILD
+  Cave: Krabby 19-22 (37%), Wiglett 19-22 (32%), Woobat 19-22 (31%)
+ITEMS: Great Ball (12,6); Super Potion (19,8); Muscle Band (22,11)
+
+### 517 Windfall Row Hollow
+WILD
+  Cave: Pidove 5-7 (19%), Smoliv 5-8 (13%), Gossifleur 5-7 (11%), Hoothoot 5-7 (11%), Skwovet 5-7 (11%), Spinarak 5-7 (11%), Kricketot 5-7 (10%), Fidough 5-7 (9%), Pidgey 5-7 (5%)
+ITEMS: Great Ball (24,8); Super Potion (25,15); Dragon Fang (19,9)
+STATIC: RB Hoard-Lord Skwovet (12,9): boss Hoard-Lord Skwovet Skwovet Lv 14, 2 bar(s) [Tackle/Bite/Stuff Cheeks/Tail Whip]
+
+### 534 Marram Down Hollow
+WILD
+  Cave: Gossifleur 9-12 (16%), Hoothoot 9-12 (12%), Smoliv 9-12 (12%), Spinarak 9-12 (12%), Skwovet 9-12 (11%), Lillipup 9-12 (10%), Meowth 9-12 (10%), Kricketot 9-12 (9%), Fidough 9-12 (8%)
+ITEMS: Great Ball (22,6); Super Potion (6,10); Fire Stone (16,8)
+

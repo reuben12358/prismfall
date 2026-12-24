@@ -42,13 +42,13 @@ combined base + overlay table at every badge count). **Test:** `tools/harness/ru
 
 | Tier | Opens with | Levels | Weight | What goes in |
 |---|---|---|---|---|
-| 1 | Badge 1 (Dorian) | 13–16 | 3–5 | a rarer local and a "visitor" from the next kingdom over |
-| 2 | Badge 2 (Tamsin) | 17–20 | 3–4 | the same, one step stronger; Eevee returns to the hedgerows |
-| 3 | Badge 3 (Marisol) | 21–24 | 2–4 | something fierce (Hawlucha, Scyther, Absol) |
-| 4 | Badge 4 (Rook, end of Act I) | 25–28 | 2–3 | one rare line (a strong evolver such as Scyther, Skarmory, Riolu), plus one rare local; pseudo-legends wait for Badge 8 (R7) |
+| 1 | Badge 1 (Dorian) | 24–27 | 3–5 | a rarer local and a "visitor" from the next kingdom over |
+| 2 | Badge 2 (Tamsin) | 29–32 | 3–4 | the same, one step stronger; Eevee returns to the hedgerows |
+| 3 | Badge 3 (Marisol) | 34–37 | 2–4 | something fierce (Hawlucha, Scyther, Absol) |
+| 4 | Badge 4 (Rook, end of Act I) | 38–41 | 2–3 | one rare line (a strong evolver such as Scyther, Skarmory, Riolu), plus one rare local; pseudo-legends wait for Badge 8 (R7) |
 
 **Level rule:** tier *b* = [cap(*b*) − 6, cap(*b*) − 3], where cap(*b*) is the level cap while holding *b* badges
-(19, 23, 27, 31...). So a tier is always worth meeting at the level you are now, on a road you walked at level 5.
+(30, 35, 40, 44... since 2026-12-14; tiers 1 to 4 were still on the old 19, 23, 27, 31 until 2026-12-24). So a tier is always worth meeting at the level you are now, on a road you walked at level 5.
 
 **Only revisits.** A map gets tier *b* only if it is first reached with fewer than *b* badges (maps.json `segment`, which
 Rev 14 made authoritative; the Deepwood and Cocoonfall count from 2 because Cut needs 2 badges now).
