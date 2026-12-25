@@ -528,6 +528,16 @@ for _n in ('02', '05', '08', '11', '14', '17'):
 # three Ditto (Lv 77). Version 84: 98 (Hard 99, Casual 97).
 SUB.setdefault(910, {}).setdefault('Distortion Reflection', []).append(
     ('TrainerBattle.start(:REFLECTION, "???")', 'TrainerBattle.start(:REFLECTION, "???", 84)'))
+# The four Tapu monoliths on the Shardfall Isles (905, post-game) started a plain wild battle and kept their own switches,
+# so a Tapu could be fought (and caught) there with no bars, and then again as the Registry's boss in section 4.5 or on
+# its card: two of each. Now the monolith is the same event Pokemon (Trials 006: its bars, one catch, one record).
+for _n, _sp, _sw in (('Koko', 'TAPUKOKO', 671), ('Lele', 'TAPULELE', 672), ('Bulu', 'TAPUBULU', 673), ('Fini', 'TAPUFINI', 674)):
+    SUB.setdefault(905, {}).setdefault('Tapu %s Monolith' % _n, []).extend([
+        ('WildBattle.start(:%s, 92)' % _sp, 'pf_tapu = Prismfall::EventMons.battle(:PG_%s)' % _sp),
+        ('if [1, 4].include?($game_variables[1])', 'if [:caught, :joined, :won].include?(pf_tapu)'),
+        # (in brackets: Koko's own "all four" line starts with the same words, and || binds looser than &&)
+        ('if $game_switches[%d]' % _sw, 'if ($game_switches[%d] || [:caught, :joined].include?((Prismfall::EventMons.status(:PG_%s) rescue nil)))' % (_sw, _sp)),
+    ])
 for _m, _evs in LEVELS.items():
     for _name, _pairs in _evs.items(): SUB.setdefault(_m, {}).setdefault(_name, []).extend(_pairs)
 
