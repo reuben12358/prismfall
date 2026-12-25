@@ -11817,8 +11817,8 @@ Deliver eight invitations to the Night of Masques. One recipient doesn't exist. 
   - > Deliver the envelopes round the Basilica Close.
     - [quest step: last]
     - *Five envelopes land cleanly in the hands of smiling Wardens and envoys. Envelope Six is addressed to 'The Keeper of the Eighteenth Plate'. There isn't one. There's an empty marble plinth, and a very old habit.*
-    - *Envelope Seven bears a faded silver name: 'MORWEN VANE'. Warden Ysolde stops dead beside the colonnade when she sees it in your hand.*
-    - **Ysolde** _(sad)_: ...They still print one for her every year, out of habit. She taught me everything I know. Leave it by the Basilica candles. She'd laugh at the gold ink.
+    - *Envelope Seven bears a faded silver name: 'ALTHEA GREAVES'. Warden Ysolde stops dead beside the colonnade when she sees it in your hand.*
+    - **Ysolde** _(sad)_: ...They still print one for her every year, out of habit. She kept Gravenmoor's lantern for forty winters before she passed me the wick. Leave it by the Basilica candles. She'd laugh at the gold ink.
     - *Only Envelope Eight remains: heavy wax seal, and your own name, spelled right for once.*
     - **Basilica Steward** _(happy)_: All eight accounted for — and we'll see you beneath the lanterns tonight. Take these two Rare Candies with the Basilica's thanks.
     - [quest complete]
@@ -11827,7 +11827,7 @@ Deliver eight invitations to the Night of Masques. One recipient doesn't exist. 
 
 **Scene `after`** (event: `pf_quest_run(:CR_MASQUE_INVITES, :after)`)
 
-- **Basilica Steward** _(happy)_: The candle beside Morwen's unopened card burned clear till morning.
+- **Basilica Steward** _(happy)_: The candle beside Althea's unopened card burned clear till morning.
 
 #### The Treasurer's Other Ledger (`CR_HOLLIS_LEDGER`)
 
@@ -12479,7 +12479,7 @@ Ysolde: "The Glass is mending. Slowly. Things are getting through while it does.
 
 - [script]
 - **Ysolde** _(neutral)_: Walk softly, \PN. My Chandelure's violet flame keeps leaning east — the Glass is mending slowly, and stray things from beyond the sky are slipping through the hairline seams while it knits.
-- **Ysolde** _(sad)_: Morwen used to say a fresh scar itches before it heals. If we leave these rifts open, frightened Ultra Beasts will tear right back into the kingdoms. Will you help me close all eleven?
+- **Ysolde** _(sad)_: Althea used to say a fresh scar itches before it heals. If we leave these rifts open, frightened Ultra Beasts will tear right back into the kingdoms. Will you help me close all eleven?
 - [quest accepted]
 - [continue: resolve]
 
@@ -12509,7 +12509,7 @@ Ysolde: "The Glass is mending. Slowly. Things are getting through while it does.
     - *It withdraws into the rift — regroup and challenge again whenever you're ready.*
     - [script]
 - **Ysolde** _(happy)_: All eleven seams are sealed clean, and the Cathedral lantern finally burns straight upward again.
-- **Ysolde** _(happy)_: Take these Beast Balls and candies, \PN. The Glass holds steady tonight — and Morwen would have smiled to see how gently you mended it.
+- **Ysolde** _(happy)_: Take these Beast Balls and candies, \PN. The Glass holds steady tonight — and Althea would have smiled to see how gently you mended it.
 - [quest complete]
 
 **Scene `after`** (event: `pf_quest_run(:PG_UBS, :after)`)

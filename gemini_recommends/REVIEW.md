@@ -5004,3 +5004,10 @@ anywhere, once the Hollow's last scene has played). New saves never get the note
   the team; and the **Egg Run's** egg-hunters are the same Mandate Sergeant. If you name me a class and a team idea for either, I'll build it.
 - **Names for your list:** two Haldens now (Tribune Halden of the Legion in The Trial of Truth, and Dye-Master Halden at the Dyers' Ford); "Salt-Rake Morwen" still gives a
   Chapter 2 errand; Gentleman Aldous on Candle Down waits for "the Meridian stagecoach"; the "Travelling Octave" singers. The last three wait on Reuben's answer about the banned words.
+
+**Four of your built maps had lost their quest-givers (found while merging `b4b6b884`).** `Map106`, `Map180`, `Map240` and `Map561` as pushed were missing every event the Trial
+overlay adds (`design/TRIAL_EVENTS.yaml`): ten talk keys (the Crucible's Legate, both Adequate Swords people, the Excellent smith, the Fizzbolt machine, Asta, the Egg Ledge,
+the rattling parcel, two Octave singers, the lamp-keeper on 106). Seven quests could not be started: Seven Bouts, Adequate Swords, Too Loud for the Choir, The Brazier Writ,
+The Machine Wants Compliments, The Humming Lamp, The Egg Thief of Gullcry. The specs are fine; a plain `python3 -I build.py --no-preview 106 180 240 561` here puts all ten
+back, so something in the build you ran skipped the overlay for those four (the other ten maps you rebuilt match their specs byte for byte). I've committed the rebuilt four.
+`tools/check_build_sync.sh` and `content_by_chapter.py --check` both catch this before a push.

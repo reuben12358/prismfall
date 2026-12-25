@@ -175,7 +175,7 @@
 | Buizel | Water | 330 | event | Ferryhand, The Dyers' Ford (egg, Lv 1; quest None) |  |  |
 | Caterpie | Bug | 195 | wild | Gossamer Wood (grass, 13%, Lv 25-27) |  |  |
 | Chingling | Psychic | 285 | event | The Gossamer Wood Dials, Gossamer Wood (gift, Lv 22; quest None) |  |  |
-| Clamperl | Water | 345 | wild | Saltmere - Promenade & Market (Old Rod, 3%, Lv 24-27, after Badge 1) |  |  |
+| Clamperl | Water | 345 | wild | Saltmere (Old Rod, 3%, Lv 24-27, after Badge 1) |  |  |
 | Clobbopus | Fighting | 310 | event | The big tide-pool below Lacecliff Walk (after Dorian's badge) (battle, Lv 25; quest EL_TIDE_POOL_FEUD) |  |  |
 | Crabrawler | Fighting | 338 | wild | The Grey Saltings (grass, 13%, Lv 23-26) |  |  |
 | Cufant | Steel | 330 | event | Circus Hand, Briarwick (egg, Lv 1; quest None) |  |  |
@@ -278,7 +278,7 @@
 | Pyukumuku | Water | 410 | wild | Lacecliff Walk (grass, 3%, Lv 29-32, after Badge 2) |  |  |
 | Rolycoly | Rock | 240 | wild | Marram Down (grass, 3%, Lv 29-32, after Badge 2) |  |  |
 | Sealeo | Ice/Water | 410 | wild | Frostwick (Old Rod, 50%, Lv 27-32) |  |  |
-| Seel | Water | 325 | wild | Gullcry Caves 1F (cave, 10%, Lv 28-32) |  |  |
+| Seel | Water | 325 | wild | Gullcry Caves (cave, 10%, Lv 28-32) |  |  |
 | Skitty | Normal | 260 | wild | Frostflat Causeway (grass, 8%, Lv 27-30) |  |  |
 | Spheal | Ice/Water | 290 | wild | Frostflat Causeway (grass, 10%, Lv 27-30) |  |  |
 | Stantler | Normal | 465 | wild | Frostwick Pass (grass, 6%, Lv 30-32) |  |  |
@@ -401,7 +401,7 @@
 | Clauncher | Water | 330 | wild | Ferrow's Landing (Good Rod, 4%, Lv 38-41, after Badge 4) |  | hits |
 | Claydol (Velmoran) | Rock/Ghost | 500 | event | The Meridian Mainline (battle, Lv 37; quest None) |  |  |
 | Cutiefly | Bug/Fairy | 304 | wild | Lacecliff Walk (grass, 4%, Lv 38-41, after Badge 4) |  |  |
-| Dhelmise | Ghost/Grass | 517 | wild | Saltmere - Promenade & Market (Good Rod, 2%, Lv 38-41, after Badge 4) |  | hits |
+| Dhelmise | Ghost/Grass | 517 | wild | Saltmere (Good Rod, 2%, Lv 38-41, after Badge 4) |  | hits |
 | Drampa | Normal/Dragon | 485 | wild | Gullcry Cliffs (grass, 2%, Lv 38-41, after Badge 4) |  |  |
 | Drifloon (Velmoran) | Electric/Flying | 348 | wild | The Brass Dunes (grass, 8%, Lv 36-40) |  | immune |
 | Drowzee | Psychic | 328 | event | Sunbleach Flats, dozing in the temple court (battle, Lv 38; quest None) |  |  |
@@ -579,8 +579,8 @@
 | Altaria | Dragon/Flying | 490 | wild | Prism Falls (grass, 8%, Lv 54-58) |  | hits |
 | Aron | Steel/Rock | 330 | wild | Static Tunnels Depths (cave, 4%, Lv 53-56, after Badge 8) |  |  |
 | Boldore | Rock | 390 | wild | The Rootdeep (cave, 12%, Lv 52-56) |  |  |
-| Bruxish | Water/Psychic | 475 | wild | Saltmere - Promenade & Market (Good Rod, 3%, Lv 53-56, after Badge 8) |  |  |
-| Carvanha | Water/Dark | 305 | wild | Saltmere - Promenade & Market (Good Rod, 4%, Lv 53-56, after Badge 8) |  |  |
+| Bruxish | Water/Psychic | 475 | wild | Saltmere (Good Rod, 3%, Lv 53-56, after Badge 8) |  |  |
+| Carvanha | Water/Dark | 305 | wild | Saltmere (Good Rod, 4%, Lv 53-56, after Badge 8) |  |  |
 | Charjabug | Bug/Electric | 400 | wild | Cocoonfall Hollow (grass, 2%, Lv 53-56, after Badge 8) |  | hits |
 | Chinchou | Water/Electric | 330 | wild | Ferrow's Landing (Old Rod, 5%, Lv 53-56, after Badge 8) |  |  |
 | Comfey | Fairy | 485 | wild | Lantern Isle (grass, 5%, Lv 53-56, after Badge 8) |  |  |
@@ -786,7 +786,7 @@
 | Fletchling | Normal/Flying | 278 | wild | The Ferrymen's Mile (grass, 4%, Lv 68-71, after Badge 12) |  |  |
 | Foongus | Grass/Poison | 294 | wild | Gossamer Wood (grass (night), 5%, Lv 68-71, after Badge 12) |  | hits |
 | Forretress | Bug/Steel | 465 | wild | Gossamer Heartwood (grass, 4%, Lv 68-71, after Badge 12) |  | hits |
-| Frillish | Water/Ghost | 335 | wild | Saltmere - Promenade & Market (Good Rod, 3%, Lv 68-71, after Badge 12) |  | hits |
+| Frillish | Water/Ghost | 335 | wild | Saltmere (Good Rod, 3%, Lv 68-71, after Badge 12) |  | hits |
 | Froslass | Ice/Ghost | 480 | wild | Stillwater (grass, 4%, Lv 68-71, after Badge 12) |  |  |
 | Gardevoir | Psychic/Fairy | 518 | wild | The Obsidian Barrows (grass, 4%, Lv 68-72) |  |  |
 | Garganacl | Rock | 500 | wild | Spinefall Gorge (grass, 6%, Lv 70-74) |  |  |
@@ -864,13 +864,13 @@
 | Scrafty | Dark/Fighting | 488 | wild | Grudgestone Quarry B1F (cave, 4%, Lv 68-71, after Badge 12) |  | hits |
 | Scraggy | Dark/Fighting | 348 | wild | Lake Sallow (grass, 4%, Lv 68-71, after Badge 12) |  | hits |
 | Scyther | Bug/Flying | 500 | wild | Windfall Row (grass, 2%, Lv 68-71, after Badge 12) |  |  |
-| Seadra | Water | 440 | wild | Saltmere - Promenade & Market (Super Rod, 5%, Lv 68-71, after Badge 12) |  | hits |
+| Seadra | Water | 440 | wild | Saltmere (Super Rod, 5%, Lv 68-71, after Badge 12) |  | hits |
 | Shellos | Water | 325 | wild | Lacecliff Walk (grass, 4%, Lv 68-71, after Badge 12) |  | hits |
 | Shroomish | Grass | 295 | wild | Gossamer Wood (grass, 4%, Lv 68-71, after Badge 12) |  | hits |
 | Sinistea | Ghost | 308 | wild | Thistledown Manor (cave, 4%, Lv 68-71, after Badge 12) |  |  |
 | Skarmory | Steel/Flying | 465 | wild | The Vertebrae (grass, 15%, Lv 72-74) |  | hits |
 | Slowking | Water/Psychic | 490 | wild | The Dreaming Quarter (grass, 6%, Lv 72-73) |  | hits |
-| Slowpoke | Water/Psychic | 315 | wild | Gullcry Caves 1F (cave, 5%, Lv 68-71, after Badge 12) |  | hits |
+| Slowpoke | Water/Psychic | 315 | wild | Gullcry Caves (cave, 5%, Lv 68-71, after Badge 12) |  | hits |
 | Slowpoke (form 1) | Psychic | 315 | wild | The Dreaming Quarter (grass, 6%, Lv 72-73) |  |  |
 | Smeargle | Normal | 250 | wild | The Dyers' Ford (grass, 3%, Lv 68-71, after Badge 12) |  |  |
 | Sneasel | Dark/Ice | 430 | wild | Frostflat Causeway (grass, 3%, Lv 68-71, after Badge 12) |  |  |
