@@ -46,6 +46,13 @@ THAW_NAME = ('$game_switches[@@CH11_THAW]', '$game_switches[@@CH11_THAW] || $gam
 CRADLE = ('An empty marble-and-gold cradle waiting for the Opening Ceremony.', 'An empty marble-and-gold cradle.')   # it said so after the credits too
 
 SUB = {
+    # Glide Cycles only gave the Bicycle for the old Gala's invitation, which a new save never gets: no Bicycle at all.
+    # A new save gets it once it has been up the Spire to the Exhibition preview (Chapter 4, step 1). The two lines are
+    # stand-ins that fit both stories (Gemini).
+    187: {'Shopkeeper': [('pfm_has?(:GALAINVITATION) && !$bag.has?(:BICYCLE)',
+                          '(pfm_has?(:GALAINVITATION) || ($game_switches[195] && $game_variables[153] >= 1)) && !$bag.has?(:BICYCLE)'),
+                         ("An Exhibition pass! Director Orin's guests ride free. Here you go!", "An Exhibition guest! You ride free. Here you go!"),
+                         ("Come back with an invitation and we'll talk.", "It's for Exhibition guests. Come back once you've been up the Spire and we'll talk.")]},
     # ---- Act I and II -------------------------------------------------------------------------------------------------
     100: {'Fishwife': [("The ferry child! Is it true you've no tint at all?", 'You came in on the ferry! Are you here for a Pokémon? Everybody who looks like that is here for a Pokémon.'),
                        ('Let me see your eyes. ...Huh. Like rain.', 'Go and see Larch before she talks herself hoarse. She starts at breakfast.')],

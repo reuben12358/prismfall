@@ -4846,6 +4846,10 @@ shut door; the rest is yours.
 - **Chapter 1 errands that ask for Pokemon from later:** the Harbour Kid wants a Shinx (wild from Badge 3), the Ghost-Hunter a Shuppet (Badge 1). They can wait in the log, or ask for something on the road.
 - **`:ringing_wood`** is opened by the old loft scene and nothing ever closes it. New saves don't get it.
 - **"Plate Vault 952"** is a map number in Rook's mouth, three times in the Chapter 4 blackout and once in the choice itself ("Rush Plate Vault 952 with Rook.").
+- **Glide Cycles never gave a new save the Bicycle.** It wanted the old Gala's invitation. A new save gets it once it has been up the Spire to the Exhibition preview (Chapter 4). Two
+  stand-in lines that fit both stories, yours to voice (187): "An Exhibition guest! You ride free. Here you go!" and "It's for Exhibition guests. Come back once you've been up the Spire and
+  we'll talk."
+- **Maps 951 and 952 have no name.** The Plate vault shows as `952_meridian_plate_vault` (MapInfos is yours), which is likely where "Plate Vault 952" came from.
 - **Shelly in the Deepwood** says "You just... walked in. Where I'm from, nobody walks into the sick places and comes out the same." In this story anyone can walk in there.
 
 **The text check was reading one side of your choices.** `run_new_story_text.rb` took a condition like `pf_choice(:ch2_matriarch) == :soothe` as it stood on a fresh save (off), so the other

@@ -51,7 +51,7 @@ FLAG_OK = {
   "ch11_anja" => "one margin note", "war_warning" => "a reply from Valen", "war_climax" => "the old war front", "war_legend" => "the same",
   "ch6_drillsite" => "an arrest for the old Duneholt raid", "ch14_thistle_held" => "Thistle on the Darkglass road",
   "pro_fellowship" => "a Meridian card from the old ferry", "fellowship_off" => "the same card, at the Mart",
-  "WICKS_LETTER" => "a letter for old Rowan's cell", "wicks_letter_delivered" => "the same", "GALAINVITATION" => "the old Gala's shop",
+  "WICKS_LETTER" => "a letter for old Rowan's cell", "wicks_letter_delivered" => "the same", "GALAINVITATION" => "the old Gala's invitation: Glide Cycles gives a new save its Bicycle for the Exhibition preview (V153 >= 1) beside it",
   "HOLLOW" => "a password from the old Lantern Hollow", "ACCORD" => "the Coastwatch door asks for sixteen badges now",
   "vane_step" => "the model ferry in the nursery has its own way in on a new save"
 }

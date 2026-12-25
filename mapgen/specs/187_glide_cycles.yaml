@@ -16,26 +16,19 @@ raw: data/raw/187.npy
 tileset: 60
 events:
 - type: exit
-  at:
-  - 6
-  - 9
+  at: [6, 9]
   link: LC_BIKE
 - type: event
   name: Shopkeeper
   pages:
   - commands:
     - Glide Cycles! Brass frames, glass spokes—special Festival Council promo for Exhibition guests.
-    - if: pfm_has?(:GALAINVITATION) && !$bag.has?(:BICYCLE)
+    - if: (pfm_has?(:GALAINVITATION) || ($game_switches[195] && $game_variables[153] >= 1)) && !$bag.has?(:BICYCLE)
       then:
-      - An Exhibition pass! Director Orin's guests ride free. Here you go!
-      - script: pfm_item(:BICYCLE, 1, "BICYCLE")
-      else:
-      - Come back with an invitation and we'll talk.
+      - An Exhibition guest! You ride free. Here you go!
+      - {script: 'pfm_item(:BICYCLE, 1, "BICYCLE")'}
+      else: [It's for Exhibition guests. Come back once you've been up the Spire and we'll talk.]
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 12
-      dir: down
-  at:
-  - 4
-  - 5
+    graphic: {sprite: NPC 12, dir: down}
+  at: [4, 5]
