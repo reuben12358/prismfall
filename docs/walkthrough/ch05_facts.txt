@@ -1,0 +1,476 @@
+# CHAPTER 5: Old Ink Under Sand  | badges held 4, level cap 44
+GYM 5: {:index=>5, :type=>:GROUND, :city=>"Duneholt", :warden=>"Sahar Ostrand", :trainer_name=>"Sahar", :trainer_type=>:LEADER_SAHAR, :field=>:DESERT, :cap=>44, :version=>0}
+
+## AS WALKED
+
+== 612 The Meridian Mainline (from 180 (0,37) to (55,36))
+
+== 602 Candle Down (from 612 (0,37) to (108,55))
+
+== 603 The Highwold (from 602 (56,0) to (24,77))
+  BATTLE wild SKIDDO
+
+== 600 The Brass Dunes (from 603 (63,79) to (53,2))
+  Pokémon Ranger Maren: Elowen's heather ends behind you and Ossaria's dunes open ahead — prove your team is ready for the desert!
+  BATTLE POKEMONRANGER_F/Maren/0
+
+== 610 Copperdune (from 600 (129,35) to (1,19))
+
+== 613 Sunbleach Flats (from 610 (39,19) to (2,32))
+  Beauty Samira: Don't squint — the Sunbleach glare brings out my team's shine! Let's see if yours can handle the noon light!
+  BATTLE BEAUTY/Samira/0
+  Roman: Took you long enough. Even the sand-crabs crossed the Brass Road faster than you.
+  Roman: Your red-scarf friend beat you to this ridge by twelve hours, by the way.
+  Roman: Marched into my six-on-six swinging like Lumen never happened. Didn't even take two of mine.
+  Roman: Didn't heal, didn't speak—just bolted south toward the canyon road with smoke in his eyes.
+  CHOICE ["Where did Reid go?", "Then stop talking and send them out."] -> picked "Where did Reid go?"
+  Roman: South toward Mirefen, probably. Chasing something he can punch until his pride stops aching.
+  Roman: Relax—I didn't hurt his team. I just refused to pretend enthusiasm beats math.
+  Roman: Let's see if you're made of sturdier brick than he is, <you>. Full six. No excuses.
+  BATTLE RIVAL_ROMAN/Roman/1
+  Roman: ...Hmph. You actually read the switch-ins instead of panicking.
+  Roman: Even baited Weavile without burning your anchor. Not bad for a coast rookie.
+  Roman: Good. At least one person off Ferrow's ferry actually belongs on this circuit.
+  Roman: Duneholt's just past the sandgate. Tell Sahar the canyons are humming—her caravans are rattled.
+  Roman: Oh—and don't let the Elector's pretty tiles lull you to sleep. Someone in a clean coat beat us both here.
+
+== 203 Duneholt - Sandgate (from 613 (53,0) to (19,22))
+OBJECTIVE: Elector's Palace: Visit the Mural Gallery inside Duneholt's Elector's Palace with Tessa.
+
+== 200 Duneholt - Terrace Bazaar (from 203 (19,-1) to (23,43))
+
+== 208 Necropolis of the Electors (from 200 (36,7) to (21,37))
+  Channeler Zenobia: Eighteen Electors sit in stone silence — and they've called a quorum on you!
+  BATTLE CHANNELER/Zenobia/0
+
+== 206 Elector's Palace - Hall of Audience (from 208 (8,5) to (24,14))
+
+== 207 Elector's Palace - Mural Gallery (from 206 (2,15) to (38,8))
+  Tessa: Hold it right there! Those brass calipers—that's the Directorate's crest!
+  Dr. Solis: Sharp eyes. Dr. Solis, Ecological Directorate—Field Archivist.
+  Dr. Solis: And you two must be the persistent pair from Lumen's concourse.
+  Dr. Solis: Breathe, Miss Tessa. I am taking charcoal rubbings of sandstone, not prying it off the wall.
+  Dr. Solis: Since you ran all the way up the stairs, do at least look at Mural Three.
+  Dr. Solis: Eighteen facets—seventeen elemental Plates ringed around one blank keystone. The Jewel of Life.
+  Tessa: Save the museum tour! Your people stole Lumen's Zap Plate and left half a million citizens in the dark!
+  Dr. Solis: We stabilized a dangerously overloaded municipal drain, child. There is a meaningful difference.
+  Dr. Solis: A leaking dam rarely writes a thank-you letter to the engineer who pulls the sluice.
+  Tessa: Funny—engineers usually tell the town before they pocket the dam and sell them lamps the next morning.
+  Dr. Solis: Touché. You really should consider archival law after the Festival, Miss Tessa.
+  Dr. Solis: When Warden Sahar finishes testing your footing, tell her the canyon strata are already slipping.
+  Tessa: Unbelievable! She talks about robbing a city like she's shelving dusty notebooks!
+  Tessa: ...Wait a second. <you>—look by the base of the plinth. She dropped a red-wax archive tag!
+  Tessa: "DIRECTORATE FIELD SURVEY — OSSUARY OF DUNES."
+  Tessa: Look at the date stamp, <you>. SIX MONTHS BEFORE LUMEN'S BLACKOUT.
+  Tessa: Orin didn't improvise that relief airship—they've been charting every Plate since last autumn!
+  Tessa: Beat Warden Sahar first so we earn her dig seal—then we're marching straight into that Ossuary!
+OBJECTIVE: Gym 5: The Dig: Earn your fifth badge from Warden Sahar at Duneholt's Gym.
+
+== 206 Elector's Palace - Hall of Audience (from 207 (39,8) to (4,14))
+
+== 205 Elector's Palace - Courtyard (from 206 (13,23) to (20,9))
+
+== 200 Duneholt - Terrace Bazaar (from 205 (19,34) to (23,0))
+
+== 210 Duneholt Gym - Entrance (from 200 (8,38) to (10,15))
+  * gym 5 the Dig's door: map=210 pos=10,15
+  The shaded sand gives way beneath your boots! You slide down a carved excavation chute into the Under-Dig cellar below...
+
+== 212 Duneholt Gym - Puzzle Room 2 (from 210 (10,9) to (14,23))
+  * gym 5 210 the entrance drop: map=212 pos=14,23
+
+== 211 Duneholt Gym - Puzzle Room 1 (from 212 (14,22) to (14,21))
+  * gym 5 212 the cellar ladder: map=211 pos=14,21
+  Hiker Osman: Made it over Lane A without losing a boot? Let's see how you stand when the earth shakes!
+  BATTLE HIKER/Osman/0
+  The shaded sand of Lane C gives way! You drop cleanly into the Under-Dig below!
+
+== 212 Duneholt Gym - Puzzle Room 2 (from 211 (5,8) to (5,8))
+  * gym 5 211 drop into lane c: map=212 pos=5,8
+
+== 211 Duneholt Gym - Puzzle Room 1 (from 212 (22,12) to (23,12))
+  * gym 5 212 ladder Hc: map=211 pos=23,12
+  Sun-Mirror M2 is aimed at Lane D (northeast cistern).
+  The mirror swings against the sandstone cliff — both Lane C and Lane D fall into shade and turn soft!
+  * gym 5 211 mirror M2 (1): map=211 pos=24,12
+  Sun-Mirror M2 is aimed at the bare canyon wall.
+  A blinding sunbeam locks onto Lane C! Its sand hardens into bright golden crust all the way to the north terrace!
+  * gym 5 211 mirror M2 (2): map=211 pos=24,12
+  The shaded sand of Lane B gives way! You drop cleanly into the Under-Dig below!
+
+== 212 Duneholt Gym - Puzzle Room 2 (from 211 (22,20) to (22,20))
+  * gym 5 211 drop into lane b: map=212 pos=22,20
+
+== 211 Duneholt Gym - Puzzle Room 1 (from 212 (18,20) to (17,20))
+  * gym 5 212 ladder Hb: map=211 pos=17,20
+
+== 213 Duneholt Gym - Warden Arena (from 211 (14,2) to (10,15))
+  * gym 5 211 up to the arena: map=213 pos=10,15
+  * GYM 5: puzzle rooms walked, door to arena
+  Sahar: The desert keeps everything.
+  Sahar: It just doesn't keep it where you left it.
+  Sahar: Patience is a Ground-type's whole art.
+  Sahar: I'm fifty-eight and I have a cough. Let's see who runs out first.
+  BATTLE LEADER_SAHAR/Sahar/0
+  Sahar: ...
+  Sahar: Well. You found the bottom. Most people stop one layer short.
+  Sahar: Steady footing on shifting sand. You earned Badge Five—and my respect, <you>.
+  The level cap is now Lv. 48.
+OBJECTIVE: The Ossuary of Dunes: Follow Marrow Road to the Ossuary Script Vault and find what Dr. Solis uncovered.
+  You obtained TM83 Bulldoze!
+  Sahar: Bulldoze. Shake the ground, slow whatever's standing on it.
+  Sahar: My excavators will teach yours Strength.
+  Sahar: They've been waiting for an excuse.
+  Sahar: Most challengers try to bully the dunes instead of reading the wind. Come back anytime for mint tea.
+  Sahar: Now let's drop the pleasantries. Tessa brought me that Directorate wax tag from the Mural Gallery.
+  Sahar: Crownhaven archivists only get that polite when they're already packing someone else's silverware.
+  Sahar: My canyon runners heard bone-sand humming beneath the Ossuary off Marrow Road since before dawn.
+  Sahar: Take my seal to the Ossuary of Dunes. Find out what Dr. Solis dug up down there.
+  * Gym 5 won: map=213 pos=10,5 ACT=2 CH=5 RB1=9 RB2=5 RB3=4 RB4=4 AUD=0 S195=1 S101-115=001000000000000 badges=5 frames=21 t=378
+
+== 210 Duneholt Gym - Entrance (from 213 (16,13) to (10,14))
+
+== 200 Duneholt - Terrace Bazaar (from 210 (10,16) to (8,39))
+  * Gym 5 (RB Sahar): map=200 pos=8,39 ACT=2 CH=5 RB5-12=3,0,0,0,0,0,0,0 badges=5 party=1 t=383 HM04=0 HM03=0 HM02=0
+
+== 208 Necropolis of the Electors (from 200 (36,7) to (21,37))
+
+== 620 The Marrow Road (from 208 (42,20) to (2,35))
+  Ruin Maniac Cyrus: Every shovel on the Marrow Road strikes dressed Aurel stone! Let's see what you unearthed in Duneholt!
+  BATTLE RUINMANIAC/Cyrus/0
+
+== 624 Ossuary of Dunes (from 620 (65,34) to (21,37))
+  The sundial capstone turns SOUTH — the sun-shaft illuminates an Unown glyph: C (CHAIN).
+  The sundial capstone turns WEST — the sun-shaft illuminates an Unown glyph: E (EIGHTEEN).
+  The sundial capstone clicks NORTH — all four ancient glyphs chime in unison!
+  Deep in the north sanctum, the ancient Elector seal-stone grinds open, unsealing the Script Vault archway!
+  BATTLE wild SOLROCK
+
+== 625 Ossuary of Dunes - Script Vault (from 624 (22,4) to (16,27))
+  Tessa: Nowhere left to smooth-talk, Dr. Solis! Six-month-old Directorate seals—right under Sahar's dunes!
+  Tessa: You've been mapping every buried Plate in Velmora since before the Festival even opened!
+  Dr. Solis: Correct. And if you quiet your pulse for five seconds, listen to the Unown around this frieze.
+  Dr. Solis: They are not greeting us, Miss Tessa. They are mourning a cracked foundation.
+  Dr. Solis: Velmora's seventeen buried Plates are fracturing faster than any proud Warden cares to admit.
+  Dr. Solis: Leave them scattered under seven quarrelling towns, and the sea-caves, dunes, and glaciers fail in a decade.
+  Dr. Solis: Rebind the Jewel at Crownhaven's Crucible, and Velmora endures—even if every Warden curses our name.
+  Tessa: You can't rip the climate anchors out of seven living kingdoms and call it rescue!
+  Tessa: If a glacier cracks or a marsh poisons tomorrow, do you just write the town off as a rounding error?!
+  Dr. Solis: If we do nothing, all seven fall together—and nobody remains to grade our manners.
+  Dr. Solis: Walk the Leach Road south toward Mirefen, children. The blackout runoff is already poisoning the fen.
+  Dr. Solis: Measure the water yourself. Then tell me the old ward-lines are still holding.
+  Tessa: ...She left her survey folio right on the stone! No—she didn't drop it.
+  Tessa: She WANTED us to read the coordinates. That's what scares me, <you>—she actually believes her own math.
+  Tessa: If anyone in Velmora can catch a half-truth buried in soil readings, it's Juno.
+  Tessa: She's sampling runoff on Wormwood Lea south of here. Let's bring this straight to Mirefen!
+
+## AREAS (first visited this chapter)
+### 612 The Meridian Mainline
+WILD
+  Land: Corsola 39-41 (20%), Graveler 39-41 (20%), Klawf 39-41 (15%), Relicanth 39-41 (15%), Bronzor 39-41 (10%), Emolga 39-41 (10%), Lycanroc 39-41 (10%)
+  LandNight: Bronzor 39-41 (20%), Lycanroc 39-41 (20%), Emolga 39-41 (15%), Relicanth 39-41 (15%), Corsola 39-41 (10%), Graveler 39-41 (10%), Klawf 39-41 (10%)
+TRAINERS
+  (36,32) Trainer(4): Engineer Pryce {HC}: Luxio 38, Manectric 39, Electabuzz 40
+  (84,39) Trainer(4): Bird Keeper Corbin {HC}: Natu 38, Staravia 39, Drifloon (Velmoran) 40
+  (106,28) Trainer(4): Super Nerd Tobias {HC}: Cufant 38, Porygon 39, Perrserker 40
+ITEMS: Magnet (26,12); Ultra Ball (25,48); Hyper Potion (86,48); Super Repel (92,11)
+HIDDEN: Star Piece (46,42); Rare Bone (104,44)
+GIVEN: Signal Box Points Lever: Nugget; Signal Box Points Lever: Cell Battery
+POKEMON: EW static CLAYDOL (10,21): battle Claydol Lv 37 (Ch5+) [EW_C05_STATIC_3]
+DOORS: Static Tunnels [604] (118,19); The Brass Dunes [600] (129,34); Lumen City - Concourse [180] (54,63)
+
+### 602 Candle Down
+WILD
+  Land: Rufflet 37-39 (20%), Stoutland 37-39 (20%), Deerling 37-39 (15%), Graveler 37-39 (15%), Bouffalant 37-39 (10%), Dewgong 37-39 (10%), Skiddo 37-39 (10%)
+  LandNight: Bouffalant 37-39 (20%), Dewgong 37-39 (20%), Deerling 37-39 (15%), Skiddo 37-39 (15%), Graveler 37-39 (10%), Rufflet 37-39 (10%), Stoutland 37-39 (10%)
+TRAINERS
+  (72,52) Gentleman Aldous Trainer(4): Gentleman Aldous {HC}: Trumbeak 38, Squawkabilly 39, Fearow 40
+  (51,29) Lass Wynne Trainer(4): Lass Wynne {HC}: Cleffa 38, Togepi 39, Milcery 40
+  (22,26) Camper Garth Trainer(4): Camper Garth {HC}: Igglybuff 38, Stufful 39, Munchlax 40
+ITEMS: Ultra Ball (37,47); Sun Stone (66,19); Super Potion (92,34)
+HIDDEN: Rare Candy (40,17)
+GIVEN: Eternal-Flame Cairn (Secret): Spell Tag; Eternal-Flame Cairn (Secret): Cleanse Tag
+DOORS: Wallshadow Row [594] (0,53); The Meridian Mainline [612] (109,53); The Highwold [603] (52,0); The Ironway Ore-Bridge [635] (109,29)
+
+### 603 The Highwold
+WILD
+  Land: Rufflet 38-40 (20%), Stoutland 38-40 (20%), Deerling 38-40 (15%), Graveler 38-40 (15%), Bouffalant 38-40 (10%), Chatot 38-40 (10%), Skiddo 38-40 (10%)
+  LandNight: Bouffalant 38-40 (20%), Squawkabilly 38-40 (20%), Deerling 38-40 (15%), Skiddo 38-40 (15%), Graveler 38-40 (10%), Rufflet 38-40 (10%), Stoutland 38-40 (10%)
+TRAINERS
+  (43,44) Tamer Colm Trainer(4): Tamer Colm {HC}: Tandemaus 38, Eevee 39, Flaaffy 40
+  (74,44) Picnicker Nessa Trainer(4): Picnicker Nessa {HC}: Cherubi 38, Voltorb (Hisuian) 38, Skiploom 39, Sunflora 40
+  (64,38) Psychic Iseult Trainer(4): Psychic Iseult {HC}: Hatenna 38, Chingling 39, Drowzee 40
+ITEMS: Leaf Stone (92,19); Hyper Potion (115,19); Timer Ball (45,70)
+HIDDEN: Star Piece (64,21)
+GIVEN: Dew-Pond Shimmer Stone (Secret): Water Stone; Dew-Pond Shimmer Stone (Secret): Big Pearl
+POKEMON: EW static ACCELGOR (96,57): battle Accelgor Lv 37 (Ch5+) [EW_C05_STATIC_1]
+DOORS: Candle Down [602] (22,79); The Brass Dunes [600] (63,79); The Rib Road [601] (129,38)
+
+### 600 The Brass Dunes
+WILD
+  Land: Electrike 36-40 (10%), Rufflet 36-40 (10%), Sandshrew 36-40 (10%), Silicobra 36-40 (10%), Baltoy 36-40 (8%), Cacnea 36-40 (8%), Drifloon 36-40 (8%), Flaaffy 36-40 (8%), Trapinch 36-40 (8%), Wattrel 36-40 (8%), Flamigo 37-40 (6%), Orthworm 37-40 (6%)
+  after Badge 8: Land: Vullaby 54-57
+  after Badge 12: Land: Hippopotas 70-73, Phanpy 70-73
+TRAINERS
+  (66,42) Trainer(4): Ruin Maniac Hadrian {HC}: Silicobra 38, Drilbur 39, Mawile 40
+  (46,47) Trainer(4): Camper Idris {HC}: Diglett 38, Diggersby 39, Sandslash 40
+  (98,33) Trainer(4): Pokémon Ranger Maren {HC}: Exeggcute 38, Cacnea 39, Swadloon 40
+ITEMS: Smooth Rock (97,15); Rare Bone (101,53); Ultra Ball (24,54); Hyper Potion (66,20)
+HIDDEN: Heat Rock (50,57); Star Piece (85,29)
+GIVEN: Buried Dining Car Hatch: Soft Sand; Buried Dining Car Hatch: Fresh Water
+DOORS: Static Tunnels [604] (24,21); The Meridian Mainline [612] (0,34); Copperdune [610] (129,35)
+
+### 610 Copperdune
+ITEMS: Nugget (34,21); Ultra Ball (4,30)
+HIDDEN: Heat Rock (20,29)
+GIVEN: Riddle Trader: Soft Sand; Riddle Trader: Rare Bone
+POKEMON: EW Copperdune Florist (36,14): trade Cutiefly Lv 37 for your Fomantis (Ch5+) [EW_C05_TRADE_2]
+DOORS: Copperdune Pokémon Center [611] (29,11)
+QUEST (20,18) Quest: The Riddle Trader: "The Riddle Trader" [OS_RIDDLE_CARAVAN] ch6, badges >= 4 | A caravan trader only barters in riddles. She doesn't know the answers either. She wants you to find them. | Solve the trader's three riddles by finding their answers around Copperdune. > Trade the answers. | reward: Trapinch Lv 27 +2 OSSARIA
+QUEST (19,17) Quest: Tomb Freight: "Tomb Freight" [OS_TOMB_FREIGHT] ch6, badges >= 4, rank 2 | A locked railway car bound for Lumen is heavier than its manifest. Meridian says machine parts. The tomb-guild says grave goods. | Find out what's really in car nine. > Return it to the tombs, let it go to Lumen, or sell the information. | reward: $3500 +3 OSSARIA
+QUEST (32,14) ER Copperdune Collector (Ch5+): "A Shell to Study" [ER_C05_2] ch5, badges >= 4 | Show the collector a Shelmet. | Show the collector a Shelmet. | reward: $900, Exp. Candy M x2 +1 ELOWEN
+QUEST (19,25) ER Copperdune Miner (Ch5+): "Mine Medicine" [ER_C05_6] ch5, badges >= 4 | Bring the miner 3 Hyper Potions. | Bring the miner 3 Hyper Potions. | reward: $900, Exp. Candy M x2 +1 ELOWEN
+
+### 613 Sunbleach Flats
+WILD
+  Land: Sandslash 40-42 (20%), Trapinch 40-42 (20%), Maractus 40-42 (15%), Masquerain 40-42 (15%), Cacturne 40-42 (10%), Phantump 40-42 (10%), Silicobra 40-42 (10%)
+  LandNight: Cacturne 40-42 (20%), Silicobra 40-42 (20%), Masquerain 40-42 (15%), Phantump 40-42 (15%), Maractus 40-42 (10%), Sandslash 40-42 (10%), Trapinch 40-42 (10%)
+TRAINERS
+  (26,28) Trainer(4): Beauty Samira {HC}: Jigglypuff 38, Meowth 39, Mime Jr. 40
+  (75,33) Trainer(4): Youngster Nabil {HC}: Happiny 38, Ditto 39, Delcatty 40
+  (53,3) RB Roman (Ch5+): Rival Roman (v1) {HC}: Weavile 43 [Night Slash/Ice Punch/Brick Break/Ice Shard] | Electivire 43 [Thunder Punch/Ice Punch/Low Kick/Volt Switch] | Gliscor 44 [Earthquake/Acrobatics/U-turn/Roost] | Drapion 44 [Crunch/Poison Jab/Earthquake/Toxic Spikes] | Magmortar 44 [Flamethrower/Thunderbolt/Focus Blast/Psychic] | Bisharp 45 [@Sitrus Berry; Iron Head/Sucker Punch/Night Slash/Swords Dance]
+ITEMS: Sun Stone (87,14); Bright Powder (17,48); Ultra Ball (36,12); Hyper Potion (96,54); Rare Bone (68,46)
+HIDDEN: Stardust (20,18); Soft Sand (81,26)
+GIVEN: The Noon Mirage Well: Fresh Water; The Noon Mirage Well: Star Piece
+POKEMON: RB Drowzee (55,34): battle Drowzee Lv 38 (Ch5+) [RB_FLATS_DROWZEE]
+DOORS: Copperdune [610] (0,31); Duneholt - Sandgate [203] (53,0); The Rib Road [601] (53,63); Temple of the Noon Sun [606] (55,31)
+
+### 203 Duneholt - Sandgate
+ITEMS: Super Repel (29,11)
+HIDDEN: Rare Bone (8,12)
+POKEMON: EW Sandgate Guard (3,19): gift Smoochum Lv 37 (Ch5+) [EW_C05_GIFT_2]
+QUEST (32,17) ER Sandgate Guard (Ch5+): "The Lost Keys" [ER_C05_4] ch5, badges >= 4 | Find the guard's keys in the Sinkwells. | Find the guard's keys in the Sinkwells. > Bring it back to Sandgate Guard. | reward: $900, Exp. Candy M x2 +1 OSSARIA
+
+### 200 Duneholt - Terrace Bazaar
+WILD
+  Water: Barboach 43 (40%), Basculin 43 (20%), Goldeen 43 (20%), Whiscash 43 (20%)
+  OldRod: Whiscash 35-41 (60%), Barboach 35-41 (40%)
+  GoodRod: Barboach 37-43 (40%), Basculin 37-43 (30%), Goldeen 37-43 (30%)
+  SuperRod: Whiscash 43 (40%), Seaking 43 (30%), Barboach 43 (15%), Basculin 43 (15%)
+  after Badge 12: Water: Wooper 70-73, Quagsire 70-73, Lotad 70-73; OldRod: Magikarp 70-73; SuperRod: Gyarados 70-73
+ITEMS: Soft Sand (43,39)
+HIDDEN: Rare Bone (28,19); Star Piece (19,12)
+POKEMON: RB Spice-Seller (28,23): gift Pansage Lv 37 (Ch5+) [RB_BAZAAR_PANSAGE]; EW Bazaar Trader (30,36): trade Clauncher Lv 37 for your Toxel (Ch5+) [EW_C05_TRADE_1]
+DOORS: Sahar's Dig Lab [209] (11,11); Necropolis of the Electors [208] (36,6); Duneholt Pokémon Center [201] (9,21); Duneholt Mart [202] (17,21); Duneholt - Sinkwells [214] (41,38); Duneholt Gym - Entrance [210] (8,38)
+QUEST (23,34) ER Spice Merchant: "The Elector's Order" [ER_C05_3] ch5, badges >= 4 | Take the steward's order to the spice merchant in the Terrace Bazaar. | Take the steward's order to the spice merchant in the Terrace Bazaar. > Tell Palace Steward it was delivered. | reward: $900, Exp. Candy M x2 +1 OSSARIA
+QUEST (39,22) ER Tea House Owner: "Water for the Bazaar" [ER_C05_8] ch5, badges >= 4 | Take the water-seller's jug to the bazaar's tea house. | Take the water-seller's jug to the bazaar's tea house. > Tell Aquifer Water-Seller it was delivered. | reward: $900, Exp. Candy M x2 +1 OSSARIA
+(5 more page(s) open in later chapters)
+
+### 208 Necropolis of the Electors
+TRAINERS
+  (10,22) Trainer(4): Channeler Zenobia {HC}: Greavard 40, Zorua (Hisuian) 40, Poltchageist 41, Pumpkaboo 42
+  (26,20) Trainer(4) : Ruin Maniac Lucan {HC}: Shedinja 40, Yamask (Galarian) 40, Gimmighoul 41, Onix 42
+ITEMS: Smooth Rock (26,7); Hyper Potion (6,27); Rare Bone (36,31)
+HIDDEN: Star Piece (18,23)
+DOORS: Duneholt - Terrace Bazaar [200] (21,38); Elector's Palace - Hall of Audience [206] (7,5)
+
+### 206 Elector's Palace - Hall of Audience
+DOORS: Elector's Palace - Courtyard [205] (14,23); Necropolis of the Electors [208] (26,14); Elector's Palace - Mural Gallery [207] (2,14)
+
+### 207 Elector's Palace - Mural Gallery
+DOORS: Elector's Palace - Hall of Audience [206] (39,8)
+QUEST (20,8) Quest: The Mural Gallery's Missing Letter: "The Mural Gallery's Missing Letter" [OS_UNOWN_MURALS] ch6, switch(116) || (switch(195) && badges >= 5), rank 2 | One Unown is missing from the gallery's great inscription, and the sentence is wrong without it. | Find the missing Unown letter in the Ossuary of Dunes. > Read the corrected inscription. | reward: TM28 +3 OSSARIA
+
+### 205 Elector's Palace - Courtyard
+ITEMS: Sun Stone (31,13)
+HIDDEN: Nugget (7,14)
+POKEMON: EW Palace Gardener (27,27): gift Chewtle Lv 37 (Ch5+) [EW_C05_GIFT_3]
+DOORS: Elector's Palace - Hall of Audience [206] (20,8)
+PUZZLE BOXES: c05_seq_3
+QUEST (7,27) ER Palace Storyteller (Ch5+): "The Dragon of the Palace" [ER_C05_7] ch5, badges >= 4 | Show the storyteller a Drampa. | Show the storyteller a Drampa. | reward: $900, Exp. Candy M x2 +1 OSSARIA
+
+### 210 Duneholt Gym - Entrance
+TRAINERS
+  (4,9) Trainer(2): Picnicker Layla {HC}: Pansage 40, Toedscool 41, Mudbray 42
+GIVEN: Excavator Foreman: HM04
+DOORS: Duneholt - Terrace Bazaar [200] (9,16)
+
+### 212 Duneholt Gym - Puzzle Room 2
+TRAINERS
+  (13,8) Trainer(3): Ruin Maniac Farah {HC}: Cranidos 40, Graveler 41, Dugtrio 42
+  (23,22) Trainer(3): Hiker Burak {HC}: Shieldon 40, Graveler 41, Dugtrio 42
+ITEMS: Hyper Potion (5,22)
+GIVEN: Sealed Elector Mural: Telluric Seed x2; Sealed Elector Mural: Soft Sand
+DOORS: Duneholt Gym - Puzzle Room 1 [211] (14,22); Duneholt Gym - Entrance [210] (12,22)
+
+### 211 Duneholt Gym - Puzzle Room 1
+TRAINERS
+  (3,19) Trainer(2): Hiker Osman {HC}: Archen 40, Corsola 41, Sudowoodo 42
+  (11,3) Trainer(3): Ruin Maniac Darius {HC}: Larvitar 40, Tirtouga 41, Gligar 42
+ITEMS: Max Ether (25,3)
+DOORS: Duneholt Gym - Puzzle Room 2 [212] (14,22); Duneholt Gym - Warden Arena [213] (14,2)
+
+### 213 Duneholt Gym - Warden Arena
+TRAINERS
+  (10,4) RB Sahar: Archaeologist Sahar {HC}: Hippowdon 42 [@Rindo Berry; Sand Stream; Stealth Rock/Sand Tomb/Crunch/Slack Off] | Runerigus 42 [@Colbur Berry; Wandering Spirit; Earthquake/Poltergeist/Will-O-Wisp/Double-Edge] | Sandaconda 45 [@Telluric Seed; Sand Spit; Coil/Earthquake/Rock Slide/Glare] | Krookodile 43 [@Yache Berry; Intimidate; Knock Off/Earthquake/Fire Fang/Taunt] | Excadrill 44 [@Passho Berry; Sand Rush; Drill Run/Iron Head/Rock Slide/Swords Dance] | Claydol 45 [@Rindo Berry; Levitate; Scorching Sands/Psychic/Ice Beam/Calm Mind]
+GIVEN: RB Sahar: TM83
+DOORS: Duneholt Gym - Puzzle Room 1 [211] (9,16); Duneholt Gym - Entrance [210] (16,13)
+
+### 620 The Marrow Road
+WILD
+  Land: Baltoy 40-44 (10%), Diglett (Alolan) 40-44 (10%), Dwebble 40-44 (10%), Golett 40-44 (10%), Mudbray 40-44 (10%), Silicobra 40-44 (10%), Cacnea 40-44 (8%), Sandshrew 40-44 (8%), Trapinch 40-44 (8%), Klawf 40-44 (6%), Sigilyph 41-44 (6%), Maractus 41-44 (4%)
+  after Badge 8: Land: Krokorok 54-57, Helioptile 54-57
+  after Badge 12: Land: Hippopotas 70-73, Naclstack 70-73
+TRAINERS
+  (28,39) Trainer(4): Ruin Maniac Cyrus {HC}: Trapinch (Velmoran) 42, Silicobra 43, Hippopotas 44
+  (44,48) Trainer(4): Hiker Tariq {HC}: Naclstack 42, Klawf 43, Sandslash 44
+  (92,31) Trainer(4): Cool Trainer Soraya {HC}: Hippopotas 42, Krokorok 43, Mudbray 44
+  (111,22) Trainer(4): Tamer Jamil {HC}: Persian 41, Girafarig 42, Mudsdale 43, Ursaring 44
+ITEMS: Sun Stone (69,54); Soft Sand (26,15); Hyper Potion (34,53); Ultra Ball (88,15); Dusk Ball (104,53); Rare Bone (120,42); Smooth Rock (40,26)
+HIDDEN: Star Piece (63,55); Nugget (98,38)
+DOORS: Necropolis of the Electors [208] (0,34); Sinkfield [628] (106,0); Ossuary of Dunes [624] (65,34)
+(8 more page(s) open in later chapters)
+
+### 624 Ossuary of Dunes
+WILD
+  Cave: Sandygast 41-45 (12%), Baltoy 41-45 (10%), Cubone 41-45 (10%), Golett 41-45 (10%), Rolycoly 41-45 (10%), Carkol 41-45 (8%), Sandshrew 41-45 (8%), Solrock 41-45 (8%), Bronzor 41-45 (7%), Silicobra 41-45 (7%), Lunatone 41-45 (5%), Unown 41-45 (5%)
+  after Badge 8: Cave: Yamask 54-57, Onix 54-57, Greavard 54-57
+  after Badge 12: Cave: Diglett 70-73
+TRAINERS
+  (11,24) Trainer(3): Ruin Maniac Anwar {HC}: Flittle 43, Bronzor (Velmoran) 44, Unown 45, Houndstone 46
+  (26,20) Trainer(3): Channeler Shirin {HC}: Greavard 44, Sableye 45, Cofagrigus 46
+  (32,24) Trainer(3): Poké Maniac Faisal {HC}: Baltoy 43, Marowak 44, Runerigus 45, Rampardos 46
+ITEMS: Ultra Ball (3,20); Sun Stone (3,30); Rare Bone (40,30); Dusk Ball (40,20); Hyper Potion (15,8)
+HIDDEN: Star Piece (19,25)
+GIVEN: Buried Sluice Relic Coffer: Telluric Seed; Buried Sluice Relic Coffer: Star Piece
+STATIC: RB Ossuary Coalossal (23,19): boss Ossuary Coalossal Coalossal Lv 48, 2 bar(s), CAVE [Flare Blitz/Stone Edge/Earthquake/Curse]
+(2 more page(s) open in later chapters)
+
+### 625 Ossuary of Dunes - Script Vault
+WILD
+  Cave: Unown 43-46 (23%), Baltoy 43-46 (12%), Golett 43-46 (10%), Sandygast 43-46 (10%), Carkol 43-46 (9%), Bronzor 43-46 (8%), Cubone 43-46 (8%), Rolycoly 43-46 (8%), Lunatone 43-46 (6%), Solrock 43-46 (6%)
+  after Badge 8: Cave: Onix 54-57
+  after Badge 16: Cave: Honedge 82-85
+ITEMS: Odd Keystone (5,20); Light Clay (11,7); Rare Bone (22,7); Dusk Ball (27,20)
+HIDDEN: Star Piece (21,18)
+GIVEN: Unown Glyph-Swarm Altar: Telluric Seed x2; Unown Glyph-Swarm Altar: Spell Tag
+STATIC: Hallowed Stone (Spiritomb) (28,17): Spiritomb Lv 58; Unown Glyph-Swarm Altar (16,7): Unown Lv 33
+DOORS: Ossuary of Dunes [624] (16,28)
+
+
+## OFF THE ROAD (this chapter's other maps)
+### 201 Duneholt Pokémon Center
+DOORS: Duneholt - Terrace Bazaar [200] (11,17)
+
+### 202 Duneholt Mart
+SHOPS: Mart Clerk: Poké Ball, Great Ball, Ultra Ball, Dusk Ball, Super Potion, Hyper Potion, Full Heal, Revive, Escape Rope, Super Repel
+DOORS: Duneholt - Terrace Bazaar [200] (5,9)
+
+### 204 Duneholt - Aquifer Quarter
+ITEMS: Mystic Water (8,30)
+HIDDEN: Pearl (29,21)
+POKEMON: EW Aquifer Digger (33,6): gift Sandshrew Lv 37 (Ch5+) [EW_C05_GIFT_1]
+DOORS: Duneholt Undersands [783] (21,18)
+PUZZLE BOXES: c05_dia_2
+QUEST (23,6) ER Aquifer Lamplighter (Ch5+): "Who Turns Out the Lamps?" [ER_C05_5] ch5, badges >= 4 | Show the lamplighter a Ghost-type Pokémon. | Show the lamplighter a Ghost-type Pokémon. | reward: $900, Exp. Candy M x2 +1 OSSARIA
+(2 more page(s) open in later chapters)
+
+### 209 Sahar's Dig Lab
+DOORS: Duneholt - Terrace Bazaar [200] (10,14)
+QUEST (10,7) Quest: Kevin: "Kevin" [OS_KEVIN] ch6, badges >= 4 | The interns revived a fossil they can't identify. They call it Kevin. Kevin is a rock. Kevin is in the staff photo. | Find out what Kevin is. > Kevin needs something to wake it. | reward: Carbink Lv 28 +2 OSSARIA
+
+### 214 Duneholt - Sinkwells
+ITEMS: Escape Rope (13,21); Telluric Seed (27,20)
+HIDDEN: Soft Sand (23,17)
+DOORS: Duneholt - Terrace Bazaar [200] (4,13)
+QUEST (37,4) ER Sinkwell Medic (Ch5+): "Sunstroke" [ER_C05_1] ch5, badges >= 4 | Bring the Sinkwell medic 3 Hyper Potions. | Bring the Sinkwell medic 3 Hyper Potions. | reward: $900, Exp. Candy M x2 +1 OSSARIA
+
+### 601 The Rib Road
+WILD
+  Land: Drifloon 38-42 (12%), Flaaffy 38-42 (12%), Golett 38-42 (12%), Trapinch 38-42 (12%), Baltoy 38-42 (10%), Sandshrew 38-42 (10%), Silicobra 38-42 (10%), Klawf 38-42 (6%), Rockruff 38-42 (6%), Sigilyph 39-42 (6%), Heatmor 39-42 (4%)
+  after Badge 8: Land: Sandile 54-57
+  after Badge 12: Land: Hippopotas 70-73, Nacli 70-73
+  after Badge 16: Land: Gabite 82-85
+TRAINERS
+  (29,92) Trainer(4): Hiker Zahir {HC}: Rockruff 38, Bonsly 39, Sandile 40
+  (41,66) Trainer(4): Black Belt Kadir {HC}: Trapinch (Velmoran) 38, Gible 39, Hippopotas 40
+  (33,27) Trainer(4): Cool Trainer Rashid {HC}: Sandile 38, Gible 39, Sandshrew 40
+ITEMS: Hard Stone (15,91); Hyper Potion (56,95); Ultra Ball (13,59); Super Repel (18,17); Rare Bone (56,25)
+HIDDEN: Star Piece (23,98); Soft Sand (49,38)
+GIVEN: Missing Rib Socket: Sun Stone; Missing Rib Socket: Rare Bone
+DOORS: Copperdune [610] (34,119); Sunbleach Flats [613] (34,0)
+PUZZLE BOXES: c05_tog_1
+
+### 604 Static Tunnels
+WILD
+  Cave: Bronzor 37-41 (12%), Pawmo 37-41 (12%), Baltoy 37-41 (11%), Drifloon 37-41 (11%), Flaaffy 37-41 (11%), Klink 37-41 (10%), Orthworm 37-41 (10%), Golett 37-41 (8%), Tynamo 37-41 (8%), Pawmi 37-41 (7%)
+  after Badge 8: Cave: Noibat 54-57, Durant 54-57, Joltik 54-57
+  after Badge 12: Cave: Zubat 70-73, Magnemite 70-73
+TRAINERS
+  (15,23) Trainer(3): Hiker Garrick {HC}: Magnemite 39, Onix 40, Graveler (Alolan) 40, Boldore 41
+  (28,17) Trainer(3): Burglar Sly {HC}: Joltik 39, Liepard 40, Magneton 41
+ITEMS: Metal Coat (5,7); Super Repel (7,7); Thunder Stone (6,30); Magnet (38,30); Cell Battery (20,35); Ultra Ball (23,35); Escape Rope (33,27)
+HIDDEN: Star Piece (25,29)
+POKEMON: EW static SUNFLORA (15,5): battle Sunflora Lv 37 (Ch5+) [EW_C05_STATIC_2]
+DOORS: The Meridian Mainline [612] (3,19); The Brass Dunes [600] (40,19); Static Tunnels Depths [605] (30,7)
+
+### 605 Static Tunnels Depths
+WILD
+  Cave: Baltoy 39-42 (12%), Drifloon 39-42 (12%), Flaaffy 39-42 (12%), Orthworm 39-42 (11%), Pawmi 39-42 (11%), Bronzor 39-42 (10%), Golett 39-42 (10%), Klink 39-42 (8%), Pawmo 39-42 (8%), Tynamo 39-42 (6%)
+  after Badge 8: Cave: Noibat 54-57, Durant 54-57, Aron 54-57
+  after Badge 12: Cave: Golbat 70-73, Gastly 70-73, Magneton 70-73, Pupitar 70-73, Metang 70-73
+TRAINERS
+  (26,20) Trainer(3): Poké Maniac Otho {HC}: Bagon 40, Dratini 41, Larvitar 42
+ITEMS: Star Piece (3,18); Max Ether (2,25); Hyper Potion (22,7); Dusk Ball (30,16); Rare Bone (9,22)
+HIDDEN: Synthetic Seed (18,22)
+GIVEN: Z-Crystal: STEELIUMZ: Steelium Z
+STONES: Steelium Z (3,27) Z-Crystal: STEELIUMZ
+DOORS: Static Tunnels [604] (18,30)
+
+### 606 Temple of the Noon Sun
+ITEMS: Sun Stone (6,4)
+QUEST (7,9) Sona: "The Noon Bell" [OS_OCTAVE_NOON_BELL] ch6, badges >= 4 | Clay tablet: the old sun temple's light-shaft has filled with sand. Its keeper needs diggers. Its keeper says she knew you'd read this. | Find the keeper of the Temple of the Noon Sun. > Dig the three sand drifts out of the temple's light-shaft. > The shaft is clear. Be in the temple at noon (any time of day, not at night). | reward: $1500, Sun Stone +3 OSSARIA
+
+### 611 Copperdune Pokémon Center
+DOORS: Copperdune [610] (9,15)
+
+### 941 Elector's Palace - Shelf Archive
+GIVEN: X3 Ledger Vault (Ability Capsule): Ability Capsule
+DOORS: Elector's Palace - Mural Gallery [207] (11,17)
+
+### 609 Rib Road Dune Grotto
+WILD
+  Cave: Drifloon 38-42 (12%), Flaaffy 38-42 (12%), Golett 38-42 (12%), Trapinch 38-42 (12%), Baltoy 38-42 (10%), Sandshrew 38-42 (10%), Silicobra 38-42 (10%), Klawf 38-42 (6%), Rockruff 38-42 (6%), Sigilyph 39-42 (6%), Heatmor 39-42 (4%)
+ITEMS: Exp. Candy M (11,6); Heart Scale (27,6); Shell Bell (7,12)
+
+### 614 Static Tunnels Rootway
+WILD
+  Cave: Baltoy 39-42 (12%), Drifloon 39-42 (12%), Flaaffy 39-42 (12%), Orthworm 39-42 (11%), Pawmi 39-42 (11%), Bronzor 39-42 (10%), Golett 39-42 (10%), Klink 39-42 (8%), Pawmo 39-42 (8%), Tynamo 39-42 (6%)
+ITEMS: Exp. Candy M (20,7); Heart Scale (10,12); Quick Claw (17,10)
+
+### 615 Static Tunnels Grotto
+WILD
+  Cave: Bronzor 37-41 (12%), Pawmo 37-41 (12%), Baltoy 37-41 (11%), Drifloon 37-41 (11%), Flaaffy 37-41 (11%), Klink 37-41 (10%), Orthworm 37-41 (10%), Golett 37-41 (8%), Tynamo 37-41 (8%), Pawmi 37-41 (7%)
+ITEMS: Exp. Candy M (22,7); Heart Scale (19,10); Magnet (13,9)
+
+### 616 Brass Dunes Rootway
+WILD
+  Cave: Electrike 36-40 (10%), Rufflet 36-40 (10%), Sandshrew 36-40 (10%), Silicobra 36-40 (10%), Baltoy 36-40 (8%), Cacnea 36-40 (8%), Drifloon 36-40 (8%), Flaaffy 36-40 (8%), Trapinch 36-40 (8%), Wattrel 36-40 (8%), Flamigo 37-40 (6%), Orthworm 37-40 (6%)
+ITEMS: Exp. Candy M (5,12); Heart Scale (9,10); Ability Capsule (20,9)
+STATIC: RB Brass-Coil Sandaconda (14,11): boss Brass-Coil Sandaconda Sandaconda Lv 44, 2 bar(s) [Earthquake/Earth Power/Outrage/Iron Defense]
+
+### 617 Rib Road Sunken Cellar
+WILD
+  Cave: Drifloon 38-42 (12%), Flaaffy 38-42 (12%), Golett 38-42 (12%), Trapinch 38-42 (12%), Baltoy 38-42 (10%), Sandshrew 38-42 (10%), Silicobra 38-42 (10%), Klawf 38-42 (6%), Rockruff 38-42 (6%), Sigilyph 39-42 (6%), Heatmor 39-42 (4%)
+ITEMS: Exp. Candy M (8,14); Heart Scale (30,6); Moon Stone (10,10)
+
+### 618 Static Tunnels Den
+WILD
+  Cave: Baltoy 39-42 (12%), Drifloon 39-42 (12%), Flaaffy 39-42 (12%), Orthworm 39-42 (11%), Pawmi 39-42 (11%), Bronzor 39-42 (10%), Golett 39-42 (10%), Klink 39-42 (8%), Pawmo 39-42 (8%), Tynamo 39-42 (6%)
+ITEMS: Exp. Candy M (6,6); Heart Scale (25,7); Shiny Stone (20,8)
+
+### 619 Static Tunnels Hollow
+WILD
+  Cave: Bronzor 37-41 (12%), Pawmo 37-41 (12%), Baltoy 37-41 (11%), Drifloon 37-41 (11%), Flaaffy 37-41 (11%), Klink 37-41 (10%), Orthworm 37-41 (10%), Golett 37-41 (8%), Tynamo 37-41 (8%), Pawmi 37-41 (7%)
+ITEMS: Exp. Candy M (6,12); Heart Scale (10,8); Silver Powder (23,11)
+

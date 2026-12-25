@@ -205,6 +205,7 @@ def chapters_of(log)
   File.foreach(log, encoding: "utf-8", invalid: :replace) do |l|
     l = l.scrub.chomp
     if (m = /RESULT step V102 (\d+) -> (\d+)/.match(l)) then ch = m[2].to_i; next end
+    if (m = /\ARESULT start: .* CH=(\d+)/.match(l)) then ch = m[1].to_i; next end      # a walk that starts from a later act's save
     o = parts[ch]
     case l
     when /\ARESULT map (\d+) \((-?\d+),(-?\d+)\) -> (\d+) \((-?\d+),(-?\d+)\)/ then o << [:map, $4.to_i, "from #{$1} (#{$2},#{$3}) to (#{$5},#{$6})"]
