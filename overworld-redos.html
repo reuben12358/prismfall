@@ -1,707 +1,619 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Pokémon Prismfall — Reboot Cast Portraits + Gen-5 Overworld Redo Studio (44 Cast · Preview Only)</title>
+<title>Pokémon Prismfall — Overworld v3 Art Review Studio (62 Rebuilt Sprites)</title>
 <style>
   :root {
-    --bg:#0b0f19; --card:#131a2a; --card2:#192238; --border:#273454;
-    --text:#e6edf7; --muted:#94a3b8; --gold:#f5c451; --green:#22c55e;
-    --cyan:#38bdf8; --red:#f43f5e; --purple:#a855f7;
+    --bg:#0a0e17; --card:#121929; --card2:#182236; --border:#263452;
+    --text:#eef2ff; --muted:#94a3b8; --gold:#f5c451; --green:#22c55e;
+    --cyan:#38bdf8; --red:#ef4444; --purple:#c084fc;
   }
   * { box-sizing:border-box; }
   body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
-  .wrap { max-width:1420px; margin:0 auto; padding:22px 18px 96px; }
-  .topbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:10px; }
-  h1 { margin:0; font-size:23px; display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
-  .pill { font-size:12px; font-weight:800; padding:3px 10px; border-radius:999px; background:rgba(56,189,248,.16); border:1px solid rgba(56,189,248,.5); color:#7dd3fc; }
-  .pill.safe { background:rgba(34,197,94,.16); border-color:rgba(34,197,94,.55); color:#86efac; }
-  .pill.newb { background:rgba(245,196,81,.18); border-color:rgba(245,196,81,.55); color:#fde68a; font-size:11px; padding:2px 8px; }
-  .pill.reb { background:rgba(168,85,247,.22); border-color:rgba(192,132,252,.6); color:#e9d5ff; font-size:11px; padding:2px 8px; }
-  .sub { color:var(--muted); margin:0 0 16px; font-size:14px; }
-  .safe-banner { background:linear-gradient(90deg,rgba(34,197,94,.14),rgba(56,189,248,.12)); border:1px solid rgba(34,197,94,.45); border-radius:12px; padding:11px 16px; margin-bottom:16px; font-size:13.5px; color:#d1fae5; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:center; }
-  .gold-bar { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px 16px; margin-bottom:18px; display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:space-between; }
-  .gold-pair { display:flex; gap:18px; flex-wrap:wrap; align-items:center; }
-  .gold-box { display:flex; align-items:center; gap:10px; background:var(--card2); border:1px solid #334155; border-radius:10px; padding:6px 12px; }
-  .toolbar { position:sticky; top:0; z-index:30; background:rgba(11,15,25,.95); backdrop-filter:blur(8px); border:1px solid var(--border); border-radius:12px; padding:10px 14px; margin-bottom:18px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; }
-  .btn { display:inline-flex; align-items:center; gap:6px; border:none; cursor:pointer; text-decoration:none; padding:7px 13px; border-radius:8px; font-weight:700; font-size:13px; background:var(--gold); color:#111622; }
-  .btn.green { background:var(--green); color:#05140c; }
-  .btn.sec { background:var(--card2); color:#e2e8f0; border:1px solid var(--border); }
-  .btn.sec.active { background:var(--purple); color:#fff; border-color:var(--purple); }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(620px,1fr)); gap:16px; }
-  @media (max-width:680px) { .grid { grid-template-columns:1fr; } }
-  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:12px; transition:border-color .15s; }
-  .card.v-approve { border-color:var(--green); }
-  .card.v-tweak { border-color:var(--gold); }
-  .card.v-redo { border-color:var(--red); }
-  .card.hidden-approved { display:none; }
-  .head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; }
-  .title { font-size:18px; font-weight:800; color:#fff; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-  .role { font-size:12.5px; color:#93c5fd; font-weight:600; }
-  .notes { font-size:12.5px; color:#cbd5e1; background:var(--card2); border-left:3px solid var(--cyan); padding:7px 11px; border-radius:8px; }
-  .stage { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  @media (max-width:560px) { .stage { grid-template-columns:1fr; } }
-  .box { background:#182034; border:1px solid #2b3959; border-radius:10px; padding:10px; display:flex; flex-direction:column; align-items:center; gap:6px; justify-content:center; }
-  .box.new-box { border-color:rgba(34,197,94,.55); background:#132325; }
-  .box.port-box { border-color:rgba(192,132,252,.55); background:#1b1630; }
-  .box-lbl { font-size:11px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:var(--muted); }
-  .box-lbl.old { color:#fca5a5; }
-  .box-lbl.new { color:#86efac; }
-  .box-lbl.port { color:#e9d5ff; }
-  .dir-labels { display:grid; grid-template-columns:repeat(4,1fr); width:256px; text-align:center; font-size:10px; color:var(--muted); font-weight:700; }
-  .ref-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:center; }
-  @media (max-width:560px) { .ref-row { grid-template-columns:1fr; } }
-  .px { image-rendering:pixelated; }
-  .sheet-drawer { display:none; background:#141b2c; border:1px dashed #3b4c72; border-radius:10px; padding:12px; text-align:center; }
-  .sheet-drawer.open { display:block; }
-  .controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
-  .vbtn { border:1px solid var(--border); background:var(--card2); color:#cbd5e1; padding:6px 11px; border-radius:8px; font-size:12.5px; font-weight:700; cursor:pointer; }
-  .vbtn:hover { filter:brightness(1.15); }
-  .vbtn.approve.on { background:var(--green); color:#05140c; border-color:var(--green); }
+  .wrap { max-width:1440px; margin:0 auto; padding:20px 16px 80px; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:10px; }
+  h1 { margin:0; font-size:23px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .pill { font-size:11.5px; font-weight:800; padding:4px 10px; border-radius:999px; background:rgba(34,197,94,.16); border:1px solid rgba(34,197,94,.5); color:#86efac; }
+  .pill.cyan { background:rgba(56,189,248,.14); border-color:rgba(56,189,248,.45); color:#7dd3fc; }
+  .sub { margin:0 0 14px; font-size:13.5px; color:var(--muted); }
+  .btn { border:1px solid var(--border); background:var(--card2); color:var(--text); padding:7px 12px; border-radius:9px; font-size:12.5px; font-weight:700; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
+  .btn:hover { filter:brightness(1.14); }
+  .btn.active { background:var(--cyan); color:#06121f; border-color:var(--cyan); }
+  .btn.green { background:var(--green); color:#052e16; border-color:var(--green); }
+  .btn.gold { background:var(--gold); color:#111622; border-color:var(--gold); }
+  .bench-bar { background:linear-gradient(135deg,#131d33,#181530); border:1px solid rgba(245,196,81,.45); border-radius:14px; padding:12px 14px; margin-bottom:14px; }
+  .bench-head { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+  .bench-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+  @media (max-width:960px) { .bench-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:540px) { .bench-grid { grid-template-columns:1fr; } }
+  .bench-card { background:#111827; border:1px solid #2b3959; border-radius:10px; padding:8px 10px; display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .bench-lbl { font-size:11.5px; font-weight:800; color:var(--gold); display:flex; gap:6px; align-items:center; }
+  .bench-sub { font-size:10.5px; color:var(--muted); font-weight:600; }
+  .toolbar { position:sticky; top:0; z-index:40; background:rgba(10,14,23,.95); backdrop-filter:blur(8px); border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-bottom:16px; display:flex; flex-direction:column; gap:8px; }
+  .tb-row { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  .tb-grp { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  input.search { background:#0d1322; border:1px solid #334155; color:var(--text); border-radius:8px; padding:6px 10px; font-size:12.5px; width:190px; }
+  select.ctrl { background:#0d1322; border:1px solid #334155; color:var(--text); border-radius:8px; padding:6px 8px; font-size:12px; font-weight:600; }
+  .stat-pill { font-size:12px; font-weight:700; color:#cbd5e1; background:var(--card2); padding:5px 10px; border-radius:8px; border:1px solid var(--border); }
+  .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  @media (max-width:1080px) { .grid { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:10px; transition:border-color .15s; }
+  .card.v-approve { border-color:var(--green); box-shadow:0 0 0 1px rgba(34,197,94,.25); }
+  .card.v-tweak { border-color:var(--gold); box-shadow:0 0 0 1px rgba(245,196,81,.3); }
+  .card.v-redo { border-color:var(--red); box-shadow:0 0 0 1px rgba(239,68,68,.35); }
+  .card-head { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap; }
+  .cname { font-size:17px; font-weight:800; color:#fff; display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+  .badge { font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:6px; background:#1e293b; color:#93c5fd; border:1px solid #334155; }
+  .badge.wide { background:rgba(192,132,252,.16); color:#e9d5ff; border-color:rgba(192,132,252,.45); }
+  .badge.asym { background:rgba(245,196,81,.15); color:#fde68a; border-color:rgba(245,196,81,.4); }
+  .cmeta { font-size:11.5px; color:var(--muted); margin-top:2px; }
+  .stage-wrap { display:flex; flex-direction:column; gap:8px; }
+  .ow-row { display:grid; grid-template-columns:1fr; gap:8px; }
+  .ow-row.compare { grid-template-columns:1fr; }
+  .panel { background:#111827; border:1px solid #2b3959; border-radius:10px; padding:8px 10px; display:flex; flex-direction:column; align-items:center; gap:5px; overflow-x:auto; }
+  .panel.new-p { border-color:rgba(34,197,94,.55); background:#0f1f1e; }
+  .panel.old-p { border-color:rgba(239,68,68,.38); background:#1d1420; }
+  .plbl { font-size:10.5px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:var(--muted); width:100%; display:flex; justify-content:space-between; align-items:center; }
+  .plbl.new { color:#86efac; }
+  .plbl.old { color:#fca5a5; }
+  .ref-strip { display:flex; align-items:center; justify-content:space-around; gap:10px; flex-wrap:wrap; background:#0f1626; border:1px solid #24314f; border-radius:10px; padding:8px 10px; }
+  .ref-cell { display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .ref-cap { font-size:10px; font-weight:800; text-transform:uppercase; color:var(--muted); letter-spacing:.4px; }
+  canvas.px, img.px { image-rendering:pixelated; image-rendering:crisp-edges; display:block; }
+  .clickable { cursor:zoom-in; }
+  .vrow { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  .vbtns { display:flex; gap:6px; flex-wrap:wrap; }
+  .vbtn { border:1px solid var(--border); background:var(--card2); color:#cbd5e1; padding:5px 10px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer; }
+  .vbtn:hover { filter:brightness(1.16); }
+  .vbtn.approve.on { background:var(--green); color:#052e16; border-color:var(--green); }
   .vbtn.tweak.on { background:var(--gold); color:#111622; border-color:var(--gold); }
   .vbtn.redo.on { background:var(--red); color:#fff; border-color:var(--red); }
-  textarea.fb { width:100%; min-height:42px; resize:vertical; background:#0d1322; color:var(--text); border:1px solid #2b3959; border-radius:8px; padding:7px 10px; font-family:inherit; font-size:13px; }
-  .roadmap { margin-top:26px; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; }
-  .roadmap h2 { margin:0 0 8px; font-size:16px; color:var(--gold); }
-  .roadmap p { margin:4px 0; font-size:13px; color:#cbd5e1; }
-  .toast { position:fixed; bottom:20px; right:20px; z-index:60; background:#111827; border:1px solid var(--green); color:#ecfdf5; padding:10px 16px; border-radius:10px; font-size:13px; font-weight:700; display:none; gap:10px; align-items:center; box-shadow:0 12px 30px rgba(0,0,0,.55); }
-  .toast.show { display:flex; }
-  .stat-pill { font-size:12.5px; font-weight:700; color:#cbd5e1; background:var(--card2); padding:5px 10px; border-radius:8px; border:1px solid var(--border); }
+  .chips { display:flex; gap:5px; flex-wrap:wrap; }
+  .chip { font-size:11px; font-weight:700; padding:3px 7px; border-radius:6px; background:#0d1526; border:1px solid #2b3a59; color:#94a3b8; cursor:pointer; }
+  .chip:hover { border-color:var(--cyan); color:#e2e8f0; }
+  textarea.fb { width:100%; min-height:38px; resize:vertical; background:#0b1120; color:var(--text); border:1px solid #2b3959; border-radius:8px; padding:6px 9px; font-family:inherit; font-size:12.5px; }
+  textarea.fb:focus { outline:none; border-color:var(--cyan); }
+  .modal-bg { position:fixed; inset:0; z-index:90; background:rgba(5,8,15,.86); display:none; align-items:center; justify-content:center; padding:16px; }
+  .modal-bg.open { display:flex; }
+  .modal { background:var(--card); border:1px solid var(--cyan); border-radius:14px; max-width:94vw; max-height:92vh; overflow:auto; padding:16px 18px; display:flex; flex-direction:column; gap:12px; }
+  .toast { position:fixed; bottom:20px; right:20px; z-index:100; background:#0f172a; border:1px solid var(--green); color:#ecfdf5; padding:10px 16px; border-radius:10px; font-size:13px; font-weight:700; display:none; box-shadow:0 12px 30px rgba(0,0,0,.6); }
+  .toast.show { display:block; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
     <h1>
-      🎨 Reboot Cast Portraits + Gen-5 Overworld Studio
-      <span class="pill">44 Cast · Reboot (9) + Batch 3 (13) + Batch 2 (10) + Batch 1 (12)</span>
-      <span class="pill safe">PREVIEW ONLY</span>
+      🎨 Prismfall Overworld v3 Art Studio
+      <span class="pill">🟢 62 / 62 IMAGE-FIRST V3 · LIVE ON MAIN @ da70de9</span>
+      <span class="pill cyan">Synced to prismfall-play @ e77c58f</span>
     </h1>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <a class="btn sec" href="index.html">🏠 Master Hub</a>
-      <a class="btn sec" href="story-blueprint.html">📖 Story Rev 2.1</a>
-      <a class="btn sec" href="channel1-characters.html">🎬 Battle Flipbooks</a>
-      <a class="btn sec" href="velmora-forms.html">✨ Velmoran Forms</a>
+      <a class="btn" href="index.html">🏠 Master Hub</a>
+      <a class="btn" href="reboot-studio.html">⚔️ Battle Flipbooks</a>
+      <a class="btn" href="https://reuben12358.github.io/prismfall-play/" target="_blank" rel="noopener">🎮 Play Live Build ↗</a>
     </div>
   </div>
   <p class="sub">
-    <strong>NEW:</strong> All 9 Reboot Core Cast Desolation <code>96×96</code> portraits + matching Gen-5 <code>128×192</code> overworlds (<code>Orin, Reid, Tessa, Mila, Roman, Ilana, Vex, Hollis, Solis</code>) AND all 13 Batch 3 Faction overworld redos!
+    All <strong>62 rebuilt overworlds</strong> (13 Main Cast · 12 Gym Leaders · 37 Trainer Classes = 87 synced sheets) playing live 4-direction walk animations at exact integer pixel scale, side-by-side with <strong>Before (old ASCII factory)</strong>, <strong>Canonical Battle Front</strong>, <strong>Portrait</strong>, and <strong>Solid-Black Silhouette</strong>. Vote Approve / Tweak / Redo, jot notes, and click <strong>Copy Feedback</strong> to send fixes straight back.
   </p>
 
-  <div class="safe-banner">
-    <div><strong>🛡️ ZERO FILES MODIFIED ON <code>main</code>:</strong> Every portrait and overworld below is a <strong>preview-only</strong> build. Nothing gets installed into <code>graphics/Portraits/</code> or <code>graphics/Characters/</code> until you approve!</div>
-    <div style="font-size:12px;opacity:.9;">Desolation 48×48 exact2x · B2W2 16×24 exact2x · Left == mirror(Right) 0.0%</div>
-  </div>
-
-  <div class="gold-bar">
-    <div>
-      <strong style="color:var(--gold);font-size:14px;">⭐ Gold-Standard Scale &amp; Style Benchmarks</strong>
-      <div style="font-size:12.5px;color:var(--muted);">Overworlds match Valen &amp; Marisol 1:1; Reboot Cast portraits match untouched Pokémon Desolation (SHIV/NOVA/GARRET) close-up framing!</div>
-    </div>
-    <div class="gold-pair">
-      <div class="gold-box">
-        <img class="px" src="media/ow_redo_v1/GOLD_VALEN_WALK.png?v=3" width="256" height="96" alt="Valen Gold Standard Walk" />
-        <span style="font-size:11px;font-weight:800;color:#7dd3fc;">VALEN<br/>14×21</span>
+  <div class="bench-bar" id="benchBar">
+    <div class="bench-head">
+      <div>
+        <strong style="color:var(--gold);font-size:14px;">⭐ Row 1 Gold Benchmarks — Live 4-Dir Walk Reference</strong>
+        <span style="font-size:12px;color:var(--muted);margin-left:8px;">JUNO (Prismfall) · GARRET · NOVA · SHIV (Desolation E6) — exact same integer zoom &amp; speed as every card below</span>
       </div>
-      <div class="gold-box">
-        <img class="px" src="media/ow_redo_v1/GOLD_MARISOL_WALK.png?v=3" width="256" height="96" alt="Marisol Gold Standard Walk" />
-        <span style="font-size:11px;font-weight:800;color:#d8b4fe;">MARISOL<br/>12×20</span>
-      </div>
+      <button class="btn" id="toggleBenchBtn" onclick="toggleBench()">Hide Benchmarks</button>
     </div>
+    <div class="bench-grid" id="benchGrid"></div>
   </div>
 
   <div class="toolbar">
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-      <button class="btn sec active" id="tabReboot" onclick="setBatch('reboot')">✨ Reboot Cast (9)</button>
-      <button class="btn sec" id="tabB3" onclick="setBatch('batch3')">⚔️ Batch 3 · Factions (13)</button>
-      <button class="btn sec" id="tabB2" onclick="setBatch('batch2')">Batch 2 (10)</button>
-      <button class="btn sec" id="tabB1" onclick="setBatch('batch1')">Batch 1 (12)</button>
-      <button class="btn sec" id="tabAll" onclick="setBatch('all')">All (44)</button>
-      <span class="stat-pill" id="statCounts">0 Approved · 0 Tweak · 0 Redo</span>
-      <button class="btn sec" id="toggleApprovedBtn" onclick="toggleShowApproved()">👁️ Show Approved (0)</button>
+    <div class="tb-row">
+      <div class="tb-grp">
+        <button class="btn active" id="tab-all" onclick="setTab('all')">📦 All (62)</button>
+        <button class="btn" id="tab-main" onclick="setTab('main')">🌟 Main Cast (13)</button>
+        <button class="btn" id="tab-gyms" onclick="setTab('gyms')">🏆 Gym Leaders (12)</button>
+        <button class="btn" id="tab-classes" onclick="setTab('classes')">⚔️ Trainer Classes (37)</button>
+      </div>
+      <div class="tb-grp">
+        <span class="stat-pill" id="statCounts">0 / 62 Reviewed</span>
+        <button class="btn green" onclick="copyFeedback()">📋 Copy Feedback</button>
+        <button class="btn" onclick="resetAll()">↺ Reset</button>
+      </div>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button class="btn green" onclick="copyFeedback()">📋 Copy Feedback</button>
-      <button class="btn sec" onclick="resetAll()">↺ Reset</button>
+    <div class="tb-row">
+      <div class="tb-grp">
+        <input class="search" id="searchBox" type="text" placeholder="Search name, role, wave..." oninput="renderGrid()" />
+        <select class="ctrl" id="filterStatus" onchange="renderGrid()">
+          <option value="all">Filter: All Statuses</option>
+          <option value="unreviewed">Unreviewed Only</option>
+          <option value="tweak">Needs Tweak</option>
+          <option value="redo">Needs Redo</option>
+          <option value="approve">Approved Only</option>
+        </select>
+        <button class="btn" id="hideAppBtn" onclick="toggleHideApproved()">👁️ Hide Approved</button>
+      </div>
+      <div class="tb-grp">
+        <button class="btn" id="playBtn" onclick="togglePlay()">⏸ Pause</button>
+        <button class="btn" onclick="stepFrame()">⏭ Step</button>
+        <select class="ctrl" id="speedSel" onchange="setSpeed()">
+          <option value="320">Speed: Slow</option>
+          <option value="180" selected>Speed: Game (1×)</option>
+          <option value="110">Speed: Fast</option>
+        </select>
+        <select class="ctrl" id="zoomSel" onchange="setZoom()">
+          <option value="1">Zoom: 1× (32×48)</option>
+          <option value="2" selected>Zoom: 2× (64×96)</option>
+          <option value="3">Zoom: 3× (96×144)</option>
+        </select>
+        <select class="ctrl" id="bgSel" onchange="setBg()">
+          <option value="grass" selected>Ground: 🌿 Grass</option>
+          <option value="stone">Ground: 🪨 Stone</option>
+          <option value="dark">Ground: 🌑 Dark</option>
+        </select>
+        <button class="btn active" id="cmpBtn" onclick="toggleCompare()">⚖️ Before vs After: ON</button>
+      </div>
     </div>
-  </div>
-
-  <div id="rebootProofWrap" style="margin-bottom:18px;background:var(--card);border:1px solid rgba(192,132,252,.45);border-radius:14px;padding:14px;text-align:center;">
-    <div style="font-size:12.5px;font-weight:800;color:#e9d5ff;margin-bottom:8px;">✨ DESOLATION PORTRAIT PARITY CHECK — Untouched SHIV / NOVA / GARRET (Top Left) vs. All 9 New Reboot Cast Portraits</div>
-    <img class="px" src="media/ow_redo_v1/REBOOT_PORTRAITS_PROOF.png?v=3" style="max-width:100%;height:auto;border-radius:8px;border:1px solid #334155;" alt="Desolation Portrait Parity Proof Sheet" />
   </div>
 
   <div class="grid" id="cardsGrid"></div>
+</div>
 
-  <div class="roadmap">
-    <h2>📋 Remaining Non-Exempt Overworld Queue (Only 11 Regional Classes Left!)</h2>
-    <p style="color:#86efac;"><strong>✅ DONE &amp; LIVE ABOVE FOR REVIEW:</strong> Reboot Cast Portraits + OWs (9), Batch 3 Factions (13), Batch 2 Core/Story (10), Batch 1 Leaders &amp; Meridian (12) — <strong>44 total!</strong></p>
-    <p><strong>Batch 4 (Final 11 Regional Classes):</strong> Cantor, Embalmer, Foreman, Gilder Automaton, Harpooner, Lamp Runner, Lantern Acolyte, Moon Broker, Sump Baron, Well Keeper, Wyrm Rider.</p>
-    <p style="color:#94a3b8;margin-top:6px;">Once you approve the 9 Reboot Cast base looks above, we can generate their full Desolation expression packs (neutral/happy/angry/sad/surprised/smug) + battle sprites &amp; install approved overworlds cleanly onto <code>main</code>.</p>
+<div class="modal-bg" id="sheetModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+      <strong id="modalTitle" style="font-size:16px;color:#fff;">Inspect Full 4×4 Sheet</strong>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="btn" onclick="setModalZoom(2)">2×</button>
+        <button class="btn" onclick="setModalZoom(3)">3×</button>
+        <button class="btn" onclick="closeModal()">✕ Close</button>
+      </div>
+    </div>
+    <div id="modalBody" style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:flex-start;"></div>
   </div>
 </div>
 
-<div class="toast" id="toast">
-  <span id="toastMsg">Approved!</span>
-  <button class="btn sec" style="padding:3px 9px;font-size:12px;" id="undoBtn" onclick="undoLast()">Undo</button>
-</div>
+<div class="toast" id="toast"></div>
 
 <script>
-const VER = "3";
-const STORAGE_KEY = "pf_ow_redo_v3";
-const ITEMS = [
-  {
-    "id": "REBOOT_ORIN",
-    "name": "Director Orin Vey",
-    "role": "Reboot Core Villain \u00b7 Chief Ecologist & Festival Patron",
-    "batch": "reboot",
-    "notes": "Warm, trustworthy mid-40s Festival Patron (zero cartoon villain vibes): silver-streaked auburn hair, gentle amber-hazel eyes, dark-slate ecologist coat, cream cravat & antique-gold lapel pin.",
-    "has_old": false
-  },
-  {
-    "id": "REBOOT_REID",
-    "name": "Reid",
-    "role": "Reboot Rival #1 \u00b7 Hometown Golden Boy (Ch 1\u201320)",
-    "batch": "reboot",
-    "notes": "17, warm big-brother figure with sunlit tousled chestnut hair, bright open grin, coastal sea-blue & cream windbreaker with crimson collar trim & white/red sneakers.",
-    "has_old": false
-  },
-  {
-    "id": "REBOOT_TESSA",
-    "name": "Tessa",
-    "role": "Reboot Rival #2 \u00b7 Sharp Practical Cynic (Ch 1\u201320)",
-    "batch": "reboot",
-    "notes": "16, guarded sharp-tongued carer with messy dark-brown chin bob, piercing emerald eyes, worn olive field parka, rust-tan knit scarf & sturdy brown boots.",
-    "has_old": false
-  },
-  {
-    "id": "REBOOT_MILA",
-    "name": "Mila",
-    "role": "Reboot Rival #3 \u00b7 Frostwick Storm-Waystation Ranger (Ch 3\u201320)",
-    "batch": "reboot",
-    "notes": "17, warm fearless northern ranger with copper-auburn side braid, rosy cold-weather cheeks, sky-blue eyes & cream fur-trimmed crimson/teal Nordic winter anorak.",
-    "has_old": false
-  },
-  {
-    "id": "REBOOT_ROMAN",
-    "name": "Roman",
-    "role": "Reboot Rival #4 \u00b7 Crownhaven Realist (Ch 4\u201320)",
-    "batch": "reboot",
-    "notes": "18, disciplined proud realist with sleek angular jet-black hair, cold steel-silver eyes, tailored knee-length charcoal academy coat with crimson piping & silver clasp.",
-    "has_old": false
-  },
-  {
-    "id": "REBOOT_ILANA",
-    "name": "Ilana",
-    "role": "Reboot Lieutenant #1 \u00b7 Smooth Strategist (Reid's Foil)",
-    "batch": "reboot",
-    "notes": "Mid-20s poised diplomat with long pale silver-lavender hair, cool violet-amber eyes, serene slight smile & deep-navy/ivory strategist coat with gold trim.",
-    "has_old": false
-  },
-  {
-    "id": "REBOOT_VEX",
-    "name": "Vex",
-    "role": "Reboot Lieutenant #2 \u00b7 Ruthless Street Fixer (Ch 2\u201316)",
-    "batch": "reboot",
-    "notes": "Mid-20s dangerous street fixer with spiky dark-teal undercut, piercing golden-amber eyes, faint cheek scar, battered charcoal leather jacket & frayed violet scarf.",
-    "has_old": false
-  },
-  {
-    "id": "REBOOT_HOLLIS",
-    "name": "Commander Hollis",
-    "role": "Reboot Lieutenant #3 \u00b7 Cold Mandate Military Officer",
-    "batch": "reboot",
-    "notes": "Late-30s stoic Mandate commander with close-cropped iron-grey hair, sharp flint-blue eyes, heavy dark-steel greatcoat with crimson piping & brass officer rank bars.",
-    "has_old": false
-  },
-  {
-    "id": "REBOOT_SOLIS",
-    "name": "Dr. Solis",
-    "role": "Reboot Lieutenant #4 \u00b7 Plate Researcher (Mila & Juno's Foil)",
-    "batch": "reboot",
-    "notes": "Early-30s unsettling clinical researcher with tousled pale-ash hair, round antique-brass spectacles over pale-cyan eyes, long white trenchcoat, obsidian vest & amber crystal clasp.",
-    "has_old": false
-  },
-  {
-    "id": "ASHKAAR_OFFICER",
-    "name": "Ashkaar Officer",
-    "role": "Ashkaar Legion Field Commander",
-    "batch": "batch3",
-    "notes": "Crisp Gen-5 officer build from battle sprite: swept dark hair, stern gaze, dark iron-and-crimson plate armor with bronze shoulder pauldrons & crimson officer cape.",
-    "has_old": true
-  },
-  {
-    "id": "ASHKAAR_SOLDIER_M",
-    "name": "Ashkaar Soldier (M)",
-    "role": "Ashkaar Vanguard Infantry",
-    "batch": "batch3",
-    "notes": "Bronze-iron crested legion helm, dark iron breastplate with crimson tabard & clean Gen-5 march across all 4 directions.",
-    "has_old": true
-  },
-  {
-    "id": "ASHKAAR_SOLDIER_F",
-    "name": "Ashkaar Soldier (F)",
-    "role": "Ashkaar Vanguard Infantry",
-    "batch": "batch3",
-    "notes": "Plumed dark-iron legion helm with trailing braid, crimson vanguard tunic & sharp Gen-5 4-direction walk cycle.",
-    "has_old": true
-  },
-  {
-    "id": "ASHKAAR_EMBER_RIDER",
-    "name": "Ashkaar Ember-Rider",
-    "role": "Ashkaar Cinder Cavalry Scout",
-    "batch": "batch3",
-    "notes": "Crimson hooded cowl with glowing amber goggles, flame-hemmed rider cloak & dark armored boots.",
-    "has_old": true
-  },
-  {
-    "id": "ISENMAR_OFFICER",
-    "name": "Isenmar Officer",
-    "role": "Isenmar Frost-Guard Commander",
-    "batch": "batch3",
-    "notes": "Peaked naval-winter officer cap, frost-white fur collar, dark slate-navy winter greatcoat with gold sash & polished tall boots.",
-    "has_old": true
-  },
-  {
-    "id": "ISENMAR_SOLDIER_M",
-    "name": "Isenmar Soldier (M)",
-    "role": "Isenmar Winter Infantry",
-    "batch": "batch3",
-    "notes": "Cream fur-trimmed navy ushanka cap, sky-blue wool scarf, fur-hemmed winter greatcoat & snow boots.",
-    "has_old": true
-  },
-  {
-    "id": "ISENMAR_SOLDIER_F",
-    "name": "Isenmar Soldier (F)",
-    "role": "Isenmar Winter Infantry",
-    "batch": "batch3",
-    "notes": "Blonde bob peeking from cream fur-trimmed ushanka, ice-blue scarf, winter uniform coat & crisp Gen-5 walk stride.",
-    "has_old": true
-  },
-  {
-    "id": "ISENMAR_TRENCHER",
-    "name": "Isenmar Trencher",
-    "role": "Isenmar Siege Sapper",
-    "batch": "batch3",
-    "notes": "Steel trench helmet with brass goggles, heavy slate-blue winter trenchcoat with leather cross-straps & sturdy boots.",
-    "has_old": true
-  },
-  {
-    "id": "ISENMAR_HIRDMAN",
-    "name": "Isenmar Hirdman",
-    "role": "Isenmar Jarl Guard",
-    "batch": "batch3",
-    "notes": "Nordic iron nasal helmet, full beard, fur-mantled slate-blue cloak over mail tunic & clean Gen-5 stride.",
-    "has_old": true
-  },
-  {
-    "id": "MERIDIAN_AGENT_M",
-    "name": "Meridian Agent (M)",
-    "role": "Meridian Corporate Field Operative",
-    "batch": "batch3",
-    "notes": "Glowing cyan tactical visor, neat brown hair, sleek dark charcoal corporate suit with crisp cyan badge accent.",
-    "has_old": true
-  },
-  {
-    "id": "MERIDIAN_AGENT_F",
-    "name": "Meridian Agent (F)",
-    "role": "Meridian Corporate Field Operative",
-    "batch": "batch3",
-    "notes": "High dark-teal ponytail, glowing cyan visor, tailored charcoal corporate field suit with cyan trim & boots.",
-    "has_old": true
-  },
-  {
-    "id": "HOLLOW_GRUNT_M",
-    "name": "Hollow Grunt (M)",
-    "role": "Hollow Undercity Operative",
-    "batch": "batch3",
-    "notes": "Shadowed olive-charcoal hood and lower face mask, tattered dark urban field coat & crisp dark Gen-5 outlines.",
-    "has_old": true
-  },
-  {
-    "id": "HOLLOW_GRUNT_F",
-    "name": "Hollow Grunt (F)",
-    "role": "Hollow Undercity Operative",
-    "batch": "batch3",
-    "notes": "High messy dark ponytail, forest-slate face mask & trailing scarf, dark tactical Hollow gear with crimson wrist-wrap.",
-    "has_old": true
-  },
-  {
-    "id": "OCTAVE_VESPER",
-    "name": "Octave Vesper",
-    "role": "Travelling Octave Maestro",
-    "batch": "batch2",
-    "notes": "Portrait-faithful golden-brown wavy hair parted at center, cream blouse with vivid purple-crimson neck ribbon fluttering down her back, navy pleated skirt & brown ankle boots.",
-    "has_old": true
-  },
-  {
-    "id": "OCTAVE_SINGER",
-    "name": "Octave Singer",
-    "role": "Travelling Octave Chorister",
-    "batch": "batch2",
-    "notes": "Soft lavender-lilac bob with gold side hairclip, cream-yellow choir blouse with pale sky-blue collar bow, dark navy high-waisted skirt & sleek Gen-5 walk silhouette.",
-    "has_old": true
-  },
-  {
-    "id": "MERIDIAN_KROLL",
-    "name": "Director Kroll",
-    "role": "Meridian Senior Executive",
-    "batch": "batch2",
-    "notes": "Portrait-faithful sleek black chin-length bob with side-swept bangs, tailored long black Meridian coat with crisp crimson lapel trim, white shirt & dark tie, matching Hollow Sable's true identity.",
-    "has_old": true
-  },
-  {
-    "id": "HOLLOW_SABLE",
-    "name": "Hollow Sable",
-    "role": "Undercover Hollow Operative",
-    "batch": "batch2",
-    "notes": "Matches Kroll's exact black bob & face beneath weathered charcoal-slate cowl and tattered dark cloak/poncho with crisp Gen-5 outlines across all 4 directions.",
-    "has_old": true
-  },
-  {
-    "id": "HOLLOW_THISTLE",
-    "name": "Hollow Thistle",
-    "role": "Hollow Field Scout",
-    "batch": "batch2",
-    "notes": "Ash-brown high top-knot bun clearly readable from all 4 views, olive-charcoal hooded scout tunic, flowing dark cape (consistent across all back frames), and amber leather cross-belts.",
-    "has_old": true
-  },
-  {
-    "id": "ECHO_MORWEN",
-    "name": "Echo Morwen",
-    "role": "Antumbra Mirror Echo",
-    "batch": "batch2",
-    "notes": "Regal midnight-blue flowing hair, pale skin, intense blue eyes, tall aristocratic midnight-navy coat with crimson inner collar trim & crisp Gen-5 stride.",
-    "has_old": true
-  },
-  {
-    "id": "PUNK_ZARA",
-    "name": "Riot Punk Zara",
-    "role": "Velmora Street Challenger",
-    "batch": "batch2",
-    "notes": "Spiky windswept black mohawk with bold crimson highlight streak and shaved side, warm tan skin, studded charcoal punk vest, fingerless gloves & chunky combat boots.",
-    "has_old": true
-  },
-  {
-    "id": "REFLECTION",
-    "name": "The Reflection",
-    "role": "Mirror-Realm Doppelganger",
-    "batch": "batch2",
-    "notes": "Eerie pale ice-blue skin, messy dark slate-indigo hair, silver-white zip hoodie worn open over dark indigo shirt & sleek monochrome-blue Gen-5 readability.",
-    "has_old": true
-  },
-  {
-    "id": "SIDE_CARTER",
-    "name": "Bone-Carter Guide",
-    "role": "Ossaria Burial Guild Escort",
-    "batch": "batch2",
-    "notes": "Warm dark-brown skin, long dark dreadlocks, cream-ivory desert shawl wrapped warmly around shoulders, charcoal traveling coat with leather satchel & clean Gen-5 walk stride.",
-    "has_old": true
-  },
-  {
-    "id": "WARDGUARD",
-    "name": "Crownhaven Wardguard",
-    "role": "Armored Palace Sentinel",
-    "batch": "batch2",
-    "notes": "Tall 22px gleaming silver-white full-plate knight with royal-blue crested plume helmet, gold armor trim, and vivid royal-blue cape in a disciplined Gen-5 guard march.",
-    "has_old": true
-  },
-  {
-    "id": "LEADER_NYX",
-    "name": "Leader Nyx",
-    "role": "Shadow Ops Information Broker \u00b7 Dark Warden",
-    "batch": "batch1",
-    "notes": "Complete ground-up redo from portrait & battle sprite: tall sleek Gen-5 female silhouette (21px native), dark-plum asymmetrical wavy hair, silver crescent earring, amber-gold eyes, burgundy capelet over flared black coat & heeled boots.",
-    "has_old": true
-  },
-  {
-    "id": "LEADER_ROOK",
-    "name": "Leader Rook",
-    "role": "Stormfront Warden \u00b7 Electric Gym",
-    "batch": "batch1",
-    "notes": "Fixed bulky/fat side profile completely \u2014 lean athletic B2W2 proportions, bleached undercut, electric teal/yellow collar trim, crisp blue eyes & clean walking stride in all 4 directions.",
-    "has_old": true
-  },
-  {
-    "id": "LEADER_MAGNUS",
-    "name": "Leader Magnus",
-    "role": "Ironworks Warden \u00b7 Steel Gym",
-    "batch": "batch1",
-    "notes": "Refined Gen-5 authority: swept silver-grey hair, spectacles, tailored steel-grey waistcoat, and dark metallic prosthetic left arm kept 100% consistent across all 16 walk frames.",
-    "has_old": true
-  },
-  {
-    "id": "LARCH",
-    "name": "Professor Larch",
-    "role": "Velmora Regional Pok\u00e9mon Professor",
-    "batch": "batch1",
-    "notes": "Matched portrait accurately: warm tan-brown skin, red-amber field goggles resting on white hair, swinging thick white braid from behind, and ochre expedition coat.",
-    "has_old": true
-  },
-  {
-    "id": "LEADER_CORVIN",
-    "name": "Leader Corvin",
-    "role": "Plague Alchemist \u00b7 Poison Warden",
-    "batch": "batch1",
-    "notes": "True chunky Gen-5 16x24 pixel art so his pale cream plague-beak mask, sharp green eyes, messy jet-black hair, and olive trench coat read clearly from Front, Left, and Right!",
-    "has_old": true
-  },
-  {
-    "id": "MERIDIAN_ASHE",
-    "name": "Commander Ashe",
-    "role": "Meridian Intelligence Commander",
-    "batch": "batch1",
-    "notes": "Portrait-faithful asymmetrical burgundy bob with front silver streak, glasses, crisp tailored charcoal-burgundy Meridian suit & clean Gen-5 walk silhouette.",
-    "has_old": true
-  },
-  {
-    "id": "LEADER_BASTIAN",
-    "name": "Leader Bastian",
-    "role": "Mine Warden \u00b7 Rock/Ground Gym",
-    "batch": "batch1",
-    "notes": "Chunky Gen-5 miner build with brass mining helmet, glowing warm headlamp, trim grey-brown beard, and heavy work coat.",
-    "has_old": true
-  },
-  {
-    "id": "LEADER_BRANN",
-    "name": "Leader Brann",
-    "role": "Forge Warden \u00b7 Fire/Steel Craftsman",
-    "batch": "batch1",
-    "notes": "Broad-shouldered Gen-5 master smith (22px tall) with full auburn beard, headband, bare muscular arms, and dark leather forge apron.",
-    "has_old": true
-  },
-  {
-    "id": "LEADER_ANJA",
-    "name": "Leader Anja",
-    "role": "Ice Warden \u00b7 Frost-Peaks Gym",
-    "batch": "batch1",
-    "notes": "Portrait-faithful silver-slate hair swept into a back bun, warm tan skin, bright ice-blue scarf (fluttering on step frames), and fur-trimmed brown winter parka.",
-    "has_old": true
-  },
-  {
-    "id": "MERIDIAN_DIRECTORATE",
-    "name": "Meridian Directorate",
-    "role": "Meridian High Command Officer",
-    "batch": "batch1",
-    "notes": "Full Gen-5 overhaul: crisp peaked military cap, glowing cyan tactical visor, crimson left armband, and long charcoal command coat with sharp black outlines.",
-    "has_old": true
-  },
-  {
-    "id": "MERIDIAN_ADMIN",
-    "name": "Meridian Admin",
-    "role": "Meridian Executive Admin",
-    "batch": "batch1",
-    "notes": "Portrait-faithful silver-streaked hair, glowing cyan tech monocle over left eye, dark high-collar coat with gold shoulder epaulets.",
-    "has_old": true
-  },
-  {
-    "id": "MERIDIAN_QUENT",
-    "name": "Meridian Quent",
-    "role": "Meridian Lead Researcher",
-    "batch": "batch1",
-    "notes": "Tousled copper hair, rectangular glasses, crisp white/cyan lab coat over dark tactical shirt \u2014 clean Gen-5 readability in all 4 views.",
-    "has_old": true
-  }
-];
+const STUDIO = {"bench":[{"id":"JUNO","name":"Juno","tag":"Beloved Prismfall Benchmark"},{"id":"GARRET","name":"Garret","tag":"Desolation E6 Benchmark"},{"id":"NOVA","name":"Nova","tag":"Desolation E6 Benchmark"},{"id":"SHIV","name":"Shiv","tag":"Desolation E6 Benchmark"}],"items":[{"id":"REID","group":"main","name":"Reid","role":"Rival \u00b7 Main Cast","wave":"Slice","file":"REID.png","v3":"media/ow_v3/v3/REID.png","old":"media/ow_v3/old/REID.png","tr":"media/ow_v3/tr/REID.png","pt":"media/ow_v3/pt/REID.png","w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":20,"asym":false,"tr_w":160,"tr_h":160},{"id":"TESSA","group":"main","name":"Tessa","role":"Rival \u00b7 Main Cast","wave":"A1","file":"TESSA.png","v3":"media/ow_v3/v3/TESSA.png","old":"media/ow_v3/old/TESSA.png","tr":"media/ow_v3/tr/TESSA.png","pt":"media/ow_v3/pt/TESSA.png","w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":20,"asym":false,"tr_w":160,"tr_h":160},{"id":"MILA","group":"main","name":"Mila","role":"Rival \u00b7 Main Cast","wave":"A1","file":"MILA.png","v3":"media/ow_v3/v3/MILA.png","old":"media/ow_v3/old/MILA.png","tr":"media/ow_v3/tr/MILA.png","pt":"media/ow_v3/pt/MILA.png","w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":19,"asym":false,"tr_w":160,"tr_h":160},{"id":"ROMAN","group":"main","name":"Roman","role":"Rival \u00b7 Main Cast","wave":"A1","file":"ROMAN.png","v3":"media/ow_v3/v3/ROMAN.png","old":"media/ow_v3/old/ROMAN.png","tr":"media/ow_v3/tr/ROMAN.png","pt":"media/ow_v3/pt/ROMAN.png","w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":19,"asym":false,"tr_w":160,"tr_h":160},{"id":"MINA","group":"main","name":"Mina","role":"Little Sister \u00b7 Main Cast","wave":"A1","file":"MINA.png","v3":"media/ow_v3/v3/MINA.png","old":"media/ow_v3/old/MINA.png","tr":null,"pt":"media/ow_v3/pt/MINA.png","w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":20,"asym":false,"tr_w":0,"tr_h":0},{"id":"ORIN","group":"main","name":"Orin Vey","role":"Director \u00b7 Main Cast","wave":"A2","file":"ORIN.png","v3":"media/ow_v3/v3/ORIN.png","old":"media/ow_v3/old/ORIN.png","tr":"media/ow_v3/tr/ORIN.png","pt":"media/ow_v3/pt/ORIN.png","w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":20,"asym":false,"tr_w":160,"tr_h":160},{"id":"ILANA","group":"main","name":"Ilana","role":"Fixer \u00b7 Main Cast","wave":"A2","file":"ILANA.png","v3":"media/ow_v3/v3/ILANA.png","old":"media/ow_v3/old/ILANA.png","tr":"media/ow_v3/tr/ILANA.png","pt":"media/ow_v3/pt/ILANA.png","w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":22,"asym":false,"tr_w":160,"tr_h":160},{"id":"VEX","group":"main","name":"Vex","role":"Fixer \u00b7 Main Cast","wave":"A2","file":"VEX.png","v3":"media/ow_v3/v3/VEX.png","old":"media/ow_v3/old/VEX.png","tr":"media/ow_v3/tr/VEX.png","pt":"media/ow_v3/pt/VEX.png","w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":20,"asym":false,"tr_w":160,"tr_h":160},{"id":"SOLIS","group":"main","name":"Dr. Solis","role":"Researcher \u00b7 Main Cast","wave":"A2","file":"SOLIS.png","v3":"media/ow_v3/v3/SOLIS.png","old":"media/ow_v3/old/SOLIS.png","tr":"media/ow_v3/tr/SOLIS.png","pt":"media/ow_v3/pt/SOLIS.png","w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":22,"asym":false,"tr_w":160,"tr_h":160},{"id":"HARLAN","group":"main","name":"Harlan","role":"Champion \u00b7 Main Cast","wave":"A3","file":"HARLAN.png","v3":"media/ow_v3/v3/HARLAN.png","old":"media/ow_v3/old/HARLAN.png","tr":"media/ow_v3/tr/HARLAN.png","pt":"media/ow_v3/pt/HARLAN.png","w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":22,"asym":false,"tr_w":160,"tr_h":160},{"id":"ASTRID","group":"main","name":"Capt. Astrid","role":"Sky Captain \u00b7 Main Cast","wave":"A3","file":"ASTRID.png","v3":"media/ow_v3/v3/ASTRID.png","old":"media/ow_v3/old/ASTRID.png","tr":"media/ow_v3/tr/ASTRID.png","pt":"media/ow_v3/pt/ASTRID.png","w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":20,"asym":false,"tr_w":160,"tr_h":160},{"id":"MAREN","group":"main","name":"Maren","role":"Broker \u00b7 Main Cast","wave":"A3","file":"MAREN.png","v3":"media/ow_v3/v3/MAREN.png","old":"media/ow_v3/old/MAREN.png","tr":"media/ow_v3/tr/MAREN.png","pt":"media/ow_v3/pt/MAREN.png","w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":22,"asym":false,"tr_w":160,"tr_h":160},{"id":"DARO","group":"main","name":"Daro","role":"Radical \u00b7 Main Cast","wave":"A3","file":"DARO.png","v3":"media/ow_v3/v3/DARO.png","old":"media/ow_v3/old/DARO.png","tr":"media/ow_v3/tr/DARO.png","pt":"media/ow_v3/pt/DARO.png","w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":21,"asym":false,"tr_w":160,"tr_h":160},{"id":"KAITO","group":"gyms","name":"Kaito","role":"Gym Leader \u00b7 Fighting","wave":"B1","file":"KAITO.png","v3":"media/ow_v3/v3/KAITO.png","old":"media/ow_v3/old/KAITO.png","tr":"media/ow_v3/tr/KAITO.png","pt":"media/ow_v3/pt/KAITO.png","w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":15,"asym":false,"tr_w":160,"tr_h":160},{"id":"ROOK","group":"gyms","name":"Rook","role":"Gym Leader \u00b7 Electric","wave":"B3","file":"ROOK.png","v3":"media/ow_v3/v3/ROOK.png","old":"media/ow_v3/old/ROOK.png","tr":"media/ow_v3/tr/ROOK.png","pt":"media/ow_v3/pt/ROOK.png","w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":22,"asym":false,"tr_w":160,"tr_h":160},{"id":"CORVIN","group":"gyms","name":"Corvin","role":"Gym Leader \u00b7 Poison","wave":"B2","file":"CORVIN.png","v3":"media/ow_v3/v3/CORVIN.png","old":"media/ow_v3/old/CORVIN.png","tr":"media/ow_v3/tr/CORVIN.png","pt":"media/ow_v3/pt/CORVIN.png","w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":17,"asym":false,"tr_w":160,"tr_h":160},{"id":"BRANN","group":"gyms","name":"Brann","role":"Gym Leader \u00b7 Fire / Forge","wave":"B1","file":"BRANN.png","v3":"media/ow_v3/v3/BRANN.png","old":"media/ow_v3/old/BRANN.png","tr":"media/ow_v3/tr/BRANN.png","pt":"media/ow_v3/pt/BRANN.png","w":144,"h":192,"cw":36,"ch":48,"lw":18,"lh":24,"old_cw":32,"old_ch":48,"cols":17,"asym":false,"tr_w":160,"tr_h":160},{"id":"ANJA","group":"gyms","name":"Anja","role":"Gym Leader \u00b7 Ice","wave":"B2","file":"ANJA.png","v3":"media/ow_v3/v3/ANJA.png","old":"media/ow_v3/old/ANJA.png","tr":"media/ow_v3/tr/ANJA.png","pt":"media/ow_v3/pt/ANJA.png","w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":17,"asym":false,"tr_w":160,"tr_h":160},{"id":"ILSA","group":"gyms","name":"Ilsa","role":"Gym Leader \u00b7 Psychic","wave":"B1","file":"ILSA.png","v3":"media/ow_v3/v3/ILSA.png","old":"media/ow_v3/old/ILSA.png","tr":"media/ow_v3/tr/ILSA.png","pt":"media/ow_v3/pt/ILSA.png","w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":21,"asym":false,"tr_w":160,"tr_h":160},{"id":"BASTIAN","group":"gyms","name":"Bastian","role":"Gym Leader \u00b7 Ground / Steel","wave":"B2","file":"BASTIAN.png","v3":"media/ow_v3/v3/BASTIAN.png","old":"media/ow_v3/old/BASTIAN.png","tr":"media/ow_v3/tr/BASTIAN.png","pt":"media/ow_v3/pt/BASTIAN.png","w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":18,"asym":false,"tr_w":160,"tr_h":160},{"id":"YSOLDE","group":"gyms","name":"Ysolde","role":"Gym Leader \u00b7 Ghost","wave":"B1","file":"YSOLDE.png","v3":"media/ow_v3/v3/YSOLDE.png","old":"media/ow_v3/old/YSOLDE.png","tr":"media/ow_v3/tr/YSOLDE.png","pt":"media/ow_v3/pt/YSOLDE.png","w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":13,"asym":false,"tr_w":160,"tr_h":160},{"id":"MAGNUS","group":"gyms","name":"Magnus","role":"Gym Leader \u00b7 Steel / Officer","wave":"B2","file":"MAGNUS.png","v3":"media/ow_v3/v3/MAGNUS.png","old":"media/ow_v3/old/MAGNUS.png","tr":"media/ow_v3/tr/MAGNUS.png","pt":"media/ow_v3/pt/MAGNUS.png","w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":14,"asym":false,"tr_w":160,"tr_h":160},{"id":"NYX","group":"gyms","name":"Nyx","role":"Gym Leader \u00b7 Dark","wave":"B3","file":"NYX.png","v3":"media/ow_v3/v3/NYX.png","old":"media/ow_v3/old/NYX.png","tr":"media/ow_v3/tr/NYX.png","pt":"media/ow_v3/pt/NYX.png","w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":21,"asym":false,"tr_w":160,"tr_h":160},{"id":"CELESTINE","group":"gyms","name":"Celestine","role":"Gym Leader \u00b7 Fairy","wave":"Slice","file":"CELESTINE.png","v3":"media/ow_v3/v3/CELESTINE.png","old":"media/ow_v3/old/CELESTINE.png","tr":"media/ow_v3/tr/CELESTINE.png","pt":"media/ow_v3/pt/CELESTINE.png","w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":22,"asym":false,"tr_w":160,"tr_h":160},{"id":"ROWAN","group":"gyms","name":"Rowan","role":"Gym Leader \u00b7 Grass / Ranger","wave":"B3","file":"ROWAN.png","v3":"media/ow_v3/v3/ROWAN.png","old":"media/ow_v3/old/ROWAN.png","tr":"media/ow_v3/tr/ROWAN.png","pt":"media/ow_v3/pt/ROWAN.png","w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":20,"asym":false,"tr_w":160,"tr_h":160},{"id":"GILDER_AUTOMATON","group":"classes","name":"Gilder Automaton","role":"Clockwork Golem \u00b7 Class","wave":"Slice","file":"trainer_GILDER_AUTOMATON.png","v3":"media/ow_v3/v3/GILDER_AUTOMATON.png","old":"media/ow_v3/old/GILDER_AUTOMATON.png","tr":"media/ow_v3/tr/GILDER_AUTOMATON.png","pt":null,"w":160,"h":192,"cw":40,"ch":48,"lw":20,"lh":24,"old_cw":32,"old_ch":48,"cols":17,"asym":true,"tr_w":160,"tr_h":160},{"id":"HOLLOW_ADMIN","group":"classes","name":"Syndicate Admin","role":"Heavyweight Admin \u00b7 Class","wave":"C1","file":"trainer_HOLLOW_ADMIN.png","v3":"media/ow_v3/v3/HOLLOW_ADMIN.png","old":"media/ow_v3/old/HOLLOW_ADMIN.png","tr":"media/ow_v3/tr/HOLLOW_ADMIN.png","pt":null,"w":144,"h":192,"cw":36,"ch":48,"lw":18,"lh":24,"old_cw":32,"old_ch":48,"cols":17,"asym":false,"tr_w":160,"tr_h":160},{"id":"ARCEUS_CHORUS","group":"classes","name":"Arceus Chorus","role":"Ceremonial Choir \u00b7 Class","wave":"C1","file":"trainer_ARCEUS_CHORUS.png","v3":"media/ow_v3/v3/ARCEUS_CHORUS.png","old":"media/ow_v3/old/ARCEUS_CHORUS.png","tr":"media/ow_v3/tr/ARCEUS_CHORUS.png","pt":null,"w":144,"h":192,"cw":36,"ch":48,"lw":18,"lh":24,"old_cw":32,"old_ch":48,"cols":19,"asym":false,"tr_w":160,"tr_h":160},{"id":"STREAMER","group":"classes","name":"Streamer","role":"Modern Guild \u00b7 Class","wave":"C1","file":"trainer_STREAMER.png","v3":"media/ow_v3/v3/STREAMER.png","old":"media/ow_v3/old/STREAMER.png","tr":"media/ow_v3/tr/STREAMER.png","pt":null,"w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":22,"asym":false,"tr_w":160,"tr_h":160},{"id":"ISENMAR_HIRDMAN","group":"classes","name":"Isenmar Hirdman","role":"Armored Viking \u00b7 Class","wave":"C1","file":"trainer_ISENMAR_HIRDMAN.png","v3":"media/ow_v3/v3/ISENMAR_HIRDMAN.png","old":"media/ow_v3/old/ISENMAR_HIRDMAN.png","tr":"media/ow_v3/tr/ISENMAR_HIRDMAN.png","pt":null,"w":144,"h":192,"cw":36,"ch":48,"lw":18,"lh":24,"old_cw":32,"old_ch":48,"cols":22,"asym":true,"tr_w":160,"tr_h":160},{"id":"ASHKAAR_EMBER_RIDER","group":"classes","name":"Ashkaar Ember Rider","role":"Caped Outrider \u00b7 Class","wave":"C2","file":"trainer_ASHKAAR_EMBER_RIDER.png","v3":"media/ow_v3/v3/ASHKAAR_EMBER_RIDER.png","old":"media/ow_v3/old/ASHKAAR_EMBER_RIDER.png","tr":"media/ow_v3/tr/ASHKAAR_EMBER_RIDER.png","pt":null,"w":144,"h":192,"cw":36,"ch":48,"lw":18,"lh":24,"old_cw":32,"old_ch":48,"cols":18,"asym":false,"tr_w":160,"tr_h":160},{"id":"ASHKAAR_OFFICER","group":"classes","name":"Ashkaar Officer","role":"Imperial Officer \u00b7 Class","wave":"C2","file":"trainer_ASHKAAR_OFFICER.png","v3":"media/ow_v3/v3/ASHKAAR_OFFICER.png","old":"media/ow_v3/old/ASHKAAR_OFFICER.png","tr":"media/ow_v3/tr/ASHKAAR_OFFICER.png","pt":"media/ow_v3/pt/ASHKAAR_OFFICER.png","w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":20,"asym":false,"tr_w":160,"tr_h":160},{"id":"NINJA_ROGUE","group":"classes","name":"Ninja Rogue","role":"Shadow Shinobi \u00b7 Class","wave":"C2","file":"trainer_NINJA_ROGUE.png","v3":"media/ow_v3/v3/NINJA_ROGUE.png","old":"media/ow_v3/old/NINJA_ROGUE.png","tr":"media/ow_v3/tr/NINJA_ROGUE.png","pt":null,"w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":17,"asym":false,"tr_w":160,"tr_h":160},{"id":"HARPOONER","group":"classes","name":"Harpooner","role":"Maritime Whaler \u00b7 Class","wave":"C2","file":"trainer_HARPOONER.png","v3":"media/ow_v3/v3/HARPOONER.png","old":"media/ow_v3/old/HARPOONER.png","tr":"media/ow_v3/tr/HARPOONER.png","pt":null,"w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":20,"asym":false,"tr_w":160,"tr_h":160},{"id":"TRIO_KEEPER","group":"classes","name":"Trio Keeper","role":"Lake-Trio Mystic \u00b7 Class","wave":"C3","file":"trainer_TRIO_KEEPER.png","v3":"media/ow_v3/v3/TRIO_KEEPER.png","old":"media/ow_v3/old/TRIO_KEEPER.png","tr":"media/ow_v3/tr/TRIO_KEEPER.png","pt":null,"w":144,"h":192,"cw":36,"ch":48,"lw":18,"lh":24,"old_cw":32,"old_ch":48,"cols":22,"asym":true,"tr_w":160,"tr_h":160},{"id":"SIDE_CARTER","group":"classes","name":"Side Carter","role":"Guild Herald \u00b7 Class","wave":"C3","file":"trainer_SIDE_CARTER.png","v3":"media/ow_v3/v3/SIDE_CARTER.png","old":"media/ow_v3/old/SIDE_CARTER.png","tr":"media/ow_v3/tr/SIDE_CARTER.png","pt":null,"w":144,"h":192,"cw":36,"ch":48,"lw":18,"lh":24,"old_cw":32,"old_ch":48,"cols":20,"asym":true,"tr_w":160,"tr_h":160},{"id":"THORNWATCH","group":"classes","name":"Thornwatch","role":"Forest Sentinel \u00b7 Class","wave":"C3","file":"trainer_THORNWATCH.png","v3":"media/ow_v3/v3/THORNWATCH.png","old":"media/ow_v3/old/THORNWATCH.png","tr":"media/ow_v3/tr/THORNWATCH.png","pt":null,"w":144,"h":192,"cw":36,"ch":48,"lw":18,"lh":24,"old_cw":32,"old_ch":48,"cols":20,"asym":true,"tr_w":160,"tr_h":160},{"id":"EMBALMER","group":"classes","name":"Embalmer","role":"Ceremonial Mortician \u00b7 Class","wave":"C3","file":"trainer_EMBALMER.png","v3":"media/ow_v3/v3/EMBALMER.png","old":"media/ow_v3/old/EMBALMER.png","tr":"media/ow_v3/tr/EMBALMER.png","pt":null,"w":144,"h":192,"cw":36,"ch":48,"lw":18,"lh":24,"old_cw":32,"old_ch":48,"cols":20,"asym":true,"tr_w":160,"tr_h":160},{"id":"WEAVER","group":"classes","name":"Weaver","role":"Textile Artisan \u00b7 Class","wave":"C4","file":"trainer_WEAVER.png","v3":"media/ow_v3/v3/WEAVER.png","old":"media/ow_v3/old/WEAVER.png","tr":"media/ow_v3/tr/WEAVER.png","pt":null,"w":144,"h":192,"cw":36,"ch":48,"lw":18,"lh":24,"old_cw":32,"old_ch":48,"cols":20,"asym":false,"tr_w":160,"tr_h":160},{"id":"FOREMAN","group":"classes","name":"Foreman","role":"Industrial Foreman \u00b7 Class","wave":"C4","file":"trainer_FOREMAN.png","v3":"media/ow_v3/v3/FOREMAN.png","old":"media/ow_v3/old/FOREMAN.png","tr":"media/ow_v3/tr/FOREMAN.png","pt":null,"w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":22,"asym":false,"tr_w":160,"tr_h":160},{"id":"LANTERN_ACOLYTE","group":"classes","name":"Lantern Acolyte","role":"Clerical Acolyte \u00b7 Class","wave":"C4","file":"trainer_LANTERN_ACOLYTE.png","v3":"media/ow_v3/v3/LANTERN_ACOLYTE.png","old":"media/ow_v3/old/LANTERN_ACOLYTE.png","tr":"media/ow_v3/tr/LANTERN_ACOLYTE.png","pt":null,"w":144,"h":192,"cw":36,"ch":48,"lw":18,"lh":24,"old_cw":32,"old_ch":48,"cols":20,"asym":true,"tr_w":160,"tr_h":160},{"id":"MOON_BROKER","group":"classes","name":"Moon Broker","role":"Lunar Aristocrat \u00b7 Class","wave":"C4","file":"trainer_MOON_BROKER.png","v3":"media/ow_v3/v3/MOON_BROKER.png","old":"media/ow_v3/old/MOON_BROKER.png","tr":"media/ow_v3/tr/MOON_BROKER.png","pt":null,"w":144,"h":192,"cw":36,"ch":48,"lw":18,"lh":24,"old_cw":32,"old_ch":48,"cols":22,"asym":true,"tr_w":160,"tr_h":160},{"id":"SUMP_BARON","group":"classes","name":"Sump Baron","role":"Underworld Baron \u00b7 Class","wave":"C5","file":"trainer_SUMP_BARON.png","v3":"media/ow_v3/v3/SUMP_BARON.png","old":"media/ow_v3/old/SUMP_BARON.png","tr":"media/ow_v3/tr/SUMP_BARON.png","pt":null,"w":144,"h":192,"cw":36,"ch":48,"lw":18,"lh":24,"old_cw":32,"old_ch":48,"cols":23,"asym":false,"tr_w":160,"tr_h":160},{"id":"WYRM_RIDER","group":"classes","name":"Wyrm Rider","role":"Dragon Rider \u00b7 Class","wave":"C5","file":"trainer_WYRM_RIDER.png","v3":"media/ow_v3/v3/WYRM_RIDER.png","old":"media/ow_v3/old/WYRM_RIDER.png","tr":"media/ow_v3/tr/WYRM_RIDER.png","pt":null,"w":144,"h":192,"cw":36,"ch":48,"lw":18,"lh":24,"old_cw":32,"old_ch":48,"cols":21,"asym":false,"tr_w":160,"tr_h":160},{"id":"REFLECTION","group":"classes","name":"Reflection","role":"Glassfall Mirror \u00b7 Class","wave":"C5","file":"trainer_REFLECTION.png","v3":"media/ow_v3/v3/REFLECTION.png","old":"media/ow_v3/old/REFLECTION.png","tr":"media/ow_v3/tr/REFLECTION.png","pt":"media/ow_v3/pt/REFLECTION.png","w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":21,"asym":false,"tr_w":160,"tr_h":160},{"id":"OCTAVE_SINGER","group":"classes","name":"Octave Singer","role":"Choir Vocalist \u00b7 Class","wave":"C5","file":"trainer_OCTAVE_SINGER.png","v3":"media/ow_v3/v3/OCTAVE_SINGER.png","old":"media/ow_v3/old/OCTAVE_SINGER.png","tr":"media/ow_v3/tr/OCTAVE_SINGER.png","pt":"media/ow_v3/pt/OCTAVE_SINGER.png","w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":23,"asym":false,"tr_w":160,"tr_h":160},{"id":"NINJA_CHIEF","group":"classes","name":"Ninja Chief","role":"Elder Shinobi \u00b7 Class","wave":"C6","file":"trainer_NINJA_CHIEF.png","v3":"media/ow_v3/v3/NINJA_CHIEF.png","old":"media/ow_v3/old/NINJA_CHIEF.png","tr":"media/ow_v3/tr/NINJA_CHIEF.png","pt":null,"w":144,"h":192,"cw":36,"ch":48,"lw":18,"lh":24,"old_cw":32,"old_ch":48,"cols":22,"asym":false,"tr_w":160,"tr_h":160},{"id":"NINJA_GENIN","group":"classes","name":"Ninja Genin","role":"Youth Shinobi \u00b7 Class","wave":"C6","file":"trainer_NINJA_GENIN.png","v3":"media/ow_v3/v3/NINJA_GENIN.png","old":"media/ow_v3/old/NINJA_GENIN.png","tr":"media/ow_v3/tr/NINJA_GENIN.png","pt":null,"w":144,"h":192,"cw":36,"ch":48,"lw":18,"lh":24,"old_cw":32,"old_ch":48,"cols":22,"asym":false,"tr_w":160,"tr_h":160},{"id":"NINJA_PHANTOM","group":"classes","name":"Ninja Phantom","role":"Phantom Assassin \u00b7 Class","wave":"C6","file":"trainer_NINJA_PHANTOM.png","v3":"media/ow_v3/v3/NINJA_PHANTOM.png","old":"media/ow_v3/old/NINJA_PHANTOM.png","tr":"media/ow_v3/tr/NINJA_PHANTOM.png","pt":null,"w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":17,"asym":false,"tr_w":160,"tr_h":160},{"id":"DIRECTORATE_RECON","group":"classes","name":"Directorate Recon","role":"Tactical Scout \u00b7 Class","wave":"C6","file":"trainer_DIRECTORATE_RECON.png","v3":"media/ow_v3/v3/DIRECTORATE_RECON.png","old":"media/ow_v3/old/DIRECTORATE_RECON.png","tr":"media/ow_v3/tr/DIRECTORATE_RECON.png","pt":null,"w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":19,"asym":false,"tr_w":160,"tr_h":160},{"id":"MERIDIAN_DIRECTORATE","group":"classes","name":"Directorate Officer","role":"Senior Officer \u00b7 Class","wave":"C7","file":"trainer_MERIDIAN_DIRECTORATE.png","v3":"media/ow_v3/v3/MERIDIAN_DIRECTORATE.png","old":"media/ow_v3/old/MERIDIAN_DIRECTORATE.png","tr":"media/ow_v3/tr/MERIDIAN_DIRECTORATE.png","pt":null,"w":144,"h":192,"cw":36,"ch":48,"lw":18,"lh":24,"old_cw":32,"old_ch":48,"cols":17,"asym":true,"tr_w":160,"tr_h":160},{"id":"MERIDIAN_ADMIN","group":"classes","name":"Directorate Admin","role":"Executive Admin \u00b7 Class","wave":"C7","file":"trainer_MERIDIAN_ADMIN.png","v3":"media/ow_v3/v3/MERIDIAN_ADMIN.png","old":"media/ow_v3/old/MERIDIAN_ADMIN.png","tr":"media/ow_v3/tr/MERIDIAN_ADMIN.png","pt":"media/ow_v3/pt/MERIDIAN_ADMIN.png","w":144,"h":192,"cw":36,"ch":48,"lw":18,"lh":24,"old_cw":32,"old_ch":48,"cols":21,"asym":true,"tr_w":160,"tr_h":160},{"id":"MERIDIAN_AGENT_M","group":"classes","name":"Directorate Agent (M)","role":"Field Operative \u00b7 Class","wave":"C7","file":"trainer_MERIDIAN_AGENT_M.png","v3":"media/ow_v3/v3/MERIDIAN_AGENT_M.png","old":"media/ow_v3/old/MERIDIAN_AGENT_M.png","tr":"media/ow_v3/tr/MERIDIAN_AGENT_M.png","pt":null,"w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":20,"asym":false,"tr_w":160,"tr_h":160},{"id":"MERIDIAN_AGENT_F","group":"classes","name":"Directorate Agent (F)","role":"Field Operative \u00b7 Class","wave":"C7","file":"trainer_MERIDIAN_AGENT_F.png","v3":"media/ow_v3/v3/MERIDIAN_AGENT_F.png","old":"media/ow_v3/old/MERIDIAN_AGENT_F.png","tr":"media/ow_v3/tr/MERIDIAN_AGENT_F.png","pt":null,"w":144,"h":192,"cw":36,"ch":48,"lw":18,"lh":24,"old_cw":32,"old_ch":48,"cols":19,"asym":false,"tr_w":160,"tr_h":160},{"id":"ASHKAAR_SOLDIER_M","group":"classes","name":"Ashkaar Soldier (M)","role":"Volcanic Infantry \u00b7 Class","wave":"C8","file":"trainer_ASHKAAR_SOLDIER_M.png","v3":"media/ow_v3/v3/ASHKAAR_SOLDIER_M.png","old":"media/ow_v3/old/ASHKAAR_SOLDIER_M.png","tr":"media/ow_v3/tr/ASHKAAR_SOLDIER_M.png","pt":null,"w":144,"h":192,"cw":36,"ch":48,"lw":18,"lh":24,"old_cw":32,"old_ch":48,"cols":22,"asym":false,"tr_w":160,"tr_h":160},{"id":"ASHKAAR_SOLDIER_F","group":"classes","name":"Ashkaar Soldier (F)","role":"Volcanic Infantry \u00b7 Class","wave":"C8","file":"trainer_ASHKAAR_SOLDIER_F.png","v3":"media/ow_v3/v3/ASHKAAR_SOLDIER_F.png","old":"media/ow_v3/old/ASHKAAR_SOLDIER_F.png","tr":"media/ow_v3/tr/ASHKAAR_SOLDIER_F.png","pt":null,"w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":21,"asym":false,"tr_w":160,"tr_h":160},{"id":"HOLLOW_GRUNT_M","group":"classes","name":"Syndicate Grunt (M)","role":"Cult Grunt \u00b7 Class","wave":"C8","file":"trainer_HOLLOW_GRUNT_M.png","v3":"media/ow_v3/v3/HOLLOW_GRUNT_M.png","old":"media/ow_v3/old/HOLLOW_GRUNT_M.png","tr":"media/ow_v3/tr/HOLLOW_GRUNT_M.png","pt":null,"w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":17,"asym":false,"tr_w":160,"tr_h":160},{"id":"HOLLOW_GRUNT_F","group":"classes","name":"Syndicate Grunt (F)","role":"Cult Grunt \u00b7 Class","wave":"C8","file":"trainer_HOLLOW_GRUNT_F.png","v3":"media/ow_v3/v3/HOLLOW_GRUNT_F.png","old":"media/ow_v3/old/HOLLOW_GRUNT_F.png","tr":"media/ow_v3/tr/HOLLOW_GRUNT_F.png","pt":null,"w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":15,"asym":false,"tr_w":160,"tr_h":160},{"id":"ISENMAR_OFFICER","group":"classes","name":"Isenmar Officer","role":"Arctic Naval Officer \u00b7 Class","wave":"C9","file":"trainer_ISENMAR_OFFICER.png","v3":"media/ow_v3/v3/ISENMAR_OFFICER.png","old":"media/ow_v3/old/ISENMAR_OFFICER.png","tr":"media/ow_v3/tr/ISENMAR_OFFICER.png","pt":"media/ow_v3/pt/ISENMAR_OFFICER.png","w":144,"h":192,"cw":36,"ch":48,"lw":18,"lh":24,"old_cw":32,"old_ch":48,"cols":20,"asym":false,"tr_w":160,"tr_h":160},{"id":"ISENMAR_TRENCHER","group":"classes","name":"Isenmar Trencher","role":"Winter Trench-Trooper \u00b7 Class","wave":"C9","file":"trainer_ISENMAR_TRENCHER.png","v3":"media/ow_v3/v3/ISENMAR_TRENCHER.png","old":"media/ow_v3/old/ISENMAR_TRENCHER.png","tr":"media/ow_v3/tr/ISENMAR_TRENCHER.png","pt":null,"w":144,"h":192,"cw":36,"ch":48,"lw":18,"lh":24,"old_cw":32,"old_ch":48,"cols":18,"asym":true,"tr_w":160,"tr_h":160},{"id":"ISENMAR_SOLDIER_M","group":"classes","name":"Isenmar Soldier (M)","role":"Arctic Infantry \u00b7 Class","wave":"C9","file":"trainer_ISENMAR_SOLDIER_M.png","v3":"media/ow_v3/v3/ISENMAR_SOLDIER_M.png","old":"media/ow_v3/old/ISENMAR_SOLDIER_M.png","tr":"media/ow_v3/tr/ISENMAR_SOLDIER_M.png","pt":null,"w":128,"h":192,"cw":32,"ch":48,"lw":16,"lh":24,"old_cw":32,"old_ch":48,"cols":17,"asym":false,"tr_w":160,"tr_h":160},{"id":"ISENMAR_SOLDIER_F","group":"classes","name":"Isenmar Soldier (F)","role":"Arctic Infantry \u00b7 Class","wave":"C9","file":"trainer_ISENMAR_SOLDIER_F.png","v3":"media/ow_v3/v3/ISENMAR_SOLDIER_F.png","old":"media/ow_v3/old/ISENMAR_SOLDIER_F.png","tr":"media/ow_v3/tr/ISENMAR_SOLDIER_F.png","pt":null,"w":144,"h":192,"cw":36,"ch":48,"lw":18,"lh":24,"old_cw":32,"old_ch":48,"cols":17,"asym":false,"tr_w":160,"tr_h":160}]};
+const STORAGE_KEY = "pf_ow_v3_studio_feedback_v1";
+const CHIPS = ["Hair/Head", "Face/Eyes", "Outfit/Colors", "Walk Cycle", "Side Profile", "Silhouette/Size"];
 
 let state = {};
-let showApproved = false;
-let activeBatch = "reboot";
-let lastAction = null;
-let toastTimer = null;
+try { state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { state = {}; }
 
-try {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  if (saved) state = JSON.parse(saved);
-} catch(e) {}
+let curTab = "all";
+let hideApproved = false;
+let showCompare = true;
+let showBench = true;
+let playing = true;
+let frameIdx = 0;
+let speedMs = 180;
+let zoom = 2;
+let bgMode = "grass";
+let modalItem = null;
+let modalZoom = 3;
+let timer = null;
+
+const imgCache = new Map();
+function getImg(src) {
+  if (!src) return null;
+  if (imgCache.has(src)) return imgCache.get(src);
+  const im = new Image();
+  im.src = src + "?v=da70de9";
+  imgCache.set(src, im);
+  return im;
+}
 
 function saveState() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+  updateStats();
 }
 
-function showToast(msg, canUndo) {
+function toast(msg) {
   const t = document.getElementById("toast");
-  document.getElementById("toastMsg").textContent = msg;
-  document.getElementById("undoBtn").style.display = canUndo ? "inline-flex" : "none";
+  t.textContent = msg;
   t.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove("show"), 4200);
+  clearTimeout(t._tid);
+  t._tid = setTimeout(() => t.classList.remove("show"), 2600);
 }
 
-function setVerdict(id, v) {
-  const prev = state[id] ? { ...state[id] } : null;
-  if (!state[id]) state[id] = { verdict: "", note: "" };
-  state[id].verdict = (state[id].verdict === v) ? "" : v;
-  lastAction = { id, prev };
-  saveState();
-  render();
-  if (state[id].verdict === "approve") {
-    const item = ITEMS.find(x => x.id === id);
-    showToast(`✅ Approved & hidden: ${item.name}`, true);
+function drawGround(ctx, w, h, scale) {
+  if (bgMode === "grass") {
+    ctx.fillStyle = "#6ea35a";
+    ctx.fillRect(0, 0, w, h);
+    const ts = 16 * scale;
+    ctx.fillStyle = "#629450";
+    for (let y = 0; y < h; y += ts) {
+      for (let x = ((y / ts) % 2) * ts; x < w; x += ts * 2) {
+        ctx.fillRect(x, y, ts, ts);
+      }
+    }
+    ctx.fillStyle = "#527d42";
+    for (let y = Math.floor(h * 0.78); y < h; y += 2 * scale) {
+      ctx.fillRect(0, y, w, scale);
+    }
+  } else if (bgMode === "stone") {
+    ctx.fillStyle = "#7a8291";
+    ctx.fillRect(0, 0, w, h);
+    const ts = 16 * scale;
+    ctx.fillStyle = "#6c7482";
+    for (let y = 0; y < h; y += ts) {
+      for (let x = ((y / ts) % 2) * ts; x < w; x += ts * 2) {
+        ctx.fillRect(x, y, ts, ts);
+      }
+    }
+  } else {
+    ctx.fillStyle = "#141b2c";
+    ctx.fillRect(0, 0, w, h);
+    const ts = 8 * scale;
+    ctx.fillStyle = "#1b2438";
+    for (let y = 0; y < h; y += ts) {
+      for (let x = ((y / ts) % 2) * ts; x < w; x += ts * 2) {
+        ctx.fillRect(x, y, ts, ts);
+      }
+    }
   }
 }
 
-function undoLast() {
-  if (!lastAction) return;
-  if (lastAction.prev) state[lastAction.id] = lastAction.prev;
-  else delete state[lastAction.id];
-  lastAction = null;
-  saveState();
-  render();
-  document.getElementById("toast").classList.remove("show");
+function draw4DirCanvas(cv, src, cw, ch, scale) {
+  const im = getImg(src);
+  const gap = 4;
+  const dw = cw * scale;
+  const dh = ch * scale;
+  const totalW = dw * 4 + gap * 3;
+  const totalH = dh;
+  const dpr = Math.max(1, Math.round(window.devicePixelRatio || 1));
+  if (cv.width !== totalW * dpr || cv.height !== totalH * dpr) {
+    cv.width = totalW * dpr;
+    cv.height = totalH * dpr;
+    cv.style.width = totalW + "px";
+    cv.style.height = totalH + "px";
+  }
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.imageSmoothingEnabled = false;
+  drawGround(ctx, totalW, totalH, scale);
+  if (!im || !im.complete || !im.naturalWidth) return;
+  const col = frameIdx % 4;
+  for (let row = 0; row < 4; row++) {
+    const sx = col * cw;
+    const sy = row * ch;
+    const dx = row * (dw + gap);
+    ctx.drawImage(im, sx, sy, cw, ch, dx, 0, dw, dh);
+  }
 }
 
-function setNote(id, txt) {
-  if (!state[id]) state[id] = { verdict: "", note: "" };
-  state[id].note = txt;
-  saveState();
+function drawSilCanvas(cv, src, cw, ch) {
+  const im = getImg(src);
+  const scale = 2;
+  const dw = cw * scale;
+  const dh = ch * scale;
+  const dpr = Math.max(1, Math.round(window.devicePixelRatio || 1));
+  if (cv.width !== dw * dpr || cv.height !== dh * dpr) {
+    cv.width = dw * dpr;
+    cv.height = dh * dpr;
+    cv.style.width = dw + "px";
+    cv.style.height = dh + "px";
+  }
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.imageSmoothingEnabled = false;
+  ctx.fillStyle = "#e2e8f0";
+  ctx.fillRect(0, 0, dw, dh);
+  if (!im || !im.complete || !im.naturalWidth) return;
+  // Draw D0 into offscreen and mask to solid dark charcoal silhouette
+  const off = document.createElement("canvas");
+  off.width = cw; off.height = ch;
+  const octx = off.getContext("2d");
+  octx.drawImage(im, 0, 0, cw, ch, 0, 0, cw, ch);
+  octx.globalCompositeOperation = "source-in";
+  octx.fillStyle = "#0f172a";
+  octx.fillRect(0, 0, cw, ch);
+  ctx.drawImage(off, 0, 0, cw, ch, 0, 0, dw, dh);
 }
 
-function toggleSheet(id) {
-  const el = document.getElementById("sheet_" + id);
-  if (el) el.classList.toggle("open");
-}
-
-function toggleShowApproved() {
-  showApproved = !showApproved;
-  render();
-}
-
-function setBatch(b) {
-  activeBatch = b;
-  ["tabReboot","tabB3","tabB2","tabB1","tabAll"].forEach(id => document.getElementById(id).classList.remove("active"));
-  const map = { reboot:"tabReboot", batch3:"tabB3", batch2:"tabB2", batch1:"tabB1", all:"tabAll" };
-  document.getElementById(map[b]).classList.add("active");
-  document.getElementById("rebootProofWrap").style.display = (b === "reboot" || b === "all") ? "block" : "none";
-  render();
-}
-
-function resetAll() {
-  if (!confirm("Clear all feedback on this page?")) return;
-  state = {};
-  saveState();
-  render();
-}
-
-function render() {
-  const grid = document.getElementById("cardsGrid");
-  const visibleItems = activeBatch === "all" ? ITEMS : ITEMS.filter(x => x.batch === activeBatch);
-  let cApp = 0, cTweak = 0, cRedo = 0;
-  visibleItems.forEach(it => {
-    const v = (state[it.id] || {}).verdict || "";
-    if (v === "approve") cApp++;
-    else if (v === "tweak") cTweak++;
-    else if (v === "redo") cRedo++;
+function renderBenchmarks() {
+  const g = document.getElementById("benchGrid");
+  g.innerHTML = STUDIO.bench.map(b => `
+    <div class="bench-card">
+      <div class="bench-lbl">${b.name} <span class="bench-sub">${b.tag}</span></div>
+      <canvas class="px bench-cv" data-src="media/ow_v3/bench/${b.id}.png" data-cw="32" data-ch="48"></canvas>
+    </div>
+  `).join("");
+  // Preload benchmark images and redraw when loaded
+  STUDIO.bench.forEach(b => {
+    const im = getImg(`media/ow_v3/bench/${b.id}.png`);
+    im.onload = tickDraw;
   });
-  const left = visibleItems.length - (cApp + cTweak + cRedo);
-  document.getElementById("statCounts").textContent = `${cApp} Approved · ${cTweak} Tweak · ${cRedo} Redo · ${left} Left`;
-  const btn = document.getElementById("toggleApprovedBtn");
-  btn.textContent = showApproved ? `🙈 Hide Approved (${cApp})` : `👁️ Show Approved (${cApp})`;
-  btn.classList.toggle("active", showApproved);
+}
 
-  grid.innerHTML = visibleItems.map(it => {
-    const st = state[it.id] || { verdict: "", note: "" };
-    const v = st.verdict || "";
-    const hideCls = (v === "approve" && !showApproved) ? " hidden-approved" : "";
-    const vCls = v ? " v-" + v : "";
-    let batchPill = `<span class="pill" style="font-size:10.5px;padding:1px 7px;opacity:.75;">BATCH 1</span>`;
-    if (it.batch === "reboot") batchPill = `<span class="pill reb">✨ REBOOT CAST · PORTRAIT + OW</span>`;
-    else if (it.batch === "batch3") batchPill = `<span class="pill newb">⚔️ BATCH 3 · NEW</span>`;
-    else if (it.batch === "batch2") batchPill = `<span class="pill" style="font-size:10.5px;padding:1px 7px;">BATCH 2</span>`;
+function filteredItems() {
+  const q = document.getElementById("searchBox").value.trim().toLowerCase();
+  const st = document.getElementById("filterStatus").value;
+  return STUDIO.items.filter(it => {
+    if (curTab !== "all" && it.group !== curTab) return false;
+    const v = (state[it.id]?.verdict) || "";
+    if (hideApproved && v === "approve") return false;
+    if (st === "unreviewed" && v !== "") return false;
+    if (st !== "all" && st !== "unreviewed" && v !== st) return false;
+    if (q) {
+      const hay = `${it.id} ${it.name} ${it.role} ${it.wave} ${it.file}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
 
-    const leftStage = (it.batch === "reboot")
-      ? `<div class="box port-box">
-           <span class="box-lbl port">NEW · Desolation Portrait (96×96 @ 2×)</span>
-           <img class="px" src="media/ow_redo_v1/${it.id}__REF.png?v=${VER}" width="160" height="160" style="border-radius:8px;" alt="${it.name} Desolation Portrait" />
-         </div>`
-      : `<div class="box">
-           <span class="box-lbl old">BEFORE · Current Live OW</span>
-           ${it.has_old ? `<img class="px" src="media/ow_redo_v1/${it.id}__OLD.png?v=${VER}" width="256" height="96" alt="${it.name} Old Overworld" />` : `<div style="height:96px;display:flex;align-items:center;color:#94a3b8;font-size:12px;">No prior OW</div>`}
-           <div class="dir-labels"><span>DOWN</span><span>LEFT</span><span>RIGHT</span><span>UP</span></div>
-         </div>`;
-
-    const bottomRefRow = (it.batch === "reboot")
-      ? `<div class="box">
-           <span class="box-lbl">1:1 Height &amp; Outline Scale Check vs. VALEN &amp; MARISOL</span>
-           <img class="px" src="media/ow_redo_v1/${it.id}__SCALE.png?v=${VER}" width="208" height="114" alt="${it.name} Scale Check" />
-         </div>`
-      : `<div class="ref-row">
-           <div class="box">
-             <span class="box-lbl">Battle Sprite / Portrait Reference</span>
-             <img class="px" src="media/ow_redo_v1/${it.id}__REF.png?v=${VER}" style="max-height:114px;width:auto;border-radius:6px;" alt="${it.name} Reference" />
-           </div>
-           <div class="box">
-             <span class="box-lbl">1:1 Height &amp; Outline Scale Check</span>
-             <img class="px" src="media/ow_redo_v1/${it.id}__SCALE.png?v=${VER}" width="272" height="114" alt="${it.name} Scale Check" />
-           </div>
-         </div>`;
-
+function renderGrid() {
+  const list = filteredItems();
+  const g = document.getElementById("cardsGrid");
+  if (!list.length) {
+    g.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);">No sprites match the current filter.</div>`;
+    return;
+  }
+  g.innerHTML = list.map(it => {
+    const rec = state[it.id] || { verdict: "", note: "" };
+    const vcls = rec.verdict ? ` v-${rec.verdict}` : "";
+    const wideBadge = it.lw > 16 ? `<span class="badge wide">${it.lw}×${it.lh} Wide</span>` : "";
+    const asymBadge = it.asym ? `<span class="badge asym">3D Asym</span>` : "";
+    const oldHtml = (showCompare && it.old) ? `
+      <div class="panel old-p">
+        <div class="plbl old"><span>BEFORE (Old ASCII Factory · 3378d22)</span><span>D · L · R · U</span></div>
+        <canvas class="px ow-cv clickable" data-src="${it.old}" data-cw="${it.old_cw}" data-ch="${it.old_ch}" onclick="openModal('${it.id}')"></canvas>
+      </div>` : "";
+    const trHtml = it.tr ? `
+      <div class="ref-cell">
+        <img class="px" src="${it.tr}?v=da70de9" width="${Math.min(it.tr_w,160)}" height="${Math.min(it.tr_h,160)}" style="max-width:160px;max-height:160px;width:auto;height:auto;" alt="${it.name} Battle Front" />
+        <span class="ref-cap">Battle Front (1×)</span>
+      </div>` : "";
+    const ptHtml = it.pt ? `
+      <div class="ref-cell">
+        <img class="px" src="${it.pt}?v=da70de9" width="96" height="96" alt="${it.name} Portrait" />
+        <span class="ref-cap">Portrait (1:1)</span>
+      </div>` : "";
     return `
-      <div class="card${vCls}${hideCls}" id="card_${it.id}">
-        <div class="head">
+      <div class="card${vcls}" id="card-${it.id}">
+        <div class="card-head">
           <div>
-            <div class="title">${it.name} ${batchPill}</div>
-            <div class="role">${it.role} <span style="color:#64748b;">(${it.id})</span></div>
+            <div class="cname">${it.name} <span class="badge">Wave ${it.wave}</span>${wideBadge}${asymBadge}</div>
+            <div class="cmeta">${it.role} · <code>${it.file}</code> · ${it.w}×${it.h} (${it.cols} colors)</div>
           </div>
-          <button class="btn sec" style="padding:5px 10px;font-size:12px;" onclick="toggleSheet('${it.id}')">🗂️ 4×4 Walk Sheet</button>
+          <button class="btn" onclick="openModal('${it.id}')">🔍 4×4 Sheet</button>
         </div>
-        <div class="notes">${it.notes}</div>
 
-        <div class="stage">
-          ${leftStage}
-          <div class="box new-box">
-            <span class="box-lbl new">AFTER · NEW Gen-5 OW (4-Dir Walk)</span>
-            <img class="px" src="media/ow_redo_v1/${it.id}__NEW.png?v=${VER}" width="256" height="96" alt="${it.name} New Gen-5 Overworld" />
-            <div class="dir-labels"><span>DOWN</span><span>LEFT</span><span>RIGHT</span><span>UP</span></div>
+        <div class="stage-wrap">
+          <div class="ow-row${showCompare ? ' compare' : ''}">
+            <div class="panel new-p">
+              <div class="plbl new"><span>✨ AFTER (Image-First v3 · da70de9)</span><span>Down · Left · Right · Up</span></div>
+              <canvas class="px ow-cv clickable" data-src="${it.v3}" data-cw="${it.cw}" data-ch="${it.ch}" onclick="openModal('${it.id}')"></canvas>
+            </div>
+            ${oldHtml}
+          </div>
+          <div class="ref-strip">
+            <div class="ref-cell">
+              <canvas class="px sil-cv" data-src="${it.v3}" data-cw="${it.cw}" data-ch="${it.ch}"></canvas>
+              <span class="ref-cap">D0 Silhouette</span>
+            </div>
+            ${trHtml}
+            ${ptHtml}
           </div>
         </div>
 
-        ${bottomRefRow}
-
-        <div class="sheet-drawer" id="sheet_${it.id}">
-          <div style="font-size:11.5px;color:#93c5fd;font-weight:700;margin-bottom:8px;">FULL 4×4 RMXP WALK SHEET (128×192 exact2x shown at 2× zoom)</div>
-          <img class="px" src="media/ow_redo_v1/${it.id}__SHEET.png?v=${VER}" width="256" height="384" style="background:#0b1020;border:1px solid #334155;border-radius:8px;" alt="${it.name} Full 4x4 Sheet" />
+        <div class="vrow">
+          <div class="vbtns">
+            <button class="vbtn approve ${rec.verdict==='approve'?'on':''}" onclick="setVerdict('${it.id}','approve')">✅ Approve</button>
+            <button class="vbtn tweak ${rec.verdict==='tweak'?'on':''}" onclick="setVerdict('${it.id}','tweak')">🔧 Tweak</button>
+            <button class="vbtn redo ${rec.verdict==='redo'?'on':''}" onclick="setVerdict('${it.id}','redo')">❌ Redo</button>
+          </div>
+          <div class="chips">
+            ${CHIPS.map(c => `<button class="chip" onclick="addChip('${it.id}','${c}')">+${c}</button>`).join("")}
+          </div>
         </div>
-
-        <div class="controls">
-          <button class="vbtn approve ${v==='approve'?'on':''}" onclick="setVerdict('${it.id}','approve')">✅ Approve &amp; Hide</button>
-          <button class="vbtn tweak ${v==='tweak'?'on':''}" onclick="setVerdict('${it.id}','tweak')">🔧 Needs Tweak</button>
-          <button class="vbtn redo ${v==='redo'?'on':''}" onclick="setVerdict('${it.id}','redo')">🔄 Redo</button>
-        </div>
-        <textarea class="fb" placeholder="Optional feedback for ${it.name}..." oninput="setNote('${it.id}', this.value)">${(st.note || '').replace(/</g,'&lt;')}</textarea>
+        <textarea class="fb" id="fb-${it.id}" placeholder="Feedback for ${it.name} (auto-saved)..." oninput="setNote('${it.id}', this.value)">${(rec.note || "").replace(/</g,"&lt;")}</textarea>
       </div>
     `;
   }).join("");
+
+  // Trigger image preloads + initial paint
+  list.forEach(it => {
+    const i1 = getImg(it.v3); if (i1) i1.onload = tickDraw;
+    if (showCompare && it.old) { const i2 = getImg(it.old); if (i2) i2.onload = tickDraw; }
+  });
+  tickDraw();
+}
+
+function tickDraw() {
+  const benchZoom = Math.min(zoom, 2);
+  document.querySelectorAll("canvas.bench-cv").forEach(cv => {
+    draw4DirCanvas(cv, cv.dataset.src, +cv.dataset.cw, +cv.dataset.ch, benchZoom);
+  });
+  document.querySelectorAll("canvas.ow-cv").forEach(cv => {
+    draw4DirCanvas(cv, cv.dataset.src, +cv.dataset.cw, +cv.dataset.ch, zoom);
+  });
+  document.querySelectorAll("canvas.sil-cv").forEach(cv => {
+    drawSilCanvas(cv, cv.dataset.src, +cv.dataset.cw, +cv.dataset.ch);
+  });
+}
+
+function startLoop() {
+  clearInterval(timer);
+  if (!playing) return;
+  timer = setInterval(() => {
+    frameIdx = (frameIdx + 1) % 4;
+    tickDraw();
+  }, speedMs);
+}
+
+function setTab(t) {
+  curTab = t;
+  ["all","main","gyms","classes"].forEach(k => document.getElementById("tab-"+k).classList.toggle("active", k === t));
+  renderGrid();
+}
+function toggleHideApproved() {
+  hideApproved = !hideApproved;
+  document.getElementById("hideAppBtn").classList.toggle("active", hideApproved);
+  renderGrid();
+}
+function toggleCompare() {
+  showCompare = !showCompare;
+  const b = document.getElementById("cmpBtn");
+  b.classList.toggle("active", showCompare);
+  b.textContent = showCompare ? "⚖️ Before vs After: ON" : "⚖️ Before vs After: OFF";
+  renderGrid();
+}
+function toggleBench() {
+  showBench = !showBench;
+  document.getElementById("benchGrid").style.display = showBench ? "grid" : "none";
+  document.getElementById("toggleBenchBtn").textContent = showBench ? "Hide Benchmarks" : "Show Benchmarks";
+}
+function togglePlay() {
+  playing = !playing;
+  document.getElementById("playBtn").textContent = playing ? "⏸ Pause" : "▶ Play";
+  startLoop();
+}
+function stepFrame() {
+  playing = false;
+  document.getElementById("playBtn").textContent = "▶ Play";
+  clearInterval(timer);
+  frameIdx = (frameIdx + 1) % 4;
+  tickDraw();
+}
+function setSpeed() { speedMs = +document.getElementById("speedSel").value; startLoop(); }
+function setZoom() { zoom = +document.getElementById("zoomSel").value; tickDraw(); }
+function setBg() { bgMode = document.getElementById("bgSel").value; tickDraw(); if (modalItem) renderModal(); }
+
+function setVerdict(id, v) {
+  const cur = state[id] || { verdict: "", note: "" };
+  cur.verdict = (cur.verdict === v) ? "" : v;
+  state[id] = cur;
+  saveState();
+  const card = document.getElementById("card-" + id);
+  if (card) {
+    card.classList.remove("v-approve", "v-tweak", "v-redo");
+    if (cur.verdict) card.classList.add("v-" + cur.verdict);
+    card.querySelectorAll(".vbtn").forEach(b => b.classList.remove("on"));
+    if (cur.verdict) card.querySelector(".vbtn." + cur.verdict)?.classList.add("on");
+    if (hideApproved && cur.verdict === "approve") renderGrid();
+  }
+}
+function setNote(id, txt) {
+  const cur = state[id] || { verdict: "", note: "" };
+  cur.note = txt;
+  state[id] = cur;
+  saveState();
+}
+function addChip(id, chip) {
+  const el = document.getElementById("fb-" + id);
+  if (!el) return;
+  const cur = el.value.trim();
+  const add = `[${chip}]: `;
+  el.value = cur ? (cur + (cur.endsWith(".") || cur.endsWith(";") ? " " : "; ") + add) : add;
+  setNote(id, el.value);
+  el.focus();
+}
+
+function updateStats() {
+  let app = 0, tw = 0, rd = 0;
+  STUDIO.items.forEach(it => {
+    const v = state[it.id]?.verdict;
+    if (v === "approve") app++;
+    else if (v === "tweak") tw++;
+    else if (v === "redo") rd++;
+  });
+  document.getElementById("statCounts").textContent = `${app+tw+rd}/62 · ✅${app} · 🔧${tw} · ❌${rd}`;
 }
 
 function copyFeedback() {
-  const groups = { approve: [], tweak: [], redo: [], unreviewed: [] };
-  ITEMS.forEach(it => {
-    const st = state[it.id] || { verdict: "", note: "" };
-    const v = st.verdict || "unreviewed";
-    const line = `- **${it.name}** (\`${it.id}\` · ${it.batch.toUpperCase()})${st.note ? ' — _"' + st.note.trim() + '"_' : ''}`;
-    groups[v].push(line);
+  const tweaks = [], redos = [], noted = [], approved = [];
+  STUDIO.items.forEach(it => {
+    const r = state[it.id] || { verdict: "", note: "" };
+    const note = (r.note || "").trim();
+    if (r.verdict === "redo") redos.push(`- **${it.id}** (\`${it.file}\`): ${note || "(needs full redo)"}`);
+    else if (r.verdict === "tweak") tweaks.push(`- **${it.id}** (\`${it.file}\`): ${note || "(needs tweak)"}`);
+    else if (r.verdict === "approve") {
+      approved.push(it.id);
+      if (note) noted.push(`- **${it.id}** (Approved w/ note): ${note}`);
+    } else if (note) {
+      noted.push(`- **${it.id}**: ${note}`);
+    }
   });
-  const md = [
-    "# Prismfall Reboot Cast Portraits & Gen-5 Overworld Redos Feedback (44 Cast)",
-    "",
-    `## ✅ APPROVED FOR MAIN (${groups.approve.length})`,
-    ...(groups.approve.length ? groups.approve : ["_(none yet)_"]),
-    "",
-    `## 🔧 NEEDS TWEAK (${groups.tweak.length})`,
-    ...(groups.tweak.length ? groups.tweak : ["_(none)_"]),
-    "",
-    `## 🔄 REDO (${groups.redo.length})`,
-    ...(groups.redo.length ? groups.redo : ["_(none)_"]),
-    "",
-    `## ⬜ UNREVIEWED (${groups.unreviewed.length})`,
-    ...(groups.unreviewed.length ? groups.unreviewed : ["_(none)_"]),
-  ].join("\n");
-  navigator.clipboard.writeText(md).then(() => showToast("📋 Copied Feedback!", false));
+  const lines = [
+    `## Overworld v3 Art Studio Feedback (62 Sprites @ da70de9)`,
+    `- **Summary:** ✅ ${approved.length} Approved · 🔧 ${tweaks.length} Tweak · ❌ ${redos.length} Redo`,
+    ""
+  ];
+  if (redos.length) lines.push("### ❌ Redo", ...redos, "");
+  if (tweaks.length) lines.push("### 🔧 Tweak", ...tweaks, "");
+  if (noted.length) lines.push("### 💬 Additional Notes", ...noted, "");
+  if (approved.length) lines.push(`### ✅ Approved (${approved.length})`, approved.join(", "));
+  const out = lines.join("\n");
+  navigator.clipboard.writeText(out).then(() => toast("📋 Copied Markdown feedback report to clipboard!")).catch(() => {
+    prompt("Copy your Markdown feedback report:", out);
+  });
 }
 
-render();
+function resetAll() {
+  if (!confirm("Clear all saved votes and notes in this studio?")) return;
+  state = {};
+  saveState();
+  renderGrid();
+  toast("↺ Cleared all votes & notes.");
+}
+
+function openModal(id) {
+  modalItem = STUDIO.items.find(x => x.id === id);
+  if (!modalItem) return;
+  document.getElementById("sheetModal").classList.add("open");
+  renderModal();
+}
+function closeModal() {
+  document.getElementById("sheetModal").classList.remove("open");
+  modalItem = null;
+}
+function setModalZoom(z) { modalZoom = z; renderModal(); }
+function renderModal() {
+  if (!modalItem) return;
+  const it = modalItem;
+  document.getElementById("modalTitle").textContent = `${it.name} — Full 4×4 Walk Sheet (${it.w}×${it.h} · ${it.cols} colors · ${modalZoom}× zoom)`;
+  const body = document.getElementById("modalBody");
+  body.innerHTML = "";
+  const makeBox = (title, src, w, h, cls) => {
+    const wrap = document.createElement("div");
+    wrap.className = "panel " + cls;
+    wrap.innerHTML = `<div class="plbl ${cls==='new-p'?'new':'old'}"><span>${title}</span><span>${w}×${h}</span></div>`;
+    const cv = document.createElement("canvas");
+    cv.className = "px";
+    const dw = w * modalZoom, dh = h * modalZoom;
+    const dpr = Math.max(1, Math.round(window.devicePixelRatio || 1));
+    cv.width = dw * dpr; cv.height = dh * dpr;
+    cv.style.width = dw + "px"; cv.style.height = dh + "px";
+    const ctx = cv.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    drawGround(ctx, dw, dh, modalZoom);
+    const im = getImg(src);
+    const paint = () => {
+      drawGround(ctx, dw, dh, modalZoom);
+      ctx.drawImage(im, 0, 0, w, h, 0, 0, dw, dh);
+    };
+    if (im.complete && im.naturalWidth) paint(); else im.onload = paint;
+    wrap.appendChild(cv);
+    return wrap;
+  };
+  body.appendChild(makeBox("✨ AFTER (Image-First v3)", it.v3, it.w, it.h, "new-p"));
+  if (it.old) body.appendChild(makeBox("BEFORE (Old ASCII Factory)", it.old, it.old_cw * 4, it.old_ch * 4, "old-p"));
+}
+
+renderBenchmarks();
+updateStats();
+renderGrid();
+startLoop();
 </script>
 </body>
 </html>
