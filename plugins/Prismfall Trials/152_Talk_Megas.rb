@@ -52,11 +52,15 @@ Prismfall::Trials::TALK.merge!({
   #--- Mirefen, Corvin Mott's Infirmary (223): Wenlow and the Quiet Ward ---------------------
   :WENLOW_INFIRMARY => { :board => :NADIR, :rows => [
     [:AS_BLACKSMITHS_PRIDE, "quest_step(:SELF) == :setter && !switch(146)", :wenlow],
-    [:NA_BEDSIDE_MANNER, "quest_state(:SELF) == :available", :offer],
-    [:NA_BEDSIDE_MANNER, "quest_step(:SELF) == :return", :return]] },
+    [:NA_BEDSIDE_MANNER, "quest_state(:SELF) == :available && !switch(146)", :offer],
+    [:NA_BEDSIDE_MANNER, "quest_step(:SELF) == :return && !switch(146)", :return]] },
+  # Corvin gives it in Wenlow's place only where Wenlow died: the Sump Purge (S146), which is the old story's
+  # Chapter 16. The new story has no Purge and Wenlow is alive in the front ward, so there he asks himself. Before
+  # 2026-12-25 these two rows had no condition, and a new save got "I've not had the heart to rub it out" from
+  # Corvin with Wenlow standing six steps away. (S179 WENLOW_ALIVE was meant to decide this and nothing ever set it.)
   :CORVIN_INFIRMARY => { :rows => [
-    [:NA_BEDSIDE_MANNER, "quest_state(:SELF) == :available", :corvin_offer],
-    [:NA_BEDSIDE_MANNER, "quest_step(:SELF) == :return", :corvin]] },
+    [:NA_BEDSIDE_MANNER, "quest_state(:SELF) == :available && switch(146)", :corvin_offer],
+    [:NA_BEDSIDE_MANNER, "quest_step(:SELF) == :return && switch(146)", :corvin]] },
   :WARD_BED => { :rows => [[:NA_BEDSIDE_MANNER, "quest_step(:SELF) == :beds", :bed]],
                  :idle => "Under the glass, a patient's eyes move, dreaming." },
   #--- Underveil, the Moon Market (423): Ottoline and the kennel cages -------------------------

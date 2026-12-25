@@ -304,7 +304,7 @@ tr.quest(:EL_MASTER_OF_NOTHING, {
 
 tr.quest(:EL_LAST_PLANK, {
   :trial => :ELOWEN, :title => "The Last Plank", :giver => "the lantern rope (Brother Teasel's hand)", :map => 100,
-  :where => "the empty ferry berth", :rank => 1, :points => 2, :rec_level => 39, :chapter => 2,
+  :where => "the empty ferry berth", :rank => 1, :points => 2, :rec_level => 71, :chapter => 2,
   :unlock => "badges >= 12", :board => true, :tags => [:kindness, :event_mon],
   :summary => "Every morning a Timburr carries a plank down to the empty berth and nails it in. Every night the tide takes it. Teasel's note: \"Help it finish.\"",
   :steps => { :ask => "Find the Timburr at the empty ferry berth at dawn.",
@@ -474,7 +474,7 @@ tr.quest(:EL_LANTERNS, {
 
 tr.quest(:EL_PAINT_LOFT, {
   :trial => :ELOWEN, :title => "A Hole in the Sky", :giver => "Marguerite Fane", :map => 145,
-  :where => "the Lantern Theatre paint loft", :rank => 1, :points => 1, :rec_level => 21, :chapter => 2,
+  :where => "the Lantern Theatre paint loft", :rank => 1, :points => 1, :rec_level => 27, :chapter => 2,
   :unlock => "badges >= 1", :board => true, :tags => [:gift, :event_mon, :comedy],
   :summary => "A Drifblim went straight through the theatre's painted sky in the middle of the second act. The scene-painter needs a new backdrop, and a second opinion.",
   :steps => { :ask => "Help Marguerite Fane and her Smeargle choose the colours for the new backdrop." },
@@ -551,7 +551,7 @@ end
 
 tr.quest(:EL_SOUND_OF_SALTMERE, {
   :trial => :ELOWEN, :title => "The Sound of Saltmere", :giver => "Sister Hollin", :map => 140,
-  :where => "the Saltmere Lantern House", :rank => 1, :points => 3, :rec_level => 23, :chapter => 2,
+  :where => "the Saltmere Lantern House", :rank => 1, :points => 3, :rec_level => 71, :chapter => 2,
   :unlock => "badges >= 12", :requires => [:EL_LANTERNS], :board => true, :tags => [:puzzle, :spiritual, :event_mon],
   :summary => "A koan: find the sound Saltmere makes when nobody is performing.",
   :steps => { :ask => "Find three true silences in Saltmere. Stand still in each and listen.",

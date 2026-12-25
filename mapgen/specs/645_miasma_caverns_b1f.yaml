@@ -52,7 +52,7 @@ events:
     - {script: "Pokemon.play_cry(:TOXTRICITY, 0, 95, 95) rescue nil\npfm_flash(190, 120, 255, 10, 140)\npbMessage(_INTL(\"Electric-violet spores ripple across the\
         \ luminescent pool as a wild TOXTRICITY strums its chest with a low bass hum!\"))\nif pbConfirmMessage(_INTL(\"Challenge the glowing Spore-Crystal TOXTRICITY?\"\
         ))\n  setBattleRule(\"field\", :CORROSIVE_MIRE) rescue nil\n  setBattleRule(\"cannotRun\")\n  setBattleRule(\"outcomeVar\", 97)\n  WildBattle.start(:TOXTRICITY,\
-        \ 42)\n  if [1, 4].include?($game_variables[97])\n    $game_switches[805] = true\n    pfm_flash(120, 235, 170, 12, 140)\n    pbMessage(_INTL(\"The luminescent\
+        \ 51)\n  if [1, 4].include?($game_variables[97])\n    $game_switches[805] = true\n    pfm_flash(120, 235, 170, 12, 140)\n    pbMessage(_INTL(\"The luminescent\
         \ crystal pillars settle to a serene emerald glow across the grotto!\"))\n  end\nelse\n  pbMessage(_INTL(\"Toxtricity strikes one mellow chord and leans calmly\
         \ against the purple crystal pillar.\"))\nend"}
   - cond: {switch: 805}

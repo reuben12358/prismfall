@@ -307,7 +307,7 @@ tr.quest(:IS_SINKING_QUARTER, {
               { :complete => true }
             ]],
             ["Challenge the checkpoint lieutenant to clear the gate!", [
-              { :trainer => [:MERIDIAN_DIRECTORATE, "Lieutenant", 8], :field => :FROZEN_LAKE,
+              { :trainer => [:MERIDIAN_DIRECTORATE, "Lieutenant", 58], :field => :FROZEN_LAKE,
                 :won => [
                   [:ICEWALL_GUARD, :shocked, "Gah—! Fine, fine! Get your dory and your Lapras inside the gate before the whole pier sinks!"],
                   [:NET_MENDER, :happy, "You stood right in front of the pikes for Net Row! Take these Exp. Candies — we won't forget it."],
@@ -392,7 +392,7 @@ tr.quest(:IS_SAGA_OF_THE_ICE, {
 #===============================================================================
 tr.quest(:ZE_LOWLIGHT_LAMPS, {
   :trial => :ZENITH, :title => "Ten Years of Light", :giver => "a Lowlight lamp-tender", :map => 181,
-  :where => "the Lowlight, Lumen City", :rank => 2, :points => 3, :rec_level => 41, :chapter => 13,
+  :where => "the Lowlight, Lumen City", :rank => 2, :points => 3, :rec_level => 71, :chapter => 13,
   :unlock => "badges >= 12", :board => true, :tags => [:kindness, :event_mon],
   :summary => "Since the blackout, someone has been lighting small lamps on the Lowlight stairs. Nobody admits to it.",
   :steps => { :ask => "Find who lights the Lowlight lamps.",
@@ -569,7 +569,7 @@ tr.quest(:ZE_LAUREATE, {
         ["Begin the three-round Cogsworth Invention Bout!", [
           { :step => :bout },
           [:ODALYS_VENN, :neutral, "Round One — Precision Calibration on the Factory Floor!"],
-          { :trainer => [:SCIENTIST, "Thora", 0], :field => :FACTORY,
+          { :trainer => [:SCIENTIST, "Thora", 81], :field => :FACTORY,
             :won => [
               { :heal => true },
               [:ODALYS_VENN, :neutral, "Round Two — Stress Test under live load!"],
@@ -577,7 +577,7 @@ tr.quest(:ZE_LAUREATE, {
                 :won => [
                   { :heal => true },
                   [:ODALYS_VENN, :shocked, "Final Round — Meridian's champion entrant! Watch out — the surge is blowing the floor to Scrapyard!"],
-                  { :trainer => [:MERIDIAN_DIRECTORATE, "Grane", 0], :field => :FACTORY,
+                  { :trainer => [:MERIDIAN_DIRECTORATE, "Grane", 59], :field => :FACTORY,
                     :won => [
                       [:ODALYS_VENN, :sad, "...I owe you an honest admission. Every year for twelve years, that bracket was quietly weighted for Meridian's corporate teams."],
                       [:ODALYS_VENN, :happy, "And you tore straight through it anyway. Take the Ability Patch — you're Zenith's true Laureate."],

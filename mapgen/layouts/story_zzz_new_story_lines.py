@@ -401,8 +401,13 @@ WORDS = {
     613: [("Your red-scarf friend beat you to this ridge", "Your orange-jacket friend beat you to this ridge")],
     240: [("a kid in a red scarf marched straight into", "a kid in an orange jacket marched straight into")],
     660: [("Didn't you fold in Lumen, red-scarf?", "Didn't you fold in Lumen, orange jacket?")],
-    635: [("red scarf from the treeline.", "orange jacket from the treeline.")],       # (no apostrophe: the layer's own "is it there" test trips on one)
+    635: [("red scarf from the treeline.", "orange jacket from the treeline."),
+          # the bridge's look-at spot told the scene before it happens (a builder's note left in the words; it can be read from Chapter 5)
+          ("groan beneath the wind — the exact spot where Reid meets Ilana at night.", "groan beneath the wind.")],       # (no apostrophe: the layer's own "is it there" test trips on one)
     100: [("Get in line, scarf-boy", "Get in line, orange jacket")],
+    # Ironreach is south-west of the Ore-Bridge (the Long Drop north, then Wallshadow Row and Candle Down east): the road
+    # back never touches the Ironway, which is the bridge's far side. The objective already says it that way.
+    274: [("Run west down the Ironway to the Ore-Bridge!", "Run back up the Long Drop and east to the Ore-Bridge!")],
     # The Windcutter fight has a deck to stand on now (EBDX Bridge 022, field_airship_deck): no stock sky room over it
     733: [('setBattleRule("field", :MOUNTAIN); EliteBattle.set(:nextBattleBack, :SKY) if defined?(EliteBattle); TrainerBattle',
            'setBattleRule("field", :MOUNTAIN); TrainerBattle')],
@@ -421,6 +426,7 @@ for _m, _pairs in WORDS.items(): SUB.setdefault(_m, {}).setdefault('*', []).exte
 # the event-Pokemon and boss plugins are missing.
 LEVELS = {
     625: {'Unown Glyph-Swarm Altar': [('WildBattle.start(:UNOWN, 33)', 'WildBattle.start(:UNOWN, 45)')]},                    # grass 43-46
+    645: {'Toxtricity (Spore-Crystal Guardian': [('WildBattle.start(:TOXTRICITY, 42)', 'WildBattle.start(:TOXTRICITY, 51)')]},            # cave 47-50, cap 52
     658: {'Friendly Cove Lapras': [('WildBattle.start(:LAPRAS, 36)', 'WildBattle.start(:LAPRAS, 48)'), ('Lapras (Lv 36)', 'Lapras (Lv 48)')]},   # 43-51
     663: {'Petrified Sudowoodo': [('WildBattle.start(:SUDOWOODO, 40)', 'WildBattle.start(:SUDOWOODO, 53)')]},                # 50-54
     664: {'Boss Druddigon': [('WildBattle.start(:DRUDDIGON, 40)', 'WildBattle.start(:DRUDDIGON, 52)')]},                     # 49-53; AS_DRUDDIGON 52
@@ -430,7 +436,12 @@ LEVELS = {
     708: {'Juno (Bride Tree)': [('WildBattle.start(:OGERPON, 50)', 'WildBattle.start(:OGERPON, 88)')]},
     824: {'Relicanth Old Gilder': [('WildBattle.start(:RELICANTH, 72)', 'WildBattle.start(:RELICANTH, 81)')]},                # 80-82
     825: {'Klefki Doorkeeper': [('WildBattle.start(:KLEFKI, 72)', 'WildBattle.start(:KLEFKI, 81)'), ('(Klefki Lv 72)', '(Klefki Lv 81)')]},                         # 81-82
+    872: {'Hot-Spring Turtonator Ember': [('WildBattle.start(:TURTONATOR, 80)', 'WildBattle.start(:TURTONATOR, 87)'), ('(Lv. 80)', '(Lv. 87)')]},   # the roads either side are 85-88
 }
+# The Cinderhorn's summit had two Heatran after the credits: this altar's own (Lv 70, catchable, from the map's first
+# build) and Glass Horizon 6.3's (Lv 86, 'RB Glass Heatran', the Registry's). On a new save the altar only sleeps.
+SUB.setdefault(666, {}).setdefault('Heatran (Summit Caldera Static', []).append(
+    ('if $game_switches[160]', 'if $game_switches[160] && !$game_switches[195]'))   # the new words hold the old: the layer knows it is done
 for _m, _evs in LEVELS.items():
     for _name, _pairs in _evs.items(): SUB.setdefault(_m, {}).setdefault(_name, []).extend(_pairs)
 

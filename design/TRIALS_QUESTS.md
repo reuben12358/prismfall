@@ -34,30 +34,30 @@
 | **Master of Nothing** `EL_MASTER_OF_NOTHING` | 1 | `switch(103)` | the Dockmaster · the Dockmaster's House (107) | ★ · 7 | The Dockmaster wants to close the Dovetail's ledger properly. Something is still aboard. | POTION x2; +2 pts | none (a quiet one); the Wattrel joins you in Ebbmouth after Badge 3 | wired |
 | **Stance of the Belt** `CB_KAITO_1` | 1 | `badges >= 0` | Warden Kaito · Accord Proving Ring (111) | ★ · 16 | Train with Warden Kaito and his veteran Sawk before sunset to learn why Sawk ties its belt tight before every spar. | EXPCANDYS x3, BLACKBELT; +2 pts |  | wired |
 | **Orchard Troop** `PD_MANKEY_ORCHARD` | 1 | `badges >= 8` | Orchard Hand · Windfall Row (521) | ★ · 23 | Calm a furious wild Mankey troop agitated by a Meridian Lattice hum along Hale's Bramble. | PECHABERRY x5, Mankey Lv 14 (DEFIANT); +2 pts |  | wired |
-| **Sparks on the Breakwater** `ER_C01_1` | 1 | `badges >= 0` | Harbour Kid · Saltmere - Harbour & Breakwater (146) | ★ ·  | Show the harbour kid a Shinx. | $300, GREATBALL x3; +1 pts |  | wired |
+| **Sparks on the Breakwater** `ER_C01_1` | 1 | `badges >= 0` | Harbour Kid · Saltmere - Harbour & Breakwater (146) | ★ ·  | Show the harbour kid a Volbeat. | $300, GREATBALL x3; +1 pts |  | wired |
 | **A Letter for Old Town** `ER_C01_2` | 1 | `badges >= 0` | Postmistress Orla · Ferrow's Landing (100) | ★ ·  | Take Orla's letter to Bess in Saltmere's Old Town. | $300, GREATBALL x3; +1 pts |  | wired |
 | **The Lost Lantern** `ER_C01_3` | 1 | `badges >= 0` | Ferryman Bryn · The Ferrymen's Mile (520) | ★ ·  | Find Bryn's ferry lantern in the Saltmere sea-cave. | $300, GREATBALL x3; +1 pts |  | wired |
-| **Clay Underfoot** `ER_C01_4` | 1 | `badges >= 0` | Potter Hesk · Windfall Row (521) | ★ ·  | Show the potter a Ground-type Pokémon. | $300, GREATBALL x3; +1 pts |  | wired |
+| **Clay Underfoot** `ER_C01_4` | 1 | `badges >= 0` | Potter Hesk · Windfall Row (521) | ★ ·  | Show the potter a Normal-type Pokémon. | $300, GREATBALL x3; +1 pts |  | wired |
 | **Stocking the Ferry** `ER_C01_5` | 1 | `badges >= 0` | Ferry Medic · The Ferrymen's Mile (520) | ★ ·  | Bring the ferry medic 3 Potions. | $300, GREATBALL x3; +1 pts |  | wired |
 | **Cliffside Chorus** `ER_C01_6` | 1 | `badges >= 0` | Lacecliff Birdwatcher · Lacecliff Walk (527) | ★ ·  | Show the birdwatcher a Kricketot. | $300, GREATBALL x3; +1 pts |  | wired |
 | **The Shepherd's Lunch** `ER_C01_7` | 1 | `badges >= 0` | Marram Shepherd · Marram Down (528) | ★ ·  | Take the shepherd's lunch to her brother on Windfall Row. | $300, GREATBALL x3; +1 pts |  | wired |
 | **A Hook in the Cave** `ER_C01_8` | 1 | `badges >= 0` | Fisher Tam · The Ferrymen's Mile (520) | ★ ·  | Find Tam's lucky hook in the Saltmere sea-cave. | $300, GREATBALL x3; +1 pts |  | wired |
 | **Poison in the Patch** `ER_C01_9` | 1 | `badges >= 0` | Herb Gatherer · Marram Down (528) | ★ ·  | Show the herb gatherer a Poison-type Pokémon. | $300, GREATBALL x3; +1 pts |  | wired |
 | **Ranger Supplies** `ER_C01_10` | 1 | `badges >= 0` | Cliff Ranger · Lacecliff Walk (527) | ★ ·  | Bring the cliff ranger 4 Great Balls. | $300, SUPERPOTION x3; +1 pts |  | wired |
-| **Who Haunts Old Town?** `ER_C01_11` | 1 | `badges >= 0` | Old Town Ghost-Hunter · Saltmere - Old Town (147) | ★ ·  | Show the ghost-hunter a Shuppet. | $300, GREATBALL x3; +1 pts |  | wired |
 | **Fresh from the Market** `ER_C01_12` | 1 | `badges >= 0` | Market Fishmonger · Saltmere - Promenade & Market (140) | ★ ·  | Take the fishmonger's order to the harbour cook. | $300, GREATBALL x3; +1 pts |  | wired |
-| **The Last Plank** `EL_LAST_PLANK` | 2 | `badges >= 12` | the lantern rope (Brother Teasel's hand) · the empty ferry berth (100) | ★ · 39 | Every morning a Timburr carries a plank down to the empty berth and nails it in. Every night the tide takes it. Teasel's note: "Help it finish." | POTION x2; +2 pts | none; a Fighting type only after Dorian's badge (Badge 2 post-Reboot: no Fighting answer before Dorian) | wired |
+| **The Last Plank** `EL_LAST_PLANK` | 2 | `badges >= 12` | the lantern rope (Brother Teasel's hand) · the empty ferry berth (100) | ★ · 71 | Every morning a Timburr carries a plank down to the empty berth and nails it in. Every night the tide takes it. Teasel's note: "Help it finish." | POTION x2; +2 pts | none; a Fighting type only after Dorian's badge (Badge 2 post-Reboot: no Fighting answer before Dorian) | wired |
 | **The Tide-Pool Feud** `EL_TIDE_POOL_FEUD` | 2 | `badges >= 1` | Dobbs the shell-gatherer · the shell-gatherers' steps on Lacecliff Walk (527) | ★ · 26 | A Crabrawler and a Clobbopus have been fighting over one rock for three days. The shell-gatherers can't reach the pools. | SUPERPOTION x2; +2 pts | none; the side you help punches open a sea-cave under the cliff (flag :sea_cave, items inside) | wired |
 | **The Borrowed Lanterns** `EL_LANTERNS` | 2 | `switch(103) or (switch(195) and var(150) >= 3)` | Sister Hollin · the Saltmere Lantern House (140) | ★ · 19 | The theatre district keeps 'borrowing' the Lantern House's lanterns as props. Five are missing before the Night of Floating. | SILKSCARF; left_one: $400, RES+1; +3 pts | Resonance (Harmony +1 if you leave the stagehand her lantern) | wired |
-| **A Hole in the Sky** `EL_PAINT_LOFT` | 2 | `badges >= 1` | Marguerite Fane · the Lantern Theatre paint loft (145) | ★ · 21 | A Drifblim went straight through the theatre's painted sky in the middle of the second act. The scene-painter needs a new backdrop, and a second opinion. | +1 pts | the colours you pick decide the Smeargle's moves (Water/Ice, Ghost, Fairy or Ground coverage); Brush joins you in EL_BRUSH_COMES_HOME (12 badges: Smeargle is A-band, Act IV) | wired |
-| **The Sound of Saltmere** `EL_SOUND_OF_SALTMERE` | 2 | `badges >= 12; after EL_LANTERNS` | Sister Hollin · the Saltmere Lantern House (140) | ★ · 23 | A koan: find the sound Saltmere makes when nobody is performing. | +3 pts | Resonance (Harmony +1) | wired |
+| **A Hole in the Sky** `EL_PAINT_LOFT` | 2 | `badges >= 1` | Marguerite Fane · the Lantern Theatre paint loft (145) | ★ · 27 | A Drifblim went straight through the theatre's painted sky in the middle of the second act. The scene-painter needs a new backdrop, and a second opinion. | +1 pts | the colours you pick decide the Smeargle's moves (Water/Ice, Ghost, Fairy or Ground coverage); Brush joins you in EL_BRUSH_COMES_HOME (12 badges: Smeargle is A-band, Act IV) | wired |
+| **The Sound of Saltmere** `EL_SOUND_OF_SALTMERE` | 2 | `badges >= 12; after EL_LANTERNS` | Sister Hollin · the Saltmere Lantern House (140) | ★ · 71 | A koan: find the sound Saltmere makes when nobody is performing. | +3 pts | Resonance (Harmony +1) | wired |
 | **The Orchard Sings** `EL_GLASS_FOAL` | 2 | `badges >= 1 && (switch(105) or switch(195))` | Brother Teasel · the Ferrow's Landing wayshrine (100) | ★ · 25 | Since your badge, folk on the orchard lane hear chiming at night, like hooves on glass. | MOONSTONE; +3 pts | Resonance (Harmony +1 if you approach slowly) | wired |
 | **The Crown in the Sand** `EL_SAND_CROWN` | 2 | `badges >= 1` | the sand-sculptor · the sand Crown on Marram Down (528) | ★ · 29 | Someone walks out from Saltmere and kicks down the sand Crown on Marram Down every night. Every morning it's back, taller. The sculptor didn't rebuild it. | TM54; centrepiece: STARDUST x2, RES+1; +3 pts | Saltmere's ten years without a Festival, or a letter; Resonance (Harmony +1 if you leave the Sandygast to be the Crown) | wired |
 | **Two Seats on the Breakwater** `CB_JUNO_KESTREL_1` | 2 | `badges >= 0 && var(102) < 10` | Juno · Saltmere Harbour (140) | ★ · 26 | Juno and Tessa can't agree who Saltmere's harbour lanterns are for. Neither of them is going to let it go. | EXPCANDYM x2, JUNO+1; +2 pts |  | wired |
 | **The Velvet Rag** `PD_MIMIKYU_CURTAIN` | 2 | `badges >= 0` | Playhouse Seamstress · Saltmere Playhouse Lane (140) | ★ · 28 | Help a lonely Thistledown Mimikyu mend a velvet theatre-cloak out of Dorian's scrap curtain. | SPELLTAG; +2 pts |  | wired |
+| **Who Haunts Old Town?** `ER_C01_11` | 2 | `badges >= 1` | Old Town Ghost-Hunter · Saltmere - Old Town (147) | ★ ·  | Show the ghost-hunter a Shuppet. | $300, GREATBALL x3; +1 pts |  | wired |
 | **Salt for the Ford** `ER_C02_1` | 2 | `badges >= 1` | Salt-Rake Morwen · The Grey Saltings (541) | ★ ·  | Take Morwen's salt sack to the dyers at the ford. | $450, GREATBALL x3; +1 pts |  | wired |
 | **The Lost Pickaxe** `ER_C02_2` | 2 | `badges >= 1` | Thistledown Miner · Thistledown Lea (540) | ★ ·  | Find the miner's pickaxe in the Brinecut Mine. | $450, GREATBALL x3; +1 pts |  | wired |
-| **Moles in the Garden** `ER_C02_3` | 2 | `badges >= 1` | Briarwick Gardener · Briarwick (120) | ★ ·  | Show the gardener a Ground-type Pokémon. | $450, GREATBALL x3; +1 pts |  | wired |
+| **Moles in the Garden** `ER_C02_3` | 2 | `badges >= 1` | Briarwick Gardener · Briarwick (120) | ★ ·  | Show the gardener a Grass-type Pokémon. | $450, GREATBALL x3; +1 pts |  | wired |
 | **Bandages and Potions** `ER_C02_4` | 2 | `badges >= 1` | Ford Healer · The Dyers' Ford (552) | ★ ·  | Bring the ford healer 3 Super Potions. | $450, GREATBALL x3; +1 pts |  | wired |
 | **A Floating Flower** `ER_C02_5` | 2 | `badges >= 1` | Thistledown Botanist · Thistledown Lea (540) | ★ ·  | Show the botanist a Hoppip. | $450, GREATBALL x3; +1 pts |  | wired |
 | **Salt for Briarwick** `ER_C02_6` | 2 | `badges >= 1` | Grey Saltings Trader · The Grey Saltings (541) | ★ ·  | Take the trader's salt to the Briarwick weaver. | $450, GREATBALL x3; +1 pts |  | wired |
@@ -69,7 +69,7 @@
 | **The Horn and the Pincer** `EL_HORN_AND_PINCER` | 3 | `badges >= 2` | the lantern rope (no one signed it) · the sap tree on the old trail, Gossamer Wood (524) | ★ · 30 | Two great Bug Pokémon are fighting over the sap tree on the old trail. The trail has been blocked for a week. | HONEY x2; +2 pts | none; the one you help clears a shortcut (Heracross tears a silk wall, Pinsir crushes a log) | wired |
 | **The Silkthief** `EL_SILKTHIEF` | 3 | `badges >= 2` | Hett · the Weavers' Guildhall (123) | ★★ · 31 | Somebody is stealing finished silk straight off the drying racks at night. Hett has a theory, and it has eight legs. | $800; guardian: SILVERPOWDER, RES+1; +3 pts | Resonance (Harmony +1 if you leave the Spidops guarding the moths); Briarwick's moth tally board | wired |
 | **The Moss Hymn** `EL_OCTAVE_MOSS` | 3 | `badges >= 1` | Lyra of the Octave · under the Lantern House tree, Briarwick; the moss-stone in Gossamer Wood (120) | ★ · 29 | A singer of the Octave has been singing to her Eevee for three days. It will not come down from the moss-stone in Gossamer Wood. | $800, BIGROOT; +3 pts | The Octave: Lyra (1 of 8 in gym order) | wired |
-| **The Note Under the Glass** `EL_MATRIARCH_HUM` | 3 | `switch(107) && badges >= 8` | Mother Aldreth · the Briarwick Lantern House (126) | ★ · 35 | Since the Glass Matriarch fell, Mother Aldreth's lantern-loom hums at night. One note, from the direction of Cocoonfall Hollow. | EXPCANDYM x2; +3 pts | the Glass Matriarch (Ch3 key event) and :ch2_matriarch: a soothed Matriarch's last cocoon hatches to you; a silenced one's is afraid of you | wired |
+| **The Note Under the Glass** `EL_MATRIARCH_HUM` | 3 | `switch(107) && badges >= 8` | Mother Aldreth · the Briarwick Lantern House (126) | ★ · 56 | Since the Glass Matriarch fell, Mother Aldreth's lantern-loom hums at night. One note, from the direction of Cocoonfall Hollow. | EXPCANDYM x2; +3 pts | the Glass Matriarch (Ch3 key event) and :ch2_matriarch: a soothed Matriarch's last cocoon hatches to you; a silenced one's is afraid of you | wired |
 | **Someone Apologising to Bugs** `EL_SHELLY` | 3 | `badges >= 2` | Mother Aldreth · the Briarwick Lantern House (120) | ★★ · 32 | A stranger with pink hair is lost in the Gossamer Deepwood, apologising to the Bug Pokemon. The spirits of the wood are uneasy. **Twist:** Board pointer to CAMEOS.md 'Lost in the Gossamer'. The cameo event on 525 calls Prismfall.cameo_battle(:FESTIVAL_SHELLY, "Shelly", 1, double: true); the Trials plugin completes this quest when that fight is won (no map change needed). | +3 pts | Ledger cameo record (FESTIVAL_SHELLY); CAMEOS.md #1. Her Deepwood event gives Silver Powder and her TM; the quest completes when she is beaten (CAMEO_QUESTS, the :prismfall_cameo_beaten handler) | wired |
 | **The Moth's Weight** `CB_TAMSIN_1` | 3 | `badges >= 1` | Warden Tamsin · Briarwick (120) | ★ · 32 | Help Warden Tamsin sort her grandmother's heirloom loom patterns without tearing the silk. | SILKSCARF; +2 pts |  | wired |
 | **Frost-Dew Cluster** `PD_SNOM_FROSTLOOM` | 3 | `badges >= 1` | Woodland Forager · Gossamer Wood (524) | ★ · 30 | Rescue a shivering Snom cluster feeding on crystalline frost-dew at the edge of the Glasswood. | NEVERMELTICE, Snom Lv 26 (ICESCALES); +2 pts |  | wired |
@@ -83,8 +83,8 @@
 | **Reading the Future** `ER_C03_7` | 3 | `badges >= 2` | Rimewood Fortune-Teller · The Rimewood (562) | ★ ·  | Show the fortune-teller a Psychic-type Pokémon. | $600, EXPCANDYS x3; +1 pts |  | wired |
 | **A Round Pokémon** `ER_C03_9` | 3 | `badges >= 2` | Rimewood Child · Rimewood Path (578) | ★ ·  | Show the child a Spheal. | $600, EXPCANDYS x3; +1 pts |  | wired |
 | **Herbs for the Pass** `ER_C03_10` | 3 | `badges >= 2` | Glade Herbalist · Rimewood Glade (563) | ★ ·  | Take the herbalist's cold-herbs to the guide at Frostwick Pass. | $600, EXPCANDYS x3; +1 pts |  | wired |
-| **The Rehearsal** `EL_REHEARSAL` | 4 | `badges >= 2 && var(102) >= 4` | Sister Maelon · the Half-Tally, Frostwick (573) | ★★ · 31 | Off the Frostflat Causeway, a stretch of road replays five seconds of a wagon crash, over and over. Something out there is practising a tragedy. | SPELLTAG; +3 pts | Resonance (Harmony +1) | wired |
-| **Bracken Comes In** `EL_DROVERS_BELL` | 4 | `badges >= 8 && var(102) >= 4` | the old drover · the Wolfsrime, by the cold kiln (579) | ★ · 32 | Every autumn the old drover's da rang the bell on the Wolfsrime to call his dog in off the fell. The last autumn, Bracken never came. Something still answers the bell. | TM65; +2 pts (+1 The Tally) | borderland (Elowen + Isenmar points); the Wolfsrime's den and bell (map builder 14's lines) | wired |
+| **The Rehearsal** `EL_REHEARSAL` | 4 | `badges >= 2 && var(102) >= 4` | Sister Maelon · the Half-Tally, Frostwick (573) | ★★ · 37 | Off the Frostflat Causeway, a stretch of road replays five seconds of a wagon crash, over and over. Something out there is practising a tragedy. | SPELLTAG; +3 pts | Resonance (Harmony +1) | wired |
+| **Bracken Comes In** `EL_DROVERS_BELL` | 4 | `badges >= 8 && var(102) >= 4` | the old drover · the Wolfsrime, by the cold kiln (579) | ★ · 56 | Every autumn the old drover's da rang the bell on the Wolfsrime to call his dog in off the fell. The last autumn, Bracken never came. Something still answers the bell. | TM65; +2 pts (+1 The Tally) | borderland (Elowen + Isenmar points); the Wolfsrime's den and bell (map builder 14's lines) | wired |
 | **The Humming Lamp** `EL_LAMP_LENS` | 5 | `badges >= 3` | Hesper Vane · the Ferrow Lighthouse lamp room (106) | ★ · 35 | A paper lantern from the lighthouse: 'THE LAMP HUMS. MAKE IT STOP. - H.V.' | AMPHAROSITE; +1 pts | Kestrel's family: Morwen set the stone; it hums for the PC. | wired |
 | **A Shell to Study** `ER_C05_2` | 5 | `badges >= 4` | Copperdune Collector · Copperdune (610) | ★ ·  | Show the collector a Shelmet. | $900, EXPCANDYM x2; +1 pts |  | wired |
 | **Mine Medicine** `ER_C05_6` | 5 | `badges >= 4` | Copperdune Miner · Copperdune (610) | ★ ·  | Bring the miner 3 Hyper Potions. | $900, EXPCANDYM x2; +1 pts |  | wired |
@@ -106,7 +106,7 @@
 | **Glass Cuts** `ER_C12_14` | 12 | `badges >= 11` | Glassmere Healer · Glassmere (753) | ★ ·  | Bring the healer 2 Super Potions. | $1950, EXPCANDYL x3; +1 pts |  | wired |
 | **A Punchy Pokémon** `ER_C12_15` | 12 | `badges >= 11` | Verdigris Coach · Verdigris (750) | ★ ·  | Show the coach a Pawmot. | $1950, EXPCANDYL x3; +1 pts |  | wired |
 | **Shadows in the Wood** `ER_C12_18` | 12 | `badges >= 11` | Looking-Glass Wood Hermit · The Looking-Glass Wood (752) | ★ ·  | Show the hermit a Dark-type Pokémon. | $1950, EXPCANDYL x3; +1 pts |  | wired |
-| **Five Shadows, One Truth** `FV_SHADOWS` | 13 | `badges >= 12; after FV_SCROLL` | Chief Haru · Fernveil, the village square (530) | ★ · 75 | Chief Haru gives you a stream-raised Froakie. Illusionist Ren will test what you remember of your own road. | $8000; +5 pts |  | wired |
+| **Five Shadows, One Truth** `FV_SHADOWS` | 13 | `badges >= 12; after FV_SCROLL` | Chief Haru · Fernveil, the village square (530) | ★ · 74 | Chief Haru gives you a stream-raised Froakie. Illusionist Ren will test what you remember of your own road. | $8000; +5 pts |  | wired |
 | **Something Bigger to Paint** `EL_BRUSH_COMES_HOME` | 14 | `badges >= 12 && quest_done(:EL_PAINT_LOFT); after EL_PAINT_LOFT` | Marguerite Fane · the Lantern Theatre paint loft (after A Hole in the Sky, 12 badges) (145) | ★ ·  | Marguerite says Brush has finished the Pageant's sets. | +0 pts | Gives Brush the Smeargle with the palette chosen in A Hole in the Sky | wired |
 | **A Straight Runner** `ER_C15_2` | 15 | `badges >= 14` | Slag Mesa Prospector · The Slag Mesa (801) | ★ ·  | Show the prospector a Linoone. | $2400, EXPCANDYXL x2; +1 pts |  | wired |
 | **The Lost Bell** `ER_C15_4` | 15 | `badges >= 14` | Slag Mesa Hermit · The Slag Mesa (801) | ★ ·  | Find the hermit's bell in the Hush. | $2400, EXPCANDYXL x2; +1 pts |  | wired |
@@ -133,9 +133,9 @@
 | Quest | Ch | Unlock | Giver · where (map) | Rank · Rec Lv | What happens | Reward | Touches | Status |
 |---|---|---|---|---|---|---|---|---|
 | **Cliff Rescue** `ER_C03_8` | 3 | `badges >= 2` | Gullcry Rescuer · Gullcry Cliffs (561) | ★ ·  | Bring the rescuer 4 Great Balls. | $600, EXPCANDYS x3; +1 pts |  | wired |
-| **Two Hearths, One Pot** `IS_TWO_HEARTHS` | 4 | `badges >= 2 && var(102) >= 4` | Brenna and Sigvald · the Two Hearths inn, Frostwick (573) | ★ · 26 | The Two Hearths has two fireplaces, two cooks and one cooking contest that has lasted nineteen years. Both cooks want you to fetch their secret ingredient. | HONEY x3, LAVACOOKIE x2; one_pot: RARECANDY; +2 pts (+2 The Quiet Way) | Joint Trial (Elowen + Isenmar points); WORLD.md's Frostwick sidequest 'The Two Hearths' | wired |
-| **The Oathbound Parcel** `IS_OATH_PARCEL` | 4 | `badges >= 2 && var(102) >= 4` | Ingrith · the Half-Tally, Frostwick (573) | ★ · 28 | Carry a sealed oath-parcel from Frostwick to the Net Loft in Ebbmouth. In Isenmar a carried oath is not opened. Not ever. | $500; +3 pts | Isenmar 'oath' flavour: opening it costs a Trial point and earns you a very rude verse | wired |
-| **A Deed for the Skald** `IS_SKALDS_SAGA` | 4 | `badges >= 2 && var(102) >= 4` | Bersi Gullsong · the Ebbmouth Net Loft (160) | ★ · 30 | The Ebb Guild feast is tonight and Bersi has no new saga. He needs a deed. Any deed. He'll handle the exaggerating. | MYSTICWATER; bully: MARISOL+1; tall_tale: POTION; +2 pts | Marisol bond (+1 for flattening Gorm, who she can't touch because he's Guild) | wired |
+| **Two Hearths, One Pot** `IS_TWO_HEARTHS` | 4 | `badges >= 2 && var(102) >= 4` | Brenna and Sigvald · the Two Hearths inn, Frostwick (573) | ★ · 37 | The Two Hearths has two fireplaces, two cooks and one cooking contest that has lasted nineteen years. Both cooks want you to fetch their secret ingredient. | HONEY x3, LAVACOOKIE x2; one_pot: RARECANDY; +2 pts (+2 The Quiet Way) | Joint Trial (Elowen + Isenmar points); WORLD.md's Frostwick sidequest 'The Two Hearths' | wired |
+| **The Oathbound Parcel** `IS_OATH_PARCEL` | 4 | `badges >= 2 && var(102) >= 4` | Ingrith · the Half-Tally, Frostwick (573) | ★ · 37 | Carry a sealed oath-parcel from Frostwick to the Net Loft in Ebbmouth. In Isenmar a carried oath is not opened. Not ever. | $500; +3 pts | Isenmar 'oath' flavour: opening it costs a Trial point and earns you a very rude verse | wired |
+| **A Deed for the Skald** `IS_SKALDS_SAGA` | 4 | `badges >= 2 && var(102) >= 4` | Bersi Gullsong · the Ebbmouth Net Loft (160) | ★ · 37 | The Ebb Guild feast is tonight and Bersi has no new saga. He needs a deed. Any deed. He'll handle the exaggerating. | MYSTICWATER; bully: MARISOL+1; tall_tale: POTION; +2 pts | Marisol bond (+1 for flattening Gorm, who she can't touch because he's Guild) | wired |
 | **The Egg Thief of Gullcry** `IS_EGG_THIEF` | 4 | `badges >= 3 && var(102) >= 4` | Old Asta · the egg-gatherers' hut on the Gullcry Cliffs (561) | ★★ · 36 | Something is taking eggs off the Gullcry ledges. Old Asta wants it stopped. Then she wants it stopped harder. | $1000; let_go: EXPCANDYM x2, RES+1; +3 pts | Resonance (Harmony +1 if you let the Bombirdier keep its route) | wired |
 | **The Drowned Note** `IS_OCTAVE_DROWNED_NOTE` | 4 | `badges >= 2 && var(102) >= 4` | Aria of the Octave · the river steps, Ebbmouth; the Mill Quay wheel (160) | ★ · 34 | A singer's Vaporeon melted into the Ebb when the river stuttered and hasn't come out. She can still hear it, sometimes. | $1200, SHELLBELL; +3 pts | The Octave: Aria (2 of 8 in gym order); a verse on the Tally Mast | wired |
 | **The Bandage Tin** `CB_WENLOW_DOCKS` | 4 | `badges >= 2` | Wenlow · Ebbmouth Harbour (160) | ★★ · 36 | Help 17-year-old dock-medic Wenlow treat injured Pelipper after the Ebb river stalls. | HYPERPOTION x3, FULLHEAL x2; +2 pts |  | wired |
@@ -166,10 +166,10 @@
 |---|---|---|---|---|---|---|---|---|
 | **Form 7-B** `ZE_FORM_7B` | 1 | `switch(103)` | Grant Kiosk P-3NNY · the Quarantine Customs Hall, Ferrow's Landing (108) | ★ · 5 | CALL FOR PROPOSALS #0001: DISPOSAL OF UNCLAIMED LIVESTOCK, CRATE 7-B. BOUNTY: $500. | disposed: $500, MERIDIAN+1; adopted: POTION x2; +2 pts | Meridian standing (+1 if you sign the disposal form); the Charcadet is collected after Badge 2 | wired |
 | **Field Survey: Coastal** `ZE_FIELD_SURVEY` | 2 | `switch(103) or (switch(195) and var(150) >= 3)` | Grant Kiosk P-3NNY · any P-3NNY kiosk (Ferrow's Landing, Saltmere, Ebbmouth) (108) | ★ · 15 | CALL FOR PROPOSALS #0002: RECORD BATTLES ON THREE (3) DIFFERENT FIELDS. DATA IS THE CURRENCY OF THE FUTURE. SO IS CURRENCY. | EXPCANDYS x3; +2 pts | Field Notes (fields_seen) | wired |
-| **The Lattice Hums Wrong** `ZE_LATTICE_HUM` | 4 | `badges >= 2 && var(102) >= 4` | Grant Kiosk P-3NNY/2 · the tidal Lattice station, Ebbmouth (160) | ★ · 31 | CALL FOR PROPOSALS #0003: ACOUSTIC SURVEY OF THE EBBMOUTH TIDAL LATTICE DURING 'STUTTER EVENTS'. RECORDER PROVIDED. | $300; meridian: $1500, MERIDIAN+1; guild: MARISOL+1; larch: EXPCANDYS x2; +3 pts | Meridian standing or Marisol bond, depending on who gets the recordings (foreshadows Larch's tide data in Ch4) | wired |
+| **The Lattice Hums Wrong** `ZE_LATTICE_HUM` | 4 | `badges >= 2 && var(102) >= 4` | Grant Kiosk P-3NNY/2 · the tidal Lattice station, Ebbmouth (160) | ★ · 37 | CALL FOR PROPOSALS #0003: ACOUSTIC SURVEY OF THE EBBMOUTH TIDAL LATTICE DURING 'STUTTER EVENTS'. RECORDER PROVIDED. | $300; meridian: $1500, MERIDIAN+1; guild: MARISOL+1; larch: EXPCANDYS x2; +3 pts | Meridian standing or Marisol bond, depending on who gets the recordings (foreshadows Larch's tide data in Ch4) | wired |
 | **Off the Beat** `ZE_OCTAVE_OFF_BEAT` | 5 | `badges >= 3` | Grant Kiosk P-3NNY / Cadence of the Octave · the Lowlight steps, Lumen City (181) | ★ · 39 | CALL FOR PROPOSALS #0031: NOISE COMPLIANCE, LOWLIGHT BLOCK 9. A STREET DRUMMER'S JOLTEON BLACKS OUT THE BLOCK. BOUNTY: $800. | $800, CELLBATTERY x2; unknown: RES+1; fault: $800, MERIDIAN+1; +3 pts | The Octave: Cadence (3 of 8 in gym order); Meridian standing if you file it as a Lattice fault | wired |
 | **The Machine Wants Compliments** `ZE_FIZZBOLT` | 5 | `badges >= 3` | a Fizzbolt vending machine · Lumen City Concourse (180) | ★ · 36 | A Lumen vending machine has gained sentience from the free current and only sells Fizzbolt to people who compliment it. | SODAPOP x6, CELLBATTERY; +2 pts | none (15_COMEDY: the vending quest); the free current's Rotom, one more of Lumen's | wired |
-| **Customer Support** `ZE_CUSTOMER_SUPPORT` | 5 | `badges >= 12` | Helpdesk Rotom · Meridian Spire lobby, Lumen City (185) | ★ · 36 | Walk a form through the Spire's three lobby desks. The form is to cancel the form. | Porygon Lv 24 (DOWNLOAD); +3 pts | 15_COMEDY Zenith bit 'Customer Support' | wired |
+| **Customer Support** `ZE_CUSTOMER_SUPPORT` | 5 | `badges >= 12` | Helpdesk Rotom · Meridian Spire lobby, Lumen City (185) | ★ · 71 | Walk a form through the Spire's three lobby desks. The form is to cancel the form. | Porygon Lv 24 (DOWNLOAD); +3 pts | 15_COMEDY Zenith bit 'Customer Support' | wired |
 | **Product Recall** `ZE_ROTOM_RECALL` | 5 | `badges >= 3` | the Lumen Arcade floor manager · Lumen Arcade Dept. Store (183) | ★★ · 39 | Five display appliances have walked off the shop floor. They were not supposed to be able to walk. | EXPCANDYM x2, ROTOMCATALOG; +3 pts | Teaches Rotom forms before the Sluiceworks Rotom; the only Rotom Catalog in the game (Reuben, 2026-12-13) | wired |
 | **Tape & Lens** `CB_ROOK_TAMSIN_1` | 5 | `badges >= 3` | Warden Rook · Lumen City Plaza (180) | ★★ · 38 | Help Tamsin mend Rook's torn holo-jacket hem before the Lumen Gala while she roasts his camera persona. | MAGNET; +2 pts |  | wired |
 | **Static Fetch** `PD_DEX_YAMPER_SPARK` | 5 | `badges >= 3` | Dex · Lumen Lowlight Steps (180) | ★★ · 42 | Play fetch along Lowlight's alley steps with Dex and his energetic Yamper. | CELLBATTERY x2, ORANBERRY x5; +2 pts |  | wired |
@@ -183,7 +183,7 @@
 | **A Fighting Chance** `ER_C12_8` | 12 | `badges >= 11` | Causeway Brawler · Conductors' Causeway (740) | ★ ·  | Show the brawler a Fighting-type Pokémon. | $1950, EXPCANDYL x3; +1 pts |  | wired |
 | **A Ticket for the Wood** `ER_C12_11` | 12 | `badges >= 11` | Causeway Conductor · Conductors' Causeway (740) | ★ ·  | Take the conductor's ticket bundle to the Looking-Glass Wood stop. | $1950, EXPCANDYL x3; +1 pts |  | wired |
 | **The Lost Wrench** `ER_C12_17` | 12 | `badges >= 11` | Causeway Engineer · Conductors' Causeway (740) | ★ ·  | Find the engineer's wrench at the Antumbra Threshold. | $1950, EXPCANDYL x3; +1 pts |  | wired |
-| **Ten Years of Light** `ZE_LOWLIGHT_LAMPS` | 13 | `badges >= 12` | a Lowlight lamp-tender · the Lowlight, Lumen City (181) | ★★ · 41 | Since the blackout, someone has been lighting small lamps on the Lowlight stairs. Nobody admits to it. | Pichu "Spark" Lv 25 (LIGHTNINGROD), RES+1; +3 pts | The Rainproof Awning (SQ_DEX_AWNING): the same step, the same dead streetlamp, the same dog | wired |
+| **Ten Years of Light** `ZE_LOWLIGHT_LAMPS` | 13 | `badges >= 12` | a Lowlight lamp-tender · the Lowlight, Lumen City (181) | ★★ · 71 | Since the blackout, someone has been lighting small lamps on the Lowlight stairs. Nobody admits to it. | Pichu "Spark" Lv 25 (LIGHTNINGROD), RES+1; +3 pts | The Rainproof Awning (SQ_DEX_AWNING): the same step, the same dead streetlamp, the same dog | wired |
 | **A Clock for the Road** `ER_C15_3` | 15 | `badges >= 14` | Cogsworth Clockmaker · Cogsworth (400) | ★ ·  | Take the clockmaker's clock to the Noonless Road innkeeper. | $2400, EXPCANDYXL x2; +1 pts |  | wired |
 | **Messages by Air** `ER_C15_5` | 15 | `badges >= 14` | Cogsworth Pigeon-Keeper · Cogsworth (400) | ★ ·  | Show the pigeon-keeper a Flying-type Pokémon. | $2400, EXPCANDYXL x2; +1 pts |  | wired |
 | **Gears for the Mesa** `ER_C15_8` | 15 | `badges >= 14` | Cogsworth Engineer · Cogsworth (400) | ★ ·  | Take the engineer's gears to the Slag Mesa pump. | $2400, EXPCANDYXL x2; +1 pts |  | wired |
@@ -199,7 +199,7 @@
 | **Open Mats** `SQ_OPEN_MATS` | 6 | `badges >= 4` | Mentor Tove · any Kaito Proving Dojo (its Envoy waits in each city's Pokémon Center) (111) | ★ · 44 | Kaito's dojo mentors will train a team up to the level its last act ended at, free, for anyone who has held the open mats in three cities. **Twist:** Unlocked once Act I is over (four Warden Seals). The spar wins are counted per city (the dojo's origin map), so the same city twice counts once. The service never goes past the current cap. | +2 pts |  | wired |
 | **Lamps Out** `NA_OCTAVE_LAMPS_OUT` | 7 | `badges >= 5` | Six-Fingers Ottoline (chalk job) / the marsh ferryman · the ferry steps on the runoff marsh, Mirefen (at night) (220) | ★ · 47 | Chalk job: someone keeps putting out the night-ferry lamps on the marsh. The ferrymen pay a cut to whoever stops it. | $1000, DUSKBALL x5; truth: $1000; covered: HOLLOW+1; +3 pts | The Octave: Noct (5 of 8 in gym order); the Gutter Book takes its cut either way | wired |
 | **Clean Water** `NA_CLEAN_WATER` | 7 | `badges >= 5` | a char-burner · Charwell (630) | ★ · 45 | Ossarian bone-char filters clean Nadir's poison. Someone is skimming the filter carts. Find who, then decide who you tell. | $3000; +3 pts | Hollow vs Meridian standing | wired |
-| **A Five Out of Ten** `NA_NOODLE_SCORE` | 7 | `badges >= 8` | the noodle-cart cook · Mirefen (220) | ★ · 45 | Mirefen's noodle cart rates its customers out of ten. Nobody has scored above a four. Corvin has a two and comes daily. | Alolan Grimer Lv 30 (POISONTOUCH); +2 pts | 15_COMEDY Nadir bit; Corvin (Ch7) | wired |
+| **A Five Out of Ten** `NA_NOODLE_SCORE` | 7 | `badges >= 8` | the noodle-cart cook · Mirefen (220) | ★ · 56 | Mirefen's noodle cart rates its customers out of ten. Nobody has scored above a four. Corvin has a two and comes daily. | Alolan Grimer Lv 30 (POISONTOUCH); +2 pts | 15_COMEDY Nadir bit; Corvin (Ch7) | wired |
 | **Hot Soup on the Desk** `CB_CORVIN_WENLOW_1` | 8 | `badges >= 5` | Wenlow · Mirefen Quiet Ward (223) | ★★ · 50 | Help Wenlow sneak a bowl of hot broth onto Dr. Corvin's desk before he collapses from a double shift. | LEFTOVERS; +2 pts |  | wired |
 | **The Gem It Won't Eat** `PD_SABLEYE_WARD` | 8 | `badges >= 5` | Ward Nurse · Mirefen Quiet Ward (223) | ★★ · 50 | Befriend the Quiet Ward's faithful Sableye that refuses to eat a single crystal off its sleeping trainer's hand. | EVIOLITE; +2 pts |  | wired |
 | **Pit Ringer** `NA_PIT_RINGER` | 9 | `badges >= 7` | the Iron Pit announcer · the Iron Pit, Ironreach (263) | ★★ · 54 | An unlicensed pit in the old mine shafts: six bouts, the first five back to back, and the house brings a brass formation for the last one. | Falinks Lv 38 (DEFIANT); +4 pts | Kaito / Ironreach Open foreshadowing | wired |
@@ -214,7 +214,7 @@
 | **Out of Great Balls** `ER_C17_4` | 17 | `badges >= 16` | Throat Hunter · The Throat (852) | ★ ·  | Bring the hunter 2 Great Balls. | $2700, EXPCANDYXL x2; +1 pts |  | wired |
 | **The Lost Journal** `ER_C17_7` | 17 | `badges >= 16` | Throat Explorer · The Throat (852) | ★ ·  | Find the explorer's journal in the Lightless Deep. | $2700, EXPCANDYXL x2; +1 pts |  | wired |
 | **The Memory Kata** `NA_MEMORY_KATA` | 19 | `badges >= 17` | Six-Fingers Ottoline · the Last Rung, Ironreach (260) | ★★ · 89 | CHALK: PAWN SHELF, TOP ROW. A WARDGUARD STONE. THE OWNER WANTS IT GONE TO SOMEONE WHO'LL USE IT. | LUCARIONITE, FIGHTINIUMZ; +4 pts |  | wired |
-| **Bedside Manner** `NA_BEDSIDE_MANNER` | 21 | `badges >= 18` | Corvin · Corvin Mott's Infirmary, Mirefen (223) | ★ · 91 | CHALK, IN A ROUND HAND THAT NOBODY HAS RUBBED OUT: INFIRMARY NEEDS VISITORS. NOT DOCTORS. JUST VISITORS. - W. | AUDINITE; +2 pts |  | wired |
+| **Bedside Manner** `NA_BEDSIDE_MANNER` | 21 | `badges >= 18` | the Infirmary · Corvin Mott's Infirmary, Mirefen (223) | ★ · 91 | CHALK, IN A ROUND HAND: INFIRMARY NEEDS VISITORS. NOT DOCTORS. JUST VISITORS. - W. | AUDINITE; +2 pts |  | wired |
 
 ### The Trial by Flames — Ashkaar
 
@@ -225,7 +225,7 @@
 | **A Steel Test** `ER_C07_3` | 7 | `badges >= 6` | Forge Master · Cindervault - Forge Terraces (240) | ★ ·  | Show the forge master a Steel-type Pokémon. | $1200, EXPCANDYM x3; +1 pts |  | wired |
 | **Keep the Wild Ones Out** `ER_C07_4` | 7 | `badges >= 6` | Rampart Sentry · Pyre Keep - Rampart (245) | ★ ·  | Bring the sentry 2 Super Repels. | $1200, EXPCANDYM x3; +1 pts |  | wired |
 | **A Strong Back** `ER_C07_5` | 7 | `badges >= 6` | Roost Hand · Pyre Keep - Dragon Roosts (248) | ★ ·  | Show the roost hand a Mudsdale. | $1200, EXPCANDYM x3; +1 pts |  | wired |
-| **Papers for Scaldwater** `ER_C07_6` | 7 | `badges >= 6` | Caldera Gate Clerk · Cindervault - Caldera Gate (243) | ★ ·  | Take the clerk's travel papers to the Scaldwater bath-keeper. | $1200, EXPCANDYM x3; +1 pts |  | wired |
+| **Papers for Scaldwater** `ER_C07_6` | 7 | `badges >= 6` | Caldera Gate Clerk · Cindervault - Caldera Gate (243) | ★ ·  | Take the clerk's travel papers to the traveller down in Scaldwater. | $1200, EXPCANDYM x3; +1 pts |  | wired |
 | **The Lost Hammer** `ER_C07_7` | 7 | `badges >= 6` | Forge Apprentice · Cindervault - Forge Terraces (240) | ★ ·  | Find the apprentice's hammer in the Slag Ward. | $1200, EXPCANDYM x3; +1 pts |  | wired |
 | **The Ghost on the Wall** `ER_C07_8` | 7 | `badges >= 6` | Rampart Watch · Pyre Keep - Rampart (245) | ★ ·  | Show the watch a Ghost-type Pokémon. | $1200, EXPCANDYM x3; +1 pts |  | wired |
 | **Snakebite** `ER_C07_9` | 7 | `badges >= 6` | Pyre Road Traveller · The Pyre Road (652) | ★ ·  | Bring the traveller 3 Antidotes. | $1200, EXPCANDYM x3; +1 pts |  | wired |
@@ -233,11 +233,11 @@
 | **Seven Bouts** `AS_SEVEN_BOUTS` | 8 | `badges >= 6` | Legate Varra Kosk · the Crucible, Cindervault (240) | ★ · 51 | The Crucible's entry rite: seven legion fighters, back to back, on the caldera floor. No items. No healing. No complaining. **Twist:** Volcanic field; bout 4 is a double; bout 7 is the Legate's adjutant on a Dragon's Den preview. The Herald introduces you with whatever the Saltmere barge called you. | CHARCOAL, FIRESTONE; +4 pts | Ashkaar recruitment flag from the Saltmere barge is honoured here (skip bout 1) | wired |
 | **The Lava-Tube Terror** `AS_DRUDDIGON` | 8 | `badges >= 6` | a Hearthguild smith · The Cinderhorn (664) | ★★ · 52 | A Druddigon has made the Cinderhorn lava tubes its own. Three smiths' Pokemon came back scorched. The Legion wants it beaten, not killed. | Druddigon Lv 37 (ROUGHSKIN); +4 pts | Honesty law: report how the fight really went (lying costs a fine) | wired |
 | **Adequate Swords** `AS_ADEQUATE_SWORDS` | 8 | `badges >= 6` | the owner of ADEQUATE SWORDS · Cindervault market, the Forge Terraces (240) | ★ · 51 | A rival shop has opened across the lane: EXCELLENT SWORDS. The owner of ADEQUATE SWORDS suspects a lie. Lying is a crime. **Twist:** You test the swords (a battle against Kessa's Honedge line on the caldera floor). The swords are excellent. ADEQUATE SWORDS loses the case, renames itself ADEQUATE SWORDS (STILL), and is happier. | METALCOAT; +2 pts | 15_COMEDY Ashkaar honest-signs bit; the Oath-Scribe's 'Excellent' cases (247) | wired |
-| **Afraid of Heights** `AS_AFRAID_OF_HEIGHTS` | 8 | `badges >= 8` | Recruit Tamm · the Dragon Roosts, Pyre Keep (248) | ★★ · 53 | A dragon-rider recruit is afraid of heights and has been assigned a Trapinch 'until he's ready'. He has been not-ready for two years. **Twist:** Three spars with Tamm's Trapinch (Lv 34, 35, then a Vibrava at 36). When it becomes a Vibrava it takes Tamm three feet off the ground and he screams with joy. He gives you the Noibat he was also assigned, because 'it looks at me like it knows'. | Noibat Lv 36 (INFILTRATOR); +3 pts | 15_COMEDY Ashkaar bit; story/29 line 98 ('I'm afraid of heights. They don't know.') | wired |
-| **Ashes Home** `AS_ASHES` | 8 | `badges >= 8` | the Legion quartermaster · Scaldwater (650) | ★★ · 50 | A Nadir-born legionnaire died at the caldera. His Houndour won't leave his urn. Somebody has to carry both of them home to Scaldwater. | Houndour Lv 34 (FLASHFIRE), RES+1; +4 pts | War arc: Ashkaar recruiting Nadir youths; Harmony | wired |
+| **Afraid of Heights** `AS_AFRAID_OF_HEIGHTS` | 8 | `badges >= 8` | Recruit Tamm · the Dragon Roosts, Pyre Keep (248) | ★★ · 56 | A dragon-rider recruit is afraid of heights and has been assigned a Trapinch 'until he's ready'. He has been not-ready for two years. **Twist:** Three spars with Tamm's Trapinch (Lv 34, 35, then a Vibrava at 36). When it becomes a Vibrava it takes Tamm three feet off the ground and he screams with joy. He gives you the Noibat he was also assigned, because 'it looks at me like it knows'. | Noibat Lv 36 (INFILTRATOR); +3 pts | 15_COMEDY Ashkaar bit; story/29 line 98 ('I'm afraid of heights. They don't know.') | wired |
+| **Ashes Home** `AS_ASHES` | 8 | `badges >= 8` | the Legion quartermaster · Scaldwater (650) | ★★ · 56 | A Nadir-born legionnaire died at the caldera. His Houndour won't leave his urn. Somebody has to carry both of them home to Scaldwater. | Houndour Lv 34 (FLASHFIRE), RES+1; +4 pts | War arc: Ashkaar recruiting Nadir youths; Harmony | wired |
 | **The Trial of Truth** `AS_TRIAL_OF_TRUTH` | 8 | `badges >= 7` | Herald Pyke · the Hall of Oaths, Pyre Keep (247) | ★★★ · 53 | Ashkaar judges a lie by combat. A Legion officer swears that the night Daro came to Cindervault's Foundry Gate, he only came to talk. You were there. **Twist:** Whatever you say is a choice with consequences; contradicting the officer starts an ASHKAAR_OFFICER duel on :VOLCANIC under 'oath rules'. Win and the Legion admits it gave Daro the key, which nobody in the hall has heard before. | FLAMEORB; silent: ; +4 pts | Daro at the Foundry Gate (Ch7) and who let him in; Ashkaar war politics | wired |
 | **Dragon Burns** `ER_C08_3` | 8 | `badges >= 7` | Wyrmtongue Medic · The Wyrmtongue (673) | ★ ·  | Bring the medic 4 Hyper Potions. | $1350, EXPCANDYM x3; +1 pts |  | wired |
-| **The Egg Run** `AS_EGG_RUN` | 9 | `badges >= 12` | the Roost-mistress · the Dragon Roosts, Cindervault (248) | ★★★ · 54 | Carry a warm dragon egg across the Cinderhorn to the far roost. Egg-hunters know the route. The egg must not get cold. | Axew Lv 1; +4 pts | Earliest Axew (wild only from Badge 17) | wired |
+| **The Egg Run** `AS_EGG_RUN` | 9 | `badges >= 12` | the Roost-mistress · the Dragon Roosts, Cindervault (248) | ★★★ · 71 | Carry a warm dragon egg across the Cinderhorn to the far roost. Egg-hunters know the route. The egg must not get cold. | Axew Lv 1; +4 pts | Earliest Axew (wild only from Badge 17) | wired |
 | **The Heavy Latch** `CB_KAITO_2` | 9 | `badges >= 6` | Warden Kaito · the Last Rung, Ironreach (260) | ★★★ · 55 | Spar with Kaito and Riolu in Ironreach as an iron mine gate clangs shut — awakening Kaito's Marrowgate memory. | EXPERTBELT; +3 pts |  | wired |
 | **Blacksmith's Pride** `AS_BLACKSMITHS_PRIDE` | 15 | `!switch(195) && badges >= 13 && quest_done(:OS_RING_DAY) && !mega_ring; after OS_RING_DAY` | Brann Holloway · the Hearthguild Hall, Cindervault, and Corvin Mott's Infirmary, Mirefen (after the Ring-Day) (244) | ★ ·  | Bastian says the split ring is Brann's business. | +0 pts | The Mega Ring's forging (AS_FORGE_REMEMBERS hands it over at 15 badges). Brann's hands shake near the chip: the Ch17 confession pays it off. | wired |
 | **The Forge Remembers** `AS_FORGE_REMEMBERS` | 17 | `!switch(195) && badges >= 15 && quest_done(:AS_BLACKSMITHS_PRIDE); after AS_BLACKSMITHS_PRIDE` | Brann Holloway · the Hearthguild Hall, Cindervault (after Blacksmith's Pride and Gym 15) (244) | ★ ·  | Brann's ring is out of the ash. | MEGARING, CAMERUPTITE; +0 pts | Gives the Mega Ring (Mega Evolution and Z-moves open, PrismfallMega::RING_BADGES) and the Cameruptite; takes the Split Ring. | wired |
@@ -949,12 +949,12 @@ A Drifblim went straight through the theatre's painted sky in the middle of the 
 
 **Scene `finish`** (event: `pf_quest_run(:EL_PAINT_LOFT, :finish)`)
 
-- **Marguerite Fane** _(shocked)_: He's... he's painted Dorian's face in the corner. He always paints Dorian's face in the corner.
-- **Marguerite Fane** _(happy)_: That's how I know he's better.
-- [stage] Brush finishes, puts down his tail, and walks over to stand beside you. Then he looks back at the rigging: eleven more backdrops, rolled and waiting.
-- **Marguerite Fane** _(neutral)_: Oh, I see. He wants to go with you. Painters do.
-- **Marguerite Fane** _(sad)_: Not yet, though. The whole Pageant's sets are his to finish, and he never leaves a sky half done.
-- **Marguerite Fane** _(happy)_: Come back when you're somebody, Warden. Twelve seals, say. He'll be done, and you'll have something bigger for him to paint.
+- **Marguerite Fane** _(shocked)_: Look at the lower right corner... he tucked Dorian's ridiculous side-profile into the clouds again. He always paints Dorian into the corner when he's proud of a sky.
+- **Marguerite Fane** _(happy)_: That's how I know the sulk is over.
+- [stage] Brush sets his tail-brush down and trots over to stand beside your boots, eyes bright. Then he glances back up at the rigging: eleven blank canvases, rolled and waiting.
+- **Marguerite Fane** _(neutral)_: Ah. Look at him—half his heart's already out on the road with you. Painters always chase a bigger horizon.
+- **Marguerite Fane** _(sad)_: Not tonight, though, darling. The whole Pageant's sets are his to finish, and Brush has never walked off a half-painted sky in his life.
+- **Marguerite Fane** _(happy)_: Come back once Velmora knows your name—twelve seals, say. The last curtain will be dry by then, and you'll have a far grander sky for him to paint.
 
 #### Something Bigger to Paint (`EL_BRUSH_COMES_HOME`)
 
@@ -968,10 +968,10 @@ Marguerite says Brush has finished the Pageant's sets.
 
 **Scene `home`** (event: `pf_quest_run(:EL_BRUSH_COMES_HOME, :home)`)
 
-- **Marguerite Fane** _(happy)_: There you are. Twelve seals! I said somebody, I didn't mean the whole Accord.
-- **Marguerite Fane** _(neutral)_: He finished the last sky last week. Then he sat by the door. Every day. Facing the street.
-- [stage] Brush is already at your side, tail-brush up, the colours you picked dried into the fur.
-- **Marguerite Fane** _(happy)_: Go on. Paint something bigger. Both of you.
+- **Marguerite Fane** _(happy)_: Well, look who kept a painter's appointment! Twelve seals—when I told you to become somebody, I didn't expect half the region whispering your name.
+- **Marguerite Fane** _(neutral)_: He finished the final backdrop last Tuesday. Cleaned his own pots, rolled his drop-cloth, and sat facing the loft door every single morning since.
+- [stage] Brush is already at your heel, tail-brush raised like a baton, the exact palette you mixed dried neatly along his fur.
+- **Marguerite Fane** _(happy)_: Go on, then. Paint something too big for my rafters—both of you.
 - [script]
 - [quest complete]
 
@@ -2664,16 +2664,16 @@ Chief Haru will name a successor beneath the Elder Fern Shrine. Win the Leaf Cro
 
 *Chapter 1 · Harbour Kid, Saltmere - Harbour & Breakwater (map 146) · rank 1 · 1 points · unlock `badges >= 0`*
 
-Show the harbour kid a Shinx.
+Show the harbour kid a Volbeat.
 
-**Quest log steps:** `ask`: Show the harbour kid a Shinx.
+**Quest log steps:** `ask`: Show the harbour kid a Volbeat.
 
 **Reward:** $300, GREATBALL x3; +1 pts. **Touches:** .
 
 **Scene `offer`** (event: `pf_quest_run(:ER_C01_1, :offer)`)
 
-- **Harbour Kid** _(neutral)_: Grandad swears Shinx light up like harbour lanterns whenever they're proud of themselves, only I've never seen one up close.
-- **Harbour Kid** _(neutral)_: If you catch a Shinx, would you bring it down to the breakwater so I can see?
+- **Harbour Kid** _(neutral)_: Grandad swears Volbeat light up like harbour lanterns whenever they're proud of themselves, only I've never seen one up close.
+- **Harbour Kid** _(neutral)_: If you catch a Volbeat, would you bring it down to the breakwater so I can see?
 - **CHOICE:** Help?
   - > I'll do it.
     - [quest accepted]
@@ -2683,15 +2683,15 @@ Show the harbour kid a Shinx.
 
 **Scene `turnin`** (event: `pf_quest_run(:ER_C01_1, :turnin)`)
 
-- [if `party_has(:SHINX)`]
-  - **Harbour Kid** _(neutral)_: WHOA—its fur really does spark blue! Grandad wasn't spinning tall tales! Here, take my saved allowance!
+- [if `party_has(:VOLBEAT)`]
+  - **Harbour Kid** _(neutral)_: WHOA—its tail really does glow! Grandad wasn't spinning tall tales! Here, take my saved allowance!
   - [quest complete]
 - [else]
-  - **Harbour Kid** _(neutral)_: Still hunting that Shinx? Grandad says they prowled the coastal grass past Saltmere.
+  - **Harbour Kid** _(neutral)_: Still hunting that Volbeat? Grandad says they come out over Lacecliff Walk once it's dark.
 
 **Scene `after`** (event: `pf_quest_run(:ER_C01_1, :after)`)
 
-- **Harbour Kid** _(neutral)_: Sketched your Shinx forty times already. Mum pinned the sparkliest one straight over the hearth!
+- **Harbour Kid** _(neutral)_: Sketched your Volbeat forty times already. Mum pinned the sparkliest one straight over the hearth!
 
 #### A Letter for Old Town (`ER_C01_2`)
 
@@ -2773,30 +2773,30 @@ Find Bryn's ferry lantern in the Saltmere sea-cave.
 
 *Chapter 1 · Potter Hesk, Windfall Row (map 521) · rank 1 · 1 points · unlock `badges >= 0`*
 
-Show the potter a Ground-type Pokémon.
+Show the potter a Normal-type Pokémon.
 
-**Quest log steps:** `ask`: Show the potter a Ground-type Pokémon.
+**Quest log steps:** `ask`: Show the potter a Normal-type Pokémon.
 
 **Reward:** $300, GREATBALL x3; +1 pts. **Touches:** .
 
 **Scene `offer`** (event: `pf_quest_run(:ER_C01_4, :offer)`)
 
-- **Potter Hesk** _(neutral)_: My clay pit's gone dry as chalk, and old Windfall potters swear a Ground-type Pokémon can nose out fresh red seam straight through turf.
-- **Potter Hesk** _(neutral)_: Got a Ground-type in your team willing to sniff round my yard?
+- **Potter Hesk** _(neutral)_: My clay pit's gone dry as chalk, and old Windfall potters swear a Normal-type Pokémon can nose out fresh red seam straight through turf.
+- **Potter Hesk** _(neutral)_: Got a Normal-type in your team willing to sniff round my yard?
 - **CHOICE:** Help?
   - > I'll do it.
     - [quest accepted]
-    - **Potter Hesk** _(neutral)_: Splendid! Bring your Ground-type right back here whenever you've got one ready.
+    - **Potter Hesk** _(neutral)_: Splendid! Bring your Normal-type right back here whenever you've got one ready.
   - > Not now.
     - **Potter Hesk** _(neutral)_: No hurry—bad clay makes crooked jugs, so I'd rather wait.
 
 **Scene `turnin`** (event: `pf_quest_run(:ER_C01_4, :turnin)`)
 
-- [if `party_has_type(:GROUND)`]
+- [if `party_has_type(:NORMAL)`]
   - **Potter Hesk** _(neutral)_: Look at it paw that turf—rich blue-red potter's clay two feet down! Take this for the finest nose on the Row!
   - [quest complete]
 - [else]
-  - **Potter Hesk** _(neutral)_: No Ground-type travelling with you yet? Bring one by and we'll test the subsoil!
+  - **Potter Hesk** _(neutral)_: No Normal-type travelling with you yet? Bring one by and we'll test the subsoil!
 
 **Scene `after`** (event: `pf_quest_run(:ER_C01_4, :after)`)
 
@@ -3014,7 +3014,7 @@ Bring the cliff ranger 4 Great Balls.
 
 #### Who Haunts Old Town? (`ER_C01_11`)
 
-*Chapter 1 · Old Town Ghost-Hunter, Saltmere - Old Town (map 147) · rank 1 · 1 points · unlock `badges >= 0`*
+*Chapter 2 · Old Town Ghost-Hunter, Saltmere - Old Town (map 147) · rank 1 · 1 points · unlock `badges >= 1`*
 
 Show the ghost-hunter a Shuppet.
 
@@ -3096,11 +3096,11 @@ Take Morwen's salt sack to the dyers at the ford.
 **Scene `offer`** (event: `pf_quest_run(:ER_C02_1, :offer)`)
 
 - **Salt-Rake Morwen** _(neutral)_: The dyers down at Dyers' Ford need a sack of coarse grey salt to lock their indigo vats, and my lower back's threatening mutiny.
-- **Salt-Rake Morwen** _(neutral)_: Mind hauling this salt sack south to Dye-Master Hollis at the Dyers' Ford?
+- **Salt-Rake Morwen** _(neutral)_: Mind hauling this salt sack south to Dye-Master Halden at the Dyers' Ford?
 - **CHOICE:** Help?
   - > I'll do it.
     - [quest accepted]
-    - **Salt-Rake Morwen** _(neutral)_: Cheers, traveller! Take it straight south to Dye-Master Hollis at the Ford.
+    - **Salt-Rake Morwen** _(neutral)_: Cheers, traveller! Take it straight south to Dye-Master Halden at the Ford.
   - > Not now.
     - **Salt-Rake Morwen** _(neutral)_: No worries—my lumbago and I will stare at the sack a while longer.
 
@@ -3110,15 +3110,15 @@ Take Morwen's salt sack to the dyers at the ford.
   - **Salt-Rake Morwen** _(neutral)_: Got it there dry as bone? They'll have the river running royal blue by dusk—here's your cut!
   - [quest complete]
 - [else]
-  - **Salt-Rake Morwen** _(neutral)_: Still carrying that grey salt? Dye-Master Hollis is waiting down at the Dyers' Ford.
+  - **Salt-Rake Morwen** _(neutral)_: Still carrying that grey salt? Dye-Master Halden is waiting down at the Dyers' Ford.
 
 **Scene `after`** (event: `pf_quest_run(:ER_C02_1, :after)`)
 
-- **Salt-Rake Morwen** _(neutral)_: Hollis sent up a scarf dyed pure Saltings-blue. Almost too fine to wear out in the brine-mud.
+- **Salt-Rake Morwen** _(neutral)_: Halden sent up a scarf dyed pure Saltings-blue. Almost too fine to wear out in the brine-mud.
 
 **Scene `handoff`** (event: `pf_quest_run(:ER_C02_1, :handoff)`)
 
-- **Dye-Master Hollis** _(neutral)_: Morwen's coarse salt! Now this indigo bath will hold fast for twenty winters—tell her the first scarf's hers!
+- **Dye-Master Halden** _(neutral)_: Morwen's coarse salt! Now this indigo bath will hold fast for twenty winters—tell her the first scarf's hers!
 - [quest step: report]
 
 #### The Lost Pickaxe (`ER_C02_2`)
@@ -3163,30 +3163,30 @@ Find the miner's pickaxe in the Brinecut Mine.
 
 *Chapter 2 · Briarwick Gardener, Briarwick (map 120) · rank 1 · 1 points · unlock `badges >= 1`*
 
-Show the gardener a Ground-type Pokémon.
+Show the gardener a Grass-type Pokémon.
 
-**Quest log steps:** `ask`: Show the gardener a Ground-type Pokémon.
+**Quest log steps:** `ask`: Show the gardener a Grass-type Pokémon.
 
 **Reward:** $450, GREATBALL x3; +1 pts. **Touches:** .
 
 **Scene `offer`** (event: `pf_quest_run(:ER_C02_3, :offer)`)
 
 - **Briarwick Gardener** _(neutral)_: Something cheeky's digging neat little tunnels clean under my Briarwick parsnips and nibbling the sweet tips off every last row.
-- **Briarwick Gardener** _(neutral)_: A Ground-type Pokémon could trace the burrow without wrecking my beds. Got one with you?
+- **Briarwick Gardener** _(neutral)_: A Grass-type Pokémon could trace the burrow without wrecking my beds. Got one with you?
 - **CHOICE:** Help?
   - > I'll do it.
     - [quest accepted]
-    - **Briarwick Gardener** _(neutral)_: Oh, bless you! Bring a Ground-type back here and we'll peek under the soil gently.
+    - **Briarwick Gardener** _(neutral)_: Oh, bless you! Bring a Grass-type back here and we'll peek under the soil gently.
   - > Not now.
     - **Briarwick Gardener** _(neutral)_: Alright—guess the mystery burrower eats free parsnips one more night.
 
 **Scene `turnin`** (event: `pf_quest_run(:ER_C02_3, :turnin)`)
 
-- [if `party_has_type(:GROUND)`]
+- [if `party_has_type(:GRASS)`]
   - **Briarwick Gardener** _(neutral)_: Aha—a shy little Diglett brood! No harm done, we'll coax 'em out to the clover verge. Here's your reward!
   - [quest complete]
 - [else]
-  - **Briarwick Gardener** _(neutral)_: No Ground-type in your party yet? Swing by once you've got an earth-dweller along!
+  - **Briarwick Gardener** _(neutral)_: No Grass-type in your party yet? Swing by once you've got something with roots along!
 
 **Scene `after`** (event: `pf_quest_run(:ER_C02_3, :after)`)
 
@@ -5266,7 +5266,7 @@ After the Thaw, the lower town is going under. Three families won't leave withou
         - **Net Row Mender** _(happy)_: Cost you coin, not blood — and every soul made it through! Take these Exp. Candies with our thanks.
         - [quest complete]
       - > Challenge the checkpoint lieutenant to clear the gate!
-        - [trainer battle] MERIDIAN_DIRECTORATE Lieutenant (v8) on `:FROZEN_LAKE`
+        - [trainer battle] MERIDIAN_DIRECTORATE Lieutenant (v58) on `:FROZEN_LAKE`
           - on won:
             - **Icewall Checkpoint Guard** _(shocked)_: Gah—! Fine, fine! Get your dory and your Lapras inside the gate before the whole pier sinks!
             - **Net Row Mender** _(happy)_: You stood right in front of the pikes for Net Row! Take these Exp. Candies — we won't forget it.
@@ -6483,7 +6483,7 @@ The Exchange's highest prize: enter a machine of your own design in the Cogswort
   - > Begin the three-round Cogsworth Invention Bout!
     - [quest step: bout]
     - **Registrar Odalys Venn** _(neutral)_: Round One — Precision Calibration on the Factory Floor!
-    - [trainer battle] SCIENTIST Thora (v0) on `:FACTORY`
+    - [trainer battle] SCIENTIST Thora (v81) on `:FACTORY`
       - on won:
         - [heal]
         - **Registrar Odalys Venn** _(neutral)_: Round Two — Stress Test under live load!
@@ -6491,7 +6491,7 @@ The Exchange's highest prize: enter a machine of your own design in the Cogswort
           - on won:
             - [heal]
             - **Registrar Odalys Venn** _(shocked)_: Final Round — Meridian's champion entrant! Watch out — the surge is blowing the floor to Scrapyard!
-            - [trainer battle] MERIDIAN_DIRECTORATE Grane (v0) on `:FACTORY`
+            - [trainer battle] MERIDIAN_DIRECTORATE Grane (v59) on `:FACTORY`
               - on won:
                 - **Registrar Odalys Venn** _(sad)_: ...I owe you an honest admission. Every year for twelve years, that bracket was quietly weighted for Meridian's corporate teams.
                 - **Registrar Odalys Venn** _(happy)_: And you tore straight through it anyway. Take the Ability Patch — you're Zenith's true Laureate.
@@ -7194,11 +7194,11 @@ Chalk job: someone keeps putting out the night-ferry lamps on the marsh. The fer
 
 #### Bedside Manner (`NA_BEDSIDE_MANNER`)
 
-*Chapter 21 · Corvin, Corvin Mott's Infirmary, Mirefen (map 223) · rank 1 · 2 points · unlock `badges >= 18`*
+*Chapter 21 · the Infirmary, Corvin Mott's Infirmary, Mirefen (map 223) · rank 1 · 2 points · unlock `badges >= 18`*
 
-CHALK, IN A ROUND HAND THAT NOBODY HAS RUBBED OUT: INFIRMARY NEEDS VISITORS. NOT DOCTORS. JUST VISITORS. - W.
+CHALK, IN A ROUND HAND: INFIRMARY NEEDS VISITORS. NOT DOCTORS. JUST VISITORS. - W.
 
-**Quest log steps:** `ask`: Corvin asks you to do what Wenlow did: sit with the Quiet Ward's patients. · `beds`: Sit with three of the Quiet Ward's patients. · `return`: Tell Corvin how the visits went.
+**Quest log steps:** `ask`: The Infirmary wants visitors for the Quiet Ward's patients. · `beds`: Sit with three of the Quiet Ward's patients. · `return`: Go back to the front ward and say how the visits went.
 
 **Reward:** AUDINITE; +2 pts. **Touches:** .
 
@@ -7488,7 +7488,7 @@ The cable-lift workers have stopped every lift between Zenith and Nadir. The Dir
 - [quest step: choose]
 - **CHOICE:** **Directorate Officer**: Well? The cages hang silent over the drop. Whose orders are you carrying?
   - > Stand with the union and drive off the Directorate strikebreakers! (Battle)
-    - [trainer battle] MERIDIAN_DIRECTORATE Grane (v0) on `:FACTORY`
+    - [trainer battle] MERIDIAN_DIRECTORATE Grane (v59) on `:FACTORY`
       - on won:
         - **Directorate Officer** _(shocked)_: Tch... stand down, squad. Tell Meridian Logistics to ship the brake assemblies by noon.
         - [effects: HOLLOW+1]
@@ -8125,18 +8125,18 @@ Brann has something to go with the ring.
 
 **Scene `offer`** (event: `pf_quest_run(:AS_KILNS_TWIN, :offer)`)
 
-- **Brann** _(happy)_: Look who walked out of the smoke! Sit. Not on that bench, I just pulled tongs off it.
-- **Brann** _(neutral)_: How's the ring sitting? ...Don't tell me. I'll only want to take it back and do it again.
-- **Brann** _(neutral)_: Take this to go with it. My Camerupt, Kiln. If you've stood across from her, you remember the smell of singed boots.
-- **Brann** _(neutral)_: Every heartstone's got a twin buried somewhere. Hers rolled out of the slag chutes this spring, still hot to the glove. This mountain grows 'em like lowland hills grow cobbles.
+- **Brann** _(happy)_: Look who strolled out of the soot! Pull up a stool—not that bench, I just set hot tongs down on it.
+- **Brann** _(neutral)_: How's the band sitting on your knuckle? ...Actually, shut up, don't tell me. One complaint and I'll melt it down and forge it over from scratch.
+- **Brann** _(neutral)_: Here—something to break it in properly. My Camerupt, Kiln. If you've stood across from her on my forge floor, you still remember the smell of singed boot-leather.
+- **Brann** _(neutral)_: Every heartstone's got a twin buried deeper in the vein. Hers rolled straight out of the slag chutes this spring, still hot through a double-hide glove. This mountain grows 'em like lowland creeks grow pebbles.
 - [quest complete]
 - [if `mega_stones > 1`]
-  - **Brann** _(neutral)_: Hear that chime from your pack? Every heartstone you've been carrying woke up when you put that ring on. I reckon they'd been waiting on it longer than you had.
-- **Brann** _(deadpan)_: Go on. She doesn't like me giving her things away. I've told her it's a loan.
+  - **Brann** _(neutral)_: Hear that chime rattling in your pack? Every quiet stone you've been hauling woke up the second that band locked on your hand. Reckon they've been waiting on my anvil longer than you have.
+- **Brann** _(deadpan)_: Pocket it quick before she looks over. Kiln hates me handing out her keepsakes—I told her you're just borrowing it.
 
 **Scene `after`** (event: `pf_quest_run(:AS_KILNS_TWIN, :after)`)
 
-- **Brann** _(neutral)_: Kiln's asked after the stone twice. I've told her you're looking after it.
+- **Brann** _(neutral)_: Kiln's glared at my apron twice since you left. Keep telling her that stone's on loan, all right?
 
 #### Old Cinder (`AS_OLD_CINDER`)
 
@@ -8566,7 +8566,7 @@ A Nadir-born legionnaire died at the caldera. His Houndour won't leave his urn. 
   - > Take the short canyon road directly into Scaldwater. (Deserter ambush!)
     - **Deserter** _(angry)_: Silver-trimmed Legion urn fetches three weeks' rations. Set it down and keep walking.
     - [script]
-    - [trainer battle] MERIDIAN_DIRECTORATE Sergeant (v6) on `:VOLCANIC`
+    - [trainer battle] MERIDIAN_DIRECTORATE Sergeant (v56) on `:VOLCANIC`
       - on won:
         - [quest step: home]
         - **Deserter** _(panic)_: Crazy dog... keep the tin!
@@ -8607,7 +8607,7 @@ Carry a warm dragon egg across the Cinderhorn to the far roost. Egg-hunters know
   - > Hop from thermal vent to thermal vent, ready to fight off any egg-hunter ambush!
     - [se]
     - *The egg pulses warm against your ribs beside Vent Two — right as an ambush steps out from behind the basalt stack!*
-    - [trainer battle] MERIDIAN_DIRECTORATE Sergeant (v6) on `:VOLCANIC`
+    - [trainer battle] MERIDIAN_DIRECTORATE Sergeant (v57) on `:VOLCANIC`
       - on won:
         - [quest step: roost]
         - *At the far roost's warm stone nest, the egg wobbles hard in your palms — hairline cracks glowing softly in the dusk light!*
@@ -8719,7 +8719,7 @@ The highest brand in Ashkaar. Stand in the Dragon's Den and fight the Legate's o
       - on won:
         - [heal]
         - **Legate Varra Kosk** _(happy)_: Good steel! Now face my own war-dragon — Haxorus, take the circle!
-        - [battle] Haxorus Lv 83 (MOLDBREAKER)
+        - [battle] Haxorus Lv 89 (MOLDBREAKER)
           - on won:
             - [quest step: sworn]
             - *A roar of spear-butts hammering basalt shakes the proving ground. From the parapet, Sigrun lifts two fingers in quiet salute.*
@@ -8955,9 +8955,9 @@ Show the roost hand a Mudsdale.
 
 *Chapter 7 · Caldera Gate Clerk, Cindervault - Caldera Gate (map 243) · rank 1 · 1 points · unlock `badges >= 6`*
 
-Take the clerk's travel papers to the Scaldwater bath-keeper.
+Take the clerk's travel papers to the traveller down in Scaldwater.
 
-**Quest log steps:** `ask`: Take the clerk's travel papers to the Scaldwater bath-keeper. · `report`: Tell Caldera Gate Clerk it was delivered.
+**Quest log steps:** `ask`: Take the clerk's travel papers to the traveller down in Scaldwater. · `report`: Tell Caldera Gate Clerk it was delivered.
 
 **Reward:** $1200, EXPCANDYM x3; +1 pts. **Touches:** .
 
@@ -9269,20 +9269,20 @@ Bastian wants a word at the lifts.
 
 **Scene `offer`** (event: `pf_quest_run(:OS_IRON_HEART, :offer)`)
 
-- **Bastian** _(neutral)_: Stand on my right, \PN. There. Now you can talk.
-- **Bastian** _(happy)_: Flawless cut, that was, down at the gym. Don't tell the cavern I said so. It sulks.
-- **Bastian** _(neutral)_: You'll have seen a few Pokémon do it by now. Anja's Glalie. Odessa's bird. My old Amber, in front of everybody. Nobody's told you properly what it is, I'd wager.
-- **Bastian** _(neutral)_: It's a stone. 'Mega Stone', if you're from the city. Down here it's a heartstone. One line of Pokémon sits on the same seam for long enough, and it pearls.
-- **Bastian** _(neutral)_: Your partner holds the stone, you wear the ring, and for one fight they're what they'd have been if nobody had ever interrupted them.
-- **Bastian** _(deadpan)_: One heart to a ring, mind. One a fight, and only for the hand that wears it. Two rings across the floor means two hearts coming at you. Remember that in a double.
-- **Bastian** _(neutral)_: The same ring wakes those slivers of coloured glass, if you've been picking them up. One of those a fight, too, and one to a side.
-- **Bastian** _(happy)_: Here. Iron heartstone. The Aron down the east seam wear these like barnacles.
+- **Bastian** _(neutral)_: Step round to my right ear, \PN. Forty years of blast-powder took the left one clean off. There—now we're talking.
+- **Bastian** _(happy)_: Cleanest seam-cut I've watched all decade, down on my gym floor. Keep your voice down, though—the rock sulks when you brag.
+- **Bastian** _(neutral)_: You'll have seen it by now on the road. Anja's Glalie. Odessa's bird. My old Amber, right in front of the galleries. Nobody's bothered explaining what you're looking at, I'd wager.
+- **Bastian** _(neutral)_: 'Mega Stone', the city clerks call it. Down in the deep seams it's a heartstone. Let one bloodline of Pokémon live on the same stone long enough, and the seam pearls around it.
+- **Bastian** _(neutral)_: Your partner holds the stone, you wear a forged ring, and for one battle they become everything that line would have been if the world had never interrupted it.
+- **Bastian** _(deadpan)_: One heart to a ring, mind you. One a fight, and only for the hand that wears the band. Two rings across the floor means two hearts swinging back at you. Remember that in a double.
+- **Bastian** _(neutral)_: That same band wakes those bright slivers of glass too, if you've been pocketing them along the roads. One of those a fight as well—and only one to a side.
+- **Bastian** _(happy)_: Catch. Iron heartstone—the Aron down the east drift wear these stuck to their backs like barnacles.
 - [quest complete]
-- **Bastian** _(deadpan)_: It's no use to you without a ring, and Brann Holloway makes every one there is. Be nice to Brann.
+- **Bastian** _(deadpan)_: Just a warm pebble till you've got a band to match, and Brann Holloway hammers every Warden's ring in Velmora. Stay on Brann's good side.
 
 **Scene `after`** (event: `pf_quest_run(:OS_IRON_HEART, :after)`)
 
-- **Bastian** _(deadpan)_: Eh? Right side, \PN. Right side.
+- **Bastian** _(deadpan)_: Eh? Right side, \PN. Speak to the ear that still works.
 
 #### Amber, Again (`OS_AMBER_AGAIN`)
 

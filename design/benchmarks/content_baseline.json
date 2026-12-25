@@ -1,15 +1,15 @@
 {
  "1": {
   "side_puzzles": 3,
-  "side_quests": 19,
+  "side_quests": 18,
   "event_mons": 19,
   "puzzle_mons": 2,
   "optional_areas": 11
  },
  "2": {
   "side_puzzles": 9,
-  "side_quests": 17,
-  "event_mons": 28,
+  "side_quests": 20,
+  "event_mons": 29,
   "puzzle_mons": 3,
   "optional_areas": 17
  },
@@ -35,8 +35,8 @@
   "optional_areas": 13
  },
  "6": {
-  "side_puzzles": 8,
-  "side_quests": 10,
+  "side_puzzles": 9,
+  "side_quests": 11,
   "event_mons": 15,
   "puzzle_mons": 5,
   "optional_areas": 10
@@ -50,7 +50,7 @@
  },
  "8": {
   "side_puzzles": 12,
-  "side_quests": 10,
+  "side_quests": 11,
   "event_mons": 26,
   "puzzle_mons": 9,
   "optional_areas": 15
@@ -58,20 +58,20 @@
  "9": {
   "side_puzzles": 10,
   "side_quests": 11,
-  "event_mons": 13,
+  "event_mons": 14,
   "puzzle_mons": 2,
   "optional_areas": 14
  },
  "10": {
   "side_puzzles": 10,
-  "side_quests": 11,
-  "event_mons": 17,
+  "side_quests": 12,
+  "event_mons": 18,
   "puzzle_mons": 3,
   "optional_areas": 13
  },
  "11": {
   "side_puzzles": 6,
-  "side_quests": 8,
+  "side_quests": 9,
   "event_mons": 13,
   "puzzle_mons": 2,
   "optional_areas": 7
@@ -85,14 +85,14 @@
  },
  "13": {
   "side_puzzles": 12,
-  "side_quests": 9,
-  "event_mons": 18,
+  "side_quests": 11,
+  "event_mons": 20,
   "puzzle_mons": 9,
   "optional_areas": 13
  },
  "14": {
   "side_puzzles": 10,
-  "side_quests": 22,
+  "side_quests": 24,
   "event_mons": 11,
   "puzzle_mons": 6,
   "optional_areas": 31
@@ -109,14 +109,14 @@
   "side_quests": 5,
   "event_mons": 7,
   "puzzle_mons": 1,
-  "optional_areas": 8
+  "optional_areas": 9
  },
  "17": {
   "side_puzzles": 13,
   "side_quests": 16,
   "event_mons": 20,
   "puzzle_mons": 6,
-  "optional_areas": 16
+  "optional_areas": 17
  },
  "18": {
   "side_puzzles": 7,

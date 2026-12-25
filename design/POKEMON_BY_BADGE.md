@@ -392,20 +392,20 @@
 | Archen | Rock/Flying | 401 | event | The Rib Road Lamps, The Rib Road (gift, Lv 37; quest None) |  | immune |
 | Baltoy (Velmoran) | Rock/Ghost | 300 | wild | The Brass Dunes (grass, 8%, Lv 36-40) |  |  |
 | Barboach (Velmoran) | Water/Electric | 288 | wild | Duneholt - Terrace Bazaar (Old Rod, 40%, Lv 35-41) |  | hits |
-| Binacle | Rock/Water | 306 | wild | Lacecliff Walk (grass, 3%, Lv 41-44, after Badge 4) |  | hits |
+| Binacle | Rock/Water | 306 | wild | Lacecliff Walk (grass, 3%, Lv 38-41, after Badge 4) |  | hits |
 | Bouffalant | Normal | 490 | wild | Candle Down (grass, 10%, Lv 37-39) |  |  |
 | Bramblin | Grass/Ghost | 275 | wild | Gossamer Wood (grass, 3%, Lv 38-41, after Badge 4) |  | hits |
 | Bronzor (Velmoran) | Ghost/Psychic | 300 | wild | Static Tunnels (cave, 12%, Lv 37-41) |  |  |
 | Cetoddle | Ice | 334 | wild | Frostwick Pass (grass, 2%, Lv 38-41, after Badge 4) |  | hits |
-| Chewtle | Water | 284 | wild | Ferrow's Landing (Good Rod, 5%, Lv 41-44, after Badge 4) |  | hits |
-| Clauncher | Water | 330 | wild | Ferrow's Landing (Good Rod, 4%, Lv 41-44, after Badge 4) |  | hits |
+| Chewtle | Water | 284 | wild | Ferrow's Landing (Good Rod, 5%, Lv 38-41, after Badge 4) |  | hits |
+| Clauncher | Water | 330 | wild | Ferrow's Landing (Good Rod, 4%, Lv 38-41, after Badge 4) |  | hits |
 | Claydol (Velmoran) | Rock/Ghost | 500 | event | The Meridian Mainline (battle, Lv 37; quest None) |  |  |
-| Cutiefly | Bug/Fairy | 304 | wild | Lacecliff Walk (grass, 4%, Lv 41-44, after Badge 4) |  |  |
+| Cutiefly | Bug/Fairy | 304 | wild | Lacecliff Walk (grass, 4%, Lv 38-41, after Badge 4) |  |  |
 | Dhelmise | Ghost/Grass | 517 | wild | Saltmere - Promenade & Market (Good Rod, 2%, Lv 38-41, after Badge 4) |  | hits |
 | Drampa | Normal/Dragon | 485 | wild | Gullcry Cliffs (grass, 2%, Lv 38-41, after Badge 4) |  |  |
 | Drifloon (Velmoran) | Electric/Flying | 348 | wild | The Brass Dunes (grass, 8%, Lv 36-40) |  | immune |
 | Drowzee | Psychic | 328 | event | Sunbleach Flats, dozing in the temple court (battle, Lv 38; quest None) |  |  |
-| Dwebble | Bug/Rock | 325 | wild | Marram Down (grass, 4%, Lv 41-44, after Badge 4) |  |  |
+| Dwebble | Bug/Rock | 325 | wild | Marram Down (grass, 4%, Lv 38-41, after Badge 4) |  |  |
 | Electrike | Electric | 295 | wild | The Brass Dunes (grass, 10%, Lv 36-40) |  |  |
 | Emolga | Electric/Flying | 428 | wild | The Meridian Mainline (grass, 10%, Lv 39-41) |  | immune |
 | Flaaffy | Electric | 365 | wild | The Brass Dunes (grass, 8%, Lv 36-40) |  |  |
@@ -414,33 +414,33 @@
 | Heatmor | Fire | 484 | wild | The Rib Road (grass, 4%, Lv 39-42) |  |  |
 | Klink | Steel | 300 | wild | Static Tunnels (cave, 10%, Lv 37-41) |  |  |
 | Lycanroc | Rock | 487 | wild | The Meridian Mainline (grass, 10%, Lv 39-41) |  |  |
-| Meditite | Fighting/Psychic | 280 | wild | Brinecut Mine 1F (cave, 4%, Lv 41-44, after Badge 4) |  |  |
-| Minccino | Normal | 300 | wild | Lacecliff Walk (grass, 4%, Lv 41-44, after Badge 4) |  |  |
-| Murkrow (Velmoran) | Steel/Dark | 405 | wild | The Ferrymen's Mile (grass (night), 3%, Lv 41-44, after Badge 4) |  |  |
-| Oddish | Grass/Poison | 320 | wild | Windfall Row (grass (night), 5%, Lv 41-44, after Badge 4) |  | hits |
+| Meditite | Fighting/Psychic | 280 | wild | Brinecut Mine 1F (cave, 4%, Lv 38-41, after Badge 4) |  |  |
+| Minccino | Normal | 300 | wild | Lacecliff Walk (grass, 4%, Lv 38-41, after Badge 4) |  |  |
+| Murkrow (Velmoran) | Steel/Dark | 405 | wild | The Ferrymen's Mile (grass (night), 3%, Lv 38-41, after Badge 4) |  |  |
+| Oddish | Grass/Poison | 320 | wild | Windfall Row (grass (night), 5%, Lv 38-41, after Badge 4) |  | hits |
 | Pansage | Grass | 316 | event | Duneholt Terrace Bazaar, the spice-seller (gift, Lv 37; quest None) |  | hits |
-| Petilil | Grass | 280 | wild | Gossamer Wood (grass, 4%, Lv 41-44, after Badge 4) |  | hits |
+| Petilil | Grass | 280 | wild | Gossamer Wood (grass, 4%, Lv 38-41, after Badge 4) |  | hits |
 | Rockruff | Rock | 280 | wild | The Rib Road (grass, 6%, Lv 38-42) |  |  |
 | Rufflet | Normal/Flying | 350 | wild | The Brass Dunes (grass, 10%, Lv 36-40) |  | immune |
 | Sandshrew | Ground | 300 | wild | The Brass Dunes (grass, 10%, Lv 36-40) |  |  |
 | Sandslash | Ground | 450 | wild | Sunbleach Flats (grass, 20%, Lv 40-42) |  |  |
-| Shelmet | Bug | 305 | wild | Gossamer Wood (Headbutt, 5%, Lv 41-44, after Badge 4) |  |  |
+| Shelmet | Bug | 305 | wild | Gossamer Wood (Headbutt, 5%, Lv 38-41, after Badge 4) |  |  |
 | Sigilyph | Psychic/Flying | 490 | wild | The Rib Road (grass, 6%, Lv 39-42) |  | immune |
 | Silicobra | Ground | 315 | wild | The Brass Dunes (grass, 10%, Lv 36-40) |  |  |
-| Smoochum | Ice/Psychic | 305 | wild | Frostwick Pass (grass (night), 5%, Lv 41-44, after Badge 4) |  | hits |
-| Snubbull | Fairy | 300 | wild | Thistledown Lea (grass (night), 5%, Lv 41-44, after Badge 4) |  |  |
+| Smoochum | Ice/Psychic | 305 | wild | Frostwick Pass (grass (night), 5%, Lv 38-41, after Badge 4) |  | hits |
+| Snubbull | Fairy | 300 | wild | Thistledown Lea (grass (night), 5%, Lv 38-41, after Badge 4) |  |  |
 | Stonjourner | Rock | 470 | wild | Brinecut Mine 1F (cave, 2%, Lv 38-41, after Badge 4) |  |  |
 | Stufful | Normal/Fighting | 340 | wild | The Ferrymen's Mile (grass, 3%, Lv 38-41, after Badge 4) |  |  |
 | Sunflora (Velmoran) | Grass/Fire | 425 | event | Static Tunnels (battle, Lv 37; quest None) |  | hits |
-| Toxel | Electric/Poison | 242 | wild | Voltaic Sluiceworks (cave, 5%, Lv 41-44, after Badge 4) |  |  |
+| Toxel | Electric/Poison | 242 | wild | Voltaic Sluiceworks (cave, 5%, Lv 38-41, after Badge 4) |  |  |
 | Trapinch (Velmoran) | Fire | 290 | wild | The Brass Dunes (grass, 8%, Lv 36-40) |  |  |
 | Tropius (Velmoran) | Grass/Fairy | 460 | wild | Marram Down (grass, 2%, Lv 38-41, after Badge 4) |  | hits |
-| Tympole | Water | 294 | wild | Thistledown Lea (Old Rod, 5%, Lv 41-44, after Badge 4) |  | hits |
+| Tympole | Water | 294 | wild | Thistledown Lea (Old Rod, 5%, Lv 38-41, after Badge 4) |  | hits |
 | Tynamo | Electric | 275 | wild | Static Tunnels (cave, 8%, Lv 37-41) |  |  |
-| Vanillite | Ice | 305 | wild | Frostwick Pass (grass, 5%, Lv 41-44, after Badge 4) |  | hits |
+| Vanillite | Ice | 305 | wild | Frostwick Pass (grass, 5%, Lv 38-41, after Badge 4) |  | hits |
 | Whiscash (Velmoran) | Water/Electric | 468 | wild | Duneholt - Terrace Bazaar (Old Rod, 60%, Lv 35-41) |  | hits |
-| Whismur | Normal | 240 | wild | Brinecut Mine 1F (cave, 4%, Lv 41-44, after Badge 4) |  |  |
-| Wimpod | Bug/Water | 230 | wild | Lacecliff Walk (grass, 3%, Lv 41-44, after Badge 4) |  | hits |
+| Whismur | Normal | 240 | wild | Brinecut Mine 1F (cave, 4%, Lv 38-41, after Badge 4) |  |  |
+| Wimpod | Bug/Water | 230 | wild | Lacecliff Walk (grass, 3%, Lv 38-41, after Badge 4) |  | hits |
 | Ampharos | Electric | 510 | evolution | from Flaaffy | Lv 30 |  |
 | Archeops | Rock/Flying | 567 | evolution | from Archen | Lv 37 | immune |
 | Barbaracle | Rock/Water | 500 | evolution | from Binacle | Lv 39 | hits |
@@ -574,91 +574,91 @@
 
 | Pokémon | Types | BST | How | Where / from | Evolves by | Answers |
 |---|---|---|---|---|---|---|
-| Absol | Dark | 465 | wild | Frostflat Causeway (grass, 2%, Lv 54-57, after Badge 8) |  |  |
-| Aipom | Normal | 360 | wild | Windfall Row (Headbutt, 5%, Lv 54-57, after Badge 8) |  |  |
+| Absol | Dark | 465 | wild | Frostflat Causeway (grass, 2%, Lv 53-56, after Badge 8) |  |  |
+| Aipom | Normal | 360 | wild | Windfall Row (Headbutt, 5%, Lv 53-56, after Badge 8) |  |  |
 | Altaria | Dragon/Flying | 490 | wild | Prism Falls (grass, 8%, Lv 54-58) |  | hits |
-| Aron | Steel/Rock | 330 | wild | Static Tunnels Depths (cave, 4%, Lv 54-57, after Badge 8) |  |  |
+| Aron | Steel/Rock | 330 | wild | Static Tunnels Depths (cave, 4%, Lv 53-56, after Badge 8) |  |  |
 | Boldore | Rock | 390 | wild | The Rootdeep (cave, 12%, Lv 52-56) |  |  |
-| Bruxish | Water/Psychic | 475 | wild | Saltmere - Promenade & Market (Good Rod, 3%, Lv 54-57, after Badge 8) |  |  |
-| Carvanha | Water/Dark | 305 | wild | Saltmere - Promenade & Market (Good Rod, 4%, Lv 54-57, after Badge 8) |  |  |
-| Charjabug | Bug/Electric | 400 | wild | Cocoonfall Hollow (grass, 2%, Lv 54-57, after Badge 8) |  | hits |
-| Chinchou | Water/Electric | 330 | wild | Ferrow's Landing (Old Rod, 5%, Lv 54-57, after Badge 8) |  |  |
-| Comfey | Fairy | 485 | wild | Lantern Isle (grass, 5%, Lv 54-57, after Badge 8) |  |  |
-| Corphish | Water | 308 | wild | Ebbmouth (Good Rod, 5%, Lv 54-57, after Badge 8) |  |  |
+| Bruxish | Water/Psychic | 475 | wild | Saltmere - Promenade & Market (Good Rod, 3%, Lv 53-56, after Badge 8) |  |  |
+| Carvanha | Water/Dark | 305 | wild | Saltmere - Promenade & Market (Good Rod, 4%, Lv 53-56, after Badge 8) |  |  |
+| Charjabug | Bug/Electric | 400 | wild | Cocoonfall Hollow (grass, 2%, Lv 53-56, after Badge 8) |  | hits |
+| Chinchou | Water/Electric | 330 | wild | Ferrow's Landing (Old Rod, 5%, Lv 53-56, after Badge 8) |  |  |
+| Comfey | Fairy | 485 | wild | Lantern Isle (grass, 5%, Lv 53-56, after Badge 8) |  |  |
+| Corphish | Water | 308 | wild | Ebbmouth (Good Rod, 5%, Lv 53-56, after Badge 8) |  |  |
 | Darumaka | Fire | 315 | event | Verdance Market Terraces, the brazier keeper (gift, Lv 52; quest None) |  | hits |
-| Dewpider | Water/Bug | 269 | wild | Cocoonfall Hollow (grass, 4%, Lv 54-57, after Badge 8) |  | hits |
+| Dewpider | Water/Bug | 269 | wild | Cocoonfall Hollow (grass, 4%, Lv 53-56, after Badge 8) |  | hits |
 | Dipplin | Grass/Dragon | 485 | event | The Verdance Lamps, Verdance - Market Terraces (gift, Lv 52; quest None) |  |  |
 | Drapion | Poison/Dark | 500 | wild | The Rootdeep (cave, 4%, Lv 53-56) |  | hits |
-| Durant | Bug/Steel | 484 | wild | Static Tunnels Depths (cave, 4%, Lv 54-57, after Badge 8) |  | hits |
+| Durant | Bug/Steel | 484 | wild | Static Tunnels Depths (cave, 4%, Lv 53-56, after Badge 8) |  | hits |
 | Escavalier | Bug/Steel | 495 | event | The Rootdeep (battle, Lv 52; quest None) |  | hits |
 | Exeggcute | Grass/Psychic | 325 | wild | Prism Falls (grass, 6%, Lv 54-58) |  |  |
 | Farfetch'd (form 1) | Fighting | 377 | wild | The Royal Chase (grass, 6%, Lv 53-58) |  |  |
-| Flabébé | Fairy | 303 | wild | Thistledown Lea (grass, 4%, Lv 54-57, after Badge 8) |  |  |
+| Flabébé | Fairy | 303 | wild | Thistledown Lea (grass, 4%, Lv 53-56, after Badge 8) |  |  |
 | Floette | Fairy | 371 | wild | The Briarway (grass, 15%, Lv 54-56) |  |  |
-| Greavard | Ghost | 290 | wild | Thistledown Manor (cave, 5%, Lv 54-57, after Badge 8) |  |  |
-| Grimer (form 1) | Poison/Dark | 325 | wild | Miasma Caverns B1F (cave, 4%, Lv 54-57, after Badge 8) |  | hits |
-| Grubbin | Bug | 300 | wild | Gossamer Wood (grass, 4%, Lv 54-57, after Badge 8) |  | hits |
+| Greavard | Ghost | 290 | wild | Thistledown Manor (cave, 5%, Lv 53-56, after Badge 8) |  |  |
+| Grimer (form 1) | Poison/Dark | 325 | wild | Miasma Caverns B1F (cave, 4%, Lv 53-56, after Badge 8) |  | hits |
+| Grubbin | Bug | 300 | wild | Gossamer Wood (grass, 4%, Lv 53-56, after Badge 8) |  | hits |
 | Hariyama | Fighting | 474 | wild | The Rootdeep (cave, 11%, Lv 52-56) |  |  |
-| Helioptile | Electric/Normal | 289 | wild | Marram Down (grass, 3%, Lv 54-57, after Badge 8) |  |  |
-| Houndoom | Dark/Fire | 500 | wild | The Cinderhorn Caldera (grass, 5%, Lv 54-57, after Badge 8) |  | hits |
-| Houndour | Dark/Fire | 330 | wild | Lake Sallow (grass, 5%, Lv 54-57, after Badge 8) |  | hits |
-| Indeedee | Psychic/Normal | 475 | wild | The Rehearsal (grass, 4%, Lv 54-57, after Badge 8) |  |  |
-| Joltik | Bug/Electric | 319 | wild | Gossamer Wood (grass, 4%, Lv 54-57, after Badge 8) |  | hits |
+| Helioptile | Electric/Normal | 289 | wild | Marram Down (grass, 3%, Lv 53-56, after Badge 8) |  |  |
+| Houndoom | Dark/Fire | 500 | wild | The Cinderhorn Caldera (grass, 5%, Lv 53-56, after Badge 8) |  | hits |
+| Houndour | Dark/Fire | 330 | wild | Lake Sallow (grass, 5%, Lv 53-56, after Badge 8) |  | hits |
+| Indeedee | Psychic/Normal | 475 | wild | The Rehearsal (grass, 4%, Lv 53-56, after Badge 8) |  |  |
+| Joltik | Bug/Electric | 319 | wild | Gossamer Wood (grass, 4%, Lv 53-56, after Badge 8) |  | hits |
 | Kabuto | Rock/Water | 355 | fossil | Dig Lab, Duneholt (Domefossil: Bob's shack, Lantern Isle) |  |  |
-| Kangaskhan | Normal | 490 | wild | Frostflat Causeway (grass, 2%, Lv 54-57, after Badge 8) |  |  |
-| Karrablast | Bug | 315 | wild | Gossamer Wood (Headbutt, 5%, Lv 54-57, after Badge 8) |  | hits |
-| Kecleon | Normal | 440 | wild | The Rehearsal (grass, 4%, Lv 54-57, after Badge 8) |  |  |
+| Kangaskhan | Normal | 490 | wild | Frostflat Causeway (grass, 2%, Lv 53-56, after Badge 8) |  |  |
+| Karrablast | Bug | 315 | wild | Gossamer Wood (Headbutt, 5%, Lv 53-56, after Badge 8) |  | hits |
+| Kecleon | Normal | 440 | wild | The Rehearsal (grass, 4%, Lv 53-56, after Badge 8) |  |  |
 | Klefki | Steel/Fairy | 470 | wild | Prism Falls (grass, 6%, Lv 54-58) |  |  |
-| Koffing | Poison | 340 | wild | The Weeping Fen (grass, 4%, Lv 54-57, after Badge 8) |  | hits |
-| Krokorok | Ground/Dark | 351 | wild | The Marrow Road (grass, 5%, Lv 54-57, after Badge 8) |  |  |
-| Lairon | Steel/Rock | 430 | wild | The Cinderhorn Caldera (grass, 5%, Lv 54-57, after Badge 8) |  |  |
+| Koffing | Poison | 340 | wild | The Weeping Fen (grass, 4%, Lv 53-56, after Badge 8) |  | hits |
+| Krokorok | Ground/Dark | 351 | wild | The Marrow Road (grass, 5%, Lv 53-56, after Badge 8) |  |  |
+| Lairon | Steel/Rock | 430 | wild | The Cinderhorn Caldera (grass, 5%, Lv 53-56, after Badge 8) |  |  |
 | Lanturn | Water/Electric | 460 | wild | Prism Falls (Good Rod, 20%, Lv 53-58) |  |  |
 | Lileep | Rock/Grass | 355 | event | The Briar Hall Dials, Briar Hall - Upper Court (gift, Lv 52; quest None) |  |  |
 | Linoone | Normal | 420 | wild | The Briarway (grass, 20%, Lv 54-56) |  |  |
 | Lokix | Bug/Dark | 450 | wild | The Royal Chase (grass, 6%, Lv 53-58) |  | hits |
-| Makuhita | Fighting | 237 | wild | The Leach Canyons (grass, 4%, Lv 54-57, after Badge 8) |  |  |
-| Mankey | Fighting | 305 | wild | Thistledown Lea (grass, 4%, Lv 54-57, after Badge 8) |  |  |
-| Marowak (form 1) | Fire/Ghost | 425 | wild | Emberfall (grass, 5%, Lv 54-57, after Badge 8) |  | hits |
-| Miltank | Normal | 490 | wild | Frostflat Causeway (grass, 5%, Lv 54-57, after Badge 8) |  |  |
-| Mimikyu | Ghost/Fairy | 476 | wild | The Rehearsal (grass, 2%, Lv 54-57, after Badge 8) |  |  |
-| Misdreavus | Ghost | 435 | wild | Thistledown Lea (grass (night), 3%, Lv 54-57, after Badge 8) |  |  |
+| Makuhita | Fighting | 237 | wild | The Leach Canyons (grass, 4%, Lv 53-56, after Badge 8) |  |  |
+| Mankey | Fighting | 305 | wild | Thistledown Lea (grass, 4%, Lv 53-56, after Badge 8) |  |  |
+| Marowak (form 1) | Fire/Ghost | 425 | wild | Emberfall (grass, 5%, Lv 53-56, after Badge 8) |  | hits |
+| Miltank | Normal | 490 | wild | Frostflat Causeway (grass, 5%, Lv 53-56, after Badge 8) |  |  |
+| Mimikyu | Ghost/Fairy | 476 | wild | The Rehearsal (grass, 2%, Lv 53-56, after Badge 8) |  |  |
+| Misdreavus | Ghost | 435 | wild | Thistledown Lea (grass (night), 3%, Lv 53-56, after Badge 8) |  |  |
 | Munna | Psychic | 292 | event | The Rootdeep, floating over the old flagstones (battle, Lv 54; quest None) |  |  |
-| Nidoran♀ | Poison | 275 | wild | Windfall Row (grass, 4%, Lv 54-57, after Badge 8) |  | hits |
-| Nidoran♂ | Poison | 273 | wild | Windfall Row (grass, 4%, Lv 54-57, after Badge 8) |  | hits |
-| Nidorina | Poison | 365 | wild | Miasma Caverns (cave, 4%, Lv 54-57, after Badge 8) |  | hits |
-| Nidorino | Poison | 365 | wild | Miasma Caverns (cave, 4%, Lv 54-57, after Badge 8) |  | hits |
-| Noibat | Flying/Dragon | 245 | wild | Static Tunnels Depths (cave, 4%, Lv 54-57, after Badge 8) |  | hits |
-| Nymble | Bug | 210 | wild | Windfall Row (grass (night), 4%, Lv 54-57, after Badge 8) |  | hits |
+| Nidoran♀ | Poison | 275 | wild | Windfall Row (grass, 4%, Lv 53-56, after Badge 8) |  | hits |
+| Nidoran♂ | Poison | 273 | wild | Windfall Row (grass, 4%, Lv 53-56, after Badge 8) |  | hits |
+| Nidorina | Poison | 365 | wild | Miasma Caverns (cave, 4%, Lv 53-56, after Badge 8) |  | hits |
+| Nidorino | Poison | 365 | wild | Miasma Caverns (cave, 4%, Lv 53-56, after Badge 8) |  | hits |
+| Noibat | Flying/Dragon | 245 | wild | Static Tunnels Depths (cave, 4%, Lv 53-56, after Badge 8) |  | hits |
+| Nymble | Bug | 210 | wild | Windfall Row (grass (night), 4%, Lv 53-56, after Badge 8) |  | hits |
 | Omanyte | Rock/Water | 355 | fossil | Dig Lab, Duneholt (Helixfossil: Bob's shack, Lantern Isle) |  |  |
 | Onix | Rock/Ground | 385 | wild | The Rootdeep (cave, 11%, Lv 52-56) |  |  |
-| Oranguru | Normal/Psychic | 490 | wild | Lantern Isle (grass, 5%, Lv 54-57, after Badge 8) |  |  |
-| Pancham | Fighting | 348 | wild | Thistledown Lea (grass, 4%, Lv 54-57, after Badge 8) |  |  |
+| Oranguru | Normal/Psychic | 490 | wild | Lantern Isle (grass, 5%, Lv 53-56, after Badge 8) |  |  |
+| Pancham | Fighting | 348 | wild | Thistledown Lea (grass, 4%, Lv 53-56, after Badge 8) |  |  |
 | Pangoro | Fighting/Dark | 495 | wild | Echo Coliseum (grass, 6%, Lv 56-59) |  |  |
-| Primeape | Fighting | 455 | wild | The Ironway (grass, 4%, Lv 54-57, after Badge 8) |  |  |
-| Qwilfish | Water/Poison | 440 | wild | Mirefen (Old Rod, 5%, Lv 54-57, after Badge 8) |  | hits |
+| Primeape | Fighting | 455 | wild | The Ironway (grass, 4%, Lv 53-56, after Badge 8) |  |  |
+| Qwilfish | Water/Poison | 440 | wild | Mirefen (Old Rod, 5%, Lv 53-56, after Badge 8) |  | hits |
 | Rhyhorn | Ground/Rock | 345 | wild | Grudgestone Quarry B1F (cave, 4%, Lv 55-58) |  |  |
-| Roggenrola | Rock | 280 | wild | Brinecut Mine 1F (cave, 4%, Lv 54-57, after Badge 8) |  |  |
+| Roggenrola | Rock | 280 | wild | Brinecut Mine 1F (cave, 4%, Lv 53-56, after Badge 8) |  |  |
 | Rotom | Electric/Ghost | 440 | static | Sluiceworks Turbine Hall (one-off wild battle) |  |  |
-| Sandile | Ground/Dark | 292 | wild | The Rib Road (grass, 5%, Lv 54-57, after Badge 8) |  |  |
-| Shuckle | Bug/Rock | 505 | wild | Windfall Row (Headbutt, 3%, Lv 54-57, after Badge 8) |  | hits |
-| Skorupi | Poison/Bug | 330 | wild | Cocoonfall Hollow (grass, 4%, Lv 54-57, after Badge 8) |  | hits |
-| Skrelp | Poison/Water | 320 | wild | The Weeping Fen (grass, 4%, Lv 54-57, after Badge 8) |  | hits |
-| Sliggoo | Dragon | 452 | wild | The Weeping Fen (grass, 3%, Lv 41-44, after Badge 8) |  |  |
+| Sandile | Ground/Dark | 292 | wild | The Rib Road (grass, 5%, Lv 53-56, after Badge 8) |  |  |
+| Shuckle | Bug/Rock | 505 | wild | Windfall Row (Headbutt, 3%, Lv 53-56, after Badge 8) |  | hits |
+| Skorupi | Poison/Bug | 330 | wild | Cocoonfall Hollow (grass, 4%, Lv 53-56, after Badge 8) |  | hits |
+| Skrelp | Poison/Water | 320 | wild | The Weeping Fen (grass, 4%, Lv 53-56, after Badge 8) |  | hits |
+| Sliggoo | Dragon | 452 | wild | The Weeping Fen (grass, 3%, Lv 53-56, after Badge 8) |  |  |
 | Spiritomb | Ghost/Dark | 485 | static | Ossuary of Dunes - Script Vault (one-off wild battle) |  |  |
 | Spritzee | Fairy | 341 | wild | Prism Falls (grass, 8%, Lv 54-58) |  |  |
-| Swablu | Normal/Flying | 310 | wild | The Ferrymen's Mile (grass, 4%, Lv 54-57, after Badge 8) |  | hits |
-| Taillow | Normal/Flying | 270 | wild | Gullcry Cliffs (grass, 5%, Lv 54-57, after Badge 8) |  | hits |
-| Tandemaus | Normal | 305 | wild | Marram Down (grass, 4%, Lv 54-57, after Badge 8) |  |  |
-| Teddiursa | Normal | 330 | wild | The Ferrymen's Mile (grass, 4%, Lv 54-57, after Badge 8) |  |  |
-| Tinkatink | Fairy/Steel | 297 | wild | Brinecut Mine B1F (cave, 3%, Lv 54-57, after Badge 8) |  |  |
-| Togedemaru | Electric/Steel | 435 | wild | Sluiceworks Turbine Hall (cave, 5%, Lv 54-57, after Badge 8) |  |  |
-| Varoom | Steel/Poison | 300 | wild | Brinecut Mine 1F (cave, 5%, Lv 54-57, after Badge 8) |  | hits |
-| Venonat | Bug/Poison | 305 | wild | Gossamer Wood (grass (night), 5%, Lv 54-57, after Badge 8) |  | hits |
-| Vullaby | Dark/Flying | 370 | wild | The Brass Dunes (grass, 5%, Lv 54-57, after Badge 8) |  | hits |
-| Weezing | Poison | 490 | wild | Miasma Caverns B1F (cave, 4%, Lv 54-57, after Badge 8) |  | hits |
-| Yamask | Ghost | 303 | wild | Ossuary of Dunes (cave, 4%, Lv 54-57, after Badge 8) |  |  |
-| Zigzagoon | Normal | 240 | wild | Windfall Row (grass, 4%, Lv 54-57, after Badge 8) |  |  |
-| Zorua | Dark | 330 | wild | The Ferrymen's Mile (grass (night), 4%, Lv 54-57, after Badge 8) |  |  |
+| Swablu | Normal/Flying | 310 | wild | The Ferrymen's Mile (grass, 4%, Lv 53-56, after Badge 8) |  | hits |
+| Taillow | Normal/Flying | 270 | wild | Gullcry Cliffs (grass, 5%, Lv 53-56, after Badge 8) |  | hits |
+| Tandemaus | Normal | 305 | wild | Marram Down (grass, 4%, Lv 53-56, after Badge 8) |  |  |
+| Teddiursa | Normal | 330 | wild | The Ferrymen's Mile (grass, 4%, Lv 53-56, after Badge 8) |  |  |
+| Tinkatink | Fairy/Steel | 297 | wild | Brinecut Mine B1F (cave, 3%, Lv 53-56, after Badge 8) |  |  |
+| Togedemaru | Electric/Steel | 435 | wild | Sluiceworks Turbine Hall (cave, 5%, Lv 53-56, after Badge 8) |  |  |
+| Varoom | Steel/Poison | 300 | wild | Brinecut Mine 1F (cave, 5%, Lv 53-56, after Badge 8) |  | hits |
+| Venonat | Bug/Poison | 305 | wild | Gossamer Wood (grass (night), 5%, Lv 53-56, after Badge 8) |  | hits |
+| Vullaby | Dark/Flying | 370 | wild | The Brass Dunes (grass, 5%, Lv 53-56, after Badge 8) |  | hits |
+| Weezing | Poison | 490 | wild | Miasma Caverns B1F (cave, 4%, Lv 53-56, after Badge 8) |  | hits |
+| Yamask | Ghost | 303 | wild | Ossuary of Dunes (cave, 4%, Lv 53-56, after Badge 8) |  |  |
+| Zigzagoon | Normal | 240 | wild | Windfall Row (grass, 4%, Lv 53-56, after Badge 8) |  |  |
+| Zorua | Dark | 330 | wild | The Ferrymen's Mile (grass (night), 4%, Lv 53-56, after Badge 8) |  |  |
 | Aggron | Steel/Rock | 530 | evolution | from Lairon | Lv 42 |  |
 | Ambipom | Normal | 482 | evolution | from Aipom | HasMove DOUBLEHIT |  |
 | Araquanid | Water/Bug | 454 | evolution | from Dewpider | Lv 22 | hits |
@@ -741,169 +741,169 @@
 
 | Pokémon | Types | BST | How | Where / from | Evolves by | Answers |
 |---|---|---|---|---|---|---|
-| Abomasnow | Grass/Ice | 494 | wild | Frostfang Pass (cave, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Aerodactyl | Rock/Flying | 515 | wild | Cloudstair - Lower (grass, 2%, Lv 70-73, after Badge 12) |  |  |
+| Abomasnow | Grass/Ice | 494 | wild | Frostfang Pass (cave, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Aerodactyl | Rock/Flying | 515 | wild | Cloudstair - Lower (grass, 2%, Lv 68-71, after Badge 12) |  |  |
 | Alakazam | Psychic | 500 | event | Yesterday's Road (battle, Lv 67; quest None) |  |  |
-| Alomomola | Water | 470 | wild | Ebb Hollow (grass, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Amoonguss | Grass/Poison | 464 | wild | The Rootdeep (cave, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Arctozolt | Electric/Ice | 505 | wild | Stillwater (grass, 3%, Lv 70-73, after Badge 12) |  |  |
-| Arrokuda | Water | 280 | wild | Ferrow's Landing (Good Rod, 5%, Lv 70-73, after Badge 12) |  | hits |
+| Alomomola | Water | 470 | wild | Ebb Hollow (grass, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Amoonguss | Grass/Poison | 464 | wild | The Rootdeep (cave, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Arctozolt | Electric/Ice | 505 | wild | Stillwater (grass, 3%, Lv 68-71, after Badge 12) |  |  |
+| Arrokuda | Water | 280 | wild | Ferrow's Landing (Good Rod, 5%, Lv 68-71, after Badge 12) |  | hits |
 | Axew | Dragon | 320 | event | the far roost, the Cinderhorn (egg, Lv 1; quest AS_EGG_RUN) |  |  |
 | Azumarill | Water/Fairy | 420 | wild | Spinefall Gorge (surfing, 15%, Lv 68-74) |  | hits |
-| Azurill | Normal/Fairy | 190 | wild | The Dyers' Ford (grass, 4%, Lv 70-73, after Badge 12) |  |  |
-| Barraskewda | Water | 490 | wild | Ferrow's Landing (Super Rod, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Beldum | Steel/Psychic | 300 | wild | Frostfang Pass (cave, 2%, Lv 70-73, after Badge 12) |  | hits |
-| Bounsweet | Grass | 210 | wild | Windfall Row (grass, 5%, Lv 70-73, after Badge 12) |  | hits |
-| Breloom | Grass/Fighting | 460 | wild | The Rootdeep (cave, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Budew | Grass/Poison | 280 | wild | Gossamer Wood (grass, 3%, Lv 70-73, after Badge 12) |  | hits |
-| Bunnelby | Normal | 237 | wild | Marram Down (grass, 3%, Lv 70-73, after Badge 12) |  |  |
+| Azurill | Normal/Fairy | 190 | wild | The Dyers' Ford (grass, 4%, Lv 68-71, after Badge 12) |  |  |
+| Barraskewda | Water | 490 | wild | Ferrow's Landing (Super Rod, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Beldum | Steel/Psychic | 300 | wild | Frostfang Pass (cave, 2%, Lv 68-71, after Badge 12) |  | hits |
+| Bounsweet | Grass | 210 | wild | Windfall Row (grass, 5%, Lv 68-71, after Badge 12) |  | hits |
+| Breloom | Grass/Fighting | 460 | wild | The Rootdeep (cave, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Budew | Grass/Poison | 280 | wild | Gossamer Wood (grass, 3%, Lv 68-71, after Badge 12) |  | hits |
+| Bunnelby | Normal | 237 | wild | Marram Down (grass, 3%, Lv 68-71, after Badge 12) |  |  |
 | Chandelure | Ghost/Fire | 520 | wild | Yesterday's Road (grass, 10%, Lv 71-73) |  |  |
-| Chansey | Normal | 450 | wild | The Royal Chase (grass, 3%, Lv 70-73, after Badge 12) |  |  |
-| Charcadet | Fire | 255 | wild | Lake Sallow (grass, 4%, Lv 70-73, after Badge 12) |  |  |
-| Clefairy | Fairy | 323 | wild | Prism Falls (grass, 4%, Lv 70-73, after Badge 12) |  |  |
+| Chansey | Normal | 450 | wild | The Royal Chase (grass, 3%, Lv 68-71, after Badge 12) |  |  |
+| Charcadet | Fire | 255 | wild | Lake Sallow (grass, 4%, Lv 68-71, after Badge 12) |  |  |
+| Clefairy | Fairy | 323 | wild | Prism Falls (grass, 4%, Lv 68-71, after Badge 12) |  |  |
 | Cleffa | Fairy | 218 | event | The Geode Hollow Riddle Stone, Geode Hollow (gift, Lv 67; quest None) |  |  |
-| Corvisquire | Flying | 365 | wild | The Mast Glacier (grass, 4%, Lv 70-73, after Badge 12) |  |  |
-| Cottonee | Grass/Fairy | 280 | wild | Thistledown Lea (grass, 5%, Lv 70-73, after Badge 12) |  | hits |
-| Croagunk | Poison/Fighting | 300 | wild | The Leach Canyons (grass, 4%, Lv 70-73, after Badge 12) |  | hits |
+| Corvisquire | Flying | 365 | wild | The Mast Glacier (grass, 4%, Lv 68-71, after Badge 12) |  |  |
+| Cottonee | Grass/Fairy | 280 | wild | Thistledown Lea (grass, 5%, Lv 68-71, after Badge 12) |  | hits |
+| Croagunk | Poison/Fighting | 300 | wild | The Leach Canyons (grass, 4%, Lv 68-71, after Badge 12) |  | hits |
 | Deino | Dark/Dragon | 300 | event | The Crucible, Cindervault (egg, Lv 1; quest None) |  |  |
-| Diglett | Ground | 265 | wild | Brinecut Mine 1F (cave, 3%, Lv 70-73, after Badge 12) |  | hits |
+| Diglett | Ground | 265 | wild | Brinecut Mine 1F (cave, 3%, Lv 68-71, after Badge 12) |  | hits |
 | Donphan | Ground | 500 | wild | Spinefall Gorge (grass, 10%, Lv 70-74) |  | hits |
 | Dragonair | Dragon | 420 | wild | Spinefall Gorge (Super Rod, 15%, Lv 68-74) |  |  |
 | Dratini | Dragon | 300 | wild | Spinefall Gorge (Good Rod, 10%, Lv 63-71) |  |  |
-| Drilbur | Ground | 328 | wild | Brinecut Mine 1F (cave, 3%, Lv 70-73, after Badge 12) |  | hits |
-| Duosion | Psychic | 370 | wild | Antumbra Threshold (grass, 4%, Lv 70-73, after Badge 12) |  |  |
+| Drilbur | Ground | 328 | wild | Brinecut Mine 1F (cave, 3%, Lv 68-71, after Badge 12) |  | hits |
+| Duosion | Psychic | 370 | wild | Antumbra Threshold (grass, 4%, Lv 68-71, after Badge 12) |  |  |
 | Duraludon | Steel/Dragon | 535 | wild | Geode Hollow B1F (cave, 4%, Lv 71-74) |  | hits |
 | Dusclops | Ghost | 455 | wild | The Dreaming Quarter (grass, 8%, Lv 72-73) |  |  |
-| Duskull | Ghost | 295 | wild | Thistledown Manor (cave, 4%, Lv 70-73, after Badge 12) |  |  |
-| Eevee | Normal | 325 | wild | Windfall Row (grass, 4%, Lv 70-73, after Badge 12) |  |  |
-| Elekid | Electric | 360 | wild | Sluiceworks Turbine Hall (cave, 4%, Lv 70-73, after Badge 12) |  |  |
+| Duskull | Ghost | 295 | wild | Thistledown Manor (cave, 4%, Lv 68-71, after Badge 12) |  |  |
+| Eevee | Normal | 325 | wild | Windfall Row (grass, 4%, Lv 68-71, after Badge 12) |  |  |
+| Elekid | Electric | 360 | wild | Sluiceworks Turbine Hall (cave, 4%, Lv 68-71, after Badge 12) |  |  |
 | Excadrill | Ground/Steel | 508 | wild | The Vertebrae (grass, 10%, Lv 72-74) |  | hits |
 | Farigiraf | Normal/Psychic | 520 | event | The Dreaming Quarter Lamps, The Dreaming Quarter (gift, Lv 67; quest None) |  |  |
-| Feebas | Water | 200 | wild | Ebbmouth (Good Rod, 2%, Lv 70-73, after Badge 12) |  | hits |
-| Ferroseed | Grass/Steel | 305 | wild | Voltaic Sluiceworks (cave, 5%, Lv 70-73, after Badge 12) |  | hits |
-| Ferrothorn | Grass/Steel | 489 | wild | The Bride Grove (grass, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Fletchinder | Fire/Flying | 382 | wild | The Ashmarch (grass, 4%, Lv 70-73, after Badge 12) |  |  |
-| Fletchling | Normal/Flying | 278 | wild | The Ferrymen's Mile (grass, 4%, Lv 70-73, after Badge 12) |  |  |
-| Foongus | Grass/Poison | 294 | wild | Gossamer Wood (grass (night), 5%, Lv 70-73, after Badge 12) |  | hits |
-| Forretress | Bug/Steel | 465 | wild | Gossamer Heartwood (grass, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Frillish | Water/Ghost | 335 | wild | Saltmere - Promenade & Market (Good Rod, 3%, Lv 70-73, after Badge 12) |  | hits |
-| Froslass | Ice/Ghost | 480 | wild | Stillwater (grass, 4%, Lv 70-73, after Badge 12) |  |  |
+| Feebas | Water | 200 | wild | Ebbmouth (Good Rod, 2%, Lv 68-71, after Badge 12) |  | hits |
+| Ferroseed | Grass/Steel | 305 | wild | Voltaic Sluiceworks (cave, 5%, Lv 68-71, after Badge 12) |  | hits |
+| Ferrothorn | Grass/Steel | 489 | wild | The Bride Grove (grass, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Fletchinder | Fire/Flying | 382 | wild | The Ashmarch (grass, 4%, Lv 68-71, after Badge 12) |  |  |
+| Fletchling | Normal/Flying | 278 | wild | The Ferrymen's Mile (grass, 4%, Lv 68-71, after Badge 12) |  |  |
+| Foongus | Grass/Poison | 294 | wild | Gossamer Wood (grass (night), 5%, Lv 68-71, after Badge 12) |  | hits |
+| Forretress | Bug/Steel | 465 | wild | Gossamer Heartwood (grass, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Frillish | Water/Ghost | 335 | wild | Saltmere - Promenade & Market (Good Rod, 3%, Lv 68-71, after Badge 12) |  | hits |
+| Froslass | Ice/Ghost | 480 | wild | Stillwater (grass, 4%, Lv 68-71, after Badge 12) |  |  |
 | Gardevoir | Psychic/Fairy | 518 | wild | The Obsidian Barrows (grass, 4%, Lv 68-72) |  |  |
 | Garganacl | Rock | 500 | wild | Spinefall Gorge (grass, 6%, Lv 70-74) |  |  |
-| Gastly | Ghost/Poison | 310 | wild | Thistledown Manor (cave, 4%, Lv 70-73, after Badge 12) |  |  |
-| Gastrodon | Water/Ground | 475 | wild | The Grey Saltings (surfing, 4%, Lv 70-73, after Badge 12) |  | hits |
+| Gastly | Ghost/Poison | 310 | wild | Thistledown Manor (cave, 4%, Lv 68-71, after Badge 12) |  |  |
+| Gastrodon | Water/Ground | 475 | wild | The Grey Saltings (surfing, 4%, Lv 68-71, after Badge 12) |  | hits |
 | Gigalith | Rock | 515 | wild | The Vertebrae (grass, 20%, Lv 72-74) |  |  |
-| Gimmighoul | Ghost | 300 | wild | Antumbra Threshold (grass, 3%, Lv 70-73, after Badge 12) |  |  |
-| Glalie | Ice | 480 | wild | Frostfang Pass 2F (cave, 4%, Lv 70-73, after Badge 12) |  |  |
-| Gligar | Ground/Flying | 430 | wild | The Ironway (grass, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Glimmet | Rock/Poison | 350 | wild | Brinecut Mine 1F (cave, 2%, Lv 70-73, after Badge 12) |  |  |
+| Gimmighoul | Ghost | 300 | wild | Antumbra Threshold (grass, 3%, Lv 68-71, after Badge 12) |  |  |
+| Glalie | Ice | 480 | wild | Frostfang Pass 2F (cave, 4%, Lv 68-71, after Badge 12) |  |  |
+| Gligar | Ground/Flying | 430 | wild | The Ironway (grass, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Glimmet | Rock/Poison | 350 | wild | Brinecut Mine 1F (cave, 2%, Lv 68-71, after Badge 12) |  |  |
 | Glimmora | Rock/Poison | 525 | wild | Geode Hollow (cave, 4%, Lv 69-74) |  |  |
 | Gliscor | Ground/Flying | 510 | wild | The Vertebrae (grass, 15%, Lv 72-74) |  | hits |
-| Golbat | Poison/Flying | 455 | wild | Static Tunnels Depths (cave, 4%, Lv 70-73, after Badge 12) |  |  |
+| Golbat | Poison/Flying | 455 | wild | Static Tunnels Depths (cave, 4%, Lv 68-71, after Badge 12) |  |  |
 | Gothita | Psychic | 290 | event | The Yesterday's Road Dials, Yesterday's Road (gift, Lv 67; quest None) |  |  |
 | Gothitelle | Psychic | 490 | wild | The Obsidian Barrows (grass, 6%, Lv 68-72) |  |  |
-| Gothorita | Psychic | 390 | wild | Antumbra Threshold (grass, 4%, Lv 70-73, after Badge 12) |  |  |
+| Gothorita | Psychic | 390 | wild | Antumbra Threshold (grass, 4%, Lv 68-71, after Badge 12) |  |  |
 | Grimmsnarl | Dark/Fairy | 510 | wild | The Dreaming Quarter (grass, 4%, Lv 72-73) |  |  |
-| Growlithe | Fire | 350 | wild | The Ashmarch (grass, 4%, Lv 70-73, after Badge 12) |  |  |
-| Gurdurr | Fighting | 405 | wild | The Rootdeep (cave, 4%, Lv 70-73, after Badge 12) |  | hits |
+| Growlithe | Fire | 350 | wild | The Ashmarch (grass, 4%, Lv 68-71, after Badge 12) |  |  |
+| Gurdurr | Fighting | 405 | wild | The Rootdeep (cave, 4%, Lv 68-71, after Badge 12) |  | hits |
 | Gyarados | Water/Flying | 540 | wild | Spinefall Gorge (surfing, 10%, Lv 68-74) |  | hits |
 | Happiny | Normal | 220 | event | The Geode Hollow B1F Statues, Geode Hollow B1F (gift, Lv 67; quest None) |  |  |
-| Hatenna | Psychic | 265 | wild | Rimewood Glade (grass, 2%, Lv 70-73, after Badge 12) |  |  |
+| Hatenna | Psychic | 265 | wild | Rimewood Glade (grass, 2%, Lv 68-71, after Badge 12) |  |  |
 | Hatterene | Psychic/Fairy | 510 | wild | The Dreaming Quarter (grass, 4%, Lv 72-73) |  |  |
-| Hattrem | Psychic | 370 | wild | Antumbra Threshold (grass, 4%, Lv 70-73, after Badge 12) |  |  |
+| Hattrem | Psychic | 370 | wild | Antumbra Threshold (grass, 4%, Lv 68-71, after Badge 12) |  |  |
 | Haunter | Ghost/Poison | 405 | wild | Yesterday's Road (grass, 10%, Lv 71-73) |  |  |
-| Hawlucha | Fighting/Flying | 500 | wild | The Ferrymen's Mile (grass, 2%, Lv 70-73, after Badge 12) |  | hits |
-| Heracross | Bug/Fighting | 500 | wild | Gossamer Wood (Headbutt, 3%, Lv 70-73, after Badge 12) |  | hits |
-| Hippopotas | Ground | 330 | wild | The Brass Dunes (grass, 5%, Lv 70-73, after Badge 12) |  | hits |
+| Hawlucha | Fighting/Flying | 500 | wild | The Ferrymen's Mile (grass, 2%, Lv 68-71, after Badge 12) |  | hits |
+| Heracross | Bug/Fighting | 500 | wild | Gossamer Wood (Headbutt, 3%, Lv 68-71, after Badge 12) |  | hits |
+| Hippopotas | Ground | 330 | wild | The Brass Dunes (grass, 5%, Lv 68-71, after Badge 12) |  | hits |
 | Hippowdon | Ground | 525 | wild | Spinefall Gorge (grass, 8%, Lv 70-74) |  | hits |
-| Hitmonchan | Fighting | 455 | wild | Echo Coliseum (grass, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Hitmonlee | Fighting | 455 | wild | Echo Coliseum (grass, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Hitmontop | Fighting | 455 | wild | Echo Coliseum (grass, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Horsea | Water | 295 | wild | Ferrow's Landing (Old Rod, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Impidimp | Dark/Fairy | 265 | wild | The Rehearsal (grass, 3%, Lv 70-73, after Badge 12) |  |  |
+| Hitmonchan | Fighting | 455 | wild | Echo Coliseum (grass, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Hitmonlee | Fighting | 455 | wild | Echo Coliseum (grass, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Hitmontop | Fighting | 455 | wild | Echo Coliseum (grass, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Horsea | Water | 295 | wild | Ferrow's Landing (Old Rod, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Impidimp | Dark/Fairy | 265 | wild | The Rehearsal (grass, 3%, Lv 68-71, after Badge 12) |  |  |
 | Indeedee (form 1) | Psychic/Normal | 475 | event | Glassmere (gift, Lv 70; quest AN_OTHER_HALF) |  |  |
 | Kadabra | Psychic | 400 | event | Cragholm Lift Galleries, the gallery scholar (gift, Lv 67; quest None) |  |  |
-| Kirlia | Psychic/Fairy | 278 | wild | Mirror Mere (grass, 4%, Lv 70-73, after Badge 12) |  |  |
-| Lampent | Ghost/Fire | 370 | wild | Emberfall (grass, 4%, Lv 70-73, after Badge 12) |  |  |
-| Litwick | Ghost/Fire | 275 | wild | Thistledown Manor (cave, 3%, Lv 70-73, after Badge 12) |  |  |
-| Lombre | Water/Grass | 340 | wild | Mirefen (surfing, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Lotad | Water/Grass | 220 | wild | Duneholt - Terrace Bazaar (surfing, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Lucario | Fighting/Steel | 525 | wild | Echo Coliseum (grass, 3%, Lv 70-73, after Badge 12) |  | hits |
+| Kirlia | Psychic/Fairy | 278 | wild | Mirror Mere (grass, 4%, Lv 68-71, after Badge 12) |  |  |
+| Lampent | Ghost/Fire | 370 | wild | Emberfall (grass, 4%, Lv 68-71, after Badge 12) |  |  |
+| Litwick | Ghost/Fire | 275 | wild | Thistledown Manor (cave, 3%, Lv 68-71, after Badge 12) |  |  |
+| Lombre | Water/Grass | 340 | wild | Mirefen (surfing, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Lotad | Water/Grass | 220 | wild | Duneholt - Terrace Bazaar (surfing, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Lucario | Fighting/Steel | 525 | wild | Echo Coliseum (grass, 3%, Lv 68-71, after Badge 12) |  | hits |
 | Magikarp | Water | 200 | wild | Spinefall Gorge (Old Rod, 60%, Lv 43-53) |  | hits |
-| Magnemite | Electric/Steel | 325 | wild | Voltaic Sluiceworks (cave, 5%, Lv 70-73, after Badge 12) |  | hits |
+| Magnemite | Electric/Steel | 325 | wild | Voltaic Sluiceworks (cave, 5%, Lv 68-71, after Badge 12) |  | hits |
 | Magneton | Electric/Steel | 465 | wild | Yesterday's Road (grass, 10%, Lv 71-73) |  | hits |
-| Magnezone | Electric/Steel | 535 | wild | Stormwatch Spire 2F (cave, 2%, Lv 70-73, after Badge 12) |  | hits |
-| Mareanie | Poison/Water | 305 | wild | Mirefen (surfing, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Marill | Water/Fairy | 250 | wild | Thistledown Lea (surfing, 5%, Lv 70-73, after Badge 12) |  | hits |
+| Magnezone | Electric/Steel | 535 | wild | Stormwatch Spire 2F (cave, 2%, Lv 68-71, after Badge 12) |  | hits |
+| Mareanie | Poison/Water | 305 | wild | Mirefen (surfing, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Marill | Water/Fairy | 250 | wild | Thistledown Lea (surfing, 5%, Lv 68-71, after Badge 12) |  | hits |
 | Metang | Steel/Psychic | 420 | wild | Geode Hollow (cave, 6%, Lv 69-74) |  | hits |
-| Mienfoo | Fighting | 350 | wild | The Ironway (grass, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Mienshao | Fighting | 510 | wild | Echo Coliseum (grass, 4%, Lv 70-73, after Badge 12) |  | hits |
+| Mienfoo | Fighting | 350 | wild | The Ironway (grass, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Mienshao | Fighting | 510 | wild | Echo Coliseum (grass, 4%, Lv 68-71, after Badge 12) |  | hits |
 | Milotic | Water | 540 | wild | Spinefall Gorge (Super Rod, 5%, Lv 68-74) |  | hits |
-| Nacli | Rock | 280 | wild | Marram Down (grass, 4%, Lv 70-73, after Badge 12) |  |  |
+| Nacli | Rock | 280 | wild | Marram Down (grass, 4%, Lv 68-71, after Badge 12) |  |  |
 | Naclstack | Rock | 355 | wild | Geode Hollow (cave, 6%, Lv 69-74) |  |  |
-| Ninjask | Bug/Flying | 456 | wild | Gossamer Heartwood (grass, 4%, Lv 70-73, after Badge 12) |  |  |
-| Pawniard | Dark/Steel | 340 | wild | Grudgestone Quarry (cave, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Pelipper | Water/Flying | 440 | wild | Ferrow's Landing (surfing, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Phanpy | Ground | 330 | wild | The Brass Dunes (grass, 5%, Lv 70-73, after Badge 12) |  | hits |
+| Ninjask | Bug/Flying | 456 | wild | Gossamer Heartwood (grass, 4%, Lv 68-71, after Badge 12) |  |  |
+| Pawniard | Dark/Steel | 340 | wild | Grudgestone Quarry (cave, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Pelipper | Water/Flying | 440 | wild | Ferrow's Landing (surfing, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Phanpy | Ground | 330 | wild | The Brass Dunes (grass, 5%, Lv 68-71, after Badge 12) |  | hits |
 | Pichu | Electric | 205 | event | Dex's shrine in the Shattered Lowlight (gift, Lv 25; quest ZE_LOWLIGHT_LAMPS) |  |  |
-| Pikachu | Electric | 320 | wild | The Lowlight (Shattered) (grass, 4%, Lv 70-73, after Badge 12) |  |  |
-| Piloswine | Ice/Ground | 450 | wild | Frostfang Pass (cave, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Pineco | Bug | 290 | wild | Windfall Row (Headbutt, 5%, Lv 70-73, after Badge 12) |  |  |
-| Poliwag | Water | 300 | wild | Gossamer Deepwood (Old Rod, 5%, Lv 70-73, after Badge 12) |  | hits |
+| Pikachu | Electric | 320 | wild | The Lowlight (Shattered) (grass, 4%, Lv 68-71, after Badge 12) |  |  |
+| Piloswine | Ice/Ground | 450 | wild | Frostfang Pass (cave, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Pineco | Bug | 290 | wild | Windfall Row (Headbutt, 5%, Lv 68-71, after Badge 12) |  |  |
+| Poliwag | Water | 300 | wild | Gossamer Deepwood (Old Rod, 5%, Lv 68-71, after Badge 12) |  | hits |
 | Poliwhirl | Water | 385 | wild | Spinefall Gorge (surfing, 20%, Lv 68-74) |  | hits |
-| Porygon | Normal | 395 | wild | The Rehearsal (grass, 4%, Lv 70-73, after Badge 12) |  |  |
-| Porygon2 | Normal | 515 | wild | Stormwatch Spire 1F (cave, 4%, Lv 70-73, after Badge 12) |  |  |
+| Porygon | Normal | 395 | wild | The Rehearsal (grass, 4%, Lv 68-71, after Badge 12) |  |  |
+| Porygon2 | Normal | 515 | wild | Stormwatch Spire 1F (cave, 4%, Lv 68-71, after Badge 12) |  |  |
 | Pupitar | Rock/Ground | 410 | wild | Geode Hollow B1F (cave, 6%, Lv 71-74) |  | hits |
-| Quagsire | Water/Ground | 430 | wild | Duneholt - Terrace Bazaar (surfing, 4%, Lv 70-73, after Badge 12) |  | hits |
+| Quagsire | Water/Ground | 430 | wild | Duneholt - Terrace Bazaar (surfing, 4%, Lv 68-71, after Badge 12) |  | hits |
 | Ralts | Psychic/Fairy | 198 | event | End of the Saltmere breakwater, at night (gift, Lv 13; quest EL_SOUND_OF_SALTMERE) |  |  |
 | Reuniclus | Psychic | 490 | wild | The Dreaming Quarter (grass, 6%, Lv 72-73) |  |  |
-| Riolu | Fighting | 285 | wild | Thistledown Lea (grass, 1%, Lv 70-73, after Badge 12) |  | hits |
-| Rookidee | Flying | 245 | wild | The Ferrymen's Mile (grass, 4%, Lv 70-73, after Badge 12) |  |  |
+| Riolu | Fighting | 285 | wild | Thistledown Lea (grass, 1%, Lv 68-71, after Badge 12) |  | hits |
+| Rookidee | Flying | 245 | wild | The Ferrymen's Mile (grass, 4%, Lv 68-71, after Badge 12) |  |  |
 | Sableye | Dark/Ghost | 380 | wild | Geode Hollow (cave, 8%, Lv 69-74) |  |  |
-| Scolipede | Bug/Poison | 485 | wild | Miasma Caverns B1F (cave, 4%, Lv 70-73, after Badge 12) |  |  |
-| Scrafty | Dark/Fighting | 488 | wild | Grudgestone Quarry B1F (cave, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Scraggy | Dark/Fighting | 348 | wild | Lake Sallow (grass, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Scyther | Bug/Flying | 500 | wild | Windfall Row (grass, 2%, Lv 70-73, after Badge 12) |  |  |
-| Seadra | Water | 440 | wild | Saltmere - Promenade & Market (Super Rod, 5%, Lv 70-73, after Badge 12) |  | hits |
-| Shellos | Water | 325 | wild | Lacecliff Walk (grass, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Shroomish | Grass | 295 | wild | Gossamer Wood (grass, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Sinistea | Ghost | 308 | wild | Thistledown Manor (cave, 4%, Lv 70-73, after Badge 12) |  |  |
+| Scolipede | Bug/Poison | 485 | wild | Miasma Caverns B1F (cave, 4%, Lv 68-71, after Badge 12) |  |  |
+| Scrafty | Dark/Fighting | 488 | wild | Grudgestone Quarry B1F (cave, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Scraggy | Dark/Fighting | 348 | wild | Lake Sallow (grass, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Scyther | Bug/Flying | 500 | wild | Windfall Row (grass, 2%, Lv 68-71, after Badge 12) |  |  |
+| Seadra | Water | 440 | wild | Saltmere - Promenade & Market (Super Rod, 5%, Lv 68-71, after Badge 12) |  | hits |
+| Shellos | Water | 325 | wild | Lacecliff Walk (grass, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Shroomish | Grass | 295 | wild | Gossamer Wood (grass, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Sinistea | Ghost | 308 | wild | Thistledown Manor (cave, 4%, Lv 68-71, after Badge 12) |  |  |
 | Skarmory | Steel/Flying | 465 | wild | The Vertebrae (grass, 15%, Lv 72-74) |  | hits |
 | Slowking | Water/Psychic | 490 | wild | The Dreaming Quarter (grass, 6%, Lv 72-73) |  | hits |
-| Slowpoke | Water/Psychic | 315 | wild | Gullcry Caves 1F (cave, 5%, Lv 70-73, after Badge 12) |  | hits |
+| Slowpoke | Water/Psychic | 315 | wild | Gullcry Caves 1F (cave, 5%, Lv 68-71, after Badge 12) |  | hits |
 | Slowpoke (form 1) | Psychic | 315 | wild | The Dreaming Quarter (grass, 6%, Lv 72-73) |  |  |
-| Smeargle | Normal | 250 | wild | The Dyers' Ford (grass, 3%, Lv 70-73, after Badge 12) |  |  |
-| Sneasel | Dark/Ice | 430 | wild | Frostflat Causeway (grass, 3%, Lv 70-73, after Badge 12) |  |  |
-| Snorunt | Ice | 300 | wild | Frostflat Causeway (grass, 4%, Lv 70-73, after Badge 12) |  |  |
-| Snover | Grass/Ice | 334 | wild | The Rimewood (grass, 5%, Lv 70-73, after Badge 12) |  | hits |
+| Smeargle | Normal | 250 | wild | The Dyers' Ford (grass, 3%, Lv 68-71, after Badge 12) |  |  |
+| Sneasel | Dark/Ice | 430 | wild | Frostflat Causeway (grass, 3%, Lv 68-71, after Badge 12) |  |  |
+| Snorunt | Ice | 300 | wild | Frostflat Causeway (grass, 4%, Lv 68-71, after Badge 12) |  |  |
+| Snover | Grass/Ice | 334 | wild | The Rimewood (grass, 5%, Lv 68-71, after Badge 12) |  | hits |
 | Solosis | Psychic | 290 | event | The Spinefall Gorge Bells, Spinefall Gorge (gift, Lv 67; quest None) |  |  |
-| Staraptor | Normal/Flying | 485 | wild | Cloudstair - Summit (grass, 4%, Lv 70-73, after Badge 12) |  |  |
-| Staravia | Normal/Flying | 340 | wild | The Mast Glacier (grass, 4%, Lv 70-73, after Badge 12) |  |  |
+| Staraptor | Normal/Flying | 485 | wild | Cloudstair - Summit (grass, 4%, Lv 68-71, after Badge 12) |  |  |
+| Staravia | Normal/Flying | 340 | wild | The Mast Glacier (grass, 4%, Lv 68-71, after Badge 12) |  |  |
 | Starly | Normal/Flying | 245 | event | The Vertebrae Pedestals, The Vertebrae (gift, Lv 67; quest None) |  |  |
-| Staryu | Water | 340 | wild | Ferrow's Landing (Good Rod, 5%, Lv 70-73, after Badge 12) |  | hits |
+| Staryu | Water | 340 | wild | Ferrow's Landing (Good Rod, 5%, Lv 68-71, after Badge 12) |  | hits |
 | Steelix | Steel/Ground | 510 | wild | Geode Hollow (cave, 4%, Lv 69-74) |  | hits |
-| Steenee | Grass | 290 | wild | Lantern Isle (grass, 5%, Lv 70-73, after Badge 12) |  | hits |
-| Swinub | Ice/Ground | 250 | wild | Frostflat Causeway (grass, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Swirlix | Fairy | 341 | wild | Prism Falls (grass, 4%, Lv 70-73, after Badge 12) |  |  |
-| Talonflame | Fire/Flying | 499 | wild | Cloudstair - Summit (grass, 3%, Lv 70-73, after Badge 12) |  |  |
-| Tangela | Grass | 435 | wild | Gossamer Deepwood (grass, 2%, Lv 70-73, after Badge 12) |  | hits |
-| Tentacool | Water/Poison | 335 | wild | Ferrow's Landing (surfing, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Tentacruel | Water/Poison | 515 | wild | Ferrow's Landing (surfing, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Timburr | Fighting | 305 | wild | Brinecut Mine 1F (cave, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Togepi | Fairy | 245 | wild | The Ferrymen's Mile (grass, 2%, Lv 70-73, after Badge 12) |  |  |
-| Torkoal | Fire | 470 | wild | The Ashmarch (grass, 4%, Lv 70-73, after Badge 12) |  |  |
-| Toxapex | Poison/Water | 495 | wild | Mirefen (Super Rod, 5%, Lv 70-73, after Badge 12) |  | hits |
-| Toxicroak | Poison/Fighting | 490 | wild | The Rootdeep (cave, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Tsareena | Grass | 510 | wild | The Hart's Run (grass, 4%, Lv 70-73, after Badge 12) |  | hits |
+| Steenee | Grass | 290 | wild | Lantern Isle (grass, 5%, Lv 68-71, after Badge 12) |  | hits |
+| Swinub | Ice/Ground | 250 | wild | Frostflat Causeway (grass, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Swirlix | Fairy | 341 | wild | Prism Falls (grass, 4%, Lv 68-71, after Badge 12) |  |  |
+| Talonflame | Fire/Flying | 499 | wild | Cloudstair - Summit (grass, 3%, Lv 68-71, after Badge 12) |  |  |
+| Tangela | Grass | 435 | wild | Gossamer Deepwood (grass, 2%, Lv 68-71, after Badge 12) |  | hits |
+| Tentacool | Water/Poison | 335 | wild | Ferrow's Landing (surfing, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Tentacruel | Water/Poison | 515 | wild | Ferrow's Landing (surfing, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Timburr | Fighting | 305 | wild | Brinecut Mine 1F (cave, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Togepi | Fairy | 245 | wild | The Ferrymen's Mile (grass, 2%, Lv 68-71, after Badge 12) |  |  |
+| Torkoal | Fire | 470 | wild | The Ashmarch (grass, 4%, Lv 68-71, after Badge 12) |  |  |
+| Toxapex | Poison/Water | 495 | wild | Mirefen (Super Rod, 5%, Lv 68-71, after Badge 12) |  | hits |
+| Toxicroak | Poison/Fighting | 490 | wild | The Rootdeep (cave, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Tsareena | Grass | 510 | wild | The Hart's Run (grass, 4%, Lv 68-71, after Badge 12) |  | hits |
 | Tyranitar | Rock/Dark | 600 | wild | The Vertebrae (grass, 10%, Lv 72-74) |  |  |
 | Tyrogue | Fighting | 210 | event | The Obsidian Barrows Levers, The Obsidian Barrows (gift, Lv 67; quest None) |  | hits |
-| Venipede | Bug/Poison | 260 | wild | Gossamer Wood (grass, 3%, Lv 70-73, after Badge 12) |  |  |
-| Vulpix (form 1) | Ice | 299 | wild | Emberfall (grass, 4%, Lv 70-73, after Badge 12) |  |  |
-| Whirlipede | Bug/Poison | 360 | wild | Miasma Caverns (cave, 4%, Lv 70-73, after Badge 12) |  |  |
-| Wingull | Water/Flying | 270 | wild | Ferrow's Landing (surfing, 4%, Lv 70-73, after Badge 12) |  | hits |
-| Wooper | Water/Ground | 210 | wild | Ebbmouth (surfing, 5%, Lv 70-73, after Badge 12) |  | hits |
-| Yanma | Bug/Flying | 390 | wild | Gossamer Deepwood (grass, 4%, Lv 70-73, after Badge 12) |  |  |
-| Zubat | Poison/Flying | 245 | wild | Brinecut Mine 1F (cave, 4%, Lv 70-73, after Badge 12) |  |  |
+| Venipede | Bug/Poison | 260 | wild | Gossamer Wood (grass, 3%, Lv 68-71, after Badge 12) |  |  |
+| Vulpix (form 1) | Ice | 299 | wild | Emberfall (grass, 4%, Lv 68-71, after Badge 12) |  |  |
+| Whirlipede | Bug/Poison | 360 | wild | Miasma Caverns (cave, 4%, Lv 68-71, after Badge 12) |  |  |
+| Wingull | Water/Flying | 270 | wild | Ferrow's Landing (surfing, 4%, Lv 68-71, after Badge 12) |  | hits |
+| Wooper | Water/Ground | 210 | wild | Ebbmouth (surfing, 5%, Lv 68-71, after Badge 12) |  | hits |
+| Yanma | Bug/Flying | 390 | wild | Gossamer Deepwood (grass, 4%, Lv 68-71, after Badge 12) |  |  |
+| Zubat | Poison/Flying | 245 | wild | Brinecut Mine 1F (cave, 4%, Lv 68-71, after Badge 12) |  |  |
 | Arcanine | Fire | 555 | evolution | from Growlithe | Firestone |  |
 | Bisharp | Dark/Steel | 490 | evolution | from Pawniard | Lv 52 | hits |
 | Blissey | Normal | 540 | evolution | from Chansey | Happiness |  |

@@ -76,7 +76,7 @@ maps:
       near: (18,49)
       sprite: trainer_CHANNELER
       trigger: action
-      condition: var(102) >= 1
+      condition: var(102) >= 2
       note: Who Haunts Old Town? (128_Quests_Errands.rb); placed by mapgen/layouts/story_zzz_errands.py.
   149:
     name: Saltmere Tidal Sea-Cave 1F

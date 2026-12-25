@@ -438,10 +438,12 @@ section("2. The Little Crucible: offer -> 3-bout gauntlet -> boss -> join -> rew
 $player.badges = Array.new(18) { |i| i < 1 }
 check("AS_LITTLE_CRUCIBLE locked with 1 badge (Revision 16: Litleo is Fire, Tamsin's answer)", tr.state(:AS_LITTLE_CRUCIBLE) != :available, tr.state(:AS_LITTLE_CRUCIBLE))
 $player.badges = Array.new(18) { |i| i < 2 }
-$player.party = [mk(:MACHOKE, 23, [:KARATECHOP, :LOWSWEEP, :ROCKTOMB, :KNOCKOFF]),
-                 mk(:WARTORTLE, 23, [:WATERPULSE, :BITE, :RAPIDSPIN, :AQUATAIL]),
-                 mk(:GRAVELER, 23, [:ROCKTOMB, :BULLDOZE, :ROCKBLAST, :MAGNITUDE]),
-                 mk(:PIDGEOTTO, 23, [:WINGATTACK, :QUICKATTACK, :SANDATTACK, :GUST])]
+# the recruits are Lv 29-32 since 2026-12-25 (the quest's board says 32 and the cap with two badges is 35); the party is a
+# two-badge party near that cap (it was four at Lv 23 against the old Lv 19-21 teams)
+$player.party = [mk(:MACHOKE, 33, [:KARATECHOP, :LOWSWEEP, :ROCKTOMB, :KNOCKOFF]),
+                 mk(:WARTORTLE, 33, [:WATERPULSE, :BITE, :RAPIDSPIN, :AQUATAIL]),
+                 mk(:GRAVELER, 33, [:ROCKTOMB, :BULLDOZE, :ROCKBLAST, :MAGNITUDE]),
+                 mk(:PIDGEOTTO, 33, [:WINGATTACK, :QUICKATTACK, :SANDATTACK, :GUST])]
 money0 = $player.money
 check("AS_LITTLE_CRUCIBLE available with 2 badges", tr.state(:AS_LITTLE_CRUCIBLE) == :available, tr.state(:AS_LITTLE_CRUCIBLE))
 srand(4242)

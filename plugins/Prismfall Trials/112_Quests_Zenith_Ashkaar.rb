@@ -123,7 +123,7 @@ tr.quest(:ZE_FIELD_SURVEY, {
 
 tr.quest(:ZE_LATTICE_HUM, {
   :trial => :ZENITH, :title => "The Lattice Hums Wrong", :giver => "Grant Kiosk P-3NNY/2", :map => 160,
-  :where => "the tidal Lattice station, Ebbmouth", :rank => 1, :points => 3, :rec_level => 31, :chapter => 4,
+  :where => "the tidal Lattice station, Ebbmouth", :rank => 1, :points => 3, :rec_level => 37, :chapter => 4,
   :unlock => "badges >= 2 && var(102) >= 4", :board => true, :tags => [:data, :mystery, :politics],
   :summary => "CALL FOR PROPOSALS #0003: ACOUSTIC SURVEY OF THE EBBMOUTH TIDAL LATTICE DURING 'STUTTER EVENTS'. RECORDER PROVIDED.",
   :steps => { :ask => "Record the Lattice's hum at the three mill-wheels on the Ebb (the upper wheel, the Guild wheel, the Mill Quay wheel).",

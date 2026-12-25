@@ -75,7 +75,7 @@ events:
   pages:
   - trigger: action
     move: fixed
-    commands: [Mist rises off the Leach Gorge far below. Heavy iron rail-ties groan beneath the wind — the exact spot where Reid meets Ilana at night.]
+    commands: [Mist rises off the Leach Gorge far below. Heavy iron rail-ties groan beneath the wind.]
     through: true
 - type: event
   name: Ironway Quarry Signal Box

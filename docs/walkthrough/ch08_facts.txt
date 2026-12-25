@@ -1,0 +1,432 @@
+# CHAPTER 8: Reid's Bridge  | badges held 7, level cap 55
+GYM 8: {:index=>8, :type=>:FIGHTING, :city=>"Ironreach", :warden=>"Kaito Ren", :trainer_name=>"Kaito", :trainer_type=>:LEADER_KAITO, :field=>:COLOSSEUM, :cap=>55, :version=>0, :double=>false}
+CHOICE KEY ch8_reids_bridge: [:turn_in, :cover, :let_cross] Ch8: Reid's bridge at night
+
+## AS WALKED
+
+== 240 Cindervault - Forge Terraces (from 660 (59,35) to (21,5))
+OBJECTIVE: Ironreach: Take the Ashmarch and the Ironway west from Cindervault and cross the Ore-Bridge. Go on by Candle Down, Wallshadow Row and the Long Drop to Ironreach, where Kaito is facing Commander Hollis.
+
+== 660 The Ashmarch (from 240 (1,23) to (118,36))
+  Hiker Tuff: Ash to the ankles and the Cinderhorn smoking overhead! Nothing beats a hike down the Ashmarch — fight me!
+  BATTLE HIKER/Tuff/0
+  Camper Embry: Watch your boots in that soot-grass! My Fire-types love training right beside the mile-forts!
+  BATTLE CAMPER/Embry/0
+  Bird Keeper Vesna: My flock rides the hot thermals off the basalt ridges — let's see if you can keep pace!
+  BATTLE BIRDKEEPER/Vesna/0
+
+== 661 The Ironway (from 660 (0,37) to (77,30))
+  Crush Girl Kerra: On my way west down the Long Drop to Ironreach's Iron Pit! Warm up my fists before I hit the ring!
+  BATTLE CRUSHGIRL/Kerra/0
+  * road room R6 The Signal Gates: at its start 17,37, playing the proof's route
+  * gym R6: 18 keys, map=661 pos=12,32
+  * road room R6 The Signal Gates solved: map=661 pos=12,32
+
+== 635 The Ironway Ore-Bridge (from 661 (0,30) to (46,15))
+
+== 602 Candle Down (from 635 (0,17) to (108,30))
+  Gentleman Aldous: The Meridian stagecoach is forty minutes overdue — care for a brisk battle to pass the wait?
+  BATTLE GENTLEMAN/Aldous/0
+
+== 594 Wallshadow Row (from 602 (0,53) to (147,22))
+  BATTLE wild DEERLING
+
+== 672 The Long Drop (from 594 (121,71) to (32,4))
+  Cue Ball Dregs: Think you're tough enough for Ironreach's Iron Pit? Let's test your footing on the Long Drop first!
+  BATTLE CUEBALL/Dregs/0
+  Gambler Marlow: I've got twenty-to-one odds on myself against any kid coming down from Topside! Care to take the action?
+  BATTLE GAMBLER/Marlow/0
+
+== 260 Ironreach (from 672 (33,129) to (20,7))
+  Commander Hollis: Warden Kaito. Under Crownhaven's Emergency Charter, the Directorate is inspecting every deep-shaft Plate.
+  Commander Hollis: Your signature on this transfer ledger saves everyone ink, delay, and unnecessary friction.
+  Kaito: My miners cut these shafts by lantern-light, Commander. Three generations of Ironreach bone in this rock.
+  Kaito: No outside boots ride my cage down to the Fist Plate without my seal—and my hand isn't signing.
+  Commander Hollis: A stirring speech, Warden. Unfortunately, your seal answers to the Festival Council, not sentiment.
+  Commander Hollis: You have forty-eight hours to reconsider before my engineers bring their own keys.
+  Commander Hollis: Ah—<you>. Clean footwork in Lumen. Keep your paperwork current; the Mandate moves quickly.
+  Kaito: Polite soldiers are the most dangerous kind, <you>. They never raise their voice while they bolt the gate.
+  Kaito: When paper doesn't open a shaft, folks like Hollis send someone quieter after sundown.
+  Kaito: Come down into the Iron Pit. Let's see if your stance holds firmer than Hollis's charter!
+OBJECTIVE: Gym 8: The Iron Pit: Challenge Warden Kaito inside Ironreach Gym for your eighth badge.
+
+== 270 Ironreach Gym - Entrance (from 260 (21,35) to (10,15))
+
+== 271 Ironreach Gym - Puzzle Room 1 (from 270 (10,4) to (14,22))
+  Crush Girl Mika: Footwork check before you hit Kaito's sand! Let's see if you can keep your balance!
+  BATTLE CRUSHGIRL/Mika/0
+  Crush Girl Mika: You stepped where I stepped — then right past me! Go ring that West Bell!
+  Black Belt Hideo: Heading into the Rope-Line ring? Prove your footing against my Hitmonlee first!
+  BATTLE BLACKBELT/Hideo/0
+
+== 270 Ironreach Gym - Entrance (from 271 (15,24) to (10,5))
+
+== 271 Ironreach Gym - Puzzle Room 1 (from 270 (10,4) to (14,22))
+  CLANG! The West Pillar Bell rings out! The iron gate to the East Rope-Line ring slides open!
+  * gym 8 271 west (the pillar): 30 keys, map=271 pos=7,6
+  Kaito's voice echoes from the iron rafters: "Tagged! Stand up. Again."
+  DONG!! The East Rope-Line Bell echoes across the pit! The steel gate to Puzzle Room 2 unlocks!
+  * gym 8 271 east (the rope lines): 39 keys, map=271 pos=20,5
+
+== 272 Ironreach Gym - Puzzle Room 2 (from 271 (24,4) to (14,22))
+  Crush Girl Aiko: Strength and timing go hand-in-hand in Kaito's Pit! Let's see your form!
+  BATTLE CRUSHGIRL/Aiko/0
+  Jin: Two fighters, one ring! Rei: Show us if your team can keep up with a Crush Kin double bout!
+  BATTLE CRUSHKIN/Jin & Rei/0
+  Jin: Together! Rei: We lost together, yes. Go show Kaito you've got discipline!
+
+== 271 Ironreach Gym - Puzzle Room 1 (from 272 (15,24) to (24,6))
+
+== 272 Ironreach Gym - Puzzle Room 2 (from 271 (24,4) to (14,22))
+  DONG!! Both iron plates hold steady as the Central Ring Bell thunders! The steel gate to Puzzle Room 3 opens!
+  * gym 8 272 boulders and plates: 102 keys, map=272 pos=14,12
+
+== 273 Ironreach Gym - Puzzle Room 3 (from 272 (14,4) to (10,22))
+  Cue Ball Tetsu: Pit Brawler born and bred! You don't step into Kaito's final Gauntlet without getting past me!
+  BATTLE CUEBALL/Tetsu/0
+
+== 272 Ironreach Gym - Puzzle Room 2 (from 273 (11,24) to (14,6))
+
+== 273 Ironreach Gym - Puzzle Room 3 (from 272 (14,4) to (10,22))
+  CLANG-THOOM!! Both Gauntlet iron plates hold firm — the steel Arena Gate to Warden Kaito's Pit slides open clear ahead!
+  * gym 8 273 the gauntlet: 40 keys, map=273 pos=9,7
+
+== 274 Ironreach Gym - Warden Arena (from 273 (10,4) to (10,15))
+  * GYM 8: puzzle rooms walked, door to arena
+  Kaito: Ironreach's pit is where I brought my real squad nine years ago.
+  Kaito: Stand up. Again. Show me what seven badges made of you. Ready?
+  BATTLE LEADER_KAITO/Kaito/0
+  Kaito: Solid center, clean footwork. Badge Eight is yours—halfway across Velmora!
+  The level cap is now Lv. 59.
+OBJECTIVE: The Ore-Bridge: Go back by the Long Drop, Wallshadow Row and Candle Down to the Ironway Ore-Bridge before dark. Someone pulled the deep-rail codes!
+  You obtained TM31 Brick Break!
+  Kaito: Brick Break. It goes through walls.
+  Kaito: You've come a long way since Ferrow's Landing, kid.
+  Kaito: A fist is a promise.
+  Kaito: Don't make one you won't keep.
+  Kaito: You didn't budge an inch when my team leaned in. That's the kind of root a miner respects.
+  Kaito: Wait—my quarry foreman just flagged the Ore-Bridge signal box. Someone pulled the deep-rail codes after dark.
+  Kaito: Run west down the Ironway to the Ore-Bridge! If Hollis's people get those codes, the Fist Plate is exposed!
+  * Gym 8 won: map=274 pos=10,6 ACT=2 CH=8 RB1=9 RB2=5 RB3=4 RB4=4 AUD=0 S195=1 S101-115=001000000000000 badges=8 frames=21 t=1942
+
+== 270 Ironreach Gym - Entrance (from 274 (16,13) to (10,14))
+
+== 260 Ironreach (from 270 (10,16) to (21,35))
+  * Gym 8 (RB Kaito): map=260 pos=21,35 ACT=2 CH=8 RB5-12=4,4,2,2,0,0,0,0 badges=8 party=1 t=1947 HM04=0 HM03=0 HM02=0
+
+== 270 Ironreach Gym - Entrance (from 260 (21,35) to (10,15))
+  Odessa: There you are. Eight badges, says the board.
+  Odessa: Fly's allowed at eight, and I don't trust the post to deliver it.
+  You obtained HM02 Fly!
+  Odessa: That HM02 is a Gale Post licence too. With eight badges on your coat, the Sky-Couriers' Corviknight picks you up straight from your Town Map, free of charge.
+  Odessa: Courier's privilege. I deliver. In person, when I like the address.
+  Odessa: Come to Skyreach sometime.
+  Odessa: We've got a gym, and a storm, and the best dead-letter office in the realm.
+  Odessa: Don't tell anyone I said "best". It's a sad sort of best.
+
+== 260 Ironreach (from 270 (11,16) to (21,35))
+
+== 672 The Long Drop (from 260 (21,6) to (32,126))
+
+== 594 Wallshadow Row (from 672 (33,0) to (122,69))
+  BATTLE wild CHATOT
+
+== 602 Candle Down (from 594 (149,24) to (2,55))
+
+== 635 The Ironway Ore-Bridge (from 602 (109,29) to (1,15))
+  Reid: <you>?! Wait—stop! Take your hand off your belt—it's not what it looks like!
+  Ilana: Lower your voice, Reid. Rain carries sound straight up to the treeline.
+  Ilana: Good evening, <you>. Let's see whether you care more about Warden rules or Lumen's grid.
+  Reid: Listen to me! Lumen's south wards are STILL on dying cells—Mina's block went dark twice this week!
+  Reid: There was a barge went down to Mirefen for the salts. It came back empty. You were THERE, <you>. You were standing on the dock.
+  Reid: I went down that hatch in Lumen on my own and lost six to nothing. You held the square. Mina still tells people about you.
+  Reid: Ilana swore the Fist Plate's charge stabilizes the whole south grid by sunrise—nobody in Ironreach gets hurt!
+  Ilana: Precisely. One brass cipher, zero casualties, and warm lamps on your friend's street.
+  Reid: And I can't keep trailing two towns behind you like a shadow, <you>! Just once, let me fix something!
+  Reid: Please... don't look at me like a stranger. Tell me what you're going to do.
+  CHOICE ["Turn Reid in — stop the handoff", "Cover for Reid — tell him to vanish", "Let Reid cross to Ilana", "Vault the broken iron truss to snatch the cipher yourself"] -> picked "Turn Reid in — stop the handoff"
+  Reid: ...You're really flagging Kaito's lanterns? On ME?
+  Reid: Yeah. Should've known. Golden rookie never bends—not even for the guy off Ferrow's ferry!
+  Reid: Fine. Keep your precious rail key. Keep your clean hands and your eight shiny badges.
+  Ilana: Pity. Miners' lanterns on the east span—we're out of time. Keep the codes, Warden's pet.
+  Ilana: Remember this rain the next time Lumen's south clinics go dark.
+  Tessa: ...I heard every word from the treeline, <you>. That must have felt like swallowing glass.
+  Tessa: You kept Ironreach's Fist Plate out of Orin's hands—and you didn't lie to save a friend's pride.
+  Tessa: I respect what that cost you tonight. Come on—Verdance is north, and the Mandate's already moving.
+
+## AREAS (first visited this chapter)
+### 661 The Ironway
+WILD
+  Land: Baltoy 50-54 (13%), Sandshrew 50-54 (13%), Drifloon 50-54 (12%), Flaaffy 50-54 (12%), Golett 50-54 (12%), Flamigo 50-54 (8%), Salandit 50-54 (8%), Cyclizar 50-54 (6%), Sawk 50-54 (6%), Throh 50-54 (6%), Druddigon 51-54 (4%)
+  after Badge 8: Land: Teddiursa 53-56, Primeape 53-56, Pancham 53-56, Noibat 53-56
+  after Badge 12: Land: Mienfoo 68-71, Gligar 68-71, Scraggy 68-71, Torkoal 68-71
+TRAINERS
+  (67,31) Hiker Bruna Trainer(4): Hiker Bruna {HC}: Anorith 49, Lileep 50, Bastiodon 51
+  (44,31) Engineer Jory Trainer(4): Engineer Jory {HC}: Klink 48, Ferroseed 49, Pincurchin 50, Togedemaru 51
+  (20,40) Crush Girl Kerra Trainer(4): Crush Girl Kerra {HC}: Scraggy 49, Sawk 50, Throh 51
+ITEMS: Protective Pads (12,13); Hyper Potion (55,13)
+HIDDEN: Nugget (48,34)
+GIVEN: Closed Spur Brake Lever (Secret): Metal Coat; Closed Spur Brake Lever (Secret): Iron Ball
+POKEMON: EW Ironway Signalman (60,42): trade Applin Lv 49 for your Capsakid (Ch8+) [EW_C08_TRADE_4]
+DOORS: The Ashmarch [660] (79,28); The Ironway Ore-Bridge [635] (0,28)
+PUZZLE BOXES: c08_dia_2
+
+### 635 The Ironway Ore-Bridge
+ITEMS: Iron Ball (45,11)
+GIVEN: RB Quarry Signal Box: Metal Coat (Ch8+); RB Quarry Signal Box: TM73 (Ch8+)
+POKEMON: RB Inkay (20,15): battle Inkay Lv 50 (Ch8+) [RB_OREBRIDGE_INKAY]; EW static BELLOSSOM (40,15): battle Bellossom Lv 49 (Ch8+) [EW_C08_STATIC_3]
+DOORS: Candle Down [602] (0,13); The Ironway [661] (47,13)
+QUEST (13,16) ER Ore-Bridge Engineer (Ch8+): "A Living Furnace" [ER_C08_4] ch8, badges >= 7 | Show the engineer a Turtonator. | Show the engineer a Turtonator. | reward: $1350, Exp. Candy M x3 +1 ELOWEN
+
+### 594 Wallshadow Row
+WILD
+  Land: Deerling 33-35 (27%), Chatot 33-35 (22%), Stoutland 33-35 (21%), Sealeo 33-35 (10%), Skiddo 33-35 (10%), Tauros 33-35 (10%)
+  LandNight: Sealeo 33-35 (22%), Tauros 33-35 (22%), Skiddo 33-35 (21%), Deerling 33-35 (15%), Chatot 33-35 (10%), Stoutland 33-35 (10%)
+TRAINERS
+  (64,32) Trainer(4): Aroma Lady Linnet {HC}: Grookey 30, Sprigatito 31, Chespin 32, Rowlet 34
+  (51,46) Trainer(4): Youngster Hodge {HC}: Rattata 32, Nidorino 33, Zigzagoon (Galarian) 34, Linoone 36
+  (31,46) Trainer(4): Lass Marigold {HC}: Ralts 32, Nidorina 33, Yungoos 35
+  (88,37) Trainer(4): Tamer Hob {HC}: Poochyena 32, Purrloin 35, Raticate 36
+  (129,44) Trainer(4): Twins Meg & Peg {HC}: Pidgey 34, Hoothoot 36
+ITEMS: Super Potion (22,65); Great Ball (76,70); Miracle Seed (117,19); Revive (76,18)
+DOORS: The Arc-Lamp Mile [593] (149,38)
+
+### 672 The Long Drop
+TRAINERS
+  (19,39) Burglar Latch Trainer(4): Burglar Latch {HC}: Varoom 49, Tinkatuff 50, Drapion 51
+  (45,58) Cue Ball Dregs Trainer(4): Cue Ball Dregs {HC}: Meditite 49, Scraggy 50, Toxicroak 51
+  (31,98) Gambler Marlow Trainer(4): Gambler Marlow {HC}: Loudred 49, Absol 50, Krookodile 51
+ITEMS: Iron Ball (15,96); Max Potion (49,96); Ultra Ball (47,37)
+HIDDEN: Nugget (32,114)
+GIVEN: Iron-Handprint Side Adit Secret: Black Belt; Iron-Handprint Side Adit Secret: Metal Coat
+DOORS: Wallshadow Row [594] (30,0); Ironreach [260] (30,129)
+
+### 260 Ironreach
+ITEMS: Protein (11,32); Ultra Ball (40,22)
+POKEMON: RB Lamp Lineman (14,27): gift Dedenne Lv 49 (Ch8+) [RB_IRONREACH_DEDENNE]
+  EW Ironreach Miner (25,23): gift Wimpod Lv 49 (Ch8+) [EW_C08_GIFT_2]
+  EW Ironreach Gardener (29,24): gift Bellsprout Lv 49 (Ch8+) [EW_C08_GIFT_3]
+  EW Ironreach Peddler (32,8): trade Ekans Lv 49 for your Carnivine (Ch8+) [EW_C08_TRADE_1]
+DOORS: Ironreach Pokémon Center [261] (8,13); The Iron Pit [263] (32,11); Ironreach Mart [262] (4,23)
+PUZZLE BOXES: c08_tog_1
+QUEST (21,19) Quest: Lamplighter Kids: "Lamplighter Kids" [NA_LAMPLIGHTER_KIDS] ch9, badges >= 7, rank 2 | Three lamp-runner children went into the old sumps after a rumour of treasure. Their lamps are running out. | Find the three lamp-runners in the flooded shafts. > Lead them out before the last lamp dies. | reward: Exp. Candy M x3 +3 NADIR
+QUEST (23,19) Quest: The Heavy Latch: "The Heavy Latch" [CB_KAITO_2] ch9, badges >= 6, rank 3 | Spar with Kaito and Riolu in Ironreach as an iron mine gate clangs shut — awakening Kaito's Marrowgate memory. | Hold a twilight spar beside Kaito in Ironreach. | reward: Expert Belt +3 ASHKAAR
+(4 more page(s) open in later chapters)
+
+### 270 Ironreach Gym - Entrance
+TRAINERS
+  (10,7) Trainer(3): Black Belt Goro {HC}: Scrafty 50, Pawmot 51, Pangoro 52
+ITEMS: Hyper Potion (4,6)
+GIVEN: RB Odessa (HM02 Fly): HM02 (Ch8+)
+DOORS: Ironreach [260] (9,16); Ironreach Gym - Puzzle Room 1 [271] (10,4)
+
+### 271 Ironreach Gym - Puzzle Room 1
+TRAINERS
+  (8,22) Trainer(3): Crush Girl Mika {HC}: Hakamo-o 50, Hitmontop 51, Grapploct 52
+  (18,21) Trainer(3): Black Belt Hideo {HC}: Hitmonlee 50, Passimian 51, Bewear 52
+ITEMS: Full Heal (3,5)
+DOORS: Ironreach Gym - Entrance [270] (13,24); Ironreach Gym - Puzzle Room 2 [272] (24,4)
+
+### 272 Ironreach Gym - Puzzle Room 2
+TRAINERS
+  (5,21) Trainer(3): Crush Girl Aiko {HC}: Morgrem 50, Hitmonchan 51, Pangoro 52
+  (22,21) Trainer(3): Crush Kin Jin & Rei {HC}: Hariyama 50, Crabominable 51, Pawmot 52
+DOORS: Ironreach Gym - Puzzle Room 1 [271] (13,24); Ironreach Gym - Puzzle Room 3 [273] (14,4)
+
+### 273 Ironreach Gym - Puzzle Room 3
+TRAINERS
+  (15,22) Trainer(3): Cue Ball Tetsu {HC}: Morgrem 50, Medicham 51, Hitmontop 52
+GIVEN: Marrowgate Mastery Coffer: Telluric Seed x2; Marrowgate Mastery Coffer: Black Belt; Marrowgate Mastery Coffer: Expert Belt
+DOORS: Ironreach Gym - Puzzle Room 2 [272] (9,24); Ironreach Gym - Warden Arena [274] (10,4)
+
+### 274 Ironreach Gym - Warden Arena
+TRAINERS
+  (10,5) RB Kaito: Pit Champion Kaito {HC}: Mienshao 53 [@Focus Sash; Regenerator; Fake Out/Close Combat/U-turn/Knock Off] | Hitmontop 53 [@Sitrus Berry; Intimidate; Fake Out/Close Combat/Rapid Spin/Bullet Punch] | Hawlucha 54 [@Synthetic Seed; Unburden; Acrobatics/High Jump Kick/Swords Dance/Throat Chop] | Conkeldurr 54 [@Assault Vest; Iron Fist; Drain Punch/Mach Punch/Knock Off/Rock Slide] | Sawk 55 [@Coba Berry; Sturdy; Close Combat/Knock Off/Earthquake/Ice Punch] | Lucario 56 [@Roseli Berry; Inner Focus; Close Combat/Meteor Mash/Bullet Punch/Swords Dance]
+GIVEN: RB Kaito: TM31
+DOORS: Ironreach Gym - Puzzle Room 3 [273] (9,16); Ironreach Gym - Entrance [270] (16,13)
+
+## SEEN AGAIN: 240 Cindervault - Forge Terraces, 660 The Ashmarch, 602 Candle Down
+
+## OFF THE ROAD (this chapter's other maps)
+### 261 Ironreach Pokémon Center
+DOORS: Ironreach [260] (11,17)
+
+### 262 Ironreach Mart
+SHOPS: Mart Clerk: Poké Ball, Great Ball, Ultra Ball, Dusk Ball, Timer Ball, Super Potion, Hyper Potion, Max Potion, Full Heal, Revive, Escape Rope, Super Repel
+DOORS: Ironreach [260] (5,9)
+
+### 263 The Iron Pit
+TRAINERS
+  (35,21) Garret (Ch8+): Gym Leader Garret (v2) {HC}: Hariyama 96 [@Flame Orb; Guts; Close Combat/Knock Off/Bullet Punch/Heavy Slam] | Scrafty 97 [@Leftovers; Intimidate; Drain Punch/Knock Off/Bulk Up/Fake Out] | Breloom 98 [@Life Orb; Technician; Mach Punch/Bullet Seed/Rock Tomb/Spore] | Pangoro 98 [@Assault Vest; Iron Fist; Drain Punch/Knock Off/Ice Punch/Bullet Punch] | Sirfetch'd 99 [@Leek; Steadfast; Meteor Assault/Close Combat/Brave Bird/Knock Off] | Lucario 100 [@Lucarionite; Justified; Swords Dance/Close Combat/Meteor Mash/Extreme Speed]
+  (35,21) Garret (Ch8+): Gym Leader Garret (v1) {HC}: Hariyama 50 [@Flame Orb; Guts; Close Combat/Knock Off/Bullet Punch/Heavy Slam] | Scrafty 51 [@Leftovers; Intimidate; Drain Punch/Knock Off/Bulk Up/Fake Out] | Breloom 52 [@Life Orb; Technician; Mach Punch/Bullet Seed/Rock Tomb/Spore] | Pangoro 52 [@Assault Vest; Iron Fist; Drain Punch/Knock Off/Ice Punch/Bullet Punch] | Sirfetch'd 53 [@Leek; Steadfast; Meteor Assault/Close Combat/Brave Bird/Knock Off] | Lucario 54 [@Life Orb; Justified; Swords Dance/Close Combat/Meteor Mash/Extreme Speed]
+ITEMS: Muscle Band (4,11); Max Potion (36,14)
+GIVEN: Garret: Black Belt (Ch8+); Garret: Expert Belt (Ch8+)
+STONES: Medichamite (35,11) Meditation Shelf Plinth
+DOORS: Ironreach [260] (19,32)
+QUEST (19,16) Quest: Pit Ringer: "Pit Ringer" [NA_PIT_RINGER] ch9, badges >= 7, rank 2 | An unlicensed pit in the old mine shafts: six bouts, the first five back to back, and the house brings a brass formation for the last one. | Win the Iron Pit gauntlet on the Colosseum floor. > The final bout: the Brass Formation. | reward: Falinks Lv 38 +4 NADIR
+
+### 662 The Cinderglass Barrens
+WILD
+  Land: Numel 49-53 (16%), Carkol 49-53 (10%), Vibrava 49-54 (8%), Salandit 49-53 (7%), Camerupt 49-54 (6%), Centiskorch 49-53 (6%), Coalossal 49-53 (6%), Druddigon 50-54 (6%), Golett 49-53 (6%), Heatmor 49-53 (6%), Magcargo 51-54 (6%), Sandaconda 49-54 (6%), Sizzlipede 49-53 (6%), Turtonator 49-54 (5%)
+  after Badge 8: Land: Krokorok 53-56
+  after Badge 12: Land: Torkoal 68-71, Hippopotas 68-71, Naclstack 68-71
+  after Badge 16: Land: Larvesta 82-85
+TRAINERS
+  (63,30) Ruin Maniac Varrick Trainer(4): Ruin Maniac Varrick {HC}: Solrock 49, Garganacl 50, Hippowdon 51
+  (68,54) Biker Slag Trainer(4): Biker Slag {HC}: Krokorok 49, Clodsire 50, Nidoking 51
+  (96,44) Poké Maniac Gideon Trainer(4): Poké Maniac Gideon {HC}: Axew 48, Vibrava (Velmoran) 49, Tyrunt 50, Dipplin 51
+ITEMS: Fire Stone (22,65); Ground Gem (104,65); Ember Shell (53,32); Dusk Ball (112,26)
+HIDDEN: Stardust (74,38)
+GIVEN: Obsidian Lava Tube Cache: Heat Rock; Obsidian Lava Tube Cache: Charcoal
+POKEMON: EW Barrens Prospector (26,48): trade Klawf Lv 49 for your Sawk (Ch8+) [EW_C08_TRADE_3]
+DOORS: The Ashmarch [660] (63,89); Glasswake [670] (63,0); The Petrified Ashwood [663] (129,42)
+QUEST (57,72) ER Barrens Prospector (Ch8+): "Testing the Ore" [ER_C08_2] ch8, badges >= 7 | Show the prospector a Steel-type Pokémon. | Show the prospector a Steel-type Pokémon. | reward: $1350, Exp. Candy M x3 +1 OSSARIA
+
+### 663 The Petrified Ashwood
+WILD
+  Land: Camerupt 50-54 (11%), Heatmor 50-54 (11%), Numel 50-54 (11%), Turtonator 50-54 (11%), Magcargo 50-54 (10%), Carkol 50-54 (8%), Sizzlipede 50-54 (8%), Golett 50-54 (6%), Salandit 50-54 (6%), Sudowoodo 50-54 (6%), Centiskorch 50-54 (4%), Coalossal 50-54 (4%), Druddigon 51-54 (4%)
+  after Badge 8: Land: Onix 53-56, Rhyhorn 53-56, Durant 53-56
+  after Badge 12: Land: Torkoal 68-71, Charcadet 68-71, Fletchinder 68-71, Growlithe 68-71
+TRAINERS
+  (22,28) Pokémon Ranger Alaric Trainer(4): Pokémon Ranger Alaric {HC}: Lunatone 49, Cradily 51, Kabutops 51
+  (43,36) Hiker Petros Trainer(4): Hiker Petros {HC}: Rhyhorn 48, Amaura 49, Carracosta 50, Omastar 51
+  (55,29) Psychic Sybil Trainer(4): Psychic Sybil {HC}: Duosion 48, Hattrem 49, Gothorita 50, Chimecho 51
+ITEMS: Rock Gem (29,13); Revive (32,41); Ultra Ball (65,20)
+HIDDEN: Rare Bone (53,35)
+GIVEN: Living-Heart Stone Tree Secret: Hard Stone; Living-Heart Stone Tree Secret: Fire Stone
+POKEMON: EW Ashwood Hermit (34,33): trade Golett Lv 49 for your Druddigon (Ch8+) [EW_C08_TRADE_2]
+STATIC: Petrified Sudowoodo (62,26): Sudowoodo Lv 53
+DOORS: The Cinderglass Barrens [662] (0,26)
+PUZZLE BOXES: c08_lev_7
+QUEST (11,17) ER Ashwood Hermit (Ch8+): "The Lost Locket" [ER_C08_1] ch8, badges >= 7 | Find the hermit's locket in the Cinderhorn Caldera. | Find the hermit's locket in the Cinderhorn Caldera. > Bring it back to Ashwood Hermit. | reward: $1350, Exp. Candy M x3 +1 OSSARIA
+
+### 664 The Cinderhorn 1F
+WILD
+  Cave: Slugma 49-53 (15%), Carkol 49-53 (10%), Numel 49-53 (10%), Camerupt 49-53 (9%), Centiskorch 49-53 (8%), Coalossal 49-53 (8%), Druddigon 49-53 (8%), Geodude 49-53 (8%), Heatmor 49-53 (8%), Magby 49-53 (8%), Magcargo 49-53 (8%)
+  after Badge 8: Cave: Lairon 53-56, Durant 53-56
+  after Badge 12: Cave: Torkoal 68-71, Golbat 68-71, Charcadet 68-71
+  after Badge 16: Cave: Larvesta 82-85
+TRAINERS
+  (12,41) Black Belt Ragnar Trainer(4): Black Belt Ragnar {HC}: Emboar 50, Blaziken 51, Infernape 52
+  (42,41) Hiker Magda Trainer(4): Hiker Magda {HC}: Lairon 50, Magcargo 51, Golem 52
+ITEMS: Fire Stone (47,11); Hyper Potion (7,29)
+HIDDEN: Magmarizer (15,12)
+GIVEN: Boss Druddigon (AS_DRUDDIGON): Dragon Fang
+STATIC: Boss Druddigon (AS_DRUDDIGON) (10,27): Druddigon Lv 52
+DOORS: The Ashmarch [660] (26,48); The Cinderhorn 2F [665] (26,6)
+PUZZLE BOXES: c08_swa_6
+QUEST (27,24) Quest: The Lava-Tube Terror: "The Lava-Tube Terror" [AS_DRUDDIGON] ch8, badges >= 6, rank 2 | A Druddigon has made the Cinderhorn lava tubes its own. Three smiths' Pokemon came back scorched. The Legion wants it beaten, not killed. | Track the Druddigon through the lava tubes (follow the scorched claw marks). > Fight it in its den. | reward: Druddigon Lv 37 +4 ASHKAAR
+
+### 665 The Cinderhorn 2F
+WILD
+  Cave: Magcargo 51-54 (10%), Coalossal 51-54 (9%), Camerupt 51-54 (8%), Carkol 51-54 (8%), Centiskorch 51-54 (8%), Graveler 51-54 (8%), Heatmor 51-54 (8%), Magmar 51-54 (8%), Magby 51-54 (7%), Numel 51-54 (7%), Slugma 51-54 (7%), Druddigon 51-54 (6%), Turtonator 51-54 (6%)
+  after Badge 8: Cave: Lairon 53-56, Durant 53-56
+  after Badge 12: Cave: Charcadet 68-71
+  after Badge 16: Cave: Larvesta 82-85
+TRAINERS
+  (27,22) Super Nerd Wendel Trainer(4): Super Nerd Wendel {HC}: Ponyta 50, Heatmor 51, Ceruledge 52
+ITEMS: Max Potion (47,43); Flame Orb (11,22)
+HIDDEN: Heat Rock (43,22)
+POKEMON: EW static BEWEAR (37,20): battle Bewear Lv 49 (Ch8+) [EW_C08_STATIC_1]
+DOORS: The Cinderhorn 1F [664] (26,46); The Cinderhorn Caldera [666] (26,6)
+
+### 666 The Cinderhorn Caldera
+WILD
+  Land: Camerupt 52-55 (10%), Centiskorch 52-55 (10%), Magcargo 52-55 (10%), Magmar 52-55 (10%), Salandit 52-55 (10%), Heatmor 52-55 (8%), Numel 52-55 (8%), Turtonator 52-55 (8%), Drampa 52-55 (7%), Sizzlipede 52-55 (7%), Carkol 52-55 (6%), Druddigon 52-55 (6%)
+  after Badge 8: Land: Houndoom 53-56, Lairon 53-56
+  after Badge 12: Land: Torkoal 68-71
+  after Badge 16: Land: Larvesta 82-85, Shelgon 82-85
+TRAINERS
+  (36,13) Cooltrainer Dorn Trainer(4): Cool Trainer Dorn {HC}: Salazzle 50, Simisear 51, Magmortar 52
+ITEMS: TM26 (16,25); Sunscale (16,23)
+HIDDEN: Full Restore (27,12)
+GIVEN: Heatran (Summit Caldera Static Lv 70): Heat Rock; Heatran (Summit Caldera Static Lv 70): Fire Stone
+STATIC: Heatran (Summit Caldera Static Lv 70) (27,17): Heatran Lv 70
+DOORS: The Cinderhorn 2F [665] (26,46)
+PUZZLE BOXES: c08_tog_8
+
+### 668 Emberfall
+WILD
+  Land: Camerupt 52-55 (12%), Druddigon 52-55 (12%), Numel 52-55 (12%), Carkol 52-55 (11%), Sizzlipede 52-55 (11%), Heatmor 52-55 (8%), Magmar 52-55 (8%), Oricorio 52-55 (8%), Salandit 52-55 (8%), Turtonator 52-55 (6%), Drampa 52-55 (4%)
+  after Badge 8: Land: Marowak (Alolan) 53-56, Houndoom 53-56
+  after Badge 12: Land: Lampent 68-71, Vulpix (Alolan) 68-71, Torkoal 68-71
+  after Badge 16: Land: Darumaka (Galarian) 82-85, Larvesta 82-85
+TRAINERS
+  (22,28) Channeler Isaura Trainer(4): Channeler Isaura {HC}: Dreepy 50, Darumaka (Galarian) 50, Lampent 51, Turtonator 52
+ITEMS: Fire Stone (34,10); Dusk Stone (13,10)
+HIDDEN: Flame Orb (54,10)
+GIVEN: Emberfall Cold-Fire Shrine: Never-Melt Ice; Emberfall Cold-Fire Shrine: Charcoal
+POKEMON: EW static CAMERUPT (27,50): battle Camerupt Lv 49 (Ch8+) [EW_C08_STATIC_5]
+DOORS: The Ashmarch [660] (0,26)
+PUZZLE BOXES: c08_rid_4
+
+### 670 Glasswake
+ITEMS: Sun Stone (69,41); Fire Gem (14,46)
+HIDDEN: Star Piece (56,39)
+GIVEN: Glassblower Apprentice: Wide Lens
+POKEMON: EW Glasswake Glassblower (23,22): gift Whismur Lv 49 (Ch8+) [EW_C08_GIFT_1]
+  EW Glasswake Orphan-Keeper (18,6): gift Cubone Lv 49 (Ch8+) [EW_C08_GIFT_4]
+  EW Glasswake Quarryman (73,14): gift Geodude Lv 49 (Ch8+) [EW_C08_GIFT_5]
+DOORS: Glasswake Pokémon Center [671] (22,15); The Wyrmtongue [673] (75,26)
+PUZZLE BOXES: c08_dia_9
+
+### 671 Glasswake Pokémon Center
+DOORS: Glasswake [670] (9,15)
+
+### 673 The Wyrmtongue
+WILD
+  Land: Numel 51-53 (20%), Rufflet 51-53 (20%), Magmar 51-53 (15%), Slugma 51-53 (15%), Coalossal 51-53 (10%), Salandit 51-53 (10%), Turtonator 51-53 (10%)
+  LandNight: Salandit 51-53 (20%), Turtonator 51-53 (20%), Coalossal 51-53 (15%), Magmar 51-53 (15%), Numel 51-53 (10%), Rufflet 51-53 (10%), Slugma 51-53 (10%)
+TRAINERS
+  (34,28) Sailor Marek Trainer(4): Sailor Marek {HC}: Kabuto 49, Omanyte 50, Wailmer 51
+  (52,35) Fisherman Ostap Trainer(4): Fisherman Ostap {HC}: Finizen 49, Wailmer 50, Swanna 51
+  (31,20) Cooltrainer Ilka Trainer(4): Cool Trainer Ilka {HC}: Goomy 49, Fraxure 50, Gabite 51
+ITEMS: Heat Rock (60,17); Ultra Ball (10,22)
+HIDDEN: Star Piece (56,39)
+GIVEN: Wyrmtongue Sea-Cave Lookout (Secret): Dragon Fang
+POKEMON: EW static MEDICHAM (64,16): battle Medicham Lv 49 (Ch8+) [EW_C08_STATIC_2]
+DOORS: Glasswake [670] (0,44)
+PUZZLE BOXES: c08_seq_3
+QUEST (31,26) ER Wyrmtongue Medic (Ch8+): "Dragon Burns" [ER_C08_3] ch8, badges >= 7 | Bring the medic 4 Hyper Potions. | Bring the medic 4 Hyper Potions. | reward: $1350, Exp. Candy M x3 +1 ASHKAAR
+
+### 667 Cinderhorn Slag Grotto
+WILD
+  Cave: Magcargo 51-54 (10%), Coalossal 51-54 (9%), Camerupt 51-54 (8%), Carkol 51-54 (8%), Centiskorch 51-54 (8%), Graveler 51-54 (8%), Heatmor 51-54 (8%), Magmar 51-54 (8%), Magby 51-54 (7%), Numel 51-54 (7%), Slugma 51-54 (7%), Druddigon 51-54 (6%), Turtonator 51-54 (6%)
+ITEMS: Exp. Candy M (13,6); PP Up (18,11); Dusk Stone (6,12)
+
+### 659 Cinderhorn Ember Den
+WILD
+  Cave: Slugma 49-53 (15%), Carkol 49-53 (10%), Numel 49-53 (10%), Camerupt 49-53 (9%), Centiskorch 49-53 (8%), Coalossal 49-53 (8%), Druddigon 49-53 (8%), Geodude 49-53 (8%), Heatmor 49-53 (8%), Magby 49-53 (8%), Magcargo 49-53 (8%)
+ITEMS: Exp. Candy M (10,6); PP Up (26,9); Metal Coat (14,8)
+
+### 657 Petrified Ashwood Sunken Cellar
+WILD
+  Cave: Camerupt 50-54 (11%), Heatmor 50-54 (11%), Numel 50-54 (11%), Turtonator 50-54 (11%), Magcargo 50-54 (10%), Carkol 50-54 (8%), Sizzlipede 50-54 (8%), Golett 50-54 (6%), Salandit 50-54 (6%), Sudowoodo 50-54 (6%), Centiskorch 50-54 (4%), Coalossal 50-54 (4%), Druddigon 51-54 (4%)
+ITEMS: Exp. Candy M (20,6); PP Up (18,10); Water Stone (13,13)
+
+### 656 Ironway Grotto
+WILD
+  Cave: Baltoy 50-54 (13%), Sandshrew 50-54 (13%), Drifloon 50-54 (12%), Flaaffy 50-54 (12%), Golett 50-54 (12%), Flamigo 50-54 (8%), Salandit 50-54 (8%), Cyclizar 50-54 (6%), Sawk 50-54 (6%), Throh 50-54 (6%), Druddigon 51-54 (4%)
+ITEMS: Exp. Candy M (8,11); PP Up (21,7); Silver Powder (13,10)
+
+### 669 Cinderhorn Caldera Brand Den
+WILD
+  Cave: Camerupt 52-55 (10%), Centiskorch 52-55 (10%), Magcargo 52-55 (10%), Magmar 52-55 (10%), Salandit 52-55 (10%), Heatmor 52-55 (8%), Numel 52-55 (8%), Turtonator 52-55 (8%), Drampa 52-55 (7%), Sizzlipede 52-55 (7%), Carkol 52-55 (6%), Druddigon 52-55 (6%)
+ITEMS: Exp. Candy M (5,13); PP Up (8,16); Leaf Stone (27,11)
+
+### 674 Cinderglass Barrens Dune Grotto
+WILD
+  Cave: Numel 49-53 (16%), Carkol 49-53 (10%), Vibrava 49-54 (8%), Salandit 49-53 (7%), Camerupt 49-54 (6%), Centiskorch 49-53 (6%), Coalossal 49-53 (6%), Druddigon 50-54 (6%), Golett 49-53 (6%), Heatmor 49-53 (6%), Magcargo 51-54 (6%), Sandaconda 49-54 (6%), Sizzlipede 49-53 (6%), Turtonator 49-54 (5%)
+ITEMS: Exp. Candy M (6,11); PP Up (27,10); Black Belt (9,14)
+STATIC: RB Kiln-Back Centiskorch (24,13): boss Kiln-Back Centiskorch Centiskorch Lv 55, 2 bar(s) [Flare Blitz/Leech Life/Power Whip/Coil]
+
+### 675 Ashmarch Brand Den
+WILD
+  Cave: Slugma 48-52 (12%), Numel 48-52 (10%), Salandit 48-52 (9%), Turtonator 48-52 (9%), Camerupt 48-52 (8%), Capsakid 48-52 (8%), Carkol 48-52 (8%), Druddigon 48-52 (8%), Magmar 48-52 (8%), Sizzlipede 48-52 (8%), Heatmor 48-52 (6%), Magby 48-52 (6%)
+ITEMS: Exp. Candy M (25,7); PP Up (26,12); Dawn Stone (29,16)
+
+### 676 Cinderhorn Brand Den
+WILD
+  Cave: Magcargo 51-54 (10%), Coalossal 51-54 (9%), Camerupt 51-54 (8%), Carkol 51-54 (8%), Centiskorch 51-54 (8%), Graveler 51-54 (8%), Heatmor 51-54 (8%), Magmar 51-54 (8%), Magby 51-54 (7%), Numel 51-54 (7%), Slugma 51-54 (7%), Druddigon 51-54 (6%), Turtonator 51-54 (6%)
+ITEMS: Exp. Candy M (5,11); PP Up (10,10); Scope Lens (15,11)
+

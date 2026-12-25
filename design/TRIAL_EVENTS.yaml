@@ -849,17 +849,17 @@ maps:
       near: between the Quiet Ward's beds
       sprite: Wenlow (apprentice, apron)
       trigger: action
-      cond:
-        switch: WENLOW_ALIVE
-      note: 'Bedside Manner (post-game, 18 badges; SPINE Rev 21 moved it from 8):
+      condition: '!switch(146)'
+      note: 'Alive unless the Sump Purge happened (S146; old story only). S179 WENLOW_ALIVE is retired: nothing ever set it.
+        Bedside Manner (post-game, 18 badges; SPINE Rev 21 moved it from 8):
         Audinite. If the story map has a Wenlow event, patch it instead.'
     - name: Corvin (Wenlow's gift)
       key: CORVIN_INFIRMARY
       near: at Wenlow's old desk
       sprite: Corvin Mott (plague-doctor half-mask)
       trigger: action
-      condition: badges >= 18 && !switch(179) && !quest_done(:NA_BEDSIDE_MANNER)
-      note: 'Only after the Sump Purge (S179 WENLOW_ALIVE off): Corvin hands over
+      condition: badges >= 18 && switch(146) && !quest_done(:NA_BEDSIDE_MANNER)
+      note: 'Only after the Sump Purge (S146 on; old story): Corvin hands over
         Wenlow''s gift.'
     - name: Ward bed 1
       key: WARD_BED

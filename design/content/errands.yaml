@@ -11,7 +11,7 @@ errands:
   - 32
   - 8
   giver_spec: 146_saltmere_harbour.yaml
-  species: SHINX
+  species: VOLBEAT
   trial: ELOWEN
   reward:
     money: 300
@@ -21,13 +21,13 @@ errands:
   giver: Harbour Kid
   sprite: trainer_YOUNGSTER
   title: Sparks on the Breakwater
-  summary: Show the harbour kid a Shinx.
+  summary: Show the harbour kid a Volbeat.
   offer:
-  - Grandad swears Shinx light up like harbour lanterns whenever they're proud of themselves, only I've never seen one up close.
-  - If you catch a Shinx, would you bring it down to the breakwater so I can see?
-  waiting: Still hunting that Shinx? Grandad says they prowled the coastal grass past Saltmere.
-  done: WHOA—its fur really does spark blue! Grandad wasn't spinning tall tales! Here, take my saved allowance!
-  after: Sketched your Shinx forty times already. Mum pinned the sparkliest one straight over the hearth!
+  - Grandad swears Volbeat light up like harbour lanterns whenever they're proud of themselves, only I've never seen one up close.
+  - If you catch a Volbeat, would you bring it down to the breakwater so I can see?
+  waiting: Still hunting that Volbeat? Grandad says they come out over Lacecliff Walk once it's dark.
+  done: WHOA—its tail really does glow! Grandad wasn't spinning tall tales! Here, take my saved allowance!
+  after: Sketched your Volbeat forty times already. Mum pinned the sparkliest one straight over the hearth!
   accept: Brilliant! I'll keep my sketchpad dry right here by the pilings!
   decline: Aw, fair enough—I'll just keep squinting at the tall grass from here.
 - id: ER_C01_2
@@ -104,7 +104,7 @@ errands:
   - 36
   - 40
   giver_spec: 521_windfall_row.yaml
-  type: GROUND
+  type: NORMAL
   trial: ELOWEN
   reward:
     money: 300
@@ -114,14 +114,14 @@ errands:
   giver: Potter Hesk
   sprite: trainer_HIKER
   title: Clay Underfoot
-  summary: Show the potter a Ground-type Pokémon.
+  summary: Show the potter a Normal-type Pokémon.
   offer:
-  - My clay pit's gone dry as chalk, and old Windfall potters swear a Ground-type Pokémon can nose out fresh red seam straight through turf.
-  - Got a Ground-type in your team willing to sniff round my yard?
-  waiting: No Ground-type travelling with you yet? Bring one by and we'll test the subsoil!
+  - My clay pit's gone dry as chalk, and old Windfall potters swear a Normal-type Pokémon can nose out fresh red seam straight through turf.
+  - Got a Normal-type in your team willing to sniff round my yard?
+  waiting: No Normal-type travelling with you yet? Bring one by and we'll test the subsoil!
   done: Look at it paw that turf—rich blue-red potter's clay two feet down! Take this for the finest nose on the Row!
   after: Threw six pitchers off that new seam already. Even the Saltmere merchants stopped haggling to stare!
-  accept: Splendid! Bring your Ground-type right back here whenever you've got one ready.
+  accept: Splendid! Bring your Normal-type right back here whenever you've got one ready.
   decline: No hurry—bad clay makes crooked jugs, so I'd rather wait.
 - id: ER_C01_5
   kind: fetch
@@ -301,7 +301,7 @@ errands:
   decline: Understood. I'll make do with splints and climbing rope till then.
 - id: ER_C01_11
   kind: show
-  chapter: 1
+  chapter: 2
   giver_map: 147
   giver_cell:
   - 18
@@ -434,7 +434,7 @@ errands:
   - 20
   - 54
   giver_spec: 120_briarwick.yaml
-  type: GROUND
+  type: GRASS
   trial: ELOWEN
   reward:
     money: 450
@@ -444,14 +444,14 @@ errands:
   giver: Briarwick Gardener
   sprite: trainer_AROMALADY
   title: Moles in the Garden
-  summary: Show the gardener a Ground-type Pokémon.
+  summary: Show the gardener a Grass-type Pokémon.
   offer:
   - Something cheeky's digging neat little tunnels clean under my Briarwick parsnips and nibbling the sweet tips off every last row.
-  - A Ground-type Pokémon could trace the burrow without wrecking my beds. Got one with you?
-  waiting: No Ground-type in your party yet? Swing by once you've got an earth-dweller along!
+  - A Grass-type Pokémon could trace the burrow without wrecking my beds. Got one with you?
+  waiting: No Grass-type in your party yet? Swing by once you've got something with roots along!
   done: Aha—a shy little Diglett brood! No harm done, we'll coax 'em out to the clover verge. Here's your reward!
   after: The Diglett settled happily by the stone wall and my parsnips grew fat as turnips!
-  accept: Oh, bless you! Bring a Ground-type back here and we'll peek under the soil gently.
+  accept: Oh, bless you! Bring a Grass-type back here and we'll peek under the soil gently.
   decline: Alright—guess the mystery burrower eats free parsnips one more night.
 - id: ER_C02_4
   kind: fetch
@@ -1361,7 +1361,7 @@ errands:
   to: Scaldwater Traveller
   to_sprite: trainer_CAMPER
   title: Papers for Scaldwater
-  summary: Take the clerk's travel papers to the Scaldwater bath-keeper.
+  summary: Take the clerk's travel papers to the traveller down in Scaldwater.
   offer:
   - Stamped the Ashkaar border transit writ for a Scaldwater traveller who forgot to wait for dry ink and bolted back down the hill.
   - Mind carrying these stamped papers down to the Scaldwater Traveller in Scaldwater?

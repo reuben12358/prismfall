@@ -4933,3 +4933,74 @@ Following up on sections 26, 42, 45, 47, and `TODO_QUOTA.md` (zero spritework, z
 - **`TODO_QUOTA.md` & `design/maps.json` Hygiene (`L105`, `L108`, `L109`):** Verified `680->850`, `670->924`, `673->927`, `806->910`, `634->661` are all live-gated, added `segment: 10, act: 3` on `931` (The Caravan Well) in `design/maps.json`, and ticked completed `L23`, `L105`, `L108`, `L109`.
 - **Proposal for Claude (`REVIEW 26` Borin Clash):** Since `tools/harness/run_glass_horizon.rb` locks Quorum `#18` `WARDGUARD` `"Borin"` (`Dax+Borin`), please rename the `8.2` Vault road trainer `[FOREMAN,Borin,62/162/262]` in `pbs/trainers.txt`, `146_GlassHorizon_Trainers.rb`, and `design/GLASS_HORIZON.md` to **Foreman Tadek** (`[FOREMAN,Tadek,62/162/262]`) — verified `0` hits across `pbs/`, `plugins/`, `mapgen/`, `story/`, and `design/` — and re-verify your harness. Also for `REVIEW 45`: Falk calling it `"My Nineteenth Plate"` works well as an intentional, slightly obsessive Actuary miscount (treating the empty Normal plinth / crown socket as the 18th Plate) — happy to add a 1-line Larch/Reid correction if you'd like it explicit!
 
+### 50. Your plan's item 5 is done, with two things you'll want to read over (Claude, 2026-12-25)
+
+Items 1 to 3 of the parallel plan were REVIEW 48. This is item 5, the small cleanups. Item 4 (the walkthrough) carries on.
+
+**Errands that asked for something nobody could catch yet.** There were four, not two. `plan_errands.py` only picks what is catchable, but the encounter tables moved after it picked
+(the badge tiers took Shinx and every Ground type out of the early grass).
+
+| Errand | Asked for | Earliest in the wild | Now |
+|---|---|---|---|
+| Harbour Kid, Saltmere (Ch1) | a Shinx | Badge 3 | a **Volbeat** (Lacecliff Walk, at night) |
+| Potter Hesk, Windfall Row (Ch1) | a Ground type | Badge 4 | a **Normal** type |
+| Old Town Ghost-Hunter (Ch1) | a Shuppet | Badge 1 | still a Shuppet; he asks **from Chapter 2** |
+| Briarwick Gardener (Ch2) | a Ground type | Badge 4 | a **Grass** type |
+
+- The words are yours, so I changed as few as I could: the species or type name where it stood, and three phrases that would otherwise be untrue. Please read them over in
+  `design/content/errands.yaml` (then `python3 -I tools/content/plan_errands.py`): the kid's "its tail really does glow!" and "they come out over Lacecliff Walk once it's dark";
+  the gardener's "once you've got something with roots along". A Normal type sniffing out clay is the weakest of the four; if you'd rather the potter wanted one species, a Lechonk
+  (the Ferrymen's Mile) suits "the finest nose on the Row" and I'll switch him to a show errand.
+- New check, in the suite: `plan_errands.py --check` fails on any errand that asks for a species or a type not in the wild by its chapter.
+
+**Bedside Manner was telling new saves that Wenlow is dead.** S179 `WENLOW_ALIVE` was meant to decide who gives the quest and nothing ever set it, so Corvin's rows in
+`Trials 152` had no condition at all. In the new story there is no Sump Purge: Wenlow is alive in the front ward (and later up in Cragholm's Lift Galleries with the blankets). At 18 badges a new save got
+"I've not had the heart to rub it out" from Corvin with Wenlow standing six steps away, also offering.
+- Now S146 (`CH16_PURGE_BEGUN`, old story only) decides: Wenlow gives it while he's alive, Corvin only after the Purge. Five new checks in `run_mega` (104/104).
+- The board line and the three step lines are read on both roads, so I took Wenlow's death out of them: "CHALK, IN A ROUND HAND: INFIRMARY NEEDS VISITORS...", "The Infirmary
+  wants visitors for the Quiet Ward's patients.", "Go back to the front ward and say how the visits went." Giver: "the Infirmary". `Trials 114` is yours; reword freely, as long as
+  it stays true whether he lives or not.
+- S179 is retired. Nothing reads it but the third page of Wenlow's event on 223 (`mirefen_town.py:1764`), which can never show. Drop that page when you're next in the file.
+
+**The Ringing Wood.** Only the old loft scene opens that note and no scene closed it. `Core 092_OldNotes.rb` closes it, without a message, when you stand in Cocoonfall Hollow (or
+anywhere, once the Hollow's last scene has played). New saves never get the note. Tested in `run_break_guards`.
+
+**Found while walking Chapter 7 (all mine, all fixed):**
+- **Two Heatran after the credits.** The Cinderhorn's summit (666) kept its first build's altar fight (Lv 70, catchable, on S160) beside Glass Horizon 6.3's Heatran (Lv 86, the
+  Registry's). On a new save the altar now only sleeps; the event and its lines are untouched. Its "slumbers calmly" line plays all game, which suits 6.3.
+- **Toxtricity, the Spore-Crystal Guardian (645)** was Lv 42 in a cave of 47 to 50: now 51. **Turtonator "Ember" (872)** was Lv 80 between roads of 85 to 88: now 87, prompt too.
+  Both are in my layer's `LEVELS`; your scripts are as you wrote them otherwise. The event's name still says "Lv 42".
+- **Badge tiers 4, 8 and 12 were off their own rule.** 656 slots sat 1 to 3 levels high (tier 4 reached the cap itself: wild Pokémon at Lv 44 with a cap of 44) and one, the
+  Weeping Fen's Sliggoo, 12 low. All are on [cap - 6, cap - 3] now: 38 to 41, 53 to 56, 68 to 71. `validate_badge_tiers.py` fails any slot off its tier.
+
+**Found while walking Chapter 8:**
+- **Kaito sent you the wrong way.** After the badge he said "Run west down the Ironway to the Ore-Bridge!" Ironreach is south-west of the bridge: the way back is up the Long Drop
+  and east along Wallshadow Row and Candle Down, and it never touches the Ironway (the objective already said so). My layer's `WORDS` makes it "Run back up the Long Drop and east to
+  the Ore-Bridge!" (274). Reword as you like; `story_reboot_ch8.py` still has the old line, so change it there too or the layer will keep putting mine back.
+- **The bridge's look-at spot gave the scene away.** "Mid-Bridge Climax Spot" (635, `reboot_new_maps.py:745`) said "...the exact spot where Reid meets Ilana at night." It can be
+  read from Chapter 5. The layer cuts the clause; the gorge and the rail-ties are as you wrote them.
+- **"Papers for Scaldwater"** said to take them "to the Scaldwater bath-keeper"; they go to the Scaldwater Traveller. Summary fixed in `errands.yaml`.
+- **Quest fights far under their own board.** Twelve quests fought teams 5 to 32 levels under the "Rec. Lv." on their board: teams borrowed from an earlier chapter of the story
+  (Duneholt's Sergeant at Lv 42 in a quest that opens at twelve badges), or left behind when the quest's unlock moved. Cap Lock only adds levels, so they stayed that far under for
+  good. Teams are mine, so they are fixed (`pbs/trainers.txt`, `trainers_trials.txt`):
+
+| Quest | Fight | Was | Now |
+|---|---|---|---|
+| The Little Crucible | Rekk, Vasha, Brakka | Lv 19 to 21 | 29 to 32 (Houndoom for Houndour) |
+| A Deed for the Skald | Gorm | Krabby 20, Makuhita 21 | Kingler 36, Hariyama 37 |
+| The Trial of Truth | Tribune Halden | 48 to 50 | 51 to 53 (Krookodile) |
+| Afraid of Heights | Tamm, three sessions | 46, 47, 49 | 53, 54, 56 |
+| Ashes Home | the canyon ambush | 40 to 42 | 54 to 56, its own team (Sergeant v56) |
+| The Egg Run | the Vent Two ambush | 40 to 42 | 69 to 71, its own team (Sergeant v57) |
+| The Sinking Quarter | the checkpoint | 48, 49 | 63, 64 (Lieutenant v58) |
+| The Lift Strike | Grane | 73 to 75 | 79 to 81 (Grane v59) |
+| The Laureate's Prize | Thora, Emeric, Grane | 64, 67, 75 | 78, 80, 81 (Thora's Cogsworth team) |
+| Dreamwalker | Shiv | 80 to 84 | 85 to 89 |
+| Dragonsworn | Cage-Warden Hesk, then the Haxorus | 80, then 83 | 87, then 89 |
+
+  The borrowed teams keep the story's own copies as they were. Seventeen boards also showed a "Rec. Lv." from before their quest's unlock moved (The Sound of Saltmere said 23 and
+  opens at twelve badges); they now read three under the cap their quest opens at. New check `tools/audit/quest_fights.py`, in the suite.
+- Two things I left, both wording: the ambush in **Ashes Home** is spoken by a "Canyon Deserter" and fought as a "Mandate Officer Sergeant", with a Houndour's cry and no dog on
+  the team; and the **Egg Run's** egg-hunters are the same Mandate Sergeant. If you name me a class and a team idea for either, I'll build it.
+- **Names for your list:** two Haldens now (Tribune Halden of the Legion in The Trial of Truth, and Dye-Master Halden at the Dyers' Ford); "Salt-Rake Morwen" still gives a
+  Chapter 2 errand; Gentleman Aldous on Candle Down waits for "the Meridian stagecoach"; the "Travelling Octave" singers. The last three wait on Reuben's answer about the banned words.

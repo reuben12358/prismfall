@@ -46,9 +46,12 @@ combined base + overlay table at every badge count). **Test:** `tools/harness/ru
 | 2 | Badge 2 (Tamsin) | 29–32 | 3–4 | the same, one step stronger; Eevee returns to the hedgerows |
 | 3 | Badge 3 (Marisol) | 34–37 | 2–4 | something fierce (Hawlucha, Scyther, Absol) |
 | 4 | Badge 4 (Rook, end of Act I) | 38–41 | 2–3 | one rare line (a strong evolver such as Scyther, Skarmory, Riolu), plus one rare local; pseudo-legends wait for Badge 8 (R7) |
+| 8 | Badge 8 (end of Act II) | 53–56 | 2–5 | the roads of Chapters 1 to 8: pseudo-legend lines open here (R7) |
+| 12 | Badge 12 (end of Act III) | 68–71 | 1–5 | the roads of Chapters 1 to 12 |
+| 16 | Badge 16 | 82–85 | 1–5 | the roads of Chapters 1 to 16 |
 
 **Level rule:** tier *b* = [cap(*b*) − 6, cap(*b*) − 3], where cap(*b*) is the level cap while holding *b* badges
-(30, 35, 40, 44... since 2026-12-14; tiers 1 to 4 were still on the old 19, 23, 27, 31 until 2026-12-24). So a tier is always worth meeting at the level you are now, on a road you walked at level 5.
+(30, 35, 40, 44, then 59 at eight badges, 74 at twelve, 88 at sixteen; tiers 1 to 4 were still on the old 19, 23, 27, 31 until 2026-12-24, and 656 slots of tiers 4, 8 and 12 sat 1 to 3 levels high, one of them 12 low, until 2026-12-25). `validate_badge_tiers.py` now fails any slot off its tier's levels. So a tier is always worth meeting at the level you are now, on a road you walked at level 5.
 
 **Only revisits.** A map gets tier *b* only if it is first reached with fewer than *b* badges (maps.json `segment`, which
 Rev 14 made authoritative; the Deepwood and Cocoonfall count from 2 because Cut needs 2 badges now).

@@ -128,6 +128,9 @@ def main():
                     errors.append(f"L{no} {where}: bad levels {lo}-{hi}")
                 if hi > cap:
                     errors.append(f"L{no} {where}: {sp} Lv{hi} is over the {badges}-badge cap {cap}")
+                elif (lo, hi) != (cap - 6, cap - 3):
+                    # the tier's own levels (design/BADGE_TIERS.md 3): worth meeting at the level you are now, never at the cap
+                    errors.append(f"L{no} {where}: {sp} is Lv{lo}-{hi}; tier {badges} is Lv{cap - 6}-{cap - 3}")
                 if w > 10:
                     warnings.append(f"L{no} {where}: weight {w} is not rare (overlays should be 2-6)")
                 if any(f in species[sp]["flags"] for f in VE.SPECIAL_FLAGS):

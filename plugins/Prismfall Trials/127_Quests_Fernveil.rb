@@ -177,7 +177,7 @@ tr.quest(:FV_SCROLL, FV_BASE.merge({
 #--- Part IV: Froakie (12 badges), Ren's copies (13), the stone (16) -----------------------------------------------------
 tr.quest(:FV_SHADOWS, FV_BASE.merge({
   :title => "Five Shadows, One Truth", :giver => "Chief Haru", :where => "Fernveil, the village square",
-  :points => 5, :rec_level => 75, :chapter => 13, :unlock => "badges >= 12", :requires => [:FV_SCROLL],
+  :points => 5, :rec_level => 74, :chapter => 13, :unlock => "badges >= 12", :requires => [:FV_SCROLL],
   :summary => "Chief Haru gives you a stream-raised Froakie. Illusionist Ren will test what you remember of your own road.",
   :steps => { :copies => "With thirteen badges, find the real Illusionist Ren among his copies in the square." },
   :reward => { :money => 8000 },

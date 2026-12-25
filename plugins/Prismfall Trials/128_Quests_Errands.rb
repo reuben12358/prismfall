@@ -161,13 +161,13 @@ tr::SPEAKERS.merge!({
 })
 tr.quest(:ER_C01_1, {
   :trial => :ELOWEN, :title => "Sparks on the Breakwater", :giver => "Harbour Kid", :map => 146, :where => "Saltmere - Harbour & Breakwater", :rank => 1, :points => 1,
-  :chapter => 1, :unlock => "badges >= 0", :tags => [:errand, :show], :summary => "Show the harbour kid a Shinx.",
-  :steps => { :ask => "Show the harbour kid a Shinx." },
+  :chapter => 1, :unlock => "badges >= 0", :tags => [:errand, :show], :summary => "Show the harbour kid a Volbeat.",
+  :steps => { :ask => "Show the harbour kid a Volbeat." },
   :reward => { :money => 300, :items => [[:GREATBALL, 3]] },
   :scenes => {
-    :offer => [[:ER_C01_1_G, :neutral, "Grandad swears Shinx light up like harbour lanterns whenever they're proud of themselves, only I've never seen one up close."], [:ER_C01_1_G, :neutral, "If you catch a Shinx, would you bring it down to the breakwater so I can see?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_1_G, :neutral, "Brilliant! I'll keep my sketchpad dry right here by the pilings!"]]], ["Not now.", [[:ER_C01_1_G, :neutral, "Aw, fair enough—I'll just keep squinting at the tall grass from here."]]]] }],
-    :turnin => [{ :if => "party_has(:SHINX)", :then => [[:ER_C01_1_G, :neutral, "WHOA—its fur really does spark blue! Grandad wasn't spinning tall tales! Here, take my saved allowance!"], { :complete => true }], :else => [[:ER_C01_1_G, :neutral, "Still hunting that Shinx? Grandad says they prowled the coastal grass past Saltmere."]] }],
-    :after => [[:ER_C01_1_G, :neutral, "Sketched your Shinx forty times already. Mum pinned the sparkliest one straight over the hearth!"]]
+    :offer => [[:ER_C01_1_G, :neutral, "Grandad swears Volbeat light up like harbour lanterns whenever they're proud of themselves, only I've never seen one up close."], [:ER_C01_1_G, :neutral, "If you catch a Volbeat, would you bring it down to the breakwater so I can see?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_1_G, :neutral, "Brilliant! I'll keep my sketchpad dry right here by the pilings!"]]], ["Not now.", [[:ER_C01_1_G, :neutral, "Aw, fair enough—I'll just keep squinting at the tall grass from here."]]]] }],
+    :turnin => [{ :if => "party_has(:VOLBEAT)", :then => [[:ER_C01_1_G, :neutral, "WHOA—its tail really does glow! Grandad wasn't spinning tall tales! Here, take my saved allowance!"], { :complete => true }], :else => [[:ER_C01_1_G, :neutral, "Still hunting that Volbeat? Grandad says they come out over Lacecliff Walk once it's dark."]] }],
+    :after => [[:ER_C01_1_G, :neutral, "Sketched your Volbeat forty times already. Mum pinned the sparkliest one straight over the hearth!"]]
   } })
 tr.quest(:ER_C01_2, {
   :trial => :ELOWEN, :title => "A Letter for Old Town", :giver => "Postmistress Orla", :map => 100, :where => "Ferrow's Landing", :rank => 1, :points => 1,
@@ -193,12 +193,12 @@ tr.quest(:ER_C01_3, {
   } })
 tr.quest(:ER_C01_4, {
   :trial => :ELOWEN, :title => "Clay Underfoot", :giver => "Potter Hesk", :map => 521, :where => "Windfall Row", :rank => 1, :points => 1,
-  :chapter => 1, :unlock => "badges >= 0", :tags => [:errand, :type], :summary => "Show the potter a Ground-type Pokémon.",
-  :steps => { :ask => "Show the potter a Ground-type Pokémon." },
+  :chapter => 1, :unlock => "badges >= 0", :tags => [:errand, :type], :summary => "Show the potter a Normal-type Pokémon.",
+  :steps => { :ask => "Show the potter a Normal-type Pokémon." },
   :reward => { :money => 300, :items => [[:GREATBALL, 3]] },
   :scenes => {
-    :offer => [[:ER_C01_4_G, :neutral, "My clay pit's gone dry as chalk, and old Windfall potters swear a Ground-type Pokémon can nose out fresh red seam straight through turf."], [:ER_C01_4_G, :neutral, "Got a Ground-type in your team willing to sniff round my yard?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_4_G, :neutral, "Splendid! Bring your Ground-type right back here whenever you've got one ready."]]], ["Not now.", [[:ER_C01_4_G, :neutral, "No hurry—bad clay makes crooked jugs, so I'd rather wait."]]]] }],
-    :turnin => [{ :if => "party_has_type(:GROUND)", :then => [[:ER_C01_4_G, :neutral, "Look at it paw that turf—rich blue-red potter's clay two feet down! Take this for the finest nose on the Row!"], { :complete => true }], :else => [[:ER_C01_4_G, :neutral, "No Ground-type travelling with you yet? Bring one by and we'll test the subsoil!"]] }],
+    :offer => [[:ER_C01_4_G, :neutral, "My clay pit's gone dry as chalk, and old Windfall potters swear a Normal-type Pokémon can nose out fresh red seam straight through turf."], [:ER_C01_4_G, :neutral, "Got a Normal-type in your team willing to sniff round my yard?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_4_G, :neutral, "Splendid! Bring your Normal-type right back here whenever you've got one ready."]]], ["Not now.", [[:ER_C01_4_G, :neutral, "No hurry—bad clay makes crooked jugs, so I'd rather wait."]]]] }],
+    :turnin => [{ :if => "party_has_type(:NORMAL)", :then => [[:ER_C01_4_G, :neutral, "Look at it paw that turf—rich blue-red potter's clay two feet down! Take this for the finest nose on the Row!"], { :complete => true }], :else => [[:ER_C01_4_G, :neutral, "No Normal-type travelling with you yet? Bring one by and we'll test the subsoil!"]] }],
     :after => [[:ER_C01_4_G, :neutral, "Threw six pitchers off that new seam already. Even the Saltmere merchants stopped haggling to stare!"]]
   } })
 tr.quest(:ER_C01_5, {
@@ -265,7 +265,7 @@ tr.quest(:ER_C01_10, {
   } })
 tr.quest(:ER_C01_11, {
   :trial => :ELOWEN, :title => "Who Haunts Old Town?", :giver => "Old Town Ghost-Hunter", :map => 147, :where => "Saltmere - Old Town", :rank => 1, :points => 1,
-  :chapter => 1, :unlock => "badges >= 0", :tags => [:errand, :show], :summary => "Show the ghost-hunter a Shuppet.",
+  :chapter => 2, :unlock => "badges >= 1", :tags => [:errand, :show], :summary => "Show the ghost-hunter a Shuppet.",
   :steps => { :ask => "Show the ghost-hunter a Shuppet." },
   :reward => { :money => 300, :items => [[:GREATBALL, 3]] },
   :scenes => {
@@ -308,12 +308,12 @@ tr.quest(:ER_C02_2, {
   } })
 tr.quest(:ER_C02_3, {
   :trial => :ELOWEN, :title => "Moles in the Garden", :giver => "Briarwick Gardener", :map => 120, :where => "Briarwick", :rank => 1, :points => 1,
-  :chapter => 2, :unlock => "badges >= 1", :tags => [:errand, :type], :summary => "Show the gardener a Ground-type Pokémon.",
-  :steps => { :ask => "Show the gardener a Ground-type Pokémon." },
+  :chapter => 2, :unlock => "badges >= 1", :tags => [:errand, :type], :summary => "Show the gardener a Grass-type Pokémon.",
+  :steps => { :ask => "Show the gardener a Grass-type Pokémon." },
   :reward => { :money => 450, :items => [[:GREATBALL, 3]] },
   :scenes => {
-    :offer => [[:ER_C02_3_G, :neutral, "Something cheeky's digging neat little tunnels clean under my Briarwick parsnips and nibbling the sweet tips off every last row."], [:ER_C02_3_G, :neutral, "A Ground-type Pokémon could trace the burrow without wrecking my beds. Got one with you?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C02_3_G, :neutral, "Oh, bless you! Bring a Ground-type back here and we'll peek under the soil gently."]]], ["Not now.", [[:ER_C02_3_G, :neutral, "Alright—guess the mystery burrower eats free parsnips one more night."]]]] }],
-    :turnin => [{ :if => "party_has_type(:GROUND)", :then => [[:ER_C02_3_G, :neutral, "Aha—a shy little Diglett brood! No harm done, we'll coax 'em out to the clover verge. Here's your reward!"], { :complete => true }], :else => [[:ER_C02_3_G, :neutral, "No Ground-type in your party yet? Swing by once you've got an earth-dweller along!"]] }],
+    :offer => [[:ER_C02_3_G, :neutral, "Something cheeky's digging neat little tunnels clean under my Briarwick parsnips and nibbling the sweet tips off every last row."], [:ER_C02_3_G, :neutral, "A Grass-type Pokémon could trace the burrow without wrecking my beds. Got one with you?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C02_3_G, :neutral, "Oh, bless you! Bring a Grass-type back here and we'll peek under the soil gently."]]], ["Not now.", [[:ER_C02_3_G, :neutral, "Alright—guess the mystery burrower eats free parsnips one more night."]]]] }],
+    :turnin => [{ :if => "party_has_type(:GRASS)", :then => [[:ER_C02_3_G, :neutral, "Aha—a shy little Diglett brood! No harm done, we'll coax 'em out to the clover verge. Here's your reward!"], { :complete => true }], :else => [[:ER_C02_3_G, :neutral, "No Grass-type in your party yet? Swing by once you've got something with roots along!"]] }],
     :after => [[:ER_C02_3_G, :neutral, "The Diglett settled happily by the stone wall and my parsnips grew fat as turnips!"]]
   } })
 tr.quest(:ER_C02_4, {
@@ -629,8 +629,8 @@ tr.quest(:ER_C07_5, {
   } })
 tr.quest(:ER_C07_6, {
   :trial => :ASHKAAR, :title => "Papers for Scaldwater", :giver => "Caldera Gate Clerk", :map => 243, :where => "Cindervault - Caldera Gate", :rank => 1, :points => 1,
-  :chapter => 7, :unlock => "badges >= 6", :tags => [:errand, :deliver], :summary => "Take the clerk's travel papers to the Scaldwater bath-keeper.",
-  :steps => { :ask => "Take the clerk's travel papers to the Scaldwater bath-keeper.", :report => "Tell Caldera Gate Clerk it was delivered." },
+  :chapter => 7, :unlock => "badges >= 6", :tags => [:errand, :deliver], :summary => "Take the clerk's travel papers to the traveller down in Scaldwater.",
+  :steps => { :ask => "Take the clerk's travel papers to the traveller down in Scaldwater.", :report => "Tell Caldera Gate Clerk it was delivered." },
   :reward => { :money => 1200, :items => [[:EXPCANDYM, 3]] },
   :scenes => {
     :offer => [[:ER_C07_6_G, :neutral, "Stamped the Ashkaar border transit writ for a Scaldwater traveller who forgot to wait for dry ink and bolted back down the hill."], [:ER_C07_6_G, :neutral, "Mind carrying these stamped papers down to the Scaldwater Traveller in Scaldwater?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C07_6_G, :neutral, "Much appreciated! Hand them to the Scaldwater Traveller down in Scaldwater."]]], ["Not now.", [[:ER_C07_6_G, :neutral, "Very well—they can sit in my pending tray till the border snows over."]]]] }],

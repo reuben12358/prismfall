@@ -1,0 +1,451 @@
+# CHAPTER 7: Embers on the Ashmarch  | badges held 6, level cap 52
+GYM 7: {:index=>7, :type=>:FIRE, :city=>"Cindervault", :warden=>"Brann Holloway", :trainer_name=>"Brann", :trainer_type=>:LEADER_BRANN, :field=>:VOLCANIC, :cap=>52, :version=>0}
+
+## AS WALKED
+OBJECTIVE: Cindervault: Leave Mirefen east over Leechman's Walk and Lake Sallow, then climb by Scaldwater and the Pyre Road to Cindervault's Forge Terraces. Brann is holding off Ashkaar radicals.
+  You obtained TM06 Toxic!
+  Corvin: Toxic. A small dose that grows every turn. They go home feeling worse.
+  Corvin: It's the bedside manner I was never taught.
+  Corvin: The ferrymen will teach yours Surf. Lake Sallow's that way.
+  Corvin: Cindervault's past it. Don't drink the lake either.
+  Corvin: Most challengers swing harder once the venom sets in. You actually measured the dose.
+  Corvin: Word from Ashkaar says radicals are massing outside Cindervault's vents. Take the Sulfur Road east—and pack Burn Heals.
+  * Gym 6 won: map=233 pos=10,6 ACT=2 CH=7 RB1=9 RB2=5 RB3=4 RB4=4 AUD=0 S195=1 S101-115=001000000000000 badges=6 frames=21 t=972
+
+== 230 Mirefen Gym - Entrance (from 233 (16,13) to (10,14))
+
+== 220 Mirefen (from 230 (10,16) to (37,29))
+  * Gym 6 (RB Corvin): map=220 pos=37,30 ACT=2 CH=7 RB5-12=4,4,0,0,0,0,0,0 badges=6 party=1 t=977 HM04=0 HM03=0 HM02=0
+
+== 640 Leechman's Walk (from 220 (43,18) to (2,36))
+  Fisherman Gil: You're scaring my leech-jars with all that splashing! Pay the board-toll in a battle!
+  BATTLE FISHERMAN/Gil/0
+
+== 641 Lake Sallow (from 640 (77,30) to (2,28))
+  Swimmer Dale: Water's chilly near the west reeds and scalding by the east vent! Care for a splashy battle on the pier?
+  BATTLE SWIMMER_M/Dale/0
+  Fisherman Pike: Folks say I'm named after the toughest fish in the lake! Watch my team prove it!
+  BATTLE FISHERMAN/Pike/0
+  Sailor Madoc: Smell that woodsmoke and sulfur? East shore's Ashkaar! Show me your sea legs before heading to Scaldwater!
+  BATTLE SAILOR/Madoc/0
+
+== 650 Scaldwater (from 641 (59,0) to (16,53))
+
+== 652 The Pyre Road (from 650 (73,32) to (2,46))
+  Burglar Scorch: Ash hides footprints on the lower switchback, kid — let's test what it can't hide!
+  BATTLE BURGLAR/Scorch/0
+
+== 243 Cindervault - Caldera Gate (from 652 (63,0) to (19,21))
+
+== 240 Cindervault - Forge Terraces (from 243 (33,5) to (29,37))
+  Daro: Lumen went dark, Brann! Crownhaven bled our vents dry all winter while Ashkaar families burned floorboards!
+  Daro: Crack the Caldera intake NOW—let the Flame Plate shatter before Orin's clean-coat thieves march down here!
+  Brann: Listen to yourself, Daro! Pull that pin and molten slag floods the Slag Ward in ninety seconds!
+  Brann: Three hundred miners are eating supper down there—YOUR neighbors, YOUR cousins! You call burying them freedom?!
+  Daro: Better buried on our own iron than chained to Zenith's valves!
+  Daro: And YOU—badge-clipper from Lumen! Keep walking or step onto the grates!
+  Brann: Stand beside me, <you>! Nobody cracks Cindervault's hearth on my shift!
+  BATTLE RADICAL_DARO/Daro/1
+  Daro: Tch... fine! Keep your precious foundry tonight, Brann! See how long Crownhaven lets you hold it!
+  Daro: We're taking the Ashmarch west—we'll see how brave your little circuit stars are out in the ash!
+  Brann: Good iron in your stance, kid. You didn't flinch when the heat climbed.
+  Brann: Daro's half-right about Crownhaven's winters—and dead wrong about burning his own kin to prove it.
+  Brann: A smith doesn't crack his own anvil just because he hates the landlord.
+  Brann: The Flame Plate stays bolted in my hearth. Step into Cindervault Gym when you're ready for Badge Seven!
+OBJECTIVE: Gym 7: The Foundry: Challenge Warden Brann inside Cindervault's Foundry Gym for your seventh badge.
+
+== 250 Cindervault Gym - Entrance (from 240 (21,2) to (12,22))
+  * gym 7 the doors: map=250 pos=12,22
+  Kindler Flint: Warden Brann says every challenger needs a spark before they touch a crucible. Let's strike one!
+  BATTLE CAMPER/Flint/0
+  CLANK! The crucible tips — glowing molten iron surges across the casting trench!
+  Too hot to walk across yet. Turn the Quench Wheel on the east deck to cool it into solid iron.
+  * gym 7 250 pour (lever): map=250 pos=7,14
+  HISS! Cold quench water floods the iron — steam roars up, and the molten stream hardens into a solid iron bridge!
+  * gym 7 250 quench (wheel): map=250 pos=16,13
+
+== 251 Cindervault Gym - Puzzle Room 1 (from 250 (12,4) to (14,24))
+  * gym 7 250 up to the Pour Floor: map=251 pos=14,24
+  Crucible K1 is brimming with molten iron, aimed at Channel X1.
+  ROAR! Crucible K1 pours white-hot molten iron into Channel X1!
+  * gym 7 pour K1 (X1): map=251 pos=5,20
+  Crucible K2 is brimming with molten iron, aimed at Channel X2.
+  ROAR! Crucible K2 pours white-hot molten iron into Channel X2!
+  * gym 7 pour K2 (X2): map=251 pos=8,20
+  HISS! Quench water surges into X2 — steam billows as it hardens into a walkable iron bridge! (Cistern is now dry.)
+  * gym 7 quench X2 (Q2): map=251 pos=21,20
+  Crucible K3 is brimming with molten iron, aimed at Channel X1.
+  The bronze spout grinds round — Crucible K3 now aims at Channel X3.
+  * gym 7 aim K3 (X3): map=251 pos=12,19
+  Crucible K3 is brimming with molten iron, aimed at Channel X3.
+  ROAR! Crucible K3 pours white-hot molten iron into Channel X3!
+  * gym 7 pour K3 (X3): map=251 pos=12,19
+  Drop down Slag Chute C1 to the Mould Floor? (Any molten iron upstairs will drain into the moulds below!)
+  A deep roar shakes the floor below! Unquenched molten iron drains straight into mould(s): M1, M3!
+
+== 252 Cindervault Gym - Puzzle Room 2 (from 251 (14,22) to (14,23))
+  * gym 7 chute C1: map=252 pos=14,23
+
+== 251 Cindervault Gym - Puzzle Room 1 (from 252 (5,14) to (6,14))
+  * gym 7 ladder H up: map=251 pos=6,14
+  Black Belt Ivar: Made it up Ladder H? Good footwork — now test your grip against my team!
+  BATTLE BLACKBELT/Ivar/0
+  Drop down Slag Chute C2 to the Mould Floor? (Any molten iron upstairs will drain into the moulds below!)
+
+== 252 Cindervault Gym - Puzzle Room 2 (from 251 (23,8) to (23,9))
+  * gym 7 chute C2: map=252 pos=23,9
+
+== 251 Cindervault Gym - Puzzle Room 1 (from 252 (23,3) to (22,3))
+  * gym 7 north ladder up: map=251 pos=22,3
+
+== 253 Cindervault Gym - Warden Arena (from 251 (14,2) to (10,16))
+  * gym 7 up to the arena: map=253 pos=10,16
+  * GYM 7: puzzle rooms walked, door to arena
+  Brann: Some things you forge to last.
+  Brann: Some things you forge to BREAK right.
+  Brann: That's the harder craft. Took me thirty years to learn the second one.
+  Brann: Let's see which one you are!
+  BATTLE LEADER_BRANN/Brann/0
+  Brann: HA! Broke me right! That's the harder craft!
+  Brann: Iron only holds an edge after the fire! Take Badge Seven, <you>.
+  The level cap is now Lv. 55.
+  You obtained TM61 Will-O-Wisp!
+  Brann: The Quench Badge. Quench is the moment a blade decides what it's going to be.
+  Brann: Too slow, it's soft. Too fast, it cracks.
+  Brann: You stood right in the furnace draft and never once lost your footing—that's real craft.
+
+== 240 Cindervault - Forge Terraces (from 253 (10,7) to (21,3))
+  Brann: Hold it, <you>—a miner just ran in off the Ashmarch gasping for air!
+  Brann: Says a kid in a red scarf marched straight into Daro's ambush alone, shouting he didn't need backup!
+
+== 660 The Ashmarch (from 240 (21,3) to (95,35))
+  Reid: Six to zero in Lumen. Didn't even scratch Ilana's lead. And Mina saw every second of it.
+  Reid: Then Roman took my whole team apart on Sunbleach Flats. I got one of his. One.
+  Reid: Everybody keeps looking past me for <you>! 'Sit tight, Reid—<you> will handle it!'
+  Reid: Not tonight. I clear Daro's ambush off the Ashmarch myself, and nobody calls me dead weight again.
+  * Gym 7 won: map=660 pos=95,35 ACT=2 CH=7 RB1=9 RB2=5 RB3=4 RB4=4 AUD=0 S195=1 S101-115=001000000000000 badges=7 frames=21 t=1314
+  * Gym 7 (RB Brann): map=660 pos=95,35 ACT=2 CH=7 RB5-12=4,4,1,0,0,0,0,0 badges=7 party=5 t=1314 HM04=0 HM03=0 HM02=0
+OBJECTIVE: The Ashmarch: You are Reid. Push west along the Ashmarch to clear Daro's ambush alone.
+  Daro: Well, look who wandered off the leash! Didn't you fold in Lumen, red-scarf?
+  Daro: Heard some grey-coat kid flattened you on Sunbleach Flats too. Looking for a third beating?
+  Reid: Keep my name out of your mouth and send 'em out!
+  BATTLE RADICAL_DARO/Radical Squad/2
+  Reid: Wait—there's six more on the ridge?! Stoutland—hold on—don't drop now—!
+  Ilana: Step back. Your quarrel is not with a circuit runner.
+  Daro: Directorate fixer?! Tch—pull back, boys! We're not tangling with her Gardevoir in open ash!
+  Reid: ...I didn't ask for your help! You're the one who wrecked my team in Lumen—in front of my sister!
+  Ilana: I didn't wreck your team, Reid. I showed you the gap between enthusiasm and preparation.
+  Ilana: And just now you stood down six armed radicals with an exhausted team without taking a step back.
+  Ilana: Look at the road behind you. Crownhaven already picked <you> as its favorite story.
+  Ilana: Roman barely remembers your name. Meanwhile Mina's block in Lumen still flickers dark every midnight.
+  Ilana: The Wardens hand out speeches and tin badges. Director Orin hands out power—and I deliver results.
+  Ilana: Stop being <you>'s warm-up act, Reid. Take my hand, and come work where results actually matter.
+  CHOICE ["Refuse Ilana — walk back to Cindervault alone", "Take Ilana's hand on the spot"] -> picked "Refuse Ilana — walk back to Cindervault alone"
+  Reid: ...No. I'm not trading my friends for a clean coat.
+  Reid: Whatever's broken in Lumen, I'll fix it without selling out <you>.
+  Ilana: Admirable. And exhausting.
+  Ilana: Nobody asked you to betray anyone tonight, Reid. Just remember who actually showed up on this road.
+  Ilana: When tin badges stop feeling like enough, you know which frequency to call.
+  Reid: ...Shut up. I don't need her. I don't need ANY of them...
+
+## AREAS (first visited this chapter)
+### 640 Leechman's Walk
+WILD
+  Land: Ekans 44-48 (13%), Bellsprout 44-48 (8%), Gloom 44-48 (8%), Gulpin 44-48 (8%), Salandit 44-48 (8%), Shroodle 44-48 (8%), Stunky 44-48 (8%), Toedscool 44-48 (8%), Skuntank 44-48 (7%), Toxel 44-48 (7%), Seviper 44-48 (6%), Zangoose 44-48 (6%), Carnivine 45-48 (5%)
+  Water: Barboach 44-49 (20%), Basculin 44-49 (20%), Goldeen 44-49 (20%), Grimer 44-49 (20%), Whiscash 44-49 (20%)
+  OldRod: Barboach 43-47 (50%), Grimer 43-47 (50%)
+  GoodRod: Grimer 44-48 (34%), Barboach 44-48 (33%), Whiscash 44-48 (33%)
+  SuperRod: Bruxish 51 (30%), Dragalge 51 (30%), Qwilfish 51 (25%), Grimer 51 (15%)
+  after Badge 8: Water: Skrelp 53-56; OldRod: Qwilfish 53-56; GoodRod: Qwilfish 53-56, Skrelp 53-56, Corphish 53-56
+  after Badge 12: Land: Foongus 68-71, Croagunk 68-71, Lombre 68-71; Water: Wooper 68-71, Lombre 68-71, Mareanie 68-71, Quagsire 68-71; OldRod: Magikarp 68-71; SuperRod: Toxapex 68-71
+TRAINERS
+  (22,36) Fisherman Gil Trainer(4): Fisherman Gil {HC}: Clauncher 45, Clamperl 46, Qwilfish (Hisuian) 47, Lanturn 48
+  (44,26) Ranger Fenella Trainer(4): Pokémon Ranger Fenella {HC}: Quilladin 45, Servine 46, Carnivine 47, Victreebel 48
+  (44,36) Cue Ball Brakk Trainer(4): Cue Ball Brakk {HC}: Croagunk 45, Primeape 46, Crawdaunt 47, Skuntank 48
+  (61,28) Bug Catcher Midge Trainer(4): Bug Catcher Midge {HC}: Lokix 46, Seviper 47, Swalot 48
+ITEMS: Black Sludge (17,23); Stench Gland (49,41); Full Heal (71,24)
+HIDDEN: Big Mushroom (45,22)
+GIVEN: Marsh-Gas Sunk Plank Stash (Secret): Poison Barb; Marsh-Gas Sunk Plank Stash (Secret): Toxic Orb
+POKEMON: EW static SALAZZLE (40,37): battle Salazzle Lv 45 (Ch7+) [EW_C07_STATIC_3]
+DOORS: Mirefen [220] (0,34); Lake Sallow [641] (77,26); Miasma Caverns [644] (56,18)
+PUZZLE BOXES: c07_dia_2, c07_log_12
+(1 more page(s) open in later chapters)
+
+### 641 Lake Sallow
+WILD
+  Land: Numel 45-49 (10%), Salandit 45-49 (10%), Baltoy 45-49 (9%), Sandshrew 45-49 (9%), Capsakid 45-49 (8%), Drifloon 45-49 (8%), Flaaffy 45-49 (8%), Golett 45-49 (8%), Grimer 45-49 (8%), Maschiff 45-49 (8%), Pansear 45-49 (8%), Buneary 45-49 (6%)
+  Water: Barboach 45-49 (20%), Buizel 45-49 (20%), Ducklett 45-49 (20%), Surskit 45-49 (20%), Masquerain 45-49 (10%), Psyduck 45-49 (10%)
+  OldRod: Basculin 43-47 (60%), Goldeen 43-47 (40%)
+  GoodRod: Goldeen 44-48 (35%), Basculin 44-48 (25%), Barboach 44-48 (20%), Seaking 44-48 (20%)
+  SuperRod: Seaking 51 (30%), Basculin 51 (20%), Barboach 51 (17%), Goldeen 51 (17%), Whiscash 51 (16%)
+  after Badge 8: Land: Houndour 53-56
+  after Badge 12: Land: Charcadet 68-71, Croagunk 68-71, Scraggy 68-71, Marill 68-71; Water: Marill 68-71; OldRod: Magikarp 68-71; GoodRod: Poliwhirl 68-71, Feebas 68-71; SuperRod: Feebas 68-71, Poliwhirl 68-71, Gyarados 68-71
+TRAINERS
+  (28,27) Swimmer Dale Trainer(4): Swimmer Dale {HC}: Ducklett 46, Slowpoke 47, Poliwhirl 48
+  (43,39) Swimmer Nerys Trainer(4): Swimmer Nerys {HC}: Azumarill 46, Lumineon 47, Kingler 48
+  (54,27) Fisherman Pike Trainer(4): Fisherman Pike {HC}: Seadra 46, Seaking (Velmoran) 47, Araquanid 48
+  (61,18) Sailor Madoc Trainer(4): Sailor Madoc {HC}: Frogadier 45, Quaxwell 46, Masquerain 47, Swanna 48
+  (40,27) Tuber Finn Trainer(4): Tuber Finn {HC}: Feebas 46, Zangoose 47, Basculin 48
+ITEMS: Water Stone (69,38); Damp Rock (28,46); Ultra Ball (8,34)
+HIDDEN: Big Pearl (46,25)
+GIVEN: Thermal Geyser Shelf (Secret): Heat Rock; Thermal Geyser Shelf (Secret): Charcoal
+POKEMON: RB Slakoth (37,27): battle Slakoth Lv 46 (Ch7+) [RB_SALLOW_SLAKOTH]
+DOORS: Scaldwater [650] (58,0); Leechman's Walk [640] (0,26); Miasma Caverns [644] (22,43)
+PUZZLE BOXES: c07_swa_6, c07_lev_14
+
+### 650 Scaldwater
+ITEMS: Heat Rock (60,45); Revival Herb (52,42)
+HIDDEN: Lava Cookie (14,16)
+GIVEN: Off-Duty Legionnaire (Truce Brawl): Soothe Bell; Off-Duty Legionnaire (Truce Brawl): Lava Cookie; Legion Quartermaster (AS_ASHES): Charcoal
+POKEMON: EW Scaldwater Bather (43,29): gift Rufflet Lv 45 (Ch7+) [EW_C07_GIFT_2]
+DOORS: Scaldwater Pokémon Center [651] (24,15); The Pyre Road [652] (73,28)
+PUZZLE BOXES: c07_tog_8, c07_dia_16
+QUEST (39,30) Quest: Ashes Home: "Ashes Home" [AS_ASHES] ch8, badges >= 8, rank 2 | A Nadir-born legionnaire died at the caldera. His Houndour won't leave his urn. Somebody has to carry both of them home to Scaldwater. | Carry the urn (and the Houndour) along the Sulfur Reach to Scaldwater. > Find his mother's house in Scaldwater. | reward: Houndour Lv 34 +4 ASHKAAR
+QUEST (24,44) ER Scaldwater Bath-Keeper (Ch7+): "Salts for the Gate" [ER_C07_1] ch7, badges >= 6 | Take the bath-keeper's mineral salts to the Caldera Gate. | Take the bath-keeper's mineral salts to the Caldera Gate. > Tell Scaldwater Bath-Keeper it was delivered. | reward: $1200, Exp. Candy M x3 +1 ELOWEN
+QUEST (16,29) ER Scaldwater Traveller: "Papers for Scaldwater" [ER_C07_6] ch7, badges >= 6 | Take the clerk's travel papers to the Scaldwater bath-keeper. | Take the clerk's travel papers to the Scaldwater bath-keeper. > Tell Caldera Gate Clerk it was delivered. | reward: $1200, Exp. Candy M x3 +1 ASHKAAR
+(1 more page(s) open in later chapters)
+
+### 652 The Pyre Road
+WILD
+  Land: Numel 48-50 (20%), Rufflet 48-50 (20%), Magmar 48-50 (15%), Slugma 48-50 (15%), Heatmor 48-50 (10%), Salandit 48-50 (10%), Turtonator 48-50 (10%)
+  LandNight: Salandit 48-50 (20%), Turtonator 48-50 (20%), Heatmor 48-50 (15%), Magmar 48-50 (15%), Numel 48-50 (10%), Rufflet 48-50 (10%), Slugma 48-50 (10%)
+TRAINERS
+  (22,46) Tamer Kael Trainer(4): Tamer Kael {HC}: Vulpix 45, Pansear 46, Braixen 47, Tauros (Paldean (Blaze Breed)) 47, Crocalor 48
+  (46,46) Burglar Scorch Trainer(4): Burglar Scorch {HC}: Fletchinder 46, Charmeleon 47, Quilava 48
+  (30,29) Lass Asha Trainer(4): Lass Asha {HC}: Darumaka 46, Magby 47, Litleo 48
+  (65,22) Cooltrainer Varro Trainer(4): Cool Trainer Varro {HC}: Raboot 46, Torracat 47, Camerupt 48
+ITEMS: Charcoal (58,46); Heat Rock (24,12)
+HIDDEN: Hyper Potion (71,28)
+GIVEN: The Cold Oath-Pyre (Secret): Spell Tag; The Cold Oath-Pyre (Secret): Fire Gem
+DOORS: Cindervault - Caldera Gate [243] (63,0); Scaldwater [650] (0,44)
+PUZZLE BOXES: c07_seq_3, c07_swa_13
+QUEST (10,53) ER Pyre Road Traveller (Ch7+): "Snakebite" [ER_C07_9] ch7, badges >= 6 | Bring the traveller 3 Antidotes. | Bring the traveller 3 Antidotes. | reward: $1200, Exp. Candy M x3 +1 ASHKAAR
+
+### 243 Cindervault - Caldera Gate
+POKEMON: EW Caldera Gate Sentry (19,14): gift Mantyke Lv 45 (Ch7+) [EW_C07_GIFT_3]
+DOORS: Cindervault - Slag Ward [249] (19,3); Cindervault - Forge Terraces [240] (33,5)
+PUZZLE BOXES: c07_rid_11
+
+### 240 Cindervault - Forge Terraces
+TRAINERS
+  (28,33) RB Brann (Forge) (Ch7+): Ashkaar Radical Daro (v1) {HC}: Torkoal 49, Houndoom 50, Camerupt 50, Chandelure 51, Magmortar 52
+ITEMS: Heat Rock (39,9)
+POKEMON: RB Slag-Sifter (20,21): gift Elgyem Lv 45 (Ch7+) [RB_FORGE_ELGYEM]; EW Forge Apprentice (14,14): trade Vanillite Lv 45 for your Passimian (Ch7+) [EW_C07_TRADE_3]
+DOORS: Cindervault Pokémon Center [241] (7,20); Cindervault Mart [242] (13,20); Cindervault - Slag Ward [249] (20,27); Cindervault - Caldera Gate [243] (28,40); The Ashmarch [660] (1,1); Cindervault Gym - Entrance [250] (20,2)
+PUZZLE BOXES: c07_log_5
+QUEST (37,21) Legate Varra Kosk: "Seven Bouts" [AS_SEVEN_BOUTS] ch8, badges >= 6 | The Crucible's entry rite: seven legion fighters, back to back, on the caldera floor. No items. No healing. No complaining. | Win seven bouts in a row on the Crucible floor (no healing, no bag). > Receive your brand from the Legate. | reward: Charcoal, Fire Stone +4 ASHKAAR
+QUEST (34,24) Forte: "Too Loud for the Choir" [AS_OCTAVE_TOO_LOUD] ch8, badges >= 6 | Writ of Flame: a Choir singer wants a Writ. The Crucible will hear her if she brings a second. | Find the singer outside the Crucible. > Stand as Forte's second before Legate Varra Kosk. > The Legate's trial: Forte fights her own second, in the Crucible. | reward: $2000, Heat Rock +3 ASHKAAR
+QUEST (7,38) Adequate Swords Owner: "Adequate Swords" [AS_ADEQUATE_SWORDS] ch8, badges >= 6 | A rival shop has opened across the lane: EXCELLENT SWORDS. The owner of ADEQUATE SWORDS suspects a lie. Lying is a crime. | Test the blades at EXCELLENT SWORDS, across the lane. > Take the result to the Honest Court: the Oath-Scribe in the Hall of Oaths, Pyre Keep. > Tell ADEQUATE SWORDS what the court said. | reward: Metal Coat +2 ASHKAAR
+QUEST (36,14) ER Forge Master (Ch7+): "A Steel Test" [ER_C07_3] ch7, badges >= 6 | Show the forge master a Steel-type Pokémon. | Show the forge master a Steel-type Pokémon. | reward: $1200, Exp. Candy M x3 +1 ASHKAAR
+QUEST (12,31) ER Forge Apprentice (Ch7+): "The Lost Hammer" [ER_C07_7] ch7, badges >= 6 | Find the apprentice's hammer in the Slag Ward. | Find the apprentice's hammer in the Slag Ward. > Bring it back to Forge Apprentice. | reward: $1200, Exp. Candy M x3 +1 ASHKAAR
+(2 more page(s) open in later chapters)
+
+### 250 Cindervault Gym - Entrance
+TRAINERS
+  (7,16) Trainer(3): Camper Flint {HC}: Litwick 48, Salazzle 49, Scovillain 50
+ITEMS: Hyper Potion (7,6)
+DOORS: Cindervault - Forge Terraces [240] (11,23); Cindervault Gym - Puzzle Room 1 [251] (12,4)
+
+### 251 Cindervault Gym - Puzzle Room 1
+TRAINERS
+  (17,20) Trainer(2): Engineer Garran {HC}: Quilava 48, Carkol 49, Ponyta 50
+  (19,14) Trainer(3): Black Belt Ivar {HC}: Combusken 48, Monferno 49, Pignite 50
+ITEMS: Full Heal (23,14)
+DOORS: Cindervault Gym - Entrance [250] (13,25); Cindervault Gym - Warden Arena [253] (14,2); Cindervault Gym - Puzzle Room 2 [252] (5,14)
+
+### 252 Cindervault Gym - Puzzle Room 2
+TRAINERS
+  (8,21) Trainer(3): Engineer Oda {HC}: Monferno 48, Crocalor 49, Pignite 50
+  (18,3) Trainer(3): Cool Trainer Dain {HC}: Numel 48, Darmanitan 49, Cinderace 50
+GIVEN: Cracked-Mould Mastery Hoard: Elemental Seed x2; Cracked-Mould Mastery Hoard: Charcoal
+DOORS: Cindervault Gym - Puzzle Room 1 [251] (14,22)
+
+### 253 Cindervault Gym - Warden Arena
+TRAINERS
+  (10,6) RB Brann: Forgemaster Brann {HC}: Torkoal 50 [@Heat Rock; Drought; Lava Plume/Solar Beam/Earth Power/Clear Smog] | Camerupt 50 [@Cameruptite; Magma Armor; Lava Plume/Earth Power/Rock Slide/Stealth Rock] | Magmortar 51 [@Shuca Berry; Flame Body; Flamethrower/Thunderbolt/Solar Beam/Scorching Sands] | Arcanine 51 [@Shuca Berry; Intimidate; Flare Blitz/Wild Charge/Extreme Speed/Roar] | Ceruledge 52 [@Focus Sash; Flash Fire; Bitter Blade/Shadow Claw/Shadow Sneak/Swords Dance] | Coalossal 53 [@Passho Berry; Steam Engine; Tar Shot/Heat Crash/Stone Edge/Smack Down]
+GIVEN: RB Brann: TM61
+DOORS: Cindervault Gym - Puzzle Room 1 [251] (9,17); Cindervault Gym - Entrance [250] (16,15); Cindervault - Forge Terraces [240] (10,6)
+
+### 660 The Ashmarch
+WILD
+  Land: Slugma 48-52 (12%), Numel 48-52 (10%), Salandit 48-52 (9%), Turtonator 48-52 (9%), Camerupt 48-52 (8%), Capsakid 48-52 (8%), Carkol 48-52 (8%), Druddigon 48-52 (8%), Magmar 48-52 (8%), Sizzlipede 48-52 (8%), Heatmor 48-52 (6%), Magby 48-52 (6%)
+  after Badge 8: Land: Houndour 53-56
+  after Badge 12: Land: Torkoal 68-71, Growlithe 68-71, Skarmory 68-71, Fletchinder 68-71, Charcadet 68-71
+TRAINERS
+  (100,35) Hiker Tuff Trainer(4): Hiker Tuff {HC}: Slugma 49, Growlithe (Hisuian) 49, Charcadet 50, Houndoom 51
+  (55,35) Camper Embry Trainer(4): Camper Embry {HC}: Growlithe 48, Scovillain 49, Magmar 50, Armarouge 51
+  (18,35) Bird Keeper Vesna Trainer(4): Bird Keeper Vesna {HC}: Noctowl 49, Skarmory 50, Talonflame 51
+  (56,35) RB Daro (Ashmarch): Ashkaar Radical Radical Squad (v2) {HC}: Magmar 47, Camerupt 48, Houndoom 49
+ITEMS: Fire Gem (38,12); Ultra Ball (76,12)
+HIDDEN: Max Potion (14,12)
+GIVEN: Sweepers Under-Road Tunnel (Secret): Safety Goggles
+DOORS: The Ironway [661] (0,34); The Cinderhorn 1F [664] (92,50); Emberfall [668] (104,4); Cindervault - Forge Terraces [240] (56,35)
+(6 more page(s) open in later chapters)
+
+## SEEN AGAIN: 230 Mirefen Gym - Entrance, 220 Mirefen
+
+## OFF THE ROAD (this chapter's other maps)
+### 241 Cindervault Pokémon Center
+DOORS: Cindervault - Forge Terraces [240] (11,17)
+
+### 242 Cindervault Mart
+SHOPS: Mart Clerk: Poké Ball, Great Ball, Ultra Ball, Super Potion, Hyper Potion, Burn Heal, Full Heal, Revive, Escape Rope, Super Repel
+DOORS: Cindervault - Forge Terraces [240] (5,9)
+
+### 244 Hearthguild Hall
+DOORS: Cindervault - Slag Ward [249] (10,16)
+
+### 245 Pyre Keep - Rampart
+ITEMS: Dragon Fang (4,11)
+POKEMON: EW Rampart Watch (22,18): trade Tynamo Lv 45 for your Pansear (Ch7+) [EW_C07_TRADE_2]
+DOORS: Cindervault - Forge Terraces [240] (15,23); Pyre Keep - Hall of Oaths [247] (15,5); Pyre Keep - Dragon Roosts [248] (31,12)
+PUZZLE BOXES: c07_rid_4
+QUEST (8,21) ER Rampart Sentry (Ch7+): "Keep the Wild Ones Out" [ER_C07_4] ch7, badges >= 6 | Bring the sentry 2 Super Repels. | Bring the sentry 2 Super Repels. | reward: $1200, Exp. Candy M x3 +1 ASHKAAR
+QUEST (11,22) ER Rampart Watch (Ch7+): "The Ghost on the Wall" [ER_C07_8] ch7, badges >= 6 | Show the watch a Ghost-type Pokémon. | Show the watch a Ghost-type Pokémon. | reward: $1200, Exp. Candy M x3 +1 ASHKAAR
+
+### 246 Pyre Keep - Ember Throne
+ITEMS: Fire Stone (6,17)
+DOORS: Pyre Keep - Hall of Oaths [247] (12,25)
+
+### 247 Pyre Keep - Hall of Oaths
+ITEMS: Fire Gem (28,14)
+DOORS: Pyre Keep - Rampart [245] (15,21); Pyre Keep - Ember Throne [246] (15,5); Pyre Keep - Ancestor Crypts [254] (3,12)
+QUEST (16,15) Herald Pyke: "The Trial of Truth" [AS_TRIAL_OF_TRUTH] ch8, badges >= 7, rank 3 | Ashkaar judges a lie by combat. A Legion officer swears that the night Daro came to Cindervault's Foundry Gate, he only came to talk. You were there. | Testify before the Great Oath-Brazier in the Hall of Oaths. > Your word contradicts Tribune Halden's. Defend it in the Hall, under oath rules. | reward: Flame Orb +4 ASHKAAR
+
+### 248 Pyre Keep - Dragon Roosts
+ITEMS: Dragon Gem (6,5); Max Potion (27,11)
+POKEMON: EW Dragon Roost Keeper (5,9): trade Tympole Lv 45 for your Minior (Ch7+) [EW_C07_TRADE_1]
+DOORS: Cindervault - Forge Terraces [240] (11,21); Pyre Keep - Rampart [245] (1,12)
+QUEST (16,18) Recruit Tamm: "Afraid of Heights" [AS_AFRAID_OF_HEIGHTS] ch8, badges >= 8, rank 2 | A dragon-rider recruit is afraid of heights and has been assigned a Trapinch 'until he's ready'. He has been not-ready for two years. | Spar with Tamm's Trapinch on the roost floor until it's ready (three spars). > Vibrava wants to fly. Tamm does not. | reward: Noibat Lv 36 +3 ASHKAAR
+QUEST (25,8) ER Dragon Roost Keeper (Ch7+): "The Lost Whistle" [ER_C07_2] ch7, badges >= 6 | Find the keeper's dragon whistle in the Slag Ward. | Find the keeper's dragon whistle in the Slag Ward. > Bring it back to Dragon Roost Keeper. | reward: $1200, Exp. Candy M x3 +1 ASHKAAR
+QUEST (23,5) ER Roost Hand (Ch7+): "A Strong Back" [ER_C07_5] ch7, badges >= 6 | Show the roost hand a Mudsdale. | Show the roost hand a Mudsdale. | reward: $1200, Exp. Candy M x3 +1 ASHKAAR
+
+### 249 Cindervault - Slag Ward
+ITEMS: Charcoal (38,28)
+POKEMON: EW Slag Ward Smith (19,25): gift Klink Lv 45 (Ch7+) [EW_C07_GIFT_1]
+DOORS: Hearthguild Hall [244] (10,7); Cindervault - Tap Chamber [255] (20,13)
+PUZZLE BOXES: c07_rid_18
+
+### 254 Pyre Keep - Ancestor Crypts
+TRAINERS
+  (7,15) Trainer(3): Channeler Thessaly {HC}: Slugma 48, Litwick 49, Talonflame 50
+ITEMS: Spell Tag (5,11); Dusk Ball (27,11); Star Piece (19,7)
+DOORS: Pyre Keep - Hall of Oaths [247] (15,27)
+PUZZLE BOXES: c07_seq_10, c07_seq_17
+
+### 255 Cindervault - Tap Chamber
+DOORS: Cindervault - Slag Ward [249] (13,19)
+
+### 644 Miasma Caverns
+WILD
+  Cave: Ariados 45-50 (16%), Garbodor 45-50 (16%), Gloom 45-50 (16%), Muk 45-50 (16%), Salandit 45-50 (16%), Grimer 45-50 (10%), Trubbish 45-50 (10%)
+  Water: Grimer 45-50 (40%), Barboach 45-50 (30%), Basculin 45-50 (30%)
+  after Badge 8: Cave: Koffing 53-56, Skrelp 53-56, Nidorina 53-56, Nidorino 53-56; Water: Skrelp 53-56
+  after Badge 12: Cave: Golbat 68-71, Whirlipede 68-71, Croagunk 68-71, Haunter 68-71, Foongus 68-71, Glimmet 68-71; Water: Mareanie 68-71
+TRAINERS
+  (10,29) Hiker Grubb Trainer(4): Hiker Grubb {HC}: Grimer (Alolan) 47, Trubbish 48, Glimmet 49, Nidoqueen 50
+  (27,38) Scientist Vane Trainer(4): Scientist Vane {HC}: Mareanie 47, Elgyem 48, Grumpig 49, Garbodor 50
+ITEMS: Black Sludge (45,31); TM36 (44,9); Poison Gem (42,11); Dusk Ball (8,25)
+HIDDEN: Black Sludge (27,12)
+POKEMON: EW static HONCHKROW (14,40): battle Honchkrow Lv 45 (Ch7+) [EW_C07_STATIC_1]
+DOORS: Lake Sallow [641] (26,48); Leechman's Walk [640] (4,41); Miasma Caverns B1F [645] (26,6)
+PUZZLE BOXES: c07_lev_7, c07_tog_15
+
+### 645 Miasma Caverns B1F
+WILD
+  Cave: Ariados 47-50 (10%), Ekans 47-50 (10%), Gloom 47-50 (10%), Grimer 47-50 (10%), Pawmo 47-50 (10%), Salandit 47-50 (10%), Skuntank 47-50 (10%), Toxel 47-50 (10%), Trubbish 47-50 (10%), Garbodor 49-50 (5%), Muk 49-50 (5%)
+  after Badge 8: Cave: Weezing 53-56, Skorupi 53-56, Grimer (Alolan) 53-56
+  after Badge 12: Cave: Golbat 68-71, Scolipede 68-71, Glimmet 68-71
+TRAINERS
+  (10,29) Burglar Soot Trainer(4): Burglar Soot {HC}: Morpeko 48, Cacturne 49, Malamar 50
+  (44,29) Poké Maniac Quill Trainer(4): Poké Maniac Quill {HC}: Jangmo-o 47, Golbat 48, Scolipede 49, Muk 50
+ITEMS: Dusk Stone (10,21); PP Up (44,21); Max Revive (27,13)
+HIDDEN: Star Piece (27,33)
+GIVEN: Spore-Crystal Relic Shrine: TM84; Spore-Crystal Relic Shrine: Toxic Orb
+POKEMON: EW static SWANNA (17,17): battle Swanna Lv 45 (Ch7+) [EW_C07_STATIC_2]
+STATIC: Toxtricity (Spore-Crystal Guardian Lv 42) (27,17): Toxtricity Lv 51
+DOORS: Miasma Caverns [644] (26,46)
+PUZZLE BOXES: c07_tog_1, c07_dia_9
+
+### 648 The Weeping Fen
+WILD
+  Land: Corsola (Galarian) 47-51 (18%), Ekans 47-51 (10%), Gloom 47-51 (10%), Salandit 47-51 (10%), Shiinotic 47-51 (10%), Skuntank 47-51 (10%), Gulpin 47-51 (9%), Shroodle 47-51 (9%), Toxel 47-51 (8%), Weezing (Galarian) 48-51 (6%)
+  after Badge 8: Land: Sliggoo 53-56, Koffing 53-56, Skrelp 53-56
+  after Badge 12: Land: Mareanie 68-71
+TRAINERS
+  (16,25) Channeler Lenore Trainer(4): Channeler Lenore {HC}: Corsola (Galarian) 47, Honedge 48, Frillish 49, Dusclops 50
+ITEMS: Dusk Stone (67,25); Revive (7,22); Antidote (62,45)
+HIDDEN: Big Mushroom (37,42)
+GIVEN: Sunk Chapel Bell Secret: Cleanse Tag; Sunk Chapel Bell Secret: Spell Tag
+DOORS: Mirefen [220] (18,0); Leechman's Walk [640] (52,0)
+
+### 651 Scaldwater Pokémon Center
+DOORS: Scaldwater [650] (9,15)
+
+### 658 Lantern Isle
+WILD
+  Land: Fomantis 46-50 (10%), Rockruff 46-50 (10%), Trumbeak 46-50 (10%), Baltoy 46-50 (9%), Sandshrew 46-50 (9%), Drifloon 46-50 (8%), Passimian 46-50 (8%), Stufful 46-50 (8%), Minior 46-50 (6%), Tropius 46-50 (6%), Exeggutor (Alolan) 47-50 (5%), Komala 46-50 (5%), Drampa 47-50 (3%), Turtonator 47-50 (3%)
+  Water: Barboach 46-50 (19%), Basculin 46-50 (18%), Goldeen 46-50 (18%), Mantyke 46-50 (15%), Pyukumuku 46-50 (15%), Wishiwashi 46-50 (15%)
+  OldRod: Corsola 43-48 (50%), Wishiwashi 43-48 (50%)
+  GoodRod: Wishiwashi 46-51 (30%), Corsola 46-51 (25%), Dhelmise 46-51 (23%), Mantine 46-51 (22%)
+  SuperRod: Bruxish 51 (30%), Corsola 51 (20%), Mantine 51 (20%), Veluza 51 (20%), Dhelmise 51 (10%)
+  after Badge 8: Land: Oranguru 53-56, Comfey 53-56; GoodRod: Bruxish 53-56
+  after Badge 12: Land: Steenee 68-71; Water: Tentacool 68-71, Wingull 68-71, Mareanie 68-71; OldRod: Magikarp 68-71; GoodRod: Alomomola 68-71; SuperRod: Alomomola 68-71
+TRAINERS
+  (22,16) Tuber Kiki Trainer(4): Tuber Kiki {HC}: Prinplup 46, Pyukumuku 47, Dewott 48
+  (60,36) Swimmer Leilani Trainer(4): Swimmer Leilani {HC}: Wishiwashi 45, Wartortle 46, Drizzile 47, Sharpedo 48
+  (45,25) Beauty Noelani Trainer(4): Beauty Noelani {HC}: Fomantis 45, Steenee 46, Grovyle 47, Tropius (Velmoran) 48, Exeggutor (Alolan) 48
+  (29,34) Bird Keeper Keoni Trainer(4): Bird Keeper Keoni {HC}: Swablu 45, Corvisquire 46, Minior 47, Toucannon 48
+  (44,35) Fisherman Makoa Trainer(4): Fisherman Makoa {HC}: Mantyke 45, Carvanha 47, Seel 48
+ITEMS: Sun Stone (12,24); Net Ball (58,22); Shell Bell (50,41)
+HIDDEN: Pearl String (28,41)
+GIVEN: Lighthouse Keeper's Logbook: Luminous Moss; Lighthouse Keeper's Logbook: Big Pearl; Friendly Cove Lapras: Mystic Water
+STATIC: Friendly Cove Lapras (20,46): Lapras Lv 48
+DOORS: Lake Sallow [641] (14,0)
+
+### 642 Lake Sallow Burrow
+WILD
+  Cave: Numel 45-49 (10%), Salandit 45-49 (10%), Baltoy 45-49 (9%), Sandshrew 45-49 (9%), Capsakid 45-49 (8%), Drifloon 45-49 (8%), Flaaffy 45-49 (8%), Golett 45-49 (8%), Grimer 45-49 (8%), Maschiff 45-49 (8%), Pansear 45-49 (8%), Buneary 45-49 (6%)
+ITEMS: Exp. Candy M (24,7); Heart Scale (18,7); Sharp Beak (21,10)
+
+### 643 Miasma Caverns Soot Cellar
+WILD
+  Cave: Ariados 45-50 (16%), Garbodor 45-50 (16%), Gloom 45-50 (16%), Muk 45-50 (16%), Salandit 45-50 (16%), Grimer 45-50 (10%), Trubbish 45-50 (10%)
+ITEMS: Exp. Candy M (16,6); Heart Scale (20,9); Shiny Stone (23,13)
+
+### 639 Leechman's Walk Sump
+WILD
+  Cave: Ekans 44-48 (13%), Bellsprout 44-48 (8%), Gloom 44-48 (8%), Gulpin 44-48 (8%), Salandit 44-48 (8%), Shroodle 44-48 (8%), Stunky 44-48 (8%), Toedscool 44-48 (8%), Skuntank 44-48 (7%), Toxel 44-48 (7%), Seviper 44-48 (6%), Zangoose 44-48 (6%), Carnivine 45-48 (5%)
+ITEMS: Exp. Candy M (8,11); Heart Scale (18,8); Water Stone (13,10)
+STATIC: RB Sump-Stalker Toedscruel (19,14): boss Sump-Stalker Toedscruel Toedscruel Lv 52, 2 bar(s) [Leaf Storm/Earth Power/Sludge Bomb/Growth]
+
+### 646 Miasma Caverns Rust Hollow
+WILD
+  Cave: Ariados 47-50 (10%), Ekans 47-50 (10%), Gloom 47-50 (10%), Grimer 47-50 (10%), Pawmo 47-50 (10%), Salandit 47-50 (10%), Skuntank 47-50 (10%), Toxel 47-50 (10%), Trubbish 47-50 (10%), Garbodor 49-50 (5%), Muk 49-50 (5%)
+ITEMS: Exp. Candy M (5,11); Heart Scale (22,9); Scope Lens (10,10)
+
+### 647 Lake Sallow Den
+WILD
+  Cave: Numel 45-49 (10%), Salandit 45-49 (10%), Baltoy 45-49 (9%), Sandshrew 45-49 (9%), Capsakid 45-49 (8%), Drifloon 45-49 (8%), Flaaffy 45-49 (8%), Golett 45-49 (8%), Grimer 45-49 (8%), Maschiff 45-49 (8%), Pansear 45-49 (8%), Buneary 45-49 (6%)
+ITEMS: Exp. Candy M (21,10); Heart Scale (15,13); Wide Lens (22,15)
+
+### 649 Miasma Caverns Sump
+WILD
+  Cave: Ariados 45-50 (16%), Garbodor 45-50 (16%), Gloom 45-50 (16%), Muk 45-50 (16%), Salandit 45-50 (16%), Grimer 45-50 (10%), Trubbish 45-50 (10%)
+ITEMS: Exp. Candy M (25,7); Heart Scale (7,10); Hard Stone (21,9)
+
+### 653 Leechman's Walk Rat Run
+WILD
+  Cave: Ekans 44-48 (13%), Bellsprout 44-48 (8%), Gloom 44-48 (8%), Gulpin 44-48 (8%), Salandit 44-48 (8%), Shroodle 44-48 (8%), Stunky 44-48 (8%), Toedscool 44-48 (8%), Skuntank 44-48 (7%), Toxel 44-48 (7%), Seviper 44-48 (6%), Zangoose 44-48 (6%), Carnivine 45-48 (5%)
+ITEMS: Exp. Candy M (9,15); Heart Scale (23,10); Soft Sand (25,14)
+
+### 654 Miasma Caverns Gutter Hole
+WILD
+  Cave: Ariados 47-50 (10%), Ekans 47-50 (10%), Gloom 47-50 (10%), Grimer 47-50 (10%), Pawmo 47-50 (10%), Salandit 47-50 (10%), Skuntank 47-50 (10%), Toxel 47-50 (10%), Trubbish 47-50 (10%), Garbodor 49-50 (5%), Muk 49-50 (5%)
+ITEMS: Exp. Candy M (7,9); Heart Scale (29,9); Moon Stone (10,12)
+
+### 655 Lake Sallow Grotto
+WILD
+  Cave: Numel 45-49 (10%), Salandit 45-49 (10%), Baltoy 45-49 (9%), Sandshrew 45-49 (9%), Capsakid 45-49 (8%), Drifloon 45-49 (8%), Flaaffy 45-49 (8%), Golett 45-49 (8%), Grimer 45-49 (8%), Maschiff 45-49 (8%), Pansear 45-49 (8%), Buneary 45-49 (6%)
+ITEMS: Exp. Candy M (4,14); Heart Scale (22,15); Twisted Spoon (9,15)
+

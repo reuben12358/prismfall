@@ -82,8 +82,34 @@ def place(by, specs, gone, cache, taken, load_n, seg, ch, kinds, rng, avoid=None
     return None, None
 
 
+def asks_too_early(ers):
+    """Errands that ask for a species or a type nobody can catch in the wild by their chapter (chapter n is played
+    with n - 1 badges). The planner only picks what is catchable, but the tables move afterwards: Shinx left the
+    early grass when the badge tiers came in and a Chapter 1 kid went on asking for one (REVIEW 46)."""
+    rows = list(csv.DictReader(open(os.path.join(ROOT, 'design', 'pokemon_by_badge.csv'), encoding='utf-8')))
+    sp, ty = {}, {}
+    for r in rows:
+        if not r['how'].startswith('wild'): continue
+        b = int(r['badges'])
+        k = r['id'].split('_')[0]; sp[k] = min(sp.get(k, 99), b)
+        for t in r['types'].upper().split('/'): ty[t] = min(ty.get(t, 99), b)
+    bad = []
+    for e in ers:
+        b = e['chapter'] - 1
+        if e['kind'] == 'show' and sp.get(e.get('species'), 99) > b:
+            bad.append('%s (Chapter %d, %s): %s is in the wild from badge %s' % (e['id'], e['chapter'], e.get('giver'), e['species'], sp.get(e['species'], 'never')))
+        if e['kind'] == 'type' and ty.get(e.get('type'), 99) > b:
+            bad.append('%s (Chapter %d, %s): no wild %s type before badge %s' % (e['id'], e['chapter'], e.get('giver'), e['type'], ty.get(e['type'], 'never')))
+    return bad
+
+
 def main():
     ers = load()
+    if '--check' in sys.argv:                  # reads only: nothing is planned or written
+        bad = asks_too_early(ers)
+        for b in bad: print('ASKS TOO EARLY: ' + b)
+        print('plan_errands --check: %d errands, %d ask for something not catchable yet' % (len(ers), len(bad)))
+        sys.exit(1 if bad else 0)
     by = PB.maps_json()
     specs = PB.spec_index()
     gone = PB.H.retired()
@@ -153,6 +179,7 @@ def main():
              or (e['kind'] == 'deliver' and not e.get('to'))]
     print('plan_errands: %d errands (%s); %d still need their lines' % (len(ers), ', '.join(
         '%d %s' % (sum(1 for e in ers if e['kind'] == k), k) for k in KINDS), len(blank)))
+    for b in asks_too_early(ers): print('ASKS TOO EARLY: ' + b)
     if blank and '--strict' in sys.argv: sys.exit(1)
 
 

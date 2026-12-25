@@ -3,38 +3,38 @@
 # with route/story trainers (Hard = v+100, Casual = v+200 follow the BALANCE.md scheme; Core falls back to v).
 # Moves are left out on purpose: Essentials gives each Pokémon its last four level-up moves (always legal).
 #-------------------------------
-# AS_LITTLE_CRUCIBLE - the Legion recruiting barge, Saltmere harbour (after Gym 2, cap 23; Revision 16 moved it past
+# AS_LITTLE_CRUCIBLE - the Legion recruiting barge, Saltmere harbour (after Gym 2, cap 35, board level 32; Revision 16 moved it past
 # Tamsin because Fire is her answer). Gauntlet, no healing, then Cinderpaw (Litleo 21, 2 bars). Levels: trainer designer.
 [ASHKAAR_SOLDIER_M,Rekk,50]
 LoseText = Ha! Good hit. Do it again sometime. Not to me.
-Pokemon = SIZZLIPEDE,19
+Pokemon = SIZZLIPEDE,29
     IV = 15
-Pokemon = CARKOL,19
+Pokemon = CARKOL,30
     IV = 15
 #-------------------------------
 [ASHKAAR_SOLDIER_F,Vasha,50]
 LoseText = The Sergeant's going to make me run laps. Worth it.
-Pokemon = CAPSAKID,19
+Pokemon = CAPSAKID,30
     IV = 15
-Pokemon = HOUNDOUR,20
+Pokemon = HOUNDOOM,31
     IV = 15
 #-------------------------------
 [ASHKAAR_OFFICER,Brakka,50]
 LoseText = Three for three. Honest work.
 Items = SUPERPOTION
-Pokemon = SALANDIT,20
+Pokemon = SALANDIT,31
     IV = 18
-Pokemon = NUMEL,20
+Pokemon = NUMEL,31
     IV = 18
-Pokemon = FLETCHINDER,21
+Pokemon = FLETCHINDER,32
     IV = 18
 #-------------------------------
-# IS_SKALDS_SAGA - Gorm the dock bully, Ebbmouth (before Gym 3, cap 23)
+# IS_SKALDS_SAGA - Gorm the dock bully, Ebbmouth (opens in Chapter 4, cap 40, board level 37)
 [SAILOR,Gorm,50]
 LoseText = Fine! Walk on my crates. See if I care.
-Pokemon = KRABBY,20
+Pokemon = KINGLER,36
     IV = 15
-Pokemon = MAKUHITA,21
+Pokemon = HARIYAMA,37
     IV = 15
 #-------------------------------
 # NA_PIT_RINGER - the Iron Pit bracket, Ironreach (after Gym 7, home cap 56; the Pit's map regulars are 52-54).

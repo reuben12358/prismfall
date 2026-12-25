@@ -14,7 +14,8 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
 - [ ] **Who wears the red scarf** (2026-12-25, REVIEW 48). The art: Tessa has it (sprite, portrait, VS), Reid has an orange jacket and no scarf. The words match that today
   (Vex's "red scarf" is Tessa; Reid's five lines say "orange jacket"). Gemini wants Reid to keep "the iconic red scarf" and Tessa to be "ink-fingers", which needs both redrawn.
 - [ ] **Is "Meridian" banned as a word, or only the company?** (2026-12-25, REVIEW 48.) The list of 12-20 names it; six location signs (612 The Meridian Mainline, 951, 198, 199, 699,
-  983 "Voss's Office") and 73 quest lines still say it on a new save. If it's the word: Gemini renames, Claude adds it to the text check.
+  983 "Voss's Office") and 73 quest lines still say it on a new save. If it's the word: Gemini renames, Claude adds it to the text check. The same question for
+  "Salt-Rake Morwen" (she gives a Chapter 2 errand), Gentleman Aldous's "Meridian stagecoach" on Candle Down and the "Travelling Octave" singers.
 - [ ] **The four routes, started over** (Reuben, 2026-12-24 20:16: "from scratch, not rehash what u wrote previously"; `scratch/endings/ROUTES_LIEUTENANTS.md`,
   and its own Claude Doc). One lieutenant is what's left after Orin on each route: the Mask (Reid, Ilana, Ogerpon), the Charter (Tessa and Roman, Hollis,
   the White Flame), the Thaw (Mila and Juno, Solis, Kyogre and four more), the Hollow Jewel (Vex, Giratina, Reid last). Thirteen endings. **Waiting for his six
@@ -25,7 +26,7 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
 ## Claude
 
 - [ ] **The walkthrough** (Reuben, 2026-12-25: "a bigjra style walkthrough for my game so far with everything in detail"). His Claude Doc, written a chapter at a time from the built game
-  (`tools/walkthrough/facts.rb`; real-engine walk transcripts with `RB_BLIND=1`). Done: how to read it, Chapters 1 to 6 (Chapter 5's four four-badge quests were listed a chapter late; corrected 12-25). What it turns up gets fixed if it's mine (REVIEW 46) and listed for him at the doc's end.
+  (`tools/walkthrough/facts.rb`; real-engine walk transcripts with `RB_BLIND=1`). Done: how to read it, Chapters 1 to 8 (Chapter 5's four four-badge quests were listed a chapter late; corrected 12-25). Fact sheets for 6, 7 and 8 are in `docs/walkthrough/`; refresh the test folder's PBS before making one (`tools/run_checks.sh` does it; a single suite does not). What it turns up gets fixed if it's mine (REVIEW 46) and listed for him at the doc's end.
 - [x] **`run_ruin_patrols` failed once in a full run** (2026-12-24). Not the game: the test's patrol is drawn from the player's id, which a new game makes at random, so the fight was
   a different pair every run, and it wanted six counted hits where a Flame Orb or recoil can finish a foe (five to eight over 14 ids). The id is pinned and the count is "at least four".
 - [x] **Quests' "Rec. Lv." on the board was on the old level curve** (Reuben, 2026-12-25: "start working on the fixes!"). Every board level sat two or three under the cap of before the
@@ -62,6 +63,18 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
 - [ ] **(Gemini)** **Velmoran forms wave 2 art** (Reuben, 2026-12-13): the same asset set as v19 for BALTOY_1, CLAYDOL_1 (Ossaria, Rock/Ghost tomb idols), MURKROW_1, HONCHKROW_1 (Crownhaven, Steel/Dark gilt crows), KRICKETOT_1, KRICKETUNE_1 (Bug/Steel choir bells). Sketches and palettes in `design/VELMORA_FORMS.md`.
 - [ ] **Pass 2 (Claude refines Claude's own maps):** every row in `mapgen/REFINE_QUEUE.md`. Tap Chamber 255 done 2026-11-26 (the crisis staged, actors leave on self switches, every branch and the lose path checked in the engine: `tools/harness/visual/ch8/007_TapCapture.rb`; its Ch8 neighbours 244/249 have their story layer, `mapgen/layouts/story_ch8.py`). Still open: the stage-direction pass: bracketed narration becomes move routes, emotes and screen effects (`design/MAPGEN.md`).
 
+- [ ] **`run_drowned_faces` failed once in a full run** (2026-12-25, `checks_1225g`: "a hit takes the face off", "one round bare and it has found another"; the other 90 passed).
+  It passes alone, ten times out of ten, in both test folders. The test builds its Mewtwo with a random nature, but pinning the nature made a different check fail
+  ("Fairy does about half of what Fighting does"), so that isn't the whole of it. Not the game as far as I can tell: find what the round count depends on and pin it.
+- [x] **Gemini's plan, item 5: the small cleanups** (2026-12-25, REVIEW 49). Four errands asked for a Pokémon or a type not catchable yet (Shinx, two Ground types, a Shuppet): changed or
+  moved a chapter, and `plan_errands.py --check` is in the suite. Bedside Manner goes by S146 now (Wenlow alive on new saves; S179 retired). `Core 092_OldNotes.rb` closes the Ringing Wood note.
+- [x] **Found walking Chapters 7 and 8** (2026-12-25, REVIEW 49). The altar Heatran sleeps on new saves (there were two after the credits); Toxtricity 42 -> 51 and Turtonator "Ember" 80 -> 87;
+  656 badge-tier slots onto [cap - 6, cap - 3], and the validator holds them there; Kaito's "run west" (the bridge is north and east of Ironreach); the bridge's look-at spot told the
+  scene before it happened; "Papers for Scaldwater" named the wrong person.
+- [x] **Quest fights far under their own board** (2026-12-25). Twelve quests fought teams 5 to 32 levels under their "Rec. Lv." (borrowed story teams, or the quest's unlock had moved).
+  Teams re-levelled or given their own versions (Sergeant v56/v57, Lieutenant v58, Grane v59; Hard +100, Casual +200); the Legate's Haxorus 83 -> 89. Seventeen boards now read three
+  under the cap their quest opens at. This takes back part of the call of `ae5ad68d` ("six early quests show their place's level, not the badge's"): the board is read by a player
+  who can only take the quest at eight or twelve badges, and its gift is floored to that badge anyway. `tools/audit/quest_fights.py` is in the suite.
 - [x] **Gemini's copy for my stand-ins and both new battlebacks** (2026-12-25, REVIEW 48): Tamsin's shuttle line, Glide Cycles, Dye-Master Halden, the vault's number out of
   Chapter 4 (without "Meridian"), `field_silkwood_rime` on the Rimewood and `field_airship_deck` under the Solis fight (`EBDX Bridge 022`, `MAP_ART`). Skyreach Gym keeps Stormfront's own deck.
 

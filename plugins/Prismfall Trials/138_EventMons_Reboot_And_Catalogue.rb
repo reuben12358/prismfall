@@ -30,7 +30,7 @@ em.register(:NA_SUMP_SABLEYE, {
   :why => "Guards its gem hoard in the flooded shafts"
 })
 em.register(:AS_BOSS_HAXORUS, {
-  :species => :HAXORUS, :level => 83, :ability => :MOLDBREAKER, :kind => :boss, :chapter => 19,
+  :species => :HAXORUS, :level => 89, :ability => :MOLDBREAKER, :kind => :boss, :chapter => 19,
   :nature => :JOLLY, :ivs => 28, :moves => [:OUTRAGE, :EARTHQUAKE, :IRONTAIL, :DRAGONDANCE],
   :field => :DRAGONS_DEN,
   :boss => {

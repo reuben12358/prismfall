@@ -489,13 +489,15 @@ tr.quest(:AS_BRAZIER_WRIT, {
 # Post-game, 18 badges (Mega Audino is Normal/Fairy: it answers Ysolde, Nyx and Sigrun, so rule R4 holds it until the
 # last badge): Wenlow and the Quiet Ward (Audinite).
 tr.quest(:NA_BEDSIDE_MANNER, {
-  :trial => :NADIR, :title => "Bedside Manner", :giver => "Corvin", :map => 223,
+  :trial => :NADIR, :title => "Bedside Manner", :giver => "the Infirmary", :map => 223,
   :where => "Corvin Mott's Infirmary, Mirefen", :rank => 1, :points => 2, :rec_level => 91, :chapter => 21,
   :unlock => "badges >= 18", :board => true, :tags => [:mega, :kindness],
-  :summary => "CHALK, IN A ROUND HAND THAT NOBODY HAS RUBBED OUT: INFIRMARY NEEDS VISITORS. NOT DOCTORS. JUST VISITORS. - W.",
-  :steps => { :ask => "Corvin asks you to do what Wenlow did: sit with the Quiet Ward's patients.",
+  # The board and the steps are read on both roads (Wenlow alive and asking, new story; Corvin asking for him after
+  # the Sump Purge, old story), so they name neither. Who says what is in the scenes.
+  :summary => "CHALK, IN A ROUND HAND: INFIRMARY NEEDS VISITORS. NOT DOCTORS. JUST VISITORS. - W.",
+  :steps => { :ask => "The Infirmary wants visitors for the Quiet Ward's patients.",
               :beds => "Sit with three of the Quiet Ward's patients.",
-              :return => "Tell Corvin how the visits went." },
+              :return => "Go back to the front ward and say how the visits went." },
   :reward => { :items => [[:AUDINITE, 1]] },
   :scenes => {
     :offer => [
@@ -516,9 +518,9 @@ tr.quest(:NA_BEDSIDE_MANNER, {
       [:WENLOW, :happy, "Bring it back and show her sometime! She'd like that."],
       { :complete => true }
     ],
-    # Wenlow dies in the Sump Purge (Ch16), before this quest can open (18 badges): Corvin gives it, using
-    # Wenlow's chalk note, and the visits still happen (Gemini review 2026-11-21). The :offer/:return scenes
-    # above stay for a save where WENLOW_ALIVE is somehow still on.
+    # Old story: Wenlow dies in the Sump Purge (Ch16, S146), before this quest can open (18 badges): Corvin gives
+    # it, using Wenlow's chalk note, and the visits still happen (Gemini review 2026-11-21). New story: there is no
+    # Purge, Wenlow is alive, and the :offer/:return scenes above are the ones that play (Trials 152 picks by S146).
     :corvin_offer => [
       [:CORVIN, :sad, "You read the board. He chalked that up the week he started. I've not had the heart to rub it out."],
       [:CORVIN, :neutral, "He talked to them. Every one. Said their eyes moved. ...They do. I checked. I'm a doctor."],

@@ -176,7 +176,7 @@ events:
       - 'Kaito: Don''t make one you won''t keep.'
       - 'Kaito: You didn''t budge an inch when my team leaned in. That''s the kind of root a miner respects.'
       - '\pf[KAITO,serious,,RB Kaito]Kaito: Wait—my quarry foreman just flagged the Ore-Bridge signal box. Someone pulled the deep-rail codes after dark.'
-      - 'Kaito: Run west down the Ironway to the Ore-Bridge! If Hollis''s people get those codes, the Fist Plate is exposed!'
+      - 'Kaito: Run back up the Long Drop and east to the Ore-Bridge! If Hollis''s people get those codes, the Fist Plate is exposed!'
       - selfswitch: [A, true]
       else:
       - {script: 'pfm_set(:ch9_kaito_lost)'}
@@ -184,7 +184,7 @@ events:
     move: fixed
     graphic: {sprite: KAITO, dir: down}
     commands: ['Kaito: You didn''t budge an inch when my team leaned in. That''s the kind of root a miner respects.', '\pf[KAITO,serious,,RB Kaito]Kaito: Wait—my
-        quarry foreman just flagged the Ore-Bridge signal box. Someone pulled the deep-rail codes after dark.', 'Kaito: Run west down the Ironway to the Ore-Bridge!
-        If Hollis''s people get those codes, the Fist Plate is exposed!']
+        quarry foreman just flagged the Ore-Bridge signal box. Someone pulled the deep-rail codes after dark.', 'Kaito: Run back up the Long Drop and east to the
+        Ore-Bridge! If Hollis''s people get those codes, the Fist Plate is exposed!']
     cond: {self: A}
   story: reboot_gyms

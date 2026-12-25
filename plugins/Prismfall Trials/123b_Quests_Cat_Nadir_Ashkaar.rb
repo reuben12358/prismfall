@@ -89,7 +89,7 @@ tr.quest(:NA_CLEAN_WATER, {
 #===============================================================================
 tr.quest(:NA_NOODLE_SCORE, {
   :trial => :NADIR, :title => "A Five Out of Ten", :giver => "the noodle-cart cook", :map => 220,
-  :where => "Mirefen", :rank => 1, :points => 2, :rec_level => 45, :chapter => 7,
+  :where => "Mirefen", :rank => 1, :points => 2, :rec_level => 56, :chapter => 7,
   :unlock => "badges >= 8", :board => true, :tags => [:comedy, :event_mon],
   :summary => "Mirefen's noodle cart rates its customers out of ten. Nobody has scored above a four. Corvin has a two and comes daily.",
   :steps => { :ask => "Find out how the noodle cart scores people.",
@@ -229,7 +229,7 @@ tr.quest(:NA_LIFT_STRIKE, {
       { :step => :choose },
       { :choice => [:LIFT_OFFICER, :angry, "Well? The cages hang silent over the drop. Whose orders are you carrying?"], :cancel => 3, :options => [
         ["Stand with the union and drive off the Directorate strikebreakers! (Battle)", [
-          { :trainer => [:MERIDIAN_DIRECTORATE, "Grane", 0], :field => :FACTORY,
+          { :trainer => [:MERIDIAN_DIRECTORATE, "Grane", 59], :field => :FACTORY,
             :won => [
               [:LIFT_OFFICER, :shocked, "Tch... stand down, squad. Tell Meridian Logistics to ship the brake assemblies by noon."],
               { :effects => "HOLLOW+1" },
@@ -499,7 +499,7 @@ tr.quest(:AS_DRUDDIGON, {
 #===============================================================================
 tr.quest(:AS_ASHES, {
   :trial => :ASHKAAR, :title => "Ashes Home", :giver => "the Legion quartermaster", :map => 650,
-  :where => "Scaldwater", :rank => 2, :points => 4, :rec_level => 50, :chapter => 8,
+  :where => "Scaldwater", :rank => 2, :points => 4, :rec_level => 56, :chapter => 8,
   :unlock => "badges >= 8", :board => true, :tags => [:escort, :kindness, :event_mon, :war],
   :summary => "A Nadir-born legionnaire died at the caldera. His Houndour won't leave his urn. Somebody has to carry both of them home to Scaldwater.",
   :steps => { :ask => "Carry the urn (and the Houndour) along the Sulfur Reach to Scaldwater.",
@@ -530,7 +530,7 @@ tr.quest(:AS_ASHES, {
         ["Take the short canyon road directly into Scaldwater. (Deserter ambush!)", [
           [:CANYON_DESERTER, :angry, "Silver-trimmed Legion urn fetches three weeks' rations. Set it down and keep walking."],
           { :script => proc { |_ctx| Pokemon.play_cry(:HOUNDOUR, 0) rescue nil } },
-          { :trainer => [:MERIDIAN_DIRECTORATE, "Sergeant", 6], :field => :VOLCANIC,
+          { :trainer => [:MERIDIAN_DIRECTORATE, "Sergeant", 56], :field => :VOLCANIC,
             :won => [
               { :step => :home },
               [:CANYON_DESERTER, :panic, "Crazy dog... keep the tin!"],
@@ -560,7 +560,7 @@ tr.quest(:AS_ASHES, {
 #===============================================================================
 tr.quest(:AS_EGG_RUN, {
   :trial => :ASHKAAR, :title => "The Egg Run", :giver => "the Roost-mistress", :map => 248,
-  :where => "the Dragon Roosts, Cindervault", :rank => 3, :points => 4, :rec_level => 54, :chapter => 9,
+  :where => "the Dragon Roosts, Cindervault", :rank => 3, :points => 4, :rec_level => 71, :chapter => 9,
   :unlock => "badges >= 12", :board => true, :tags => [:escort, :stealth, :event_mon],
   :summary => "Carry a warm dragon egg across the Cinderhorn to the far roost. Egg-hunters know the route. The egg must not get cold.",
   :steps => { :ask => "Cross the Cinderhorn with the egg; stay near lava vents to keep it warm.",
@@ -579,7 +579,7 @@ tr.quest(:AS_EGG_RUN, {
         ["Hop from thermal vent to thermal vent, ready to fight off any egg-hunter ambush!", [
           { :se => "Anim/Fire1" },
           "The egg pulses warm against your ribs beside Vent Two — right as an ambush steps out from behind the basalt stack!",
-          { :trainer => [:MERIDIAN_DIRECTORATE, "Sergeant", 6], :field => :VOLCANIC,
+          { :trainer => [:MERIDIAN_DIRECTORATE, "Sergeant", 57], :field => :VOLCANIC,
             :won => [
               { :step => :roost },
               "At the far roost's warm stone nest, the egg wobbles hard in your palms — hairline cracks glowing softly in the dusk light!",

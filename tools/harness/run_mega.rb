@@ -803,6 +803,24 @@ lines = TRANSCRIPT[t0..].join("\n")
 check("...and Brann sets the chip himself, for the lad", tr.done?(:AS_BLACKSMITHS_PRIDE) && lines.include?("Steadiest pair of hands") &&
       lines.include?("Magnus"))
 $game_switches[146] = false
+# Bedside Manner (18 badges). Wenlow asks while he is alive, which is every new-story save (no Sump Purge there).
+# Corvin asks in his place only after the Purge (S146). Until 2026-12-25 Corvin's rows had no condition.
+set_badges(18)
+check("Bedside Manner is open at 18 badges", tr.state(:NA_BEDSIDE_MANNER) == :available)
+check("with Wenlow alive he gives Bedside Manner and Corvin does not",
+      pf_trial_ready?(:WENLOW_INFIRMARY) && !pf_trial_ready?(:CORVIN_INFIRMARY))
+$game_switches[146] = true
+check("after the Sump Purge Corvin gives it for him and Wenlow's rows are gone",
+      pf_trial_ready?(:CORVIN_INFIRMARY) && !pf_trial_ready?(:WENLOW_INFIRMARY))
+t0 = TRANSCRIPT.length
+pf_trial_talk(:CORVIN_INFIRMARY)
+check("...in Corvin's words, not Wenlow's", TRANSCRIPT[t0..].join("\n").include?("not had the heart to rub it out"))
+tr.reset(:NA_BEDSIDE_MANNER)
+$game_switches[146] = false
+t0 = TRANSCRIPT.length
+pf_trial_talk(:WENLOW_INFIRMARY)
+check("...and alive, Wenlow asks himself ('They like new voices')", TRANSCRIPT[t0..].join("\n").include?("They like new voices"))
+tr.reset(:NA_BEDSIDE_MANNER)
 set_badges(16)   # the Old Pincer waits for 16 badges since the Ring moved to 15 (Bug answers Nyx); Lv 78 like the Matriarch
 $player.party = [mk(:CHARIZARD, 86, [:FLAMETHROWER, :AIRSLASH, :ROOST, :DRAGONPULSE], :CHARIZARDITEY),
                  mk(:TOGEKISS, 86, [:AIRSLASH, :DAZZLINGGLEAM, :ROOST, :FLAMETHROWER], :LEFTOVERS)]

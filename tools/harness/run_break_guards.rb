@@ -1849,6 +1849,31 @@ check("Fernveil's rank dungeons: #{pmd[:n]} floors and boss chambers generate, e
         [sizes, acted.uniq, log.errors.map { |e| e[:message][0, 160] }].inspect)
 end
 
+# The Ringing Wood: the old loft scene opens the note and no scene closed it (REVIEW 46). Core 092 closes it once you
+# stand in Cocoonfall Hollow, or anywhere once the Hollow's last scene has played; a save that never got it is untouched.
+load File.expand_path("../../maps_out/Plugins/Prismfall Maps/006_MapStory.rb", __dir__) if !$PokemonGlobal.respond_to?(:pf_quests)
+keep_notes = keep_map = keep_sw = nil
+begin
+  notes = $PokemonGlobal.pf_quests
+  keep_notes = notes.dup; keep_map = $game_map.map_id; keep_sw = $game_self_switches[[548, 0, "OUTRO"]]
+  go = proc { |mid| $game_map.instance_variable_set(:@map_id, mid); Prismfall::OldNotes.tidy }
+  notes.delete(:ringing_wood); $game_self_switches[[548, 0, "OUTRO"]] = false
+  go.call(548)
+  a = notes[:ringing_wood].nil?
+  notes[:ringing_wood] = { :title => "The Ringing Wood", :text => "", :done => false }
+  go.call(525)
+  b = notes[:ringing_wood][:done] == false
+  go.call(548)
+  c = notes[:ringing_wood][:done] == true
+  notes[:ringing_wood][:done] = false; $game_self_switches[[548, 0, "OUTRO"]] = true
+  go.call(100)
+  d = notes[:ringing_wood][:done] == true
+  check("The Ringing Wood closes in Cocoonfall Hollow (or after its last scene), stays open in the Deepwood, and is never opened by the fix",
+        a && b && c && d, [a, b, c, d].inspect)
+ensure
+  $PokemonGlobal.pf_quests = keep_notes if keep_notes; $game_map.instance_variable_set(:@map_id, keep_map); $game_self_switches[[548, 0, "OUTRO"]] = keep_sw
+end
+
 passed = RESULTS.count { |r| r[1] }
 puts "\n#{passed}/#{RESULTS.size} passed"
 exit(passed == RESULTS.size ? 0 : 1)

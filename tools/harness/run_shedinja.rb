@@ -3,7 +3,7 @@
 #   PRISM_RUN_DIR=<private run copy> ruby tools/harness/run_shedinja.rb [--all]
 #
 # Reuben, 2026-12-19: "every major fight in the game after the availability of shedinja needs to have some way to
-# not get cheesed by a shedinja". Nincada is in the grass from Badge 12 on (pbs/encounters_badgetiers.txt, Lv 70-73),
+# not get cheesed by a shedinja". Nincada is in the grass from Badge 12 on (pbs/encounters_badgetiers.txt, Lv 68-71 since 2026-12-25; the cap is 74 by then),
 # so every major fight with a Pokemon at Lv 70 or more is checked: the Wardens, the rivals, the story's named bosses,
 # the bound legends and the Eighteen, the post-game's Unseen Quorum (placed or not), on every difficulty, as the reboot's events start them (and the Eighteen and the
 # rival's memory, which code starts). Events on a reboot save: the reboot's own and the old ones it keeps.
