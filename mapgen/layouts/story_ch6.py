@@ -1001,7 +1001,7 @@ GAP_CAIRN = [
     S('pfm_flash(230, 240, 255, 6, 50)'), {'wait': 16}, S('pfm_pan_home(24)'),
     MV(OLD_PILGRIM, ['face_player'])] + SCAR
 CROWN_ROAD = {
-    602: [c6_sign('Candle Down East Sign', "CANDLE DOWN — The Crown Road. ↙ Wallshadow Row · ↘ the Meridian Mainline · ↑ the "
+    602: [c6_sign('Candle Down East Sign', "CANDLE DOWN — The Crown Road. ↙ Wallshadow Row · ↘ the Crownland Mainline · ↑ the "
                   "Highwold. Light one for whoever you've lost."),
           c6_sign('Roadside Candle Cairn W', "Twelve candles in the niche. Twelve on the next one. And the next."),
           c6_sign('Roadside Candle Cairn E', "Twelve candles in the niche. Twelve on the next one. And the next."),
