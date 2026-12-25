@@ -38,14 +38,28 @@ def teams():
     return out
 
 
+def segments():
+    import json
+    try:
+        return {m['id']: m['segment'] for m in json.load(open(os.path.join(ROOT, 'design', 'maps.json'), encoding='utf-8'))['maps']
+                if isinstance(m.get('segment'), int) and not m.get('postgame')}
+    except Exception:
+        return {}
+
+
+SEGMENT = segments()
+
+
 def main():
     cp, tm = caps(), teams()
     rows = []
     boards = set()
     for f in sorted(glob.glob(os.path.join(ROOT, 'plugins', 'Prismfall Trials', '1*.rb'))):
         src = open(f, encoding='utf-8').read()
-        for p in re.split(r'\n(?=\w+\.(?:quest|call)\(:)', src):
-            m = re.match(r'\w+\.quest\(:(\w+)', p)
+        # tr.quest(:ID, ...) and the helpers that wrap it: pf_reboot_simple_quest(tr, :ID, ...) (found 12-26: Orchard Troop's
+        # board said Lv 23 for a quest that opens at eight badges, and this check never read a helper's quest)
+        for p in re.split(r'\n(?=\w+\.(?:quest|call)\(:|\w*quest\w*\(\w+, :)', src):
+            m = re.match(r'\w+\.quest\(:(\w+)', p) or re.match(r'\w*quest\w*\(\w+, :(\w+)', p)
             if not m: continue
             rec = re.search(r':rec_level\s*=>\s*(\d+)', p)
             unl = re.search(r':unlock\s*=>\s*"([^"]*)"', p)
@@ -53,8 +67,13 @@ def main():
             rec = int(rec.group(1)) if rec else None
             ch = re.search(r'var\(102\) >= (\d+)', unl.group(1)) if unl else None      # a chapter gate: chapter n is walked holding n - 1 badges
             held = max(int(b.group(1)) if b else 0, int(ch.group(1)) - 1 if ch else 0) if (b or ch) else None
+            # a quest also waits for its giver's map: one in a later town opens when the road gets there (maps.json `segment`)
+            qm = re.search(r':map\s*=>\s*(\d+)', p)
+            seg = SEGMENT.get(int(qm.group(1))) if qm else None
+            if held is not None and seg is not None: held = max(held, seg)
             cap = cp[min(held, len(cp) - 1)] if held is not None else None
-            if rec and cap and (rec > cap or rec < cap - 8): boards.add((m.group(1), rec, cap))
+            # Chapter 1 runs from Lv 5 to its cap, so a no-badge board may sit anywhere under it
+            if rec and cap and (rec > cap or (rec < cap - 8 and held > 0)): boards.add((m.group(1), rec, cap))
             seen = set()
             for t in re.finditer(r'\[:(\w+),\s*"([^"]+)",\s*(\d+)\]', p):
                 k = (t.group(1), t.group(2), int(t.group(3)))

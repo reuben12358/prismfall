@@ -48,7 +48,7 @@ FieldEffects.register(:GLITCH, (lambda do
     :backdrop      => "field_glitch",
     :family        => :synthetic,
     :intro_message => "LATTICE//: reading the room... r3ading... re4d1ng.",
-    :description   => "A Meridian laboratory where the Lattice is left running on the room itself. It models every battle by the oldest rules there are, so those are the rules: category by type, one Special stat, and a type chart with its old errors in it.",
+    :description   => "A Directorate laboratory where the Lattice is left running on the room itself. It models every battle by the oldest rules there are, so those are the rules: category by type, one Special stat, and a type chart with its old errors in it.",
     :notes         => ["A damaging move's category follows its type. Physical: Normal, Fighting, Poison, Ground, Flying, Bug, Rock, Ghost, Steel. Special: Fire, Water, Grass, Electric, Ice, Psychic, Dragon, Dark.",
                        "One Special stat: a special attack uses the higher of the attacker's Sp. Atk and Sp. Def, against the higher of the target's Sp. Def and Sp. Atk.",
                        "Fairy moves become ??? type: always neutral, never boosted by the user's own type, and they keep their own category.",

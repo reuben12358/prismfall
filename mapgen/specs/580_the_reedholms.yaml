@@ -91,7 +91,7 @@ events:
   name: Sluiceworks Dam Sign
   at: [15, 19]
   post: false
-  text: 'VOLTAIC SLUICEWORKS — MERIDIAN CONCORD — DECOMMISSIONED AF 291. DANGER: LIVE.
+  text: 'VOLTAIC SLUICEWORKS — DIRECTORATE CONCORD — DECOMMISSIONED AF 291. DANGER: LIVE.
 
     Painted beside it in bright pink: "ROOK WAS HERE — EP. 112 ''HAUNTED HYDRO'' — STAY CHARGED!"'
 - type: event

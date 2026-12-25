@@ -160,10 +160,10 @@ pf_reboot_simple_quest(tr, :CB_KAITO_1, {
   [:KAITO, :happy, "Sawk just squared its shoulders when you walked in. That's high praise from a belt that old."]
 ])
 
-# 4. PD_MANKEY_ORCHARD (Act I, Ch1 — Orchard Hand)
+# 4. PD_MANKEY_ORCHARD (Orchard Hand, Windfall Row; opens at eight badges, when the Mankey line does)
 pf_reboot_simple_quest(tr, :PD_MANKEY_ORCHARD, {
   :trial => :ELOWEN, :title => "Orchard Troop", :giver => "Orchard Hand", :map => 521, :where => "Windfall Row",
-  :rank => 1, :points => 2, :rec_level => 23, :chapter => 1, :unlock => "badges >= 8", :tags => [:lore, :event_mon],
+  :rank => 1, :points => 2, :rec_level => 56, :chapter => 1, :unlock => "badges >= 8", :tags => [:lore, :event_mon],
   :summary => "Calm a furious wild Mankey troop agitated by a Directorate Lattice hum along Hale's Bramble.",
   :steps => { :ask => "Share calm berries with the Mankey troop on Windfall Row." },
   :reward => { :pokemon => :PD_MANKEY, :items => [[:PECHABERRY, 5]] }
@@ -199,7 +199,7 @@ pf_reboot_simple_quest(tr, :PD_MANKEY_ORCHARD, {
 # 5. CB_JUNO_KESTREL_1 (Act I, Ch2 — Juno & Tessa; it was Kestrel, of the old story, until 2026-12-24: the id stays)
 pf_reboot_simple_quest(tr, :CB_JUNO_KESTREL_1, {
   :trial => :ELOWEN, :title => "Two Seats on the Breakwater", :giver => "Juno", :map => 140, :where => "Saltmere Harbour",
-  :rank => 1, :points => 2, :rec_level => 26, :chapter => 2, :unlock => "badges >= 0 && var(102) < 10", :tags => [:bond],
+  :rank => 1, :points => 2, :rec_level => 23, :chapter => 2, :unlock => "badges >= 0 && var(102) < 10", :tags => [:bond],
   :summary => "Juno and Tessa can't agree who Saltmere's harbour lanterns are for. Neither of them is going to let it go.",
   :steps => { :ask => "Sit with Juno and Tessa on the Saltmere breakwater." },
   :reward => { :items => [[:EXPCANDYM, 2]], :effects => "JUNO+1" }
@@ -233,7 +233,7 @@ pf_reboot_simple_quest(tr, :CB_JUNO_KESTREL_1, {
 # 6. PD_MIMIKYU_CURTAIN (Act I, Ch2 — Playhouse Seamstress & Dorian)
 pf_reboot_simple_quest(tr, :PD_MIMIKYU_CURTAIN, {
   :trial => :ELOWEN, :title => "The Velvet Rag", :giver => "Playhouse Seamstress", :map => 140, :where => "Saltmere Playhouse Lane",
-  :rank => 1, :points => 2, :rec_level => 28, :chapter => 2, :unlock => "badges >= 0", :tags => [:lore],
+  :rank => 1, :points => 2, :rec_level => 23, :chapter => 2, :unlock => "badges >= 0", :tags => [:lore],
   :summary => "Help a lonely Thistledown Mimikyu mend a velvet theatre-cloak out of Dorian's scrap curtain.",
   :steps => { :ask => "Carry scrap velvet from Saltmere Playhouse to patch the Mimikyu's disguise." },
   :reward => { :items => [[:SPELLTAG, 1]] }
@@ -270,7 +270,7 @@ pf_reboot_simple_quest(tr, :PD_MIMIKYU_CURTAIN, {
 # 7. CB_TAMSIN_1 (Act I, Ch3 — Warden Tamsin)
 pf_reboot_simple_quest(tr, :CB_TAMSIN_1, {
   :trial => :ELOWEN, :title => "The Moth's Weight", :giver => "Warden Tamsin", :map => 120, :where => "Briarwick",
-  :rank => 1, :points => 2, :rec_level => 32, :chapter => 3, :unlock => "badges >= 1", :tags => [:bond],
+  :rank => 1, :points => 2, :rec_level => 28, :chapter => 3, :unlock => "badges >= 1", :tags => [:bond],
   :summary => "Help Warden Tamsin sort her grandmother's heirloom loom patterns without tearing the silk.",
   :steps => { :ask => "Sort the Briarwick heirloom loom ledgers with Tamsin." },
   :reward => { :items => [[:SILKSCARF, 1]] }
@@ -341,7 +341,7 @@ pf_reboot_simple_quest(tr, :PD_SNOM_FROSTLOOM, {
 # 9. CB_WENLOW_DOCKS (Act I, Ch4 — Wenlow)
 pf_reboot_simple_quest(tr, :CB_WENLOW_DOCKS, {
   :trial => :ISENMAR, :title => "The Bandage Tin", :giver => "Wenlow", :map => 160, :where => "Ebbmouth Harbour",
-  :rank => 2, :points => 2, :rec_level => 36, :chapter => 4, :unlock => "badges >= 2", :tags => [:bond],
+  :rank => 2, :points => 2, :rec_level => 33, :chapter => 4, :unlock => "badges >= 2", :tags => [:bond],
   :summary => "Help 17-year-old dock-medic Wenlow treat injured Pelipper after the Ebb river stalls.",
   :steps => { :ask => "Help Wenlow tend the dock Pelipper using his dented brass bandage tin." },
   :reward => { :items => [[:HYPERPOTION, 3], [:FULLHEAL, 2]] }
@@ -379,7 +379,7 @@ pf_reboot_simple_quest(tr, :CB_WENLOW_DOCKS, {
 # 10. PD_WAILMER_TIDE (Act I, Ch4 — Harbour Pilot)
 pf_reboot_simple_quest(tr, :PD_WAILMER_TIDE, {
   :trial => :ISENMAR, :title => "The Stalled Pod", :giver => "Harbour Pilot", :map => 160, :where => "Ebbmouth Sluice",
-  :rank => 2, :points => 2, :rec_level => 36, :chapter => 4, :unlock => "badges >= 2", :tags => [:lore, :event_mon],
+  :rank => 2, :points => 2, :rec_level => 33, :chapter => 4, :unlock => "badges >= 2", :tags => [:lore, :event_mon],
   :summary => "Guide a stranded playful Wailmer pod back past the stalled Ebbmouth sluice.",
   :steps => { :ask => "Signal the Wailmer pod through the open channel." },
   :reward => { :pokemon => :PD_WAILMER, :items => [[:LUREBALL, 3]] }
@@ -453,7 +453,7 @@ pf_reboot_simple_quest(tr, :CB_ROOK_TAMSIN_1, {
 # 12. PD_DEX_YAMPER_SPARK (Act I, Ch5 — Dex)
 pf_reboot_simple_quest(tr, :PD_DEX_YAMPER_SPARK, {
   :trial => :ZENITH, :title => "Static Fetch", :giver => "Dex", :map => 180, :where => "Lumen Lowlight Steps",
-  :rank => 2, :points => 2, :rec_level => 42, :chapter => 5, :unlock => "badges >= 3", :tags => [:lore, :bond],
+  :rank => 2, :points => 2, :rec_level => 38, :chapter => 5, :unlock => "badges >= 3", :tags => [:lore, :bond],
   :summary => "Play fetch along Lowlight's alley steps with Dex and his energetic Yamper.",
   :steps => { :ask => "Toss a rubber circuit-ball for Dex's Yamper." },
   :reward => { :items => [[:CELLBATTERY, 2], [:ORANBERRY, 5]] }
@@ -491,7 +491,7 @@ pf_reboot_simple_quest(tr, :PD_DEX_YAMPER_SPARK, {
 # 13. CB_ROOK_TAMSIN_2 (Act II, Ch6 — Warden Rook & Warden Tamsin)
 pf_reboot_simple_quest(tr, :CB_ROOK_TAMSIN_2, {
   :trial => :ZENITH, :title => "Off the Air", :giver => "Warden Rook", :map => 180, :where => "Darkened Lumen Rooftop",
-  :rank => 2, :points => 2, :rec_level => 46, :chapter => 6, :unlock => "badges >= 3", :tags => [:bond],
+  :rank => 2, :points => 2, :rec_level => 38, :chapter => 6, :unlock => "badges >= 3", :tags => [:bond],
   :summary => "Sit with Rook and Tamsin as Rook powers down his billboards and hands Tamsin his backup Rotom relay.",
   :steps => { :ask => "Check in on Rook and Tamsin after the Lumen blackout." },
   :reward => { :items => [[:WISEGLASSES, 1]] }
@@ -524,7 +524,7 @@ pf_reboot_simple_quest(tr, :CB_ROOK_TAMSIN_2, {
 # 14. SQ_GRID_AMPHAROS (Act II, Ch6 — Lowlight Warden)
 pf_reboot_simple_quest(tr, :SQ_GRID_AMPHAROS, {
   :trial => :ZENITH, :title => "Living Lighthouses", :giver => "Lowlight Warden", :map => 180, :where => "Lumen Tenements",
-  :rank => 2, :points => 2, :rec_level => 42, :chapter => 6, :unlock => "badges >= 3", :tags => [:lore, :kindness],
+  :rank => 2, :points => 2, :rec_level => 38, :chapter => 6, :unlock => "badges >= 3", :tags => [:lore, :kindness],
   :summary => "Restore emergency warmth to Lowlight's darkened tenement blocks using voluntary Ampharos lighthouses.",
   :steps => { :ask => "Position the volunteer Ampharos lanterns along the dark stairwell." },
   :reward => { :items => [[:LIGHTCLAY, 1]] }
@@ -563,7 +563,7 @@ pf_reboot_simple_quest(tr, :SQ_GRID_AMPHAROS, {
 # 15. PD_MAGNEMITE_OUTAGE (Act II, Ch6 — Tram Conductor)
 pf_reboot_simple_quest(tr, :PD_MAGNEMITE_OUTAGE, {
   :trial => :ZENITH, :title => "Tangled Polarity", :giver => "Tram Conductor", :map => 180, :where => "Lumen Tramway",
-  :rank => 2, :points => 2, :rec_level => 42, :chapter => 6, :unlock => "badges >= 3", :tags => [:lore],
+  :rank => 2, :points => 2, :rec_level => 38, :chapter => 6, :unlock => "badges >= 3", :tags => [:lore],
   :summary => "Untangle a panicked Magnemite swarm magnetized to a stalled Lumen tram.",
   :steps => { :ask => "Discharge the stalled tram rail safely so the Magnemite can float free." },
   :reward => { :items => [[:METALCOAT, 1]] }
@@ -637,7 +637,7 @@ pf_reboot_simple_quest(tr, :SQ_DEX_AWNING, {
 # 17. CB_JUNO_KESTREL_2 (Act II, Ch7 — Juno & Tessa; it was Kestrel until 2026-12-24)
 pf_reboot_simple_quest(tr, :CB_JUNO_KESTREL_2, {
   :trial => :OSSARIA, :title => "Two Ghosts in the Sand", :giver => "Juno", :map => 200, :where => "Duneholt Terrace",
-  :rank => 2, :points => 2, :rec_level => 46, :chapter => 7, :unlock => "badges >= 4 && var(102) < 10", :tags => [:bond],
+  :rank => 2, :points => 2, :rec_level => 42, :chapter => 7, :unlock => "badges >= 4 && var(102) < 10", :tags => [:bond],
   :summary => "Share a brazier in Duneholt while Juno and Tessa talk about the people they don't talk about.",
   :steps => { :ask => "Sit by the Duneholt brazier with Juno and Tessa." },
   :reward => { :items => [[:EXPCANDYL, 1]], :effects => "JUNO+2" }
@@ -673,7 +673,7 @@ pf_reboot_simple_quest(tr, :CB_JUNO_KESTREL_2, {
 # 18. PD_RUNERIGUS_SLAB (Act II, Ch7 — Ossarian Archivist)
 pf_reboot_simple_quest(tr, :PD_RUNERIGUS_SLAB, {
   :trial => :OSSARIA, :title => "The Painted Slab", :giver => "Ossarian Archivist", :map => 200, :where => "Duneholt Ruins",
-  :rank => 2, :points => 2, :rec_level => 46, :chapter => 7, :unlock => "badges >= 4", :tags => [:lore, :event_mon],
+  :rank => 2, :points => 2, :rec_level => 42, :chapter => 7, :unlock => "badges >= 4", :tags => [:lore, :event_mon],
   :summary => "Piece together a painted clay tablet in Duneholt's ruins without waking its ancient wrath.",
   :steps => { :ask => "Fit the three red-ochre clay fragments together gently." },
   :reward => { :pokemon => :PD_GALAR_YAMASK, :items => [[:SOFTSAND, 1]] }
@@ -710,7 +710,7 @@ pf_reboot_simple_quest(tr, :PD_RUNERIGUS_SLAB, {
 # 19. CB_CORVIN_WENLOW_1 (Act II, Ch8 — Wenlow & Dr. Corvin)
 pf_reboot_simple_quest(tr, :CB_CORVIN_WENLOW_1, {
   :trial => :NADIR, :title => "Hot Soup on the Desk", :giver => "Wenlow", :map => 223, :where => "Mirefen Quiet Ward",
-  :rank => 2, :points => 2, :rec_level => 50, :chapter => 8, :unlock => "badges >= 5", :tags => [:bond],
+  :rank => 2, :points => 2, :rec_level => 46, :chapter => 8, :unlock => "badges >= 5", :tags => [:bond],
   :summary => "Help Wenlow sneak a bowl of hot broth onto Dr. Corvin's desk before he collapses from a double shift.",
   :steps => { :ask => "Distract Dr. Corvin's chart review while Wenlow sets down the broth." },
   :reward => { :items => [[:SITRUSBERRY, 3]] }
@@ -747,7 +747,7 @@ pf_reboot_simple_quest(tr, :CB_CORVIN_WENLOW_1, {
 # 20. PD_SABLEYE_WARD (Act II, Ch8 — Ward Nurse)
 pf_reboot_simple_quest(tr, :PD_SABLEYE_WARD, {
   :trial => :NADIR, :title => "The Gem It Won't Eat", :giver => "Ward Nurse", :map => 223, :where => "Mirefen Quiet Ward",
-  :rank => 2, :points => 2, :rec_level => 50, :chapter => 8, :unlock => "badges >= 5", :tags => [:lore, :kindness],
+  :rank => 2, :points => 2, :rec_level => 46, :chapter => 8, :unlock => "badges >= 5", :tags => [:lore, :kindness],
   :summary => "Befriend the Quiet Ward's faithful Sableye that refuses to eat a single crystal off its sleeping trainer's hand.",
   :steps => { :ask => "Bring a fresh Hard Stone snack to the Quiet Ward's Sableye." },
   :reward => { :items => [[:STARPIECE, 1]] }

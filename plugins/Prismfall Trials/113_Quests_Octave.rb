@@ -261,7 +261,7 @@ tr.quest(:ZE_OCTAVE_OFF_BEAT, {
                  [:PENNY, :neutral, "REPORT FILED: SOURCE UNKNOWN. BOUNTY WITHHELD. THE REGISTRY IS DISAPPOINTED. THE REGISTRY WILL LIVE."],
                  { :octave_help => :CADENCE }, { :complete => :unknown }]],
               ["'A Lattice tuning fault.'", [
-                 [:PENNY, :happy, "REPORT FILED: TUNING FAULT, BLOCK 9. MERIDIAN WILL CORRECT IT. BOUNTY RELEASED."],
+                 [:PENNY, :happy, "REPORT FILED: TUNING FAULT, BLOCK 9. THE DIRECTORATE WILL CORRECT IT. BOUNTY RELEASED."],
                  [:CADENCE, :deadpan, "They'll send someone to fix it. It'll be me. On nights. Fine."],
                  { :octave_help => :CADENCE }, { :complete => :fault }]]] }],
         :lost => [

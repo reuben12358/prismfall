@@ -39,7 +39,7 @@ module Prismfall
     STANDING_DEFAULT = { :min => -10, :max => 10, :start => 0 }
     FACTIONS = {
       :HOLLOW   => { :name => "the Hollow" },
-      :MERIDIAN => { :name => "the Meridian Concord", :start => 1 },
+      :MERIDIAN => { :name => "the Directorate Concord", :start => 1 },
       :ACCORD   => { :name => "the Accord", :start => 1 }
     }
     # enemy -10..-6 | distrusted -5..-2 | neutral -1..1 | trusted 2..4 | ally 5..10
@@ -59,7 +59,7 @@ module Prismfall
     #---------------------------------------------------------------------------
     CHOICES = {
       # ---- Prologue / Act I
-      :pro_fellowship         => { :values => [:accept, :decline, :silent], :once => true, :description => "P: Voss's Meridian Fellowship card" },
+      :pro_fellowship         => { :values => [:accept, :decline, :silent], :once => true, :description => "P: Voss's Directorate Fellowship card" },
       # SPINE Revision 14: Saltmere is Ch2 (Gym 1), Briarwick Ch3 (Gym 2). Keys keep their old chapter prefixes.
       :ch3_juno_talk          => { :values => [:told, :deflect, :silent], :once => true, :description => "Ch2: tell Juno about the NULL scan (Saltmere breakwater)" },
       :ch2_tamsin             => { :values => [:expose, :help_confess, :keep_secret], :once => true, :description => "Ch3: Tamsin's secret Lattice contract" },
@@ -409,18 +409,18 @@ module Prismfall
       :GO_THIN_ICE         => { :title => "Thin Ice",           :hint => "Ch11. Ice remembers every weight.",
                                 :epitaph => "You went back for the proof. The lake kept it, and you." },
       :GO_FINE_PRINT       => { :title => "Read the Fine Print", :hint => "Interlude III. Calla glances at a drawer.",
-                                :epitaph => "Kestrel Vane was reported missing the next morning. Meridian offered a reward." },
+                                :epitaph => "Kestrel Vane was reported missing the next morning. The Directorate offered a reward." },
       :GO_LOOKING_BACK     => { :title => "Looking Back",       :hint => "Ch13. Dask's one rule.",
                                 :epitaph => "You looked back. Now you're the reflection, and something else is wearing your face to the Festival." },
       # Act IV
       :GO_WILLING          => { :title => "Willing",            :hint => "Ch14. Never, ever let them examine you.",
-                                :epitaph => "The exam was painless, as promised. You've been asleep since. Meridian sends flowers." },
+                                :epitaph => "The exam was painless, as promised. You've been asleep since. The Directorate sends flowers." },
       :GO_ECHO             => { :title => "Echo",               :hint => "Ch15. Echoes are a door that opens one way.",
                                 :epitaph => "You stayed for the song. Gravenmoor has one more echo now. It sings harmony." },
       :GO_OVERTIME         => { :title => "Overtime",           :hint => "Ch16. We go when the whistle goes.",
                                 :epitaph => "You stayed past the whistle. Strade Works issued a statement about an industrial accident." },
       :GO_INTO_THE_LINE    => { :title => "Into the Line",      :hint => "Ch17. Don't make them choose.",
-                                :epitaph => "They didn't choose. The collar did. Meridian called it a tragic accident, and meant it." },
+                                :epitaph => "They didn't choose. The collar did. The Directorate called it a tragic accident, and meant it." },
       :GO_THE_THRONE       => { :title => "The Throne",         :hint => "Ch17. Don't touch anything gold.",
                                 :epitaph => "You fit perfectly. That was the problem the Gilders were trying to solve." },
       # Act V
@@ -431,7 +431,7 @@ module Prismfall
       :GO_LIARS_PYRE       => { :title => "Liar's Pyre",        :hint => "Ch19. Say true or say nothing.",
                                 :epitaph => "Ashkaar burns liars. It is the oldest law, and the dragons remember it even when men forget." },
       :GO_EARLY_CROWN      => { :title => "Early Crown",        :hint => "Ch20. Don't let him hand you anything tonight.",
-                                :epitaph => "The Crown was whole for one second. Then it was Meridian's." },
+                                :epitaph => "The Crown was whole for one second. Then it was the Directorate's." },
       :GO_HIS_HAND         => { :title => "His Hand",           :hint => "Ch21. Not chained, not bought.",
                                 :epitaph => "It didn't hurt. That was the cruelest part." },
       # Ruin Route only (not needed for the unlock)

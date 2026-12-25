@@ -3,6 +3,10 @@
 [
 "Quartermaster: Meridian Courier",
 "Quartermaster: Directorate Courier"
+],
+[
+"BERTH E1: MERIDIAN COURIER",
+"BERTH E1: DIRECTORATE COURIER"
 ]
 ],
 "204": [
@@ -29,6 +33,10 @@
 [
 "three. Before Meridian built",
 "three. Before the Directorate built"
+],
+[
+"MERIDIAN DEEP-WORKS",
+"DIRECTORATE DEEP-WORKS"
 ]
 ],
 "208": [
@@ -77,6 +85,10 @@
 [
 "Ward Smith: Meridian bolted",
 "Ward Smith: The Directorate bolted"
+],
+[
+"MERIDIAN STANDARD",
+"DIRECTORATE STANDARD"
 ]
 ],
 "302": [
@@ -185,6 +197,14 @@
 [
 "Meridian Linesman",
 "Directorate Linesman"
+],
+[
+"MERIDIAN DEEP",
+"DIRECTORATE DEEP"
+],
+[
+"MERIDIAN ASSAY",
+"DIRECTORATE ASSAY"
 ]
 ],
 "363": [
@@ -221,6 +241,10 @@
 [
 "sit unfinished Meridian airship",
 "sit unfinished Directorate airship"
+],
+[
+"MERIDIAN DISPATCH",
+"DIRECTORATE DISPATCH"
 ]
 ],
 "412": [
@@ -273,6 +297,10 @@
 [
 "glass — Meridian built",
 "glass — The Directorate built"
+],
+[
+"— THE MERIDIAN PRISM",
+"— THE DIRECTORATE PRISM"
 ]
 ],
 "498": [
@@ -323,6 +351,10 @@
 [
 "my salvage! Meridian left",
 "my salvage! The Directorate left"
+],
+[
+"MERIDIAN SUB-DUNE",
+"DIRECTORATE SUB-DUNE"
 ]
 ],
 "610": [
@@ -473,6 +505,10 @@
 [
 "Meridian Forest",
 "Directorate Forest"
+],
+[
+"MERIDIAN TIMBER",
+"DIRECTORATE TIMBER"
 ]
 ],
 "926": [
@@ -503,6 +539,120 @@
 [
 "for a Meridian envoy",
 "for a Directorate envoy"
+],
+[
+"BERTH E1: MERIDIAN COURIER",
+"BERTH E1: DIRECTORATE COURIER"
+]
+],
+"109": [
+[
+"on the hinge: MERIDIAN CONCORD.",
+"on the hinge: DIRECTORATE CONCORD."
+]
+],
+"180": [
+[
+"EVERYONE. - MERIDIAN CONCORD",
+"EVERYONE. - DIRECTORATE CONCORD"
+]
+],
+"181": [
+[
+"MERIDIAN CONCORD",
+"DIRECTORATE CONCORD"
+]
+],
+"195": [
+[
+"brass plate: MERIDIAN CONCORD",
+"brass plate: DIRECTORATE CONCORD"
+],
+[
+"brushed-brass plate: MERIDIAN DIRECTORATE",
+"brushed-brass plate: DIRECTORATE"
+]
+],
+"203": [
+[
+"THE ACCORD: MERIDIAN SECURITY DIRECTORATE",
+"THE ACCORD: DIRECTORATE SECURITY"
+]
+],
+"255": [
+[
+"MERIDIAN STANDARD",
+"DIRECTORATE STANDARD"
+]
+],
+"580": [
+[
+"SLUICEWORKS — MERIDIAN CONCORD",
+"SLUICEWORKS — DIRECTORATE CONCORD"
+]
+],
+"590": [
+[
+"MERIDIAN COMPANY",
+"DIRECTORATE COMPANY"
+]
+],
+"592": [
+[
+"MERIDIAN CONCORD",
+"DIRECTORATE CONCORD"
+]
+],
+"593": [
+[
+"290–300 — MERIDIAN CONCORD",
+"290–300 — DIRECTORATE CONCORD"
+],
+[
+"THE NEW MERIDIAN PRISM",
+"THE NEW DIRECTORATE PRISM"
+],
+[
+"THE MERIDIAN FELLOWSHIP",
+"THE DIRECTORATE FELLOWSHIP"
+]
+],
+"596": [
+[
+"MERIDIAN CONCORD",
+"DIRECTORATE CONCORD"
+]
+],
+"600": [
+[
+"MERIDIAN LOCOMOTIVE",
+"DIRECTORATE LOCOMOTIVE"
+]
+],
+"605": [
+[
+"MERIDIAN SUB-GRID",
+"DIRECTORATE SUB-GRID"
+]
+],
+"612": [
+[
+"MERIDIAN SECURITY DIRECTORATE",
+"DIRECTORATE SECURITY"
+],
+[
+"MERIDIAN TRACK",
+"DIRECTORATE TRACK"
+],
+[
+"THE MERIDIAN MAINLINE",
+"THE CROWNLAND MAINLINE"
+]
+],
+"811": [
+[
+"ORDER OF MERIDIAN",
+"ORDER OF THE DIRECTORATE"
 ]
 ]
 }

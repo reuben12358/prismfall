@@ -135,7 +135,7 @@ tr.quest(:ZE_LATTICE_HUM, {
   :scenes => {
     :offer => [
       [:PENNY, :happy, "HELLO AGAIN. I AM P-3NNY/2. I AM NOT THE SAME KIOSK. I HAVE BEEN TOLD TO SAY THAT."],
-      [:PENNY, :neutral, "THE LATTICE MAKES A SOUND WHEN THE RIVER STUTTERS. MERIDIAN WOULD LIKE TO KNOW WHAT SOUND. FOR SCIENCE. AND FOR LIABILITY."],
+      [:PENNY, :neutral, "THE LATTICE MAKES A SOUND WHEN THE RIVER STUTTERS. THE DIRECTORATE WOULD LIKE TO KNOW WHAT SOUND. FOR SCIENCE. AND FOR LIABILITY."],
       { :choice => "Take the recorder?", :options => [
           ["Take it.", [{ :accept => true }, [:PENNY, :happy, "PLEASE DO NOT DROP IT IN THE RIVER. THE RIVER HAS ENOUGH PROBLEMS."]]],
           ["Not now.", []]] }
@@ -157,7 +157,7 @@ tr.quest(:ZE_LATTICE_HUM, {
     ],
     :choose => [
       [:PENNY, :neutral, "PLEASE SELECT A RECIPIENT. ALL RECIPIENTS ARE EQUALLY VALUED."],
-      [:PENNY, :neutral, "(MERIDIAN IS MORE EQUALLY VALUED.)"],
+      [:PENNY, :neutral, "(THE DIRECTORATE IS MORE EQUALLY VALUED.)"],
       { :choice => "Who gets the recordings?", :options => [
           ["The Directorate, through the kiosk.", [[:PENNY, :happy, "TRANSMITTED. A BONUS HAS BEEN APPLIED. NOBODY WILL LISTEN TO THEM, PROBABLY."], { :complete => :meridian }]],
           ["The Ebb Guild.", ["You take the recorder to the Guild hall. Marisol listens to all three, very still.",

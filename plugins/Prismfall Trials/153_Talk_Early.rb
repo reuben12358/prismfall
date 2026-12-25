@@ -44,7 +44,7 @@ Prismfall::Trials::TALK.merge!({
   :HELPDESK_ROTOM => { :rows => [
     [:ZE_CUSTOMER_SUPPORT, "quest_state(:SELF) == :available && (var(125) < 7 || var(125) >= 13)", :offer],
     [:ZE_CUSTOMER_SUPPORT, "quest_step(:SELF) == :return", :return]],
-    :idle => "Helpdesk Rotom: THANK YOU FOR CONTACTING MERIDIAN. YOU ARE CALLER NUMBER ONE." },
+    :idle => "Helpdesk Rotom: THANK YOU FOR CONTACTING THE DIRECTORATE. YOU ARE CALLER NUMBER ONE." },
   :DESK_RECORDS    => { :rows => [[:ZE_CUSTOMER_SUPPORT, "quest_step(:SELF) == :ask", :records]],
                         :idle => "Records clerk: Records. If it happened, we have it. If we don't have it, it didn't happen." },
   :DESK_APPROVALS  => { :rows => [[:ZE_CUSTOMER_SUPPORT, "quest_step(:SELF) == :ask", :approvals]],

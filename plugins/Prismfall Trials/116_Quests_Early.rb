@@ -334,7 +334,7 @@ tr.quest(:ZE_FIZZBOLT, {
   :scenes => {
     :offer => [
       { :map => "A brass-and-glass Fizzbolt machine on the Concourse, with a Rotom-shaped dent in the glass. A card is taped beside the coin slot." },
-      "The card reads: THIS UNIT IS UNDER OBSERVATION. PLEASE DO NOT ENCOURAGE IT. - MERIDIAN VENDING.",
+      "The card reads: THIS UNIT IS UNDER OBSERVATION. PLEASE DO NOT ENCOURAGE IT. - DIRECTORATE VENDING.",
       [:FIZZBOLT, :sad, "Coins. Coins, coins, coins. Nobody ever says anything NICE."],
       { :choice => "The machine is waiting.", :options => [
           ["Say something nice.", [{ :accept => true }, { :run => :compliment }]],
@@ -389,7 +389,7 @@ tr.quest(:ZE_CUSTOMER_SUPPORT, {
   :scenes => {
     :offer => [
       { :map => "The helpdesk in the Spire lobby: a brass console with a Rotom living in its screen, wearing a headset it has no ears for." },
-      [:HELPDESK, :happy, "THANK YOU FOR CONTACTING MERIDIAN. YOUR CALL IS IMPORTANT TO US. YOU ARE CALLER NUMBER ONE. YOU HAVE ALWAYS BEEN CALLER NUMBER ONE."],
+      [:HELPDESK, :happy, "THANK YOU FOR CONTACTING THE DIRECTORATE. YOUR CALL IS IMPORTANT TO US. YOU ARE CALLER NUMBER ONE. YOU HAVE ALWAYS BEEN CALLER NUMBER ONE."],
       [:HELPDESK, :neutral, "I HAVE A FORM I WOULD LIKE TO CANCEL. IT IS FORM 0. FORM 0 IS THE FORM FOR CANCELLING FORMS."],
       [:HELPDESK, :sad, "IT NEEDS THREE STAMPS: RECORDS, APPROVALS AND COMPLIANCE. I CANNOT LEAVE THE DESK. I AM THE DESK."],
       { :choice => "Take Form 0?", :options => [
@@ -432,7 +432,7 @@ tr.quest(:ZE_CUSTOMER_SUPPORT, {
       [:HELPDESK, :happy, "THREE STAMPS. FORM 0 IS NOW CANCELLED. CANCELLING FORM 0 CANCELS FORM 0."],
       "The form folds itself in half. Then in half again. Then into a shape paper can't fold into, all corners, pink and blue, and it blinks at you.",
       [:HELPDESK, :shocked, "OH. IT WAS A PORYGON. IT WAS A PORYGON THE WHOLE TIME. IT HAS BEEN IN THE SYSTEM SINCE AF 291."],
-      [:HELPDESK, :neutral, "IT IS NOT MERIDIAN PROPERTY. IT IS NOT ANY FORM. PLEASE TAKE IT. PLEASE RATE YOUR EXPERIENCE. NOW. NOW IS THE TIME."],
+      [:HELPDESK, :neutral, "IT IS NOT DIRECTORATE PROPERTY. IT IS NOT ANY FORM. PLEASE TAKE IT. PLEASE RATE YOUR EXPERIENCE. NOW. NOW IS THE TIME."],
       { :complete => true }
     ]
   }

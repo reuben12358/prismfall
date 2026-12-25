@@ -281,7 +281,7 @@ events:
   name: Company Store Sign
   at: [28, 28]
   post: false
-  text: MERIDIAN COMPANY STORE — SCRIP ONLY.
+  text: DIRECTORATE COMPANY STORE — SCRIP ONLY.
 - type: event
   name: Company Store Clerk
   at: [32, 28]

@@ -1039,7 +1039,7 @@ module Prismfall
             pbMessage(_INTL("\\pf[KESTREL,angry]Kestrel: No—I'm not folding here! The limiter's cracking straight through the iron—every last one of them is still begging to fight!"))
             pbMessage(_INTL("\\pf[KESTREL,angry]Kestrel: If tearing this gauntlet apart is the only way left to stop you at these gates... then watch it burn!"))
           else
-            pbMessage(_INTL("\\pf[KESTREL,sad]Kestrel: ...Six down. Twelve years of grinding under Meridian's thumb, and you still read my left shoulder before I even swing."))
+            pbMessage(_INTL("\\pf[KESTREL,sad]Kestrel: ...Six down. Twelve years of grinding under the Directorate's thumb, and you still read my left shoulder before I even swing."))
             pbMessage(_INTL("\\pf[KESTREL,neutral]Kestrel: Wait—hear that? The latch is cracking. All six of them are pushing back against the limiter at once."))
             pbMessage(_INTL("\\pf[KESTREL,angry]Kestrel: Good. I'm tired of fighting with Voss's leash clamped around my wrist. Brace yourself, \\PN—let's see what's left when the iron comes off!"))
           end

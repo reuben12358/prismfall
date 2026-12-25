@@ -3635,7 +3635,7 @@ module Prismfall
           eng.play_se("Anim/HealBell", volume: 72, pitch: 118)
           eng.wait(0.65)
 
-          eng.say(:ILSA, :neutral, "Someone in this room recognises that Meridian box.", hold: 0.95)
+          eng.say(:ILSA, :neutral, "Someone in this room recognises that Directorate box.", hold: 0.95)
           eng.wait(0.24)
           eng.say(:ILSA, :angry, "Public gallery. Third row. Grey hat. Sabine Kroll.", hold: 1.05)
 
@@ -3697,11 +3697,11 @@ module Prismfall
             pan: { [0, 6] => [0, -6] }, zoom: [1.02, 1.07], shake: 0
           ) do |e|
             e.wait(1.65)
-            e.say(:VOSS, :sad, "If any Meridian contractor acted outside the law, they acted alone.", hold: 1.00)
+            e.say(:VOSS, :sad, "If any Directorate contractor acted outside the law, they acted alone.", hold: 1.00)
             e.wait(0.24)
             e.say(:VOSS, :sad, "I am appalled. I've ordered a full inquiry.", hold: 0.95)
             e.wait(0.26)
-            e.say(:VOSS, :deadpan, "MERIDIAN APPROVAL +4  —  'DIRECTOR'S CANDOUR PRAISED'", hold: 1.15, name: "Lucent Broadcast")
+            e.say(:VOSS, :deadpan, "DIRECTORATE APPROVAL +4  —  'DIRECTOR'S CANDOUR PRAISED'", hold: 1.15, name: "Lucent Broadcast")
           end
 
           #---------------------------------------------------------------------

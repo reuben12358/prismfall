@@ -78,8 +78,8 @@ events:
   name: Static Tunnels Conduit Plaque
   at: [7, 22]
   post: false
-  text: 'MERIDIAN SUB-DUNE CONDUIT 04 — High-voltage tram feeder. WARNING: Static build-up attracts Joltik & Magnemite in the dark. Auxiliary Relay 04 controls the
-    NW Supply Locker; Deep Vault breaker sits one level down.'
+  text: 'DIRECTORATE SUB-DUNE CONDUIT 04 — High-voltage tram feeder. WARNING: Static build-up attracts Joltik & Magnemite in the dark. Auxiliary Relay 04 controls
+    the NW Supply Locker; Deep Vault breaker sits one level down.'
 - type: event
   name: Conduit Relay Lever (S578)
   at: [21, 7]

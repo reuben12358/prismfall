@@ -259,7 +259,7 @@ events:
   pages:
   - graphic: {tile: 23029}
     trigger: action
-    commands: ['MERIDIAN DISPATCH TERMINAL — ENCRYPTED MEMO (DIRECTORATE EYES ONLY):', '"1. Arbiter Ring Assembly (18 Locks): final calibration blueprints stored
+    commands: ['DIRECTORATE DISPATCH TERMINAL — ENCRYPTED MEMO (DIRECTORATE EYES ONLY):', '"1. Arbiter Ring Assembly (18 Locks): final calibration blueprints stored
         in Drafting Vault 405."', '"2. Operation Clear Air: grey-coat squads staging at Nadir lifts for Mirefen and Underveil sweep at 01:00."', 'A scribbled post-it
         tucked beneath the keyboard in shaky pencil: ''Warn Corvin''s boy at the Infirmary — they have a list.''']
 - type: event

@@ -56,7 +56,7 @@ module Prismfall
         3  => ["Lumen City", "The Circuit Gym is shut for filming. See the Concourse, then take the stairs to the Lowlight."],
         4  => ["The blackout", "Rook Calder's film set has lost power. Clear the Rotom out of the Lowlight's junction boxes."],
         5  => ["Gym 4: the Circuit Gym", "The lights are back. Earn the fourth badge at the Circuit Gym, off the Concourse."],
-        6  => ["The Tenth Year Gala", "You have an invitation. Show it at the Meridian Spire."],
+        6  => ["The Tenth Year Gala", "You have an invitation. Show it at Lumen Spire."],
         7  => ["The Gala", "Make the rounds of the Gala floor. Everyone who matters in Zenith is here tonight."],
         8  => ["The raid", "The Hollow came up the service lifts. Follow them down to the Plate vault."],
         9  => ["Twelve", "Leave the vault by the service door, out into the Lowlight."],
@@ -68,7 +68,7 @@ module Prismfall
       #--- Act II ----------------------------------------------------------------
       6 => {   # V126 CH6_STEP
         0 => ["The Lowlight at dawn", "Two weeks on. Go down to the Lowlight and say goodbye to Juno."],
-        1 => ["The Mainline", "Earn the fifth badge in Duneholt, north up the Meridian Mainline out of the Concourse."],
+        1 => ["The Mainline", "Earn the fifth badge in Duneholt, north up the Crownland Mainline out of the Concourse."],
         2 => ["Duneholt", "Past the checkpoint: Candle Down, the Brass Dunes and Copperdune to Duneholt's Sandgate."],
         3 => ["The deep-works", "Find Warden Sahar Ostrand at her Dig Lab. Then see what shook the Aquifer Quarter."],
         4 => ["Gym 5: the Dig", "Earn the fifth badge at the Dig, Duneholt's gym."],
@@ -111,7 +111,7 @@ module Prismfall
         6  => ["The vote", "The Conclave is voting on the Mandate. Take your place in the Iron Pit."],
         7  => ["The reliquary", "Sable went down the shafts. The Mourner is at the reliquary. Go after him."],
         8  => ["Teo or Sable", "The chamber is going to glass. Teo is down and Sable is getting away. Choose."],
-        9  => ["Mandate jurisdiction", "Go back up to the Iron Pit. Meridian has come for the Mourner."],
+        9  => ["Mandate jurisdiction", "Go back up to the Iron Pit. The Directorate has come for the Mourner."],
         10 => ["A seat to fill", "The Sovereign is crossing the ruined Pit toward you. Stay and hear him."],
         11 => ["Come to Verdance", "Go to Verdance, as the Sovereign asked. Up the Root Road."],
         12 => ["The Root Road", "Go to Verdance, as the Sovereign asked. Up the Root Road."]
@@ -270,7 +270,7 @@ module Prismfall
         5  => ["The Quarterfinal", "Day 4. Report to the arena for the Quarterfinal."],
         6  => ["Day 5", "Corvin Mott has just come from treating the Sovereign. Find him."],
         7  => ["The Night of Masques", "Dorian Pell is staging a banned play tonight. Wear a mask."],
-        8  => ["Calla Wren", "Somebody in a Meridian lanyard is shaking by the stage. She scanned you on the dock."],
+        8  => ["Calla Wren", "Somebody in a Directorate lanyard is shaking by the stage. She scanned you on the dock."],
         9  => ["Valen's audience", "The Sovereign will see you in his Sanctum. Go up."],
         10 => ["Little Owl", "Stay in the Sanctum a little longer. Someone else has come to see him."],
         11 => ["The last night", "Go to bed. The Semifinal is tomorrow."],

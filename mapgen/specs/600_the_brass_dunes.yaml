@@ -151,7 +151,7 @@ events:
   name: Engine Progress
   at: [67, 33]
   post: false
-  text: MERIDIAN LOCOMOTIVE 'PROGRESS' — Brass boiler buried axle-deep where the viaduct simply ended in drifting gold sand. Three times Zenith laid rails to Duneholt;
+  text: DIRECTORATE LOCOMOTIVE 'PROGRESS' — Brass boiler buried axle-deep where the viaduct simply ended in drifting gold sand. Three times Zenith laid rails to Duneholt;
     three times the dunes kept them.
   fixed: true
 - type: event
@@ -185,8 +185,8 @@ events:
   - graphic: {sprite: trainer_FOREMAN, dir: right}
     trigger: action
     move: fixed
-    commands: [They laid it to Duneholt. Three times., The sand moved the dunes over it three times., The Directorate says they'll lay it a fourth. The sand says nothing.
-        The sand doesn't have to.]
+    commands: [They laid it to Duneholt. Three times., The sand moved the dunes over it three times., The Directorate says they'll lay it a fourth. The sand says
+        nothing. The sand doesn't have to.]
   fixed: true
 - type: event
   name: Oasis Drover

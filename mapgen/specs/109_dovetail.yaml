@@ -28,69 +28,42 @@ events:
   name: Prologue intro
   pages:
   - commands:
-    - tone:
-      - -255
-      - -255
-      - -255
-      - 0
-      - 0
-    - script: pfm_card(:PF_PROLOGUE_CARD, "Spring, AF 300.", "The Concert of Regions has sealed the borders of Velmora.",
-        "This is the final civilian crossing.")
+    - tone: [-255, -255, -255, 0, 0]
+    - {script: 'pfm_card(:PF_PROLOGUE_CARD, "Spring, AF 300.", "The Concert of Regions has sealed the borders of Velmora.", "This is the final civilian crossing.")'}
     - In the black porthole glass, a reflection looks back at you.
-    - script: Prismfall.choose_look
-    - tone:
-      - 14
-      - -4
-      - -24
-      - 10
-      - 30
-    - wait: 30
+    - {script: Prismfall.choose_look}
+    - tone: [14, -4, -24, 10, 30]
+    - {wait: 30}
     - The deck. You stand at the port rail, one bag at your feet. Gulls. On the horizon, a low line of eighteen colored glows.
     - 'Deckhand: Twenty minutes to the Landing! Mind your bags, mind your feet, mind the Captain!'
     - 'Deckhand: And the manifest. Captain''s orders: last crossing, nobody goes missing off her books. Name?'
-    - label: Manifest name
-    - script: pbTrainerName
+    - {label: Manifest name}
+    - {script: pbTrainerName}
     - 'Deckhand: \PN. That right?'
-    - choices:
-      - That's right.
-      - No, let me spell it.
+    - choices: [That's right., 'No, let me spell it.']
       branches:
       - []
-      - - jump_label: Manifest name
+      - - {jump_label: Manifest name}
       cancel: 0
     - move:
         who: Deckhand
-        route:
-        - left
-        - left
-        - left
+        route: [left, left, left]
         wait: true
-    - script: $player.has_running_shoes = true
-    - script: Prismfall.choose_difficulty
-    - switch:
-      - LARCH_AT_TIDEWATCH
-      - true
-    - var:
-      - STORY_ACT
-      - 0
-    - var:
-      - STORY_CHAPTER
-      - 0
-    - selfswitch:
-      - A
-      - true
+    - {script: $player.has_running_shoes = true}
+    - {script: Prismfall.choose_difficulty}
+    - switch: [LARCH_AT_TIDEWATCH, true]
+    - var: [STORY_ACT, 0]
+    - var: [STORY_CHAPTER, 0]
+    - selfswitch: [A, true]
     trigger: autorun
     move: fixed
     story: protagonists
   - commands: []
     trigger: action
     move: fixed
-    cond:
-      self: A
+    cond: {self: A}
     story: protagonists
-  at:
-  - 16
-  - 13
+  at: [16, 13]
 - type: sign
   name: Rail sign
   post: true
@@ -98,26 +71,19 @@ events:
   commands:
   - DO NOT LEAN ON RAIL. — Capt. E. Morrow
   - if: $game_player.direction == 8
-    then:
-    - You are leaning on it.
-  at:
-  - 12
-  - 5
+    then: [You are leaning on it.]
+  at: [12, 5]
 - type: event
   name: Mug ring
   pages:
   - commands: []
     trigger: action
     move: fixed
-  - commands:
-    - A ring of cold tea. He drank it black.
+  - commands: [A ring of cold tea. He drank it black.]
     trigger: action
     move: fixed
-    cond:
-      switch: PRO_FERRY_DONE
-  at:
-  - 13
-  - 5
+    cond: {switch: PRO_FERRY_DONE}
+  at: [13, 5]
 - type: event
   name: Rail watch 1
   pages:
@@ -126,11 +92,7 @@ events:
       - if: '!pfm?(:dove_voss)'
         then:
         - move:
-            route:
-            - toward_player
-            - toward_player
-            - toward_player
-            - face_player
+            route: [toward_player, toward_player, toward_player, face_player]
             wait: true
             who: Aurelian Voss
         - He leans on the rail right next to the sign. He holds a chipped white mug with a faded sunburst.
@@ -138,50 +100,41 @@ events:
         - '\pf[EDDA,angry,anger,Captain Edda]Edda: RAIL!'
         - '\pf[VOSS,happy,,Aurelian Voss]Voss: I believe the rail has no objection, Captain.'
         - '\pf[EDDA,angry,,Captain Edda]Edda: Nobody asked the passengers in the nice coats!'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: She''s been shouting at me since I was a linesman. It''s how I know I''m
-          home.'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: I''ve spent a month in a marble room asking the Concert not to do this. They
-          did it anyway. Politely.'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: So. You''re coming in on the day everyone else wishes they could get out.
-          That takes nerve or bad luck.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: She''s been shouting at me since I was a linesman. It''s how I know I''m home.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: I''ve spent a month in a marble room asking the Concert not to do this. They did it anyway. Politely.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: So. You''re coming in on the day everyone else wishes they could get out. That takes nerve or bad luck.'
         - branches:
-          - - '\pf[VOSS,happy,,Aurelian Voss]Voss: Good. Velmora runs on it.'
-          - - '\pf[VOSS,happy,,Aurelian Voss]Voss: Then you''ll fit right in.'
-          - - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Or grief. Forgive me. I shouldn''t guess.'
+          - ['\pf[VOSS,happy,,Aurelian Voss]Voss: Good. Velmora runs on it.']
+          - ['\pf[VOSS,happy,,Aurelian Voss]Voss: Then you''ll fit right in.']
+          - ['\pf[VOSS,neutral,,Aurelian Voss]Voss: Or grief. Forgive me. I shouldn''t guess.']
           cancel: 3
-          choices:
-          - Nerve.
-          - Bad luck.
-          - '...'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Are you challenging the gyms? You''ve got the look. Eighteen Wardens, eighteen
-          badges. Nobody''s done all eighteen in ten years.'
+          choices: [Nerve., Bad luck., '...']
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Are you challenging the gyms? You''ve got the look. Eighteen Wardens, eighteen badges. Nobody''s done all eighteen
+          in ten years.'
         - '\pf[VOSS,happy,,Aurelian Voss]Voss: Here. You''ll want one of these.'
-        - script: pfm_item(:BADGECASE, 1, "Badge Case")
-        - 'A slim brass case with eighteen empty settings. Stamped on the hinge: MERIDIAN CONCORD.'
+        - {script: 'pfm_item(:BADGECASE, 1, "Badge Case")'}
+        - 'A slim brass case with eighteen empty settings. Stamped on the hinge: DIRECTORATE CONCORD.'
         - '\pf[VOSS,neutral,,Aurelian Voss]Voss: We make them for the League anyway. Call it a welcome from a fellow traveler.'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: And this, if you''ll take it. A Meridian Fellowship. A little money each
-          month, a discount at any Mart. We give them to young trainers with promise.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: And this, if you''ll take it. A Meridian Fellowship. A little money each month, a discount at any Mart. We give them
+          to young trainers with promise.'
         - branches:
-          - - script: pf_choose(:pro_fellowship, :accept)
-            - script: pfm_item(:FELLOWSHIPCARD, 1, "Fellowship Card")
-            - script: pfm_money(3000)
+          - - {script: 'pf_choose(:pro_fellowship, :accept)'}
+            - {script: 'pfm_item(:FELLOWSHIPCARD, 1, "Fellowship Card")'}
+            - {script: pfm_money(3000)}
             - '\pf[VOSS,happy,,Aurelian Voss]Voss: No, I insist. Somebody should be kind to you on a day like this.'
-          - - script: pf_choose(:pro_fellowship, :decline)
+          - - {script: 'pf_choose(:pro_fellowship, :decline)'}
             - '\pf[VOSS,happy,,Aurelian Voss]Voss: Independent. Good. Keep that. It''s worth more than the card.'
-          - - script: pf_choose(:pro_fellowship, :silent)
+          - - {script: 'pf_choose(:pro_fellowship, :silent)'}
             - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Think about it.'
             - He sets the card on the rail.
-            - script: pfm_item(:FELLOWSHIPCARD, 1, "Fellowship Card")
+            - {script: 'pfm_item(:FELLOWSHIPCARD, 1, "Fellowship Card")'}
             - It is not activated. A Mart clerk could switch it on.
-            - script: pfm_set(:fellowship_off)
+            - {script: 'pfm_set(:fellowship_off)'}
           cancel: 0
-          choices:
-          - Thank you.
-          - No, thank you.
-          - '...'
+          choices: [Thank you., 'No, thank you.', '...']
         - The ship's horn sounds, long and low.
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: That''s the Landing. Aurelian Voss. If you ever need anything in Lumen City,
-          ask for me by name. They''ll laugh, and then they''ll fetch me.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: That''s the Landing. Aurelian Voss. If you ever need anything in Lumen City, ask for me by name. They''ll laugh,
+          and then they''ll fetch me.'
         - move:
             route:
             - through_on
@@ -193,86 +146,61 @@ events:
             - turn_180
             - away_player
             - away_player
-            - opacity: 0
+            - {opacity: 0}
             wait: true
             who: Aurelian Voss
-        - script: pfm_set(:dove_voss)
-        - switch:
-          - PRO_FERRY_DONE
-          - true
-        - tone:
-          - -255
-          - -255
-          - -255
-          - 0
-          - 20
-        - wait: 24
+        - {script: 'pfm_set(:dove_voss)'}
+        - switch: [PRO_FERRY_DONE, true]
+        - tone: [-255, -255, -255, 0, 20]
+        - {wait: 24}
         - The Dovetail noses in against an old stone pier. Ropes thump. The gangway clatters down aft.
-        - tone:
-          - 14
-          - -4
-          - -24
-          - 10
-          - 20
-        - wait: 20
-        - script: Prismfall.checkpoint
+        - tone: [14, -4, -24, 10, 20]
+        - {wait: 20}
+        - {script: Prismfall.checkpoint}
       if: '!pfm?(:dove_edda)'
       then:
       - move:
-          route:
-          - toward_player
-          - toward_player
+          route: [toward_player, toward_player]
           wait: true
           who: Captain Edda
       - '\pf[EDDA,angry,anger,Captain Edda]Edda: Oi! Sprog! Can you read?'
       - branches:
-        - - '\pf[EDDA,deadpan,,Captain Edda]Edda: Then you''re doing it on purpose. That''s worse.'
-        - - '\pf[EDDA,shocked,sweat,Captain Edda]Edda: ...Oh. Oh, stars. Right. That''s a D. That one''s an O.'
-        - - '\pf[EDDA,deadpan,,Captain Edda]Edda: Strong silent type. Wonderful. I''ll just talk to the rail, shall I?'
-          - '\pf[EDDA,angry,,Captain Edda]Edda: Rail! Tell the sprog to get off you!'
+        - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Then you''re doing it on purpose. That''s worse.']
+        - ['\pf[EDDA,shocked,sweat,Captain Edda]Edda: ...Oh. Oh, stars. Right. That''s a D. That one''s an O.']
+        - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Strong silent type. Wonderful. I''ll just talk to the rail, shall I?', '\pf[EDDA,angry,,Captain Edda]Edda: Rail!
+            Tell the sprog to get off you!']
         cancel: 3
-        choices:
-        - Yes.
-        - No.
-        - '...'
+        choices: [Yes., No., '...']
       - move:
-          route:
-          - toward_player
+          route: [toward_player]
           wait: true
           who: Captain Edda
-      - anim:
-        - Captain Edda
-        - 3
-      - wait: 40
+      - anim: [Captain Edda, 3]
+      - {wait: 40}
       - '\pf[EDDA,shocked,dots,Captain Edda]Edda: Don''t lean on my rail like that, you''ll— huh.'
       - '\pf[EDDA,neutral,,Captain Edda]Edda: ...Never mind. You stand how you like.'
       - '\pf[EDDA,neutral,,Captain Edda]Edda: Mind the gap when we dock. And don''t look down at the water after dark.'
       - branches:
-        - - '\pf[EDDA,deadpan,,Captain Edda]Edda: Because I said, and it''s my boat.'
-        - - '\pf[EDDA,sad,,Captain Edda]Edda: ...Good. Somebody used to ask me that every crossing.'
+        - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Because I said, and it''s my boat.']
+        - ['\pf[EDDA,sad,,Captain Edda]Edda: ...Good. Somebody used to ask me that every crossing.']
         cancel: 2
-        choices:
-        - Why not?
-        - '...'
+        choices: ['Why not?', '...']
       - move:
           route:
           - through_on
-          - script: moveto(6, 9)
+          - {script: 'moveto(6, 9)'}
           - through_off
           - turn_down
           wait: true
           who: Captain Edda
-      - script: pfm_set(:dove_edda)
+      - {script: 'pfm_set(:dove_edda)'}
     move: fixed
     trigger: touch
   - commands: []
-    cond:
-      switch: PRO_FERRY_DONE
+    cond: {switch: PRO_FERRY_DONE}
     move: fixed
     trigger: action
-  at:
-  - 10
-  - 6
+  at: [10, 6]
 - type: event
   name: Rail watch 2
   pages:
@@ -281,11 +209,7 @@ events:
       - if: '!pfm?(:dove_voss)'
         then:
         - move:
-            route:
-            - toward_player
-            - toward_player
-            - toward_player
-            - face_player
+            route: [toward_player, toward_player, toward_player, face_player]
             wait: true
             who: Aurelian Voss
         - He leans on the rail right next to the sign. He holds a chipped white mug with a faded sunburst.
@@ -293,50 +217,41 @@ events:
         - '\pf[EDDA,angry,anger,Captain Edda]Edda: RAIL!'
         - '\pf[VOSS,happy,,Aurelian Voss]Voss: I believe the rail has no objection, Captain.'
         - '\pf[EDDA,angry,,Captain Edda]Edda: Nobody asked the passengers in the nice coats!'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: She''s been shouting at me since I was a linesman. It''s how I know I''m
-          home.'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: I''ve spent a month in a marble room asking the Concert not to do this. They
-          did it anyway. Politely.'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: So. You''re coming in on the day everyone else wishes they could get out.
-          That takes nerve or bad luck.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: She''s been shouting at me since I was a linesman. It''s how I know I''m home.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: I''ve spent a month in a marble room asking the Concert not to do this. They did it anyway. Politely.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: So. You''re coming in on the day everyone else wishes they could get out. That takes nerve or bad luck.'
         - branches:
-          - - '\pf[VOSS,happy,,Aurelian Voss]Voss: Good. Velmora runs on it.'
-          - - '\pf[VOSS,happy,,Aurelian Voss]Voss: Then you''ll fit right in.'
-          - - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Or grief. Forgive me. I shouldn''t guess.'
+          - ['\pf[VOSS,happy,,Aurelian Voss]Voss: Good. Velmora runs on it.']
+          - ['\pf[VOSS,happy,,Aurelian Voss]Voss: Then you''ll fit right in.']
+          - ['\pf[VOSS,neutral,,Aurelian Voss]Voss: Or grief. Forgive me. I shouldn''t guess.']
           cancel: 3
-          choices:
-          - Nerve.
-          - Bad luck.
-          - '...'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Are you challenging the gyms? You''ve got the look. Eighteen Wardens, eighteen
-          badges. Nobody''s done all eighteen in ten years.'
+          choices: [Nerve., Bad luck., '...']
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Are you challenging the gyms? You''ve got the look. Eighteen Wardens, eighteen badges. Nobody''s done all eighteen
+          in ten years.'
         - '\pf[VOSS,happy,,Aurelian Voss]Voss: Here. You''ll want one of these.'
-        - script: pfm_item(:BADGECASE, 1, "Badge Case")
-        - 'A slim brass case with eighteen empty settings. Stamped on the hinge: MERIDIAN CONCORD.'
+        - {script: 'pfm_item(:BADGECASE, 1, "Badge Case")'}
+        - 'A slim brass case with eighteen empty settings. Stamped on the hinge: DIRECTORATE CONCORD.'
         - '\pf[VOSS,neutral,,Aurelian Voss]Voss: We make them for the League anyway. Call it a welcome from a fellow traveler.'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: And this, if you''ll take it. A Meridian Fellowship. A little money each
-          month, a discount at any Mart. We give them to young trainers with promise.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: And this, if you''ll take it. A Meridian Fellowship. A little money each month, a discount at any Mart. We give them
+          to young trainers with promise.'
         - branches:
-          - - script: pf_choose(:pro_fellowship, :accept)
-            - script: pfm_item(:FELLOWSHIPCARD, 1, "Fellowship Card")
-            - script: pfm_money(3000)
+          - - {script: 'pf_choose(:pro_fellowship, :accept)'}
+            - {script: 'pfm_item(:FELLOWSHIPCARD, 1, "Fellowship Card")'}
+            - {script: pfm_money(3000)}
             - '\pf[VOSS,happy,,Aurelian Voss]Voss: No, I insist. Somebody should be kind to you on a day like this.'
-          - - script: pf_choose(:pro_fellowship, :decline)
+          - - {script: 'pf_choose(:pro_fellowship, :decline)'}
             - '\pf[VOSS,happy,,Aurelian Voss]Voss: Independent. Good. Keep that. It''s worth more than the card.'
-          - - script: pf_choose(:pro_fellowship, :silent)
+          - - {script: 'pf_choose(:pro_fellowship, :silent)'}
             - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Think about it.'
             - He sets the card on the rail.
-            - script: pfm_item(:FELLOWSHIPCARD, 1, "Fellowship Card")
+            - {script: 'pfm_item(:FELLOWSHIPCARD, 1, "Fellowship Card")'}
             - It is not activated. A Mart clerk could switch it on.
-            - script: pfm_set(:fellowship_off)
+            - {script: 'pfm_set(:fellowship_off)'}
           cancel: 0
-          choices:
-          - Thank you.
-          - No, thank you.
-          - '...'
+          choices: [Thank you., 'No, thank you.', '...']
         - The ship's horn sounds, long and low.
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: That''s the Landing. Aurelian Voss. If you ever need anything in Lumen City,
-          ask for me by name. They''ll laugh, and then they''ll fetch me.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: That''s the Landing. Aurelian Voss. If you ever need anything in Lumen City, ask for me by name. They''ll laugh,
+          and then they''ll fetch me.'
         - move:
             route:
             - through_on
@@ -348,86 +263,61 @@ events:
             - turn_180
             - away_player
             - away_player
-            - opacity: 0
+            - {opacity: 0}
             wait: true
             who: Aurelian Voss
-        - script: pfm_set(:dove_voss)
-        - switch:
-          - PRO_FERRY_DONE
-          - true
-        - tone:
-          - -255
-          - -255
-          - -255
-          - 0
-          - 20
-        - wait: 24
+        - {script: 'pfm_set(:dove_voss)'}
+        - switch: [PRO_FERRY_DONE, true]
+        - tone: [-255, -255, -255, 0, 20]
+        - {wait: 24}
         - The Dovetail noses in against an old stone pier. Ropes thump. The gangway clatters down aft.
-        - tone:
-          - 14
-          - -4
-          - -24
-          - 10
-          - 20
-        - wait: 20
-        - script: Prismfall.checkpoint
+        - tone: [14, -4, -24, 10, 20]
+        - {wait: 20}
+        - {script: Prismfall.checkpoint}
       if: '!pfm?(:dove_edda)'
       then:
       - move:
-          route:
-          - toward_player
-          - toward_player
+          route: [toward_player, toward_player]
           wait: true
           who: Captain Edda
       - '\pf[EDDA,angry,anger,Captain Edda]Edda: Oi! Sprog! Can you read?'
       - branches:
-        - - '\pf[EDDA,deadpan,,Captain Edda]Edda: Then you''re doing it on purpose. That''s worse.'
-        - - '\pf[EDDA,shocked,sweat,Captain Edda]Edda: ...Oh. Oh, stars. Right. That''s a D. That one''s an O.'
-        - - '\pf[EDDA,deadpan,,Captain Edda]Edda: Strong silent type. Wonderful. I''ll just talk to the rail, shall I?'
-          - '\pf[EDDA,angry,,Captain Edda]Edda: Rail! Tell the sprog to get off you!'
+        - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Then you''re doing it on purpose. That''s worse.']
+        - ['\pf[EDDA,shocked,sweat,Captain Edda]Edda: ...Oh. Oh, stars. Right. That''s a D. That one''s an O.']
+        - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Strong silent type. Wonderful. I''ll just talk to the rail, shall I?', '\pf[EDDA,angry,,Captain Edda]Edda: Rail!
+            Tell the sprog to get off you!']
         cancel: 3
-        choices:
-        - Yes.
-        - No.
-        - '...'
+        choices: [Yes., No., '...']
       - move:
-          route:
-          - toward_player
+          route: [toward_player]
           wait: true
           who: Captain Edda
-      - anim:
-        - Captain Edda
-        - 3
-      - wait: 40
+      - anim: [Captain Edda, 3]
+      - {wait: 40}
       - '\pf[EDDA,shocked,dots,Captain Edda]Edda: Don''t lean on my rail like that, you''ll— huh.'
       - '\pf[EDDA,neutral,,Captain Edda]Edda: ...Never mind. You stand how you like.'
       - '\pf[EDDA,neutral,,Captain Edda]Edda: Mind the gap when we dock. And don''t look down at the water after dark.'
       - branches:
-        - - '\pf[EDDA,deadpan,,Captain Edda]Edda: Because I said, and it''s my boat.'
-        - - '\pf[EDDA,sad,,Captain Edda]Edda: ...Good. Somebody used to ask me that every crossing.'
+        - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Because I said, and it''s my boat.']
+        - ['\pf[EDDA,sad,,Captain Edda]Edda: ...Good. Somebody used to ask me that every crossing.']
         cancel: 2
-        choices:
-        - Why not?
-        - '...'
+        choices: ['Why not?', '...']
       - move:
           route:
           - through_on
-          - script: moveto(6, 9)
+          - {script: 'moveto(6, 9)'}
           - through_off
           - turn_down
           wait: true
           who: Captain Edda
-      - script: pfm_set(:dove_edda)
+      - {script: 'pfm_set(:dove_edda)'}
     move: fixed
     trigger: touch
   - commands: []
-    cond:
-      switch: PRO_FERRY_DONE
+    cond: {switch: PRO_FERRY_DONE}
     move: fixed
     trigger: action
-  at:
-  - 11
-  - 6
+  at: [11, 6]
 - type: event
   name: Rail watch 3
   pages:
@@ -436,11 +326,7 @@ events:
       - if: '!pfm?(:dove_voss)'
         then:
         - move:
-            route:
-            - toward_player
-            - toward_player
-            - toward_player
-            - face_player
+            route: [toward_player, toward_player, toward_player, face_player]
             wait: true
             who: Aurelian Voss
         - He leans on the rail right next to the sign. He holds a chipped white mug with a faded sunburst.
@@ -448,50 +334,41 @@ events:
         - '\pf[EDDA,angry,anger,Captain Edda]Edda: RAIL!'
         - '\pf[VOSS,happy,,Aurelian Voss]Voss: I believe the rail has no objection, Captain.'
         - '\pf[EDDA,angry,,Captain Edda]Edda: Nobody asked the passengers in the nice coats!'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: She''s been shouting at me since I was a linesman. It''s how I know I''m
-          home.'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: I''ve spent a month in a marble room asking the Concert not to do this. They
-          did it anyway. Politely.'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: So. You''re coming in on the day everyone else wishes they could get out.
-          That takes nerve or bad luck.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: She''s been shouting at me since I was a linesman. It''s how I know I''m home.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: I''ve spent a month in a marble room asking the Concert not to do this. They did it anyway. Politely.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: So. You''re coming in on the day everyone else wishes they could get out. That takes nerve or bad luck.'
         - branches:
-          - - '\pf[VOSS,happy,,Aurelian Voss]Voss: Good. Velmora runs on it.'
-          - - '\pf[VOSS,happy,,Aurelian Voss]Voss: Then you''ll fit right in.'
-          - - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Or grief. Forgive me. I shouldn''t guess.'
+          - ['\pf[VOSS,happy,,Aurelian Voss]Voss: Good. Velmora runs on it.']
+          - ['\pf[VOSS,happy,,Aurelian Voss]Voss: Then you''ll fit right in.']
+          - ['\pf[VOSS,neutral,,Aurelian Voss]Voss: Or grief. Forgive me. I shouldn''t guess.']
           cancel: 3
-          choices:
-          - Nerve.
-          - Bad luck.
-          - '...'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Are you challenging the gyms? You''ve got the look. Eighteen Wardens, eighteen
-          badges. Nobody''s done all eighteen in ten years.'
+          choices: [Nerve., Bad luck., '...']
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Are you challenging the gyms? You''ve got the look. Eighteen Wardens, eighteen badges. Nobody''s done all eighteen
+          in ten years.'
         - '\pf[VOSS,happy,,Aurelian Voss]Voss: Here. You''ll want one of these.'
-        - script: pfm_item(:BADGECASE, 1, "Badge Case")
-        - 'A slim brass case with eighteen empty settings. Stamped on the hinge: MERIDIAN CONCORD.'
+        - {script: 'pfm_item(:BADGECASE, 1, "Badge Case")'}
+        - 'A slim brass case with eighteen empty settings. Stamped on the hinge: DIRECTORATE CONCORD.'
         - '\pf[VOSS,neutral,,Aurelian Voss]Voss: We make them for the League anyway. Call it a welcome from a fellow traveler.'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: And this, if you''ll take it. A Meridian Fellowship. A little money each
-          month, a discount at any Mart. We give them to young trainers with promise.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: And this, if you''ll take it. A Meridian Fellowship. A little money each month, a discount at any Mart. We give them
+          to young trainers with promise.'
         - branches:
-          - - script: pf_choose(:pro_fellowship, :accept)
-            - script: pfm_item(:FELLOWSHIPCARD, 1, "Fellowship Card")
-            - script: pfm_money(3000)
+          - - {script: 'pf_choose(:pro_fellowship, :accept)'}
+            - {script: 'pfm_item(:FELLOWSHIPCARD, 1, "Fellowship Card")'}
+            - {script: pfm_money(3000)}
             - '\pf[VOSS,happy,,Aurelian Voss]Voss: No, I insist. Somebody should be kind to you on a day like this.'
-          - - script: pf_choose(:pro_fellowship, :decline)
+          - - {script: 'pf_choose(:pro_fellowship, :decline)'}
             - '\pf[VOSS,happy,,Aurelian Voss]Voss: Independent. Good. Keep that. It''s worth more than the card.'
-          - - script: pf_choose(:pro_fellowship, :silent)
+          - - {script: 'pf_choose(:pro_fellowship, :silent)'}
             - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Think about it.'
             - He sets the card on the rail.
-            - script: pfm_item(:FELLOWSHIPCARD, 1, "Fellowship Card")
+            - {script: 'pfm_item(:FELLOWSHIPCARD, 1, "Fellowship Card")'}
             - It is not activated. A Mart clerk could switch it on.
-            - script: pfm_set(:fellowship_off)
+            - {script: 'pfm_set(:fellowship_off)'}
           cancel: 0
-          choices:
-          - Thank you.
-          - No, thank you.
-          - '...'
+          choices: [Thank you., 'No, thank you.', '...']
         - The ship's horn sounds, long and low.
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: That''s the Landing. Aurelian Voss. If you ever need anything in Lumen City,
-          ask for me by name. They''ll laugh, and then they''ll fetch me.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: That''s the Landing. Aurelian Voss. If you ever need anything in Lumen City, ask for me by name. They''ll laugh,
+          and then they''ll fetch me.'
         - move:
             route:
             - through_on
@@ -503,86 +380,61 @@ events:
             - turn_180
             - away_player
             - away_player
-            - opacity: 0
+            - {opacity: 0}
             wait: true
             who: Aurelian Voss
-        - script: pfm_set(:dove_voss)
-        - switch:
-          - PRO_FERRY_DONE
-          - true
-        - tone:
-          - -255
-          - -255
-          - -255
-          - 0
-          - 20
-        - wait: 24
+        - {script: 'pfm_set(:dove_voss)'}
+        - switch: [PRO_FERRY_DONE, true]
+        - tone: [-255, -255, -255, 0, 20]
+        - {wait: 24}
         - The Dovetail noses in against an old stone pier. Ropes thump. The gangway clatters down aft.
-        - tone:
-          - 14
-          - -4
-          - -24
-          - 10
-          - 20
-        - wait: 20
-        - script: Prismfall.checkpoint
+        - tone: [14, -4, -24, 10, 20]
+        - {wait: 20}
+        - {script: Prismfall.checkpoint}
       if: '!pfm?(:dove_edda)'
       then:
       - move:
-          route:
-          - toward_player
-          - toward_player
+          route: [toward_player, toward_player]
           wait: true
           who: Captain Edda
       - '\pf[EDDA,angry,anger,Captain Edda]Edda: Oi! Sprog! Can you read?'
       - branches:
-        - - '\pf[EDDA,deadpan,,Captain Edda]Edda: Then you''re doing it on purpose. That''s worse.'
-        - - '\pf[EDDA,shocked,sweat,Captain Edda]Edda: ...Oh. Oh, stars. Right. That''s a D. That one''s an O.'
-        - - '\pf[EDDA,deadpan,,Captain Edda]Edda: Strong silent type. Wonderful. I''ll just talk to the rail, shall I?'
-          - '\pf[EDDA,angry,,Captain Edda]Edda: Rail! Tell the sprog to get off you!'
+        - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Then you''re doing it on purpose. That''s worse.']
+        - ['\pf[EDDA,shocked,sweat,Captain Edda]Edda: ...Oh. Oh, stars. Right. That''s a D. That one''s an O.']
+        - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Strong silent type. Wonderful. I''ll just talk to the rail, shall I?', '\pf[EDDA,angry,,Captain Edda]Edda: Rail!
+            Tell the sprog to get off you!']
         cancel: 3
-        choices:
-        - Yes.
-        - No.
-        - '...'
+        choices: [Yes., No., '...']
       - move:
-          route:
-          - toward_player
+          route: [toward_player]
           wait: true
           who: Captain Edda
-      - anim:
-        - Captain Edda
-        - 3
-      - wait: 40
+      - anim: [Captain Edda, 3]
+      - {wait: 40}
       - '\pf[EDDA,shocked,dots,Captain Edda]Edda: Don''t lean on my rail like that, you''ll— huh.'
       - '\pf[EDDA,neutral,,Captain Edda]Edda: ...Never mind. You stand how you like.'
       - '\pf[EDDA,neutral,,Captain Edda]Edda: Mind the gap when we dock. And don''t look down at the water after dark.'
       - branches:
-        - - '\pf[EDDA,deadpan,,Captain Edda]Edda: Because I said, and it''s my boat.'
-        - - '\pf[EDDA,sad,,Captain Edda]Edda: ...Good. Somebody used to ask me that every crossing.'
+        - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Because I said, and it''s my boat.']
+        - ['\pf[EDDA,sad,,Captain Edda]Edda: ...Good. Somebody used to ask me that every crossing.']
         cancel: 2
-        choices:
-        - Why not?
-        - '...'
+        choices: ['Why not?', '...']
       - move:
           route:
           - through_on
-          - script: moveto(6, 9)
+          - {script: 'moveto(6, 9)'}
           - through_off
           - turn_down
           wait: true
           who: Captain Edda
-      - script: pfm_set(:dove_edda)
+      - {script: 'pfm_set(:dove_edda)'}
     move: fixed
     trigger: touch
   - commands: []
-    cond:
-      switch: PRO_FERRY_DONE
+    cond: {switch: PRO_FERRY_DONE}
     move: fixed
     trigger: action
-  at:
-  - 12
-  - 6
+  at: [12, 6]
 - type: event
   name: Rail watch 4
   pages:
@@ -591,11 +443,7 @@ events:
       - if: '!pfm?(:dove_voss)'
         then:
         - move:
-            route:
-            - toward_player
-            - toward_player
-            - toward_player
-            - face_player
+            route: [toward_player, toward_player, toward_player, face_player]
             wait: true
             who: Aurelian Voss
         - He leans on the rail right next to the sign. He holds a chipped white mug with a faded sunburst.
@@ -603,50 +451,41 @@ events:
         - '\pf[EDDA,angry,anger,Captain Edda]Edda: RAIL!'
         - '\pf[VOSS,happy,,Aurelian Voss]Voss: I believe the rail has no objection, Captain.'
         - '\pf[EDDA,angry,,Captain Edda]Edda: Nobody asked the passengers in the nice coats!'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: She''s been shouting at me since I was a linesman. It''s how I know I''m
-          home.'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: I''ve spent a month in a marble room asking the Concert not to do this. They
-          did it anyway. Politely.'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: So. You''re coming in on the day everyone else wishes they could get out.
-          That takes nerve or bad luck.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: She''s been shouting at me since I was a linesman. It''s how I know I''m home.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: I''ve spent a month in a marble room asking the Concert not to do this. They did it anyway. Politely.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: So. You''re coming in on the day everyone else wishes they could get out. That takes nerve or bad luck.'
         - branches:
-          - - '\pf[VOSS,happy,,Aurelian Voss]Voss: Good. Velmora runs on it.'
-          - - '\pf[VOSS,happy,,Aurelian Voss]Voss: Then you''ll fit right in.'
-          - - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Or grief. Forgive me. I shouldn''t guess.'
+          - ['\pf[VOSS,happy,,Aurelian Voss]Voss: Good. Velmora runs on it.']
+          - ['\pf[VOSS,happy,,Aurelian Voss]Voss: Then you''ll fit right in.']
+          - ['\pf[VOSS,neutral,,Aurelian Voss]Voss: Or grief. Forgive me. I shouldn''t guess.']
           cancel: 3
-          choices:
-          - Nerve.
-          - Bad luck.
-          - '...'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Are you challenging the gyms? You''ve got the look. Eighteen Wardens, eighteen
-          badges. Nobody''s done all eighteen in ten years.'
+          choices: [Nerve., Bad luck., '...']
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Are you challenging the gyms? You''ve got the look. Eighteen Wardens, eighteen badges. Nobody''s done all eighteen
+          in ten years.'
         - '\pf[VOSS,happy,,Aurelian Voss]Voss: Here. You''ll want one of these.'
-        - script: pfm_item(:BADGECASE, 1, "Badge Case")
-        - 'A slim brass case with eighteen empty settings. Stamped on the hinge: MERIDIAN CONCORD.'
+        - {script: 'pfm_item(:BADGECASE, 1, "Badge Case")'}
+        - 'A slim brass case with eighteen empty settings. Stamped on the hinge: DIRECTORATE CONCORD.'
         - '\pf[VOSS,neutral,,Aurelian Voss]Voss: We make them for the League anyway. Call it a welcome from a fellow traveler.'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: And this, if you''ll take it. A Meridian Fellowship. A little money each
-          month, a discount at any Mart. We give them to young trainers with promise.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: And this, if you''ll take it. A Meridian Fellowship. A little money each month, a discount at any Mart. We give them
+          to young trainers with promise.'
         - branches:
-          - - script: pf_choose(:pro_fellowship, :accept)
-            - script: pfm_item(:FELLOWSHIPCARD, 1, "Fellowship Card")
-            - script: pfm_money(3000)
+          - - {script: 'pf_choose(:pro_fellowship, :accept)'}
+            - {script: 'pfm_item(:FELLOWSHIPCARD, 1, "Fellowship Card")'}
+            - {script: pfm_money(3000)}
             - '\pf[VOSS,happy,,Aurelian Voss]Voss: No, I insist. Somebody should be kind to you on a day like this.'
-          - - script: pf_choose(:pro_fellowship, :decline)
+          - - {script: 'pf_choose(:pro_fellowship, :decline)'}
             - '\pf[VOSS,happy,,Aurelian Voss]Voss: Independent. Good. Keep that. It''s worth more than the card.'
-          - - script: pf_choose(:pro_fellowship, :silent)
+          - - {script: 'pf_choose(:pro_fellowship, :silent)'}
             - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Think about it.'
             - He sets the card on the rail.
-            - script: pfm_item(:FELLOWSHIPCARD, 1, "Fellowship Card")
+            - {script: 'pfm_item(:FELLOWSHIPCARD, 1, "Fellowship Card")'}
             - It is not activated. A Mart clerk could switch it on.
-            - script: pfm_set(:fellowship_off)
+            - {script: 'pfm_set(:fellowship_off)'}
           cancel: 0
-          choices:
-          - Thank you.
-          - No, thank you.
-          - '...'
+          choices: [Thank you., 'No, thank you.', '...']
         - The ship's horn sounds, long and low.
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: That''s the Landing. Aurelian Voss. If you ever need anything in Lumen City,
-          ask for me by name. They''ll laugh, and then they''ll fetch me.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: That''s the Landing. Aurelian Voss. If you ever need anything in Lumen City, ask for me by name. They''ll laugh,
+          and then they''ll fetch me.'
         - move:
             route:
             - through_on
@@ -658,86 +497,61 @@ events:
             - turn_180
             - away_player
             - away_player
-            - opacity: 0
+            - {opacity: 0}
             wait: true
             who: Aurelian Voss
-        - script: pfm_set(:dove_voss)
-        - switch:
-          - PRO_FERRY_DONE
-          - true
-        - tone:
-          - -255
-          - -255
-          - -255
-          - 0
-          - 20
-        - wait: 24
+        - {script: 'pfm_set(:dove_voss)'}
+        - switch: [PRO_FERRY_DONE, true]
+        - tone: [-255, -255, -255, 0, 20]
+        - {wait: 24}
         - The Dovetail noses in against an old stone pier. Ropes thump. The gangway clatters down aft.
-        - tone:
-          - 14
-          - -4
-          - -24
-          - 10
-          - 20
-        - wait: 20
-        - script: Prismfall.checkpoint
+        - tone: [14, -4, -24, 10, 20]
+        - {wait: 20}
+        - {script: Prismfall.checkpoint}
       if: '!pfm?(:dove_edda)'
       then:
       - move:
-          route:
-          - toward_player
-          - toward_player
+          route: [toward_player, toward_player]
           wait: true
           who: Captain Edda
       - '\pf[EDDA,angry,anger,Captain Edda]Edda: Oi! Sprog! Can you read?'
       - branches:
-        - - '\pf[EDDA,deadpan,,Captain Edda]Edda: Then you''re doing it on purpose. That''s worse.'
-        - - '\pf[EDDA,shocked,sweat,Captain Edda]Edda: ...Oh. Oh, stars. Right. That''s a D. That one''s an O.'
-        - - '\pf[EDDA,deadpan,,Captain Edda]Edda: Strong silent type. Wonderful. I''ll just talk to the rail, shall I?'
-          - '\pf[EDDA,angry,,Captain Edda]Edda: Rail! Tell the sprog to get off you!'
+        - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Then you''re doing it on purpose. That''s worse.']
+        - ['\pf[EDDA,shocked,sweat,Captain Edda]Edda: ...Oh. Oh, stars. Right. That''s a D. That one''s an O.']
+        - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Strong silent type. Wonderful. I''ll just talk to the rail, shall I?', '\pf[EDDA,angry,,Captain Edda]Edda: Rail!
+            Tell the sprog to get off you!']
         cancel: 3
-        choices:
-        - Yes.
-        - No.
-        - '...'
+        choices: [Yes., No., '...']
       - move:
-          route:
-          - toward_player
+          route: [toward_player]
           wait: true
           who: Captain Edda
-      - anim:
-        - Captain Edda
-        - 3
-      - wait: 40
+      - anim: [Captain Edda, 3]
+      - {wait: 40}
       - '\pf[EDDA,shocked,dots,Captain Edda]Edda: Don''t lean on my rail like that, you''ll— huh.'
       - '\pf[EDDA,neutral,,Captain Edda]Edda: ...Never mind. You stand how you like.'
       - '\pf[EDDA,neutral,,Captain Edda]Edda: Mind the gap when we dock. And don''t look down at the water after dark.'
       - branches:
-        - - '\pf[EDDA,deadpan,,Captain Edda]Edda: Because I said, and it''s my boat.'
-        - - '\pf[EDDA,sad,,Captain Edda]Edda: ...Good. Somebody used to ask me that every crossing.'
+        - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Because I said, and it''s my boat.']
+        - ['\pf[EDDA,sad,,Captain Edda]Edda: ...Good. Somebody used to ask me that every crossing.']
         cancel: 2
-        choices:
-        - Why not?
-        - '...'
+        choices: ['Why not?', '...']
       - move:
           route:
           - through_on
-          - script: moveto(6, 9)
+          - {script: 'moveto(6, 9)'}
           - through_off
           - turn_down
           wait: true
           who: Captain Edda
-      - script: pfm_set(:dove_edda)
+      - {script: 'pfm_set(:dove_edda)'}
     move: fixed
     trigger: touch
   - commands: []
-    cond:
-      switch: PRO_FERRY_DONE
+    cond: {switch: PRO_FERRY_DONE}
     move: fixed
     trigger: action
-  at:
-  - 13
-  - 6
+  at: [13, 6]
 - type: event
   name: Rail watch 5
   pages:
@@ -746,11 +560,7 @@ events:
       - if: '!pfm?(:dove_voss)'
         then:
         - move:
-            route:
-            - toward_player
-            - toward_player
-            - toward_player
-            - face_player
+            route: [toward_player, toward_player, toward_player, face_player]
             wait: true
             who: Aurelian Voss
         - He leans on the rail right next to the sign. He holds a chipped white mug with a faded sunburst.
@@ -758,50 +568,41 @@ events:
         - '\pf[EDDA,angry,anger,Captain Edda]Edda: RAIL!'
         - '\pf[VOSS,happy,,Aurelian Voss]Voss: I believe the rail has no objection, Captain.'
         - '\pf[EDDA,angry,,Captain Edda]Edda: Nobody asked the passengers in the nice coats!'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: She''s been shouting at me since I was a linesman. It''s how I know I''m
-          home.'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: I''ve spent a month in a marble room asking the Concert not to do this. They
-          did it anyway. Politely.'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: So. You''re coming in on the day everyone else wishes they could get out.
-          That takes nerve or bad luck.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: She''s been shouting at me since I was a linesman. It''s how I know I''m home.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: I''ve spent a month in a marble room asking the Concert not to do this. They did it anyway. Politely.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: So. You''re coming in on the day everyone else wishes they could get out. That takes nerve or bad luck.'
         - branches:
-          - - '\pf[VOSS,happy,,Aurelian Voss]Voss: Good. Velmora runs on it.'
-          - - '\pf[VOSS,happy,,Aurelian Voss]Voss: Then you''ll fit right in.'
-          - - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Or grief. Forgive me. I shouldn''t guess.'
+          - ['\pf[VOSS,happy,,Aurelian Voss]Voss: Good. Velmora runs on it.']
+          - ['\pf[VOSS,happy,,Aurelian Voss]Voss: Then you''ll fit right in.']
+          - ['\pf[VOSS,neutral,,Aurelian Voss]Voss: Or grief. Forgive me. I shouldn''t guess.']
           cancel: 3
-          choices:
-          - Nerve.
-          - Bad luck.
-          - '...'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Are you challenging the gyms? You''ve got the look. Eighteen Wardens, eighteen
-          badges. Nobody''s done all eighteen in ten years.'
+          choices: [Nerve., Bad luck., '...']
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Are you challenging the gyms? You''ve got the look. Eighteen Wardens, eighteen badges. Nobody''s done all eighteen
+          in ten years.'
         - '\pf[VOSS,happy,,Aurelian Voss]Voss: Here. You''ll want one of these.'
-        - script: pfm_item(:BADGECASE, 1, "Badge Case")
-        - 'A slim brass case with eighteen empty settings. Stamped on the hinge: MERIDIAN CONCORD.'
+        - {script: 'pfm_item(:BADGECASE, 1, "Badge Case")'}
+        - 'A slim brass case with eighteen empty settings. Stamped on the hinge: DIRECTORATE CONCORD.'
         - '\pf[VOSS,neutral,,Aurelian Voss]Voss: We make them for the League anyway. Call it a welcome from a fellow traveler.'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: And this, if you''ll take it. A Meridian Fellowship. A little money each
-          month, a discount at any Mart. We give them to young trainers with promise.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: And this, if you''ll take it. A Meridian Fellowship. A little money each month, a discount at any Mart. We give them
+          to young trainers with promise.'
         - branches:
-          - - script: pf_choose(:pro_fellowship, :accept)
-            - script: pfm_item(:FELLOWSHIPCARD, 1, "Fellowship Card")
-            - script: pfm_money(3000)
+          - - {script: 'pf_choose(:pro_fellowship, :accept)'}
+            - {script: 'pfm_item(:FELLOWSHIPCARD, 1, "Fellowship Card")'}
+            - {script: pfm_money(3000)}
             - '\pf[VOSS,happy,,Aurelian Voss]Voss: No, I insist. Somebody should be kind to you on a day like this.'
-          - - script: pf_choose(:pro_fellowship, :decline)
+          - - {script: 'pf_choose(:pro_fellowship, :decline)'}
             - '\pf[VOSS,happy,,Aurelian Voss]Voss: Independent. Good. Keep that. It''s worth more than the card.'
-          - - script: pf_choose(:pro_fellowship, :silent)
+          - - {script: 'pf_choose(:pro_fellowship, :silent)'}
             - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Think about it.'
             - He sets the card on the rail.
-            - script: pfm_item(:FELLOWSHIPCARD, 1, "Fellowship Card")
+            - {script: 'pfm_item(:FELLOWSHIPCARD, 1, "Fellowship Card")'}
             - It is not activated. A Mart clerk could switch it on.
-            - script: pfm_set(:fellowship_off)
+            - {script: 'pfm_set(:fellowship_off)'}
           cancel: 0
-          choices:
-          - Thank you.
-          - No, thank you.
-          - '...'
+          choices: [Thank you., 'No, thank you.', '...']
         - The ship's horn sounds, long and low.
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: That''s the Landing. Aurelian Voss. If you ever need anything in Lumen City,
-          ask for me by name. They''ll laugh, and then they''ll fetch me.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: That''s the Landing. Aurelian Voss. If you ever need anything in Lumen City, ask for me by name. They''ll laugh,
+          and then they''ll fetch me.'
         - move:
             route:
             - through_on
@@ -813,127 +614,87 @@ events:
             - turn_180
             - away_player
             - away_player
-            - opacity: 0
+            - {opacity: 0}
             wait: true
             who: Aurelian Voss
-        - script: pfm_set(:dove_voss)
-        - switch:
-          - PRO_FERRY_DONE
-          - true
-        - tone:
-          - -255
-          - -255
-          - -255
-          - 0
-          - 20
-        - wait: 24
+        - {script: 'pfm_set(:dove_voss)'}
+        - switch: [PRO_FERRY_DONE, true]
+        - tone: [-255, -255, -255, 0, 20]
+        - {wait: 24}
         - The Dovetail noses in against an old stone pier. Ropes thump. The gangway clatters down aft.
-        - tone:
-          - 14
-          - -4
-          - -24
-          - 10
-          - 20
-        - wait: 20
-        - script: Prismfall.checkpoint
+        - tone: [14, -4, -24, 10, 20]
+        - {wait: 20}
+        - {script: Prismfall.checkpoint}
       if: '!pfm?(:dove_edda)'
       then:
       - move:
-          route:
-          - toward_player
-          - toward_player
+          route: [toward_player, toward_player]
           wait: true
           who: Captain Edda
       - '\pf[EDDA,angry,anger,Captain Edda]Edda: Oi! Sprog! Can you read?'
       - branches:
-        - - '\pf[EDDA,deadpan,,Captain Edda]Edda: Then you''re doing it on purpose. That''s worse.'
-        - - '\pf[EDDA,shocked,sweat,Captain Edda]Edda: ...Oh. Oh, stars. Right. That''s a D. That one''s an O.'
-        - - '\pf[EDDA,deadpan,,Captain Edda]Edda: Strong silent type. Wonderful. I''ll just talk to the rail, shall I?'
-          - '\pf[EDDA,angry,,Captain Edda]Edda: Rail! Tell the sprog to get off you!'
+        - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Then you''re doing it on purpose. That''s worse.']
+        - ['\pf[EDDA,shocked,sweat,Captain Edda]Edda: ...Oh. Oh, stars. Right. That''s a D. That one''s an O.']
+        - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Strong silent type. Wonderful. I''ll just talk to the rail, shall I?', '\pf[EDDA,angry,,Captain Edda]Edda: Rail!
+            Tell the sprog to get off you!']
         cancel: 3
-        choices:
-        - Yes.
-        - No.
-        - '...'
+        choices: [Yes., No., '...']
       - move:
-          route:
-          - toward_player
+          route: [toward_player]
           wait: true
           who: Captain Edda
-      - anim:
-        - Captain Edda
-        - 3
-      - wait: 40
+      - anim: [Captain Edda, 3]
+      - {wait: 40}
       - '\pf[EDDA,shocked,dots,Captain Edda]Edda: Don''t lean on my rail like that, you''ll— huh.'
       - '\pf[EDDA,neutral,,Captain Edda]Edda: ...Never mind. You stand how you like.'
       - '\pf[EDDA,neutral,,Captain Edda]Edda: Mind the gap when we dock. And don''t look down at the water after dark.'
       - branches:
-        - - '\pf[EDDA,deadpan,,Captain Edda]Edda: Because I said, and it''s my boat.'
-        - - '\pf[EDDA,sad,,Captain Edda]Edda: ...Good. Somebody used to ask me that every crossing.'
+        - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Because I said, and it''s my boat.']
+        - ['\pf[EDDA,sad,,Captain Edda]Edda: ...Good. Somebody used to ask me that every crossing.']
         cancel: 2
-        choices:
-        - Why not?
-        - '...'
+        choices: ['Why not?', '...']
       - move:
           route:
           - through_on
-          - script: moveto(6, 9)
+          - {script: 'moveto(6, 9)'}
           - through_off
           - turn_down
           wait: true
           who: Captain Edda
-      - script: pfm_set(:dove_edda)
+      - {script: 'pfm_set(:dove_edda)'}
     move: fixed
     trigger: touch
   - commands: []
-    cond:
-      switch: PRO_FERRY_DONE
+    cond: {switch: PRO_FERRY_DONE}
     move: fixed
     trigger: action
-  at:
-  - 14
-  - 6
+  at: [14, 6]
 - type: event
   name: Captain Edda
   pages:
-  - commands:
-    - '\pf[EDDA,neutral]Edda: Thirty-one years on this strait. Never thought I''d see them close it.'
-    - '\pf[EDDA,deadpan]Edda: Don''t touch the wheel. Don''t touch the rail. Touch the horizon if you like, it''s free.'
+  - commands: ['\pf[EDDA,neutral]Edda: Thirty-one years on this strait. Never thought I''d see them close it.', '\pf[EDDA,deadpan]Edda: Don''t touch the wheel. Don''t
+        touch the rail. Touch the horizon if you like, it''s free.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 14
-      dir: down
-  - commands:
-    - '\pf[EDDA,neutral]Edda: That''s the Landing. Down the gangway, sprog. Mind the gap.'
+    graphic: {sprite: NPC 14, dir: down}
+  - commands: ['\pf[EDDA,neutral]Edda: That''s the Landing. Down the gangway, sprog. Mind the gap.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 14
-      dir: down
-    cond:
-      switch: PRO_FERRY_DONE
-  at:
-  - 6
-  - 9
+    graphic: {sprite: NPC 14, dir: down}
+    cond: {switch: PRO_FERRY_DONE}
+  at: [6, 9]
 - type: event
   name: Aurelian Voss
   pages:
-  - commands:
-    - A man in a good coat watches the lights over the rim of a chipped mug. He hasn't noticed you yet.
+  - commands: [A man in a good coat watches the lights over the rim of a chipped mug. He hasn't noticed you yet.]
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_GENTLEMAN
-      dir: left
+    graphic: {sprite: trainer_GENTLEMAN, dir: left}
   - commands: []
     trigger: action
     move: fixed
-    cond:
-      switch: PRO_FERRY_DONE
-  at:
-  - 21
-  - 8
+    cond: {switch: PRO_FERRY_DONE}
+  at: [21, 8]
 - type: event
   name: Gangway
   pages:
@@ -941,47 +702,27 @@ events:
     - The gangway is roped off. It's a sailor's knot. It's a good knot.
     - move:
         who: player
-        route:
-        - up
+        route: [up]
         wait: true
     trigger: touch
     move: fixed
   - commands:
-    - se: Door exit
-    - tone:
-      - -255
-      - -255
-      - -255
-      - 0
-      - 12
-    - wait: 14
-    - transfer:
-        map: 100
-        x: 34
-        y: 55
-        dir: up
-    - tone:
-      - 0
-      - 0
-      - 0
-      - 0
-      - 12
+    - {se: Door exit}
+    - tone: [-255, -255, -255, 0, 12]
+    - {wait: 14}
+    - transfer: {map: 100, x: 34, y: 55, dir: up}
+    - tone: [0, 0, 0, 0, 12]
     trigger: touch
     move: fixed
-    cond:
-      switch: PRO_FERRY_DONE
-  at:
-  - 9
-  - 15
+    cond: {switch: PRO_FERRY_DONE}
+  at: [9, 15]
 - type: sign
   name: Horizon
   post: false
   text: 'Eighteen lights sit low over the sea, each a different color.
 
     One of them, far to the north, flickers.'
-  at:
-  - 30
-  - 10
+  at: [30, 10]
 - type: event
   name: HiddenItem coiled rope
   pages:
@@ -989,259 +730,158 @@ events:
     - if: pbItemBall(:POTION)
       then:
       - Someone's seasick remedy. It's just a Potion with a lemon drawn on it.
-      - selfswitch:
-        - A
-        - true
+      - selfswitch: [A, true]
     trigger: action
     move: fixed
   - commands: []
     trigger: action
     move: fixed
-    cond:
-      self: A
-  at:
-  - 27
-  - 12
+    cond: {self: A}
+  at: [27, 12]
 - type: event
   name: Deckhand
   pages:
-  - commands:
-    - 'Deckhand: Twenty minutes, I said! It''s been twenty minutes for an hour. The Captain''s going slow on purpose.'
+  - commands: ['Deckhand: Twenty minutes, I said! It''s been twenty minutes for an hour. The Captain''s going slow on purpose.']
     trigger: action
     move: random
-    graphic:
-      sprite: NPC 15
-      dir: right
-  at:
-  - 8
-  - 12
+    graphic: {sprite: NPC 15, dir: right}
+  at: [8, 12]
 - type: event
   name: Old Man
   pages:
-  - commands:
-    - 'Old Man: See the colors on the skyline? Eighteen of ''em. That''s Velmora.'
-    - 'Old Man: When I was a lad you only saw the Imprints on a clear night. Now you see ''em through fog.'
+  - commands: ['Old Man: See the colors on the skyline? Eighteen of ''em. That''s Velmora.', 'Old Man: When I was a lad you only saw the Imprints on a clear night.
+        Now you see ''em through fog.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 06
-      dir: up
-  at:
-  - 18
-  - 6
+    graphic: {sprite: NPC 06, dir: up}
+  at: [18, 6]
 - type: event
   name: Woman with crate
   pages:
-  - commands:
-    - 'Woman with crate: I''m going home to Saltmere. My sister says don''t. I said, where else would I go? I get ill anywhere
-      else.'
-    - 'Woman with crate: Three weeks abroad and I was grey as dishwater. They call it wilting. You''ll see.'
+  - commands: ['Woman with crate: I''m going home to Saltmere. My sister says don''t. I said, where else would I go? I get ill anywhere else.', 'Woman with crate:
+        Three weeks abroad and I was grey as dishwater. They call it wilting. You''ll see.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 22
-      dir: down
-  at:
-  - 24
-  - 13
+    graphic: {sprite: NPC 22, dir: down}
+  at: [24, 13]
 - type: event
   name: Boy
   pages:
-  - commands:
-    - 'Boy: Mum says when we land a machine tells you what color you are! I want to be red.'
-    - 'Boy''s Mother: You''ll be green like the rest of us, love. We''re Briarwick.'
-    - 'Boy: ...Can I be green AND red?'
+  - commands: ['Boy: Mum says when we land a machine tells you what color you are! I want to be red.', 'Boy''s Mother: You''ll be green like the rest of us, love.
+        We''re Briarwick.', 'Boy: ...Can I be green AND red?']
     trigger: action
     move: random
-    graphic:
-      sprite: NPC 02
-      dir: up
-  at:
-  - 16
-  - 7
+    graphic: {sprite: NPC 02, dir: up}
+  at: [16, 7]
 - type: event
   name: Boy's Mother
   pages:
-  - commands:
-    - 'Boy''s Mother: You''ll be green like the rest of us, love. We''re Briarwick.'
-    - 'Boy: ...Can I be green AND red?'
+  - commands: ['Boy''s Mother: You''ll be green like the rest of us, love. We''re Briarwick.', 'Boy: ...Can I be green AND red?']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 04
-      dir: left
-  at:
-  - 17
-  - 8
+    graphic: {sprite: NPC 04, dir: left}
+  at: [17, 8]
 - type: event
   name: Sailor
   pages:
-  - commands:
-    - 'Sailor: Rough autumn chop out past the headland—last easy packet crossing before the gale season sets in.'
-    - 'Sailor: Captain says she''ll tie up at the Landing and learn to knit. She won''t.'
+  - commands: ['Sailor: Rough autumn chop out past the headland—last easy packet crossing before the gale season sets in.', 'Sailor: Captain says she''ll tie up at
+        the Landing and learn to knit. She won''t.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_SAILOR
-      dir: down
-  at:
-  - 26
-  - 9
+    graphic: {sprite: trainer_SAILOR, dir: down}
+  at: [26, 9]
 - type: event
   name: Seasick Man
   pages:
-  - commands:
-    - 'Seasick Man: Don''t talk to me. If I open my mouth, more than words come out.'
+  - commands: ['Seasick Man: Don''t talk to me. If I open my mouth, more than words come out.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 05
-      dir: right
-  at:
-  - 4
-  - 11
+    graphic: {sprite: NPC 05, dir: right}
+  at: [4, 11]
 - type: warp
   name: Cabin hatch
   link: DOVE_CABIN
   se: Door exit
-  at:
-  - 15
-  - 10
-  arrive:
-  - 15
-  - 11
-  - down
+  at: [15, 10]
+  arrive: [15, 11, down]
 - type: event
   name: RB Opening
-  at:
-  - 16
-  - 13
+  at: [16, 13]
   pages:
   - commands:
-    - tone:
-      - -255
-      - -255
-      - -255
-      - 0
-      - 0
-    - selfswitch:
-      - A
-      - true
-    - transfer:
-        map: 110
-        x: 5
-        y: 7
-        dir: left
+    - tone: [-255, -255, -255, 0, 0]
+    - selfswitch: [A, true]
+    - transfer: {map: 110, x: 5, y: 7, dir: left}
     trigger: autorun
     move: fixed
   - commands:
-    - se: Cries/LAPRAS
-    - wait: 20
+    - {se: Cries/LAPRAS}
+    - {wait: 20}
     - move:
         who: RB Captain Edda
-        route:
-        - right
-        - right
-        - right
-        - right
+        route: [right, right, right, right]
         wait: true
     - '\pf[EDDA,happy]Edda: There''s the mainland, kid. Smell that? Kelp, tar, and bad decisions.'
     - 'Edda: First time crossing into Velmora?'
-    - choices:
-      - Starting the Gym circuit.
-      - Just seeing the region.
+    - choices: [Starting the Gym circuit., Just seeing the region.]
       branches:
-      - - '\pf[EDDA,happy]Edda: Figured. Every ten years the Festival brings fresh boots off my gangplank.'
-        - 'Edda: Eighteen Gyms across seven kingdoms. Most folks stop counting around six.'
-      - - '\pf[EDDA,deadpan]Edda: Nobody rides a salt-soaked packet ferry in spring just for the fog.'
-        - 'Edda: You''ve got that circuit itch in your shoulders. I know the look.'
+      - ['\pf[EDDA,happy]Edda: Figured. Every ten years the Festival brings fresh boots off my gangplank.', 'Edda: Eighteen Gyms across seven kingdoms. Most folks
+          stop counting around six.']
+      - ['\pf[EDDA,deadpan]Edda: Nobody rides a salt-soaked packet ferry in spring just for the fog.', 'Edda: You''ve got that circuit itch in your shoulders. I know
+          the look.']
       cancel: 0
     - '\pf[EDDA,neutral]Edda: Take one piece of free advice before the bell rings.'
     - 'Edda: Stop by Imelda Larch''s field station up on the headland first—get your starter registered.'
     - 'Edda: Town''s half-asleep till noon, and the Strand Road''s no place to walk empty-handed.'
     - 'Deckhand: Lines out! Ferrow''s Landing, starboard side!'
     - '\pf[EDDA,happy]Edda: Mind the gap, \PN. And don''t let the harbor kids talk you out of your lunch.'
-    - var:
-      - RB_CH1_STEP
-      - 1
-    - selfswitch:
-      - B
-      - true
+    - var: [RB_CH1_STEP, 1]
+    - selfswitch: [B, true]
     trigger: autorun
     move: fixed
-    cond:
-      self: A
+    cond: {self: A}
   - commands: []
     trigger: action
     move: fixed
-    cond:
-      self: B
+    cond: {self: B}
   story: reboot_ch1
 - type: event
   name: RB Captain Edda
-  at:
-  - 6
-  - 9
+  at: [6, 9]
   pages:
   - commands: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 14
-      dir: right
-  - commands:
-    - '\pf[EDDA,happy]Edda: Mind the gap, \PN. And don''t let the harbor kids talk you out of your lunch.'
+    graphic: {sprite: NPC 14, dir: right}
+  - commands: ['\pf[EDDA,happy]Edda: Mind the gap, \PN. And don''t let the harbor kids talk you out of your lunch.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 14
-      dir: down
+    graphic: {sprite: NPC 14, dir: down}
     cond:
-      var:
-      - RB_CH1_STEP
-      - 1
+      var: [RB_CH1_STEP, 1]
   story: reboot_ch1
 - type: event
   name: RB Gangway
-  at:
-  - 9
-  - 15
+  at: [9, 15]
   pages:
   - commands:
     - 'Deckhand: Gangway''s not down yet, rookie! Head up to the bow rail — Captain Edda''s calling everyone.'
     - move:
         who: player
-        route:
-        - up
+        route: [up]
         wait: true
     trigger: touch
     move: fixed
   - commands:
-    - se: Door exit
-    - tone:
-      - -255
-      - -255
-      - -255
-      - 0
-      - 12
-    - wait: 14
-    - transfer:
-        map: 100
-        x: 34
-        y: 55
-        dir: up
-    - tone:
-      - 0
-      - 0
-      - 0
-      - 0
-      - 12
+    - {se: Door exit}
+    - tone: [-255, -255, -255, 0, 12]
+    - {wait: 14}
+    - transfer: {map: 100, x: 34, y: 55, dir: up}
+    - tone: [0, 0, 0, 0, 12]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - RB_CH1_STEP
-      - 1
+      var: [RB_CH1_STEP, 1]
   story: reboot_ch1
 ---
 id: 110

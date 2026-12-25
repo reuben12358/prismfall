@@ -189,7 +189,7 @@ events:
   name: Temple-Arena Monument Plaque
   at: [20, 30]
   post: false
-  text: 'TEMPLE-ARENA OF THE BLESSING — THE MERIDIAN PRISM ARENA.
+  text: 'TEMPLE-ARENA OF THE BLESSING — THE DIRECTORATE PRISM ARENA.
 
     North Portal: Hall of Eighteen Doors & Altar Stage  |  West: Basilica Close  |  South: Court of Eight Pavilions.'
 - type: sign

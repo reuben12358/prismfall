@@ -30,7 +30,7 @@ events:
   name: Deep Works Lift-HQ Door
   at: [12, 16]
   post: false
-  text: 'MERIDIAN DEEP WORKS — LIFT-HEADQUARTERS.
+  text: 'DIRECTORATE DEEP WORKS — LIFT-HEADQUARTERS.
 
     Pinned to the lintel: ''Leasehold of the Elector, Ossaria Deep Seams. Register all shift lanterns at Gate 1.'''
 - type: sign
@@ -64,7 +64,7 @@ events:
   name: Meridian Assay Office Door
   at: [75, 37]
   post: false
-  text: MERIDIAN ASSAY & CUSTOMS OFFICE. Locked behind heavy brass shutters — a tally-chalk note reads 'Back after lift inspection.'
+  text: DIRECTORATE ASSAY & CUSTOMS OFFICE. Locked behind heavy brass shutters — a tally-chalk note reads 'Back after lift inspection.'
 - type: sign
   name: Quarry Hoist House Door
   at: [19, 68]
@@ -89,7 +89,7 @@ events:
   name: Deep Works Sign
   at: [21, 10]
   post: false
-  text: 'Printed metal plate: ''MERIDIAN DEEP WORKS — AUTHORISED PERSONNEL ONLY. Register all shifts by sundown.''
+  text: 'Printed metal plate: ''DIRECTORATE DEEP WORKS — AUTHORISED PERSONNEL ONLY. Register all shifts by sundown.''
 
     (Hand-painted underneath in bright ochre:) ''MIND YOUR HEADS.'''
 - type: sign

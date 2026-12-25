@@ -52,7 +52,7 @@ events:
   pages:
   - graphic: {tile: 25935}
     trigger: action
-    commands: [MERIDIAN SECURITY DIRECTORATE — MAINLINE CHECKPOINT POST. Brass manifest ledgers and passenger logs are stacked behind the bolted steel shutter.]
+    commands: [DIRECTORATE SECURITY — MAINLINE CHECKPOINT POST. Brass manifest ledgers and passenger logs are stacked behind the bolted steel shutter.]
   fixed: true
 - type: warp
   name: To Static Tunnels (604)
@@ -282,7 +282,7 @@ events:
   pages:
   - graphic: {tile: 25935}
     trigger: action
-    commands: [MERIDIAN TRACK BARRIER — Locked while the Mainline Checkpoint is active. Present your papers on the service road below.]
+    commands: [DIRECTORATE TRACK BARRIER — Locked while the Mainline Checkpoint is active. Present your papers on the service road below.]
   - cond: {switch: 576}
     graphic: {tile: 25936}
     through: true
@@ -294,7 +294,7 @@ events:
   pages:
   - graphic: {tile: 25935}
     trigger: action
-    commands: [MERIDIAN TRACK BARRIER — Locked while the Mainline Checkpoint is active. Present your papers on the service road below.]
+    commands: [DIRECTORATE TRACK BARRIER — Locked while the Mainline Checkpoint is active. Present your papers on the service road below.]
   - cond: {switch: 576}
     graphic: {tile: 25936}
     through: true
@@ -337,7 +337,7 @@ events:
   name: Meridian Mainline Road Sign
   at: [8, 33]
   post: false
-  text: THE MERIDIAN MAINLINE — The Brass Road. ← Candle Down & Lumen Plateau · → Static Tunnels & The Brass Dunes. Walk the service road. Do NOT walk the line.
+  text: THE CROWNLAND MAINLINE — The Brass Road. ← Candle Down & Lumen Plateau · → Static Tunnels & The Brass Dunes. Walk the service road. Do NOT walk the line.
   fixed: true
 - type: sign
   name: Static Tunnels Warning Sign

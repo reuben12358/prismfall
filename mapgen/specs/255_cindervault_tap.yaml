@@ -618,7 +618,7 @@ events:
   name: Gauge ring
   at: [11, 8]
   post: false
-  text: 'MERIDIAN STANDARD TAP No. 7. DRAW: ------>|. The needles lean into the red like they''re trying to get out of it.'
+  text: 'DIRECTORATE STANDARD TAP No. 7. DRAW: ------>|. The needles lean into the red like they''re trying to get out of it.'
 - type: sign
   name: Emergency lever
   at: [18, 9]

@@ -573,7 +573,7 @@ events:
 - type: event
   name: Service door
   pages:
-  - commands: ['SERVICE DOOR: A steel door in the cliff under the Spire. "MERIDIAN CONCORD — AUTHORIZED PERSONNEL." Locked. It''s warm.']
+  - commands: ['SERVICE DOOR: A steel door in the cliff under the Spire. "DIRECTORATE CONCORD — AUTHORIZED PERSONNEL." Locked. It''s warm.']
     trigger: action
     move: fixed
   at: [48, 4]

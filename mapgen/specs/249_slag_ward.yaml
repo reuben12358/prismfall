@@ -308,7 +308,7 @@ events:
   name: Tap Seven Notice
   at: [18, 13]
   post: false
-  text: 'MERIDIAN STANDARD TAP No. 7 — SERVICE STAIR. AUTHORISED ENGINEERS ONLY. (Someone has scratched below it: OUR FIRE.)'
+  text: 'DIRECTORATE STANDARD TAP No. 7 — SERVICE STAIR. AUTHORISED ENGINEERS ONLY. (Someone has scratched below it: OUR FIRE.)'
 - type: sign
   name: Hearthguild Plaque
   at: [11, 8]

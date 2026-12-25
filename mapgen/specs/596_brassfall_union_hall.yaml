@@ -40,7 +40,7 @@ events:
       - {script: 'pfm_take(:ICEBOUNDSATCHEL)
 
           pfm_item(:HEATCONTRACT, 1, "HEAT CONTRACT (DRAFT)")'}
-      - '"MERIDIAN CONCORD — HEAT SUPPLY CONTRACT 7-B (DRAFT). Party B: the Dominion of Ashkaar. Terms identical to Contract 7 (Isenmar)."'
+      - '"DIRECTORATE CONCORD — HEAT SUPPLY CONTRACT 7-B (DRAFT). Party B: the Dominion of Ashkaar. Terms identical to Contract 7 (Isenmar)."'
       - 'In the margin, in pencil: "Don''t let the Thane see B."'
       - {script: 'pbSEPlay("Door enter", 70, 100)'}
       - move:

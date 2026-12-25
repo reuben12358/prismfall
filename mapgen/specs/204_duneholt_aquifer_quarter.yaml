@@ -70,7 +70,7 @@ events:
   name: Deep-Works Warning Sign
   at: [32, 28]
   post: false
-  text: MERIDIAN DEEP-WORKS — BY LICENSE OF PRINCE-ELECTOR KASSAN. Authorized drill crews & Directorate officers only.
+  text: DIRECTORATE DEEP-WORKS — BY LICENSE OF PRINCE-ELECTOR KASSAN. Authorized drill crews & Directorate officers only.
   fixed: true
 - type: event
   name: Meridian Foreman

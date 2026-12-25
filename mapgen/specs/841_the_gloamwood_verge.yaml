@@ -331,7 +331,7 @@ events:
   - graphic: {sprite: pf_neutrality_notice, dir: down}
     trigger: action
     move: fixed
-    commands: ['"MERIDIAN TIMBER & LATTICE SURVEY — LOT 841. Property of the Forest Compact. (A tiny lantern-moth has chewed through the corner of the wax seal.)"']
+    commands: ['"DIRECTORATE TIMBER & LATTICE SURVEY — LOT 841. Property of the Forest Compact. (A tiny lantern-moth has chewed through the corner of the wax seal.)"']
 - type: event
   name: 'Mega Stone: GALLADITE (Knight''s Barrow)'
   at: [54, 11]

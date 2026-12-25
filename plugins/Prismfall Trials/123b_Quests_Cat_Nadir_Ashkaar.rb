@@ -154,7 +154,7 @@ tr.quest(:NA_PIT_RINGER, {
   :touches => "Kaito / Ironreach Open foreshadowing",
   :scenes => {
     :offer => [
-      [:PIT_ANNOUNCER, :happy, "LADIES, GENTLEMEN, AND PEOPLE HIDING FROM MERIDIAN TAX COLLECTORS! Welcome to the Iron Pit!"],
+      [:PIT_ANNOUNCER, :happy, "LADIES, GENTLEMEN, AND PEOPLE HIDING FROM DIRECTORATE TAX COLLECTORS! Welcome to the Iron Pit!"],
       [:PIT_ANNOUNCER, :happy, "Six bouts! Five back to back with zero heals! One brass formation waiting at the bottom of the bracket!"],
       [:PIT_ANNOUNCER, :neutral, "Step into the chalk circle and let me narrate your questionable life choices!"],
       { :accept => true },
@@ -531,7 +531,7 @@ tr.quest(:AS_ASHES, {
           [:CANYON_DESERTER, :angry, "Silver-trimmed Legion urn fetches three weeks' rations. Set it down and keep walking."],
           { :script => proc { |_ctx| Pokemon.play_cry(:HOUNDOUR, 0) rescue nil } },
           "The scarred Houndour plants itself in front of the urn, hackles raised, and snarls straight at the deserter!",
-          { :trainer => [:MERIDIAN_DIRECTORATE, "Sergeant", 56], :field => :VOLCANIC,
+          { :trainer => [:ASHKAAR_SOLDIER_M, "Deserter Rask", 56], :field => :VOLCANIC,
             :won => [
               { :step => :home },
               [:CANYON_DESERTER, :panic, "Crazy dog... keep the tin!"],
@@ -580,7 +580,7 @@ tr.quest(:AS_EGG_RUN, {
         ["Hop from thermal vent to thermal vent, ready to fight off any egg-hunter ambush!", [
           { :se => "Anim/Fire1" },
           "The egg pulses warm against your ribs beside Vent Two — right as an ambush steps out from behind the basalt stack!",
-          { :trainer => [:MERIDIAN_DIRECTORATE, "Sergeant", 57], :field => :VOLCANIC,
+          { :trainer => [:ASHKAAR_EMBER_RIDER, "Poacher Krell", 57], :field => :VOLCANIC,
             :won => [
               { :step => :roost },
               "At the far roost's warm stone nest, the egg wobbles hard in your palms — hairline cracks glowing softly in the dusk light!",

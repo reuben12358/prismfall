@@ -143,7 +143,7 @@ module Prismfall
           3.times { eng.play_se("Anim/HealBell", volume: 84, pitch: 60); eng.wait(0.9) }
           eng.say(:MARISOL, :neutral, "Right. Shut up. Thank you.", hold: 0.70)
           eng.say(:MARISOL, :neutral, "The Thane wants a levy on the catch.", hold: 0.75)
-          eng.say(:MARISOL, :neutral, "Meridian wants a third of the mill crews gone by spring.", hold: 0.80)
+          eng.say(:MARISOL, :neutral, "The Directorate wants a third of the mill crews gone by spring.", hold: 0.80)
           eng.say(:MARISOL, :angry, "The river stopped forty seconds this morning, and the Lattice man says that's \"within tolerance\".", hold: 0.86)
           eng.say(:MARISOL, :neutral, "I've a motion to strike. I've a motion not to.", hold: 0.75)
           eng.say(:MARISOL, :neutral, "I'll hear both and then we'll vote like people, not gulls.", hold: 0.80)
@@ -153,7 +153,7 @@ module Prismfall
           eng.actor(:w1).hop(height: 4, duration: 0.2)
           eng.wait(0.5)
           eng.actor(:marisol).set_dir(:right)
-          eng.say(:MARISOL, :angry, "Meridian pays for every lamp on this quay, Teo, yours included, and you know it.", hold: 0.86)
+          eng.say(:MARISOL, :angry, "The Directorate pays for every lamp on this quay, Teo, yours included, and you know it.", hold: 0.86)
           eng.say(:TEO, :smug, "Then turn yours off, sis. I have.", hold: 0.75)
           eng.actor(:teo).set_dir(:down)                                     # to the crowd
           eng.actor(:teo).hop(height: 10, duration: 0.28)
@@ -227,7 +227,7 @@ module Prismfall
           eng.say(:TEO, :happy, "Free lesson, since you came all this way.", hold: 0.75)
           eng.say(:TEO, :neutral, "The Ebb runs in on the morning tide and out at night. Three hundred years.", hold: 0.85)
           eng.say(:TEO, :neutral, "My da set his watch by it.", hold: 0.70)
-          eng.say(:TEO, :angry, "Now it stops when Meridian gets thirsty. Count it with me next time.", hold: 0.85)
+          eng.say(:TEO, :angry, "Now it stops when the Directorate gets thirsty. Count it with me next time.", hold: 0.85)
           eng.say(:TEO, :angry, "One. Two. It's always on the hour. Rivers don't wear watches.", hold: 0.85)
           eng.say(:TEO, :happy, "Don't tell my sister I was charming.", hold: 0.70)
           eng.say(:TEO, :happy, "She thinks I'm a lost cause. It's the one thing we agree on.", hold: 0.80)

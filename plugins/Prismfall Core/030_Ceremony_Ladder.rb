@@ -69,7 +69,7 @@ module Prismfall
       "Rimeholt drowns without it. Ice remembers.",
       "You burned a dead letter. She doesn't hand things to people who burn them.",
       "Her father is dying on that Ring for a country that never thanked him.",
-      "A Meridian beacon walked into his seams, and they came for his people by it.",
+      "A Directorate beacon walked into his seams, and they came for his people by it.",
       "She was asked to keep one boy safe.",
       "He won't hand his city's future to a god.",
       "Everything has a price, and hers was never paid.",
@@ -96,9 +96,9 @@ module Prismfall
       case w
       when :ROOK
         if Prismfall::Choices.get(:ch16_rook) == :leak_now   # fired: an officer carries it, Rook watches with his collar up
-          r[:bearer]  = "Meridian officer"
+          r[:bearer]  = "Directorate officer"
           r[:watcher] = name
-          r[:staging] = "a Meridian officer carries the cracked Plate; Rook watches from the crowd with his collar up"
+          r[:staging] = "a Directorate officer carries the cracked Plate; Rook watches from the crowd with his collar up"
         end
       when :CORVIN
         if !Prismfall::Narrative.flag(:CORVIN_FREED)

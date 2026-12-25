@@ -56,10 +56,10 @@ module Prismfall
       :RG3_CROSSFIRE => {
         :name  => "Zenith-Nadir Crossfire",
         :act   => 4,
-        :intro => "With both sides' codes leaked, Meridian drones and Nadir Sump Barons collide — and both turn on you!",
+        :intro => "With both sides' codes leaked, Directorate drones and Nadir Sump Barons collide — and both turn on you!",
         :clear => "Cogsworth's grid bleeds black smoke into Underveil. Ahead lies Drowned Aurelia's Sun Court.",
         :bouts => [
-          { :label => "Bout 1/4: Meridian Directorate Strike Squad",
+          { :label => "Bout 1/4: Directorate Strike Squad",
             :trainer => [:MERIDIAN_DIRECTORATE, "Drax", 96], :field => :FACTORY, :no_bag => true },
           { :label => "Bout 2/4: Sump Baron Enforcers (Double)",
             :trainer => [:SUMP_BARON, "Mirella", 96], :field => :CORROSIVE_MIRE, :double => true, :no_bag => true },

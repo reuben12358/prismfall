@@ -72,7 +72,7 @@ module Prismfall
       "Rimeholt drowns without it. You threw me to the court for less. Ice remembers.",   # 10 Anja
       "Dead letters are the last thing some people ever said. You burned one. I don't hand things to people who burn them.",   # 11 Odessa
       "He's dying on that Ring for a country that never thanked him. Someone in this family is going to keep something.",   # 12 Ilsa
-      "You walked a Meridian beacon into my seams, child, and they came for my people by it. I'll keep my stone.",   # 13 Bastian
+      "You walked a Directorate beacon into my seams, child, and they came for my people by it. I'll keep my stone.",   # 13 Bastian
       "She asked me to keep one boy safe and I couldn't. I won't lose the only place I can still hear them both.",   # 14 Ysolde
       "I won't hand my city's future to a god. Gods have had three hundred years. Engineers have had ten.",   # 15 Magnus
       "Everything has a price, sweetheart, and you never paid mine. The dark stays where it's useful.",   # 16 Nyx
@@ -196,7 +196,7 @@ module Prismfall
                    [:ROOK, :smug, "First time Lumen's been dark in ten years. Kinda pretty."],
                    "The Engine flickers."] },
       { :id => :NYX, :who => "Nyx", :if => "flag(:NYX_PRECISE)", :lamps => [5],
-        :lines => ["Nyx: a single switch, and Meridian's comms go dead, surgically."] },
+        :lines => ["Nyx: a single switch, and the Directorate's comms go dead, surgically."] },
       { :id => :NYX_KNIVES, :who => "Nyx", :if => "!flag(:NYX_PRECISE)", :lamps => [],
         :lines => ["Nyx goes in hard with Weavile and her Underveil crew. It works, it's rough, and she's bruised."] },
       { :id => :MAGNUS, :who => "Magnus", :if => "flag(:MAGNUS_KEPT_FAITH)", :lamps => [3],
@@ -212,7 +212,7 @@ module Prismfall
       { :id => :CALLA_BACK, :who => "Calla", :if => "chose(:ch20_calla, :send_back)", :lamps => [6, 7],
         :lines => ["Calla's schematics, the full set. Two lamps.", "Larch touches the second lamp and says nothing."] },
       { :id => :SIGRUN, :who => "Sigrun", :if => nil, :lamps => [],
-        :lines => ["Sigrun and her dragons hold the sky against Meridian's Gilded Hours airships, with Reshiram beside her."],
+        :lines => ["Sigrun and her dragons hold the sky against the Directorate's Gilded Hours airships, with Reshiram beside her."],
         :extra => [["flag(:DOMINAR_SWAYED)", "The Ashkaar legions fly with her."]] },
       { :id => :MARISOL, :who => "Marisol", :if => nil, :lamps => [],
         :lines => ["Marisol's fleet evacuates Lower Crownhaven across the caldera lake. Edda pilots the lead boat."] },

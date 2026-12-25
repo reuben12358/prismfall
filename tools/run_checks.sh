@@ -97,6 +97,7 @@ check break_hunt             300 "(^|[^0-9])[1-9][0-9]* finding" "$PY" -I tools/
 check doors                  300 ""         "$PY" -I tools/audit/doors.py --kind stuck noback mismatch --strict
 check reboot_moves           300 ""         "$PY" -I tools/audit/reboot_moves.py --strict
 check reboot_retire          300 ""         "$PY" -I tools/audit/reboot_retire.py --check --quiet
+check banned_words          60  ""         "$PY" -I tools/audit/banned_words.py
 check validate_trainers      120 "$NONZERO" "$PY" -I tools/validate_trainers.py
 check casual_counts          60 "[1-9][0-9]* short" "$PY" -I tools/audit/casual_counts.py
 check validate_fields        120 "$NONZERO" ruby tools/validate_fields.rb

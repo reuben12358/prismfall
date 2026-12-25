@@ -151,7 +151,7 @@ events:
   name: Mandate Notice
   at: [23, 11]
   post: false
-  text: 'NEWER NOTICE (pasted over a corner): "BY MANDATE OF THE ACCORD: MERIDIAN SECURITY DIRECTORATE OPERATES IN DUNEHOLT FOR THE PROTECTION OF LATTICE ASSETS."'
+  text: 'NEWER NOTICE (pasted over a corner): "BY MANDATE OF THE ACCORD: DIRECTORATE SECURITY OPERATES IN DUNEHOLT FOR THE PROTECTION OF LATTICE ASSETS."'
   fixed: true
 - type: event
   name: Sandgate Arrival (Ch6)

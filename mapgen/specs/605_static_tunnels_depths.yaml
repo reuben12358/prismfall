@@ -73,7 +73,7 @@ events:
   name: Deep Grid Survey Stele
   at: [14, 7]
   post: false
-  text: 'MERIDIAN SUB-GRID LOG (AF 296): ''Earth conductivity spikes sharply beneath the southwest boulder pocket — raw magnetite seams ring like struck iron under
+  text: 'DIRECTORATE SUB-GRID LOG (AF 296): ''Earth conductivity spikes sharply beneath the southwest boulder pocket — raw magnetite seams ring like struck iron under
     lamp-light. Deep Breaker controls upper Vault bulkhead.'''
 - type: trainer
   name: Trainer(3)

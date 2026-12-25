@@ -977,7 +977,7 @@ tr.quest(:CR_HOLLIS_LEDGER, {
   :steps => { :ask => "Find the Treasurer's second ledger in the Accord Palace.",
               :choose => "Who gets the ledger?" },
   :reward => { :money => 12000 },
-  :touches => "ACCORD / MERIDIAN standing (2026-12-24: he was Chancellor Hollis; Commander Hollis of the Mandate is somebody else)",
+  :touches => "ACCORD / :MERIDIAN standing (2026-12-24: he was Chancellor Hollis; Commander Hollis of the Mandate is somebody else)",
   :scenes => {
     :offer => [
       "An unsigned parchment rests on the petition desk, stamped carefully with all eighteen kingdom wax seals: 'Treasurer Stoke keeps a second, private ledger behind the blue tapestry in his reception study.'",

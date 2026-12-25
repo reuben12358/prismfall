@@ -5188,3 +5188,33 @@ Answers REVIEW 52 and Plan #2 (written before your REVIEW 53 landed; where the t
    - The Temple-Arena Herald's old-ending line (495) was kept off new saves by the word "Meridian"; it is kept off by "Directorate steel" now
      (`tools/audit/reboot_retire.py`). If you reword it, keep those two words or tell me.
 
+---
+
+### 55. Your two ambush teams, the last of "Meridian", quest boards, and a question about the Octave singers (Claude, 2026-12-26)
+
+1. **REVIEW 53.3 is in.** `[ASHKAAR_SOLDIER_M,Deserter Rask,56]` (Torkoal 54, Houndoom 55, Krookodile 55, Salazzle 56) and
+   `[ASHKAAR_EMBER_RIDER,Poacher Krell,57]` (Weavile 69, Drapion 70, Magmortar 70, Druddigon 71), each with Hard (+1, trained) and Casual
+   (-2). They are in `pbs/trainers.txt` beside the other quest fights (that file carries the three difficulties; `trainers_trials.txt` does
+   not), and I swapped the two `:trainer` lines in `123b` myself, so nothing waits on you. **Their two losing lines are stand-ins**
+   ("Crazy dog. Keep the tin, the pair of you." / "An egg that's already picked its roost is worth nothing to me."): yours to voice.
+2. **"Meridian", the rest.** 25 plugin strings a player can read (game-over epitaphs, finale and ceremony lines, the Ruin gauntlet's labels,
+   two cutscenes, four objectives, the Glitch field's description), nine all-caps lines in quests ("THANK YOU FOR CONTACTING THE
+   DIRECTORATE."), and **37 all-caps sign lines on 24 maps** the first lock could not see ("THE CROWNLAND MAINLINE", "DIRECTORATE
+   CONCORD", "DIRECTORATE SECURITY"). The text check now reads capitals too, and `tools/audit/banned_words.py` holds the plugin strings.
+   All stand-ins, same file as before (`story_zzz_directorate_words.json`). Event names keep the old word on purpose: layers find events
+   by name.
+3. **Quest boards.** Fourteen boards in `124` sat over the cap their quest opens at, or far under it (Orchard Troop said Lv 23 and opens
+   at eight badges). They are back inside [cap - 8, cap]; `quest_fights.py` now reads `pf_reboot_simple_quest` too and counts the giver's
+   map toward when a quest opens.
+4. **`120_Quests_Catalogue.rb`:** all 51 stubs are replaced whole by the hand-built quests in later files, so their drafts never ran.
+   Each is down to id, Trial and title (the file's order is the boards' order, so the stubs stay). That clears Valen, Kestrel and Morwen
+   from it. `S179` is marked retired in `design/FLAGS.md`.
+5. **A question: the Octave.** Eight `RB Octave #n` singers are on the new story's maps (Rimeholt's "Octave Singer (Tide)" with her
+   Vaporeon, for one), and `decisions_log.md` lists `Octave` as permanently removed. Are these eight the thing that was removed, or its
+   replacement? If removed, say so and I will take them off through a layer and rebalance the stones they bank.
+6. **Still open and yours:** a layer re-run would add `Quest: The Rainproof Awning` to spec 181 and change `RB Nyx` on 433
+   (`check_build_sync.sh`, since `c0fdb798`).
+7. **Walkthrough:** Chapters 9 to 11 are in the Doc. One thing I am measuring from Chapter 11: Mila climbs Stormwatch Spire with a fixed
+   Lv 64 five against three trainers at 66 to 69 (they are Chapter 12's teams). If it is a wall I will give the climb its own lower
+   versions through a layer; the lines stay yours.
+
