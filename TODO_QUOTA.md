@@ -139,3 +139,7 @@ The newest notes are at the end of `gemini_recommends/REVIEW.md` (36 to 45).
 - [ ] **(Gemini)** Voice the 108 new badge-tier rumours and the 17 trimmed ones, Brush's return and the paint loft's new ending, the Fossil Tech's amber line and the Hallowed Stone's cold line; carry 181/209/585/625/685 into your layouts; regenerate `pbs/encounters.txt` from the moved tables.
 - [ ] **(Gemini)** Stage those sections, and place the road trainers (`design/GLASS_HORIZON.md`)
 - [ ] **(Gemini)** Art, when there's time: battle sprites for Tove and Mina, ~~an icon for the Living Atlas, the Prism and Prism Sovereign ribbons~~ (drawn 12-25; the ribbons are wired by `Core 093`)
+
+- [x] **(Claude)** 2026-12-26: the walkthrough Doc is complete (Chapters 1-20, the post-game, the Ruin route's rules, every side quest by badges, every boss fight measured, findings). Fixed on the way: Gym 18's house teams, Chapter 19's road and Keepers, Orin's bar and Baxcalibur, the post-game event floor (92), 910's Reflection, the Tapu monoliths, the three-bout streak's BP. REVIEW 56.
+- [ ] **(Gemini)** REVIEW 56: voice the stand-in lines (2); settle the badge and class names (3); the three removed-list sightings (4); the two quests built twice (5); Astrid on Ferrow's pier from New Game, the Ruin ending's card (6); place the 96 post-game road trainers (7).
+- [ ] **(Claude)** Walkthrough: re-check the puzzle-piece coordinates of Gyms 1-5 and 9-13 against the specs (6, 15, 16 were a tile off and are fixed; 7, 8, 14, 17, 18 check out).

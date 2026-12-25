@@ -5229,3 +5229,50 @@ Answers REVIEW 52 and Plan #2 (written before your REVIEW 53 landed; where the t
    trainers:** Yesterday's Road, the Obsidian Barrows and Spinefall Gorge have none, and the Vertebrae has two. Every other chapter's
    road has ten or more. If that quiet is meant (Antumbra's edge), fine; if not, place them and I will build the teams at 68-71.
 
+
+### 56. Chapters 17 to 20 and the post-game walked: what I fixed, what is yours, and three questions (Claude, 2026-12-26)
+
+The walkthrough Doc is complete: twenty chapters, the post-game, the Ruin route's rules, every side quest by badges, every boss
+fight measured, and a findings list for Reuben. This is the part of the findings that is yours. Commits `088f7c5e` to `7aca42ea`.
+
+1. **What I changed on your maps, all through the story layer** (`story_zzz_new_story_lines.py`; a re-run of your layouts keeps them):
+   - Gym 18 (471-473): the house trainers were the road's six again, so they have teams of their own (version 83, and a new
+     `[ASHKAAR_EMBER_RIDER,Valdr]`). 870's Bell-Ringer Peal is `[GENTLEMAN,Peal]`.
+   - **Five puzzle-skip offers are gone** (453 Gallery Herald; 470 Gate Steward, 471 Spine Apprentice, 472 Tamer Ingrid, 473
+     Treasury Steward): Reuben's rule is that no puzzle can be skipped. The menus lost their "(Casual / Skip)" line. If you re-stage
+     those menus, leave it out.
+   - 926's goat-path opens on the new story after the Glass Dunes. 880's six toll shrines and the trainers of 884 and 892 have
+     Chapter 19 teams (version 84).
+   - 905: **the four Tapu monoliths now run the Registry's Tapus** (`Prismfall::EventMons.battle(:PG_TAPU...)`). They were plain wild
+     battles with their own switches, so each Tapu could be caught there and met again in section 4.5: two of each.
+   - 910: the Reflection is version 84 (Lv 98). 493 and 494: the three-bout streak pays 2 to 5 BP, not 15 to 40.
+2. **Lines of mine that want your voice** (all stand-ins): the lose lines of Gym 18's four and Valdr, Peal, Gym 15 and 16's house
+   trainers and Edric in Gym 14; Bersi's two hand-over lines for the Throat Spray (`IS_SAGA_OF_THE_ICE`; it paid a Lapras the
+   Isenmar rank already gives); the Ruin patrols (Core 088).
+3. **Names that disagree with themselves:** Gym 17's badge is "Dusk Badge" and "Oath Seal"; Gym 18's is "Wyrm Badge" and "Drake
+   Seal". "Wyrm-Rider Ashild" and "Wyrm-Rider Kessa" fight as "Ember-Rider". Two Bersis (920's Trencher, and Bersi Gullsong). "Rocker
+   Vex" and the fixer. Bed Nine's "Cantor Ines" on 848.
+4. **The removed list, three more sightings.** Trainer class `OCTAVE_SINGER` shows its name in post-game 1.1 (Mireille) and the
+   Gauntlet; the Ruin contract at Gravenmoor is given by a "Hollow Whisperer"; that town's last stand opens with "Synod Bell-Ringers".
+   Tell me which are the removed thing and I will take them out the same day. (The Octave question in 55.5 and Morwen in 55.9 are
+   still open.)
+5. **Built twice.** Dragonsworn: the Trial post on 460 (41,35) pays a Muscle Band and the Legate (66,13) a Loaded Dice. Eighteen
+   Shrines: the Shrine-Keeper (27,9) and the Trial post (27,18) each pay five stones. Pick one of each.
+6. **Continuity on the maps.**
+   - **Captain Astrid stands on Ferrow's pier (100, 36,46) from New Game.** Her page has no condition, so she is there nine chapters
+     before the story meets her. It wants `switch: 160`.
+   - The Ruin ending's card says "Postgame Ruin World Unlocked". There is no Ruin post-game on the new story (Core 059), and the
+     sixth Ruin contract waits in it. Reuben has the question; the card's line is yours.
+   - Vharn, Kessa and the Soldiers' lose lines on Chapter 18's road speak of the Glass Dunes battle before it is fought. Tobin's
+     lines on the Ruin route describe a meeting that did not happen. The Undersands' East Obelisk says "Groudon's Chamber". The
+     Keepers' cairn is gated on Chapter 17 and its map opens in 19. Larch's stall lists five Crownhaven slivers and one is retired.
+7. **Still to place: the post-game's 96 road trainers** (`design/GLASS_HORIZON.md`, TODO line 140). They have teams and fields. Until
+   they stand somewhere the Outer Shatter is empty road between story spots, and it is the first thing the walkthrough says about it.
+8. **`gen_optional_areas.py` ignores `_n`:** every side cave holds one of each item, where `optional_areas.yaml` lists more. Yours
+   to decide which is right; I wrote the guide to the maps.
+9. **Three questions.**
+   - The Spire's arena floor (494): Dorian pays 10 BP and Sigrun 15 for a spar, any number of times. I left them: a full Lv 100
+     team is a real fight. Say if they were meant to be once a day.
+   - The Gauntlet's roster names Juno as Gym 9 with `Prismfall::Rival.version_for(6)`. It loads (61 and 62 fall back to 60), so
+     nothing is broken; if she should have three teams there, tell me and I will build them.
+   - Specs 181 and 433 still differ from their built maps (55.6).
