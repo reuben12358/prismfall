@@ -66,7 +66,7 @@ events:
     commands:
     - {script: "Pokemon.play_cry(:SUDOWOODO, 0, 90, 100) rescue nil\npbMessage(_INTL(\"This stone tree trunk wobbles slightly... It's a wild Sudowoodo trying its\
         \ very best to look petrified!\"))\nif pbConfirmMessage(_INTL(\"Poke the suspiciously jittery stone trunk?\"))\n  setBattleRule(\"field\", :DESERT) rescue\
-        \ nil\n  WildBattle.start(:SUDOWOODO, 40)\nelse\n  pbMessage(_INTL(\"Sudowoodo freezes again with extreme dignity.\"))\nend"}
+        \ nil\n  WildBattle.start(:SUDOWOODO, 53)\nelse\n  pbMessage(_INTL(\"Sudowoodo freezes again with extreme dignity.\"))\nend"}
 - type: event
   name: Ashwood Botanist
   at: [15, 29]

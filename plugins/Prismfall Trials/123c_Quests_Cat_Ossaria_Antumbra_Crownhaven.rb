@@ -36,7 +36,7 @@ tr::SPEAKERS.merge!({
 #===============================================================================
 tr.quest(:OS_KEVIN, {
   :trial => :OSSARIA, :title => "Kevin", :giver => "the Dig Lab interns", :map => 209,
-  :where => "the Dig Lab, Duneholt", :rank => 1, :points => 2, :rec_level => 29, :chapter => 6,
+  :where => "the Dig Lab, Duneholt", :rank => 1, :points => 2, :rec_level => 42, :chapter => 6,
   :unlock => "badges >= 4", :board => true, :tags => [:comedy, :mystery, :event_mon],
   :summary => "The interns revived a fossil they can't identify. They call it Kevin. Kevin is a rock. Kevin is in the staff photo.",
   :steps => { :ask => "Find out what Kevin is.",
@@ -85,7 +85,7 @@ tr.quest(:OS_KEVIN, {
 #===============================================================================
 tr.quest(:OS_RIDDLE_CARAVAN, {
   :trial => :OSSARIA, :title => "The Riddle Trader", :giver => "a caravan trader", :map => 610,
-  :where => "Copperdune caravanserai", :rank => 1, :points => 2, :rec_level => 27, :chapter => 6,
+  :where => "Copperdune caravanserai", :rank => 1, :points => 2, :rec_level => 40, :chapter => 6,
   :unlock => "badges >= 4", :board => true, :tags => [:puzzle, :comedy, :borderland, :event_mon],
   :summary => "A caravan trader only barters in riddles. She doesn't know the answers either. She wants you to find them.",
   :steps => { :ask => "Solve the trader's three riddles by finding their answers around Copperdune.",
@@ -148,7 +148,7 @@ tr.quest(:OS_RIDDLE_CARAVAN, {
 #===============================================================================
 tr.quest(:OS_TOMB_FREIGHT, {
   :trial => :OSSARIA, :title => "Tomb Freight", :giver => "the freight-depot foreman", :map => 610,
-  :where => "Copperdune", :rank => 2, :points => 3, :rec_level => 30, :chapter => 6,
+  :where => "Copperdune", :rank => 2, :points => 3, :rec_level => 43, :chapter => 6,
   :unlock => "badges >= 4", :board => true, :tags => [:mystery, :politics, :borderland],
   :summary => "A locked railway car bound for Lumen is heavier than its manifest. Meridian says machine parts. The tomb-guild says grave goods.",
   :steps => { :ask => "Find out what's really in car nine.",
@@ -198,7 +198,7 @@ tr.quest(:OS_TOMB_FREIGHT, {
 #===============================================================================
 tr.quest(:OS_SINKFIELD, {
   :trial => :OSSARIA, :title => "Something in the Sinkholes", :giver => "a Sinkwells water-carrier", :map => 628,
-  :where => "Sinkfield", :rank => 2, :points => 4, :rec_level => 31, :chapter => 7,
+  :where => "Sinkfield", :rank => 2, :points => 4, :rec_level => 44, :chapter => 7,
   :unlock => "badges >= 5", :board => true, :tags => [:boss, :rescue, :bleed, :event_mon],
   :summary => "Something flat and grinning is dragging water-carriers' Pokemon into the Sinkfield sinkholes.",
   :steps => { :ask => "Go into Sinkfield and find what's in the sinkholes.",
@@ -254,7 +254,7 @@ tr.quest(:OS_SINKFIELD, {
 #===============================================================================
 tr.quest(:OS_UNQUIET_ELECTOR, {
   :trial => :OSSARIA, :title => "The Unquiet Elector", :giver => "an embalmer of Vigil", :map => 770,
-  :where => "Vigil", :rank => 3, :points => 4, :rec_level => 62, :chapter => 14,
+  :where => "Vigil", :rank => 3, :points => 4, :rec_level => 73, :chapter => 14,
   :unlock => "badges >= 12", :board => true, :tags => [:spiritual, :mystery, :event_mon, :borderland],
   :joint => { :ANTUMBRA => 2 },
   :summary => "A dead Elector keeps walking out of his tomb-mirror to vote. The Veiled Synod says the dead are theirs. Vigil says the dead are Vigil's.",
@@ -298,7 +298,7 @@ tr.quest(:OS_UNQUIET_ELECTOR, {
 #===============================================================================
 tr.quest(:OS_UNOWN_MURALS, {
   :trial => :OSSARIA, :title => "The Mural Gallery's Missing Letter", :giver => "Curator-Elect Nasrin Vael", :map => 207,
-  :where => "the Mural Gallery, Duneholt", :rank => 2, :points => 3, :rec_level => 30, :chapter => 6,
+  :where => "the Mural Gallery, Duneholt", :rank => 2, :points => 3, :rec_level => 43, :chapter => 6,
   :unlock => "switch(116) || (switch(195) && badges >= 5)", :board => true, :tags => [:puzzle, :lore],
   :summary => "One Unown is missing from the gallery's great inscription, and the sentence is wrong without it.",
   :steps => { :ask => "Find the missing Unown letter in the Ossuary of Dunes.",
@@ -347,7 +347,7 @@ tr.quest(:OS_UNOWN_MURALS, {
 #===============================================================================
 tr.quest(:OS_UNDERSANDS, {
   :trial => :OSSARIA, :title => "Where the Well Went", :giver => "Sahar's foreman", :map => 783,
-  :where => "the Duneholt Undersands", :rank => 4, :points => 4, :rec_level => 62, :chapter => 14,
+  :where => "the Duneholt Undersands", :rank => 4, :points => 4, :rec_level => 73, :chapter => 14,
   :unlock => "badges >= 13", :board => true, :tags => [:dungeon, :escort],
   :summary => "Duneholt's well is dry. The diggers think the water went down. They want someone to follow it.",
   :steps => { :ask => "Escort the dig crew into the Undersands.",
@@ -392,7 +392,7 @@ tr.quest(:OS_UNDERSANDS, {
 #===============================================================================
 tr.quest(:OS_BONEWRIGHT, {
   :trial => :OSSARIA, :title => "The Bonewright's Rite", :giver => "Curator-Elect Nasrin Vael", :map => 360,
-  :where => "Cragholm", :rank => 5, :points => 5, :rec_level => 64, :chapter => 14,
+  :where => "Cragholm", :rank => 5, :points => 5, :rec_level => 75, :chapter => 14,
   :unlock => "badges >= 13", :board => true, :tags => [:fossil, :final_trial],
   :summary => "Reassemble a whole fossil skeleton from the pieces the Rolls have collected across Ossaria, in the right order, in front of the Curators.",
   :steps => { :ask => "Bring the five fossil pieces (one from each Ossarian dig) to Cragholm.",
@@ -502,7 +502,7 @@ tr.quest(:AN_OTHER_HALF, {
 #===============================================================================
 tr.quest(:AN_STUDENT, {
   :trial => :ANTUMBRA, :title => "Better Marks", :giver => "a Lucent student", :map => 344,
-  :where => "the Athenaeum, Lucent", :rank => 2, :points => 3, :rec_level => 58, :chapter => 13,
+  :where => "the Athenaeum, Lucent", :rank => 2, :points => 3, :rec_level => 69, :chapter => 13,
   :unlock => "badges >= 11", :board => true, :tags => [:comedy, :battle],
   :summary => "Her reflection has been attending lectures for her. It gets better marks. She is furious and wants to sit the final herself.",
   :steps => { :ask => "Distract the reflection on exam morning.",
@@ -547,7 +547,7 @@ tr.quest(:AN_STUDENT, {
 #===============================================================================
 tr.quest(:AN_ECHO_HALL, {
   :trial => :ANTUMBRA, :title => "The Echo That Answers First", :giver => "Lector Saffi Ivarne", :map => 346,
-  :where => "the Speculum, Lucent", :rank => 3, :points => 4, :rec_level => 60, :chapter => 13,
+  :where => "the Speculum, Lucent", :rank => 3, :points => 4, :rec_level => 71, :chapter => 13,
   :unlock => "badges >= 12", :board => true, :tags => [:puzzle],
   :summary => "An echo in the Speculum answers questions before they're asked. The Lectors would like to ask it one.",
   :steps => { :ask => "Work out which question the echo is already answering.",
@@ -634,7 +634,7 @@ tr.quest(:AN_ECHO_HALL, {
 #===============================================================================
 tr.quest(:AN_SHADOWS_UP, {
   :trial => :ANTUMBRA, :title => "Shadows Fall Upward", :giver => "a Vigil medium", :map => 760,
-  :where => "the Obsidian Barrows", :rank => 3, :points => 4, :rec_level => 60, :chapter => 13,
+  :where => "the Obsidian Barrows", :rank => 3, :points => 4, :rec_level => 71, :chapter => 13,
   :unlock => "badges >= 12", :board => true, :tags => [:puzzle, :borderland],
   :summary => "In the Barrows, shadows fall upward. Somebody's shadow has fallen all the way up and got stuck on the inverted desert in the sky.",
   :steps => { :ask => "Get the shadow down.",
@@ -676,7 +676,7 @@ tr.quest(:AN_SHADOWS_UP, {
 #===============================================================================
 tr.quest(:AN_BEHIND_THE_GLASS, {
   :trial => :ANTUMBRA, :title => "Behind the Glass", :giver => "Archseer Dask's reflection", :map => 347,
-  :where => "the Palace of Glass, Lucent", :rank => 5, :points => 5, :rec_level => 70, :chapter => 15,
+  :where => "the Palace of Glass, Lucent", :rank => 5, :points => 5, :rec_level => 81, :chapter => 15,
   :unlock => "badges >= 14", :board => true, :tags => [:final_trial, :spiritual],
   :summary => "Antumbra's last rite: spend one night as your own reflection.",
   :steps => { :ask => "Step through the Archseer's mirror.",
@@ -730,7 +730,7 @@ tr.quest(:AN_BEHIND_THE_GLASS, {
 #===============================================================================
 tr.quest(:AN_SHIV, {
   :trial => :ANTUMBRA, :title => "Dreamwalker", :giver => "Lector Saffi Ivarne", :map => 440,
-  :where => "the dusk-chapels of Gloaming", :rank => 4, :points => 3, :rec_level => 82, :chapter => 18,
+  :where => "the dusk-chapels of Gloaming", :rank => 4, :points => 3, :rec_level => 89, :chapter => 18,
   :unlock => "badges >= 17", :board => true, :tags => [:cameo, :battle],
   :summary => "A stranger has been walking through other people's dreams in Gloaming and leaving them better rested. The Lectors want a word.",
   :steps => { :ask => "Find the dreamwalker in the dusk-chapels.",
@@ -775,7 +775,7 @@ tr.quest(:AN_SHIV, {
 #===============================================================================
 tr.quest(:CR_EIGHTEEN_SHRINES, {
   :trial => :CROWNHAVEN, :title => "Eighteen Shrines", :giver => "the Pilgrim's Rest keeper", :map => 890,
-  :where => "Pilgrim's Rest", :rank => 1, :points => 4, :rec_level => 85, :chapter => 20,
+  :where => "Pilgrim's Rest", :rank => 1, :points => 4, :rec_level => 90, :chapter => 20,
   :unlock => "badges >= 18", :board => true, :tags => [:pilgrimage],
   :summary => "Eighteen roadside shrines on the Pilgrim Pass, one per Plate. Ashkaar charges a toll at six of them.",
   :steps => { :ask => "Visit all eighteen shrines on the Pilgrim Pass.",
@@ -842,7 +842,7 @@ tr.quest(:CR_EIGHTEEN_SHRINES, {
 #===============================================================================
 tr.quest(:CR_LOST_PROPERTY, {
   :trial => :CROWNHAVEN, :title => "Lost Property", :giver => "the lost-property clerk", :map => 499,
-  :where => "the Court of Eight Pavilions", :rank => 1, :points => 2, :rec_level => 88, :chapter => 19,
+  :where => "the Court of Eight Pavilions", :rank => 1, :points => 2, :rec_level => 92, :chapter => 19,
   :unlock => "badges >= 18 && choice(:ch12_ruin_ponr) != :ruin", :board => true, :tags => [:comedy],
   :summary => "The Festival lost-property tent has one item. Every day. It's an eel receipt.",
   :steps => { :ask => "Find out whose eel receipt keeps turning up.",
@@ -887,7 +887,7 @@ tr.quest(:CR_LOST_PROPERTY, {
 #===============================================================================
 tr.quest(:CR_DELEGATION_DISPUTE, {
   :trial => :CROWNHAVEN, :title => "The Pavilion Line", :giver => "Clerk-Superior Amadeus Fenwright", :map => 499,
-  :where => "the Court of Eight Pavilions", :rank => 2, :points => 3, :rec_level => 88, :chapter => 19,
+  :where => "the Court of Eight Pavilions", :rank => 2, :points => 3, :rec_level => 92, :chapter => 19,
   :unlock => "badges >= 18 && choice(:ch12_ruin_ponr) != :ruin", :board => true, :tags => [:politics, :comedy],
   :summary => "Ashkaar's pavilion is four inches over the line into Isenmar's. Neither delegation will speak to the other. Both will speak to you.",
   :steps => { :ask => "Carry messages between the Ashkaar and Isenmar pavilions.",
@@ -931,7 +931,7 @@ tr.quest(:CR_DELEGATION_DISPUTE, {
 #===============================================================================
 tr.quest(:CR_MASQUE_INVITES, {
   :trial => :CROWNHAVEN, :title => "Invitations to the Masque", :giver => "the Basilica steward", :map => 483,
-  :where => "the Basilica Close", :rank => 2, :points => 3, :rec_level => 88, :chapter => 19,
+  :where => "the Basilica Close", :rank => 2, :points => 3, :rec_level => 92, :chapter => 19,
   :unlock => "badges >= 18 && choice(:ch12_ruin_ponr) != :ruin", :board => true, :tags => [:delivery, :social],
   :summary => "Deliver eight invitations to the Night of Masques. One recipient doesn't exist. One is dead. One is you.",
   :steps => { :ask => "Deliver the eight Masque invitations around Crownhaven.",

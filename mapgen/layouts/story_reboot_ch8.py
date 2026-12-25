@@ -100,7 +100,7 @@ def ore_bridge():
         P('REID', 'sad', "...\\PN, I swear on Mina's name—I won't waste this. Next time you see me, I'll earn it back!"),
         MV('RB Reid (Bridge)', ['left', 'left', 'left', 'left', {'opacity': 0}]),
         MV('RB Ilana (Bridge)', ['right', 'right', 'right', {'opacity': 0}]),
-        P('TESSA', 'angry', '"Just Directorate scouts," huh? Don\'t lie to my face, \\PN. I saw Reid\'s red scarf from the treeline.'),
+        P('TESSA', 'angry', '"Just Directorate scouts," huh? Don\'t lie to my face, \\PN. I saw Reid\'s orange jacket from the treeline.'),
         P('TESSA', 'sad', "You saved the Fist Plate—I'll grant you that. And you let the thief slip away because he's your friend."),
         P('TESSA', 'serious', "We'll still move north to Verdance. Just don't think I'm forgetting what you hid from me tonight."),
     ]

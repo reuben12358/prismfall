@@ -887,7 +887,7 @@ events:
 
                   setBattleRule("disablePokeBalls")
 
-                  WildBattle.start(:OGERPON, 50)'}
+                  WildBattle.start(:OGERPON, 88)'}
               - move:
                   who: Okidogi (Sweetrot Collar)
                   route:

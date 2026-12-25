@@ -28,7 +28,7 @@ tr::SPEAKERS.merge!({
 #===============================================================================
 tr.quest(:EL_GERALD, {
   :trial => :ELOWEN, :title => "Gerald", :giver => "the Queen's Keeper of Small Creatures", :map => 682,
-  :where => "the Royal Chase", :rank => 3, :points => 3, :rec_level => 44, :chapter => 10,
+  :where => "the Royal Chase", :rank => 3, :points => 3, :rec_level => 56, :chapter => 10,
   :unlock => "badges >= 8 && switch(126)", :board => true, :tags => [:chase, :comedy, :event_mon],
   :summary => "Queen Maelis's named Scatterbugs have escaped into the Royal Chase. Each one has a personality file. Gerald's is four pages long.",
   :steps => { :ask => "Find the six escaped royal Scatterbugs using their personality files.",
@@ -100,7 +100,7 @@ tr.quest(:EL_GERALD, {
 #===============================================================================
 tr.quest(:EL_ROOTWARD_WAKE, {
   :trial => :ELOWEN, :title => "The Rootward Wake", :giver => "a Rootward laundress", :map => 296,
-  :where => "the Rootward slums, Verdance", :rank => 3, :points => 3, :rec_level => 44, :chapter => 10,
+  :where => "the Rootward slums, Verdance", :rank => 3, :points => 3, :rec_level => 56, :chapter => 10,
   :unlock => "badges >= 8", :board => true, :tags => [:spiritual, :kindness],
   :summary => "In Verdance nothing rots, so nothing is ever properly buried. The Rootward wants one funeral done right.",
   :steps => { :ask => "Gather the three things an old Elowen wake needs.",
@@ -146,7 +146,7 @@ tr.quest(:EL_ROOTWARD_WAKE, {
 #===============================================================================
 tr.quest(:EL_EVER_BLOOM, {
   :trial => :ELOWEN, :title => "What the Bride Tree Hears", :giver => "Juno", :map => 294,
-  :where => "the Heartgarden, Verdance", :rank => 3, :points => 4, :rec_level => 46, :chapter => 10,
+  :where => "the Heartgarden, Verdance", :rank => 3, :points => 4, :rec_level => 58, :chapter => 10,
   :unlock => "badges >= 9", :board => true, :tags => [:bond, :spiritual, :event_mon],
   :summary => "Juno wants to know whether her Aunt Elin can still hear her. The Quiet Way says the Root carries voices. Juno says she'd like proof.",
   :steps => { :ask => "Help Juno carry a message to the Bride Tree the old way: by root, not by word.",
@@ -202,7 +202,7 @@ tr.quest(:EL_EVER_BLOOM, {
 #===============================================================================
 tr.quest(:IS_WHITE_STAG, {
   :trial => :ISENMAR, :title => "The White Stag", :giver => "the lodge-keeper", :map => 710,
-  :where => "Snowbriar", :rank => 2, :points => 3, :rec_level => 48, :chapter => 11,
+  :where => "Snowbriar", :rank => 2, :points => 3, :rec_level => 60, :chapter => 11,
   :unlock => "badges >= 9", :board => true, :tags => [:chase, :event_mon, :politics, :borderland],
   :summary => "A white stag has been seen in the royal hunting woods. Elowen law says it's the Crown's. The trappers say it's nobody's.",
   :steps => { :ask => "Track the white stag through the Northern Rimewood.",
@@ -272,7 +272,7 @@ tr.quest(:IS_WHITE_STAG, {
 #===============================================================================
 tr.quest(:IS_SINKING_QUARTER, {
   :trial => :ISENMAR, :title => "The Sinking Quarter", :giver => "a net-mender of Net Row", :map => 309,
-  :where => "the Sinking Quarter, Rimeholt", :rank => 3, :points => 4, :rec_level => 52, :chapter => 11,
+  :where => "the Sinking Quarter, Rimeholt", :rank => 3, :points => 4, :rec_level => 64, :chapter => 11,
   :unlock => "badges >= 10", :board => true, :tags => [:escort, :war],
   :summary => "After the Thaw, the lower town is going under. Three families won't leave without their boat, their grandmother and their Lapras, in that order.",
   :steps => { :ask => "Escort the three families up to the Icewall Gate before the tide.",
@@ -392,7 +392,7 @@ tr.quest(:IS_SAGA_OF_THE_ICE, {
 #===============================================================================
 tr.quest(:ZE_LOWLIGHT_LAMPS, {
   :trial => :ZENITH, :title => "Ten Years of Light", :giver => "a Lowlight lamp-tender", :map => 181,
-  :where => "the Lowlight, Lumen City", :rank => 2, :points => 3, :rec_level => 28, :chapter => 13,
+  :where => "the Lowlight, Lumen City", :rank => 2, :points => 3, :rec_level => 41, :chapter => 13,
   :unlock => "badges >= 12", :board => true, :tags => [:kindness, :event_mon],
   :summary => "Since the blackout, someone has been lighting small lamps on the Lowlight stairs. Nobody admits to it.",
   :steps => { :ask => "Find who lights the Lowlight lamps.",
@@ -436,7 +436,7 @@ tr.quest(:ZE_LOWLIGHT_LAMPS, {
 #===============================================================================
 tr.quest(:ZE_ROTOM_RECALL, {
   :trial => :ZENITH, :title => "Product Recall", :giver => "the Lumen Arcade floor manager", :map => 183,
-  :where => "Lumen Arcade Dept. Store", :rank => 2, :points => 3, :rec_level => 26, :chapter => 5,
+  :where => "Lumen Arcade Dept. Store", :rank => 2, :points => 3, :rec_level => 39, :chapter => 5,
   :unlock => "badges >= 3", :board => true, :tags => [:chase, :comedy],
   :summary => "Five display appliances have walked off the shop floor. They were not supposed to be able to walk.",
   :steps => { :ask => "Round up the five possessed appliances on both floors.",
@@ -497,7 +497,7 @@ tr.quest(:ZE_ROTOM_RECALL, {
 #===============================================================================
 tr.quest(:ZE_COURIER, {
   :trial => :ZENITH, :title => "Cut Loose", :giver => "a pilot at the anchor-smithy", :map => 730,
-  :where => "Anchorhold", :rank => 3, :points => 4, :rec_level => 52, :chapter => 12,
+  :where => "Anchorhold", :rank => 3, :points => 4, :rec_level => 64, :chapter => 12,
   :unlock => "badges >= 10", :board => true, :tags => [:delivery, :smuggling, :event_mon],
   :summary => "Deliver a sealed key-ring to an airship before the embargo inspectors board. The key-ring jingles by itself.",
   :steps => { :ask => "Carry the key-ring up the Mast Glacier to the airship Wren's Folly.",
@@ -550,7 +550,7 @@ tr.quest(:ZE_COURIER, {
 #===============================================================================
 tr.quest(:ZE_LAUREATE, {
   :trial => :ZENITH, :title => "The Laureate's Prize", :giver => "Registrar Odalys Venn", :map => 194,
-  :where => "the Prize Exchange, Lumen City", :rank => 5, :points => 5, :rec_level => 72, :chapter => 16,
+  :where => "the Prize Exchange, Lumen City", :rank => 5, :points => 5, :rec_level => 82, :chapter => 16,
   :unlock => "badges >= 14", :board => true, :tags => [:arena, :final_trial, :politics],
   :summary => "The Exchange's highest prize: enter a machine of your own design in the Cogsworth Invention Bout. Your machine is your team.",
   :steps => { :ask => "Register for the Invention Bout at the Strade Works.",

@@ -91,7 +91,7 @@ pf_reboot_simple_quest(tr, :SQ_LAPRAS_SONG, {
 # other, so it's another rookie's, ten years late for it (2026-12-24)
 pf_reboot_simple_quest(tr, :SQ_INES_TRUNK, {
   :trial => :ELOWEN, :title => "Left Luggage", :giver => "Professor Larch", :map => 103, :where => "Tidewatch Research Station",
-  :rank => 1, :points => 1, :rec_level => 8, :chapter => 0, :unlock => "badges >= 0", :tags => [:lore],
+  :rank => 1, :points => 1, :rec_level => 11, :chapter => 0, :unlock => "badges >= 0", :tags => [:lore],
   :summary => "A rookie left a trunk in Tidewatch's spare bunk ten years ago and said they'd be back for it in a fortnight.",
   :steps => { :ask => "Open the trunk in Tidewatch's spare bunk with Larch." },
   :reward => { :items => [[:SOOTHEBELL, 1]] }
@@ -163,7 +163,7 @@ pf_reboot_simple_quest(tr, :CB_KAITO_1, {
 # 4. PD_MANKEY_ORCHARD (Act I, Ch1 — Orchard Hand)
 pf_reboot_simple_quest(tr, :PD_MANKEY_ORCHARD, {
   :trial => :ELOWEN, :title => "Orchard Troop", :giver => "Orchard Hand", :map => 521, :where => "Windfall Row",
-  :rank => 1, :points => 2, :rec_level => 14, :chapter => 1, :unlock => "badges >= 8", :tags => [:lore, :event_mon],
+  :rank => 1, :points => 2, :rec_level => 23, :chapter => 1, :unlock => "badges >= 8", :tags => [:lore, :event_mon],
   :summary => "Calm a furious wild Mankey troop agitated by a Meridian Lattice hum along Hale's Bramble.",
   :steps => { :ask => "Share calm berries with the Mankey troop on Windfall Row." },
   :reward => { :pokemon => :PD_MANKEY, :items => [[:PECHABERRY, 5]] }
@@ -453,7 +453,7 @@ pf_reboot_simple_quest(tr, :CB_ROOK_TAMSIN_1, {
 # 12. PD_DEX_YAMPER_SPARK (Act I, Ch5 — Dex)
 pf_reboot_simple_quest(tr, :PD_DEX_YAMPER_SPARK, {
   :trial => :ZENITH, :title => "Static Fetch", :giver => "Dex", :map => 180, :where => "Lumen Lowlight Steps",
-  :rank => 2, :points => 2, :rec_level => 38, :chapter => 5, :unlock => "badges >= 3", :tags => [:lore, :bond],
+  :rank => 2, :points => 2, :rec_level => 42, :chapter => 5, :unlock => "badges >= 3", :tags => [:lore, :bond],
   :summary => "Play fetch along Lowlight's alley steps with Dex and his energetic Yamper.",
   :steps => { :ask => "Toss a rubber circuit-ball for Dex's Yamper." },
   :reward => { :items => [[:CELLBATTERY, 2], [:ORANBERRY, 5]] }
@@ -491,7 +491,7 @@ pf_reboot_simple_quest(tr, :PD_DEX_YAMPER_SPARK, {
 # 13. CB_ROOK_TAMSIN_2 (Act II, Ch6 — Warden Rook & Warden Tamsin)
 pf_reboot_simple_quest(tr, :CB_ROOK_TAMSIN_2, {
   :trial => :ZENITH, :title => "Off the Air", :giver => "Warden Rook", :map => 180, :where => "Darkened Lumen Rooftop",
-  :rank => 2, :points => 2, :rec_level => 42, :chapter => 6, :unlock => "badges >= 3", :tags => [:bond],
+  :rank => 2, :points => 2, :rec_level => 46, :chapter => 6, :unlock => "badges >= 3", :tags => [:bond],
   :summary => "Sit with Rook and Tamsin as Rook powers down his billboards and hands Tamsin his backup Rotom relay.",
   :steps => { :ask => "Check in on Rook and Tamsin after the Lumen blackout." },
   :reward => { :items => [[:WISEGLASSES, 1]] }

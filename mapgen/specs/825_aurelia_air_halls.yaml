@@ -105,8 +105,8 @@ events:
     commands:
     - {script: "if $game_switches[728]\n  pbMessage(_INTL(\"The Calloway door's iron hinge swings silently without its tiny jingling guardian.\"))\nelse\n  pbMessage(_INTL(\"\
         A solitary Klefki hangs patiently from the hinge of the unlocked Calloway door.\"))\n  pbMessage(_INTL(\"\\\\pf[SAHAR,sad]Sahar: It's been holding the keys\
-        \ to a door with no lock for three hundred years. It doesn't understand that either.\"))\n  if pbConfirmMessage(_INTL(\"Approach Doorkeeper (Klefki Lv 72)?\"\
-        ))\n    setBattleRule(\"field\", :CAVE)\n    WildBattle.start(:KLEFKI, 72)\n    $game_switches[728] = true\n    $game_map.need_refresh = true\n  end\nend"}
+        \ to a door with no lock for three hundred years. It doesn't understand that either.\"))\n  if pbConfirmMessage(_INTL(\"Approach Doorkeeper (Klefki Lv 81)?\"\
+        ))\n    setBattleRule(\"field\", :CAVE)\n    WildBattle.start(:KLEFKI, 81)\n    $game_switches[728] = true\n    $game_map.need_refresh = true\n  end\nend"}
   - if: {switch: 728}
     trigger: action
     through: true

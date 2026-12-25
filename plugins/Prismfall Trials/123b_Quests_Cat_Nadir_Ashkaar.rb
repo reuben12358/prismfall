@@ -32,7 +32,7 @@ tr::SPEAKERS.merge!({
 #===============================================================================
 tr.quest(:NA_CLEAN_WATER, {
   :trial => :NADIR, :title => "Clean Water", :giver => "a char-burner", :map => 630,
-  :where => "Charwell", :rank => 1, :points => 3, :rec_level => 32, :chapter => 7,
+  :where => "Charwell", :rank => 1, :points => 3, :rec_level => 45, :chapter => 7,
   :unlock => "badges >= 5", :board => true, :tags => [:delivery, :politics, :borderland],
   :summary => "Ossarian bone-char filters clean Nadir's poison. Someone is skimming the filter carts. Find who, then decide who you tell.",
   :steps => { :ask => "Follow the filter carts from the char-pits to the sump-folk.",
@@ -89,7 +89,7 @@ tr.quest(:NA_CLEAN_WATER, {
 #===============================================================================
 tr.quest(:NA_NOODLE_SCORE, {
   :trial => :NADIR, :title => "A Five Out of Ten", :giver => "the noodle-cart cook", :map => 220,
-  :where => "Mirefen", :rank => 1, :points => 2, :rec_level => 32, :chapter => 7,
+  :where => "Mirefen", :rank => 1, :points => 2, :rec_level => 45, :chapter => 7,
   :unlock => "badges >= 8", :board => true, :tags => [:comedy, :event_mon],
   :summary => "Mirefen's noodle cart rates its customers out of ten. Nobody has scored above a four. Corvin has a two and comes daily.",
   :steps => { :ask => "Find out how the noodle cart scores people.",
@@ -145,7 +145,7 @@ tr.quest(:NA_NOODLE_SCORE, {
 #===============================================================================
 tr.quest(:NA_PIT_RINGER, {
   :trial => :NADIR, :title => "Pit Ringer", :giver => "the Iron Pit announcer", :map => 263,
-  :where => "the Iron Pit, Ironreach", :rank => 2, :points => 4, :rec_level => 41, :chapter => 9,
+  :where => "the Iron Pit, Ironreach", :rank => 2, :points => 4, :rec_level => 54, :chapter => 9,
   :unlock => "badges >= 7", :board => true, :tags => [:arena, :gauntlet, :event_mon],
   :summary => "An unlicensed pit in the old mine shafts: six bouts, the first five back to back, and the house brings a brass formation for the last one.",
   :steps => { :ask => "Win the Iron Pit gauntlet on the Colosseum floor.",
@@ -209,7 +209,7 @@ tr.quest(:NA_PIT_RINGER, {
 #===============================================================================
 tr.quest(:NA_LIFT_STRIKE, {
   :trial => :NADIR, :title => "The Lift Strike", :giver => "the lift-workers' union", :map => 830,
-  :where => "Midstair", :rank => 3, :points => 4, :rec_level => 70, :chapter => 16,
+  :where => "Midstair", :rank => 3, :points => 4, :rec_level => 81, :chapter => 16,
   :unlock => "badges >= 14", :board => true, :tags => [:politics, :escort, :borderland],
   :summary => "The cable-lift workers have stopped every lift between Zenith and Nadir. The Directorate wants them moving by morning.",
   :steps => { :ask => "Talk to both sides of the Midstair lift strike.",
@@ -270,7 +270,7 @@ tr.quest(:NA_LIFT_STRIKE, {
 #===============================================================================
 tr.quest(:NA_LAMPLIGHTER_KIDS, {
   :trial => :NADIR, :title => "Lamplighter Kids", :giver => "Pip's friend from the lamp-runners", :map => 260,
-  :where => "Ironreach", :rank => 2, :points => 3, :rec_level => 40, :chapter => 9,
+  :where => "Ironreach", :rank => 2, :points => 3, :rec_level => 53, :chapter => 9,
   :unlock => "badges >= 7", :board => true, :tags => [:escort, :rescue],
   :summary => "Three lamp-runner children went into the old sumps after a rumour of treasure. Their lamps are running out.",
   :steps => { :ask => "Find the three lamp-runners in the flooded shafts.",
@@ -340,7 +340,7 @@ tr.quest(:NA_LAMPLIGHTER_KIDS, {
 #===============================================================================
 tr.quest(:NA_SWEETROT, {
   :trial => :NADIR, :title => "Sweetrot", :giver => "a Sweetrot vendor", :map => 423,
-  :where => "the Moon Market, Underveil", :rank => 4, :points => 4, :rec_level => 76, :chapter => 17,
+  :where => "the Moon Market, Underveil", :rank => 4, :points => 4, :rec_level => 86, :chapter => 17,
   :unlock => "switch(150)", :board => true, :tags => [:mystery, :event_mon],
   :summary => "The Sweetrot vendors woke from Pecharunt's spell craving tea. Terrible tea. One cup in particular.",
   :steps => { :ask => "Find the tea the vendors keep asking for.",
@@ -388,7 +388,7 @@ tr.quest(:NA_SWEETROT, {
 #===============================================================================
 tr.quest(:NA_GARRET, {
   :trial => :NADIR, :title => "Two Lucarios", :giver => "Six-Fingers Ottoline", :map => 263,
-  :where => "Ironreach's lower shafts", :rank => 3, :points => 3, :rec_level => 46, :chapter => 9,
+  :where => "Ironreach's lower shafts", :rank => 3, :points => 3, :rec_level => 58, :chapter => 9,
   :unlock => "switch(123)", :board => true, :tags => [:cameo, :battle],
   :summary => "A foreign trainer is asking every pit-fighter in Ironreach the same question about his Lucario.",
   :steps => { :ask => "Find the foreigner in the lower shafts.",
@@ -433,7 +433,7 @@ tr.quest(:NA_GARRET, {
 #===============================================================================
 tr.quest(:AS_DRUDDIGON, {
   :trial => :ASHKAAR, :title => "The Lava-Tube Terror", :giver => "a Hearthguild smith", :map => 664,
-  :where => "The Cinderhorn", :rank => 2, :points => 4, :rec_level => 40, :chapter => 8,
+  :where => "The Cinderhorn", :rank => 2, :points => 4, :rec_level => 52, :chapter => 8,
   :unlock => "badges >= 6", :board => true, :tags => [:boss, :hunt, :event_mon],
   :summary => "A Druddigon has made the Cinderhorn lava tubes its own. Three smiths' Pokemon came back scorched. The Legion wants it beaten, not killed.",
   :steps => { :ask => "Track the Druddigon through the lava tubes (follow the scorched claw marks).",
@@ -499,7 +499,7 @@ tr.quest(:AS_DRUDDIGON, {
 #===============================================================================
 tr.quest(:AS_ASHES, {
   :trial => :ASHKAAR, :title => "Ashes Home", :giver => "the Legion quartermaster", :map => 650,
-  :where => "Scaldwater", :rank => 2, :points => 4, :rec_level => 37, :chapter => 8,
+  :where => "Scaldwater", :rank => 2, :points => 4, :rec_level => 50, :chapter => 8,
   :unlock => "badges >= 8", :board => true, :tags => [:escort, :kindness, :event_mon, :war],
   :summary => "A Nadir-born legionnaire died at the caldera. His Houndour won't leave his urn. Somebody has to carry both of them home to Scaldwater.",
   :steps => { :ask => "Carry the urn (and the Houndour) along the Sulfur Reach to Scaldwater.",
@@ -560,7 +560,7 @@ tr.quest(:AS_ASHES, {
 #===============================================================================
 tr.quest(:AS_EGG_RUN, {
   :trial => :ASHKAAR, :title => "The Egg Run", :giver => "the Roost-mistress", :map => 248,
-  :where => "the Dragon Roosts, Cindervault", :rank => 3, :points => 4, :rec_level => 42, :chapter => 9,
+  :where => "the Dragon Roosts, Cindervault", :rank => 3, :points => 4, :rec_level => 54, :chapter => 9,
   :unlock => "badges >= 12", :board => true, :tags => [:escort, :stealth, :event_mon],
   :summary => "Carry a warm dragon egg across the Cinderhorn to the far roost. Egg-hunters know the route. The egg must not get cold.",
   :steps => { :ask => "Cross the Cinderhorn with the egg; stay near lava vents to keep it warm.",
@@ -609,7 +609,7 @@ tr.quest(:AS_EGG_RUN, {
 #===============================================================================
 tr.quest(:AS_DRAGONSWORN, {
   :trial => :ASHKAAR, :title => "Dragonsworn", :giver => "Legate Varra Kosk", :map => 460,
-  :where => "the Wyrmrest proving ground", :rank => 5, :points => 5, :rec_level => 83, :chapter => 19,
+  :where => "the Wyrmrest proving ground", :rank => 5, :points => 5, :rec_level => 89, :chapter => 19,
   :unlock => "badges >= 17", :board => true, :tags => [:arena, :boss, :final_trial],
   :summary => "The highest brand in Ashkaar. Stand in the Dragon's Den and fight the Legate's own dragon while the legions watch.",
   :steps => { :ask => "Face the Legate on the Dragon's Den.",

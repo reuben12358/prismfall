@@ -63,7 +63,7 @@ events:
     - {script: "Pokemon.play_cry(:LAPRAS, 0, 90, 100) rescue nil\nif $game_switches[809]\n  pbMessage(_INTL(\"Lapras hums a low, gentle chord in the warm cove shallows,\
         \ bobbing happily beside your moored skiff.\"))\nelse\n  pbMessage(_INTL(\"The gentle Lapras that followed your boat across Lake Sallow sings softly by the\
         \ jetty! It nudges a gleaming Mystic Water onto the planks.\"))\n  pbReceiveItem(:MYSTICWATER)\n  if pbConfirmMessage(_INTL(\"Challenge this friendly Cove\
-        \ Lapras (Lv 36) to a playful battle?\"))\n    setBattleRule(\"field\", :BEACH) rescue nil\n    WildBattle.start(:LAPRAS, 36)\n  else\n    pbMessage(_INTL(\"\
+        \ Lapras (Lv 48) to a playful battle?\"))\n    setBattleRule(\"field\", :BEACH) rescue nil\n    WildBattle.start(:LAPRAS, 48)\n  else\n    pbMessage(_INTL(\"\
         Lapras splashes warm cove water playfully and settles beside the pier, ready to escort your boat home.\"))\n  end\n  $game_switches[809] = true\nend"}
 - type: event
   name: Island Boatman

@@ -363,6 +363,40 @@ def docs():
 def ruby(s): return s.replace('"', '\\"')
 
 
+# Words changed wherever they stand on a map, in the reboot's own events too.
+# Reid wears an orange jacket and no scarf (graphics/Trainers/RIVAL_REID.png); the red scarf is Tessa's. Five lines
+# called him "red scarf" or "scarf-boy", one of them Tessa's own. Stand-ins for Gemini (REVIEW 46); the same words are
+# changed in story_reboot_ch5/7/8/20.py, so building those again gives the same lines.
+WORDS = {
+    613: [("Your red-scarf friend beat you to this ridge", "Your orange-jacket friend beat you to this ridge")],
+    240: [("a kid in a red scarf marched straight into", "a kid in an orange jacket marched straight into")],
+    660: [("Didn't you fold in Lumen, red-scarf?", "Didn't you fold in Lumen, orange jacket?")],
+    635: [("red scarf from the treeline.", "orange jacket from the treeline.")],       # (no apostrophe: the layer's own "is it there" test trips on one)
+    100: [("Get in line, scarf-boy", "Get in line, orange jacket")],
+}
+for _m, _pairs in WORDS.items(): SUB.setdefault(_m, {}).setdefault('*', []).extend(_pairs)
+
+# Scripted wild fights left on the old level curve (found 2026-12-24 by setting every WildBattle.start beside its own
+# map's grass; Act I's are in SUB above). Each goes to the top of the grass around it, less one; the two that belong to
+# a quest sit at that quest's board level. The Ogre under the Bride Tree is a post-game fight now (PG_OGERPON, board
+# level 92) and was still at 50. Latias, Latios, Manaphy and Pecharunt are left: their numbers are only what runs if
+# the event-Pokemon and boss plugins are missing.
+LEVELS = {
+    625: {'Unown Glyph-Swarm Altar': [('WildBattle.start(:UNOWN, 33)', 'WildBattle.start(:UNOWN, 45)')]},                    # grass 43-46
+    658: {'Friendly Cove Lapras': [('WildBattle.start(:LAPRAS, 36)', 'WildBattle.start(:LAPRAS, 48)'), ('Lapras (Lv 36)', 'Lapras (Lv 48)')]},   # 43-51
+    663: {'Petrified Sudowoodo': [('WildBattle.start(:SUDOWOODO, 40)', 'WildBattle.start(:SUDOWOODO, 53)')]},                # 50-54
+    664: {'Boss Druddigon': [('WildBattle.start(:DRUDDIGON, 40)', 'WildBattle.start(:DRUDDIGON, 52)')]},                     # 49-53; AS_DRUDDIGON 52
+    685: {'Sableye': [('WildBattle.start(:SABLEYE, 44)', 'WildBattle.start(:SABLEYE, 57)'), ('SABLEYE (Lv 44)', 'SABLEYE (Lv 57)')]},            # 55-58
+    688: {'Bleed-Touched Timburr': [('WildBattle.start(:TIMBURR, 42)', 'WildBattle.start(:TIMBURR, 58)'), ('TIMBURR (Lv 42)', 'TIMBURR (Lv 58)')]},  # 56-59
+    701: {'The White Stag': [('WildBattle.start(:SAWSBUCK, 48)', 'WildBattle.start(:SAWSBUCK, 61)')]},                        # 58-62; IS_WHITE_STAG 60
+    708: {'Juno (Bride Tree)': [('WildBattle.start(:OGERPON, 50)', 'WildBattle.start(:OGERPON, 88)')]},
+    824: {'Relicanth Old Gilder': [('WildBattle.start(:RELICANTH, 72)', 'WildBattle.start(:RELICANTH, 81)')]},                # 80-82
+    825: {'Klefki Doorkeeper': [('WildBattle.start(:KLEFKI, 72)', 'WildBattle.start(:KLEFKI, 81)'), ('(Klefki Lv 72)', '(Klefki Lv 81)')]},                         # 81-82
+}
+for _m, _evs in LEVELS.items():
+    for _name, _pairs in _evs.items(): SUB.setdefault(_m, {}).setdefault(_name, []).extend(_pairs)
+
+
 def main():
     wanted = set(SUB) | set(NEW) | {m for d in (PAGES, MORE, LOCK, FULL) for m, _n in d}
     if '--maps' in sys.argv: print(' '.join(str(m) for m in sorted(wanted))); return
@@ -375,6 +409,7 @@ def main():
         new = copy.deepcopy(evs)
         for start, pairs in SUB.get(mid, {}).items():
             hits = [k for k, e in enumerate(new) if str(e.get('name', '')).startswith(start) and not str(e.get('name', '')).startswith('RB ')]
+            if start == '*': hits = list(range(len(new)))           # every event on the map, the reboot's own too (WORDS)
             if start.startswith('Pylon ') or start.startswith('Glassfall Fixed'): hits = [k for k in hits if str(new[k]['name']) == start]
             if not hits: bad.append('%d: no event %r' % (mid, start)); continue
             for old, to in pairs:

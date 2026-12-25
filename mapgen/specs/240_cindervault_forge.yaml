@@ -1286,7 +1286,7 @@ events:
     - if: pfm?(:rb_ch7_gym_won) && $game_variables[156] == 1 && !pf_interlude?
       then:
       - '\pf[BRANN,serious]Brann: Hold it, \PN—a miner just ran in off the Ashmarch gasping for air!'
-      - 'Brann: Says a kid in a red scarf marched straight into Daro''s ambush alone, shouting he didn''t need backup!'
+      - 'Brann: Says a kid in an orange jacket marched straight into Daro''s ambush alone, shouting he didn''t need backup!'
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
       - {script: 'pfm_card(:PF_RB_REID_CARD, "SIDE STORY — THE ASHMARCH", "REID")'}

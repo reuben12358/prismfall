@@ -20,7 +20,11 @@ INFO = (load_data("Data/MapInfos.rxdata") rescue {})
 SPEC_NAMES = Dir[File.join(ROOT, "mapgen/specs/*.yaml")].map { |f| [File.basename(f)[/\A(\d+)_/, 1].to_i, File.basename(f, ".yaml")] }.to_h
 require "json"
 MJ = JSON.parse(File.read(File.join(ROOT, "design/maps.json")))["maps"].map { |m| [m["id"], m] }.to_h
-def mname(id); return (MJ[id] && MJ[id]["name"]) || (INFO[id] && INFO[id].name) || SPEC_NAMES[id].to_s; end
+# The game's own names first (the list the build installs). design/maps.json is the plan, and 21 of its names are
+# older than the maps (it had "Meridian Spire - Gala Hall" for what the game calls "Lumen Spire - Exhibition Hall").
+GAME_NAMES = File.readlines(File.join(ROOT, "maps_out/Data/mapinfos_prismfall.txt"), encoding: "utf-8").reject { |l| l.start_with?("#") }
+                 .map { |l| l.chomp.split("\t") }.select { |p| p.length >= 3 }.to_h { |p| [p[0].to_i, p[2]] }
+def mname(id); return GAME_NAMES[id] || (MJ[id] && MJ[id]["name"]) || (INFO[id] && INFO[id].name) || SPEC_NAMES[id].to_s; end
 def sp(s, form = 0)
   d = GameData::Species.get_species_form(s, form.to_i) rescue GameData::Species.get(s)
   n = d.real_name

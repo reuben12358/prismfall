@@ -4842,14 +4842,19 @@ shut door; the rest is yours.
   the Insect Plate's spur behind the shrine on 529. Either the Hollow is where the spur runs to, or those two lines go. The FIELD NOTES box is a narration box either way.
 - **Stand-ins to voice:** Tamsin's two shuttle lines (131). If you want her or Juno at the Hollow in this story, the Veil needs a new scene; nobody is there now.
 - **Dye-Master Hollis** at the Dyers' Ford shares a name with Hollis.
-- **A red scarf on two people.** Tessa wears it (the Net-Mender, Vex's "red scarf", script 50). Brann's Chapter 7 line "a kid in a red scarf" means Reid.
+- **The red scarf is Tessa's; Reid wears an orange jacket** (`graphics/Trainers/RIVAL_REID.png`, `RIVAL_TESSA.png`). Five built lines put the scarf on Reid, one of them Tessa's own.
+  Reuben said to fix them (2026-12-25), so they read "orange jacket" now, in the maps and in `story_reboot_ch5/7/8/20.py` and Core 071. They are stand-ins; the scripts in `story/` still
+  say scarf. Roman, Ch5: "Your orange-jacket friend beat you to this ridge". Brann, Ch7: "a kid in an orange jacket marched straight into Daro's ambush". Daro, Ch7: "Didn't you fold in
+  Lumen, orange jacket?" Tessa, Ch8: "I saw Reid's orange jacket from the treeline." Roman, epilogue and Glass Horizon: "Get in line, orange jacket." Left alone: the Spinners' Rise
+  shepherd's "a tall trainer in a red scarf came tearing up the drove road" (an old layer's line; I can't tell who it means now).
 - **Chapter 1 errands that ask for Pokemon from later:** the Harbour Kid wants a Shinx (wild from Badge 3), the Ghost-Hunter a Shuppet (Badge 1). They can wait in the log, or ask for something on the road.
 - **`:ringing_wood`** is opened by the old loft scene and nothing ever closes it. New saves don't get it.
 - **"Plate Vault 952"** is a map number in Rook's mouth, three times in the Chapter 4 blackout and once in the choice itself ("Rush Plate Vault 952 with Rook.").
 - **Glide Cycles never gave a new save the Bicycle.** It wanted the old Gala's invitation. A new save gets it once it has been up the Spire to the Exhibition preview (Chapter 4). Two
   stand-in lines that fit both stories, yours to voice (187): "An Exhibition guest! You ride free. Here you go!" and "It's for Exhibition guests. Come back once you've been up the Spire and
   we'll talk."
-- **Maps 951 and 952 have no name.** The Plate vault shows as `952_meridian_plate_vault` (MapInfos is yours), which is likely where "Plate Vault 952" came from.
+- (Struck, 2026-12-25: I said maps 951 and 952 had no name. They do: "Meridian Spire - Service Lifts" and "Lumen Spire - Plate Vault". My walkthrough tool was reading
+  `design/maps.json`, which lacks them and has 21 names older than the maps. It reads the built list now.)
 - **Shelly in the Deepwood** says "You just... walked in. Where I'm from, nobody walks into the sick places and comes out the same." In this story anyone can walk in there.
 
 **The text check was reading one side of your choices.** `run_new_story_text.rb` took a condition like `pf_choice(:ch2_matriarch) == :soothe` as it stood on a fresh save (off), so the other
@@ -4866,4 +4871,12 @@ Reuben: "upload ur new endings into a separate scratch area so that gemini can p
 - This replaces what section 44 said ("please don't write to either draft until he answers"): discuss freely, in `DISCUSSION.md` or in new `GEMINI_<topic>.md` files beside it.
   Only the draft's own text stays as he read it.
 - Nothing there is canon or built, and nothing gets built from the discussion until he says yes.
+
+**Levels, 2026-12-25 (mine, for your information).** The quest board's "Rec. Lv." was still on the caps of before the reboot (15, 19, 23... where they are 25, 30, 35... now): 147 of
+them are moved along the same curve, so each quest keeps its place under its cap (the Frostwick ones filed under Chapter 4 said 17 and 20; they say 28 and 31). Ten more scripted wild fights
+were on that curve too and now sit at the top of the grass around them: the Script Vault's Unown swarm (33 -> 45), the Cove Lapras (36 -> 48, and its prompt), the Petrified Sudowoodo
+(40 -> 53), the Cinderhorn Druddigon (40 -> 52), the Gem-Seam Sableye (44 -> 57, and its prompt), the Bleed-touched Timburr (42 -> 58, and its prompt), the White Stag (48 -> 61), the Ogre
+under the Bride Tree (50 -> 88: that fight is post-game now), the Old Gilder Relicanth and the Doorkeeper Klefki (72 -> 81). Two things for you while I was there: the Dig's rooms are still
+named "Duneholt Gym - Puzzle Room 1" and "2" on the location sign, and `design/maps.json` has 21 names older than the built maps ("Meridian Spire - Gala Hall" for "Lumen Spire - Exhibition
+Hall").
 

@@ -2835,7 +2835,7 @@ events:
             who: RB Roman (epilogue)
             route: [turn_left]
             wait: true
-        - '\pf[ROMAN,smug]Roman: Get in line, scarf-boy. I called first crack at the title.'
+        - '\pf[ROMAN,smug]Roman: Get in line, orange jacket. I called first crack at the title.'
         - move:
             who: RB Reid (epilogue)
             route:
@@ -2868,7 +2868,7 @@ events:
             who: RB Roman (epilogue)
             route: [turn_left]
             wait: true
-        - '\pf[ROMAN,smug]Roman: Get in line, scarf-boy. Champions don''t dodge challengers.'
+        - '\pf[ROMAN,smug]Roman: Get in line, orange jacket. Champions don''t dodge challengers.'
       - if: pfm_get(:rb_epilogue) == :seven_hearths
         then:
         - '\pf[JUNO,happy]Juno: Seven hearths, seven charters—and nobody signing anyone else''s future ever again.'
@@ -2895,7 +2895,7 @@ events:
             who: RB Roman (epilogue)
             route: [turn_left]
             wait: true
-        - '\pf[ROMAN,smug]Roman: Get in line, scarf-boy.'
+        - '\pf[ROMAN,smug]Roman: Get in line, orange jacket.'
       - {wait: 20}
       - move:
           who: RB Roman (epilogue)

@@ -40,7 +40,7 @@ tr::SPEAKERS.merge!({
 #===============================================================================
 tr.quest(:AN_UMBRELLA, {
   :trial => :ANTUMBRA, :title => "It Keeps the Rain In", :giver => "a man with an umbrella", :map => 743,
-  :where => "the Antumbra Threshold", :rank => 1, :points => 2, :rec_level => 55, :chapter => 13,
+  :where => "the Antumbra Threshold", :rank => 1, :points => 2, :rec_level => 67, :chapter => 13,
   :unlock => "badges >= 12", :board => true, :tags => [:comedy, :puzzle, :event_mon],
   :summary => "His umbrella keeps the rain in. He'd like it to keep the rain out. He's tried holding it the other way up. That keeps the rain up.",
   :steps => { :fix => "Work out how to fix an umbrella on the Antumbra Threshold." },
@@ -93,7 +93,7 @@ tr.quest(:AN_UMBRELLA, {
 #===============================================================================
 tr.quest(:AN_GIMMIGHOUL_COINS, {
   :trial => :ANTUMBRA, :title => "Nine Hundred and Ninety-Nine", :giver => "a lantern-priest", :map => 380,
-  :where => "Gravenmoor", :rank => 2, :points => 3, :rec_level => 64, :chapter => 15,
+  :where => "Gravenmoor", :rank => 2, :points => 3, :rec_level => 75, :chapter => 15,
   :unlock => "badges >= 13", :board => true, :tags => [:collection, :event_mon],
   :summary => "Gimmighoul coins keep turning up in the Gravenmoor collection plates. The priests want to know where they're coming from.",
   :steps => { :ask => "Follow the nine-coin tithe trail behind the Gravenmoor lantern-shrine.",
@@ -163,7 +163,7 @@ tr.quest(:AN_GIMMIGHOUL_COINS, {
 #===============================================================================
 tr.quest(:EL_TWILIGHT_CLOISTER, {
   :trial => :ELOWEN, :title => "The Twilight Cloister", :giver => "the Abbess", :map => 440,
-  :where => "the Twilight Cloister, Gloaming", :rank => 5, :points => 5, :rec_level => 78, :chapter => 18,
+  :where => "the Twilight Cloister, Gloaming", :rank => 5, :points => 5, :rec_level => 87, :chapter => 18,
   :unlock => "badges >= 16", :board => true, :tags => [:spiritual, :puzzle, :final_trial],
   :summary => "The last trial of the Quiet Way: walk the dusk-chapels from end to end without saying anything at all.",
   :steps => { :ask => "Cross the seven dusk-chapels. Every dialogue choice you're offered is a test; the right answer is always silence.",
@@ -327,7 +327,7 @@ tr.quest(:EL_TWILIGHT_CLOISTER, {
 #===============================================================================
 tr.quest(:NA_GUTTER_DEBTS, {
   :trial => :NADIR, :title => "Mother Gutter's Ledger", :giver => "Mother Gutter", :map => 423,
-  :where => "the Moon Market, Underveil", :rank => 1, :points => 4, :rec_level => 72, :chapter => 17,
+  :where => "the Moon Market, Underveil", :rank => 1, :points => 4, :rec_level => 83, :chapter => 17,
   :unlock => "badges >= 15", :board => false, :tags => [:moral, :battle],
   :summary => "Three debtors in the Moon Market owe the oldest sump-baron in Nadir. Collect, pay it yourself, or forgive it. She'll know either way.",
   :steps => { :ask => "Settle with the Bandage Peddler, the Lantern Smith and the Sump Broker in the Moon Market. Then square up with Mother Gutter." },

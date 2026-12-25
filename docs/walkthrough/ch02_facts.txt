@@ -142,7 +142,7 @@ POKEMON: RB Lickitung (38,30): battle Lickitung Lv 24 (Ch2+) [RB_FORD_LICKITUNG]
   EW Ferryhand (50,50): gift Buizel Lv 1 (Ch2+) [EW_C02_EGG_2]
 STATIC: RB Dye Merchant (41,30): boss the willow-drop Ariados Ariados Lv 27, 1 bar(s), MEADOW [Bug Bite/Night Shade/Shadow Sneak/Infestation]
 BERRIES: Pecha Berry x2, Lum Berry x2
-DOORS: Saltmere - Promenade & Market [140] (72,26)
+DOORS: Saltmere [140] (72,26)
 QUEST (61,27) Hound shrine: "Three Loyal, Three Knots" [EL_THREE_KNOTS] ch3, badges >= 1 | A pilgrimage: re-tie the silk knots at the three wayshrines of the Loyal Three, and answer what each shrine asks. | Tie a silk knot at the river shrine at the Dyers' Ford, the shrine in Gossamer Wood, and the Loyal Three shrine in Briarwick. > All three knots are tied. Go back to Mother Aldreth. | reward: Magical Seed x2 +3 ELOWEN
 QUEST (20,18) ER Dye-Master Hollis: "Salt for the Ford" [ER_C02_1] ch2, badges >= 1 | Take Morwen's salt sack to the dyers at the ford. | Take Morwen's salt sack to the dyers at the ford. > Tell Salt-Rake Morwen it was delivered. | reward: $450, Great Ball x3 +1 ELOWEN
 QUEST (44,15) ER Ford Healer (Ch2+): "Bandages and Potions" [ER_C02_4] ch2, badges >= 1 | Bring the ford healer 3 Super Potions. | Bring the ford healer 3 Super Potions. | reward: $450, Great Ball x3 +1 ELOWEN
@@ -218,7 +218,7 @@ POKEMON: RB Lullaby Singer (37,38): gift Igglybuff Lv 22 (Ch2+) [RB_BRIARWICK_IG
   EW Confectioner (20,44): gift Milcery Lv 22 (Ch2+) [EW_C02_GIFT_2]
   EW Night Watchman (61,15): gift Patrat Lv 22 (Ch2+) [EW_C02_GIFT_3]
   EW Circus Hand (41,28): gift Cufant Lv 1 (Ch2+) [EW_C02_EGG_3]
-DOORS: Loomhouse Gym - Lobby [130] (36,12); Weavers' Guildhall [123] (17,26); Briarwick Pokémon Center [121] (47,25); Treetop House [124] (60,23); Briarwick Mart [122] (29,43); Loomhouse Gym - The Spindle [133] (58,42); Cutter's House [125] (42,50);  [126] (26,8); Gossamer Wood [524] (35,63)
+DOORS: Loomhouse Gym - Lobby [130] (36,12); Weavers' Guildhall [123] (17,26); Briarwick Pokémon Center [121] (47,25); Treetop House [124] (60,23); Briarwick Mart [122] (29,43); Briarwick - The Spindle [133] (58,42); Cutter's House [125] (42,50); Briarwick Lantern House [126] (26,8); Gossamer Wood [524] (35,63)
 QUEST (36,31) Quest: The Moth's Weight: "The Moth's Weight" [CB_TAMSIN_1] ch3, badges >= 1 | Help Warden Tamsin sort her grandmother's heirloom loom patterns without tearing the silk. | Sort the Briarwick heirloom loom ledgers with Tamsin. | reward: Silk Scarf +2 ELOWEN
 QUEST (20,54) ER Briarwick Gardener (Ch2+): "Moles in the Garden" [ER_C02_3] ch2, badges >= 1 | Show the gardener a Ground-type Pokémon. | Show the gardener a Ground-type Pokémon. | reward: $450, Great Ball x3 +1 ELOWEN
 QUEST (63,56) ER Briarwick Dyer: "Salt for Briarwick" [ER_C02_6] ch2, badges >= 1 | Take the trader's salt to the Briarwick weaver. | Take the trader's salt to the Briarwick weaver. > Tell Grey Saltings Trader it was delivered. | reward: $450, Great Ball x3 +1 ELOWEN
@@ -241,7 +241,7 @@ TRAINERS
   (4,24) Trainer(3): Bug Catcher Nell {HC}: Silcoon 23, Sewaddle 23, Spinarak 26
   (20,17) Trainer(3): Lass Orla {HC}: Cascoon 23, Ledyba 23, Vivillon 26
 GIVEN: Tamsin: TM101
-DOORS: Loomhouse Gym - Lobby [130] (12,34); Loomhouse Gym - Canopy Lofts [132] (20,2)
+DOORS: Loomhouse Gym - Lobby [130] (12,34); Loomhouse Upper Lofts - Canopy Lofts [132] (20,2)
 
 
 ## OFF THE ROAD (this chapter's other maps)
@@ -270,7 +270,7 @@ DOORS: Briarwick [120] (7,12)
 GIVEN: Cutter: HM01
 DOORS: Briarwick [120] (7,12)
 
-### 133 Loomhouse Gym - The Spindle
+### 133 Briarwick - The Spindle
 ITEMS: Silk Scarf (4,13)
 DOORS: Briarwick [120] (8,15)
 

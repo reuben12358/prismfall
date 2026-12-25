@@ -586,7 +586,7 @@ events:
           - jump: [0, 0]
           - turn_right
           wait: true
-      - '\pf[DARO,smug]Daro: Well, look who wandered off the leash! Didn''t you fold in Lumen, red-scarf?'
+      - '\pf[DARO,smug]Daro: Well, look who wandered off the leash! Didn''t you fold in Lumen, orange jacket?'
       - 'Daro: Heard some grey-coat kid flattened you on Sunbleach Flats too. Looking for a third beating?'
       - '\pf[REID,angry]Reid: Keep my name out of your mouth and send ''em out!'
       - if: setBattleRule("field", :VOLCANIC); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)
@@ -924,7 +924,7 @@ events:
           - jump: [0, 0]
           - turn_right
           wait: true
-      - '\pf[DARO,smug]Daro: Well, look who wandered off the leash! Didn''t you fold in Lumen, red-scarf?'
+      - '\pf[DARO,smug]Daro: Well, look who wandered off the leash! Didn''t you fold in Lumen, orange jacket?'
       - 'Daro: Heard some grey-coat kid flattened you on Sunbleach Flats too. Looking for a third beating?'
       - '\pf[REID,angry]Reid: Keep my name out of your mouth and send ''em out!'
       - if: setBattleRule("field", :VOLCANIC); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)
@@ -1244,7 +1244,7 @@ events:
           - jump: [0, 0]
           - turn_right
           wait: true
-      - '\pf[DARO,smug]Daro: Well, look who wandered off the leash! Didn''t you fold in Lumen, red-scarf?'
+      - '\pf[DARO,smug]Daro: Well, look who wandered off the leash! Didn''t you fold in Lumen, orange jacket?'
       - 'Daro: Heard some grey-coat kid flattened you on Sunbleach Flats too. Looking for a third beating?'
       - '\pf[REID,angry]Reid: Keep my name out of your mouth and send ''em out!'
       - if: setBattleRule("field", :VOLCANIC); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)
@@ -1564,7 +1564,7 @@ events:
           - jump: [0, 0]
           - turn_right
           wait: true
-      - '\pf[DARO,smug]Daro: Well, look who wandered off the leash! Didn''t you fold in Lumen, red-scarf?'
+      - '\pf[DARO,smug]Daro: Well, look who wandered off the leash! Didn''t you fold in Lumen, orange jacket?'
       - 'Daro: Heard some grey-coat kid flattened you on Sunbleach Flats too. Looking for a third beating?'
       - '\pf[REID,angry]Reid: Keep my name out of your mouth and send ''em out!'
       - if: setBattleRule("field", :VOLCANIC); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)
@@ -1884,7 +1884,7 @@ events:
           - jump: [0, 0]
           - turn_right
           wait: true
-      - '\pf[DARO,smug]Daro: Well, look who wandered off the leash! Didn''t you fold in Lumen, red-scarf?'
+      - '\pf[DARO,smug]Daro: Well, look who wandered off the leash! Didn''t you fold in Lumen, orange jacket?'
       - 'Daro: Heard some grey-coat kid flattened you on Sunbleach Flats too. Looking for a third beating?'
       - '\pf[REID,angry]Reid: Keep my name out of your mouth and send ''em out!'
       - if: setBattleRule("field", :VOLCANIC); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)

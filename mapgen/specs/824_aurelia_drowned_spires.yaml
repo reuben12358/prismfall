@@ -156,7 +156,7 @@ events:
         An ancient, scar-plated Relicanth is chained by the tail to a gilded Aurelian pillar — alive, three hundred years old.\"))\n  if pbConfirmMessage(_INTL(\"\
         Break the Gilder chain to free Old Gilder?\"))\n    pbSEPlay(\"Mining reveal\", 85, 95) rescue nil\n    pbMessage(_INTL(\"The corroded gold links snap! Old\
         \ Gilder turns slowly, gazing at you with calm three-hundred-year-old eyes — and challenges you to be caught!\"))\n    setBattleRule(\"field\", :UNDERWATER)\n\
-        \    WildBattle.start(:RELICANTH, 72)\n    $game_switches[726] = true\n    $game_map.need_refresh = true\n  end\nend"}
+        \    WildBattle.start(:RELICANTH, 81)\n    $game_switches[726] = true\n    $game_map.need_refresh = true\n  end\nend"}
   - if: {switch: 726}
     trigger: action
     through: true

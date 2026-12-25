@@ -99,7 +99,7 @@ tr.quest(:CR_OCTAVE, {
 tr.quest(:EL_OCTAVE_MOSS, {
   :trial => :ELOWEN, :title => "The Moss Hymn", :giver => "Lyra of the Octave", :map => 120,
   :where => "under the Lantern House tree, Briarwick; the moss-stone in Gossamer Wood", :rank => 1, :points => 3,
-  :rec_level => 18, :chapter => 3, :unlock => "badges >= 1", :board => true, :tags => [:octave, :spiritual, :duel],
+  :rec_level => 29, :chapter => 3, :unlock => "badges >= 1", :board => true, :tags => [:octave, :spiritual, :duel],
   :summary => "A singer of the Octave has been singing to her Eevee for three days. It will not come down from the moss-stone in Gossamer Wood.",
   :steps => { :ask => "Go with Lyra to the moss-stone in Gossamer Wood.",
               :stone => "Lyra's Eevee won't come down from the moss-stone. Mother Aldreth says: stop singing at it.",
@@ -159,7 +159,7 @@ tr.quest(:EL_OCTAVE_MOSS, {
 #===============================================================================
 tr.quest(:IS_OCTAVE_DROWNED_NOTE, {
   :trial => :ISENMAR, :title => "The Drowned Note", :giver => "Aria of the Octave", :map => 160,
-  :where => "the river steps, Ebbmouth; the Mill Quay wheel", :rank => 1, :points => 3, :rec_level => 22,
+  :where => "the river steps, Ebbmouth; the Mill Quay wheel", :rank => 1, :points => 3, :rec_level => 34,
   :chapter => 4, :unlock => "badges >= 2 && var(102) >= 4", :board => true, :tags => [:octave, :search, :duel],
   :summary => "A singer's Vaporeon melted into the Ebb when the river stuttered and hasn't come out. She can still hear it, sometimes.",
   :steps => { :listen => "Listen for Brine's note at three places on the Ebb: the river steps, the fish-market slip and the Mill Quay steps.",
@@ -219,7 +219,7 @@ tr.quest(:IS_OCTAVE_DROWNED_NOTE, {
 #===============================================================================
 tr.quest(:ZE_OCTAVE_OFF_BEAT, {
   :trial => :ZENITH, :title => "Off the Beat", :giver => "Grant Kiosk P-3NNY / Cadence of the Octave", :map => 181,
-  :where => "the Lowlight steps, Lumen City", :rank => 1, :points => 3, :rec_level => 26, :chapter => 5,
+  :where => "the Lowlight steps, Lumen City", :rank => 1, :points => 3, :rec_level => 39, :chapter => 5,
   :unlock => "badges >= 3", :board => true, :tags => [:octave, :data, :duel],
   :summary => "CALL FOR PROPOSALS #0031: NOISE COMPLIANCE, LOWLIGHT BLOCK 9. A STREET DRUMMER'S JOLTEON BLACKS OUT THE BLOCK. BOUNTY: $800.",
   :steps => { :ask => "Find the drummer on the Lowlight steps.",
@@ -288,7 +288,7 @@ tr.quest(:ZE_OCTAVE_OFF_BEAT, {
 tr.quest(:OS_OCTAVE_NOON_BELL, {
   :trial => :OSSARIA, :title => "The Noon Bell", :giver => "Sona of the Octave", :map => 606,
   :where => "the Temple of the Noon Sun, outside Duneholt, off the Sunbleach Flats", :rank => 1, :points => 3,
-  :rec_level => 30, :chapter => 6, :unlock => "badges >= 4", :board => true, :tags => [:octave, :dig, :duel],
+  :rec_level => 43, :chapter => 6, :unlock => "badges >= 4", :board => true, :tags => [:octave, :dig, :duel],
   :summary => "Clay tablet: the old sun temple's light-shaft has filled with sand. Its keeper needs diggers. Its keeper says she knew you'd read this.",
   :steps => { :ask => "Find the keeper of the Temple of the Noon Sun.",
               :dig => "Dig the three sand drifts out of the temple's light-shaft.",
@@ -340,7 +340,7 @@ tr.quest(:OS_OCTAVE_NOON_BELL, {
 #===============================================================================
 tr.quest(:NA_OCTAVE_LAMPS_OUT, {
   :trial => :NADIR, :title => "Lamps Out", :giver => "Six-Fingers Ottoline (chalk job) / the marsh ferryman", :map => 220,
-  :where => "the ferry steps on the runoff marsh, Mirefen (at night)", :rank => 1, :points => 3, :rec_level => 34,
+  :where => "the ferry steps on the runoff marsh, Mirefen (at night)", :rank => 1, :points => 3, :rec_level => 47,
   :chapter => 7, :unlock => "badges >= 5", :board => true, :tags => [:octave, :night, :moral, :duel],
   :summary => "Chalk job: someone keeps putting out the night-ferry lamps on the marsh. The ferrymen pay a cut to whoever stops it.",
   :steps => { :lamps => "At night, watch the three ferry lamps on the marsh.",
@@ -404,7 +404,7 @@ tr.quest(:NA_OCTAVE_LAMPS_OUT, {
 #===============================================================================
 tr.quest(:AS_OCTAVE_TOO_LOUD, {
   :trial => :ASHKAAR, :title => "Too Loud for the Choir", :giver => "Forte of the Octave", :map => 240,
-  :where => "the Crucible on the caldera rim, Cindervault", :rank => 1, :points => 3, :rec_level => 38, :chapter => 8,
+  :where => "the Crucible on the caldera rim, Cindervault", :rank => 1, :points => 3, :rec_level => 51, :chapter => 8,
   :unlock => "badges >= 6", :board => true, :tags => [:octave, :honesty, :duel],
   :summary => "Writ of Flame: a Choir singer wants a Writ. The Crucible will hear her if she brings a second.",
   :steps => { :ask => "Find the singer outside the Crucible.",
@@ -463,7 +463,7 @@ tr.quest(:AS_OCTAVE_TOO_LOUD, {
 #===============================================================================
 tr.quest(:AN_OCTAVE_STILL_WATER, {
   :trial => :ANTUMBRA, :title => "The Still Water", :giver => "Lento of the Octave (the Rite, read at Glassmere)", :map => 742,
-  :where => "the frozen Mirror Mere, past Glassmere", :rank => 1, :points => 4, :rec_level => 58, :chapter => 13,
+  :where => "the frozen Mirror Mere, past Glassmere", :rank => 1, :points => 4, :rec_level => 69, :chapter => 13,
   :unlock => "badges >= 11", :board => true, :tags => [:octave, :inverse, :duel],
   :summary => "Mirror-writing in the reading-pool: the Mirror Mere froze in summer. Its singer won't leave the ice. Her reflection is under it.",
   :steps => { :ask => "Find the singer on the frozen Mirror Mere.",
@@ -518,7 +518,7 @@ tr.quest(:AN_OCTAVE_STILL_WATER, {
 #===============================================================================
 tr.quest(:CR_OCTAVE_NINTH_VERSE, {
   :trial => :CROWNHAVEN, :title => "The Ninth Verse", :giver => "Carol of the Octave", :map => 489,
-  :where => "the Glassfall Memorial Garden, Crownhaven", :rank => 1, :points => 4, :rec_level => 88, :chapter => 19,
+  :where => "the Glassfall Memorial Garden, Crownhaven", :rank => 1, :points => 4, :rec_level => 92, :chapter => 19,
   :unlock => "badges >= 18 && octave_helped >= 7 && choice(:ch12_ruin_ponr) != :ruin", :board => true, :tags => [:octave, :story, :duel],
   :summary => "Petition, sealed in eight waxes: a singer is writing the Octave's Festival song and needs someone who has met them all.",
   :steps => { :ask => "Tell Carol about the other seven singers of the Octave.",

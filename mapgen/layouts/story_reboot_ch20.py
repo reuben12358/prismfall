@@ -277,7 +277,7 @@ def epilogue():
             MV(who['REID'], ['face_player', {'jump': [0, 0]}]),
             P('REID', 'happy', "Eighteen badges, one saved world... and I STILL owe you a rematch, Champion!"),
             TURN(who['ROMAN'], 'left'),
-            P('ROMAN', 'smug', "Get in line, scarf-boy. I called first crack at the title."),
+            P('ROMAN', 'smug', "Get in line, orange jacket. I called first crack at the title."),
             MV(who['REID'], ['turn_right', {'jump': [0, 0]}]),
             P('REID', 'shocked', "Hey—I met them on this pier first!")],
         'quiet_vigil': [
@@ -288,7 +288,7 @@ def epilogue():
             MV(who['REID'], ['face_player', {'jump': [0, 0]}]),
             P('REID', 'happy', "Eighteen badges, a whole region on your watch... and I STILL owe you a rematch, Champion!"),
             TURN(who['ROMAN'], 'left'),
-            P('ROMAN', 'smug', "Get in line, scarf-boy. Champions don't dodge challengers.")],
+            P('ROMAN', 'smug', "Get in line, orange jacket. Champions don't dodge challengers.")],
         'seven_hearths': [
             P('JUNO', 'happy', "Seven hearths, seven charters—and nobody signing anyone else's future ever again."),
             TURN(who['TESSA'], 'face_player'),
@@ -298,7 +298,7 @@ def epilogue():
             MV(who['REID'], ['face_player', {'jump': [0, 0]}]),
             P('REID', 'happy', "Eighteen badges, seven free roads... and I STILL owe you a rematch, Champion!"),
             TURN(who['ROMAN'], 'left'),
-            P('ROMAN', 'smug', "Get in line, scarf-boy.")],
+            P('ROMAN', 'smug', "Get in line, orange jacket.")],
     }
     swim = [MV(p, ['through_on', {'speed': 3}, 'right %d' % n], wait=False) for p, n in zip(POD, (12, 12, 10))]
     light = {'open_sky': [12, 6, -6, 0], 'quiet_vigil': [40, 6, -34, 0], 'seven_hearths': [34, 0, -20, 0]}

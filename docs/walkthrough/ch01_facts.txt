@@ -104,7 +104,7 @@ OBJECTIVE: Saltmere: Follow the coast west over Lacecliff Walk and Marram Down t
   * gym R2: 10 keys, map=528 pos=98,30
   * road room R2 The Salt Crate solved: map=528 pos=98,30
 
-== 140 Saltmere - Promenade & Market (from 528 (-1,38) to (87,44))
+== 140 Saltmere (from 528 (-1,38) to (87,44))
 
 == 146 Saltmere - Harbour & Breakwater (from 140 (61,71) to (47,1))
   Orin: Good afternoon. You walk quietly—I barely heard your boots on the cobbles.
@@ -162,13 +162,13 @@ OBJECTIVE: Gym 1: the Pell Playhouse: Dorian Pell's Playhouse is open in Saltmer
 
 == 146 Saltmere - Harbour & Breakwater (from 149 (17,30) to (53,61))
 
-== 140 Saltmere - Promenade & Market (from 146 (47,0) to (61,70))
+== 140 Saltmere (from 146 (47,0) to (61,70))
 
 == 147 Saltmere - Old Town (from 140 (14,71) to (45,1))
 
-== 150 Pell Playhouse - Foyer (from 147 (27,32) to (12,13))
+== 150 Pell Playhouse - Lobby (from 147 (27,32) to (12,13))
 
-== 154 Pell Playhouse - The Grand Stage (from 150 (12,6) to (12,28))
+== 154 Pell Playhouse - Auditorium (from 150 (12,6) to (12,28))
   FIELD NOTES: GRAND STAGE - the audience reacts. Sound moves and dances earn applause, and applause lifts the next move. Nothing on this stage is real, which is the point.
   A challenger in the aisle! The show starts NOW!
   BATTLE JUGGLER/Florian/0
@@ -192,11 +192,11 @@ OBJECTIVE: The Weavers' Road: Saltmere's north gate is open to you. Take the Wea
   Dorian: That badge is the Accord's word that Pokémon up to level thirty will heed you. Briarwick's will let you cut the dead wood, when you've earned it. They have a man 
   Dorian: Now off you go, darling. The north gate's open to you, and the Weavers' Road won't walk itself.
 
-== 150 Pell Playhouse - Foyer (from 154 (12,29) to (12,6))
+== 150 Pell Playhouse - Lobby (from 154 (12,29) to (12,6))
 
 == 147 Saltmere - Old Town (from 150 (12,14) to (27,33))
 
-== 140 Saltmere - Promenade & Market (from 147 (41,0) to (10,70))
+== 140 Saltmere (from 147 (41,0) to (10,70))
 
 == 541 The Grey Saltings (from 140 (43,-1) to (30,109))
   Tessa: Badge One already. Faster than I figured.
@@ -233,7 +233,7 @@ TRAINERS
 HIDDEN: Oran Berry (37,43); Pearl (52,46)
 GIVEN: Odo: Old Rod; Girl with Wingull: Sharp Beak; Lamplighter: Charcoal; RB Harbor Master: Mystic Water
 POKEMON: EW Ferry Porter (17,10): gift Dunsparce Lv 7 (Ch1+) [EW_C01_GIFT_4]; EW Dockside Busker (45,9): trade Glameow Lv 7 for your Illumise (Ch1+) [EW_C01_TRADE_1]
-DOORS: Ferrow's Landing Pokémon Center [101] (24,14); Tidewater Inn [104] (11,30); Ferrow's Landing Mart [102] (46,28); Larch Research Station [103] (53,11); Quarantine Customs Hall [108] (22,44); Dockmaster's House [107] (44,43); 111_accord_proving_ring [111] (56,37); Ferrow Lighthouse 1F [105] (5,40); Hallow Strait [900] (35,56); Temple-Arena of the Blessing - Altar Stage [491] (30,58); The Dovetail - Deck [109] (34,45)
+DOORS: Ferrow's Landing Pokémon Center [101] (24,14); Tidewater Inn [104] (11,30); Ferrow's Landing Mart [102] (46,28); Larch Research Station [103] (53,11); Quarantine Customs Hall [108] (22,44); Dockmaster's House [107] (44,43); Accord Proving Ring [111] (56,37); Ferrow Lighthouse 1F [105] (5,40); Hallow Strait [900] (35,56); Temple-Arena of the Blessing - Altar Stage [491] (30,58); The Dovetail - Deck [109] (34,45)
 QUEST (39,44) Wenna Hale: "The Tart Thief" [EL_TART_THIEF] ch1, switch(103) | Someone keeps stealing Wenna Hale's bramble tarts. Brother Teasel's note on the lantern: "The thief is hungry, not wicked." | Wenna's tarts keep vanishing. Watch the stall. > A Nickit with jam on its whiskers! Follow it round Ferrow's Landing. > The crumbs lead up into Tidewatch Station's loft. > Tell Wenna what happened to her tarts. | reward: $200, Oran Berry x3 +2 ELOWEN
 QUEST (39,44) Wenna Hale: "The Scarecrow Walks" [EL_SCARECROW] ch1, switch(103) or (switch(195) and var(150) >= 3) | Coll Hale's scarecrow keeps moving to a different field. Coll did not build a scarecrow. | Look at the 'scarecrow' in the Hale orchard on Windfall Row. Don't let it see you looking. > It hates the rain. Ask Wenna in Ferrow's Landing for her Squirt Bottle. > Water the scarecrow. | reward: (spooked: $300), (spared: Miracle Seed) +2 ELOWEN
 QUEST (52,31) ER Postmistress Orla (Ch1+): "A Letter for Old Town" [ER_C01_2] ch1, badges >= 0 | Take Orla's letter to Bess in Saltmere's Old Town. | Take Orla's letter to Bess in Saltmere's Old Town. > Tell Postmistress Orla it was delivered. | reward: $300, Great Ball x3 +1 ELOWEN
@@ -318,7 +318,7 @@ QUEST (44,63) Sand-sculptor: "The Crown in the Sand" [EL_SAND_CROWN] ch2, badges
 QUEST (15,61) ER Marram Shepherd (Ch1+): "The Shepherd's Lunch" [ER_C01_7] ch1, badges >= 0 | Take the shepherd's lunch to her brother on Windfall Row. | Take the shepherd's lunch to her brother on Windfall Row. > Tell Marram Shepherd it was delivered. | reward: $300, Great Ball x3 +1 ELOWEN
 QUEST (105,32) ER Herb Gatherer (Ch1+): "Poison in the Patch" [ER_C01_9] ch1, badges >= 0 | Show the herb gatherer a Poison-type Pokémon. | Show the herb gatherer a Poison-type Pokémon. | reward: $300, Great Ball x3 +1 ELOWEN
 
-### 140 Saltmere - Promenade & Market
+### 140 Saltmere
 WILD
   Water: Drednaw 19 (27%), Finneon 19 (27%), Krabby 19 (26%), Wailmer 19 (20%)
   OldRod: Finneon 15-19 (50%), Krabby 15-19 (25%), Wiglett 15-19 (25%)
@@ -334,7 +334,7 @@ GIVEN: RB Saltmere Baker: Amulet Coin
 POKEMON: EW Net-Mender (15,53): gift Bidoof Lv 7 (Ch1+) [EW_C01_GIFT_1]
   EW Market Grocer (79,46): trade Lechonk Lv 7 for your Spinarak (Ch1+) [EW_C01_TRADE_2]
   EW Coin-Counter (71,21): gift Meowth Lv 1 (Ch1+) [EW_C01_EGG_2]
-DOORS: Lantern Theatre [145] (34,24); 148_trial_interiors [148] (25,24); Saltmere Pokémon Center [141] (54,24); Saltmere Mart [142] (60,24); Saltwife's House [144] (23,49); Saltmere - Old Town [147] (9,71); Saltmere - Harbour & Breakwater [146] (56,71)
+DOORS: Pageant Hall [145] (34,24); Saltmere Lantern House [148] (25,24); Saltmere Pokémon Center [141] (54,24); Saltmere Mart [142] (60,24); Saltwife's House [144] (23,49); Saltmere - Old Town [147] (9,71); Saltmere - Harbour & Breakwater [146] (56,71)
 QUEST (30,38) Caramel Seller: "The Borrowed Lanterns" [EL_LANTERNS] ch2, switch(103) or (switch(195) and var(150) >= 3) | The theatre district keeps 'borrowing' the Lantern House's lanterns as props. Five are missing before the Night of Floating. | Find the five borrowed lanterns around Saltmere. > Take the lanterns back to Sister Hollin. | reward: Silk Scarf, (left_one: $400) +3 ELOWEN
 QUEST (30,38) Caramel Seller: "The Sound of Saltmere" [EL_SOUND_OF_SALTMERE] ch2, badges >= 12 | A koan: find the sound Saltmere makes when nobody is performing. | Find three true silences in Saltmere. Stand still in each and listen. > Take the three silences to the very end of the breakwater. | reward:  +3 ELOWEN
 QUEST (45,36) Quest: Two Seats on the Breakwater: "Two Seats on the Breakwater" [CB_JUNO_KESTREL_1] ch2, badges >= 0 && var(102) < 10 | Juno and Tessa can't agree who Saltmere's harbour lanterns are for. Neither of them is going to let it go. | Sit with Juno and Tessa on the Saltmere breakwater. | reward: Exp. Candy M x2 +2 ELOWEN
@@ -347,7 +347,7 @@ QUEST (26,37) ER Market Fishmonger (Ch1+): "Fresh from the Market" [ER_C01_12] c
 HIDDEN: Stardust (23,61)
 POKEMON: EW Harbour Forecaster (75,6): gift Castform Lv 7 (Ch1+) [EW_C01_GIFT_3]; EW Harbour Kennel Hand (78,6): gift Lillipup Lv 1 (Ch1+) [EW_C01_EGG_1]
 STATIC: RB Nickit Final (28,62): Nickit Lv 18
-DOORS: Saltmere Harbour Office [143] (55,21); Saltmere - Promenade & Market [140] (42,0); Saltmere Tidal Sea-Cave 1F [149] (53,60); Ebbmouth [160] (48,9)
+DOORS: Saltmere Harbour Office [143] (55,21); Saltmere [140] (42,0); Saltmere Tidal Sea-Cave 1F [149] (53,60); Ebbmouth [160] (48,9)
 QUEST (32,8) ER Harbour Kid (Ch1+): "Sparks on the Breakwater" [ER_C01_1] ch1, badges >= 0 | Show the harbour kid a Shinx. | Show the harbour kid a Shinx. | reward: $300, Great Ball x3 +1 ELOWEN
 
 ### 149 Saltmere Tidal Sea-Cave 1F
@@ -367,20 +367,20 @@ DOORS: Saltmere - Harbour & Breakwater [146] (17,30); Saltmere Sea-Cave - Deep P
 
 ### 147 Saltmere - Old Town
 POKEMON: EW Lamplighter (54,20): gift Buneary Lv 7 (Ch1+) [EW_C01_GIFT_2]; EW Baker (51,43): gift Fidough Lv 7 (Ch1+) [EW_C01_GIFT_5]
-DOORS: Pell Playhouse - Foyer [150] (27,33); Saltmere - Promenade & Market [140] (40,0)
+DOORS: Pell Playhouse - Lobby [150] (27,33); Saltmere [140] (40,0)
 QUEST (18,49) ER Old Town Ghost-Hunter (Ch1+): "Who Haunts Old Town?" [ER_C01_11] ch1, badges >= 0 | Show the ghost-hunter a Shuppet. | Show the ghost-hunter a Shuppet. | reward: $300, Great Ball x3 +1 ELOWEN
 
-### 150 Pell Playhouse - Foyer
-DOORS: Saltmere - Old Town [147] (12,14); Pell Playhouse - The Grand Stage [154] (12,5)
+### 150 Pell Playhouse - Lobby
+DOORS: Saltmere - Old Town [147] (12,14); Pell Playhouse - Auditorium [154] (12,5)
 
-### 154 Pell Playhouse - The Grand Stage
+### 154 Pell Playhouse - Auditorium
 TRAINERS
   (12,7) Dorian: Pageant Master Dorian {HC}: Smeargle 22 [@Sitrus Berry; Own Tempo; Fake Out/Pay Day/Encore/Parting Shot] | Chatot 23 [@Sitrus Berry; Tangled Feet; Chatter/Round/Encore/Roost] | Zorua (Hisuian) 23 [@Sitrus Berry; Illusion; Shadow Ball/Swift/Shadow Sneak/Snarl] | Ditto 23 [@Quick Powder; Imposter; Transform] | Kecleon 24 [@Sitrus Berry; Protean; Sucker Punch/Shadow Sneak/Drain Punch/Fake Out] | Meloetta 25 [@Sitrus Berry; Serene Grace; Relic Song/Hyper Voice/Psyshock/Dazzling Gleam]
   (11,25) Trainer(2): Juggler Florian {HC}: Minccino 17, Spinda 18
   (13,20) Trainer(2): Beauty Rosalind {HC}: Skitty 18, Floette 19
   (1,18) Trainer(3): Juggler Ambrose {HC}: Aipom 19, Herdier 20
 GIVEN: Dorian: TM10
-DOORS: Pell Playhouse - Foyer [150] (12,29); Pell Playhouse - Revolving Stage [151] (2,10)
+DOORS: Pell Playhouse - Lobby [150] (12,29); Pell Playhouse Backstage - The Old Revolve [151] (2,10)
 
 ### 541 The Grey Saltings
 WILD
@@ -440,7 +440,7 @@ DOORS: Ferrow's Landing [100] (12,15)
 QUEST (7,6) Grant Kiosk P-3NNY: "Field Survey: Coastal" [ZE_FIELD_SURVEY] ch2, switch(103) or (switch(195) and var(150) >= 3) | CALL FOR PROPOSALS #0002: RECORD BATTLES ON THREE (3) DIFFERENT FIELDS. DATA IS THE CURRENCY OF THE FUTURE. SO IS CURRENCY. | Battle on three different fields (your Field Notes count them), then report to any P-3NNY kiosk. | reward: Exp. Candy S x3 +2 ZENITH
 
 ### 141 Saltmere Pokémon Center
-DOORS: Saltmere - Promenade & Market [140] (11,17)
+DOORS: Saltmere [140] (11,17)
 
 ### 142 Saltmere Mart
 SHOPS: Mart: Poké Ball, Great Ball, Ultra Ball, Potion, Super Potion, Hyper Potion, Max Potion, Full Restore, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Full Heal, Escape Rope, Repel, Super Repel, Max Repel
@@ -449,16 +449,16 @@ SHOPS: Mart: Poké Ball, Great Ball, Ultra Ball, Potion, Super Potion, Hyper Pot
   Mart: Poké Ball, Great Ball, Potion, Super Potion, Hyper Potion, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Escape Rope, Repel, Super Repel
   Mart: Poké Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Escape Rope, Repel
   Mart: Poké Ball, Potion
-DOORS: Saltmere - Promenade & Market [140] (4,8)
+DOORS: Saltmere [140] (4,8)
 
 ### 143 Saltmere Harbour Office
 DOORS: Saltmere - Harbour & Breakwater [146] (11,13)
 
 ### 144 Saltwife's House
-DOORS: Saltmere - Promenade & Market [140] (9,12)
+DOORS: Saltmere [140] (9,12)
 
-### 145 Lantern Theatre
-DOORS: Saltmere - Promenade & Market [140] (18,24)
+### 145 Pageant Hall
+DOORS: Saltmere [140] (18,24)
 (1 more page(s) open in later chapters)
 
 ### 521 Windfall Row

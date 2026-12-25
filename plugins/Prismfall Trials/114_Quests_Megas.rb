@@ -227,7 +227,7 @@ tr.quest(:AS_KILNS_TWIN, {
 # Before the Ring (3 badges): the lamp lens Morwen set in the Ferrow lighthouse.
 tr.quest(:EL_LAMP_LENS, {
   :trial => :ELOWEN, :title => "The Humming Lamp", :giver => "Hesper Vane", :map => 106,
-  :where => "the Ferrow Lighthouse lamp room", :rank => 1, :points => 1, :rec_level => 23, :chapter => 5,
+  :where => "the Ferrow Lighthouse lamp room", :rank => 1, :points => 1, :rec_level => 35, :chapter => 5,
   :unlock => "badges >= 3", :board => true, :tags => [:mega, :kindness],
   :summary => "A paper lantern from the lighthouse: 'THE LAMP HUMS. MAKE IT STOP. - H.V.'",
   :steps => { :ask => "Hesper's lamp hums at night. Look behind the great lens." },
@@ -276,7 +276,7 @@ tr.quest(:EL_BRIDE_TREE_HEART, {
 # 14 badges (Mega Banette is Ghost, an answer to Ysolde: R4 holds it until Gym 14): the doll in the Thistledown attic.
 tr.quest(:EL_DOLL_WHO_WAITED, {
   :trial => :ELOWEN, :title => "The Doll Who Waited", :giver => "A doll in the attic", :map => 547,
-  :where => "Thistledown Manor attic", :rank => 1, :points => 2, :rec_level => 68, :chapter => 16,
+  :where => "Thistledown Manor attic", :rank => 1, :points => 2, :rec_level => 79, :chapter => 16,
   :unlock => "badges >= 14", :board => true, :tags => [:mega, :ghost, :kindness],
   :summary => "A lantern with a child's scrawl: 'SOMETHING KNOCKS IN THE THISTLEDOWN ATTIC. IT WANTS ITS BUTTONS.'",
   :steps => { :ask => "Something knocks in the Thistledown Manor attic.",
@@ -337,7 +337,7 @@ tr.quest(:EL_OLD_PINCER, {
 # 16 badges: Dorian's encore at the Pell Playhouse (Lopunnite).
 tr.quest(:EL_ENCORE, {
   :trial => :ELOWEN, :title => "Encore", :giver => "Dorian Pell", :map => 154,
-  :where => "the Grand Stage, Pell Playhouse, Saltmere", :rank => 1, :points => 2, :rec_level => 80, :chapter => 18,
+  :where => "the Grand Stage, Pell Playhouse, Saltmere", :rank => 1, :points => 2, :rec_level => 88, :chapter => 18,
   :unlock => "badges >= 16", :board => true, :tags => [:mega, :comedy],
   :summary => "A gilt-edged lantern: 'ONE NIGHT ONLY. THE PLAYHOUSE REQUIRES A STAR. - D.P.'",
   :steps => { :ask => "Dorian needs a star for one last show before the Festival." },
@@ -366,7 +366,7 @@ tr.quest(:EL_ENCORE, {
 # 16 badges: the Causeway Matriarch (boss).
 tr.quest(:IS_CAUSEWAY_MATRIARCH, {
   :trial => :ISENMAR, :title => "The Causeway Matriarch", :giver => "the Matriarch", :map => 560,
-  :where => "the Frostflat Causeway at low tide", :rank => 1, :points => 3, :rec_level => 78, :chapter => 18,
+  :where => "the Frostflat Causeway at low tide", :rank => 1, :points => 3, :rec_level => 87, :chapter => 18,
   :unlock => "badges >= 16", :board => false, :tags => [:mega, :boss],
   :summary => "A Kangaskhan the size of a hut has taken the Frostflat Causeway.",
   :steps => { :ask => "Prove yourself to the Causeway Matriarch." },
@@ -392,7 +392,7 @@ tr.quest(:IS_CAUSEWAY_MATRIARCH, {
 # 14 badges (Mega Pidgeot is Normal, immune to Ysolde's Ghosts: R4 holds it until Gym 14): the Gale Post's dead letters.
 tr.quest(:ZE_RETURN_TO_SENDER, {
   :trial => :ZENITH, :title => "Return to Sender", :giver => "Postmaster Halloran", :map => 325,
-  :where => "Gale Post Hall, Skyreach", :rank => 1, :points => 2, :rec_level => 68, :chapter => 16,
+  :where => "Gale Post Hall, Skyreach", :rank => 1, :points => 2, :rec_level => 79, :chapter => 16,
   :unlock => "badges >= 14", :board => true, :tags => [:mega, :delivery, :comedy],
   :summary => "CALL FOR PROPOSALS #0412: DEAD LETTERS, THREE (3). DELIVER BY HAND. PRIZE: ONE (1) DRAWER, CLEARED.",
   :steps => { :ask => "Postmaster Halloran has three dead letters for Skyreach.",
@@ -428,7 +428,7 @@ tr.quest(:ZE_RETURN_TO_SENDER, {
 # Legion war-Charizard (boss; Charizardite X).
 tr.quest(:AS_OLD_CINDER, {
   :trial => :ASHKAAR, :title => "Old Cinder", :giver => "Roost-keeper Tarn", :map => 248,
-  :where => "Pyre Keep, the Dragon Roosts", :rank => 1, :points => 3, :rec_level => 72, :chapter => 17,
+  :where => "Pyre Keep, the Dragon Roosts", :rank => 1, :points => 3, :rec_level => 83, :chapter => 17,
   :unlock => "badges >= 15", :board => true, :tags => [:mega, :boss, :war],
   :summary => "WRIT: The war-Charizard Old Cinder will not leave the high roost. Its rider fell at the front. Bring it down, honourably.",
   :steps => { :ask => "Roost-keeper Tarn wants Old Cinder brought down from the high roost.",
@@ -490,7 +490,7 @@ tr.quest(:AS_BRAZIER_WRIT, {
 # last badge): Wenlow and the Quiet Ward (Audinite).
 tr.quest(:NA_BEDSIDE_MANNER, {
   :trial => :NADIR, :title => "Bedside Manner", :giver => "Corvin", :map => 223,
-  :where => "Corvin Mott's Infirmary, Mirefen", :rank => 1, :points => 2, :rec_level => 86, :chapter => 21,
+  :where => "Corvin Mott's Infirmary, Mirefen", :rank => 1, :points => 2, :rec_level => 91, :chapter => 21,
   :unlock => "badges >= 18", :board => true, :tags => [:mega, :kindness],
   :summary => "CHALK, IN A ROUND HAND THAT NOBODY HAS RUBBED OUT: INFIRMARY NEEDS VISITORS. NOT DOCTORS. JUST VISITORS. - W.",
   :steps => { :ask => "Corvin asks you to do what Wenlow did: sit with the Quiet Ward's patients.",
@@ -539,7 +539,7 @@ tr.quest(:NA_BEDSIDE_MANNER, {
 # 15 badges: the Sump Barons' kennel in the Moon Market (Houndoominite).
 tr.quest(:NA_MOON_MARKET_DOGS, {
   :trial => :NADIR, :title => "Dogs of the Moon Market", :giver => "Six-Fingers Ottoline", :map => 423,
-  :where => "the Moon Market, Underveil", :rank => 1, :points => 3, :rec_level => 74, :chapter => 17,
+  :where => "the Moon Market, Underveil", :rank => 1, :points => 3, :rec_level => 84, :chapter => 17,
   :unlock => "badges >= 15", :board => true, :tags => [:mega, :heist],
   :summary => "CHALK: BARONS' KENNEL. THREE CAGES. NOBODY SAW NOTHING.",
   :steps => { :ask => "Ottoline has a job at the Barons' kennel.",
@@ -572,7 +572,7 @@ tr.quest(:NA_MOON_MARKET_DOGS, {
 # 17 badges, Gutter Book rank 2: the Memory Kata (Lucarionite).
 tr.quest(:NA_MEMORY_KATA, {
   :trial => :NADIR, :title => "The Memory Kata", :giver => "Six-Fingers Ottoline", :map => 260,
-  :where => "the Last Rung, Ironreach", :rank => 2, :points => 4, :rec_level => 82, :chapter => 19,
+  :where => "the Last Rung, Ironreach", :rank => 2, :points => 4, :rec_level => 89, :chapter => 19,
   :unlock => "badges >= 17", :board => true, :tags => [:mega, :kaito],
   :summary => "CHALK: PAWN SHELF, TOP ROW. A WARDGUARD STONE. THE OWNER WANTS IT GONE TO SOMEONE WHO'LL USE IT.",
   :steps => { :ask => "Buy the Wardguard heartstone off Ottoline's pawn shelf ($20,000)." },
@@ -604,7 +604,7 @@ tr.quest(:NA_MEMORY_KATA, {
 # 12 badges: Sahar and the Old Amber's other half (Aerodactylite).
 tr.quest(:OS_AMBER_AGAIN, {
   :trial => :OSSARIA, :title => "Amber, Again", :giver => "Sahar Ostrand", :map => 209,
-  :where => "Sahar's Dig Lab, Duneholt", :rank => 1, :points => 2, :rec_level => 60, :chapter => 14,
+  :where => "Sahar's Dig Lab, Duneholt", :rank => 1, :points => 2, :rec_level => 71, :chapter => 14,
   :unlock => "badges >= 12", :board => true, :tags => [:mega, :fossil],
   :summary => "TABLET: The Old Amber held two things. The Warden kept one. Bring her the other, alive.",
   :steps => { :ask => "Show Sahar an Aerodactyl revived from the Old Amber." },
@@ -629,7 +629,7 @@ tr.quest(:OS_AMBER_AGAIN, {
 # 15 badges, Rolls of Unearthing rank 2: the tyrant's heart (Tyranitarite). (Not the stub OS_BONEWRIGHT.)
 tr.quest(:OS_TYRANT_HEART, {
   :trial => :OSSARIA, :title => "The Tyrant's Heart", :giver => "Curator-Elect Nasrin Vael", :map => 360,
-  :where => "the Cragholm lift-house rack; the dig is on the Vertebrae", :rank => 2, :points => 4, :rec_level => 75, :chapter => 17,
+  :where => "the Cragholm lift-house rack; the dig is on the Vertebrae", :rank => 2, :points => 4, :rec_level => 85, :chapter => 17,
   :unlock => "badges >= 15", :board => true, :tags => [:mega, :dig],
   :summary => "TABLET: A tyrant's heart lies in the third vertebra. Dig it out whole.",
   :steps => { :ask => "Dig the tyrant's heart out of the third vertebra on the Vertebrae.",

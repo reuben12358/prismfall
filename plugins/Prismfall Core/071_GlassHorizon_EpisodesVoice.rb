@@ -831,7 +831,7 @@ module Prismfall
             :title => "The Five-Round Champion Defence", :map => 491,
             :opening => [
               "\\pf[REID,happy]Reid: No Directorate, no emergency, no strings attached! Just five challengers claiming their shot at the Champion's throne!",
-              "\\pf[ROMAN,happy]Roman: Step aside, scarf-boy. You get round one, then Tessa, Mila, me, and the big man Harlan himself!"
+              "\\pf[ROMAN,happy]Roman: Step aside, orange jacket. You get round one, then Tessa, Mila, me, and the big man Harlan himself!"
             ],
             :climax => [
               "\\pf[HARLAN,happy]Harlan: Four rivals down and you haven't lost a step! Come on, Champion, show your predecessor how bright the new crown shines!",

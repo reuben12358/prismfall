@@ -104,7 +104,7 @@ tr.quest(:EL_FIRST_LESSON, {
 
 tr.quest(:EL_TART_THIEF, {
   :trial => :ELOWEN, :title => "The Tart Thief", :giver => "Wenna Hale", :map => 100,
-  :where => "the tart stall on the quay", :rank => 1, :points => 2, :rec_level => 7, :chapter => 1,
+  :where => "the tart stall on the quay", :rank => 1, :points => 2, :rec_level => 9, :chapter => 1,
   :unlock => "switch(103)", :board => true, :tags => [:chase, :event_mon, :comedy],
   :summary => "Someone keeps stealing Wenna Hale's bramble tarts. Brother Teasel's note on the lantern: \"The thief is hungry, not wicked.\"",
   :steps => { :ask => "Wenna's tarts keep vanishing. Watch the stall.",
@@ -196,7 +196,7 @@ tr.quest(:EL_TART_THIEF, {
 
 tr.quest(:EL_SCARECROW, {
   :trial => :ELOWEN, :title => "The Scarecrow Walks", :giver => "Coll Hale", :map => 523,
-  :where => "the Hale farmhouse", :rank => 1, :points => 2, :rec_level => 9, :chapter => 1,
+  :where => "the Hale farmhouse", :rank => 1, :points => 2, :rec_level => 13, :chapter => 1,
   :unlock => "switch(103) or (switch(195) and var(150) >= 3)", :board => true, :tags => [:mystery, :event_mon, :comedy],
   :summary => "Coll Hale's scarecrow keeps moving to a different field. Coll did not build a scarecrow.",
   # Revision 16: the Sudowoodo is a Rock type (an answer to Tamsin), so in Chapter 1 it is only a spar; it can be
@@ -259,7 +259,7 @@ tr.quest(:EL_SCARECROW, {
 
 tr.quest(:EL_MASTER_OF_NOTHING, {
   :trial => :ELOWEN, :title => "Master of Nothing", :giver => "the Dockmaster", :map => 107,
-  :where => "the Dockmaster's House", :rank => 1, :points => 2, :rec_level => 6, :chapter => 1,
+  :where => "the Dockmaster's House", :rank => 1, :points => 2, :rec_level => 7, :chapter => 1,
   :unlock => "switch(103)", :board => true, :tags => [:kindness, :event_mon],
   :summary => "The Dockmaster wants to close the Dovetail's ledger properly. Something is still aboard.",
   # Revision 16: Wattrel is Flying (an answer to Tamsin) and Electric (to Marisol), so the bird stays with the ship;
@@ -304,7 +304,7 @@ tr.quest(:EL_MASTER_OF_NOTHING, {
 
 tr.quest(:EL_LAST_PLANK, {
   :trial => :ELOWEN, :title => "The Last Plank", :giver => "the lantern rope (Brother Teasel's hand)", :map => 100,
-  :where => "the empty ferry berth", :rank => 1, :points => 2, :rec_level => 26, :chapter => 2,
+  :where => "the empty ferry berth", :rank => 1, :points => 2, :rec_level => 39, :chapter => 2,
   :unlock => "badges >= 12", :board => true, :tags => [:kindness, :event_mon],
   :summary => "Every morning a Timburr carries a plank down to the empty berth and nails it in. Every night the tide takes it. Teasel's note: \"Help it finish.\"",
   :steps => { :ask => "Find the Timburr at the empty ferry berth at dawn.",
@@ -386,7 +386,7 @@ tr.quest(:EL_TIDE_POOL_FEUD, {
 
 tr.quest(:EL_LANTERNS, {
   :trial => :ELOWEN, :title => "The Borrowed Lanterns", :giver => "Sister Hollin", :map => 140,
-  :where => "the Saltmere Lantern House", :rank => 1, :points => 3, :rec_level => 12, :chapter => 2,
+  :where => "the Saltmere Lantern House", :rank => 1, :points => 3, :rec_level => 19, :chapter => 2,
   :unlock => "switch(103) or (switch(195) and var(150) >= 3)", :board => true, :tags => [:search, :event_mon, :comedy, :kindness],
   :summary => "The theatre district keeps 'borrowing' the Lantern House's lanterns as props. Five are missing before the Night of Floating.",
   :steps => { :search => "Find the five borrowed lanterns around Saltmere.",
@@ -474,7 +474,7 @@ tr.quest(:EL_LANTERNS, {
 
 tr.quest(:EL_PAINT_LOFT, {
   :trial => :ELOWEN, :title => "A Hole in the Sky", :giver => "Marguerite Fane", :map => 145,
-  :where => "the Lantern Theatre paint loft", :rank => 1, :points => 1, :rec_level => 13, :chapter => 2,
+  :where => "the Lantern Theatre paint loft", :rank => 1, :points => 1, :rec_level => 21, :chapter => 2,
   :unlock => "badges >= 1", :board => true, :tags => [:gift, :event_mon, :comedy],
   :summary => "A Drifblim went straight through the theatre's painted sky in the middle of the second act. The scene-painter needs a new backdrop, and a second opinion.",
   :steps => { :ask => "Help Marguerite Fane and her Smeargle choose the colours for the new backdrop." },
@@ -551,7 +551,7 @@ end
 
 tr.quest(:EL_SOUND_OF_SALTMERE, {
   :trial => :ELOWEN, :title => "The Sound of Saltmere", :giver => "Sister Hollin", :map => 140,
-  :where => "the Saltmere Lantern House", :rank => 1, :points => 3, :rec_level => 14, :chapter => 2,
+  :where => "the Saltmere Lantern House", :rank => 1, :points => 3, :rec_level => 23, :chapter => 2,
   :unlock => "badges >= 12", :requires => [:EL_LANTERNS], :board => true, :tags => [:puzzle, :spiritual, :event_mon],
   :summary => "A koan: find the sound Saltmere makes when nobody is performing.",
   :steps => { :ask => "Find three true silences in Saltmere. Stand still in each and listen.",
@@ -587,7 +587,7 @@ tr.quest(:EL_SOUND_OF_SALTMERE, {
 
 tr.quest(:EL_GLASS_FOAL, {
   :trial => :ELOWEN, :title => "The Orchard Sings", :giver => "Brother Teasel", :map => 100,
-  :where => "the Ferrow's Landing wayshrine", :rank => 1, :points => 3, :rec_level => 15, :chapter => 2,
+  :where => "the Ferrow's Landing wayshrine", :rank => 1, :points => 3, :rec_level => 25, :chapter => 2,
   :unlock => "badges >= 1 && (switch(105) or switch(195))", :board => true, :tags => [:spiritual, :chase, :event_mon, :bleed],
   :summary => "Since your badge, folk on the orchard lane hear chiming at night, like hooves on glass.",
   :steps => { :ask => "Go into the Glassed Orchard and follow the chiming.",
@@ -640,7 +640,7 @@ tr.quest(:EL_GLASS_FOAL, {
 #===============================================================================
 tr.quest(:EL_THREE_KNOTS, {
   :trial => :ELOWEN, :title => "Three Loyal, Three Knots", :giver => "Mother Aldreth", :map => 120,
-  :where => "the Briarwick Lantern House", :rank => 1, :points => 3, :rec_level => 16, :chapter => 3,
+  :where => "the Briarwick Lantern House", :rank => 1, :points => 3, :rec_level => 26, :chapter => 3,
   :unlock => "badges >= 1", :board => true, :tags => [:pilgrimage, :puzzle, :spiritual, :lore],
   :summary => "A pilgrimage: re-tie the silk knots at the three wayshrines of the Loyal Three, and answer what each shrine asks.",
   :steps => { :ask => "Tie a silk knot at the river shrine at the Dyers' Ford, the shrine in Gossamer Wood, and the Loyal Three shrine in Briarwick.",
@@ -699,7 +699,7 @@ tr.quest(:EL_THREE_KNOTS, {
 
 tr.quest(:EL_HORN_AND_PINCER, {
   :trial => :ELOWEN, :title => "The Horn and the Pincer", :giver => "the lantern rope (no one signed it)", :map => 524,
-  :where => "the sap tree on the old trail, Gossamer Wood", :rank => 1, :points => 2, :rec_level => 19, :chapter => 3,
+  :where => "the sap tree on the old trail, Gossamer Wood", :rank => 1, :points => 2, :rec_level => 30, :chapter => 3,
   :unlock => "badges >= 2", :board => true, :tags => [:rival_duel, :event_mon],
   :summary => "Two great Bug Pokémon are fighting over the sap tree on the old trail. The trail has been blocked for a week.",
   # Revision 16: a strong Pokemon earned by exploration after Tamsin's badge (Reborn's Aventurine Woods duel).
@@ -736,7 +736,7 @@ tr.quest(:EL_HORN_AND_PINCER, {
 
 tr.quest(:EL_SILKTHIEF, {
   :trial => :ELOWEN, :title => "The Silkthief", :giver => "Hett", :map => 123,
-  :where => "the Weavers' Guildhall", :rank => 2, :points => 3, :rec_level => 20, :chapter => 3,
+  :where => "the Weavers' Guildhall", :rank => 2, :points => 3, :rec_level => 31, :chapter => 3,
   :unlock => "badges >= 2", :board => true, :tags => [:boss, :event_mon, :mystery],
   :summary => "Somebody is stealing finished silk straight off the drying racks at night. Hett has a theory, and it has eight legs.",
   :steps => { :ask => "Find out where Briarwick's silk is going. Hett thinks the Deepwood.",

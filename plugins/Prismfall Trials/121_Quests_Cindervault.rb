@@ -25,7 +25,7 @@ tr::SPEAKERS.merge!({
 #===============================================================================
 tr.quest(:AS_ADEQUATE_SWORDS, {
   :trial => :ASHKAAR, :title => "Adequate Swords", :giver => "the owner of ADEQUATE SWORDS", :map => 240,
-  :where => "Cindervault market, the Forge Terraces", :rank => 1, :points => 2, :rec_level => 38, :chapter => 8,
+  :where => "Cindervault market, the Forge Terraces", :rank => 1, :points => 2, :rec_level => 51, :chapter => 8,
   :unlock => "badges >= 6", :board => true, :tags => [:comedy, :battle, :honesty],
   :summary => "A rival shop has opened across the lane: EXCELLENT SWORDS. The owner of ADEQUATE SWORDS suspects a lie. Lying is a crime.",
   :steps => { :test => "Test the blades at EXCELLENT SWORDS, across the lane.",
@@ -105,7 +105,7 @@ tr.quest(:AS_ADEQUATE_SWORDS, {
 noitems = { :script => proc { |_ctx| setBattleRule("noBagItems") } }
 tr.quest(:AS_SEVEN_BOUTS, {
   :trial => :ASHKAAR, :title => "Seven Bouts", :giver => "Legate Varra Kosk", :map => 240, :where => "the Crucible, Cindervault",
-  :rank => 1, :points => 4, :rec_level => 38, :chapter => 8, :unlock => "badges >= 6", :board => true, :tags => [:arena, :gauntlet],
+  :rank => 1, :points => 4, :rec_level => 51, :chapter => 8, :unlock => "badges >= 6", :board => true, :tags => [:arena, :gauntlet],
   :summary => "The Crucible's entry rite: seven legion fighters, back to back, on the caldera floor. No items. No healing. No complaining.",
   :steps => { :bouts => "Win seven bouts in a row on the Crucible floor (no healing, no bag).",
               :brand => "Receive your brand from the Legate." },
@@ -283,7 +283,7 @@ tr.quest(:AS_TRIAL_OF_TRUTH, {
 # the Ashkaar way, by sparring it three times on the roost floor (it grows each time; the third spar it is a Vibrava).
 tr.quest(:AS_AFRAID_OF_HEIGHTS, {
   :trial => :ASHKAAR, :title => "Afraid of Heights", :giver => "Recruit Tamm", :map => 248, :where => "the Dragon Roosts, Pyre Keep",
-  :rank => 2, :points => 3, :rec_level => 40, :chapter => 8, :unlock => "badges >= 8", :board => true,
+  :rank => 2, :points => 3, :rec_level => 53, :chapter => 8, :unlock => "badges >= 8", :board => true,
   :tags => [:comedy, :training, :event_mon],
   :summary => "A dragon-rider recruit is afraid of heights and has been assigned a Trapinch 'until he's ready'. He has been not-ready for two years.",
   :steps => { :train => "Spar with Tamm's Trapinch on the roost floor until it's ready (three spars).",

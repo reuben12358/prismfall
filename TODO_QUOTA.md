@@ -18,15 +18,20 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
 ## Claude
 
 - [ ] **The walkthrough** (Reuben, 2026-12-25: "a bigjra style walkthrough for my game so far with everything in detail"). His Claude Doc, written a chapter at a time from the built game
-  (`tools/walkthrough/facts.rb`; real-engine walk transcripts with `RB_BLIND=1`). Done: how to read it, Chapters 1 to 4 (all of Act I). What it turns up gets fixed if it's mine (REVIEW 46) and listed for him at the doc's end.
+  (`tools/walkthrough/facts.rb`; real-engine walk transcripts with `RB_BLIND=1`). Done: how to read it, Chapters 1 to 5. What it turns up gets fixed if it's mine (REVIEW 46) and listed for him at the doc's end.
+- [x] **`run_ruin_patrols` failed once in a full run** (2026-12-24). Not the game: the test's patrol is drawn from the player's id, which a new game makes at random, so the fight was
+  a different pair every run, and it wanted six counted hits where a Flame Orb or recoil can finish a foe (five to eight over 14 ids). The id is pinned and the count is "at least four".
+- [x] **Quests' "Rec. Lv." on the board was on the old level curve** (Reuben, 2026-12-25: "start working on the fixes!"). Every board level sat two or three under the cap of before the
+  reboot. 147 lines in 15 quest files moved along the old-to-new curve (15->25, 19->30, 23->35 ... 85->90), so each keeps its place under its cap; the 51 written since were left. Six early
+  quests that only open at eight or twelve badges (Sawk, Bracken Comes In, The Note Under the Glass, The Sound of Saltmere, Customer Support, The Last Plank) show their place's level, not
+  the badge's. No quest carries a fight level of its own (they go through trainers.txt, the boss registry or the event-Pokemon floor).
 - [x] **`run_ruin_patrols` failed once in a full run** (2026-12-24). Not the game: the test's patrol is drawn from the player's id, which a new game makes at random, so the fight was
   a different pair every run, and it wanted six counted hits where a Flame Orb or recoil can finish a foe (five to eight over 14 ids). The id is pinned and the count is "at least four".
 - [ ] **Quests' "Rec. Lv." on the board is still on the old curve in the early chapters** (found 2026-12-25). By the chapter each quest is filed under: Ch1 5-16 (cap 25), Ch2 10-90 (cap 30),
   Ch3 16-32 (35), Ch4 16-36 (40), Ch5 23-70 (44); from Ch6 on the top of each range sits two or three under the cap. The Frostwick quests filed under Chapter 4 still say 17 and 20. Each needs
   its own look (some are early on purpose, and any fight inside a quest has to be at the level the board says), so not a blanket shift.
-- [ ] **Scripted fights still under their own grass** (found 2026-12-24 by comparing every `WildBattle.start` with its map's table; Act I's are fixed). To look at one by one as the walkthrough reaches
-  them: 625 Unown 33 (grass 43+), 658 Lapras 36 (43+), 663 Sudowoodo 40 (50+), 664 Druddigon 40 (49+), 685 Sableye 44 (55+), 688 Timburr 42 (56+), 701 Sawsbuck 48 (58+), 708 Ogerpon 50 (60+),
-  824 Relicanth 72 (80+), 825 Klefki 72 (81+), 845 Pecharunt 77 fallback (82+), 901 Manaphy 84 and Latios 86 (92+).
+- [x] **Scripted fights still under their own grass** (2026-12-24/25). Act I's first, then the other ten (`LEVELS` in `story_zzz_new_story_lines.py`): each at the top of its map's grass
+  less one, the two quest fights at their quest's board level, the Ogre under the Bride Tree at 88. Latias, Latios, Manaphy and Pecharunt were only fallback numbers and are left.
 - [x] **What the old story left shut on a new save** (2026-12-24; REVIEW 45). Every room, quest, HM, rod and stone can be got to, or is in
   `tools/harness/new_story_reach_allowed.rb` with the reason; no line a new save reads is the old story's (`run_new_story_text.rb`). Both are in the full run.
 - [x] **Balance calls** (2026-12-24, Reuben: "everything related to the games balance is upto u to fix"). The Exp Surge Drill stays free and unlimited: the cap is what holds you back, and a hard

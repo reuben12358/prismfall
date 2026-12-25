@@ -190,7 +190,7 @@ events:
               - right
               - {opacity: 0}
               wait: true
-          - '\pf[TESSA,angry]Tessa: "Just Directorate scouts," huh? Don''t lie to my face, \PN. I saw Reid''s red scarf from the treeline.'
+          - '\pf[TESSA,angry]Tessa: "Just Directorate scouts," huh? Don''t lie to my face, \PN. I saw Reid''s orange jacket from the treeline.'
           - '\pf[TESSA,sad]Tessa: You saved the Fist Plate—I''ll grant you that. And you let the thief slip away because he''s your friend.'
           - '\pf[TESSA,serious]Tessa: We''ll still move north to Verdance. Just don''t think I''m forgetting what you hid from me tonight.'
         - - {script: 'pf_choose(:ch8_reids_bridge, :let_cross)'}
@@ -334,7 +334,7 @@ events:
               - right
               - {opacity: 0}
               wait: true
-          - '\pf[TESSA,angry]Tessa: "Just Directorate scouts," huh? Don''t lie to my face, \PN. I saw Reid''s red scarf from the treeline.'
+          - '\pf[TESSA,angry]Tessa: "Just Directorate scouts," huh? Don''t lie to my face, \PN. I saw Reid''s orange jacket from the treeline.'
           - '\pf[TESSA,sad]Tessa: You saved the Fist Plate—I''ll grant you that. And you let the thief slip away because he''s your friend.'
           - '\pf[TESSA,serious]Tessa: We''ll still move north to Verdance. Just don''t think I''m forgetting what you hid from me tonight.'
         - - {script: 'pf_choose(:ch8_reids_bridge, :let_cross)'}
@@ -520,7 +520,7 @@ events:
               - right
               - {opacity: 0}
               wait: true
-          - '\pf[TESSA,angry]Tessa: "Just Directorate scouts," huh? Don''t lie to my face, \PN. I saw Reid''s red scarf from the treeline.'
+          - '\pf[TESSA,angry]Tessa: "Just Directorate scouts," huh? Don''t lie to my face, \PN. I saw Reid''s orange jacket from the treeline.'
           - '\pf[TESSA,sad]Tessa: You saved the Fist Plate—I''ll grant you that. And you let the thief slip away because he''s your friend.'
           - '\pf[TESSA,serious]Tessa: We''ll still move north to Verdance. Just don''t think I''m forgetting what you hid from me tonight.'
         - - {script: 'pf_choose(:ch8_reids_bridge, :let_cross)'}
@@ -666,7 +666,7 @@ events:
               - right
               - {opacity: 0}
               wait: true
-          - '\pf[TESSA,angry]Tessa: "Just Directorate scouts," huh? Don''t lie to my face, \PN. I saw Reid''s red scarf from the treeline.'
+          - '\pf[TESSA,angry]Tessa: "Just Directorate scouts," huh? Don''t lie to my face, \PN. I saw Reid''s orange jacket from the treeline.'
           - '\pf[TESSA,sad]Tessa: You saved the Fist Plate—I''ll grant you that. And you let the thief slip away because he''s your friend.'
           - '\pf[TESSA,serious]Tessa: We''ll still move north to Verdance. Just don''t think I''m forgetting what you hid from me tonight.'
         - - {script: 'pf_choose(:ch8_reids_bridge, :let_cross)'}
@@ -812,7 +812,7 @@ events:
               - right
               - {opacity: 0}
               wait: true
-          - '\pf[TESSA,angry]Tessa: "Just Directorate scouts," huh? Don''t lie to my face, \PN. I saw Reid''s red scarf from the treeline.'
+          - '\pf[TESSA,angry]Tessa: "Just Directorate scouts," huh? Don''t lie to my face, \PN. I saw Reid''s orange jacket from the treeline.'
           - '\pf[TESSA,sad]Tessa: You saved the Fist Plate—I''ll grant you that. And you let the thief slip away because he''s your friend.'
           - '\pf[TESSA,serious]Tessa: We''ll still move north to Verdance. Just don''t think I''m forgetting what you hid from me tonight.'
         - - {script: 'pf_choose(:ch8_reids_bridge, :let_cross)'}
@@ -958,7 +958,7 @@ events:
               - right
               - {opacity: 0}
               wait: true
-          - '\pf[TESSA,angry]Tessa: "Just Directorate scouts," huh? Don''t lie to my face, \PN. I saw Reid''s red scarf from the treeline.'
+          - '\pf[TESSA,angry]Tessa: "Just Directorate scouts," huh? Don''t lie to my face, \PN. I saw Reid''s orange jacket from the treeline.'
           - '\pf[TESSA,sad]Tessa: You saved the Fist Plate—I''ll grant you that. And you let the thief slip away because he''s your friend.'
           - '\pf[TESSA,serious]Tessa: We''ll still move north to Verdance. Just don''t think I''m forgetting what you hid from me tonight.'
         - - {script: 'pf_choose(:ch8_reids_bridge, :let_cross)'}
@@ -1104,7 +1104,7 @@ events:
               - right
               - {opacity: 0}
               wait: true
-          - '\pf[TESSA,angry]Tessa: "Just Directorate scouts," huh? Don''t lie to my face, \PN. I saw Reid''s red scarf from the treeline.'
+          - '\pf[TESSA,angry]Tessa: "Just Directorate scouts," huh? Don''t lie to my face, \PN. I saw Reid''s orange jacket from the treeline.'
           - '\pf[TESSA,sad]Tessa: You saved the Fist Plate—I''ll grant you that. And you let the thief slip away because he''s your friend.'
           - '\pf[TESSA,serious]Tessa: We''ll still move north to Verdance. Just don''t think I''m forgetting what you hid from me tonight.'
         - - {script: 'pf_choose(:ch8_reids_bridge, :let_cross)'}

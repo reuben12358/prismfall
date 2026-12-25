@@ -177,7 +177,7 @@ ITEMS: Magnet (26,12); Ultra Ball (25,48); Hyper Potion (86,48); Super Repel (92
 HIDDEN: Star Piece (46,42); Rare Bone (104,44)
 GIVEN: Signal Box Points Lever: Nugget; Signal Box Points Lever: Cell Battery
 POKEMON: EW static CLAYDOL (10,21): battle Claydol Lv 37 (Ch5+) [EW_C05_STATIC_3]
-DOORS: Static Tunnels [604] (118,19); The Brass Dunes [600] (129,34); Lumen City - Concourse [180] (54,63)
+DOORS: Static Tunnels [604] (118,19); The Brass Dunes [600] (129,34); Lumen City - The Concourse [180] (54,63)
 
 ### 602 Candle Down
 WILD
@@ -354,7 +354,7 @@ WILD
 ITEMS: Odd Keystone (5,20); Light Clay (11,7); Rare Bone (22,7); Dusk Ball (27,20)
 HIDDEN: Star Piece (21,18)
 GIVEN: Unown Glyph-Swarm Altar: Telluric Seed x2; Unown Glyph-Swarm Altar: Spell Tag
-STATIC: Hallowed Stone (Spiritomb) (28,17): Spiritomb Lv 58; Unown Glyph-Swarm Altar (16,7): Unown Lv 33
+STATIC: Hallowed Stone (Spiritomb) (28,17): Spiritomb Lv 58; Unown Glyph-Swarm Altar (16,7): Unown Lv 45
 DOORS: Ossuary of Dunes [624] (16,28)
 
 

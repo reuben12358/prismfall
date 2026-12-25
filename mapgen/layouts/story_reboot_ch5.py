@@ -55,7 +55,7 @@ def sunbleach():
         *WALK(53, 5, 'up', first='x'), SE('Cries/WEAVILE'), MV(WEA_W, ['face_player', {'jump': [0, 0]}]), {'wait': 10},      # it sees you first; he takes his time
         TURN(ROM_W, 'face_player'),
         P('ROMAN', 'smug', "Took you long enough. Even the sand-crabs crossed the Brass Road faster than you."),
-        N('Roman', "Your red-scarf friend beat you to this ridge by twelve hours, by the way."),
+        N('Roman', "Your orange-jacket friend beat you to this ridge by twelve hours, by the way."),
         P('ROMAN', 'deadpan', "Marched into my six-on-six swinging like Lumen never happened. Didn't even take two of mine."),
         N('Roman', "Didn't heal, didn't speak—just bolted south toward the canyon road with smoke in his eyes."),
         CH(["Where did Reid go?", "Then stop talking and send them out."],

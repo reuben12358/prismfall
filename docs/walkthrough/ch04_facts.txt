@@ -48,13 +48,13 @@ OBJECTIVE: The Lock Road: Ebbmouth's towpath gate is open. Take the Lock Road ea
 
 == 582 Lumen West Gate (from 593 (109,39) to (2,11))
 
-== 180 Lumen City - Concourse (from 582 (8,12) to (5,56))
+== 180 Lumen City - The Concourse (from 582 (8,12) to (5,56))
   Rook's up at the Lumen Spire for the Exhibition preview! Circuit Gym's locked till he's back.
 OBJECTIVE: The Lumen Spire: Rook's Circuit Gym is shut while he's at the Exhibition preview. Find him up the Lumen Spire.
 
-== 185 Meridian Spire - Lobby (from 180 (85,11) to (12,15))
+== 185 Lumen Spire - Lobby (from 180 (85,11) to (12,15))
 
-== 186 Meridian Spire - Gala Hall (from 185 (12,5) to (13,17))
+== 186 Lumen Spire - Exhibition Hall (from 185 (12,5) to (13,17))
   Harlan: Lost the main corridor? Exhibition floor's one flight down.
   Harlan: ...Four badges on the clip, or working on the fourth?
   CHOICE ["Working on Lumen's Gym.", "What kind of Pokémon is that?"] -> picked "Working on Lumen's Gym."
@@ -63,15 +63,15 @@ OBJECTIVE: The Lumen Spire: Rook's Circuit Gym is shut while he's at the Exhibit
   Harlan: Win your badge cleanly, <you>. And keep your team rested tonight.
 OBJECTIVE: Gym 4: the Circuit Gym: Rook is back. Earn your fourth badge at the Circuit Gym, on the west side of the Concourse.
 
-== 185 Meridian Spire - Lobby (from 186 (13,19) to (12,6))
+== 185 Lumen Spire - Lobby (from 186 (13,19) to (12,6))
 
-== 180 Lumen City - Concourse (from 185 (12,16) to (85,12))
+== 180 Lumen City - The Concourse (from 185 (12,16) to (85,12))
 
 == 190 Circuit Gym - Switchroom (from 180 (14,21) to (10,13))
 
 == 191 Circuit Gym - Breadboard Hall (from 190 (10,5) to (13,23))
 
-== 192 Circuit Gym - Blackout Grid (from 191 (21,5) to (6,26))
+== 192 Circuit Gym - Live Wire Hall (from 191 (21,5) to (6,26))
   A drone-shaped gap in the wire. Dock Rotom here?
   CHOICE ["Yes", "No"] -> picked "Yes"
   Rotom slots into the gap. The wire hums and the gate's latch clacks open.
@@ -102,13 +102,13 @@ OBJECTIVE: Lights out: Something's wrong out on the Concourse. Go and see.
   Rook: Bonus perk on TM70: hold it with my Arclight Badge and the Lumen Lamplighters' Chandelure lights dark caves the second you walk in. Zero move slots burned!
   Rook: Charge Beam: builds spark while you stay on the offensive. Flash, so you can see in the places I can't. And that badge means Pokémon up to level forty-four'll heed 
 
-== 192 Circuit Gym - Blackout Grid (from 193 (10,19) to (21,6))
+== 192 Circuit Gym - Live Wire Hall (from 193 (10,19) to (21,6))
 
 == 191 Circuit Gym - Breadboard Hall (from 192 (6,27) to (20,6))
 
 == 190 Circuit Gym - Switchroom (from 191 (13,24) to (10,6))
 
-== 180 Lumen City - Concourse (from 190 (10,14) to (14,22))
+== 180 Lumen City - The Concourse (from 190 (10,14) to (14,22))
   Mina: Reid! The lights—something's shaking under the street!
   Rook: Everybody off the tram tracks! Someone just tripped the deep-vault breakers under the Spire!
   Tessa: ...The Lumen Exhibition pull.
@@ -126,7 +126,7 @@ OBJECTIVE: Lights out: Something's wrong out on the Concourse. Go and see.
 OBJECTIVE: Plate Vault 952: Take the Lumen Spire's service lift down to Plate Vault 952, with Rook.
   Rook: <you>! Reid went through the vault hatch alone! Get down here NOW!
 
-== 952 952_meridian_plate_vault (from 180 (85,13) to (12,17))
+== 952 Lumen Spire - Plate Vault (from 180 (85,13) to (12,17))
   Reid: ...No. Come on, Stoutland—get up—one more hit—
   Ilana: Six. Clean sweep. Put your partner away before it actually gets hurt, boy.
   Reid: Don't—you don't just walk out with—
@@ -139,7 +139,7 @@ OBJECTIVE: Plate Vault 952: Take the Lumen Spire's service lift down to Plate Va
   Ilana: Well played, Warden. It doesn't change the outcome.
   Rook: ...Gone. Straight up the service shaft!
 
-== 182 Lumen City Pokémon Center (from 952 (12,17) to (12,15))
+== 182 Lumen Pokémon Center (from 952 (12,17) to (12,15))
 OBJECTIVE: The morning after: Step out of the Lumen Pokémon Center. Someone's been waiting by the steps.
   Reid: ...Hey, <you>.
   Reid: Nurse Joy said they're fine. Not even bruised. Just... didn't stand a chance.
@@ -149,7 +149,7 @@ OBJECTIVE: The morning after: Step out of the Lumen Pokémon Center. Someone's b
   Reid: Mina's staying on with our aunt, down in the south wards. I'll see her settled. Then... catch up on the Brass Road, I guess.
   Reid: Go ahead outside. Someone's been waiting by the steps.
 
-== 180 Lumen City - Concourse (from 182 (12,17) to (25,45))
+== 180 Lumen City - The Concourse (from 182 (12,17) to (25,45))
   Roman: Four rookies and a Gym Leader, and two thieves still walked out with what they came for.
   Roman: Don't look at me like that. I'm not blaming you for being weak—you're four badges in.
   Roman: I'm blaming whoever told your friend inside that enthusiasm beats preparation.
@@ -263,14 +263,14 @@ ITEMS: Super Potion (10,52); Magnet (85,14); Paralyze Heal (65,55)
 DOORS: Lumen West Gate [582] (109,39)
 
 ### 582 Lumen West Gate
-DOORS: Lumen City - Concourse [180] (8,12); The Arc-Lamp Mile [593] (1,11)
+DOORS: Lumen City - The Concourse [180] (8,12); The Arc-Lamp Mile [593] (1,11)
 
-### 180 Lumen City - Concourse
+### 180 Lumen City - The Concourse
 ITEMS: X Speed (94,61)
 POKEMON: RB Cheer Captain (50,31): gift Plusle Lv 32 (Ch4+) [RB_CHEER_PLUSLE]
   RB Cheer Captain (50,31): gift Minun Lv 32 (Ch4+) [RB_CHEER_MINUN]
   RB Espurr (74,20): battle Espurr Lv 34 (Ch4+) [RB_CONCOURSE_ESPURR]
-DOORS: Meridian Spire - Lobby [185] (85,12); Lumen Apartment [189] (32,6); Circuit Gym - Switchroom [190] (14,22); Lumen City Pokémon Center [182] (25,45); Lumen Arcade Dept. Store 1F [183] (40,45); Glide Cycle Shop [187] (53,45); Lumen West Gate [582] (5,56); Lumen Fossil Lab [188] (25,56); 952_meridian_plate_vault [952] (85,13); The Meridian Mainline [612] (0,32); Lumen City - Spire District [195] (91,13)
+DOORS: Lumen Spire - Lobby [185] (85,12); Lumen Apartment [189] (32,6); Circuit Gym - Switchroom [190] (14,22); Lumen Pokémon Center [182] (25,45); Lumen Arcade 1F [183] (40,45); Glide Cycles [187] (53,45); Lumen West Gate [582] (5,56); Lumen Fossil Lab [188] (25,56); Lumen Spire - Plate Vault [952] (85,13); The Meridian Mainline [612] (0,32); Lumen City - Spire District [195] (91,13)
 QUEST (48,36) Quest: Product Recall: "Product Recall" [ZE_ROTOM_RECALL] ch5, badges >= 3, rank 2 | Five display appliances have walked off the shop floor. They were not supposed to be able to walk. | Round up the five possessed appliances on both floors. > The last one is hiding in the staff kitchen, pretending to be a kettle. | reward: Exp. Candy M x2, Rotom Catalog +3 ZENITH
 QUEST (47,35) Quest: Tape & Lens: "Tape & Lens" [CB_ROOK_TAMSIN_1] ch5, badges >= 3, rank 2 | Help Tamsin mend Rook's torn holo-jacket hem before the Lumen Gala while she roasts his camera persona. | Fetch insulated silk thread for Tamsin and Rook in Lumen Plaza. | reward: Magnet +2 ZENITH
 QUEST (49,35) Quest: Static Fetch: "Static Fetch" [PD_DEX_YAMPER_SPARK] ch5, badges >= 3, rank 2 | Play fetch along Lowlight's alley steps with Dex and his energetic Yamper. | Toss a rubber circuit-ball for Dex's Yamper. | reward: Cell Battery x2, Oran Berry x5 +2 ZENITH
@@ -278,25 +278,25 @@ QUEST (30,29) Fizzbolt machine: "The Machine Wants Compliments" [ZE_FIZZBOLT] ch
 QUEST (73,37) Cadence (Concourse): "Off the Beat" [ZE_OCTAVE_OFF_BEAT] ch5, badges >= 3 | CALL FOR PROPOSALS #0031: NOISE COMPLIANCE, LOWLIGHT BLOCK 9. A STREET DRUMMER'S JOLTEON BLACKS OUT THE BLOCK. BOUNTY: $800. | Find the drummer on the Lowlight steps. > Cadence's Jolteon syncs to her drumming, and the Lattice syncs to it. Shift the three Lattice junction boxes on Block 9 off her beat. > The block stayed lit. Cadence wants to play it out properly. | reward: $800, Cell Battery x2, (fault: $800) +3 ZENITH
 (9 more page(s) open in later chapters)
 
-### 185 Meridian Spire - Lobby
-DOORS: Lumen City - Concourse [180] (12,16); Meridian Spire - Gala Hall [186] (12,5); Meridian Spire - Executive Gallery [198] (14,5)
+### 185 Lumen Spire - Lobby
+DOORS: Lumen City - The Concourse [180] (12,16); Lumen Spire - Exhibition Hall [186] (12,5); Meridian Spire - Executive Gallery [198] (14,5)
 QUEST (15,10) Helpdesk Rotom: "Customer Support" [ZE_CUSTOMER_SUPPORT] ch5, badges >= 12 | Walk a form through the Spire's three lobby desks. The form is to cancel the form. | Get Form 0 (Cancellation of Form 0) stamped at Records, Approvals and Compliance. > Every desk has stamped it. Take Form 0 back to the helpdesk. | reward: Porygon Lv 24 +3 ZENITH
 
-### 186 Meridian Spire - Gala Hall
-DOORS: Meridian Spire - Lobby [185] (13,19)
+### 186 Lumen Spire - Exhibition Hall
+DOORS: Lumen Spire - Lobby [185] (13,19)
 
 ### 190 Circuit Gym - Switchroom
 TRAINERS
   (16,12) Trainer(3): Engineer Volta {HC}: Magnemite 35, Pawmi 35
-DOORS: Lumen City - Concourse [180] (10,14); Circuit Gym - Breadboard Hall [191] (10,5)
+DOORS: Lumen City - The Concourse [180] (10,14); Circuit Gym - Breadboard Hall [191] (10,5)
 
 ### 191 Circuit Gym - Breadboard Hall
 TRAINERS
   (8,13) Trainer(3): Super Nerd Ohm {HC}: Voltorb 35, Tadbulb 36
   (19,18) Trainer(3): Scientist Faraday {HC}: Elekid 36, Blitzle 36
-DOORS: Circuit Gym - Blackout Grid [192] (21,5); Circuit Gym - Switchroom [190] (13,24)
+DOORS: Circuit Gym - Live Wire Hall [192] (21,5); Circuit Gym - Switchroom [190] (13,24)
 
-### 192 Circuit Gym - Blackout Grid
+### 192 Circuit Gym - Live Wire Hall
 TRAINERS
   (4,20) Trainer(3): Engineer Kirch {HC}: Chinchou 36, Flaaffy 36, Joltik 38
   (23,22) Trainer(3): Rocker Amp {HC}: Toxel 36, Pichu 36, Electrike 38
@@ -307,25 +307,25 @@ DOORS: Circuit Gym - Core [193] (20,5); Circuit Gym - Breadboard Hall [191] (6,2
 TRAINERS
   (10,7) RB Rook: Holo-Idol Rook {HC}: Kilowattrel 39 [@Focus Sash; Volt Absorb; Electroweb/Air Slash/Tailwind/Volt Switch] | Luxray 38 [@Shuca Berry; Intimidate; Wild Charge/Crunch/Ice Fang/Volt Switch] | Heliolisk 39 [@Synthetic Seed; Dry Skin; Thunderbolt/Hyper Voice/Grass Knot/Eerie Impulse] | Toxtricity 40 [@Throat Spray; Punk Rock; Discharge/Sludge Bomb/Hyper Voice/Eerie Impulse] | Pawmot 39 [@Air Balloon; Volt Absorb; Thunder Punch/Close Combat/Ice Punch/Fake Out] | Rotom (Wash Rotom) 40 [@Rindo Berry; Levitate; Thunderbolt/Hydro Pump/Hex/Will-O-Wisp]
 GIVEN: RB Rook: TM57; RB Rook: TM70
-DOORS: Circuit Gym - Blackout Grid [192] (10,19)
+DOORS: Circuit Gym - Live Wire Hall [192] (10,19)
 
-### 952 952_meridian_plate_vault
+### 952 Lumen Spire - Plate Vault
 TRAINERS
   (2,18) RB Plate Vault: Fixer Ilana (v1) {HC}: Togetic 41 [Dazzling Gleam/Air Cutter/Heat Wave/Nasty Plot] | Milotic 42 [Surf/Muddy Water/Ice Beam/Recover] | Gabite 42 [Earthquake/Dragon Claw/Iron Tail/Swords Dance] | Gardevoir 43 [@Sitrus Berry; Psychic/Dazzling Gleam/Hyper Voice/Calm Mind]
   (2,18) RB Plate Vault: Fixer Vex (v2) {HC}: Liepard 39 [Foul Play/Throat Chop/Iron Tail/Thunder Wave] | Krokorok 39 [Earthquake/Foul Play/Stone Edge/Protect] | Ariados 40 [X-Scissor/Poison Jab/Foul Play/Swords Dance] | Skuntank 41 [@Black Sludge; Foul Play/Poison Jab/Iron Tail/Toxic]
-DOORS: 951_meridian_service_lifts [951] (12,18); Lumen City Pokémon Center [182] (2,18); Lumen City - Concourse [180] (2,18)
+DOORS: Meridian Spire - Service Lifts [951] (12,18); Lumen Pokémon Center [182] (2,18); Lumen City - The Concourse [180] (2,18)
 
-### 182 Lumen City Pokémon Center
-DOORS: Lumen City - Concourse [180] (11,17)
+### 182 Lumen Pokémon Center
+DOORS: Lumen City - The Concourse [180] (11,17)
 
 ## SEEN AGAIN: 160 Ebbmouth
 
 ## OFF THE ROAD (this chapter's other maps)
-### 181 Lumen City - Lowlight
+### 181 Lumen City - The Lowlight
 HIDDEN: Cell Battery (55,38)
 PUZZLE BOXES: c04_dia_2
 
-### 183 Lumen Arcade Dept. Store 1F
+### 183 Lumen Arcade 1F
 GIVEN: RB Arcade Floor Manager: Light Clay
 SHOPS: Mart: Poké Ball, Great Ball, Ultra Ball, Potion, Super Potion, Hyper Potion, Max Potion, Full Restore, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Full Heal, Escape Rope, Repel, Super Repel, Max Repel
   Mart: Poké Ball, Great Ball, Ultra Ball, Potion, Super Potion, Hyper Potion, Max Potion, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Full Heal, Escape Rope, Repel, Super Repel, Max Repel
@@ -333,41 +333,41 @@ SHOPS: Mart: Poké Ball, Great Ball, Ultra Ball, Potion, Super Potion, Hyper Pot
   Mart: Poké Ball, Great Ball, Potion, Super Potion, Hyper Potion, Revive, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Escape Rope, Repel, Super Repel
   Mart: Poké Ball, Great Ball, Potion, Super Potion, Antidote, Paralyze Heal, Awakening, Burn Heal, Ice Heal, Escape Rope, Repel
   Mart: Poké Ball, Potion
-DOORS: Lumen City - Concourse [180] (4,8); Lumen Arcade Dept. Store 2F [184] (17,6)
+DOORS: Lumen City - The Concourse [180] (4,8); Lumen Arcade Dept. Store 2F [184] (17,6)
 
 ### 184 Lumen Arcade Dept. Store 2F
 SHOPS: TM & Evo Clerk: TM17, TM73, TM10, Thunder Stone, Fire Stone, Water Stone, Leaf Stone, Linking Cord
   Vitamin Clerk: HP Up, Protein, Iron, Calcium, Zinc, Carbos, Power Weight, Power Bracer, Power Belt, Power Lens, Power Band, Power Anklet
-DOORS: Lumen Arcade Dept. Store 1F [183] (19,2)
+DOORS: Lumen Arcade 1F [183] (19,2)
 
-### 187 Glide Cycle Shop
+### 187 Glide Cycles
 GIVEN: Shopkeeper: Bicycle
-DOORS: Lumen City - Concourse [180] (6,9)
+DOORS: Lumen City - The Concourse [180] (6,9)
 
 ### 188 Lumen Fossil Lab
-DOORS: Lumen City - Concourse [180] (6,9)
+DOORS: Lumen City - The Concourse [180] (6,9)
 
 ### 189 Lumen Apartment
-DOORS: Lumen City - Concourse [180] (6,9)
+DOORS: Lumen City - The Concourse [180] (6,9)
 
 ### 194 Lumen City - Council Ward
 ITEMS: Full Heal (43,35)
 POKEMON: EW Council Messenger (19,22): gift Blitzle Lv 32 (Ch4+) [EW_C04_GIFT_1]
-DOORS: Zenith Council Hall - Council Chamber [197] (24,8); Lumen City - Concourse [180] (22,39)
+DOORS: Zenith Council Hall - Council Chamber [197] (24,8); Lumen City - The Concourse [180] (22,39)
 
 ### 195 Lumen City - Spire District
 ITEMS: X Speed (4,44)
-DOORS: Meridian Spire - Lobby [185] (22,12); Lumen City - Concourse [180] (0,33)
+DOORS: Lumen Spire - Lobby [185] (22,12); Lumen City - The Concourse [180] (0,33)
 
 ### 196 Lumen City - Skyport Terrace
 ITEMS: Hyper Potion (4,29)
-DOORS: Skyport Customs [959] (20,6); Lumen City - Concourse [180] (18,35)
+DOORS: Skyport Customs [959] (20,6); Lumen City - The Concourse [180] (18,35)
 
 ### 197 Zenith Council Hall - Council Chamber
 DOORS: Lumen City - Council Ward [194] (15,22)
 
 ### 198 Meridian Spire - Executive Gallery
-DOORS: Meridian Spire - Lobby [185] (15,18); Meridian Spire - Dark Stone Core [199] (28,2)
+DOORS: Lumen Spire - Lobby [185] (15,18); Meridian Spire - Dark Stone Core [199] (28,2)
 
 ### 199 Meridian Spire - Dark Stone Core
 DOORS: Meridian Spire - Executive Gallery [198] (12,24)
@@ -424,7 +424,7 @@ DOORS: Brassfall [590] (8,10)
 
 ### 940 Lumen Spire - Service Shafts
 GIVEN: X6 Vault Lockbox (Eviolite): Eviolite
-DOORS: Meridian Spire - Lobby [185] (10,24)
+DOORS: Lumen Spire - Lobby [185] (10,24)
 
 ### 587 Icefall Locks Burrow
 WILD

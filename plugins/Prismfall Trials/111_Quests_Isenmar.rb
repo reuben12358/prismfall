@@ -20,7 +20,7 @@ tr::SPEAKERS.merge!({
 tr.quest(:IS_TWO_HEARTHS, {
   :trial => :ISENMAR, :title => "Two Hearths, One Pot", :giver => "Brenna and Sigvald", :map => 573,
   :where => "the Two Hearths inn, Frostwick", :rank => 1, :points => 2, :joint => { :ELOWEN => 2 },
-  :rec_level => 16, :chapter => 4, :unlock => "badges >= 2 && var(102) >= 4", :board => true, :tags => [:delivery, :comedy, :borderland],
+  :rec_level => 26, :chapter => 4, :unlock => "badges >= 2 && var(102) >= 4", :board => true, :tags => [:delivery, :comedy, :borderland],
   :summary => "The Two Hearths has two fireplaces, two cooks and one cooking contest that has lasted nineteen years. Both cooks want you to fetch their secret ingredient.",
   :steps => { :ask => "Brenna wants wild honey from the Rimewood hives. Sigvald wants smoked eel from Halvard's Smokehouse.",
               :cook => "You have the honey and the eel. Go back to the Two Hearths." },
@@ -84,7 +84,7 @@ tr.quest(:IS_TWO_HEARTHS, {
 
 tr.quest(:IS_OATH_PARCEL, {
   :trial => :ISENMAR, :title => "The Oathbound Parcel", :giver => "Ingrith", :map => 573,
-  :where => "the Half-Tally, Frostwick", :rank => 1, :points => 3, :rec_level => 17, :chapter => 4,
+  :where => "the Half-Tally, Frostwick", :rank => 1, :points => 3, :rec_level => 28, :chapter => 4,
   :unlock => "badges >= 2 && var(102) >= 4", :board => true, :tags => [:delivery, :event_mon, :comedy, :oath],
   :summary => "Carry a sealed oath-parcel from Frostwick to the Net Loft in Ebbmouth. In Isenmar a carried oath is not opened. Not ever.",
   :steps => { :carry => "Carry Ingrith's sealed parcel to Bersi Gullsong at the Ebbmouth Net Loft. Do not open it.",
@@ -138,7 +138,7 @@ tr.quest(:IS_OATH_PARCEL, {
 
 tr.quest(:IS_SKALDS_SAGA, {
   :trial => :ISENMAR, :title => "A Deed for the Skald", :giver => "Bersi Gullsong", :map => 160,
-  :where => "the Ebbmouth Net Loft", :rank => 1, :points => 2, :rec_level => 19, :chapter => 4,
+  :where => "the Ebbmouth Net Loft", :rank => 1, :points => 2, :rec_level => 30, :chapter => 4,
   :unlock => "badges >= 2 && var(102) >= 4", :board => true, :tags => [:comedy, :battle, :contest],
   :summary => "The Ebb Guild feast is tonight and Bersi has no new saga. He needs a deed. Any deed. He'll handle the exaggerating.",
   :steps => { :ask => "Do something saga-worthy in Ebbmouth: beat Gorm the dock bully, or out-fish Old Gudrun (catch 3 Water-type Pokemon).",
@@ -208,7 +208,7 @@ tr.quest(:IS_SKALDS_SAGA, {
 
 tr.quest(:IS_EGG_THIEF, {
   :trial => :ISENMAR, :title => "The Egg Thief of Gullcry", :giver => "Old Asta", :map => 561,
-  :where => "the egg-gatherers' hut on the Gullcry Cliffs", :rank => 2, :points => 3, :rec_level => 24, :chapter => 4,
+  :where => "the egg-gatherers' hut on the Gullcry Cliffs", :rank => 2, :points => 3, :rec_level => 36, :chapter => 4,
   :unlock => "badges >= 3 && var(102) >= 4", :board => true, :tags => [:boss, :event_mon, :comedy],
   :summary => "Something is taking eggs off the Gullcry ledges. Old Asta wants it stopped. Then she wants it stopped harder.",
   :steps => { :ask => "Climb to the high egg ledges on the Gullcry Cliffs and find the egg thief.",
@@ -252,7 +252,7 @@ tr.quest(:IS_EGG_THIEF, {
 #--- Elowen board, posted at the Frostwick Half-Tally (borderland) ---------------
 tr.quest(:EL_REHEARSAL, {
   :trial => :ELOWEN, :title => "The Rehearsal", :giver => "Sister Maelon", :map => 573,
-  :where => "the Half-Tally, Frostwick", :rank => 2, :points => 3, :rec_level => 20, :chapter => 4,
+  :where => "the Half-Tally, Frostwick", :rank => 2, :points => 3, :rec_level => 31, :chapter => 4,
   :unlock => "badges >= 2 && var(102) >= 4", :board => true, :tags => [:spiritual, :mystery, :event_mon, :bleed],
   :summary => "Off the Frostflat Causeway, a stretch of road replays five seconds of a wagon crash, over and over. Something out there is practising a tragedy.",
   :steps => { :ask => "Go into The Rehearsal and watch the loop. Find out what doesn't belong.",

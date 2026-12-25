@@ -72,7 +72,7 @@ def cindervault():
     # Autorun when player steps out of Cindervault Gym 7 after earning Badge 7 (:rb_ch7_gym_won set by 053)
     cut_to_reid = [IF('pfm?(:rb_ch7_gym_won) && $game_variables[156] == 1 && !pf_interlude?', [
         P('BRANN', 'serious', "Hold it, \\PN—a miner just ran in off the Ashmarch gasping for air!"),
-        N('Brann', "Says a kid in a red scarf marched straight into Daro's ambush alone, shouting he didn't need backup!"),
+        N('Brann', "Says a kid in an orange jacket marched straight into Daro's ambush alone, shouting he didn't need backup!"),
     ] + BLACK + [
         S('pfm_card(:PF_RB_REID_CARD, "SIDE STORY — THE ASHMARCH", "REID")'),
         S('pf_interlude_start(7)'),
@@ -140,7 +140,7 @@ def ashmarch():
 
     ambush = [IF('pf_interlude?(7) && $game_variables[156] == 1', [
         *WALK(58, 35, 'left', first='y'), SE('Player bump'), *[TURN(n, 'face_player', wait=False) for n in CREW], MV(DARO_A, [{'jump': [0, 0]}, 'turn_right']),
-        P('DARO', 'smug', "Well, look who wandered off the leash! Didn't you fold in Lumen, red-scarf?"),
+        P('DARO', 'smug', "Well, look who wandered off the leash! Didn't you fold in Lumen, orange jacket?"),
         N('Daro', "Heard some grey-coat kid flattened you on Sunbleach Flats too. Looking for a third beating?"),
         P('REID', 'angry', "Keep my name out of your mouth and send 'em out!"),
         IF('setBattleRule("field", :VOLCANIC); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)', [], []),

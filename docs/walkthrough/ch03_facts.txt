@@ -55,7 +55,7 @@ OBJECTIVE: Ebbmouth: The ridge is clear. Go north through the Rimewood and the G
 
 == 561 Gullcry Cliffs (from 562 (15,-1) to (13,129))
 
-== 564 Gullcry Caves 1F (from 561 (6,76) to (7,38))
+== 564 Gullcry Caves (from 561 (6,76) to (7,38))
   BATTLE wild BERGMITE
   The sea comes in over the bar! The surge picks you up and drops you, soaked, on the rocks.
   BATTLE wild SNOM
@@ -257,13 +257,13 @@ HIDDEN: Never-Melt Ice (38,6); Pearl (48,116); Ice Heal (34,84)
 GIVEN: Cramorant: Big Pearl; RB Cliff Watcher: Heavy-Duty Boots
 POKEMON: RB Cliff Watcher (38,48): gift Wattrel Lv 26 [RB_GULLCRY_WATTREL]; EW static NOCTOWL (48,4): battle Noctowl Lv 27 (Ch3+) [EW_C03_STATIC_2]
 STATIC: RB Cliff Watcher (38,48): boss the nest-bully Kilowattrel Kilowattrel Lv 32, 1 bar(s) [Electro Ball/Spark/Dual Wingbeat/Roost]
-DOORS: Gullcry Caves 1F [564] (6,49)
+DOORS: Gullcry Caves [564] (6,49)
 QUEST (13,84) ER Gullcry Rescuer (Ch3+): "Cliff Rescue" [ER_C03_8] ch3, badges >= 2 | Bring the rescuer 4 Great Balls. | Bring the rescuer 4 Great Balls. | reward: $600, Exp. Candy S x3 +1 ISENMAR
 QUEST (15,9) Parcel rattle: "The Oathbound Parcel" [IS_OATH_PARCEL] ch4, badges >= 2 && var(102) >= 4 | Carry a sealed oath-parcel from Frostwick to the Net Loft in Ebbmouth. In Isenmar a carried oath is not opened. Not ever. | Carry Ingrith's sealed parcel to Bersi Gullsong at the Ebbmouth Net Loft. Do not open it. > Deliver the parcel (or what's left of it) to Bersi in Ebbmouth. | reward: $500 +3 ISENMAR
 QUEST (36,107) Old Asta: "The Egg Thief of Gullcry" [IS_EGG_THIEF] ch4, badges >= 3 && var(102) >= 4, rank 2 | Something is taking eggs off the Gullcry ledges. Old Asta wants it stopped. Then she wants it stopped harder. | Climb to the high egg ledges on the Gullcry Cliffs and find the egg thief. > Tell Old Asta what was really happening to her eggs. | reward: $1000, (let_go: Exp. Candy M) +3 ISENMAR
 (2 more page(s) open in later chapters)
 
-### 564 Gullcry Caves 1F
+### 564 Gullcry Caves
 WILD
   Cave: Spheal 28-32 (12%), Cubchoo 28-32 (11%), Snom 28-32 (11%), Bergmite 28-32 (10%), Delibird 28-32 (10%), Eiscue 28-32 (10%), Krabby 28-32 (10%), Seel 28-32 (10%), Clobbopus 28-32 (8%), Corsola 28-32 (8%)
   Water: Buizel 34 (40%), Seel 34 (30%), Spheal 34 (20%), Sealeo 34 (10%)
@@ -302,7 +302,7 @@ POKEMON: EW Pearl Diver (57,16): gift Clamperl Lv 27 (Ch3+) [EW_C03_GIFT_1]
   EW Ebbmouth Child (23,51): gift Psyduck Lv 1 (Ch3+) [EW_C03_EGG_1]
 STATIC: RB Wharf Mechanic (51,46): Lanturn 33 + Electrode 33 (double)
 SHOPS: RB Specialty Clerk: Net Ball, Dive Ball, Lure Ball, Water Stone
-DOORS: Reyes House [164] (6,8); Net-mender's House [165] (14,8); Ebbmouth Pokémon Center [161] (7,20); Ebbmouth Mart [162] (14,21); Anglers' Guild [163] (9,35); Tidelock Gym - Lock Hall [170] (46,13);  [168] (52,26); The Reedholms [580] (59,35); Saltmere - Harbour & Breakwater [146] (53,36)
+DOORS: Reyes House [164] (6,8); Net-mender's House [165] (14,8); Ebbmouth Pokémon Center [161] (7,20); Ebbmouth Mart [162] (14,21); Anglers' Guild [163] (9,35); Tidelock Gym - Lock Hall [170] (46,13); The Net Loft [168] (52,26); The Reedholms [580] (59,35); Saltmere - Harbour & Breakwater [146] (53,36)
 QUEST (28,29) Quest: The Bandage Tin: "The Bandage Tin" [CB_WENLOW_DOCKS] ch4, badges >= 2, rank 2 | Help 17-year-old dock-medic Wenlow treat injured Pelipper after the Ebb river stalls. | Help Wenlow tend the dock Pelipper using his dented brass bandage tin. | reward: Hyper Potion x3, Full Heal x2 +2 ISENMAR
 QUEST (30,29) Quest: The Stalled Pod: "The Stalled Pod" [PD_WAILMER_TIDE] ch4, badges >= 2, rank 2 | Guide a stranded playful Wailmer pod back past the stalled Ebbmouth sluice. | Signal the Wailmer pod through the open channel. | reward: Lure Ball x3, Wailmer Lv 32 +2 ISENMAR
 QUEST (21,29) Gorm: "A Deed for the Skald" [IS_SKALDS_SAGA] ch4, badges >= 2 && var(102) >= 4 | The Ebb Guild feast is tonight and Bersi has no new saga. He needs a deed. Any deed. He'll handle the exaggerating. | Do something saga-worthy in Ebbmouth: beat Gorm the dock bully, or out-fish Old Gudrun (catch 3 Water-type Pokemon). > Go back to the Net Loft for the feast. | reward: Mystic Water, (tall_tale: Potion) +2 ISENMAR
@@ -342,7 +342,7 @@ DOORS: Tidelock Gym - Basins (High Water) [173] (10,18); Ebbmouth [160] (10,18)
 
 
 ## OFF THE ROAD (this chapter's other maps)
-### 132 Loomhouse Gym - Canopy Lofts
+### 132 Loomhouse Upper Lofts - Canopy Lofts
 TRAINERS
   (13,21) Trainer(2): Bug Catcher Hamish {HC}: Spidops 31, Spinarak 31
   (20,15) Trainer(2): Pokémon Ranger Ash {HC}: Dottler 31, Beautifly 32
@@ -351,23 +351,23 @@ DOORS: Loomhouse Gym - The Canopy [131] (2,24); Loomhouse Upper Lofts - Granny's
 
 ### 134 Loomhouse Upper Lofts - Granny's Knot
 GIVEN: Granny's chest: Telluric Seed x2; Granny's chest: Silk Scarf
-DOORS: Loomhouse Gym - Canopy Lofts [132] (9,12)
+DOORS: Loomhouse Upper Lofts - Canopy Lofts [132] (9,12)
 
-### 151 Pell Playhouse - Revolving Stage
+### 151 Pell Playhouse Backstage - The Old Revolve
 TRAINERS
   (2,8) Trainer(2): Juggler Pierrot {HC}: Aipom 31, Spinda 31
   (2,11) Trainer(2): Lady Odette {HC}: Buneary 31, Furfrou 32
   (21,8) Trainer(2): Gentleman Reginald {HC}: Herdier 31, Furfrou 31
 GIVEN: Upstage door: Magical Seed x2; Upstage door: PP Up
-DOORS: Pell Playhouse - Fly Loft [152] (2,4); Pell Playhouse - The Grand Stage [154] (12,2)
+DOORS: Pell Playhouse Backstage - Fly Loft [152] (2,4); Pell Playhouse - Auditorium [154] (12,2)
 
-### 152 Pell Playhouse - Fly Loft
+### 152 Pell Playhouse Backstage - Fly Loft
 ITEMS: Super Potion (8,4)
-DOORS: Pell Playhouse - Revolving Stage [151] (2,4); Pell Playhouse - Dressing Rooms [153] (14,4)
+DOORS: Pell Playhouse Backstage - The Old Revolve [151] (2,4); Pell Playhouse Backstage - The Trap Room [153] (14,4)
 
-### 153 Pell Playhouse - Dressing Rooms
+### 153 Pell Playhouse Backstage - The Trap Room
 GIVEN: Prop chest: Magical Seed x2; Prop chest: PP Up
-DOORS: Pell Playhouse - Fly Loft [152] (9,12)
+DOORS: Pell Playhouse Backstage - Fly Loft [152] (9,12)
 
 ### 161 Ebbmouth Pokémon Center
 DOORS: Ebbmouth [160] (9,15)
@@ -488,7 +488,7 @@ WILD
 ITEMS: TM55 (3,26); Shell Bell (28,26); Floe Pearl (16,16); Heart Scale (4,15)
 HIDDEN: Pearl (24,26)
 POKEMON: EW static WUGTRIO (3,22): battle Wugtrio Lv 27 (Ch3+) [EW_C03_STATIC_5]
-DOORS: Gullcry Caves 1F [564] (16,1)
+DOORS: Gullcry Caves [564] (16,1)
 
 ### 568 The Rehearsal
 WILD

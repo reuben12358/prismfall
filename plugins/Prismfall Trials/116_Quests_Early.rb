@@ -92,7 +92,7 @@ tr.quest(:EL_STOWAWAYS, {
 #===============================================================================
 tr.quest(:EL_SAND_CROWN, {
   :trial => :ELOWEN, :title => "The Crown in the Sand", :giver => "the sand-sculptor", :map => 528,
-  :where => "the sand Crown on Marram Down", :rank => 1, :points => 3, :rec_level => 18, :chapter => 2,
+  :where => "the sand Crown on Marram Down", :rank => 1, :points => 3, :rec_level => 29, :chapter => 2,
   :unlock => "badges >= 1", :board => true, :tags => [:boss, :event_mon, :spiritual, :comedy],
   :summary => "Someone walks out from Saltmere and kicks down the sand Crown on Marram Down every night. Every morning it's back, taller. The sculptor didn't rebuild it.",
   :steps => { :ask => "Watch the sand Crown on Marram Down after dark.",
@@ -159,7 +159,7 @@ tr.quest(:EL_SAND_CROWN, {
 #===============================================================================
 tr.quest(:EL_MATRIARCH_HUM, {
   :trial => :ELOWEN, :title => "The Note Under the Glass", :giver => "Mother Aldreth", :map => 126,
-  :where => "the Briarwick Lantern House", :rank => 1, :points => 3, :rec_level => 23, :chapter => 3,
+  :where => "the Briarwick Lantern House", :rank => 1, :points => 3, :rec_level => 35, :chapter => 3,
   :unlock => "switch(107) && badges >= 8", :board => true, :tags => [:spiritual, :event_mon, :revisit],
   :summary => "Since the Glass Matriarch fell, Mother Aldreth's lantern-loom hums at night. One note, from the direction of Cocoonfall Hollow.",
   :steps => { :ask => "Find what is humming in Cocoonfall Hollow.",
@@ -206,7 +206,7 @@ tr.quest(:EL_MATRIARCH_HUM, {
 
 tr.quest(:EL_SHELLY, {
   :trial => :ELOWEN, :title => "Someone Apologising to Bugs", :giver => "Mother Aldreth", :map => 120,
-  :where => "the Briarwick Lantern House", :rank => 2, :points => 3, :rec_level => 21, :chapter => 3,
+  :where => "the Briarwick Lantern House", :rank => 2, :points => 3, :rec_level => 32, :chapter => 3,
   :unlock => "badges >= 2", :board => true, :tags => [:cameo, :battle],
   :summary => "A stranger with pink hair is lost in the Gossamer Deepwood, apologising to the Bug Pokemon. The spirits of the wood are uneasy.",
   :steps => { :ask => "Find the lost stranger in the Gossamer Deepwood, past the Cut tree, and help her home." },
@@ -230,7 +230,7 @@ tr.quest(:EL_SHELLY, {
 #===============================================================================
 tr.quest(:EL_DROVERS_BELL, {
   :trial => :ELOWEN, :title => "Bracken Comes In", :giver => "the old drover", :map => 579,
-  :where => "the Wolfsrime, by the cold kiln", :rank => 1, :points => 2, :joint => { :ISENMAR => 1 }, :rec_level => 21,
+  :where => "the Wolfsrime, by the cold kiln", :rank => 1, :points => 2, :joint => { :ISENMAR => 1 }, :rec_level => 32,
   :chapter => 4, :unlock => "badges >= 8 && var(102) >= 4", :board => false, :tags => [:spiritual, :event_mon],
   :summary => "Every autumn the old drover's da rang the bell on the Wolfsrime to call his dog in off the fell. The last autumn, Bracken never came. Something still answers the bell.",
   :steps => { :ask => "Ring the drover's bell up the Wolfsrime and follow whatever answers it.",
@@ -276,7 +276,7 @@ tr.quest(:EL_DROVERS_BELL, {
 #===============================================================================
 tr.quest(:IS_EBB_HOLLOW, {
   :trial => :ISENMAR, :title => "The Names in Holmsby", :giver => "the fisher at the Veil", :map => 580,
-  :where => "the Bleed Veil on the Reedholms' south bank", :rank => 1, :points => 3, :rec_level => 25, :chapter => 5,
+  :where => "the Bleed Veil on the Reedholms' south bank", :rank => 1, :points => 3, :rec_level => 38, :chapter => 5,
   :unlock => "badges >= 3", :board => true, :tags => [:bleed, :event_mon, :saga],
   :summary => "In AF 296 the Ebb lifted itself off its bed over Holmsby and never put itself down. Everyone walked out under it. Their names are still cut on the village's boundary stones, under the Bleed, and the Tally has never counted them.",
   :steps => { :ask => "Walk into Ebb Hollow and read the names off Holmsby's boundary stones.",
@@ -325,7 +325,7 @@ tr.quest(:IS_EBB_HOLLOW, {
 
 tr.quest(:ZE_FIZZBOLT, {
   :trial => :ZENITH, :title => "The Machine Wants Compliments", :giver => "a Fizzbolt vending machine", :map => 180,
-  :where => "Lumen City Concourse", :rank => 1, :points => 2, :rec_level => 24, :chapter => 5,
+  :where => "Lumen City Concourse", :rank => 1, :points => 2, :rec_level => 36, :chapter => 5,
   :unlock => "badges >= 3", :board => true, :tags => [:comedy],
   :summary => "A Lumen vending machine has gained sentience from the free current and only sells Fizzbolt to people who compliment it.",
   :steps => { :ask => "Pay the Fizzbolt machine five different compliments. It knows when you've said one before." },
@@ -379,7 +379,7 @@ tr.quest(:ZE_FIZZBOLT, {
 
 tr.quest(:ZE_CUSTOMER_SUPPORT, {
   :trial => :ZENITH, :title => "Customer Support", :giver => "Helpdesk Rotom", :map => 185,
-  :where => "Meridian Spire lobby, Lumen City", :rank => 1, :points => 3, :rec_level => 24, :chapter => 5,
+  :where => "Meridian Spire lobby, Lumen City", :rank => 1, :points => 3, :rec_level => 36, :chapter => 5,
   :unlock => "badges >= 12", :board => true, :tags => [:comedy, :bureaucracy, :event_mon],
   :summary => "Walk a form through the Spire's three lobby desks. The form is to cancel the form.",
   :steps => { :ask => "Get Form 0 (Cancellation of Form 0) stamped at Records, Approvals and Compliance.",

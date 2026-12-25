@@ -95,7 +95,7 @@ events:
         \ circle.\"))\nelse\n  pbMessage(_INTL(\"Scores of Unown orbit the sunlit sandstone altar, humming in tight harmonic rings!\"))\n  if pbConfirmMessage(_INTL(\"\
         Step forward and read the living sentence aloud? (Optional Vault Guardian battle!)\"))\n    pbSEPlay(\"Mining reveal\", 95, 90)\n    pfm_shake(2, 10, 12)\n\
         \    pbMessage(_INTL(\"The hovering glyphs lock into a blinding formation — the Vault's ancient Unown guardian descends!\"))\n    setBattleRule(\"field\"\
-        , :CAVE)\n    setBattleRule(\"cannotRun\")\n    setBattleRule(\"outcomeVar\", 1)\n    $game_variables[1] = 0\n    if WildBattle.start(:UNOWN, 33) && [1, 4].include?($game_variables[1])\n\
+        , :CAVE)\n    setBattleRule(\"cannotRun\")\n    setBattleRule(\"outcomeVar\", 1)\n    $game_variables[1] = 0\n    if WildBattle.start(:UNOWN, 45) && [1, 4].include?($game_variables[1])\n\
         \      $game_switches[555] = true\n      pfm_set(:unown_report, true) rescue nil\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"The swarm parts\
         \ reverently! You transcribe their complete Unown Report and claim the relics beneath the altar.\"))\n      pbReceiveItem(:TELLURICSEED, 2)\n      pbReceiveItem(:SPELLTAG,\
         \ 1)\n    else\n      pbMessage(_INTL(\"The hovering Unown scatter back into the shaft of light, leaving the altar sealed until a challenger overcomes them.\"\

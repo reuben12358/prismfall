@@ -265,7 +265,7 @@ events:
           route: [face_player]
           wait: true
       - '\pf[ROMAN,smug]Roman: Took you long enough. Even the sand-crabs crossed the Brass Road faster than you.'
-      - 'Roman: Your red-scarf friend beat you to this ridge by twelve hours, by the way.'
+      - 'Roman: Your orange-jacket friend beat you to this ridge by twelve hours, by the way.'
       - '\pf[ROMAN,deadpan]Roman: Marched into my six-on-six swinging like Lumen never happened. Didn''t even take two of mine.'
       - 'Roman: Didn''t heal, didn''t speak—just bolted south toward the canyon road with smoke in his eyes.'
       - choices: ['Where did Reid go?', Then stop talking and send them out.]
@@ -385,7 +385,7 @@ events:
           route: [face_player]
           wait: true
       - '\pf[ROMAN,smug]Roman: Took you long enough. Even the sand-crabs crossed the Brass Road faster than you.'
-      - 'Roman: Your red-scarf friend beat you to this ridge by twelve hours, by the way.'
+      - 'Roman: Your orange-jacket friend beat you to this ridge by twelve hours, by the way.'
       - '\pf[ROMAN,deadpan]Roman: Marched into my six-on-six swinging like Lumen never happened. Didn''t even take two of mine.'
       - 'Roman: Didn''t heal, didn''t speak—just bolted south toward the canyon road with smoke in his eyes.'
       - choices: ['Where did Reid go?', Then stop talking and send them out.]
@@ -485,7 +485,7 @@ events:
           route: [face_player]
           wait: true
       - '\pf[ROMAN,smug]Roman: Took you long enough. Even the sand-crabs crossed the Brass Road faster than you.'
-      - 'Roman: Your red-scarf friend beat you to this ridge by twelve hours, by the way.'
+      - 'Roman: Your orange-jacket friend beat you to this ridge by twelve hours, by the way.'
       - '\pf[ROMAN,deadpan]Roman: Marched into my six-on-six swinging like Lumen never happened. Didn''t even take two of mine.'
       - 'Roman: Didn''t heal, didn''t speak—just bolted south toward the canyon road with smoke in his eyes.'
       - choices: ['Where did Reid go?', Then stop talking and send them out.]
@@ -585,7 +585,7 @@ events:
           route: [face_player]
           wait: true
       - '\pf[ROMAN,smug]Roman: Took you long enough. Even the sand-crabs crossed the Brass Road faster than you.'
-      - 'Roman: Your red-scarf friend beat you to this ridge by twelve hours, by the way.'
+      - 'Roman: Your orange-jacket friend beat you to this ridge by twelve hours, by the way.'
       - '\pf[ROMAN,deadpan]Roman: Marched into my six-on-six swinging like Lumen never happened. Didn''t even take two of mine.'
       - 'Roman: Didn''t heal, didn''t speak—just bolted south toward the canyon road with smoke in his eyes.'
       - choices: ['Where did Reid go?', Then stop talking and send them out.]
@@ -685,7 +685,7 @@ events:
           route: [face_player]
           wait: true
       - '\pf[ROMAN,smug]Roman: Took you long enough. Even the sand-crabs crossed the Brass Road faster than you.'
-      - 'Roman: Your red-scarf friend beat you to this ridge by twelve hours, by the way.'
+      - 'Roman: Your orange-jacket friend beat you to this ridge by twelve hours, by the way.'
       - '\pf[ROMAN,deadpan]Roman: Marched into my six-on-six swinging like Lumen never happened. Didn''t even take two of mine.'
       - 'Roman: Didn''t heal, didn''t speak—just bolted south toward the canyon road with smoke in his eyes.'
       - choices: ['Where did Reid go?', Then stop talking and send them out.]
@@ -785,7 +785,7 @@ events:
           route: [face_player]
           wait: true
       - '\pf[ROMAN,smug]Roman: Took you long enough. Even the sand-crabs crossed the Brass Road faster than you.'
-      - 'Roman: Your red-scarf friend beat you to this ridge by twelve hours, by the way.'
+      - 'Roman: Your orange-jacket friend beat you to this ridge by twelve hours, by the way.'
       - '\pf[ROMAN,deadpan]Roman: Marched into my six-on-six swinging like Lumen never happened. Didn''t even take two of mine.'
       - 'Roman: Didn''t heal, didn''t speak—just bolted south toward the canyon road with smoke in his eyes.'
       - choices: ['Where did Reid go?', Then stop talking and send them out.]

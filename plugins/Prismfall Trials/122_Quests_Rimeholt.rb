@@ -43,7 +43,7 @@ end
 #===============================================================================
 tr.quest(:IS_ELEVEN_YEARS, {
   :trial => :ISENMAR, :title => "Eleven Years at One Hole", :giver => "Old Torstein", :map => 300,
-  :where => "the ice-fishing flats, Rimeholt", :rank => 1, :points => 2, :rec_level => 47, :chapter => 11,
+  :where => "the ice-fishing flats, Rimeholt", :rank => 1, :points => 2, :rec_level => 59, :chapter => 11,
   :unlock => "badges >= 9 && (var(132) >= 7 or (switch(195) and var(102) >= 11))", :board => true, :tags => [:comedy, :fishing, :event_mon],
   :summary => "Old Torstein has fished one ice-hole for eleven years waiting for a single bite. He has not noticed he is sitting on an Avalugg.",
   :steps => { :catch => "Fish Old Torstein's hole with the Super Rod." },
@@ -92,7 +92,7 @@ tr.quest(:IS_ELEVEN_YEARS, {
 #===============================================================================
 tr.quest(:IS_HARPOON_RITE, {
   :trial => :ISENMAR, :title => "The Harpoon Rite", :giver => "Old Halla Brinesdottir", :map => 306,
-  :where => "the Great Tally, Rimeholt", :rank => 3, :points => 4, :rec_level => 50, :chapter => 11,
+  :where => "the Great Tally, Rimeholt", :rank => 3, :points => 4, :rec_level => 62, :chapter => 11,
   :unlock => "badges >= 9 && (var(132) >= 7 or (switch(195) and var(102) >= 11))", :board => true, :tags => [:boss, :event_mon, :endurance],
   :summary => "Every Harpooner earns the rank by facing the Old Bull on the ice. The Old Bull is a Cetitan. It has never once been harpooned.",
   :steps => { :ask => "Walk out onto Lake Rime at dusk and face the Old Bull at the ice-hole by Tower Two.",

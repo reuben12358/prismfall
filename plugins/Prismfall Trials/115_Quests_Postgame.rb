@@ -32,7 +32,7 @@ end
 #--- T1-1 ------------------------------------------------------------------------------------------
 tr.quest(:PG_MELOETTA, {
   :trial => :POSTGAME, :title => "Crownhaven Encore", :giver => "Dorian Pell", :map => 154, :where => "the Pell Playhouse stage door (Saltmere)",
-  :points => 3, :rec_level => 85, :chapter => 22, :unlock => pg_open, :tags => [:legend, :boss],
+  :points => 3, :rec_level => 90, :chapter => 22, :unlock => pg_open, :tags => [:legend, :boss],
   :summary => "A gold playbill, in Dorian's hand: \"She held back in Act One so you could shine, darling. Opening Night is hers.\"",
   :steps => { :playbill => "Take the gold playbill to Dorian.", :encore => "The Crownhaven Opera Hall: the Encore.",
               :bow => "Take a bow with Dorian." },
@@ -60,7 +60,7 @@ tr.quest(:PG_MELOETTA, {
 #--- T1-2 ------------------------------------------------------------------------------------------
 tr.quest(:PG_OGERPON, {
   :trial => :POSTGAME, :title => "The Masks of Gloamwood", :giver => "Juno", :map => 708, :where => "the Bride Tree (the Bride Grove)",
-  :points => 3, :rec_level => 88, :chapter => 22, :unlock => pg_open, :tags => [:legend, :boss],
+  :points => 3, :rec_level => 92, :chapter => 22, :unlock => pg_open, :tags => [:legend, :boss],
   :summary => "Juno, at the Bride Tree: three shapes at the border stones, and a small one that still watches the road.",
   :steps => { :ask => "Meet Juno at the Bride Tree.", :stones => "Lay the Loyal Three to rest at Elowen's three border stones.",
               :ogre => "The Bride Tree: the little ogre and its four masks.", :home => "Tell Juno." },
@@ -98,7 +98,7 @@ tr.quest(:PG_OGERPON, {
 #--- T1-3 ------------------------------------------------------------------------------------------
 tr.quest(:PG_PECHARUNT, {
   :trial => :POSTGAME, :title => "The Bitter Mochi Seal", :giver => "Mother Gutter", :map => 423, :where => "the Moon Market (Underveil)",
-  :points => 3, :rec_level => 86, :chapter => 22, :unlock => pg_open, :tags => [:legend, :boss],
+  :points => 3, :rec_level => 91, :chapter => 22, :unlock => pg_open, :tags => [:legend, :boss],
   :summary => "A Sweetrot echo under the Moon Market. Wenlow's notes are the lead: his handwriting, all the way down the margin.",
   :steps => { :ask => "Ask at the Moon Market about the echo.", :tea => "Larch's kelp tea breaks the dormant shell. Ask Larch.",
               :seal => "The Lightless Deep: pour the tea. Seal it, or catch it.", :report => "Go back to the Moon Market." },
@@ -163,7 +163,7 @@ tr.quest(:PG_REGIS, {
 #--- T1-5 ------------------------------------------------------------------------------------------
 tr.quest(:PG_LAKES, {
   :trial => :POSTGAME, :title => "The Three Mirror Lakes", :giver => "Archseer Dask and Ilsa", :map => 346, :where => "the Speculum (Lucent)",
-  :points => 3, :rec_level => 84, :chapter => 22, :unlock => pg_open, :tags => [:legend, :boss],
+  :points => 3, :rec_level => 90, :chapter => 22, :unlock => pg_open, :tags => [:legend, :boss],
   :summary => "Three ripples on three lakes, with nothing under them. Dask and Ilsa heard them the same night.",
   :steps => { :ask => "Ask Dask and Ilsa at the Speculum.", :lakes => "Knowledge in Mirror Mere, Emotion in Lake Rime, Will in Lake Sallow.",
               :report => "Go back to the Speculum." },
@@ -189,7 +189,7 @@ tr.quest(:PG_LAKES, {
 #--- T1-6 ------------------------------------------------------------------------------------------
 tr.quest(:PG_TYPENULL, {
   :trial => :POSTGAME, :title => "Project NULL, Unmasked", :giver => "the sealed cradle", :map => 699, :where => "the Meridian Black Site",
-  :points => 4, :rec_level => 88, :chapter => 22, :unlock => pg_open, :tags => [:legend, :gift, :boss],
+  :points => 4, :rec_level => 92, :chapter => 22, :unlock => pg_open, :tags => [:legend, :gift, :boss],
   :summary => "The Black Site's cradle is still sealed, and still powered. Something in it has been waiting for somebody to come back.",
   :steps => { :ask => "Go to the Black Site door.", :raid => "Through the automated security to the cradle.",
               :null => "Open the cradle.", :genesect => "The archive: the first prototype is awake.", :out => "Leave the Black Site." },
@@ -246,7 +246,7 @@ tr.quest(:PG_KUBFU, {
 #--- T1-8 ------------------------------------------------------------------------------------------
 tr.quest(:PG_ROAMERS, {
   :trial => :POSTGAME, :title => "Roamers, Guardians and Encores", :giver => "the Wardens' pinned rumours", :map => 493, :where => "the Registry board",
-  :points => 4, :rec_level => 86, :chapter => 22, :unlock => pg_open, :tags => [:legend, :roaming],
+  :points => 4, :rec_level => 91, :chapter => 22, :unlock => pg_open, :tags => [:legend, :roaming],
   :summary => "Eighteen columns of rumours, one legend or mythical tied to each Warden's kingdom. Settle eight and Larch will call the column filled.",
   :steps => { :rumours => "Follow the Wardens' rumours (each legend's place is on its pin).", :report => "Tell Larch." },
   :reward => { :items => [[:MASTERBALL, 1]] },

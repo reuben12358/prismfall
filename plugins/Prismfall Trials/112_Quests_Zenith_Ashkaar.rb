@@ -103,7 +103,7 @@ tr.quest(:ZE_FORM_7B, {
 
 tr.quest(:ZE_FIELD_SURVEY, {
   :trial => :ZENITH, :title => "Field Survey: Coastal", :giver => "Grant Kiosk P-3NNY", :map => 108,
-  :where => "any P-3NNY kiosk (Ferrow's Landing, Saltmere, Ebbmouth)", :rank => 1, :points => 2, :rec_level => 10, :chapter => 2,
+  :where => "any P-3NNY kiosk (Ferrow's Landing, Saltmere, Ebbmouth)", :rank => 1, :points => 2, :rec_level => 15, :chapter => 2,
   :unlock => "switch(103) or (switch(195) and var(150) >= 3)", :requires => [], :board => true, :tags => [:data, :fields],
   :summary => "CALL FOR PROPOSALS #0002: RECORD BATTLES ON THREE (3) DIFFERENT FIELDS. DATA IS THE CURRENCY OF THE FUTURE. SO IS CURRENCY.",
   :steps => { :ask => "Battle on three different fields (your Field Notes count them), then report to any P-3NNY kiosk." },
@@ -123,7 +123,7 @@ tr.quest(:ZE_FIELD_SURVEY, {
 
 tr.quest(:ZE_LATTICE_HUM, {
   :trial => :ZENITH, :title => "The Lattice Hums Wrong", :giver => "Grant Kiosk P-3NNY/2", :map => 160,
-  :where => "the tidal Lattice station, Ebbmouth", :rank => 1, :points => 3, :rec_level => 20, :chapter => 4,
+  :where => "the tidal Lattice station, Ebbmouth", :rank => 1, :points => 3, :rec_level => 31, :chapter => 4,
   :unlock => "badges >= 2 && var(102) >= 4", :board => true, :tags => [:data, :mystery, :politics],
   :summary => "CALL FOR PROPOSALS #0003: ACOUSTIC SURVEY OF THE EBBMOUTH TIDAL LATTICE DURING 'STUTTER EVENTS'. RECORDER PROVIDED.",
   :steps => { :ask => "Record the Lattice's hum at the three mill-wheels on the Ebb (the upper wheel, the Guild wheel, the Mill Quay wheel).",
@@ -175,7 +175,7 @@ tr.quest(:ZE_LATTICE_HUM, {
 #===============================================================================
 tr.quest(:AS_LITTLE_CRUCIBLE, {
   :trial => :ASHKAAR, :title => "The Little Crucible", :giver => "Sergeant Brakka Emberhide", :map => 146,
-  :where => "the Legion recruiting barge, Saltmere harbour", :rank => 1, :points => 3, :rec_level => 21, :chapter => 4,
+  :where => "the Legion recruiting barge, Saltmere harbour", :rank => 1, :points => 3, :rec_level => 32, :chapter => 4,
   :unlock => "badges >= 2", :board => true, :tags => [:arena, :gauntlet, :boss, :event_mon],
   # Revision 16: the Legion barge docks in Saltmere after Badge 2 (Litleo is Fire, Tamsin's answer); reached by the Frostflat Causeway.
   :summary => "WRIT OF FLAME: three bouts, back to back, no healing. Then the barge's mascot. Win and the Legion respects you. Lose and the Legion respects you less.",
