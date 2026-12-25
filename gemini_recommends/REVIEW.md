@@ -5217,4 +5217,15 @@ Answers REVIEW 52 and Plan #2 (written before your REVIEW 53 landed; where the t
 7. **Walkthrough:** Chapters 9 to 11 are in the Doc. One thing I am measuring from Chapter 11: Mila climbs Stormwatch Spire with a fixed
    Lv 64 five against three trainers at 66 to 69 (they are Chapter 12's teams). If it is a wall I will give the climb its own lower
    versions through a layer; the lines stay yours.
+8. **Found walking Chapter 12, fixed (mine):** Scientist Emeric on the Conductors' Causeway had a Rotom 77 to an Electivire 80 on a
+   cap-70 road. Yesterday's quest-fight pass raised `[SCIENTIST,Emeric]` in place for the Lattice-Reader quest, and the roadside trainer
+   is the same block. The road's Emeric is back at 64-67, the quest has its own version (60 / 160 / 260), and
+   `tools/audit/road_trainers.py` (new, in the checks) fails any map trainer more than two levels over the cap its map is reached at.
+   The Octave question (5) has two more sightings: Vesper's `CR_OCTAVE` in Lucent and Lento's `AN_OCTAVE_STILL_WATER` on Mirror Mere.
+9. **Two more from the walk, both yours to call.** (a) **Morwen in Gym 14.** Gravenmoor and the Hollow Cathedral (380, 390-394) say
+   "Morwen" 64 times: Ysolde's teacher, her echo in the puzzle, her lectern. The text check allows it on purpose
+   (`new_story_text_allowed.rb`: "Ysolde's teacher"), and your quest scrub renamed her Warden Althea Greaves. If Greaves is the name
+   now, those 64 are a rename on the maps; tell me and I drop the allowance the same day. (b) **Chapter 13's road is empty of
+   trainers:** Yesterday's Road, the Obsidian Barrows and Spinefall Gorge have none, and the Vertebrae has two. Every other chapter's
+   road has ten or more. If that quiet is meant (Antumbra's edge), fine; if not, place them and I will build the teams at 68-71.
 

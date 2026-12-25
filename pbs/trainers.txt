@@ -24787,60 +24787,60 @@ Pokemon = LUCARIO,66
 #-------------------------------
 [SCIENTIST,Emeric]
 LoseText = The readings spiked when you arrived. I'm writing that down.
-Pokemon = ROTOM,77
+Pokemon = ROTOM,64
     Ability = LEVITATE
     Nature = TIMID
     IV = 8
-Pokemon = ZEBSTRIKA,78
+Pokemon = ZEBSTRIKA,65
     Ability = MOTORDRIVE
     Nature = JOLLY
     IV = 8
-Pokemon = AMPHAROS,79
+Pokemon = AMPHAROS,66
     Ability = STATIC
     Nature = MODEST
     IV = 8
-Pokemon = ELECTIVIRE,80
+Pokemon = ELECTIVIRE,67
     Ability = MOTORDRIVE
     Nature = JOLLY
     IV = 8
 #-------------------------------
 [SCIENTIST,Emeric,100]
 LoseText = The readings spiked when you arrived. I'm writing that down.
-Pokemon = ROTOM,78
+Pokemon = ROTOM,65
     Ability = LEVITATE
     Nature = TIMID
     IV = 20
-Pokemon = ZEBSTRIKA,79
+Pokemon = ZEBSTRIKA,66
     Ability = MOTORDRIVE
     Nature = JOLLY
     IV = 20
-Pokemon = AMPHAROS,80
+Pokemon = AMPHAROS,67
     Ability = STATIC
     Nature = MODEST
     IV = 20
-Pokemon = ELECTIVIRE,81
+Pokemon = ELECTIVIRE,68
     Ability = MOTORDRIVE
     Nature = JOLLY
     IV = 20
 #-------------------------------
 [SCIENTIST,Emeric,200]
 LoseText = The readings spiked when you arrived. I'm writing that down.
-Pokemon = ROTOM,76
+Pokemon = ROTOM,63
     Ability = LEVITATE
     Nature = TIMID
     IV = 0
     EV = 0
-Pokemon = ZEBSTRIKA,77
+Pokemon = ZEBSTRIKA,64
     Ability = MOTORDRIVE
     Nature = JOLLY
     IV = 0
     EV = 0
-Pokemon = AMPHAROS,78
+Pokemon = AMPHAROS,65
     Ability = STATIC
     Nature = MODEST
     IV = 0
     EV = 0
-Pokemon = ELECTIVIRE,79
+Pokemon = ELECTIVIRE,66
     Ability = MOTORDRIVE
     Nature = JOLLY
     IV = 0
@@ -60907,6 +60907,71 @@ Pokemon = GRENINJA,87
 # Quest versions of teams the story also uses (Claude, 2026-12-25): each quest fights its own, at its board level.
 #-------------------------------
 # AS_ASHES (Ashes Home, the canyon road): opens at 8 badges, cap 59, board level 56. Sergeant v6 is Duneholt's (Lv 40-42).
+#-------------------------------
+# The Lattice-Reader's quest fight (Trials 123a): Emeric at his board's level. v0 is the man on the Conductors' Causeway (Lv 64-67),
+# which the quest shared until 12-26: raising it in place put a Lv 80 trainer on a cap-70 road.
+#-------------------------------
+[SCIENTIST,Emeric,60]
+LoseText = The readings spiked when you arrived. I'm writing that down.
+Pokemon = ROTOM,77
+    Ability = LEVITATE
+    Nature = TIMID
+    IV = 8
+Pokemon = ZEBSTRIKA,78
+    Ability = MOTORDRIVE
+    Nature = JOLLY
+    IV = 8
+Pokemon = AMPHAROS,79
+    Ability = STATIC
+    Nature = MODEST
+    IV = 8
+Pokemon = ELECTIVIRE,80
+    Ability = MOTORDRIVE
+    Nature = JOLLY
+    IV = 8
+#-------------------------------
+[SCIENTIST,Emeric,160]
+LoseText = The readings spiked when you arrived. I'm writing that down.
+Pokemon = ROTOM,78
+    Ability = LEVITATE
+    Nature = TIMID
+    IV = 20
+Pokemon = ZEBSTRIKA,79
+    Ability = MOTORDRIVE
+    Nature = JOLLY
+    IV = 20
+Pokemon = AMPHAROS,80
+    Ability = STATIC
+    Nature = MODEST
+    IV = 20
+Pokemon = ELECTIVIRE,81
+    Ability = MOTORDRIVE
+    Nature = JOLLY
+    IV = 20
+#-------------------------------
+[SCIENTIST,Emeric,260]
+LoseText = The readings spiked when you arrived. I'm writing that down.
+Pokemon = ROTOM,76
+    Ability = LEVITATE
+    Nature = TIMID
+    IV = 0
+    EV = 0
+Pokemon = ZEBSTRIKA,77
+    Ability = MOTORDRIVE
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+Pokemon = AMPHAROS,78
+    Ability = STATIC
+    Nature = MODEST
+    IV = 0
+    EV = 0
+Pokemon = ELECTIVIRE,79
+    Ability = MOTORDRIVE
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+# Map 744 Stormwatch Spire 1F
 #-------------------------------
 # Ashes Home and the Egg Run (Trials 123b): the canyon deserter and the vent poacher (Gemini, REVIEW 53.3; teams Claude). Lose lines are stand-ins.
 #-------------------------------

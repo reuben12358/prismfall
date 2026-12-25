@@ -573,7 +573,7 @@ tr.quest(:ZE_LAUREATE, {
             :won => [
               { :heal => true },
               [:ODALYS_VENN, :neutral, "Round Two — Stress Test under live load!"],
-              { :trainer => [:SCIENTIST, "Emeric", 0], :field => :FACTORY,
+              { :trainer => [:SCIENTIST, "Emeric", 60], :field => :FACTORY,
                 :won => [
                   { :heal => true },
                   [:ODALYS_VENN, :shocked, "Final Round — the Directorate's champion entrant! Watch out — the surge is blowing the floor to Scrapyard!"],
