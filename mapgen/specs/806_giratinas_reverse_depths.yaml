@@ -208,7 +208,7 @@ events:
     trigger: action
     commands:
     - {script: "pbMessage(_INTL(\"\\\\pf[REFLECTION,neutral]Reflection: Look closely at your shadow here — in Giratina's Depths, your own strengths turn inside out.\"\
-        ))\nif pbConfirmMessage(_INTL(\"Challenge your Reflection on Inverse Field (Lv. 66)?\"))\n  setBattleRule(\"field\", :INVERSE)\n  setBattleRule(\"canLose\"\
+        ))\nif pbConfirmMessage(_INTL(\"Challenge your Reflection on Inverse Field (Lv. 77)?\"))\n  setBattleRule(\"field\", :INVERSE)\n  setBattleRule(\"canLose\"\
         )\n  TrainerBattle.start(:REFLECTION, \"???\")\nend"}
 - type: event
   name: Reverse Mirror Brazier

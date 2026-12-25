@@ -445,6 +445,7 @@ LEVELS = {
     708: {'Juno (Bride Tree)': [('WildBattle.start(:OGERPON, 50)', 'WildBattle.start(:OGERPON, 88)')]},
     824: {'Relicanth Old Gilder': [('WildBattle.start(:RELICANTH, 72)', 'WildBattle.start(:RELICANTH, 81)')]},                # 80-82
     825: {'Klefki Doorkeeper': [('WildBattle.start(:KLEFKI, 72)', 'WildBattle.start(:KLEFKI, 81)'), ('(Klefki Lv 72)', '(Klefki Lv 81)')]},                         # 81-82
+    806: {'Reverse Depths Reflection': [('Inverse Field (Lv. 66)?', 'Inverse Field (Lv. 77)?')]},              # the three Ditto are 77 (the old curve's 66 was left in the question)
     872: {'Hot-Spring Turtonator Ember': [('WildBattle.start(:TURTONATOR, 80)', 'WildBattle.start(:TURTONATOR, 87)'), ('(Lv. 80)', '(Lv. 87)')]},   # the roads either side are 85-88
 }
 # The Cinderhorn's summit had two Heatran after the credits: this altar's own (Lv 70, catchable, from the map's first
