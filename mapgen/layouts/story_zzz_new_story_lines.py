@@ -465,6 +465,12 @@ TRAINERS = {
     (425, ('MERIDIAN_DIRECTORATE', 'Tull')): {'trainer': ['MERIDIAN_DIRECTORATE', 'Tull', 83]},
     (425, ('MERIDIAN_DIRECTORATE', 'Grane')): {'trainer': ['MERIDIAN_DIRECTORATE', 'Grane', 83]},
 }
+# The Deliverer's calf (Aurelia's Drowned Spires, after 16 badges) was handed over by a bare pbAddPokemon at Lv 65, the old
+# curve's number: the one gift in the game that did not take the event floor (the last Warden's cap - 3). Found walking
+# Chapter 16, 2026-12-26. Its two keepers' teams are seven levels up in pbs/trainers.txt for the same reason.
+for _n in ('Amaria (Deliverer Cameo)', 'Titania (Deliverer Cameo)', 'Deliverer Lapras'):
+    SUB.setdefault(824, {}).setdefault(_n, []).append(
+        ('pbAddPokemon(:LAPRAS, 65)', 'pbAddPokemon(:LAPRAS, [65, Prismfall::EventMons.level_floor].max)'))
 for _m, _evs in LEVELS.items():
     for _name, _pairs in _evs.items(): SUB.setdefault(_m, {}).setdefault(_name, []).extend(_pairs)
 

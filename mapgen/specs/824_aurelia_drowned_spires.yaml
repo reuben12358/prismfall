@@ -194,8 +194,8 @@ events:
         ))\n    setBattleRule(\"field\", :WATER_SURFACE)\n    setBattleRule(\"canLose\")\n    if TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 1, :FESTIVAL_TITANIA,\
         \ \"Titania\", 1)\n      $game_switches[186] = true\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria: The water says\
         \ you won. Take Deliverer's calf with you — and this Assault Vest. Keep listening for what waits behind the Glass.\"))\n      pbReceiveItem(:ASSAULTVEST)\n\
-        \      pbReceiveItem(:MYSTICWATER)\n      pbAddPokemon(:LAPRAS, 65) if defined?(pbAddPokemon)\n    else\n      pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania:\
-        \ Sharp effort. Catch your breath and try us again whenever you're ready.\"))\n    end\n  end\nend"}
+        \      pbReceiveItem(:MYSTICWATER)\n      pbAddPokemon(:LAPRAS, [65, Prismfall::EventMons.level_floor].max) if defined?(pbAddPokemon)\n    else\n      pbMessage(_INTL(\"\
+        \\\\pf[TITANIA,neutral]Titania: Sharp effort. Catch your breath and try us again whenever you're ready.\"))\n    end\n  end\nend"}
   - if: {switch: 186}
     trigger: action
     through: true
@@ -215,8 +215,8 @@ events:
         ))\n    setBattleRule(\"field\", :WATER_SURFACE)\n    setBattleRule(\"canLose\")\n    if TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 1, :FESTIVAL_TITANIA,\
         \ \"Titania\", 1)\n      $game_switches[186] = true\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria: The water says\
         \ you won. Take Deliverer's calf with you — and this Assault Vest. Keep listening for what waits behind the Glass.\"))\n      pbReceiveItem(:ASSAULTVEST)\n\
-        \      pbReceiveItem(:MYSTICWATER)\n      pbAddPokemon(:LAPRAS, 65) if defined?(pbAddPokemon)\n    else\n      pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania:\
-        \ Sharp effort. Catch your breath and try us again whenever you're ready.\"))\n    end\n  end\nend"}
+        \      pbReceiveItem(:MYSTICWATER)\n      pbAddPokemon(:LAPRAS, [65, Prismfall::EventMons.level_floor].max) if defined?(pbAddPokemon)\n    else\n      pbMessage(_INTL(\"\
+        \\\\pf[TITANIA,neutral]Titania: Sharp effort. Catch your breath and try us again whenever you're ready.\"))\n    end\n  end\nend"}
   - if: {switch: 186}
     trigger: action
     through: true
@@ -236,8 +236,8 @@ events:
         ))\n    setBattleRule(\"field\", :WATER_SURFACE)\n    setBattleRule(\"canLose\")\n    if TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 1, :FESTIVAL_TITANIA,\
         \ \"Titania\", 1)\n      $game_switches[186] = true\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria: The water says\
         \ you won. Take Deliverer's calf with you — and this Assault Vest. Keep listening for what waits behind the Glass.\"))\n      pbReceiveItem(:ASSAULTVEST)\n\
-        \      pbReceiveItem(:MYSTICWATER)\n      pbAddPokemon(:LAPRAS, 65) if defined?(pbAddPokemon)\n    else\n      pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania:\
-        \ Sharp effort. Catch your breath and try us again whenever you're ready.\"))\n    end\n  end\nend"}
+        \      pbReceiveItem(:MYSTICWATER)\n      pbAddPokemon(:LAPRAS, [65, Prismfall::EventMons.level_floor].max) if defined?(pbAddPokemon)\n    else\n      pbMessage(_INTL(\"\
+        \\\\pf[TITANIA,neutral]Titania: Sharp effort. Catch your breath and try us again whenever you're ready.\"))\n    end\n  end\nend"}
   - if: {switch: 186}
     trigger: action
     through: true
