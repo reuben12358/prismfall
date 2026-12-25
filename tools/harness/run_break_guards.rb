@@ -329,6 +329,13 @@ EM = Prismfall::EventMons
 seals = lambda { |n| $player.badges = Array.new(18) { |i| i < n } }
 floors = [0, 1, 8, 12, 18].map { |n| seals.call(n); EM.level_floor }
 check("the band floor is the last Warden's cap - 3: none, 22, 52, 67, 87", floors == [0, 22, 52, 67, 87], floors.inspect)
+$game_switches[160] = true
+seals.call(18)
+pg_floor = EM.level_floor
+seals.call(12)
+pg_mid = EM.level_floor
+$game_switches[160] = false
+check("  after the story (S160) it is the finale's cap - 3: 92; the switch alone, without the badges, changes nothing", pg_floor == 92 && pg_mid == 67, [pg_floor, pg_mid].inspect)
 $player.party = [own]
 seals.call(1)
 [:EL_UNDERSTUDY, :EL_SINISTEA, :CH15_SLEDGE, :EL_TANDEMAUS].each { |id| EM.set_status(id, nil) }

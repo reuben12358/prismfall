@@ -41,9 +41,13 @@ module Prismfall
     end
 
     # The segment's band starts at the last Warden's cap - 3 (none before the first seal).
+    # After the story (S160) the last thing beaten was the finale, fought at the Festival's cap: 95 - 3 = 92, where the
+    # post-game's wild Pokemon (92-99) and its road trainers (92-99) start. Until 2026-12-26 it stayed at Gym 18's 87,
+    # and the Registry's legends listed at 84-86 met a Lv 95-100 party eight levels down.
     def self.level_floor
       return 0 if !$player || !defined?(Prismfall::GYMS)
       idx = Prismfall.next_gym_index
+      return Prismfall::FESTIVAL_CAP - 3 if idx.nil? && defined?(Prismfall::FESTIVAL_CAP) && $game_switches && $game_switches[160]
       prev = idx.nil? ? Prismfall::GYMS[-1][:cap] : (idx > 0 ? Prismfall::GYMS[idx - 1][:cap] : nil)
       return prev ? prev - 3 : 0
     end
