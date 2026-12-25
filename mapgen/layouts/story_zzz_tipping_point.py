@@ -55,57 +55,57 @@ def offer(key, name, at, d, start, until, intro, yes, no, taken, left, ask=None)
 # ---- the offers -------------------------------------------------------------------------------------------------------
 def lumen_offer():
     return offer('vex_lumen', 'Lumen', (24, 37), 'up', ch(5), 6,
-                 [P('VEX', 'smug', "Easy, rookie. I'm off the clock. So are you, by the look of it."),
-                  N('Vex', "Funny thing about the other night. We took one thing out of that vault. One. And we left the door open."),
-                  P('VEX', 'neutral', "There's a drawer in there with money in it. Nobody's counted it yet. When they do, they'll say it was me."),
-                  N('Vex', "So it's gone either way. Only question is whether it buys you something decent for the road.")],
+                 [P('VEX', 'smug', "Breathe easy, rookie. I'm off the clock—and by the look of your collar, so are you."),
+                  N('Vex', "Funny little postscript from the other night. We lifted one thing out of that vault. One. And somebody left the latch swinging wide."),
+                  P('VEX', 'neutral', "There's a cash-drawer sitting right inside the door. Nobody's tallied it yet, and the second they do, my name's going straight on the warrant."),
+                  N('Vex', "Money's already spoken for either way. Only question is whether it buys you decent kit for the road or vanishes into somebody else's pocket.")],
                  'Go back for it.', 'Leave it.',
                  [FADE, {'wait': 20}, 'You\'re in and out in four minutes. Nobody looks at you twice. You\'re the one who fought for the vault.',
                   'There\'s an envelope on top with something written on it. You don\'t stop to read it.', BACK_IN,
-                  P('VEX', 'smug', "See? Sky's still up there.")],
-                 [P('VEX', 'deadpan', "Suit yourself. Somebody'll have it by lunch.")])
+                  P('VEX', 'smug', "See? Easy as blinking—and the roof didn't even fall in.")],
+                 [P('VEX', 'deadpan', "Your funeral. Somebody less fussy'll empty it before lunch.")])
 
 
 def mirefen_offer():
     return offer('vex_mirefen', 'Mirefen', (39, 17), 'left', step('RB_CH6_STEP', 3), 7,
-                 [P('VEX', 'neutral', "Relax. I'm done with the doc's precious mud. I'm here about the clinic's back door."),
-                  N('Vex', "Ten minutes. He's down at the docks. The nurse likes you, and you're standing right where she'd come out."),
-                  P('VEX', 'smug', "I take three crates. One of them falls in your bag. You know what that stuff costs on the road.")],
+                 [P('VEX', 'neutral', "Hands off the belt—I'm done with the doc's prized swamp mud. Tonight it's just the clinic's back latch."),
+                  N('Vex', "Ten minutes, tops. Corvin's down by the docks, the nurse already thinks you're a saint, and you're standing squarely where she'll step out."),
+                  P('VEX', 'smug', "I walk off with three crates. One slips neatly into your pack. You've seen what clean medicine runs on the circuit.")],
                  'Keep her talking.', 'No.',
                  ['You ask the nurse about the gym. She has a lot to say about the gym.', FADE, {'wait': 20},
                   'Behind her, very quietly, a door closes.', BACK_IN],
-                 [P('VEX', 'deadpan', "Fine. It's a heavy door anyway.")])
+                 [P('VEX', 'deadpan', "Suit yourself. Heavy oak door anyway—saved my back.")])
 
 
 def cindervault_offer():
     return offer('vex_cindervault', 'Cindervault', (26, 25), 'left', step('RB_CH7_STEP', 1), 8,
-                 [P('VEX', 'neutral', "You walk the south gate road a lot. The watch like it. Makes them feel looked after."),
-                  N('Vex', "Tonight I'd like you to walk somewhere else. That's the whole job. Walk somewhere else."),
-                  P('VEX', 'smug', "Fifty thousand. And a band I've got no use for. I don't hit things myself.")],
+                 [P('VEX', 'neutral', "You pace that south gate road half the evening. Watchmen love seeing your shadow pass—makes 'em feel covered."),
+                  N('Vex', "Tonight's job is even simpler: stroll the opposite side of town. Eat something warm. Don't look south."),
+                  P('VEX', 'smug', "Fifty thousand in clean coin, plus a battle band I've got zero use for. Never been much for brawling myself.")],
                  'Walk somewhere else.', 'No.',
                  [FADE, {'wait': 20}, 'You have a nice dinner on the other side of town.', 'Around ten, somebody starts ringing a bell, and doesn\'t stop.', BACK_IN],
-                 [P('VEX', 'deadpan', "Then I never asked.")],
-                 ask=("What's coming through?", [P('VEX', 'deadpan', "If I told you, you'd have to have an opinion.")]))
+                 [P('VEX', 'deadpan', "Fair enough. Pretend I never stepped out of the alley.")],
+                 ask=("What's coming through?", [P('VEX', 'deadpan', "Tell you that and you'd have to grow a conscience about it. Easier for both of us if you just like soup.")]))
 
 
 def verdance_offer():
     return offer('vex_verdance', 'Verdance', (51, 41), 'down', step('RB_CH9_STEP', 2), 10,
-                 [P('VEX', 'smug', "Heard you held the line. They'd let you into any room in this town. Except the strongroom."),
-                  N('Vex', "Six numbers. They belong to a boy called Wendell who waters the ferns. The book'll say it was him."),
-                  P('VEX', 'neutral', "He won't know what they're talking about, and they'll believe him. Probably. He's got an honest face.")],
+                 [P('VEX', 'smug', "Word travels fast—heard you held the line. Half this town would hand you their house keys right now. Everything except the strongroom."),
+                  N('Vex', "Six digits. Belong to a quiet kid named Wendell who waters the conservatory ferns. The ledger stamps his code automatically."),
+                  P('VEX', 'neutral', "He'll blink twice, swear he never touched it, and they'll probably let him off. Kid's got the kind of honest face juries forgive.")],
                  'Take the numbers.', 'Leave the boy out of it.',
                  [FADE, {'wait': 20}, 'The door opens on the first try. The book beside it fills itself in.', 'WENDELL. 11:40.', BACK_IN],
-                 [P('VEX', 'deadpan', "It's always somebody, kid. You just don't usually hear the name.")])
+                 [P('VEX', 'deadpan', "Somebody always holds the bag, kid. Usually you just don't have to hear their first name.")])
 
 
 def skyreach_offer():
     return offer('vex_skyreach', 'Skyreach', (16, 22), 'right', step('RB_CH11_STEP', 2), 12,
-                 [P('VEX', 'neutral', "So they've got your face on a wall now. Mine's been up for years. You get used to it."),
-                  N('Vex', "Somebody in this town carries letters past the checkpoints. For people like us. In her coat."),
-                  P('VEX', 'smug', "Give them a name and they've got something better to look at than you. I don't need you to do anything. What's she called?")],
+                 [P('VEX', 'neutral', "Saw your face tacked to the harbour post. Mine's been flapping up there for five winters—after a while you start critiquing the artist."),
+                  N('Vex', "There's a courier in town slipping letters past the checkpoints in her coat lining. Helps people like us keep breathing."),
+                  P('VEX', 'smug', "Drop her name to the watch and every pair of boots on this ridge pivots right off your heels. You don't lift a finger—just tell me what she's called.")],
                  'Tell him.', 'Say nothing.',
-                 ["It's only a name. It takes less than a second to say.", P('VEX', 'neutral', "...Huh. I figured you'd make me ask twice.")],
-                 [P('VEX', 'deadpan', "Then keep your collar up.")])
+                 ["It's only a name. Takes less than half a breath to say.", P('VEX', 'neutral', "...Huh. Honestly figured you'd make me ask twice.")],
+                 [P('VEX', 'deadpan', "Have it your way. Keep your collar pulled high.")])
 
 
 # ---- the people ---------------------------------------------------------------------------------------------------------

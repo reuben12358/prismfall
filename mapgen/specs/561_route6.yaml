@@ -884,26 +884,26 @@ events:
     move: fixed
   - commands:
     - {se: Cries/SALAMENCE}
-    - '\pf[SIGRUN,neutral]Dragon Rider: Slowly. She doesn''t mind people. She minds people who hurry.'
-    - 'Dragon Rider: She''s been taking the Kilowattrel off these cliffs, one a day. Somebody down there will complain soon.'
-    - '\pf[SIGRUN,serious]Dragon Rider: You''re looking at her the way she looks at them.'
+    - '\pf[SIGRUN,neutral]Dragon Rider: Easy. Boots still. She doesn''t mind company—she minds people who snatch at the air.'
+    - 'Dragon Rider: Been pulling Kilowattrel straight off the cliff thermals all morning, one an hour. Half the harbour''s going to start shouting before noon.'
+    - '\pf[SIGRUN,serious]Dragon Rider: Hm. You''re sizing her up the exact way she sizes up the gulls.'
     - choices: [Step closer., Back away.]
       branches:
       - - if: Prismfall::EarlyFaces.fight(:sigrun)
-          then: ['\pf[SIGRUN,surprised]Dragon Rider: ...', 'Dragon Rider: Do you know how many people have put her on the ground?', 'Dragon Rider: No. You wouldn''t.
-              Neither would they. There aren''t any.']
+          then: ['\pf[SIGRUN,surprised]Dragon Rider: ...Well, now.', 'Dragon Rider: Any idea how many trainers have put her wings in the grass?', 'Dragon Rider: Save
+              your breath. There aren''t any. Until five seconds ago.']
           else:
           - if: Prismfall::EarlyFaces.result(:sigrun) == :marked
-            then: ['\pf[SIGRUN,happy]Dragon Rider: Look at that. You marked her.', 'Dragon Rider: She''ll wear it for years. Keep the fang, she sheds them. Come north
-                when you''ve grown.']
-            else: ['\pf[SIGRUN,neutral]Dragon Rider: She liked that. She doesn''t bring people back in one piece when she doesn''t.', 'Dragon Rider: Grow. Then come
-                north until there isn''t any more north.']
+            then: ['\pf[SIGRUN,happy]Dragon Rider: Hah! Look at that scorch along her crest—you actually left a mark on her.', 'Dragon Rider: She''ll brag about that
+                scar for ten winters. Pocket the shed fang, and come find the high ice once you''ve grown into it.']
+            else: ['\pf[SIGRUN,neutral]Dragon Rider: She enjoyed that. Trust me—when she doesn''t, she leaves riders halfway down the scree.', 'Dragon Rider: Grow
+                a thicker coat, then walk north until the road runs out of north.']
         - tone: [-255, -255, -255, 0, 10]
         - {wait: 8}
         - selfswitch: [A, true]
         - {script: 'Prismfall::EarlyFaces.gone("RB Early Salamence")'}
         - tone: [0, 0, 0, 0, 24]
-      - ['Dragon Rider: Good. That''s the first thing I''d teach you.']
+      - ['Dragon Rider: Smart. Knowing when not to step into the downdraft is Lesson One.']
       cancel: 2
     trigger: action
     move: fixed
@@ -929,7 +929,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/SALAMENCE}
-    - It looks at you, then at the gulls, then at you.
+    - It measures you, glances back at the circling gulls, then fixes both bright eyes squarely on you.
     trigger: action
     move: fixed
     graphic: {sprite: Followers/SALAMENCE, dir: left}

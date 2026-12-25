@@ -311,33 +311,60 @@ FULL = {
     (106, 'Hesper Vane'): [
         {'commands': [
             {'script': 'pbSEPlay("Anim/Wind1", 20, 150)'}, {'wait': 10},
-            '\\pf[HESPER,deadpan,,Hesper Vane]Hesper: Thirty years, and it still smears in the one corner.',
+            '\\pf[HESPER,deadpan,,Hesper Vane]Hesper: Thirty winters polishing this Fresnel glass, and salt-fog still smears the leeward pane.',
             {'move': {'who': 'Hesper Vane', 'route': ['turn_down'], 'wait': True}}, {'anim': ['Hesper Vane', 3]}, {'wait': 16},
-            '\\pf[HESPER,annoyed,,Hesper Vane]Hesper: Who let you up here? Lighthouse is closed. Sea\'s closed. Did you read the note?',
+            '\\pf[HESPER,annoyed,,Hesper Vane]Hesper: Who let boots up my stair? Tower\'s shut. Tide\'s shut. Can\'t you read plain chalk on a door?',
             {'choices': ['The note just said lamp day.', "I'm sorry.", '...'], 'cancel': 3, 'branches': [
-                ['\\pf[HESPER,deadpan,,Hesper Vane]Hesper: ...So it does. I should write a better note.'],
-                ["\\pf[HESPER,deadpan,,Hesper Vane]Hesper: Don't be sorry. Sorry's no use to a lamp."],
-                ['\\pf[HESPER,deadpan,,Hesper Vane]Hesper: Nothing to say for yourself. Good. The last one sang.']]},
-            "\\pf[HESPER,neutral,,Hesper Vane]Hesper: Off the packet, then. One of Imelda's. Eighteen Gyms and a sandwich.",
-            "Hesper: Go on. Look at the sea, it's what people come up for. Don't touch the lens.",
+                ['\\pf[HESPER,deadpan,,Hesper Vane]Hesper: ...Hmph. So it does. Next week I\'m writing KEEP OUT in tar.'],
+                ["\\pf[HESPER,deadpan,,Hesper Vane]Hesper: Keep your apologies. Sorry never kept a beacon dry in a gale."],
+                ['\\pf[HESPER,deadpan,,Hesper Vane]Hesper: Quiet, at least. Good. Last rookie who climbed these steps tried to whistle.']]},
+            "\\pf[HESPER,neutral,,Hesper Vane]Hesper: Fresh off the morning packet, then—one of Imelda's strays. Eighteen Gyms and a squashed sandwich.",
+            "Hesper: Go on, take your look at the strait—that's all anybody climbs up here for. Just keep your fingers off my brass.",
             {'move': {'who': 'Hesper Vane', 'route': ['turn_up'], 'wait': True}}, {'selfswitch': ['A', True]}],
          'trigger': 'autorun', 'move': 'fixed', 'graphic': {'sprite': 'NPC 11', 'dir': 'up'}},
         {'commands': [{'if': 'pfm?(:saw_mirror) && !pfm?(:hesper_mirror)',
-                       'then': ['\\pf[HESPER,deadpan]Hesper: Leave that mirror. It shows the truth crooked, same as everything.', {'script': 'pfm_set(:hesper_mirror)'}],
-                       'else': ['\\pf[HESPER,deadpan]Hesper: Still here? The stairs go down as well, you know.']}],
+                       'then': ['\\pf[HESPER,deadpan]Hesper: Step clear of that glass. Mirrors bend the truth sideways, same as politicians.', {'script': 'pfm_set(:hesper_mirror)'}],
+                       'else': ['\\pf[HESPER,deadpan]Hesper: Still breathing my lamp-oil? The stairs work in both directions, you know.']}],
          'cond': {'self': 'A'}, 'trigger': 'action', 'move': 'fixed', 'graphic': {'sprite': 'NPC 11', 'dir': 'up'}}],
 }
 # events the maps never had
 NEW = {
-    680: [{'type': 'event', 'name': 'Blown bulkhead (Black Site)', 'at': [41, 21], 'pages': [     # Glass Horizon 3 and PG_TYPENULL are behind it
-        {'commands': [], 'trigger': 'action', 'move': 'fixed'},
-        {'cond': {'switch': 160}, 'graphic': {'sprite': 'pf_oa_nadir', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed', 'commands': [
-            {'choices': ['Climb through the blown bulkhead.', 'Leave it.'], 'cancel': 2, 'branches': [
-                [{'se': 'Door enter'}, GO(699, 29, 49, 'up')], []]}]}]}],
-    405: [{'type': 'event', 'name': 'Engine Core bulkhead (after the credits)', 'at': [12, 2], 'pages': [   # Registeel (PG_REGIS)
-        {'commands': [], 'trigger': 'action', 'move': 'fixed', 'through': True},
-        {'cond': {'switch': 160}, 'trigger': 'touch', 'move': 'fixed', 'through': True,
-         'commands': [{'se': 'Door enter'}, GO(406, 10, 18, 'up')]}]}],
+    680: [
+        {'type': 'event', 'name': 'Blown bulkhead (Black Site)', 'at': [41, 21], 'pages': [     # Glass Horizon 3 and PG_TYPENULL are behind it
+            {'graphic': {'tile': 25935}, 'trigger': 'action', 'move': 'fixed',
+             'commands': ['A heavy riveted steel bulkhead bolted flush into the tunnel mouth. Welded shut from the far side.']},
+            {'cond': {'switch': 160}, 'graphic': {'tile': 25936}, 'trigger': 'touch', 'move': 'fixed', 'through': True, 'commands': [
+                {'choices': ['Climb through the blown bulkhead.', 'Leave it.'], 'cancel': 2, 'branches': [
+                    [{'se': 'Door enter'}, GO(699, 29, 49, 'up')],
+                    [{'move': {'who': 'player', 'route': ['dir_fix_on', 'backward', 'dir_fix_off'], 'wait': True}}]]}]}]},
+        {'type': 'event', 'name': 'Bulkhead blast crack (Black Site)', 'at': [41, 22], 'pages': [
+            {'commands': [], 'trigger': 'action', 'move': 'fixed', 'through': True},
+            {'cond': {'switch': 160}, 'graphic': {'tile': 23232}, 'trigger': 'action', 'move': 'fixed', 'through': True, 'commands': []}]},
+        {'type': 'event', 'name': 'Bulkhead blast rubble W (Black Site)', 'at': [40, 22], 'pages': [
+            {'commands': [], 'trigger': 'action', 'move': 'fixed', 'through': True},
+            {'cond': {'switch': 160}, 'graphic': {'tile': 23775}, 'trigger': 'action', 'move': 'fixed', 'through': True, 'commands': []}]},
+        {'type': 'event', 'name': 'Bulkhead blast rubble E (Black Site)', 'at': [42, 22], 'pages': [
+            {'commands': [], 'trigger': 'action', 'move': 'fixed', 'through': True},
+            {'cond': {'switch': 160}, 'graphic': {'tile': 23776}, 'trigger': 'action', 'move': 'fixed', 'through': True, 'commands': []}]},
+        {'type': 'event', 'name': 'Bulkhead blast slag (Black Site)', 'at': [43, 21], 'pages': [
+            {'commands': [], 'trigger': 'action', 'move': 'fixed', 'through': True},
+            {'cond': {'switch': 160}, 'graphic': {'tile': 25813}, 'trigger': 'action', 'move': 'fixed', 'commands': []}]},
+    ],
+    405: [
+        {'type': 'event', 'name': 'Engine Core bulkhead (after the credits)', 'at': [12, 2], 'pages': [   # Registeel (PG_REGIS)
+            {'graphic': {'tile': 26003}, 'commands': [], 'trigger': 'action', 'move': 'fixed', 'through': True},
+            {'cond': {'switch': 160}, 'graphic': {'tile': 25936}, 'trigger': 'touch', 'move': 'fixed', 'through': True,
+             'commands': [{'se': 'Door enter'}, GO(406, 10, 18, 'up')]}]},
+        {'type': 'event', 'name': 'Engine Core vault fracture', 'at': [12, 1], 'pages': [
+            {'commands': [], 'trigger': 'action', 'move': 'fixed', 'through': True},
+            {'cond': {'switch': 160}, 'graphic': {'tile': 23232}, 'trigger': 'action', 'move': 'fixed', 'through': True, 'commands': []}]},
+        {'type': 'event', 'name': 'Engine Core blast rubble W', 'at': [11, 3], 'pages': [
+            {'commands': [], 'trigger': 'action', 'move': 'fixed', 'through': True},
+            {'cond': {'switch': 160}, 'graphic': {'tile': 23775}, 'trigger': 'action', 'move': 'fixed', 'through': True, 'commands': []}]},
+        {'type': 'event', 'name': 'Engine Core blast rubble E', 'at': [13, 3], 'pages': [
+            {'commands': [], 'trigger': 'action', 'move': 'fixed', 'through': True},
+            {'cond': {'switch': 160}, 'graphic': {'tile': 23776}, 'trigger': 'action', 'move': 'fixed', 'through': True, 'commands': []}]},
+    ],
 }
 TAG = 'new_story_lines'
 

@@ -4068,23 +4068,25 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - 'Lamplighter: That''s three lamps out along the south walk. I filled them this morning.'
-    - 'Lamplighter: I''m not going back down there. You''ve got Pokémon. You go.'
+    - 'Lamplighter: Three oil-lamps snuffed dead along the south boardwalk. Filled every single reservoir myself at dawn.'
+    - 'Lamplighter: Not a breath of wind, either—just a shadow leaning where there shouldn''t be a post. You''ve got Pokémon. You go.'
     - choices: [Go and look., Leave it.]
       branches:
       - - {se: Door close}
         - tone: [-255, -255, -255, 0, 10]
         - {wait: 30}
-        - Every lamp on the walk goes out at once.
-        - Somebody is standing very close to you.
-        - 'Somebody: "Don''t look up, love."'
+        - Every oil-lamp down the boardwalk snaps black at once.
+        - A quiet shadow settles right behind your shoulder, smelling faintly of rain and ink.
+        - 'Somebody: "Eyes down, darling. The dark sees better when you don''t blink."'
         - if: Prismfall::EarlyFaces.fight(:nyx)
-          then: ['The lamps come back, one at a time. There''s nobody there.', Something small has been left on the boards for you.]
-          else: ['The lamps come back, one at a time. There''s nobody there.', 'Your Pokémon have been laid out neatly, side by side, and somebody has seen to them.']
+          then: ['The wicks catch fire again, one by one down the planks. Not a footprint left in the mist.', 'Tucked neatly against your boot-toe sits a small dark
+              token, still cool to the touch.']
+          else: ['The wicks catch fire again, one by one down the planks. The boardwalk is empty.', 'Your Poké Balls lie lined up straight on the railing, every bruised
+              partner already tended and warm.']
         - selfswitch: [A, true]
         - tone: [0, 0, 0, 0, 24]
-        - 'Lamplighter: ...They''re all lit. What did you do?'
-      - ['Lamplighter: Then we''ll both stand here.']
+        - 'Lamplighter: ...Every single wick''s burning clean. Who in blazes was down there?!'
+      - ['Lamplighter: Fair enough. We''ll both watch the fog from this end.']
       cancel: 2
     trigger: action
     move: fixed
@@ -4109,9 +4111,9 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - '\pf[VEX,neutral]Vex: Relax. I''m done with the doc''s precious mud. I''m here about the clinic''s back door.'
-    - 'Vex: Ten minutes. He''s down at the docks. The nurse likes you, and you''re standing right where she''d come out.'
-    - '\pf[VEX,smug]Vex: I take three crates. One of them falls in your bag. You know what that stuff costs on the road.'
+    - '\pf[VEX,neutral]Vex: Hands off the belt—I''m done with the doc''s prized swamp mud. Tonight it''s just the clinic''s back latch.'
+    - 'Vex: Ten minutes, tops. Corvin''s down by the docks, the nurse already thinks you''re a saint, and you''re standing squarely where she''ll step out.'
+    - '\pf[VEX,smug]Vex: I walk off with three crates. One slips neatly into your pack. You''ve seen what clean medicine runs on the circuit.'
     - choices: [Keep her talking., No.]
       branches:
       - - {script: 'Prismfall::Tipping.take(:vex_mirefen)'}
@@ -4125,7 +4127,7 @@ events:
         - selfswitch: [A, true]
         - tone: [0, 0, 0, 0, 16]
       - - {script: 'Prismfall::Tipping.leave(:vex_mirefen)'}
-        - '\pf[VEX,deadpan]Vex: Fine. It''s a heavy door anyway.'
+        - '\pf[VEX,deadpan]Vex: Suit yourself. Heavy oak door anyway—saved my back.'
         - tone: [-255, -255, -255, 0, 12]
         - {wait: 6}
         - selfswitch: [A, true]

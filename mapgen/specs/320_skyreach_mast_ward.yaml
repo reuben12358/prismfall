@@ -1831,20 +1831,21 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - '\pf[VEX,neutral]Vex: So they''ve got your face on a wall now. Mine''s been up for years. You get used to it.'
-    - 'Vex: Somebody in this town carries letters past the checkpoints. For people like us. In her coat.'
-    - '\pf[VEX,smug]Vex: Give them a name and they''ve got something better to look at than you. I don''t need you to do anything. What''s she called?'
+    - '\pf[VEX,neutral]Vex: Saw your face tacked to the harbour post. Mine''s been flapping up there for five winters—after a while you start critiquing the artist.'
+    - 'Vex: There''s a courier in town slipping letters past the checkpoints in her coat lining. Helps people like us keep breathing.'
+    - '\pf[VEX,smug]Vex: Drop her name to the watch and every pair of boots on this ridge pivots right off your heels. You don''t lift a finger—just tell me what
+      she''s called.'
     - choices: [Tell him., Say nothing.]
       branches:
       - - {script: 'Prismfall::Tipping.take(:vex_skyreach)'}
-        - It's only a name. It takes less than a second to say.
-        - '\pf[VEX,neutral]Vex: ...Huh. I figured you''d make me ask twice.'
+        - It's only a name. Takes less than half a breath to say.
+        - '\pf[VEX,neutral]Vex: ...Huh. Honestly figured you''d make me ask twice.'
         - tone: [-255, -255, -255, 0, 12]
         - {wait: 6}
         - selfswitch: [A, true]
         - tone: [0, 0, 0, 0, 16]
       - - {script: 'Prismfall::Tipping.leave(:vex_skyreach)'}
-        - '\pf[VEX,deadpan]Vex: Then keep your collar up.'
+        - '\pf[VEX,deadpan]Vex: Have it your way. Keep your collar pulled high.'
         - tone: [-255, -255, -255, 0, 12]
         - {wait: 6}
         - selfswitch: [A, true]

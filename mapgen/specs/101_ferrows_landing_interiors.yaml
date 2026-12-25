@@ -4973,22 +4973,22 @@ events:
   - commands:
     - {script: 'pbSEPlay("Anim/Wind1", 20, 150)'}
     - {wait: 10}
-    - '\pf[HESPER,deadpan,,Hesper Vane]Hesper: Thirty years, and it still smears in the one corner.'
+    - '\pf[HESPER,deadpan,,Hesper Vane]Hesper: Thirty winters polishing this Fresnel glass, and salt-fog still smears the leeward pane.'
     - move:
         who: Hesper Vane
         route: [turn_down]
         wait: true
     - anim: [Hesper Vane, 3]
     - {wait: 16}
-    - '\pf[HESPER,annoyed,,Hesper Vane]Hesper: Who let you up here? Lighthouse is closed. Sea''s closed. Did you read the note?'
+    - '\pf[HESPER,annoyed,,Hesper Vane]Hesper: Who let boots up my stair? Tower''s shut. Tide''s shut. Can''t you read plain chalk on a door?'
     - choices: [The note just said lamp day., I'm sorry., '...']
       cancel: 3
       branches:
-      - ['\pf[HESPER,deadpan,,Hesper Vane]Hesper: ...So it does. I should write a better note.']
-      - ['\pf[HESPER,deadpan,,Hesper Vane]Hesper: Don''t be sorry. Sorry''s no use to a lamp.']
-      - ['\pf[HESPER,deadpan,,Hesper Vane]Hesper: Nothing to say for yourself. Good. The last one sang.']
-    - '\pf[HESPER,neutral,,Hesper Vane]Hesper: Off the packet, then. One of Imelda''s. Eighteen Gyms and a sandwich.'
-    - 'Hesper: Go on. Look at the sea, it''s what people come up for. Don''t touch the lens.'
+      - ['\pf[HESPER,deadpan,,Hesper Vane]Hesper: ...Hmph. So it does. Next week I''m writing KEEP OUT in tar.']
+      - ['\pf[HESPER,deadpan,,Hesper Vane]Hesper: Keep your apologies. Sorry never kept a beacon dry in a gale.']
+      - ['\pf[HESPER,deadpan,,Hesper Vane]Hesper: Quiet, at least. Good. Last rookie who climbed these steps tried to whistle.']
+    - '\pf[HESPER,neutral,,Hesper Vane]Hesper: Fresh off the morning packet, then—one of Imelda''s strays. Eighteen Gyms and a squashed sandwich.'
+    - 'Hesper: Go on, take your look at the strait—that''s all anybody climbs up here for. Just keep your fingers off my brass.'
     - move:
         who: Hesper Vane
         route: [turn_up]
@@ -5001,9 +5001,9 @@ events:
   - commands:
     - if: pfm?(:saw_mirror) && !pfm?(:hesper_mirror)
       then:
-      - '\pf[HESPER,deadpan]Hesper: Leave that mirror. It shows the truth crooked, same as everything.'
+      - '\pf[HESPER,deadpan]Hesper: Step clear of that glass. Mirrors bend the truth sideways, same as politicians.'
       - {script: 'pfm_set(:hesper_mirror)'}
-      else: ['\pf[HESPER,deadpan]Hesper: Still here? The stairs go down as well, you know.']
+      else: ['\pf[HESPER,deadpan]Hesper: Still breathing my lamp-oil? The stairs work in both directions, you know.']
     cond: {self: A}
     trigger: action
     move: fixed

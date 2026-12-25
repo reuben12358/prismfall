@@ -1295,15 +1295,62 @@ events:
   name: Engine Core bulkhead (after the credits)
   at: [12, 2]
   pages:
-  - commands: []
+  - graphic: {tile: 26003}
+    commands: []
     trigger: action
     move: fixed
     through: true
   - cond: {switch: 160}
+    graphic: {tile: 25936}
     trigger: touch
     move: fixed
     through: true
     commands:
     - {se: Door enter}
     - transfer: {map: 406, x: 10, y: 18, dir: up}
+  story: new_story_lines
+- type: event
+  name: Engine Core vault fracture
+  at: [12, 1]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - cond: {switch: 160}
+    graphic: {tile: 23232}
+    trigger: action
+    move: fixed
+    through: true
+    commands: []
+  story: new_story_lines
+- type: event
+  name: Engine Core blast rubble W
+  at: [11, 3]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - cond: {switch: 160}
+    graphic: {tile: 23775}
+    trigger: action
+    move: fixed
+    through: true
+    commands: []
+  story: new_story_lines
+- type: event
+  name: Engine Core blast rubble E
+  at: [13, 3]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - cond: {switch: 160}
+    graphic: {tile: 23776}
+    trigger: action
+    move: fixed
+    through: true
+    commands: []
   story: new_story_lines

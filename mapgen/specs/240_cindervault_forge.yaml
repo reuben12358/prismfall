@@ -1835,9 +1835,9 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - '\pf[VEX,neutral]Vex: You walk the south gate road a lot. The watch like it. Makes them feel looked after.'
-    - 'Vex: Tonight I''d like you to walk somewhere else. That''s the whole job. Walk somewhere else.'
-    - '\pf[VEX,smug]Vex: Fifty thousand. And a band I''ve got no use for. I don''t hit things myself.'
+    - '\pf[VEX,neutral]Vex: You pace that south gate road half the evening. Watchmen love seeing your shadow pass—makes ''em feel covered.'
+    - 'Vex: Tonight''s job is even simpler: stroll the opposite side of town. Eat something warm. Don''t look south.'
+    - '\pf[VEX,smug]Vex: Fifty thousand in clean coin, plus a battle band I''ve got zero use for. Never been much for brawling myself.'
     - choices: [Walk somewhere else., No., 'What''s coming through?']
       branches:
       - - {script: 'Prismfall::Tipping.take(:vex_cindervault)'}
@@ -1851,12 +1851,12 @@ events:
         - selfswitch: [A, true]
         - tone: [0, 0, 0, 0, 16]
       - - {script: 'Prismfall::Tipping.leave(:vex_cindervault)'}
-        - '\pf[VEX,deadpan]Vex: Then I never asked.'
+        - '\pf[VEX,deadpan]Vex: Fair enough. Pretend I never stepped out of the alley.'
         - tone: [-255, -255, -255, 0, 12]
         - {wait: 6}
         - selfswitch: [A, true]
         - tone: [0, 0, 0, 0, 16]
-      - - '\pf[VEX,deadpan]Vex: If I told you, you''d have to have an opinion.'
+      - - '\pf[VEX,deadpan]Vex: Tell you that and you''d have to grow a conscience about it. Easier for both of us if you just like soup.'
         - choices: [Walk somewhere else., No.]
           branches:
           - - {script: 'Prismfall::Tipping.take(:vex_cindervault)'}
@@ -1870,7 +1870,7 @@ events:
             - selfswitch: [A, true]
             - tone: [0, 0, 0, 0, 16]
           - - {script: 'Prismfall::Tipping.leave(:vex_cindervault)'}
-            - '\pf[VEX,deadpan]Vex: Then I never asked.'
+            - '\pf[VEX,deadpan]Vex: Fair enough. Pretend I never stepped out of the alley.'
             - tone: [-255, -255, -255, 0, 12]
             - {wait: 6}
             - selfswitch: [A, true]

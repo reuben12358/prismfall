@@ -1783,19 +1783,83 @@ events:
   name: Blown bulkhead (Black Site)
   at: [41, 21]
   pages:
-  - commands: []
+  - graphic: {tile: 25935}
     trigger: action
     move: fixed
+    commands: [A heavy riveted steel bulkhead bolted flush into the tunnel mouth. Welded shut from the far side.]
   - cond: {switch: 160}
-    graphic: {sprite: pf_oa_nadir, dir: down}
-    trigger: action
+    graphic: {tile: 25936}
+    trigger: touch
     move: fixed
+    through: true
     commands:
     - choices: [Climb through the blown bulkhead., Leave it.]
       cancel: 2
       branches:
       - - {se: Door enter}
         - transfer: {map: 699, x: 29, y: 49, dir: up}
-      - []
+      - - move:
+            who: player
+            route: [dir_fix_on, backward, dir_fix_off]
+            wait: true
+  story: new_story_lines
+- type: event
+  name: Bulkhead blast crack (Black Site)
+  at: [41, 22]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - cond: {switch: 160}
+    graphic: {tile: 23232}
+    trigger: action
+    move: fixed
+    through: true
+    commands: []
+  story: new_story_lines
+- type: event
+  name: Bulkhead blast rubble W (Black Site)
+  at: [40, 22]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - cond: {switch: 160}
+    graphic: {tile: 23775}
+    trigger: action
+    move: fixed
+    through: true
+    commands: []
+  story: new_story_lines
+- type: event
+  name: Bulkhead blast rubble E (Black Site)
+  at: [42, 22]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - cond: {switch: 160}
+    graphic: {tile: 23776}
+    trigger: action
+    move: fixed
+    through: true
+    commands: []
+  story: new_story_lines
+- type: event
+  name: Bulkhead blast slag (Black Site)
+  at: [43, 21]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - cond: {switch: 160}
+    graphic: {tile: 25813}
+    trigger: action
+    move: fixed
+    commands: []
   story: new_story_lines
 raw: data/raw/680.npy

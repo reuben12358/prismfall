@@ -3911,9 +3911,9 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - '\pf[VEX,smug]Vex: Heard you held the line. They''d let you into any room in this town. Except the strongroom.'
-    - 'Vex: Six numbers. They belong to a boy called Wendell who waters the ferns. The book''ll say it was him.'
-    - '\pf[VEX,neutral]Vex: He won''t know what they''re talking about, and they''ll believe him. Probably. He''s got an honest face.'
+    - '\pf[VEX,smug]Vex: Word travels fast—heard you held the line. Half this town would hand you their house keys right now. Everything except the strongroom.'
+    - 'Vex: Six digits. Belong to a quiet kid named Wendell who waters the conservatory ferns. The ledger stamps his code automatically.'
+    - '\pf[VEX,neutral]Vex: He''ll blink twice, swear he never touched it, and they''ll probably let him off. Kid''s got the kind of honest face juries forgive.'
     - choices: [Take the numbers., Leave the boy out of it.]
       branches:
       - - {script: 'Prismfall::Tipping.take(:vex_verdance)'}
@@ -3927,7 +3927,7 @@ events:
         - selfswitch: [A, true]
         - tone: [0, 0, 0, 0, 16]
       - - {script: 'Prismfall::Tipping.leave(:vex_verdance)'}
-        - '\pf[VEX,deadpan]Vex: It''s always somebody, kid. You just don''t usually hear the name.'
+        - '\pf[VEX,deadpan]Vex: Somebody always holds the bag, kid. Usually you just don''t have to hear their first name.'
         - tone: [-255, -255, -255, 0, 12]
         - {wait: 6}
         - selfswitch: [A, true]

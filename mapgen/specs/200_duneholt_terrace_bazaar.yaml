@@ -1320,19 +1320,21 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - '\pf[ANJA,neutral]Ice-Seller: Lake ice! From the north! Going fast! No, really, look at it, it''s going!'
-    - 'Ice-Seller: Two weeks on a sled, one on a barge, and it lasts a morning. I''ve done the sums. I don''t like the sums.'
-    - '\pf[ANJA,serious]Ice-Seller: And they won''t stop crying about the sun. They want to hit something. You''ll do.'
+    - '\pf[ANJA,neutral]Ice-Seller: Lake Rime ice! Fresh off the northern shelf! Going fast—no, genuinely, look at the crate, it''s turning into a river!'
+    - 'Ice-Seller: Two weeks on runners, one on a salt-barge, and this miserable desert eats the whole lot before midday. I''ve done the sums. I hate the sums.'
+    - '\pf[ANJA,serious]Ice-Seller: Worse, my team''s sulking under wet burlap and itching to punch something cold. You''ve got sturdy boots. You''ll do.'
     - choices: [Fine. Quickly., Not in this heat.]
       branches:
       - - if: Prismfall::EarlyFaces.fight(:anja)
-          then: ['\pf[ANJA,happy]Ice-Seller: Ha! All right. You''re quick.', 'Ice-Seller: Don''t tell anyone in Rimeholt that you beat them. They weren''t themselves.']
-          else: ['\pf[ANJA,deadpan]Ice-Seller: Half melted, and they still did that to you.', 'Ice-Seller: Come and see them at home. Bring a coat.']
+          then: ['\pf[ANJA,happy]Ice-Seller: Ha! Crisp footwork—I''ll give you that.', 'Ice-Seller: Just don''t go bragging in Rimeholt that you beat them in forty-degree
+              dust. They were half soup.']
+          else: ['\pf[ANJA,deadpan]Ice-Seller: Dripping down to their ankles and they still folded you.', 'Ice-Seller: Come meet them when the lake''s frozen solid.
+              Bring a real coat.']
         - tone: [-255, -255, -255, 0, 10]
         - {wait: 8}
         - selfswitch: [A, true]
         - tone: [0, 0, 0, 0, 24]
-      - ['Ice-Seller: Suit yourself. We''ll be a puddle by noon.']
+      - ['Ice-Seller: Can''t blame you. Give it an hour and we''ll be selling lukewarm lake-water.']
       cancel: 2
     trigger: action
     move: fixed

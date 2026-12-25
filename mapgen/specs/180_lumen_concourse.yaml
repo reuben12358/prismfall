@@ -1745,10 +1745,11 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - '\pf[VEX,smug]Vex: Easy, rookie. I''m off the clock. So are you, by the look of it.'
-    - 'Vex: Funny thing about the other night. We took one thing out of that vault. One. And we left the door open.'
-    - '\pf[VEX,neutral]Vex: There''s a drawer in there with money in it. Nobody''s counted it yet. When they do, they''ll say it was me.'
-    - 'Vex: So it''s gone either way. Only question is whether it buys you something decent for the road.'
+    - '\pf[VEX,smug]Vex: Breathe easy, rookie. I''m off the clock—and by the look of your collar, so are you.'
+    - 'Vex: Funny little postscript from the other night. We lifted one thing out of that vault. One. And somebody left the latch swinging wide.'
+    - '\pf[VEX,neutral]Vex: There''s a cash-drawer sitting right inside the door. Nobody''s tallied it yet, and the second they do, my name''s going straight on the
+      warrant.'
+    - 'Vex: Money''s already spoken for either way. Only question is whether it buys you decent kit for the road or vanishes into somebody else''s pocket.'
     - choices: [Go back for it., Leave it.]
       branches:
       - - {script: 'Prismfall::Tipping.take(:vex_lumen)'}
@@ -1757,13 +1758,13 @@ events:
         - You're in and out in four minutes. Nobody looks at you twice. You're the one who fought for the vault.
         - There's an envelope on top with something written on it. You don't stop to read it.
         - tone: [0, 0, 0, 0, 16]
-        - '\pf[VEX,smug]Vex: See? Sky''s still up there.'
+        - '\pf[VEX,smug]Vex: See? Easy as blinking—and the roof didn''t even fall in.'
         - tone: [-255, -255, -255, 0, 12]
         - {wait: 6}
         - selfswitch: [A, true]
         - tone: [0, 0, 0, 0, 16]
       - - {script: 'Prismfall::Tipping.leave(:vex_lumen)'}
-        - '\pf[VEX,deadpan]Vex: Suit yourself. Somebody''ll have it by lunch.'
+        - '\pf[VEX,deadpan]Vex: Your funeral. Somebody less fussy''ll empty it before lunch.'
         - tone: [-255, -255, -255, 0, 12]
         - {wait: 6}
         - selfswitch: [A, true]

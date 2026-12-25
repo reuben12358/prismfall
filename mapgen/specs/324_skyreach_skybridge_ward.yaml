@@ -368,23 +368,23 @@ events:
     move: fixed
   - commands:
     - {se: Cries/ZYGARDE}
-    - '\pf[HARLAN,neutral]Harlan: Easy. It''s only the mast. It''s been humming since the ice broke at Rimeholt.'
-    - 'Harlan: He hears it before I do. So we walk, and we stand on things until they stop.'
-    - '\pf[HARLAN,happy]Harlan: Ten badges now. You were working on your fourth.'
-    - 'Harlan: He wants to know what you''re like. So do I. Just him. Just this much of him.'
+    - '\pf[HARLAN,neutral]Harlan: Steady, boy. It''s only the iron guy-wires singing. Mast''s been humming off-key ever since the ice cracked at Rimeholt.'
+    - 'Harlan: He hears the ground groaning weeks before my old knees do. So we walk the ridge-lines and stand on loud places till they quiet down.'
+    - '\pf[HARLAN,happy]Harlan: Ten badges on your collar already. Last I watched, you were scraping mud off your fourth.'
+    - 'Harlan: He''s curious what sort of spine you''ve grown—and honestly, so am I. Just him. Just this small piece of him.'
     - choices: [I'll take him., Not today.]
       branches:
       - - if: Prismfall::EarlyFaces.fight(:harlan)
-          then: ['\pf[HARLAN,happy]Harlan: Good. That was good.', 'Harlan: That was ten percent of him. I saw you wondering.', 'Harlan: I hope you never have to see
-              the rest.']
-          else: ['\pf[HARLAN,neutral]Harlan: Sit down a minute. He doesn''t know his own strength. I do, and I should have said.', 'Harlan: Ten percent. Keep walking,
-              \PN. You''ll want the other ninety on your side.']
+          then: ['\pf[HARLAN,happy]Harlan: Hah! Clean, fearless, right into the wind. That was good.', 'Harlan: Ten percent of him—I caught you counting his ribs.',
+            'Harlan: Pray Velmora stays quiet enough that you never have to stand across from the rest.']
+          else: ['\pf[HARLAN,neutral]Harlan: Take a breather on the rail, kid. He forgets his own weight, and I''m old enough I should''ve warned you.', 'Harlan:
+              Ten percent. Keep walking, \PN—you''re going to want the other ninety standing behind your shoulder, not across from it.']
         - tone: [-255, -255, -255, 0, 10]
         - {wait: 8}
         - selfswitch: [A, true]
         - {script: 'Prismfall::EarlyFaces.gone("RB Early Zygarde")'}
         - tone: [0, 0, 0, 0, 24]
-      - ['Harlan: No shame in that. We''ll be here till the humming stops.']
+      - ['Harlan: Smart knowing your own footing. We''ll be here till the steel stops humming.']
       cancel: 2
     trigger: action
     move: fixed
@@ -410,7 +410,7 @@ events:
     move: fixed
   - commands:
     - {se: Cries/ZYGARDE}
-    - It has one ear turned to the mast.
+    - One hexagonal ear tilts intently toward the humming steel mast.
     trigger: action
     move: fixed
     graphic: {sprite: Followers/ZYGARDE_1, dir: down}

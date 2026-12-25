@@ -1592,24 +1592,26 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - '\pf[MAGNUS,angry]Foundry Man: The seam is on my survey. The bolts are my bolts. The lift is my lift.'
-    - '\pf[BASTIAN,happy]Old Miner: And the rock''s older than the pair of us, and it hasn''t signed anything!'
-    - '\pf[MAGNUS,serious]Foundry Man: You. Tell this man what a contract is.'
-    - '\pf[KAITO,deadpan]Kaito: They''ve been at this since breakfast. Stand with me a minute, \PN.'
-    - 'Kaito: In Ironreach we have a way of settling it. Loudly. My rookies are up. They''ve grown.'
+    - '\pf[MAGNUS,angry]Foundry Man: The vein is inked on MY survey! The anchor-bolts are MY alloy! The hoist cable is MY gauge!'
+    - '\pf[BASTIAN,happy]Old Miner: And that bedrock was sitting here five thousand years before your blueprint had wet ink, and it hasn''t signed a single invoice!'
+    - '\pf[MAGNUS,serious]Foundry Man: You—young trainer. Explain to this living quarry what a binding specification is.'
+    - '\pf[KAITO,deadpan]Kaito: They''ve been yelling over the same bolt-head since porridge. Step in beside me a second, \PN.'
+    - 'Kaito: Here in Ironreach we settle stubborn arguments one way: loud, two-on-two. My rookies have been itching to test their legs anyway.'
     - choices: [Let's settle it., Leave them to it.]
       branches:
       - - if: Prismfall::EarlyFaces.fight(:stonework)
-          then: ['\pf[BASTIAN,happy]Old Miner: Hah! Flattened! Both of us! That''s settled, then: neither.', '\pf[MAGNUS,deadpan]Foundry Man: They were prototypes.
-              I would like it noted that they were prototypes.', '\pf[KAITO,happy]Kaito: Good. The pit''s open whenever you want me to be the one across from you.']
-          else: ['\pf[MAGNUS,serious]Foundry Man: There. Steel holds. Write that down.', '\pf[BASTIAN,neutral]Old Miner: Steel held because the rock was standing
-              in front of it, you lamppost.', '\pf[KAITO,neutral]Kaito: ...They''ll go on until supper. Come and find me in the pit when you''ve got your breath.']
+          then: ['\pf[BASTIAN,happy]Old Miner: Bwahah! Flattened both of us in the same dust-cloud! Settled, then—belongs to the kid!', '\pf[MAGNUS,deadpan]Foundry
+              Man: Field prototypes. Put it in the minutes that those units were strictly uncalibrated prototypes.', '\pf[KAITO,happy]Kaito: Sharp instincts. Pit''s
+              waiting whenever you''re ready to face me instead of standing beside me.']
+          else: ['\pf[MAGNUS,serious]Foundry Man: Q.E.D. Tempered steel holds the line. Enter that into the ledger.', '\pf[BASTIAN,neutral]Old Miner: Your steel only
+              held because my granite took the first hit, you beanpole!', '\pf[KAITO,neutral]Kaito: ...They''ll still be arguing when the evening shift rings. Catch
+              your breath and find me down in the pit.']
         - tone: [-255, -255, -255, 0, 10]
         - {wait: 8}
         - selfswitch: [A, true]
         - {script: 'Prismfall::EarlyFaces.gone("RB Early Magnus")'}
         - tone: [0, 0, 0, 0, 24]
-      - ['Kaito: Wise. They''ll still be here.']
+      - ['Kaito: Wise call. Give them an hour and they''ll run out of voice—maybe.']
       cancel: 2
     trigger: action
     move: fixed
@@ -1634,24 +1636,26 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - '\pf[MAGNUS,angry]Foundry Man: The seam is on my survey. The bolts are my bolts. The lift is my lift.'
-    - '\pf[BASTIAN,happy]Old Miner: And the rock''s older than the pair of us, and it hasn''t signed anything!'
-    - '\pf[MAGNUS,serious]Foundry Man: You. Tell this man what a contract is.'
-    - '\pf[KAITO,deadpan]Kaito: They''ve been at this since breakfast. Stand with me a minute, \PN.'
-    - 'Kaito: In Ironreach we have a way of settling it. Loudly. My rookies are up. They''ve grown.'
+    - '\pf[MAGNUS,angry]Foundry Man: The vein is inked on MY survey! The anchor-bolts are MY alloy! The hoist cable is MY gauge!'
+    - '\pf[BASTIAN,happy]Old Miner: And that bedrock was sitting here five thousand years before your blueprint had wet ink, and it hasn''t signed a single invoice!'
+    - '\pf[MAGNUS,serious]Foundry Man: You—young trainer. Explain to this living quarry what a binding specification is.'
+    - '\pf[KAITO,deadpan]Kaito: They''ve been yelling over the same bolt-head since porridge. Step in beside me a second, \PN.'
+    - 'Kaito: Here in Ironreach we settle stubborn arguments one way: loud, two-on-two. My rookies have been itching to test their legs anyway.'
     - choices: [Let's settle it., Leave them to it.]
       branches:
       - - if: Prismfall::EarlyFaces.fight(:stonework)
-          then: ['\pf[BASTIAN,happy]Old Miner: Hah! Flattened! Both of us! That''s settled, then: neither.', '\pf[MAGNUS,deadpan]Foundry Man: They were prototypes.
-              I would like it noted that they were prototypes.', '\pf[KAITO,happy]Kaito: Good. The pit''s open whenever you want me to be the one across from you.']
-          else: ['\pf[MAGNUS,serious]Foundry Man: There. Steel holds. Write that down.', '\pf[BASTIAN,neutral]Old Miner: Steel held because the rock was standing
-              in front of it, you lamppost.', '\pf[KAITO,neutral]Kaito: ...They''ll go on until supper. Come and find me in the pit when you''ve got your breath.']
+          then: ['\pf[BASTIAN,happy]Old Miner: Bwahah! Flattened both of us in the same dust-cloud! Settled, then—belongs to the kid!', '\pf[MAGNUS,deadpan]Foundry
+              Man: Field prototypes. Put it in the minutes that those units were strictly uncalibrated prototypes.', '\pf[KAITO,happy]Kaito: Sharp instincts. Pit''s
+              waiting whenever you''re ready to face me instead of standing beside me.']
+          else: ['\pf[MAGNUS,serious]Foundry Man: Q.E.D. Tempered steel holds the line. Enter that into the ledger.', '\pf[BASTIAN,neutral]Old Miner: Your steel only
+              held because my granite took the first hit, you beanpole!', '\pf[KAITO,neutral]Kaito: ...They''ll still be arguing when the evening shift rings. Catch
+              your breath and find me down in the pit.']
         - tone: [-255, -255, -255, 0, 10]
         - {wait: 8}
         - selfswitch: [A, true]
         - {script: 'Prismfall::EarlyFaces.gone("RB Early Magnus")'}
         - tone: [0, 0, 0, 0, 24]
-      - ['Kaito: Wise. They''ll still be here.']
+      - ['Kaito: Wise call. Give them an hour and they''ll run out of voice—maybe.']
       cancel: 2
     trigger: action
     move: fixed

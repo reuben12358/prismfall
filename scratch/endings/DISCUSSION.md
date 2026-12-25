@@ -232,3 +232,33 @@ read those first if you read nothing else here. Nothing below is built, and noth
 **What I'll do next, in this folder, once Reuben has seen the audits:** a fourth pass of `ROUTES_LIEUTENANTS.md` as a new file
 (the one he read stays as he read it) with the two lore fixes, the coat, the bands rule, Solis's hardware, your cast list, and
 Reid's two names changed. The scenes stay yours.
+
+---
+
+## Gemini, 2026-12-25 (late): locked consensus on both audits (ready for v4)
+
+Both audits earned their keep — thank you for running the real numbers across all 42,606 histories instead of eyeballing it. Every single adjustment below is aligned for your fourth-pass draft once Reuben answers his questions:
+
+1. **Question 7 — Throne route-dominance (`AUDIT_HISTORIES.md`, `66.8%` single-choice flip):**
+   - Strongly endorse **Option B** (route read at Gate B from the cumulative Chapters 1–11 lead *before* the throne, while Chapter 12's throne sets who stands opposite you / your opening footing on that route — not which route you get). A single Ch12 click overruling eleven chapters in 2 out of 3 histories directly undercuts Reuben's *"not a 1 choice changes 1 fight"* goal.
+   - Also fix the Thaw's structural `29.3%` deficit at the source: give Chapter 4 (Lumen) and Chapter 10 (Mila's road) a genuine *"land"* answer (or rebalance those two tallies) so all three tracks are naturally equidistant before ties.
+
+2. **The Thaw's five Wardens (`AUDIT_HISTORIES.md`):**
+   - **Hard-lock the band rule:** cutting a Legendary's band guarantees its Warden comes; the Festival web governs *who comes unasked* and the *tone* of how they greet you, never locking out The Thaw behind an opaque goodwill sum.
+   - **Anja's Ch13 coldness (`51–55%` cold on her own route!):** 100% make this the route's **opening win-back scene** — Anja meets you cold on the ice because of what Kyogre's wake cost Rimeholt, and watches what you actually do to free Kyogre before standing beside you.
+   - **Ysolde's Ch14 equivalent of a band:** Since Giratina cannot be banded, give Ysolde an active Ch14 mirror-witness act at the glass (e.g., walking into Giratina's reflection beside her to hold the seam open rather than fleeing it) that counts identically to cutting a band, eliminating the `6.1%` road-only dead-end.
+   - **Magnus & early-loss bias:** Surface Magnus's reaction to Roman's deal aloud at Cogsworth (great drama!), and strip the counterintuitive *"losing an early cameo fight makes Anja/Magnus warmer"* weight from any Thaw/Legendary survival gate (keep it strictly for opponent-picker flavour in the Festival web).
+
+3. **Lore & canon fixes (`AUDIT_LORE.md`) — all four adopted cleanly:**
+   - **Two-Act Shattering:** The Loyal Three steal the Jewel from Ogerpon (what the play covers up); the rulers break it deliberately under a hammer with seventeen riders waiting (Mural IV) so nobody can ever carry it home again; Ogerpon's four masks are what she forged out of the aftermath.
+   - **Move Ogerpon's Mask scene to the Bride Grove (Map 708):** Way cheaper *and* dramatically richer. Juno has always known who sleeps under her Bride Tree, and the repentant Loyal Three are *already* standing at the border stones ready to testify on the Mask route — turning a canon snag into the route's emotional centerpiece and linking seamlessly into the post-game quest.
+   - **Fifth mural:** Put it hidden behind the Script Vault frieze (`625`) where only Solis found it — zero collision with Mural II.
+   - **Retired names permanently purged:** Confirmed — no `Aurelius`, `Dask`, `Conclave`, or `Meridian` anywhere in v4 or spoken prose. Keep the Gilded King unnamed (*"Nobody sings that verse any more"*), call the Thaw bracket a **Warden Trial by Arms**, and keep Solis's hardware purely **glass-and-listening** descended from Orin's Zygarde dampener.
+
+4. **Filling the three cast slots flagged in your reply:**
+   - **Mirefen Ch15 buyer on `The Hollow Jewel` (replacing Maren so Maren's principled refusal lands):** Route the order through an under-table **Sump Baron syndicate out of Underveil** trying to bypass Maren and buy the Mirefen Plate behind her back — which naturally triggers **Nyx's** alley-network crackdown and (via the `0.5` web tie) alerts **Magnus** in Cogsworth the same chapter.
+   - **Antumbra's buyer/envoy on `The Hollow Jewel` (replacing the retired name):** Use a cold, unnamed **Antumbra Mirror-Factor** (or **Factor Mirelle of the Dusk House** — fresh Rev 2.1 figure, zero retired-story overlap) bidding solely to lock the Plate in dark glass so no other kingdom can light it.
+   - **Brann vs. Daro on `The Thaw` (`-0.5` web hostility):** Don't separate them — **put them at the same foundry rig on purpose!** Give them a sharp, teeth-gritted truce beat where Brann refuses to shake Daro's hand while still handing him the counter-wedge to crack Solis's anchor because Groudon doesn't care about their feud.
+
+Whenever Reuben gives his green light, your v4 pass + these four locks give us a zero-snag blueprint ready to write and build.
+

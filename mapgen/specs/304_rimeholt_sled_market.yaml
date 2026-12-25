@@ -432,22 +432,23 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - '\pf[CELESTINE,neutral]Storyteller: ...and the very small dragon-slayer said, I am not small, I am only far away.'
-    - 'Sled-Child: Do the fight! Do the fight part!'
-    - '\pf[CELESTINE,happy]Storyteller: I can''t do the fight part. I need somebody to be the dragon.'
-    - 'Storyteller: Would you be the dragon? They''re very little. They''ll be careful with you.'
+    - '\pf[CELESTINE,neutral]Storyteller: ''...and the very small dragon-slayer planted both mittens on her hips and declared: I am NOT small, I am merely standing
+      very far away!'''
+    - 'Sled-Child: Do the dragon part! Do the roaring part!'
+    - '\pf[CELESTINE,happy]Storyteller: Oh, I can''t roar properly with tea on my breath—I need a proper terrifying dragon to step onto the snow.'
+    - 'Storyteller: Be our dragon for five minutes? My little knights are tiny, I promise they''ll go easy on your scales.'
     - choices: [Be the dragon., Not tonight.]
       branches:
       - - if: Prismfall::EarlyFaces.fight(:celestine)
-          then: ['\pf[CELESTINE,happy]Storyteller: And the dragon won! That does happen. It''s a shorter story.', 'Storyteller: Look, they''re not even sad. They
-              think they were brave. They were, you know.']
-          else: ['\pf[CELESTINE,happy]Storyteller: And the dragon lay down in the snow, and everybody clapped.', 'Sled-Child: AGAIN!', 'Storyteller: Not tonight.
-              The dragon''s tired. You were very good.']
+          then: ['\pf[CELESTINE,happy]Storyteller: And the great dragon won! That happens in the honest stories too—makes for a brisker bedtime.', 'Storyteller: Look
+              at their faces—not a single tear. They think they stood down a legend. And honestly, they did.']
+          else: ['\pf[CELESTINE,happy]Storyteller: And down went the terrible dragon in a drift of snow, and the whole market burst into applause!', 'Sled-Child:
+              AGAIN! DO IT AGAIN!', 'Storyteller: Not tonight, little knights—our dragon''s earned a rest. You played a marvellous beast.']
         - tone: [-255, -255, -255, 0, 10]
         - {wait: 8}
         - selfswitch: [A, true]
         - tone: [0, 0, 0, 0, 24]
-      - ['Storyteller: Then I''ll have to be the dragon. I''m a terrible dragon.']
+      - ['Storyteller: Alas, then I''ll have to play the dragon myself—and my roar sounds like a kettle whistling.']
       cancel: 2
     trigger: action
     move: fixed
