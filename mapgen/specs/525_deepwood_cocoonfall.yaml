@@ -213,7 +213,7 @@ events:
     move: fixed
     commands:
     - {script: 'Pokemon.play_cry(:GALVANTULA) rescue nil'}
-    - At the center, a Galvantula the size of a cart, half crystal, sits on a nest of glass silk wound around something that glows faintly green beneath the roots.
+    - At the center, a Galvantula the size of a cart, half crystal, sits on a nest of glass silk wound tight around a pale amber heartwood knot beneath the roots.
     - It turns eight eyes on you. Four of them are glass.
     - boss: {id: GLASS_MATRIARCH, species: GALVANTULA, level: 21, field: BLEED}
     - The Matriarch collapses onto the nest. The ringing drops by half. It thrashes, shedding slivers of crystal.
@@ -235,8 +235,8 @@ events:
     - switch: [GLOAMING_DISGUISED_CELESTINE, false]
     - var: [BRIARWICK_GLASSWOOD, 1]
     - {script: 'pfm_flash(150, 240, 180, 14, 150)'}
-    - Under the nest, a sliver of green light sinks back into the roots as you watch.
-    - 'FIELD NOTES: "Something under the Hollow is holding the wood together. I think I was standing on it. — note to self: ask Tamsin where the Plate is."'
+    - Beneath the nest, the last crystal filaments dim and flake away into fine pale dust.
+    - A cool breeze finally stirs through the Hollow. Somewhere far off in the canopy, a moth clicks its wings.
     - selfswitch: [A, true]
   - cond: {self: A}
     commands: []

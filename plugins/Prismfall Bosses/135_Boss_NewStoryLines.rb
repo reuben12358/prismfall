@@ -13,41 +13,41 @@ module Prismfall
   module Bosses
     NEW_STORY = {
       :KYOGRE_ISENMAR => {
-        :breaks    => { 2 => { :messages => ["The whole of Lake Rime is rising around {1}!"] } },
-        :on_defeat => [{ :messages => ["{1} sank back beneath the waves..."], :result => :defeated }]
+        :breaks    => { 2 => { :messages => ["The lake ice groans and splits! All of Lake Rime surges behind {1}!"] } },
+        :on_defeat => [{ :messages => ["{1} drew the freezing swell back with it, slipping beneath the black water..."], :result => :defeated }]
       },
       :GROUDON_UNDERSANDS => {
         :field     => :VOLCANIC,
-        :intro     => ["The vault floor split open, and Groudon climbed out of it!"],
-        :breaks    => { 1 => { :messages => ["{1} stamps, and the rock under the vault runs like water!"] },
-                        2 => { :messages => ["The Stone Plate is ringing in the wall!", "The molten rock rises to meet {1}!"] } },
-        :on_defeat => [{ :messages => ["{1} sank back into the rock, and the rock closed over it..."], :result => :defeated }],
+        :intro     => ["The mine floor splits along the fault seam, and Groudon hauls itself up through the slag!"],
+        :breaks    => { 1 => { :messages => ["{1} drives a heel into the bedrock! The gallery floor melts into running fire!"] },
+                        2 => { :messages => ["The Stone Plate rings in the dark rock like a struck anvil!", "Fresh magma boils up around {1}'s shoulders!"] } },
+        :on_defeat => [{ :messages => ["{1} lowers its crest into the cooling stone, and the rift seals shut over it..."], :result => :defeated }],
         :description => "Ch13 Darkglass Mine B1F (785): Groudon, woken by the drills"
       },
       :GIRATINA_DEPTHS => {
-        :intro     => ["Every sound in the Depths stops at once...", "Giratina came up out of the rift!"],
-        :breaks    => { 1 => { :messages => ["{1} turns, and the Depths turn over with it!"] },
-                        2 => { :messages => ["The rift behind {1} gives way completely!", "{1} pulls its true shape through from the other side!"] } },
-        :on_defeat => [{ :messages => ["{1} stopped fighting.", "It looks at you for a long time."], :end_battle => 1, :result => :yielded }],
+        :intro     => ["Every drip of water in the Depths stops mid-air...", "Giratina uncoils out of the split glass!"],
+        :breaks    => { 1 => { :messages => ["{1} turns its head, and the whole cavern folds upside down around you!"] },
+                        2 => { :messages => ["The mirror seam behind {1} shatters open!", "{1} drags its true form through from the far side of the glass!"] } },
+        :on_defeat => [{ :messages => ["{1} folds its shadow-wings and goes still.", "Six red eyes hold your gaze for a long, silent moment."], :end_battle => 1, :result => :yielded }],
         :description => "Ch14 Giratina's Reverse Depths (806): Altered, then Origin on the last bar"
       },
       :ZEKROM_ENGINE => {
-        :intro         => ["Zekrom came down through the foundry roof, and every lamp in Strade Works went white!"],
-        :break_message => "The charge around {1} burst!",
-        :on_break      => { :messages => ["{1} drags the lightning back in out of the wires!"] },
-        :breaks        => { 2 => { :field_message => "The furnaces tore loose! The foundry floor collapsed into scrap!" } },
-        :on_defeat     => [{ :messages => ["The storm went out of {1}'s tail.", "It beat its wings once, and went back up through the roof!"],
+        :intro         => ["Zekrom tears straight through the foundry skylight! Every arc-lamp in Strade Works blows out in blinding white!"],
+        :break_message => "The storm-coil around {1} snaps in a shower of blue sparks!",
+        :on_break      => { :messages => ["{1} rips the live current straight out of the foundry walls!"] },
+        :breaks        => { 2 => { :field_message => "The iron gantries buckle! Sparks and twisted girders rain across the foundry floor!" } },
+        :on_defeat     => [{ :messages => ["The blue roar dies out of {1}'s turbine tail.", "With one heavy beat of its wings, it climbs back out through the broken sky!"],
                              :end_battle => 1, :result => :freed }],
         :description   => "Ch15 the Foundry Floor (403): Zekrom, drawn by the Iron Plate in the Crucible's core"
       },
       :RESHIRAM_WYRMREST => {
-        :intro     => ["White fire runs the length of the altar...", "Reshiram came down out of it, looking straight at you!"],
-        :breaks    => { 1 => { :messages => ["The altar stone cracks in the heat! {1}'s fire burns white!"] },
-                        2 => { :messages => ["{1} roars, and all of Wyrmspine roars it back!"] } },
+        :intro     => ["White fire sweeps across the carved stone of Wyrmscar...", "Reshiram descends through the blaze, eyes locked straight onto yours!"],
+        :breaks    => { 1 => { :messages => ["The altar stone splits under the glare! {1}'s tail flares blinding white!"] },
+                        2 => { :messages => ["{1} cries out, and the ridges of Wyrmspine answer in a single roaring echo!"] } },
         :on_defeat => [
           { :condition => proc { |_battle, _battler, _st| Prismfall::Tallies.ruin? },
-            :messages  => ["{1}'s white fire gutters out..."], :end_battle => 1, :result => :weighed },
-          { :messages  => ["{1}'s white fire gentles...", "It folds its wings, and lowers its head."], :end_battle => 1, :result => :weighed }
+            :messages  => ["{1}'s white flame gutters to grey smoke, turning away from you..."], :end_battle => 1, :result => :weighed },
+          { :messages  => ["{1}'s white flame softens to hearthlight...", "It folds its wings and bows its crowned head toward you."], :end_battle => 1, :result => :weighed }
         ],
         :description => "Ch18 Wyrmscar Depths (865), the White-Flame altar"
       }

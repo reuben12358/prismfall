@@ -66,7 +66,7 @@ events:
     commands:
     - if: $game_self_switches[[525, 0, 'MASQ']]
       then:
-      - '\pf[SHELLY,neutral]Shelly: You just... walked in. Where I''m from, nobody walks into the sick places and comes out the same.'
+      - '\pf[SHELLY,neutral]Shelly: You stepped straight through that glass shimmer and calmed it down. Where I''m from, when a wood starts turning wrong like this, nobody walks back out without losing something.'
       - '\pf[SHELLY,happy]Shelly: Before I go, could we have one practice battle? Doubles? I''m supposed to be good at this and I don''t want to be rusty when I get
         home.'
       - if: 'Prismfall.cameo_battle(:FESTIVAL_SHELLY, "Shelly", 1, double: true, field: :SILKWOOD)'

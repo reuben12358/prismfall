@@ -103,7 +103,7 @@ def deepwood():
         {'cond': {'self': 'A'}}]})
     # Shelly's cameo sidequest "Lost in the Gossamer" (CAMEOS.md 1): S181 CAMEO_SHELLY_DONE, V123 CAMEO_QUESTS_DONE
     struggle = "pbReceiveItem(:BRIGHTPOWDER)"   # was TM Struggle Bug, which the base project has no TM for (Gemini review)
-    shelly_end = [say('SHELLY', 'neutral', "You just... walked in. Where I'm from, nobody walks into the sick places and comes out the same."),
+    shelly_end = [say('SHELLY', 'neutral', "You stepped straight through that glass shimmer and calmed it down. Where I'm from, when a wood starts turning wrong like this, nobody walks back out without losing something."),
                   say('SHELLY', 'happy', "Before I go, could we have one practice battle? Doubles? I'm supposed to be good at this and I don't want to be rusty when I get home."),
                   {'if': 'Prismfall.cameo_battle(:FESTIVAL_SHELLY, "Shelly", 1, double: true, field: :SILKWOOD)',
                    'then': [
@@ -744,7 +744,7 @@ def hollow():
             {'cond': {'switch': 'CH2_MATRIARCH_DONE'}, 'trigger': 'touch', 'through': True, 'commands': once(548, 'OUTRO', outro)}]})
     boss = [
         {'script': 'Pokemon.play_cry(:GALVANTULA) rescue nil'},
-        "At the center, a Galvantula the size of a cart, half crystal, sits on a nest of glass silk wound around something that glows faintly green beneath the roots.",
+        "At the center, a Galvantula the size of a cart, half crystal, sits on a nest of glass silk wound tight around a pale amber heartwood knot beneath the roots.",
         "It turns eight eyes on you. Four of them are glass.",
         {'boss': {'id': 'GLASS_MATRIARCH', 'species': 'GALVANTULA', 'level': 21, 'field': 'BLEED'}},   # segment 2 boss: cap 23 - 2
         "The Matriarch collapses onto the nest. The ringing drops by half. It thrashes, shedding slivers of crystal.",
@@ -761,8 +761,8 @@ def hollow():
              "The Matriarch stands. It is whole. Its eyes are dull as buttons. It doesn't look at you. It doesn't look at anything."]]},
         {'switch': ['CH2_MATRIARCH_DONE', True]}, {'switch': ['GLOAMING_DISGUISED_CELESTINE', False]}, {'var': ['BRIARWICK_GLASSWOOD', 1]},
         {'script': 'pfm_flash(150, 240, 180, 14, 150)'},
-        "Under the nest, a sliver of green light sinks back into the roots as you watch.",
-        "FIELD NOTES: \"Something under the Hollow is holding the wood together. I think I was standing on it. — note to self: ask Tamsin where the Plate is.\"",
+        "Beneath the nest, the last crystal filaments dim and flake away into fine pale dust.",
+        "A cool breeze finally stirs through the Hollow. Somewhere far off in the canopy, a moth clicks its wings.",
         {'selfswitch': ['A', True]}]
     E.append({'type': 'event', 'name': 'Glass Matriarch', 'at': P['matriarch'], 'pages': [
         {'graphic': {'sprite': 'Followers/GALVANTULA', 'dir': 'down'}, 'move': 'fixed', 'commands': boss},

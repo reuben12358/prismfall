@@ -300,10 +300,10 @@ module Prismfall
             :title => "Bastion Recon", :map => 973,
             :opening => [
               "\\pf[MAREN,neutral]Broker Maren: Put all three clues together: Calista's resonance needles, Dax's vault keys, and 'the Null-Crown'.",
-              "\\pf[LARCH,surprised]Professor Larch: Good heavens... a synthetic Nineteenth Plate designed to cancel the resonance of the original eighteen!"
+              "\\pf[LARCH,surprised]Professor Larch: Good heavens... a synthetic Nineteenth Plate! Falk even counted the empty eighteenth shrine, and built a crown to cancel every resonance in Velmora!"
             ],
             :climax => [
-              "\\pf[HARLAN,neutral]Harlan: If Falk clamps all eighteen Plates into silence, Velmora's tides, seasons, and living bonds go numb with them.",
+              "\\pf[HARLAN,neutral]Harlan: Seventeen living Plates and one empty seat. If Falk clamps them all into silence, Velmora's tides, seasons, and living bonds go numb with them.",
               "\\pf[ASTRID,neutral]Captain Astrid: Then we don't wait for him to finish soldering it. Kellen's barges are dropping siphon buoys across Hallow Strait right now!"
             ],
             :aftermath => [
@@ -849,7 +849,7 @@ module Prismfall
               "\\pf[LYRA,neutral]Mireya: They are Falk's finest auditors. Clear the sky-bridge so Astrid's fleet can anchor around the outer ring!"
             ],
             :climax => [
-              "\\pf[HARLAN,neutral]Harlan: Sky-bridge clear! Look ahead past the twin pylons... eighteen Plate obelisks suspended above the twilight sea.",
+              "\\pf[HARLAN,neutral]Harlan: Sky-bridge clear! Look ahead past the twin pylons... eighteen obelisks suspended above the twilight sea: seventeen glowing for the Plates, and the eighteenth stone standing bare.",
               "\\pf[HARLAN,neutral]Harlan: And standing dead-center beneath a fractured black spire is Arch-Auditor Valerius Falk."
             ],
             :aftermath => [
@@ -860,7 +860,7 @@ module Prismfall
           3 => {
             :title => "The Eighteen Obelisks", :map => 977,
             :opening => [
-              "\\pf[DORIAN,happy]Dorian: Eighteen Wardens, eighteen unchained obelisks, and the whole sea gleaming below! Quite a stage for an encore!",
+              "\\pf[DORIAN,happy]Dorian: Eighteen Wardens, seventeen living Plates answering the uncarved stone, and the whole sea gleaming below! Quite a stage for an encore!",
               "\\pf[MAREN,happy]Broker Maren: Hey, Falk! Remember those four black-budget siphon caches you hid across Velmora? Astrid and I just blew the master relay!"
             ],
             :climax => [
@@ -875,7 +875,7 @@ module Prismfall
           4 => {
             :title => "Final Post-Game Boss: Arch-Auditor Valerius Falk", :map => 977,
             :opening => [
-              "\\pf[ROWE,neutral]Falk: Eighteen Plates brought storms, droughts, and marvels alike. My Nineteenth Plate brings silence, safety, and certainty.",
+              "\\pf[ROWE,neutral]Falk: Seventeen Plates brought storms, droughts, and miracles alike, and even your empty eighteenth shrine bred myth and war. My Nineteenth Plate closes the ledger with silence, safety, and certainty.",
               "\\pf[ROWE,neutral]Falk: You chose uncertainty for a million souls. Defend that choice before the Null-Crown!"
             ],
             :climax => [
@@ -891,7 +891,7 @@ module Prismfall
             :title => "The Convergence: Arceus", :map => 977,
             :opening => [
               "\\pf[HARLAN,surprised]Harlan: Not chained by a Crucible, not summoned by a ledger... Arceus descended to The Nineteenth Dais of its own free will!",
-              "\\pf[LARCH,happy]Professor Larch: Eighteen unchained Plates humming in harmony with the sea! Step onto the sunburst, \\PN. It is calling only for you."
+              "\\pf[LARCH,happy]Professor Larch: Seventeen unchained Plates humming around the clear eighteenth stone, in harmony with the open sea! Step onto the sunburst, \\PN. It is calling only for you."
             ],
             :climax => [
               "\\pf[HARLAN,neutral]Harlan: Every color of Velmora's sky just met on one ring. Give the Creator the proudest battle of your journey!",
@@ -899,7 +899,7 @@ module Prismfall
             ],
             :aftermath => [
               "\\pf[ASTRID,happy]Captain Astrid: All hands, weigh anchor for Ferrow's Landing and Driftwood Bastion! Sunset harbor feast starts in an hour!",
-              "\\pf[REID,happy]Reid: Come on, Champion! Last one down to the pier buys dinner for all nineteen Wardens!"
+              "\\pf[REID,happy]Reid: Come on, Champion! Last one down to the pier buys dinner for all eighteen Wardens!"
             ]
           },
           6 => {
@@ -988,7 +988,7 @@ module Prismfall
               "\\pf[MAREN,neutral]Broker Maren: Falk hid four off-books siphon caches feeding power to his Null-Crown. First one's humming right beneath Lumen's Under-Grid."
             ],
             :progress => [
-              "\\pf[MAREN,neutral]Broker Maren: Clear the Quorum auditors out of Lumen Under-Grid (181) and crack Siphon Cache #1."
+              "\\pf[MAREN,neutral]Broker Maren: Clear the Quorum auditors out of Lumen Under-Grid and crack Siphon Cache #1."
             ],
             :complete => [
               "\\pf[MAREN,happy]Broker Maren: Cache #1 gutted! Fifty thousand pokedollars off Falk's own payroll plus a crisp Choice Scarf for your trouble."
@@ -1000,7 +1000,7 @@ module Prismfall
               "\\pf[ASTRID,neutral]Captain Astrid: My sonar picked up Falk's second cache anchored under the coral arches of Tide-Vault Shoals. Let's sink it."
             ],
             :progress => [
-              "\\pf[ASTRID,neutral]Captain Astrid: Sweep the eastern Dive reef at Tide-Vault Shoals (972) and pull the plug on Cache #2."
+              "\\pf[ASTRID,neutral]Captain Astrid: Sweep the eastern Dive reef at Tide-Vault Shoals and pull the plug on Cache #2."
             ],
             :complete => [
               "\\pf[ASTRID,happy]Captain Astrid: Down to the seabed it goes! Salvaged a Choice Specs and an Ability Capsule straight from their lockbox."
@@ -1012,7 +1012,7 @@ module Prismfall
               "\\pf[MAREN,neutral]Broker Maren: Third relay is tapped straight into the old Ashkaar Slag-Vault furnaces. Shut it down before Falk draws another watt."
             ],
             :progress => [
-              "\\pf[MAREN,neutral]Broker Maren: Head back to the Slag-Vault (249) and break Siphon Cache #3."
+              "\\pf[MAREN,neutral]Broker Maren: Head back to the Slag-Vault and break Siphon Cache #3."
             ],
             :complete => [
               "\\pf[MAREN,happy]Broker Maren: Three down, one left! Take this Life Orb and Assault Vest off their supply pallet."
@@ -1024,7 +1024,7 @@ module Prismfall
               "\\pf[ASTRID,neutral]Captain Astrid: Last piece of the puzzle is Falk's Master Relay tucked on Ashen Atoll's west thermal shelf. Blow it, and his Null-Crown loses a whole shield bar!"
             ],
             :progress => [
-              "\\pf[MAREN,neutral]Broker Maren: Crack Master Relay #4 on Ashen Atoll (974) before you face Falk atop The Nineteenth Dais."
+              "\\pf[MAREN,neutral]Broker Maren: Crack Master Relay #4 on Ashen Atoll before you face Falk atop The Nineteenth Dais."
             ],
             :complete => [
               "\\pf[MAREN,happy]Broker Maren: Boom! Master Relay #4 is scrap! When you meet Falk on The Nineteenth Dais, his Null-Crown starts one full shield bar down!"
@@ -1096,7 +1096,7 @@ module Prismfall
               "\\pf[HARLAN,neutral]Harlan: Four dormant Zygarde Cores are waking in response to Falk's siphons. Mina traced Core #1 to the cliff road by Breakwater Reach."
             ],
             :progress => [
-              "\\pf[MINA,neutral]Mina: Look for an emerald shimmer along the limestone rim near Breakwater Reach (970) and Route 527."
+              "\\pf[MINA,neutral]Mina: Look for an emerald shimmer along the limestone rim near Breakwater Reach and Lacecliff Walk."
             ],
             :complete => [
               "\\pf[MINA,happy]Mina: Core #1 synced! Twenty percent of the cell network just lit up green on Harlan's compass."
@@ -1108,7 +1108,7 @@ module Prismfall
               "\\pf[HARLAN,neutral]Harlan: Core #2 is humming beneath the basalt arches of the Ironway. Reach it before Quorum prospectors disturb the seam."
             ],
             :progress => [
-              "\\pf[HARLAN,neutral]Harlan: Sweep the Ironway canyon (661) for the second emerald core."
+              "\\pf[HARLAN,neutral]Harlan: Sweep the Ironway canyon for the second emerald core."
             ],
             :complete => [
               "\\pf[HARLAN,happy]Harlan: Half the cell network harmonized! Keep this Zygarde Cell Cube safe, Champion."
@@ -1120,7 +1120,7 @@ module Prismfall
               "\\pf[MINA,neutral]Mina: The third Core answered right when Celebi healed Gloamwood! Let's link it beneath the ancient canopy."
             ],
             :progress => [
-              "\\pf[MINA,neutral]Mina: Check the moss terrace inside Gloamwood (860) for Core #3."
+              "\\pf[MINA,neutral]Mina: Check the moss terrace inside Gloamwood for Core #3."
             ],
             :complete => [
               "\\pf[MINA,happy]Mina: Three cores singing in chorus! Harlan says his friend at the terrace can now teach Core Enforcer too!"
@@ -1132,7 +1132,7 @@ module Prismfall
               "\\pf[HARLAN,neutral]Harlan: The fourth and final Core waits atop Crownhaven's open terrace. Bring the Cell Cube up to meet Zygarde Complete."
             ],
             :progress => [
-              "\\pf[HARLAN,neutral]Harlan: Meet Mina and me on Crownhaven Terrace (491) whenever your team is ready for a Lv. 98 guardian trial."
+              "\\pf[HARLAN,neutral]Harlan: Meet Mina and me on Crownhaven Terrace whenever your team is ready for a Lv. 98 guardian trial."
             ],
             :complete => [
               "\\pf[HARLAN,happy]Harlan: Four cores, one guardian of Velmora's balance. You have earned the right to stand beside Zygarde on The Nineteenth Dais."

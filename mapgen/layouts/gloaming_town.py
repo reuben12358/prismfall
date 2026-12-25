@@ -1376,7 +1376,7 @@ def build_440():
         'bgm': 'Natural Park',
         'field': 'FAIRY_TALE',
         'map_audio': {'bgm': 'Town - Elowen', 'bgs': ''},
-        'tone': [-18, -26, 16, 12],   # Permanent dusk: Pt Eterna violet, rose, firefly-gold!
+        'tone': [4, -6, 22, 0],   # Luminous permanent dusk: violet-rose glow that stays readable under PBDayNight!
         'metadata': {
             'Name': 'Gloaming',
             'Outdoor': True,

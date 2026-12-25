@@ -46,12 +46,12 @@ module Prismfall
       :RG1_CRAGHOLM  => { 2 => { :pre => "\\pf[BASTIAN,angry,,Bastian Ore]Bastian: You locked my miners down here?! Over my dead steel!" },
                           3 => nil },                     # Groudon: already met in Darkglass Mine
       :RG3_CROSSFIRE => { 0 => { :label => "Bout 1/4: Directorate Strike Squad" }, 1 => nil,
-                          2 => { :pre => "\\pf[MAGNUS,angry,,Magnus Volkov]Magnus: You won't leave Cogsworth standing!" } },
+                          2 => { :pre => "\\pf[MAGNUS,angry,,Magnus Volkov]Magnus: My foundry's cold, my street's dark, and you're still walking? Not past me!" } },
       :RG6_EIGHTEEN_GATES => { 3 => nil }                 # Kestrel
     }.freeze
     NEW_STORY_TEXT = {
       :RG1_CRAGHOLM  => { :clear => "Cragholm's seams fracture." },
-      :RG3_CROSSFIRE => { :intro => "Cogsworth and Underveil agree on one thing tonight: you don't leave.",
+      :RG3_CROSSFIRE => { :intro => "Cogsworth's hammers and Underveil's knives haven't agreed in thirty years. Tonight, they agree you don't walk out.",
                           :clear => "Cogsworth's grid bleeds black smoke into Underveil." }
     }.freeze
 

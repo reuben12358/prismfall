@@ -38,7 +38,7 @@ module Prismfall
       16 => { :who => [[:DIRECTORATE_RECON, %w[Halder Vane Issa]], [:MERIDIAN_AGENT_M, %w[Corwin Dace Ott]]], :bird => "MURKROW", :types => [:DARK, :GHOST, :POISON, :STEEL] },
       17 => { :who => [[:THORNGUARD, %w[Bryony Hazel Tarn]], [:THORNWATCH, %w[Ash Rowan Linden]]], :bird => "NOCTOWL", :types => [:GRASS, :FAIRY, :BUG, :PSYCHIC] },
       18 => { :who => [[:ISENMAR_HIRDMAN, %w[Ulf Signe Torvald]], [:ASHKAAR_SOLDIER_F, %w[Mira Tamsa Kesh]]], :bird => "BRAVIARY", :types => [:ICE, :FIRE, :WATER, :GROUND] },
-      19 => { :who => [[:WARDGUARD, %w[Aldous Merrick Voss]], [:THORNGUARD, %w[Ilsabet Fern Maude]]], :bird => "PIDGEOT", :types => [:STEEL, :DRAGON, :FAIRY, :FLYING] }
+      19 => { :who => [[:WARDGUARD, %w[Aldous Merrick Corin]], [:THORNGUARD, %w[Ilsabet Fern Maude]]], :bird => "PIDGEOT", :types => [:STEEL, :DRAGON, :FAIRY, :FLYING] }
     }.freeze
 
     BERRY = { :FIRE => :OCCABERRY, :WATER => :PASSHOBERRY, :ELECTRIC => :WACANBERRY, :GRASS => :RINDOBERRY, :ICE => :YACHEBERRY, :FIGHTING => :CHOPLEBERRY, :POISON => :KEBIABERRY,
@@ -47,17 +47,33 @@ module Prismfall
 
     # [the first one's line, the second one's]. {1}: the type they've heard about
     LINES = {
-      13 => [["That's them. From the poster.", "They're shorter than the poster."], ["My brother's in a cart in Cragholm because of you.", "Mine's not in anything."]],
-      14 => [["Stop there. We're not going to say it twice.", "We rehearsed it, and we're still not."], ["Harlan trained me. He can't stand up yet.", "So we're standing up."]],
-      15 => [["Subject located. I've never got to say that.", "Say it into the radio, then."], ["The Director said not to try this ourselves.", "He says a lot of things."]],
-      16 => [["The lamps went out down here last night.", "We've got our own."], ["I used to have a poster of you.", "She did. She did, it was over the kettle."]],
-      17 => [["You walk loudly for somebody nobody wants to hear.", "The trees told us an hour ago."], ["Celestine asked us not to hate you.", "We're working on it."]],
-      18 => [["Six weeks ago she was trying to burn my wall down.", "I nearly had it, too."], ["We don't agree on anything.", "One thing."]],
-      19 => [["This is the last road. There isn't anybody after us.", "So we'd better be good."], ["I know I can't win this.", "I can count, too. Come on."]]
+      13 => [["Hold it. That's the face from the Cragholm bill.", "Smaller in person than on the poster."],
+             ["My brother's lying in a Cragholm cart because of you.", "Mine never made it back up the shaft."]],
+      14 => [["Drop your pack. We don't call a halt twice out here.", "Practiced it all morning and still don't plan to."],
+             ["Harlan trained my whole squad. He still can't stand on his own.", "So we're standing in his place."]],
+      15 => [["Target sighted on the rail verge. Always wanted to call that in.", "Save it for the wire. Eyes front."],
+             ["Director Orin told us not to engage without heavy backup.", "The Director isn't watching Cogsworth go cold."]],
+      16 => [["Half the alley lamps went dead down here last night.", "Good thing we brought our own flint."],
+             ["Funny. She used to keep your tournament poster over the kettle.", "Shut up and send your lead out."]],
+      17 => [["Heavy boots for someone the whole wood wants quiet.", "Every owl on the ridge called your road an hour back."],
+             ["Warden Celestine told us not to hate you when we found you.", "Still working on that part."]],
+      18 => [["Six weeks back she was trying to burn my barricade down.", "And I nearly had your gate, too."],
+             ["Ashkaar and Isenmar don't agree on the color of snow.", "Agree on you, though."]],
+      19 => [["Last mile before the Gates. Nobody left behind us to stop you.", "Then we'd better make this mile long."],
+             ["Don't look at me like that. I know the odds.", "I can count too. Send out your team."]]
     }.freeze
-    HEARD = ["They said to watch out for {1}.", "It'll be {1}. It's always {1} with this one.", "{1}, they said. Every time. So we packed for it."].freeze
-    THIRD = ["Wait... for... me...", "Sorry. Hill.", "Did I miss it? I didn't miss it. Good."].freeze
-    BEATEN = ["Get him up. Leave the packs. Go.", "Tell the next post. Tell them all of it.", "We slowed you down. That's all we were for."].freeze
+    HEARD = ["Word from the last post was to watch for {1}.",
+             "It's always {1} with you. Every runner said the same.",
+             "The wire said {1}, over and over. So we packed for it.",
+             "Should've switched it up. Everybody on this road knows your {1} tricks."].freeze
+    THIRD = ["Wait... up! Don't finish... without me...",
+             "Sorry! Bad knee on that hill! I'm here!",
+             "Did I miss the fight? Still standing? Good.",
+             "Told you I'd catch up! My turn!"].freeze
+    BEATEN = ["Grab him. Leave the packs. Move!",
+              "Get back to the relay post. Tell them everything they used.",
+              "We bought the next town ten minutes. That's all we came to do.",
+              "Go on, then. The road ahead already heard you coming."].freeze
 
     module_function
 

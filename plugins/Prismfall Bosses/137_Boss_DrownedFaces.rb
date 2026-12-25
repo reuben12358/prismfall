@@ -55,7 +55,7 @@ module Prismfall
       return if quiet
       battle.scene.pbChangePokemon(battler, pkmn)
       battle.scene.pbRefreshOne(battler.index) rescue nil
-      battle.pbDisplay(Prismfall::Bosses.text("When it comes up, {1}'s {2} is standing there.", whose, pkmn.speciesName))
+      battle.pbDisplay(Prismfall::Bosses.text("The black water parts. {1}'s {2} rises where the ripples stop, staring right through you.", whose, pkmn.speciesName))
     end
 
     # Its own face, for good (the last bar)
@@ -92,7 +92,7 @@ module Prismfall
         @bare ||= {}
         @bare[b.index] = @bare[b.index].to_i + 1
         next if @bare[b.index] < BACK_ON
-        battle.pbDisplay(_INTL("It goes under."))
+        battle.pbDisplay(_INTL("It slips back beneath the black water without a splash."))
         st = Prismfall::Bosses.state_for(b)
         wear(battle, b, (st ? st.bars.to_i - st.bars_left.to_i : 0) + battle.turnCount)
       end
@@ -116,19 +116,19 @@ Prismfall::Bosses.register(:ZOROARK_CATHEDRAL, {
   :catch      => false,
   :intro      => proc {
     whose, pkmn = Prismfall::DrownedFaces.faces.first
-    next ["There is something in the water!"] if !pkmn
-    [Prismfall::Bosses.text("{1}'s {2} is standing on the water. {1} is still outside, on the steps.", whose, pkmn.speciesName)]
+    next ["Something stirs under the flooded nave!"] if !pkmn
+    [Prismfall::Bosses.text("{1}'s {2} stands dry-footed on the flooded nave. {1} is still outside, on the steps.", whose, pkmn.speciesName)]
   },
-  :break_message => "It goes under!",
+  :break_message => "The reflection cracks, and it sinks beneath the dark water!",
   :on_break   => { :cure_status => true, :reset_stats => :negative },
   :breaks     => {
     1 => { :proc => proc { |battle, b, _st| Prismfall::DrownedFaces.wear(battle, b, 1); Prismfall::DrownedFaces.learn(battle) } },
     2 => { :proc => proc { |battle, b, _st| Prismfall::DrownedFaces.wear(battle, b, 2); Prismfall::DrownedFaces.learn(battle) }, :stats => { :SPEED => 1 } },
     3 => { :proc => proc { |battle, b, _st| Prismfall::DrownedFaces.wear(battle, b, 3); Prismfall::DrownedFaces.learn(battle) }, :stats => { :SPECIAL_ATTACK => 1 } },
-    4 => { :messages => ["It has run out of faces."], :moves => [:NIGHTDAZE, :FOCUSBLAST, :FLAMETHROWER, :HYPERVOICE],
+    4 => { :messages => ["It has run out of faces. Only red claws and wet fur break the surface now."], :moves => [:NIGHTDAZE, :FOCUSBLAST, :FLAMETHROWER, :HYPERVOICE],
            :proc => proc { |battle, b, _st| Prismfall::DrownedFaces.bare(battle, b); Prismfall::DrownedFaces.learn(battle) } }
   },
-  :on_defeat  => [{ :messages => ["It goes under. Nothing comes up after it but the Plate."], :result => :defeated }],
+  :on_defeat  => [{ :messages => ["The dark water closes over it. Nothing comes up after it but the Plate."], :result => :defeated }],
   :description => "Ruin, Ch16: the Zoroark under the Drowned Cathedral (Illusion, the four rivals' aces), before the Dread Plate"
 })
 

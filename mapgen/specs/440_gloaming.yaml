@@ -6,10 +6,10 @@ map_audio:
   bgm: Town - Elowen
   bgs: ''
 tone:
-- -18
-- -26
-- 16
-- 12
+- 4
+- -6
+- 22
+- 0
 metadata:
   Name: Gloaming
   Outdoor: true

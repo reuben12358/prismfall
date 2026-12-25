@@ -26,12 +26,16 @@ module Prismfall
     # What somebody says who has a quest for you, but not yet. It used to read the quest's title out ("The Sand Crown — come
     # back once you've earned a few more seals!"): now it's a person who hasn't got a job for you today.
     IDLE_LINES = [
-      "Not today, thanks. Ask me again in a while.",
-      "Hm? Oh. No, nothing that wants a Trainer yet.",
-      "I might have something for you one of these days.",
-      "Busy just now. Come by again, though.",
-      "You've the look of somebody on the way somewhere. Go on. I'll still be here.",
-      "I'm still thinking it over. I'll ask you when I've made up my mind."
+      "Not today, thanks. Catch me again when the road settles down.",
+      "Hm? Oh, nothing that needs a Trainer's hands just yet.",
+      "Might have a real job for you once you've seen a bit more of Velmora.",
+      "Swamped at the moment. Swing back through when you're in town next.",
+      "You've got the look of somebody bound somewhere urgent. Go on, I'll still be here.",
+      "Still weighing it over. I'll flag you down once I've made up my mind.",
+      "All quiet on my end today. Ask me again after the next gym.",
+      "No trouble worth your time yet, thankfully. Check back later.",
+      "Waiting on word from down the road before I ask anyone for a favor.",
+      "Nothing pressing right now, Challenger. Keep your boots dry out there."
     ].freeze
 
     def self.idle_line(qid, giver)
