@@ -538,6 +538,13 @@ for _n, _sp, _sw in (('Koko', 'TAPUKOKO', 671), ('Lele', 'TAPULELE', 672), ('Bul
         # (in brackets: Koko's own "all four" line starts with the same words, and || binds looser than &&)
         ('if $game_switches[%d]' % _sw, 'if ($game_switches[%d] || [:caught, :joined].include?((Prismfall::EventMons.status(:PG_%s) rescue nil)))' % (_sw, _sp)),
     ])
+# The Spire's old three-bout streak (493's two desks, 494's Judge) paid 15 BP a set and up to 40 with a streak, for three
+# road trainers with two Pokemon each at Lv 85-94 against a Champion's six at 100: an Ability Patch (40 BP) every three
+# fights. The Spire's own sets pay 5 to 15 for seven restricted Lv 50 battles and a Warden; the Champion Defence 15 for five
+# full teams. It pays 2 now, and up to 5 on a long streak (Reuben, 2026-12-25: "too many freebies").
+for _m, _n in ((493, 'Spire Receptionist'), (493, 'Challenge Reception Desk'), (494, 'Spire Judge')):
+    SUB.setdefault(_m, {}).setdefault(_n, []).append(
+        ('bp_gain = 15 + [($game_variables[621].to_i / 3) * 5, 25].min', 'bp_gain = 2 + [$game_variables[621].to_i / 9, 3].min'))
 for _m, _evs in LEVELS.items():
     for _name, _pairs in _evs.items(): SUB.setdefault(_m, {}).setdefault(_name, []).extend(_pairs)
 

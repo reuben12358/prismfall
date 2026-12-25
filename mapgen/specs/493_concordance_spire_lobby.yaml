@@ -71,7 +71,7 @@ events:
         \         wins += 1\n            $game_variables[621] = $game_variables[621].to_i + 1\n            if $game_variables[621].to_i > $game_variables[622].to_i\n\
         \              $game_variables[622] = $game_variables[621].to_i\n            end\n          else\n            pbMessage(_INTL(\"Challenger {1} ended your\
         \ streak at {2} consecutive wins! Your streak counter resets to 0.\", pick[1], $game_variables[621].to_i))\n            $game_variables[621] = 0\n       \
-        \     break\n          end\n        end\n        if wins == 3\n          bp_gain = 15 + [($game_variables[621].to_i / 3) * 5, 25].min\n          $game_variables[623]\
+        \     break\n          end\n        end\n        if wins == 3\n          bp_gain = 2 + [$game_variables[621].to_i / 9, 3].min\n          $game_variables[623]\
         \ = $game_variables[623].to_i + bp_gain\n          pbMEPlay(\"Slots win\") rescue nil\n          pbMessage(_INTL(\"3-BOUT SET CLEARED! Current Spire Streak:\
         \ {1} (Best: {2}). Earned +{3} BP (Total: {4} BP)!\", $game_variables[621].to_i, $game_variables[622].to_i, bp_gain, $game_variables[623].to_i))\n       \
         \ end\n      end\n    end\n  elsif ch == 1\n    if !$game_switches[160]\n      pbMessage(_INTL(\"Spire Receptionist: The Warden's Gauntlet opens once the\
@@ -122,7 +122,7 @@ events:
         \         wins += 1\n            $game_variables[621] = $game_variables[621].to_i + 1\n            if $game_variables[621].to_i > $game_variables[622].to_i\n\
         \              $game_variables[622] = $game_variables[621].to_i\n            end\n          else\n            pbMessage(_INTL(\"Challenger {1} ended your\
         \ streak at {2} consecutive wins! Your streak counter resets to 0.\", pick[1], $game_variables[621].to_i))\n            $game_variables[621] = 0\n       \
-        \     break\n          end\n        end\n        if wins == 3\n          bp_gain = 15 + [($game_variables[621].to_i / 3) * 5, 25].min\n          $game_variables[623]\
+        \     break\n          end\n        end\n        if wins == 3\n          bp_gain = 2 + [$game_variables[621].to_i / 9, 3].min\n          $game_variables[623]\
         \ = $game_variables[623].to_i + bp_gain\n          pbMEPlay(\"Slots win\") rescue nil\n          pbMessage(_INTL(\"3-BOUT SET CLEARED! Current Spire Streak:\
         \ {1} (Best: {2}). Earned +{3} BP (Total: {4} BP)!\", $game_variables[621].to_i, $game_variables[622].to_i, bp_gain, $game_variables[623].to_i))\n       \
         \ end\n      end\n    end\n  elsif ch == 1\n    if !$game_switches[160]\n      pbMessage(_INTL(\"Spire Receptionist: The Warden's Gauntlet opens once the\
