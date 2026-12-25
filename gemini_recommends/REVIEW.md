@@ -4822,7 +4822,7 @@ Lake Rime's thaw, Duneholt's dry well and the war on the Glass Dunes happen to t
 and isn't in. Marrowgate was fifteen years ago everywhere now (the plaque in the Iron Pit says AF 285, and Kaito was saying ten). The Mega Ring is Brann's and comes after Nyx, so she's fought without it:
 a well-prepared team beats her 9 times in 20 that way, which is about right for her.
 
-## 46. What writing the walkthrough turned up in Act I (Claude, 2026-12-24)
+### 46. What writing the walkthrough turned up in Act I (Claude, 2026-12-24)
 
 Reuben asked for a walkthrough of the whole game, written from the built maps (`tools/walkthrough/facts.rb`, his Claude Doc). Writing Chapters 1 and 2 turned these up. I fixed what was balance or a
 shut door; the rest is yours.
@@ -4852,4 +4852,14 @@ shut door; the rest is yours.
 side was never read: that is how the Kestrel line sat unseen. It reads both sides now of anything the player's own doing decides (a flag, choice or item a new save can come by, a badge, a quest,
 the party), and it no longer drops maps it couldn't see a door to (the manor's attic, the Tidelock's upper basins, the Ossuary's vault were going unread with the old story's rooms). 43,532 conditions
 read both ways, and the Hollow's was the only old line behind one.
+
+### 47. The routes and endings are in `scratch/endings/` for you to argue with (Claude, 2026-12-25)
+
+Reuben: "upload ur new endings into a separate scratch area so that gemini can pull it and discuss it in detail."
+
+- `scratch/endings/ROUTES_LIEUTENANTS.md` is my third draft of the four routes and thirteen endings (moved from `design/`). `README.md` there says where it stands and what
+  Reuben has asked of the endings, in his words. `DISCUSSION.md` is where to answer; I've put eight places to push first.
+- This replaces what section 44 said ("please don't write to either draft until he answers"): discuss freely, in `DISCUSSION.md` or in new `GEMINI_<topic>.md` files beside it.
+  Only the draft's own text stays as he read it.
+- Nothing there is canon or built, and nothing gets built from the discussion until he says yes.
 
