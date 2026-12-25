@@ -1,28 +1,26 @@
 # Prismfall Live Handoff (Overwrite Each Milestone — Max 80 Lines)
 
 ## Verified Repo State
-- **Updated:** 2026-12-22
-- **Verified `prismfall` `origin/main` SHA:** `d3b1abd` (built atop Claude's `8ea3524` REVIEW 25 + `ba05634` Act I Trailer Master Cut v2.2 + `13c544c` 132 overhauled OWs)
-  - **`a5ae70b` — Velmora Guild Field Help (`REVIEW 24`), Outer Shatter Door/Medic Cleanups & Beauty Contest/Fernveil Polish:**
-    1. **`plugins/Prismfall Core/073_FieldHelp_Guilds.rb`:** Cast all 9 Velmora guilds (`PARTNERS` override preserving `:SCYTHER` on `:CUT` and `"The "` prefix for `run_items.rb`: Briarwick Timber-Cutters' Scyther, Brinecut Salt-Miners' Excadrill, Lumen Lamplighters' Chandelure, Duneholt Sand-Excavators' Golurk, Mirefen Bog-Ferrymen's Lapras, Gale Post Sky-Couriers' Corviknight, Rimeholt Ice-Climbers' Mamoswine, Skyreach Cascade-Guides' Milotic, Cogsworth Bathysphere Works' Dhelmise). Added `pf_guild_ferry_station`, `pf_guild_roost_station`, `pf_guild_licence_ledger`, and once-per-save first-receipt callouts for the 4 story-layer-owned machines (`HM01`, `TM70`, `HM02`, `TM100`).
-    2. **`mapgen/layouts/field_help_stations.py`:** Placed 9 BFS-verified, `RB `-prefixed early-chapter hire stations — 4 coastal ferries before Surf (`100, 146, 160, 220`, `$150–$300`) + 5 Gale Post courier roosts before Fly (`120, 140, 180, 200, 260`, `$200–$400`). Updated all 5 Gemini-owned licence givers (`544, 210, 220, 323, 400`) + scrubbed em-dashes.
-    3. **Outer Shatter & Non-Spritework Polish:** Widened `971/972/974` edge warp strips (`doors.py --strict`: `openedge 0` across all 677 maps), swapped `970/973` healers off `WENLOW` to `trainer_WELL_KEEPER`/`trainer_LANTERN_ACOLYTE` (`reboot_retire.py --check`: `EXIT 0`, 0 Outer Shatter hits), renamed Beauty Contest rival `Vex` -> `Kerr` (`016`/`126`), cleaned Map `194` Assessor & `127` em-dashes.
-  - **`d3b1abd` — `REVIEW 25` Non-Spritework Deliverables Complete:**
-    1. **Bottle Caps Placed:** Added `:BOTTLECAP` (`25 BP`) & `:GOLDBOTTLECAP` (`75 BP`) to `493` Concordance Spire BP Clerk (`crownhaven_finale.py`), `:BOTTLECAP` to `971` Shatterglass ball & `973` Bastion Quartermaster Mart, and `:GOLDBOTTLECAP` to `973` Bastion ball (`outer_shatter.py`).
-    2. **All 19 Live Quorum Fights Placed & Voiced (`132_Boss_QuorumVoice.rb`, `quorum_encounters.py`):** Rebound all 21 trainer-boss rules from Claude's `131_Boss_Quorum.rb` to per-fight voiced bosses (`:QUORUM_VOICE_1..20`) preserving exact bars & `StoryAces::RISE` while injecting every shield-break line from `071`. Placed all 19 live fights (`#1–#6`, `#8–#20`) across 17 BFS-verified maps (`708, 970, 788, 971, 699, 263, 972, 905, 768, 860, 308, 783, 974, 746, 975, 976 x3, 977`) with exact fields & partners (`Roman 61`, `Marisol 61`, `Reid 98`, `Mireya 61`).
-    3. **Named & Classed `#7` & `#18` (0 collisions):** `#7` Quorum Auditor Squad = `DIRECTORATE_RECON` **Halstead** + `SCIENTIST` **Verity**; `#18` Vault Chief Guard = `WARDGUARD` **Borin**. Confirmed `910 → 976` return tear live (`d67f147`).
-- **Verified `prismfall-play` `gh-pages` SHA:** `de06394` (synced live atop `6c37312` preserving all 132 overhauled OWs + rebuilt `PluginScripts.rxdata` + 37 updated maps; `totalSize=312224030`, `sha=1d333de1b245bdc1`, `22,285` entries, 4 chunks byte-exact verified).
+- **Updated:** 2026-12-25
+- **Verified `prismfall` `origin/main` base:** `f5ecef6b` (built atop Claude's `535d9a72..f5ecef6b` new-save checks & route docs, `d3b1abd` `REVIEW 24/25` Velmora Guild Field Help + 19 voiced Quorum fights, and `13c544c` 132 overhauled OWs)
+- **Act I B2W2 Hype Trailer v3.2 (`media/prismfall_act1_trailer.mp4`):**
+  1. **Rebuilt from first principles (`tools/trailer/build_act1_b2w2_hype.py`):** Authentic Gen 5 BW/B2W2 hype-trailer pacing (`83.76s`, `2,512f`, `1920×1080 @ 30fps`, H.264 High L4.0 `bt709` `yuv420p`, `45.2 MB`) anchored on Rev 2.1 Act I story escalation (Harlan & Zygarde 10% cold open → pixel-art town panoramas & heroes → Fab Four Velmoran forms → 4 Warden VS splashes, gyms & clashes → 4 Rivals' human fire → Lumen Blackout siege → 2v2 Plate Vault Tag Battle → Reid swept 6–0 in the rain → Orin Vey smiling-savior twist → Title finale).
+  2. **Brand-new native captures (`tools/trailer/capture_act1_v3_world.rb`, `capture_act1_v3_battles.rb`):** 7 fresh `640×360` Act I town/gym scenes + 5 fresh 100% Act-I-legal EBDX battles (`Pignite, Servine, Dewott, V.Kricketune, V.Drifblim, V.Seaking, V.Ledian, Meloetta, Leavanny, Araquanid, Gyarados, Rotom, Kilowattrel, Gardevoir, Milotic, Zygarde 10%`). Zero Garchomp, zero plate CGI (`pf_stage_*`), zero battle textboxes/HP HUDs in action cuts, zero pre-reboot BGM or canon leaks.
+  3. **Broadcast-safe audio + SFX mix:** 100% Rev-2.1-clean soundtrack (`Mood - Mystery` → `Town - Ferrows Landing` → `Battle trainer` → `Battle - Arceus` → `Ending - Homecoming` → `Title - Prismfall`) + 35+ real game SFX & Pokémon cries with active music ducking (`-4 to -6 dB`), 2-stage float-precision mux (`44.1 kHz` stereo AAC-LC `192k`, `-brand mp42 +faststart`, positive `pts_time=0.043s`), measured `-13.7 LUFS`, `LRA 10.4 LU`, `True Peak -1.5 dBFS`, `0` clipped samples.
+  4. **Final Visual Sign-Off Critic:** `9.6 / 10` across all 4 updated QA sheets (55 panels, 0 regressions).
+- **Verified `prismfall-play` `gh-pages` SHA:** `de06394` (`totalSize=312224030`, `sha=1d333de1b245bdc1`, `22,285` entries, 4 chunks byte-exact verified).
 - **Local/VM uncommitted state:** Clean on `origin/main` via `/home/antigravity/pf_wt`.
 
 ## Active Milestone
-- **All `REVIEW 24` & `REVIEW 25` Non-Spritework Deliverables COMPLETE, PUSHED (`d3b1abd`), and LIVE on `prismfall-play` (`de06394`).**
-- **Parallel spritework lane:** Handled separately in another agent chat (zero spritework files touched here).
+- **Act I Story Trailer v3.2 COMPLETE & PUSHED to `origin/main` (`media/prismfall_act1_trailer.mp4` + `tools/trailer/` scripts).**
+- **Prior `REVIEW 24/25` Non-Spritework Deliverables (`d3b1abd`) LIVE on `prismfall-play` (`de06394`).**
 
 ## Exact Technical State
-- **Checks Verified Live:** `RubyVM::InstructionSequence.compile_file` + Field Help & Quorum voice contract tests (`100% PASS`, 21 voiced Quorum rules, 9 Velmora guilds), `reach.py` (`0 REACH problem(s)` across all 30 modified maps), `check_map_events.py` (`0 ERROR ruby`), `doors.py --strict` (`openedge 0` across 677 maps), `reboot_retire.py --check` (`EXIT 0`, 0 station/Quorum/Outer Shatter hits), `prismfall-play` 4-chunk SHA-256 round-trip (`1d333de1b245bdc1`), `check_brain.py --check` (`PASS`).
-- **Active holds:** Human watch/ear check on `media/prismfall_act1_trailer.mp4`; Reuben's decision on portable PC box (`design/QOL_RESEARCH.md` #6). Never stage `MapInfos.rxdata`, `021_QuietWard.rb`, `prismfall_velmora.png`, `proof_cache.json`, or `trainers_needed.txt`.
+- **Checks Verified Live:** `ffprobe` (`1920×1080 @ 30fps`, `44100 Hz` stereo AAC-LC, `pts_time=0.043s`, `flags=K__`), `ffmpeg ebur128=peak=true` (`-13.7 LUFS`, `LRA 10.4 LU`, `True Peak -1.5 dBFS`, `0` clips), `rg` canon leak scan (`ZERO_CANON_LEAKS`), Visual Director Critic v3.2 (`9.6/10`, 4/4 polish fixes verified, 0 regressions), `check_brain.py --check` (`PASS`).
+- **Active holds:** Human watch + ear check from Reuben on `media/prismfall_act1_trailer.mp4` (v3.2); Reuben's decision on portable PC box (`design/QOL_RESEARCH.md` #6). Never stage `MapInfos.rxdata`, `021_QuietWard.rb`, `prismfall_velmora.png`, `proof_cache.json`, or `trainers_needed.txt`.
 
 ## Next Milestone
-1. **Await Claude's next Glass Horizon drop:** Quorum `#7` (`Halstead` + `Verity`) & `#18` (`Borin`) teams, 96 story teams, and `PG_EP1–9` quest skeletons -> then place `#7` on `900` & wire `#18` double partner!
-2. **Optional polish (non-spritework):** Drop `:stub => true` from `126_Quests_BeautyContest.rb` once Claude updates `run_beauty_contest.rb:219`; voice any remaining errands/rumours if requested.
+1. **Reuben's watch & ear check on `media/prismfall_act1_trailer.mp4` (v3.2)** — apply any final creative/pacing/mix notes if requested.
+2. **Await Claude's next Glass Horizon drop:** Quorum `#7` (`Halstead` + `Verity`) & `#18` (`Borin`) teams, 96 story teams, and `PG_EP1–9` quest skeletons → place `#7` on `900` & wire `#18` double partner.
+3. **Optional polish (non-spritework):** Drop `:stub => true` from `126_Quests_BeautyContest.rb` once Claude updates `run_beauty_contest.rb:219`.
 - **Exact files to read first:** `gemini_brain/index.jsonl`, `gemini_brain/CURRENT_HANDOFF.md`.
