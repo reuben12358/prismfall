@@ -289,7 +289,7 @@ events:
           - 'Net Row Brawler: Clean wings, zero broken ribs! Point Makuhita at a real opponent—it lives for the bell.'
           - selfswitch: [A, true]
       - ['Net Row Brawler: Better go buy another round for the harbour crew, then.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_BLACKBELT, dir: down}
@@ -318,7 +318,7 @@ events:
           - 'Net Row Breeder: Look at that keen nose! Mind Nidoran''s horn—she plays rough till she trusts you.'
           - selfswitch: [A, true]
       - ['Net Row Breeder: Right, back to stitching net-holes with numb fingers.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_POKEMONBREEDER, dir: down}

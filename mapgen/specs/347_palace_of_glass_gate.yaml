@@ -185,14 +185,19 @@ events:
   - commands:
     - 'Gate of Veils Warden: This Nidoran slipped straight through the shimmer at the Gate of Veils with ears pinned back and zero fear of the shadow-mist.'
     - 'Gate of Veils Warden: Whatever side of the veil it came from, it belongs with a Trainer who stands tall. Take him?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C12_GIFT_6)
-          then:
-          - 'Gate of Veils Warden: Don''t judge him by his height—he stared down the Gate''s haze without blinking once.'
-          - selfswitch: [A, true]
-      - ['Gate of Veils Warden: He''ll keep pacing the flagstones beside my halberd until you change your mind.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C12_GIFT_6)
+      then: []
+      else: ['Gate of Veils Warden: It only settles next to another Poison type. Bring one along and it''s yours.']
+    - if: pf_event_ready(:EW_C12_GIFT_6)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C12_GIFT_6)
+            then:
+            - 'Gate of Veils Warden: Don''t judge him by his height—he stared down the Gate''s haze without blinking once.'
+            - selfswitch: [A, true]
+        - ['Gate of Veils Warden: He''ll keep pacing the flagstones beside my halberd until you change your mind.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_WARDGUARD, dir: down}
@@ -221,7 +226,7 @@ events:
           - 'Veil Gate Herdsman: Now that''s a presence that keeps trespassers polite! Teach Passimian where to aim that grit.'
           - selfswitch: [A, true]
       - ['Veil Gate Herdsman: Fine—another afternoon breaking up brawls in the vestibule.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_WARDGUARD, dir: down}

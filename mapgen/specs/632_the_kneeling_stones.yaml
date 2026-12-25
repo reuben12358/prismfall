@@ -28,449 +28,285 @@ tileset: 56
 events:
 - type: warp
   name: West to The Marrow Road 1
-  at:
-  - 0
-  - 38
-  to:
-    map: 620
-    x: 127
-    y: 35
-    dir: left
+  at: [0, 38]
+  to: {map: 620, x: 127, y: 35, dir: left}
   se: Door exit
 - type: warp
   name: West to The Marrow Road 2
-  at:
-  - 0
-  - 39
-  to:
-    map: 620
-    x: 127
-    y: 35
-    dir: left
+  at: [0, 39]
+  to: {map: 620, x: 127, y: 35, dir: left}
   se: Door exit
 - type: warp
   name: West to The Marrow Road 3
-  at:
-  - 0
-  - 40
-  to:
-    map: 620
-    x: 127
-    y: 35
-    dir: left
+  at: [0, 40]
+  to: {map: 620, x: 127, y: 35, dir: left}
   se: Door exit
 - type: warp
   name: West to The Marrow Road 4
-  at:
-  - 0
-  - 41
-  to:
-    map: 620
-    x: 127
-    y: 35
-    dir: left
+  at: [0, 41]
+  to: {map: 620, x: 127, y: 35, dir: left}
   se: Door exit
 - type: warp
   name: West to The Marrow Road 5
-  at:
-  - 0
-  - 42
-  to:
-    map: 620
-    x: 127
-    y: 35
-    dir: left
+  at: [0, 42]
+  to: {map: 620, x: 127, y: 35, dir: left}
   se: Door exit
 - type: warp
   name: South to The Leach Canyons 1
-  at:
-  - 34
-  - 53
-  to:
-    map: 621
-    x: 40
-    y: 2
-    dir: down
+  at: [34, 53]
+  to: {map: 621, x: 40, y: 2, dir: down}
   se: Door exit
 - type: warp
   name: South to The Leach Canyons 2
-  at:
-  - 35
-  - 53
-  to:
-    map: 621
-    x: 40
-    y: 2
-    dir: down
+  at: [35, 53]
+  to: {map: 621, x: 40, y: 2, dir: down}
   se: Door exit
 - type: warp
   name: South to The Leach Canyons 3
-  at:
-  - 36
-  - 53
-  to:
-    map: 621
-    x: 40
-    y: 2
-    dir: down
+  at: [36, 53]
+  to: {map: 621, x: 40, y: 2, dir: down}
   se: Door exit
 - type: warp
   name: South to The Leach Canyons 4
-  at:
-  - 37
-  - 53
-  to:
-    map: 621
-    x: 40
-    y: 2
-    dir: down
+  at: [37, 53]
+  to: {map: 621, x: 40, y: 2, dir: down}
   se: Door exit
 - type: warp
   name: South to The Leach Canyons 5
-  at:
-  - 38
-  - 53
-  to:
-    map: 621
-    x: 40
-    y: 2
-    dir: down
+  at: [38, 53]
+  to: {map: 621, x: 40, y: 2, dir: down}
   se: Door exit
 - type: event
   name: Ossarian Caravan Guide
-  at:
-  - 36
-  - 29
+  at: [36, 29]
   pages:
-  - graphic:
-      sprite: NPC 25
-      dir: up
+  - graphic: {sprite: NPC 25, dir: up}
     trigger: action
     move: fixed
-    commands:
-    - 'Caravan Guide: They say they knelt when the Prismfall came over.'
-    - 'Caravan Guide: Looked up, saw the sky breaking, and knelt.'
-    - 'Caravan Guide: Stones aren''t stupid.'
+    commands: ['Caravan Guide: They say they knelt when the Prismfall came over.', 'Caravan Guide: Looked up, saw the sky breaking, and knelt.', 'Caravan Guide: Stones
+        aren''t stupid.']
     story: ch7
 - type: event
   name: Crossroads Water-Bearer
-  at:
-  - 14
-  - 48
+  at: [14, 48]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: right
+  - graphic: {sprite: NPC 14, dir: right}
     trigger: action
     commands:
-    - script: "pbMessage(_INTL(\"Water-Bearer: Long march east from Duneholt's Marrow Road! Share our shaded tent and let\
-        \ me cool down your Pokémon.\"))\nif pbConfirmMessage(_INTL(\"Restore your party's HP and PP?\"))\n  pbSEPlay(\"Heal\
-        \ party\", 80, 100)\n  pbFadeOutIn do\n    $player.heal_party if $player\n  end\n  pbMessage(_INTL(\"Water-Bearer:\
-        \ Rested and ready! South drops down into the Leach Canyons toward Charwell.\"))\nend"
+    - {script: "pbMessage(_INTL(\"Water-Bearer: Long march east from Duneholt's Marrow Road! Share our shaded tent and let me cool down your Pokémon.\"))\nif pbConfirmMessage(_INTL(\"\
+        Restore your party's HP and PP?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn do\n    $player.heal_party if $player\n  end\n  pbMessage(_INTL(\"\
+        Water-Bearer: Rested and ready! South drops down into the Leach Canyons toward Charwell.\"))\nend"}
 - type: event
   name: Embalmer Roadblock Warden
-  at:
-  - 65
-  - 26
+  at: [65, 26]
   pages:
-  - graphic:
-      sprite: NPC 15
-      dir: left
+  - graphic: {sprite: NPC 15, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - 'Embalmer Warden: Road east to Vigil is sealed by order of the Embalmers. Come back when Antumbra''s bells toll.'
+    commands: ['Embalmer Warden: Road east to Vigil is sealed by order of the Embalmers. Come back when Antumbra''s bells toll.']
 - type: event
   name: Sanctuary Sigilyph
-  at:
-  - 32
-  - 18
+  at: [32, 18]
   pages:
-  - graphic:
-      sprite: Followers/SIGILYPH
-      dir: down
+  - graphic: {sprite: Followers/SIGILYPH, dir: down}
     trigger: action
     move: fixed
     commands:
-    - se: Cries/SIGILYPH
+    - {se: Cries/SIGILYPH}
     - Sigilyph hovers silently between the bowed sandstone monoliths, keeping ancient watch.
 - type: event
   name: Dusk-Shadow Buried Door (Secret)
-  at:
-  - 36
-  - 10
+  at: [36, 10]
   pages:
   - trigger: action
     commands:
-    - script: "if $game_switches[794]\n  pbMessage(_INTL(\"The ancient carved threshold beneath the north mesa stays sealed\
-        \ tight, its dusk-shadow cache already claimed.\"))\nelse\n  pbSEPlay(\"Mining reveal\", 75, 110) rescue nil\n  pfm_flash(235,\
-        \ 190, 140, 10, 130)\n  pbMessage(_INTL(\"All nine bowed stones cast their long shadows directly onto this buried\
-        \ sandstone lintel beneath the north rim!\"))\n  pbMessage(_INTL(\"Brushing away the red drift uncovers a carved offering\
-        \ niche holding Light Clay and a Rare Bone!\"))\n  pbReceiveItem(:LIGHTCLAY)\n  pbReceiveItem(:RAREBONE)\n  $game_switches[794]\
-        \ = true\nend"
+    - {script: "if $game_switches[794]\n  pbMessage(_INTL(\"The ancient carved threshold beneath the north mesa stays sealed tight, its dusk-shadow cache already\
+        \ claimed.\"))\nelse\n  pbSEPlay(\"Mining reveal\", 75, 110) rescue nil\n  pfm_flash(235, 190, 140, 10, 130)\n  pbMessage(_INTL(\"All nine bowed stones cast\
+        \ their long shadows directly onto this buried sandstone lintel beneath the north rim!\"))\n  pbMessage(_INTL(\"Brushing away the red drift uncovers a carved\
+        \ offering niche holding Light Clay and a Rare Bone!\"))\n  pbReceiveItem(:LIGHTCLAY)\n  pbReceiveItem(:RAREBONE)\n  $game_switches[794] = true\nend"}
 - type: trainer
   name: Psychic Ezra
-  at:
-  - 36
-  - 24
+  at: [36, 24]
   sprite: trainer_PSYCHIC_M
   dir: down
   sight: 4
-  trainer:
-  - PSYCHIC_M
-  - Ezra
-  intro: 'Psychic Ezra: Nine stones bowed toward one vanished light... Can you feel the resonance pulsing underfoot? Battle
-    me!'
+  trainer: [PSYCHIC_M, Ezra]
+  intro: 'Psychic Ezra: Nine stones bowed toward one vanished light... Can you feel the resonance pulsing underfoot? Battle me!'
   after: 'Psychic Ezra: The stones kneel to something. Not to me, clearly.'
   field: DESERT
 - type: trainer
   name: Black Belt Navid
-  at:
-  - 48
-  - 40
+  at: [48, 40]
   sprite: trainer_BLACKBELT
   dir: left
   sight: 4
-  trainer:
-  - BLACKBELT
-  - Navid
-  intro: 'Black Belt Navid: Duneholt west, Charwell south, Vigil east — I train at the crossroads of Ossaria! Show me your
-    form!'
+  trainer: [BLACKBELT, Navid]
+  intro: 'Black Belt Navid: Duneholt west, Charwell south, Vigil east — I train at the crossroads of Ossaria! Show me your form!'
   after: 'Black Belt Navid: Duneholt, Charwell, Vigil. I''ll take the long way to all three.'
   field: DESERT
 - type: trainer
   name: Picnicker Dalia
-  at:
-  - 22
-  - 39
+  at: [22, 39]
   sprite: trainer_PICNICKER
   dir: down
   sight: 4
-  trainer:
-  - PICNICKER
-  - Dalia
-  intro: 'Picnicker Dalia: Everyone hurries past the Kneeling Stones without stopping for lunch! Since you paused, battle
-    me!'
+  trainer: [PICNICKER, Dalia]
+  intro: 'Picnicker Dalia: Everyone hurries past the Kneeling Stones without stopping for lunch! Since you paused, battle me!'
   after: 'Picnicker Dalia: A crossroads picnic. Everyone passes, nobody stops. You stopped.'
   field: DESERT
 - type: sign
   name: Ossaria Crossroads Post
-  at:
-  - 32
-  - 43
+  at: [32, 43]
   post: false
   text: '← DUNEHOLT · ↓ CHARWELL & THE LEACH · → VIGIL (closed: "BY ORDER OF THE EMBALMERS. WE''RE BUSY.").'
 - type: sign
   name: Kneeling Stones Lore Plaque
-  at:
-  - 35
-  - 21
+  at: [35, 21]
   post: false
-  text: THE NINE KNEELING STONES — "Wind-carved pilgrims bowed before the sky's breaking. At dusk, their nine shadows point
-    north to a single buried door."
+  text: THE NINE KNEELING STONES — "Wind-carved pilgrims bowed before the sky's breaking. At dusk, their nine shadows point north to a single buried door."
 - type: sign
   name: Embalmers Closure Sign
-  at:
-  - 65
-  - 24
+  at: [65, 24]
   post: false
   text: EAST TO VIGIL — CLOSED BY ORDER OF THE EMBALMERS. "We're busy."
 - type: sign
   name: West Marrow Road Sign
-  at:
-  - 8
-  - 37
+  at: [8, 37]
   post: false
   text: WEST TO THE MARROW ROAD — Fossil terraces & Duneholt.
 - type: item
   name: Item 632 SmoothRock
-  at:
-  - 15
-  - 17
+  at: [15, 17]
   item: SMOOTHROCK
 - type: item
   name: Item 632 TwistedSpoon
-  at:
-  - 56
-  - 17
+  at: [56, 17]
   item: TWISTEDSPOON
 - type: item
   name: Item 632 UltraBall
-  at:
-  - 47
-  - 48
+  at: [47, 48]
   item: ULTRABALL
 - type: item
   name: Hidden 632 Nugget
-  at:
-  - 36
-  - 15
+  at: [36, 15]
   item: NUGGET
   hidden: true
 - type: event
   name: Box c06_tog_1 plaque
-  at:
-  - 42
-  - 13
+  at: [42, 13]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - script: pf_box_plaque(:c06_tog_1)
+    - {script: 'pf_box_plaque(:c06_tog_1)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: pf_box_plaque
-      dir: down
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 6
+      var: [STORY_CHAPTER, 6]
   story: puzzle_boxes
 - type: event
   name: Box c06_tog_1 0
-  at:
-  - 44
-  - 13
+  at: [44, 13]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - script: pf_box(:c06_tog_1, 0)
+    - {script: 'pf_box(:c06_tog_1, 0)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: pf_box_pedestal
-      dir: down
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 6
+      var: [STORY_CHAPTER, 6]
   story: puzzle_boxes
 - type: event
   name: Box c06_tog_1 1
-  at:
-  - 46
-  - 13
+  at: [46, 13]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - script: pf_box(:c06_tog_1, 1)
+    - {script: 'pf_box(:c06_tog_1, 1)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: pf_box_pedestal
-      dir: down
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 6
+      var: [STORY_CHAPTER, 6]
   story: puzzle_boxes
 - type: event
   name: Box c06_tog_1 2
-  at:
-  - 48
-  - 13
+  at: [48, 13]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - script: pf_box(:c06_tog_1, 2)
+    - {script: 'pf_box(:c06_tog_1, 2)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: pf_box_pedestal
-      dir: down
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 6
+      var: [STORY_CHAPTER, 6]
   story: puzzle_boxes
 - type: event
   name: Box c06_tog_1 3
-  at:
-  - 50
-  - 13
+  at: [50, 13]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - script: pf_box(:c06_tog_1, 3)
+    - {script: 'pf_box(:c06_tog_1, 3)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: pf_box_pedestal
-      dir: down
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 6
+      var: [STORY_CHAPTER, 6]
   story: puzzle_boxes
 - type: event
   name: Box c06_tog_1 4
-  at:
-  - 52
-  - 13
+  at: [52, 13]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - script: pf_box(:c06_tog_1, 4)
+    - {script: 'pf_box(:c06_tog_1, 4)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: pf_box_pedestal
-      dir: down
+    graphic: {sprite: pf_box_pedestal, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 6
+      var: [STORY_CHAPTER, 6]
   story: puzzle_boxes
 - type: event
   name: EW static FLYGON
-  at:
-  - 50
-  - 28
+  at: [50, 28]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - se: Cries/FLYGON
-    - A Flygon rests atop the sunlit Kneeling Stones, red-rimmed wings humming a low desert chord. It lifts its head cleanly
-      at your approach.
-    - choices:
-      - Approach it.
-      - Leave it be.
+    - {se: Cries/FLYGON}
+    - A Flygon rests atop the sunlit Kneeling Stones, red-rimmed wings humming a low desert chord. It lifts its head cleanly at your approach.
+    - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C06_STATIC_2))'
           then:
-          - selfswitch:
-            - A
-            - true
+          - selfswitch: [A, true]
       - []
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
-    graphic:
-      sprite: Followers/FLYGON
-      dir: down
+    graphic: {sprite: Followers/FLYGON, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 6
+      var: [STORY_CHAPTER, 6]
     step_anime: true
   - commands: []
     trigger: action
     move: fixed
-    cond:
-      self: A
+    cond: {self: A}
   story: event_wave
 raw: data/raw/632.npy

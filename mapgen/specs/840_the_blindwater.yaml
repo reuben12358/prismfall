@@ -137,8 +137,8 @@ events:
     commands:
     - {script: "if $game_switches[914]\n  pbMessage(_INTL(\"Stamped in green brass on the titanic pier: 'LUMEN CONCOURSE PILING IV — ZENITH PLATEAU BEARING WALL.'\
         \ Whole boulevards hum far overhead.\"))\nelse\n  pbSEPlay(\"Item get\", 90, 100) rescue nil\n  pbMessage(_INTL(\"You Surf down a hidden side-channel directly\
-        \ beneath Lumen City's massive brass foundation piers! The hum of Meridian's upper turbines vibrates through the black water!\"))\n  pbMessage(_INTL(\"Wedged\
-        \ into an engineer's inspection niche on Pier IV lies a forgotten high-voltage cache!\"))\n  pbReceiveItem(:MAGNET)\n  pbReceiveItem(:MAXPOTION)\n  $game_switches[914]\
+        \ beneath Lumen City's massive brass foundation piers! The hum of the Directorate's upper turbines vibrates through the black water!\"))\n  pbMessage(_INTL(\"\
+        Wedged into an engineer's inspection niche on Pier IV lies a forgotten high-voltage cache!\"))\n  pbReceiveItem(:MAGNET)\n  pbReceiveItem(:MAXPOTION)\n  $game_switches[914]\
         \ = true\nend"}
 - type: event
   name: Singing Blindwater Boatman (Rest Camp)
@@ -479,7 +479,7 @@ events:
           then:
           - selfswitch: [A, true]
       - []
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: Followers/POLITOED, dir: down}

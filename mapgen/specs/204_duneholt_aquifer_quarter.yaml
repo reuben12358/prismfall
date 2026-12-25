@@ -64,7 +64,7 @@ events:
   name: Aquifer Quarter Sign
   at: [5, 17]
   post: false
-  text: DUNEHOLT — AQUIFER QUARTER. ← Terrace Bazaar · ↓ The Sinkwells · → Meridian Deep-Works.
+  text: DUNEHOLT — AQUIFER QUARTER. ← Terrace Bazaar · ↓ The Sinkwells · → Directorate Deep-Works.
   fixed: true
 - type: sign
   name: Deep-Works Warning Sign
@@ -73,14 +73,14 @@ events:
   text: MERIDIAN DEEP-WORKS — BY LICENSE OF PRINCE-ELECTOR KASSAN. Authorized drill crews & Directorate officers only.
   fixed: true
 - type: event
-  name: Meridian Foreman
+  name: Directorate Foreman
   at: [34, 21]
   pages:
   - graphic: {sprite: trainer_SCIENTIST, dir: down}
     trigger: action
     move: fixed
-    commands: ['Meridian Foreman: Watch your footing on the derrick terrace — those brass collars run straight down into the deep aquifer seam.', 'Meridian Foreman:
-        Licensed by Prince-Elector Kassan himself. If the well drops another rung, take it up with the Palace.']
+    commands: ['Directorate Foreman: Watch your footing on the derrick terrace — those brass collars run straight down into the deep aquifer seam.', 'Directorate
+        Foreman: Licensed by Prince-Elector Kassan himself. If the well drops another rung, take it up with the Palace.']
   fixed: true
 - type: event
   name: Directorate Sergeant
@@ -89,7 +89,7 @@ events:
   - graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: left}
     trigger: action
     move: fixed
-    commands: ['Meridian Security Directorate. Move along, citizen.', We've had reports of Hollow saboteurs nosing around the drill cables. This shaft stays under
+    commands: ['Directorate Security Directorate. Move along, citizen.', We've had reports of Hollow saboteurs nosing around the drill cables. This shaft stays under
         Accord protection.]
   - commands: []
     trigger: action
@@ -97,7 +97,7 @@ events:
     cond:
       var: [CH6_STEP, 3]
     story: ch6
-  - commands: ['Meridian Security Directorate. Move along, citizen.', We've had reports of Hollow saboteurs nosing around the drill cables. This shaft stays under
+  - commands: ['Directorate Security Directorate. Move along, citizen.', We've had reports of Hollow saboteurs nosing around the drill cables. This shaft stays under
         Accord protection.]
     trigger: action
     move: fixed
@@ -135,7 +135,7 @@ events:
     move: fixed
     commands: ['Well-Keeper: These oasis wheels lift turquoise spring water straight up to the Bazaar cisterns.', 'Well-Keeper: Head south past the lower stone bridge
         to reach the Sinkwells — they''ve been feeling the drawdown worst of all.']
-  - commands: ['Well-keeper: Six hundred years, there was water at the bottom of that. Then Meridian put Drill Nine through the floor of it. Now there''s something
+  - commands: ['Well-keeper: Six hundred years, there was water at the bottom of that. Then the Directorate put Drill Nine through the floor of it. Now there''s something
         at the bottom that breathes.']
     trigger: action
     move: fixed
@@ -929,11 +929,11 @@ events:
         - turn_left
         wait: true
     - move:
-        who: Meridian Foreman
+        who: Directorate Foreman
         route: [turn_right]
         wait: true
-    - 'Meridian Foreman: The cores! The CORES are loose!'
-    - 'Meridian Foreman: Somebody''s cut the collars—'
+    - 'Directorate Foreman: The cores! The CORES are loose!'
+    - 'Directorate Foreman: Somebody''s cut the collars—'
     - move:
         who: Bereaved (fence) 1
         route:
@@ -1027,7 +1027,7 @@ events:
         - turn_down
         wait: true
     - 'Directorate Sergeant: By Mandate of the Accord! Everyone STOP!'
-    - 'Directorate Sergeant: Those are Meridian assets!'
+    - 'Directorate Sergeant: Those are Directorate assets!'
     - 'Directorate Sergeant: Those children are aiding saboteurs. Take them.'
     - move:
         who: Officer (drill) 1
@@ -1935,8 +1935,8 @@ events:
     - {script: 'pbSEPlay("GUI trainer card open", 75, 95)'}
     - {wait: 16}
     - ISENMAR REGIONAL MORTALITY REGISTER — RIMEHOLT HARBOUR & NET ROW, AF 286–295.
-    - '\pf[VOSS,neutral,,Voss (Oasis Tea)]Voss: Read column three. Before Meridian built Rimeholt''s geothermal heating Lattice: four hundred and twelve elders and
-      infants lost to February frost in a single bad winter.'
+    - '\pf[VOSS,neutral,,Voss (Oasis Tea)]Voss: Read column three. Before the Directorate built Rimeholt''s geothermal heating Lattice: four hundred and twelve elders
+      and infants lost to February frost in a single bad winter.'
     - 'Voss: Now turn the page to AF 295—the first winter our coils held forty degrees across Lake Rime. Eleven.'
     - '\pf[ROOK,shocked,,Rook (Oasis Tea)]Rook: ...Four hundred down to eleven...?'
     - '\pf[VOSS,neutral,,Voss (Oasis Tea)]Voss: A forest burns deadwood to feed its saplings, \PN. A river cuts granite to reach the sea.'
@@ -2100,14 +2100,19 @@ events:
   - commands:
     - 'Aquifer Digger: This Sandshrew keeps burrowing straight through the Aquifer Quarter''s mortar and turning our side-alleys into surprise wading pools.'
     - 'Aquifer Digger: We''re out of lime plaster and patience. Take this enthusiastic digger somewhere with sand to spare?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C05_GIFT_1)
-          then:
-          - 'Aquifer Digger: Point it at dunes, not cistern walls—it takes pride in a clean tunnel.'
-          - selfswitch: [A, true]
-      - ['Aquifer Digger: Splendid. Somebody hand me another bucket before the cellar floats away.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C05_GIFT_1)
+      then: []
+      else: ['Aquifer Digger: It sleeps the night through. Come by in daylight and it''s yours.']
+    - if: pf_event_ready(:EW_C05_GIFT_1)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C05_GIFT_1)
+            then:
+            - 'Aquifer Digger: Point it at dunes, not cistern walls—it takes pride in a clean tunnel.'
+            - selfswitch: [A, true]
+        - ['Aquifer Digger: Splendid. Somebody hand me another bucket before the cellar floats away.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_WELL_KEEPER, dir: down}

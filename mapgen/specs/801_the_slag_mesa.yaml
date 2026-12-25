@@ -225,7 +225,7 @@ events:
   dir: right
   sight: 3
   trainer: [SCIENTIST, Hale]
-  intro: Meridian Remediation Zone survey! Poison and Steel thrive in the Wasteland — let us log your combat telemetry!
+  intro: Directorate Remediation Zone survey! Poison and Steel thrive in the Wasteland — let us log your combat telemetry!
   after: Telemetry noted! You handle Wasteland slag better than our bulldozers.
   field: WASTELAND
   story_trainer: ch16
@@ -317,7 +317,7 @@ events:
 
     Where the sun freezes at a quarter to twelve.'
 - type: sign
-  name: Meridian Remediation Sign
+  name: Directorate Remediation Sign
   at: [58, 26]
   post: false
   text: REMEDIATION ZONE — UNITY THROUGH INDUSTRY. (The iron signboard is flaking away in rust.)
@@ -430,7 +430,7 @@ events:
           then:
           - selfswitch: [A, true]
       - []
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: Followers/SINISTCHA, dir: down}
@@ -459,7 +459,7 @@ events:
           - 'Slag Mesa Prospector: Safe and snug in the grit! Keep Azurill on level ground—it loves a downhill bounce.'
           - selfswitch: [A, true]
       - ['Slag Mesa Prospector: Great—time to tie a tether to my belt again.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_HIKER, dir: down}

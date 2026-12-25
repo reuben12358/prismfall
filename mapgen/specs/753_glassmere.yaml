@@ -409,14 +409,19 @@ events:
   - commands:
     - 'Glassmere Sage: This Oranguru has sat beside Glassmere longer than I''ve had grey hair, handing quiet counsel to lost travellers with a flick of its leaf-fan.'
     - 'Glassmere Sage: This morning it pointed down the road and looked square at me. It wants a Trainer—not a hermit. Take it?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C12_GIFT_1)
-          then:
-          - 'Glassmere Sage: Listen when it tilts its head—it sees two turns ahead of most humans.'
-          - selfswitch: [A, true]
-      - ['Glassmere Sage: It is patient. It will sit by the water until the right stride passes again.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C12_GIFT_1)
+      then: []
+      else: ['Glassmere Sage: It sleeps the night through. Come by in daylight and it''s yours.']
+    - if: pf_event_ready(:EW_C12_GIFT_1)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C12_GIFT_1)
+            then:
+            - 'Glassmere Sage: Listen when it tilts its head—it sees two turns ahead of most humans.'
+            - selfswitch: [A, true]
+        - ['Glassmere Sage: It is patient. It will sit by the water until the right stride passes again.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_CHANNELER, dir: down}
@@ -445,7 +450,7 @@ events:
           - 'Glassmere Fisher: Now THAT''S a proper fishing beak! Let Swablu perch on your pack—it sings folk straight to sleep.'
           - selfswitch: [A, true]
       - ['Glassmere Fisher: Another afternoon untangling feathers from wet line, then.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_FISHERMAN, dir: down}

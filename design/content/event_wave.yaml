@@ -20,6 +20,10 @@ events:
   taken: Keep an eye on your tent pegs—he'll turn 'em into a seawall before the kettle boils.
   after: The nets held through three squalls. Still find neat little twine stubs in my boots and smile like a fool.
   decline: Fair enough. Guess I'm buying hemp twine by the barrel again.
+  cost:
+    kind: item
+    item: POTION
+  cost_line: It took a knock out there. One {item} for it and it's yours.
 - id: EW_C01_GIFT_2
   kind: gift
   chapter: 1
@@ -37,6 +41,9 @@ events:
   taken: Watch her ears—when she's proud of herself, she curls both tips up like ribbon.
   after: Only the alley cats sniff my lamp-posts now, and they don't look half as pleased with the flame.
   decline: No rush, traveller. She's got six more lamp-posts to audit tonight anyway.
+  cost:
+    kind: night
+  cost_line: It hides till dark, mind. Come by at night and it's yours.
 - id: EW_C01_GIFT_3
   kind: gift
   chapter: 1
@@ -54,6 +61,10 @@ events:
   taken: Check its mug before you cast off. If it goes slate-grey, tie your hat to your chin.
   after: Back to tapping brass mercury tubes. Never knew glass could look so smug about being slower.
   decline: Suit yourself. It'll just sit here sulking at a perfectly decent drizzle.
+  cost:
+    kind: show
+    type: NORMAL
+  cost_line: It only settles next to another {type} type. Bring one along and it's yours.
 - id: EW_C01_GIFT_4
   kind: gift
   chapter: 1
@@ -71,6 +82,9 @@ events:
   taken: When it gets bored it tunnels straight down—keep it moving or you'll lose your camp-stool.
   after: Crates come off the ferry untouched now. Funny how much I miss those tidy little tooth marks.
   decline: All right then. Somebody tell the grocer his turnips are down to a dozen.
+  cost:
+    kind: fight
+  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
 - id: EW_C01_GIFT_5
   kind: gift
   chapter: 1
@@ -88,6 +102,9 @@ events:
   taken: Keep it dry and warm and it'll smell like Sunday morning for the whole trek.
   after: The sourdough rises without wagging its tail now. Honestly? The kitchen feels half-empty.
   decline: Well, if you hear a brioche barking down the lane, you'll know I slipped up.
+  cost:
+    kind: day
+  cost_line: It sleeps the night through. Come by in daylight and it's yours.
 - id: EW_C01_STATIC_1
   kind: static
   chapter: 1
@@ -211,6 +228,9 @@ events:
   taken: Keep your cloak hem clear of the back jaws—it gets affectionate with its teeth.
   after: The broadcloth comes off the frame unchewed now. Almost looks too polite.
   decline: Right then. Back to weaving with iron thimbles on both hands.
+  cost:
+    kind: night
+  cost_line: It hides till dark, mind. Come by at night and it's yours.
 - id: EW_C02_GIFT_2
   kind: gift
   chapter: 2
@@ -228,6 +248,10 @@ events:
   taken: Give it a good twirl now and then—nothing cheers a Milcery up faster than a spin.
   after: My counter smells of burnt sugar again, not whipped cream. Still catch myself humming to the trays.
   decline: Ah, stay put then, little dollop. Just stop winking at the butter knives.
+  cost:
+    kind: show
+    type: FAIRY
+  cost_line: It only settles next to another {type} type. Bring one along and it's yours.
 - id: EW_C02_GIFT_3
   kind: gift
   chapter: 2
@@ -245,6 +269,9 @@ events:
   taken: When its tail goes stiff as a pike, don't argue—look where it's pointing.
   after: Slept right through till sunrise for the first time in years. Patrat would've fined me for slacking.
   decline: No worries. One more quiet patrol won't hurt either of us.
+  cost:
+    kind: fight
+  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
 - id: EW_C02_GIFT_4
   kind: gift
   chapter: 2
@@ -262,6 +289,9 @@ events:
   taken: Don't let the size fool you—it'll chew through a ship's hawser if you give it the nod.
   after: The rakes are straight and the salt-bags untouched, though the shed feels mighty dull without its chatter.
   decline: Suit yourself. Shed's safer with it in the rafters anyway.
+  cost:
+    kind: day
+  cost_line: It sleeps the night through. Come by in daylight and it's yours.
 - id: EW_C02_GIFT_5
   kind: gift
   chapter: 2
@@ -279,6 +309,10 @@ events:
   taken: Never rush it while it's rolling. One day that clay ball's going to hold something extraordinary.
   after: Sheets dry spotless now, and nobody leaves little blue marbles lined up by my door.
   decline: Fair enough—guess I'm rinsing indigo fingerprints off the linen again.
+  cost:
+    kind: item
+    item: POTION
+  cost_line: It took a knock out there. One {item} for it and it's yours.
 - id: EW_C02_GIFT_6
   kind: gift
   chapter: 2
@@ -296,6 +330,9 @@ events:
   taken: Give it a high ridge and it'll map the whole valley for you before you lace your boots.
   after: Nothing left to watch but thistles, and the crows know it. They've got positively cheekier.
   decline: No bother. It can keep glaring at the crows a while longer.
+  cost:
+    kind: fight
+  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
 - id: EW_C02_GIFT_7
   kind: gift
   chapter: 2
@@ -313,6 +350,10 @@ events:
   taken: Check your satchel pockets—if your Poké Balls turn lilac, you'll know who's bored.
   after: Never did scrub the purple off the shutters. Folk say it's the liveliest hut on the Lea now.
   decline: Oh dear. Better lock the elderberry jars tonight.
+  cost:
+    kind: item
+    item: POTION
+  cost_line: It took a knock out there. One {item} for it and it's yours.
 - id: EW_C02_STATIC_1
   kind: static
   chapter: 2
@@ -483,6 +524,10 @@ events:
   taken: Give it a dip in cold brine whenever you camp—it snaps shut and pouts if its hinge dries out.
   after: The reef's quieter without a pair of shells clicking at my heels every morning.
   decline: Fair enough. Back to the tide pool with you, little clam.
+  cost:
+    kind: show
+    type: WATER
+  cost_line: It only settles next to another {type} type. Bring one along and it's yours.
 - id: EW_C03_GIFT_2
   kind: gift
   chapter: 3
@@ -500,6 +545,9 @@ events:
   cell:
   - 12
   - 20
+  cost:
+    kind: fight
+  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
 - id: EW_C03_GIFT_3
   kind: gift
   chapter: 3
@@ -517,6 +565,9 @@ events:
   taken: Keep it busy—a Combee with a job to do forgets the cold altogether.
   after: The old hives stand empty under frost, so I'm glad one wingbeat made it south.
   decline: I'll keep a saucer of honey by the hearth for it a little longer, then.
+  cost:
+    kind: day
+  cost_line: It sleeps the night through. Come by in daylight and it's yours.
 - id: EW_C03_GIFT_4
   kind: gift
   chapter: 3
@@ -534,6 +585,10 @@ events:
   taken: It'll hand you mystery parcels from its tail—nine times out of ten it's a pebble, tenth time it's a treat.
   after: Barges cast off right on the bell now. Dockhands still check the rigging out of habit.
   decline: Right, back to checking the flour barrels for red feathers.
+  cost:
+    kind: item
+    item: POTION
+  cost_line: It took a knock out there. One {item} for it and it's yours.
 - id: EW_C03_GIFT_5
   kind: gift
   chapter: 3
@@ -551,6 +606,9 @@ events:
   cell:
   - 22
   - 93
+  cost:
+    kind: fight
+  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
 - id: EW_C03_GIFT_6
   kind: gift
   chapter: 3
@@ -568,6 +626,10 @@ events:
   taken: Let it out beside dark water after sunset—you'll forget the chill in your bones.
   after: The black water looks plain again at midnight. Worth it, if it's swimming farther out.
   decline: No rush. The tide's dark enough to use its glow another night.
+  cost:
+    kind: item
+    item: POTION
+  cost_line: It took a knock out there. One {item} for it and it's yours.
 - id: EW_C03_GIFT_7
   kind: gift
   chapter: 3
@@ -585,6 +647,9 @@ events:
   taken: No matter how tangled the trail gets, trust its bearings—a Pidove never forgets north.
   after: Running the post by dog-sled now. Twice as slow, and sled dogs don't coo at the doorstep.
   decline: Fair enough. I'll warm its roost by the brazier tonight.
+  cost:
+    kind: night
+  cost_line: It hides till dark, mind. Come by at night and it's yours.
 - id: EW_C03_STATIC_1
   kind: static
   chapter: 3
@@ -768,6 +833,9 @@ events:
   taken: Let it stretch its legs on open road—cooped-up Blitzle spark the floorboards.
   after: Memos arrive ten minutes later now, and somehow nobody's hair is standing on end.
   decline: Right, back to pacing the marble lobby at forty miles an hour.
+  cost:
+    kind: fight
+  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
 - id: EW_C05_GIFT_1
   kind: gift
   chapter: 5
@@ -785,6 +853,9 @@ events:
   taken: Point it at dunes, not cistern walls—it takes pride in a clean tunnel.
   after: Not a single leak in the east channel all week. My masonry finally dried.
   decline: Splendid. Somebody hand me another bucket before the cellar floats away.
+  cost:
+    kind: day
+  cost_line: It sleeps the night through. Come by in daylight and it's yours.
 - id: EW_C05_GIFT_2
   kind: gift
   chapter: 5
@@ -802,6 +873,10 @@ events:
   taken: Don't flinch when it leans in—that's just how it sizes up new friends.
   after: The gate line moves twice as fast now, though the drivers look twice as grumpy.
   decline: Back to explaining to the Captain why every merchant leaves giggling.
+  cost:
+    kind: item
+    item: SUPERPOTION
+  cost_line: It took a knock out there. One {item} for it and it's yours.
 - id: EW_C05_GIFT_3
   kind: gift
   chapter: 5
@@ -819,6 +894,9 @@ events:
   taken: Keep fingers, sleeves, and priceless palace flora well clear of its jaws.
   after: Fresh rosebuds are peeking out on the terrace, and the steward's blood pressure finally dropped.
   decline: Hurry if you change your mind—the steward's sharpening his quill.
+  cost:
+    kind: fight
+  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
 - id: EW_C05_STATIC_1
   kind: static
   chapter: 5
@@ -908,6 +986,10 @@ events:
   taken: Compliment the leek early and often. Half its fighting spirit lives in that stalk.
   after: No more unsolicited leeks on my chopping block. Tried leek broth once out of nostalgia—wasn't bad.
   decline: Fine—I'll just keep pretending to inspect vegetables every morning at six.
+  cost:
+    kind: item
+    item: SUPERPOTION
+  cost_line: It took a knock out there. One {item} for it and it's yours.
 - id: EW_C06_GIFT_2
   kind: gift
   chapter: 6
@@ -925,6 +1007,9 @@ events:
   taken: Let it tuck into decent soil after dark—it's earned a cleaner pillow than Mirefen mud.
   after: The bog smells just as sour, which means Oddish is probably snoring in sweet clover right now.
   decline: Suit yourself. Plenty more muck left for it to wrestle down here.
+  cost:
+    kind: fight
+  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
 - id: EW_C06_STATIC_1
   kind: static
   chapter: 6
@@ -1002,6 +1087,9 @@ events:
   taken: Drop a bit of forge-oil on its teeth now and then—it squeaks loud when it feels ignored.
   after: The hearth runs steady as clockwork now. Too quiet, honestly—miss that stubborn metallic grin.
   decline: Fair enough! Back to listening to my bellows clank in two-part harmony.
+  cost:
+    kind: fight
+  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
 - id: EW_C07_GIFT_2
   kind: gift
   chapter: 7
@@ -1019,6 +1107,10 @@ events:
   taken: Point it at giants if you like—it doesn't believe in backing down anyway.
   after: Steam's peaceful again. Keep spotting loose feathers on the boardwalk and grinning.
   decline: All right, little hothead—stay off the boiling stones till you learn better.
+  cost:
+    kind: item
+    item: SUPERPOTION
+  cost_line: It took a knock out there. One {item} for it and it's yours.
 - id: EW_C07_GIFT_3
   kind: gift
   chapter: 7
@@ -1036,6 +1128,9 @@ events:
   taken: Get it into crisp surf soon—it's waited through Ashkaar heat without one complaint.
   after: The gate basin's back to plain cinder-water. Feels good knowing that glider's back in open tide.
   decline: I'll keep splashing cool bucket-water over its tank till you're ready.
+  cost:
+    kind: night
+  cost_line: It hides till dark, mind. Come by at night and it's yours.
 - id: EW_C07_STATIC_1
   kind: static
   chapter: 7
@@ -1143,6 +1238,10 @@ events:
   taken: Keep your voice steady around it—it only screams when something startles it first.
   after: Lost two stained panes yesterday and didn't lose my hearing over 'em. Progress.
   decline: Right—where'd I put those wax earplugs?
+  cost:
+    kind: item
+    item: HYPERPOTION
+  cost_line: It took a knock out there. One {item} for it and it's yours.
 - id: EW_C08_GIFT_2
   kind: gift
   chapter: 8
@@ -1160,6 +1259,9 @@ events:
   taken: Don't scold it when it bolts from a tough fight—stick with it and watch what hatches out of that shell.
   after: My chisels stay right where I drop 'em now. Ironreach feels weirdly orderly.
   decline: Fair enough. Better tie my pry-bar to my belt then.
+  cost:
+    kind: night
+  cost_line: It hides till dark, mind. Come by at night and it's yours.
 - id: EW_C08_GIFT_3
   kind: gift
   chapter: 8
@@ -1177,6 +1279,10 @@ events:
   taken: Let it soak up real sunlight—it's never seen noon without a coal cloud over it.
   after: Packed away the empty planter boxes. Knowing Bellsprout got clean air is harvest enough.
   decline: I'll keep misting its leaves with rain-barrel water till you're ready.
+  cost:
+    kind: show
+    type: GRASS
+  cost_line: It only settles next to another {type} type. Bring one along and it's yours.
 - id: EW_C08_GIFT_4
   kind: gift
   chapter: 8
@@ -1194,6 +1300,9 @@ events:
   taken: Speak softly when the desert wind howls. It's braver than it thinks, just lonely.
   after: Still glance up the dune road at dusk, picturing that small bone-club marching tall beside you.
   decline: I'll keep a bowl of warm broth on the stoop till you come back.
+  cost:
+    kind: fight
+  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
 - id: EW_C08_GIFT_5
   kind: gift
   chapter: 8
@@ -1211,6 +1320,9 @@ events:
   taken: Don't let it nap in your backpack—it's heavier than an anvil and twice as stubborn.
   after: Carts stay on the iron track now, though my haul-crew misses having a cheering boulder.
   decline: All right then, back to prying boulders out of the wheel spokes.
+  cost:
+    kind: day
+  cost_line: It sleeps the night through. Come by in daylight and it's yours.
 - id: EW_C08_STATIC_1
   kind: static
   chapter: 8
@@ -1360,6 +1472,9 @@ events:
   taken: If you ever cross paths with a Shelmet, let those two trade notes—you'll see magic.
   after: The orchids bloomed unscathed, and the snails look ridiculously pleased with themselves.
   decline: Back to guarding the vanilla vines with a watering can, then.
+  cost:
+    kind: night
+  cost_line: It hides till dark, mind. Come by at night and it's yours.
 - id: EW_C09_STATIC_1
   kind: static
   chapter: 9
@@ -1389,6 +1504,10 @@ events:
   taken: Keep her on a morning rhythm and she'll keep your whole team standing through any storm.
   after: The byre feels chillier without her hum, but I know she's better off past the snowline.
   decline: I'll pile extra straw by her stall till you're ready to take her south.
+  cost:
+    kind: show
+    type: NORMAL
+  cost_line: It only settles next to another {type} type. Bring one along and it's yours.
 - id: EW_C10_GIFT_2
   kind: gift
   chapter: 10
@@ -1406,6 +1525,9 @@ events:
   taken: Aim it straight and stand clear—it doesn't believe in backing off from bigger claws.
   after: Nets come up clean again, though the crew misses betting on what Corphish would pinch next.
   decline: Right, back into the salt-barrel with you before you snip my coat.
+  cost:
+    kind: fight
+  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
 - id: EW_C10_GIFT_3
   kind: gift
   chapter: 10
@@ -1423,6 +1545,9 @@ events:
   taken: Those shell-eyes have watched older oceans than ours—treat it with proper respect.
   after: Sticking strictly to hickory sleds from now on. Hickory never wakes up and clicks at you.
   decline: Great. Anybody know what an extinct crab eats for supper?
+  cost:
+    kind: day
+  cost_line: It sleeps the night through. Come by in daylight and it's yours.
 - id: EW_C10_GIFT_4
   kind: gift
   chapter: 10
@@ -1440,6 +1565,10 @@ events:
   taken: Show it open surf when you can—it's waited an ice age to smell salt spray again.
   after: Drafting my monograph on glacial revival. Half the Lucent council still thinks I made it up!
   decline: Very well, I'll keep its brine-basin lukewarm till you reconsider.
+  cost:
+    kind: item
+    item: HYPERPOTION
+  cost_line: It took a knock out there. One {item} for it and it's yours.
 - id: EW_C10_GIFT_5
   kind: gift
   chapter: 10
@@ -1457,6 +1586,9 @@ events:
   taken: Handle it light—it's got a hair-trigger temper and spines to back it up.
   after: Folks can wade to the baker without wearing iron greaves now. Small mercies in Rimeholt.
   decline: Watch your shins on the next alley corner then, friend.
+  cost:
+    kind: fight
+  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
 - id: EW_C10_STATIC_1
   kind: static
   chapter: 10
@@ -1594,6 +1726,9 @@ events:
   taken: Give it bedrock to chew on—an Onix thinks best when it's moving earth.
   after: The earthworks stopped sinking, though the watch still stamps their boots checking for tunnels.
   decline: Don't wait too long; the quartermaster's already measuring black powder.
+  cost:
+    kind: fight
+  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
 - id: EW_C11_GIFT_2
   kind: gift
   chapter: 11
@@ -1611,6 +1746,9 @@ events:
   taken: Keep it away from your toaster, fan, and fridge—unless you like appliances with opinions.
   after: Slept eight straight hours last night. Turned the radio on myself at breakfast—felt strangely lonely.
   decline: Wonderful. Guess I'll learn to solder to high-voltage static.
+  cost:
+    kind: day
+  cost_line: It sleeps the night through. Come by in daylight and it's yours.
 - id: EW_C11_STATIC_1
   kind: static
   chapter: 11
@@ -1670,6 +1808,9 @@ events:
   taken: Listen when it tilts its head—it sees two turns ahead of most humans.
   after: Folk still come to the mere asking for advice. I do my best, though Oranguru was wiser.
   decline: It is patient. It will sit by the water until the right stride passes again.
+  cost:
+    kind: day
+  cost_line: It sleeps the night through. Come by in daylight and it's yours.
 - id: EW_C12_GIFT_2
   kind: gift
   chapter: 12
@@ -1687,6 +1828,10 @@ events:
   after: Folks stand mooning at their own reflections for hours again. Mirror City needed that squeeze.
   decline: All right, keep your boots high if you linger by the mirrors.
   species: SILICOBRA
+  cost:
+    kind: item
+    item: HYPERPOTION
+  cost_line: It took a knock out there. One {item} for it and it's yours.
 - id: EW_C12_GIFT_3
   kind: gift
   chapter: 12
@@ -1704,6 +1849,9 @@ events:
   after: The back stacks feel calmer now, though I still hear a dry chuckle when the pages turn.
   decline: I'll keep the lantern burning beside its stone till you're ready.
   species: SHUPPET
+  cost:
+    kind: fight
+  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
 - id: EW_C12_GIFT_4
   kind: gift
   chapter: 12
@@ -1721,6 +1869,10 @@ events:
   after: The docket runs spotless now, though the junior clerks secretly miss watching the judges duck.
   decline: Then I shall fetch another umbrella for His Honour.
   species: SPEAROW
+  cost:
+    kind: item
+    item: HYPERPOTION
+  cost_line: It took a knock out there. One {item} for it and it's yours.
 - id: EW_C12_GIFT_5
   kind: gift
   chapter: 12
@@ -1738,6 +1890,9 @@ events:
   taken: Tuck ripe berries into its shell on long marches—you'll thank me when it shares a sip.
   after: Locked the cellar doors this morning. Nobody in Verdigris will ever match that shell's brew.
   decline: No hurry, traveller. Good fermenting never rushes anyway.
+  cost:
+    kind: night
+  cost_line: It hides till dark, mind. Come by at night and it's yours.
 - id: EW_C12_GIFT_6
   kind: gift
   chapter: 12
@@ -1755,6 +1910,10 @@ events:
   taken: Don't judge him by his height—he stared down the Gate's haze without blinking once.
   after: The veils stay still as glass today. Still check the mist every hour out of habit.
   decline: He'll keep pacing the flagstones beside my halberd until you change your mind.
+  cost:
+    kind: show
+    type: POISON
+  cost_line: It only settles next to another {type} type. Bring one along and it's yours.
 - id: EW_C12_STATIC_1
   kind: static
   chapter: 12
@@ -1905,6 +2064,10 @@ events:
   taken: Admire the facets, mind the venom—beauty from deep rock always keeps an edge.
   after: Plain agate looks mighty dull on my bench after watching that crystal flower spin.
   decline: I'll keep it resting on black velvet till you change your mind.
+  cost:
+    kind: item
+    item: FULLHEAL
+  cost_line: It took a knock out there. One {item} for it and it's yours.
 - id: EW_C13_STATIC_1
   kind: static
   chapter: 13
@@ -1952,6 +2115,10 @@ events:
   taken: Don't overthink the anatomy—it certainly doesn't, and it hits like a steam-hammer.
   after: I've sworn off mixing fossil drawers. Mostly. Still proud of how cheerfully that lad runs!
   decline: Fair enough. Just don't mention the mismatch to the Zenith Academy.
+  cost:
+    kind: item
+    item: FULLHEAL
+  cost_line: It took a knock out there. One {item} for it and it's yours.
 - id: EW_C15_GIFT_2
   kind: gift
   chapter: 15
@@ -1969,6 +2136,9 @@ events:
   taken: Keep it battling and charged—an Elekid running low gets crankier than a shift boss.
   after: Grid voltage held steady all shift! Still check the breaker box half expecting a cheeky grin.
   decline: Hang on—the streetlamps just dimmed again. Hurry back if you reconsider!
+  cost:
+    kind: night
+  cost_line: It hides till dark, mind. Come by at night and it's yours.
 - id: EW_C15_GIFT_3
   kind: gift
   chapter: 15
@@ -1986,6 +2156,10 @@ events:
   taken: Grab it with thick gloves—those iron burrs don't forgive careless palms.
   after: The chime struck noon to the exact second today. Not a single scratch on the escapement!
   decline: Right, back up the bell-tower ladder with a crowbar.
+  cost:
+    kind: show
+    type: GRASS
+  cost_line: It only settles next to another {type} type. Bring one along and it's yours.
 - id: EW_C15_STATIC_1
   kind: static
   chapter: 15
@@ -2063,6 +2237,10 @@ events:
   taken: Let it swim beside you—when the chips are down, you won't believe what it becomes.
   after: Haven't fallen overboard since, though I still scan the ripples hoping to spot a familiar fin.
   decline: I'll keep tossing it silver sprats off the jetty till you're ready.
+  cost:
+    kind: show
+    type: WATER
+  cost_line: It only settles next to another {type} type. Bring one along and it's yours.
 - id: EW_C17_GIFT_2
   kind: gift
   chapter: 17
@@ -2080,6 +2258,9 @@ events:
   taken: Never wrap bare fingers round that cloth hilt unless it offers first—it picks its own master.
   after: Sticking to plain iron billhooks now. Plain iron stays put when you lay it down.
   decline: Right—I'll set it back on the oak rack and try not to stare at it.
+  cost:
+    kind: fight
+  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
 - id: EW_C17_GIFT_3
   kind: gift
   chapter: 17
@@ -2097,6 +2278,9 @@ events:
   taken: Watch your knuckles when it sticks its tongue out—that snap hits like a bear trap.
   after: Got my counter back in one piece, plus all ten fingers. Calling that a victory.
   decline: Guess I'm selling mussels off an upturned barrel for another week.
+  cost:
+    kind: day
+  cost_line: It sleeps the night through. Come by in daylight and it's yours.
 - id: EW_C17_GIFT_4
   kind: gift
   chapter: 17
@@ -2114,6 +2298,10 @@ events:
   taken: Careful what you ask out loud—it'll back even your wildest plans with a huge grin!
   after: The cottage is way too quiet now. Even Mum asked if I thought it was having fun with you.
   decline: Aw, okay! Wanna go climb the rain-barrel anyway? Wynaut!
+  cost:
+    kind: item
+    item: FULLHEAL
+  cost_line: It took a knock out there. One {item} for it and it's yours.
 - id: EW_C17_STATIC_1
   kind: static
   chapter: 17
@@ -2228,8 +2416,13 @@ events:
   name: Glade Forager
   sprite: NPC 17
   intro:
-  - Third frost this week, and this little Wurmple's burrowed straight under the flannel lining of my berry basket—polished off half my winter-hips before I even noticed the horns twitching.
+  - Third frost this week, and this little Wurmple's burrowed straight under the flannel lining of my berry basket—polished off half my winter-hips before
+    I even noticed the horns twitching.
   - Rimewood's far too sharp a wind for a tiny crawler. Give it a warm corner of your travel pack?
   taken: Tuck it out of the pine-draft, eh? Whether it spins a bright silk dawn or a dust-quiet dusk, it deserves to wake up beside someone gentle.
   after: My basket actually made it home full today—and somehow the glade feels twice as quiet without that little red-horned stowaway.
   decline: No rush—give it ten minutes of this frost and it'll be back chewing on my sleeve again.
+  cost:
+    kind: show
+    type: BUG
+  cost_line: It only settles next to another {type} type. Bring one along and it's yours.

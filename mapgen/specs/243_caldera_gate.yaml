@@ -206,8 +206,8 @@ events:
   - graphic: {sprite: trainer_HIKER, dir: right}
     trigger: action
     move: fixed
-    commands: [Three bells! Off the forges! It's not even noon!, Look out from the north rim balcony—you can see the steam rising straight off Meridian's tap down
-        in the Slag Ward.]
+    commands: [Three bells! Off the forges! It's not even noon!, Look out from the north rim balcony—you can see the steam rising straight off the Directorate's tap
+        down in the Slag Ward.]
 - type: event
   name: Oath-Guard
   at: [24, 14]
@@ -230,7 +230,7 @@ events:
   name: Caldera Overlook Plaque
   at: [17, 7]
   post: false
-  text: 'CALDERA RIM OVERLOOK — Below: Slag Ward & Meridian Standard Tap No. 7. Above: Forge Terraces & Hearthguild Bell-Tower.'
+  text: 'CALDERA RIM OVERLOOK — Below: Slag Ward & Directorate Standard Tap No. 7. Above: Forge Terraces & Hearthguild Bell-Tower.'
 - type: sign
   name: Caldera Gate Oath Stone
   at: [16, 14]
@@ -498,14 +498,19 @@ events:
   - commands:
     - 'Caldera Gate Sentry: This Mantyke rode a freak uprush from the coast and got stuck in Caldera Gate''s warm run-off. Built for cold waves, not Ashkaar soot.'
     - 'Caldera Gate Sentry: I can''t leave post to haul it sea-ward. Will you carry it back to clean water?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C07_GIFT_3)
-          then:
-          - 'Caldera Gate Sentry: Get it into crisp surf soon—it''s waited through Ashkaar heat without one complaint.'
-          - selfswitch: [A, true]
-      - ['Caldera Gate Sentry: I''ll keep splashing cool bucket-water over its tank till you''re ready.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C07_GIFT_3)
+      then: []
+      else: ['Caldera Gate Sentry: It hides till dark, mind. Come by at night and it''s yours.']
+    - if: pf_event_ready(:EW_C07_GIFT_3)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C07_GIFT_3)
+            then:
+            - 'Caldera Gate Sentry: Get it into crisp surf soon—it''s waited through Ashkaar heat without one complaint.'
+            - selfswitch: [A, true]
+        - ['Caldera Gate Sentry: I''ll keep splashing cool bucket-water over its tank till you''re ready.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: down}

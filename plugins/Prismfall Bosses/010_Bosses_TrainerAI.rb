@@ -383,6 +383,20 @@ class Battle::AI
   def rate_replacement_pokemon(idxBattler, pkmn, score)
     score = prismfall_bossai_rate_replacement_pokemon(idxBattler, pkmn, score)
     return score if !Prismfall::BossAI.active?(self)
+    # v21.1 adds power x effectiveness / 10 for each of the reserve's moves, by the LISTED power: Return and Frustration
+    # are listed at 1, so a full-happiness Return (102) counted for nothing and Anja kept her Mega Glalie back behind
+    # Cetitan (TODO 12-25). Count them at what they hit for.
+    pkmn.moves.each do |m|
+      real = case m.function_code
+             when "PowerHigherWithUserHappiness" then [(pkmn.happiness * 2 / 5).floor, 1].max
+             when "PowerLowerWithUserHappiness"  then [((255 - pkmn.happiness) * 2 / 5).floor, 1].max
+             end
+      next if !real || real <= m.power || (m.pp == 0 && m.total_pp > 0)
+      @battle.battlers[idxBattler].allOpposing.each do |b|
+        next if pokemon_can_absorb_move?(b.pokemon, m, m.type)
+        score += (real - m.power) * Effectiveness.calculate(m.type, *b.pbTypes(true)) / 10
+      end
+    end
     bonus = 0
     PBDebug.logonerr { bonus = Prismfall::BossAI.matchup_bonus(self, idxBattler, pkmn) }
     return score + bonus

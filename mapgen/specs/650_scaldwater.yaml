@@ -206,7 +206,7 @@ events:
     trigger: action
     move: fixed
     commands: ['Bath-keeper: The springs run hotter every week.', 'Bath-keeper: Used to be you sat in them.', 'Bath-keeper: Now you lower yourself in on a rope and
-        pray.', 'Bath-keeper: Cindervault''s tap, they say. Up the mountain.', 'Bath-keeper: Meridian put a pipe in the Flame and now the whole lake''s a kettle.']
+        pray.', 'Bath-keeper: Cindervault''s tap, they say. Up the mountain.', 'Bath-keeper: The Directorate put a pipe in the Flame and now the whole lake''s a kettle.']
     story: ch8
 - type: event
   name: Elowen Pilgrim
@@ -550,14 +550,19 @@ events:
   - commands:
     - 'Scaldwater Bather: Fished this Rufflet from the Scaldwater vents before it turned into roast fowl. Dry-eyed, puffed up, and eager to fight the steam itself.'
     - 'Scaldwater Bather: It''s followed my sandals ever since, hunting for a proper sky. Want a fearless little scrapper?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C07_GIFT_2)
-          then:
-          - 'Scaldwater Bather: Point it at giants if you like—it doesn''t believe in backing down anyway.'
-          - selfswitch: [A, true]
-      - ['Scaldwater Bather: All right, little hothead—stay off the boiling stones till you learn better.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C07_GIFT_2)
+      then: []
+      else: ['Scaldwater Bather: It took a knock out there. One Super Potion for it and it''s yours.']
+    - if: pf_event_ready(:EW_C07_GIFT_2)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C07_GIFT_2)
+            then:
+            - 'Scaldwater Bather: Point it at giants if you like—it doesn''t believe in backing down anyway.'
+            - selfswitch: [A, true]
+        - ['Scaldwater Bather: All right, little hothead—stay off the boiling stones till you learn better.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_SWIMMER_M, dir: down}

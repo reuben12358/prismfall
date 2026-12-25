@@ -377,14 +377,19 @@ events:
   - commands:
     - 'Sled Market Fossil Seller: Nobody on Sled Market wants old fossils—then this dome cracked open beside my charcoal brazier and out scuttled a live Kabuto!'
     - 'Sled Market Fossil Seller: I sell pine runners, not prehistoric sea-crabs. Please give this ancient stowaway a real Trainer?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C10_GIFT_3)
-          then:
-          - 'Sled Market Fossil Seller: Those shell-eyes have watched older oceans than ours—treat it with proper respect.'
-          - selfswitch: [A, true]
-      - ['Sled Market Fossil Seller: Great. Anybody know what an extinct crab eats for supper?']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C10_GIFT_3)
+      then: []
+      else: ['Sled Market Fossil Seller: It sleeps the night through. Come by in daylight and it''s yours.']
+    - if: pf_event_ready(:EW_C10_GIFT_3)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C10_GIFT_3)
+            then:
+            - 'Sled Market Fossil Seller: Those shell-eyes have watched older oceans than ours—treat it with proper respect.'
+            - selfswitch: [A, true]
+        - ['Sled Market Fossil Seller: Great. Anybody know what an extinct crab eats for supper?']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_SIDE_CARTER, dir: down}

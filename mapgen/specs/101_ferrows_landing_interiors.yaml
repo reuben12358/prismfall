@@ -4023,7 +4023,7 @@ take_events:
     - script: pfm_set(:fellowship_on)
   - if: '!pfm?(:fl_mart_hi)'
     then:
-    - 'Mart Clerk: Potions, Poké Balls, Synthetic Seeds. The Seeds are new. Meridian grows them in a lab. Don''t plant one.
+    - 'Mart Clerk: Potions, Poké Balls, Synthetic Seeds. The Seeds are new. The Directorate grows them in a lab. Don''t plant one.
       A man planted one. We don''t talk about his garden.'
     - script: pfm_set(:fl_mart_hi)
 ---

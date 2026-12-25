@@ -227,7 +227,7 @@ events:
   - commands:
     - {script: 'pfm_face("Thornguard Captain Rowe (Ch18 Checkpoint)", :player)'}
     - {script: 'pfm_tone(-18, -16, 14, 14, 18)'}
-    - 'Thornguard Captain: Halt right there! By Prince Caedmon''s Forest Compact, Gloamwood is closed under Meridian charter!'
+    - 'Thornguard Captain: Halt right there! By Prince Caedmon''s Forest Compact, Gloamwood is closed under Directorate charter!'
     - 'Thornguard Captain: Sixteen seals or twenty — no Festival challengers pass this hedge! Turn back before my squad makes you!'
     - {script: 'setBattleRule("field", :FAIRY_TALE) if defined?(FieldEffects)'}
     - if: '(TrainerBattle.start(:THORNGUARD, "Captain Rowe") ? true : false)'
@@ -323,7 +323,7 @@ events:
   - graphic: {sprite: pf_consent_banner, dir: down}
     trigger: action
     move: fixed
-    commands: ['"ROYAL FOREST COMPACT — Sealed by His Highness Prince Caedmon of Elowen & the Meridian Directorate. Survey pegs installed every third trunk."']
+    commands: ['"ROYAL FOREST COMPACT — Sealed by His Highness Prince Caedmon of Elowen & the Directorate. Survey pegs installed every third trunk."']
 - type: event
   name: Meridian Survey Tree Notice
   at: [22, 24]
@@ -401,7 +401,7 @@ events:
   dir: left
   sight: 3
   trainer: [MERIDIAN_DIRECTORATE, Mallory]
-  intro: Meridian Forest Compact survey team! Every third tree is tagged — step off the Gloaming road and battle!
+  intro: Directorate Forest Compact survey team! Every third tree is tagged — step off the Gloaming road and battle!
   after: Survey disrupted... fine, head east to Gloaming. Even our compasses spin backwards past those dusk-trees.
   field: FAIRY_TALE
 - type: sign
@@ -617,7 +617,7 @@ events:
           - 'Gloamwood Weaver: Steady hover, zero lost fleece! Keep Cottonee out of crosswinds or you''ll chase it a mile.'
           - selfswitch: [A, true]
       - ['Gloamwood Weaver: There goes another tuft of white cotton over the pines...']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_WEAVER, dir: down}

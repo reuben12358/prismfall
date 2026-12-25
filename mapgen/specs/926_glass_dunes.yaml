@@ -143,10 +143,10 @@ events:
     commands:
     - if: pfm?(:war_battle_done)
       then:
-      - A goat-path up the sandstone to the mesa, where Meridian's white tents stand.
+      - A goat-path up the sandstone to the mesa, where the Directorate's white tents stand.
       - {se: Door exit}
       - transfer: {map: 929, x: 17, y: 26, dir: up}
-      else: ['A goat-path up the sandstone mesa. Meridian guards in white at the top, with brass glasses on everything. "Observers only."']
+      else: ['A goat-path up the sandstone mesa. Directorate guards in white at the top, with brass glasses on everything. "Observers only."']
 - type: event
   name: War front
   at: [0, 0]
@@ -564,7 +564,7 @@ events:
         then: ['\pf[LARCH,happy]Larch: Clean air! Not a whisper went up to that ship! Come north, \PN — Crownhaven is waiting!']
         else: ['\pf[LARCH,sad]Larch: Blast it — his receiver caught every single note clean! Be ready when you hit the caldera!']
     - '\pf[SIGRUN,sad,,Ch19: Glass Dunes WAR-1 Climax]Sigrun: Both lines lowered their banners. The truce holds — meet my father at the Command Pavilion or Dominar''s
-      Toll before Meridian spins the story.'
+      Toll before the Directorate spins the story.'
     - {script: '$game_variables[140] = 9 if $game_variables[140].to_i < 9
 
         $game_variables[122] = 4 if $game_variables[122].to_i < 4

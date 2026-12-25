@@ -37,6 +37,11 @@ module PrismfallEBDX
           { :type => :streak, :count => 8, :shape => :rect, :w => 22, :h => 1, :colors => [[255, 255, 255]],
             :angle => 178, :speed => [5, 8], :zoom => [0.6, 1.0], :opacity => [50, 100], :layers => [:back, :front] }
         ] }
+    ],
+    # Skyreach Gym, Odessa's deck under the storm (REVIEW 48, Plan #2; art: Gemini, 2026-12-25). No :fx of its own,
+    # so Stormfront's rain and lightning fall on it.
+    :STORMFRONT => [
+      { :maps => [330, 331, 332, 333], :backdrop => "field_airship_deck_storm" }
     ]
   }
 

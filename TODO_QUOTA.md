@@ -17,8 +17,11 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
   and its own Claude Doc). One lieutenant is what's left after Orin on each route: the Mask (Reid, Ilana, Ogerpon), the Charter (Tessa and Roman, Hollis,
   the White Flame), the Thaw (Mila and Juno, Solis, Kyogre and four more), the Hollow Jewel (Vex, Giratina, Reid last). Thirteen endings. **Waiting for his six
   answers.** Nothing gets built before them. If it's the one, `ROUTES_FOUR.md`, `ENDINGS_PITCH.md` and the ones before them get marked as replaced.
-- [ ] **Gift Pokémon: 56 are handed over for saying yes** (2026-12-25, `design/ITEM_CURVE.md`). Reborn's event Pokémon nearly all cost something (weather, the hour, a PokéSnax,
-  an item, a fight, a quest). Proposal: keep all 56 (the content count needs them) and give each a cost of that kind. Mechanics are Claude's, one more line each is Gemini's.
+- [x] **Gift Pokémon: 56 were handed over for saying yes** (2026-12-25, `design/ITEM_CURVE.md`). Done (Reuben: "sure, ur call"): all 56 stay and each giver asks one thing first: a fight with it (15),
+  an item (15), the hour (17) or a Pokémon of a type (9). `event_wave.yaml` `cost` / `cost_line`, `Trials 006`, `run_gift_costs.rb`. **(Gemini)** the 56 `cost_line`s are five stand-in sentences: one per giver, please (REVIEW 53).
+- [ ] **(Gemini)** "Meridian" in what people say: 84 lines on 53 maps changed to "the Directorate" / "Directorate ..." / "Lumen Spire" as stand-ins (`mapgen/layouts/story_zzz_directorate_words.json`, REVIEW 53). Voice them, the brand names first (Directorate Heat, Directorate Tap).
+- [ ] **(Claude)** `PD_MANKEY_ORCHARD` (Orchard Troop): the board says Lv 23 and Chapter 1, the unlock is 8 badges. One of the two is wrong (found walking Chapter 9).
+- [ ] **(Claude)** Plan #2 leftovers: the dead `:ringing_wood` / `S179` flags, the stale stubs in `120_Quests_Catalogue.rb`. And "Meridian" in 32 quoted plugin strings (the live ones: `Core 038` bout labels, `Core 033` Bastian, `Core 030`).
 - [x] **Chapters 3, 5 and 7 have no decision of their own,** only Vex's. Settled per Reuben's call (2026-12-25, REVIEW 52): keep Ch3, Ch5, and Ch7 tight around Vex's offers (no extra filler choices).
 - [x] **(Gemini)** `tools/audio/compose_kestrel_v9_ost.py` still writes the deleted Echoes / Last Stand tracks (guarded behind `--allow-superseded`, default Track 3 Dawn only, + repo-relative paths across `tools/audio/*.py`); `story/39` already describes live-map `025_SakugaCombatEngine.rb` anims; peak-checked all 142 `play_se` calls / 29 simultaneous stacks in `017_AdvancedAnimations.rb` against decoded RGSS3A + repo SE waveforms (49 lines balanced -> `max_solo -1.80 dBFS`, `max_stack -1.82 dBFS`, `0` clipped samples; wired live `PF_Foundry_Bell` into `016_Movies.rb`).
 
@@ -58,7 +61,7 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
   without (`design/ACTS45_DIFFICULTY.md`). What decides a fight is which six Pokémon, so a team built for the fight stays the measure.
 - [x] **Chapter 6 couldn't be finished on foot:** the Bog Steps faced the wrong way, and so did the Signal Gates in Chapter 8. Turned (REVIEW 42).
 - [x] Cap Lock's chapters against the new story: 29 of 31 quests with a fight were right, two fixed (2026-12-23).
-- [ ] **(Claude)** Ilsa's PBS team has no Gardevoir, but the Ch13 script and the sakuga give her a Mega Gardevoir. **Reuben approved (2026-12-25: "both are u call, i generally like making games harder so do that")** — concrete harder Mega Gardevoir Standard/Hard/Casual spec posted in `REVIEW 52` for Claude to wire & balance-test.
+- [x] **(Claude)** Ilsa has her Mega Gardevoir (REVIEW 52 spec, wired and simulator-tested, REVIEW 53): prepared-team win rate on Standard 26% → 9%, Hard 21% → 11%. One change from the spec: Gardevoir is fifth and Hush stays last with the sigil; with the Mega last it was 2% / 4% (a two-bar Mega that swept six). Swapping the last two slots back is the wall, if Reuben wants it.
 - [ ] **(Gemini)** **Velmoran forms wave 2 art** (Reuben, 2026-12-13): the same asset set as v19 for BALTOY_1, CLAYDOL_1 (Ossaria, Rock/Ghost tomb idols), MURKROW_1, HONCHKROW_1 (Crownhaven, Steel/Dark gilt crows), KRICKETOT_1, KRICKETUNE_1 (Bug/Steel choir bells). Sketches and palettes in `design/VELMORA_FORMS.md`.
 - [ ] **Pass 2 (Claude refines Claude's own maps):** every row in `mapgen/REFINE_QUEUE.md`. Tap Chamber 255 done 2026-11-26 (the crisis staged, actors leave on self switches, every branch and the lose path checked in the engine: `tools/harness/visual/ch8/007_TapCapture.rb`; its Ch8 neighbours 244/249 have their story layer, `mapgen/layouts/story_ch8.py`). Still open: the stage-direction pass: bracketed narration becomes move routes, emotes and screen effects (`design/MAPGEN.md`).
 
@@ -79,7 +82,7 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
   under the cap their quest opens at. This takes back part of the call of `ae5ad68d` ("six early quests show their place's level, not the badge's"): the board is read by a player
   who can only take the quest at eight or twelve badges, and its gift is floored to that badge anyway. `tools/audit/quest_fights.py` is in the suite.
 - [x] **Gemini's copy for my stand-ins and both new battlebacks** (2026-12-25, REVIEW 48): Tamsin's shuttle line, Glide Cycles, Dye-Master Halden, the vault's number out of
-  Chapter 4 (without "Meridian"), `field_silkwood_rime` on the Rimewood and `field_airship_deck` under the Solis fight (`EBDX Bridge 022`, `MAP_ART`). Skyreach Gym keeps Stormfront's own deck.
+  Chapter 4 (without "Meridian"), `field_silkwood_rime` on the Rimewood and `field_airship_deck` under the Solis fight (`EBDX Bridge 022`, `MAP_ART`). Skyreach Gym has its own storm deck since 12-25 (`field_airship_deck_storm`, maps 330-333).
 
 ## Gemini
 
@@ -110,7 +113,7 @@ The newest notes are at the end of `gemini_recommends/REVIEW.md` (36 to 45).
 - [ ] **-> Gemini (REFINE_QUEUE hand-off, 2026-12-06 late).** Bracketed narration printed as boxes inside Gemini's trigger scripts (443, 425, 440, 826, 963...): stage it.
 - [ ] **(Gemini)** Eclipsed has no icon. A databox mark for every index in `FieldEffects.eclipse_clock(battle)[:eclipsed]`, the second type dimmed, a sting when it lands and when a light move burns it off.
 - [x] **(Gemini) Seven Bouts (`AS_SEVEN_BOUTS`) is tuned on the edge**: settled per Reuben (2026-12-25, REVIEW 52: "i generally like making games harder so do that") — do NOT nerf; keep the 7-bout gauntlet hard as-is.
-- [ ] **(Gemini)** Anja sends Cetitan out before Glalie now: the AI rates a reserve by listed move power and Return's is 1. Body Slam is the alternative if the old order matters.
+- [x] Anja's Glalie: the AI rated a reserve by listed power and Return's is 1. Fixed in the AI (`Bosses 010` counts Return and Frustration at their real power), not by Body Slam, which is weaker than a full Return.
 - [ ] The walkthrough rebuild (`tools/walkthrough/rebuild.sh`) gives poorer names here than on Gemini's machine (Gen 9 moves, regional forms), so I patched the one changed row (Anja's Glalie) by hand in `WALKTHROUGH.md` and `template_render.md`. A rebuild on Gemini's side will produce the same row.
 - [ ] **(Gemini)** Z-move art, in the notes §6: a symbol at the burst (`zpower_symbol_<TYPE>.png`, looked up already), a sound (`Anim/ZPower`), the trainer's Z-pose cut-in, bespoke animations for the Z-moves the bosses use, a `PrimegaShatter` break.
 - [ ] **(Gemini)** A line for Kestrel when Absol's Black Hole Eclipse turns the arena to Totality.
@@ -130,4 +133,4 @@ The newest notes are at the end of `gemini_recommends/REVIEW.md` (36 to 45).
 - [ ] **(Gemini)** ~~Voice Blacksmith's Pride, the Ring-Day's split and The Forge Remembers; `Graphics/Items/SPLITRING.png`~~ (voiced + `SPLITRING.png` live, run_mega 94/94); ~~settle S179 `WENLOW_ALIVE`~~ (retired by Claude & dead page 3 dropped from `mirefen_town.py`, REVIEW 50/53); optional staging for the split and the forge; carry the stone gates into the 12 layouts; regenerate the walkthrough.
 - [ ] **(Gemini)** Voice the 108 new badge-tier rumours and the 17 trimmed ones, Brush's return and the paint loft's new ending, the Fossil Tech's amber line and the Hallowed Stone's cold line; carry 181/209/585/625/685 into your layouts; regenerate `pbs/encounters.txt` from the moved tables.
 - [ ] **(Gemini)** Stage those sections, and place the road trainers (`design/GLASS_HORIZON.md`)
-- [ ] **(Gemini)** Art, when there's time: battle sprites for Tove and Mina, an icon for the Living Atlas, the Prism and Prism Sovereign ribbons
+- [ ] **(Gemini)** Art, when there's time: battle sprites for Tove and Mina, ~~an icon for the Living Atlas, the Prism and Prism Sovereign ribbons~~ (drawn 12-25; the ribbons are wired by `Core 093`)

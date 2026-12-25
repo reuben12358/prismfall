@@ -134,11 +134,11 @@ events:
     commands:
     - {script: "if $game_switches[146]\n  pbMessage(_INTL(\"Union Steward: They broke it. With the lifts still full. Directorate cables only until Nyx takes the tiers\
         \ back.\"))\nelsif $game_switches[721]\n  pbMessage(_INTL(\"Union Steward: Thanks for arbitrating the hazard-pay ledger! Nadir commuters and Zenith servants\
-        \ both ride safe tonight.\"))\nelse\n  pbMessage(_INTL(\"Union Steward: Welcome to Midstair — tolls on everything going up or down, and Meridian just doubled\
-        \ the shift quota (`NA_LIFT_STRIKE`).\"))\n  if pbConfirmMessage(_INTL(\"Help mediate the lift-operators' strike ledger between the Zenith clerks and Nadir\
-        \ riggers?\"))\n    pbMessage(_INTL(\"You witness both manifests and sign the Accord fair-haulage charter. Cheers break out along the gantry!\"))\n    pbReceiveItem(:FULLRESTORE)\n\
-        \    pbReceiveItem(:METALCOAT)\n    $game_switches[721] = true\n    pbMessage(_INTL(\"Union Steward: Take this spare Metal Coat and Full Restore from the\
-        \ winch locker. The cages are yours anytime!\"))\n  end\nend"}
+        \ both ride safe tonight.\"))\nelse\n  pbMessage(_INTL(\"Union Steward: Welcome to Midstair — tolls on everything going up or down, and the Directorate just\
+        \ doubled the shift quota (`NA_LIFT_STRIKE`).\"))\n  if pbConfirmMessage(_INTL(\"Help mediate the lift-operators' strike ledger between the Zenith clerks\
+        \ and Nadir riggers?\"))\n    pbMessage(_INTL(\"You witness both manifests and sign the Accord fair-haulage charter. Cheers break out along the gantry!\"\
+        ))\n    pbReceiveItem(:FULLRESTORE)\n    pbReceiveItem(:METALCOAT)\n    $game_switches[721] = true\n    pbMessage(_INTL(\"Union Steward: Take this spare Metal\
+        \ Coat and Full Restore from the winch locker. The cages are yours anytime!\"))\n  end\nend"}
 - type: event
   name: Commuting Servant
   at: [24, 24]

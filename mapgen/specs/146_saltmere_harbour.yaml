@@ -1684,14 +1684,19 @@ events:
   - commands:
     - 'Harbour Forecaster: My Castform shifts to raindrop an hour before any barometer on the breakwater even twitches. Saved three skiffs last autumn.'
     - 'Harbour Forecaster: Problem is, Saltmere''s all polite drizzle. It''s itching for real Velmoran weather—thunder, hail, the lot. Take it out yonder?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C01_GIFT_3)
-          then:
-          - 'Harbour Forecaster: Check its mug before you cast off. If it goes slate-grey, tie your hat to your chin.'
-          - selfswitch: [A, true]
-      - ['Harbour Forecaster: Suit yourself. It''ll just sit here sulking at a perfectly decent drizzle.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C01_GIFT_3)
+      then: []
+      else: ['Harbour Forecaster: It only settles next to another Normal type. Bring one along and it''s yours.']
+    - if: pf_event_ready(:EW_C01_GIFT_3)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C01_GIFT_3)
+            then:
+            - 'Harbour Forecaster: Check its mug before you cast off. If it goes slate-grey, tie your hat to your chin.'
+            - selfswitch: [A, true]
+        - ['Harbour Forecaster: Suit yourself. It''ll just sit here sulking at a perfectly decent drizzle.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_SAILOR, dir: down}
@@ -1722,7 +1727,7 @@ events:
           - selfswitch: [A, true]
           else: ['Harbour Kennel Hand: You''ve no room for it. Come back when you do.']
       - ['Harbour Kennel Hand: That''s fine—I''ll tuck it back by the stove till another pair of brisk boots walks by.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_POKEMONBREEDER, dir: down}

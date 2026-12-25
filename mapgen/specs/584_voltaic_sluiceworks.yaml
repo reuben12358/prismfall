@@ -86,7 +86,7 @@ events:
       - {se: Door exit}
       - Both breakers are live — the spillway blast gate retracts smoothly into the grate.
       - selfswitch: [A, true]
-      else: [A locked Meridian spillway blast gate spans the middle catwalk. Both the West and East Breaker Consoles are tripped off.]
+      else: [A locked Directorate spillway blast gate spans the middle catwalk. Both the West and East Breaker Consoles are tripped off.]
   - cond: {self: A}
     graphic: {tile: 25938}
     trigger: action
@@ -126,7 +126,7 @@ events:
   name: Hydro Telemetry Screen
   at: [18, 3]
   post: false
-  text: 'A cracked Meridian telemetry screen still flickering on trickle current: ''SPILLWAY FLOW: STALLED — TURBINE HALL: ISOLATED — CAUTION: STRAY ROTOM ACTIVITY.'''
+  text: 'A cracked Directorate telemetry screen still flickering on trickle current: ''SPILLWAY FLOW: STALLED — TURBINE HALL: ISOLATED — CAUTION: STRAY ROTOM ACTIVITY.'''
 - type: trainer
   at: [10, 22]
   sight: 4

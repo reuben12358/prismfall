@@ -107,11 +107,11 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if $game_switches[888]\n  pbMessage(_INTL(\"Meridian Lineman: Lattice-drill Nine keeps humming deeper into the Bone Sands. Nobody told the mountain\
+    - {script: "if $game_switches[888]\n  pbMessage(_INTL(\"Directorate Lineman: Lattice-drill Nine keeps humming deeper into the Bone Sands. Nobody told the mountain\
         \ Kassan signed a hundred-year lease.\"))\n  if pbConfirmMessage(_INTL(\"Rest your team by the Survey Post brazier?\"))\n    pbSEPlay(\"Heal party\", 80,\
         \ 100)\n    pbFadeOutIn { $player.heal_party if $player }\n    pbMessage(_INTL(\"Lineman: All patched up. Watch your step on the third switchback drum.\"\
-        ))\n  end\nelse\n  pbMessage(_INTL(\"Meridian Lineman: Lattice-drill Nine. Kassan's lease. Everything under this mountain's Meridian's for a hundred years.\
-        \ ...Nobody told the mountain, mind.\"))\n  pbMessage(_INTL(\"Lineman: Here — spare Protective Pads from our drill crate. You'll want them if the sandstone\
+        ))\n  end\nelse\n  pbMessage(_INTL(\"Directorate Lineman: Lattice-drill Nine. Kassan's lease. Everything under this mountain's the Directorate's for a hundred\
+        \ years. ...Nobody told the mountain, mind.\"))\n  pbMessage(_INTL(\"Lineman: Here — spare Protective Pads from our drill crate. You'll want them if the sandstone\
         \ kicks up.\"))\n  pbSEPlay(\"Item get\", 85, 100) rescue nil\n  pbReceiveItem(:PROTECTIVEPADS)\n  $game_switches[888] = true\nend"}
 - type: event
   name: Hollow Stone Drum Secret
@@ -130,7 +130,7 @@ events:
   dir: right
   sight: 3
   trainer: [ENGINEER, Brace, 82]
-  intro: Meridian Deep Works survey crew! Nobody passes Drill Nine without checking their footing against my steel team!
+  intro: Directorate Deep Works survey crew! Nobody passes Drill Nine without checking their footing against my steel team!
   after: Kassan leased the mountain, not the road. Fair enough — climb on up to Cragholm.
   field: MOUNTAIN
 - type: trainer
@@ -205,7 +205,7 @@ events:
   post: false
   text: '↑ CRAGHOLM CANYON CAPITAL.
 
-    Meridian Deep Works notice: Authorised personnel — MIND YOUR HEADS.'
+    Directorate Deep Works notice: Authorised personnel — MIND YOUR HEADS.'
 - type: item
   name: Item HYPERPOTION
   at: [14, 89]

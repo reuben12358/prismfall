@@ -461,14 +461,19 @@ events:
   - commands:
     - 'Verdigris Brewer: This Shuckle''s been brewing sweet berry-nectar inside its shell for my Verdigris taproom for five good years. Best vintage in the valley.'
     - 'Verdigris Brewer: My joints say it''s time to shutter the vats, and a shell that clever shouldn''t sit idle. Take it?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C12_GIFT_5)
-          then:
-          - 'Verdigris Brewer: Tuck ripe berries into its shell on long marches—you''ll thank me when it shares a sip.'
-          - selfswitch: [A, true]
-      - ['Verdigris Brewer: No hurry, traveller. Good fermenting never rushes anyway.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C12_GIFT_5)
+      then: []
+      else: ['Verdigris Brewer: It hides till dark, mind. Come by at night and it''s yours.']
+    - if: pf_event_ready(:EW_C12_GIFT_5)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C12_GIFT_5)
+            then:
+            - 'Verdigris Brewer: Tuck ripe berries into its shell on long marches—you''ll thank me when it shares a sip.'
+            - selfswitch: [A, true]
+        - ['Verdigris Brewer: No hurry, traveller. Good fermenting never rushes anyway.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_POKEMONBREEDER, dir: down}
@@ -498,7 +503,7 @@ events:
           - 'Verdigris Inventor: Steady rhythm, unburnt parchment! Keep Sizzlipede well away from your map-scrolls.'
           - selfswitch: [A, true]
       - ['Verdigris Inventor: Right—back to piecing schematics together with pine resin and a fire bucket.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_SCIENTIST, dir: down}

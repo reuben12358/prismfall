@@ -1078,14 +1078,19 @@ events:
   - commands:
     - 'Mill Quay Porter: This Delibird stows away on every timber barge out of Mill Quay. Drag it off the gangplank and it''s back in the hold before the rope clears.'
     - 'Mill Quay Porter: Clearly it wants a wider voyage than hauling logs to Ebbmouth. Take a born deckhand?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C03_GIFT_4)
-          then:
-          - 'Mill Quay Porter: It''ll hand you mystery parcels from its tail—nine times out of ten it''s a pebble, tenth time it''s a treat.'
-          - selfswitch: [A, true]
-      - ['Mill Quay Porter: Right, back to checking the flour barrels for red feathers.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C03_GIFT_4)
+      then: []
+      else: ['Mill Quay Porter: It took a knock out there. One Potion for it and it''s yours.']
+    - if: pf_event_ready(:EW_C03_GIFT_4)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C03_GIFT_4)
+            then:
+            - 'Mill Quay Porter: It''ll hand you mystery parcels from its tail—nine times out of ten it''s a pebble, tenth time it''s a treat.'
+            - selfswitch: [A, true]
+        - ['Mill Quay Porter: Right, back to checking the flour barrels for red feathers.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_HARPOONER, dir: down}
@@ -1114,7 +1119,7 @@ events:
           - 'Quay Crabber: That''s a proper sky-guard! Mind Krabby''s claws—he shakes hands the hard way.'
           - selfswitch: [A, true]
       - ['Quay Crabber: All right, then the gulls feast and my customers keep hopping.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_FISHERMAN, dir: down}
@@ -1143,7 +1148,7 @@ events:
           - 'Quay Romantic: Bless your compass! Pass Luvdisc along to someone who appreciates classic romance.'
           - selfswitch: [A, true]
       - ['Quay Romantic: Back to leaning dramatically against the mooring posts, then.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_SAILOR, dir: down}

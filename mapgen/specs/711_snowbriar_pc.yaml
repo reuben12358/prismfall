@@ -1567,8 +1567,8 @@ events:
   - graphic: {sprite: NPC 08, dir: right}
     trigger: action
     move: fixed
-    commands: ['Hearth-Minder: No Meridian Lattice steam pipes in Snowbriar! Just honest Elowen birch logs and Isenmar stone, keeping trainers warm from both sides
-        of the Spine.']
+    commands: ['Hearth-Minder: No Directorate steam pipes in Snowbriar! Just honest Elowen birch logs and Isenmar stone, keeping trainers warm from both sides of
+        the Spine.']
 - type: event
   name: Pass-Courier
   at: [17, 9]

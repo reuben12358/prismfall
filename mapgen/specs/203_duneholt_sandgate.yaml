@@ -251,14 +251,19 @@ events:
   - commands:
     - 'Sandgate Guard: This Smoochum sneaks down to the Sandgate checkpoint and plants a frosty kiss on every caravan driver who rolls through.'
     - 'Sandgate Guard: Folk love it, sure, except nobody''s presenting their manifest straight. Will you take our little distraction?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C05_GIFT_2)
-          then:
-          - 'Sandgate Guard: Don''t flinch when it leans in—that''s just how it sizes up new friends.'
-          - selfswitch: [A, true]
-      - ['Sandgate Guard: Back to explaining to the Captain why every merchant leaves giggling.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C05_GIFT_2)
+      then: []
+      else: ['Sandgate Guard: It took a knock out there. One Super Potion for it and it''s yours.']
+    - if: pf_event_ready(:EW_C05_GIFT_2)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C05_GIFT_2)
+            then:
+            - 'Sandgate Guard: Don''t flinch when it leans in—that''s just how it sizes up new friends.'
+            - selfswitch: [A, true]
+        - ['Sandgate Guard: Back to explaining to the Captain why every merchant leaves giggling.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_WARDGUARD, dir: down}

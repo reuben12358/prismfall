@@ -83,14 +83,14 @@ events:
     commands: ['Lawspeaker: From this stone aisle Isenmar names its champions for the Prism Festival of AF 300.', 'Lawspeaker: Pray the sea stays frozen long enough
         for our delegation to sail south.']
 - type: event
-  name: Meridian Envoy
+  name: Directorate Envoy
   at: [17, 16]
   pages:
   - graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: left}
     trigger: action
     move: fixed
-    commands: ['Meridian Envoy: Meridian Heat Services operates strictly within the tolerances co-signed by Isenmar''s Warden.', 'Meridian Envoy: Any rumour of excess
-        lake-draw is pure dockside superstition.']
+    commands: ['Directorate Envoy: Directorate Heat Services operates strictly within the tolerances co-signed by Isenmar''s Warden.', 'Directorate Envoy: Any rumour
+        of excess lake-draw is pure dockside superstition.']
   - commands: []
     trigger: action
     move: fixed
@@ -133,12 +133,12 @@ events:
     - 'Eirik: That is how many of my people are not in their beds this morning.'
     - 'Eirik: Some of them are in other people''s beds. Some of them are under the lake.'
     - move:
-        who: Meridian Envoy
+        who: Directorate Envoy
         route: [left, turn_up]
         wait: true
-    - 'Meridian Delegate: Your Majesty, Meridian Heat Services extends its deepest sympathy.'
-    - 'Meridian Delegate: The towers operated within the tolerances agreed with your Warden.'
-    - 'Meridian Delegate: Responsibility for the—'
+    - 'Directorate Delegate: Your Majesty, Directorate Heat Services extends its deepest sympathy.'
+    - 'Directorate Delegate: The towers operated within the tolerances agreed with your Warden.'
+    - 'Directorate Delegate: Responsibility for the—'
     - 'Eirik: Did you know?'
     - {wait: 50}
     - {script: 'pfm_face("Thane Eirik Sorrel", :player)'}
@@ -173,12 +173,12 @@ events:
         - 'Eirik: My sister is stripped of her honours, her seat at this table, and her name on the harbour wall.'
         - 'Eirik: Wardens can''t be unmade by kings.'
         - 'Eirik: But I can make sure no Isenmar hall ever opens its door to her again.'
-        - {script: 'pfm_face("Thane Eirik Sorrel", "Meridian Envoy")'}
-        - 'Eirik: And Meridian.'
-        - 'Eirik: Meridian, who wrote "within tolerance" on two hundred and six graves.'
+        - {script: 'pfm_face("Thane Eirik Sorrel", "Directorate Envoy")'}
+        - 'Eirik: And the Directorate.'
+        - 'Eirik: The Directorate, who wrote "within tolerance" on two hundred and six graves.'
         - 'Eirik: You''ll hear from my lawyers. You''ll hear from every hall on this coast.'
         - move:
-            who: Meridian Envoy
+            who: Directorate Envoy
             route:
             - through_on
             - down
@@ -216,17 +216,17 @@ events:
           warm.'
         - 'Anja: I''d tell you again if it was last winter.'
         - '\pf[ANJA,angry,,Anja (court)]Anja: But it isn''t last winter.'
-        - {script: 'pfm_face("Anja (court)", "Meridian Envoy")'}
-        - 'Anja: Meridian Heat Services wrote "within tolerance" on that letter every month.'
+        - {script: 'pfm_face("Anja (court)", "Directorate Envoy")'}
+        - 'Anja: Directorate Heat Services wrote "within tolerance" on that letter every month.'
         - 'Anja: Your tolerance. Your towers. Your lake, you thought.'
         - 'Anja: It''s mine. Get out of my hall.'
         - move:
-            who: Meridian Envoy
+            who: Directorate Envoy
             route: [turn_up, wait 30]
             wait: true
         - {wait: 30}
         - move:
-            who: Meridian Envoy
+            who: Directorate Envoy
             route:
             - through_on
             - down

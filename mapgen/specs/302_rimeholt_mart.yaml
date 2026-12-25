@@ -27,7 +27,8 @@ events:
   sprite: NPC 19
   dir: right
   greeting: 'Mart Clerk: Welcome to Rimeholt Mart! Stock up on Dive Balls, Max Potions, Ability Capsules, and training Mints before stepping onto Lake Rime!'
-  items: [POKEBALL, GREATBALL, ULTRABALL, DIVEBALL, NETBALL, DUSKBALL, HYPERPOTION, MAXPOTION, FULLHEAL, ICEHEAL, REVIVE, ESCAPEROPE, SUPERREPEL, ABILITYCAPSULE, ADAMANTMINT, JOLLYMINT, MODESTMINT, TIMIDMINT, BOLDMINT, CALMMINT, IMPISHMINT, CAREFULMINT]
+  items: [POKEBALL, GREATBALL, ULTRABALL, DIVEBALL, NETBALL, DUSKBALL, HYPERPOTION, MAXPOTION, FULLHEAL, ICEHEAL, REVIVE, ESCAPEROPE, SUPERREPEL, ABILITYCAPSULE,
+    ADAMANTMINT, JOLLYMINT, MODESTMINT, TIMIDMINT, BOLDMINT, CALMMINT, IMPISHMINT, CAREFULMINT]
 - type: event
   name: Hoarwood Fur-Trader
   at: [7, 6]
@@ -35,5 +36,5 @@ events:
   - graphic: {sprite: NPC 17, dir: right}
     trigger: action
     move: fixed
-    commands: ['Fur-Trader: Firewood''s dear this year, and half the city stopped buying it once Meridian lit the heat-towers.', 'Fur-Trader: Still, I keep my pack
-        stuffed with Ice Heals and Revives. A winter storm doesn''t read a Meridian contract.']
+    commands: ['Fur-Trader: Firewood''s dear this year, and half the city stopped buying it once the Directorate lit the heat-towers.', 'Fur-Trader: Still, I keep
+        my pack stuffed with Ice Heals and Revives. A winter storm doesn''t read a Directorate contract.']

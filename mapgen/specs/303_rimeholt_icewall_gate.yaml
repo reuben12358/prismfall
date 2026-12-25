@@ -158,8 +158,8 @@ events:
   - graphic: {sprite: trainer_ISENMAR_SOLDIER_M, dir: down}
     trigger: action
     move: fixed
-    commands: ['Icewall Sentry: Packed glacial stone, cut whale-ribs, and Meridian''s shiny brass scanner arch bolted straight on top of it.', 'Icewall Sentry: Funny
-        how the old ice never needed a power bill to stay standing.']
+    commands: ['Icewall Sentry: Packed glacial stone, cut whale-ribs, and the Directorate''s shiny brass scanner arch bolted straight on top of it.', 'Icewall Sentry:
+        Funny how the old ice never needed a power bill to stay standing.']
 - type: event
   name: Ice-Climber Halvor
   at: [28, 12]
@@ -209,7 +209,7 @@ events:
   name: Meridian Scanner Plaque
   at: [22, 15]
   post: false
-  text: ◆ PRIORITY GUEST ◆ Welcome to Rimeholt. Warmth is a right. — Meridian Heat Services.
+  text: ◆ PRIORITY GUEST ◆ Welcome to Rimeholt. Warmth is a right. — Directorate Heat Services.
 - type: item
   name: Item (Hyper Potion)
   at: [8, 17]
@@ -236,7 +236,7 @@ events:
         pbWait(0.12)
 
         pbSEPlay("Mining ping", 60, 110)'}
-    - ◆ PRIORITY GUEST ◆ Welcome to Rimeholt, \PN. Warmth is a right. Meridian Heat Services.
+    - ◆ PRIORITY GUEST ◆ Welcome to Rimeholt, \PN. Warmth is a right. Directorate Heat Services.
     - {script: 'pfm_face("Gate Skald", :player)'}
     - Mind the ice past the towers. It's thin.
     - It's been thin since the summer. They say it's fine.
@@ -310,14 +310,19 @@ events:
   - commands:
     - 'Icewall Gate Scholar: Chipped this Omanyte clean out of the blue shelf-ice beside Icewall Gate—centuries frozen, and it blinked right up at my lantern.'
     - 'Icewall Gate Scholar: A relic that stubborn deserves open horizons, not a chilly archive jar. Will you take it?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C10_GIFT_4)
-          then:
-          - 'Icewall Gate Scholar: Show it open surf when you can—it''s waited an ice age to smell salt spray again.'
-          - selfswitch: [A, true]
-      - ['Icewall Gate Scholar: Very well, I''ll keep its brine-basin lukewarm till you reconsider.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C10_GIFT_4)
+      then: []
+      else: ['Icewall Gate Scholar: It took a knock out there. One Hyper Potion for it and it''s yours.']
+    - if: pf_event_ready(:EW_C10_GIFT_4)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C10_GIFT_4)
+            then:
+            - 'Icewall Gate Scholar: Show it open surf when you can—it''s waited an ice age to smell salt spray again.'
+            - selfswitch: [A, true]
+        - ['Icewall Gate Scholar: Very well, I''ll keep its brine-basin lukewarm till you reconsider.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_SCIENTIST, dir: down}

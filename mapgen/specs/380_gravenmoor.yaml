@@ -721,7 +721,7 @@ events:
     trigger: action
     move: fixed
     commands: ['Moor Pilgrim: Up on the north-west hill stands Vane Hall. Nobody''s lit a fire in its grate since the Festival of AF 290.', 'Moor Pilgrim: Folks swear
-        a boy in a white Meridian coat walked straight up those steps an hour ago with a brass gauntlet humming on his arm.']
+        a boy in a white Directorate coat walked straight up those steps an hour ago with a brass gauntlet humming on his arm.']
 - type: event
   name: Hospice Duskull
   at: [63, 38]

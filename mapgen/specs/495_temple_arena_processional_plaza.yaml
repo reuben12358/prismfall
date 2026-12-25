@@ -40,7 +40,7 @@ events:
   post: false
   text: 'TEMPLE-ARENA — EAST DELEGATIONS'' GALLERY.
 
-    Viewing tier for Velmora''s seven crowns, the Concert envoy, and the Meridian box.'
+    Viewing tier for Velmora''s seven crowns, the Concert envoy, and the Directorate box.'
 - type: event
   name: Arena Banner 1
   at: [7, 15]
@@ -239,9 +239,9 @@ events:
   - graphic: {sprite: NPC 20, dir: down}
     trigger: action
     commands:
-    - {script: "if $game_switches[160]\n  pbMessage(_INTL(\"Temple-Arena Herald: The Meridian steel under the terrace stands silent at last. Visitors still walk the\
-        \ Plaza just to look up at the clear sky through the dome.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"Temple-Arena Herald: All eighteen Plates are\
-        \ seated inside the Concordance Ring! Step through the Grand Portal north of here whenever you're ready for your next Festival match.\"))\nelse\n  pbMessage(_INTL(\"\
+    - {script: "if $game_switches[160]\n  pbMessage(_INTL(\"Temple-Arena Herald: The Directorate steel under the terrace stands silent at last. Visitors still walk\
+        \ the Plaza just to look up at the clear sky through the dome.\"))\nelsif $game_switches[156]\n  pbMessage(_INTL(\"Temple-Arena Herald: All eighteen Plates\
+        \ are seated inside the Concordance Ring! Step through the Grand Portal north of here whenever you're ready for your next Festival match.\"))\nelse\n  pbMessage(_INTL(\"\
         Temple-Arena Herald: Welcome to the Processional Plaza of the Temple-Arena of the Blessing! Eighteen banners line the approach — and inside awaits the Hall\
         \ of Eighteen Doors.\"))\nend"}
 - type: event
@@ -252,8 +252,8 @@ events:
     trigger: action
     commands:
     - {script: "if (pf_cond(\"standing(:HOLLOW) >= 2\") rescue false)\n  pbMessage(_INTL(\"Choir Porter: The Lantern Hollow's got eyes on every pylon in that dome.\
-        \ Walk tall.\"))\nelse\n  pbMessage(_INTL(\"Choir Porter: Heavy stone, shiny glass — Meridian built this colosseum in two years flat. Funny how the steel\
-        \ hums under your boots.\"))\nend"}
+        \ Walk tall.\"))\nelse\n  pbMessage(_INTL(\"Choir Porter: Heavy stone, shiny glass — The Directorate built this colosseum in two years flat. Funny how the\
+        \ steel hums under your boots.\"))\nend"}
 - type: event
   name: Meridian Security W
   at: [21, 15]

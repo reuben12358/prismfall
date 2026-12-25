@@ -207,8 +207,8 @@ events:
   name: West Bleed Monolith
   at: [8, 12]
   post: false
-  text: SINKFIELD BOUNDARY STONE (HALF-SUNKEN) — 'Barley Plot 14, Elector's Basin. When Meridian's deep-works drained the western aquifer, the Earth Imprint bled
-    up through the dry well-veins and taught the sand to flow like water.'
+  text: SINKFIELD BOUNDARY STONE (HALF-SUNKEN) — 'Barley Plot 14, Elector's Basin. When the Directorate's deep-works drained the western aquifer, the Earth Imprint
+    bled up through the dry well-veins and taught the sand to flow like water.'
   fixed: true
 - type: sign
   name: East Bleed Monolith

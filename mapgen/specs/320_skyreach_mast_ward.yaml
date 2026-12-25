@@ -1804,14 +1804,19 @@ events:
   - commands:
     - 'Mast Ward Mechanic: This Rotom moved into my Mast Ward workshop radio and blasts Zenith dance-wire static at three in the morning. Every morning.'
     - 'Mast Ward Mechanic: I''m three double shifts past delirium. Please take this mischievous spark out of my wiring?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C11_GIFT_2)
-          then:
-          - 'Mast Ward Mechanic: Keep it away from your toaster, fan, and fridge—unless you like appliances with opinions.'
-          - selfswitch: [A, true]
-      - ['Mast Ward Mechanic: Wonderful. Guess I''ll learn to solder to high-voltage static.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C11_GIFT_2)
+      then: []
+      else: ['Mast Ward Mechanic: It sleeps the night through. Come by in daylight and it''s yours.']
+    - if: pf_event_ready(:EW_C11_GIFT_2)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C11_GIFT_2)
+            then:
+            - 'Mast Ward Mechanic: Keep it away from your toaster, fan, and fridge—unless you like appliances with opinions.'
+            - selfswitch: [A, true]
+        - ['Mast Ward Mechanic: Wonderful. Guess I''ll learn to solder to high-voltage static.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_ENGINEER, dir: down}

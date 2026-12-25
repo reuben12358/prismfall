@@ -315,14 +315,19 @@ events:
   - commands:
     - 'Glasshouse Keeper: This Karrablast keeps nipping the stems off my prize Verdance orchids, hunting the tiny snails tucked inside the petals.'
     - 'Glasshouse Keeper: All chivalry and appetite, zero respect for botany. Take this eager little beetle off the glasshouse beds?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C09_GIFT_1)
-          then:
-          - 'Glasshouse Keeper: If you ever cross paths with a Shelmet, let those two trade notes—you''ll see magic.'
-          - selfswitch: [A, true]
-      - ['Glasshouse Keeper: Back to guarding the vanilla vines with a watering can, then.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C09_GIFT_1)
+      then: []
+      else: ['Glasshouse Keeper: It hides till dark, mind. Come by at night and it''s yours.']
+    - if: pf_event_ready(:EW_C09_GIFT_1)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C09_GIFT_1)
+            then:
+            - 'Glasshouse Keeper: If you ever cross paths with a Shelmet, let those two trade notes—you''ll see magic.'
+            - selfswitch: [A, true]
+        - ['Glasshouse Keeper: Back to guarding the vanilla vines with a watering can, then.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_AROMALADY, dir: down}

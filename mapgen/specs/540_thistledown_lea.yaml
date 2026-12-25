@@ -254,14 +254,19 @@ events:
   - commands:
     - 'Shepherd: My Sentret perches on its own tail like a lighthouse keeper while the ewes graze the Lea. Never lost a lamb on its watch.'
     - 'Shepherd: The flock''s sold for the autumn fair, and it''s pacing the fence posts bored stiff. Take it on your trail?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C02_GIFT_6)
-          then:
-          - 'Shepherd: Give it a high ridge and it''ll map the whole valley for you before you lace your boots.'
-          - selfswitch: [A, true]
-      - ['Shepherd: No bother. It can keep glaring at the crows a while longer.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C02_GIFT_6)
+      then: []
+      else: ['Shepherd: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+    - if: pf_event_ready(:EW_C02_GIFT_6)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C02_GIFT_6)
+            then:
+            - 'Shepherd: Give it a high ridge and it''ll map the whole valley for you before you lace your boots.'
+            - selfswitch: [A, true]
+        - ['Shepherd: No bother. It can keep glaring at the crows a while longer.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_CAMPER, dir: down}
@@ -283,14 +288,19 @@ events:
   - commands:
     - 'Herbalist: This Shroodle uncorked my nightshade tincture and finger-painted my entire herb shack plum-violet. Even signed the porch in purple.'
     - 'Herbalist: Brilliant little artist, catastrophic apothecary assistant. Please take it before it redecorates my kettle!'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C02_GIFT_7)
-          then:
-          - 'Herbalist: Check your satchel pockets—if your Poké Balls turn lilac, you''ll know who''s bored.'
-          - selfswitch: [A, true]
-      - ['Herbalist: Oh dear. Better lock the elderberry jars tonight.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C02_GIFT_7)
+      then: []
+      else: ['Herbalist: It took a knock out there. One Potion for it and it''s yours.']
+    - if: pf_event_ready(:EW_C02_GIFT_7)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C02_GIFT_7)
+            then:
+            - 'Herbalist: Check your satchel pockets—if your Poké Balls turn lilac, you''ll know who''s bored.'
+            - selfswitch: [A, true]
+        - ['Herbalist: Oh dear. Better lock the elderberry jars tonight.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_AROMALADY, dir: down}
@@ -320,7 +330,7 @@ events:
           - selfswitch: [A, true]
           else: ['Ranger: You''ve no room for it. Come back when you do.']
       - ['Ranger: Understood. I''ll keep it tucked inside my oilskin till another Ranger passes.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_POKEMONRANGER_M, dir: down}

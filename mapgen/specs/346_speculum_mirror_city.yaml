@@ -266,14 +266,19 @@ events:
     - 'Mirror City Busker: This Silicobra burrows in the silver grit under the Mirror City arches and coils round the ankles of anyone who stares into the glass too
       long.'
     - 'Mirror City Busker: Honestly, it''s doing Antumbra a public service—till it squeezes a Tribunal magistrate. Take the little realist?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C12_GIFT_2)
-          then:
-          - 'Mirror City Busker: It sheds sand when it''s nervous. Never let it see you losing your nerve.'
-          - selfswitch: [A, true]
-      - ['Mirror City Busker: All right, keep your boots high if you linger by the mirrors.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C12_GIFT_2)
+      then: []
+      else: ['Mirror City Busker: It took a knock out there. One Hyper Potion for it and it''s yours.']
+    - if: pf_event_ready(:EW_C12_GIFT_2)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C12_GIFT_2)
+            then:
+            - 'Mirror City Busker: It sheds sand when it''s nervous. Never let it see you losing your nerve.'
+            - selfswitch: [A, true]
+        - ['Mirror City Busker: All right, keep your boots high if you linger by the mirrors.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_CANTOR, dir: down}
@@ -303,7 +308,7 @@ events:
           - 'Mirror City Sculptor: Oh, what serene ancient eyes! Keep Rhyhorn far from mirrors—it never backs down from itself.'
           - selfswitch: [A, true]
       - ['Mirror City Sculptor: Better go order another crate of silvered glass, then.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_PAINTER, dir: down}

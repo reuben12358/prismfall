@@ -261,7 +261,7 @@ events:
       then: ['Hearthguild Watchman: One bell. Then nothing, all night. Forges are cold for a season. We''ll live.']
       else:
       - if: $game_variables[@@CINDERVAULT_STATE] == 2
-        then: ['Hearthguild Watchman: One bell. The tap''s still drawing, mind. Meridian''s got brass rings on it now.']
+        then: ['Hearthguild Watchman: One bell. The tap''s still drawing, mind. The Directorate''s got brass rings on it now.']
         else: ['Hearthguild Watchman: One bell. Somebody shut Tap Seven. With their hands, they say.']
     trigger: action
     move: fixed
@@ -276,8 +276,8 @@ events:
   - graphic: {sprite: trainer_HIKER, dir: left}
     trigger: action
     move: fixed
-    commands: ['Slag Ward Smith: Meridian bolted Tap Seven straight into the caldera floor under our boots.', 'Slag Ward Smith: They put a brass gauge on it. The
-        gauge says fine. The gauge is also melting.']
+    commands: ['Slag Ward Smith: The Directorate bolted Tap Seven straight into the caldera floor under our boots.', 'Slag Ward Smith: They put a brass gauge on it.
+        The gauge says fine. The gauge is also melting.']
 - type: event
   name: Broth Seller
   at: [23, 19]
@@ -592,14 +592,19 @@ events:
   - commands:
     - 'Slag Ward Smith: This Klink wedged itself into my Slag Ward bellows and spun the blast hot enough to melt my tongs. Couldn''t bear to scrap the cheeky thing.'
     - 'Slag Ward Smith: It wants bigger machinery to turn than my little hearth. Give it a real battle-field?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C07_GIFT_1)
-          then:
-          - 'Slag Ward Smith: Drop a bit of forge-oil on its teeth now and then—it squeaks loud when it feels ignored.'
-          - selfswitch: [A, true]
-      - ['Slag Ward Smith: Fair enough! Back to listening to my bellows clank in two-part harmony.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C07_GIFT_1)
+      then: []
+      else: ['Slag Ward Smith: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+    - if: pf_event_ready(:EW_C07_GIFT_1)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C07_GIFT_1)
+            then:
+            - 'Slag Ward Smith: Drop a bit of forge-oil on its teeth now and then—it squeaks loud when it feels ignored.'
+            - selfswitch: [A, true]
+        - ['Slag Ward Smith: Fair enough! Back to listening to my bellows clank in two-part harmony.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_FOREMAN, dir: down}

@@ -32,7 +32,7 @@ events:
     commands:
     - {comment: 'Condition: badges >= 8'}
     - {se: Cries/ROTOM}
-    - The old Meridian control desk crackles violet — a grinning Rotom bursts straight out of the dead voltmeter!
+    - The old Directorate control desk crackles violet — a grinning Rotom bursts straight out of the dead voltmeter!
     - {script: 'setBattleRule("field", :SCRAPYARD)
 
         WildBattle.start(:ROTOM, 58) if $player.badge_count >= 8'}

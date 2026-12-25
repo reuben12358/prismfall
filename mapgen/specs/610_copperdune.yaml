@@ -335,8 +335,8 @@ events:
   - graphic: {sprite: NPC 18, dir: down}
     trigger: action
     move: fixed
-    commands: ['Freight Clerk: Meridian deep-drill crews come through here every week, north, with drill-heads the size of houses.', 'Freight Clerk: They go out shiny
-        and come back scraped.']
+    commands: ['Freight Clerk: Directorate deep-drill crews come through here every week, north, with drill-heads the size of houses.', 'Freight Clerk: They go out
+        shiny and come back scraped.']
   fixed: true
 - type: event
   name: Freight Foreman
@@ -345,8 +345,8 @@ events:
   - graphic: {sprite: trainer_FOREMAN, dir: left}
     trigger: action
     move: fixed
-    commands: ['Freight Foreman: Car Nine on the siding''s been sitting twice as heavy as its manifest all morning.', 'Freight Foreman: Meridian swears it''s machine
-        parts bound for Lumen. The Ossarian tomb-guild says grave goods. Nobody''s game to break the seal.']
+    commands: ['Freight Foreman: Car Nine on the siding''s been sitting twice as heavy as its manifest all morning.', 'Freight Foreman: The Directorate swears it''s
+        machine parts bound for Lumen. The Ossarian tomb-guild says grave goods. Nobody''s game to break the seal.']
   fixed: true
 - type: event
   name: Caravan Child
@@ -431,7 +431,7 @@ events:
           - 'Copperdune Florist: Oh, what crisp little sickles! Cutiefly''s yours—watch it sniff out every wildflower for miles.'
           - selfswitch: [A, true]
       - ['Copperdune Florist: Back to defending the marigold bins with a paper fan, then.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_AROMALADY, dir: down}

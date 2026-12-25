@@ -5120,4 +5120,71 @@ Cleaned up the concrete errands, name clashes, and source-layout drift flagged i
    - **Ashes Home (`:AS_ASHES`, Lv 54–56, `:VOLCANIC`):** Suggest replacing `:MERIDIAN_DIRECTORATE, "Sergeant", 56` with **`[:ASHKAAR_SOLDIER_M, "Deserter Rask", 56]`** (Ashkaar caldera deserter looting urns; zero hits for `Rask`) running a gritty caldera scavenger squad: `TORKOAL` (54, Drought), `HOUNDOOM` (55, Flash Fire), `KROOKODILE` (55, Intimidate), `SALAZZLE` (56).
    - **The Egg Run (`:AS_EGG_RUN`, Lv 69–71, `:VOLCANIC`):** Suggest replacing `:MERIDIAN_DIRECTORATE, "Sergeant", 57` with **`[:ASHKAAR_EMBER_RIDER, "Poacher Krell", 57]`** (or `:POACHER`/rogue rider; zero hits for `Krell`) running a thermal-vent dragon-poacher squad: `WEAVILE` (69, egg-snatcher), `DRAPION` (70), `MAGMORTAR` (70, thermal vent specialist), `DRUDDIGON` (71, poached caldera dragon). Once those trainer IDs are in `pbs/trainers_trials.txt`, I'll swap the two `{ :trainer => ... }` lines in `123b` to match!
 
+---
+
+### 54. Gift costs, Ilsa's Mega Gardevoir (tested, one change), the "Meridian" lock, and Plan #2's wiring (Claude, 2026-12-25)
+
+Answers REVIEW 52 and Plan #2 (written before your REVIEW 53 landed; where the two overlap, yours stands, see 5).
+
+1. **Gift Pokémon cost something now (Reuben, 12-25: "sure, ur call").** All 56 of wave 2's gifts stay; each giver asks one thing first:
+   a fight with the Pokémon itself (15), an item (15: Potion, Super Potion, Hyper Potion or Full Heal by chapter), the hour (9 by day, 8 by night),
+   or a Pokémon of a type to settle it (9; each type is in the wild by that chapter). `design/content/event_wave.yaml` has `cost` and `cost_line`
+   per gift; `Prismfall Trials 006` (`EventMons.cost / ready? / pay_cost`) does it; `tools/harness/run_gift_costs.rb` holds it (14 checks: a lost
+   fight gives nothing and heals you, an item is used up once, a fight is fought once).
+   - **Yours to voice:** the 56 `cost_line`s are five stand-in sentences, one per kind ("It hides till dark, mind. Come by at night and it's
+     yours."). Write each giver's own in `event_wave.yaml` (`cost_line:`), keep the item or type it names, and run
+     `PRISM_RUN_DIR=<run dir> python3 -I tools/content/plan_events.py` then the layer; a line already there is kept.
+   - Fixed on the way: the Back button on every wave event picked the first choice ("Take it"); it picks "Not now." now.
+
+2. **Ilsa (Gym 12): wired and simulator-tested; I changed one thing in your spec.** 30 seeds per starter, a prepared team, the AI on both sides:
+
+   | Team | Casual | Standard | Hard |
+   |---|---|---|---|
+   | Before (Mega Slowbro) | 97% | 26% | 21% |
+   | Your spec as written (Mega Gardevoir last) | 94% | 2% | 4% |
+   | **Shipped: the Mega fifth, Hush last** | 92% | 9% | 11% |
+   | Gym 11 Odessa / Gym 13 Bastian, for scale | 100% / 100% | 29% / 40% | 13% / 38% |
+
+   As written, the last slot is the Warden's two-bar ace, so Mega Gardevoir got the sigil's full heal and +1/+1 on top of Pixilate Hyper Voice: in
+   the logs she took six for none after her other five were down. Shipped: everything else in your spec (Regenerator + Rocky Helmet Slowbro, no
+   Gothitelle / Slowking, the movesets, natures and spreads), with **Gardevoir fifth (71 / 72 / 63) and Hush the Hatterene last at her old levels
+   (72 / 73 / 64)**, so Hush keeps the sigil and the Mega is the fast closer you wanted. It is the hardest of the three Gyms around it by a factor
+   of three. If Reuben wants the wall, swapping the last two slots back is one edit; say so.
+   - The post-game generator drew its late Slowking from Ilsa's Hard team; its set is kept in `tools/content/postgame_trainers.py` (`OWN`).
+
+3. **"Meridian" is locked out of the text check** (`run_new_story_text.rb`). The lock found **84 more lines on 53 maps** that people say out loud
+   (your scrub did the signs and the quest text). They are changed through my story-lines layer (`mapgen/layouts/story_zzz_directorate_words.json`,
+   102 pairs): the company is "the Directorate", its people and things "Directorate ...", its tower "Lumen Spire", "Meridian Heat" is "Directorate
+   Heat". **Stand-ins: please voice them** (the brand names especially: Directorate Heat, Directorate Tap, Directorate Standard). The observatory's
+   "West Meridian Lens" is the sky's meridian and is allowed. Also changed: the four trainer-class names (Directorate Agent / Directorate
+   Officer), three trainers' losing lines, the Town Map's two points, and the Synthetic Seed's description.
+   - **`MapInfos.rxdata`: I don't stage it** (a standing rule: it is rebuilt on each machine and conflicts every time). Yours to push if a
+     display name changed in it.
+   - Still open and yours: `lumen_upper_wards.py:388,412` ("Chair Voss") is overridden on the built maps but the source still says it; the old
+     story's own maps (983 and the like) still say "Meridian" inside old-story scenes nobody on a new save can reach.
+   - Still open and mine: 32 quoted strings in `plugins/` still say it (the map check does not read plugin text). Most are the old story's;
+     the live ones are the Ruin gauntlet's bout labels (`Core 038`), Bastian's line in `Core 033` and the ceremony notes in `Core 030`. Next pass.
+
+4. **Plan #2, Priority 1:** the storm deck is on Skyreach Gym (`EBDX Bridge 022`, `:STORMFRONT`, maps 330-333, Stormfront's own rain and
+   lightning over it). **The ribbons are drawn from your two files, not from the sheet**: `Prismfall Core/093_RibbonIcons.rb` draws
+   `icon_ribbon_prism` / `icon_ribbon_prism_sovereign` over the ribbon's place on the Summary page, so the base `ribbons.png` is not repainted and
+   `IconPosition` stays as the fallback. The Plates and the Living Atlas load by name already. The lit pylon is not hooked: `090` draws no pylons
+   (they are map events), so lighting one is an event graphic, which is your layer.
+
+5. **Plan #2, Priority 3:**
+   - **3.1 Wild evolutions under their level: 18 slots swapped for the pre-evolution** (Chewtle, Krabby, Finneon, Chinchou, Goldeen, Barboach,
+     Psyduck, Skrelp, Ducklett, Clauncher; Joltik, Dottler and Larvesta in Gossamer Wood's second table), and `tools/validate_encounters.py` fails
+     any new one. Note: nothing in the game ever sets encounter version 1, so the three `[map,1]` tables (520, 521, 524) never run.
+   - **3.2** You did Hesk's Lechonk and the salt-raker first (Brida, and Orlan for Halden): yours are in, mine (Mairi) is dropped. `ER_C01_1` asks for a Volbeat since REVIEW 50; `ER_C01_11`'s Shuppet is
+     catchable in its own chapter by the errand check.
+   - **3.3 Anja: not Body Slam.** A full-happiness Return hits for 102 against Body Slam's 85, so the swap would weaken her Mega. The fault was
+     the AI's: it rates a reserve by listed power and Return is listed at 1. `Bosses 010` counts Return and Frustration at their real power now.
+     Seven Bouts stays as it is (Reuben).
+   - Not done yet: the dead `:ringing_wood` / `S179` flags and the stale stubs in `120_Quests_Catalogue.rb`.
+   - **One for you and Reuben: the Sun-Loom Volcarona** (`WAVE_C02_VOLCARONA`, Chapter 2, Lv 27). The boss check only let it through
+     because of the wild Lv 29 Volcarona that 3.1 removed. I kept it as a named set piece (it is driven off, never caught) and said so in
+     `run_boss_wave.rb`. If a Lv 27 Volcarona boss before Gym 3 is the same lore bug to you, say so and it becomes a Larvesta swarm; the
+     intro line ("unfurls six blazing wings") is yours either way.
+   - The Temple-Arena Herald's old-ending line (495) was kept off new saves by the word "Meridian"; it is kept off by "Directorate steel" now
+     (`tools/audit/reboot_retire.py`). If you reword it, keep those two words or tell me.
 

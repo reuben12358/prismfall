@@ -1996,14 +1996,19 @@ events:
   - commands:
     - 'Thane''s Harbour Netter: Hauled this Corphish out of Thane''s Harbour inside a shredded cod net—pinched through hemp rope and three sea-boots before breakfast.'
     - 'Thane''s Harbour Netter: Born scrapper with an Isenmar jaw. Take it somewhere it can pick fights worth winning?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C10_GIFT_2)
-          then:
-          - 'Thane''s Harbour Netter: Aim it straight and stand clear—it doesn''t believe in backing off from bigger claws.'
-          - selfswitch: [A, true]
-      - ['Thane''s Harbour Netter: Right, back into the salt-barrel with you before you snip my coat.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C10_GIFT_2)
+      then: []
+      else: ['Thane''s Harbour Netter: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+    - if: pf_event_ready(:EW_C10_GIFT_2)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C10_GIFT_2)
+            then:
+            - 'Thane''s Harbour Netter: Aim it straight and stand clear—it doesn''t believe in backing off from bigger claws.'
+            - selfswitch: [A, true]
+        - ['Thane''s Harbour Netter: Right, back into the salt-barrel with you before you snip my coat.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_HARPOONER, dir: down}

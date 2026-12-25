@@ -890,14 +890,19 @@ events:
   - commands:
     - 'Glasswake Glassblower: This Whismur perches by my Glasswake kiln and lets out a shriek every time a pane cracks—which cracks three more panes. Vicious cycle.'
     - 'Glasswake Glassblower: My ears are ringing like anvil bells. Please give this loud little critic a quieter trade?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C08_GIFT_1)
-          then:
-          - 'Glasswake Glassblower: Keep your voice steady around it—it only screams when something startles it first.'
-          - selfswitch: [A, true]
-      - ['Glasswake Glassblower: Right—where''d I put those wax earplugs?']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C08_GIFT_1)
+      then: []
+      else: ['Glasswake Glassblower: It took a knock out there. One Hyper Potion for it and it''s yours.']
+    - if: pf_event_ready(:EW_C08_GIFT_1)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C08_GIFT_1)
+            then:
+            - 'Glasswake Glassblower: Keep your voice steady around it—it only screams when something startles it first.'
+            - selfswitch: [A, true]
+        - ['Glasswake Glassblower: Right—where''d I put those wax earplugs?']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_FOREMAN, dir: down}
@@ -919,14 +924,19 @@ events:
   - commands:
     - 'Glasswake Orphan-Keeper: This little Cubone staggered off the glass dunes alone, clutching that worn skull like armour against the whole wide desert.'
     - 'Glasswake Orphan-Keeper: It doesn''t need pity—it needs a steady partner who won''t walk away. Will you stand by it?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C08_GIFT_4)
-          then:
-          - 'Glasswake Orphan-Keeper: Speak softly when the desert wind howls. It''s braver than it thinks, just lonely.'
-          - selfswitch: [A, true]
-      - ['Glasswake Orphan-Keeper: I''ll keep a bowl of warm broth on the stoop till you come back.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C08_GIFT_4)
+      then: []
+      else: ['Glasswake Orphan-Keeper: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+    - if: pf_event_ready(:EW_C08_GIFT_4)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C08_GIFT_4)
+            then:
+            - 'Glasswake Orphan-Keeper: Speak softly when the desert wind howls. It''s braver than it thinks, just lonely.'
+            - selfswitch: [A, true]
+        - ['Glasswake Orphan-Keeper: I''ll keep a bowl of warm broth on the stoop till you come back.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_CHANNELER, dir: down}
@@ -948,14 +958,19 @@ events:
   - commands:
     - 'Glasswake Quarryman: This Geodude keeps bowling itself straight into my Glasswake quarry carts to help push—usually straight off the rails.'
     - 'Glasswake Quarryman: All muscle, zero steering. Reckon you could aim all that granite enthusiasm on the road?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C08_GIFT_5)
-          then:
-          - 'Glasswake Quarryman: Don''t let it nap in your backpack—it''s heavier than an anvil and twice as stubborn.'
-          - selfswitch: [A, true]
-      - ['Glasswake Quarryman: All right then, back to prying boulders out of the wheel spokes.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C08_GIFT_5)
+      then: []
+      else: ['Glasswake Quarryman: It sleeps the night through. Come by in daylight and it''s yours.']
+    - if: pf_event_ready(:EW_C08_GIFT_5)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C08_GIFT_5)
+            then:
+            - 'Glasswake Quarryman: Don''t let it nap in your backpack—it''s heavier than an anvil and twice as stubborn.'
+            - selfswitch: [A, true]
+        - ['Glasswake Quarryman: All right then, back to prying boulders out of the wheel spokes.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_HIKER, dir: down}

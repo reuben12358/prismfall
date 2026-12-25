@@ -323,7 +323,7 @@ events:
           - 'Ironway Signalman: Steady legs at last! Keep Applin off slanted tables unless you like chasing cider.'
           - selfswitch: [A, true]
       - ['Ironway Signalman: Great—here comes the afternoon freight and my daily acrobatic routine.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_ENGINEER, dir: down}

@@ -7,7 +7,7 @@ Water
     22,WIGLETT,19
     21,FINNEON,19
     21,KRABBY,19
-    21,DREDNAW,19
+    21,CHEWTLE,19
 OldRod
     50,FINNEON,10,15
     20,WIGLETT,10,15
@@ -18,13 +18,11 @@ GoodRod
     28,FINNEON,19
     27,WAILMER,19
 SuperRod
-    20,KINGLER,19,19
-    20,LUMINEON,19,19
-    15,DREDNAW,19,19
+    33,KRABBY,19,19
+    34,FINNEON,19,19
+    15,CHEWTLE,19,19
     5,MANTINE,19,19
-    14,FINNEON,19
     13,WIGLETT,19
-    13,KRABBY,19
 #-------------------------------
 [520] # The Ferrymen's Mile
 Land
@@ -193,16 +191,16 @@ HeadbuttHigh
 #-------------------------------
 [524,1] # Gossamer Wood
 Land
-    10,GALVANTULA,29,29
+    10,JOLTIK,29,29
     10,LEAVANNY,29,29
     10,VIKAVOLT,29,29
     10,CENTISKORCH,29,29
     10,RIBOMBEE,29,29
-    10,ORBEETLE,29,29
+    10,DOTTLER,29,29
     10,LOKIX,29,29
     10,SPIDOPS,29,29
     10,FROSMOTH,29,29
-    2,VOLCARONA,29,29
+    2,LARVESTA,29,29
     4,BUTTERFREE,29,29
     4,BEEDRILL,29,29
 #-------------------------------
@@ -275,9 +273,9 @@ GoodRod
     12,KRABBY,29
     5,WIGLETT,29
 SuperRod
-    35,SEAKING,29,29
+    35,GOLDEEN,29,29
     35,BASCULIN,29,29
-    15,WHISCASH,29,29
+    15,BARBOACH,29,29
     15,FINNEON,29
 #-------------------------------
 [540] # Thistledown Lea
@@ -303,9 +301,8 @@ LandNight
     10,FIDOUGH,24,28
     10,GOSSIFLEUR,24,28
 Water
-    40,PSYDUCK,29,29
+    45,PSYDUCK,29,29
     25,BUIZEL,29,29
-    5,GOLDUCK,29,29
     10,FLOATZEL,29,29
     20,WAILMER,29
 OldRod
@@ -319,8 +316,8 @@ GoodRod
     15,KRABBY,29
     5,WIGLETT,29
 SuperRod
-    30,SEAKING,29,29
-    30,WHISCASH,29,29
+    30,GOLDEEN,29,29
+    30,BARBOACH,29,29
     20,DREDNAW,29,29
     10,BASCULIN,29,29
     10,FINNEON,29
@@ -365,7 +362,7 @@ SuperRod
     25,KINGLER,29,29
     25,QWILFISH,29,29
     25,OCTILLERY,29,29
-    15,DRAGALGE,29,29
+    15,SKRELP,29,29
     10,LANTURN,29,29
 RockSmash
     34,PHANTUMP,25,29
@@ -425,7 +422,7 @@ Land,25
 [140] # Saltmere - Promenade & Market
 Water
     20,WAILMER,19,19
-    27,DREDNAW,19
+    27,CHEWTLE,19
     27,FINNEON,19
     26,KRABBY,19
 OldRod
@@ -439,7 +436,7 @@ GoodRod
     25,WAILMER,19
 SuperRod
     25,BASCULIN,19,19
-    25,LANTURN,19,19
+    25,CHINCHOU,19,19
     25,FINNEON,19
     25,KRABBY,19
 #-------------------------------
@@ -667,9 +664,8 @@ Land
     9,EISCUE,28,31
     9,KRABBY,28,31
 Water
-    20,DUCKLETT,34,34
+    30,DUCKLETT,34,34
     10,CRAMORANT,34,34
-    10,SWANNA,34,34
     30,SEEL,34
     30,SPHEAL,34
 OldRod
@@ -682,7 +678,7 @@ GoodRod
     25,CLAMPERL,30,34
     25,RELICANTH,30,34
 SuperRod
-    25,CLAWITZER,34,34
+    25,CLAUNCHER,34,34
     25,CORSOLA,34,34
     10,RELICANTH,34,34
     15,DREDNAW,34,34
@@ -1074,7 +1070,7 @@ GoodRod
     35,BASCULIN,40,47
 SuperRod
     30,QWILFISH,47,47
-    25,DRAGALGE,47,47
+    25,SKRELP,47,47
     30,WHISCASH,47,47
     15,BARBOACH,47
 #-------------------------------

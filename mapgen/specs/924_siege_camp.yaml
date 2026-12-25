@@ -219,14 +219,19 @@ events:
     - 'Siege Camp Engineer: This Onix keeps boring neat trenches straight under the siege palisade. Quartermaster swears it''s sapping for Isenmar—I say it''s just
       restless.'
     - 'Siege Camp Engineer: Before someone orders a cannon aimed at it, take this granite tunneller off the front lines?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C11_GIFT_1)
-          then:
-          - 'Siege Camp Engineer: Give it bedrock to chew on—an Onix thinks best when it''s moving earth.'
-          - selfswitch: [A, true]
-      - ['Siege Camp Engineer: Don''t wait too long; the quartermaster''s already measuring black powder.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C11_GIFT_1)
+      then: []
+      else: ['Siege Camp Engineer: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+    - if: pf_event_ready(:EW_C11_GIFT_1)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C11_GIFT_1)
+            then:
+            - 'Siege Camp Engineer: Give it bedrock to chew on—an Onix thinks best when it''s moving earth.'
+            - selfswitch: [A, true]
+        - ['Siege Camp Engineer: Don''t wait too long; the quartermaster''s already measuring black powder.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_ASHKAAR_OFFICER, dir: down}

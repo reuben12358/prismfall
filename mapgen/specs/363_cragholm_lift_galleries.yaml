@@ -478,7 +478,7 @@ events:
         pfm_flash(140, 170, 220, 4, 40)'}
     - THE STEAMLINE — steam-glass across Ossaria's western dunes.
     - THE RIMED SANDS — Isenmar's trenches, facing Ashkaar's Siege Camp.
-    - Between them, a Meridian convoy. LATTICE DEFENCE SUPPLY on every wagon.
+    - Between them, a Directorate convoy. LATTICE DEFENCE SUPPLY on every wagon.
     - {script: 'pbSEPlay("GUI sel decision", 60, 60)
 
         pfm_flash(255, 255, 255, 2, 30)'}
@@ -749,7 +749,7 @@ events:
       down here.'
     - '\pf[LARCH,neutral,,Professor Larch]Larch: They''ve cut it to pieces. I sound like a lunatic. I sound like a lunatic with excellent posture.'
     - '\pf[LARCH,sad,,Professor Larch]Larch: One thing. Before anybody else gets to you, and they will try.'
-    - 'Larch: If anyone from Meridian ever offers to "check you over", a Fellowship medical, a scan, a nice doctor with warm hands...'
+    - 'Larch: If anyone from the Directorate ever offers to "check you over", a Fellowship medical, a scan, a nice doctor with warm hands...'
     - 'Larch: no. Never, ever let them examine you.'
     - 'Larch: Not for any reason. Not even if I''m the reason.'
     - '\pf[LARCH,neutral,,Professor Larch]Larch: Promise me you heard that.'

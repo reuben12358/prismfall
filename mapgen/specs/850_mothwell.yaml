@@ -614,14 +614,19 @@ events:
   - commands:
     - 'Mothwell Boatman: Slipped off my Mothwell punt in choppy black water last month, and this tiny Finizen nose-bumped me straight back to the pilings.'
     - 'Mothwell Boatman: Got a hero''s heart packed inside a flipper-sized frame. Will you help it grow into its legend?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C17_GIFT_1)
-          then:
-          - 'Mothwell Boatman: Let it swim beside you—when the chips are down, you won''t believe what it becomes.'
-          - selfswitch: [A, true]
-      - ['Mothwell Boatman: I''ll keep tossing it silver sprats off the jetty till you''re ready.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C17_GIFT_1)
+      then: []
+      else: ['Mothwell Boatman: It only settles next to another Water type. Bring one along and it''s yours.']
+    - if: pf_event_ready(:EW_C17_GIFT_1)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C17_GIFT_1)
+            then:
+            - 'Mothwell Boatman: Let it swim beside you—when the chips are down, you won''t believe what it becomes.'
+            - selfswitch: [A, true]
+        - ['Mothwell Boatman: I''ll keep tossing it silver sprats off the jetty till you''re ready.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_SAILOR, dir: down}
@@ -643,14 +648,19 @@ events:
   - commands:
     - 'Mothwell Shellfish Seller: This Shellder clamped onto my Mothwell counter three days ago and refuses to let go till it gets a Trainer—already took my thumbnail!'
     - 'Mothwell Shellfish Seller: Please, take this stubborn bivalve before I have to saw my stall in half!'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C17_GIFT_3)
-          then:
-          - 'Mothwell Shellfish Seller: Watch your knuckles when it sticks its tongue out—that snap hits like a bear trap.'
-          - selfswitch: [A, true]
-      - ['Mothwell Shellfish Seller: Guess I''m selling mussels off an upturned barrel for another week.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C17_GIFT_3)
+      then: []
+      else: ['Mothwell Shellfish Seller: It sleeps the night through. Come by in daylight and it''s yours.']
+    - if: pf_event_ready(:EW_C17_GIFT_3)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C17_GIFT_3)
+            then:
+            - 'Mothwell Shellfish Seller: Watch your knuckles when it sticks its tongue out—that snap hits like a bear trap.'
+            - selfswitch: [A, true]
+        - ['Mothwell Shellfish Seller: Guess I''m selling mussels off an upturned barrel for another week.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_FISHERMAN, dir: down}
@@ -679,7 +689,7 @@ events:
           - 'Mothwell Gardener: Gentle little wings! Give Bunnelby loose earth far away from anyone''s prize cabbages.'
           - selfswitch: [A, true]
       - ['Mothwell Gardener: Back to replanting the same three rows of radishes, then.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_AROMALADY, dir: down}

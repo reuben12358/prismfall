@@ -379,14 +379,19 @@ events:
   - commands:
     - 'Tribunal Clerk: This Spearow built a nest in the Tribunal dome and keeps dropping gravel straight onto the wigs of the senior magistrates.'
     - 'Tribunal Clerk: A unanimous writ of expulsion was signed at noon. Care to adopt a tiny rebel?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C12_GIFT_4)
-          then:
-          - 'Tribunal Clerk: Give it open skies and it''ll grow into a Fearow no gavel could ever cow.'
-          - selfswitch: [A, true]
-      - ['Tribunal Clerk: Then I shall fetch another umbrella for His Honour.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C12_GIFT_4)
+      then: []
+      else: ['Tribunal Clerk: It took a knock out there. One Hyper Potion for it and it''s yours.']
+    - if: pf_event_ready(:EW_C12_GIFT_4)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C12_GIFT_4)
+            then:
+            - 'Tribunal Clerk: Give it open skies and it''ll grow into a Fearow no gavel could ever cow.'
+            - selfswitch: [A, true]
+        - ['Tribunal Clerk: Then I shall fetch another umbrella for His Honour.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_GENTLEMAN, dir: down}

@@ -82,7 +82,7 @@ events:
     trigger: action
     move: fixed
     step_anime: false
-    commands: ['Spire Archivist: Before Meridian poured a single girder of the new Prism Arena, this ancient white Spire stood as Crownhaven''s heart of memory.']
+    commands: ['Spire Archivist: Before the Directorate poured a single girder of the new Prism Arena, this ancient white Spire stood as Crownhaven''s heart of memory.']
 - type: event
   name: Battle Challenger
   at: [22, 29]

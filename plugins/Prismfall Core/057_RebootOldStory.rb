@@ -122,7 +122,7 @@ module Prismfall
       [490, "Edda"] => "CAST EDDA",
       [490, "Professor Larch"] => "CAST LARCH",
       [495, "Choir Singer"] => "NAME",
-      [495, "Temple-Arena Herald"] => "POSTGAME Meridian",
+      [495, "Temple-Arena Herald"] => "POSTGAME Directorate steel",
       [499, "Anja Pavilion"] => "CAST ANJA",
       [499, "Brann Pavilion"] => "CAST BRANN",
       [499, "Celestine Rehearsal"] => "CAST CELESTINE",

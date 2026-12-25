@@ -1620,8 +1620,8 @@ events:
   - graphic: {sprite: NPC 18, dir: left}
     trigger: action
     move: fixed
-    commands: ['Three times Meridian laid brass track across the dunes, and three times the sand swallowed it whole.', At least the Pokémon Center's cistern never
-        goes dry — best rest stop between Candle Down and Duneholt!]
+    commands: ['Three times the Directorate laid brass track across the dunes, and three times the sand swallowed it whole.', At least the Pokémon Center's cistern
+        never goes dry — best rest stop between Candle Down and Duneholt!]
 - type: event
   name: Caravan Scout
   at: [8, 11]

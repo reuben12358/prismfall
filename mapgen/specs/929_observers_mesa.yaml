@@ -36,7 +36,7 @@ events:
   name: Dr. Quent
   at: [14, 9]
   pages:
-  - commands: ['\pf[QUENT,neutral,,Dr. Quent]Dr. Quent: Don''t touch the dials. Meridian''s lenses are calibrated straight down onto the basin.']
+  - commands: ['\pf[QUENT,neutral,,Dr. Quent]Dr. Quent: Don''t touch the dials. The Directorate''s lenses are calibrated straight down onto the basin.']
     trigger: action
     move: fixed
     graphic: {sprite: QUENT, dir: down}
@@ -82,7 +82,7 @@ events:
   - graphic: {sprite: NPC 18, dir: down}
     trigger: action
     move: fixed
-    commands: ['Telegraphist: Tap tap tap. Meridian Spire wants it in words of one syllable. ''IT WORKED.'' That''s three.']
+    commands: ['Telegraphist: Tap tap tap. Lumen Spire wants it in words of one syllable. ''IT WORKED.'' That''s three.']
 - type: sign
   name: The rim
   at: [17, 3]

@@ -387,6 +387,11 @@ def main():
                     floor = cap_for(eff - 1) - 3 - FLOOR_TOLERANCE
                     if lo < floor:
                         warns.append(f"L{no} {tag} {t}: {s} Lv{lo} under the segment floor {floor + FLOOR_TOLERANCE} (badges {eff})")
+                # nothing is met in the wild below the level it evolves at (Gemini, OBSERVATIONS 4.13: a Lv 29 Volcarona in Gossamer
+                # Wood, Lv 19 Drednaw and Kingler off Ferrow's Landing): the table takes the pre-evolution until the levels reach it
+                pre = prevo.get(sp[s]["base"])
+                if pre and pre[1] == "Level" and pre[2].isdigit() and hi < int(pre[2]):
+                    errors.append(f"L{no} {tag} {t}: {s} Lv{hi} is under the level {pre[0]} evolves at ({pre[2]})")
                 fl = sp[s]["flags"]
                 if any(x in fl for x in SPECIAL_FLAGS):
                     warns.append(f"L{no} {tag}: {s} is {fl}; use a static event, not a wild table")

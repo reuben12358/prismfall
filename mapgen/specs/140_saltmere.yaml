@@ -1591,14 +1591,19 @@ events:
   - commands:
     - 'Net-Mender: This Bidoof''s been whittling my mending twine into neat little toothpicks since April. Not a frayed end on ''em, mind.'
     - 'Net-Mender: My herring nets can''t survive another masterpiece, though. Reckon you could give this little carpenter a proper road?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C01_GIFT_1)
-          then:
-          - 'Net-Mender: Keep an eye on your tent pegs—he''ll turn ''em into a seawall before the kettle boils.'
-          - selfswitch: [A, true]
-      - ['Net-Mender: Fair enough. Guess I''m buying hemp twine by the barrel again.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C01_GIFT_1)
+      then: []
+      else: ['Net-Mender: It took a knock out there. One Potion for it and it''s yours.']
+    - if: pf_event_ready(:EW_C01_GIFT_1)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C01_GIFT_1)
+            then:
+            - 'Net-Mender: Keep an eye on your tent pegs—he''ll turn ''em into a seawall before the kettle boils.'
+            - selfswitch: [A, true]
+        - ['Net-Mender: Fair enough. Guess I''m buying hemp twine by the barrel again.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_FISHERMAN, dir: down}
@@ -1627,7 +1632,7 @@ events:
           - 'Market Grocer: Pleasure doing business! Hide your berries—Lechonk can sniff a pecha through oak planks.'
           - selfswitch: [A, true]
       - ['Market Grocer: Ah well. The moths will throw a banquet tonight.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: NPC 17, dir: down}
@@ -1657,7 +1662,7 @@ events:
           - selfswitch: [A, true]
           else: ['Coin-Counter: You''ve no room for it. Come back when you do.']
       - ['Coin-Counter: Splendid. Now I have to guard my inkwell from an unhatched felon.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_GENTLEMAN, dir: down}

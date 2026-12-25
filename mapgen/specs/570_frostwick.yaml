@@ -635,14 +635,19 @@ events:
     - 'Frostwick Beekeeper: Frostwick''s cold snap took every last hive on the ridge except this one stubborn Combee. Keeps buzzing out into the sleet looking for
       clover.'
     - 'Frostwick Beekeeper: You''re bound for warmer roads than mine. Could you give it a meadow worth humming over?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C03_GIFT_3)
-          then:
-          - 'Frostwick Beekeeper: Keep it busy—a Combee with a job to do forgets the cold altogether.'
-          - selfswitch: [A, true]
-      - ['Frostwick Beekeeper: I''ll keep a saucer of honey by the hearth for it a little longer, then.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C03_GIFT_3)
+      then: []
+      else: ['Frostwick Beekeeper: It sleeps the night through. Come by in daylight and it''s yours.']
+    - if: pf_event_ready(:EW_C03_GIFT_3)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C03_GIFT_3)
+            then:
+            - 'Frostwick Beekeeper: Keep it busy—a Combee with a job to do forgets the cold altogether.'
+            - selfswitch: [A, true]
+        - ['Frostwick Beekeeper: I''ll keep a saucer of honey by the hearth for it a little longer, then.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_AROMALADY, dir: down}
@@ -664,14 +669,19 @@ events:
   - commands:
     - 'Frostwick Courier: My Pidove''s carried border dispatches through three Frostwick winters, and the sleet''s finally biting too hard into its wings.'
     - 'Frostwick Courier: It deserves a warmer road with a steady Trainer. Will you take it south?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C03_GIFT_7)
-          then:
-          - 'Frostwick Courier: No matter how tangled the trail gets, trust its bearings—a Pidove never forgets north.'
-          - selfswitch: [A, true]
-      - ['Frostwick Courier: Fair enough. I''ll warm its roost by the brazier tonight.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C03_GIFT_7)
+      then: []
+      else: ['Frostwick Courier: It hides till dark, mind. Come by at night and it''s yours.']
+    - if: pf_event_ready(:EW_C03_GIFT_7)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C03_GIFT_7)
+            then:
+            - 'Frostwick Courier: No matter how tangled the trail gets, trust its bearings—a Pidove never forgets north.'
+            - selfswitch: [A, true]
+        - ['Frostwick Courier: Fair enough. I''ll warm its roost by the brazier tonight.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_BIRDKEEPER, dir: down}
@@ -700,7 +710,7 @@ events:
           - 'Frostwick Trader: Peace at the dinner table! Whatever you do, don''t let Squawkabilly near a solemn ceremony.'
           - selfswitch: [A, true]
       - ['Frostwick Trader: My mother''s going to start putting soap in the birdseed.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_SIDE_CARTER, dir: down}

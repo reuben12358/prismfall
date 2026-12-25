@@ -72,7 +72,7 @@ events:
   name: Tram Car No. 9
   at: [20, 18]
   post: false
-  text: 'TRAM CAR No. 9 — An abandoned Meridian subterranean tram car half-choked with drifted sand. Destination board: DUNEHOLT. Underneath, someone has scratched:
+  text: 'TRAM CAR No. 9 — An abandoned Directorate subterranean tram car half-choked with drifted sand. Destination board: DUNEHOLT. Underneath, someone has scratched:
     ''EVENTUALLY.'''
 - type: sign
   name: Static Tunnels Conduit Plaque
@@ -144,8 +144,8 @@ events:
     trigger: action
     move: fixed
     commands: ['Linesman: Watch your step in the dark — Flash helps a lot down here, and the live floor cables hum loud enough to make your hair stand up!', 'Linesman:
-        Meridian dug these tram tunnels straight under the Brass Dunes, then abandoned Car No. 9 when the sand broke through the roof vents.', 'Linesman: Throw the
-        Relay Lever up on the north deck for the supply locker, or climb down the northeast ladder to the Depths for the South Vault breaker!']
+        The Directorate dug these tram tunnels straight under the Brass Dunes, then abandoned Car No. 9 when the sand broke through the roof vents.', 'Linesman: Throw
+        the Relay Lever up on the north deck for the supply locker, or climb down the northeast ladder to the Depths for the South Vault breaker!']
 - type: trainer
   name: Trainer(3)
   at: [15, 23]
@@ -163,7 +163,7 @@ events:
   dir: down
   sprite: trainer_BURGLAR
   trainer: [BURGLAR, Sly]
-  intro: 'Burglar Sly: Hey, keep your flashlight off my salvage! Meridian left miles of copper conduit down here and I saw it first!'
+  intro: 'Burglar Sly: Hey, keep your flashlight off my salvage! The Directorate left miles of copper conduit down here and I saw it first!'
   after: 'Burglar Sly: Copper wire''s worth good money. You''re worth trouble.'
   rules: ['setBattleRule("field", :CAVE)']
 - type: rock_smash
@@ -230,7 +230,7 @@ events:
           then:
           - selfswitch: [A, true]
       - []
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: Followers/SUNFLORA, dir: down}

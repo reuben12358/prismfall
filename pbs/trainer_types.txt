@@ -260,7 +260,7 @@ VictoryBGM = Battle victory leader
 # --- Meridian Concord ---
 #-------------------------------
 [MERIDIAN_AGENT]
-Name = Meridian Agent
+Name = Directorate Agent
 Gender = Mixed
 BaseMoney = 40
 SkillLevel = 32
@@ -269,7 +269,7 @@ BattleBGM = Battle - Meridian
 VictoryBGM = Battle victory trainer
 #-------------------------------
 [MERIDIAN_AGENT_M]
-Name = Meridian Agent
+Name = Directorate Agent
 Gender = Male
 BaseMoney = 40
 SkillLevel = 32
@@ -278,7 +278,7 @@ BattleBGM = Battle - Meridian
 VictoryBGM = Battle victory trainer
 #-------------------------------
 [MERIDIAN_AGENT_F]
-Name = Meridian Agent
+Name = Directorate Agent
 Gender = Female
 BaseMoney = 40
 SkillLevel = 32
@@ -287,7 +287,7 @@ BattleBGM = Battle - Meridian
 VictoryBGM = Battle victory trainer
 #-------------------------------
 [MERIDIAN_ADMIN]
-Name = Meridian Director
+Name = Directorate Officer
 Gender = Mixed
 BaseMoney = 70
 SkillLevel = 85

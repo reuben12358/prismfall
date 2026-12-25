@@ -46,7 +46,8 @@ KEEP_SHEETS = {'AMARIA', 'TITANIA', 'PLAYER_A'}                # cameos and curi
 OLD_NAMES = re.compile(r'Kestrel|Voss\b|Calla\b|Prism Choir|Choir |Bereaved|Thrall|Null scanner|Imprint')   # the old plot's own people
 KEEP_NAMES = re.compile(r'^Familiar Face ')                    # the Wardens seen on the road early: not plot
 # The post-game (S160) opens on a reboot ending too (Core 059, 2026-12-19). What it opens that speaks of the old plot:
-POSTGAME_OLD = re.compile(r'Kestrel|Dask|Sweetrot|Meridian|Voss\b|Calla\b|Choir|\bLin\b|Zenith|Unimprinted|Imprint|'
+# "Directorate steel": the Temple-Arena Herald's old-ending line, which said "Meridian steel" until the word left the game (12-25)
+POSTGAME_OLD = re.compile(r'Kestrel|Dask|Sweetrot|Meridian|Directorate steel|Voss\b|Calla\b|Choir|\bLin\b|Zenith|Unimprinted|Imprint|'
                           r'Thrall|Hesper|Valen Memorial|Ilsa Memorial|memorial|Valen')
 # Whole scenes of the old plot the rules above can't see, read one by one (tools/harness/run_new_story_text.rb found
 # them, 2026-12-24): most start by STORY_CHAPTER, which both stories count with, so a new save walked into them.

@@ -236,7 +236,7 @@ events:
           - 'Ashwood Hermit: Ha! Look at those jagged wings! Golett''s yours—it''ll guard your camp till the stars go cold.'
           - selfswitch: [A, true]
       - ['Ashwood Hermit: Guess Golett and I will keep our staring contest going a while longer.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_RUINMANIAC, dir: down}

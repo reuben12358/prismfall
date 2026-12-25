@@ -762,7 +762,7 @@ events:
           - 'Vigil Lamplighter: Warm fur and zero grit! Hippopotas will keep you steady through any desert storm.'
           - selfswitch: [A, true]
       - ['Vigil Lamplighter: Back to shaking sand out of the oil-wells again, then.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_LAMP_RUNNER, dir: down}

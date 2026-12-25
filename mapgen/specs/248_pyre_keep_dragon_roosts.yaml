@@ -209,7 +209,7 @@ events:
           - 'Dragon Roost Keeper: Silence at last! Let Tympole sing somewhere that doesn''t breathe fire back.'
           - selfswitch: [A, true]
       - ['Dragon Roost Keeper: Great—another night of lullabies answered by roaring flamethrowers.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_WYRM_RIDER, dir: down}

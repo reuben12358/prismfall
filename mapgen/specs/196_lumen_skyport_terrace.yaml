@@ -50,7 +50,7 @@ events:
   at: [32, 10]
   sprite: trainer_ENGINEER
   dir: down
-  text: 'Quartermaster: Meridian Courier''s loaded with Tenth Year lamp glass and champagne crates. Mind the mooring lines!'
+  text: 'Quartermaster: Directorate Courier''s loaded with Tenth Year lamp glass and champagne crates. Mind the mooring lines!'
 - type: npc
   name: Skyport Attendant
   at: [18, 8]

@@ -42,7 +42,7 @@
 |---|---|---|---|---|---|---|
 | Ariados | Bug/Poison | 400 | event | Marram Down (battle, Lv 7; quest None) |  |  |
 | Beedrill | Bug/Poison | 395 | event | Lacecliff Walk (battle, Lv 7; quest None) |  |  |
-| Bidoof | Normal | 250 | event | Net-Mender, Saltmere - Promenade & Market (gift, Lv 7; quest None) |  |  |
+| Bidoof | Normal | 250 | event | Net-Mender, Saltmere (gift, Lv 7; quest None) |  |  |
 | Bulbasaur | Grass/Poison | 318 | starter | Larch's Wayfarer Sanctuary (one of 27, Lv 5) |  |  |
 | Buneary | Normal | 350 | wild | Lacecliff Walk (grass, 12%, Lv 7-10) |  |  |
 | Burmy | Bug | 224 | wild | Windfall Row (Headbutt, 20%, Lv 5-8) |  |  |
@@ -399,7 +399,7 @@
 | Cetoddle | Ice | 334 | wild | Frostwick Pass (grass, 2%, Lv 38-41, after Badge 4) |  | hits |
 | Chewtle | Water | 284 | wild | Ferrow's Landing (Good Rod, 5%, Lv 38-41, after Badge 4) |  | hits |
 | Clauncher | Water | 330 | wild | Ferrow's Landing (Good Rod, 4%, Lv 38-41, after Badge 4) |  | hits |
-| Claydol (Velmoran) | Rock/Ghost | 500 | event | The Meridian Mainline (battle, Lv 37; quest None) |  |  |
+| Claydol (Velmoran) | Rock/Ghost | 500 | event | The Crownland Mainline (battle, Lv 37; quest None) |  |  |
 | Cutiefly | Bug/Fairy | 304 | wild | Lacecliff Walk (grass, 4%, Lv 38-41, after Badge 4) |  |  |
 | Dhelmise | Ghost/Grass | 517 | wild | Saltmere (Good Rod, 2%, Lv 38-41, after Badge 4) |  | hits |
 | Drampa | Normal/Dragon | 485 | wild | Gullcry Cliffs (grass, 2%, Lv 38-41, after Badge 4) |  |  |
@@ -407,13 +407,13 @@
 | Drowzee | Psychic | 328 | event | Sunbleach Flats, dozing in the temple court (battle, Lv 38; quest None) |  |  |
 | Dwebble | Bug/Rock | 325 | wild | Marram Down (grass, 4%, Lv 38-41, after Badge 4) |  |  |
 | Electrike | Electric | 295 | wild | The Brass Dunes (grass, 10%, Lv 36-40) |  |  |
-| Emolga | Electric/Flying | 428 | wild | The Meridian Mainline (grass, 10%, Lv 39-41) |  | immune |
+| Emolga | Electric/Flying | 428 | wild | The Crownland Mainline (grass, 10%, Lv 39-41) |  | immune |
 | Flaaffy | Electric | 365 | wild | The Brass Dunes (grass, 8%, Lv 36-40) |  |  |
 | Golett | Ground/Ghost | 303 | wild | The Rib Road (grass, 12%, Lv 38-42) |  |  |
 | Graveler | Rock/Ground | 390 | wild | Candle Down (grass, 15%, Lv 37-39) |  |  |
 | Heatmor | Fire | 484 | wild | The Rib Road (grass, 4%, Lv 39-42) |  |  |
 | Klink | Steel | 300 | wild | Static Tunnels (cave, 10%, Lv 37-41) |  |  |
-| Lycanroc | Rock | 487 | wild | The Meridian Mainline (grass, 10%, Lv 39-41) |  |  |
+| Lycanroc | Rock | 487 | wild | The Crownland Mainline (grass, 10%, Lv 39-41) |  |  |
 | Meditite | Fighting/Psychic | 280 | wild | Brinecut Mine 1F (cave, 4%, Lv 38-41, after Badge 4) |  |  |
 | Minccino | Normal | 300 | wild | Lacecliff Walk (grass, 4%, Lv 38-41, after Badge 4) |  |  |
 | Murkrow (Velmoran) | Steel/Dark | 405 | wild | The Ferrymen's Mile (grass (night), 3%, Lv 38-41, after Badge 4) |  |  |
@@ -1114,7 +1114,7 @@
 | Tatsugiri | Dragon/Water | 475 | wild | Tide-Vault Shoals (surfing, 15%, Lv 90-98) |  |  |
 | Terrakion | Rock/Fighting | 580 | event | Kaito: the Long Drop (boss, Lv 86; quest PG_ROAMERS) |  |  |
 | Ting-Lu | Dark/Ground | 570 | event | Ossaria Ruin Shrine (boss, Lv 93; quest PG_RUIN_QUARTET) |  |  |
-| Type: Null | Normal | 534 | event | the Meridian Black Site, the cradle (gift, Lv 82; quest PG_TYPENULL) |  |  |
+| Type: Null | Normal | 534 | event | the Directorate Black Site, the cradle (gift, Lv 82; quest PG_TYPENULL) |  |  |
 | Uxie | Psychic | 580 | event | Mirror Mere (Lucent): Knowledge (boss, Lv 84; quest PG_LAKES) |  |  |
 | Victini | Psychic/Fire | 600 | event | Dorian: the Lantern Theatre's lucky seat (boss, Lv 84; quest PG_ROAMERS) |  |  |
 | Virizion | Grass/Fighting | 580 | event | Juno: the Royal Chase (boss, Lv 86; quest PG_ROAMERS) |  |  |

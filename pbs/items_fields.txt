@@ -35,7 +35,7 @@ Pocket = 1
 Price = 4000
 SellPrice = 2000
 Flags = Fling_10
-Description = A seed grown in a Meridian lab. When held, it reacts to artificial or corrupted fields. Single use.
+Description = A seed grown in a Directorate lab. When held, it reacts to artificial or corrupted fields. Single use.
 #-------------------------------
 [TM101]
 Name = TM101

@@ -233,7 +233,7 @@ events:
           - 'Barrens Prospector: Look at that chop—clean through quartz! Keep an eye overhead around Klawf, it loves ceilings.'
           - selfswitch: [A, true]
       - ['Barrens Prospector: Back to swinging a rusty pick by myself under the glass sun, then.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_HIKER, dir: down}

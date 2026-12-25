@@ -10601,7 +10601,7 @@
       "id": "MAGNET",
       "n": 1,
       "road": true,
-      "where": "612 The Meridian Mainline (item ball)",
+      "where": "612 The Crownland Mainline (item ball)",
       "gym": false
     },
     {
@@ -10610,7 +10610,7 @@
       "id": "HYPERPOTION",
       "n": 1,
       "road": true,
-      "where": "612 The Meridian Mainline (item ball)",
+      "where": "612 The Crownland Mainline (item ball)",
       "gym": false
     },
     {
@@ -12032,7 +12032,7 @@
       "id": "MAXREVIVE",
       "n": 1,
       "road": false,
-      "where": "699 Meridian Black Site",
+      "where": "699 Directorate Black Site",
       "gym": false
     },
     {
@@ -12041,7 +12041,7 @@
       "id": "METALCOAT",
       "n": 1,
       "road": false,
-      "where": "699 Meridian Black Site",
+      "where": "699 Directorate Black Site",
       "gym": false
     },
     {
@@ -12050,7 +12050,7 @@
       "id": "MAGNET",
       "n": 1,
       "road": false,
-      "where": "699 Meridian Black Site (item ball)",
+      "where": "699 Directorate Black Site (item ball)",
       "gym": false
     },
     {
@@ -12059,7 +12059,7 @@
       "id": "HYPERPOTION",
       "n": 1,
       "road": false,
-      "where": "699 Meridian Black Site (item ball)",
+      "where": "699 Directorate Black Site (item ball)",
       "gym": false
     },
     {
@@ -12068,7 +12068,7 @@
       "id": "PPMAX",
       "n": 1,
       "road": false,
-      "where": "699 Meridian Black Site (item ball)",
+      "where": "699 Directorate Black Site (item ball)",
       "gym": false
     },
     {

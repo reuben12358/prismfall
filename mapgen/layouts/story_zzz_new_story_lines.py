@@ -80,7 +80,7 @@ SUB = {
     261: {'Mandate scanner arch': [("Meridian is glad you're safe.", "The Directorate is glad you're safe.")]},
     281: {'Mandate scanner arch': [("Meridian is glad you're safe.", "The Directorate is glad you're safe.")]},
     263: {'Garret': [('Walked out of a puddle in the lower shafts when that Conclave glass burst. Looking for my sister — Eden.', 'Walked out of a puddle in the lower shafts a week back. Looking for my sister. Eden.'),
-                     ('pbReceiveItem(:LUCARIONITE)', 'pbReceiveItem(:EXPERTBELT)')],        # the stone is the Memory Kata's prize, and there's no Ring before Chapter 16
+                     ('pbReceiveItem(:LUCARIONITE)', 'pbReceiveItem(:FOCUSSASH)')],        # the stone is the Memory Kata's prize, and there's no Ring before Chapter 16 (a Focus Sash since the item curve, 12-25: an Expert Belt is a 13-badge item)
           'Pit Announcer': [('EIGHTEEN BANNERS ON THE NORTH DAIS FOR THE CONCLAVE, AND', 'EIGHTEEN BANNERS ON THE NORTH DAIS FOR EIGHTEEN WARDENS, AND')],
           'Pit Historian': [("one for every Warden's Plate in Velmora", 'one for every Gym on the circuit'),
                             ("Ironreach hasn't hosted a full Conclave in a hundred and four years.", "Ironreach hasn't had all eighteen Wardens in it for a hundred and four years.")],
@@ -367,6 +367,7 @@ NEW = {
     ],
 }
 TAG = 'new_story_lines'
+TAKEN = {102: [('The Seeds are new. Meridian grows them', 'The Seeds are new. The Directorate grows them')]}   # the Mart clerk (REVIEW 52's word)
 
 
 def deep(o, fn):
@@ -417,6 +418,14 @@ WORDS = {
           ("down in Plate Vault 952 with me", "down in the Plate Vault with me"), ("down in the Meridian Plate Vault with me", "down in the Plate Vault with me"),
           ("Rush Plate Vault 952 with Rook.", "Rush the Plate Vault with Rook."), ("Rush the Meridian Plate Vault with Rook.", "Rush the Plate Vault with Rook.")],
 }
+# "Meridian" is gone from everything a player reads (Reuben, 2026-12-25; REVIEW 52: Gemini changed the six signs and the
+# quest text). The same word in what people say on 51 maps the new story walks: the company is "the Directorate", its
+# people and things "Directorate ...", its tower "Lumen Spire". Stand-ins for Gemini to voice (REVIEW 53); the pairs
+# were made by /home/claude/scripts-style tooling from the specs and read through by hand, and are kept as data.
+# The observatory's "West Meridian Lens" is the sky's meridian and stays.
+import json as _json
+for _m, _pairs in _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'story_zzz_directorate_words.json'), encoding='utf-8')).items():
+    WORDS.setdefault(int(_m), []).extend((o, t) for o, t in _pairs)
 for _m, _pairs in WORDS.items(): SUB.setdefault(_m, {}).setdefault('*', []).extend(_pairs)
 
 # Scripted wild fights left on the old level curve (found 2026-12-24 by setting every WildBattle.start beside its own
@@ -519,6 +528,22 @@ def main():
         chunks[i] = SL._events_chunk(lines, at, new, i == len(chunks) - 1)
         open(path, 'w', encoding='utf-8').write('\n---\n'.join(chunks))
         changed.append(mid)
+    # People a map takes from a template (take_events) have their words outside `events:`; those are changed in the text.
+    import re as _re
+    for mid, pairs in TAKEN.items():
+        for path, m, chunk in list(docs()):
+            if m != mid: continue
+            text = chunk
+            for old, to in pairs:
+                rx = _re.compile(r'(?: |\n[ \t]+)'.join(_re.escape(w) for w in old.split(' ')))
+                if rx.search(text): text = rx.sub(lambda _m: to, text)
+                elif not _re.compile(r'(?: |\n[ \t]+)'.join(_re.escape(w) for w in to.split(' '))).search(text):
+                    bad.append('%d (taken): neither the old words nor the new: %r' % (mid, old[:70]))
+            if text != chunk:
+                whole = open(path, encoding='utf-8').read()
+                assert whole.count(chunk) == 1
+                open(path, 'w', encoding='utf-8').write(whole.replace(chunk, text))
+                if mid not in changed: changed.append(mid)
     for m in sorted(wanted - seen): bad.append('no spec for map %d' % m)
     print('new story lines: %d map(s) changed%s' % (len(changed), ': ' + ' '.join(map(str, changed)) if changed else ''))
     if bad: raise SystemExit('story_zzz_new_story_lines:\n  ' + '\n  '.join(bad))

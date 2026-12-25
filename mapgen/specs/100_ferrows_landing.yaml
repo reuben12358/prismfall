@@ -2542,14 +2542,19 @@ events:
   - commands:
     - 'Ferry Porter: This Dunsparce came off the morning packet inside a crate of turnips. Ate half the cargo and blinked at the harbourmaster like he owed it rent.'
     - 'Ferry Porter: Nobody''s claimed it, and my knees can''t chase it under the pilings. Want a stubborn little stowaway?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C01_GIFT_4)
-          then:
-          - 'Ferry Porter: When it gets bored it tunnels straight down—keep it moving or you''ll lose your camp-stool.'
-          - selfswitch: [A, true]
-      - ['Ferry Porter: All right then. Somebody tell the grocer his turnips are down to a dozen.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C01_GIFT_4)
+      then: []
+      else: ['Ferry Porter: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+    - if: pf_event_ready(:EW_C01_GIFT_4)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C01_GIFT_4)
+            then:
+            - 'Ferry Porter: When it gets bored it tunnels straight down—keep it moving or you''ll lose your camp-stool.'
+            - selfswitch: [A, true]
+        - ['Ferry Porter: All right then. Somebody tell the grocer his turnips are down to a dozen.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_SAILOR, dir: down}
@@ -2579,7 +2584,7 @@ events:
           - 'Dockside Busker: Oh, look at that glow—now THAT''S a stage partner! Keep Glameow entertained or she''ll shred your laces.'
           - selfswitch: [A, true]
       - ['Dockside Busker: No hard feelings. I''ve still got three strings left and a very thick thumb.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_CANTOR, dir: down}

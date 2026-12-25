@@ -46,6 +46,8 @@ OWN = {
     'SIGILYPH': ('PSYCHIC,AIRSLASH,HEATWAVE,ROOST', 'MAGICGUARD', 'LIFEORB', 'TIMID', SPEC),
     'ROTOM/3': ('BLIZZARD,THUNDERBOLT,VOLTSWITCH,WILLOWISP', 'LEVITATE', 'LEFTOVERS', 'TIMID', SPEC),
     'DITTO': ('TRANSFORM', 'IMPOSTER', 'CHOICESCARF', 'RELAXED', PDEF),
+    # Ilsa's Hard Slowking was the game's one late Slowking until her Mega Gardevoir took its place (REVIEW 52); its set stays here
+    'SLOWKING': ('EXPANDINGFORCE,SCALD,FLAMETHROWER,TRICKROOM', 'OWNTEMPO', 'MAGICALSEED', 'QUIET', BULKS),
     'ELECTRODE': ('THUNDERBOLT,VOLTSWITCH,FOULPLAY,THUNDERWAVE', 'STATIC', 'FOCUSSASH', 'TIMID', SPEC),
     'ACCELGOR': ('BUGBUZZ,FOCUSBLAST,SLUDGEBOMB,SPIKES', 'STICKYHOLD', 'FOCUSSASH', 'TIMID', SPEC),
     'INFERNAPE': ('FLAREBLITZ,CLOSECOMBAT,MACHPUNCH,UTURN', 'IRONFIST', 'LIFEORB', 'JOLLY', PHYS),
@@ -200,7 +202,7 @@ def pick(sp, form, row, sets, used_items):
     own = OWN.get('%s/%d' % (sp, form) if form else sp)
     if own:
         mv, ab, it, na, ev = own
-        s = dict(Moves=mv, Ability=ab, Item=it, Nature=na, IV='31', EV=ev)
+        s = dict(Moves=mv, Ability=ab, Item=it, Nature=na, IV='31,31,31,0,31,31' if 'TRICKROOM' in mv else '31', EV=ev)   # a Trick Room setter is as slow as it can be
     else:
         cand = sets.get((sp, form)) or []
         if not cand:

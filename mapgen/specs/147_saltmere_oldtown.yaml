@@ -1076,14 +1076,19 @@ events:
   - commands:
     - 'Lamplighter: Every dusk I make the Old Town lamp round, and every dusk this Buneary trots ahead to inspect every wick like a harbour magistrate.'
     - 'Lamplighter: Saltmere''s lanes are too short for feet that lively. Fancy taking a bright-eyed scout along?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C01_GIFT_2)
-          then:
-          - 'Lamplighter: Watch her ears—when she''s proud of herself, she curls both tips up like ribbon.'
-          - selfswitch: [A, true]
-      - ['Lamplighter: No rush, traveller. She''s got six more lamp-posts to audit tonight anyway.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C01_GIFT_2)
+      then: []
+      else: ['Lamplighter: It hides till dark, mind. Come by at night and it''s yours.']
+    - if: pf_event_ready(:EW_C01_GIFT_2)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C01_GIFT_2)
+            then:
+            - 'Lamplighter: Watch her ears—when she''s proud of herself, she curls both tips up like ribbon.'
+            - selfswitch: [A, true]
+        - ['Lamplighter: No rush, traveller. She''s got six more lamp-posts to audit tonight anyway.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_LAMP_RUNNER, dir: down}
@@ -1105,14 +1110,19 @@ events:
   - commands:
     - 'Baker: This Fidough curls up in my proving trays whenever my back''s turned. Twice this week I''ve nearly boxed it up for a cob loaf.'
     - 'Baker: Before a customer tries to butter its ears, would you take the little rascal on a real adventure?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C01_GIFT_5)
-          then:
-          - 'Baker: Keep it dry and warm and it''ll smell like Sunday morning for the whole trek.'
-          - selfswitch: [A, true]
-      - ['Baker: Well, if you hear a brioche barking down the lane, you''ll know I slipped up.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C01_GIFT_5)
+      then: []
+      else: ['Baker: It sleeps the night through. Come by in daylight and it''s yours.']
+    - if: pf_event_ready(:EW_C01_GIFT_5)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C01_GIFT_5)
+            then:
+            - 'Baker: Keep it dry and warm and it''ll smell like Sunday morning for the whole trek.'
+            - selfswitch: [A, true]
+        - ['Baker: Well, if you hear a brioche barking down the lane, you''ll know I slipped up.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_PICNICKER, dir: down}

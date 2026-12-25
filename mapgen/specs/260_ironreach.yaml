@@ -1497,14 +1497,19 @@ events:
   - commands:
     - 'Ironreach Miner: This Wimpod scuttles off with every copper chisel I set down in Ironreach. Not mean, mind—just hoards anything with a polish on it.'
     - 'Ironreach Miner: Folk laugh at ''em till they evolve into monsters. Want a nervous little scrap with huge promise?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C08_GIFT_2)
-          then:
-          - 'Ironreach Miner: Don''t scold it when it bolts from a tough fight—stick with it and watch what hatches out of that shell.'
-          - selfswitch: [A, true]
-      - ['Ironreach Miner: Fair enough. Better tie my pry-bar to my belt then.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C08_GIFT_2)
+      then: []
+      else: ['Ironreach Miner: It hides till dark, mind. Come by at night and it''s yours.']
+    - if: pf_event_ready(:EW_C08_GIFT_2)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C08_GIFT_2)
+            then:
+            - 'Ironreach Miner: Don''t scold it when it bolts from a tough fight—stick with it and watch what hatches out of that shell.'
+            - selfswitch: [A, true]
+        - ['Ironreach Miner: Fair enough. Better tie my pry-bar to my belt then.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_HIKER, dir: down}
@@ -1526,14 +1531,19 @@ events:
   - commands:
     - 'Ironreach Gardener: Tried coaxing a window-box garden to grow through Ironreach''s smelter-smoke. Every stem withered except this one stubborn Bellsprout.'
     - 'Ironreach Gardener: It fought too hard to spend its life choking on soot. Take it somewhere the sky''s actually blue?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C08_GIFT_3)
-          then:
-          - 'Ironreach Gardener: Let it soak up real sunlight—it''s never seen noon without a coal cloud over it.'
-          - selfswitch: [A, true]
-      - ['Ironreach Gardener: I''ll keep misting its leaves with rain-barrel water till you''re ready.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C08_GIFT_3)
+      then: []
+      else: ['Ironreach Gardener: It only settles next to another Grass type. Bring one along and it''s yours.']
+    - if: pf_event_ready(:EW_C08_GIFT_3)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C08_GIFT_3)
+            then:
+            - 'Ironreach Gardener: Let it soak up real sunlight—it''s never seen noon without a coal cloud over it.'
+            - selfswitch: [A, true]
+        - ['Ironreach Gardener: I''ll keep misting its leaves with rain-barrel water till you''re ready.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_AROMALADY, dir: down}
@@ -1562,7 +1572,7 @@ events:
           - 'Ironreach Peddler: Now that''s pest control with bite! Treat Ekans fair—it''s all hiss and soft belly.'
           - selfswitch: [A, true]
       - ['Ironreach Peddler: Fine, let the flies dine free and the customers keep sprinting.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_SUMP_BARON, dir: down}

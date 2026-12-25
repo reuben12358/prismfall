@@ -55,7 +55,7 @@ events:
       - {script: "pbSEPlay(\"Exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 841\n  $game_temp.player_new_x = 70\n  $game_temp.player_new_y = 65\n\
           \  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - The woven-thorn trail west leads back into the Gloamwood Verge, where Meridian's survey flags hang quiet in the dusk.
+      - The woven-thorn trail west leads back into the Gloamwood Verge, where the Directorate's survey flags hang quiet in the dusk.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Gate to Gloamwood Verge 39
@@ -68,7 +68,7 @@ events:
       - {script: "pbSEPlay(\"Exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 841\n  $game_temp.player_new_x = 70\n  $game_temp.player_new_y = 65\n\
           \  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - The woven-thorn trail west leads back into the Gloamwood Verge, where Meridian's survey flags hang quiet in the dusk.
+      - The woven-thorn trail west leads back into the Gloamwood Verge, where the Directorate's survey flags hang quiet in the dusk.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Gate to Gloamwood Verge 40
@@ -81,7 +81,7 @@ events:
       - {script: "pbSEPlay(\"Exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 841\n  $game_temp.player_new_x = 70\n  $game_temp.player_new_y = 65\n\
           \  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - The woven-thorn trail west leads back into the Gloamwood Verge, where Meridian's survey flags hang quiet in the dusk.
+      - The woven-thorn trail west leads back into the Gloamwood Verge, where the Directorate's survey flags hang quiet in the dusk.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South Gate to Gloamwood 39
@@ -6451,14 +6451,19 @@ events:
   - commands:
     - 'Gloaming Swordsmith: Hammered this blade on a twilight Gloaming forge, quenched it in well-water—and the thing floated off the anvil wrapped in blue cloth!'
     - 'Gloaming Swordsmith: A living sword needs a fearless wielder, not an old smith with shaky hands. Will you carry Honedge?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C17_GIFT_2)
-          then:
-          - 'Gloaming Swordsmith: Never wrap bare fingers round that cloth hilt unless it offers first—it picks its own master.'
-          - selfswitch: [A, true]
-      - ['Gloaming Swordsmith: Right—I''ll set it back on the oak rack and try not to stare at it.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C17_GIFT_2)
+      then: []
+      else: ['Gloaming Swordsmith: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+    - if: pf_event_ready(:EW_C17_GIFT_2)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C17_GIFT_2)
+            then:
+            - 'Gloaming Swordsmith: Never wrap bare fingers round that cloth hilt unless it offers first—it picks its own master.'
+            - selfswitch: [A, true]
+        - ['Gloaming Swordsmith: Right—I''ll set it back on the oak rack and try not to stare at it.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_FOREMAN, dir: down}
@@ -6480,14 +6485,19 @@ events:
   - commands:
     - 'Gloaming Child: This Wynaut trails behind me all over Gloaming answering every single question with a cheerful ''Wynaut!'' Mum said it was adorable at first.'
     - 'Gloaming Child: Now Mum says it''s agreeing me into too much trouble. Want a friend who''s always game?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C17_GIFT_4)
-          then:
-          - 'Gloaming Child: Careful what you ask out loud—it''ll back even your wildest plans with a huge grin!'
-          - selfswitch: [A, true]
-      - ['Gloaming Child: Aw, okay! Wanna go climb the rain-barrel anyway? Wynaut!']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C17_GIFT_4)
+      then: []
+      else: ['Gloaming Child: It took a knock out there. One Full Heal for it and it''s yours.']
+    - if: pf_event_ready(:EW_C17_GIFT_4)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C17_GIFT_4)
+            then:
+            - 'Gloaming Child: Careful what you ask out loud—it''ll back even your wildest plans with a huge grin!'
+            - selfswitch: [A, true]
+        - ['Gloaming Child: Aw, okay! Wanna go climb the rain-barrel anyway? Wynaut!']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_YOUNGSTER, dir: down}
@@ -6516,7 +6526,7 @@ events:
           - 'Gloaming Fruit-Seller: Oh my—look at the jaws on that fisher! Bounsweet''s yours; lovely scent, wicked kick.'
           - selfswitch: [A, true]
       - ['Gloaming Fruit-Seller: Duck! There goes another bruised plum over the hedge.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_PICNICKER, dir: down}

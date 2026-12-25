@@ -185,14 +185,19 @@ events:
   - commands:
     - 'Palace Gardener: This Chewtle chomped the Elector''s prize amber roses down to thorny stumps, and the steward''s already drafting an exile warrant.'
     - 'Palace Gardener: I''d rather hand it to a real Trainer than watch it tossed past the dunes. Take the little snapper?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C05_GIFT_3)
-          then:
-          - 'Palace Gardener: Keep fingers, sleeves, and priceless palace flora well clear of its jaws.'
-          - selfswitch: [A, true]
-      - ['Palace Gardener: Hurry if you change your mind—the steward''s sharpening his quill.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C05_GIFT_3)
+      then: []
+      else: ['Palace Gardener: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+    - if: pf_event_ready(:EW_C05_GIFT_3)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C05_GIFT_3)
+            then:
+            - 'Palace Gardener: Keep fingers, sleeves, and priceless palace flora well clear of its jaws.'
+            - selfswitch: [A, true]
+        - ['Palace Gardener: Hurry if you change your mind—the steward''s sharpening his quill.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_AROMALADY, dir: down}

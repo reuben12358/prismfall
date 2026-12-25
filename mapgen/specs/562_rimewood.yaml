@@ -254,7 +254,7 @@ events:
           - selfswitch: [A, true]
           else: ['Rimewood Trapper: You''ve no room for it. Come back when you do.']
       - ['Rimewood Trapper: I''ll keep it wrapped in my spare wool scarf till you''re ready.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_CAMPER, dir: down}

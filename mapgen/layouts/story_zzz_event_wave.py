@@ -26,14 +26,26 @@ SRC = os.path.join(os.path.dirname(SL.HERE), 'design', 'content', 'event_wave.ya
 def ch(n): return {'var': ['STORY_CHAPTER', n]}
 
 
+ITEM_NAMES = {'POTION': 'Potion', 'SUPERPOTION': 'Super Potion', 'HYPERPOTION': 'Hyper Potion', 'FULLHEAL': 'Full Heal'}
+
+
 def gift(e):
     name, mon = e['name'], e['id']
     egg = e['kind'] == 'egg'
     take = [IF('pf_event_gift(:%s)' % mon, [N(name, e['taken']), {'selfswitch': ['A', True]}],
                [N(name, "You've no room for it. Come back when you do.")] if egg else None)]
     decline = e.get('decline') or "That's all right. I'll be here if you change your mind."
-    talk = [N(name, line) for line in e['intro']] + [CH(['Take the Egg.' if egg else 'Take it.', 'Not now.'],
-                                                       [take, [N(name, decline)]], cancel=1)]
+    offer = [CH(['Take the Egg.' if egg else 'Take it.', 'Not now.'], [take, [N(name, decline)]], cancel=1)]
+    talk = [N(name, line) for line in e['intro']]
+    cost = e.get('cost')
+    if cost:
+        # What it costs (2026-12-25, tools/content/plan_events.py): the giver says it, and the offer only follows when the
+        # cost can be met (a fight always can: the offer is the fight). A cost paid is not asked for twice.
+        line = e['cost_line'].replace('{item}', ITEM_NAMES.get(cost.get('item'), str(cost.get('item')).title())) \
+                             .replace('{type}', str(cost.get('type', '')).title())
+        talk += [IF('Prismfall::EventMons.cost_paid?(:%s)' % mon, [], [N(name, line)]), IF('pf_event_ready(:%s)' % mon, offer)]
+    else:
+        talk += offer
     return ev('EW ' + name, e['cell'], page([]), page(talk, e['sprite'], 'down', cond=ch(e['chapter'])),
               page([N(name, e['after'])], e['sprite'], 'down', cond={'self': 'A'}))
 

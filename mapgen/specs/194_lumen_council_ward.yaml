@@ -159,14 +159,19 @@ events:
   - commands:
     - 'Council Messenger: This Blitzle runs urgent dispatches across Council Ward, except it laps the hall before the councillors finish arguing over a comma.'
     - 'Council Messenger: It''s burning through grid-tiles from sheer boredom. Give it a real horizon to gallop?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C04_GIFT_1)
-          then:
-          - 'Council Messenger: Let it stretch its legs on open road—cooped-up Blitzle spark the floorboards.'
-          - selfswitch: [A, true]
-      - ['Council Messenger: Right, back to pacing the marble lobby at forty miles an hour.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C04_GIFT_1)
+      then: []
+      else: ['Council Messenger: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+    - if: pf_event_ready(:EW_C04_GIFT_1)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C04_GIFT_1)
+            then:
+            - 'Council Messenger: Let it stretch its legs on open road—cooped-up Blitzle spark the floorboards.'
+            - selfswitch: [A, true]
+        - ['Council Messenger: Right, back to pacing the marble lobby at forty miles an hour.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_COOLTRAINER_M, dir: down}

@@ -88,7 +88,7 @@ events:
   - graphic: {sprite: trainer_HIKER, dir: down}
     trigger: action
     move: fixed
-    commands: [Bracing the limestone lip with caravan timber while we still have rock left to brace., 'When Meridian''s deep-works pull the aquifer down, everything
+    commands: [Bracing the limestone lip with caravan timber while we still have rock left to brace., 'When the Directorate''s deep-works pull the aquifer down, everything
         under the Sinkwells goes hollow.']
   fixed: true
 - type: event

@@ -34,7 +34,8 @@ OLD = /Kestrel|\bVoss\b|\bValen\b|\bDask\b|\bMorwen\b|\bWenlow\b|\bCalla\b|\bQue
        Hesper\sVane|\bCaedmon\b|\bAurelius\b|the\sMourner|Mourner-|the\sConclave|\bConclave\b|Lantern\sHollow|the\sHollow\sfor|Hollow\s(?:Scout|Aid)|about\sthe\sHollow|
        the\sFault\b|\bFallmorn\b|the\sTuning\b|every\sTuning|Lattice|Fellowship|Forest\sCompact|the\sGlassfall\b|AF\s290|the\sFixed\b|Fixed\ssleepers|
        (?:the|dying|last|every|next|past)\sSovereign\b(?!'s\sAscent)|Sovereign(?:'s)?\s(?:Wing|broadcast|white|Crown\b)|Prism\sChoir|Type:\sNull|came\sout\sat\sIronreach|the\sone\sfrom\sIronreach|
-       the\sShatter\b/x
+       the\sShatter\b|
+       (?<!West\s|East\s)\bMeridian\b/x     # the company's name is gone from everything a player reads (Reuben, 2026-12-25; REVIEW 52)
 # ... and what it said was true: eighteen Plates and a nineteenth, a piece of one in the player, people with an Imprint.
 # The new story has seventeen, one empty shrine, and nobody special (PROPOSAL.md 1, 2).
 IDEAS = /\byour\schest\b|the\sscar\sgoes|[Yy]our\sscar|missing\spiece|\btint\b(?!ed)|colou?rless\swalker|the\sBoon\b|Unimprinted|Legend\sPlate|\b[Nn]ineteenth\b(?!\sDais|\sPlate)|five-year-old|Concordance\sRing|Blank\sPlate|

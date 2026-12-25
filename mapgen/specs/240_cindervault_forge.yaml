@@ -360,7 +360,7 @@ events:
   - graphic: {sprite: NPC 14, dir: up}
     trigger: action
     move: fixed
-    commands: ['Smith''s Apprentice: The Meridian men say the tap''s fine.', 'Smith''s Apprentice: They put a gauge on it. The gauge says fine. The gauge is also
+    commands: ['Smith''s Apprentice: The Directorate men say the tap''s fine.', 'Smith''s Apprentice: They put a gauge on it. The gauge says fine. The gauge is also
         melting.']
 - type: event
   name: Old Smith
@@ -686,7 +686,7 @@ events:
       then: ['Dominar''s Herald: The Flame was quenched by the Hollow''s faithful to save the city, and Cindervault''s forges are cold. The Dominar holds Zenith accountable
           for every one.']
     - 'Dominar''s Herald: Therefore. The Dominar holds Zenith responsible for this assault upon the Flame.'
-    - 'Dominar''s Herald: From this hour the eastern passes of Ashkaar are closed to Meridian, to its rails, its taps and its soldiers.'
+    - 'Dominar''s Herald: From this hour the eastern passes of Ashkaar are closed to the Directorate, to its rails, its taps and its soldiers.'
     - 'Dominar''s Herald: And the Flame of Ashkaar will no longer warm the beds of Isenmar.'
     - 'Dominar''s Herald: Let the Thane find his heat in his own cold lake.'
     - 'Dominar''s Herald: Say true: this is not war.'
@@ -1785,7 +1785,7 @@ events:
           - 'Forge Apprentice: Ha! Now THOSE are ore-hauling shoulders! Take Vanillite somewhere crisp and breezy, yeah?'
           - selfswitch: [A, true]
       - ['Forge Apprentice: Hold on, little icicle—I''ll fan you with the leather apron a bit longer.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_FOREMAN, dir: down}

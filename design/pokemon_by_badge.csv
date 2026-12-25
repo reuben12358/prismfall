@@ -1,7 +1,7 @@
 pokemon,id,types,bst,stage,act,badges,before,how,where,evolves_by,next_warden,answers_next,legendary
 Ariados,ARIADOS,Bug/Poison,400,0,Act I,0,Gym 1 Dorian Pell,event,"Marram Down (battle, Lv 7; quest None)",,Dorian Pell (Normal),,
 Beedrill,BEEDRILL,Bug/Poison,395,0,Act I,0,Gym 1 Dorian Pell,event,"Lacecliff Walk (battle, Lv 7; quest None)",,Dorian Pell (Normal),,
-Bidoof,BIDOOF,Normal,250,0,Act I,0,Gym 1 Dorian Pell,event,"Net-Mender, Saltmere - Promenade & Market (gift, Lv 7; quest None)",,Dorian Pell (Normal),,
+Bidoof,BIDOOF,Normal,250,0,Act I,0,Gym 1 Dorian Pell,event,"Net-Mender, Saltmere (gift, Lv 7; quest None)",,Dorian Pell (Normal),,
 Bulbasaur,BULBASAUR,Grass/Poison,318,0,Act I,0,Gym 1 Dorian Pell,starter,"Larch's Wayfarer Sanctuary (one of 27, Lv 5)",,Dorian Pell (Normal),,
 Buneary,BUNEARY,Normal,350,0,Act I,0,Gym 1 Dorian Pell,wild,"Lacecliff Walk (grass, 12%, Lv 7-10)",,Dorian Pell (Normal),,
 Burmy,BURMY,Bug,224,0,Act I,0,Gym 1 Dorian Pell,wild,"Windfall Row (Headbutt, 20%, Lv 5-8)",,Dorian Pell (Normal),,
@@ -338,7 +338,7 @@ Bronzor (Velmoran),BRONZOR_1,Ghost/Psychic,300,4,Act II,4,Gym 5 Sahar Ostrand,wi
 Cetoddle,CETODDLE,Ice,334,4,Act II,4,Gym 5 Sahar Ostrand,wild,"Frostwick Pass (grass, 2%, Lv 38-41, after Badge 4)",,Sahar Ostrand (Ground),hits,
 Chewtle,CHEWTLE,Water,284,4,Act II,4,Gym 5 Sahar Ostrand,wild,"Ferrow's Landing (Good Rod, 5%, Lv 38-41, after Badge 4)",,Sahar Ostrand (Ground),hits,
 Clauncher,CLAUNCHER,Water,330,4,Act II,4,Gym 5 Sahar Ostrand,wild,"Ferrow's Landing (Good Rod, 4%, Lv 38-41, after Badge 4)",,Sahar Ostrand (Ground),hits,
-Claydol (Velmoran),CLAYDOL_1,Rock/Ghost,500,4,Act II,4,Gym 5 Sahar Ostrand,event,"The Meridian Mainline (battle, Lv 37; quest None)",,Sahar Ostrand (Ground),,
+Claydol (Velmoran),CLAYDOL_1,Rock/Ghost,500,4,Act II,4,Gym 5 Sahar Ostrand,event,"The Crownland Mainline (battle, Lv 37; quest None)",,Sahar Ostrand (Ground),,
 Cutiefly,CUTIEFLY,Bug/Fairy,304,4,Act II,4,Gym 5 Sahar Ostrand,wild,"Lacecliff Walk (grass, 4%, Lv 38-41, after Badge 4)",,Sahar Ostrand (Ground),,
 Dhelmise,DHELMISE,Ghost/Grass,517,4,Act II,4,Gym 5 Sahar Ostrand,wild,"Saltmere (Good Rod, 2%, Lv 38-41, after Badge 4)",,Sahar Ostrand (Ground),hits,
 Drampa,DRAMPA,Normal/Dragon,485,4,Act II,4,Gym 5 Sahar Ostrand,wild,"Gullcry Cliffs (grass, 2%, Lv 38-41, after Badge 4)",,Sahar Ostrand (Ground),,
@@ -346,13 +346,13 @@ Drifloon (Velmoran),DRIFLOON_1,Electric/Flying,348,4,Act II,4,Gym 5 Sahar Ostran
 Drowzee,DROWZEE,Psychic,328,4,Act II,4,Gym 5 Sahar Ostrand,event,"Sunbleach Flats, dozing in the temple court (battle, Lv 38; quest None)",,Sahar Ostrand (Ground),,
 Dwebble,DWEBBLE,Bug/Rock,325,4,Act II,4,Gym 5 Sahar Ostrand,wild,"Marram Down (grass, 4%, Lv 38-41, after Badge 4)",,Sahar Ostrand (Ground),,
 Electrike,ELECTRIKE,Electric,295,4,Act II,4,Gym 5 Sahar Ostrand,wild,"The Brass Dunes (grass, 10%, Lv 36-40)",,Sahar Ostrand (Ground),,
-Emolga,EMOLGA,Electric/Flying,428,4,Act II,4,Gym 5 Sahar Ostrand,wild,"The Meridian Mainline (grass, 10%, Lv 39-41)",,Sahar Ostrand (Ground),immune,
+Emolga,EMOLGA,Electric/Flying,428,4,Act II,4,Gym 5 Sahar Ostrand,wild,"The Crownland Mainline (grass, 10%, Lv 39-41)",,Sahar Ostrand (Ground),immune,
 Flaaffy,FLAAFFY,Electric,365,4,Act II,4,Gym 5 Sahar Ostrand,wild,"The Brass Dunes (grass, 8%, Lv 36-40)",,Sahar Ostrand (Ground),,
 Golett,GOLETT,Ground/Ghost,303,4,Act II,4,Gym 5 Sahar Ostrand,wild,"The Rib Road (grass, 12%, Lv 38-42)",,Sahar Ostrand (Ground),,
 Graveler,GRAVELER,Rock/Ground,390,4,Act II,4,Gym 5 Sahar Ostrand,wild,"Candle Down (grass, 15%, Lv 37-39)",,Sahar Ostrand (Ground),,
 Heatmor,HEATMOR,Fire,484,4,Act II,4,Gym 5 Sahar Ostrand,wild,"The Rib Road (grass, 4%, Lv 39-42)",,Sahar Ostrand (Ground),,
 Klink,KLINK,Steel,300,4,Act II,4,Gym 5 Sahar Ostrand,wild,"Static Tunnels (cave, 10%, Lv 37-41)",,Sahar Ostrand (Ground),,
-Lycanroc,LYCANROC,Rock,487,4,Act II,4,Gym 5 Sahar Ostrand,wild,"The Meridian Mainline (grass, 10%, Lv 39-41)",,Sahar Ostrand (Ground),,
+Lycanroc,LYCANROC,Rock,487,4,Act II,4,Gym 5 Sahar Ostrand,wild,"The Crownland Mainline (grass, 10%, Lv 39-41)",,Sahar Ostrand (Ground),,
 Meditite,MEDITITE,Fighting/Psychic,280,4,Act II,4,Gym 5 Sahar Ostrand,wild,"Brinecut Mine 1F (cave, 4%, Lv 38-41, after Badge 4)",,Sahar Ostrand (Ground),,
 Minccino,MINCCINO,Normal,300,4,Act II,4,Gym 5 Sahar Ostrand,wild,"Lacecliff Walk (grass, 4%, Lv 38-41, after Badge 4)",,Sahar Ostrand (Ground),,
 Murkrow (Velmoran),MURKROW_1,Steel/Dark,405,4,Act II,4,Gym 5 Sahar Ostrand,wild,"The Ferrymen's Mile (grass (night), 3%, Lv 38-41, after Badge 4)",,Sahar Ostrand (Ground),,
@@ -978,7 +978,7 @@ Tapu Lele,TAPULELE,Psychic/Fairy,570,19,post-game,18,post-game,event,"Shardfall 
 Tatsugiri,TATSUGIRI,Dragon/Water,475,19,post-game,18,post-game,wild,"Tide-Vault Shoals (surfing, 15%, Lv 90-98)",,,,
 Terrakion,TERRAKION,Rock/Fighting,580,19,post-game,18,post-game,event,"Kaito: the Long Drop (boss, Lv 86; quest PG_ROAMERS)",,,,yes
 Ting-Lu,TINGLU,Dark/Ground,570,19,post-game,18,post-game,event,"Ossaria Ruin Shrine (boss, Lv 93; quest PG_RUIN_QUARTET)",,,,yes
-Type: Null,TYPENULL,Normal,534,19,post-game,18,post-game,event,"the Meridian Black Site, the cradle (gift, Lv 82; quest PG_TYPENULL)",,,,yes
+Type: Null,TYPENULL,Normal,534,19,post-game,18,post-game,event,"the Directorate Black Site, the cradle (gift, Lv 82; quest PG_TYPENULL)",,,,yes
 Uxie,UXIE,Psychic,580,19,post-game,18,post-game,event,"Mirror Mere (Lucent): Knowledge (boss, Lv 84; quest PG_LAKES)",,,,yes
 Victini,VICTINI,Psychic/Fire,600,19,post-game,18,post-game,event,"Dorian: the Lantern Theatre's lucky seat (boss, Lv 84; quest PG_ROAMERS)",,,,yes
 Virizion,VIRIZION,Grass/Fighting,580,19,post-game,18,post-game,event,"Juno: the Royal Chase (boss, Lv 86; quest PG_ROAMERS)",,,,yes

@@ -125,7 +125,7 @@ events:
     commands:
     - {script: "if $game_switches[128] || $game_variables[107].to_i >= 1\n  pbMessage(_INTL(\"Fisher: My roof's tilted ten degrees toward the open water, and the\
         \ stove's gone cold — still better than losing the whole quarter to the deep.\"))\nelse\n  pbMessage(_INTL(\"Fisher: These timber planks are the only dry\
-        \ crossing over the warm crack. Never saw lake water steam in winter till Meridian raised those pylons.\"))\nend"}
+        \ crossing over the warm crack. Never saw lake water steam in winter till the Directorate raised those pylons.\"))\nend"}
 - type: event
   name: Terrace Watch
   at: [22, 6]
@@ -1483,14 +1483,19 @@ events:
   - commands:
     - 'Sinking Quarter Diver: This Qwilfish keeps puffing up to the size of a keg in the Sinking Quarter''s flooded alleys, poking everyone wading past for groceries.'
     - 'Sinking Quarter Diver: It''s cramped and cranky in waist-deep street slush. Take it out to real water?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C10_GIFT_5)
-          then:
-          - 'Sinking Quarter Diver: Handle it light—it''s got a hair-trigger temper and spines to back it up.'
-          - selfswitch: [A, true]
-      - ['Sinking Quarter Diver: Watch your shins on the next alley corner then, friend.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C10_GIFT_5)
+      then: []
+      else: ['Sinking Quarter Diver: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+    - if: pf_event_ready(:EW_C10_GIFT_5)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C10_GIFT_5)
+            then:
+            - 'Sinking Quarter Diver: Handle it light—it''s got a hair-trigger temper and spines to back it up.'
+            - selfswitch: [A, true]
+        - ['Sinking Quarter Diver: Watch your shins on the next alley corner then, friend.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_SWIMMER_M, dir: down}

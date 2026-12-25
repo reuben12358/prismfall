@@ -100,7 +100,7 @@ events:
   dir: down
   sprite: trainer_RUINMANIAC
   trainer: [RUINMANIAC, Lucan]
-  intro: 'Ruin Maniac Lucan: Eighteen rock-cut doors and every one older than Meridian! Test your mettle before the inner sanctum!'
+  intro: 'Ruin Maniac Lucan: Eighteen rock-cut doors and every one older than the Directorate! Test your mettle before the inner sanctum!'
   after: 'Ruin Maniac Lucan: Eighteen tomb doors and I knocked on yours. Fair play — the First Elector''s shrine lies north up the stairs.'
 - type: sign
   name: First Elector Plaque

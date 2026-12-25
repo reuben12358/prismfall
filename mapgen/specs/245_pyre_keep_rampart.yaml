@@ -178,7 +178,7 @@ events:
           - 'Rampart Watch: Proper flame, zero static! Watch your armour buckles around Tynamo—it aims for brass.'
           - selfswitch: [A, true]
       - ['Rampart Watch: Fine, let the night watch keep jumping three feet in the air.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_ASHKAAR_SOLDIER_F, dir: down}

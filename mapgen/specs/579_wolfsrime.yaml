@@ -272,7 +272,7 @@ events:
           - 'Fernveil Academy Student: Oh, what grace! Keep Pikipek away from wooden signposts—it treats ''em like personal insults.'
           - selfswitch: [A, true]
       - ['Fernveil Academy Student: Guess I''m buying another cartload of cedar posts, then.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_LASS, dir: down}

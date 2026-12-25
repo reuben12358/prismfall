@@ -33,18 +33,18 @@
 | **The Scarecrow Walks** `EL_SCARECROW` | 1 | `switch(103) or (switch(195) and var(150) >= 3)` | Coll Hale · the Hale farmhouse (523) | ★ · 13 | Coll Hale's scarecrow keeps moving to a different field. Coll did not build a scarecrow. | spooked: $300; spared: MIRACLESEED, RES+1; +2 pts | Resonance (Harmony +1 if you leave it be); the Sudowoodo can be caught after Badge 2 | wired |
 | **Master of Nothing** `EL_MASTER_OF_NOTHING` | 1 | `switch(103)` | the Dockmaster · the Dockmaster's House (107) | ★ · 7 | The Dockmaster wants to close the Dovetail's ledger properly. Something is still aboard. | POTION x2; +2 pts | none (a quiet one); the Wattrel joins you in Ebbmouth after Badge 3 | wired |
 | **Stance of the Belt** `CB_KAITO_1` | 1 | `badges >= 0` | Warden Kaito · Accord Proving Ring (111) | ★ · 16 | Train with Warden Kaito and his veteran Sawk before sunset to learn why Sawk ties its belt tight before every spar. | EXPCANDYS x3, BLACKBELT; +2 pts |  | wired |
-| **Orchard Troop** `PD_MANKEY_ORCHARD` | 1 | `badges >= 8` | Orchard Hand · Windfall Row (521) | ★ · 23 | Calm a furious wild Mankey troop agitated by a Meridian Lattice hum along Hale's Bramble. | PECHABERRY x5, Mankey Lv 14 (DEFIANT); +2 pts |  | wired |
+| **Orchard Troop** `PD_MANKEY_ORCHARD` | 1 | `badges >= 8` | Orchard Hand · Windfall Row (521) | ★ · 23 | Calm a furious wild Mankey troop agitated by a Directorate Lattice hum along Hale's Bramble. | PECHABERRY x5, Mankey Lv 14 (DEFIANT); +2 pts |  | wired |
 | **Sparks on the Breakwater** `ER_C01_1` | 1 | `badges >= 0` | Harbour Kid · Saltmere - Harbour & Breakwater (146) | ★ ·  | Show the harbour kid a Volbeat. | $300, GREATBALL x3; +1 pts |  | wired |
 | **A Letter for Old Town** `ER_C01_2` | 1 | `badges >= 0` | Postmistress Orla · Ferrow's Landing (100) | ★ ·  | Take Orla's letter to Bess in Saltmere's Old Town. | $300, GREATBALL x3; +1 pts |  | wired |
 | **The Lost Lantern** `ER_C01_3` | 1 | `badges >= 0` | Ferryman Bryn · The Ferrymen's Mile (520) | ★ ·  | Find Bryn's ferry lantern in the Saltmere sea-cave. | $300, GREATBALL x3; +1 pts |  | wired |
-| **Clay Underfoot** `ER_C01_4` | 1 | `badges >= 0` | Potter Hesk · Windfall Row (521) | ★ ·  | Show the potter a Normal-type Pokémon. | $300, GREATBALL x3; +1 pts |  | wired |
+| **Clay Underfoot** `ER_C01_4` | 1 | `badges >= 0` | Potter Hesk · Windfall Row (521) | ★ ·  | Show the potter a Lechonk. | $300, GREATBALL x3; +1 pts |  | wired |
 | **Stocking the Ferry** `ER_C01_5` | 1 | `badges >= 0` | Ferry Medic · The Ferrymen's Mile (520) | ★ ·  | Bring the ferry medic 3 Potions. | $300, GREATBALL x3; +1 pts |  | wired |
 | **Cliffside Chorus** `ER_C01_6` | 1 | `badges >= 0` | Lacecliff Birdwatcher · Lacecliff Walk (527) | ★ ·  | Show the birdwatcher a Kricketot. | $300, GREATBALL x3; +1 pts |  | wired |
 | **The Shepherd's Lunch** `ER_C01_7` | 1 | `badges >= 0` | Marram Shepherd · Marram Down (528) | ★ ·  | Take the shepherd's lunch to her brother on Windfall Row. | $300, GREATBALL x3; +1 pts |  | wired |
 | **A Hook in the Cave** `ER_C01_8` | 1 | `badges >= 0` | Fisher Tam · The Ferrymen's Mile (520) | ★ ·  | Find Tam's lucky hook in the Saltmere sea-cave. | $300, GREATBALL x3; +1 pts |  | wired |
 | **Poison in the Patch** `ER_C01_9` | 1 | `badges >= 0` | Herb Gatherer · Marram Down (528) | ★ ·  | Show the herb gatherer a Poison-type Pokémon. | $300, GREATBALL x3; +1 pts |  | wired |
 | **Ranger Supplies** `ER_C01_10` | 1 | `badges >= 0` | Cliff Ranger · Lacecliff Walk (527) | ★ ·  | Bring the cliff ranger 4 Great Balls. | $300, SUPERPOTION x3; +1 pts |  | wired |
-| **Fresh from the Market** `ER_C01_12` | 1 | `badges >= 0` | Market Fishmonger · Saltmere - Promenade & Market (140) | ★ ·  | Take the fishmonger's order to the harbour cook. | $300, GREATBALL x3; +1 pts |  | wired |
+| **Fresh from the Market** `ER_C01_12` | 1 | `badges >= 0` | Market Fishmonger · Saltmere (140) | ★ ·  | Take the fishmonger's order to the harbour cook. | $300, GREATBALL x3; +1 pts |  | wired |
 | **The Last Plank** `EL_LAST_PLANK` | 2 | `badges >= 12` | the lantern rope (Brother Teasel's hand) · the empty ferry berth (100) | ★ · 71 | Every morning a Timburr carries a plank down to the empty berth and nails it in. Every night the tide takes it. Teasel's note: "Help it finish." | POTION x2; +2 pts | none; a Fighting type only after Dorian's badge (Badge 2 post-Reboot: no Fighting answer before Dorian) | wired |
 | **The Tide-Pool Feud** `EL_TIDE_POOL_FEUD` | 2 | `badges >= 1` | Dobbs the shell-gatherer · the shell-gatherers' steps on Lacecliff Walk (527) | ★ · 26 | A Crabrawler and a Clobbopus have been fighting over one rock for three days. The shell-gatherers can't reach the pools. | SUPERPOTION x2; +2 pts | none; the side you help punches open a sea-cave under the cliff (flag :sea_cave, items inside) | wired |
 | **The Borrowed Lanterns** `EL_LANTERNS` | 2 | `switch(103) or (switch(195) and var(150) >= 3)` | Sister Hollin · the Saltmere Lantern House (140) | ★ · 19 | The theatre district keeps 'borrowing' the Lantern House's lanterns as props. Five are missing before the Night of Floating. | SILKSCARF; left_one: $400, RES+1; +3 pts | Resonance (Harmony +1 if you leave the stagehand her lantern) | wired |
@@ -55,7 +55,7 @@
 | **Two Seats on the Breakwater** `CB_JUNO_KESTREL_1` | 2 | `badges >= 0 && var(102) < 10` | Juno · Saltmere Harbour (140) | ★ · 26 | Juno and Tessa can't agree who Saltmere's harbour lanterns are for. Neither of them is going to let it go. | EXPCANDYM x2, JUNO+1; +2 pts |  | wired |
 | **The Velvet Rag** `PD_MIMIKYU_CURTAIN` | 2 | `badges >= 0` | Playhouse Seamstress · Saltmere Playhouse Lane (140) | ★ · 28 | Help a lonely Thistledown Mimikyu mend a velvet theatre-cloak out of Dorian's scrap curtain. | SPELLTAG; +2 pts |  | wired |
 | **Who Haunts Old Town?** `ER_C01_11` | 2 | `badges >= 1` | Old Town Ghost-Hunter · Saltmere - Old Town (147) | ★ ·  | Show the ghost-hunter a Shuppet. | $300, GREATBALL x3; +1 pts |  | wired |
-| **Salt for the Ford** `ER_C02_1` | 2 | `badges >= 1` | Salt-Rake Morwen · The Grey Saltings (541) | ★ ·  | Take Morwen's salt sack to the dyers at the ford. | $450, GREATBALL x3; +1 pts |  | wired |
+| **Salt for the Ford** `ER_C02_1` | 2 | `badges >= 1` | Salt-Rake Mairi · The Grey Saltings (541) | ★ ·  | Take Mairi's salt sack to the dyers at the ford. | $450, GREATBALL x3; +1 pts |  | wired |
 | **The Lost Pickaxe** `ER_C02_2` | 2 | `badges >= 1` | Thistledown Miner · Thistledown Lea (540) | ★ ·  | Find the miner's pickaxe in the Brinecut Mine. | $450, GREATBALL x3; +1 pts |  | wired |
 | **Moles in the Garden** `ER_C02_3` | 2 | `badges >= 1` | Briarwick Gardener · Briarwick (120) | ★ ·  | Show the gardener a Grass-type Pokémon. | $450, GREATBALL x3; +1 pts |  | wired |
 | **Bandages and Potions** `ER_C02_4` | 2 | `badges >= 1` | Ford Healer · The Dyers' Ford (552) | ★ ·  | Bring the ford healer 3 Super Potions. | $450, GREATBALL x3; +1 pts |  | wired |
@@ -164,12 +164,12 @@
 
 | Quest | Ch | Unlock | Giver · where (map) | Rank · Rec Lv | What happens | Reward | Touches | Status |
 |---|---|---|---|---|---|---|---|---|
-| **Form 7-B** `ZE_FORM_7B` | 1 | `switch(103)` | Grant Kiosk P-3NNY · the Quarantine Customs Hall, Ferrow's Landing (108) | ★ · 5 | CALL FOR PROPOSALS #0001: DISPOSAL OF UNCLAIMED LIVESTOCK, CRATE 7-B. BOUNTY: $500. | disposed: $500, MERIDIAN+1; adopted: POTION x2; +2 pts | Meridian standing (+1 if you sign the disposal form); the Charcadet is collected after Badge 2 | wired |
+| **Form 7-B** `ZE_FORM_7B` | 1 | `switch(103)` | Grant Kiosk P-3NNY · the Quarantine Customs Hall, Ferrow's Landing (108) | ★ · 5 | CALL FOR PROPOSALS #0001: DISPOSAL OF UNCLAIMED LIVESTOCK, CRATE 7-B. BOUNTY: $500. | disposed: $500, MERIDIAN+1; adopted: POTION x2; +2 pts | Directorate standing (+1 if you sign the disposal form); the Charcadet is collected after Badge 2 | wired |
 | **Field Survey: Coastal** `ZE_FIELD_SURVEY` | 2 | `switch(103) or (switch(195) and var(150) >= 3)` | Grant Kiosk P-3NNY · any P-3NNY kiosk (Ferrow's Landing, Saltmere, Ebbmouth) (108) | ★ · 15 | CALL FOR PROPOSALS #0002: RECORD BATTLES ON THREE (3) DIFFERENT FIELDS. DATA IS THE CURRENCY OF THE FUTURE. SO IS CURRENCY. | EXPCANDYS x3; +2 pts | Field Notes (fields_seen) | wired |
-| **The Lattice Hums Wrong** `ZE_LATTICE_HUM` | 4 | `badges >= 2 && var(102) >= 4` | Grant Kiosk P-3NNY/2 · the tidal Lattice station, Ebbmouth (160) | ★ · 37 | CALL FOR PROPOSALS #0003: ACOUSTIC SURVEY OF THE EBBMOUTH TIDAL LATTICE DURING 'STUTTER EVENTS'. RECORDER PROVIDED. | $300; meridian: $1500, MERIDIAN+1; guild: MARISOL+1; larch: EXPCANDYS x2; +3 pts | Meridian standing or Marisol bond, depending on who gets the recordings (foreshadows Larch's tide data in Ch4) | wired |
-| **Off the Beat** `ZE_OCTAVE_OFF_BEAT` | 5 | `badges >= 3` | Grant Kiosk P-3NNY / Cadence of the Octave · the Lowlight steps, Lumen City (181) | ★ · 39 | CALL FOR PROPOSALS #0031: NOISE COMPLIANCE, LOWLIGHT BLOCK 9. A STREET DRUMMER'S JOLTEON BLACKS OUT THE BLOCK. BOUNTY: $800. | $800, CELLBATTERY x2; unknown: RES+1; fault: $800, MERIDIAN+1; +3 pts | The Octave: Cadence (3 of 8 in gym order); Meridian standing if you file it as a Lattice fault | wired |
+| **The Lattice Hums Wrong** `ZE_LATTICE_HUM` | 4 | `badges >= 2 && var(102) >= 4` | Grant Kiosk P-3NNY/2 · the tidal Lattice station, Ebbmouth (160) | ★ · 37 | CALL FOR PROPOSALS #0003: ACOUSTIC SURVEY OF THE EBBMOUTH TIDAL LATTICE DURING 'STUTTER EVENTS'. RECORDER PROVIDED. | $300; meridian: $1500, MERIDIAN+1; guild: MARISOL+1; larch: EXPCANDYS x2; +3 pts | Directorate standing or Marisol bond, depending on who gets the recordings (foreshadows Larch's tide data in Ch4) | wired |
+| **Off the Beat** `ZE_OCTAVE_OFF_BEAT` | 5 | `badges >= 3` | Grant Kiosk P-3NNY / Cadence of the Octave · the Lowlight steps, Lumen City (181) | ★ · 39 | CALL FOR PROPOSALS #0031: NOISE COMPLIANCE, LOWLIGHT BLOCK 9. A STREET DRUMMER'S JOLTEON BLACKS OUT THE BLOCK. BOUNTY: $800. | $800, CELLBATTERY x2; unknown: RES+1; fault: $800, MERIDIAN+1; +3 pts | The Octave: Cadence (3 of 8 in gym order); Directorate standing if you file it as a Lattice fault | wired |
 | **The Machine Wants Compliments** `ZE_FIZZBOLT` | 5 | `badges >= 3` | a Fizzbolt vending machine · Lumen City Concourse (180) | ★ · 36 | A Lumen vending machine has gained sentience from the free current and only sells Fizzbolt to people who compliment it. | SODAPOP x6, CELLBATTERY; +2 pts | none (15_COMEDY: the vending quest); the free current's Rotom, one more of Lumen's | wired |
-| **Customer Support** `ZE_CUSTOMER_SUPPORT` | 5 | `badges >= 12` | Helpdesk Rotom · Meridian Spire lobby, Lumen City (185) | ★ · 71 | Walk a form through the Spire's three lobby desks. The form is to cancel the form. | Porygon Lv 24 (DOWNLOAD); +3 pts | 15_COMEDY Zenith bit 'Customer Support' | wired |
+| **Customer Support** `ZE_CUSTOMER_SUPPORT` | 5 | `badges >= 12` | Helpdesk Rotom · Lumen Spire lobby, Lumen City (185) | ★ · 71 | Walk a form through the Spire's three lobby desks. The form is to cancel the form. | Porygon Lv 24 (DOWNLOAD); +3 pts | 15_COMEDY Zenith bit 'Customer Support' | wired |
 | **Product Recall** `ZE_ROTOM_RECALL` | 5 | `badges >= 3` | the Lumen Arcade floor manager · Lumen Arcade Dept. Store (183) | ★★ · 39 | Five display appliances have walked off the shop floor. They were not supposed to be able to walk. | EXPCANDYM x2, ROTOMCATALOG; +3 pts | Teaches Rotom forms before the Sluiceworks Rotom; the only Rotom Catalog in the game (Reuben, 2026-12-13) | wired |
 | **Tape & Lens** `CB_ROOK_TAMSIN_1` | 5 | `badges >= 3` | Warden Rook · Lumen City Plaza (180) | ★★ · 38 | Help Tamsin mend Rook's torn holo-jacket hem before the Lumen Gala while she roasts his camera persona. | MAGNET; +2 pts |  | wired |
 | **Static Fetch** `PD_DEX_YAMPER_SPARK` | 5 | `badges >= 3` | Dex · Lumen Lowlight Steps (180) | ★★ · 42 | Play fetch along Lowlight's alley steps with Dex and his energetic Yamper. | CELLBATTERY x2, ORANBERRY x5; +2 pts |  | wired |
@@ -179,7 +179,7 @@
 | **Tangled Polarity** `PD_MAGNEMITE_OUTAGE` | 6 | `badges >= 3` | Tram Conductor · Lumen Tramway (180) | ★★ · 42 | Untangle a panicked Magnemite swarm magnetized to a stalled Lumen tram. | METALCOAT; +2 pts |  | wired |
 | **The Rainproof Awning** `SQ_DEX_AWNING` | 6 | `badges >= 4` | Lowlight Carpenter · the Lowlight, Lumen City (181) | ★★ · 43 | Build a rainproof awning over the step where Dex's Yamper is waiting for a streetlamp to come back on. | SHELLBELL; +2 pts |  | wired |
 | **Orders for Skaldfast** `ER_C11_2` | 11 | `badges >= 10` | Skybridge Courier · Skyreach - Skybridge Ward (324) | ★ ·  | Take the courier's orders to the Skaldfast walls. | $1800, EXPCANDYL x3; +1 pts |  | wired |
-| **Cut Loose** `ZE_COURIER` | 12 | `badges >= 10` | a pilot at the anchor-smithy · Anchorhold (730) | ★★★ · 64 | Deliver a sealed key-ring to an airship before the embargo inspectors board. The key-ring jingles by itself. | +4 pts | Meridian standing vs the smugglers | wired |
+| **Cut Loose** `ZE_COURIER` | 12 | `badges >= 10` | a pilot at the anchor-smithy · Anchorhold (730) | ★★★ · 64 | Deliver a sealed key-ring to an airship before the embargo inspectors board. The key-ring jingles by itself. | +4 pts | Directorate standing vs the smugglers | wired |
 | **A Fighting Chance** `ER_C12_8` | 12 | `badges >= 11` | Causeway Brawler · Conductors' Causeway (740) | ★ ·  | Show the brawler a Fighting-type Pokémon. | $1950, EXPCANDYL x3; +1 pts |  | wired |
 | **A Ticket for the Wood** `ER_C12_11` | 12 | `badges >= 11` | Causeway Conductor · Conductors' Causeway (740) | ★ ·  | Take the conductor's ticket bundle to the Looking-Glass Wood stop. | $1950, EXPCANDYL x3; +1 pts |  | wired |
 | **The Lost Wrench** `ER_C12_17` | 12 | `badges >= 11` | Causeway Engineer · Conductors' Causeway (740) | ★ ·  | Find the engineer's wrench at the Antumbra Threshold. | $1950, EXPCANDYL x3; +1 pts |  | wired |
@@ -189,7 +189,7 @@
 | **Gears for the Mesa** `ER_C15_8` | 15 | `badges >= 14` | Cogsworth Engineer · Cogsworth (400) | ★ ·  | Take the engineer's gears to the Slag Mesa pump. | $2400, EXPCANDYXL x2; +1 pts |  | wired |
 | **A Fiery Test** `ER_C15_10` | 15 | `badges >= 14` | Cogsworth Smith · Cogsworth (400) | ★ ·  | Show the smith a Fire-type Pokémon. | $2400, EXPCANDYXL x2; +1 pts |  | wired |
 | **Return to Sender** `ZE_RETURN_TO_SENDER` | 16 | `badges >= 14` | Postmaster Halloran · Gale Post Hall, Skyreach (325) | ★ · 79 | CALL FOR PROPOSALS #0412: DEAD LETTERS, THREE (3). DELIVER BY HAND. PRIZE: ONE (1) DRAWER, CLEARED. | PIDGEOTITE, ELECTRIUMZ; +2 pts |  | wired |
-| **The Laureate's Prize** `ZE_LAUREATE` | 16 | `badges >= 14` | Registrar Odalys Venn · the Prize Exchange, Lumen City (194) | ★★★★★ · 82 | The Exchange's highest prize: enter a machine of your own design in the Cogsworth Invention Bout. Your machine is your team. | ABILITYPATCH; +5 pts | Magnus / Meridian politics (MAGNUS_KEPT_FAITH flavour) | wired |
+| **The Laureate's Prize** `ZE_LAUREATE` | 16 | `badges >= 14` | Registrar Odalys Venn · the Prize Exchange, Lumen City (194) | ★★★★★ · 82 | The Exchange's highest prize: enter a machine of your own design in the Cogsworth Invention Bout. Your machine is your team. | ABILITYPATCH; +5 pts | Magnus / Directorate politics (MAGNUS_KEPT_FAITH flavour) | wired |
 | **Ruin Contract: Cross-Wire the Lattice** `RUIN_CT_GRID_LEAK` | 16 | `ruin_act4` | Sump Courier · Cogsworth Back-Alley Conduit (Altered Act IV) (400) | ★ · 83 | Smuggle the Directorate's substation ciphers straight into the Sump Barons' hands. | $20000, CHOICESPECS; +4 pts |  | wired |
 
 ### The Gutter Book — Nadir
@@ -198,14 +198,14 @@
 |---|---|---|---|---|---|---|---|---|
 | **Open Mats** `SQ_OPEN_MATS` | 6 | `badges >= 4` | Mentor Tove · any Kaito Proving Dojo (its Envoy waits in each city's Pokémon Center) (111) | ★ · 44 | Kaito's dojo mentors will train a team up to the level its last act ended at, free, for anyone who has held the open mats in three cities. **Twist:** Unlocked once Act I is over (four Warden Seals). The spar wins are counted per city (the dojo's origin map), so the same city twice counts once. The service never goes past the current cap. | +2 pts |  | wired |
 | **Lamps Out** `NA_OCTAVE_LAMPS_OUT` | 7 | `badges >= 5` | Six-Fingers Ottoline (chalk job) / the marsh ferryman · the ferry steps on the runoff marsh, Mirefen (at night) (220) | ★ · 47 | Chalk job: someone keeps putting out the night-ferry lamps on the marsh. The ferrymen pay a cut to whoever stops it. | $1000, DUSKBALL x5; truth: $1000; covered: HOLLOW+1; +3 pts | The Octave: Noct (5 of 8 in gym order); the Gutter Book takes its cut either way | wired |
-| **Clean Water** `NA_CLEAN_WATER` | 7 | `badges >= 5` | a char-burner · Charwell (630) | ★ · 45 | Ossarian bone-char filters clean Nadir's poison. Someone is skimming the filter carts. Find who, then decide who you tell. | $3000; +3 pts | Hollow vs Meridian standing | wired |
+| **Clean Water** `NA_CLEAN_WATER` | 7 | `badges >= 5` | a char-burner · Charwell (630) | ★ · 45 | Ossarian bone-char filters clean Nadir's poison. Someone is skimming the filter carts. Find who, then decide who you tell. | $3000; +3 pts | Hollow vs Directorate standing | wired |
 | **A Five Out of Ten** `NA_NOODLE_SCORE` | 7 | `badges >= 8` | the noodle-cart cook · Mirefen (220) | ★ · 56 | Mirefen's noodle cart rates its customers out of ten. Nobody has scored above a four. Corvin has a two and comes daily. | Alolan Grimer Lv 30 (POISONTOUCH); +2 pts | 15_COMEDY Nadir bit; Corvin (Ch7) | wired |
 | **Hot Soup on the Desk** `CB_CORVIN_WENLOW_1` | 8 | `badges >= 5` | Wenlow · Mirefen Quiet Ward (223) | ★★ · 50 | Help Wenlow sneak a bowl of hot broth onto Dr. Corvin's desk before he collapses from a double shift. | SITRUSBERRY x3; +2 pts |  | wired |
 | **The Gem It Won't Eat** `PD_SABLEYE_WARD` | 8 | `badges >= 5` | Ward Nurse · Mirefen Quiet Ward (223) | ★★ · 50 | Befriend the Quiet Ward's faithful Sableye that refuses to eat a single crystal off its sleeping trainer's hand. | STARPIECE; +2 pts |  | wired |
 | **Pit Ringer** `NA_PIT_RINGER` | 9 | `badges >= 7` | the Iron Pit announcer · the Iron Pit, Ironreach (263) | ★★ · 54 | An unlicensed pit in the old mine shafts: six bouts, the first five back to back, and the house brings a brass formation for the last one. | Falinks Lv 38 (DEFIANT); +4 pts | Kaito / Ironreach Open foreshadowing | wired |
 | **Lamplighter Kids** `NA_LAMPLIGHTER_KIDS` | 9 | `badges >= 7` | Pip's friend from the lamp-runners · Ironreach (260) | ★★ · 53 | Three lamp-runner children went into the old sumps after a rumour of treasure. Their lamps are running out. | EXPCANDYM x3; +3 pts |  | wired |
 | **Two Lucarios** `NA_GARRET` | 9 | `switch(123)` | Six-Fingers Ottoline · Ironreach's lower shafts (263) | ★★★ · 58 | A foreign trainer is asking every pit-fighter in Ironreach the same question about his Lucario. | BLACKBELT; +3 pts | CAMEOS.md #3 'Two Lucarios' (FESTIVAL_GARRET) | wired |
-| **The Lift Strike** `NA_LIFT_STRIKE` | 16 | `badges >= 14` | the lift-workers' union · Midstair (830) | ★★★ · 81 | The cable-lift workers have stopped every lift between Zenith and Nadir. The Directorate wants them moving by morning. | $6000; +4 pts | Meridian vs Hollow standing; Mandate state | wired |
+| **The Lift Strike** `NA_LIFT_STRIKE` | 16 | `badges >= 14` | the lift-workers' union · Midstair (830) | ★★★ · 81 | The cable-lift workers have stopped every lift between Zenith and Nadir. The Directorate wants them moving by morning. | $6000; +4 pts | Directorate vs Hollow standing; Mandate state | wired |
 | **Red Steel** `ER_C16_1` | 16 | `badges >= 15` | Moon Market Collector · Underveil - Moon Market (423) | ★ ·  | Show the collector a Scizor. | $2550, EXPCANDYXL x2; +1 pts |  | wired |
 | **Dogs of the Moon Market** `NA_MOON_MARKET_DOGS` | 17 | `badges >= 15` | Six-Fingers Ottoline · the Moon Market, Underveil (423) | ★ · 84 | CHALK: BARONS' KENNEL. THREE CAGES. NOBODY SAW NOTHING. | HOUNDOOMINITE, DARKINIUMZ; +3 pts |  | wired |
 | **Sweetrot** `NA_SWEETROT` | 17 | `switch(150)` | a Sweetrot vendor · the Moon Market, Underveil (423) | ★★★★ · 86 | The Sweetrot vendors woke from Pecharunt's spell craving tea. Terrible tea. One cup in particular. | Poltchageist Lv 72 (HOSPITALITY); +4 pts | Running gag 1 (Larch's kelp tea) | wired |
@@ -261,7 +261,7 @@
 | **The Noon Bell** `OS_OCTAVE_NOON_BELL` | 6 | `badges >= 4` | Sona of the Octave · the Temple of the Noon Sun, outside Duneholt, off the Sunbleach Flats (606) | ★ · 43 | Clay tablet: the old sun temple's light-shaft has filled with sand. Its keeper needs diggers. Its keeper says she knew you'd read this. | $1500, SUNSTONE; +3 pts | The Octave: Sona (4 of 8 in gym order) | wired |
 | **Kevin** `OS_KEVIN` | 6 | `badges >= 4` | the Dig Lab interns · the Dig Lab, Duneholt (209) | ★ · 42 | The interns revived a fossil they can't identify. They call it Kevin. Kevin is a rock. Kevin is in the staff photo. | Carbink "Kevin" Lv 28 (STURDY); +2 pts | 15_COMEDY Ossaria bit | wired |
 | **The Riddle Trader** `OS_RIDDLE_CARAVAN` | 6 | `badges >= 4` | a caravan trader · Copperdune caravanserai (610) | ★ · 40 | A caravan trader only barters in riddles. She doesn't know the answers either. She wants you to find them. | Trapinch Lv 27 (SHEERFORCE); +2 pts | 15_COMEDY Ossaria bit | wired |
-| **Tomb Freight** `OS_TOMB_FREIGHT` | 6 | `badges >= 4` | the freight-depot foreman · Copperdune (610) | ★★ · 43 | A locked railway car bound for Lumen is heavier than its manifest. Meridian says machine parts. The tomb-guild says grave goods. | $3500; +3 pts | Meridian vs Ossarian Electors | wired |
+| **Tomb Freight** `OS_TOMB_FREIGHT` | 6 | `badges >= 4` | the freight-depot foreman · Copperdune (610) | ★★ · 43 | A locked railway car bound for Lumen is heavier than its manifest. The Directorate says machine parts. The tomb-guild says grave goods. | $3500; +3 pts | Directorate vs Ossarian Electors | wired |
 | **The Mural Gallery's Missing Letter** `OS_UNOWN_MURALS` | 6 | `switch(116) // (switch(195) && badges >= 5)` | Curator-Elect Nasrin Vael · the Mural Gallery, Duneholt (207) | ★★ · 43 | One Unown is missing from the gallery's great inscription, and the sentence is wrong without it. | TM28; +3 pts | Lore: the seventeen Plates were LENT (PROPOSAL 1), and somebody took the word off the wall. The blank stone is the Pilgrim Pass's eighteenth shrine | wired |
 | **Something in the Sinkholes** `OS_SINKFIELD` | 7 | `badges >= 5` | a Sinkwells water-carrier · Sinkfield (628) | ★★ · 44 | Something flat and grinning is dragging water-carriers' Pokemon into the Sinkfield sinkholes. | Galarian Stunfisk Lv 31 (MIMICRY); +4 pts | Bleed zone; Imprinted variant | wired |
 | **Two Ghosts in the Sand** `CB_JUNO_KESTREL_2` | 7 | `badges >= 4 && var(102) < 10` | Juno · Duneholt Terrace (200) | ★★ · 46 | Share a brazier in Duneholt while Juno and Tessa talk about the people they don't talk about. | EXPCANDYL, JUNO+2; +2 pts |  | wired |
@@ -344,7 +344,7 @@
 | **The Bitter Mochi Seal** `PG_PECHARUNT` | 22 | `switch(160) && switch(270)` | Mother Gutter · the Moon Market (Underveil) (423) | ★ · 91 | A Sweetrot echo under the Moon Market. Wenlow's notes are the lead: his handwriting, all the way down the margin. | BLACKSLUDGE, EXPCANDYXL x2; +3 pts | S273 PG_T1_PECHARUNT; the Lightless Deep's boss, back for one more | wired |
 | **The Stonesleep Braille** `PG_REGIS` | 22 | `switch(160) && switch(270)` | Sahar · the Stonesleep monolith (788) | ★ · 90 | Sahar has read the whole monolith under Stonesleep. It isn't a warning. | ABILITYPATCH; +4 pts | S274 PG_T1_REGIS; six legends across Ossaria, Isenmar and Zenith | wired |
 | **The Three Mirror Lakes** `PG_LAKES` | 22 | `switch(160) && switch(270)` | Archseer Dask and Ilsa · the Speculum (Lucent) (346) | ★ · 90 | Three ripples on three lakes, with nothing under them. Dask and Ilsa heard them the same night. | ELEMENTALSEED x3, ILSA+1; +3 pts | S275 PG_T1_LAKES | wired |
-| **Project NULL, Unmasked** `PG_TYPENULL` | 22 | `switch(160) && switch(270)` | the sealed cradle · the Meridian Black Site (699) | ★ · 92 | The Black Site's cradle is still sealed, and still powered. Something in it has been waiting for somebody to come back. | ABILITYCAPSULE; +4 pts | S276 PG_T1_TYPENULL; Glass Horizon 3.1 | wired |
+| **Project NULL, Unmasked** `PG_TYPENULL` | 22 | `switch(160) && switch(270)` | the sealed cradle · the Directorate Black Site (699) | ★ · 92 | The Black Site's cradle is still sealed, and still powered. Something in it has been waiting for somebody to come back. | ABILITYCAPSULE; +4 pts | S276 PG_T1_TYPENULL; Glass Horizon 3.1 | wired |
 | **The Pit-Dojo Scrolls** `PG_KUBFU` | 22 | `switch(160) && switch(270)` | Kaito · the Iron Pit (Ironreach) (263) | ★ · 90 | Kaito: "Five rounds. No items. You're the Champion; you can afford to lose." | PPMAX; +3 pts | S277 PG_T1_KUBFU; Kubfu (gift) and both scroll towers | wired |
 | **Roamers, Guardians and Encores** `PG_ROAMERS` | 22 | `switch(160) && switch(270)` | the Wardens' pinned rumours · the Registry board (493) | ★ · 91 | Eighteen columns of rumours, one legend or mythical tied to each Warden's kingdom. Settle eight and Larch will call the column filled. | MASTERBALL; +4 pts | S278 PG_T1_ROAMERS; map events call pf_registry_roamer(:SPECIES); clears at 8 settled (Registry::ROAMERS_NEEDED) | wired |
 | **The Eleven Bleed Rifts** `PG_UBS` | 22 | `switch(279)` | Ysolde · Gravenmoor (380) | ★ · 92 | Ysolde: "The Glass is mending. Slowly. Things are getting through while it does." **Twist:** Giratina's wound (Ch15) is still open; ten kingdom-matched rifts, Poipole from the last. S280. | BEASTBALL x5, EXPCANDYXL x3; +4 pts |  | wired |
@@ -1990,9 +1990,9 @@ The last trial of the Quiet Way: walk the dusk-chapels from end to end without s
         - [end scene]
       - > (Kneel, point softly toward the warm hearth-lantern, and walk on.)
         - *The child follows your finger, smiles through the mist, and hurries toward the lamp. The first archway stays quiet.*
-    - **Thornguard Sentry** _(angry)_: Well, look who wandered out of Crownhaven's mess. Still carrying that cracked key for Meridian, outsider? Say something!
+    - **Thornguard Sentry** _(angry)_: Well, look who wandered out of Crownhaven's mess. Still carrying that cracked key for the Directorate, outsider? Say something!
     - **CHOICE:** Second Chapel — the Thornguard blocks half the flagstone path.
-      - > "I don't work for Meridian."
+      - > "I don't work for the Directorate."
         - [se]
         - **Abbess of the Cloister** _(neutral)_: Pride answers faster than breath. The cloister bell calls you back to the first stone.
         - [end scene]
@@ -2207,7 +2207,7 @@ Train with Warden Kaito and his veteran Sawk before sunset to learn why Sawk tie
 
 *Chapter 1 · Orchard Hand, Windfall Row (map 521) · rank 1 · 2 points · unlock `badges >= 8`*
 
-Calm a furious wild Mankey troop agitated by a Meridian Lattice hum along Hale's Bramble.
+Calm a furious wild Mankey troop agitated by a Directorate Lattice hum along Hale's Bramble.
 
 **Quest log steps:** `ask`: Share calm berries with the Mankey troop on Windfall Row.
 
@@ -2216,7 +2216,7 @@ Calm a furious wild Mankey troop agitated by a Meridian Lattice hum along Hale's
 **Scene `offer`** (event: `pf_quest_run(:PD_MANKEY_ORCHARD, :offer)`)
 
 - [script]
-- **Orchard Hand** _(panic)_: Duck! That's the third windfall peach slung past my ear! Meridian's roadside Lattice relay buzzed once at noon and set off the whole ridge!
+- **Orchard Hand** _(panic)_: Duck! That's the third windfall peach slung past my ear! The Directorate's roadside Lattice relay buzzed once at noon and set off the whole ridge!
 - **Orchard Hand** _(sad)_: You know what the Pokédex says — if one Mankey loses its temper, the whole troop catches fire until there's not a fence-post left standing. Even my Herdier crawled under the cider cart!
 - **Orchard Hand** _(neutral)_: I've got a hamper of sweet Pecha Berries right here, only my knees rattle every time the alpha rattles the rail. Lend a steady hand?
 - [quest accepted]
@@ -2229,11 +2229,11 @@ Calm a furious wild Mankey troop agitated by a Meridian Lattice hum along Hale's
     - [script]
     - **Orchard Hand** _(surprised)_: Well I'll be — the alpha froze mid-snarl! Sniffed your cuff, snatched a bruised Pecha with both paws, and sat right down on the fence-rail to chew!
     - **Orchard Hand** _(happy)_: Whole troop's climbing back into the boughs now. Guess it helps when somebody doesn't smell like panicked sweat or buzzing copper wire.
-  - > Whistle low to drown out the Meridian relay hum.
+  - > Whistle low to drown out the Directorate relay hum.
     - [se]
     - [script]
     - **Orchard Hand** _(surprised)_: Smart! The alpha's ears swiveled right away from the humming pylon and locked onto your tune — then it scooped two Pechas straight out of the hamper!
-    - **Orchard Hand** _(happy)_: Meridian promises warm orchards in winter, then lets their wires drive the wildlife half-mad. You've got real calm in you, traveler.
+    - **Orchard Hand** _(happy)_: The Directorate promises warm orchards in winter, then lets their wires drive the wildlife half-mad. You've got real calm in you, traveler.
   - > Let me check my pack first.
     - **Orchard Hand** _(panic)_: Don't take long — those cider barrels won't survive another volley!
     - [end scene]
@@ -2243,7 +2243,7 @@ Calm a furious wild Mankey troop agitated by a Meridian Lattice hum along Hale's
 
 **Scene `after`** (event: `pf_quest_run(:PD_MANKEY_ORCHARD, :after)`)
 
-- **Orchard Hand** _(happy)_: Fence is still standing and the rest of the troop's snoring in the sunny boughs. Best afternoon's peace we've had since Meridian strung that relay.
+- **Orchard Hand** _(happy)_: Fence is still standing and the rest of the troop's snoring in the sunny boughs. Best afternoon's peace we've had since the Directorate strung that relay.
 
 #### Two Seats on the Breakwater (`CB_JUNO_KESTREL_1`)
 
@@ -2343,7 +2343,7 @@ Help Warden Tamsin sort her grandmother's heirloom loom patterns without tearing
 - [script]
 - **Tamsin** _(sad)_: Hold still, Ribombee — stop dusting pollen onto the ink, you're making me sneeze! Sorry, \PN. My gran left forty heirloom loom patterns in this cedar chest, and the oldest reel's fraying.
 - **Tamsin** _(neutral)_: Look at the margins. Not one of them is signed by a single master weaver — every bolt lists the spinners, the dyers, even the kids who fetched mulberry leaves for the silk-moths.
-- **Tamsin** _(sad)_: Meridian's salesmen keep telling me one Lattice wire replaces twelve looms. Easy to say when you've never felt how heavy a village's memory weighs in your palms.
+- **Tamsin** _(sad)_: Directorate salesmen keep telling me one Lattice wire replaces twelve looms. Easy to say when you've never felt how heavy a village's memory weighs in your palms.
 - [quest accepted]
 - [continue: resolve]
 
@@ -2361,7 +2361,7 @@ Help Warden Tamsin sort her grandmother's heirloom loom patterns without tearing
   - > Let me wash my hands first and come right back.
     - **Tamsin** _(neutral)_: Good instinct — raw Briarwick silk remembers every drop of road-grease. I'll keep the chest lid propped.
     - [end scene]
-- **Tamsin** _(happy)_: All forty ledgers labeled and dry. Take this heirloom Silk Scarf, \PN — woven long before Meridian ever strung a copper wire into Elowen.
+- **Tamsin** _(happy)_: All forty ledgers labeled and dry. Take this heirloom Silk Scarf, \PN — woven long before the Directorate ever strung a copper wire into Elowen.
 - [quest complete]
 
 **Scene `after`** (event: `pf_quest_run(:CB_TAMSIN_1, :after)`)
@@ -2773,30 +2773,30 @@ Find Bryn's ferry lantern in the Saltmere sea-cave.
 
 *Chapter 1 · Potter Hesk, Windfall Row (map 521) · rank 1 · 1 points · unlock `badges >= 0`*
 
-Show the potter a Normal-type Pokémon.
+Show the potter a Lechonk.
 
-**Quest log steps:** `ask`: Show the potter a Normal-type Pokémon.
+**Quest log steps:** `ask`: Show the potter a Lechonk.
 
 **Reward:** $300, GREATBALL x3; +1 pts. **Touches:** .
 
 **Scene `offer`** (event: `pf_quest_run(:ER_C01_4, :offer)`)
 
-- **Potter Hesk** _(neutral)_: My clay pit's gone dry as chalk, and old Windfall potters swear a Normal-type Pokémon can nose out fresh red seam straight through turf.
-- **Potter Hesk** _(neutral)_: Got a Normal-type in your team willing to sniff round my yard?
+- **Potter Hesk** _(neutral)_: My clay pit's gone dry as chalk, and old Windfall potters swear a Lechonk can nose out fresh red seam straight through turf.
+- **Potter Hesk** _(neutral)_: Got a Lechonk in your team willing to sniff round my yard?
 - **CHOICE:** Help?
   - > I'll do it.
     - [quest accepted]
-    - **Potter Hesk** _(neutral)_: Splendid! Bring your Normal-type right back here whenever you've got one ready.
+    - **Potter Hesk** _(neutral)_: Splendid! Bring your Lechonk right back here whenever you've got one ready.
   - > Not now.
     - **Potter Hesk** _(neutral)_: No hurry—bad clay makes crooked jugs, so I'd rather wait.
 
 **Scene `turnin`** (event: `pf_quest_run(:ER_C01_4, :turnin)`)
 
-- [if `party_has_type(:NORMAL)`]
+- [if `party_has(:LECHONK)`]
   - **Potter Hesk** _(neutral)_: Look at it paw that turf—rich blue-red potter's clay two feet down! Take this for the finest nose on the Row!
   - [quest complete]
 - [else]
-  - **Potter Hesk** _(neutral)_: No Normal-type travelling with you yet? Bring one by and we'll test the subsoil!
+  - **Potter Hesk** _(neutral)_: No Lechonk travelling with you yet? Bring one by and we'll test the subsoil!
 
 **Scene `after`** (event: `pf_quest_run(:ER_C01_4, :after)`)
 
@@ -3047,7 +3047,7 @@ Show the ghost-hunter a Shuppet.
 
 #### Fresh from the Market (`ER_C01_12`)
 
-*Chapter 1 · Market Fishmonger, Saltmere - Promenade & Market (map 140) · rank 1 · 1 points · unlock `badges >= 0`*
+*Chapter 1 · Market Fishmonger, Saltmere (map 140) · rank 1 · 1 points · unlock `badges >= 0`*
 
 Take the fishmonger's order to the harbour cook.
 
@@ -3085,40 +3085,40 @@ Take the fishmonger's order to the harbour cook.
 
 #### Salt for the Ford (`ER_C02_1`)
 
-*Chapter 2 · Salt-Rake Morwen, The Grey Saltings (map 541) · rank 1 · 1 points · unlock `badges >= 1`*
+*Chapter 2 · Salt-Rake Mairi, The Grey Saltings (map 541) · rank 1 · 1 points · unlock `badges >= 1`*
 
-Take Morwen's salt sack to the dyers at the ford.
+Take Mairi's salt sack to the dyers at the ford.
 
-**Quest log steps:** `ask`: Take Morwen's salt sack to the dyers at the ford. · `report`: Tell Salt-Rake Morwen it was delivered.
+**Quest log steps:** `ask`: Take Mairi's salt sack to the dyers at the ford. · `report`: Tell Salt-Rake Mairi it was delivered.
 
 **Reward:** $450, GREATBALL x3; +1 pts. **Touches:** .
 
 **Scene `offer`** (event: `pf_quest_run(:ER_C02_1, :offer)`)
 
-- **Salt-Rake Morwen** _(neutral)_: The dyers down at Dyers' Ford need a sack of coarse grey salt to lock their indigo vats, and my lower back's threatening mutiny.
-- **Salt-Rake Morwen** _(neutral)_: Mind hauling this salt sack south to Dye-Master Halden at the Dyers' Ford?
+- **Salt-Rake Mairi** _(neutral)_: The dyers down at Dyers' Ford need a sack of coarse grey salt to lock their indigo vats, and my lower back's threatening mutiny.
+- **Salt-Rake Mairi** _(neutral)_: Mind hauling this salt sack south to Dye-Master Halden at the Dyers' Ford?
 - **CHOICE:** Help?
   - > I'll do it.
     - [quest accepted]
-    - **Salt-Rake Morwen** _(neutral)_: Cheers, traveller! Take it straight south to Dye-Master Halden at the Ford.
+    - **Salt-Rake Mairi** _(neutral)_: Cheers, traveller! Take it straight south to Dye-Master Halden at the Ford.
   - > Not now.
-    - **Salt-Rake Morwen** _(neutral)_: No worries—my lumbago and I will stare at the sack a while longer.
+    - **Salt-Rake Mairi** _(neutral)_: No worries—my lumbago and I will stare at the sack a while longer.
 
 **Scene `turnin`** (event: `pf_quest_run(:ER_C02_1, :turnin)`)
 
 - [if `quest_step(:SELF) == :report`]
-  - **Salt-Rake Morwen** _(neutral)_: Got it there dry as bone? They'll have the river running royal blue by dusk—here's your cut!
+  - **Salt-Rake Mairi** _(neutral)_: Got it there dry as bone? They'll have the river running royal blue by dusk—here's your cut!
   - [quest complete]
 - [else]
-  - **Salt-Rake Morwen** _(neutral)_: Still carrying that grey salt? Dye-Master Halden is waiting down at the Dyers' Ford.
+  - **Salt-Rake Mairi** _(neutral)_: Still carrying that grey salt? Dye-Master Halden is waiting down at the Dyers' Ford.
 
 **Scene `after`** (event: `pf_quest_run(:ER_C02_1, :after)`)
 
-- **Salt-Rake Morwen** _(neutral)_: Halden sent up a scarf dyed pure Saltings-blue. Almost too fine to wear out in the brine-mud.
+- **Salt-Rake Mairi** _(neutral)_: Halden sent up a scarf dyed pure Saltings-blue. Almost too fine to wear out in the brine-mud.
 
 **Scene `handoff`** (event: `pf_quest_run(:ER_C02_1, :handoff)`)
 
-- **Dye-Master Halden** _(neutral)_: Morwen's coarse salt! Now this indigo bath will hold fast for twenty winters—tell her the first scarf's hers!
+- **Dye-Master Halden** _(neutral)_: Mairi's coarse salt! Now this indigo bath will hold fast for twenty winters—tell her the first scarf's hers!
 - [quest step: report]
 
 #### The Lost Pickaxe (`ER_C02_2`)
@@ -5385,7 +5385,7 @@ Guide a stranded playful Wailmer pod back past the stalled Ebbmouth sluice.
 **Scene `offer`** (event: `pf_quest_run(:PD_WAILMER_TIDE, :offer)`)
 
 - [script]
-- **Harbour Pilot** _(panic)_: Oi — mind the splash! Meridian's shiny electric sluice-winch jammed solid the second the Ebb tide stuttered, and now a whole pod of Wailmer's boxed in behind the iron weir!
+- **Harbour Pilot** _(panic)_: Oi — mind the splash! The Directorate's shiny electric sluice-winch jammed solid the second the Ebb tide stuttered, and now a whole pod of Wailmer's boxed in behind the iron weir!
 - **Harbour Pilot** _(neutral)_: Pokédex says Wailmer bounce like giant striped beach balls when they're happy — right now they're bouncing off my stone pilings out of pure spite and soaking my dry socks.
 - **Harbour Pilot** _(neutral)_: Old manual crank still works if two pairs of shoulders lean on it at once. Help me haul the gate before the tide drops any lower?
 - [quest accepted]
@@ -5398,7 +5398,7 @@ Guide a stranded playful Wailmer pod back past the stalled Ebbmouth sluice.
     - [se]
     - [script]
     - **Harbour Pilot** _(happy)_: Heave — THERE she goes! Iron teeth caught clean and up comes the weir! Look at 'em roll belly-first straight over the sill like blue barrels!
-    - **Harbour Pilot** _(happy)_: Should've never traded iron cranks for Meridian's finicky motors in the first place!
+    - **Harbour Pilot** _(happy)_: Should've never traded iron cranks for Directorate finicky motors in the first place!
   - > Wave a warm harbour lantern to guide the lead Wailmer clear of the iron.
     - [se]
     - [script]
@@ -5430,7 +5430,7 @@ Investigate the Froslass Yuki-onna myth on Lake Rime — discovering a grieving 
 - [script]
 - **Anja** _(neutral)_: Easy, Mamoswine — plant your tusks into the squall so the wind doesn't peel our hides off. Look at those frosted boot-tracks on Lake Rime's ridge, \PN.
 - **Anja** _(sad)_: Old Isenmar stories call Froslass the Snow-Woman who freezes lost climbers into trophies. Only I checked every survivor she turned back last winter — every single one was two paces from a hidden ice-crevasse.
-- **Anja** _(sad)_: I let Meridian's heating Lattices crack this lake's bones to keep Rimeholt's cribs warm, and it took a grieving ghost in a whiteout to mark the rotten ice I wouldn't admit was there. Help me light a proper hearth-lantern on the cairn?
+- **Anja** _(sad)_: I let the Directorate's heating Lattices crack this lake's bones to keep Rimeholt's cribs warm, and it took a grieving ghost in a whiteout to mark the rotten ice I wouldn't admit was there. Help me light a proper hearth-lantern on the cairn?
 - [quest accepted]
 - [continue: resolve]
 
@@ -5892,7 +5892,7 @@ CALL FOR PROPOSALS #0001: DISPOSAL OF UNCLAIMED LIVESTOCK, CRATE 7-B. BOUNTY: $5
 
 **Quest log steps:** `ask`: Read Crate 7-B's paperwork at the customs kiosk. · `stamps`: Form 7-C (adoption) needs three stamps: Tidewatch Station, the Dockmaster, and the customs duty officer. · `warm`: The Charcadet in Crate 7-B is freezing. Take it up to the lighthouse lamp. Hesper keeps it there until you hold two badges.
 
-**Reward:** disposed: $500, MERIDIAN+1; adopted: POTION x2; +2 pts. **Touches:** Meridian standing (+1 if you sign the disposal form); the Charcadet is collected after Badge 2.
+**Reward:** disposed: $500, MERIDIAN+1; adopted: POTION x2; +2 pts. **Touches:** Directorate standing (+1 if you sign the disposal form); the Charcadet is collected after Badge 2.
 
 **Scene `offer`** (event: `pf_quest_run(:ZE_FORM_7B, :offer)`)
 
@@ -5905,7 +5905,7 @@ CALL FOR PROPOSALS #0001: DISPOSAL OF UNCLAIMED LIVESTOCK, CRATE 7-B. BOUNTY: $5
 - **CHOICE:** Form 7-B?
   - > Sign it.
     - **P-3NNY** _(happy)_: FORM 7-B ACCEPTED. THANK YOU FOR YOUR EFFICIENCY.
-    - *A Meridian tech wheels the crate away. As it passes, she murmurs: "I'll make sure it's somewhere warm. Somewhere."*
+    - *A Directorate tech wheels the crate away. As it passes, she murmurs: "I'll make sure it's somewhere warm. Somewhere."*
     - [quest accepted]
     - [quest complete: disposed]
   - > Are there other forms?
@@ -6000,7 +6000,7 @@ CALL FOR PROPOSALS #0003: ACOUSTIC SURVEY OF THE EBBMOUTH TIDAL LATTICE DURING '
 
 **Quest log steps:** `ask`: Record the Lattice's hum at the three mill-wheels on the Ebb (the upper wheel, the Guild wheel, the Mill Quay wheel). · `choose`: You have three recordings. Decide who gets the data.
 
-**Reward:** $300; meridian: $1500, MERIDIAN+1; guild: MARISOL+1; larch: EXPCANDYS x2; +3 pts. **Touches:** Meridian standing or Marisol bond, depending on who gets the recordings (foreshadows Larch's tide data in Ch4).
+**Reward:** $300; meridian: $1500, MERIDIAN+1; guild: MARISOL+1; larch: EXPCANDYS x2; +3 pts. **Touches:** Directorate standing or Marisol bond, depending on who gets the recordings (foreshadows Larch's tide data in Ch4).
 
 **Scene `offer`** (event: `pf_quest_run(:ZE_LATTICE_HUM, :offer)`)
 
@@ -6044,7 +6044,7 @@ CALL FOR PROPOSALS #0003: ACOUSTIC SURVEY OF THE EBBMOUTH TIDAL LATTICE DURING '
 - **P-3NNY** _(neutral)_: PLEASE SELECT A RECIPIENT. ALL RECIPIENTS ARE EQUALLY VALUED.
 - **P-3NNY** _(neutral)_: (MERIDIAN IS MORE EQUALLY VALUED.)
 - **CHOICE:** Who gets the recordings?
-  - > Meridian, through the kiosk.
+  - > The Directorate, through the kiosk.
     - **P-3NNY** _(happy)_: TRANSMITTED. A BONUS HAS BEEN APPLIED. NOBODY WILL LISTEN TO THEM, PROBABLY.
     - [quest complete: meridian]
   - > The Ebb Guild.
@@ -6064,13 +6064,13 @@ CALL FOR PROPOSALS #0031: NOISE COMPLIANCE, LOWLIGHT BLOCK 9. A STREET DRUMMER'S
 
 **Quest log steps:** `ask`: Find the drummer on the Lowlight steps. · `junctions`: Cadence's Jolteon syncs to her drumming, and the Lattice syncs to it. Shift the three Lattice junction boxes on Block 9 off her beat. · `duel`: The block stayed lit. Cadence wants to play it out properly.
 
-**Reward:** $800, CELLBATTERY x2; unknown: RES+1; fault: $800, MERIDIAN+1; +3 pts. **Touches:** The Octave: Cadence (3 of 8 in gym order); Meridian standing if you file it as a Lattice fault.
+**Reward:** $800, CELLBATTERY x2; unknown: RES+1; fault: $800, MERIDIAN+1; +3 pts. **Touches:** The Octave: Cadence (3 of 8 in gym order); Directorate standing if you file it as a Lattice fault.
 
 **Scene `offer`** (event: `pf_quest_run(:ZE_OCTAVE_OFF_BEAT, :offer)`)
 
 - [stage] The Lowlight steps after dark. A woman in a cut-down Choir robe drums on a stack of paint tins, fast, in fours. A Jolteon bristles beside her in time. Every fourth beat, the streetlamps on the block flicker.
-- **Cadence** _(deadpan)_: If you're from Meridian, I've got a permit. If you're not, I haven't got a permit.
-- **Cadence** _(neutral)_: Cadence. Octave. Yes, that Octave. The Choir pays in hymns. Meridian pays in money. I tune their Lattice junctions on nights. Guess which one buys noodles.
+- **Cadence** _(deadpan)_: If you're from the Directorate, I've got a permit. If you're not, I haven't got a permit.
+- **Cadence** _(neutral)_: Cadence. Octave. Yes, that Octave. The Choir pays in hymns. The Directorate pays in money. I tune their Lattice junctions on nights. Guess which one buys noodles.
 - **Cadence** _(sad)_: Snare picks up my beat and the Lattice picks up Snare. One-two-three-four, blackout. They've posted a bounty on 'the source'. The source is me.
 - **CHOICE:** Help Cadence?
   - > How do we fix it?
@@ -6251,7 +6251,7 @@ A Lumen vending machine has gained sentience from the free current and only sell
 
 #### Customer Support (`ZE_CUSTOMER_SUPPORT`)
 
-*Chapter 5 · Helpdesk Rotom, Meridian Spire lobby, Lumen City (map 185) · rank 1 · 3 points · unlock `badges >= 12`*
+*Chapter 5 · Helpdesk Rotom, Lumen Spire lobby, Lumen City (map 185) · rank 1 · 3 points · unlock `badges >= 12`*
 
 Walk a form through the Spire's three lobby desks. The form is to cancel the form.
 
@@ -6379,7 +6379,7 @@ Five display appliances have walked off the shop floor. They were not supposed t
 - **Lumen Arcade Manager** _(sad)_: Five display appliances walked off the showroom before opening bell. A fan, a mower, a frost-fridge, a washer and an oven.
 - **Arcade Clerk** _(shocked)_: Sir, the mower just shaved a smiley face into the Home Goods carpet. Please tell me that's abstract art.
 - **Shopper** _(panic)_: Hey! My soda just winked at me!
-- **Lumen Arcade Manager** _(panic)_: Meridian's warranty doesn't cover possessed kitchenware. Help me corner them before Corporate visits!
+- **Lumen Arcade Manager** _(panic)_: Directorate warranty doesn't cover possessed kitchenware. Help me corner them before Corporate visits!
 - [quest accepted]
 - [continue: resolve]
 
@@ -6422,7 +6422,7 @@ Deliver a sealed key-ring to an airship before the embargo inspectors board. The
 
 **Quest log steps:** `ask`: Carry the key-ring up the Mast Glacier to the airship Wren's Folly. · `inspect`: The inspectors are boarding. Decide what to show them.
 
-**Reward:** +4 pts. **Touches:** Meridian standing vs the smugglers.
+**Reward:** +4 pts. **Touches:** Directorate standing vs the smugglers.
 
 **Scene `offer`** (event: `pf_quest_run(:ZE_COURIER, :offer)`)
 
@@ -6436,19 +6436,19 @@ Deliver a sealed key-ring to an airship before the embargo inspectors board. The
 - [quest step: inspect]
 - [stage] Halfway up the frosted mooring ramp, the brass key-ring floats off your palm and blinks two silver eyes: a Klefki clutching the ignition keys.
 - [script]
-- **Meridian Inspector** _(angry)_: Hold it, traveller! Hand over that vessel's ignition keys under Meridian Harbour Code.
-- **CHOICE:** **Meridian Inspector**: The keys. Now. The jingling ones you're pretending not to hear.
+- **Directorate Inspector** _(angry)_: Hold it, traveller! Hand over that vessel's ignition keys under Directorate Harbour Code.
+- **CHOICE:** **Directorate Inspector**: The keys. Now. The jingling ones you're pretending not to hear.
   - > Pocket the Klefki: "Never saw any keys, Officer." (+Klefki)
     - [se]
     - **Anchor-Smithy Pilot** _(happy)_: Spare key's in my boot! Keep the little lockpick, kid. It likes you better anyway!
     - [stage] Up on the gangway the pilot cuts the mooring lines, and Wren's Folly lifts into the gale right over the inspector's hat.
     - [script]
-    - **Meridian Inspector** _(shocked)_: ...Which vessel was that?
+    - **Directorate Inspector** _(shocked)_: ...Which vessel was that?
     - [receive Klefki Lv 50 (PRANKSTER)]
     - [effects: HOLLOW+1]
     - [quest complete]
-  - > Hand the key-ring to the inspector. (Meridian+1, $5000)
-    - **Meridian Inspector** _(happy)_: Sensible citizen. Meridian appreciates orderly airspace. Take $5,000 for your trouble.
+  - > Hand the key-ring to the inspector. (Directorate+1, $5000)
+    - **Directorate Inspector** _(happy)_: Sensible citizen. The Directorate appreciates orderly airspace. Take $5,000 for your trouble.
     - [receive $5000]
     - [effects: MERIDIAN+1]
     - **Anchor-Smithy Pilot** _(sad)_: Well... Wren's Folly stays iced in for the winter. Fair's fair. You never promised to break an embargo.
@@ -6468,7 +6468,7 @@ The Exchange's highest prize: enter a machine of your own design in the Cogswort
 
 **Quest log steps:** `ask`: Register for the Invention Bout at the Strade Works. · `bout`: Three rounds on the Factory field, each round a different handicap.
 
-**Reward:** ABILITYPATCH; +5 pts. **Touches:** Magnus / Meridian politics (MAGNUS_KEPT_FAITH flavour).
+**Reward:** ABILITYPATCH; +5 pts. **Touches:** Magnus / Directorate politics (MAGNUS_KEPT_FAITH flavour).
 
 **Scene `offer`** (event: `pf_quest_run(:ZE_LAUREATE, :offer)`)
 
@@ -6490,16 +6490,16 @@ The Exchange's highest prize: enter a machine of your own design in the Cogswort
         - [trainer battle] SCIENTIST Emeric (v0) on `:FACTORY`
           - on won:
             - [heal]
-            - **Registrar Odalys Venn** _(shocked)_: Final Round — Meridian's champion entrant! Watch out — the surge is blowing the floor to Scrapyard!
+            - **Registrar Odalys Venn** _(shocked)_: Final Round — the Directorate's champion entrant! Watch out — the surge is blowing the floor to Scrapyard!
             - [trainer battle] MERIDIAN_DIRECTORATE Grane (v59) on `:FACTORY`
               - on won:
-                - **Registrar Odalys Venn** _(sad)_: ...I owe you an honest admission. Every year for twelve years, that bracket was quietly weighted for Meridian's corporate teams.
+                - **Registrar Odalys Venn** _(sad)_: ...I owe you an honest admission. Every year for twelve years, that bracket was quietly weighted for the Directorate's corporate teams.
                 - **Registrar Odalys Venn** _(happy)_: And you tore straight through it anyway. Take the Ability Patch — you're Zenith's true Laureate.
                 - [if `flag(:MAGNUS_KEPT_FAITH)`]
                   - **Registrar Odalys Venn** _(happy)_: Even Chief Engineer Magnus sent a note down from the balcony: 'Good. Build it honest next time.'
                 - [quest complete]
               - on lost:
-                - **Registrar Odalys Venn** _(sad)_: Meridian's final floor entrant took that round! Re-tune your squad and challenge the Bout again.
+                - **Registrar Odalys Venn** _(sad)_: The Directorate's final floor entrant took that round! Re-tune your squad and challenge the Bout again.
           - on lost:
             - **Registrar Odalys Venn** _(sad)_: Round Two stalled out! Tune up and step back on the floor whenever you're ready.
       - on lost:
@@ -6509,7 +6509,7 @@ The Exchange's highest prize: enter a machine of your own design in the Cogswort
 
 **Scene `after`** (event: `pf_quest_run(:ZE_LAUREATE, :after)`)
 
-- **Registrar Odalys Venn** _(happy)_: Your name is engraved right on the brass Laureate plaque — and Meridian hasn't touched the bracket rules since.
+- **Registrar Odalys Venn** _(happy)_: Your name is engraved right on the brass Laureate plaque — and the Directorate hasn't touched the bracket rules since.
 
 #### Tape & Lens (`CB_ROOK_TAMSIN_1`)
 
@@ -6537,7 +6537,7 @@ Help Tamsin mend Rook's torn holo-jacket hem before the Lumen Gala while she roa
   - > Hold the emerald silk bobbin steady for Tamsin's needle.
     - [se]
     - [script]
-    - **Tamsin** _(happy)_: Nice and taut — Galvantula caught the last stray spark right off the seam! Look at that stitch line: cleaner than anything off a Meridian press.
+    - **Tamsin** _(happy)_: Nice and taut — Galvantula caught the last stray spark right off the seam! Look at that stitch line: cleaner than anything off a Directorate press.
     - **Rook** _(blush)_: ...Wait. Emerald actually looks weirdly good against the black cuff. Don't look at me like that, Loom, I'm complimenting your craft!
   - > Cup a hand over Rook's Rotom lens before it uploads the rip.
     - [script]
@@ -6546,7 +6546,7 @@ Help Tamsin mend Rook's torn holo-jacket hem before the Lumen Gala while she roa
   - > I'll step out of frame for a second.
     - **Rook** _(panic)_: Don't walk away while she's holding a steel needle near my ribs!
     - [end scene]
-- **Rook** _(happy)_: Okay, okay — Elowen needlework officially destroys Meridian vinyl. Take this Magnet, \PN, and if anyone at the Gala asks about the green thread, tell them it's limited-edition!
+- **Rook** _(happy)_: Okay, okay — Elowen needlework officially destroys Directorate vinyl. Take this Magnet, \PN, and if anyone at the Gala asks about the green thread, tell them it's limited-edition!
 - **Tamsin** _(happy)_: Unbelievable. Still — keep the spare pin in your pocket, Rook. Just in case.
 - [quest complete]
 
@@ -6613,7 +6613,7 @@ Sit with Rook and Tamsin as Rook powers down his billboards and hands Tamsin his
 - **Rook** _(sad)_: Every billboard in Lumen went black, and for the first time in five years I can actually see the stars over the Spire. Turns out they were up there the whole time I was yelling into a lens.
 - [script]
 - **Tamsin** _(neutral)_: Look at his Rotom — shutter dark, zero overlay, curled right against my moth-wing shawl like it's finally allowed to sleep. Rook pulled the main breaker on his sponsor towers himself.
-- **Rook** _(sad)_: I gave her my backup Rotom relay so Briarwick never loses storm-warning when Meridian's grid coughs. Didn't deserve the spotlight, \PN. Definitely didn't deserve Lowlight.
+- **Rook** _(sad)_: I gave her my backup Rotom relay so Briarwick never loses storm-warning when the Directorate's grid coughs. Didn't deserve the spotlight, \PN. Definitely didn't deserve Lowlight.
 - [quest accepted]
 - [continue: resolve]
 
@@ -6650,7 +6650,7 @@ Restore emergency warmth to Lowlight's darkened tenement blocks using voluntary 
 **Scene `offer`** (event: `pf_quest_run(:SQ_GRID_AMPHAROS, :offer)`)
 
 - [script]
-- **Lowlight Warden** _(sad)_: Meridian's repair crews lit up the Spire terraces first and left Lowlight's tenements pitch-black. Funny how quick they forget whose meters paid for the winter Lattice.
+- **Lowlight Warden** _(sad)_: Directorate repair crews lit up the Spire terraces first and left Lowlight's tenements pitch-black. Funny how quick they forget whose meters paid for the winter Lattice.
 - **Lowlight Warden** _(neutral)_: So local trainers brought their Ampharos instead. Pokédex says an Ampharos tail-beacon can be spotted clear from space — right now we just need three landings safe for grandmothers carrying soup pots.
 - [script]
 - **Lowlight Warden** _(neutral)_: Half the kids' Mareep are already huddled along the lower banister to warm cold fingers. Help me walk the volunteer Ampharos up the dark stairs?
@@ -6674,7 +6674,7 @@ Restore emergency warmth to Lowlight's darkened tenement blocks using voluntary 
   - > Give me a minute to check my team.
     - **Lowlight Warden** _(neutral)_: No hurry — we've got oil stubs burning on the porch till you're ready.
     - [end scene]
-- **Lowlight Warden** _(happy)_: Warm light from cellar to roof, and nobody owes Meridian a single credit for it. Take this Light Clay with all of Lowlight's thanks, \PN.
+- **Lowlight Warden** _(happy)_: Warm light from cellar to roof, and nobody owes the Directorate a single credit for it. Take this Light Clay with all of Lowlight's thanks, \PN.
 - [quest complete]
 
 **Scene `after`** (event: `pf_quest_run(:SQ_GRID_AMPHAROS, :after)`)
@@ -7324,7 +7324,7 @@ Ossarian bone-char filters clean Nadir's poison. Someone is skimming the filter 
 
 **Quest log steps:** `ask`: Follow the filter carts from the char-pits to the sump-folk. · `choose`: You know who's skimming. Who gets to know?
 
-**Reward:** $3000; +3 pts. **Touches:** Hollow vs Meridian standing.
+**Reward:** $3000; +3 pts. **Touches:** Hollow vs Directorate standing.
 
 **Scene `offer`** (event: `pf_quest_run(:NA_CLEAN_WATER, :offer)`)
 
@@ -7339,7 +7339,7 @@ Ossarian bone-char filters clean Nadir's poison. Someone is skimming the filter 
 - [quest step: choose]
 - [stage] Behind the rusted lock-wheel at Lock Four, an elderly sump woman packs bone-char into cracked clay water-jugs.
 - **Sump-Folk Grandmother** _(angry)_: Go on, shout for the brass coats. See if they care that Lock Four hasn't seen a clean cart since winter.
-- **Sump-Folk Grandmother** _(sad)_: Meridian routed our water quota uphill to the Spire gardens. My grandkids drink what comes off the brick.
+- **Sump-Folk Grandmother** _(sad)_: The Directorate routed our water quota uphill to the Spire gardens. My grandkids drink what comes off the brick.
 - **CHOICE:** **Sump-Folk Grandmother**: So. Who are you going to tell?
   - > Reset the sluice locks so the carts reach Lock Four legally. (Harmony+2)
     - [se]
@@ -7348,14 +7348,14 @@ Ossarian bone-char filters clean Nadir's poison. Someone is skimming the filter 
     - [effects: RES+2]
     - **Charwell Char-Burner** _(happy)_: Didn't tell a soul, and the ledger still balances. Smartest fix this sump's seen all year. Here's your $3,000.
     - [quest complete]
-  - > Report the skimming to Meridian's bridge auditors. (Meridian+1)
+  - > Report the skimming to the Directorate's bridge auditors. (Directorate+1)
     - [effects: MERIDIAN+1]
     - **Directorate Clerk** _(neutral)_: Skimming logged and reclaimed. Standard compliance stipend issued.
     - **Charwell Char-Burner** _(neutral)_: Auditors sealed the carts and fined the alley. Clean manifests, anyway. Take your pay.
     - [quest complete]
   - > Pass the cart timings to Maren's people.
     - [effects: HOLLOW+1]
-    - **Hollow Runner** _(neutral)_: We'll guard Lock Four's barrels by night. Meridian doesn't get to meter clean water.
+    - **Hollow Runner** _(neutral)_: We'll guard Lock Four's barrels by night. The Directorate doesn't get to meter clean water.
     - **Charwell Char-Burner** _(neutral)_: Funny. The skimming stopped overnight, and the outer alleys aren't sick anymore. Take your fee, no questions asked.
     - [quest complete]
   - > Let me think about it.
@@ -7472,13 +7472,13 @@ The cable-lift workers have stopped every lift between Zenith and Nadir. The Dir
 
 **Quest log steps:** `ask`: Talk to both sides of the Midstair lift strike. · `choose`: Carry the union's demands up, or the Directorate's orders down.
 
-**Reward:** $6000; +4 pts. **Touches:** Meridian vs Hollow standing; Mandate state.
+**Reward:** $6000; +4 pts. **Touches:** Directorate vs Hollow standing; Mandate state.
 
 **Scene `offer`** (event: `pf_quest_run(:NA_LIFT_STRIKE, :offer)`)
 
 - **Lift-Workers Steward** _(angry)_: Three lifts snapped cables last month, and Zenith docked our hazard pay for 'maintenance delays'.
 - **Lift-Workers Steward** _(angry)_: Every cage between Zenith and Nadir stays braked until they bolt steel safety brakes on the shafts!
-- **Directorate Officer** _(angry)_: Step off the counterweight, kid. Meridian freight moves by sunrise, union or no union.
+- **Directorate Officer** _(angry)_: Step off the counterweight, kid. Directorate freight moves by sunrise, union or no union.
 - **Lift-Workers Steward** _(neutral)_: Directorate's marching down Cage Four right now. Pick which side of the shaft you're standing on.
 - [quest accepted]
 - [continue: resolve]
@@ -7490,7 +7490,7 @@ The cable-lift workers have stopped every lift between Zenith and Nadir. The Dir
   - > Stand with the union and drive off the Directorate strikebreakers! (Battle)
     - [trainer battle] MERIDIAN_DIRECTORATE Grane (v59) on `:FACTORY`
       - on won:
-        - **Directorate Officer** _(shocked)_: Tch... stand down, squad. Tell Meridian Logistics to ship the brake assemblies by noon.
+        - **Directorate Officer** _(shocked)_: Tch... stand down, squad. Tell Directorate Logistics to ship the brake assemblies by noon.
         - [effects: HOLLOW+1]
         - **Lift-Workers Steward** _(happy)_: Heard that clang all the way from the Sump! Safety brakes go on first, THEN the lifts roll. The crews pooled $6,000 for you.
         - [quest complete]
@@ -7503,7 +7503,7 @@ The cable-lift workers have stopped every lift between Zenith and Nadir. The Dir
     - **Lift-Workers Steward** _(happy)_: No bruises and new steel on the shafts. Take our pooled $6,000, mediator.
     - [effects: RES+2]
     - [quest complete]
-  - > Deliver the Directorate's emergency-reopen order down the shaft. (Meridian+1)
+  - > Deliver the Directorate's emergency-reopen order down the shaft. (Directorate+1)
     - [effects: MERIDIAN+1]
     - **Directorate Officer** _(neutral)_: Orderly. The lifts roll at dawn.
     - **Lift-Workers Steward** _(sad)_: Figures. Take your courier fee and go.
@@ -9439,15 +9439,15 @@ A caravan trader only barters in riddles. She doesn't know the answers either. S
 
 *Chapter 6 · the freight-depot foreman, Copperdune (map 610) · rank 2 · 3 points · unlock `badges >= 4`*
 
-A locked railway car bound for Lumen is heavier than its manifest. Meridian says machine parts. The tomb-guild says grave goods.
+A locked railway car bound for Lumen is heavier than its manifest. The Directorate says machine parts. The tomb-guild says grave goods.
 
 **Quest log steps:** `ask`: Find out what's really in car nine. · `choose`: Return it to the tombs, let it go to Lumen, or sell the information.
 
-**Reward:** $3500; +3 pts. **Touches:** Meridian vs Ossarian Electors.
+**Reward:** $3500; +3 pts. **Touches:** Directorate vs Ossarian Electors.
 
 **Scene `offer`** (event: `pf_quest_run(:OS_TOMB_FREIGHT, :offer)`)
 
-- **Copperdune Freight Foreman** _(sad)_: Car Nine on the Lumen night-freight sits three tons heavier than its 'machine parts' manifest. The Ossarian tomb-guild swears Meridian's smuggling grave goods.
+- **Copperdune Freight Foreman** _(sad)_: Car Nine on the Lumen night-freight sits three tons heavier than its 'machine parts' manifest. The Ossarian tomb-guild swears the Directorate's smuggling grave goods.
 - **Copperdune Freight Foreman** _(neutral)_: Slip past the yard lanterns after dusk, check the crate inside Car Nine, and tell me how we clear this siding.
 - [quest accepted]
 - [continue: resolve]
@@ -9462,13 +9462,13 @@ A locked railway car bound for Lumen is heavier than its manifest. Meridian says
     - [effects: RES+1]
     - **Copperdune Freight Foreman** _(happy)_: Tomb-guild escorted it back before dawn with full ceremony. Quiet work, fair pay — here's $3,500.
     - [quest complete]
-  - > Seal the bolt back and let the night-freight roll straight into Lumen. (Meridian+1)
+  - > Seal the bolt back and let the night-freight roll straight into Lumen. (Directorate+1)
     - [effects: MERIDIAN+1]
-    - **Copperdune Freight Foreman** _(neutral)_: Manifest stays clean, Meridian pays our yard bonus. Here's your cut, $3,500.
+    - **Copperdune Freight Foreman** _(neutral)_: Manifest stays clean, the Directorate pays our yard bonus. Here's your cut, $3,500.
     - [quest complete]
   - > Copy the Unown inscription and leak the smuggling manifest to the Underveil printers.
     - [effects: HOLLOW+1]
-    - **Copperdune Freight Foreman** _(shocked)_: By morning half of Duneholt was reading that manifest! Yard's loud, but Meridian backed off — here's your $3,500.
+    - **Copperdune Freight Foreman** _(shocked)_: By morning half of Duneholt was reading that manifest! Yard's loud, but the Directorate backed off — here's your $3,500.
     - [quest complete]
   - > Step out of the siding for now.
     - **Copperdune Freight Foreman** _(neutral)_: Night-freight holds on Track Nine till you decide.
@@ -11849,7 +11849,7 @@ An unsigned petition, sealed with all eighteen kingdom seals: Treasurer Stoke ke
 **Scene `resolve`** (event: `pf_quest_run(:CR_HOLLIS_LEDGER, :resolve)`)
 
 - [quest step: choose]
-- *While the palace string quartet plays loud in the ballroom, you slip behind the blue velvet tapestry and pull a bound black account book from Stoke's hidden wall-safe — listing decades of kickbacks, rigged grain levies, and silent Meridian payoffs.*
+- *While the palace string quartet plays loud in the ballroom, you slip behind the blue velvet tapestry and pull a bound black account book from Stoke's hidden wall-safe — listing decades of kickbacks, rigged grain levies, and silent Directorate payoffs.*
 - **CHOICE:** You hold Treasurer Stoke's second ledger. Who gets it?
   - > Hand it straight to the Accord Council and Clerk-Superior Fenwright! (Accord+2, Harmony+1)
     - [effects: ACCORD+2 RES+1]
@@ -11859,9 +11859,9 @@ An unsigned petition, sealed with all eighteen kingdom seals: Treasurer Stoke ke
     - [effects: HOLLOW+2]
     - **Clerk-Superior Fenwright** _(shocked)_: Every baker and docker in Crownhaven is reading Stoke's figures over breakfast! Bold — very bold! Here is your $12,000 stipend.
     - [quest complete]
-  - > Turn it quietly over to Meridian's compliance desk as leverage. (Meridian+2)
+  - > Turn it quietly over to the Directorate's compliance desk as leverage. (Directorate+2)
     - [effects: MERIDIAN+2]
-    - **Clerk-Superior Fenwright** _(sad)_: Meridian will bury the pages that name them — though Stoke is still finished. Here's your $12,000 fee.
+    - **Clerk-Superior Fenwright** _(sad)_: The Directorate will bury the pages that name them — though Stoke is still finished. Here's your $12,000 fee.
     - [quest complete]
   - > Hide the ledger in your bag for a moment.
     - **Clerk-Superior Fenwright** _(sad)_: Don't sit on it long — Stoke checks that wall-safe every midnight.
@@ -12363,7 +12363,7 @@ Three ripples on three lakes, with nothing under them. Dask and Ilsa heard them 
 
 #### Project NULL, Unmasked (`PG_TYPENULL`)
 
-*Chapter 22 · the sealed cradle, the Meridian Black Site (map 699) · rank 1 · 4 points · unlock `switch(160) && switch(270)`*
+*Chapter 22 · the sealed cradle, the Directorate Black Site (map 699) · rank 1 · 4 points · unlock `switch(160) && switch(270)`*
 
 The Black Site's cradle is still sealed, and still powered. Something in it has been waiting for somebody to come back.
 
@@ -12700,7 +12700,7 @@ Where the Bleed made echoes of the past and the future.
     - [script]
 - [if `event_mon(:PG_IRONLEAVES) != :caught && event_mon(:PG_IRONLEAVES) != :joined && event_mon(:PG_IRONLEAVES) != :won`]
   - [se]
-  - **Larch** _(surprised)_: And answering from the far future — clean plasma blades humming without a trace of Meridian's ugly static! Steady now — Iron Leaves!
+  - **Larch** _(surprised)_: And answering from the far future — clean plasma blades humming without a trace of Directorate static! Steady now — Iron Leaves!
   - [script]
 - [battle] Ironleaves Lv 94
   - on caught:

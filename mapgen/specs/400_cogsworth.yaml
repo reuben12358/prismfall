@@ -257,7 +257,7 @@ events:
     - {script: "if $game_switches[146]\n  pbMessage(_INTL(\"GIANT PLAZA SCREEN — WHITE SUNBURST ON BLACK: OPERATION CLEAR AIR.\"))\n  pbMessage(_INTL(\"Voss (screen):\
         \ Tonight the Directorate restores order to the Underveil and the Mirefen. Topside, go home. Sleep.\"))\nelsif (defined?(Prismfall::Choices) && Prismfall::Choices.is?(:ch16_rook,\
         \ :leak_now) rescue false)\n  pbMessage(_INTL(\"GIANT PLAZA SCREEN: Between Unity Rally clips, grainy grey Spire security footage flickers — Sable swiping\
-        \ a Meridian keycard at the Plate Vault!\"))\nelse\n  pbMessage(_INTL(\"GIANT PLAZA SCREEN — Voss (screen): Order. Light. Unity. Strade Works is building\
+        \ a Directorate keycard at the Plate Vault!\"))\nelse\n  pbMessage(_INTL(\"GIANT PLAZA SCREEN — Voss (screen): Order. Light. Unity. Strade Works is building\
         \ the machine that ends the Bleed forever.\"))\n  pbMessage(_INTL(\"Voss (screen): Every rivet you set this shift is a child who never turns to glass.\"))\n\
         end"}
 - type: event
@@ -457,7 +457,7 @@ events:
   - graphic: {sprite: trainer_ENGINEER, dir: down}
     trigger: action
     move: fixed
-    commands: ['Clockwork Tinker: Hear the quarter-chime? Magnus designed every escapement in Cogsworth himself before Meridian contracted Strade Works.']
+    commands: ['Clockwork Tinker: Hear the quarter-chime? Magnus designed every escapement in Cogsworth himself before the Directorate contracted Strade Works.']
 - type: event
   name: Strade Works Sentry
   at: [65, 34]
@@ -1160,7 +1160,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if Prismfall.ruin_gauntlet_done?(:RG3_CROSSFIRE)\n  pbMessage(_INTL(\"Meridian drones and Sump Barons burn through Cogsworth and Underveil alike.\
+    - {script: "if Prismfall.ruin_gauntlet_done?(:RG3_CROSSFIRE)\n  pbMessage(_INTL(\"Directorate drones and Sump Barons burn through Cogsworth and Underveil alike.\
         \ Ahead lies Drowned Aurelia.\"))\nelse\n  pf_ruin_gauntlet(:RG3_CROSSFIRE)\nend"}
   type: event
   at: [44, 37]
@@ -2203,14 +2203,19 @@ events:
   - commands:
     - 'Cogsworth Restorer: Rebuilt this Dracozolt in Cogsworth from two mismatched fossil crates. By all science it shouldn''t walk—yet it''s thrilled to be here!'
     - 'Cogsworth Restorer: It needs a Trainer with an open mind and zero interest in committee hearings. Take it?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C15_GIFT_1)
-          then:
-          - 'Cogsworth Restorer: Don''t overthink the anatomy—it certainly doesn''t, and it hits like a steam-hammer.'
-          - selfswitch: [A, true]
-      - ['Cogsworth Restorer: Fair enough. Just don''t mention the mismatch to the Zenith Academy.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C15_GIFT_1)
+      then: []
+      else: ['Cogsworth Restorer: It took a knock out there. One Full Heal for it and it''s yours.']
+    - if: pf_event_ready(:EW_C15_GIFT_1)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C15_GIFT_1)
+            then:
+            - 'Cogsworth Restorer: Don''t overthink the anatomy—it certainly doesn''t, and it hits like a steam-hammer.'
+            - selfswitch: [A, true]
+        - ['Cogsworth Restorer: Fair enough. Just don''t mention the mismatch to the Zenith Academy.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_SCIENTIST, dir: down}
@@ -2232,14 +2237,19 @@ events:
   - commands:
     - 'Cogsworth Electrician: This Elekid keeps latching onto Cogsworth''s main flywheel busbars and browning out three blocks every time it gets excited.'
     - 'Cogsworth Electrician: Chief''s about to dock my whole month''s pay. Please take this little battery on the road?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C15_GIFT_2)
-          then:
-          - 'Cogsworth Electrician: Keep it battling and charged—an Elekid running low gets crankier than a shift boss.'
-          - selfswitch: [A, true]
-      - ['Cogsworth Electrician: Hang on—the streetlamps just dimmed again. Hurry back if you reconsider!']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C15_GIFT_2)
+      then: []
+      else: ['Cogsworth Electrician: It hides till dark, mind. Come by at night and it''s yours.']
+    - if: pf_event_ready(:EW_C15_GIFT_2)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C15_GIFT_2)
+            then:
+            - 'Cogsworth Electrician: Keep it battling and charged—an Elekid running low gets crankier than a shift boss.'
+            - selfswitch: [A, true]
+        - ['Cogsworth Electrician: Hang on—the streetlamps just dimmed again. Hurry back if you reconsider!']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_ENGINEER, dir: down}
@@ -2261,14 +2271,19 @@ events:
   - commands:
     - 'Cogsworth Clockmaker: Prized this Ferroseed out of Cogsworth''s main escapement gears three times this week. Keeps rolling right back in to gnaw brass teeth.'
     - 'Cogsworth Clockmaker: It needs an arena, not a bell-tower. Take this spiky little gear-eater off my clockwork?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C15_GIFT_3)
-          then:
-          - 'Cogsworth Clockmaker: Grab it with thick gloves—those iron burrs don''t forgive careless palms.'
-          - selfswitch: [A, true]
-      - ['Cogsworth Clockmaker: Right, back up the bell-tower ladder with a crowbar.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C15_GIFT_3)
+      then: []
+      else: ['Cogsworth Clockmaker: It only settles next to another Grass type. Bring one along and it''s yours.']
+    - if: pf_event_ready(:EW_C15_GIFT_3)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C15_GIFT_3)
+            then:
+            - 'Cogsworth Clockmaker: Grab it with thick gloves—those iron burrs don''t forgive careless palms.'
+            - selfswitch: [A, true]
+        - ['Cogsworth Clockmaker: Right, back up the bell-tower ladder with a crowbar.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_FOREMAN, dir: down}

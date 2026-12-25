@@ -123,14 +123,19 @@ events:
     - 'Glade Forager: Third frost this week, and this little Wurmple''s burrowed straight under the flannel lining of my berry basket—polished off half my winter-hips
       before I even noticed the horns twitching.'
     - 'Glade Forager: Rimewood''s far too sharp a wind for a tiny crawler. Give it a warm corner of your travel pack?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C03_GIFT_8)
-          then:
-          - 'Glade Forager: Tuck it out of the pine-draft, eh? Whether it spins a bright silk dawn or a dust-quiet dusk, it deserves to wake up beside someone gentle.'
-          - selfswitch: [A, true]
-      - ['Glade Forager: No rush—give it ten minutes of this frost and it''ll be back chewing on my sleeve again.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C03_GIFT_8)
+      then: []
+      else: ['Glade Forager: It only settles next to another Bug type. Bring one along and it''s yours.']
+    - if: pf_event_ready(:EW_C03_GIFT_8)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C03_GIFT_8)
+            then:
+            - 'Glade Forager: Tuck it out of the pine-draft, eh? Whether it spins a bright silk dawn or a dust-quiet dusk, it deserves to wake up beside someone gentle.'
+            - selfswitch: [A, true]
+        - ['Glade Forager: No rush—give it ten minutes of this frost and it''ll be back chewing on my sleeve again.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: NPC 17, dir: down}

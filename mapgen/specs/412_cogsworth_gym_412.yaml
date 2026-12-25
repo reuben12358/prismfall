@@ -362,7 +362,7 @@ events:
   sprite: trainer_COOLTRAINER_M
   trainer: [COOLTRAINER_M, Galen, 81]
   intro: 'Ace Engineer Galen: Halfway through the Crane Bay! Nobody reaches Magnus without passing mid-floor inspection!'
-  after: 'Ace Engineer Galen: Within tolerance! Good luck against Meridian''s foreman on the east side.'
+  after: 'Ace Engineer Galen: Within tolerance! Good luck against the Directorate''s foreman on the east side.'
   rules: ['setBattleRule("field", :FACTORY)']
 - type: trainer
   name: Trainer(2)
@@ -371,8 +371,8 @@ events:
   dir: left
   sprite: trainer_MERIDIAN_DIRECTORATE
   trainer: [MERIDIAN_DIRECTORATE, Mallory]
-  intro: 'Meridian Foreman Mallory: Strade Works runs on Directorate schedule now! Step up and show your clearance!'
-  after: 'Meridian Foreman Mallory: ...Hmph. You''ve earned the right to face Magnus Strade. Heal up on the north landing.'
+  intro: 'Directorate Foreman Mallory: Strade Works runs on Directorate schedule now! Step up and show your clearance!'
+  after: 'Directorate Foreman Mallory: ...Hmph. You''ve earned the right to face Magnus Strade. Heal up on the north landing.'
   rules: ['setBattleRule("field", :FACTORY)']
 raw: data/raw/412.npy
 fog: {name: prismfall_gutterfall_pipes, opacity: 18, blend: 1, zoom: 160, sx: -1, sy: 0}

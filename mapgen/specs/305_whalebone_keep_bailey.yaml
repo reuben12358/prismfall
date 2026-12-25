@@ -310,7 +310,7 @@ events:
           - 'Bailey Quartermaster: Ha! The lads are going to love this trickster! Keep Skrelp clear of your canteen.'
           - selfswitch: [A, true]
       - ['Bailey Quartermaster: Back to boiling kelp tea out of melted snow, then.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_ISENMAR_OFFICER, dir: down}

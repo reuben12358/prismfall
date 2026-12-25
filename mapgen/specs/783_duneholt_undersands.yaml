@@ -584,10 +584,10 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "pbMessage(_INTL(\"Sahar's Foreman: Six hundred years there was water at the bottom of Duneholt's well, until Meridian put Drill Nine through the floor!\
-        \ Need a breather before the Glyph Chamber?\"))\nif pbConfirmMessage(_INTL(\"Restore your party's HP and PP at the Dig Crew Camp?\"))\n  pbSEPlay(\"Heal party\"\
-        , 80, 100)\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"Foreman: Attune the West Telluric Obelisk to clear the catwalk, then the\
-        \ East Aquifer Obelisk to unseal the North Stair!\"))\nend"}
+    - {script: "pbMessage(_INTL(\"Sahar's Foreman: Six hundred years there was water at the bottom of Duneholt's well, until the Directorate put Drill Nine through\
+        \ the floor! Need a breather before the Glyph Chamber?\"))\nif pbConfirmMessage(_INTL(\"Restore your party's HP and PP at the Dig Crew Camp?\"))\n  pbSEPlay(\"\
+        Heal party\", 80, 100)\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"Foreman: Attune the West Telluric Obelisk to clear the catwalk,\
+        \ then the East Aquifer Obelisk to unseal the North Stair!\"))\nend"}
 - type: trainer
   name: Undersands Scholar Lorimer
   at: [18, 32]
@@ -605,7 +605,7 @@ events:
   dir: left
   sight: 3
   trainer: [ENGINEER, Halden, 81]
-  intro: Meridian told us it was just warm rock under Duneholt! Warm rock doesn't have a pulse! Let me test your clearance!
+  intro: The Directorate told us it was just warm rock under Duneholt! Warm rock doesn't have a pulse! Let me test your clearance!
   after: Forget Kassan's lease — whatever woke up north of here is beyond any drill rig!
   field: DESERT
 - type: event

@@ -76,9 +76,9 @@ events:
     - {script: "if $game_switches[842]\n  pbMessage(_INTL(\"Lodge-Keeper: Word travels fast through the Bride-briar hedges — you met the White Stag in the Hoarwood!\
         \ Have a warm mug by our hearth whenever you pass through.\"))\nelsif $game_switches[841]\n  pbMessage(_INTL(\"Lodge-Keeper: Look for the White Stag in the\
         \ north-west dawn glade of The Hoarwood — just past the upper frosted pines.\"))\n  pbMessage(_INTL(\"Lodge-Keeper: Elowen law says it belongs to the Crown's\
-        \ lodge. The Isenmar trappers say it's nobody's. Make your own call when you find it.\"))\nelse\n  pbMessage(_INTL(\"Lodge-Keeper: Meridian's heaters? Not\
-        \ up here. We burn wood, like people. The wood doesn't send you a bill with a seal on it.\"))\n  pbMessage(_INTL(\"Lodge-Keeper: Say — you've got nine Seals\
-        \ on you? A white stag has been sighted up in the north-west pine glade of The Hoarwood. Both the Crown and the trappers are watching.\"))\n  if pbConfirmMessage(_INTL(\"\
+        \ lodge. The Isenmar trappers say it's nobody's. Make your own call when you find it.\"))\nelse\n  pbMessage(_INTL(\"Lodge-Keeper: The Directorate's heaters?\
+        \ Not up here. We burn wood, like people. The wood doesn't send you a bill with a seal on it.\"))\n  pbMessage(_INTL(\"Lodge-Keeper: Say — you've got nine\
+        \ Seals on you? A white stag has been sighted up in the north-west pine glade of The Hoarwood. Both the Crown and the trappers are watching.\"))\n  if pbConfirmMessage(_INTL(\"\
         Take the Lodge-Keeper's notice and track the White Stag in The Hoarwood?\"))\n    $game_switches[841] = true\n    pbMessage(_INTL(\"Lodge-Keeper: Fair trails\
         \ to you! Keep east into the Hoarwood and climb up to the north-west pine clearing.\"))\n  end\nend"}
 - type: event
@@ -371,14 +371,19 @@ events:
   - commands:
     - 'Snowbriar Dairy Farmer: My Miltank''s poured the richest cream in Snowbriar for six seasons, but these Isenmar frosts are creeping deep into her joints now.'
     - 'Snowbriar Dairy Farmer: She needs softer pastures and a Trainer who''ll keep her moving warm. Will you take her?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C10_GIFT_1)
-          then:
-          - 'Snowbriar Dairy Farmer: Keep her on a morning rhythm and she''ll keep your whole team standing through any storm.'
-          - selfswitch: [A, true]
-      - ['Snowbriar Dairy Farmer: I''ll pile extra straw by her stall till you''re ready to take her south.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C10_GIFT_1)
+      then: []
+      else: ['Snowbriar Dairy Farmer: It only settles next to another Normal type. Bring one along and it''s yours.']
+    - if: pf_event_ready(:EW_C10_GIFT_1)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C10_GIFT_1)
+            then:
+            - 'Snowbriar Dairy Farmer: Keep her on a morning rhythm and she''ll keep your whole team standing through any storm.'
+            - selfswitch: [A, true]
+        - ['Snowbriar Dairy Farmer: I''ll pile extra straw by her stall till you''re ready to take her south.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_POKEMONBREEDER, dir: down}
@@ -407,7 +412,7 @@ events:
           - 'Snowbriar Locksmith: Oh, music to a locksmith''s ears! Keep Nymble away from glass unless you like drafts.'
           - selfswitch: [A, true]
       - ['Snowbriar Locksmith: Another sheet of oiled paper over the window frame, then.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_ENGINEER, dir: down}

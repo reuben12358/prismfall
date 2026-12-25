@@ -183,7 +183,7 @@ events:
   name: Warden Alcove E21
   at: [43, 21]
   post: false
-  text: IRON PLATE REPLICA (AF 168) — "Warden Greta of Cogsworth. Refused to stamp Meridian brass on an Accord boiler; buried with her hammer."
+  text: IRON PLATE REPLICA (AF 168) — "Warden Greta of Cogsworth. Refused to stamp Directorate brass on an Accord boiler; buried with her hammer."
 - type: sign
   name: Warden Alcove E23
   at: [43, 23]

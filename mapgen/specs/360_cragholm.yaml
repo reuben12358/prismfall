@@ -463,13 +463,13 @@ events:
   name: Directorate Officer
   at: [29, 10]
   pages:
-  - commands: ['Meridian Deep Works holds a century lease on everything under this mountain, signed by Prince-Elector Kassan himself.']
+  - commands: ['Directorate Deep Works holds a century lease on everything under this mountain, signed by Prince-Elector Kassan himself.']
     trigger: action
     move: fixed
     graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: left}
     story: ch14
-  - commands: ['Meridian Deep Works holds a century lease on everything under this mountain, signed by Prince-Elector Kassan himself.', 'Warden Ore insists he cannot
-        hear our registration orders. Remarkably, he heard a biscuit tin open forty yards away.']
+  - commands: ['Directorate Deep Works holds a century lease on everything under this mountain, signed by Prince-Elector Kassan himself.', 'Warden Ore insists he
+        cannot hear our registration orders. Remarkably, he heard a biscuit tin open forty yards away.']
     trigger: action
     move: fixed
     graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: left}
@@ -514,13 +514,13 @@ events:
     commands: ['Miner''s Wife: Half the families down the seams aren''t Ossarian. Isenmar folk off the Thaw. Well-folk off the western dunes. Nadir lot who ran from
         the raids.', 'Miner''s Wife: Bastian says a seam doesn''t ask where you''re from. The seam''s never had to share its bread, though.']
 - type: event
-  name: Meridian Linesman
+  name: Directorate Linesman
   at: [46, 38]
   pages:
   - graphic: {sprite: trainer_MERIDIAN_AGENT_M, dir: down}
     trigger: action
     move: fixed
-    commands: ['Meridian Linesman: Kassan sold them the mountain. Not the miners. They come with it. Like a chair.', 'Meridian Linesman: Don''t tell the officers
+    commands: ['Directorate Linesman: Kassan sold them the mountain. Not the miners. They come with it. Like a chair.', 'Directorate Linesman: Don''t tell the officers
         I said that. My shift''s long enough without digging paperwork.']
 - type: event
   name: Cragholm Lamp-Runner
@@ -674,14 +674,19 @@ events:
   - commands:
     - 'Cragholm Gem-Cutter: Split a Cragholm quartz geode clean in two last week and this Glimmet floated straight out, chiming like crystal petals.'
     - 'Cragholm Gem-Cutter: Too rare a bloom to sit on a dusty cutting bench. Will you take it out into the world?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C13_GIFT_1)
-          then:
-          - 'Cragholm Gem-Cutter: Admire the facets, mind the venom—beauty from deep rock always keeps an edge.'
-          - selfswitch: [A, true]
-      - ['Cragholm Gem-Cutter: I''ll keep it resting on black velvet till you change your mind.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C13_GIFT_1)
+      then: []
+      else: ['Cragholm Gem-Cutter: It took a knock out there. One Full Heal for it and it''s yours.']
+    - if: pf_event_ready(:EW_C13_GIFT_1)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C13_GIFT_1)
+            then:
+            - 'Cragholm Gem-Cutter: Admire the facets, mind the venom—beauty from deep rock always keeps an edge.'
+            - selfswitch: [A, true]
+        - ['Cragholm Gem-Cutter: I''ll keep it resting on black velvet till you change your mind.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_RUINMANIAC, dir: down}

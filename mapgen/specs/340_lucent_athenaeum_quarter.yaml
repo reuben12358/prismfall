@@ -636,14 +636,19 @@ events:
   - commands:
     - 'Athenaeum Archivist: Found this Shuppet hanging off a cracked keystone behind the Athenaeum shelves, feeding on a century of scholars'' grudges.'
     - 'Athenaeum Archivist: It needs a strong hand who won''t flinch—or I seal it back in the dust. Will you carry it?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C12_GIFT_3)
-          then:
-          - 'Athenaeum Archivist: Old resentments are all it''s ever eaten. Show it something steadier.'
-          - selfswitch: [A, true]
-      - ['Athenaeum Archivist: I''ll keep the lantern burning beside its stone till you''re ready.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C12_GIFT_3)
+      then: []
+      else: ['Athenaeum Archivist: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+    - if: pf_event_ready(:EW_C12_GIFT_3)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C12_GIFT_3)
+            then:
+            - 'Athenaeum Archivist: Old resentments are all it''s ever eaten. Show it something steadier.'
+            - selfswitch: [A, true]
+        - ['Athenaeum Archivist: I''ll keep the lantern burning beside its stone till you''re ready.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_LANTERN_ACOLYTE, dir: down}

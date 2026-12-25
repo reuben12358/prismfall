@@ -84,6 +84,7 @@ module Prismfall
       :ivs, :evs, :nickname, :ball, :happiness, :obtain_text, :ot_name,
       :kind,       # :battle (wild, catchable), :gift, :egg, :boss (boss battle, then :joins/:reward), :trade
       :wants,      # :trade: the species the trader takes from your party (006)
+      :cost,       # :gift: what its giver asks first - { :kind => :fight / :item / :night / :day / :show, :item =>, :type => } (006)
       :floor, :promise, :arrives,   # a gift whose line comes later: the seals it waits for, said at the hand-over, said on arrival (006)
       :field,      # field for the battle (Symbol) or nil = map default
       :can_run,    # default false for :battle and :boss

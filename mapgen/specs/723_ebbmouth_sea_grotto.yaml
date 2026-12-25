@@ -277,7 +277,7 @@ events:
   - graphic: {sprite: NPC 18, dir: left}
     trigger: action
     move: fixed
-    commands: ['Tide-Guide: Since Marisol''s Guild cut the Meridian intake, the Ebb runs true again and uncovers this grotto at low tide.', 'Tide-Guide: Step south
+    commands: ['Tide-Guide: Since Marisol''s Guild cut the Directorate intake, the Ebb runs true again and uncovers this grotto at low tide.', 'Tide-Guide: Step south
         out the cave mouth whenever you want to head right back up to Ebbmouth Harbour.']
 - type: event
   name: Tide-Pool Slowbro

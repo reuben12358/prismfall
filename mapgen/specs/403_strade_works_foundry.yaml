@@ -268,7 +268,7 @@ events:
   pages:
   - trigger: action
     commands: ['ARBITER ENGINE CRATE #14 — Stencilled in neat engineer''s print: ''KEYSTONE CRADLE — SITE AURELIA. TOLERANCE ±0.00mm — M. STRADE.''', Beside it sit
-        unfinished Meridian airship hull ribs strapped beneath a heavy iron crane.]
+        unfinished Directorate airship hull ribs strapped beneath a heavy iron crane.]
 - type: event
   name: Night-Shift Apprentice
   at: [31, 27]

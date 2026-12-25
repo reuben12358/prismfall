@@ -112,14 +112,14 @@ events:
     move: fixed
     commands:
     - {script: "if $game_switches[866]\n  pbMessage(_INTL(\"Anchor-Smithy Pilot: The Wren's Folly made it clean past the storm-wall! Nothing beats a clean cut-loose.\"\
-        ))\nelsif $game_switches[865]\n  pbMessage(_INTL(\"Anchor-Smithy Pilot: Hurry up the East Mooring Stair to the Wren's Folly before the Meridian embargo inspectors\
-        \ finish boarding! Don't let that key-ring jingle too loud!\"))\nelsif !$player || $player.badge_count < 10\n  pbMessage(_INTL(\"Anchor-Smithy Pilot: Meridian's\
-        \ embargo inspectors are combing every hull on the east berth. Come back once you've earned Isenmar's tenth Warden Seal — I'll have a delivery job for you.\"\
-        ))\nelse\n  pbMessage(_INTL(\"Anchor-Smithy Pilot (lowering his goggles): Psst — you're the trainer with ten badges. Meridian's inspectors are about to board\
-        \ the mail-smuggler 'Wren's Folly' up on the East Pier.\"))\n  pbMessage(_INTL(\"Anchor-Smithy Pilot: Carry this sealed brass key-ring up to Captain Soren\
-        \ on the East Pier before they lock the chains! ...Careful, it jingles by itself.\"))\n  pbSEPlay(\"Item get\", 80, 100) rescue nil\n  $game_switches[865]\
-        \ = true\n  pbMessage(_INTL(\"QUEST STARTED — CUT LOOSE (ZE_COURIER): Deliver the self-jingling sealed key-ring to the Wren's Folly on Anchorhold's East Mooring\
-        \ Pier!\"))\nend"}
+        ))\nelsif $game_switches[865]\n  pbMessage(_INTL(\"Anchor-Smithy Pilot: Hurry up the East Mooring Stair to the Wren's Folly before the Directorate embargo\
+        \ inspectors finish boarding! Don't let that key-ring jingle too loud!\"))\nelsif !$player || $player.badge_count < 10\n  pbMessage(_INTL(\"Anchor-Smithy\
+        \ Pilot: The Directorate's embargo inspectors are combing every hull on the east berth. Come back once you've earned Isenmar's tenth Warden Seal — I'll have\
+        \ a delivery job for you.\"))\nelse\n  pbMessage(_INTL(\"Anchor-Smithy Pilot (lowering his goggles): Psst — you're the trainer with ten badges. The Directorate's\
+        \ inspectors are about to board the mail-smuggler 'Wren's Folly' up on the East Pier.\"))\n  pbMessage(_INTL(\"Anchor-Smithy Pilot: Carry this sealed brass\
+        \ key-ring up to Captain Soren on the East Pier before they lock the chains! ...Careful, it jingles by itself.\"))\n  pbSEPlay(\"Item get\", 80, 100) rescue\
+        \ nil\n  $game_switches[865] = true\n  pbMessage(_INTL(\"QUEST STARTED — CUT LOOSE (ZE_COURIER): Deliver the self-jingling sealed key-ring to the Wren's Folly\
+        \ on Anchorhold's East Mooring Pier!\"))\nend"}
 - type: event
   name: Embargo Inspector (Wren's Folly)
   at: [52, 12]
@@ -129,17 +129,17 @@ events:
     move: fixed
     commands:
     - {script: "if $game_switches[866]\n  pbMessage(_INTL(\"Wren's Folly Berth: Only a snapped iron ice-anchor chain sways over the glacier shelf — the ship slipped\
-        \ clean into the clouds.\"))\nelsif !$game_switches[865]\n  pbMessage(_INTL(\"Meridian Embargo Inspector: Step back from the Wren's Folly berth! All cargo\
-        \ off the Mast Glacier is subject to Accord embargo inspection.\"))\nelse\n  pbMessage(_INTL(\"Meridian Embargo Inspector: Halt! By Accord Embargo Warrant,\
+        \ clean into the clouds.\"))\nelsif !$game_switches[865]\n  pbMessage(_INTL(\"Directorate Embargo Inspector: Step back from the Wren's Folly berth! All cargo\
+        \ off the Mast Glacier is subject to Accord embargo inspection.\"))\nelse\n  pbMessage(_INTL(\"Directorate Embargo Inspector: Halt! By Accord Embargo Warrant,\
         \ declare every piece of sky-freight in your pack — wait. What's that jingling sound?\"))\n  c = pbMessage(_INTL(\"The sealed key-ring trembles inside your\
-        \ coat! What do you show the inspectors?\"), [_INTL(\"Hide the key-ring in your bag (Cut Loose!)\"), _INTL(\"Hand the key-ring to Meridian\")], 0)\n  $game_switches[866]\
-        \ = true\n  if c == 0\n    pbSEPlay(\"Cries/KLEFKI\", 90, 100) rescue nil\n    pbMessage(_INTL(\"You clamp your hand over the coat pocket and flash an empty\
-        \ supply manifest! While the inspectors argue, the Wren's Folly hacks its mooring rope and rises into the gale!\"))\n    pbMessage(_INTL(\"Out of your pocket\
-        \ pops the 'key-ring' — a bright-eyed KLEFKI! With the Wren's Folly gone, it happily hooks its ring onto your bag instead!\"))\n    pkmn = Pokemon.new(:KLEFKI,\
-        \ 50)\n    pkmn.ability = :PRANKSTER\n    pkmn.calc_stats\n    pbAddPokemon(pkmn)\n    pbMessage(_INTL(\"QUEST COMPLETE — CUT LOOSE (ZE_COURIER)! Prankster\
-        \ Klefki (Lv 50) joined your team!\"))\n  else\n    pbMessage(_INTL(\"You turn over the sealed key-ring. The embargo inspectors impound the ignition keys\
-        \ and log a formal Meridian commendation in your name.\"))\n    pbReceiveItem(:NUGGET)\n    pbReceiveItem(:FULLRESTORE)\n    pbMessage(_INTL(\"QUEST COMPLETE\
-        \ — CUT LOOSE (ZE_COURIER, Meridian Embargo Branch)!\"))\n  end\n  $game_map.need_refresh = true\nend"}
+        \ coat! What do you show the inspectors?\"), [_INTL(\"Hide the key-ring in your bag (Cut Loose!)\"), _INTL(\"Hand the key-ring to the Directorate\")], 0)\n\
+        \  $game_switches[866] = true\n  if c == 0\n    pbSEPlay(\"Cries/KLEFKI\", 90, 100) rescue nil\n    pbMessage(_INTL(\"You clamp your hand over the coat pocket\
+        \ and flash an empty supply manifest! While the inspectors argue, the Wren's Folly hacks its mooring rope and rises into the gale!\"))\n    pbMessage(_INTL(\"\
+        Out of your pocket pops the 'key-ring' — a bright-eyed KLEFKI! With the Wren's Folly gone, it happily hooks its ring onto your bag instead!\"))\n    pkmn\
+        \ = Pokemon.new(:KLEFKI, 50)\n    pkmn.ability = :PRANKSTER\n    pkmn.calc_stats\n    pbAddPokemon(pkmn)\n    pbMessage(_INTL(\"QUEST COMPLETE — CUT LOOSE\
+        \ (ZE_COURIER)! Prankster Klefki (Lv 50) joined your team!\"))\n  else\n    pbMessage(_INTL(\"You turn over the sealed key-ring. The embargo inspectors impound\
+        \ the ignition keys and log a formal Directorate commendation in your name.\"))\n    pbReceiveItem(:NUGGET)\n    pbReceiveItem(:FULLRESTORE)\n    pbMessage(_INTL(\"\
+        QUEST COMPLETE — CUT LOOSE (ZE_COURIER, Directorate Embargo Branch)!\"))\n  end\n  $game_map.need_refresh = true\nend"}
 - type: event
   name: Jingling Klefki (ZE_COURIER Preview)
   at: [53, 12]

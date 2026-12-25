@@ -102,10 +102,67 @@ module Prismfall
     #---------------------------------------------------------------------------
     # Gifts (rewards, kindness gifts, eggs)
     #---------------------------------------------------------------------------
+    #---------------------------------------------------------------------------
+    # What a gift costs (:cost; Reuben, 2026-12-25: "too many freebies"). Wave 2's 56 townspeople each ask one thing
+    # before they hand theirs over (tools/content/plan_events.py has the count against Reborn's):
+    #   { :kind => :fight }                     beat it once: no Balls, and losing costs nothing (canLose heals the party)
+    #   { :kind => :item, :item => :X }         one of an item every Mart of that chapter sells; it is used up
+    #   { :kind => :night } / { :kind => :day } it is only there then
+    #   { :kind => :show, :type => :T }         a Pokemon of that type in the party
+    # The giver says which, in their own line on the map, before the offer. ready? is what the map asks to know whether
+    # to offer at all; a fight is always "ready" (the offer is the fight). A cost paid stays paid.
+    #---------------------------------------------------------------------------
+    def self.cost(id)
+      d = get(id)
+      return (d && d[:cost].is_a?(Hash)) ? d[:cost] : nil
+    end
+
+    def self.cost_paid?(id)
+      return ((Prismfall::Trials.store[:event_costs] ||= {})[id.to_sym]) ? true : false
+    end
+
+    def self.ready?(id)
+      c = cost(id)
+      return true if !c || cost_paid?(id)
+      case c[:kind]
+      when :fight then return true
+      when :item  then return $bag.has?(c[:item])
+      when :night then return PBDayNight.isNight?
+      when :day   then return !PBDayNight.isNight?
+      when :show  then return $player.party.any? { |pk| pk && !pk.egg? && pk.hasType?(c[:type]) }
+      end
+      return true
+    end
+
+    # true once the cost is met (and taken, for an item or a fight)
+    def self.pay_cost(id)
+      c = cost(id)
+      return true if !c || cost_paid?(id)
+      return false if !ready?(id)
+      case c[:kind]
+      when :fight
+        d = get(id)
+        lv = [d[:level] || 5, level_floor].max
+        setBattleRule("disablePokeBalls")
+        setBattleRule("canLose")
+        setBattleRule("cannotRun")
+        WildBattle.start(d[:species], lv, can_override: false)
+        if (OUTCOMES[$game_variables[1]] || :lost) != :won     # a loss, a draw or a flight and it is still not impressed
+          $player.heal_party if $player
+          return false
+        end
+      when :item
+        return false if !$bag.remove(c[:item])
+      end
+      (Prismfall::Trials.store[:event_costs] ||= {})[id.to_sym] = true if %i[fight item].include?(c[:kind])
+      return true
+    end
+
     def self.gift(id, variant = nil)
       d = get(id)
       raise ArgumentError, "Unknown event mon #{id.inspect}" if !d
       return false if [:gifted, :joined, :caught, :promised].include?(status(id))
+      return false if !pay_cost(id)
       if d[:floor] && Prismfall.badge_count < d[:floor]
         pbMessage(_INTL(d[:promise])) if d[:promise]
         set_status(id, :promised)
@@ -276,6 +333,7 @@ end
 
 def pf_event_battle(id);              return Prismfall::EventMons.battle(id);        end
 def pf_event_gift(id, variant = nil); return Prismfall::EventMons.gift(id, variant); end
+def pf_event_ready(id);                return Prismfall::EventMons.ready?(id);        end
 def pf_event_mon(id);                 return Prismfall::EventMons.status(id);        end
 def pf_event_trade(id);               return Prismfall::EventMons.trade(id);         end
 

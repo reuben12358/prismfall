@@ -276,7 +276,7 @@ events:
     move: fixed
     commands:
     - {se: Cries/ABSOL}
-    - A pale Absol gazes into the mirror-pool, sensing the shadow of the Meridian airship.
+    - A pale Absol gazes into the mirror-pool, sensing the shadow of the Directorate airship.
 - type: event
   name: Heather Mimikyu
   at: [20, 19]

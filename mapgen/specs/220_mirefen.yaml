@@ -3915,14 +3915,19 @@ events:
   - commands:
     - 'Mirefen Bog-Warden: This tough little Oddish roots itself in the Mirefen silt every midnight and drinks the foulest bog-water clean like it''s spring dew.'
     - 'Mirefen Bog-Warden: It''s got the grit of ten sump-wardens, but one small bulb shouldn''t shoulder a whole swamp. Take it somewhere green?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C06_GIFT_2)
-          then:
-          - 'Mirefen Bog-Warden: Let it tuck into decent soil after dark—it''s earned a cleaner pillow than Mirefen mud.'
-          - selfswitch: [A, true]
-      - ['Mirefen Bog-Warden: Suit yourself. Plenty more muck left for it to wrestle down here.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C06_GIFT_2)
+      then: []
+      else: ['Mirefen Bog-Warden: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+    - if: pf_event_ready(:EW_C06_GIFT_2)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C06_GIFT_2)
+            then:
+            - 'Mirefen Bog-Warden: Let it tuck into decent soil after dark—it''s earned a cleaner pillow than Mirefen mud.'
+            - selfswitch: [A, true]
+        - ['Mirefen Bog-Warden: Suit yourself. Plenty more muck left for it to wrestle down here.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_WELL_KEEPER, dir: down}
@@ -3951,7 +3956,7 @@ events:
           - 'Mirefen Tinker: My insurance rates just dropped in half! Keep Electrike clear of dry tinder and fuel cans.'
           - selfswitch: [A, true]
       - ['Mirefen Tinker: Great. Back to storing lamp oil in the puddle outside.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_ENGINEER, dir: down}

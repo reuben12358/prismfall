@@ -384,14 +384,19 @@ events:
   - commands:
     - 'Dye-Ford Washer: This Rellor keeps kneading our best indigo silt into tidy little spheres and stacking them on the drying sheets.'
     - 'Dye-Ford Washer: That kind of patience deserves a grander road than a dye-trough. Will you take the little roller with you?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C02_GIFT_5)
-          then:
-          - 'Dye-Ford Washer: Never rush it while it''s rolling. One day that clay ball''s going to hold something extraordinary.'
-          - selfswitch: [A, true]
-      - ['Dye-Ford Washer: Fair enough—guess I''m rinsing indigo fingerprints off the linen again.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C02_GIFT_5)
+      then: []
+      else: ['Dye-Ford Washer: It took a knock out there. One Potion for it and it''s yours.']
+    - if: pf_event_ready(:EW_C02_GIFT_5)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C02_GIFT_5)
+            then:
+            - 'Dye-Ford Washer: Never rush it while it''s rolling. One day that clay ball''s going to hold something extraordinary.'
+            - selfswitch: [A, true]
+        - ['Dye-Ford Washer: Fair enough—guess I''m rinsing indigo fingerprints off the linen again.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_WEAVER, dir: down}
@@ -420,7 +425,7 @@ events:
           - 'Ford Painter: Look at that crisp leaf-green! Take good care of Spinda—it zigzags, sure, but it always lands on its feet.'
           - selfswitch: [A, true]
       - ['Ford Painter: Fair enough. Portrait number one hundred and one it is.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_PAINTER, dir: down}
@@ -450,7 +455,7 @@ events:
           - selfswitch: [A, true]
           else: ['Ferryhand: You''ve no room for it. Come back when you do.']
       - ['Ferryhand: All right—back beside the kettle it goes for another watch.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_SAILOR, dir: down}

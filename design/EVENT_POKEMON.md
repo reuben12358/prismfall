@@ -18,7 +18,7 @@
 | 7 | **Zangoose Lv 18** `RB_SALTINGS_ZANGOOSE` | wild battle, catch it | 1 | 0 | The Grey Saltings, on the salt-flat (541) |  | Normal: answers no early Warden; came at Badge 6 before |  | implemented |
 | 8 | **Dudunsparce Lv 8** `BOX_C01_TOG_1` | gift | 1 | 0 | The Saltmere Sea-Cave Lamps, Saltmere Sea-Cave - Deep Pool (155) |  | the reward of a puzzle box; the line's floor is at or under 0 badges |  | implemented |
 | 9 | **Kricketot Lv 8** `BOX_C01_DIA_2` | gift | 1 | 0 | The Windfall Row Dials, Windfall Row (521) |  | the reward of a puzzle box; the line's floor is at or under 0 badges |  | implemented |
-| 10 | **Bidoof Lv 7** `EW_C01_GIFT_1` | gift | 1 | 0 | Net-Mender, Saltmere - Promenade & Market (140) |  |  |  | implemented |
+| 10 | **Bidoof Lv 7** `EW_C01_GIFT_1` | gift | 1 | 0 | Net-Mender, Saltmere (140) |  |  |  | implemented |
 | 11 | **Buneary Lv 7** `EW_C01_GIFT_2` | gift | 1 | 0 | Lamplighter, Saltmere - Old Town (147) |  |  |  | implemented |
 | 12 | **Castform Lv 7** `EW_C01_GIFT_3` | gift | 1 | 0 | Harbour Forecaster, Saltmere - Harbour & Breakwater (146) |  |  |  | implemented |
 | 13 | **Dunsparce Lv 7** `EW_C01_GIFT_4` | gift | 1 | 0 | Ferry Porter, Ferrow's Landing (100) |  |  |  | implemented |
@@ -27,9 +27,9 @@
 | 16 | **Ariados Lv 7** `EW_C01_STATIC_2` | wild battle, catch it | 1 | 0 | Marram Down (528) |  |  |  | implemented |
 | 17 | **Beedrill Lv 7** `EW_C01_STATIC_3` | wild battle, catch it | 1 | 0 | Lacecliff Walk (527) |  |  |  | implemented |
 | 18 | **Glameow Lv 7** `EW_C01_TRADE_1` | trade | 1 | 0 | Dockside Busker, Ferrow's Landing (100) |  |  |  | implemented |
-| 19 | **Lechonk Lv 7** `EW_C01_TRADE_2` | trade | 1 | 0 | Market Grocer, Saltmere - Promenade & Market (140) |  |  |  | implemented |
+| 19 | **Lechonk Lv 7** `EW_C01_TRADE_2` | trade | 1 | 0 | Market Grocer, Saltmere (140) |  |  |  | implemented |
 | 20 | **Lillipup Lv 1** `EW_C01_EGG_1` | egg | 1 | 0 | Harbour Kennel Hand, Saltmere - Harbour & Breakwater (146) |  |  |  | implemented |
-| 21 | **Meowth Lv 1** `EW_C01_EGG_2` | egg | 1 | 0 | Coin-Counter, Saltmere - Promenade & Market (140) |  |  |  | implemented |
+| 21 | **Meowth Lv 1** `EW_C01_EGG_2` | egg | 1 | 0 | Coin-Counter, Saltmere (140) |  |  |  | implemented |
 | 22 | **Kecleon Lv 13 (PROTEAN)** — FURYSWIPES, FEINT, BIND, THIEF `EL_KECLEON` | spar (can't be caught) | 2 | 0 | Lantern Theatre prop room, Saltmere (145) | Spot the prop lantern that blinks | A spar since 2026-12-14, not a catch: Kecleon is B-band (Smogon peak), so it waits for Act III (9 seals), where the Rehearsal's tall grass has it. Protean (every move gets STAB), the Lantern Theatre's quick-change co-star | The Borrowed Lanterns `EL_LANTERNS` | implemented |
 | 23 | **Timburr "Plank" Lv 24 (GUTS)** — LOWKICK, ROCKTHROW, LEER, MACHPUNCH `EL_TIMBURR` | gift | 2 | 12 | The empty ferry berth, Ferrow's Landing (after Badge 12) (100) | Help the ferry carpenters' Timburr finish the berth it keeps mending | Conkeldurr's line is A band (its Smogon peak), so the gift waits for Act IV's twelfth seal (2026-12-14). Mach Punch (egg move) and Guts | The Last Plank `EL_LAST_PLANK` | implemented |
 | 24 | **Crabrawler Lv 25 (IRONFIST)** — ROCKSMASH, BUBBLEBEAM, LEER, POWERUPPUNCH `EL_TIDE_CRABRAWLER` | wild battle, catch it | 2 | 1 | The big tide-pool below Lacecliff Walk (after Dorian's badge) (527) | Side with Clobbopus in the tide-pool feud | A rival duel after Gym 1 Dorian's badge: Iron Fist Power-Up Punch, no use against Tamsin's Bugs | The Tide-Pool Feud `EL_TIDE_POOL_FEUD` | implemented |
@@ -79,7 +79,7 @@
 | 68 | **Ledian Lv 27** `EW_C03_STATIC_1` | wild battle, catch it | 3 | 2 | Gossamer Deepwood (525) |  |  |  | implemented |
 | 69 | **Noctowl Lv 27** `EW_C03_STATIC_2` | wild battle, catch it | 3 | 2 | Gullcry Cliffs (561) |  |  |  | implemented |
 | 70 | **Swoobat Lv 27** `EW_C03_STATIC_3` | wild battle, catch it | 3 | 2 | Rimewood Path (578) |  |  |  | implemented |
-| 71 | **Pyukumuku Lv 27** `EW_C03_STATIC_4` | wild battle, catch it | 3 | 2 | Gullcry Caves 1F (564) |  |  |  | implemented |
+| 71 | **Pyukumuku Lv 27** `EW_C03_STATIC_4` | wild battle, catch it | 3 | 2 | Gullcry Caves (564) |  |  |  | implemented |
 | 72 | **Wugtrio Lv 27** `EW_C03_STATIC_5` | wild battle, catch it | 3 | 2 | Gullcry Caves B1F (565) |  |  |  | implemented |
 | 73 | **Krabby Lv 27** `EW_C03_TRADE_1` | trade | 3 | 2 | Quay Crabber, Ebbmouth - Mill Quay (167) |  |  |  | implemented |
 | 74 | **Pikipek Lv 27** `EW_C03_TRADE_2` | trade | 3 | 2 | Fernveil Academy Student, The Wolfsrime (579) |  |  |  | implemented |
@@ -105,7 +105,7 @@
 | 94 | **Blitzle Lv 32** `EW_C04_GIFT_1` | gift | 4 | 3 | Council Messenger, Lumen City - Council Ward (194) |  |  |  | implemented |
 | 95 | **Feebas Lv 24 (ADAPTABILITY)** — TACKLE, MIRRORCOAT, DRAGONBREATH, CONFUSERAY `ZE_BEAUTY_FEEBAS` | gift | 5 | 12 |  () |  | A beauty contest's prize: the Pokemon nobody rates until beauty turns it into Milotic, holding the Prism Scale that does it in a trade. The joke is Keynes's: a beauty contest you win by guessing what everyone else will find beautiful. | The Beauty Contest `ZE_BEAUTY_CONTEST` | implemented |
 | 96 | **Corsola Lv 24 (CURSEDBODY)** — ASTONISH, DISABLE, SPITE, ANCIENTPOWER `IS_CORSOLA` | wild battle, catch it | 5 | 3 | Ebb Hollow, over the last boundary stone by the eel-weir (Bleed) (588) | Read two boundary stones in the drowned village, then free the third from the white coral | An Imprinted variant found only under the Bleed (as the Orchard's Galarian Ponyta): Cursed Body Galarian Corsola, Cursola at 38. Ghost is no answer to Rook | The Names in Holmsby `IS_EBB_HOLLOW` | implemented |
-| 97 | **Porygon Lv 24 (DOWNLOAD)** — TACKLE, CONVERSION, THUNDERSHOCK, PSYBEAM `ZE_PORYGON` | gift | 5 | 12 | the helpdesk in the Meridian Spire lobby (185) | Cancel the form that cancels the form | Download Porygon (the Upgrade and Dubious Disc lines) in Zenith, Act I. Normal answers neither Rook nor Sahar | Customer Support `ZE_CUSTOMER_SUPPORT` | implemented |
+| 97 | **Porygon Lv 24 (DOWNLOAD)** — TACKLE, CONVERSION, THUNDERSHOCK, PSYBEAM `ZE_PORYGON` | gift | 5 | 12 | the helpdesk in the Lumen Spire lobby (185) | Cancel the form that cancels the form | Download Porygon (the Upgrade and Dubious Disc lines) in Zenith, Act I. Normal answers neither Rook nor Sahar | Customer Support `ZE_CUSTOMER_SUPPORT` | implemented |
 | 98 | **Pansage Lv 37** `RB_BAZAAR_PANSAGE` | gift | 5 | 4 | Duneholt Terrace Bazaar, the spice-seller (200) |  | Grass; could not be had before (Panpour comes in Act I, Pansear wild at Badge 6) |  | implemented |
 | 99 | **Drowzee Lv 38** `RB_FLATS_DROWZEE` | wild battle, catch it | 5 | 4 | Sunbleach Flats, dozing in the temple court (613) |  | Psychic; came at Badge 12 before |  | implemented |
 | 100 | **Archen Lv 37** `BOX_C05_TOG_1` | gift | 5 | 4 | The Rib Road Lamps, The Rib Road (601) |  | the reward of a puzzle box; the line's floor is at or under 4 badges |  | implemented |
@@ -116,7 +116,7 @@
 | 105 | **Chewtle Lv 37** `EW_C05_GIFT_3` | gift | 5 | 4 | Palace Gardener, Elector's Palace - Courtyard (205) |  |  |  | implemented |
 | 106 | **Accelgor Lv 37** `EW_C05_STATIC_1` | wild battle, catch it | 5 | 4 | The Highwold (603) |  |  |  | implemented |
 | 107 | **Sunflora Lv 37** `EW_C05_STATIC_2` | wild battle, catch it | 5 | 4 | Static Tunnels (604) |  |  |  | implemented |
-| 108 | **Claydol Lv 37** `EW_C05_STATIC_3` | wild battle, catch it | 5 | 4 | The Meridian Mainline (612) |  |  |  | implemented |
+| 108 | **Claydol Lv 37** `EW_C05_STATIC_3` | wild battle, catch it | 5 | 4 | The Crownland Mainline (612) |  |  |  | implemented |
 | 109 | **Clauncher Lv 37** `EW_C05_TRADE_1` | trade | 5 | 4 | Bazaar Trader, Duneholt - Terrace Bazaar (200) |  |  |  | implemented |
 | 110 | **Cutiefly Lv 37** `EW_C05_TRADE_2` | trade | 5 | 4 | Copperdune Florist, Copperdune (610) |  |  |  | implemented |
 | 111 | **Pichu "Spark" Lv 25 (LIGHTNINGROD)** — VOLTTACKLE, NASTYPLOT, CHARM, SWEETKISS `ZE_DEX_PICHU` | gift | 6 |  | Dex's shrine in the Shattered Lowlight (608) | Sit with the shrine at dusk | Volt Tackle Pichu (no other source) and the emotional heart of the Lowlight | Ten Years of Light `ZE_LOWLIGHT_LAMPS` | implemented |
@@ -335,7 +335,7 @@
 | 324 | **Uxie Lv 84** `PG_UXIE` | boss battle (guards a reward; doesn't join) | 22 |  | Mirror Mere (Lucent): Knowledge () |  |  | The Three Mirror Lakes `PG_LAKES` | implemented |
 | 325 | **Mesprit Lv 84** `PG_MESPRIT` | boss battle (guards a reward; doesn't join) | 22 |  | Lake Rime (300): Emotion () |  |  | The Three Mirror Lakes `PG_LAKES` | implemented |
 | 326 | **Azelf Lv 84** `PG_AZELF` | boss battle (guards a reward; doesn't join) | 22 |  | Lake Sallow (650): Will () |  |  | The Three Mirror Lakes `PG_LAKES` | implemented |
-| 327 | **Typenull "Null" Lv 82** `PG_TYPENULL` | gift | 22 |  | the Meridian Black Site, the cradle () |  | The Ch10 promise (S180 TYPE_NULL_GIFT), kept at last: it remembers the PC's badge case | Project NULL, Unmasked `PG_TYPENULL` | implemented |
+| 327 | **Typenull "Null" Lv 82** `PG_TYPENULL` | gift | 22 |  | the Directorate Black Site, the cradle () |  | The Ch10 promise (S180 TYPE_NULL_GIFT), kept at last: it remembers the PC's badge case | Project NULL, Unmasked `PG_TYPENULL` | implemented |
 | 328 | **Genesect Lv 88** `PG_GENESECT` | boss battle (guards a reward; doesn't join) | 22 |  | the Black Site archive, the prototype bay () |  |  | Project NULL, Unmasked `PG_TYPENULL` | implemented |
 | 329 | **Kubfu Lv 80** `PG_KUBFU` | gift | 22 |  | the Iron Pit, after five rounds () |  | Replaces the banned Act IV gift; both scroll towers open with it | The Pit-Dojo Scrolls `PG_KUBFU` | implemented |
 | 330 | **Heatran Lv 86** `PG_ROAM_HEATRAN` | boss battle (guards a reward; doesn't join) | 22 |  | Brann: the Cinderhorn caldera (664) () |  |  | Roamers, Guardians and Encores `PG_ROAMERS` | implemented |

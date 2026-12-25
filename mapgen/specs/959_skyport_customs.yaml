@@ -20,8 +20,8 @@ events:
   at: [8, 3]
   sprite: NPC 12
   dir: down
-  text: 'Airship Purser: Welcome to Lumen Skyport Customs! The Skyreach shuttle is chartered for diplomatic service until the Council lifts the Tenth Year
-    Gala charter — please keep your boarding stub ready.'
+  text: 'Airship Purser: Welcome to Lumen Skyport Customs! The Skyreach shuttle is chartered for diplomatic service until the Council lifts the Tenth Year Gala charter
+    — please keep your boarding stub ready.'
 - type: npc
   name: Customs Inspector
   at: [4, 5]
@@ -33,7 +33,7 @@ events:
   at: [12, 6]
   sprite: trainer_GENTLEMAN
   dir: right
-  text: 'Passenger: My cabin on the Dauntless was bumped for a Meridian envoy. Ten years of light and still a two-hour boarding queue.'
+  text: 'Passenger: My cabin on the Dauntless was bumped for a Directorate envoy. Ten years of light and still a two-hour boarding queue.'
 - type: sign
   name: Stamped Manifest Board
   at: [3, 2]

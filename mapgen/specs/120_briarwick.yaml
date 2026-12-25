@@ -1615,14 +1615,19 @@ events:
   - commands:
     - 'Weaver: This Mawile wandered into the loom-house and chomped straight through twelve yards of indigo warp. Sweet face in front, bear trap behind.'
     - 'Weaver: My shuttle''s still got tooth dents. Care to take a spirited little menace off the weaving floor?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C02_GIFT_1)
-          then:
-          - 'Weaver: Keep your cloak hem clear of the back jaws—it gets affectionate with its teeth.'
-          - selfswitch: [A, true]
-      - ['Weaver: Right then. Back to weaving with iron thimbles on both hands.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C02_GIFT_1)
+      then: []
+      else: ['Weaver: It hides till dark, mind. Come by at night and it''s yours.']
+    - if: pf_event_ready(:EW_C02_GIFT_1)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C02_GIFT_1)
+            then:
+            - 'Weaver: Keep your cloak hem clear of the back jaws—it gets affectionate with its teeth.'
+            - selfswitch: [A, true]
+        - ['Weaver: Right then. Back to weaving with iron thimbles on both hands.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_WEAVER, dir: down}
@@ -1644,14 +1649,19 @@ events:
   - commands:
     - 'Confectioner: This Milcery drifted in off the Briarwick lane smelling like fresh cream and parked itself right on my meringue tray.'
     - 'Confectioner: Customers keep trying to buy it by the ounce. Take the sweet little thing somewhere it can grow proper?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C02_GIFT_2)
-          then:
-          - 'Confectioner: Give it a good twirl now and then—nothing cheers a Milcery up faster than a spin.'
-          - selfswitch: [A, true]
-      - ['Confectioner: Ah, stay put then, little dollop. Just stop winking at the butter knives.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C02_GIFT_2)
+      then: []
+      else: ['Confectioner: It only settles next to another Fairy type. Bring one along and it''s yours.']
+    - if: pf_event_ready(:EW_C02_GIFT_2)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C02_GIFT_2)
+            then:
+            - 'Confectioner: Give it a good twirl now and then—nothing cheers a Milcery up faster than a spin.'
+            - selfswitch: [A, true]
+        - ['Confectioner: Ah, stay put then, little dollop. Just stop winking at the butter knives.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_AROMALADY, dir: down}
@@ -1673,14 +1683,19 @@ events:
   - commands:
     - 'Night Watchman: This Patrat''s walked the Briarwick night beat with me for four winters. Spots a stray thief at fifty paces and never blinks.'
     - 'Night Watchman: My knees are retiring at month''s end, and it refuses to hang up the lantern. Give it a sharper watch?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C02_GIFT_3)
-          then:
-          - 'Night Watchman: When its tail goes stiff as a pike, don''t argue—look where it''s pointing.'
-          - selfswitch: [A, true]
-      - ['Night Watchman: No worries. One more quiet patrol won''t hurt either of us.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C02_GIFT_3)
+      then: []
+      else: ['Night Watchman: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+    - if: pf_event_ready(:EW_C02_GIFT_3)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C02_GIFT_3)
+            then:
+            - 'Night Watchman: When its tail goes stiff as a pike, don''t argue—look where it''s pointing.'
+            - selfswitch: [A, true]
+        - ['Night Watchman: No worries. One more quiet patrol won''t hurt either of us.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_THORNGUARD, dir: down}
@@ -1710,7 +1725,7 @@ events:
           - selfswitch: [A, true]
           else: ['Circus Hand: You''ve no room for it. Come back when you do.']
       - ['Circus Hand: No hard feelings—we''ll pad the velvet crate a bit thicker till you''re ready.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_JUGGLER, dir: down}

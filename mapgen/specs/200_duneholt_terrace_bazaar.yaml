@@ -1173,7 +1173,7 @@ events:
           - 'Bazaar Trader: Deal sealed in desert sun! Aim Clauncher away from anything breakable—or expensive.'
           - selfswitch: [A, true]
       - ['Bazaar Trader: Another dozen clay jugs doomed to the wet cobbles, then.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_MOON_BROKER, dir: down}

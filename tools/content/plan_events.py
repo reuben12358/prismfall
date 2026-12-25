@@ -59,6 +59,47 @@ NEEDS = {'gift': ['intro', 'taken', 'after'], 'egg': ['intro', 'taken', 'after']
 WILD = {'route', 'dungeon', 'bleed_zone'}
 
 
+# What a gift costs (Reuben, 2026-12-25: "feels like we are giving out too many freebies"; design/ITEM_CURVE.md). All 56 wave-2
+# gifts were handed over for saying yes. In Reborn's first five badges about 55 event Pokemon are met and three or four are plain
+# gifts: the rest want the weather or the hour, a PokeSnax or an item, a fight, a quest. Ours keep their number and each asks one
+# thing, in rotation down a chapter so no two neighbours ask the same:
+#   fight  it has to be beaten once (no Balls, and a loss costs nothing)        item   one healing item every Mart of its chapter sells
+#   night / day  it is only there then                                         show   a Pokemon of its own first type in the party
+# The giver says it in cost_line, before the offer. The lines are stand-ins for Gemini to voice (REVIEW 53); {item} and {type} are
+# filled in by the layer.
+ASK_ROTA = ['fight', 'item', 'night', 'show', 'fight', 'day', 'item']
+ASK_LINES = {
+    'fight': "It won't go with anybody it hasn't sized up. Let it have a go at your team first.",
+    'item': "It took a knock out there. One {item} for it and it's yours.",
+    'night': "It hides till dark, mind. Come by at night and it's yours.",
+    'day': "It sleeps the night through. Come by in daylight and it's yours.",
+    'show': "It only settles next to another {type} type. Bring one along and it's yours.",
+}
+
+
+def ask_item(ch):
+    return 'POTION' if ch <= 3 else 'SUPERPOTION' if ch <= 7 else 'HYPERPOTION' if ch <= 12 else 'FULLHEAL'
+
+
+def plan_asks(evs, sd, wild_types):
+    """every wave-2 gift gets its ask (kept once set); wild_types[b] = the types catchable in the wild holding b badges"""
+    per = {}
+    for e in evs:
+        if e['kind'] != 'gift': continue
+        n = per.get(e['chapter'], 0); per[e['chapter']] = n + 1
+        if e.get('cost'): continue
+        kind = ASK_ROTA[(n + e['chapter']) % len(ASK_ROTA)]
+        ask = {'kind': kind}
+        if kind == 'item': ask['item'] = ask_item(e['chapter'])
+        if kind == 'show':
+            types = [t.upper() for t in (sd.get(e.get('species')) or {}).get('types', [])]
+            ok = [t for t in types if t in wild_types.get(e['chapter'] - 1, set())]
+            if ok: ask['type'] = ok[0]
+            else: ask = {'kind': 'fight'}
+        e['cost'] = ask
+        e['cost_line'] = ASK_LINES[ask['kind']]
+
+
 def load():
     if not os.path.exists(SRC): return []
     return (yaml.safe_load(open(SRC, encoding='utf-8')) or {}).get('events') or []
@@ -163,6 +204,12 @@ def main():
         e.setdefault('sprite', 'NPC %02d' % (1 + zlib.crc32(e['id'].encode()) % 29) if kind != 'static' else 'Followers/' + e['species'])
         for k in NEEDS[kind]:
             e.setdefault(k, [] if k == 'intro' else '')
+    wild_types = {}
+    for r in rows:
+        if r['how'].startswith('wild'):
+            for bb in range(int(r['badges']), 19):
+                wild_types.setdefault(bb, set()).update(r['types'].upper().split('/'))
+    plan_asks(evs, sd, wild_types)
     save(evs)
     write_rb(evs, by)
     blank = [e['id'] for e in evs if not all(e.get(k) for k in NEEDS[e['kind']]) or (e['kind'] != 'static' and not e.get('name'))]
@@ -219,9 +266,11 @@ def write_rb(evs, by):
             d['ot_name'] = e.get('name') or 'Trader'
             if e.get('nickname'): d['nickname'] = e['nickname']
         if kind == 'battle': d['can_run'] = 'true'
+        if e.get('cost'):     # (a trader's own "ask" is its lines)
+            d['cost'] = '{ ' + ', '.join(':%s => :%s' % (k, str(v).lower() if k == 'kind' else v) for k, v in e['cost'].items()) + ' }'
         place = by[e['map']]['name'].replace('"', "'")
         d['where'] = '"%s%s"' % ((e.get('name') + ', ') if e.get('name') else '', place)
-        L.append('em.register(:%s, { %s })' % (e['id'], ', '.join(':%s => %s' % (k, v if isinstance(v, str) and (v.startswith(':') or v.startswith('"') or v == 'true') else rb(v)) for k, v in d.items())))
+        L.append('em.register(:%s, { %s })' % (e['id'], ', '.join(':%s => %s' % (k, v if isinstance(v, str) and (v.startswith(':') or v.startswith('"') or v.startswith('{') or v == 'true') else rb(v)) for k, v in d.items())))
     open(RB, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 
 

@@ -72,7 +72,7 @@ events:
     move: fixed
     commands:
     - {script: "pbMessage(_INTL(\"Herald Pyke: You stand in the Hall of Oaths. Under this vault, every word is weighed by flame — lying here is a capital crime.\"\
-        ))\nif $game_switches[120]\n  pbMessage(_INTL(\"Herald Pyke: Word reached the Keep of what you did down at Meridian Tap Seven. When the Dominion convenes\
+        ))\nif $game_switches[120]\n  pbMessage(_INTL(\"Herald Pyke: Word reached the Keep of what you did down at Directorate Tap Seven. When the Dominion convenes\
         \ the Trial of Truth, your testimony will weigh heavy indeed.\"))\nelse\n  pbMessage(_INTL(\"Herald Pyke: Beyond the north steps lies the Ember Throne; through\
         \ the west arch, the steps drop into the Ancestor Crypts of House Ashfall.\"))\nend\nif defined?(pf_trial_board)\n  if pbConfirmMessage(_INTL(\"Herald Pyke:\
         \ Would you inspect the Ashkaar Trial Rolls while you are here?\"))\n    pf_trial_board(:ASHKAAR)\n  end\nend"}

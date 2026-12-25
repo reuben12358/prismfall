@@ -25,7 +25,7 @@ events:
   at: [29, 10]
   text: 'Two old stones. One bears Elowen''s briar crown, the other Isenmar''s whale and axe.
 
-    A brass Meridian sunburst has been bolted across both of them. The bolts are new.'
+    A brass Directorate sunburst has been bolted across both of them. The bolts are new.'
   post: false
 - type: sign
   name: Route sign
@@ -79,7 +79,7 @@ events:
   - graphic: {sprite: NPC 16, dir: left}
     trigger: action
     move: fixed
-    commands: ['*tink* *tink* Survey peg. Lattice line. Don''t touch.', 'Who authorised it? The Meridian. Who authorised the Meridian? ...Move along, please.']
+    commands: ['*tink* *tink* Survey peg. Lattice line. Don''t touch.', 'Who authorised it? The Directorate. Who authorised the Directorate? ...Move along, please.']
 - type: trainer
   at: [48, 10]
   sight: 4
@@ -307,14 +307,19 @@ events:
   - commands:
     - 'Fernveil Messenger: This Chatot perched outside Fernveil''s hall and memorized our village ciphers—worse, it squawks ''em in the elder''s exact voice.'
     - 'Fernveil Messenger: Before it broadcasts the watch-words to the whole valley, please take this blabbermouth far away?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C03_GIFT_2)
-          then:
-          - 'Fernveil Messenger: If it starts reciting gate codes in your sleep, kindly clap a hat over its beak.'
-          - selfswitch: [A, true]
-      - ['Fernveil Messenger: Wonderful. Now I have to change the village password again before dusk.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C03_GIFT_2)
+      then: []
+      else: ['Fernveil Messenger: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+    - if: pf_event_ready(:EW_C03_GIFT_2)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C03_GIFT_2)
+            then:
+            - 'Fernveil Messenger: If it starts reciting gate codes in your sleep, kindly clap a hat over its beak.'
+            - selfswitch: [A, true]
+        - ['Fernveil Messenger: Wonderful. Now I have to change the village password again before dusk.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_COOLTRAINER_M, dir: down}
