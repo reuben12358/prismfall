@@ -138,12 +138,17 @@ begin
     p
   end
   $player.party = strong
+  # Who a patrol is comes from the map, the chapter and the player's id (RP.rng), and a new game's id is random: this
+  # fight was a different pair every run. Pinned, so a failure can be played again.
+  $player.id = 16838
   pt_pair = RP.team          # (not `foes`: the plugins are evaluated at the top level, and one of them has a `foes` there)
   pt_won = nil
   log = Harness.run_battle("ruin_patrol", :seed => 4) { pt_won = RP.fight(pt_pair[0], pt_pair[1]) }
   err = log.errors.map { |e| e[:message] }.join("; ")[0, 300]
   check("two of them at once, to the end, and you can win", pt_won == true && err.empty? && pt_pair.all? { |f| f.party.all?(&:fainted?) }, [pt_won, err, pt_pair.map { |f| f.party.map(&:hp) }].inspect)
-  check("and what you hit them with is known", RP.book[:hits].values.sum >= 6 && (RP.book[:hits].keys - [:FAIRY, :STEEL, :WATER]).empty?, RP.book[:hits].inspect)
+  # Six of them, but not six hits every time: a Flame Orb, recoil or a Life Orb can finish one off (5 of 14 ids tried
+  # gave five to eight). What must hold is that hits are counted, and only of the types you used.
+  check("and what you hit them with is known", RP.book[:hits].values.sum >= 4 && (RP.book[:hits].keys - [:FAIRY, :STEEL, :WATER]).empty?, RP.book[:hits].inspect)
 rescue => e
   check("the test ran to the end", false, "#{e.class}: #{e.message} #{e.backtrace.first(4).join(' | ')}")
 end

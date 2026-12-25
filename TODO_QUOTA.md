@@ -19,8 +19,8 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
 
 - [ ] **The walkthrough** (Reuben, 2026-12-25: "a bigjra style walkthrough for my game so far with everything in detail"). His Claude Doc, written a chapter at a time from the built game
   (`tools/walkthrough/facts.rb`; real-engine walk transcripts with `RB_BLIND=1`). Done: how to read it, Chapters 1 to 3. What it turns up gets fixed if it's mine (REVIEW 46) and listed for him at the doc's end.
-- [ ] **`run_ruin_patrols` failed once in a full run** (2026-12-24, "what you hit them with is known": 5 hits where it wants 6) and passes alone, four times out of four. A seeded
-  fight shouldn't vary: something in the patrol fight orders by an object's id or hash. Find it.
+- [x] **`run_ruin_patrols` failed once in a full run** (2026-12-24). Not the game: the test's patrol is drawn from the player's id, which a new game makes at random, so the fight was
+  a different pair every run, and it wanted six counted hits where a Flame Orb or recoil can finish a foe (five to eight over 14 ids). The id is pinned and the count is "at least four".
 - [ ] **Scripted fights still under their own grass** (found 2026-12-24 by comparing every `WildBattle.start` with its map's table; Act I's are fixed). To look at one by one as the walkthrough reaches
   them: 625 Unown 33 (grass 43+), 658 Lapras 36 (43+), 663 Sudowoodo 40 (50+), 664 Druddigon 40 (49+), 685 Sableye 44 (55+), 688 Timburr 42 (56+), 701 Sawsbuck 48 (58+), 708 Ogerpon 50 (60+),
   824 Relicanth 72 (80+), 825 Klefki 72 (81+), 845 Pecharunt 77 fallback (82+), 901 Manaphy 84 and Latios 86 (92+).
