@@ -347,7 +347,10 @@ tr.quest(:IS_SAGA_OF_THE_ICE, {
   :summary => "Bersi wants to sing the war. Truthfully, for once. He needs a witness who stood on the glass.",
   :steps => { :ask => "Tell Bersi what really happened on the Glass Dunes.",
               :sing => "Hear the saga in the great hall of Skaldfast." },
-  :reward => { :pokemon => :IS_RANK_LAPRAS },
+  # The reward was :IS_RANK_LAPRAS, the Tally's own rank-5 gift, which this quest's rank gate means you already hold:
+  # EventMons.gift hands a Pokemon over once, so the kingdom's final Trial paid nothing (found 2026-12-26). It pays a Throat
+  # Spray, which nothing else in the game gives; Bersi's two hand-over lines are stand-ins for Gemini.
+  :reward => { :items => [[:THROATSPRAY, 1]] },
   :touches => "War choices (war_climax / war_terms): the saga's words follow what you chose",
   :scenes => {
     :offer => [
@@ -369,7 +372,7 @@ tr.quest(:IS_SAGA_OF_THE_ICE, {
             [:BERSI_GULLSONG, :sad, "'Steel met steel upon the molten plain, and the smoke wrote names neither Dominar nor Thane could unsay before dusk.'"]
           ] },
           "Silence holds the whole timber hall for five long heartbeats — deeper than any cheer.",
-          [:BERSI_GULLSONG, :happy, "They heard every word. Take this great Lapras of Skaldfast's own line — a witness's mount, earned in truth."],
+          [:BERSI_GULLSONG, :happy, "They heard every word. Take this. It's what I drink before the long verses, and a witness has earned a voice of their own."],
           { :complete => true }
         ]],
         ["Sing of the pride that marched both legions into the desert in the first place.", [
@@ -377,7 +380,7 @@ tr.quest(:IS_SAGA_OF_THE_ICE, {
           { :se => "Anim/HealBell" },
           "Bersi strikes one bare chord on his harp and sings without flinching of proud banners, empty ration-sleds, and the bone-carters who buried both sides alike.",
           [:BERSI_GULLSONG, :neutral, "Not a single jarl shouted me down. That's what a true saga sounds like."],
-          [:BERSI_GULLSONG, :happy, "Take this Lapras of Skaldfast's royal fjord — the Tally honours a witness who won't flatter kings."],
+          [:BERSI_GULLSONG, :happy, "Take this. It's what I drink before the long verses. The Tally honours a witness who won't flatter kings."],
           { :complete => true }
         ]],
         ["Let me gather my thoughts first.", [

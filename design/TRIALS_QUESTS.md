@@ -157,7 +157,7 @@
 | **The Hearth in the Whiteout** `IS_YUKI_HEARTH` | 11 | `badges >= 9` | Rimeholt Guide · Rimeholt Snowfield (300) | ★★★ · 62 | Investigate the Froslass Yuki-onna myth on Lake Rime — discovering a grieving spirit freezing footprints only to steer travellers away from thin crevasses. | DAWNSTONE, ICYROCK; +3 pts |  | wired |
 | **A Sand-Digger** `ER_C11_1` | 11 | `badges >= 10` | Anchorhold Trader · Anchorhold (730) | ★ ·  | Show the trader a Sandshrew. | $1800, EXPCANDYL x3; +1 pts |  | wired |
 | **The Lost Ledger** `ER_C11_3` | 11 | `badges >= 10` | Rime Keep Steward · Skaldfast - Rime Keep (922) | ★ ·  | Find the steward's ledger in the Lower Gantries. | $1800, EXPCANDYL x3; +1 pts |  | wired |
-| **The Saga of the Glass Dunes** `IS_SAGA_OF_THE_ICE` | 15 | `(badges >= 18 && var(167) >= 4 && choice(:ch12_ruin_ponr) != :ruin) or (!switch(195) && badges >= 13)` | Bersi Gullsong · Skaldfast (921) | ★★★★★ · 92 | Bersi wants to sing the war. Truthfully, for once. He needs a witness who stood on the glass. | Lapras "Saga" Lv 45 (WATERABSORB); +5 pts | War choices (war_climax / war_terms): the saga's words follow what you chose | wired |
+| **The Saga of the Glass Dunes** `IS_SAGA_OF_THE_ICE` | 15 | `(badges >= 18 && var(167) >= 4 && choice(:ch12_ruin_ponr) != :ruin) or (!switch(195) && badges >= 13)` | Bersi Gullsong · Skaldfast (921) | ★★★★★ · 92 | Bersi wants to sing the war. Truthfully, for once. He needs a witness who stood on the glass. | THROATSPRAY; +5 pts | War choices (war_climax / war_terms): the saga's words follow what you chose | wired |
 | **The Causeway Matriarch** `IS_CAUSEWAY_MATRIARCH` | 18 | `badges >= 16` | the Matriarch · the Frostflat Causeway at low tide (560) | ★ · 87 | A Kangaskhan the size of a hut has taken the Frostflat Causeway. | KANGASKHANITE; +3 pts |  | wired |
 
 ### The Prize Exchange — Zenith
@@ -5290,7 +5290,7 @@ Bersi wants to sing the war. Truthfully, for once. He needs a witness who stood 
 
 **Quest log steps:** `ask`: Tell Bersi what really happened on the Glass Dunes. · `sing`: Hear the saga in the great hall of Skaldfast.
 
-**Reward:** Lapras "Saga" Lv 45 (WATERABSORB); +5 pts. **Touches:** War choices (war_climax / war_terms): the saga's words follow what you chose.
+**Reward:** THROATSPRAY; +5 pts. **Touches:** War choices (war_climax / war_terms): the saga's words follow what you chose.
 
 **Scene `offer`** (event: `pf_quest_run(:IS_SAGA_OF_THE_ICE, :offer)`)
 
@@ -5312,14 +5312,14 @@ Bersi wants to sing the war. Truthfully, for once. He needs a witness who stood 
     - [else]
       - **Bersi Gullsong** _(sad)_: 'Steel met steel upon the molten plain, and the smoke wrote names neither Dominar nor Thane could unsay before dusk.'
     - *Silence holds the whole timber hall for five long heartbeats — deeper than any cheer.*
-    - **Bersi Gullsong** _(happy)_: They heard every word. Take this great Lapras of Skaldfast's own line — a witness's mount, earned in truth.
+    - **Bersi Gullsong** _(happy)_: They heard every word. Take this. It's what I drink before the long verses, and a witness has earned a voice of their own.
     - [quest complete]
   - > Sing of the pride that marched both legions into the desert in the first place.
     - [quest step: sing]
     - [se]
     - *Bersi strikes one bare chord on his harp and sings without flinching of proud banners, empty ration-sleds, and the bone-carters who buried both sides alike.*
     - **Bersi Gullsong** _(neutral)_: Not a single jarl shouted me down. That's what a true saga sounds like.
-    - **Bersi Gullsong** _(happy)_: Take this Lapras of Skaldfast's royal fjord — the Tally honours a witness who won't flatter kings.
+    - **Bersi Gullsong** _(happy)_: Take this. It's what I drink before the long verses. The Tally honours a witness who won't flatter kings.
     - [quest complete]
   - > Let me gather my thoughts first.
     - **Bersi Gullsong** _(neutral)_: Take your time. Truth shouldn't be hurried.
