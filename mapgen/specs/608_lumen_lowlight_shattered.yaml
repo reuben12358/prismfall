@@ -909,10 +909,10 @@ events:
 - type: item
   name: Field TM24 Thunderbolt
   at: [46, 22]
-  item: TM24
+  item: TM57
   story: kit_items
 - type: item
   name: Item Lowlight Leftovers
   at: [14, 26]
-  item: LEFTOVERS
+  item: MAGICALSEED
   story: kit_items

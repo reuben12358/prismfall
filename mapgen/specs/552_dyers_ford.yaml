@@ -319,9 +319,9 @@ events:
             - {opacity: 0}
             wait: true
         - 'Dye Merchant: Whew! Thought my indigo bolts were going straight into the river!'
-        - 'Dye Merchant: Take this Shed Shell and a U-turn TM—never know when a clean exit saves a whole match!'
+        - 'Dye Merchant: Take this Shed Shell and an Aerial Ace TM. Never know when a clean exit saves a whole match!'
         - {script: 'pbReceiveItem(:SHEDSHELL)'}
-        - {script: 'pbReceiveItem(:TM89)'}
+        - {script: 'pbReceiveItem(:TM40)'}
         - {script: 'pfm_set(:sq13_snagged_wagon_done)'}
         else:
         - move:
@@ -550,7 +550,7 @@ events:
 - type: berry
   name: 'Kit Berry Plant: Lum (Dyers Ford)'
   at: [44, 45]
-  berry: LUMBERRY
+  berry: CHESTOBERRY
   count: 2
   story: kit_items
 - type: event

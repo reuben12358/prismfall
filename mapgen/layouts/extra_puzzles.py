@@ -156,11 +156,11 @@ def build_940():
     reward_rb = (
         init_rb + '\n'
         'if pfm?(:x6_lift_shafts_done)\n'
-        '  pbMessage(_INTL("The service lockbox is empty — you already claimed the Eviolite."))\n'
+        '  pbMessage(_INTL("The service lockbox is empty — you already claimed the Scope Lens."))\n'
         'elsif up[2]\n'
         '  pbSEPlay("Mining found all", 90, 105) rescue nil\n'
         '  pbMessage(_INTL("Lift C holds steady at Floor 3 — the top safety interlock releases!"))\n'
-        '  pbReceiveItem(:EVIOLITE)\n'
+        '  pbReceiveItem(:SCOPELENS)\n'
         '  pfm_set(:x6_lift_shafts_done)\n'
         'else\n'
         '  pbMessage(_INTL("The Floor 3 vault interlock is red! Lift C must be waiting at Floor 3 to open it."))\n'
@@ -570,10 +570,10 @@ def build_943():
         },
         _ev('X1 Chamber Chest (Leftovers)', pos['G'], 'Object ball', 'down',
             'if pfm?(:x1_twin_stones_done)\n'
-            '  pbMessage(_INTL("The ancient alcove is empty — you already claimed the Leftovers."))\n'
+            '  pbMessage(_INTL("The ancient alcove is empty — you already claimed the Eviolite."))\n'
             'else\n'
             '  pbSEPlay("Mining found all", 90, 105) rescue nil\n'
-            '  pbReceiveItem(:LEFTOVERS)\n'
+            '  pbReceiveItem(:EVIOLITE)\n'
             '  pfm_set(:x1_twin_stones_done)\n'
             'end'),
     ]
@@ -685,11 +685,11 @@ def build_944():
     seal_rb = (
         'st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\n'
         'if pfm?(:x4_cracked_glyph_done)\n'
-        '  pbMessage(_INTL("The Glyph Seal rests open — you already claimed the Ability Patch."))\n'
+        '  pbMessage(_INTL("The Glyph Seal rests open — you already claimed the Leftovers."))\n'
         'elsif m.length >= 29\n'
         '  pbSEPlay("Mining found all", 95, 105) rescue nil\n'
         '  pbMessage(_INTL("Every cracked tile answered in one unbroken walk! The Seal yields its prize!"))\n'
-        '  pbReceiveItem(:ABILITYPATCH)\n'
+        '  pbReceiveItem(:LEFTOVERS)\n'
         '  pfm_set(:x4_cracked_glyph_done)\n'
         'else\n'
         '  pbMessage(_INTL("The Seal refuses to yield — {1} of 29 cracked tiles crossed so far!", m.length))\n'

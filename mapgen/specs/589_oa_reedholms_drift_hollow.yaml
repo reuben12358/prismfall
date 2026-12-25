@@ -34,5 +34,5 @@ events:
   name: OA item 2
 - type: item
   at: [26, 12]
-  item: WISEGLASSES
+  item: POWERHERB
   name: OA item 3

@@ -29,9 +29,9 @@ events:
   name: OA item 1
 - type: item
   at: [9, 11]
-  item: PPUP
+  item: ETHER
   name: OA item 2
 - type: item
   at: [14, 9]
-  item: EVIOLITE
+  item: MAXETHER
   name: OA item 3

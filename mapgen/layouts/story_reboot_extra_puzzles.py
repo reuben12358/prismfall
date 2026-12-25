@@ -45,7 +45,7 @@ def main():
     doors = [
         ('185_meridian_spire.yaml', 185,
          _portal('RB Service Shaft Door (X6)', (20, 8), 'Object rock',
-                 "A heavy maintenance hatch marked 'SERVICE SHAFTS X6 — EVIOLITE VAULT'. Step inside?", 940, 10, 22, 8)),
+                 "A heavy maintenance hatch marked 'SERVICE SHAFTS X6 — LENS VAULT'. Step inside?", 940, 10, 22, 8)),
         ('207_electors_palace_mural_gallery.yaml', 207,
          _portal('RB Archive Door (X3)', (12, 8), 'Object rock',
                  "A brass-bound archive door marked 'THE SHELF LEDGER — ABILITY CAPSULE'. Enter the archive?", 941, 11, 16, 8)),

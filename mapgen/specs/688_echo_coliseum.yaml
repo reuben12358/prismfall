@@ -195,7 +195,7 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[821]\n  pbMessage(_INTL(\"CHAMPION'S ECHO RELIQUARY — Engraved in Nadir chalk-script: 'Every bout leaves an echo in the stone.'\"\
-        ))\nelse\n  pbMessage(_INTL(\"Resting upon the Champion's Dais are a pristine Expert Belt and a weathered Muscle Band!\"))\n  pbReceiveItem(:EXPERTBELT)\n\
+        ))\nelse\n  pbMessage(_INTL(\"Resting upon the Champion's Dais are a pristine Black Belt and a weathered Muscle Band!\"))\n  pbReceiveItem(:BLACKBELT)\n\
         \  pbReceiveItem(:MUSCLEBAND)\n  $game_switches[821] = true\nend"}
 - type: event
   name: Bleed-Watcher Monk

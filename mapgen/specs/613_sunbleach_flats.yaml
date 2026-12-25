@@ -201,7 +201,7 @@ events:
   name: Sunbleach Sun Stone
 - type: item
   at: [17, 48]
-  item: BRIGHTPOWDER
+  item: MENTALHERB
   fixed: true
   name: Bleach Rim Bright Powder
 - type: item

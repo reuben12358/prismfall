@@ -77,6 +77,7 @@ check base_sync_current      120 "not current" "$PY" -I tools/gen_base_sync.py -
 check pokemon_by_badge       300 "out of date" "$PY" -I tools/availability/by_badge.py --check
 check errand_asks            120 "^ASKS TOO EARLY" "$PY" -I tools/content/plan_errands.py --check
 check quest_fights           120 ' [1-9][0-9]* (under|boards)' "$PY" -I tools/audit/quest_fights.py
+check item_curve             120 ' [1-9][0-9]* off the curve' "$PY" -I tools/audit/item_curve.py
 check hub_spots              300 "OUT OF DATE" "$PY" -I tools/audit/hub_spots.py --check
 check back_button            120 ""         "$PY" -I tools/audit/back_button.py --check
 check quorum_teams           120 "OUT OF DATE" "$PY" -I tools/content/quorum_teams.py --check

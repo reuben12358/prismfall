@@ -145,21 +145,23 @@ module Prismfall
     # A reward with :badges => N waits at the keeper until the player holds N badges (SPINE Rev 16): the Quiet Way
     # alone pays 20+ points by Chapter 2, so without the gate its Lv 35 Comfey would arrive at one badge. The three
     # Pokemon rewards wait for the chapter they were designed for (EVENT_POKEMON.md; the test checks the gates).
+    # A :badges on a rank's gift holds it until then (Trials 005). The strong TMs and items wait for the chapter the item curve
+    # gives them (design/content/item_curve.yaml, 2026-12-25): a rank could be reached as early as Chapter 4.
     RANK_REWARDS = {
       :ELOWEN  => { 2 => { :items => [[:SOOTHEBELL, 1]] }, 3 => { :items => [[:TM20, 1]] },
-                    4 => { :pokemon => :EL_RANK_COMFEY, :badges => 8 }, 5 => { :items => [[:MAGICALSEED, 3], [:TM86, 1]] } },   # TM86 Grass Knot (TM53 is Juno's Gym 9 TM)
-      :ISENMAR => { 2 => { :items => [[:MYSTICWATER, 1]] }, 3 => { :items => [[:TM13, 1], [:GLALITITE, 1]] },
+                    4 => { :pokemon => :EL_RANK_COMFEY, :badges => 8 }, 5 => { :items => [[:MAGICALSEED, 3], [:TM86, 1]], :badges => 7 } },   # TM86 Grass Knot (TM53 is Juno's Gym 9 TM)
+      :ISENMAR => { 2 => { :items => [[:MYSTICWATER, 1]] }, 3 => { :items => [[:TM13, 1], [:GLALITITE, 1]], :badges => 12 },
                     4 => { :items => [[:NEVERMELTICE, 1]] }, 5 => { :pokemon => :IS_RANK_LAPRAS, :badges => 9 } },
       :ZENITH  => { 2 => { :items => [[:EXPCANDYS, 3]] }, 3 => { :items => [[:CELLBATTERY, 2], [:MANECTITE, 1]] },
-                    4 => { :items => [[:SYNTHETICSEED, 3], [:TM43, 1]] }, 5 => { :items => [[:ABILITYPATCH, 1]] } },
+                    4 => { :items => [[:SYNTHETICSEED, 3], [:TM43, 1]], :badges => 9 }, 5 => { :items => [[:ABILITYPATCH, 1]], :badges => 13 } },
       :NADIR   => { 2 => { :items => [[:BLACKSLUDGE, 1]] }, 3 => { :items => [[:TM12, 1]] },
                     4 => { :items => [[:EXPCANDYL, 2]] }, 5 => { :items => [[:EXPCANDYXL, 2]] } },
       :ASHKAAR => { 2 => { :items => [[:CHARCOAL, 1]] }, 3 => { :items => [[:FLAMEORB, 1]] },
-                    4 => { :pokemon => :AS_RANK_DEINO, :badges => 12 }, 5 => { :items => [[:EXPERTBELT, 1], [:TM35, 1]] } },
+                    4 => { :pokemon => :AS_RANK_DEINO, :badges => 12 }, 5 => { :items => [[:EXPERTBELT, 1], [:TM35, 1]], :badges => 13 } },
       :OSSARIA => { 2 => { :items => [[:SOFTSAND, 1]] }, 3 => { :items => [[:TM28, 1]] },
                     4 => { :items => [[:TELLURICSEED, 3], [:TM42, 1]] }, 5 => { :items => [[:ABILITYCAPSULE, 1]] } },
       :ANTUMBRA => { 2 => { :items => [[:SPELLTAG, 1]] }, 3 => { :items => [[:TM48, 1]] },
-                     4 => { :items => [[:ELEMENTALSEED, 3], [:TM89, 1]] }, 5 => { :items => [[:ABILITYPATCH, 1]] } },
+                     4 => { :items => [[:ELEMENTALSEED, 3], [:TM89, 1]], :badges => 13 }, 5 => { :items => [[:ABILITYPATCH, 1]], :badges => 13 } },
       :CROWNHAVEN => { 2 => { :items => [[:PPUP, 2]] }, 3 => { :items => [[:PPMAX, 1]] },
                        4 => { :items => [[:RARECANDY, 3]] }, 5 => { :items => [[:MASTERBALL, 1]] } }
     }.freeze

@@ -40,7 +40,7 @@ events:
   name: TM55 Brine
 - type: item
   at: [28, 26]
-  item: SHELLBELL
+  item: BIGPEARL
   name: Shell Bell
 - type: item
   at: [16, 16]

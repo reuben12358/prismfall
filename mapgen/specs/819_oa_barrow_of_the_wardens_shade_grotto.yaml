@@ -30,9 +30,9 @@ events:
   name: OA item 1
 - type: item
   at: [17, 16]
-  item: ABILITYCAPSULE
+  item: MAXELIXIR
   name: OA item 2
 - type: item
   at: [20, 19]
-  item: WEAKNESSPOLICY
+  item: WHITEHERB
   name: OA item 3

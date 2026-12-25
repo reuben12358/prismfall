@@ -29,9 +29,9 @@ events:
   name: OA item 1
 - type: item
   at: [10, 10]
-  item: PPMAX
+  item: MAXETHER
   name: OA item 2
 - type: item
   at: [8, 14]
-  item: QUICKCLAW
+  item: TELLURICSEED
   name: OA item 3

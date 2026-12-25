@@ -103,11 +103,14 @@ ROAD = JSON.parse(road_json).transform_keys(&:to_i).transform_values { |v| v.map
 found = []   # [chapter, kind (:held / :tm / :key), id or move, count, road?, where]
 KEYS = %i[MEGARING ZPOWERRING EXPALL].freeze
 HEALS = %i[POTION SUPERPOTION HYPERPOTION MAXPOTION FULLRESTORE REVIVE MAXREVIVE FULLHEAL].freeze
+# counted for the item curve (tools/audit/item_curve.py), not part of anybody's kit: they are in "sources" only
+USES = %i[ABILITYCAPSULE ABILITYPATCH PPUP PPMAX HEARTSCALE AMULETCOIN LUCKYEGG].freeze
 def classify(id)
   return [:tm, tm_move(id)] if tm_move(id)
   return [:held, id] if held?(id)
   return [:key, id] if KEYS.include?(id)
   return [:heal, id] if HEALS.include?(id)
+  return [:use, id] if USES.include?(id)
   nil
 end
 # every gym's rooms are on its chapter's road (the walked road stops at the first room; maps.json kind "gym")
@@ -177,7 +180,7 @@ Dir[File.join(ROOT, "maps_out", "Data", "Map[0-9][0-9][0-9].rxdata")].sort.each 
           k, v = classify(id.to_sym)
           next if !k
           how = call == "pbItemBall" ? " (item ball)" : ""
-          found << [ch, k, v, %i[held heal].include?(k) ? (n || 1).to_i : 1, road, "#{mid} #{m['name']}#{how}"]
+          found << [ch, k, v, %i[held heal use].include?(k) ? (n || 1).to_i : 1, road, "#{mid} #{m['name']}#{how}"]
         end
         str.scan(/pbPickBerry\(\s*:(\w+)/) do |(id)|                   # a berry plant grows back: as a mart's
           k, v = classify(id.to_sym)
@@ -225,7 +228,7 @@ Prismfall::Trials.quest_ids.each do |qid|
   next if ch > 20
   items_in(q).each do |id, n|
     k, v = classify(id.to_sym)
-    found << [ch, k, v, k == :held ? n.to_i : 1, false, "quest #{qid}"] if k
+    found << [ch, k, v, (k == :held || k == :use) ? n.to_i : 1, false, "quest #{qid}"] if k
   end
 end
 PrismfallPuzzles::BOXES.each do |bid, b|
@@ -233,7 +236,7 @@ PrismfallPuzzles::BOXES.each do |bid, b|
   next if ch > 20
   items_in(b[:reward] || {}).each do |id, n|
     k, v = classify(id.to_sym)
-    found << [ch, k, v, k == :held ? n.to_i : 1, false, "box #{bid}"] if k
+    found << [ch, k, v, (k == :held || k == :use) ? n.to_i : 1, false, "box #{bid}"] if k
   end
 end
 em = Prismfall::EventMons
@@ -261,7 +264,7 @@ tq::RANK_REWARDS.each do |trial, ranks|
     ch = [ch, (rw[:badges] || 0) + 1].max
     items_in(rw).each do |id, n|
       k, v = classify(id.to_sym)
-      found << [ch, k, v, k == :held ? n.to_i : 1, false, "#{trial} rank #{rank}"] if k
+      found << [ch, k, v, (k == :held || k == :use) ? n.to_i : 1, false, "#{trial} rank #{rank}"] if k
     end
   end
 end

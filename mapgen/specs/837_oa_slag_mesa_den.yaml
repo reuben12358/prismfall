@@ -30,11 +30,11 @@ events:
   name: OA item 1
 - type: item
   at: [30, 11]
-  item: ABILITYCAPSULE
+  item: MAXELIXIR
   name: OA item 2
 - type: item
   at: [7, 16]
-  item: ABILITYCAPSULE
+  item: ELEMENTALSEED
   name: OA item 3
 - type: event
   name: RB Foundry-Gear Klinklang

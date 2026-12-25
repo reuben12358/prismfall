@@ -205,7 +205,7 @@ events:
 - type: item
   name: Item Expert Belt
   at: [36, 18]
-  item: EXPERTBELT
+  item: TM26
   hidden: false
 - type: item
   name: Hidden Shiny Stone

@@ -2872,8 +2872,8 @@ events:
       - if: Prismfall::Reboot.wild_pair([[:LANTURN, 33, 0], [:ELECTRODE, 33, 0]], :WATER_SURFACE)
         then:
         - 'Wharf Mechanic: Breaker''s down! Lifesaver, kid—half the port was about to go dark!'
-        - 'Wharf Mechanic: Take this Volt Switch TM!'
-        - {script: 'pbReceiveItem(:TM43)'}
+        - 'Wharf Mechanic: Take this Shock Wave TM!'
+        - {script: 'pbReceiveItem(:TM34)'}
         - 'Wharf Mechanic: My cousin''s Specialty Ball & Water Stone stall on the quay is officially open for you too!'
         - {script: 'pfm_set(:sq16_harbor_cable_done)'}
         - {script: $game_map.need_refresh = true}

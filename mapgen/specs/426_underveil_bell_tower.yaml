@@ -93,7 +93,7 @@ events:
 - type: item
   name: Item 426 ExpertBelt
   at: [20, 33]
-  item: EXPERTBELT
+  item: TM80
   hidden: false
 - type: event
   name: Box c16_dia_2 plaque

@@ -100,7 +100,7 @@ tr.quest(:FV_CANOPY, FV_BASE.merge({
   :points => 3, :rec_level => 45, :chapter => 6, :unlock => "badges >= 5", :requires => [:FV_ACADEMY],
   :summary => "Directorate scouts have followed the leaf-marks to Fernveil's gate. Fight them beside Kunoichi Mei.",
   :steps => { :gate => "Fight the two Directorate scouts beside Mei at Fernveil's Lantern Gate." },
-  :reward => { :items => [[:EXPERTBELT, 1], [:EXPCANDYM, 3]] },
+  :reward => { :items => [[:MIRACLESEED, 1], [:EXPCANDYM, 3]] },
   :scenes => {
     :offer => [
       [:MEI, :serious, "Directorate timber-scouts have been sniffing along the Briarwick treeline since dawn. Two of them actually cracked our leaf-marks."],

@@ -89,8 +89,8 @@ events:
         \ the root curtain. Good. The roots only part for folk who walk softly.\"))\n  pbMessage(_INTL(\"\\\\pf[WICK,neutral]Brother Wick: The Accord cut one verse\
         \ out of Princess Maren's Hymn before they carved it in stone — the verse about returning what the Crown borrowed.\"))\n  pbMessage(_INTL(\"\\\\pf[WICK,neutral]Brother\
         \ Wick: Listen closely: 'When the eight strings ache, slacken the peg; what breaks in the hand heals in the earth.' Carry that with you into Verdance.\"))\n\
-        \  pbMessage(_INTL(\"\\\\pf[WICK,neutral]Brother Wick: Take this Cleanse Tag and Leftovers from our stores. The Hollow remembers who stood by Nadir.\"))\n\
-        \  pbReceiveItem(:CLEANSETAG)\n  pbReceiveItem(:LEFTOVERS)\n  $game_switches[829] = true\n  $game_switches[171] = true\nend"}
+        \  pbMessage(_INTL(\"\\\\pf[WICK,neutral]Brother Wick: Take this Cleanse Tag and a Shell Bell from our stores. The Hollow remembers who stood by Nadir.\"))\n\
+        \  pbReceiveItem(:CLEANSETAG)\n  pbReceiveItem(:SHELLBELL)\n  $game_switches[829] = true\n  $game_switches[171] = true\nend"}
 - type: event
   name: Ancient Root Sanctuary Shrine
   at: [20, 19]

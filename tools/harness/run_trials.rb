@@ -462,7 +462,7 @@ check("Cinderpaw (Litleo) joined at Lv 19 with Moxie", litleo && litleo.level ==
       litleo ? "#{litleo.name} Lv#{litleo.level} #{litleo.ability_id}" : "no Litleo")
 check("event mon status :joined", em.status(:AS_LITLEO) == :joined, em.status(:AS_LITLEO))
 check("reward money +1200 (plus the three trainers' prize money)", $player.money - money0 >= 1200, "+#{$player.money - money0}")
-check("reward Quick Claw", $bag.has?(:QUICKCLAW))
+check("reward Charcoal (a Quick Claw until the item curve of 2026-12-25)", $bag.has?(:CHARCOAL))
 check("Ashkaar points 3 (rank 2, Ember)", tr.points(:ASHKAAR) == 3 && tr.rank(:ASHKAAR) == 2, "#{tr.points(:ASHKAAR)} pts, rank #{tr.rank_name(:ASHKAAR)}")
 check("recruited flag", tr.flag(:AS_LITTLE_CRUCIBLE, :recruited) == true)
 check("quest log lists it under Done", tr.log_rows(1).any? { |r| r[0] == "The Little Crucible" })
@@ -1635,8 +1635,8 @@ badges9.call(4)
 check("Part II waits for five badges (Mei keeps Gemini's line)", tr.state(:FV_CANOPY) == :locked && !tr.talk_ready?(:FV_MEI))
 badges9.call(5)
 lg = fv_fight.call(:FV_CANOPY, :FV_MEI, ["Lead the way."])
-check("the Lantern Gate: a double beside Mei against Sorrel and Tamar, won; the Expert Belt; Mei recorded as the partner, with four decoys",
-      tr.done?(:FV_CANOPY) && $bag.has?(:EXPERTBELT) && $bag.has?(:EXPCANDYM) && cg.facts[:partner] == "Kunoichi Mei" &&
+check("the Lantern Gate: a double beside Mei against Sorrel and Tamar, won; the Miracle Seed (an Expert Belt until the item curve); Mei recorded as the partner, with four decoys",
+      tr.done?(:FV_CANOPY) && $bag.has?(:MIRACLESEED) && $bag.has?(:EXPCANDYM) && cg.facts[:partner] == "Kunoichi Mei" &&
       cg.facts[:partner_decoys].length == 4 && lg && lg.text.include?("Sorrel") && lg.text.include?("Tamar"),
       "#{tr.state(:FV_CANOPY)} #{cg.facts[:partner].inspect}")
 badges9.call(9)

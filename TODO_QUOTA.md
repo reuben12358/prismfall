@@ -20,6 +20,8 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
   and its own Claude Doc). One lieutenant is what's left after Orin on each route: the Mask (Reid, Ilana, Ogerpon), the Charter (Tessa and Roman, Hollis,
   the White Flame), the Thaw (Mila and Juno, Solis, Kyogre and four more), the Hollow Jewel (Vex, Giratina, Reid last). Thirteen endings. **Waiting for his six
   answers.** Nothing gets built before them. If it's the one, `ROUTES_FOUR.md`, `ENDINGS_PITCH.md` and the ones before them get marked as replaced.
+- [ ] **Gift Pokémon: 56 are handed over for saying yes** (2026-12-25, `design/ITEM_CURVE.md`). Reborn's event Pokémon nearly all cost something (weather, the hour, a PokéSnax,
+  an item, a fight, a quest). Proposal: keep all 56 (the content count needs them) and give each a cost of that kind. Mechanics are Claude's, one more line each is Gemini's.
 - [ ] **Chapters 3, 5 and 7 have no decision of their own,** only Vex's. They're Reid's, Solis's and Brann's chapters; they may not need one.
 - [x] **(Gemini)** `tools/audio/compose_kestrel_v9_ost.py` still writes the deleted Echoes / Last Stand tracks (guarded behind `--allow-superseded`, default Track 3 Dawn only, + repo-relative paths across `tools/audio/*.py`); `story/39` already describes live-map `025_SakugaCombatEngine.rb` anims; peak-checked all 142 `play_se` calls / 29 simultaneous stacks in `017_AdvancedAnimations.rb` against decoded RGSS3A + repo SE waveforms (49 lines balanced -> `max_solo -1.80 dBFS`, `max_stack -1.82 dBFS`, `0` clipped samples; wired live `PF_Foundry_Bell` into `016_Movies.rb`).
 
@@ -63,6 +65,10 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
 - [ ] **(Gemini)** **Velmoran forms wave 2 art** (Reuben, 2026-12-13): the same asset set as v19 for BALTOY_1, CLAYDOL_1 (Ossaria, Rock/Ghost tomb idols), MURKROW_1, HONCHKROW_1 (Crownhaven, Steel/Dark gilt crows), KRICKETOT_1, KRICKETUNE_1 (Bug/Steel choir bells). Sketches and palettes in `design/VELMORA_FORMS.md`.
 - [ ] **Pass 2 (Claude refines Claude's own maps):** every row in `mapgen/REFINE_QUEUE.md`. Tap Chamber 255 done 2026-11-26 (the crisis staged, actors leave on self switches, every branch and the lose path checked in the engine: `tools/harness/visual/ch8/007_TapCapture.rb`; its Ch8 neighbours 244/249 have their story layer, `mapgen/layouts/story_ch8.py`). Still open: the stage-direction pass: bracketed narration becomes move routes, emotes and screen effects (`design/MAPGEN.md`).
 
+- [x] **The item curve** (Reuben, 2026-12-25 17:25: "we are getting 'special' items very quickly compared to reborn/rejuv ... balance accordingly"; `design/ITEM_CURVE.md`, REVIEW 51).
+  Measured from both walkthroughs against every source in the game. Leftovers 4 badges -> 13, Eviolite 3 -> 8, Assault Vest 8 -> 15 (ten copies -> four), Expert Belt 5 -> 13
+  (thirteen -> four), Amulet Coin Chapter 1 -> 15, Earthquake 7 -> 17, Ice Beam 3 -> 12, U-turn 1 -> 13. The side caves' and item boxes' table no longer hands a PP Up, PP Max or
+  Ability Capsule to every room (Capsules 50 -> 6, PP Max 64 -> 17). Vex's five offers did not move. `design/content/item_curve.yaml` + `tools/audit/item_curve.py` hold it.
 - [ ] **`run_drowned_faces` failed once in a full run** (2026-12-25, `checks_1225g`: "a hit takes the face off", "one round bare and it has found another"; the other 90 passed).
   It passes alone, ten times out of ten, in both test folders. The test builds its Mewtwo with a random nature, but pinning the nature made a different check fail
   ("Fairy does about half of what Fighting does"), so that isn't the whole of it. Not the game as far as I can tell: find what the round count depends on and pin it.

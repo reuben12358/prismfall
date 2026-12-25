@@ -253,8 +253,7 @@ events:
     commands:
     - script: "if $game_switches[823]\n  pbMessage(_INTL(\"BURIED AUREL-ERA ENGINE HOUSE — Silent brass flywheels rest beneath\
         \ three centuries of mine tailings.\"))\nelse\n  pbSEPlay(\"Door slide\", 75, 85) rescue nil\n  pbMessage(_INTL(\"\
-        Sliding down the loose slag seam reveals a forgotten Aurel-era engine house! Inside the foreman's locker sit an Assault\
-        \ Vest and an Iron Ball!\"))\n  pbReceiveItem(:ASSAULTVEST)\n  pbReceiveItem(:IRONBALL)\n  $game_switches[823] = true\n\
+        Sliding down the loose slag seam reveals a forgotten Aurel-era engine house! Inside the foreman's locker sit an Eject Button and an Iron Ball!\"))\n  pbReceiveItem(:EJECTBUTTON)\n  pbReceiveItem(:IRONBALL)\n  $game_switches[823] = true\n\
         end"
 - type: event
   name: Tailings Salvager

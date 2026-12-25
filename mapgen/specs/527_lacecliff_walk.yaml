@@ -241,7 +241,7 @@ events:
         the Thread. Going home by the forest road." It is dated the winter the road closed.']
 - type: item
   at: [73, 46]
-  item: SHELLBELL
+  item: PEARL
   hidden: true
   name: HiddenItem (the Lost Thread)
 - type: event

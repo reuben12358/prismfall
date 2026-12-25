@@ -188,7 +188,7 @@ areas:
     - 3
   - - SUPERPOTION
     - 2
-  - - MUSCLEBAND
+  - - MENTALHERB
     - 1
   spec: 157_oa_saltmere_sea_cave_fernhole.yaml
   arrive:
@@ -556,7 +556,7 @@ areas:
     - 3
   - - EXPCANDYS
     - 2
-  - - WISEGLASSES
+  - - POWERHERB
     - 1
   spec: 537_oa_thistledown_lea_hollow.yaml
   arrive:
@@ -590,7 +590,7 @@ areas:
     - 3
   - - EXPCANDYS
     - 2
-  - - WEAKNESSPOLICY
+  - - WHITEHERB
     - 1
   spec: 536_oa_grey_saltings_den.yaml
   arrive:
@@ -659,7 +659,7 @@ areas:
     - 3
   - - EXPCANDYS
     - 2
-  - - QUICKCLAW
+  - - TELLURICSEED
     - 1
   spec: 554_oa_brinecut_mine_fernhole.yaml
   arrive:
@@ -757,7 +757,7 @@ areas:
   items:
   - - EXPCANDYS
     - 3
-  - - HEARTSCALE
+  - - ETHER
     - 1
   - - THUNDERSTONE
     - 1
@@ -795,7 +795,7 @@ areas:
   items:
   - - EXPCANDYS
     - 3
-  - - HEARTSCALE
+  - - ETHER
     - 1
   - - SOFTSAND
     - 1
@@ -830,7 +830,7 @@ areas:
   items:
   - - EXPCANDYS
     - 3
-  - - HEARTSCALE
+  - - ETHER
     - 1
   - - SOFTSAND
     - 1
@@ -864,7 +864,7 @@ areas:
   items:
   - - EXPCANDYS
     - 3
-  - - HEARTSCALE
+  - - ETHER
     - 1
   - - POISONBARB
     - 1
@@ -900,7 +900,7 @@ areas:
   items:
   - - EXPCANDYS
     - 3
-  - - HEARTSCALE
+  - - ETHER
     - 1
   - - WATERSTONE
     - 1
@@ -935,7 +935,7 @@ areas:
   items:
   - - EXPCANDYS
     - 3
-  - - HEARTSCALE
+  - - ETHER
     - 1
   - - MIRACLESEED
     - 1
@@ -970,7 +970,7 @@ areas:
   items:
   - - EXPCANDYS
     - 3
-  - - HEARTSCALE
+  - - ETHER
     - 1
   - - FIRESTONE
     - 1
@@ -1045,7 +1045,7 @@ areas:
     - 2
   - - EXPCANDYM
     - 2
-  - - WISEGLASSES
+  - - POWERHERB
     - 1
   spec: 589_oa_reedholms_drift_hollow.yaml
   arrive:
@@ -1217,8 +1217,8 @@ areas:
   - - EXPCANDYM
     - 2
   - - HEARTSCALE
-    - 2
-  - - SHELLBELL
+    - 1
+  - - SYNTHETICSEED
     - 1
   spec: 609_oa_rib_road_dune_grotto.yaml
   arrive:
@@ -1252,8 +1252,8 @@ areas:
   - - EXPCANDYM
     - 2
   - - HEARTSCALE
-    - 2
-  - - QUICKCLAW
+    - 1
+  - - TELLURICSEED
     - 1
   spec: 614_oa_static_tunnels_rootway.yaml
   arrive:
@@ -1287,7 +1287,7 @@ areas:
   - - EXPCANDYM
     - 2
   - - HEARTSCALE
-    - 2
+    - 1
   - - MAGNET
     - 1
   spec: 615_oa_static_tunnels_grotto.yaml
@@ -1324,8 +1324,8 @@ areas:
   - - EXPCANDYM
     - 2
   - - HEARTSCALE
-    - 2
-  - - ABILITYCAPSULE
+    - 1
+  - - ELEMENTALSEED
     - 1
   spec: 616_oa_brass_dunes_rootway.yaml
   arrive:
@@ -1360,7 +1360,7 @@ areas:
   - - EXPCANDYM
     - 2
   - - HEARTSCALE
-    - 2
+    - 1
   - - MOONSTONE
     - 1
   spec: 617_oa_rib_road_sunken_cellar.yaml
@@ -1395,7 +1395,7 @@ areas:
   - - EXPCANDYM
     - 2
   - - HEARTSCALE
-    - 2
+    - 1
   - - SHINYSTONE
     - 1
   spec: 618_oa_static_tunnels_den.yaml
@@ -1430,7 +1430,7 @@ areas:
   - - EXPCANDYM
     - 2
   - - HEARTSCALE
-    - 2
+    - 1
   - - SILVERPOWDER
     - 1
   spec: 619_oa_static_tunnels_hollow.yaml
@@ -1466,7 +1466,7 @@ areas:
   items:
   - - ULTRABALL
     - 3
-  - - PPUP
+  - - ETHER
     - 1
   - - SUNSTONE
     - 1
@@ -1503,9 +1503,9 @@ areas:
   items:
   - - ULTRABALL
     - 3
-  - - PPUP
+  - - ETHER
     - 1
-  - - SCOPELENS
+  - - MAGICALSEED
     - 1
   spec: 623_oa_leach_canyons_burrow.yaml
   arrive:
@@ -1540,9 +1540,9 @@ areas:
   items:
   - - ULTRABALL
     - 3
-  - - PPUP
+  - - ETHER
     - 1
-  - - MUSCLEBAND
+  - - MENTALHERB
     - 1
   spec: 626_oa_ossuary_of_dunes_glyph_hollow.yaml
   arrive:
@@ -1577,9 +1577,9 @@ areas:
   items:
   - - ULTRABALL
     - 3
-  - - PPUP
+  - - ETHER
     - 1
-  - - EVIOLITE
+  - - MAXETHER
     - 1
   spec: 627_oa_marrow_road_bone_hole.yaml
   arrive:
@@ -1614,7 +1614,7 @@ areas:
   items:
   - - ULTRABALL
     - 3
-  - - PPUP
+  - - ETHER
     - 1
   - - POISONBARB
     - 1
@@ -1651,7 +1651,7 @@ areas:
   items:
   - - ULTRABALL
     - 3
-  - - PPUP
+  - - ETHER
     - 1
   - - LEAFSTONE
     - 1
@@ -1688,7 +1688,7 @@ areas:
   items:
   - - ULTRABALL
     - 3
-  - - PPUP
+  - - ETHER
     - 1
   - - HARDSTONE
     - 1
@@ -1725,7 +1725,7 @@ areas:
   items:
   - - ULTRABALL
     - 3
-  - - PPUP
+  - - ETHER
     - 1
   - - DRAGONFANG
     - 1
@@ -1763,7 +1763,7 @@ areas:
   - - EXPCANDYM
     - 3
   - - HEARTSCALE
-    - 2
+    - 1
   - - SHARPBEAK
     - 1
   spec: 642_oa_lake_sallow_burrow.yaml
@@ -1795,7 +1795,7 @@ areas:
   - - EXPCANDYM
     - 3
   - - HEARTSCALE
-    - 2
+    - 1
   - - SHINYSTONE
     - 1
   spec: 643_oa_miasma_caverns_soot_cellar.yaml
@@ -1833,7 +1833,7 @@ areas:
   - - EXPCANDYM
     - 3
   - - HEARTSCALE
-    - 2
+    - 1
   - - WATERSTONE
     - 1
   spec: 639_oa_leechman_s_walk_sump.yaml
@@ -1869,8 +1869,8 @@ areas:
   - - EXPCANDYM
     - 3
   - - HEARTSCALE
-    - 2
-  - - SCOPELENS
+    - 1
+  - - MAGICALSEED
     - 1
   spec: 646_oa_miasma_caverns_rust_hollow.yaml
   arrive:
@@ -1906,7 +1906,7 @@ areas:
   - - EXPCANDYM
     - 3
   - - HEARTSCALE
-    - 2
+    - 1
   - - WIDELENS
     - 1
   spec: 647_oa_lake_sallow_den.yaml
@@ -1938,7 +1938,7 @@ areas:
   - - EXPCANDYM
     - 3
   - - HEARTSCALE
-    - 2
+    - 1
   - - HARDSTONE
     - 1
   spec: 649_oa_miasma_caverns_sump.yaml
@@ -1976,7 +1976,7 @@ areas:
   - - EXPCANDYM
     - 3
   - - HEARTSCALE
-    - 2
+    - 1
   - - SOFTSAND
     - 1
   spec: 653_oa_leechman_s_walk_rat_run.yaml
@@ -2012,7 +2012,7 @@ areas:
   - - EXPCANDYM
     - 3
   - - HEARTSCALE
-    - 2
+    - 1
   - - MOONSTONE
     - 1
   spec: 654_oa_miasma_caverns_gutter_hole.yaml
@@ -2049,7 +2049,7 @@ areas:
   - - EXPCANDYM
     - 3
   - - HEARTSCALE
-    - 2
+    - 1
   - - TWISTEDSPOON
     - 1
   spec: 655_oa_lake_sallow_grotto.yaml
@@ -2086,7 +2086,7 @@ areas:
   items:
   - - EXPCANDYM
     - 3
-  - - PPUP
+  - - ELIXIR
     - 1
   - - DUSKSTONE
     - 1
@@ -2122,7 +2122,7 @@ areas:
   items:
   - - EXPCANDYM
     - 3
-  - - PPUP
+  - - ELIXIR
     - 1
   - - METALCOAT
     - 1
@@ -2160,7 +2160,7 @@ areas:
   items:
   - - EXPCANDYM
     - 3
-  - - PPUP
+  - - ELIXIR
     - 1
   - - WATERSTONE
     - 1
@@ -2196,7 +2196,7 @@ areas:
   items:
   - - EXPCANDYM
     - 3
-  - - PPUP
+  - - ELIXIR
     - 1
   - - SILVERPOWDER
     - 1
@@ -2233,7 +2233,7 @@ areas:
   items:
   - - EXPCANDYM
     - 3
-  - - PPUP
+  - - ELIXIR
     - 1
   - - LEAFSTONE
     - 1
@@ -2272,7 +2272,7 @@ areas:
   items:
   - - EXPCANDYM
     - 3
-  - - PPUP
+  - - ELIXIR
     - 1
   - - BLACKBELT
     - 1
@@ -2309,7 +2309,7 @@ areas:
   items:
   - - EXPCANDYM
     - 3
-  - - PPUP
+  - - ELIXIR
     - 1
   - - DAWNSTONE
     - 1
@@ -2347,9 +2347,9 @@ areas:
   items:
   - - EXPCANDYM
     - 3
-  - - PPUP
+  - - ELIXIR
     - 1
-  - - SCOPELENS
+  - - MAGICALSEED
     - 1
   spec: 676_oa_cinderhorn_brand_den.yaml
   arrive:
@@ -2384,7 +2384,7 @@ areas:
   - - EXPCANDYL
     - 2
   - - HEARTSCALE
-    - 2
+    - 1
   - - BLACKGLASSES
     - 1
   spec: 683_oa_grudgestone_quarry_drain_den.yaml
@@ -2421,7 +2421,7 @@ areas:
   - - EXPCANDYL
     - 2
   - - HEARTSCALE
-    - 2
+    - 1
   - - MIRACLESEED
     - 1
   spec: 686_oa_grudgestone_quarry_sump.yaml
@@ -2458,7 +2458,7 @@ areas:
   - - EXPCANDYL
     - 2
   - - HEARTSCALE
-    - 2
+    - 1
   - - SUNSTONE
     - 1
   spec: 679_oa_rootdeep_hollow.yaml
@@ -2498,7 +2498,7 @@ areas:
   - - EXPCANDYL
     - 2
   - - HEARTSCALE
-    - 2
+    - 1
   - - HARDSTONE
     - 1
   spec: 678_oa_prism_falls_hollow.yaml
@@ -2541,7 +2541,7 @@ areas:
   - - EXPCANDYL
     - 2
   - - HEARTSCALE
-    - 2
+    - 1
   - - METALCOAT
     - 1
   spec: 677_oa_royal_chase_rootway.yaml
@@ -2577,8 +2577,8 @@ areas:
   - - EXPCANDYL
     - 2
   - - HEARTSCALE
-    - 2
-  - - QUICKCLAW
+    - 1
+  - - TELLURICSEED
     - 1
   spec: 687_oa_grudgestone_quarry_rat_run.yaml
   arrive:
@@ -2615,8 +2615,8 @@ areas:
   items:
   - - EXPCANDYL
     - 2
-  - - PPUP
-    - 2
+  - - MAXETHER
+    - 1
   - - MIRACLESEED
     - 1
   spec: 706_oa_frostfang_pass_icefall.yaml
@@ -2656,8 +2656,8 @@ areas:
   items:
   - - EXPCANDYL
     - 2
-  - - PPUP
-    - 2
+  - - MAXETHER
+    - 1
   - - POISONBARB
     - 1
   spec: 702_oa_hart_s_run_fernhole.yaml
@@ -2692,9 +2692,9 @@ areas:
   items:
   - - EXPCANDYL
     - 2
-  - - PPUP
-    - 2
-  - - ROCKYHELMET
+  - - MAXETHER
+    - 1
+  - - BIGNUGGET
     - 1
   spec: 707_oa_frostfang_pass_ice_hole.yaml
   arrive:
@@ -2735,8 +2735,8 @@ areas:
   items:
   - - EXPCANDYL
     - 2
-  - - PPUP
-    - 2
+  - - MAXETHER
+    - 1
   - - SHINYSTONE
     - 1
   spec: 697_oa_gossamer_heartwood_rootway.yaml
@@ -2772,9 +2772,9 @@ areas:
   items:
   - - EXPCANDYL
     - 2
-  - - PPUP
-    - 2
-  - - WEAKNESSPOLICY
+  - - MAXETHER
+    - 1
+  - - WHITEHERB
     - 1
   spec: 696_oa_hoarwood_rootway.yaml
   arrive:
@@ -2811,8 +2811,8 @@ areas:
   items:
   - - EXPCANDYL
     - 2
-  - - PPUP
-    - 2
+  - - MAXETHER
+    - 1
   - - METALCOAT
     - 1
   spec: 709_oa_frostfang_pass_drift_hollow.yaml
@@ -2852,9 +2852,9 @@ areas:
   items:
   - - EXPCANDYL
     - 2
-  - - PPUP
-    - 2
-  - - WISEGLASSES
+  - - MAXETHER
+    - 1
+  - - POWERHERB
     - 1
   spec: 695_oa_hart_s_run_burrow.yaml
   arrive:
@@ -2888,9 +2888,9 @@ areas:
   items:
   - - EXPCANDYL
     - 2
-  - - PPUP
-    - 2
-  - - MUSCLEBAND
+  - - MAXETHER
+    - 1
+  - - MENTALHERB
     - 1
   spec: 713_oa_frostfang_pass_rime_grotto.yaml
   arrive:
@@ -2931,8 +2931,8 @@ areas:
   items:
   - - EXPCANDYL
     - 2
-  - - PPUP
-    - 2
+  - - MAXETHER
+    - 1
   - - FIRESTONE
     - 1
   spec: 694_oa_gossamer_heartwood_burrow.yaml
@@ -2968,9 +2968,9 @@ areas:
   items:
   - - EXPCANDYL
     - 2
-  - - PPUP
-    - 2
-  - - QUICKCLAW
+  - - MAXETHER
+    - 1
+  - - TELLURICSEED
     - 1
   spec: 689_oa_hoarwood_burrow.yaml
   arrive:
@@ -3007,9 +3007,9 @@ areas:
   items:
   - - EXPCANDYL
     - 2
-  - - PPUP
-    - 2
-  - - MUSCLEBAND
+  - - MAXETHER
+    - 1
+  - - MENTALHERB
     - 1
   spec: 714_oa_frostfang_pass_frost_den.yaml
   arrive:
@@ -3045,8 +3045,8 @@ areas:
   items:
   - - EXPCANDYL
     - 3
-  - - ABILITYCAPSULE
-    - 1
+  - - REVIVE
+    - 2
   - - DRAGONFANG
     - 1
   spec: 722_oa_cloudstair_cable_cut.yaml
@@ -3083,7 +3083,7 @@ areas:
   items:
   - - EXPCANDYL
     - 3
-  - - PPMAX
+  - - MAXETHER
     - 1
   - - BLACKBELT
     - 1
@@ -3121,7 +3121,7 @@ areas:
   items:
   - - EXPCANDYL
     - 3
-  - - PPMAX
+  - - MAXETHER
     - 1
   - - METALCOAT
     - 1
@@ -3160,7 +3160,7 @@ areas:
   items:
   - - EXPCANDYL
     - 3
-  - - PPMAX
+  - - MAXETHER
     - 1
   - - HARDSTONE
     - 1
@@ -3198,7 +3198,7 @@ areas:
   items:
   - - EXPCANDYL
     - 3
-  - - PPMAX
+  - - MAXETHER
     - 1
   - - THUNDERSTONE
     - 1
@@ -3239,9 +3239,9 @@ areas:
   items:
   - - EXPCANDYL
     - 3
-  - - PPMAX
+  - - MAXETHER
     - 1
-  - - WISEGLASSES
+  - - POWERHERB
     - 1
   spec: 737_oa_wired_wood_hollow.yaml
   arrive:
@@ -3279,7 +3279,7 @@ areas:
   items:
   - - EXPCANDYL
     - 3
-  - - PPMAX
+  - - MAXETHER
     - 1
   - - NEVERMELTICE
     - 1
@@ -3317,7 +3317,7 @@ areas:
   items:
   - - EXPCANDYL
     - 3
-  - - PPMAX
+  - - MAXETHER
     - 1
   - - FIRESTONE
     - 1
@@ -3355,9 +3355,9 @@ areas:
   items:
   - - EXPCANDYL
     - 3
-  - - PPMAX
+  - - MAXETHER
     - 1
-  - - SCOPELENS
+  - - MAGICALSEED
     - 1
   spec: 734_oa_antumbra_threshold_den.yaml
   arrive:
@@ -3396,9 +3396,9 @@ areas:
   items:
   - - EXPCANDYL
     - 3
-  - - ABILITYCAPSULE
+  - - MAXELIXIR
     - 1
-  - - QUICKCLAW
+  - - TELLURICSEED
     - 1
   spec: 759_oa_obsidian_barrows_sand_den.yaml
   arrive:
@@ -3437,7 +3437,7 @@ areas:
   items:
   - - EXPCANDYL
     - 3
-  - - ABILITYCAPSULE
+  - - MAXELIXIR
     - 1
   - - THUNDERSTONE
     - 1
@@ -3476,7 +3476,7 @@ areas:
   items:
   - - EXPCANDYL
     - 3
-  - - ABILITYCAPSULE
+  - - MAXELIXIR
     - 1
   - - THUNDERSTONE
     - 1
@@ -3516,7 +3516,7 @@ areas:
   items:
   - - EXPCANDYL
     - 3
-  - - ABILITYCAPSULE
+  - - MAXELIXIR
     - 1
   - - SUNSTONE
     - 1
@@ -3557,7 +3557,7 @@ areas:
   items:
   - - EXPCANDYL
     - 3
-  - - ABILITYCAPSULE
+  - - MAXELIXIR
     - 1
   - - METALCOAT
     - 1
@@ -3598,7 +3598,7 @@ areas:
   items:
   - - EXPCANDYL
     - 3
-  - - ABILITYCAPSULE
+  - - MAXELIXIR
     - 1
   - - METALCOAT
     - 1
@@ -3637,7 +3637,7 @@ areas:
   items:
   - - EXPCANDYL
     - 3
-  - - ABILITYCAPSULE
+  - - MAXELIXIR
     - 1
   - - DUSKSTONE
     - 1
@@ -3677,7 +3677,7 @@ areas:
   items:
   - - EXPCANDYL
     - 3
-  - - ABILITYCAPSULE
+  - - MAXELIXIR
     - 1
   - - SILKSCARF
     - 1
@@ -3719,9 +3719,9 @@ areas:
   items:
   - - EXPCANDYXL
     - 1
-  - - PPMAX
+  - - MAXETHER
     - 1
-  - - WISEGLASSES
+  - - POWERHERB
     - 1
   spec: 782_oa_hindmoor_veil_hollow.yaml
   arrive:
@@ -3758,9 +3758,9 @@ areas:
   items:
   - - EXPCANDYXL
     - 1
-  - - PPMAX
+  - - MAXETHER
     - 1
-  - - QUICKCLAW
+  - - TELLURICSEED
     - 1
   spec: 786_oa_darkglass_mine_dune_grotto.yaml
   arrive:
@@ -3801,7 +3801,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 1
-  - - PPMAX
+  - - MAXETHER
     - 1
   - - MOONSTONE
     - 1
@@ -3840,9 +3840,9 @@ areas:
   items:
   - - EXPCANDYXL
     - 1
-  - - PPMAX
+  - - MAXETHER
     - 1
-  - - WEAKNESSPOLICY
+  - - WHITEHERB
     - 1
   spec: 787_oa_duneholt_undersands_sand_den.yaml
   arrive:
@@ -3881,7 +3881,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 1
-  - - PPMAX
+  - - MAXETHER
     - 1
   - - MYSTICWATER
     - 1
@@ -3923,7 +3923,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 1
-  - - PPMAX
+  - - MAXETHER
     - 1
   - - MIRACLESEED
     - 1
@@ -3962,7 +3962,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 1
-  - - PPMAX
+  - - MAXETHER
     - 1
   - - POISONBARB
     - 1
@@ -4005,7 +4005,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 1
-  - - PPMAX
+  - - MAXETHER
     - 1
   - - POISONBARB
     - 1
@@ -4044,7 +4044,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 1
-  - - PPMAX
+  - - MAXETHER
     - 1
   - - CHARCOAL
     - 1
@@ -4085,7 +4085,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 1
-  - - PPMAX
+  - - MAXETHER
     - 1
   - - ICESTONE
     - 1
@@ -4127,7 +4127,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 1
-  - - PPMAX
+  - - MAXETHER
     - 1
   - - MAGNET
     - 1
@@ -4166,9 +4166,9 @@ areas:
   items:
   - - EXPCANDYXL
     - 1
-  - - PPMAX
+  - - MAXETHER
     - 1
-  - - WISEGLASSES
+  - - POWERHERB
     - 1
   spec: 792_oa_darkglass_mine_sand_den.yaml
   arrive:
@@ -4209,9 +4209,9 @@ areas:
   items:
   - - EXPCANDYXL
     - 1
-  - - PPMAX
+  - - MAXETHER
     - 1
-  - - SHELLBELL
+  - - SYNTHETICSEED
     - 1
   spec: 793_oa_jawbone_ridge_glyph_hollow.yaml
   arrive:
@@ -4248,7 +4248,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 1
-  - - PPMAX
+  - - MAXETHER
     - 1
   - - SOFTSAND
     - 1
@@ -4289,9 +4289,9 @@ areas:
   items:
   - - EXPCANDYXL
     - 1
-  - - PPMAX
+  - - MAXETHER
     - 1
-  - - WISEGLASSES
+  - - POWERHERB
     - 1
   spec: 795_oa_darkglass_mine_glyph_hollow.yaml
   arrive:
@@ -4331,7 +4331,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 1
-  - - PPMAX
+  - - MAXETHER
     - 1
   - - SPELLTAG
     - 1
@@ -4370,7 +4370,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 1
-  - - PPMAX
+  - - MAXETHER
     - 1
   - - DRAGONFANG
     - 1
@@ -4413,7 +4413,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 1
-  - - PPMAX
+  - - MAXETHER
     - 1
   - - MAGNET
     - 1
@@ -4452,7 +4452,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 1
-  - - PPMAX
+  - - MAXETHER
     - 1
   - - SHINYSTONE
     - 1
@@ -4493,9 +4493,9 @@ areas:
   items:
   - - EXPCANDYXL
     - 1
-  - - PPMAX
+  - - MAXETHER
     - 1
-  - - QUICKCLAW
+  - - TELLURICSEED
     - 1
   spec: 802_oa_darkglass_mine_sand_den_2.yaml
   arrive:
@@ -4535,7 +4535,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 1
-  - - PPMAX
+  - - MAXETHER
     - 1
   - - NEVERMELTICE
     - 1
@@ -4574,9 +4574,9 @@ areas:
   items:
   - - EXPCANDYXL
     - 1
-  - - PPMAX
+  - - MAXETHER
     - 1
-  - - MUSCLEBAND
+  - - MENTALHERB
     - 1
   spec: 807_oa_darkglass_mine_glyph_hollow_2.yaml
   arrive:
@@ -4617,7 +4617,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 1
-  - - PPMAX
+  - - MAXETHER
     - 1
   - - TWISTEDSPOON
     - 1
@@ -4656,7 +4656,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 1
-  - - PPMAX
+  - - MAXETHER
     - 1
   - - SOFTSAND
     - 1
@@ -4697,9 +4697,9 @@ areas:
   items:
   - - EXPCANDYXL
     - 1
-  - - PPMAX
+  - - MAXETHER
     - 1
-  - - QUICKCLAW
+  - - TELLURICSEED
     - 1
   spec: 813_oa_darkglass_mine_glyph_hollow_3.yaml
   arrive:
@@ -4739,7 +4739,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 1
-  - - PPMAX
+  - - MAXETHER
     - 1
   - - SUNSTONE
     - 1
@@ -4778,7 +4778,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 1
-  - - PPMAX
+  - - MAXETHER
     - 1
   - - SUNSTONE
     - 1
@@ -4816,7 +4816,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
+  - - MAXELIXIR
     - 1
   - - SILVERPOWDER
     - 1
@@ -4856,7 +4856,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
+  - - MAXELIXIR
     - 1
   - - ICESTONE
     - 1
@@ -4893,7 +4893,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
+  - - MAXELIXIR
     - 1
   - - THUNDERSTONE
     - 1
@@ -4932,9 +4932,9 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
+  - - MAXELIXIR
     - 1
-  - - WEAKNESSPOLICY
+  - - WHITEHERB
     - 1
   spec: 819_oa_barrow_of_the_wardens_shade_grotto.yaml
   arrive:
@@ -4973,7 +4973,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
+  - - MAXELIXIR
     - 1
   - - THUNDERSTONE
     - 1
@@ -5011,7 +5011,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
+  - - MAXELIXIR
     - 1
   - - MIRACLESEED
     - 1
@@ -5051,7 +5051,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
+  - - MAXELIXIR
     - 1
   - - MAGNET
     - 1
@@ -5088,7 +5088,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
+  - - MAXELIXIR
     - 1
   - - TWISTEDSPOON
     - 1
@@ -5127,9 +5127,9 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
+  - - MAXELIXIR
     - 1
-  - - WEAKNESSPOLICY
+  - - WHITEHERB
     - 1
   spec: 834_oa_barrow_of_the_wardens_mirror_den.yaml
   arrive:
@@ -5168,7 +5168,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
+  - - MAXELIXIR
     - 1
   - - SHARPBEAK
     - 1
@@ -5206,7 +5206,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
+  - - MAXELIXIR
     - 1
   - - SILVERPOWDER
     - 1
@@ -5246,9 +5246,9 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
+  - - MAXELIXIR
     - 1
-  - - ABILITYCAPSULE
+  - - ELEMENTALSEED
     - 1
   spec: 837_oa_slag_mesa_den.yaml
   arrive:
@@ -5283,7 +5283,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
+  - - MAXELIXIR
     - 1
   - - DRAGONFANG
     - 1
@@ -5322,9 +5322,9 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
+  - - MAXELIXIR
     - 1
-  - - ROCKYHELMET
+  - - BIGNUGGET
     - 1
   spec: 842_oa_barrow_of_the_wardens_dusk_hole.yaml
   arrive:
@@ -5363,7 +5363,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
+  - - MAXELIXIR
     - 1
   - - DUSKSTONE
     - 1
@@ -5401,7 +5401,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
+  - - MAXELIXIR
     - 1
   - - CHARCOAL
     - 1
@@ -5441,7 +5441,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
+  - - MAXELIXIR
     - 1
   - - LEAFSTONE
     - 1
@@ -5481,9 +5481,9 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
-    - 2
-  - - ABILITYCAPSULE
+  - - MAXREVIVE
+    - 1
+  - - ELEMENTALSEED
     - 1
   spec: 849_oa_lightless_deep_soot_cellar.yaml
   arrive:
@@ -5523,9 +5523,9 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
-    - 2
-  - - QUICKCLAW
+  - - MAXREVIVE
+    - 1
+  - - TELLURICSEED
     - 1
   spec: 853_oa_blindwater_fernhole.yaml
   arrive:
@@ -5567,9 +5567,9 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
-    - 2
-  - - QUICKCLAW
+  - - MAXREVIVE
+    - 1
+  - - TELLURICSEED
     - 1
   spec: 854_oa_gloamwood_verge_rootway.yaml
   arrive:
@@ -5609,8 +5609,8 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
-    - 2
+  - - MAXREVIVE
+    - 1
   - - DRAGONFANG
     - 1
   spec: 855_oa_lightless_deep_gutter_hole.yaml
@@ -5649,8 +5649,8 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
-    - 2
+  - - MAXREVIVE
+    - 1
   - - SPELLTAG
     - 1
   spec: 856_oa_lightless_deep_drain_den.yaml
@@ -5691,9 +5691,9 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
-    - 2
-  - - WEAKNESSPOLICY
+  - - MAXREVIVE
+    - 1
+  - - WHITEHERB
     - 1
   spec: 857_oa_blindwater_burrow.yaml
   arrive:
@@ -5735,9 +5735,9 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
-    - 2
-  - - ABILITYCAPSULE
+  - - MAXREVIVE
+    - 1
+  - - ELEMENTALSEED
     - 1
   spec: 858_oa_gloamwood_verge_fernhole.yaml
   arrive:
@@ -5777,8 +5777,8 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
-    - 2
+  - - MAXREVIVE
+    - 1
   - - BLACKGLASSES
     - 1
   spec: 859_oa_lightless_deep_rat_run.yaml
@@ -5817,8 +5817,8 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
-    - 2
+  - - MAXREVIVE
+    - 1
   - - FIRESTONE
     - 1
   spec: 862_oa_lightless_deep_sump.yaml
@@ -5859,8 +5859,8 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
-    - 2
+  - - MAXREVIVE
+    - 1
   - - BLACKBELT
     - 1
   spec: 863_oa_blindwater_grotto.yaml
@@ -5903,8 +5903,8 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
-    - 2
+  - - MAXREVIVE
+    - 1
   - - NEVERMELTICE
     - 1
   spec: 866_oa_gloamwood_verge_den.yaml
@@ -5945,8 +5945,8 @@ areas:
   items:
   - - EXPCANDYXL
     - 2
-  - - ABILITYCAPSULE
-    - 2
+  - - MAXREVIVE
+    - 1
   - - SHARPBEAK
     - 1
   spec: 867_oa_lightless_deep_rust_hollow.yaml
@@ -5988,7 +5988,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 3
-  - - ABILITYPATCH
+  - - PPUP
     - 1
   - - POISONBARB
     - 1
@@ -6030,7 +6030,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 3
-  - - ABILITYPATCH
+  - - PPUP
     - 1
   - - SOFTSAND
     - 1
@@ -6073,7 +6073,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 3
-  - - ABILITYPATCH
+  - - PPUP
     - 1
   - - WIDELENS
     - 1
@@ -6105,7 +6105,7 @@ areas:
   items:
   - - EXPCANDYL
     - 3
-  - - ABILITYCAPSULE
+  - - MAXELIXIR
     - 1
   - - DAWNSTONE
     - 1
@@ -6137,7 +6137,7 @@ areas:
   items:
   - - EXPCANDYL
     - 3
-  - - ABILITYCAPSULE
+  - - MAXELIXIR
     - 1
   - - LEAFSTONE
     - 1
@@ -6169,7 +6169,7 @@ areas:
   items:
   - - EXPCANDYL
     - 3
-  - - ABILITYCAPSULE
+  - - MAXELIXIR
     - 1
   - - SILKSCARF
     - 1
@@ -6212,7 +6212,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 3
-  - - ABILITYPATCH
+  - - PPUP
     - 1
   - - TWISTEDSPOON
     - 1
@@ -6255,7 +6255,7 @@ areas:
   items:
   - - EXPCANDYXL
     - 3
-  - - ABILITYPATCH
+  - - PPUP
     - 1
   - - MIRACLESEED
     - 1

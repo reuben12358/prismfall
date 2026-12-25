@@ -103,8 +103,8 @@ events:
   - trigger: action
     move: fixed
     commands:
-    - {script: "if pfm?(:x1_twin_stones_done)\n  pbMessage(_INTL(\"The ancient alcove is empty — you already claimed the Leftovers.\"))\nelse\n  pbSEPlay(\"Mining\
-        \ found all\", 90, 105) rescue nil\n  pbReceiveItem(:LEFTOVERS)\n  pfm_set(:x1_twin_stones_done)\nend"}
+    - {script: "if pfm?(:x1_twin_stones_done)\n  pbMessage(_INTL(\"The ancient alcove is empty — you already claimed the Eviolite.\"))\nelse\n  pbSEPlay(\"Mining\
+        \ found all\", 90, 105) rescue nil\n  pbReceiveItem(:EVIOLITE)\n  pfm_set(:x1_twin_stones_done)\nend"}
     graphic: {sprite: Object ball, dir: down}
 - type: event
   name: Twin Plate 1

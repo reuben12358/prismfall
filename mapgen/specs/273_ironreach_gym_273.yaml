@@ -267,7 +267,7 @@ events:
 
         pbReceiveItem(:BLACKBELT, 1)
 
-        pbReceiveItem(:EXPERTBELT, 1)
+        pbReceiveItem(:MENTALHERB, 1)
 
         pbMessage(_INTL("A folded order slip rests at the bottom: ''MARROWGATE — SEALED AF 285 — BY ORDER. Forgive me.''"))
 

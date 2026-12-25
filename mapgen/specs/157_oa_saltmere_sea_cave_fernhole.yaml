@@ -34,5 +34,5 @@ events:
   name: OA item 2
 - type: item
   at: [22, 11]
-  item: MUSCLEBAND
+  item: MENTALHERB
   name: OA item 3

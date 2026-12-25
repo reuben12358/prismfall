@@ -705,9 +705,8 @@ events:
   - trigger: action
     move: fixed
     commands:
-    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif pfm?(:x4_cracked_glyph_done)\n  pbMessage(_INTL(\"The Glyph Seal rests open — you\
-        \ already claimed the Ability Patch.\"))\nelsif m.length >= 29\n  pbSEPlay(\"Mining found all\", 95, 105) rescue nil\n  pbMessage(_INTL(\"Every cracked tile\
-        \ answered in one unbroken walk! The Seal yields its prize!\"))\n  pbReceiveItem(:ABILITYPATCH)\n  pfm_set(:x4_cracked_glyph_done)\nelse\n  pbMessage(_INTL(\"\
+    - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\nif pfm?(:x4_cracked_glyph_done)\n  pbMessage(_INTL(\"The Glyph Seal rests open — you already claimed the Leftovers.\"))\nelsif m.length >= 29\n  pbSEPlay(\"Mining found all\", 95, 105) rescue nil\n  pbMessage(_INTL(\"Every cracked tile\
+        \ answered in one unbroken walk! The Seal yields its prize!\"))\n  pbReceiveItem(:LEFTOVERS)\n  pfm_set(:x4_cracked_glyph_done)\nelse\n  pbMessage(_INTL(\"\
         The Seal refuses to yield — {1} of 29 cracked tiles crossed so far!\", m.length))\nend"}
     graphic: {sprite: Object ball, dir: down}
 tone: [-14, -10, 12, 12]

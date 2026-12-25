@@ -1543,8 +1543,8 @@ events:
       else:
       - if: pfm?(:sq10_nickit_beaten)
         then:
-        - 'Saltmere Baker: Caught the little rascal red-pawed? Bless you—take this Amulet Coin! Half the market owes you lunch!'
-        - {script: 'pbReceiveItem(:AMULETCOIN)'}
+        - 'Saltmere Baker: Caught the little rascal red-pawed? Bless you—take this Nugget! Half the market owes you lunch!'
+        - {script: 'pbReceiveItem(:NUGGET)'}
         - {script: 'pfm_set(:sq10_nickit_done)'}
         else:
         - if: pfm_count(:sq10_chase) == 0

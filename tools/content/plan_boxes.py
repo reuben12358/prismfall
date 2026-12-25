@@ -76,17 +76,24 @@ BUZZWOLE PHEROMOSA XURKITREE CELESTEELA KARTANA GUZZLORD STAKATAKA BLACEPHALON Z
 FLUTTERMANE SLITHERWING SANDYSHOCKS IRONTREADS IRONBUNDLE IRONHANDS IRONJUGULIS IRONMOTH IRONTHORNS ROARINGMOON
 IRONVALIANT WALKINGWAKE IRONLEAVES GOUGINGFIRE RAGINGBOLT IRONBOULDER IRONCROWN WOCHIEN CHIENPAO TINGLU CHIYU OKIDOGI
 MUNKIDORI FEZANDIPITI OGERPON TERAPAGOS PECHARUNT KORAIDON MIRAIDON UNOWN SMEARGLE DITTO SHEDINJA'''.split())
-ITEMS = {1: [['GREATBALL', 3], ['SUPERPOTION', 2]], 2: [['GREATBALL', 3], ['EXPCANDYS', 2]], 3: [['EXPCANDYS', 3], ['HEARTSCALE', 1]],
-         4: [['ULTRABALL', 2], ['EXPCANDYM', 2]], 5: [['EXPCANDYM', 2], ['HEARTSCALE', 2]], 6: [['ULTRABALL', 3], ['PPUP', 1]],
-         7: [['EXPCANDYM', 3], ['HEARTSCALE', 2]], 8: [['EXPCANDYM', 3], ['PPUP', 1]], 9: [['EXPCANDYL', 2], ['HEARTSCALE', 2]],
-         10: [['EXPCANDYL', 2], ['PPUP', 2]], 11: [['EXPCANDYL', 3], ['ABILITYCAPSULE', 1]], 12: [['EXPCANDYL', 3], ['PPMAX', 1]],
-         13: [['EXPCANDYL', 3], ['ABILITYCAPSULE', 1]], 14: [['EXPCANDYXL', 1], ['PPMAX', 1]], 15: [['EXPCANDYXL', 2], ['ABILITYCAPSULE', 1]],
-         16: [['EXPCANDYXL', 2], ['PPMAX', 1]], 17: [['EXPCANDYXL', 2], ['ABILITYCAPSULE', 2]], 18: [['EXPCANDYXL', 3], ['ABILITYPATCH', 1]]}
+# What a side cave or an item box holds besides its one extra (2026-12-25, the item curve: design/content/item_curve.yaml).
+# Until then every cave and box from Chapter 6 on held a PP Up, a PP Max or an Ability Capsule (Chapter 18: an Ability Patch):
+# 57 Capsules, 35 PP Max and 38 PP Ups from the caves alone, where Reborn and Rejuvenation hand out about a dozen of each in a
+# whole game. Now: Ethers and Elixirs, Revives, one Heart Scale, and a PP Up from Chapter 16.
+ITEMS = {1: [['GREATBALL', 3], ['SUPERPOTION', 2]], 2: [['GREATBALL', 3], ['EXPCANDYS', 2]], 3: [['EXPCANDYS', 3], ['ETHER', 1]],
+         4: [['ULTRABALL', 2], ['EXPCANDYM', 2]], 5: [['EXPCANDYM', 2], ['HEARTSCALE', 1]], 6: [['ULTRABALL', 3], ['ETHER', 1]],
+         7: [['EXPCANDYM', 3], ['HEARTSCALE', 1]], 8: [['EXPCANDYM', 3], ['ELIXIR', 1]], 9: [['EXPCANDYL', 2], ['HEARTSCALE', 1]],
+         10: [['EXPCANDYL', 2], ['MAXETHER', 1]], 11: [['EXPCANDYL', 3], ['REVIVE', 2]], 12: [['EXPCANDYL', 3], ['MAXETHER', 1]],
+         13: [['EXPCANDYL', 3], ['MAXELIXIR', 1]], 14: [['EXPCANDYXL', 1], ['MAXETHER', 1]], 15: [['EXPCANDYXL', 2], ['MAXELIXIR', 1]],
+         16: [['EXPCANDYXL', 2], ['PPUP', 1]], 17: [['EXPCANDYXL', 2], ['MAXREVIVE', 1]], 18: [['EXPCANDYXL', 3], ['PPUP', 1]]}
+# The extra. Nine strong held items came out of it the same day (Eviolite, Rocky Helmet, Weakness Policy, Muscle Band, Wise Glasses,
+# Scope Lens, Quick Claw, Shell Bell, and the Ability Capsule): each is placed by hand where the curve allows it. In their places,
+# at the same positions so no other cave changes: field seeds, the one-use herbs, a Max Ether and a Big Nugget.
 EXTRA_ITEMS = ['MIRACLESEED', 'CHARCOAL', 'MYSTICWATER', 'MAGNET', 'NEVERMELTICE', 'BLACKBELT', 'POISONBARB', 'SOFTSAND',
-               'SHARPBEAK', 'TWISTEDSPOON', 'SILVERPOWDER', 'HARDSTONE', 'SPELLTAG', 'DRAGONFANG', 'BLACKGLASSES',
-               'METALCOAT', 'SILKSCARF', 'FIRESTONE', 'WATERSTONE', 'THUNDERSTONE', 'LEAFSTONE', 'MOONSTONE', 'SUNSTONE',
-               'DUSKSTONE', 'SHINYSTONE', 'DAWNSTONE', 'ICESTONE', 'ABILITYCAPSULE', 'SCOPELENS', 'QUICKCLAW',
-               'SHELLBELL', 'WIDELENS', 'MUSCLEBAND', 'WISEGLASSES', 'EVIOLITE', 'ROCKYHELMET', 'WEAKNESSPOLICY']
+               'SHARPBEAK', 'TWISTEDSPOON', 'SILVERPOWDER', 'HARDSTONE', 'SPELLTAG', 'DRAGONFANG', 'BLACKGLASSES', 'METALCOAT',
+               'SILKSCARF', 'FIRESTONE', 'WATERSTONE', 'THUNDERSTONE', 'LEAFSTONE', 'MOONSTONE', 'SUNSTONE', 'DUSKSTONE',
+               'SHINYSTONE', 'DAWNSTONE', 'ICESTONE', 'ELEMENTALSEED', 'MAGICALSEED', 'TELLURICSEED', 'SYNTHETICSEED', 'WIDELENS',
+               'MENTALHERB', 'POWERHERB', 'MAXETHER', 'BIGNUGGET', 'WHITEHERB']
 
 RIDDLES = [
     ("I copy whatever stands in front of me and have no face of my own.", ["Ditto", "Mimikyu", "Zoroark", "Kecleon"], 0),

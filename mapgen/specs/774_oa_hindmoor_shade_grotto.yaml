@@ -30,7 +30,7 @@ events:
   name: OA item 1
 - type: item
   at: [21, 8]
-  item: PPMAX
+  item: MAXETHER
   name: OA item 2
 - type: item
   at: [24, 11]

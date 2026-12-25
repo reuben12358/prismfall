@@ -713,7 +713,7 @@ pf_reboot_simple_quest(tr, :CB_CORVIN_WENLOW_1, {
   :rank => 2, :points => 2, :rec_level => 50, :chapter => 8, :unlock => "badges >= 5", :tags => [:bond],
   :summary => "Help Wenlow sneak a bowl of hot broth onto Dr. Corvin's desk before he collapses from a double shift.",
   :steps => { :ask => "Distract Dr. Corvin's chart review while Wenlow sets down the broth." },
-  :reward => { :items => [[:LEFTOVERS, 1]] }
+  :reward => { :items => [[:SITRUSBERRY, 3]] }
 }, [
   pf_cry.call(:CHANSEY),
   [:WENLOW, :neutral, "Psst — \\PN! Remember my Ebbmouth bandage tin? Made it to Mirefen! Only slight snag: Dr. Corvin hasn't eaten since yesterday's ward rounds, and he's been snapping at anyone who comes near his desk with a tray."],
@@ -738,7 +738,7 @@ pf_reboot_simple_quest(tr, :CB_CORVIN_WENLOW_1, {
       { :end => true }
     ]]
   ] },
-  [:CORVIN, :deadpan, "Hmph. Not half bad, Wenlow — barely oversalted. Both of you take these Leftovers from the ward pantry and get some honest sleep before I lock the doors."],
+  [:CORVIN, :deadpan, "Hmph. Not half bad, Wenlow — barely oversalted. Both of you take these Sitrus Berries from the ward pantry and get some honest sleep before I lock the doors."],
   [:WENLOW, :happy, "Yes!! He actually picked up the spoon! Best Mirefen supper of the week, \\PN!"]
 ], [
   [:WENLOW, :happy, "Empty bowl sitting neat beside his ledger, and Corvin only grumbled twice when Chansey wiped his desk! I'm calling that a medical miracle."]
@@ -750,7 +750,7 @@ pf_reboot_simple_quest(tr, :PD_SABLEYE_WARD, {
   :rank => 2, :points => 2, :rec_level => 50, :chapter => 8, :unlock => "badges >= 5", :tags => [:lore, :kindness],
   :summary => "Befriend the Quiet Ward's faithful Sableye that refuses to eat a single crystal off its sleeping trainer's hand.",
   :steps => { :ask => "Bring a fresh Hard Stone snack to the Quiet Ward's Sableye." },
-  :reward => { :items => [[:EVIOLITE, 1]] }
+  :reward => { :items => [[:STARPIECE, 1]] }
 }, [
   pf_cry.call(:SABLEYE),
   [:WARD_NURSE, :sad, "Look quietly past the third curtain — see that little Sableye perched on the folding stool beside Cot Twelve?"],
@@ -774,7 +774,7 @@ pf_reboot_simple_quest(tr, :PD_SABLEYE_WARD, {
     ]]
   ] },
   pf_cry.call(:SABLEYE),
-  [:WARD_NURSE, :happy, "Oh — look what it pulled out from behind the stool leg and pressed into your palm: a gleaming Eviolite! It wants you to keep fighting until these cots wake up."]
+  [:WARD_NURSE, :happy, "Oh — look what it pulled out from behind the stool leg and pressed into your palm: a gleaming Star Piece! It wants you to keep fighting until these cots wake up."]
 ], [
   [:WARD_NURSE, :happy, "Our faithful little Sableye's eating properly every evening now — and still guarding its trainer's hand without a scratch on the crystal."]
 ])
@@ -785,7 +785,7 @@ pf_reboot_simple_quest(tr, :CB_KAITO_2, {
   :rank => 3, :points => 3, :rec_level => 55, :chapter => 9, :unlock => "badges >= 6", :tags => [:bond],
   :summary => "Spar with Kaito and Riolu in Ironreach as an iron mine gate clangs shut — awakening Kaito's Marrowgate memory.",
   :steps => { :ask => "Hold a twilight spar beside Kaito in Ironreach." },
-  :reward => { :items => [[:EXPERTBELT, 1]] }
+  :reward => { :items => [[:FOCUSSASH, 1]] }
 }, [
   { :se => "Battle damage normal" },
   pf_cry.call(:RIOLU),
@@ -811,7 +811,7 @@ pf_reboot_simple_quest(tr, :CB_KAITO_2, {
       { :end => true }
     ]]
   ] },
-  [:KAITO, :happy, "Keep this Expert Belt, \\PN. You've outgrown rookie footing. And when we reach Antumbra's Lucent... ask me aloud what I signed at Marrowgate. I won't look away next time."]
+  [:KAITO, :happy, "Keep this Focus Sash, \\PN. You've outgrown rookie footing. And when we reach Antumbra's Lucent... ask me aloud what I signed at Marrowgate. I won't look away next time."]
 ], [
   pf_cry.call(:RIOLU),
   [:KAITO, :neutral, "Riolu's ears are up and steady on the ridge wind now. Whatever waits at Lucent, we walk in eyes open."]

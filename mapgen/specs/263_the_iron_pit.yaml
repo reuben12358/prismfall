@@ -499,7 +499,7 @@ events:
         \ && Prismfall.respond_to?(:cameo_battle)\n            Prismfall.cameo_battle(:FESTIVAL_GARRET, \"Garret\", 1, field: :COLOSSEUM)\n          else\n      \
         \      setBattleRule(\"canLose\")\n            setBattleRule(\"field\", :COLOSSEUM) if defined?(FieldEffects)\n            TrainerBattle.start(:FESTIVAL_GARRET,\
         \ \"Garret\", 1)\n          end\n    if won\n      pbMessage(_INTL(\"\\\\pf[GARRET,happy]Garret: ...Alright. You don't fold. Kaito was right about this place.\"\
-        ))\n      pbReceiveItem(:BLACKBELT)\n      pbReceiveItem(:EXPERTBELT)\n      $game_switches[183] = true\n      $game_variables[123] = $game_variables[123].to_i\
+        ))\n      pbReceiveItem(:BLACKBELT)\n      pbReceiveItem(:FOCUSSASH)\n      $game_switches[183] = true\n      $game_variables[123] = $game_variables[123].to_i\
         \ + 1\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret: Keep those. If you ever hear word of a brown-haired girl\
         \ named Eden, you know where to find me.\"))\n    else\n      $player.heal_party if $player\n      pbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret: Hit harder\
         \ next time. Catch your breath — I'm not moving till I check the deeper shafts.\"))\n    end\n  end\nend"}
@@ -525,7 +525,7 @@ events:
         \ && Prismfall.respond_to?(:cameo_battle)\n            Prismfall.cameo_battle(:FESTIVAL_GARRET, \"Garret\", 1, field: :COLOSSEUM)\n          else\n      \
         \      setBattleRule(\"canLose\")\n            setBattleRule(\"field\", :COLOSSEUM) if defined?(FieldEffects)\n            TrainerBattle.start(:FESTIVAL_GARRET,\
         \ \"Garret\", 1)\n          end\n    if won\n      pbMessage(_INTL(\"\\\\pf[GARRET,happy]Garret: ...Alright. You don't fold. Kaito was right about this place.\"\
-        ))\n      pbReceiveItem(:BLACKBELT)\n      pbReceiveItem(:EXPERTBELT)\n      $game_switches[183] = true\n      $game_variables[123] = $game_variables[123].to_i\
+        ))\n      pbReceiveItem(:BLACKBELT)\n      pbReceiveItem(:FOCUSSASH)\n      $game_switches[183] = true\n      $game_variables[123] = $game_variables[123].to_i\
         \ + 1\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret: Keep those. If you ever hear word of a brown-haired girl\
         \ named Eden, you know where to find me.\"))\n    else\n      $player.heal_party if $player\n      pbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret: Hit harder\
         \ next time. Catch your breath — I'm not moving till I check the deeper shafts.\"))\n    end\n  end\nend"}

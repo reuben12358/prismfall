@@ -236,8 +236,8 @@ events:
     move: fixed
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {}); up = (st[:x6] ||= [true, false, true, true])\nif pfm?(:x6_lift_shafts_done)\n  pbMessage(_INTL(\"The service\
-        \ lockbox is empty — you already claimed the Eviolite.\"))\nelsif up[2]\n  pbSEPlay(\"Mining found all\", 90, 105) rescue nil\n  pbMessage(_INTL(\"Lift C\
-        \ holds steady at Floor 3 — the top safety interlock releases!\"))\n  pbReceiveItem(:EVIOLITE)\n  pfm_set(:x6_lift_shafts_done)\nelse\n  pbMessage(_INTL(\"\
+        \ lockbox is empty — you already claimed the Scope Lens.\"))\nelsif up[2]\n  pbSEPlay(\"Mining found all\", 90, 105) rescue nil\n  pbMessage(_INTL(\"Lift C\
+        \ holds steady at Floor 3 — the top safety interlock releases!\"))\n  pbReceiveItem(:SCOPELENS)\n  pfm_set(:x6_lift_shafts_done)\nelse\n  pbMessage(_INTL(\"\
         The Floor 3 vault interlock is red! Lift C must be waiting at Floor 3 to open it.\"))\nend"}
     graphic: {sprite: Object ball, dir: down}
 raw: data/raw/940.npy

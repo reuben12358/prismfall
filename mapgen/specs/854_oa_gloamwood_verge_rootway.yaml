@@ -30,11 +30,11 @@ events:
   name: OA item 1
 - type: item
   at: [5, 11]
-  item: ABILITYCAPSULE
+  item: MAXREVIVE
   name: OA item 2
 - type: item
   at: [9, 9]
-  item: QUICKCLAW
+  item: TELLURICSEED
   name: OA item 3
 - type: event
   name: RB Gloam-Plume Togekiss

@@ -73,7 +73,7 @@ events:
         then:
         - '\pf[SHELLY,happy]Shelly: Your forest sounds like home used to, before the city got sick. Look after it?'
         - {script: 'pbReceiveItem(:SILVERPOWDER)'}
-        - {script: 'pbReceiveItem(:BRIGHTPOWDER)'}
+        - {script: 'pbReceiveItem(:BUGGEM)'}
         - switch: [CAMEO_SHELLY_DONE, true]
         - {script: '$game_variables[123] += 1'}
         - {se: Anim/Water1}

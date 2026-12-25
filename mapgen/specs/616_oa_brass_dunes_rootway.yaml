@@ -34,7 +34,7 @@ events:
   name: OA item 2
 - type: item
   at: [20, 9]
-  item: ABILITYCAPSULE
+  item: ELEMENTALSEED
   name: OA item 3
 - type: event
   name: RB Brass-Coil Sandaconda

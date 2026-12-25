@@ -1,0 +1,41 @@
+# The item curve (Claude, 2026-12-25; design/ITEM_CURVE.md has the three-game table this comes from).
+# from:   the first chapter a free copy may turn up in (Chapter n is walked holding n - 1 badges). It is the chapter the
+#         earlier of Pokemon Reborn (E19) and Pokemon Rejuvenation (V13.5) first hands one out, a chapter or two of give
+#         for the lesser ones.
+# copies: how many free copies the main story may hold (a map counts once: a prize with three ways to win it is one).
+# Not counted: Marts, Vex's five offers (they are early on purpose: Core 079), the Ruin route's contracts, the post-game.
+# Checked by tools/audit/item_curve.py against design/benchmarks/road_kit.json.
+items:
+  LEFTOVERS:      {from: 14, copies: 3}    # Reborn 13 badges (a quest), Rejuvenation 17
+  LIFEORB:        {from: 14, copies: 2}    # 16, 13
+  CHOICEBAND:     {from: 15, copies: 3}    # 14, 15
+  CHOICESPECS:    {from: 15, copies: 3}    # 14, 15
+  CHOICESCARF:    {from: 18, copies: 2}    # 18, 17
+  ASSAULTVEST:    {from: 14, copies: 4}    # 14, 13
+  EVIOLITE:       {from: 9,  copies: 2}    # 9 (a shop, $20,000), 13; ours is behind the Twin Stones puzzle in Chapter 9
+  ROCKYHELMET:    {from: 15, copies: 2}    # 14, 14
+  EXPERTBELT:     {from: 14, copies: 5}    # 13, 14 (a shop)
+  HEAVYDUTYBOOTS: {from: 13, copies: 1}    # -, 12
+  AMULETCOIN:     {from: 15, copies: 1}    # 14, 15
+  ABILITYPATCH:   {from: 14, copies: 6}    # neither game has one before its last chapters
+  WEAKNESSPOLICY: {from: 6,  copies: 3}    # 5, 5
+  MUSCLEBAND:     {from: 7,  copies: 5}    # 16, 6
+  WISEGLASSES:    {from: 4,  copies: 3}    # 14, 6; Rook's own pair (his bond quest) is the early one
+  SHELLBELL:      {from: 4,  copies: 4}    # -, 6
+  SCOPELENS:      {from: 4,  copies: 2}    # 7 (a shop), 4
+  QUICKCLAW:      {from: 8,  copies: 2}    # 7 (a shop), 8
+  BRIGHTPOWDER:   {from: 8,  copies: 1}    # 7 (a shop), 15
+  LUMBERRY:       {from: 11, copies: 1}    # 13 (a shop), 10; ours is a plant, so it grows back
+  PPMAX:          {from: 9,  copies: 20}   # 1, 12: three and one in the whole of each game
+  PPUP:           {from: 2,  copies: 24}   # 1, 0: about a dozen in each
+  ABILITYCAPSULE: {from: 1,  copies: 18}   # 0, 1: eighteen and thirteen
+moves:            # a TM, by its move; the Wardens' own TMs are theirs to give and are not listed
+  EARTHQUAKE:   {from: 17}    # 16, 17
+  ICEBEAM:      {from: 13}    # 16, 12
+  THUNDERBOLT:  {from: 12}    # -, 12
+  FLAMETHROWER: {from: 12}    # 11, 11
+  SCALD:        {from: 15}    # 16, 14
+  UTURN:        {from: 14}    # 13, 14
+  VOLTSWITCH:   {from: 10}    # 14, 9
+  ROCKSLIDE:    {from: 14}    # 17, 13
+  XSCISSOR:     {from: 7}     # 13, 6

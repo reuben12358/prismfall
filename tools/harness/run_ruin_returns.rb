@@ -43,7 +43,9 @@ begin
   all = RR::LANDS.values.flatten
   check("no road belongs to two Plates", all.uniq.length == all.length, all.tally.select { |_k, v| v > 1 }.inspect)
   check("every one of them is a map", (all - MAPS).empty?, (all - MAPS).inspect)
-  names = JSON.parse(File.read(File.join(ROOT, "design", "maps.json")))["maps"].to_h { |m| [m["id"], m["name"]] }
+  mj = JSON.parse(File.read(File.join(ROOT, "design", "maps.json")))["maps"]
+  names = mj.to_h { |m| [m["id"], m["name"]] }
+  gym_maps = mj.select { |m| m["kind"] == "gym" }.map { |m| m["id"] }   # by kind too: a Gym room's name can change (132 became "Loomhouse Upper Lofts", 2026-12-25)
   fresh(:STANDARD, 19, true, :rb_ruin_ilana_done => true)
   people = {}
   other = {}
@@ -54,7 +56,7 @@ begin
     (RR.land(id) ? people : other)[id] = who
   end
   # Gyms and the places that stand for one, and Crownhaven's last roads, which are the story's
-  spare = other.keys.reject { |id| names[id].to_s =~ /Gym|Playhouse|Coronation|Sovereign's Ascent/ }
+  spare = other.keys.reject { |id| gym_maps.include?(id) || names[id].to_s =~ /Gym|Playhouse|Coronation|Sovereign's Ascent/ }
   check("every road trainer in the game is in one of the lands, but for the Gyms and Crownhaven", spare.empty?, spare.map { |i| [i, names[i], other[i].map { |w| w[1][1, 2] }] }.inspect)
   bare = all.reject { |id| people[id] }
   check("and there's somebody on every road listed", bare.empty?, bare.map { |i| [i, names[i]] }.inspect)

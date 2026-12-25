@@ -34,5 +34,5 @@ events:
   name: OA item 2
 - type: item
   at: [10, 10]
-  item: SCOPELENS
+  item: MAGICALSEED
   name: OA item 3

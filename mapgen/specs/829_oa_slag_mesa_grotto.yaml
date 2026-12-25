@@ -30,7 +30,7 @@ events:
   name: OA item 1
 - type: item
   at: [27, 8]
-  item: ABILITYCAPSULE
+  item: MAXELIXIR
   name: OA item 2
 - type: item
   at: [25, 13]

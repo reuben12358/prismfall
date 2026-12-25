@@ -254,7 +254,7 @@ events:
     One of them twitches.'
 - type: item
   at: [25, 6]
-  item: TM81
+  item: BUGGEM
 - type: event
   name: Bridge a 1
   at: [28, 9]

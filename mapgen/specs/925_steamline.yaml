@@ -146,7 +146,7 @@ events:
     commands: ['Isenmar lookout: From up here you see it all: the sea frozen on our side, the glass on theirs, and the steam where they meet.']
 - type: berry
   at: [5, 13]
-  berry: ASPEARBERRY
+  berry: LUMBERRY
 - type: event
   name: Trainer(4)
   at: [32, 26]

@@ -334,7 +334,7 @@ events:
   at:
   - 111
   - 31
-  item: ASSAULTVEST
+  item: ROCKYHELMET
 - type: item
   name: Hidden NUGGET
   at:

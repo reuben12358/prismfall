@@ -173,7 +173,7 @@ events:
     commands:
     - {script: "if $game_switches[831]\n  pbMessage(_INTL(\"The Silk-Loom Shrine hums gently in three-part harmony beneath the Great Sap Tree.\"))\nelsif $game_switches[541]\
         \ && $game_switches[542] && $game_switches[543]\n  pbSEPlay(\"Anim/HealBell\", 85, 120)\n  pbMessage(_INTL(\"All three Heartwood silk-threads sing in unison!\
-        \ The woven cocoon-seal parts, revealing an ancient weaver's cache!\"))\n  pbReceiveItem(:SILVERPOWDER)\n  pbReceiveItem(:LEFTOVERS)\n  $game_switches[831]\
+        \ The woven cocoon-seal parts, revealing an ancient weaver's cache!\"))\n  pbReceiveItem(:SILVERPOWDER)\n  pbReceiveItem(:WEAKNESSPOLICY)\n  $game_switches[831]\
         \ = true\nelse\n  cnt = [541, 542, 543].count { |s| $game_switches[s] }\n  pbMessage(_INTL(\"THE FOREST IS A LOOM — Draw all three ancient silk-looms taut\
         \ (West Bluff, Center Crossing, East Hive Bluff) to unseal this shrine. ({1}/3 taut)\", cnt))\nend"}
 - type: event

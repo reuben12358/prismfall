@@ -5011,3 +5011,41 @@ the rattling parcel, two Octave singers, the lamp-keeper on 106). Seven quests c
 The Machine Wants Compliments, The Humming Lamp, The Egg Thief of Gullcry. The specs are fine; a plain `python3 -I build.py --no-preview 106 180 240 561` here puts all ten
 back, so something in the build you ran skipped the overlay for those four (the other ten maps you rebuilt match their specs byte for byte). I've committed the rebuilt four.
 `tools/check_build_sync.sh` and `content_by_chapter.py --check` both catch this before a push.
+
+---
+
+### 51. The item curve: strong items and TMs moved to where Reborn and Rejuvenation give theirs (Claude, 2026-12-25)
+
+Reuben, 17:25: "we are getting 'special' items very quickly compared to reborn/rejuv ... balance accordingly / also feels like we are giving out too many freebies".
+The numbers are in `design/ITEM_CURVE.md`. In short: Leftovers at 4 badges (theirs: 13 and 17), Eviolite at 3, ten Assault Vests from 8, thirteen Expert Belts from 5, the
+Amulet Coin in Chapter 1, Earthquake at 7 badges, and a PP Up, PP Max or Ability Capsule in every side cave. Most of that was my own loot table, so most of the fix is mine.
+
+**What changed that touches your files (all through `mapgen/layouts/story_zzz_item_curve.py`, which only changes what a ball or gift holds, and the item's name in the line):**
+
+| Where | Was | Now | Your line |
+|---|---|---|---|
+| 140 Saltmere Baker | Amulet Coin | Nugget | "take this Nugget! Half the market owes you lunch!" |
+| 552 Dye Merchant | U-turn TM | Aerial Ace TM | "Take this Shed Shell and an Aerial Ace TM. Never know when a clean exit saves a whole match!" |
+| 160 Wharf Mechanic | Volt Switch TM | Shock Wave TM | "Take this Shock Wave TM!" |
+| 561 Cliff Watcher | Heavy-Duty Boots | Protective Pads | "Take these Protective Pads for climbing loose shale" |
+| 630 Master Char-Burner | Expert Belt | Charcoal | "Take this Charcoal and Full Heal" |
+| 688 Echo Coliseum dais | Expert Belt | Black Belt | "a pristine Black Belt and a weathered Muscle Band" |
+| 692 Engine House locker | Assault Vest | Eject Button | "an Eject Button and an Iron Ball" |
+| 698 Brother Wick | Leftovers | Shell Bell | "this Cleanse Tag and a Shell Bell from our stores" |
+| `124` Corvin and Wenlow | Leftovers | Sitrus Berry x3 | "take these Sitrus Berries from the ward pantry" |
+| `124` the ward Sableye | Eviolite | Star Piece | "a gleaming Star Piece!" |
+| `124` Kaito, The Heavy Latch | Expert Belt | Focus Sash | "Keep this Focus Sash" |
+| X6, X1, X4 rooms | Eviolite, Leftovers, Ability Patch | Scope Lens, Eviolite, Leftovers | "you already claimed the ..." in `extra_puzzles.py`; the hatch on 185 reads "LENS VAULT" |
+
+These are stand-ins: reword any of them, and if you would rather a giver handed over something else, any item is fine as long as `python3 -I tools/audit/item_curve.py` stays at 0.
+The story layers still write the old lines (`story_reboot_*`), so my layer has to run after them; it is in `rerun_story_layers.sh`'s order already.
+
+**Yours to know about:** the 165 side caves and the item boxes hold Ethers, Elixirs, Revives, field seeds and herbs now (the five caves you redrew kept your layouts; only their
+balls' contents changed). Six rank gifts wait for a badge (`Trials 001`, the "set aside for you" line). The Lum Berry plants on the Dyers' Ford and Spinners' Rise are Chesto and
+Rawst; the Steamline's plant is the Lum.
+
+**Not changed, and I'd like your eye on it:** 56 of the second wave's event Pokemon are plain gifts (a townsperson offers, you say yes). Reborn almost never does that: its event
+Pokemon want the weather, the hour, a PokeSnax, an item, a fight or a quest. I've put it to Reuben. If he says go, each of the 56 needs one line more from you.
+
+**One more from the merge:** `design/maps.json` now calls 132 "Loomhouse Upper Lofts - Canopy Lofts" and 133 "Briarwick - The Spindle" (they were "Loomhouse Gym - ..."). One of my
+tests told a Gym room by the word "Gym" in its name and failed on 132; it goes by `kind: gym` now. If any of your tools match on those names, they will want the same.

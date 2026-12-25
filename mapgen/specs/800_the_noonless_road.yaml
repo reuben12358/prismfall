@@ -177,7 +177,7 @@ events:
         \ — but for one bright minute it moved true.\"))\nelse\n  pbSEPlay(\"Mining reveal\", 90, 100) rescue pbSEPlay(\"\
         Item get\", 90, 100)\n  $game_screen.start_flash(Color.new(255, 240, 170, 150), 14)\n  pbMessage(_INTL(\"As you step\
         \ beside this secluded brass sundial, its shadow suddenly shrinks straight north to true noon — and for sixty clear\
-        \ seconds a hidden compartment clicks open!\"))\n  pbReceiveItem(:WISEGLASSES)\n  $game_switches[903] = true\nend"
+        \ seconds a hidden compartment clicks open!\"))\n  pbReceiveItem(:AMULETCOIN)\n  $game_switches[903] = true\nend"
 - type: event
   name: Barrow Watch-Keeper (Rest Shelter)
   at:

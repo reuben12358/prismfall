@@ -2000,7 +2000,7 @@
      ],
      [
       "HEARTSCALE",
-      2
+      1
      ],
      [
       "SILVERPOWDER",
@@ -2088,7 +2088,7 @@
      ],
      [
       "HEARTSCALE",
-      2
+      1
      ],
      [
       "WATERSTONE",
@@ -2207,7 +2207,7 @@
      ],
      [
       "HEARTSCALE",
-      2
+      1
      ],
      [
       "SHARPBEAK",
@@ -2315,7 +2315,7 @@
      ],
      [
       "HEARTSCALE",
-      2
+      1
      ]
     ]
    },
@@ -2426,7 +2426,7 @@
      ],
      [
       "HEARTSCALE",
-      2
+      1
      ]
     ]
    },
@@ -2515,7 +2515,7 @@
      ],
      [
       "HEARTSCALE",
-      2
+      1
      ],
      [
       "NEVERMELTICE",
@@ -2581,7 +2581,7 @@
      ],
      [
       "HEARTSCALE",
-      2
+      1
      ]
     ]
    },
@@ -2659,7 +2659,7 @@
      ],
      [
       "HEARTSCALE",
-      2
+      1
      ],
      [
       "SUNSTONE",
@@ -2747,7 +2747,7 @@
      ],
      [
       "HEARTSCALE",
-      2
+      1
      ],
      [
       "ICESTONE",
@@ -2869,7 +2869,7 @@
      ],
      [
       "HEARTSCALE",
-      2
+      1
      ]
     ]
    },
@@ -2973,7 +2973,7 @@
      ],
      [
       "HEARTSCALE",
-      2
+      1
      ]
     ]
    },
@@ -3067,7 +3067,7 @@
      ],
      [
       "HEARTSCALE",
-      2
+      1
      ]
     ]
    },
@@ -3148,7 +3148,7 @@
      ],
      [
       "HEARTSCALE",
-      2
+      1
      ]
     ]
    },
@@ -3209,7 +3209,7 @@
      ],
      [
       "HEARTSCALE",
-      2
+      1
      ]
     ]
    },
@@ -4331,10 +4331,10 @@
      ],
      [
       "HEARTSCALE",
-      2
+      1
      ],
      [
-      "WISEGLASSES",
+      "POWERHERB",
       1
      ]
     ]
@@ -4396,7 +4396,7 @@
      ],
      [
       "HEARTSCALE",
-      2
+      1
      ]
     ]
    },
@@ -4474,7 +4474,7 @@
      ],
      [
       "HEARTSCALE",
-      2
+      1
      ],
      [
       "FIRESTONE",
@@ -4562,7 +4562,7 @@
      ],
      [
       "HEARTSCALE",
-      2
+      1
      ]
     ]
    },
@@ -4680,7 +4680,7 @@
      ],
      [
       "HEARTSCALE",
-      2
+      1
      ]
     ]
    },
@@ -4792,7 +4792,7 @@
      ],
      [
       "HEARTSCALE",
-      2
+      1
      ]
     ]
    },
@@ -4887,7 +4887,7 @@
      ],
      [
       "HEARTSCALE",
-      2
+      1
      ]
     ]
    },
@@ -5269,8 +5269,8 @@
       2
      ],
      [
-      "PPUP",
-      2
+      "MAXETHER",
+      1
      ]
     ]
    },
@@ -5347,11 +5347,11 @@
       2
      ],
      [
-      "PPUP",
-      2
+      "MAXETHER",
+      1
      ],
      [
-      "SCOPELENS",
+      "MAGICALSEED",
       1
      ]
     ]
@@ -5435,8 +5435,8 @@
       2
      ],
      [
-      "PPUP",
-      2
+      "MAXETHER",
+      1
      ]
     ]
    },
@@ -5551,8 +5551,8 @@
       2
      ],
      [
-      "PPUP",
-      2
+      "MAXETHER",
+      1
      ],
      [
       "HARDSTONE",
@@ -5854,8 +5854,8 @@
       3
      ],
      [
-      "ABILITYCAPSULE",
-      1
+      "REVIVE",
+      2
      ]
     ]
    },
@@ -5915,8 +5915,8 @@
       3
      ],
      [
-      "ABILITYCAPSULE",
-      1
+      "REVIVE",
+      2
      ]
     ]
    },
@@ -5993,8 +5993,8 @@
       3
      ],
      [
-      "ABILITYCAPSULE",
-      1
+      "REVIVE",
+      2
      ],
      [
       "NEVERMELTICE",
@@ -6081,8 +6081,8 @@
       3
      ],
      [
-      "ABILITYCAPSULE",
-      1
+      "REVIVE",
+      2
      ],
      [
       "CHARCOAL",
@@ -8386,7 +8386,7 @@
       1
      ],
      [
-      "PPMAX",
+      "MAXETHER",
       1
      ],
      [
@@ -8515,11 +8515,11 @@
       1
      ],
      [
-      "PPMAX",
+      "MAXETHER",
       1
      ],
      [
-      "MUSCLEBAND",
+      "MENTALHERB",
       1
      ]
     ]
@@ -8631,7 +8631,7 @@
       1
      ],
      [
-      "PPMAX",
+      "MAXETHER",
       1
      ]
     ]
@@ -9210,7 +9210,7 @@
       2
      ],
      [
-      "ABILITYCAPSULE",
+      "MAXELIXIR",
       1
      ]
     ]
@@ -9338,7 +9338,7 @@
       2
      ],
      [
-      "ABILITYCAPSULE",
+      "MAXELIXIR",
       1
      ],
      [
@@ -9465,7 +9465,7 @@
       2
      ],
      [
-      "ABILITYCAPSULE",
+      "MAXELIXIR",
       1
      ],
      [
@@ -9698,7 +9698,7 @@
       2
      ],
      [
-      "PPMAX",
+      "PPUP",
       1
      ]
     ]
@@ -9795,7 +9795,7 @@
       2
      ],
      [
-      "PPMAX",
+      "PPUP",
       1
      ]
     ]
@@ -9858,7 +9858,7 @@
       2
      ],
      [
-      "PPMAX",
+      "PPUP",
       1
      ]
     ]
@@ -9945,7 +9945,7 @@
       2
      ],
      [
-      "PPMAX",
+      "PPUP",
       1
      ],
      [
@@ -10043,7 +10043,7 @@
       2
      ],
      [
-      "PPMAX",
+      "PPUP",
       1
      ]
     ]
@@ -10182,7 +10182,7 @@
       2
      ],
      [
-      "PPMAX",
+      "PPUP",
       1
      ]
     ]
@@ -10877,8 +10877,8 @@
       2
      ],
      [
-      "ABILITYCAPSULE",
-      2
+      "MAXREVIVE",
+      1
      ],
      [
       "DUSKSTONE",
@@ -11004,8 +11004,8 @@
       2
      ],
      [
-      "ABILITYCAPSULE",
-      2
+      "MAXREVIVE",
+      1
      ]
     ]
    },
@@ -11116,8 +11116,8 @@
       2
      ],
      [
-      "ABILITYCAPSULE",
-      2
+      "MAXREVIVE",
+      1
      ]
     ]
    },
@@ -11200,8 +11200,8 @@
       2
      ],
      [
-      "ABILITYCAPSULE",
-      2
+      "MAXREVIVE",
+      1
      ]
     ]
    },
@@ -11499,7 +11499,7 @@
       3
      ],
      [
-      "ABILITYPATCH",
+      "PPUP",
       1
      ],
      [
@@ -11564,7 +11564,7 @@
       3
      ],
      [
-      "ABILITYPATCH",
+      "PPUP",
       1
      ]
     ]

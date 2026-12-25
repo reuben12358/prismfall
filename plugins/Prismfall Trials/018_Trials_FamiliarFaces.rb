@@ -135,6 +135,6 @@ Prismfall::Trials.quest(:FAMILIAR_FACES, {
   :where => "anywhere on the road", :chapter => 1, :board => false, :hidden => true, :points => 3,
   :tags => [:cameo],
   :summary => "People you passed on the road before you were anyone. Some of them remember you.",
-  :reward => { :money => 10_000, :items => [[:ABILITYPATCH, 1]],
+  :reward => { :money => 10_000, :items => [[:ABILITYCAPSULE, 1]],
                :text => "Ten Wardens remember you from before you were anyone." }
 })

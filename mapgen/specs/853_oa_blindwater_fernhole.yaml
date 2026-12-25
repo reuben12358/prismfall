@@ -30,11 +30,11 @@ events:
   name: OA item 1
 - type: item
   at: [22, 7]
-  item: ABILITYCAPSULE
+  item: MAXREVIVE
   name: OA item 2
 - type: item
   at: [8, 10]
-  item: QUICKCLAW
+  item: TELLURICSEED
   name: OA item 3
 - type: event
   name: RB Blindwater Obstagoon

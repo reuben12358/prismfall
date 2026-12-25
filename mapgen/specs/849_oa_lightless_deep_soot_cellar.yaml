@@ -30,9 +30,9 @@ events:
   name: OA item 1
 - type: item
   at: [30, 11]
-  item: ABILITYCAPSULE
+  item: MAXREVIVE
   name: OA item 2
 - type: item
   at: [6, 15]
-  item: ABILITYCAPSULE
+  item: ELEMENTALSEED
   name: OA item 3

@@ -30,7 +30,7 @@ events:
   name: OA item 1
 - type: item
   at: [9, 10]
-  item: HEARTSCALE
+  item: ETHER
   name: OA item 2
 - type: item
   at: [23, 9]

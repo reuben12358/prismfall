@@ -181,7 +181,7 @@ tr.quest(:AS_LITTLE_CRUCIBLE, {
   :summary => "WRIT OF FLAME: three bouts, back to back, no healing. Then the barge's mascot. Win and the Legion respects you. Lose and the Legion respects you less.",
   :steps => { :ask => "Fight the barge's three recruits in a row (no healing between bouts).",
               :mascot => "The recruits are beaten. Now face Cinderpaw, the barge's mascot." },
-  :reward => { :money => 1200, :items => [[:QUICKCLAW, 1]] },
+  :reward => { :money => 1200, :items => [[:CHARCOAL, 1]] },
   :touches => "Ashkaar flavour: honesty is law; signing up (flag :recruited) changes how later Legion NPCs greet you",
   :scenes => {
     :offer => [

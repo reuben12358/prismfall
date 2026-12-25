@@ -88,7 +88,7 @@
 | **The Humming Lamp** `EL_LAMP_LENS` | 5 | `badges >= 3` | Hesper Vane · the Ferrow Lighthouse lamp room (106) | ★ · 35 | A paper lantern from the lighthouse: 'THE LAMP HUMS. MAKE IT STOP. - H.V.' | AMPHAROSITE; +1 pts | Kestrel's family: Morwen set the stone; it hums for the PC. | wired |
 | **A Shell to Study** `ER_C05_2` | 5 | `badges >= 4` | Copperdune Collector · Copperdune (610) | ★ ·  | Show the collector a Shelmet. | $900, EXPCANDYM x2; +1 pts |  | wired |
 | **Mine Medicine** `ER_C05_6` | 5 | `badges >= 4` | Copperdune Miner · Copperdune (610) | ★ ·  | Bring the miner 3 Hyper Potions. | $900, EXPCANDYM x2; +1 pts |  | wired |
-| **Shadow of the Canopy** `FV_CANOPY` | 6 | `badges >= 5; after FV_ACADEMY` | Kunoichi Mei · Fernveil, the Lantern Gate (530) | ★ · 45 | Directorate scouts have followed the leaf-marks to Fernveil's gate. Fight them beside Kunoichi Mei. | EXPERTBELT, EXPCANDYM x3; +3 pts |  | wired |
+| **Shadow of the Canopy** `FV_CANOPY` | 6 | `badges >= 5; after FV_ACADEMY` | Kunoichi Mei · Fernveil, the Lantern Gate (530) | ★ · 45 | Directorate scouts have followed the leaf-marks to Fernveil's gate. Fight them beside Kunoichi Mei. | MIRACLESEED, EXPCANDYM x3; +3 pts |  | wired |
 | **Salts for the Gate** `ER_C07_1` | 7 | `badges >= 6` | Scaldwater Bath-Keeper · Scaldwater (650) | ★ ·  | Take the bath-keeper's mineral salts to the Caldera Gate. | $1200, EXPCANDYM x3; +1 pts |  | wired |
 | **A Living Furnace** `ER_C08_4` | 8 | `badges >= 7` | Ore-Bridge Engineer · The Ironway Ore-Bridge (635) | ★ ·  | Show the engineer a Turtonator. | $1350, EXPCANDYM x3; +1 pts |  | wired |
 | **Sparring Partner** `ER_C09_1` | 9 | `badges >= 8` | Heartgarden Trainer · The Heartgarden (294) | ★ ·  | Show the Trainer a Fighting-type Pokémon. | $1500, EXPCANDYL x2; +1 pts |  | wired |
@@ -200,8 +200,8 @@
 | **Lamps Out** `NA_OCTAVE_LAMPS_OUT` | 7 | `badges >= 5` | Six-Fingers Ottoline (chalk job) / the marsh ferryman · the ferry steps on the runoff marsh, Mirefen (at night) (220) | ★ · 47 | Chalk job: someone keeps putting out the night-ferry lamps on the marsh. The ferrymen pay a cut to whoever stops it. | $1000, DUSKBALL x5; truth: $1000; covered: HOLLOW+1; +3 pts | The Octave: Noct (5 of 8 in gym order); the Gutter Book takes its cut either way | wired |
 | **Clean Water** `NA_CLEAN_WATER` | 7 | `badges >= 5` | a char-burner · Charwell (630) | ★ · 45 | Ossarian bone-char filters clean Nadir's poison. Someone is skimming the filter carts. Find who, then decide who you tell. | $3000; +3 pts | Hollow vs Meridian standing | wired |
 | **A Five Out of Ten** `NA_NOODLE_SCORE` | 7 | `badges >= 8` | the noodle-cart cook · Mirefen (220) | ★ · 56 | Mirefen's noodle cart rates its customers out of ten. Nobody has scored above a four. Corvin has a two and comes daily. | Alolan Grimer Lv 30 (POISONTOUCH); +2 pts | 15_COMEDY Nadir bit; Corvin (Ch7) | wired |
-| **Hot Soup on the Desk** `CB_CORVIN_WENLOW_1` | 8 | `badges >= 5` | Wenlow · Mirefen Quiet Ward (223) | ★★ · 50 | Help Wenlow sneak a bowl of hot broth onto Dr. Corvin's desk before he collapses from a double shift. | LEFTOVERS; +2 pts |  | wired |
-| **The Gem It Won't Eat** `PD_SABLEYE_WARD` | 8 | `badges >= 5` | Ward Nurse · Mirefen Quiet Ward (223) | ★★ · 50 | Befriend the Quiet Ward's faithful Sableye that refuses to eat a single crystal off its sleeping trainer's hand. | EVIOLITE; +2 pts |  | wired |
+| **Hot Soup on the Desk** `CB_CORVIN_WENLOW_1` | 8 | `badges >= 5` | Wenlow · Mirefen Quiet Ward (223) | ★★ · 50 | Help Wenlow sneak a bowl of hot broth onto Dr. Corvin's desk before he collapses from a double shift. | SITRUSBERRY x3; +2 pts |  | wired |
+| **The Gem It Won't Eat** `PD_SABLEYE_WARD` | 8 | `badges >= 5` | Ward Nurse · Mirefen Quiet Ward (223) | ★★ · 50 | Befriend the Quiet Ward's faithful Sableye that refuses to eat a single crystal off its sleeping trainer's hand. | STARPIECE; +2 pts |  | wired |
 | **Pit Ringer** `NA_PIT_RINGER` | 9 | `badges >= 7` | the Iron Pit announcer · the Iron Pit, Ironreach (263) | ★★ · 54 | An unlicensed pit in the old mine shafts: six bouts, the first five back to back, and the house brings a brass formation for the last one. | Falinks Lv 38 (DEFIANT); +4 pts | Kaito / Ironreach Open foreshadowing | wired |
 | **Lamplighter Kids** `NA_LAMPLIGHTER_KIDS` | 9 | `badges >= 7` | Pip's friend from the lamp-runners · Ironreach (260) | ★★ · 53 | Three lamp-runner children went into the old sumps after a rumour of treasure. Their lamps are running out. | EXPCANDYM x3; +3 pts |  | wired |
 | **Two Lucarios** `NA_GARRET` | 9 | `switch(123)` | Six-Fingers Ottoline · Ironreach's lower shafts (263) | ★★★ · 58 | A foreign trainer is asking every pit-fighter in Ironreach the same question about his Lucario. | BLACKBELT; +3 pts | CAMEOS.md #3 'Two Lucarios' (FESTIVAL_GARRET) | wired |
@@ -220,7 +220,7 @@
 
 | Quest | Ch | Unlock | Giver · where (map) | Rank · Rec Lv | What happens | Reward | Touches | Status |
 |---|---|---|---|---|---|---|---|---|
-| **The Little Crucible** `AS_LITTLE_CRUCIBLE` | 4 | `badges >= 2` | Sergeant Brakka Emberhide · the Legion recruiting barge, Saltmere harbour (146) | ★ · 32 | WRIT OF FLAME: three bouts, back to back, no healing. Then the barge's mascot. Win and the Legion respects you. Lose and the Legion respects you less. | $1200, QUICKCLAW; +3 pts | Ashkaar flavour: honesty is law; signing up (flag :recruited) changes how later Legion NPCs greet you | wired |
+| **The Little Crucible** `AS_LITTLE_CRUCIBLE` | 4 | `badges >= 2` | Sergeant Brakka Emberhide · the Legion recruiting barge, Saltmere harbour (146) | ★ · 32 | WRIT OF FLAME: three bouts, back to back, no healing. Then the barge's mascot. Win and the Legion respects you. Lose and the Legion respects you less. | $1200, CHARCOAL; +3 pts | Ashkaar flavour: honesty is law; signing up (flag :recruited) changes how later Legion NPCs greet you | wired |
 | **The Lost Whistle** `ER_C07_2` | 7 | `badges >= 6` | Dragon Roost Keeper · Pyre Keep - Dragon Roosts (248) | ★ ·  | Find the keeper's dragon whistle in the Slag Ward. | $1200, EXPCANDYM x3; +1 pts |  | wired |
 | **A Steel Test** `ER_C07_3` | 7 | `badges >= 6` | Forge Master · Cindervault - Forge Terraces (240) | ★ ·  | Show the forge master a Steel-type Pokémon. | $1200, EXPCANDYM x3; +1 pts |  | wired |
 | **Keep the Wild Ones Out** `ER_C07_4` | 7 | `badges >= 6` | Rampart Sentry · Pyre Keep - Rampart (245) | ★ ·  | Bring the sentry 2 Super Repels. | $1200, EXPCANDYM x3; +1 pts |  | wired |
@@ -238,7 +238,7 @@
 | **The Trial of Truth** `AS_TRIAL_OF_TRUTH` | 8 | `badges >= 7` | Herald Pyke · the Hall of Oaths, Pyre Keep (247) | ★★★ · 53 | Ashkaar judges a lie by combat. A Legion officer swears that the night Daro came to Cindervault's Foundry Gate, he only came to talk. You were there. **Twist:** Whatever you say is a choice with consequences; contradicting the officer starts an ASHKAAR_OFFICER duel on :VOLCANIC under 'oath rules'. Win and the Legion admits it gave Daro the key, which nobody in the hall has heard before. | FLAMEORB; silent: ; +4 pts | Daro at the Foundry Gate (Ch7) and who let him in; Ashkaar war politics | wired |
 | **Dragon Burns** `ER_C08_3` | 8 | `badges >= 7` | Wyrmtongue Medic · The Wyrmtongue (673) | ★ ·  | Bring the medic 4 Hyper Potions. | $1350, EXPCANDYM x3; +1 pts |  | wired |
 | **The Egg Run** `AS_EGG_RUN` | 9 | `badges >= 12` | the Roost-mistress · the Dragon Roosts, Cindervault (248) | ★★★ · 71 | Carry a warm dragon egg across the Cinderhorn to the far roost. Egg-hunters know the route. The egg must not get cold. | Axew Lv 1; +4 pts | Earliest Axew (wild only from Badge 17) | wired |
-| **The Heavy Latch** `CB_KAITO_2` | 9 | `badges >= 6` | Warden Kaito · the Last Rung, Ironreach (260) | ★★★ · 55 | Spar with Kaito and Riolu in Ironreach as an iron mine gate clangs shut — awakening Kaito's Marrowgate memory. | EXPERTBELT; +3 pts |  | wired |
+| **The Heavy Latch** `CB_KAITO_2` | 9 | `badges >= 6` | Warden Kaito · the Last Rung, Ironreach (260) | ★★★ · 55 | Spar with Kaito and Riolu in Ironreach as an iron mine gate clangs shut — awakening Kaito's Marrowgate memory. | FOCUSSASH; +3 pts |  | wired |
 | **Blacksmith's Pride** `AS_BLACKSMITHS_PRIDE` | 15 | `!switch(195) && badges >= 13 && quest_done(:OS_RING_DAY) && !mega_ring; after OS_RING_DAY` | Brann Holloway · the Hearthguild Hall, Cindervault, and Corvin Mott's Infirmary, Mirefen (after the Ring-Day) (244) | ★ ·  | Bastian says the split ring is Brann's business. | +0 pts | The Mega Ring's forging (AS_FORGE_REMEMBERS hands it over at 15 badges). Brann's hands shake near the chip: the Ch17 confession pays it off. | wired |
 | **The Forge Remembers** `AS_FORGE_REMEMBERS` | 17 | `!switch(195) && badges >= 15 && quest_done(:AS_BLACKSMITHS_PRIDE); after AS_BLACKSMITHS_PRIDE` | Brann Holloway · the Hearthguild Hall, Cindervault (after Blacksmith's Pride and Gym 15) (244) | ★ ·  | Brann's ring is out of the ash. | MEGARING, CAMERUPTITE; +0 pts | Gives the Mega Ring (Mega Evolution and Z-moves open, PrismfallMega::RING_BADGES) and the Cameruptite; takes the Split Ring. | wired |
 | **Kiln's Twin** `AS_KILNS_TWIN` | 17 | `switch(195) && badges >= 16 && mega_ring && choice(:ch12_ruin_ponr) != :ruin` | Brann Holloway · the Hearthguild Hall, Cindervault (once you wear his ring) (244) | ★ ·  | Brann has something to go with the ring. | CAMERUPTITE; +0 pts | Brann's Camerupt, Kiln (Gym 7) | wired |
@@ -2483,7 +2483,7 @@ Directorate scouts have followed the leaf-marks to Fernveil's gate. Fight them b
 
 **Quest log steps:** `gate`: Fight the two Directorate scouts beside Mei at Fernveil's Lantern Gate.
 
-**Reward:** EXPERTBELT, EXPCANDYM x3; +3 pts. **Touches:** .
+**Reward:** MIRACLESEED, EXPCANDYM x3; +3 pts. **Touches:** .
 
 **Scene `offer`** (event: `pf_quest_run(:FV_CANOPY, :offer)`)
 
@@ -7668,7 +7668,7 @@ Help Wenlow sneak a bowl of hot broth onto Dr. Corvin's desk before he collapses
 
 **Quest log steps:** `ask`: Distract Dr. Corvin's chart review while Wenlow sets down the broth.
 
-**Reward:** LEFTOVERS; +2 pts. **Touches:** .
+**Reward:** SITRUSBERRY x3; +2 pts. **Touches:** .
 
 **Scene `offer`** (event: `pf_quest_run(:CB_CORVIN_WENLOW_1, :offer)`)
 
@@ -7695,7 +7695,7 @@ Help Wenlow sneak a bowl of hot broth onto Dr. Corvin's desk before he collapses
   - > I'll step out before Dr. Corvin prescribes me bedrest.
     - **Wenlow** _(panic)_: Don't abandon the soup mission now! Swing back before it goes cold!
     - [end scene]
-- **Corvin** _(deadpan)_: Hmph. Not half bad, Wenlow — barely oversalted. Both of you take these Leftovers from the ward pantry and get some honest sleep before I lock the doors.
+- **Corvin** _(deadpan)_: Hmph. Not half bad, Wenlow — barely oversalted. Both of you take these Sitrus Berries from the ward pantry and get some honest sleep before I lock the doors.
 - **Wenlow** _(happy)_: Yes!! He actually picked up the spoon! Best Mirefen supper of the week, \PN!
 - [quest complete]
 
@@ -7711,7 +7711,7 @@ Befriend the Quiet Ward's faithful Sableye that refuses to eat a single crystal 
 
 **Quest log steps:** `ask`: Bring a fresh Hard Stone snack to the Quiet Ward's Sableye.
 
-**Reward:** EVIOLITE; +2 pts. **Touches:** .
+**Reward:** STARPIECE; +2 pts. **Touches:** .
 
 **Scene `offer`** (event: `pf_quest_run(:PD_SABLEYE_WARD, :offer)`)
 
@@ -7737,7 +7737,7 @@ Befriend the Quiet Ward's faithful Sableye that refuses to eat a single crystal 
     - **Ward Nurse** _(neutral)_: Good ward habit. The little watcher will be right on its stool when you return.
     - [end scene]
 - [script]
-- **Ward Nurse** _(happy)_: Oh — look what it pulled out from behind the stool leg and pressed into your palm: a gleaming Eviolite! It wants you to keep fighting until these cots wake up.
+- **Ward Nurse** _(happy)_: Oh — look what it pulled out from behind the stool leg and pressed into your palm: a gleaming Star Piece! It wants you to keep fighting until these cots wake up.
 - [quest complete]
 
 **Scene `after`** (event: `pf_quest_run(:PD_SABLEYE_WARD, :after)`)
@@ -7907,7 +7907,7 @@ WRIT OF FLAME: three bouts, back to back, no healing. Then the barge's mascot. W
 
 **Quest log steps:** `ask`: Fight the barge's three recruits in a row (no healing between bouts). · `mascot`: The recruits are beaten. Now face Cinderpaw, the barge's mascot.
 
-**Reward:** $1200, QUICKCLAW; +3 pts. **Touches:** Ashkaar flavour: honesty is law; signing up (flag :recruited) changes how later Legion NPCs greet you.
+**Reward:** $1200, CHARCOAL; +3 pts. **Touches:** Ashkaar flavour: honesty is law; signing up (flag :recruited) changes how later Legion NPCs greet you.
 
 **Scene `offer`** (event: `pf_quest_run(:AS_LITTLE_CRUCIBLE, :offer)`)
 
@@ -8751,7 +8751,7 @@ Spar with Kaito and Riolu in Ironreach as an iron mine gate clangs shut — awak
 
 **Quest log steps:** `ask`: Hold a twilight spar beside Kaito in Ironreach.
 
-**Reward:** EXPERTBELT; +3 pts. **Touches:** .
+**Reward:** FOCUSSASH; +3 pts. **Touches:** .
 
 **Scene `offer`** (event: `pf_quest_run(:CB_KAITO_2, :offer)`)
 
@@ -8779,7 +8779,7 @@ Spar with Kaito and Riolu in Ironreach as an iron mine gate clangs shut — awak
   - > Let me catch my wind before we spar.
     - **Kaito** _(neutral)_: Fair. Wraps are already tied — step onto the stone whenever you're set.
     - [end scene]
-- **Kaito** _(happy)_: Keep this Expert Belt, \PN. You've outgrown rookie footing. And when we reach Antumbra's Lucent... ask me aloud what I signed at Marrowgate. I won't look away next time.
+- **Kaito** _(happy)_: Keep this Focus Sash, \PN. You've outgrown rookie footing. And when we reach Antumbra's Lucent... ask me aloud what I signed at Marrowgate. I won't look away next time.
 - [quest complete]
 
 **Scene `after`** (event: `pf_quest_run(:CB_KAITO_2, :after)`)

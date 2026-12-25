@@ -138,7 +138,7 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"A heavy maintenance hatch marked 'SERVICE SHAFTS X6 — EVIOLITE VAULT'. Step inside?\"))\n  pbSEPlay(\"Door enter\", 80,\
+    - {script: "if pbConfirmMessage(_INTL(\"A heavy maintenance hatch marked 'SERVICE SHAFTS X6 — LENS VAULT'. Step inside?\"))\n  pbSEPlay(\"Door enter\", 80,\
         \ 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 940\n    $game_temp.player_new_x = 10\n    $game_temp.player_new_y = 22\n    $game_temp.player_new_direction\
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action

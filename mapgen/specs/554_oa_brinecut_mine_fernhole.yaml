@@ -34,5 +34,5 @@ events:
   name: OA item 2
 - type: item
   at: [12, 10]
-  item: QUICKCLAW
+  item: TELLURICSEED
   name: OA item 3

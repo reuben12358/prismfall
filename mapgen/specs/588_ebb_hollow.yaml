@@ -94,7 +94,7 @@ events:
     - {script: 'pf_trial_talk(:HOLLOW_CORAL)'}
 - type: item
   at: [4, 4]
-  item: TM49
+  item: TM03
   name: TM49 Scald
 - type: event
   name: 'Bleed Shard #4'
