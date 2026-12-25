@@ -51,8 +51,11 @@ SUB = {
     # stand-ins that fit both stories (Gemini).
     187: {'Shopkeeper': [('pfm_has?(:GALAINVITATION) && !$bag.has?(:BICYCLE)',
                           '(pfm_has?(:GALAINVITATION) || ($game_switches[195] && $game_variables[153] >= 1)) && !$bag.has?(:BICYCLE)'),
-                         ("An Exhibition pass! Director Orin's guests ride free. Here you go!", "An Exhibition guest! You ride free. Here you go!"),
-                         ("Come back with an invitation and we'll talk.", "It's for Exhibition guests. Come back once you've been up the Spire and we'll talk.")]},
+                         # Gemini's lines (2026-12-25, PROPOSAL "battlebacks-voice-and-act1-polish" 3.2); the first pair of each takes my stand-in of the day before
+                         ("An Exhibition guest! You ride free. Here you go!", "Been up to the Spire preview, have you? Say no more—Exhibition guests ride off my floor free. Roll it out and ring the bell!"),
+                         ("An Exhibition pass! Director Orin's guests ride free. Here you go!", "Been up to the Spire preview, have you? Say no more—Exhibition guests ride off my floor free. Roll it out and ring the bell!"),
+                         ("It's for Exhibition guests. Come back once you've been up the Spire and we'll talk.", "These brass frames are reserved for Exhibition guests this week. Ride the lift up the Spire, see the preview, then come back and we'll fit you to a frame."),
+                         ("Come back with an invitation and we'll talk.", "These brass frames are reserved for Exhibition guests this week. Ride the lift up the Spire, see the preview, then come back and we'll fit you to a frame.")]},
     # ---- Act I and II -------------------------------------------------------------------------------------------------
     100: {'Fishwife': [("The ferry child! Is it true you've no tint at all?", 'You came in on the ferry! Are you here for a Pokémon? Everybody who looks like that is here for a Pokémon.'),
                        ('Let me see your eyes. ...Huh. Like rain.', 'Go and see Larch before she talks herself hoarse. She starts at breakfast.')],
@@ -373,6 +376,14 @@ WORDS = {
     660: [("Didn't you fold in Lumen, red-scarf?", "Didn't you fold in Lumen, orange jacket?")],
     635: [("red scarf from the treeline.", "orange jacket from the treeline.")],       # (no apostrophe: the layer's own "is it there" test trips on one)
     100: [("Get in line, scarf-boy", "Get in line, orange jacket")],
+    # The Windcutter fight has a deck to stand on now (EBDX Bridge 022, field_airship_deck): no stock sky room over it
+    733: [('setBattleRule("field", :MOUNTAIN); EliteBattle.set(:nextBattleBack, :SKY) if defined?(EliteBattle); TrainerBattle',
+           'setBattleRule("field", :MOUNTAIN); TrainerBattle')],
+    # A map's number in Rook's mouth and in the choice (found by Gemini, 2026-12-25). Not "the Meridian Plate Vault" as proposed: Meridian
+    # is on Reuben's list of 2026-12-20 (gemini_brain/references/decisions_log.md). The second pair of each takes that wording back out.
+    180: [("straight into Plate Vault 952!", "straight into the Plate Vault under the Spire!"), ("straight into the Meridian Plate Vault!", "straight into the Plate Vault under the Spire!"), ("straight into the Spire's Plate Vault!", "straight into the Plate Vault under the Spire!"),
+          ("down in Plate Vault 952 with me", "down in the Plate Vault with me"), ("down in the Meridian Plate Vault with me", "down in the Plate Vault with me"),
+          ("Rush Plate Vault 952 with Rook.", "Rush the Plate Vault with Rook."), ("Rush the Meridian Plate Vault with Rook.", "Rush the Plate Vault with Rook.")],
 }
 for _m, _pairs in WORDS.items(): SUB.setdefault(_m, {}).setdefault('*', []).extend(_pairs)
 

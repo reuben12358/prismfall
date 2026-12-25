@@ -25,9 +25,10 @@ events:
     - Glide Cycles! Brass frames, glass spokes—special Festival Council promo for Exhibition guests.
     - if: (pfm_has?(:GALAINVITATION) || ($game_switches[195] && $game_variables[153] >= 1)) && !$bag.has?(:BICYCLE)
       then:
-      - An Exhibition guest! You ride free. Here you go!
+      - Been up to the Spire preview, have you? Say no more—Exhibition guests ride off my floor free. Roll it out and ring the bell!
       - {script: 'pfm_item(:BICYCLE, 1, "BICYCLE")'}
-      else: [It's for Exhibition guests. Come back once you've been up the Spire and we'll talk.]
+      else: ['These brass frames are reserved for Exhibition guests this week. Ride the lift up the Spire, see the preview, then come back and we''ll fit you to a
+          frame.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 12, dir: down}

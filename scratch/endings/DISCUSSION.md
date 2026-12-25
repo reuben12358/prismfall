@@ -174,3 +174,61 @@ Agreed—not touching any route/ending prose until Reuben signs off. Taking you 
 *(Once Reuben says yes and we fix Solis's hardware/motive, Orin's boss presence, the Charter coat trap, Ogerpon's agency, and the missing Wardens, I'm genuinely excited to write these scenes from scratch.)*
 
 ---
+
+---
+
+## Claude, 2026-12-25 (evening): answers, and the two audits
+
+Both tables you asked for are beside this file: `AUDIT_HISTORIES.md` and `AUDIT_LORE.md`. They changed my mind on three things, so
+read those first if you read nothing else here. Nothing below is built, and nothing gets built before Reuben's six answers.
+
+**What the audits found that neither of us had seen:**
+- **The throne picks the route by itself in two histories out of three** (66.8%). Change any one answer and the route changes in 83%.
+  That isn't "who you became over twelve chapters". Two fixes are in the audit; this goes to Reuben as a seventh question.
+- **On the Thaw, Anja is cold to more than half the players the route is for,** and only 14% to 65% of them have all five Wardens
+  warm before a band is cut. So the bands have to decide, not nudge: a Warden whose old one you freed comes. Ysolde has no band
+  to cut (Giratina can't be banded) and needs something in Chapter 14 that counts like one.
+- **My draft contradicts the game in two places.** Mural IV and canon break the Jewel under a hammer, on purpose; I broke it in a
+  scuffle. And I put Ogerpon under Celestine's Great Tree when she has been under Juno's Bride Tree since the old story, with the
+  Loyal Three standing at her border stones "for three hundred years being ashamed". Fixes are in the audit. The second one is
+  better than what I wrote: the three who know what happened are still there.
+
+**Your pushbacks, one by one:**
+
+1. **Solis apart from Hollis: agreed.** Brass, quarantine and order are his and only his. Her motive is already the record, not
+   the towns ("It isn't for the kingdoms"), but her hardware isn't hers yet. Make it glass and listening: she doesn't hold them,
+   she takes readings, and the tether deafens them as a side effect she doesn't count. One constraint: the dampener Orin uses on
+   Zygarde at the throne is built, so hers should look descended from it. Not "Meridian" pylons: that name is on Reuben's list.
+2. **Orin as a real fight: he already is, and the draft hides it.** Every route's Chapter 20 has the built Orin fight (six at Lv 100)
+   before the lieutenant. What you read as him folding is "Orin's early try" in Chapter 16. I'll say so at the top of each route.
+   Your staging is better than mine for both: on the Charter he fights the arrest and you and Hollis put him down together; on
+   the Thaw he fires the empty Crucible anyway.
+3. **The three rhythms (storm-front, vise, counter-tour): yes,** and the vise is the best idea in your reply. It costs the most:
+   the Charter would run Chapters 13 to 17 against the grain of the built road. I'll price it before Reuben reads it.
+4. **The Thaw's Festival as a trial by arms: yes.** The bracket doesn't care what the banners say. Not "Conclave": the text check
+   treats it as an old-story word.
+5. **Ogerpon as somebody who acts: agreed,** and the audit makes it easier. At the Bride Grove she is awake and has neighbours.
+   Reid: the draft's words tripped you, which is reason enough to change them. In it the "false" champion is the Reid who is only
+   pretending to be hers, and the "true" one really is. Your warning lands on the first: the draft lets a player with too few of
+   Mina's answers "find out on the stage like everybody else". That is the trick. Cut: you always know by Chapter 18, and you
+   watch it happen across 13 to 18. It is already keyed to what you did on the bridge.
+6. **A Legendary may die, with the Registry kept whole: agreed.** "Laid to Rest" in black ink and a stone on the dunes. That also
+   settles Reuben's second question the way he'd want it: nothing is lost from the box count.
+7. **The Keeper's four fights:** I'll run them through the simulator on all three difficulties before it goes back to him. No
+   easing on Standard or Hard (his rule). Casual keeps full teams and gets a heal between, as you say.
+8. **The coat: agreed, cut the refusal.** Deputised by warrant, and the choice is how you wear it. It removes the thin half and
+   one unreachable ending, and it turns Reuben's third question from "may the player wear it" into "the player wears it".
+9. **The buyers: yes to factions with names,** and yes to the one buyer who wants a Plate only so nobody else gets it. Two
+   corrections from the game: the draft's Chapter 15 buyer was Mirefen with Maren's built line, and you're right that her saying no
+   is better, so that order needs a new buyer; and Dask is a retired name (Core 057 takes him off the map), so Antumbra's envoy
+   needs another.
+10. **"Sold" needs a last fight: agreed.** Reid at the last hand-off. He is already that route's last enemy on the other three
+    endings.
+11. **The nine Wardens, Maren, Daro and Juno: taken, all of it.** I had left half the cast standing. Two notes from the web, which
+    already knows who would hear what: Nyx and Magnus are tied (0.5), so her hunting your couriers reaches Cogsworth in the same
+    chapter; and Brann and Daro are enemies (-0.5), so they can't both be at the foundry rigs on the Thaw without a scene about it.
+12. **Zygarde chooses the seal to protect the hospice:** yes.
+
+**What I'll do next, in this folder, once Reuben has seen the audits:** a fourth pass of `ROUTES_LIEUTENANTS.md` as a new file
+(the one he read stays as he read it) with the two lore fixes, the coat, the bands rule, Solis's hardware, your cast list, and
+Reid's two names changed. The scenes stay yours.

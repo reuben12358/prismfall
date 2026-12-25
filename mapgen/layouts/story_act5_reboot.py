@@ -81,7 +81,7 @@ def apply():
             'move': 'fixed',
             'commands': [{'script': (
                 'if $game_self_switches[[499, @event_id, "A"]]\n'
-                '  pbMessage(_INTL("\\\\pf[KAITO,happy]Kaito: From Cap 20 in Ferrow\'s Landing to beating my full veteran squad at Cap 95. Go win the whole Festival, kid!"))\n'
+                '  pbMessage(_INTL("\\\\pf[KAITO,happy]Kaito: From your first shaky stance on Ferrow\'s timber deck to standing here with eighteen seals on your coat—look at the road under your boots, \\\\PN."))\n'
                 'else\n'
                 '  pbMessage(_INTL("\\\\pf[KAITO,happy]Kaito: Remember those five red Poké Balls I put back on the rack in Ferrow\'s Landing?"))\n'
                 '  pbMessage(_INTL("\\\\pf[KAITO,neutral]Kaito: No swaps today. Full Level 95 veteran six — Sawk, Mega Lucario, and the whole dojo behind them!"))\n'

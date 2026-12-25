@@ -182,8 +182,7 @@ def main():
     # Cocoonfall Hollow (548) only opens for Mother Loom's shuttle, and only the old loft scene gave it: the Hollow, the
     # Glass Matriarch, The Note Under the Glass and an errand's lost thing were out of reach on every new save. Her own
     # line for the shuttle, and pfm_item so the anchors can tell it's carried (the item has no PBS entry).
-    north += [say('TAMSIN', 'neutral', "One more thing. The Deepwood's been ringing since spring. It comes from Cocoonfall Hollow, past the silk that's gone to glass."),  # filler (Gemini)
-              say('TAMSIN', 'neutral', "Take this. It was Gran's shuttle. It's only wood. But she never dropped a thread while she held it."),
+    north += [say('TAMSIN', 'neutral', "Wait—before you go. Take this. It was Gran's shuttle. Plain ashwood, nothing fancy, but she never dropped a thread while she held it. If the Deepwood's silk tries to shut on you, show it that."),   # Gemini, 2026-12-25
               {'script': 'pfm_item(:MOTHERLOOMSSHUTTLE, 1, "Mother Loom\'s Shuttle")'}]   # no quest-log note here: nothing ever closes :ringing_wood
     win = win + [{'if': '(Prismfall::Reboot.act1? rescue false)', 'then': north + [{'selfswitch': ['A', True]}], 'else': loft}]
     tamsin_fight = [

@@ -1,4 +1,4 @@
-# Reboot Script — Chapter 4 (Act I Climax): "Lights Out in Lumen" (Lock Road → Lumen City → Plate Vault 952)
+# Reboot Script — Chapter 4 (Act I Climax): "Lights Out in Lumen" (Lock Road → Lumen City → the Plate Vault)
 
 > **Canonical Lock:** Story Reboot Rev 2.1 (`gemini_recommends/2026-12-15_story-reboot-act1-to-3/PROPOSAL.md`, `design/REBOOT_ACT1_BUILD.md`).
 > **Chapter State:** `V101 STORY_ACT = 1`, `V102 STORY_CHAPTER = 4`, `V153 RB_CH4_STEP`, `Cap = 40` (Rook · Gym 4 · Electric).
@@ -85,12 +85,12 @@ MOVE: Warden Rook sprints down from Meridian Spire's steps, jacket flaring, Roto
 [portrait: ROOK, angry] Everybody off the tram tracks! Someone just tripped the deep-vault breakers under the Spire!
 [portrait: TESSA, shocked] ...The Lumen Exhibition pull.
 [portrait: MILA, angry] Wait—you knew?! Never mind, half the square's boxed in by panicked Electric-types!
-[portrait: ROOK, serious] Listen tight! That breach isn't a grid fault—somebody's cutting straight into Plate Vault 952!
+[portrait: ROOK, serious] Listen tight! That breach isn't a grid fault—somebody's cutting straight into the Plate Vault under the Spire!
 [name: Rook] Mila, Tessa—can you hold the east alley so civilians get clear of the sparking wilds?
 [portrait: MILA, serious] Count on it! Come on, Mudsdale—nobody gets left behind in this dark!
 [portrait: TESSA, serious] Right behind you. Watch the west fountain, Reid!
 (Rook turns sharply toward you and Reid. Mina grabs Reid's sleeve, wide-eyed.)
-[portrait: ROOK, serious] I need ONE trainer down in Plate Vault 952 with me right now—and ONE holding Mina's side of the square!
+[portrait: ROOK, serious] I need ONE trainer down in the Plate Vault with me right now—and ONE holding Mina's side of the square!
 [portrait: REID, serious] You call it, \PN! Whichever post you don't take, I've got covered!
 > Hold Mina's square with the civilians.
   pf_choose(:ch4_lumen_split, :hold_square)
@@ -101,15 +101,15 @@ MOVE: Warden Rook sprints down from Meridian Spire's steps, jacket flaring, Roto
   (You hold the fountain square with Mina as Rook calls back over his shoulder—then a sharp boom echoes from beneath the Spire!)
   SE: Anim/Thunderbolt
   [portrait: ROOK, angry] \PN! Reid went through the vault hatch alone! Get down here NOW!
-  (Mila and Tessa sprint across to cover Mina at the fountain while you race down Meridian Spire's lift into Plate Vault 952!)
-  (Triggers Scene 4.6a — Reid Swept at the Vault Threshold, then straight into Scene 4.5 — Tag Battle in 952!)
-> Rush Plate Vault 952 with Rook.
+  (Mila and Tessa sprint across to cover Mina at the fountain while you race down Meridian Spire's lift into the Plate Vault!)
+  (Triggers Scene 4.6a — Reid Swept at the Vault Threshold, then straight into Scene 4.5 — Tag Battle in the vault!)
+> Rush the Plate Vault with Rook.
   pf_choose(:ch4_lumen_split, :rush_vault)
   [portrait: REID, serious] Good! Go shut 'em down with Rook—I'm not letting a single thing touch Mina or this square!
   [name: Mina] Be careful, \PN! Bring the lights back on!
   [portrait: ROOK, serious] On my heel, \PN! Service lift's still running on backup cells—MOVE!
-  MOVE: You and Rook sprint north into Meridian Spire and plunge straight down into Plate Vault 952!
-  (Triggers Scene 4.5 — Tag Battle in 952 FIRST, then Ilana escapes up the service shaft into Scene 4.6b — Reid Swept in the Square!)
+  MOVE: You and Rook sprint north into Meridian Spire and plunge straight down into the Plate Vault!
+  (Triggers Scene 4.5 — Tag Battle in the vault FIRST, then Ilana escapes up the service shaft into Scene 4.6b — Reid Swept in the Square!)
 (Set V153 RB_CH4_STEP = 3.)
 ```
 

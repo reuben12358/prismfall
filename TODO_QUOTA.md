@@ -8,6 +8,13 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
 
 ## Reuben decides
 
+- [ ] **The throne picks the route by itself in two histories out of three** (2026-12-25, `scratch/endings/AUDIT_HISTORIES.md`). Change any one answer and the route changes in 83%.
+  Two fixes are written there (the throne weighs 2 like the rest; or the route is read before the throne). Also there: on the Thaw only 14% to 65% of players have all five Wardens
+  warm before a band is cut, so a cut band has to decide. And `AUDIT_LORE.md`: the draft breaks the Jewel differently from Mural IV, and puts Ogerpon under the wrong tree.
+- [ ] **Who wears the red scarf** (2026-12-25, REVIEW 48). The art: Tessa has it (sprite, portrait, VS), Reid has an orange jacket and no scarf. The words match that today
+  (Vex's "red scarf" is Tessa; Reid's five lines say "orange jacket"). Gemini wants Reid to keep "the iconic red scarf" and Tessa to be "ink-fingers", which needs both redrawn.
+- [ ] **Is "Meridian" banned as a word, or only the company?** (2026-12-25, REVIEW 48.) The list of 12-20 names it; six location signs (612 The Meridian Mainline, 951, 198, 199, 699,
+  983 "Voss's Office") and 73 quest lines still say it on a new save. If it's the word: Gemini renames, Claude adds it to the text check.
 - [ ] **The four routes, started over** (Reuben, 2026-12-24 20:16: "from scratch, not rehash what u wrote previously"; `scratch/endings/ROUTES_LIEUTENANTS.md`,
   and its own Claude Doc). One lieutenant is what's left after Orin on each route: the Mask (Reid, Ilana, Ogerpon), the Charter (Tessa and Roman, Hollis,
   the White Flame), the Thaw (Mila and Juno, Solis, Kyogre and four more), the Hollow Jewel (Vex, Giratina, Reid last). Thirteen endings. **Waiting for his six
@@ -18,7 +25,7 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
 ## Claude
 
 - [ ] **The walkthrough** (Reuben, 2026-12-25: "a bigjra style walkthrough for my game so far with everything in detail"). His Claude Doc, written a chapter at a time from the built game
-  (`tools/walkthrough/facts.rb`; real-engine walk transcripts with `RB_BLIND=1`). Done: how to read it, Chapters 1 to 5. What it turns up gets fixed if it's mine (REVIEW 46) and listed for him at the doc's end.
+  (`tools/walkthrough/facts.rb`; real-engine walk transcripts with `RB_BLIND=1`). Done: how to read it, Chapters 1 to 6 (Chapter 5's four four-badge quests were listed a chapter late; corrected 12-25). What it turns up gets fixed if it's mine (REVIEW 46) and listed for him at the doc's end.
 - [x] **`run_ruin_patrols` failed once in a full run** (2026-12-24). Not the game: the test's patrol is drawn from the player's id, which a new game makes at random, so the fight was
   a different pair every run, and it wanted six counted hits where a Flame Orb or recoil can finish a foe (five to eight over 14 ids). The id is pinned and the count is "at least four".
 - [x] **Quests' "Rec. Lv." on the board was on the old level curve** (Reuben, 2026-12-25: "start working on the fixes!"). Every board level sat two or three under the cap of before the
@@ -27,7 +34,7 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
   the badge's. No quest carries a fight level of its own (they go through trainers.txt, the boss registry or the event-Pokemon floor).
 - [x] **`run_ruin_patrols` failed once in a full run** (2026-12-24). Not the game: the test's patrol is drawn from the player's id, which a new game makes at random, so the fight was
   a different pair every run, and it wanted six counted hits where a Flame Orb or recoil can finish a foe (five to eight over 14 ids). The id is pinned and the count is "at least four".
-- [ ] **Quests' "Rec. Lv." on the board is still on the old curve in the early chapters** (found 2026-12-25). By the chapter each quest is filed under: Ch1 5-16 (cap 25), Ch2 10-90 (cap 30),
+- [x] **Quests' "Rec. Lv." on the board was still on the old curve** (found and done 2026-12-25, `ae5ad68d`: 147 moved along the old-to-new cap curve, so each keeps its place under its cap; six early quests that only open at 8 or 12 badges still show their place's level). As found: By the chapter each quest is filed under: Ch1 5-16 (cap 25), Ch2 10-90 (cap 30),
   Ch3 16-32 (35), Ch4 16-36 (40), Ch5 23-70 (44); from Ch6 on the top of each range sits two or three under the cap. The Frostwick quests filed under Chapter 4 still say 17 and 20. Each needs
   its own look (some are early on purpose, and any fight inside a quest has to be at the level the board says), so not a blanket shift.
 - [x] **Scripted fights still under their own grass** (2026-12-24/25). Act I's first, then the other ten (`LEVELS` in `story_zzz_new_story_lines.py`): each at the top of its map's grass
@@ -54,6 +61,9 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
 - [ ] **(Claude)** Ilsa's PBS team has no Gardevoir, but the Ch13 script and the sakuga give her a Mega Gardevoir. Align only with Reuben's OK (her gym is balanced).
 - [ ] **(Gemini)** **Velmoran forms wave 2 art** (Reuben, 2026-12-13): the same asset set as v19 for BALTOY_1, CLAYDOL_1 (Ossaria, Rock/Ghost tomb idols), MURKROW_1, HONCHKROW_1 (Crownhaven, Steel/Dark gilt crows), KRICKETOT_1, KRICKETUNE_1 (Bug/Steel choir bells). Sketches and palettes in `design/VELMORA_FORMS.md`.
 - [ ] **Pass 2 (Claude refines Claude's own maps):** every row in `mapgen/REFINE_QUEUE.md`. Tap Chamber 255 done 2026-11-26 (the crisis staged, actors leave on self switches, every branch and the lose path checked in the engine: `tools/harness/visual/ch8/007_TapCapture.rb`; its Ch8 neighbours 244/249 have their story layer, `mapgen/layouts/story_ch8.py`). Still open: the stage-direction pass: bracketed narration becomes move routes, emotes and screen effects (`design/MAPGEN.md`).
+
+- [x] **Gemini's copy for my stand-ins and both new battlebacks** (2026-12-25, REVIEW 48): Tamsin's shuttle line, Glide Cycles, Dye-Master Halden, the vault's number out of
+  Chapter 4 (without "Meridian"), `field_silkwood_rime` on the Rimewood and `field_airship_deck` under the Solis fight (`EBDX Bridge 022`, `MAP_ART`). Skyreach Gym keeps Stormfront's own deck.
 
 ## Gemini
 

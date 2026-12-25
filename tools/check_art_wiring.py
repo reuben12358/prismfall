@@ -253,6 +253,31 @@ def main():
         if p not in chars and "trainer_" + p not in chars:
             unwired.append("graphics/Characters/pose_%s.png: no walking sheet %s.png beside it" % (p, p))
 
+    # ---- a field painted differently on some maps (EBDX Bridge 022, MAP_ART) --------------------------------------
+    # The painting and its HD twin must exist, and every map listed must be a map of that field: a variant on a
+    # map of another field never shows, and nobody would notice.
+    ma_src = read("plugins/Prismfall EBDX Bridge/022_Bridge_MapArt.rb")
+    ma_src = ma_src[ma_src.index("MAP_ART = {"):ma_src.index("class << self")]
+    map_fields = dict((int(m), f) for m, f in re.findall(r"MAP_FIELDS\[(\d+)\]\s*=\s*:([A-Z_]+)", read("maps_out/Plugins/Prismfall Maps/002_MapFields.rb")))
+    scripted = {}   # map -> fields a map event sets for one battle
+    for fn in sorted(os.listdir(os.path.join(ROOT, "mapgen", "specs"))):
+        m = re.match(r"(\d+)_", fn)
+        if m:
+            scripted[int(m.group(1))] = set(re.findall(r'setBattleRule\("field", :([A-Z_]+)\)', read("mapgen/specs/" + fn)))
+    n_variants = 0
+    for field, body in re.findall(r"^    :([A-Z_]+) => \[\n(.*?)^    \]", ma_src, re.S | re.M):
+        for maps, art in re.findall(r":maps => \[([0-9, ]+)\], :backdrop => \"([a-z0-9_]+)\"", body):
+            n_variants += 1
+            for suffix in ("", "_hd"):
+                if not have("EBDX/Battlebacks/battlebg", art + suffix):
+                    errors.append("MAP_ART %s: graphics/EBDX/Battlebacks/battlebg/%s%s.png missing" % (field, art, suffix))
+            for mid in [int(x) for x in maps.split(",")]:
+                if map_fields.get(mid) != field and field not in scripted.get(mid, ()):
+                    errors.append("MAP_ART %s => %s: map %d is a %s map and no event there sets %s; the painting would never show"
+                                  % (field, art, mid, map_fields.get(mid, "fieldless"), field))
+    if not n_variants:
+        errors.append("MAP_ART: no variant read from 022_Bridge_MapArt.rb (has its layout changed?)")
+
     # ---- report -------------------------------------------------------------------------------------------------
     print("trainer types %d (fronts %d) | VS ids %d, themes %d | portrait cast %d | charset alias targets %d"
           % (len(types), len(fronts), len(vs_ids), len(themes), len(cast), len(targets)))

@@ -135,7 +135,7 @@ tr::SPEAKERS.merge!({
   :ER_C01_2_T => "Bess",
   :ER_C01_7_T => "Shepherd's Brother",
   :ER_C01_12_T => "Harbour Cook",
-  :ER_C02_1_T => "Dye-Master Hollis",
+  :ER_C02_1_T => "Dye-Master Halden",
   :ER_C02_6_T => "Briarwick Dyer",
   :ER_C03_5_T => "Rise Spinner",
   :ER_C03_10_T => "Pass Guide Edda",
@@ -290,9 +290,9 @@ tr.quest(:ER_C02_1, {
   :steps => { :ask => "Take Morwen's salt sack to the dyers at the ford.", :report => "Tell Salt-Rake Morwen it was delivered." },
   :reward => { :money => 450, :items => [[:GREATBALL, 3]] },
   :scenes => {
-    :offer => [[:ER_C02_1_G, :neutral, "The dyers down at Dyers' Ford need a sack of coarse grey salt to lock their indigo vats, and my lower back's threatening mutiny."], [:ER_C02_1_G, :neutral, "Mind hauling this salt sack south to Dye-Master Hollis at the Dyers' Ford?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C02_1_G, :neutral, "Cheers, traveller! Take it straight south to Dye-Master Hollis at the Ford."]]], ["Not now.", [[:ER_C02_1_G, :neutral, "No worries—my lumbago and I will stare at the sack a while longer."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C02_1_G, :neutral, "Got it there dry as bone? They'll have the river running royal blue by dusk—here's your cut!"], { :complete => true }], :else => [[:ER_C02_1_G, :neutral, "Still carrying that grey salt? Dye-Master Hollis is waiting down at the Dyers' Ford."]] }],
-    :after => [[:ER_C02_1_G, :neutral, "Hollis sent up a scarf dyed pure Saltings-blue. Almost too fine to wear out in the brine-mud."]],
+    :offer => [[:ER_C02_1_G, :neutral, "The dyers down at Dyers' Ford need a sack of coarse grey salt to lock their indigo vats, and my lower back's threatening mutiny."], [:ER_C02_1_G, :neutral, "Mind hauling this salt sack south to Dye-Master Halden at the Dyers' Ford?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C02_1_G, :neutral, "Cheers, traveller! Take it straight south to Dye-Master Halden at the Ford."]]], ["Not now.", [[:ER_C02_1_G, :neutral, "No worries—my lumbago and I will stare at the sack a while longer."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C02_1_G, :neutral, "Got it there dry as bone? They'll have the river running royal blue by dusk—here's your cut!"], { :complete => true }], :else => [[:ER_C02_1_G, :neutral, "Still carrying that grey salt? Dye-Master Halden is waiting down at the Dyers' Ford."]] }],
+    :after => [[:ER_C02_1_G, :neutral, "Halden sent up a scarf dyed pure Saltings-blue. Almost too fine to wear out in the brine-mud."]],
     :handoff => [[:ER_C02_1_T, :neutral, "Morwen's coarse salt! Now this indigo bath will hold fast for twenty winters—tell her the first scarf's hers!"], { :step => :report }]
   } })
 tr.quest(:ER_C02_2, {

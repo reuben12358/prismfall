@@ -72,7 +72,7 @@ def windcutter():
         P('MILA', 'angry', "Ignite a war?! You just woke a sea god under Lake Rime and wrote it down as FIELD DATA!"),
         P('MILA', 'serious', "Not a chance, Doc! Crownhaven's spent ten years burying the truth—you're not shutting us up in mid-air!"),
         P('SOLIS', 'serious', "Pity. I had hoped reason might prevail at altitude. Very well—let us collect a second dataset."),
-        IF('setBattleRule("field", :MOUNTAIN); EliteBattle.set(:nextBattleBack, :SKY) if defined?(EliteBattle); TrainerBattle.start(:DOCTOR_SOLIS, "Dr. Solis", 1)', [
+        IF('setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:DOCTOR_SOLIS, "Dr. Solis", 1)', [
             P('SOLIS', 'shocked', "...Fascinating. Your team's oxygen-thin adaptation exceeds every projection in my ledger."),
             P('SOLIS', 'serious', "My propulsion fins are icing over—retreating. Enjoy the clouds while Skyreach's airspace remains open."),
             SE('Anim/Ice5'), *[MV(n, ['through_on', 'turn_right', {'speed': 4}, 'right 3', {'jump': [3, 0]}, {'opacity': 0}], wait=False) for n in BOARDERS],

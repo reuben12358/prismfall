@@ -82,7 +82,7 @@ module Prismfall
         0 => ["The Lock Road", "Ebbmouth's towpath gate is open. Take the Lock Road east to Lumen City and its Circuit Gym."],
         1 => ["Gym 4: the Circuit Gym", "Rook is back. Earn your fourth badge at the Circuit Gym, on the west side of the Concourse."],
         2 => ["Lights out", "Something's wrong out on the Concourse. Go and see."],
-        3 => ["Plate Vault 952", "Take the Lumen Spire's service lift down to Plate Vault 952, with Rook."],
+        3 => ["The Plate Vault", "Take the Lumen Spire's service lift down to the Plate Vault, with Rook."],
         4 => ["The Brass Road", "Act I is over. Take the Brass Road west out of Lumen toward Duneholt."]
       },
       5 => {

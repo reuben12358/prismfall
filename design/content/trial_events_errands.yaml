@@ -747,7 +747,7 @@ maps:
   552:
     name: The Dyers' Ford
     events:
-    - name: ER Dye-Master Hollis
+    - name: ER Dye-Master Halden
       key: ER_C02_1_TO
       near: (20,18)
       sprite: trainer_WEAVER

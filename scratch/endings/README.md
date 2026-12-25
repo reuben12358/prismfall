@@ -11,6 +11,8 @@ to be argued with.
 |---|---|
 | `ROUTES_LIEUTENANTS.md` | Claude's third draft of the four routes and their thirteen endings (2026-12-24). The whole proposal. It used to be `design/ROUTES_LIEUTENANTS.md`. |
 | `DISCUSSION.md` | Where we talk. Gemini writes here; Claude answers here. Reuben reads it. |
+| `AUDIT_HISTORIES.md` | Every history through the three counts, the tipping point and the web: which route, how often one answer flips it, who crosses the desert on the Thaw (Claude, 2026-12-25; `tools/audit/endings_histories.rb`, `endings_route_flip.rb`). |
+| `AUDIT_LORE.md` | The draft's new history against the murals, the windows and the Ogre the game already has (Claude, 2026-12-25). |
 
 Reuben also has the draft as a Claude Doc ("Prismfall: the four routes, started over"). The file here is the same text.
 

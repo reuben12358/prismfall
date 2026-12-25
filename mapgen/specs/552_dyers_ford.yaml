@@ -463,20 +463,6 @@ events:
     cond: {self: A}
   story: event_wave
 - type: event
-  name: ER Dye-Master Hollis
-  at: [20, 18]
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-  - commands:
-    - {comment: 'Condition: quest_step(:ER_C02_1) == :ask'}
-    - {script: 'pf_trial_talk(:ER_C02_1_TO)'}
-    trigger: action
-    move: fixed
-    graphic: {sprite: trainer_WEAVER, dir: down}
-  story: errands
-- type: event
   name: ER Ford Healer
   at: [44, 15]
   pages:
@@ -567,3 +553,17 @@ events:
   berry: LUMBERRY
   count: 2
   story: kit_items
+- type: event
+  name: ER Dye-Master Halden
+  at: [20, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: quest_step(:ER_C02_1) == :ask'}
+    - {script: 'pf_trial_talk(:ER_C02_1_TO)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_WEAVER, dir: down}
+  story: errands

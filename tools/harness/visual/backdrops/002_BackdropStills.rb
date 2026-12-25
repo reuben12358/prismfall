@@ -4,6 +4,7 @@
 # the Bridge's particles run for a while, then Graphics.screenshot.
 #   DEMO_PLAN=backdrops            all registered fields (+ every stage)
 #   BD_FIELDS=VOLCANIC,FLOWER_GARDEN:3   only these
+#   BD_FIELDS=SILKWOOD@562,MOUNTAIN@733  a field as one map paints it (EBDX Bridge 022, MAP_ART); shot name gets _m<map>
 #   BD_TIME=day|night|eve          forces PBDayNight (default day)
 #   BD_WAIT=150                    frames to run before the shot
 #   BD_VECTORS=1                   also shoot the PLAYER / ENEMY / SENDOUT camera framings
@@ -34,8 +35,9 @@ module BackdropStills
     list = []
     if ENV["BD_FIELDS"] && !ENV["BD_FIELDS"].empty?
       ENV["BD_FIELDS"].split(",").each do |t|
+        t, map = t.split("@")
         id, st = t.split(":")
-        list << [id.to_sym, (st || 1).to_i]
+        list << [id.to_sym, (st || 1).to_i, map && map.to_i]
       end
     else
       FieldEffects.ids.sort_by(&:to_s).each do |id|
@@ -49,14 +51,17 @@ module BackdropStills
   def shot_name(id, stage)
     n = id.to_s.downcase
     n += "_s#{stage}" if stage > 1
+    n += "_m#{@map}" if @map
     n += "_#{time_mode}" if time_mode != "day"
     n
   end
 
   def run_all
     Dir.mkdir("Captures/backdrops") if !Dir.exist?("Captures/backdrops")
-    targets.each do |id, stage|
+    targets.each do |id, stage, map|
       next if !FieldEffects.exists?(id)
+      PrismfallEBDX.map_art_map = map if PrismfallEBDX.respond_to?(:map_art_map=)
+      @map = map
       @current = [id, stage]
       @done = false
       foe = FOES[id] || :DITTO

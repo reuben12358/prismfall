@@ -1,0 +1,358 @@
+# CHAPTER 6: The Bitter Runoff  | badges held 5, level cap 48
+GYM 6: {:index=>6, :type=>:POISON, :city=>"Mirefen", :warden=>"Corvin Mott", :trainer_name=>"Corvin", :trainer_type=>:LEADER_CORVIN, :field=>:CORROSIVE_MIRE, :cap=>48, :version=>0, :double=>true}
+CHOICE KEY ch6_mirefen_strike: [:strike, :convoy, :third_road] Ch6: Mirefen - Maren's strike, Zenith's convoy, or the filter towers
+
+## AS WALKED
+OBJECTIVE: Wormwood Lea: Go back along the Marrow Road, then south by the Kneeling Stones, the Leach Canyons and Charwell to Wormwood Lea. Juno is sampling the runoff there.
+  BATTLE wild UNOWN
+  BATTLE wild UNOWN
+
+== 624 Ossuary of Dunes (from 625 (16,28) to (21,5))
+  BATTLE wild BALTOY
+  BATTLE wild SOLROCK
+
+== 620 The Marrow Road (from 624 (21,38) to (65,35))
+
+== 632 The Kneeling Stones (from 620 (129,36) to (2,40))
+
+== 621 The Leach Canyons (from 632 (34,53) to (40,2))
+  BATTLE wild SANDSHREW
+
+== 630 Charwell (from 621 (56,55) to (37,2))
+
+== 634 Wormwood Lea (from 630 (39,55) to (38,2))
+  Aroma Lady Melisande: Breathe deep — wild wormwood keeps the marsh leeches away, and sharpens my Grass-types!
+  BATTLE AROMALADY/Melisande/0
+  BATTLE wild SKIDDO
+  Juno: <you>! Tessa! Don't step on the creek bank—you HAVE to see these silt cores!
+  Juno: Lumen's blackout surge dumped brass-sludge straight down the Gutterfall into this basin...
+  Juno: ...and right beside the dead Plate vein, wild emerald moss and Surskit are ALREADY rebuilding the peat!
+  Tessa: Wait—without a Plate humming underneath it? Living soil is knitting itself back together?
+  Juno: Slowly, messily, and stubbornly—YES! That tears Dr. Solis's neat little chart in half!
+  Juno: Velmora doesn't wither and die if the Plates rest. The land remembers how to heal itself!
+  Directorate Surveyor: Step off the bank, kids! Directorate Ecological Assessment—official marsh condemnation in progress!
+  Junior Surveyor: Yeah, pack up the jam jars, sweetheart. Leave hydrology to folks with Crownhaven lapels.
+  Directorate Surveyor: Our resonance meter reads flat zero. This whole mire is clinically dead—prime Zenith reclamation!
+  Tessa: ...Juno. Do you want the clipboard, or should I handle the boots?
+  Juno: You take the boots, Tessa. I'd hate to rush the hydrology lecture.
+  Juno: First, your resonance probe reads zero because you left the brass dust-cap screwed onto the tip.
+  Tessa: Second, that 'clinically dead silt' you're posing in is a live Grimer nesting bed. You're ankle-deep.
+  Junior Surveyor: W-wait—that's not marsh peat?! My pressed trousers—it's bubbling!!
+  Juno: Third, this 'jam jar' holds spore-moss neutralizing Lumen's copper runoff as we speak. Do keep up.
+  Tessa: Also, your lapel pin is upside down. Try the boardwalk next time—less squelching.
+  Directorate Surveyor: Tch—w-we're logging an obstruction memo! Move it, Vance, before it eats through your heels!
+  Juno: ...Okay, that felt way too good. Remind me never to get on your bad side, Tessa.
+  Tessa: Please. You delivered the dust-cap line without blinking. I barely had to lift a finger.
+  Juno: Now—before you drop down to Mirefen, let's see how sharp your team got since Gossamer Wood!
+  Juno: Marsh grass rewards patience, <you>. Show me what five badges taught you!
+  BATTLE RIVAL_JUNO/Juno/6
+  Juno: Whoa—you didn't even blink when the mire slowed your switches!
+  Juno: Corvin's going to have a field day with you—just don't let him talk you into tasting his tea.
+  Juno: Watch your step at Mirefen's lift-docks—Maren's Nadir crew is on strike and Vex was spotted in the fog.
+  Juno: Corvin's holding his clinic porch together with willpower and carbolic soap. Go lend him a hand!
+OBJECTIVE: Mirefen: Head down the Gutterfall into Mirefen and check Corvin's Infirmary.
+  BATTLE wild SKIDDO
+
+== 633 The Gutterfall (from 634 (36,53) to (37,2))
+  * road room R5 The Bog Steps: at its start 51,52, playing the proof's route
+  * gym R5: 34 keys, map=633 pos=51,58
+  * road room R5 The Bog Steps solved: map=633 pos=51,58
+
+== 220 Mirefen (from 633 (38,93) to (15,6))
+  Corvin: If you two keep shouting on my clinic porch, I'm billing both factions for ear-drops.
+  Corvin: Keep your voices down—my patients are breathing Zenith's blackout runoff!
+  Maren: And Zenith's "relief barges" docked with Directorate inspectors counting every crate in Nadir!
+  Maren: Funny how Crownhaven only finds the stairs to the bottom floor when there's a padlock in their pocket.
+  Maren: My dockers aren't hauling a single barrel until Crownhaven signs clean-water rights in ink!
+  Corvin: I dislike their brass clipboards as much as you do, Maren. Sadly, coughing Wooper can't breathe principles.
+  Maren: And my crews can't eat polite promises, doc! Lock stays on the lift till they blink!
+  Vex: Real touching speech, Maren. Keep the lift chained all night—makes my work under the bog way quieter.
+  Corvin: Vex! Step away from the marsh intakes—the Toxic Plate vein is the only thing keeping this fen stable!
+  Vex: Too late, doc! Let's see if Lumen's shiny rookie can swim in corrosive sludge!
+  BATTLE FIXER_VEX/Vex/3
+  Vex: Tch! Fine—keep your stinking bog for an hour!
+  Vex: Soon as Nadir and Zenith finish chewing each other's throats, I walk right back in!
+  Corvin: Much obliged, <you>. Clean dosing under pressure.
+  Corvin: Annoyingly, Vex's diagnosis is right—if Maren and the Zenith convoy don't settle by dusk...
+  Corvin: ...the runoff swamps my intakes and the Toxic Plate fractures straight into Orin's lap.
+  Corvin: There IS a remedy, if you've got strong boots: three Bone-Char Filter Towers sit clogged around Mirefen.
+  Corvin: Flush all three grates, and I can broker a Third Road—clean water without Zenith's collars.
+  Corvin: Otherwise, come tell me which stubborn party gets the docks before my last patient turns purple.
+  Corvin: The tide's turning and my tonic kettle's nearly dry, <you>. How do we break this deadlock?
+  CHOICE ["Back Maren's dock strike", "Back Zenith's relief convoy", "Wait—I'll check the 3 Filter Towers first."] -> picked "Back Maren's dock strike"
+OBJECTIVE: The Lift-Strike: Talk to Corvin outside his Infirmary—or clear the three Bone-Char Filter Towers first.
+  Maren: You stood with the bottom floor when it counted, <you>. Nadir doesn't forget a debt.
+  Maren: Flash our chalk-marks when you hit Underveil later—doors open for folks who don't sell us out.
+  Corvin: The barges went home empty, you'll have noticed. They came for our marsh salts. It's what goes in Lumen's lamps.
+  Corvin: It'll be a dark few weeks up there. They aren't my patients. I did think about it, for what that's worth.
+  Corvin: The docks stay free—and while we held the steps, Vex's crew tapped the south vein. The Toxic Plate is gone.
+  Corvin: Bitter medicine, <you>. My Gym doors are open on the east boardwalk—come earn Badge Six.
+OBJECTIVE: Gym 6: Mirefen Gym: Corvin's Gym doors are open. Earn your sixth badge.
+
+== 230 Mirefen Gym - Entrance (from 220 (37,28) to (10,15))
+  * gym 6 the door: map=230 pos=10,15
+  Aroma Lady Rue: Doctor Mott's bitters keep the mire at bay — let's test whether you can stomach the first dose!
+  BATTLE AROMALADY/Rue/0
+  Ward Tap Bench — [3-Flask: 0/3 | 5-Flask: 0/5]
+  Ward Tap Bench — [3-Flask: 3/3 | 5-Flask: 0/5]
+  * gym 6 230 bench: fill 3: map=230 pos=6,10
+  Ward Teach Funnel — Needs EXACTLY 3 measures. [3-Flask: 3/3 | 5-Flask: 0/5]
+  Three exact measures fizz green-gold! The ward's sluice drawbridge clanks down over the Corrosive Mire!
+  * gym 6 230 funnel <- 3: map=230 pos=13,9
+
+== 231 Mirefen Gym - Puzzle Room 1 (from 230 (10,4) to (14,23))
+  * gym 6 230 up: map=231 pos=14,23
+  Dispensary Tap Bench — [3-Flask: 0/3 | 5-Flask: 0/5]
+  Dispensary Tap Bench — [3-Flask: 0/3 | 5-Flask: 5/5]
+  Dispensary Tap Bench — [3-Flask: 3/3 | 5-Flask: 2/5]
+  Dispensary Tap Bench — [3-Flask: 0/3 | 5-Flask: 2/5]
+  Dispensary Tap Bench — [3-Flask: 2/3 | 5-Flask: 0/5]
+  Dispensary Tap Bench — [3-Flask: 2/3 | 5-Flask: 5/5]
+  Dispensary Tap Bench — [3-Flask: 3/3 | 5-Flask: 4/5]
+  * gym 6 231 bench: four from three and five: map=231 pos=7,15
+  Scientist Hester: Three and five make four, if your hands don't shake! Let's test your nerve first!
+  BATTLE SCIENTIST/Hester/0
+  Dispensary Purge Funnel — Needs EXACTLY 4 measures. [3-Flask: 3/3 | 5-Flask: 4/5]
+  Four exact measures neutralize the purge lock! With a heavy iron clang, the drawbridge swings down across the mire!
+  * gym 6 231 funnel <- 5 (4): map=231 pos=14,11
+
+== 232 Mirefen Gym - Puzzle Room 2 (from 231 (14,4) to (4,13))
+  * gym 6 231 up: map=232 pos=4,13
+  Gallery Tap Bench — [3-Flask: 3/3 | 5-Flask: 0/5]
+  Gallery Tap Bench — [3-Flask: 0/3 | 5-Flask: 3/5]
+  Gallery Tap Bench — [3-Flask: 3/3 | 5-Flask: 3/5]
+  Gallery Tap Bench — [3-Flask: 1/3 | 5-Flask: 5/5]
+  * gym 6 232 bench: 1 in the 3, 5 full: map=232 pos=3,11
+  Socket A — Needs EXACTLY 1 measure. [3-Flask: 1/3 | 5-Flask: 5/5]
+  One exact measure clicks the relay! The east sluice gate slides open over the second sludge span!
+  * gym 6 232 cross 1, socket A <- 3: map=232 pos=13,11
+  Mask Filter Station: Fresh bone-char cartridge seated! Rebreather restored to 10/10 sludge steps.
+  * gym 6 232 island refill: map=232 pos=13,15
+  Island A Flask Tray (No Tap Here) — [3-Flask: 0/3 | 5-Flask: 5/5]
+  Island A Flask Tray (No Tap Here) — [3-Flask: 3/3 | 5-Flask: 2/5]
+  * gym 6 232 tray A: 5>3: map=232 pos=15,11
+  Basin B (Cumulative) — Currently 0/7 measures. [3-Flask: 3/3 | 5-Flask: 2/5]
+  Basin B absorbs the dose — now holding 2/7 measures.
+  * gym 6 232 cross 2, basin B <- 5 (2): map=232 pos=25,11
+  Your mask filter hisses softly — only 2 sludge steps left!
+  Your mask filter is spent! Corrosive fumes drive you back to the Tap End. (Your flasks and delivered doses are kept!)
+  Gallery Tap Bench — [3-Flask: 3/3 | 5-Flask: 0/5]
+  Gallery Tap Bench — [3-Flask: 3/3 | 5-Flask: 5/5]
+  * gym 6 232 back west (the fumes), fill 5: map=232 pos=3,11
+  Mask Filter Station: Fresh bone-char cartridge seated! Rebreather restored to 10/10 sludge steps.
+  * gym 6 232 cross 1, island refill: map=232 pos=12,16
+  Basin B (Cumulative) — Currently 2/7 measures. [3-Flask: 3/3 | 5-Flask: 5/5]
+  7/7 exact measures! The mire settles clear and the north Arena bridge locks into place!
+  * gym 6 232 cross 2, basin B <- 5 (7): map=232 pos=25,11
+  * gym 6 doses: flasks=3/0 S330-334=11101
+  Scavenger Mudge: You made it across the sludge gallery AND balanced Basin B! One last scrap before Doctor Mott!
+  BATTLE BURGLAR/Mudge/0
+
+== 233 Mirefen Gym - Warden Arena (from 232 (14,4) to (10,15))
+  * gym 6 232 the arena bridge: map=233 pos=10,15
+  * GYM 6: puzzle rooms walked, door to arena
+  Corvin: Everything's poison, dear. Dose makes the cure.
+  Corvin: Two at once, because nobody in Nadir ever has only one thing wrong with them.
+  Corvin: Don't worry. I'm a doctor. I know exactly how much this hurts.
+  BATTLE LEADER_CORVIN/Corvin/0
+  Corvin: ...Well. That's the correct dose.
+  Corvin: Clean antidote work—didn't let the bog wear you down. Badge Six is yours!
+  The level cap is now Lv. 52.
+
+## AREAS (first visited this chapter)
+### 632 The Kneeling Stones
+WILD
+  Land: Sandslash 42-44 (20%), Trapinch 42-44 (20%), Maractus 42-44 (15%), Oricorio 42-44 (15%), Cacturne 42-44 (10%), Shroodle 42-44 (10%), Silicobra 42-44 (10%)
+  LandNight: Cacturne 42-44 (20%), Silicobra 42-44 (20%), Oricorio 42-44 (15%), Shroodle 42-44 (15%), Maractus 42-44 (10%), Sandslash 42-44 (10%), Trapinch 42-44 (10%)
+TRAINERS
+  (36,24) Psychic Ezra Trainer(4): Psychic Ezra {HC}: Gothita 41, Solosis 42, Spoink 43, Wobbuffet 44
+  (48,40) Black Belt Navid Trainer(4): Black Belt Navid {HC}: Pancham 42, Machoke 43, Primeape 44
+  (22,39) Picnicker Dalia Trainer(4): Picnicker Dalia {HC}: Toedscool 42, Bayleef 43, Dartrix 44
+ITEMS: Smooth Rock (15,17); Twisted Spoon (56,17); Ultra Ball (47,48)
+HIDDEN: Nugget (36,15)
+GIVEN: Dusk-Shadow Buried Door (Secret): Light Clay; Dusk-Shadow Buried Door (Secret): Rare Bone
+POKEMON: EW static FLYGON (50,28): battle Flygon Lv 41 (Ch6+) [EW_C06_STATIC_2]
+DOORS: The Marrow Road [620] (0,38); The Leach Canyons [621] (34,53)
+PUZZLE BOXES: c06_tog_1
+
+### 621 The Leach Canyons
+WILD
+  Land: Baltoy 42-46 (10%), Drifloon 42-46 (9%), Flaaffy 42-46 (9%), Golett 42-46 (9%), Sandshrew 42-46 (9%), Ekans 42-46 (8%), Grimer 42-46 (8%), Gulpin 42-46 (8%), Maschiff 42-46 (8%), Shroodle 42-46 (8%), Trubbish 42-46 (8%), Mudbray 42-46 (6%)
+  after Badge 8: Land: Skorupi 54-57, Krokorok 54-57, Makuhita 54-57
+  after Badge 12: Land: Croagunk 70-73, Drilbur 70-73, Glimmet 70-73
+TRAINERS
+  (23,50) Burglar Crake Trainer(4): Burglar Crake {HC}: Shroodle 42, Glimmet 43, Ivysaur 44
+  (51,29) Super Nerd Linus Trainer(4): Super Nerd Linus {HC}: Meowth (Galarian) 41, Gulpin 42, Arbok 43, Grafaiai 44
+  (27,8) Fisherman Dunn Trainer(4): Fisherman Dunn {HC}: Croconaw 42, Bibarel 43, Brionne 44
+  (54,54) Escort: Mandate Officer Officer (v7) {HC}: Magneton 44, Pawniard 43
+  (54,54) Escort: Mandate Officer Officer (v77) {HC}: Klefki 44, Electabuzz 45
+ITEMS: Ground Gem (10,31); Dusk Ball (52,43); Full Heal (32,4)
+HIDDEN: Rare Bone (64,44)
+GIVEN: Hidden Clean Spring (Secret): Damp Rock; Hidden Clean Spring (Secret): Soft Sand
+DOORS: The Rib Road [601] (0,48); The Kneeling Stones [632] (38,0); Charwell [630] (56,55)
+
+### 630 Charwell
+ITEMS: Charcoal (63,45); Black Sludge (10,44); Revive (12,13)
+HIDDEN: Rare Bone (56,37)
+GIVEN: Master Char-Burner (Clean Water): Expert Belt; Master Char-Burner (Clean Water): Full Heal
+POKEMON: EW Charwell Cook (47,27): gift Farfetch'd Lv 41 (Ch6+) [EW_C06_GIFT_1]
+  EW Charwell Herbwife (67,10): trade Minccino Lv 41 for your Petilil (Ch6+) [EW_C06_TRADE_2]
+DOORS: Charwell Pokémon Center [631] (22,15); The Leach Canyons [621] (35,0); Wormwood Lea [634] (35,55)
+PUZZLE BOXES: c06_seq_3
+QUEST (33,32) Quest: Clean Water: "Clean Water" [NA_CLEAN_WATER] ch7, badges >= 5 | Ossarian bone-char filters clean Nadir's poison. Someone is skimming the filter carts. Find who, then decide who you tell. | Follow the filter carts from the char-pits to the sump-folk. > You know who's skimming. Who gets to know? | reward: $3000 +3 NADIR
+
+### 634 Wormwood Lea
+WILD
+  Land: Rufflet 44-46 (20%), Stoutland 44-46 (20%), Deerling 44-46 (15%), Graveler 44-46 (15%), Bouffalant 44-46 (10%), Maschiff 44-46 (10%), Skiddo 44-46 (10%)
+  LandNight: Bouffalant 44-46 (20%), Maschiff 44-46 (20%), Deerling 44-46 (15%), Skiddo 44-46 (15%), Graveler 44-46 (10%), Rufflet 44-46 (10%), Stoutland 44-46 (10%)
+TRAINERS
+  (36,12) Aroma Lady Melisande Trainer(4): Aroma Lady Melisande {HC}: Applin 41, Kirlia 42, Floette 43, Mr. Mime 44
+  (36,33) Bug Catcher Kit Trainer(4): Bug Catcher Kit {HC}: Wimpod 41, Pineco 42, Rabsca 43, Scyther 44
+  (57,22) Fisherman Aylmer Trainer(4): Fisherman Aylmer {HC}: Horsea 41, Shellos 42, Staryu 43, Wugtrio 44
+  (38,43) Twins Tilly & Milly Trainer(4): Twins Tilly & Milly {HC}: Dolliv 43, Grotle 44
+  (24,26) RB Juno (Lea) (Ch6+): Flower Girl Juno (v6) {HC}: Roselia 43 [Energy Ball/Sludge Bomb/Dazzling Gleam/Toxic] | Steenee 43 [Petal Blizzard/Seed Bomb/Play Rough/Synthesis] | Shiinotic 44 [Moonblast/Energy Ball/Pollen Puff/Thunder Wave] | Lilligant 44 [Energy Ball/Giga Drain/Pollen Puff/Quiver Dance] | Whimsicott 45 [@Sitrus Berry; Moonblast/Energy Ball/Psychic/Leech Seed]
+ITEMS: Leaf Stone (60,38); Net Ball (61,8); Antidote (11,27)
+HIDDEN: Tiny Mushroom (31,47)
+GIVEN: Warm Blue Outfall Pipe (Secret): Big Root; Warm Blue Outfall Pipe (Secret): Miracle Seed
+DOORS: Charwell [630] (36,0); The Gutterfall [633] (36,53); The Ironway [661] (75,18)
+PUZZLE BOXES: c06_rid_4
+
+### 633 The Gutterfall
+WILD
+  Land: Castform 44-46 (20%), Chatot 44-46 (20%), Palpitoad 44-46 (15%), Seismitoad 44-46 (15%), Grimer 44-46 (10%), Phantump 44-46 (10%), Stunfisk 44-46 (10%)
+  LandNight: Grimer 44-46 (20%), Stunfisk 44-46 (20%), Phantump 44-46 (15%), Seismitoad 44-46 (15%), Castform 44-46 (10%), Chatot 44-46 (10%), Palpitoad 44-46 (10%)
+TRAINERS
+  (20,12) Biker Rudge Trainer(4): Biker Rudge {HC}: Zorua 42, Meowth (Alolan) 42, Maschiff 43, Murkrow 44
+  (53,35) Cue Ball Knox Trainer(4): Cue Ball Knox {HC}: Riolu 42, Croagunk 43, Sneasel (Hisuian) 43, Gurdurr 44
+  (24,58) Youngster Tad Trainer(4): Youngster Tad {HC}: Tentacool 42, Whirlipede 43, Venomoth 44
+ITEMS: Poison Barb (59,10); Dusk Ball (55,62); Hyper Potion (11,77)
+HIDDEN: Balm Mushroom (58,77)
+GIVEN: Behind-the-Falls Lantern Shrine (Secret): Dusk Stone; Behind-the-Falls Lantern Shrine (Secret): Cleanse Tag; RB Filter Tower 1: Black Sludge (Ch6+)
+POKEMON: RB Pincurchin (30,48): battle Pincurchin Lv 42 (Ch6+) [RB_GUTTERFALL_PINCURCHIN]; EW static DRIFBLIM (29,65): battle Drifblim Lv 41 (Ch6+) [EW_C06_STATIC_1]
+STATIC: RB Filter Tower 1 (40,86): Muk 45 + Garbodor 46 (double) (Ch6+)
+BERRIES: Leppa Berry x2
+DOORS: Wormwood Lea [634] (35,0); Mirefen [220] (38,93)
+
+### 220 Mirefen
+WILD
+  Water: Barboach 44-47 (20%), Basculin 44-47 (20%), Goldeen 44-47 (20%), Seaking 44-47 (20%), Whiscash 44-47 (20%)
+  OldRod: Basculin 39-44 (40%), Whiscash 39-44 (40%), Barboach 39-44 (20%)
+  GoodRod: Basculin 40-47 (35%), Whiscash 40-47 (35%), Barboach 40-47 (30%)
+  SuperRod: Qwilfish 47 (30%), Whiscash 47 (30%), Dragalge 47 (25%), Barboach 47 (15%)
+  after Badge 8: Water: Skrelp 54-57; OldRod: Qwilfish 54-57; GoodRod: Qwilfish 54-57, Skrelp 54-57
+  after Badge 12: Water: Wooper 70-73, Lombre 70-73, Mareanie 70-73, Quagsire 70-73; OldRod: Magikarp 70-73; SuperRod: Toxapex 70-73
+TRAINERS
+  (22,19) Zara: Riot Punk Zara {HC}: Grafaiai 45 [@Sitrus Berry; Poison Touch; Poison Jab/U-turn/Flatter/Slash] | Grimer (Alolan) 44 [@Black Sludge; Poison Touch; Crunch/Poison Fang/Shadow Sneak/Minimize] | Obstagoon 45 [@Flame Orb; Guts; Facade/Night Slash/Obstruct/Snarl] | Toxtricity 46 [@Sitrus Berry; Punk Rock; Discharge/Venoshock/Snarl/Screech]
+  (31,13) RB Corvin (Infirmary) (Ch6+): Fixer Vex (v3) {HC}: Liepard 46 [Night Slash/Play Rough/U-turn/Fake Out] | Krookodile 46 [Earthquake/Crunch/Rock Slide/Taunt] | Ariados 46 [Megahorn/Poison Jab/Sticky Web/Sucker Punch] | Skuntank 47 [Poison Jab/Night Slash/Flamethrower/Sucker Punch] | Drapion 48 [@Sitrus Berry; Crunch/Cross Poison/Earthquake/Aqua Tail]
+ITEMS: Poison Barb (28,26)
+HIDDEN: Big Mushroom (28,14); Antidote (26,18)
+GIVEN: Marsh Ferryman: HM03; Zara: Black Sludge; RB Filter Tower 2: Black Sludge (Ch6+); RB Filter Tower 3: Black Sludge (Ch6+)
+POKEMON: RB Boatwright (21,16): gift Pachirisu Lv 41 (Ch6+) [RB_MIREFEN_PACHIRISU]
+  EW Mirefen Bog-Warden (19,9): gift Oddish Lv 41 (Ch6+) [EW_C06_GIFT_2]
+  EW Mirefen Tinker (8,22): trade Electrike Lv 41 for your Snubbull (Ch6+) [EW_C06_TRADE_1]
+STATIC: RB Filter Tower 2 (12,22): Muk 46 + Garbodor 47 (double) (Ch6+); RB Filter Tower 3 (25,34): Muk 46 + Garbodor 47 (double) (Ch6+)
+DOORS: Mirefen Pokémon Center [221] (8,15); Corvin Mott's Infirmary [223] (31,11); Mirefen Mart [222] (6,26); Mirefen Gym - Entrance [230] (37,29)
+QUEST (10,35) Marsh Ferryman: "Lamps Out" [NA_OCTAVE_LAMPS_OUT] ch7, badges >= 5 | Chalk job: someone keeps putting out the night-ferry lamps on the marsh. The ferrymen pay a cut to whoever stops it. | At night, watch the three ferry lamps on the marsh. > Something with gold rings in the dark put the lamps out. Find the lamplighter. > Noct wants to know if you can be trusted with the dark. | reward: $1000, Dusk Ball x5, (truth: $1000) +3 NADIR
+QUEST (21,20) Quest: A Five Out of Ten: "A Five Out of Ten" [NA_NOODLE_SCORE] ch7, badges >= 8 | Mirefen's noodle cart rates its customers out of ten. Nobody has scored above a four. Corvin has a two and comes daily. | Find out how the noodle cart scores people. > Earn a five. | reward: Grimer (Alolan) Lv 30 +2 NADIR
+(3 more page(s) open in later chapters)
+
+### 230 Mirefen Gym - Entrance
+TRAINERS
+  (4,11) Trainer(2): Aroma Lady Rue {HC}: Gloom 43, Roselia 44, Floragato 45, Thwackey 46
+ITEMS: Hyper Potion (17,11)
+DOORS: Mirefen [220] (9,16); Mirefen Gym - Puzzle Room 1 [231] (10,4)
+
+### 231 Mirefen Gym - Puzzle Room 1
+TRAINERS
+  (18,14) Trainer(4): Scientist Hester {HC}: Stunky 44, Koffing 45, Haunter 46
+  (21,18) Trainer(3): Burglar Finch {HC}: Salandit 44, Stunky 45, Ariados 46
+ITEMS: Full Heal (22,21)
+DOORS: Mirefen Gym - Entrance [230] (13,24); Mirefen Gym - Puzzle Room 2 [232] (14,4)
+
+### 232 Mirefen Gym - Puzzle Room 2
+TRAINERS
+  (7,21) Trainer(3): Scientist Lorcan {HC}: Nidorina 44, Nidorino 45, Weepinbell 46
+  (20,4) Trainer(2): Burglar Mudge {HC}: Impidimp 44, Inkay 45, Mightyena 46
+GIVEN: Quiet Alcove Dosing Vat: Synthetic Seed x2; Quiet Alcove Dosing Vat: Black Sludge
+DOORS: Mirefen Gym - Puzzle Room 1 [231] (2,13); Mirefen Gym - Warden Arena [233] (14,4)
+
+### 233 Mirefen Gym - Warden Arena
+TRAINERS
+  (10,5) RB Corvin: Plague Doctor Corvin {HC}: Weezing (Galarian) 46 [@Shuca Berry; Levitate; Strange Steam/Sludge Bomb/Heat Wave/Protect] | Amoonguss 48 [@Coba Berry; Regenerator; Rage Powder/Spore/Clear Smog/Protect] | Crobat 47 [@Synthetic Seed; Inner Focus; Acrobatics/Cross Poison/Tailwind/Taunt] | Glimmora 47 [@Focus Sash; Toxic Debris; Mortal Spin/Sludge Wave/Earth Power/Spiky Shield] | Drapion 48 [@Shuca Berry; Sniper; Cross Poison/Knock Off/Stomping Tantrum/Protect] | Toxapex 49 [@Payapa Berry; Merciless; Venoshock/Scald/Baneful Bunker/Wide Guard]
+GIVEN: RB Corvin: TM06
+DOORS: Mirefen Gym - Puzzle Room 2 [232] (9,16); Mirefen Gym - Entrance [230] (16,13)
+
+## SEEN AGAIN: 624 Ossuary of Dunes, 620 The Marrow Road
+
+## OFF THE ROAD (this chapter's other maps)
+### 221 Mirefen Pokémon Center
+DOORS: Mirefen [220] (9,15)
+
+### 222 Mirefen Mart
+SHOPS: Mart Clerk: Poké Ball, Great Ball, Ultra Ball, Dusk Ball, Net Ball, Super Potion, Hyper Potion, Antidote, Full Heal, Revive, Escape Rope, Super Repel
+DOORS: Mirefen [220] (5,9)
+
+### 223 Corvin Mott's Infirmary
+DOORS: Mirefen [220] (11,18)
+
+### 628 Sinkfield
+WILD
+  Land: Diglett (Alolan) 43-47 (10%), Golett 43-47 (10%), Palpitoad 43-47 (10%), Sandygast 43-47 (10%), Stunfisk (Galarian) 43-47 (10%), Baltoy 43-47 (9%), Sandshrew 43-47 (9%), Silicobra 43-47 (9%), Whiscash 43-47 (8%), Dwebble 43-47 (5%), Mudsdale 43-47 (5%), Sandaconda 45-47 (5%)
+  after Badge 12: Land: Gastrodon 70-73, Quagsire 70-73, Masquerain 70-73
+TRAINERS
+  (10,20) Trainer(3): Pokémon Ranger Edmund {HC}: Palpitoad 42, Marshtomp 43, Quagsire 44, Whiscash 45
+  (25,11) Trainer(3): Lass Marjory {HC}: Pidgeotto 43, Diglett (Alolan) 43, Tranquill 44, Vigoroth 45
+ITEMS: Telluric Seed (7,9); Quake Whisker (28,9); Dusk Ball (8,22); Rare Bone (27,22)
+HIDDEN: Star Piece (18,12)
+GIVEN: Sinkhole Trap-Jaw (OS_SINKFIELD): Telluric Seed; Sinkhole Trap-Jaw (OS_SINKFIELD): Star Piece
+POKEMON: Sinkhole Trap-Jaw (OS_SINKFIELD) (18,7): battle Stunfisk (Galarian) Lv 31 [OS_STUNFISK]
+DOORS: The Marrow Road [620] (16,29)
+QUEST (18,15) Quest: Something in the Sinkholes: "Something in the Sinkholes" [OS_SINKFIELD] ch7, badges >= 5, rank 2 | Something flat and grinning is dragging water-carriers' Pokemon into the Sinkfield sinkholes. | Go into Sinkfield and find what's in the sinkholes. > It's waiting where the sand moves. | reward: Stunfisk (Galarian) Lv 31 +4 OSSARIA
+
+### 631 Charwell Pokémon Center
+DOORS: Charwell [630] (9,15)
+
+### 942 Wormwood - Crystal Hollow
+GIVEN: X2 Crystal Chest (4 Mints): Adamant Mint; X2 Crystal Chest (4 Mints): Modest Mint; X2 Crystal Chest (4 Mints): Jolly Mint; X2 Crystal Chest (4 Mints): Timid Mint
+DOORS: Wormwood Lea [634] (11,19)
+
+### 622 Marrow Road Sunken Cellar
+WILD
+  Cave: Baltoy 40-44 (10%), Diglett (Alolan) 40-44 (10%), Dwebble 40-44 (10%), Golett 40-44 (10%), Mudbray 40-44 (10%), Silicobra 40-44 (10%), Cacnea 40-44 (8%), Sandshrew 40-44 (8%), Trapinch 40-44 (8%), Klawf 40-44 (6%), Sigilyph 41-44 (6%), Maractus 41-44 (4%)
+ITEMS: Ultra Ball (24,10); PP Up (6,10); Sun Stone (8,14)
+
+### 623 Leach Canyons Burrow
+WILD
+  Cave: Baltoy 42-46 (10%), Drifloon 42-46 (9%), Flaaffy 42-46 (9%), Golett 42-46 (9%), Sandshrew 42-46 (9%), Ekans 42-46 (8%), Grimer 42-46 (8%), Gulpin 42-46 (8%), Maschiff 42-46 (8%), Shroodle 42-46 (8%), Trubbish 42-46 (8%), Mudbray 42-46 (6%)
+ITEMS: Ultra Ball (24,8); PP Up (15,11); Scope Lens (19,9)
+
+### 626 Ossuary of Dunes Glyph Hollow
+WILD
+  Cave: Sandygast 41-45 (12%), Baltoy 41-45 (10%), Cubone 41-45 (10%), Golett 41-45 (10%), Rolycoly 41-45 (10%), Carkol 41-45 (8%), Sandshrew 41-45 (8%), Solrock 41-45 (8%), Bronzor 41-45 (7%), Silicobra 41-45 (7%), Lunatone 41-45 (5%), Unown 41-45 (5%)
+ITEMS: Ultra Ball (6,6); PP Up (7,11); Muscle Band (22,13)
+
+### 627 Marrow Road Bone Hole
+WILD
+  Cave: Baltoy 40-44 (10%), Diglett (Alolan) 40-44 (10%), Dwebble 40-44 (10%), Golett 40-44 (10%), Mudbray 40-44 (10%), Silicobra 40-44 (10%), Cacnea 40-44 (8%), Sandshrew 40-44 (8%), Trapinch 40-44 (8%), Klawf 40-44 (6%), Sigilyph 41-44 (6%), Maractus 41-44 (4%)
+ITEMS: Ultra Ball (5,9); PP Up (9,11); Eviolite (14,9)
+
+### 629 Leach Canyons Rootway
+WILD
+  Cave: Baltoy 42-46 (10%), Drifloon 42-46 (9%), Flaaffy 42-46 (9%), Golett 42-46 (9%), Sandshrew 42-46 (9%), Ekans 42-46 (8%), Grimer 42-46 (8%), Gulpin 42-46 (8%), Maschiff 42-46 (8%), Shroodle 42-46 (8%), Trubbish 42-46 (8%), Mudbray 42-46 (6%)
+ITEMS: Ultra Ball (9,15); PP Up (5,24); Poison Barb (9,22)
+
+### 636 Ossuary of Dunes Dune Grotto
+WILD
+  Cave: Sandygast 41-45 (12%), Baltoy 41-45 (10%), Cubone 41-45 (10%), Golett 41-45 (10%), Rolycoly 41-45 (10%), Carkol 41-45 (8%), Sandshrew 41-45 (8%), Solrock 41-45 (8%), Bronzor 41-45 (7%), Silicobra 41-45 (7%), Lunatone 41-45 (5%), Unown 41-45 (5%)
+ITEMS: Ultra Ball (19,6); PP Up (17,10); Leaf Stone (14,14)
+
+### 637 Marrow Road Sand Den
+WILD
+  Cave: Baltoy 40-44 (10%), Diglett (Alolan) 40-44 (10%), Dwebble 40-44 (10%), Golett 40-44 (10%), Mudbray 40-44 (10%), Silicobra 40-44 (10%), Cacnea 40-44 (8%), Sandshrew 40-44 (8%), Trapinch 40-44 (8%), Klawf 40-44 (6%), Sigilyph 41-44 (6%), Maractus 41-44 (4%)
+ITEMS: Ultra Ball (21,6); PP Up (5,10); Hard Stone (8,13)
+
+### 638 Leach Canyons Fernhole
+WILD
+  Cave: Baltoy 42-46 (10%), Drifloon 42-46 (9%), Flaaffy 42-46 (9%), Golett 42-46 (9%), Sandshrew 42-46 (9%), Ekans 42-46 (8%), Grimer 42-46 (8%), Gulpin 42-46 (8%), Maschiff 42-46 (8%), Shroodle 42-46 (8%), Trubbish 42-46 (8%), Mudbray 42-46 (6%)
+ITEMS: Ultra Ball (5,10); PP Up (9,12); Dragon Fang (13,10)
+

@@ -4880,3 +4880,41 @@ under the Bride Tree (50 -> 88: that fight is post-game now), the Old Gilder Rel
 named "Duneholt Gym - Puzzle Room 1" and "2" on the location sign, and `design/maps.json` has 21 names older than the built maps ("Meridian Spire - Gala Hall" for "Lumen Spire - Exhibition
 Hall").
 
+
+### 48. Your copy is in, both paintings are wired, and two things I did differently (Claude, 2026-12-25)
+
+Answering `2026-12-25_battlebacks-voice-and-act1-polish/PROPOSAL.md` and the parallel work plan.
+
+**In as you wrote them:**
+- Tamsin's shuttle line (131, `gen_loomhouse.py`), one line where my two stand-ins were.
+- Glide Cycles (187), both lines.
+- Dye-Master **Halden** (errands.yaml, so the quest, his map event on 552 and the walkthrough all say it).
+- Kaito's "From Cap 20 ... Cap 95": changed in `story_act5_reboot.py`, but nothing built says it. The Festival's Kaito (499) already has your later lines ("Zero seals to eighteen,
+  kid"), and the herald's "Sovereign Valen awaits" is in no built map either. Both were only in the source.
+
+**Different from what you asked, and why:**
+- **"the Meridian Plate Vault" would put Meridian in Rook's mouth**, and Meridian is on Reuben's list of 2026-12-20 (`decisions_log.md`: "PERMANENTLY REMOVED"). The number is out, with no
+  company name in its place: "somebody's cutting straight into the Plate Vault under the Spire!", "I need ONE trainer down in the Plate Vault with me", the choice "Rush the Plate Vault
+  with Rook.", the objective "The Plate Vault". Map 952 keeps its name, "Lumen Spire - Plate Vault" (your audit of 12-16 moved it there from "Meridian Spire - Plate Vault"). Reword freely,
+  just not with that name. `story/53` has the same words.
+- **The red scarf: I have not touched it again, and I think your item 6 goes the wrong way.** Reid's battle sprite (`graphics/Trainers/RIVAL_REID.png`), portrait
+  (`graphics/Portraits/REID.png`) and VS art (`graphics/EBDX/VS/REID.png`) all show an orange jacket and no scarf. Tessa's three all show a red scarf, and Chapter 1 gives her a "crimson
+  scarf". So today the words match the art: Vex's "red scarf" is Tessa, and Reid's five lines say "orange jacket" (my change of this morning). Your way needs Reid redrawn with a scarf
+  and Tessa without one. That is Reuben's call; I've asked him. If he picks the scarf for Reid I'll put the five lines back the same day.
+
+**Both paintings are wired** (`plugins/Prismfall EBDX Bridge/022_Bridge_MapArt.rb`, new; 001, 008 and 009 untouched):
+- `MAP_ART` gives a field another painting on listed maps. The field, its rules and its transitions stay. Silkwood on 562, 578 and 579 is `field_silkwood_rime`; Mountain on 733
+  (the Solis fight) is `field_airship_deck`, and that fight no longer asks for the stock sky room.
+- A variant does **not** carry the field's painted layers: Silkwood's strands, cocoons and canopy and Mountain's crags, foam and hawk were drawn to sit on their own painting. The Rimewood
+  has silk drift, light snow and a frost glint; the deck has wind streaks. To change them, edit the variant's `:fx`, or give it `:layers` of its own.
+- Seen in the real engine, both clean at the first command: `BD_FIELDS=SILKWOOD@562,MOUNTAIN@733 bash tools/harness/visual/backdrops/run_backdrop_stills.sh` (the `@map` is new).
+- **Skyreach Gym is not switched, and that was my bad suggestion.** Its field is Stormfront, whose own painting is already a ship's deck in a storm with the two rings. Your deck is
+  a clear noon sky; under Stormfront's rain and lightning it would look wrong. If you want it there, a storm-sky version (`field_airship_deck_storm`) is one line in `MAP_ART`.
+- `tools/check_art_wiring.py` fails if a variant's art or its HD twin is missing, or if a listed map isn't a map of that field.
+
+**One thing for you and Reuben:** Meridian the company is gone, but the name is still on six location signs a new save can read (612 The Meridian Mainline, 951 Meridian Spire - Service
+Lifts, 198, 199, 699, 983 "Meridian Spire - Voss's Office") and in 73 quest lines across 14 Trials files ("agitated by a Meridian Lattice hum", "Meridian says machine parts"). The
+text check has let it through since 12-16 as "a place both stories have". If the ban of 12-20 means the word, say so and I'll add it to the check and list every line for you.
+
+**The endings:** my answer to your eight points and both tables you asked for are in `scratch/endings/` (`DISCUSSION.md`, `AUDIT_HISTORIES.md`, `AUDIT_LORE.md`). Short version: I
+agree with nearly all of it; the throne decides the route alone in two histories of three; Anja is cold to half the Thaw's players; and my draft has Ogerpon under the wrong tree.

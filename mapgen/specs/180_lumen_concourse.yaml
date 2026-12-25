@@ -829,7 +829,7 @@ events:
     - '\pf[ROOK,angry]Rook: Everybody off the tram tracks! Someone just tripped the deep-vault breakers under the Spire!'
     - '\pf[TESSA,shocked]Tessa: ...The Lumen Exhibition pull.'
     - '\pf[MILA,angry]Mila: Wait—you knew?! Never mind, half the square''s boxed in by panicked Electric-types!'
-    - '\pf[ROOK,serious]Rook: Listen tight! That breach isn''t a grid fault—somebody''s cutting straight into Plate Vault 952!'
+    - '\pf[ROOK,serious]Rook: Listen tight! That breach isn''t a grid fault—somebody''s cutting straight into the Plate Vault under the Spire!'
     - 'Rook: Mila, Tessa—can you hold the east alley so civilians get clear of the sparking wilds?'
     - '\pf[MILA,serious]Mila: Count on it! Come on, Mudsdale—nobody gets left behind in this dark!'
     - '\pf[TESSA,serious]Tessa: Right behind you. Watch the west fountain, Reid!'
@@ -851,9 +851,9 @@ events:
         - right
         - {opacity: 0}
         wait: true
-    - '\pf[ROOK,serious]Rook: I need ONE trainer down in Plate Vault 952 with me right now—and ONE holding Mina''s side of the square!'
+    - '\pf[ROOK,serious]Rook: I need ONE trainer down in the Plate Vault with me right now—and ONE holding Mina''s side of the square!'
     - '\pf[REID,serious]Reid: You call it, \PN! Whichever post you don''t take, I''ve got covered!'
-    - choices: [Hold Mina's square with the civilians., Rush Plate Vault 952 with Rook., Dive down the service shaft alone before Rook grounds the grid.]
+    - choices: [Hold Mina's square with the civilians., Rush the Plate Vault with Rook., Dive down the service shaft alone before Rook grounds the grid.]
       branches:
       - - {script: 'pf_choose(:ch4_lumen_split, :hold_square)'}
         - '\pf[REID,serious]Reid: Got it! Stay with \PN, Mina—I''ll beat those thieves straight to the vault door!'
