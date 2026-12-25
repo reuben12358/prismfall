@@ -1904,7 +1904,7 @@ events:
   sight: 3
   dir: right
   sprite: trainer_MERIDIAN_DIRECTORATE
-  trainer: [MERIDIAN_DIRECTORATE, Tull]
+  trainer: [MERIDIAN_DIRECTORATE, Tull, 83]
   intro: 'Directorate Officer Tull: Curfew order covers every rung of Barons'' Stair! Turn back before my squad detains you!'
   after: 'Directorate Officer Tull: Tougher than a Sump Baron''s Muk... Go on, see if you can stop the second line above.'
   rules: ['setBattleRule("field", :CORROSIVE_MIRE)']
@@ -1914,7 +1914,7 @@ events:
   sight: 3
   dir: left
   sprite: trainer_MERIDIAN_DIRECTORATE
-  trainer: [MERIDIAN_DIRECTORATE, Grane]
+  trainer: [MERIDIAN_DIRECTORATE, Grane, 83]
   intro: 'Directorate Officer Grane: Nobody reaches the Bell Tower belfry! Who gave Nadir permission to ring that bronze bell?!'
   after: 'Directorate Officer Grane: Tsk... the whole Undercity''s answering that bell now.'
   rules: ['setBattleRule("field", :CORROSIVE_MIRE)']

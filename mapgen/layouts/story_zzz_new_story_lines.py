@@ -460,6 +460,10 @@ SUB.setdefault(666, {}).setdefault('Heatran (Summit Caldera Static', []).append(
 TRAINERS = {
     (392, ('HOLLOW_GRUNT_F', 'Acolyte')): {'trainer': ['LANTERN_ACOLYTE', 'Edric'], 'sprite': 'trainer_LANTERN_ACOLYTE',
                                            'words': [('Mourner-Acolyte:', 'Acolyte Edric:')]},
+    # The two officers on Underveil's Barons' Stair (Chapter 16, cap 85) fought with the Darkglass Mine's blocks (Chapter 13:
+    # Lv 73-75). They have their own version there now, seven levels up (a third element sets the version).
+    (425, ('MERIDIAN_DIRECTORATE', 'Tull')): {'trainer': ['MERIDIAN_DIRECTORATE', 'Tull', 83]},
+    (425, ('MERIDIAN_DIRECTORATE', 'Grane')): {'trainer': ['MERIDIAN_DIRECTORATE', 'Grane', 83]},
 }
 for _m, _evs in LEVELS.items():
     for _name, _pairs in _evs.items(): SUB.setdefault(_m, {}).setdefault(_name, []).extend(_pairs)
@@ -514,10 +518,10 @@ def main():
                     if not there: bad.append('%d %s: neither the old words nor the new: %r' % (mid, start, old[:70]))
         for (m, was), to in TRAINERS.items():
             if m != mid: continue
-            hit = [e for e in new if list(e.get('trainer') or [])[:2] in (list(was), to['trainer'])]
+            hit = [e for e in new if list(e.get('trainer') or [])[:2] in (list(was), to['trainer'][:2])]
             if not hit: bad.append('%d: no trainer %r' % (mid, was)); continue
             for e in hit:
-                e['trainer'] = list(to['trainer']) + list(e['trainer'])[2:]
+                e['trainer'] = list(to['trainer']) if len(to['trainer']) > 2 else list(to['trainer']) + list(e['trainer'])[2:]
                 for k, v in to.items():
                     if k not in ('trainer', 'words'): e[k] = v
                 for k in ('intro', 'after'):
