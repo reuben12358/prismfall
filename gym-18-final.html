@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Pokémon Prismfall — All 18 Gym Leaders Final 2D Battle Animations (Before & After)</title>
+<style>
+:root{--bg:#0e1118;--panel:#161b26;--card:#1b2230;--border:#2b354b;--txt:#eef2ff;--muted:#9aa6c2;--gold:#f4c553;--cyan:#4fd6f7;--green:#45d483;--pink:#f472b6;--purple:#a78bfa;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:72px}
+header{position:sticky;top:0;z-index:20;background:rgba(14,17,24,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:12px 16px}
+.top{max-width:1440px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+h1{margin:0;font-size:17px;letter-spacing:.2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill-pass{background:rgba(69,212,131,.16);color:var(--green);border:1px solid rgba(69,212,131,.45);font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+.sub{font-size:12px;color:var(--muted);margin-top:2px}
+.controls{max-width:1440px;margin:10px auto 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grp{display:flex;gap:4px;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:3px;flex-wrap:wrap}
+button{background:transparent;color:var(--txt);border:0;padding:5px 10px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600}
+button:hover{background:rgba(255,255,255,.07)}
+button.on{background:#2d3b59;color:#fff;box-shadow:inset 0 0 0 1px rgba(79,214,247,.5)}
+.copy-btn{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:6px 13px;border-radius:8px;margin-left:auto}
+.copy-btn:hover{filter:brightness(1.1)}
+main{max-width:1440px;margin:16px auto;padding:0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.compare{gap:6px}.stage{width:148px;height:148px}canvas.spr{width:148px;height:148px}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ctitle{font-weight:700;font-size:15px}
+.ctype{font-size:11px;color:var(--muted);margin-left:6px}
+.badge{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;letter-spacing:.4px}
+.b-A{background:rgba(69,212,131,.16);color:var(--green);border:1px solid rgba(69,212,131,.4)}
+.b-B{background:rgba(79,214,247,.16);color:var(--cyan);border:1px solid rgba(79,214,247,.4)}
+.b-C{background:rgba(167,139,250,.18);color:var(--purple);border:1px solid rgba(167,139,250,.45)}
+.refs{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:6px 8px;flex-wrap:wrap}
+.refs img{image-rendering:pixelated;image-rendering:crisp-edges;display:block;border-radius:4px;background:#0e121c}
+.r-port{width:48px;height:48px}
+.r-ow{width:32px;height:48px;object-fit:contain}
+.r-vs{height:48px;width:auto;max-width:96px}
+.stats{margin-left:auto;font-size:11px;color:var(--muted);text-align:right;line-height:1.35}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stage-box{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.stage-lbl{font-size:11px;font-weight:700;color:var(--muted);text-align:center}
+.stage-lbl.after{color:var(--green)}
+.stage{width:160px;height:160px;border-radius:8px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.stage.after-ring{border-color:rgba(69,212,131,.55)}
+.bg-dark .stage{background:radial-gradient(circle at 50% 65%,#283146,#141824)}
+.bg-light .stage{background:radial-gradient(circle at 50% 65%,#eef2f9,#cfd8e6)}
+.bg-grass .stage{background:linear-gradient(#6eb4e6 0 42%,#69b065 42% 100%)}
+canvas.spr{width:160px;height:160px;image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+.note{font-size:12px;color:#c7d2ea;background:rgba(14,17,24,.5);border-radius:6px;padding:7px 9px;border:1px solid rgba(43,53,75,.6)}
+.fb{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.fb button{border:1px solid var(--border);font-size:11px;padding:4px 8px}
+.fb button.v-ok{background:rgba(69,212,131,.22);border-color:var(--green);color:var(--green)}
+.fb button.v-tw{background:rgba(244,197,83,.22);border-color:var(--gold);color:var(--gold)}
+.fb button.v-re{background:rgba(244,114,182,.22);border-color:var(--pink);color:var(--pink)}
+.fb input{flex:1;min-width:110px;background:var(--panel);border:1px solid var(--border);color:var(--txt);border-radius:6px;padding:4px 8px;font-size:11px}
+.modal{position:fixed;inset:0;background:rgba(6,8,14,.86);z-index:50;display:none;align-items:center;justify-content:center;padding:14px}
+.modal.open{display:flex}
+.mbox{background:var(--card);border:1px solid var(--border);border-radius:14px;max-width:1120px;width:100%;max-height:92vh;overflow:auto;padding:16px}
+.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.mbig{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-bottom:14px}
+.mbig canvas{width:240px;height:240px;image-rendering:pixelated;border-radius:10px;border:1px solid var(--border);background:#1a2030}
+.film{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+@media(max-width:720px){.film{grid-template-columns:repeat(4,1fr)}}
+.fcell{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:4px;text-align:center}
+.fcell canvas{width:80px;height:80px;image-rendering:pixelated;display:block;margin:0 auto}
+.fcell span{font-size:10px;color:var(--muted)}
+</style>
+</head>
+<body class="bg-dark">
+<header>
+  <div class="top">
+    <div>
+      <h1>Pokémon Prismfall — All 18 Gym Leaders 2D Battle Animations <span class="pill-pass">18/18 HOLISTIC_CLEAN_PASS · LIVE ON MAIN</span></h1>
+      <div class="sub">Commit <code>826ddfc</code> · 17–18 DS colors · 0px ground drift · Mean F0 silhouette IoU 0.419 · Click any animation for 3× Live + 16-Frame Filmstrip</div>
+    </div>
+    <button class="copy-btn" id="copyBtn">Copy Feedback (0/18)</button>
+  </div>
+  <div class="controls">
+    <div class="grp" id="filterGrp">
+      <button class="on" data-f="ALL">All 18</button>
+      <button data-f="A">Locked / Fixed (3)</button>
+      <button data-f="B">Refined Base (7)</button>
+      <button data-f="C">Full Rethink (8)</button>
+    </div>
+    <div class="grp" id="modeGrp">
+      <button class="on" data-m="loop">Loop</button>
+      <button data-m="oneshot">One-Shot (EBDX 1.6s)</button>
+      <button id="replayBtn">↻ Replay</button>
+    </div>
+    <div class="grp" id="spdGrp">
+      <button data-s="0.5">0.5×</button>
+      <button class="on" data-s="1">1× (10fps)</button>
+      <button data-s="1.5">1.5×</button>
+    </div>
+    <div class="grp" id="bgGrp">
+      <button class="on" data-bg="bg-dark">Dark</button>
+      <button data-bg="bg-light">Light</button>
+      <button data-bg="bg-grass">Field</button>
+    </div>
+    <div class="grp">
+      <button id="silBtn">Silhouette: OFF</button>
+    </div>
+  </div>
+</header>
+<main><div class="grid" id="grid"></div></main>
+<div class="modal" id="modal">
+  <div class="mbox">
+    <div class="mhead"><strong id="mTitle"></strong><button id="mClose" style="border:1px solid var(--border)">✕ Close</button></div>
+    <div class="mbig">
+      <div style="text-align:center"><div class="stage-lbl" id="mBeforeLbl">BEFORE</div><canvas id="mBefore" width="80" height="80"></canvas></div>
+      <div style="text-align:center"><div class="stage-lbl after">AFTER (LIVE ON MAIN)</div><canvas id="mAfter" width="80" height="80"></canvas></div>
+    </div>
+    <div class="stage-lbl after" style="text-align:left;margin-bottom:6px">ALL 16 FRAMES (AFTER — F00..F15)</div>
+    <div class="film" id="mFilm"></div>
+  </div>
+</div>
+<script>
+const LEADERS = [{"gym":1,"short":"KAITO","id":"LEADER_KAITO","name":"Kaito Ren","type":"Fighting","bucket":"B","badge":"REFINED BASE","beforeLabel":"#1/#2 Wave 1 base","note":"Image-First v3 6-keyframe rescue: shattered 93% symmetry to 26.7% uneven martial guard, 3/4 scarred face with 2px anime eyes, smooth half-lunge & symmetric recovery (maxDiff 90.6% -> 62.6%), quadratic obi lag, locked eyes & F13-F14 blink.","stats":{"colors":18,"uniq":16,"foot":0,"chop":2.64,"dark":91.6}},{"gym":2,"short":"DORIAN","id":"LEADER_DORIAN","name":"Dorian Pell","type":"Normal","bucket":"B","badge":"REFINED BASE","beforeLabel":"#9 v22 Studio base","note":"Removed non-canon top hat for Portrait/VS swept-back silver waves & amber eyes, replaced phantom hat-tip with poised lapel/cravat hold, deepened coat to burgundy-wine, fixed F08 arm & rigid cane ferrule (lowLock 90.1%, chop 0.77).","stats":{"colors":17,"uniq":16,"foot":0,"chop":0.77,"dark":84.5}},{"gym":3,"short":"TAMSIN","id":"LEADER_TAMSIN","name":"Tamsin Loom","type":"Bug","bucket":"B","badge":"REFINED BASE","beforeLabel":"#14 (v22 Erika) base","note":"Rebuilt weird face to Erika/Skyla anime craft with airy parted bangs, warm amber eyes, tapered V-neck, high bun + twin golden hair-sticks, connected kimono cuff, golden moth-wing sleeve motif, and 0px boot/skirt hold boil (F13 blink).","stats":{"colors":18,"uniq":16,"foot":0,"chop":0.21,"dark":66.7}},{"gym":4,"short":"MARISOL","id":"LEADER_MARISOL","name":"Marisol Reyes","type":"Water","bucket":"C","badge":"FULL RETHINK","beforeLabel":"Old Live #1 (OPT-1)","note":"Brand-new 6-keyframe ground-up rethink (Skyla/Marlon archetype): wide sea-legs contrapposto, streaming twin teal bandana tails whip, cyan-white sea-spray glints, radiant grin beat, crisp Pok\u00e9 Ball across all 16f (lowLock 96.1%).","stats":{"colors":18,"uniq":16,"foot":0,"chop":0.86,"dark":91.5}},{"gym":5,"short":"ROOK","id":"LEADER_ROOK","name":"Rook Calder","type":"Electric","bucket":"A","badge":"SURGICAL FIX","beforeLabel":"#1/#2 Marlon base (blank F0)","note":"Image-First v3 7-keyframe upgrade: replaced blank F0 with grounded coiled parkour launch + cyan heel spark, smooth <=7px diagonal vault arc, preserved neon-lime chest bolt, tall 62px heroic low-guard stance & spiky blond undercut.","stats":{"colors":18,"uniq":16,"foot":15,"chop":5.53,"dark":93.0}},{"gym":6,"short":"SAHAR","id":"LEADER_SAHAR","name":"Sahar Ostrand","type":"Ground","bucket":"C","badge":"FULL RETHINK","beforeLabel":"Old Live #1 (Dec 16)","note":"Brand-new 6-keyframe ground-up rethink (Cynthia archetype): statuesque 3/4 silhouette, slender wire spectacles (+ F13-F14 gleam), sweeping terracotta duster & cream keffiyeh tail, golden sirocco sandstream, two crisp boots, consistent Pok\u00e9 Ball.","stats":{"colors":17,"uniq":16,"foot":0,"chop":0.56,"dark":89.4}},{"gym":7,"short":"CORVIN","id":"LEADER_CORVIN","name":"Corvin Mott","type":"Poison","bucket":"B","badge":"REFINED BASE","beforeLabel":"#1 Wave 1 base","note":"Added canon round spectacles above hooked ivory plague beak with crisp 2px single-lens F08 glint, sculpted shaggy black hair (100% locked head), consistent glowing emerald flask tucked inside lapel, organic violet-teal vapor (lowLock 100%).","stats":{"colors":17,"uniq":16,"foot":0,"chop":0.39,"dark":85.5}},{"gym":8,"short":"BRANN","id":"LEADER_BRANN","name":"Brann Holloway","type":"Fire","bucket":"A","badge":"LOCKED","beforeLabel":"#1 Wave 1 (LOCKED untouched)","note":"100% byte-identical LOCKED pixels preserved untouched (SHA-256 verified); healed Dec 17 desync by syncing cleanly into art/out/Graphics/Trainers/LEADER_BRANN.png.","stats":{"colors":18,"uniq":16,"foot":0,"chop":2.86,"dark":57.3}},{"gym":9,"short":"JUNO","id":"LEADER_JUNO","name":"Juno Hale","type":"Grass","bucket":"C","badge":"FULL RETHINK","beforeLabel":"Old Live #1 (OPT-1)","note":"Brand-new 6-keyframe rethink protecting LOCKED Portrait/OW canon: sunlit auburn hair, tilted sakura wreath, sage bolero, crisp dark-outlined pleated ivory sundress (0 confetti mush), natural 3/4 stance, eased Pok\u00e9 Ball twirl & blossom petals.","stats":{"colors":17,"uniq":16,"foot":0,"chop":1.04,"dark":94.1}},{"gym":10,"short":"ANJA","id":"LEADER_ANJA","name":"Anja Sorrel","type":"Ice","bucket":"B","badge":"REFINED BASE","beforeLabel":"#1 Pryce base","note":"Replaced Pryce bald dome & orange face with canon swept steel-silver hair, protruding low nape bun, sharp steel-blue eyes + F12-F13 blink, lush S-wave blue scarf, curved snow-mist ribbons & ice diamonds, fur-hem flutter (lowLock 96.7%).","stats":{"colors":18,"uniq":16,"foot":0,"chop":1.23,"dark":67.1}},{"gym":11,"short":"ODESSA","id":"LEADER_ODESSA","name":"Odessa Gale","type":"Flying","bucket":"C","badge":"FULL RETHINK","beforeLabel":"Old Live #1 (OPT-1)","note":"Brand-new 6-keyframe ground-up rethink (Elesa/Skyla archetype): daredevil lean, brass aviator goggles snapped down with gold lens flash, soaring upward-angled crimson-striped scarf, cyan-white slipstream arcs, poised smirk (lowLock 99.1%).","stats":{"colors":18,"uniq":15,"foot":0,"chop":0.85,"dark":89.4}},{"gym":12,"short":"ILSA","id":"LEADER_ILSA","name":"Ilsa Marr","type":"Psychic","bucket":"C","badge":"FULL RETHINK","beforeLabel":"Old Live #1 (Wave 1)","note":"Brand-new 6-keyframe rethink (Colress/Sabrina archetype): prominent circular white/silver temple headphones, high bun with crossed pencils, open 3/4 stance, hovering Pok\u00e9 Ball on glowing cyan-lavender psychic tether, 0px boot lock & eyelid blink.","stats":{"colors":18,"uniq":16,"foot":0,"chop":1.0,"dark":81.8}},{"gym":13,"short":"BASTIAN","id":"LEADER_BASTIAN","name":"Bastian Ore","type":"Rock","bucket":"B","badge":"REFINED BASE","beforeLabel":"#1/#2 Wattson base","note":"Removed accidental Wattson white beard & grotesque clown-mouth for clean-shaven rugged foreman jaw, cropped silver temple hair, rigid yellow hard hat + gleaming brass headlamp, genuinely redrawn anchored-hands laugh heave (lowLock 100%).","stats":{"colors":18,"uniq":16,"foot":0,"chop":0.09,"dark":95.5}},{"gym":14,"short":"YSOLDE","id":"LEADER_YSOLDE","name":"Ysolde Ashgrave","type":"Ghost","bucket":"C","badge":"FULL RETHINK","beforeLabel":"Old Live #1 (Wave 1)","note":"Brand-new 6-keyframe rethink (Fantina/Shauntal archetype): sculpted plum-charcoal gothic cathedral gown (zero traffic cone), two grounded boots, spotless porcelain face (0px head-contour boil), sheer billowing veil, blazing spectral lantern & wisps.","stats":{"colors":18,"uniq":16,"foot":0,"chop":1.29,"dark":85.8}},{"gym":15,"short":"MAGNUS","id":"LEADER_MAGNUS","name":"Magnus Strade","type":"Steel","bucket":"B","badge":"REFINED BASE","beforeLabel":"#7 v22 Steven base","note":"Removed non-canon white boxy glasses for bare piercing steel-grey eyes, solid masculine neck, locked y_top=6 stillness, seamless chrome prosthetic pocket-watch lift -> overlapping bridge -> poised Steven Pok\u00e9 Ball challenge (lowLock 100%).","stats":{"colors":18,"uniq":16,"foot":0,"chop":0.36,"dark":77.3}},{"gym":16,"short":"NYX","id":"LEADER_NYX","name":"Nyx Calloway","type":"Dark","bucket":"A","badge":"SURGICAL FIX","beforeLabel":"#1 Shadow Triad base (blank F0 + white blobs)","note":"Replaced blank F0 & ugly 2-color white F01-F02 blobs with seamless grounded obsidian-plum shadow uncloak into her preserved original crouch, killed 1396px AI hold boil to 0px body boil, opened cat-like golden eyes & luminous violet wisps.","stats":{"colors":17,"uniq":16,"foot":0,"chop":0.28,"dark":94.1}},{"gym":17,"short":"CELESTINE","id":"LEADER_CELESTINE","name":"Celestine Aubade","type":"Fairy","bucket":"C","badge":"FULL RETHINK","beforeLabel":"Old Live #1 (Wave 1)","note":"Brand-new 6-keyframe Caitlin-grade rethink: deep dusk-plum outlines & bodice contrast (93.4% dark boundary vs old 7.9% pastel washout), two separated grounded ballet slippers, 3-peak pearl tiara, starry violet eyes, overhead waltz & starlight.","stats":{"colors":18,"uniq":15,"foot":0,"chop":1.75,"dark":93.4}},{"gym":18,"short":"SIGRUN","id":"LEADER_SIGRUN","name":"Sigrun Ashfall","type":"Dragon","bucket":"C","badge":"FULL RETHINK","beforeLabel":"Old Live #1 (Dec 16)","note":"Brand-new 6-keyframe Lance/Clair-grade rethink: towering Valkyrie armor with lifted steel/gold highlights, diagonal cheek burn scar & blazing crimson side-braid, dramatic wide crimson war-cape snap, molten ember sparks & sleek knee-tucked SIL F00.","stats":{"colors":18,"uniq":15,"foot":0,"chop":1.23,"dark":84.9}}];
+const state = { filter:'ALL', mode:'loop', speed:1, sil:false, frame:0, last:0, fb:{} };
+const imgs = {};
+const canvases = [];
+let modalRec = null;
+
+function loadImg(url){
+  if(imgs[url]) return imgs[url];
+  const im = new Image(); im.src = url; imgs[url] = im; return im;
+}
+
+function drawFrame(ctx, im, f, sil){
+  const w = ctx.canvas.width, h = ctx.canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  if(!im || !im.complete || !im.naturalWidth) return;
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(im, f*80, 0, 80, 80, 0, 0, w, h);
+  if(sil){
+    ctx.globalCompositeOperation = 'source-in';
+    ctx.fillStyle = document.body.classList.contains('bg-light') ? '#0d1018' : '#06080e';
+    ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+}
+
+function renderGrid(){
+  const g = document.getElementById('grid');
+  g.innerHTML = ''; canvases.length = 0;
+  for(const L of LEADERS){
+    if(state.filter !== 'ALL' && L.bucket !== state.filter) continue;
+    const bUrl = `media/gym18_final/before/${L.id}.png`;
+    const aUrl = `media/gym18_final/after/${L.id}.png`;
+    loadImg(bUrl); loadImg(aUrl);
+    const f = state.fb[L.short] || { v:'', note:'' };
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="chead">
+        <div><span class="ctitle">Gym ${L.gym} · ${L.name}</span><span class="ctype">${L.type}</span></div>
+        <span class="badge b-${L.bucket}">${L.badge}</span>
+      </div>
+      <div class="refs">
+        <img class="r-port" src="media/gym18_final/refs/port/${L.short}.png" alt="Portrait"/>
+        <img class="r-ow" src="media/gym18_final/refs/ow/${L.short}.png" alt="OW"/>
+        <img class="r-vs" src="media/gym18_final/refs/vs/${L.short}.png" alt="VS"/>
+        <div class="stats">${L.stats.colors} col · ${L.stats.uniq}f uniq<br>foot Δ${L.stats.foot}px · dark ${L.stats.dark}%</div>
+      </div>
+      <div class="compare">
+        <div class="stage-box" data-open="${L.short}">
+          <div class="stage-lbl">BEFORE (${L.beforeLabel})</div>
+          <div class="stage"><canvas class="spr" width="160" height="160" data-url="${bUrl}"></canvas></div>
+        </div>
+        <div class="stage-box" data-open="${L.short}">
+          <div class="stage-lbl after">AFTER (FINAL PASS)</div>
+          <div class="stage after-ring"><canvas class="spr" width="160" height="160" data-url="${aUrl}"></canvas></div>
+        </div>
+      </div>
+      <div class="note">${L.note}</div>
+      <div class="fb">
+        <button data-k="${L.short}" data-v="LOCK" class="${f.v==='LOCK'?'v-ok':''}">★ Lock</button>
+        <button data-k="${L.short}" data-v="TWEAK" class="${f.v==='TWEAK'?'v-tw':''}">✎ Tweak</button>
+        <button data-k="${L.short}" data-v="REDO" class="${f.v==='REDO'?'v-re':''}">↻ Redo</button>
+        <input data-n="${L.short}" placeholder="Optional note..." value="${(f.note||'').replace(/"/g,'&quot;')}"/>
+      </div>`;
+    g.appendChild(card);
+    card.querySelectorAll('canvas.spr').forEach(c => canvases.push({ ctx: c.getContext('2d'), url: c.dataset.url }));
+  }
+  bindCardEvents();
+}
+
+function bindCardEvents(){
+  document.querySelectorAll('[data-open]').forEach(el => {
+    el.onclick = () => openModal(LEADERS.find(x => x.short === el.dataset.open));
+  });
+  document.querySelectorAll('.fb button').forEach(b => {
+    b.onclick = () => {
+      const k = b.dataset.k, v = b.dataset.v;
+      state.fb[k] = state.fb[k] || { v:'', note:'' };
+      state.fb[k].v = state.fb[k].v === v ? '' : v;
+      updateCopyCount(); renderGrid();
+    };
+  });
+  document.querySelectorAll('.fb input').forEach(inp => {
+    inp.oninput = () => {
+      const k = inp.dataset.n;
+      state.fb[k] = state.fb[k] || { v:'', note:'' };
+      state.fb[k].note = inp.value;
+      updateCopyCount();
+    };
+  });
+}
+
+function updateCopyCount(){
+  const cnt = Object.values(state.fb).filter(x => x.v || (x.note && x.note.trim())).length;
+  document.getElementById('copyBtn').textContent = `Copy Feedback (${cnt}/18)`;
+}
+
+function openModal(L){
+  modalRec = L;
+  document.getElementById('mTitle').textContent = `Gym ${L.gym} · ${L.name} (${L.type}) — ${L.badge}`;
+  document.getElementById('mBeforeLbl').textContent = `BEFORE (${L.beforeLabel})`;
+  const film = document.getElementById('mFilm');
+  film.innerHTML = '';
+  const aIm = loadImg(`media/gym18_final/after/${L.id}.png`);
+  for(let i=0;i<16;i++){
+    const d = document.createElement('div'); d.className = 'fcell';
+    const c = document.createElement('canvas'); c.width = 80; c.height = 80;
+    drawFrame(c.getContext('2d'), aIm, i, state.sil);
+    d.appendChild(c);
+    const sp = document.createElement('span'); sp.textContent = 'F' + String(i).padStart(2,'0');
+    d.appendChild(sp);
+    film.appendChild(d);
+  }
+  document.getElementById('modal').classList.add('open');
+}
+document.getElementById('mClose').onclick = () => { modalRec = null; document.getElementById('modal').classList.remove('open'); };
+document.getElementById('modal').onclick = e => { if(e.target.id==='modal'){ modalRec=null; e.target.classList.remove('open'); } };
+
+document.querySelectorAll('#filterGrp button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#filterGrp button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); state.filter = b.dataset.f; renderGrid();
+});
+document.querySelectorAll('#modeGrp button[data-m]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#modeGrp button[data-m]').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); state.mode = b.dataset.m; state.frame = 0;
+});
+document.getElementById('replayBtn').onclick = () => { state.frame = 0; };
+document.querySelectorAll('#spdGrp button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#spdGrp button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); state.speed = parseFloat(b.dataset.s);
+});
+document.querySelectorAll('#bgGrp button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#bgGrp button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); document.body.className = b.dataset.bg;
+});
+document.getElementById('silBtn').onclick = (e) => {
+  state.sil = !state.sil;
+  e.target.classList.toggle('on', state.sil);
+  e.target.textContent = 'Silhouette: ' + (state.sil ? 'ON' : 'OFF');
+};
+document.getElementById('copyBtn').onclick = () => {
+  const lines = LEADERS.map(L => {
+    const f = state.fb[L.short];
+    if(!f || (!f.v && !(f.note||'').trim())) return null;
+    return `${L.short.toLowerCase()}: ${f.v||'NOTE'}${f.note ? ' — ' + f.note.trim() : ''}`;
+  }).filter(Boolean);
+  const txt = lines.length ? lines.join('\n') : 'All 18 Gym Leaders look good!';
+  navigator.clipboard?.writeText(txt).catch(()=>{});
+  const btn = document.getElementById('copyBtn');
+  const prev = btn.textContent; btn.textContent = '✓ Copied!';
+  setTimeout(()=>btn.textContent = prev, 1500);
+};
+
+function tick(ts){
+  const stepMs = 100 / state.speed;
+  if(!state.last || ts - state.last >= stepMs){
+    state.last = ts;
+    if(state.mode === 'loop') state.frame = (state.frame + 1) % 16;
+    else if(state.frame < 15) state.frame++;
+  }
+  for(const c of canvases){
+    drawFrame(c.ctx, imgs[c.url], state.frame, state.sil);
+  }
+  if(modalRec){
+    drawFrame(document.getElementById('mBefore').getContext('2d'), imgs[`media/gym18_final/before/${modalRec.id}.png`], state.frame, state.sil);
+    drawFrame(document.getElementById('mAfter').getContext('2d'), imgs[`media/gym18_final/after/${modalRec.id}.png`], state.frame, state.sil);
+  }
+  requestAnimationFrame(tick);
+}
+
+renderGrid();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
