@@ -524,6 +524,10 @@ SUB[473]['Treasury Steward'].append(('_INTL("Lower Bridge (Casual / Skip)"),', '
 # The six toll-takers at the Pilgrim Pass shrines (Chapter 19, cap 95) fought with the Thornwar Marches' patrols (Lv 88).
 for _n in ('02', '05', '08', '11', '14', '17'):
     SUB.setdefault(880, {}).setdefault('Wayside Shrine ' + _n, []).append((', "Soldier", 1)', ', "Soldier", 84)'))
+# The Distortion Core (910, post-game): the Reflection beside a Lv 100 Lin and a Lv 98 Giratina fought with Hindmoor's
+# three Ditto (Lv 77). Version 84: 98 (Hard 99, Casual 97).
+SUB.setdefault(910, {}).setdefault('Distortion Reflection', []).append(
+    ('TrainerBattle.start(:REFLECTION, "???")', 'TrainerBattle.start(:REFLECTION, "???", 84)'))
 for _m, _evs in LEVELS.items():
     for _name, _pairs in _evs.items(): SUB.setdefault(_m, {}).setdefault(_name, []).extend(_pairs)
 

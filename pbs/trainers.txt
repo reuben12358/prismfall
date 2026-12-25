@@ -46246,12 +46246,6 @@ Pokemon = DITTO,76
     Nature = JOLLY
     IV = 20
     EV = 0
-#===============================================================================
-# FESTIVAL OF CHAMPIONS - invited cameo champions (see design/CAMEOS.md)
-#===============================================================================
-# Optional sidequest cameos (SPINE Rev 4). Version 1 = sidequest fight at its placement level, 2 = post-game
-# rematch at 100; each +100 Hard / +200 Casual. Started with Prismfall.cameo_battle(:FESTIVAL_X, "Name", v).
-# Lin (FESTIVAL_LIN) v1 - ace 100 (flat)
 #-------------------------------
 # The Inverted Ward (848, Chapter 17, cap 88): the Reflection there fought with Hindmoor's three Ditto (Lv 77)
 [REFLECTION,???,83]
@@ -46319,6 +46313,79 @@ Pokemon = DITTO,86
     IV = 20
     EV = 0
 Pokemon = DITTO,86
+    Moves = TRANSFORM
+    Ability = IMPOSTER
+    Item = LEFTOVERS
+    Nature = JOLLY
+    IV = 20
+    EV = 0
+#-------------------------------
+# The Distortion Core (910, post-game): the same Reflection, beside a Lv 100 Lin and a Lv 98 Giratina
+[REFLECTION,???,84]
+Items = FULLRESTORE,FULLRESTORE
+LoseText = ...
+Pokemon = DITTO,98
+    Moves = TRANSFORM
+    Ability = IMPOSTER
+    Item = CHOICESCARF
+    Nature = JOLLY
+    IV = 31
+Pokemon = DITTO,98
+    Moves = TRANSFORM
+    Ability = IMPOSTER
+    Item = FOCUSSASH
+    Nature = JOLLY
+    IV = 31
+Pokemon = DITTO,98
+    Moves = TRANSFORM
+    Ability = IMPOSTER
+    Item = LEFTOVERS
+    Nature = JOLLY
+    IV = 31
+#-------------------------------
+[REFLECTION,???,184]
+Items = FULLRESTORE,FULLRESTORE,FULLRESTORE
+LoseText = ...
+Pokemon = DITTO,99
+    Moves = TRANSFORM
+    Ability = IMPOSTER
+    Item = CHOICESCARF
+    Nature = JOLLY
+    IV = 31
+    EV = 252,0,4,252,0,0
+Pokemon = DITTO,99
+    Moves = TRANSFORM
+    Ability = IMPOSTER
+    Item = FOCUSSASH
+    Nature = JOLLY
+    IV = 31
+    EV = 252,0,4,252,0,0
+Pokemon = DITTO,99
+    Moves = TRANSFORM
+    Ability = IMPOSTER
+    Item = LEFTOVERS
+    Nature = JOLLY
+    IV = 31
+    EV = 252,0,4,252,0,0
+#-------------------------------
+[REFLECTION,???,284]
+Items = FULLRESTORE
+LoseText = ...
+Pokemon = DITTO,97
+    Moves = TRANSFORM
+    Ability = IMPOSTER
+    Item = CHOICESCARF
+    Nature = JOLLY
+    IV = 20
+    EV = 0
+Pokemon = DITTO,97
+    Moves = TRANSFORM
+    Ability = IMPOSTER
+    Item = FOCUSSASH
+    Nature = JOLLY
+    IV = 20
+    EV = 0
+Pokemon = DITTO,97
     Moves = TRANSFORM
     Ability = IMPOSTER
     Item = LEFTOVERS
