@@ -1353,7 +1353,7 @@ rescue StandardError => e
   { :err => "#{e.class}: #{e.message}" }
 end
 check("the Trio Keepers: three teams of six, one of each of the six trios each, eighteen legendaries once",
-      tg[:err].nil? && tg[:one_each] && tg[:lv] == [85, 85, 85], tg.inspect)
+      tg[:err].nil? && tg[:one_each] && tg[:lv] == [95, 95, 95], tg.inspect)      # Pilgrim's Rest, Chapter 19 (cap 95): they were 85 until 2026-12-26
 check("  the Ruin Route's gauntlet: the Galarian birds and the six paradoxes in their counterparts' places; Hard has its own",
       tg[:twisted] && tg[:hard], tg.inspect)
 

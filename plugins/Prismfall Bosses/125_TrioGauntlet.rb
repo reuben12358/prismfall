@@ -17,7 +17,8 @@
 #
 # On the Ruin Route (Tallies.ruin?) the gauntlet is twisted: the Galarian birds, and the paradox beasts and swords in
 # their counterparts' places (Raging Bolt, Gouging Fire, Walking Wake; Iron Boulder, Iron Crown, Iron Leaves), two
-# levels higher. pbs/trainers.txt [TRIO_KEEPER,...] v0 canon, v1 Ruin; Standard 85, Hard 88, Casual 82.
+# levels higher. pbs/trainers.txt [TRIO_KEEPER,...] v0 canon, v1 Ruin; Standard 95, Hard 98, Casual 85 to 88; Ruin 97, 100, 85 to 86 (they stand at
+# Pilgrim's Rest, Chapter 19, cap 95: the first numbers were 85 and 88, 2026-12-26).
 #
 # Back to back, no healing between (Casual heals), the Bag allowed as the difficulty allows. Lose and the gauntlet
 # starts again from the first Keeper next time. Every team has at least two answers to a Shedinja

@@ -93,7 +93,7 @@ def main():
             if only and mid not in only:
                 continue
             for e in m["events"] or []:
-                name = e.get("name", "")
+                name = e.get("name") or ""          # a spec may say `name:` with nothing after it (920's trench events)
                 tag = str(e.get("story", ""))
                 if name.startswith("RB ") or tag.startswith("reboot") or name in ret.get(mid, ()):
                     continue

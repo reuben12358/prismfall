@@ -354,11 +354,12 @@ end
   WR::FIGHTS[key] = WR4.story(:ARCEUS_CHORUS, nm, 0, 18, 0, nil, "Ch20 the Eighteen: Arceus of #{nm} (no field)")
 end
 
-# The Trio Keepers (Bosses 125, 2026-12-19): an optional gauntlet of three, placed by Gemini in Act IV or V. Measured
-# one Keeper a cell at 16 badges (cap 85), the party healed for each (the gauntlet itself heals only on Casual).
+# The Trio Keepers (Bosses 125, 2026-12-19): an optional gauntlet of three. Gemini put them at Pilgrim's Rest, which
+# opens in Chapter 19, so they are measured one Keeper a cell at 18 badges (cap 95; until 2026-12-26 at 16 badges with
+# teams eight levels lower), the party healed for each (the gauntlet itself heals only on Casual).
 [["TRIO_KNOW", "Knowledge"], ["TRIO_EMO", "Emotion"], ["TRIO_WILL", "Willpower"]].each do |key, nm|
-  WR::FIGHTS[key] = WR4.story(:TRIO_KEEPER, nm, 0, 16, 0, nil, "Trio Keeper of #{nm}")
-  WR::FIGHTS[key + "_R"] = WR4.story(:TRIO_KEEPER, nm, 1, 16, 0, nil, "Trio Keeper of #{nm} (Ruin Route)")
+  WR::FIGHTS[key] = WR4.story(:TRIO_KEEPER, nm, 0, 18, 0, nil, "Trio Keeper of #{nm}")
+  WR::FIGHTS[key + "_R"] = WR4.story(:TRIO_KEEPER, nm, 1, 18, 0, nil, "Trio Keeper of #{nm} (Ruin Route)")
 end
 
 # Acts II-V (winrates_r4.rb): its story, rival and boss fights carry the level caps of 2026-11-26. The caps were
