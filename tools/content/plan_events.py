@@ -65,7 +65,7 @@ WILD = {'route', 'dungeon', 'bleed_zone'}
 # thing, in rotation down a chapter so no two neighbours ask the same:
 #   fight  it has to be beaten once (no Balls, and a loss costs nothing)        item   one healing item every Mart of its chapter sells
 #   night / day  it is only there then                                         show   a Pokemon of its own first type in the party
-# The giver says it in cost_line, before the offer. The lines are stand-ins for Gemini to voice (REVIEW 53); {item} and {type} are
+# The giver says it in cost_line, before the offer. The lines are stand-ins for Gemini to voice (REVIEW 54); {item} and {type} are
 # filled in by the layer.
 ASK_ROTA = ['fight', 'item', 'night', 'show', 'fight', 'day', 'item']
 ASK_LINES = {

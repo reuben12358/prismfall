@@ -818,14 +818,19 @@ events:
   - commands:
     - 'Salt-Rake: Saltings Rattata are forged out of brine and stubbornness. This lad''s held my rake-shed against three coastal gales without flinching.'
     - 'Salt-Rake: Too sharp a scrapper to spend its life guarding wooden tines. Want it watching your flank?'
-    - choices: [Take it., Not now.]
-      branches:
-      - - if: pf_event_gift(:EW_C02_GIFT_4)
-          then:
-          - 'Salt-Rake: Don''t let the size fool you—it''ll chew through a ship''s hawser if you give it the nod.'
-          - selfswitch: [A, true]
-      - ['Salt-Rake: Suit yourself. Shed''s safer with it in the rafters anyway.']
-      cancel: 1
+    - if: Prismfall::EventMons.cost_paid?(:EW_C02_GIFT_4)
+      then: []
+      else: ['Salt-Rake: It sleeps the night through. Come by in daylight and it''s yours.']
+    - if: pf_event_ready(:EW_C02_GIFT_4)
+      then:
+      - choices: [Take it., Not now.]
+        branches:
+        - - if: pf_event_gift(:EW_C02_GIFT_4)
+            then:
+            - 'Salt-Rake: Don''t let the size fool you—it''ll chew through a ship''s hawser if you give it the nod.'
+            - selfswitch: [A, true]
+        - ['Salt-Rake: Suit yourself. Shed''s safer with it in the rafters anyway.']
+        cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_HIKER, dir: down}
@@ -854,7 +859,7 @@ events:
           - 'Saltings Forager: Oh, bless that gentle little lantern-wood! Watch your snack pouch—Skwovet''s already eyeing it.'
           - selfswitch: [A, true]
       - ['Saltings Forager: Another basket of berries sacrificed to those cheeks, then.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_PICNICKER, dir: down}
@@ -883,7 +888,7 @@ events:
           - 'Wool-Carder: Two pairs of sharp eyes at last! Give Wooloo a good trim in spring—she''ll strut like royalty.'
           - selfswitch: [A, true]
       - ['Wool-Carder: Back to chasing a runaway cloud of wool across the marsh, then.']
-      cancel: 1
+      cancel: 2
     trigger: action
     move: fixed
     graphic: {sprite: trainer_WEAVER, dir: down}

@@ -47,7 +47,7 @@ ids.each do |id|
   end
   # One boss is under its evolution on purpose: the Sun-Loom Volcarona of Gossamer Wood (Chapter 2), a named set piece that
   # is driven off and can never be caught or joined. It used to pass because a Lv 29 Volcarona stood in a wild table that
-  # never ran ([524,1]); that slot is a Larvesta now (validate_encounters), so the exception is said here (REVIEW 53).
+  # never ran ([524,1]); that slot is a Larvesta now (validate_encounters), so the exception is said here (REVIEW 54).
   set_piece = { :WAVE_C02_VOLCARONA => 27 }
   bad << "#{id}: a set piece must stay uncatchable at its listed level" if set_piece[id] && (d[:catch] != false || d[:level] != set_piece[id] || d[:joins])
   bad << "#{id}: Lv #{d[:level]} is below its evolution (from #{prev})" if prev && wild_at[d[:species]] > d[:level] + 2 && !set_piece[id]

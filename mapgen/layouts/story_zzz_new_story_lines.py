@@ -420,7 +420,7 @@ WORDS = {
 }
 # "Meridian" is gone from everything a player reads (Reuben, 2026-12-25; REVIEW 52: Gemini changed the six signs and the
 # quest text). The same word in what people say on 51 maps the new story walks: the company is "the Directorate", its
-# people and things "Directorate ...", its tower "Lumen Spire". Stand-ins for Gemini to voice (REVIEW 53); the pairs
+# people and things "Directorate ...", its tower "Lumen Spire". Stand-ins for Gemini to voice (REVIEW 54); the pairs
 # were made by /home/claude/scripts-style tooling from the specs and read through by hand, and are kept as data.
 # The observatory's "West Meridian Lens" is the sky's meridian and stays.
 import json as _json
