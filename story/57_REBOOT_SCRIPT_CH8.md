@@ -44,7 +44,7 @@
 [name: Kaito] You didn't budge an inch when my team leaned in. That's the kind of root a miner respects.
 [portrait: KAITO, serious]
 [name: Kaito] Wait—my quarry foreman just flagged the Ore-Bridge (`635`) signal box. Someone pulled the deep-rail codes after dark.
-[name: Kaito] Run west down the Ironway to the Ore-Bridge! If Hollis's people get those codes, the Fist Plate is exposed!
+[name: Kaito] Run back up the Long Drop and east to the Ore-Bridge! If Hollis's people get those codes, the Fist Plate is exposed!
 (SET `RB_CH8_STEP = 2`. Sky shifts to rain/night tone on Map `635` The Ironway Ore-Bridge.)
 ```
 

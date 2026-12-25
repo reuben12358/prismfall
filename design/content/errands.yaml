@@ -97,14 +97,14 @@ errands:
   accept: Good lad! Check down by the Saltmere sea-cave's deep pool—brass sinks straight to the rim.
   decline: Fair enough. Guess I'm rowing tonight by moonlight and bad guesses.
 - id: ER_C01_4
-  kind: type
+  kind: show
   chapter: 1
   giver_map: 521
   giver_cell:
   - 36
   - 40
   giver_spec: 521_windfall_row.yaml
-  type: NORMAL
+  species: LECHONK
   trial: ELOWEN
   reward:
     money: 300
@@ -114,14 +114,14 @@ errands:
   giver: Potter Hesk
   sprite: trainer_HIKER
   title: Clay Underfoot
-  summary: Show the potter a Normal-type Pokémon.
+  summary: Show the potter a Lechonk.
   offer:
-  - My clay pit's gone dry as chalk, and old Windfall potters swear a Normal-type Pokémon can nose out fresh red seam straight through turf.
-  - Got a Normal-type in your team willing to sniff round my yard?
-  waiting: No Normal-type travelling with you yet? Bring one by and we'll test the subsoil!
-  done: Look at it paw that turf—rich blue-red potter's clay two feet down! Take this for the finest nose on the Row!
+  - My clay pit's gone dry as chalk, and old Windfall potters swear a Lechonk can nose out fresh red seam straight through turf.
+  - Caught a Lechonk along the Ferrymen's Mile willing to sniff round my yard?
+  waiting: No Lechonk travelling with you yet? Try the tall grass down Ferrymen's Mile and we'll test my subsoil!
+  done: Look at that snout root straight into the turf—rich blue-red potter's clay two feet down! Take this for the finest nose on the Row!
   after: Threw six pitchers off that new seam already. Even the Saltmere merchants stopped haggling to stare!
-  accept: Splendid! Bring your Normal-type right back here whenever you've got one ready.
+  accept: Splendid! Bring a Lechonk right back here whenever you've got one ready.
   decline: No hurry—bad clay makes crooked jugs, so I'd rather wait.
 - id: ER_C01_5
   kind: fetch
@@ -379,20 +379,20 @@ errands:
     items:
     - - GREATBALL
       - 3
-  giver: Salt-Rake Morwen
+  giver: Salt-Rake Brida
   sprite: trainer_HIKER
-  to: Dye-Master Halden
+  to: Dye-Master Orlan
   to_sprite: trainer_WEAVER
   title: Salt for the Ford
-  summary: Take Morwen's salt sack to the dyers at the ford.
+  summary: Take Brida's salt sack to the dyers at the ford.
   offer:
   - The dyers down at Dyers' Ford need a sack of coarse grey salt to lock their indigo vats, and my lower back's threatening mutiny.
-  - Mind hauling this salt sack south to Dye-Master Halden at the Dyers' Ford?
-  waiting: Still carrying that grey salt? Dye-Master Halden is waiting down at the Dyers' Ford.
-  handoff: Morwen's coarse salt! Now this indigo bath will hold fast for twenty winters—tell her the first scarf's hers!
+  - Mind hauling this salt sack south to Dye-Master Orlan at the Dyers' Ford?
+  waiting: Still carrying that grey salt? Dye-Master Orlan is waiting down at the Dyers' Ford.
+  handoff: Brida's coarse salt! Now this indigo bath will hold fast for twenty winters—tell her the first scarf's hers!
   done: Got it there dry as bone? They'll have the river running royal blue by dusk—here's your cut!
-  after: Halden sent up a scarf dyed pure Saltings-blue. Almost too fine to wear out in the brine-mud.
-  accept: Cheers, traveller! Take it straight south to Dye-Master Halden at the Ford.
+  after: Orlan sent up a scarf dyed pure Saltings-blue. Almost too fine to wear out in the brine-mud.
+  accept: Cheers, traveller! Take it straight south to Dye-Master Orlan at the Ford.
   decline: No worries—my lumbago and I will stare at the sack a while longer.
 - id: ER_C02_2
   kind: find

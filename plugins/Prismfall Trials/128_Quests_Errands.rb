@@ -19,7 +19,7 @@ tr::SPEAKERS.merge!({
   :ER_C01_10_G => "Cliff Ranger",
   :ER_C01_11_G => "Old Town Ghost-Hunter",
   :ER_C01_12_G => "Market Fishmonger",
-  :ER_C02_1_G => "Salt-Rake Morwen",
+  :ER_C02_1_G => "Salt-Rake Brida",
   :ER_C02_2_G => "Thistledown Miner",
   :ER_C02_3_G => "Briarwick Gardener",
   :ER_C02_4_G => "Ford Healer",
@@ -135,7 +135,7 @@ tr::SPEAKERS.merge!({
   :ER_C01_2_T => "Bess",
   :ER_C01_7_T => "Shepherd's Brother",
   :ER_C01_12_T => "Harbour Cook",
-  :ER_C02_1_T => "Dye-Master Halden",
+  :ER_C02_1_T => "Dye-Master Orlan",
   :ER_C02_6_T => "Briarwick Dyer",
   :ER_C03_5_T => "Rise Spinner",
   :ER_C03_10_T => "Pass Guide Edda",
@@ -193,12 +193,12 @@ tr.quest(:ER_C01_3, {
   } })
 tr.quest(:ER_C01_4, {
   :trial => :ELOWEN, :title => "Clay Underfoot", :giver => "Potter Hesk", :map => 521, :where => "Windfall Row", :rank => 1, :points => 1,
-  :chapter => 1, :unlock => "badges >= 0", :tags => [:errand, :type], :summary => "Show the potter a Normal-type Pokémon.",
-  :steps => { :ask => "Show the potter a Normal-type Pokémon." },
+  :chapter => 1, :unlock => "badges >= 0", :tags => [:errand, :show], :summary => "Show the potter a Lechonk.",
+  :steps => { :ask => "Show the potter a Lechonk." },
   :reward => { :money => 300, :items => [[:GREATBALL, 3]] },
   :scenes => {
-    :offer => [[:ER_C01_4_G, :neutral, "My clay pit's gone dry as chalk, and old Windfall potters swear a Normal-type Pokémon can nose out fresh red seam straight through turf."], [:ER_C01_4_G, :neutral, "Got a Normal-type in your team willing to sniff round my yard?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_4_G, :neutral, "Splendid! Bring your Normal-type right back here whenever you've got one ready."]]], ["Not now.", [[:ER_C01_4_G, :neutral, "No hurry—bad clay makes crooked jugs, so I'd rather wait."]]]] }],
-    :turnin => [{ :if => "party_has_type(:NORMAL)", :then => [[:ER_C01_4_G, :neutral, "Look at it paw that turf—rich blue-red potter's clay two feet down! Take this for the finest nose on the Row!"], { :complete => true }], :else => [[:ER_C01_4_G, :neutral, "No Normal-type travelling with you yet? Bring one by and we'll test the subsoil!"]] }],
+    :offer => [[:ER_C01_4_G, :neutral, "My clay pit's gone dry as chalk, and old Windfall potters swear a Lechonk can nose out fresh red seam straight through turf."], [:ER_C01_4_G, :neutral, "Caught a Lechonk along the Ferrymen's Mile willing to sniff round my yard?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C01_4_G, :neutral, "Splendid! Bring a Lechonk right back here whenever you've got one ready."]]], ["Not now.", [[:ER_C01_4_G, :neutral, "No hurry—bad clay makes crooked jugs, so I'd rather wait."]]]] }],
+    :turnin => [{ :if => "party_has(:LECHONK)", :then => [[:ER_C01_4_G, :neutral, "Look at that snout root straight into the turf—rich blue-red potter's clay two feet down! Take this for the finest nose on the Row!"], { :complete => true }], :else => [[:ER_C01_4_G, :neutral, "No Lechonk travelling with you yet? Try the tall grass down Ferrymen's Mile and we'll test my subsoil!"]] }],
     :after => [[:ER_C01_4_G, :neutral, "Threw six pitchers off that new seam already. Even the Saltmere merchants stopped haggling to stare!"]]
   } })
 tr.quest(:ER_C01_5, {
@@ -274,7 +274,7 @@ tr.quest(:ER_C01_11, {
     :after => [[:ER_C01_11_G, :neutral, "Turns out our Old Town haunt just likes stealing dried lavender off sills. Left it a sachet—quiet ever since!"]]
   } })
 tr.quest(:ER_C01_12, {
-  :trial => :ELOWEN, :title => "Fresh from the Market", :giver => "Market Fishmonger", :map => 140, :where => "Saltmere - Promenade & Market", :rank => 1, :points => 1,
+  :trial => :ELOWEN, :title => "Fresh from the Market", :giver => "Market Fishmonger", :map => 140, :where => "Saltmere", :rank => 1, :points => 1,
   :chapter => 1, :unlock => "badges >= 0", :tags => [:errand, :deliver], :summary => "Take the fishmonger's order to the harbour cook.",
   :steps => { :ask => "Take the fishmonger's order to the harbour cook.", :report => "Tell Market Fishmonger it was delivered." },
   :reward => { :money => 300, :items => [[:GREATBALL, 3]] },
@@ -285,15 +285,15 @@ tr.quest(:ER_C01_12, {
     :handoff => [[:ER_C01_12_T, :neutral, "Fresh silver mackerel still smelling of cold tide! Tell that fishmonger I'll name tonight's chowder after him!"], { :step => :report }]
   } })
 tr.quest(:ER_C02_1, {
-  :trial => :ELOWEN, :title => "Salt for the Ford", :giver => "Salt-Rake Morwen", :map => 541, :where => "The Grey Saltings", :rank => 1, :points => 1,
-  :chapter => 2, :unlock => "badges >= 1", :tags => [:errand, :deliver], :summary => "Take Morwen's salt sack to the dyers at the ford.",
-  :steps => { :ask => "Take Morwen's salt sack to the dyers at the ford.", :report => "Tell Salt-Rake Morwen it was delivered." },
+  :trial => :ELOWEN, :title => "Salt for the Ford", :giver => "Salt-Rake Brida", :map => 541, :where => "The Grey Saltings", :rank => 1, :points => 1,
+  :chapter => 2, :unlock => "badges >= 1", :tags => [:errand, :deliver], :summary => "Take Brida's salt sack to the dyers at the ford.",
+  :steps => { :ask => "Take Brida's salt sack to the dyers at the ford.", :report => "Tell Salt-Rake Brida it was delivered." },
   :reward => { :money => 450, :items => [[:GREATBALL, 3]] },
   :scenes => {
-    :offer => [[:ER_C02_1_G, :neutral, "The dyers down at Dyers' Ford need a sack of coarse grey salt to lock their indigo vats, and my lower back's threatening mutiny."], [:ER_C02_1_G, :neutral, "Mind hauling this salt sack south to Dye-Master Halden at the Dyers' Ford?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C02_1_G, :neutral, "Cheers, traveller! Take it straight south to Dye-Master Halden at the Ford."]]], ["Not now.", [[:ER_C02_1_G, :neutral, "No worries—my lumbago and I will stare at the sack a while longer."]]]] }],
-    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C02_1_G, :neutral, "Got it there dry as bone? They'll have the river running royal blue by dusk—here's your cut!"], { :complete => true }], :else => [[:ER_C02_1_G, :neutral, "Still carrying that grey salt? Dye-Master Halden is waiting down at the Dyers' Ford."]] }],
-    :after => [[:ER_C02_1_G, :neutral, "Halden sent up a scarf dyed pure Saltings-blue. Almost too fine to wear out in the brine-mud."]],
-    :handoff => [[:ER_C02_1_T, :neutral, "Morwen's coarse salt! Now this indigo bath will hold fast for twenty winters—tell her the first scarf's hers!"], { :step => :report }]
+    :offer => [[:ER_C02_1_G, :neutral, "The dyers down at Dyers' Ford need a sack of coarse grey salt to lock their indigo vats, and my lower back's threatening mutiny."], [:ER_C02_1_G, :neutral, "Mind hauling this salt sack south to Dye-Master Orlan at the Dyers' Ford?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C02_1_G, :neutral, "Cheers, traveller! Take it straight south to Dye-Master Orlan at the Ford."]]], ["Not now.", [[:ER_C02_1_G, :neutral, "No worries—my lumbago and I will stare at the sack a while longer."]]]] }],
+    :turnin => [{ :if => "quest_step(:SELF) == :report", :then => [[:ER_C02_1_G, :neutral, "Got it there dry as bone? They'll have the river running royal blue by dusk—here's your cut!"], { :complete => true }], :else => [[:ER_C02_1_G, :neutral, "Still carrying that grey salt? Dye-Master Orlan is waiting down at the Dyers' Ford."]] }],
+    :after => [[:ER_C02_1_G, :neutral, "Orlan sent up a scarf dyed pure Saltings-blue. Almost too fine to wear out in the brine-mud."]],
+    :handoff => [[:ER_C02_1_T, :neutral, "Brida's coarse salt! Now this indigo bath will hold fast for twenty winters—tell her the first scarf's hers!"], { :step => :report }]
   } })
 tr.quest(:ER_C02_2, {
   :trial => :ELOWEN, :title => "The Lost Pickaxe", :giver => "Thistledown Miner", :map => 540, :where => "Thistledown Lea", :rank => 1, :points => 1,

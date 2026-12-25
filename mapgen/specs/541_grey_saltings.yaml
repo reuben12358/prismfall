@@ -896,7 +896,7 @@ events:
     cond: {self: A}
   story: event_wave
 - type: event
-  name: ER Salt-Rake Morwen
+  name: ER Salt-Rake Brida
   at: [45, 62]
   pages:
   - commands: []

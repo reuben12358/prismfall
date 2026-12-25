@@ -58,7 +58,7 @@ GIFTS = {
     692: [('ASSAULTVEST', 'EJECTBUTTON', [('an Assault Vest and an Iron Ball', 'an Eject Button and an Iron Ball')])],
     698: [('LEFTOVERS', 'SHELLBELL', [('this Cleanse Tag and Leftovers from our stores', 'this Cleanse Tag and a Shell Bell from our stores')])],
     703: [('LEFTOVERS', 'WEAKNESSPOLICY', [])],
-    561: [('HEAVYDUTYBOOTS', 'PROTECTIVEPADS', [('these Heavy-Duty Boots', 'these Protective Pads')])],
+    561: [('HEAVYDUTYBOOTS', 'PROTECTIVEPADS', [('these Heavy-Duty Boots for climbing loose shale', 'these Protective Pads so loose shale never scrapes bare knuckles')])],
     525: [('BRIGHTPOWDER', 'BUGGEM', [])],                       # Shelly gives a Silver Powder already
     566: [('QUICKCLAW', 'MENTALHERB', [])],
     800: [('WISEGLASSES', 'AMULETCOIN', [])],                    # Chapter 15: the Amulet Coin's one copy (14 and 15 badges)
@@ -69,7 +69,7 @@ GIFTS = {
     940: [('EVIOLITE', 'SCOPELENS', [('you already claimed the Eviolite', 'you already claimed the Scope Lens')])],
     943: [('LEFTOVERS', 'EVIOLITE', [('you already claimed the Leftovers', 'you already claimed the Eviolite')])],
     944: [('ABILITYPATCH', 'LEFTOVERS', [('you already claimed the Ability Patch', 'you already claimed the Leftovers')])],
-    552: [('TM89', 'TM40', [('a U-turn TM\u2014never know when a clean exit', 'an Aerial Ace TM. Never know when a clean exit')])],
+    552: [('TM89', 'TM40', [('a U-turn TM\u2014never know when a clean exit saves a whole match!', 'an Aerial Ace TM\u2014a clean pivot out and a strike that never misses!')])],
 }
 # map: [(old, new)]   a berry plant; Lum Berries grew back from Chapter 2 (Reborn sells them at 13 badges, Rejuvenation hides one at 10)
 BERRIES = {552: [('LUMBERRY', 'CHESTOBERRY')], 566: [('LUMBERRY', 'RAWSTBERRY')], 925: [('ASPEARBERRY', 'LUMBERRY')]}

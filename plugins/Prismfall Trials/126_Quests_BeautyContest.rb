@@ -59,7 +59,7 @@ tr.quest(:ZE_BEAUTY_CONTEST, {
   :design => "The King of Diamonds' Beauty Contest (Alice in Borderland), the player against three Exchange regulars: everyone picks " \
              "0-100, 0.8 of the average is the target, closest wins, everyone else loses a point, out at -10; a new rule with each " \
              "player knocked out (duplicates invalid; an exact hit doubles the loss; with two left, 100 beats 0). Losing costs " \
-             "nothing; the player can sit again at once. Dalia thinks two steps ahead and steps around crowded numbers; Vex one step; " \
+             "nothing; the player can sit again at once. Dalia thinks two steps ahead and steps around crowded numbers; Kerr one step; " \
              "Moll picks a nice number near 50 and keeps the average up, which is the whole lesson: watch the room, not the maths " \
              "(simulated: following the last target wins about 65%, the 'rational' 0 never). Casual: the player is out at -13."
 })

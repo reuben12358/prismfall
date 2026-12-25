@@ -110,8 +110,8 @@ def ford():
                     IF('$game_variables[1] == 1',
                        [MV('RB Ford Ariados', [{'jump': [0, -1]}, {'opacity': 0}]),
                         N('Dye Merchant', 'Whew! Thought my indigo bolts were going straight into the river!'),
-                        N('Dye Merchant', 'Take this Shed Shell and a U-turn TM—never know when a clean exit saves a whole match!'),
-                        S('pbReceiveItem(:SHEDSHELL)'), S('pbReceiveItem(:TM89)'),
+                        N('Dye Merchant', 'Take this Shed Shell and an Aerial Ace TM—a clean pivot out and a strike that never misses!'),
+                        S('pbReceiveItem(:SHEDSHELL)'), S('pbReceiveItem(:TM40)'),
                         S('pfm_set(:sq13_snagged_wagon_done)')],
                        [MV('RB Ford Ariados', [{'opacity': 0}]),
                         N('Dye Merchant', "It swung straight back into the willows! Patch up—it'll drop again any second."),  # Gemini, CH2_4_FILLER_LINES.md

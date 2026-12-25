@@ -508,7 +508,7 @@ tr.quest(:AS_ASHES, {
   :touches => "War arc: Ashkaar recruiting Nadir youths; Harmony",
   :scenes => {
     :offer => [
-      [:LEGION_QM, :sad, "Corporal Daro. Nadir boy, signed Ashkaar's levy at seventeen. Held the caldera ridge through two sulfur squalls."],
+      [:LEGION_QM, :sad, "Corporal Tovin. Nadir boy, signed Ashkaar's levy at seventeen. Held the caldera ridge through two sulfur squalls."],
       [:LEGION_QM, :sad, "His urn's packed for his mother in Scaldwater, except his Houndour won't let a single soldier touch the strap."],
       [:LEGION_QM, :neutral, "You're not wearing Legion brass. See if it'll let you walk them both home."],
       { :accept => true },
@@ -530,6 +530,7 @@ tr.quest(:AS_ASHES, {
         ["Take the short canyon road directly into Scaldwater. (Deserter ambush!)", [
           [:CANYON_DESERTER, :angry, "Silver-trimmed Legion urn fetches three weeks' rations. Set it down and keep walking."],
           { :script => proc { |_ctx| Pokemon.play_cry(:HOUNDOUR, 0) rescue nil } },
+          "The scarred Houndour plants itself in front of the urn, hackles raised, and snarls straight at the deserter!",
           { :trainer => [:MERIDIAN_DIRECTORATE, "Sergeant", 56], :field => :VOLCANIC,
             :won => [
               { :step => :home },
@@ -550,7 +551,7 @@ tr.quest(:AS_ASHES, {
       ] }
     ],
     :after => [
-      [:LEGION_QM, :neutral, "You did right by Daro and his ma. More than half the generals would've managed."]
+      [:LEGION_QM, :neutral, "You did right by Tovin and his ma. More than half the generals would've managed."]
     ]
   }
 })

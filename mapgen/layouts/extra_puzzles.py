@@ -4,11 +4,11 @@
 Implements all six proved rooms from design/PUZZLES_EXTRA.md and mapgen/puzzles/extra.py
 (Reborn / Rejuvenation / Unbound mechanics, zero soft-locks, in-room Reset + Reset Puzzle support):
 
-  - Map 940: X6 The Lift Shafts    (Act I,   Lumen Spire Service Shaft,     off 185, Reward: Eviolite)
+  - Map 940: X6 The Lift Shafts    (Act I,   Lumen Spire Service Shaft,     off 185, Reward: Scope Lens)
   - Map 941: X3 The Shelf Ledger   (Act II,  Elector's Palace Archive,      off 207, Reward: Ability Capsule)
   - Map 942: X2 The Seven Crystals (Act II,  Wormwood Crystal Hollow,       off 634, Reward: 4 Mints)
-  - Map 943: X1 The Twin Stones    (Act III, Rootdeep Chained Chamber,      off 680, Reward: Leftovers)
-  - Map 944: X4 The Cracked Glyph  (Act IV,  Darkglass Glyph Gallery,       off 785, Reward: Ability Patch)
+  - Map 943: X1 The Twin Stones    (Act III, Rootdeep Chained Chamber,      off 680, Reward: Scope Lens)
+  - Map 944: X4 The Cracked Glyph  (Act IV,  Darkglass Glyph Gallery,       off 785, Reward: Eviolite)
   - Map 945: X5 The Sliding Mural  (Act V,   Gloamwood Verge Shrine,        off 841, Reward: Life Orb)
 
 Each room keeps the exact walls, pieces, plates, levers, crystals, lifts, panels, and doors from
@@ -68,7 +68,7 @@ def _cave_grid_room(W, H, floor_mask, seed):
 
 
 # ==============================================================================
-# MAP 940: X6 — THE LIFT SHAFTS (Act I, Lumen Spire Service Shaft, Reward: Eviolite)
+# MAP 940: X6 — THE LIFT SHAFTS (Act I, Lumen Spire Service Shaft, Reward: Scope Lens)
 # 4 Floors (0..3), 4 Lifts (a:0-1, b:1-2, c:2-3, d:0-3), 4 Bulbs:
 #   Floor 0: c,d   Floor 1: b,c   Floor 2: a,d   Floor 3: a,b
 # Start: Floor 0; a=up(1), b=down(1), c=up(3), d=up(3).
@@ -166,7 +166,7 @@ def build_940():
         '  pbMessage(_INTL("The Floor 3 vault interlock is red! Lift C must be waiting at Floor 3 to open it."))\n'
         'end'
     )
-    events.append(_ev('X6 Vault Lockbox (Eviolite)', (12, 3), 'Object ball', 'down', reward_rb))
+    events.append(_ev('X6 Vault Lockbox (Scope Lens)', (12, 3), 'Object ball', 'down', reward_rb))
 
     head = {
         '_file': '940_x6_lift_shafts.yaml',
@@ -195,7 +195,7 @@ def build_940():
     spec['events'] = events
     spec['raw'] = 'data/raw/940.npy'
     with open(os.path.join(SPEC_DIR, head['_file']), 'w', encoding='utf-8') as f:
-        f.write('# 940: X6 The Lift Shafts (Optional Puzzle, Act I, Reward: Eviolite)\n')
+        f.write('# 940: X6 The Lift Shafts (Optional Puzzle, Act I, Reward: Scope Lens)\n')
         yaml.safe_dump(spec, f, sort_keys=False, allow_unicode=True, width=120)
     print(f'Wrote 940 {head["name"]:<38} {W}x{H} ts={TID34} events={len(events)}')
     return L
@@ -457,7 +457,7 @@ def build_942():
 
 
 # ==============================================================================
-# MAP 943: X1 — THE TWIN STONES (Act III, Rootdeep Chained Chamber, Reward: Leftovers)
+# MAP 943: X1 — THE TWIN STONES (Act III, Rootdeep Chained Chamber, Reward: Eviolite)
 # EXACT 9x9 proved grid X1_ROWS from mapgen/puzzles/extra.py centered at ox=5, oy=5!
 # ==============================================================================
 def build_943():
@@ -568,7 +568,7 @@ def build_943():
                 {'cond': {'self': 'A'}, 'trigger': 'touch', 'through': True, 'commands': []},
             ],
         },
-        _ev('X1 Chamber Chest (Leftovers)', pos['G'], 'Object ball', 'down',
+        _ev('X1 Chamber Chest (Eviolite)', pos['G'], 'Object ball', 'down',
             'if pfm?(:x1_twin_stones_done)\n'
             '  pbMessage(_INTL("The ancient alcove is empty — you already claimed the Eviolite."))\n'
             'else\n'
@@ -593,7 +593,7 @@ def build_943():
     }
     return write_spec_and_raw(
         L, 943, TID34, head, events,
-        '# 943: X1 The Twin Stones (Optional Puzzle, Act III, Exact 9x9 Proved Grid, Reward: Leftovers)\n',
+        '# 943: X1 The Twin Stones (Optional Puzzle, Act III, Exact 9x9 Proved Grid, Reward: Eviolite)\n',
         start=(ex, ey + 1), allow_void_l0=True,
         extra_targets=[('Stone A', a0, True), ('Stone L', l0, True)],
         ignore_events=['Chained Stone A', 'Chained Stone B', 'Loose Stone L', 'Chained Chamber Gate'],
@@ -601,7 +601,7 @@ def build_943():
 
 
 # ==============================================================================
-# MAP 944: X4 — THE CRACKED GLYPH (Act IV, Darkglass Glyph Gallery, Reward: Ability Patch)
+# MAP 944: X4 — THE CRACKED GLYPH (Act IV, Darkglass Glyph Gallery, Reward: Leftovers)
 # EXACT 9x7 proved grid X4_ROWS from mapgen/puzzles/extra.py centered at ox=5, oy=5!
 # 29 cracked tiles (c), 2 stone tiles (o), 1 unique 32-step Hamiltonian walk!
 # ==============================================================================
@@ -695,7 +695,7 @@ def build_944():
         '  pbMessage(_INTL("The Seal refuses to yield — {1} of 29 cracked tiles crossed so far!", m.length))\n'
         'end'
     )
-    events.append(_ev('X4 Glyph Seal (Ability Patch)', (sx, sy + 1), 'Object ball', 'down', seal_rb))
+    events.append(_ev('X4 Glyph Seal (Leftovers)', (sx, sy + 1), 'Object ball', 'down', seal_rb))
 
     head = {
         '_file': '944_x4_cracked_glyph.yaml',
@@ -710,7 +710,7 @@ def build_944():
     }
     return write_spec_and_raw(
         L, 944, TID34, head, events,
-        '# 944: X4 The Cracked Glyph (Optional Puzzle, Act IV, Exact 9x7 Proved Grid, Reward: Ability Patch)\n',
+        '# 944: X4 The Cracked Glyph (Optional Puzzle, Act IV, Exact 9x7 Proved Grid, Reward: Leftovers)\n',
         start=(ex, ey + 1), allow_void_l0=True,
         extra_targets=[('Seal', (sx, sy), False)],
     )

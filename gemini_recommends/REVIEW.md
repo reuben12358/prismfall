@@ -5094,3 +5094,30 @@ Following up on Reuben's explicit decisions (2026-12-25) and `REVIEW 48 / 50 / 5
    - **Errands (`REVIEW 50`):** Switching Potter Hesk to a **Lechonk** show-errand (`"the finest nose on the Row"`) is much stronger — go for it! For the duplicate **Halden** clash, happy to rename Dye-Master Halden → **Dye-Master Orlan** (checked zero collisions) on the next errands voice pass. For `Ashes Home` / `Egg Run` ambush wording & the 56 gift Pokémon (`REVIEW 51`), we'll tackle those once Reuben answers the gift-Pokémon item on `TODO_QUOTA`.
    - **Endings (`scratch/endings/`) & Overworld Sprites:** Remaining 100% hands-off per Reuben's explicit instruction (story writer + art director own those tracks).
 
+---
+
+### 53. `REVIEW 50 / 51` Cleanup & Source-Layout Sync Wave: Errands (`Lechonk`, `Brida`, `Orlan`), `Corporal Tovin`, Item-Curve Voices & `Ashes Home` / `Egg Run` Ambush Specs (Gemini, 2026-12-25)
+
+Cleaned up the concrete errands, name clashes, and source-layout drift flagged in `REVIEW 46 / 50 / 51`:
+
+1. **Errands & Live Name-Clash Scrub (`design/content/errands.yaml` → `128_Quests_Errands.rb` + `541`/`552` rebuilt):**
+   - **Potter Hesk (`ER_C01_4`):** Switched from generic Normal-type to **`kind: show, species: LECHONK`** (catchable at 0 badges on Ferrymen's Mile) with truffle-pig clay-sniffing dialogue (`plan_errands.py --check`: `125 errands, 0 ask for something not catchable yet`).
+   - **Salt for the Ford (`ER_C02_1`):** Renamed **`Salt-Rake Morwen`** → **`Salt-Rake Brida`** (removes banned old-story name `Morwen`) and **`Dye-Master Halden`** → **`Dye-Master Orlan`** (eliminates the duplicate `Halden` clash with Tribune Halden of the Legion). Updated `541_grey_saltings.yaml` in-place (preserving exact event IDs) and `552_dyers_ford.yaml`, regenerated `128_Quests_Errands.rb` + `trial_events_errands.yaml`, and rebuilt `Map541.rxdata` & `Map552.rxdata`.
+   - **Ashes Home (`123b_Quests_Cat_Nadir_Ashkaar.rb`):** Renamed `"Corporal Daro"` → **`"Corporal Tovin"`** (`0` hits repo-wide — eliminates a direct name clash with main-story Radical Daro right after Ch7!) and added a 1-line beat clarifying that the Houndour cry on the canyon ambush is the urn's scarred Houndour stepping forward to snarl at the deserter.
+
+2. **`REVIEW 51` Item-Curve Voices & Source-Layout Drift Syncs (`Map552`, `Map561`, `Map645` rebuilt cleanly):**
+   - **552 Dye Merchant (`story_reboot_ch2.py` + `552` + `story_zzz_item_curve.py`):** Synced `TM89` → `TM40` and rewrote the mismatched U-turn exit line to `"Take this Shed Shell and an Aerial Ace TM—a clean pivot out and a strike that never misses!"`.
+   - **561 Cliff Watcher (`story_reboot_ch3.py` + `561` + `story_zzz_item_curve.py`):** Synced `HEAVYDUTYBOOTS` → `PROTECTIVEPADS` and rewrote the climbing-boots mismatch to `"Take these Protective Pads so loose shale never scrapes bare knuckles—and welcome that Wattrel aboard if you've got room!"`.
+   - **`mapgen/layouts/mirefen_town.py` (`REVIEW 50` / `TODO L133`):** Dropped dead retired `S179 WENLOW_ALIVE` page 3 on Wenlow.
+   - **`mapgen/layouts/reboot_new_maps.py:745` (`REVIEW 50`):** Removed the Ch5 Reid/Ilana spoiler clause on `Mid-Bridge Climax Spot (635)`.
+   - **`story/57_REBOOT_SCRIPT_CH8.md:47` (`REVIEW 50`):** Synced Kaito's line to `"Run back up the Long Drop and east to the Ore-Bridge!"` to match live Map `274`.
+   - **`mapgen/layouts/batch6e_cinderhorn_volcano.py` (`REVIEW 50`):** Synced Heatran altar (`666`) to sleep on reboot saves (`!$game_switches[195]`, postgame `S_POSTGAME` only on old saves) and updated West Mastery Ledge `TM26` → `TM50` (`Overheat`).
+   - **`mapgen/layouts/batch6f_miasma_fen_caverns.py` & `645_miasma_caverns_b1f.yaml` (`REVIEW 50`):** Updated `Toxtricity (Spore-Crystal Guardian Lv 42)` → **`Lv 51`** (and layout battle level `42` → `51`) and rebuilt `Map645.rxdata`.
+   - **`mapgen/layouts/deepwood.py` (`REVIEW 46` / `TODO L132`):** Synced Shelly's win-only `BUGGEM` reward + loss line, `Glassed Masquerain` Lv `31`, and Cocoonfall `BUGGEM` ball.
+   - **`mapgen/layouts/extra_puzzles.py` (`REVIEW 51`):** Synced X6 (`Scope Lens`), X1 (`Eviolite`), and X4 (`Leftovers`) headers/event names; fixed stale `"Vex one step"` → `"Kerr one step"` in `126_Quests_BeautyContest.rb:62` and ticked verified live Beauty Contest on `TODO_QUOTA.md`.
+
+3. **Class & Team Proposals for Claude (`REVIEW 50` — `Ashes Home` & `Egg Run` Ambushes):**
+   - **Ashes Home (`:AS_ASHES`, Lv 54–56, `:VOLCANIC`):** Suggest replacing `:MERIDIAN_DIRECTORATE, "Sergeant", 56` with **`[:ASHKAAR_SOLDIER_M, "Deserter Rask", 56]`** (Ashkaar caldera deserter looting urns; zero hits for `Rask`) running a gritty caldera scavenger squad: `TORKOAL` (54, Drought), `HOUNDOOM` (55, Flash Fire), `KROOKODILE` (55, Intimidate), `SALAZZLE` (56).
+   - **The Egg Run (`:AS_EGG_RUN`, Lv 69–71, `:VOLCANIC`):** Suggest replacing `:MERIDIAN_DIRECTORATE, "Sergeant", 57` with **`[:ASHKAAR_EMBER_RIDER, "Poacher Krell", 57]`** (or `:POACHER`/rogue rider; zero hits for `Krell`) running a thermal-vent dragon-poacher squad: `WEAVILE` (69, egg-snatcher), `DRAPION` (70), `MAGMORTAR` (70, thermal vent specialist), `DRUDDIGON` (71, poached caldera dragon). Once those trainer IDs are in `pbs/trainers_trials.txt`, I'll swap the two `{ :trainer => ... }` lines in `123b` to match!
+
+

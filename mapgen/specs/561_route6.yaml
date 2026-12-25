@@ -784,7 +784,7 @@ events:
             wait: true
         - {se: Cries/WATTREL}
         - 'Cliff Watcher: Well look at that—one of the young ones took a shine to you!'
-        - 'Cliff Watcher: Take these Protective Pads for climbing loose shale—and welcome that Wattrel aboard if you''ve got room!'
+        - 'Cliff Watcher: Take these Protective Pads so loose shale never scrapes bare knuckles—and welcome that Wattrel aboard if you''ve got room!'
         - {script: 'pbReceiveItem(:PROTECTIVEPADS)'}
         - choices: [Welcome it aboard., Leave it with its flock.]
           branches:

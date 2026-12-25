@@ -1742,7 +1742,7 @@ pbMessage(_INTL("Your party was gently restored to full health!"))'''
                 }],
             }],
         },
-        # Wenlow (Front Ward — respects S146 CH16_PURGE_BEGUN & S179 WENLOW_ALIVE per design/TRIAL_EVENTS.yaml:333!)
+        # Wenlow (Front Ward — respects S146 CH16_PURGE_BEGUN; S179 WENLOW_ALIVE retired per REVIEW 50)
         {
             'type': 'event',
             'name': 'Wenlow',
@@ -1759,13 +1759,6 @@ pbMessage(_INTL("Your party was gently restored to full health!"))'''
                     'through': True,
                     'trigger': 'action',
                     'commands': [],
-                },
-                {
-                    'cond': {'switch': 'WENLOW_ALIVE'},
-                    'graphic': {'sprite': 'WENLOW', 'dir': 'down'},
-                    'trigger': 'action',
-                    'move': 'fixed',
-                    'commands': [{'script': wenlow_ruby}],
                 },
             ],
         },

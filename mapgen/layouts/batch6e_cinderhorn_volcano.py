@@ -1038,10 +1038,11 @@ def build_666():
     E.append(_valve_event('Caldera Summit Pressure Dial', [21, 43], _gauge_console_script(allow_reset=False)))
 
     # SHOWSTOPPER CENTERED SUMMIT BRAZIER ALTAR & ICONIC HEATRAN ENCOUNTER (`(27, 17)` & `(27, 21)`, `cx=27`!)
+    # Postgame only (`S_POSTGAME`) on old saves; sleeps on reboot saves (`S195`) where Glass Horizon 6.3 owns Heatran.
     heatran_rb = (
         'Pokemon.play_cry(:HEATRAN, 0, 95, 95) rescue nil\n'
-        f'if ($player && $player.badge_count >= 8) || $game_switches[{S_POSTGAME}]\n'
-        '  pbMessage(_INTL("(The molten core of the Cinderhorn surges white-orange! HEATRAN rises from the Summit Brazier Altar in a wave of roaring magma!)"))\n'
+        f'if $game_switches[{S_POSTGAME}] && !$game_switches[195]\n'
+        '  pbMessage(_INTL("The molten core of the Cinderhorn surges white-orange! HEATRAN rises from the Summit Brazier Altar in a wave of roaring magma!"))\n'
         '  if pbConfirmMessage(_INTL("Stand your ground and battle HEATRAN?"))\n'
         '    setBattleRule("field", :VOLCANIC) rescue nil\n'
         '    setBattleRule("cannotRun")\n'
@@ -1049,7 +1050,7 @@ def build_666():
         '    WildBattle.start(:HEATRAN, 70)\n'
         '    if [1, 4].include?($game_variables[97])\n'
         f'      $game_switches[{S_HEATRAN_666}] = true\n'
-        '      pbMessage(_INTL("(The caldera\'s roar settles to a deep, steady heartbeat beneath your boots. You claim a Heat Rock and a Fire Stone from the altar!)"))\n'
+        '      pbMessage(_INTL("The caldera\'s roar settles to a deep, steady heartbeat beneath your boots. You claim a Heat Rock and a Fire Stone from the altar!"))\n'
         '      pbReceiveItem(:HEATROCK)\n'
         '      pbReceiveItem(:FIRESTONE)\n'
         '    end\n'
@@ -1057,8 +1058,7 @@ def build_666():
         '    pbMessage(_INTL("Heatran settles back behind the blazing Summit Brazier, iron claws glowing against obsidian."))\n'
         '  end\n'
         'else\n'
-        '  pbMessage(_INTL("(Deep inside the Summit Brazier Altar, an ancient iron-and-magma titan slumbers calmly in the Cinderhorn\'s heart.)"))\n'
-        '  pbMessage(_INTL("(It stirs only for a trainer tempered by at least 8 Badges — or the Prism Festival.)"))\n'
+        '  pbMessage(_INTL("Deep inside the Summit Brazier Altar, an ancient iron-and-magma titan slumbers calmly in the Cinderhorn\'s heart."))\n'
         'end'
     )
     E.append({
@@ -1073,7 +1073,7 @@ def build_666():
     E.append(P6A._sign('Summit Brazier Altar', [27, 21],
                        'THE SUMMIT BRAZIER ALTAR — Crown of Mt. Cinder. "Where the Flame Plate first warmed Ashkaar\'s stone."'))
 
-    # EAST RIM: CANON MERIDIAN GEOTHERMAL TAP SURVEY RIG (`design/maps.json` + `V_CINDERVAULT_STATE` reactive!)
+    # EAST RIM: CANON DIRECTORATE GEOTHERMAL TAP SURVEY RIG (`design/maps.json` + `V_CINDERVAULT_STATE` reactive!)
     tap_rb = (
         'pbMessage(_INTL("DIRECTORATE GEOTHERMAL SURVEY RIG — CALDERA RIM STATION (Linked to Tap No. 7 below Cindervault)."))\n'
         f'st = $game_variables[{V_CINDERVAULT_STATE}]\n'
@@ -1099,8 +1099,8 @@ def build_666():
         field='VOLCANIC', sight=4,
     ))
 
-    # CANON MASTERY REWARD (`design/DUNGEON_PUZZLES.md` L479): TM26 EARTHQUAKE on West Mastery Ledge (`C1` drained!)
-    E.append(P6A._item_ball([16, 25], 'TM26', 'Item 666 TM26 Earthquake'))
+    # CANON MASTERY REWARD (item_curve.yaml): TM50 OVERHEAT on West Mastery Ledge (`C1` drained!)
+    E.append(P6A._item_ball([16, 25], 'TM50', 'Item 666 TM50 Overheat'))
     E.append(P6A._item_ball([16, 23], 'STARPIECE', 'Item 666 StarPiece'))
     E.append(P6A._hidden_item([27, 12], 'FULLRESTORE', 'Hidden 666 FullRestore'))
     E.append(P6A._sign('Caldera Rim Sign', [24, 47],

@@ -35,7 +35,7 @@ maps:
       condition: var(102) >= 2
       note: A Pidove for the Loft (128_Quests_Errands.rb); placed by mapgen/layouts/story_zzz_errands.py.
   140:
-    name: Saltmere - Promenade & Market
+    name: Saltmere
     events:
     - name: ER Market Fishmonger
       key: ER_C01_12
@@ -696,7 +696,7 @@ maps:
   541:
     name: The Grey Saltings
     events:
-    - name: ER Salt-Rake Morwen
+    - name: ER Salt-Rake Brida
       key: ER_C02_1
       near: (45,62)
       sprite: trainer_HIKER
@@ -747,7 +747,7 @@ maps:
   552:
     name: The Dyers' Ford
     events:
-    - name: ER Dye-Master Halden
+    - name: ER Dye-Master Orlan
       key: ER_C02_1_TO
       near: (20,18)
       sprite: trainer_WEAVER

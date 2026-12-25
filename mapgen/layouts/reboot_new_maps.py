@@ -742,7 +742,7 @@ def build_635():
 
     events += [
         _marker((24, 15), "Mid-Bridge Climax Spot (Reid's Bridge)",
-                "Mist rises off the Leach Gorge far below. Heavy iron rail-ties groan beneath the wind — the exact spot where Reid meets Ilana at night.",
+                "Mist rises off the Leach Gorge far below. Heavy iron rail-ties groan beneath the wind.",
                 through=True),
         _marker((41, 11), 'Ironway Quarry Signal Box',
                 "A locked brass switch-box beside the signal hut housing Ironreach's deep quarry-rail access codes. Fresh chalk marks note tonight's shift change."),

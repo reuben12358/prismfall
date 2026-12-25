@@ -155,9 +155,9 @@ def cliffs():
                       [MV('RB Nest Kilowattrel', ['through_on', {'jump': [0, -2]}, 'up', 'up', {'opacity': 0}]),
                        SE('Cries/WATTREL'),
                        N('Cliff Watcher', 'Well look at that—one of the young ones took a shine to you!'),
-                       N('Cliff Watcher', "Take these Heavy-Duty Boots for climbing loose shale—and welcome that Wattrel aboard "
+                       N('Cliff Watcher', "Take these Protective Pads so loose shale never scrapes bare knuckles—and welcome that Wattrel aboard "
                                           "if you've got room!"),
-                       S('pbReceiveItem(:HEAVYDUTYBOOTS)'),
+                       S('pbReceiveItem(:PROTECTIVEPADS)'),
                        CH(['Welcome it aboard.', 'Leave it with its flock.'],
                           [[S('pf_event_gift(:RB_GULLCRY_WATTREL)')], []], cancel=1),
                        S('pfm_set(:sq15_cliff_nest_done)')],

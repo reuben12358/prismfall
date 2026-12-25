@@ -42,7 +42,7 @@ events:
         \  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"Warmth surges through your team. Your Pokémon are\
         \ completely restored!\"))\nend"}
 - type: event
-  name: Toxtricity (Spore-Crystal Guardian Lv 42)
+  name: Toxtricity (Spore-Crystal Guardian Lv 51)
   at: [27, 17]
   pages:
   - graphic: {sprite: Followers/TOXTRICITY_1, dir: down}

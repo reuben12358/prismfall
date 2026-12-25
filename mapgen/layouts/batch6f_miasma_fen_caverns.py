@@ -1429,7 +1429,7 @@ def build_645():
         'A warm lavender-flame brazier illuminates the deep spore-crystal grotto.',
     ))
 
-    # STATIC LUMINESCENT GUARDIAN ENCOUNTER: TOXTRICITY (Low Key Form, Lv 42, `cx=27`, `S_TOXTRICITY_645`!)
+    # STATIC LUMINESCENT GUARDIAN ENCOUNTER: TOXTRICITY (Low Key Form, Lv 51, `cx=27`, `S_TOXTRICITY_645`!)
     tox_rb = (
         'Pokemon.play_cry(:TOXTRICITY, 0, 95, 95) rescue nil\n'
         'pfm_flash(190, 120, 255, 10, 140)\n'
@@ -1438,7 +1438,7 @@ def build_645():
         '  setBattleRule("field", :CORROSIVE_MIRE) rescue nil\n'
         '  setBattleRule("cannotRun")\n'
         '  setBattleRule("outcomeVar", 97)\n'
-        '  WildBattle.start(:TOXTRICITY, 42)\n'
+        '  WildBattle.start(:TOXTRICITY, 51)\n'
         '  if [1, 4].include?($game_variables[97])\n'
         f'    $game_switches[{S_TOXTRICITY_645}] = true\n'
         '    pfm_flash(120, 235, 170, 12, 140)\n'
@@ -1449,7 +1449,7 @@ def build_645():
         'end'
     )
     E.append({
-        'type': 'event', 'name': 'Toxtricity (Spore-Crystal Guardian Lv 42)', 'at': [27, 17],
+        'type': 'event', 'name': 'Toxtricity (Spore-Crystal Guardian Lv 51)', 'at': [27, 17],
         'pages': [
             {'graphic': {'sprite': 'Followers/TOXTRICITY_1', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
              'commands': [{'script': tox_rb}]},

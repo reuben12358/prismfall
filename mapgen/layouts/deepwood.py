@@ -102,7 +102,7 @@ def deepwood():
         {'commands': [{'if': 'pbItemBall(:SUPERPOTION)', 'then': ["The stump kept it dry.", {'selfswitch': ['A', True]}], 'else': []}]},
         {'cond': {'self': 'A'}}]})
     # Shelly's cameo sidequest "Lost in the Gossamer" (CAMEOS.md 1): S181 CAMEO_SHELLY_DONE, V123 CAMEO_QUESTS_DONE
-    struggle = "pbReceiveItem(:BRIGHTPOWDER)"   # was TM Struggle Bug, which the base project has no TM for (Gemini review)
+    struggle = "pbReceiveItem(:BUGGEM)"         # item_curve.yaml (was BRIGHTPOWDER)
     shelly_end = [say('SHELLY', 'neutral', "You stepped straight through that glass shimmer and calmed it down. Where I'm from, when a wood starts turning wrong like this, nobody walks back out without losing something."),
                   say('SHELLY', 'happy', "Before I go, could we have one practice battle? Doubles? I'm supposed to be good at this and I don't want to be rusty when I get home."),
                   {'if': 'Prismfall.cameo_battle(:FESTIVAL_SHELLY, "Shelly", 1, double: true, field: :SILKWOOD)',
@@ -114,7 +114,7 @@ def deepwood():
                        "She steps into the pond's reflection and is gone. One pink ribbon floats on the water.", {'selfswitch': ['A', True]}],
                    'else': [
                        {'script': '$player.heal_party'},
-                       say('SHELLY', 'panic', "Oh! I'm so sorry, I got carried away—here, let me patch your team up! We can try again whenever you're ready.")]}]
+                       say('SHELLY', 'sad', "Oh no, I'm sorry, I didn't mean to go that hard. Let them rest. I'll be right here when you want another try.")]}]
     E.append({'type': 'event', 'name': 'Shelly', 'at': P['shelly'], 'pages': [
         {'graphic': {'sprite': 'NPC 11', 'dir': 'left'}, 'commands': [
             {'if': key(525, 'MASQ'), 'then': shelly_end, 'else': [
@@ -134,7 +134,7 @@ def deepwood():
             {'if': key(525, 'SHELLY'), 'then': [
                 "Its wings are panes of glass. The eye-spots are the only things on it still moving.",
                 {'script': 'setBattleRule("field", :BLEED)\nsetBattleRule("canLose")'},
-                {'if': 'WildBattle.start(:MASQUERAIN, 19)',
+                {'if': 'WildBattle.start(:MASQUERAIN, 31)',
                  'then': ["The Masquerain folds its glass wings and settles on the water. The ringing stops.", setk(525, 'MASQ'), {'selfswitch': ['A', True]}],
                  'else': [{'script': '$player.heal_party'}, "The ringing glass drives you back. You catch your breath by the dew pond."]}],
              'else': ["A glassed Masquerain hovers over the dew pond. It hasn't noticed you."]}]},
@@ -771,7 +771,7 @@ def hollow():
               'text': "A cottage wrapped whole in crystal silk. Something inside is breathing slowly."})
     E.append({'type': 'sign', 'at': P['cocoons'], 'post': False, 'name': 'Glass cocoons',
               'text': "Dozens of glass cocoons, hanging. Inside each, a moth, wings spread, perfectly still.\nOne of them twitches."})
-    E.append({'type': 'item', 'at': P['tm'], 'item': 'TM81'})
+    E.append({'type': 'item', 'at': P['tm'], 'item': 'BUGGEM'})
     # D3 (DUNGEON_PUZZLES): the bridges are taut while their switch is on (S511-S513, D3_BRIDGE_A/B/C) or once the
     # Matriarch is done (the nest's thread snaps all three taut: the way home); every anchor flips two bridges
     for k, sw in (('a', 'D3_BRIDGE_A'), ('b', 'D3_BRIDGE_B'), ('c', 'D3_BRIDGE_C')):

@@ -319,7 +319,7 @@ events:
             - {opacity: 0}
             wait: true
         - 'Dye Merchant: Whew! Thought my indigo bolts were going straight into the river!'
-        - 'Dye Merchant: Take this Shed Shell and an Aerial Ace TM. Never know when a clean exit saves a whole match!'
+        - 'Dye Merchant: Take this Shed Shell and an Aerial Ace TM—a clean pivot out and a strike that never misses!'
         - {script: 'pbReceiveItem(:SHEDSHELL)'}
         - {script: 'pbReceiveItem(:TM40)'}
         - {script: 'pfm_set(:sq13_snagged_wagon_done)'}
@@ -554,7 +554,7 @@ events:
   count: 2
   story: kit_items
 - type: event
-  name: ER Dye-Master Halden
+  name: ER Dye-Master Orlan
   at: [20, 18]
   pages:
   - commands: []
