@@ -94,9 +94,9 @@ em.register(:IS_CORSOLA, {
 
 em.register(:ZE_PORYGON, {
   :species => :PORYGON, :level => 24, :ability => :DOWNLOAD, :nature => :MODEST, :ivs => 20,
-  :moves => [:TACKLE, :CONVERSION, :THUNDERSHOCK, :PSYBEAM], :obtain_text => "Form 0, Meridian Spire",
+  :moves => [:TACKLE, :CONVERSION, :THUNDERSHOCK, :PSYBEAM], :obtain_text => "Form 0, Lumen Spire",
   :kind => :gift, :badges => 12,
-  :map => 185, :where => "the helpdesk in the Meridian Spire lobby", :chapter => 5,
+  :map => 185, :where => "the helpdesk in the Lumen Spire lobby", :chapter => 5,
   :quest => :ZE_CUSTOMER_SUPPORT, :trigger => "Cancel the form that cancels the form",
   :why => "Download Porygon (the Upgrade and Dubious Disc lines) in Zenith, Act I. Normal answers neither Rook nor Sahar"
 })

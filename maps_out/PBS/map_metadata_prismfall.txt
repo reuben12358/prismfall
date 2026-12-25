@@ -384,13 +384,13 @@ Name = Zenith Council Hall - Council Chamber
 MapPosition = 0,16,16
 SnapEdges = true
 #-------------------------------
-[198]   # Meridian Spire - Executive Gallery
-Name = Meridian Spire - Executive Gallery
+[198]   # Lumen Spire - Executive Gallery
+Name = Lumen Spire - Executive Gallery
 MapPosition = 0,16,16
 SnapEdges = true
 #-------------------------------
-[199]   # Meridian Spire - Dark Stone Core
-Name = Meridian Spire - Dark Stone Core
+[199]   # Lumen Spire - Dark Stone Core
+Name = Lumen Spire - Dark Stone Core
 MapPosition = 0,16,16
 SnapEdges = true
 #-------------------------------
@@ -2257,8 +2257,8 @@ ShowArea = false
 HealingSpot = 610,29,12
 MapPosition = 0,15,5
 #-------------------------------
-[612]   # The Meridian Mainline
-Name = The Meridian Mainline
+[612]   # The Crownland Mainline
+Name = The Crownland Mainline
 Outdoor = true
 ShowArea = true
 Bicycle = true
@@ -2902,8 +2902,8 @@ Bicycle = false
 MapPosition = 0,10,13
 BattleBack = forest
 #-------------------------------
-[699]   # Meridian Black Site
-Name = Meridian Black Site
+[699]   # Directorate Black Site
+Name = Directorate Black Site
 ShowArea = true
 Outdoor = false
 Bicycle = false
@@ -4385,8 +4385,8 @@ ShowArea = true
 BattleBack = indoor1
 SnapEdges = true
 #-------------------------------
-[951]   # Meridian Spire - Service Lifts
-Name = Meridian Spire - Service Lifts
+[951]   # Lumen Spire - Service Lifts
+Name = Lumen Spire - Service Lifts
 MapPosition = 0,16,16
 SnapEdges = true
 #-------------------------------
@@ -4489,8 +4489,8 @@ ShowArea = true
 Outdoor = true
 MapPosition = 0,32,14
 #-------------------------------
-[983]   # Meridian Spire - Voss's Office
-Name = Meridian Spire
+[983]   # Lumen Spire - Director's Office
+Name = Lumen Spire - Director's Office
 MapPosition = 0,16,16
 BattleBack = indoor1
 #-------------------------------

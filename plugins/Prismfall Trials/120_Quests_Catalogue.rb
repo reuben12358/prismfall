@@ -118,16 +118,16 @@ stub.call(:ZE_COURIER, {
   :rank => 3, :points => 4, :rec_level => 64, :chapter => 12, :unlock => "badges >= 10", :tags => [:delivery, :smuggling, :event_mon],
   :summary => "Deliver a sealed key-ring to an airship before the embargo inspectors board. The key-ring jingles by itself.",
   :steps => { :ask => "Carry the key-ring up the Mast Glacier to the airship Wren's Folly.", :inspect => "The inspectors are boarding. Decide what to show them." },
-  :reward => { :pokemon => :ZE_KLEFKI }, :touches => "Meridian standing (handing it to the inspectors) vs the smugglers (WORLD 'Cut Loose')",
-  :design => "The key-ring is a Klefki carrying the airship's ignition keys. Give it up and Meridian thanks you; hide it in your bag and the ship cuts loose, and the Klefki, having nobody left to hold keys for, holds yours."
+  :reward => { :pokemon => :ZE_KLEFKI }, :touches => "Directorate standing (handing it to the inspectors) vs the smugglers (WORLD 'Cut Loose')",
+  :design => "The key-ring is a Klefki carrying the airship's ignition keys. Give it up and the Directorate thanks you; hide it in your bag and the ship cuts loose, and the Klefki, having nobody left to hold keys for, holds yours."
 })
 stub.call(:ZE_LAUREATE, {
   :trial => :ZENITH, :title => "The Laureate's Prize", :giver => "Registrar Odalys Venn", :map => 194, :where => "the Prize Exchange, Lumen City",
   :rank => 5, :points => 5, :rec_level => 82, :chapter => 16, :unlock => "badges >= 14", :tags => [:arena, :final_trial, :politics],
   :summary => "The Exchange's highest prize: enter a machine of your own design in the Cogsworth Invention Bout. Your machine is your team.",
   :steps => { :ask => "Register for the Invention Bout at the Strade Works.", :bout => "Three rounds on the Factory field, each round a different handicap." },
-  :reward => { :items => [[:ABILITYPATCH, 1]] }, :touches => "Magnus / Meridian politics (MAGNUS_KEPT_FAITH flavour)",
-  :design => "Rounds: Steel-only, no items, and Factory-to-Scrapyard mid-battle. The Registrar admits the prize was always rigged for Meridian entrants and that you won anyway."
+  :reward => { :items => [[:ABILITYPATCH, 1]] }, :touches => "Magnus / Directorate politics (MAGNUS_KEPT_FAITH flavour)",
+  :design => "Rounds: Steel-only, no items, and Factory-to-Scrapyard mid-battle. The Registrar admits the prize was always rigged for Directorate entrants and that you won anyway."
 })
 
 #===============================================================================
@@ -138,8 +138,8 @@ stub.call(:NA_CLEAN_WATER, {
   :rank => 1, :points => 3, :rec_level => 45, :chapter => 7, :unlock => "badges >= 5", :tags => [:delivery, :politics, :borderland],
   :summary => "Ossarian bone-char filters clean Nadir's poison. Someone is skimming the filter carts. Find who, then decide who you tell.",
   :steps => { :ask => "Follow the filter carts from the char-pits to the sump-folk.", :choose => "You know who's skimming. Who gets to know?" },
-  :reward => { :money => 3000 }, :touches => "Hollow vs Meridian standing (WORLD 'Clean Water')",
-  :design => "The skimmer is a sump-folk grandmother selling filters to families the cart route skips. Tell Meridian (MERIDIAN+1), tell the Hollow (HOLLOW+1), or reroute the carts yourself (a puzzle on the canal locks; Harmony)."
+  :reward => { :money => 3000 }, :touches => "Hollow vs Directorate standing (WORLD 'Clean Water')",
+  :design => "The skimmer is a sump-folk grandmother selling filters to families the cart route skips. Tell the Directorate (MERIDIAN+1), tell the Hollow (HOLLOW+1), or reroute the carts yourself (a puzzle on the canal locks; Harmony)."
 })
 stub.call(:NA_NOODLE_SCORE, {
   :trial => :NADIR, :title => "A Five Out of Ten", :giver => "the noodle-cart cook", :map => 220, :where => "Mirefen",
@@ -162,7 +162,7 @@ stub.call(:NA_LIFT_STRIKE, {
   :rank => 3, :points => 4, :rec_level => 81, :chapter => 16, :unlock => "badges >= 14", :tags => [:politics, :escort, :borderland],
   :summary => "The cable-lift workers have stopped every lift between Zenith and Nadir. The Directorate wants them moving by morning.",
   :steps => { :ask => "Talk to both sides of the Midstair lift strike.", :choose => "Carry the union's demands up, or the Directorate's orders down." },
-  :reward => { :money => 6000 }, :touches => "Meridian vs Hollow standing; Mandate (S115) state",
+  :reward => { :money => 6000 }, :touches => "Directorate vs Hollow standing; Mandate (S115) state",
   :design => "A vertical map of stalled lift cages; you climb between them. The Directorate officer is a MERIDIAN_DIRECTORATE battle if you side with the union."
 })
 stub.call(:NA_LAMPLIGHTER_KIDS, {
@@ -280,9 +280,9 @@ stub.call(:OS_RIDDLE_CARAVAN, {
 stub.call(:OS_TOMB_FREIGHT, {
   :trial => :OSSARIA, :title => "Tomb Freight", :giver => "the freight-depot foreman", :map => 610, :where => "Copperdune",
   :rank => 2, :points => 3, :rec_level => 43, :chapter => 6, :unlock => "badges >= 4", :tags => [:mystery, :politics, :borderland],
-  :summary => "A locked railway car bound for Lumen is heavier than its manifest. Meridian says machine parts. The tomb-guild says grave goods.",
+  :summary => "A locked railway car bound for Lumen is heavier than its manifest. The Directorate says machine parts. The tomb-guild says grave goods.",
   :steps => { :ask => "Find out what's really in car nine.", :choose => "Return it to the tombs, let it go to Lumen, or sell the information." },
-  :reward => { :money => 3500 }, :touches => "Meridian vs Ossarian Electors (WORLD 'Tomb Freight'); Prince-Elector Kassan",
+  :reward => { :money => 3500 }, :touches => "Directorate vs Ossarian Electors (WORLD 'Tomb Freight'); Prince-Elector Kassan",
   :design => "Stealth into the depot at night; the car holds an Elector's sarcophagus with an Unown inscription that names the Prismfall."
 })
 stub.call(:OS_SINKFIELD, {

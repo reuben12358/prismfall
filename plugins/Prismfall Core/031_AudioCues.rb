@@ -73,6 +73,7 @@ module Prismfall
       "Battle - Astrid"         => "Battle Elite",
       "Battle - Orin"           => "Battle Champion",
       "Battle - Harlan"         => "Battle Champion",
+      "Battle - Harlan Ruin"    => "Battle Champion",
       "Battle - Wild"           => "Battle wild",
       "Victory - Sovereign"     => "B2W2 214 PWT Victor!",
       "Victory - Festival"      => "B2W2 213 Winning in the PWT!",
@@ -154,6 +155,25 @@ module Prismfall
       return ret
     end
 
+    HARLAN_RUIN_SLOT = "Battle - Harlan Ruin"
+
+    # On the Ruin Route (Tallies.ruin?), Champion Harlan switches to his
+    # Zygarde-remix theme ("Battle - Harlan Ruin") when installed.
+    def harlan_ruin_theme(trainer, audio)
+      return audio unless defined?(Prismfall::Tallies) && Prismfall::Tallies.respond_to?(:ruin?) && Prismfall::Tallies.ruin?
+      list = trainer.is_a?(Array) ? trainer : [trainer]
+      is_harlan = list.any? do |t|
+        t == :CHAMPION_HARLAN || (t.respond_to?(:trainer_type) && t.trainer_type == :CHAMPION_HARLAN)
+      end
+      return audio unless is_harlan && exists?("BGM", HARLAN_RUIN_SLOT)
+      return HARLAN_RUIN_SLOT if audio.is_a?(String)
+      ret = audio ? audio.clone : RPG::AudioFile.new(HARLAN_RUIN_SLOT, 100, 100)
+      ret.name = HARLAN_RUIN_SLOT
+      return ret
+    rescue StandardError
+      return audio
+    end
+
     # audio: a String or RPG::AudioFile from one of the battle BGM getters.
     # Returns it untouched when its file exists; otherwise the stock stand-in
     # (same volume / pitch), or the original if there is no stand-in.
@@ -183,12 +203,16 @@ end
 if defined?(pbGetTrainerBattleBGM) && !defined?(prismfall_audio_pbGetTrainerBattleBGM)
   alias prismfall_audio_pbGetTrainerBattleBGM pbGetTrainerBattleBGM
   def pbGetTrainerBattleBGM(trainer)
-    return Prismfall::AudioCue.trainer_theme(Prismfall::AudioCue.installed(prismfall_audio_pbGetTrainerBattleBGM(trainer)))
+    base = Prismfall::AudioCue.installed(prismfall_audio_pbGetTrainerBattleBGM(trainer))
+    base = Prismfall::AudioCue.harlan_ruin_theme(trainer, base)
+    return Prismfall::AudioCue.trainer_theme(base)
   end
 
   alias prismfall_audio_pbGetTrainerBattleBGMFromType pbGetTrainerBattleBGMFromType
   def pbGetTrainerBattleBGMFromType(trainertype)
-    return Prismfall::AudioCue.trainer_theme(Prismfall::AudioCue.installed(prismfall_audio_pbGetTrainerBattleBGMFromType(trainertype)))
+    base = Prismfall::AudioCue.installed(prismfall_audio_pbGetTrainerBattleBGMFromType(trainertype))
+    base = Prismfall::AudioCue.harlan_ruin_theme(trainertype, base)
+    return Prismfall::AudioCue.trainer_theme(base)
   end
 
   alias prismfall_audio_pbGetTrainerVictoryBGM pbGetTrainerVictoryBGM

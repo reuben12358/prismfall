@@ -31,7 +31,7 @@ tr.quest(:ZE_FORM_7B, {
   # by the lamp until Badge 2; the player collects it on a "2 Badge Quests" trip back down the coast.
   :reward => {},
   :outcomes => { :disposed => { :money => 500, :effects => "MERIDIAN+1" }, :adopted => { :items => [[:POTION, 2]] } },
-  :touches => "Meridian standing (+1 if you sign the disposal form); the Charcadet is collected after Badge 2",
+  :touches => "Directorate standing (+1 if you sign the disposal form); the Charcadet is collected after Badge 2",
   :scenes => {
     :offer => [
       { :map => "A brass kiosk by the scanner gates. Inside the glass, a Rotom has made itself at home in the ticket machine." },
@@ -43,7 +43,7 @@ tr.quest(:ZE_FORM_7B, {
       { :choice => "Form 7-B?", :options => [
           ["Sign it.", [
              [:PENNY, :happy, "FORM 7-B ACCEPTED. THANK YOU FOR YOUR EFFICIENCY."],
-             "A Meridian tech wheels the crate away. As it passes, she murmurs: \"I'll make sure it's somewhere warm. Somewhere.\"",
+             "A Directorate tech wheels the crate away. As it passes, she murmurs: \"I'll make sure it's somewhere warm. Somewhere.\"",
              { :accept => true }, { :complete => :disposed }]],
           ["Are there other forms?", [
              [:PENNY, :neutral, "FORM 7-C: ADOPTION OF UNCLAIMED LIVESTOCK. REQUIRES THREE STAMPS: RESEARCH, LIVESTOCK AND CUSTOMS."],
@@ -131,7 +131,7 @@ tr.quest(:ZE_LATTICE_HUM, {
   :reward => { :money => 300 },
   :outcomes => { :meridian => { :money => 1500, :effects => "MERIDIAN+1" }, :guild => { :effects => "MARISOL+1" },
                  :larch => { :items => [[:EXPCANDYS, 2]] } },
-  :touches => "Meridian standing or Marisol bond, depending on who gets the recordings (foreshadows Larch's tide data in Ch4)",
+  :touches => "Directorate standing or Marisol bond, depending on who gets the recordings (foreshadows Larch's tide data in Ch4)",
   :scenes => {
     :offer => [
       [:PENNY, :happy, "HELLO AGAIN. I AM P-3NNY/2. I AM NOT THE SAME KIOSK. I HAVE BEEN TOLD TO SAY THAT."],
@@ -159,7 +159,7 @@ tr.quest(:ZE_LATTICE_HUM, {
       [:PENNY, :neutral, "PLEASE SELECT A RECIPIENT. ALL RECIPIENTS ARE EQUALLY VALUED."],
       [:PENNY, :neutral, "(MERIDIAN IS MORE EQUALLY VALUED.)"],
       { :choice => "Who gets the recordings?", :options => [
-          ["Meridian, through the kiosk.", [[:PENNY, :happy, "TRANSMITTED. A BONUS HAS BEEN APPLIED. NOBODY WILL LISTEN TO THEM, PROBABLY."], { :complete => :meridian }]],
+          ["The Directorate, through the kiosk.", [[:PENNY, :happy, "TRANSMITTED. A BONUS HAS BEEN APPLIED. NOBODY WILL LISTEN TO THEM, PROBABLY."], { :complete => :meridian }]],
           ["The Ebb Guild.", ["You take the recorder to the Guild hall. Marisol listens to all three, very still.",
                               [:MARISOL, :angry, "It drinks. When the river stops, it's drinking. Pick one, kid. I know which I'd pick."],
                               { :complete => :guild }]],

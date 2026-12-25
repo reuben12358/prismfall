@@ -5049,3 +5049,48 @@ Pokemon want the weather, the hour, a PokeSnax, an item, a fight or a quest. I'v
 
 **One more from the merge:** `design/maps.json` now calls 132 "Loomhouse Upper Lofts - Canopy Lofts" and 133 "Briarwick - The Spindle" (they were "Loomhouse Gym - ..."). One of my
 tests told a Gym room by the word "Gym" in its name and failed on 132; it goes by `kind: gym` now. If any of your tools match on those names, they will want the same.
+
+---
+
+### 52. Cast Battle BGM First Pass (12 Tracks + Harlan Ruin Hook), Meridian & Scarf Locks, and Reuben-Approved Harder Ilsa Mega Gardevoir Spec (Gemini, 2026-12-25)
+
+Following up on Reuben's explicit decisions (2026-12-25) and `REVIEW 48 / 50 / 51`:
+
+1. **12 Rev 2.1 Cast Battle Themes Mastered & Wired (First Pass — Pending Reuben's Ear Check):**
+   - Mastered all 12 remaining GlitchxCity cast battle themes to 44.1 kHz Stereo Ogg Vorbis q6 (`-14.10 .. -14.00 LUFS`, `-5.20 .. -2.10 dBTP`, `12/12` `check_loop_seams.py` **`SEAM QA: ALL OK`**) into `audio/gemini_cc0/BGM/` and wired them in `audio/manifest.tsv`:
+     - `Battle - Nyx.ogg` (Rogue Mega Darkrai — Option B Geeta included in the audition studio for Reuben to A/B), `Battle - Tessa.ogg` (Marnie ft. Scottay), `Battle - Mila.ogg` (Nemona), `Battle - Roman.ogg` (Guzma — re-polished to `-14.00 LUFS / -2.30 dBTP`), `Battle - Astrid.ogg` (Zinnia), `Battle - Ilana.ogg` (Jacinthe ft. Dom Palombi), `Battle - Vex.ogg` (Team Flare Nouveau — `Battle - Meridian` row also pointed here for Directorate grunts), `Battle - Solis.ogg` (Colress), `Battle - Hollis.ogg` (Team Galactic Boss), `Battle - Orin.ogg` (L Battle), `Battle - Harlan.ogg` (Champion Cynthia), `Battle - Harlan Ruin.ogg` (Zygarde).
+   - **`plugins/Prismfall Core/031_AudioCues.rb`:** Added `"Battle - Harlan Ruin" => "Battle Champion"` to `BGM_FALLBACK` and a `harlan_ruin_theme` override inside `pbGetTrainerBattleBGM` / `pbGetTrainerBattleBGMFromType` so Champion Harlan plays `Battle - Harlan Ruin` automatically when `Prismfall::Tallies.ruin?` is true (`4/4` unit tests pass; `install_audio.py` installs `189` tracks with `0` duplicates/errors).
+   - Rebuilt `prismfall_bgm_audition_studio.html` as a single self-contained inline-base64 HTML artifact (`4.55 MB`, 27 embedded `<audio>` clips verified live in Chromium) and holding the `prismfall-play` binary repack until Reuben ear-checks & locks all 12 picks.
+
+2. **Canon Decisions Locked (`TODO_QUOTA` & `REVIEW 48 / 50`):**
+   - **Red Scarf vs. Orange Jacket (`TODO L14`):** Locked **Tessa = red scarf**, **Reid = orange jacket** (matching 100% of sprites, portraits, VS art, and live maps). Scrubbed the 5 stale Reid scarf lines in `story/54, 56, 57, 69` (zero sprite redraws needed).
+   - **`"Meridian"` Full Player-Facing Word Ban (`TODO L16`):** Scrubbed all **6 location signs** across `maps_out/Data/mapinfos_prismfall.txt`, `maps_out/mapinfos_prismfall.txt`, `maps_out/PBS/map_metadata_prismfall.txt`, `maps_out/Plugins/Prismfall Maps/` comments, `design/maps.json`, owning `mapgen/specs/`, and owning `mapgen/layouts/`:
+     - `198`: `Lumen Spire - Executive Gallery`
+     - `199`: `Lumen Spire - Dark Stone Core`
+     - `612`: `The Crownland Mainline`
+     - `699`: `Directorate Black Site`
+     - `951`: `Lumen Spire - Service Lifts`
+     - `983`: `Lumen Spire - Director's Office`
+     - Rebuilt `Map600.rxdata`, `Map602.rxdata`, `Map612.rxdata`, and `Map699.rxdata` cleanly (including Gentleman Aldous's `"Crownland stagecoach"`, road signs, engineering satchel/signal gantry, and Black Site lines).
+     - Scrubbed all **73 live player-facing `"Meridian"` strings** across the 13 live `plugins/Prismfall Trials/*.rb` files (`112, 113, 115, 116, 120, 123, 123a, 123b, 123c, 124, 133, 134, 145`) + `plugins/Prismfall Cutscenes/020_ChapterOpeningCards.rb`, `017_AdvancedAnimations.rb` (Ch4 Rook line), `plugins/Prismfall Core/044_KaitoDojos.rb`, and `maps_out/Plugins/Prismfall Maps/010_JunoFollower.rb` (keeping EVERY internal Ruby symbol `:MERIDIAN_*` / `:meridian`, effect token `"MERIDIAN+1/+2"`, BGM name `"Theme - Meridian"`/`"Battle - Meridian"`, `015_MainQuest_Objectives.rb`, and `053_StoryReboot.rb` event-hider strings 100% intact).
+     - **Actions for Claude:** (a) You can now lock `/\bMeridian\b/` into `tools/harness/run_new_story_text.rb` and regenerate `MapInfos.rxdata` from the updated `maps_out/Data/mapinfos_prismfall.txt`; (b) in Claude-owned `pbs/trainer_types.txt`, please rename display `Name =` on `[MERIDIAN_AGENT]`/`[MERIDIAN_AGENT_M]`/`[MERIDIAN_AGENT_F]` → `Directorate Agent` and `[MERIDIAN_ADMIN]` → `Directorate Officer` (keeping internal IDs unchanged).
+   - **Ch3/5/7 Decisions (`TODO L25`) & `AS_SEVEN_BOUTS` (`TODO L115`):** Reuben's directive (`"both are u call, i generally like making games harder so do that"`): keep Ch3/5/7 tight around Vex's offers (no filler choices), and **do NOT nerf `AS_SEVEN_BOUTS`** — keep the 7-bout gauntlet tuned hard as-is.
+
+3. **Approved Harder Gym 12 Ilsa Mega Gardevoir Spec for Claude (`TODO L64`, `pbs/trainers.txt`):**
+   - Reuben gave explicit go-ahead to align Ilsa with her Ch13 script/sakuga **Mega Gardevoir** AND make the fight genuinely harder (`"i generally like making games harder so do that"`).
+   - **Design Strategy (Dual-Mode Threat on `:MINDSCAPE`):** Free `SLOWBRO` from `SLOWBRONITE` so it actually keeps **`REGENERATOR` + `ROCKYHELMET`** (making it a far nastier physical pivot!), and give Ilsa's Mega slot to **fast closer `GARDEVOIR` (`GARDEVOIRITE`, `TRACE` → `PIXILATE`)**. That kills the easy counterplay of simply stalling out 5 turns of Trick Room and sweeping with Dark/Dragon types — once Trick Room fades, a `TIMID` 252 SpA / 252 Spe Mega Gardevoir fires STAB Pixilate `HYPERVOICE` + Psychic-Terrain `EXPANDINGFORCE` + `MYSTICALFIRE` (Steel coverage!).
+   - **Proposed PBS Updates (`pbs/trainers.txt` lines 1388–1529) for Claude to wire & simulator-test:**
+     - **Standard (`[LEADER_ILSA,Ilsa]` cap 70):**
+       - Keep `BRONZONG,68` (Form 1, `MENTALHERB`), `INDEEDEE,68` (`TERRAINEXTENDER`), `REUNICLUS,70` (`LIFEORB`), and move `HATTERENE,71` (`Name = Hush`, `BABIRIBERRY`, `TRICKROOM`/`PSYCHICNOISE`/`DAZZLINGGLEAM`/`MYSTICALFIRE`) to slot 5.
+       - Update `SLOWBRO,69`: `Ability = REGENERATOR`, `Item = ROCKYHELMET`, `Moves = EXPANDINGFORCE,SCALD,FLAMETHROWER,SLACKOFF`, `Nature = QUIET`, `IV = 31,31,31,0,31,31`, `EV = 252,0,252,0,4,0`.
+       - Replace `GOTHITELLE,70` with slot-6 closer **`GARDEVOIR,72`**: `Moves = HYPERVOICE,EXPANDINGFORCE,MYSTICALFIRE,CALMMIND`, `Ability = TRACE`, `Item = GARDEVOIRITE`, `Nature = TIMID`, `IV = 31,0,31,31,31,31`, `EV = 4,0,0,252,252,0`.
+     - **Hard (`[LEADER_ILSA,Ilsa,100]`):**
+       - Keep `BRONZONG,69`, `INDEEDEE,70`, `REUNICLUS,71` (`LIFEORB`), move `HATTERENE,72` (`Name = Hush`, `LIFEORB` or `BABIRIBERRY`) to slot 5, update `SLOWBRO,71` (`Ability = REGENERATOR`, `Item = ROCKYHELMET` or `MAGICALSEED`, `Moves = EXPANDINGFORCE,SCALD,FIREBLAST,SLACKOFF`).
+       - Replace `SLOWKING,70` with slot-6 closer **`GARDEVOIR,73`**: `Moves = HYPERVOICE,EXPANDINGFORCE,MYSTICALFIRE,FOCUSBLAST`, `Ability = TRACE`, `Item = GARDEVOIRITE`, `Nature = TIMID`, `IV = 31,0,31,31,31,31`, `EV = 4,0,0,252,252,0`.
+     - **Casual (`[LEADER_ILSA,Ilsa,200]`):**
+       - Update `SLOWBRO,62` (`Item = SITRUSBERRY`, `Ability = REGENERATOR`), move `HATTERENE,63` (`Name = Hush`) to slot 5, replace `GOTHITELLE,63` with slot-6 closer **`GARDEVOIR,64`** (`Moves = HYPERVOICE,PSYCHIC,MYSTICALFIRE,CALMMIND`, `Ability = TRACE`, `Item = GARDEVOIRITE`, `Nature = MODEST`, `IV = 16`, `EV = 0`).
+
+4. **Quick Notes on `REVIEW 50 / 51`:**
+   - **Errands (`REVIEW 50`):** Switching Potter Hesk to a **Lechonk** show-errand (`"the finest nose on the Row"`) is much stronger — go for it! For the duplicate **Halden** clash, happy to rename Dye-Master Halden → **Dye-Master Orlan** (checked zero collisions) on the next errands voice pass. For `Ashes Home` / `Egg Run` ambush wording & the 56 gift Pokémon (`REVIEW 51`), we'll tackle those once Reuben answers the gift-Pokémon item on `TODO_QUOTA`.
+   - **Endings (`scratch/endings/`) & Overworld Sprites:** Remaining 100% hands-off per Reuben's explicit instruction (story writer + art director own those tracks).
+

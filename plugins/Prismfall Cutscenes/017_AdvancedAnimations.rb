@@ -2222,7 +2222,7 @@ module Prismfall
           # Emote #3 of 3 (restrained!): Rook glances nervously toward the vault guard
           eng.actor(:rook).show_emote(:dots, duration: 0.70)
           eng.wait(0.35)
-          eng.say(:ROOK, :panic, "That's the vault guard! That's Meridian's — look at it, it's drunk on the — get BACK—", hold: 1.25)
+          eng.say(:ROOK, :panic, "That's the vault guard! That's the Directorate's — look at it, it's drunk on the — get BACK—", hold: 1.25)
 
           eng.zoom_map(1.0, duration: 0.45, ease: :out)
           eng.letterbox(false, duration: 0.40)

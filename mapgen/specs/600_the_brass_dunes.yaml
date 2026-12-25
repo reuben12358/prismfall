@@ -170,7 +170,7 @@ events:
   name: Brass Dunes Road Sign
   at: [10, 34]
   post: false
-  text: THE BRASS DUNES — ← The Meridian Mainline · ↑ The Highwold (Elowen) · → Copperdune & The Rib Road (Ossaria). The railway ends here. Ask the sand why.
+  text: THE BRASS DUNES — ← The Crownland Mainline · ↑ The Highwold (Elowen) · → Copperdune & The Rib Road (Ossaria). The railway ends here. Ask the sand why.
   fixed: true
 - type: sign
   name: Copperdune Approach Sign
@@ -185,7 +185,7 @@ events:
   - graphic: {sprite: trainer_FOREMAN, dir: right}
     trigger: action
     move: fixed
-    commands: [They laid it to Duneholt. Three times., The sand moved the dunes over it three times., Meridian says they'll lay it a fourth. The sand says nothing.
+    commands: [They laid it to Duneholt. Three times., The sand moved the dunes over it three times., The Directorate says they'll lay it a fourth. The sand says nothing.
         The sand doesn't have to.]
   fixed: true
 - type: event

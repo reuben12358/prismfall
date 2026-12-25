@@ -125,7 +125,7 @@ module Prismfall
         num:      "CHAPTER 5",
         title:    "Ten Years of Light",
         act:      "ACT I · THE LAST FERRY",
-        location: "Meridian Spire · Lumen City",
+        location: "Lumen Spire · Lumen City",
         particle: :neonrain,
         accent:   [92, 230, 255],
         accent2:  [210, 124, 255],

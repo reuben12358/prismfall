@@ -164,12 +164,12 @@ pf_reboot_simple_quest(tr, :CB_KAITO_1, {
 pf_reboot_simple_quest(tr, :PD_MANKEY_ORCHARD, {
   :trial => :ELOWEN, :title => "Orchard Troop", :giver => "Orchard Hand", :map => 521, :where => "Windfall Row",
   :rank => 1, :points => 2, :rec_level => 23, :chapter => 1, :unlock => "badges >= 8", :tags => [:lore, :event_mon],
-  :summary => "Calm a furious wild Mankey troop agitated by a Meridian Lattice hum along Hale's Bramble.",
+  :summary => "Calm a furious wild Mankey troop agitated by a Directorate Lattice hum along Hale's Bramble.",
   :steps => { :ask => "Share calm berries with the Mankey troop on Windfall Row." },
   :reward => { :pokemon => :PD_MANKEY, :items => [[:PECHABERRY, 5]] }
 }, [
   pf_cry.call(:MANKEY),
-  [:ORCHARD_HAND, :panic, "Duck! That's the third windfall peach slung past my ear! Meridian's roadside Lattice relay buzzed once at noon and set off the whole ridge!"],
+  [:ORCHARD_HAND, :panic, "Duck! That's the third windfall peach slung past my ear! The Directorate's roadside Lattice relay buzzed once at noon and set off the whole ridge!"],
   [:ORCHARD_HAND, :sad, "You know what the Pokédex says — if one Mankey loses its temper, the whole troop catches fire until there's not a fence-post left standing. Even my Herdier crawled under the cider cart!"],
   [:ORCHARD_HAND, :neutral, "I've got a hamper of sweet Pecha Berries right here, only my knees rattle every time the alpha rattles the rail. Lend a steady hand?"]
 ], [
@@ -179,11 +179,11 @@ pf_reboot_simple_quest(tr, :PD_MANKEY_ORCHARD, {
       [:ORCHARD_HAND, :surprised, "Well I'll be — the alpha froze mid-snarl! Sniffed your cuff, snatched a bruised Pecha with both paws, and sat right down on the fence-rail to chew!"],
       [:ORCHARD_HAND, :happy, "Whole troop's climbing back into the boughs now. Guess it helps when somebody doesn't smell like panicked sweat or buzzing copper wire."]
     ]],
-    ["Whistle low to drown out the Meridian relay hum.", [
+    ["Whistle low to drown out the Directorate relay hum.", [
       { :se => "Anim/HealBell" },
       pf_cry.call(:MANKEY),
       [:ORCHARD_HAND, :surprised, "Smart! The alpha's ears swiveled right away from the humming pylon and locked onto your tune — then it scooped two Pechas straight out of the hamper!"],
-      [:ORCHARD_HAND, :happy, "Meridian promises warm orchards in winter, then lets their wires drive the wildlife half-mad. You've got real calm in you, traveler."]
+      [:ORCHARD_HAND, :happy, "The Directorate promises warm orchards in winter, then lets their wires drive the wildlife half-mad. You've got real calm in you, traveler."]
     ]],
     ["Let me check my pack first.", [
       [:ORCHARD_HAND, :panic, "Don't take long — those cider barrels won't survive another volley!"],
@@ -193,7 +193,7 @@ pf_reboot_simple_quest(tr, :PD_MANKEY_ORCHARD, {
   pf_cry.call(:MANKEY),
   [:ORCHARD_HAND, :happy, "Ha! Look who hopped down and thumped your boot with its tail — the boldest Mankey wants to travel with you! Take these extra Pecha Berries for the road, too."]
 ], [
-  [:ORCHARD_HAND, :happy, "Fence is still standing and the rest of the troop's snoring in the sunny boughs. Best afternoon's peace we've had since Meridian strung that relay."]
+  [:ORCHARD_HAND, :happy, "Fence is still standing and the rest of the troop's snoring in the sunny boughs. Best afternoon's peace we've had since the Directorate strung that relay."]
 ])
 
 # 5. CB_JUNO_KESTREL_1 (Act I, Ch2 — Juno & Tessa; it was Kestrel, of the old story, until 2026-12-24: the id stays)
@@ -278,7 +278,7 @@ pf_reboot_simple_quest(tr, :CB_TAMSIN_1, {
   pf_cry.call(:RIBOMBEE),
   [:TAMSIN, :sad, "Hold still, Ribombee — stop dusting pollen onto the ink, you're making me sneeze! Sorry, \\PN. My gran left forty heirloom loom patterns in this cedar chest, and the oldest reel's fraying."],
   [:TAMSIN, :neutral, "Look at the margins. Not one of them is signed by a single master weaver — every bolt lists the spinners, the dyers, even the kids who fetched mulberry leaves for the silk-moths."],
-  [:TAMSIN, :sad, "Meridian's salesmen keep telling me one Lattice wire replaces twelve looms. Easy to say when you've never felt how heavy a village's memory weighs in your palms."]
+  [:TAMSIN, :sad, "Directorate salesmen keep telling me one Lattice wire replaces twelve looms. Easy to say when you've never felt how heavy a village's memory weighs in your palms."]
 ], [
   { :choice => [:TAMSIN, :neutral, "My hands are still ink-stained from the dye vat. Could you hold the warp-spool while Leavanny and I wind the oldest silk?"], :cancel => 2, :options => [
     ["Keep even tension on the cedar spool without rushing.", [
@@ -296,7 +296,7 @@ pf_reboot_simple_quest(tr, :CB_TAMSIN_1, {
       { :end => true }
     ]]
   ] },
-  [:TAMSIN, :happy, "All forty ledgers labeled and dry. Take this heirloom Silk Scarf, \\PN — woven long before Meridian ever strung a copper wire into Elowen."]
+  [:TAMSIN, :happy, "All forty ledgers labeled and dry. Take this heirloom Silk Scarf, \\PN — woven long before the Directorate ever strung a copper wire into Elowen."]
 ], [
   [:TAMSIN, :happy, "Leavanny folded the last heirloom bolt right beside Gran's shawl. Whenever I doubt myself, I read all the names in the margin again."]
 ])
@@ -385,7 +385,7 @@ pf_reboot_simple_quest(tr, :PD_WAILMER_TIDE, {
   :reward => { :pokemon => :PD_WAILMER, :items => [[:LUREBALL, 3]] }
 }, [
   pf_cry.call(:WAILMER),
-  [:HARBOUR_PILOT, :panic, "Oi — mind the splash! Meridian's shiny electric sluice-winch jammed solid the second the Ebb tide stuttered, and now a whole pod of Wailmer's boxed in behind the iron weir!"],
+  [:HARBOUR_PILOT, :panic, "Oi — mind the splash! The Directorate's shiny electric sluice-winch jammed solid the second the Ebb tide stuttered, and now a whole pod of Wailmer's boxed in behind the iron weir!"],
   [:HARBOUR_PILOT, :neutral, "Pokédex says Wailmer bounce like giant striped beach balls when they're happy — right now they're bouncing off my stone pilings out of pure spite and soaking my dry socks."],
   [:HARBOUR_PILOT, :neutral, "Old manual crank still works if two pairs of shoulders lean on it at once. Help me haul the gate before the tide drops any lower?"]
 ], [
@@ -394,7 +394,7 @@ pf_reboot_simple_quest(tr, :PD_WAILMER_TIDE, {
       { :se => "Anim/Water1" },
       pf_cry.call(:WAILMER),
       [:HARBOUR_PILOT, :happy, "Heave — THERE she goes! Iron teeth caught clean and up comes the weir! Look at 'em roll belly-first straight over the sill like blue barrels!"],
-      [:HARBOUR_PILOT, :happy, "Should've never traded iron cranks for Meridian's finicky motors in the first place!"]
+      [:HARBOUR_PILOT, :happy, "Should've never traded iron cranks for Directorate finicky motors in the first place!"]
     ]],
     ["Wave a warm harbour lantern to guide the lead Wailmer clear of the iron.", [
       { :se => "Anim/Water1" },
@@ -431,7 +431,7 @@ pf_reboot_simple_quest(tr, :CB_ROOK_TAMSIN_1, {
     ["Hold the emerald silk bobbin steady for Tamsin's needle.", [
       { :se => "Anim/Spark" },
       pf_cry.call(:GALVANTULA),
-      [:TAMSIN, :happy, "Nice and taut — Galvantula caught the last stray spark right off the seam! Look at that stitch line: cleaner than anything off a Meridian press."],
+      [:TAMSIN, :happy, "Nice and taut — Galvantula caught the last stray spark right off the seam! Look at that stitch line: cleaner than anything off a Directorate press."],
       [:ROOK, :blush, "...Wait. Emerald actually looks weirdly good against the black cuff. Don't look at me like that, Loom, I'm complimenting your craft!"]
     ]],
     ["Cup a hand over Rook's Rotom lens before it uploads the rip.", [
@@ -444,7 +444,7 @@ pf_reboot_simple_quest(tr, :CB_ROOK_TAMSIN_1, {
       { :end => true }
     ]]
   ] },
-  [:ROOK, :happy, "Okay, okay — Elowen needlework officially destroys Meridian vinyl. Take this Magnet, \\PN, and if anyone at the Gala asks about the green thread, tell them it's limited-edition!"],
+  [:ROOK, :happy, "Okay, okay — Elowen needlework officially destroys Directorate vinyl. Take this Magnet, \\PN, and if anyone at the Gala asks about the green thread, tell them it's limited-edition!"],
   [:TAMSIN, :happy, "Unbelievable. Still — keep the spare pin in your pocket, Rook. Just in case."]
 ], [
   [:ROOK, :blush, "Rotom keeps trying to film the emerald stitch on my cuff. Honestly? I kind of stopped telling it to cut the feed."]
@@ -499,7 +499,7 @@ pf_reboot_simple_quest(tr, :CB_ROOK_TAMSIN_2, {
   [:ROOK, :sad, "Every billboard in Lumen went black, and for the first time in five years I can actually see the stars over the Spire. Turns out they were up there the whole time I was yelling into a lens."],
   pf_cry.call(:ROTOM),
   [:TAMSIN, :neutral, "Look at his Rotom — shutter dark, zero overlay, curled right against my moth-wing shawl like it's finally allowed to sleep. Rook pulled the main breaker on his sponsor towers himself."],
-  [:ROOK, :sad, "I gave her my backup Rotom relay so Briarwick never loses storm-warning when Meridian's grid coughs. Didn't deserve the spotlight, \\PN. Definitely didn't deserve Lowlight."]
+  [:ROOK, :sad, "I gave her my backup Rotom relay so Briarwick never loses storm-warning when the Directorate's grid coughs. Didn't deserve the spotlight, \\PN. Definitely didn't deserve Lowlight."]
 ], [
   { :choice => [:TAMSIN, :sad, "He's been staring at that dead skyline since midnight. Sit with us a minute, \\PN?"], :cancel => 2, :options => [
     ["Sit beside them on the parapet and watch the dark sky in silence.", [
@@ -530,7 +530,7 @@ pf_reboot_simple_quest(tr, :SQ_GRID_AMPHAROS, {
   :reward => { :items => [[:LIGHTCLAY, 1]] }
 }, [
   pf_cry.call(:AMPHAROS),
-  [:LOWLIGHT_WARDEN, :sad, "Meridian's repair crews lit up the Spire terraces first and left Lowlight's tenements pitch-black. Funny how quick they forget whose meters paid for the winter Lattice."],
+  [:LOWLIGHT_WARDEN, :sad, "Directorate repair crews lit up the Spire terraces first and left Lowlight's tenements pitch-black. Funny how quick they forget whose meters paid for the winter Lattice."],
   [:LOWLIGHT_WARDEN, :neutral, "So local trainers brought their Ampharos instead. Pokédex says an Ampharos tail-beacon can be spotted clear from space — right now we just need three landings safe for grandmothers carrying soup pots."],
   pf_cry.call(:MAREEP),
   [:LOWLIGHT_WARDEN, :neutral, "Half the kids' Mareep are already huddled along the lower banister to warm cold fingers. Help me walk the volunteer Ampharos up the dark stairs?"]
@@ -554,7 +554,7 @@ pf_reboot_simple_quest(tr, :SQ_GRID_AMPHAROS, {
       { :end => true }
     ]]
   ] },
-  [:LOWLIGHT_WARDEN, :happy, "Warm light from cellar to roof, and nobody owes Meridian a single credit for it. Take this Light Clay with all of Lowlight's thanks, \\PN."]
+  [:LOWLIGHT_WARDEN, :happy, "Warm light from cellar to roof, and nobody owes the Directorate a single credit for it. Take this Light Clay with all of Lowlight's thanks, \\PN."]
 ], [
   pf_cry.call(:AMPHAROS),
   [:LOWLIGHT_WARDEN, :happy, "Voluntary Ampharos still trade shifts on the landings every dusk. Kids call the stairwell the Amber Lighthouse now."]
@@ -828,7 +828,7 @@ pf_reboot_simple_quest(tr, :IS_YUKI_HEARTH, {
   pf_cry.call(:MAMOSWINE),
   [:ANJA, :neutral, "Easy, Mamoswine — plant your tusks into the squall so the wind doesn't peel our hides off. Look at those frosted boot-tracks on Lake Rime's ridge, \\PN."],
   [:ANJA, :sad, "Old Isenmar stories call Froslass the Snow-Woman who freezes lost climbers into trophies. Only I checked every survivor she turned back last winter — every single one was two paces from a hidden ice-crevasse."],
-  [:ANJA, :sad, "I let Meridian's heating Lattices crack this lake's bones to keep Rimeholt's cribs warm, and it took a grieving ghost in a whiteout to mark the rotten ice I wouldn't admit was there. Help me light a proper hearth-lantern on the cairn?"]
+  [:ANJA, :sad, "I let the Directorate's heating Lattices crack this lake's bones to keep Rimeholt's cribs warm, and it took a grieving ghost in a whiteout to mark the rotten ice I wouldn't admit was there. Help me light a proper hearth-lantern on the cairn?"]
 ], [
   { :choice => [:ANJA, :neutral, "Gale's biting straight through my wool. How do we kindle the cairn?"], :cancel => 2, :options => [
     ["Shield the lantern wick beside Mamoswine's flank until it catches bright.", [
@@ -996,7 +996,7 @@ pg_boss_chain.call(:PG_PARADOX,
     ]],
     [:PG_IRONLEAVES, :NEON_GRID, [
       { :se => "Anim/Spark" },
-      [:LARCH, :surprised, "And answering from the far future — clean plasma blades humming without a trace of Meridian's ugly static! Steady now — Iron Leaves!"]
+      [:LARCH, :surprised, "And answering from the far future — clean plasma blades humming without a trace of Directorate static! Steady now — Iron Leaves!"]
     ]]
   ],
   [

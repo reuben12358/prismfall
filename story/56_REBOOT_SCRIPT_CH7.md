@@ -49,7 +49,7 @@ BATTLE: [:RADICAL_DARO, "Daro", 1] — Field: :VOLCANIC · 5 mons at Lv 50–53 
 [name: Brann] Iron only holds an edge after the fire! Take Badge Seven, \PN.
 [name: Brann] You stood right in the furnace draft and never once lost your footing—that's real craft.
 [portrait: BRANN, serious]
-[name: Brann] Wait—a miner just ran in from the Ashmarch. A kid in a red scarf walked straight into Daro's ambush alone!
+[name: Brann] Wait—a miner just ran in from the Ashmarch. A kid in an orange jacket walked straight into Daro's ambush alone!
 (Fade to black — **CUT TO PLAYABLE POV #2: REID (`Loadout 7`)** on Map `660` The Ashmarch!)
 ```
 
@@ -74,7 +74,7 @@ BATTLE: [:RADICAL_DARO, "Daro", 1] — Field: :VOLCANIC · 5 mons at Lv 50–53 
 ### EV "RB Reid POV — Daro's Ambush & Ilana's Hand" (Touch `[58, 34..37]` · `RB_CH7_STEP == 1` → `2`)
 ```
 [portrait: DARO, smug]
-[name: Daro] Well, look who wandered off the leash! Didn't you fold in Lumen, red-scarf?
+[name: Daro] Well, look who wandered off the leash! Didn't you fold in Lumen, orange jacket?
 [name: Daro] Heard some grey-coat kid flattened you on Sunbleach Flats too. Looking for a third beating?
 [portrait: REID, angry]
 [name: Reid] Keep my name out of your mouth and send 'em out!

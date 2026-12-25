@@ -150,14 +150,14 @@ tr.quest(:OS_TOMB_FREIGHT, {
   :trial => :OSSARIA, :title => "Tomb Freight", :giver => "the freight-depot foreman", :map => 610,
   :where => "Copperdune", :rank => 2, :points => 3, :rec_level => 43, :chapter => 6,
   :unlock => "badges >= 4", :board => true, :tags => [:mystery, :politics, :borderland],
-  :summary => "A locked railway car bound for Lumen is heavier than its manifest. Meridian says machine parts. The tomb-guild says grave goods.",
+  :summary => "A locked railway car bound for Lumen is heavier than its manifest. The Directorate says machine parts. The tomb-guild says grave goods.",
   :steps => { :ask => "Find out what's really in car nine.",
               :choose => "Return it to the tombs, let it go to Lumen, or sell the information." },
   :reward => { :money => 3500 },
-  :touches => "Meridian vs Ossarian Electors",
+  :touches => "Directorate vs Ossarian Electors",
   :scenes => {
     :offer => [
-      [:FREIGHT_FORE, :sad, "Car Nine on the Lumen night-freight sits three tons heavier than its 'machine parts' manifest. The Ossarian tomb-guild swears Meridian's smuggling grave goods."],
+      [:FREIGHT_FORE, :sad, "Car Nine on the Lumen night-freight sits three tons heavier than its 'machine parts' manifest. The Ossarian tomb-guild swears the Directorate's smuggling grave goods."],
       [:FREIGHT_FORE, :neutral, "Slip past the yard lanterns after dusk, check the crate inside Car Nine, and tell me how we clear this siding."],
       { :accept => true },
       { :run => :resolve }
@@ -172,14 +172,14 @@ tr.quest(:OS_TOMB_FREIGHT, {
           [:FREIGHT_FORE, :happy, "Tomb-guild escorted it back before dawn with full ceremony. Quiet work, fair pay — here's $3,500."],
           { :complete => true }
         ]],
-        ["Seal the bolt back and let the night-freight roll straight into Lumen. (Meridian+1)", [
+        ["Seal the bolt back and let the night-freight roll straight into Lumen. (Directorate+1)", [
           { :effects => "MERIDIAN+1" },
-          [:FREIGHT_FORE, :neutral, "Manifest stays clean, Meridian pays our yard bonus. Here's your cut, $3,500."],
+          [:FREIGHT_FORE, :neutral, "Manifest stays clean, the Directorate pays our yard bonus. Here's your cut, $3,500."],
           { :complete => true }
         ]],
         ["Copy the Unown inscription and leak the smuggling manifest to the Underveil printers.", [
           { :effects => "HOLLOW+1" },
-          [:FREIGHT_FORE, :shocked, "By morning half of Duneholt was reading that manifest! Yard's loud, but Meridian backed off — here's your $3,500."],
+          [:FREIGHT_FORE, :shocked, "By morning half of Duneholt was reading that manifest! Yard's loud, but the Directorate backed off — here's your $3,500."],
           { :complete => true }
         ]],
         ["Step out of the siding for now.", [
@@ -987,7 +987,7 @@ tr.quest(:CR_HOLLIS_LEDGER, {
     ],
     :resolve => [
       { :step => :choose },
-      "While the palace string quartet plays loud in the ballroom, you slip behind the blue velvet tapestry and pull a bound black account book from Stoke's hidden wall-safe — listing decades of kickbacks, rigged grain levies, and silent Meridian payoffs.",
+      "While the palace string quartet plays loud in the ballroom, you slip behind the blue velvet tapestry and pull a bound black account book from Stoke's hidden wall-safe — listing decades of kickbacks, rigged grain levies, and silent Directorate payoffs.",
       { :choice => "You hold Treasurer Stoke's second ledger. Who gets it?", :cancel => 3, :options => [
         ["Hand it straight to the Accord Council and Clerk-Superior Fenwright! (Accord+2, Harmony+1)", [
           { :effects => "ACCORD+2 RES+1" },
@@ -999,9 +999,9 @@ tr.quest(:CR_HOLLIS_LEDGER, {
           [:FENWRIGHT, :shocked, "Every baker and docker in Crownhaven is reading Stoke's figures over breakfast! Bold — very bold! Here is your $12,000 stipend."],
           { :complete => true }
         ]],
-        ["Turn it quietly over to Meridian's compliance desk as leverage. (Meridian+2)", [
+        ["Turn it quietly over to the Directorate's compliance desk as leverage. (Directorate+2)", [
           { :effects => "MERIDIAN+2" },
-          [:FENWRIGHT, :sad, "Meridian will bury the pages that name them — though Stoke is still finished. Here's your $12,000 fee."],
+          [:FENWRIGHT, :sad, "The Directorate will bury the pages that name them — though Stoke is still finished. Here's your $12,000 fee."],
           { :complete => true }
         ]],
         ["Hide the ledger in your bag for a moment.", [

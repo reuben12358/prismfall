@@ -1490,7 +1490,7 @@ def build_198():
 
     head = {
         'id': 198,
-        'name': 'Meridian Spire - Executive Gallery',
+        'name': 'Lumen Spire - Executive Gallery',
         'parent': 185,
         'bgm': 'Cedolan City',
         'field': 'NEON_GRID',
@@ -1708,7 +1708,7 @@ def build_199():
 
     head = {
         'id': 199,
-        'name': 'Meridian Spire - Dark Stone Core',
+        'name': 'Lumen Spire - Dark Stone Core',
         'parent': 185,
         'bgm': 'Cave',
         'field': 'FACTORY',

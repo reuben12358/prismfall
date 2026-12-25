@@ -565,7 +565,7 @@ def build_699():
         '  pbMessage(_INTL("TYPE: NULL CONTAINMENT CRADLE — Empty harness clasps hang warm and quiet. Engraved inside the steel rim: \'PROJECT CHIMERA — RKS COMPATIBLE.\'"))\n'
         'else\n'
         '  pbMessage(_INTL("Inside the humming cryo-cradle stands TYPE: NULL, its bronze mask tilting carefully toward the clink of your badge case..."))\n'
-        '  pbMessage(_INTL("A sealed Meridian Memory-Drive case clicks open beside the cradle console!"))\n'
+        '  pbMessage(_INTL("A sealed Directorate Memory-Drive case clicks open beside the cradle console!"))\n'
         '  pbReceiveItem(:UPGRADE)\n'
         '  pbReceiveItem(:SACHET)\n'
         '  pbReceiveItem(:MAXREVIVE)\n'
@@ -621,7 +621,7 @@ def build_699():
 
     spec = {
         'id': 699,
-        'name': 'Meridian Black Site',
+        'name': 'Directorate Black Site',
         'parent': 680,
         'bgm': 'Cave',
         'map_audio': {'bgm': 'Theme - Meridian', 'bgs': 'Machinery - Zenith'},

@@ -494,7 +494,7 @@ def build_602():
     # Guarded East Junction -> `750 Verdigris`
     P6A._warp_strip(
         E, 'East Junction to Verdigris', [(109, y) for y in range(22, 27)], 750, 2, 28, 'right', se='Door exit',
-        blocked='Crown Road Steward: The east lane down to Verdigris and the Wired Wood is closed while Meridian envoys clear the timber cutting.',
+        blocked='Crown Road Steward: The east lane down to Verdigris and the Wired Wood is closed while Directorate envoys clear the timber cutting.',
     )
 
     # Canon Ch6 Pilgrim & Coaching-Inn NPCs (`story/25_SCRIPT_CH6.md`)
@@ -539,7 +539,7 @@ def build_602():
     E.append(P6B._trainer_event(
         'Gentleman Aldous', [72, 52], 'trainer_GENTLEMAN', 'down',
         'GENTLEMAN', 'Aldous',
-        'Gentleman Aldous: The Meridian stagecoach is forty minutes overdue — care for a brisk battle to pass the wait?',
+        'Gentleman Aldous: The Crownland stagecoach is forty minutes overdue — care for a brisk battle to pass the wait?',
         'Gentleman Aldous: The coach is late and so, it seems, am I.',
         field='MEADOW', sight=4,
     ))
@@ -562,7 +562,7 @@ def build_602():
     E.append(P6A._sign('Candle Down West Sign', [9, 52],
                        'CANDLE DOWN — The Crown Road. ← Wallshadow Row (594) · → Meridian Mainline (612) · ↑ The Highwold (603). "Light one for whoever you\'ve lost."'))
     E.append(P6A._sign('Candle Down East Sign', [100, 52],
-                       'CANDLE DOWN — East Approach. ← Crown Road & Coaching Inn · → The Meridian Mainline (612).'))
+                       'CANDLE DOWN — East Approach. ← Crown Road & Coaching Inn · → The Crownland Mainline.'))
     E.append(P6A._sign('Highwold Ascent Sign', [57, 14],
                        'NORTH TO THE HIGHWOLD (603) — Sheepfolds, the Wold Stones & the road to Ossaria\'s Brass Dunes.'))
     E.append(P6A._sign('Coaching Inn Sign', [80, 22],

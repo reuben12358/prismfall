@@ -1,5 +1,5 @@
 id: 612
-name: The Meridian Mainline
+name: The Crownland Mainline
 bgm: Route 3
 field: MOUNTAIN
 map_audio:
@@ -13,7 +13,7 @@ tone:
 - -2
 - 4
 metadata:
-  Name: The Meridian Mainline
+  Name: The Crownland Mainline
   Outdoor: true
   ShowArea: true
   Bicycle: true
@@ -310,7 +310,7 @@ events:
     - {script: "if $game_switches[577]\n  pbMessage(_INTL(\"The brass signal-box lever is thrown to SIDING B — the runaway handcar now rests locked on the eastern\
         \ spur, its salvage crate already claimed.\"))\nelse\n  pbSEPlay(\"Strength push\", 90, 95)\n  pfm_shake(1, 6, 8)\n  pbMessage(_INTL(\"CLANK-CLANG! You haul\
         \ the iron signal-box lever! Out on the gantry, the points snap over and an unmanned brass handcar rolls cleanly onto North Siding B!\"))\n  pbMessage(_INTL(\"\
-        Wedged beneath the handcar's canvas tarp is a forgotten Meridian engineering satchel!\"))\n  pbSEPlay(\"Mining reveal\", 90, 100)\n  pbReceiveItem(:NUGGET,\
+        Wedged beneath the handcar's canvas tarp is a forgotten Directorate engineering satchel!\"))\n  pbSEPlay(\"Mining reveal\", 90, 100)\n  pbReceiveItem(:NUGGET,\
         \ 1)\n  pbReceiveItem(:CELLBATTERY, 1)\n  $game_switches[577] = true\n  $game_map.need_refresh = true\nend"}
   - cond: {switch: 577}
     graphic: {tile: 23911}
@@ -319,7 +319,7 @@ events:
     - {script: "if $game_switches[577]\n  pbMessage(_INTL(\"The brass signal-box lever is thrown to SIDING B — the runaway handcar now rests locked on the eastern\
         \ spur, its salvage crate already claimed.\"))\nelse\n  pbSEPlay(\"Strength push\", 90, 95)\n  pfm_shake(1, 6, 8)\n  pbMessage(_INTL(\"CLANK-CLANG! You haul\
         \ the iron signal-box lever! Out on the gantry, the points snap over and an unmanned brass handcar rolls cleanly onto North Siding B!\"))\n  pbMessage(_INTL(\"\
-        Wedged beneath the handcar's canvas tarp is a forgotten Meridian engineering satchel!\"))\n  pbSEPlay(\"Mining reveal\", 90, 100)\n  pbReceiveItem(:NUGGET,\
+        Wedged beneath the handcar's canvas tarp is a forgotten Directorate engineering satchel!\"))\n  pbSEPlay(\"Mining reveal\", 90, 100)\n  pbReceiveItem(:NUGGET,\
         \ 1)\n  pbReceiveItem(:CELLBATTERY, 1)\n  $game_switches[577] = true\n  $game_map.need_refresh = true\nend"}
   fixed: true
 - type: event
@@ -406,7 +406,7 @@ events:
   dir: up
   sprite: trainer_BIRDKEEPER
   trainer: [BIRDKEEPER, Corbin]
-  intro: 'Bird Keeper Corbin: My flock loves nesting up on Meridian''s iron signal gantries — let''s see how you handle the high line!'
+  intro: 'Bird Keeper Corbin: My flock loves nesting up on the Directorate''s iron signal gantries — let''s see how you handle the high line!'
   after: 'Bird Keeper Corbin: They roost on the gantries. They''ll be up there a while now.'
   rules: ['setBattleRule("field", :MOUNTAIN)']
   fixed: true

@@ -68,7 +68,7 @@ module Prismfall
       ZENITH: {
         title: "Stance II — Open Mats in a Gilded City (Zenith)",
         pre_ch13: [
-          "Meridian sponsors offered Kaito a marble tower in Lumen and a glass mezzanine in Skyreach. He turned both down on the same afternoon.",
+          "Directorate sponsors offered Kaito a marble tower in Lumen and a glass mezzanine in Skyreach. He turned both down on the same afternoon.",
           "Instead, he rented modest floors right beside the Pokémon Centers so any kid off the rail line could drill EVs and footwork without signing a corporate contract.",
           "A trainer who borrows their strength from a patron, he told us, forgets whose voice to listen to when the bell rings."
         ],

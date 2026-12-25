@@ -5689,7 +5689,7 @@
   },
   {
    "id": 198,
-   "name": "Meridian Spire - Executive Gallery",
+   "name": "Lumen Spire - Executive Gallery",
    "act": 1,
    "kingdom": "Zenith",
    "kind": "interior",
@@ -5759,7 +5759,7 @@
   },
   {
    "id": 199,
-   "name": "Meridian Spire - Dark Stone Core",
+   "name": "Lumen Spire - Dark Stone Core",
    "act": 1,
    "kingdom": "Zenith",
    "kind": "interior",
@@ -20409,7 +20409,7 @@
   },
   {
    "id": 612,
-   "name": "The Meridian Mainline",
+   "name": "The Crownland Mainline",
    "act": 2,
    "kingdom": "Borderland (Zenith/Elowen)",
    "kind": "route",
@@ -23902,7 +23902,7 @@
   },
   {
    "id": 699,
-   "name": "Meridian Black Site",
+   "name": "Directorate Black Site",
    "act": 3,
    "kingdom": "Nadir",
    "kind": "dungeon",
@@ -31666,7 +31666,7 @@
   },
   {
    "id": 951,
-   "name": "Meridian Spire - Service Lifts",
+   "name": "Lumen Spire - Service Lifts",
    "kind": "interior",
    "parent": 185
   },
@@ -32169,7 +32169,7 @@
   },
   {
    "id": 983,
-   "name": "Meridian Spire - Voss's Office",
+   "name": "Lumen Spire - Director's Office",
    "act": 3,
    "kingdom": "Zenith",
    "kind": "interior",

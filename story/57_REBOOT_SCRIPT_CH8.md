@@ -108,7 +108,7 @@
 (Reid vanishes west into the mist; Ilana smirks and retreats east.)
 (Tessa walks down from [8, 10] staring dead at you—she saw the whole handoff.)
 [portrait: TESSA, angry]
-[name: Tessa] "Just Directorate scouts," huh? Don't lie to my face, \PN. I saw Reid's red scarf from the treeline.
+[name: Tessa] "Just Directorate scouts," huh? Don't lie to my face, \PN. I saw Reid's orange jacket from the treeline.
 [portrait: TESSA, sad]
 [name: Tessa] You saved the Fist Plate—I'll grant you that. And you let the thief slip away because he's your friend.
 [portrait: TESSA, serious]

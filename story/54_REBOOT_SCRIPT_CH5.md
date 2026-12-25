@@ -15,7 +15,7 @@
 SE: Cries/WEAVILE
 [portrait: ROMAN, smug]
 [name: Roman] Took you long enough. Even the sand-crabs crossed the Brass Road faster than you.
-[name: Roman] Your red-scarf friend beat you to this ridge by twelve hours, by the way.
+[name: Roman] Your orange-jacket friend beat you to this ridge by twelve hours, by the way.
 [portrait: ROMAN, deadpan]
 [name: Roman] Marched into my six-on-six swinging like Lumen never happened. Didn't even take two of mine.
 [name: Roman] Didn't heal, didn't speak—just bolted south toward the canyon road with smoke in his eyes.

@@ -273,7 +273,7 @@ def build_983():
     ]
     Lr = _apply_depthkit_and_verify(Lr, 59, 983, "Meridian Spire - Voss's Office", must_walk, [tuple(e['at']) for e in E])
     head = {
-        'id': 983, 'name': "Meridian Spire - Voss's Office", 'parent': 185, 'bgm': 'Theme - Meridian',
+        'id': 983, 'name': "Lumen Spire - Director's Office", 'parent': 185, 'bgm': 'Theme - Meridian',
         'map_audio': {'bgm': 'Theme - Meridian', 'bgm_volume': 70, 'bgs': 'Rain', 'bgs_volume': 45, 'rain': False},
         'tone': [-34, -30, 6, 20],
         'fog': {'name': 'prismfall_glass', 'opacity': 24, 'blend': 1, 'zoom': 200, 'sx': 1, 'sy': 0},

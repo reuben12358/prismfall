@@ -893,7 +893,7 @@ def build_951():
         if m.cls[gy, gx] == '.':
             m.L[0, gy, gx] = P1('lm_grate')
 
-    write(m, 951, 'Meridian Spire - Service Lifts', 185, '951_meridian_service_lifts.yaml', bgm='Cave', field='NEON_GRID',
+    write(m, 951, 'Lumen Spire - Service Lifts', 185, '951_meridian_service_lifts.yaml', bgm='Cave', field='NEON_GRID',
           metadata={'MapPosition': [0, 16, 16], 'SnapEdges': True},
           tone=[-14, -18, 8, 30],
           fog={'name': 'prismfall_cave', 'opacity': 32, 'blend': 1, 'zoom': 100, 'sx': 1, 'sy': 0})

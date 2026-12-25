@@ -71,8 +71,8 @@ module PrismfallMaps
     195 => [4, 2, 0, 0],   # Lumen City - Spire District
     196 => [8, 6, 4, 0],   # Lumen City - Skyport Terrace
     197 => [6, 2, -4, 6],   # Zenith Council Hall - Council Chamber
-    198 => [2, 0, -6, 10],   # Meridian Spire - Executive Gallery
-    199 => [-18, -20, 10, 34],   # Meridian Spire - Dark Stone Core
+    198 => [2, 0, -6, 10],   # Lumen Spire - Executive Gallery
+    199 => [-18, -20, 10, 34],   # Lumen Spire - Dark Stone Core
     200 => [14, 6, -4, 4],   # Duneholt - Terrace Bazaar
     201 => [12, 6, -8, 0],   # Duneholt Pokémon Center
     202 => [10, 4, -6, 2],   # Duneholt Mart
@@ -328,7 +328,7 @@ module PrismfallMaps
     608 => [-36, -44, 14, 52],   # The Lowlight (Shattered)
     610 => [16, 6, -10, 4],   # Copperdune
     611 => [10, 4, -6, 2],   # Copperdune Pokémon Center
-    612 => [6, 4, -2, 4],   # The Meridian Mainline
+    612 => [6, 4, -2, 4],   # The Crownland Mainline
     613 => [24, 18, 4, 2],   # Sunbleach Flats
     620 => [18, 2, -12, 8],   # The Marrow Road
     621 => [16, 4, -12, 6],   # The Leach Canyons
@@ -373,7 +373,7 @@ module PrismfallMaps
     692 => [-10, -8, -6, 14],   # The Tailings
     693 => [8, 4, 2, 0],   # The Briarway
     698 => [-4, 4, 8, 6],   # Hollow Sanctuary
-    699 => [-14, -10, 6, 16],   # Meridian Black Site
+    699 => [-14, -10, 6, 16],   # Directorate Black Site
     700 => [2, 2, 4, 0],   # The Hart's Run
     701 => [-8, -2, 14, 4],   # The Hoarwood
     703 => [-2, 6, 4, 4],   # Gossamer Heartwood
@@ -490,7 +490,7 @@ module PrismfallMaps
     929 => [16, 8, 0, 10],   # The Observers' Mesa
     930 => [14, 8, 0, 6],   # The Bone-Carters' Camp
     931 => [10, 2, -10, 4],   # The Caravan Well
-    951 => [-14, -18, 8, 30],   # Meridian Spire - Service Lifts
+    951 => [-14, -18, 8, 30],   # Lumen Spire - Service Lifts
     952 => [-12, -16, 16, 28],   # Lumen Spire - Plate Vault
     953 => [-4, -2, 10, 14],   # Lucent Athenaeum - The Glass Court
     954 => [-96, -84, -40, 70],   # Lucent Athenaeum - Court Undercroft
@@ -501,7 +501,7 @@ module PrismfallMaps
     961 => [-22, -26, 26, 48],   # Glassed Orchard - Ruin
     962 => [14, -18, -10, 32],   # Aurelia - Gilded Chain Foundry
     963 => [10, -24, 18, 36],   # Crownhaven - Ruined Crown
-    983 => [-34, -30, 6, 20],   # Meridian Spire - Voss's Office
+    983 => [-34, -30, 6, 20],   # Lumen Spire - Director's Office
     990 => [4, 2, 6, 0],   # Prismfall Test Arena
   }
 
@@ -515,7 +515,7 @@ module PrismfallMaps
     147 => ["prismfall_seamist", 0, 24, 0, 100, 2, 0],   # Saltmere - Old Town
     160 => ["prismfall_seamist", 0, 40, 0, 100, 1, 0],   # Ebbmouth
     167 => ["prismfall_seamist", 0, 40, 0, 100, 1, 0],   # Ebbmouth - Mill Quay
-    199 => ["prismfall_cave", 0, 28, 1, 100, 1, 0],   # Meridian Spire - Dark Stone Core
+    199 => ["prismfall_cave", 0, 28, 1, 100, 1, 0],   # Lumen Spire - Dark Stone Core
     208 => ["prismfall_cave", 0, 24, 1, 100, 1, 0],   # Necropolis of the Electors
     212 => ["prismfall_cave", 0, 20, 1, 100, 1, 0],   # Duneholt Gym - The Under-Dig
     240 => ["prismfall_cave", 0, 22, 1, 100, 1, 0],   # Cindervault - Forge Terraces
@@ -587,7 +587,7 @@ module PrismfallMaps
     688 => ["prismfall_glass", 0, 24, 1, 160, 1, 0],   # Echo Coliseum
     690 => ["prismfall_spores", 0, 24, 1, 200, 1, 0],   # Lanternroot
     698 => ["prismfall_spores", 0, 28, 1, 185, 1, 0],   # Hollow Sanctuary
-    699 => ["prismfall_cave", 0, 18, 1, 150, 0, 1],   # Meridian Black Site
+    699 => ["prismfall_cave", 0, 18, 1, 150, 0, 1],   # Directorate Black Site
     701 => ["prismfall_seamist", 0, 26, 1, 195, -1, 1],   # The Hoarwood
     703 => ["prismfall_spores", 0, 28, 1, 190, 1, 0],   # Gossamer Heartwood
     704 => ["prismfall_cave", 0, 22, 1, 155, -1, 1],   # Frostfang Pass
@@ -669,7 +669,7 @@ module PrismfallMaps
     922 => ["prismfall_seamist", 0, 20, 0, 200, 1, 0],   # Skaldfast - Rime Keep
     925 => ["prismfall_seamist", 0, 60, 0, 150, 2, 0],   # The Steamline
     926 => ["prismfall_seamist", 0, 30, 0, 200, 1, 0],   # The Glass Dunes
-    951 => ["prismfall_cave", 0, 32, 1, 100, 1, 0],   # Meridian Spire - Service Lifts
+    951 => ["prismfall_cave", 0, 32, 1, 100, 1, 0],   # Lumen Spire - Service Lifts
     952 => ["prismfall_glass", 0, 36, 1, 200, 1, 0],   # Lumen Spire - Plate Vault
     955 => ["prismfall_glass", 0, 40, 1, 200, 0, 0],   # The Mindscape - Lower Crownhaven
     956 => ["prismfall_glass", 0, 36, 1, 200, 0, 0],   # The Mindscape - The Chapel
@@ -677,7 +677,7 @@ module PrismfallMaps
     961 => ["prismfall_glass", 0, 68, 1, 200, 2, 1],   # Glassed Orchard - Ruin
     962 => ["prismfall_glass", 0, 44, 1, 200, 1, -1],   # Aurelia - Gilded Chain Foundry
     963 => ["prismfall_glass", 0, 56, 1, 200, 2, 1],   # Crownhaven - Ruined Crown
-    983 => ["prismfall_glass", 0, 24, 1, 200, 1, 0],   # Meridian Spire - Voss's Office
+    983 => ["prismfall_glass", 0, 24, 1, 200, 1, 0],   # Lumen Spire - Director's Office
   }
 
   def self.apply_map_fog

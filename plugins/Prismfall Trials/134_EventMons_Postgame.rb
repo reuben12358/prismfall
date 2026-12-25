@@ -68,11 +68,11 @@ end
 em.register(:PG_TYPENULL, {
   :species => :TYPENULL, :level => 82, :kind => :gift, :nickname => "Null", :happiness => 0,
   :obtain_text => "The Black Site cradle",
-  :where => "the Meridian Black Site, the cradle", :chapter => 22, :quest => :PG_TYPENULL,
+  :where => "the Directorate Black Site, the cradle", :chapter => 22, :quest => :PG_TYPENULL,
   :why => "The Ch10 promise (S180 TYPE_NULL_GIFT), kept at last: it remembers the PC's badge case"
 })
 legend.call(:PG_GENESECT, :GENESECT, 88, :FACTORY, "the Black Site archive, the prototype bay", :PG_TYPENULL,
-            :boss => { :intro => "Meridian's first draft powers up. Nobody ever told it the project was cancelled." })
+            :boss => { :intro => "The Directorate's first draft powers up. Nobody ever told it the project was cancelled." })
 
 #--- T1-7 The Pit-Dojo Scrolls -------------------------------------------------------------------
 em.register(:PG_KUBFU, {

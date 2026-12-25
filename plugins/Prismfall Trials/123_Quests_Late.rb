@@ -201,9 +201,9 @@ tr.quest(:EL_TWILIGHT_CLOISTER, {
             ]]
           ] },
           # Chapel 2: The Thornguard
-          [:THORNGUARD_SQ, :angry, "Well, look who wandered out of Crownhaven's mess. Still carrying that cracked key for Meridian, outsider? Say something!"],
+          [:THORNGUARD_SQ, :angry, "Well, look who wandered out of Crownhaven's mess. Still carrying that cracked key for the Directorate, outsider? Say something!"],
           { :choice => "Second Chapel — the Thornguard blocks half the flagstone path.", :cancel => 1, :options => [
-            ["\"I don't work for Meridian.\"", [
+            ["\"I don't work for the Directorate.\"", [
               { :se => "Anim/HealBell" },
               [:ABBESS, :neutral, "Pride answers faster than breath. The cloister bell calls you back to the first stone."],
               { :end => true }

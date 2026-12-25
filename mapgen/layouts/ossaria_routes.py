@@ -897,7 +897,7 @@ def build_612():
         '  pbSEPlay("Strength push", 90, 95)\n'
         '  pfm_shake(1, 6, 8)\n'
         '  pbMessage(_INTL("CLANK-CLANG! You haul the iron signal-box lever! Out on the gantry, the points snap over and an unmanned brass handcar rolls cleanly onto North Siding B!"))\n'
-        '  pbMessage(_INTL("Wedged beneath the handcar\'s canvas tarp is a forgotten Meridian engineering satchel!"))\n'
+        '  pbMessage(_INTL("Wedged beneath the handcar\'s canvas tarp is a forgotten Directorate engineering satchel!"))\n'
         '  pbSEPlay("Mining reveal", 90, 100)\n'
         '  pbReceiveItem(:NUGGET, 1)\n'
         '  pbReceiveItem(:CELLBATTERY, 1)\n'
@@ -1009,7 +1009,7 @@ def build_612():
         ),
         _trainer_out(
             (84, 39), 'BIRDKEEPER', 'Corbin', 'up',
-            "Bird Keeper Corbin: My flock loves nesting up on Meridian's iron signal gantries — let's see how you handle the high line!",
+            "Bird Keeper Corbin: My flock loves nesting up on the Directorate's iron signal gantries — let's see how you handle the high line!",
             "Bird Keeper Corbin: They roost on the gantries. They'll be up there a while now.",
             sight=4, field='MOUNTAIN',
         ),
@@ -1110,13 +1110,13 @@ def build_612():
 
     head = {
         'id': 612,
-        'name': 'The Meridian Mainline',
+        'name': 'The Crownland Mainline',
         'bgm': 'Route 3',
         'field': 'MOUNTAIN',
         'map_audio': {'bgm': 'Route - Borderlands', 'bgs': 'Machinery - Zenith', 'bgs_volume': 45, 'rain': False},
         'tone': [6, 4, -2, 4],
         'metadata': {
-            'Name': 'The Meridian Mainline',
+            'Name': 'The Crownland Mainline',
             'Outdoor': True,
             'ShowArea': True,
             'Bicycle': True,
@@ -1269,7 +1269,7 @@ def build_600():
 
     sign_bases.append(_place_signpost(
         r, E, 'Brass Dunes Road Sign', 10, 33,
-        "THE BRASS DUNES — ← The Meridian Mainline · ↑ The Highwold (Elowen) · → Copperdune & The Rib Road (Ossaria). The railway ends here. Ask the sand why."
+        "THE BRASS DUNES — ← The Crownland Mainline · ↑ The Highwold (Elowen) · → Copperdune & The Rib Road (Ossaria). The railway ends here. Ask the sand why."
     ))
     sign_bases.append(_place_signpost(
         r, E, 'Copperdune Approach Sign', 120, 33,
@@ -1281,7 +1281,7 @@ def build_600():
         _npc('Rail Ganger', (63, 34), 'trainer_FOREMAN', [
             "Rail Ganger: They laid it to Duneholt. Three times.",
             "Rail Ganger: The sand moved the dunes over it three times.",
-            "Rail Ganger: Meridian says they'll lay it a fourth. The sand says nothing. The sand doesn't have to.",
+            "Rail Ganger: The Directorate says they'll lay it a fourth. The sand says nothing. The sand doesn't have to.",
         ], d='right'),
         _npc('Oasis Drover', (48, 57), 'NPC 25', [
             "Oasis Drover: Rest your team's feet at the desert spring before pushing into Copperdune — the eastern sand gets twice as hot after noon!",

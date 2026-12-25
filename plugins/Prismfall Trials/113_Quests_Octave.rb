@@ -227,12 +227,12 @@ tr.quest(:ZE_OCTAVE_OFF_BEAT, {
               :duel => "The block stayed lit. Cadence wants to play it out properly." },
   :reward => { :money => 800, :items => [[:CELLBATTERY, 2]] },
   :outcomes => { :unknown => { :effects => "RES+1" }, :fault => { :money => 800, :effects => "MERIDIAN+1" } },
-  :touches => "The Octave: Cadence (3 of 8 in gym order); Meridian standing if you file it as a Lattice fault",
+  :touches => "The Octave: Cadence (3 of 8 in gym order); Directorate standing if you file it as a Lattice fault",
   :scenes => {
     :offer => [
       { :map => "The Lowlight steps after dark. A woman in a cut-down Choir robe drums on a stack of paint tins, fast, in fours. A Jolteon bristles beside her in time. Every fourth beat, the streetlamps on the block flicker." },
-      [:CADENCE, :deadpan, "If you're from Meridian, I've got a permit. If you're not, I haven't got a permit."],
-      [:CADENCE, :neutral, "Cadence. Octave. Yes, that Octave. The Choir pays in hymns. Meridian pays in money. I tune their Lattice junctions on nights. Guess which one buys noodles."],
+      [:CADENCE, :deadpan, "If you're from the Directorate, I've got a permit. If you're not, I haven't got a permit."],
+      [:CADENCE, :neutral, "Cadence. Octave. Yes, that Octave. The Choir pays in hymns. The Directorate pays in money. I tune their Lattice junctions on nights. Guess which one buys noodles."],
       [:CADENCE, :sad, "Snare picks up my beat and the Lattice picks up Snare. One-two-three-four, blackout. They've posted a bounty on 'the source'. The source is me."],
       { :choice => "Help Cadence?", :options => [
           ["How do we fix it?", [

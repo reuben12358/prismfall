@@ -77,8 +77,8 @@ module PrismfallMaps
     195 => { :bgm => "Town - Zenith", :bgs => "Machinery - Zenith", :bgs_volume => 55, :rain => true },   # Lumen City - Spire District
     196 => { :bgm => "Town - Zenith", :bgs => "Wind - Isenmar", :bgs_volume => 45, :rain => true },   # Lumen City - Skyport Terrace
     197 => { :bgm => "Theme - Accord", :bgs => "" },   # Zenith Council Hall - Council Chamber
-    198 => { :bgm => "Theme - Meridian", :bgs => "" },   # Meridian Spire - Executive Gallery
-    199 => { :bgm => "Theme - Meridian", :bgs => "Machinery - Zenith", :bgs_volume => 60 },   # Meridian Spire - Dark Stone Core
+    198 => { :bgm => "Theme - Meridian", :bgs => "" },   # Lumen Spire - Executive Gallery
+    199 => { :bgm => "Theme - Meridian", :bgs => "Machinery - Zenith", :bgs_volume => 60 },   # Lumen Spire - Dark Stone Core
     200 => { :bgm => "Route - Ossaria", :bgs => "Wind - Isenmar", :bgs_volume => 35 },   # Duneholt - Terrace Bazaar
     201 => { :bgs => "" },   # Duneholt Pokémon Center
     202 => { :bgs => "" },   # Duneholt Mart
@@ -372,7 +372,7 @@ module PrismfallMaps
     609 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Rib Road Dune Grotto
     610 => { :bgm => "Town - Ossaria", :bgs => "Wind - Isenmar", :bgs_volume => 35 },   # Copperdune
     611 => { :bgs => "" },   # Copperdune Pokémon Center
-    612 => { :bgm => "Route - Borderlands", :bgs => "Machinery - Zenith", :bgs_volume => 45 },   # The Meridian Mainline
+    612 => { :bgm => "Route - Borderlands", :bgs => "Machinery - Zenith", :bgs_volume => 45 },   # The Crownland Mainline
     613 => { :bgm => "Route - Ossaria", :bgs => "Wind - Isenmar", :bgs_volume => 50 },   # Sunbleach Flats
     614 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Static Tunnels Rootway
     615 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Static Tunnels Grotto
@@ -459,7 +459,7 @@ module PrismfallMaps
     696 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Hoarwood Rootway
     697 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Gossamer Heartwood Rootway
     698 => { :bgm => "Town - Elowen", :bgs => "" },   # Hollow Sanctuary
-    699 => { :bgm => "Theme - Meridian", :bgs => "Machinery - Zenith", :bgs_volume => 80, :rain => true },   # Meridian Black Site
+    699 => { :bgm => "Theme - Meridian", :bgs => "Machinery - Zenith", :bgs_volume => 80, :rain => true },   # Directorate Black Site
     700 => { :bgm => "Route - Elowen", :bgs => "" },   # The Hart's Run
     701 => { :bgm => "Route - Isenmar", :bgs => "Wind - Isenmar", :bgs_volume => 80, :rain => true },   # The Hoarwood
     702 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Hart's Run Fernhole
@@ -664,7 +664,7 @@ module PrismfallMaps
     943 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Rootdeep - Chained Chamber
     944 => { :bgm => "Dungeon - Deep", :bgs => "" },   # Darkglass - Glyph Gallery
     945 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Gloamwood Verge - Mural Shrine
-    951 => { :bgm => "Route - Nadir", :bgs => "Machinery - Zenith", :bgs_volume => 65 },   # Meridian Spire - Service Lifts
+    951 => { :bgm => "Route - Nadir", :bgs => "Machinery - Zenith", :bgs_volume => 65 },   # Lumen Spire - Service Lifts
     952 => { :bgm => "Mood - Tension", :bgs => "Glassfall Bleed", :bgs_volume => 55 },   # Lumen Spire - Plate Vault
     953 => { :bgm => "Theme - Accord", :bgs => "" },   # Lucent Athenaeum - The Glass Court
     954 => { :bgm => "Mood - Tension", :bgs => "Glassfall Bleed", :bgs_volume => 50 },   # Lucent Athenaeum - Court Undercroft
@@ -683,7 +683,7 @@ module PrismfallMaps
     975 => { :bgm => "Route - Zenith", :bgs => "Wind - Isenmar", :bgs_volume => 50, :rain => true },   # Starfall Observatory
     976 => { :bgm => "Dungeon - Deep", :bgs => "Machinery - Zenith", :bgs_volume => 55 },   # The Unfiled Vault
     977 => { :bgs => "Wind - Isenmar", :bgs_volume => 40 },   # The Nineteenth Dais
-    983 => { :bgm => "Theme - Meridian", :bgm_volume => 70, :bgs => "Rain", :bgs_volume => 45 },   # Meridian Spire - Voss's Office
+    983 => { :bgm => "Theme - Meridian", :bgm_volume => 70, :bgs => "Rain", :bgs_volume => 45 },   # Lumen Spire - Director's Office
     990 => { :bgm => "Town - Crownhaven", :bgs => "" },   # Prismfall Test Arena
   }
   RAIN_BGS         = "Rain"

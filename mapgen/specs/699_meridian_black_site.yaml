@@ -1,5 +1,5 @@
 id: 699
-name: Meridian Black Site
+name: Directorate Black Site
 parent: 680
 bgm: Cave
 map_audio:
@@ -39,7 +39,7 @@ walk_from:
 - - 11
   - 13
 gates:
-- name: Meridian Black Site 3-Bus Security Lock
+- name: Directorate Black Site 3-Bus Security Lock
   from:
   - - 29
     - 49
@@ -880,7 +880,7 @@ events:
     - {script: "if $game_switches[160] && $game_switches[270]\n  pbMessage(_INTL(\"\\\\pf[CALLA,neutral]Calla: I know the Black Site's codes. I wrote half of them\
         \ before I realised what Quent was keeping behind the north bulkhead.\"))\n  pbMessage(_INTL(\"\\\\pf[CALLA,neutral]Calla: Balance Bus B and Bus C while isolating\
         \ Bus A to clear the Mainframe Override for Type: Null's cradle. Or route Bus A + Bus C from West Cryo to open the NW Prototype Bay.\"))\nelse\n  pbMessage(_INTL(\"\
-        \\\\pf[CALLA,neutral]Calla: Keep your voice down. You're inside Meridian's off-ledger facility beneath the Rootdeep.\"))\n  pbMessage(_INTL(\"\\\\pf[CALLA,neutral]Calla:\
+        \\\\pf[CALLA,neutral]Calla: Keep your voice down. You're inside the Directorate's off-ledger facility beneath the Rootdeep.\"))\n  pbMessage(_INTL(\"\\\\pf[CALLA,neutral]Calla:\
         \ Quent wired the catwalks on a two-bus conservation lock — only TWO bridges stay powered at once. Start with Terminal T1 ahead on the left.\"))\nend"}
 - type: event
   name: Cradle
@@ -892,7 +892,7 @@ events:
     commands:
     - {script: "if $game_switches[837]\n  pbMessage(_INTL(\"TYPE: NULL CONTAINMENT CRADLE — Empty harness clasps hang warm and quiet. Engraved inside the steel rim:\
         \ 'PROJECT CHIMERA — RKS COMPATIBLE.'\"))\nelse\n  pbMessage(_INTL(\"Inside the humming cryo-cradle stands TYPE: NULL, its bronze mask tilting carefully toward\
-        \ the clink of your badge case...\"))\n  pbMessage(_INTL(\"A sealed Meridian Memory-Drive case clicks open beside the cradle console!\"))\n  pbReceiveItem(:UPGRADE)\n\
+        \ the clink of your badge case...\"))\n  pbMessage(_INTL(\"A sealed Directorate Memory-Drive case clicks open beside the cradle console!\"))\n  pbReceiveItem(:UPGRADE)\n\
         \  pbReceiveItem(:SACHET)\n  pbReceiveItem(:MAXREVIVE)\n  $game_switches[837] = true\n  $game_switches[180] = true\nend"}
 - type: event
   name: Prototype bay

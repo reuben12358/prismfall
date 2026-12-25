@@ -159,7 +159,7 @@ module PrismfallMaps
   JUNO_TALK = {
     100 => [[:happy, "This is the most exciting thing to happen on this dock since the lighthouse cat got stuck in the lighthouse. Twice."],
             [:neutral, "Mum's stall is the one with the bramble jam. If she offers you a tart, say yes. If she offers you two, run."],
-            [:deadpan, "Meridian put that customs gate up in a week. Things that go up in a week come down in a week. That's a carpentry fact, not a political one."]],
+            [:deadpan, "The Directorate put that customs gate up in a week. Things that go up in a week come down in a week. That's a carpentry fact, not a political one."]],
     520 => [[:neutral, "Ferrymen's oaks. They plant one for every crossing that came home. ...There are fewer at this end. I try not to count."],
             [:happy, "Hawthorn in the hedges. In spring it smells like cake. In autumn it smells like a different, worse cake."],
             [:neutral, "Larches drop their needles every winter so they don't snap. I've told you that. I'm going to keep telling you. It's a good fact."]],

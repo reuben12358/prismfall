@@ -379,7 +379,7 @@ tr.quest(:ZE_FIZZBOLT, {
 
 tr.quest(:ZE_CUSTOMER_SUPPORT, {
   :trial => :ZENITH, :title => "Customer Support", :giver => "Helpdesk Rotom", :map => 185,
-  :where => "Meridian Spire lobby, Lumen City", :rank => 1, :points => 3, :rec_level => 71, :chapter => 5,
+  :where => "Lumen Spire lobby, Lumen City", :rank => 1, :points => 3, :rec_level => 71, :chapter => 5,
   :unlock => "badges >= 12", :board => true, :tags => [:comedy, :bureaucracy, :event_mon],
   :summary => "Walk a form through the Spire's three lobby desks. The form is to cancel the form.",
   :steps => { :ask => "Get Form 0 (Cancellation of Form 0) stamped at Records, Approvals and Compliance.",

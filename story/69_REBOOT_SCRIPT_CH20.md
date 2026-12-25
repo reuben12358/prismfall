@@ -97,7 +97,7 @@ BATTLE: `Prismfall::Eighteen.battle` (swapped in place from `:ARCEUS_FINALE` by 
 --- ENDING CHOICE (Determines 3 Canon Endings; cards recorded by `059_RebootLedger.rb`!) ---
 > **The Open Sky (`:PF_RB_ENDING_OPEN_SKY`):** Return the Jewel freely to Arceus.
   - Prelude: You let the Bound Jewel go—warm seasonal light drifts down over Saltmere, Frostwick, and Gloaming.
-  - Epilogue (Ferrow's Landing): On the weathered porch, Tessa's brother clicks open his dusty 6-Ball case for the first time in years while Tessa blames the sea-wind for her eyes. Down on Ferrow's pier (`SE: Cries/LAPRAS`), Reid, Tessa, Mila, Roman, and Juno watch Lapras cross an unchained tide—Juno marvels at the open sea, Mila laughs about pinewood chimneys, Tessa teases the new Champion about buying lunch, Reid demands his rematch, and Roman fires back `"Get in line, scarf-boy. I called first crack at the title."`
+  - Epilogue (Ferrow's Landing): On the weathered porch, Tessa's brother clicks open his dusty 6-Ball case for the first time in years while Tessa blames the sea-wind for her eyes. Down on Ferrow's pier (`SE: Cries/LAPRAS`), Reid, Tessa, Mila, Roman, and Juno watch Lapras cross an unchained tide—Juno marvels at the open sea, Mila laughs about pinewood chimneys, Tessa teases the new Champion about buying lunch, Reid demands his rematch, and Roman fires back `"Get in line, orange jacket. I called first crack at the title."`
 
 > **The Quiet Vigil (`:PF_RB_ENDING_QUIET_VIGIL`):** Stand guard beside Harlan & Zygarde.
   - Prelude: You step beside Harlan and Zygarde on Crownhaven's high terrace (`"Heavy coat to share, Champion. Glad I don't have to watch the horizon alone anymore."`).

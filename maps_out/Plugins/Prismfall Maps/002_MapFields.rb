@@ -72,8 +72,8 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[195] = :NEON_GRID   # Lumen City - Spire District
   FieldEffects::MAP_FIELDS[196] = :STORMFRONT   # Lumen City - Skyport Terrace
   FieldEffects::MAP_FIELDS[197] = :NONE   # Zenith Council Hall - Council Chamber
-  FieldEffects::MAP_FIELDS[198] = :NEON_GRID   # Meridian Spire - Executive Gallery
-  FieldEffects::MAP_FIELDS[199] = :FACTORY   # Meridian Spire - Dark Stone Core
+  FieldEffects::MAP_FIELDS[198] = :NEON_GRID   # Lumen Spire - Executive Gallery
+  FieldEffects::MAP_FIELDS[199] = :FACTORY   # Lumen Spire - Dark Stone Core
   FieldEffects::MAP_FIELDS[200] = :DESERT   # Duneholt - Terrace Bazaar
   FieldEffects::MAP_FIELDS[201] = :NONE   # Duneholt Pokémon Center
   FieldEffects::MAP_FIELDS[202] = :NONE   # Duneholt Mart
@@ -363,7 +363,7 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[609] = :DESERT   # Rib Road Dune Grotto
   FieldEffects::MAP_FIELDS[610] = :DESERT   # Copperdune
   FieldEffects::MAP_FIELDS[611] = :NONE   # Copperdune Pokémon Center
-  FieldEffects::MAP_FIELDS[612] = :MOUNTAIN   # The Meridian Mainline
+  FieldEffects::MAP_FIELDS[612] = :MOUNTAIN   # The Crownland Mainline
   FieldEffects::MAP_FIELDS[613] = :DESERT   # Sunbleach Flats
   FieldEffects::MAP_FIELDS[614] = :CAVE   # Static Tunnels Rootway
   FieldEffects::MAP_FIELDS[615] = :CAVE   # Static Tunnels Grotto
@@ -450,7 +450,7 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[696] = :CAVE   # Hoarwood Rootway
   FieldEffects::MAP_FIELDS[697] = :CAVE   # Gossamer Heartwood Rootway
   FieldEffects::MAP_FIELDS[698] = :SILKWOOD   # Hollow Sanctuary
-  FieldEffects::MAP_FIELDS[699] = :GLITCH   # Meridian Black Site
+  FieldEffects::MAP_FIELDS[699] = :GLITCH   # Directorate Black Site
   FieldEffects::MAP_FIELDS[700] = :MEADOW   # The Hart's Run
   FieldEffects::MAP_FIELDS[701] = :SNOWY_MOUNTAIN   # The Hoarwood
   FieldEffects::MAP_FIELDS[702] = :CAVE   # Hart's Run Fernhole
@@ -652,7 +652,7 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[942] = :CRYSTAL_CAVERN   # Wormwood - Crystal Hollow
   FieldEffects::MAP_FIELDS[943] = :CAVE   # Rootdeep - Chained Chamber
   FieldEffects::MAP_FIELDS[944] = :CAVE   # Darkglass - Glyph Gallery
-  FieldEffects::MAP_FIELDS[951] = :NEON_GRID   # Meridian Spire - Service Lifts
+  FieldEffects::MAP_FIELDS[951] = :NEON_GRID   # Lumen Spire - Service Lifts
   FieldEffects::MAP_FIELDS[952] = :NEON_GRID   # Lumen Spire - Plate Vault
   FieldEffects::MAP_FIELDS[953] = :MINDSCAPE   # Lucent Athenaeum - The Glass Court
   FieldEffects::MAP_FIELDS[954] = :MINDSCAPE   # Lucent Athenaeum - Court Undercroft

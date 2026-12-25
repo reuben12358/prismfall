@@ -188,7 +188,7 @@ tr.quest(:PG_LAKES, {
 
 #--- T1-6 ------------------------------------------------------------------------------------------
 tr.quest(:PG_TYPENULL, {
-  :trial => :POSTGAME, :title => "Project NULL, Unmasked", :giver => "the sealed cradle", :map => 699, :where => "the Meridian Black Site",
+  :trial => :POSTGAME, :title => "Project NULL, Unmasked", :giver => "the sealed cradle", :map => 699, :where => "the Directorate Black Site",
   :points => 4, :rec_level => 92, :chapter => 22, :unlock => pg_open, :tags => [:legend, :gift, :boss],
   :summary => "The Black Site's cradle is still sealed, and still powered. Something in it has been waiting for somebody to come back.",
   :steps => { :ask => "Go to the Black Site door.", :raid => "Through the automated security to the cradle.",

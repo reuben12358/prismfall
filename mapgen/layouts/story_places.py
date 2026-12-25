@@ -94,7 +94,7 @@ def build_983():
                                      '"AF 281. First Lattice line, Ferrow\'s Landing. — V."']),
           look('Glass wall', 12, 2, ["The whole of Lumen is under the glass, lit up. Eleven million lights."]),
           look('Bookshelves', 4, 4, ["Annual reports, bound in blue. Meridian Concord, AF 271 to AF 300."])]
-    head = {'id': 983, 'name': "Meridian Spire - Voss's Office", 'parent': 185, 'bgm': 'Theme - Meridian',
+    head = {'id': 983, 'name': "Lumen Spire - Director's Office", 'parent': 185, 'bgm': 'Theme - Meridian',
             'map_audio': {'bgm': 'Theme - Meridian', 'bgm_volume': 70, 'bgs': 'Rain', 'bgs_volume': 45, 'rain': False},
             'tone': [-34, -30, 6, 20], 'fog': {'name': 'prismfall_glass', 'opacity': 24, 'blend': 1, 'zoom': 200, 'sx': 1, 'sy': 0},
             'metadata': {'Name': "Meridian Spire", 'MapPosition': LUMEN_POS, 'BattleBack': 'indoor1'},

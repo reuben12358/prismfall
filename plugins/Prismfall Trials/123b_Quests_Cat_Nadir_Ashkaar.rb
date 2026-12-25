@@ -38,7 +38,7 @@ tr.quest(:NA_CLEAN_WATER, {
   :steps => { :ask => "Follow the filter carts from the char-pits to the sump-folk.",
               :choose => "You know who's skimming. Who gets to know?" },
   :reward => { :money => 3000 },
-  :touches => "Hollow vs Meridian standing",
+  :touches => "Hollow vs Directorate standing",
   :scenes => {
     :offer => [
       [:CHAR_BURNER, :neutral, "Ossarian bone-char cleans three sump canals a week, when the carts actually reach the sluice."],
@@ -51,7 +51,7 @@ tr.quest(:NA_CLEAN_WATER, {
       { :step => :choose },
       { :map => "Behind the rusted lock-wheel at Lock Four, an elderly sump woman packs bone-char into cracked clay water-jugs." },
       [:SUMP_GRAN, :angry, "Go on, shout for the brass coats. See if they care that Lock Four hasn't seen a clean cart since winter."],
-      [:SUMP_GRAN, :sad, "Meridian routed our water quota uphill to the Spire gardens. My grandkids drink what comes off the brick."],
+      [:SUMP_GRAN, :sad, "The Directorate routed our water quota uphill to the Spire gardens. My grandkids drink what comes off the brick."],
       { :choice => [:SUMP_GRAN, :neutral, "So. Who are you going to tell?"], :cancel => 3, :options => [
         ["Reset the sluice locks so the carts reach Lock Four legally. (Harmony+2)", [
           { :se => "GUI naming confirm" },
@@ -61,7 +61,7 @@ tr.quest(:NA_CLEAN_WATER, {
           [:CHAR_BURNER, :happy, "Didn't tell a soul, and the ledger still balances. Smartest fix this sump's seen all year. Here's your $3,000."],
           { :complete => true }
         ]],
-        ["Report the skimming to Meridian's bridge auditors. (Meridian+1)", [
+        ["Report the skimming to the Directorate's bridge auditors. (Directorate+1)", [
           { :effects => "MERIDIAN+1" },
           [:DIRECTORATE_CLERK, :neutral, "Skimming logged and reclaimed. Standard compliance stipend issued."],
           [:CHAR_BURNER, :neutral, "Auditors sealed the carts and fined the alley. Clean manifests, anyway. Take your pay."],
@@ -69,7 +69,7 @@ tr.quest(:NA_CLEAN_WATER, {
         ]],
         ["Pass the cart timings to Maren's people.", [
           { :effects => "HOLLOW+1" },
-          [:HOLLOW_RUNNER, :neutral, "We'll guard Lock Four's barrels by night. Meridian doesn't get to meter clean water."],
+          [:HOLLOW_RUNNER, :neutral, "We'll guard Lock Four's barrels by night. The Directorate doesn't get to meter clean water."],
           [:CHAR_BURNER, :neutral, "Funny. The skimming stopped overnight, and the outer alleys aren't sick anymore. Take your fee, no questions asked."],
           { :complete => true }
         ]],
@@ -215,12 +215,12 @@ tr.quest(:NA_LIFT_STRIKE, {
   :steps => { :ask => "Talk to both sides of the Midstair lift strike.",
               :choose => "Carry the union's demands up, or the Directorate's orders down." },
   :reward => { :money => 6000 },
-  :touches => "Meridian vs Hollow standing; Mandate state",
+  :touches => "Directorate vs Hollow standing; Mandate state",
   :scenes => {
     :offer => [
       [:UNION_STEWARD, :angry, "Three lifts snapped cables last month, and Zenith docked our hazard pay for 'maintenance delays'."],
       [:UNION_STEWARD, :angry, "Every cage between Zenith and Nadir stays braked until they bolt steel safety brakes on the shafts!"],
-      [:LIFT_OFFICER, :angry, "Step off the counterweight, kid. Meridian freight moves by sunrise, union or no union."],
+      [:LIFT_OFFICER, :angry, "Step off the counterweight, kid. Directorate freight moves by sunrise, union or no union."],
       [:UNION_STEWARD, :neutral, "Directorate's marching down Cage Four right now. Pick which side of the shaft you're standing on."],
       { :accept => true },
       { :run => :resolve }
@@ -231,7 +231,7 @@ tr.quest(:NA_LIFT_STRIKE, {
         ["Stand with the union and drive off the Directorate strikebreakers! (Battle)", [
           { :trainer => [:MERIDIAN_DIRECTORATE, "Grane", 59], :field => :FACTORY,
             :won => [
-              [:LIFT_OFFICER, :shocked, "Tch... stand down, squad. Tell Meridian Logistics to ship the brake assemblies by noon."],
+              [:LIFT_OFFICER, :shocked, "Tch... stand down, squad. Tell Directorate Logistics to ship the brake assemblies by noon."],
               { :effects => "HOLLOW+1" },
               [:UNION_STEWARD, :happy, "Heard that clang all the way from the Sump! Safety brakes go on first, THEN the lifts roll. The crews pooled $6,000 for you."],
               { :complete => true }
@@ -248,7 +248,7 @@ tr.quest(:NA_LIFT_STRIKE, {
           { :effects => "RES+2" },
           { :complete => true }
         ]],
-        ["Deliver the Directorate's emergency-reopen order down the shaft. (Meridian+1)", [
+        ["Deliver the Directorate's emergency-reopen order down the shaft. (Directorate+1)", [
           { :effects => "MERIDIAN+1" },
           [:LIFT_OFFICER, :neutral, "Orderly. The lifts roll at dawn."],
           [:UNION_STEWARD, :sad, "Figures. Take your courier fee and go."],

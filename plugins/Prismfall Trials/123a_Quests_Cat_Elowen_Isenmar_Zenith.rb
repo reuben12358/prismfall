@@ -17,7 +17,7 @@ tr::SPEAKERS.merge!({
   :LAMP_TENDER    => "Lowlight Lamp-Tender",
   :ARCADE_MGR     => "Lumen Arcade Manager",
   :ANCHOR_PILOT   => "Anchor-Smithy Pilot",
-  :EMBARGO_INSP   => "Meridian Inspector",
+  :EMBARGO_INSP   => "Directorate Inspector",
   :ODALYS_VENN    => "Registrar Odalys Venn",
   :ARCADE_CLERK   => "Arcade Clerk",
   :ARCADE_SHOPPER => "Shopper"
@@ -449,7 +449,7 @@ tr.quest(:ZE_ROTOM_RECALL, {
       [:ARCADE_MGR, :sad, "Five display appliances walked off the showroom before opening bell. A fan, a mower, a frost-fridge, a washer and an oven."],
       [:ARCADE_CLERK, :shocked, "Sir, the mower just shaved a smiley face into the Home Goods carpet. Please tell me that's abstract art."],
       [:ARCADE_SHOPPER, :panic, "Hey! My soda just winked at me!"],
-      [:ARCADE_MGR, :panic, "Meridian's warranty doesn't cover possessed kitchenware. Help me corner them before Corporate visits!"],
+      [:ARCADE_MGR, :panic, "Directorate warranty doesn't cover possessed kitchenware. Help me corner them before Corporate visits!"],
       { :accept => true },
       { :run => :resolve }
     ],
@@ -503,7 +503,7 @@ tr.quest(:ZE_COURIER, {
   :steps => { :ask => "Carry the key-ring up the Mast Glacier to the airship Wren's Folly.",
               :inspect => "The inspectors are boarding. Decide what to show them." },
   :reward => {},
-  :touches => "Meridian standing vs the smugglers",
+  :touches => "Directorate standing vs the smugglers",
   :scenes => {
     :offer => [
       [:ANCHOR_PILOT, :neutral, "Embargo inspectors hit the north mooring in ten minutes. Wren's Folly needs this key-ring up at Mast Glacier before they lock her keel."],
@@ -515,7 +515,7 @@ tr.quest(:ZE_COURIER, {
       { :step => :inspect },
       { :map => "Halfway up the frosted mooring ramp, the brass key-ring floats off your palm and blinks two silver eyes: a Klefki clutching the ignition keys." },
       { :script => proc { |_ctx| Pokemon.play_cry(:KLEFKI, 0) rescue nil } },
-      [:EMBARGO_INSP, :angry, "Hold it, traveller! Hand over that vessel's ignition keys under Meridian Harbour Code."],
+      [:EMBARGO_INSP, :angry, "Hold it, traveller! Hand over that vessel's ignition keys under Directorate Harbour Code."],
       { :choice => [:EMBARGO_INSP, :angry, "The keys. Now. The jingling ones you're pretending not to hear."], :cancel => 2, :options => [
         ["Pocket the Klefki: \"Never saw any keys, Officer.\" (+Klefki)", [
           { :se => "GUI naming confirm" },
@@ -527,8 +527,8 @@ tr.quest(:ZE_COURIER, {
           { :effects => "HOLLOW+1" },
           { :complete => true }
         ]],
-        ["Hand the key-ring to the inspector. (Meridian+1, $5000)", [
-          [:EMBARGO_INSP, :happy, "Sensible citizen. Meridian appreciates orderly airspace. Take $5,000 for your trouble."],
+        ["Hand the key-ring to the inspector. (Directorate+1, $5000)", [
+          [:EMBARGO_INSP, :happy, "Sensible citizen. The Directorate appreciates orderly airspace. Take $5,000 for your trouble."],
           { :money => 5000 },
           { :effects => "MERIDIAN+1" },
           [:ANCHOR_PILOT, :sad, "Well... Wren's Folly stays iced in for the winter. Fair's fair. You never promised to break an embargo."],
@@ -556,7 +556,7 @@ tr.quest(:ZE_LAUREATE, {
   :steps => { :ask => "Register for the Invention Bout at the Strade Works.",
               :bout => "Three rounds on the Factory field, each round a different handicap." },
   :reward => { :items => [[:ABILITYPATCH, 1]] },
-  :touches => "Magnus / Meridian politics (MAGNUS_KEPT_FAITH flavour)",
+  :touches => "Magnus / Directorate politics (MAGNUS_KEPT_FAITH flavour)",
   :scenes => {
     :offer => [
       [:ODALYS_VENN, :neutral, "The Zenith Exchange's Laureate Prize is our highest honour: three consecutive engineering bouts on the Factory floor."],
@@ -576,10 +576,10 @@ tr.quest(:ZE_LAUREATE, {
               { :trainer => [:SCIENTIST, "Emeric", 0], :field => :FACTORY,
                 :won => [
                   { :heal => true },
-                  [:ODALYS_VENN, :shocked, "Final Round — Meridian's champion entrant! Watch out — the surge is blowing the floor to Scrapyard!"],
+                  [:ODALYS_VENN, :shocked, "Final Round — the Directorate's champion entrant! Watch out — the surge is blowing the floor to Scrapyard!"],
                   { :trainer => [:MERIDIAN_DIRECTORATE, "Grane", 59], :field => :FACTORY,
                     :won => [
-                      [:ODALYS_VENN, :sad, "...I owe you an honest admission. Every year for twelve years, that bracket was quietly weighted for Meridian's corporate teams."],
+                      [:ODALYS_VENN, :sad, "...I owe you an honest admission. Every year for twelve years, that bracket was quietly weighted for the Directorate's corporate teams."],
                       [:ODALYS_VENN, :happy, "And you tore straight through it anyway. Take the Ability Patch — you're Zenith's true Laureate."],
                       { :if => "flag(:MAGNUS_KEPT_FAITH)", :then => [
                         [:ODALYS_VENN, :happy, "Even Chief Engineer Magnus sent a note down from the balcony: 'Good. Build it honest next time.'"]
@@ -587,7 +587,7 @@ tr.quest(:ZE_LAUREATE, {
                       { :complete => true }
                     ],
                     :lost => [
-                      [:ODALYS_VENN, :sad, "Meridian's final floor entrant took that round! Re-tune your squad and challenge the Bout again."]
+                      [:ODALYS_VENN, :sad, "The Directorate's final floor entrant took that round! Re-tune your squad and challenge the Bout again."]
                     ] }
                 ],
                 :lost => [
@@ -604,7 +604,7 @@ tr.quest(:ZE_LAUREATE, {
       ] }
     ],
     :after => [
-      [:ODALYS_VENN, :happy, "Your name is engraved right on the brass Laureate plaque — and Meridian hasn't touched the bracket rules since."]
+      [:ODALYS_VENN, :happy, "Your name is engraved right on the brass Laureate plaque — and the Directorate hasn't touched the bracket rules since."]
     ]
   }
 })
