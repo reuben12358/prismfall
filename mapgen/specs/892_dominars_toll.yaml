@@ -227,7 +227,7 @@ events:
   sight: 3
   dir: down
   sprite: trainer_ASHKAAR_SOLDIER_M
-  trainer: [ASHKAAR_SOLDIER, Garrok]
+  trainer: [ASHKAAR_SOLDIER, Garrok, 84]
   intro: 'Soldier Garrok: Nobody reaches the Dominar''s gatehouse without warming up their heels in the canyon!'
   after: 'Soldier Garrok: Whew! You hit harder than a basalt rockslide!'
   rules: ['setBattleRule("field", :MOUNTAIN)']
@@ -237,7 +237,7 @@ events:
   sight: 3
   dir: left
   sprite: trainer_ASHKAAR_SOLDIER_F
-  trainer: [ASHKAAR_SOLDIER, Senna]
+  trainer: [ASHKAAR_SOLDIER, Senna, 84]
   intro: 'Soldier Senna: Ashkaar''s tax starts at the canyon mouth — show me your battle stance!'
   after: 'Soldier Senna: Honest strength. Go on up the east stair!'
   rules: ['setBattleRule("field", :MOUNTAIN)']
@@ -247,7 +247,7 @@ events:
   sight: 3
   dir: left
   sprite: trainer_ASHKAAR_EMBER_RIDER
-  trainer: [ASHKAAR_EMBER_RIDER, Vharn]
+  trainer: [ASHKAAR_EMBER_RIDER, Vharn, 84]
   intro: 'Ember-Rider Vharn: My patrol guards the high cavalry spur! Think your team can weather dragon-fire at this altitude?'
   after: 'Ember-Rider Vharn: Not bad! The high wind suits you.'
   rules: ['setBattleRule("field", :MOUNTAIN)']
@@ -257,7 +257,7 @@ events:
   sight: 3
   dir: down
   sprite: trainer_ASHKAAR_EMBER_RIDER
-  trainer: [ASHKAAR_EMBER_RIDER, Ashild]
+  trainer: [ASHKAAR_EMBER_RIDER, Ashild, 84]
   intro: 'Ember-Rider Ashild: Cleared Orrin''s gate already? Let''s test whether it was luck or grit!'
   after: 'Ember-Rider Ashild: Definitely grit. Walk safe across the Leach!'
   rules: ['setBattleRule("field", :MOUNTAIN)']

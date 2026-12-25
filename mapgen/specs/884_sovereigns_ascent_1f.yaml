@@ -70,7 +70,7 @@ events:
   sight: 3
   dir: right
   sprite: trainer_COOLTRAINER_F
-  trainer: [COOLTRAINER_F, Isolde]
+  trainer: [COOLTRAINER_F, Isolde, 84]
   intro: 'Ace Trainer Isolde: Only the finest teams survive the lower river crossings of Sovereign''s Ascent! Show me your form!'
   after: 'Ace Trainer Isolde: Razor-sharp! Cross the west bridge with pride.'
   rules: ['setBattleRule("field", :CAVE)']

@@ -62,7 +62,7 @@ events:
         \ = cnt\npbMessage(_INTL(\"You kindle Shrine #2 (Splash Plate / Water).\\n\\\"{1}\\\"\", \"Two for the Tide that brings ships home — Isenmar's sea forgives\
         \ no anchor left loose.\"))\nif cnt >= 18\n  pbMessage(_INTL(\"All eighteen wayside shrines along the Pilgrim Pass are alight! Report to the Shrine-Keeper\
         \ in Pilgrim's Rest!\"))\nelse\n  pbMessage(_INTL(\"Wayside Shrines lit: {1} / 18.\", cnt))\nend\n    end\n  elsif ch == 2\n    setBattleRule(\"field\", :MOUNTAIN)\n\
-        \    if TrainerBattle.start(:ASHKAAR_SOLDIER_M, \"Soldier\", 1)\n      pbMessage(_INTL(\"Collector: Fair fight! Take the candle-tray with Ashkaar's respect!\"\
+        \    if TrainerBattle.start(:ASHKAAR_SOLDIER_M, \"Soldier\", 84)\n      pbMessage(_INTL(\"Collector: Fair fight! Take the candle-tray with Ashkaar's respect!\"\
         ))\n      $game_switches[681] = true\npbSEPlay(\"Anim/HealBell\", 80, 110)\ncnt = (0...18).count { |i| $game_switches[680 + i] }\n$game_variables[630] = cnt\n\
         pbMessage(_INTL(\"You kindle Shrine #2 (Splash Plate / Water).\\n\\\"{1}\\\"\", \"Two for the Tide that brings ships home — Isenmar's sea forgives no anchor\
         \ left loose.\"))\nif cnt >= 18\n  pbMessage(_INTL(\"All eighteen wayside shrines along the Pilgrim Pass are alight! Report to the Shrine-Keeper in Pilgrim's\
@@ -124,7 +124,7 @@ events:
         \ = cnt\npbMessage(_INTL(\"You kindle Shrine #5 (Icicle Plate / Ice).\\n\\\"{1}\\\"\", 'Five for the Rime on the northern fjord — even winter opens when the\
         \ song is right.'))\nif cnt >= 18\n  pbMessage(_INTL(\"All eighteen wayside shrines along the Pilgrim Pass are alight! Report to the Shrine-Keeper in Pilgrim's\
         \ Rest!\"))\nelse\n  pbMessage(_INTL(\"Wayside Shrines lit: {1} / 18.\", cnt))\nend\n    end\n  elsif ch == 2\n    setBattleRule(\"field\", :MOUNTAIN)\n \
-        \   if TrainerBattle.start(:ASHKAAR_SOLDIER_F, \"Soldier\", 1)\n      pbMessage(_INTL(\"Collector: Fair fight! Take the candle-tray with Ashkaar's respect!\"\
+        \   if TrainerBattle.start(:ASHKAAR_SOLDIER_F, \"Soldier\", 84)\n      pbMessage(_INTL(\"Collector: Fair fight! Take the candle-tray with Ashkaar's respect!\"\
         ))\n      $game_switches[684] = true\npbSEPlay(\"Anim/HealBell\", 80, 110)\ncnt = (0...18).count { |i| $game_switches[680 + i] }\n$game_variables[630] = cnt\n\
         pbMessage(_INTL(\"You kindle Shrine #5 (Icicle Plate / Ice).\\n\\\"{1}\\\"\", 'Five for the Rime on the northern fjord — even winter opens when the song is\
         \ right.'))\nif cnt >= 18\n  pbMessage(_INTL(\"All eighteen wayside shrines along the Pilgrim Pass are alight! Report to the Shrine-Keeper in Pilgrim's Rest!\"\
@@ -186,7 +186,7 @@ events:
         \ = cnt\npbMessage(_INTL(\"You kindle Shrine #8 (Earth Plate / Ground).\\n\\\"{1}\\\"\", \"Eight for the Dust beneath Ossaria's dunes — sand buries kings\
         \ and keeps their bones.\"))\nif cnt >= 18\n  pbMessage(_INTL(\"All eighteen wayside shrines along the Pilgrim Pass are alight! Report to the Shrine-Keeper\
         \ in Pilgrim's Rest!\"))\nelse\n  pbMessage(_INTL(\"Wayside Shrines lit: {1} / 18.\", cnt))\nend\n    end\n  elsif ch == 2\n    setBattleRule(\"field\", :MOUNTAIN)\n\
-        \    if TrainerBattle.start(:ASHKAAR_SOLDIER_M, \"Soldier\", 1)\n      pbMessage(_INTL(\"Collector: Fair fight! Take the candle-tray with Ashkaar's respect!\"\
+        \    if TrainerBattle.start(:ASHKAAR_SOLDIER_M, \"Soldier\", 84)\n      pbMessage(_INTL(\"Collector: Fair fight! Take the candle-tray with Ashkaar's respect!\"\
         ))\n      $game_switches[687] = true\npbSEPlay(\"Anim/HealBell\", 80, 110)\ncnt = (0...18).count { |i| $game_switches[680 + i] }\n$game_variables[630] = cnt\n\
         pbMessage(_INTL(\"You kindle Shrine #8 (Earth Plate / Ground).\\n\\\"{1}\\\"\", \"Eight for the Dust beneath Ossaria's dunes — sand buries kings and keeps\
         \ their bones.\"))\nif cnt >= 18\n  pbMessage(_INTL(\"All eighteen wayside shrines along the Pilgrim Pass are alight! Report to the Shrine-Keeper in Pilgrim's\
@@ -248,7 +248,7 @@ events:
         \ = cnt\npbMessage(_INTL(\"You kindle Shrine #11 (Insect Plate / Bug).\\n\\\"{1}\\\"\", \"Eleven for the Thread on Verdance's loom — small stitches hold the\
         \ widest canopy.\"))\nif cnt >= 18\n  pbMessage(_INTL(\"All eighteen wayside shrines along the Pilgrim Pass are alight! Report to the Shrine-Keeper in Pilgrim's\
         \ Rest!\"))\nelse\n  pbMessage(_INTL(\"Wayside Shrines lit: {1} / 18.\", cnt))\nend\n    end\n  elsif ch == 2\n    setBattleRule(\"field\", :MOUNTAIN)\n \
-        \   if TrainerBattle.start(:ASHKAAR_SOLDIER_F, \"Soldier\", 1)\n      pbMessage(_INTL(\"Collector: Fair fight! Take the candle-tray with Ashkaar's respect!\"\
+        \   if TrainerBattle.start(:ASHKAAR_SOLDIER_F, \"Soldier\", 84)\n      pbMessage(_INTL(\"Collector: Fair fight! Take the candle-tray with Ashkaar's respect!\"\
         ))\n      $game_switches[690] = true\npbSEPlay(\"Anim/HealBell\", 80, 110)\ncnt = (0...18).count { |i| $game_switches[680 + i] }\n$game_variables[630] = cnt\n\
         pbMessage(_INTL(\"You kindle Shrine #11 (Insect Plate / Bug).\\n\\\"{1}\\\"\", \"Eleven for the Thread on Verdance's loom — small stitches hold the widest\
         \ canopy.\"))\nif cnt >= 18\n  pbMessage(_INTL(\"All eighteen wayside shrines along the Pilgrim Pass are alight! Report to the Shrine-Keeper in Pilgrim's\
@@ -310,7 +310,7 @@ events:
         \ = cnt\npbMessage(_INTL(\"You kindle Shrine #14 (Draco Plate / Dragon).\\n\\\"{1}\\\"\", \"Fourteen for the Oath on Wyrmscar's flame — say true or say nothing\
         \ at all.\"))\nif cnt >= 18\n  pbMessage(_INTL(\"All eighteen wayside shrines along the Pilgrim Pass are alight! Report to the Shrine-Keeper in Pilgrim's\
         \ Rest!\"))\nelse\n  pbMessage(_INTL(\"Wayside Shrines lit: {1} / 18.\", cnt))\nend\n    end\n  elsif ch == 2\n    setBattleRule(\"field\", :MOUNTAIN)\n \
-        \   if TrainerBattle.start(:ASHKAAR_SOLDIER_M, \"Soldier\", 1)\n      pbMessage(_INTL(\"Collector: Fair fight! Take the candle-tray with Ashkaar's respect!\"\
+        \   if TrainerBattle.start(:ASHKAAR_SOLDIER_M, \"Soldier\", 84)\n      pbMessage(_INTL(\"Collector: Fair fight! Take the candle-tray with Ashkaar's respect!\"\
         ))\n      $game_switches[693] = true\npbSEPlay(\"Anim/HealBell\", 80, 110)\ncnt = (0...18).count { |i| $game_switches[680 + i] }\n$game_variables[630] = cnt\n\
         pbMessage(_INTL(\"You kindle Shrine #14 (Draco Plate / Dragon).\\n\\\"{1}\\\"\", \"Fourteen for the Oath on Wyrmscar's flame — say true or say nothing at\
         \ all.\"))\nif cnt >= 18\n  pbMessage(_INTL(\"All eighteen wayside shrines along the Pilgrim Pass are alight! Report to the Shrine-Keeper in Pilgrim's Rest!\"\
@@ -373,7 +373,7 @@ events:
         \ = cnt\npbMessage(_INTL(\"You kindle Shrine #17 (Pixie Plate / Fairy).\\n\\\"{1}\\\"\", \"Seventeen for the Bell in Gloaming's mist — old bargains remember\
         \ every word.\"))\nif cnt >= 18\n  pbMessage(_INTL(\"All eighteen wayside shrines along the Pilgrim Pass are alight! Report to the Shrine-Keeper in Pilgrim's\
         \ Rest!\"))\nelse\n  pbMessage(_INTL(\"Wayside Shrines lit: {1} / 18.\", cnt))\nend\n    end\n  elsif ch == 2\n    setBattleRule(\"field\", :MOUNTAIN)\n \
-        \   if TrainerBattle.start(:ASHKAAR_SOLDIER_F, \"Soldier\", 1)\n      pbMessage(_INTL(\"Collector: Fair fight! Take the candle-tray with Ashkaar's respect!\"\
+        \   if TrainerBattle.start(:ASHKAAR_SOLDIER_F, \"Soldier\", 84)\n      pbMessage(_INTL(\"Collector: Fair fight! Take the candle-tray with Ashkaar's respect!\"\
         ))\n      $game_switches[696] = true\npbSEPlay(\"Anim/HealBell\", 80, 110)\ncnt = (0...18).count { |i| $game_switches[680 + i] }\n$game_variables[630] = cnt\n\
         pbMessage(_INTL(\"You kindle Shrine #17 (Pixie Plate / Fairy).\\n\\\"{1}\\\"\", \"Seventeen for the Bell in Gloaming's mist — old bargains remember every\
         \ word.\"))\nif cnt >= 18\n  pbMessage(_INTL(\"All eighteen wayside shrines along the Pilgrim Pass are alight! Report to the Shrine-Keeper in Pilgrim's Rest!\"\
@@ -549,7 +549,7 @@ events:
   sight: 3
   dir: left
   sprite: trainer_ASHKAAR_EMBER_RIDER
-  trainer: [ASHKAAR_EMBER_RIDER, Kessa]
+  trainer: [ASHKAAR_EMBER_RIDER, Kessa, 84]
   intro: 'Ember-Rider Kessa: The mid-pass switchbacks belong to the mountain winds — let''s see if your team keeps its footing!'
   after: 'Ember-Rider Kessa: Steady as Crownstone! Climb on toward Pilgrim''s Rest.'
   rules: ['setBattleRule("field", :MOUNTAIN)']

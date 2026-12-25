@@ -468,6 +468,14 @@ TRAINERS = {
     # Ward had Hindmoor's (three Ditto at 77)
     (841, ('MERIDIAN_DIRECTORATE', 'Mallory')): {'trainer': ['MERIDIAN_DIRECTORATE', 'Mallory', 83]},
     (848, ('REFLECTION', '???')): {'trainer': ['REFLECTION', '???', 83]},
+    # Chapter 19 (cap 95): the road to Crownhaven used Chapter 18's road blocks (and the old war camps') at 88-90, beside
+    # trainers at 92-95. They have a Chapter 19 version (v84), three or four levels up
+    (892, ('ASHKAAR_SOLDIER', 'Garrok')): {'trainer': ['ASHKAAR_SOLDIER', 'Garrok', 84]},
+    (892, ('ASHKAAR_SOLDIER', 'Senna')): {'trainer': ['ASHKAAR_SOLDIER', 'Senna', 84]},
+    (892, ('ASHKAAR_EMBER_RIDER', 'Vharn')): {'trainer': ['ASHKAAR_EMBER_RIDER', 'Vharn', 84]},
+    (892, ('ASHKAAR_EMBER_RIDER', 'Ashild')): {'trainer': ['ASHKAAR_EMBER_RIDER', 'Ashild', 84]},
+    (880, ('ASHKAAR_EMBER_RIDER', 'Kessa')): {'trainer': ['ASHKAAR_EMBER_RIDER', 'Kessa', 84]},
+    (884, ('COOLTRAINER_F', 'Isolde')): {'trainer': ['COOLTRAINER_F', 'Isolde', 84]},
 }
 # The Deliverer's calf (Aurelia's Drowned Spires, after 16 badges) was handed over by a bare pbAddPokemon at Lv 65, the old
 # curve's number: the one gift in the game that did not take the event floor (the last Warden's cap - 3). Found walking
@@ -513,6 +521,9 @@ for _m, _n, _was, _to, _branch in (
 # (these two menus are written one entry to a line: the entry goes, its line stays empty)
 SUB[472]['Tamer Ingrid'].append(('_INTL("Open Gate (Casual / Skip)"),', ''))
 SUB[473]['Treasury Steward'].append(('_INTL("Lower Bridge (Casual / Skip)"),', ''))
+# The six toll-takers at the Pilgrim Pass shrines (Chapter 19, cap 95) fought with the Thornwar Marches' patrols (Lv 88).
+for _n in ('02', '05', '08', '11', '14', '17'):
+    SUB.setdefault(880, {}).setdefault('Wayside Shrine ' + _n, []).append((', "Soldier", 1)', ', "Soldier", 84)'))
 for _m, _evs in LEVELS.items():
     for _name, _pairs in _evs.items(): SUB.setdefault(_m, {}).setdefault(_name, []).extend(_pairs)
 
