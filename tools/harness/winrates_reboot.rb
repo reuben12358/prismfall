@@ -155,6 +155,11 @@ pov = lambda do |key, n, tt, nm, v, b, field, label|
 end
 pov.call("R7REID", 7, :RADICAL_DARO, "Radical Squad", 2, 7, :VOLCANIC, "Ch7 side story: Reid's five (Lv 49) and Daro's squad (Volcanic; scripted to go on either way)")
 pov.call("R11MILA", 8, :FIXER_VEX, "Vex", 4, 10, :STORMFRONT, "Ch11 side story: Mila's five (Lv 64) and Vex on the Spire roof (Stormfront; goes on either way)")
+# The three trainers Mila meets on the way up (found walking Chapter 11, 2026-12-26: they are the Spire's own, at Chapter 12's
+# levels, against her fixed five). Each from full health here; in the game they come one after another on her one bag.
+pov.call("R11NIM",   8, :SUPERNERD,     "Nim",   0, 10, :STORMFRONT, "Ch11 side story: Mila's five and Super Nerd Nim (Spire 1F)")
+pov.call("R11SKYE",  8, :BIRDKEEPER,    "Skye",  0, 10, :STORMFRONT, "Ch11 side story: Mila's five and Bird Keeper Skye (Spire 2F)")
+pov.call("R11GALEN", 8, :COOLTRAINER_M, "Galen", 0, 10, :STORMFRONT, "Ch11 side story: Mila's five and Cool Trainer Galen (Spire 2F)")
 
 # Acts IV-V (story_reboot_ch13-20.py, 2026-12-20): the boss and rival fights, each on the field its scene sets, with
 # the badges held when it comes (the chapter's gym comes after it). Two foes at once is a double, as in the game.
