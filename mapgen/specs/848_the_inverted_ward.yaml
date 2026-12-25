@@ -158,7 +158,7 @@ events:
   sprite: trainer_REFLECTION
   dir: left
   sight: 3
-  trainer: [REFLECTION, '???']
+  trainer: [REFLECTION, '???', 83]
   intro: '...'
   after: '...'
   field: INVERSE

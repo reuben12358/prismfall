@@ -464,6 +464,10 @@ TRAINERS = {
     # Lv 73-75). They have their own version there now, seven levels up (a third element sets the version).
     (425, ('MERIDIAN_DIRECTORATE', 'Tull')): {'trainer': ['MERIDIAN_DIRECTORATE', 'Tull', 83]},
     (425, ('MERIDIAN_DIRECTORATE', 'Grane')): {'trainer': ['MERIDIAN_DIRECTORATE', 'Grane', 83]},
+    # Chapter 17 (cap 88): the surveyor on the Gloamwood Verge had Gym 15's Mallory (81-82), and the Reflection in the Inverted
+    # Ward had Hindmoor's (three Ditto at 77)
+    (841, ('MERIDIAN_DIRECTORATE', 'Mallory')): {'trainer': ['MERIDIAN_DIRECTORATE', 'Mallory', 83]},
+    (848, ('REFLECTION', '???')): {'trainer': ['REFLECTION', '???', 83]},
 }
 # The Deliverer's calf (Aurelia's Drowned Spires, after 16 badges) was handed over by a bare pbAddPokemon at Lv 65, the old
 # curve's number: the one gift in the game that did not take the event floor (the last Warden's cap - 3). Found walking
@@ -471,6 +475,10 @@ TRAINERS = {
 for _n in ('Amaria (Deliverer Cameo)', 'Titania (Deliverer Cameo)', 'Deliverer Lapras'):
     SUB.setdefault(824, {}).setdefault(_n, []).append(
         ('pbAddPokemon(:LAPRAS, 65)', 'pbAddPokemon(:LAPRAS, [65, Prismfall::EventMons.level_floor].max)'))
+# Gym 17's eight Princesses fought with the post-game Gauntlet's teams (v60: one Eeveelution each at Lv 92, the cap being
+# 88). They have a Gym version (v61, at the cap). Found walking Chapter 17, 2026-12-26.
+for _n in ('Lyra (Leafeon)', 'Aria (Vaporeon)', 'Cadence (Jolteon)', 'Sona (Espeon)', 'Forte (Flareon)', 'Noct (Umbreon)', 'Lento (Glaceon)', 'Carol (Sylveon)'):
+    SUB.setdefault(453, {}).setdefault('Princess ' + _n, []).append((', 60)', ', 61)'))
 for _m, _evs in LEVELS.items():
     for _name, _pairs in _evs.items(): SUB.setdefault(_m, {}).setdefault(_name, []).extend(_pairs)
 

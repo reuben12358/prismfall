@@ -2123,7 +2123,7 @@ Pokemon = ALCREMIE,88
 Pokemon = MAWILE,88
     Moves = PLAYROUGH,IRONHEAD,SUCKERPUNCH,PROTECT
     Ability = INTIMIDATE
-    Item = LIFEORB
+    Item = MAWILITE
     Nature = ADAMANT
     IV = 31
     EV = 252,252,0,0,0,4
@@ -2164,7 +2164,7 @@ Pokemon = TINKATON,89
 Pokemon = MAWILE,89
     Moves = PLAYROUGH,IRONHEAD,SUCKERPUNCH,PROTECT
     Ability = INTIMIDATE
-    Item = LIFEORB
+    Item = MAWILITE
     Nature = BRAVE
     IV = 31,31,31,0,31,31
     EV = 252,252,0,0,0,4
@@ -35272,6 +35272,263 @@ Pokemon = SYLVEON,89
     EV = 0
 # Gauntlet finale - Vesper's Eevee 'Amen' with the Eevium Z (v60; field :GRAND_STAGE from the quest)
 #-------------------------------
+# Gym 17's Gallery of Eight Princesses (453; cap 88): the Gauntlet's eight at the cap (v61), not at the post-game's 92
+[OCTAVE_SINGER,Lyra,61]
+LoseText = It bloomed for you. It doesn't do that for everyone.
+Pokemon = LEAFEON,88
+    Name = Moss
+    Moves = LEAFBLADE,KNOCKOFF,SWORDSDANCE,SYNTHESIS
+    Ability = LEAFGUARD
+    Item = GRASSIUMZ
+    Nature = JOLLY
+    IV = 31
+#-------------------------------
+[OCTAVE_SINGER,Lyra,161]
+LoseText = It bloomed for you. It doesn't do that for everyone.
+Pokemon = LEAFEON,89
+    Name = Moss
+    Moves = LEAFBLADE,KNOCKOFF,SWORDSDANCE,SYNTHESIS
+    Ability = LEAFGUARD
+    Item = GRASSIUMZ
+    Nature = JOLLY
+    IV = 31
+    EV = 4,252,0,252,0,0
+#-------------------------------
+[OCTAVE_SINGER,Lyra,261]
+LoseText = It bloomed for you. It doesn't do that for everyone.
+Pokemon = LEAFEON,86
+    Name = Moss
+    Moves = LEAFBLADE,KNOCKOFF,QUICKATTACK,SYNTHESIS
+    Ability = LEAFGUARD
+    Item = GRASSIUMZ
+    Nature = JOLLY
+    IV = 20
+    EV = 0
+#-------------------------------
+[OCTAVE_SINGER,Aria,61]
+LoseText = The tide took the note. That's all right. It brings them back.
+Pokemon = VAPOREON,88
+    Name = Brine
+    Moves = SCALD,ICEBEAM,WISH,PROTECT
+    Ability = WATERABSORB
+    Item = WATERIUMZ
+    Nature = BOLD
+    IV = 31
+#-------------------------------
+[OCTAVE_SINGER,Aria,161]
+LoseText = The tide took the note. That's all right. It brings them back.
+Pokemon = VAPOREON,89
+    Name = Brine
+    Moves = SCALD,ICEBEAM,WISH,PROTECT
+    Ability = WATERABSORB
+    Item = WATERIUMZ
+    Nature = BOLD
+    IV = 31
+    EV = 252,4,252,0,0,0
+#-------------------------------
+[OCTAVE_SINGER,Aria,261]
+LoseText = The tide took the note. That's all right. It brings them back.
+Pokemon = VAPOREON,86
+    Name = Brine
+    Moves = SCALD,ICEBEAM,WISH,HAZE
+    Ability = WATERABSORB
+    Item = WATERIUMZ
+    Nature = BOLD
+    IV = 20
+    EV = 0
+#-------------------------------
+[OCTAVE_SINGER,Cadence,61]
+LoseText = Off the beat. Mine, not yours.
+Pokemon = JOLTEON,88
+    Name = Snare
+    Moves = THUNDERBOLT,SHADOWBALL,DISCHARGE,HYPERVOICE
+    Ability = VOLTABSORB
+    Item = ELECTRIUMZ
+    Nature = TIMID
+    IV = 31
+#-------------------------------
+[OCTAVE_SINGER,Cadence,161]
+LoseText = Off the beat. Mine, not yours.
+Pokemon = JOLTEON,89
+    Name = Snare
+    Moves = THUNDERBOLT,SHADOWBALL,DISCHARGE,HYPERVOICE
+    Ability = VOLTABSORB
+    Item = ELECTRIUMZ
+    Nature = TIMID
+    IV = 31
+    EV = 4,0,0,252,252,0
+#-------------------------------
+[OCTAVE_SINGER,Cadence,261]
+LoseText = Off the beat. Mine, not yours.
+Pokemon = JOLTEON,86
+    Name = Snare
+    Moves = THUNDERBOLT,SHADOWBALL,DISCHARGE,QUICKATTACK
+    Ability = VOLTABSORB
+    Item = ELECTRIUMZ
+    Nature = TIMID
+    IV = 20
+    EV = 0
+#-------------------------------
+[OCTAVE_SINGER,Sona,61]
+LoseText = I heard that coming. I still couldn't stop it.
+Pokemon = ESPEON,88
+    Name = Noon
+    Moves = PSYCHIC,SHADOWBALL,HYPERVOICE,CALMMIND
+    Ability = MAGICBOUNCE
+    Item = PSYCHIUMZ
+    Nature = TIMID
+    IV = 31
+#-------------------------------
+[OCTAVE_SINGER,Sona,161]
+LoseText = I heard that coming. I still couldn't stop it.
+Pokemon = ESPEON,89
+    Name = Noon
+    Moves = PSYCHIC,SHADOWBALL,HYPERVOICE,CALMMIND
+    Ability = MAGICBOUNCE
+    Item = PSYCHIUMZ
+    Nature = TIMID
+    IV = 31
+    EV = 4,0,0,252,252,0
+#-------------------------------
+[OCTAVE_SINGER,Sona,261]
+LoseText = I heard that coming. I still couldn't stop it.
+Pokemon = ESPEON,86
+    Name = Noon
+    Moves = PSYCHIC,SHADOWBALL,HYPERVOICE,MORNINGSUN
+    Ability = SYNCHRONIZE
+    Item = PSYCHIUMZ
+    Nature = TIMID
+    IV = 20
+    EV = 0
+#-------------------------------
+[OCTAVE_SINGER,Forte,61]
+LoseText = Too loud? ...No. Just right, and you were louder.
+Pokemon = FLAREON,88
+    Name = Bellows
+    Moves = FLAREBLITZ,SUPERPOWER,QUICKATTACK,LAVAPLUME
+    Ability = GUTS
+    Item = FIRIUMZ
+    Nature = ADAMANT
+    IV = 31
+#-------------------------------
+[OCTAVE_SINGER,Forte,161]
+LoseText = Too loud? ...No. Just right, and you were louder.
+Pokemon = FLAREON,89
+    Name = Bellows
+    Moves = FLAREBLITZ,SUPERPOWER,QUICKATTACK,LAVAPLUME
+    Ability = GUTS
+    Item = FIRIUMZ
+    Nature = ADAMANT
+    IV = 31
+    EV = 4,252,0,252,0,0
+#-------------------------------
+[OCTAVE_SINGER,Forte,261]
+LoseText = Too loud? ...No. Just right, and you were louder.
+Pokemon = FLAREON,86
+    Name = Bellows
+    Moves = FLAREBLITZ,SUPERPOWER,QUICKATTACK,BITE
+    Ability = GUTS
+    Item = FIRIUMZ
+    Nature = ADAMANT
+    IV = 20
+    EV = 0
+#-------------------------------
+[OCTAVE_SINGER,Noct,61]
+LoseText = ...Good night.
+Pokemon = UMBREON,88
+    Name = Wick
+    Moves = DARKPULSE,FOULPLAY,SNARL,WISH
+    Ability = INNERFOCUS
+    Item = DARKINIUMZ
+    Nature = CALM
+    IV = 31
+#-------------------------------
+[OCTAVE_SINGER,Noct,161]
+LoseText = ...Good night.
+Pokemon = UMBREON,89
+    Name = Wick
+    Moves = DARKPULSE,FOULPLAY,SNARL,WISH
+    Ability = INNERFOCUS
+    Item = DARKINIUMZ
+    Nature = CALM
+    IV = 31
+    EV = 252,0,4,0,0,252
+#-------------------------------
+[OCTAVE_SINGER,Noct,261]
+LoseText = ...Good night.
+Pokemon = UMBREON,86
+    Name = Wick
+    Moves = DARKPULSE,FOULPLAY,SNARL,YAWN
+    Ability = INNERFOCUS
+    Item = DARKINIUMZ
+    Nature = CALM
+    IV = 20
+    EV = 0
+#-------------------------------
+[OCTAVE_SINGER,Lento,61]
+LoseText = Slowly, slowly. You got there first anyway.
+Pokemon = GLACEON,88
+    Name = Hush
+    Moves = ICEBEAM,FREEZEDRY,SHADOWBALL,ICESHARD
+    Ability = ICEBODY
+    Item = ICIUMZ
+    Nature = MODEST
+    IV = 31
+#-------------------------------
+[OCTAVE_SINGER,Lento,161]
+LoseText = Slowly, slowly. You got there first anyway.
+Pokemon = GLACEON,89
+    Name = Hush
+    Moves = ICEBEAM,FREEZEDRY,SHADOWBALL,ICESHARD
+    Ability = ICEBODY
+    Item = ICIUMZ
+    Nature = MODEST
+    IV = 31
+    EV = 4,0,0,252,252,0
+#-------------------------------
+[OCTAVE_SINGER,Lento,261]
+LoseText = Slowly, slowly. You got there first anyway.
+Pokemon = GLACEON,86
+    Name = Hush
+    Moves = ICEBEAM,FREEZEDRY,SHADOWBALL,MIRRORCOAT
+    Ability = ICEBODY
+    Item = ICIUMZ
+    Nature = MODEST
+    IV = 20
+    EV = 0
+#-------------------------------
+[OCTAVE_SINGER,Carol,61]
+LoseText = And they all lived. That's the whole ending.
+Pokemon = SYLVEON,88
+    Name = Ribbon
+    Moves = MOONBLAST,HYPERVOICE,MYSTICALFIRE,DRAININGKISS
+    Ability = PIXILATE
+    Item = FAIRIUMZ
+    Nature = MODEST
+    IV = 31
+#-------------------------------
+[OCTAVE_SINGER,Carol,161]
+LoseText = And they all lived. That's the whole ending.
+Pokemon = SYLVEON,89
+    Name = Ribbon
+    Moves = MOONBLAST,HYPERVOICE,MYSTICALFIRE,DRAININGKISS
+    Ability = PIXILATE
+    Item = FAIRIUMZ
+    Nature = MODEST
+    IV = 31
+    EV = 252,0,4,0,252,0
+#-------------------------------
+[OCTAVE_SINGER,Carol,261]
+LoseText = And they all lived. That's the whole ending.
+Pokemon = SYLVEON,86
+    Name = Ribbon
+    Moves = MOONBLAST,SWIFT,MYSTICALFIRE,DRAININGKISS
+    Ability = CUTECHARM
+    Item = FAIRIUMZ
+    Nature = MODEST
+    IV = 20
+    EV = 0
+#-------------------------------
 [OCTAVE_VESPER,Vesper,60]
 LoseText = There. That's every note we have. ...You were worth all of them.
 Pokemon = EEVEE,94
@@ -36454,6 +36711,64 @@ Pokemon = ARCANINE,77
     IV = 20
     EV = 0
 Pokemon = CORVIKNIGHT,78
+    Moves = DRILLPECK,IRONHEAD,TAILWIND,PROTECT
+    Ability = PRESSURE
+    Item = SITRUSBERRY
+    Nature = IMPISH
+    IV = 20
+    EV = 0
+# Ch17 - Officer Kade, Mallory's tag partner (field :CORROSIVE_MIRE). Steel is no shelter on the mud: Poison hits Magnezone and Kingambit neutrally here.
+#-------------------------------
+# The Gloamwood Verge (841, Chapter 17, cap 88): Mallory there fought with Gym 15's block (Lv 81-82)
+[MERIDIAN_DIRECTORATE,Mallory,83]
+LoseText = Fall back to the second line. ...There's always a second line.
+Pokemon = ARCANINE,85
+    Moves = FLAREBLITZ,EXTREMESPEED,WILDCHARGE,PROTECT
+    Ability = INTIMIDATE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 31
+Pokemon = CORVIKNIGHT,86
+    Moves = BRAVEBIRD,IRONHEAD,TAILWIND,PROTECT
+    Ability = MIRRORARMOR
+    Item = LEFTOVERS
+    Nature = IMPISH
+    IV = 31
+#-------------------------------
+[MERIDIAN_DIRECTORATE,Mallory,183]
+LoseText = Fall back to the second line. ...There's always a second line.
+Pokemon = ARCANINE,86
+    Moves = FLAREBLITZ,EXTREMESPEED,CLOSECOMBAT,PROTECT
+    Ability = INTIMIDATE
+    Item = CHARCOAL
+    Nature = ADAMANT
+    IV = 31
+    EV = 4,252,0,252,0,0
+Pokemon = HOUNDOOM,85
+    Moves = HEATWAVE,DARKPULSE,SLUDGEBOMB,PROTECT
+    Ability = FLASHFIRE
+    Item = FOCUSSASH
+    Nature = TIMID
+    IV = 31
+    EV = 4,0,0,252,252,0
+Pokemon = CORVIKNIGHT,86
+    Moves = BRAVEBIRD,IRONHEAD,TAILWIND,PROTECT
+    Ability = MIRRORARMOR
+    Item = LEFTOVERS
+    Nature = IMPISH
+    IV = 31
+    EV = 252,4,252,0,0,0
+#-------------------------------
+[MERIDIAN_DIRECTORATE,Mallory,283]
+LoseText = Fall back to the second line. ...There's always a second line.
+Pokemon = ARCANINE,81
+    Moves = FIREFANG,EXTREMESPEED,WILDCHARGE,PROTECT
+    Ability = INTIMIDATE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 20
+    EV = 0
+Pokemon = CORVIKNIGHT,82
     Moves = DRILLPECK,IRONHEAD,TAILWIND,PROTECT
     Ability = PRESSURE
     Item = SITRUSBERRY
@@ -45050,6 +45365,85 @@ Pokemon = DITTO,76
 # rematch at 100; each +100 Hard / +200 Casual. Started with Prismfall.cameo_battle(:FESTIVAL_X, "Name", v).
 # Lin (FESTIVAL_LIN) v1 - ace 100 (flat)
 #-------------------------------
+# The Inverted Ward (848, Chapter 17, cap 88): the Reflection there fought with Hindmoor's three Ditto (Lv 77)
+[REFLECTION,???,83]
+Items = FULLRESTORE,FULLRESTORE
+LoseText = ...
+Pokemon = DITTO,87
+    Moves = TRANSFORM
+    Ability = IMPOSTER
+    Item = CHOICESCARF
+    Nature = JOLLY
+    IV = 31
+Pokemon = DITTO,87
+    Moves = TRANSFORM
+    Ability = IMPOSTER
+    Item = FOCUSSASH
+    Nature = JOLLY
+    IV = 31
+Pokemon = DITTO,87
+    Moves = TRANSFORM
+    Ability = IMPOSTER
+    Item = LEFTOVERS
+    Nature = JOLLY
+    IV = 31
+#-------------------------------
+[REFLECTION,???,183]
+Items = FULLRESTORE,FULLRESTORE,FULLRESTORE
+LoseText = ...
+Pokemon = DITTO,88
+    Moves = TRANSFORM
+    Ability = IMPOSTER
+    Item = CHOICESCARF
+    Nature = JOLLY
+    IV = 31
+    EV = 252,0,4,252,0,0
+Pokemon = DITTO,88
+    Moves = TRANSFORM
+    Ability = IMPOSTER
+    Item = FOCUSSASH
+    Nature = JOLLY
+    IV = 31
+    EV = 252,0,4,252,0,0
+Pokemon = DITTO,88
+    Moves = TRANSFORM
+    Ability = IMPOSTER
+    Item = LEFTOVERS
+    Nature = JOLLY
+    IV = 31
+    EV = 252,0,4,252,0,0
+#-------------------------------
+[REFLECTION,???,283]
+Items = FULLRESTORE
+LoseText = ...
+Pokemon = DITTO,86
+    Moves = TRANSFORM
+    Ability = IMPOSTER
+    Item = CHOICESCARF
+    Nature = JOLLY
+    IV = 20
+    EV = 0
+Pokemon = DITTO,86
+    Moves = TRANSFORM
+    Ability = IMPOSTER
+    Item = FOCUSSASH
+    Nature = JOLLY
+    IV = 20
+    EV = 0
+Pokemon = DITTO,86
+    Moves = TRANSFORM
+    Ability = IMPOSTER
+    Item = LEFTOVERS
+    Nature = JOLLY
+    IV = 20
+    EV = 0
+#===============================================================================
+# FESTIVAL OF CHAMPIONS - invited cameo champions (see design/CAMEOS.md)
+#===============================================================================
+# Optional sidequest cameos (SPINE Rev 4). Version 1 = sidequest fight at its placement level, 2 = post-game
+# rematch at 100; each +100 Hard / +200 Casual. Started with Prismfall.cameo_battle(:FESTIVAL_X, "Name", v).
+# Lin (FESTIVAL_LIN) v1 - ace 100 (flat)
+#-------------------------------
 [FESTIVAL_LIN,Lin,1]
 Items = FULLRESTORE,FULLRESTORE
 LoseText = hm. you're still holding it gently. keep doing that.
@@ -52833,7 +53227,7 @@ Pokemon = RIBOMBEE,81
     Ability = HONEYGATHER
     Nature = TIMID
     IV = 8
-Pokemon = PONYTA,81
+Pokemon = RAPIDASH,81
     Form = 1
     Ability = PASTELVEIL
     Nature = JOLLY
@@ -52857,7 +53251,7 @@ Pokemon = RIBOMBEE,82
     Ability = HONEYGATHER
     Nature = TIMID
     IV = 20
-Pokemon = PONYTA,82
+Pokemon = RAPIDASH,82
     Form = 1
     Ability = PASTELVEIL
     Nature = JOLLY
@@ -52882,7 +53276,7 @@ Pokemon = RIBOMBEE,80
     Nature = TIMID
     IV = 0
     EV = 0
-Pokemon = PONYTA,80
+Pokemon = RAPIDASH,80
     Form = 1
     Ability = PASTELVEIL
     Nature = JOLLY
@@ -53018,8 +53412,8 @@ Pokemon = GRIMMSNARL,83
 #-------------------------------
 [LADY,Arabella,81]
 LoseText = One comes to the fair to be seen. Not like this.
-Pokemon = VOLCARONA,81
-    Ability = FLAMEBODY
+Pokemon = FLORGES,81
+    Ability = FLOWERVEIL
     Nature = ADAMANT
     IV = 8
 Pokemon = CARBINK,82
@@ -53037,8 +53431,8 @@ Pokemon = TOGEKISS,84
 #-------------------------------
 [LADY,Arabella,181]
 LoseText = One comes to the fair to be seen. Not like this.
-Pokemon = VOLCARONA,82
-    Ability = FLAMEBODY
+Pokemon = FLORGES,82
+    Ability = FLOWERVEIL
     Nature = ADAMANT
     IV = 20
 Pokemon = CARBINK,83
@@ -53056,8 +53450,8 @@ Pokemon = TOGEKISS,85
 #-------------------------------
 [LADY,Arabella,281]
 LoseText = One comes to the fair to be seen. Not like this.
-Pokemon = VOLCARONA,80
-    Ability = FLAMEBODY
+Pokemon = FLORGES,80
+    Ability = FLOWERVEIL
     Nature = ADAMANT
     IV = 0
     EV = 0
@@ -53080,11 +53474,11 @@ Pokemon = TOGEKISS,83
 #-------------------------------
 [BEAUTY,Celandine,81]
 LoseText = The spray does wonders for the skin. Less for the record.
-Pokemon = CLEFAIRY,81
+Pokemon = CLEFABLE,81
     Ability = CUTECHARM
     Nature = MODEST
     IV = 8
-Pokemon = SPRITZEE,82
+Pokemon = AROMATISSE,82
     Ability = HEALER
     Nature = MODEST
     IV = 8
@@ -53099,11 +53493,11 @@ Pokemon = ALCREMIE,84
 #-------------------------------
 [BEAUTY,Celandine,181]
 LoseText = The spray does wonders for the skin. Less for the record.
-Pokemon = CLEFAIRY,82
+Pokemon = CLEFABLE,82
     Ability = CUTECHARM
     Nature = MODEST
     IV = 20
-Pokemon = SPRITZEE,83
+Pokemon = AROMATISSE,83
     Ability = HEALER
     Nature = MODEST
     IV = 20
@@ -53118,12 +53512,12 @@ Pokemon = ALCREMIE,85
 #-------------------------------
 [BEAUTY,Celandine,281]
 LoseText = The spray does wonders for the skin. Less for the record.
-Pokemon = CLEFAIRY,80
+Pokemon = CLEFABLE,80
     Ability = CUTECHARM
     Nature = MODEST
     IV = 0
     EV = 0
-Pokemon = SPRITZEE,81
+Pokemon = AROMATISSE,81
     Ability = HEALER
     Nature = MODEST
     IV = 0
@@ -53706,60 +54100,60 @@ Pokemon = HYDRAPPLE,81
 #-------------------------------
 [BUGCATCHER,Jasper,81]
 LoseText = They nest in the junction boxes. They're cross about it.
-Pokemon = BOLTUND,80
+Pokemon = BOLTUND,82
     Ability = STRONGJAW
     Nature = JOLLY
     IV = 8
-Pokemon = HERACROSS,81
+Pokemon = HERACROSS,83
     Ability = GUTS
     Nature = JOLLY
     IV = 8
-Pokemon = PINSIR,82
+Pokemon = PINSIR,84
     Ability = HYPERCUTTER
     Nature = JOLLY
     IV = 8
-Pokemon = LUXRAY,83
+Pokemon = LUXRAY,85
     Ability = RIVALRY
     Nature = ADAMANT
     IV = 8
 #-------------------------------
 [BUGCATCHER,Jasper,181]
 LoseText = They nest in the junction boxes. They're cross about it.
-Pokemon = BOLTUND,81
+Pokemon = BOLTUND,83
     Ability = STRONGJAW
     Nature = JOLLY
     IV = 20
-Pokemon = HERACROSS,82
+Pokemon = HERACROSS,84
     Ability = GUTS
     Nature = JOLLY
     IV = 20
-Pokemon = PINSIR,83
+Pokemon = PINSIR,85
     Ability = HYPERCUTTER
     Nature = JOLLY
     IV = 20
-Pokemon = LUXRAY,84
+Pokemon = LUXRAY,86
     Ability = RIVALRY
     Nature = ADAMANT
     IV = 20
 #-------------------------------
 [BUGCATCHER,Jasper,281]
 LoseText = They nest in the junction boxes. They're cross about it.
-Pokemon = BOLTUND,79
+Pokemon = BOLTUND,81
     Ability = STRONGJAW
     Nature = JOLLY
     IV = 0
     EV = 0
-Pokemon = HERACROSS,80
+Pokemon = HERACROSS,82
     Ability = GUTS
     Nature = JOLLY
     IV = 0
     EV = 0
-Pokemon = PINSIR,81
+Pokemon = PINSIR,83
     Ability = HYPERCUTTER
     Nature = JOLLY
     IV = 0
     EV = 0
-Pokemon = LUXRAY,82
+Pokemon = LUXRAY,84
     Ability = RIVALRY
     Nature = ADAMANT
     IV = 0
@@ -53768,60 +54162,60 @@ Pokemon = LUXRAY,82
 #-------------------------------
 [PICNICKER,Hattie,81]
 LoseText = Don't sit on that stump. It hums. So do I, now.
-Pokemon = MAUSHOLD,80
+Pokemon = MAUSHOLD,82
     Ability = FRIENDGUARD
     Nature = JOLLY
     IV = 8
-Pokemon = HELIOLISK,81
+Pokemon = HELIOLISK,83
     Ability = SANDVEIL
     Nature = TIMID
     IV = 8
-Pokemon = OINKOLOGNE,82
+Pokemon = OINKOLOGNE,84
     Ability = LINGERINGAROMA
     Nature = ADAMANT
     IV = 8
-Pokemon = STOUTLAND,83
+Pokemon = STOUTLAND,85
     Ability = SANDRUSH
     Nature = ADAMANT
     IV = 8
 #-------------------------------
 [PICNICKER,Hattie,181]
 LoseText = Don't sit on that stump. It hums. So do I, now.
-Pokemon = MAUSHOLD,81
+Pokemon = MAUSHOLD,83
     Ability = FRIENDGUARD
     Nature = JOLLY
     IV = 20
-Pokemon = HELIOLISK,82
+Pokemon = HELIOLISK,84
     Ability = SANDVEIL
     Nature = TIMID
     IV = 20
-Pokemon = OINKOLOGNE,83
+Pokemon = OINKOLOGNE,85
     Ability = LINGERINGAROMA
     Nature = ADAMANT
     IV = 20
-Pokemon = STOUTLAND,84
+Pokemon = STOUTLAND,86
     Ability = SANDRUSH
     Nature = ADAMANT
     IV = 20
 #-------------------------------
 [PICNICKER,Hattie,281]
 LoseText = Don't sit on that stump. It hums. So do I, now.
-Pokemon = MAUSHOLD,79
+Pokemon = MAUSHOLD,81
     Ability = FRIENDGUARD
     Nature = JOLLY
     IV = 0
     EV = 0
-Pokemon = HELIOLISK,80
+Pokemon = HELIOLISK,82
     Ability = SANDVEIL
     Nature = TIMID
     IV = 0
     EV = 0
-Pokemon = OINKOLOGNE,81
+Pokemon = OINKOLOGNE,83
     Ability = LINGERINGAROMA
     Nature = ADAMANT
     IV = 0
     EV = 0
-Pokemon = STOUTLAND,82
+Pokemon = STOUTLAND,84
     Ability = SANDRUSH
     Nature = ADAMANT
     IV = 0

@@ -400,7 +400,7 @@ events:
   sprite: trainer_MERIDIAN_DIRECTORATE
   dir: left
   sight: 3
-  trainer: [MERIDIAN_DIRECTORATE, Mallory]
+  trainer: [MERIDIAN_DIRECTORATE, Mallory, 83]
   intro: Directorate Forest Compact survey team! Every third tree is tagged — step off the Gloaming road and battle!
   after: Survey disrupted... fine, head east to Gloaming. Even our compasses spin backwards past those dusk-trees.
   field: FAIRY_TALE

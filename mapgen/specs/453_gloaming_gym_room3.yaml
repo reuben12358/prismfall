@@ -89,7 +89,7 @@ events:
     commands:
     - {script: "if $game_self_switches[[453, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Princess Lyra: The Sylveon Key is not hidden in my alcove, nor in the warmest\
         \ wing.\"))\nelse\n  pbMessage(_INTL(\"Princess Lyra: Welcome to the Leafeon Alcove (brightly lit, warm crimson)! Best my Leafeon and I will tell you one\
-        \ honest truth about the Sylveon Key!\"))\n  setBattleRule(\"field\", :FAIRY_TALE)\n  if TrainerBattle.start(:OCTAVE_SINGER, \"Lyra\", 60)\n    $game_self_switches[[453,\
+        \ honest truth about the Sylveon Key!\"))\n  setBattleRule(\"field\", :FAIRY_TALE)\n  if TrainerBattle.start(:OCTAVE_SINGER, \"Lyra\", 61)\n    $game_self_switches[[453,\
         \ @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Princess Lyra: The Sylveon Key is not hidden in my alcove, nor in the\
         \ warmest wing.\"))\n    pfm_set(:g17_p1_won) if defined?(pfm_set)\n  end\nend"}
 - type: event
@@ -109,7 +109,7 @@ events:
     commands:
     - {script: "if $game_self_switches[[453, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Princess Aria: The Sylveon Key rests inside a cold alcove.\"))\nelse\n  pbMessage(_INTL(\"\
         Princess Aria: Welcome to the Vaporeon Alcove (unlit dim, cool blue)! Best my Vaporeon and I will tell you one honest truth about the Sylveon Key!\"))\n \
-        \ setBattleRule(\"field\", :FAIRY_TALE)\n  if TrainerBattle.start(:OCTAVE_SINGER, \"Aria\", 60)\n    $game_self_switches[[453, @event_id, \"A\"]] = true\n\
+        \ setBattleRule(\"field\", :FAIRY_TALE)\n  if TrainerBattle.start(:OCTAVE_SINGER, \"Aria\", 61)\n    $game_self_switches[[453, @event_id, \"A\"]] = true\n\
         \    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Princess Aria: The Sylveon Key rests inside a cold alcove.\"))\n    pfm_set(:g17_p2_won) if defined?(pfm_set)\n\
         \  end\nend"}
 - type: event
@@ -129,7 +129,7 @@ events:
     commands:
     - {script: "if $game_self_switches[[453, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Princess Cadence: The Sylveon Key lies on the eastern side of the gallery.\"\
         ))\nelse\n  pbMessage(_INTL(\"Princess Cadence: Welcome to the Jolteon Alcove (brightly lit, warm crimson)! Best my Jolteon and I will tell you one honest\
-        \ truth about the Sylveon Key!\"))\n  setBattleRule(\"field\", :FAIRY_TALE)\n  if TrainerBattle.start(:OCTAVE_SINGER, \"Cadence\", 60)\n    $game_self_switches[[453,\
+        \ truth about the Sylveon Key!\"))\n  setBattleRule(\"field\", :FAIRY_TALE)\n  if TrainerBattle.start(:OCTAVE_SINGER, \"Cadence\", 61)\n    $game_self_switches[[453,\
         \ @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Princess Cadence: The Sylveon Key lies on the eastern side of the gallery.\"\
         ))\n    pfm_set(:g17_p3_won) if defined?(pfm_set)\n  end\nend"}
 - type: event
@@ -149,7 +149,7 @@ events:
     commands:
     - {script: "if $game_self_switches[[453, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Princess Sona: Exactly four of these eight alcoves are lit; the key waits in\
         \ one of them.\"))\nelse\n  pbMessage(_INTL(\"Princess Sona: Welcome to the Espeon Alcove (unlit dim, warm crimson)! Best my Espeon and I will tell you one\
-        \ honest truth about the Sylveon Key!\"))\n  setBattleRule(\"field\", :FAIRY_TALE)\n  if TrainerBattle.start(:OCTAVE_SINGER, \"Sona\", 60)\n    $game_self_switches[[453,\
+        \ honest truth about the Sylveon Key!\"))\n  setBattleRule(\"field\", :FAIRY_TALE)\n  if TrainerBattle.start(:OCTAVE_SINGER, \"Sona\", 61)\n    $game_self_switches[[453,\
         \ @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Princess Sona: Exactly four of these eight alcoves are lit; the key\
         \ waits in one of them.\"))\n    pfm_set(:g17_p4_won) if defined?(pfm_set)\n  end\nend"}
 - type: event
@@ -169,7 +169,7 @@ events:
     commands:
     - {script: "if $game_self_switches[[453, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Princess Forte: My hearth-warm alcove is far too warm for the Sylveon Key.\"\
         ))\nelse\n  pbMessage(_INTL(\"Princess Forte: Welcome to the Flareon Alcove (brightly lit, warm crimson)! Best my Flareon and I will tell you one honest truth\
-        \ about the Sylveon Key!\"))\n  setBattleRule(\"field\", :FAIRY_TALE)\n  if TrainerBattle.start(:OCTAVE_SINGER, \"Forte\", 60)\n    $game_self_switches[[453,\
+        \ about the Sylveon Key!\"))\n  setBattleRule(\"field\", :FAIRY_TALE)\n  if TrainerBattle.start(:OCTAVE_SINGER, \"Forte\", 61)\n    $game_self_switches[[453,\
         \ @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Princess Forte: My hearth-warm alcove is far too warm for the Sylveon\
         \ Key.\"))\n    pfm_set(:g17_p5_won) if defined?(pfm_set)\n  end\nend"}
 - type: event
@@ -189,7 +189,7 @@ events:
     commands:
     - {script: "if $game_self_switches[[453, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Princess Noct: It's not in an alcove I'd ever enter. (She squints away from the\
         \ lamps — she hates the light!)\"))\nelse\n  pbMessage(_INTL(\"Princess Noct: Welcome to the Umbreon Alcove (unlit dim, cool blue)! Best my Umbreon and I\
-        \ will tell you one honest truth about the Sylveon Key!\"))\n  setBattleRule(\"field\", :FAIRY_TALE)\n  if TrainerBattle.start(:OCTAVE_SINGER, \"Noct\", 60)\n\
+        \ will tell you one honest truth about the Sylveon Key!\"))\n  setBattleRule(\"field\", :FAIRY_TALE)\n  if TrainerBattle.start(:OCTAVE_SINGER, \"Noct\", 61)\n\
         \    $game_self_switches[[453, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Princess Noct: It's not in an alcove I'd\
         \ ever enter. (She squints away from the lamps — she hates the light!)\"))\n    pfm_set(:g17_p6_won) if defined?(pfm_set)\n  end\nend"}
 - type: event
@@ -209,7 +209,7 @@ events:
     commands:
     - {script: "if $game_self_switches[[453, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Princess Lento: I heard a silver ribbon chime right here — inside a cold, lit\
         \ eastern alcove!\"))\nelse\n  pbMessage(_INTL(\"Princess Lento: Welcome to the Glaceon Alcove (brightly lit, cool blue)! Best my Glaceon and I will tell\
-        \ you one honest truth about the Sylveon Key!\"))\n  setBattleRule(\"field\", :FAIRY_TALE)\n  if TrainerBattle.start(:OCTAVE_SINGER, \"Lento\", 60)\n    $game_self_switches[[453,\
+        \ you one honest truth about the Sylveon Key!\"))\n  setBattleRule(\"field\", :FAIRY_TALE)\n  if TrainerBattle.start(:OCTAVE_SINGER, \"Lento\", 61)\n    $game_self_switches[[453,\
         \ @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Princess Lento: I heard a silver ribbon chime right here — inside a\
         \ cold, lit eastern alcove!\"))\n    pfm_set(:g17_p7_won) if defined?(pfm_set)\n  end\nend"}
 - type: event
@@ -235,7 +235,7 @@ events:
     - {script: "if $game_self_switches[[453, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Princess Carol: I tucked my own Sylveon Key beside my coldest eastern sister\
         \ — beneath a burning lamp.\"))\nelse\n  pbMessage(_INTL(\"Princess Carol: Welcome to the Sylveon Alcove (unlit dim, warm crimson)! Best my Sylveon and I\
         \ will tell you one honest truth about the Sylveon Key!\"))\n  setBattleRule(\"field\", :FAIRY_TALE)\n  if TrainerBattle.start(:OCTAVE_SINGER, \"Carol\",\
-        \ 60)\n    $game_self_switches[[453, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Princess Carol: I tucked my own Sylveon\
+        \ 61)\n    $game_self_switches[[453, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Princess Carol: I tucked my own Sylveon\
         \ Key beside my coldest eastern sister — beneath a burning lamp.\"))\n    pfm_set(:g17_p8_won) if defined?(pfm_set)\n  end\nend"}
 - type: event
   name: Alcove 8 Plinth (Sylveon)
