@@ -183,18 +183,18 @@ tr.quest(:OS_IRON_HEART, {
   :touches => "What a Mega Stone, a ring and a Z-crystal are, before the ring itself (Gym 16)",
   :scenes => {
     :offer => [
-      [:BASTIAN, :neutral, "Stand on my right, \\PN. There. Now you can talk."],
-      [:BASTIAN, :happy, "Flawless cut, that was, down at the gym. Don't tell the cavern I said so. It sulks."],
-      [:BASTIAN, :neutral, "You'll have seen a few Pokémon do it by now. Anja's Glalie. Odessa's bird. My old Amber, in front of everybody. Nobody's told you properly what it is, I'd wager."],
-      [:BASTIAN, :neutral, "It's a stone. 'Mega Stone', if you're from the city. Down here it's a heartstone. One line of Pokémon sits on the same seam for long enough, and it pearls."],
-      [:BASTIAN, :neutral, "Your partner holds the stone, you wear the ring, and for one fight they're what they'd have been if nobody had ever interrupted them."],
-      [:BASTIAN, :deadpan, "One heart to a ring, mind. One a fight, and only for the hand that wears it. Two rings across the floor means two hearts coming at you. Remember that in a double."],
-      [:BASTIAN, :neutral, "The same ring wakes those slivers of coloured glass, if you've been picking them up. One of those a fight, too, and one to a side."],
-      [:BASTIAN, :happy, "Here. Iron heartstone. The Aron down the east seam wear these like barnacles."],
+      [:BASTIAN, :neutral, "Step round to my right ear, \\PN. Forty years of blast-powder took the left one clean off. There—now we're talking."],
+      [:BASTIAN, :happy, "Cleanest seam-cut I've watched all decade, down on my gym floor. Keep your voice down, though—the rock sulks when you brag."],
+      [:BASTIAN, :neutral, "You'll have seen it by now on the road. Anja's Glalie. Odessa's bird. My old Amber, right in front of the galleries. Nobody's bothered explaining what you're looking at, I'd wager."],
+      [:BASTIAN, :neutral, "'Mega Stone', the city clerks call it. Down in the deep seams it's a heartstone. Let one bloodline of Pokémon live on the same stone long enough, and the seam pearls around it."],
+      [:BASTIAN, :neutral, "Your partner holds the stone, you wear a forged ring, and for one battle they become everything that line would have been if the world had never interrupted it."],
+      [:BASTIAN, :deadpan, "One heart to a ring, mind you. One a fight, and only for the hand that wears the band. Two rings across the floor means two hearts swinging back at you. Remember that in a double."],
+      [:BASTIAN, :neutral, "That same band wakes those bright slivers of glass too, if you've been pocketing them along the roads. One of those a fight as well—and only one to a side."],
+      [:BASTIAN, :happy, "Catch. Iron heartstone—the Aron down the east drift wear these stuck to their backs like barnacles."],
       { :complete => true },
-      [:BASTIAN, :deadpan, "It's no use to you without a ring, and Brann Holloway makes every one there is. Be nice to Brann."]
+      [:BASTIAN, :deadpan, "Just a warm pebble till you've got a band to match, and Brann Holloway hammers every Warden's ring in Velmora. Stay on Brann's good side."]
     ],
-    :after => [[:BASTIAN, :deadpan, "Eh? Right side, \\PN. Right side."]]
+    :after => [[:BASTIAN, :deadpan, "Eh? Right side, \\PN. Speak to the ear that still works."]]
   }
 })
 
@@ -208,16 +208,16 @@ tr.quest(:AS_KILNS_TWIN, {
   :touches => "Brann's Camerupt, Kiln (Gym 7)",
   :scenes => {
     :offer => [
-      [:BRANN, :happy, "Look who walked out of the smoke! Sit. Not on that bench, I just pulled tongs off it."],
-      [:BRANN, :neutral, "How's the ring sitting? ...Don't tell me. I'll only want to take it back and do it again."],
-      [:BRANN, :neutral, "Take this to go with it. My Camerupt, Kiln. If you've stood across from her, you remember the smell of singed boots."],
-      [:BRANN, :neutral, "Every heartstone's got a twin buried somewhere. Hers rolled out of the slag chutes this spring, still hot to the glove. This mountain grows 'em like lowland hills grow cobbles."],
+      [:BRANN, :happy, "Look who strolled out of the soot! Pull up a stool—not that bench, I just set hot tongs down on it."],
+      [:BRANN, :neutral, "How's the band sitting on your knuckle? ...Actually, shut up, don't tell me. One complaint and I'll melt it down and forge it over from scratch."],
+      [:BRANN, :neutral, "Here—something to break it in properly. My Camerupt, Kiln. If you've stood across from her on my forge floor, you still remember the smell of singed boot-leather."],
+      [:BRANN, :neutral, "Every heartstone's got a twin buried deeper in the vein. Hers rolled straight out of the slag chutes this spring, still hot through a double-hide glove. This mountain grows 'em like lowland creeks grow pebbles."],
       { :complete => true },
       { :if => "mega_stones > 1", :then => [
-          [:BRANN, :neutral, "Hear that chime from your pack? Every heartstone you've been carrying woke up when you put that ring on. I reckon they'd been waiting on it longer than you had."]] },
-      [:BRANN, :deadpan, "Go on. She doesn't like me giving her things away. I've told her it's a loan."]
+          [:BRANN, :neutral, "Hear that chime rattling in your pack? Every quiet stone you've been hauling woke up the second that band locked on your hand. Reckon they've been waiting on my anvil longer than you have."]] },
+      [:BRANN, :deadpan, "Pocket it quick before she looks over. Kiln hates me handing out her keepsakes—I told her you're just borrowing it."]
     ],
-    :after => [[:BRANN, :neutral, "Kiln's asked after the stone twice. I've told her you're looking after it."]]
+    :after => [[:BRANN, :neutral, "Kiln's glared at my apron twice since you left. Keep telling her that stone's on loan, all right?"]]
   }
 })
 

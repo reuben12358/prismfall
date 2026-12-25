@@ -504,12 +504,12 @@ tr.quest(:EL_PAINT_LOFT, {
     :finish_earth => [{ :run => :finish }, { :complete => :earth }],
     :finish_night => [{ :run => :finish }, { :complete => :night }],
     :finish => [
-      [:FANE, :shocked, "He's... he's painted Dorian's face in the corner. He always paints Dorian's face in the corner."],
-      [:FANE, :happy, "That's how I know he's better."],
-      { :map => "Brush finishes, puts down his tail, and walks over to stand beside you. Then he looks back at the rigging: eleven more backdrops, rolled and waiting." },
-      [:FANE, :neutral, "Oh, I see. He wants to go with you. Painters do."],
-      [:FANE, :sad, "Not yet, though. The whole Pageant's sets are his to finish, and he never leaves a sky half done."],
-      [:FANE, :happy, "Come back when you're somebody, Warden. Twelve seals, say. He'll be done, and you'll have something bigger for him to paint."]
+      [:FANE, :shocked, "Look at the lower right corner... he tucked Dorian's ridiculous side-profile into the clouds again. He always paints Dorian into the corner when he's proud of a sky."],
+      [:FANE, :happy, "That's how I know the sulk is over."],
+      { :map => "Brush sets his tail-brush down and trots over to stand beside your boots, eyes bright. Then he glances back up at the rigging: eleven blank canvases, rolled and waiting." },
+      [:FANE, :neutral, "Ah. Look at him—half his heart's already out on the road with you. Painters always chase a bigger horizon."],
+      [:FANE, :sad, "Not tonight, though, darling. The whole Pageant's sets are his to finish, and Brush has never walked off a half-painted sky in his life."],
+      [:FANE, :happy, "Come back once Velmora knows your name—twelve seals, say. The last curtain will be dry by then, and you'll have a far grander sky for him to paint."]
     ]
   }
 })
@@ -524,10 +524,10 @@ tr.quest(:EL_BRUSH_COMES_HOME, {
   :touches => "Gives Brush the Smeargle with the palette chosen in A Hole in the Sky",
   :scenes => {
     :home => [
-      [:FANE, :happy, "There you are. Twelve seals! I said somebody, I didn't mean the whole Accord."],
-      [:FANE, :neutral, "He finished the last sky last week. Then he sat by the door. Every day. Facing the street."],
-      { :map => "Brush is already at your side, tail-brush up, the colours you picked dried into the fur." },
-      [:FANE, :happy, "Go on. Paint something bigger. Both of you."],
+      [:FANE, :happy, "Well, look who kept a painter's appointment! Twelve seals—when I told you to become somebody, I didn't expect half the region whispering your name."],
+      [:FANE, :neutral, "He finished the final backdrop last Tuesday. Cleaned his own pots, rolled his drop-cloth, and sat facing the loft door every single morning since."],
+      { :map => "Brush is already at your heel, tail-brush raised like a baton, the exact palette you mixed dried neatly along his fur." },
+      [:FANE, :happy, "Go on, then. Paint something too big for my rafters—both of you."],
       { :script => proc { |_ctx| Prismfall::EventMons.gift(:EL_SMEARGLE, Prismfall::Trials.outcome(:EL_PAINT_LOFT) || :sea) } },
       { :complete => true }
     ]
