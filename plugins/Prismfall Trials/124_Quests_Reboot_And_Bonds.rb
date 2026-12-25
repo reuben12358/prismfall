@@ -896,7 +896,7 @@ pg_boss_chain.call(:PG_UBS,
   [
     pf_cry.call(:CHANDELURE),
     [:YSOLDE, :neutral, "Walk softly, \\PN. My Chandelure's violet flame keeps leaning east — the Glass is mending slowly, and stray things from beyond the sky are slipping through the hairline seams while it knits."],
-    [:YSOLDE, :sad, "Morwen used to say a fresh scar itches before it heals. If we leave these rifts open, frightened Ultra Beasts will tear right back into the kingdoms. Will you help me close all eleven?"]
+    [:YSOLDE, :sad, "Althea used to say a fresh scar itches before it heals. If we leave these rifts open, frightened Ultra Beasts will tear right back into the kingdoms. Will you help me close all eleven?"]
   ],
   [
     [:PG_NIHILEGO, :BLEED, [
@@ -909,7 +909,7 @@ pg_boss_chain.call(:PG_UBS,
   ],
   [
     [:YSOLDE, :happy, "All eleven seams are sealed clean, and the Cathedral lantern finally burns straight upward again."],
-    [:YSOLDE, :happy, "Take these Beast Balls and candies, \\PN. The Glass holds steady tonight — and Morwen would have smiled to see how gently you mended it."]
+    [:YSOLDE, :happy, "Take these Beast Balls and candies, \\PN. The Glass holds steady tonight — and Althea would have smiled to see how gently you mended it."]
   ],
   [
     [:YSOLDE, :happy, "Not a single draft through Gravenmoor's windows tonight. Chandelure's flame hasn't flickered once since we closed the eleventh rift."]

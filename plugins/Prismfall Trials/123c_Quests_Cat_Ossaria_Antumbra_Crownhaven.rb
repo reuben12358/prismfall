@@ -949,8 +949,8 @@ tr.quest(:CR_MASQUE_INVITES, {
         ["Deliver the envelopes round the Basilica Close.", [
           { :step => :last },
           "Five envelopes land cleanly in the hands of smiling Wardens and envoys. Envelope Six is addressed to 'The Keeper of the Eighteenth Plate'. There isn't one. There's an empty marble plinth, and a very old habit.",
-          "Envelope Seven bears a faded silver name: 'MORWEN VANE'. Warden Ysolde stops dead beside the colonnade when she sees it in your hand.",
-          [:YSOLDE, :sad, "...They still print one for her every year, out of habit. She taught me everything I know. Leave it by the Basilica candles. She'd laugh at the gold ink."],
+          "Envelope Seven bears a faded silver name: 'ALTHEA GREAVES'. Warden Ysolde stops dead beside the colonnade when she sees it in your hand.",
+          [:YSOLDE, :sad, "...They still print one for her every year, out of habit. She kept Gravenmoor's lantern for forty winters before she passed me the wick. Leave it by the Basilica candles. She'd laugh at the gold ink."],
           "Only Envelope Eight remains: heavy wax seal, and your own name, spelled right for once.",
           [:BASILICA_STEW, :happy, "All eight accounted for — and we'll see you beneath the lanterns tonight. Take these two Rare Candies with the Basilica's thanks."],
           { :complete => true }
@@ -961,7 +961,7 @@ tr.quest(:CR_MASQUE_INVITES, {
       ] }
     ],
     :after => [
-      [:BASILICA_STEW, :happy, "The candle beside Morwen's unopened card burned clear till morning."]
+      [:BASILICA_STEW, :happy, "The candle beside Althea's unopened card burned clear till morning."]
     ]
   }
 })
