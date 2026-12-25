@@ -451,12 +451,21 @@ LEVELS = {
 # build) and Glass Horizon 6.3's (Lv 86, 'RB Glass Heatran', the Registry's). On a new save the altar only sleeps.
 SUB.setdefault(666, {}).setdefault('Heatran (Summit Caldera Static', []).append(
     ('if $game_switches[160]', 'if $game_switches[160] && !$game_switches[195]'))   # the new words hold the old: the layer knows it is done
+# A trainer written on a map (`trainer: [TYPE, Name]`) who belongs to the old plot. Gym 14's Dead Nave had a member of the
+# pre-reboot Hollow ("Hollow Acolyte Acolyte", the Mourner's own sprite, the faction's battle theme, a lose line about
+# the Mourner) standing between the crypts on a new save: found walking Chapter 14, 2026-12-26. The faction is on the
+# removed list (decisions_log 12-20). She is one of Ysolde's Lantern Acolytes now; the name and the lines are stand-ins
+# for Gemini (REVIEW 56). {(map, old trainer): {field: new value, 'words': [(old, new)]}}
+TRAINERS = {
+    (392, ('HOLLOW_GRUNT_F', 'Acolyte')): {'trainer': ['LANTERN_ACOLYTE', 'Edric'], 'sprite': 'trainer_LANTERN_ACOLYTE',
+                                           'words': [('Mourner-Acolyte:', 'Acolyte Edric:')]},
+}
 for _m, _evs in LEVELS.items():
     for _name, _pairs in _evs.items(): SUB.setdefault(_m, {}).setdefault(_name, []).extend(_pairs)
 
 
 def main():
-    wanted = set(SUB) | set(NEW) | {m for d in (PAGES, MORE, LOCK, FULL) for m, _n in d}
+    wanted = set(SUB) | set(NEW) | {m for d in (PAGES, MORE, LOCK, FULL, TRAINERS) for m, _n in d}
     if '--maps' in sys.argv: print(' '.join(str(m) for m in sorted(wanted))); return
     bad, changed, seen = [], [], set()
     for path, mid, chunk in list(docs()):
@@ -502,6 +511,17 @@ def main():
                     gone = lambda k: old.strip()[:40] not in yaml.safe_dump(new[k], width=10 ** 6, allow_unicode=True).replace("''", "'")
                     there = all(gone(k) for k in hits) if not (to or '').strip() else any(to in str(new[k]) or ruby(to) in str(new[k]) or to.strip() in yaml.safe_dump(new[k], width=10 ** 6, allow_unicode=True) for k in hits)
                     if not there: bad.append('%d %s: neither the old words nor the new: %r' % (mid, start, old[:70]))
+        for (m, was), to in TRAINERS.items():
+            if m != mid: continue
+            hit = [e for e in new if list(e.get('trainer') or [])[:2] in (list(was), to['trainer'])]
+            if not hit: bad.append('%d: no trainer %r' % (mid, was)); continue
+            for e in hit:
+                e['trainer'] = list(to['trainer']) + list(e['trainer'])[2:]
+                for k, v in to.items():
+                    if k not in ('trainer', 'words'): e[k] = v
+                for k in ('intro', 'after'):
+                    for old, new_words in to.get('words', ()):
+                        if isinstance(e.get(k), str): e[k] = e[k].replace(old, new_words)
         for (m, name), cmds in PAGES.items():
             if m != mid: continue
             e = next((e for e in new if e.get('name') == name), None)

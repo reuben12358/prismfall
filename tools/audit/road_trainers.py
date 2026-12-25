@@ -10,11 +10,16 @@ the road gets there; design/maps.json) that is not post-game: the Standard team'
 cap of that segment + OVER. Scripted fights (bosses, rivals: TrainerBattle.start in a script) are not read here; the
 win-rate harness has those.
 
-    python3 -I tools/audit/road_trainers.py [--all]      exit 1 when a trainer is over
+A second rule, from Chapter 14 (2026-12-26): tools/audit/reboot_retire.py leaves the Gym maps alone ("the Gyms are the
+reboot's"), and Gym 14's Dead Nave had a pre-reboot Hollow acolyte in it with the faction's theme and a line about the
+Mourner. On a Gym map, no written trainer may be of an old-plot trainer type (OLD_TYPES there).
+
+    python3 -I tools/audit/road_trainers.py [--all]      exit 1 when a trainer is over, or an old-plot type is in a Gym
 """
 import glob, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CAPS = [25, 30, 35, 40, 44, 48, 52, 55, 59, 63, 67, 70, 74, 78, 82, 85, 88, 90, 95]
+OLD_TYPES = {'HOLLOW_GRUNT_M', 'HOLLOW_GRUNT_F', 'HOLLOW_ADMIN', 'PUNK_ZARA', 'SUMP_BARON', 'CANTOR'}     # reboot_retire.py's, and the admins
 OVER = 2          # the Spire's own trainers sit two over the cap of the chapter that first walks it (as Mila)
 
 
@@ -36,6 +41,9 @@ def main():
             head = [l for l in chunk.split('\n') if l.startswith('id:')]
             if not head: continue
             mid = int(head[0][3:].split('#')[0]); info = maps.get(mid) or {}
+            if 'Gym' in (info.get('name') or ''):
+                for m in re.finditer(r'(?m)^  trainer:\s*\[\s*(\w+),\s*([^,\]]+)', chunk):
+                    if m.group(1) in OLD_TYPES: bad.append('%-4d %-34s %s %s: an old-plot trainer type in a Gym' % (mid, (info.get('name') or '')[:34], m.group(1), m.group(2).strip()))
             seg = info.get('segment')
             if not isinstance(seg, int) or info.get('postgame') or info.get('allow_over_cap'): continue
             cap = CAPS[min(seg, len(CAPS) - 1)]

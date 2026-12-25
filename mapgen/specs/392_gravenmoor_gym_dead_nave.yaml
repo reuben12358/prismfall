@@ -1040,10 +1040,10 @@ events:
   at: [18, 8]
   dir: left
   sight: 2
-  sprite: trainer_HOLLOW_MOURNER
-  trainer: [HOLLOW_GRUNT_F, Acolyte]
-  intro: 'Mourner-Acolyte: Few challengers cross both crypts without losing their bearings. Let''s test your nerve before the Requiem Crypt!'
-  after: 'Mourner-Acolyte: Well crossed! The Requiem Crypt opens straight ahead at the altar threshold.'
+  sprite: trainer_LANTERN_ACOLYTE
+  trainer: [LANTERN_ACOLYTE, Edric]
+  intro: 'Acolyte Edric: Few challengers cross both crypts without losing their bearings. Let''s test your nerve before the Requiem Crypt!'
+  after: 'Acolyte Edric: Well crossed! The Requiem Crypt opens straight ahead at the altar threshold.'
   story_trainer: ch15
 - type: event
   name: Dead Candle 4_8

@@ -29211,8 +29211,8 @@ Pokemon = CHANDELURE,75
     EV = 0
 # Map 392 Gravenmoor Gym - Dead Nave
 #-------------------------------
-[HOLLOW_GRUNT_F,Acolyte]
-LoseText = The Mourner taught us grief. You're teaching us something else.
+[LANTERN_ACOLYTE,Edric]
+LoseText = Both crypts, and you never lost your bearings. Go on to the Requiem.
 Pokemon = TREVENANT,75
     Ability = FRISK
     Nature = ADAMANT
@@ -29226,8 +29226,8 @@ Pokemon = SKELEDIRGE,77
     Nature = MODEST
     IV = 8
 #-------------------------------
-[HOLLOW_GRUNT_F,Acolyte,100]
-LoseText = The Mourner taught us grief. You're teaching us something else.
+[LANTERN_ACOLYTE,Edric,100]
+LoseText = Both crypts, and you never lost your bearings. Go on to the Requiem.
 Pokemon = TREVENANT,76
     Ability = FRISK
     Nature = ADAMANT
@@ -29241,8 +29241,8 @@ Pokemon = SKELEDIRGE,78
     Nature = MODEST
     IV = 20
 #-------------------------------
-[HOLLOW_GRUNT_F,Acolyte,200]
-LoseText = The Mourner taught us grief. You're teaching us something else.
+[LANTERN_ACOLYTE,Edric,200]
+LoseText = Both crypts, and you never lost your bearings. Go on to the Requiem.
 Pokemon = TREVENANT,74
     Ability = FRISK
     Nature = ADAMANT
@@ -51832,60 +51832,60 @@ Pokemon = KINGLER,48
 #-------------------------------
 [SUPERNERD,Lorimer,81]
 LoseText = Shh. ...No, go on, I've already lost.
-Pokemon = DRAKLOAK,70
+Pokemon = DRAGAPULT,72
     Ability = CLEARBODY
     Nature = JOLLY
     IV = 8
-Pokemon = INDEEDEE,71
+Pokemon = INDEEDEE,73
     Ability = INNERFOCUS
     Nature = TIMID
     IV = 8
-Pokemon = AEGISLASH,72
+Pokemon = AEGISLASH,74
     Ability = STANCECHANGE
     Nature = BOLD
     IV = 8
-Pokemon = CLAYDOL,73
+Pokemon = CLAYDOL,75
     Ability = LEVITATE
     Nature = ADAMANT
     IV = 8
 #-------------------------------
 [SUPERNERD,Lorimer,181]
 LoseText = Shh. ...No, go on, I've already lost.
-Pokemon = DRAKLOAK,71
+Pokemon = DRAGAPULT,73
     Ability = CLEARBODY
     Nature = JOLLY
     IV = 20
-Pokemon = INDEEDEE,72
+Pokemon = INDEEDEE,74
     Ability = INNERFOCUS
     Nature = TIMID
     IV = 20
-Pokemon = AEGISLASH,73
+Pokemon = AEGISLASH,75
     Ability = STANCECHANGE
     Nature = BOLD
     IV = 20
-Pokemon = CLAYDOL,74
+Pokemon = CLAYDOL,76
     Ability = LEVITATE
     Nature = ADAMANT
     IV = 20
 #-------------------------------
 [SUPERNERD,Lorimer,281]
 LoseText = Shh. ...No, go on, I've already lost.
-Pokemon = DRAKLOAK,69
+Pokemon = DRAGAPULT,71
     Ability = CLEARBODY
     Nature = JOLLY
     IV = 0
     EV = 0
-Pokemon = INDEEDEE,70
+Pokemon = INDEEDEE,72
     Ability = INNERFOCUS
     Nature = TIMID
     IV = 0
     EV = 0
-Pokemon = AEGISLASH,71
+Pokemon = AEGISLASH,73
     Ability = STANCECHANGE
     Nature = BOLD
     IV = 0
     EV = 0
-Pokemon = CLAYDOL,72
+Pokemon = CLAYDOL,74
     Ability = LEVITATE
     Nature = ADAMANT
     IV = 0
@@ -53384,60 +53384,60 @@ Pokemon = HAWLUCHA,79
 #-------------------------------
 [ENGINEER,Halden,81]
 LoseText = Cable's rated for nine tons. I'm rated for less.
-Pokemon = KLANG,70
+Pokemon = KLINKLANG,72
     Ability = MINUS
     Nature = ADAMANT
     IV = 8
-Pokemon = BOLTUND,71
+Pokemon = BOLTUND,73
     Ability = STRONGJAW
     Nature = JOLLY
     IV = 8
-Pokemon = JOLTEON,72
+Pokemon = JOLTEON,74
     Ability = VOLTABSORB
     Nature = TIMID
     IV = 8
-Pokemon = MAGNEZONE,73
+Pokemon = MAGNEZONE,75
     Ability = STURDY
     Nature = MODEST
     IV = 8
 #-------------------------------
 [ENGINEER,Halden,181]
 LoseText = Cable's rated for nine tons. I'm rated for less.
-Pokemon = KLANG,71
+Pokemon = KLINKLANG,73
     Ability = MINUS
     Nature = ADAMANT
     IV = 20
-Pokemon = BOLTUND,72
+Pokemon = BOLTUND,74
     Ability = STRONGJAW
     Nature = JOLLY
     IV = 20
-Pokemon = JOLTEON,73
+Pokemon = JOLTEON,75
     Ability = VOLTABSORB
     Nature = TIMID
     IV = 20
-Pokemon = MAGNEZONE,74
+Pokemon = MAGNEZONE,76
     Ability = STURDY
     Nature = MODEST
     IV = 20
 #-------------------------------
 [ENGINEER,Halden,281]
 LoseText = Cable's rated for nine tons. I'm rated for less.
-Pokemon = KLANG,69
+Pokemon = KLINKLANG,71
     Ability = MINUS
     Nature = ADAMANT
     IV = 0
     EV = 0
-Pokemon = BOLTUND,70
+Pokemon = BOLTUND,72
     Ability = STRONGJAW
     Nature = JOLLY
     IV = 0
     EV = 0
-Pokemon = JOLTEON,71
+Pokemon = JOLTEON,73
     Ability = VOLTABSORB
     Nature = TIMID
     IV = 0
     EV = 0
-Pokemon = MAGNEZONE,72
+Pokemon = MAGNEZONE,74
     Ability = STURDY
     Nature = MODEST
     IV = 0
