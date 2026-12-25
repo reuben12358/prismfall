@@ -158,6 +158,27 @@ check("Roman's Ch5 ace on Standard: a second bar; the break lifts its Speed",
 r, log, rows = gym(:RIVAL_ROMAN, "Roman", difficulty: :CASUAL, version: 1) { |_bt, _f, _m| nil }
 check("...and none on Casual", rows.none? { |x| x[0] } && !log.text.include?("shield shattered"), rows.last(2).inspect)
 
+# 2026-12-26: Magnus's cut bypass (Chapter 20, :magnus_crucible_weakened) is read at last: Orin's ace has one bar.
+if !defined?(pfm_set)
+  $pf_test_flags = {}
+  def pfm_set(k, v = true); $pf_test_flags[k] = v; end
+  def pfm?(k); $pf_test_flags[k] ? true : false; end
+end
+orin = lambda do |v, cut|
+  pfm_set(:magnus_crucible_weakened, cut)
+  t = pbLoadTrainer(:DIRECTOR_ORIN, "Orin", v)
+  B.apply_trainer_rules(t)
+  id = t.party.last.prismfall_boss_id
+  [id, id ? B.bars_for(B.get(id)) : 0]
+end
+was = Prismfall::Difficulty.current rescue nil
+Prismfall::Difficulty.set(:STANDARD) rescue nil
+o = [orin.call(1, false), orin.call(1, true), orin.call(101, true), orin.call(2, true)]
+pfm_set(:magnus_crucible_weakened, false)
+check("Orin's ace: two bars; one when Magnus cut the bypass (Standard and Hard); two on the Ruin Route whatever the flag",
+      o == [[:STORY_ACE_DIRECTOR_ORIN, 2], [:STORY_ACE_DIRECTOR_ORIN_WEAKENED, 1], [:STORY_ACE_DIRECTOR_ORIN_WEAKENED, 1], [:STORY_ACE_DIRECTOR_ORIN, 2]], o.inspect)
+Prismfall::Difficulty.set(was) if was rescue nil
+
 fails = RESULTS.count { |x| x[1] == false }
 total = RESULTS.count { |x| !x[1].nil? }
 puts "", "#{total - fails}/#{total} checks passed"

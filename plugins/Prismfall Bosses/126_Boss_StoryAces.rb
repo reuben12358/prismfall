@@ -44,6 +44,16 @@ module Prismfall
         [stat, :SPEED].each { |s| boss.pbRaiseStatStage(s, 1, boss) if boss.pbCanRaiseStatStage?(s, boss) }
         true
       }
+
+      # Chapter 20. When Roman's deal was clean, Magnus cuts Cogsworth's bypass under the stage and the scene sets
+      # :magnus_crucible_weakened (story/69: "weakens Director Orin's boss aura"). Nothing read it until 2026-12-26:
+      # Dr. Solis shouted that his ceiling had halved, and the fight was the same. Orin's ace then has one bar, not two.
+      # Not on the Ruin Route (version 2): Magnus isn't under that stage.
+      def self.orin_weakened?(trainer)
+        return false if !trainer || trainer.trainer_type != :DIRECTOR_ORIN
+        v = trainer.respond_to?(:version) ? trainer.version.to_i % 100 : 0
+        return (v == 1 && defined?(pfm?) && pfm?(:magnus_crucible_weakened)) ? true : false
+      end
     end
   end
 end
@@ -62,8 +72,21 @@ Prismfall::Bosses::StoryAces::FIGHTS.each do |type, name, versions|
   Prismfall::Bosses.register_trainer_boss(key, {
     :trainer_type => type, :name => name,
     :versions     => versions + versions.map { |v| v + 100 },
-    :condition    => proc { |_trainer| !Prismfall::Difficulty.casual? },
+    :condition    => proc { |trainer| !Prismfall::Difficulty.casual? && !Prismfall::Bosses::StoryAces.orin_weakened?(trainer) },
     :slot         => :ace,
     :boss         => bid
   })
 end
+
+Prismfall::Bosses.register(:STORY_ACE_DIRECTOR_ORIN_WEAKENED, {
+  :bars          => 1,
+  :break_message => "{1}'s shield shattered!",
+  :on_break      => { :messages => ["{1} won't go down yet!"], :cure_status => true, :reset_stats => :negative,
+                      :proc => Prismfall::Bosses::StoryAces::RISE }
+})
+Prismfall::Bosses.register_trainer_boss(:STORY_ACE_DIRECTOR_ORIN_ORIN_WEAKENED, {
+  :trainer_type => :DIRECTOR_ORIN, :name => "Orin", :versions => [1, 101],
+  :condition    => proc { |trainer| !Prismfall::Difficulty.casual? && Prismfall::Bosses::StoryAces.orin_weakened?(trainer) },
+  :slot         => :ace,
+  :boss         => :STORY_ACE_DIRECTOR_ORIN_WEAKENED
+})
