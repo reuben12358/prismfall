@@ -514,7 +514,7 @@ events:
     commands: ['Miner''s Wife: Half the families down the seams aren''t Ossarian. Isenmar folk off the Thaw. Well-folk off the western dunes. Nadir lot who ran from
         the raids.', 'Miner''s Wife: Bastian says a seam doesn''t ask where you''re from. The seam''s never had to share its bread, though.']
 - type: event
-  name: Directorate Linesman
+  name: Meridian Linesman
   at: [46, 38]
   pages:
   - graphic: {sprite: trainer_MERIDIAN_AGENT_M, dir: down}

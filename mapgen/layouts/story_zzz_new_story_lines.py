@@ -482,7 +482,22 @@ def main():
                                 n += 1
                                 return None if b is None else s.replace(a, b)
                         return s
+                    name = new[k].get('name')
                     new[k] = deep(new[k], fn)
+                    if start == '*' and name is not None: new[k]['name'] = name       # a name is what other layers find an event by: words change, names do not
+                if start == '*' and to:
+                    # ...and neither does a name where a command points at its event (a move route's `who`, pfm_face("...")):
+                    # 12-25, "Meridian Envoy" -> "Directorate Envoy" renamed four events and what pointed at them, and story_ch11 lost its Envoy
+                    was = {str(e.get('name')).replace(old, to): str(e.get('name')) for e in new if old in str(e.get('name', ''))}
+                    if was:
+                        def keep(s, was=was):
+                            if s in was: return was[s]
+                            for b2, a2 in was.items(): s = s.replace('"%s"' % b2, '"%s"' % a2).replace('\\"%s\\"' % b2, '\\"%s\\"' % a2)
+                            return s
+                        for k in hits:
+                            name = new[k].get('name')
+                            new[k] = deep(new[k], keep)
+                            new[k]['name'] = name
                 if not n:
                     gone = lambda k: old.strip()[:40] not in yaml.safe_dump(new[k], width=10 ** 6, allow_unicode=True).replace("''", "'")
                     there = all(gone(k) for k in hits) if not (to or '').strip() else any(to in str(new[k]) or ruby(to) in str(new[k]) or to.strip() in yaml.safe_dump(new[k], width=10 ** 6, allow_unicode=True) for k in hits)

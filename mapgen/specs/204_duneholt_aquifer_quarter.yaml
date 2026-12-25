@@ -73,7 +73,7 @@ events:
   text: MERIDIAN DEEP-WORKS — BY LICENSE OF PRINCE-ELECTOR KASSAN. Authorized drill crews & Directorate officers only.
   fixed: true
 - type: event
-  name: Directorate Foreman
+  name: Meridian Foreman
   at: [34, 21]
   pages:
   - graphic: {sprite: trainer_SCIENTIST, dir: down}
@@ -156,6 +156,7 @@ events:
   at: [8, 30]
   item: MYSTICWATER
   fixed: true
+  name: null
 - type: item
   at: [29, 21]
   item: PEARL
@@ -929,7 +930,7 @@ events:
         - turn_left
         wait: true
     - move:
-        who: Directorate Foreman
+        who: Meridian Foreman
         route: [turn_right]
         wait: true
     - 'Directorate Foreman: The cores! The CORES are loose!'

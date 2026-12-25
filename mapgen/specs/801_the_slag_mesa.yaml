@@ -317,7 +317,7 @@ events:
 
     Where the sun freezes at a quarter to twelve.'
 - type: sign
-  name: Directorate Remediation Sign
+  name: Meridian Remediation Sign
   at: [58, 26]
   post: false
   text: REMEDIATION ZONE — UNITY THROUGH INDUSTRY. (The iron signboard is flaking away in rust.)
