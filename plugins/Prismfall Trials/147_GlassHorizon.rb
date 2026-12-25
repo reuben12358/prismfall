@@ -232,11 +232,11 @@ module Prismfall
       :TRIAL_PG_GIRATINA => [[8, 4]], :TRIAL_PG_ZYGARDE => [[8, 6]]
     }.freeze
 
-    # Gemini to rewrite: 7.7 when the Atlas still has blank pages (the voice pack's lines have it finished).
+    # Voiced (Gemini, REVIEW 26): 7.7 when the Atlas still has blank pages (the voice pack's lines have it finished).
     ATLAS_OPEN = {
-      :opening   => ["\\pf[LARCH,happy]Professor Larch: Look at this wall, \\PN! A few pages still blank, and every one of them worth the walk.",
-                     "\\pf[LARCH,neutral]Professor Larch: They'll keep. Arch-Auditor Falk won't. Finish it when the sky is safe."],
-      :climax    => ["\\pf[REID,happy]Reid: Then let's go hear what Orin Vey has to say about his former Chief Actuary."],
+      :opening   => ["\\pf[LARCH,happy]Professor Larch: Look at that board, \\PN. Still a few blank leaves pinned along the bottom row, and every one of them deserves a proper field entry.",
+                     "\\pf[LARCH,neutral]Professor Larch: They'll keep. Arch-Auditor Falk won't wait for my index cards—finish the wall once the sky stops shaking."],
+      :climax    => ["\\pf[REID,serious]Reid: Good. Let's get up to the Prism Arena and hear what Orin Vey makes of his own Chief Actuary."],
       :aftermath => nil
     }.freeze
 

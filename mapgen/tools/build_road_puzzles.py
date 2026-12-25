@@ -610,8 +610,25 @@ def seal_choke_wing(arr, spec, box, door_n, door_s, axis, tiles, pas, tt, mid,
                                 seal_tile(xx, y1 + 1)
 
         y_lim = min(H, y_south_max) if y_south_max is not None else H
+        if mid == 661 and flip_ew:
+            # Stop the masonry wall cleanly at the red-tree treeline (y=46) so it never slices through trees!
+            y_lim = min(y_lim, 46)
         seal_vertical_wing(x_north, 0, oy, north_step)
         seal_vertical_wing(x_south, oy + hb, y_lim, south_step)
+
+        if mid == 661 and flip_ew:
+            # Tuck wall end under the red pine canopy at (11,46) without wiping L2, seal the y=49 bush gap
+            # under nt_teal_a's crown without wiping L2, keep y=47..48 & 50..53 trunks 100% intact, and
+            # seal the south grass border y=54..55 with solid pas=15 woodland bushes (nt_bush0/nt_bush1)
+            # instead of nt_boulder (whose top row 7149/7150 is pas=0 walkable!).
+            if (x_south, 46) not in evs:
+                arr[1, 46, x_south] = wl
+            if (x_south, 49) not in evs:
+                arr[1, 49, x_south] = 6880  # nt_bush0 (pas=15, pri=0) tucked behind nt_teal_a canopy
+            for bx, by, tid in ((x_south, 54, 6880), (x_south, 55, 6881), (x_south + 1, 55, 6880)):
+                if 0 <= bx < W and 0 <= by < H and (bx, by) not in evs:
+                    arr[1, by, bx] = tid
+                    arr[2, by, bx] = 0
 
         if flip_ew:
             # Exit north opens WEST; Start south opens EAST

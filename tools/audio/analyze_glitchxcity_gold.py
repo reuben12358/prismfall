@@ -44,7 +44,7 @@ TRACKS = [
     ("Rogue Mega Rayquaza", "/tmp/glitch_study/04_rayquaza.wav", True),
     ("Rival Gladion (S/M)", "/tmp/glitch_study/05_gladion.wav", True),
     ("Legends Z-A Rival", "/tmp/glitch_study/06_za_rival.wav", True),
-    ("Kestrel v10 (Baseline)", "/home/antigravity/pf_wt/audio/gemini_cc0/BGM/Battle - Kestrel Unbound.ogg", False),
+    ("Kestrel v10 (Baseline)", os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "audio", "gemini_cc0", "BGM", "Battle - Kestrel Unbound.ogg"), False),
 ]
 
 

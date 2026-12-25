@@ -90,8 +90,8 @@ module PrismfallMaps
     208 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 45 },   # Necropolis of the Electors
     209 => { :bgm => "Intro - Larch Lab", :bgs => "" },   # Sahar's Dig Lab
     210 => { :bgm => "Gym - Warden Hall", :bgs => "Wind - Isenmar", :bgs_volume => 25 },   # Duneholt Gym - Entrance
-    211 => { :bgm => "Gym - Warden Hall", :bgs => "Wind - Isenmar", :bgs_volume => 35 },   # Duneholt Gym - Puzzle Room 1
-    212 => { :bgm => "Gym - Warden Hall", :bgs => "Drip - Nadir", :bgs_volume => 35 },   # Duneholt Gym - Puzzle Room 2
+    211 => { :bgm => "Gym - Warden Hall", :bgs => "Wind - Isenmar", :bgs_volume => 35 },   # Duneholt Gym - The Dunes
+    212 => { :bgm => "Gym - Warden Hall", :bgs => "Drip - Nadir", :bgs_volume => 35 },   # Duneholt Gym - The Under-Dig
     213 => { :bgm => "Gym - Warden Hall", :bgs => "Wind - Isenmar", :bgs_volume => 30 },   # Duneholt Gym - Warden Arena
     214 => { :bgm => "Route - Ossaria", :bgs => "Drip - Nadir", :bgs_volume => 35 },   # Duneholt - Sinkwells
     220 => { :bgm => "Town - Nadir", :bgs => "Drip - Nadir", :bgs_volume => 60, :rain => true },   # Mirefen

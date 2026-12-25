@@ -62,12 +62,13 @@ BPM = 190.0
 BEAT = 60.0 / BPM
 BAR = 4.0 * BEAT  # 1.263158s per bar!
 
-M_DIR = "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/35a0eb5b-dca3-4ebf-8927-6f6312c8e5f0"
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+M_DIR = os.environ.get("PRISMFALL_AUDIO_SCRATCH", os.path.join(REPO_ROOT, "tmp_audio_scratch"))
 SCRATCH = os.path.join(M_DIR, "scratch", "v13_anthem")
 PREV_DIR = os.path.join(M_DIR, "previews")
-REPO_BGM = "/home/antigravity/pf_wt/audio/gemini_cc0/BGM"
-GAME_BGM = "/home/antigravity/pf_engine_run/game/Audio/BGM"
-GAME_SE = "/home/antigravity/pf_engine_run/game/Audio/SE"
+REPO_BGM = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "audio", "gemini_cc0", "BGM")
+GAME_BGM = os.environ.get("PRISMFALL_GAME_BGM", "")
+GAME_SE = os.environ.get("PRISMFALL_GAME_SE", "")
 os.makedirs(SCRATCH, exist_ok=True)
 os.makedirs(PREV_DIR, exist_ok=True)
 

@@ -20,7 +20,7 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
   the White Flame), the Thaw (Mila and Juno, Solis, Kyogre and four more), the Hollow Jewel (Vex, Giratina, Reid last). Thirteen endings. **Waiting for his six
   answers.** Nothing gets built before them. If it's the one, `ROUTES_FOUR.md`, `ENDINGS_PITCH.md` and the ones before them get marked as replaced.
 - [ ] **Chapters 3, 5 and 7 have no decision of their own,** only Vex's. They're Reid's, Solis's and Brann's chapters; they may not need one.
-- [ ] **(Gemini)** `tools/audio/compose_kestrel_v9_ost.py` still writes the deleted Echoes / Last Stand tracks (mark superseded); `story/39` line 394 still describes the v9 still plates; peak-check the stacked SE beats in 017.
+- [x] **(Gemini)** `tools/audio/compose_kestrel_v9_ost.py` still writes the deleted Echoes / Last Stand tracks (guarded behind `--allow-superseded`, default Track 3 Dawn only, + repo-relative paths across `tools/audio/*.py`); `story/39` already describes live-map `025_SakugaCombatEngine.rb` anims; peak-checked all 142 `play_se` calls / 29 simultaneous stacks in `017_AdvancedAnimations.rb` against decoded RGSS3A + repo SE waveforms (49 lines balanced -> `max_solo -1.80 dBFS`, `max_stack -1.82 dBFS`, `0` clipped samples; wired live `PF_Foundry_Bell` into `016_Movies.rb`).
 
 ## Claude
 
@@ -102,11 +102,11 @@ The newest notes are at the end of `gemini_recommends/REVIEW.md` (36 to 45).
 - [ ] **(Gemini)** Beauty Contest: place the host and the back room, names and voices, a scoreboard design, sound (notes: `gemini_recommends/2026-12-11_claude-beauty-contest/NOTES.md`). Drop `:stub` from the quest and the Feebas when placed.
 - [ ] **(Gemini)** Eclipse presentation additions (notes §1, 2026-12-11 box): a short toll pulse at every turn's end, the firefly flash, the web falling; the Eclipse of Thales (armies making peace when day turned to night) as a story beat if wanted; a Kestrel line that teaches the drain.
 - [ ] (Gemini) polish the new scenes; (Claude) stage them on the maps.
-- [ ] (Gemini) floor codes in speech, menu-like signpost NPCs, repeated puzzle examine text (DIALOGUE_PASS.md, Left for Gemini).
+- [x] (Gemini) floor codes in speech, menu-like signpost NPCs, repeated puzzle examine text (`design/DIALOGUE_PASS.md` Left for Gemini — all completed 2026-12-13).
 - [ ] (Gemini) polish the cameo lines; next set of faces: the kingdom rulers.
 - [ ] (Gemini, optional) shack sign and a fry-cook sprite for Bob.
-- [ ] **(Gemini)** Gate the Rootdeep's north trail to Mothwell (680 -> 850) until Ch18, or say it's open on purpose.
-- [ ] **(Gemini)** Decide on the other open doors into later chapters (670 -> 924, 673 -> 927, 926 -> 931, 806 -> 910, 634 -> 661): gate them or fix their `segment` in `design/maps.json`.
+- [x] **(Gemini)** Gate the Rootdeep's north trail to Mothwell (`680 -> 850`): verified live gated in `680_the_rootdeep.yaml` (`$game_switches[195] && $game_variables[102] < 17`, mudslide).
+- [x] **(Gemini)** Decide on the other open doors into later chapters: verified live gated (`670 -> 924` & `673 -> 927` Ch18 pickets, `806 -> 910` `S569` Distortion Seal, `634 -> 661` 7-badge Truce Post Warden) and set `931` The Caravan Well `segment: 10, act: 3` in `design/maps.json`.
 - [ ] **(Gemini)** Nyx's nod on 433 and the Echo's line on 806 were dropped when the layers re-ran: put back in the
   layouts if wanted (no brackets).
 - [ ] **(Gemini)** Every-map pass (`docs/MAP_FAULTS.md`, REVIEW "Every map"): counted again 2026-12-24: the few it still calls unreached are behind puzzle rooms its walk can't follow, or the old story's; no dead wild tables. What's left is the stage-direction boxes.

@@ -96,8 +96,8 @@ module Prismfall
       "ruin_cosmic_air"       => ["Theme - Accord"]
     }
     SCENE_SE = {
-      "ch16_gunshot"     => ["Directorate Rifle Crack"],         # audio/gemini_cc0/SE
-      "ch8_foundry_bell" => ["Foundry Bell", "Anim/HealBell"]    # no bronze bell SE yet: the stock chime stands in
+      "ch16_gunshot"     => ["Directorate Rifle Crack"],                         # audio/gemini_cc0/SE
+      "ch8_foundry_bell" => ["PF_Foundry_Bell", "Foundry Bell", "Anim/HealBell"] # synthesized bronze bell (audio/gemini_cc0/SE)
     }
 
     @missing_audio = []

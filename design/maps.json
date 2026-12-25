@@ -6238,7 +6238,7 @@
   },
   {
    "id": 211,
-   "name": "Duneholt Gym - Puzzle Room 1",
+   "name": "Duneholt Gym - The Dunes",
    "act": 2,
    "kingdom": "Ossaria",
    "kind": "gym",
@@ -6269,7 +6269,7 @@
   },
   {
    "id": 212,
-   "name": "Duneholt Gym - Puzzle Room 2",
+   "name": "Duneholt Gym - The Under-Dig",
    "act": 2,
    "kingdom": "Ossaria",
    "kind": "gym",
@@ -31522,7 +31522,9 @@
    "id": 931,
    "name": "The Caravan Well",
    "kind": "desert",
-   "parent": 926
+   "parent": 926,
+   "segment": 10,
+   "act": 3
   },
   {
    "id": 940,

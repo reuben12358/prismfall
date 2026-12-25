@@ -459,13 +459,13 @@ SnapEdges = true
 MapPosition = 0,17,3
 BattleBack = desert
 #-------------------------------
-[211]   # Duneholt Gym - Puzzle Room 1
+[211]   # Duneholt Gym - The Dunes
 Name = Duneholt Gym
 SnapEdges = true
 MapPosition = 0,17,3
 BattleBack = desert
 #-------------------------------
-[212]   # Duneholt Gym - Puzzle Room 2
+[212]   # Duneholt Gym - The Under-Dig
 Name = Duneholt Gym
 SnapEdges = true
 MapPosition = 0,17,3

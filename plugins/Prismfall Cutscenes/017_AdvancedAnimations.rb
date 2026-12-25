@@ -2012,7 +2012,7 @@ module Prismfall
           eng.spawn_vfx(:splitter_hot, sheet: "pf_vfx_splitter_beacon", tx: 12.35, ty: 7.05,
                         grid: [4, 1], frames: [1, 2, 2, 3], ticks: [4, 3, 2, 2],
                         loops: :forever, blend: :add, untoned: true, z_layer: :above)
-          eng.play_se("Anim/Saint7", volume: 92)
+          eng.play_se("Anim/Saint7", volume: 76)
 
           # Crackling violet-gold conduit lightning arcing across the marble sanctum!
           [[12.0, 7.2], [10.6, 7.8], [13.4, 7.8], [12.0, 9.4]].each_with_index do |(lx, ly), li|
@@ -2038,10 +2038,10 @@ module Prismfall
           eng.wait(0.60)
 
           # THE SHATTER!! (ZERO geometric shockwave circle — pure ballistic crystal shards + lightning!)
-          eng.play_se("Anim/Explosion7", volume: 100)
-          eng.play_se("PF_SFX_FireForce_Boom", volume: 96)
-          eng.play_se("Anim/Ice8", volume: 96)
-          eng.play_se("Anim/HealBell", volume: 88, pitch: 72)
+          eng.play_se("Anim/Explosion7", volume: 63)
+          eng.play_se("PF_SFX_FireForce_Boom", volume: 60)
+          eng.play_se("Anim/Ice8", volume: 60)
+          eng.play_se("Anim/HealBell", volume: 55, pitch: 72)
           eng.impact_beat(hitstop_sec: 0.14)
           eng.play_bgm("ch5_vogel_climax", volume: 92, tag: "ch5_vogel_climax")
           eng.flash_ramp(color: [248, 224, 255], steps: [51, 136, 221, 255],
@@ -2200,10 +2200,10 @@ module Prismfall
           eng.actor(:mourner).move_to(18.0, 16.8, duration: 0.55, walk: false)
           eng.wait(0.55)
           eng.remove_actor(:mourner)
-          eng.play_se("Door exit", volume: 80)
+          eng.play_se("Door exit", volume: 77)
 
           # Overcharged Electivire leaps from behind the cracked cradle!
-          eng.play_se("Anim/Thunder9", volume: 96)
+          eng.play_se("Anim/Thunder9", volume: 92)
           eng.spawn_actor(:electivire, sheet: "Followers/ELECTIVIRE", tx: 12.0, ty: 6.2,
                           dir: :down, grid: [4, 4], is_charset: true)
           eng.actor(:electivire).move_to(12.0, 8.4, duration: 0.38, walk: true, dir: :down, arc_h: 22.0)
@@ -2765,8 +2765,8 @@ module Prismfall
           end
           eng.spawn_vfx(nil, sheet: "pf_vfx_ingrain_roots_breach", tx: 15.0, ty: 14.4,
                         grid: [4, 2], frames: [7], hold: 0.22, blend: :add, scale: 0.95, z_layer: :above)
-          eng.play_se("Anim/Explosion2", volume: 96)
-          eng.play_se("Anim/Ice8", volume: 98, pitch: 84)
+          eng.play_se("Anim/Explosion2", volume: 70)
+          eng.play_se("Anim/Ice8", volume: 72, pitch: 84)
           eng.play_cry(:TREVENANT, volume: 92)
           eng.flash(color: [255, 196, 212], power: 190, duration: 0.22)
           eng.shake(power: 7, duration: 0.48)
@@ -2894,10 +2894,10 @@ module Prismfall
           ix, iy = s2t_ctr.call(262, 254)
           eng.spawn_vfx(nil, sheet: "pf_vfx_ingrain_roots_breach", tx: ix, ty: iy,
                         grid: [4, 2], frames: [7], hold: 0.24, blend: :add, scale: 1.05, z_layer: :above)
-          eng.play_se("Cut", volume: 100, pitch: 78)
-          eng.play_se("PF_SFX_SwordParry", volume: 96)
-          eng.play_se("PF_SFX_SpaceScrape", volume: 86)
-          eng.play_se("Anim/Ice8", volume: 96, pitch: 118)
+          eng.play_se("Cut", volume: 85, pitch: 78)
+          eng.play_se("PF_SFX_SwordParry", volume: 82)
+          eng.play_se("PF_SFX_SpaceScrape", volume: 73)
+          eng.play_se("Anim/Ice8", volume: 82, pitch: 118)
           eng.impact_beat(hitstop_sec: 0.25)
           eng.flash(color: [255, 242, 248], power: 235, duration: 0.22)
           eng.shake(power: 7, duration: 0.34)
@@ -3262,8 +3262,8 @@ module Prismfall
           eng.wait(0.65)
 
           # THE GROVE BREATHES OUT: Grey twilight transforms to radiant sunlit meadow GOLD + falling petals!
-          eng.play_se("Anim/HealBell", volume: 90, pitch: 106)
-          eng.play_se("Anim/Saint7", volume: 84, pitch: 112)
+          eng.play_se("Anim/HealBell", volume: 86, pitch: 106)
+          eng.play_se("Anim/Saint7", volume: 73, pitch: 112)
           eng.flash(color: [236, 255, 198], power: 205, duration: 0.60)
           eng.set_tone(26, 18, -24, 0, duration: 1.25)
           eng.actor(:juno).set_pose("act_ch10_juno_ogerpon", 1) # Kneeling awestruck in golden pollen!
@@ -3521,10 +3521,10 @@ module Prismfall
                          step_dur: 0.025, hold_dur: 0.08, fade_dur: 0.36)
           eng.set_tone(-44, -22, 18, 20, duration: 0.0)
           eng.pan_camera_to(18.0, 14.5, duration: 0.0)
-          eng.play_se("Anim/Explosion7", volume: 92)
-          eng.play_se("PF_SFX_FireForce_Shockwave", volume: 94)
-          eng.play_se("PF_SFX_WillpowerWave", volume: 88)
-          eng.play_se("Anim/Water3", volume: 96)
+          eng.play_se("Anim/Explosion7", volume: 54)
+          eng.play_se("PF_SFX_FireForce_Shockwave", volume: 55)
+          eng.play_se("PF_SFX_WillpowerWave", volume: 52)
+          eng.play_se("Anim/Water3", volume: 55)
           eng.impact_beat(hitstop_sec: 0.14)
           eng.shake(power: 6, duration: 0.55, decay: true)
 
@@ -3734,8 +3734,8 @@ module Prismfall
 
           # LAW 2: 0.42s DIGITAL-ZERO AUDIO VACUUM + SHATTERING GLASS DOME CRACK!
           eng.bgm_cut
-          eng.play_se("Anim/Ice8", volume: 100, pitch: 86)
-          eng.play_se("Anim/Crash", volume: 92)
+          eng.play_se("Anim/Ice8", volume: 82, pitch: 86)
+          eng.play_se("Anim/Crash", volume: 42)
           eng.wait(0.42)
 
           # 90° BANQUET-STYLE APEX PLATE: Collapsing Dome, Chained Rowan vs Pinned Marchetti!
@@ -3856,7 +3856,7 @@ module Prismfall
 
           # THE EIGHTEEN COLORS KINDLE ONE BY ONE AROUND THE GOLDEN MEDALLION!!
           eng.play_se("Anim/Shiny sparkle", volume: 90, pitch: 96)
-          eng.play_se("Anim/Saint7", volume: 86, pitch: 108)
+          eng.play_se("Anim/Saint7", volume: 76, pitch: 108)
           eng.flash(color: [255, 250, 224], power: 165, duration: 0.30)
 
           # Broken Golden Hand awakens through frames 1 -> 2 -> 3 (colorless fingertips -> radiant prismatic halo!)
@@ -3904,16 +3904,16 @@ module Prismfall
           eng.zoom_map(1.0, duration: 0.40, ease: :out)
           # LAW 2: 0.42s DIGITAL-ZERO AUDIO VACUUM + RAZOR PLASMA TORCH IGNITION!
           eng.bgm_cut
-          eng.play_se("Anim/Slash1", volume: 96, pitch: 125)
-          eng.play_se("Anim/Fire6", volume: 94, pitch: 112)
+          eng.play_se("Anim/Slash1", volume: 74, pitch: 125)
+          eng.play_se("Anim/Fire6", volume: 73, pitch: 112)
           eng.wait(0.42)
 
           # Blinding white-hot plasma cutting-torch arc slices through the dark eastern golden wall!
           eng.impact_beat(hitstop_sec: 0.12)
           eng.flash(color: [255, 224, 148], power: 215, duration: 0.24)
           eng.shake(power: 5, duration: 0.65)
-          eng.play_se("Anim/Explosion7", volume: 90, pitch: 108)
-          eng.play_se("Anim/Fire4", volume: 88)
+          eng.play_se("Anim/Explosion7", volume: 79, pitch: 108)
+          eng.play_se("Anim/Fire4", volume: 77)
           eng.spawn_vfx(:torch_arc, sheet: "pf_vfx_ch17_sun_court", tx: 18.2, ty: 12.6,
                         grid: [4, 2], frames: [4, 5, 4, 5], ticks: [5, 6, 5, 6],
                         blend: :add, scale: 1.25, z_layer: :above)
@@ -4134,7 +4134,7 @@ module Prismfall
           #---------------------------------------------------------------------
           eng.set_blackout(true)
           eng.wait(0.06)
-          eng.play_se("ch16_gunshot", volume: 100)
+          eng.play_se("ch16_gunshot", volume: 97)
           eng.wait(4.00)
 
           #---------------------------------------------------------------------
@@ -4325,8 +4325,8 @@ module Prismfall
           eng.actor(:kyogre).tremble(duration: 0.65, amp: 2.0, freq: 38.0)
           eng.actor(:reshiram).tremble(duration: 0.65, amp: 2.0, freq: 38.0)
           eng.actor(:valen).set_cell(10)
-          eng.play_se("Anim/HyperBeam", volume: 100)
-          eng.play_se("Anim/Fire6", volume: 95)
+          eng.play_se("Anim/HyperBeam", volume: 48)
+          eng.play_se("Anim/Fire6", volume: 64)
           eng.impact_beat(hitstop_sec: 0.12)
 
           mouth_l = 26.75
@@ -4352,8 +4352,8 @@ module Prismfall
           end
 
           # DEAD-CENTER PURE-PIXEL CLASH COLLISION!
-          eng.play_se("Anim/Explosion7", volume: 100)
-          eng.play_se("Anim/Ice8", volume: 88)
+          eng.play_se("Anim/Explosion7", volume: 82)
+          eng.play_se("Anim/Ice8", volume: 72)
           eng.impact_beat(hitstop_sec: 0.14)
           eng.flash_ramp(color: [224, 248, 255], steps: [51, 136, 221, 255],
                          step_dur: 0.025, hold_dur: 0.08, fade_dur: 0.25)
@@ -4385,10 +4385,10 @@ module Prismfall
                             blend: :normal, untoned: false, opacity: 155, scale: 0.52, z_layer: :floor)
             elsif fi == 56
               eng.flash(color: [255, 234, 200], power: 145, duration: 0.12)
-              eng.play_se("Anim/Fire5", volume: 85)
+              eng.play_se("Anim/Fire5", volume: 69)
             elsif fi == 78
               eng.flash(color: [216, 255, 236], power: 175, duration: 0.14)
-              eng.play_se("Anim/Saint7", volume: 88, pitch: 112)
+              eng.play_se("Anim/Saint7", volume: 62, pitch: 112)
             end
             eng.step_frame
           end
@@ -4431,9 +4431,9 @@ module Prismfall
           eng.wait(0.42)
 
           # MASSIVE EMERALD TRINITITE ERUPTION ACROSS MAP 926!
-          eng.play_se("Anim/Ice8", volume: 100, pitch: 78)
-          eng.play_se("Anim/Explosion7", volume: 96)
-          eng.play_se("Anim/Saint7", volume: 88, pitch: 90)
+          eng.play_se("Anim/Ice8", volume: 61, pitch: 78)
+          eng.play_se("Anim/Explosion7", volume: 58)
+          eng.play_se("Anim/Saint7", volume: 46, pitch: 90)
           eng.impact_beat(hitstop_sec: 0.14)
           eng.flash_ramp(color: [188, 255, 224], steps: [64, 152, 232, 255],
                          step_dur: 0.025, hold_dur: 0.12, fade_dur: 0.45)
@@ -4581,7 +4581,7 @@ module Prismfall
 
           eng.wait(1.05)
           eng.play_se("Anim/HealBell", volume: 90, pitch: 112)
-          eng.play_se("Anim/Saint7", volume: 84)
+          eng.play_se("Anim/Saint7", volume: 76)
           eng.flash(color: [228, 244, 255], power: 175, duration: 0.25)
           eng.shake(power: 3, duration: 0.30)
           eng.spawn_vfx(nil, sheet: "pf_vfx_w3_prism_light", tx: 15.0, ty: 11.4,
@@ -4641,8 +4641,8 @@ module Prismfall
           )
           # EMOTE #1 (Earned!): Young Voss snaps up as the harmonic overloads!
           eng.actor(:voss).show_emote(:exclaim, duration: 0.65)
-          eng.play_se("Anim/Saint7", volume: 88, pitch: 118)
-          eng.play_se("Anim/Ice5", volume: 84)
+          eng.play_se("Anim/Saint7", volume: 72, pitch: 118)
+          eng.play_se("Anim/Ice5", volume: 80)
           eng.spawn_vfx(:fracture_hi, sheet: "pf_vfx_w3_glass_curtain", tx: 15.0, ty: 9.2,
                         grid: [4, 2], frames: [4, 5, 6], ticks: [4, 4, 8], stay: 0.65,
                         blend: :add, opacity: 195, scale: 0.85, z_layer: :above)
@@ -4850,7 +4850,7 @@ module Prismfall
           # (~8.8s .. 20.2s)
           #---------------------------------------------------------------------
           eng.zoom_map(1.16, duration: 0.80, focus: [48.5, 23.8], ease: :in_out)
-          eng.play_se("Anim/Saint7", volume: 84)
+          eng.play_se("Anim/Saint7", volume: 76)
           # Valen spreads both hands wide gripping the Concordance Ring pylons!
           eng.actor(:valen).play_clip(
             sheet: "act_ch21_valen_kneel", grid: [4, 4],
@@ -4885,7 +4885,7 @@ module Prismfall
 
           # Continuous spiraling pure-pixel divine light pillar (ZERO flat pink rectangle!)
           eng.play_se("Anim/Charge_Beam", volume: 95)
-          eng.play_se("Anim/HyperBeam", volume: 88, pitch: 112)
+          eng.play_se("Anim/HyperBeam", volume: 72, pitch: 112)
           eng.shake(power: 5, duration: 1.65, decay: false)
           eng.spawn_vfx(:pillar_bot, sheet: "pf_vfx_w3_prism_light", tx: 48.5, ty: 23.6,
                         grid: [4, 2], frames: 0..3, ticks: [3, 3, 3, 3], loops: :forever,
@@ -4906,8 +4906,8 @@ module Prismfall
                         blend: :add, scale: 1.0, grow: [0.85, 2.35, 0.55], fade: 0.25, z_layer: :above)
           # EMOTE #1 (Earned!): Voss reels in shock as all eighteen golden locks burst!
           eng.actor(:voss).show_emote(:exclaim, duration: 0.65)
-          eng.play_se("Anim/Explosion7", volume: 96)
-          eng.play_se("Anim/Ice8", volume: 94, pitch: 115)
+          eng.play_se("Anim/Explosion7", volume: 70)
+          eng.play_se("Anim/Ice8", volume: 69, pitch: 115)
           eng.impact_beat(hitstop_sec: 0.14)
           eng.flash_ramp(color: [255, 248, 224], steps: [64, 152, 232, 255],
                          step_dur: 0.025, hold_dur: 0.10, fade_dur: 0.35)
@@ -5003,7 +5003,7 @@ module Prismfall
           eng.wait(1.45)
 
           eng.play_cry(:ARCEUS, volume: 95)
-          eng.play_se("Anim/Saint7", volume: 90, pitch: 108)
+          eng.play_se("Anim/Saint7", volume: 76, pitch: 108)
           eng.flash(color: [255, 248, 214], power: 185, duration: 0.36)
           eng.spawn_vfx(:dawn_spark_l, sheet: "pf_vfx_w3_prism_light", tx: 46.6, ty: 23.0,
                         grid: [4, 2], frames: [4, 5], ticks: [9, 9], loops: :forever,
@@ -5065,8 +5065,8 @@ module Prismfall
           # Camera tilts up to the elevated crimson dais as the Keystone Cradle flares rich antique gold!
           eng.pan_camera_to(13.5, 8.6, duration: 0.75, ease: :in_out)
           eng.wait(0.60)
-          eng.play_se("Anim/HealBell", volume: 88, pitch: 118)
-          eng.play_se("Anim/Saint7", volume: 86, pitch: 96)
+          eng.play_se("Anim/HealBell", volume: 86, pitch: 118)
+          eng.play_se("Anim/Saint7", volume: 74, pitch: 96)
           eng.flash(color: [255, 224, 132], power: 195, duration: 0.45)
           # Rich antique-gold cathedral tone over NEW cream-stone ballroom & 5x5 golden sunburst medallion!
           eng.set_tone(-18, -24, -46, 12, duration: 0.85)
@@ -5177,9 +5177,9 @@ module Prismfall
 
           # Aurelius raises ONE single gilded Poke Ball atop the 5x5 sunburst as the hall inverts royal gold!
           eng.actor(:aurelius).set_pose("act_ruin_aurelius_pose", 3)
-          eng.play_se("Anim/Saint7", volume: 94, pitch: 108)
-          eng.play_se("PF_SFX_WillpowerWave", volume: 90, pitch: 92)
-          eng.play_se("PF_SFX_AuraBurst", volume: 86)
+          eng.play_se("Anim/Saint7", volume: 61, pitch: 108)
+          eng.play_se("PF_SFX_WillpowerWave", volume: 73, pitch: 92)
+          eng.play_se("PF_SFX_AuraBurst", volume: 70)
           eng.flash(color: [255, 224, 120], power: 185, duration: 0.38)
           eng.shake(power: 4, duration: 0.34)
           eng.set_tone(-22, -34, -58, 22, duration: 0.65)

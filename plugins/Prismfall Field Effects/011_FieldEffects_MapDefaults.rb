@@ -80,8 +80,8 @@ module FieldEffects
     208 => :HOLLOW_CATHEDRAL,   # Necropolis of the Electors
     209 => :NONE,   # Sahar's Dig Lab
     210 => :DESERT,   # Duneholt Gym - Entrance
-    211 => :DESERT,   # Duneholt Gym - Puzzle Room 1
-    212 => :DESERT,   # Duneholt Gym - Puzzle Room 2
+    211 => :DESERT,   # Duneholt Gym - The Dunes
+    212 => :DESERT,   # Duneholt Gym - The Under-Dig
     213 => :DESERT,   # Duneholt Gym - Warden Arena
     214 => :DESERT,   # Duneholt - Sinkwells
     220 => :CORROSIVE_MIRE,   # Mirefen

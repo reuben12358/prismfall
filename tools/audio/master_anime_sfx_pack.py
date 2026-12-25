@@ -8,9 +8,9 @@ import json
 import numpy as np
 
 RAW_DIR = "/tmp/anime_sfx_wav"
-REPO_SE = "/home/antigravity/pf_wt/audio/gemini_cc0/SE"
-ENGINE_SE = "/home/antigravity/pf_engine_run/game/Audio/SE"
-PREVIEW_DIR = "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/35a0eb5b-dca3-4ebf-8927-6f6312c8e5f0/previews/anime_sfx"
+REPO_SE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "audio", "gemini_cc0", "SE")
+ENGINE_SE = os.environ.get("PRISMFALL_GAME_SE", "")
+PREVIEW_DIR = os.environ.get("PRISMFALL_AUDIO_PREVIEWS", os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "tmp_audio_scratch", "previews", "anime_sfx"))
 
 # (raw_key, output_base_name, max_dur_s, trim_start_s, category, target_lufs, source_label)
 # Loudness tiers per Claude v13 Audio Review:

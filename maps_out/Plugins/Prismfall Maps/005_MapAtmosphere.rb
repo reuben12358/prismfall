@@ -84,8 +84,8 @@ module PrismfallMaps
     208 => [-14, -18, -22, 16],   # Necropolis of the Electors
     209 => [8, 4, -4, 0],   # Sahar's Dig Lab
     210 => [14, 6, -10, 4],   # Duneholt Gym - Entrance
-    211 => [22, 10, -14, 4],   # Duneholt Gym - Puzzle Room 1
-    212 => [-10, -14, -22, 14],   # Duneholt Gym - Puzzle Room 2
+    211 => [22, 10, -14, 4],   # Duneholt Gym - The Dunes
+    212 => [-10, -14, -22, 14],   # Duneholt Gym - The Under-Dig
     213 => [24, 12, -12, 4],   # Duneholt Gym - Warden Arena
     214 => [6, 0, -8, 12],   # Duneholt - Sinkwells
     220 => [-14, -4, -6, 18],   # Mirefen
@@ -517,7 +517,7 @@ module PrismfallMaps
     167 => ["prismfall_seamist", 0, 40, 0, 100, 1, 0],   # Ebbmouth - Mill Quay
     199 => ["prismfall_cave", 0, 28, 1, 100, 1, 0],   # Meridian Spire - Dark Stone Core
     208 => ["prismfall_cave", 0, 24, 1, 100, 1, 0],   # Necropolis of the Electors
-    212 => ["prismfall_cave", 0, 20, 1, 100, 1, 0],   # Duneholt Gym - Puzzle Room 2
+    212 => ["prismfall_cave", 0, 20, 1, 100, 1, 0],   # Duneholt Gym - The Under-Dig
     240 => ["prismfall_cave", 0, 22, 1, 100, 1, 0],   # Cindervault - Forge Terraces
     243 => ["prismfall_cave", 0, 22, 1, 100, 1, 0],   # Cindervault - Caldera Gate
     245 => ["prismfall_cave", 0, 20, 1, 100, 1, 0],   # Pyre Keep - Rampart

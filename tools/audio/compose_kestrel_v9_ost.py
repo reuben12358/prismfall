@@ -42,11 +42,12 @@ SF3 = "/usr/share/sounds/sf3/MuseScore_General_Full.sf3"
 if not os.path.exists(SF3):
     SF3 = "/usr/share/sounds/sf2/FluidR3_GM.sf2"
 
-M_DIR = "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/35a0eb5b-dca3-4ebf-8927-6f6312c8e5f0"
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+M_DIR = os.environ.get("PRISMFALL_AUDIO_SCRATCH", os.path.join(REPO_ROOT, "tmp_audio_scratch"))
 SCRATCH = os.path.join(M_DIR, "scratch", "v9_ost")
 PREV_DIR = os.path.join(M_DIR, "previews")
-REPO_BGM = "/home/antigravity/pf_wt/audio/gemini_cc0/BGM"
-GAME_BGM = "/home/antigravity/pf_engine_run/game/Audio/BGM"
+REPO_BGM = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "audio", "gemini_cc0", "BGM")
+GAME_BGM = os.environ.get("PRISMFALL_GAME_BGM", "")
 os.makedirs(SCRATCH, exist_ok=True)
 os.makedirs(PREV_DIR, exist_ok=True)
 
@@ -1570,7 +1571,15 @@ if __name__ == "__main__":
         for b in [a for a in sys.argv[1:] if a != "--remaster"]:
             remaster_existing(b, -15.5 if "Dawn" in b else -14.0)
         sys.exit(0)
-    which = sys.argv[1:] if len(sys.argv) > 1 else ["1", "2", "3"]
+    allow_sup = "--allow-superseded" in sys.argv
+    args = [a for a in sys.argv[1:] if a != "--allow-superseded"]
+    which = args if args else ["3"]
+    if ("1" in which or "2" in which) and not allow_sup:
+        raise SystemExit(
+            "Tracks 1 (Battle - Kestrel Echoes) and 2 (Battle - Kestrel Last Stand) are SUPERSEDED "
+            "and deleted from the game (see tools/audio/compose_kestrel_v12_reboot.py). "
+            "Run without args for Track 3 (Mood - Kestrel Dawn) only, or pass --allow-superseded."
+        )
     if "1" in which:
         build_track1_echoes()
     if "2" in which:

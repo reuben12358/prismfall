@@ -85,8 +85,8 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[208] = :HOLLOW_CATHEDRAL   # Necropolis of the Electors
   FieldEffects::MAP_FIELDS[209] = :NONE   # Sahar's Dig Lab
   FieldEffects::MAP_FIELDS[210] = :DESERT   # Duneholt Gym - Entrance
-  FieldEffects::MAP_FIELDS[211] = :DESERT   # Duneholt Gym - Puzzle Room 1
-  FieldEffects::MAP_FIELDS[212] = :DESERT   # Duneholt Gym - Puzzle Room 2
+  FieldEffects::MAP_FIELDS[211] = :DESERT   # Duneholt Gym - The Dunes
+  FieldEffects::MAP_FIELDS[212] = :DESERT   # Duneholt Gym - The Under-Dig
   FieldEffects::MAP_FIELDS[213] = :DESERT   # Duneholt Gym - Warden Arena
   FieldEffects::MAP_FIELDS[214] = :DESERT   # Duneholt - Sinkwells
   FieldEffects::MAP_FIELDS[220] = :CORROSIVE_MIRE   # Mirefen

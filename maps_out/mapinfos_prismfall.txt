@@ -86,8 +86,8 @@
 208	200	Necropolis of the Electors
 209	200	Sahar's Dig Lab
 210	200	Duneholt Gym - Entrance
-211	210	Duneholt Gym - Puzzle Room 1
-212	210	Duneholt Gym - Puzzle Room 2
+211	210	Duneholt Gym - The Dunes
+212	210	Duneholt Gym - The Under-Dig
 213	210	Duneholt Gym - Warden Arena
 214	200	Duneholt - Sinkwells
 220	0	Mirefen
