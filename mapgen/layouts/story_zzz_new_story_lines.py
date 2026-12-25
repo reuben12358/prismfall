@@ -479,6 +479,40 @@ for _n in ('Amaria (Deliverer Cameo)', 'Titania (Deliverer Cameo)', 'Deliverer L
 # 88). They have a Gym version (v61, at the cap). Found walking Chapter 17, 2026-12-26.
 for _n in ('Lyra (Leafeon)', 'Aria (Vaporeon)', 'Cadence (Jolteon)', 'Sona (Espeon)', 'Forte (Flareon)', 'Noct (Umbreon)', 'Lento (Glaceon)', 'Carol (Sylveon)'):
     SUB.setdefault(453, {}).setdefault('Princess ' + _n, []).append((', 60)', ', 61)'))
+# Gym 18's six house trainers fought with the road's blocks: the same people with the same teams stand on the Gloamwood, the
+# Wyrmspine and in the Wyrmscar Rift. In the Weighing Hall five of them have Dragon teams of their own (v83; Valdr, who
+# fought as "Ashkaar Soldier Soldier", has a block in his own name). Hjal & Ama keep theirs: it is all Dragon already.
+# Found walking Chapter 18, 2026-12-26.
+for _m, _n, _was, _to in ((471, 'Dragon-Tamer Isolde', ':COOLTRAINER_F, "Isolde")', ':COOLTRAINER_F, "Isolde", 83)'),
+                          (471, 'Ember-Rider Vharn', ':ASHKAAR_EMBER_RIDER, "Vharn")', ':ASHKAAR_EMBER_RIDER, "Vharn", 83)'),
+                          (472, 'Wyrm-Rider Ashild', ':ASHKAAR_EMBER_RIDER, "Ashild")', ':ASHKAAR_EMBER_RIDER, "Ashild", 83)'),
+                          (472, 'Wyrm-Rider Kessa', ':ASHKAAR_EMBER_RIDER, "Kessa")', ':ASHKAAR_EMBER_RIDER, "Kessa", 83)'),
+                          (473, 'Wyrm-Rider Valdr', ':ASHKAAR_SOLDIER_M, "Soldier", 2)', ':ASHKAAR_EMBER_RIDER, "Valdr")')):
+    SUB.setdefault(_m, {}).setdefault(_n, []).append((_was, _to))
+# The Observers' Mesa (929: a puzzle box, a Rare Candy) is up a goat-path off the Glass Dunes that opened on
+# pfm?(:war_battle_done), which only the old war's legend scene sets: no new save could ever climb it. There it opens when
+# the Battle of the Glass Dunes is over (RB_CH18_STEP 4). Found walking Chapter 18, 2026-12-26.
+SUB.setdefault(926, {}).setdefault('Goat-path', []).append(
+    ('pfm?(:war_battle_done)', 'pfm?(:war_battle_done) || ($game_switches[195] && $game_variables[167] >= 4)'))
+# Thornwatch's Bell-Ringer Peal fought as "Ashkaar Soldier Soldier" (a Magcargo and a Druddigon) and then praised his
+# Bronzong. He has a block in his own name, with the Bronzong. Found walking Chapter 18, 2026-12-26.
+SUB.setdefault(870, {}).setdefault('Bell-Ringer Peal', []).append((':ASHKAAR_SOLDIER_M, "Soldier")', ':GENTLEMAN, "Peal")'))
+# Five stewards still offered to open their puzzle for anybody who asked ("Casual / Skip", "Puzzle Skip"), with no password
+# and at any difficulty: Gym 17's Gallery Herald and Gym 18's four. Reuben, 2026-12-20: "we want people to experience our
+# puzzles, no matter how bullshit they are". The Herald's offer now waits on pfp_skip? like every other Gym's (the password
+# is gone, so it never comes); Gym 18's menus lose the entry and its branch. Hints and resets stay. Found walking
+# Chapters 17 and 18, 2026-12-26.
+SUB.setdefault(453, {}).setdefault('Gallery Herald', []).append(
+    ('if !$game_switches[387] && pbConfirmMessage(', 'if !$game_switches[387] && (pfp_skip? rescue false) && pbConfirmMessage('))
+for _m, _n, _was, _to, _branch in (
+        (470, 'Gate Steward', '_INTL("Lower bridge (Casual / Skip)"), _INTL("Leave")], 3)', '_INTL("Leave")], 2)', 'elsif c == 1'),
+        (471, 'Spine Apprentice', '_INTL("Hold Tide at Low (Casual / Skip)"), _INTL("Leave")], 3)', '_INTL("Leave")], 2)', 'elsif c == 1'),
+        (472, 'Tamer Ingrid', '], 6)', '], 5)', 'elsif c == 4'),
+        (473, 'Treasury Steward', '], 5)', '], 4)', 'elsif c == 3')):
+    SUB.setdefault(_m, {}).setdefault(_n, []).extend([(_was, _to), (_branch, 'elsif false')])
+# (these two menus are written one entry to a line: the entry goes, its line stays empty)
+SUB[472]['Tamer Ingrid'].append(('_INTL("Open Gate (Casual / Skip)"),', ''))
+SUB[473]['Treasury Steward'].append(('_INTL("Lower Bridge (Casual / Skip)"),', ''))
 for _m, _evs in LEVELS.items():
     for _name, _pairs in _evs.items(): SUB.setdefault(_m, {}).setdefault(_name, []).extend(_pairs)
 

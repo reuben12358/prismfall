@@ -241,10 +241,9 @@ events:
     commands:
     - {script: "pbMessage(_INTL(\"Spine Apprentice: Wyrm's Spine recalls every trail you conquered across Velmora — Rock Smash, Strength, Rock Climb, and Waterfall\
         \ — while timing the 10-step Magma Tide (15 steps on Casual)!\"))\nc = pbMessage(_INTL(\"Need assistance with the Magma Tide?\"), [_INTL(\"Reset Tide to Low\"\
-        ), _INTL(\"Hold Tide at Low (Casual / Skip)\"), _INTL(\"Leave\")], 3)\nif c == 0\n  $game_variables[390] = 0\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"\
-        Spine Apprentice: The magma ebbs back to Low Tide! Cross cleanly across the crust!\"))\nelsif c == 1\n  $game_switches[394] = true\n  $game_variables[390]\
-        \ = 0\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Spine Apprentice: The tide sluices are pinned open — every crust bridge will hold steady.\"))\n\
-        end"}
+        ), _INTL(\"Leave\")], 2)\nif c == 0\n  $game_variables[390] = 0\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Spine Apprentice: The magma ebbs back\
+        \ to Low Tide! Cross cleanly across the crust!\"))\nelsif false\n  $game_switches[394] = true\n  $game_variables[390] = 0\n  $game_map.need_refresh = true\n\
+        \  pbMessage(_INTL(\"Spine Apprentice: The tide sluices are pinned open — every crust bridge will hold steady.\"))\nend"}
 - type: event
   name: Dragon-Tamer Isolde
   at: [5, 16]
@@ -255,7 +254,7 @@ events:
     commands:
     - {script: "if $game_self_switches[[471, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Dragon-Tamer Isolde: Strong footing! Heave the Strength boulder at the north\
         \ corner to drop the central sluice bridge.\"))\nelse\n  pbMessage(_INTL(\"Dragon-Tamer Isolde: Made it across the first magma crust? Good — let's weigh your\
-        \ team before you heave that counterweight!\"))\n  setBattleRule(\"field\", :DRAGONS_DEN)\n  if TrainerBattle.start(:COOLTRAINER_F, \"Isolde\")\n    $game_self_switches[[471,\
+        \ team before you heave that counterweight!\"))\n  setBattleRule(\"field\", :DRAGONS_DEN)\n  if TrainerBattle.start(:COOLTRAINER_F, \"Isolde\", 83)\n    $game_self_switches[[471,\
         \ @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Dragon-Tamer Isolde: Strong footing! Heave the Strength boulder at the\
         \ north corner to drop the central sluice bridge.\"))\n  end\nend"}
 - type: event
@@ -268,7 +267,7 @@ events:
     commands:
     - {script: "if $game_self_switches[[471, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Ember-Rider Vharn: Worthy of the climb! Ascend the steaming waterfall right behind\
         \ me to reach the summit crest.\"))\nelse\n  pbMessage(_INTL(\"Ember-Rider Vharn: Only one waterfall left between you and the Statue Court — show me your\
-        \ heat!\"))\n  setBattleRule(\"field\", :DRAGONS_DEN)\n  if TrainerBattle.start(:ASHKAAR_EMBER_RIDER, \"Vharn\")\n    $game_self_switches[[471, @event_id,\
+        \ heat!\"))\n  setBattleRule(\"field\", :DRAGONS_DEN)\n  if TrainerBattle.start(:ASHKAAR_EMBER_RIDER, \"Vharn\", 83)\n    $game_self_switches[[471, @event_id,\
         \ \"A\"]] = true\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Ember-Rider Vharn: Worthy of the climb! Ascend the steaming waterfall right behind\
         \ me to reach the summit crest.\"))\n  end\nend"}
 raw: data/raw/471.npy

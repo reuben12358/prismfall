@@ -538,15 +538,15 @@ events:
     move: fixed
     commands:
     - {script: "st = ($PokemonGlobal.pf_puzzle ||= {})\nc = pbMessage(_INTL(\"Treasury Steward: Balance Scale A to 9 tons and Scale B to 10 tons using the 5 hoard\
-        \ weights (1, 2, 3, 5, 8).\"), [\n  _INTL(\"Check Scales & Tide\"),\n  _INTL(\"Hint\"),\n  _INTL(\"Reset Hoard & Low Tide\"),\n  _INTL(\"Lower Bridge (Casual\
-        \ / Skip)\"),\n  _INTL(\"Leave\")\n], 5)\nif c == 0\n  pbMessage(_INTL(\"Scale A: {1}/9 · Scale B: {2}/10 · Magma Tide: {3}.\", $game_variables[391].to_i,\
-        \ $game_variables[392].to_i, $game_variables[390].to_i == 0 ? \"LOW\" : \"HIGH\"))\nelsif c == 1\n  pbMessage(_INTL(\"Steward Hint: The slow 8-ton chest can\
-        \ only make the reinforced east causeway to Scale B (2 low-tide hauls via the pier). Put 2+8 on Scale B (=10), and 1+3+5 on Scale A (=9)!\"))\nelsif c ==\
-        \ 2\n  st[:g18_piles] = {1 => :V, 2 => :V, 3 => :V, 5 => :V, 8 => :V}\n  $game_variables[391] = 0; $game_variables[392] = 0; $game_variables[390] = 0\n  $game_map.need_refresh\
-        \ = true\n  pbMessage(_INTL(\"Steward: All five hoard piles returned to the vault and magma tide calmed to Low!\"))\nelsif c == 3\n  st[:g18_piles] = {1 =>\
-        \ :A, 2 => :B, 3 => :A, 5 => :A, 8 => :B}\n  $game_variables[391] = 9; $game_variables[392] = 10; $game_variables[390] = 0\n  $game_switches[391] = true\n\
-        \  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Steward: Both hoard scales are balanced and the north drawbridge stands down — step north to rest before\
-        \ facing Warden Sigrun!\"))\nend"}
+        \ weights (1, 2, 3, 5, 8).\"), [\n  _INTL(\"Check Scales & Tide\"),\n  _INTL(\"Hint\"),\n  _INTL(\"Reset Hoard & Low Tide\"),\n  \n  _INTL(\"Leave\")\n],\
+        \ 4)\nif c == 0\n  pbMessage(_INTL(\"Scale A: {1}/9 · Scale B: {2}/10 · Magma Tide: {3}.\", $game_variables[391].to_i, $game_variables[392].to_i, $game_variables[390].to_i\
+        \ == 0 ? \"LOW\" : \"HIGH\"))\nelsif c == 1\n  pbMessage(_INTL(\"Steward Hint: The slow 8-ton chest can only make the reinforced east causeway to Scale B\
+        \ (2 low-tide hauls via the pier). Put 2+8 on Scale B (=10), and 1+3+5 on Scale A (=9)!\"))\nelsif c == 2\n  st[:g18_piles] = {1 => :V, 2 => :V, 3 => :V,\
+        \ 5 => :V, 8 => :V}\n  $game_variables[391] = 0; $game_variables[392] = 0; $game_variables[390] = 0\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"\
+        Steward: All five hoard piles returned to the vault and magma tide calmed to Low!\"))\nelsif false\n  st[:g18_piles] = {1 => :A, 2 => :B, 3 => :A, 5 => :A,\
+        \ 8 => :B}\n  $game_variables[391] = 9; $game_variables[392] = 10; $game_variables[390] = 0\n  $game_switches[391] = true\n  $game_map.need_refresh = true\n\
+        \  pbMessage(_INTL(\"Steward: Both hoard scales are balanced and the north drawbridge stands down — step north to rest before facing Warden Sigrun!\"))\n\
+        end"}
 - type: event
   name: Wyrm-Rider Valdr
   at: [5, 19]
@@ -557,8 +557,8 @@ events:
     commands:
     - {script: "if $game_self_switches[[473, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Wyrm-Rider Valdr: Clean fight! Scale A needs 9 tons — leave the 8-ton chest for\
         \ the eastern causeway.\"))\nelse\n  pbMessage(_INTL(\"Wyrm-Rider Valdr: Crossing the west magma crust to Scale A? Prove you can handle Ashkaar's fire first!\"\
-        ))\n  setBattleRule(\"field\", :DRAGONS_DEN)\n  if TrainerBattle.start(:ASHKAAR_SOLDIER_M, \"Soldier\", 2)\n    $game_self_switches[[473, @event_id, \"A\"\
-        ]] = true\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Wyrm-Rider Valdr: Clean fight! Scale A needs 9 tons — leave the 8-ton chest for the eastern\
+        ))\n  setBattleRule(\"field\", :DRAGONS_DEN)\n  if TrainerBattle.start(:ASHKAAR_EMBER_RIDER, \"Valdr\")\n    $game_self_switches[[473, @event_id, \"A\"]]\
+        \ = true\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Wyrm-Rider Valdr: Clean fight! Scale A needs 9 tons — leave the 8-ton chest for the eastern\
         \ causeway.\"))\n  end\nend"}
 - type: event
   name: Dragon-Tamers Hjal & Ama

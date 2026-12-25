@@ -157,7 +157,7 @@
 | **The Hearth in the Whiteout** `IS_YUKI_HEARTH` | 11 | `badges >= 9` | Rimeholt Guide · Rimeholt Snowfield (300) | ★★★ · 62 | Investigate the Froslass Yuki-onna myth on Lake Rime — discovering a grieving spirit freezing footprints only to steer travellers away from thin crevasses. | DAWNSTONE, ICYROCK; +3 pts |  | wired |
 | **A Sand-Digger** `ER_C11_1` | 11 | `badges >= 10` | Anchorhold Trader · Anchorhold (730) | ★ ·  | Show the trader a Sandshrew. | $1800, EXPCANDYL x3; +1 pts |  | wired |
 | **The Lost Ledger** `ER_C11_3` | 11 | `badges >= 10` | Rime Keep Steward · Skaldfast - Rime Keep (922) | ★ ·  | Find the steward's ledger in the Lower Gantries. | $1800, EXPCANDYL x3; +1 pts |  | wired |
-| **The Saga of the Glass Dunes** `IS_SAGA_OF_THE_ICE` | 15 | `badges >= 13` | Bersi Gullsong · Skaldfast (921) | ★★★★★ · 70 | Bersi wants to sing the war. Truthfully, for once. He needs a witness who stood on the glass. | Lapras "Saga" Lv 45 (WATERABSORB); +5 pts | War choices (war_climax / war_terms): the saga's words follow what you chose | wired |
+| **The Saga of the Glass Dunes** `IS_SAGA_OF_THE_ICE` | 15 | `(badges >= 18 && var(167) >= 4 && choice(:ch12_ruin_ponr) != :ruin) or (!switch(195) && badges >= 13)` | Bersi Gullsong · Skaldfast (921) | ★★★★★ · 92 | Bersi wants to sing the war. Truthfully, for once. He needs a witness who stood on the glass. | Lapras "Saga" Lv 45 (WATERABSORB); +5 pts | War choices (war_climax / war_terms): the saga's words follow what you chose | wired |
 | **The Causeway Matriarch** `IS_CAUSEWAY_MATRIARCH` | 18 | `badges >= 16` | the Matriarch · the Frostflat Causeway at low tide (560) | ★ · 87 | A Kangaskhan the size of a hut has taken the Frostflat Causeway. | KANGASKHANITE; +3 pts |  | wired |
 
 ### The Prize Exchange — Zenith
@@ -5284,7 +5284,7 @@ After the Thaw, the lower town is going under. Three families won't leave withou
 
 #### The Saga of the Glass Dunes (`IS_SAGA_OF_THE_ICE`)
 
-*Chapter 15 · Bersi Gullsong, Skaldfast (map 921) · rank 5 · 5 points · unlock `badges >= 13`*
+*Chapter 15 · Bersi Gullsong, Skaldfast (map 921) · rank 5 · 5 points · unlock `(badges >= 18 && var(167) >= 4 && choice(:ch12_ruin_ponr) != :ruin) or (!switch(195) && badges >= 13)`*
 
 Bersi wants to sing the war. Truthfully, for once. He needs a witness who stood on the glass.
 
@@ -5307,7 +5307,7 @@ Bersi wants to sing the war. Truthfully, for once. He needs a witness who stood 
     - [se]
     - *Bersi lowers his voice instead of raising it. For the first time in thirty winters, every drinking horn in Skaldfast sets down softly.*
     - **Bersi Gullsong** _(neutral)_: 'Skaldfast marched onto sand that remembered salt. The flood met the cinder, and the dunes turned to clear green glass beneath boots that only wanted home.'
-    - [if `flag(:WAR_STOPPED)`]
+    - [if `flag(:WAR_STOPPED) || switch(195)`]
       - **Bersi Gullsong** _(happy)_: 'And between two drawn banners stood one traveller who refused to feed the fire — and both hosts laid their steel down on the glass.'
     - [else]
       - **Bersi Gullsong** _(sad)_: 'Steel met steel upon the molten plain, and the smoke wrote names neither Dominar nor Thane could unsay before dusk.'
@@ -6487,7 +6487,7 @@ The Exchange's highest prize: enter a machine of your own design in the Cogswort
       - on won:
         - [heal]
         - **Registrar Odalys Venn** _(neutral)_: Round Two — Stress Test under live load!
-        - [trainer battle] SCIENTIST Emeric (v0) on `:FACTORY`
+        - [trainer battle] SCIENTIST Emeric (v60) on `:FACTORY`
           - on won:
             - [heal]
             - **Registrar Odalys Venn** _(shocked)_: Final Round — the Directorate's champion entrant! Watch out — the surge is blowing the floor to Scrapyard!

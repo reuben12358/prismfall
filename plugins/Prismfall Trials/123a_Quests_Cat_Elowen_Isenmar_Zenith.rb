@@ -338,8 +338,12 @@ tr.quest(:IS_SINKING_QUARTER, {
 #===============================================================================
 tr.quest(:IS_SAGA_OF_THE_ICE, {
   :trial => :ISENMAR, :title => "The Saga of the Glass Dunes", :giver => "Bersi Gullsong", :map => 921,
-  :where => "Skaldfast", :rank => 5, :points => 5, :rec_level => 70, :chapter => 15,
-  :unlock => "badges >= 13", :board => true, :tags => [:war, :final_trial],
+  :where => "Skaldfast", :rank => 5, :points => 5, :rec_level => 92, :chapter => 15,
+  # On the new story Skaldfast opens in Chapter 13 and the Battle of the Glass Dunes is the end of Chapter 18 (V167
+  # RB_CH18_STEP 4), so "you stood on the glass" has to wait for it; nobody sings it for the Ruin route, which never went.
+  # There the war is always stopped by then (the ceasefire, or the line you held), and the old war flags are never set.
+  :unlock => "(badges >= 18 && var(167) >= 4 && choice(:ch12_ruin_ponr) != :ruin) or (!switch(195) && badges >= 13)",
+  :board => true, :tags => [:war, :final_trial],
   :summary => "Bersi wants to sing the war. Truthfully, for once. He needs a witness who stood on the glass.",
   :steps => { :ask => "Tell Bersi what really happened on the Glass Dunes.",
               :sing => "Hear the saga in the great hall of Skaldfast." },
@@ -359,7 +363,7 @@ tr.quest(:IS_SAGA_OF_THE_ICE, {
           { :se => "Anim/HealBell" },
           "Bersi lowers his voice instead of raising it. For the first time in thirty winters, every drinking horn in Skaldfast sets down softly.",
           [:BERSI_GULLSONG, :neutral, "'Skaldfast marched onto sand that remembered salt. The flood met the cinder, and the dunes turned to clear green glass beneath boots that only wanted home.'"],
-          { :if => "flag(:WAR_STOPPED)", :then => [
+          { :if => "flag(:WAR_STOPPED) || switch(195)", :then => [
             [:BERSI_GULLSONG, :happy, "'And between two drawn banners stood one traveller who refused to feed the fire — and both hosts laid their steel down on the glass.'"]
           ], :else => [
             [:BERSI_GULLSONG, :sad, "'Steel met steel upon the molten plain, and the smoke wrote names neither Dominar nor Thane could unsay before dusk.'"]

@@ -144,9 +144,9 @@ events:
     commands:
     - {script: "if $game_self_switches[[@map_id, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Bell-Ringer Peal: What a ring! My Bronzong hasn't echoed like that in years!\"\
         ))\nelse\n  pbMessage(_INTL(\"Bell-Ringer Peal: I'm the bell-ringer of Thornwatch — thirty years of brass and sound! Care for a quick acoustic exhibition?\"\
-        ))\n  if pbConfirmMessage(_INTL(\"Spar with Bell-Ringer Peal?\"))\n    if TrainerBattle.start(:ASHKAAR_SOLDIER_M, \"Soldier\")\n      pbMessage(_INTL(\"Bell-Ringer\
-        \ Peal: Clear as a silver chime! Here's a fresh Full Restore for the Wyrmspine.\"))\n      pbReceiveItem(:FULLRESTORE)\n      $game_self_switches[[@map_id,\
-        \ @event_id, \"A\"]] = true\n    end\n  end\nend"}
+        ))\n  if pbConfirmMessage(_INTL(\"Spar with Bell-Ringer Peal?\"))\n    if TrainerBattle.start(:GENTLEMAN, \"Peal\")\n      pbMessage(_INTL(\"Bell-Ringer Peal:\
+        \ Clear as a silver chime! Here's a fresh Full Restore for the Wyrmspine.\"))\n      pbReceiveItem(:FULLRESTORE)\n      $game_self_switches[[@map_id, @event_id,\
+        \ \"A\"]] = true\n    end\n  end\nend"}
 - type: event
   name: Elowen Charcoal & Herb Vendor
   at: [7, 33]

@@ -141,7 +141,7 @@ events:
   pages:
   - trigger: action
     commands:
-    - if: pfm?(:war_battle_done)
+    - if: pfm?(:war_battle_done) || ($game_switches[195] && $game_variables[167] >= 4)
       then:
       - A goat-path up the sandstone to the mesa, where the Directorate's white tents stand.
       - {se: Door exit}

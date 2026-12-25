@@ -236,9 +236,9 @@ events:
     commands:
     - {script: "pbMessage(_INTL(\"Gate Steward: The roost counts. It always counts. Heave BOTH hoard piles — the 2-ton west boulder and the 3-ton east boulder — to\
         \ balance 5 tons and lower the magma bridge.\"))\nif !$game_switches[393]\n  c = pbMessage(_INTL(\"Need help with the Gate Scale?\"), [_INTL(\"Check pan weight\"\
-        ), _INTL(\"Lower bridge (Casual / Skip)\"), _INTL(\"Leave\")], 3)\n  if c == 0\n    pbMessage(_INTL(\"Current Gate Pan weight: {1} / 5 tons.\", $game_variables[391].to_i))\n\
-        \  elsif c == 1\n    $game_switches[393] = true\n    $game_variables[391] = 5\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Gate Steward: The\
-        \ iron drawbridge is lowered for you. Proceed north to Wyrm's Spine!\"))\n  end\nend"}
+        ), _INTL(\"Leave\")], 2)\n  if c == 0\n    pbMessage(_INTL(\"Current Gate Pan weight: {1} / 5 tons.\", $game_variables[391].to_i))\n  elsif false\n    $game_switches[393]\
+        \ = true\n    $game_variables[391] = 5\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Gate Steward: The iron drawbridge is lowered for you. Proceed\
+        \ north to Wyrm's Spine!\"))\n  end\nend"}
 - type: sign
   name: Heir Mastery Plaque
   at: [16, 13]
