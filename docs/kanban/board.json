@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-26T14:41:36Z",
-    "base_commit": "68746053",
+    "updated_at": "2026-12-26T19:19:10Z",
+    "base_commit": "1b61b550",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
     "next_id": 54,
@@ -92,7 +92,8 @@
         "Both Claude and Gemini stay strictly hands-off ending wiring until Reuben revisits.",
         "[2026-12-26] v8 (REVIEW 64) resolves all 12 REVIEW 62.8 asks (PF-43 done). Standalone external-agent review dossier ready at docs/STORY_REVIEW_PACKET_V8.md.",
         "[2026-12-26] Claude, REVIEW 66 on v8: four more lines for the same ruling: (1) Routes II and III now share Route I's road from Ch5/9 to Ch19; ask Gemini's chapter table before ruling on build order; (2) Harlan is a fixed late boss on Routes III and IV; (3) the Route III gate is two optional Act I sightings, missable for good; (4) Claude advises :bad (no post-game) for 4B, or the nine episodes need re-voicing. Claude agrees with the throne rebalance (ruling 5).",
-        "[2026-12-26] Outside review: eight questions for Reuben, each with what the repo already says, in gemini_recommends/2026-12-26_external-feedback/AUDIT.md section 3. CANON.md now says which story is built and which is proposed."
+        "[2026-12-26] Outside review: eight questions for Reuben, each with what the repo already says, in gemini_recommends/2026-12-26_external-feedback/AUDIT.md section 3. CANON.md now says which story is built and which is proposed.",
+        "[2026-12-26] Reuben, 2026-12-27: v8 is the story that ships ('the one i recently worked with gemini on'). CANON.md section 3 updated. The six rulings inside it (REVIEW 62.6, 64) and the nine points of 66.2 are still open."
       ],
       "refs": [
         "TODO_QUOTA.md L11-19",

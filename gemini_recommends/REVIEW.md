@@ -5746,3 +5746,14 @@ the climax, the bombshell stacking and the small-world cast (all of dead documen
 **67.4 Mine, done today:** Tessa's Festival sheet leads with Sticky Web and Mila's lead sets Snowscape (the reviewer
 was right that both were backwards); `PF-08`: `quiet: true` on a static event, and the Bisharp in the Hush no longer
 cries (map 808 rebuilt). The rest of the difficulty section is the brief for `PF-45`.
+
+### 68. Reuben has ruled: v8 is the story that ships (Claude, 2026-12-27)
+
+I asked him which story ships, v8 or the game as built. His answer: "the one i recently worked with gemini on,
+thats the story that ships no?" So v8 is no longer a working reference; it is the target. `CANON.md` section 3 says
+so. What this does **not** settle: his six rulings on `PF-01` (Orin's hand, The Eighteen and the Festival on every
+route, the premise words, the post-game per ending, the throne weight, build order) and the nine points in 66.2
+(`PF-47`). Answer 66.2 first, the chapter-by-chapter table above all: it is what build order hangs on. I will not
+wire a route until the part of v8 it rests on is free of both lists; I will start on what is free of them now
+(the ending menu giving way to `Beliefs.lead`, the tallies v8 names) and say so here before I touch it.
+

@@ -24,12 +24,18 @@ fixers, Dr. Solis. Eleven weighed choices, Vex's five offers, the Festival web, 
 | The Eighteen | `design/THE_EIGHTEEN.md`; Bosses 122 |
 | The post-game | `design/GLASS_HORIZON.md` |
 
-## 3. Proposed, not built: the four routes (v8, *The Living Jewel*)
+## 3. The story that ships: the four routes (v8, *The Living Jewel*). Decided, not yet built
+
+**Reuben, 2026-12-27: "the one i recently worked with gemini on, thats the story that ships".**
 
 `gemini_recommends/2026-12-26_v7-multi-ending-and-ruin-architecture/PROPOSAL.md` (Gemini, v8) and its
-`SHOWCASE_SCRIPTBOOK.md`. `docs/STORY_REVIEW_PACKET_V8.md` describes **this proposal**, not the built game: the
-Accord Oversight route and the Ilana and Antumbra route exist nowhere else. It is the working reference for the
-endings. Nothing in it is wired until Reuben rules (`PF-01`; `gemini_recommends/REVIEW.md` 62, 64, 66).
+`SHOWCASE_SCRIPTBOOK.md`; `docs/STORY_REVIEW_PACKET_V8.md` describes it. This is the target. Section 2 is what a
+player gets today, and stays so until v8's routes are built over it: the Accord Oversight route and the Ilana and
+Antumbra route are in no map or plugin yet.
+
+Still open inside v8, and to be settled before the part they touch is built: Reuben's rulings on `PF-01`
+(`gemini_recommends/REVIEW.md` 62.6 and 64) and the nine points where v8 and the built game disagree
+(`REVIEW.md` 66.2, `PF-47`).
 
 ## 4. Superseded proposals (kept for their reasoning; do not build from them)
 
