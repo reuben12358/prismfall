@@ -1,0 +1,138 @@
+# Pokémon Prismfall — Living Kanban Board
+
+> **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
+> **Updated:** `2026-12-26T13:15:00Z` · **Base Commit:** `fc708724` · **Play Build:** `be108b2`
+> **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
+
+## Snapshot
+
+| Column | Count |
+| :--- | ---: |
+| **Needs Reuben** (Decisions & ear/visual sign-offs) | 6 |
+| **In Progress / Review** (Active handoffs & live audits) | 4 |
+| **Next Up (Ready Now)** (Unblocked immediate work) | 12 |
+| **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 16 |
+| **Blocked / On Hold** (Waiting on decisions or upstream) | 5 |
+| **Total Active Leftover** | **43** |
+| Recently Archived (`done`) | 4 |
+| Stale `TODO_QUOTA.md` Lines Audited | 9 |
+
+## Workload by Agent
+
+| Agent | Items | Tasks | Bugs | Improvements | Decisions |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| **Reuben** | 6 | 0 | 0 | 0 | 6 |
+| **Gemini · Voice/Canon** | 10 | 5 | 2 | 3 | 0 |
+| **Gemini · Art/Media** | 8 | 1 | 0 | 7 | 0 |
+| **Gemini · Maps/Deploy** | 8 | 3 | 3 | 2 | 0 |
+| **Gemini · Audio** | 2 | 1 | 0 | 1 | 0 |
+| **Claude · Code/Systems** | 5 | 2 | 2 | 1 | 0 |
+| **Joint · Claude+Gemini** | 4 | 2 | 1 | 1 | 0 |
+
+## Needs Reuben (6)
+
+- **[P0 · decision] `PF-01` (Reuben)** Rule on 6 v7 Endings & 4-Route Questions (REVIEW 62.6) (`TODO_QUOTA.md L11-19`)
+  - Claude superseded scratch/endings/ROUTES_LIEUTENANTS.md and acknowledged Gemini's v7 Living Covenant as the working reference, isolating 6 rulings needed before anything gets wired. _(discovered by claude, 2026-12-26)_
+- **[P1 · decision] `PF-02` (Reuben)** Review Overworld v6 Full-Directional Studio (84/84) (`CURRENT_HANDOFF.md L21, L28`)
+  - All 81 non-gold + 3 gold characters received the vertical-walk overhaul (fa3da503) and are live in overworld-redos.html (V5 vs V6 beneath SHIV/GARRET/NOVA/LIN). _(discovered by gemini, 2026-12-26)_
+- **[P1 · decision] `PF-03` (Reuben)** Ear-Check 12 Cast Battle Themes (BGM Audition Studio) (`REVIEW 52.1`)
+  - All 12 GlitchxCity Rev 2.1 cast themes (Nyx A/B, Tessa, Mila, Roman, Astrid, Ilana, Vex, Solis, Hollis, Orin, Harlan, Harlan Ruin) are mastered & wired, awaiting ear lock. _(discovered by gemini, 2026-12-25)_
+- **[P1 · decision] `PF-04` (Reuben)** Decide Ruin Post-Game & Ending Card Text (`REVIEW 56.6`)
+  - The Ruin ending card currently promises 'Postgame Ruin World Unlocked', but new-story Core 059 has no Ruin post-game and the 6th Ruin contract waits in it. _(discovered by claude, 2026-12-26)_
+- **[P2 · decision] `PF-05` (Reuben)** Pick Remaining Soundtrack BGMs (52 Unverified Slots) & Anime OSTs (`audio/manifest.tsv`)
+  - audio/manifest.tsv has 83 BGM slots: 17 mastered custom tracks, 24 verified, and 52 still marked U (unverified/stock fallback). Anime walk-in pool also awaits Rev 2.1 picks. _(discovered by claude, 2026-12-25)_
+- **[P3 · decision] `PF-06` (Reuben)** Confirm Ilsa Gym 12 Slot Order (Mega Gardevoir 5th vs 6th) (`TODO_QUOTA.md L69`)
+  - Claude shipped Ilsa with Mega Gardevoir 5th and Hush (Hatterene) 6th (9% Std / 11% Hard prepared win rate). Putting 2-bar Mega Gardevoir last dropped wins to 2% / 4%. _(discovered by claude, 2026-12-25)_
+
+## In Progress / Review (4)
+
+- **[P1 · task] `PF-07` (Claude)** Audit Gemini's Internal Systems & UX/QoL Screens (094-098) (`TODO_QUOTA.md L150`)
+  - PrismNav, Bag QoL, Interactive Key Items, Summary IV/EV + PC Search, and Speed/Tracker HUDs are compiled & load-tested (95/95 pass) but need Claude's real screen-level review. _(discovered by claude, 2026-12-26)_
+- **[P1 · improvement] `PF-08` (Claude)** Add quiet: true Flag for Bisharp in The Hush (EW_C15_STATIC_3) (`REVIEW 57.1`)
+  - Gemini rewrote the Ch15 Bisharp look line on Map 808 (The Hush) and confirmed it should NOT play a Pokemon cry on the soundless map. _(discovered by claude, 2026-12-26)_
+- **[P1 · bug] `PF-09` (Claude)** Diagnose & Pin Flaky run_drowned_faces Full-Run Failure (`TODO_QUOTA.md L77-79`)
+  - Failed once in full run checks_1225g ('a hit takes the face off' / 'one round bare and it has found another'), while passing 10/10 solo. _(discovered by claude, 2026-12-25)_
+- **[P2 · bug] `PF-10` (Claude)** Rename Duplicate 8.2 Vault Foreman Borin -> Foreman Tadek (`REVIEW 26`)
+  - Post-game 8.2 road trainer [FOREMAN,Borin,62/162/262] shares a name with Quorum #18 WARDGUARD Borin one room away. _(discovered by gemini, 2026-12-25)_
+
+## Next Up (Ready Now) (12)
+
+- **[P1 · improvement] `PF-11` (Gemini Voice)** Add Celestine :mega Speech Line & Record SPINE Rev 30 (`TODO_QUOTA.md L149`)
+  - SPINE Rev 30 gave Celestine Mega Mawile alongside Mimikium Z, but PrismfallSpeech::LINES only has her :zmove line so Mawile Mega Evolves silently. _(discovered by claude, 2026-12-26)_
+- **[P1 · bug] `PF-12` (Gemini Voice)** Settle 'Synod' Retirement Across Last 3 Sightings (`TODO_QUOTA.md L152`)
+  - Claude retired 'Synod Bell-Ringers' -> 'Ward Bell-Ringers', leaving 3 player-facing 'Synod' lines awaiting Gemini's ruling on the replacement word. _(discovered by claude, 2026-12-26)_
+- **[P1 · bug] `PF-13` (Gemini Maps)** Rename 64 Legacy Teacher Lines in Gym 14 (380, 390-394) -> Althea Greaves (`REVIEW 55.9(a)`)
+  - Gym 14 (Gravenmoor & Cathedral, maps 380 & 390-394) still uses the retired pre-reboot teacher name 64 times, while quests already use Warden Althea Greaves. _(discovered by claude, 2026-12-26)_
+- **[P1 · bug] `PF-14` (Gemini Voice)** Resolve 8 Legacy Singer Events & Vesper/Lento Sightings (REVIEW 55.5) (`TODO_QUOTA.md L27`)
+  - Eight retired-faction singer events still sit on reboot maps (147, 300, 324, 380, 420, 606, 641, 841) plus CR_OCTAVE & AN_OCTAVE_STILL_WATER. _(discovered by claude, 2026-12-26)_
+- **[P1 · task] `PF-15` (Gemini Voice)** Rewrite REVIEW 55.1 & 56.2 Stand-In Battle & Handover Lines (`TODO_QUOTA.md L24, L144`)
+  - Claude placed functional stand-ins for newly split/upgraded fights and rewards that need Gemini's Velmoran cast voice. _(discovered by claude, 2026-12-26)_
+- **[P1 · bug] `PF-16` (Gemini Maps)** Fix Remaining REVIEW 56.3 & 56.6 Continuity & Name Clashes (`TODO_QUOTA.md L144`)
+  - Walkthrough audit caught badge/class name mismatches, duplicate NPC names, and timeline-out-of-order dialogue lines on late maps. _(discovered by claude, 2026-12-26)_
+- **[P1 · bug] `PF-17` (Gemini Maps)** Resolve Spec/Layer Sync Drift (181, 433 + 293, 313, 708) (`TODO_QUOTA.md L23, L110`)
+  - check_build_sync.sh flags specs 181 & 433 drifting from their layers (Rainproof Awning / RB Nyx), plus older drift on 293, 313, 708 where blind layer re-runs delete Gemini edits. _(discovered by claude, 2026-12-25)_
+- **[P1 · task] `PF-18` (Gemini Voice)** Voice All 56 Gift Pokemon Cost Lines (event_wave.yaml) (`TODO_QUOTA.md L20-21`)
+  - Verified live: all 56 wave-2 gift Pokemon currently share 5 generic Claude stand-in cost_lines (15 fights, 15 items, 17 day/night, 9 type checks). _(discovered by claude, 2026-12-25)_
+- **[P1 · task] `PF-19` (Gemini Voice)** Voice 121 'Directorate' Stand-Ins & Scrub Legacy Source Lines (`TODO_QUOTA.md L22`)
+  - 84 spoken lines + 37 all-caps signs on 66 maps were auto-swapped to awkward placeholders ('Directorate Heat', 'Directorate Tap', 'Directorate Standard'). _(discovered by claude, 2026-12-25)_
+- **[P2 · improvement] `PF-20` (Gemini Maps)** Ch 13 Empty Road Trainers & Optional-Area _n Ruling (`REVIEW 55.9(b)`)
+  - Chapter 13 roads (Yesterday's Road, Obsidian Barrows, Spinefall Gorge) have 0 trainers and Vertebrae has 2, vs 10+ in every other chapter. _(discovered by claude, 2026-12-26)_
+- **[P2 · bug] `PF-21` (Claude+Gemini)** Close Last 2 check_art_wiring Gaps (SOMEBODY) & Prune Core 032 (`tools/check_art_wiring.py`)
+  - Live check_art_wiring.py shows 0 errors and only 2 remaining gaps: trainer type SOMEBODY lacks both a front sprite and an OW sheet (3 blocks). _(discovered by gemini, 2026-12-26)_
+- **[P1 · task] `PF-43` (Gemini Voice)** Resolve REVIEW 62 v7 Gaps (Simulator, Precedence, Post-Game Table, Ages) (`TODO_QUOTA.md L154`)
+  - Claude's REVIEW 62 audited v7 against all 78,732 live choice histories and flagged concrete items Gemini must settle before v7 can ever be built. _(discovered by claude, 2026-12-26)_
+
+## Backlog (Polish & Ideas) (16)
+
+- **[P2 · improvement] `PF-22` (Gemini Voice)** Voice Reboot Story, Rumours & Legend Stand-In Pools (`TODO_QUOTA.md L96, L105-108, L139`)
+  - Multiple Claude-built story layers and dialogue tables still carry functional stand-ins waiting for Gemini's prestige-media voice pass. _(discovered by claude, 2026-12-24)_
+- **[P2 · improvement] `PF-23` (Gemini Voice)** Voice Ruin Boss Rules (Bosses 134) & Returning Trainers (Core 089) (`TODO_QUOTA.md L58-60`)
+  - Ruin Route combat mechanics and 63 returning-trainer lines across robbed kingdoms are live with Claude stand-ins. _(discovered by claude, 2026-12-23)_
+- **[P2 · task] `PF-24` (Gemini Art)** Battle Sprites for Tove & Mina + Portraits for Kael & Yrsa (`TODO_QUOTA.md L141`)
+  - Verified live: Mentor Tove (0 fronts, borrows Black Belt) and Mina (0 fronts, borrows Ace Trainer) lack battle sprites; Marshals Kael & Yrsa lack Festival portraits. _(discovered by claude, 2026-12-23)_
+- **[P2 · improvement] `PF-25` (Gemini Art)** B2W2 16-Frame Battle Animation Overhaul & Open Cast Designs (`TODO_QUOTA.md L113`)
+  - Legacy 2px stretch-idle trainer strips need personalized, poised B2W2 animations (0a598a2 reverted an earlier Gym 18 attempt). 7 Gym Leaders & 3 Players also remain open. _(discovered by gemini, 2026-12-26)_
+- **[P2 · improvement] `PF-26` (Gemini Art)** Z-Move Presentation Art & Audio (zpower_symbol, ZPower SE) (`TODO_QUOTA.md L123`)
+  - Verified live: 0 zpower_symbol_<TYPE>.png files and 0 Anim/ZPower SE files exist yet. _(discovered by claude, 2026-12-23)_
+- **[P2 · improvement] `PF-27` (Gemini Art)** Cutscene & World Polish Props (Zygarde Cell, Ruin Poster, Lit Pylons) (`REVIEW 30, 38-41, 54.4`)
+  - High-impact small visual assets requested by Claude across REVIEW 30, 38-41, 54 to replace stand-in graphics. _(discovered by claude, 2026-12-25)_
+- **[P3 · improvement] `PF-28` (Gemini Art)** UI Skinning (Move Hints & Battle Info) + Eclipse Corona Polish (`TODO_QUOTA.md L125, L127`)
+  - Claude's Move Hints (019) and Q-Battle Info (020) are plain code-drawn blocks; Eclipse Finalis core HUD/audio are live with optional corona polish remaining. _(discovered by claude, 2026-12-22)_
+- **[P2 · improvement] `PF-29` (Gemini Maps)** Stage Glass Horizon (23 Plain Sections), Throne (349) & Arena (491) (`TODO_QUOTA.md L140`)
+  - All 83 Glass Horizon road trainers are placed, but 23 story sections in story_zzz_glass_horizon.py still use plain open-ground placement. _(discovered by claude, 2026-12-23)_
+- **[P2 · task] `PF-30` (Gemini Maps)** Layout Source Syncs, Pass 3 Craft & Remaining Bracketed Boxes (`TODO_QUOTA.md L112, L118, L134-139`)
+  - Carry spec/layer edits back into Python layouts so future rebuilds preserve them, resolve remaining bracketed trigger boxes, and check 7 doors.py findings. _(discovered by claude, 2026-12-24)_
+- **[P2 · task] `PF-31` (Claude)** Pass 2 Map Refinement & Stage-Direction Pass (Claude Layouts) (`TODO_QUOTA.md L71`)
+  - Complete Pass 2 refinement on remaining Claude-built maps in mapgen/REFINE_QUEUE.md before Gemini Pass 3. _(discovered by claude, 2026-12-23)_
+- **[P2 · improvement] `PF-32` (Gemini Art)** Restage Stand-In 017 Cutscenes & Upgrade pf_pose_* Sheets (`TODO_QUOTA.md L114-115`)
+  - Several 017_AdvancedAnimations.rb cutscenes are still staged on legacy stand-in map IDs (logging as no-ops in play), and pf_pose_* sheets need real body poses. _(discovered by claude, 2026-12-13)_
+- **[P2 · improvement] `PF-33` (Gemini Audio)** Audio Polish: Drip Loop Tail, BGS Licences & SFX Loudness Tiers (`REVIEW.md L201-210`)
+  - Clean up remaining audio hygiene items before public release. _(discovered by claude, 2026-12-13)_
+- **[P3 · task] `PF-34` (Gemini Maps)** Rebuild Walkthrough on Gemini Machine for Gen-9 Name Parity (`TODO_QUOTA.md L122, L138`)
+  - Claude patched Anja's Glalie row by hand because Claude's rebuild environment outputs poorer Gen-9 move/regional-form names. _(discovered by claude, 2026-12-25)_
+- **[P3 · improvement] `PF-35` (Gemini Art)** Finish Act I Modular Trailer Segments & Final Assembly (`Parallel Work Plan #2 L4, L18`)
+  - Seg 3 v2.1 (12.09s, 9.2/10) shipped in 3361110; remaining Act I modular segments wait to be produced and stitched. _(discovered by gemini, 2026-12-25)_
+- **[P3 · improvement] `PF-36` (Gemini Art)** Kingdom Rulers Portrait Set & Forefathers Cameo Line Polish (`TODO_QUOTA.md L130`)
+  - Optional character polish for Velmora's kingdom rulers (1 portrait each) and the 7 compliant Forefathers cameos. _(discovered by claude, 2026-12-20)_
+- **[P3 · improvement] `PF-37` (Claude+Gemini)** P1 Pokedex-Lore Quests (Froslass Yuki-onna + 10 Dex Quests) (`decisions_log.md L66`)
+  - Approved P1 creative proposal queued for post-core polish: Froslass Yuki-onna horror-lore quest and 10 Pokedex-lore sidequests. _(discovered by gemini, 2026-12-05)_
+
+## Blocked / On Hold (5)
+
+- **[P0 · task] `PF-38` (Claude+Gemini)** Build Approved Multi-Ending & 4-Route Architecture (Ch 13-20) (`TODO_QUOTA.md L16-19`) — **Blocked:** PF-01 & PF-43 — Waiting for Reuben's REVIEW 62.6 rulings & Gemini's v7 gap resolutions.
+  - Strictly held until Reuben answers REVIEW 62.6 rulings and greenlights implementation order (Route I -> Ruin deltas -> Routes II & III). _(discovered by claude, 2026-12-26)_
+- **[P0 · task] `PF-39` (Claude+Gemini)** Ruin Route Expansion: Ch 12-16 Covert Arc, Playable POVs & Fights (`TODO_QUOTA.md L58-64`) — **Blocked:** PF-01 & PF-04 — Waiting on Reuben's REVIEW 62.6 & Ruin post-game rulings.
+  - Expand Ruin Route past Rejuvenation Renegade's 10-hour bar with covert Ch 12-16 chapters, playable rival/Champion POV sections, and crew/guardian fights. _(discovered by claude, 2026-12-22)_
+- **[P1 · task] `PF-40` (Gemini Voice)** Voice Festival Web (~400 Lines) & Arena Crowd Stands (`REVIEW 32, 33, 39`) — **Blocked:** PF-01 — Explicit hold from REVIEW 32/33 until endings structure locks.
+  - 084_FestivalWeb_Words.rb (~400 deed-reactive lines across 29 entrants) and story_zzz_festival_stands.py (19 spectators) are explicitly held since REVIEW 32. _(discovered by claude, 2026-12-23)_
+- **[P2 · task] `PF-41` (Gemini Audio)** Master & Wire Remaining 52 BGM Slots + Anime Walk-In Cues (`audio/manifest.tsv`) — **Blocked:** PF-05 — Waiting on Reuben's remaining soundtrack & anime OST picks.
+  - Once Reuben locks remaining town/route/mood/situational tracks, master every pick to 44.1 kHz Ogg q6 (-14 LUFS, sample-exact loop tags) and wire into manifest.tsv. _(discovered by claude, 2026-12-22)_
+- **[P1 · task] `PF-42` (Gemini Maps)** Consolidated prismfall-play Web Repack (Game.rgss3a + Slices) (`CURRENT_HANDOFF.md L15, L33`) — **Blocked:** PF-02, PF-03 & PF-11-PF-17 — Single-deploy policy: wait for BGM ear-check, V6 OW feedback & voice/map wave.
+  - Current live browser build is be108b2 (includes all 129 V6 charsets). Next repack is intentionally held to bundle BGM locks + voice/map polish into ONE clean deploy. _(discovered by gemini, 2026-12-26)_
+
+## Recently Completed (4)
+
+- [x] **`PF-D01` (Claude, `fc708724`, 2026-12-26)** REVIEW 62: Full v7 Audit & Live 78,732-History Reachability Tool — Superseded scratch/endings drafts, added tools/audit/endings_reach.py to run_checks.sh, documented 11 contradictions & 6 rulings for Reuben.
+- [x] **`PF-D02` (Gemini Art, `fa3da503`, 2026-12-26)** Overworld V6 Full-Directional Vertical-Walk Overhaul (84/84 CLEAN_PASS) — Upgraded all 81 non-gold + 3 gold charsets (129 synced sheets), shipped to prismfall-play@be108b2 and V6 Studio@4b3ab10b.
+- [x] **`PF-D03` (Gemini Maps, `6c0e310`, 2026-12-26)** Glass Horizon 83/83 Road Trainers & REVIEW 56/57 Continuity Fixes — Placed 72 new + 11 upgraded Outer Shatter trainers across 30 maps, gated Astrid on 100, unified Dragonsworn/Shrines payouts, rewrote ER_C15_11 & EW_C15_STATIC_3; verified in REVIEW 61 (5aae787).
+- [x] **`PF-D04` (Gemini Art, `44575b8b`, 2026-12-26)** Internal Systems & UX/QoL Suite (094-098: PrismNav, Bag, Key Items, Summary/PC, HUDs) — All 5 plugins compile-checked and load-tested in 95/95 CHECKS_REPORT (990a8eb); screen audit tracked in PF-07.

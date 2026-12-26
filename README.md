@@ -3,6 +3,7 @@
 > **Research and where to look (art, spriting, music, maps, fields):** [`research/README.md`](research/README.md). **Suggestions go in** [`gemini_recommends/`](gemini_recommends/); Claude reviews each one in `gemini_recommends/REVIEW.md`.
 >
 > **Live 24/7 Visual & Audio Review Hub:** https://reuben12358.github.io/prismfall/
+> **Live 24/7 Shared Kanban Dashboard (Gemini + Claude + Reuben):** https://reuben12358.github.io/prismfall/kanban.html (`docs/kanban/board.json` · `python3 -I docs/kanban/kanban.py` · [`docs/kanban/PROTOCOL.md`](docs/kanban/PROTOCOL.md))
 
 A Reborn/Rejuvenation-style fangame for **Pokémon Essentials v21.1 + Elite Battle: DX**: 18 gyms across seven
 kingdoms, 31 field effects, 156 hand-crafted sidequests, 25 6-Pillar Game Overs, choice-driven Festival of Champions,

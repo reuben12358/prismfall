@@ -285,6 +285,18 @@ def run_check(wt_path: Path) -> int:
     for path in (REPO_DIR, wt_path):
         errors.extend(check_forbidden_git(path))
 
+    kanban_cli = REPO_DIR / "docs" / "kanban" / "kanban.py"
+    if kanban_cli.exists():
+        kproc = subprocess.run(
+            [sys.executable, "-I", str(kanban_cli), "check"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if kproc.returncode != 0:
+            msg = (kproc.stderr or kproc.stdout).strip().splitlines()
+            errors.append(f"Kanban board check failed: {' | '.join(msg[:4])}")
+
     if errors:
         print("CHECK_BRAIN FAILED:")
         for err in errors:
@@ -296,7 +308,7 @@ def run_check(wt_path: Path) -> int:
     print(
         f"CHECK_BRAIN PASSED: index.jsonl={idx_count} entries OK, 0 pre-reboot leaks, "
         f"{skill_count} brain files byte-identical, CURRENT_HANDOFF.md={line_count}/{MAX_HANDOFF_LINES} lines, "
-        "GEMINI.md OK, 0 forbidden staged files."
+        "GEMINI.md OK, kanban_board OK, 0 forbidden staged files."
     )
     return 0
 

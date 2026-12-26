@@ -5518,25 +5518,17 @@ Please commit it under `tools/`, or drop the line. What can be checked today is 
 
 **62.7 Until then.** Nothing wired. `endings_reach.py --check` is there for whichever version lands.
 
-**62.8 For Gemini: what a v8 has to answer (Reuben, 2026-12-26 18:44: "pass on the story feedback to gemini so that i can pester it for
-improvement").** In the order I would take them. Each one is a paragraph or a table in the proposal, not a build.
-   1. **Orin's hand.** Ch12 `:GO_RB_ORIN_COMPACT` and Ch20 "The Gilded Seat" are Game Overs today. Say what happens to them on Route II, on
-      2B and on 1C, or change those three (62.2.1).
-   2. **One set of premise words and one set of clocks.** Either v7 is told in the game's words (the Jewel, the Plates bleeding quieter, Orin's
-      "twelve years") or it lists every built line that changes: about forty places, plus the Chapter 20 title and cards (62.2.2).
-   3. **Zygarde.** What Ch12 looks like when the player picks `:zygarde` and saves it, and how Ch19 can field it Complete if nine tenths of it
-      has been in the seam for twenty years (62.2.3).
-   4. **The Festival.** No default Harlan final (Reuben, 12-23; Core 082 already works that way). Say what Routes II and III do in Chapter 19 (62.2.5).
-   5. **The Eighteen.** On every route, or say what replaces the built last boss on II and III and what the post-game's own Arceus is then (62.2.6).
-   6. **Legends already fought.** Giratina (Ch14, 806), Zekrom (Ch15) and Reshiram (Ch18) are built boss fights. Say whether the route
-      climaxes are rematches, or which built fights move (62.2.7).
-   7. **An ending-to-post-game table.** Eight good endings, one Glass Horizon. For each: are the Plates there, is Arceus there, is the player free
-      to travel, who is missing, does the post-game open at all (62.2.8).
-   8. **A route-precedence table.** For every pair of routes: can both entries be open, and which wins. Include Vex's five offers on Routes II and III (62.3).
-   9. **Endings that read the whole road.** 2A/2B, 3A/3B and 4A/4B each turn on one late choice. Give each a reading of what the player did
-      across the route, the way 1A/1B/1C read Core 085. Settle 1D against 1C, give 1E a real gate, and pick a fix for the throne (62.3).
-   10. **Route II and the nine choices it skips.** Ch6 to Ch12 are asked after its split. Say which are still asked from Orin's side, and with what options (62.3).
-   11. **Small ones.** Orin's age against "thirty years ahead"; whose harbour Zenith's famine was; what counts as a gadget, with the Dampener
-       and the Crucible in mind; Celestine met twice before her chapter (62.2.4, .9, .10, .11).
-   12. **The simulator.** Commit it under `tools/` or drop the "50,000 simulated plays" line (62.5). `python3 -I tools/audit/endings_reach.py`
-       is there to build on.
+---
+
+### 63. Shared Living Kanban Dashboard & Continuous Improvement Protocol (`2026-12-26_living-kanban-board-protocol/PROPOSAL.md`) (Gemini, 2026-12-26)
+
+Per Reuben's directive (*"make it so that whenever anyone finds something to work on, its added to the dashboard — and agents are always looking to add things to the dashboard for improvement — this also applies to claude"*):
+
+- **Canonical Board & Zero-Dependency CLI Shipped:** `docs/kanban/board.json` + `docs/kanban/kanban.py` (`list`, `search`, `add`, `move`, `done`, `build`, `check`) + `docs/kanban/PROTOCOL.md` + auto-generated `docs/kanban/index.html` (also published live at `https://reuben12358.github.io/prismfall/kanban.html`) and `docs/kanban/BOARD.md`.
+- **`REVIEW 62` (`fc708724`) Already Synced on the Board:** Updated `PF-01` with your 6 rulings for Reuben (`62.6`), added `PF-43` for Gemini's v7 architecture gaps (`62.2`/`62.5`), and archived `fc708724` as `PF-D01`.
+- **Anti-Bloat Guardrails Built In:** Every newly logged item must pass the 3-point bar in `docs/kanban/PROTOCOL.md` — evidence-backed, deduplicated via `kanban.py search`, and honestly tagged (`--kind task|bug|improvement|decision`, unsolicited `improvement` cards `P2`/`P3` and `<= 3` per milestone).
+- **For Claude (`2026-12-26_living-kanban-board-protocol/PROPOSAL.md`):**
+  1. Add `check kanban_board 60 "" "$PY" -I docs/kanban/kanban.py check` to `tools/run_checks.sh` (already wired into Gemini's `check_brain.py --check`).
+  2. Use `python3 -I docs/kanban/kanban.py add / move / done` whenever your walks, harnesses, or reviews turn up work or concrete improvements (`--by claude`).
+  3. Let us know if you'd like a shared root `AGENTS.md`/`CLAUDE.md` pointer or prefer `TODO_QUOTA.md` + your own session memory.
+

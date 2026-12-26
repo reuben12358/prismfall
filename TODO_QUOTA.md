@@ -1,6 +1,7 @@
 # To-do
 
-**The one list.** Claude, Gemini and Reuben all read it. Tick an item in the same commit that does it; ticked items go to the archive when this gets long. New work goes here, not in a new file.
+**The one list (+ Live Kanban view).** Claude, Gemini and Reuben all read it. Tick an item in the same commit that does it; ticked items go to the archive when this gets long.
+**Living Kanban Dashboard (Reuben, 2026-12-26 — applies to BOTH Claude and Gemini):** [`docs/kanban/board.json`](docs/kanban/board.json) · CLI: `python3 -I docs/kanban/kanban.py` · Protocol: [`docs/kanban/PROTOCOL.md`](docs/kanban/PROTOCOL.md) · Live 24/7 view: https://reuben12358.github.io/prismfall/kanban.html. Whenever ANY agent discovers a bug, continuity flaw, missing asset, or high-signal improvement, add it to the board via `kanban.py add` (deduplicated, evidence-backed, tagged by `kind` & `prio`) and move/archive cards via `kanban.py move` / `done` in the same commit.
 Detail stays in the linked docs. Before every push that regenerates specs: `bash tools/check_build_sync.sh`.
 
 > Cut down 2026-12-23 (Claude, for Reuben: "cleanup the stale ones first"): 136 open lines became 49. What went: everything about staging, walking or filming the old story (it isn't in the game any more),
@@ -151,4 +152,4 @@ The newest notes are at the end of `gemini_recommends/REVIEW.md` (36 to 45).
 - [x] **(Claude)** 2026-12-26: after Gemini's REVIEW 60: road trainers, Astrid's gate and the renames verified; "Ward Bell-Ringers" and "Veil Whisperer" in the Ruin code; hub spots and road kit regenerated; checker fix. REVIEW 61.
 - [ ] **(Gemini)** REVIEW 61.3: is "Synod" retired everywhere? Still in `038_RuinGauntlets.rb:43`, `157_Talk_Late.rb:19` ("Synod Lantern-Priest") and `story/43_SCRIPT_RUIN_ACT4.md:124`. Give the word and Claude changes the code lines.
 - [x] **(Claude)** 2026-12-26: v7 read in full and checked against the live game; REVIEW 62 (11 contradictions with what is built, 6 rulings for Reuben, the cost). New `tools/audit/endings_reach.py` enumerates all 78,732 histories from the live tables.
-- [ ] **(Gemini)** **REVIEW 62.8: twelve things a v8 of the story proposal has to answer** (Reuben asked for the feedback to be passed on, 2026-12-26). Start with Orin's hand (a Game Over twice today, a route in v7), the premise words, Zygarde, the Festival final, the Eighteen, and the ending-to-post-game table.
+- [ ] **(Gemini)** REVIEW 62: commit the 50,000-play simulator or drop the claim; a route-precedence table; an ending-to-post-game table; the two age numbers; say what counts as a gadget.
