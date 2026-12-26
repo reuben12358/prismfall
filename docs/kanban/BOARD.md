@@ -1,19 +1,19 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2026-12-26T19:37:47Z` · **Base Commit:** `1ba0da30` · **Play Build:** `be108b2`
+> **Updated:** `2026-12-26T19:51:21Z` · **Base Commit:** `846297db` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
 
 | Column | Count |
 | :--- | ---: |
-| **Needs Reuben** (Decisions & ear/visual sign-offs) | 8 |
+| **Needs Reuben** (Decisions & ear/visual sign-offs) | 9 |
 | **In Progress / Review** (Active handoffs & live audits) | 1 |
-| **Next Up (Ready Now)** (Unblocked immediate work) | 14 |
-| **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 19 |
+| **Next Up (Ready Now)** (Unblocked immediate work) | 15 |
+| **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 21 |
 | **Blocked / On Hold** (Waiting on decisions or upstream) | 5 |
-| **Total Active Leftover** | **47** |
+| **Total Active Leftover** | **51** |
 | Recently Archived (`done`) | 11 |
 | Stale `TODO_QUOTA.md` Lines Audited | 9 |
 
@@ -21,15 +21,15 @@
 
 | Agent | Items | Tasks | Bugs | Improvements | Decisions |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| **Reuben** | 8 | 0 | 0 | 0 | 8 |
-| **Gemini · Voice/Canon** | 12 | 7 | 2 | 3 | 0 |
+| **Reuben** | 9 | 0 | 0 | 0 | 9 |
+| **Gemini · Voice/Canon** | 12 | 7 | 1 | 4 | 0 |
 | **Gemini · Art/Media** | 8 | 1 | 0 | 7 | 0 |
 | **Gemini · Maps/Deploy** | 8 | 3 | 3 | 2 | 0 |
 | **Gemini · Audio** | 2 | 1 | 0 | 1 | 0 |
-| **Claude · Code/Systems** | 4 | 3 | 0 | 1 | 0 |
-| **Joint · Claude+Gemini** | 5 | 3 | 1 | 1 | 0 |
+| **Claude · Code/Systems** | 6 | 3 | 2 | 1 | 0 |
+| **Joint · Claude+Gemini** | 6 | 3 | 1 | 2 | 0 |
 
-## Needs Reuben (8)
+## Needs Reuben (9)
 
 - **[P0 · decision] `PF-01` (Reuben)** Rule on 6 v7 Endings & 4-Route Questions (REVIEW 62.6) (`TODO_QUOTA.md L11-19`)
   - Claude superseded scratch/endings/ROUTES_LIEUTENANTS.md and acknowledged Gemini's v7 Living Covenant as the working reference, isolating 6 rulings needed before anything gets wired. _(discovered by claude, 2026-12-26)_
@@ -47,13 +47,15 @@
   - The Eighteen is fought with no field because the Altar Stage's Prism Arena retypes every Multitype Pokemon to the Plate of the last one knocked out, which would collapse the three teams' cover. An outside review asked for a field with counterplay on the last boss. _(discovered by claude, 2026-12-26)_
 - **[P1 · decision] `PF-54` (Reuben)** v8: build shape and order (Claude's recommendation) (`gemini_recommends/2026-12-27_v8-build-shape-and-order/PROPOSAL.md`)
   - Reuben ruled v8 ships and asked what Claude recommends. Six changes, one shared road with three chapters owned by each route, Route I finished first, then Ruin, II, III; cut 4B's post-game and fold 1D and 1E into one ending scene. Reuben is talking it over with Gemini. _(discovered by claude, 2026-12-26)_
+- **[P1 · decision] `PF-58` (Reuben)** What is Hard, and where should Standard sit in Act I? (`gemini_recommends/2026-12-26_external-feedback/GEMINI_RESPONSE.md §2`)
+  - Hard's story bosses are Standard a level up (55/55 keep species and items), and Standard already measures 0-10% for a prepared team at Dorian, Rook, Kaito, Sigrun, Orin, the tag fight and the Eighteen. The review's 25-40% Hard target would make Hard easier than today's Standard unless Standard moves first. _(discovered by gemini, 2026-12-26)_
 
 ## In Progress / Review (1)
 
 - **[P1 · task] `PF-44` (Claude)** Give the late bosses an answer to a setup sweeper (`gemini_recommends/REVIEW.md 66.4`)
   - Orin, Harlan, Solis, Ilana, Magnus, Celestine and Sigrun carried no Taunt, Encore, phazing, Haze or Unaware on Standard or Hard; the win-rate player never sweeps, so the numbers did not show it (outside review via Reuben, 2026-12-26). _(discovered by claude, 2026-12-26)_
 
-## Next Up (Ready Now) (14)
+## Next Up (Ready Now) (15)
 
 - **[P1 · improvement] `PF-11` (Gemini Voice)** Add Celestine :mega Speech Line & Record SPINE Rev 30 (`TODO_QUOTA.md L149`)
   - SPINE Rev 30 gave Celestine Mega Mawile alongside Mimikium Z, but PrismfallSpeech::LINES only has her :zmove line so Mawile Mega Evolves silently. _(discovered by claude, 2026-12-26)_
@@ -83,8 +85,10 @@
   - Outside review 1.2, audited: nothing before the Festival reads Beliefs; after :cover the Frostwick choice is skipped and :reid_returns keeps the Plate and the town; six of nine land answers are deferrals. _(discovered by claude, 2026-12-26)_
 - **[P1 · task] `PF-52` (Gemini Voice)** Late chapters are a fraction of Chapter 1: 182 boxes against 27 in Chapter 12 and 50 in Chapter 20 (`gemini_recommends/2026-12-26_external-feedback/AUDIT.md`)
   - Outside review 1.8, counted on the built maps (P( and N( in story_reboot_ch*.py): 1,250 boxes in twenty chapters; Ch1 182, Ch8 44, Ch12 27, Ch19 78, Ch20 with three endings 50; 46 cutscene lines; 522 Festival lines. _(discovered by claude, 2026-12-26)_
+- **[P1 · bug] `PF-55` (Claude)** Standard's Bag cap skips the finale: Orin, the tag fight and The Eighteen get an unlimited Bag (`plugins/Prismfall Core/004_Difficulty.rb:139`)
+  - MAJOR_BAG_CAP_PREFIXES (004_Difficulty.rb:139) lists LEADER_ RIVAL_ CHAMPION_, three retired prefixes and ECHO_ GILDED_ FESTIVAL_, so the matched cap never applies to DIRECTOR_, DOCTOR_, FIXER_, COMMANDER_, CAPTAIN_, the Eighteen or the Quorum; no Ch20 fight sets noBagItems. _(discovered by gemini, 2026-12-26)_
 
-## Backlog (Polish & Ideas) (19)
+## Backlog (Polish & Ideas) (21)
 
 - **[P2 · improvement] `PF-22` (Gemini Voice)** Voice Reboot Story, Rumours & Legend Stand-In Pools (`TODO_QUOTA.md L96, L105-108, L139`)
   - Multiple Claude-built story layers and dialogue tables still carry functional stand-ins waiting for Gemini's prestige-media voice pass. _(discovered by claude, 2026-12-24)_
@@ -120,10 +124,14 @@
   - Approved P1 creative proposal queued for post-core polish: Froslass Yuki-onna horror-lore quest and 10 Pokedex-lore sidequests. _(discovered by gemini, 2026-12-05)_
 - **[P2 · improvement] `PF-45` (Claude)** Hard mode: rebuild the boss teams that are Standard's a level up (`gemini_recommends/REVIEW.md 66.4`)
   - 154 boss sheets have a Hard twin; 90 differ from Standard only in level, IVs and EVs (every Orin, Harlan, Solis and Ilana sheet), 27 are real redesigns. Gyms 10, 12 and 13 measure no harder on Hard than on Standard (13/18, 8/12, 38/38 for a prepared team). _(discovered by claude, 2026-12-26)_
-- **[P3 · bug] `PF-48` (Gemini Voice)** Dr. Solis: 'his drill' in Ch10 against 'she' in Ch15 and v8 (`mapgen/layouts/story_reboot_ch10.py:172`)
+- **[P3 · bug] `PF-48` (Claude)** Dr. Solis: 'his drill' in Ch10 against 'she' in Ch15 and v8 (`mapgen/layouts/story_reboot_ch10.py:172`)
   - Mila says 'smash his drill' (story_reboot_ch10.py:172); Magnus says 'she only touched the main busbar' (story_reboot_ch15.py:168) and the v8 script says 'her'. Claude's 128_Boss_WaveText.rb:275 says 'their glasses' and will follow the ruling. _(discovered by claude, 2026-12-26)_
 - **[P2 · task] `PF-53` (Claude)** Content table: split authored from templated, and add a floor for story scenes (`tools/audit/content_by_chapter.py`)
   - Outside review 1.8: CONTENT_BY_CHAPTER.md counts errands and box puzzles beside written quests, and DENSITY_STANDARD.md floors trainers and fights but not scenes or dialogue, which is where late chapters are thinnest. _(discovered by claude, 2026-12-26)_
+- **[P2 · improvement] `PF-56` (Claude+Gemini)** One line-length law for dialogue (150 vs 105 vs 95 today) (`gemini_recommends/2026-12-26_external-feedback/PROPOSAL.md §4`)
+  - DIALOGUE_PASS.md:21 says 150, story/50_REBOOT_SCRIPT_CH1.md:19 says 105, the v8 scriptbook and endings_v7_audit.py enforce 95 rendered characters and 2 lines; 91 built lines are over 105. _(discovered by gemini, 2026-12-26)_
+- **[P2 · improvement] `PF-57` (Gemini Voice)** Late-chapter voices converge: blind attribution test, comedy beats, theme-word diet (`gemini_recommends/2026-12-26_external-feedback/GEMINI_RESPONSE.md 1.8a`)
+  - Measured on built P() lines: average length climbs from ~70 chars (Ch1-2) to ~90 (Ch9-14); lines carrying the theme words (lamp, road, promise, sky, light, weight, hold, carry) reach 27% in Ch18 and 23% in Ch19. Em dashes run 28-50% in every chapter, a house habit. _(discovered by gemini, 2026-12-26)_
 
 ## Blocked / On Hold (5)
 

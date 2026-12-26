@@ -1,5 +1,7 @@
 # Script: Chapter 9 — "The Forge & The Broken Mask" (Cindervault Gym 7 Brann Holloway → Ironreach Warden Conclave & Interlude II)
 
+> **SUPERSEDED (2026-12-26).** This is the story before the December reboot: do not build, cite or review from it. The built story is `story/50` to `70_REBOOT_SCRIPT_*.md`; the story that ships is v8 (`CANON.md` section 3). See `CANON.md` at the repository root.
+
 > **In the game:** Part A (Cindervault) is **Chapter 8** (`story_ch8.py`; Brann is **Gym 7**, Cap 52) and Part B (Ironreach) is **Chapter 9** (`story_ch9.py`; Kaito is **Gym 8**, Cap 55, fought at the bottom of the Pit after K4). The pre-vote hallway beat is staged at the head of "The Vote" (without the Teo tail: Teo's shafts scene (265, "Somewhere Useful") already plays before the vote in the game). The file keeps its old name so the tools that read it still find it.
 > **Levels and caps** in this script are from when it was written (the 12-07 reboot); the game's are in `design/LEVEL_CURVE.md` and `pbs/trainers.txt`.
 

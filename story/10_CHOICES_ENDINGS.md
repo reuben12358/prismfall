@@ -1,5 +1,7 @@
 # Story Bible 10: Choices, Festival Draw, Game Overs & Endings
 
+> **SUPERSEDED (2026-12-26).** This is the story before the December reboot: do not build, cite or review from it. The built story is `story/50` to `70_REBOOT_SCRIPT_*.md`; the story that ships is v8 (`CANON.md` section 3). See `CANON.md` at the repository root.
+
 > **Canonical Lock:** 2026-12-10 Holistic Story Buff-Up & Reboot Master Bible (`00_MASTER_SPINE.md` – `05_ACT_V_SOVEREIGN_AND_POSTGAME.md`).
 > **Difficulty & Route Status (LIVE & PLAYABLE):** **Standard, Hard, and Casual** difficulty modes AND the full two-phase **Ruin Route** (`12_RUIN_ROUTE.md`, `43_SCRIPT_RUIN_ACT4.md`, `44_SCRIPT_RUIN_ACT5.md`) are **LIVE & PLAYABLE** alongside the complete Main Story (Prologue → Champion → Cap 100 Post-Game).
 > **Pokémon-Native Law:** Zero Earth firearms, rifles, bullets, harpoon-guns, knife-fights, or mundane bombs in any prompt, war choice, or game over.

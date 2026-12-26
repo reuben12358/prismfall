@@ -1,5 +1,7 @@
 # Script: Ruin Route Act IV — "The Hollow Mask" (Chapters 13–17, `S194 RUIN_ACT4_ACTIVE`)
 
+> **SUPERSEDED (2026-12-26).** This is the story before the December reboot: do not build, cite or review from it. The built story is `story/50` to `70_REBOOT_SCRIPT_*.md`; the story that ships is v8 (`CANON.md` section 3). See `CANON.md` at the repository root.
+
 > **Production script** for **Altered Act IV ("The Hollow Mask")**, Phase 1 of the LIVE & PLAYABLE Ruin Route (`story/12_RUIN_ROUTE.md`, 2026-12-10 Story Buff-Up).
 > **Unlock Gate (End of Ch13, Map 743):** Cross-save Ledger `>= 8` canonical Game Overs including `:GO_LOOKING_BACK` **AND** `>= 5/8` silent Act I–III Ruin Seeds (`Prismfall.ruin_seed_count >= 5`) — or full `23/23` Ledger unlock.
 > **Core Tone:** Psychological horror rooted in the cross-save **Game Over Ledger**. In public you wear the exact polite, hyper-competent 12-badge prodigy smile every Warden trusts — yet subtle timeline-deja-vu slips (anticipating a cave collapse before the stone cracks, quoting Morwen's blue echo before the candle is lit, memorizing which street-lanterns die first) slowly make companions and Wardens realize something chilling is hiding behind your calm eyes, until the mask shatters at Drowned Aurelia (`Map 826`).

@@ -1,5 +1,7 @@
 # Story Bible 15: Comedy, Warmth & No-Jokes Zones
 
+> **SUPERSEDED (2026-12-26).** This is the story before the December reboot: do not build, cite or review from it. The built story is `story/50` to `70_REBOOT_SCRIPT_*.md`; the story that ships is v8 (`CANON.md` section 3). See `CANON.md` at the repository root.
+
 > **Reboot Lock (2026-12-07 Story Reboot):** Aligned to the exact **Gyms 1–18 Reboot Chapter Order (`Ch0–Ch21`)**, rotating traveling crews, and blossoming companion arcs (**Juno↔Kestrel, Rook↔Tamsin, Ilsa↔Sigrun, Corvin↔Wenlow, Voss↔Larch, Odessa↔Nyx**).
 > The darker Pokémon Prismfall gets in Acts III–V, the more vital its genuine human warmth and laugh-out-loud character comedy become. Every laugh earns the heartbreak that follows — and **strict No-Jokes Zones** protect every tragic climax.
 > **Script Format:** `[portrait: NAME, expression]` (or `[bubble: NAME, expr, emote]` for rare opt-in comic pops, `<= 3` emotes per conversation per `018_ExpressiveDialogue.rb`). PC replies are `> option` (silent PC has no portrait).

@@ -1,5 +1,7 @@
 # Script: Ruin Route Act V — "Seven Crowns, Zero Light" (Chapters 18–21 & Ruin Post-Game, `S193 RUIN_ROUTE_ACTIVE`)
 
+> **SUPERSEDED (2026-12-26).** This is the story before the December reboot: do not build, cite or review from it. The built story is `story/50` to `70_REBOOT_SCRIPT_*.md`; the story that ships is v8 (`CANON.md` section 3). See `CANON.md` at the repository root.
+
 > **Production script** for **Full Act V Ruin Route ("Seven Crowns, Zero Light")**, Phase 2 of the LIVE & PLAYABLE Ruin Route (`story/12_RUIN_ROUTE.md`, 2026-12-10 Story Buff-Up).
 > **World State:** The Festival of Champions is **CANCELLED**. Martial law locks Crownhaven; standard Accord Poké Marts double their prices (`2x` hostile markup) while Black-Market Fences open (`pf_ruin_fence(:CROWNHAVEN)`). Dynamic Ruin screen tones darken every kingdom as its crown falls.
 > **Four Climax Gauntlets:** `:RG4_GLOAMWOOD` (Ch18), `:RG5_GLASS_DUNES` (Ch19), `:RG6_EIGHTEEN_GATES` (Ch20), `:RG7_FINAL_CROWN` (Ch21) + Ruin Post-Game Superboss `:RUIN_CT_VEIL_REMNANT`.

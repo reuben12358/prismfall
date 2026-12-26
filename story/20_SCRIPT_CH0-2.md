@@ -1,5 +1,7 @@
 # Script: Prologue, Chapter 1 & Chapter 2 (The Last Ferry → Kaito Ren → Dorian Pell)
 
+> **SUPERSEDED (2026-12-26).** This is the story before the December reboot: do not build, cite or review from it. The built story is `story/50` to `70_REBOOT_SCRIPT_*.md`; the story that ships is v8 (`CANON.md` section 3). See `CANON.md` at the repository root.
+
 > **In the game (2026-12-14):** the Prologue is the ferry deck (Map 109); Chapter 1 begins on the dock, so Larch, the starter, **K1**, the Orchard and Hesper's lighthouse are Chapter 1. **Dorian is Gym 1** (Cap 25), closing Chapter 2. Kaito's Accord Proving Ring is a dojo with an optional spar against his rookies (`mapgen/layouts/story_kaito_spar.py`); his seal is **Gym 8**, in Ironreach (Chapter 9). The "Gym 1 — Kaito" scenes below are that spar now.
 > **Levels and caps** in this script are from when it was written (the 12-07 reboot); the game's are in `design/LEVEL_CURVE.md` and `pbs/trainers.txt`.
 

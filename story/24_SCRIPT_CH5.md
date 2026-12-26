@@ -1,5 +1,7 @@
 # Script: Chapter 5 — "The Night the Light Broke" (Lock Road, Brassfall Union Hall → Lumen City Gala & Zap Plate Shatter Climax)
 
+> **SUPERSEDED (2026-12-26).** This is the story before the December reboot: do not build, cite or review from it. The built story is `story/50` to `70_REBOOT_SCRIPT_*.md`; the story that ships is v8 (`CANON.md` section 3). See `CANON.md` at the repository root.
+
 > **In the game:** Rook's gym (**Gym 4**, Cap 40; `mapgen/layouts/circuit_gym.py`) is fought in this chapter, after the blackout and before the Gala, so the Gala, the Shatter and Valen are played at Sahar's cap 44. This script's "Gym closed" beat is not staged.
 > **Levels and caps** in this script are from when it was written (the 12-07 reboot); the game's are in `design/LEVEL_CURVE.md` and `pbs/trainers.txt`.
 

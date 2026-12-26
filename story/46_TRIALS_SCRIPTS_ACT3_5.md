@@ -1,5 +1,7 @@
 # Trial Scripts — Acts III–V Narrative Side-Stories (`46_TRIALS_SCRIPTS_ACT3_5.md`)
 
+> **SUPERSEDED (2026-12-26).** Written for the story before the December reboot. Check each quest against `CANON.md` section 5 (59 old-story Trials cannot be reached on a new save) before citing or wiring it. See `CANON.md` at the repository root.
+
 > **Purpose:** Complete, RPG-box-ready (`<= 145` chars/line, zero inline stage directions, 100% Velmora voice) narrative scripts for six more `:designed` Trials from `design/TRIALS_QUESTS.md` covering Nadir, Ashkaar, Zenith, and Underveil.
 
 ---

@@ -1,5 +1,7 @@
 # Script: Chapter 18 — "The Hymn of Return" (The Lightless Deep & Pecharunt, Gloaming Duskwood, Gym 17 Celestine Aubade, The Hymn & Kestrel K7)
 
+> **SUPERSEDED (2026-12-26).** This is the story before the December reboot: do not build, cite or review from it. The built story is `story/50` to `70_REBOOT_SCRIPT_*.md`; the story that ships is v8 (`CANON.md` section 3). See `CANON.md` at the repository root.
+
 > **Levels and caps** in this script are from when it was written (the 12-07 reboot); the game's are in `design/LEVEL_CURVE.md` and `pbs/trainers.txt`.
 
 > **Final playable script** for Chapter 18 (**Act V — Sovereign**, 2026-12-10 Story Buff-Up).

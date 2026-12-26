@@ -1,5 +1,7 @@
 # Story Bible 01: World Lore — Velmora
 
+> **PARTLY SUPERSEDED (2026-12-26).** The **world** here is still in use: the seven kingdoms and Crownhaven, the AF calendar, Antumbra's Veiled Synod (geography: `design/GEOGRAPHY_V2_STORY_FIXES.md`). The **cast, factions, plot and devices** (collars, scanners) are the story before the December reboot; the built story is `story/50` to `70_REBOOT_SCRIPT_*.md` and the story that ships is v8. See `CANON.md` at the repository root.
+
 > **Canonical Lock:** 2026-12-07 Story Reboot Master Bible. Geography honors Velmora's seven kingdoms, eighteen Imprints, and neutral Crownhaven. Calendar: **AF** = *After the Fall*.
 > **World Soul Law:** Velmora is **100% a Pokémon world**. Enforcement, warfare, industry, tragedies, and miracles run strictly through Pokémon, Moves, Fields, Plates, Synchro-Collars, Plate Splitters, Project NULL (`Silvally`), and canonical Pokédex biology/myth — never Earth firearms, rifles, bullets, harpoon-guns, knife-fights, or mundane bombs.
 

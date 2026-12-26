@@ -1,5 +1,7 @@
 # Story Bible 07: Act IV — The Drowned Crown (Ch14–17, Gyms 13–16 + Drowned Aurelia)
 
+> **SUPERSEDED (2026-12-26).** This is the story before the December reboot: do not build, cite or review from it. The built story is `story/50` to `70_REBOOT_SCRIPT_*.md`; the story that ships is v8 (`CANON.md` section 3). See `CANON.md` at the repository root.
+
 > **Reboot Lock (2026-12-07 Story Reboot):** **Gyms 13–16** (`Bastian [76] → Ysolde [80] → Magnus [83] → Nyx [86]`) + **Drowned Aurelia Climax** · **Player Level Caps:** `76 → 80 → 83 → 86` (+ `88` unlocked for Act V) · **Target Playtime:** ~40 hours.
 > **Past-Cap Boss Law (Active):** Major admins, rivals, and Primordial/Legendary multi-bar bosses field Pokémon `+2` to `+4` above your player cap!
 > **Tone:** Desperate underground alliance (*Arcane* Act 3 / *Pokémon Desolation* gravity). Unlikely allies from four kingdoms share one campfire; every Act I–III mystery reveals its true face; and the game's deepest personal loss strikes home — **100% through Pokémon, Moves, Synchro-Collars, and Plate/Lattice tech!**

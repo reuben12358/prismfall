@@ -1,3 +1,5 @@
+> **SUPERSEDED (2026-12-26).** This is the story before the December reboot: do not build, cite or review from it. The built story is `story/50` to `70_REBOOT_SCRIPT_*.md`; the story that ships is v8 (`CANON.md` section 3). See `CANON.md` at the repository root.
+
 > [!CAUTION]
 > **PARKED (P3 — DEFERRED UNTIL MAIN STORY 100% SHIPPED) — REUBEN'S RULE #10 (2026-12-07 STORY REBOOT)**
 > **DO NOT implement, map, balance, or wire this script until the entire Main Story (Prologue → 18 Gyms → Festival of Champions → Cap 100 Post-Game) is 100% shipped and playable.**

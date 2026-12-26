@@ -1,5 +1,7 @@
 # Story Bible 09: Mysteries & Foreshadowing
 
+> **SUPERSEDED (2026-12-26).** This is the story before the December reboot: do not build, cite or review from it. The built story is `story/50` to `70_REBOOT_SCRIPT_*.md`; the story that ships is v8 (`CANON.md` section 3). See `CANON.md` at the repository root.
+
 > **Canonical Lock:** 2026-12-07 Story Reboot Master Bible.
 > Every secret in Pokémon Prismfall follows the fair-mystery law: **Act I seed (★) → Mid-game escalation clues → Earned payoff.** Script writers must never delete a load-bearing seed without relocating it cleanly. Every clue is grounded in **Pokémon biology, Pokédex lore, Imprints, and human behavior** (zero Earth weapons or contrivances).
 

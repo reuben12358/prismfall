@@ -1,5 +1,7 @@
 # Story Bible 14: The Ashkaar–Isenmar Pokémon War & Arceus's Blessing
 
+> **SUPERSEDED (2026-12-26).** This is the story before the December reboot: do not build, cite or review from it. The built story is `story/50` to `70_REBOOT_SCRIPT_*.md`; the story that ships is v8 (`CANON.md` section 3). See `CANON.md` at the repository root.
+
 > **Reboot Lock (2026-12-07 Story Reboot):** Authoritative for the **100% Pokémon-Native Ashkaar–Isenmar War**, **Arceus's Blessing**, and **Kingdom Delegations** at the Festival of Champions. Storyboards live in `story/13_CUTSCENES.md` (`WAR-1`, `FH-1`–`FH-6`); keys live in `design/NARRATIVE_KEYS.md`.
 > **NON-NEGOTIABLE POKÉMON-WAR LAW:** **This is a 100% Pokémon War!** Strictly no real-world mundane weaponry exists anywhere in Velmora's conflict:
 > - **Isenmar's Ice/Sea Leviathan Hosts:** Armored glacier-sledges pulled by **Mamoswine** and **Avalugg**, flanked by **Lapras, Walrein, Gyarados, Cetitan**, and **Cryogonal** storm-weavers carrying resonant **Never-Melt Ice / Frost-Plate Shards** that amplify Blizzard, Sheer Cold, and Hydro Pump lines!

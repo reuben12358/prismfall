@@ -1,5 +1,7 @@
 # Story Bible 06: Act III — Fault Lines (Ch10–13, Gyms 9–12 + The Fault)
 
+> **SUPERSEDED (2026-12-26).** This is the story before the December reboot: do not build, cite or review from it. The built story is `story/50` to `70_REBOOT_SCRIPT_*.md`; the story that ships is v8 (`CANON.md` section 3). See `CANON.md` at the repository root.
+
 > **Reboot Lock (2026-12-07 Story Reboot):** **Gyms 9–12** (`Juno [60] → Anja [64] → Odessa [68] → Ilsa [72]`) + **Rowan's Tribunal, Kaito's 80-Hour Marrowgate Bombshell & The Fault** · **Player Level Caps:** `60 → 64 → 68 → 72` (+ `76` unlocked for Act IV) · **Target Playtime:** ~45 hours.
 > **Past-Cap Boss Law (Active):** Key story trainers, rivals, admins, and legendary multi-bar bosses field Pokémon leveled `+2` to `+4` past your cap!
 > **Tone:** Fractures turn into chasms (*Arcane* Act 2 / *Pokémon Desolation* midpoint). Kingdoms mobilize Pokémon legions, the Act I/II friend group breaks apart, your Day-1 hero's darkest secret detonates, and Velmora literally tears open at **The Fault**.

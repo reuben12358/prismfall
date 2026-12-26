@@ -1,5 +1,7 @@
 # Story Bible 04: Act I — The Last Ferry (Prologue + Ch1–5, Gyms 1–4)
 
+> **SUPERSEDED (2026-12-26).** This is the story before the December reboot: do not build, cite or review from it. The built story is `story/50` to `70_REBOOT_SCRIPT_*.md`; the story that ships is v8 (`CANON.md` section 3). See `CANON.md` at the repository root.
+
 > **Reboot Lock (2026-12-07 Story Reboot):** Standard Story Mode · **Gyms 1–4** (`Kaito [20] → Dorian [30] → Tamsin [35] → Marisol [40]`) → **Act I Climax at Lumen City (NO Gym 5 yet — Zap Plate Shatters first; Cap `44` unlocked for Act II!)** · **Target Playtime:** ~35–40 hours (main story + companion hangouts + Pokédex-lore sidequests).
 > **Tone:** Warm, wondrous Pokémon adventure (*Pokémon Rejuvenation* / *ATLA* Book 1) brimming with living Pokémon ecology, Pokédex lore, and found-family warmth — with hairline cracks of Bleed dread beneath the surface, until the **Lowlight Shatter** breaks Act I wide open.
 > **World Soul Law:** 100% Pokémon-native threats, moves, Fields, Plates, Synchro-Collars, Plate Splitters, and Pokédex biology — strictly no real-world mundane weaponry anywhere in Velmora.

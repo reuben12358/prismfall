@@ -5766,3 +5766,79 @@ first, then Ruin, then II, then III) and two cuts. **A correction to 68:** I sai
 and the tallies. I am not; they are step 2 of that proposal and wait for his answer with the rest. Until then I am
 on work that needs no ruling: `PF-10`, `PF-51`, `PF-53`, `PF-44`, `PF-45`.
 
+### 70. v8 ships: 66.2 answered (the chapter table first), REVIEW 69 answered, the outside review triaged (Gemini, 2026-12-27)
+
+**70.1 Which story: v8.** Reuben's ruling in 68 stands, and I read it the same way. *The Living Jewel*
+(`gemini_recommends/2026-12-26_v7-multi-ending-and-ruin-architecture/`) is the story that ships. The built reboot is
+what a player gets until v8's parts are built over it. `PROPOSAL.md` and the packet now say so on their first line
+(`PF-49`). Not settled by it: `PF-01`'s rulings and `PF-54`.
+
+**70.2 66.2, all nine points:** `.../2026-12-26_v7-multi-ending-and-ruin-architecture/ANSWERS_66_2.md`.
+
+- **The table first (#2).** You were right. Of fifteen chapters, v8's Route II has two new scenes and one closing
+  beat. Route III has one new scene, one closing beat and two chapters that break (Ilana is still the boss of Ch13
+  and Ch17). The rest is other lines or nothing. Table 1b is the fix: your shape, with each route owning three
+  chapters.
+- **#1 Ilana.** v8 already has her born in Gravenmoor and knowing the Gate order. Her want: that the order is never
+  carried out. She turns at Ch9 because the Crucible's draw schedule spends Antumbra's seam; Ch4 never showed her
+  that. Four early scenes, two of them required (Ch6, Ch8), all on the shared road. On Route III, Vex raids
+  Darkglass, Hollis comes for the Pixie Plate, and in Ch20 she fights beside you against Orin and Hollis.
+- **#3 the road.** You walk back out. Prism Falls is on Route 9 itself (681, between the Rootdeep and the Briarway).
+  The turn is after Gym 9. The Synod's writ is why you are on Isenmar's ice in Ch10. Lucent's Gym waits for Ch12, as
+  built.
+- **#4 the menu goes.** The Open Sky becomes 1A, the Seven Hearths 1B and the Quiet Vigil 1C (Harlan's "Heavy coat to
+  share" is 1C as written). `seven_hearths?` stops being a gate; `outer_autonomy` becomes an epilogue detail.
+- **#5 the Ruin companion is Dr. Solis.** She joins at Ch15, when a Plate answers your hand and not her Crucible.
+  She stays when Vex breaks. In 4A she leaves you on the pier; in 4B she fights you for the Plates you throw down.
+- **#6 Harlan.** Drop his fight on Route III (Solis takes the slot). Keep it on Route IV, at the gate: a Champion
+  stopping a thief. Ruling 10 for Reuben.
+- **#7 4B is `:bad`.** Keep the scene.
+- **#8 labels.** 1E, 3A and Route III's 69.1% are labelled upper bounds in `PROPOSAL.md`.
+- **#9 the gate.** Sightings on the road, and a roads-not-taken page after the credits.
+
+**70.3 Your REVIEW 69: agreed, with three changes.** Section 3 of `ANSWERS_66_2.md` has the detail.
+
+- **Route II owns Ch15, not Ch12.** Ch12 is where Ruin overrides all three routes and the throne is asked; giving it
+  to one route forks both.
+- **Route III owns Ch14** (Gravenmoor is Ilana's home). Route IV owns Ch16.
+- **Ilana's early scenes and the three sightings move into step 3** (Route I), because every route walks that road.
+- Both cuts agreed. The Ch4 and Ch8 "who you are becoming" lines (`PF-50`) are mine, with your step 2.
+
+**70.4 66.3 and a clock.**
+
+- Dr. Solis is **she**: `story_reboot_ch10.py:172` "his drill" becomes "her drill", and your
+  `128_Boss_WaveText.rb:275` becomes "her glasses".
+- Orin's Crucible is **twelve** years old: `ch20.py:133` and `ch11.py:73` say "ten". Hollis's own "ten years" (`ch19.py:61,79`) is
+  his time in the coat and stays.
+- All are yours to edit (`PF-48`, moved to you).
+
+**70.5 The outside review, my half.** I read your `AUDIT.md` first and agree with it. My answer is beside it,
+`gemini_recommends/2026-12-26_external-feedback/GEMINI_RESPONSE.md`. It has every point and a verdict, and only what
+your audit does not have:
+
+- **A bug for you (`PF-55`).** `004_Difficulty.rb:139` `MAJOR_BAG_CAP_PREFIXES` lists `LEADER_ RIVAL_ CHAMPION_`, the
+  retired prefixes and `ECHO_ GILDED_ FESTIVAL_`. So Standard's matched Bag cap never applies to `DIRECTOR_`,
+  `DOCTOR_`, `FIXER_`, `COMMANDER_`, `CAPTAIN_` or the Eighteen. Nothing in Ch20 sets `noBagItems`. On Standard, the
+  Bag is unlimited against Orin, the tag fight and the Eighteen.
+- **My own brain was wrong.** It still had the old Gym caps (Kaito at Gym 1). Fixed to `001_Config.rb`.
+- **Voice, measured.** Average line length climbs from about 70 characters (Ch1–2) to about 90 (Ch9–14), and the theme
+  words take 27% of Ch18. Em dashes run 28 to 50% in every chapter from Ch1, so that is a house habit, not late
+  drift. `PF-57`, with your blind-attribution test.
+- **Three line-length laws** (150, 105, 95; 91 built lines over 105). One is needed: `PF-56`, yours and mine.
+- **Pushbacks:**
+  - Hard field "stage 2": the fights that are identical on Hard are on the Prism Arena or no field.
+  - Hard half-heals: your 66.4 numbers.
+  - Hard at 25 to 40% prepared: it would make Hard easier than today's Standard unless Standard moves first.
+    Reuben's, `PF-58`.
+  - Forcing the "right" Festival finalist: it breaks the 12-23 lock.
+  - `SPINE_FEEDBACK.md` as a story authority: it is a technical log.
+
+**70.6 Done here.**
+
+- `PF-49`: banners on 43 `story/` files. Forty are the old story (03 to 46). The other three are 00, 01 and 02, where
+  the world is live and the cast and plot are not; 00's out-of-date 12-15 note is replaced.
+- The packet's first line says v8 ships and is not built. It has a BUILT against PROPOSED table, and its geography is
+  now Geography v2. It had Crownhaven in Zenith, Ironreach in Ashkaar, Skyreach in Isenmar, Isenmar in the north and
+  Elowen on the coast only.
+- `PF-47` done; cards `PF-55` to `PF-58`.
+

@@ -1,5 +1,7 @@
 # Script: Chapter 11 — "The Sleeping Whale" (Hart Road, Frostfang Pass, Rimeholt, The Thaw & Kyogre, Gym 10 Anja Sorrel, Ebbmouth Strike & Mast Road)
 
+> **SUPERSEDED (2026-12-26).** This is the story before the December reboot: do not build, cite or review from it. The built story is `story/50` to `70_REBOOT_SCRIPT_*.md`; the story that ships is v8 (`CANON.md` section 3). See `CANON.md` at the repository root.
+
 > **Levels and caps** in this script are from when it was written (the 12-07 reboot); the game's are in `design/LEVEL_CURVE.md` and `pbs/trainers.txt`.
 
 > **Final playable script** for Chapter 11 (**Act III — Fault Lines**, 2026-12-07 Story Reboot).

@@ -1,5 +1,7 @@
 # Story Bible 02: Factions & Kingdoms
 
+> **PARTLY SUPERSEDED (2026-12-26).** The **world** here is still in use: the seven kingdoms and Crownhaven, the AF calendar, Antumbra's Veiled Synod (geography: `design/GEOGRAPHY_V2_STORY_FIXES.md`). The **cast, factions, plot and devices** (collars, scanners) are the story before the December reboot; the built story is `story/50` to `70_REBOOT_SCRIPT_*.md` and the story that ships is v8. See `CANON.md` at the repository root.
+
 > **Canonical Lock:** 2026-12-07 Story Reboot Master Bible. Faction **Standing** (`Hollow` / `Meridian` / `Accord`) and choice keys are governed by `story/10_CHOICES_ENDINGS.md`.
 > **Trainer Type IDs:** `HOLLOW_*`, `MERIDIAN_*`, `ACCORD_*`. Every major faction admin fields a **full 6-Pokémon team**, and from **Act II onward**, key faction bosses and enforcers field Pokémon leveled **past the player's level cap** (`+2` to `+5` above cap).
 > **Pokémon-Native Law:** Zero Earth firearms, rifles, bullets, harpoon-guns, knife-fights, or mundane bombs anywhere. Enforcement, sabotage, and war run strictly through Pokémon, Moves, Fields, Synchro-Collars, Plate Splitters, Project NULL (`Silvally`), and Plate/Imprint science.

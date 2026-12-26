@@ -1,5 +1,7 @@
 # Story Bible 11: Finale Lines — The Eighteen Locks
 
+> **SUPERSEDED (2026-12-26).** This is the story before the December reboot: do not build, cite or review from it. The built story is `story/50` to `70_REBOOT_SCRIPT_*.md`; the story that ships is v8 (`CANON.md` section 3). See `CANON.md` at the repository root.
+
 > **Canonical Lock:** 2026-12-07 Story Reboot Master Bible — reordered strictly to the **Locked 1–18 Gym Progression**!
 > **True Finale Staging (Ch21, Bound Arceus):** Six multi-bar phases of **three Plate locks each**, unlocking in exact gym order (`Bar 1: 1–3` → `Bar 6: 16–18`). Between each bar, the three Wardens of that phase step to their pylons on the Concordance Ring and either **release** their Plate (golden lock opens cleanly; Plate rises into Arceus's wheel) or **refuse** (Warden grips the pylon; the lock must be broken by force, granting Bound Arceus `+1` to all stat stages for the next bar).
 > Every refusal traces directly to a player choice or broken trust (`WARDEN_CONSENT` in `10_CHOICES_ENDINGS.md`). Section 3 provides the *Homecoming, Unfinished* epilogue slide for every refusing city.

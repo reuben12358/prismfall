@@ -1,5 +1,7 @@
 # Script: Chapter 4 — "The Two-Way Tide" (Hoar Road → Ebbmouth Causeway & Mill Quay · Gym 3 Marisol Reyes)
 
+> **SUPERSEDED (2026-12-26).** This is the story before the December reboot: do not build, cite or review from it. The built story is `story/50` to `70_REBOOT_SCRIPT_*.md`; the story that ships is v8 (`CANON.md` section 3). See `CANON.md` at the repository root.
+
 > **In the game:** Marisol is **Gym 3** (Cap 35).
 > **Levels and caps** in this script are from when it was written (the 12-07 reboot); the game's are in `design/LEVEL_CURVE.md` and `pbs/trainers.txt`.
 

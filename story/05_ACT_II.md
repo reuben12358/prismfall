@@ -1,5 +1,7 @@
 # Story Bible 05: Act II — Imprints (Ch6–9, Gyms 5–8 + Ironreach Conclave)
 
+> **SUPERSEDED (2026-12-26).** This is the story before the December reboot: do not build, cite or review from it. The built story is `story/50` to `70_REBOOT_SCRIPT_*.md`; the story that ships is v8 (`CANON.md` section 3). See `CANON.md` at the repository root.
+
 > **Reboot Lock (2026-12-07 Story Reboot):** **Gyms 5–8** (`Rook [44] → Sahar [48] → Corvin [52] → Brann [56]`) + **Gym-less Ironreach Warden Conclave Climax (hosted by Gym 1 mentor Kaito Ren!)** · **Player Level Caps:** `44 → 48 → 52 → 56` (+ `60` unlocked for Act III) · **Target Playtime:** ~40 hours.
 > **ACT II+ PAST-CAP BOSS LAW (LOCKED):** Starting in Chapter 6, **key story trainers, rivals, faction admins, and multi-bar bosses CAN and SHOULD field Pokémon leveled `+2` to `+5` PAST the player's current level cap!** The level cap restricts the *player* only — making every major story clash feel dangerous, tactical, and earned.
 > **Tone:** Warm adventure deepens into shadow (*Pokémon Reborn*-grey meets *ATLA* Book 2). Company towns, Fixing wards, Sweetrot thralls, and found-family bonds that make the Act II unmasking genuinely devastating.

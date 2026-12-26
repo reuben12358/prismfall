@@ -1,5 +1,7 @@
 # Story Bible 08: Act V — Sovereign & Cap 100 Post-Game (Ch18–21, Gyms 17–18, Festival of Champions)
 
+> **SUPERSEDED (2026-12-26).** This is the story before the December reboot: do not build, cite or review from it. The built story is `story/50` to `70_REBOOT_SCRIPT_*.md`; the story that ships is v8 (`CANON.md` section 3). See `CANON.md` at the repository root.
+
 > **Reboot Lock (2026-12-07 Story Reboot):** **Gyms 17–18** (`Celestine [88] → Sigrun [90]`) → **Badge 18 unlocks Player Cap `95`!** → **Festival of Champions** (all tournament entrants **Lv `95`**, **Grand Final Sovereign Valen Lv `100`** vs. player **Cap `95`**!) → **Hijack, Voss (`Lv 100`), 18-Plate Arceus Finale** → **Champion unlocks Cap `100` & Full Post-Game!** · **Target Playtime:** ~45+ hours (Act V + rich Post-Game).
 > **Tone:** Mythic, hard-won catharsis. Every 200-hour bond, choice, rivalry, Pokédex myth, and sacrifice converges on the Glass Dunes and Crownhaven's Prism Arena.
 > **World Soul Law:** 100% Pokémon-native battles, moves, Fields, Plates, Synchro-Collars, and Pokédex myths — strictly no real-world mundane weaponry anywhere in Velmora.

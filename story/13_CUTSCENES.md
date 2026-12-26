@@ -1,5 +1,7 @@
 # Story Bible 13: Cutscene Storyboards & Advanced Animations
 
+> **SUPERSEDED (2026-12-26).** This is the story before the December reboot: do not build, cite or review from it. The built story is `story/50` to `70_REBOOT_SCRIPT_*.md`; the story that ships is v8 (`CANON.md` section 3). See `CANON.md` at the repository root.
+
 > **Reboot Lock (2026-12-07 Story Reboot):** Shot-by-shot storyboards for `plugins/Prismfall Cutscenes/` (`014_Portraits.rb`, `017_AdvancedAnimations.rb`, `018_ExpressiveDialogue.rb`, `020_ChapterOpeningCards.rb`).
 > **In-Engine Cutscene Law (LOCKED):** **100% in-engine pixel-art choreography — ZERO `.ogv` movies!** Stage every scene directly on its real canon map using pure crisp pixel VFX (zero MS-Paint circles/ovals), zero actor/PC sprite overlap, and zero awkward PC mannequin presence.
 > **100% Pokémon-World Soul Law:** Every single battle shockwave, trap, sabotage, sacrifice, and war clash below runs exclusively through **Pokémon, Moves, Poké Balls, Plates, Synchro-Collars, and Lattice fields** — strictly no real-world mundane weaponry anywhere!

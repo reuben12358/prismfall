@@ -1,5 +1,7 @@
 # Story Bible 16: Sidequests, Companion Bonds & Pokédex-Lore Quests (150-Quest Master Catalogue)
 
+> **SUPERSEDED (2026-12-26).** This is the story before the December reboot: do not build, cite or review from it. The built story is `story/50` to `70_REBOOT_SCRIPT_*.md`; the story that ships is v8 (`CANON.md` section 3). See `CANON.md` at the repository root.
+
 > **Purpose:** Guarantees rich, non-episodic **~200-hour gameplay density** across every single Act & Chapter of the 2026-12-07 Story Reboot — ensuring **ZERO weak or empty chapters** (`>= 5` distinct sidequests in every single chapter from Prologue through Ch21 + `25+` Post-Game quests!).
 > **100% Pokémon-World Soul:** Zero Earth firearms or generic fantasy errands — every quest is rooted in Velmora's 9 Kingdom Trials (`design/TRIALS_QUESTS.md`, 128 quests), **22 new Companion Bond & Pokédex-Lore Quests** (including `IS_YUKI_HEARTH` Froslass Yuki-onna, Rook↔Tamsin, Juno↔Kestrel, Ilsa↔Sigrun, Kaito's Dojo, Wenlow's Dock Kit, Dex's Yamper), **The Eevee Octave** (8 singers), **100 Glassfall Slivers**, **Zygarde Cells**, and **7 Optional Sister-Game Cameos**.
 

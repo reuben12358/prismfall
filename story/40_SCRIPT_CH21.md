@@ -1,5 +1,7 @@
 # Script: Chapter 21 — "The Shattered Crown & The 18-Plate Chord" (Coronation Hijack, Voss Lv 100 & Silvally, Valen's Sacrifice, 18-Plate Arceus & Main Endings → Unlocks Cap 100!)
 
+> **SUPERSEDED (2026-12-26).** This is the story before the December reboot: do not build, cite or review from it. The built story is `story/50` to `70_REBOOT_SCRIPT_*.md`; the story that ships is v8 (`CANON.md` section 3). See `CANON.md` at the repository root.
+
 > **Final playable script** for Chapter 21 (**Act V — Sovereign Finale**, 2026-12-10 Story Buff-Up).
 > **Maps:** The Meridian Prism Arena (floor, Concordance Ring, stands, machine-gallery, broadcast gantry, Meridian box) and the Crownhaven caldera, followed by Ending Vignettes across Velmora (Lowlight Alley, Verdance Bride Tree, Mirefen Quiet Ward, Marrowgate, Glassfall Scar, Basilica Roof, Ferrow's Landing rail).
 > **Level Cap & Champion Unlock Law (LOCKED):** You fight **Voss (`Lv 100`, Ace `Silvally "Project NULL"`)** and **18-Plate Bound Arceus** while still at Festival **Cap `95`**! Clearing Chapter 21 crowns you Champion and **UNLOCKS PLAYER LEVEL CAP `100`** for the entire Post-Game!

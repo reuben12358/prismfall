@@ -1,5 +1,7 @@
 # Trial Scripts — Acts I–III Narrative Side-Stories (`45_TRIALS_SCRIPTS_ACT1_3.md`)
 
+> **SUPERSEDED (2026-12-26).** Written for the story before the December reboot. Check each quest against `CANON.md` section 5 (59 old-story Trials cannot be reached on a new save) before citing or wiring it. See `CANON.md` at the repository root.
+
 > **Purpose:** Complete, RPG-box-ready (`<= 145` chars/line, zero inline stage directions, 100% Velmora voice) narrative scripts for six high-impact `:designed` Trials from `design/TRIALS_QUESTS.md` so Claude can wire them straight into `Prismfall Trials` without writing placeholder prose.
 > **Rule:** Never alter existing switch/variable IDs or reward specs from `design/TRIALS_QUESTS.md`.
 

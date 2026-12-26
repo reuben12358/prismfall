@@ -1,5 +1,7 @@
 # Script: Chapter 17 — "The Drowned Crown" (Underveil After the Raid, Gym 16 Nyx Calloway, Drowned Aurelia Sun Court, Legend Plate Named, Voss & Project NULL Silvally · END OF ACT IV)
 
+> **SUPERSEDED (2026-12-26).** This is the story before the December reboot: do not build, cite or review from it. The built story is `story/50` to `70_REBOOT_SCRIPT_*.md`; the story that ships is v8 (`CANON.md` section 3). See `CANON.md` at the repository root.
+
 > **Levels and caps** in this script are from when it was written (the 12-07 reboot); the game's are in `design/LEVEL_CURVE.md` and `pbs/trainers.txt`.
 
 > **Final playable script** for Chapter 17, closing **Act IV — The Drowned Crown** (2026-12-10 Story Buff-Up).

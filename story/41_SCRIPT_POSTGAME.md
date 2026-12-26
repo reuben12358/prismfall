@@ -1,5 +1,7 @@
 # Script: Post-Game (Cap 100) — "Fallmorn: The Sovereign's Registry & Endgame Suite"
 
+> **SUPERSEDED (2026-12-26).** This is the story before the December reboot: do not build, cite or review from it. The built story is `story/50` to `70_REBOOT_SCRIPT_*.md`; the story that ships is v8 (`CANON.md` section 3). See `CANON.md` at the repository root.
+
 > **Final playable script** for the **Cap `100` Post-Game** (**2026-12-10 Story Buff-Up**).
 > **Unlock Condition:** Completing Chapter 21 (`40_SCRIPT_CH21.md`) on any ending except *The Gilded Chain* sets `S160 POSTGAME = ON` and **raises Player Level Cap to `100`**!
 > **Scope by Ending:** **Full** (*Golden Dawn*, *Homecoming*, *Homecoming Unfinished*, *Empty Lighthouse*, *Long Vigil*, *Borrowed Crown*) · **Partial** (*Hollow Spring* & *Concord Dawn*: Spire + Tier 1 only) · **None** (*The Gilded Chain*).

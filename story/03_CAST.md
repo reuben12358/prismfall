@@ -1,5 +1,7 @@
 # Story Bible 03: Cast & Relationship Web
 
+> **SUPERSEDED (2026-12-26).** This is the story before the December reboot: do not build, cite or review from it. The built story is `story/50` to `70_REBOOT_SCRIPT_*.md`; the story that ships is v8 (`CANON.md` section 3). See `CANON.md` at the repository root.
+
 > **Canonical Lock:** 2026-12-07 Story Reboot Master Bible (`00_MASTER_SPINE.md` – `05_ACT_V_SOVEREIGN_AND_POSTGAME.md`).
 > **Team Rules:** Standard Story Mode only. Every Warden, Rival (from first full battle onward), Admin, Festival entrant, and Boss fields **6 Pokémon**. From **Act II onward**, key story trainers, rivals, admins, and bosses field Pokémon **leveled PAST the player's level cap** (`+2` to `+5` above cap; Grand Final Valen **Lv 100** vs. player **Cap 95**).
 > **Trainer IDs:** `LEADER_<FIRSTNAME>`, `RIVAL_KESTREL`, `RIVAL_JUNO`, `CHAMPION_VALEN`, `HOLLOW_*`, `MERIDIAN_*`, `FESTIVAL_<NAME>`. Every character below is 100% original; sister-game cameos are optional post-game rifts (`design/CAMEOS.md`).

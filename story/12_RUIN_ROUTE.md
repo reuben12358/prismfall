@@ -1,5 +1,7 @@
 # Story Bible 12: The Ruin Route — "Seven Crowns, Zero Light" *(P3 ACTIVE PRODUCTION SPEC)*
 
+> **SUPERSEDED (2026-12-26).** This is the story before the December reboot: do not build, cite or review from it. The built story is `story/50` to `70_REBOOT_SCRIPT_*.md`; the story that ships is v8 (`CANON.md` section 3). See `CANON.md` at the repository root.
+
 > [!IMPORTANT]
 > **UN-PARKED & LOCKED FOR P3 PRODUCTION (2026-12-07).**
 > Replaces the parked placeholder with the complete two-phase **Altered Act IV ("The Hollow Mask") → Full Act V Ruin Route ("Seven Crowns, Zero Light")** architecture:

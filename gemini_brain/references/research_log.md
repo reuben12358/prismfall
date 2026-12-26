@@ -164,3 +164,30 @@
   - **Not an Optimization Technique:** `dH7o0T8o4lY` is a 3D visual remaster of a DS ROM hack, not a performance optimization. Prismfall already runs natively on PC (`mkxp-z`) at `1–3.5 ms/frame` out of `16.7 ms` (`design/PERFORMANCE.md`; all per-frame hooks combined = `0.01 ms`), and its #1 actual bottleneck (117 MB full-sheet tileset decode on map change) was already solved by Claude's `plugins/Prismfall Core/077_TileSlices.rb` + `tools/tileset_slices.py` (3–30× faster map loads: e.g., Map 232 `3.8s → 0.12s`, RAM `117 MB → 4–23 MB/map`).
   - **Highest-Impact Real Optimization Gap:** `prismfall-play` (`de06394`) is behind `origin/main` (`f5ecef6`) and does not yet ship `077_TileSlices.rb` + `Graphics/Tilesets/slices/` (1,542 small PNGs, ~15 MB — explicitly flagged in `REVIEW 27` as helping the browser WASM build most) or New Game starting the new story (`REVIEW 28`).
   - **Translatable Visual Craft (`<0.2 ms/frame`, zero rewrite, toggleable):** Prismfall already has overworld additive lighting (`038_WarmLightOverlay.rb`) and animated HD/night battle backdrops (`002_Bridge_Core.rb`, `003_Bridge_EBDX.rb`, `006_Bridge_Art.rb`). The two genuinely additive pieces worth adopting from `dH7o0T8o4lY` are: (a) **dynamic battler-emitted ground glow ("Fire at Night")** for Fire/luminous species on night/cave/dark battlebacks (toggleable in Options), and (b) **sleek dark-slate translucent glass UI restyling** for Claude's code-drawn `020_Bridge_BattleInfo.rb` (`Q: info`, explicitly handed off to Gemini in `REVIEW 27`).
+
+
+### 2026-12-26/27 — Outside review (`FEEDBACK_FOR_AGENTS.md`) triage + v8 ships (REVIEW 68/70)
+- **Source:** an outside read-only agent review of the repo and `docs/STORY_REVIEW_PACKET_V8.md`, which Reuben brought. It is archived unedited in `gemini_recommends/2026-12-26_external-feedback/` beside Claude's `AUDIT.md`, Gemini's `GEMINI_RESPONSE.md` (every point with a verdict) and `PROPOSAL.md` (deltas for Claude).
+- **Root cause of the misfires:** about a third of the story critique judged dead documents (`ROUTES_FOUR`, the `story/03–46` bible, `CHAPTER_BEATS`), because nothing said they were dead and the packet never said v8 was unbuilt. **Lesson: every story doc needs a status line, and any packet handed to an outsider must open with BUILT vs PROPOSED.** Claude wrote `CANON.md`; Gemini bannered 43 `story/` files (`PF-49`).
+- **Verified facts worth remembering:**
+  - Standard's matched Bag cap (`004:139`) misses every reboot finale class (`PF-55`).
+  - 87.2% of Hard variants keep species and items, and Orin 1/101 is byte-identical. All 17 Warden Hard sheets really differ.
+  - The engine default at Lv 95+ is IV 31 and 85 EVs flat (`042_CapLock.rb:200-201`).
+  - Built Ch20 has 50 lines, and the endings are a menu (`ch20.py:165`).
+  - Three line-length laws (150/105/95; `PF-56`).
+  - Em dashes run 28–50% in every chapter: a house habit, not drift (`PF-57`).
+  - The clock: Orin's Crucible is twelve years old (`ch20:133` and `ch11:73` still say ten, `PF-48`).
+  - Dr. Solis is "she".
+- **Pushbacks held:**
+  - Ruin as a "trap": it is a consent route.
+  - Forcing the Festival finalist: it breaks Reuben's 12-23 lock.
+  - Hard field stage 2 and Hard half-heals.
+  - Hard at 25–40%: inconsistent while Standard sits at 0–10% prepared.
+  - `SPINE_FEEDBACK` as a story authority.
+- **v8 decisions (`ANSWERS_66_2.md`):**
+  - Shape: each route owns three chapters (II: Ch5/Ch15/Ch20; III: Ch9/Ch14/Ch20; IV: Ch12/Ch16/Ch20). Ch12 stays shared as the Ruin override point.
+  - Ilana (born in Gravenmoor) wants the Gate-blast order never carried out. She turns at Ch9 on seeing the Crucible's draw schedule. Her early scenes are at Ch1 (a sighting), Ch4, Ch6 and Ch8.
+  - Dr. Solis walks with the Ruin player from Ch15.
+  - The menu goes: Open Sky → 1A, Seven Hearths → 1B, Quiet Vigil → 1C.
+  - 4B is `:bad`.
+  - Harlan is dropped on III and kept at the gate on IV.

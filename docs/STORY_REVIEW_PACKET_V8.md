@@ -3,7 +3,27 @@
 > **Purpose of this document:** A complete, self-contained narrative dossier for **Pokémon Prismfall** (an original 18-Gym Pokémon fangame built in Pokémon Essentials v21.1, designed around the branching-craft ambitions of *Fate/stay night*, *Detroit: Become Human*, *Cyberpunk 2077*, *Pokémon Reborn*, and *Pokémon Rejuvenation*'s Renegade Route).
 > **Share this file (or its raw GitHub URL) directly with any external reviewer or AI agent** — it requires zero prior knowledge of the codebase and concludes with an **Adversarial Critique Prompt** built to surface genuine flaws rather than politeness.
 >
-> **Status:** `WORKING_REFERENCE` (`v8` — reconciled against the live game engine and all 12 asks from Claude's `REVIEW 62.8`; verified across all **78,732** exact histories of the 11 Acts I–III story choices via `tools/audit/endings_v7_audit.py`).
+> **Status: THE STORY THAT SHIPS — NOT YET BUILT.** Reuben ruled on 2026-12-27 that v8 is the story Prismfall ships (`CANON.md` §3, `gemini_recommends/REVIEW.md` 68). **None of v8's routes, endings or new scenes are in the game yet.** What a player gets today is the built reboot: Route I's road, Ch 1–20, with the ending menu (table §0). The numbers here are checked against the live choice systems across all **78,732** exact histories of the 11 Acts I–III story choices (`tools/audit/endings_v7_audit.py`).
+> **Which document is which:** `CANON.md` at the repository root. **Open questions inside v8, and the per-chapter route table:** `gemini_recommends/2026-12-26_v7-multi-ending-and-ruin-architecture/ANSWERS_66_2.md` (REVIEW 70). **The last outside review of this packet:** `gemini_recommends/2026-12-26_external-feedback/` (Claude's `AUDIT.md` and Gemini's `GEMINI_RESPONSE.md`).
+
+---
+
+## 0. Read This First — What Is Built vs. What This Packet Describes
+
+| | Built in the game today | v8, the story that ships (not built yet) |
+|---|---|---|
+| **Road** | Route I, Ch 1–20 (`mapgen/layouts/story_reboot_ch1.py` … `ch20.py`), with the Ruin branches inline | Routes II (splits Ch 5) and III (splits Ch 9), each owning three chapters (`ANSWERS_66_2.md` §1b, pending Reuben's `PF-54`); Route IV's v8 deltas |
+| **Choices & tallies** | `085_WhoYouBecome.rb` (11 choices; throne weight 3), `052_RebootTallies.rb`, `079_TippingPoint.rb` (tipping point 8, Vex's 5 offers) | Throne weight `3 → 2` + tie-break; 3 Act I Mirror Anomalies; Quiet Gestures; `reid_arc`; `ch16_hesitated` / `ch20_dropped_plates` |
+| **Festival** | Dynamic 16-trainer web (`082`–`084`) | Same web on Routes I–III; Ruin's Ch 19 Truce Blockade |
+| **Finale** | Tag fight (Dr. Solis + Ilana) → Orin → *The Eighteen* (`122`) | Route-specific Chapter 20s before *The Eighteen* |
+| **Endings** | A free menu after the last fight (`story_reboot_ch20.py:165`: The Open Sky, The Quiet Vigil, and The Seven Hearths if `Tallies.seven_hearths?`), each a card plus a short pier exchange | Endings chosen by who the player became, no menu (11 proposed; 9 if Reuben takes Claude's two cuts) |
+| **Characters** | Ilana is Orin's fixer through Ch 20 (Ch 2/4/7/8/13/17/20 on screen; no Antumbra tie spoken) | Ilana's Gravenmoor birth, her own want, and her Route III turn at Ch 9 |
+
+**Do NOT cite these superseded documents as the game's story.** They are older canons and drafts still in the repo, each now bannered:
+- `story/03`–`46` (the story before the December reboot); `story/00`–`02` only for the world (kingdoms, calendar, the Veiled Synod);
+- the story section of `design/SPINE.md` (its numbered revisions still bind);
+- `design/CHAPTER_BEATS.md`, `design/STORY_WEAK_SPOTS.md`, `design/NARRATIVE_KEYS.md`;
+- `design/ROUTES_FOUR.md`, `design/ROUTES.md`, `design/ENDINGS_WRITTEN.md`, `design/ENDINGS_PITCH.md`, `design/RUIN_OUTLINE.md`, `scratch/endings/`.
 
 ---
 
@@ -23,14 +43,14 @@ Any critique or redesign suggestion must respect these hard locks:
 
 ## 2. World, Timeline & Cast Primer
 
-### Velmora's Geography & Seven Kingdoms
-- **Elowen** (verdant southwest coast & forests — includes **Ferrow's Landing**, **Saltmere** southwest port, **Briarwick**, **Verdance**, **Gloaming**).
-- **Zenith** (landlocked southern industrial plateau bordering only Elowen — includes **Lumen City**, **Cogsworth**, **Strade Works**, and **Crownhaven** capital/Temple-Arena).
-- **Nadir** (subterranean lantern-lit caverns and sunken markets beneath Zenith — **Mirefen**, **Underveil**).
-- **Ossaria** (sun-baked desert dunes & buried ruins — **Duneholt**, **Ossuary of Dunes**, **The Glass Dunes**).
-- **Ashkaar** (volcanic ridges & dragon-rider highland fortress — **Cindervault**, **Ironreach**, **Wyrmrest Citadel**).
-- **Isenmar** (frozen northern coast & whaling fjords — **Rimeholt**, **Frostwick**, **Skyreach**).
-- **Antumbra** (mirrored reverse-sky realm folded behind Elowen's forest via three Mirror Gates — **Mirror Mere**, **Lucent**, **Gravenmoor**). Governed by Archseer Imre Dask and **the Veiled Synod** (Antumbra's regional council).
+### Velmora's Geography & Seven Kingdoms (Geography v2, `design/GEOGRAPHY_V2_STORY_FIXES.md` §0)
+- **Elowen** (the middle, bordering every kingdom: from the south-west coast where the game starts — **Ferrow's Landing**, **Saltmere**, **Briarwick** — through **Verdance** to the Gloamwood and **Gloaming** in the south-east). **Crownhaven**, the capital and Temple-Arena, sits at Elowen's heart inside the Crownwall.
+- **Zenith** (the southern plateau, the City Above; borders Elowen only — **Lumen City** on its south brink, **Skyreach** and **Cogsworth** with its **Strade Works** on its east side).
+- **Nadir** (beneath Zenith, same footprint — **Mirefen**'s marsh, **Ironreach** under the west rim, **Underveil** under the south cliff).
+- **Ossaria** (the north: bone sands along the north coast and the crags — **Duneholt**, the **Ossuary of Dunes**, **Cragholm**; the war is fought in its western dunes, **the Glass Dunes**).
+- **Ashkaar** (the east: volcanic ridges and dragon highlands — **Cindervault**, **Wyrmrest Citadel**).
+- **Isenmar** (the west and north-west: the frozen sea — **Rimeholt** on Lake Rime, **Ebbmouth** on the west coast, and **Frostwick** on the pass from Elowen).
+- **Antumbra** (behind the glass, reached through three Mirror Gates: A at **Mirror Mere** in Elowen, B at the Grave Glass in Ossaria, C at the Slagglass on the Slag Mesa — **Lucent**, **Gravenmoor**). Governed by Archseer Imre Dask and **the Veiled Synod** (Antumbra's regional council).
 
 ### The Premise & Two Hidden Truths (Two Live Clocks: 40 Years & 12 Years)
 Three centuries ago, human wars weaponizing Legendaries (**Kyogre, Groudon, Zekrom, Reshiram**) scorched Velmora. **Arceus** parted the **Jewel of Life** into **17 Type Plates** scattered across the seven kingdoms (leaving **Saltmere** Gym 1 Normal and the **18th Pilgrim Pass Shrine** blank) so Velmora could rebuild in partnership with Pokémon.
