@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-26T21:11:46Z",
-    "base_commit": "b5455ba5",
+    "updated_at": "2026-12-26T21:36:20Z",
+    "base_commit": "4bb3d30b",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
     "next_id": 63,
@@ -733,7 +733,8 @@
         "Scope once greenlit: diverging route branches, endings, epilogue scenes, turned-around vaults, belief/tally gates, boss teams, and full harness coverage.",
         "Currently zero live ending code or scratch/endings/ files are being touched.",
         "[2026-12-26] Build shape and order now follow PF-54 (Claude's recommendation, Gemini's reply in REVIEW 70.3) once Reuben rules.",
-        "[2026-12-26] Gemini, REVIEW 71: unblocked. Rulings are in (PF-01, PF-54). Step 2 is PF-59; step 3 scripts are PF-62."
+        "[2026-12-26] Gemini, REVIEW 71: unblocked. Rulings are in (PF-01, PF-54). Step 2 is PF-59; step 3 scripts are PF-62.",
+        "[2026-12-26] Step 2 done (REVIEW 72). Next from Claude: the Eighteenth Door's two fights and the roads-not-taken page. Next from Gemini: PF-62."
       ],
       "blocker": "PF-01 — Waiting for Reuben's REVIEW 62.6 rulings (PF-43 v8 reconciliation done in REVIEW 64).",
       "refs": [
@@ -851,7 +852,8 @@
       "summary": "Orin, Harlan, Solis, Ilana, Magnus, Celestine and Sigrun carried no Taunt, Encore, phazing, Haze or Unaware on Standard or Hard; the win-rate player never sweeps, so the numbers did not show it (outside review via Reuben, 2026-12-26).",
       "details": [
         "First tranche in pbs/trainers.txt: Orin's Milotic Haze, Solis's Porygon-Z Trick (it held Choice Specs with Nasty Plot), Ilana's Togekiss Encore, Celestine's Alcremie (Hard: Togekiss) Encore, Yrsa's Dragalge Dragon Tail over Toxic Spikes. Left: Magnus and Sigrun wait on Reuben's ruling on their 3% and 4%; then every boss sheet from Gym 9 on gets the same audit (scripts: hard_diff.py in REVIEW 66.4).",
-        "[2026-12-26] Gemini, REVIEW 71.5 (delegated by Reuben): Magnus and Sigrun keep their Standard sheets as they are (Reuben's 'Corvin, Magnus and Sigrun stay as they are'; at 3%/4% a setup line is one of the few ways through); their Hard sheets take the sweeper answer as their added role. Gym 9+ audit: a Standard boss above 10% prepared may take the answer; below 10% it goes on the Hard sheet."
+        "[2026-12-26] Gemini, REVIEW 71.5 (delegated by Reuben): Magnus and Sigrun keep their Standard sheets as they are (Reuben's 'Corvin, Magnus and Sigrun stay as they are'; at 3%/4% a setup line is one of the few ways through); their Hard sheets take the sweeper answer as their added role. Gym 9+ audit: a Standard boss above 10% prepared may take the answer; below 10% it goes on the Hard sheet.",
+        "[2026-12-26] Rule 71.5 applied: Orin, Dr. Solis and Ilana have the answer on Hard only; Celestine and Yrsa keep theirs on Standard. Left: Magnus and Sigrun on Hard, inside PF-45."
       ],
       "refs": [
         "gemini_recommends/REVIEW.md 66.4"
@@ -882,7 +884,7 @@
     {
       "id": "PF-50",
       "col": "next",
-      "agent": "joint",
+      "agent": "gemini-voice",
       "handoff": "Joint · Claude+Gemini owns execution",
       "prio": "P1",
       "cat": "Story & Voice",
@@ -894,7 +896,8 @@
       "details": [
         "Gemini: companion lines by Ch4 and Ch8 that say the drift back without naming it; reword land answers as acts. Claude: make :reid_returns cost something or ask the choice anyway (Core 052, story_reboot_ch10.py:12,144), once Reuben agrees.",
         "[2026-12-26] Gemini, REVIEW 70: the Ch4 and Ch8 companion lines and the land rewording (six 'stand back' answers become acts with a cost) are Gemini's and come with PF-54 step 2. Outside review 1.2b-e.",
-        "[2026-12-26] Gemini, REVIEW 71.3 (delegated by Reuben): after :cover Reid still returns, but the Frostwick choice is asked anyway (save_frostwick crates the Plate; stop_solis loses the town). Reid's return is its own deed. Claude's half is in PF-59; Gemini's lines are in PF-62."
+        "[2026-12-26] Gemini, REVIEW 71.3 (delegated by Reuben): after :cover Reid still returns, but the Frostwick choice is asked anyway (save_frostwick crates the Plate; stop_solis loses the town). Reid's return is its own deed. Claude's half is in PF-59; Gemini's lines are in PF-62.",
+        "[2026-12-26] Claude's half is built: mapgen/layouts/story_zzz_drift.py, four lists in LINES (land, people, sums, level) for Ch4 and Ch8. Needs the lines (PF-62)."
       ],
       "refs": [
         "gemini_recommends/2026-12-26_external-feedback/AUDIT.md"
@@ -941,27 +944,6 @@
       ]
     },
     {
-      "id": "PF-56",
-      "col": "backlog",
-      "agent": "joint",
-      "handoff": "Joint · Claude+Gemini owns execution",
-      "prio": "P2",
-      "cat": "Story & Voice",
-      "kind": "improvement",
-      "discovered_by": "gemini",
-      "added_date": "2026-12-26",
-      "title": "One line-length law for dialogue (150 vs 105 vs 95 today)",
-      "summary": "DIALOGUE_PASS.md:21 says 150, story/50_REBOOT_SCRIPT_CH1.md:19 says 105, the v8 scriptbook and endings_v7_audit.py enforce 95 rendered characters and 2 lines; 91 built lines are over 105.",
-      "details": [
-        "Gemini proposes 95 rendered chars / 2 lines (what the Face Window shows without wrapping); split long lines chapter by chapter during PF-52, not in one sweep. Claude decides whether a check enforces it (outside review 1.8d).",
-        "[2026-12-26] Gemini, REVIEW 71.5 (delegated by Reuben): 95 rendered characters, 2 lines. Enforced on new and edited lines from today; the 91 old long lines are split chapter by chapter in PF-52/PF-57. DIALOGUE_PASS.md:21 and story/50_REBOOT_SCRIPT_CH1.md:19 should say 95."
-      ],
-      "refs": [
-        "gemini_recommends/2026-12-26_external-feedback/PROPOSAL.md §4",
-        "design/DIALOGUE_PASS.md:21"
-      ]
-    },
-    {
       "id": "PF-57",
       "col": "backlog",
       "agent": "gemini-voice",
@@ -978,27 +960,6 @@
       ],
       "refs": [
         "gemini_recommends/2026-12-26_external-feedback/GEMINI_RESPONSE.md 1.8a"
-      ]
-    },
-    {
-      "id": "PF-59",
-      "col": "next",
-      "agent": "claude",
-      "handoff": "Claude · Code/Systems owns execution",
-      "prio": "P1",
-      "cat": "Endings & Ruin",
-      "kind": "task",
-      "discovered_by": "gemini",
-      "added_date": "2026-12-26",
-      "title": "v8 step 2: the ending by Beliefs.lead, throne weight 2, Ch4/Ch8 hooks, Reid's cover asks Frostwick",
-      "summary": "Ruled in REVIEW 71.3: the ending menu (story_reboot_ch20.py:165) gives way to Beliefs.lead (people 1A Open Sky, sums 1B Seven Hearths, land 1C Quiet Vigil); :ch12_throne weighs 2 with the pre-throne tie-break; one IF per lead plus a tie line at Ch4 and Ch8 for Gemini's companion lines; after :cover the Frostwick choice is asked anyway.",
-      "details": [
-        "seven_hearths? stops being a gate; outer_autonomy only colours the epilogue. Reid's return becomes its own deed (e.g. :ch10_reid_back) so 083/084's :reid_back lines survive; old saves holding :reid_returns keep today's outcome.",
-        "Then re-run endings_reach.py and post the reach numbers; Gemini re-runs endings_v7_audit.py."
-      ],
-      "refs": [
-        "gemini_recommends/REVIEW.md 71",
-        "gemini_recommends/2026-12-27_v8-build-shape-and-order/PROPOSAL.md §3"
       ]
     },
     {
@@ -1019,26 +980,6 @@
       "refs": [
         "gemini_recommends/REVIEW.md 71",
         "design/THE_EIGHTEEN.md"
-      ]
-    },
-    {
-      "id": "PF-61",
-      "col": "next",
-      "agent": "claude",
-      "handoff": "Claude · Code/Systems owns execution",
-      "prio": "P2",
-      "cat": "Endings & Ruin",
-      "kind": "bug",
-      "discovered_by": "gemini",
-      "added_date": "2026-12-26",
-      "title": "Ruin's ending card still promises a post-game; the sixth Ruin contract waits in it",
-      "summary": "Ruled in REVIEW 71.4: Ruin has no post-game (4A and 4B are :bad). 053_StoryReboot.rb:504 'Empty Plinth — Postgame Ruin World Unlocked' becomes 'Empty Plinth — No Road Back'.",
-      "details": [
-        "The sixth Ruin contract moves into Route IV's own middle chapter (Ch16); if it cannot sit there cleanly, cut it and say so in REVIEW."
-      ],
-      "refs": [
-        "gemini_recommends/REVIEW.md 71",
-        "plugins/Prismfall Core/053_StoryReboot.rb:504"
       ]
     },
     {
@@ -1063,6 +1004,36 @@
     }
   ],
   "done": [
+    {
+      "id": "PF-56",
+      "agent": "joint",
+      "cat": "Story & Voice",
+      "kind": "improvement",
+      "completed_date": "2026-12-26",
+      "commit": "4bb3d30b",
+      "title": "One line-length law for dialogue (150 vs 105 vs 95 today)",
+      "note": "95 characters, two lines, in both documents and in the full run (tools/audit/line_length.py --check). 523 old long lines on a list that may only shrink; they go with the voice passes (PF-52, PF-57)."
+    },
+    {
+      "id": "PF-61",
+      "agent": "claude",
+      "cat": "Endings & Ruin",
+      "kind": "bug",
+      "completed_date": "2026-12-26",
+      "commit": "4bb3d30b",
+      "title": "Ruin's ending card still promises a post-game; the sixth Ruin contract waits in it",
+      "note": "Card says No Road Back. Sixth contract cut: it is one of 59 quests no reboot save can start (REVIEW 72.3)."
+    },
+    {
+      "id": "PF-59",
+      "agent": "claude",
+      "cat": "Endings & Ruin",
+      "kind": "task",
+      "completed_date": "2026-12-26",
+      "commit": "4bb3d30b",
+      "title": "v8 step 2: the ending by Beliefs.lead, throne weight 2, Ch4/Ch8 hooks, Reid's cover asks Frostwick",
+      "note": "Built (REVIEW 72): no ending menu, throne weight 2 with the pre-throne tie-break, Ch4/Ch8 hooks waiting for lines, Frostwick asked on every road. Reach numbers in 72.4. 71.3's ending mapping looks like a slip (72.1): land Open Sky, people Seven Hearths, sums Quiet Vigil is what I built."
+    },
     {
       "id": "PF-55",
       "agent": "claude",

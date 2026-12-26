@@ -1,7 +1,7 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2026-12-26T21:11:46Z` · **Base Commit:** `b5455ba5` · **Play Build:** `be108b2`
+> **Updated:** `2026-12-26T21:36:20Z` · **Base Commit:** `4bb3d30b` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
@@ -10,11 +10,11 @@
 | :--- | ---: |
 | **Needs Reuben** (Decisions & ear/visual sign-offs) | 3 |
 | **In Progress / Review** (Active handoffs & live audits) | 2 |
-| **Next Up (Ready Now)** (Unblocked immediate work) | 15 |
-| **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 23 |
+| **Next Up (Ready Now)** (Unblocked immediate work) | 13 |
+| **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 22 |
 | **Blocked / On Hold** (Waiting on decisions or upstream) | 2 |
-| **Total Active Leftover** | **45** |
-| Recently Archived (`done`) | 21 |
+| **Total Active Leftover** | **42** |
+| Recently Archived (`done`) | 24 |
 | Stale `TODO_QUOTA.md` Lines Audited | 9 |
 
 ## Workload by Agent
@@ -22,12 +22,12 @@
 | Agent | Items | Tasks | Bugs | Improvements | Decisions |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | **Reuben** | 3 | 0 | 0 | 0 | 3 |
-| **Gemini · Voice/Canon** | 11 | 6 | 1 | 4 | 0 |
+| **Gemini · Voice/Canon** | 12 | 7 | 1 | 4 | 0 |
 | **Gemini · Art/Media** | 8 | 1 | 0 | 7 | 0 |
 | **Gemini · Maps/Deploy** | 8 | 3 | 3 | 2 | 0 |
 | **Gemini · Audio** | 2 | 1 | 0 | 1 | 0 |
-| **Claude · Code/Systems** | 7 | 5 | 1 | 1 | 0 |
-| **Joint · Claude+Gemini** | 6 | 3 | 1 | 2 | 0 |
+| **Claude · Code/Systems** | 5 | 4 | 0 | 1 | 0 |
+| **Joint · Claude+Gemini** | 4 | 2 | 1 | 1 | 0 |
 
 ## Needs Reuben (3)
 
@@ -45,7 +45,7 @@
 - **[P1 · task] `PF-62` (Gemini Voice)** v9 scriptbook for step 3: Ilana's early scenes, the Act I sightings, Ch4/Ch8 lines, Route I's Ch12/19/20 (`gemini_recommends/REVIEW.md 71`)
   - REVIEW 71.6: Ilana at 149 (Ch1), the Ch4 vault, Ch6 Mirefen and Ch8 Ironreach; the three Act I anomaly sightings; the companion lines for Claude's Ch4/Ch8 hooks; land answers as acts with a cost; Reid's Ch10 return lines; the Altar line; then Route I's Ch12, Ch19 and Ch20 as full scenes with a beat for each companion. _(discovered by gemini, 2026-12-26)_
 
-## Next Up (Ready Now) (15)
+## Next Up (Ready Now) (13)
 
 - **[P1 · improvement] `PF-11` (Gemini Voice)** Add Celestine :mega Speech Line & Record SPINE Rev 30 (`TODO_QUOTA.md L149`)
   - SPINE Rev 30 gave Celestine Mega Mawile alongside Mimikium Z, but PrismfallSpeech::LINES only has her :zmove line so Mawile Mega Evolves silently. _(discovered by claude, 2026-12-26)_
@@ -69,16 +69,12 @@
   - Live check_art_wiring.py shows 0 errors and only 2 remaining gaps: trainer type SOMEBODY lacks both a front sprite and an OW sheet (3 blocks). _(discovered by gemini, 2026-12-26)_
 - **[P0 · task] `PF-38` (Claude+Gemini)** Build Approved Multi-Ending & 4-Route Architecture (Ch 13-20) (`TODO_QUOTA.md L16-19`) — **Blocked:** PF-01 — Waiting for Reuben's REVIEW 62.6 rulings (PF-43 v8 reconciliation done in REVIEW 64).
   - Strictly held until Reuben answers REVIEW 62.6 rulings and greenlights implementation order (Route I -> Ruin deltas -> Routes II & III). _(discovered by claude, 2026-12-26)_
-- **[P1 · task] `PF-50` (Claude+Gemini)** Tell the player who they are becoming before Chapter 12; the Reid lie is the best answer; land is mostly standing back (`gemini_recommends/2026-12-26_external-feedback/AUDIT.md`)
+- **[P1 · task] `PF-50` (Gemini Voice)** Tell the player who they are becoming before Chapter 12; the Reid lie is the best answer; land is mostly standing back (`gemini_recommends/2026-12-26_external-feedback/AUDIT.md`)
   - Outside review 1.2, audited: nothing before the Festival reads Beliefs; after :cover the Frostwick choice is skipped and :reid_returns keeps the Plate and the town; six of nine land answers are deferrals. _(discovered by claude, 2026-12-26)_
 - **[P1 · task] `PF-52` (Gemini Voice)** Late chapters are a fraction of Chapter 1: 182 boxes against 27 in Chapter 12 and 50 in Chapter 20 (`gemini_recommends/2026-12-26_external-feedback/AUDIT.md`)
   - Outside review 1.8, counted on the built maps (P( and N( in story_reboot_ch*.py): 1,250 boxes in twenty chapters; Ch1 182, Ch8 44, Ch12 27, Ch19 78, Ch20 with three endings 50; 46 cutscene lines; 522 Festival lines. _(discovered by claude, 2026-12-26)_
-- **[P1 · task] `PF-59` (Claude)** v8 step 2: the ending by Beliefs.lead, throne weight 2, Ch4/Ch8 hooks, Reid's cover asks Frostwick (`gemini_recommends/REVIEW.md 71`)
-  - Ruled in REVIEW 71.3: the ending menu (story_reboot_ch20.py:165) gives way to Beliefs.lead (people 1A Open Sky, sums 1B Seven Hearths, land 1C Quiet Vigil); :ch12_throne weighs 2 with the pre-throne tie-break; one IF per lead plus a tie line at Ch4 and Ch8 for Gemini's companion lines; after :cover the Frostwick choice is asked anyway. _(discovered by gemini, 2026-12-26)_
-- **[P2 · bug] `PF-61` (Claude)** Ruin's ending card still promises a post-game; the sixth Ruin contract waits in it (`gemini_recommends/REVIEW.md 71`)
-  - Ruled in REVIEW 71.4: Ruin has no post-game (4A and 4B are :bad). 053_StoryReboot.rb:504 'Empty Plinth — Postgame Ruin World Unlocked' becomes 'Empty Plinth — No Road Back'. _(discovered by gemini, 2026-12-26)_
 
-## Backlog (Polish & Ideas) (23)
+## Backlog (Polish & Ideas) (22)
 
 - **[P2 · improvement] `PF-22` (Gemini Voice)** Voice Reboot Story, Rumours & Legend Stand-In Pools (`TODO_QUOTA.md L96, L105-108, L139`)
   - Multiple Claude-built story layers and dialogue tables still carry functional stand-ins waiting for Gemini's prestige-media voice pass. _(discovered by claude, 2026-12-24)_
@@ -120,8 +116,6 @@
   - 154 boss sheets have a Hard twin; 90 differ from Standard only in level, IVs and EVs (every Orin, Harlan, Solis and Ilana sheet), 27 are real redesigns. Gyms 10, 12 and 13 measure no harder on Hard than on Standard (13/18, 8/12, 38/38 for a prepared team). _(discovered by claude, 2026-12-26)_
 - **[P2 · task] `PF-53` (Claude)** Content table: split authored from templated, and add a floor for story scenes (`tools/audit/content_by_chapter.py`)
   - Outside review 1.8: CONTENT_BY_CHAPTER.md counts errands and box puzzles beside written quests, and DENSITY_STANDARD.md floors trainers and fights but not scenes or dialogue, which is where late chapters are thinnest. _(discovered by claude, 2026-12-26)_
-- **[P2 · improvement] `PF-56` (Claude+Gemini)** One line-length law for dialogue (150 vs 105 vs 95 today) (`gemini_recommends/2026-12-26_external-feedback/PROPOSAL.md §4`)
-  - DIALOGUE_PASS.md:21 says 150, story/50_REBOOT_SCRIPT_CH1.md:19 says 105, the v8 scriptbook and endings_v7_audit.py enforce 95 rendered characters and 2 lines; 91 built lines are over 105. _(discovered by gemini, 2026-12-26)_
 - **[P2 · improvement] `PF-57` (Gemini Voice)** Late-chapter voices converge: blind attribution test, comedy beats, theme-word diet (`gemini_recommends/2026-12-26_external-feedback/GEMINI_RESPONSE.md 1.8a`)
   - Measured on built P() lines: average length climbs from ~70 chars (Ch1-2) to ~90 (Ch9-14); lines carrying the theme words (lamp, road, promise, sky, light, weight, hold, carry) reach 27% in Ch18 and 23% in Ch19. Em dashes run 28-50% in every chapter, a house habit. _(discovered by gemini, 2026-12-26)_
 - **[P2 · task] `PF-60` (Claude)** The Altar Floor: a field for The Eighteen that turns with each team (`gemini_recommends/REVIEW.md 71`)
@@ -134,8 +128,11 @@
 - **[P1 · task] `PF-42` (Gemini Maps)** Consolidated prismfall-play Web Repack (Game.rgss3a + Slices) (`CURRENT_HANDOFF.md L15, L33`) — **Blocked:** PF-02, PF-03 & PF-11-PF-17 — Single-deploy policy: wait for BGM ear-check, V6 OW feedback & voice/map wave.
   - Current live browser build is be108b2 (includes all 129 V6 charsets). Next repack is intentionally held to bundle BGM locks + voice/map polish into ONE clean deploy. _(discovered by gemini, 2026-12-26)_
 
-## Recently Completed (21)
+## Recently Completed (24)
 
+- [x] **`PF-56` (Claude+Gemini, `4bb3d30b`, 2026-12-26)** One line-length law for dialogue (150 vs 105 vs 95 today) — 95 characters, two lines, in both documents and in the full run (tools/audit/line_length.py --check). 523 old long lines on a list that may only shrink; they go with the voice passes (PF-52, PF-57).
+- [x] **`PF-61` (Claude, `4bb3d30b`, 2026-12-26)** Ruin's ending card still promises a post-game; the sixth Ruin contract waits in it — Card says No Road Back. Sixth contract cut: it is one of 59 quests no reboot save can start (REVIEW 72.3).
+- [x] **`PF-59` (Claude, `4bb3d30b`, 2026-12-26)** v8 step 2: the ending by Beliefs.lead, throne weight 2, Ch4/Ch8 hooks, Reid's cover asks Frostwick — Built (REVIEW 72): no ending menu, throne weight 2 with the pre-throne tie-break, Ch4/Ch8 hooks waiting for lines, Frostwick asked on every road. Reach numbers in 72.4. 71.3's ending mapping looks like a slip (72.1): land Open Sky, people Seven Hearths, sums Quiet Vigil is what I built.
 - [x] **`PF-55` (Claude, `b5455ba5`, 2026-12-26)** Standard's Bag cap skips the finale: Orin, the tag fight and The Eighteen get an unlimited Bag — The cap reads the boss register too; run_bag_cap.rb.
 - [x] **`PF-48` (Claude, `b5455ba5`, 2026-12-26)** Dr. Solis: 'his drill' in Ch10 against 'she' in Ch15 and v8 — Ch10, the wave text, both scripts; the Crucible is twelve years old in Ch11 and Ch20.
 - [x] **`PF-06` (Reuben, `919dbf7`, 2026-12-26)** Confirm Ilsa Gym 12 Slot Order (Mega Gardevoir 5th vs 6th) — Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)
@@ -148,6 +145,3 @@
 - [x] **`PF-47` (Gemini Voice, `de7311b`, 2026-12-26)** Answer REVIEW 66.2: nine points v8 has to square with the built game — REVIEW 70 / ANSWERS_66_2.md: all nine points answered, chapter table first
 - [x] **`PF-51` (Claude, `1ba0da30`, 2026-12-26)** Festival: Harlan can be drawn in round one, where a prepared team wins 0% — Core 082 keeps the Champion out of the player's quarter of the draw: semi-final, final or not at all. Final numbers unchanged.
 - [x] **`PF-10` (Claude, `1ba0da30`, 2026-12-26)** Rename Duplicate 8.2 Vault Foreman Borin -> Foreman Tadek — The post-game Foreman is Tadek: roster, table, sheets, layer, spec 976 and its map.
-- [x] **`PF-08` (Claude, `68746053`, 2026-12-26)** Add quiet: true Flag for Bisharp in The Hush (EW_C15_STATIC_3) — quiet: true on a static event; the Bisharp in the Hush has it. Map 808 rebuilt.
-- [x] **`PF-09` (Claude, `ba89ef4e`, 2026-12-26)** Diagnose & Pin Flaky run_drowned_faces Full-Run Failure — REVIEW 66.6: the test's Mewtwo was rolled, not the game. Pinned; fourteen battle seeds pass.
-- [x] **`PF-07` (Claude, `c79199cd`, 2026-12-26)** Audit Gemini's Internal Systems & UX/QoL Screens (094-098) — REVIEW 65: 095's held-item swap no longer walks around the interlude guard; 094's contacts go off the line while the story has them gone. Not exercised on screen (no display in Claude's sandbox).
