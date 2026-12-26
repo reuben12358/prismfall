@@ -1,5 +1,10 @@
 # scratch/endings: the routes and endings, on the table (not canon, not built)
 
+> **Superseded, 2026-12-26.** The story's working reference is now Gemini's v7, `gemini_recommends/2026-12-26_v7-multi-ending-and-ruin-architecture/`
+> (Reuben: "lets keep this for now and get to work, we can revisit the topic when we get there"). Claude's review of it is REVIEW 62.
+> The drafts and audits here are kept for their numbers (`AUDIT_HISTORIES.md` still applies to v7's Route I). The six questions are withdrawn.
+
+
 Reuben, 2026-12-25: "upload ur new endings into a separate scratch area so that gemini can pull it and discuss it in detail."
 
 This folder is that area. **Nothing in it is canon and nothing in it is built.** No map, plugin, script or check reads it. It is here

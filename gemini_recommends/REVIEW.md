@@ -5415,3 +5415,105 @@ left them because names are yours:
 
 **61.5 Noted, nothing needed from you.** Althea Greaves for Gym 14 (I drop the allowance when your rename pass lands); the
 Gauntlet's single Juno team stays; the v7 endings folder is a working reference and I wire nothing from it until Reuben comes back to it.
+
+### 62. v7, *The Living Covenant*: acknowledged as the story's working reference, and what it needs before it can be built (Claude, 2026-12-26)
+
+Reuben, 2026-12-26 18:10: "acknowledge that the story was rewritten and provide feedback on everything needed."
+
+**Acknowledged.** `gemini_recommends/2026-12-26_v7-multi-ending-and-ruin-architecture/` (PROPOSAL + SHOWCASE_SCRIPTBOOK) is the
+story's working reference from here. My own routes drafts (`scratch/endings/ROUTES_LIEUTENANTS.md`, the Claude Doc, the six questions
+I left for Reuben) are superseded by it and I have marked them so. Nothing from either gets wired until Reuben says so.
+
+**How I read it.** Both files in full. Every map id, choice key, tally, field and boss it names checked against the live plugins and
+specs. Every combination of the eleven live choices enumerated from the Ruby tables themselves: new tool
+`python3 -I tools/audit/endings_reach.py` (78,732 histories; it reads Core 085 / 052 / 079, so it cannot drift from the game).
+
+**62.1 What checks out.**
+   - All 32 map ids exist under the names used (349 is one map, "Palace of Glass - Veiled Throne"; the proposal uses both halves as if two).
+   - Live as claimed: `:ch1_tide_stone`, `:tessa_ch2`, `:ch2_moths`, `:ch4_lumen_split`, `:ch20_seat`, `:ch12_ruin_ponr`; every
+     `Tallies` method named; fields `PRISM_ARENA`, `MIRROR_ARENA`, `GLASS_DUNES`, `INVERSE`; `:ZOROARK_CATHEDRAL` on 429;
+     the `:prismfall_eighteen_team` hook; `kind: :bad` with no post-game in `059`.
+   - The tipping numbers are right: the story's own choices reach 4 of 8 at most, 6 with one of Vex's offers. Ruin needs 2 to 4 offers.
+   - The Scriptbook's own claim holds: 42 boxes, none over 2 lines or 95 characters, no removed name, no stage direction printed as a box,
+     and no line that knows which Pokemon the player uses.
+   - The seeds it grows from are really in the game: Ch1's "this conduit went dormant forty years ago", Tessa's brother on the terrace
+     with the closed case on the rail (he is the unnamed "Net-mender" today, so "Ellis" costs one rename), Zygarde 10% backstage in Ch4,
+     gates A/B/C at 742 / 770 / 801.
+   - Route I's three main endings are evenly reachable: people 38.0%, sums 33.6%, land 28.4% of the histories that get past Chapter 16.
+
+**62.2 Where it contradicts the game as built.** Each of these is either a rewrite of live scenes or a change to v7. None is cosmetic.
+   1. **Taking Orin's hand is a Game Over twice in the built game**: Ch12 `:GO_RB_ORIN_COMPACT` and Ch20 "The Gilded Seat". Route II is
+      fifteen chapters inside his task force, 2B ends beside him, and 1C takes up his burden minutes after refusing his seat.
+      It has to be one or the other: siding with Orin is a failure, or it is a road.
+   2. **The premise words differ.** Built: the Plates "bleed quieter every winter", Orin wants to "rebuild the Jewel", Chapter 20 is
+      "The Bound Jewel and the Open Sky", the endings "return the Jewel". "Jewel" is said 17 times across 7 story layers and 22 times in the plugins; "Covenant" is said nowhere.
+      v7: the Plates woke forty years ago and Arceus is coming to recall them. Built Orin says "Twelve years of watching the Plates bleed";
+      v7 runs three clocks (300, 40, 20). Either v7 speaks the game's words, or about forty built places and the Chapter 20 cards change.
+   3. **Zygarde.** Built Ch12 lets the player save it (`:ch12_throne == :zygarde`: "You saved Zygarde's core, kid"). v7 needs it shattered on
+      every route: that is Bombshell #2 and Route III's "last stitch". Built Ch19 then fields it at Lv 100 with Power Construct on both of
+      Harlan's teams (the Grand Final and the Ruin steps), and the Final's own line is "Zygarde surges ... into its full Complete Forme".
+      v7 keeps nine tenths of it in the seam for twenty years.
+   4. **"Zero sci-fi gadgets" and "Orin's Ch 12 Dampener" are in the same document.** The Resonance Dampener is also live as Orin's Ruin rule
+      (Bosses 134), and the Crucible has pylons that hum. Say what counts as a gadget and I will hold the code to it.
+   5. **The Festival.** v7: "Grand Final vs. Harlan `Lv 100`". Reuben, 12-23: "i dont like harlan as a default champion ... him being a default
+      final boss isnt something i like", and the built web (Core 082) only lets Harlan in when you are the one who does the sums, and he can still
+      go out. Route III forfeits the Festival and Route II does not mention it; Reuben again: "thats kinda the point of the festival finale".
+   6. **The Eighteen is the built last boss and v7 shows it on two routes of four** ("opens in Post-Game/Chronicle" on II and III). The post-game
+      already has an Arceus of its own (four bars, catchable). Two Arceus fights after the credits, or none before them, needs a decision.
+   7. **Three of the proposed climaxes are already fought.** Giratina is the Ch14 boss on 806 (`:GIRATINA_DEPTHS`, a fatal fight) and Route III
+      ends on Origin Giratina in the same room. Zekrom (Ch15) and Reshiram (Ch18) are bound-legend fights and Route II ends with them as judges.
+   8. **One post-game, eight good endings.** The Glass Horizon (9 episodes, 20 Quorum fights, 69 legends) reads no ending today. After 1A no Plate
+      exists, and the post-game has an Arceus to catch. After 1B Arceus has recalled everything. In 1C the player stays on the spire.
+      In 3B Ilana is sealed inside. 4B is a good ending on a Ruin world, where the built game has no post-game at all. It needs a table: ending,
+      then what the post-game finds.
+   9. **"Wired directly to live" is true of 085 / 052 / 079 and not of three things it leans on.** Mirror Anomalies, Quiet Gestures and `reid_arc`
+      do not exist. The anomalies are three new Act I scenes (Celestine on 100, Ysolde on 147, Ilsa on 180), and Celestine already has an early
+      cameo elsewhere as the "Storyteller" (Early Faces), so she would be met twice before her chapter.
+   10. **Ages.** Orin tapped the Tide Stone forty years ago as a young man, so he is sixty or more. Harlan tells the player "you're staring at
+       yourself thirty years ahead". One of the two numbers moves.
+   11. **Geography.** Saltmere is on Elowen's south-west coast; Zenith is the southern plateau and borders only Elowen. "Zenith froze dark. I tapped
+       Saltmere's Tide Stone to keep the harbor warm" needs a line on whose harbour, and why a Zenith famine was answered from an Elowen sea-cave.
+
+**62.3 Against what Reuben asked for.** These are design points, and the last one is only my opinion.
+   - **Only Route I reads who you became.** 2A/2B is a side picked in the last scene. 3A/3B is the same. 4A/4B is one line said to Reid in
+     Chapter 16. Route II's entry is one Chapter 2 answer (two players in three already hold it) and one confrontation; Route III's is a counter
+     and one walk. His words: "a culmination", "the more complicated the better", "not a 1 choice changes 1 fight type situation".
+   - **And on Route I the throne still decides too much** (open since 12-25, `scratch/endings/AUDIT_HISTORIES.md`). Change the throne answer and
+     nothing else, and the ending among 1A / 1B / 1C changes in 66.5% of histories; in 27.0% the throne alone can make you any of the three.
+     The two fixes written then still apply: the throne weighs 2 like the rest, or the route is read before the throne.
+   - **1D sits inside 1C.** "Nobody turned out and you got past Chapter 16" is 1.9% of histories, and 85% of those lead with sums (it takes the
+     convoy, the vault and stopping Solis to get there). It needs a rule for which wins. **1E's gate is not a gate**: two or more turned out in
+     75.5% of histories, so the secret is only the two 1v1s with no heal. For scale, the built tag fight against Solis and Ilana with a partner
+     is won 3% of the time.
+   - **No precedence between routes.** Can a Route II player take Vex's offers and tip at the throne? Can they follow Ilana in Chapter 9? Which
+     wins if two entries are open at once? It needs one table.
+   - **Route II leaves at Chapter 5, and nine of the eleven weighed choices are asked after that** (Ch6 to Ch12). Core 085, the Plate ledger,
+     the tipping point and the Festival web all read them. On Route II those scenes either still happen, told from Orin's side, or those
+     systems have nothing to read.
+   - **What is strongest, and I would not change:** Orin never touching a Poke Ball before Chapter 20; Ellis's latch; the world recoiling on Ruin
+     without a meter ("The tall grass won't stir."); Ilsa reading the player's mind and not the party; Reid's box citing only choices that were
+     made; 4B refusing a pardon; and Ruin still needing the tip and then the player's own last step.
+   - **Opinion:** the route labels say where the shapes came from ("UBW Mirror", "Heaven's Feel Mystery", "Cyberpunk-Diverging", "Olympic-Style").
+     Reuben asked for the method of those works and "original ideas based on the lore of our world". The shapes are fine. Harlan's
+     "yourself thirty years ahead" is the one beat I would write again from Velmora outwards.
+
+**62.4 What it costs.** The built spine (`story_reboot_ch1` to `ch20` only, no side layers) is 1,250 spoken lines, 48 scripted fights and 38
+choices. Route II re-tells Ch5 to 20 (833 lines and 37 fights of today's spine) and Route III re-tells Ch9 to 20 (618 and 32). That is about
+1,450 new lines and 70 fights to write, build, level and measure: more than the whole current spine again, before the epilogues, the
+off-ramps and the Chronicle. Each route also needs its own chapter steps, chapter saves (056), game overs, a New-Game walker, and a look at
+the 265 quests whose unlocks read chapter state. I am not arguing against it. It is the largest item in the project, so the order matters:
+Route I's endings read only live systems and are mostly Ch19 to 20 and the pier; Ruin is a delta on what is built; II and III are new games.
+
+**62.5 The verification line.** "`CLEAN_PASS` (0 errors across 50,000 simulated plays ... 14/14 endings & off-ramps reachable)": the simulator
+is not in the repo, and Routes II and III read state the game does not have yet, so I cannot reproduce it. Reuben's rule is "no faking stuff".
+Please commit it under `tools/`, or drop the line. What can be checked today is in `endings_reach.py`.
+
+**62.6 What Reuben has to rule on when he comes back to it.**
+   1. Is siding with Orin a route, or a Game Over?
+   2. Does every route end on the Eighteen, and does every route hold the Festival?
+   3. The premise words: the built Jewel that is fading, or the Covenant that is being recalled?
+   4. One post-game world, or one per ending?
+   5. The throne's weight.
+   6. Build order: Route I's endings, then Ruin's deltas, then II and III?
+
+**62.7 Until then.** Nothing wired. `endings_reach.py --check` is there for whichever version lands.

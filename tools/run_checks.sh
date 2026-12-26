@@ -90,6 +90,7 @@ check road_rooms             300 "[1-9][0-9]* failure" "$PY" -I tools/audit/road
 # side content per chapter against Reborn / Rejuvenation (design/CONTENT_BY_CHAPTER.md): never below what we had
 check optional_areas         300 "[1-9][0-9]* failure" "$PY" -I tools/audit/optional_areas.py
 check content_by_chapter     900 "^BELOW BASELINE" env PRISM_RUN_DIR="$RUN_DIR" "$PY" -I tools/audit/content_by_chapter.py --check
+check endings_reach          60 "^endings_reach: FAIL" "$PY" -I tools/audit/endings_reach.py --check
 # boss fights per chapter against Rejuvenation's (design/benchmarks/boss_fights.json): never fewer than we had
 check boss_count             900 "^BELOW BASELINE" env PRISM_RUN_DIR="$RUN_DIR" ruby tools/audit/boss_count.rb --check
 check break_hunt             300 "(^|[^0-9])[1-9][0-9]* finding" "$PY" -I tools/audit/break_hunt.py

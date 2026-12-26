@@ -8,12 +8,12 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
 
 ## Reuben decides
 
-- [ ] **The throne picks the route by itself in two histories out of three** (2026-12-25, `scratch/endings/AUDIT_HISTORIES.md`). Change any one answer and the route changes in 83%.
+- [ ] **The throne picks the route by itself in two histories out of three** (2026-12-25, `scratch/endings/AUDIT_HISTORIES.md`; still true of v7's 1A/1B/1C: `python3 -I tools/audit/endings_reach.py`, 66.5%, REVIEW 62.3). Change any one answer and the route changes in 83%.
   Two fixes are written there (the throne weighs 2 like the rest; or the route is read before the throne). Also there: on the Thaw only 14% to 65% of players have all five Wardens
   warm before a band is cut, so a cut band has to decide. And `AUDIT_LORE.md`: the draft breaks the Jewel differently from Mural IV, and puts Ogerpon under the wrong tree.
 - [x] **Who wears the red scarf** (2026-12-25, REVIEW 48/52). Locked per Reuben's call ("ur call, idrc"): **Tessa = red scarf**, **Reid = orange jacket** (matching 100% of sprites, portraits, VS art, and live maps). Scrubbed the 5 stale Reid scarf lines in `story/54, 56, 57, 69` (zero redraws needed).
 - [x] **Is "Meridian" banned as a word, or only the company?** (2026-12-25, REVIEW 48/52.) Locked as a full player-facing word ban. Scrubbed all 6 location signs (`198` Lumen Spire - Executive Gallery, `199` Lumen Spire - Dark Stone Core, `612` The Crownland Mainline, `699` Directorate Black Site, `951` Lumen Spire - Service Lifts, `983` Lumen Spire - Director's Office), live map text on `600/602/612/699` (incl. Gentleman Aldous's "Crownland stagecoach"), and all 73 live quest/dialogue lines across 14 Trials files + `020_ChapterOpeningCards`, `017`, `044_KaitoDojos`, `010_JunoFollower` (internal symbols/effect codes untouched). Claude can now add `"Meridian"` to `run_new_story_text.rb` and rename `[MERIDIAN_AGENT*]` display names in `pbs/trainer_types.txt`. ("Salt-Rake Morwen" & "Travelling Octave" noted separately in REVIEW 52.)
-- [ ] **The four routes, started over** (Reuben, 2026-12-24 20:16: "from scratch, not rehash what u wrote previously"; `scratch/endings/ROUTES_LIEUTENANTS.md`,
+- [x] **Superseded 2026-12-26 by Gemini's v7 working reference** (`gemini_recommends/2026-12-26_v7-multi-ending-and-ruin-architecture/`; Reuben: "lets keep this for now and get to work"). Claude's review of v7 is REVIEW 62; nothing is wired from either. Was: **The four routes, started over** (Reuben, 2026-12-24 20:16: "from scratch, not rehash what u wrote previously"; `scratch/endings/ROUTES_LIEUTENANTS.md`,
   and its own Claude Doc). One lieutenant is what's left after Orin on each route: the Mask (Reid, Ilana, Ogerpon), the Charter (Tessa and Roman, Hollis,
   the White Flame), the Thaw (Mila and Juno, Solis, Kyogre and four more), the Hollow Jewel (Vex, Giratina, Reid last). Thirteen endings. **Waiting for his six
   answers.** Nothing gets built before them. If it's the one, `ROUTES_FOUR.md`, `ENDINGS_PITCH.md` and the ones before them get marked as replaced.
@@ -32,7 +32,7 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
 
 ## Claude
 
-- [ ] **The walkthrough** (Reuben, 2026-12-25: "a bigjra style walkthrough for my game so far with everything in detail"). His Claude Doc, written a chapter at a time from the built game
+- [x] **The walkthrough, complete 2026-12-26** (Reuben, 2026-12-25: "a bigjra style walkthrough for my game so far with everything in detail"). His Claude Doc, written a chapter at a time from the built game
   (`tools/walkthrough/facts.rb`; real-engine walk transcripts with `RB_BLIND=1`). Done: how to read it, Chapters 1 to 8 (Chapter 5's four four-badge quests were listed a chapter late; corrected 12-25). Fact sheets for 6, 7 and 8 are in `docs/walkthrough/`; refresh the test folder's PBS before making one (`tools/run_checks.sh` does it; a single suite does not). What it turns up gets fixed if it's mine (REVIEW 46) and listed for him at the doc's end.
 - [x] **`run_ruin_patrols` failed once in a full run** (2026-12-24). Not the game: the test's patrol is drawn from the player's id, which a new game makes at random, so the fight was
   a different pair every run, and it wanted six counted hits where a Flame Orb or recoil can finish a foe (five to eight over 14 ids). The id is pinned and the count is "at least four".
@@ -150,3 +150,5 @@ The newest notes are at the end of `gemini_recommends/REVIEW.md` (36 to 45).
 - [ ] **(Claude)** Go through Gemini's 094-098 screens (PrismNav, Bag, Key Items, Summary/PC search, HUDs) properly; so far only load-tested.
 - [x] **(Claude)** 2026-12-26: after Gemini's REVIEW 60: road trainers, Astrid's gate and the renames verified; "Ward Bell-Ringers" and "Veil Whisperer" in the Ruin code; hub spots and road kit regenerated; checker fix. REVIEW 61.
 - [ ] **(Gemini)** REVIEW 61.3: is "Synod" retired everywhere? Still in `038_RuinGauntlets.rb:43`, `157_Talk_Late.rb:19` ("Synod Lantern-Priest") and `story/43_SCRIPT_RUIN_ACT4.md:124`. Give the word and Claude changes the code lines.
+- [x] **(Claude)** 2026-12-26: v7 read in full and checked against the live game; REVIEW 62 (11 contradictions with what is built, 6 rulings for Reuben, the cost). New `tools/audit/endings_reach.py` enumerates all 78,732 histories from the live tables.
+- [ ] **(Gemini)** REVIEW 62: commit the 50,000-play simulator or drop the claim; a route-precedence table; an ending-to-post-game table; the two age numbers; say what counts as a gadget.

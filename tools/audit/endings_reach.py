@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""Who can reach what: every combination of the Acts I-III choices, read from the live tables (Claude, 2026-12-26).
+
+The endings proposals (design/WHO_YOU_BECOME.md, gemini_recommends/2026-12-26_v7-multi-ending-and-ruin-architecture)
+hang endings on three live modules. This reads their tables straight out of the Ruby, so the numbers can't drift from the game:
+
+    plugins/Prismfall Core/085_WhoYouBecome.rb    Beliefs::WEIGHTS, lead (ties: the throne, then the latest thing you did)
+    plugins/Prismfall Core/052_RebootTallies.rb   plates_lost, turned_out, ignition?
+    plugins/Prismfall Core/079_TippingPoint.rb    TIP, FAVOUR, STORY, the five offers
+
+and enumerates all of it (78,732 histories of the eleven story choices; Vex's offers are counted, not enumerated).
+
+    python3 -I tools/audit/endings_reach.py            the report
+    python3 -I tools/audit/endings_reach.py --check    exit 1 if a table can't be read or an ending can't be reached
+
+Nothing here reads the player's Pokemon, because nothing in those modules does.
+"""
+import ast
+import collections
+import itertools
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+CORE = os.path.join(ROOT, 'plugins', 'Prismfall Core')
+BELIEFS = ['people', 'sums', 'land']
+
+
+def ruby_literal(text):
+    """A Ruby hash/array literal of symbols, strings and numbers -> the Python value."""
+    text = re.sub(r'#[^\n]*', '', text)
+    text = re.sub(r':([a-zA-Z_][a-zA-Z0-9_]*)', r"'\1'", text)
+    text = text.replace('=>', ':').replace('.freeze', '')
+    return ast.literal_eval(text.strip())
+
+
+def block(src, name, open_ch, close_ch):
+    """The literal assigned to NAME in src: from its first bracket to the matching one."""
+    m = re.search(r'\b%s\s*=\s*' % re.escape(name), src)
+    if not m:
+        raise SystemExit('endings_reach: %s not found' % name)
+    i = src.index(open_ch, m.end())
+    depth = 0
+    for j in range(i, len(src)):
+        if src[j] == open_ch:
+            depth += 1
+        elif src[j] == close_ch:
+            depth -= 1
+            if depth == 0:
+                return src[i:j + 1]
+    raise SystemExit('endings_reach: %s is not closed' % name)
+
+
+def number(src, name):
+    m = re.search(r'\b%s\s*=\s*(\d+)' % re.escape(name), src)
+    if not m:
+        raise SystemExit('endings_reach: %s not found' % name)
+    return int(m.group(1))
+
+
+def load():
+    b = open(os.path.join(CORE, '085_WhoYouBecome.rb'), encoding='utf-8').read()
+    t = open(os.path.join(CORE, '052_RebootTallies.rb'), encoding='utf-8').read()
+    p = open(os.path.join(CORE, '079_TippingPoint.rb'), encoding='utf-8').read()
+    story = {}
+    for k, v, w in re.findall(r'\[:(\w+),\s*:(\w+)\]\s*=>\s*(\d+)', block(p, 'STORY', '{', '}')):
+        story[(k, v)] = int(w)
+    return {
+        'weights': ruby_literal(block(b, 'WEIGHTS', '{', '}')),
+        'always': ruby_literal(block(t, 'PLATES_ALWAYS', '[', ']')),
+        'on': ruby_literal(block(t, 'PLATES_ON', '{', '}')),
+        'unless': ruby_literal(block(t, 'PLATES_UNLESS', '{', '}')),
+        'turn_out': ruby_literal(block(t, 'TURN_OUT', '{', '}')),
+        'ignition_at': number(t, 'IGNITION_AT'),
+        'tip': number(p, 'TIP'), 'favour': number(p, 'FAVOUR'), 'story': story,
+        'offers': len(re.findall(r'^\s*:vex_\w+\s*=>\s*\{\s*:chapter', p, flags=re.M)),
+    }
+
+
+def lead(D, c):
+    W = D['weights']
+    keys = list(W)
+    s = {b: 0 for b in BELIEFS}
+    for k in keys:
+        for b, n in W[k][c[k]].items():
+            s[b] += n
+    top = max(s.values())
+    level = [b for b in BELIEFS if s[b] == top]
+    if len(level) == 1:
+        return level[0], s
+    for k in reversed(keys):
+        said = {b: n for b, n in W[k][c[k]].items() if b in level}
+        if len(said) == 1:
+            return max(said, key=said.get), s
+    return level[0], s
+
+
+def plates_lost(D, c):
+    n = len(D['always'])
+    n += sum(1 for _p, (k, v) in D['on'].items() if c.get(k) == v)
+    n += sum(1 for _p, (k, v) in D['unless'].items() if c.get(k) != v)
+    return n
+
+
+def turned_out(D, c):
+    return [who for who, (k, vals) in D['turn_out'].items() if c.get(k) in vals]
+
+
+def story_weight(D, c):
+    return sum(w for (k, v), w in D['story'].items() if c.get(k) == v)
+
+
+def main(argv):
+    D = load()
+    W = D['weights']
+    keys = list(W)
+    throne = keys[-1]
+    throne_belief = {v: max(by, key=by.get) for v, by in W[throne].items()}
+    total = ignition = 0
+    by_lead = collections.Counter()
+    nobody = collections.Counter()
+    two_plus = collections.Counter()
+    margin = collections.Counter()
+    weights = collections.Counter()
+    same_as_throne = throne_flips = throne_picks_all = 0
+    for vals in itertools.product(*[list(W[k]) for k in keys]):
+        c = dict(zip(keys, vals))
+        total += 1
+        weights[story_weight(D, c)] += 1
+        out = turned_out(D, c)
+        if not out and plates_lost(D, c) >= D['ignition_at']:
+            ignition += 1
+            continue
+        who, s = lead(D, c)
+        by_lead[who] += 1
+        srt = sorted(s.values())
+        margin[srt[2] - srt[1]] += 1
+        if not out:
+            nobody[who] += 1
+        if len(out) >= 2:
+            two_plus[who] += 1
+        same_as_throne += (who == throne_belief[c[throne]])
+        others = [lead(D, dict(c, **{throne: v}))[0] for v in W[throne] if v != c[throne]]
+        throne_flips += any(o != who for o in others)
+        throne_picks_all += (len(set(others + [who])) == len(BELIEFS))
+    alive = sum(by_lead.values())
+    pc = lambda n, d: '%.1f%%' % (100.0 * n / d)
+    print('endings_reach: %d histories of the %d story choices (%s)' % (total, len(keys), ', '.join(k for k in keys)))
+    print('  the Premature Ignition game over (nobody turns out, %d+ Plates lost): %d (%s)' % (D['ignition_at'], ignition, pc(ignition, total)))
+    print('  who you became, of the %d that go on: %s' % (alive, ', '.join('%s %s' % (b, pc(by_lead[b], alive)) for b in BELIEFS)))
+    print('  the lead is ahead by 0 or 1 point in %s of them' % pc(margin[0] + margin[1], alive))
+    print('  the throne (%s):' % throne)
+    print('    the lead is the belief of your throne answer in %s' % pc(same_as_throne, alive))
+    print('    a different throne answer, nothing else changed, changes the lead in %s' % pc(throne_flips, alive))
+    print('    the throne alone can make you any of the three in %s' % pc(throne_picks_all, alive))
+    print('  nobody turned out and you still got past Chapter 16: %d (%s); %s' % (
+        sum(nobody.values()), pc(sum(nobody.values()), alive), ', '.join('%s %d' % (b, nobody[b]) for b in BELIEFS)))
+    print('  two or more turned out: %s' % pc(sum(two_plus.values()), alive))
+    top = max(weights)
+    print('  the tipping point: TIP %d, each of Vex\'s %d offers weighs %d, the story\'s own choices weigh %d at most' % (
+        D['tip'], D['offers'], D['favour'], top))
+    for w in sorted(weights):
+        need = max(0, -(-(D['tip'] - w) // D['favour']))
+        print('    story weight %d (%s of histories): needs %d offer(s)%s' % (
+            w, pc(weights[w], total), need, '' if need <= D['offers'] else '  UNREACHABLE'))
+    if '--check' in argv:
+        bad = []
+        if min(by_lead[b] for b in BELIEFS) == 0:
+            bad.append('a belief no history leads to')
+        if not sum(nobody.values()):
+            bad.append('nobody-turned-out can never get past Chapter 16')
+        if D['tip'] - top > D['offers'] * D['favour']:
+            bad.append('the tipping point cannot be reached')
+        if bad:
+            print('endings_reach: FAIL: ' + '; '.join(bad))
+            return 1
+        print('endings_reach: ok')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
