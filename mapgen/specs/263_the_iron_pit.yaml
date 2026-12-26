@@ -3413,3 +3413,70 @@ events:
     graphic: {sprite: Followers/COBALION, dir: down}
     step_anime: true
   story: glass_horizon
+- type: event
+  name: RB Glass Road [3.4] Goro
+  at: [12, 10]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_BLACKBELT, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Goro: The Iron Pit shakes when true martial spirits gather in the shafts above! No spectator leaves this cavern without trading\
+        \ fists with my six!\"))\nsetBattleRule(\"field\", :CAVE)\nif TrainerBattle.start(:BLACKBELT, \"Goro\", 62)\n  pbSetSelfSwitch(@event_id, \"A\", true)\n \
+        \ pbMessage(_INTL(\"Goro: Hah! Iron strikes iron, and yours rang truest! Respect, Champion!\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_BLACKBELT, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Goro: Three hoofed silhouettes passed through the upper mine galleries at dawn—proud as knights, fast as avalanches.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [3.5] Kragg
+  at: [28, 22]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_FOREMAN, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Foreman Kragg: Quorum toughs tried to pry open the Pit's archive vault with crowbars and shock-prods! Let's make sure you've got\
+        \ the grit to back up the ironworkers before Dax pushes deeper!\"))\nsetBattleRule(\"field\", :FACTORY)\nif TrainerBattle.start(:FOREMAN, \"Kragg\", 62)\n\
+        \  pbSetSelfSwitch(@event_id, \"A\", true)\n  pbMessage(_INTL(\"Foreman Kragg: Now THAT'S proper hammer-work! Go knock those auditors right out of my pit!\"\
+        ))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_FOREMAN, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Foreman Kragg: This foundry stood through war and winter—no black-budget syndicate is stripping our archive bolts.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [3.5] Bram
+  at: [25, 10]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_DIRECTORATE_RECON, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Agent Bram: Envoy Dax ordered every shaft out of the Iron Pit sealed until the archive transfer completes. Stand down, Champion—your\
+        \ title carries no jurisdiction underground!\"))\nsetBattleRule(\"field\", :FACTORY)\nif TrainerBattle.start(:DIRECTORATE_RECON, \"Bram\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Agent Bram: Breaker wall compromised... Falling back. Dax won't let you take the archive floor!\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_DIRECTORATE_RECON, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Agent Bram: You hit like a piledriver. No wonder the Board red-flagged your file.'}
+  story: glass_horizon_road_trainers

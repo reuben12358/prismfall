@@ -3314,13 +3314,15 @@ errands:
   title: Three Short
   summary: Bring the ranger 3 Ultra Balls.
   offer:
-  - Something has been nesting in the slag heaps past the last marker, and it is too quick for the Great Balls they issue us.
-  - Could you spare 3 Ultra Balls? I only need it tagged. Then it goes free.
-  waiting: Still after those 3 Ultra Balls? Any Poké Mart this side of Cogsworth stocks them.
-  done: Three Ultra Balls. That will do it. Here, for your trouble, and thank you.
-  after: Tagged it on the second throw. An old Mawile, with a ring through its jaw from somebody's survey before mine.
-  accept: Good. Three Ultra Balls, and I will be right here by the marker.
-  decline: Fair enough. I will keep throwing what I have.
+  - Something iron-jawed has been denning in the warm slag past the last mile-stone—too sharp for the Great Balls Gravenmoor issued me.
+  - On a road where your shadow never shortens, three Ultra Balls short means walking back in the same long dusk. Could you spare three? Tag and release
+    only.
+  waiting: Still short three Ultra Balls. Cogsworth's Mart keeps crates of them right past the Slag Mesa gate.
+  done: Three Ultra Balls—solid weight in the palm. Here, take these for saving me a second tramp back through the soot.
+  after: Caught its gleam on the second throw and let it bolt free. An old Mawile—still wearing a bent survey ring from some ranger thirty years before
+    me.
+  accept: Good. Three Ultra Balls, and I'll keep my boots planted right beside this mile-stone.
+  decline: Fair enough. I'll keep lobbing bruised Great Balls at the slag till my arm gives out.
 - id: ER_C16_1
   kind: show
   chapter: 16

@@ -287,12 +287,12 @@ def build_848():
                        'commands': [{'script': inv_lamp_rb}]}],
         })
 
-    # CHOIR NURSE'S ECHO (`story/37_SCRIPT_CH18.md` L141) — ghostly opacity shimmer + verbatim speech!
+    # CHOIR NURSE'S ECHO — ghostly opacity shimmer + speech (renamed Cantor Linnet to avoid Ines clash, REVIEW 56.3)
     nurse_echo_rb = (
         'ev = $game_map.events[@event_id]\n'
         'pbSEPlay("Anim/HealBell", 55, 78) rescue nil\n'
         'pbMoveRoute(ev, [PBMoveRoute::OPACITY, 90, PBMoveRoute::WAIT, 8, PBMoveRoute::OPACITY, 185]) if ev\n'
-        'pbMessage(_INTL("Choir Nurse\'s Echo: \\"Cantor Ines, bed nine. Throat. She\'ll sing again. They always say that.\\""))'
+        'pbMessage(_INTL("Choir Nurse\'s Echo: \\"Cantor Linnet, bed nine. Throat. She\'ll sing again. They always say that.\\""))'
     )
     E.append({
         'type': 'event', 'name': "Choir Nurse's Echo", 'at': [17, 19],
@@ -300,21 +300,21 @@ def build_848():
                    'commands': [{'script': nurse_echo_rb}]}],
     })
 
-    # BED NINE (`story/37_SCRIPT_CH18.md` L146 + `WORLD.md` §6 `TM92` Trick Room, `S921`)!
+    # BED NINE (`WORLD.md` §6 `TM92` Trick Room, `S921`)!
     bed9_rb = (
         f'if $game_switches[{S_BED_NINE_848}]\n'
         '  pbSEPlay("Anim/HealBell", 50, 92) rescue nil\n'
-        '  pbMessage(_INTL("Brass Nameplate — CANTOR INES — WARD IX — AF 289."))\n'
+        '  pbMessage(_INTL("Brass Nameplate — CANTOR LINNET — WARD IX — AF 289."))\n'
         'else\n'
         '  pbSEPlay("Item get", 90, 100) rescue nil\n'
         '  $game_screen.start_flash(Color.new(190, 210, 255, 110), 12) if $game_screen\n'
-        '  pbMessage(_INTL("Choir Ward-Chart — CANTOR INES — BED IX — THROAT. Refuses silence. Keeps humming the eighteenth bar beneath the Glass. Keep her away from the Mirror."))\n'
+        '  pbMessage(_INTL("Choir Ward-Chart — CANTOR LINNET — BED IX — THROAT. Refuses silence. Keeps humming the eighteenth bar beneath the Glass. Keep her away from the Mirror."))\n'
         '  pbReceiveItem(:TM92)\n'
         f'  $game_switches[{S_BED_NINE_848}] = true\n'
         'end'
     )
     E.append({
-        'type': 'event', 'name': 'Bed Nine (Cantor Ines & TM92)', 'at': [18, 4],
+        'type': 'event', 'name': 'Bed Nine (Cantor Linnet & TM92)', 'at': [18, 4],
         'pages': [{'trigger': 'action', 'commands': [{'script': bed9_rb}]}],
     })
 

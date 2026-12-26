@@ -695,18 +695,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if $game_self_switches[[460, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Legate Varra Kosk: The proving ground remembers every stance that held firm.\
-        \ Carry Ashkaar's fire cleanly into Crownhaven, Dragonsworn.\"))\nelse\n  badges = (defined?(Prismfall) && Prismfall.respond_to?(:badge_count)) ? Prismfall.badge_count\
-        \ : 17\n  if badges < 17\n    pbMessage(_INTL(\"Legate Varra Kosk: This is the Wyrmrest Proving Ground — home of Ashkaar's highest Trial, the Dragonsworn\
-        \ brand.\"))\n    pbMessage(_INTL(\"Legate Varra Kosk: Return when seventeen Warden Seals sing in your case.\"))\n  else\n    pbMessage(_INTL(\"Legate Varra\
-        \ Kosk: Seventeen Seals. Then you qualify for the highest brand in Ashkaar — the Dragonsworn Trial.\"))\n    pbMessage(_INTL(\"Legate Varra Kosk: Stand in\
-        \ the Dragon's Den and face my war-captain's team while the roost watches!\"))\n    if pbConfirmMessage(_INTL(\"Accept Legate Varra Kosk's Dragonsworn Trial\
-        \ on Dragon's Den?\"))\n      setBattleRule(\"field\", :DRAGONS_DEN)\n      if TrainerBattle.start(:ASHKAAR_OFFICER, \"Captain\", 1)\n        pbMessage(_INTL(\"\
-        Legate Varra Kosk: Magnificent! Even Lady Sigrun paused on the parapet to watch that finish.\"))\n        c = pbMessage(_INTL(\"Legate Varra Kosk: By ancient\
-        \ custom, the victor is offered the Dragonsworn Oath to the Dominar. Will you kneel?\"), [_INTL(\"Swear to Ashkaar\"), _INTL(\"Refuse to kneel\")], 2)\n \
-        \       if c == 0\n          pbMessage(_INTL(\"Legate Varra Kosk: Well sworn. The fire hears an honest oath.\"))\n        else\n          pbMessage(_INTL(\"\
-        Legate Varra Kosk: Strength that won't kneel. Good. The dragons respect that even more.\"))\n        end\n        pbReceiveItem(:LOADEDDICE)\n        $game_self_switches[[460,\
-        \ @event_id, \"A\"]] = true\n        $game_map.need_refresh = true\n      end\n    end\n  end\nend"}
+    - {script: "if defined?(pf_trial_talk)\n  pf_trial_talk(:TRIAL_AS_DRAGONSWORN)\nelse\n  pbMessage(_INTL(\"Legate Varra Kosk: This is the Wyrmrest Proving Ground — home of Ashkaar's Dragonsworn Trial.\"))\nend"}
 - type: event
   name: Ashkaar Trial Board
   at: [56, 15]

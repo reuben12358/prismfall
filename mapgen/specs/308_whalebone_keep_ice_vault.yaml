@@ -1352,3 +1352,25 @@ events:
     cond:
       var: [RB_CH10_STEP, 3]
   story: who_you_become
+- type: event
+  name: RB Glass Road [2.2] Henrik
+  at: [21, 16]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_ENGINEER, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Henrik: Whalebone Vault's sub-zero gauges spiked twenty degrees below normal when those Quorum interlopers broke the frost seal!\
+        \ Help me check the thermal load—with a full battle!\"))\nsetBattleRule(\"field\", :FROZEN_LAKE)\nif TrainerBattle.start(:ENGINEER, \"Henrik\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Henrik: Phew—readings are steadying out! Nothing warms an ice vault like a proper clash.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_ENGINEER, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Henrik: Whoever chipped that frost seal knew exactly where the ancient resonance pipes lay beneath the ice.'}
+  story: glass_horizon_road_trainers

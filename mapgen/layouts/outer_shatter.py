@@ -1708,39 +1708,46 @@ def build_977():
 # =================================================================================================
 # Mainland Ferry Links (100 & 900 -> 970)
 # =================================================================================================
+def _postgame_script_npc(name, sprite, at, script_rb, direction='down'):
+    return {
+        'type': 'event', 'name': name, 'at': list(at),
+        'pages': [
+            {'trigger': 'action', 'through': True, 'commands': []},
+            {
+                'cond': {'switch': 160},
+                'graphic': {'sprite': sprite, 'dir': direction},
+                'trigger': 'action', 'move': 'fixed',
+                'commands': [{'script': script_rb}],
+            },
+        ],
+    }
+
+
 def patch_ferry_links():
     astrid_100_rb = (
-        'if !$game_switches[160]\n'
-        '  pbMessage(_INTL("\\\\pf[ASTRID,neutral]Captain Astrid: My fast-ferry charts the Outer Shatter archipelago once the Festival of Champions is decided. Come back with the crown!"))\n'
-        'else\n'
-        '  pbMessage(_INTL("\\\\pf[ASTRID,happy]Captain Astrid: Fair tide, Champion! Ready to cross out to Breakwater Reach in the Outer Shatter?"))\n'
-        '  if pbConfirmMessage(_INTL("Sail to Breakwater Reach (Outer Shatter)?"))\n'
-        '    pbSEPlay("Door enter", 80, 100) rescue nil\n'
-        '    pbFadeOutIn do\n'
-        '      $game_temp.player_new_map_id = 970; $game_temp.player_new_x = 32; $game_temp.player_new_y = 43; $game_temp.player_new_direction = 8; $scene.transfer_player\n'
-        '    end\n'
+        'pbMessage(_INTL("\\\\pf[ASTRID,happy]Captain Astrid: Fair tide, Champion! Ready to cross out to Breakwater Reach in the Outer Shatter?"))\n'
+        'if pbConfirmMessage(_INTL("Sail to Breakwater Reach (Outer Shatter)?"))\n'
+        '  pbSEPlay("Door enter", 80, 100) rescue nil\n'
+        '  pbFadeOutIn do\n'
+        '    $game_temp.player_new_map_id = 970; $game_temp.player_new_x = 32; $game_temp.player_new_y = 43; $game_temp.player_new_direction = 8; $scene.transfer_player\n'
         '  end\n'
         'end'
     )
     SL.patch('100_ferrows_landing.yaml', 100, [
-        _script_npc('RB Captain Astrid (Outer Shatter Ferry)', 'trainer_CAPTAIN_ASTRID', (36, 46), astrid_100_rb, 'left'),
+        _postgame_script_npc('RB Captain Astrid (Outer Shatter Ferry)', 'trainer_CAPTAIN_ASTRID', (36, 46), astrid_100_rb, 'left'),
     ], tag='outer_shatter_ferry')
 
     astrid_900_rb = (
-        'if !$game_switches[160]\n'
-        '  pbMessage(_INTL("\\\\pf[ASTRID,neutral]Captain Astrid: The Outer Shatter lanes open once the Festival is settled."))\n'
-        'else\n'
-        '  pbMessage(_INTL("\\\\pf[ASTRID,happy]Captain Astrid: Quick hop east to Breakwater Reach from Hallow Strait?"))\n'
-        '  if pbConfirmMessage(_INTL("Sail to Breakwater Reach (Outer Shatter)?"))\n'
-        '    pbSEPlay("Door enter", 80, 100) rescue nil\n'
-        '    pbFadeOutIn do\n'
-        '      $game_temp.player_new_map_id = 970; $game_temp.player_new_x = 32; $game_temp.player_new_y = 43; $game_temp.player_new_direction = 8; $scene.transfer_player\n'
-        '    end\n'
+        'pbMessage(_INTL("\\\\pf[ASTRID,happy]Captain Astrid: Quick hop east to Breakwater Reach from Hallow Strait?"))\n'
+        'if pbConfirmMessage(_INTL("Sail to Breakwater Reach (Outer Shatter)?"))\n'
+        '  pbSEPlay("Door enter", 80, 100) rescue nil\n'
+        '  pbFadeOutIn do\n'
+        '    $game_temp.player_new_map_id = 970; $game_temp.player_new_x = 32; $game_temp.player_new_y = 43; $game_temp.player_new_direction = 8; $scene.transfer_player\n'
         '  end\n'
         'end'
     )
     SL.patch('900_hallow_strait.yaml', 900, [
-        _script_npc('RB Captain Astrid (Outer Shatter Skiff)', 'trainer_CAPTAIN_ASTRID', (24, 47), astrid_900_rb, 'up'),
+        _postgame_script_npc('RB Captain Astrid (Outer Shatter Skiff)', 'trainer_CAPTAIN_ASTRID', (24, 47), astrid_900_rb, 'up'),
     ], tag='outer_shatter_ferry')
     # REVIEW 24 #8: Add return Distortion Tear on 910 Antumbra Distortion Core -> 976 Unfiled Vault
     p910 = os.path.join(ROOT, 'mapgen', 'specs', '910_antumbra_distortion_core.yaml')

@@ -418,8 +418,8 @@ events:
     move: fixed
   - commands:
     - {se: Cries/BISHARP}
-    - A Bisharp kneels in the middle of the Hush with its blades laid across its knees. It looks up, and it has plainly been waiting for somebody worth standing up
-      for.
+    - A lone Bisharp kneels in the dead stillness of the Hush, crossed wrist-blades resting across its knees. Without a sound, its eyes lift to meet yours—measuring
+      whether you are worth rising for.
     - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C15_STATIC_3))'

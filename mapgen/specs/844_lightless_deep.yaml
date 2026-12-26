@@ -693,4 +693,26 @@ events:
     trigger: action
     through: true
     commands: []
+- type: event
+  name: RB Glass Road [1.4] Cinder
+  at: [26, 17]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_LAMP_RUNNER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Cinder: Down here in the Lightless Deep, only my wick-flames keep the shadows from crowding in! Step into the lantern ring—let's\
+        \ see how your team fights in pitch dark!\"))\nsetBattleRule(\"field\", :NEW_MOON)\nif TrainerBattle.start(:LAMP_RUNNER, \"Cinder\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Cinder: Blazing bright! You didn't even need my spare lantern to find every opening.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_LAMP_RUNNER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Cinder: Keep an eye on the soot walls down here. Strange purple fumes have been drifting up from the deep market.'}
+  story: glass_horizon_road_trainers
 raw: data/raw/844.npy

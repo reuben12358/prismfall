@@ -600,4 +600,26 @@ events:
     graphic: {sprite: Followers/DARKRAI, dir: down}
     step_anime: true
   story: glass_horizon
+- type: event
+  name: RB Glass Road [5.1] Verena
+  at: [12, 15]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_CHANNELER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Verena: The harpsichord in Vane Hall played three notes by itself when the lanterns dimmed. Step lightly, Champion—let my spirits\
+        \ weigh whether your sleep is guarded!\"))\nsetBattleRule(\"field\", :HOLLOW_CATHEDRAL)\nif TrainerBattle.start(:CHANNELER, \"Verena\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Verena: The candles steadied... Your spirit leaves no shadow for a nightmare to grip.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_CHANNELER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Verena: Something dark sleeps behind the music room curtains. Keep a warm light near if you go listening.'}
+  story: glass_horizon_road_trainers
 raw: data/raw/383.npy

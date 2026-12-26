@@ -1255,24 +1255,14 @@ def build_890():
         'se': 'Door enter',
     })
 
-    # EIGHTEEN SHRINES SIDEQUEST GIVER (`CR_EIGHTEEN_SHRINES`, plugins/Prismfall Trials/120_Quests_Catalogue.rb:424!)
+    # EIGHTEEN SHRINES SIDEQUEST GIVER (`CR_EIGHTEEN_SHRINES`, delegates to live Trial quest — zero duplicate payout, REVIEW 56.5)
     shrine_keeper_rb = (
         f'cnt = (0...18).count {{ |i| $game_switches[{S_SHRINE_BASE} + i] }}\n'
         f'$game_variables[{V_SHRINES_LIT}] = cnt\n'
-        f'if $game_switches[{S_SHRINE_REWARD}]\n'
-        '  pbMessage(_INTL("Shrine-Keeper: All eighteen wayside flames shine across the Pilgrim Pass tonight. Even the old stones below the Leach are warm."))\n'
-        '  pbMessage(_INTL("Shrine-Keeper: Carry the five Imprint Stones cleanly through Sovereign\'s Ascent, Champion."))\n'
-        'elsif cnt >= 18\n'
-        '  pbSEPlay("Anim/HealBell", 90, 105)\n'
-        '  pbMessage(_INTL("Shrine-Keeper: Eighteen out of eighteen! From Flame at Dominar\'s Toll all the way to the eighteenth verse that nobody sings aloud!"))\n'
-        '  pbMessage(_INTL("Shrine-Keeper: By the old charter of Pilgrim\'s Rest, accept the five Imprint Stones kept by the wayside shrines!"))\n'
-        '  [:FIRESTONE, :WATERSTONE, :THUNDERSTONE, :LEAFSTONE, :ICESTONE].each { |it| pbReceiveItem(it) }\n'
-        f'  $game_switches[{S_SHRINE_REWARD}] = true\n'
-        '  pbMessage(_INTL("Shrine-Keeper: ...Did you chance upon the unfinished nineteenth stone up on the northern crag? Keep that silence close in Crownhaven."))\n'
+        'if defined?(pf_trial_talk)\n'
+        '  pf_trial_talk(:TRIAL_CR_EIGHTEEN_SHRINES)\n'
         'else\n'
-        '  pbMessage(_INTL("Shrine-Keeper: Welcome to Pilgrim\'s Rest! I tend the pilgrimage ledger for the Eighteen Shrines along the Pilgrim Pass (880)."))\n'
-        '  pbMessage(_INTL("Shrine-Keeper: Light all eighteen roadside shrines — one for every Plate — and return to me for the five Imprint Stones! (Ashkaar charges a toll at six, though words or steel work just as well.)"))\n'
-        '  pbMessage(_INTL("Shrine-Keeper: You have kindled {1} of 18 wayside shrines so far.", cnt))\n'
+        '  pbMessage(_INTL("Shrine-Keeper: You have kindled {1} of 18 wayside shrines along the Pilgrim Pass so far.", cnt))\n'
         'end'
     )
     E.append({

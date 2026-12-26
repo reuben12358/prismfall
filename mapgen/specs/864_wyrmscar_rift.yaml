@@ -348,4 +348,26 @@ events:
     cond:
       var: [STORY_CHAPTER, 18]
   story: optional_areas
+- type: event
+  name: RB Glass Road [2.3] Draven
+  at: [22, 14]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_WYRM_RIDER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Draven: Wyrmscar's dragon-fang cleft hasn't rumbled like this in fifty winters! If you're heading toward the deep fang chamber,\
+        \ show my dragons you belong on this ridge!\"))\nsetBattleRule(\"field\", :DRAGONS_DEN)\nif TrainerBattle.start(:WYRM_RIDER, \"Draven\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Draven: Hah! Even my Salamence dipped its wings to that! Ride on, Champion!\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_WYRM_RIDER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Draven: Only the oldest drakes answer a call from the fang chamber. Tread proud down there.'}
+  story: glass_horizon_road_trainers
 raw: data/raw/864.npy

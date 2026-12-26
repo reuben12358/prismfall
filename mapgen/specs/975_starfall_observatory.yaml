@@ -256,6 +256,23 @@ events:
     commands:
     - {text: 'Dr. Kepler: Three celestial lenses sit on the west wing, east wing, and summit astrolabe. Align all three to unlock the Sky-Bridge north to The Nineteenth
         Dais.'}
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_LANTERN_ACOLYTE, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Dr. Kepler: Three celestial lenses—west wing, east wing, and summit astrolabe—unlock the Sky-Bridge to The Nineteenth Dais. Humor\
+        \ an astronomer with one starlight trial before you align them!\"))\nsetBattleRule(\"field\", :STARLIGHT)\nif TrainerBattle.start(:SCIENTIST, \"Dr. Kepler\"\
+        , 62)\n  pbSetSelfSwitch(@event_id, \"A\", true)\n  pbMessage(_INTL(\"Dr. Kepler: Remarkable orbital discipline! Your team moves like clockwork under open\
+        \ starlight.\"))\nend"}
+    story: glass_horizon_road_trainers
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_LANTERN_ACOLYTE, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Dr. Kepler: Align the three celestial lenses on the west wing, east wing, and summit astrolabe to open the Sky-Bridge north.'}
+    story: glass_horizon_road_trainers
 - type: event
   name: Starlight Ace Orion
   at: [39, 25]
@@ -265,6 +282,22 @@ events:
     move: fixed
     commands:
     - {text: 'Orion: Space, time, and paradox rifts all bend over this astrolabe. Envoy Mireya waited right here beneath the stars.'}
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_WYRM_RIDER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Orion: Space, time, and paradox rifts all bend over this astrolabe where Envoy Mireya kept watch. Step into the starlight and show\
+        \ me why Velmora crowned you!\"))\nsetBattleRule(\"field\", :STARLIGHT)\nif TrainerBattle.start(:COOLTRAINER_M, \"Orion\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Orion: Dazzling—you cut straight through the constellation glow without losing your bearings.\"))\nend"}
+    story: glass_horizon_road_trainers
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_WYRM_RIDER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Orion: Envoy Mireya waited right beneath this astrolabe before the rifts widened. The whole sky above us is watching now.'}
+    story: glass_horizon_road_trainers
 - type: event
   name: Observatory Hearth Brazier
   at: [42, 45]
@@ -466,4 +499,137 @@ events:
     graphic: {sprite: Followers/NECROZMA, dir: down}
     step_anime: true
   story: glass_horizon
+- type: event
+  name: RB Glass Road [7.1] Tycho
+  at: [38, 48]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_SUPERNERD, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Tycho: Five separate cosmic anomalies pinged our Observatory dishes at the exact same second—wishes, sparks, stray thoughts, even\
+        \ a meteor! Let me calibrate my team against yours first!\"))\nsetBattleRule(\"field\", :STARLIGHT)\nif TrainerBattle.start(:SUPERNERD, \"Tycho\", 62)\n \
+        \ pbSetSelfSwitch(@event_id, \"A\", true)\n  pbMessage(_INTL(\"Tycho: Whoa—off the charts! My Minior nearly went into orbit trying to keep up!\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_SUPERNERD, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Tycho: Dr. Kepler says the Observatory lenses pick up anomalies all the way back to Crownhaven and the Crystal Cavern.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [7.4] Astraea
+  at: [44, 41]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_COOLTRAINER_F, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Astraea: When Starfall's crystal lenses catch the cloud-sea mist, the whole terrace breaks into seven colors! Come—let's fight where\
+        \ every beam amplifies our bond!\"))\nsetBattleRule(\"field\", :RAINBOW)\nif TrainerBattle.start(:COOLTRAINER_F, \"Astraea\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Astraea: Pure brilliance! You turned the prism light into your own crown.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_COOLTRAINER_F, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Astraea: Up on the higher rings, the starlight turns sharp enough to split time itself. Stay centered.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [7.4] Riven
+  at: [20, 38]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_PSYCHIC_F, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Riven: I've watched three separate timelines shimmer across the Observatory floor since noon. Only one of them shows you standing\
+        \ at the summit—let's see if you can claim it!\"))\nsetBattleRule(\"field\", :STARLIGHT)\nif TrainerBattle.start(:PSYCHIC_F, \"Riven\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Riven: Every branch collapsed into one clean victory. Your resolve outweighs the stars.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_PSYCHIC_F, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Riven: The paradox rifts on the outer rings only answer someone whose intent doesn''t fracture.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [7.4] Draco
+  at: [55, 21]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_WYRM_RIDER, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Draco: High above the cloud sea, dragons fly closest to the constellations they were named for! Ready to trade meteor strikes on\
+        \ the east lens terrace, Champion?\"))\nsetBattleRule(\"field\", :STARLIGHT)\nif TrainerBattle.start(:WYRM_RIDER, \"Draco\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Draco: What a clash! Even my Dragapult couldn't outpace your rhythm under the stars!\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_WYRM_RIDER, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Draco: Align the east lens when you''re ready—the Sky-Bridge only lights up once all three mirrors agree.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [7.4] Lyris & Castor
+  at: [11, 34]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_COOLTRAINER_F, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Lyris & Castor: Two trainers, twin constellations, and one unbroken prism terrace! Step into our double-battle formation, Champion—let's\
+        \ light up the west wing!\"))\nsetBattleRule(\"field\", :RAINBOW)\nsetBattleRule(\"double\")\nif TrainerBattle.start(:COOLCOUPLE, \"Lyris & Castor\", 62)\n\
+        \  pbSetSelfSwitch(@event_id, \"A\", true)\n  pbMessage(_INTL(\"Lyris & Castor: Outshone in stereo! Our twin cadence couldn't break your synergy!\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_COOLTRAINER_F, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Lyris & Castor: A true Champion fights like two minds in one breath. The west lens is all yours.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [7.4] Vesperis
+  at: [32, 11]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_LANTERN_ACOLYTE, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Vesperis: Our order carried lanterns to keep the dark from swallowing Velmora's roads—and here, at the summit astrolabe, the stars\
+        \ themselves answer back. Test your light against mine!\"))\nsetBattleRule(\"field\", :STARLIGHT)\nif TrainerBattle.start(:LANTERN_ACOLYTE, \"Vesperis\",\
+        \ 62)\n  pbSetSelfSwitch(@event_id, \"A\", true)\n  pbMessage(_INTL(\"Vesperis: Unfading and true. Even beneath a tearing sky, your flame never flickers.\"\
+        ))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_LANTERN_ACOLYTE, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Vesperis: Past the astrolabe lies the Sky-Bridge to The Nineteenth Dais. Walk steady, Champion.'}
+  story: glass_horizon_road_trainers
 raw: data/raw/975.npy

@@ -1991,3 +1991,25 @@ events:
     cond:
       var: [RB_CH2_STEP, 1]
   story: reboot_ch2
+- type: event
+  name: RB Glass Road [1.2] Cedric
+  at: [23, 47]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_POKEMONRANGER_M, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Ranger Cedric: Elowen's north border stone has been humming since daybreak, and the wild glades are on edge. Let's run a Ranger\
+        \ drill before you step deeper into Gossamer Wood!\"))\nsetBattleRule(\"field\", :FAIRY_TALE)\nif TrainerBattle.start(:POKEMONRANGER_M, \"Cedric\", 62)\n\
+        \  pbSetSelfSwitch(@event_id, \"A\", true)\n  pbMessage(_INTL(\"Ranger Cedric: Steady nerves and clean commands. The glade trusts you, Champion.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_POKEMONRANGER_M, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Ranger Cedric: If the border stones are waking up again, I''m glad someone with your restraint is answering them.'}
+  story: glass_horizon_road_trainers

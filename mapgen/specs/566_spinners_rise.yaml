@@ -492,3 +492,25 @@ events:
   berry: RAWSTBERRY
   count: 2
   story: kit_items
+- type: event
+  name: RB Glass Road [3.4] Ivo
+  at: [48, 74]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_THORNGUARD, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Thornguard Ivo: The Royal Chase meadows have been quiet since the Accord settled—until a swift green flash vaulted the hedgerows\
+        \ this morning. Stand and prove your blade's honor!\"))\nsetBattleRule(\"field\", :MEADOW)\nif TrainerBattle.start(:THORNGUARD, \"Ivo\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Thornguard Ivo: A clean guard and an honest strike. The Thornguard salutes you, Champion.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_THORNGUARD, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Ivo: If the Swords of Justice are walking Spinner''s Rise again, Velmora''s peace is being weighed from the wilds up.'}
+  story: glass_horizon_road_trainers

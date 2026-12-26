@@ -289,4 +289,48 @@ events:
     - {script: 'pf_glass(6, 3)'}
     graphic: {sprite: BRANN, dir: down}
   story: glass_horizon
+- type: event
+  name: RB Glass Road [4.1] Darion
+  at: [35, 35]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_ASHKAAR_EMBER_RIDER, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Ember Rider Darion: Flames flared sky-high off the Cinderhorn rim without a single tremor! My mount's itching for a heat-check—draw\
+        \ your team, Champion!\"))\nsetBattleRule(\"field\", :VOLCANIC)\nif TrainerBattle.start(:ASHKAAR_EMBER_RIDER, \"Darion\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Ember Rider Darion: Scorching finish! Ashkaar's finest couldn't have held that line better.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_ASHKAAR_EMBER_RIDER, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Ember Rider Darion: A trail of golden embers banked upward toward the caldera crater. Only one winged legend burns that clean.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [6.3] Vulcan
+  at: [23, 27]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_FOREMAN, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Foreman Vulcan: The Cinderhorn's furnace vents haven't roared this loud since the old smiths tempered the caldera gates! Let's hammer\
+        \ out a volcanic bout right on the slag floor!\"))\nsetBattleRule(\"field\", :VOLCANIC)\nif TrainerBattle.start(:FOREMAN, \"Vulcan\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Foreman Vulcan: Tempered to perfection! Not even magma steam fazed your team!\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_FOREMAN, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Foreman Vulcan: Something heavy with molten claws is nesting near the upper caldera rim—and steam''s surging over at Scaldwater too.'}
+  story: glass_horizon_road_trainers
 raw: data/raw/664.npy

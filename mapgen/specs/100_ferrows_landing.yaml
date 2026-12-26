@@ -2634,15 +2634,17 @@ events:
   name: RB Captain Astrid (Outer Shatter Ferry)
   at: [36, 46]
   pages:
-  - graphic: {sprite: trainer_CAPTAIN_ASTRID, dir: left}
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_CAPTAIN_ASTRID, dir: left}
     trigger: action
     move: fixed
     commands:
-    - {script: "if !$game_switches[160]\n  pbMessage(_INTL(\"\\\\pf[ASTRID,neutral]Captain Astrid: My fast-ferry charts the Outer Shatter archipelago once the Festival\
-        \ of Champions is decided. Come back with the crown!\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[ASTRID,happy]Captain Astrid: Fair tide, Champion! Ready to cross\
-        \ out to Breakwater Reach in the Outer Shatter?\"))\n  if pbConfirmMessage(_INTL(\"Sail to Breakwater Reach (Outer Shatter)?\"))\n    pbSEPlay(\"Door enter\"\
-        , 80, 100) rescue nil\n    pbFadeOutIn do\n      $game_temp.player_new_map_id = 970; $game_temp.player_new_x = 32; $game_temp.player_new_y = 43; $game_temp.player_new_direction\
-        \ = 8; $scene.transfer_player\n    end\n  end\nend"}
+    - {script: "pbMessage(_INTL(\"\\\\pf[ASTRID,happy]Captain Astrid: Fair tide, Champion! Ready to cross out to Breakwater Reach in the Outer Shatter?\"))\nif pbConfirmMessage(_INTL(\"\
+        Sail to Breakwater Reach (Outer Shatter)?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 970; $game_temp.player_new_x\
+        \ = 32; $game_temp.player_new_y = 43; $game_temp.player_new_direction = 8; $scene.transfer_player\n  end\nend"}
   story: outer_shatter_ferry
 - type: event
   name: RB Guild Ferryman (Pier)

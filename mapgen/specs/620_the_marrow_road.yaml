@@ -1640,3 +1640,25 @@ events:
     cond:
       var: [STORY_CHAPTER, 6]
   story: optional_areas
+- type: event
+  name: RB Glass Road [5.4] Corvus
+  at: [49, 51]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_EMBALMER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Corvus: Something walked inside my own shadow down the Marrow Road, and it didn't cast a footstep. Show me your guard is tight enough\
+        \ to face the Quiet Ward's dark!\"))\nsetBattleRule(\"field\", :HOLLOW_CATHEDRAL)\nif TrainerBattle.start(:EMBALMER, \"Corvus\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Corvus: Clean footwork and zero hesitation. Even the shades stepped back to watch.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_EMBALMER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Corvus: If you feel a second pair of eyes trailing your heels near the Quiet Ward, don''t swing wild—wait for the chime.'}
+  story: glass_horizon_road_trainers

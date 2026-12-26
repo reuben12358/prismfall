@@ -263,4 +263,70 @@ events:
     - {script: 'pbMessage(_INTL("Harlan sent you? Then show me your Zygarde.")) if !pf_core_enforcer_tutor'}
     graphic: {sprite: NPC 06, dir: down}
   story: glass_horizon
+- type: event
+  name: RB Glass Road [1.5] Torvald
+  at: [23, 34]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_SAILOR, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Torvald: Welcome to Breakwater Reach, Champion! Every hull that crosses Hallow Strait tests its planks on the shoals—so let's test\
+        \ yours on the sand right here!\"))\nsetBattleRule(\"field\", :BEACH)\nif TrainerBattle.start(:SAILOR, \"Torvald\", 62)\n  pbSetSelfSwitch(@event_id, \"A\"\
+        , true)\n  pbMessage(_INTL(\"Torvald: Ha! Seaworthy from bow to stern! You'll survive the Outer Shatter just fine.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_SAILOR, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Torvald: Captain Astrid only ferries the toughest crews out here. Now I see why she waved you straight aboard.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [1.5] Brigg
+  at: [42, 34]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_HARPOONER, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Brigg: Saw that splintered Directorate cutter wash onto our east reef—and now their auditors are sniffing around the docks! Show\
+        \ me you can haul in heavier catch than they can!\"))\nsetBattleRule(\"field\", :BEACH)\nif TrainerBattle.start(:HARPOONER, \"Brigg\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Brigg: Clean hook and line! Those reef-rats won't last five minutes if you're on the pier.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_HARPOONER, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Brigg: East boardwalk leads out to Tide-Vault Shoals. Watch the undertow past the pilings.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [1.5] Varro
+  at: [33, 4]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_DIRECTORATE_RECON, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Agent Varro: Unregistered traffic past the Breakwater stair is suspended under Quorum audit order. Turn back to the harbor—or clear\
+        \ my security screen!\"))\nsetBattleRule(\"field\", :BEACH)\nif TrainerBattle.start(:DIRECTORATE_RECON, \"Varro\", 62)\n  pbSetSelfSwitch(@event_id, \"A\"\
+        , true)\n  pbMessage(_INTL(\"Agent Varro: Audit log updated... Champion exceeds all Directorate baseline projections. Clearing the stair.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_DIRECTORATE_RECON, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Agent Varro: Arch-Auditor Falk still has the upper islands charted. Don''t expect the causeway scouts to fold easily.'}
+  story: glass_horizon_road_trainers
 raw: data/raw/970.npy

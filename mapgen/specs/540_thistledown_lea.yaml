@@ -427,3 +427,25 @@ events:
   berry: SITRUSBERRY
   count: 2
   story: kit_items
+- type: event
+  name: RB Glass Road [1.2] Briar
+  at: [37, 25]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_AROMALADY, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Briar: Thistledown Lea bloomed twice over after the south stone rang out! Care to breathe in the pollen and trade a full flower-field\
+        \ duel with my garden?\"))\nsetBattleRule(\"field\", :FLOWER_GARDEN)\nif TrainerBattle.start(:AROMALADY, \"Briar\", 62)\n  pbSetSelfSwitch(@event_id, \"A\"\
+        , true)\n  pbMessage(_INTL(\"Briar: Oh, my petals—your team danced right through the sun-bloom without a scratch!\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_AROMALADY, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Briar: Even the shyest blossoms open up after a battle fought with that much heart.'}
+  story: glass_horizon_road_trainers

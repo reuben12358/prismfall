@@ -1994,3 +1994,25 @@ events:
     cond:
       var: [RB_CH7_STEP, 1]
   story: reboot_ch7
+- type: event
+  name: RB Glass Road [2.2] Dr. Valeska
+  at: [27, 30]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_SCIENTIST, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Dr. Valeska: The iron foundry's magnetic floor just synced with an unknown metal frequency deep under the forge. Stand back—or better\
+        \ yet, give me live combat data right here!\"))\nsetBattleRule(\"field\", :FACTORY)\nif TrainerBattle.start(:SCIENTIST, \"Dr. Valeska\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Dr. Valeska: Fascinating! Your steel-counters threw off my entire calibration curve.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_SCIENTIST, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Dr. Valeska: Whatever sleeps inside the old metal vault, its alloy doesn''t match a single smelt in Cindervault''s books.'}
+  story: glass_horizon_road_trainers

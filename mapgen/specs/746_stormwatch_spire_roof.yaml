@@ -1106,4 +1106,137 @@ events:
     cond:
       var: [RB_CH11_STEP, 2]
   story: reboot_ch11
+- type: event
+  name: RB Glass Road [4.1] Torin
+  at: [14, 24]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_POKEMONRANGER_M, dir: up}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Ranger Torin: Every lightning rod on Stormwatch Roof is singing at once! I'm running high-altitude storm checks—step into the squall\
+        \ and show me you can weather a real gale!\"))\nsetBattleRule(\"field\", :STORMFRONT)\nif TrainerBattle.start(:POKEMONRANGER_M, \"Torin\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Ranger Torin: Grounded every bolt! You keep a cooler head in a storm than anyone on the Spire roster.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_POKEMONRANGER_M, dir: up}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Ranger Torin: Yellow arcs jumped straight off the southern cloudbank an hour ago. Whatever''s riding the front is fast.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [6.5] Aethel
+  at: [10, 22]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_CANTOR, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Cantor Aethel: Listen to the high gale above Stormwatch Spire—an ancient emerald note is singing through the clouds! Let our teams\
+        \ raise an answer to the sky!\"))\nsetBattleRule(\"field\", :STORMFRONT)\nif TrainerBattle.start(:CANTOR, \"Aethel\", 62)\n  pbSetSelfSwitch(@event_id, \"\
+        A\", true)\n  pbMessage(_INTL(\"Cantor Aethel: Harmonious and fierce as thunder! The summit winds themselves seem to cheer.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_CANTOR, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Cantor Aethel: When the sea-storm and the ember-earth clash below, only the highest sky can call them to stillness.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [6.5] Peregrine
+  at: [25, 17]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_BIRDKEEPER, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Peregrine: My flock refused to fly above the Spire roof this morning—said the ozone layer belonged to a sovereign twice as long\
+        \ as a frigate! Let's see if you can fly that high!\"))\nsetBattleRule(\"field\", :STORMFRONT)\nif TrainerBattle.start(:BIRDKEEPER, \"Peregrine\", 62)\n \
+        \ pbSetSelfSwitch(@event_id, \"A\", true)\n  pbMessage(_INTL(\"Peregrine: Clean sweep above the clouds! If anyone can meet the Sky High dragon eye to eye,\
+        \ it's you.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_BIRDKEEPER, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Peregrine: Keep your boots planted near the northern parapet—the updrafts up here can lift a heavy cloak clean off.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [7.3] Nolan
+  at: [21, 18]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_ENGINEER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Nolan: Envoy Dax hijacked the Spire's relay antennas to jam the whole northern grid! Help me clear the static—let's run a full high-voltage\
+        \ trial on the wet deck!\"))\nsetBattleRule(\"field\", :STORMFRONT)\nif TrainerBattle.start(:ENGINEER, \"Nolan\", 62)\n  pbSetSelfSwitch(@event_id, \"A\"\
+        , true)\n  pbMessage(_INTL(\"Nolan: Circuit clear! Your grounding reads were cleaner than my best copper busbars.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_ENGINEER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Nolan: Dax is dug in by the central relay deck. Don''t let him lock the storm coils down.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [7.3] Griggs
+  at: [14, 10]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_DIRECTORATE_RECON, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Agent Griggs: Stormwatch Roof is under Quorum broadcast lockdown! Envoy Dax gave orders that nobody reaches the Tempest Altar—stand\
+        \ and fight!\"))\nsetBattleRule(\"field\", :STORMFRONT)\nif TrainerBattle.start(:DIRECTORATE_RECON, \"Griggs\", 62)\n  pbSetSelfSwitch(@event_id, \"A\", true)\n\
+        \  pbMessage(_INTL(\"Agent Griggs: Broadcast screen down... Dax is going to have to hold the Spire himself.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_DIRECTORATE_RECON, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Agent Griggs: Every time we tighten the net, you walk straight through the lightning.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [7.3] Hendrix
+  at: [13, 4]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_ROCKER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Hendrix: Lightning cracking over the Spire parapet, rain hammering the steel—best stage in all Velmora! Give me six rounds of pure\
+        \ thunder, Champion!\"))\nsetBattleRule(\"field\", :STORMFRONT)\nif TrainerBattle.start(:ROCKER, \"Hendrix\", 62)\n  pbSetSelfSwitch(@event_id, \"A\", true)\n\
+        \  pbMessage(_INTL(\"Hendrix: YEAH! That climax shook the whole roof rack! Best encore of my life!\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_ROCKER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Hendrix: Keep the storm rolling, Champion—this Spire was built to sing when the sky breaks open!'}
+  story: glass_horizon_road_trainers
 raw: data/raw/746.npy

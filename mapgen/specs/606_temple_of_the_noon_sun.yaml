@@ -151,3 +151,48 @@ events:
     move: fixed
     graphic: {sprite: trainer_OCTAVE_SINGER, dir: down}
   story: reboot_ch5
+- type: event
+  name: RB Glass Road [2.3] Voltair
+  at: [7, 6]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_ROCKER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Voltair: Feel that static snapping off the noon stones, Champion?! The whole tunnel grid's buzzing at two hundred volts—let's crank\
+        \ the tempo to eleven!\"))\nsetBattleRule(\"field\", :NEON_GRID)\nif TrainerBattle.start(:ROCKER, \"Voltair\", 62)\n  pbSetSelfSwitch(@event_id, \"A\", true)\n\
+        \  pbMessage(_INTL(\"Voltair: Whoa—blew my amp clean off the stone! Now THAT'S a headline riff!\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_ROCKER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Voltair: Sparks have been dancing down the Static Tunnels all morning. Something lightning-fast is wide awake down there.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [6.1] Faraday
+  at: [13, 10]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_POKEMONRANGER_M, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Ranger Faraday: Thunder rolled right through the Static Tunnels without a cloud overhead—something striped in lightning tore down\
+        \ the main rail! Warm up with my grid patrol first!\"))\nsetBattleRule(\"field\", :NEON_GRID)\nif TrainerBattle.start(:POKEMONRANGER_M, \"Faraday\", 62)\n\
+        \  pbSetSelfSwitch(@event_id, \"A\", true)\n  pbMessage(_INTL(\"Ranger Faraday: Crisp switches and zero wasted volts! You're ready for whatever's pacing the\
+        \ rails.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_POKEMONRANGER_M, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Ranger Faraday: Follow the ozone smell down the main tunnel shaft if you''re tracking that thunderbeast.'}
+  story: glass_horizon_road_trainers

@@ -351,6 +351,23 @@ events:
     move: fixed
     commands:
     - {text: 'Callum: You made it past the blast-door? Welcome to the Unfiled Vault - three chambers deep, and Arch-Auditor Falk holds the Containment Core up north.'}
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_WARDGUARD, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Callum: Past the blast-door already? Welcome to the Unfiled Vault—three chambers deep, and Arch-Auditor Falk holds the core up north.\
+        \ Standard Wardguard protocol: nobody walks my floor untested!\"))\nsetBattleRule(\"field\", :FACTORY)\nif TrainerBattle.start(:WARDGUARD, \"Callum\", 62)\n\
+        \  pbSetSelfSwitch(@event_id, \"A\", true)\n  pbMessage(_INTL(\"Callum: Protocol satisfied—and thoroughly flattened. Advance into Chamber 1, Champion.\"))\n\
+        end"}
+    story: glass_horizon_road_trainers
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_WARDGUARD, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Callum: Three chambers lie between here and Falk''s Containment Core up north. Watch the switch-rails ahead.'}
+    story: glass_horizon_road_trainers
 - type: event
   name: Vault Engineer Alaric
   at: [21, 46]
@@ -360,6 +377,22 @@ events:
     move: fixed
     commands:
     - {text: 'Alaric: Chamber 1 runs on paired Resonance switches. Step on the west or east pad to drop the blue conduit barrier.'}
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_FOREMAN, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Alaric: Chamber 1 runs on paired Resonance switches—step on the west or east pad to drop the blue conduit gate. Before I hand you\
+        \ the floor, let's stress-test your squad on live iron!\"))\nsetBattleRule(\"field\", :FACTORY)\nif TrainerBattle.start(:ENGINEER, \"Alaric\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Alaric: Overloaded every breaker on my bench! That conduit gate won't slow you down for a second.\"))\nend"}
+    story: glass_horizon_road_trainers
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_FOREMAN, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Alaric: Remember—Chamber 1''s blue conduit barrier drops once you step on the west or east Resonance pad.'}
+    story: glass_horizon_road_trainers
 - type: event
   name: RB Dr. Solis (Vault Console)
   at: [35, 11]
@@ -444,4 +477,224 @@ events:
     - {comment: 'Condition: glass_fight(19)'}
     - {script: pf_quorum_fight(19)}
   story: quorum_encounters
+- type: event
+  name: RB Glass Road [8.1] Sterling
+  at: [29, 60]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_DIRECTORATE_RECON, dir: up}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Agent Sterling: Welcome to the Unfiled Vault—the one facility that never appeared on any Crownhaven ledger. Your badge case means\
+        \ nothing here; prepare for forcible audit!\"))\nsetBattleRule(\"field\", :FACTORY)\nif TrainerBattle.start(:DIRECTORATE_RECON, \"Sterling\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Agent Sterling: Unbelievable... Not even our vault-grade iron held your vanguard back.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_DIRECTORATE_RECON, dir: up}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Agent Sterling: Falk built these three chambers to hold what the Directorate buried. Don''t expect Chamber 2 to be polite.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [8.1] Garrick
+  at: [36, 50]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_THORNWATCH, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Thornwatch Garrick: Volunteered for the Vault entry detail to make sure no Quorum zealot slips back onto Ashen Atoll. Before you\
+        \ cross my post, let's lock blades!\"))\nsetBattleRule(\"field\", :FACTORY)\nif TrainerBattle.start(:THORNWATCH, \"Garrick\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Thornwatch Garrick: Iron will and cleaner steel! You'll carve straight through their defenses.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_THORNWATCH, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Thornwatch Garrick: Keep an eye on the switch pads ahead—Kellen and Calista wired Chamber 1 to stall intruders.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [8.1] Sentinel-XII
+  at: [51, 49]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_GILDER_AUTOMATON, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Sentinel-XII: VAULT THRESHOLD GUARD ONLINE. AUTHORIZATION CODE REQUIRED FOR CHAMBER ONE ACCESS. COMMENCING HEAVY COMBAT VERIFICATION.\"\
+        ))\nsetBattleRule(\"field\", :FACTORY)\nif TrainerBattle.start(:GILDER_AUTOMATON, \"Sentinel-XII\", 62)\n  pbSetSelfSwitch(@event_id, \"A\", true)\n  pbMessage(_INTL(\"\
+        Sentinel-XII: COMBAT VERIFICATION EXCEEDED. OVERRIDE ACCEPTED. CHAMBER ONE UNRESTRICTED.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_GILDER_AUTOMATON, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Sentinel-XII: POWERING DOWN WEAPONS ARRAY. ALL RESONANCE RAILS OPERATIONAL.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [8.2] Dr. Mirek
+  at: [43, 43]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_SCIENTIST, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Dr. Mirek: Chamber 1's switch-rails channel raw plate-resonance straight through the steel plating! Don't touch the east conduit\
+        \ before my experimental six tests your shielding!\"))\nsetBattleRule(\"field\", :FACTORY)\nif TrainerBattle.start(:SCIENTIST, \"Dr. Mirek\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Dr. Mirek: My data logs are smoking! How did you crack a factory-boosted core that fast?!\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_SCIENTIST, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Dr. Mirek: Flip either Resonance switch pad and the blue barrier across the central corridor drops right away.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [8.2] Borin
+  at: [12, 45]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_FOREMAN, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Foreman Borin: Riveted half these vault girders myself before I found out what Falk planned to weld inside the core! Show me you've\
+        \ got the muscle to tear his project down!\"))\nsetBattleRule(\"field\", :FACTORY)\nif TrainerBattle.start(:FOREMAN, \"Borin\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Foreman Borin: Hah! Bent my heaviest iron like tin! Go shut Falk's furnace off for good!\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_FOREMAN, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Foreman Borin: The west switch pad''s right beside the rail track. Step on it and march straight north.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [8.2] Linus
+  at: [28, 43]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_SUPERNERD, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Linus: I mapped every circuit in Chamber 1 down to the last copper relay, and statistically nobody beats my steel-psychic lock!\
+        \ Ready to become an outlier, Champion?\"))\nsetBattleRule(\"field\", :FACTORY)\nif TrainerBattle.start(:SUPERNERD, \"Linus\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Linus: Statistical anomaly confirmed! You broke three layers of probability in one run!\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_SUPERNERD, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Linus: Past the blue gate lies Chamber 2—watch the four mirror beacons, they hum on a totally different grid.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [8.3] Aurelian
+  at: [31, 36]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_PSYCHIC_M, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Aurelian: Chamber 2's Null-Shield Mirrors sharpen every psychic pulse into razor light! Step onto the neon floor and see if your\
+        \ focus survives the glare!\"))\nsetBattleRule(\"field\", :NEON_GRID)\nif TrainerBattle.start(:PSYCHIC_M, \"Aurelian\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Aurelian: The mirrors didn't bend your aim by a millimeter... Remarkable composure.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_PSYCHIC_M, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Aurelian: Align the four beacons along the middle row to drop the mirror gate into Falk''s inner sanctum.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [8.3] Valkyrie
+  at: [23, 31]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_COOLTRAINER_F, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Valkyrie: Only the Quorum's sharpest duelists were ever cleared for Chamber 2's mirror floor. Show me the fire that beat eighteen\
+        \ Wardens and took Velmora's throne!\"))\nsetBattleRule(\"field\", :NEON_GRID)\nif TrainerBattle.start(:COOLTRAINER_F, \"Valkyrie\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Valkyrie: Ruthless speed and total precision! That's the strongest squad I've ever faced!\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_COOLTRAINER_F, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Valkyrie: Envoy Dax holds the center lane behind the mirrors. Keep your momentum—he hits hard on the first turn.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [8.3] Darius
+  at: [44, 33]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_COOLTRAINER_M, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Darius: Every wall in this chamber reflects your shadow back twice—makes weak trainers flinch before the first Poké Ball opens.\
+        \ Let's see how the Champion holds the grid!\"))\nsetBattleRule(\"field\", :NEON_GRID)\nif TrainerBattle.start(:COOLTRAINER_M, \"Darius\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Darius: Didn't flinch once! You tore through my sweepers like the neon wasn't even there.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_COOLTRAINER_M, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Darius: Past the mirror gate, the air gets thin and strange. Something in Chamber 3 is bending space itself.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [8.3] Rennick
+  at: [28, 25]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_DIRECTORATE_RECON, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Agent Rennick: Last security check before the Mirror Gate and Chamber 3! Arch-Auditor Falk's final prototype is nearly awake—I'm\
+        \ not letting you walk past my line!\"))\nsetBattleRule(\"field\", :NEON_GRID)\nif TrainerBattle.start(:DIRECTORATE_RECON, \"Rennick\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Agent Rennick: Line shattered... My six couldn't buy Falk another minute. Go on, Champion.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_DIRECTORATE_RECON, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Agent Rennick: Falk is waiting beyond the Mirror Gate. After what you just did to my squad, I wouldn''t bet against you.'}
+  story: glass_horizon_road_trainers
 raw: data/raw/976.npy

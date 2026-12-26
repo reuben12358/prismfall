@@ -2108,3 +2108,25 @@ events:
     cond:
       var: [STORY_CHAPTER, 12]
   story: tipping_point
+- type: event
+  name: RB Glass Road [6.1] Bjorn
+  at: [35, 17]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_ISENMAR_HIRDMAN, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Hirdman Bjorn: A north wind swept Rimeholt's harbor clean of fog at daybreak, and the water turned mirror-clear! Test your arm against\
+        \ Isenmar's frost-guard, Champion!\"))\nsetBattleRule(\"field\", :WATER_SURFACE)\nif TrainerBattle.start(:ISENMAR_HIRDMAN, \"Bjorn\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Hirdman Bjorn: Well struck! Cold sea or warm blood, you never yield an inch of quay!\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_ISENMAR_HIRDMAN, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Hirdman Bjorn: Look toward the eastern water at dawn—they say the north wind''s herald walks right across the waves.'}
+  story: glass_horizon_road_trainers

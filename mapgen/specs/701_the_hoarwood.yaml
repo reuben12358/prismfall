@@ -477,4 +477,26 @@ events:
     graphic: {sprite: Followers/ARTICUNO, dir: down}
     step_anime: true
   story: glass_horizon
+- type: event
+  name: RB Glass Road [4.1] Svala
+  at: [51, 105]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_BIRDKEEPER, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Svala: Snow-feathers drifted down across the Hoarwood pines all morning, sharp as ice needles! If you're tracking the frost gale\
+        \ south, match wings with my flock first!\"))\nsetBattleRule(\"field\", :FROZEN_LAKE)\nif TrainerBattle.start(:BIRDKEEPER, \"Svala\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Svala: Brr—your team cut straight through my chill! Even the frost-wind bowed to that.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_BIRDKEEPER, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Svala: Head toward the southern Hoarwood ridge if you''re chasing that blue shimmer. Wrap your collar tight.'}
+  story: glass_horizon_road_trainers
 raw: data/raw/701.npy

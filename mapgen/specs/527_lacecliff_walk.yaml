@@ -496,3 +496,25 @@ events:
   berry: SITRUSBERRY
   count: 2
   story: kit_items
+- type: event
+  name: RB Glass Road [1.2] Linnea
+  at: [49, 28]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_POKEMONRANGER_F, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Ranger Linnea: Salt spray's been blowing sideways along Lacecliff Walk ever since the east border stone stirred. Show me your squad\
+        \ can keep pace with the coastal wind!\"))\nsetBattleRule(\"field\", :BEACH)\nif TrainerBattle.start(:POKEMONRANGER_F, \"Linnea\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Ranger Linnea: Fast, disciplined, and fearless on open sand. The patrol owes you a salute!\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_POKEMONRANGER_F, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Ranger Linnea: Watch the tide shelves below the cliff—odd footprints turned up near the east stone at dawn.'}
+  story: glass_horizon_road_trainers

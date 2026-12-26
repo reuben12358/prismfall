@@ -283,6 +283,23 @@ events:
     move: fixed
     commands:
     - {text: 'Calder: Quorum demolition crews locked the north blast-door behind three geothermal valves - East shelf, South basin, and West thermal shrine.'}
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_FOREMAN, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Calder: Quorum demolition crews locked the north blast-door behind three geothermal valves—East shelf, South basin, and West shrine.\
+        \ Prove your steel on the ash-flats before you touch my gauges!\"))\nsetBattleRule(\"field\", :ASHEN_WASTE)\nif TrainerBattle.start(:HIKER, \"Calder\", 62)\n\
+        \  pbSetSelfSwitch(@event_id, \"A\", true)\n  pbMessage(_INTL(\"Calder: Solid as cooled basalt! Go vent those three valves—you've earned full clearance on\
+        \ my caldera.\"))\nend"}
+    story: glass_horizon_road_trainers
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_FOREMAN, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Calder: Three geothermal valves hold the north blast-door shut: East shelf, South basin, and West thermal shrine.'}
+    story: glass_horizon_road_trainers
 - type: event
   name: Atoll Ace Ignis
   at: [24, 40]
@@ -292,6 +309,23 @@ events:
     move: fixed
     commands:
     - {text: 'Ignis: Arch-Auditor Falk stood right atop that central obsidian bridge ten minutes ago, calm as a bank clerk while lava boiled beneath him.'}
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_ASHKAAR_EMBER_RIDER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Ignis: Arch-Auditor Falk stood on that central obsidian bridge ten minutes ago, calm as a ledger clerk while magma boiled below.\
+        \ Let's see if your flame burns hotter than his nerve!\"))\nsetBattleRule(\"field\", :VOLCANIC)\nif TrainerBattle.start(:COOLTRAINER_M, \"Ignis\", 62)\n \
+        \ pbSetSelfSwitch(@event_id, \"A\", true)\n  pbMessage(_INTL(\"Ignis: Whew—that's real Champion heat! Even the cinder vents pulled back from that finish.\"\
+        ))\nend"}
+    story: glass_horizon_road_trainers
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_ASHKAAR_EMBER_RIDER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Ignis: Falk walked across the obsidian bridge like lava was bathwater. Give him a blaze he can''t file away, Champion.'}
+    story: glass_horizon_road_trainers
 - type: event
   name: Atoll Obsidian Brazier
   at: [59, 24]
@@ -360,4 +394,71 @@ events:
     through: true
     commands: []
   story: glass_horizon
+- type: event
+  name: RB Glass Road [6.6] Sienna
+  at: [60, 19]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_COOLTRAINER_F, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Sienna: Every ridge on Ashen Atoll is ankle-deep in cinder grit, and my sand-core thrives in it! Let's see how the Champion handles\
+        \ choking ash and shifting ground!\"))\nsetBattleRule(\"field\", :ASHEN_WASTE)\nif TrainerBattle.start(:COOLTRAINER_F, \"Sienna\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Sienna: Not a cough, not a misstep—you read every hazard before I even set it!\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_COOLTRAINER_F, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Sienna: The western rim runs hotter by the hour. Keep Burn Heals handy if you''re pushing toward the vault door.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [6.6] Commander Darian
+  at: [22, 25]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_ASHKAAR_OFFICER, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Commander Darian: Ashkaar's border watch followed the Quorum's heat-signature straight to this volcanic rock. Before you challenge\
+        \ Falk on the bridge, show me the Champion's steel!\"))\nsetBattleRule(\"field\", :VOLCANIC)\nif TrainerBattle.start(:ASHKAAR_OFFICER, \"Commander Darian\"\
+        , 62)\n  pbSetSelfSwitch(@event_id, \"A\", true)\n  pbMessage(_INTL(\"Commander Darian: Outstanding tactical command! Ashkaar's veterans couldn't ask for\
+        \ a finer standard-bearer.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_ASHKAAR_OFFICER, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Commander Darian: Falk thinks magma and ledgers obey the same cold math. Remind him what living fire actually looks like.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [6.6] Rourke
+  at: [38, 14]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_DIRECTORATE_RECON, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Agent Rourke: Arch-Auditor Falk's perimeter extends from the lava bridge to the northern blast-door. Stand down—nobody enters the\
+        \ Unfiled Vault without my clearance!\"))\nsetBattleRule(\"field\", :VOLCANIC)\nif TrainerBattle.start(:DIRECTORATE_RECON, \"Rourke\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Agent Rourke: Perimeter collapsed... Logging hostile override. Falk's inner vault won't bend like this!\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_DIRECTORATE_RECON, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Agent Rourke: Even with the valves vented, three locked chambers wait past that blast-door.'}
+  story: glass_horizon_road_trainers
 raw: data/raw/974.npy

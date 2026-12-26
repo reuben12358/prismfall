@@ -294,4 +294,137 @@ events:
     cond:
       var: [STORY_CHAPTER, 18]
   story: optional_areas
+- type: event
+  name: RB Glass Road [5.3] Silene
+  at: [74, 47]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_AROMALADY, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Silene: Even the deepest moss in the Gloamwood burst into blossom when the clearing woke! Let's trade scents and tactics beneath\
+        \ the canopy!\"))\nsetBattleRule(\"field\", :FLOWER_GARDEN)\nif TrainerBattle.start(:AROMALADY, \"Silene\", 62)\n  pbSetSelfSwitch(@event_id, \"A\", true)\n\
+        \  pbMessage(_INTL(\"Silene: Oh, lovely! Your team moved like spring rain through a flowerbed.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_AROMALADY, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Silene: They say a tiny grateful spirit visits this wood only when the forest heals without being forced.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [5.3] Genevieve
+  at: [61, 26]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_LADY, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Lady Genevieve: One hardly expects mud on one's slippers in the Gloamwood, yet here I am chasing rumors of a living diamond! Indulge\
+        \ me in a courtly duel, Champion!\"))\nsetBattleRule(\"field\", :FAIRY_TALE)\nif TrainerBattle.start(:LADY, \"Genevieve\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Lady Genevieve: Splendid form! Even Crownhaven's opera gallery would applaud that finish.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_LADY, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Lady Genevieve: Keep watch near the rocky southern hollows—something pink and crystalline flashed between the roots.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [5.3] Orlaith
+  at: [44, 38]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_POKEMONRANGER_F, dir: up}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Ranger Orlaith: The oldest trunk in the Gloamwood is humming with temporal static, and strangers in dark coats have been staking\
+        \ out the trails. Prove you're friend to the forest!\"))\nsetBattleRule(\"field\", :SILKWOOD)\nif TrainerBattle.start(:POKEMONRANGER_F, \"Orlaith\", 62)\n\
+        \  pbSetSelfSwitch(@event_id, \"A\", true)\n  pbMessage(_INTL(\"Ranger Orlaith: Clean work—zero harm to the boughs. The wood's safer with you patrolling it.\"\
+        ))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_POKEMONRANGER_F, dir: up}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Ranger Orlaith: Watch the northern paths. Directorate scouts brought moon-dampeners under the canopy after sunset.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [5.5] Halstead
+  at: [43, 9]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_DIRECTORATE_RECON, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Agent Halstead: Envoy Mireya claimed the Gloamwood clearing under New Moon blackout. You broke our strait barge once—let's see if\
+        \ you survive our night unit!\"))\nsetBattleRule(\"field\", :NEW_MOON)\nif TrainerBattle.start(:DIRECTORATE_RECON, \"Halstead\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Agent Halstead: Blackout screen shredded... Mireya was right—standard containment doesn't hold you.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_DIRECTORATE_RECON, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Agent Halstead: Mireya''s waiting in the central clearing. Under a moonless sky, she doesn''t miss twice.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [5.5] Dr. Lind
+  at: [20, 44]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_SCIENTIST, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Dr. Lind: Our shadow-refraction meters pegged off the scale the moment the moon slipped behind the canopy! Stand still—I need a\
+        \ live Champion stress-test for the logs!\"))\nsetBattleRule(\"field\", :NEW_MOON)\nif TrainerBattle.start(:SCIENTIST, \"Dr. Lind\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Dr. Lind: Incredible! Your counter-pressure completely inverted the New Moon readings!\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_SCIENTIST, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Dr. Lind: Between Mireya''s dampeners and the ancient trees fighting back, this whole forest is a live instrument.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [5.5] Caspian
+  at: [54, 59]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_COOLTRAINER_M, dir: up}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Caspian: Came into the Gloamwood to test my midnight squad against the sharpest trainers in Velmora—and the Champion walks right\
+        \ down my trail! No holding back!\"))\nsetBattleRule(\"field\", :NEW_MOON)\nif TrainerBattle.start(:COOLTRAINER_M, \"Caspian\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Caspian: What a rush! Every read I tried, you answered a half-beat faster!\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_COOLTRAINER_M, dir: up}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Caspian: That''s the best bout I''ve had all year. Tell Mireya the forest still belongs to trainers who fight fair.'}
+  story: glass_horizon_road_trainers
 raw: data/raw/860.npy

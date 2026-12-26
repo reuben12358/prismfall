@@ -880,8 +880,9 @@ events:
     - {script: "if $game_switches[160] && $game_switches[270]\n  pbMessage(_INTL(\"\\\\pf[CALLA,neutral]Calla: I know the Black Site's codes. I wrote half of them\
         \ before I realised what Quent was keeping behind the north bulkhead.\"))\n  pbMessage(_INTL(\"\\\\pf[CALLA,neutral]Calla: Balance Bus B and Bus C while isolating\
         \ Bus A to clear the Mainframe Override for Type: Null's cradle. Or route Bus A + Bus C from West Cryo to open the NW Prototype Bay.\"))\nelse\n  pbMessage(_INTL(\"\
-        \\\\pf[CALLA,neutral]Calla: Keep your voice down. You're inside the Directorate's off-ledger facility beneath the Rootdeep.\"))\n  pbMessage(_INTL(\"\\\\pf[CALLA,neutral]Calla:\
-        \ Quent wired the catwalks on a two-bus conservation lock — only TWO bridges stay powered at once. Start with Terminal T1 ahead on the left.\"))\nend"}
+        \\\\pf[CALLA,neutral]Calla: Keep your voice down. You're inside the Directorate's off-ledger facility beneath the Rootdeep.\"))\n  pbMessage(_INTL(\"\\\\\
+        pf[CALLA,neutral]Calla: Quent wired the catwalks on a two-bus conservation lock — only TWO bridges stay powered at once. Start with Terminal T1 ahead on the\
+        \ left.\"))\nend"}
 - type: event
   name: Cradle
   at: [29, 12]
@@ -1095,4 +1096,72 @@ events:
     - {comment: 'Condition: glass_fight(5)'}
     - {script: pf_quorum_fight(5)}
   story: quorum_encounters
+- type: event
+  name: RB Glass Road [3.1] Unit-09
+  at: [20, 45]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_GILDER_AUTOMATON, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Unit-09: PERIMETER BREACH DETECTED IN BLACK SITE CRADLE. UNFILED CHAMPION SIGNATURE CONFIRMED. INITIATING CONTAINMENT PROTOCOL.\"\
+        ))\nsetBattleRule(\"field\", :GLITCH)\nif TrainerBattle.start(:GILDER_AUTOMATON, \"Unit-09\", 62)\n  pbSetSelfSwitch(@event_id, \"A\", true)\n  pbMessage(_INTL(\"\
+        Unit-09: CONTAINMENT FAILED. DIAGNOSTIC OVERRIDE... CHAMPION CLEARANCE ACCEPTED.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_GILDER_AUTOMATON, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Unit-09: STANDING DOWN. CRADLE TELEMETRY REMAINS UNSTABLE IN THE NORTH PROTOTYPE BAY.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [3.1] Dr. Kovács
+  at: [28, 32]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_SCIENTIST, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Dr. Kovács: Wait—nobody was supposed to unseal the Directorate's old prototype cradle! If the containment field is already warping,\
+        \ I'll have to test your squad before anything else wakes!\"))\nsetBattleRule(\"field\", :GLITCH)\nif TrainerBattle.start(:SCIENTIST, \"Dr. Kovács\", 62)\n\
+        \  pbSetSelfSwitch(@event_id, \"A\", true)\n  pbMessage(_INTL(\"Dr. Kovács: Impossible... My glitch-field equations didn't even dent your momentum.\"))\n\
+        end"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_SCIENTIST, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Dr. Kovács: We shut this black site down for good reason. The prototype inside was built to mimic gods—and hated every second of it.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [3.1] Tarrant
+  at: [23, 14]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_ENGINEER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Tarrant: Half the bulkhead breakers in this black site tripped the minute the Quorum forced the vault locks! Keep your footing—I'm\
+        \ not letting anyone else wreck my conduits without a fight!\"))\nsetBattleRule(\"field\", :FACTORY)\nif TrainerBattle.start(:ENGINEER, \"Tarrant\", 62)\n\
+        \  pbSetSelfSwitch(@event_id, \"A\", true)\n  pbMessage(_INTL(\"Tarrant: Alright, alright—you're clearly not with those briefcase raiders. Go stop them before\
+        \ they fry the cradle.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_ENGINEER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Tarrant: Envoy Dax''s crew blew the upper security seal ten minutes ago. They''re after whatever''s still wired into the prototype bay.'}
+  story: glass_horizon_road_trainers
 raw: data/raw/699.npy

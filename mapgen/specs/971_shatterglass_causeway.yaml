@@ -121,6 +121,22 @@ events:
     move: fixed
     commands:
     - {text: 'Caelum: Watch your footing on the sea-glass sand - light refracts off these cliffs hard enough to turn any Glass Dunes battle lethal.'}
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_LAMP_RUNNER, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Caelum: Watch your footing on the sea-glass sand—light refracts off these cliffs hard enough to turn any battle lethal. Care to\
+        \ test your Champions' footing against my six?\"))\nsetBattleRule(\"field\", :GLASS_DUNES)\nif TrainerBattle.start(:COOLTRAINER_M, \"Caelum\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Caelum: Clean footwork even through the glare! You didn't blink once when the dunes lit up.\"))\nend"}
+    story: glass_horizon_road_trainers
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_LAMP_RUNNER, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Caelum: Watch your footing on the sea-glass sand, Champion. You''ve already proven you can outread the glare.'}
+    story: glass_horizon_road_trainers
 - type: event
   name: Causeway Scout Freya
   at: [42, 23]
@@ -130,6 +146,22 @@ events:
     move: fixed
     commands:
     - {text: 'Freya: A silent woman in a midnight cloak passed beneath the glass arch heading toward Driftwood Bastion. Said she was measuring the new Champion.'}
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_THORNGUARD, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Freya: A silent woman in a midnight cloak passed beneath the glass arch toward Driftwood Bastion, measuring the new Champion. Let\
+        \ me take your measure first!\"))\nsetBattleRule(\"field\", :GLASS_DUNES)\nif TrainerBattle.start(:COOLTRAINER_F, \"Freya\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Freya: Sharp—sharper than the refracted glass under our boots. She'll have her hands full with you.\"))\nend"}
+    story: glass_horizon_road_trainers
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_THORNGUARD, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Freya: That cloaked Envoy headed north under the glass arch. After our bout, I''d say she picked the wrong Champion to test.'}
+    story: glass_horizon_road_trainers
 - type: event
   name: Causeway Falconer Halcyon
   at: [14, 31]
@@ -139,6 +171,22 @@ events:
     move: fixed
     commands:
     - {text: 'Halcyon: Up on this west promontory you can see the whole Outer Shatter. Even Starfall Observatory''s dome glints above the clouds!'}
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_WYRM_RIDER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Halcyon: Up on this west promontory the sea-gale lifts straight toward Starfall Observatory's dome. Think your team can hold the\
+        \ ridge against my sky-wing?\"))\nsetBattleRule(\"field\", :MOUNTAIN)\nif TrainerBattle.start(:BIRDKEEPER, \"Halcyon\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Halcyon: Grounded on my own updraft! Not many trainers can read crosswinds like that.\"))\nend"}
+    story: glass_horizon_road_trainers
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_WYRM_RIDER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Halcyon: Look north from this ridge on a clear hour—Starfall Observatory''s dome glints right above the cloud sea.'}
+    story: glass_horizon_road_trainers
 - type: event
   name: Causeway Glass Brazier
   at: [46, 21]
@@ -198,4 +246,26 @@ events:
     - {script: 'pf_glass(2, 5)'}
     graphic: {sprite: trainer_BROKER_MAREN, dir: down}
   story: glass_horizon
+- type: event
+  name: RB Glass Road [2.5] Mercer
+  at: [35, 8]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_DIRECTORATE_RECON, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Agent Mercer: Envoy Mireya reserved the north glass arch for a private audit. You aren't crossing into Driftwood Bastion until you\
+        \ get past my prism line!\"))\nsetBattleRule(\"field\", :GLASS_DUNES)\nif TrainerBattle.start(:DIRECTORATE_RECON, \"Mercer\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Agent Mercer: Glass refraction failed to slow the target... Stepping aside. Mireya will hear of this.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_DIRECTORATE_RECON, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Agent Mercer: Don''t mistake Mireya for the field scouts. On glass or under starlight, she fights three moves ahead.'}
+  story: glass_horizon_road_trainers
 raw: data/raw/971.npy

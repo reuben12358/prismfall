@@ -269,7 +269,7 @@ events:
   - graphic: {tile: 22921}
     trigger: action
     commands:
-    - {script: "if $game_switches[895]\n  pbMessage(_INTL(\"EAST AQUIFER SEAL OBELISK — Humming like dry thunder! The ancient glyph gate climbing into Groudon's Chamber\
+    - {script: "if $game_switches[895]\n  pbMessage(_INTL(\"EAST AQUIFER SEAL OBELISK — Humming like dry thunder! The ancient glyph gate climbing into the Glyph Chamber\
         \ stands open.\"))\nelse\n  pbSEPlay(\"Earthquake\", 90, 95) rescue pbSEPlay(\"Mining reveal full\", 90, 100)\n  $game_screen.start_shake(5, 6, 22)\n  $game_switches[895]\
         \ = true\n  pbMessage(_INTL(\"You align the East Aquifer Seal Obelisk! Golden dust cascades from the vaulted roof as the Ancient Glyph Gate at the North Stair\
         \ slides apart!\"))\n  $game_map.need_refresh = true\nend"}
@@ -277,7 +277,7 @@ events:
     graphic: {tile: 22895}
     trigger: action
     commands:
-    - {script: "if $game_switches[895]\n  pbMessage(_INTL(\"EAST AQUIFER SEAL OBELISK — Humming like dry thunder! The ancient glyph gate climbing into Groudon's Chamber\
+    - {script: "if $game_switches[895]\n  pbMessage(_INTL(\"EAST AQUIFER SEAL OBELISK — Humming like dry thunder! The ancient glyph gate climbing into the Glyph Chamber\
         \ stands open.\"))\nelse\n  pbSEPlay(\"Earthquake\", 90, 95) rescue pbSEPlay(\"Mining reveal full\", 90, 100)\n  $game_screen.start_shake(5, 6, 22)\n  $game_switches[895]\
         \ = true\n  pbMessage(_INTL(\"You align the East Aquifer Seal Obelisk! Golden dust cascades from the vaulted roof as the Ancient Glyph Gate at the North Stair\
         \ slides apart!\"))\n  $game_map.need_refresh = true\nend"}
@@ -823,4 +823,26 @@ events:
     - {comment: 'Condition: glass_fight(13)'}
     - {script: pf_quorum_fight(13)}
   story: quorum_encounters
+- type: event
+  name: RB Glass Road [6.1] Tarik
+  at: [30, 35]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_ASHKAAR_EMBER_RIDER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Ember Rider Tarik: The Undersands turned hot enough to blister boots when a great roaring shadow vaulted the dunes! Prove you can\
+        \ stand the grit before chasing it deeper!\"))\nsetBattleRule(\"field\", :DESERT)\nif TrainerBattle.start(:ASHKAAR_EMBER_RIDER, \"Tarik\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Ember Rider Tarik: You stood firm in the sandstorm! Ashkaar's riders don't forget grit like yours.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_ASHKAAR_EMBER_RIDER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Tarik: Look north along the sunken road—the ash vents still glow where that great lion-beast paused to roar.'}
+  story: glass_horizon_road_trainers
 raw: data/raw/783.npy

@@ -315,4 +315,48 @@ events:
     graphic: {sprite: Followers/CRESSELIA, dir: down}
     step_anime: true
   story: glass_horizon
+- type: event
+  name: RB Glass Road [5.1] Morpheus
+  at: [24, 23]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_PSYCHIC_M, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Morpheus: Half the Dreaming Quarter is walking in a waking trance tonight, caught between crescent light and nightmare fog. Test\
+        \ your will inside my mindscape!\"))\nsetBattleRule(\"field\", :MINDSCAPE)\nif TrainerBattle.start(:PSYCHIC_M, \"Morpheus\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Morpheus: Awake—wide awake! You shattered the haze before my Trick Room even settled.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_PSYCHIC_M, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Morpheus: Ysolde says the quarter only dreams this loudly when both lunar wings are near the same sky.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [5.1] Hypatia
+  at: [37, 31]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_PSYCHIC_F, dir: up}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Hypatia: Every thought in the Dreaming Quarter bends like light through thick glass tonight. Let's match intellects—show me how\
+        \ a Champion thinks six turns ahead!\"))\nsetBattleRule(\"field\", :MINDSCAPE)\nif TrainerBattle.start(:PSYCHIC_F, \"Hypatia\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Hypatia: Elegant logic from start to checkmate. My predictions couldn't pin you down.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_PSYCHIC_F, dir: up}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Hypatia: Follow the silver feather-glow toward the southwest terrace if you''re seeking the calmer half of tonight''s dream.'}
+  story: glass_horizon_road_trainers
 raw: data/raw/768.npy

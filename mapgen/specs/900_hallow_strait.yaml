@@ -120,14 +120,17 @@ events:
   name: RB Captain Astrid (Outer Shatter Skiff)
   at: [24, 47]
   pages:
-  - graphic: {sprite: trainer_CAPTAIN_ASTRID, dir: up}
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_CAPTAIN_ASTRID, dir: up}
     trigger: action
     move: fixed
     commands:
-    - {script: "if !$game_switches[160]\n  pbMessage(_INTL(\"\\\\pf[ASTRID,neutral]Captain Astrid: The Outer Shatter lanes open once the Festival is settled.\"))\n\
-        else\n  pbMessage(_INTL(\"\\\\pf[ASTRID,happy]Captain Astrid: Quick hop east to Breakwater Reach from Hallow Strait?\"))\n  if pbConfirmMessage(_INTL(\"Sail\
-        \ to Breakwater Reach (Outer Shatter)?\"))\n    pbSEPlay(\"Door enter\", 80, 100) rescue nil\n    pbFadeOutIn do\n      $game_temp.player_new_map_id = 970;\
-        \ $game_temp.player_new_x = 32; $game_temp.player_new_y = 43; $game_temp.player_new_direction = 8; $scene.transfer_player\n    end\n  end\nend"}
+    - {script: "pbMessage(_INTL(\"\\\\pf[ASTRID,happy]Captain Astrid: Quick hop east to Breakwater Reach from Hallow Strait?\"))\nif pbConfirmMessage(_INTL(\"Sail\
+        \ to Breakwater Reach (Outer Shatter)?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 970; $game_temp.player_new_x\
+        \ = 32; $game_temp.player_new_y = 43; $game_temp.player_new_direction = 8; $scene.transfer_player\n  end\nend"}
   story: outer_shatter_ferry
 - type: event
   name: 'RB Quorum #7 Auditor Halstead'
@@ -159,4 +162,48 @@ events:
     - {script: 'pf_glass(4, 1)'}
     graphic: {sprite: ODESSA, dir: down}
   story: glass_horizon
+- type: event
+  name: RB Glass Road [4.2] Cormac
+  at: [16, 42]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_SAILOR, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Cormac: A black-hulled siphon barge slid right into Hallow Strait under fog cover! Before you board her alongside Odessa, let's\
+        \ check your sea-legs on open chop!\"))\nsetBattleRule(\"field\", :WATER_SURFACE)\nif TrainerBattle.start(:SAILOR, \"Cormac\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Cormac: Steady as a keel-bolt! Go sink whatever contraption those auditors bolted to the deck!\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_SAILOR, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Cormac: Half the strait''s fish fled south when that barge dropped its cables. Make ''em reel it all back in.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [4.2] Driskell
+  at: [30, 16]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_HARPOONER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Driskell: Quorum lookouts tried to chase my skiff off the northern rock—big mistake! Show me you've got teeth sharp enough to break\
+        \ a strait blockade!\"))\nsetBattleRule(\"field\", :WATER_SURFACE)\nif TrainerBattle.start(:HARPOONER, \"Driskell\", 62)\n  pbSetSelfSwitch(@event_id, \"\
+        A\", true)\n  pbMessage(_INTL(\"Driskell: Ha! Cut right through my rip-tide! That's the grit Hallow Strait respects!\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_HARPOONER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Driskell: Keep your eyes on the western buoy line—Auditor Halstead''s crew has been hauling crates from the barge since dusk.'}
+  story: glass_horizon_road_trainers
 raw: data/raw/900.npy

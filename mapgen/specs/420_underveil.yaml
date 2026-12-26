@@ -9593,4 +9593,48 @@ events:
     cond:
       var: [STORY_CHAPTER, 17]
   story: reboot_ch16
+- type: event
+  name: RB Glass Road [1.4] Kovacs
+  at: [40, 37]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_MOON_BROKER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Kovacs: Word down the Lantern Tiers is someone's hunting an old sealed jar from the Moon Market. Nothing moves through Underveil\
+        \ after dark without paying my toll in battle!\"))\nsetBattleRule(\"field\", :NEW_MOON)\nif TrainerBattle.start(:MOON_BROKER, \"Kovacs\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Kovacs: Tch—fine, keep your coin and your passage. Nobody told me the Champion worked nights.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_MOON_BROKER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Kovacs: Careful around the Moon Market stalls, Champion. Bitter mochi smells sweet right up until it bites.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [5.4] Silks
+  at: [26, 51]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_MOON_BROKER, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Silks: A brass ring turned up in the Moon Market stalls that bends light every time someone touches it—and now everyone's bidding\
+        \ in shadows! Let's settle your bid right here!\"))\nsetBattleRule(\"field\", :NEW_MOON)\nif TrainerBattle.start(:MOON_BROKER, \"Silks\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Silks: Smooth as velvet and twice as sharp! Fine, the market floor's yours tonight.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_MOON_BROKER, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Silks: Word of advice, Champion—never stick your hand through a golden hoop before you check what''s looking back.'}
+  story: glass_horizon_road_trainers
 raw: data/raw/420.npy

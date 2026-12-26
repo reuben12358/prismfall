@@ -3123,4 +3123,48 @@ events:
     cond:
       var: [RB_CH20_STEP, 1]
   story: reboot_ch20
+- type: event
+  name: RB Glass Road [1.1] Mireille
+  at: [7, 7]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_OCTAVE_SINGER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Mireille: Opening night at Crownhaven's Grand Stage, and the new Champion walks right onto the boards! Let's hear if your team can\
+        \ carry a high note against my chorus!\"))\nsetBattleRule(\"field\", :GRAND_STAGE)\nif TrainerBattle.start(:OCTAVE_SINGER, \"Mireille\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Mireille: Bravo! Every switch hit right on the downbeat—you stole my own encore.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_OCTAVE_SINGER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Mireille: Dorian says the acoustics carry all the way to the upper tier when a true Champion battles here.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [1.1] Seraphine
+  at: [17, 10]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_BEAUTY, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Seraphine: Half of Crownhaven dressed in silk for the reopening gala, and you still walked in wearing road dust! Step under the\
+        \ stage lamps and prove grace isn't everything!\"))\nsetBattleRule(\"field\", :GRAND_STAGE)\nif TrainerBattle.start(:BEAUTY, \"Seraphine\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Seraphine: Well! Poise under pressure beats satin every time, it seems.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_BEAUTY, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Seraphine: Keep that spotlight, Champion—you earned every cheer from the gallery tonight.'}
+  story: glass_horizon_road_trainers
 raw: data/raw/491.npy

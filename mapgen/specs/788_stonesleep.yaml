@@ -384,4 +384,70 @@ events:
     - {comment: 'Condition: glass_fight(3)'}
     - {script: pf_quorum_fight(3)}
   story: quorum_encounters
+- type: event
+  name: RB Glass Road [2.1] Cassel
+  at: [13, 14]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_RUINMANIAC, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Cassel: The braille slabs inside Stonesleep started vibrating before sunrise! Nobody walks up to the sealed monoliths until they\
+        \ prove they respect ancient stone!\"))\nsetBattleRule(\"field\", :CAVE)\nif TrainerBattle.start(:RUINMANIAC, \"Cassel\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Cassel: Magnificent! Your strikes echoed off the limestone like a bell.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_RUINMANIAC, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Cassel: Run your hand over the old braille carvings—every dot was cut to outlast three dynasties.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [2.1] Nerea
+  at: [37, 19]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_PSYCHIC_F, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Nerea: Something colossal beneath Stonesleep just turned in its sleep, and my mind caught the tremor. Let our teams clash—I want\
+        \ to feel the resonance when a Champion fights!\"))\nsetBattleRule(\"field\", :CAVE)\nif TrainerBattle.start(:PSYCHIC_F, \"Nerea\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Nerea: Such clarity... The chamber's echo actually quieted to listen to you.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_PSYCHIC_F, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Nerea: Wait in the quiet after a battle here and you can almost hear the three distant vaults answering back.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [2.1] Orson
+  at: [18, 32]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_HIKER, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Orson: Packed forty pounds of chalk and pitons to map Stonesleep's deeper tunnels, and I run straight into the Champion! How about\
+        \ a good old-fashioned rock-wall rumble?\"))\nsetBattleRule(\"field\", :CAVE)\nif TrainerBattle.start(:HIKER, \"Orson\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Orson: Bwahaha! Crumbled my defense like wet shale! Worth every step down here!\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_HIKER, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Orson: Watch the loose scree near the central chamber—the air down there''s been humming like an anvil.'}
+  story: glass_horizon_road_trainers
 raw: data/raw/788.npy

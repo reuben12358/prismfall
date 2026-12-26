@@ -111,6 +111,22 @@ events:
     move: fixed
     commands:
     - {text: 'Ahab: Deep Dive trenches south of the boardwalk drop straight to Hallow Strait''s seabed! Look for the wave rings and buoys.'}
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_HARPOONER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Ahab: Deep trenches south of this boardwalk drop straight to Hallow Strait's seabed! Before you cast into the surf, let's see if\
+        \ you can reel in my heavy haul!\"))\nsetBattleRule(\"field\", :WATER_SURFACE)\nif TrainerBattle.start(:FISHERMAN, \"Ahab\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Ahab: Snapped my line clean through! That's the biggest catch this shoal has seen all season.\"))\nend"}
+    story: glass_horizon_road_trainers
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_HARPOONER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Ahab: Look for the wave rings and marker buoys south of the boardwalk—those trenches drop right to Hallow Strait''s floor.'}
+    story: glass_horizon_road_trainers
 - type: event
   name: Tidal Diver Ondine
   at: [41, 32]
@@ -120,6 +136,22 @@ events:
     move: fixed
     commands:
     - {text: 'Ondine: Quorum hydro-scouts dropped siphon buoys around the coral overlook. Envoy Kellen''s cutter was anchored east of here an hour ago.'}
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_ISENMAR_TRENCHER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Ondine: Quorum hydro-scouts dropped siphon buoys around the coral overlook while Envoy Kellen's cutter anchored east. Show me you\
+        \ can fight under full reef pressure!\"))\nsetBattleRule(\"field\", :UNDERWATER)\nif TrainerBattle.start(:SWIMMER_F, \"Ondine\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Ondine: Steady breath, clean rhythm—you handled the pressure better than half the diving guild.\"))\nend"}
+    story: glass_horizon_road_trainers
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_ISENMAR_TRENCHER, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Ondine: Envoy Kellen''s cutter anchored east of the coral overlook. Keep your diving gear checked before chasing him out.'}
+    story: glass_horizon_road_trainers
 - type: event
   name: Shoal Camp Brazier
   at: [10, 24]
@@ -198,4 +230,70 @@ events:
     through: true
     commands: []
   story: glass_horizon
+- type: event
+  name: RB Glass Road [4.3] Pelagios
+  at: [10, 26]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_SWIMMER_M, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Pelagios: Just swam three laps around Breakwater Pier and the current's warm enough to boil soup! Care to race my water squad across\
+        \ the shoals, Champion?\"))\nsetBattleRule(\"field\", :WATER_SURFACE)\nif TrainerBattle.start(:SWIMMER_M, \"Pelagios\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Pelagios: Whew—swamped on my own home tide! You move faster than a Barraskewda!\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_SWIMMER_M, dir: right}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Pelagios: Something swift and twin-winged skimmed over the surf earlier, leaving rainbow spray behind it.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [4.3] Marina
+  at: [57, 30]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_COOLTRAINER_F, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Marina: On the east reef shelf the tide drops deep enough to echo like a sunken cathedral. Let's see if your Champion's rhythm holds\
+        \ up when the water closes overhead!\"))\nsetBattleRule(\"field\", :UNDERWATER)\nif TrainerBattle.start(:COOLTRAINER_F, \"Marina\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Marina: Flawless composure—not one wasted motion under pressure. Truly worthy of the crown.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_COOLTRAINER_F, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Marina: Look east past the breakers when the clouds split. The water stays crystal clear all the way down to the vault rings.'}
+  story: glass_horizon_road_trainers
+- type: event
+  name: RB Glass Road [4.3] Vespera
+  at: [43, 9]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: trainer_DIRECTORATE_RECON, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "pbMessage(_INTL(\"Agent Vespera: Tide-Vault's north landing belongs to Envoy Kellen's salvage detail. Nobody steps onto the Bastion shoal until they\
+        \ break my reef cordon!\"))\nsetBattleRule(\"field\", :UNDERWATER)\nif TrainerBattle.start(:DIRECTORATE_RECON, \"Vespera\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Agent Vespera: Cordon breached... Recording Champion telemetry and withdrawing from the pier.\"))\nend"}
+  - cond: {switch: 160, self: A}
+    graphic: {sprite: trainer_DIRECTORATE_RECON, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {text: 'Agent Vespera: Kellen doesn''t forgive loose ends. Watch the central reef if you''re heading back south.'}
+  story: glass_horizon_road_trainers
 raw: data/raw/972.npy
