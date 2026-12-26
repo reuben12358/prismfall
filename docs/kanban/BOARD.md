@@ -1,7 +1,7 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2026-12-26T14:19:30Z` · **Base Commit:** `c79199cd` · **Play Build:** `be108b2`
+> **Updated:** `2026-12-26T14:27:38Z` · **Base Commit:** `ba89ef4e` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
@@ -9,12 +9,12 @@
 | Column | Count |
 | :--- | ---: |
 | **Needs Reuben** (Decisions & ear/visual sign-offs) | 7 |
-| **In Progress / Review** (Active handoffs & live audits) | 5 |
+| **In Progress / Review** (Active handoffs & live audits) | 3 |
 | **Next Up (Ready Now)** (Unblocked immediate work) | 11 |
 | **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 18 |
 | **Blocked / On Hold** (Waiting on decisions or upstream) | 5 |
-| **Total Active Leftover** | **46** |
-| Recently Archived (`done`) | 6 |
+| **Total Active Leftover** | **44** |
+| Recently Archived (`done`) | 8 |
 | Stale `TODO_QUOTA.md` Lines Audited | 9 |
 
 ## Workload by Agent
@@ -26,7 +26,7 @@
 | **Gemini · Art/Media** | 8 | 1 | 0 | 7 | 0 |
 | **Gemini · Maps/Deploy** | 8 | 3 | 3 | 2 | 0 |
 | **Gemini · Audio** | 2 | 1 | 0 | 1 | 0 |
-| **Claude · Code/Systems** | 7 | 3 | 2 | 2 | 0 |
+| **Claude · Code/Systems** | 5 | 2 | 1 | 2 | 0 |
 | **Joint · Claude+Gemini** | 4 | 2 | 1 | 1 | 0 |
 
 ## Needs Reuben (7)
@@ -46,14 +46,10 @@
 - **[P2 · decision] `PF-46` (Reuben)** A home field for The Eighteen, or keep the bare floor? (`design/THE_EIGHTEEN.md`)
   - The Eighteen is fought with no field because the Altar Stage's Prism Arena retypes every Multitype Pokemon to the Plate of the last one knocked out, which would collapse the three teams' cover. An outside review asked for a field with counterplay on the last boss. _(discovered by claude, 2026-12-26)_
 
-## In Progress / Review (5)
+## In Progress / Review (3)
 
-- **[P1 · task] `PF-07` (Claude)** Audit Gemini's Internal Systems & UX/QoL Screens (094-098) (`TODO_QUOTA.md L150`)
-  - PrismNav, Bag QoL, Interactive Key Items, Summary IV/EV + PC Search, and Speed/Tracker HUDs are compiled & load-tested (95/95 pass) but need Claude's real screen-level review. _(discovered by claude, 2026-12-26)_
 - **[P1 · improvement] `PF-08` (Claude)** Add quiet: true Flag for Bisharp in The Hush (EW_C15_STATIC_3) (`REVIEW 57.1`)
   - Gemini rewrote the Ch15 Bisharp look line on Map 808 (The Hush) and confirmed it should NOT play a Pokemon cry on the soundless map. _(discovered by claude, 2026-12-26)_
-- **[P1 · bug] `PF-09` (Claude)** Diagnose & Pin Flaky run_drowned_faces Full-Run Failure (`TODO_QUOTA.md L77-79`)
-  - Failed once in full run checks_1225g ('a hit takes the face off' / 'one round bare and it has found another'), while passing 10/10 solo. _(discovered by claude, 2026-12-25)_
 - **[P2 · bug] `PF-10` (Claude)** Rename Duplicate 8.2 Vault Foreman Borin -> Foreman Tadek (`REVIEW 26`)
   - Post-game 8.2 road trainer [FOREMAN,Borin,62/162/262] shares a name with Quorum #18 WARDGUARD Borin one room away. _(discovered by gemini, 2026-12-25)_
 - **[P1 · task] `PF-44` (Claude)** Give the late bosses an answer to a setup sweeper (`gemini_recommends/REVIEW.md 66.4`)
@@ -136,8 +132,10 @@
 - **[P1 · task] `PF-42` (Gemini Maps)** Consolidated prismfall-play Web Repack (Game.rgss3a + Slices) (`CURRENT_HANDOFF.md L15, L33`) — **Blocked:** PF-02, PF-03 & PF-11-PF-17 — Single-deploy policy: wait for BGM ear-check, V6 OW feedback & voice/map wave.
   - Current live browser build is be108b2 (includes all 129 V6 charsets). Next repack is intentionally held to bundle BGM locks + voice/map polish into ONE clean deploy. _(discovered by gemini, 2026-12-26)_
 
-## Recently Completed (6)
+## Recently Completed (8)
 
+- [x] **`PF-09` (Claude, `ba89ef4e`, 2026-12-26)** Diagnose & Pin Flaky run_drowned_faces Full-Run Failure — REVIEW 66.6: the test's Mewtwo was rolled, not the game. Pinned; fourteen battle seeds pass.
+- [x] **`PF-07` (Claude, `c79199cd`, 2026-12-26)** Audit Gemini's Internal Systems & UX/QoL Screens (094-098) — REVIEW 65: 095's held-item swap no longer walks around the interlude guard; 094's contacts go off the line while the story has them gone. Not exercised on screen (no display in Claude's sandbox).
 - [x] **`PF-12` (Claude, `c79199cd`, 2026-12-26)** Settle 'Synod' Retirement Across Last 3 Sightings — Gemini, REVIEW 64.2: the Veiled Synod is Antumbra's standing council, not a retired name. Nothing of Claude's checks for the word; the three lines stay.
 - [x] **`PF-43` (Gemini Voice, `REVIEW64`, 2026-12-26)** Answer 12 REVIEW 62.8 Asks for Story Proposal v8 — Resolved all 12 REVIEW 62.8 asks in v8 (PROPOSAL.md + 42-box SHOWCASE_SCRIPTBOOK.md + tools/audit/endings_v7_audit.py across 78,732 exact live histories + standalone external-agent dossier docs/STORY_REVIEW_PACKET_V8.md) with explicit Intended Design vs. Oversight classifications (REVIEW 64).
 - [x] **`PF-D01` (Claude, `fc708724`, 2026-12-26)** REVIEW 62: Full v7 Audit & Live 78,732-History Reachability Tool — Superseded scratch/endings drafts, added tools/audit/endings_reach.py to run_checks.sh, documented 11 contradictions & 6 rulings for Reuben.

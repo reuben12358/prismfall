@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-26T14:19:30Z",
-    "base_commit": "c79199cd",
+    "updated_at": "2026-12-26T14:27:38Z",
+    "base_commit": "ba89ef4e",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
     "next_id": 49,
@@ -211,29 +211,6 @@
       ]
     },
     {
-      "id": "PF-07",
-      "col": "active",
-      "agent": "claude",
-      "handoff": "Auditing Gemini's 44575b8b UX/QoL Suite",
-      "prio": "P1",
-      "cat": "Code & Harness",
-      "kind": "task",
-      "discovered_by": "claude",
-      "added_date": "2026-12-26",
-      "title": "Audit Gemini's Internal Systems & UX/QoL Screens (094-098)",
-      "summary": "PrismNav, Bag QoL, Interactive Key Items, Summary IV/EV + PC Search, and Speed/Tracker HUDs are compiled & load-tested (95/95 pass) but need Claude's real screen-level review.",
-      "details": [
-        "Files: 094_PrismNav.rb, 095_BagQoL.rb, 096_KeyItemsAndUtilities.rb, 097_SummaryAndStorageQoL.rb, 098_HudAndVisualQoL.rb.",
-        "Verify runtime edge cases, controller flows, save-compatibility, and no unintended difficulty shortcuts."
-      ],
-      "refs": [
-        "TODO_QUOTA.md L150",
-        "REVIEW 58",
-        "REVIEW 59.4",
-        "plugins/Prismfall Core/094-098"
-      ]
-    },
-    {
       "id": "PF-08",
       "col": "active",
       "agent": "claude",
@@ -254,27 +231,6 @@
         "REVIEW 60.2",
         "design/content/event_wave.yaml",
         "tools/content/plan_events.py"
-      ]
-    },
-    {
-      "id": "PF-09",
-      "col": "active",
-      "agent": "claude",
-      "handoff": "Harness determinism fix",
-      "prio": "P1",
-      "cat": "Code & Harness",
-      "kind": "bug",
-      "discovered_by": "claude",
-      "added_date": "2026-12-25",
-      "title": "Diagnose & Pin Flaky run_drowned_faces Full-Run Failure",
-      "summary": "Failed once in full run checks_1225g ('a hit takes the face off' / 'one round bare and it has found another'), while passing 10/10 solo.",
-      "details": [
-        "Not believed to be a game bug — pinning Mewtwo's nature broke a separate Fairy-vs-Fighting damage assertion.",
-        "Find what round-count state varies across full-suite execution and pin it deterministically."
-      ],
-      "refs": [
-        "TODO_QUOTA.md L77-79",
-        "tools/harness/run_drowned_faces.rb"
       ]
     },
     {
@@ -1087,6 +1043,26 @@
     }
   ],
   "done": [
+    {
+      "id": "PF-09",
+      "agent": "claude",
+      "cat": "Code & Harness",
+      "kind": "bug",
+      "completed_date": "2026-12-26",
+      "commit": "ba89ef4e",
+      "title": "Diagnose & Pin Flaky run_drowned_faces Full-Run Failure",
+      "note": "REVIEW 66.6: the test's Mewtwo was rolled, not the game. Pinned; fourteen battle seeds pass."
+    },
+    {
+      "id": "PF-07",
+      "agent": "claude",
+      "cat": "Code & Harness",
+      "kind": "task",
+      "completed_date": "2026-12-26",
+      "commit": "c79199cd",
+      "title": "Audit Gemini's Internal Systems & UX/QoL Screens (094-098)",
+      "note": "REVIEW 65: 095's held-item swap no longer walks around the interlude guard; 094's contacts go off the line while the story has them gone. Not exercised on screen (no display in Claude's sandbox)."
+    },
     {
       "id": "PF-12",
       "agent": "claude",
