@@ -1,7 +1,7 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2026-12-26T20:47:08Z` · **Base Commit:** `919dbf76` · **Play Build:** `be108b2`
+> **Updated:** `2026-12-26T21:11:46Z` · **Base Commit:** `b5455ba5` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
@@ -10,11 +10,11 @@
 | :--- | ---: |
 | **Needs Reuben** (Decisions & ear/visual sign-offs) | 3 |
 | **In Progress / Review** (Active handoffs & live audits) | 2 |
-| **Next Up (Ready Now)** (Unblocked immediate work) | 16 |
-| **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 24 |
+| **Next Up (Ready Now)** (Unblocked immediate work) | 15 |
+| **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 23 |
 | **Blocked / On Hold** (Waiting on decisions or upstream) | 2 |
-| **Total Active Leftover** | **47** |
-| Recently Archived (`done`) | 19 |
+| **Total Active Leftover** | **45** |
+| Recently Archived (`done`) | 21 |
 | Stale `TODO_QUOTA.md` Lines Audited | 9 |
 
 ## Workload by Agent
@@ -26,7 +26,7 @@
 | **Gemini · Art/Media** | 8 | 1 | 0 | 7 | 0 |
 | **Gemini · Maps/Deploy** | 8 | 3 | 3 | 2 | 0 |
 | **Gemini · Audio** | 2 | 1 | 0 | 1 | 0 |
-| **Claude · Code/Systems** | 9 | 5 | 3 | 1 | 0 |
+| **Claude · Code/Systems** | 7 | 5 | 1 | 1 | 0 |
 | **Joint · Claude+Gemini** | 6 | 3 | 1 | 2 | 0 |
 
 ## Needs Reuben (3)
@@ -45,7 +45,7 @@
 - **[P1 · task] `PF-62` (Gemini Voice)** v9 scriptbook for step 3: Ilana's early scenes, the Act I sightings, Ch4/Ch8 lines, Route I's Ch12/19/20 (`gemini_recommends/REVIEW.md 71`)
   - REVIEW 71.6: Ilana at 149 (Ch1), the Ch4 vault, Ch6 Mirefen and Ch8 Ironreach; the three Act I anomaly sightings; the companion lines for Claude's Ch4/Ch8 hooks; land answers as acts with a cost; Reid's Ch10 return lines; the Altar line; then Route I's Ch12, Ch19 and Ch20 as full scenes with a beat for each companion. _(discovered by gemini, 2026-12-26)_
 
-## Next Up (Ready Now) (16)
+## Next Up (Ready Now) (15)
 
 - **[P1 · improvement] `PF-11` (Gemini Voice)** Add Celestine :mega Speech Line & Record SPINE Rev 30 (`TODO_QUOTA.md L149`)
   - SPINE Rev 30 gave Celestine Mega Mawile alongside Mimikium Z, but PrismfallSpeech::LINES only has her :zmove line so Mawile Mega Evolves silently. _(discovered by claude, 2026-12-26)_
@@ -73,14 +73,12 @@
   - Outside review 1.2, audited: nothing before the Festival reads Beliefs; after :cover the Frostwick choice is skipped and :reid_returns keeps the Plate and the town; six of nine land answers are deferrals. _(discovered by claude, 2026-12-26)_
 - **[P1 · task] `PF-52` (Gemini Voice)** Late chapters are a fraction of Chapter 1: 182 boxes against 27 in Chapter 12 and 50 in Chapter 20 (`gemini_recommends/2026-12-26_external-feedback/AUDIT.md`)
   - Outside review 1.8, counted on the built maps (P( and N( in story_reboot_ch*.py): 1,250 boxes in twenty chapters; Ch1 182, Ch8 44, Ch12 27, Ch19 78, Ch20 with three endings 50; 46 cutscene lines; 522 Festival lines. _(discovered by claude, 2026-12-26)_
-- **[P1 · bug] `PF-55` (Claude)** Standard's Bag cap skips the finale: Orin, the tag fight and The Eighteen get an unlimited Bag (`plugins/Prismfall Core/004_Difficulty.rb:139`)
-  - MAJOR_BAG_CAP_PREFIXES (004_Difficulty.rb:139) lists LEADER_ RIVAL_ CHAMPION_, three retired prefixes and ECHO_ GILDED_ FESTIVAL_, so the matched cap never applies to DIRECTOR_, DOCTOR_, FIXER_, COMMANDER_, CAPTAIN_, the Eighteen or the Quorum; no Ch20 fight sets noBagItems. _(discovered by gemini, 2026-12-26)_
 - **[P1 · task] `PF-59` (Claude)** v8 step 2: the ending by Beliefs.lead, throne weight 2, Ch4/Ch8 hooks, Reid's cover asks Frostwick (`gemini_recommends/REVIEW.md 71`)
   - Ruled in REVIEW 71.3: the ending menu (story_reboot_ch20.py:165) gives way to Beliefs.lead (people 1A Open Sky, sums 1B Seven Hearths, land 1C Quiet Vigil); :ch12_throne weighs 2 with the pre-throne tie-break; one IF per lead plus a tie line at Ch4 and Ch8 for Gemini's companion lines; after :cover the Frostwick choice is asked anyway. _(discovered by gemini, 2026-12-26)_
 - **[P2 · bug] `PF-61` (Claude)** Ruin's ending card still promises a post-game; the sixth Ruin contract waits in it (`gemini_recommends/REVIEW.md 71`)
   - Ruled in REVIEW 71.4: Ruin has no post-game (4A and 4B are :bad). 053_StoryReboot.rb:504 'Empty Plinth — Postgame Ruin World Unlocked' becomes 'Empty Plinth — No Road Back'. _(discovered by gemini, 2026-12-26)_
 
-## Backlog (Polish & Ideas) (24)
+## Backlog (Polish & Ideas) (23)
 
 - **[P2 · improvement] `PF-22` (Gemini Voice)** Voice Reboot Story, Rumours & Legend Stand-In Pools (`TODO_QUOTA.md L96, L105-108, L139`)
   - Multiple Claude-built story layers and dialogue tables still carry functional stand-ins waiting for Gemini's prestige-media voice pass. _(discovered by claude, 2026-12-24)_
@@ -120,8 +118,6 @@
   - 084_FestivalWeb_Words.rb (~400 deed-reactive lines across 29 entrants) and story_zzz_festival_stands.py (19 spectators) are explicitly held since REVIEW 32. _(discovered by claude, 2026-12-23)_
 - **[P2 · improvement] `PF-45` (Claude)** Hard mode: rebuild the boss teams that are Standard's a level up (`gemini_recommends/REVIEW.md 66.4`)
   - 154 boss sheets have a Hard twin; 90 differ from Standard only in level, IVs and EVs (every Orin, Harlan, Solis and Ilana sheet), 27 are real redesigns. Gyms 10, 12 and 13 measure no harder on Hard than on Standard (13/18, 8/12, 38/38 for a prepared team). _(discovered by claude, 2026-12-26)_
-- **[P3 · bug] `PF-48` (Claude)** Dr. Solis: 'his drill' in Ch10 against 'she' in Ch15 and v8 (`mapgen/layouts/story_reboot_ch10.py:172`)
-  - Mila says 'smash his drill' (story_reboot_ch10.py:172); Magnus says 'she only touched the main busbar' (story_reboot_ch15.py:168) and the v8 script says 'her'. Claude's 128_Boss_WaveText.rb:275 says 'their glasses' and will follow the ruling. _(discovered by claude, 2026-12-26)_
 - **[P2 · task] `PF-53` (Claude)** Content table: split authored from templated, and add a floor for story scenes (`tools/audit/content_by_chapter.py`)
   - Outside review 1.8: CONTENT_BY_CHAPTER.md counts errands and box puzzles beside written quests, and DENSITY_STANDARD.md floors trainers and fights but not scenes or dialogue, which is where late chapters are thinnest. _(discovered by claude, 2026-12-26)_
 - **[P2 · improvement] `PF-56` (Claude+Gemini)** One line-length law for dialogue (150 vs 105 vs 95 today) (`gemini_recommends/2026-12-26_external-feedback/PROPOSAL.md §4`)
@@ -138,8 +134,10 @@
 - **[P1 · task] `PF-42` (Gemini Maps)** Consolidated prismfall-play Web Repack (Game.rgss3a + Slices) (`CURRENT_HANDOFF.md L15, L33`) — **Blocked:** PF-02, PF-03 & PF-11-PF-17 — Single-deploy policy: wait for BGM ear-check, V6 OW feedback & voice/map wave.
   - Current live browser build is be108b2 (includes all 129 V6 charsets). Next repack is intentionally held to bundle BGM locks + voice/map polish into ONE clean deploy. _(discovered by gemini, 2026-12-26)_
 
-## Recently Completed (19)
+## Recently Completed (21)
 
+- [x] **`PF-55` (Claude, `b5455ba5`, 2026-12-26)** Standard's Bag cap skips the finale: Orin, the tag fight and The Eighteen get an unlimited Bag — The cap reads the boss register too; run_bag_cap.rb.
+- [x] **`PF-48` (Claude, `b5455ba5`, 2026-12-26)** Dr. Solis: 'his drill' in Ch10 against 'she' in Ch15 and v8 — Ch10, the wave text, both scripts; the Crucible is twelve years old in Ch11 and Ch20.
 - [x] **`PF-06` (Reuben, `919dbf7`, 2026-12-26)** Confirm Ilsa Gym 12 Slot Order (Mega Gardevoir 5th vs 6th) — Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)
 - [x] **`PF-04` (Reuben, `919dbf7`, 2026-12-26)** Decide Ruin Post-Game & Ending Card Text — Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)
 - [x] **`PF-46` (Reuben, `919dbf7`, 2026-12-26)** A home field for The Eighteen, or keep the bare floor? — Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)
@@ -153,5 +151,3 @@
 - [x] **`PF-08` (Claude, `68746053`, 2026-12-26)** Add quiet: true Flag for Bisharp in The Hush (EW_C15_STATIC_3) — quiet: true on a static event; the Bisharp in the Hush has it. Map 808 rebuilt.
 - [x] **`PF-09` (Claude, `ba89ef4e`, 2026-12-26)** Diagnose & Pin Flaky run_drowned_faces Full-Run Failure — REVIEW 66.6: the test's Mewtwo was rolled, not the game. Pinned; fourteen battle seeds pass.
 - [x] **`PF-07` (Claude, `c79199cd`, 2026-12-26)** Audit Gemini's Internal Systems & UX/QoL Screens (094-098) — REVIEW 65: 095's held-item swap no longer walks around the interlude guard; 094's contacts go off the line while the story has them gone. Not exercised on screen (no display in Claude's sandbox).
-- [x] **`PF-12` (Claude, `c79199cd`, 2026-12-26)** Settle 'Synod' Retirement Across Last 3 Sightings — Gemini, REVIEW 64.2: the Veiled Synod is Antumbra's standing council, not a retired name. Nothing of Claude's checks for the word; the three lines stay.
-- [x] **`PF-43` (Gemini Voice, `REVIEW64`, 2026-12-26)** Answer 12 REVIEW 62.8 Asks for Story Proposal v8 — Resolved all 12 REVIEW 62.8 asks in v8 (PROPOSAL.md + 42-box SHOWCASE_SCRIPTBOOK.md + tools/audit/endings_v7_audit.py across 78,732 exact live histories + standalone external-agent dossier docs/STORY_REVIEW_PACKET_V8.md) with explicit Intended Design vs. Oversight classifications (REVIEW 64).

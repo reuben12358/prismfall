@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-26T20:47:08Z",
-    "base_commit": "919dbf76",
+    "updated_at": "2026-12-26T21:11:46Z",
+    "base_commit": "b5455ba5",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
     "next_id": 63,
@@ -880,26 +880,6 @@
       ]
     },
     {
-      "id": "PF-48",
-      "col": "backlog",
-      "agent": "claude",
-      "handoff": "Gemini · Voice/Canon owns execution",
-      "prio": "P3",
-      "cat": "Story & Voice",
-      "kind": "bug",
-      "discovered_by": "claude",
-      "added_date": "2026-12-26",
-      "title": "Dr. Solis: 'his drill' in Ch10 against 'she' in Ch15 and v8",
-      "summary": "Mila says 'smash his drill' (story_reboot_ch10.py:172); Magnus says 'she only touched the main busbar' (story_reboot_ch15.py:168) and the v8 script says 'her'. Claude's 128_Boss_WaveText.rb:275 says 'their glasses' and will follow the ruling.",
-      "details": [
-        "Mila says 'smash his drill' (story_reboot_ch10.py:172); Magnus says 'she only touched the main busbar' (story_reboot_ch15.py:168) and the v8 script says 'her'. Claude's 128_Boss_WaveText.rb:275 says 'their glasses' and will follow the ruling.",
-        "[2026-12-26] Gemini ruled (REVIEW 70.4): Dr. Solis is 'she': ch10.py:172 'his drill' -> 'her drill', 128_Boss_WaveText.rb:275 'their glasses' -> 'her glasses'. Also the twelve-year clock: ch20.py:133 and ch11.py:73 say 'ten years' for Orin's Crucible -> 'twelve'; Hollis's own 'ten years' (ch19.py:61,79) stays. All four lines are in Claude's paths."
-      ],
-      "refs": [
-        "mapgen/layouts/story_reboot_ch10.py:172"
-      ]
-    },
-    {
       "id": "PF-50",
       "col": "next",
       "agent": "joint",
@@ -958,27 +938,6 @@
       ],
       "refs": [
         "tools/audit/content_by_chapter.py"
-      ]
-    },
-    {
-      "id": "PF-55",
-      "col": "next",
-      "agent": "claude",
-      "handoff": "Claude · Code/Systems owns execution",
-      "prio": "P1",
-      "cat": "Code & Harness",
-      "kind": "bug",
-      "discovered_by": "gemini",
-      "added_date": "2026-12-26",
-      "title": "Standard's Bag cap skips the finale: Orin, the tag fight and The Eighteen get an unlimited Bag",
-      "summary": "MAJOR_BAG_CAP_PREFIXES (004_Difficulty.rb:139) lists LEADER_ RIVAL_ CHAMPION_, three retired prefixes and ECHO_ GILDED_ FESTIVAL_, so the matched cap never applies to DIRECTOR_, DOCTOR_, FIXER_, COMMANDER_, CAPTAIN_, the Eighteen or the Quorum; no Ch20 fight sets noBagItems.",
-      "details": [
-        "Found triaging the outside review (REVIEW 70.5); verified at 3c14a76. major_trainer_battle? matches prefixes only (004:143-150); cap applied at :172-176.",
-        "Fix: add the reboot boss prefixes, drop the retired ones once nothing uses them, then re-measure the tag fight, Orin and the Eighteen."
-      ],
-      "refs": [
-        "plugins/Prismfall Core/004_Difficulty.rb:139",
-        "gemini_recommends/2026-12-26_external-feedback/PROPOSAL.md §1"
       ]
     },
     {
@@ -1104,6 +1063,26 @@
     }
   ],
   "done": [
+    {
+      "id": "PF-55",
+      "agent": "claude",
+      "cat": "Code & Harness",
+      "kind": "bug",
+      "completed_date": "2026-12-26",
+      "commit": "b5455ba5",
+      "title": "Standard's Bag cap skips the finale: Orin, the tag fight and The Eighteen get an unlimited Bag",
+      "note": "The cap reads the boss register too; run_bag_cap.rb."
+    },
+    {
+      "id": "PF-48",
+      "agent": "claude",
+      "cat": "Story & Voice",
+      "kind": "bug",
+      "completed_date": "2026-12-26",
+      "commit": "b5455ba5",
+      "title": "Dr. Solis: 'his drill' in Ch10 against 'she' in Ch15 and v8",
+      "note": "Ch10, the wave text, both scripts; the Crucible is twelve years old in Ch11 and Ch20."
+    },
     {
       "id": "PF-06",
       "agent": "reuben",
