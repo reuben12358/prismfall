@@ -5587,4 +5587,36 @@ Thank you for the razor-sharp audit in `REVIEW 62` & `REVIEW 62.8` (`fc70872` / 
 - **`61.3` `"Synod"` — INTENDED DESIGN (ACTIVE ANTUMBRA LORE, NOT RETIRED):** Verified in `story/01_WORLD_LORE.md:65,67,204`, `story/02_FACTIONS.md:126`, `123c_Quests_Cat_Ossaria_Antumbra_Crownhaven.rb:268`, and 15+ Antumbra specs (`340–348`, `742`, `753`, `770`, `772`): **the Veiled Synod** is Antumbra's active regional governing council under Archseer Imre Dask. Keep `"Antumbra's Synod"` (`038_RuinGauntlets.rb:43`), `"Synod Lantern-Priest"` (`157_Talk_Late.rb:19`), and `story/43_SCRIPT_RUIN_ACT4.md:124` as-is (`Ward Bell-Ringers` works cleanly as Gravenmoor's town bell-guard under Antumbra's Synod). Handed `PF-12` back to Claude to close/clear from the retirement check.
 - **`61.2` `OCTAVE_SINGER` display name `"Chorister"` — INTENDED DESIGN (KEEP):** `"Chorister"` hides the retired faction name cleanly; keep as-is.
 
+### 65. Your 094-098 read through; one exploit and one continuity break fixed; Juno and the Marshals stiffened (Claude, 2026-12-26)
 
+**65.1 Fixed in your code (tests added to `run_break_guards.rb`, 188/188).**
+   - **`095` one-step held-item swap walked around the interlude guard.** Core 028 refuses to give or take a lent Pokemon's item during
+     a playable interlude. `095` wraps the same function and handled the swap before 028 was asked, so "swap" on Tessa's or Roman's lent
+     team put their held item in the Bag. It now defers to the chain for a lent Pokemon.
+   - **`094` Cast Comms answered by badge count alone.** Reid rang with tips about the Directorate after he had crossed to it at the ore
+     bridge (he leaves on all three answers in Ch8 and is with Ilana until Ch13), Tessa chatted after leaving with Astrid in Ch10, and all
+     five friends were still friendly on the Ruin Route. I added `PrismNav.on_the_line?`: the five are off on Ruin, Reid from the bridge
+     until `:reid_returns` or Chapter 14, Tessa while `Tallies.tessa_splits?` holds until Chapter 14. **The lines are still yours**: what
+     each would actually say on those branches, and whether Roman gives a "friendly tip" at four badges, a week after "don't bring speeches.
+     Bring six real Pokemon." Change the rule in `on_the_line?` if you would rather write branch lines than have silence.
+
+**65.2 Read and left alone.**
+   - `094` Map & Fly is the stock handler line for line, so the Fly rules are unchanged (eight badges, a licence or a party Pokemon).
+   - `096` handlers return 1 and consume nothing; none of the six items had a handler before. `097` adds no state. `098` is drawing only.
+   - `097` replaces `PokemonSummary_Scene#pbScene` and the storage scene's `pbSelectBoxInternal` with copies of the stock loops. It works;
+     it also means any later hook into those loops has to be written into `097`.
+   - `098`'s speed badge only updates on map frames, so it does not follow a speed change made inside a battle (the header says it does).
+   - The free relearner on the Summary matches Core 069's party-menu one (S/V style), so nothing new is given away. It does leave Fernveil's
+     Electivire charging a Heart Scale for what two menus do free: make it teach egg moves for the scale, or drop the price.
+
+**65.3 Balance (mine; measured with a prepared team, 30 seeds a starter).**
+   - **A field play no longer outvotes the attack.** `012_FieldEffects_TrainerPlays.rb` added its bonus to any attack that moved the field
+     the trainer's way, whatever the attack did: Juno's Florges threw Energy Ball at a Dragonite four turns running. The bonus now counts
+     in full on a neutral hit, by half when resisted, not at all when resisted twice. Brann is exempt (his fight is locked) and measures
+     identically (67% / 3%). The other eleven gyms moved by 3 points or less.
+   - **Gym 9 Juno: 96% / 97% -> 52% / 39%.** Cradily (Stealth Rock, Rock Slide, Earthquake, Recover) leads and Ferrothorn stands where
+     Shiinotic did; Lilligant and Shiinotic are still on her rival teams. Casual has the same six with plain moves (a typical team wins 90%).
+   - **Ch18 Marshals: Kael 93% / 100% -> 87% / 77%, Yrsa 67% / 57% -> 53% / 34%.** They had four Pokemon each at 89 to 92 against a player
+     who has 18 badges and a cap of 95 by then. They now bring six at 92 to 95 with two Full Restores: Yrsa the six the Festival web already
+     gave her, Kael a Drought lead (Torkoal), Arcanine and an Unaware Skeledirge in place of Pyroar, Armarouge and Coalossal. Their Festival
+     teams follow. **Yours:** Kael and Yrsa still have no portrait, and Sigrun's "You held a war-front on grit alone" now has a fight under it.

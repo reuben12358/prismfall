@@ -366,9 +366,43 @@ module Prismfall
 
     module_function
 
+    # Who would not pick up (Claude, 2026-12-26; every line is still Gemini's). The contacts answered by badge count
+    # alone, so Reid rang with tips about the Directorate after he had crossed to it, and all five friends were still
+    # chatting on the Ruin Route after the throne. A contact is off the line while the built story has them gone:
+    #   the five friends   on the Ruin Route (:ch12_ruin_ponr = :ruin): they are the ones hunting you
+    #   Reid               from the ore bridge (Ch8: he leaves on all three answers) until he rides into Frostwick
+    #                      (:ch10_mila_split = :reid_returns) or walks out on Ilana under Cragholm (Ch13)
+    #   Tessa              from the Ch10 standoff, if she left with Astrid (Tallies.tessa_splits?), until Chapter 14
+    FRIENDS = [:juno, :reid, :tessa, :mila, :roman].freeze
+
+    def story_chapter
+      return ($game_variables ? $game_variables[102].to_i : 0)
+    end
+
+    def story_choice(key)
+      return nil if !defined?(Prismfall::Choices)
+      return (Prismfall::Choices.get(key) rescue nil)
+    end
+
+    def on_the_line?(contact)
+      id = contact[:id]
+      return true if !FRIENDS.include?(id) || !defined?(Prismfall::Tallies)
+      return false if Prismfall::Tallies.ruin?
+      case id
+      when :reid
+        return false if !story_choice(:ch8_reids_bridge).nil? && story_choice(:ch10_mila_split) != :reid_returns &&
+                        story_chapter < 14
+      when :tessa
+        return false if !story_choice(:ch10_standoff).nil? && Prismfall::Tallies.tessa_splits? && story_chapter < 14
+      end
+      return true
+    rescue StandardError
+      return true
+    end
+
     def available_contacts(badges = nil)
       b = badges.nil? ? (($player && $player.respond_to?(:badge_count)) ? $player.badge_count.to_i : 0) : badges.to_i
-      return CONTACTS.select { |c| b >= c[:min_b] }
+      return CONTACTS.select { |c| b >= c[:min_b] && on_the_line?(c) }
     end
 
     def contact_message(contact, badges = nil, map_name = nil)

@@ -649,6 +649,9 @@ if defined?(pbGiveItemToPokemon) && !defined?(__pf_bagqol_pbGiveItemToPokemon)
   def pbGiveItemToPokemon(item, pkmn, scene, pkmnid = 0)
     new_data = GameData::Item.get(item)
     return __pf_bagqol_pbGiveItemToPokemon(item, pkmn, scene, pkmnid) if !pkmn || pkmn.egg? || pkmn.mail || !pkmn.hasItem? || new_data.is_mail?
+    # A Pokemon lent for an interlude keeps what it holds (Core 028 refuses, further down this chain). Until 2026-12-26
+    # the swap below ran before that refusal was ever asked, so the lent Pokemon's item went into the Bag (Claude).
+    return __pf_bagqol_pbGiveItemToPokemon(item, pkmn, scene, pkmnid) if defined?(Prismfall::Interlude) && Prismfall::Interlude.loadout?(pkmn)
     olditemname = pkmn.item.portion_name
     newitemname = new_data.portion_name
     article = olditemname.starts_with_vowel? ? "an" : "a"

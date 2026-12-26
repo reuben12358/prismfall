@@ -146,6 +146,12 @@ $bag.add(:LEFTOVERS, 1)                                # Rowan finds Leftovers o
 gave = bare ? pbGiveItemToPokemon(:LEFTOVERS, bare, sc, 0) : false
 check("giving an item to a lent Pokemon is refused: the Leftovers stay in the Bag",
       bare && !gave && !bare.hasItem? && $bag.quantity(:LEFTOVERS) == 1, [bare&.species, gave, $bag.quantity(:LEFTOVERS)].inspect)
+# 2026-12-26: Core 095's one-step swap answered before Core 028 was asked, so the scene said yes and the lent Trevenant's
+# Sitrus Berry went into the Bag for the Leftovers.
+swapped = pbGiveItemToPokemon(:LEFTOVERS, tre, sc, 0)
+check("...and so is swapping what a lent Pokemon holds for something of yours (the one-step swap asks Core 028 first)",
+      !swapped && tre.item_id == :SITRUSBERRY && $bag.quantity(:LEFTOVERS) == 1 && $bag.quantity(:SITRUSBERRY) == 0,
+      [swapped, tre.item_id, $bag.quantity(:LEFTOVERS), $bag.quantity(:SITRUSBERRY)].inspect)
 $bag.add(:RARECANDY, 2)                                # an item ball picked up during the scene
 $player.pokedex.register(:GENGAR)                      # a wild Gengar Rowan saw
 $player.pokedex.register(:TREVENANT); $player.pokedex.set_owned(:TREVENANT)
@@ -1879,6 +1885,46 @@ begin
         a && b && c && d, [a, b, c, d].inspect)
 ensure
   $PokemonGlobal.pf_quests = keep_notes if keep_notes; $game_map.instance_variable_set(:@map_id, keep_map); $game_self_switches[[548, 0, "OUTRO"]] = keep_sw
+end
+
+# 2026-12-26: PrismNav's contacts (Core 094) answered by badge count alone. A contact is off the line while the built
+# story has them gone: Reid from the ore bridge until he is back, Tessa while she is away with Astrid, all five on Ruin.
+if defined?(Prismfall::PrismNav)
+  keep = Prismfall::Narrative.store[:choices].dup
+  keep_ch = $game_variables[102]
+  begin
+    nav = Prismfall::PrismNav
+    ids = proc { nav.available_contacts(18).map { |c| c[:id] } }
+    Prismfall::Narrative.store[:choices].clear
+    $game_variables[102] = 5
+    all = ids.call
+    check("PrismNav: with nothing decided all seven contacts answer", all.length == 7 && all.include?(:reid) && all.include?(:tessa), all.inspect)
+    pf_choose(:ch8_reids_bridge, :let_cross); $game_variables[102] = 9
+    a = ids.call
+    $game_variables[102] = 10; pf_choose(:ch10_mila_split, :reid_returns)
+    b = ids.call
+    Prismfall::Choices.clear(:ch10_mila_split); pf_choose(:ch10_mila_split, :stop_solis); $game_variables[102] = 13
+    c = ids.call
+    $game_variables[102] = 14
+    d = ids.call
+    check("PrismNav: Reid is off the line from the ore bridge until he rides into Frostwick or Chapter 14",
+          !a.include?(:reid) && b.include?(:reid) && !c.include?(:reid) && d.include?(:reid), [a, b, c, d].inspect)
+    Prismfall::Narrative.store[:choices].clear
+    pf_choose(:ch8_reids_bridge, :cover); pf_choose(:ch10_standoff, :astrid); $game_variables[102] = 11
+    e = ids.call
+    $game_variables[102] = 14
+    f = ids.call
+    Prismfall::Narrative.store[:choices].clear
+    pf_choose(:ch8_reids_bridge, :turn_in); pf_choose(:ch10_standoff, :astrid); $game_variables[102] = 14
+    g = ids.call
+    check("PrismNav: Tessa is off the line while she is away with Astrid, and never left if you didn't give her cause",
+          !e.include?(:tessa) && f.include?(:tessa) && g.include?(:tessa), [e, f, g].inspect)
+    pf_choose(:ch12_ruin_ponr, :ruin); $game_variables[102] = 15
+    r = ids.call
+    check("PrismNav: on the Ruin Route only Larch and the Guild's dispatch still answer", r.sort == [:dispatch, :larch], r.inspect)
+  ensure
+    Prismfall::Narrative.store[:choices].replace(keep); $game_variables[102] = keep_ch
+  end
 end
 
 passed = RESULTS.count { |r| r[1] }

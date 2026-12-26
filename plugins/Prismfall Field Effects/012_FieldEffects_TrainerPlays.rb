@@ -83,7 +83,8 @@ module FieldEffects
                              :CLEARSMOG => [35, :opp_boosted], :HAZE => [35, :opp_boosted],
                              :FAKEOUT => [25, :first_turns] },
       :LEADER_JUNO      => { :GRASSYTERRAIN => [30, :first_turns, true], :ENCORE => [28, :opp_boosted, true],
-                             :SPORE => [25, :first_turns, true], :TAILWIND => [22, :no_tailwind, true] },
+                             :SPORE => [25, :first_turns, true], :TAILWIND => [22, :no_tailwind, true],
+                             :STEALTHROCK => [30, :first_turns, true] },   # Gym 9's lead, Cradily (2026-12-26)
       :RIVAL_JUNO       => { :GRASSYTERRAIN => [28, :first_turns, true], :ENCORE => [28, :opp_boosted, true],
                              :SPORE => [25, :first_turns, true], :TAILWIND => [22, :no_tailwind, true] },
       :LEADER_ANJA      => { :AURORAVEIL => [40, :no_screens, true], :ENCORE => [28, :opp_boosted, true] },
@@ -155,6 +156,23 @@ module FieldEffects
       return nil
     rescue StandardError
       return nil
+    end
+
+    # Brann's Gym fight is locked (Reuben): his field plays are scored exactly as they were before 2026-12-26.
+    AS_BUILT = [:LEADER_BRANN].freeze
+
+    # Starting a multi-use play is worth most of the value, finishing it all of it.
+    def play_delta(want, count, uses)
+      weight = (uses <= 1) ? 1.0 : 0.6 + 0.4 * (count + 1) / uses.to_f
+      return (want * weight).round
+    end
+
+    # An attack with somebody to aim at (the AI scores it target by target).
+    def aimed_attack?(move, user)
+      return false if !move.damagingMove?
+      return move.move.pbTarget(user.battler).num_targets > 0
+    rescue StandardError
+      return false
     end
 
     # A plain :FIELD key only covers a change INTO that field from another one; a stage change inside the
@@ -236,9 +254,10 @@ Battle::AI::Handlers::GeneralMoveScore.add(:prismfall_trainer_plays,
     count, uses, dest = play
     want = FieldEffects::TrainerPlays.want(tt, dest, FieldEffects.current(battle))
     next score if want == 0
-    # Starting a multi-use play is worth most of the value, finishing it all of it.
-    weight = (uses <= 1) ? 1.0 : 0.6 + 0.4 * (count + 1) / uses.to_f
-    delta = (want * weight).round
+    # An attack that moves the field the way she wants is scored against each target it hits (below): the wish for a
+    # bigger garden must not outvote what the attack does to the Pokemon in front of it.
+    next score if want > 0 && !FieldEffects::TrainerPlays::AS_BUILT.include?(tt) && FieldEffects::TrainerPlays.aimed_attack?(move, user)
+    delta = FieldEffects::TrainerPlays.play_delta(want, count, uses)
     old = score
     if want > 0 && move.statusMove?
       # A status move whose point is the field change: don't let "does nothing else" bury it.
@@ -248,6 +267,35 @@ Battle::AI::Handlers::GeneralMoveScore.add(:prismfall_trainer_plays,
     end
     PBDebug.log_score_change(score - old, "trainer field play (#{dest[0]})")
     next score
+  }
+)
+
+# 2026-12-26: Juno's Florges threw Energy Ball at a Dragonite and at a Volcarona four turns running, each at a quarter
+# damage, with Moonblast and Psychic beside it: two Grass attacks grow the garden a stage, and the +14 for that was
+# added whatever the attack did. Measured, a prepared team beat her 96% of the time on Standard and 97% on Hard.
+# Now an attack's field play counts in full only where the attack lands at least neutrally, by half where it is
+# resisted, and not at all where it is resisted twice or does nothing. Moves to AVOID (a negative want) and status
+# moves are scored as before.
+Battle::AI::Handlers::GeneralMoveAgainstTargetScore.add(:prismfall_trainer_plays_aimed,
+  proc { |score, move, user, target, ai, battle|
+    next score if !FieldEffects.active?(battle) || !ai.trainer.medium_skill?
+    next score if !target || !target.opposes?(user) || !move.damagingMove?
+    tt = FieldEffects::TrainerPlays.trainer_type_of(battle, user.index)
+    next score if !tt || !FieldEffects::TrainerPlays::WANTS[tt] || FieldEffects::TrainerPlays::AS_BUILT.include?(tt)
+    play = FieldEffects::TrainerPlays.play_for(battle, user.battler, move.move, move.rough_type)
+    next score if !play
+    count, uses, dest = play
+    want = FieldEffects::TrainerPlays.want(tt, dest, FieldEffects.current(battle))
+    next score if want <= 0
+    eff = (target.effectiveness_of_type_against_battler(move.rough_type, user, move) rescue Effectiveness::NORMAL_EFFECTIVE_MULTIPLIER)
+    scale = if eff >= Effectiveness::NORMAL_EFFECTIVE_MULTIPLIER then 1.0
+            elsif eff >= Effectiveness::NORMAL_EFFECTIVE_MULTIPLIER / 2.0 then 0.5
+            else 0.0
+            end
+    delta = (FieldEffects::TrainerPlays.play_delta(want, count, uses) * scale).round
+    next score if delta == 0
+    PBDebug.log_score_change(delta, "trainer field play (#{dest[0]}), x#{scale} for how the attack lands")
+    next score + delta
   }
 )
 

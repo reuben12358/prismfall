@@ -21,16 +21,16 @@ SRC = [('LEADER_' + n.upper(), n, 98, l, []) for n, l in WARDENS.items()] + [
     ('BROKER_MAREN', 'Maren', 62, 'Well, the dock pool just paid out on you.', []),
     ('RADICAL_DARO', 'Daro', 62, 'Burned right through. Ha!', []),
     ('LARCH', 'Larch', 62, 'Oh my. Oh, well done, well done.', []),
-    ('ASHKAAR_OFFICER', 'Ember-Marshal Kael', 0, 'Tch. Again.', [
-        ('PYROAR', 'HYPERVOICE,FLAMETHROWER,DARKPULSE,WILLOWISP', 'UNNERVE', 'LIFEORB', 'TIMID'), ('CHARIZARD', 'FLAMETHROWER,AIRSLASH,DRAGONPULSE,FOCUSBLAST', 'BLAZE', 'EXPERTBELT', 'TIMID')]),
-    ('ISENMAR_OFFICER', 'Flood-Marshal Yrsa', 0, 'Shields down. You have it.', [
-        ('LAPRAS', 'FREEZEDRY,SURF,THUNDERBOLT,ICESHARD', 'WATERABSORB', 'LEFTOVERS', 'MODEST'), ('LUDICOLO', 'GIGADRAIN,HYDROPUMP,ICEBEAM,FAKEOUT', 'SWIFTSWIM', 'ASSAULTVEST', 'MODEST')])]
+    # the Marshals: until 2026-12-26 their Glass Dunes sheets had four and the other two were added here. They fight the
+    # Dunes with all six now (pbs/trainers.txt), so there is nothing to add.
+    ('ASHKAAR_OFFICER', 'Ember-Marshal Kael', 0, 'Tch. Again.', []),
+    ('ISENMAR_OFFICER', 'Flood-Marshal Yrsa', 0, 'Shields down. You have it.', [])]
 LEVEL = {0: 95, 100: 96, 200: 90}
 # Casual: untrained stats first (IV 20, EV 0, as on every Casual team of Acts IV-V), then as many levels down as it takes to win
 # about 85% (tools/content/tune_casual.py FW_..., 2026-12-23). Six Pokemon and the same moves for everybody.
 CASUAL = {'Dorian': 85, 'Tamsin': 81, 'Marisol': 83, 'Rook': 89, 'Brann': 88, 'Kaito': 89, 'Anja': 87, 'Odessa': 84, 'Ilsa': 88,
           'Ysolde': 89, 'Magnus': 78, 'Nyx': 87, 'Celestine': 87, 'Sigrun': 78, 'Maren': 85, 'Daro': 84, 'Larch': 82, 'Ember-Marshal Kael': 89}
-SPREAD = {'ADAMANT': '4,252,0,252,0,0', 'JOLLY': '4,252,0,252,0,0', 'MODEST': '4,0,0,252,252,0', 'TIMID': '4,0,0,252,252,0', 'IMPISH': '252,4,252,0,0,0'}
+SPREAD = {'ADAMANT': '4,252,0,252,0,0', 'JOLLY': '4,252,0,252,0,0', 'MODEST': '4,0,0,252,252,0', 'TIMID': '4,0,0,252,252,0', 'IMPISH': '252,4,252,0,0,0', 'BOLD': '252,0,252,0,0,4'}
 text = open(P, encoding='utf-8').read()
 body_free = text
 if HEAD in text: body_free = text[:text.index(HEAD)] + text[text.index(TAIL) + len(TAIL):]
@@ -46,7 +46,8 @@ def block(tt, nm, ver, lose, extra, off):
     src = src[:src.index('\n#---')].split('\n')[1:]
     items = [l for l in src if l.startswith('Items = ')]
     out = ['[%s,%s,%d]' % (tt, nm, 95 + off), 'LoseText = ' + lose]
-    if items and off < 200: out.append(items[0])
+    marshal = tt.endswith('_OFFICER')              # their Glass Dunes sheets carry their own items; the Festival's are below
+    if items and off < 200 and not marshal: out.append(items[0])
     elif items and 'MEGARING' in items[0]: out.append('Items = MEGARING')
     mons, cur = [], None
     for l in src:
@@ -56,7 +57,7 @@ def block(tt, nm, ver, lose, extra, off):
     have = {m[0] for m in mons}
     new = [['Pokemon = %s,%d' % (sp, level(nm, off))] + (['    IV = 20', '    EV = 0'] if off == 200 else []) + ['    Moves = ' + mv, '    Ability = ' + ab, '    Item = ' + it, '    Nature = ' + na] for sp, mv, ab, it, na in extra]
     mons = [m for m in new if m[0] not in have] + mons       # the ace stays last
-    if extra and off < 200:                                  # the marshals came off a battlefield: the Festival's training
+    if marshal and off < 200:                                # the marshals came off a battlefield: the Festival's training
         out.append('Items = FULLRESTORE')
         for m in mons:
             nature = next(l.split('= ')[1] for l in m if l.startswith('    Nature'))

@@ -176,8 +176,10 @@ end
  ["R14JUN", :RIVAL_JUNO, "Juno", 7, 13, :HOLLOW_CATHEDRAL, "Ch14 Juno in the Hollow Cathedral"],
  ["R15ROM", :RIVAL_ROMAN, "Roman", 3, 14, :FACTORY, "Ch15 Roman at the Cogworks (Factory; the story goes on if you lose)"],
  ["R16VEX", :FIXER_VEX, "Vex", 5, 15, :NEW_MOON, "Ch16 Vex in the Drowned Cathedral (New Moon)"],
- ["R18KAEL", :ASHKAAR_OFFICER, "Ember-Marshal Kael", 0, 17, :GLASS_DUNES, "Ch18 Ember-Marshal Kael (Glass Dunes)"],
- ["R18YRSA", :ISENMAR_OFFICER, "Flood-Marshal Yrsa", 0, 17, :GLASS_DUNES, "Ch18 Flood-Marshal Yrsa (Glass Dunes)"],
+ # after Gym 18 (story_reboot_ch18 step 0 is Sigrun), so the player has 18 badges and the cap is 95. Until 2026-12-26 these
+ # were measured at 17 badges against four Pokemon each.
+ ["R18KAEL", :ASHKAAR_OFFICER, "Ember-Marshal Kael", 0, 18, :GLASS_DUNES, "Ch18 Ember-Marshal Kael (Glass Dunes)"],
+ ["R18YRSA", :ISENMAR_OFFICER, "Flood-Marshal Yrsa", 0, 18, :GLASS_DUNES, "Ch18 Flood-Marshal Yrsa (Glass Dunes)"],
  ["R20ORIN", :DIRECTOR_ORIN, "Orin", 1, 18, :PRISM_ARENA, "Ch20 Director Orin (Prism Arena)"],
  ["R20ORIN_R", :DIRECTOR_ORIN, "Orin", 2, 18, :PRISM_ARENA, "Ch20 Director Orin, Ruin Route (Prism Arena)"],
  ["R17ILA_R", :FIXER_ILANA, "Ilana", 3, 17, :FAIRY_TALE, "Ch17 Ilana on the Cloister steps, Ruin Route (Fairy Tale)"],
