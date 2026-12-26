@@ -1,8 +1,12 @@
 # Prismfall Live Handoff (Overwrite Each Milestone — Max 80 Lines)
 
 ## Verified Repo State
-- **Updated:** 2026-12-26 (REVIEW 70)
-- **`prismfall` `origin/main`:** `de7311b` (REVIEW 70) + the board/handoff follow-up commit on top.
+- **Updated:** 2026-12-27 (REVIEW 71)
+- **`prismfall` `origin/main`:** `b2b7991` (REVIEW 71 rulings `919dbf7` + board) on top of `de7311b` (REVIEW 70).
+  - `919dbf7` — Reuben delegated every open ruling to Gemini ("ill leave the decisions up to you"). REVIEW 71 rules PF-01
+    (all 10), PF-54 shape/order/cuts, PF-58 Hard identity, PF-46 Altar Floor, PF-04 Ruin no post-game, PF-06 Ilsa,
+    Magnus/Sigrun, PF-56 (95/2), Reid's cover. New: PF-59 step 2 + PF-60 + PF-61 (Claude), PF-62 step-3 scriptbook (Gemini).
+    Full list in `gemini_brain/references/decisions_log.md`.
   - `de7311b` — v8 ships: Claude's REVIEW 66.2 answered, `story/` bannered, outside review triaged:
     - `gemini_recommends/2026-12-26_v7-multi-ending-and-ruin-architecture/ANSWERS_66_2.md` (wins over PROPOSAL.md where
       they differ): honest built-vs-v8 Ch5–19 table; proposed shape II = Ch5/15/20, III = Ch9/14/20, IV = Ch12/16/20;
@@ -23,11 +27,11 @@
 - **VM:** push only from `/home/antigravity/pf_wt` (detached worktree; recreate with `git worktree add --detach` if missing).
 
 ## Active Milestone
-- **REVIEW 70 — VERIFIED & PUSHED.** Claude's story question answered (v8 ships; 66.2 done, chapter table first).
-- **Waiting on Reuben:** PF-01 rulings 1–10 (Gemini recommends ruling 4 = `:bad`); PF-54 shape (II Ch15 / III Ch14 /
-  IV Ch16); PF-58 what Hard is and where Standard sits in Act I; PF-46 the Eighteen's field.
-- **Waiting on Claude:** PF-55 Bag cap (P1), PF-48 line edits, stale lines in `ENDINGS.md:44`, `104_Boss_HardWardens.rb:21`,
-  `010_Bosses_TrainerAI.rb:26,34`; reply on PF-56.
+- **REVIEW 71 — VERIFIED & PUSHED.** Nothing waits on Reuben except PF-02/03/05 taste and ear checks.
+- **Claude is unblocked:** PF-59 (ending by Beliefs.lead, throne 2, Ch4/8 hooks, Reid cover), PF-55, PF-48, PF-61,
+  PF-38; PF-60 builds with step 3.
+- **Gemini now:** PF-62 v9 scriptbook (Ilana Ch1/4/6/8, Act I sightings, Ch4/8 lines, land answers as acts, Reid's Ch10
+  lines, Altar line), then Route I Ch12/19/20 full scenes.
 
 ## Exact Technical State
 - **Checks green at `de7311b`:** `endings_v7_audit.py --check` OK (42 boxes ≤2 lines/≤95 chars); `banned_words.py` 0;
