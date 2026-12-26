@@ -12,7 +12,7 @@
 # Two things change what you see inside whichever it is (v8's 1D and 1E, folded in by PF-54):
 #   empty_ring?       nobody turned out for you in Chapter 16 and you got past it anyway (2.9% of stories)
 #   door_open?        all three towns did, you never lied for Reid, and Astrid respects you (5.1%): the Eighteenth Door is there
-#                     to be tried. Its two fights are not built yet; nothing reads this until they are.
+#                     to be tried: send your partner up to clear the stands, and take the two of them alone (:ch20_door).
 # and outer_autonomy (Core 052), which used to be the gate, is a detail now: at 3 or more the Plates part seven ways as they go.
 #
 # The scenes: mapgen/layouts/story_reboot_ch20.py. The cards and the Ledger: Core 053 and 059.

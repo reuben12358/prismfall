@@ -27,8 +27,8 @@ module Prismfall
         [:RIVAL_TESSA,       "Tessa",              [2, 4, 95]],        # Ch10 Whalebone Road, Ch19 QF (Ruin: 4 with Mila)
         [:RIVAL_MILA,        "Mila",               [95]],              # Ch19 QF
         [:RIVAL_REID,        "Reid",               [4, 6, 95]],        # Ch16 with Mila, Ch19 SF (Ruin: 6 with Roman)
-        [:DOCTOR_SOLIS,      "Dr. Solis",          [1, 2]],            # Ch11 the Windcutter, Ch20 the tag battle
-        [:FIXER_ILANA,       "Ilana",              [2, 3]],            # Ch13 the Forge, Ch17 the Fairy Tale
+        [:DOCTOR_SOLIS,      "Dr. Solis",          [1, 2, 3]],         # Ch11 the Windcutter, Ch20 the tag battle; 3: the Eighteenth Door, alone
+        [:FIXER_ILANA,       "Ilana",              [2, 3, 5]],         # Ch13 the Forge, Ch17 the Fairy Tale; 5: the Eighteenth Door, alone
         [:ASHKAAR_OFFICER,   "Ember-Marshal Kael", [0]],               # Ch18
         [:ISENMAR_OFFICER,   "Flood-Marshal Yrsa", [0]],               # Ch18
         [:CAPTAIN_ASTRID,    "Astrid",             [1, 2]],            # Ch19 R16 (Ruin: 2 beside Hollis)

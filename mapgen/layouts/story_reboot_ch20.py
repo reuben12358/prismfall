@@ -10,6 +10,9 @@ so a blackout (which carries you off the Altar Stage) replays only what's left w
     20.1 Dr. Solis's overload; Magnus's relay sabotage when :ch15_roman_deal is :clean
          (:magnus_crucible_weakened); the tag battle with Prismfall::Reboot.finale_partner beside you vs DOCTOR_SOLIS 2
          + FIXER_ILANA 4 on :PRISM_ARENA                                                       (:rb_ch20_tag_done)
+         or, when all three towns turned out, you never lied for Reid and Astrid respects you (EarnedEnding.door_open?), send your
+         partner up to clear the stands (:ch20_door :alone) and take DOCTOR_SOLIS 3 and then FIXER_ILANA 5, four each, no rest
+         between: the four she had with her in Lumen's vault, grown up
     20.2 Orin's offer -> :ch20_seat (:accept -> Earned Game Over :GO_RB_GILDED_SEAT / :refuse ->
          DIRECTOR_ORIN 1)                                                                     (:rb_ch20_orin_done)
     20.3 StageTableau "pf_stage_ch20_prism_finale" -> The Eighteen (Prismfall::Eighteen.battle) ->
@@ -39,6 +42,7 @@ STEP = 'RB_CH20_STEP'
 NAMES.update({'SOLIS': 'Dr. Solis', 'MAGNUS': 'Magnus', 'ILANA': 'Ilana', 'ORIN': 'Director Orin', 'REID': 'Reid',
               'TESSA': 'Tessa', 'MILA': 'Mila', 'ROMAN': 'Roman', 'JUNO': 'Juno', 'HARLAN': 'Champion Harlan'})
 RUIN = 'Prismfall::Tallies.ruin?'
+ALONE = 'pf_chose?(:ch20_door, :alone)'       # the Eighteenth Door: you sent them up to the stands
 
 
 def SETV(n): return {'var': [STEP, n]}
@@ -71,6 +75,17 @@ MARK = WALK(12, 12, 'up', first='x')
 
 # ---- Canon -----------------------------------------------------------------------------------------------------------
 def canon():
+    spent = lambda back: [
+             MV(SOL, ['dir_fix_on', back, 'dir_fix_off', 'turn_left', 'wait 4', 'turn_right']),
+             P('SOLIS', 'shocked', "...Output zero. Impossible—even the Prism Arena resonance couldn't hold them...")]
+    # they go, and so does whoever fought beside you
+    out = lambda: [
+           S('pfm_set(:rb_ch20_tag_done)'),
+           MV(ILA, ['up', 'turn_left']),
+           P('ILANA', 'sad', "...Step back, Doctor. They earned the right to speak to Orin alone."),
+           MV(SOL, ['through_on', 'left 5', 'down 5', {'opacity': 120}, 'down', {'opacity': 0}], wait=False), MV(ILA, ['through_on', 'left 5', 'down 5', {'opacity': 120}, 'down', {'opacity': 0}], wait=False),
+           {'wait': 20}, IF(ALONE, [], [MV(PAR, ['face_player', 'wait 6', {'speed': 4}, 'down', 'right', 'down 4', {'opacity': 120}, 'down', {'opacity': 0}], wait=False)]), {'waitmove': True},
+           HEAL]
     tag = [IF('!pfm?(:rb_ch20_tag_done)', [
         PUT(SOL, 12, 8), PUT(ILA, 13, 7), *MARK, {'wait': 6},
         SHAKE(3, 8, 30), SE('Earth4'), PLATES('rise'), {'wait': 6},
@@ -90,21 +105,32 @@ def canon():
         # whoever's beside you came down over the front row
         S('e = pfm_event("%s")\nif e\n  e.character_name = Prismfall::Reboot.finale_partner[0].to_s.sub("RIVAL_", "")\n  e.moveto(9, 16)\n  e.opacity = 255\nend' % PAR),
         SE('Player jump'), MV(PAR, ['through_on', {'speed': 5}, {'jump': [0, -1]}, 'up 3', 'right 2', 'turn_up']), MV('player', ['turn_left', 'wait 6', 'turn_up']),
-        MV(ILA, ['down', 'turn_down']),                                                                          # and she steps up next to the Doctor
-        P('ILANA', 'serious', "One last wall before Director Orin, Champion. No tricks left—just the finish line."),
-        TURN(ILA, 'left'), TURN(SOL, 'right', wait=False),
-        P('ILANA', 'neutral', "We hold this dais together, Doctor!"),
-        P('SOLIS', 'serious', "Agreed. Dropping safety governors—full tactical output!"),
-        TURN(ILA, 'down', wait=False), TURN(SOL, 'down'),
-        IF(ARENA.strip() + ' Prismfall::Reboot.partner_battle(Prismfall::Reboot.finale_partner, :DOCTOR_SOLIS, "Dr. Solis", 2, :FIXER_ILANA, "Ilana", 4)', [
-            S('pfm_set(:rb_ch20_tag_done)'),
-            MV(SOL, ['dir_fix_on', 'up', 'dir_fix_off', 'turn_left', 'wait 4', 'turn_right']),
-            P('SOLIS', 'shocked', "...Output zero. Impossible—even the Prism Arena resonance couldn't hold them..."),
-            MV(ILA, ['up', 'turn_left']),
-            P('ILANA', 'sad', "...Step back, Doctor. They earned the right to speak to Orin alone."),
-            MV(SOL, ['through_on', 'left 5', 'down 5', {'opacity': 120}, 'down', {'opacity': 0}], wait=False), MV(ILA, ['through_on', 'left 5', 'down 5', {'opacity': 120}, 'down', {'opacity': 0}], wait=False),
-            {'wait': 20}, MV(PAR, ['face_player', 'wait 6', {'speed': 4}, 'down', 'right', 'down 4', {'opacity': 120}, 'down', {'opacity': 0}], wait=False), {'waitmove': True},
-            HEAL,
+        # v8's 1E. Three towns' worth of people came for you, so there are hands enough to clear the stands, if you can spare the one
+        # beside you. Nobody asks: they look round at the front rows, and back at you.
+        IF('Prismfall::EarnedEnding.door_open?', [
+            SHAKE(3, 8, 20), SE('Earth4'), MV(PAR, ['turn_down', 'wait 14']), BUBBLE(PAR, 3), MV(PAR, ['turn_up', 'wait 6', 'turn_right']), MV('player', ['turn_left', 'wait 6']),
+            CH(["Stay with me. We take them both together.", "Get the stands out. I've got these two."],                             # TODO(gemini): the player's two answers
+               [[S('pf_choose(:ch20_door, :together)')],
+                [S('pf_choose(:ch20_door, :alone)'), MV(PAR, ['through_on', 'wait 8', {'jump': [0, 0]}, 'wait 6', {'speed': 5}, 'left 2', 'down 3', {'jump': [0, 1]}, 'down 2', {'opacity': 0}])]], cancel=0),
+            MV('player', ['turn_up']),
+        ], [S('pf_choose(:ch20_door, :together)')]),
+        IF(ALONE, [
+            MV(SOL, ['turn_down', 'wait 6', 'down']),
+            P('SOLIS', 'serious', "Just you? Fine. Dropping safety governors—full tactical output!"),                                            # TODO(gemini): "Agreed" was to Ilana
+            IF(ARENA + 'TrainerBattle.start(:DOCTOR_SOLIS, "Dr. Solis", 3)', [
+                *spent('up 2'),
+                MV(ILA, ['down', 'turn_down', 'wait 6']),                                                                                          # and no rest between
+                P('ILANA', 'serious', "One last wall before Director Orin, Champion. No tricks left—just the finish line."),
+                IF(ARENA + 'TrainerBattle.start(:FIXER_ILANA, "Ilana", 5)', out()),
+            ]),
+        ], [
+            MV(ILA, ['down', 'turn_down']),                                                                      # and she steps up next to the Doctor
+            P('ILANA', 'serious', "One last wall before Director Orin, Champion. No tricks left—just the finish line."),
+            TURN(ILA, 'left'), TURN(SOL, 'right', wait=False),
+            P('ILANA', 'neutral', "We hold this dais together, Doctor!"),
+            P('SOLIS', 'serious', "Agreed. Dropping safety governors—full tactical output!"),
+            TURN(ILA, 'down', wait=False), TURN(SOL, 'down'),
+            IF(ARENA.strip() + ' Prismfall::Reboot.partner_battle(Prismfall::Reboot.finale_partner, :DOCTOR_SOLIS, "Dr. Solis", 2, :FIXER_ILANA, "Ilana", 4)', spent('up') + out()),
         ]),
     ])]
     offer = [IF('pfm?(:rb_ch20_tag_done) && !pf_chose?(:ch20_seat, :refuse)', [
@@ -264,13 +290,14 @@ POD = ['RB Lapras %d (epilogue)' % i for i in (1, 2, 3)]
 def epilogue():
     who = {k: v[0] for k, v in FIVE.items()}
     EP = 'pfm_get(:rb_epilogue)'
+    door = [P('TESSA', 'neutral', "You took that breach solo so none of us bled. Just don't you dare turn into a statue on me.")]             # SHOWCASE_SCRIPTBOOK, 1E
     lines = {
         'open_sky': [
             P('JUNO', 'happy', "Look at that water. Not a chain or a pylon in sight—just tide and open wind."),
             TURN(who['MILA'], 'right'),
             P('MILA', 'happy', "And Gran says Frostwick's chimneys finally smell like pinewood again instead of ozone."),
             TURN(who['TESSA'], 'face_player'),
-            P('TESSA', 'happy', "Don't get too misty-eyed. Half of Velmora's still waiting for our new Champion to buy lunch."),
+            IF(ALONE, door, [P('TESSA', 'happy', "Don't get too misty-eyed. Half of Velmora's still waiting for our new Champion to buy lunch.")]),
             MV(who['REID'], ['face_player', {'jump': [0, 0]}]),
             P('REID', 'happy', "Eighteen badges, one saved world... and I STILL owe you a rematch, Champion!"),
             TURN(who['ROMAN'], 'left'),
@@ -281,7 +308,7 @@ def epilogue():
             MV(who['MILA'], ['face_player', {'jump': [0, 0]}]),
             P('MILA', 'happy', "Every time your watch rotates, Champion, these pilings stay reserved for you."),
             TURN(who['TESSA'], 'face_player'),
-            P('TESSA', 'happy', "Knew you'd keep the sky steady for us. Don't forget how to take a day off."),
+            IF(ALONE, door, [P('TESSA', 'happy', "Knew you'd keep the sky steady for us. Don't forget how to take a day off.")]),
             MV(who['REID'], ['face_player', {'jump': [0, 0]}]),
             P('REID', 'happy', "Eighteen badges, a whole region on your watch... and I STILL owe you a rematch, Champion!"),
             TURN(who['ROMAN'], 'left'),
@@ -289,7 +316,7 @@ def epilogue():
         'seven_hearths': [
             P('JUNO', 'happy', "Seven hearths, seven charters—and nobody signing anyone else's future ever again."),
             TURN(who['TESSA'], 'face_player'),
-            P('TESSA', 'smug', "Took a region of stubborn Wardens, one runaway ferry rookie, and zero gilded thrones."),
+            IF(ALONE, door, [P('TESSA', 'smug', "Took a region of stubborn Wardens, one runaway ferry rookie, and zero gilded thrones.")]),
             MV(who['MILA'], ['face_player', {'jump': [0, 0]}]),
             P('MILA', 'happy', "Next Festival's gonna be loud enough to wake Wyrmspine!"),
             MV(who['REID'], ['face_player', {'jump': [0, 0]}]),

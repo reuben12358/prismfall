@@ -300,7 +300,9 @@ module Prismfall
       :ch12_ruin_ponr     => { :values => [:canon, :ruin], :once => true, :description => "Ch12: the Ruin Route's point of no return" },
       :ch15_roman_deal    => { :values => [:clean, :backs_orin], :once => true, :description => "Ch15: Roman's clean deal (computed)" },
       :ch18_front         => { :values => [:hold_line, :push_through], :once => true, :description => "Ch18: the Bone-Carters' front" },
-      :ch20_seat          => { :values => [:refuse, :accept], :once => true, :description => "Ch20: Orin's seat" }
+      :ch20_seat          => { :values => [:refuse, :accept], :once => true, :description => "Ch20: Orin's seat" },
+      # asked again after a loss, so not :once (story_reboot_ch20.py; Core 099's door_open?)
+      :ch20_door          => { :values => [:together, :alone], :description => "Ch20: the Eighteenth Door - your partner at your side, or up in the stands getting everybody out" }
     }
 
     # Reboot Earned Game Overs (PROPOSAL Rev 2.1 s12.2, s12.4, s12.5 + Acts I-III choice game overs)

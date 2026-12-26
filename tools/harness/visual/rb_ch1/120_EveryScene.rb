@@ -115,6 +115,8 @@ class << DemoRun
     [:round3,   19, 3, 491, "RB Festival ring 1"],
     [:round4,   19, 4, 491, "RB Festival ring 1"],
     [:crucible, 20, 0, 491, nil, { :stand => [12, 18] }],
+    # the Eighteenth Door: all three towns came, so you can send your partner up to clear the stands
+    [:door,     20, 0, 491, nil, { :stand => [12, 18], :pick => "Get the stands out", :flags => [:sq_bone_carters_banner_done], :set => { :ch6_mirefen_strike => :third_road, :ch8_reids_bridge => :turn_in, :ch9_siege => :gates, :ch10_standoff => :mediate, :ch10_mila_split => :save_frostwick, :ch15_roman_deal => :clean } }],
     # nobody picks an ending any more (Core 099): who you became does
     [:opensky,  20, 0, 491, nil, { :stand => [12, 18], :flags => [:rb_ch20_tag_done, :rb_ch20_orin_done], :set => { :ch20_seat => :refuse, :ch2_moths => :tamsin, :ch9_siege => :juno, :ch10_kyogre => :stay, :ch11_broadcast => :mila, :ch12_throne => :zygarde } }],
     [:vigil,    20, 0, 491, nil, { :stand => [12, 18], :flags => [:rb_ch20_tag_done, :rb_ch20_orin_done], :set => { :ch20_seat => :refuse, :ch2_moths => :proof, :ch9_siege => :vault, :ch10_kyogre => :sleep, :ch11_broadcast => :all, :ch12_throne => :plate } }],

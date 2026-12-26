@@ -127,6 +127,7 @@ STORY = [
   ["R18KAEL", [[:ASHKAAR_OFFICER, "Ember-Marshal Kael", 0]], 17, :GLASS_DUNES],
   ["R18YRSA", [[:ISENMAR_OFFICER, "Flood-Marshal Yrsa", 0]], 17, :GLASS_DUNES],
   ["R20TAG", [[:DOCTOR_SOLIS, "Dr. Solis", 2], [:FIXER_ILANA, "Ilana", 4]], 18, :PRISM_ARENA],
+  ["R20SOL", [[:DOCTOR_SOLIS, "Dr. Solis", 3]], 18, :PRISM_ARENA], ["R20ILA", [[:FIXER_ILANA, "Ilana", 5]], 18, :PRISM_ARENA],
   ["R20ORIN", [[:DIRECTOR_ORIN, "Orin", 1]], 18, :PRISM_ARENA], ["R20ORIN_R", [[:DIRECTOR_ORIN, "Orin", 2]], 18, :PRISM_ARENA],
   ["R20TESMIL", [[:RIVAL_TESSA, "Tessa", 4], [:RIVAL_MILA, "Mila", 4]], 18, :PRISM_ARENA],
   ["R20REIROM", [[:RIVAL_REID, "Reid", 6], [:RIVAL_ROMAN, "Roman", 6]], 18, :PRISM_ARENA],

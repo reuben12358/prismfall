@@ -474,6 +474,25 @@ begin
   check("a save that was never asked anything still ends", EE.kind == :open_sky)
   latched = lambda { |held| fresh(held.merge(:ch12_ruin_ponr => :canon)); EE.empty_ring? }
   check("  one town is enough to open the case", !latched.call(count) && latched.call(count.merge(:ch10_mila_split => :stop_solis)))
+  # the Eighteenth Door itself: asked only when it's open; alone, it's the two of them one after the other, and nobody beside you
+  dais = lambda do |held, banner, *picks|
+    fresh(held.merge(:ch12_ruin_ponr => :canon), 102 => 20, 169 => 0)
+    %i[rb_ch20_tag_done rb_ch20_orin_done].each { |f| pfm_set(f, false) }                 # map flags outlive fresh
+    pfm_set(:sq_bone_carters_banner_done, banner)
+    $played.clear
+    play(491, "RB Crucible finale (Altar Stage)", *picks, "Refuse Orin's seat — fight for Velmora's Open Sky")
+  end
+  fights = lambda { $played.grep(/SOLIS|ILANA/).map { |s| s.scan(/:(DOCTOR_SOLIS|FIXER_ILANA), "[^"]+", (\d+)/).map { |w, v| [w[/SOLIS|ILANA/], v.to_i] } } }
+  r = dais.call(carer, false)
+  check("the door shut: nobody asks, and it's the tag battle", r.asked.length == 1 && C[:ch20_door] == :together && fights.call == [[["SOLIS", 2], ["ILANA", 4]]], [r.asked, fights.call].inspect)
+  r = dais.call(carer, true, "Stay with me. We take them both together.")
+  check("the door open, and you keep them with you: the same tag battle", r.asked.length == 2 && C[:ch20_door] == :together && fights.call == [[["SOLIS", 2], ["ILANA", 4]]], [r.asked, fights.call].inspect)
+  r = dais.call(carer, true, "Get the stands out. I've got these two.")
+  check("the door open, and you send them up: Dr. Solis, then Ilana, four each, nobody beside you", C[:ch20_door] == :alone && fights.call == [[["SOLIS", 3]], [["ILANA", 5]]] && $played.grep(/partner_battle/).empty? &&
+        pfm?(:rb_ch20_tag_done) && !words(r).include?("We hold this dais together"), [r.asked, fights.call].inspect)
+  check("  asked again after a loss: the answer can change", (pf_choose(:ch20_door, :together); C[:ch20_door] == :together))
+  check("  and their eight are the four and four the scene promises", [[:DOCTOR_SOLIS, "Dr. Solis", 3], [:FIXER_ILANA, "Ilana", 5]].all? { |tt, nm, v| [0, 100, 200].all? { |d| GameData::Trainer.exists?(tt, nm, v + d) && GameData::Trainer.get(tt, nm, v + d).pokemon.length == 4 } } &&
+        GameData::Trainer.get(:FIXER_ILANA, "Ilana", 5).pokemon.map { |k| k[:species] }.sort == %i[GARCHOMP GARDEVOIR MILOTIC TOGEKISS])
   # the porch at Ferrow's Landing: he opens the case, unless nobody ever came for you
   porch = lambda do |held|
     fresh(held.merge(:ch12_ruin_ponr => :canon), 102 => 20, 169 => 1)
@@ -482,6 +501,16 @@ begin
   end
   a = words(porch.call(carer)); b = words(porch.call(count.merge(:ch10_mila_split => :stop_solis)))
   check("the pier says what the ending was", a.include?("Seven hearths, seven charters") && b.include?("a whole region on your watch"), [a[0, 80], b[0, 80]].inspect)
+
+  %i[land people sums].zip([wilds, carer, count]).each do |b, held|
+    pier = lambda do |door|
+      fresh(held.merge(:ch12_ruin_ponr => :canon, :ch20_door => door), 102 => 20, 169 => 1)
+      pfm_set(:rb_epilogue, EE.kind)
+      words(play(100, "RB Epilogue"))
+    end
+    check("the pier, #{b}: Tessa has something to say about you going up there alone, and nothing if you didn't",
+          pier.call(:alone).include?("none of us bled") && !pier.call(:together).include?("none of us bled"))
+  end
 
   puts "== the rules of the house"
   mine = [[130, "RB Tessa (Loomhouse)"], [130, "RB Moth (Loomhouse)"], [308, "RB Kyogre (IceVault)"], [308, "RB Anja (IceVault)"], [349, "RB Mila (Throne)"], [349, "RB Zygarde small (Throne)"],

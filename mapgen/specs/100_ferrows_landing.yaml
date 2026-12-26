@@ -2849,7 +2849,9 @@ events:
             who: RB Tessa (epilogue)
             route: [face_player]
             wait: true
-        - '\pf[TESSA,happy]Tessa: Don''t get too misty-eyed. Half of Velmora''s still waiting for our new Champion to buy lunch.'
+        - if: pf_chose?(:ch20_door, :alone)
+          then: ['\pf[TESSA,neutral]Tessa: You took that breach solo so none of us bled. Just don''t you dare turn into a statue on me.']
+          else: ['\pf[TESSA,happy]Tessa: Don''t get too misty-eyed. Half of Velmora''s still waiting for our new Champion to buy lunch.']
         - move:
             who: RB Reid (epilogue)
             route:
@@ -2882,7 +2884,9 @@ events:
             who: RB Tessa (epilogue)
             route: [face_player]
             wait: true
-        - '\pf[TESSA,happy]Tessa: Knew you''d keep the sky steady for us. Don''t forget how to take a day off.'
+        - if: pf_chose?(:ch20_door, :alone)
+          then: ['\pf[TESSA,neutral]Tessa: You took that breach solo so none of us bled. Just don''t you dare turn into a statue on me.']
+          else: ['\pf[TESSA,happy]Tessa: Knew you''d keep the sky steady for us. Don''t forget how to take a day off.']
         - move:
             who: RB Reid (epilogue)
             route:
@@ -2902,7 +2906,9 @@ events:
             who: RB Tessa (epilogue)
             route: [face_player]
             wait: true
-        - '\pf[TESSA,smug]Tessa: Took a region of stubborn Wardens, one runaway ferry rookie, and zero gilded thrones.'
+        - if: pf_chose?(:ch20_door, :alone)
+          then: ['\pf[TESSA,neutral]Tessa: You took that breach solo so none of us bled. Just don''t you dare turn into a statue on me.']
+          else: ['\pf[TESSA,smug]Tessa: Took a region of stubborn Wardens, one runaway ferry rookie, and zero gilded thrones.']
         - move:
             who: RB Mila (epilogue)
             route:

@@ -29,7 +29,8 @@ Harness.new_game_state
 $prismfall = Prismfall::SaveState.new if defined?(Prismfall::SaveState)
 
 finale = { "Orin" => [[:DIRECTOR_ORIN, "Orin", 1]], "Orin on the Ruin Route" => [[:DIRECTOR_ORIN, "Orin", 2]],
-           "Dr. Solis and Ilana" => [[:DOCTOR_SOLIS, "Dr. Solis", 2], [:FIXER_ILANA, "Ilana", 4]] }
+           "Dr. Solis and Ilana" => [[:DOCTOR_SOLIS, "Dr. Solis", 2], [:FIXER_ILANA, "Ilana", 4]],
+           "Dr. Solis on her own" => [[:DOCTOR_SOLIS, "Dr. Solis", 3]], "Ilana on her own" => [[:FIXER_ILANA, "Ilana", 5]] }
 Prismfall::Eighteen::TEAMS.each { |n| finale["The Eighteen, #{n}"] = [[Prismfall::Eighteen::TRAINER, n, 0]] }
 finale.each do |who, foes|
   r = rules_for(:STANDARD, *foes)

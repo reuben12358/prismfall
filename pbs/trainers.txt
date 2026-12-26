@@ -59781,6 +59781,96 @@ Pokemon = ARCHALUDON,83
     Nature = MODEST
 # Ch20 climax tag with Solis 2, Map 491 (story/69)
 #-------------------------------
+
+[DOCTOR_SOLIS,Dr. Solis,3]
+LoseText = ...One of you. I never ran the numbers for one.
+Pokemon = VIKAVOLT,98
+    Moves = STICKYWEB,THUNDERBOLT,BUGBUZZ,AIRSLASH
+    Ability = LEVITATE
+    Item = FOCUSSASH
+    Nature = MODEST
+    IV = 31
+    EV = 252,0,4,0,252,0
+Pokemon = REUNICLUS,98
+    Moves = PSYCHIC,FOCUSBLAST,SHADOWBALL,RECOVER
+    Ability = MAGICGUARD
+    Item = LIFEORB
+    Nature = QUIET
+    IV = 31,31,31,0,31,31
+    EV = 252,0,124,0,132,0
+Pokemon = PORYGONZ,99
+    Moves = TRIATTACK,SHADOWBALL,THUNDERBOLT,ICEBEAM
+    Ability = ADAPTABILITY
+    Item = CHOICESPECS
+    Nature = TIMID
+    IV = 31
+    EV = 4,0,0,252,252,0
+Pokemon = ARCHALUDON,100
+    Moves = ELECTROSHOT,DRACOMETEOR,FLASHCANNON,DARKPULSE
+    Ability = STAMINA
+    Item = POWERHERB
+    Nature = MODEST
+    IV = 31
+    EV = 252,0,4,0,252,0
+#-------------------------------
+
+[DOCTOR_SOLIS,Dr. Solis,103]
+LoseText = ...One of you. I never ran the numbers for one.
+Pokemon = VIKAVOLT,99
+    Moves = STICKYWEB,VOLTSWITCH,BUGBUZZ,AIRSLASH
+    Ability = LEVITATE
+    Item = FOCUSSASH
+    Nature = MODEST
+    IV = 31
+    EV = 252,0,4,0,252,0
+Pokemon = REUNICLUS,99
+    Moves = PSYCHIC,FOCUSBLAST,SHADOWBALL,RECOVER
+    Ability = MAGICGUARD
+    Item = LIFEORB
+    Nature = QUIET
+    IV = 31,31,31,0,31,31
+    EV = 252,0,124,0,132,0
+Pokemon = PORYGONZ,100
+    Moves = TRIATTACK,SHADOWBALL,THUNDERBOLT,ICEBEAM
+    Ability = ADAPTABILITY
+    Item = CHOICESPECS
+    Nature = TIMID
+    IV = 31
+    EV = 4,0,0,252,252,0
+Pokemon = ARCHALUDON,100
+    Moves = ELECTROSHOT,DRACOMETEOR,FLASHCANNON,DARKPULSE
+    Ability = STAMINA
+    Item = POWERHERB
+    Nature = MODEST
+    IV = 31
+    EV = 252,0,4,0,252,0
+#-------------------------------
+
+[DOCTOR_SOLIS,Dr. Solis,203]
+LoseText = ...One of you. I never ran the numbers for one.
+Pokemon = VIKAVOLT,81
+    Moves = STICKYWEB,THUNDERBOLT,BUGBUZZ,AIRSLASH
+    Ability = LEVITATE
+    Item = FOCUSSASH
+    Nature = MODEST
+Pokemon = REUNICLUS,81
+    Moves = PSYCHIC,FOCUSBLAST,SHADOWBALL,RECOVER
+    Ability = MAGICGUARD
+    Item = LIFEORB
+    Nature = QUIET
+    IV = 31,31,31,0,31,31
+Pokemon = PORYGONZ,82
+    Moves = TRIATTACK,SHADOWBALL,THUNDERBOLT,ICEBEAM
+    Ability = ADAPTABILITY
+    Item = CHOICESPECS
+    Nature = TIMID
+Pokemon = ARCHALUDON,83
+    Moves = ELECTROSHOT,DRACOMETEOR,FLASHCANNON,DARKPULSE
+    Ability = STAMINA
+    Item = POWERHERB
+    Nature = MODEST
+#-------------------------------
+
 [FIXER_ILANA,Ilana,4]
 Items = MEGARING
 LoseText = One last wall... and it fell.
@@ -59896,6 +59986,98 @@ Pokemon = LUCARIO,83
     Nature = TIMID
 # Ch20 final human boss, Map 491 — ZERO Silvally (story/69)
 #-------------------------------
+
+[FIXER_ILANA,Ilana,5]
+Items = MEGARING
+LoseText = ...Lumen was a long time ago.
+Pokemon = GARCHOMP,98
+    Moves = SWORDSDANCE,EARTHQUAKE,DRAGONCLAW,STONEEDGE
+    Ability = ROUGHSKIN
+    Item = YACHEBERRY
+    Nature = JOLLY
+    IV = 31
+    EV = 4,252,0,252,0,0
+Pokemon = TOGEKISS,99
+    Moves = AIRSLASH,AURASPHERE,DAZZLINGGLEAM,ROOST
+    Ability = SERENEGRACE
+    Item = SITRUSBERRY
+    Nature = TIMID
+    IV = 31
+    EV = 4,0,0,252,252,0
+Pokemon = MILOTIC,99
+    Moves = SCALD,ICEBEAM,RECOVER,BRUTALSWING
+    Ability = MARVELSCALE
+    Item = FLAMEORB
+    Nature = CALM
+    IV = 31
+    EV = 252,0,252,0,4,0
+Pokemon = GARDEVOIR,100
+    Moves = HYPERVOICE,PSYSHOCK,MYSTICALFIRE,CALMMIND
+    Ability = TRACE
+    Item = GARDEVOIRITE
+    Nature = TIMID
+    IV = 31
+    EV = 4,0,0,252,252,0
+#-------------------------------
+
+[FIXER_ILANA,Ilana,105]
+Items = MEGARING
+LoseText = ...Lumen was a long time ago.
+Pokemon = GARCHOMP,99
+    Moves = STEALTHROCK,EARTHQUAKE,DRAGONCLAW,STONEEDGE
+    Ability = ROUGHSKIN
+    Item = ROCKYHELMET
+    Nature = ADAMANT
+    IV = 31
+    EV = 252,252,0,4,0,0
+Pokemon = TOGEKISS,100
+    Moves = AIRSLASH,AURASPHERE,THUNDERWAVE,ROOST
+    Ability = SERENEGRACE
+    Item = SITRUSBERRY
+    Nature = TIMID
+    IV = 31
+    EV = 4,0,0,252,252,0
+Pokemon = MILOTIC,100
+    Moves = SCALD,BRUTALSWING,RECOVER,HAZE
+    Ability = MARVELSCALE
+    Item = FLAMEORB
+    Nature = CALM
+    IV = 31
+    EV = 252,0,252,0,4,0
+Pokemon = GARDEVOIR,100
+    Moves = HYPERVOICE,PSYSHOCK,MYSTICALFIRE,CALMMIND
+    Ability = TRACE
+    Item = GARDEVOIRITE
+    Nature = TIMID
+    IV = 31
+    EV = 4,0,0,252,252,0
+#-------------------------------
+
+[FIXER_ILANA,Ilana,205]
+Items = MEGARING
+LoseText = ...Lumen was a long time ago.
+Pokemon = GARCHOMP,81
+    Moves = SWORDSDANCE,EARTHQUAKE,DRAGONCLAW,STONEEDGE
+    Ability = ROUGHSKIN
+    Item = YACHEBERRY
+    Nature = JOLLY
+Pokemon = TOGEKISS,82
+    Moves = AIRSLASH,AURASPHERE,DAZZLINGGLEAM,ROOST
+    Ability = SERENEGRACE
+    Item = SITRUSBERRY
+    Nature = TIMID
+Pokemon = MILOTIC,82
+    Moves = SCALD,ICEBEAM,RECOVER,BRUTALSWING
+    Ability = MARVELSCALE
+    Item = FLAMEORB
+    Nature = CALM
+Pokemon = GARDEVOIR,83
+    Moves = HYPERVOICE,PSYSHOCK,MYSTICALFIRE,CALMMIND
+    Ability = TRACE
+    Item = GARDEVOIRITE
+    Nature = TIMID
+#-------------------------------
+
 [DIRECTOR_ORIN,Orin,1]
 Items = MEGARING,FULLRESTORE,FULLRESTORE
 LoseText = ...Even my best work falls short of what you built on the road.

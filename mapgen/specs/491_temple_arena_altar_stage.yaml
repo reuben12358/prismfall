@@ -1896,79 +1896,191 @@ events:
               who: player
               route: [turn_left, wait 6, turn_up]
               wait: true
-          - move:
-              who: RB Ilana (Crucible)
-              route: [down, turn_down]
-              wait: true
-          - '\pf[ILANA,serious]Ilana: One last wall before Director Orin, Champion. No tricks left—just the finish line.'
-          - move:
-              who: RB Ilana (Crucible)
-              route: [turn_left]
-              wait: true
-          - move:
-              who: RB Solis (Crucible)
-              route: [turn_right]
-              wait: false
-          - '\pf[ILANA,neutral]Ilana: We hold this dais together, Doctor!'
-          - '\pf[SOLIS,serious]Dr. Solis: Agreed. Dropping safety governors—full tactical output!'
-          - move:
-              who: RB Ilana (Crucible)
-              route: [turn_down]
-              wait: false
-          - move:
-              who: RB Solis (Crucible)
-              route: [turn_down]
-              wait: true
-          - if: setBattleRule("field", :PRISM_ARENA); Prismfall::Reboot.partner_battle(Prismfall::Reboot.finale_partner, :DOCTOR_SOLIS, "Dr. Solis", 2, :FIXER_ILANA,
-              "Ilana", 4)
+          - if: Prismfall::EarnedEnding.door_open?
             then:
-            - {script: 'pfm_set(:rb_ch20_tag_done)'}
-            - move:
-                who: RB Solis (Crucible)
-                route: [dir_fix_on, up, dir_fix_off, turn_left, wait 4, turn_right]
-                wait: true
-            - '\pf[SOLIS,shocked]Dr. Solis: ...Output zero. Impossible—even the Prism Arena resonance couldn''t hold them...'
-            - move:
-                who: RB Ilana (Crucible)
-                route: [up, turn_left]
-                wait: true
-            - '\pf[ILANA,sad]Ilana: ...Step back, Doctor. They earned the right to speak to Orin alone.'
-            - move:
-                who: RB Solis (Crucible)
-                route:
-                - through_on
-                - left 5
-                - down 5
-                - {opacity: 120}
-                - down
-                - {opacity: 0}
-                wait: false
-            - move:
-                who: RB Ilana (Crucible)
-                route:
-                - through_on
-                - left 5
-                - down 5
-                - {opacity: 120}
-                - down
-                - {opacity: 0}
-                wait: false
-            - {wait: 20}
+            - {script: 'defined?(pfm_shake) ? pfm_shake(3, 8, 20) : $game_screen.start_shake(3, 8, 20)'}
+            - {se: Earth4}
             - move:
                 who: RB Partner (Crucible)
-                route:
-                - face_player
-                - wait 6
-                - {speed: 4}
-                - down
-                - right
-                - down 4
-                - {opacity: 120}
-                - down
-                - {opacity: 0}
+                route: [turn_down, wait 14]
+                wait: true
+            - anim: [RB Partner (Crucible), 3]
+            - move:
+                who: RB Partner (Crucible)
+                route: [turn_up, wait 6, turn_right]
+                wait: true
+            - move:
+                who: player
+                route: [turn_left, wait 6]
+                wait: true
+            - choices: [Stay with me. We take them both together., Get the stands out. I've got these two.]
+              branches:
+              - - {script: 'pf_choose(:ch20_door, :together)'}
+              - - {script: 'pf_choose(:ch20_door, :alone)'}
+                - move:
+                    who: RB Partner (Crucible)
+                    route:
+                    - through_on
+                    - wait 8
+                    - jump: [0, 0]
+                    - wait 6
+                    - {speed: 5}
+                    - left 2
+                    - down 3
+                    - jump: [0, 1]
+                    - down 2
+                    - {opacity: 0}
+                    wait: true
+              cancel: 0
+            - move:
+                who: player
+                route: [turn_up]
+                wait: true
+            else:
+            - {script: 'pf_choose(:ch20_door, :together)'}
+          - if: pf_chose?(:ch20_door, :alone)
+            then:
+            - move:
+                who: RB Solis (Crucible)
+                route: [turn_down, wait 6, down]
+                wait: true
+            - '\pf[SOLIS,serious]Dr. Solis: Just you? Fine. Dropping safety governors—full tactical output!'
+            - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:DOCTOR_SOLIS, "Dr. Solis", 3)
+              then:
+              - move:
+                  who: RB Solis (Crucible)
+                  route: [dir_fix_on, up 2, dir_fix_off, turn_left, wait 4, turn_right]
+                  wait: true
+              - '\pf[SOLIS,shocked]Dr. Solis: ...Output zero. Impossible—even the Prism Arena resonance couldn''t hold them...'
+              - move:
+                  who: RB Ilana (Crucible)
+                  route: [down, turn_down, wait 6]
+                  wait: true
+              - '\pf[ILANA,serious]Ilana: One last wall before Director Orin, Champion. No tricks left—just the finish line.'
+              - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:FIXER_ILANA, "Ilana", 5)
+                then:
+                - {script: 'pfm_set(:rb_ch20_tag_done)'}
+                - move:
+                    who: RB Ilana (Crucible)
+                    route: [up, turn_left]
+                    wait: true
+                - '\pf[ILANA,sad]Ilana: ...Step back, Doctor. They earned the right to speak to Orin alone.'
+                - move:
+                    who: RB Solis (Crucible)
+                    route:
+                    - through_on
+                    - left 5
+                    - down 5
+                    - {opacity: 120}
+                    - down
+                    - {opacity: 0}
+                    wait: false
+                - move:
+                    who: RB Ilana (Crucible)
+                    route:
+                    - through_on
+                    - left 5
+                    - down 5
+                    - {opacity: 120}
+                    - down
+                    - {opacity: 0}
+                    wait: false
+                - {wait: 20}
+                - if: pf_chose?(:ch20_door, :alone)
+                  then: []
+                  else:
+                  - move:
+                      who: RB Partner (Crucible)
+                      route:
+                      - face_player
+                      - wait 6
+                      - {speed: 4}
+                      - down
+                      - right
+                      - down 4
+                      - {opacity: 120}
+                      - down
+                      - {opacity: 0}
+                      wait: false
+                - {waitmove: true}
+                - {script: $player.heal_party}
+            else:
+            - move:
+                who: RB Ilana (Crucible)
+                route: [down, turn_down]
+                wait: true
+            - '\pf[ILANA,serious]Ilana: One last wall before Director Orin, Champion. No tricks left—just the finish line.'
+            - move:
+                who: RB Ilana (Crucible)
+                route: [turn_left]
+                wait: true
+            - move:
+                who: RB Solis (Crucible)
+                route: [turn_right]
                 wait: false
-            - {waitmove: true}
-            - {script: $player.heal_party}
+            - '\pf[ILANA,neutral]Ilana: We hold this dais together, Doctor!'
+            - '\pf[SOLIS,serious]Dr. Solis: Agreed. Dropping safety governors—full tactical output!'
+            - move:
+                who: RB Ilana (Crucible)
+                route: [turn_down]
+                wait: false
+            - move:
+                who: RB Solis (Crucible)
+                route: [turn_down]
+                wait: true
+            - if: setBattleRule("field", :PRISM_ARENA); Prismfall::Reboot.partner_battle(Prismfall::Reboot.finale_partner, :DOCTOR_SOLIS, "Dr. Solis", 2, :FIXER_ILANA,
+                "Ilana", 4)
+              then:
+              - move:
+                  who: RB Solis (Crucible)
+                  route: [dir_fix_on, up, dir_fix_off, turn_left, wait 4, turn_right]
+                  wait: true
+              - '\pf[SOLIS,shocked]Dr. Solis: ...Output zero. Impossible—even the Prism Arena resonance couldn''t hold them...'
+              - {script: 'pfm_set(:rb_ch20_tag_done)'}
+              - move:
+                  who: RB Ilana (Crucible)
+                  route: [up, turn_left]
+                  wait: true
+              - '\pf[ILANA,sad]Ilana: ...Step back, Doctor. They earned the right to speak to Orin alone.'
+              - move:
+                  who: RB Solis (Crucible)
+                  route:
+                  - through_on
+                  - left 5
+                  - down 5
+                  - {opacity: 120}
+                  - down
+                  - {opacity: 0}
+                  wait: false
+              - move:
+                  who: RB Ilana (Crucible)
+                  route:
+                  - through_on
+                  - left 5
+                  - down 5
+                  - {opacity: 120}
+                  - down
+                  - {opacity: 0}
+                  wait: false
+              - {wait: 20}
+              - if: pf_chose?(:ch20_door, :alone)
+                then: []
+                else:
+                - move:
+                    who: RB Partner (Crucible)
+                    route:
+                    - face_player
+                    - wait 6
+                    - {speed: 4}
+                    - down
+                    - right
+                    - down 4
+                    - {opacity: 120}
+                    - down
+                    - {opacity: 0}
+                    wait: false
+              - {waitmove: true}
+              - {script: $player.heal_party}
         - if: pfm?(:rb_ch20_tag_done) && !pf_chose?(:ch20_seat, :refuse)
           then:
           - {script: '# walk 12 12 up x

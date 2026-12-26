@@ -222,6 +222,15 @@ end
 WR::FIGHTS["R20TAG"] = WR4.tag(:RIVAL_REID, "Reid", 98, [:DOCTOR_SOLIS, "Dr. Solis", 2, :FIXER_ILANA, "Ilana", 4], 18, 0,
                                :PRISM_ARENA, "Ch20 the tag battle: Reid beside you vs Dr. Solis and Ilana (Prism Arena)")
 
+# The Eighteenth Door (v8's 1E): you send your partner up to the stands and take the two of them alone, one after the other, on
+# one team and no rest between. R20SOL and R20ILA are each fight from full health, to see which of the two is the wall.
+door = { :SOL => [:DOCTOR_SOLIS, "Dr. Solis", 3], :ILA => [:FIXER_ILANA, "Ilana", 5] }
+door.each { |k, foe| WR::FIGHTS["R20#{k}"] = WR4.story(*foe, 18, 0, :PRISM_ARENA, "Ch20 the Eighteenth Door: #{foe[1]} on her own, you at full health (Prism Arena)") }
+WR::FIGHTS["R20DOOR"] = WR4.story(*door[:SOL], 18, 0, :PRISM_ARENA, "Ch20 the Eighteenth Door: Dr. Solis, then Ilana, one team, no rest (Prism Arena)").merge(
+  :start => proc {
+    door.values.all? { |foe| setBattleRule("canLose"); setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(*foe) }
+  })
+
 # Early Faces (Trials 020, 2026-12-22): later characters fought early, all optional. Ch3's is one dragon far over the
 # team's level and is meant to be lost; the tag has Kaito beside you.
 def pbReceiveItem(_item, *_a); return true; end     # their parting gifts: nothing to show here
