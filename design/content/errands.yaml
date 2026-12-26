@@ -3293,6 +3293,34 @@ errands:
   after: Rebuilt my chimney baffle off that flame-cone. Forged four crisp steel springs before lunch!
   accept: Ha—bring any Fire-type right back to my Cogsworth forge and let's wake these coals!
   decline: Back to pumping squeaky leather bellows by hand till you return, then.
+- id: ER_C15_11
+  kind: fetch
+  chapter: 15
+  giver_map: 800
+  giver_cell:
+  - 77
+  - 46
+  giver_spec: 800_the_noonless_road.yaml
+  item: ULTRABALL
+  qty: 3
+  trial: ANTUMBRA
+  reward:
+    money: 2400
+    items:
+    - - EXPCANDYXL
+      - 2
+  giver: Noonless Road Ranger
+  sprite: NPC 25
+  title: Three Short
+  summary: Bring the ranger 3 Ultra Balls.
+  offer:
+  - Something has been nesting in the slag heaps past the last marker, and it is too quick for the Great Balls they issue us.
+  - Could you spare 3 Ultra Balls? I only need it tagged. Then it goes free.
+  waiting: Still after those 3 Ultra Balls? Any Poké Mart this side of Cogsworth stocks them.
+  done: Three Ultra Balls. That will do it. Here, for your trouble, and thank you.
+  after: Tagged it on the second throw. An old Mawile, with a ring through its jaw from somebody's survey before mine.
+  accept: Good. Three Ultra Balls, and I will be right here by the marker.
+  decline: Fair enough. I will keep throwing what I have.
 - id: ER_C16_1
   kind: show
   chapter: 16

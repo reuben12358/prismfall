@@ -1266,6 +1266,13 @@ maps:
       trigger: action
       condition: var(102) >= 15
       note: The Lost Beads (128_Quests_Errands.rb); placed by mapgen/layouts/story_zzz_errands.py.
+    - name: ER Noonless Road Ranger
+      key: ER_C15_11
+      near: (77,46)
+      sprite: NPC 25
+      trigger: action
+      condition: var(102) >= 15
+      note: Three Short (128_Quests_Errands.rb); placed by mapgen/layouts/story_zzz_errands.py.
   801:
     name: The Slag Mesa
     events:

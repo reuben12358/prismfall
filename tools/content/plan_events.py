@@ -38,7 +38,7 @@ RB = os.path.join(ROOT, 'plugins', 'Prismfall Trials', '145_EventMons_Wave.rb')
 # chapter: (gifts, statics, trades, eggs) - the 2026-12-20 shortfall per chapter, split between the four
 QUOTA = {1: (5, 3, 2, 2), 2: (7, 4, 3, 3), 3: (8, 5, 4, 2), 4: (1, 0, 0, 0), 5: (3, 3, 2, 0), 6: (2, 2, 2, 0),
          7: (3, 3, 3, 0), 8: (5, 5, 4, 0), 9: (1, 1, 0, 0), 10: (5, 4, 4, 0), 11: (2, 2, 1, 0), 12: (6, 5, 4, 0),
-         13: (1, 1, 1, 0), 15: (3, 2, 2, 0), 17: (4, 4, 3, 0)}
+         13: (1, 1, 1, 0), 15: (3, 3, 2, 0), 17: (4, 4, 3, 0)}
 KINDS = ('gift', 'static', 'trade', 'egg')
 PEOPLE = {'town', 'route'}
 PER_MAP = 3

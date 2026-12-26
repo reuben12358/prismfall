@@ -118,6 +118,7 @@ tr::SPEAKERS.merge!({
   :ER_C15_8_G => "Cogsworth Engineer",
   :ER_C15_9_G => "Noonless Road Pilgrim",
   :ER_C15_10_G => "Cogsworth Smith",
+  :ER_C15_11_G => "Noonless Road Ranger",
   :ER_C16_1_G => "Moon Market Collector",
   :ER_C17_1_G => "Throat Cave-Guide",
   :ER_C17_2_G => "Gloamwood Woodcutter",
@@ -1313,6 +1314,16 @@ tr.quest(:ER_C15_10, {
     :offer => [[:ER_C15_10_G, :neutral, "Cogsworth steam keeps dragging my hearth below white-heat—need to study a true Fire-type's flame-draft to tune my bellows."], [:ER_C15_10_G, :neutral, "Got a Fire-type in your belt willing to flare once by my flue?"], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C15_10_G, :neutral, "Ha—bring any Fire-type right back to my Cogsworth forge and let's wake these coals!"]]], ["Not now.", [[:ER_C15_10_G, :neutral, "Back to pumping squeaky leather bellows by hand till you return, then."]]]] }],
     :turnin => [{ :if => "party_has_type(:FIRE)", :then => [[:ER_C15_10_G, :neutral, "WHOOSH—pure blue-white heat with zero smoke! Saw the exact airflow angle I missed—take this!"], { :complete => true }], :else => [[:ER_C15_10_G, :neutral, "No Fire-type travelling with you yet? Bring one by so we can wake this sluggish hearth!"]] }],
     :after => [[:ER_C15_10_G, :neutral, "Rebuilt my chimney baffle off that flame-cone. Forged four crisp steel springs before lunch!"]]
+  } })
+tr.quest(:ER_C15_11, {
+  :trial => :ANTUMBRA, :title => "Three Short", :giver => "Noonless Road Ranger", :map => 800, :where => "The Noonless Road", :rank => 1, :points => 1,
+  :chapter => 15, :unlock => "badges >= 14", :tags => [:errand, :fetch], :summary => "Bring the ranger 3 Ultra Balls.",
+  :steps => { :ask => "Bring the ranger 3 Ultra Balls." },
+  :reward => { :money => 2400, :items => [[:EXPCANDYXL, 2]] },
+  :scenes => {
+    :offer => [[:ER_C15_11_G, :neutral, "Something has been nesting in the slag heaps past the last marker, and it is too quick for the Great Balls they issue us."], [:ER_C15_11_G, :neutral, "Could you spare 3 Ultra Balls? I only need it tagged. Then it goes free."], { :choice => "Help?", :options => [["I'll do it.", [{ :accept => true }, [:ER_C15_11_G, :neutral, "Good. Three Ultra Balls, and I will be right here by the marker."]]], ["Not now.", [[:ER_C15_11_G, :neutral, "Fair enough. I will keep throwing what I have."]]]] }],
+    :turnin => [{ :if => "item_qty(:ULTRABALL) >= 3", :then => [{ :take => [:ULTRABALL, 3] }, [:ER_C15_11_G, :neutral, "Three Ultra Balls. That will do it. Here, for your trouble, and thank you."], { :complete => true }], :else => [[:ER_C15_11_G, :neutral, "Still after those 3 Ultra Balls? Any Poké Mart this side of Cogsworth stocks them."]] }],
+    :after => [[:ER_C15_11_G, :neutral, "Tagged it on the second throw. An old Mawile, with a ring through its jaw from somebody's survey before mine."]]
   } })
 tr.quest(:ER_C16_1, {
   :trial => :NADIR, :title => "Red Steel", :giver => "Moon Market Collector", :map => 423, :where => "Underveil - Moon Market", :rank => 1, :points => 1,

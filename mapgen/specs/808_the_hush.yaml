@@ -409,4 +409,33 @@ events:
   at: [34, 21]
   item: TM61
   story: kit_items
+- type: event
+  name: EW static BISHARP
+  at: [38, 10]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {se: Cries/BISHARP}
+    - A Bisharp kneels in the middle of the Hush with its blades laid across its knees. It looks up, and it has plainly been waiting for somebody worth standing up
+      for.
+    - choices: [Approach it., Leave it be.]
+      branches:
+      - - if: '[:won, :caught].include?(pf_event_battle(:EW_C15_STATIC_3))'
+          then:
+          - selfswitch: [A, true]
+      - []
+      cancel: 2
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/BISHARP, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  story: event_wave
 raw: data/raw/808.npy

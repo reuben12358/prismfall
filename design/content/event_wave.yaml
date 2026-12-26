@@ -2426,3 +2426,16 @@ events:
     kind: show
     type: BUG
   cost_line: It only settles next to another {type} type. Bring one along and it's yours.
+- id: EW_C15_STATIC_3
+  kind: static
+  chapter: 15
+  map: 808
+  spec: 808_the_hush.yaml
+  cell:
+  - 38
+  - 10
+  species: BISHARP
+  name: ''
+  sprite: Followers/BISHARP
+  look: A Bisharp kneels in the middle of the Hush with its blades laid across its knees. It looks up, and it has plainly been waiting for somebody worth
+    standing up for.

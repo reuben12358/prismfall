@@ -5,7 +5,7 @@
 > Map IDs are current `maps.json` IDs (names change; IDs don't). Chapters and order follow SPINE Revision 14.
 > **Status:** *wired* = scenes written and testable (map events in `design/TRIAL_EVENTS.yaml`); *designed* = `:stub`, off the boards until wired.
 
-**306 quests** (306 wired, 0 designed) across 9 Trials.
+**307 quests** (307 wired, 0 designed) across 9 Trials.
 
 | Trial | Quests | Wired |
 |---|---|---|
@@ -15,7 +15,7 @@
 | The Gutter Book (Nadir) | 19 | 19 |
 | The Trial by Flames (Ashkaar) | 27 | 27 |
 | The Rolls of Unearthing (Ossaria) | 32 | 32 |
-| The Rite of Reflection (Antumbra) | 29 | 29 |
+| The Rite of Reflection (Antumbra) | 30 | 30 |
 | The Hall of Petitions (Crownhaven) | 11 | 11 |
 | The Registry (Velmora) | 32 | 32 |
 
@@ -157,8 +157,8 @@
 | **The Hearth in the Whiteout** `IS_YUKI_HEARTH` | 11 | `badges >= 9` | Rimeholt Guide · Rimeholt Snowfield (300) | ★★★ · 62 | Investigate the Froslass Yuki-onna myth on Lake Rime — discovering a grieving spirit freezing footprints only to steer travellers away from thin crevasses. | DAWNSTONE, ICYROCK; +3 pts |  | wired |
 | **A Sand-Digger** `ER_C11_1` | 11 | `badges >= 10` | Anchorhold Trader · Anchorhold (730) | ★ ·  | Show the trader a Sandshrew. | $1800, EXPCANDYL x3; +1 pts |  | wired |
 | **The Lost Ledger** `ER_C11_3` | 11 | `badges >= 10` | Rime Keep Steward · Skaldfast - Rime Keep (922) | ★ ·  | Find the steward's ledger in the Lower Gantries. | $1800, EXPCANDYL x3; +1 pts |  | wired |
-| **The Saga of the Glass Dunes** `IS_SAGA_OF_THE_ICE` | 15 | `(badges >= 18 && var(167) >= 4 && choice(:ch12_ruin_ponr) != :ruin) or (!switch(195) && badges >= 13)` | Bersi Gullsong · Skaldfast (921) | ★★★★★ · 92 | Bersi wants to sing the war. Truthfully, for once. He needs a witness who stood on the glass. | THROATSPRAY; +5 pts | War choices (war_climax / war_terms): the saga's words follow what you chose | wired |
 | **The Causeway Matriarch** `IS_CAUSEWAY_MATRIARCH` | 18 | `badges >= 16` | the Matriarch · the Frostflat Causeway at low tide (560) | ★ · 87 | A Kangaskhan the size of a hut has taken the Frostflat Causeway. | KANGASKHANITE; +3 pts |  | wired |
+| **The Saga of the Glass Dunes** `IS_SAGA_OF_THE_ICE` | 19 | `(badges >= 18 && var(167) >= 4 && choice(:ch12_ruin_ponr) != :ruin) or (!switch(195) && badges >= 13)` | Bersi Gullsong · Skaldfast (921) | ★★★★★ · 92 | Bersi wants to sing the war. Truthfully, for once. He needs a witness who stood on the glass. | THROATSPRAY; +5 pts | War choices (war_climax / war_terms): the saga's words follow what you chose | wired |
 
 ### The Prize Exchange — Zenith
 
@@ -316,6 +316,7 @@
 | **Patching Up** `ER_C15_1` | 15 | `badges >= 14` | Noonless Road Traveller · The Noonless Road (800) | ★ ·  | Bring the traveller 2 Potions. | $2400, EXPCANDYXL x2; +1 pts |  | wired |
 | **Road Wounds** `ER_C15_6` | 15 | `badges >= 14` | Noonless Road Medic · The Noonless Road (800) | ★ ·  | Bring the medic 4 Super Potions. | $2400, EXPCANDYXL x2; +1 pts |  | wired |
 | **The Lost Beads** `ER_C15_9` | 15 | `badges >= 14` | Noonless Road Pilgrim · The Noonless Road (800) | ★ ·  | Find the pilgrim's prayer beads in the Barrow Sanctum. | $2400, EXPCANDYXL x2; +1 pts |  | wired |
+| **Three Short** `ER_C15_11` | 15 | `badges >= 14` | Noonless Road Ranger · The Noonless Road (800) | ★ ·  | Bring the ranger 3 Ultra Balls. | $2400, EXPCANDYXL x2; +1 pts |  | wired |
 | **Dreamwalker** `AN_SHIV` | 18 | `badges >= 17` | Lector Saffi Ivarne · the dusk-chapels of Gloaming (440) | ★★★★ · 89 | A stranger has been walking through other people's dreams in Gloaming and leaving them better rested. The Lectors want a word. | MAGICALSEED; +3 pts | CAMEOS.md #7 'Dreamwalker' (FESTIVAL_SHIV) | wired |
 | **The Smile Behind the Glass** `AN_SMILE_BEHIND_GLASS` | 21 | `badges >= 18` | Lector Saffi Ivarne · the Speculum, Lucent (346) | ★★ · 92 | MIRROR-WRITING: Somebody's reflection in the Speculum is smiling with too many teeth. | MAWILITE; +3 pts |  | wired |
 
@@ -5284,7 +5285,7 @@ After the Thaw, the lower town is going under. Three families won't leave withou
 
 #### The Saga of the Glass Dunes (`IS_SAGA_OF_THE_ICE`)
 
-*Chapter 15 · Bersi Gullsong, Skaldfast (map 921) · rank 5 · 5 points · unlock `(badges >= 18 && var(167) >= 4 && choice(:ch12_ruin_ponr) != :ruin) or (!switch(195) && badges >= 13)`*
+*Chapter 19 · Bersi Gullsong, Skaldfast (map 921) · rank 5 · 5 points · unlock `(badges >= 18 && var(167) >= 4 && choice(:ch12_ruin_ponr) != :ruin) or (!switch(195) && badges >= 13)`*
 
 Bersi wants to sing the war. Truthfully, for once. He needs a witness who stood on the glass.
 
@@ -11490,6 +11491,40 @@ Find the pilgrim's prayer beads in the Barrow Sanctum.
 
 - *Resting in an alcove of Barrow Sanctum lies a strung circle of dark cedar prayer-beads, worn satin-smooth by decades of thumbs.*
 - [quest step: report]
+
+#### Three Short (`ER_C15_11`)
+
+*Chapter 15 · Noonless Road Ranger, The Noonless Road (map 800) · rank 1 · 1 points · unlock `badges >= 14`*
+
+Bring the ranger 3 Ultra Balls.
+
+**Quest log steps:** `ask`: Bring the ranger 3 Ultra Balls.
+
+**Reward:** $2400, EXPCANDYXL x2; +1 pts. **Touches:** .
+
+**Scene `offer`** (event: `pf_quest_run(:ER_C15_11, :offer)`)
+
+- **Noonless Road Ranger** _(neutral)_: Something has been nesting in the slag heaps past the last marker, and it is too quick for the Great Balls they issue us.
+- **Noonless Road Ranger** _(neutral)_: Could you spare 3 Ultra Balls? I only need it tagged. Then it goes free.
+- **CHOICE:** Help?
+  - > I'll do it.
+    - [quest accepted]
+    - **Noonless Road Ranger** _(neutral)_: Good. Three Ultra Balls, and I will be right here by the marker.
+  - > Not now.
+    - **Noonless Road Ranger** _(neutral)_: Fair enough. I will keep throwing what I have.
+
+**Scene `turnin`** (event: `pf_quest_run(:ER_C15_11, :turnin)`)
+
+- [if `item_qty(:ULTRABALL) >= 3`]
+  - [hand over ULTRABALL]
+  - **Noonless Road Ranger** _(neutral)_: Three Ultra Balls. That will do it. Here, for your trouble, and thank you.
+  - [quest complete]
+- [else]
+  - **Noonless Road Ranger** _(neutral)_: Still after those 3 Ultra Balls? Any Poké Mart this side of Cogsworth stocks them.
+
+**Scene `after`** (event: `pf_quest_run(:ER_C15_11, :after)`)
+
+- **Noonless Road Ranger** _(neutral)_: Tagged it on the second throw. An old Mawile, with a ring through its jaw from somebody's survey before mine.
 
 ### The Hall of Petitions
 

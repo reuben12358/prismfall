@@ -338,7 +338,7 @@ tr.quest(:IS_SINKING_QUARTER, {
 #===============================================================================
 tr.quest(:IS_SAGA_OF_THE_ICE, {
   :trial => :ISENMAR, :title => "The Saga of the Glass Dunes", :giver => "Bersi Gullsong", :map => 921,
-  :where => "Skaldfast", :rank => 5, :points => 5, :rec_level => 92, :chapter => 15,
+  :where => "Skaldfast", :rank => 5, :points => 5, :rec_level => 92, :chapter => 19,
   # On the new story Skaldfast opens in Chapter 13 and the Battle of the Glass Dunes is the end of Chapter 18 (V167
   # RB_CH18_STEP 4), so "you stood on the glass" has to wait for it; nobody sings it for the Ruin route, which never went.
   # There the war is always stopped by then (the ceasefire, or the line you held), and the old war flags are never set.

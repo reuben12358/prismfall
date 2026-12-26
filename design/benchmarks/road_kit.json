@@ -4103,6 +4103,7 @@
           "STEELIUMZ": 2,
           "STEELIXITE": 1,
           "SWAMPERTITE": 2,
+          "THROATSPRAY": 1,
           "TOXICORB": 99,
           "TWISTEDSPOON": 13,
           "TYRANITARITE": 1,
@@ -4497,6 +4498,7 @@
           "STEELIUMZ": 2,
           "STEELIXITE": 1,
           "SWAMPERTITE": 2,
+          "THROATSPRAY": 1,
           "TOXICORB": 99,
           "TWISTEDSPOON": 13,
           "TYRANITARITE": 1,
@@ -15903,6 +15905,15 @@
       "n": 1,
       "road": false,
       "where": "quest IS_HARPOON_RITE",
+      "gym": false
+    },
+    {
+      "ch": 19,
+      "kind": "held",
+      "id": "THROATSPRAY",
+      "n": 1,
+      "road": false,
+      "where": "quest IS_SAGA_OF_THE_ICE",
       "gym": false
     },
     {

@@ -197,6 +197,9 @@ def registries(plugins, maps_plugins):
         R['quest'].update(re.findall(r'(?:stub|pg_boss_chain)\.call\(\s*:([A-Z][A-Z0-9_]*)', t))
         R['quest'].update(re.findall(r'pf_reboot_simple_quest\(\s*\w+\s*,\s*:([A-Z][A-Z0-9_]*)', t))
         R['eventmon'].update(re.findall(r'(?:\b[a-z_]+|EventMons)\.(?:register|call)\(\s*:([A-Z][A-Z0-9_]*)\s*,\s*\{', t))
+        # a register lambda called with the id and the species: `pg_legend.call(:PG_TAPUKOKO, :TAPUKOKO, 92, ...)`
+        # (Trials 138). Until 2026-12-26 nothing on a map named one of these, so the gap never showed.
+        R['eventmon'].update(re.findall(r'\b[a-z_]+\.call\(\s*:([A-Z][A-Z0-9_]*)\s*,\s*:[A-Z][A-Z0-9_]*\s*,\s*\d+\s*,', t))
         # table-driven registrations: rows `[:PG_X, :SPECIES, lv, ...]` fed to a register lambda, and interpolated ids
         # `legend.call(:"PG_ROAM_#{sp}", ...)` over rows `[:SPECIES, lv, ...]` in the same file
         if re.search(r'\b[a-z_]+\.call\(\s*(?:id|:")', t):

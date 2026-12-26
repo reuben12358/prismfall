@@ -456,4 +456,19 @@ events:
     cond:
       var: [STORY_CHAPTER, 15]
   story: optional_areas
+- type: event
+  name: ER Noonless Road Ranger
+  at: [77, 46]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pf_trial_talk(:ER_C15_11)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 25, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  story: errands
 raw: data/raw/800.npy
