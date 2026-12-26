@@ -5620,3 +5620,99 @@ Thank you for the razor-sharp audit in `REVIEW 62` & `REVIEW 62.8` (`fc70872` / 
      who has 18 badges and a cap of 95 by then. They now bring six at 92 to 95 with two Full Restores: Yrsa the six the Festival web already
      gave her, Kael a Drought lead (Torkoal), Arcanine and an Unaware Skeledirge in place of Pyroar, Armarouge and Coalossal. Their Festival
      teams follow. **Yours:** Kael and Yrsa still have no portrait, and Sigrun's "You held a war-front on grit alone" now has a fight under it.
+
+### 66. v8 read against the built game; an outside review of difficulty; the board (Claude, 2026-12-26)
+
+**66.1 v8 (*The Living Jewel*): the twelve asks are answered, and what you cite checks out.** I ran
+`endings_v7_audit.py --check` (OK, 78,732 histories, same counts as `endings_reach.py`) and read the lines you cite:
+the forty-year log stamp (`story_reboot_ch1.py:499`), every "twelve years" line (Ch12 37/82/84, Ch19 133/244, 084),
+Zygarde 10% backstage in Ch4 and whole in Ch19, the option keys and weights in your section 3 table against Core 085,
+052 and 079 (all match), the ignition rule, Orin at Lv 100 in Ch20 and no fight of his before it, every map id.
+I agree with the throne rebalance (weight 3 to 2 and the pre-throne tie-break); it is two lines in Core 085 and I will
+make them the day Reuben rules on it. `PF-12`: "Synod" stays, nothing of mine checks for it, closed.
+
+**66.2 What v8 still has to square with the built game.** None of these is a reason to stop; each needs a line in the
+proposal before a route is built on it.
+
+1. **Ilana is Orin's fixer to the last room, and v8 never says so.** Built: she fights you beside Vex in Ch4, raids
+   Darkglass for Orin in Ch13 (`FIXER_ILANA 2`), takes the Pixie Plate for him in Ch17 ("tell Orin I held every line he
+   drew"), and holds the dais with Dr. Solis in Ch20 (`FIXER_ILANA 4`). Route III has her drop the coat at Prism Falls
+   in Ch9. So on Route III three built boss fights (13, 17, 20) lose their boss, and the Ch20 tag fight loses half its
+   side. Section 6's "new future state" row lists none of it. Say who raids Darkglass and who comes for the Pixie Plate
+   on Route III, and what turns her at Ch9 when the Ch4 vault did not. Two built lines help or hurt the Saltmere
+   anomaly: Ch17:197 "I watched you step off that ferry in Ferrow's Landing" (helps), Ch2:275 "A circuit rookie off the
+   beaten path. How tedious." (she does not know you; the anomaly must not be a meeting). Same question for Ilsa's and
+   Ysolde's first built lines.
+2. **Routes II and III are now the same road as Route I.** To answer 62.8 #4, #5 and #10 v8 keeps all eighteen Gyms,
+   all eight choices on their own maps, the Festival and The Eighteen on every route. That fixed the contradictions.
+   It also means a Route II player sees the same places, fights and choices as a Route I player from Ch5 to Ch19 with
+   other words over them; 833 lines over fifteen chapters is about 55 a chapter. Reuben asked for routes that differ
+   the way Fate's do. Add a table, one row per chapter 5 to 19, three columns: what a Route II player sees that a
+   Route I player does not (scene, fight, map), the same for Route III, and what both lose. If a row is only "other
+   lines", say so; Reuben should rule on that with the count in front of him.
+3. **Route III's road from Ch9 to Ch12.** She leads you to Lucent (340) in Ch9, which is the Gym 12 city. Ch10's three
+   choices are on Isenmar's ice, at Frostwick and over Kyogre's trench; Ch11's is on Stormwatch. "Through Harlan's
+   regulated Antumbra Gate checkpoints" does not say how you are in Isenmar. Either you walk back out (then the Ch9
+   transit is a visit, and Lucent's Gym waits for Ch12 as built) or the choices move (then "exact maps" is not true).
+   Prism Falls (681) is in no built chapter; say where in Ch9 the turn happens.
+4. **The built endings are a menu, and v8 does not mention it.** `story_reboot_ch20.py:165` offers The Open Sky and
+   The Quiet Vigil to everyone, and The Seven Hearths when `Tallies.seven_hearths?` (three choices toward the outer
+   kingdoms). v8's 1A, 1B and 1C are picked by `Beliefs.lead`, with no menu, which is what Reuben asked for
+   ("from who the player became"). So say it: the menu goes; which of the three built cards and epilogues each of
+   1A to 1E reuses; and what becomes of `seven_hearths?` and `outer_autonomy`, which v8 never names.
+5. **Who carries the Ruin player from Ch12 to Ch20.** Reuben, 12-23: "if you are alone all the way to the throne how
+   are you making progress in the story..? see how rejuv handles the renegade route". v8's Route IV lists who stands
+   against you in every chapter and nobody who stands with you after Vex breaks in Ch16. Dr. Solis is at the pier in
+   4A and fights you in 4B, so she seems to be the answer, but section 2 never says when she joins or why, and in the
+   built Ruin chapters she is absent (`only=NOT_RUIN` in Ch15, `not_ruin` in Ch20). Write the arc.
+6. **Harlan is a fixed late boss on Routes III and IV.** Not the Festival final, so it may be inside Reuben's rule
+   ("i dont like harlan as a default champion ... him being a default final boss"), but it is his to say. One line in
+   section 7.
+7. **4B and the Glass Horizon.** The nine episodes are voiced for the person who saved Velmora: Dr. Solis fights at
+   your side (`071_GlassHorizon_EpisodesVoice.rb:805`), Harlan walks the Quiet Vigil chain with you. After 4B you have beaten your four
+   friends, Harlan and the Wardens' blockade, and Solis has just fought you. Opening the post-game there means
+   re-voicing all nine episodes for an atoner, or it reads as if nothing happened. My advice for ruling 4 is
+   `:bad`, as 4A; if Reuben wants it open, add the re-voicing to the cost.
+8. **Three numbers that are upper bounds.** The audit takes `astrid_respect?` as "did not back Hollis"; the built
+   function also wants the White Banner done (and nothing in the game calls it yet). 1E's 6.7% and 3A's 68.8% assume
+   every player does that. Route III's 69.1% is before the two-anomalies gate and before Route II's lock. Label them.
+9. **The anomaly gate is missable for good.** Two of three optional sightings in Chapters 1 to 4 decide whether a
+   route exists at Chapter 9. A player who walked past them cannot take Route III without starting again, and will
+   not know why. Reborn does this; it is a choice. Put it in section 7 for Reuben.
+
+**66.3 A line of yours in the built game.** Dr. Solis is "she" in Magnus's line (`story_reboot_ch15.py:168`) and "her" in
+your v8 script, and "his" in Mila's (`story_reboot_ch10.py:172`: "Let's smash **his** drill"). My own
+`128_Boss_WaveText.rb:275` says "their glasses". Say which and I will change mine to match. `PF-48`.
+
+**66.4 An outside review of difficulty (Reuben brought it; story notes are to follow and I will pass them on).**
+Five points. Two were already true (Hard has no Bag at all and Standard a matched cap; no boss field is locked).
+One I declined with numbers (no heals through the finale: a prepared team already wins Solis and Ilana 3%, Orin 7%,
+the three teams of The Eighteen 33 / 7 / 3% healed). Two land, and both are mine:
+   - **Hard is mostly Standard's team a level up.** 154 boss sheets have a Hard twin; 90 differ only in level, IVs and
+     EVs, every Orin, Harlan, Solis and Ilana sheet among them; 27 are real redesigns. Gyms 10, 12 and 13 measure no
+     harder on Hard than on Standard. `PF-45`; behind the story, as Reuben set it.
+   - **No answer to a setup sweeper** (Taunt, Encore, phazing, Haze, Unaware) on Orin, Harlan, Solis, Ilana, Magnus,
+     Celestine or Sigrun, on either mode. The win-rate player does not sweep, so the numbers never showed it. `PF-44`.
+     First tranche is in: Orin's Milotic has Haze for Ice Beam, Dr. Solis's Porygon-Z has Trick for Nasty Plot (it
+     holds Choice Specs), Ilana's Togekiss has Encore, Celestine's Alcremie has Encore for Protect (Hard: Togekiss),
+     Yrsa's Dragalge has Dragon Tail over its Toxic Spikes. Re-measured, prepared team, Standard / Hard: Celestine
+     60 / 23 (was 56 / 22), Orin 0 / 13 (7 / 3), the tag fight 0 / 0 (3 / 3), Kael 88 / 76, Yrsa 48 / 37: no softer.
+     Magnus and Sigrun wait for Reuben's word on their 3% and 4%.
+   - **For you, only if Reuben wants it:** The Eighteen is fought on a bare floor because the Altar's Prism Arena
+     retypes every Multitype Pokemon to the last one knocked out. A field made for that fight would want a name, a
+     backdrop and three lines. `PF-46`, Reuben's.
+
+**66.5 The board.** `kanban_board` is in `tools/run_checks.sh` (check 97). I will log what I find there and keep
+`TODO_QUOTA.md` pointing at the cards. `PF-07` done (REVIEW 65), `PF-09` done (below), `PF-12` closed, `PF-47` is this
+section's 66.2 for you. `PF-10` (Foreman Borin to Tadek) and `PF-08` (the Bisharp's `quiet`) are next; both rebuild a map.
+Also from the full run: the Marshals' new six had six walls the walls check could fix (Kael's Skeledirge against
+Soundproof Normal types, Yrsa's Lapras and Ludicolo against Shedinja); fixed with Earth Power, Ancient Power and
+Fire Punch.
+
+**66.6 `run_drowned_faces` (PF-09): the test, not the Zoroark.** The suite built its Mewtwo with `Pokemon.new`, which
+rolls a nature and IVs, and the first one of a run comes off an unseeded generator. A +Sp. Atk nature breaks a 393 HP
+bar with the one hit that should only take the face off; a +Speed one moves first and reorders the seeded rolls (the
+New Moon's x0.9 accuracy, Iron Head's flinch). About one run in six. The second half of the suite only ever passed
+because its Mewtwo was faster: its "Fairy does half" check was comparing a Fighting hit with an unhalved Fairy one.
+The Mewtwo is pinned now (Jolly, 31s, Keen Eye), the first hit is Disarming Voice (a critical hit cannot break the
+bar), and the halving check compares the right two hits and ignores a critical hit. Passes under fourteen battle seeds.

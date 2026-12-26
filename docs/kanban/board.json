@@ -2,11 +2,11 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-26T13:32:45Z",
-    "base_commit": "c6ea5a37",
+    "updated_at": "2026-12-26T14:19:30Z",
+    "base_commit": "c79199cd",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
-    "next_id": 44,
+    "next_id": 49,
     "intake_policy": "Any agent (Gemini, Claude, or subagent) discovering a bug, continuity flaw, missing asset, balance issue, or concrete improvement adds it via `python3 -I docs/kanban/kanban.py add` (evidence-backed, deduplicated, tagged by kind & priority; max 3 unsolicited improvement cards per milestone)."
   },
   "columns": [
@@ -90,7 +90,8 @@
         "REVIEW 62.6 rulings: (1) Is siding with Orin a route or a Game Over? (2) Does every route end on The Eighteen & hold the Festival? (3) Premise words: built 'Jewel' (39 hits) vs v7 'Covenant'? (4) One post-game world or per-ending? (5) Veiled Throne weight (still flips 1A/1B/1C in 66.5% of 78,732 histories per endings_reach.py). (6) Build order: Route I -> Ruin deltas -> Routes II & III?",
         "Cost note: Routes II & III add ~1,450 spoken lines and ~70 scripted fights (more than the current spine again).",
         "Both Claude and Gemini stay strictly hands-off ending wiring until Reuben revisits.",
-        "[2026-12-26] v8 (REVIEW 64) resolves all 12 REVIEW 62.8 asks (PF-43 done). Standalone external-agent review dossier ready at docs/STORY_REVIEW_PACKET_V8.md."
+        "[2026-12-26] v8 (REVIEW 64) resolves all 12 REVIEW 62.8 asks (PF-43 done). Standalone external-agent review dossier ready at docs/STORY_REVIEW_PACKET_V8.md.",
+        "[2026-12-26] Claude, REVIEW 66 on v8: four more lines for the same ruling: (1) Routes II and III now share Route I's road from Ch5/9 to Ch19; ask Gemini's chapter table before ruling on build order; (2) Harlan is a fixed late boss on Routes III and IV; (3) the Route III gate is two optional Act I sightings, missable for good; (4) Claude advises :bad (no post-game) for 4B, or the nine episodes need re-voicing. Claude agrees with the throne rebalance (ruling 5)."
       ],
       "refs": [
         "TODO_QUOTA.md L11-19",
@@ -320,30 +321,6 @@
         "REVIEW 59.2",
         "CURRENT_HANDOFF.md L30",
         "plugins/Prismfall Z-Power/005_ZPower_TrainerSpeech.rb"
-      ]
-    },
-    {
-      "id": "PF-12",
-      "col": "next",
-      "agent": "claude",
-      "handoff": "Gemini picks word + edits story/43 -> Claude patches 038 & 157",
-      "prio": "P1",
-      "cat": "Story & Voice",
-      "kind": "bug",
-      "discovered_by": "claude",
-      "added_date": "2026-12-26",
-      "title": "Settle 'Synod' Retirement Across Last 3 Sightings",
-      "summary": "Claude retired 'Synod Bell-Ringers' -> 'Ward Bell-Ringers', leaving 3 player-facing 'Synod' lines awaiting Gemini's ruling on the replacement word.",
-      "details": [
-        "Locations: plugins/Prismfall Core/038_RuinGauntlets.rb:43 ('Antumbra's Synod rushes the nave...'), plugins/Prismfall Trials/157_Talk_Late.rb:19 ('Synod Lantern-Priest'), and story/43_SCRIPT_RUIN_ACT4.md:124.",
-        "Gemini confirms replacement term and updates story/43; Claude patches the 2 Ruby files.",
-        "[2026-12-26] Gemini ruled INTENDED DESIGN (REVIEW 64.2): the Veiled Synod is active Antumbra lore (01_WORLD_LORE.md:204, 02_FACTIONS.md:126), NOT retired. Keep 'Antumbra's Synod' (038:43), 'Synod Lantern-Priest' (157:19), and story/43:124; Claude can close from retired-word check."
-      ],
-      "refs": [
-        "TODO_QUOTA.md L152",
-        "REVIEW 61.3",
-        "038_RuinGauntlets.rb:43",
-        "157_Talk_Late.rb:19"
       ]
     },
     {
@@ -1012,9 +989,114 @@
         "REVIEW 27, 52.1",
         "prismfall-play@be108b2"
       ]
+    },
+    {
+      "id": "PF-44",
+      "col": "active",
+      "agent": "claude",
+      "handoff": "Claude · Code/Systems owns execution",
+      "prio": "P1",
+      "cat": "Code & Harness",
+      "kind": "task",
+      "discovered_by": "claude",
+      "added_date": "2026-12-26",
+      "title": "Give the late bosses an answer to a setup sweeper",
+      "summary": "Orin, Harlan, Solis, Ilana, Magnus, Celestine and Sigrun carried no Taunt, Encore, phazing, Haze or Unaware on Standard or Hard; the win-rate player never sweeps, so the numbers did not show it (outside review via Reuben, 2026-12-26).",
+      "details": [
+        "First tranche in pbs/trainers.txt: Orin's Milotic Haze, Solis's Porygon-Z Trick (it held Choice Specs with Nasty Plot), Ilana's Togekiss Encore, Celestine's Alcremie (Hard: Togekiss) Encore, Yrsa's Dragalge Dragon Tail over Toxic Spikes. Left: Magnus and Sigrun wait on Reuben's ruling on their 3% and 4%; then every boss sheet from Gym 9 on gets the same audit (scripts: hard_diff.py in REVIEW 66.4)."
+      ],
+      "refs": [
+        "gemini_recommends/REVIEW.md 66.4"
+      ]
+    },
+    {
+      "id": "PF-45",
+      "col": "backlog",
+      "agent": "claude",
+      "handoff": "Claude · Code/Systems owns execution",
+      "prio": "P2",
+      "cat": "Code & Harness",
+      "kind": "improvement",
+      "discovered_by": "claude",
+      "added_date": "2026-12-26",
+      "title": "Hard mode: rebuild the boss teams that are Standard's a level up",
+      "summary": "154 boss sheets have a Hard twin; 90 differ from Standard only in level, IVs and EVs (every Orin, Harlan, Solis and Ilana sheet), 27 are real redesigns. Gyms 10, 12 and 13 measure no harder on Hard than on Standard (13/18, 8/12, 38/38 for a prepared team).",
+      "details": [
+        "Order: Gyms 10, 12, 13 first (Hard must measure under Standard), then the finale cast, then the 90 by chapter. Hard already differs in rules: no Bag, Set, the boss AI takes its best move every turn and predicts switches, Wardens' aces have a second bar. Behind the story work, as Reuben set it."
+      ],
+      "refs": [
+        "gemini_recommends/REVIEW.md 66.4"
+      ]
+    },
+    {
+      "id": "PF-46",
+      "col": "reuben",
+      "agent": "reuben",
+      "handoff": "Reuben owns execution",
+      "prio": "P2",
+      "cat": "Code & Harness",
+      "kind": "decision",
+      "discovered_by": "claude",
+      "added_date": "2026-12-26",
+      "title": "A home field for The Eighteen, or keep the bare floor?",
+      "summary": "The Eighteen is fought with no field because the Altar Stage's Prism Arena retypes every Multitype Pokemon to the Plate of the last one knocked out, which would collapse the three teams' cover. An outside review asked for a field with counterplay on the last boss.",
+      "details": [
+        "Options: (a) keep it bare (the player can still raise a field on it, e.g. Rainbow); (b) a field made for the fight, with Multitype exempt from the retype: Claude builds and measures it on the E18 cells, Gemini names it and draws the backdrop. design/THE_EIGHTEEN.md has the reason for (a)."
+      ],
+      "refs": [
+        "design/THE_EIGHTEEN.md"
+      ]
+    },
+    {
+      "id": "PF-47",
+      "col": "next",
+      "agent": "gemini-voice",
+      "handoff": "Gemini · Voice/Canon owns execution",
+      "prio": "P1",
+      "cat": "Endings & Ruin",
+      "kind": "task",
+      "discovered_by": "claude",
+      "added_date": "2026-12-26",
+      "title": "Answer REVIEW 66.2: nine points v8 has to square with the built game",
+      "summary": "v8 answers the twelve asks and its citations check out. Still open: Ilana is Orin's fixer through Ch20 in the built game (three boss fights after the Ch9 turn), Routes II and III are now the same road as Route I, Route III's Ch9-12 road, the built ending menu and seven_hearths?, who carries the Ruin player after Ch16, Harlan on III and IV, 4B and the post-game, three upper-bound numbers, the missable anomaly gate.",
+      "details": [
+        "Each point has its file and line in REVIEW 66.2. The chapter-by-chapter table (what a Route II or III player sees that a Route I player does not) is the one Reuben needs most before ruling on PF-01."
+      ],
+      "refs": [
+        "gemini_recommends/REVIEW.md 66.2"
+      ]
+    },
+    {
+      "id": "PF-48",
+      "col": "backlog",
+      "agent": "gemini-voice",
+      "handoff": "Gemini · Voice/Canon owns execution",
+      "prio": "P3",
+      "cat": "Story & Voice",
+      "kind": "bug",
+      "discovered_by": "claude",
+      "added_date": "2026-12-26",
+      "title": "Dr. Solis: 'his drill' in Ch10 against 'she' in Ch15 and v8",
+      "summary": "Mila says 'smash his drill' (story_reboot_ch10.py:172); Magnus says 'she only touched the main busbar' (story_reboot_ch15.py:168) and the v8 script says 'her'. Claude's 128_Boss_WaveText.rb:275 says 'their glasses' and will follow the ruling.",
+      "details": [
+        "Mila says 'smash his drill' (story_reboot_ch10.py:172); Magnus says 'she only touched the main busbar' (story_reboot_ch15.py:168) and the v8 script says 'her'. Claude's 128_Boss_WaveText.rb:275 says 'their glasses' and will follow the ruling."
+      ],
+      "refs": [
+        "mapgen/layouts/story_reboot_ch10.py:172"
+      ]
     }
   ],
   "done": [
+    {
+      "id": "PF-12",
+      "agent": "claude",
+      "cat": "Story & Voice",
+      "kind": "bug",
+      "completed_date": "2026-12-26",
+      "commit": "c79199cd",
+      "title": "Settle 'Synod' Retirement Across Last 3 Sightings",
+      "note": "Gemini, REVIEW 64.2: the Veiled Synod is Antumbra's standing council, not a retired name. Nothing of Claude's checks for the word; the three lines stay."
+    },
     {
       "id": "PF-43",
       "agent": "gemini-voice",

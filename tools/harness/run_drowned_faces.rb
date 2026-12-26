@@ -24,8 +24,16 @@ def fresh(mode)
   Prismfall.start_ruin_route(true)
 end
 
+# The player's side is pinned: nature, IVs and ability. Pokemon.new rolls a nature and IVs, and the first one of a run comes
+# off an unseeded generator, so one run in six or so drew a Mewtwo that changed the fight: a +Sp. Atk nature breaks a bar
+# (393 HP) with the one hit that should only take the face off, and a +Speed one moves first, which reorders the seeded
+# rolls (the New Moon's x0.9 accuracy for those who can't see, Iron Head's flinch). Jolly with 31s is faster than the boss
+# (309 against 299); Keen Eye sees in the dark, so no hit of its own is left to chance.
 def mon(species, moves, hp)
   p = Pokemon.new(species, 95)
+  p.nature = :JOLLY
+  GameData::Stat.each_main { |s| p.iv[s.id] = 31 }
+  p.ability = :KEENEYE
   p.moves = moves.map { |m| Pokemon::Move.new(m) }
   p.calc_stats
   p.instance_variable_set(:@totalhp, hp)
@@ -58,7 +66,8 @@ check("the four on the steps, in the order they fell, each with their best", who
 check("each has a move of its own to lend", DF.faces.all? { |_n, pk| DF.borrowed(pk) }, DF.faces.map { |_n, pk| DF.borrowed(pk) }.inspect)
 
 puts "== the fight, Standard"
-$player.party = [mon(:MEWTWO, [:SPLASH, :DAZZLINGGLEAM], 60_000), mon(:BLISSEY, [:SPLASH], 60_000)]
+# Disarming Voice: it can't miss, and even a critical hit is well short of a bar
+$player.party = [mon(:MEWTWO, [:SPLASH, :DISARMINGVOICE], 60_000), mon(:BLISSEY, [:SPLASH], 60_000)]
 see = []
 # hit it once at round 1 (the face comes off), leave it alone for two rounds, then a bar a round
 log = fight(12, see) { |b, r| b.hp = 1 if r >= 4; (r == 1 || r >= 4) ? 1 : 0 }
@@ -90,7 +99,13 @@ log = fight(5, see) do |b, r|
 end
 hits = log.text.scan(/HP \?\?\? \(foe\): (\d+) -> (\d+) \/ (\d+)/).map { |a, z, _t| a.to_i - z.to_i }.select { |d| d > 0 }
 check("it says so when a bar breaks", log.text.include?("It won't fall for Fairy twice."), log.text[-600, 600])
-check("and Fairy does about half of what Fighting does to the next bar", hits.length >= 2 && (hits[0].to_f / hits[1]).between?(0.3, 0.8), hits.inspect)     # the dark moon lifts Dazzling Gleam by about 1.4
+# hits[1] is the Fighting hit; the others are Fairy hits on a bar that has learned Fairy. The dark lifts Dazzling Gleam
+# by about 1.4, so unhalved it would do 1.4 of the Fighting hit, and halved about 0.7 (0.6 to 0.83 with the damage rolls).
+# The smallest Fairy hit is the one compared, so a critical hit on one of them doesn't count; 0.35 leaves room for one on
+# the Fighting hit.
+fairy = hits.length >= 3 ? [hits[0]] + hits[2..] : []
+check("and Fairy does about half of what it would to the next bar", !fairy.empty? && (fairy.min.to_f / hits[1]).between?(0.35, 0.9), hits.inspect)
+check("the Fairy hit that broke the bar landed first, and the Fighting one was not flinched away", log.text[/--- Turn 1 ---.*?--- Turn 2 ---/m].to_s.include?("It won't fall for Fairy twice.") && log.text[/--- Turn 3 ---.*?--- Turn 4 ---/m].to_s.include?("Aura Sphere"), log.text[0, 900])
 fresh(:CASUAL)
 $player.party = [mon(:MEWTWO, [:SPLASH, :DAZZLINGGLEAM], 60_000), mon(:BLISSEY, [:SPLASH], 60_000)]
 log = fight(3, []) { |b, _r| b.hp = 1; 1 }

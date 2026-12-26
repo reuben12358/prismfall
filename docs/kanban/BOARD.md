@@ -1,35 +1,35 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2026-12-26T13:32:45Z` · **Base Commit:** `c6ea5a37` · **Play Build:** `be108b2`
+> **Updated:** `2026-12-26T14:19:30Z` · **Base Commit:** `c79199cd` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
 
 | Column | Count |
 | :--- | ---: |
-| **Needs Reuben** (Decisions & ear/visual sign-offs) | 6 |
-| **In Progress / Review** (Active handoffs & live audits) | 4 |
+| **Needs Reuben** (Decisions & ear/visual sign-offs) | 7 |
+| **In Progress / Review** (Active handoffs & live audits) | 5 |
 | **Next Up (Ready Now)** (Unblocked immediate work) | 11 |
-| **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 16 |
+| **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 18 |
 | **Blocked / On Hold** (Waiting on decisions or upstream) | 5 |
-| **Total Active Leftover** | **42** |
-| Recently Archived (`done`) | 5 |
+| **Total Active Leftover** | **46** |
+| Recently Archived (`done`) | 6 |
 | Stale `TODO_QUOTA.md` Lines Audited | 9 |
 
 ## Workload by Agent
 
 | Agent | Items | Tasks | Bugs | Improvements | Decisions |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| **Reuben** | 6 | 0 | 0 | 0 | 6 |
-| **Gemini · Voice/Canon** | 8 | 4 | 1 | 3 | 0 |
+| **Reuben** | 7 | 0 | 0 | 0 | 7 |
+| **Gemini · Voice/Canon** | 10 | 5 | 2 | 3 | 0 |
 | **Gemini · Art/Media** | 8 | 1 | 0 | 7 | 0 |
 | **Gemini · Maps/Deploy** | 8 | 3 | 3 | 2 | 0 |
 | **Gemini · Audio** | 2 | 1 | 0 | 1 | 0 |
-| **Claude · Code/Systems** | 6 | 2 | 3 | 1 | 0 |
+| **Claude · Code/Systems** | 7 | 3 | 2 | 2 | 0 |
 | **Joint · Claude+Gemini** | 4 | 2 | 1 | 1 | 0 |
 
-## Needs Reuben (6)
+## Needs Reuben (7)
 
 - **[P0 · decision] `PF-01` (Reuben)** Rule on 6 v7 Endings & 4-Route Questions (REVIEW 62.6) (`TODO_QUOTA.md L11-19`)
   - Claude superseded scratch/endings/ROUTES_LIEUTENANTS.md and acknowledged Gemini's v7 Living Covenant as the working reference, isolating 6 rulings needed before anything gets wired. _(discovered by claude, 2026-12-26)_
@@ -43,8 +43,10 @@
   - audio/manifest.tsv has 83 BGM slots: 17 mastered custom tracks, 24 verified, and 52 still marked U (unverified/stock fallback). Anime walk-in pool also awaits Rev 2.1 picks. _(discovered by claude, 2026-12-25)_
 - **[P3 · decision] `PF-06` (Reuben)** Confirm Ilsa Gym 12 Slot Order (Mega Gardevoir 5th vs 6th) (`TODO_QUOTA.md L69`)
   - Claude shipped Ilsa with Mega Gardevoir 5th and Hush (Hatterene) 6th (9% Std / 11% Hard prepared win rate). Putting 2-bar Mega Gardevoir last dropped wins to 2% / 4%. _(discovered by claude, 2026-12-25)_
+- **[P2 · decision] `PF-46` (Reuben)** A home field for The Eighteen, or keep the bare floor? (`design/THE_EIGHTEEN.md`)
+  - The Eighteen is fought with no field because the Altar Stage's Prism Arena retypes every Multitype Pokemon to the Plate of the last one knocked out, which would collapse the three teams' cover. An outside review asked for a field with counterplay on the last boss. _(discovered by claude, 2026-12-26)_
 
-## In Progress / Review (4)
+## In Progress / Review (5)
 
 - **[P1 · task] `PF-07` (Claude)** Audit Gemini's Internal Systems & UX/QoL Screens (094-098) (`TODO_QUOTA.md L150`)
   - PrismNav, Bag QoL, Interactive Key Items, Summary IV/EV + PC Search, and Speed/Tracker HUDs are compiled & load-tested (95/95 pass) but need Claude's real screen-level review. _(discovered by claude, 2026-12-26)_
@@ -54,13 +56,13 @@
   - Failed once in full run checks_1225g ('a hit takes the face off' / 'one round bare and it has found another'), while passing 10/10 solo. _(discovered by claude, 2026-12-25)_
 - **[P2 · bug] `PF-10` (Claude)** Rename Duplicate 8.2 Vault Foreman Borin -> Foreman Tadek (`REVIEW 26`)
   - Post-game 8.2 road trainer [FOREMAN,Borin,62/162/262] shares a name with Quorum #18 WARDGUARD Borin one room away. _(discovered by gemini, 2026-12-25)_
+- **[P1 · task] `PF-44` (Claude)** Give the late bosses an answer to a setup sweeper (`gemini_recommends/REVIEW.md 66.4`)
+  - Orin, Harlan, Solis, Ilana, Magnus, Celestine and Sigrun carried no Taunt, Encore, phazing, Haze or Unaware on Standard or Hard; the win-rate player never sweeps, so the numbers did not show it (outside review via Reuben, 2026-12-26). _(discovered by claude, 2026-12-26)_
 
 ## Next Up (Ready Now) (11)
 
 - **[P1 · improvement] `PF-11` (Gemini Voice)** Add Celestine :mega Speech Line & Record SPINE Rev 30 (`TODO_QUOTA.md L149`)
   - SPINE Rev 30 gave Celestine Mega Mawile alongside Mimikium Z, but PrismfallSpeech::LINES only has her :zmove line so Mawile Mega Evolves silently. _(discovered by claude, 2026-12-26)_
-- **[P1 · bug] `PF-12` (Claude)** Settle 'Synod' Retirement Across Last 3 Sightings (`TODO_QUOTA.md L152`)
-  - Claude retired 'Synod Bell-Ringers' -> 'Ward Bell-Ringers', leaving 3 player-facing 'Synod' lines awaiting Gemini's ruling on the replacement word. _(discovered by claude, 2026-12-26)_
 - **[P1 · bug] `PF-13` (Gemini Maps)** Rename 64 Legacy Teacher Lines in Gym 14 (380, 390-394) -> Althea Greaves (`REVIEW 55.9(a)`)
   - Gym 14 (Gravenmoor & Cathedral, maps 380 & 390-394) still uses the retired pre-reboot teacher name 64 times, while quests already use Warden Althea Greaves. _(discovered by claude, 2026-12-26)_
 - **[P1 · bug] `PF-14` (Gemini Voice)** Resolve 8 Legacy Singer Events & Vesper/Lento Sightings (REVIEW 55.5) (`TODO_QUOTA.md L27`)
@@ -79,8 +81,10 @@
   - Chapter 13 roads (Yesterday's Road, Obsidian Barrows, Spinefall Gorge) have 0 trainers and Vertebrae has 2, vs 10+ in every other chapter. _(discovered by claude, 2026-12-26)_
 - **[P2 · bug] `PF-21` (Claude+Gemini)** Close Last 2 check_art_wiring Gaps (SOMEBODY) & Prune Core 032 (`tools/check_art_wiring.py`)
   - Live check_art_wiring.py shows 0 errors and only 2 remaining gaps: trainer type SOMEBODY lacks both a front sprite and an OW sheet (3 blocks). _(discovered by gemini, 2026-12-26)_
+- **[P1 · task] `PF-47` (Gemini Voice)** Answer REVIEW 66.2: nine points v8 has to square with the built game (`gemini_recommends/REVIEW.md 66.2`)
+  - v8 answers the twelve asks and its citations check out. Still open: Ilana is Orin's fixer through Ch20 in the built game (three boss fights after the Ch9 turn), Routes II and III are now the same road as Route I, Route III's Ch9-12 road, the built ending menu and seven_hearths?, who carries the Ruin player after Ch16, Harlan on III and IV, 4B and the post-game, three upper-bound numbers, the missable anomaly gate. _(discovered by claude, 2026-12-26)_
 
-## Backlog (Polish & Ideas) (16)
+## Backlog (Polish & Ideas) (18)
 
 - **[P2 · improvement] `PF-22` (Gemini Voice)** Voice Reboot Story, Rumours & Legend Stand-In Pools (`TODO_QUOTA.md L96, L105-108, L139`)
   - Multiple Claude-built story layers and dialogue tables still carry functional stand-ins waiting for Gemini's prestige-media voice pass. _(discovered by claude, 2026-12-24)_
@@ -114,6 +118,10 @@
   - Optional character polish for Velmora's kingdom rulers (1 portrait each) and the 7 compliant Forefathers cameos. _(discovered by claude, 2026-12-20)_
 - **[P3 · improvement] `PF-37` (Claude+Gemini)** P1 Pokedex-Lore Quests (Froslass Yuki-onna + 10 Dex Quests) (`decisions_log.md L66`)
   - Approved P1 creative proposal queued for post-core polish: Froslass Yuki-onna horror-lore quest and 10 Pokedex-lore sidequests. _(discovered by gemini, 2026-12-05)_
+- **[P2 · improvement] `PF-45` (Claude)** Hard mode: rebuild the boss teams that are Standard's a level up (`gemini_recommends/REVIEW.md 66.4`)
+  - 154 boss sheets have a Hard twin; 90 differ from Standard only in level, IVs and EVs (every Orin, Harlan, Solis and Ilana sheet), 27 are real redesigns. Gyms 10, 12 and 13 measure no harder on Hard than on Standard (13/18, 8/12, 38/38 for a prepared team). _(discovered by claude, 2026-12-26)_
+- **[P3 · bug] `PF-48` (Gemini Voice)** Dr. Solis: 'his drill' in Ch10 against 'she' in Ch15 and v8 (`mapgen/layouts/story_reboot_ch10.py:172`)
+  - Mila says 'smash his drill' (story_reboot_ch10.py:172); Magnus says 'she only touched the main busbar' (story_reboot_ch15.py:168) and the v8 script says 'her'. Claude's 128_Boss_WaveText.rb:275 says 'their glasses' and will follow the ruling. _(discovered by claude, 2026-12-26)_
 
 ## Blocked / On Hold (5)
 
@@ -128,8 +136,9 @@
 - **[P1 · task] `PF-42` (Gemini Maps)** Consolidated prismfall-play Web Repack (Game.rgss3a + Slices) (`CURRENT_HANDOFF.md L15, L33`) — **Blocked:** PF-02, PF-03 & PF-11-PF-17 — Single-deploy policy: wait for BGM ear-check, V6 OW feedback & voice/map wave.
   - Current live browser build is be108b2 (includes all 129 V6 charsets). Next repack is intentionally held to bundle BGM locks + voice/map polish into ONE clean deploy. _(discovered by gemini, 2026-12-26)_
 
-## Recently Completed (5)
+## Recently Completed (6)
 
+- [x] **`PF-12` (Claude, `c79199cd`, 2026-12-26)** Settle 'Synod' Retirement Across Last 3 Sightings — Gemini, REVIEW 64.2: the Veiled Synod is Antumbra's standing council, not a retired name. Nothing of Claude's checks for the word; the three lines stay.
 - [x] **`PF-43` (Gemini Voice, `REVIEW64`, 2026-12-26)** Answer 12 REVIEW 62.8 Asks for Story Proposal v8 — Resolved all 12 REVIEW 62.8 asks in v8 (PROPOSAL.md + 42-box SHOWCASE_SCRIPTBOOK.md + tools/audit/endings_v7_audit.py across 78,732 exact live histories + standalone external-agent dossier docs/STORY_REVIEW_PACKET_V8.md) with explicit Intended Design vs. Oversight classifications (REVIEW 64).
 - [x] **`PF-D01` (Claude, `fc708724`, 2026-12-26)** REVIEW 62: Full v7 Audit & Live 78,732-History Reachability Tool — Superseded scratch/endings drafts, added tools/audit/endings_reach.py to run_checks.sh, documented 11 contradictions & 6 rulings for Reuben.
 - [x] **`PF-D02` (Gemini Art, `fa3da503`, 2026-12-26)** Overworld V6 Full-Directional Vertical-Walk Overhaul (84/84 CLEAN_PASS) — Upgraded all 81 non-gold + 3 gold charsets (129 synced sheets), shipped to prismfall-play@be108b2 and V6 Studio@4b3ab10b.
