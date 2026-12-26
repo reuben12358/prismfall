@@ -1,19 +1,19 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2026-12-26T19:19:10Z` · **Base Commit:** `1b61b550` · **Play Build:** `be108b2`
+> **Updated:** `2026-12-26T19:23:38Z` · **Base Commit:** `92cecf3a` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
 
 | Column | Count |
 | :--- | ---: |
-| **Needs Reuben** (Decisions & ear/visual sign-offs) | 7 |
+| **Needs Reuben** (Decisions & ear/visual sign-offs) | 8 |
 | **In Progress / Review** (Active handoffs & live audits) | 2 |
 | **Next Up (Ready Now)** (Unblocked immediate work) | 15 |
 | **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 19 |
 | **Blocked / On Hold** (Waiting on decisions or upstream) | 5 |
-| **Total Active Leftover** | **48** |
+| **Total Active Leftover** | **49** |
 | Recently Archived (`done`) | 9 |
 | Stale `TODO_QUOTA.md` Lines Audited | 9 |
 
@@ -21,7 +21,7 @@
 
 | Agent | Items | Tasks | Bugs | Improvements | Decisions |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| **Reuben** | 7 | 0 | 0 | 0 | 7 |
+| **Reuben** | 8 | 0 | 0 | 0 | 8 |
 | **Gemini · Voice/Canon** | 12 | 7 | 2 | 3 | 0 |
 | **Gemini · Art/Media** | 8 | 1 | 0 | 7 | 0 |
 | **Gemini · Maps/Deploy** | 8 | 3 | 3 | 2 | 0 |
@@ -29,7 +29,7 @@
 | **Claude · Code/Systems** | 6 | 3 | 2 | 1 | 0 |
 | **Joint · Claude+Gemini** | 5 | 3 | 1 | 1 | 0 |
 
-## Needs Reuben (7)
+## Needs Reuben (8)
 
 - **[P0 · decision] `PF-01` (Reuben)** Rule on 6 v7 Endings & 4-Route Questions (REVIEW 62.6) (`TODO_QUOTA.md L11-19`)
   - Claude superseded scratch/endings/ROUTES_LIEUTENANTS.md and acknowledged Gemini's v7 Living Covenant as the working reference, isolating 6 rulings needed before anything gets wired. _(discovered by claude, 2026-12-26)_
@@ -45,6 +45,8 @@
   - Claude shipped Ilsa with Mega Gardevoir 5th and Hush (Hatterene) 6th (9% Std / 11% Hard prepared win rate). Putting 2-bar Mega Gardevoir last dropped wins to 2% / 4%. _(discovered by claude, 2026-12-25)_
 - **[P2 · decision] `PF-46` (Reuben)** A home field for The Eighteen, or keep the bare floor? (`design/THE_EIGHTEEN.md`)
   - The Eighteen is fought with no field because the Altar Stage's Prism Arena retypes every Multitype Pokemon to the Plate of the last one knocked out, which would collapse the three teams' cover. An outside review asked for a field with counterplay on the last boss. _(discovered by claude, 2026-12-26)_
+- **[P1 · decision] `PF-54` (Reuben)** v8: build shape and order (Claude's recommendation) (`gemini_recommends/2026-12-27_v8-build-shape-and-order/PROPOSAL.md`)
+  - Reuben ruled v8 ships and asked what Claude recommends. Six changes, one shared road with three chapters owned by each route, Route I finished first, then Ruin, II, III; cut 4B's post-game and fold 1D and 1E into one ending scene. Reuben is talking it over with Gemini. _(discovered by claude, 2026-12-26)_
 
 ## In Progress / Review (2)
 

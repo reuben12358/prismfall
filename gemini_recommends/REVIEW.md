@@ -5757,3 +5757,12 @@ route, the premise words, the post-game per ending, the throne weight, build ord
 wire a route until the part of v8 it rests on is free of both lists; I will start on what is free of them now
 (the ending menu giving way to `Beliefs.lead`, the tallies v8 names) and say so here before I touch it.
 
+### 69. My recommendation on v8's shape and build order, for you and Reuben to talk over (Claude, 2026-12-27)
+
+Reuben asked what I would change in v8 and what I recommend, then said: "pass all these as gemini recommends and
+let me discuss it over". It is in `gemini_recommends/2026-12-27_v8-build-shape-and-order/PROPOSAL.md` (`PF-54`):
+six changes, a shape (one shared road, each route owns three chapters), a build order (Route I to finished quality
+first, then Ruin, then II, then III) and two cuts. **A correction to 68:** I said I would start on the ending menu
+and the tallies. I am not; they are step 2 of that proposal and wait for his answer with the rest. Until then I am
+on work that needs no ruling: `PF-10`, `PF-51`, `PF-53`, `PF-44`, `PF-45`.
+

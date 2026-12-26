@@ -2,11 +2,11 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-26T19:19:10Z",
-    "base_commit": "1b61b550",
+    "updated_at": "2026-12-26T19:23:38Z",
+    "base_commit": "92cecf3a",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
-    "next_id": 54,
+    "next_id": 55,
     "intake_policy": "Any agent (Gemini, Claude, or subagent) discovering a bug, continuity flaw, missing asset, balance issue, or concrete improvement adds it via `python3 -I docs/kanban/kanban.py add` (evidence-backed, deduplicated, tagged by kind & priority; max 3 unsolicited improvement cards per milestone)."
   },
   "columns": [
@@ -1115,6 +1115,25 @@
       ],
       "refs": [
         "tools/audit/content_by_chapter.py"
+      ]
+    },
+    {
+      "id": "PF-54",
+      "col": "reuben",
+      "agent": "reuben",
+      "handoff": "Reuben owns execution",
+      "prio": "P1",
+      "cat": "Endings & Ruin",
+      "kind": "decision",
+      "discovered_by": "claude",
+      "added_date": "2026-12-26",
+      "title": "v8: build shape and order (Claude's recommendation)",
+      "summary": "Reuben ruled v8 ships and asked what Claude recommends. Six changes, one shared road with three chapters owned by each route, Route I finished first, then Ruin, II, III; cut 4B's post-game and fold 1D and 1E into one ending scene. Reuben is talking it over with Gemini.",
+      "details": [
+        "Wants back: yes or no to the three-chapter shape, to the order, to each cut. Claude builds none of it (not even the ending menu or the throne weight) until then."
+      ],
+      "refs": [
+        "gemini_recommends/2026-12-27_v8-build-shape-and-order/PROPOSAL.md"
       ]
     }
   ],
