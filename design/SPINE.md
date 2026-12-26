@@ -1,5 +1,11 @@
 # PROJECT SPINE — "Pokémon Prismfall" (working title)
 
+## >>> REVISION 30 (user, 2026-12-26 14:38): an enemy team may carry a Mega and a Z <<<
+User: "mega or z rule? why not both? both are perfectly fine together for enemies".
+- Rev 23's limits stand as the battle's own: one Mega per trainer, one Z-move per side. A named enemy may hold its one Mega Stone and one Z-crystal on two Pokemon and use both in the same fight. "Never both on one team" was the test's reading, not the user's, and is gone (`tools/harness/run_mega.rb`). Still refused: two stones, or two crystals, on one named team.
+- First use: **Celestine**. Mega Mawile is back (Rev 21) beside Mimikyu's Mimikium Z (Rev 23): Gym 17 and her Ruin-route Gym on Standard and Hard, the Warden's Gauntlet and her Festival-web team in every mode. Her Casual Gym keeps the Z alone.
+- A Z-crystal on a named enemy still needs a story reason (Z_MOVES.md 4); this revision adds no new Z user.
+
 ## >>> REVISION 29 (user, 2026-12-14 19:42): acts END on a multiple of 5; the dojo mentors' catch-up training <<<
 - **Caps:** "make the acts end at the divide by 5 level cap instead". Dorian 25, Tamsin 30, Marisol 35, Rook **40** | Sahar 44, Corvin 48, Brann 52, Kaito **55** | Juno 59, Anja 63, Odessa 67, Ilsa **70** | Bastian 74, Ysolde 78, Magnus 82, Nyx **85** | Celestine 88, Sigrun **90**; the Festival 95, after the Champion 100. Every act climbs 15. Supersedes Revision 28's caps (`design/LEVEL_CURVE.md`).
 - **Catch-up training:** "a trainer inside each of the dojo's who will bring each pokemon up to the previous level cap for you for free if you complete a sidequest post act 1". Mentor Tove on the Kaito Proving Dojo floor (every city's dojo); side quest Open Mats (`SQ_OPEN_MATS`, from four badges); then she raises the party to the last finished act's cap (40, 55, 70, 85, 90; 95 after the Champion), free.

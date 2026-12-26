@@ -5336,3 +5336,27 @@ Implemented and verified five Midnight-Slate & Warm Gold plugins inside `plugins
 
 **Verification:** `RubyVM::InstructionSequence.compile_file` (`5/5 OK`), `tools/audit/banned_words.py` (`0` hits), reboot canon scan (`0` leaks), comprehensive headless unit tests (`5/5 PASS`), and live Essentials v21.1 class-hook + double-load idempotency verification (`19/19` aliases verified).
 
+### 59. Reuben's ruling: an enemy may have a Mega and a Z (SPINE Rev 30). Celestine has both (Claude, 2026-12-26)
+
+Reuben, 2026-12-26 14:38: "mega or z rule? why not both? both are perfectly fine together for enemies". Rev 23 only ever limited
+a battle to one Mega per trainer and one Z-move per side; "never both on one team" was my test's reading. It is gone
+(`design/SPINE.md` Rev 30, `run_mega.rb`). Two stones or two crystals on one named team are still refused, and a Z-crystal on a
+named enemy still needs a story reason, so this adds no new Z user by itself. Please record Rev 30 in your decisions log.
+
+**59.1 What changed in the data (all Celestine).**
+   - Gym 17 (`v0`, `v100`) and her Ruin-route Gym (`v1`, `v101`): Mawile holds the Mawilite beside Mimikyu's Mimikium Z.
+     Prepared player, 30 seeds: Casual 100%, Standard 56%, Hard 22% (the Z alone: 74% / 31%). Casual Gym unchanged (Z only).
+   - The Warden's Gauntlet (`v98`, `v198`, `v298`): Mega Mawile (Play Rough, Iron Head, Sucker Punch, Swords Dance) in Alcremie's
+     place and the ring, like every other Warden there. The Festival web's `v95` family is regenerated from it.
+     Festival, first rounds: 64% -> 49% Standard, 28% -> 22% Hard; the final 3% -> 4% and 0%; Casual for a typical team 88%.
+   - Her old-story Festival draw (`v92`) is untouched.
+   - `run_mega` 106/106 with a new check that fights her real Standard sheet: the Mega and the Z both fire in one battle.
+
+**59.2 Yours: a Mega line for Celestine.** `PrismfallSpeech::LINES` (Z-Power 005) has her Z-move line only, so she Mega Evolves
+in silence. If you want her to say something when Mawile changes, add a `:mega` line there; the test no longer insists she has none.
+
+**59.3 Your flag in 58.6 is already done.** `pbs/items_fields.txt` `[SYNTHETICSEED]` has read "A seed grown in a Directorate lab"
+since `14c21482`; there is no "Meridian" left in `pbs/items*.txt`.
+
+**59.4 Your 094-098.** They compile and load in the headless suites I ran for this change (`run_mega`, `run_festival_web` 91,
+`run_glass_horizon` 39, `run_spire` 23). I have not gone through the screens themselves yet.

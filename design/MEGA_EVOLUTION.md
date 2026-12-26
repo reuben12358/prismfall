@@ -361,7 +361,7 @@ stays Mega-less and why. **Below Lv 50 a fight may use a Mega only if its design
 calls for one, and only a weak one (§6.1), on Standard and Hard**; nobody else does. No theme exceptions: where a
 Warden's signature Mega would fight the field (Bastian's Sand Stream Tyranitar on Crystal Cavern), a different Mega
 goes in. One Mega per trainer (since 2026-11-25): in a tag battle each trainer with a ring and a stone Megas, so both
-Ch21 tag foes do; the player's partners hold no stone today (a partner who has one would Mega beside the player). Nobody holds a Mega Stone and a Z-crystal; the Eevee Octave keeps Z.
+Ch21 tag foes do; the player's partners hold no stone today (a partner who has one would Mega beside the player). No Pokemon can hold a Mega Stone and a Z-crystal (one item), but a named enemy team may carry one of each on two Pokemon and use both (SPINE Rev 30; Celestine does). The Eevee Octave keeps Z.
 `gen.py` applies it (`P(..., mega="STONE")`, the trainer's cap against `MEGA_FROM`, `mega_low=True` for a designed weak
 Mega) and `run_mega.rb` checks `pbs/trainers.txt` against it.
 
@@ -391,7 +391,7 @@ exactly as designed, per the user (his set, the Volcanic prime and its eruption 
 | **Marchetti + Quent**, Ch16 tag (Factory, 71) | **Houndoom** (Marchetti, replaces Arcanine) | all | the pair's one Mega; Quent has none. |
 | **Kroll**, Ch17 Sun Court (Cave, 75) / **Quent** (alt., 75) | **Sharpedo** / **Metagross** | all | |
 | **Nyx**, Gym 16 (New Moon, double, 75) | **Absol "Omen"** (replaces Malamar) | all | Magic Bounce guards the Illusion games; Honchkrow is the Casual cut. |
-| **Celestine**, Gym 17 (Fairy Tale, double, 80) | none: **a Z-move instead** (Rev 23): Mimikyu @ Mimikium Z | all | Gloaming's dusk-chapels tuned it (Z_MOVES.md §4); Mimikyu is back in the slot Mega Mawile took. Azumarill is the Casual cut. |
+| **Celestine**, Gym 17 (Fairy Tale, double) | **Mawile** @ Mawilite **and a Z-move** (Rev 30): Mimikyu @ Mimikium Z | Standard, Hard (Casual: the Z alone) | Gloaming's dusk-chapels tuned the crystal (Z_MOVES.md §4). Rev 23 had swapped her Mega for the Z; Rev 30 gives her both. Prepared player, 30 seeds: 56% Standard, 22% Hard (Z alone: 74% / 31%). The Warden's Gauntlet (v98) and her Festival-web team (v95) carry both in every mode, Mawile in Alcremie's place. |
 | **Sigrun**, Gym 18 (Dragon's Den, 85) | **Salamence "Dreamwing"** | all | |
 | **Kestrel K8**, Festival SF (Prism Arena, 94) | **Scizor**, only with Morwen's Ring | all | `MORWEN_RING`: ring and Scizorite at battle start when `:ch18_kestrel_ring` = *give_now*; otherwise none. |
 | Kestrel K9 (fallen, 94) | none | — | he never got the ring. Genesect "Gauntlet" replaces Staraptor (Krookodile is gone from K7 on). |
@@ -403,7 +403,7 @@ exactly as designed, per the user (his set, the Volcanic prime and its eruption 
 | **Voss** (Festival hijack, 100) | **Ampharos "Lumen"** (replaces Klinklang) | all | Meridian's lamp, "light for everyone"; Dragon resists the first four Plates. |
 | **Quent** (hijack 100, Ch21 tag 97) | **Metagross** | all | |
 | Ch21 tag foes (97) | Kroll **Sharpedo**, Marchetti **Manectric** (replaces Arcanine), Directorate Captain **Scizor** | all | both of the pair fire (one Mega per trainer). |
-| Ruin Gyms 15–18 (v1) | as their Wardens (Celestine's is her Z) | all | |
+| Ruin Gyms 15–18 (v1) | as their Wardens (Celestine: Mega Mawile and her Z, Rev 30) | all | |
 | Cameos | Garret's v1 (ace 46) has **no** Mega now (Lucario isn't weak); v2 (100) Megas in every mode; the others unchanged (Hard-only, all past Lv 50) | | optional sidequests, not story fights |
 | The Eevee Octave | none (Z-moves) | | |
 | Wild bosses (Old Cinder 72, Old Pincer 62, the Matriarch 78) | none (wild) | | |
@@ -458,7 +458,8 @@ one-ring, crystal-distribution, species Z-move and crystal-teaser checks: `desig
   Frozen Lake; Brann's Standard Camerupt (kept as designed) Megas on Volcanic and primes the eruption.
 - `pbs/trainers.txt` against the Rev 21 rules: 39 Standard / 39 Hard / 39 Casual entries at ace 50+ hold one stone and
   the ring; the story's ring-less fighters (§6.3) hold none; below Lv 50 only Brann (weak, Std + Hard); no trainer
-  holds two stones or a stone and a Z-crystal.
+  holds two stones or two Z-crystals. A stone and a crystal on two Pokemon of one team are allowed since SPINE Rev 30
+  (2026-12-26), and Celestine's real sheet is fought to show both fire in one battle.
 - Kestrel's K8: no ring and no stone; with `:ch18_kestrel_ring` = *give_now*, the ring and the Scizorite at battle start.
 - Mega + Z in one battle; one Mega per trainer and one Z per side; no ring means no Mega; wild Pokémon never Mega; a Z-crystal
   blocks Rayquaza; all 8 showpieces; No Guard and Magic Bounce entry rules on Mega Evolution; the Field Notes lines.

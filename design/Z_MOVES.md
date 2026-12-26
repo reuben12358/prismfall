@@ -81,8 +81,9 @@ The story rule (MEGA_EVOLUTION.md §1.2) carries over: an NPC uses a crystal onl
 a stone and a crystal on one trainer unless designed. From 13 badges a fight may use a Z-move **instead of** its Mega
 where that fits the character better.
 - **The Eevee Octave** (unchanged): Choir orphans, so Choir-tuned crystals; the gauntlet design is the same.
-- **Celestine, Gym 17** (Fairy Tale, double, 80), her Ruin-route copy and her Festival draw: **Mimikium Z on her Mimikyu**
-  (Let's Snuggle Forever) **instead of Mega Mawile**. Story reason: Gloaming's dusk-chapels still sing the complete
+- **Celestine, Gym 17** (Fairy Tale, double), her Ruin-route copy, her Gauntlet and Festival teams: **Mimikium Z on her Mimikyu**
+  (Let's Snuggle Forever). Rev 23 put it there **instead of Mega Mawile**; since SPINE Rev 30 (2026-12-26) she carries **both**
+  (Casual Gym: the Z alone). Story reason: Gloaming's dusk-chapels still sing the complete
   Hymn (01_WORLD_LORE), and they tuned the crystal for the costume-ghost of her storybook. Mimikyu returns to the slot
   Mawile took; Azumarill stays the Casual cut.
 - **Nobody else:** no other fighter has a story reason for a crystal yet. Brann is unchanged (as designed, per the user).
