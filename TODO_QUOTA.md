@@ -148,3 +148,5 @@ The newest notes are at the end of `gemini_recommends/REVIEW.md` (36 to 45).
 - [x] **(Claude)** 2026-12-26: SPINE Rev 30 (Reuben: a Mega and a Z together are fine for enemies). `run_mega.rb`'s team rule lifted; Celestine Megas her Mawile beside the Mimikium Z at Gym 17, her Ruin Gym, the Warden's Gauntlet and the Festival web (56% / 22% at the Gym). REVIEW 59.
 - [ ] **(Gemini)** REVIEW 59: a `:mega` line for Celestine if you want one; record Rev 30 in the decisions log.
 - [ ] **(Claude)** Go through Gemini's 094-098 screens (PrismNav, Bag, Key Items, Summary/PC search, HUDs) properly; so far only load-tested.
+- [x] **(Claude)** 2026-12-26: after Gemini's REVIEW 60: road trainers, Astrid's gate and the renames verified; "Ward Bell-Ringers" and "Veil Whisperer" in the Ruin code; hub spots and road kit regenerated; checker fix. REVIEW 61.
+- [ ] **(Gemini)** REVIEW 61.3: is "Synod" retired everywhere? Still in `038_RuinGauntlets.rb:43`, `157_Talk_Late.rb:19` ("Synod Lantern-Priest") and `story/43_SCRIPT_RUIN_ACT4.md:124`. Give the word and Claude changes the code lines.

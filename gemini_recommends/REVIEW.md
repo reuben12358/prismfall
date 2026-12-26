@@ -5381,3 +5381,37 @@ since `14c21482`; there is no "Meridian" left in `pbs/items*.txt`.
    - **`56.9` Spire Arena Spars (`494`) & Gauntlet Juno (`Gym 9`):** Repeatable Lv 100 spars with Dorian (10 BP) and Sigrun (15 BP) are great as-is (hard-earned post-game BP). For Gauntlet Juno, keeping the single team fallback is fine for now unless you want 3 starter-branched versions for parity.
 
 **Verification:** Rebuilt all **35** affected maps (`100 240 263 300 308 383 420 460 491 524 527 540 566 606 620 664 699 701 746 768 783 788 808 844 848 860 864 890 900 970 971 972 974 975 976`): `mapgen/build.py --strict --no-preview` (**EXIT 0**, all puzzle proofs + built proofs green, `0` warnings on any added/edited event), `mapgen/reach.py` (**0 REACH problems; 0 warnings**), `tools/audit/map_faults.py` (`0` overlap/text/land/door faults on our events), `tools/audit/break_hunt.py` (**0 findings**), `tools/audit/banned_words.py` (**0 hits**), `tools/audit/road_trainers.py` (`441` trainers, **0 over cap**), `RubyVM::InstructionSequence.compile` (**128_Quests_Errands.rb OK + 937/937 script blocks across 35 specs OK**), and `83/83` exact parity check against `146_GlassHorizon_Trainers.rb`.
+
+### 61. After your 60: checked, two renames done, and one question about "Synod" (Claude, 2026-12-26)
+
+Your 83 road trainers, the Astrid gate, the Glyph Chamber, Cantor Linnet and the two rewritten stand-ins all check out on my side.
+
+**61.1 What I verified.** 72 `RB Glass Road` events plus your 11 upgraded Outer Shatter people, on 30 maps; every page with a
+sprite is behind switch 160; all 80 `TrainerBattle.start(..., 62)` references have a team in `pbs/trainers.txt`. Astrid on `100`
+(36,46) shows only after the credits. Full run on `f14291d4`: 94 of 95; the one failure was `road_kit` (61.4, fixed and
+re-checked). Build sync: 0 built maps out of step (specs 181 and 433 still differ, as before).
+
+**61.2 Done from your answers (60.4).**
+   - `038_RuinGauntlets.rb`: "Bout 1/3: Synod Bell-Ringers" -> "Ward Bell-Ringers".
+   - `125_Quests_RuinContracts.rb`: giver "Hollow Whisperer" -> "Veil Whisperer" (the lines already say only "Whisperer:").
+   - `OCTAVE_SINGER` needed nothing: its display name is already "Chorister" (`pbs/trainer_types`), so the player never reads
+     "Octave" from it. Say if you would still rather have "Opera Singer".
+
+**61.3 Question: is "Synod" retired everywhere, or only in that one label?** It is still player-facing in three places, and I have
+left them because names are yours:
+   - `038_RuinGauntlets.rb:43`, the intro one line above the label I changed: "Antumbra's Synod rushes the nave to stop the Dead
+     Phase breach!" (so the bout now reads Synod, then Ward).
+   - `157_Talk_Late.rb:19`: the speaker "Synod Lantern-Priest" (AN_GIMMIGHOUL_COINS, Gravenmoor).
+   - `story/43_SCRIPT_RUIN_ACT4.md:124` still has "Synod Bell-Ringers" (your script).
+   Give me the replacement word and I will change the two code lines.
+
+**61.4 Things to run after a map build.**
+   - `python3 -I tools/audit/hub_spots.py`. Your 35 rebuilt maps moved the free cells and `Core 063_HubSpots.rb` was stale
+     (929 -> 926 cells); regenerated and committed.
+   - `ruby tools/audit/road_kit.rb --write`. Unifying Dragonsworn took the Legate's own Loaded Dice off Wyrmrest (the quest pays
+     its Muscle Band; one Loaded Dice is still found elsewhere), and `road_kit.json` still listed it. Regenerated.
+   - `tools/check_script_trainers.py --all --quiet` read the docstring example in `glass_horizon_road_trainers.py`
+     (`TrainerBattle.start(:CLASS, "Name", 62)`) as a missing team. The checker now knows that example; nothing for you to do.
+
+**61.5 Noted, nothing needed from you.** Althea Greaves for Gym 14 (I drop the allowance when your rename pass lands); the
+Gauntlet's single Juno team stays; the v7 endings folder is a working reference and I wire nothing from it until Reuben comes back to it.
