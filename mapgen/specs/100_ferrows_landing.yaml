@@ -2722,6 +2722,7 @@ events:
           wait: true
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
+      - {script: pf_roads_not_taken}
       - {script: 'pfm_set(:rb_epilogue, nil); $game_map.need_refresh = true'}
       - transfer: {map: 491, x: 12, y: 9, dir: down}
       - tone: [0, 0, 0, 0, 18]
@@ -2953,6 +2954,7 @@ events:
       - {wait: 70}
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
+      - {script: pf_roads_not_taken}
       - {script: 'pfm_set(:rb_epilogue, nil); $game_map.need_refresh = true'}
       - {wait: 10}
       - tone: [0, 0, 0, 0, 18]

@@ -52,6 +52,7 @@ BLACK = [{'tone': [-255, -255, -255, 0, 18]}, {'wait': 18}]
 FADEIN = [{'tone': [0, 0, 0, 0, 18]}, {'wait': 18}]
 ARENA = 'setBattleRule("field", :PRISM_ARENA); '
 HEAL = S('$player.heal_party')
+ROADS = S('pf_roads_not_taken')                  # Core 100: the road you took, and the shape of the ones you didn't
 
 
 def PLATES(what, *args): return S('pf_plates(:%s%s)' % (what, ''.join(', %s' % a for a in args)))
@@ -346,13 +347,13 @@ def epilogue():
         *swim, {'wait': 40}, SE('Cries/LAPRAS'), {'wait': 40},
         *[IF('%s == :%s' % (EP, k), v) for k, v in lines.items()],
         {'wait': 20}, TURN(who['ROMAN'], 'down', wait=False), TURN(who['REID'], 'down', wait=False), TURN(who['MILA'], 'down', wait=False), TURN(who['TESSA'], 'down', wait=False), MV('player', ['turn_down']),
-        SE('Cries/LAPRAS'), {'wait': 70}, *BLACK, S('pfm_set(:rb_epilogue, nil); $game_map.need_refresh = true'), {'wait': 10}, *FADEIN, S('PrismfallStaging.black = false')]
+        SE('Cries/LAPRAS'), {'wait': 70}, *BLACK, ROADS, S('pfm_set(:rb_epilogue, nil); $game_map.need_refresh = true'), {'wait': 10}, *FADEIN, S('PrismfallStaging.black = false')]
     # Ruin: the pier you came in on. The tide's in, and there isn't anybody. Nothing is said about it.
     empty = [
         S('$game_map.events.each_value { |e| e.opacity = 0 if !e.character_name.to_s.empty? }; pbBGMStop; pbBGSStop'),
         {'tone': [-30, -34, -10, 170, 40]}, S('PrismfallStaging.black = false'), {'wait': 50},
         MV('player', ['turn_left', 'wait 24', 'turn_right', 'wait 24', 'turn_up', 'wait 30']), MV('player', [{'speed': 2}, 'up 3', 'wait 30', 'turn_down', 'wait 40']),
-        *BLACK, S('pfm_set(:rb_epilogue, nil); $game_map.need_refresh = true'), {'transfer': {'map': 491, 'x': 12, 'y': 9, 'dir': 'down'}}, *FADEIN, S('PrismfallStaging.black = false')]
+        *BLACK, ROADS, S('pfm_set(:rb_epilogue, nil); $game_map.need_refresh = true'), {'transfer': {'map': 491, 'x': 12, 'y': 9, 'dir': 'down'}}, *FADEIN, S('PrismfallStaging.black = false')]
     good_only = 'map_flag(:rb_epilogue)'
     there = {'var': [STEP, 1]}
     look = lambda name, at, sprite, d, **kw: ev(name, at, page([]), page([{'comment': 'Condition: ' + good_only}], sprite, d, cond=there, through=True, opacity=0, **kw))

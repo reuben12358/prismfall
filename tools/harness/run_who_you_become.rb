@@ -141,7 +141,7 @@ class Play
       return true
     end
     ($cards ||= []) << s[/pfm_card\(:(\w+)/, 1].to_sym if s.include?("pfm_card(:")
-    return true if s =~ /StageTableau|pfm_card|pbScroll|pfm_face|move_route|pbMoveRoute|heal_party|Trials\.complete|game_screen|start_ruin_route|pfm_flash|pfm_shake|fog_|autoplay|pbTurnTowardEvent/
+    return true if s =~ /pf_roads_not_taken|StageTableau|pfm_card|pbScroll|pfm_face|move_route|pbMoveRoute|heal_party|Trials\.complete|game_screen|start_ruin_route|pfm_flash|pfm_shake|fog_|autoplay|pbTurnTowardEvent/
     if s.include?("$game_map.events")             # who is on this map, by name (the harness's own map is an empty one)
       who = MAPS[@map].map { |id, e| [id, Struct.new(:id, :name, :opacity) { def moveto(*_a); end }.new(id, iv(e, :@name), 0)] }.to_h
       $game_map.define_singleton_method(:events) { who }

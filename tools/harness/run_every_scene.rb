@@ -54,7 +54,7 @@ class Tiles; def [](*_a); 0; end; def []=(*_a); end; def xsize; 100; end; def ys
 class Scene
   attr_reader :arity, :said, :trail, :last
   # what only draws, sounds or moves: nothing here can be wrong without a screen, so it isn't run
-  DRAWS = /StageTableau|pf_plates|pfm_card|pbScroll|pfm_face|pbMoveRoute|game_screen|pfm_flash|pfm_shake|fog_|autoplay|pbBGM|pbSEPlay|pbBGS|pbMEPlay|pbWait|pbShowPicture|Graphics\.|pbCaveEntrance|pbCaveExit|pbFadeOut|pbCommonEvent|spriteset|Cutscenes?\.|Movies?\.|set_followers|pbSetSelfSwitch.*nil|weather|follower/i
+  DRAWS = /pf_roads_not_taken|StageTableau|pf_plates|pfm_card|pbScroll|pfm_face|pbMoveRoute|game_screen|pfm_flash|pfm_shake|fog_|autoplay|pbBGM|pbSEPlay|pbBGS|pbMEPlay|pbWait|pbShowPicture|Graphics\.|pbCaveEntrance|pbCaveExit|pbFadeOut|pbCommonEvent|spriteset|Cutscenes?\.|Movies?\.|set_followers|pbSetSelfSwitch.*nil|weather|follower/i
 
   def initialize(map, events, event, page, path)
     @map, @events, @event, @page, @path = map, events, event, page, path

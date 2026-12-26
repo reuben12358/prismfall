@@ -4,6 +4,7 @@
 # Event usage: Script: Prismfall::Ledger.show
 # Also in the pause menu once the Ledger has any entry (LEDGER_IN_PAUSE_MENU).
 # LEFT/RIGHT switch tabs, UP/DOWN select, BACK closes. Unfound entries are "???".
+# On a finished reboot save USE on the Endings page opens the roads not taken (Core 100).
 #===============================================================================
 module Prismfall
   module Ledger
@@ -107,12 +108,17 @@ class PrismfallLedgerScene
     end
     # Footer
     pbSetSmallFont(bmp)
-    ruin = (Prismfall::Ledger.ruin_unlocked?) ? _INTL("Ruin Route: unlocked") : _INTL("Ruin Route: locked")
-    pbDrawTextPositions(bmp, [
-      [_INTL("Found {1}/{2}", found, list.length), 20, Graphics.height - 26, :left, TEXT, SHADOW],
-      [ruin, w - 20, Graphics.height - 26, :right, (Prismfall::Ledger.ruin_unlocked?) ? GOLD : DIM, SHADOW]
-    ])
+    note = [_INTL("Found {1}/{2}", found, list.length), 20, Graphics.height - 26, :left, TEXT, SHADOW]
+    if Prismfall::Reboot.act1?             # the old Ruin Route's count is the old story's; this one has its road
+      side = [_INTL("[C] The roads not taken"), w - 20, Graphics.height - 26, :right, GOLD, SHADOW] if roads?
+    else
+      ruin = (Prismfall::Ledger.ruin_unlocked?) ? _INTL("Ruin Route: unlocked") : _INTL("Ruin Route: locked")
+      side = [ruin, w - 20, Graphics.height - 26, :right, (Prismfall::Ledger.ruin_unlocked?) ? GOLD : DIM, SHADOW]
+    end
+    pbDrawTextPositions(bmp, [note, side].compact)
   end
+
+  def roads?; return @tab == 1 && defined?(Prismfall::Roads) && Prismfall::Roads.finished?; end
 
   def main
     @viewport = Viewport.new(0, 0, Graphics.width, Graphics.height)
@@ -127,6 +133,9 @@ class PrismfallLedgerScene
       if Input.trigger?(Input::BACK)
         pbPlayCloseMenuSE
         break
+      elsif Input.trigger?(Input::USE) && roads?
+        pbPlayDecisionSE
+        Prismfall::Roads.show
       elsif Input.trigger?(Input::LEFT) || Input.trigger?(Input::RIGHT)
         @tab = (@tab + ((Input.trigger?(Input::LEFT)) ? 2 : 1)) % 3
         pbPlayCursorSE
