@@ -1,5 +1,8 @@
 # CHAPTER BEATS — the one or two key events every chapter must land
 
+> **SUPERSEDED (2026-12-26).** This is the story before the December reboot (21 chapters; Voss, Valen, Kestrel). The built story is in `story/50` to `70_REBOOT_SCRIPT_*.md`. See `CANON.md` at the repository root.
+
+
 > User (2026-11-21): *"try not to make each chapter thin please... we want every chapter to be significant to some extent with either 1 or 2 key events happening each chapter."*
 > Owner: story editor. Sources: `story/04_ACT_I.md` – `08_ACT_V.md`, `09_MYSTERIES_FORESHADOWING.md`, `10_CHOICES_ENDINGS.md`, `14_WAR_AND_BLESSING.md`. This file adds no keys; it says which beats carry each chapter so scripts, side quests and maps give them room.
 > **A key event** is a story turn the player will remember: a reveal, a betrayal, a disaster, a choice with consequences, a big boss or legendary encounter, a character arc landing. A gym or a routine rival fight never counts on its own.

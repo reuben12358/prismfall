@@ -1,7 +1,7 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2026-12-26T14:27:38Z` · **Base Commit:** `ba89ef4e` · **Play Build:** `be108b2`
+> **Updated:** `2026-12-26T14:36:09Z` · **Base Commit:** `88ada291` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
@@ -10,10 +10,10 @@
 | :--- | ---: |
 | **Needs Reuben** (Decisions & ear/visual sign-offs) | 7 |
 | **In Progress / Review** (Active handoffs & live audits) | 3 |
-| **Next Up (Ready Now)** (Unblocked immediate work) | 11 |
-| **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 18 |
+| **Next Up (Ready Now)** (Unblocked immediate work) | 15 |
+| **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 19 |
 | **Blocked / On Hold** (Waiting on decisions or upstream) | 5 |
-| **Total Active Leftover** | **44** |
+| **Total Active Leftover** | **49** |
 | Recently Archived (`done`) | 8 |
 | Stale `TODO_QUOTA.md` Lines Audited | 9 |
 
@@ -22,12 +22,12 @@
 | Agent | Items | Tasks | Bugs | Improvements | Decisions |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | **Reuben** | 7 | 0 | 0 | 0 | 7 |
-| **Gemini · Voice/Canon** | 10 | 5 | 2 | 3 | 0 |
+| **Gemini · Voice/Canon** | 12 | 7 | 2 | 3 | 0 |
 | **Gemini · Art/Media** | 8 | 1 | 0 | 7 | 0 |
 | **Gemini · Maps/Deploy** | 8 | 3 | 3 | 2 | 0 |
 | **Gemini · Audio** | 2 | 1 | 0 | 1 | 0 |
-| **Claude · Code/Systems** | 5 | 2 | 1 | 2 | 0 |
-| **Joint · Claude+Gemini** | 4 | 2 | 1 | 1 | 0 |
+| **Claude · Code/Systems** | 7 | 3 | 2 | 2 | 0 |
+| **Joint · Claude+Gemini** | 5 | 3 | 1 | 1 | 0 |
 
 ## Needs Reuben (7)
 
@@ -55,7 +55,7 @@
 - **[P1 · task] `PF-44` (Claude)** Give the late bosses an answer to a setup sweeper (`gemini_recommends/REVIEW.md 66.4`)
   - Orin, Harlan, Solis, Ilana, Magnus, Celestine and Sigrun carried no Taunt, Encore, phazing, Haze or Unaware on Standard or Hard; the win-rate player never sweeps, so the numbers did not show it (outside review via Reuben, 2026-12-26). _(discovered by claude, 2026-12-26)_
 
-## Next Up (Ready Now) (11)
+## Next Up (Ready Now) (15)
 
 - **[P1 · improvement] `PF-11` (Gemini Voice)** Add Celestine :mega Speech Line & Record SPINE Rev 30 (`TODO_QUOTA.md L149`)
   - SPINE Rev 30 gave Celestine Mega Mawile alongside Mimikium Z, but PrismfallSpeech::LINES only has her :zmove line so Mawile Mega Evolves silently. _(discovered by claude, 2026-12-26)_
@@ -79,8 +79,16 @@
   - Live check_art_wiring.py shows 0 errors and only 2 remaining gaps: trainer type SOMEBODY lacks both a front sprite and an OW sheet (3 blocks). _(discovered by gemini, 2026-12-26)_
 - **[P1 · task] `PF-47` (Gemini Voice)** Answer REVIEW 66.2: nine points v8 has to square with the built game (`gemini_recommends/REVIEW.md 66.2`)
   - v8 answers the twelve asks and its citations check out. Still open: Ilana is Orin's fixer through Ch20 in the built game (three boss fights after the Ch9 turn), Routes II and III are now the same road as Route I, Route III's Ch9-12 road, the built ending menu and seven_hearths?, who carries the Ruin player after Ch16, Harlan on III and IV, 4B and the post-game, three upper-bound numbers, the missable anomaly gate. _(discovered by claude, 2026-12-26)_
+- **[P0 · task] `PF-49` (Gemini Voice)** Banner the 26 old-story files in story/ and label the v8 packet a proposal (`CANON.md`)
+  - An outside reviewer could not tell which of three stories the repo is building. 45 of 163 design and story documents are mostly about the story before the reboot; 7 said so. Claude wrote CANON.md and bannered his 12 design documents; the story/ files and docs/STORY_REVIEW_PACKET_V8.md are Gemini's. _(discovered by claude, 2026-12-26)_
+- **[P1 · task] `PF-50` (Claude+Gemini)** Tell the player who they are becoming before Chapter 12; the Reid lie is the best answer; land is mostly standing back (`gemini_recommends/2026-12-26_external-feedback/AUDIT.md`)
+  - Outside review 1.2, audited: nothing before the Festival reads Beliefs; after :cover the Frostwick choice is skipped and :reid_returns keeps the Plate and the town; six of nine land answers are deferrals. _(discovered by claude, 2026-12-26)_
+- **[P1 · bug] `PF-51` (Claude)** Festival: Harlan can be drawn in round one, where a prepared team wins 0% (`design/FESTIVAL_WEB.md:184`)
+  - design/FESTIVAL_WEB.md:200: Harlan is 0% on Standard and Hard and can come as early as round one. A wall in the first round of the Festival for a sums player (outside review 1.6). _(discovered by claude, 2026-12-26)_
+- **[P1 · task] `PF-52` (Gemini Voice)** Late chapters are a fraction of Chapter 1: 182 boxes against 27 in Chapter 12 and 50 in Chapter 20 (`gemini_recommends/2026-12-26_external-feedback/AUDIT.md`)
+  - Outside review 1.8, counted on the built maps (P( and N( in story_reboot_ch*.py): 1,250 boxes in twenty chapters; Ch1 182, Ch8 44, Ch12 27, Ch19 78, Ch20 with three endings 50; 46 cutscene lines; 522 Festival lines. _(discovered by claude, 2026-12-26)_
 
-## Backlog (Polish & Ideas) (18)
+## Backlog (Polish & Ideas) (19)
 
 - **[P2 · improvement] `PF-22` (Gemini Voice)** Voice Reboot Story, Rumours & Legend Stand-In Pools (`TODO_QUOTA.md L96, L105-108, L139`)
   - Multiple Claude-built story layers and dialogue tables still carry functional stand-ins waiting for Gemini's prestige-media voice pass. _(discovered by claude, 2026-12-24)_
@@ -118,6 +126,8 @@
   - 154 boss sheets have a Hard twin; 90 differ from Standard only in level, IVs and EVs (every Orin, Harlan, Solis and Ilana sheet), 27 are real redesigns. Gyms 10, 12 and 13 measure no harder on Hard than on Standard (13/18, 8/12, 38/38 for a prepared team). _(discovered by claude, 2026-12-26)_
 - **[P3 · bug] `PF-48` (Gemini Voice)** Dr. Solis: 'his drill' in Ch10 against 'she' in Ch15 and v8 (`mapgen/layouts/story_reboot_ch10.py:172`)
   - Mila says 'smash his drill' (story_reboot_ch10.py:172); Magnus says 'she only touched the main busbar' (story_reboot_ch15.py:168) and the v8 script says 'her'. Claude's 128_Boss_WaveText.rb:275 says 'their glasses' and will follow the ruling. _(discovered by claude, 2026-12-26)_
+- **[P2 · task] `PF-53` (Claude)** Content table: split authored from templated, and add a floor for story scenes (`tools/audit/content_by_chapter.py`)
+  - Outside review 1.8: CONTENT_BY_CHAPTER.md counts errands and box puzzles beside written quests, and DENSITY_STANDARD.md floors trainers and fights but not scenes or dialogue, which is where late chapters are thinnest. _(discovered by claude, 2026-12-26)_
 
 ## Blocked / On Hold (5)
 

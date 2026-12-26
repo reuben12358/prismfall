@@ -2430,6 +2430,7 @@ events:
   kind: static
   chapter: 15
   map: 808
+  quiet: true
   spec: 808_the_hush.yaml
   cell:
   - 38

@@ -1,5 +1,8 @@
 # NARRATIVE_KEYS — implementation contract (Narrative Systems → Prismfall Core)
 
+> **SUPERSEDED (2026-12-26).** Keys and flags of the story before the December reboot. The built story's choices are in `design/WHO_YOU_BECOME.md` and Core 085, 052, 079. See `CANON.md` at the repository root.
+
+
 > Owner: Narrative Systems. Design rationale: `story/10_CHOICES_ENDINGS.md`. Built on the story lead's crosswalk
 > (`design/FLAGS.md` § "Proposed narrative keys") and the act files 04–08. Key names are kept unless the rename table (§13) says otherwise.
 > Formats match `plugins/Prismfall Core/012_Narrative_Data.rb`, `014_Conditions.rb` and `015_Festival_Draw.rb`, so the Ruby blocks

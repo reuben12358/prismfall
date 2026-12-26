@@ -1,5 +1,8 @@
 # PROJECT SPINE — "Pokémon Prismfall" (working title)
 
+> **READ THIS FIRST (2026-12-26).** The numbered revisions below are rules and still bind (the newest wins). The story spine, cast, chapter list and Festival path further down are the story before the December reboot and are **superseded**: the built story is in `story/50` to `70_REBOOT_SCRIPT_*.md`, the Festival in `design/FESTIVAL_WEB.md`. See `CANON.md` at the repository root.
+
+
 ## >>> REVISION 30 (user, 2026-12-26 14:38): an enemy team may carry a Mega and a Z <<<
 User: "mega or z rule? why not both? both are perfectly fine together for enemies".
 - Rev 23's limits stand as the battle's own: one Mega per trainer, one Z-move per side. A named enemy may hold its one Mega Stone and one Z-crystal on two Pokemon and use both in the same fight. "Never both on one team" was the test's reading, not the user's, and is gone (`tools/harness/run_mega.rb`). Still refused: two stones, or two crystals, on one named team.

@@ -1,5 +1,8 @@
 # Story weak spots (2026-12-11)
 
+> **SUPERSEDED (2026-12-26).** An audit of the story before the December reboot. Its method is worth keeping; its findings are about scenes that no longer exist. See `CANON.md` at the repository root.
+
+
 Reuben: "start looking for parts of the story where the story itself is weak". Read against the canonical lock of
 2026-12-10 (story/00-16, scripts 20-44). Method: every foreshadowing seed in `09_MYSTERIES_FORESHADOWING.md` was
 checked against the chapter script that has to deliver it (all are there), then every named character's presence

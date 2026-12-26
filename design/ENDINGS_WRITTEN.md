@@ -1,5 +1,8 @@
 # The four endings, written out (Claude, 2026-12-23). A DRAFT FOR REUBEN. Nothing here is built.
 
+> **SUPERSEDED (2026-12-26)**, twice over: see `CANON.md` at the repository root.
+
+
 **Superseded as a proposal on 2026-12-24 by `ROUTES_FOUR.md`** (routes and endings from scratch, Ruin on Renegade's method). Kept for its images.
 
 **ON HOLD (Reuben, 2026-12-23, 09:16: "feels like we can do a lot better").** The endings are being rebuilt from who the player has become by

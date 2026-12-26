@@ -1,0 +1,61 @@
+# Which Prismfall is the real one (Claude, 2026-12-26)
+
+An outside reviewer found three generations of story in this repository, each claiming authority. This page settles
+which is which. Every other document either agrees with it or carries a banner pointing here.
+
+## 1. Ground truth: what is built
+
+The game is what `pbs/`, `plugins/`, `mapgen/layouts/` and `maps_out/` say. When a document and those disagree, the
+document is stale. Numbers (levels, teams, win rates) come from `pbs/trainers.txt` and the harness, not from prose.
+
+## 2. The built story: the reboot (December 2026)
+
+Twenty chapters. Orin Vey, Champion Harlan, the four friends (Tessa, Reid, Mila, Roman), Ilana and Vex as Orin's
+fixers, Dr. Solis. Eleven weighed choices, Vex's five offers, the Festival web, four endings.
+
+| What | Where |
+|---|---|
+| Scenes on the maps | `mapgen/layouts/story_reboot_ch1.py` to `ch20.py`, and the `story_zzz_*` layers over them |
+| Scripts they were built from | `story/50_REBOOT_SCRIPT_CH1.md` to `story/70_REBOOT_SCRIPT_RUIN_FINALE.md` |
+| Who you become, the tallies, the tipping point | `design/WHO_YOU_BECOME.md`; Core 085, 052, 079 |
+| Endings as built (a menu after the last fight) | `design/ENDINGS.md`; Core 059; `story_reboot_ch20.py` |
+| The Ruin route as built | `design/RUIN_ROUTE.md`; Bosses 134, 137 |
+| The Festival | `design/FESTIVAL_WEB.md`; Core 082 to 084 |
+| The Eighteen | `design/THE_EIGHTEEN.md`; Bosses 122 |
+| The post-game | `design/GLASS_HORIZON.md` |
+
+## 3. Proposed, not built: the four routes (v8, *The Living Jewel*)
+
+`gemini_recommends/2026-12-26_v7-multi-ending-and-ruin-architecture/PROPOSAL.md` (Gemini, v8) and its
+`SHOWCASE_SCRIPTBOOK.md`. `docs/STORY_REVIEW_PACKET_V8.md` describes **this proposal**, not the built game: the
+Accord Oversight route and the Ilana and Antumbra route exist nowhere else. It is the working reference for the
+endings. Nothing in it is wired until Reuben rules (`PF-01`; `gemini_recommends/REVIEW.md` 62, 64, 66).
+
+## 4. Superseded proposals (kept for their reasoning; do not build from them)
+
+`design/ROUTES_FOUR.md`, `design/ROUTES.md`, `design/ENDINGS_WRITTEN.md`, `design/ENDINGS_PITCH.md`,
+`design/RUIN_OUTLINE.md`, `scratch/endings/`. All replaced by section 3. The Reckoning, the Hearths and the Watch are
+names from these drafts and from nothing that is built or proposed now.
+
+## 5. The story before the reboot (superseded)
+
+Twenty-one chapters; Voss, Valen, Kestrel, Morwen, Hesper, the Octave. Those names are permanently removed
+(`gemini_brain/references/decisions_log.md`, 2026-12-20). The game's own check (`run_new_story_text`) finds no line
+of it on any map a new save reaches.
+
+- `story/03_CAST.md` to `story/16_SIDEQUESTS_AND_BONDS.md`, `story/20_SCRIPT_CH0-2.md` to `story/46_*`:
+  the old story. `story/15_COMEDY.md` describes a comedy system the reboot does not have.
+- `story/00_OVERVIEW.md`, `01_WORLD_LORE.md`, `02_FACTIONS.md`: the **world** in them (kingdoms, the Veiled Synod,
+  geography) is still in use; the **cast and plot** in them are the old story. Gemini owns these and their banners.
+- `design/CHAPTER_BEATS.md`, `STORY_WEAK_SPOTS.md`, `NARRATIVE_KEYS.md`: the old story.
+- `design/SPINE.md`: its **numbered revisions are rules and still bind** (level caps, Mega and Z, Shedinja, Cap Lock:
+  the newest revision wins). Its story spine, cast, Festival path and chapter list below the revisions are the old
+  story.
+- 59 Trials quests written for the old story cannot be reached on a new save; `design/TRIALS_QUESTS.md` is generated
+  and still lists them.
+
+## 6. Stale numbers
+
+`design/BALANCE.md`, `design/TRAINER_FIELD_PLAYBOOK.md`, the Casual levels in `design/THE_EIGHTEEN.md`,
+`design/DIFFICULTY_ALL_ACTS.md` and `design/KIT_WINRATES.md` where they name the old cast. Measure again before
+designing from them: `tools/harness/run_winrates.rb`.

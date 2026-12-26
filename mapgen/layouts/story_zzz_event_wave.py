@@ -59,7 +59,8 @@ def trade(e):
 
 
 def static(e):
-    fight = [SE('Cries/%s' % e['species']), e['look'],
+    # `quiet: true` in event_wave.yaml: no cry when you look at it (the Bisharp in the Hush, where nothing makes a sound)
+    fight = ([] if e.get('quiet') else [SE('Cries/%s' % e['species'])]) + [e['look'],
              CH(['Approach it.', 'Leave it be.'],
                 [[IF('[:won, :caught].include?(pf_event_battle(:%s))' % e['id'], [{'selfswitch': ['A', True]}])], []], cancel=1)]
     return ev('EW static ' + e['species'], e['cell'], page([]),

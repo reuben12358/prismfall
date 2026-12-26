@@ -1,5 +1,8 @@
 # Difficulty, all five acts (2026-12-21; first written 2026-12-16)
 
+> **PARTLY STALE (2026-12-26).** Rows that name the cast before the December reboot, and every row measured before the boss AI's second-best pick moved to Standard (2026-12-21), need measuring again. See `CANON.md` at the repository root.
+
+
 Reuben asked for the Act I analysis (`design/ACT1_DIFFICULTY.md`) to be carried through Acts II–V, with every boss
 fight in it and not only the Wardens. This is that: the level ramp, the EXP a player earns on the way, and the win
 rate of every Warden, rival, villain, wild boss, Festival and finale fight.

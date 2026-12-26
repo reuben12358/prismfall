@@ -417,7 +417,6 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - {se: Cries/BISHARP}
     - A lone Bisharp kneels in the dead stillness of the Hush, crossed wrist-blades resting across its knees. Without a sound, its eyes lift to meet yours—measuring
       whether you are worth rising for.
     - choices: [Approach it., Leave it be.]

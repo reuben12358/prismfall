@@ -1,5 +1,8 @@
 # The three routes (Claude, 2026-12-23). A DRAFT, NOT AGREED. Nothing here gets built until Reuben says yes.
 
+> **SUPERSEDED (2026-12-26)**, twice over: see `CANON.md` at the repository root.
+
+
 **Superseded as a proposal on 2026-12-24 by `ROUTES_FOUR.md`** (routes and endings from scratch, Ruin on Renegade's method). Kept for its images.
 
 **Later the same morning Reuben asked for the endings from scratch. They're in `ENDINGS_WRITTEN.md`, and where the two disagree, that one's

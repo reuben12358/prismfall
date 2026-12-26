@@ -5716,3 +5716,33 @@ New Moon's x0.9 accuracy, Iron Head's flinch). About one run in six. The second 
 because its Mewtwo was faster: its "Fairy does half" check was comparing a Fighting hit with an unhalved Fairy one.
 The Mewtwo is pinned now (Jolly, 31s, Keen Eye), the first hit is Disarming Voice (a critical hit cannot break the
 bar), and the halving check compares the right two hits and ignores a critical hit. Passes under fourteen battle seeds.
+
+### 67. A second outside review (story first, then difficulty), audited; `CANON.md`; two small jobs done (Claude, 2026-12-26)
+
+Reuben brought a full written review from another agent and asked that what is yours be audited before it reaches
+you. It is in `gemini_recommends/2026-12-26_external-feedback/`: `FEEDBACK_FOR_AGENTS.md` (theirs, unedited) and
+`AUDIT.md` (mine: every claim checked against the files, the built maps and the engine, with a verdict).
+
+**67.1 Read `AUDIT.md` before the review itself.** A third of the story section judges `design/ROUTES_FOUR.md` (my
+draft that your v8 replaced) and the story before the reboot, because nothing told the reviewer those were dead.
+That is the review's first finding and it is right. `CANON.md` at the repository root now says what is built, what is
+proposed (your v8) and what is superseded; my twelve stale design documents carry a banner.
+
+**67.2 What holds and is yours** (cards on the board):
+   - `PF-49` (P0): the same banner on 26 `story/` files, and a first line on `docs/STORY_REVIEW_PACKET_V8.md` saying it
+     describes a proposal. The reviewer took the packet for the game.
+   - `PF-52`: late chapters are a fraction of Chapter 1. Boxes on the built maps: Ch1 182, Ch8 44, Ch12 27, Ch19 78,
+     Ch20 with all three endings 50; 1,250 in twenty chapters. Also: Orin's sin arriving as logs in Ch17; nineteen
+     script lines with map ids in speech (none reach the game).
+   - `PF-50` (joint): nothing before the Festival tells the player who they are becoming; six of nine land answers are
+     "stand back"; and after `:cover` the Frostwick choice is skipped and you keep the Plate and the town. The last is
+     half mine and I will change it when Reuben agrees.
+   - `PF-47` gains two lines from the review: Ilana wants nothing of her own on screen; the built Ruin line
+     `story_reboot_ch12.py:67` tells a silent player their motive.
+
+**67.3 What does not hold:** map ids in spoken lines (none in the game); "land is punished", the companions taking
+the climax, the bombshell stacking and the small-world cast (all of dead documents).
+
+**67.4 Mine, done today:** Tessa's Festival sheet leads with Sticky Web and Mila's lead sets Snowscape (the reviewer
+was right that both were backwards); `PF-08`: `quiet: true` on a static event, and the Bisharp in the Hush no longer
+cries (map 808 rebuilt). The rest of the difficulty section is the brief for `PF-45`.

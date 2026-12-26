@@ -1,6 +1,6 @@
 # Every ending, and how to reach it (Claude, 2026-12-22)
 
-**This is what's built today.** What replaces it, if Reuben says yes: `ENDINGS_WRITTEN.md`.
+**This is what's built today.** What may replace it, if Reuben says yes: Gemini's v8 proposal (`CANON.md`, section 3).
 
 The new story (S195). Checked against the built maps, not the scripts. Choice keys are in `Core 053`; early endings in
 `Core 057` (`WORLD_GAME_OVERS`), all kept in the Ledger.

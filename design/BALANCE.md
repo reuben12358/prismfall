@@ -1,5 +1,8 @@
 # Prismfall — Battle Balance & Trainer Data
 
+> **STALE NUMBERS (2026-12-26).** Written for the cast before the December reboot (Kestrel, Valen); the rules of thumb still hold, the tables do not. `pbs/trainers.txt` and `tools/harness/run_winrates.rb` are the truth. See `CANON.md` at the repository root.
+
+
 Owner: balance / trainer-data lead. Data: `pbs/trainer_types.txt`, `pbs/trainers.txt` (ship as `*_prismfall.txt`).
 Validator: `python3 -I tools/validate_trainers.py [--summary] [--strict]` (reference = `/home/claude/ref/ebdx/PBS`, Gen 1–9).
 `--learnset SPECIES[,FORM] [LEVEL]` prints every legal move — use it when editing sets.

@@ -1,5 +1,8 @@
 # Trainer Field Playbook
 
+> **PARTLY STALE (2026-12-26).** Teams have changed since this was written, and trainers' field plays are now scored by `Prismfall Field Effects/012_FieldEffects_TrainerPlays.rb`. Check a team in `pbs/trainers.txt` before relying on a line here. See `CANON.md` at the repository root.
+
+
 How every important opponent uses their field (SPINE Revision 10, item 4). For each one: the field, the game plan, the
 transition play, how they answer the obvious flip, and what the player is meant to do about it.
 

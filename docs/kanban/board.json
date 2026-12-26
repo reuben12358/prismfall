@@ -2,11 +2,11 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-26T14:27:38Z",
-    "base_commit": "ba89ef4e",
+    "updated_at": "2026-12-26T14:36:09Z",
+    "base_commit": "88ada291",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
-    "next_id": 49,
+    "next_id": 54,
     "intake_policy": "Any agent (Gemini, Claude, or subagent) discovering a bug, continuity flaw, missing asset, balance issue, or concrete improvement adds it via `python3 -I docs/kanban/kanban.py add` (evidence-backed, deduplicated, tagged by kind & priority; max 3 unsolicited improvement cards per milestone)."
   },
   "columns": [
@@ -91,7 +91,8 @@
         "Cost note: Routes II & III add ~1,450 spoken lines and ~70 scripted fights (more than the current spine again).",
         "Both Claude and Gemini stay strictly hands-off ending wiring until Reuben revisits.",
         "[2026-12-26] v8 (REVIEW 64) resolves all 12 REVIEW 62.8 asks (PF-43 done). Standalone external-agent review dossier ready at docs/STORY_REVIEW_PACKET_V8.md.",
-        "[2026-12-26] Claude, REVIEW 66 on v8: four more lines for the same ruling: (1) Routes II and III now share Route I's road from Ch5/9 to Ch19; ask Gemini's chapter table before ruling on build order; (2) Harlan is a fixed late boss on Routes III and IV; (3) the Route III gate is two optional Act I sightings, missable for good; (4) Claude advises :bad (no post-game) for 4B, or the nine episodes need re-voicing. Claude agrees with the throne rebalance (ruling 5)."
+        "[2026-12-26] Claude, REVIEW 66 on v8: four more lines for the same ruling: (1) Routes II and III now share Route I's road from Ch5/9 to Ch19; ask Gemini's chapter table before ruling on build order; (2) Harlan is a fixed late boss on Routes III and IV; (3) the Route III gate is two optional Act I sightings, missable for good; (4) Claude advises :bad (no post-game) for 4B, or the nine episodes need re-voicing. Claude agrees with the throne rebalance (ruling 5).",
+        "[2026-12-26] Outside review: eight questions for Reuben, each with what the repo already says, in gemini_recommends/2026-12-26_external-feedback/AUDIT.md section 3. CANON.md now says which story is built and which is proposed."
       ],
       "refs": [
         "TODO_QUOTA.md L11-19",
@@ -978,7 +979,8 @@
       "title": "Hard mode: rebuild the boss teams that are Standard's a level up",
       "summary": "154 boss sheets have a Hard twin; 90 differ from Standard only in level, IVs and EVs (every Orin, Harlan, Solis and Ilana sheet), 27 are real redesigns. Gyms 10, 12 and 13 measure no harder on Hard than on Standard (13/18, 8/12, 38/38 for a prepared team).",
       "details": [
-        "Order: Gyms 10, 12, 13 first (Hard must measure under Standard), then the finale cast, then the 90 by chapter. Hard already differs in rules: no Bag, Set, the boss AI takes its best move every turn and predicts switches, Wardens' aces have a second bar. Behind the story work, as Reuben set it."
+        "Order: Gyms 10, 12, 13 first (Hard must measure under Standard), then the finale cast, then the 90 by chapter. Hard already differs in rules: no Bag, Set, the boss AI takes its best move every turn and predicts switches, Wardens' aces have a second bar. Behind the story work, as Reuben set it.",
+        "[2026-12-26] Outside review 2.0-2.3, audited (AUDIT.md section 2), is the brief: roles, not numbers. Late reboot bosses run the engine's default training (IV 31, EV 85 flat): place it. Harlan's two speed modes, Celestine's Hard losing Alcremie, Orin's sand, rivals' type boosters. AI: Mega/Z timing, doubles focus fire, setup denial. Target Hard prepared 25-40% on majors, subject to Reuben."
       ],
       "refs": [
         "gemini_recommends/REVIEW.md 66.4"
@@ -997,7 +999,8 @@
       "title": "A home field for The Eighteen, or keep the bare floor?",
       "summary": "The Eighteen is fought with no field because the Altar Stage's Prism Arena retypes every Multitype Pokemon to the Plate of the last one knocked out, which would collapse the three teams' cover. An outside review asked for a field with counterplay on the last boss.",
       "details": [
-        "Options: (a) keep it bare (the player can still raise a field on it, e.g. Rainbow); (b) a field made for the fight, with Multitype exempt from the retype: Claude builds and measures it on the E18 cells, Gemini names it and draws the backdrop. design/THE_EIGHTEEN.md has the reason for (a)."
+        "Options: (a) keep it bare (the player can still raise a field on it, e.g. Rainbow); (b) a field made for the fight, with Multitype exempt from the retype: Claude builds and measures it on the E18 cells, Gemini names it and draws the backdrop. design/THE_EIGHTEEN.md has the reason for (a).",
+        "[2026-12-26] The reviewer's version: a Plate field that turns with each of the three teams."
       ],
       "refs": [
         "design/THE_EIGHTEEN.md"
@@ -1039,6 +1042,101 @@
       ],
       "refs": [
         "mapgen/layouts/story_reboot_ch10.py:172"
+      ]
+    },
+    {
+      "id": "PF-49",
+      "col": "next",
+      "agent": "gemini-voice",
+      "handoff": "Gemini · Voice/Canon owns execution",
+      "prio": "P0",
+      "cat": "Story & Voice",
+      "kind": "task",
+      "discovered_by": "claude",
+      "added_date": "2026-12-26",
+      "title": "Banner the 26 old-story files in story/ and label the v8 packet a proposal",
+      "summary": "An outside reviewer could not tell which of three stories the repo is building. 45 of 163 design and story documents are mostly about the story before the reboot; 7 said so. Claude wrote CANON.md and bannered his 12 design documents; the story/ files and docs/STORY_REVIEW_PACKET_V8.md are Gemini's.",
+      "details": [
+        "List and wording: gemini_recommends/2026-12-26_external-feedback/AUDIT.md section 4. 00, 01 and 02 want a two-part banner (world in use, cast and plot old)."
+      ],
+      "refs": [
+        "CANON.md"
+      ]
+    },
+    {
+      "id": "PF-50",
+      "col": "next",
+      "agent": "joint",
+      "handoff": "Joint · Claude+Gemini owns execution",
+      "prio": "P1",
+      "cat": "Story & Voice",
+      "kind": "task",
+      "discovered_by": "claude",
+      "added_date": "2026-12-26",
+      "title": "Tell the player who they are becoming before Chapter 12; the Reid lie is the best answer; land is mostly standing back",
+      "summary": "Outside review 1.2, audited: nothing before the Festival reads Beliefs; after :cover the Frostwick choice is skipped and :reid_returns keeps the Plate and the town; six of nine land answers are deferrals.",
+      "details": [
+        "Gemini: companion lines by Ch4 and Ch8 that say the drift back without naming it; reword land answers as acts. Claude: make :reid_returns cost something or ask the choice anyway (Core 052, story_reboot_ch10.py:12,144), once Reuben agrees."
+      ],
+      "refs": [
+        "gemini_recommends/2026-12-26_external-feedback/AUDIT.md"
+      ]
+    },
+    {
+      "id": "PF-51",
+      "col": "next",
+      "agent": "claude",
+      "handoff": "Claude · Code/Systems owns execution",
+      "prio": "P1",
+      "cat": "Code & Harness",
+      "kind": "bug",
+      "discovered_by": "claude",
+      "added_date": "2026-12-26",
+      "title": "Festival: Harlan can be drawn in round one, where a prepared team wins 0%",
+      "summary": "design/FESTIVAL_WEB.md:200: Harlan is 0% on Standard and Hard and can come as early as round one. A wall in the first round of the Festival for a sums player (outside review 1.6).",
+      "details": [
+        "Seed him no earlier than the semi-final in Core 082, or measure a first-round Harlan sheet. Reword 'the one you should meet last' in FESTIVAL_WEB.md: Reuben asked for a web where the expected finalist can be displaced (51.0% of stories)."
+      ],
+      "refs": [
+        "design/FESTIVAL_WEB.md:184"
+      ]
+    },
+    {
+      "id": "PF-52",
+      "col": "next",
+      "agent": "gemini-voice",
+      "handoff": "Gemini · Voice/Canon owns execution",
+      "prio": "P1",
+      "cat": "Story & Voice",
+      "kind": "task",
+      "discovered_by": "claude",
+      "added_date": "2026-12-26",
+      "title": "Late chapters are a fraction of Chapter 1: 182 boxes against 27 in Chapter 12 and 50 in Chapter 20",
+      "summary": "Outside review 1.8, counted on the built maps (P( and N( in story_reboot_ch*.py): 1,250 boxes in twenty chapters; Ch1 182, Ch8 44, Ch12 27, Ch19 78, Ch20 with three endings 50; 46 cutscene lines; 522 Festival lines.",
+      "details": [
+        "Endings are a card and a few lines each; Ruin Ch17-18 are stage directions. Also from the review: voices converge after Ch1 (not countable; try the cover-the-names test), 19 script lines carry map ids in speech (story/57:46, 61:17; none reach the game), Orin's sin arrives as logs in Ch17."
+      ],
+      "refs": [
+        "gemini_recommends/2026-12-26_external-feedback/AUDIT.md"
+      ]
+    },
+    {
+      "id": "PF-53",
+      "col": "backlog",
+      "agent": "claude",
+      "handoff": "Claude · Code/Systems owns execution",
+      "prio": "P2",
+      "cat": "Code & Harness",
+      "kind": "task",
+      "discovered_by": "claude",
+      "added_date": "2026-12-26",
+      "title": "Content table: split authored from templated, and add a floor for story scenes",
+      "summary": "Outside review 1.8: CONTENT_BY_CHAPTER.md counts errands and box puzzles beside written quests, and DENSITY_STANDARD.md floors trainers and fights but not scenes or dialogue, which is where late chapters are thinnest.",
+      "details": [
+        "Outside review 1.8: CONTENT_BY_CHAPTER.md counts errands and box puzzles beside written quests, and DENSITY_STANDARD.md floors trainers and fights but not scenes or dialogue, which is where late chapters are thinnest."
+      ],
+      "refs": [
+        "tools/audit/content_by_chapter.py"
       ]
     }
   ],

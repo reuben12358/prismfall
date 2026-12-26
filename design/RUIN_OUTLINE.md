@@ -1,5 +1,8 @@
 # The Ruin route, second outline (Claude, 2026-12-22, night)
 
+> **SUPERSEDED (2026-12-26)**, twice over: see `CANON.md` at the repository root.
+
+
 **Superseded as a proposal on 2026-12-24 by `ROUTES_FOUR.md`** (routes and endings from scratch, Ruin on Renegade's method). Kept for its images.
 
 Reuben, 2026-12-22:

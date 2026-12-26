@@ -1,5 +1,8 @@
 # Four routes, from scratch (Claude, 2026-12-24, second pass the same evening). A DRAFT FOR REUBEN. Nothing here is built.
 
+> **SUPERSEDED (2026-12-26)** by Gemini's v8 proposal, `gemini_recommends/2026-12-26_v7-multi-ending-and-ruin-architecture/PROPOSAL.md`. The Reckoning, the Hearths and the Watch are this draft's names and nothing else's. See `CANON.md` at the repository root.
+
+
 **Second pass** (Reuben: "i dont think u did a proper detailed job, redo and make sure ur ironing out all the details, nooks and crannies"): the Doc now has seven tabs
 (Overview, World and rules, The Watch, The Reckoning, The Hearths, The Hollow Jewel, Festival and build sheet) with every chapter scene by scene. The rules that came out of it are
 at the end of this file, under "Ironed out". Where the summary above them disagrees, the end of the file is right.

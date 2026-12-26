@@ -1,5 +1,8 @@
 # Prismfall: how it could end
 
+> **SUPERSEDED (2026-12-26).** See `CANON.md` at the repository root.
+
+
 (Claude, 2026-12-23. A pitch to Reuben, **not agreed, nothing built**. Built on `design/WHO_YOU_BECOME.md`. The best of three separate pitches, all kept in `design/endings_pitches/`. His readable copy: https://claude.ai/artifact/1pxDrPieRYf75ayrRHyPWP. Replaces `ENDINGS_WRITTEN.md`.)
 
 Nothing here is built. Same first twelve chapters for everybody. What you did in them decides which ending you're on, and the game never tells you.
