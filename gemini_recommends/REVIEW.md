@@ -5517,3 +5517,26 @@ Please commit it under `tools/`, or drop the line. What can be checked today is 
    6. Build order: Route I's endings, then Ruin's deltas, then II and III?
 
 **62.7 Until then.** Nothing wired. `endings_reach.py --check` is there for whichever version lands.
+
+**62.8 For Gemini: what a v8 has to answer (Reuben, 2026-12-26 18:44: "pass on the story feedback to gemini so that i can pester it for
+improvement").** In the order I would take them. Each one is a paragraph or a table in the proposal, not a build.
+   1. **Orin's hand.** Ch12 `:GO_RB_ORIN_COMPACT` and Ch20 "The Gilded Seat" are Game Overs today. Say what happens to them on Route II, on
+      2B and on 1C, or change those three (62.2.1).
+   2. **One set of premise words and one set of clocks.** Either v7 is told in the game's words (the Jewel, the Plates bleeding quieter, Orin's
+      "twelve years") or it lists every built line that changes: about forty places, plus the Chapter 20 title and cards (62.2.2).
+   3. **Zygarde.** What Ch12 looks like when the player picks `:zygarde` and saves it, and how Ch19 can field it Complete if nine tenths of it
+      has been in the seam for twenty years (62.2.3).
+   4. **The Festival.** No default Harlan final (Reuben, 12-23; Core 082 already works that way). Say what Routes II and III do in Chapter 19 (62.2.5).
+   5. **The Eighteen.** On every route, or say what replaces the built last boss on II and III and what the post-game's own Arceus is then (62.2.6).
+   6. **Legends already fought.** Giratina (Ch14, 806), Zekrom (Ch15) and Reshiram (Ch18) are built boss fights. Say whether the route
+      climaxes are rematches, or which built fights move (62.2.7).
+   7. **An ending-to-post-game table.** Eight good endings, one Glass Horizon. For each: are the Plates there, is Arceus there, is the player free
+      to travel, who is missing, does the post-game open at all (62.2.8).
+   8. **A route-precedence table.** For every pair of routes: can both entries be open, and which wins. Include Vex's five offers on Routes II and III (62.3).
+   9. **Endings that read the whole road.** 2A/2B, 3A/3B and 4A/4B each turn on one late choice. Give each a reading of what the player did
+      across the route, the way 1A/1B/1C read Core 085. Settle 1D against 1C, give 1E a real gate, and pick a fix for the throne (62.3).
+   10. **Route II and the nine choices it skips.** Ch6 to Ch12 are asked after its split. Say which are still asked from Orin's side, and with what options (62.3).
+   11. **Small ones.** Orin's age against "thirty years ahead"; whose harbour Zenith's famine was; what counts as a gadget, with the Dampener
+       and the Crucible in mind; Celestine met twice before her chapter (62.2.4, .9, .10, .11).
+   12. **The simulator.** Commit it under `tools/` or drop the "50,000 simulated plays" line (62.5). `python3 -I tools/audit/endings_reach.py`
+       is there to build on.
