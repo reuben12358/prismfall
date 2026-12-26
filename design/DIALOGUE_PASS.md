@@ -18,7 +18,7 @@ the maps are rebuilt.
 |---|---|---|---|
 | Stage directions inside spoken lines (the standing rule: stage directions are never shown; the only narration box is `WARNING: <reason>`) | `Juno: (whispering) I'll be loud quietly.` | `Juno: I'll be loud quietly.` | ~100 |
 | ...or inside the speaker's name | `Dockworker (from a window): That's... it's not coming back.` | `Dockworker: That's...` | ~20 |
-| Walls of text: one spoken line over 200 characters (three or four boxes) | Eirik's 280-character line about Meridian's towers | split at its sentences into lines of at most 150, same speaker and portrait | ~20 |
+| Walls of text: one spoken line over 200 characters (three or four boxes) | Eirik's 280-character line about Meridian's towers | split at its sentences into lines of at most 95 rendered characters (two lines of the Face Window; it was 150 until 2026-12-27, `tools/audit/line_length.py`), same speaker and portrait | ~20 |
 | Developer text on signs: map numbers and field ids | `PYRE KEEP DRAGON ROOSTS — ← West Skybridge to Rampart (245)`, `GEODE HOLLOW 1F (764, :CRYSTAL_CAVERN)` | `... to Rampart`, `GEODE HOLLOW 1F` | ~200 |
 | Double spaces | `...Personally?  Excuse me` | one space | ~10 |
 

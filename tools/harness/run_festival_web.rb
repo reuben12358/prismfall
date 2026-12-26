@@ -120,7 +120,8 @@ begin
   bad = D.select { |_id, d| d[:if].is_a?(Array) && !(H::KEYS[d[:if][0]] || { :values => [] })[:values].include?(d[:if][1]) }.keys
   check("every deed about an answer is one the story records", bad.empty?, bad.inspect)
   used = D.values.map { |d| d[:if] }.grep(Array)
-  none = H::MAIN.flat_map { |k| H::KEYS[k][:values].map { |v| [k, v] } }.reject { |x| used.include?(x) }
+  # (:reid_returns is only on saves from before 2026-12-27; his coming back is a deed of its own now, :reid_back)
+  none = H::MAIN.flat_map { |k| H::KEYS[k][:values].map { |v| [k, v] } }.reject { |x| used.include?(x) || x[1] == :reid_returns }
   check("every answer of the story's #{H::MAIN.length} decisions is a deed (#{H::MAIN.sum { |k| H::KEYS[k][:values].length }} answers), and so is saying yes to each of Vex's five", none.empty? && H::VEX.all? { |k| used.include?([k, :took]) }, none.inspect)
   mine = [:ch15_roman_deal, :ch18_front] + H::MAIN + H::VEX
   left = Prismfall::Narrative::CHOICES.keys.select { |k| k.to_s =~ /\Ach(\d+)_/ && Prismfall::Narrative::CHOICES[k][:reboot] != false && File.read(File.join(ROOT, "mapgen", "specs", "491_temple_arena_altar_stage.yaml")).empty? } - mine

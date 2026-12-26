@@ -2,7 +2,7 @@
 
 > **Canonical Lock:** Story Reboot Rev 2.1 (`PROPOSAL.md` §6, §12.1–12.5, §12.7–12.8).
 > **Chapter State:** `V101 STORY_ACT = 3`, `V102 STORY_CHAPTER = 10`, `V159 RB_CH10_STEP`, `Cap = 63` (Anja · Gym 10 · Ice).
-> **Choice Keys:** `:ch10_standoff` (`:astrid` / `:hollis` / `:mediate`) AND `:ch10_mila_split` (`:reid_returns` or `:stop_solis`, asked by Reid, if `:ch8_reids_bridge == :cover` / `:save_frostwick` / `:stop_solis`; reckless 3rd option triggers Choice Game Over `:GO_RB_ICE_FALL` without a warning box).
+> **Choice Keys:** `:ch10_standoff` (`:astrid` / `:hollis` / `:mediate`) AND `:ch10_mila_split` (`:save_frostwick` / `:stop_solis`, asked on every road; `:reid_returns` only on saves from before 2026-12-27; reckless 3rd option triggers Choice Game Over `:GO_RB_ICE_FALL` without a warning box).
 > **Animated Stage Tableau Hook:** `Prismfall::StageTableau.show("pf_stage_ch10_kyogre")` at Scene 10.3!
 > **Exact Built Route:** `700` Hart's Run → `701` Hoarwood → `712` Whalebone Road → `300` Rimeholt → `313` Rimeholt Gym → `308` Whalebone Keep Ice Vault.
 
@@ -116,37 +116,20 @@ BATTLE: [:RIVAL_TESSA, "Tessa", 2] — Field: :SNOWY_MOUNTAIN · 6 mons at Lv 59
 (HIDE STAGE TABLEAU: `Prismfall::StageTableau.hide`.)
 
 --- IF `pf_chose?(:ch8_reids_bridge, :cover)` (REID'S UNANNOUNCED REDEMPTION RETURN!) ---
-(Changed 2026-12-27, Claude, `PF-50`: he used to save both, and the choice was never asked. One sled-pack: the town or the crate.)
+(Changed 2026-12-27, Gemini's ruling in `REVIEW` 71.3: he used to save both, and the choice was never asked. It is asked on every road now.
+SET `:rb_ch10_reid_back`. The "hour" line and Mila's answer are Claude's stand-ins until Gemini's land.)
 (SE: Anim/Thunderbolt — Gold lightning splits the frost curtains as Reid vaults down the upper stair!)
 [portrait: REID, happy]
 [name: Reid] Don't look like you've seen a ghost! Told you on that bridge I'd pay you back in full, \PN!
 [portrait: MILA, shocked]
 [name: Mila] Reid?! Where on earth did you drop out of?!
 [portrait: REID, serious]
-[name: Reid] Tracked Solis's freight up from the Ironway. Two sleds, and the first one's got your Plate crated already.
-[name: Reid] I've got one sled-pack. I can run that crate down, or I can reach Gran's before the storm does. Not both.
+[name: Reid] Frostwick's sled-pack is holding the Hoarwood pass. They've got an hour in them. Not the night.
+[name: Reid] I'm going straight back to them. Guess covering for me wasn't such a bad bet after all, huh?
 [portrait: MILA, sad]
-[name: Mila] Don't ask me that. I'll say Gran, and I'll say it every time. \PN... you call it.
-> Get to Frostwick, Reid. (`:reid_returns` · Frostwick stands · Solis's first sled gets the Icicle Plate to Crownhaven)
-> Run that crate down, Reid. (`:stop_solis` · Icicle Plate SAVED · Frostwick takes the storm)
-> Cut Dr. Solis's drill cables right on the ice lip (CHOICE GAME OVER: `:GO_RB_ICE_FALL`)
+[name: Mila] An hour, \PN. We still can't be in two places.
 
---- IF :reid_returns ---
-[portrait: REID, happy]
-[name: Reid] Then Frostwick's got me. Nobody touches that stove on my watch!
-[portrait: SOLIS, happy]
-[name: Dr. Solis] Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.
-[name: Reid] Guess covering for me wasn't such a bad bet after all, huh? Tear Solis's rig apart and calm that sea god—GO!
-
---- IF :stop_solis (you sent Reid) ---
-[portrait: REID, shocked]
-[name: Reid] ...The crate. Okay.
-[portrait: MILA, sad]
-[name: Mila] Gran... bolt the stove door and hang on in there! Please!
-[portrait: REID, sad]
-[name: Reid] I'll put it back in Anja's hands, Mila. Then I'm going straight down to your gran. I swear.
-
---- ELSE (NO COVER IN CH 8 — HARD CHOICE `:ch10_mila_split`, `cancel=0` — NO WARNING FOR GAME OVER!) ---
+--- THEN, AND IF YOU DIDN'T COVER FOR HIM (THE HARD CHOICE `:ch10_mila_split`, `cancel=0` — NO WARNING FOR GAME OVER!) ---
 > Ride the sled-run to save Frostwick (`:save_frostwick` · Mila stays whole · Solis steals Icicle Plate)
 > Stay in the Vault to stop Solis (`:stop_solis` · Icicle Plate SAVED · Frostwick takes heavy storm damage)
 > Cut Dr. Solis's drill cables right on the ice lip (CHOICE GAME OVER: `:GO_RB_ICE_FALL` — "Under the Shelf")

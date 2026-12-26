@@ -16,12 +16,12 @@ def histories():
     keys = list(SIDES)
     for vs in itertools.product(*SIDES.values()):
         h = dict(zip(keys, vs))
-        for f in (['reid', 'stop'] if h['bridge'] == 'cover' else ['save', 'stop']): yield dict(h, frost=f)       # Reid has one sled-pack (2026-12-27)
+        for f in ('save', 'stop'): yield dict(h, frost=f)              # asked on every road since 2026-12-27
 
 
 def lost(h):
     return (4 + (h['throne'] != 'plate') + (h['stone'] == 'turned_in') + (h['bridge'] == 'let_cross') + (h['siege'] == 'gates')
-            + (h['frost'] in ('save', 'reid')) + (h['mire'] != 'third'))
+            + (h['frost'] == 'save') + (h['mire'] != 'third'))
 
 
 def nobody_comes(h): return h['mire'] == 'convoy' and h['siege'] == 'vault' and h['frost'] == 'stop'
@@ -34,7 +34,7 @@ def main():
     for name, over in (('before', before), ('now', now)):
         by = collections.Counter(); all_ = collections.Counter()
         for h in rows:
-            k = (h['lumen'] == 'hold') + (h['siege'] == 'gates') + (h['frost'] in ('save', 'reid'))
+            k = (h['lumen'] == 'hold') + (h['siege'] == 'gates') + (h['frost'] == 'save')
             all_[k] += 1; by[k] += over(h)
         print('%-6s game over in %4.1f%% of %d combinations;' % (name, 100 * sum(by.values()) / len(rows), len(rows)),
               'by how many times out of 3 you chose people:', ', '.join('%d: %.0f%%' % (k, 100 * by[k] / all_[k]) for k in range(4)))

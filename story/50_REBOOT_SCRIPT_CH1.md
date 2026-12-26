@@ -16,7 +16,7 @@
 - `[portrait: NAME, expr]` = Desolation face window on first appearance & expression shifts; `[name: Name]` after.
 - `[emote: kind]` = sparse overworld balloon (`<= 3` per conversation; zero in serious/grief beats).
 - `> option` = player choice; `BATTLE:` = exact `pbs/trainers.txt` trainer ID, field, cap, and Standard team.
-- Every spoken dialogue line is `<= 105` characters. Stage directions `( ... )` / `MOVE:` / `SE:` are choreography, never spoken boxes.
+- Every spoken dialogue line is `<= 95` rendered characters, two lines (it was 105 until 2026-12-27; `tools/audit/line_length.py`). Stage directions `( ... )` / `MOVE:` / `SE:` are choreography, never spoken boxes.
 
 ---
 

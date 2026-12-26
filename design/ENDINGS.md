@@ -9,9 +9,9 @@ The new story (S195). Checked against the built maps, not the scripts. Choice ke
 
 | Ending | How |
 |---|---|
-| **The Open Sky** | Refuse Orin's seat, beat him, beat the Eighteen, and be somebody who left things to the people and the Pokémon who live there (`:land` leads, 27%) |
-| **The Quiet Vigil** | The same, and be somebody who did the sums (`:sums` leads, 34%) |
-| **The Seven Hearths** | The same, and be somebody who looked after people (`:people` leads, 36%) |
+| **The Open Sky** | Refuse Orin's seat, beat him, beat the Eighteen, and be somebody who left things to the people and the Pokémon who live there (`:land` leads, 26%) |
+| **The Quiet Vigil** | The same, and be somebody who did the sums (`:sums` leads, 33%) |
+| **The Seven Hearths** | The same, and be somebody who looked after people (`:people` leads, 38%) |
 | **The Hollow Jewel** | Ruin. Pass the tipping point (below), take the Plate in Ch12, and win everything after it. No post-game |
 
 The first three open the post-game. Nobody picks one: `Prismfall::EarnedEnding` (Core 099) reads who you became (Core 085, `WHO_YOU_BECOME.md`).
@@ -44,7 +44,7 @@ is always possible, whatever you've done.
 | Broken Span | Ch8, the ore bridge | vault the truss |
 | Under the Shelf | Ch10, the ice vault | cut Solis's drill cables |
 | The Early Compact | Ch12, the Veiled Throne | kneel to Orin |
-| Premature Crucible Ignition | end of Ch16 | 8 or more Plates lost. Five always go, so three of: Tide Stone turned in (Ch1), not the filter towers (Ch6), let Reid cross (Ch8), held the gates instead of the vault (Ch9), saved Frostwick (Ch10). Not on Ruin |
+| Premature Crucible Ignition | end of Ch16 | 7 or more Plates lost **and** no town turned out for you (`Tallies.ignition?`). Four always go. Two more go unless you took the filter towers (Ch6) and the Plate off the Throne (Ch12). The rest go one a choice: Tide Stone turned in (Ch1), let Reid cross (Ch8), held the gates instead of the vault (Ch9), saved Frostwick (Ch10). Nadir comes for the strike or the towers, Verdance for the gates or Juno, Frostwick if you saved it, and one of them is enough. Not on Ruin |
 | Warfront Collapse | Ch18, the dunes | push through without Astrid's ceasefire. The ceasefire needs you not to have backed Hollis (Ch10), and the Bone-Carters' White Banner quest done |
 | The Gilded Seat | Ch20 | accept Orin's seat |
 

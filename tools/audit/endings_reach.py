@@ -9,8 +9,8 @@ hang endings on three live modules. This reads their tables straight out of the 
     plugins/Prismfall Core/079_TippingPoint.rb    TIP, FAVOUR, STORY, the five offers
 
 and enumerates every history a save can hold (52,488 of the eleven story choices; Vex's offers are counted, not enumerated).
-Until 2026-12-27 it also counted 26,244 nobody can play: Reid only rides into the ice vault if you covered for him, and then
-it's him you send to Frostwick (`possible`).
+`:reid_returns` is only on saves from before 2026-12-27, when covering for Reid saved Frostwick and the Plate and the choice was
+never asked; no new save can hold it (`possible`).
 
     python3 -I tools/audit/endings_reach.py            the report
     python3 -I tools/audit/endings_reach.py --check    exit 1 if a table can't be read or an ending can't be reached
@@ -81,9 +81,8 @@ def load():
 
 
 def possible(c):
-    """A save can hold it: Reid rides in if and only if you covered for him (story_reboot_ch10.py, 052)"""
-    split = c['ch10_mila_split']
-    return split == 'stop_solis' or (split == 'reid_returns') == (c['ch8_reids_bridge'] == 'cover')
+    """A new save can hold it (story_reboot_ch10.py, 052)"""
+    return c['ch10_mila_split'] != 'reid_returns'
 
 
 def score(D, c, keys):
@@ -115,7 +114,7 @@ def lead(D, c):
 
 def plates_lost(D, c):
     n = len(D['always'])
-    n += sum(1 for _p, (k, v) in D['on'].items() if c.get(k) in (v if isinstance(v, list) else [v]))
+    n += sum(1 for _p, (k, v) in D['on'].items() if c.get(k) == v)
     n += sum(1 for _p, (k, v) in D['unless'].items() if c.get(k) != v)
     return n
 

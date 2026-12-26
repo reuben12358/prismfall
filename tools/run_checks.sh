@@ -91,6 +91,10 @@ check road_rooms             300 "[1-9][0-9]* failure" "$PY" -I tools/audit/road
 check optional_areas         300 "[1-9][0-9]* failure" "$PY" -I tools/audit/optional_areas.py
 check content_by_chapter     900 "^BELOW BASELINE" env PRISM_RUN_DIR="$RUN_DIR" "$PY" -I tools/audit/content_by_chapter.py --check
 check endings_reach          60 "^endings_reach: FAIL" "$PY" -I tools/audit/endings_reach.py --check
+# a spoken line is 95 characters at most (PF-56): the old long ones are on a list that may only get shorter
+# the two places a friend can say who you are becoming still fit their scenes (PF-50)
+check drift_hooks            60 "FAIL|not 1" "$PY" -I mapgen/layouts/story_zzz_drift.py --selftest
+check line_length            60 "^line_length: FAIL" "$PY" -I tools/audit/line_length.py --check
 # the shared board (docs/kanban, Gemini, REVIEW 63): board.json is well formed and its two generated views are current
 check kanban_board           60 "" "$PY" -I docs/kanban/kanban.py check
 # boss fights per chapter against Rejuvenation's (design/benchmarks/boss_fights.json): never fewer than we had

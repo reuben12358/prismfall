@@ -118,7 +118,8 @@ module Prismfall
       :hollis       => { :if => [:ch10_standoff, :hollis], :to => { :ASTRID => g.(5), :YRSA => g.(3), :ANJA => g.(3) } },
       :frostwick    => { :if => [:ch10_mila_split, :save_frostwick], :to => { :MILA => b.(5), :ANJA => b.(2), :ILSA => g.(2), :CELESTINE => b.(2) } },
       :stop_solis   => { :if => [:ch10_mila_split, :stop_solis], :to => { :MILA => g.(5), :ILSA => r.(3), :YSOLDE => r.(2) } },
-      :reid_back    => { :if => [:ch10_mila_split, :reid_returns], :to => { :REID => b.(2), :MILA => b.(4), :BRANN => r.(3) } },
+      # he rides in because you covered for him, whatever you then chose (:reid_returns: a save from before 2026-12-27)
+      :reid_back    => { :if => proc { pfm?(:rb_ch10_reid_back) || Prismfall::Choices.get(:ch10_mila_split) == :reid_returns }, :to => { :REID => b.(2), :MILA => b.(2), :BRANN => r.(3) } },
       :kyogre_sea   => { :if => [:ch10_kyogre, :sea], :to => { :ANJA => g.(4), :MILA => b.(4), :MARISOL => b.(3), :YRSA => g.(2) } },
       :kyogre_sleep => { :if => [:ch10_kyogre, :sleep], :to => { :MILA => g.(4), :ANJA => r.(3), :BASTIAN => r.(2) } },
       :kyogre_stay  => { :if => [:ch10_kyogre, :stay], :to => { :YSOLDE => r.(4), :MILA => b.(3), :ANJA => g.(3), :LARCH => r.(2) } },
@@ -180,11 +181,11 @@ module Prismfall
     # What each of them usually feels by Chapter 19, and how much that varies, over every history (half of the side content
     # done). Measured, not chosen: after changing a deed or a tie, tools/harness/run_festival_web.rb says what they are now.
     USUAL = {
-      :DORIAN => [10.7, 3.8], :TAMSIN => [13.8, 2.3], :MARISOL => [13.0, 3.4], :ROOK => [21.4, 3.2], :SAHAR => [15.6, 3.8], :CORVIN => [12.4, 3.3],
-      :BRANN => [11.4, 4.0], :KAITO => [11.4, 2.2], :ANJA => [16.2, 1.8], :ODESSA => [17.2, 3.4], :ILSA => [15.1, 2.6], :BASTIAN => [11.6, 3.1],
-      :YSOLDE => [9.8, 3.7], :MAGNUS => [10.5, 2.8], :NYX => [12.3, 3.5], :CELESTINE => [11.9, 3.6], :SIGRUN => [11.7, 2.9], :JUNO => [22.5, 3.8],
-      :REID => [26.6, 3.1], :TESSA => [29.9, 3.4], :MILA => [31.3, 2.4], :ROMAN => [15.3, 2.9], :MAREN => [14.5, 2.7], :DARO => [10.2, 3.3],
-      :ASTRID => [18.6, 2.0], :KAEL => [10.6, 1.6], :YRSA => [10.1, 1.3], :LARCH => [17.7, 3.4], :HARLAN => [10.7, 1.8]
+      :DORIAN => [10.8, 3.8], :TAMSIN => [14.0, 2.3], :MARISOL => [13.1, 3.5], :ROOK => [21.7, 3.2], :SAHAR => [15.8, 3.8], :CORVIN => [12.7, 3.3],
+      :BRANN => [12.1, 4.4], :KAITO => [11.3, 2.3], :ANJA => [16.5, 1.8], :ODESSA => [17.5, 3.4], :ILSA => [15.6, 2.5], :BASTIAN => [11.7, 3.1],
+      :YSOLDE => [10.0, 3.6], :MAGNUS => [10.8, 2.8], :NYX => [12.6, 3.5], :CELESTINE => [12.1, 3.6], :SIGRUN => [11.9, 2.9], :JUNO => [22.9, 3.8],
+      :REID => [27.5, 3.4], :TESSA => [30.6, 3.7], :MILA => [32.3, 2.7], :ROMAN => [15.5, 2.8], :MAREN => [14.7, 2.8], :DARO => [10.3, 3.4],
+      :ASTRID => [19.0, 2.1], :KAEL => [10.7, 1.6], :YRSA => [10.2, 1.3], :LARCH => [18.0, 3.4], :HARLAN => [10.9, 1.8]
     }.freeze
 
     # Together they mean something else. A list inside :all: any one of them will do.

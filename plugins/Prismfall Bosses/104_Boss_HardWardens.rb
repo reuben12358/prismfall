@@ -18,7 +18,8 @@ Prismfall::Bosses.register(:WARDEN_ACE_2BAR, {
 # fights and find ways to creatively buff them". On Hard every Warden's ace is a 2-bar boss now, not only six, and
 # its break does that Warden's own thing on that Warden's field (the generic resolve above, plus one signature).
 # Brann's fight is locked (Reuben), so Brann keeps WARDEN_ACE_2BAR exactly as it was. Dorian's ace is the Meloetta
-# Matinee (111_Boss_DorianMatinee.rb), whose second act carries his sigil. Standard and Casual: unchanged here.
+# Matinee (111_Boss_DorianMatinee.rb), whose second act carries his sigil. Since 2026-12-21 the aces of Gyms 5 and up have the
+# sigil on Standard too (WARDENS.each below). Casual never has it.
 #-------------------------------------------------------------------------------
 module Prismfall
   module Bosses

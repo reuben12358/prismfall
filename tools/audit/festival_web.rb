@@ -42,7 +42,7 @@ if ARGV.include?("--measure")
 elsif ARGV.any? { |x| x.include?("=") }
   g = ARGV.grep(/=/).map { |x| x.split("=", 2) }.to_h
   h = H::MAIN.to_h { |k| [k, (g[SHORT.key(k)] || H::KEYS[k][:values][0]).to_sym] }
-  h[:ch10_mila_split] = (h[:ch8_reids_bridge] == :cover) ? :reid_returns : :save_frostwick if h[:ch10_mila_split] != :stop_solis
+  h[:ch10_mila_split] = :save_frostwick if h[:ch10_mila_split] == :reid_returns      # an old save's
   bad = h.reject { |k, v| H::KEYS[k][:values].include?(v) }
   abort "no such answer: #{bad.map { |k, v| "#{SHORT.key(k)}=#{v} (#{H::KEYS[k][:values].join(', ')})" }.join('; ')}" if !bad.empty?
   list = lambda { |k| (g[k] || "").split(",").map(&:to_sym) }
@@ -53,10 +53,10 @@ else
   none = H::VEX.to_h { |k| [k, :left] }
   ex = lambda { |vs| H::MAIN.zip(vs).to_h }
   H.standing_in do
-    show("1. Looks after everybody, and lied for Reid", ex.(%i[deal them hold_square third_road cover gates mediate reid_returns sea spare harlan]),
+    show("1. Looks after everybody, and lied for Reid", ex.(%i[deal them hold_square third_road cover gates mediate save_frostwick sea spare harlan]),
          :vex => none, :flags => %i[sq12_moth_nests_done sq_bone_carters_banner_done].to_h { |k| [k, true] })
     show("2. Does the sums, every time", ex.(%i[turned_in proof rush_vault convoy turn_in vault hollis stop_solis sleep all plate]), :vex => none, :beat_roman => true)
-    show("3. The second again, with one answer changed: covered for Reid on the bridge", ex.(%i[turned_in proof rush_vault convoy cover vault hollis reid_returns sleep all plate]), :vex => none, :beat_roman => true)
+    show("3. The second again, with one answer changed: covered for Reid on the bridge", ex.(%i[turned_in proof rush_vault convoy cover vault hollis stop_solis sleep all plate]), :vex => none, :beat_roman => true)
     show("4. Leaves it to the people who live there", ex.(%i[deal tamsin hold_square strike let_cross juno astrid save_frostwick stay mila zygarde]),
          :vex => none, :flags => { :sq_bone_carters_banner_done => true }, :early => { :nyx => :won })
   end

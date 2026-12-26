@@ -26,12 +26,12 @@ module Prismfall
     IGNITION_AT = 7
     # Lost by the end of Act IV whatever you do.
     PLATES_ALWAYS = [:ZAP, :INSECT, :EARTH, :IRON]
-    # Lost on a choice: plate => [key, value (or values) it is lost on].
+    # Lost on a choice: plate => [key, value it is lost on].
     PLATES_ON = {
       :SPLASH => [:ch1_tide_stone, :turned_in],
       :FIST   => [:ch8_reids_bridge, :let_cross],
       :MEADOW => [:ch9_siege, :gates],
-      :ICICLE => [:ch10_mila_split, [:save_frostwick, :reid_returns]]     # Reid has one sled-pack: the town or the crate
+      :ICICLE => [:ch10_mila_split, :save_frostwick]                      # :reid_returns: saves from before 2026-12-27 kept both
     }
     # Lost unless: plate => [key, the one value that keeps it].
     PLATES_UNLESS = {
@@ -62,7 +62,7 @@ module Prismfall
       return true if PLATES_ALWAYS.include?(plate)
       return !chose?(*PLATES_UNLESS[plate]) if PLATES_UNLESS[plate]
       rule = PLATES_ON[plate]
-      return rule ? Array(rule[1]).include?(choice(rule[0])) : false
+      return rule ? chose?(*rule) : false
     end
 
     def self.plates_lost

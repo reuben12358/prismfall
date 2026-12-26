@@ -224,6 +224,7 @@ events:
       - {script: 'Prismfall::StageTableau.hide'}
       - if: pf_chose?(:ch8_reids_bridge, :cover)
         then:
+        - {script: 'pfm_set(:rb_ch10_reid_back)'}
         - {se: Anim/Thunderbolt}
         - {wait: 16}
         - move:
@@ -235,65 +236,37 @@ events:
             wait: true
         - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full, \PN!'
         - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you drop out of?!'
-        - '\pf[REID,serious]Reid: Tracked Solis''s freight up from the Ironway. Two sleds, and the first one''s got your Plate crated already.'
-        - '\pf[REID,serious]Reid: I''ve got one sled-pack. I can run that crate down, or I can reach Gran''s before the storm does. Not both.'
-        - '\pf[MILA,sad]Mila: Don''t ask me that. I''ll say Gran, and I''ll say it every time. \PN... you call it.'
-        - choices: ['Get to Frostwick, Reid.', 'Run that crate down, Reid.', Cut Dr. Solis's drill cables right on the ice lip]
-          branches:
-          - - {script: 'pf_choose(:ch10_mila_split, :reid_returns)'}
-            - '\pf[REID,happy]Reid: Then Frostwick''s got me. Nobody touches that stove on my watch!'
-            - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
-            - 'Reid: Guess covering for me wasn''t such a bad bet after all, huh? Tear Solis''s rig apart and calm that sea god—GO!'
-            - move:
-                who: RB Reid (IceVault)
-                route:
-                - up
-                - up
-                - up
-                - {opacity: 0}
-                wait: true
-          - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
-            - '\pf[REID,shocked]Reid: ...The crate. Okay.'
-            - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
-            - '\pf[REID,sad]Reid: I''ll put it back in Anja''s hands, Mila. Then I''m going straight down to your gran. I swear.'
-            - move:
-                who: RB Reid (IceVault)
-                route:
-                - up
-                - up
-                - up
-                - {opacity: 0}
-                wait: true
-          - - {se: Earthquake}
-            - {wait: 16}
-            - '\pf[MILA,panic]Mila: \PN—NO! Get back off the calved lip! Those anchor cables are holding the whole shelf together!'
-            - {se: Earth4}
-            - {wait: 14}
-            - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields only one outcome.'
-            - '\pf[SOLIS,neutral]Dr. Solis: A regrettable loss of field telemetry... and of a remarkably stubborn challenger.'
-            - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
-          cancel: 0
-        else:
-        - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis, Cut Dr. Solis's drill cables right on the ice lip]
-          branches:
-          - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
-            - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first, every single time!'
-            - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
-            - '\pf[MILA,serious]Mila: Let her run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
-          - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
-            - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
-            - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash her drill and calm Kyogre NOW!'
-          - - {se: Earthquake}
-            - {wait: 16}
-            - '\pf[MILA,panic]Mila: \PN—NO! Get back off the calved lip! Those anchor cables are holding the whole shelf together!'
-            - {se: Earth4}
-            - {wait: 14}
-            - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields only one outcome.'
-            - '\pf[SOLIS,neutral]Dr. Solis: A regrettable loss of field telemetry... and of a remarkably stubborn challenger.'
-            - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
-          cancel: 0
+        - '\pf[REID,serious]Reid: Frostwick''s sled-pack is holding the Hoarwood pass. They''ve got an hour in them. Not the night.'
+        - 'Reid: I''m going straight back to them. Guess covering for me wasn''t such a bad bet after all, huh?'
+        - move:
+            who: RB Reid (IceVault)
+            route:
+            - up
+            - up
+            - up
+            - {opacity: 0}
+            wait: true
+        - '\pf[MILA,sad]Mila: An hour, \PN. We still can''t be in two places.'
+      - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis, Cut Dr. Solis's drill cables right on the ice lip]
+        branches:
+        - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
+          - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first, every single time!'
+          - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
+          - '\pf[MILA,serious]Mila: Let her run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
+        - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
+          - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
+          - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash her drill and calm Kyogre NOW!'
+        - - {se: Earthquake}
+          - {wait: 16}
+          - '\pf[MILA,panic]Mila: \PN—NO! Get back off the calved lip! Those anchor cables are holding the whole shelf together!'
+          - {se: Earth4}
+          - {wait: 14}
+          - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields only one outcome.'
+          - '\pf[SOLIS,neutral]Dr. Solis: A regrettable loss of field telemetry... and of a remarkably stubborn challenger.'
+          - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
+        cancel: 0
       - {script: 'Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)'}
-      - if: Prismfall::Tallies.plate_lost?(:ICICLE)
+      - if: pf_chose?(:ch10_mila_split, :save_frostwick)
         then: ['\pf[SOLIS,neutral]Dr. Solis: Tidal pressure collapsing. No matter. The Plate is already crated, and this data set is priceless.']
         else: ['\pf[SOLIS,shocked]Dr. Solis: Tidal pressure collapsing—aborting extraction rig! This data set is already priceless.']
       - move:
@@ -451,6 +424,7 @@ events:
       - {script: 'Prismfall::StageTableau.hide'}
       - if: pf_chose?(:ch8_reids_bridge, :cover)
         then:
+        - {script: 'pfm_set(:rb_ch10_reid_back)'}
         - {se: Anim/Thunderbolt}
         - {wait: 16}
         - move:
@@ -462,65 +436,37 @@ events:
             wait: true
         - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full, \PN!'
         - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you drop out of?!'
-        - '\pf[REID,serious]Reid: Tracked Solis''s freight up from the Ironway. Two sleds, and the first one''s got your Plate crated already.'
-        - '\pf[REID,serious]Reid: I''ve got one sled-pack. I can run that crate down, or I can reach Gran''s before the storm does. Not both.'
-        - '\pf[MILA,sad]Mila: Don''t ask me that. I''ll say Gran, and I''ll say it every time. \PN... you call it.'
-        - choices: ['Get to Frostwick, Reid.', 'Run that crate down, Reid.', Cut Dr. Solis's drill cables right on the ice lip]
-          branches:
-          - - {script: 'pf_choose(:ch10_mila_split, :reid_returns)'}
-            - '\pf[REID,happy]Reid: Then Frostwick''s got me. Nobody touches that stove on my watch!'
-            - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
-            - 'Reid: Guess covering for me wasn''t such a bad bet after all, huh? Tear Solis''s rig apart and calm that sea god—GO!'
-            - move:
-                who: RB Reid (IceVault)
-                route:
-                - up
-                - up
-                - up
-                - {opacity: 0}
-                wait: true
-          - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
-            - '\pf[REID,shocked]Reid: ...The crate. Okay.'
-            - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
-            - '\pf[REID,sad]Reid: I''ll put it back in Anja''s hands, Mila. Then I''m going straight down to your gran. I swear.'
-            - move:
-                who: RB Reid (IceVault)
-                route:
-                - up
-                - up
-                - up
-                - {opacity: 0}
-                wait: true
-          - - {se: Earthquake}
-            - {wait: 16}
-            - '\pf[MILA,panic]Mila: \PN—NO! Get back off the calved lip! Those anchor cables are holding the whole shelf together!'
-            - {se: Earth4}
-            - {wait: 14}
-            - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields only one outcome.'
-            - '\pf[SOLIS,neutral]Dr. Solis: A regrettable loss of field telemetry... and of a remarkably stubborn challenger.'
-            - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
-          cancel: 0
-        else:
-        - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis, Cut Dr. Solis's drill cables right on the ice lip]
-          branches:
-          - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
-            - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first, every single time!'
-            - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
-            - '\pf[MILA,serious]Mila: Let her run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
-          - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
-            - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
-            - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash her drill and calm Kyogre NOW!'
-          - - {se: Earthquake}
-            - {wait: 16}
-            - '\pf[MILA,panic]Mila: \PN—NO! Get back off the calved lip! Those anchor cables are holding the whole shelf together!'
-            - {se: Earth4}
-            - {wait: 14}
-            - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields only one outcome.'
-            - '\pf[SOLIS,neutral]Dr. Solis: A regrettable loss of field telemetry... and of a remarkably stubborn challenger.'
-            - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
-          cancel: 0
+        - '\pf[REID,serious]Reid: Frostwick''s sled-pack is holding the Hoarwood pass. They''ve got an hour in them. Not the night.'
+        - 'Reid: I''m going straight back to them. Guess covering for me wasn''t such a bad bet after all, huh?'
+        - move:
+            who: RB Reid (IceVault)
+            route:
+            - up
+            - up
+            - up
+            - {opacity: 0}
+            wait: true
+        - '\pf[MILA,sad]Mila: An hour, \PN. We still can''t be in two places.'
+      - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis, Cut Dr. Solis's drill cables right on the ice lip]
+        branches:
+        - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
+          - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first, every single time!'
+          - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
+          - '\pf[MILA,serious]Mila: Let her run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
+        - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
+          - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
+          - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash her drill and calm Kyogre NOW!'
+        - - {se: Earthquake}
+          - {wait: 16}
+          - '\pf[MILA,panic]Mila: \PN—NO! Get back off the calved lip! Those anchor cables are holding the whole shelf together!'
+          - {se: Earth4}
+          - {wait: 14}
+          - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields only one outcome.'
+          - '\pf[SOLIS,neutral]Dr. Solis: A regrettable loss of field telemetry... and of a remarkably stubborn challenger.'
+          - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
+        cancel: 0
       - {script: 'Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)'}
-      - if: Prismfall::Tallies.plate_lost?(:ICICLE)
+      - if: pf_chose?(:ch10_mila_split, :save_frostwick)
         then: ['\pf[SOLIS,neutral]Dr. Solis: Tidal pressure collapsing. No matter. The Plate is already crated, and this data set is priceless.']
         else: ['\pf[SOLIS,shocked]Dr. Solis: Tidal pressure collapsing—aborting extraction rig! This data set is already priceless.']
       - move:
@@ -698,6 +644,7 @@ events:
       - {script: 'Prismfall::StageTableau.hide'}
       - if: pf_chose?(:ch8_reids_bridge, :cover)
         then:
+        - {script: 'pfm_set(:rb_ch10_reid_back)'}
         - {se: Anim/Thunderbolt}
         - {wait: 16}
         - move:
@@ -709,65 +656,37 @@ events:
             wait: true
         - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full, \PN!'
         - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you drop out of?!'
-        - '\pf[REID,serious]Reid: Tracked Solis''s freight up from the Ironway. Two sleds, and the first one''s got your Plate crated already.'
-        - '\pf[REID,serious]Reid: I''ve got one sled-pack. I can run that crate down, or I can reach Gran''s before the storm does. Not both.'
-        - '\pf[MILA,sad]Mila: Don''t ask me that. I''ll say Gran, and I''ll say it every time. \PN... you call it.'
-        - choices: ['Get to Frostwick, Reid.', 'Run that crate down, Reid.', Cut Dr. Solis's drill cables right on the ice lip]
-          branches:
-          - - {script: 'pf_choose(:ch10_mila_split, :reid_returns)'}
-            - '\pf[REID,happy]Reid: Then Frostwick''s got me. Nobody touches that stove on my watch!'
-            - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
-            - 'Reid: Guess covering for me wasn''t such a bad bet after all, huh? Tear Solis''s rig apart and calm that sea god—GO!'
-            - move:
-                who: RB Reid (IceVault)
-                route:
-                - up
-                - up
-                - up
-                - {opacity: 0}
-                wait: true
-          - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
-            - '\pf[REID,shocked]Reid: ...The crate. Okay.'
-            - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
-            - '\pf[REID,sad]Reid: I''ll put it back in Anja''s hands, Mila. Then I''m going straight down to your gran. I swear.'
-            - move:
-                who: RB Reid (IceVault)
-                route:
-                - up
-                - up
-                - up
-                - {opacity: 0}
-                wait: true
-          - - {se: Earthquake}
-            - {wait: 16}
-            - '\pf[MILA,panic]Mila: \PN—NO! Get back off the calved lip! Those anchor cables are holding the whole shelf together!'
-            - {se: Earth4}
-            - {wait: 14}
-            - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields only one outcome.'
-            - '\pf[SOLIS,neutral]Dr. Solis: A regrettable loss of field telemetry... and of a remarkably stubborn challenger.'
-            - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
-          cancel: 0
-        else:
-        - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis, Cut Dr. Solis's drill cables right on the ice lip]
-          branches:
-          - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
-            - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first, every single time!'
-            - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
-            - '\pf[MILA,serious]Mila: Let her run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
-          - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
-            - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
-            - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash her drill and calm Kyogre NOW!'
-          - - {se: Earthquake}
-            - {wait: 16}
-            - '\pf[MILA,panic]Mila: \PN—NO! Get back off the calved lip! Those anchor cables are holding the whole shelf together!'
-            - {se: Earth4}
-            - {wait: 14}
-            - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields only one outcome.'
-            - '\pf[SOLIS,neutral]Dr. Solis: A regrettable loss of field telemetry... and of a remarkably stubborn challenger.'
-            - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
-          cancel: 0
+        - '\pf[REID,serious]Reid: Frostwick''s sled-pack is holding the Hoarwood pass. They''ve got an hour in them. Not the night.'
+        - 'Reid: I''m going straight back to them. Guess covering for me wasn''t such a bad bet after all, huh?'
+        - move:
+            who: RB Reid (IceVault)
+            route:
+            - up
+            - up
+            - up
+            - {opacity: 0}
+            wait: true
+        - '\pf[MILA,sad]Mila: An hour, \PN. We still can''t be in two places.'
+      - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis, Cut Dr. Solis's drill cables right on the ice lip]
+        branches:
+        - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
+          - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first, every single time!'
+          - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
+          - '\pf[MILA,serious]Mila: Let her run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
+        - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
+          - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
+          - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash her drill and calm Kyogre NOW!'
+        - - {se: Earthquake}
+          - {wait: 16}
+          - '\pf[MILA,panic]Mila: \PN—NO! Get back off the calved lip! Those anchor cables are holding the whole shelf together!'
+          - {se: Earth4}
+          - {wait: 14}
+          - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields only one outcome.'
+          - '\pf[SOLIS,neutral]Dr. Solis: A regrettable loss of field telemetry... and of a remarkably stubborn challenger.'
+          - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
+        cancel: 0
       - {script: 'Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)'}
-      - if: Prismfall::Tallies.plate_lost?(:ICICLE)
+      - if: pf_chose?(:ch10_mila_split, :save_frostwick)
         then: ['\pf[SOLIS,neutral]Dr. Solis: Tidal pressure collapsing. No matter. The Plate is already crated, and this data set is priceless.']
         else: ['\pf[SOLIS,shocked]Dr. Solis: Tidal pressure collapsing—aborting extraction rig! This data set is already priceless.']
       - move:
@@ -927,6 +846,7 @@ events:
       - {script: 'Prismfall::StageTableau.hide'}
       - if: pf_chose?(:ch8_reids_bridge, :cover)
         then:
+        - {script: 'pfm_set(:rb_ch10_reid_back)'}
         - {se: Anim/Thunderbolt}
         - {wait: 16}
         - move:
@@ -938,65 +858,37 @@ events:
             wait: true
         - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full, \PN!'
         - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you drop out of?!'
-        - '\pf[REID,serious]Reid: Tracked Solis''s freight up from the Ironway. Two sleds, and the first one''s got your Plate crated already.'
-        - '\pf[REID,serious]Reid: I''ve got one sled-pack. I can run that crate down, or I can reach Gran''s before the storm does. Not both.'
-        - '\pf[MILA,sad]Mila: Don''t ask me that. I''ll say Gran, and I''ll say it every time. \PN... you call it.'
-        - choices: ['Get to Frostwick, Reid.', 'Run that crate down, Reid.', Cut Dr. Solis's drill cables right on the ice lip]
-          branches:
-          - - {script: 'pf_choose(:ch10_mila_split, :reid_returns)'}
-            - '\pf[REID,happy]Reid: Then Frostwick''s got me. Nobody touches that stove on my watch!'
-            - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
-            - 'Reid: Guess covering for me wasn''t such a bad bet after all, huh? Tear Solis''s rig apart and calm that sea god—GO!'
-            - move:
-                who: RB Reid (IceVault)
-                route:
-                - up
-                - up
-                - up
-                - {opacity: 0}
-                wait: true
-          - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
-            - '\pf[REID,shocked]Reid: ...The crate. Okay.'
-            - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
-            - '\pf[REID,sad]Reid: I''ll put it back in Anja''s hands, Mila. Then I''m going straight down to your gran. I swear.'
-            - move:
-                who: RB Reid (IceVault)
-                route:
-                - up
-                - up
-                - up
-                - {opacity: 0}
-                wait: true
-          - - {se: Earthquake}
-            - {wait: 16}
-            - '\pf[MILA,panic]Mila: \PN—NO! Get back off the calved lip! Those anchor cables are holding the whole shelf together!'
-            - {se: Earth4}
-            - {wait: 14}
-            - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields only one outcome.'
-            - '\pf[SOLIS,neutral]Dr. Solis: A regrettable loss of field telemetry... and of a remarkably stubborn challenger.'
-            - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
-          cancel: 0
-        else:
-        - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis, Cut Dr. Solis's drill cables right on the ice lip]
-          branches:
-          - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
-            - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first, every single time!'
-            - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
-            - '\pf[MILA,serious]Mila: Let her run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
-          - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
-            - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
-            - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash her drill and calm Kyogre NOW!'
-          - - {se: Earthquake}
-            - {wait: 16}
-            - '\pf[MILA,panic]Mila: \PN—NO! Get back off the calved lip! Those anchor cables are holding the whole shelf together!'
-            - {se: Earth4}
-            - {wait: 14}
-            - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields only one outcome.'
-            - '\pf[SOLIS,neutral]Dr. Solis: A regrettable loss of field telemetry... and of a remarkably stubborn challenger.'
-            - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
-          cancel: 0
+        - '\pf[REID,serious]Reid: Frostwick''s sled-pack is holding the Hoarwood pass. They''ve got an hour in them. Not the night.'
+        - 'Reid: I''m going straight back to them. Guess covering for me wasn''t such a bad bet after all, huh?'
+        - move:
+            who: RB Reid (IceVault)
+            route:
+            - up
+            - up
+            - up
+            - {opacity: 0}
+            wait: true
+        - '\pf[MILA,sad]Mila: An hour, \PN. We still can''t be in two places.'
+      - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis, Cut Dr. Solis's drill cables right on the ice lip]
+        branches:
+        - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
+          - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first, every single time!'
+          - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
+          - '\pf[MILA,serious]Mila: Let her run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
+        - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
+          - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
+          - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash her drill and calm Kyogre NOW!'
+        - - {se: Earthquake}
+          - {wait: 16}
+          - '\pf[MILA,panic]Mila: \PN—NO! Get back off the calved lip! Those anchor cables are holding the whole shelf together!'
+          - {se: Earth4}
+          - {wait: 14}
+          - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields only one outcome.'
+          - '\pf[SOLIS,neutral]Dr. Solis: A regrettable loss of field telemetry... and of a remarkably stubborn challenger.'
+          - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
+        cancel: 0
       - {script: 'Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)'}
-      - if: Prismfall::Tallies.plate_lost?(:ICICLE)
+      - if: pf_chose?(:ch10_mila_split, :save_frostwick)
         then: ['\pf[SOLIS,neutral]Dr. Solis: Tidal pressure collapsing. No matter. The Plate is already crated, and this data set is priceless.']
         else: ['\pf[SOLIS,shocked]Dr. Solis: Tidal pressure collapsing—aborting extraction rig! This data set is already priceless.']
       - move:
@@ -1156,6 +1048,7 @@ events:
       - {script: 'Prismfall::StageTableau.hide'}
       - if: pf_chose?(:ch8_reids_bridge, :cover)
         then:
+        - {script: 'pfm_set(:rb_ch10_reid_back)'}
         - {se: Anim/Thunderbolt}
         - {wait: 16}
         - move:
@@ -1167,65 +1060,37 @@ events:
             wait: true
         - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full, \PN!'
         - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you drop out of?!'
-        - '\pf[REID,serious]Reid: Tracked Solis''s freight up from the Ironway. Two sleds, and the first one''s got your Plate crated already.'
-        - '\pf[REID,serious]Reid: I''ve got one sled-pack. I can run that crate down, or I can reach Gran''s before the storm does. Not both.'
-        - '\pf[MILA,sad]Mila: Don''t ask me that. I''ll say Gran, and I''ll say it every time. \PN... you call it.'
-        - choices: ['Get to Frostwick, Reid.', 'Run that crate down, Reid.', Cut Dr. Solis's drill cables right on the ice lip]
-          branches:
-          - - {script: 'pf_choose(:ch10_mila_split, :reid_returns)'}
-            - '\pf[REID,happy]Reid: Then Frostwick''s got me. Nobody touches that stove on my watch!'
-            - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
-            - 'Reid: Guess covering for me wasn''t such a bad bet after all, huh? Tear Solis''s rig apart and calm that sea god—GO!'
-            - move:
-                who: RB Reid (IceVault)
-                route:
-                - up
-                - up
-                - up
-                - {opacity: 0}
-                wait: true
-          - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
-            - '\pf[REID,shocked]Reid: ...The crate. Okay.'
-            - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
-            - '\pf[REID,sad]Reid: I''ll put it back in Anja''s hands, Mila. Then I''m going straight down to your gran. I swear.'
-            - move:
-                who: RB Reid (IceVault)
-                route:
-                - up
-                - up
-                - up
-                - {opacity: 0}
-                wait: true
-          - - {se: Earthquake}
-            - {wait: 16}
-            - '\pf[MILA,panic]Mila: \PN—NO! Get back off the calved lip! Those anchor cables are holding the whole shelf together!'
-            - {se: Earth4}
-            - {wait: 14}
-            - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields only one outcome.'
-            - '\pf[SOLIS,neutral]Dr. Solis: A regrettable loss of field telemetry... and of a remarkably stubborn challenger.'
-            - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
-          cancel: 0
-        else:
-        - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis, Cut Dr. Solis's drill cables right on the ice lip]
-          branches:
-          - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
-            - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first, every single time!'
-            - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
-            - '\pf[MILA,serious]Mila: Let her run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
-          - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
-            - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
-            - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash her drill and calm Kyogre NOW!'
-          - - {se: Earthquake}
-            - {wait: 16}
-            - '\pf[MILA,panic]Mila: \PN—NO! Get back off the calved lip! Those anchor cables are holding the whole shelf together!'
-            - {se: Earth4}
-            - {wait: 14}
-            - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields only one outcome.'
-            - '\pf[SOLIS,neutral]Dr. Solis: A regrettable loss of field telemetry... and of a remarkably stubborn challenger.'
-            - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
-          cancel: 0
+        - '\pf[REID,serious]Reid: Frostwick''s sled-pack is holding the Hoarwood pass. They''ve got an hour in them. Not the night.'
+        - 'Reid: I''m going straight back to them. Guess covering for me wasn''t such a bad bet after all, huh?'
+        - move:
+            who: RB Reid (IceVault)
+            route:
+            - up
+            - up
+            - up
+            - {opacity: 0}
+            wait: true
+        - '\pf[MILA,sad]Mila: An hour, \PN. We still can''t be in two places.'
+      - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis, Cut Dr. Solis's drill cables right on the ice lip]
+        branches:
+        - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
+          - '\pf[MILA,happy]Mila: Thank you, \PN—Gran and the waystation come first, every single time!'
+          - '\pf[SOLIS,happy]Dr. Solis: Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven.'
+          - '\pf[MILA,serious]Mila: Let her run—we beat back Kyogre''s surge right now and ride straight down the Hoarwood!'
+        - - {script: 'pf_choose(:ch10_mila_split, :stop_solis)'}
+          - '\pf[MILA,sad]Mila: Gran... bolt the stove door and hang on in there! Please!'
+          - '\pf[MILA,angry]Mila: If Solis escapes with that Plate, the whole coast drowns. Let''s smash her drill and calm Kyogre NOW!'
+        - - {se: Earthquake}
+          - {wait: 16}
+          - '\pf[MILA,panic]Mila: \PN—NO! Get back off the calved lip! Those anchor cables are holding the whole shelf together!'
+          - {se: Earth4}
+          - {wait: 14}
+          - '\pf[SOLIS,serious]Dr. Solis: Unwise. Severing a load-bearing resonance tether on fractured shelf-ice yields only one outcome.'
+          - '\pf[SOLIS,neutral]Dr. Solis: A regrettable loss of field telemetry... and of a remarkably stubborn challenger.'
+          - {script: 'Prismfall.game_over(:GO_RB_ICE_FALL)'}
+        cancel: 0
       - {script: 'Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)'}
-      - if: Prismfall::Tallies.plate_lost?(:ICICLE)
+      - if: pf_chose?(:ch10_mila_split, :save_frostwick)
         then: ['\pf[SOLIS,neutral]Dr. Solis: Tidal pressure collapsing. No matter. The Plate is already crated, and this data set is priceless.']
         else: ['\pf[SOLIS,shocked]Dr. Solis: Tidal pressure collapsing—aborting extraction rig! This data set is already priceless.']
       - move:

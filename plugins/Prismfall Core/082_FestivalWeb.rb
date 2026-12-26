@@ -37,7 +37,7 @@ module Prismfall
     TIRED      = 1.0
     NEARLY     = 0.35                   # how near to their biggest reason another has to be, to be the one they mention
     TOGETHER   = 1.4                    # what a pattern gains on a single deed, there
-    SHOULD     = { :people => :REID, :sums => :HARLAN, :land => :ASTRID }.freeze     # who you ought to meet last
+    SHOULD     = { :people => :REID, :sums => :HARLAN, :land => :ASTRID }.freeze     # who your road points to
     # Sixteen places, you at 0: seeds by how much reason they have (1 is the most, at the far end)
     PLACES = [nil, 15, 7, 8, 4, 11, 3, 12, 1, 14, 6, 9, 2, 13, 5, 10].freeze
 

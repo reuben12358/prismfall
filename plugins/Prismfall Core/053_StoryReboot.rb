@@ -501,7 +501,7 @@ module Prismfall
       Prismfall::Cutscene.define(:PF_RB_ENDING_RUIN) do
         background :color, color: [0, 0, 0]
         title "RUIN ENDING \u2014 THE HOLLOW JEWEL"
-        text "Empty Plinth"
+        text "Empty Plinth \u2014 No Road Back"
       end
     end
 

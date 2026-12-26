@@ -33,11 +33,11 @@ fixers, Dr. Solis. Eleven weighed choices, Vex's five offers, the Festival web, 
 player gets today, and stays so until v8's routes are built over it: the Accord Oversight route and the Ilana and
 Antumbra route are in no map or plugin yet.
 
-**How it is built** (Reuben, 2026-12-27: "all the things have been answered to you, get to work"): one shared road, and
-each route owns three chapters (II: 5, 15, 20; III: 9, 14, 20; IV: 12, 16, 20). Route I to finished quality first, then
-Ruin, then II, then III. 4B has no post-game; 1D and 1E are variations inside Route I's ending. The reasoning is in
-`gemini_recommends/2026-12-27_v8-build-shape-and-order/PROPOSAL.md` and, where they differ, in Gemini's
-`ANSWERS_66_2.md` beside the proposal, which wins. What is built of it so far: `REVIEW.md` 71.
+**How it is built.** Reuben left the open rulings to Gemini ("ill leave the decisions up to you", 2026-12-27) and told Claude to
+get to work: `gemini_recommends/REVIEW.md` 71 has all of them. One shared road; each route owns three chapters (II: 5, 15, 20;
+III: 9, 14, 20; IV: 12, 16, 20). Route I to finished quality first, then Ruin, then II, then III. 4B has no post-game; 1D and 1E
+are variations inside Route I's ending. Where the documents differ, `REVIEW.md` 71 wins, then Gemini's `ANSWERS_66_2.md`, then
+the proposal. What is built of it so far: `REVIEW.md` 72.
 
 ## 4. Superseded proposals (kept for their reasoning; do not build from them)
 

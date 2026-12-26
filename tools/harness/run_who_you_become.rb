@@ -204,25 +204,32 @@ begin
 
   puts "== Chapter 10: Kyogre"
   { "Open the sea wall." => :sea, "Put it back to sleep." => :sleep, "Leave it be." => :stay }.each do |say, v|
-    { :cover => "Get to Frostwick, Reid.", :turn_in => "Ride the sled-run to save Frostwick", :let_cross => "Stay in the Vault to stop Solis" }.each do |bridge, split|
+    { :cover => "Ride the sled-run to save Frostwick", :turn_in => "Ride the sled-run to save Frostwick", :let_cross => "Stay in the Vault to stop Solis" }.each do |bridge, split|
       fresh({ :ch8_reids_bridge => bridge }, 102 => 10, 159 => 2)
       r = play(308, "RB Kyogre trigger 1", *[split, say].compact)
       check("#{v} after #{bridge}: recorded, the shelf still goes, and the war starts", C[:ch10_kyogre] == v && C[:ch10_mila_split] && words(r).scan("southern shelf").length == 1 &&
             words(r).include?("Isenmar just struck first") && $game_variables[102] == 11 && $game_variables[159] == 3, [C[:ch10_kyogre], $game_variables[102], words(r).scan("southern shelf").length].inspect)
     end
   end
-  # You covered for him: he comes back, and he can only be in one place (2026-12-27; he used to save both, and nobody asked you)
-  { "Get to Frostwick, Reid." => [:reid_returns, true, true], "Run that crate down, Reid." => [:stop_solis, false, false] }.each do |split, (v, lost, town)|
-    fresh({ :ch8_reids_bridge => :cover }, 102 => 10, 159 => 2)
-    r = play(308, "RB Kyogre trigger 1", split, "Leave it be.")
-    t = words(r)
-    check("Reid rides in and asks you: #{split}", C[:ch10_mila_split] == v && t.include?("Reid?! Where on earth") && t.include?("Not both.") && $game_variables[102] == 11, [C[:ch10_mila_split], $game_variables[102]].inspect)
-    check("  the Icicle Plate is #{lost ? 'gone, and Solis says so' : 'back with Anja'}; Frostwick #{town ? 'would turn out for you' : 'took the storm'}",
-          T.plate_lost?(:ICICLE) == lost && t.include?("The Plate is already crated") == lost && T.turned_out?(:frostwick) == town && t.include?("The waystation didn't") == !town, [T.plate_lost?(:ICICLE), T.turned_out].inspect)
+  # You covered for him: he comes back, and you're asked what everybody's asked (2026-12-27; he used to save both, and nobody asked you)
+  { "Ride the sled-run to save Frostwick" => [:save_frostwick, true, true], "Stay in the Vault to stop Solis" => [:stop_solis, false, false] }.each do |split, (v, lost, town)|
+    [:cover, :turn_in].each do |bridge|
+      fresh({ :ch8_reids_bridge => bridge }, 102 => 10, 159 => 2)
+      pfm_set(:rb_ch10_reid_back, nil)                                                     # map flags outlive a fresh save here
+      r = play(308, "RB Kyogre trigger 1", split, "Leave it be.")
+      t = words(r)
+      back = (bridge == :cover)
+      check("#{bridge}, #{v}: Reid #{back ? 'rides in, and you still have to pick' : "isn't there"}", C[:ch10_mila_split] == v && t.include?("Reid?! Where on earth") == back && t.include?("Not the night.") == back &&
+            (pfm?(:rb_ch10_reid_back) ? true : false) == back && $game_variables[102] == 11, [C[:ch10_mila_split], pfm?(:rb_ch10_reid_back), $game_variables[102]].inspect)
+      check("  the Icicle Plate is #{lost ? 'gone, and Solis says so' : 'still there'}; Frostwick #{town ? 'would turn out for you' : 'took the storm'}",
+            T.plate_lost?(:ICICLE) == lost && t.include?("The Plate is already crated") == lost && T.turned_out?(:frostwick) == town && t.include?("The waystation didn't") == !town, [T.plate_lost?(:ICICLE), T.turned_out].inspect)
+    end
   end
   fresh({ :ch8_reids_bridge => :cover }, 102 => 10, 159 => 2)
   play(308, "RB Kyogre trigger 1", "Cut Dr. Solis's drill cables right on the ice lip")
   check("  and the lip still goes out from under you, Reid or no Reid", $over == ":GO_RB_ICE_FALL" && C[:ch10_mila_split].nil?, $over.inspect)
+  fresh({ :ch8_reids_bridge => :cover, :ch10_mila_split => :reid_returns })
+  check("  a save from before keeps what it had: the town and the Plate", !T.plate_lost?(:ICICLE) && T.turned_out?(:frostwick) && B.score[:people] == 3, [T.plates_lost, B.score].inspect)
   [[{ :ch8_reids_bridge => :cover, :ch10_mila_split => :stop_solis }, 11, true], [{ :ch8_reids_bridge => :cover, :ch10_mila_split => :reid_returns }, 11, true],
    [{ :ch8_reids_bridge => :cover }, 10, false], [{ :ch8_reids_bridge => :turn_in, :ch10_mila_split => :save_frostwick }, 11, false]].each do |held, chapter, there|
     fresh(held, 102 => chapter)
@@ -274,7 +281,7 @@ begin
   over = come = calm = wrong = 0
   sides[0][1].product(*sides[1..].map { |s| s[1] }).each do |vs|
     h = sides.map(&:first).zip(vs).to_h
-    (h[:ch8_reids_bridge] == :cover ? [:reid_returns, :stop_solis] : [:save_frostwick, :stop_solis]).each do |f|
+    [:save_frostwick, :stop_solis].each do |f|
       fresh(h.merge(:ch10_mila_split => f, :ch12_ruin_ponr => :canon), 102 => 16, 165 => 3)
       r = play(433, "RB Brann (Underveil Gym)")
       friends = [[:strike, :third_road].include?(h[:ch6_mirefen_strike]), h[:ch9_siege] != :vault, f != :stop_solis]
@@ -407,7 +414,7 @@ begin
   free = keys - [:ch10_mila_split]
   B::WEIGHTS[free[0]].keys.product(*free[1..].map { |k| B::WEIGHTS[k].keys }).each do |vs|
     held = free.zip(vs).to_h
-    (held[:ch8_reids_bridge] == :cover ? [:reid_returns, :stop_solis] : [:save_frostwick, :stop_solis]).each do |f|
+    [:save_frostwick, :stop_solis].each do |f|
       held[:ch10_mila_split] = f
       l = B.lead
       settled = false if !l

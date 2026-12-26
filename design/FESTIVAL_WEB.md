@@ -85,21 +85,21 @@ Real output of `tools/audit/festival_web.rb`, without the lines that list the wh
 
 **1. Looks after everybody, and lied for Reid**
 ```
-answers: ch1=deal moths=them lumen=hold_square mirefen=third_road bridge=cover siege=gates standoff=mediate split=reid_returns kyogre=sea air=spare throne=harlan
+answers: ch1=deal moths=them lumen=hold_square mirefen=third_road bridge=cover siege=gates standoff=mediate split=save_frostwick kyogre=sea air=spare throne=harlan
 Vex: nothing; also: sq12_moth_nests_done, sq_bone_carters_banner_done; Roman took Orin's chair
-so: people 17, sums 0, land 3 -> people, and it should be Reid
-Last sixteen: TAMSIN [bond: moths_them]
-    Tamsin: The rude one still comes to my window. You let it out of that cage, and it's never once said thank you.
-    Tamsin: So I'm saying it. Thank you. Right. Sorry about this.
-    what pushed them: moths_them 4.0 bond; moth_nests 2.0 bond; third_road 1.4 grudge (via Rook); gates 1.2 bond (via Juno); hold_square 1.2 bond (via Rook)
-Quarterfinal: TESSA (put out Astrid) [grudge: hid_page]
-    Tessa: You lied to me about him on the bridge. Then I wrote it down, and you had Mila skip the page.
-    Tessa: I wrote that page. I know exactly what you left out.
-    what pushed them: cover 5.0 grudge; hid_page 4.0 grudge; moths_them 3.0 bond; air_spare 3.0 grudge; deal 2.0 bond
-Semifinal: SIGRUN (put out Kaito) [grudge: no_side]
-    Sigrun: Mirefen, Rimeholt. Both times you stood in the middle and talked. The middle's where people get flattened.
-    Sigrun: I've buried some very reasonable people. Pick a direction.
-    what pushed them: no_side 5.0 grudge; ceasefire 3.0 bond; mediate 2.0 grudge; stood_with 0.8 bond (via Brann); reid_back 0.7 respect (via Brann)
+so: people 18, sums 0, land 3 -> people, and it should be Reid
+Last sixteen: YRSA [respect: ceasefire]
+    Flood-Marshal Yrsa: I stood ten feet from Kael with my shield down for an hour. He had a cough. I gave him a lozenge.
+    Flood-Marshal Yrsa: That's your fault. I had a very simple life.
+    what pushed them: ceasefire 4.0 respect; kyogre_sea 2.0 grudge; mediate 0.8 respect (via Astrid); no_side 0.6 bond (via Kael); deal 0.5 bond (via Marisol)
+Quarterfinal: ASTRID (put out Mila) [bond: no_side, from Sigrun]
+    Captain Astrid: Sigrun says you won't pick a side. There was swearing. I haven't enjoyed anything so much in years!
+    Captain Astrid: Now show me!
+    what pushed them: ceasefire 3.0 bond; kyogre_sea 3.0 grudge (via Anja); mediate 2.0 respect; frostwick 1.4 bond (via Mila); no_side 1.3 bond (via Sigrun)
+Semifinal: SIGRUN (put out Kaito) [grudge: mediate]
+    Sigrun: Two shield walls at the whale-ribs, and you called for a referee.
+    Sigrun: There isn't one here. Well, there is. She's standing well back.
+    what pushed them: no_side 5.0 grudge; ceasefire 3.0 bond; mediate 2.0 grudge; stood_with 0.8 bond (via Brann); kyogre_sea 0.7 bond (via Astrid)
 Final: REID (put out Brann) [bond: man_down]
     Reid: You did it again. With Harlan. Somebody's on the floor, and you just go.
     Reid: I've been the one on the floor. I know what that looks like from down there. Come on. Full power.
@@ -115,11 +115,11 @@ Last sixteen: LARCH [grudge: turn_in, from Reid]
     Prof. Larch: Reid wrote to tell me you turned your own friend in on the Ore-Bridge. I do wish I'd heard it from you, dear.
     Prof. Larch: I'm not angry. I'm going to be very thorough.
     what pushed them: vex_no 3.0 bond; turn_in 1.8 grudge (via Reid); air_all 1.4 grudge (via Reid); vault 1.4 grudge (via Juno); named_twice 1.1 grudge (via Reid)
-Quarterfinal: BASTIAN (put out Mila) [respect: plates_first]
+Quarterfinal: BASTIAN (put out Nyx) [respect: plates_first]
     Bastian: I'm told you always look after the stone first. Lumen, Verdance, the lake. I'm fond of stone.
     Bastian: I had a wife who used to say that about me. She wasn't being kind.
     what pushed them: vault 3.0 respect; kyogre_sleep 2.0 respect; plates_first 2.0 respect; turn_in 1.1 respect (via Kaito); for_plate 1.1 respect (via Harlan)
-Semifinal: ROMAN (put out Daro) [respect: roman_clean]
+Semifinal: ROMAN (put out Yrsa) [respect: roman_clean]
     Roman: Orin offered me the Champion's chair. I told him I'd sooner get it off you.
     Roman: Eighteen badges. No excuses, Player. Hand it over.
     what pushed them: roman_clean 5.0 respect; turn_in 2.0 respect; convoy 1.4 bond (via Tessa); for_plate 1.4 respect (via Magnus); by_the_book 1.1 grudge (via Nyx)
@@ -131,25 +131,25 @@ Final: HARLAN (put out Reid) [respect: for_plate]
 
 **3. The second again, with one answer changed: covered for Reid on the bridge**
 ```
-answers: ch1=turned_in moths=proof lumen=rush_vault mirefen=convoy bridge=cover siege=vault standoff=hollis split=reid_returns kyogre=sleep air=all throne=plate
+answers: ch1=turned_in moths=proof lumen=rush_vault mirefen=convoy bridge=cover siege=vault standoff=hollis split=stop_solis kyogre=sleep air=all throne=plate
 Vex: nothing; Roman took Orin's chair
-so: people 3, sums 16, land 0 -> sums, and it should be Harlan
-Last sixteen: SIGRUN [respect: held_line]
-    Sigrun: You dug in beside me on that berm, with two armies coming, and you didn't look round once.
-    Sigrun: I've flown with people for twenty years who'd have looked round. Now. Me.
-    what pushed them: held_line 4.0 respect; hollis 1.5 bond (via Astrid); reid_back 0.7 respect (via Brann); for_plate 0.5 bond (via Brann); rush_vault 0.3 bond (via Brann)
-Quarterfinal: KAEL (put out Maren) [bond: hollis, from Astrid]
-    Ember-Marshal Kael: Astrid is livid. She says you stood with Hollis at the whale-ribs. I've had it framed.
-    Ember-Marshal Kael: I'd still like to beat you.
-    what pushed them: held_line 4.0 grudge; hollis 2.8 bond (via Astrid); for_plate 0.6 grudge (via Daro); rush_vault 0.6 grudge (via Daro); turned_in 0.5 bond (via Astrid)
-Semifinal: HARLAN (put out Bastian) [respect: for_plate]
+so: people 2, sums 18, land 0 -> sums, and it should be Harlan
+Last sixteen: LARCH [grudge: cover, from Reid]
+    Prof. Larch: Reid wrote to tell me you covered for Reid on the Ore-Bridge. I do wish I'd heard it from you, dear.
+    Prof. Larch: I'm not angry. I'm going to be very thorough.
+    what pushed them: vex_no 3.0 bond; cover 1.9 grudge (via Reid); air_all 1.4 grudge (via Reid); vault 1.4 grudge (via Juno); for_plate 1.1 respect (via Harlan)
+Quarterfinal: YRSA (put out Bastian) [grudge: hollis]
+    Flood-Marshal Yrsa: You stood with Hollis at our ribs. I was in the second row. I had a very good view of your back.
+    Flood-Marshal Yrsa: I'd rather have this side.
+    what pushed them: held_line 4.0 grudge; hollis 3.0 grudge; turned_in 0.7 grudge (via Marisol); kyogre_sleep 0.4 respect (via Astrid); for_plate 0.3 grudge (via Astrid)
+Semifinal: HARLAN (put out Mila) [respect: for_plate]
     Champion Harlan: You went for the Plate. You were right. I've told everybody you were right.
     Champion Harlan: I've been right for twelve years. It's heavy. I want to see if you can carry it.
-    what pushed them: for_plate 3.0 respect; vault 0.9 respect (via Bastian); cover 0.7 bond (via Larch); rush_vault 0.5 respect (via Ilsa); vex_no 0.5 bond (via Larch)
-Final: TESSA (put out Yrsa) [grudge: signed_twice]
+    what pushed them: for_plate 3.0 respect; plates_first 2.0 respect; vault 0.9 respect (via Bastian); cover 0.7 bond (via Larch); stop_solis 0.7 respect (via Ilsa)
+Final: TESSA (put out Daro) [grudge: signed_twice]
     Tessa: Saltmere, and then Mirefen. You signed for two towns, and you don't live in either of them.
     Tessa: I walked out on you in the snow over that. I haven't changed my mind.
-    what pushed them: cover 5.0 grudge; moths_proof 3.0 respect; convoy 3.0 grudge; air_all 3.0 respect; signed_twice 3.0 grudge
+    what pushed them: cover 5.0 grudge; moths_proof 3.0 respect; convoy 3.0 grudge; signed_twice 3.0 grudge; air_all 3.0 respect
 ```
 
 **4. Leaves it to the people who live there**
@@ -157,11 +157,11 @@ Final: TESSA (put out Yrsa) [grudge: signed_twice]
 answers: ch1=deal moths=tamsin lumen=hold_square mirefen=strike bridge=let_cross siege=juno standoff=astrid split=save_frostwick kyogre=stay air=mila throne=zygarde
 Vex: nothing; also: sq_bone_carters_banner_done, nyx:won; Roman took Orin's chair
 so: people 5, sums 0, land 16 -> land, and it should be Astrid
-Last sixteen: DARO [respect: strike]
-    Daro: You shut a dock down! For strangers! I was so proud I set something on fire.
-    Daro: It was mine. It was fine. Come on.
-    what pushed them: strike 3.0 respect; ceasefire 1.1 respect (via Kael); stood_with 1.0 grudge (via Brann); deal 0.4 bond (via Maren); astrid 0.4 grudge (via Kael)
-Quarterfinal: YRSA (put out Nyx) [respect: ceasefire]
+Last sixteen: CELESTINE [bond: frostwick]
+    Celestine: You rode up a mountain in a storm so that a stove could stay lit. I didn't have to change a word of that one.
+    Celestine: Now for a new one.
+    what pushed them: juno_call 3.0 respect; frostwick 2.0 bond; moths_told 1.1 respect (via Tamsin); deal 0.5 respect (via Dorian); hold_square 0.5 bond (via Tamsin)
+Quarterfinal: YRSA (put out Kaito) [respect: ceasefire]
     Flood-Marshal Yrsa: I stood ten feet from Kael with my shield down for an hour. He had a cough. I gave him a lozenge.
     Flood-Marshal Yrsa: That's your fault. I had a very simple life.
     what pushed them: ceasefire 4.0 respect; astrid 2.3 bond (via Astrid); towns_first 0.9 bond (via Kael); deal 0.5 bond (via Marisol); frostwick 0.4 bond (via Astrid)
@@ -169,29 +169,29 @@ Semifinal: KAEL (put out Larch) [grudge: astrid]
     Ember-Marshal Kael: You stood with Captain Astrid at the whale-ribs. I've lost two brothers to that woman's shields.
     Ember-Marshal Kael: Nothing personal. No. Quite personal.
     what pushed them: ceasefire 4.0 respect; astrid 3.0 grudge; towns_first 2.0 grudge; for_zygarde 0.7 respect (via Sigrun); strike 0.4 respect (via Daro)
-Final: ASTRID (put out Sahar) [bond: frostwick, from Mila]
-    Captain Astrid: Mila says you rode for Frostwick and let a Plate go. I had it read out at breakfast. The cook cheered, and he hates everyone.
-    Captain Astrid: No quarter, mind!
+Final: ASTRID (put out Sahar) [bond: astrid]
+    Captain Astrid: You stood on my side of the ribs, in the snow, for nothing. Half my company's named a dog after you.
+    Captain Astrid: No truce flags on this floor, Player! Show them what we saw!
     what pushed them: astrid 4.0 bond; ceasefire 3.0 bond; frostwick 1.4 bond (via Mila); kyogre_stay 1.3 grudge (via Anja); let_cross 1.2 grudge (via Tessa)
 ```
 
 ## The numbers
-51,030 histories (2026-12-27: more than the 42,606 before, because covering for Reid now asks you something in Chapter 10): every combination of the eleven decisions a save can really hold, with the rest (Vex, side quests, early fights) drawn at random with a
+51,030 histories (2026-12-27; it was 42,606 until Chapter 10's question was asked on every road): every combination of the eleven decisions a save can really hold, with the rest (Vex, side quests, early fights) drawn at random with a
 fixed seed. Every answer counts as equally likely, which real players won't be.
 
 | | Asked for | Measured |
 |---|---|---|
-| The one your road points to is last | 45 to 65% | 51.9% (Reid 57%, Harlan 41%, Astrid 59% on their own roads) |
-| Anybody last, at most | 30% | Reid, 23.8% |
-| Harlan last | well under 20% | 15.2% (met at all: 27.9%, never before the semi-final) |
-| One answer changed, bracket changes | "a real share", for every decision | 84% (the moths) to 99.8% (Reid's bridge) |
-| ...and the final changes | | 19% (Vex in Verdance) to 65% (Reid's bridge) |
-| Most that any one answer settles the final | | sending Reid to Frostwick: Reid in 44% |
+| The one your road points to is last | 45 to 65% | 52.4% (Reid 59%, Harlan 43%, Astrid 56% on their own roads) |
+| Anybody last, at most | 30% | Reid, 24.0% |
+| Harlan last | well under 20% | 15.4% (met at all: 27.7%, never before the semi-final) |
+| One answer changed, bracket changes | "a real share", for every decision | 84% (the moths) to 99.9% (Reid's bridge) |
+| ...and the final changes | | 21% (Vex in Verdance) to 71% (Reid's bridge) |
+| Most that any one answer settles the final | | lying for Reid: Reid in 47% |
 | Four different people | always | always |
 | The four name four different things you did | | 99.3% |
-| Everybody turns up | | rarest: Rook, 6.2%; all 29 have been the final at least once |
+| Everybody turns up | | rarest: Rook, 6.1%; all 29 have been the final at least once |
 
-Last, over all: Reid 23.8%, Astrid 16.5, Harlan 15.2, Tessa 5.1, Roman 4.7, Ysolde 4.3, Sigrun 3.8, Daro 3.2, Yrsa 2.5, Kael 2.3, Brann 2.2, Nyx 2.1, Mila 2.1, Celestine 2.0, everybody else under 2.
+Last, over all: Reid 24.0%, Harlan 15.4, Astrid 15.2, Roman 5.7, Ysolde 5.1, Tessa 4.0, Sigrun 4.0, Daro 3.2, Yrsa 3.0, Celestine 2.5, Kael 2.3, everybody else under 2.
 When a friend turns up, how often they're angry: Tessa 71%, Reid 69%, Mila 52%, Juno 23%. (Two of the three
 answers on the bridge hurt Reid, and two of the three hurt Tessa.)
 

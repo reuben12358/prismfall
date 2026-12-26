@@ -32,16 +32,13 @@ module Histories
       Object.send(:alias_method, :pfm?, :__hist_pfm?) if Object.method_defined?(:__hist_pfm?) || Object.private_method_defined?(:__hist_pfm?)
     end
 
-    # Ch10's split road: Reid only rides in if you covered for him, and then he takes the town or the crate for you (2026-12-27)
-    def split_ok?(h); return h[:ch10_mila_split] == :stop_solis || (h[:ch10_mila_split] == :reid_returns) == (h[:ch8_reids_bridge] == :cover); end
-
-    # The answers a save can hold together: Reid only comes back if you covered for him, and nobody gets past Chapter 16
+    # The answers a new save can hold together: :reid_returns is only on saves from before 2026-12-27, and nobody gets past Chapter 16
     # when Orin lights it and nobody comes.
     def all
       keep = held
       ret = MAIN.map { |k| KEYS[k][:values] }.then { |v| v[0].product(*v[1..]) }.map { |vs| MAIN.zip(vs).to_h }.select do |h|
         self.held = h
-        split_ok?(h) && !T.ignition?
+        h[:ch10_mila_split] != :reid_returns && !T.ignition?
       end
       self.held = keep
       return ret
@@ -58,6 +55,7 @@ module Histories
     def hold(h, a)
       self.held = h.merge(a[:vex] || {}).merge(:ch12_ruin_ponr => :canon)
       self.flags = (a[:flags] || {}).dup
+      flags[:rb_ch10_reid_back] = (h[:ch8_reids_bridge] == :cover)                           # he rode in because you'd covered for him
       flags[:sq_mirefen_filters_done] = true if h[:ch6_mirefen_strike] == :third_road        # the answer needs all three towers
       flags[:sq_wreckers_cache_opened] = false if h[:ch1_tide_stone] != :turned_in           # ... and the box needs the Harbour Office's key
       self.early = a[:early] || {}
@@ -73,10 +71,7 @@ module Histories
       MAIN.each do |k|
         (KEYS[k][:values] - [h[k]]).each do |v|
           g = h.merge(k => v)
-          next if k == :ch10_mila_split && !split_ok?(g)                          # who's there to ask is the bridge's
-          if k == :ch8_reids_bridge && h[:ch10_mila_split] != :stop_solis         # the town, whoever got there
-            g[:ch10_mila_split] = (v == :cover) ? :reid_returns : :save_frostwick
-          end
+          next if v == :reid_returns
           ret << [k, g, a]
         end
       end

@@ -23,7 +23,7 @@
 #    (Prismfall Field Effects 007), and no random roll. A move the target is
 #    immune to (type, ability, Levitate, Wonder Guard, the field) counts as 0.
 #  * Slower and about to faint: when the foe in front outspeeds the boss and
-#    one of its known moves KOs it this turn, the boss's priority attacks get
+#    one of its moves KOs it this turn, the boss's priority attacks get
 #    DYING_PRIORITY_BONUS (the only attacks that land before it faints).
 #  * Who comes in next. After a faint (and whenever it has already decided to
 #    switch), each reserve is rated on speed and knockouts against the foe in
@@ -31,7 +31,8 @@
 #    the lesser cases; slower and KO'd in one hit is marked down. The ace stays
 #    last as before (v21.1's ReserveLastPokemon).
 #  * One-turn lookahead (Reuben: "yep go for it"). Each move is played out
-#    against the foe's known moves: who acts first (priority, then speed;
+#    against the foe's moves (all four, seen or not, as v21.1's own AI reads
+#    them): who acts first (priority, then speed;
 #    Trick Room, the field's priority rules and the foe's priority moves count),
 #    whether the boss is KO'd before the move acts (LA_LOST), whether it KOs
 #    and lands (LA_SURE_KO), and the two-turn race: a move that KOs in two hits

@@ -89,7 +89,7 @@ def run_enumeration(D, throne_w, tie_mode):
 
     for vals in itertools.product(*[list(W[k]) for k in keys]):
         c = dict(zip(keys, vals))
-        if not ER.possible(c):              # Reid only rides in if you covered for him (Claude, 2026-12-27)
+        if not ER.possible(c):              # :reid_returns is only on old saves (Claude, 2026-12-27)
             continue
         total += 1
         sw = ER.story_weight(D, c)
