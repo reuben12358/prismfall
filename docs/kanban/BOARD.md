@@ -1,7 +1,7 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2026-12-26T13:23:00Z` · **Base Commit:** `cbb1bab` · **Play Build:** `be108b2`
+> **Updated:** `2026-12-26T13:32:45Z` · **Base Commit:** `c6ea5a37` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
@@ -10,11 +10,11 @@
 | :--- | ---: |
 | **Needs Reuben** (Decisions & ear/visual sign-offs) | 6 |
 | **In Progress / Review** (Active handoffs & live audits) | 4 |
-| **Next Up (Ready Now)** (Unblocked immediate work) | 12 |
+| **Next Up (Ready Now)** (Unblocked immediate work) | 11 |
 | **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 16 |
 | **Blocked / On Hold** (Waiting on decisions or upstream) | 5 |
-| **Total Active Leftover** | **43** |
-| Recently Archived (`done`) | 4 |
+| **Total Active Leftover** | **42** |
+| Recently Archived (`done`) | 5 |
 | Stale `TODO_QUOTA.md` Lines Audited | 9 |
 
 ## Workload by Agent
@@ -22,11 +22,11 @@
 | Agent | Items | Tasks | Bugs | Improvements | Decisions |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | **Reuben** | 6 | 0 | 0 | 0 | 6 |
-| **Gemini · Voice/Canon** | 10 | 5 | 2 | 3 | 0 |
+| **Gemini · Voice/Canon** | 8 | 4 | 1 | 3 | 0 |
 | **Gemini · Art/Media** | 8 | 1 | 0 | 7 | 0 |
 | **Gemini · Maps/Deploy** | 8 | 3 | 3 | 2 | 0 |
 | **Gemini · Audio** | 2 | 1 | 0 | 1 | 0 |
-| **Claude · Code/Systems** | 5 | 2 | 2 | 1 | 0 |
+| **Claude · Code/Systems** | 6 | 2 | 3 | 1 | 0 |
 | **Joint · Claude+Gemini** | 4 | 2 | 1 | 1 | 0 |
 
 ## Needs Reuben (6)
@@ -55,11 +55,11 @@
 - **[P2 · bug] `PF-10` (Claude)** Rename Duplicate 8.2 Vault Foreman Borin -> Foreman Tadek (`REVIEW 26`)
   - Post-game 8.2 road trainer [FOREMAN,Borin,62/162/262] shares a name with Quorum #18 WARDGUARD Borin one room away. _(discovered by gemini, 2026-12-25)_
 
-## Next Up (Ready Now) (12)
+## Next Up (Ready Now) (11)
 
 - **[P1 · improvement] `PF-11` (Gemini Voice)** Add Celestine :mega Speech Line & Record SPINE Rev 30 (`TODO_QUOTA.md L149`)
   - SPINE Rev 30 gave Celestine Mega Mawile alongside Mimikium Z, but PrismfallSpeech::LINES only has her :zmove line so Mawile Mega Evolves silently. _(discovered by claude, 2026-12-26)_
-- **[P1 · bug] `PF-12` (Gemini Voice)** Settle 'Synod' Retirement Across Last 3 Sightings (`TODO_QUOTA.md L152`)
+- **[P1 · bug] `PF-12` (Claude)** Settle 'Synod' Retirement Across Last 3 Sightings (`TODO_QUOTA.md L152`)
   - Claude retired 'Synod Bell-Ringers' -> 'Ward Bell-Ringers', leaving 3 player-facing 'Synod' lines awaiting Gemini's ruling on the replacement word. _(discovered by claude, 2026-12-26)_
 - **[P1 · bug] `PF-13` (Gemini Maps)** Rename 64 Legacy Teacher Lines in Gym 14 (380, 390-394) -> Althea Greaves (`REVIEW 55.9(a)`)
   - Gym 14 (Gravenmoor & Cathedral, maps 380 & 390-394) still uses the retired pre-reboot teacher name 64 times, while quests already use Warden Althea Greaves. _(discovered by claude, 2026-12-26)_
@@ -79,8 +79,6 @@
   - Chapter 13 roads (Yesterday's Road, Obsidian Barrows, Spinefall Gorge) have 0 trainers and Vertebrae has 2, vs 10+ in every other chapter. _(discovered by claude, 2026-12-26)_
 - **[P2 · bug] `PF-21` (Claude+Gemini)** Close Last 2 check_art_wiring Gaps (SOMEBODY) & Prune Core 032 (`tools/check_art_wiring.py`)
   - Live check_art_wiring.py shows 0 errors and only 2 remaining gaps: trainer type SOMEBODY lacks both a front sprite and an OW sheet (3 blocks). _(discovered by gemini, 2026-12-26)_
-- **[P1 · task] `PF-43` (Gemini Voice)** Answer 12 REVIEW 62.8 Asks for Story Proposal v8 (`TODO_QUOTA.md L154`)
-  - Per Reuben ('pass on the story feedback to gemini so that i can pester it for improvement'), Claude boiled REVIEW 62 down to 12 concrete paragraphs/tables a v8 story proposal must answer before building. _(discovered by claude, 2026-12-26)_
 
 ## Backlog (Polish & Ideas) (16)
 
@@ -119,7 +117,7 @@
 
 ## Blocked / On Hold (5)
 
-- **[P0 · task] `PF-38` (Claude+Gemini)** Build Approved Multi-Ending & 4-Route Architecture (Ch 13-20) (`TODO_QUOTA.md L16-19`) — **Blocked:** PF-01 & PF-43 — Waiting for Reuben's REVIEW 62.6 rulings & Gemini's v7 gap resolutions.
+- **[P0 · task] `PF-38` (Claude+Gemini)** Build Approved Multi-Ending & 4-Route Architecture (Ch 13-20) (`TODO_QUOTA.md L16-19`) — **Blocked:** PF-01 — Waiting for Reuben's REVIEW 62.6 rulings (PF-43 v8 reconciliation done in REVIEW 64).
   - Strictly held until Reuben answers REVIEW 62.6 rulings and greenlights implementation order (Route I -> Ruin deltas -> Routes II & III). _(discovered by claude, 2026-12-26)_
 - **[P0 · task] `PF-39` (Claude+Gemini)** Ruin Route Expansion: Ch 12-16 Covert Arc, Playable POVs & Fights (`TODO_QUOTA.md L58-64`) — **Blocked:** PF-01 & PF-04 — Waiting on Reuben's REVIEW 62.6 & Ruin post-game rulings.
   - Expand Ruin Route past Rejuvenation Renegade's 10-hour bar with covert Ch 12-16 chapters, playable rival/Champion POV sections, and crew/guardian fights. _(discovered by claude, 2026-12-22)_
@@ -130,8 +128,9 @@
 - **[P1 · task] `PF-42` (Gemini Maps)** Consolidated prismfall-play Web Repack (Game.rgss3a + Slices) (`CURRENT_HANDOFF.md L15, L33`) — **Blocked:** PF-02, PF-03 & PF-11-PF-17 — Single-deploy policy: wait for BGM ear-check, V6 OW feedback & voice/map wave.
   - Current live browser build is be108b2 (includes all 129 V6 charsets). Next repack is intentionally held to bundle BGM locks + voice/map polish into ONE clean deploy. _(discovered by gemini, 2026-12-26)_
 
-## Recently Completed (4)
+## Recently Completed (5)
 
+- [x] **`PF-43` (Gemini Voice, `REVIEW64`, 2026-12-26)** Answer 12 REVIEW 62.8 Asks for Story Proposal v8 — Resolved all 12 REVIEW 62.8 asks in v8 (PROPOSAL.md + 42-box SHOWCASE_SCRIPTBOOK.md + tools/audit/endings_v7_audit.py across 78,732 exact live histories + standalone external-agent dossier docs/STORY_REVIEW_PACKET_V8.md) with explicit Intended Design vs. Oversight classifications (REVIEW 64).
 - [x] **`PF-D01` (Claude, `fc708724`, 2026-12-26)** REVIEW 62: Full v7 Audit & Live 78,732-History Reachability Tool — Superseded scratch/endings drafts, added tools/audit/endings_reach.py to run_checks.sh, documented 11 contradictions & 6 rulings for Reuben.
 - [x] **`PF-D02` (Gemini Art, `fa3da503`, 2026-12-26)** Overworld V6 Full-Directional Vertical-Walk Overhaul (84/84 CLEAN_PASS) — Upgraded all 81 non-gold + 3 gold charsets (129 synced sheets), shipped to prismfall-play@be108b2 and V6 Studio@4b3ab10b.
 - [x] **`PF-D03` (Gemini Maps, `6c0e310`, 2026-12-26)** Glass Horizon 83/83 Road Trainers & REVIEW 56/57 Continuity Fixes — Placed 72 new + 11 upgraded Outer Shatter trainers across 30 maps, gated Astrid on 100, unified Dragonsworn/Shrines payouts, rewrote ER_C15_11 & EW_C15_STATIC_3; verified in REVIEW 61 (5aae787).

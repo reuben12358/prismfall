@@ -1,22 +1,22 @@
-# Pokémon Prismfall — *The Living Covenant* (v7 Showcase Scriptbook)
-## 100%-Pokémon-Native Playable Scenes *(Zero Gadgets · Face-Window Safe: `<= 2` Lines · `<= 95` Chars/Box)*
+# Pokémon Prismfall — *The Living Jewel* (v8 Showcase Scriptbook)
+## 100%-Pokémon-Native Playable Scenes *(Zero Pokémon-Control Gadgets · Face-Window Safe: `<= 2` Lines · `<= 95` Chars/Box)*
 
-> **Verification Target:** Zero regional-form lore · Zero sci-fi collar/clamp gadgets · Zero starter-abuse dissonance · Orin Vey draws his very first Poké Ball ONLY in Chapter 20 · Synced to live `052`, `079`, `085`, `018`, `122`, and `137` · Every dialogue box strictly `<= 2` lines and `<= 95` rendered characters!
+> **Verification Target (`python3 -I tools/audit/endings_v7_audit.py --check`):** Zero regional-form lore · Zero Pokémon mind-control/collar gadgets · Zero starter-abuse dissonance · Orin Vey draws his very first Poké Ball ONLY in Chapter 20 · Aligned 100% to live `"Jewel"` vocabulary, 40-year Tide Stone / 12-year bleed clocks, Velmora geography (Saltmere Elowen coast → landlocked Zenith pass), and live `052`, `079`, `082`, `085`, `122`, `137` · Every dialogue box strictly `<= 2` lines and `<= 95` rendered characters!
 
 ---
 
-## Scene 1 — Route I (*The Living Covenant*): Orin's 40-Year Sin, *The Eighteen* & Ferrow's Pier
+## Scene 1 — Route I (*The Living Jewel*): Orin's 40-Year Sin, *The Eighteen* & Ferrow's Pier
 
 ### A. Chapter 20 — `Altar Stage (491)` *(Orin's 40-Year Saltmere Confession & `:ch20_seat` Offer)*
-*Setting: The Temple-Arena of the Blessing (`491`). Crucible pylons hum beneath the marble. **Director Orin Vey** stands completely calm—still holding nothing in his hands—when you confront him with Celestine's 40-year Tide Stone fracture logs.*
+*Setting: The Temple-Arena of the Blessing (`491`). Crucible pylons hum beneath the marble. **Director Orin Vey** (60) stands completely calm—still holding nothing in his hands—when you confront him with Celestine's 40-year Tide Stone fracture logs.*
 
 > **ORIN VEY** *(removing his glasses slowly, voice low and utterly stripped of pretense)*  
-> Forty winters ago, Zenith froze dark. I tapped  
-> Saltmere's Tide Stone to keep the harbor warm.
+> Forty winters ago, Zenith froze and ice choked  
+> Elowen's ports. I tapped Saltmere's Tide Stone.
 
 > **ORIN VEY**  
-> And the Covenant woke. Seventeen Plates stirred  
-> because of *me*—I'll cage them before it falls!
+> It cracked the Jewel. Twelve years it's bled  
+> because of *me*—I'll bind it before we starve!
 
 > **ORIN VEY** *(offering an open hand — live `:ch20_seat` temptation, still zero Poké Balls)*  
 > Stand beside me instead. Frostwick stays warm,  
@@ -24,7 +24,7 @@
 
 > **ORIN VEY** *(when you refuse, drawing his very first Poké Ball of the entire game)*  
 > One sheltered cove proves nothing about seventeen  
-> leaving. I won't gamble a region on hope!
+> fading. I won't gamble a region on hope!
 
 ### B. Chapter 20 — ***The Eighteen* Inter-Team Staging (`EventHandlers.trigger(:prismfall_eighteen_team, i)`)**
 *Setting: `Altar Stage (491)` (`field = "none"`, `:PRISM_ARENA` visual backdrop). Seventeen Plates lift from the Crucible's shattered pillars and wheel into three rings around Arceus.*
@@ -73,9 +73,9 @@
 > He's still acting like my bodyguard!
 
 #### 3. Odessa's Gale Post Satchel — Modular Epilogue Letters *(Sample Variations)*
-- **Postmark: VERDANCE (Ending 1A — *The Living Migration*):** *From **Juno** — "When the Meadow Plate broke into migrating flocks, Prism Falls turned to clear mist. Ordinary Swellow nested right in the wet cliff before dusk."*
-- **Postmark: FROSTWICK (Ending 1B — *The Eighteenth Altar*):** *From **Mila** — "That late winter without borrowed heat bit deep—roofs groaned, drifts buried the lanes. Half of Saltmere hauled firewood up the pass before dawn."*
-- **Postmark: HALLOW STRAIT (Ending 1C — *The Borrowed Crown*):** *From **Tessa**, written from the outbound deck of the Dovetail — "You stayed up on that spire so the rest of us could still have roads to walk. Don't turn into Orin while our backs are turned."*
+- **Postmark: VERDANCE (Ending 1A — *The Living Migration*):** *From **Juno** — "When the Meadow Plate unbound into migrating flocks, Prism Falls turned to clear mist. Ordinary Swellow nested right in the wet cliff before dusk."*
+- **Postmark: FROSTWICK (Ending 1B — *The Eighteenth Altar*):** *From **Mila** — "That late winter without Crucible heat bit deep—roofs groaned, drifts buried the lanes. Half of Saltmere hauled firewood up the pass before dawn."*
+- **Postmark: HALLOW STRAIT (Ending 1C — *The Borrowed Crown*):** *From **Tessa**, written from the outbound deck of the Dovetail — "You took the Accord Steward's post so the rest of us could still have roads to walk. Don't turn into Orin while our backs are turned."*
 - **Postmark: FERROW'S PIER (Ending 1E — *The Eighteenth Door*):** *Spoken by **Tessa**, catching your sleeve as kids whisper your name along the rail:*
 
 > **TESSA** *(tugging your jacket back toward the salt breeze)*  
@@ -84,27 +84,27 @@
 
 ---
 
-## Scene 2 — Route II (*The Weight of the Sums*): Ch 5 Ossuary Reckoning & Glass Dunes Mirror Duels
+## Scene 2 — Route II (*The Weight of the Sums*): Ch 5 Ossuary Audit & Glass Dunes Mirror Duels
 
-### A. Chapter 5 — `Ossuary of Dunes (624/625)` *(Butterfly #1 — Orin Opens His Real Ledger!)*
-*Setting: Torchlit Unown murals deep beneath Duneholt. Matching Dr. Solis's pre-blackout rubbings to your Ch 2 trail (`:ch2_moths == :proof` or `:tessa_ch2 == :ledger`), you and **Roman** confront **Director Orin Vey** directly—still holding zero Poké Balls.*
+### A. Chapter 5 — `Ossuary of Dunes (624/625)` *(Accord Oversight Compact — Orin Opens His Real Ledger!)*
+*Setting: Torchlit Unown murals deep beneath Duneholt. Matching Dr. Solis's pre-blackout rubbings to your Act I evidence (`Beliefs.score[:sums] >= 3`), you and **Roman** confront **Director Orin Vey** directly—still holding zero Poké Balls.*
 
 > **ORIN VEY** *(sliding his private seismic ledger across the stone altar without flinching)*  
-> Yes—I tapped Saltmere's Tide Stone forty years  
-> ago, and Kyogre's sea-floor is already groaning.
+> Forty years back I tapped Saltmere's Stone to  
+> feed Zenith. Twelve years the Jewel has bled.
 
 > **ORIN VEY** *(meeting your eyes calmly, zero villain theatrics)*  
-> Don't preach from a campfire. Step inside my  
-> boots and see if kindness saves a single town!
+> Don't preach from a campfire. Audit my books  
+> yourself—see if kindness saves a single town!
 
-*[Seven chapters later in `Palace of Glass (349)`, watching you stand beside Orin and Roman, **Champion Harlan** speaks softly:]*
+*[Seven chapters later in `Palace of Glass (349)`, watching you stand inside Orin's oversight line beside Roman, **Champion Harlan** speaks softly:]*
 
 > **CHAMPION HARLAN** *(gazing straight through you with quiet grief)*  
-> Look at Orin's eyes, kid. That isn't your foe—  
-> you're staring at yourself thirty years ahead.
+> Twelve years ago he stood right where you stand,  
+> swearing one temporary ledger saved everyone.
 
-### B. Chapter 20 — `The Glass Dunes (926)` *(Mirror Duel **2A** vs. Orin & Roman)*
-*Setting: Miles of cooling emerald glass stretch beneath clearing dawn sky (`:GLASS_DUNES` Mirror Glass stage). Zekrom and Reshiram circle free overhead. After defeating Orin Vey (`Lv 100`, his first Poké Balls!), **Roman** steps between you and the unlocked Plate crates.*
+### B. Chapter 20 — `The Glass Dunes (926)` *(Mirror Duel **2A** vs. Orin & Roman, Leading Into *The Eighteen*)*
+*Setting: Miles of cooling emerald glass stretch beneath clearing dawn sky (`:GLASS_DUNES` Mirror Glass stage). After defeating Orin Vey (`Lv 100`, his first Poké Balls!), **Roman** steps between you and the unlocked Plate crates before *The Eighteen* descends overhead.*
 
 > **ROMAN** *(eyes locked hard onto yours across the bottle-green ridge)*  
 > Three days ago this was sand. Hand those Plates  
@@ -118,8 +118,8 @@
 > Then prove it! Beat me right here on the glass—  
 > and swear you'll live with an unchained sky!
 
-### C. Chapter 20 — `The Glass Dunes (926)` *(Mirror Duel **2B** vs. Mila)*
-*Setting: Same cooling emerald glass—if you decided Orin and Roman were right all along. **Mila** steps alone onto the ridge between your team and the crates, wind whipping her Frostwick scarf.*
+### C. Chapter 20 — `The Glass Dunes (926)` *(Mirror Duel **2B** vs. Mila, Leading Into *The Eighteen*)*
+*Setting: Same cooling emerald glass—when your accumulated Route II posture stayed cold (`Beliefs.lead == :sums && turned_out.length <= 1`) and you and Roman deposed Orin to enforce a Marshal Accord Seal. **Mila** steps alone onto the ridge between your team and the crates, wind whipping her Frostwick scarf.*
 
 > **MILA** *(voice trembling, refusing to give an inch of ground)*  
 > You stood in my gran's kitchen and swore no stamp  
@@ -131,14 +131,14 @@
 
 ---
 
-## Scene 3 — Route III (*The Shelter Behind the Glass*): `Prism Falls (681)` & `Mirror Mere (742)`
+## Scene 3 — Route III (*The Shelter Behind the Glass*): `Lucent (340)` & `Mirror Mere (742)`
 
 ### A. Chapter 9 — `Lucent (340)` Fractured Overlook *(Scripted Transit: `681` → `594` → `756` → `752` → `742` → `743` → `755` → `340`)*
 *Setting: Hairline purple cracks spiderweb Lucent's inverted sand-sky. Beside **Ysolde's** lantern shivers a wounded, mirror-scarred wild Shuppet. **Ilana** stands beside **Ilsa** and **Ysolde**, her silver Directorate coat lying at her boots.*
 
 > **YSOLDE** *(shielding the flickering Shuppet from a drifting mirror-spark)*  
 > Giratina folded Antumbra to take the blow.  
-> For twenty years, Harlan's Zygarde held the seam.
+> Twelve winters, Harlan's Zygarde held the seam.
 
 > **ILSA** *(earmuffs hanging at her throat, voice raw)*  
 > Lumen's thoughts were loud enough—now our shelter  
@@ -148,11 +148,11 @@
 > I grew up in Gravenmoor. Once cracks reach Elowen,  
 > Crownhaven's standing order is to blast!
 
-### B. Chapter 20 — `Mirror Mere (742)` Silver Bridge *(Champion Harlan's Triage Stand — `:MIRROR_ARENA`)*
-*Setting: Cracked mirror-water beneath a split twilight sky. Orin Vey and Hollis lie defeated on the bank. **Champion Harlan** blocks the silver bridge alone, his scarred Zygarde Complete towering silently behind him.*
+### B. Chapter 20 — `Mirror Mere (742)` Silver Bridge *(Champion Harlan's Triage Stand — `:MIRROR_ARENA`, Leading Into *The Eighteen*)*
+*Setting: Cracked mirror-water beneath a split twilight sky right after the Ch 19 Festival Finals. Orin Vey and Hollis lie defeated on the bank. **Champion Harlan** blocks the silver bridge alone, his scarred Zygarde Complete towering silently behind him.*
 
 > **HARLAN** *(voice painfully soft, zero anger)*  
-> My partner bled its Cells twenty years to keep  
+> My partner lent its Cells twelve years to keep  
 > that glass shut. Now it's cracking into Elowen.
 
 > **ILSA** *(holding the trembling Shuppet against her coat)*  
@@ -165,7 +165,7 @@
 
 ---
 
-## Scene 4 — Route IV (*The Silent Grass* — The Ruin Route): Zero Gadgets, Pure Dread
+## Scene 4 — Route IV (*The Silent Grass* — The Ruin Route): Zero Pokémon-Control Gadgets, Pure Dread
 
 ### A. Chapter 12 — `Lucent (340)` Silver Hallway *(Ilsa's Freeze — Reads YOUR Mind, Not Your Party!)*
 *Setting: Broad daylight. Mila laughs two paces ahead; Reid checks his map. Passing **Ilsa**, she stops dead, pulls off her earmuffs, and backs against the mirrored wall.*
@@ -179,7 +179,7 @@
 > counting pieces on a board?
 
 ### B. Chapter 14 — `Gravenmoor Lantern Hospice (384)` *(Covert Stage — Ghost-Types Recoil From YOU)*
-*Setting: Candlelit sanctuary. No sci-fi device—only the stolen Mind & Stone Plates tucked coldly in your case. Every resting Ghost-type shrinks quietly behind the cots as **Ysolde** steps in front of a shivering Litwick.*
+*Setting: Candlelit sanctuary. No mind-control gear—only the stolen Mind & Stone Plates tucked coldly in your case. Every resting Ghost-type shrinks quietly behind the cots as **Ysolde** steps in front of a shivering Litwick.*
 
 > **YSOLDE** *(gazing straight into your eyes without blinking)*  
 > They don't fear rage, child. They fear someone  
@@ -197,7 +197,7 @@
 > at his vault, and you're not leaving this walk!
 
 ### D. Chapter 16 — `Underveil - Lantern Tiers (420)` *(High-Bond Ruin: Reid's Breakdown!)*
-*Setting: Wet lantern-lit stone arch in Underveil (`420`). Tessa, Mila, and Roman stand behind him—yet **Reid** steps forward alone, voice breaking over the dark sea-mist.* *(Sample shown for `:ch8_reids_bridge == :cover` + `:ch11_broadcast == :spare`; box 1 swaps modularly to cite ONLY `:cover`, ONLY `:spare`, or your `:people >= 4` acts of care across Lumen/Verdance/Frostwick so Reid never references an unmade choice!)*
+*Setting: Wet lantern-lit stone arch in Underveil (`420`). Tessa, Mila, and Roman stand behind him—yet **Reid** steps forward alone, voice breaking over the dark sea-mist.* *(Sample shown for `:ch8_reids_bridge == :cover` + `:ch11_broadcast == :spare`; box 1 swaps modularly to cite ONLY choices actually made so Reid never references an unmade choice!)*
 
 > **REID** *(fists shaking at his sides, staring straight into your face)*  
 > On that bridge, you lied to Tessa for me. On the  
@@ -207,14 +207,14 @@
 > Was ANY of that real—or were we just the easiest  
 > friends on the road to keep quiet?!
 
-*(`[CHOICE — HIGH-BOND RUIN TRACK SWITCH]:` `"You were useful, Reid."` → shatters Reid & locks **4A** · `"Stay out of my way, Reid."` *(hesitate one beat)* → plants **4B Pull-Back**!)*
+*(`[CHOICE — HIGH-BOND RUIN PULL-BACK GATE]:` Requires `Beliefs.score[:people] >= 7 || (:cover && :spare)` to even earn the pull-back option! `"You were useful, Reid."` → shatters Reid & locks **4A** · `"Stay out of my way, Reid."` *(hesitate one beat)* → keeps **4B Pull-Back** alive for `495`!)*
 *(Minutes later inside `Drowned Cathedral of Aurel 429`, **`:ZOROARK_CATHEDRAL`** rises wearing the faces of Roman, Tessa, Reid, and Mila—snapping **Vex's** nerve so completely he flees Underveil's `Sump Docks 424` for good!)*
 
 ### E. Chapter 20 — `Altar Stage (491)` *(Director Orin Vey + All Four Rivals Against YOU!)*
 *Setting: Empty Temple-Arena (`491`) under a pitch-black eclipse. Waiting shoulder-to-shoulder for YOU are **Director Orin Vey**, **Reid**, **Tessa**, **Mila**, and **Roman**.*
 
 > **ORIN VEY** *(folding his glasses slowly, drawing his very first Poké Ball)*  
-> I broke the Covenant out of fear. You tore it  
+> I cracked the Jewel out of fear. You tore it  
 > apart just to stand above everyone who loved you.
 
 > **TESSA** *(eyes fierce, voice raw with betrayal)*  

@@ -1,0 +1,231 @@
+# Pokémon Prismfall — Complete Story & Multi-Ending Architecture (`v8` External Review Packet)
+
+> **Purpose of this document:** A complete, self-contained narrative dossier for **Pokémon Prismfall** (an original 18-Gym Pokémon fangame built in Pokémon Essentials v21.1, designed around the branching-craft ambitions of *Fate/stay night*, *Detroit: Become Human*, *Cyberpunk 2077*, *Pokémon Reborn*, and *Pokémon Rejuvenation*'s Renegade Route).
+> **Share this file (or its raw GitHub URL) directly with any external reviewer or AI agent** — it requires zero prior knowledge of the codebase and concludes with an **Adversarial Critique Prompt** built to surface genuine flaws rather than politeness.
+>
+> **Status:** `WORKING_REFERENCE` (`v8` — reconciled against the live game engine and all 12 asks from Claude's `REVIEW 62.8`; verified across all **78,732** exact histories of the 11 Acts I–III story choices via `tools/audit/endings_v7_audit.py`).
+
+---
+
+## 1. Non-Negotiable Creative & Mechanical Constraints
+
+Any critique or redesign suggestion must respect these hard locks:
+1. **100% Pokémon-Universe Soul:** Everything revolves around trainers, Pokémon, bonds, Gyms, Legendaries, and regions—not cyberpunk tropes or human-politics cosplay with Pokémon tacked on.
+2. **Zero Regional-Form Lore:** Velmora's regional forms exist purely as fun gameplay "what-ifs"—they are NEVER cited as plot causes, stakes, or genocide threats.
+3. **Zero Pokémon Mind-Control / Bond-Override Gadgets:** No collars, neural clamps, brainwashing chips, or ball-hijackers mounted on Pokémon. Large stationary industrial/conduit infrastructure already built into the region (the Crownhaven Crucible, Strade Works conduits, Orin's battlefield Resonance Dampener that suppresses ambient Mega/Z/Ability energy in the air) is allowed—never devices overriding a Pokémon's will.
+4. **"The Story Never Knows Which Pokémon You Use":** Cutscenes and branches read player *choices, deeds, and relationships*, never party species/level/friendship checks.
+5. **All 18 Gym Battles (`Cap 25 → 95`) Preserved on Every Route** + **Zero Main-Story Legendary Captures** (Legendaries open for capture in the 9-episode *Glass Horizon* post-game).
+6. **Dynamic 16-Trainer Festival Finale (Ch 19):** On Routes I, II, and III, the Festival bracket and Grand Final opponent are computed dynamically from a live relationship/deed web (`082_FestivalWeb.rb`)—**no hardcoded default Champion final boss**.
+7. **Signature Final Boss — *The Eighteen* (Ch 20):** Three consecutive 6-Pokémon teams of Arceus Type-Plate forms (`Tide`, `Eclipse`, `Dawn`), each with 1 break bar and `field = "none"`, closing Chapter 20 on all four routes.
+8. **Zero Pre-Warnings Before Game Overs:** Earned Game Overs fire without pop-up warning modals (mitigated cleanly by automatic per-chapter saves).
+
+---
+
+## 2. World, Timeline & Cast Primer
+
+### Velmora's Geography & Seven Kingdoms
+- **Elowen** (verdant southwest coast & forests — includes **Ferrow's Landing**, **Saltmere** southwest port, **Briarwick**, **Verdance**, **Gloaming**).
+- **Zenith** (landlocked southern industrial plateau bordering only Elowen — includes **Lumen City**, **Cogsworth**, **Strade Works**, and **Crownhaven** capital/Temple-Arena).
+- **Nadir** (subterranean lantern-lit caverns and sunken markets beneath Zenith — **Mirefen**, **Underveil**).
+- **Ossaria** (sun-baked desert dunes & buried ruins — **Duneholt**, **Ossuary of Dunes**, **The Glass Dunes**).
+- **Ashkaar** (volcanic ridges & dragon-rider highland fortress — **Cindervault**, **Ironreach**, **Wyrmrest Citadel**).
+- **Isenmar** (frozen northern coast & whaling fjords — **Rimeholt**, **Frostwick**, **Skyreach**).
+- **Antumbra** (mirrored reverse-sky realm folded behind Elowen's forest via three Mirror Gates — **Mirror Mere**, **Lucent**, **Gravenmoor**). Governed by Archseer Imre Dask and **the Veiled Synod** (Antumbra's regional council).
+
+### The Premise & Two Hidden Truths (Two Live Clocks: 40 Years & 12 Years)
+Three centuries ago, human wars weaponizing Legendaries (**Kyogre, Groudon, Zekrom, Reshiram**) scorched Velmora. **Arceus** parted the **Jewel of Life** into **17 Type Plates** scattered across the seven kingdoms (leaving **Saltmere** Gym 1 Normal and the **18th Pilgrim Pass Shrine** blank) so Velmora could rebuild in partnership with Pokémon.
+
+1. **Bombshell #1 — Orin Vey's 40-Year Sin & the 12-Year Bleed:**
+   - **40 years ago:** Landlocked Zenith froze dark during a bitter famine while sea-ice choked Elowen's ports. A 20-year-old **Orin Vey** secretly tapped Saltmere's coastal **Tide Stone** to keep winter grain barges moving up the Elowen–Zenith pass. The conduit went dormant on impact, cracking the Jewel's first seal.
+   - **12 years ago:** The slow fracture finally surfaced across all seven kingdoms—all **17 Plates began bleeding quieter every winter**. Now 60, Director Orin Vey refuses to gamble millions of human and Pokémon lives on unproven hope (and hides his own guilt), spending 12 years quietly building the **Crownhaven Crucible** to **rebind the Jewel** by force. *Crucial character rule:* **Orin Vey never draws a single Poké Ball before Chapter 20 on any route**—until then he acts solely as a cool, terrifyingly plausible civic administrator.
+2. **Bombshell #2 — Harlan's Zygarde & Antumbra's Mirror Seam:**
+   - Three centuries ago, **Giratina** folded **Antumbra** behind Gates A/B/C as a living Distortion shock-absorber.
+   - For **12 years** (since the fracture reached the surface), **Champion Harlan's Zygarde** has quietly lent roaming Cells into Antumbra's cracks to keep the mirror seam steady—explaining why Zygarde rests at 10% backstage in Act I while still able to recall Complete Forme for a single decisive crisis in Ch 19/20.
+
+### Core Cast
+- **Five Rivals / Companions:**
+  - **Reid** (orange jacket; loyal, hot-blooded, protects his little sister **Mina**; falters in Lumen & on Reid's Bridge in Ch 8 if the player covers for him or abandons him).
+  - **Tessa** (red scarf; sharp, guarded; her older brother **Ellis** quit battling five years ago after Crownhaven's finals broke his nerve, leaving his 6-Ball case latched shut on Ferrow's porch).
+  - **Mila** (Frostwick highland runner; fiercely protective of her grandmother and northern towns; leads the Ch 11 Stormwatch Spire broadcast).
+  - **Roman** (methodical Accord/engineering prodigy from Zenith; values evidence, accountability, and structural answers over slogans).
+  - **Juno** (compassionate childhood friend & Verdance field naturalist).
+- **Directorate & Accord Leadership:**
+  - **Director Orin Vey** (60; calm civic architect hiding a 40-year mistake; wants to rebind the Jewel).
+  - **Champion Harlan** (12-year reigning Accord Champion; held the fragile balance alongside Orin until Orin crossed the line; partner: Zygarde).
+  - **Ilana** (silky Directorate envoy—secretly born in Antumbra's Gravenmoor; knows Crownhaven's standing order to blast the Mirror Gates if cracks reach Elowen).
+  - **Dr. Solis** (clinical Directorate ecologist & Crucible architect; obsessed with data over human cost).
+  - **Hollis** (unyielding Directorate enforcement marshal).
+  - **Vex** (smiling black-market fixer who tempts the player with 5 lucrative, seemingly victimless offers between Ch 5 and Ch 11—every offer secretly ruins someone standing in the next chapter).
+- **Key Late-Story Wardens:** **Ilsa** (Lucent Psychic Warden who wears earmuffs to mute others' thoughts), **Ysolde** (Gravenmoor Ghost Warden running Lantern Hospice), **Celestine** (Gloaming Fairy Warden holding Saltmere's 40-year logs), **Magnus** (Cogsworth Steel Warden), **Sigrun** (Wyrmrest Dragon Warden), **Astrid** (Isenmar fleet commander).
+
+---
+
+## 3. Hidden Moral Engine (All 11 Live Choices · 78,732 Exact Histories)
+
+Across Acts I–III (`Ch 1–12`), the player answers **11 non-obvious story decisions** (3 in Act I + 8 in Ch 6–12; no meter shown!). Each quietly shapes three live systems:
+1. **Who You Become (`085_WhoYouBecome.rb`):** Tallies three philosophies—**`:people`** (*"I'll look after them"*), **`:sums`** (*"Somebody has to do the sums"*), and **`:land`** (*"It isn't up to us"*). Under `v8`'s proposed rebalance (`:ch12_throne` weight `3 → 2` + pre-throne cumulative tie-break), single-choice throne flips drop from `66.5% → 33.6%` and 3-way flips drop from `27.0% → 5.5%`, keeping all three philosophies evenly reachable (**`:people` 39.0% / `:sums` 33.5% / `:land` 27.5%**).
+2. **Coalition & Plate Ledger (`052_RebootTallies.rb`):** Tracks how many Plates Orin seizes and which three regional coalitions (`Nadir`, `Verdance`, `Frostwick`) actually **turn out** to hold Orin's Crucible down in Ch 16. If **nobody turns out AND `7+` Plates were lost** (`1.9%` of histories), Orin fires the Crucible early → **Premature Ignition Game Over** (zero kind-player trap: helping towns brings them out in Ch 16!).
+3. **The Tipping Point (`079_TippingPoint.rb` — Ruin Gate):** `TIP = 8`. Vex's 5 offers (`Ch 5, 6, 7, 9, 11`) each add `+2`; four cold story choices (`:rush_vault +1`, `:let_cross +2`, `:cover +1`, `:hollis +1`) sum to at most **`4/8`**. Therefore:
+   - `0` Vex offers → max `4/8` (**cannot** tip by accident).
+   - `1` Vex offer → max `6/8` (**cannot** tip by accident).
+   - Reaching `8+` requires **2 to 4 deliberate Vex deals** + choosing `[Claim the Mind Plate for Yourself]` at Ch 12's Veiled Throne.
+
+---
+
+## 4. Act-by-Act, Chapter-by-Chapter Breakdown of All Four Routes
+
+### Shared Act I (`Ch 1–4` · Gyms 1–4 · Identical Across All 4 Routes)
+- **Ch 1 (Ferrow's Landing & Saltmere — Gym 1 Dorian, Cap 25):** Discover Saltmere's Tide Stone *"went dormant forty years ago"*. Choice `:ch1_tide_stone` (turn conduit notes in to Directorate vs. strike local harbor deal). Optional **Mirror Anomaly #1** (`149` Sea-Cave): spot **Ilana** silently logging hairline glass-static in her silver coat.
+- **Ch 2 (Briarwick & Gossamer Wood — Gym 2 Tamsin, Cap 30):** Caught poaching/transport cages at Tessa's shrine. Choice `:ch2_moths` (free the moths `:them`, wait for cart to gather `:proof`, or alert `:tamsin`) & `:tessa_ch2`. Optional **Mirror Anomaly #2** (`147` Old Town): **Ysolde** examining a shadow-cracked lantern.
+- **Ch 3 (Ebbmouth — Gym 3 Marisol, Cap 35):** Harbour blockade; Tessa's guarded past with **Ellis** surfaces on the coast.
+- **Ch 4 (Lumen City — Gym 4 Rook, Cap 40):** Directorate exhibition snaps into a riot. Choice `:ch4_lumen_split` (`:hold_square` beside Reid vs. `:rush_vault` for evidence). Backstage glimpse of **Harlan & 10% Zygarde**. Optional **Mirror Anomaly #3** (`180` Lumen Arcade): **Ilsa** clutching her earmuffs against a hairline mirror hum.
+
+---
+
+### Route I — *The Living Jewel* (Core Base Spine · Modular Culmination)
+*The unspoiled core journey across Velmora. Both blind-submission Game Overs (`Ch 12 :GO_RB_ORIN_COMPACT`, `Ch 20 The Gilded Seat`) remain active traps if you surrender to Orin's permanent Crucible.*
+
+- **Ch 5–8 (Act II — Ossaria, Nadir, Ashkaar · Gyms 5–8: Sahar 44, Corvin 48, Brann 52, Kaito 55):** Refuse/miss Route II; navigate Mirefen strike (`:ch6_mirefen_strike`), Vex's early offers (`Ch 5, 6, 7`), and **Reid's Bridge (`:ch8_reids_bridge`)** where Reid's nerve cracks under Directorate pressure (`:turn_in`, `:cover`, or `:let_cross`).
+- **Ch 9–11 (Act III — Verdance, Isenmar, Skyreach · Gyms 9–11: Juno/Verdance 59, Anja 63, Odessa 67):** Verdance siege (`:ch9_siege`), border standoff (`:ch10_standoff`), Frostwick vs. Solis (`:ch10_mila_split`), **Kyogre** wakes (`:ch10_kyogre`), and Mila's Stormwatch Spire broadcast (`:ch11_broadcast`: expose Reid's slip `:all`, `:spare` him, or let `:mila` decide).
+- **Ch 12 (Lucent — Gym 12 Ilsa, Cap 70 · Veiled Throne):** Orin activates his stationary Resonance Dampener against Harlan and Zygarde. Choose `:ch12_throne` (`:harlan`, `:plate`, or `:zygarde`).
+- **Ch 13–18 (Act IV — Antumbra, Ossaria, Zenith, Nadir, Gloaming, Wyrmrest · Gyms 13–18: Bastian 74, Ysolde 78, Magnus 82, Nyx 85, Celestine 88, Sigrun 90):**
+  - Ch 14: **Giratina** tears Gravenmoor's floor (`806`).
+  - Ch 15: **Zekrom** breaks loose in Cogsworth's Strade Works (`403`).
+  - Ch 16: Orin attempts **Premature Crucible Ignition** in Underveil — the coalitions you stood with (`turned_out`) physically hold it down (or `Premature Ignition Game Over` if nobody comes and `7+` Plates were lost!).
+  - Ch 17: **Celestine** breaks **Bombshell #1** with Saltmere's 40-year fracture logs.
+  - Ch 18: **Reshiram** & the Isenmar–Ashkaar truce on the Glass Dunes.
+- **Ch 19 (Crownhaven — Dynamic 16-Trainer Festival, Cap 95):** Driven live by **`082_FestivalWeb.rb`** (16 seeded trainers based on all your deeds; no hardcoded Harlan final!). *(Optional **Off-Ramp I — The Unopened Case**: talk to Ellis in Pilgrims' Quarter `497` and walk away from Crownhaven's crown altogether.)*
+- **Ch 20 (Altar Stage `491` — Diverging Assault → Orin Vey → *The Eighteen*):**
+  - Your assault team & route into the Altar Stage diverge by your accumulated philosophy (`:people` *Hearth March*, `:land` *Wild Stampede*, `:sums` *Inside Coup*, `turned_out.empty?` *Empty Ring Solo*, or `1E` *Secret Solo Breach*).
+  - **Orin Vey (`Lv 100`)** confesses his 40-year Saltmere sin, offers `:ch20_seat` (accepting = *The Gilded Seat* Game Over), and draws his **very first Poké Ball** when refused.
+  - ***The Eighteen* (`122`, `field = "none"`, 3×6 Arceus)** descends (Harlan / Orin / Tessa voice waves `0 / 1 / 2`).
+- **5 Route I Endings + Playable Early-Spring Epilogue on `Ferrow's Landing (100)` Pier:**
+  1. **`1A — The Living Migration` (`:land`, 27.4%):** Arceus unbinds the 17 Plates into living regional circulation across Velmora's wild ecosystems & outer islands.
+  2. **`1B — The Eighteenth Altar` (`:people`, 38.9%):** Place an empty Poké Ball on the Blank 18th Stone; Crucible heat shuts off, dormant Plates return to the wilds, and the towns that turned out survive winter shoulder-to-shoulder.
+  3. **`1C — The Borrowed Crown` (`:sums`, 31.8%):** Having defeated Orin's permanent cage and passed *The Eighteen*, you accept a temporary one-generation **Accord Stewardship** with Harlan's Zygarde while your friends sail out on the *Dovetail*.
+  4. **`1D — The Empty Ring` (`turned_out.empty?`, 1.9% — overrides `1A/1B/1C`):** Cold, skill-only victory alone; Ellis leaves his 6-Ball case latched shut on Ferrow's porch.
+  5. **`1E — The Eighteenth Door` (`turned_out == 3 && roman_clean? && astrid_respect?` = `6.7%` eligible + clearing solo 4-mon Solis → 4-mon Ilana vanguard):** Zero casualties across the breach; mythic Epilogue overlay atop `1A/1B/1C`.
+
+---
+
+### Route II — *The Weight of the Sums* (Splits Ch 5 · Inside the Accord Oversight Compact)
+- **Earned Multi-Choice Entry (`24.9%` of Act I histories):** Act I **`Beliefs.score[:sums] >= 3`** (at least two of `:turned_in`, `:proof`, `:rush_vault`) **AND** confronting Orin directly with Roman in `Ossuary of Dunes (624/625)`. Orin opens his real seismic ledger, confesses his 40-year Saltmere sin early, and you & Roman enter a provisional **Accord Oversight Compact** to audit containment from inside (NOT blind surrender!).
+- **All 8 Post-Ch-5 Weighed Choices Preserved From Inside:** Every Ch 6–12 crisis STILL plays on its exact maps while you wear the oversight badge (`Mirefen` convoy vs. Corvin's third road vs. dockers; `Reid's Bridge` honest audit vs. abusing clearance to bury Reid's file vs. pulling marshals back; `Verdance` shrine vault vs. countermanding Hollis's cordon vs. Juno; `Standoff` Hollis's warrant vs. oversight veto for Astrid vs. gale truce; `Frostwick` stopping Solis's off-ledger sleigh vs. digging out Frostwick vs. Reid; `Kyogre` lullaby seal vs. sea-wall evacuation vs. cutting Directorate engines; `Broadcast` full audit vs. redacting Reid vs. Mila; `Veiled Throne` refusing Orin's demand to dissolve Oversight—bowing STILL triggers `:GO_RB_ORIN_COMPACT`!—then picking `:plate`, `:harlan`, or `:zygarde`).
+- **Ch 12–18:** Your own friends (**Juno, Mila, Tessa, Reid**) become the tragic heroes opposing your containment cordons. In Ch 12 (`349`), Champion Harlan warns you cleanly: *"Twelve years ago he stood right where you stand, swearing one temporary ledger saved everyone."* In Ch 15 (`403` Strade Works), Solis secretly wires the rail to drain **Zekrom** dry with Orin's sign-off *(Optional **Off-Ramp II — The Siphoned Rail**: pull the emergency breaker early)*. Ch 18 plays **Reshiram** & the Glass Dunes war clash from the Directorate command ridge.
+- **Ch 19 (Dynamic `082` Festival):** Held under cold Marshal Accord truce stares as your estranged friends climb the opposite bracket to face you; right after the Finals, Orin breaks quarantine and rolls the Crucible onto the Glass Dunes.
+- **Ch 20 (`The Glass Dunes 926`, `:GLASS_DUNES` → *The Eighteen*) — Earned Multi-Choice Culmination (NOT a Last-Scene Flip):**
+  - **`2A — The Unchained Sky` (`78.6%` of Route II histories: `lead != :sums || turned_out.length >= 2`):** Orin realizes you sabotaged his monopoly from within to protect the towns; beat **Orin Vey (`Lv 100`)** + **`1v1` Mirror Duel vs. Roman (`Lv 100`)** → ***The Eighteen*** (Roman / Mila / Orin voice waves `0 / 1 / 2`).
+  - **`2B — The Cold Balance` (`21.4%` of Route II histories: `lead == :sums && turned_out.length <= 1`):** You and Roman depose Orin's unilateral Crucible monopoly yourselves to lock the Plates under a strict **Marshal Accord Seal**; **Mila (`Lv 100`)** and **Tessa** bar the crates on the glass → beat Mila → ***The Eighteen***; Tessa leaves her Trainer Card on the emerald glass forever.
+
+---
+
+### Route III — *The Shelter Behind the Glass* (Splits Ch 9 · Antumbra's Seam)
+- **Earned Multi-Choice Entry:** `>= 2` Act I Mirror Anomalies (**Ilana `149`**, **Ysolde `147`**, **Ilsa `180`**) **AND** accumulated Ch 1–8 **`Beliefs.score[:land] + Beliefs.score[:people] >= 5`** (`69.1%` before anomaly check) **AND** following **Ilana** from `Prism Falls (681)` into `Lucent (340)`.
+- **Ch 9–18 (Gyms 9–18 Preserved · All 5 Post-Ch-9 Choices Preserved):**
+  - **Ilana** drops her Directorate mask: she was born in Gravenmoor, and Crownhaven's 300-year standing order is to **blast Gates A/B/C shut** if cracks reach Elowen—burying Antumbra's towns and Ysolde's Lantern Hospice (home to a wounded, mirror-scarred wild **Shuppet** that never joins your party).
+  - Ch 10–12 crises play through Harlan's regulated Antumbra Gate checkpoints (`085`, `052`, `079` stay 100% live).
+  - Ch 12 (`349`): Saving `:ch12_throne == :zygarde` directly preserves Zygarde's Core and keeps Antumbra's seam frayed instead of torn wide open.
+  - Ch 14 (`806`): **Giratina** strikes at the mid-route turning point, revealing the seam's true depth. *(Optional **Off-Ramp III — The Still Mirror**: seal the inner Barrow Sanctum `805` early to buy a fragile truce.)*
+- **Ch 19 (Dynamic `082` Festival):** Full mainland dynamic Festival runs cleanly—then right as the Grand Final concludes, hairline purple cracks burst into `Looking-Glass Wood (752)`.
+- **Ch 20 (`Mirror Mere 742`, `:MIRROR_ARENA` → *The Eighteen*) — Earned Multi-Choice Culmination:**
+  - Defeat **Orin + Hollis (`2v2`)** on the bank → defeat **Champion Harlan (`1v1`, `:MIRROR_ARENA`)** blocking the silver bridge to protect six mainland kingdoms → clear ***The Eighteen*** (Ilsa / Ysolde / Ilana voice waves `0 / 1 / 2`) to prove the mended glass can hold all 17 Plates!
+  - **`3A — Spring Behind the Glass` (`68.8%` of Route III histories: `:ch12_throne == :zygarde || (turned_out.length >= 2 && astrid_respect?)`):** Either Zygarde's saved Core OR the rallied mainland coalitions brace Gates A/B/C from outside so Ilana survives and all three Gates open into sunlit sky-bridges.
+  - **`3B — The Candle That Remembers` (`31.2%` of Route III histories: neither Zygarde nor coalition relief held):** With nobody outside strong enough to hold the Gates, you evacuate Ilsa, Ysolde's hospice Pokémon, and the Shuppet while **Ilana locks herself inside the Antumbra Conduit Anchor (`806`)** so Elowen suffers no storm.
+
+---
+
+### Route IV — *The Silent Grass* (The Ruin Route · Tip Ch 5–11 → Lock Ch 12)
+- **Entry (Zero Pokémon-Control Gadgets · Zero Accidents):** Live `079` `Tipping.weight >= 8` (requires `2–4` Vex offers; Vex offers remain live on Routes I, II, AND III!) **AND** explicitly choosing **`[Claim the Mind Plate for Yourself]`** at Ch 12 `Veiled Throne (349)` (universal override from Routes I, II, or III!).
+- **Ch 12–14 (Covert Dread — Nobody Knows Yet):**
+  - Ch 12 (`Lucent 340` hallway): **Ilsa** pulls off her earmuffs and freezes reading *your* mind (*"Why is yours completely still—like someone counting pieces on a board?"*).
+  - Ch 14 (`Lantern Hospice 384`): With zero sci-fi collars—only stolen Plates cold in your bag—every resting Ghost-type shrinks quietly behind the cots from YOU as Ysolde shields a shivering Litwick.
+- **Ch 15 (`Strade Works 403` — Playable Roman POV Unmasking → World Recoils!):**
+  - You briefly play as **Roman** auditing Magnus's missing relays—and catch **your own silent protagonist** tearing Cogsworth's Iron Plate bare-handed out of the Crucible!
+  - The mask drops completely: Pokémon Centers go eerily silent, town music turns hollow, wild encounter grass stops rustling (**`"The tall grass won't stir."`**), and you fight full **Gym 15 Magnus (`413`)** as a hated thief.
+- **Ch 16 (`Underveil 420` & `Drowned Cathedral 429`):**
+  - **Reid's High-Bond Breakdown (`420`):** Cites *only* choices you actually made (`:cover`, `:spare`, or your Acts I–III acts of care).
+  - Minutes later inside `429`, live **`:ZOROARK_CATHEDRAL`** rises wearing the faces of your four beaten friends—shattering **Vex's** nerve so badly he flees Velmora for good (`Sump Docks 424`).
+- **Ch 17–19 (Gyms 17–18 + Ch 19 Truce Blockade):** Celestine & Sigrun defend their shrines at full lethality (`134_Boss_RuinRoute.rb` rules); instead of a Festival in Ch 19, **Dominar Hrothgar, Astrid, Hollis, Juno, and Sigrun** form a desperate five-way blockade.
+- **Ch 20 (`495` Processional Plaza & `491` Altar Stage):**
+  - **`4A — The Silent Grass` (`kind: :bad` — NO POST-GAME):** Locked automatically for cold pre-Ruin histories (`43.3%` under `v8` where `people < 7` and not `cover && spare`), OR answering `"You were useful, Reid."` in Ch 16, OR refusing to drop the Plates on `495`. Fight **Harlan (`495`) → Orin + All Four Rivals (`491`) → *The Eighteen* descending to REVOKE VELMORA**. You win—and inherit a gray, windless noon on `Ferrow's Landing (100)` pier where Wingull bolt, grass won't stir, Growlithe pulls Mina back inside, and **Dr. Solis** leaves on the last boat.
+  - **`4B — The Unforgiven Dawn` (Earned Pull-Back):** Available ONLY if you built genuine pre-Ruin bond (`people >= 7 || (cover && spare)` — `56.7%` overall, stricter among ruthless tippers) **AND** hesitated in Ch 16 (`"Stay out of my way, Reid."`) **AND** threw your stolen Plates down onto the wet stone of `495` → **Dr. Solis (`Lv 98`, snapping in fury) → Orin (`Lv 100`) → *The Eighteen* Trial of Atonement** → cold gray rain outdoors on `Coronation Road (893)`. Mila walks past silently; Reid can't meet your eyes; Tessa refuses to forgive you (*"Just... stay in the daylight where I can see you."*).
+
+---
+
+## 5. Exact Route Precedence & Post-Game (`Glass Horizon`) Matrices
+
+### Pairwise Route Precedence
+| Pair | Interaction |
+|---|---|
+| **I vs. II** | Ch 5 `Ossuary`: accept Oversight Compact (`sums >= 3`) → **Route II**; decline → **Route I**. |
+| **I vs. III** | Ch 9 `Prism Falls`: follow Ilana (`anomalies >= 2` + `land+people >= 5`) → **Route III**; stay → **Route I**. |
+| **II vs. III** | **Mutually exclusive:** entering **Route II** in Ch 5 disables Ilana's Ch 9 Route III invite. |
+| **I / II / III vs. IV (Ruin)** | **Universal Override:** Vex's 5 offers (`079`) remain live across Routes I, II, AND III; at Ch 12 `Veiled Throne`, if `Tipping.weight >= 8` and you choose `[Claim the Mind Plate]`, **Route IV (Ruin)** overrides whichever route you were on. |
+| **Route I Endings** | `1E` (`turned_out == 3 && roman_clean? && astrid_respect?` + solo breach) **>** `1D` (`turned_out.empty?`) **>** `1A / 1B / 1C`. |
+
+### Ending → *Glass Horizon* Post-Game (`S160`: 9 Episodes, 69 Legends, `977` Sole Catchable Arceus)
+| Ending | Plates Present? | `977` Arceus Present? | Player Free? | Who Is Missing? | Opens Post-Game? |
+|---|---|---|---|---|---|
+| **`1A` Living Migration** | Yes (unbound into living circulation) | Yes | Yes | None | **YES** |
+| **`1B` Eighteenth Altar** | Yes (dormant in wilds; tap shut off) | Yes | Yes | None | **YES** |
+| **`1C` Borrowed Crown** | Yes (Accord wind-down stewardship) | Yes (field steward) | Yes | None | **YES** |
+| **`1D` Empty Ring** | Yes (freed solo) | Yes | Yes | None (friends distant) | **YES** |
+| **`1E` Eighteenth Door** | Yes (overlay on `1A/1B/1C`) | Yes | Yes | None | **YES** |
+| **`2A` Unchained Sky** | Yes (Crucible dismantled on Dunes) | Yes | Yes | None | **YES** |
+| **`2B` Cold Balance** | Yes (mainland seal; Quorum on islands) | Yes | Yes | None (Tessa estranged) | **YES** |
+| **`3A` Spring Behind the Glass** | Yes (Gates open as sky-bridges) | Yes | Yes | None (Ilana survives) | **YES** |
+| **`3B` Candle That Remembers** | Yes (seam held from inside) | Yes | Yes | **Ilana** (0 post-game scenes) | **YES** |
+| **`4A` The Silent Grass** | No (hoarded in silence) | No | No | Region recoils; Solis gone | **NO** (`kind: :bad`) |
+| **`4B` The Unforgiven Dawn** | Yes (dropped on `495`) | Yes | Yes | None (cold-truce distance) | **YES** *(or `:bad` per creator)* |
+
+---
+
+## 6. Sample Playable Dialogue Scenes (RPG Maker XP Face-Window Safe: `<= 2` Lines, `<= 95` Chars)
+
+**Route I Ch 20 — Orin's Confession (`491`):**
+> **ORIN VEY:** *"Forty winters ago, Zenith froze and ice choked Elowen's ports. I tapped Saltmere's Tide Stone."*
+> **ORIN VEY:** *"It cracked the Jewel. Twelve years it's bled because of me—I'll bind it before we starve!"*
+
+**Route II Ch 12 — Harlan Confronting You Beside Orin (`349`):**
+> **HARLAN:** *"Twelve years ago he stood right where you stand, swearing one temporary ledger saved everyone."*
+
+**Route IV Ch 12 — Ilsa Freezing in Lucent Hallway (`340`):**
+> **ILSA:** *"Wait... don't step closer. Your friends' minds are loud with worry for this whole region..."*
+> **ILSA:** *"Why is yours completely still—like someone counting pieces on a board?"*
+
+**Route IV Ch 16 — Reid's High-Bond Breakdown (`420`):**
+> **REID:** *"On that bridge, you lied to Tessa for me. On the air, you kept my name clean for Mina's sake!"*
+> **REID:** *"Was ANY of that real—or were we just the easiest friends on the road to keep quiet?!"*
+
+**Route IV Ending `4A` — Dr. Solis Leaving Ferrow's Pier (`100`):**
+> **DR. SOLIS:** *"You out-muscled every Warden, every friend, and Arceus itself. Not a wild cry left in Velmora."*
+> **DR. SOLIS:** *"Funny... even the Wingull avoid my ledger now. Keep your quiet kingdom. My work here is done."*
+
+**Route IV Ending `4B` — Tessa in the Rain (`893`):**
+> **TESSA:** *"I don't forgive you. Dropping those Plates won't erase what you did to Reid—or what we trusted."*
+> **TESSA:** *"Just... stay in the daylight where I can see you. Don't you dare walk back into the dark."*
+
+---
+
+## 7. Copy-Paste Adversarial Critique Prompt (For External Agents)
+
+Paste this prompt along with this document into any external AI agent or narrative review thread:
+
+```text
+Act as a ruthless, senior narrative director who has shipped branching RPGs (Fate/stay night,
+Detroit: Become Human, Cyberpunk 2077, Baldur's Gate 3, Pokémon Reborn/Rejuvenation).
+Do NOT flatter or summarize. Tear into this Pokémon Prismfall v8 story architecture honestly:
+
+1. Pokémon-Universe Authenticity: Where does the story still feel like generic sci-fi/anime/politics
+   with Pokémon bolted on, and where does it genuinely earn being a Pokémon story?
+2. Character Agency & Motivation: Do Orin Vey, Harlan, Ilana, Roman, Mila, Tessa, and Reid make
+   believable, emotionally coherent decisions on ALL 4 routes? Flag any character who bends out of
+   character just to serve plot math.
+3. Branching & Culmination Craft: Do Routes II, III, and IV feel genuinely earned by cumulative
+   choices rather than gimmick switches? Is Route II worth ~833 new lines / 37 fights, or does it
+   overlap too heavily with Route I (:sums)?
+4. Emotional Payoff & Pacing: Which beats hit hardest, which feel melodramatic or under-earned, and
+   does 4B ("The Unforgiven Dawn") strengthen or undercut 4A ("The Silent Grass")?
+5. Top 5 Surgical Improvements: Give me the 5 highest-leverage concrete fixes you would make before
+   a single line of ending code gets wired.
+```

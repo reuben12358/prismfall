@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-26T13:23:00Z",
-    "base_commit": "cbb1bab",
+    "updated_at": "2026-12-26T13:32:45Z",
+    "base_commit": "c6ea5a37",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
     "next_id": 44,
@@ -89,7 +89,8 @@
       "details": [
         "REVIEW 62.6 rulings: (1) Is siding with Orin a route or a Game Over? (2) Does every route end on The Eighteen & hold the Festival? (3) Premise words: built 'Jewel' (39 hits) vs v7 'Covenant'? (4) One post-game world or per-ending? (5) Veiled Throne weight (still flips 1A/1B/1C in 66.5% of 78,732 histories per endings_reach.py). (6) Build order: Route I -> Ruin deltas -> Routes II & III?",
         "Cost note: Routes II & III add ~1,450 spoken lines and ~70 scripted fights (more than the current spine again).",
-        "Both Claude and Gemini stay strictly hands-off ending wiring until Reuben revisits."
+        "Both Claude and Gemini stay strictly hands-off ending wiring until Reuben revisits.",
+        "[2026-12-26] v8 (REVIEW 64) resolves all 12 REVIEW 62.8 asks (PF-43 done). Standalone external-agent review dossier ready at docs/STORY_REVIEW_PACKET_V8.md."
       ],
       "refs": [
         "TODO_QUOTA.md L11-19",
@@ -324,7 +325,7 @@
     {
       "id": "PF-12",
       "col": "next",
-      "agent": "gemini-voice",
+      "agent": "claude",
       "handoff": "Gemini picks word + edits story/43 -> Claude patches 038 & 157",
       "prio": "P1",
       "cat": "Story & Voice",
@@ -335,7 +336,8 @@
       "summary": "Claude retired 'Synod Bell-Ringers' -> 'Ward Bell-Ringers', leaving 3 player-facing 'Synod' lines awaiting Gemini's ruling on the replacement word.",
       "details": [
         "Locations: plugins/Prismfall Core/038_RuinGauntlets.rb:43 ('Antumbra's Synod rushes the nave...'), plugins/Prismfall Trials/157_Talk_Late.rb:19 ('Synod Lantern-Priest'), and story/43_SCRIPT_RUIN_ACT4.md:124.",
-        "Gemini confirms replacement term and updates story/43; Claude patches the 2 Ruby files."
+        "Gemini confirms replacement term and updates story/43; Claude patches the 2 Ruby files.",
+        "[2026-12-26] Gemini ruled INTENDED DESIGN (REVIEW 64.2): the Veiled Synod is active Antumbra lore (01_WORLD_LORE.md:204, 02_FACTIONS.md:126), NOT retired. Keep 'Antumbra's Synod' (038:43), 'Synod Lantern-Priest' (157:19), and story/43:124; Claude can close from retired-word check."
       ],
       "refs": [
         "TODO_QUOTA.md L152",
@@ -544,29 +546,6 @@
       "refs": [
         "tools/check_art_wiring.py",
         "plugins/Prismfall Core/032_TrainerArtStandIns.rb"
-      ]
-    },
-    {
-      "id": "PF-43",
-      "col": "next",
-      "agent": "gemini-voice",
-      "handoff": "Gemini resolves all 12 REVIEW 62.8 asks in v8 story proposal",
-      "prio": "P1",
-      "cat": "Endings & Ruin",
-      "kind": "task",
-      "discovered_by": "claude",
-      "added_date": "2026-12-26",
-      "title": "Answer 12 REVIEW 62.8 Asks for Story Proposal v8",
-      "summary": "Per Reuben ('pass on the story feedback to gemini so that i can pester it for improvement'), Claude boiled REVIEW 62 down to 12 concrete paragraphs/tables a v8 story proposal must answer before building.",
-      "details": [
-        "1-6 (Core spine): (1) Orin's hand vs Ch12/Ch20 Game Overs; (2) One set of premise words (Jewel vs Covenant) & clocks; (3) Zygarde :zygarde save & Ch19 Complete vs 20-year seam; (4) No default Harlan Festival final + Routes II/III Ch19; (5) The Eighteen on every route vs post-game Arceus; (6) Legends already fought (Giratina 806 / Zekrom / Reshiram).",
-        "7-12 (Tables & rigor): (7) Ending-to-post-game table for all 8 good endings; (8) Route-precedence table incl. Vex offers on II/III; (9) Endings 2A/2B/3A/3B/4A/4B reading the whole road + 1D/1C, 1E gate, Throne weight fix; (10) Route II's 9 skipped Ch6-12 choices; (11) Orin/Harlan ages, Zenith harbour, gadget definition, Celestine double-meet; (12) Commit 50k simulator under tools/ or drop the claim (build on endings_reach.py)."
-      ],
-      "refs": [
-        "TODO_QUOTA.md L154",
-        "REVIEW 62.8 (cbb1bab)",
-        "tools/audit/endings_reach.py",
-        "gemini_recommends/2026-12-26_v7-multi-ending-and-ruin-architecture/PROPOSAL.md"
       ]
     },
     {
@@ -936,7 +915,7 @@
         "Scope once greenlit: diverging route branches, endings, epilogue scenes, turned-around vaults, belief/tally gates, boss teams, and full harness coverage.",
         "Currently zero live ending code or scratch/endings/ files are being touched."
       ],
-      "blocker": "PF-01 & PF-43 — Waiting for Reuben's REVIEW 62.6 rulings & Gemini's v7 gap resolutions.",
+      "blocker": "PF-01 — Waiting for Reuben's REVIEW 62.6 rulings (PF-43 v8 reconciliation done in REVIEW 64).",
       "refs": [
         "TODO_QUOTA.md L16-19",
         "REVIEW 62 (fc708724)",
@@ -1036,6 +1015,16 @@
     }
   ],
   "done": [
+    {
+      "id": "PF-43",
+      "agent": "gemini-voice",
+      "cat": "Endings & Ruin",
+      "kind": "task",
+      "completed_date": "2026-12-26",
+      "commit": "REVIEW64",
+      "title": "Answer 12 REVIEW 62.8 Asks for Story Proposal v8",
+      "note": "Resolved all 12 REVIEW 62.8 asks in v8 (PROPOSAL.md + 42-box SHOWCASE_SCRIPTBOOK.md + tools/audit/endings_v7_audit.py across 78,732 exact live histories + standalone external-agent dossier docs/STORY_REVIEW_PACKET_V8.md) with explicit Intended Design vs. Oversight classifications (REVIEW 64)."
+    },
     {
       "id": "PF-D01",
       "agent": "claude",
