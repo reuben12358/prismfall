@@ -140,6 +140,7 @@ class Play
       $played << s
       return true
     end
+    ($cards ||= []) << s[/pfm_card\(:(\w+)/, 1].to_sym if s.include?("pfm_card(:")
     return true if s =~ /StageTableau|pfm_card|pbScroll|pfm_face|move_route|pbMoveRoute|heal_party|Trials\.complete|game_screen|start_ruin_route|pfm_flash|pfm_shake|fog_|autoplay|pbTurnTowardEvent/
     if s.include?("$game_map.events")             # who is on this map, by name (the harness's own map is an empty one)
       who = MAPS[@map].map { |id, e| [id, Struct.new(:id, :name, :opacity) { def moveto(*_a); end }.new(id, iv(e, :@name), 0)] }.to_h
@@ -203,12 +204,29 @@ begin
 
   puts "== Chapter 10: Kyogre"
   { "Open the sea wall." => :sea, "Put it back to sleep." => :sleep, "Leave it be." => :stay }.each do |say, v|
-    { :cover => nil, :turn_in => "Ride the sled-run to save Frostwick", :let_cross => "Stay in the Vault to stop Solis" }.each do |bridge, split|
+    { :cover => "Get to Frostwick, Reid.", :turn_in => "Ride the sled-run to save Frostwick", :let_cross => "Stay in the Vault to stop Solis" }.each do |bridge, split|
       fresh({ :ch8_reids_bridge => bridge }, 102 => 10, 159 => 2)
       r = play(308, "RB Kyogre trigger 1", *[split, say].compact)
       check("#{v} after #{bridge}: recorded, the shelf still goes, and the war starts", C[:ch10_kyogre] == v && C[:ch10_mila_split] && words(r).scan("southern shelf").length == 1 &&
             words(r).include?("Isenmar just struck first") && $game_variables[102] == 11 && $game_variables[159] == 3, [C[:ch10_kyogre], $game_variables[102], words(r).scan("southern shelf").length].inspect)
     end
+  end
+  # You covered for him: he comes back, and he can only be in one place (2026-12-27; he used to save both, and nobody asked you)
+  { "Get to Frostwick, Reid." => [:reid_returns, true, true], "Run that crate down, Reid." => [:stop_solis, false, false] }.each do |split, (v, lost, town)|
+    fresh({ :ch8_reids_bridge => :cover }, 102 => 10, 159 => 2)
+    r = play(308, "RB Kyogre trigger 1", split, "Leave it be.")
+    t = words(r)
+    check("Reid rides in and asks you: #{split}", C[:ch10_mila_split] == v && t.include?("Reid?! Where on earth") && t.include?("Not both.") && $game_variables[102] == 11, [C[:ch10_mila_split], $game_variables[102]].inspect)
+    check("  the Icicle Plate is #{lost ? 'gone, and Solis says so' : 'back with Anja'}; Frostwick #{town ? 'would turn out for you' : 'took the storm'}",
+          T.plate_lost?(:ICICLE) == lost && t.include?("The Plate is already crated") == lost && T.turned_out?(:frostwick) == town && t.include?("The waystation didn't") == !town, [T.plate_lost?(:ICICLE), T.turned_out].inspect)
+  end
+  fresh({ :ch8_reids_bridge => :cover }, 102 => 10, 159 => 2)
+  play(308, "RB Kyogre trigger 1", "Cut Dr. Solis's drill cables right on the ice lip")
+  check("  and the lip still goes out from under you, Reid or no Reid", $over == ":GO_RB_ICE_FALL" && C[:ch10_mila_split].nil?, $over.inspect)
+  [[{ :ch8_reids_bridge => :cover, :ch10_mila_split => :stop_solis }, 11, true], [{ :ch8_reids_bridge => :cover, :ch10_mila_split => :reid_returns }, 11, true],
+   [{ :ch8_reids_bridge => :cover }, 10, false], [{ :ch8_reids_bridge => :turn_in, :ch10_mila_split => :save_frostwick }, 11, false]].each do |held, chapter, there|
+    fresh(held, 102 => chapter)
+    check("  he #{there ? 'picks up' : "doesn't pick up"}: #{held.values.join(', ')}", Prismfall::PrismNav.on_the_line?({ :id => :reid }) == there) if defined?(Prismfall::PrismNav)
   end
   check("Kyogre is there to be looked at, and gone next chapter", (fresh({}, 102 => 10, 159 => 2); Play.new(308, find(308, "RB Kyogre (IceVault)"), []).sprite == "Followers/KYOGRE") &&
         (fresh({}, 102 => 11, 159 => 3); Play.new(308, find(308, "RB Kyogre (IceVault)"), []).sprite.empty?))
@@ -256,12 +274,12 @@ begin
   over = come = calm = wrong = 0
   sides[0][1].product(*sides[1..].map { |s| s[1] }).each do |vs|
     h = sides.map(&:first).zip(vs).to_h
-    (h[:ch8_reids_bridge] == :cover ? [:reid_returns] : [:save_frostwick, :stop_solis]).each do |f|
+    (h[:ch8_reids_bridge] == :cover ? [:reid_returns, :stop_solis] : [:save_frostwick, :stop_solis]).each do |f|
       fresh(h.merge(:ch10_mila_split => f, :ch12_ruin_ponr => :canon), 102 => 16, 165 => 3)
       r = play(433, "RB Brann (Underveil Gym)")
       friends = [[:strike, :third_road].include?(h[:ch6_mirefen_strike]), h[:ch9_siege] != :vault, f != :stop_solis]
       lost = 4 + (h[:ch12_throne] == :plate ? 0 : 1) + (h[:ch1_tide_stone] == :turned_in ? 1 : 0) + (h[:ch8_reids_bridge] == :let_cross ? 1 : 0) + (h[:ch9_siege] == :gates ? 1 : 0) +
-             (f == :save_frostwick ? 1 : 0) + (h[:ch6_mirefen_strike] == :third_road ? 0 : 1)
+             (f == :stop_solis ? 0 : 1) + (h[:ch6_mirefen_strike] == :third_road ? 0 : 1)
       t = words(r)
       heard = [t.include?("got a chain through it"), t.include?("sat down on the rail line"), t.include?("put the stoves out")]
       if friends.none? && lost >= 7
@@ -368,6 +386,18 @@ begin
         keys.reject { |k| B::WEIGHTS[k].keys.sort == Prismfall::Narrative::CHOICES[k][:values].sort }.inspect)
   fresh
   check("nothing asked, nobody yet", B.lead.nil? && B.score.values.sum == 0)
+  # A tie goes to who you were when you walked in, not to what you did there (2026-12-27; v8's rebalance)
+  fresh({ :ch2_moths => :them, :ch9_siege => :vault, :ch11_broadcast => :all, :ch12_throne => :harlan })
+  check("level at the throne: you're who you already were", B.score[:people] == 4 && B.score[:sums] == 4 && B.lead == :sums, [B.score, B.lead].inspect)
+  fresh({ :ch2_moths => :them, :ch9_siege => :vault })
+  check("level before it: the latest thing you did", B.lead == :sums, B.lead.inspect)
+  fresh({ :ch1_tide_stone => :deal, :ch2_moths => :tamsin, :ch4_lumen_split => :hold_square })
+  a = [B.leaning, B.leaning(2)]
+  fresh({ :ch1_tide_stone => :turned_in, :ch2_moths => :them, :ch4_lumen_split => :rush_vault })
+  b = B.leaning
+  fresh
+  check("a friend can say which way you're leaning by Chapter 4, and says nothing if you aren't", a == [:land, nil] && b.nil? && B.leaning.nil?, [a, b].inspect)
+  check("the throne weighs what any other answer can, and no more", B::WEIGHTS[:ch12_throne].values.map { |b| b.values.sum }.uniq == [2] && B::WEIGHTS.values.flat_map { |v| v.values.map { |b| b.values.sum } }.max == 2)
   # every history, on a stand-in ledger (a save file a time would take minutes)
   held = {}
   Prismfall::Choices.singleton_class.send(:alias_method, :__wyb_get, :get)
@@ -377,7 +407,7 @@ begin
   free = keys - [:ch10_mila_split]
   B::WEIGHTS[free[0]].keys.product(*free[1..].map { |k| B::WEIGHTS[k].keys }).each do |vs|
     held = free.zip(vs).to_h
-    (held[:ch8_reids_bridge] == :cover ? [:reid_returns] : [:save_frostwick, :stop_solis]).each do |f|
+    (held[:ch8_reids_bridge] == :cover ? [:reid_returns, :stop_solis] : [:save_frostwick, :stop_solis]).each do |f|
       held[:ch10_mila_split] = f
       l = B.lead
       settled = false if !l
@@ -388,6 +418,63 @@ begin
   total = n.values.sum
   puts "      " + n.map { |k, v| "#{k} #{(100.0 * v / total).round}%" }.join(", ") + " of #{total} histories"
   check("each of the three is at least a quarter of all histories, and none is over 40%", settled && B::ALL.all? { |b| (0.25..0.40).cover?(n[b].to_f / total) }, n.inspect)
+
+  puts "== Chapter 20: the ending you earned"
+  EE = Prismfall::EarnedEnding
+  Prismfall::Eighteen.define_singleton_method(:battle) { true }
+  Prismfall::StageTableau.define_singleton_method(:show) { |*_a| true }
+  Prismfall::StageTableau.define_singleton_method(:hide) { |*_a| true }
+  $cards = []
+  $plates = []
+  [Object, Interpreter].each do |c|
+    c.send(:define_method, :pf_plates) { |what, *_a| $plates << what; true }
+    c.send(:define_method, :pfm_event) { |*_a| nil }
+  end
+  Object.const_set(:PrismfallStaging, Struct.new(:black).new(false)) if !defined?(PrismfallStaging)      # the Cutscenes' curtain
+  carer  = { :ch1_tide_stone => :turned_in, :ch2_moths => :them, :ch4_lumen_split => :hold_square, :ch6_mirefen_strike => :third_road, :ch8_reids_bridge => :turn_in, :ch9_siege => :gates,
+             :ch10_standoff => :mediate, :ch10_mila_split => :save_frostwick, :ch10_kyogre => :sea, :ch11_broadcast => :spare, :ch12_throne => :harlan }
+  count  = { :ch1_tide_stone => :turned_in, :ch2_moths => :proof, :ch4_lumen_split => :rush_vault, :ch6_mirefen_strike => :convoy, :ch8_reids_bridge => :turn_in, :ch9_siege => :vault,
+             :ch10_standoff => :hollis, :ch10_mila_split => :save_frostwick, :ch10_kyogre => :sleep, :ch11_broadcast => :all, :ch12_throne => :plate }
+  wilds  = { :ch1_tide_stone => :deal, :ch2_moths => :tamsin, :ch4_lumen_split => :rush_vault, :ch6_mirefen_strike => :strike, :ch8_reids_bridge => :turn_in, :ch9_siege => :juno,
+             :ch10_standoff => :astrid, :ch10_mila_split => :stop_solis, :ch10_kyogre => :stay, :ch11_broadcast => :mila, :ch12_throne => :zygarde }
+  finale = lambda do |held|
+    fresh(held.merge(:ch12_ruin_ponr => :canon, :ch20_seat => :refuse), 102 => 20, 169 => 0)
+    pfm_set(:rb_ch20_tag_done); pfm_set(:rb_ch20_orin_done)
+    $cards.clear; $plates.clear
+    play(491, "RB Crucible finale (Altar Stage)")
+  end
+  [[carer, :seven_hearths, "RB_ENDING_SEVEN_HEARTHS"], [count, :quiet_vigil, "RB_ENDING_QUIET_VIGIL"], [wilds, :open_sky, "RB_ENDING_OPEN_SKY"]].each do |held, kind, card|
+    r = finale.call(held)
+    check("#{B.lead}: #{kind}, and nobody asks", $cards == [:"PF_#{card}"] && r.asked.empty? && pfm?(:"rb_ending_#{kind}") && pfm_get(:rb_epilogue) == kind && $game_variables[169] == 1,
+          [$cards, r.asked, pfm_get(:rb_epilogue), $game_variables[169]].inspect)
+    check("  the Ledger knows it", Prismfall::Reboot.ending_for_card($cards[0]) == :"END_#{card.sub('ENDING_', '')}", $cards.inspect)
+  end
+  finale.call(wilds.merge(:ch10_mila_split => :save_frostwick))
+  few = $plates.dup.last(3)
+  many = T.outer_autonomy
+  finale.call(wilds.merge(:ch1_tide_stone => :turned_in, :ch10_standoff => :mediate))
+  check("the Open Sky: the Plates part seven ways if you stood with the outer towns, and go straight up if you didn't",
+        many >= 3 && few.include?(:seven) && T.outer_autonomy < 3 && $plates.include?(:up) && !$plates.include?(:seven), [many, few, T.outer_autonomy, $plates].inspect)
+  fresh(count.merge(:ch10_mila_split => :stop_solis, :ch12_throne => :plate, :ch12_ruin_ponr => :canon))
+  check("nobody turned out and you got past it: the empty ring", EE.empty_ring? && !T.ignition? && !EE.door_open?, T.turned_out.inspect)
+  fresh(carer.merge(:ch12_ruin_ponr => :canon))
+  shut = EE.door_open?
+  pfm_set(:sq_bone_carters_banner_done)
+  check("all three towns, an honest bridge and the White Banner: the Eighteenth Door", !shut && EE.door_open? && !EE.empty_ring?, [shut, EE.door_open?].inspect)
+  fresh(carer.merge(:ch12_ruin_ponr => :ruin)); pfm_set(:sq_bone_carters_banner_done)
+  check("on Ruin neither means anything", !EE.door_open? && !EE.empty_ring?)
+  fresh
+  check("a save that was never asked anything still ends", EE.kind == :open_sky)
+  latched = lambda { |held| fresh(held.merge(:ch12_ruin_ponr => :canon)); EE.empty_ring? }
+  check("  one town is enough to open the case", !latched.call(count) && latched.call(count.merge(:ch10_mila_split => :stop_solis)))
+  # the porch at Ferrow's Landing: he opens the case, unless nobody ever came for you
+  porch = lambda do |held|
+    fresh(held.merge(:ch12_ruin_ponr => :canon), 102 => 20, 169 => 1)
+    pfm_set(:rb_epilogue, EE.kind)
+    play(100, "RB Epilogue")
+  end
+  a = words(porch.call(carer)); b = words(porch.call(count.merge(:ch10_mila_split => :stop_solis)))
+  check("the pier says what the ending was", a.include?("Seven hearths, seven charters") && b.include?("a whole region on your watch"), [a[0, 80], b[0, 80]].inspect)
 
   puts "== the rules of the house"
   mine = [[130, "RB Tessa (Loomhouse)"], [130, "RB Moth (Loomhouse)"], [308, "RB Kyogre (IceVault)"], [308, "RB Anja (IceVault)"], [349, "RB Mila (Throne)"], [349, "RB Zygarde small (Throne)"],

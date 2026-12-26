@@ -136,8 +136,13 @@ module Prismfall
       return version
     end
 
+    # Whose fights are major. The list was Wardens, rivals, the Champion and the story before the reboot, so on Standard the
+    # Bag had no limit at all against Orin, Dr. Solis and Ilana, or The Eighteen (Gemini found it, REVIEW 70.5, PF-55). The
+    # reboot's own villains and the post-game's Quorum are in it now, and anybody whose Pokemon has a second bar counts
+    # whoever they are (Prismfall::Bosses' own register), so a new boss can't be forgotten here.
     MAJOR_BAG_CAP_PREFIXES = %w[
-      LEADER_ RIVAL_ CHAMPION_ MERIDIAN_ HOLLOW_ ARCHSEER_ ECHO_ GILDED_ FESTIVAL_
+      LEADER_ RIVAL_ CHAMPION_ DIRECTOR_ DOCTOR_ FIXER_ COMMANDER_ CAPTAIN_ RADICAL_ QUORUM_ ARCEUS_CHORUS REFLECTION TRIO_KEEPER
+      MERIDIAN_ HOLLOW_ ARCHSEER_ ECHO_ GILDED_ FESTIVAL_
     ].freeze
 
     def major_trainer_battle?(battle)
@@ -145,8 +150,18 @@ module Prismfall
       battle.opponent.any? do |tr|
         next false if !tr || !tr.respond_to?(:trainer_type)
         tid = tr.trainer_type.to_s
-        MAJOR_BAG_CAP_PREFIXES.any? { |p| tid.start_with?(p) }
+        MAJOR_BAG_CAP_PREFIXES.any? { |p| tid.start_with?(p) } || boss_rule?(tr)
       end
+    end
+
+    # A trainer with a boss of their own on Standard (006_Bosses_Start's register: type, name and version)
+    def boss_rule?(trainer)
+      return false if !defined?(Prismfall::Bosses) || !Prismfall::Bosses.respond_to?(:trainer_rules)
+      return (Prismfall::Bosses.trainer_rules || {}).values.any? do |r|
+        r[:trainer_type] && r[:name] && Prismfall::Bosses.rule_matches?(r, trainer)
+      end
+    rescue StandardError
+      return false
     end
 
     def opponent_bag_item_count(battle)

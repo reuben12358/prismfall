@@ -2747,31 +2747,50 @@ events:
           route: [through_on, down, turn_down]
           wait: true
       - {wait: 12}
-      - {script: 'pbSEPlay("Battle catch click", 80, 100) rescue nil'}
-      - {wait: 8}
-      - move:
-          who: RB Ball (epilogue porch)
-          route:
-          - {opacity: 255}
-          - jump: [0, 0]
-          wait: true
-      - {script: 'pbSEPlay("Battle ball drop", 60, 100) rescue nil'}
-      - {wait: 14}
-      - move:
-          who: RB Tessa (epilogue porch)
-          route: [turn_right, wait 10]
-          wait: true
-      - {wait: 8}
-      - move:
-          who: RB Net-mender
-          route: [turn_left]
-          wait: true
-      - {wait: 10}
-      - move:
-          who: RB Tessa (epilogue porch)
-          route: [turn_left]
-          wait: true
-      - {wait: 26}
+      - if: Prismfall::EarnedEnding.empty_ring?
+        then:
+        - {wait: 40}
+        - move:
+            who: RB Tessa (epilogue porch)
+            route: [turn_right, wait 10]
+            wait: true
+        - {wait: 20}
+        - move:
+            who: RB Net-mender
+            route: [turn_left, wait 20, turn_up]
+            wait: true
+        - {wait: 16}
+        - move:
+            who: RB Tessa (epilogue porch)
+            route: [turn_left]
+            wait: true
+        - {wait: 26}
+        else:
+        - {script: 'pbSEPlay("Battle catch click", 80, 100) rescue nil'}
+        - {wait: 8}
+        - move:
+            who: RB Ball (epilogue porch)
+            route:
+            - {opacity: 255}
+            - jump: [0, 0]
+            wait: true
+        - {script: 'pbSEPlay("Battle ball drop", 60, 100) rescue nil'}
+        - {wait: 14}
+        - move:
+            who: RB Tessa (epilogue porch)
+            route: [turn_right, wait 10]
+            wait: true
+        - {wait: 8}
+        - move:
+            who: RB Net-mender
+            route: [turn_left]
+            wait: true
+        - {wait: 10}
+        - move:
+            who: RB Tessa (epilogue porch)
+            route: [turn_left]
+            wait: true
+        - {wait: 26}
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
       - {script: '$game_player.moveto(34, 54); $game_player.direction = 2; $game_player.transparent = false'}

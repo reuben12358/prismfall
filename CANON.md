@@ -18,7 +18,7 @@ fixers, Dr. Solis. Eleven weighed choices, Vex's five offers, the Festival web, 
 | Scenes on the maps | `mapgen/layouts/story_reboot_ch1.py` to `ch20.py`, and the `story_zzz_*` layers over them |
 | Scripts they were built from | `story/50_REBOOT_SCRIPT_CH1.md` to `story/70_REBOOT_SCRIPT_RUIN_FINALE.md` |
 | Who you become, the tallies, the tipping point | `design/WHO_YOU_BECOME.md`; Core 085, 052, 079 |
-| Endings as built (a menu after the last fight) | `design/ENDINGS.md`; Core 059; `story_reboot_ch20.py` |
+| Endings as built (who you became picks one; no menu since 2026-12-27) | `design/ENDINGS.md`; Core 059, 085, 099; `story_reboot_ch20.py` |
 | The Ruin route as built | `design/RUIN_ROUTE.md`; Bosses 134, 137 |
 | The Festival | `design/FESTIVAL_WEB.md`; Core 082 to 084 |
 | The Eighteen | `design/THE_EIGHTEEN.md`; Bosses 122 |
@@ -33,9 +33,11 @@ fixers, Dr. Solis. Eleven weighed choices, Vex's five offers, the Festival web, 
 player gets today, and stays so until v8's routes are built over it: the Accord Oversight route and the Ilana and
 Antumbra route are in no map or plugin yet.
 
-Still open inside v8, and to be settled before the part they touch is built: Reuben's rulings on `PF-01`
-(`gemini_recommends/REVIEW.md` 62.6 and 64) and the nine points where v8 and the built game disagree
-(`REVIEW.md` 66.2, `PF-47`).
+**How it is built** (Reuben, 2026-12-27: "all the things have been answered to you, get to work"): one shared road, and
+each route owns three chapters (II: 5, 15, 20; III: 9, 14, 20; IV: 12, 16, 20). Route I to finished quality first, then
+Ruin, then II, then III. 4B has no post-game; 1D and 1E are variations inside Route I's ending. The reasoning is in
+`gemini_recommends/2026-12-27_v8-build-shape-and-order/PROPOSAL.md` and, where they differ, in Gemini's
+`ANSWERS_66_2.md` beside the proposal, which wins. What is built of it so far: `REVIEW.md` 71.
 
 ## 4. Superseded proposals (kept for their reasoning; do not build from them)
 

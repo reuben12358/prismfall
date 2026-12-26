@@ -36,7 +36,7 @@
 [portrait: MILA, angry]
 [name: Mila] Ignite a war?! You just woke a sea god under Lake Rime and wrote it down as FIELD DATA!
 [portrait: MILA, serious]
-[name: Mila] Not a chance, Doc! Crownhaven's spent ten years burying the truth—you're not shutting us up in mid-air!
+[name: Mila] Not a chance, Doc! Crownhaven's spent twelve years burying the truth—you're not shutting us up in mid-air!
 [portrait: SOLIS, serious]
 [name: Dr. Solis] Pity. I had hoped reason might prevail at altitude. Very well—let us collect a second dataset.
 

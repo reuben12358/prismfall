@@ -1,6 +1,6 @@
 # Every ending, and how to reach it (Claude, 2026-12-22)
 
-**This is what's built today.** What may replace it, if Reuben says yes: Gemini's v8 proposal (`CANON.md`, section 3).
+**This is what's built today.** v8 (`CANON.md`, section 3) is being built over it: since 2026-12-27 the three good endings aren't on a menu.
 
 The new story (S195). Checked against the built maps, not the scripts. Choice keys are in `Core 053`; early endings in
 `Core 057` (`WORLD_GAME_OVERS`), all kept in the Ledger.
@@ -9,12 +9,15 @@ The new story (S195). Checked against the built maps, not the scripts. Choice ke
 
 | Ending | How |
 |---|---|
-| **The Open Sky** | Refuse Orin's seat, beat him, beat the Eighteen, then *return the Jewel* |
-| **The Quiet Vigil** | The same, then *stand guard beside Harlan and Zygarde* |
-| **The Seven Hearths** | The same, then *the third way*. It's only offered if you did **three of these four**: gave the Tide Stone survey to the dockworkers (Ch1); backed Maren's strike (Ch6); stood with Astrid at the border (Ch10); saved Frostwick, or had Reid come back to do it, which needs you to have covered for him on the bridge (Ch8, Ch10) |
+| **The Open Sky** | Refuse Orin's seat, beat him, beat the Eighteen, and be somebody who left things to the people and the Pokémon who live there (`:land` leads, 27%) |
+| **The Quiet Vigil** | The same, and be somebody who did the sums (`:sums` leads, 34%) |
+| **The Seven Hearths** | The same, and be somebody who looked after people (`:people` leads, 36%) |
 | **The Hollow Jewel** | Ruin. Pass the tipping point (below), take the Plate in Ch12, and win everything after it. No post-game |
 
-The first three open the post-game.
+The first three open the post-game. Nobody picks one: `Prismfall::EarnedEnding` (Core 099) reads who you became (Core 085, `WHO_YOU_BECOME.md`).
+Two things change what you see inside whichever it is: if **nobody turned out for you** in Chapter 16 and you got through anyway (2.9%), the case on Tessa's porch
+stays shut; and if you stood with the outer towns **three times out of four** (the dockworkers' survey, Maren's strike, Astrid, Frostwick) the Plates part seven ways as
+they leave in the Open Sky. That used to be the hidden gate of the Seven Hearths.
 
 ### The tipping point (`Core 079`)
 
@@ -39,7 +42,7 @@ is always possible, whatever you've done.
 | Unshielded Voltage | Ch4, Lumen | dive down the service shaft alone |
 | The Fixer's Offer | Ch7, playing Reid | take Ilana's hand on the spot |
 | Broken Span | Ch8, the ore bridge | vault the truss |
-| Under the Shelf | Ch10, the ice vault | cut Solis's drill cables (only if you didn't cover for Reid) |
+| Under the Shelf | Ch10, the ice vault | cut Solis's drill cables |
 | The Early Compact | Ch12, the Veiled Throne | kneel to Orin |
 | Premature Crucible Ignition | end of Ch16 | 8 or more Plates lost. Five always go, so three of: Tide Stone turned in (Ch1), not the filter towers (Ch6), let Reid cross (Ch8), held the gates instead of the vault (Ch9), saved Frostwick (Ch10). Not on Ruin |
 | Warfront Collapse | Ch18, the dunes | push through without Astrid's ceasefire. The ceasefire needs you not to have backed Hollis (Ch10), and the Bone-Carters' White Banner quest done |

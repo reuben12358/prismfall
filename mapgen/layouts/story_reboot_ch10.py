@@ -9,7 +9,8 @@ Steps (V159 RB_CH10_STEP, Cap 63, Anja Gym 10):
     :ch10_standoff (:astrid / :mediate / :hollis)                                                  -> 1 (Rimeholt opens)
   1 Rimeholt Gym 10 (313, Anja): badge hook in 053_StoryReboot.rb                                   -> 2
   2 Whalebone Keep Ice Vault (308): StageTableau("pf_stage_ch10_kyogre"), Reid's unannounced
-    redemption return if :cover (auto :reid_returns) else :ch10_mila_split (:save_frostwick / :stop_solis /
+    redemption return if :cover (he has one sled-pack and asks you where to take it: Frostwick -> :reid_returns, the
+    crate -> :stop_solis; until 2026-12-27 he saved both and you were asked nothing) else :ch10_mila_split (:save_frostwick / :stop_solis /
     choice game over :GO_RB_ICE_FALL), Kyogre boss (:KYOGRE_ISENMAR)                                -> 3 (V102 = 11)
 
 Side content:
@@ -140,17 +141,6 @@ def rimeholt():
 
 # ---- 308: Whalebone Keep Ice Vault — Kyogre Awakens & Mila's Split Road (Scene 10.3) -------------------------------
 def ice_vault():
-    reid_return = [
-        S('pf_choose(:ch10_mila_split, :reid_returns)'),
-        SE('Anim/Thunderbolt'), {'wait': 16},
-        MV('RB Reid (IceVault)', [{'opacity': 255}, 'down', 'down']),
-        P('REID', 'happy', "Don't look like you've seen a ghost! Told you on that bridge I'd pay you back in full, \\PN!"),
-        P('MILA', 'shocked', "Reid?! Where on earth did you drop out of?!"),
-        P('REID', 'serious', "Tracked Solis's drill freight north from the Ironway—and rode ahead to bolt Gran's shutters myself!"),
-        P('REID', 'happy', "Frostwick's sled-pack is holding the Hoarwood pass right now, and I'm going straight back to them. Nobody touches that stove on my watch!"),
-        N('Reid', "Guess covering for me wasn't such a bad bet after all, huh? Tear Solis's rig apart and calm that sea god—GO!"),
-        MV('RB Reid (IceVault)', ['up', 'up', 'up', {'opacity': 0}]),
-    ]
     ice_fall_go = [
         SE('Earthquake'), {'wait': 16},
         P('MILA', 'panic', "\\PN—NO! Get back off the calved lip! Those anchor cables are holding the whole shelf together!"),
@@ -169,7 +159,32 @@ def ice_vault():
              P('MILA', 'serious', "Let her run—we beat back Kyogre's surge right now and ride straight down the Hoarwood!")],
             [S('pf_choose(:ch10_mila_split, :stop_solis)'),
              P('MILA', 'sad', "Gran... bolt the stove door and hang on in there! Please!"),
-             P('MILA', 'angry', "If Solis escapes with that Plate, the whole coast drowns. Let's smash his drill and calm Kyogre NOW!")],
+             P('MILA', 'angry', "If Solis escapes with that Plate, the whole coast drowns. Let's smash her drill and calm Kyogre NOW!")],
+            ice_fall_go], cancel=0),
+    ]
+    # You covered for him, so there's one more pair of hands. One pair: the town or the crate, and he asks you which.
+    off = MV('RB Reid (IceVault)', ['up', 'up', 'up', {'opacity': 0}])
+    reid_return = [
+        SE('Anim/Thunderbolt'), {'wait': 16},
+        MV('RB Reid (IceVault)', [{'opacity': 255}, 'down', 'down']),
+        P('REID', 'happy', "Don't look like you've seen a ghost! Told you on that bridge I'd pay you back in full, \\PN!"),
+        P('MILA', 'shocked', "Reid?! Where on earth did you drop out of?!"),
+        P('REID', 'serious', "Tracked Solis's freight up from the Ironway. Two sleds, and the first one's got your Plate crated already."),
+        P('REID', 'serious', "I've got one sled-pack. I can run that crate down, or I can reach Gran's before the storm does. Not both."),
+        P('MILA', 'sad', "Don't ask me that. I'll say Gran, and I'll say it every time. \\PN... you call it."),
+        CH(["Get to Frostwick, Reid.",
+            "Run that crate down, Reid.",
+            "Cut Dr. Solis's drill cables right on the ice lip"],
+           [[S('pf_choose(:ch10_mila_split, :reid_returns)'),
+             P('REID', 'happy', "Then Frostwick's got me. Nobody touches that stove on my watch!"),
+             P('SOLIS', 'happy', "Predictable sentiment. Enjoy the blizzard—the Icicle Plate transfers cleanly to Crownhaven."),
+             N('Reid', "Guess covering for me wasn't such a bad bet after all, huh? Tear Solis's rig apart and calm that sea god—GO!"),
+             off],
+            [S('pf_choose(:ch10_mila_split, :stop_solis)'),
+             P('REID', 'shocked', "...The crate. Okay."),
+             P('MILA', 'sad', "Gran... bolt the stove door and hang on in there! Please!"),
+             P('REID', 'sad', "I'll put it back in Anja's hands, Mila. Then I'm going straight down to your gran. I swear."),
+             off],
             ice_fall_go], cancel=0),
     ]
     kyogre_scene = [IF('$game_variables[159] == 2', [
@@ -184,7 +199,7 @@ def ice_vault():
         S('Prismfall::StageTableau.hide'),
         IF('pf_chose?(:ch8_reids_bridge, :cover)', reid_return, hard_choice),
         S('Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)'),
-        IF('pf_chose?(:ch10_mila_split, :save_frostwick)', [P('SOLIS', 'neutral', "Tidal pressure collapsing. No matter. The Plate is already crated, and this data set is priceless.")],
+        IF('Prismfall::Tallies.plate_lost?(:ICICLE)', [P('SOLIS', 'neutral', "Tidal pressure collapsing. No matter. The Plate is already crated, and this data set is priceless.")],
            [P('SOLIS', 'shocked', "Tidal pressure collapsing—aborting extraction rig! This data set is already priceless.")]),
         MV('RB Solis (IceVault)', ['up', 'up', {'opacity': 0}]),
         SE('Earth4'), {'wait': 14},

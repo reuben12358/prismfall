@@ -281,8 +281,7 @@ check("Tessa splits after the lie on the bridge, or after backing Crownhaven twi
       (ledger[:ch8_reids_bridge] = :turn_in; T.tessa_splits?) &&
       (ledger[:ch1_tide_stone] = :deal; !T.tessa_splits?))
 ledger[:ch6_mirefen_strike] = :strike; ledger[:ch10_standoff] = :astrid
-check("outer autonomy counts the deal, the strike, Astrid and Frostwick: the Seven Hearths open at 3",
-      T.outer_autonomy == 4 && T.seven_hearths?)
+check("outer autonomy counts the deal, the strike, Astrid and Frostwick", T.outer_autonomy == 4)
 check("Astrid's respect needs the standoff and the White Banner", T.astrid_respect?(true) && !T.astrid_respect?(false) &&
       (ledger[:ch10_standoff] = :hollis; !T.astrid_respect?(true)))
 T.singleton_class.send(:alias_method, :choice, :__pf_test_choice)
@@ -1901,13 +1900,14 @@ if defined?(Prismfall::PrismNav)
     check("PrismNav: with nothing decided all seven contacts answer", all.length == 7 && all.include?(:reid) && all.include?(:tessa), all.inspect)
     pf_choose(:ch8_reids_bridge, :let_cross); $game_variables[102] = 9
     a = ids.call
-    $game_variables[102] = 10; pf_choose(:ch10_mila_split, :reid_returns)
-    b = ids.call
-    Prismfall::Choices.clear(:ch10_mila_split); pf_choose(:ch10_mila_split, :stop_solis); $game_variables[102] = 13
+    pf_choose(:ch10_mila_split, :stop_solis); $game_variables[102] = 13                    # he crossed over: nobody rode in
     c = ids.call
     $game_variables[102] = 14
     d = ids.call
-    check("PrismNav: Reid is off the line from the ore bridge until he rides into Frostwick or Chapter 14",
+    Prismfall::Narrative.store[:choices].clear
+    pf_choose(:ch8_reids_bridge, :cover); pf_choose(:ch10_mila_split, :reid_returns); $game_variables[102] = 10
+    b = ids.call
+    check("PrismNav: Reid is off the line from the ore bridge until he rides into the ice vault or Chapter 14",
           !a.include?(:reid) && b.include?(:reid) && !c.include?(:reid) && d.include?(:reid), [a, b, c, d].inspect)
     Prismfall::Narrative.store[:choices].clear
     pf_choose(:ch8_reids_bridge, :cover); pf_choose(:ch10_standoff, :astrid); $game_variables[102] = 11

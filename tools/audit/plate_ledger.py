@@ -16,12 +16,12 @@ def histories():
     keys = list(SIDES)
     for vs in itertools.product(*SIDES.values()):
         h = dict(zip(keys, vs))
-        for f in (['reid'] if h['bridge'] == 'cover' else ['save', 'stop']): yield dict(h, frost=f)
+        for f in (['reid', 'stop'] if h['bridge'] == 'cover' else ['save', 'stop']): yield dict(h, frost=f)       # Reid has one sled-pack (2026-12-27)
 
 
 def lost(h):
     return (4 + (h['throne'] != 'plate') + (h['stone'] == 'turned_in') + (h['bridge'] == 'let_cross') + (h['siege'] == 'gates')
-            + (h['frost'] == 'save') + (h['mire'] != 'third'))
+            + (h['frost'] in ('save', 'reid')) + (h['mire'] != 'third'))
 
 
 def nobody_comes(h): return h['mire'] == 'convoy' and h['siege'] == 'vault' and h['frost'] == 'stop'

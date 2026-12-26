@@ -87,7 +87,7 @@ Real output of `tools/audit/festival_web.rb`, without the lines that list the wh
 ```
 answers: ch1=deal moths=them lumen=hold_square mirefen=third_road bridge=cover siege=gates standoff=mediate split=reid_returns kyogre=sea air=spare throne=harlan
 Vex: nothing; also: sq12_moth_nests_done, sq_bone_carters_banner_done; Roman took Orin's chair
-so: people 18, sums 0, land 3 -> people, and it should be Reid
+so: people 17, sums 0, land 3 -> people, and it should be Reid
 Last sixteen: TAMSIN [bond: moths_them]
     Tamsin: The rude one still comes to my window. You let it out of that cage, and it's never once said thank you.
     Tamsin: So I'm saying it. Thank you. Right. Sorry about this.
@@ -110,7 +110,7 @@ Final: REID (put out Brann) [bond: man_down]
 ```
 answers: ch1=turned_in moths=proof lumen=rush_vault mirefen=convoy bridge=turn_in siege=vault standoff=hollis split=stop_solis kyogre=sleep air=all throne=plate
 Vex: nothing; Roman kept his hands clean
-so: people 0, sums 20, land 0 -> sums, and it should be Harlan
+so: people 0, sums 19, land 0 -> sums, and it should be Harlan
 Last sixteen: LARCH [grudge: turn_in, from Reid]
     Prof. Larch: Reid wrote to tell me you turned your own friend in on the Ore-Bridge. I do wish I'd heard it from you, dear.
     Prof. Larch: I'm not angry. I'm going to be very thorough.
@@ -133,7 +133,7 @@ Final: HARLAN (put out Reid) [respect: for_plate]
 ```
 answers: ch1=turned_in moths=proof lumen=rush_vault mirefen=convoy bridge=cover siege=vault standoff=hollis split=reid_returns kyogre=sleep air=all throne=plate
 Vex: nothing; Roman took Orin's chair
-so: people 3, sums 17, land 0 -> sums, and it should be Harlan
+so: people 3, sums 16, land 0 -> sums, and it should be Harlan
 Last sixteen: SIGRUN [respect: held_line]
     Sigrun: You dug in beside me on that berm, with two armies coming, and you didn't look round once.
     Sigrun: I've flown with people for twenty years who'd have looked round. Now. Me.
@@ -156,7 +156,7 @@ Final: TESSA (put out Yrsa) [grudge: signed_twice]
 ```
 answers: ch1=deal moths=tamsin lumen=hold_square mirefen=strike bridge=let_cross siege=juno standoff=astrid split=save_frostwick kyogre=stay air=mila throne=zygarde
 Vex: nothing; also: sq_bone_carters_banner_done, nyx:won; Roman took Orin's chair
-so: people 5, sums 0, land 17 -> land, and it should be Astrid
+so: people 5, sums 0, land 16 -> land, and it should be Astrid
 Last sixteen: DARO [respect: strike]
     Daro: You shut a dock down! For strangers! I was so proud I set something on fire.
     Daro: It was mine. It was fine. Come on.
@@ -176,22 +176,22 @@ Final: ASTRID (put out Sahar) [bond: frostwick, from Mila]
 ```
 
 ## The numbers
-42,606 histories: every combination of the eleven decisions a save can really hold, with the rest (Vex, side quests, early fights) drawn at random with a
+51,030 histories (2026-12-27: more than the 42,606 before, because covering for Reid now asks you something in Chapter 10): every combination of the eleven decisions a save can really hold, with the rest (Vex, side quests, early fights) drawn at random with a
 fixed seed. Every answer counts as equally likely, which real players won't be.
 
 | | Asked for | Measured |
 |---|---|---|
-| The one your road points to is last | 45 to 65% | 51.0% (Reid 55%, Harlan 41%, Astrid 59% on their own roads) |
-| Anybody last, at most | 30% | Reid, 22.5% |
-| Harlan last | well under 20% | 14.4% (met at all: 26.9%, never before the semi-final) |
-| One answer changed, bracket changes | "a real share", for every decision | 83% (the moths) to 99.9% (Reid's bridge) |
-| ...and the final changes | | 19% (Vex in Verdance) to 62% (Reid's bridge) |
-| Most that any one answer settles the final | | lying for Reid: Reid in 43% |
+| The one your road points to is last | 45 to 65% | 51.9% (Reid 57%, Harlan 41%, Astrid 59% on their own roads) |
+| Anybody last, at most | 30% | Reid, 23.8% |
+| Harlan last | well under 20% | 15.2% (met at all: 27.9%, never before the semi-final) |
+| One answer changed, bracket changes | "a real share", for every decision | 84% (the moths) to 99.8% (Reid's bridge) |
+| ...and the final changes | | 19% (Vex in Verdance) to 65% (Reid's bridge) |
+| Most that any one answer settles the final | | sending Reid to Frostwick: Reid in 44% |
 | Four different people | always | always |
-| The four name four different things you did | | 99.4% |
+| The four name four different things you did | | 99.3% |
 | Everybody turns up | | rarest: Rook, 6.2%; all 29 have been the final at least once |
 
-Last, over all: Reid 22.5%, Astrid 18.2, Harlan 14.4, Roman 5.4, Ysolde 5.3, Tessa 3.9, Sigrun 3.9, Daro 3.2, Yrsa 2.8, Brann 2.5, Kael 2.4, Celestine 2.1, everybody else under 2.
+Last, over all: Reid 23.8%, Astrid 16.5, Harlan 15.2, Tessa 5.1, Roman 4.7, Ysolde 4.3, Sigrun 3.8, Daro 3.2, Yrsa 2.5, Kael 2.3, Brann 2.2, Nyx 2.1, Mila 2.1, Celestine 2.0, everybody else under 2.
 When a friend turns up, how often they're angry: Tessa 71%, Reid 69%, Mila 52%, Juno 23%. (Two of the three
 answers on the bridge hurt Reid, and two of the three hurt Tessa.)
 

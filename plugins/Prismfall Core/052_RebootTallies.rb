@@ -8,7 +8,8 @@
 #   ignition?        he holds 7 or more and nobody comes: the Premature Crucible Ignition Game Over
 #   roman_clean?     you never lied on Reid's Bridge and never let a Plate go (the Ch15 Clean Deal also needs the win)
 #   astrid_respect?  you didn't back Hollis at the Ch10 standoff, and the White Banner quest is done (the Ch18 ceasefire)
-#   outer_autonomy   choices for the outer towns; 3 or more opens The Seven Hearths ending
+#   outer_autonomy   choices for the outer towns; at 3 or more the Plates part seven ways in the ending (Core 099). It was the gate
+#                    of The Seven Hearths until 2026-12-27; who you became picks the ending now
 #   tessa_splits?    she leaves for the outer resistance at the Ch10 standoff
 # Until 2026-12-23 ignition? was plates_lost >= 8, and that was a trap for kind players: standing with the dockers, holding
 # Verdance's gates and riding for Frostwick lost three Plates, so helping everybody ended the game and handing Orin all
@@ -25,12 +26,12 @@ module Prismfall
     IGNITION_AT = 7
     # Lost by the end of Act IV whatever you do.
     PLATES_ALWAYS = [:ZAP, :INSECT, :EARTH, :IRON]
-    # Lost on a choice: plate => [key, value it is lost on].
+    # Lost on a choice: plate => [key, value (or values) it is lost on].
     PLATES_ON = {
       :SPLASH => [:ch1_tide_stone, :turned_in],
       :FIST   => [:ch8_reids_bridge, :let_cross],
       :MEADOW => [:ch9_siege, :gates],
-      :ICICLE => [:ch10_mila_split, :save_frostwick]
+      :ICICLE => [:ch10_mila_split, [:save_frostwick, :reid_returns]]     # Reid has one sled-pack: the town or the crate
     }
     # Lost unless: plate => [key, the one value that keeps it].
     PLATES_UNLESS = {
@@ -61,7 +62,7 @@ module Prismfall
       return true if PLATES_ALWAYS.include?(plate)
       return !chose?(*PLATES_UNLESS[plate]) if PLATES_UNLESS[plate]
       rule = PLATES_ON[plate]
-      return rule ? chose?(*rule) : false
+      return rule ? Array(rule[1]).include?(choice(rule[0])) : false
     end
 
     def self.plates_lost
@@ -108,10 +109,6 @@ module Prismfall
       n += 1 if chose?(:ch10_standoff, :astrid)
       n += 1 if chose?(:ch10_mila_split, :save_frostwick) || chose?(:ch10_mila_split, :reid_returns)
       return n
-    end
-
-    def self.seven_hearths?
-      return outer_autonomy >= 3
     end
 
     def self.tessa_splits?

@@ -42,7 +42,7 @@ if ARGV.include?("--measure")
 elsif ARGV.any? { |x| x.include?("=") }
   g = ARGV.grep(/=/).map { |x| x.split("=", 2) }.to_h
   h = H::MAIN.to_h { |k| [k, (g[SHORT.key(k)] || H::KEYS[k][:values][0]).to_sym] }
-  h[:ch10_mila_split] = (h[:ch8_reids_bridge] == :cover) ? :reid_returns : (h[:ch10_mila_split] == :reid_returns ? :save_frostwick : h[:ch10_mila_split])
+  h[:ch10_mila_split] = (h[:ch8_reids_bridge] == :cover) ? :reid_returns : :save_frostwick if h[:ch10_mila_split] != :stop_solis
   bad = h.reject { |k, v| H::KEYS[k][:values].include?(v) }
   abort "no such answer: #{bad.map { |k, v| "#{SHORT.key(k)}=#{v} (#{H::KEYS[k][:values].join(', ')})" }.join('; ')}" if !bad.empty?
   list = lambda { |k| (g[k] || "").split(",").map(&:to_sym) }

@@ -89,6 +89,8 @@ def run_enumeration(D, throne_w, tie_mode):
 
     for vals in itertools.product(*[list(W[k]) for k in keys]):
         c = dict(zip(keys, vals))
+        if not ER.possible(c):              # Reid only rides in if you covered for him (Claude, 2026-12-27)
+            continue
         total += 1
         sw = ER.story_weight(D, c)
         if sw > story_w_max:
@@ -199,13 +201,15 @@ def check_scriptbook():
 
 def main(argv):
     D = ER.load()
-    live = run_enumeration(D, throne_w=3, tie_mode='latest')
-    prop = run_enumeration(D, throne_w=2, tie_mode='pre_throne_then_latest')
+    # The rebalance is in the game since 2026-12-27 (085; PF-54 step 2). `was` is kept to show what it changed.
+    was = run_enumeration(D, throne_w=3, tie_mode='latest')
+    live_w = {n for by in D['weights']['ch12_throne'].values() for n in by.values()}
+    prop = live = run_enumeration(D, throne_w=max(live_w), tie_mode='pre_throne_then_latest')
     pc = lambda n, d: '%.1f%%' % (100.0 * n / d)
 
     print('endings_v7_audit: %d exact histories from live 085/052/079 (Ignition GO: %d = %s, surviving: %d)' % (
         live['total'], live['ignition'], pc(live['ignition'], live['total']), live['alive']))
-    for label, R in (('LIVE 085 (throne=3, latest tie)', live), ('PROPOSED v8 (throne=2, pre-throne tie)', prop)):
+    for label, R in (('BEFORE 2026-12-27 (throne=3, latest tie)', was), ('LIVE 085 (throne=%d, pre-throne tie)' % max(live_w), live)):
         a = R['alive']
         print('\n[%s]' % label)
         print('  Beliefs: people=%s, sums=%s, land=%s' % (
@@ -243,7 +247,7 @@ def main(argv):
         if prop['story_w_max'] + D['favour'] >= D['tip']:
             bad.append('079 tipping point reachable with <= 1 Vex offer!')
         if prop['picks_all'] / prop['alive'] > 0.10:
-            bad.append('Proposed throne still picks all 3 > 10% of histories')
+            bad.append('The throne picks all 3 in > 10% of histories')
         if bad:
             print('endings_v7_audit: FAIL: ' + '; '.join(bad))
             return 1

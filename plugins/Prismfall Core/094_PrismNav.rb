@@ -370,8 +370,8 @@ module Prismfall
     # alone, so Reid rang with tips about the Directorate after he had crossed to it, and all five friends were still
     # chatting on the Ruin Route after the throne. A contact is off the line while the built story has them gone:
     #   the five friends   on the Ruin Route (:ch12_ruin_ponr = :ruin): they are the ones hunting you
-    #   Reid               from the ore bridge (Ch8: he leaves on all three answers) until he rides into Frostwick
-    #                      (:ch10_mila_split = :reid_returns) or walks out on Ilana under Cragholm (Ch13)
+    #   Reid               from the ore bridge (Ch8: he leaves on all three answers) until he rides into the ice vault
+    #                      (you covered for him, and Mila's split road is behind you) or walks out on Ilana under Cragholm (Ch13)
     #   Tessa              from the Ch10 standoff, if she left with Astrid (Tallies.tessa_splits?), until Chapter 14
     FRIENDS = [:juno, :reid, :tessa, :mila, :roman].freeze
 
@@ -390,8 +390,8 @@ module Prismfall
       return false if Prismfall::Tallies.ruin?
       case id
       when :reid
-        return false if !story_choice(:ch8_reids_bridge).nil? && story_choice(:ch10_mila_split) != :reid_returns &&
-                        story_chapter < 14
+        rode_in = story_choice(:ch8_reids_bridge) == :cover && !story_choice(:ch10_mila_split).nil?
+        return false if !story_choice(:ch8_reids_bridge).nil? && !rode_in && story_chapter < 14
       when :tessa
         return false if !story_choice(:ch10_standoff).nil? && Prismfall::Tallies.tessa_splits? && story_chapter < 14
       end

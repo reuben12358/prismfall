@@ -2060,7 +2060,7 @@ events:
           - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:DIRECTOR_ORIN, "Orin", 1)
             then:
             - {script: 'pfm_set(:rb_ch20_orin_done)'}
-            - '\pf[ORIN,sad]Director Orin: ...Even ten years of my finest work falls short of what you built on the road.'
+            - '\pf[ORIN,sad]Director Orin: ...Even twelve years of my finest work falls short of what you built on the road.'
             - '\pf[ORIN,neutral]Director Orin: You didn''t just win eighteen badges, \PN. You reminded Velmora it can walk without a leash.'
             - move:
                 who: RB Orin (Crucible)
@@ -2111,152 +2111,90 @@ events:
             - {script: 'pf_plates(:alone)'}
             - {se: Cries/ARCEUS}
             - {wait: 20}
-            - if: Prismfall::Tallies.seven_hearths?
+            - if: Prismfall::EarnedEnding.kind == :open_sky
               then:
-              - choices: [The Open Sky — return the Jewel freely to Arceus, The Quiet Vigil — stand guard beside Harlan & Zygarde, The Seven Hearths — divide the
-                    grace across seven hearths]
-                branches:
-                - - tone: [20, 16, 0, 0, 40]
-                  - {script: 'pf_plates(:up)'}
-                  - tone: [60, 55, 40, 0, 30]
-                  - {wait: 30}
-                  - tone: [-255, -255, -255, 0, 18]
-                  - {wait: 18}
-                  - {script: 'pfm_set(:rb_ending_open_sky)'}
-                  - {script: 'pfm_card(:PF_RB_ENDING_OPEN_SKY, "OPEN SKY")'}
-                  - {script: 'pf_plates(:off)'}
-                  - {script: 'pfm_set(:rb_finale_clear)'}
-                  - var: [RB_CH20_STEP, 1]
-                  - {script: 'pfm_set(:rb_epilogue, :open_sky)'}
-                  - transfer: {map: 100, x: 34, y: 54, dir: down}
-                - - {script: 'pf_plates(:back)'}
-                  - {script: '[["RB Harlan (Crucible)", 11, 17], ["RB Zygarde (Crucible)", 13, 17]].each { |n, x, y| e = pfm_event(n); e.moveto(x, y) if e }'}
-                  - move:
-                      who: RB Harlan (Crucible)
-                      route:
-                      - through_on
-                      - {opacity: 255}
-                      - {speed: 3}
-                      - up 5
-                      - turn_up
-                      wait: false
-                  - move:
-                      who: RB Zygarde (Crucible)
-                      route:
-                      - through_on
-                      - {opacity: 255}
-                      - {speed: 3}
-                      - up 5
-                      - turn_up
-                      wait: true
-                  - {waitmove: true}
-                  - {wait: 10}
-                  - move:
-                      who: RB Harlan (Crucible)
-                      route: [turn_right]
-                      wait: true
-                  - move:
-                      who: player
-                      route: [turn_left]
-                      wait: true
-                  - '\pf[HARLAN,happy]Champion Harlan: Heavy coat to share, Champion. Glad I don''t have to watch the horizon alone anymore.'
-                  - move:
-                      who: RB Harlan (Crucible)
-                      route: [turn_up]
-                      wait: false
-                  - move:
-                      who: player
-                      route: [turn_up]
-                      wait: true
-                  - {wait: 24}
-                  - tone: [-255, -255, -255, 0, 18]
-                  - {wait: 18}
-                  - {script: 'pfm_set(:rb_ending_quiet_vigil)'}
-                  - {script: 'pfm_card(:PF_RB_ENDING_QUIET_VIGIL, "QUIET VIGIL")'}
-                  - {script: 'pf_plates(:off)'}
-                  - {script: 'pfm_set(:rb_finale_clear)'}
-                  - var: [RB_CH20_STEP, 1]
-                  - {script: 'pfm_set(:rb_epilogue, :quiet_vigil)'}
-                  - transfer: {map: 100, x: 34, y: 54, dir: down}
-                - - {script: 'pf_plates(:seven)'}
-                  - tone: [40, 20, 0, 0, 30]
-                  - {wait: 30}
-                  - tone: [-255, -255, -255, 0, 18]
-                  - {wait: 18}
-                  - {script: 'pfm_set(:rb_ending_seven_hearths)'}
-                  - {script: 'pfm_card(:PF_RB_ENDING_SEVEN_HEARTHS, "SEVEN HEARTHS")'}
-                  - {script: 'pf_plates(:off)'}
-                  - {script: 'pfm_set(:rb_finale_clear)'}
-                  - var: [RB_CH20_STEP, 1]
-                  - {script: 'pfm_set(:rb_epilogue, :seven_hearths)'}
-                  - transfer: {map: 100, x: 34, y: 54, dir: down}
-                cancel: 0
+              - tone: [20, 16, 0, 0, 40]
+              - if: Prismfall::EarnedEnding.many_hands?
+                then:
+                - {script: 'pf_plates(:seven)'}
+                else:
+                - {script: 'pf_plates(:up)'}
+              - tone: [60, 55, 40, 0, 30]
+              - {wait: 30}
+              - tone: [-255, -255, -255, 0, 18]
+              - {wait: 18}
+              - {script: 'pfm_set(:rb_ending_open_sky)'}
+              - {script: 'pfm_card(:PF_RB_ENDING_OPEN_SKY, "OPEN SKY")'}
+              - {script: 'pf_plates(:off)'}
+              - {script: 'pfm_set(:rb_finale_clear)'}
+              - var: [RB_CH20_STEP, 1]
+              - {script: 'pfm_set(:rb_epilogue, :open_sky)'}
+              - transfer: {map: 100, x: 34, y: 54, dir: down}
               else:
-              - choices: [The Open Sky — return the Jewel freely to Arceus, The Quiet Vigil — stand guard beside Harlan & Zygarde]
-                branches:
-                - - tone: [20, 16, 0, 0, 40]
-                  - {script: 'pf_plates(:up)'}
-                  - tone: [60, 55, 40, 0, 30]
-                  - {wait: 30}
-                  - tone: [-255, -255, -255, 0, 18]
-                  - {wait: 18}
-                  - {script: 'pfm_set(:rb_ending_open_sky)'}
-                  - {script: 'pfm_card(:PF_RB_ENDING_OPEN_SKY, "OPEN SKY")'}
-                  - {script: 'pf_plates(:off)'}
-                  - {script: 'pfm_set(:rb_finale_clear)'}
-                  - var: [RB_CH20_STEP, 1]
-                  - {script: 'pfm_set(:rb_epilogue, :open_sky)'}
-                  - transfer: {map: 100, x: 34, y: 54, dir: down}
-                - - {script: 'pf_plates(:back)'}
-                  - {script: '[["RB Harlan (Crucible)", 11, 17], ["RB Zygarde (Crucible)", 13, 17]].each { |n, x, y| e = pfm_event(n); e.moveto(x, y) if e }'}
-                  - move:
-                      who: RB Harlan (Crucible)
-                      route:
-                      - through_on
-                      - {opacity: 255}
-                      - {speed: 3}
-                      - up 5
-                      - turn_up
-                      wait: false
-                  - move:
-                      who: RB Zygarde (Crucible)
-                      route:
-                      - through_on
-                      - {opacity: 255}
-                      - {speed: 3}
-                      - up 5
-                      - turn_up
-                      wait: true
-                  - {waitmove: true}
-                  - {wait: 10}
-                  - move:
-                      who: RB Harlan (Crucible)
-                      route: [turn_right]
-                      wait: true
-                  - move:
-                      who: player
-                      route: [turn_left]
-                      wait: true
-                  - '\pf[HARLAN,happy]Champion Harlan: Heavy coat to share, Champion. Glad I don''t have to watch the horizon alone anymore.'
-                  - move:
-                      who: RB Harlan (Crucible)
-                      route: [turn_up]
-                      wait: false
-                  - move:
-                      who: player
-                      route: [turn_up]
-                      wait: true
-                  - {wait: 24}
-                  - tone: [-255, -255, -255, 0, 18]
-                  - {wait: 18}
-                  - {script: 'pfm_set(:rb_ending_quiet_vigil)'}
-                  - {script: 'pfm_card(:PF_RB_ENDING_QUIET_VIGIL, "QUIET VIGIL")'}
-                  - {script: 'pf_plates(:off)'}
-                  - {script: 'pfm_set(:rb_finale_clear)'}
-                  - var: [RB_CH20_STEP, 1]
-                  - {script: 'pfm_set(:rb_epilogue, :quiet_vigil)'}
-                  - transfer: {map: 100, x: 34, y: 54, dir: down}
-                cancel: 0
+              - if: Prismfall::EarnedEnding.kind == :quiet_vigil
+                then:
+                - {script: 'pf_plates(:back)'}
+                - {script: '[["RB Harlan (Crucible)", 11, 17], ["RB Zygarde (Crucible)", 13, 17]].each { |n, x, y| e = pfm_event(n); e.moveto(x, y) if e }'}
+                - move:
+                    who: RB Harlan (Crucible)
+                    route:
+                    - through_on
+                    - {opacity: 255}
+                    - {speed: 3}
+                    - up 5
+                    - turn_up
+                    wait: false
+                - move:
+                    who: RB Zygarde (Crucible)
+                    route:
+                    - through_on
+                    - {opacity: 255}
+                    - {speed: 3}
+                    - up 5
+                    - turn_up
+                    wait: true
+                - {waitmove: true}
+                - {wait: 10}
+                - move:
+                    who: RB Harlan (Crucible)
+                    route: [turn_right]
+                    wait: true
+                - move:
+                    who: player
+                    route: [turn_left]
+                    wait: true
+                - '\pf[HARLAN,happy]Champion Harlan: Heavy coat to share, Champion. Glad I don''t have to watch the horizon alone anymore.'
+                - move:
+                    who: RB Harlan (Crucible)
+                    route: [turn_up]
+                    wait: false
+                - move:
+                    who: player
+                    route: [turn_up]
+                    wait: true
+                - {wait: 24}
+                - tone: [-255, -255, -255, 0, 18]
+                - {wait: 18}
+                - {script: 'pfm_set(:rb_ending_quiet_vigil)'}
+                - {script: 'pfm_card(:PF_RB_ENDING_QUIET_VIGIL, "QUIET VIGIL")'}
+                - {script: 'pf_plates(:off)'}
+                - {script: 'pfm_set(:rb_finale_clear)'}
+                - var: [RB_CH20_STEP, 1]
+                - {script: 'pfm_set(:rb_epilogue, :quiet_vigil)'}
+                - transfer: {map: 100, x: 34, y: 54, dir: down}
+                else:
+                - {script: 'pf_plates(:seven)'}
+                - tone: [40, 20, 0, 0, 30]
+                - {wait: 30}
+                - tone: [-255, -255, -255, 0, 18]
+                - {wait: 18}
+                - {script: 'pfm_set(:rb_ending_seven_hearths)'}
+                - {script: 'pfm_card(:PF_RB_ENDING_SEVEN_HEARTHS, "SEVEN HEARTHS")'}
+                - {script: 'pf_plates(:off)'}
+                - {script: 'pfm_set(:rb_finale_clear)'}
+                - var: [RB_CH20_STEP, 1]
+                - {script: 'pfm_set(:rb_epilogue, :seven_hearths)'}
+                - transfer: {map: 100, x: 34, y: 54, dir: down}
             else:
             - {script: 'pf_plates(:off)'}
     trigger: autorun

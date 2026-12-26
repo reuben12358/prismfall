@@ -47,7 +47,7 @@ module Prismfall
 
       # Chapter 20. When Roman's deal was clean, Magnus cuts Cogsworth's bypass under the stage and the scene sets
       # :magnus_crucible_weakened (story/69: "weakens Director Orin's boss aura"). Nothing read it until 2026-12-26:
-      # Dr. Solis shouted that his ceiling had halved, and the fight was the same. Orin's ace then has one bar, not two.
+      # Dr. Solis shouted that her ceiling had halved, and the fight was the same. Orin's ace then has one bar, not two.
       # Not on the Ruin Route (version 2): Magnus isn't under that stage.
       def self.orin_weakened?(trainer)
         return false if !trainer || trainer.trainer_type != :DIRECTOR_ORIN

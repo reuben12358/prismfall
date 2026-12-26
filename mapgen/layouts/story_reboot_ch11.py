@@ -70,7 +70,7 @@ def windcutter():
         P('SOLIS', 'neutral', "Hand over the folio peacefully, and my escort will guide your clipper safely into Zenith airspace."),
         SE('Anim/Wind1'), SHAKE(3, 5, 24), MV(MILA_D, ['right', 'turn_right']),
         P('MILA', 'angry', "Ignite a war?! You just woke a sea god under Lake Rime and wrote it down as FIELD DATA!"),
-        P('MILA', 'serious', "Not a chance, Doc! Crownhaven's spent ten years burying the truth—you're not shutting us up in mid-air!"),
+        P('MILA', 'serious', "Not a chance, Doc! Crownhaven's spent twelve years burying the truth—you're not shutting us up in mid-air!"),
         P('SOLIS', 'serious', "Pity. I had hoped reason might prevail at altitude. Very well—let us collect a second dataset."),
         IF('setBattleRule("field", :MOUNTAIN); TrainerBattle.start(:DOCTOR_SOLIS, "Dr. Solis", 1)', [
             P('SOLIS', 'shocked', "...Fascinating. Your team's oxygen-thin adaptation exceeds every projection in my ledger."),

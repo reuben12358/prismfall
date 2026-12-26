@@ -4,11 +4,13 @@
 The endings proposals (design/WHO_YOU_BECOME.md, gemini_recommends/2026-12-26_v7-multi-ending-and-ruin-architecture)
 hang endings on three live modules. This reads their tables straight out of the Ruby, so the numbers can't drift from the game:
 
-    plugins/Prismfall Core/085_WhoYouBecome.rb    Beliefs::WEIGHTS, lead (ties: the throne, then the latest thing you did)
+    plugins/Prismfall Core/085_WhoYouBecome.rb    Beliefs::WEIGHTS, lead (ties: who you were before the throne, then the latest thing you did)
     plugins/Prismfall Core/052_RebootTallies.rb   plates_lost, turned_out, ignition?
     plugins/Prismfall Core/079_TippingPoint.rb    TIP, FAVOUR, STORY, the five offers
 
-and enumerates all of it (78,732 histories of the eleven story choices; Vex's offers are counted, not enumerated).
+and enumerates every history a save can hold (52,488 of the eleven story choices; Vex's offers are counted, not enumerated).
+Until 2026-12-27 it also counted 26,244 nobody can play: Reid only rides into the ice vault if you covered for him, and then
+it's him you send to Frostwick (`possible`).
 
     python3 -I tools/audit/endings_reach.py            the report
     python3 -I tools/audit/endings_reach.py --check    exit 1 if a table can't be read or an ending can't be reached
@@ -78,18 +80,33 @@ def load():
     }
 
 
+def possible(c):
+    """A save can hold it: Reid rides in if and only if you covered for him (story_reboot_ch10.py, 052)"""
+    split = c['ch10_mila_split']
+    return split == 'stop_solis' or (split == 'reid_returns') == (c['ch8_reids_bridge'] == 'cover')
+
+
+def score(D, c, keys):
+    s = {b: 0 for b in BELIEFS}
+    for k in keys:
+        for b, n in D['weights'][k][c[k]].items():
+            s[b] += n
+    return s
+
+
 def lead(D, c):
     W = D['weights']
     keys = list(W)
-    s = {b: 0 for b in BELIEFS}
-    for k in keys:
-        for b, n in W[k][c[k]].items():
-            s[b] += n
+    s = score(D, c, keys)
     top = max(s.values())
     level = [b for b in BELIEFS if s[b] == top]
     if len(level) == 1:
         return level[0], s
-    for k in reversed(keys):
+    was = score(D, c, keys[:-1])                    # who you were when you walked in
+    level = [b for b in level if was[b] == max(was[x] for x in level)]
+    if len(level) == 1:
+        return level[0], s
+    for k in reversed(keys[:-1]):
         said = {b: n for b, n in W[k][c[k]].items() if b in level}
         if len(said) == 1:
             return max(said, key=said.get), s
@@ -98,7 +115,7 @@ def lead(D, c):
 
 def plates_lost(D, c):
     n = len(D['always'])
-    n += sum(1 for _p, (k, v) in D['on'].items() if c.get(k) == v)
+    n += sum(1 for _p, (k, v) in D['on'].items() if c.get(k) in (v if isinstance(v, list) else [v]))
     n += sum(1 for _p, (k, v) in D['unless'].items() if c.get(k) != v)
     return n
 
@@ -126,6 +143,8 @@ def main(argv):
     same_as_throne = throne_flips = throne_picks_all = 0
     for vals in itertools.product(*[list(W[k]) for k in keys]):
         c = dict(zip(keys, vals))
+        if not possible(c):
+            continue
         total += 1
         weights[story_weight(D, c)] += 1
         out = turned_out(D, c)

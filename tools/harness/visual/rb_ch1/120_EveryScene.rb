@@ -115,8 +115,10 @@ class << DemoRun
     [:round3,   19, 3, 491, "RB Festival ring 1"],
     [:round4,   19, 4, 491, "RB Festival ring 1"],
     [:crucible, 20, 0, 491, nil, { :stand => [12, 18] }],
-    [:vigil,    20, 0, 491, nil, { :stand => [12, 18], :pick => "Quiet Vigil", :flags => [:rb_ch20_tag_done, :rb_ch20_orin_done], :set => { :ch20_seat => :refuse } }],
-    [:hearths,  20, 0, 491, nil, { :stand => [12, 18], :pick => "Seven Hearths", :flags => [:rb_ch20_tag_done, :rb_ch20_orin_done], :set => { :ch20_seat => :refuse } }]
+    # nobody picks an ending any more (Core 099): who you became does
+    [:opensky,  20, 0, 491, nil, { :stand => [12, 18], :flags => [:rb_ch20_tag_done, :rb_ch20_orin_done], :set => { :ch20_seat => :refuse, :ch2_moths => :tamsin, :ch9_siege => :juno, :ch10_kyogre => :stay, :ch11_broadcast => :mila, :ch12_throne => :zygarde } }],
+    [:vigil,    20, 0, 491, nil, { :stand => [12, 18], :flags => [:rb_ch20_tag_done, :rb_ch20_orin_done], :set => { :ch20_seat => :refuse, :ch2_moths => :proof, :ch9_siege => :vault, :ch10_kyogre => :sleep, :ch11_broadcast => :all, :ch12_throne => :plate } }],
+    [:hearths,  20, 0, 491, nil, { :stand => [12, 18], :flags => [:rb_ch20_tag_done, :rb_ch20_orin_done], :set => { :ch20_seat => :refuse, :ch2_moths => :them, :ch9_siege => :gates, :ch10_kyogre => :sea, :ch11_broadcast => :spare, :ch12_throne => :harlan } }]
   ].freeze
   SCENES_RUIN = [
     [:patrol,   13, 0, 773, nil, { :stand => [18, 91], :pace => 200 }],

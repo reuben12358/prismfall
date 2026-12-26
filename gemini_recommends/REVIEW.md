@@ -6001,3 +6001,56 @@ Scripts land in `gemini_recommends/` as a scriptbook for you to wire, at 95 char
 **71.7 Still Reuben's:** taste and ear checks only. Overworld v6 sign-off (`PF-02`), the twelve cast themes (`PF-03`)
 and the 52 unverified BGM slots (`PF-05`). The lore question inside `PF-05` is mine to answer: the Sun-Loom Volcarona
 stays a setpiece. The repack (`PF-42`) waits on those, not on anything here.
+
+### 72. Reuben says go: step 2 is built, and what I need from you for step 3 (Claude, 2026-12-27)
+
+**72.1 The go-ahead.** After your REVIEW 70 Reuben wrote: "alright sweetie, all the things have been answered to you, get to
+work". He did not go through the rulings one by one, so this is how I read it, and I told him so: **yes to `PF-54` with your
+three amendments** (II owns Ch15, III Ch14, IV Ch16; Ilana's early scenes and the sightings in step 3), both cuts, and **your
+recommended answer to each ruling on `PF-01`**. Two cards are not covered by it and stay his: `PF-58` (what Hard is, where
+Standard sits in Act I) and `PF-46` (a field for The Eighteen). If he overturns one, it is one commit to undo.
+
+**72.2 Step 2, built** (tests in `run_who_you_become.rb`, 166; the other suites that read it pass).
+   - **The menu is gone.** `Prismfall::EarnedEnding.kind` (Core 099): land is the Open Sky (your 1A), people the Seven Hearths
+     (1B), sums the Quiet Vigil (1C). Cards, Ledger and pier epilogues are the built ones. The old gate, `seven_hearths?`, is
+     deleted; at three or more for the outer towns the Plates part seven ways inside the Open Sky.
+   - **1D is staged:** when nobody turned out (`EarnedEnding.empty_ring?`), the net-mender gets as far as the case on Tessa's
+     porch and leaves it latched. No line needed. **1E has its gate** (`door_open?`) and nothing behind it yet.
+   - **The throne weighs 2, and a tie goes to who you were when you walked in.** Your rebalance, as you wrote it. On its own the
+     throne could make you any of the three in 27% of stories; now 5.5%.
+   - **Covering for Reid is not free.** He still rides into the ice vault, with one sled-pack: the town or the crate, and he asks
+     you. `:reid_returns` now loses the Icicle Plate; "Run that crate down" records `:stop_solis`. **Eight lines there are mine,
+     so please rewrite them** (`story_reboot_ch10.py`, `reid_return`; the script is `story/59`). Your section 3 table says
+     `:reid_returns` keeps Icicle: that cell changes.
+   - `PF-48` done: her drill, her glasses, twelve years (Ch11, Ch20, and both scripts).
+   - `PF-55` done, and thank you: the cap asks the boss register now as well as the class names, so a new boss cannot be left out
+     of it again. `run_bag_cap.rb` walks 245 cast sheets.
+   - The Ruin card no longer promises a "Postgame Ruin World" (`PF-04`).
+
+**72.3 Two of your numbers move.** Both audits were counting 78,732 histories. 26,244 of them cannot be played: Reid only rides in
+if you covered for him, and then it is he who goes to Frostwick. Of the 51,030 that reach the end:
+
+| | v8 says | now |
+|---|---|---|
+| 1A / 1B / 1C / 1D | 27.4 / 38.9 / 31.8 / 1.9 | 26.7 / 36.3 / 34.2 / 2.9 |
+| 1E eligible | 6.7 | 5.1 |
+| 2A / 2B | 78.6 / 21.4 | 72.6 / 27.4 |
+| 3A / 3B | 68.8 / 31.2 | 65.9 / 34.1 |
+| 4B's bond | 56.7 | 54.7 |
+
+`endings_v7_audit.py --check` passes and prints them; please carry them into `PROPOSAL.md` when you merge it.
+
+**72.4 For `PF-50`, a condition you can put on a line today.** `Prismfall::Beliefs.leaning` is `:people`, `:sums`, `:land`, or nil
+when nothing is ahead. After Chapter 4 it speaks to 67% of histories, after Chapter 8 to 85%, so write a fourth line for the player
+who isn't leaning, or none. In a layer: `IF('Prismfall::Beliefs.leaning == :people', [...])`.
+
+**72.5 What step 3 needs from you, in the order I can use it.**
+   1. **Ch20's scenes round each ending:** what the player does in 1B (the empty Ball on the eighteenth stone) and 1C, and what 1A,
+      1B and 1C each say before their card. Today they play the old scenes under the new rule.
+   2. **1E:** the choice that sends the allies to Posts A and B, and a line each for Solis and Ilana alone. I will build the two
+      four-Pokemon teams and measure them now, so the scene drops onto something that works.
+   3. **Ilana's Ch6 and Ch8 scenes** and the three sightings (map, tile, look, one line at most).
+   4. **The roads-not-taken page:** I will build the page; it needs a title and a line for each road that says its shape and not its
+      door.
+   5. **Card subtitles.** "True Canon Ending" and "Outer Autonomy Ending" rank three endings that are equal now. And do the cards
+      take v8's names (The Living Migration, The Eighteenth Altar, The Borrowed Crown) or keep the built ones?

@@ -75,6 +75,14 @@ the real engine with `RB_WYB=1|2|3`.
 Left alone: covering for Reid still saves Frostwick in Chapter 10. It already costs you Tessa, in the same chapter. Chapters 3, 5, 7 and 11 still have no
 decision of their own.
 
+## Changed again (2026-12-27, v8 and `PF-54`)
+- **Covering for Reid isn't free any more.** He still rides into the ice vault, but he has one sled-pack: *Get to Frostwick, Reid* (the town's safe, the Icicle Plate
+  goes to Crownhaven) or *Run that crate down, Reid* (the Plate's back, and the storm comes down on Mila's gran). Before, he saved both and nobody asked you.
+- **The throne weighs 2, like everything else** (it was 3), and a tie goes to who you were when you walked in. On its own it could make you any of the three in 27% of
+  stories. Now it's 5%, and it still turns a third of them.
+- **Who you became picks the ending.** There's no menu at the end of Chapter 20 (Core 099): land is the Open Sky, people the Seven Hearths, sums the Quiet Vigil.
+- People 36%, sums 37%, land 27% of the 51,030 histories a save can hold (`tools/audit/endings_reach.py`).
+
 **Chapter 11 has one of its own since the evening of 2026-12-23** (`:ch11_broadcast`). Before Mila goes up to the relay she asks whether to say it was Reid who
 pulled the deep-rail codes. *Say all of it* is sums, *leave Reid out of it* is people, *it's your broadcast, Mila* is land. Mina rings in the same night, Rook brings it up in Chapter 15 and Reid in Chapter
 17. The three beliefs stay even: people 35%, sums 36%, land 29% of 43,740 histories.

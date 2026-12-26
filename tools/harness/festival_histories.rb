@@ -32,13 +32,16 @@ module Histories
       Object.send(:alias_method, :pfm?, :__hist_pfm?) if Object.method_defined?(:__hist_pfm?) || Object.private_method_defined?(:__hist_pfm?)
     end
 
+    # Ch10's split road: Reid only rides in if you covered for him, and then he takes the town or the crate for you (2026-12-27)
+    def split_ok?(h); return h[:ch10_mila_split] == :stop_solis || (h[:ch10_mila_split] == :reid_returns) == (h[:ch8_reids_bridge] == :cover); end
+
     # The answers a save can hold together: Reid only comes back if you covered for him, and nobody gets past Chapter 16
     # when Orin lights it and nobody comes.
     def all
       keep = held
       ret = MAIN.map { |k| KEYS[k][:values] }.then { |v| v[0].product(*v[1..]) }.map { |vs| MAIN.zip(vs).to_h }.select do |h|
         self.held = h
-        (h[:ch10_mila_split] == :reid_returns) == (h[:ch8_reids_bridge] == :cover) && !T.ignition?
+        split_ok?(h) && !T.ignition?
       end
       self.held = keep
       return ret
@@ -69,10 +72,11 @@ module Histories
       ret = []
       MAIN.each do |k|
         (KEYS[k][:values] - [h[k]]).each do |v|
-          next if k == :ch10_mila_split && [v, h[k]].include?(:reid_returns)      # that's the bridge's
           g = h.merge(k => v)
-          g[:ch10_mila_split] = :reid_returns if k == :ch8_reids_bridge && v == :cover
-          g[:ch10_mila_split] = :save_frostwick if k == :ch8_reids_bridge && h[k] == :cover
+          next if k == :ch10_mila_split && !split_ok?(g)                          # who's there to ask is the bridge's
+          if k == :ch8_reids_bridge && h[:ch10_mila_split] != :stop_solis         # the town, whoever got there
+            g[:ch10_mila_split] = (v == :cover) ? :reid_returns : :save_frostwick
+          end
           ret << [k, g, a]
         end
       end

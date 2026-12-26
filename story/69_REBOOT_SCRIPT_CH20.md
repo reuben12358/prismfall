@@ -72,7 +72,7 @@ BATTLE (Climax 2v2 Tag): Partner `Prismfall::Reboot.finale_partner` vs. [:DOCTOR
 BATTLE: [:DIRECTOR_ORIN, "Orin", 1] — Field: :PRISM_ARENA · 6 mons at Lv 100 (boss aura reduced if `:magnus_crucible_weakened`; canLose = false)
 
 [portrait: ORIN, sad]
-[name: Director Orin] ...Even ten years of my finest work falls short of what you built on the road.
+[name: Director Orin] ...Even twelve years of my finest work falls short of what you built on the road.
 [portrait: ORIN, neutral]
 [name: Director Orin] You didn't just win eighteen badges, \PN. You reminded Velmora it can walk without a leash.
 (Orin lowers his hand peacefully and releases the Crucible clamps himself.)

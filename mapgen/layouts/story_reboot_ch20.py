@@ -13,7 +13,7 @@ so a blackout (which carries you off the Altar Stage) replays only what's left w
     20.2 Orin's offer -> :ch20_seat (:accept -> Earned Game Over :GO_RB_GILDED_SEAT / :refuse ->
          DIRECTOR_ORIN 1)                                                                     (:rb_ch20_orin_done)
     20.3 StageTableau "pf_stage_ch20_prism_finale" -> The Eighteen (Prismfall::Eighteen.battle) ->
-         the ending choice (The Open Sky / The Quiet Vigil / The Seven Hearths when Prismfall::Tallies.seven_hearths?)
+         the ending you earned (Prismfall::EarnedEnding.kind, Core 099: who you became. Until 2026-12-27 it was a menu)
          -> its ending card -> tailored epilogue (:rb_finale_clear)                                            -> 1
   Ruin: the Desperate Alliance: double RIVAL_TESSA 4 + RIVAL_MILA 4, double RIVAL_REID 6 + RIVAL_ROMAN 6,
     DIRECTOR_ORIN 2 -> the Hollow Jewel: The Eighteen -> RUIN ENDING card (:ruin_ending_clear)                 -> 1
@@ -21,7 +21,7 @@ so a blackout (which carries you off the Altar Stage) replays only what's left w
 No narration boxes (Claude, 2026-12-23): what the script tells in brackets happens on the map. The seventeen Plates come up out of the ring's
 pylons and are moved about by plugins/Prismfall Core/090_SeventeenPlates.rb (pf_plates), the eighteen stand on the floor in front of you, and
 the epilogue is played at Ferrow's Landing (100), on Tessa's porch and at the end of the pier, where you're left standing. Every spoken line
-is the script's. The endings themselves are waiting for Reuben (design/ENDINGS_PITCH.md): the Plates and the arena are for whichever it is.
+is the script's. The endings are v8's (CANON.md section 3): the scenes round them are still the reboot's, until Gemini's Chapter 20 is in.
 
     python3 -I layouts/story_reboot_ch20.py && python3 -I build.py 491 100 --no-preview
 """
@@ -130,7 +130,7 @@ def canon():
         P('ORIN', 'serious', "Come—show me whether seven ordinary kingdoms can outlast a god's miracle!"),
         IF(ARENA + 'TrainerBattle.start(:DIRECTOR_ORIN, "Orin", 1)', [
             S('pfm_set(:rb_ch20_orin_done)'),
-            P('ORIN', 'sad', "...Even ten years of my finest work falls short of what you built on the road."),
+            P('ORIN', 'sad', "...Even twelve years of my finest work falls short of what you built on the road."),
             P('ORIN', 'neutral', "You didn't just win eighteen badges, \\PN. You reminded Velmora it can walk without a leash."),
             MV(ORI, [{'speed': 3}, 'up', 'turn_up', 'wait 10']), PLATES('let_go'), {'wait': 14}, TURN(ORI, 'down'), {'wait': 10},            # he lets go of it himself
             MV(ORI, ['through_on', 'left 4', 'down 5', 'right 2', 'turn_up']),                                                               # and comes and stands behind you
@@ -144,7 +144,7 @@ def canon():
             PLATES('off'), S('pfm_set(:rb_finale_clear)'), SETV(1), S('pfm_set(:rb_epilogue, :%s)' % kind), {'transfer': {'map': 100, 'x': 34, 'y': 54, 'dir': 'down'}}]
 
     open_sky = finish_ending('PF_RB_ENDING_OPEN_SKY', 'rb_ending_open_sky', [
-        {'tone': [20, 16, 0, 0, 40]}, PLATES('up'), {'tone': [60, 55, 40, 0, 30]}, {'wait': 30}], 'open_sky')
+        {'tone': [20, 16, 0, 0, 40]}, IF('Prismfall::EarnedEnding.many_hands?', [PLATES('seven')], [PLATES('up')]), {'tone': [60, 55, 40, 0, 30]}, {'wait': 30}], 'open_sky')
     vigil = finish_ending('PF_RB_ENDING_QUIET_VIGIL', 'rb_ending_quiet_vigil', [
         PLATES('back'), S('[["%s", 11, 17], ["%s", 13, 17]].each { |n, x, y| e = pfm_event(n); e.moveto(x, y) if e }' % (HAR, ZYG)),
         MV(HAR, ['through_on', {'opacity': 255}, {'speed': 3}, 'up 5', 'turn_up'], wait=False), MV(ZYG, ['through_on', {'opacity': 255}, {'speed': 3}, 'up 5', 'turn_up']), {'waitmove': True}, {'wait': 10},
@@ -153,18 +153,15 @@ def canon():
         TURN(HAR, 'up', wait=False), MV('player', ['turn_up']), {'wait': 24}], 'quiet_vigil')
     hearths = finish_ending('PF_RB_ENDING_SEVEN_HEARTHS', 'rb_ending_seven_hearths', [
         PLATES('seven'), {'tone': [40, 20, 0, 0, 30]}, {'wait': 30}], 'seven_hearths')
-    o_sky = "The Open Sky — return the Jewel freely to Arceus"
-    o_vigil = "The Quiet Vigil — stand guard beside Harlan & Zygarde"
-    o_hearths = "The Seven Hearths — divide the grace across seven hearths"
     arceus = [IF('pfm?(:rb_ch20_orin_done)', [
         *MARK, IF('!Prismfall::SeventeenPlates.on?', [PLATES('there'), PLATES('let_go')]), PUT(ORI, 10, 14, 'up'),
         {'tone': [-34, -28, 10, 20, 40]}, {'wait': 30}, SE('Cries/ARCEUS'), SHAKE(2, 4, 50),
         S('Prismfall::StageTableau.show("pf_stage_ch20_prism_finale", 4.0)'), S('Prismfall::StageTableau.hide'),
         IF('Prismfall::Eighteen.battle', [
             {'tone': [0, 0, 0, 0, 20]}, PLATES('alone'), SE('Cries/ARCEUS'), {'wait': 20},
-            IF('Prismfall::Tallies.seven_hearths?',
-               [CH([o_sky, o_vigil, o_hearths], [open_sky, vigil, hearths], cancel=0)],
-               [CH([o_sky, o_vigil], [open_sky, vigil], cancel=0)]),
+            # nobody asks: it's who you've been since Saltmere
+            IF('Prismfall::EarnedEnding.kind == :open_sky', open_sky, [
+                IF('Prismfall::EarnedEnding.kind == :quiet_vigil', vigil, hearths)]),
         ], [PLATES('off')]),
     ])]
     return tag + offer + orin + arceus
@@ -307,9 +304,13 @@ def epilogue():
         S('$game_player.transparent = true; $game_player.moveto(12, 33)'),
         S('[["%s", 12, 32, 4], ["%s", 13, 31, 2]].each { |n, x, y, d| e = pfm_event(n); (e.moveto(x, y); e.direction = d; e.opacity = 255) if e }' % (E_TES, E_BRO)),
         *[IF('%s == :%s' % (EP, k), [{'tone': v + [24]}]) for k, v in light.items()], S('PrismfallStaging.black = false'), {'wait': 30},
-        MV(E_BRO, ['through_on', 'down', 'turn_down']), {'wait': 12}, SOFT('Battle catch click', 80), {'wait': 8},                       # the case on the rail: one click
-        MV(E_BALL, [{'opacity': 255}, {'jump': [0, 0]}]), SOFT('Battle ball drop', 60), {'wait': 14},
-        MV(E_TES, ['turn_right', 'wait 10']), {'wait': 8}, TURN(E_BRO, 'left'), {'wait': 10}, TURN(E_TES, 'left'), {'wait': 26},                     # she looks, and then she's got something in her eye
+        MV(E_BRO, ['through_on', 'down', 'turn_down']), {'wait': 12},
+        # nobody ever came when you called (v8's 1D): he gets as far as the case, and leaves it latched
+        IF('Prismfall::EarnedEnding.empty_ring?', [
+            {'wait': 40}, MV(E_TES, ['turn_right', 'wait 10']), {'wait': 20}, MV(E_BRO, ['turn_left', 'wait 20', 'turn_up']), {'wait': 16}, TURN(E_TES, 'left'), {'wait': 26}], [
+            SOFT('Battle catch click', 80), {'wait': 8},                                                                         # the case on the rail: one click
+            MV(E_BALL, [{'opacity': 255}, {'jump': [0, 0]}]), SOFT('Battle ball drop', 60), {'wait': 14},
+            MV(E_TES, ['turn_right', 'wait 10']), {'wait': 8}, TURN(E_BRO, 'left'), {'wait': 10}, TURN(E_TES, 'left'), {'wait': 26}]),               # she looks, and then she's got something in her eye
         *BLACK,
         # and the pier
         S('$game_player.moveto(34, 54); $game_player.direction = 2; $game_player.transparent = false'),
