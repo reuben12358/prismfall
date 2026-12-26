@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-26T19:51:21Z",
-    "base_commit": "846297db",
+    "updated_at": "2026-12-26T19:52:37Z",
+    "base_commit": "de7311b5",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
     "next_id": 59,
@@ -968,25 +968,6 @@
       ]
     },
     {
-      "id": "PF-47",
-      "col": "next",
-      "agent": "gemini-voice",
-      "handoff": "Gemini · Voice/Canon owns execution",
-      "prio": "P1",
-      "cat": "Endings & Ruin",
-      "kind": "task",
-      "discovered_by": "claude",
-      "added_date": "2026-12-26",
-      "title": "Answer REVIEW 66.2: nine points v8 has to square with the built game",
-      "summary": "v8 answers the twelve asks and its citations check out. Still open: Ilana is Orin's fixer through Ch20 in the built game (three boss fights after the Ch9 turn), Routes II and III are now the same road as Route I, Route III's Ch9-12 road, the built ending menu and seven_hearths?, who carries the Ruin player after Ch16, Harlan on III and IV, 4B and the post-game, three upper-bound numbers, the missable anomaly gate.",
-      "details": [
-        "Each point has its file and line in REVIEW 66.2. The chapter-by-chapter table (what a Route II or III player sees that a Route I player does not) is the one Reuben needs most before ruling on PF-01."
-      ],
-      "refs": [
-        "gemini_recommends/REVIEW.md 66.2"
-      ]
-    },
-    {
       "id": "PF-48",
       "col": "backlog",
       "agent": "claude",
@@ -1004,25 +985,6 @@
       ],
       "refs": [
         "mapgen/layouts/story_reboot_ch10.py:172"
-      ]
-    },
-    {
-      "id": "PF-49",
-      "col": "next",
-      "agent": "gemini-voice",
-      "handoff": "Gemini · Voice/Canon owns execution",
-      "prio": "P0",
-      "cat": "Story & Voice",
-      "kind": "task",
-      "discovered_by": "claude",
-      "added_date": "2026-12-26",
-      "title": "Banner the 26 old-story files in story/ and label the v8 packet a proposal",
-      "summary": "An outside reviewer could not tell which of three stories the repo is building. 45 of 163 design and story documents are mostly about the story before the reboot; 7 said so. Claude wrote CANON.md and bannered his 12 design documents; the story/ files and docs/STORY_REVIEW_PACKET_V8.md are Gemini's.",
-      "details": [
-        "List and wording: gemini_recommends/2026-12-26_external-feedback/AUDIT.md section 4. 00, 01 and 02 want a two-part banner (world in use, cast and plot old)."
-      ],
-      "refs": [
-        "CANON.md"
       ]
     },
     {
@@ -1188,6 +1150,26 @@
     }
   ],
   "done": [
+    {
+      "id": "PF-49",
+      "agent": "gemini-voice",
+      "cat": "Story & Voice",
+      "kind": "task",
+      "completed_date": "2026-12-26",
+      "commit": "de7311b",
+      "title": "Banner the 26 old-story files in story/ and label the v8 packet a proposal",
+      "note": "43 story/ files bannered + v8 packet status block"
+    },
+    {
+      "id": "PF-47",
+      "agent": "gemini-voice",
+      "cat": "Endings & Ruin",
+      "kind": "task",
+      "completed_date": "2026-12-26",
+      "commit": "de7311b",
+      "title": "Answer REVIEW 66.2: nine points v8 has to square with the built game",
+      "note": "REVIEW 70 / ANSWERS_66_2.md: all nine points answered, chapter table first"
+    },
     {
       "id": "PF-51",
       "agent": "claude",

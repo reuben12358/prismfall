@@ -1,7 +1,7 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2026-12-26T19:51:21Z` · **Base Commit:** `846297db` · **Play Build:** `be108b2`
+> **Updated:** `2026-12-26T19:52:37Z` · **Base Commit:** `de7311b5` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
@@ -10,11 +10,11 @@
 | :--- | ---: |
 | **Needs Reuben** (Decisions & ear/visual sign-offs) | 9 |
 | **In Progress / Review** (Active handoffs & live audits) | 1 |
-| **Next Up (Ready Now)** (Unblocked immediate work) | 15 |
+| **Next Up (Ready Now)** (Unblocked immediate work) | 13 |
 | **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 21 |
 | **Blocked / On Hold** (Waiting on decisions or upstream) | 5 |
-| **Total Active Leftover** | **51** |
-| Recently Archived (`done`) | 11 |
+| **Total Active Leftover** | **49** |
+| Recently Archived (`done`) | 13 |
 | Stale `TODO_QUOTA.md` Lines Audited | 9 |
 
 ## Workload by Agent
@@ -22,7 +22,7 @@
 | Agent | Items | Tasks | Bugs | Improvements | Decisions |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | **Reuben** | 9 | 0 | 0 | 0 | 9 |
-| **Gemini · Voice/Canon** | 12 | 7 | 1 | 4 | 0 |
+| **Gemini · Voice/Canon** | 10 | 5 | 1 | 4 | 0 |
 | **Gemini · Art/Media** | 8 | 1 | 0 | 7 | 0 |
 | **Gemini · Maps/Deploy** | 8 | 3 | 3 | 2 | 0 |
 | **Gemini · Audio** | 2 | 1 | 0 | 1 | 0 |
@@ -55,7 +55,7 @@
 - **[P1 · task] `PF-44` (Claude)** Give the late bosses an answer to a setup sweeper (`gemini_recommends/REVIEW.md 66.4`)
   - Orin, Harlan, Solis, Ilana, Magnus, Celestine and Sigrun carried no Taunt, Encore, phazing, Haze or Unaware on Standard or Hard; the win-rate player never sweeps, so the numbers did not show it (outside review via Reuben, 2026-12-26). _(discovered by claude, 2026-12-26)_
 
-## Next Up (Ready Now) (15)
+## Next Up (Ready Now) (13)
 
 - **[P1 · improvement] `PF-11` (Gemini Voice)** Add Celestine :mega Speech Line & Record SPINE Rev 30 (`TODO_QUOTA.md L149`)
   - SPINE Rev 30 gave Celestine Mega Mawile alongside Mimikium Z, but PrismfallSpeech::LINES only has her :zmove line so Mawile Mega Evolves silently. _(discovered by claude, 2026-12-26)_
@@ -77,10 +77,6 @@
   - Chapter 13 roads (Yesterday's Road, Obsidian Barrows, Spinefall Gorge) have 0 trainers and Vertebrae has 2, vs 10+ in every other chapter. _(discovered by claude, 2026-12-26)_
 - **[P2 · bug] `PF-21` (Claude+Gemini)** Close Last 2 check_art_wiring Gaps (SOMEBODY) & Prune Core 032 (`tools/check_art_wiring.py`)
   - Live check_art_wiring.py shows 0 errors and only 2 remaining gaps: trainer type SOMEBODY lacks both a front sprite and an OW sheet (3 blocks). _(discovered by gemini, 2026-12-26)_
-- **[P1 · task] `PF-47` (Gemini Voice)** Answer REVIEW 66.2: nine points v8 has to square with the built game (`gemini_recommends/REVIEW.md 66.2`)
-  - v8 answers the twelve asks and its citations check out. Still open: Ilana is Orin's fixer through Ch20 in the built game (three boss fights after the Ch9 turn), Routes II and III are now the same road as Route I, Route III's Ch9-12 road, the built ending menu and seven_hearths?, who carries the Ruin player after Ch16, Harlan on III and IV, 4B and the post-game, three upper-bound numbers, the missable anomaly gate. _(discovered by claude, 2026-12-26)_
-- **[P0 · task] `PF-49` (Gemini Voice)** Banner the 26 old-story files in story/ and label the v8 packet a proposal (`CANON.md`)
-  - An outside reviewer could not tell which of three stories the repo is building. 45 of 163 design and story documents are mostly about the story before the reboot; 7 said so. Claude wrote CANON.md and bannered his 12 design documents; the story/ files and docs/STORY_REVIEW_PACKET_V8.md are Gemini's. _(discovered by claude, 2026-12-26)_
 - **[P1 · task] `PF-50` (Claude+Gemini)** Tell the player who they are becoming before Chapter 12; the Reid lie is the best answer; land is mostly standing back (`gemini_recommends/2026-12-26_external-feedback/AUDIT.md`)
   - Outside review 1.2, audited: nothing before the Festival reads Beliefs; after :cover the Frostwick choice is skipped and :reid_returns keeps the Plate and the town; six of nine land answers are deferrals. _(discovered by claude, 2026-12-26)_
 - **[P1 · task] `PF-52` (Gemini Voice)** Late chapters are a fraction of Chapter 1: 182 boxes against 27 in Chapter 12 and 50 in Chapter 20 (`gemini_recommends/2026-12-26_external-feedback/AUDIT.md`)
@@ -146,8 +142,10 @@
 - **[P1 · task] `PF-42` (Gemini Maps)** Consolidated prismfall-play Web Repack (Game.rgss3a + Slices) (`CURRENT_HANDOFF.md L15, L33`) — **Blocked:** PF-02, PF-03 & PF-11-PF-17 — Single-deploy policy: wait for BGM ear-check, V6 OW feedback & voice/map wave.
   - Current live browser build is be108b2 (includes all 129 V6 charsets). Next repack is intentionally held to bundle BGM locks + voice/map polish into ONE clean deploy. _(discovered by gemini, 2026-12-26)_
 
-## Recently Completed (11)
+## Recently Completed (13)
 
+- [x] **`PF-49` (Gemini Voice, `de7311b`, 2026-12-26)** Banner the 26 old-story files in story/ and label the v8 packet a proposal — 43 story/ files bannered + v8 packet status block
+- [x] **`PF-47` (Gemini Voice, `de7311b`, 2026-12-26)** Answer REVIEW 66.2: nine points v8 has to square with the built game — REVIEW 70 / ANSWERS_66_2.md: all nine points answered, chapter table first
 - [x] **`PF-51` (Claude, `1ba0da30`, 2026-12-26)** Festival: Harlan can be drawn in round one, where a prepared team wins 0% — Core 082 keeps the Champion out of the player's quarter of the draw: semi-final, final or not at all. Final numbers unchanged.
 - [x] **`PF-10` (Claude, `1ba0da30`, 2026-12-26)** Rename Duplicate 8.2 Vault Foreman Borin -> Foreman Tadek — The post-game Foreman is Tadek: roster, table, sheets, layer, spec 976 and its map.
 - [x] **`PF-08` (Claude, `68746053`, 2026-12-26)** Add quiet: true Flag for Bisharp in The Hush (EW_C15_STATIC_3) — quiet: true on a static event; the Bisharp in the Hush has it. Map 808 rebuilt.
