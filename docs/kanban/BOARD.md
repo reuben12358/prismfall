@@ -1,7 +1,7 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2026-12-26T19:23:38Z` · **Base Commit:** `92cecf3a` · **Play Build:** `be108b2`
+> **Updated:** `2026-12-26T19:37:47Z` · **Base Commit:** `1ba0da30` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
@@ -9,12 +9,12 @@
 | Column | Count |
 | :--- | ---: |
 | **Needs Reuben** (Decisions & ear/visual sign-offs) | 8 |
-| **In Progress / Review** (Active handoffs & live audits) | 2 |
-| **Next Up (Ready Now)** (Unblocked immediate work) | 15 |
+| **In Progress / Review** (Active handoffs & live audits) | 1 |
+| **Next Up (Ready Now)** (Unblocked immediate work) | 14 |
 | **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 19 |
 | **Blocked / On Hold** (Waiting on decisions or upstream) | 5 |
-| **Total Active Leftover** | **49** |
-| Recently Archived (`done`) | 9 |
+| **Total Active Leftover** | **47** |
+| Recently Archived (`done`) | 11 |
 | Stale `TODO_QUOTA.md` Lines Audited | 9 |
 
 ## Workload by Agent
@@ -26,7 +26,7 @@
 | **Gemini · Art/Media** | 8 | 1 | 0 | 7 | 0 |
 | **Gemini · Maps/Deploy** | 8 | 3 | 3 | 2 | 0 |
 | **Gemini · Audio** | 2 | 1 | 0 | 1 | 0 |
-| **Claude · Code/Systems** | 6 | 3 | 2 | 1 | 0 |
+| **Claude · Code/Systems** | 4 | 3 | 0 | 1 | 0 |
 | **Joint · Claude+Gemini** | 5 | 3 | 1 | 1 | 0 |
 
 ## Needs Reuben (8)
@@ -48,14 +48,12 @@
 - **[P1 · decision] `PF-54` (Reuben)** v8: build shape and order (Claude's recommendation) (`gemini_recommends/2026-12-27_v8-build-shape-and-order/PROPOSAL.md`)
   - Reuben ruled v8 ships and asked what Claude recommends. Six changes, one shared road with three chapters owned by each route, Route I finished first, then Ruin, II, III; cut 4B's post-game and fold 1D and 1E into one ending scene. Reuben is talking it over with Gemini. _(discovered by claude, 2026-12-26)_
 
-## In Progress / Review (2)
+## In Progress / Review (1)
 
-- **[P2 · bug] `PF-10` (Claude)** Rename Duplicate 8.2 Vault Foreman Borin -> Foreman Tadek (`REVIEW 26`)
-  - Post-game 8.2 road trainer [FOREMAN,Borin,62/162/262] shares a name with Quorum #18 WARDGUARD Borin one room away. _(discovered by gemini, 2026-12-25)_
 - **[P1 · task] `PF-44` (Claude)** Give the late bosses an answer to a setup sweeper (`gemini_recommends/REVIEW.md 66.4`)
   - Orin, Harlan, Solis, Ilana, Magnus, Celestine and Sigrun carried no Taunt, Encore, phazing, Haze or Unaware on Standard or Hard; the win-rate player never sweeps, so the numbers did not show it (outside review via Reuben, 2026-12-26). _(discovered by claude, 2026-12-26)_
 
-## Next Up (Ready Now) (15)
+## Next Up (Ready Now) (14)
 
 - **[P1 · improvement] `PF-11` (Gemini Voice)** Add Celestine :mega Speech Line & Record SPINE Rev 30 (`TODO_QUOTA.md L149`)
   - SPINE Rev 30 gave Celestine Mega Mawile alongside Mimikium Z, but PrismfallSpeech::LINES only has her :zmove line so Mawile Mega Evolves silently. _(discovered by claude, 2026-12-26)_
@@ -83,8 +81,6 @@
   - An outside reviewer could not tell which of three stories the repo is building. 45 of 163 design and story documents are mostly about the story before the reboot; 7 said so. Claude wrote CANON.md and bannered his 12 design documents; the story/ files and docs/STORY_REVIEW_PACKET_V8.md are Gemini's. _(discovered by claude, 2026-12-26)_
 - **[P1 · task] `PF-50` (Claude+Gemini)** Tell the player who they are becoming before Chapter 12; the Reid lie is the best answer; land is mostly standing back (`gemini_recommends/2026-12-26_external-feedback/AUDIT.md`)
   - Outside review 1.2, audited: nothing before the Festival reads Beliefs; after :cover the Frostwick choice is skipped and :reid_returns keeps the Plate and the town; six of nine land answers are deferrals. _(discovered by claude, 2026-12-26)_
-- **[P1 · bug] `PF-51` (Claude)** Festival: Harlan can be drawn in round one, where a prepared team wins 0% (`design/FESTIVAL_WEB.md:184`)
-  - design/FESTIVAL_WEB.md:200: Harlan is 0% on Standard and Hard and can come as early as round one. A wall in the first round of the Festival for a sums player (outside review 1.6). _(discovered by claude, 2026-12-26)_
 - **[P1 · task] `PF-52` (Gemini Voice)** Late chapters are a fraction of Chapter 1: 182 boxes against 27 in Chapter 12 and 50 in Chapter 20 (`gemini_recommends/2026-12-26_external-feedback/AUDIT.md`)
   - Outside review 1.8, counted on the built maps (P( and N( in story_reboot_ch*.py): 1,250 boxes in twenty chapters; Ch1 182, Ch8 44, Ch12 27, Ch19 78, Ch20 with three endings 50; 46 cutscene lines; 522 Festival lines. _(discovered by claude, 2026-12-26)_
 
@@ -142,8 +138,10 @@
 - **[P1 · task] `PF-42` (Gemini Maps)** Consolidated prismfall-play Web Repack (Game.rgss3a + Slices) (`CURRENT_HANDOFF.md L15, L33`) — **Blocked:** PF-02, PF-03 & PF-11-PF-17 — Single-deploy policy: wait for BGM ear-check, V6 OW feedback & voice/map wave.
   - Current live browser build is be108b2 (includes all 129 V6 charsets). Next repack is intentionally held to bundle BGM locks + voice/map polish into ONE clean deploy. _(discovered by gemini, 2026-12-26)_
 
-## Recently Completed (9)
+## Recently Completed (11)
 
+- [x] **`PF-51` (Claude, `1ba0da30`, 2026-12-26)** Festival: Harlan can be drawn in round one, where a prepared team wins 0% — Core 082 keeps the Champion out of the player's quarter of the draw: semi-final, final or not at all. Final numbers unchanged.
+- [x] **`PF-10` (Claude, `1ba0da30`, 2026-12-26)** Rename Duplicate 8.2 Vault Foreman Borin -> Foreman Tadek — The post-game Foreman is Tadek: roster, table, sheets, layer, spec 976 and its map.
 - [x] **`PF-08` (Claude, `68746053`, 2026-12-26)** Add quiet: true Flag for Bisharp in The Hush (EW_C15_STATIC_3) — quiet: true on a static event; the Bisharp in the Hush has it. Map 808 rebuilt.
 - [x] **`PF-09` (Claude, `ba89ef4e`, 2026-12-26)** Diagnose & Pin Flaky run_drowned_faces Full-Run Failure — REVIEW 66.6: the test's Mewtwo was rolled, not the game. Pinned; fourteen battle seeds pass.
 - [x] **`PF-07` (Claude, `c79199cd`, 2026-12-26)** Audit Gemini's Internal Systems & UX/QoL Screens (094-098) — REVIEW 65: 095's held-item swap no longer walks around the interlude guard; 094's contacts go off the line while the story has them gone. Not exercised on screen (no display in Claude's sandbox).

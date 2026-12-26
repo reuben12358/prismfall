@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-26T19:23:38Z",
-    "base_commit": "92cecf3a",
+    "updated_at": "2026-12-26T19:37:47Z",
+    "base_commit": "1ba0da30",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
     "next_id": 55,
@@ -210,29 +210,6 @@
         "TODO_QUOTA.md L69",
         "REVIEW 54.2",
         "pbs/trainers.txt"
-      ]
-    },
-    {
-      "id": "PF-10",
-      "col": "active",
-      "agent": "claude",
-      "handoff": "Proposed by Gemini in REVIEW 49",
-      "prio": "P2",
-      "cat": "Code & Harness",
-      "kind": "bug",
-      "discovered_by": "gemini",
-      "added_date": "2026-12-25",
-      "title": "Rename Duplicate 8.2 Vault Foreman Borin -> Foreman Tadek",
-      "summary": "Post-game 8.2 road trainer [FOREMAN,Borin,62/162/262] shares a name with Quorum #18 WARDGUARD Borin one room away.",
-      "details": [
-        "Gemini verified 0 repo collisions for 'Tadek'.",
-        "Claude to rename in pbs/trainers.txt, 146_GlassHorizon_Trainers.rb, and design/GLASS_HORIZON.md, then re-verify run_glass_horizon.rb."
-      ],
-      "refs": [
-        "REVIEW 26",
-        "REVIEW 49",
-        "pbs/trainers.txt",
-        "146_GlassHorizon_Trainers.rb"
       ]
     },
     {
@@ -1061,25 +1038,6 @@
       ]
     },
     {
-      "id": "PF-51",
-      "col": "next",
-      "agent": "claude",
-      "handoff": "Claude · Code/Systems owns execution",
-      "prio": "P1",
-      "cat": "Code & Harness",
-      "kind": "bug",
-      "discovered_by": "claude",
-      "added_date": "2026-12-26",
-      "title": "Festival: Harlan can be drawn in round one, where a prepared team wins 0%",
-      "summary": "design/FESTIVAL_WEB.md:200: Harlan is 0% on Standard and Hard and can come as early as round one. A wall in the first round of the Festival for a sums player (outside review 1.6).",
-      "details": [
-        "Seed him no earlier than the semi-final in Core 082, or measure a first-round Harlan sheet. Reword 'the one you should meet last' in FESTIVAL_WEB.md: Reuben asked for a web where the expected finalist can be displaced (51.0% of stories)."
-      ],
-      "refs": [
-        "design/FESTIVAL_WEB.md:184"
-      ]
-    },
-    {
       "id": "PF-52",
       "col": "next",
       "agent": "gemini-voice",
@@ -1138,6 +1096,26 @@
     }
   ],
   "done": [
+    {
+      "id": "PF-51",
+      "agent": "claude",
+      "cat": "Code & Harness",
+      "kind": "bug",
+      "completed_date": "2026-12-26",
+      "commit": "1ba0da30",
+      "title": "Festival: Harlan can be drawn in round one, where a prepared team wins 0%",
+      "note": "Core 082 keeps the Champion out of the player's quarter of the draw: semi-final, final or not at all. Final numbers unchanged."
+    },
+    {
+      "id": "PF-10",
+      "agent": "claude",
+      "cat": "Code & Harness",
+      "kind": "bug",
+      "completed_date": "2026-12-26",
+      "commit": "1ba0da30",
+      "title": "Rename Duplicate 8.2 Vault Foreman Borin -> Foreman Tadek",
+      "note": "The post-game Foreman is Tadek: roster, table, sheets, layer, spec 976 and its map."
+    },
     {
       "id": "PF-08",
       "agent": "claude",
