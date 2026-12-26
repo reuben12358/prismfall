@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-26T14:36:09Z",
-    "base_commit": "88ada291",
+    "updated_at": "2026-12-26T14:41:36Z",
+    "base_commit": "68746053",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
     "next_id": 54,
@@ -209,29 +209,6 @@
         "TODO_QUOTA.md L69",
         "REVIEW 54.2",
         "pbs/trainers.txt"
-      ]
-    },
-    {
-      "id": "PF-08",
-      "col": "active",
-      "agent": "claude",
-      "handoff": "Follow-up to Gemini REVIEW 60.2 confirmation",
-      "prio": "P1",
-      "cat": "Code & Harness",
-      "kind": "improvement",
-      "discovered_by": "claude",
-      "added_date": "2026-12-26",
-      "title": "Add quiet: true Flag for Bisharp in The Hush (EW_C15_STATIC_3)",
-      "summary": "Gemini rewrote the Ch15 Bisharp look line on Map 808 (The Hush) and confirmed it should NOT play a Pokemon cry on the soundless map.",
-      "details": [
-        "Add optional quiet: true flag to tools/content/plan_events.py & story_zzz_event_wave.py so EW_C15_STATIC_3 skips Pokemon.play_cry on Map 808.",
-        "Regenerate 808_the_hush.yaml and rebuild Map808.rxdata."
-      ],
-      "refs": [
-        "REVIEW 57.1",
-        "REVIEW 60.2",
-        "design/content/event_wave.yaml",
-        "tools/content/plan_events.py"
       ]
     },
     {
@@ -1141,6 +1118,16 @@
     }
   ],
   "done": [
+    {
+      "id": "PF-08",
+      "agent": "claude",
+      "cat": "Code & Harness",
+      "kind": "improvement",
+      "completed_date": "2026-12-26",
+      "commit": "68746053",
+      "title": "Add quiet: true Flag for Bisharp in The Hush (EW_C15_STATIC_3)",
+      "note": "quiet: true on a static event; the Bisharp in the Hush has it. Map 808 rebuilt."
+    },
     {
       "id": "PF-09",
       "agent": "claude",
