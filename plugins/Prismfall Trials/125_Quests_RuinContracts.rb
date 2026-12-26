@@ -38,7 +38,7 @@ tr.quest(:RUIN_CT_SEAM_CHARGES, {
 
 # 2. Ch15 Antumbra (Map 380 Gravenmoor) — Altered Act IV Sabotage Contract
 tr.quest(:RUIN_CT_DEAD_BELLS, {
-  :trial => :ANTUMBRA, :title => "Ruin Contract: Silence the Outer Chapels", :giver => "Hollow Whisperer",
+  :trial => :ANTUMBRA, :title => "Ruin Contract: Silence the Outer Chapels", :giver => "Veil Whisperer",
   :map => 380, :where => "Gravenmoor Nave Steps (Altered Act IV)",
   :points => 4, :rec_level => 80, :chapter => 15, :unlock => "ruin_act4", :tags => [:ruin, :sabotage, :battle],
   :summary => "Silence the outer Synod bell-wardens so Gravenmoor's Dead Phase spills across the valley.",

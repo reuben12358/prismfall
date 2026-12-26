@@ -156,7 +156,8 @@ def main(argv):
         for line, kind, tt, nm, vs, raw in refs_in(text):
             # a name that is a format placeholder ("%s", "{name}") or could not be read ("?") is built at run time:
             # it is a placeholder to resolve by hand, not a trainer missing from the PBS
-            templated = nm is not None and (nm == "?" or "%" in nm or "{" in nm)
+            # ...and so is the docstring's own example, TrainerBattle.start(:CLASS, "Name", 62)
+            templated = nm is not None and (nm == "?" or "%" in nm or "{" in nm or (tt == "CLASS" and nm == "Name"))
             if kind == "unresolved" or vs is None or templated:
                 unresolved += 1
                 rows.append((line, "??", "unresolved %s: (%s)" % (kind if tt is None or templated else "version of %s %s" % (tt, nm), raw[:110])))

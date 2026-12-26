@@ -43,7 +43,7 @@ module Prismfall
         :intro => "The Requiem Bells crack! Antumbra's Synod rushes the nave to stop the Dead Phase breach!",
         :clear => "The last bell falls silent. Through the torn Veil, Distortion spills across Gravenmoor.",
         :bouts => [
-          { :label => "Bout 1/3: Synod Bell-Ringers",
+          { :label => "Bout 1/3: Ward Bell-Ringers",
             :trainer => [:CANTOR, "Sera", 96], :field => :HOLLOW_CATHEDRAL, :no_bag => true },
           { :label => "Bout 2/3: Mourner's Choir",
             :trainer => [:EMBALMER, "Vane", 96], :field => :HOLLOW_CATHEDRAL, :no_bag => true },

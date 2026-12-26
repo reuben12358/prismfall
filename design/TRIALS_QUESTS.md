@@ -312,7 +312,7 @@
 | **Voices from the Grave** `ER_C14_16` | 14 | `badges >= 13` | Gravenmoor Medium · Gravenmoor (380) | ★ ·  | Show the medium a Psychic-type Pokémon. | $2250, EXPCANDYXL; +1 pts |  | wired |
 | **Nine Hundred and Ninety-Nine** `AN_GIMMIGHOUL_COINS` | 15 | `badges >= 13` | a lantern-priest · Gravenmoor (380) | ★★ · 75 | Gimmighoul coins keep turning up in the Gravenmoor collection plates. The priests want to know where they're coming from. **Twist:** Wraps the existing Gimmighoul coins hunt in a Trial quest; the chest is a Gimmighoul who has been tithing. | RELICGOLD, GIMMIGHOULCOIN x9; +3 pts | POKEMON_AVAILABILITY §3 Gimmighoul hunt | wired |
 | **Behind the Glass** `AN_BEHIND_THE_GLASS` | 15 | `badges >= 14` | Archseer Dask's reflection · the Palace of Glass, Lucent (347) | ★★★★★ · 81 | Antumbra's last rite: spend one night as your own reflection. | ABILITYPATCH; +5 pts | Mirror gag payoff; Ruin Route seed | wired |
-| **Ruin Contract: Silence the Outer Chapels** `RUIN_CT_DEAD_BELLS` | 15 | `ruin_act4` | Hollow Whisperer · Gravenmoor Nave Steps (Altered Act IV) (380) | ★ · 80 | Silence the outer Synod bell-wardens so Gravenmoor's Dead Phase spills across the valley. | $16000, WEAKNESSPOLICY, DUSKSTONE; +4 pts |  | wired |
+| **Ruin Contract: Silence the Outer Chapels** `RUIN_CT_DEAD_BELLS` | 15 | `ruin_act4` | Veil Whisperer · Gravenmoor Nave Steps (Altered Act IV) (380) | ★ · 80 | Silence the outer Synod bell-wardens so Gravenmoor's Dead Phase spills across the valley. | $16000, WEAKNESSPOLICY, DUSKSTONE; +4 pts |  | wired |
 | **Patching Up** `ER_C15_1` | 15 | `badges >= 14` | Noonless Road Traveller · The Noonless Road (800) | ★ ·  | Bring the traveller 2 Potions. | $2400, EXPCANDYXL x2; +1 pts |  | wired |
 | **Road Wounds** `ER_C15_6` | 15 | `badges >= 14` | Noonless Road Medic · The Noonless Road (800) | ★ ·  | Bring the medic 4 Super Potions. | $2400, EXPCANDYXL x2; +1 pts |  | wired |
 | **The Lost Beads** `ER_C15_9` | 15 | `badges >= 14` | Noonless Road Pilgrim · The Noonless Road (800) | ★ ·  | Find the pilgrim's prayer beads in the Barrow Sanctum. | $2400, EXPCANDYXL x2; +1 pts |  | wired |
@@ -10825,7 +10825,7 @@ His umbrella keeps the rain in. He'd like it to keep the rain out. He's tried ho
 
 #### Ruin Contract: Silence the Outer Chapels (`RUIN_CT_DEAD_BELLS`)
 
-*Chapter 15 · Hollow Whisperer, Gravenmoor Nave Steps (Altered Act IV) (map 380) · rank 1 · 4 points · unlock `ruin_act4`*
+*Chapter 15 · Veil Whisperer, Gravenmoor Nave Steps (Altered Act IV) (map 380) · rank 1 · 4 points · unlock `ruin_act4`*
 
 Silence the outer Synod bell-wardens so Gravenmoor's Dead Phase spills across the valley.
 
@@ -11504,27 +11504,27 @@ Bring the ranger 3 Ultra Balls.
 
 **Scene `offer`** (event: `pf_quest_run(:ER_C15_11, :offer)`)
 
-- **Noonless Road Ranger** _(neutral)_: Something has been nesting in the slag heaps past the last marker, and it is too quick for the Great Balls they issue us.
-- **Noonless Road Ranger** _(neutral)_: Could you spare 3 Ultra Balls? I only need it tagged. Then it goes free.
+- **Noonless Road Ranger** _(neutral)_: Something iron-jawed has been denning in the warm slag past the last mile-stone—too sharp for the Great Balls Gravenmoor issued me.
+- **Noonless Road Ranger** _(neutral)_: On a road where your shadow never shortens, three Ultra Balls short means walking back in the same long dusk. Could you spare three? Tag and release only.
 - **CHOICE:** Help?
   - > I'll do it.
     - [quest accepted]
-    - **Noonless Road Ranger** _(neutral)_: Good. Three Ultra Balls, and I will be right here by the marker.
+    - **Noonless Road Ranger** _(neutral)_: Good. Three Ultra Balls, and I'll keep my boots planted right beside this mile-stone.
   - > Not now.
-    - **Noonless Road Ranger** _(neutral)_: Fair enough. I will keep throwing what I have.
+    - **Noonless Road Ranger** _(neutral)_: Fair enough. I'll keep lobbing bruised Great Balls at the slag till my arm gives out.
 
 **Scene `turnin`** (event: `pf_quest_run(:ER_C15_11, :turnin)`)
 
 - [if `item_qty(:ULTRABALL) >= 3`]
   - [hand over ULTRABALL]
-  - **Noonless Road Ranger** _(neutral)_: Three Ultra Balls. That will do it. Here, for your trouble, and thank you.
+  - **Noonless Road Ranger** _(neutral)_: Three Ultra Balls—solid weight in the palm. Here, take these for saving me a second tramp back through the soot.
   - [quest complete]
 - [else]
-  - **Noonless Road Ranger** _(neutral)_: Still after those 3 Ultra Balls? Any Poké Mart this side of Cogsworth stocks them.
+  - **Noonless Road Ranger** _(neutral)_: Still short three Ultra Balls. Cogsworth's Mart keeps crates of them right past the Slag Mesa gate.
 
 **Scene `after`** (event: `pf_quest_run(:ER_C15_11, :after)`)
 
-- **Noonless Road Ranger** _(neutral)_: Tagged it on the second throw. An old Mawile, with a ring through its jaw from somebody's survey before mine.
+- **Noonless Road Ranger** _(neutral)_: Caught its gleam on the second throw and let it bolt free. An old Mawile—still wearing a bent survey ring from some ranger thirty years before me.
 
 ### The Hall of Petitions
 
