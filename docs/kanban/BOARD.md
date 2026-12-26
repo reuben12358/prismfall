@@ -1,27 +1,27 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2026-12-26T20:46:45Z` · **Base Commit:** `4c3e1426` · **Play Build:** `be108b2`
+> **Updated:** `2026-12-26T20:47:08Z` · **Base Commit:** `919dbf76` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
 
 | Column | Count |
 | :--- | ---: |
-| **Needs Reuben** (Decisions & ear/visual sign-offs) | 9 |
+| **Needs Reuben** (Decisions & ear/visual sign-offs) | 3 |
 | **In Progress / Review** (Active handoffs & live audits) | 2 |
 | **Next Up (Ready Now)** (Unblocked immediate work) | 16 |
 | **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 24 |
 | **Blocked / On Hold** (Waiting on decisions or upstream) | 2 |
-| **Total Active Leftover** | **53** |
-| Recently Archived (`done`) | 13 |
+| **Total Active Leftover** | **47** |
+| Recently Archived (`done`) | 19 |
 | Stale `TODO_QUOTA.md` Lines Audited | 9 |
 
 ## Workload by Agent
 
 | Agent | Items | Tasks | Bugs | Improvements | Decisions |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| **Reuben** | 9 | 0 | 0 | 0 | 9 |
+| **Reuben** | 3 | 0 | 0 | 0 | 3 |
 | **Gemini · Voice/Canon** | 11 | 6 | 1 | 4 | 0 |
 | **Gemini · Art/Media** | 8 | 1 | 0 | 7 | 0 |
 | **Gemini · Maps/Deploy** | 8 | 3 | 3 | 2 | 0 |
@@ -29,26 +29,14 @@
 | **Claude · Code/Systems** | 9 | 5 | 3 | 1 | 0 |
 | **Joint · Claude+Gemini** | 6 | 3 | 1 | 2 | 0 |
 
-## Needs Reuben (9)
+## Needs Reuben (3)
 
-- **[P0 · decision] `PF-01` (Reuben)** Rule on 6 v7 Endings & 4-Route Questions (REVIEW 62.6) (`TODO_QUOTA.md L11-19`)
-  - Claude superseded scratch/endings/ROUTES_LIEUTENANTS.md and acknowledged Gemini's v7 Living Covenant as the working reference, isolating 6 rulings needed before anything gets wired. _(discovered by claude, 2026-12-26)_
 - **[P1 · decision] `PF-02` (Reuben)** Review Overworld v6 Full-Directional Studio (84/84) (`CURRENT_HANDOFF.md L21, L28`)
   - All 81 non-gold + 3 gold characters received the vertical-walk overhaul (fa3da503) and are live in overworld-redos.html (V5 vs V6 beneath SHIV/GARRET/NOVA/LIN). _(discovered by gemini, 2026-12-26)_
 - **[P1 · decision] `PF-03` (Reuben)** Ear-Check 12 Cast Battle Themes (BGM Audition Studio) (`REVIEW 52.1`)
   - All 12 GlitchxCity Rev 2.1 cast themes (Nyx A/B, Tessa, Mila, Roman, Astrid, Ilana, Vex, Solis, Hollis, Orin, Harlan, Harlan Ruin) are mastered & wired, awaiting ear lock. _(discovered by gemini, 2026-12-25)_
-- **[P1 · decision] `PF-04` (Reuben)** Decide Ruin Post-Game & Ending Card Text (`REVIEW 56.6`)
-  - The Ruin ending card currently promises 'Postgame Ruin World Unlocked', but new-story Core 059 has no Ruin post-game and the 6th Ruin contract waits in it. _(discovered by claude, 2026-12-26)_
 - **[P2 · decision] `PF-05` (Reuben)** Pick Remaining Soundtrack BGMs (52 Unverified Slots) & Anime OSTs (`audio/manifest.tsv`)
   - audio/manifest.tsv has 83 BGM slots: 17 mastered custom tracks, 24 verified, and 52 still marked U (unverified/stock fallback). Anime walk-in pool also awaits Rev 2.1 picks. _(discovered by claude, 2026-12-25)_
-- **[P3 · decision] `PF-06` (Reuben)** Confirm Ilsa Gym 12 Slot Order (Mega Gardevoir 5th vs 6th) (`TODO_QUOTA.md L69`)
-  - Claude shipped Ilsa with Mega Gardevoir 5th and Hush (Hatterene) 6th (9% Std / 11% Hard prepared win rate). Putting 2-bar Mega Gardevoir last dropped wins to 2% / 4%. _(discovered by claude, 2026-12-25)_
-- **[P2 · decision] `PF-46` (Reuben)** A home field for The Eighteen, or keep the bare floor? (`design/THE_EIGHTEEN.md`)
-  - The Eighteen is fought with no field because the Altar Stage's Prism Arena retypes every Multitype Pokemon to the Plate of the last one knocked out, which would collapse the three teams' cover. An outside review asked for a field with counterplay on the last boss. _(discovered by claude, 2026-12-26)_
-- **[P1 · decision] `PF-54` (Reuben)** v8: build shape and order (Claude's recommendation) (`gemini_recommends/2026-12-27_v8-build-shape-and-order/PROPOSAL.md`)
-  - Reuben ruled v8 ships and asked what Claude recommends. Six changes, one shared road with three chapters owned by each route, Route I finished first, then Ruin, II, III; cut 4B's post-game and fold 1D and 1E into one ending scene. Reuben is talking it over with Gemini. _(discovered by claude, 2026-12-26)_
-- **[P1 · decision] `PF-58` (Reuben)** What is Hard, and where should Standard sit in Act I? (`gemini_recommends/2026-12-26_external-feedback/GEMINI_RESPONSE.md §2`)
-  - Hard's story bosses are Standard a level up (55/55 keep species and items), and Standard already measures 0-10% for a prepared team at Dorian, Rook, Kaito, Sigrun, Orin, the tag fight and the Eighteen. The review's 25-40% Hard target would make Hard easier than today's Standard unless Standard moves first. _(discovered by gemini, 2026-12-26)_
 
 ## In Progress / Review (2)
 
@@ -150,8 +138,14 @@
 - **[P1 · task] `PF-42` (Gemini Maps)** Consolidated prismfall-play Web Repack (Game.rgss3a + Slices) (`CURRENT_HANDOFF.md L15, L33`) — **Blocked:** PF-02, PF-03 & PF-11-PF-17 — Single-deploy policy: wait for BGM ear-check, V6 OW feedback & voice/map wave.
   - Current live browser build is be108b2 (includes all 129 V6 charsets). Next repack is intentionally held to bundle BGM locks + voice/map polish into ONE clean deploy. _(discovered by gemini, 2026-12-26)_
 
-## Recently Completed (13)
+## Recently Completed (19)
 
+- [x] **`PF-06` (Reuben, `919dbf7`, 2026-12-26)** Confirm Ilsa Gym 12 Slot Order (Mega Gardevoir 5th vs 6th) — Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)
+- [x] **`PF-04` (Reuben, `919dbf7`, 2026-12-26)** Decide Ruin Post-Game & Ending Card Text — Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)
+- [x] **`PF-46` (Reuben, `919dbf7`, 2026-12-26)** A home field for The Eighteen, or keep the bare floor? — Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)
+- [x] **`PF-58` (Reuben, `919dbf7`, 2026-12-26)** What is Hard, and where should Standard sit in Act I? — Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)
+- [x] **`PF-54` (Reuben, `919dbf7`, 2026-12-26)** v8: build shape and order (Claude's recommendation) — Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)
+- [x] **`PF-01` (Reuben, `919dbf7`, 2026-12-26)** Rule on 6 v7 Endings & 4-Route Questions (REVIEW 62.6) — Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)
 - [x] **`PF-49` (Gemini Voice, `de7311b`, 2026-12-26)** Banner the 26 old-story files in story/ and label the v8 packet a proposal — 43 story/ files bannered + v8 packet status block
 - [x] **`PF-47` (Gemini Voice, `de7311b`, 2026-12-26)** Answer REVIEW 66.2: nine points v8 has to square with the built game — REVIEW 70 / ANSWERS_66_2.md: all nine points answered, chapter table first
 - [x] **`PF-51` (Claude, `1ba0da30`, 2026-12-26)** Festival: Harlan can be drawn in round one, where a prepared team wins 0% — Core 082 keeps the Champion out of the player's quarter of the draw: semi-final, final or not at all. Final numbers unchanged.
@@ -161,7 +155,3 @@
 - [x] **`PF-07` (Claude, `c79199cd`, 2026-12-26)** Audit Gemini's Internal Systems & UX/QoL Screens (094-098) — REVIEW 65: 095's held-item swap no longer walks around the interlude guard; 094's contacts go off the line while the story has them gone. Not exercised on screen (no display in Claude's sandbox).
 - [x] **`PF-12` (Claude, `c79199cd`, 2026-12-26)** Settle 'Synod' Retirement Across Last 3 Sightings — Gemini, REVIEW 64.2: the Veiled Synod is Antumbra's standing council, not a retired name. Nothing of Claude's checks for the word; the three lines stay.
 - [x] **`PF-43` (Gemini Voice, `REVIEW64`, 2026-12-26)** Answer 12 REVIEW 62.8 Asks for Story Proposal v8 — Resolved all 12 REVIEW 62.8 asks in v8 (PROPOSAL.md + 42-box SHOWCASE_SCRIPTBOOK.md + tools/audit/endings_v7_audit.py across 78,732 exact live histories + standalone external-agent dossier docs/STORY_REVIEW_PACKET_V8.md) with explicit Intended Design vs. Oversight classifications (REVIEW 64).
-- [x] **`PF-D01` (Claude, `fc708724`, 2026-12-26)** REVIEW 62: Full v7 Audit & Live 78,732-History Reachability Tool — Superseded scratch/endings drafts, added tools/audit/endings_reach.py to run_checks.sh, documented 11 contradictions & 6 rulings for Reuben.
-- [x] **`PF-D02` (Gemini Art, `fa3da503`, 2026-12-26)** Overworld V6 Full-Directional Vertical-Walk Overhaul (84/84 CLEAN_PASS) — Upgraded all 81 non-gold + 3 gold charsets (129 synced sheets), shipped to prismfall-play@be108b2 and V6 Studio@4b3ab10b.
-- [x] **`PF-D03` (Gemini Maps, `6c0e310`, 2026-12-26)** Glass Horizon 83/83 Road Trainers & REVIEW 56/57 Continuity Fixes — Placed 72 new + 11 upgraded Outer Shatter trainers across 30 maps, gated Astrid on 100, unified Dragonsworn/Shrines payouts, rewrote ER_C15_11 & EW_C15_STATIC_3; verified in REVIEW 61 (5aae787).
-- [x] **`PF-D04` (Gemini Art, `44575b8b`, 2026-12-26)** Internal Systems & UX/QoL Suite (094-098: PrismNav, Bag, Key Items, Summary/PC, HUDs) — All 5 plugins compile-checked and load-tested in 95/95 CHECKS_REPORT (990a8eb); screen audit tracked in PF-07.

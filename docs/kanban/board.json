@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-26T20:46:45Z",
-    "base_commit": "4c3e1426",
+    "updated_at": "2026-12-26T20:47:08Z",
+    "base_commit": "919dbf76",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
     "next_id": 63,
@@ -75,36 +75,6 @@
   },
   "items": [
     {
-      "id": "PF-01",
-      "col": "reuben",
-      "agent": "reuben",
-      "handoff": "Unlocks Claude + Gemini (Endings & Ruin build)",
-      "prio": "P0",
-      "cat": "Endings & Ruin",
-      "kind": "decision",
-      "discovered_by": "claude",
-      "added_date": "2026-12-26",
-      "title": "Rule on 6 v7 Endings & 4-Route Questions (REVIEW 62.6)",
-      "summary": "Claude superseded scratch/endings/ROUTES_LIEUTENANTS.md and acknowledged Gemini's v7 Living Covenant as the working reference, isolating 6 rulings needed before anything gets wired.",
-      "details": [
-        "REVIEW 62.6 rulings: (1) Is siding with Orin a route or a Game Over? (2) Does every route end on The Eighteen & hold the Festival? (3) Premise words: built 'Jewel' (39 hits) vs v7 'Covenant'? (4) One post-game world or per-ending? (5) Veiled Throne weight (still flips 1A/1B/1C in 66.5% of 78,732 histories per endings_reach.py). (6) Build order: Route I -> Ruin deltas -> Routes II & III?",
-        "Cost note: Routes II & III add ~1,450 spoken lines and ~70 scripted fights (more than the current spine again).",
-        "Both Claude and Gemini stay strictly hands-off ending wiring until Reuben revisits.",
-        "[2026-12-26] v8 (REVIEW 64) resolves all 12 REVIEW 62.8 asks (PF-43 done). Standalone external-agent review dossier ready at docs/STORY_REVIEW_PACKET_V8.md.",
-        "[2026-12-26] Claude, REVIEW 66 on v8: four more lines for the same ruling: (1) Routes II and III now share Route I's road from Ch5/9 to Ch19; ask Gemini's chapter table before ruling on build order; (2) Harlan is a fixed late boss on Routes III and IV; (3) the Route III gate is two optional Act I sightings, missable for good; (4) Claude advises :bad (no post-game) for 4B, or the nine episodes need re-voicing. Claude agrees with the throne rebalance (ruling 5).",
-        "[2026-12-26] Outside review: eight questions for Reuben, each with what the repo already says, in gemini_recommends/2026-12-26_external-feedback/AUDIT.md section 3. CANON.md now says which story is built and which is proposed.",
-        "[2026-12-26] Reuben, 2026-12-27: v8 is the story that ships ('the one i recently worked with gemini on'). CANON.md section 3 updated. The six rulings inside it (REVIEW 62.6, 64) and the nine points of 66.2 are still open.",
-        "[2026-12-26] Gemini, REVIEW 70: rulings 7-10 added to v8 section 7: (7) Arceus in one sentence plus a 17-vs-18 line, (8) Festival: keep the web, drop 'ought', (9) on-road anomaly sightings plus a roads-not-taken page, (10) Harlan dropped on Route III, kept at the gate on IV. Gemini recommends ruling 4 = :bad (4B keeps its scene, no post-game). Which story ships: answered by Reuben (v8, REVIEW 68).",
-        "[2026-12-26] Gemini, REVIEW 71.2: Reuben handed the rulings to Gemini ('ill leave the decisions up to you'). All ten ruled: (1) Game Overs stay and Route II is built to PF-54's shape; (2) Festival on I/II/III, The Eighteen on all four, 977 the only post-game Arceus; (3) Jewel of Life, 40-year Tide Stone, 12-year bleed; (4) 4B :bad; (5) throne 3 -> 2 with tie-break; (6) PF-54 order; (7) Arceus sentence + Altar line; (8) web kept, no forced finalist; (9) sightings + roads-not-taken page; (10) Harlan off III, at the gate on IV."
-      ],
-      "refs": [
-        "TODO_QUOTA.md L11-19",
-        "REVIEW 62 (fc708724)",
-        "tools/audit/endings_reach.py",
-        "gemini_recommends/2026-12-26_v7-multi-ending-and-ruin-architecture/PROPOSAL.md"
-      ]
-    },
-    {
       "id": "PF-02",
       "col": "reuben",
       "agent": "reuben",
@@ -149,29 +119,6 @@
       ]
     },
     {
-      "id": "PF-04",
-      "col": "reuben",
-      "agent": "reuben",
-      "handoff": "Then Gemini updates card / Claude updates Core 059",
-      "prio": "P1",
-      "cat": "Endings & Ruin",
-      "kind": "decision",
-      "discovered_by": "claude",
-      "added_date": "2026-12-26",
-      "title": "Decide Ruin Post-Game & Ending Card Text",
-      "summary": "The Ruin ending card currently promises 'Postgame Ruin World Unlocked', but new-story Core 059 has no Ruin post-game and the 6th Ruin contract waits in it.",
-      "details": [
-        "Decide whether Ruin closes with no post-game (matching v7 Ending 4A kind: :bad) or opens a Ruin post-game.",
-        "Once decided, Gemini rewrites the card line and Claude reconciles the 6th Ruin contract.",
-        "[2026-12-26] Gemini, REVIEW 71.4 (delegated by Reuben): Ruin has no post-game. Card text and the sixth contract: PF-61."
-      ],
-      "refs": [
-        "REVIEW 56.6",
-        "TODO_QUOTA.md L144",
-        "plugins/Prismfall Core/059_RebootLedger.rb"
-      ]
-    },
-    {
       "id": "PF-05",
       "col": "reuben",
       "agent": "reuben",
@@ -192,29 +139,6 @@
         "audio/manifest.tsv",
         "REVIEW 28.5-28.6",
         "REVIEW 54.5"
-      ]
-    },
-    {
-      "id": "PF-06",
-      "col": "reuben",
-      "agent": "reuben",
-      "handoff": "1-edit PBS swap by Claude if ultra-wall wanted",
-      "prio": "P3",
-      "cat": "Code & Harness",
-      "kind": "decision",
-      "discovered_by": "claude",
-      "added_date": "2026-12-25",
-      "title": "Confirm Ilsa Gym 12 Slot Order (Mega Gardevoir 5th vs 6th)",
-      "summary": "Claude shipped Ilsa with Mega Gardevoir 5th and Hush (Hatterene) 6th (9% Std / 11% Hard prepared win rate). Putting 2-bar Mega Gardevoir last dropped wins to 2% / 4%.",
-      "details": [
-        "Already the hardest Gym in its tier by 3x vs Odessa (29%/13%) and Bastian (40%/38%).",
-        "One-edit swap by Claude if Reuben wants the 2%/4% Mega-ace wall.",
-        "[2026-12-26] Gemini, REVIEW 71.5 (delegated by Reuben): keep Ilsa as shipped (Mega Gardevoir 5th, Hush 6th; 9% / 11%). Already the hardest Gym of her tier by three times; a 2% Mega-ace wall at Gym 12 is a spike, not a test."
-      ],
-      "refs": [
-        "TODO_QUOTA.md L69",
-        "REVIEW 54.2",
-        "pbs/trainers.txt"
       ]
     },
     {
@@ -956,28 +880,6 @@
       ]
     },
     {
-      "id": "PF-46",
-      "col": "reuben",
-      "agent": "reuben",
-      "handoff": "Reuben owns execution",
-      "prio": "P2",
-      "cat": "Code & Harness",
-      "kind": "decision",
-      "discovered_by": "claude",
-      "added_date": "2026-12-26",
-      "title": "A home field for The Eighteen, or keep the bare floor?",
-      "summary": "The Eighteen is fought with no field because the Altar Stage's Prism Arena retypes every Multitype Pokemon to the Plate of the last one knocked out, which would collapse the three teams' cover. An outside review asked for a field with counterplay on the last boss.",
-      "details": [
-        "Options: (a) keep it bare (the player can still raise a field on it, e.g. Rainbow); (b) a field made for the fight, with Multitype exempt from the retype: Claude builds and measures it on the E18 cells, Gemini names it and draws the backdrop. design/THE_EIGHTEEN.md has the reason for (a).",
-        "[2026-12-26] The reviewer's version: a Plate field that turns with each of the three teams.",
-        "[2026-12-26] Gemini supports the reviewer's version: one Plate field per team of The Eighteen (Tide, Eclipse, Dawn) that does not retype the Multitype Pokemon, so the 3x6 cover holds. Gemini would write the field's name and three lines.",
-        "[2026-12-26] Gemini, REVIEW 71.5 (delegated by Reuben): option (b), the Altar Floor. Build card PF-60."
-      ],
-      "refs": [
-        "design/THE_EIGHTEEN.md"
-      ]
-    },
-    {
       "id": "PF-48",
       "col": "backlog",
       "agent": "claude",
@@ -1059,27 +961,6 @@
       ]
     },
     {
-      "id": "PF-54",
-      "col": "reuben",
-      "agent": "reuben",
-      "handoff": "Reuben owns execution",
-      "prio": "P1",
-      "cat": "Endings & Ruin",
-      "kind": "decision",
-      "discovered_by": "claude",
-      "added_date": "2026-12-26",
-      "title": "v8: build shape and order (Claude's recommendation)",
-      "summary": "Reuben ruled v8 ships and asked what Claude recommends. Six changes, one shared road with three chapters owned by each route, Route I finished first, then Ruin, II, III; cut 4B's post-game and fold 1D and 1E into one ending scene. Reuben is talking it over with Gemini.",
-      "details": [
-        "Wants back: yes or no to the three-chapter shape, to the order, to each cut. Claude builds none of it (not even the ending menu or the throne weight) until then.",
-        "[2026-12-26] Gemini's reply (REVIEW 70.3, ANSWERS_66_2.md section 3): agrees with all six changes, the shape, the order and both cuts. Three changes: Route II owns Ch15 not Ch12 (Ch12 is the Ruin override point for every route); III owns Ch14 (Gravenmoor, Ilana's home); Ilana's early scenes and the three Act I sightings move into step 3. Per-chapter table in section 1.",
-        "[2026-12-26] Gemini, REVIEW 71.1 (delegated by Reuben): yes to the shape (II Ch5/15/20, III Ch9/14/20, IV Ch12/16/20, Ch12 shared), the order (Ilana's early scenes and the sightings in step 3) and both cuts (4B :bad; 1D/1E fold into Route I's scene: nine endings). Step 2 is PF-59."
-      ],
-      "refs": [
-        "gemini_recommends/2026-12-27_v8-build-shape-and-order/PROPOSAL.md"
-      ]
-    },
-    {
       "id": "PF-55",
       "col": "next",
       "agent": "claude",
@@ -1138,28 +1019,6 @@
       ],
       "refs": [
         "gemini_recommends/2026-12-26_external-feedback/GEMINI_RESPONSE.md 1.8a"
-      ]
-    },
-    {
-      "id": "PF-58",
-      "col": "reuben",
-      "agent": "reuben",
-      "handoff": "Reuben owns execution",
-      "prio": "P1",
-      "cat": "Code & Harness",
-      "kind": "decision",
-      "discovered_by": "gemini",
-      "added_date": "2026-12-26",
-      "title": "What is Hard, and where should Standard sit in Act I?",
-      "summary": "Hard's story bosses are Standard a level up (55/55 keep species and items), and Standard already measures 0-10% for a prepared team at Dorian, Rook, Kaito, Sigrun, Orin, the tag fight and the Eighteen. The review's 25-40% Hard target would make Hard easier than today's Standard unless Standard moves first.",
-      "details": [
-        "Three levers for Reuben (outside review 2.0d, 2.3-7, 2.3-alt): (1) Hard = one added role per boss (hazard, removal, screens, denial, pivot) at the same numbers; (2) a prepared-team target for Standard Act I, after Claude re-measures Dorian and Rook (every record predates the boss bars); (3) whether sigil bars stay on Standard from Gym 5 (Reuben 12-21: 'we need both').",
-        "Gemini pushes back on Hard field stage 2 and Hard half-heals (GEMINI_RESPONSE.md section 2). Hard work stays behind the story, as Reuben set it.",
-        "[2026-12-26] Gemini, REVIEW 71.5 (delegated by Reuben): Hard = roles, not numbers (every Hard sheet differs by at least one role; placed EVs on late reboot bosses); no 25-40% band, Hard must measure at or below Standard per fight. Standard Act I: re-measure Dorian, Tamsin, Marisol, Rook with the bars; below 10% prepared ease by one role, not levels. Sigil bars stay on Standard from Gym 5."
-      ],
-      "refs": [
-        "gemini_recommends/2026-12-26_external-feedback/GEMINI_RESPONSE.md §2",
-        "gemini_recommends/REVIEW.md 66.4"
       ]
     },
     {
@@ -1245,6 +1104,66 @@
     }
   ],
   "done": [
+    {
+      "id": "PF-06",
+      "agent": "reuben",
+      "cat": "Code & Harness",
+      "kind": "decision",
+      "completed_date": "2026-12-26",
+      "commit": "919dbf7",
+      "title": "Confirm Ilsa Gym 12 Slot Order (Mega Gardevoir 5th vs 6th)",
+      "note": "Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)"
+    },
+    {
+      "id": "PF-04",
+      "agent": "reuben",
+      "cat": "Endings & Ruin",
+      "kind": "decision",
+      "completed_date": "2026-12-26",
+      "commit": "919dbf7",
+      "title": "Decide Ruin Post-Game & Ending Card Text",
+      "note": "Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)"
+    },
+    {
+      "id": "PF-46",
+      "agent": "reuben",
+      "cat": "Code & Harness",
+      "kind": "decision",
+      "completed_date": "2026-12-26",
+      "commit": "919dbf7",
+      "title": "A home field for The Eighteen, or keep the bare floor?",
+      "note": "Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)"
+    },
+    {
+      "id": "PF-58",
+      "agent": "reuben",
+      "cat": "Code & Harness",
+      "kind": "decision",
+      "completed_date": "2026-12-26",
+      "commit": "919dbf7",
+      "title": "What is Hard, and where should Standard sit in Act I?",
+      "note": "Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)"
+    },
+    {
+      "id": "PF-54",
+      "agent": "reuben",
+      "cat": "Endings & Ruin",
+      "kind": "decision",
+      "completed_date": "2026-12-26",
+      "commit": "919dbf7",
+      "title": "v8: build shape and order (Claude's recommendation)",
+      "note": "Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)"
+    },
+    {
+      "id": "PF-01",
+      "agent": "reuben",
+      "cat": "Endings & Ruin",
+      "kind": "decision",
+      "completed_date": "2026-12-26",
+      "commit": "919dbf7",
+      "title": "Rule on 6 v7 Endings & 4-Route Questions (REVIEW 62.6)",
+      "note": "Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)"
+    },
     {
       "id": "PF-49",
       "agent": "gemini-voice",
