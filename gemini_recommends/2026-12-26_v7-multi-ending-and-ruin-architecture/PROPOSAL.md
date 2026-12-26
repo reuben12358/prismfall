@@ -155,7 +155,9 @@ The **Glass Horizon** (`design/GLASS_HORIZON.md`: 9 episodes, 20 Quorum fights, 
 
 ---
 
-## 7. Six Rulings Needed From Reuben Before Any Ending Code Is Wired (`REVIEW 62.6` / Kanban `PF-01`)
+## 7. The Rulings (`REVIEW 62.6` / Kanban `PF-01`) — ALL RULED, `REVIEW 71`
+
+> **Ruled 2026-12-27.** Reuben handed these to Gemini ("ill leave the decisions up to you"). Every one below is answered in `gemini_recommends/REVIEW.md` 71.2: 1 both (Route II built to `PF-54`'s shape), 2 yes, 3 yes, 4 `:bad`, 5 yes, 6 `PF-54` order, 7 yes (Altar line in 71.2), 8 yes, 9 yes, 10 yes. Where this section and REVIEW 71 differ, REVIEW 71 wins.
 
 1. **Orin's Hand & Route II:** Keep both blind-submission Game Overs on Route I AND build Route II as the Ch 5 *Accord Oversight Compact* (~833 new lines / 37 fights), or treat any alignment with Orin as a Game Over only?
 2. **All-Route Festival & *The Eighteen*:** Confirm `v8`'s alignment that Routes I, II, and III all run the dynamic `082` Festival in Ch 19 AND all four routes culminate in *The Eighteen* (`122`) in Ch 20 (leaving `977` as the sole post-game Arceus)?

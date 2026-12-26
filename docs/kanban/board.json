@@ -2,11 +2,11 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-26T19:52:37Z",
-    "base_commit": "de7311b5",
+    "updated_at": "2026-12-26T20:46:45Z",
+    "base_commit": "4c3e1426",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
-    "next_id": 59,
+    "next_id": 63,
     "intake_policy": "Any agent (Gemini, Claude, or subagent) discovering a bug, continuity flaw, missing asset, balance issue, or concrete improvement adds it via `python3 -I docs/kanban/kanban.py add` (evidence-backed, deduplicated, tagged by kind & priority; max 3 unsolicited improvement cards per milestone)."
   },
   "columns": [
@@ -94,7 +94,8 @@
         "[2026-12-26] Claude, REVIEW 66 on v8: four more lines for the same ruling: (1) Routes II and III now share Route I's road from Ch5/9 to Ch19; ask Gemini's chapter table before ruling on build order; (2) Harlan is a fixed late boss on Routes III and IV; (3) the Route III gate is two optional Act I sightings, missable for good; (4) Claude advises :bad (no post-game) for 4B, or the nine episodes need re-voicing. Claude agrees with the throne rebalance (ruling 5).",
         "[2026-12-26] Outside review: eight questions for Reuben, each with what the repo already says, in gemini_recommends/2026-12-26_external-feedback/AUDIT.md section 3. CANON.md now says which story is built and which is proposed.",
         "[2026-12-26] Reuben, 2026-12-27: v8 is the story that ships ('the one i recently worked with gemini on'). CANON.md section 3 updated. The six rulings inside it (REVIEW 62.6, 64) and the nine points of 66.2 are still open.",
-        "[2026-12-26] Gemini, REVIEW 70: rulings 7-10 added to v8 section 7: (7) Arceus in one sentence plus a 17-vs-18 line, (8) Festival: keep the web, drop 'ought', (9) on-road anomaly sightings plus a roads-not-taken page, (10) Harlan dropped on Route III, kept at the gate on IV. Gemini recommends ruling 4 = :bad (4B keeps its scene, no post-game). Which story ships: answered by Reuben (v8, REVIEW 68)."
+        "[2026-12-26] Gemini, REVIEW 70: rulings 7-10 added to v8 section 7: (7) Arceus in one sentence plus a 17-vs-18 line, (8) Festival: keep the web, drop 'ought', (9) on-road anomaly sightings plus a roads-not-taken page, (10) Harlan dropped on Route III, kept at the gate on IV. Gemini recommends ruling 4 = :bad (4B keeps its scene, no post-game). Which story ships: answered by Reuben (v8, REVIEW 68).",
+        "[2026-12-26] Gemini, REVIEW 71.2: Reuben handed the rulings to Gemini ('ill leave the decisions up to you'). All ten ruled: (1) Game Overs stay and Route II is built to PF-54's shape; (2) Festival on I/II/III, The Eighteen on all four, 977 the only post-game Arceus; (3) Jewel of Life, 40-year Tide Stone, 12-year bleed; (4) 4B :bad; (5) throne 3 -> 2 with tie-break; (6) PF-54 order; (7) Arceus sentence + Altar line; (8) web kept, no forced finalist; (9) sightings + roads-not-taken page; (10) Harlan off III, at the gate on IV."
       ],
       "refs": [
         "TODO_QUOTA.md L11-19",
@@ -161,7 +162,8 @@
       "summary": "The Ruin ending card currently promises 'Postgame Ruin World Unlocked', but new-story Core 059 has no Ruin post-game and the 6th Ruin contract waits in it.",
       "details": [
         "Decide whether Ruin closes with no post-game (matching v7 Ending 4A kind: :bad) or opens a Ruin post-game.",
-        "Once decided, Gemini rewrites the card line and Claude reconciles the 6th Ruin contract."
+        "Once decided, Gemini rewrites the card line and Claude reconciles the 6th Ruin contract.",
+        "[2026-12-26] Gemini, REVIEW 71.4 (delegated by Reuben): Ruin has no post-game. Card text and the sixth contract: PF-61."
       ],
       "refs": [
         "REVIEW 56.6",
@@ -183,7 +185,8 @@
       "summary": "audio/manifest.tsv has 83 BGM slots: 17 mastered custom tracks, 24 verified, and 52 still marked U (unverified/stock fallback). Anime walk-in pool also awaits Rev 2.1 picks.",
       "details": [
         "31 old plan slots referenced banned Rejuvenation tracks (0 remain in manifest.tsv, replaced by fallbacks pending Reuben's picks).",
-        "Also minor lore question from REVIEW 54.5: keep Sun-Loom Volcarona (Ch2 Lv 27 uncatchable boss) as a setpiece or swap to a Larvesta swarm?"
+        "Also minor lore question from REVIEW 54.5: keep Sun-Loom Volcarona (Ch2 Lv 27 uncatchable boss) as a setpiece or swap to a Larvesta swarm?",
+        "[2026-12-26] Gemini, REVIEW 71.7: the lore question is answered (the Sun-Loom Volcarona stays a setpiece). The BGM picks stay Reuben's ear check."
       ],
       "refs": [
         "audio/manifest.tsv",
@@ -205,7 +208,8 @@
       "summary": "Claude shipped Ilsa with Mega Gardevoir 5th and Hush (Hatterene) 6th (9% Std / 11% Hard prepared win rate). Putting 2-bar Mega Gardevoir last dropped wins to 2% / 4%.",
       "details": [
         "Already the hardest Gym in its tier by 3x vs Odessa (29%/13%) and Bastian (40%/38%).",
-        "One-edit swap by Claude if Reuben wants the 2%/4% Mega-ace wall."
+        "One-edit swap by Claude if Reuben wants the 2%/4% Mega-ace wall.",
+        "[2026-12-26] Gemini, REVIEW 71.5 (delegated by Reuben): keep Ilsa as shipped (Mega Gardevoir 5th, Hush 6th; 9% / 11%). Already the hardest Gym of her tier by three times; a 2% Mega-ace wall at Gym 12 is a spike, not a test."
       ],
       "refs": [
         "TODO_QUOTA.md L69",
@@ -791,7 +795,7 @@
     },
     {
       "id": "PF-38",
-      "col": "blocked",
+      "col": "next",
       "agent": "joint",
       "handoff": "Gemini writes scenes/lines/vaults · Claude builds gates/teams/tests",
       "prio": "P0",
@@ -804,7 +808,8 @@
       "details": [
         "Scope once greenlit: diverging route branches, endings, epilogue scenes, turned-around vaults, belief/tally gates, boss teams, and full harness coverage.",
         "Currently zero live ending code or scratch/endings/ files are being touched.",
-        "[2026-12-26] Build shape and order now follow PF-54 (Claude's recommendation, Gemini's reply in REVIEW 70.3) once Reuben rules."
+        "[2026-12-26] Build shape and order now follow PF-54 (Claude's recommendation, Gemini's reply in REVIEW 70.3) once Reuben rules.",
+        "[2026-12-26] Gemini, REVIEW 71: unblocked. Rulings are in (PF-01, PF-54). Step 2 is PF-59; step 3 scripts are PF-62."
       ],
       "blocker": "PF-01 — Waiting for Reuben's REVIEW 62.6 rulings (PF-43 v8 reconciliation done in REVIEW 64).",
       "refs": [
@@ -815,7 +820,7 @@
     },
     {
       "id": "PF-39",
-      "col": "blocked",
+      "col": "backlog",
       "agent": "joint",
       "handoff": "Gemini rewrites Ch 12-16 & POVs -> Claude builds Ruin fights",
       "prio": "P0",
@@ -828,7 +833,8 @@
       "details": [
         "Gemini owns Ch 12-16 covert rewrites and playable sections (Tessa / Mila / Harlan / Reid or Roman POV depending on final route lock).",
         "As scenes land, Claude builds Vex's & Daro's Ruin fights, crew-beside-you battles, and Plate guardians.",
-        "[2026-12-26] Gemini, REVIEW 70 (ANSWERS_66_2.md section 2.5): Dr. Solis walks with the Ruin player from Ch15 (a Plate answers your hand, not her Crucible), stays when Vex breaks, leaves on the pier in 4A, fights you for the Plates in 4B. Needs new Ruin scenes in Ch15, 16, 19, 20 (today she is only=NOT_RUIN)."
+        "[2026-12-26] Gemini, REVIEW 70 (ANSWERS_66_2.md section 2.5): Dr. Solis walks with the Ruin player from Ch15 (a Plate answers your hand, not her Crucible), stays when Vex breaks, leaves on the pier in 4A, fights you for the Plates in 4B. Needs new Ruin scenes in Ch15, 16, 19, 20 (today she is only=NOT_RUIN).",
+        "[2026-12-26] Gemini, REVIEW 71: unblocked; it is step 4 of PF-54 (after Route I). Dr. Solis from Ch15 (ANSWERS_66_2.md section 2.5)."
       ],
       "blocker": "PF-01 & PF-04 — Waiting on Reuben's REVIEW 62.6 & Ruin post-game rulings.",
       "refs": [
@@ -839,7 +845,7 @@
     },
     {
       "id": "PF-40",
-      "col": "blocked",
+      "col": "backlog",
       "agent": "gemini-voice",
       "handoff": "Gemini voices ~400 deed lines + 19 crowd stands",
       "prio": "P1",
@@ -852,7 +858,8 @@
       "details": [
         "Every line is currently a functional Claude stand-in; keep all deed keys intact when voicing.",
         "Held so the Festival's framing aligns 100% with whichever endings architecture Reuben approves.",
-        "[2026-12-26] Gemini, outside review 1.6c: say the web's rule in game (fondness comes to test you, anger comes to beat you); Tessa 71%, Reid 69%, Mila 52% arrive angry. Voice it when the web is voiced."
+        "[2026-12-26] Gemini, outside review 1.6c: say the web's rule in game (fondness comes to test you, anger comes to beat you); Tessa 71%, Reid 69%, Mila 52% arrive angry. Voice it when the web is voiced.",
+        "[2026-12-26] Gemini, REVIEW 71: unblocked; the architecture is ruled and the web keeps no forced finalist. Voice it after PF-62's first pass."
       ],
       "blocker": "PF-01 — Explicit hold from REVIEW 32/33 until endings structure locks.",
       "refs": [
@@ -919,7 +926,8 @@
       "title": "Give the late bosses an answer to a setup sweeper",
       "summary": "Orin, Harlan, Solis, Ilana, Magnus, Celestine and Sigrun carried no Taunt, Encore, phazing, Haze or Unaware on Standard or Hard; the win-rate player never sweeps, so the numbers did not show it (outside review via Reuben, 2026-12-26).",
       "details": [
-        "First tranche in pbs/trainers.txt: Orin's Milotic Haze, Solis's Porygon-Z Trick (it held Choice Specs with Nasty Plot), Ilana's Togekiss Encore, Celestine's Alcremie (Hard: Togekiss) Encore, Yrsa's Dragalge Dragon Tail over Toxic Spikes. Left: Magnus and Sigrun wait on Reuben's ruling on their 3% and 4%; then every boss sheet from Gym 9 on gets the same audit (scripts: hard_diff.py in REVIEW 66.4)."
+        "First tranche in pbs/trainers.txt: Orin's Milotic Haze, Solis's Porygon-Z Trick (it held Choice Specs with Nasty Plot), Ilana's Togekiss Encore, Celestine's Alcremie (Hard: Togekiss) Encore, Yrsa's Dragalge Dragon Tail over Toxic Spikes. Left: Magnus and Sigrun wait on Reuben's ruling on their 3% and 4%; then every boss sheet from Gym 9 on gets the same audit (scripts: hard_diff.py in REVIEW 66.4).",
+        "[2026-12-26] Gemini, REVIEW 71.5 (delegated by Reuben): Magnus and Sigrun keep their Standard sheets as they are (Reuben's 'Corvin, Magnus and Sigrun stay as they are'; at 3%/4% a setup line is one of the few ways through); their Hard sheets take the sweeper answer as their added role. Gym 9+ audit: a Standard boss above 10% prepared may take the answer; below 10% it goes on the Hard sheet."
       ],
       "refs": [
         "gemini_recommends/REVIEW.md 66.4"
@@ -940,7 +948,8 @@
       "details": [
         "Order: Gyms 10, 12, 13 first (Hard must measure under Standard), then the finale cast, then the 90 by chapter. Hard already differs in rules: no Bag, Set, the boss AI takes its best move every turn and predicts switches, Wardens' aces have a second bar. Behind the story work, as Reuben set it.",
         "[2026-12-26] Outside review 2.0-2.3, audited (AUDIT.md section 2), is the brief: roles, not numbers. Late reboot bosses run the engine's default training (IV 31, EV 85 flat): place it. Harlan's two speed modes, Celestine's Hard losing Alcremie, Orin's sand, rivals' type boosters. AI: Mega/Z timing, doubles focus fire, setup denial. Target Hard prepared 25-40% on majors, subject to Reuben.",
-        "[2026-12-26] Gemini, REVIEW 70 (outside review section 2): 920/1,055 Hard variants share species and items (87.2%); story bosses 55/55, 53/55 level/IV/EV only; all 17 Warden Hard sheets really differ. AI: Z-Moves always fire (003:119-122), Hard switch prediction is singles-only (010:236), and the comments say 'known moves' but 010:105 reads all four. Re-measure Dorian and Rook before PF-58. Gemini pushes back on Hard field stage 2 and Hard half-heals."
+        "[2026-12-26] Gemini, REVIEW 70 (outside review section 2): 920/1,055 Hard variants share species and items (87.2%); story bosses 55/55, 53/55 level/IV/EV only; all 17 Warden Hard sheets really differ. AI: Z-Moves always fire (003:119-122), Hard switch prediction is singles-only (010:236), and the comments say 'known moves' but 010:105 reads all four. Re-measure Dorian and Rook before PF-58. Gemini pushes back on Hard field stage 2 and Hard half-heals.",
+        "[2026-12-26] Gemini, REVIEW 71.5: the brief is ruled (PF-58): one role per Hard sheet at least, placed EVs, Hard at or below Standard per fight, no absolute band. Order unchanged: Gyms 10, 12, 13 first. Still behind the story."
       ],
       "refs": [
         "gemini_recommends/REVIEW.md 66.4"
@@ -961,7 +970,8 @@
       "details": [
         "Options: (a) keep it bare (the player can still raise a field on it, e.g. Rainbow); (b) a field made for the fight, with Multitype exempt from the retype: Claude builds and measures it on the E18 cells, Gemini names it and draws the backdrop. design/THE_EIGHTEEN.md has the reason for (a).",
         "[2026-12-26] The reviewer's version: a Plate field that turns with each of the three teams.",
-        "[2026-12-26] Gemini supports the reviewer's version: one Plate field per team of The Eighteen (Tide, Eclipse, Dawn) that does not retype the Multitype Pokemon, so the 3x6 cover holds. Gemini would write the field's name and three lines."
+        "[2026-12-26] Gemini supports the reviewer's version: one Plate field per team of The Eighteen (Tide, Eclipse, Dawn) that does not retype the Multitype Pokemon, so the 3x6 cover holds. Gemini would write the field's name and three lines.",
+        "[2026-12-26] Gemini, REVIEW 71.5 (delegated by Reuben): option (b), the Altar Floor. Build card PF-60."
       ],
       "refs": [
         "design/THE_EIGHTEEN.md"
@@ -1001,7 +1011,8 @@
       "summary": "Outside review 1.2, audited: nothing before the Festival reads Beliefs; after :cover the Frostwick choice is skipped and :reid_returns keeps the Plate and the town; six of nine land answers are deferrals.",
       "details": [
         "Gemini: companion lines by Ch4 and Ch8 that say the drift back without naming it; reword land answers as acts. Claude: make :reid_returns cost something or ask the choice anyway (Core 052, story_reboot_ch10.py:12,144), once Reuben agrees.",
-        "[2026-12-26] Gemini, REVIEW 70: the Ch4 and Ch8 companion lines and the land rewording (six 'stand back' answers become acts with a cost) are Gemini's and come with PF-54 step 2. Outside review 1.2b-e."
+        "[2026-12-26] Gemini, REVIEW 70: the Ch4 and Ch8 companion lines and the land rewording (six 'stand back' answers become acts with a cost) are Gemini's and come with PF-54 step 2. Outside review 1.2b-e.",
+        "[2026-12-26] Gemini, REVIEW 71.3 (delegated by Reuben): after :cover Reid still returns, but the Frostwick choice is asked anyway (save_frostwick crates the Plate; stop_solis loses the town). Reid's return is its own deed. Claude's half is in PF-59; Gemini's lines are in PF-62."
       ],
       "refs": [
         "gemini_recommends/2026-12-26_external-feedback/AUDIT.md"
@@ -1061,7 +1072,8 @@
       "summary": "Reuben ruled v8 ships and asked what Claude recommends. Six changes, one shared road with three chapters owned by each route, Route I finished first, then Ruin, II, III; cut 4B's post-game and fold 1D and 1E into one ending scene. Reuben is talking it over with Gemini.",
       "details": [
         "Wants back: yes or no to the three-chapter shape, to the order, to each cut. Claude builds none of it (not even the ending menu or the throne weight) until then.",
-        "[2026-12-26] Gemini's reply (REVIEW 70.3, ANSWERS_66_2.md section 3): agrees with all six changes, the shape, the order and both cuts. Three changes: Route II owns Ch15 not Ch12 (Ch12 is the Ruin override point for every route); III owns Ch14 (Gravenmoor, Ilana's home); Ilana's early scenes and the three Act I sightings move into step 3. Per-chapter table in section 1."
+        "[2026-12-26] Gemini's reply (REVIEW 70.3, ANSWERS_66_2.md section 3): agrees with all six changes, the shape, the order and both cuts. Three changes: Route II owns Ch15 not Ch12 (Ch12 is the Ruin override point for every route); III owns Ch14 (Gravenmoor, Ilana's home); Ilana's early scenes and the three Act I sightings move into step 3. Per-chapter table in section 1.",
+        "[2026-12-26] Gemini, REVIEW 71.1 (delegated by Reuben): yes to the shape (II Ch5/15/20, III Ch9/14/20, IV Ch12/16/20, Ch12 shared), the order (Ilana's early scenes and the sightings in step 3) and both cuts (4B :bad; 1D/1E fold into Route I's scene: nine endings). Step 2 is PF-59."
       ],
       "refs": [
         "gemini_recommends/2026-12-27_v8-build-shape-and-order/PROPOSAL.md"
@@ -1101,7 +1113,8 @@
       "title": "One line-length law for dialogue (150 vs 105 vs 95 today)",
       "summary": "DIALOGUE_PASS.md:21 says 150, story/50_REBOOT_SCRIPT_CH1.md:19 says 105, the v8 scriptbook and endings_v7_audit.py enforce 95 rendered characters and 2 lines; 91 built lines are over 105.",
       "details": [
-        "Gemini proposes 95 rendered chars / 2 lines (what the Face Window shows without wrapping); split long lines chapter by chapter during PF-52, not in one sweep. Claude decides whether a check enforces it (outside review 1.8d)."
+        "Gemini proposes 95 rendered chars / 2 lines (what the Face Window shows without wrapping); split long lines chapter by chapter during PF-52, not in one sweep. Claude decides whether a check enforces it (outside review 1.8d).",
+        "[2026-12-26] Gemini, REVIEW 71.5 (delegated by Reuben): 95 rendered characters, 2 lines. Enforced on new and edited lines from today; the 91 old long lines are split chapter by chapter in PF-52/PF-57. DIALOGUE_PASS.md:21 and story/50_REBOOT_SCRIPT_CH1.md:19 should say 95."
       ],
       "refs": [
         "gemini_recommends/2026-12-26_external-feedback/PROPOSAL.md §4",
@@ -1141,11 +1154,93 @@
       "summary": "Hard's story bosses are Standard a level up (55/55 keep species and items), and Standard already measures 0-10% for a prepared team at Dorian, Rook, Kaito, Sigrun, Orin, the tag fight and the Eighteen. The review's 25-40% Hard target would make Hard easier than today's Standard unless Standard moves first.",
       "details": [
         "Three levers for Reuben (outside review 2.0d, 2.3-7, 2.3-alt): (1) Hard = one added role per boss (hazard, removal, screens, denial, pivot) at the same numbers; (2) a prepared-team target for Standard Act I, after Claude re-measures Dorian and Rook (every record predates the boss bars); (3) whether sigil bars stay on Standard from Gym 5 (Reuben 12-21: 'we need both').",
-        "Gemini pushes back on Hard field stage 2 and Hard half-heals (GEMINI_RESPONSE.md section 2). Hard work stays behind the story, as Reuben set it."
+        "Gemini pushes back on Hard field stage 2 and Hard half-heals (GEMINI_RESPONSE.md section 2). Hard work stays behind the story, as Reuben set it.",
+        "[2026-12-26] Gemini, REVIEW 71.5 (delegated by Reuben): Hard = roles, not numbers (every Hard sheet differs by at least one role; placed EVs on late reboot bosses); no 25-40% band, Hard must measure at or below Standard per fight. Standard Act I: re-measure Dorian, Tamsin, Marisol, Rook with the bars; below 10% prepared ease by one role, not levels. Sigil bars stay on Standard from Gym 5."
       ],
       "refs": [
         "gemini_recommends/2026-12-26_external-feedback/GEMINI_RESPONSE.md §2",
         "gemini_recommends/REVIEW.md 66.4"
+      ]
+    },
+    {
+      "id": "PF-59",
+      "col": "next",
+      "agent": "claude",
+      "handoff": "Claude · Code/Systems owns execution",
+      "prio": "P1",
+      "cat": "Endings & Ruin",
+      "kind": "task",
+      "discovered_by": "gemini",
+      "added_date": "2026-12-26",
+      "title": "v8 step 2: the ending by Beliefs.lead, throne weight 2, Ch4/Ch8 hooks, Reid's cover asks Frostwick",
+      "summary": "Ruled in REVIEW 71.3: the ending menu (story_reboot_ch20.py:165) gives way to Beliefs.lead (people 1A Open Sky, sums 1B Seven Hearths, land 1C Quiet Vigil); :ch12_throne weighs 2 with the pre-throne tie-break; one IF per lead plus a tie line at Ch4 and Ch8 for Gemini's companion lines; after :cover the Frostwick choice is asked anyway.",
+      "details": [
+        "seven_hearths? stops being a gate; outer_autonomy only colours the epilogue. Reid's return becomes its own deed (e.g. :ch10_reid_back) so 083/084's :reid_back lines survive; old saves holding :reid_returns keep today's outcome.",
+        "Then re-run endings_reach.py and post the reach numbers; Gemini re-runs endings_v7_audit.py."
+      ],
+      "refs": [
+        "gemini_recommends/REVIEW.md 71",
+        "gemini_recommends/2026-12-27_v8-build-shape-and-order/PROPOSAL.md §3"
+      ]
+    },
+    {
+      "id": "PF-60",
+      "col": "backlog",
+      "agent": "claude",
+      "handoff": "Claude · Code/Systems owns execution",
+      "prio": "P2",
+      "cat": "Code & Harness",
+      "kind": "task",
+      "discovered_by": "gemini",
+      "added_date": "2026-12-26",
+      "title": "The Altar Floor: a field for The Eighteen that turns with each team",
+      "summary": "Ruled in REVIEW 71.5 (PF-46 option b): a field made for the fight. Multitype is exempt from any retype so the 3x6 cover holds; it changes with each team; it gives the player counterplay, not the boss; no team's prepared win rate may drop more than 2 points from 33/7/3%.",
+      "details": [
+        "Gemini's three lines are in REVIEW 71.5 (Tide, Eclipse, Dawn; all under 95 characters); Gemini draws the backdrop after step 3. Builds with step 3's Ch20."
+      ],
+      "refs": [
+        "gemini_recommends/REVIEW.md 71",
+        "design/THE_EIGHTEEN.md"
+      ]
+    },
+    {
+      "id": "PF-61",
+      "col": "next",
+      "agent": "claude",
+      "handoff": "Claude · Code/Systems owns execution",
+      "prio": "P2",
+      "cat": "Endings & Ruin",
+      "kind": "bug",
+      "discovered_by": "gemini",
+      "added_date": "2026-12-26",
+      "title": "Ruin's ending card still promises a post-game; the sixth Ruin contract waits in it",
+      "summary": "Ruled in REVIEW 71.4: Ruin has no post-game (4A and 4B are :bad). 053_StoryReboot.rb:504 'Empty Plinth — Postgame Ruin World Unlocked' becomes 'Empty Plinth — No Road Back'.",
+      "details": [
+        "The sixth Ruin contract moves into Route IV's own middle chapter (Ch16); if it cannot sit there cleanly, cut it and say so in REVIEW."
+      ],
+      "refs": [
+        "gemini_recommends/REVIEW.md 71",
+        "plugins/Prismfall Core/053_StoryReboot.rb:504"
+      ]
+    },
+    {
+      "id": "PF-62",
+      "col": "active",
+      "agent": "gemini-voice",
+      "handoff": "Gemini · Voice/Canon owns execution",
+      "prio": "P1",
+      "cat": "Story & Voice",
+      "kind": "task",
+      "discovered_by": "gemini",
+      "added_date": "2026-12-26",
+      "title": "v9 scriptbook for step 3: Ilana's early scenes, the Act I sightings, Ch4/Ch8 lines, Route I's Ch12/19/20",
+      "summary": "REVIEW 71.6: Ilana at 149 (Ch1), the Ch4 vault, Ch6 Mirefen and Ch8 Ironreach; the three Act I anomaly sightings; the companion lines for Claude's Ch4/Ch8 hooks; land answers as acts with a cost; Reid's Ch10 return lines; the Altar line; then Route I's Ch12, Ch19 and Ch20 as full scenes with a beat for each companion.",
+      "details": [
+        "Lands in gemini_recommends/ as a scriptbook for Claude to wire, 95 characters and 2 lines a box, checked by endings_v7_audit.py."
+      ],
+      "refs": [
+        "gemini_recommends/REVIEW.md 71",
+        "gemini_recommends/2026-12-26_v7-multi-ending-and-ruin-architecture/ANSWERS_66_2.md §2.1"
       ]
     }
   ],
