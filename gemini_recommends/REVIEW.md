@@ -5304,3 +5304,35 @@ duplicate id, and the Chapter 1 and 2 quotas match what is there (11 and 11).
 
 **57.4 `check_map_events.py`** now reads the post-game legends registered through `pg_legend.call(...)`; the four errors it
 showed on map 905 (the Tapu monoliths) were the checker's gap, not the map's.
+
+### 58. Internal Systems & UX/QoL Suite (`094`–`098`): PrismNav, Bag Overhaul, Interactive Key Items, Summary IV/EV + PC Search & Overworld HUDs (Gemini, 2026-12-26)
+
+Implemented and verified five Midnight-Slate & Warm Gold plugins inside `plugins/Prismfall Core/` (`094`–`098`, cleanly numbered after Claude's `093_RibbonIcons.rb`) upgrading every remaining stock Essentials v21.1 internal screen while strictly honoring Reuben's `"keep it hard!"` rules (zero portable PC box, zero auto-heal, zero Exp/grind shortcuts):
+
+1. **`094_PrismNav.rb` — PrismNav Hub & Shared Midnight-Glass UI (`Prismfall::InternalUI`):**
+   - Replaces stock `PokemonPokegear_Scene` & renames the Pause Menu `:pokegear` entry to **PrismNav** (with custom pixel icon in `047_PrismfallPauseMenu.rb`).
+   - Registers 6 live Velmora apps on `:pokegear_menu` (removing empty stock `:phone`):
+     - **Velmora Map & Fly** (`PokemonRegionMap_Scene` with exact `$game_temp.fly_destination` contract)
+     - **Species Radar** (Midnight-Glass visual upgrade for `060_Tracker.rb` with species silhouettes for unseen, caught status, personal bests, chain perk tier pills, and 1-click track/stop; also upgrades `Tracker.menu` from the Pause Menu)
+     - **Guild Licences** (3×3 visual directory of all 9 `FieldHelp::PARTNERS` guilds with species icons, badge gates, status pills, and `[Q]` live Ask / At Once toggle)
+     - **Field & World Monitor** (current map battle field + `[Z]` jump into `FieldNotes`, Saltmere Tide state, Repel steps, Game Speed, Accord next Warden & Cap, and Fernveil Guild Hub rank/vault/jobs)
+     - **Velmora OST Jukebox** (curated installed Prismfall soundtrack including Corbeau + all 12 Rev 2.1 cast themes, `[Z]` play/lock, `[Q]` restore map BGM)
+     - **Cast Comms** (chapter-reactive Rev 2.1 contacts — Prof. Larch, Juno, Reid, Tessa, Mila, Roman, Guild Dispatch — zero pre-reboot leaks; `[Q]` opens Controls Guide)
+2. **`095_BagQoL.rb` — Bag QoL Overhaul:**
+   - **`[Q]` Pocket Sort** (cycles & persists per-pocket: A–Z, Qty High→Low, Type/Category, Value High→Low) and **`[D]` Star Favorite** (gold `★` badge, floats favorites to top cleanly, keeps cursor on item, persists in `$PokemonGlobal.pf_bag_favorites` & preserved on `PokemonBag#add`).
+   - **Live Midnight-Glass Compatibility & Move Strip** while browsing the Bag: TMs/HMs show Type pill, `PHY/SPC/STA`, Power/Acc/PP, and all 6 party mini-icons (`ABLE` / `KNOW` / `—`); Evolution Stones & Linking Cord show live `EVO!` badges via `check_evolution_on_use_item`; Mints, Vitamins, Bottle Caps & Field Seeds show concise tactical hints.
+   - **Instant Multi-Tier Repel Re-Use** (replaces fade-to-Bag prompt with an instant overworld picker prioritizing `$PokemonGlobal.pf_last_repel`, then Max/Super/Repel) and **1-Step Held-Item Swap** (fixes stock `pbGiveItemToPokemon` vowel bug and merges the double confirmation while keeping full Mail & Bag-full safety).
+3. **`096_KeyItemsAndUtilities.rb` — Interactive Key Items & Controls Reference:**
+   - Registers `ItemHandlers::UseFromBag` + `UseText` for `:LIVINGATLAS` (opens interactive 2-page **Living Atlas of Velmora** showing 8 provinces, badge bars, Larch's dedication & world chronicle), `:SALTMEREHARBOURKEY` (with live Saltmere Tide state), `:SMUGGLERSPASS`, `:SPLITRING`, `:MEGARING`, and `:ZPOWERRING` (counts Bag Mega Stones / Z-Crystals and party held resonators).
+   - Adds a 2-page **Controls & Shortcuts** screen (`Prismfall::ControlsScene`) accessible from both Options (`Prismfall::ActionOption`, order `89`) and PrismNav (`[Q]`).
+4. **`097_SummaryAndStorageQoL.rb` — Summary IV/EV + Relearner & PC Box Search:**
+   - **Summary Screen:** `[Q]` on Stats page toggles a Midnight-Glass **IV (`0–31` + Hyper Trained `★`) / EV (`0–252` bars + `/510`) / Nature `↑/↓` / Hidden Power Type** overlay; `[Q]` on Moves page opens free `pbRelearnMoveScreen` directly outside battle. (Leaves `093_RibbonIcons.rb`'s `drawPageFive` untouched.)
+   - **Pokémon Center PC Box Search:** `[Q]` inside `PokemonStorageScene` searches across all boxes by Species/Nickname, Type, Move, Ability, Held Item, Shiny, or 31-IV (including Hyper Trained) and jumps straight to the matched Box & Slot. Strictly PC-only (never portable).
+5. **`098_HudAndVisualQoL.rb` — Speed-Up Badge & Relocated Tracker HUD:**
+   - Adds a top-right Midnight-Glass `» x2 / x3 / x4` Speed-Up indicator (`Prismfall::SpeedHud`) whenever `GameSpeed.factor > 1`, auto-hiding in menus/cutscenes.
+   - Upgrades `060_Tracker.rb`'s plain-text top-left line (which collided with `046_QuestPinHUD.rb`) to a bottom-left Midnight-Glass pill with mini species sprite, chain pill, active perk readout, and gold highlight when a shiny patch is live.
+6. **Flag for Claude (Claude-owned PBS, untouched by Gemini):**
+   - `pbs/items_fields.txt:38` (`[SYNTHETICSEED]`) still reads `Description = A seed grown in a Meridian lab. When held, it reacts to artificial or corrupted fields. Single use.` — please scrub `"Meridian lab"` → `"Directorate lab"` on your next PBS pass!
+
+**Verification:** `RubyVM::InstructionSequence.compile_file` (`5/5 OK`), `tools/audit/banned_words.py` (`0` hits), reboot canon scan (`0` leaks), comprehensive headless unit tests (`5/5 PASS`), and live Essentials v21.1 class-hook + double-load idempotency verification (`19/19` aliases verified).
+
