@@ -140,7 +140,7 @@ Road trainers are ordinary trainers: `TrainerBattle.start(:CLASS, "Name", 62)`, 
 | Section | Main call, on map | Legends in their own places (`pf_glass_legend`) | Road trainers (version 62) |
 |---|---|---|---|
 | 8.1 Parole Testimony & Vault Entry | `pf_glass(8, 1)`, 491 Temple-Arena of the Blessing - Altar Stage |  | Callum (`:WARDGUARD`, 976); Sterling (`:DIRECTORATE_RECON`, 976); Garrick (`:THORNWATCH`, 976); Sentinel-XII (`:GILDER_AUTOMATON`, 976) |
-| 8.2 Chamber 1: Resonance Switch-Rails | **Placed** (`quorum_encounters.py`). `pf_glass(8, 2)`, 976 The Unfiled Vault (Quorum #17) |  | Alaric (`:ENGINEER`, 976); Dr. Mirek (`:SCIENTIST`, 976); Borin (`:FOREMAN`, 976); Linus (`:SUPERNERD`, 976) |
+| 8.2 Chamber 1: Resonance Switch-Rails | **Placed** (`quorum_encounters.py`). `pf_glass(8, 2)`, 976 The Unfiled Vault (Quorum #17) |  | Alaric (`:ENGINEER`, 976); Dr. Mirek (`:SCIENTIST`, 976); Tadek (`:FOREMAN`, 976); Linus (`:SUPERNERD`, 976) |
 | 8.3 Chamber 2: Null-Shield Mirrors | **Placed** (`quorum_encounters.py`). `pf_glass(8, 3)`, 976 The Unfiled Vault (Quorum #18) |  | Aurelian (`:PSYCHIC_M`, 976); Valkyrie (`:COOLTRAINER_F`, 976); Darius (`:COOLTRAINER_M`, 976); Rennick (`:DIRECTORATE_RECON`, 976) |
 | 8.4 The Distortion Tear | **Plays already** from `TRIAL_PG_GIRATINA`. `pf_glass(8, 4)`, 910 Antumbra - Distortion Core (Giratina) |  |  |
 | 8.5 Chamber 3: Glitch-Phase Core | **Placed** (`quorum_encounters.py`). `pf_glass(8, 5)`, 976 The Unfiled Vault (Quorum #19) |  |  |

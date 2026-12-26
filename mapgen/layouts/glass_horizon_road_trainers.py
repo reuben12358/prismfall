@@ -533,10 +533,10 @@ NEW_TRAINERS = [
      "Dr. Mirek: My data logs are smoking! How did you crack a factory-boosted core that fast?!",
      "Dr. Mirek: Flip either Resonance switch pad and the blue barrier across the central corridor drops right away."),
 
-    ('8.2', 976, 'FOREMAN', 'Borin', 62, 'FACTORY', False, (12, 45), 'right',
-     "Foreman Borin: Riveted half these vault girders myself before I found out what Falk planned to weld inside the core! Show me you've got the muscle to tear his project down!",
-     "Foreman Borin: Hah! Bent my heaviest iron like tin! Go shut Falk's furnace off for good!",
-     "Foreman Borin: The west switch pad's right beside the rail track. Step on it and march straight north."),
+    ('8.2', 976, 'FOREMAN', 'Tadek', 62, 'FACTORY', False, (12, 45), 'right',
+     "Foreman Tadek: Riveted half these vault girders myself before I found out what Falk planned to weld inside the core! Show me you've got the muscle to tear his project down!",
+     "Foreman Tadek: Hah! Bent my heaviest iron like tin! Go shut Falk's furnace off for good!",
+     "Foreman Tadek: The west switch pad's right beside the rail track. Step on it and march straight north."),
 
     ('8.2', 976, 'SUPERNERD', 'Linus', 62, 'FACTORY', False, (28, 43), 'down',
      "Linus: I mapped every circuit in Chamber 1 down to the last copper relay, and statistically nobody beats my steel-psychic lock! Ready to become an outlier, Champion?",

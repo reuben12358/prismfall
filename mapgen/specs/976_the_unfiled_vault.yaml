@@ -566,7 +566,7 @@ events:
     - {text: 'Dr. Mirek: Flip either Resonance switch pad and the blue barrier across the central corridor drops right away.'}
   story: glass_horizon_road_trainers
 - type: event
-  name: RB Glass Road [8.2] Borin
+  name: RB Glass Road [8.2] Tadek
   at: [12, 45]
   pages:
   - trigger: action
@@ -577,15 +577,15 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "pbMessage(_INTL(\"Foreman Borin: Riveted half these vault girders myself before I found out what Falk planned to weld inside the core! Show me you've\
-        \ got the muscle to tear his project down!\"))\nsetBattleRule(\"field\", :FACTORY)\nif TrainerBattle.start(:FOREMAN, \"Borin\", 62)\n  pbSetSelfSwitch(@event_id,\
-        \ \"A\", true)\n  pbMessage(_INTL(\"Foreman Borin: Hah! Bent my heaviest iron like tin! Go shut Falk's furnace off for good!\"))\nend"}
+    - {script: "pbMessage(_INTL(\"Foreman Tadek: Riveted half these vault girders myself before I found out what Falk planned to weld inside the core! Show me you've\
+        \ got the muscle to tear his project down!\"))\nsetBattleRule(\"field\", :FACTORY)\nif TrainerBattle.start(:FOREMAN, \"Tadek\", 62)\n  pbSetSelfSwitch(@event_id,\
+        \ \"A\", true)\n  pbMessage(_INTL(\"Foreman Tadek: Hah! Bent my heaviest iron like tin! Go shut Falk's furnace off for good!\"))\nend"}
   - cond: {switch: 160, self: A}
     graphic: {sprite: trainer_FOREMAN, dir: right}
     trigger: action
     move: fixed
     commands:
-    - {text: 'Foreman Borin: The west switch pad''s right beside the rail track. Step on it and march straight north.'}
+    - {text: 'Foreman Tadek: The west switch pad''s right beside the rail track. Step on it and march straight north.'}
   story: glass_horizon_road_trainers
 - type: event
   name: RB Glass Road [8.2] Linus

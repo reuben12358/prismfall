@@ -164,6 +164,12 @@ module Prismfall
       want[should] += HEAD_START[should] if should
       seeds = PEOPLE.keys.select { |w| can_enter?(w) }.sort_by { |w| [-want[w], PEOPLE.keys.index(w)] }.first(15)
       card = PLACES.map { |s| s.nil? ? :YOU : seeds[s - 1] }
+      # The Champion isn't drawn into the challenger's quarter: he can't come before the semi-final. (He stood in round one in 3%
+      # of a sums-keeper's stories and round two in 11%, and a prepared team beats him 3% of the time there: PF-51.) He trades
+      # places with the least keen of the next quarter, and still has to win his way to you.
+      if (at = card.index(:HARLAN)) && at.between?(1, 3) && card[7]
+        card[at], card[7] = card[7], card[at]
+      end
       tired = Hash.new(0.0)
       foes = []
       beat = {}

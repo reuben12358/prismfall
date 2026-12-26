@@ -143,7 +143,7 @@ module Prismfall
       "8.2" => [
         [:ENGINEER, "Alaric", 62, :FACTORY, false, 976],
         [:SCIENTIST, "Dr. Mirek", 62, :FACTORY, false, 976],
-        [:FOREMAN, "Borin", 62, :FACTORY, false, 976],
+        [:FOREMAN, "Tadek", 62, :FACTORY, false, 976],
         [:SUPERNERD, "Linus", 62, :FACTORY, false, 976]
       ],
       "8.3" => [

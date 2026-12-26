@@ -279,6 +279,7 @@ begin
   check("your friends come in love and in anger, both (in anger: #{moods.map { |w, x| "#{w.capitalize} #{x}%" }.join(', ')})", moods.values.all? { |x| x.between?(15, 85) })
   us = H.usual(m).map { |w, (x, s)| [w, (x - W::USUAL[w][0]).abs, (s - W::USUAL[w][1]).abs] }.max_by { |x| [x[1], x[2]].max }
   check("USUAL (083) is what it says it is (furthest out: #{us[0].capitalize}, #{us[1].round(2)})", us[1] < 0.4 && us[2] < 0.4, H.usual(m).map { |w, (x, s)| ":%s => [%.1f, %.1f]" % [w, x, s] }.join(", "))
+  check("the Champion never stands before the semi-final (PF-51)", m[:met][:HARLAN][0] == 0 && m[:met][:HARLAN][1] == 0 && m[:met][:HARLAN][2] > 0, m[:met][:HARLAN].inspect)
   puts "      #{m[:said].length} different openings were used"
 
   puts "== the same story, the same bracket"

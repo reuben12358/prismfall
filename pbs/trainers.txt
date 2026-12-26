@@ -81152,7 +81152,7 @@ Pokemon = TOXAPEX,90
     EV = 0
 #-------------------------------
 # Post-game 83 (8.2, map 976, field FACTORY)
-[FOREMAN,Borin,62]
+[FOREMAN,Tadek,62]
 Items = FULLRESTORE
 LoseText = Load dropped!
 Pokemon = TINKATON,95
@@ -81199,7 +81199,7 @@ Pokemon = GARCHOMP,98
     EV = 4,252,0,252,0,0
 #-------------------------------
 # Post-game 83 (8.2, map 976, field FACTORY)
-[FOREMAN,Borin,162]
+[FOREMAN,Tadek,162]
 Items = FULLRESTORE,FULLRESTORE
 LoseText = Load dropped!
 Pokemon = TINKATON,97
@@ -81246,7 +81246,7 @@ Pokemon = GARCHOMP,100
     EV = 4,252,0,252,0,0
 #-------------------------------
 # Post-game 83 (8.2, map 976, field FACTORY)
-[FOREMAN,Borin,262]
+[FOREMAN,Tadek,262]
 LoseText = Load dropped!
 Pokemon = TINKATON,87
     Moves = FAKEOUT,GIGATONHAMMER,PLAYROUGH,KNOCKOFF

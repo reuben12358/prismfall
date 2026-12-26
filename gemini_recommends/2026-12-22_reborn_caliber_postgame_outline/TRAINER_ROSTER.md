@@ -143,7 +143,7 @@
 | 80 | 8.1 | `976` Unfiled Vault Entry | `GILDER_AUTOMATON` | Sentinel-XII | Singles | `:FACTORY` | 95 | Vault bulkhead automaton (Magnezone, Klinklang, Porygon-Z, Golurk, Archaludon) |
 | 81 | 8.2 | `976` Unfiled Vault Ch. 1 | `ENGINEER` | Alaric | Singles | `:FACTORY` | 95 | Switch-rail controller (Electivire, Ferrothorn, Skarmory, Rotom-Heat, Excadrill) |
 | 82 | 8.2 | `976` Unfiled Vault Ch. 1 | `SCIENTIST` | Dr. Mirek | Singles | `:FACTORY` | 95 | Siphon capacitor lead (Porygon2, Glimmora, Alakazam, Volcarona, Toxapex) |
-| 83 | 8.2 | `976` Unfiled Vault Ch. 1 | `FOREMAN` | Borin | Singles | `:FACTORY` | 96 | Rail-crane overseer (Aggron, Conkeldurr, Rhyperior, Copperajah, Garchomp) |
+| 83 | 8.2 | `976` Unfiled Vault Ch. 1 | `FOREMAN` | Tadek | Singles | `:FACTORY` | 96 | Rail-crane overseer (Aggron, Conkeldurr, Rhyperior, Copperajah, Garchomp) |
 | 84 | 8.2 | `976` Unfiled Vault Ch. 1 | `SUPERNERD` | Linus | Singles | `:FACTORY` | 96 | Logic-gate debugger (Porygon-Z, Magnezone, Bronzong, Reuniclus, Kingambit) |
 | 85 | 8.3 | `976` Unfiled Vault Ch. 2 | `PSYCHIC_M` | Aurelian | Singles | `:NEON_GRID` | 96 | Prism-mirror tactician (Alakazam, Espeon, Gardevoir, Gallade, Metagross) |
 | 86 | 8.3 | `976` Unfiled Vault Ch. 2 | `COOLTRAINER_F` | Valkyrie | Singles | `:NEON_GRID` | 96 | Mirror-hall ace (Dragapult, Weavile, Togekiss, Volcarona, Swampert, Scizor) |

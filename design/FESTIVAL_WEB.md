@@ -181,9 +181,9 @@ fixed seed. Every answer counts as equally likely, which real players won't be.
 
 | | Asked for | Measured |
 |---|---|---|
-| The one you should meet last is last | 45 to 65% | 51.0% (Reid 55%, Harlan 41%, Astrid 59% on their own roads) |
+| The one your road points to is last | 45 to 65% | 51.0% (Reid 55%, Harlan 41%, Astrid 59% on their own roads) |
 | Anybody last, at most | 30% | Reid, 22.5% |
-| Harlan last | well under 20% | 14.4% (met at all: 27.1%) |
+| Harlan last | well under 20% | 14.4% (met at all: 26.9%, never before the semi-final) |
 | One answer changed, bracket changes | "a real share", for every decision | 83% (the moths) to 99.9% (Reid's bridge) |
 | ...and the final changes | | 19% (Vex in Verdance) to 62% (Reid's bridge) |
 | Most that any one answer settles the final | | lying for Reid: Reid in 43% |
@@ -197,7 +197,7 @@ answers on the bridge hurt Reid, and two of the three hurt Tessa.)
 
 **How hard.** `tools/harness/run_winrates.rb` (`PRISM_FIGHTS=FW_REID,FWF_REID...`): the test's typical team at the cap, the AI on both sides, each opponent on their own (the rivals'
 past-against-present isn't staged there). Before the final it wins 87% on Casual (76 to 96, 1,479 fights, new seeds), 4% on Standard and 2% on Hard; the final on Standard 1%. That's where the fights around them are (Gym 18 3%,
-Orin 0%, Kael on the Glass Dunes 20%). The kindest first rounds on Standard are Bastian (23%), Brann (17%), Mila and Kael (13%). Harlan is 0% on Standard and Hard, and he can come as early as round one.
+Orin 0%, Kael on the Glass Dunes 20%). The kindest first rounds on Standard are Bastian (23%), Brann (17%), Mila and Kael (13%). Harlan is the hardest of them: 0% for that team on Standard and Hard, and for a prepared one 3% before the final and 7% in it on Standard (2026-12-27). So the draw keeps the Champion out of your quarter (`PF-51`): he trades places with the least keen of the next quarter, has to win his way through, and meets you in the semi-final, in the final, or not at all. Before that he stood in round one in 3% of a sums-keeper's stories and round two in 11%.
 Casual was 41% at first, and 0% for Harlan: those teams were as well trained as the Standard ones. They're untrained now (IV 20, no EVs), like every other Casual team of Acts IV and V, and up to
 twelve levels down (`tools/content/festival_web.py` CASUAL, `tune_casual.py FW_...`). Same six Pokémon, same moves.
 
