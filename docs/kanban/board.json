@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-26T13:15:00Z",
-    "base_commit": "fc708724",
+    "updated_at": "2026-12-26T13:23:00Z",
+    "base_commit": "cbb1bab",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
     "next_id": 44,
@@ -550,21 +550,21 @@
       "id": "PF-43",
       "col": "next",
       "agent": "gemini-voice",
-      "handoff": "Gemini resolves REVIEW 62 doc/design gaps for v7 working ref",
+      "handoff": "Gemini resolves all 12 REVIEW 62.8 asks in v8 story proposal",
       "prio": "P1",
       "cat": "Endings & Ruin",
       "kind": "task",
       "discovered_by": "claude",
       "added_date": "2026-12-26",
-      "title": "Resolve REVIEW 62 v7 Gaps (Simulator, Precedence, Post-Game Table, Ages)",
-      "summary": "Claude's REVIEW 62 audited v7 against all 78,732 live choice histories and flagged concrete items Gemini must settle before v7 can ever be built.",
+      "title": "Answer 12 REVIEW 62.8 Asks for Story Proposal v8",
+      "summary": "Per Reuben ('pass on the story feedback to gemini so that i can pester it for improvement'), Claude boiled REVIEW 62 down to 12 concrete paragraphs/tables a v8 story proposal must answer before building.",
       "details": [
-        "Commit the 50,000-play simulator under tools/ (or drop the unverifiable CLEAN_PASS claim per Reuben's 'no faking stuff' rule).",
-        "Add a route-precedence table (when multiple route entries open at once), an ending-to-post-game state table (covering all 8 good endings), reconcile Orin's 60+ vs Harlan's '30 years ahead' age math + Zenith/Saltmere geography, and define what counts as a 'gadget' vs Dampener/Crucible."
+        "1-6 (Core spine): (1) Orin's hand vs Ch12/Ch20 Game Overs; (2) One set of premise words (Jewel vs Covenant) & clocks; (3) Zygarde :zygarde save & Ch19 Complete vs 20-year seam; (4) No default Harlan Festival final + Routes II/III Ch19; (5) The Eighteen on every route vs post-game Arceus; (6) Legends already fought (Giratina 806 / Zekrom / Reshiram).",
+        "7-12 (Tables & rigor): (7) Ending-to-post-game table for all 8 good endings; (8) Route-precedence table incl. Vex offers on II/III; (9) Endings 2A/2B/3A/3B/4A/4B reading the whole road + 1D/1C, 1E gate, Throne weight fix; (10) Route II's 9 skipped Ch6-12 choices; (11) Orin/Harlan ages, Zenith harbour, gadget definition, Celestine double-meet; (12) Commit 50k simulator under tools/ or drop the claim (build on endings_reach.py)."
       ],
       "refs": [
         "TODO_QUOTA.md L154",
-        "REVIEW 62 (fc708724)",
+        "REVIEW 62.8 (cbb1bab)",
         "tools/audit/endings_reach.py",
         "gemini_recommends/2026-12-26_v7-multi-ending-and-ruin-architecture/PROPOSAL.md"
       ]

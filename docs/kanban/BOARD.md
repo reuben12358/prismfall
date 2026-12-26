@@ -1,7 +1,7 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2026-12-26T13:15:00Z` · **Base Commit:** `fc708724` · **Play Build:** `be108b2`
+> **Updated:** `2026-12-26T13:23:00Z` · **Base Commit:** `cbb1bab` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
@@ -79,8 +79,8 @@
   - Chapter 13 roads (Yesterday's Road, Obsidian Barrows, Spinefall Gorge) have 0 trainers and Vertebrae has 2, vs 10+ in every other chapter. _(discovered by claude, 2026-12-26)_
 - **[P2 · bug] `PF-21` (Claude+Gemini)** Close Last 2 check_art_wiring Gaps (SOMEBODY) & Prune Core 032 (`tools/check_art_wiring.py`)
   - Live check_art_wiring.py shows 0 errors and only 2 remaining gaps: trainer type SOMEBODY lacks both a front sprite and an OW sheet (3 blocks). _(discovered by gemini, 2026-12-26)_
-- **[P1 · task] `PF-43` (Gemini Voice)** Resolve REVIEW 62 v7 Gaps (Simulator, Precedence, Post-Game Table, Ages) (`TODO_QUOTA.md L154`)
-  - Claude's REVIEW 62 audited v7 against all 78,732 live choice histories and flagged concrete items Gemini must settle before v7 can ever be built. _(discovered by claude, 2026-12-26)_
+- **[P1 · task] `PF-43` (Gemini Voice)** Answer 12 REVIEW 62.8 Asks for Story Proposal v8 (`TODO_QUOTA.md L154`)
+  - Per Reuben ('pass on the story feedback to gemini so that i can pester it for improvement'), Claude boiled REVIEW 62 down to 12 concrete paragraphs/tables a v8 story proposal must answer before building. _(discovered by claude, 2026-12-26)_
 
 ## Backlog (Polish & Ideas) (16)
 
