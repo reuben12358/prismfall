@@ -414,7 +414,9 @@ check("...on Volcanic, and its Mega primes the eruption as designed (Brann's fig
 
 # pbs/trainers.txt: every important fight from an ace of MEGA_FULL_LEVEL holds exactly one Mega Stone and the ring in
 # every mode, unless the story gives the fighter no ring (MEGA_EVOLUTION.md 6.3; the user: story and theme win over the
-# rule); below it only the designed weak Mega (Brann) on Standard and Hard; nobody holds a stone and a Z-crystal.
+# rule); below it only the designed weak Mega (Brann) on Standard and Hard. A team may carry its one stone and one
+# Z-crystal together, on two Pokemon (Reuben, 2026-12-26: "both are perfectly fine together for enemies"; the engine's
+# own limits are one Mega per trainer and one Z-move per side). Never two stones or two crystals on one named team.
 # Partners on the player's side and one trainer of a pair that shares a side are exceptions too.
 # Meridian's rank and file (agents; the Directorate's Mandate Officers of the Ch14-18 rosters and the barricades) are
 # ordinary trainers: the rule is for its named officers (Voss, Kroll, Quent, Marchetti, Ashe, the Directors).
@@ -439,7 +441,8 @@ no_mega_ok = { [:LEADER_SIGRUN, 19] => "war partner (the player's side)", [:LEAD
 # No ring in the story (MEGA_EVOLUTION.md 6.3). Kestrel's K8 gets one at battle start only with Morwen's Ring.
 no_ring = [:RIVAL_KESTREL, :LEADER_ROWAN, :ARCHSEER_DASK, :ECHO_MORWEN, :GILDED_AURELIUS, :ASHKAAR_OFFICER, :ISENMAR_OFFICER]
 weak_ok = { :LEADER_BRANN => [0], :MERIDIAN_MARCHETTI => [0], :MERIDIAN_KROLL => [0] }
-# SPINE Rev 23: designed Z users in place of a Mega, from 13 badges, with a story reason (Z_MOVES.md 4).
+# SPINE Rev 23: designed Z users, in place of a Mega or (from 2026-12-26) beside one, from 13 badges, with a story
+# reason (Z_MOVES.md 4).
 z_users = [:LEADER_CELESTINE]
 rule_errors = []
 counted = Hash.new(0)
@@ -456,7 +459,7 @@ GameData::Trainer.each do |t|
   ring = t.items.include?(:MEGARING)
   key = "#{t.trainer_type},#{t.real_name},#{t.version}"
   rule_errors << "#{key}: #{st.length} stones" if st.length > 1
-  rule_errors << "#{key}: a stone and a Z-crystal" if !st.empty? && !zc.empty?
+  rule_errors << "#{key}: #{zc.length} Z-crystals" if zc.length > 1 && !OCTAVE_LIKE.call(t)
   rule_errors << "#{key}: a stone without MEGARING" if !st.empty? && !ring
   if ace_std >= pm::MEGA_FULL_LEVEL
     next if no_mega_ok[[t.trainer_type, base]]
@@ -477,7 +480,7 @@ GameData::Trainer.each do |t|
 end
 check("trainers.txt: every important fight from ace #{pm::MEGA_FULL_LEVEL} Megas in all modes (#{counted[0]} Std / #{counted[1]} Hard / " \
       "#{counted[2]} Casual) or uses a designed Z (#{counted[10]} / #{counted[11]} / #{counted[12]}); below it only designed weak Megas; " \
-      "one stone, a ring, no Z-crystal beside it", rule_errors.empty?,
+      "one stone and a ring; at most one Z-crystal on the team, beside the stone or instead of it", rule_errors.empty?,
       rule_errors.first(5).join("; ") + ((rule_errors.length > 5) ? " (+#{rule_errors.length - 5} more: transcript.txt)" : ""))
 TRANSCRIPT << "-- trainers.txt Mega rule, every finding (#{rule_errors.length})\n" + rule_errors.map { |e| "    #{e}" }.join("\n") if !rule_errors.empty?
 
@@ -876,8 +879,26 @@ log = run("No line for a trainer without one: Marisol's Mega Lucario + Hydro Vor
 end
 check("a trainer with no lines says nothing on her Mega or her Z-move", SPEECH.length == s0 &&
       MEGAS[n0..].any? { |x| x[:side] == 1 } && ZS[z0..].any? { |x| x[:side] == 1 }, "speech #{SPEECH[s0..].inspect}")
-mega_line = PrismfallSpeech.line_for(NPCTrainer.new("Celestine", :LEADER_CELESTINE), :mega)
-check("Celestine has no Mega line (her one power play is the Z-move, SPINE Rev 23)", mega_line.nil?)
+# Celestine's own Standard sheet carries both (Reuben, 2026-12-26): Mawile @ Mawilite and Mimikyu @ Mimikium Z. Her two,
+# alone, in her double on Fairy Tale, against walls that last: the Mega and the Z-move both fire in the one battle.
+cel = pbLoadTrainer(:LEADER_CELESTINE, "Celestine", 0)
+cel_items = cel.party.map { |p| p.item_id }
+check("Celestine's Standard sheet holds one Mega Stone and one Z-crystal on two Pokemon, and the ring",
+      cel_items.include?(:MAWILITE) && cel_items.include?(:MIMIKIUMZ) && cel.items.include?(:MEGARING), cel_items.inspect)
+cel.party.select! { |p| [:MAWILE, :MIMIKYU].include?(p.species) }
+$player.party = [mk(:SNORLAX, 90, [:BODYSLAM, :REST], :LEFTOVERS, :THICKFAT), mk(:BLISSEY, 90, [:SOFTBOILED, :SEISMICTOSS], :LEFTOVERS)]
+s0 = SPEECH.length; z0 = ZS.length; n0 = MEGAS.length
+log = run("Celestine's own Mawile @ Mawilite and Mimikyu @ Mimikium Z, in her double on Fairy Tale", :seed => 3) do
+  setBattleRule("double"); setBattleRule("canLose"); setBattleRule("field", :FAIRY_TALE)
+  TrainerBattle.start(cel)
+end
+cm = MEGAS[n0..].select { |x| x[:side] == 1 }
+cz = ZS[z0..].select { |x| x[:side] == 1 }
+check("...and in one battle her Mawile Mega Evolves and her Mimikyu unleashes Let's Snuggle Forever, once each",
+      cm.length == 1 && cm[0][:species] == :MAWILE && cm[0][:form] == 1 && cz.length == 1 && cz[0][:z] == :LETSSNUGGLEFOREVER,
+      "megas #{cm.map { |x| [x[:species], x[:form]] }.inspect}, z #{cz.map { |x| x[:z] }.inspect}")
+check("...she says her Z-move line, and nothing breaks for want of a Mega line (hers is Gemini's to write)",
+      SPEECH[s0..].count { |x| x[:event] == :zmove && x[:owner] == "Celestine" } == 1, SPEECH[s0..].map { |x| [x[:owner], x[:event]] }.inspect)
 
 #-------------------------------------------------------------------------------
 fails = RESULTS.reject { |r| r[1] }
