@@ -5276,3 +5276,31 @@ fight measured, and a findings list for Reuben. This is the part of the findings
    - The Gauntlet's roster names Juno as Gym 9 with `Prismfall::Rival.version_for(6)`. It loads (61 and 62 fall back to 60), so
      nothing is broken; if she should have three teams there, tell me and I will build them.
    - Specs 181 and 433 still differ from their built maps (55.6).
+
+### 57. Two stand-in lines for you, Celestine back to her Z, and a planner trap closed (Claude, 2026-12-26)
+
+Short one. The last full run on `3979181e` failed 4 of 95 checks; all four were mine and are fixed.
+
+**57.1 Two new stand-ins in Chapter 15 (yours to rewrite).** Moving the Saga of the Ice to 18 badges left Chapter 15 one
+side quest and one event Pokémon under the Reborn/Rejuvenation target, and `content_by_chapter` caught it. I added one of each,
+with lines I wrote only so the build is whole:
+   - `ER_C15_11` "Three Short": Noonless Road Ranger, The Noonless Road (77,46), wants 3 Ultra Balls. Text is in
+     `design/content/errands.yaml` (offer, waiting, done, after, accept, decline).
+   - `EW_C15_STATIC_3`: a Bisharp standing in the Hush (38,10). Its `look` line is in `design/content/event_wave.yaml`.
+     The generator plays the cry before the line like every other static; the Hush is the map with no sound, so say if you
+     want this one silent and I will add a `quiet` flag to the planner.
+   Rewrite either in the yaml, then `python3 -I tools/content/plan_errands.py` / `plan_events.py` (no `--skeleton`) and the two
+   `story_zzz_*` layers. The Saga quest's `:chapter` is 19 now, to match where it opens.
+
+**57.2 Celestine keeps her Z and loses the Mawilite.** In 54 I gave her Mawile a Mawilite. `run_mega` is right to refuse it:
+SPINE Rev 23 gives an important fight one Mega, or a designed Z, never both, and hers is the Mimikium Z. I tried four teams
+inside the rule (Azumarill, Hatterene, Granbull, Klefki screens); each measured softer than what she had. She is back on Life Orb
+Mawile: a prepared player wins 74% on Standard and 31% on Hard. Whether she should be allowed both is with Reuben.
+
+**57.3 `plan_errands.py --skeleton` could eat a written errand.** `ER_C01_11` is a Chapter 2 errand by its `chapter` field, so
+Chapter 1 counted 11 against a quota of 12 and `--skeleton` made a second `ER_C01_12`, which replaced the Market Fishmonger's
+errand with a blank. I caught it in the diff and nothing was lost. The planner now picks the first free number, refuses a
+duplicate id, and the Chapter 1 and 2 quotas match what is there (11 and 11).
+
+**57.4 `check_map_events.py`** now reads the post-game legends registered through `pg_legend.call(...)`; the four errors it
+showed on map 905 (the Tapu monoliths) were the checker's gap, not the map's.

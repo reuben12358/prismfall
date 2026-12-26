@@ -36,7 +36,7 @@ SRC = os.path.join(ROOT, 'design', 'content', 'errands.yaml')
 QUESTS_RB = os.path.join(ROOT, 'plugins', 'Prismfall Trials', '128_Quests_Errands.rb')
 TALK_RB = os.path.join(ROOT, 'plugins', 'Prismfall Trials', '160_Talk_Errands.rb')
 # the 2026-12-20 side-quest shortfall per chapter
-QUOTA = {1: 12, 2: 10, 3: 10, 5: 8, 7: 9, 8: 4, 9: 2, 10: 9, 11: 3, 12: 18, 14: 16, 15: 11, 16: 1, 17: 11, 18: 2}
+QUOTA = {1: 11, 2: 11, 3: 10, 5: 8, 7: 9, 8: 4, 9: 2, 10: 9, 11: 3, 12: 18, 14: 16, 15: 11, 16: 1, 17: 11, 18: 2}
 KINDS = ['fetch', 'show', 'deliver', 'find', 'type']
 MART = ['POKEBALL', 'GREATBALL', 'ULTRABALL', 'POTION', 'SUPERPOTION', 'HYPERPOTION', 'ANTIDOTE', 'PARALYZEHEAL',
         'AWAKENING', 'BURNHEAL', 'ICEHEAL', 'SUPERREPEL', 'ESCAPEROPE']
@@ -51,7 +51,12 @@ TRIAL = {'Elowen': 'ELOWEN', 'Isenmar': 'ISENMAR', 'Zenith': 'ZENITH', 'Ashkaar'
 
 def load():
     if not os.path.exists(SRC): return []
-    return (yaml.safe_load(open(SRC, encoding='utf-8')) or {}).get('errands') or []
+    ers = (yaml.safe_load(open(SRC, encoding='utf-8')) or {}).get('errands') or []
+    seen = set()
+    for e in ers:
+        if e['id'] in seen: raise SystemExit('plan_errands: %s is in errands.yaml twice' % e['id'])
+        seen.add(e['id'])
+    return ers
 
 
 def save(ers):
@@ -124,7 +129,11 @@ def main():
         for ch, n in sorted(QUOTA.items()):
             have = sum(1 for e in ers if e['chapter'] == ch)
             for i in range(have, n):
-                ers.append({'id': 'ER_C%02d_%d' % (ch, i + 1), 'kind': KINDS[(i + ch) % len(KINDS)], 'chapter': ch})
+                # the number in an id is only a name (ER_C01_11 is a Chapter 2 errand), so take the first one nobody has:
+                # reusing a written errand's id would replace it with a blank
+                used = {e['id'] for e in ers}
+                k = next(j for j in range(1, 1000) if 'ER_C%02d_%d' % (ch, j) not in used)
+                ers.append({'id': 'ER_C%02d_%d' % (ch, k), 'kind': KINDS[(i + ch) % len(KINDS)], 'chapter': ch})
     rng = random.Random(20261222)
     taken, load_n, cache = {}, {}, {}
     wave = (yaml.safe_load(open(PE.SRC, encoding='utf-8')) or {}).get('events') or []
