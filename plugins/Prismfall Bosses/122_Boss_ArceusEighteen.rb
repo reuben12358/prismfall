@@ -19,8 +19,9 @@
 # Every one of the eighteen is a boss with ONE break bar (:ARCEUS_ASPECT: its HP in two bars, a hit stops at the
 # break). When the bar breaks the Plate flares: status cured, stat drops cleared.
 #
-# No battle field: the Prism Arena would turn every Multitype Pokemon to the ascendant Plate's type after the first
-# knockout, and the teams are built on their types.
+# The field is their own, the Altar Floor (Field Effects 150, 2026-12-27), on the stage that belongs to the team. Until then there was none:
+# the Prism Arena would turn every Multitype Pokemon to the ascendant Plate's type after the first knockout, and the teams are
+# built on their types.
 #
 #   Prismfall::Eighteen.battle   -> true when the third team falls (the event then gives the ending)
 #
@@ -68,10 +69,10 @@ module Prismfall
         EventHandlers.trigger(:prismfall_eighteen_team, i)      # staging between teams (lines, the Plates turning)
         setBattleRule("canLose")
         setBattleRule("noMoney") rescue nil
-        # No field. The Altar Stage is the Prism Arena, and the Arena retypes every Multitype Pokemon to the Plate of
-        # the last one knocked out: the eighteen would be one type by the second knockout and the teams' cover gone.
-        setBattleRule("field", "none")
-        # ... but it's still the arena you're standing in (it was a beach: the picture of a battle with no field and no road)
+        # The ring's own floor, turned to this team (not the Prism Arena: that retypes Multitype, and their cover would be gone).
+        setBattleRule("field", :ALTAR_FLOOR)
+        setBattleRule("fieldStage", i + 1)
+        # it's still the arena you're standing in, until the floor has a backdrop of its own
         EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:PRISM_ARENA)) if defined?(PrismfallEBDX) && defined?(EliteBattle) && PrismfallEBDX.respond_to?(:environment_for)
         if TrainerBattle.start(TRAINER, TEAMS[i], 0)
           i += 1

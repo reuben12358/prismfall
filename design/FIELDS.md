@@ -1,6 +1,6 @@
 # Prismfall Fields (v1.1, Revision 10 redesign; Revision 24 logic audit)
 
-Player-facing reference for all 34 battle fields. The per-field sections are generated from the field files
+Player-facing reference for all 44 battle fields. The per-field sections are generated from the field files
 (`plugins/Prismfall Field Effects/1xx_Field_*.rb`: `:description`, `:notes`, transitions, seed), so they match what
 the in-game **Field Notes** show. DSL: `FIELD_API.md`. Research behind the redesign: `FIELD_RESEARCH.md`.
 Map defaults: `FIELD_DEFAULTS.yaml`. Backdrop keys: `FIELD_BACKDROPS_NEEDED.md`. Why each rule and transition is there
@@ -1005,9 +1005,9 @@ Bleed-scarred badlands where grime-dwellers thrive: sludge carries strange affli
 
 *Magical field. Backdrop `field_prism_arena`. Nature Power: JUDGMENT. Natural type: NORMAL.*
 
-> The eighteen Plates blaze in a ring above Crownhaven's arena!
+> The Plates blaze in a ring above Crownhaven's arena!
 
-The Festival finale. The eighteen Plates answer the trainers: each flares once for each side, and a knockout makes the Plate of the blow ascend.
+The Festival finale. The Plates answer the trainers: each flares once for each side, and a knockout makes the Plate of the blow ascend.
 
 - Flare: the first damaging move of each type your side lands is x1.3 and lights that Plate for your side. Each Plate flares once for each side.
 - Ascend: a knockout makes the Plate of the blow ascend. After that turn the arena takes on that type's gym field, until the next knockout. Each Plate ascends once.
@@ -1253,7 +1253,7 @@ The open street. Plain hard knocks, smoke and soot, the things that live in the 
 
 > LATTICE//: reading the room... r3ading... re4d1ng.
 
-A Meridian laboratory where the Lattice is left running on the room itself. It models every battle by the oldest rules there are, so those are the rules: category by type, one Special stat, and a type chart with its old errors in it.
+A Directorate laboratory where the Lattice is left running on the room itself. It models every battle by the oldest rules there are, so those are the rules: category by type, one Special stat, and a type chart with its old errors in it.
 
 - A damaging move's category follows its type. Physical: Normal, Fighting, Poison, Ground, Flying, Bug, Rock, Ghost, Steel. Special: Fire, Water, Grass, Electric, Ice, Psychic, Dragon, Dark.
 - One Special stat: a special attack uses the higher of the attacker's Sp. Atk and Sp. Def, against the higher of the target's Sp. Def and Sp. Atk.
@@ -1336,6 +1336,28 @@ Mud, reeds and black water. Everything that stands in it sinks a little more eve
 - SLUDGEWAVE, ACIDSPRAY x2 (even if they fail) → **Corrosive Mire**
 
 **Seed (TELLURICSEED):** DEFENSE +1, SPECIAL_DEFENSE +1; effects: ingrain.
+
+## The Altar Floor (`:ALTAR_FLOOR`)
+
+*Magical field. Backdrop `field_prism_arena`. Nature Power: TRIATTACK. Natural type: NORMAL.*
+
+> The floor runs cold and blue. The Tide holds the Plates of sea, storm and soil.
+
+Under the Eighteen. When an Arceus falls its Plate lies on the floor, and the first of yours to land a move of that type takes it up: x1.5, and the floor gives that Pokemon something too. Arceus keeps its own type here.
+
+- When an Arceus falls, its Plate lies on the floor.
+- The first of your Pokemon to land a move of that Plate's type takes it up: that move does x1.5. Each Plate is taken up once.
+- The Tide: taking up a Plate washes the Pokemon clean (its status and its lowered stats) and leaves it an Aqua Ring.
+- The Eclipse: the dark closes round it, and the next blow it takes does half.
+- The Dawn: it gets a quarter of its HP back.
+- Arceus keeps the type of its own Plate, and never takes one up.
+- Magical Seed: +1 Sp. Def.
+
+**Changes:**
+- *Stage 2* (`field_prism_arena`): The Eclipse: a Plate taken up closes the dark round the Pokemon, and the next blow does half.
+- *Stage 3* (`field_prism_arena`): The Dawn: a Plate taken up gives the Pokemon a quarter of its HP.
+
+**Seed (MAGICALSEED):** SPECIAL_DEFENSE +1.
 
 ## Every battle has a field
 

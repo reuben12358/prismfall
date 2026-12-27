@@ -20,9 +20,11 @@ and both return true on a win (`mapgen/layouts/story_zzz_eighteen.py`).
   eighteen types once (Multitype and its Plate; the last of the Dawn holds a Silk Scarf and is Arceus's own Normal).
 - Every one is a boss with one break bar (`:ARCEUS_ASPECT`, bars 2 = one break). The break cures its status and
   clears its stat drops, as the other bosses' breaks do.
-- The party is healed before each team. No money, and no field: the Altar Stage is the Prism Arena, which retypes
-  every Multitype Pokemon to the Plate of the last one knocked out, so by the second knock-out all six would be one
-  type and the cover would be gone.
+- The party is healed before each team. No money. The field is their own, **the Altar Floor** (Field Effects 150, 2026-12-27; Gemini's
+  ruling, REVIEW 71.5), on a stage for each team: when an Arceus falls its Plate lies on the floor, and the first of yours to land a move
+  of that type takes it up (x1.5), with something from the floor as well: the Tide washes it clean and leaves an Aqua Ring, the
+  Eclipse halves the next blow it takes, the Dawn gives back a quarter of its HP. Arceus is never retyped and never takes one up. (Until
+  then there was no field: the Altar Stage is the Prism Arena, which retypes every Multitype Pokemon to the last Plate knocked out.)
 - Losing a team is a game over, "Found Wanting" (Core 058), with no warning. "Stand again" (not on Hard) goes on from
   the team reached. On Hard there is no standing again, and a reloaded save starts at the first team.
 - Levels: 100 on Standard (IVs 31 and EVs on Hard, level 96 and IVs 10 on Casual). The player is held at 95.
@@ -43,18 +45,23 @@ resists.
 Movesets are in `pbs/trainers.txt` (`[ARCEUS_CHORUS,the Tide]` and so on): Judgment plus coverage, a few set-up and
 support moves (Calm Mind, Swords Dance, Stealth Rock, Thunder Wave, Will-O-Wisp, Recover).
 
-## How hard it is (Standard)
+## How hard it is
 
-The win-rate simulator, 30 fights a team (`E18_TIDE`, `E18_ECLIPSE`, `E18_DAWN` in `winrates_reboot.rb`):
+**Until 2026-12-27 all eighteen were Normal types in battle.** A form that hangs on a held item is only worked out when something asks for
+it outside a battle, and nobody asks for a trainer's (Base Fixes 012 settles it now; the real engine showed the same). Their Judgments
+were of eighteen types and their weakness was Fighting, six times over. Every number written before that day, the 33, 7 and 3% the
+Altar Floor was ruled against included, was measured on that fight.
 
-| | Prepared team | Typical team |
-|---|---|---|
-| Full strength, full HP per bar | 0 of 90, about 1 of 6 Arceus falling | not run |
-| As built (HP ×0.5 per bar, offence ×0.8) | 5 of 90 (Tide 3, Eclipse 1, Dawn 1), 3.3–3.6 of 6 falling | 0 of 45, about 1 of 6 |
+A prepared team, 180 fights a team on Standard and 90 on Hard (`E18_*`; `E18N_*` is the same with no field):
 
-In the engine (the fought walk of Chapters 19–20, its own Lv 95 team, no preparation): 12 fights, 12 losses, one or
-two Arceus down each time. With "Stand again" it fought each team four times and was then passed on, and reached the
-Open Sky ending.
+| | Standard, no field | Standard, the Altar Floor | Hard |
+|---|---|---|---|
+| the Tide | 8% | 7% | 2% |
+| the Eclipse | 8% | 12% | 0% |
+| the Dawn | 2% | 1% | 0% |
+
+Two or three of the six fall in a lost fight. HP is x0.5 a bar and their offence x0.8 on Standard, as they were set on 2026-12-19 to
+come out at about 7%, which is where they are again.
 
 For comparison, the single Arceus it replaces was won 13–47% of the time by a prepared team. This is meant to be the
 hardest fight in the game (Reuben: "they are meant to be hard"). Casual is the gentle way through: HP ×0.4 and

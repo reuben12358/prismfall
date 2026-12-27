@@ -361,8 +361,11 @@ end
 
 # The Eighteen (Bosses 122, 2026-12-19): the reboot's last fight, three teams of six Arceus forms, each a one-break
 # boss. The party is healed before each team, so each is its own cell.
-[["E18_TIDE", "the Tide"], ["E18_ECLIPSE", "the Eclipse"], ["E18_DAWN", "the Dawn"]].each do |key, nm|
-  WR::FIGHTS[key] = WR4.story(:ARCEUS_CHORUS, nm, 0, 18, 0, nil, "Ch20 the Eighteen: Arceus of #{nm} (no field)")
+# On the Altar Floor since 2026-12-27; E18N_* is the same fight with no field, as it was.
+[["TIDE", "the Tide"], ["ECLIPSE", "the Eclipse"], ["DAWN", "the Dawn"]].each_with_index do |(key, nm), i|
+  WR::FIGHTS["E18N_#{key}"] = WR4.story(:ARCEUS_CHORUS, nm, 0, 18, 0, nil, "Ch20 the Eighteen: Arceus of #{nm} (no field)")
+  WR::FIGHTS["E18_#{key}"] = WR4.story(:ARCEUS_CHORUS, nm, 0, 18, 0, :ALTAR_FLOOR, "Ch20 the Eighteen: Arceus of #{nm} (the Altar Floor)").merge(
+    :start => proc { setBattleRule("canLose"); setBattleRule("field", :ALTAR_FLOOR); setBattleRule("fieldStage", i + 1); TrainerBattle.start(:ARCEUS_CHORUS, nm, 0) })
 end
 
 # The Trio Keepers (Bosses 125, 2026-12-19): an optional gauntlet of three. Gemini put them at Pilgrim's Rest, which

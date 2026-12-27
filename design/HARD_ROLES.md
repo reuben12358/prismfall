@@ -81,4 +81,4 @@ yet, or can't have at all: Gyarados before Gym 1. Don't compare them with these.
 | Ruin | Dorian (96) | 38% | 26% | Primarina: Flip Turn |
 | Ruin | Kaito (96) | 42% | 11% | Ironvaliant: Encore |
 
-The three teams of The Eighteen: the Tide 36% / 4%, the Eclipse 9% / 0%, the Dawn 1% / 0%. The Eighteenth Door, both fights on one team: 3% / 3%.
+The three teams of The Eighteen: the Tide 7% / 2%, the Eclipse 12% / 0%, the Dawn 1% / 0%. The Eighteenth Door, both fights on one team: 3% / 3%.

@@ -311,21 +311,21 @@
    ]
   },
   "E18_TIDE": {
-   "label": "Ch20 the Eighteen: Arceus of the Tide (no field)",
+   "label": "Ch20 the Eighteen: Arceus of the Tide (the Altar Floor)",
    "STANDARD": [
-    32,
-    90
+    12,
+    180
    ],
    "HARD": [
-    4,
+    2,
     90
    ]
   },
   "E18_ECLIPSE": {
-   "label": "Ch20 the Eighteen: Arceus of the Eclipse (no field)",
+   "label": "Ch20 the Eighteen: Arceus of the Eclipse (the Altar Floor)",
    "STANDARD": [
-    8,
-    90
+    21,
+    180
    ],
    "HARD": [
     0,
@@ -333,10 +333,10 @@
    ]
   },
   "E18_DAWN": {
-   "label": "Ch20 the Eighteen: Arceus of the Dawn (no field)",
+   "label": "Ch20 the Eighteen: Arceus of the Dawn (the Altar Floor)",
    "STANDARD": [
     1,
-    90
+    180
    ],
    "HARD": [
     0,
@@ -627,6 +627,27 @@
    "HARD": [
     3,
     90
+   ]
+  },
+  "E18N_TIDE": {
+   "label": "Ch20 the Eighteen: Arceus of the Tide (no field)",
+   "STANDARD": [
+    15,
+    180
+   ]
+  },
+  "E18N_ECLIPSE": {
+   "label": "Ch20 the Eighteen: Arceus of the Eclipse (no field)",
+   "STANDARD": [
+    15,
+    180
+   ]
+  },
+  "E18N_DAWN": {
+   "label": "Ch20 the Eighteen: Arceus of the Dawn (no field)",
+   "STANDARD": [
+    3,
+    180
    ]
   }
  }
