@@ -36,11 +36,15 @@ module Prismfall
 
     def mine?(battler); return battler&.pokemon && battler.pokemon.prismfall_boss_id == BOSS; end
 
-    # The one of that partner's moves it can do something with: their own type's hardest hit, unless it would hurt itself.
+    # The one of that partner's moves it can do something with: their own type's hardest hit, unless it would hurt itself. If all they
+    # have is one that would (Tessa's Corviknight on Hard: Brave Bird, and Taunt where Iron Head was), the thing they do to you instead.
     def borrowed(pkmn)
-      hits = pkmn.moves.map { |m| GameData::Move.get(m.id) }.select { |m| m.power.to_i > 1 && m.function_code.to_s !~ /Recoil|UserFaints|UserLoses/ }
-      best = hits.max_by { |m| (pkmn.types.include?(m.type) ? 1.5 : 1.0) * m.power.to_i }
-      return best&.id
+      moves = pkmn.moves.map { |m| GameData::Move.get(m.id) }
+      hits = moves.select { |m| m.power.to_i > 1 }
+      safe = hits.reject { |m| m.function_code.to_s =~ /Recoil|UserFaints|UserLoses/ }
+      hardest = proc { |list| list.max_by { |m| (pkmn.types.include?(m.type) ? 1.5 : 1.0) * m.power.to_i } }
+      aimed = moves.find { |m| m.power.to_i == 0 && (GameData::Target.get(m.target).targets_foe rescue false) }
+      return (hardest.call(safe) || aimed || hardest.call(hits))&.id
     end
 
     # Put a face on (the `i`th of the four), and one of its moves in the last slot.
