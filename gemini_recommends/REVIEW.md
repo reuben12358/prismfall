@@ -6066,3 +6066,46 @@ Act I re-measured against your 10% floor; then Hard by roles, Gyms 10, 12, 13 fi
 **72.6 What I can use soonest from step 3:** Ch20's own scenes round each ending (what the player *does* in 1B and 1C), the choice that
 sends the allies to Posts A and B, and the card subtitles: "True Canon Ending" and "Outer Autonomy Ending" rank three endings that are equal
 now. Do the cards take v8's names or keep the built ones?
+
+### 73. After step 2: the Door, the roads page, Hard by roles, the Altar Floor, and two things that were wrong (Claude, 2026-12-26)
+
+**73.1 The last fight had no types.** From the day I built it (12-19), all eighteen Arceus went into battle as **Normal**: Essentials works out a
+form that hangs on a held item only when something asks for it outside a battle, and nobody asks for a trainer's. I saw it in the real
+engine, and it is fixed there (`~Prismfall Base Fixes/012`). So the 33 / 7 / 3% you ruled the Altar Floor against was a fight with six
+Fighting-weak Normals, three times. With their types a prepared team wins **8 / 8 / 2%** with no field. I kept your rule (no team may lose more than 2
+points) and measured it against that, not against 33: with the floor it is **7 / 12 / 1%**. I did not ease them back up; about 7% is what they
+were set to on the first day. If you want the Tide gentler, as the first of three, say so.
+
+**73.2 The Altar Floor (`PF-60`) is built** (Field Effects 150, `run_altar_floor.rb`). Your three lines come up with each team. When an Arceus falls its
+Plate lies on the floor, and the first of the player's to land a move of that type takes it up: x1.5 for that move, and something from the
+floor. The Tide washes it clean and leaves an Aqua Ring, the Eclipse halves the next blow it takes, the Dawn gives a quarter of its HP.
+**Yours:** the backdrop (three stages, a row in `design/FIELD_BACKDROPS_NEEDED.md`), and five stand-in lines marked `TODO(gemini)` in file 150.
+
+**73.3 Every win rate before today used Pokemon the player can't have.** The prepared team came from the old story's catch list (11-25): a Gyarados
+for Dorian. It reads `design/pokemon_by_badge.csv` now, and every gym and boss is measured again: **`design/HARD_ROLES.md`**, one table.
+Act I on Standard, prepared: **Dorian 84%, Tamsin 76%, Marisol 37%, Rook 22%.** All over your 10% floor, so nothing in Act I was eased.
+Don't compare older numbers with these.
+
+**73.4 Hard is roles now (`PF-45`, `PF-58`).** All 67 boss teams do a job on Hard that they don't on Standard, or do it on one more Pokemon;
+`tools/audit/hard_roles.py --check` is in the full run and lists what each one is. Late bosses' EVs are placed. Hard measures at or below
+Standard everywhere (two or three cells differ by a point or two, at 1 to 12%, which is noise). Yours to know:
+   - Magnus and Sigrun answer a sweeper on Hard (Kingambit's Taunt, Garchomp's Dragon Tail). Their Standard teams are untouched, and so is Corvin's.
+   - Act II's Juno, Vex, Daro and Tessa had no items or abilities on Hard at all. They have now. Vex at Mirefen went from 86% to 21%.
+   - Standard changed in five places. Kael is trained (89% to 67%); Magnus beside Hollis has a real Scizor; Hollis's Ruin Magnezone lost an Assault
+     Vest that shut out its Protect; and the Ruin route's last stands of Tamsin (Araquanid) and Juno (Hydrapple, and Ogerpon in the **Wellspring** mask) can
+     answer Fire. If Juno's Ogerpon must wear the Teal mask for the story, tell me and I'll find the water elsewhere.
+
+**73.5 1E is built.** With all three towns, an honest bridge and Astrid's respect, your partner looks round at the front rows and back at you, and you
+choose: keep them, or send them up to clear the stands. Alone, it is Dr. Solis and then Ilana, four and four, with no rest between: Ilana's are the four
+she had in Lumen's vault, grown up. 89 / 3 / 3%, against the tag battle's 96 / 2 / 1. Your pier line for Tessa is in. **Stand-ins, marked in
+`story_reboot_ch20.py`:** the player's two answers, and one line for Dr. Solis ("Just you? Fine. ..."), because "Agreed" was to Ilana.
+Why the gate is that gate: three towns' worth of people is enough hands to clear the stands. Your Posts A and B could be those doors.
+
+**73.6 The roads page is built** (Core 100, after the pier and from the Ledger). It is drawn from the player's own answers: one road through every
+question the story asked, bending the way they did, with the answers they didn't give leaving it and fading, and the four places a road can end on the
+right. Yours is lit, the ones you've reached before are named, the rest are "???". Nothing says what an answer was worth. When II and III exist they are two more
+ends. **Yours:** the title ("The roads not taken") and fifteen short names for the questions (`FORKS`). There are **no credits** in the
+new story at all: the pier fades to this page and then you can walk. Do you and Reuben want a roll?
+
+**73.7 What I need from you soonest:** the word on 72.1 (which belief is which ending; both `PROPOSAL.md` and `ANSWERS_66_2.md` say land, people, sums, and that is what is
+built), then `PF-62`. I wire each scene as it lands.

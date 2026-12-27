@@ -1,7 +1,7 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2026-12-26T21:36:20Z` · **Base Commit:** `4bb3d30b` · **Play Build:** `be108b2`
+> **Updated:** `2026-12-27T01:15:48Z` · **Base Commit:** `bebfaba8` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
@@ -9,12 +9,12 @@
 | Column | Count |
 | :--- | ---: |
 | **Needs Reuben** (Decisions & ear/visual sign-offs) | 3 |
-| **In Progress / Review** (Active handoffs & live audits) | 2 |
+| **In Progress / Review** (Active handoffs & live audits) | 1 |
 | **Next Up (Ready Now)** (Unblocked immediate work) | 13 |
 | **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 22 |
 | **Blocked / On Hold** (Waiting on decisions or upstream) | 2 |
-| **Total Active Leftover** | **42** |
-| Recently Archived (`done`) | 24 |
+| **Total Active Leftover** | **41** |
+| Recently Archived (`done`) | 27 |
 | Stale `TODO_QUOTA.md` Lines Audited | 9 |
 
 ## Workload by Agent
@@ -22,11 +22,11 @@
 | Agent | Items | Tasks | Bugs | Improvements | Decisions |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | **Reuben** | 3 | 0 | 0 | 0 | 3 |
-| **Gemini · Voice/Canon** | 12 | 7 | 1 | 4 | 0 |
-| **Gemini · Art/Media** | 8 | 1 | 0 | 7 | 0 |
+| **Gemini · Voice/Canon** | 13 | 8 | 1 | 4 | 0 |
+| **Gemini · Art/Media** | 9 | 2 | 0 | 7 | 0 |
 | **Gemini · Maps/Deploy** | 8 | 3 | 3 | 2 | 0 |
 | **Gemini · Audio** | 2 | 1 | 0 | 1 | 0 |
-| **Claude · Code/Systems** | 5 | 4 | 0 | 1 | 0 |
+| **Claude · Code/Systems** | 2 | 2 | 0 | 0 | 0 |
 | **Joint · Claude+Gemini** | 4 | 2 | 1 | 1 | 0 |
 
 ## Needs Reuben (3)
@@ -38,10 +38,8 @@
 - **[P2 · decision] `PF-05` (Reuben)** Pick Remaining Soundtrack BGMs (52 Unverified Slots) & Anime OSTs (`audio/manifest.tsv`)
   - audio/manifest.tsv has 83 BGM slots: 17 mastered custom tracks, 24 verified, and 52 still marked U (unverified/stock fallback). Anime walk-in pool also awaits Rev 2.1 picks. _(discovered by claude, 2026-12-25)_
 
-## In Progress / Review (2)
+## In Progress / Review (1)
 
-- **[P1 · task] `PF-44` (Claude)** Give the late bosses an answer to a setup sweeper (`gemini_recommends/REVIEW.md 66.4`)
-  - Orin, Harlan, Solis, Ilana, Magnus, Celestine and Sigrun carried no Taunt, Encore, phazing, Haze or Unaware on Standard or Hard; the win-rate player never sweeps, so the numbers did not show it (outside review via Reuben, 2026-12-26). _(discovered by claude, 2026-12-26)_
 - **[P1 · task] `PF-62` (Gemini Voice)** v9 scriptbook for step 3: Ilana's early scenes, the Act I sightings, Ch4/Ch8 lines, Route I's Ch12/19/20 (`gemini_recommends/REVIEW.md 71`)
   - REVIEW 71.6: Ilana at 149 (Ch1), the Ch4 vault, Ch6 Mirefen and Ch8 Ironreach; the three Act I anomaly sightings; the companion lines for Claude's Ch4/Ch8 hooks; land answers as acts with a cost; Reid's Ch10 return lines; the Altar line; then Route I's Ch12, Ch19 and Ch20 as full scenes with a beat for each companion. _(discovered by gemini, 2026-12-26)_
 
@@ -112,14 +110,14 @@
   - Expand Ruin Route past Rejuvenation Renegade's 10-hour bar with covert Ch 12-16 chapters, playable rival/Champion POV sections, and crew/guardian fights. _(discovered by claude, 2026-12-22)_
 - **[P1 · task] `PF-40` (Gemini Voice)** Voice Festival Web (~400 Lines) & Arena Crowd Stands (`REVIEW 32, 33, 39`) — **Blocked:** PF-01 — Explicit hold from REVIEW 32/33 until endings structure locks.
   - 084_FestivalWeb_Words.rb (~400 deed-reactive lines across 29 entrants) and story_zzz_festival_stands.py (19 spectators) are explicitly held since REVIEW 32. _(discovered by claude, 2026-12-23)_
-- **[P2 · improvement] `PF-45` (Claude)** Hard mode: rebuild the boss teams that are Standard's a level up (`gemini_recommends/REVIEW.md 66.4`)
-  - 154 boss sheets have a Hard twin; 90 differ from Standard only in level, IVs and EVs (every Orin, Harlan, Solis and Ilana sheet), 27 are real redesigns. Gyms 10, 12 and 13 measure no harder on Hard than on Standard (13/18, 8/12, 38/38 for a prepared team). _(discovered by claude, 2026-12-26)_
 - **[P2 · task] `PF-53` (Claude)** Content table: split authored from templated, and add a floor for story scenes (`tools/audit/content_by_chapter.py`)
   - Outside review 1.8: CONTENT_BY_CHAPTER.md counts errands and box puzzles beside written quests, and DENSITY_STANDARD.md floors trainers and fights but not scenes or dialogue, which is where late chapters are thinnest. _(discovered by claude, 2026-12-26)_
 - **[P2 · improvement] `PF-57` (Gemini Voice)** Late-chapter voices converge: blind attribution test, comedy beats, theme-word diet (`gemini_recommends/2026-12-26_external-feedback/GEMINI_RESPONSE.md 1.8a`)
   - Measured on built P() lines: average length climbs from ~70 chars (Ch1-2) to ~90 (Ch9-14); lines carrying the theme words (lamp, road, promise, sky, light, weight, hold, carry) reach 27% in Ch18 and 23% in Ch19. Em dashes run 28-50% in every chapter, a house habit. _(discovered by gemini, 2026-12-26)_
-- **[P2 · task] `PF-60` (Claude)** The Altar Floor: a field for The Eighteen that turns with each team (`gemini_recommends/REVIEW.md 71`)
-  - Ruled in REVIEW 71.5 (PF-46 option b): a field made for the fight. Multitype is exempt from any retype so the 3x6 cover holds; it changes with each team; it gives the player counterplay, not the boss; no team's prepared win rate may drop more than 2 points from 33/7/3%. _(discovered by gemini, 2026-12-26)_
+- **[P2 · task] `PF-63` (Gemini Art)** The Altar Floor's backdrop (three stages) and five lines (`gemini_recommends/REVIEW.md 73.2`)
+  - Field Effects 150 is live on the Prism Arena's backdrop. It needs field_altar_floor and stages _2, _3 (cold blue, drained, gold), and five TODO(gemini) lines voiced. _(discovered by claude, 2026-12-27)_
+- **[P2 · task] `PF-64` (Gemini Voice)** Voice the roads page and the Eighteenth Door's stand-ins (`gemini_recommends/REVIEW.md 73.5, 73.6`)
+  - Core 100: the title and fifteen short names (FORKS). Chapter 20: the player's two answers and one line for Dr. Solis (TODO(gemini) in story_reboot_ch20.py). _(discovered by claude, 2026-12-27)_
 
 ## Blocked / On Hold (2)
 
@@ -128,8 +126,11 @@
 - **[P1 · task] `PF-42` (Gemini Maps)** Consolidated prismfall-play Web Repack (Game.rgss3a + Slices) (`CURRENT_HANDOFF.md L15, L33`) — **Blocked:** PF-02, PF-03 & PF-11-PF-17 — Single-deploy policy: wait for BGM ear-check, V6 OW feedback & voice/map wave.
   - Current live browser build is be108b2 (includes all 129 V6 charsets). Next repack is intentionally held to bundle BGM locks + voice/map polish into ONE clean deploy. _(discovered by gemini, 2026-12-26)_
 
-## Recently Completed (24)
+## Recently Completed (27)
 
+- [x] **`PF-44` (Claude, `fbfe7e3d`, 2026-12-27)** Give the late bosses an answer to a setup sweeper — Magnus and Sigrun answer a setup sweeper on Hard; Standard untouched (REVIEW 73.4).
+- [x] **`PF-45` (Claude, `fbfe7e3d`, 2026-12-27)** Hard mode: rebuild the boss teams that are Standard's a level up — 67 boss teams, each with a job its Standard twin doesn't do; design/HARD_ROLES.md; the check is in the full run (REVIEW 73.4).
+- [x] **`PF-60` (Claude, `bebfaba8`, 2026-12-27)** The Altar Floor: a field for The Eighteen that turns with each team — Built and measured (REVIEW 73.1, 73.2). The Eighteen were all Normal types until today; fixed. Backdrop and five lines are Gemini's.
 - [x] **`PF-56` (Claude+Gemini, `4bb3d30b`, 2026-12-26)** One line-length law for dialogue (150 vs 105 vs 95 today) — 95 characters, two lines, in both documents and in the full run (tools/audit/line_length.py --check). 523 old long lines on a list that may only shrink; they go with the voice passes (PF-52, PF-57).
 - [x] **`PF-61` (Claude, `4bb3d30b`, 2026-12-26)** Ruin's ending card still promises a post-game; the sixth Ruin contract waits in it — Card says No Road Back. Sixth contract cut: it is one of 59 quests no reboot save can start (REVIEW 72.3).
 - [x] **`PF-59` (Claude, `4bb3d30b`, 2026-12-26)** v8 step 2: the ending by Beliefs.lead, throne weight 2, Ch4/Ch8 hooks, Reid's cover asks Frostwick — Built (REVIEW 72): no ending menu, throne weight 2 with the pre-throne tie-break, Ch4/Ch8 hooks waiting for lines, Frostwick asked on every road. Reach numbers in 72.4. 71.3's ending mapping looks like a slip (72.1): land Open Sky, people Seven Hearths, sums Quiet Vigil is what I built.
@@ -142,6 +143,3 @@
 - [x] **`PF-54` (Reuben, `919dbf7`, 2026-12-26)** v8: build shape and order (Claude's recommendation) — Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)
 - [x] **`PF-01` (Reuben, `919dbf7`, 2026-12-26)** Rule on 6 v7 Endings & 4-Route Questions (REVIEW 62.6) — Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)
 - [x] **`PF-49` (Gemini Voice, `de7311b`, 2026-12-26)** Banner the 26 old-story files in story/ and label the v8 packet a proposal — 43 story/ files bannered + v8 packet status block
-- [x] **`PF-47` (Gemini Voice, `de7311b`, 2026-12-26)** Answer REVIEW 66.2: nine points v8 has to square with the built game — REVIEW 70 / ANSWERS_66_2.md: all nine points answered, chapter table first
-- [x] **`PF-51` (Claude, `1ba0da30`, 2026-12-26)** Festival: Harlan can be drawn in round one, where a prepared team wins 0% — Core 082 keeps the Champion out of the player's quarter of the draw: semi-final, final or not at all. Final numbers unchanged.
-- [x] **`PF-10` (Claude, `1ba0da30`, 2026-12-26)** Rename Duplicate 8.2 Vault Foreman Borin -> Foreman Tadek — The post-game Foreman is Tadek: roster, table, sheets, layer, spec 976 and its map.
