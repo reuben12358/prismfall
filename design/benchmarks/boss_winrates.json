@@ -1,6 +1,6 @@
 {
  "date": "2026-12-27",
- "what": "wins of a prepared team (tools/harness/run_winrates.rb, PRISM_PREPARED=1, 30 seeds a starter); teams from design/pokemon_by_badge.csv, items and TMs from design/benchmarks/road_kit.json",
+ "what": "wins of a prepared team (tools/harness/run_winrates.rb, PRISM_PREPARED=1, 30 seeds a starter); teams from design/pokemon_by_badge.csv, items and TMs from design/benchmarks/road_kit.json; Ruin-only fights by the Ruin route's rules since 2026-12-27",
  "fights": {
   "G1": {
    "label": "Gym 1 Dorian (GRAND_STAGE)",
@@ -93,7 +93,7 @@
   "G9": {
    "label": "Gym 9 Juno (FLOWER_GARDEN)",
    "STANDARD": [
-    49,
+    48,
     90
    ],
    "HARD": [
@@ -137,11 +137,11 @@
   "G13": {
    "label": "Gym 13 Bastian (CRYSTAL_CAVERN)",
    "STANDARD": [
-    41,
+    31,
     90
    ],
    "HARD": [
-    21,
+    16,
     90
    ]
   },
@@ -170,18 +170,18 @@
   "G16": {
    "label": "Gym 16 Nyx (NEW_MOON, double)",
    "STANDARD": [
-    43,
+    31,
     90
    ],
    "HARD": [
-    8,
+    7,
     90
    ]
   },
   "G17": {
    "label": "Gym 17 Celestine (FAIRY_TALE, double)",
    "STANDARD": [
-    52,
+    38,
     90
    ],
    "HARD": [
@@ -203,11 +203,11 @@
   "R5ROM": {
    "label": "Ch5 Roman's wall, Sunbleach Flats (Desert; the story goes on if you lose)",
    "STANDARD": [
-    26,
+    25,
     90
    ],
    "HARD": [
-    16,
+    17,
     90
    ]
   },
@@ -225,7 +225,7 @@
   "R6VEX": {
    "label": "Ch6 Vex at the Mirefen Infirmary (Corrosive Mire)",
    "STANDARD": [
-    79,
+    48,
     90
    ],
    "HARD": [
@@ -236,7 +236,7 @@
   "R7DAR": {
    "label": "Ch7 Daro at the Forge gate (Volcanic)",
    "STANDARD": [
-    75,
+    40,
     90
    ],
    "HARD": [
@@ -247,44 +247,44 @@
   "R9HOL": {
    "label": "Ch9 the siege: Hollis at the Vault (Meadow)",
    "STANDARD": [
-    57,
+    35,
     90
    ],
    "HARD": [
-    36,
+    24,
     90
    ]
   },
   "R9ROM": {
    "label": "Ch9 the siege: Roman at the gates (City)",
    "STANDARD": [
-    72,
+    48,
     90
    ],
    "HARD": [
-    49,
+    37,
     90
    ]
   },
   "R10TES": {
    "label": "Ch10 Tessa's split, the Whalebone Road (Snowy Mountain; the story goes on if you lose)",
    "STANDARD": [
-    73,
+    55,
     90
    ],
    "HARD": [
-    48,
+    44,
     90
    ]
   },
   "R11SOL": {
    "label": "Ch11 Dr. Solis on the Windcutter (Mountain)",
    "STANDARD": [
-    11,
+    9,
     90
    ],
    "HARD": [
-    4,
+    3,
     90
    ]
   },
@@ -302,11 +302,11 @@
   "R14JUN": {
    "label": "Ch14 Juno in the Hollow Cathedral",
    "STANDARD": [
-    4,
+    0,
     90
    ],
    "HARD": [
-    1,
+    0,
     90
    ]
   },
@@ -357,44 +357,44 @@
   "R15HOLROM": {
    "label": "Ch15 Hollis and Roman (Factory, double)",
    "STANDARD": [
-    30,
+    22,
     90
    ],
    "HARD": [
-    19,
+    11,
     90
    ]
   },
   "R15HOLMAG": {
    "label": "Ch15 Hollis and Magnus (Factory, double)",
    "STANDARD": [
-    55,
+    36,
     90
    ],
    "HARD": [
-    35,
+    21,
     90
    ]
   },
   "R16ROMTES": {
    "label": "Ch16 Roman and Tessa (New Moon, double)",
    "STANDARD": [
-    11,
+    0,
     90
    ],
    "HARD": [
-    5,
+    0,
     90
    ]
   },
   "R16REIMIL": {
    "label": "Ch16 Reid and Mila (New Moon, double)",
    "STANDARD": [
-    27,
+    0,
     90
    ],
    "HARD": [
-    22,
+    0,
     90
    ]
   },
@@ -412,62 +412,62 @@
   "R17ILA_R": {
    "label": "Ch17 Ilana on the Cloister steps, Ruin Route (Fairy Tale)",
    "STANDARD": [
-    9,
+    1,
     90
    ],
    "HARD": [
-    8,
+    0,
     90
    ]
   },
   "R18KAEL": {
    "label": "Ch18 Ember-Marshal Kael (Glass Dunes)",
    "STANDARD": [
-    60,
+    45,
     90
    ],
    "HARD": [
-    50,
+    35,
     90
    ]
   },
   "R18YRSA": {
    "label": "Ch18 Flood-Marshal Yrsa (Glass Dunes)",
    "STANDARD": [
-    43,
+    32,
     90
    ],
    "HARD": [
-    39,
+    24,
     90
    ]
   },
   "R19JUN_R": {
    "label": "Ch19 Juno at the Eighteen Gates, Ruin Route (Mountain)",
    "STANDARD": [
-    9,
+    0,
     90
    ],
    "HARD": [
-    11,
+    0,
     90
    ]
   },
   "R19HAR_R": {
    "label": "Ch19 Harlan and Zygarde Complete, Ruin Route (Prism Arena)",
    "STANDARD": [
-    1,
+    0,
     90
    ],
    "HARD": [
-    1,
+    0,
     90
    ]
   },
   "R19HOLAST_R": {
    "label": "Ch19 Hollis and Astrid at the Eighteen Gates, Ruin Route (Mountain, double)",
    "STANDARD": [
-    2,
+    1,
     90
    ],
    "HARD": [
@@ -500,29 +500,29 @@
   "R20ORIN_R": {
    "label": "Ch20 Director Orin, Ruin Route (Prism Arena)",
    "STANDARD": [
-    1,
+    2,
     90
    ],
    "HARD": [
-    2,
+    0,
     90
    ]
   },
   "R20TESMIL": {
    "label": "Ch20 Ruin Route: Tessa and Mila (Prism Arena, double)",
    "STANDARD": [
-    38,
+    0,
     90
    ],
    "HARD": [
-    21,
+    0,
     90
    ]
   },
   "R20REIROM": {
    "label": "Ch20 Ruin Route: Reid and Roman (Prism Arena, double)",
    "STANDARD": [
-    4,
+    0,
     90
    ],
    "HARD": [
@@ -533,66 +533,66 @@
   "RG1BAS_R": {
    "label": "Ruin last stand: Bastian (Dark Crystal)",
    "STANDARD": [
-    34,
+    1,
     90
    ],
    "HARD": [
-    12,
+    1,
     90
    ]
   },
   "RG2YSO_R": {
    "label": "Ruin last stand: Ysolde (Hollow Cathedral; upright here, inverted in the game)",
    "STANDARD": [
-    1,
+    0,
     90
    ],
    "HARD": [
-    3,
+    0,
     90
    ]
   },
   "RG4TAM_R": {
    "label": "Ruin last stand: Tamsin (Silkwood)",
    "STANDARD": [
-    85,
+    35,
     90
    ],
    "HARD": [
-    78,
+    32,
     90
    ]
   },
   "RG4JUN_R": {
    "label": "Ruin last stand: Juno and Ogerpon (Flower Garden)",
    "STANDARD": [
-    70,
+    24,
     90
    ],
    "HARD": [
-    63,
+    15,
     90
    ]
   },
   "RG6DOR_R": {
    "label": "Ruin last stand: Dorian (Grand Stage)",
    "STANDARD": [
-    34,
+    13,
     90
    ],
    "HARD": [
-    23,
+    16,
     90
    ]
   },
   "RG6KAI_R": {
    "label": "Ruin last stand: Kaito, Mega Lucario (Colosseum)",
    "STANDARD": [
-    38,
+    1,
     90
    ],
    "HARD": [
-    10,
+    2,
     90
    ]
   },
@@ -653,320 +653,320 @@
   "FW_JUNO": {
    "label": "Ch19 Juno, the first rounds (Prism Arena)",
    "STANDARD": [
-    15,
-    30
+    25,
+    60
    ],
    "HARD": [
-    10,
-    30
+    14,
+    60
    ]
   },
   "FW_REID": {
    "label": "Ch19 Reid, the first rounds (Prism Arena)",
    "STANDARD": [
-    8,
-    30
+    16,
+    60
    ],
    "HARD": [
-    6,
-    30
+    14,
+    60
    ]
   },
   "FW_TESSA": {
    "label": "Ch19 Tessa, the first rounds (Prism Arena)",
    "STANDARD": [
-    16,
-    30
+    12,
+    60
    ],
    "HARD": [
-    15,
-    30
+    12,
+    60
    ]
   },
   "FW_MILA": {
    "label": "Ch19 Mila, the first rounds (Prism Arena)",
    "STANDARD": [
-    22,
-    30
+    7,
+    60
    ],
    "HARD": [
-    20,
-    30
+    14,
+    60
    ]
   },
   "FW_ROMAN": {
    "label": "Ch19 Roman, the first rounds (Prism Arena)",
    "STANDARD": [
-    3,
-    30
+    6,
+    60
    ],
    "HARD": [
     1,
-    30
+    60
    ]
   },
   "FW_MAREN": {
    "label": "Ch19 Maren, the first rounds (Prism Arena)",
    "STANDARD": [
-    7,
-    30
+    14,
+    60
    ],
    "HARD": [
-    7,
-    30
+    13,
+    60
    ]
   },
   "FW_DARO": {
    "label": "Ch19 Daro, the first rounds (Prism Arena)",
    "STANDARD": [
-    19,
-    30
+    21,
+    60
    ],
    "HARD": [
-    15,
-    30
+    28,
+    60
    ]
   },
   "FW_ASTRID": {
    "label": "Ch19 Astrid, the first rounds (Prism Arena)",
    "STANDARD": [
-    14,
-    30
+    20,
+    60
    ],
    "HARD": [
     13,
-    30
+    60
    ]
   },
   "FW_KAEL": {
    "label": "Ch19 Ember-Marshal Kael, the first rounds (Prism Arena)",
    "STANDARD": [
-    16,
-    30
+    26,
+    60
    ],
    "HARD": [
-    8,
-    30
+    19,
+    60
    ]
   },
   "FW_YRSA": {
    "label": "Ch19 Flood-Marshal Yrsa, the first rounds (Prism Arena)",
    "STANDARD": [
-    16,
-    30
+    25,
+    60
    ],
    "HARD": [
-    10,
-    30
+    18,
+    60
    ]
   },
   "FW_LARCH": {
    "label": "Ch19 Larch, the first rounds (Prism Arena)",
    "STANDARD": [
-    9,
-    30
+    13,
+    60
    ],
    "HARD": [
-    1,
-    30
+    10,
+    60
    ]
   },
   "FW_HARLAN": {
    "label": "Ch19 Harlan, the first rounds (Prism Arena)",
    "STANDARD": [
-    1,
-    30
+    3,
+    60
    ],
    "HARD": [
-    0,
-    30
+    1,
+    60
    ]
   },
   "FW_DORIAN": {
    "label": "Ch19 Dorian, the first rounds (Prism Arena)",
    "STANDARD": [
-    13,
-    30
+    16,
+    60
    ],
    "HARD": [
-    6,
-    30
+    14,
+    60
    ]
   },
   "FW_TAMSIN": {
    "label": "Ch19 Tamsin, the first rounds (Prism Arena)",
    "STANDARD": [
-    13,
-    30
+    24,
+    60
    ],
    "HARD": [
-    5,
-    30
+    14,
+    60
    ]
   },
   "FW_MARISOL": {
    "label": "Ch19 Marisol, the first rounds (Prism Arena)",
    "STANDARD": [
-    0,
-    30
+    4,
+    60
    ],
    "HARD": [
     0,
-    30
+    60
    ]
   },
   "FW_ROOK": {
    "label": "Ch19 Rook, the first rounds (Prism Arena)",
    "STANDARD": [
-    10,
-    30
+    31,
+    60
    ],
    "HARD": [
-    4,
-    30
+    11,
+    60
    ]
   },
   "FW_SAHAR": {
    "label": "Ch19 Sahar, the first rounds (Prism Arena)",
    "STANDARD": [
-    20,
-    30
+    21,
+    60
    ],
    "HARD": [
-    17,
-    30
+    18,
+    60
    ]
   },
   "FW_CORVIN": {
    "label": "Ch19 Corvin, the first rounds (Prism Arena)",
    "STANDARD": [
-    19,
-    30
+    12,
+    60
    ],
    "HARD": [
-    18,
-    30
+    17,
+    60
    ]
   },
   "FW_BRANN": {
    "label": "Ch19 Brann, the first rounds (Prism Arena)",
    "STANDARD": [
-    24,
-    30
+    14,
+    60
    ],
    "HARD": [
-    18,
-    30
+    10,
+    60
    ]
   },
   "FW_KAITO": {
    "label": "Ch19 Kaito, the first rounds (Prism Arena)",
    "STANDARD": [
     15,
-    30
+    60
    ],
    "HARD": [
-    9,
-    30
+    18,
+    60
    ]
   },
   "FW_ANJA": {
    "label": "Ch19 Anja, the first rounds (Prism Arena)",
    "STANDARD": [
-    15,
-    30
+    27,
+    60
    ],
    "HARD": [
-    12,
-    30
+    24,
+    60
    ]
   },
   "FW_ODESSA": {
    "label": "Ch19 Odessa, the first rounds (Prism Arena)",
    "STANDARD": [
-    16,
-    30
+    26,
+    60
    ],
    "HARD": [
-    13,
-    30
+    21,
+    60
    ]
   },
   "FW_ILSA": {
    "label": "Ch19 Ilsa, the first rounds (Prism Arena)",
    "STANDARD": [
-    22,
-    30
+    24,
+    60
    ],
    "HARD": [
-    19,
-    30
+    23,
+    60
    ]
   },
   "FW_BASTIAN": {
    "label": "Ch19 Bastian, the first rounds (Prism Arena)",
    "STANDARD": [
-    15,
-    30
+    29,
+    60
    ],
    "HARD": [
-    12,
-    30
+    26,
+    60
    ]
   },
   "FW_YSOLDE": {
    "label": "Ch19 Ysolde, the first rounds (Prism Arena)",
    "STANDARD": [
-    20,
-    30
+    13,
+    60
    ],
    "HARD": [
-    14,
-    30
+    18,
+    60
    ]
   },
   "FW_MAGNUS": {
    "label": "Ch19 Magnus, the first rounds (Prism Arena)",
    "STANDARD": [
-    2,
-    30
+    4,
+    60
    ],
    "HARD": [
     1,
-    30
+    60
    ]
   },
   "FW_NYX": {
    "label": "Ch19 Nyx, the first rounds (Prism Arena)",
    "STANDARD": [
-    14,
-    30
+    27,
+    60
    ],
    "HARD": [
-    9,
-    30
+    14,
+    60
    ]
   },
   "FW_CELESTINE": {
    "label": "Ch19 Celestine, the first rounds (Prism Arena)",
    "STANDARD": [
-    15,
-    30
+    17,
+    60
    ],
    "HARD": [
-    8,
-    30
+    13,
+    60
    ]
   },
   "FW_SIGRUN": {
    "label": "Ch19 Sigrun, the first rounds (Prism Arena)",
    "STANDARD": [
-    1,
-    30
+    4,
+    60
    ],
    "HARD": [
-    1,
-    30
+    2,
+    60
    ]
   },
   "FWF_JUNO": {
@@ -983,7 +983,7 @@
   "FWF_REID": {
    "label": "Ch19 Reid, the final (Prism Arena)",
    "STANDARD": [
-    0,
+    1,
     30
    ],
    "HARD": [
@@ -994,7 +994,7 @@
   "FWF_TESSA": {
    "label": "Ch19 Tessa, the final (Prism Arena)",
    "STANDARD": [
-    11,
+    2,
     30
    ],
    "HARD": [
@@ -1005,7 +1005,7 @@
   "FWF_MILA": {
    "label": "Ch19 Mila, the final (Prism Arena)",
    "STANDARD": [
-    17,
+    0,
     30
    ]
   },
@@ -1030,21 +1030,21 @@
   "FWF_DARO": {
    "label": "Ch19 Daro, the final (Prism Arena)",
    "STANDARD": [
-    7,
+    5,
     30
    ]
   },
   "FWF_ASTRID": {
    "label": "Ch19 Astrid, the final (Prism Arena)",
    "STANDARD": [
-    2,
+    7,
     30
    ]
   },
   "FWF_KAEL": {
    "label": "Ch19 Ember-Marshal Kael, the final (Prism Arena)",
    "STANDARD": [
-    5,
+    8,
     30
    ]
   },
@@ -1104,21 +1104,21 @@
   "FWF_SAHAR": {
    "label": "Ch19 Sahar, the final (Prism Arena)",
    "STANDARD": [
-    7,
+    5,
     30
    ]
   },
   "FWF_CORVIN": {
    "label": "Ch19 Corvin, the final (Prism Arena)",
    "STANDARD": [
-    17,
+    6,
     30
    ]
   },
   "FWF_BRANN": {
    "label": "Ch19 Brann, the final (Prism Arena)",
    "STANDARD": [
-    16,
+    2,
     30
    ]
   },
@@ -1158,7 +1158,7 @@
   "FWF_ILSA": {
    "label": "Ch19 Ilsa, the final (Prism Arena)",
    "STANDARD": [
-    15,
+    3,
     30
    ]
   },
@@ -1176,7 +1176,7 @@
   "FWF_YSOLDE": {
    "label": "Ch19 Ysolde, the final (Prism Arena)",
    "STANDARD": [
-    15,
+    2,
     30
    ]
   },
@@ -1211,18 +1211,18 @@
   "PGQ1": {
    "label": "PG Quorum #1 Calista (Flower Garden; Glimmora)",
    "STANDARD": [
-    16,
+    10,
     30
    ],
    "HARD": [
-    13,
+    9,
     30
    ]
   },
   "PGQ2": {
    "label": "PG Quorum #2 Kellen (Beach; Basculegion)",
    "STANDARD": [
-    13,
+    9,
     30
    ],
    "HARD": [
@@ -1233,55 +1233,55 @@
   "PGQ3": {
    "label": "PG Quorum #3 Calista (Cave, Trick Room; Hatterene)",
    "STANDARD": [
-    24,
-    30
+    34,
+    60
    ],
    "HARD": [
-    22,
-    30
+    24,
+    60
    ]
   },
   "PGQ4": {
    "label": "PG Quorum #4 Mireya (Glass Dunes; Dragapult)",
    "STANDARD": [
-    9,
+    8,
     30
    ],
    "HARD": [
-    1,
+    2,
     30
    ]
   },
   "PGQ5": {
    "label": "PG Quorum #5 Dax (Glitch; Magnezone)",
    "STANDARD": [
-    24,
+    13,
     30
    ],
    "HARD": [
-    21,
+    6,
     30
    ]
   },
   "PGQ6": {
    "label": "PG Quorum #6 PC + Roman vs Dax (Factory; Excadrill)",
    "STANDARD": [
-    13,
+    12,
     30
    ],
    "HARD": [
-    11,
+    5,
     30
    ]
   },
   "PGQ7": {
    "label": "PG Quorum #7 PC + Astrid vs the Auditor Squad (Water Surface; Pelipper and Archaludon, 2 bars each)",
    "STANDARD": [
-    2,
+    1,
     30
    ],
    "HARD": [
-    2,
+    0,
     30
    ]
   },
@@ -1299,18 +1299,18 @@
   "PGQ9": {
    "label": "PG Quorum #9 PC + Marisol vs Kellen (Stormfront; Iron Bundle)",
    "STANDARD": [
-    7,
+    9,
     30
    ],
    "HARD": [
-    1,
+    2,
     30
    ]
   },
   "PGQ10": {
    "label": "PG Quorum #10 Calista (Mindscape; Mega Gardevoir)",
    "STANDARD": [
-    2,
+    1,
     30
    ],
    "HARD": [
@@ -1321,11 +1321,11 @@
   "PGQ11": {
    "label": "PG Quorum #11 Mireya (New Moon; Kingambit)",
    "STANDARD": [
-    2,
+    4,
     30
    ],
    "HARD": [
-    0,
+    1,
     30
    ]
   },
@@ -1431,67 +1431,67 @@
   "TRIO_KNOW": {
    "label": "Trio Keeper of Knowledge",
    "STANDARD": [
-    26,
-    30
+    55,
+    90
    ],
    "HARD": [
-    17,
-    30
+    37,
+    90
    ]
   },
   "TRIO_EMO": {
    "label": "Trio Keeper of Emotion",
    "STANDARD": [
-    29,
-    30
+    46,
+    90
    ],
    "HARD": [
-    18,
-    30
+    27,
+    90
    ]
   },
   "TRIO_WILL": {
    "label": "Trio Keeper of Willpower",
    "STANDARD": [
-    24,
-    30
+    49,
+    90
    ],
    "HARD": [
-    11,
-    30
+    19,
+    90
    ]
   },
   "TRIO_KNOW_R": {
    "label": "Trio Keeper of Knowledge (Ruin Route)",
    "STANDARD": [
-    18,
-    30
+    56,
+    90
    ],
    "HARD": [
-    10,
-    30
+    29,
+    90
    ]
   },
   "TRIO_EMO_R": {
    "label": "Trio Keeper of Emotion (Ruin Route)",
    "STANDARD": [
-    29,
-    30
+    42,
+    90
    ],
    "HARD": [
-    13,
-    30
+    23,
+    90
    ]
   },
   "TRIO_WILL_R": {
    "label": "Trio Keeper of Willpower (Ruin Route)",
    "STANDARD": [
-    22,
-    30
+    28,
+    90
    ],
    "HARD": [
     18,
-    30
+    90
    ]
   }
  }

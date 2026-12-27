@@ -65,26 +65,26 @@ What the main road tells (tools/audit/story_by_chapter.py): lines somebody says,
 | 1 | 188 | 15 | 28 | 1 | - |
 | 2 | 108 | 12 | 16 | 2 | - |
 | 3 | 101 | 10 | 20 | 0 | - |
-| 4 | 111 | 10 | 13 | 1 | - |
+| 4 | 122 | 10 | 13 | 1 | - |
 | 5 | **79** | 6 | 7 | 0 | - |
-| 6 | 95 | 7 | 12 | 1 | - |
-| 7 | **62** | 6 | 8 | 0 | - |
-| 8 | 83 | 6 | 10 | 1 | - |
-| 9 | 96 | 6 | 8 | 1 | - |
-| 10 | 103 | **5** | 12 | 3 | - |
+| 6 | 99 | 7 | 13 | 1 | - |
+| 7 | **64** | 6 | 9 | 0 | - |
+| 8 | 86 | 6 | 10 | 1 | - |
+| 9 | 97 | 6 | 9 | 1 | - |
+| 10 | 111 | 6 | 13 | 3 | - |
 | 11 | 112 | 7 | 11 | 1 | - |
-| 12 | **75** | **4** | 8 | 2 | - |
+| 12 | **76** | **4** | 8 | 2 | - |
 | 13 | 91 | 7 | 18 | 0 | 13 |
-| 14 | **31** | **4** | **3** | 0 | 14 |
-| 15 | **60** | **5** | 6 | 1 | 12 |
-| 16 | **40** | 7 | 8 | 0 | 43 |
+| 14 | **32** | **4** | **3** | 0 | 14 |
+| 15 | **60** | **5** | 6 | 1 | 16 |
+| 16 | **40** | 7 | 8 | 0 | 50 |
 | 17 | **71** | **3** | 7 | 0 | 7 |
-| 18 | **26** | **3** | **3** | 1 | 21 |
-| 19 | **36** | **3** | **5** | 0 | 12 |
-| 20 | **41** | **2** | 11 | 2 | 14 |
-| all | 1609 | 128 | | 17 | 136 |
+| 18 | **26** | **3** | **3** | 1 | 30 |
+| 19 | **41** | **4** | 7 | 0 | 14 |
+| 20 | **73** | **2** | 11 | 2 | 15 |
+| all | 1677 | 130 | | 17 | 159 |
 
-That is 21,731 words of main story, an hour and a half or two of reading. The game's length is the rest of this page and the fights: any figure in hours is for somebody who does all of it, and nobody has timed it.
+That is 22,751 words of main story, an hour and a half or two of reading. The game's length is the rest of this page and the fights: any figure in hours is for somebody who does all of it, and nobody has timed it.
 
 ## What is counted, chapter by chapter
 

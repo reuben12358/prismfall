@@ -24,7 +24,7 @@
 #   Round 4 (tools/harness/winrates_r4.rb): G4-G18, K3-K9, J2, J4, WICK, Q8, MOURN, M12, KR13, M14, KR17, Q17, VALEN,
 #   VOSS, QH against a TYPICAL team (default) or a PREPARED one (PRISM_PREPARED=1) built from what the game hands out
 #   by then (winrate_pools.json + gifts, TMs, stones, the Mega Ring from 13 badges).
-#   PRISM_RUIN=1: on the Ruin route (its trainers' rules, Bosses 134).
+#   PRISM_RUIN=1: on the Ruin route (its trainers' rules, Bosses 134), whatever the fight; the fights that only that route has are on it already (RUIN_ONLY); 0: never.
 # Writes WINRATES.md and winrates.json to PRISM_OUT (default docs/battle_captures/winrates).
 #===============================================================================
 require "json"
@@ -500,13 +500,21 @@ end
 if ENV["PRISM_FOE_NOMEGA"] == "1"
   EventHandlers.add(:on_trainer_load, :winrates_foe_nomega, proc { |tr| tr.items.delete(:MEGARING) if tr && tr.respond_to?(:items) })
 end
+# Fought on the Ruin route and nowhere else, so with its rules on. Until 2026-12-27 you had to ask for them (PRISM_RUIN=1), and the benchmark
+# hadn't: Kaito's last stand read 42% where it's 1%.
+RUIN_ONLY = /_R\z|\AR14JUN\z|\AR16(ROMTES|REIMIL)\z|\AR20(TESMIL|REIROM)\z/
 RESULTS = []
 ERRORS = []
 MODES.each do |mode|
   Prismfall::Difficulty.set(mode)
-  Prismfall.start_ruin_route(true) if ENV["PRISM_RUIN"] == "1"   # the Ruin route's rules (Bosses 134)
   FIGHTS.each do |fight|
     f = WR::FIGHTS[fight] or next
+    if ENV["PRISM_RUIN"] == "1" || (ENV["PRISM_RUIN"] != "0" && fight =~ RUIN_ONLY)
+      Prismfall.start_ruin_route(true)                             # the Ruin route's rules (Bosses 134)
+    else
+      %i[ruin_act4 ruin_route].each { |k| Prismfall.state.narrative.delete(k) }
+      Prismfall::Narrative.refresh_mirrors rescue nil
+    end
     WR::STARTERS.each do |sname, lines|
       next if ENV["PRISM_STARTERS"] && !ENV["PRISM_STARTERS"].split(",").map(&:strip).include?(sname)
       Prismfall.record_starter(lines[0])

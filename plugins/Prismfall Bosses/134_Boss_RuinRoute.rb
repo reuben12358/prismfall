@@ -22,6 +22,7 @@
 #   Mila          "refuses to leave anyone behind": the first of the pair's to fall gets back up on half its HP. Her
 #                 snow doesn't stop.
 #   Reid          "chasing your shadow": every stat you raise, he raises.
+#   Tamsin        fights for the wood in the rain, and it doesn't stop: fire is half of what it was, and silk won't catch.
 #   Astrid        Isenmar's shields: Reflect and Light Screen from the first round, and again at each broken shield.
 #   Harlan        Zygarde, "the Guardian of Order": your raised stats go back to nothing at the end of each round, and
 #                 on its last bar it's Complete, at full HP.
@@ -138,7 +139,7 @@ module Prismfall
         return m || nil if !m.nil?
         m = false
         if battle.respond_to?(:trainerBattle?) && battle.trainerBattle? && battle.opponent && on?
-          foes = battle.opponent.select { |t| t && ACES.include?(t.trainer_type) }
+          foes = battle.opponent.select { |t| t && (ACES.include?(t.trainer_type) || (t.trainer_type == :LEADER_TAMSIN && LAST_STANDS.include?(t.version.to_i))) }
           if !foes.empty?
             m = { :who => foes.map(&:trainer_type), :foes => foes, :said => {}, :seen => {}, :held => {}, :bonded => {},
                   :queue => [], :locked_until => -1, :grown => [], :windfalls => 0, :fallen => nil, :pair => battle.opponent.length > 1 }
@@ -196,6 +197,9 @@ module Prismfall
         raise_wall(battle, m) if with?(m, :CAPTAIN_ASTRID)
         if with?(m, :RIVAL_MILA) && (b = theirs(battle).find { |x| of?(battle, x, :RIVAL_MILA) })
           battle.pbStartWeather(b, :Hail, false)
+        end
+        if with?(m, :LEADER_TAMSIN) && (b = theirs(battle).find { |x| of?(battle, x, :LEADER_TAMSIN) })
+          battle.pbStartWeather(b, :Rain, false)      # she waited for the weather: a wet wood doesn't burn
         end
         if m[:gates]
           say(battle, m, :juno_gates, :RIVAL_JUNO)

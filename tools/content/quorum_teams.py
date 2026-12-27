@@ -23,7 +23,7 @@ END = '# === end of the Unseen Quorum ===\n'
 
 # EV spreads in PBS order: HP, Atk, Def, Spe, SpA, SpD
 EV = {'phys': '4,252,0,252,0,0', 'spec': '4,0,0,252,252,0', 'pdef': '252,4,252,0,0,0', 'sdef': '252,0,4,0,0,252',
-      'trp': '252,252,4,0,0,0', 'trs': '252,0,4,0,252,0', 'bulk': '252,0,128,0,0,128'}
+      'mix': '0,252,0,128,128,0', 'trp': '252,252,4,0,0,0', 'trs': '252,0,4,0,252,0', 'bulk': '252,0,128,0,0,128'}
 
 
 def mon(species, level, moves, ability, item, nature, ev, form=None, slow=False):
@@ -48,11 +48,12 @@ FIGHTS = [
         mon('KINGDRA', 83, ['HYDROPUMP', 'DRACOMETEOR', 'HURRICANE', 'RAINDANCE'], 'SWIFTSWIM', 'LIFEORB', 'MODEST', 'spec'),
         mon('BASCULEGION', 85, ['WAVECRASH', 'PHANTOMFORCE', 'AQUAJET', 'PSYCHICFANGS'], 'SWIFTSWIM', 'CHOICEBAND', 'ADAMANT', 'phys')]),
     (3, 'QUORUM_CALISTA', 'Calista', 2, 'CAVE', False, 2, False, "Slow is a kind of fast, if you set the room.", [
-        mon('BRONZONG', 83, ['TRICKROOM', 'GYROBALL', 'STEALTHROCK', 'EARTHQUAKE'], 'LEVITATE', 'MENTALHERB', 'RELAXED', 'pdef', slow=True),
-        mon('AMOONGUSS', 83, ['SPORE', 'SLUDGEBOMB', 'GIGADRAIN', 'CLEARSMOG'], 'REGENERATOR', 'BLACKSLUDGE', 'SASSY', 'sdef', slow=True),
-        mon('MUK', 84, ['KNOCKOFF', 'POISONJAB', 'DRAINPUNCH', 'SHADOWSNEAK'], 'POISONTOUCH', 'ASSAULTVEST', 'BRAVE', 'trp', form=1, slow=True),
+        mon('BRONZONG', 83, ['TRICKROOM', 'GYROBALL', 'BODYPRESS', 'EARTHQUAKE'], 'LEVITATE', 'MENTALHERB', 'RELAXED', 'pdef', slow=True),
+        # until 2026-12-27 an Amoonguss: everything in the room fell to one Steel or one Fire, and nobody in it minded a Kingambit
+        mon('URSALUNA', 83, ['ICEPUNCH', 'HEADLONGRUSH', 'EARTHQUAKE', 'FIREPUNCH'], 'BULLETPROOF', 'LIFEORB', 'BRAVE', 'trp', slow=True),
+        mon('RHYPERIOR', 84, ['STONEEDGE', 'EARTHQUAKE', 'ICEPUNCH', 'MEGAHORN'], 'SOLIDROCK', 'ASSAULTVEST', 'BRAVE', 'trp', slow=True),
         mon('SLOWKING', 84, ['SLUDGEBOMB', 'PSYCHIC', 'FLAMETHROWER', 'TRICKROOM'], 'REGENERATOR', 'COLBURBERRY', 'QUIET', 'trs', form=1, slow=True),
-        mon('REUNICLUS', 84, ['PSYCHIC', 'FOCUSBLAST', 'SHADOWBALL', 'CALMMIND'], 'MAGICGUARD', 'LIFEORB', 'QUIET', 'trs', slow=True),
+        mon('CONKELDURR', 84, ['DRAINPUNCH', 'KNOCKOFF', 'MACHPUNCH', 'ICEPUNCH'], 'IRONFIST', 'ASSAULTVEST', 'BRAVE', 'trp', slow=True),
         mon('HATTERENE', 86, ['PSYCHIC', 'DAZZLINGGLEAM', 'MYSTICALFIRE', 'TRICKROOM'], 'MAGICBOUNCE', 'LIFEORB', 'QUIET', 'trs', slow=True)]),
     (4, 'QUORUM_LYRA', 'Mireya', 1, 'GLASS_DUNES', False, 2, False, "Turn back before Driftwood. I mean it.", [
         mon('CHANDELURE', 84, ['SHADOWBALL', 'FLAMETHROWER', 'ENERGYBALL', 'TRICK'], 'FLASHFIRE', 'CHOICESCARF', 'TIMID', 'spec'),
@@ -62,11 +63,13 @@ FIGHTS = [
         mon('MIMIKYU', 85, ['PLAYROUGH', 'SHADOWCLAW', 'SWORDSDANCE', 'SHADOWSNEAK'], 'DISGUISE', 'LIFEORB', 'JOLLY', 'phys'),
         mon('DRAGAPULT', 87, ['DRAGONDARTS', 'PHANTOMFORCE', 'UTURN', 'DRAGONDANCE'], 'CLEARBODY', 'LIFEORB', 'JOLLY', 'phys')]),
     (5, 'QUORUM_DAX', 'Dax', 1, 'GLITCH', False, 2, False, "Good. A door worth the charge.", [
-        mon('SKARMORY', 84, ['STEALTHROCK', 'SPIKES', 'BRAVEBIRD', 'ROOST'], 'STURDY', 'ROCKYHELMET', 'IMPISH', 'pdef'),
-        mon('ARCTOZOLT', 84, ['BOLTBEAK', 'ICICLECRASH', 'BLIZZARD', 'LOWKICK'], 'VOLTABSORB', 'CHOICESCARF', 'NAIVE', 'phys'),
+        mon('SKARMORY', 84, ['STEALTHROCK', 'BODYPRESS', 'BRAVEBIRD', 'ROOST'], 'STURDY', 'ROCKYHELMET', 'IMPISH', 'pdef'),
+        # the old rules, and who they were written for: Psychic hits harder, Ghosts can't touch it, and a fast one lands its blows where they hurt
+        mon('ALAKAZAM', 84, ['PSYCHIC', 'DAZZLINGGLEAM', 'ENERGYBALL', 'RECOVER'], 'MAGICGUARD', 'LIFEORB', 'TIMID', 'spec'),
         mon('ROTOM', 84, ['HYDROPUMP', 'THUNDERBOLT', 'WILLOWISP', 'VOLTSWITCH'], 'LEVITATE', 'LEFTOVERS', 'MODEST', 'bulk', form=2),
-        mon('ELECTIVIRE', 84, ['WILDCHARGE', 'ICEPUNCH', 'CROSSCHOP', 'FIREPUNCH'], 'MOTORDRIVE', 'LIFEORB', 'ADAMANT', 'phys'),
-        mon('COPPERAJAH', 85, ['HEAVYSLAM', 'PLAYROUGH', 'EARTHQUAKE', 'ROCKSLIDE'], 'SHEERFORCE', 'LIFEORB', 'ADAMANT', 'trp'),
+        mon('ELECTIVIRE', 84, ['THUNDERBOLT', 'ICEPUNCH', 'CROSSCHOP', 'EARTHQUAKE'], 'MOTORDRIVE', 'LIFEORB', 'NAIVE', 'mix'),
+        # one Special stat, the higher of the two: a nurse's bedside manner is worth 135 of it in this room
+        mon('BLISSEY', 85, ['THUNDERBOLT', 'ICEBEAM', 'FLAMETHROWER', 'SOFTBOILED'], 'NATURALCURE', 'LEFTOVERS', 'BOLD', 'pdef'),
         mon('MAGNEZONE', 87, ['THUNDERBOLT', 'FLASHCANNON', 'BODYPRESS', 'MIRRORCOAT'], 'ANALYTIC', 'AIRBALLOON', 'MODEST', 'spec')]),
     (6, 'QUORUM_DAX', 'Dax', 2, 'FACTORY', True, 2, False, "The archive holds. Roman, I owe you a wall.", [
         mon('HIPPOWDON', 85, ['HIGHHORSEPOWER', 'STEALTHROCK', 'SLACKOFF', 'WHIRLWIND'], 'SANDSTREAM', 'LEFTOVERS', 'IMPISH', 'pdef'),
@@ -184,8 +187,10 @@ FIGHTS = [
 # The ace's Standard level per fight. The blueprint ran 84 -> 100, but the post-game player is at the Festival's 95 and
 # the cap is 100 (wild Pokemon there are 92-99), so the early envoys sat 10-15 levels under them: prepared teams won
 # 80-100% of #1-#6 (2026-12-22 win rates). Now 93 -> 100; each team keeps its spread under its ace.
-ACE_LEVEL = {1: 93, 2: 93, 3: 94, 4: 94, 5: 94, 6: 95, 7: 95, 8: 95, 9: 96, 10: 96, 11: 96, 12: 97, 13: 97, 14: 98, 15: 97,
+ACE_LEVEL = {1: 95, 2: 95, 3: 97, 4: 95, 5: 97, 6: 97, 7: 97, 8: 97, 9: 97, 10: 97, 11: 97, 12: 97, 13: 97, 14: 98, 15: 97,
              16: 98, 17: 98, 18: 99, 19: 99, 20: 100}
+# Casual stays where it was when the first eleven came up a level or two (2026-12-27): its own teams are untrained, and it's for the story.
+CASUAL_ACE = {**ACE_LEVEL, 1: 93, 2: 93, 3: 94, 4: 94, 5: 94, 6: 95, 7: 95, 8: 95, 9: 96, 10: 96, 11: 96}
 
 
 # Hard is roles, not two levels (Gemini's ruling, REVIEW 71.5; tools/audit/hard_roles.py --check holds it): what each of them does on Hard
@@ -214,7 +219,7 @@ def moves(num, name, m, diff):
 
 def block(fight, diff):
     num, ttype, name, ver, field, double, bars, mega, lose, team = fight
-    shift = ACE_LEVEL[num] - max(m['level'] for m in team)
+    shift = (CASUAL_ACE if diff == 'casual' else ACE_LEVEL)[num] - max(m['level'] for m in team)
     v = ver + {'standard': 0, 'hard': 100, 'casual': 200}[diff]
     out = ['#-------------------------------']
     if diff == 'standard':

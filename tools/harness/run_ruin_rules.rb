@@ -219,6 +219,10 @@ check("Tessa's notes: the second time a move is used it does less", log.text.inc
 check("Mila's snow is up", %i[Hail Snow Snowstorm].include?($battle.field.weather) && $battle.field.weatherDuration < 0, [$battle.field.weather, $battle.field.weatherDuration].inspect)
 
 $player.party = [mon(:MEWTWO, [:SWIFT, :SPLASH], :hp => BIG), mon(:BLISSEY, [:SPLASH], :hp => BIG)]
+log = fight([[:LEADER_TAMSIN, "Tamsin", 96]], :rounds => 2)
+check("Tamsin's last stand is in the rain", %i[Rain].include?($battle.field.weather) && $battle.field.weatherDuration < 0 && errs(log).empty?, [$battle.field.weather, $battle.field.weatherDuration, errs(log)].inspect)
+
+$player.party = [mon(:MEWTWO, [:SWIFT, :SPLASH], :hp => BIG), mon(:BLISSEY, [:SPLASH], :hp => BIG)]
 up = nil
 first = nil
 rise = nil
