@@ -1,7 +1,7 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2026-12-27T01:15:48Z` · **Base Commit:** `bebfaba8` · **Play Build:** `be108b2`
+> **Updated:** `2026-12-27T02:24:18Z` · **Base Commit:** `376a82b2` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
@@ -11,10 +11,10 @@
 | **Needs Reuben** (Decisions & ear/visual sign-offs) | 3 |
 | **In Progress / Review** (Active handoffs & live audits) | 1 |
 | **Next Up (Ready Now)** (Unblocked immediate work) | 13 |
-| **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 22 |
+| **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 21 |
 | **Blocked / On Hold** (Waiting on decisions or upstream) | 2 |
-| **Total Active Leftover** | **41** |
-| Recently Archived (`done`) | 27 |
+| **Total Active Leftover** | **40** |
+| Recently Archived (`done`) | 28 |
 | Stale `TODO_QUOTA.md` Lines Audited | 9 |
 
 ## Workload by Agent
@@ -26,7 +26,7 @@
 | **Gemini · Art/Media** | 9 | 2 | 0 | 7 | 0 |
 | **Gemini · Maps/Deploy** | 8 | 3 | 3 | 2 | 0 |
 | **Gemini · Audio** | 2 | 1 | 0 | 1 | 0 |
-| **Claude · Code/Systems** | 2 | 2 | 0 | 0 | 0 |
+| **Claude · Code/Systems** | 1 | 1 | 0 | 0 | 0 |
 | **Joint · Claude+Gemini** | 4 | 2 | 1 | 1 | 0 |
 
 ## Needs Reuben (3)
@@ -72,7 +72,7 @@
 - **[P1 · task] `PF-52` (Gemini Voice)** Late chapters are a fraction of Chapter 1: 182 boxes against 27 in Chapter 12 and 50 in Chapter 20 (`gemini_recommends/2026-12-26_external-feedback/AUDIT.md`)
   - Outside review 1.8, counted on the built maps (P( and N( in story_reboot_ch*.py): 1,250 boxes in twenty chapters; Ch1 182, Ch8 44, Ch12 27, Ch19 78, Ch20 with three endings 50; 46 cutscene lines; 522 Festival lines. _(discovered by claude, 2026-12-26)_
 
-## Backlog (Polish & Ideas) (22)
+## Backlog (Polish & Ideas) (21)
 
 - **[P2 · improvement] `PF-22` (Gemini Voice)** Voice Reboot Story, Rumours & Legend Stand-In Pools (`TODO_QUOTA.md L96, L105-108, L139`)
   - Multiple Claude-built story layers and dialogue tables still carry functional stand-ins waiting for Gemini's prestige-media voice pass. _(discovered by claude, 2026-12-24)_
@@ -110,8 +110,6 @@
   - Expand Ruin Route past Rejuvenation Renegade's 10-hour bar with covert Ch 12-16 chapters, playable rival/Champion POV sections, and crew/guardian fights. _(discovered by claude, 2026-12-22)_
 - **[P1 · task] `PF-40` (Gemini Voice)** Voice Festival Web (~400 Lines) & Arena Crowd Stands (`REVIEW 32, 33, 39`) — **Blocked:** PF-01 — Explicit hold from REVIEW 32/33 until endings structure locks.
   - 084_FestivalWeb_Words.rb (~400 deed-reactive lines across 29 entrants) and story_zzz_festival_stands.py (19 spectators) are explicitly held since REVIEW 32. _(discovered by claude, 2026-12-23)_
-- **[P2 · task] `PF-53` (Claude)** Content table: split authored from templated, and add a floor for story scenes (`tools/audit/content_by_chapter.py`)
-  - Outside review 1.8: CONTENT_BY_CHAPTER.md counts errands and box puzzles beside written quests, and DENSITY_STANDARD.md floors trainers and fights but not scenes or dialogue, which is where late chapters are thinnest. _(discovered by claude, 2026-12-26)_
 - **[P2 · improvement] `PF-57` (Gemini Voice)** Late-chapter voices converge: blind attribution test, comedy beats, theme-word diet (`gemini_recommends/2026-12-26_external-feedback/GEMINI_RESPONSE.md 1.8a`)
   - Measured on built P() lines: average length climbs from ~70 chars (Ch1-2) to ~90 (Ch9-14); lines carrying the theme words (lamp, road, promise, sky, light, weight, hold, carry) reach 27% in Ch18 and 23% in Ch19. Em dashes run 28-50% in every chapter, a house habit. _(discovered by gemini, 2026-12-26)_
 - **[P2 · task] `PF-63` (Gemini Art)** The Altar Floor's backdrop (three stages) and five lines (`gemini_recommends/REVIEW.md 73.2`)
@@ -126,8 +124,9 @@
 - **[P1 · task] `PF-42` (Gemini Maps)** Consolidated prismfall-play Web Repack (Game.rgss3a + Slices) (`CURRENT_HANDOFF.md L15, L33`) — **Blocked:** PF-02, PF-03 & PF-11-PF-17 — Single-deploy policy: wait for BGM ear-check, V6 OW feedback & voice/map wave.
   - Current live browser build is be108b2 (includes all 129 V6 charsets). Next repack is intentionally held to bundle BGM locks + voice/map polish into ONE clean deploy. _(discovered by gemini, 2026-12-26)_
 
-## Recently Completed (27)
+## Recently Completed (28)
 
+- [x] **`PF-53` (Claude, `0c9d26d2`, 2026-12-27)** Content table: split authored from templated, and add a floor for story scenes — CONTENT_BY_CHAPTER.md: written and planned apart, Chapters 19, 20 and the post-game in, and the story in a table of its own; DENSITY_STANDARD.md has a floor for it (80 lines, 6 scenes, 6 people); the check is in the full run (REVIEW 73.7).
 - [x] **`PF-44` (Claude, `fbfe7e3d`, 2026-12-27)** Give the late bosses an answer to a setup sweeper — Magnus and Sigrun answer a setup sweeper on Hard; Standard untouched (REVIEW 73.4).
 - [x] **`PF-45` (Claude, `fbfe7e3d`, 2026-12-27)** Hard mode: rebuild the boss teams that are Standard's a level up — 67 boss teams, each with a job its Standard twin doesn't do; design/HARD_ROLES.md; the check is in the full run (REVIEW 73.4).
 - [x] **`PF-60` (Claude, `bebfaba8`, 2026-12-27)** The Altar Floor: a field for The Eighteen that turns with each team — Built and measured (REVIEW 73.1, 73.2). The Eighteen were all Normal types until today; fixed. Backdrop and five lines are Gemini's.
@@ -142,4 +141,3 @@
 - [x] **`PF-58` (Reuben, `919dbf7`, 2026-12-26)** What is Hard, and where should Standard sit in Act I? — Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)
 - [x] **`PF-54` (Reuben, `919dbf7`, 2026-12-26)** v8: build shape and order (Claude's recommendation) — Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)
 - [x] **`PF-01` (Reuben, `919dbf7`, 2026-12-26)** Rule on 6 v7 Endings & 4-Route Questions (REVIEW 62.6) — Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)
-- [x] **`PF-49` (Gemini Voice, `de7311b`, 2026-12-26)** Banner the 26 old-story files in story/ and label the v8 packet a proposal — 43 story/ files bannered + v8 packet status block

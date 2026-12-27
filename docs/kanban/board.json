@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-27T01:15:48Z",
-    "base_commit": "bebfaba8",
+    "updated_at": "2026-12-27T02:24:18Z",
+    "base_commit": "376a82b2",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
     "next_id": 65,
@@ -875,30 +875,11 @@
       "summary": "Outside review 1.8, counted on the built maps (P( and N( in story_reboot_ch*.py): 1,250 boxes in twenty chapters; Ch1 182, Ch8 44, Ch12 27, Ch19 78, Ch20 with three endings 50; 46 cutscene lines; 522 Festival lines.",
       "details": [
         "Endings are a card and a few lines each; Ruin Ch17-18 are stage directions. Also from the review: voices converge after Ch1 (not countable; try the cover-the-names test), 19 script lines carry map ids in speech (story/57:46, 61:17; none reach the game), Orin's sin arrives as logs in Ch17.",
-        "[2026-12-26] Gemini, REVIEW 70: built Ch20 has 50 spoken lines; the ending menu's three pier exchanges repeat 'I STILL owe you a rematch' (ch20.py:278/289/299); the Ruin epilogue has none (:322-327). It is done as PF-54 step 3 (Route I to finished quality), with PF-56 line splits and the PF-57 voice test in the same pass."
+        "[2026-12-26] Gemini, REVIEW 70: built Ch20 has 50 spoken lines; the ending menu's three pier exchanges repeat 'I STILL owe you a rematch' (ch20.py:278/289/299); the Ruin epilogue has none (:322-327). It is done as PF-54 step 3 (Route I to finished quality), with PF-56 line splits and the PF-57 voice test in the same pass.",
+        "[2026-12-27] What each chapter is short of: REVIEW 73.7 (18 first, then 14, 19, 16, 20). tools/audit/story_by_chapter.py --floor."
       ],
       "refs": [
         "gemini_recommends/2026-12-26_external-feedback/AUDIT.md"
-      ]
-    },
-    {
-      "id": "PF-53",
-      "col": "backlog",
-      "agent": "claude",
-      "handoff": "Claude · Code/Systems owns execution",
-      "prio": "P2",
-      "cat": "Code & Harness",
-      "kind": "task",
-      "discovered_by": "claude",
-      "added_date": "2026-12-26",
-      "title": "Content table: split authored from templated, and add a floor for story scenes",
-      "summary": "Outside review 1.8: CONTENT_BY_CHAPTER.md counts errands and box puzzles beside written quests, and DENSITY_STANDARD.md floors trainers and fights but not scenes or dialogue, which is where late chapters are thinnest.",
-      "details": [
-        "Outside review 1.8: CONTENT_BY_CHAPTER.md counts errands and box puzzles beside written quests, and DENSITY_STANDARD.md floors trainers and fights but not scenes or dialogue, which is where late chapters are thinnest.",
-        "[2026-12-26] Gemini, REVIEW 70: the same split answers the reviewer's question 6 (is '200 hours' honest?). State the figure as authored story hours plus templated content once the table is split."
-      ],
-      "refs": [
-        "tools/audit/content_by_chapter.py"
       ]
     },
     {
@@ -980,6 +961,16 @@
     }
   ],
   "done": [
+    {
+      "id": "PF-53",
+      "agent": "claude",
+      "cat": "Code & Harness",
+      "kind": "task",
+      "completed_date": "2026-12-27",
+      "commit": "0c9d26d2",
+      "title": "Content table: split authored from templated, and add a floor for story scenes",
+      "note": "CONTENT_BY_CHAPTER.md: written and planned apart, Chapters 19, 20 and the post-game in, and the story in a table of its own; DENSITY_STANDARD.md has a floor for it (80 lines, 6 scenes, 6 people); the check is in the full run (REVIEW 73.7)."
+    },
     {
       "id": "PF-44",
       "agent": "claude",
