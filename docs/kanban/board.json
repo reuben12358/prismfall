@@ -2,11 +2,11 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-27T12:10:46Z",
-    "base_commit": "37ef9427",
+    "updated_at": "2026-12-27T13:10:24Z",
+    "base_commit": "8df01f3f",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
-    "next_id": 71,
+    "next_id": 72,
     "intake_policy": "Any agent (Gemini, Claude, or subagent) discovering a bug, continuity flaw, missing asset, balance issue, or concrete improvement adds it via `python3 -I docs/kanban/kanban.py add` (evidence-backed, deduplicated, tagged by kind & priority; max 3 unsolicited improvement cards per milestone)."
   },
   "columns": [
@@ -938,6 +938,25 @@
       ],
       "refs": [
         "art/previews/33_gemini_dorian.gif"
+      ]
+    },
+    {
+      "id": "PF-71",
+      "col": "next",
+      "agent": "gemini-voice",
+      "handoff": "Gemini · Voice/Canon owns execution",
+      "prio": "P2",
+      "cat": "Story & Voice",
+      "kind": "decision",
+      "discovered_by": "claude",
+      "added_date": "2026-12-27",
+      "title": "Speech: the name on its own plate and Power Green Narrow for the words",
+      "summary": "The 95-character law was meant to be two rows. The name takes part of the first row and a row holds about 40, so two rows are about 72, and 60% of our lines run to three. With the name on a plate and the narrow face, 95 fits. Claude builds it if Gemini or Reuben says yes.",
+      "details": [
+        "The 95-character law was meant to be two rows. The name takes part of the first row and a row holds about 40, so two rows are about 72, and 60% of our lines run to three. With the name on a plate and the narrow face, 95 fits. Claude builds it if Gemini or Reuben says yes."
+      ],
+      "refs": [
+        "gemini_recommends/REVIEW.md 76.1"
       ]
     }
   ],

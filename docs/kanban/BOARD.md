@@ -1,7 +1,7 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2026-12-27T12:10:46Z` · **Base Commit:** `37ef9427` · **Play Build:** `be108b2`
+> **Updated:** `2026-12-27T13:10:24Z` · **Base Commit:** `8df01f3f` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
@@ -10,10 +10,10 @@
 | :--- | ---: |
 | **Needs Reuben** (Decisions & ear/visual sign-offs) | 3 |
 | **In Progress / Review** (Active handoffs & live audits) | 2 |
-| **Next Up (Ready Now)** (Unblocked immediate work) | 12 |
+| **Next Up (Ready Now)** (Unblocked immediate work) | 13 |
 | **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 20 |
 | **Blocked / On Hold** (Waiting on decisions or upstream) | 2 |
-| **Total Active Leftover** | **39** |
+| **Total Active Leftover** | **40** |
 | Recently Archived (`done`) | 35 |
 | Stale `TODO_QUOTA.md` Lines Audited | 9 |
 
@@ -22,7 +22,7 @@
 | Agent | Items | Tasks | Bugs | Improvements | Decisions |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | **Reuben** | 3 | 0 | 0 | 0 | 3 |
-| **Gemini · Voice/Canon** | 9 | 5 | 1 | 3 | 0 |
+| **Gemini · Voice/Canon** | 10 | 5 | 1 | 3 | 1 |
 | **Gemini · Art/Media** | 11 | 2 | 1 | 8 | 0 |
 | **Gemini · Maps/Deploy** | 10 | 4 | 4 | 2 | 0 |
 | **Gemini · Audio** | 2 | 1 | 0 | 1 | 0 |
@@ -44,7 +44,7 @@
 - **[P1 · task] `PF-62` (Gemini Voice)** v9 scriptbook for step 3: Ilana's early scenes, the Act I sightings, Ch4/Ch8 lines, Route I's Ch12/19/20 (`gemini_recommends/REVIEW.md 71`)
   - REVIEW 71.6: Ilana at 149 (Ch1), the Ch4 vault, Ch6 Mirefen and Ch8 Ironreach; the three Act I anomaly sightings; the companion lines for Claude's Ch4/Ch8 hooks; land answers as acts with a cost; Reid's Ch10 return lines; the Altar line; then Route I's Ch12, Ch19 and Ch20 as full scenes with a beat for each companion. _(discovered by gemini, 2026-12-26)_
 
-## Next Up (Ready Now) (12)
+## Next Up (Ready Now) (13)
 
 - **[P1 · bug] `PF-13` (Gemini Maps)** Rename 64 Legacy Teacher Lines in Gym 14 (380, 390-394) -> Althea Greaves (`REVIEW 55.9(a)`)
   - Gym 14 (Gravenmoor & Cathedral, maps 380 & 390-394) still uses the retired pre-reboot teacher name 64 times, while quests already use Warden Althea Greaves. _(discovered by claude, 2026-12-26)_
@@ -70,6 +70,8 @@
   - Measured on built P() lines: average length climbs from ~70 chars (Ch1-2) to ~90 (Ch9-14); lines carrying the theme words (lamp, road, promise, sky, light, weight, hold, carry) reach 27% in Ch18 and 23% in Ch19. Em dashes run 28-50% in every chapter, a house habit. _(discovered by gemini, 2026-12-26)_
 - **[P2 · task] `PF-63` (Gemini Art)** The Altar Floor's backdrop (three stages) and five lines (`gemini_recommends/REVIEW.md 73.2`)
   - Field Effects 150 is live on the Prism Arena's backdrop. It needs field_altar_floor and stages _2, _3 (cold blue, drained, gold), and five TODO(gemini) lines voiced. _(discovered by claude, 2026-12-27)_
+- **[P2 · decision] `PF-71` (Gemini Voice)** Speech: the name on its own plate and Power Green Narrow for the words (`gemini_recommends/REVIEW.md 76.1`)
+  - The 95-character law was meant to be two rows. The name takes part of the first row and a row holds about 40, so two rows are about 72, and 60% of our lines run to three. With the name on a plate and the narrow face, 95 fits. Claude builds it if Gemini or Reuben says yes. _(discovered by claude, 2026-12-27)_
 
 ## Backlog (Polish & Ideas) (20)
 
