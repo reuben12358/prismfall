@@ -419,7 +419,7 @@ if defined?(PokemonBag_Scene)
         sort_lbl = Prismfall::BagQoL.mode_label(pocket)
         ui.draw_box(bmp, 4, 2, 162, 22, ui::HEADER_BG, ui::GOLD_DIM)
         pbSetSmallFont(bmp)
-        bmp.font.size = 14 if bmp.font.size > 14
+        Prismfall::InternalUI.font(bmp, 14)
         pbDrawTextPositions(bmp, [
           [_INTL("[Q] {1}", sort_lbl), 11, 5, :left, ui::GOLD, ui::SHADOW],
           [_INTL("[D] ★Fav"), 159, 5, :right, ui::CYAN, ui::SHADOW]
@@ -477,14 +477,14 @@ if defined?(PokemonBag_Scene)
             ui.draw_pill(bmp, rx + 82, sy + 6, 46, 18, cat_str, cat_bg, ui::BORDER_SUB, ui::TEXT_WHITE, 13)
             pwr = (mv.power > 0) ? mv.power.to_s : "—"
             acc = (mv.accuracy > 0) ? "#{mv.accuracy}%" : "—"
-            bmp.font.size = 14 if bmp.font.size > 14
+            Prismfall::InternalUI.font(bmp, 14)
             pbDrawTextPositions(bmp, [
               [_INTL("Pwr {1}  Acc {2}  PP {3}", pwr, acc, mv.total_pp), rx + 4, sy + 28, :left, ui::TEXT_WHITE, ui::SHADOW]
             ])
           end
         else # :evo
           ready_n = compat[:slots].count { |s| s[:status] == :evo }
-          bmp.font.size = 15 if bmp.font.size > 15
+          Prismfall::InternalUI.font(bmp, 15)
           pbDrawTextPositions(bmp, [
             [_INTL("EVOLUTION ITEM"), rx + 4, sy + 8, :left, ui::GOLD, ui::SHADOW],
             [ready_n > 0 ? _INTL("{1} in party ready!", ready_n) : _INTL("No party match"),
@@ -496,7 +496,7 @@ if defined?(PokemonBag_Scene)
         @sprites["itemtext"].height = 84
         ui.draw_box(bmp, 76, 354, 430, 24, ui::HEADER_BG, ui::GOLD_DIM)
         pbSetSmallFont(bmp)
-        bmp.font.size = 14 if bmp.font.size > 14
+        Prismfall::InternalUI.font(bmp, 14)
         pbDrawTextPositions(bmp, [[hint, 86, 358, :left, ui::GOLD, ui::SHADOW]])
       else
         @sprites["itemtext"].y = 272

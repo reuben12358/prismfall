@@ -158,6 +158,7 @@ if defined?(PokemonTrainerCard_Scene)
       ui = Prismfall::InternalUI
       ui.draw_pill(@sprites["overlay"].bitmap, 318, 6, 186, 22, _INTL("[C / Q] Velmora Dossier ▶"),
                    ui::HEADER_BG, ui::GOLD_DIM, ui::GOLD, 13)
+      pbSetSystemFont(@sprites["overlay"].bitmap)        # the card draws on this too, and sets its font only once
     end
 
     def pf_draw_dossier
@@ -192,10 +193,10 @@ if defined?(PokemonTrainerCard_Scene)
         ui.draw_pill(bmp, cx + 5, cy + 7, 26, 23, g[:index].to_s, med_bg, ui::OUTER_FRAME, med_fg, 13)
 
         # Warden + City + Type
-        bmp.font.size = 15 if bmp.font.size > 15
+        Prismfall::InternalUI.font(bmp, 15)
         name_col = g[:owned] ? ui::GOLD : (g[:is_next] ? ui::TEXT_WHITE : ui::TEXT_MUTED)
         pbDrawTextPositions(bmp, [[g[:name], cx + 36, cy + 3, :left, name_col, ui::SHADOW]])
-        bmp.font.size = 12 if bmp.font.size > 12
+        Prismfall::InternalUI.font(bmp, 12)
         sub_txt = g[:owned] ? "#{g[:city]} · #{g[:type].to_s.capitalize}" : (g[:is_next] ? "NEXT · #{g[:city]}" : g[:city])
         sub_col = g[:owned] ? ui::CYAN : (g[:is_next] ? ui::AMBER : ui::TEXT_DIM)
         pbDrawTextPositions(bmp, [[sub_txt[0, 19], cx + 36, cy + 20, :left, sub_col, ui::SHADOW]])
@@ -203,7 +204,7 @@ if defined?(PokemonTrainerCard_Scene)
 
       # Bottom Velmora Telemetry Strip (y = 296..352)
       ui.draw_box(bmp, 10, 296, Graphics.width - 20, 56, ui::PANEL_BG, ui::GOLD_DIM)
-      bmp.font.size = 15 if bmp.font.size > 15
+      Prismfall::InternalUI.font(bmp, 15)
       pbDrawTextPositions(bmp, [
         [_INTL("Mode: {1} ({2})", tel[:mode], tel[:cap]),                 22, 303, :left,  ui::GOLD,       ui::SHADOW],
         [_INTL("Guild Licences: {1}/9", tel[:guilds]),                   268, 303, :center, ui::GREEN,      ui::SHADOW],
@@ -307,7 +308,7 @@ if defined?(PokemonMart_Scene)
           ui.draw_pill(bmp, 96, 10, 72, 20, cat_str, cat_bg, ui::BORDER_SUB, ui::TEXT_WHITE, 13)
           pwr = (mv.power > 0) ? mv.power.to_s : "—"
           acc = (mv.accuracy > 0) ? "#{mv.accuracy}%" : "—"
-          bmp.font.size = 14 if bmp.font.size > 14
+          Prismfall::InternalUI.font(bmp, 14)
           pbDrawTextPositions(bmp, [
             [_INTL("Pwr {1}  Acc {2}", pwr, acc), 10, 38, :left, ui::TEXT_WHITE, ui::SHADOW],
             [_INTL("PP: {1}", mv.total_pp),       10, 56, :left, ui::TEXT_MUTED, ui::SHADOW]
@@ -320,35 +321,35 @@ if defined?(PokemonMart_Scene)
         ])
 
       when :evo
-        bmp.font.size = 15 if bmp.font.size > 15
+        Prismfall::InternalUI.font(bmp, 15)
         pbDrawTextPositions(bmp, [[_INTL("EVOLUTION ITEM"), 10, 10, :left, ui::GOLD, ui::SHADOW]])
         if !info[:ready_names].empty?
           pbDrawTextPositions(bmp, [
             [_INTL("{1}/{2} Party Ready!", info[:ready_names].length, info[:party_n]), 10, 34, :left, ui::GREEN, ui::SHADOW]
           ])
-          bmp.font.size = 13 if bmp.font.size > 13
+          Prismfall::InternalUI.font(bmp, 13)
           ui.wrap_lines(bmp, info[:ready_names].join(", "), w - 20, 2).each_with_index do |ln, k|
             pbDrawTextPositions(bmp, [[ln, 10, 56 + (k * 16), :left, ui::TEXT_WHITE, ui::SHADOW]])
           end
         else
-          bmp.font.size = 14 if bmp.font.size > 14
+          Prismfall::InternalUI.font(bmp, 14)
           pbDrawTextPositions(bmp, [[_INTL("No current party match."), 10, 38, :left, ui::TEXT_MUTED, ui::SHADOW]])
         end
         pbDrawTextPositions(bmp, [[_INTL("Can buy: x{1}", info[:max_buy]), 10, 90, :left, ui::CYAN, ui::SHADOW]])
 
       when :hint
-        bmp.font.size = 15 if bmp.font.size > 15
+        Prismfall::InternalUI.font(bmp, 15)
         pbDrawTextPositions(bmp, [[_INTL("ITEM EFFECT"), 10, 10, :left, ui::GOLD, ui::SHADOW]])
-        bmp.font.size = 13 if bmp.font.size > 13
+        Prismfall::InternalUI.font(bmp, 13)
         ui.wrap_lines(bmp, info[:hint], w - 20, 3).each_with_index do |ln, k|
           pbDrawTextPositions(bmp, [[ln, 10, 32 + (k * 16), :left, ui::TEXT_WHITE, ui::SHADOW]])
         end
         pbDrawTextPositions(bmp, [[_INTL("Can buy: x{1}", info[:max_buy]), 10, 90, :left, ui::CYAN, ui::SHADOW]])
 
       else # :general
-        bmp.font.size = 15 if bmp.font.size > 15
+        Prismfall::InternalUI.font(bmp, 15)
         pbDrawTextPositions(bmp, [[_INTL("SHOPPER INFO"), 10, 10, :left, ui::GOLD, ui::SHADOW]])
-        bmp.font.size = 14 if bmp.font.size > 14
+        Prismfall::InternalUI.font(bmp, 14)
         pbDrawTextPositions(bmp, [
           [_INTL("Can afford: x{1}", info[:max_buy]),                     10, 34, :left, info[:max_buy] > 0 ? ui::GREEN : ui::RED, ui::SHADOW],
           [_INTL("Resale: ${1}", info[:sell_price].to_s_formatted),       10, 56, :left, ui::TEXT_MUTED, ui::SHADOW]
@@ -373,7 +374,7 @@ if defined?(PokemonMart_Scene)
         pbPrepareWindow(numwindow)
         numwindow.viewport = @viewport
         numwindow.width = 248
-        numwindow.height = 76
+        numwindow.height = 96                              # two lines
         numwindow.baseColor = Color.new(88, 88, 80)
         numwindow.shadowColor = Color.new(168, 184, 184)
         fmt = proc { |n| _INTL("x{1}<r>$ {2}\n[Q] Max ({3})  [D] x10", n, (n * itemprice).to_s_formatted, maximum) }

@@ -64,7 +64,7 @@ module Prismfall
       bmp = @sprite.bitmap
       ui.draw_box(bmp, 0, 0, BADGE_W, BADGE_H, bg, br)
       pbSetSmallFont(bmp)
-      bmp.font.size = 16 if bmp.font.size > 16
+      Prismfall::InternalUI.font(bmp, 16)
       pbDrawTextPositions(bmp, [[_INTL("» x{1}", factor), BADGE_W / 2, 3, :center, fg, ui::SHADOW]])
     end
 
@@ -223,13 +223,13 @@ if defined?(Spriteset_Global) && defined?(Prismfall::Tracker)
       sp_name = (GameData::Species.try_get(tr.target)&.name || tr.target.to_s)
       sub_txt = Prismfall::TrackerHud.perk_summary(tr.chain, note, shiny_spot)
       pbSetSmallFont(bmp)
-      bmp.font.size = 16 if bmp.font.size > 16
+      Prismfall::InternalUI.font(bmp, 16)
       pbDrawTextPositions(bmp, [
         [sp_name, 46, 3, :left, shiny_spot ? ui::GOLD : ui::TEXT_WHITE, ui::SHADOW]
       ])
       ui.draw_pill(bmp, w - 76, 4, 68, 17, _INTL("CHAIN {1}", tr.chain),
                    shiny_spot ? ui::AMBER_BG : ui::GOLD_PILL_BG, ui::GOLD, ui::GOLD, 12)
-      bmp.font.size = 13 if bmp.font.size > 13
+      Prismfall::InternalUI.font(bmp, 13)
       sub_col = shiny_spot ? ui::GOLD : (note ? ui::AMBER : ui::CYAN)
       pbDrawTextPositions(bmp, [[sub_txt, 46, 23, :left, sub_col, ui::SHADOW]])
     end

@@ -71,6 +71,22 @@ module Prismfall
       return TYPE_COLORS[type_id] || Color.new(126, 138, 158)
     end
 
+    # The small font at `size`, on a bitmap that already has it. The size is set outright: "make it smaller if it's bigger" left every row of a
+    # list after the first at the size of the smallest thing on the row before. And the engine lifts the small font eight pixels to make up for
+    # the air over it at its own size (21); smaller, it has less, and the words stood on the top edge of their boxes. (Claude, 2026-12-27)
+    def font(bmp, size)
+      bmp.font.size = size
+      bmp.text_offset_y = 4 if bmp.respond_to?(:text_offset_y=)
+    end
+
+    # ... at `size`, or as much smaller as it takes for `text` to fit in `max_w`
+    def font_to_fit(bmp, text, max_w, size)
+      size.downto(11) do |s|
+        font(bmp, s)
+        break if bmp.text_size(text).width <= max_w
+      end
+    end
+
     def draw_backdrop(bmp, w = bmp.width, h = bmp.height)
       bmp.fill_rect(0, 0, w, h, BG_DARK)
       # Subtle midnight gradient bands
@@ -96,12 +112,12 @@ module Prismfall
       bmp.fill_rect(0, 32, w, 2, GOLD_DIM)
       bmp.fill_rect(0, 0, 4, 32, GOLD)
       pbSetSmallFont(bmp)
-      bmp.font.size = 20 if bmp.font.size > 20
+      Prismfall::InternalUI.font(bmp, 20)
       pos = [[title.to_s, 12, 6, :left, GOLD, SHADOW]]
       if right_text && !right_text.to_s.empty?
-        bmp.font.size = 17 if bmp.font.size > 17
+        Prismfall::InternalUI.font(bmp, 17)
         pbDrawTextPositions(bmp, [[right_text.to_s, w - 10, 8, :right, TEXT_WHITE, SHADOW]])
-        bmp.font.size = 20 if bmp.font.size > 20
+        Prismfall::InternalUI.font(bmp, 20)
       end
       pbDrawTextPositions(bmp, pos)
     end
@@ -110,7 +126,7 @@ module Prismfall
       bmp.fill_rect(0, h - 26, w, 26, HEADER_BG)
       bmp.fill_rect(0, h - 26, w, 1, BORDER_SUB)
       pbSetSmallFont(bmp)
-      bmp.font.size = 16 if bmp.font.size > 16
+      Prismfall::InternalUI.font(bmp, 16)
       pbDrawTextPositions(bmp, [[text.to_s, w / 2, h - 22, :center, CYAN, SHADOW]])
     end
 
@@ -119,7 +135,7 @@ module Prismfall
       bmp.fill_rect(x + 1, y + 1, w - 2, h - 2, border)
       bmp.fill_rect(x + 2, y + 2, w - 4, h - 4, bg)
       pbSetSmallFont(bmp)
-      bmp.font.size = font_size if bmp.font.size > font_size
+      Prismfall::InternalUI.font(bmp, font_size)
       pbDrawTextPositions(bmp, [[text.to_s, x + (w / 2), y + ((h - font_size) / 2) - 1, :center, text_col, SHADOW]])
     end
 
@@ -615,7 +631,7 @@ module Prismfall
         if tr.tracking?
           sp_name = GameData::Species.get(tr.target).name rescue tr.target.to_s
           b = Prismfall::PrismNav.radar_bonuses(tr.chain)
-          fg.font.size = 18 if fg.font.size > 18
+          Prismfall::InternalUI.font(fg, 18)
           pbDrawTextPositions(fg, [
             [_INTL("HUNTING: {1}", sp_name), 22, 46, :left, ui::GOLD, ui::SHADOW],
             [_INTL("CHAIN {1}  (BEST {2})", tr.chain, tr.data[:best][tr.target].to_i), Graphics.width - 22, 46, :right, ui::CYAN, ui::SHADOW]
@@ -634,20 +650,18 @@ module Prismfall
                        b[:shiny_rolls] > 0 ? ui::AMBER_BG : ui::CARD_DIM, b[:shiny_rolls] > 0 ? ui::AMBER : ui::BORDER_SUB,
                        b[:shiny_rolls] > 0 ? ui::GOLD : ui::TEXT_MUTED, 14)
         else
-          fg.font.size = 17 if fg.font.size > 17
+          Prismfall::InternalUI.font(fg, 17)
           pbDrawTextPositions(fg, [
             [_INTL("Select any seen species below to rustle a nearby patch."), 22, 47, :left, ui::TEXT_WHITE, ui::SHADOW]
           ])
-          fg.font.size = 15 if fg.font.size > 15
-          pbDrawTextPositions(fg, [
-            [_INTL("Chain bonuses: 5+ 1x31 IV · 10+ 2x · 20+ 3x · 30+ 4x · HA up to 25% · Egg Move 50% · Shiny +8 rolls"),
-             22, 70, :left, ui::TEXT_MUTED, ui::SHADOW]
-          ])
+          chain = _INTL("Chains: one 31 IV at 5, up to four at 30 · Hidden Ability 25% · Egg Move 50% · Shiny +8")
+          ui.font_to_fit(fg, chain, Graphics.width - 44, 15)
+          pbDrawTextPositions(fg, [[chain, 22, 70, :left, ui::TEXT_MUTED, ui::SHADOW]])
         end
 
         if @items.empty?
           ui.draw_box(fg, 40, 132, Graphics.width - 80, 130, ui::CARD_BG, ui::BORDER_SUB)
-          fg.font.size = 19 if fg.font.size > 19
+          Prismfall::InternalUI.font(fg, 19)
           pbDrawTextPositions(fg, [
             [_INTL("The brush is quiet here."), Graphics.width / 2, 164, :center, ui::GOLD, ui::SHADOW],
             [_INTL("No wild grass or cave habitats exist on this map."), Graphics.width / 2, 194, :center, ui::TEXT_MUTED, ui::SHADOW]
@@ -694,7 +708,7 @@ module Prismfall
           @icon_sprites.push(ic)
 
           tx = cx + 68
-          fg.font.size = 18 if fg.font.size > 18
+          Prismfall::InternalUI.font(fg, 18)
           sp_label = entry[:seen] ? (GameData::Species.get(entry[:species]).name rescue entry[:species].to_s) : "???"
           pbDrawTextPositions(fg, [
             [sp_label, tx, cy + 8, :left, active ? ui::GOLD : ui::TEXT_WHITE, ui::SHADOW]
@@ -702,7 +716,7 @@ module Prismfall
 
           # Habitat & Caught pill
           hab = (entry[:base] == :Cave) ? _INTL("CAVE") : _INTL("GRASS")
-          fg.font.size = 15 if fg.font.size > 15
+          Prismfall::InternalUI.font(fg, 15)
           lv_txt = entry[:seen] ? _INTL("Lv.{1}-{2} · {3}", entry[:lo], entry[:hi], hab) : _INTL("Unseen · {1}", hab)
           pbDrawTextPositions(fg, [
             [lv_txt, tx, cy + 30, :left, ui::TEXT_MUTED, ui::SHADOW]
@@ -717,7 +731,7 @@ module Prismfall
         end
 
         # Scroll markers
-        fg.font.size = 15 if fg.font.size > 15
+        Prismfall::InternalUI.font(fg, 15)
         pbDrawTextPositions(fg, [["▲", Graphics.width / 2, 95, :center, ui::GOLD, ui::SHADOW]]) if @top_row > 0
         pbDrawTextPositions(fg, [["▼", Graphics.width / 2, 344, :center, ui::GOLD, ui::SHADOW]]) if (@top_row + VISIBLE_ROWS) * COLS < @items.length
       end
@@ -860,11 +874,11 @@ module Prismfall
 
           pbSetSmallFont(fg)
           mv_name = GameData::Move.try_get(move)&.name || move.to_s.capitalize
-          fg.font.size = 17 if fg.font.size > 17
+          Prismfall::InternalUI.font(fg, 17)
           pbDrawTextPositions(fg, [
             [mv_name, cx + 54, cy + 7, :left, active ? ui::GOLD : ui::TEXT_WHITE, ui::SHADOW]
           ])
-          fg.font.size = 14 if fg.font.size > 14
+          Prismfall::InternalUI.font(fg, 14)
           item_sym = pt[:licence].first
           req_b = fh.badge_for(move)
           pbDrawTextPositions(fg, [
@@ -884,12 +898,12 @@ module Prismfall
         pt = fh::PARTNERS[sel_move]
         ui.draw_box(fg, 10, 286, Graphics.width - 20, 64, ui::PANEL_BG, ui::GOLD_DIM)
         pbSetSmallFont(fg)
-        fg.font.size = 18 if fg.font.size > 18
+        Prismfall::InternalUI.font(fg, 18)
         sp_nm = GameData::Species.try_get(pt[:species])&.name || pt[:species].to_s
         pbDrawTextPositions(fg, [
           [_INTL("{1}  —  {2} (Lv.{3})", pt[:guild], sp_nm, pt[:level]), 22, 293, :left, ui::GOLD, ui::SHADOW]
         ])
-        fg.font.size = 15 if fg.font.size > 15
+        Prismfall::InternalUI.font(fg, 15)
         status_line = if fh.can_call?(sel_move)
           _INTL("Licensed & Accord-cleared. Answers automatically—no party move slot required.")
         elsif fh.licence?(sel_move)
@@ -975,13 +989,13 @@ module Prismfall
         fg.fill_rect(12, 46, 238, 3, ui::GOLD)
         fid, stage = ui.current_map_field
         defn = (fid && defined?(FieldEffects)) ? (FieldEffects.get(fid) rescue nil) : nil
-        fg.font.size = 16 if fg.font.size > 16
+        Prismfall::InternalUI.font(fg, 16)
         pbDrawTextPositions(fg, [[_INTL("LOCAL BATTLE FIELD"), 22, 54, :left, ui::GOLD, ui::SHADOW]])
-        fg.font.size = 19 if fg.font.size > 19
+        Prismfall::InternalUI.font(fg, 19)
         fname = defn ? defn[:name].to_s : _INTL("Standard Terrain")
         fname += " (Stage #{stage})" if defn && stage.to_i > 1
         pbDrawTextPositions(fg, [[fname, 22, 76, :left, ui::TEXT_WHITE, ui::SHADOW]])
-        fg.font.size = 15 if fg.font.size > 15
+        Prismfall::InternalUI.font(fg, 15)
         desc = if defn && defn[:description]
           defn[:description].to_s
         else
@@ -997,7 +1011,7 @@ module Prismfall
         # Card 2: Environment, Tide & Repel (top-right)
         ui.draw_box(fg, 260, 44, 242, 146, ui::PANEL_BG, ui::BORDER_SUB)
         fg.fill_rect(262, 46, 238, 3, ui::CYAN)
-        fg.font.size = 16 if fg.font.size > 16
+        Prismfall::InternalUI.font(fg, 16)
         pbDrawTextPositions(fg, [[_INTL("WORLD CONDITIONS"), 272, 54, :left, ui::CYAN, ui::SHADOW]])
         tide_txt = if !defined?(Prismfall::Tide) || !Prismfall::Tide.open?
           _INTL("High Tide (Locked)")
@@ -1010,18 +1024,20 @@ module Prismfall
         repel_txt = (repel_steps > 0) ? _INTL("Active ({1} steps left)", repel_steps) : _INTL("None active")
         spd_f = (defined?(Prismfall::GameSpeed)) ? Prismfall::GameSpeed.factor : 1
         spd_txt = (spd_f > 1) ? _INTL("Fast (x{1}) — press [W]", spd_f) : _INTL("Normal (x1) — press [W]")
-        fg.font.size = 16 if fg.font.size > 16
+        Prismfall::InternalUI.font(fg, 16)
         pbDrawTextPositions(fg, [
           [_INTL("Saltmere Tide:"), 272, 78,  :left, ui::TEXT_MUTED, ui::SHADOW],
           [tide_txt,                272, 95,  :left, ui::TEXT_WHITE, ui::SHADOW],
           [_INTL("Repel Status:"),  272, 118, :left, ui::TEXT_MUTED, ui::SHADOW],
-          [repel_txt,               272, 135, :left, repel_steps > 0 ? ui::GREEN : ui::TEXT_WHITE, ui::SHADOW],
-          [_INTL("Game Speed: {1}", spd_txt), 272, 162, :left, spd_f > 1 ? ui::GOLD : ui::TEXT_MUTED, ui::SHADOW]
+          [repel_txt,               272, 135, :left, repel_steps > 0 ? ui::GREEN : ui::TEXT_WHITE, ui::SHADOW]
         ])
+        spd_line = _INTL("Game Speed: {1}", spd_txt)
+        ui.font_to_fit(fg, spd_line, 220, 16)
+        pbDrawTextPositions(fg, [[spd_line, 272, 162, :left, spd_f > 1 ? ui::GOLD : ui::TEXT_MUTED, ui::SHADOW]])
 
         # Card 3: Accord Progression & Rules (bottom-left)
         ui.draw_box(fg, 10, 198, 242, 152, ui::PANEL_BG, ui::BORDER_SUB)
-        fg.font.size = 16 if fg.font.size > 16
+        Prismfall::InternalUI.font(fg, 16)
         pbDrawTextPositions(fg, [[_INTL("ACCORD & DIFFICULTY"), 22, 208, :left, ui::GOLD, ui::SHADOW]])
         badges = ($player && $player.respond_to?(:badge_count)) ? $player.badge_count.to_i : 0
         cap = (defined?(Prismfall::LevelCap) && Prismfall::LevelCap.enabled?) ? "Lv.#{Prismfall::LevelCap.current}" : "Off"
@@ -1029,7 +1045,7 @@ module Prismfall
         nxt = (defined?(Prismfall::GYMS) && badges < Prismfall::GYMS.length) ? Prismfall::GYMS[badges] : nil
         nxt_line = nxt ? _INTL("#{nxt[:warden]} (#{nxt[:city]})") : _INTL("All 18 Wardens Cleared")
         nxt_type = nxt ? _INTL("Type: {1} · Cap Lv.{2}", nxt[:type].to_s.capitalize, nxt[:cap]) : _INTL("Crownhaven / Outer Shatter")
-        fg.font.size = 16 if fg.font.size > 16
+        Prismfall::InternalUI.font(fg, 16)
         pbDrawTextPositions(fg, [
           [_INTL("Badges: {1}/18   Cap: {2}", badges, cap), 22, 232, :left, ui::TEXT_WHITE, ui::SHADOW],
           [_INTL("Difficulty: {1}", mode),                  22, 254, :left, ui::CYAN, ui::SHADOW],
@@ -1040,7 +1056,7 @@ module Prismfall
 
         # Card 4: Fernveil Hidden Village Hub (bottom-right)
         ui.draw_box(fg, 260, 198, 242, 152, ui::PANEL_BG, ui::BORDER_SUB)
-        fg.font.size = 16 if fg.font.size > 16
+        Prismfall::InternalUI.font(fg, 16)
         pbDrawTextPositions(fg, [[_INTL("FERNVEIL GUILD HUB"), 272, 208, :left, ui::GREEN, ui::SHADOW]])
         if defined?(Prismfall::Hub) && $PokemonGlobal
           st = Prismfall::Hub.store
@@ -1052,9 +1068,11 @@ module Prismfall
           pbDrawTextPositions(fg, [
             [_INTL("Team Rank: {1} ({2} pts)", rank_nm, pts),        272, 234, :left, ui::GOLD, ui::SHADOW],
             [_INTL("Vault Savings: ${1}", banked.to_s_formatted),    272, 258, :left, ui::TEXT_WHITE, ui::SHADOW],
-            [_INTL("Active Jobs: {1}/4   Cleared: {2}", taken, done_n), 272, 282, :left, ui::CYAN, ui::SHADOW],
-            [_INTL("Vault funds are safe from blackouts."),          272, 314, :left, ui::TEXT_MUTED, ui::SHADOW]
+            [_INTL("Active Jobs: {1}/4   Cleared: {2}", taken, done_n), 272, 282, :left, ui::CYAN, ui::SHADOW]
           ])
+          safe = _INTL("Vault funds are safe from blackouts.")
+          ui.font_to_fit(fg, safe, 220, 16)
+          pbDrawTextPositions(fg, [[safe, 272, 314, :left, ui::TEXT_MUTED, ui::SHADOW]])
         else
           pbDrawTextPositions(fg, [
             [_INTL("Not yet connected to Fernveil."), 272, 244, :left, ui::TEXT_MUTED, ui::SHADOW]
@@ -1126,7 +1144,7 @@ module Prismfall
 
         if @tracks.empty?
           ui.draw_box(fg, 40, 120, Graphics.width - 80, 120, ui::CARD_BG, ui::BORDER_SUB)
-          fg.font.size = 18 if fg.font.size > 18
+          Prismfall::InternalUI.font(fg, 18)
           pbDrawTextPositions(fg, [
             [_INTL("No installed BGM tracks detected."), Graphics.width / 2, 168, :center, ui::TEXT_MUTED, ui::SHADOW]
           ])
@@ -1151,7 +1169,7 @@ module Prismfall
             fg.fill_rect(18, y, Graphics.width - 36, row_h - 3, ui::ROW_SEL_BG)
             fg.fill_rect(18, y, 4, row_h - 3, ui::GOLD)
           end
-          fg.font.size = 17 if fg.font.size > 17
+          Prismfall::InternalUI.font(fg, 17)
           prefix = playing ? "♪ " : ""
           pbDrawTextPositions(fg, [
             ["#{prefix}#{tr[:title]}", 30, y + 6, :left, playing ? ui::GREEN : (active ? ui::GOLD : ui::TEXT_WHITE), ui::SHADOW]
@@ -1160,7 +1178,7 @@ module Prismfall
                        active ? ui::GOLD_PILL_BG : ui::CARD_DIM, active ? ui::GOLD_DIM : ui::BORDER_SUB,
                        active ? ui::GOLD : ui::TEXT_MUTED, 13)
         end
-        fg.font.size = 15 if fg.font.size > 15
+        Prismfall::InternalUI.font(fg, 15)
         pbDrawTextPositions(fg, [["▲", Graphics.width / 2, 42, :center, ui::GOLD, ui::SHADOW]]) if @top_idx > 0
         pbDrawTextPositions(fg, [["▼", Graphics.width / 2, 332, :center, ui::GOLD, ui::SHADOW]]) if @top_idx + VISIBLE_ROWS < @tracks.length
       end
@@ -1256,10 +1274,12 @@ module Prismfall
             fg.fill_rect(16, y, 174, 36, ui::ROW_SEL_BG)
             fg.fill_rect(16, y, 4, 36, ui::GOLD)
           end
-          fg.font.size = 16 if fg.font.size > 16
+          Prismfall::InternalUI.font(fg, 16)
           pbDrawTextPositions(fg, [[c[:name], 26, y + 4, :left, active ? ui::GOLD : ui::TEXT_WHITE, ui::SHADOW]])
-          fg.font.size = 13 if fg.font.size > 13
-          pbDrawTextPositions(fg, [[c[:role].split("·").first.to_s.strip, 26, y + 20, :left, ui::TEXT_MUTED, ui::SHADOW]])
+          Prismfall::InternalUI.font(fg, 13)
+          role = c[:role].split("·").first.to_s.strip
+          role = role.split(" & ").first if fg.text_size(role).width > 170          # the pane ends there; the whole of it is on the right
+          pbDrawTextPositions(fg, [[role, 26, y + 20, :left, ui::TEXT_MUTED, ui::SHADOW]])
         end
 
         # Right transmission panel (296px wide)
@@ -1267,20 +1287,20 @@ module Prismfall
         ui.draw_box(fg, 204, 44, 298, 304, ui::PANEL_BG, ui::BORDER_SUB)
         fg.fill_rect(206, 46, 294, 3, ui::CYAN)
         if sel
-          fg.font.size = 19 if fg.font.size > 19
+          Prismfall::InternalUI.font(fg, 19)
           pbDrawTextPositions(fg, [[sel[:name], 218, 56, :left, ui::GOLD, ui::SHADOW]])
-          fg.font.size = 14 if fg.font.size > 14
+          Prismfall::InternalUI.font(fg, 14)
           pbDrawTextPositions(fg, [[sel[:role], 218, 78, :left, ui::CYAN, ui::SHADOW]])
           fg.fill_rect(218, 99, 270, 1, ui::BORDER_SUB)
 
           if @called == sel[:id]
             msg = Prismfall::PrismNav.contact_message(sel)
-            fg.font.size = 16 if fg.font.size > 16
+            Prismfall::InternalUI.font(fg, 16)
             ui.wrap_lines(fg, msg, 270, 9).each_with_index do |ln, k|
               pbDrawTextPositions(fg, [[ln, 218, 112 + (k * 20), :left, ui::TEXT_WHITE, ui::SHADOW]])
             end
           else
-            fg.font.size = 16 if fg.font.size > 16
+            Prismfall::InternalUI.font(fg, 16)
             pbDrawTextPositions(fg, [
               [_INTL("Signal steady."), 218, 124, :left, ui::GREEN, ui::SHADOW],
               [_INTL("Press [C / Enter] to open a line."), 218, 148, :left, ui::TEXT_MUTED, ui::SHADOW]
@@ -1394,9 +1414,9 @@ if defined?(PokemonPokegear_Scene)
         ui.draw_box(fg, cx + 12, cy + 16, 40, 40, ui::HEADER_BG, active ? ui::GOLD_DIM : ui::BORDER_SUB)
         Prismfall::PrismNav.draw_app_icon(fg, icon_key, cx + 20, cy + 24, active)
 
-        fg.font.size = 19 if fg.font.size > 19
+        Prismfall::InternalUI.font(fg, 19)
         pbDrawTextPositions(fg, [[name, cx + 62, cy + 14, :left, active ? ui::GOLD : ui::TEXT_WHITE, ui::SHADOW]])
-        fg.font.size = 14 if fg.font.size > 14
+        Prismfall::InternalUI.font(fg, 14)
         sub = Prismfall::PrismNav.app_subtitle(icon_key)
         pbDrawTextPositions(fg, [[sub, cx + 62, cy + 40, :left, active ? ui::CYAN : ui::TEXT_MUTED, ui::SHADOW]])
       end
@@ -1404,7 +1424,7 @@ if defined?(PokemonPokegear_Scene)
       # Bottom description banner (y = 298..352)
       ui.draw_box(fg, 10, 298, Graphics.width - 20, 52, ui::PANEL_BG, ui::GOLD_DIM)
       if @commands[@index]
-        fg.font.size = 16 if fg.font.size > 16
+        Prismfall::InternalUI.font(fg, 16)
         desc = Prismfall::PrismNav.app_description(@commands[@index][0])
         ui.wrap_lines(fg, desc, Graphics.width - 42, 2).each_with_index do |ln, k|
           pbDrawTextPositions(fg, [[ln, 22, 306 + (k * 18), :left, ui::TEXT_WHITE, ui::SHADOW]])

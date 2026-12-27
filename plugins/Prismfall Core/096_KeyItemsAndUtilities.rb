@@ -149,7 +149,7 @@ module Prismfall
           ui.draw_box(fg, cx, cy, card_w, card_h, complete ? Color.new(20, 42, 42, 240) : ui::CARD_BG,
                       complete ? ui::GOLD : ui::BORDER_SUB)
           fg.fill_rect(cx + 2, cy + 2, 4, card_h - 4, complete ? ui::GREEN : ui::GOLD_DIM)
-          fg.font.size = 18 if fg.font.size > 18
+          Prismfall::InternalUI.font(fg, 18)
           pbDrawTextPositions(fg, [[prov[:name], cx + 14, cy + 7, :left, complete ? ui::GOLD : ui::TEXT_WHITE, ui::SHADOW]])
           if tot_n > 0
             pill_txt = "#{done_n}/#{tot_n}"
@@ -160,7 +160,7 @@ module Prismfall
             pill_txt = ($game_switches && $game_switches[160]) ? _INTL("OPEN") : _INTL("ACCORD")
             ui.draw_pill(fg, cx + card_w - 64, cy + 7, 54, 18, pill_txt, ui::GOLD_PILL_BG, ui::GOLD_DIM, ui::GOLD, 13)
           end
-          fg.font.size = 14 if fg.font.size > 14
+          Prismfall::InternalUI.font(fg, 14)
           pbDrawTextPositions(fg, [[prov[:desc], cx + 14, cy + 32, :left, ui::TEXT_MUTED, ui::SHADOW]])
           if tot_n > 0
             ui.draw_bar(fg, cx + 14, cy + 52, card_w - 26, 5, done_n.to_f / tot_n, complete ? ui::GREEN : ui::GOLD)
@@ -171,9 +171,9 @@ module Prismfall
         ui.draw_box(fg, 14, 46, Graphics.width - 28, 92, ui::PANEL_BG, ui::GOLD)
         fg.fill_rect(16, 48, 4, 88, ui::GOLD)
         pname = ($player && $player.name) ? $player.name : "Traveler"
-        fg.font.size = 18 if fg.font.size > 18
+        Prismfall::InternalUI.font(fg, 18)
         pbDrawTextPositions(fg, [[_INTL("DEDICATION — {1}", pname.upcase), 28, 54, :left, ui::GOLD, ui::SHADOW]])
-        fg.font.size = 15 if fg.font.size > 15
+        Prismfall::InternalUI.font(fg, 15)
         ded = _INTL("\"Every province of Velmora and the Outer Shatter charted by foot, wing, and tide. Your name stands on the first page—Prof. Larch.\"")
         ui.wrap_lines(fg, ded, Graphics.width - 60, 3).each_with_index do |ln, k|
           pbDrawTextPositions(fg, [[ln, 28, 78 + (k * 18), :left, ui::TEXT_WHITE, ui::SHADOW]])
@@ -198,7 +198,7 @@ module Prismfall
           [_INTL("Fernveil Guild Rank:"),    hub_rk.to_s,                                ui::GOLD],
           [_INTL("Glass Horizon Survey:"),   postgame,                                   ui::CYAN]
         ]
-        fg.font.size = 17 if fg.font.size > 17
+        Prismfall::InternalUI.font(fg, 17)
         rows.each_with_index do |(lbl, val, col), idx|
           y = 162 + (idx * 29)
           pbDrawTextPositions(fg, [
@@ -303,7 +303,7 @@ module Prismfall
 
       # Section banner
       ui.draw_box(fg, 10, 42, Graphics.width - 20, 26, ui::GOLD_PILL_BG, ui::GOLD_DIM)
-      fg.font.size = 16 if fg.font.size > 16
+      Prismfall::InternalUI.font(fg, 16)
       pbDrawTextPositions(fg, [[p[:title], 22, 46, :left, ui::GOLD, ui::SHADOW]])
 
       # 6 clean shortcut rows
@@ -311,9 +311,9 @@ module Prismfall
       p[:rows].each do |key_lbl, action_lbl, desc|
         ui.draw_box(fg, 10, y, Graphics.width - 20, 44, ui::CARD_BG, ui::BORDER_SUB)
         ui.draw_pill(fg, 18, y + 10, 108, 24, key_lbl, ui::HEADER_BG, ui::GOLD_DIM, ui::GOLD, 14)
-        fg.font.size = 16 if fg.font.size > 16
+        Prismfall::InternalUI.font(fg, 16)
         pbDrawTextPositions(fg, [[action_lbl, 136, y + 4, :left, ui::CYAN, ui::SHADOW]])
-        fg.font.size = 14 if fg.font.size > 14
+        Prismfall::InternalUI.font(fg, 14)
         pbDrawTextPositions(fg, [[desc, 136, y + 23, :left, ui::TEXT_WHITE, ui::SHADOW]])
         y += 46
       end

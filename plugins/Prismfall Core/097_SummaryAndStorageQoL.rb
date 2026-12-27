@@ -311,11 +311,11 @@ module Prismfall
           star = pk.shiny? ? "★ " : ""
           ab_nm = pk.ability ? pk.ability.name : "—"
           it_nm = pk.hasItem? ? pk.item.name : "No item"
-          fg.font.size = 18 if fg.font.size > 18
+          Prismfall::InternalUI.font(fg, 18)
           pbDrawTextPositions(fg, [
             ["#{star}#{pk.name}  Lv.#{pk.level}", 76, y + 7, :left, active ? ui::GOLD : ui::TEXT_WHITE, ui::SHADOW]
           ])
-          fg.font.size = 14 if fg.font.size > 14
+          Prismfall::InternalUI.font(fg, 14)
           pbDrawTextPositions(fg, [
             [_INTL("Ability: {1}   ·   Item: {2}", ab_nm, it_nm), 76, y + 32, :left, ui::TEXT_MUTED, ui::SHADOW]
           ])
@@ -389,6 +389,7 @@ if defined?(PokemonSummary_Scene)
           ui = Prismfall::InternalUI
           ui.draw_pill(overlay, 224, 356, 276, 22, _INTL("[Q] View IVs / EVs & Hidden Power"),
                        ui::HEADER_BG, ui::GOLD_DIM, ui::GOLD, 14)
+          pbSetSystemFont(overlay)
         end
       end
     end
@@ -403,7 +404,7 @@ if defined?(PokemonSummary_Scene)
       overlay.fill_rect(px + 2, py + 25, pw - 4, 1, ui::GOLD_DIM)
 
       pbSetSmallFont(overlay)
-      overlay.font.size = 15 if overlay.font.size > 15
+      Prismfall::InternalUI.font(overlay, 15)
       pbDrawTextPositions(overlay, [
         [_INTL("STAT"),   px + 12,  py + 5, :left,  ui::GOLD, ui::SHADOW],
         [_INTL("IV"),     px + 122, py + 5, :right, ui::GOLD, ui::SHADOW],
@@ -418,7 +419,7 @@ if defined?(PokemonSummary_Scene)
         iv_txt   = r[:maxed] ? "31★" : r[:iv].to_s
         iv_col   = Prismfall::SummaryQoL.iv_color(r[:iv], r[:maxed])
 
-        overlay.font.size = 16 if overlay.font.size > 16
+        Prismfall::InternalUI.font(overlay, 16)
         pbDrawTextPositions(overlay, [
           ["#{r[:label]}#{arrow}", px + 12,  y, :left,  name_col, ui::SHADOW],
           [iv_txt,                 px + 122, y, :right, iv_col,   ui::SHADOW],
@@ -438,7 +439,7 @@ if defined?(PokemonSummary_Scene)
       hp_type = Prismfall::SummaryQoL.hidden_power_type(@pokemon)
       hp_name = GameData::Type.try_get(hp_type)&.name || hp_type.to_s.capitalize
 
-      overlay.font.size = 15 if overlay.font.size > 15
+      Prismfall::InternalUI.font(overlay, 15)
       pbDrawTextPositions(overlay, [
         [_INTL("EV Total: {1}/{2}", ev_tot, ev_cap), px + 12, y + 12, :left, ev_tot >= ev_cap ? ui::GOLD : ui::TEXT_WHITE, ui::SHADOW],
         [_INTL("IV Sum: {1}/186", iv_tot),           px + pw - 12, y + 12, :right, ui::TEXT_MUTED, ui::SHADOW]
@@ -450,6 +451,7 @@ if defined?(PokemonSummary_Scene)
 
       ui.draw_pill(overlay, px + 12, py + ph - 26, pw - 24, 20, _INTL("[Q] Back to Stats & Ability"),
                    ui::HEADER_BG, ui::GOLD_DIM, ui::GOLD, 13)
+      pbSetSystemFont(overlay)               # every page is drawn on this one, and none of them sets its font again
     end
 
     alias __pf_sumqol_drawPageFour drawPageFour unless method_defined?(:__pf_sumqol_drawPageFour)
@@ -461,6 +463,7 @@ if defined?(PokemonSummary_Scene)
         ui = Prismfall::InternalUI
         ui.draw_pill(overlay, 248, 356, 250, 22, _INTL("[Q] Remember Moves (Free)"),
                      ui::HEADER_BG, ui::GOLD_DIM, ui::GOLD, 14)
+        pbSetSystemFont(overlay)
       end
     end
 
