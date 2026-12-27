@@ -7,6 +7,8 @@ denial, or a pivot. A level, an IV or an EV isn't a job. Late bosses' EVs are pl
     python3 -I tools/audit/hard_roles.py --check    fails on a Hard sheet with nothing new that isn't on the waiting list below
     python3 -I tools/audit/hard_roles.py --write    after a pass: the waiting list may only get shorter
     python3 -I tools/audit/hard_roles.py --doc      design/HARD_ROLES.md, from the sheets and design/benchmarks/boss_winrates.json
+    python3 -I tools/audit/hard_roles.py --merge F  fold a run's winrates.json (tools/harness/run_winrates.rb, PRISM_OUT) into the benchmark; the
+                                                    fights and modes it has replace the ones there, the rest stay
 
 The fights are the ones this story really has. Core 104's Wardens and Bosses 126's story aces have the numbers' side (bars).
 """
@@ -44,6 +46,18 @@ LIVE = [
     # the Wardens' last stands on the Ruin Route (Core 038)
     ('LEADER_BASTIAN', 'Bastian', [96], 'Ruin'), ('LEADER_YSOLDE', 'Ysolde', [96], 'Ruin'), ('LEADER_TAMSIN', 'Tamsin', [96], 'Ruin'), ('RIVAL_JUNO', 'Juno', [96], 'Ruin'),
     ('LEADER_DORIAN', 'Dorian', [96], 'Ruin'), ('LEADER_KAITO', 'Kaito', [96], 'Ruin'),
+    # everybody the Festival can send (Core 082; in the final they bring the Hard team on Standard too), and the Wardens again after the story
+    *[('LEADER_' + n.upper(), n, [95, 98], 'Festival') for n in ('Dorian', 'Tamsin', 'Marisol', 'Rook', 'Sahar', 'Corvin', 'Brann', 'Kaito', 'Anja', 'Odessa', 'Ilsa', 'Bastian', 'Ysolde', 'Magnus',
+                                                                 'Nyx', 'Celestine', 'Sigrun')],
+    *[('RIVAL_' + n.upper(), n, [95], 'Festival') for n in ('Juno', 'Tessa', 'Mila', 'Roman', 'Reid')],
+    ('BROKER_MAREN', 'Maren', [95], 'Festival'), ('RADICAL_DARO', 'Daro', [95], 'Festival'), ('LARCH', 'Larch', [95], 'Festival'), ('CAPTAIN_ASTRID', 'Astrid', [1], 'Festival'),
+    # the post-game's Unseen Quorum
+    ('QUORUM_CALISTA', 'Calista', [1, 2, 3, 4], 'Quorum'), ('QUORUM_SOREN', 'Kellen', [1, 2, 3, 4, 5], 'Quorum'), ('QUORUM_LYRA', 'Mireya', [1, 2, 3], 'Quorum'),
+    ('QUORUM_DAX', 'Dax', [1, 2, 3, 4, 5], 'Quorum'), ('QUORUM_ROWE', 'Falk', [1, 2, 3], 'Quorum'), ('DIRECTORATE_RECON', 'Halstead', [1], 'Quorum'), ('SCIENTIST', 'Verity', [1], 'Quorum'),
+    ('WARDGUARD', 'Borin', [1], 'Quorum'),
+    # the cairn in Chapter 19 (Bosses 125); 1 is the Ruin route's
+    ('TRIO_KEEPER', 'Knowledge', [0, 1], 'Ch19'), ('TRIO_KEEPER', 'Emotion', [0, 1], 'Ch19'), ('TRIO_KEEPER', 'Willpower', [0, 1], 'Ch19'),
+    ('ASHKAAR_OFFICER', 'Ember-Marshal Kael', [95], 'Festival'), ('ISENMAR_OFFICER', 'Flood-Marshal Yrsa', [95], 'Festival'),
 ]
 
 
@@ -114,6 +128,13 @@ CELL.update({
     ('RIVAL_TESSA', 'Tessa', 4): 'R20TESMIL', ('RIVAL_MILA', 'Mila', 4): 'R20TESMIL', ('RIVAL_REID', 'Reid', 6): 'R20REIROM', ('RIVAL_ROMAN', 'Roman', 6): 'R20REIROM',
     ('LEADER_BASTIAN', 'Bastian', 96): 'RG1BAS_R', ('LEADER_YSOLDE', 'Ysolde', 96): 'RG2YSO_R', ('LEADER_TAMSIN', 'Tamsin', 96): 'RG4TAM_R', ('RIVAL_JUNO', 'Juno', 96): 'RG4JUN_R',
     ('LEADER_DORIAN', 'Dorian', 96): 'RG6DOR_R', ('LEADER_KAITO', 'Kaito', 96): 'RG6KAI_R'})
+CELL.update({(tt, nm, vs[0]): 'FW_' + tt.split('_')[-1].replace('OFFICER', {'Ember-Marshal Kael': 'KAEL'}.get(nm, 'YRSA')) for tt, nm, vs, what in LIVE if what == 'Festival'})
+CELL.update({('QUORUM_CALISTA', 'Calista', 1): 'PGQ1', ('QUORUM_SOREN', 'Kellen', 1): 'PGQ2', ('QUORUM_CALISTA', 'Calista', 2): 'PGQ3', ('QUORUM_LYRA', 'Mireya', 1): 'PGQ4', ('QUORUM_DAX', 'Dax', 1): 'PGQ5',
+             ('QUORUM_DAX', 'Dax', 2): 'PGQ6', ('DIRECTORATE_RECON', 'Halstead', 1): 'PGQ7', ('SCIENTIST', 'Verity', 1): 'PGQ7', ('QUORUM_SOREN', 'Kellen', 2): 'PGQ8', ('QUORUM_SOREN', 'Kellen', 3): 'PGQ9',
+             ('QUORUM_CALISTA', 'Calista', 3): 'PGQ10', ('QUORUM_LYRA', 'Mireya', 2): 'PGQ11', ('QUORUM_SOREN', 'Kellen', 4): 'PGQ12', ('QUORUM_DAX', 'Dax', 3): 'PGQ13', ('QUORUM_ROWE', 'Falk', 1): 'PGQ14',
+             ('QUORUM_DAX', 'Dax', 4): 'PGQ15', ('QUORUM_LYRA', 'Mireya', 3): 'PGQ16', ('QUORUM_SOREN', 'Kellen', 5): 'PGQ17', ('QUORUM_CALISTA', 'Calista', 4): 'PGQ17', ('QUORUM_DAX', 'Dax', 5): 'PGQ18',
+             ('WARDGUARD', 'Borin', 1): 'PGQ18', ('QUORUM_ROWE', 'Falk', 2): 'PGQ19', ('QUORUM_ROWE', 'Falk', 3): 'PGQ20', ('TRIO_KEEPER', 'Knowledge', 0): 'TRIO_KNOW', ('TRIO_KEEPER', 'Emotion', 0): 'TRIO_EMO',
+             ('TRIO_KEEPER', 'Willpower', 0): 'TRIO_WILL', ('TRIO_KEEPER', 'Knowledge', 1): 'TRIO_KNOW_R', ('TRIO_KEEPER', 'Emotion', 1): 'TRIO_EMO_R', ('TRIO_KEEPER', 'Willpower', 1): 'TRIO_WILL_R'})
 SAY = {'EJECTBUTTON': 'an Eject Button', 'EJECTPACK': 'an Eject Pack', 'REDCARD': 'a Red Card', 'UNAWARE': 'Unaware'}
 
 
@@ -130,12 +151,21 @@ def doc():
     name = lambda m: SAY.get(m, {'STEALTHROCK': 'Stealth Rock', 'TOXICSPIKES': 'Toxic Spikes', 'STICKYWEB': 'Sticky Web', 'RAPIDSPIN': 'Rapid Spin', 'LIGHTSCREEN': 'Light Screen', 'AURORAVEIL': 'Aurora Veil',
                                   'CLEARSMOG': 'Clear Smog', 'DRAGONTAIL': 'Dragon Tail', 'PARTINGSHOT': 'Parting Shot', 'VOLTSWITCH': 'Volt Switch', 'UTURN': 'U-turn', 'FLIPTURN': 'Flip Turn', 'MORTALSPIN': 'Mortal Spin',
                                   'STONEAXE': 'Stone Axe'}.get(m, m.capitalize()))
-    rows = []
+    rows, fest, post = [], [], []
     for key, what, a, b in fights():
         cell = data['fights'].get(CELL.get(key, ''))
         new = sorted(does(b) - does(a))
-        rows.append('| %s | %s | %s | %s | %s |' % (what if what.startswith(('Gym', 'Ch', 'Ruin')) else '', key[1] + (' (%d)' % key[2] if key[2] else ''), pct(cell, 'STANDARD'), pct(cell, 'HARD'),
-                                                    ', '.join('%s: %s' % (sp.capitalize(), name(m)) for sp, m in new)))
+        adds = ', '.join('%s: %s' % (sp.capitalize(), name(m)) for sp, m in new)
+        if what == 'Festival':
+            if key[2] == 98:                                     # the same Hard team as the Festival's, after the story
+                continue
+            final = data['fights'].get((CELL.get(key) or '').replace('FW_', 'FWF_'))
+            fest.append('| %s | %s | %s | %s | %s |' % (key[1], pct(cell, 'STANDARD'), pct(cell, 'HARD'), pct(final, 'STANDARD'), adds))
+            continue
+        if what == 'Quorum':
+            post.append('| #%s | %s | %s | %s | %s |' % (CELL[key][3:], key[1], pct(cell, 'STANDARD'), pct(cell, 'HARD'), adds))
+            continue
+        rows.append('| %s | %s | %s | %s | %s |' % (what if what.startswith(('Gym', 'Ch', 'Ruin')) else '', key[1] + (' (%d)' % key[2] if key[2] else ''), pct(cell, 'STANDARD'), pct(cell, 'HARD'), adds))
     text = '''# What Hard does that Standard doesn't
 
 Generated by `tools/audit/hard_roles.py --doc` from `pbs/trainers.txt` and `design/benchmarks/boss_winrates.json` (%s). Don't edit it here.
@@ -154,15 +184,50 @@ yet, or can't have at all: Gyarados before Gym 1. Don't compare them with these.
 %s
 
 The three teams of The Eighteen: %s. The Eighteenth Door, both fights on one team: %s.
+
+## The Festival
+
+Thirty fights a cell. The first three rounds as they come on each difficulty, and the final on Standard, where they bring the Hard team and a
+third bar. Harlan's is his own (Ch19 above).
+
+| Who | Standard | Hard | the final, Standard | What Hard adds |
+|---|---|---|---|---|
+%s
+
+## The Unseen Quorum, after the story
+
+Thirty fights a cell, at the cap of 100.
+
+| | Who | Standard | Hard | What Hard adds |
+|---|---|---|---|---|
+%s
 ''' % (data['date'], '\n'.join(rows), ', '.join('%s %s / %s' % (n, pct(data['fights'][k], 'STANDARD'), pct(data['fights'][k], 'HARD')) for n, k in (('the Tide', 'E18_TIDE'), ('the Eclipse', 'E18_ECLIPSE'), ('the Dawn', 'E18_DAWN'))),
-       '%s / %s' % (pct(data['fights']['R20DOOR'], 'STANDARD'), pct(data['fights']['R20DOOR'], 'HARD')))
+       '%s / %s' % (pct(data['fights']['R20DOOR'], 'STANDARD'), pct(data['fights']['R20DOOR'], 'HARD')), '\n'.join(fest), '\n'.join(sorted(post, key=lambda r: int(re.match(r'\| #(\d+)', r)[1]))))
     open(os.path.join(KIT, 'design', 'HARD_ROLES.md'), 'w', encoding='utf-8').write(text)
-    print('design/HARD_ROLES.md: %d teams' % len(rows))
+    print('design/HARD_ROLES.md: %d teams' % (len(rows) + len(fest) + len(post)))
+
+
+def merge(files):
+    p = os.path.join(KIT, 'design', 'benchmarks', 'boss_winrates.json')
+    data = json.load(open(p, encoding='utf-8'))
+    for f in files:
+        new = {}
+        for r in json.load(open(f, encoding='utf-8')):
+            w = new.setdefault((r['fight'], r['label'], r['mode']), [0, 0])
+            w[0] += r['wins']
+            w[1] += r['runs']
+        for (k, label, mode), w in new.items():
+            data['fights'].setdefault(k, {})['label'] = label
+            data['fights'][k][mode] = w
+        print('%s: %d cells' % (f, len(new)))
+    json.dump(data, open(p, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
 
 
 def main():
     if '--doc' in sys.argv:
         return doc()
+    if '--merge' in sys.argv:
+        return merge(sys.argv[sys.argv.index('--merge') + 1:])
     bad = nothing_new()
     old = open(OLD, encoding='utf-8').read().split('\n') if os.path.exists(OLD) else []
     old = [x for x in old if x and not x.startswith('#')]

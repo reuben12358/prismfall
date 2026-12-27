@@ -188,6 +188,30 @@ ACE_LEVEL = {1: 93, 2: 93, 3: 94, 4: 94, 5: 94, 6: 95, 7: 95, 8: 95, 9: 96, 10: 
              16: 98, 17: 98, 18: 99, 19: 99, 20: 100}
 
 
+# Hard is roles, not two levels (Gemini's ruling, REVIEW 71.5; tools/audit/hard_roles.py --check holds it): what each of them does on Hard
+# that the Standard team doesn't. (number, name) => {species: (the move it gives up, the one it has instead)}
+HARD = {
+    (1, 'Calista'): {'SALAZZLE': ('NASTYPLOT', 'ENCORE')},           (2, 'Kellen'): {'LUDICOLO': ('LEECHSEED', 'ENCORE')},
+    (3, 'Calista'): {'SLOWKING': ('FLAMETHROWER', 'YAWN')},          (4, 'Mireya'): {'HAXORUS': ('POISONJAB', 'TAUNT')},
+    (5, 'Dax'): {'MAGNEZONE': ('MIRRORCOAT', 'VOLTSWITCH')},         (6, 'Dax'): {'CORVIKNIGHT': ('ROOST', 'TAUNT')},
+    (7, 'Halstead'): {'GRIMMSNARL': ('THUNDERWAVE', 'TAUNT')},       (7, 'Verity'): {'POLITOED': ('HELPINGHAND', 'ENCORE')},
+    (8, 'Kellen'): {'JELLICENT': ('TOXIC', 'TAUNT')},                (9, 'Kellen'): {'GYARADOS': ('PROTECT', 'TAUNT')},
+    (10, 'Calista'): {'MISMAGIUS': ('NASTYPLOT', 'TAUNT')},          (11, 'Mireya'): {'WEAVILE': ('LOWKICK', 'TAUNT')},
+    (12, 'Kellen'): {'NINETALES': ('FREEZEDRY', 'ENCORE')},          (13, 'Dax'): {'RHYPERIOR': ('MEGAHORN', 'DRAGONTAIL')},
+    (14, 'Falk'): {'SLOWKING': ('SCALD', 'YAWN')},                   (15, 'Dax'): {'AGGRON': ('STONEEDGE', 'DRAGONTAIL')},
+    (16, 'Mireya'): {'MIMIKYU': ('SHADOWSNEAK', 'TAUNT')},           (17, 'Kellen'): {'BASCULEGION': ('AQUAJET', 'FLIPTURN')},
+    (17, 'Calista'): {'AMOONGUSS': ('FOULPLAY', 'CLEARSMOG')},        (18, 'Dax'): {'TYRANITAR': ('PROTECT', 'TAUNT')},
+    (18, 'Borin'): {'HYDREIGON': ('PROTECT', 'UTURN')},              (19, 'Falk'): {'IRONVALIANT': ('CALMMIND', 'ENCORE')},
+    (20, 'Falk'): {'KINGAMBIT': ('SWORDSDANCE', 'TAUNT')},
+}
+
+
+def moves(num, name, m, diff):
+    was, now = HARD.get((num, name), {}).get(m['species'], (None, None)) if diff == 'hard' else (None, None)
+    assert was is None or was in m['moves'], (num, name, m['species'], was)
+    return [now if x == was else x for x in m['moves']]
+
+
 def block(fight, diff):
     num, ttype, name, ver, field, double, bars, mega, lose, team = fight
     shift = ACE_LEVEL[num] - max(m['level'] for m in team)
@@ -209,7 +233,7 @@ def block(fight, diff):
         out.append('Pokemon = %s,%d' % (m['species'], lv))
         if m['form'] is not None:
             out.append('    Form = %d' % m['form'])
-        out.append('    Moves = ' + ','.join(m['moves']))
+        out.append('    Moves = ' + ','.join(moves(num, name, m, diff)))
         out.append('    Ability = ' + m['ability'])
         if m['item']:
             out.append('    Item = ' + m['item'])

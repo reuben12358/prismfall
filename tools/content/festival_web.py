@@ -30,7 +30,50 @@ LEVEL = {0: 95, 100: 96, 200: 90}
 # about 85% (tools/content/tune_casual.py FW_..., 2026-12-23). Six Pokemon and the same moves for everybody.
 CASUAL = {'Dorian': 85, 'Tamsin': 81, 'Marisol': 83, 'Rook': 89, 'Brann': 88, 'Kaito': 89, 'Anja': 87, 'Odessa': 84, 'Ilsa': 88,
           'Ysolde': 89, 'Magnus': 78, 'Nyx': 87, 'Celestine': 87, 'Sigrun': 78, 'Maren': 85, 'Daro': 84, 'Larch': 82, 'Ember-Marshal Kael': 89}
+# Built for the ring (2026-12-26). The rematch teams are for the Wardens' own rooms: some for two on two (Wide Guard, Rage Powder, a Helping
+# Hand for nobody), some with a Seed the Prism Arena doesn't open (its own is the Magical Seed). A prepared team beat Corvin 67% of the time in
+# the final, Ilsa 63, Rook 60, Brann 57 and Odessa 47, where most of them are under 15. Standard and Hard; Casual's levels were tuned to the old sets.
+RING = {
+    'Corvin': {'WEEZING': dict(Moves='STRANGESTEAM,SLUDGEBOMB,FIREBLAST,WILLOWISP', Ability='LEVITATE'),
+               'AMOONGUSS': dict(Moves='SPORE,GIGADRAIN,SLUDGEBOMB,CLEARSMOG'),
+               'CROBAT': dict(Moves='BRAVEBIRD,CROSSPOISON,UTURN,TAUNT', Item='SHARPBEAK'),
+               'DRAPION': dict(Moves='SWORDSDANCE,POISONJAB,KNOCKOFF,EARTHQUAKE'),
+               'TOXAPEX': dict(Moves='SCALD,TOXIC,RECOVER,HAZE', Ability='REGENERATOR')},
+    'Odessa': {'PELIPPER': dict(Moves='HURRICANE,HYDROPUMP,UTURN,ROOST', Ability='DRIZZLE', Item='DAMPROCK'),
+               'NOIVERN': dict(Moves='HURRICANE,BOOMBURST,DRACOMETEOR,UTURN'),
+               'PIDGEOT': dict(Moves='HURRICANE,HEATWAVE,UTURN,ROOST'),
+               'ORICORIO': dict(Moves='REVELATIONDANCE,HURRICANE,CALMMIND,ROOST', Item='MAGICALSEED'),
+               'KILOWATTREL': dict(Moves='THUNDER,HURRICANE,VOLTSWITCH,ROOST'),
+               'CORVIKNIGHT': dict(Moves='BRAVEBIRD,BODYPRESS,IRONDEFENSE,ROOST')},
+    'Ilsa': {'BRONZONG': dict(Moves='STEALTHROCK,TRICKROOM,KNELL,EXPLOSION'),
+             'SLOWBRO': dict(Moves='PSYSHOCK,SCALD,ICEBEAM,SLACKOFF'),
+             'GOTHITELLE': dict(Moves='PSYCHIC,THUNDERBOLT,CALMMIND,TRICKROOM'),
+             'REUNICLUS': dict(Moves='PSYCHIC,FOCUSBLAST,SHADOWBALL,CALMMIND'),
+             'HATTERENE': dict(Item='MAGICALSEED')},
+    'Rook': {'HELIOLISK': dict(Item='MAGICALSEED', Moves='THUNDERBOLT,HYPERVOICE,GRASSKNOT,FOCUSBLAST'),
+             'TOXTRICITY': dict(Moves='BOOMBURST,OVERDRIVE,SLUDGEBOMB,SHIFTGEAR'),
+             'ROTOM': dict(Moves='HYDROPUMP,THUNDERBOLT,WILLOWISP,NASTYPLOT')},
+    # everything he had went down to one Garchomp's Earthquake, half of it before it moved: a Mega that flies for the one that crawls, a
+    # balloon, and a suit of armour out of his own foundry
+    'Brann': {'TORKOAL': dict(Moves='STEALTHROCK,LAVAPLUME,SOLARBEAM,WILLOWISP', Nature='BOLD'),
+              'CAMERUPT': dict(Species='CHARIZARD', Moves='FLAMETHROWER,SOLARBEAM,AIRSLASH,FOCUSBLAST', Ability='SOLARPOWER', Item='CHARIZARDITEY', Nature='TIMID'),
+              'CENTISKORCH': dict(Species='CERULEDGE', Moves='SWORDSDANCE,BITTERBLADE,SHADOWSNEAK,CLOSECOMBAT', Ability='FLASHFIRE', Item='FOCUSSASH', Nature='JOLLY'),
+              'MAGMORTAR': dict(Item='AIRBALLOON', Moves='FLAMETHROWER,THUNDERBOLT,FOCUSBLAST,PSYCHIC'),
+              'ARCANINE': dict(Moves='FLAREBLITZ,EXTREMESPEED,CLOSECOMBAT,WILDCHARGE', Item='SITRUSBERRY', Ability='INTIMIDATE'),
+              'COALOSSAL': dict(Moves='STONEEDGE,HEATCRASH,EARTHQUAKE,BODYPRESS')},
+    'Ysolde': {'GENGAR': dict(Moves='NASTYPLOT,SHADOWBALL,SLUDGEBOMB,FOCUSBLAST'), 'SPIRITOMB': dict(Moves='SUCKERPUNCH,POLTERGEIST,WILLOWISP,PAINSPLIT')},
+    'Kaito': {'HAWLUCHA': dict(Item='MAGICALSEED')},                  # it eats it on the way in, and Unburden does the rest
+}
+# Their EVs are placed on Standard too: a prepared team won 63 to 100% of the first three rounds against these, and 0 to 53% against the rest.
+TRAINED = {'Corvin', 'Ilsa', 'Brann', 'Bastian', 'Tamsin', 'Sahar', 'Ysolde', 'Nyx', 'Anja', 'Daro'}
+# Hard is roles (tools/audit/hard_roles.py). The Wardens' and marshals' Hard sheets have theirs; these three fight after the story with their
+# Standard sets a level up, so the Festival's say what is different.
+HARD = {'Corvin': {'WEEZING': 'STRANGESTEAM,SLUDGEBOMB,FIREBLAST,TOXICSPIKES'}, 'Odessa': {'NOIVERN': 'HURRICANE,BOOMBURST,DRACOMETEOR,TAUNT'},
+        'Ilsa': {'ESPEON': 'PSYCHIC,SHADOWBALL,DAZZLINGGLEAM,YAWN'}, 'Brann': {'MAGMORTAR': 'FLAMETHROWER,THUNDERBOLT,FOCUSBLAST,CLEARSMOG'},
+        'Maren': {'KROOKODILE': 'CRUNCH,EARTHQUAKE,TAUNT,FIREFANG'}, 'Larch': {'ROTOM': 'HYDROPUMP,VOLTSWITCH,WILLOWISP,THUNDERBOLT'},
+        'Daro': {'MAGMORTAR': 'FLAMETHROWER,THUNDERBOLT,FOCUSBLAST,CLEARSMOG'}}
 SPREAD = {'ADAMANT': '4,252,0,252,0,0', 'JOLLY': '4,252,0,252,0,0', 'MODEST': '4,0,0,252,252,0', 'TIMID': '4,0,0,252,252,0', 'IMPISH': '252,4,252,0,0,0', 'BOLD': '252,0,252,0,0,4'}
+PLACED = {'QUIET': '252,0,4,0,252,0', 'BRAVE': '252,252,4,0,0,0', 'CALM': '252,0,4,0,0,252', 'CAREFUL': '252,4,0,0,0,252', 'RELAXED': '252,0,252,0,0,4', 'SASSY': '252,0,4,0,0,252'}
 text = open(P, encoding='utf-8').read()
 body_free = text
 if HEAD in text: body_free = text[:text.index(HEAD)] + text[text.index(TAIL) + len(TAIL):]
@@ -64,6 +107,25 @@ def block(tt, nm, ver, lose, extra, off):
             if not any(l.startswith('    IV') for l in m):         # Hard's sheets have theirs placed since 2026-12-27
                 m += ['    IV = 31'] + (['    EV = ' + SPREAD[nature]] if off == 100 else [])
     assert len(mons) == 6, (tt, nm, off, len(mons))
+    def put(sp, key, value):
+        who = next(m for m in mons if re.match('Pokemon = %s,' % sp, m[0]))
+        who[:] = ['    %s = %s' % (key, value) if l.startswith('    %s = ' % key) else l for l in who]
+    if off < 200:
+        for sp, d in RING.get(nm, {}).items():
+            for key, value in d.items():
+                if key not in ('Species', 'Form'): put(sp, key, value)
+            if 'Species' in d:
+                who = next(m for m in mons if re.match('Pokemon = %s,' % sp, m[0]))
+                who[0] = who[0].replace(sp, d['Species'])
+                who[:] = [l for l in who if not re.match(r' +(Name|Form) = ', l)]
+                if 'Form' in d: who.insert(1, '    Form = %d' % d['Form'])
+    if off == 0 and nm in TRAINED:
+        for m in mons:
+            nature = next(l.split('= ')[1] for l in m if l.startswith('    Nature'))
+            m[:] = [l for l in m if not re.match(r' +(IV|EV) = ', l)] + ['    IV = 31', '    EV = ' + PLACED.get(nature, SPREAD.get(nature, '252,0,4,0,252,0'))]
+    if off == 100:
+        for sp, moves in HARD.get(nm, {}).items():
+            put(sp, 'Moves', moves)
     return '\n'.join(out + [l for m in mons for l in m] + ['#-------------------------------'])
 
 

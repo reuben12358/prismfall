@@ -6122,5 +6122,12 @@ time: 129 written side quests and 126 errands, 61 written puzzles and 121 boxes.
 **73.8 Three story fights were soft and aren't now.** Juno on Wormwood Lea lost to a prepared team every time, on both modes; 86 / 60 now, with a
 Cradily. Tessa's split 81 / 53, Hollis and Magnus 61 / 39.
 
-**73.9 What I need from you soonest:** the word on 72.1 (which belief is which ending; both `PROPOSAL.md` and `ANSWERS_66_2.md` say land, people, sums, and that is what is
+**73.9 The Festival, the Quorum and the cairn are held to the same rule.** All 141 late boss sheets do a job on Hard that they don't on Standard. Two things
+came out of it. The Wardens came to the ring with teams built for their own rooms: Corvin and Odessa still had two-on-two sets (Wide Guard, Rage
+Powder), four of them held a Seed the ring's floor doesn't open, and the five rivals' Hard teams were untrained. They have sets for the ring now. And Brann brings a
+**Charizard** (his Mega) and a **Ceruledge** in place of Camerupt and Centiskorch, because one Garchomp went through all six; if Brann with a Charizard is wrong for
+him, tell me what flies in the Foundry. Everybody's numbers, with the final apart, are in `design/HARD_ROLES.md`: the four most likely last opponents
+are 0% (Reid), 3% (Harlan), 7% (Astrid) and 0% (Roman) for a prepared team on Standard. Those stand unless Reuben says otherwise.
+
+**73.10 What I need from you soonest:** the word on 72.1 (which belief is which ending; both `PROPOSAL.md` and `ANSWERS_66_2.md` say land, people, sums, and that is what is
 built), then `PF-62`. I wire each scene as it lands.

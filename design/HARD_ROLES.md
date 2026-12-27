@@ -80,5 +80,77 @@ yet, or can't have at all: Gyarados before Gym 1. Don't compare them with these.
 | Ruin | Juno (96) | 78% | 70% | Whimsicott: Encore |
 | Ruin | Dorian (96) | 38% | 26% | Primarina: Flip Turn |
 | Ruin | Kaito (96) | 42% | 11% | Ironvaliant: Encore |
+| Ch19 | Knowledge | 87% | 57% | Articuno: Haze |
+| Ch19 | Knowledge (1) | 60% | 33% | Ragingbolt: Roar |
+| Ch19 | Emotion | 97% | 60% | Cobalion: Taunt |
+| Ch19 | Emotion (1) | 97% | 43% | Gougingfire: Roar |
+| Ch19 | Willpower | 80% | 37% | Azelf: Taunt |
+| Ch19 | Willpower (1) | 73% | 60% | Azelf: Taunt |
 
 The three teams of The Eighteen: the Tide 7% / 2%, the Eclipse 12% / 0%, the Dawn 1% / 0%. The Eighteenth Door, both fights on one team: 3% / 3%.
+
+## The Festival
+
+Thirty fights a cell. The first three rounds as they come on each difficulty, and the final on Standard, where they bring the Hard team and a
+third bar. Harlan's is his own (Ch19 above).
+
+| Who | Standard | Hard | the final, Standard | What Hard adds |
+|---|---|---|---|---|
+| Dorian | 43% | 20% | 13% | Chatot: Parting Shot, Meloetta: U-turn |
+| Tamsin | 43% | 17% | 13% | Galvantula: Volt Switch |
+| Marisol | 0% | 0% | 0% | Barraskewda: Flip Turn |
+| Rook | 33% | 13% | 7% | Manectric: Roar |
+| Sahar | 67% | 57% | 23% | Hippowdon: Yawn |
+| Corvin | 63% | 60% | 57% | Weezing: Toxic Spikes |
+| Brann | 80% | 60% | 53% | Magmortar: Clear Smog |
+| Kaito | 50% | 30% | 10% | Hawlucha: Taunt |
+| Anja | 50% | 40% | 10% | Glalie: Taunt |
+| Odessa | 53% | 43% | 17% | Noivern: Taunt |
+| Ilsa | 73% | 63% | 50% | Espeon: Yawn |
+| Bastian | 50% | 40% | 10% | Aerodactyl: Taunt |
+| Ysolde | 67% | 47% | 50% | Dusknoir: Disable |
+| Magnus | 7% | 3% | 0% | Kingambit: Taunt |
+| Nyx | 47% | 30% | 13% | Umbreon: Yawn |
+| Celestine | 50% | 27% | 13% | Togekiss: Encore |
+| Sigrun | 3% | 3% | 0% | Haxorus: Taunt |
+| Juno | 50% | 33% | 3% | Tsareena: Rapid Spin |
+| Tessa | 53% | 50% | 37% | Alcremie: Encore |
+| Mila | 73% | 67% | 57% | Beartic: Taunt |
+| Roman | 10% | 3% | 0% | Weavile: Taunt |
+| Reid | 27% | 20% | 0% | Floatzel: Flip Turn |
+| Maren | 23% | 23% | 0% | Krookodile: Taunt |
+| Daro | 63% | 50% | 23% | Magmortar: Clear Smog |
+| Larch | 30% | 3% | 7% | Rotom: Volt Switch |
+| Astrid | 47% | 43% | 7% | Mamoswine: Stealth Rock |
+| Ember-Marshal Kael | 53% | 27% | 17% | Chandelure: Taunt |
+| Flood-Marshal Yrsa | 53% | 33% | 7% | Glalie: Spikes |
+
+## The Unseen Quorum, after the story
+
+Thirty fights a cell, at the cap of 100.
+
+| | Who | Standard | Hard | What Hard adds |
+|---|---|---|---|---|
+| #1 | Calista | 53% | 43% | Salazzle: Encore |
+| #2 | Kellen | 43% | 23% | Ludicolo: Encore |
+| #3 | Calista | 80% | 73% | Slowking: Yawn |
+| #4 | Mireya | 30% | 3% | Haxorus: Taunt |
+| #5 | Dax | 80% | 70% | Magnezone: Volt Switch |
+| #6 | Dax | 43% | 37% | Corviknight: Taunt |
+| #7 | Halstead | 7% | 7% | Grimmsnarl: Taunt |
+| #7 | Verity | 7% | 7% | Politoed: Encore |
+| #8 | Kellen | 3% | 7% | Jellicent: Taunt |
+| #9 | Kellen | 23% | 3% | Gyarados: Taunt |
+| #10 | Calista | 7% | 0% | Mismagius: Taunt |
+| #11 | Mireya | 7% | 0% | Weavile: Taunt |
+| #12 | Kellen | 30% | 10% | Ninetales: Encore |
+| #13 | Dax | 23% | 7% | Rhyperior: Dragon Tail |
+| #14 | Falk | 0% | 3% | Slowking: Yawn |
+| #15 | Dax | 17% | 20% | Aggron: Dragon Tail |
+| #16 | Mireya | 0% | 0% | Mimikyu: Taunt |
+| #17 | Calista | 3% | 0% | Amoonguss: Clear Smog |
+| #17 | Kellen | 3% | 0% | Basculegion: Flip Turn |
+| #18 | Dax | 0% | 0% | Tyranitar: Taunt |
+| #18 | Borin | 0% | 0% | Hydreigon: U-turn |
+| #19 | Falk | 20% | 3% | Ironvaliant: Encore |
+| #20 | Falk | 0% | 0% | Kingambit: Taunt |

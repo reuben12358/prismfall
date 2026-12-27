@@ -649,6 +649,850 @@
     3,
     180
    ]
+  },
+  "FW_JUNO": {
+   "label": "Ch19 Juno, the first rounds (Prism Arena)",
+   "STANDARD": [
+    15,
+    30
+   ],
+   "HARD": [
+    10,
+    30
+   ]
+  },
+  "FW_REID": {
+   "label": "Ch19 Reid, the first rounds (Prism Arena)",
+   "STANDARD": [
+    8,
+    30
+   ],
+   "HARD": [
+    6,
+    30
+   ]
+  },
+  "FW_TESSA": {
+   "label": "Ch19 Tessa, the first rounds (Prism Arena)",
+   "STANDARD": [
+    16,
+    30
+   ],
+   "HARD": [
+    15,
+    30
+   ]
+  },
+  "FW_MILA": {
+   "label": "Ch19 Mila, the first rounds (Prism Arena)",
+   "STANDARD": [
+    22,
+    30
+   ],
+   "HARD": [
+    20,
+    30
+   ]
+  },
+  "FW_ROMAN": {
+   "label": "Ch19 Roman, the first rounds (Prism Arena)",
+   "STANDARD": [
+    3,
+    30
+   ],
+   "HARD": [
+    1,
+    30
+   ]
+  },
+  "FW_MAREN": {
+   "label": "Ch19 Maren, the first rounds (Prism Arena)",
+   "STANDARD": [
+    7,
+    30
+   ],
+   "HARD": [
+    7,
+    30
+   ]
+  },
+  "FW_DARO": {
+   "label": "Ch19 Daro, the first rounds (Prism Arena)",
+   "STANDARD": [
+    19,
+    30
+   ],
+   "HARD": [
+    15,
+    30
+   ]
+  },
+  "FW_ASTRID": {
+   "label": "Ch19 Astrid, the first rounds (Prism Arena)",
+   "STANDARD": [
+    14,
+    30
+   ],
+   "HARD": [
+    13,
+    30
+   ]
+  },
+  "FW_KAEL": {
+   "label": "Ch19 Ember-Marshal Kael, the first rounds (Prism Arena)",
+   "STANDARD": [
+    16,
+    30
+   ],
+   "HARD": [
+    8,
+    30
+   ]
+  },
+  "FW_YRSA": {
+   "label": "Ch19 Flood-Marshal Yrsa, the first rounds (Prism Arena)",
+   "STANDARD": [
+    16,
+    30
+   ],
+   "HARD": [
+    10,
+    30
+   ]
+  },
+  "FW_LARCH": {
+   "label": "Ch19 Larch, the first rounds (Prism Arena)",
+   "STANDARD": [
+    9,
+    30
+   ],
+   "HARD": [
+    1,
+    30
+   ]
+  },
+  "FW_HARLAN": {
+   "label": "Ch19 Harlan, the first rounds (Prism Arena)",
+   "STANDARD": [
+    1,
+    30
+   ],
+   "HARD": [
+    0,
+    30
+   ]
+  },
+  "FW_DORIAN": {
+   "label": "Ch19 Dorian, the first rounds (Prism Arena)",
+   "STANDARD": [
+    13,
+    30
+   ],
+   "HARD": [
+    6,
+    30
+   ]
+  },
+  "FW_TAMSIN": {
+   "label": "Ch19 Tamsin, the first rounds (Prism Arena)",
+   "STANDARD": [
+    13,
+    30
+   ],
+   "HARD": [
+    5,
+    30
+   ]
+  },
+  "FW_MARISOL": {
+   "label": "Ch19 Marisol, the first rounds (Prism Arena)",
+   "STANDARD": [
+    0,
+    30
+   ],
+   "HARD": [
+    0,
+    30
+   ]
+  },
+  "FW_ROOK": {
+   "label": "Ch19 Rook, the first rounds (Prism Arena)",
+   "STANDARD": [
+    10,
+    30
+   ],
+   "HARD": [
+    4,
+    30
+   ]
+  },
+  "FW_SAHAR": {
+   "label": "Ch19 Sahar, the first rounds (Prism Arena)",
+   "STANDARD": [
+    20,
+    30
+   ],
+   "HARD": [
+    17,
+    30
+   ]
+  },
+  "FW_CORVIN": {
+   "label": "Ch19 Corvin, the first rounds (Prism Arena)",
+   "STANDARD": [
+    19,
+    30
+   ],
+   "HARD": [
+    18,
+    30
+   ]
+  },
+  "FW_BRANN": {
+   "label": "Ch19 Brann, the first rounds (Prism Arena)",
+   "STANDARD": [
+    24,
+    30
+   ],
+   "HARD": [
+    18,
+    30
+   ]
+  },
+  "FW_KAITO": {
+   "label": "Ch19 Kaito, the first rounds (Prism Arena)",
+   "STANDARD": [
+    15,
+    30
+   ],
+   "HARD": [
+    9,
+    30
+   ]
+  },
+  "FW_ANJA": {
+   "label": "Ch19 Anja, the first rounds (Prism Arena)",
+   "STANDARD": [
+    15,
+    30
+   ],
+   "HARD": [
+    12,
+    30
+   ]
+  },
+  "FW_ODESSA": {
+   "label": "Ch19 Odessa, the first rounds (Prism Arena)",
+   "STANDARD": [
+    16,
+    30
+   ],
+   "HARD": [
+    13,
+    30
+   ]
+  },
+  "FW_ILSA": {
+   "label": "Ch19 Ilsa, the first rounds (Prism Arena)",
+   "STANDARD": [
+    22,
+    30
+   ],
+   "HARD": [
+    19,
+    30
+   ]
+  },
+  "FW_BASTIAN": {
+   "label": "Ch19 Bastian, the first rounds (Prism Arena)",
+   "STANDARD": [
+    15,
+    30
+   ],
+   "HARD": [
+    12,
+    30
+   ]
+  },
+  "FW_YSOLDE": {
+   "label": "Ch19 Ysolde, the first rounds (Prism Arena)",
+   "STANDARD": [
+    20,
+    30
+   ],
+   "HARD": [
+    14,
+    30
+   ]
+  },
+  "FW_MAGNUS": {
+   "label": "Ch19 Magnus, the first rounds (Prism Arena)",
+   "STANDARD": [
+    2,
+    30
+   ],
+   "HARD": [
+    1,
+    30
+   ]
+  },
+  "FW_NYX": {
+   "label": "Ch19 Nyx, the first rounds (Prism Arena)",
+   "STANDARD": [
+    14,
+    30
+   ],
+   "HARD": [
+    9,
+    30
+   ]
+  },
+  "FW_CELESTINE": {
+   "label": "Ch19 Celestine, the first rounds (Prism Arena)",
+   "STANDARD": [
+    15,
+    30
+   ],
+   "HARD": [
+    8,
+    30
+   ]
+  },
+  "FW_SIGRUN": {
+   "label": "Ch19 Sigrun, the first rounds (Prism Arena)",
+   "STANDARD": [
+    1,
+    30
+   ],
+   "HARD": [
+    1,
+    30
+   ]
+  },
+  "FWF_JUNO": {
+   "label": "Ch19 Juno, the final (Prism Arena)",
+   "STANDARD": [
+    1,
+    30
+   ],
+   "HARD": [
+    0,
+    30
+   ]
+  },
+  "FWF_REID": {
+   "label": "Ch19 Reid, the final (Prism Arena)",
+   "STANDARD": [
+    0,
+    30
+   ],
+   "HARD": [
+    0,
+    30
+   ]
+  },
+  "FWF_TESSA": {
+   "label": "Ch19 Tessa, the final (Prism Arena)",
+   "STANDARD": [
+    11,
+    30
+   ],
+   "HARD": [
+    7,
+    30
+   ]
+  },
+  "FWF_MILA": {
+   "label": "Ch19 Mila, the final (Prism Arena)",
+   "STANDARD": [
+    17,
+    30
+   ]
+  },
+  "FWF_ROMAN": {
+   "label": "Ch19 Roman, the final (Prism Arena)",
+   "STANDARD": [
+    0,
+    30
+   ],
+   "HARD": [
+    0,
+    30
+   ]
+  },
+  "FWF_MAREN": {
+   "label": "Ch19 Maren, the final (Prism Arena)",
+   "STANDARD": [
+    0,
+    30
+   ]
+  },
+  "FWF_DARO": {
+   "label": "Ch19 Daro, the final (Prism Arena)",
+   "STANDARD": [
+    7,
+    30
+   ]
+  },
+  "FWF_ASTRID": {
+   "label": "Ch19 Astrid, the final (Prism Arena)",
+   "STANDARD": [
+    2,
+    30
+   ]
+  },
+  "FWF_KAEL": {
+   "label": "Ch19 Ember-Marshal Kael, the final (Prism Arena)",
+   "STANDARD": [
+    5,
+    30
+   ]
+  },
+  "FWF_YRSA": {
+   "label": "Ch19 Flood-Marshal Yrsa, the final (Prism Arena)",
+   "STANDARD": [
+    2,
+    30
+   ]
+  },
+  "FWF_LARCH": {
+   "label": "Ch19 Larch, the final (Prism Arena)",
+   "STANDARD": [
+    2,
+    30
+   ]
+  },
+  "FWF_HARLAN": {
+   "label": "Ch19 Harlan, the final (Prism Arena)",
+   "STANDARD": [
+    1,
+    30
+   ]
+  },
+  "FWF_DORIAN": {
+   "label": "Ch19 Dorian, the final (Prism Arena)",
+   "STANDARD": [
+    4,
+    30
+   ]
+  },
+  "FWF_TAMSIN": {
+   "label": "Ch19 Tamsin, the final (Prism Arena)",
+   "STANDARD": [
+    4,
+    30
+   ]
+  },
+  "FWF_MARISOL": {
+   "label": "Ch19 Marisol, the final (Prism Arena)",
+   "STANDARD": [
+    0,
+    30
+   ]
+  },
+  "FWF_ROOK": {
+   "label": "Ch19 Rook, the final (Prism Arena)",
+   "STANDARD": [
+    2,
+    30
+   ],
+   "HARD": [
+    0,
+    30
+   ]
+  },
+  "FWF_SAHAR": {
+   "label": "Ch19 Sahar, the final (Prism Arena)",
+   "STANDARD": [
+    7,
+    30
+   ]
+  },
+  "FWF_CORVIN": {
+   "label": "Ch19 Corvin, the final (Prism Arena)",
+   "STANDARD": [
+    17,
+    30
+   ]
+  },
+  "FWF_BRANN": {
+   "label": "Ch19 Brann, the final (Prism Arena)",
+   "STANDARD": [
+    16,
+    30
+   ]
+  },
+  "FWF_KAITO": {
+   "label": "Ch19 Kaito, the final (Prism Arena)",
+   "STANDARD": [
+    3,
+    30
+   ],
+   "HARD": [
+    0,
+    30
+   ]
+  },
+  "FWF_ANJA": {
+   "label": "Ch19 Anja, the final (Prism Arena)",
+   "STANDARD": [
+    3,
+    30
+   ],
+   "HARD": [
+    0,
+    30
+   ]
+  },
+  "FWF_ODESSA": {
+   "label": "Ch19 Odessa, the final (Prism Arena)",
+   "STANDARD": [
+    5,
+    30
+   ],
+   "HARD": [
+    0,
+    30
+   ]
+  },
+  "FWF_ILSA": {
+   "label": "Ch19 Ilsa, the final (Prism Arena)",
+   "STANDARD": [
+    15,
+    30
+   ]
+  },
+  "FWF_BASTIAN": {
+   "label": "Ch19 Bastian, the final (Prism Arena)",
+   "STANDARD": [
+    3,
+    30
+   ],
+   "HARD": [
+    0,
+    30
+   ]
+  },
+  "FWF_YSOLDE": {
+   "label": "Ch19 Ysolde, the final (Prism Arena)",
+   "STANDARD": [
+    15,
+    30
+   ]
+  },
+  "FWF_MAGNUS": {
+   "label": "Ch19 Magnus, the final (Prism Arena)",
+   "STANDARD": [
+    0,
+    30
+   ]
+  },
+  "FWF_NYX": {
+   "label": "Ch19 Nyx, the final (Prism Arena)",
+   "STANDARD": [
+    4,
+    30
+   ]
+  },
+  "FWF_CELESTINE": {
+   "label": "Ch19 Celestine, the final (Prism Arena)",
+   "STANDARD": [
+    4,
+    30
+   ]
+  },
+  "FWF_SIGRUN": {
+   "label": "Ch19 Sigrun, the final (Prism Arena)",
+   "STANDARD": [
+    0,
+    30
+   ]
+  },
+  "PGQ1": {
+   "label": "PG Quorum #1 Calista (Flower Garden; Glimmora)",
+   "STANDARD": [
+    16,
+    30
+   ],
+   "HARD": [
+    13,
+    30
+   ]
+  },
+  "PGQ2": {
+   "label": "PG Quorum #2 Kellen (Beach; Basculegion)",
+   "STANDARD": [
+    13,
+    30
+   ],
+   "HARD": [
+    7,
+    30
+   ]
+  },
+  "PGQ3": {
+   "label": "PG Quorum #3 Calista (Cave, Trick Room; Hatterene)",
+   "STANDARD": [
+    24,
+    30
+   ],
+   "HARD": [
+    22,
+    30
+   ]
+  },
+  "PGQ4": {
+   "label": "PG Quorum #4 Mireya (Glass Dunes; Dragapult)",
+   "STANDARD": [
+    9,
+    30
+   ],
+   "HARD": [
+    1,
+    30
+   ]
+  },
+  "PGQ5": {
+   "label": "PG Quorum #5 Dax (Glitch; Magnezone)",
+   "STANDARD": [
+    24,
+    30
+   ],
+   "HARD": [
+    21,
+    30
+   ]
+  },
+  "PGQ6": {
+   "label": "PG Quorum #6 PC + Roman vs Dax (Factory; Excadrill)",
+   "STANDARD": [
+    13,
+    30
+   ],
+   "HARD": [
+    11,
+    30
+   ]
+  },
+  "PGQ7": {
+   "label": "PG Quorum #7 PC + Astrid vs the Auditor Squad (Water Surface; Pelipper and Archaludon, 2 bars each)",
+   "STANDARD": [
+    2,
+    30
+   ],
+   "HARD": [
+    2,
+    30
+   ]
+  },
+  "PGQ8": {
+   "label": "PG Quorum #8 Kellen (Underwater; Palafin)",
+   "STANDARD": [
+    1,
+    30
+   ],
+   "HARD": [
+    2,
+    30
+   ]
+  },
+  "PGQ9": {
+   "label": "PG Quorum #9 PC + Marisol vs Kellen (Stormfront; Iron Bundle)",
+   "STANDARD": [
+    7,
+    30
+   ],
+   "HARD": [
+    1,
+    30
+   ]
+  },
+  "PGQ10": {
+   "label": "PG Quorum #10 Calista (Mindscape; Mega Gardevoir)",
+   "STANDARD": [
+    2,
+    30
+   ],
+   "HARD": [
+    0,
+    30
+   ]
+  },
+  "PGQ11": {
+   "label": "PG Quorum #11 Mireya (New Moon; Kingambit)",
+   "STANDARD": [
+    2,
+    30
+   ],
+   "HARD": [
+    0,
+    30
+   ]
+  },
+  "PGQ12": {
+   "label": "PG Quorum #12 Kellen (Frozen Lake; Baxcalibur)",
+   "STANDARD": [
+    9,
+    30
+   ],
+   "HARD": [
+    3,
+    30
+   ]
+  },
+  "PGQ13": {
+   "label": "PG Quorum #13 Dax (Desert; Mega Tyranitar)",
+   "STANDARD": [
+    7,
+    30
+   ],
+   "HARD": [
+    2,
+    30
+   ]
+  },
+  "PGQ14": {
+   "label": "PG Quorum #14 Falk (Volcanic; Mega Metagross, 3 bars)",
+   "STANDARD": [
+    0,
+    30
+   ],
+   "HARD": [
+    1,
+    30
+   ]
+  },
+  "PGQ15": {
+   "label": "PG Quorum #15 Dax (Stormfront; Mega Aggron)",
+   "STANDARD": [
+    5,
+    30
+   ],
+   "HARD": [
+    6,
+    30
+   ]
+  },
+  "PGQ16": {
+   "label": "PG Quorum #16 Mireya (Starlight; Mega Salamence, 3 bars)",
+   "STANDARD": [
+    0,
+    30
+   ],
+   "HARD": [
+    0,
+    30
+   ]
+  },
+  "PGQ17": {
+   "label": "PG Quorum #17 PC + Reid vs Kellen and Calista (Factory; 3 bars each)",
+   "STANDARD": [
+    1,
+    30
+   ],
+   "HARD": [
+    0,
+    30
+   ]
+  },
+  "PGQ18": {
+   "label": "PG Quorum #18 PC + Mireya vs Dax and Borin (Neon Grid; Mega Tyranitar 3 bars, Metagross 2)",
+   "STANDARD": [
+    0,
+    30
+   ],
+   "HARD": [
+    0,
+    30
+   ]
+  },
+  "PGQ19": {
+   "label": "PG Quorum #19 Falk (Glitch; Silvally, 3 bars)",
+   "STANDARD": [
+    6,
+    30
+   ],
+   "HARD": [
+    1,
+    30
+   ]
+  },
+  "PGQ20": {
+   "label": "PG Quorum #20 Falk, the last (Prism Arena; Mega Metagross, 4 bars)",
+   "STANDARD": [
+    0,
+    30
+   ],
+   "HARD": [
+    0,
+    30
+   ]
+  },
+  "TRIO_KNOW": {
+   "label": "Trio Keeper of Knowledge",
+   "STANDARD": [
+    26,
+    30
+   ],
+   "HARD": [
+    17,
+    30
+   ]
+  },
+  "TRIO_EMO": {
+   "label": "Trio Keeper of Emotion",
+   "STANDARD": [
+    29,
+    30
+   ],
+   "HARD": [
+    18,
+    30
+   ]
+  },
+  "TRIO_WILL": {
+   "label": "Trio Keeper of Willpower",
+   "STANDARD": [
+    24,
+    30
+   ],
+   "HARD": [
+    11,
+    30
+   ]
+  },
+  "TRIO_KNOW_R": {
+   "label": "Trio Keeper of Knowledge (Ruin Route)",
+   "STANDARD": [
+    18,
+    30
+   ],
+   "HARD": [
+    10,
+    30
+   ]
+  },
+  "TRIO_EMO_R": {
+   "label": "Trio Keeper of Emotion (Ruin Route)",
+   "STANDARD": [
+    29,
+    30
+   ],
+   "HARD": [
+    13,
+    30
+   ]
+  },
+  "TRIO_WILL_R": {
+   "label": "Trio Keeper of Willpower (Ruin Route)",
+   "STANDARD": [
+    22,
+    30
+   ],
+   "HARD": [
+    18,
+    30
+   ]
   }
  }
 }

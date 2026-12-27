@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-27T02:24:18Z",
-    "base_commit": "376a82b2",
+    "updated_at": "2026-12-27T02:28:50Z",
+    "base_commit": "0542ecf0",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
     "next_id": 65,
@@ -571,7 +571,7 @@
     {
       "id": "PF-31",
       "col": "backlog",
-      "agent": "claude",
+      "agent": "gemini-maps",
       "handoff": "Runs on Claude plan quota",
       "prio": "P2",
       "cat": "Maps & Sync",
@@ -581,7 +581,8 @@
       "title": "Pass 2 Map Refinement & Stage-Direction Pass (Claude Layouts)",
       "summary": "Complete Pass 2 refinement on remaining Claude-built maps in mapgen/REFINE_QUEUE.md before Gemini Pass 3.",
       "details": [
-        "Convert bracketed narration boxes inside Claude-owned layouts into live move routes, emotes, screen effects, and pictures per design/MAPGEN.md."
+        "Convert bracketed narration boxes inside Claude-owned layouts into live move routes, emotes, screen effects, and pictures per design/MAPGEN.md.",
+        "[2026-12-27] The narration half is finished: of 20,329 lines a new save can read, none on a map is a narrator's box in brackets (three curtain states); 22 are in quest text (run_new_story_text --all-text). What's left is the look of 255 (REFINE_QUEUE), which is art."
       ],
       "refs": [
         "TODO_QUOTA.md L71",
