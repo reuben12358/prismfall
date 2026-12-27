@@ -2,11 +2,11 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-27T16:48:01Z",
-    "base_commit": "d323dc89",
+    "updated_at": "2026-12-27T17:24:30Z",
+    "base_commit": "74fd7af6",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
-    "next_id": 76,
+    "next_id": 77,
     "intake_policy": "Any agent (Gemini, Claude, or subagent) discovering a bug, continuity flaw, missing asset, balance issue, or concrete improvement adds it via `python3 -I docs/kanban/kanban.py add` (evidence-backed, deduplicated, tagged by kind & priority; max 3 unsolicited improvement cards per milestone)."
   },
   "columns": [
@@ -939,6 +939,26 @@
       "refs": [
         "graphics/EBDX/Battlebacks/battlebg/field_starlight_hd.png"
       ]
+    },
+    {
+      "id": "PF-76",
+      "col": "blocked",
+      "agent": "reuben",
+      "handoff": "Reuben owns execution",
+      "prio": "P1",
+      "cat": "Maps & Sync",
+      "kind": "decision",
+      "discovered_by": "claude",
+      "added_date": "2026-12-27",
+      "title": "Hand-drawn maps: Verdigris, the Thornwar Marches, Geode Hollow",
+      "summary": "Reuben says the redrawn maps still look generated. Three are drawn by hand instead (mapgen/natural/drawn/), walked and filmed, not in the game. If he likes the look, they go in with their events moved, and the rest follow place by place.",
+      "details": [
+        "Reuben says the redrawn maps still look generated. Three are drawn by hand instead (mapgen/natural/drawn/), walked and filmed, not in the game. If he likes the look, they go in with their events moved, and the rest follow place by place."
+      ],
+      "refs": [
+        "gemini_recommends/REVIEW.md 78"
+      ],
+      "blocker": "Reuben's eye on the three pictures"
     }
   ],
   "done": [

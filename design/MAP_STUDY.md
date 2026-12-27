@@ -59,3 +59,16 @@ The full run fails if one of the redrawn maps slips more than six past the score
 
 Saltmere, Lumen, Mirefen, Ironreach, Skyreach and Lucent (built as cities, and they read as cities). The glass and war deserts 920 to 931 (they lose what they are when
 they're made natural). Gyms, interiors and puzzle rooms.
+
+## Why rules look like rules (2026-12-27, after Reuben: "it still seems generated")
+
+What maps made by a person do, and ours didn't:
+
+- **One big shape organises the place** (a bay, a quarry, a spur with a fort on it, a lake), and everything else bends round it. Ours had a stack of shelves.
+- **Cliffs have long calm runs and a few decisive turns**, and they run up the map as well as across it. Wobble at an even rate is the loudest tell of all.
+- **Houses are fitted into the land**: backed against a cliff, side by side on a street, one alone by a stream. Not one to a lawn at even gaps.
+- **Deep wood may be a grid; its edge may not.** The last trees are put down one at a time, in twos and threes, tucked against a cliff or a house.
+- **Things stand together for a reason**: barrels at the rain-gatherer's door, a cart on the rails from the mine to the foundry, benches where there's something to look at.
+- **Open ground is left open.** A path has somewhere to go, and then it stops.
+
+`natural/hand.py` is a drawing board for this: it decides nothing. `natural/drawn/` has the first three, not in the game yet.

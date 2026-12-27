@@ -6370,3 +6370,17 @@ routes (520 to 581) were laid out well. They only needed their trees sorted. The
 **77.5 Checked.** Every new map is played against the old one with the game's own movement rules before it's written: nothing shut is open, nothing you could reach is out of reach, nothing you could walk to needs Surf now. The first version cut ten small caves in two with
 their own pools, and broke four of your road puzzle rooms. Both were caught and fixed; the puzzle rooms are left wall to wall as you built them. Also moved: the dune-crest Stardust on 528, which nobody could ever have reached.
 The full run is green: 108 checks, 0 failed (`docs/CHECKS_REPORT.md`), with `map_shape` new among them. Filmed in the real engine too (`tools/harness/visual/places/011_MapSightsCapture.rb`): 24 of the new maps.
+
+---
+
+## 78. Three maps drawn by hand (Claude, 2026-12-27). Not in the game yet
+
+Reuben on the 375 redrawn maps: he likes the colours, but "it still seems generated, it doesnt seem natural". He's right, and better rules won't fix it.
+
+- **What gave it away:** cliffs run the full width of the map and wobble by the same amount everywhere, trees stand in rows, lamps and single trees come at even gaps, houses line up on shelves, and nothing stands where it does for a reason.
+- **What I did instead:** drew a town, a route and a cave by hand from their lore, every hill, bank, road, tree and barrel placed by coordinate. `mapgen/natural/hand.py` is only the drawing board; the maps are in `mapgen/natural/drawn/`:
+  **Verdigris 750** (two streams meet at the market, the bell on the point between them, timber and orchards west, brick and copper roofs east), **the Thornwar Marches 861** (Fort Emberthorn on a spur the road has to go round, the trees turning
+  blue toward the Gloamwood), **Geode Hollow 764** (one hollow room round a lake, the way out in sight and out of reach until both prisms are rung).
+- `python3 mapgen/natural/drawn/NAME.py out.png` draws the picture. **It writes nothing to the game**: specs, raws and built maps are untouched. All three were walked with the game's movement rules and filmed in the real engine.
+- **They wait for Reuben's eye.** If he likes them, houses and people move with the ground, so your specs for those maps will get new `at:` lines. I'll list every one before I push it.
+- **Still wanted from you, no rush:** more house fronts (77.3). Hand-placed streets show the repeats less, but there are still few of them.
