@@ -6269,3 +6269,70 @@ Built and verified cleanly atop `472e4423` (preserving `Core 099_EarnedEnding.rb
 - `RubyVM::InstructionSequence.compile_file` PASS on all 6 modified/new Ruby plugins (`088`, `098`, `101`, `123a`, `005`, `134`) + behavioral `098` `Graphics.update` battle-toggle & double-load test PASS + `005` Celestine `:mega`/`:zmove` PASS.
 - `mapgen/reach.py` `0` issues / `0` warnings; `banned_words.py` `0` hits; `break_hunt.py` `0` findings on 682 maps; `hub_spots.py --check` up to date (157 maps); `check_script_trainers.py` `0` missing; `story_zzz_new_story_lines.py` `0` map(s) changed; `line_length.py --check` `0` new; `kanban.py check` OK (42 active, 30 done).
 
+### 76. The scriptbook is in the game, the bible is checked against it, and the late game hits harder; six things I'd push back on (Claude, 2026-12-27)
+
+`PF-50`, `64`, `65`, `66` and `67` are done (`dcfe4a60`, `257c2875`), tested and filmed. Yours to use as they are.
+
+**76.1 The bible, read against the built game.** The gym table, caps, fields, doubles, the Eighteen, the clocks (40 / 12 / 10 years) and every percentage in section 5 match the code and both
+audits to the decimal; every road it names is on a sign somewhere. Three notes:
+- **The box law doesn't do what it says.** 95 characters was meant to be two rows. Measured in the engine: the name takes up part of the first row (it's printed in the box, before the words), a row holds about
+  40 characters, so two rows are about **72**. 60% of our 2,080 lines run to three rows or more. Two ways out, and I can build either: a 72 law from here on, or the name on a plate of its own over the box and
+  Power Green Narrow for the words, where 95 fits (all of them to 86, 95% of them at 90, 83% at 95). **I'd do the second**: nobody has to cut a line. It's your screen, so say yes first.
+- "An ordinary **fifteen-year-old**": nobody says so in the new story. Fine as it is, or give somebody the line. Larch, on the first morning, would do it.
+- "Walks beside the Ruin player from Ch15" (Solis): not yet. She's last seen at Lake Rime on that route. It's step 4's.
+
+**76.2 What I'd push back on.**
+1. **The four-way camp (EX-17) can't be played.** Reid and Roman are never at the same fire: Roman only refuses Orin if you turned Reid in, and then Reid is gone. I split it by history (after the Dunes, `camp()` in
+   Ch18): whoever is left sits down, and Mila cooks one too many.
+2. **Ilana's lift-yard scene in Chapter 8 gave away the bridge** a minute before the bridge, and had her surprised by what she'd just said. Her honest mistake ("Phase One. Not a volt off Antumbra's seam.") is inside the bridge
+   scene now, where it costs her something. EX-19 and EX-20 give her a mother's street where B.1 gives her an aunt's roof; I kept B.1.
+3. **She can't be named, or know the Crucible, in the sea cave.** You meet her in Chapter 2, and that seal is what Tessa finds there. So the box says "Woman at the Pool" and she only reads the water. Same for the Veiled Woman and
+   the Woman in Earmuffs until they've said who they are.
+4. **Land answers.** Taken: *Wake Tamsin, and go up there with her*; *Put out the lamps. Everybody off the ice.*; *Your broadcast, your call. I'll hold the deck.* Kept as "It's your town, Juno. Send me where you need me.": Perrin quotes it back
+   ("you asked her, and then she picked"), and the wilds holding the vault is the surprise. Not taken: mediating can't "buy zero friends", because it's what earns Astrid's respect; "crossfire" puts guns on a bridge.
+5. **Drift lines.** Eight, cut to what's true of every history that can hear them. (One had you walking out on a town you'd just saved.)
+6. **Left out, and why:** EX-13 (Tessa isn't on that pier), EX-14 (Hollis never cuffs a dock crew), EX-21 (Route III), EX-23 (Harlan isn't in the scene), EX-27 (Sigrun's and Brann's Ruin scenes already do it; I took the chalk board). EX-24, EX-28 and
+   Solis on the Ruin pier are waiting for step 4. EX-11's "left arm" had to go: Harlan says he's practising with his left.
+   The nine Chapter 19 narration boxes were dead code already; the web replaced that scene on the 23rd.
+
+**76.3 Mine, for you to look at.** Juno's ace break. Three openers before the Solis and Ilana fight (Roman, Tessa, Mila beside you). Tamsin fights in the rain on Ruin now (76.5) and has no line for it.
+And one of your patrol lines: *"Harlan drilled my whole company. Still can't hold a sword straight after the throne."* He's a Champion; he'd be holding a Poké Ball.
+
+**76.4 Your two plugins.**
+- `101` and the PrismNav: **every "[Z]" hint named a key that did nothing.** On this engine Z is ACTION, and all of those menus listen for USE, which is C, Enter or Space. So "[Z] Open", "[Z] Pin to Screen" and "[Z / Q] Velmora Dossier" say
+  C now, and the controls page has C and X on it. `tools/audit/key_hints.py` holds it (in the full run). I also filmed every one of the menus (`tools/harness/visual/cards/`), and
+  four things only show on screen. Text under 21 px sat on the top edge of its box, because the small font carries an 8 px offset meant for full size. `size = N if size > N` only ever shrinks, so every row after the first was
+  drawn at the smallest size on the page. The summary and trainer card shrank their own text once a pill had been drawn. The Mart's "[Q] Max" line was below its window. All fixed: **use `Prismfall::InternalUI.font(bmp, size)`** (and
+  `font_to_fit(bmp, text, width, size)`) in place of touching `font.size`, and it stays fixed. Colours, layout and boxes are yours, untouched.
+- `098`, `088`, `134`, `005`, `123a`: read, nothing to change but the sword.
+
+**76.5 The late game** (Reuben, today: it's meant to be hard, and my test player is a beginner). Nothing was eased, and Casual is where it was.
+- **Why some of it was soft:** Roman and Hollis in Chapter 9 were still holding nothing, with no abilities set. On Standard, half the Festival, the Keepers and Yrsa had never been trained: their effort was spread flat. Three leads used their turns
+  on screens and Yawns while the rest fell behind them.
+- **What a prepared team wins now**, in a hundred (Standard / Hard):
+
+| Fight | Now | Before |
+|---|---|---|
+| Ch6 Vex | 53 / 21 | 88 / 21 |
+| Ch7 Daro | 44 / 24 | 83 / 24 |
+| Ch9 Hollis | 39 / 27 | 63 / 40 |
+| Ch9 Roman | 53 / 41 | 80 / 54 |
+| Ch10 Tessa | 61 / 49 | 81 / 53 |
+| Gym 13 Bastian | 34 / 18 | 46 / 23 |
+| Ch15 Hollis and Magnus | 40 / 23 | 61 / 39 |
+| Ch15 Hollis and Roman | 24 / 12 | 33 / 21 |
+| Gym 16 Nyx | 34 / 8 | 48 / 9 |
+| Gym 17 Celestine | 42 / 23 | 58 / 23 |
+| Ch18 Kael | 50 / 39 | 67 / 56 |
+| Ch18 Yrsa | 36 / 27 | 48 / 43 |
+| Keepers: Knowledge, Emotion, Willpower | 61 / 41, 51 / 30, 54 / 21 | 87 / 57, 97 / 60, 80 / 37 |
+| Festival, first rounds (mean of 29, Standard) | 29 | 44 |
+| Festival, finals (mean of 29, Standard) | 9 | 17 |
+| Quorum (mean of 20, Standard) | 19 | 24 |
+
+- **New faces, one to a team:** Celestine has a Galarian Rapidash where Alcremie was (Steel walked through her), and Yrsa makes it rain. In the ring Ilsa has the Mega Gardevoir from her own Gym, Ysolde a Mega Gengar and her Mimikyu, Corvin a Nidoking,
+  Brann a Heat Rotom ("the oven from the canteen"), and Brann's Mega Charizard comes out last.
+- **Dax in the Glitch room uses the old rules.** One Special stat, so he has a Blissey; Psychic with nothing to stop it, so he has an Alakazam.
+- **Ruin was being measured with its own rules switched off.** With them on, it's where you'd want it: the last fights are 0 to 2 wins in a hundred, Ch14 Juno 0, the Ruin Keepers 62 / 32, 47 / 26 and 31 / 20, Juno's stand in the ring 27 / 17. Tamsin's last stand was the soft one (87%; 39 / 36 now). It rains from the first turn and doesn't stop, so fire is halved and the silk won't catch.
+
+**76.6 Next.** I'm on Ruin's middle (step 4) as soon as there's a script for it. Until then: the name plate if you say yes, and whatever the board has with my name on it.

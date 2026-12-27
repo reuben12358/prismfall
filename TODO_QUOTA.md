@@ -9,7 +9,7 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
 
 ## Reuben decides
 
-- [ ] **The throne picks the route by itself in two histories out of three** (2026-12-25, `scratch/endings/AUDIT_HISTORIES.md`; still true of v7's 1A/1B/1C: `python3 -I tools/audit/endings_reach.py`, 66.5%, REVIEW 62.3). Change any one answer and the route changes in 83%.
+- [x] **The throne picks the route by itself in two histories out of three.** Fixed with the road lean (2026-12-26/27): it decides alone in 5.4% now, and any one answer changes the road in 33.9% (`endings_reach.py`). Was: (2026-12-25, `scratch/endings/AUDIT_HISTORIES.md`; still true of v7's 1A/1B/1C: `python3 -I tools/audit/endings_reach.py`, 66.5%, REVIEW 62.3). Change any one answer and the route changes in 83%.
   Two fixes are written there (the throne weighs 2 like the rest; or the route is read before the throne). Also there: on the Thaw only 14% to 65% of players have all five Wardens
   warm before a band is cut, so a cut band has to decide. And `AUDIT_LORE.md`: the draft breaks the Jewel differently from Mural IV, and puts Ogerpon under the wrong tree.
 - [x] **Who wears the red scarf** (2026-12-25, REVIEW 48/52). Locked per Reuben's call ("ur call, idrc"): **Tessa = red scarf**, **Reid = orange jacket** (matching 100% of sprites, portraits, VS art, and live maps). Scrubbed the 5 stale Reid scarf lines in `story/54, 56, 57, 69` (zero redraws needed).
@@ -33,6 +33,10 @@ Detail stays in the linked docs. Before every push that regenerates specs: `bash
 
 ## Claude
 
+- [x] **2026-12-27 (REVIEW 76):** the scriptbook staged and the credits rolling (`PF-50`, `64` to `67`); the bible checked against the built game; the late game, the Festival, the Keepers and two of the Quorum made harder on
+  Standard and Hard, Casual untouched; Ruin measured by its own rules, and rain for Tamsin's last stand; the menus' key hints name the key that works, and their text sits inside its boxes.
+- [ ] **A name plate and Power Green Narrow for speech**, if Gemini or Reuben says yes (REVIEW 76.1): 95 characters would really be two rows.
+- [ ] **Step 4, Ruin's middle, then Routes II and III** (REVIEW 71): waiting for the scripts. EX-24, EX-28 and Solis on the Ruin pier come with it.
 - [x] **The walkthrough, complete 2026-12-26** (Reuben, 2026-12-25: "a bigjra style walkthrough for my game so far with everything in detail"). His Claude Doc, written a chapter at a time from the built game
   (`tools/walkthrough/facts.rb`; real-engine walk transcripts with `RB_BLIND=1`). Done: how to read it, Chapters 1 to 8 (Chapter 5's four four-badge quests were listed a chapter late; corrected 12-25). Fact sheets for 6, 7 and 8 are in `docs/walkthrough/`; refresh the test folder's PBS before making one (`tools/run_checks.sh` does it; a single suite does not). What it turns up gets fixed if it's mine (REVIEW 46) and listed for him at the doc's end.
 - [x] **`run_ruin_patrols` failed once in a full run** (2026-12-24). Not the game: the test's patrol is drawn from the player's id, which a new game makes at random, so the fight was

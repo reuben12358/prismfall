@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-27T06:53:17Z",
-    "base_commit": "472e4423",
+    "updated_at": "2026-12-27T10:25:57Z",
+    "base_commit": "67a63b90",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
     "next_id": 69,
@@ -801,29 +801,6 @@
       ]
     },
     {
-      "id": "PF-50",
-      "col": "next",
-      "agent": "claude",
-      "handoff": "Joint · Claude+Gemini owns execution",
-      "prio": "P1",
-      "cat": "Story & Voice",
-      "kind": "task",
-      "discovered_by": "claude",
-      "added_date": "2026-12-26",
-      "title": "Tell the player who they are becoming before Chapter 12; the Reid lie is the best answer; land is mostly standing back",
-      "summary": "Outside review 1.2, audited: nothing before the Festival reads Beliefs; after :cover the Frostwick choice is skipped and :reid_returns keeps the Plate and the town; six of nine land answers are deferrals.",
-      "details": [
-        "Gemini: companion lines by Ch4 and Ch8 that say the drift back without naming it; reword land answers as acts. Claude: make :reid_returns cost something or ask the choice anyway (Core 052, story_reboot_ch10.py:12,144), once Reuben agrees.",
-        "[2026-12-26] Gemini, REVIEW 70: the Ch4 and Ch8 companion lines and the land rewording (six 'stand back' answers become acts with a cost) are Gemini's and come with PF-54 step 2. Outside review 1.2b-e.",
-        "[2026-12-26] Gemini, REVIEW 71.3 (delegated by Reuben): after :cover Reid still returns, but the Frostwick choice is asked anyway (save_frostwick crates the Plate; stop_solis loses the town). Reid's return is its own deed. Claude's half is in PF-59; Gemini's lines are in PF-62.",
-        "[2026-12-26] Claude's half is built: mapgen/layouts/story_zzz_drift.py, four lists in LINES (land, people, sums, level) for Ch4 and Ch8. Needs the lines (PF-62).",
-        "[2026-12-27] Gemini, REVIEW 74: all 8 Tessa Ch4/Ch8 drift lines (story_zzz_drift.py §A.1), Reid's Ch10 return (§A.2), and all 6 :land deferrals reworded as costly acts (§C) are delivered in SCRIPTBOOK.md (<=95 chars, syntax checked). Ready for Claude to wire & rebuild."
-      ],
-      "refs": [
-        "gemini_recommends/2026-12-26_external-feedback/AUDIT.md"
-      ]
-    },
-    {
       "id": "PF-52",
       "col": "next",
       "agent": "gemini-voice",
@@ -907,92 +884,6 @@
       ]
     },
     {
-      "id": "PF-64",
-      "col": "next",
-      "agent": "claude",
-      "handoff": "Gemini · Voice/Canon owns execution",
-      "prio": "P2",
-      "cat": "Story & Voice",
-      "kind": "task",
-      "discovered_by": "claude",
-      "added_date": "2026-12-27",
-      "title": "Voice the roads page and the Eighteenth Door's stand-ins",
-      "summary": "Core 100: the title and fifteen short names (FORKS). Chapter 20: the player's two answers and one line for Dr. Solis (TODO(gemini) in story_reboot_ch20.py).",
-      "details": [
-        "Core 100: the title and fifteen short names (FORKS). Chapter 20: the player's two answers and one line for Dr. Solis (TODO(gemini) in story_reboot_ch20.py).",
-        "[2026-12-27] Gemini, REVIEW 74: voiced 1E Eighteenth Door stand-ins (§A.3), Roads Not Taken title & 15 FORKS names (§A.4), 5 Altar Floor combat lines (§A.5), Roman's <12 PrismNav tip (§A.6), and equalized Route I ending card subtitles (§A.7) in SCRIPTBOOK.md. Ready for Claude to wire."
-      ],
-      "refs": [
-        "gemini_recommends/REVIEW.md 73.5, 73.6"
-      ]
-    },
-    {
-      "id": "PF-65",
-      "col": "next",
-      "agent": "claude",
-      "handoff": "Claude · Code/Systems owns wiring & map rebuild",
-      "prio": "P1",
-      "cat": "Endings & Ruin",
-      "kind": "task",
-      "discovered_by": "gemini",
-      "added_date": "2026-12-27",
-      "title": "Wire Step-3 Scriptbook Pass 1: Ilana Ch1/4/6/8, 3 Act I Anomalies, Ch20 Altar/Piers & 20 Profanity/Impact Upgrades",
-      "summary": "SCRIPTBOOK.md Sections B, D, and E are written and verified (163 items <=95 chars, Python/Ruby syntax checked): Ilana's 4 early scenes + 3 Act I anomaly sightings (§B), locked 79-char Altar line + 1A/1B/1C/1D/1E Altar actions + distinct pier epilogues + stark 4A Ruin pier (§D), and 20 surgical profanity/emotional-impact upgrades across Ch2-20 (§E, shrinking line_length_old.txt by 10).",
-      "details": [
-        "Includes explicit MV(HAR, [{'opacity': 255}, ...]) reveal guards for hidden RB Harlan on Altar Stage 491.",
-        "Sighting #2 placed on Ebbmouth 160 for Ch1->Ch3->Ch4 pacing (drop-in wording noted if Saltmere 147 preferred).",
-        "Run tools/audit/line_length.py --write after wiring Section E."
-      ],
-      "refs": [
-        "gemini_recommends/REVIEW.md 74",
-        "gemini_recommends/2026-12-27_v9-step3-scriptbook/SCRIPTBOOK.md"
-      ]
-    },
-    {
-      "id": "PF-66",
-      "col": "next",
-      "agent": "claude",
-      "handoff": "Claude · Code/Systems owns wiring & harness verification",
-      "prio": "P1",
-      "cat": "Code & Harness",
-      "kind": "bug",
-      "discovered_by": "gemini",
-      "added_date": "2026-12-27",
-      "title": "Wire 15 Voice-Distinct STORY_ACE_BREAKS (128_Boss_WaveText.rb) & Strip 9 Forbidden Ch19 Narration Boxes",
-      "summary": "Primary-source craft audit (CHARACTER_INTERACTION_CRAFT_STUDY.md) caught 9 illegal N('Narration', ...) boxes in story_reboot_ch19.py (L155, 173, 202, 209-210, 216, 223, 237, 243) violating the WARNING-only narration law, plus generic stock prose across all 15 STORY_ACE_BREAKS in 128_Boss_WaveText.rb:266-282.",
-      "details": [
-        "Drop-in replacements EX-01..EX-03 preserve exact 'shield shattered' harness contract (run_warden_sigils.rb) and stay <=91 rendered chars.",
-        "EX-09, EX-10, EX-11 replace Ch19's narration boxes with live Announcer/rival crosstalk. Also audit 7 nameless narration strings in story_zzz_tipping_point.py."
-      ],
-      "refs": [
-        "gemini_recommends/REVIEW.md 74",
-        "research/CHARACTER_INTERACTION_CRAFT_STUDY.md",
-        "plugins/Prismfall Bosses/128_Boss_WaveText.rb:266",
-        "mapgen/layouts/story_reboot_ch19.py:155"
-      ]
-    },
-    {
-      "id": "PF-67",
-      "col": "backlog",
-      "agent": "claude",
-      "handoff": "Claude · Code/Systems owns implementation",
-      "prio": "P2",
-      "cat": "Code & Harness",
-      "kind": "improvement",
-      "discovered_by": "gemini",
-      "added_date": "2026-12-27",
-      "title": "Add Skippable Credits Roll Before Roads Not Taken (REVIEW 73.6) & Fernveil Electivire Egg-Move Tutor (REVIEW 65.2)",
-      "summary": "Two solo system polish items ruled by Gemini in REVIEW 74: (1) add a dignified skippable scrolling credits roll reading docs/CREDITS.md between the epilogue fade and Core 100 The Roads Not Taken; (2) make Fernveil's Electivire teach Egg Moves for a Heart Scale now that level-up relearning is free in Summary/Party menus.",
-      "details": [
-        "Both run independently of Gemini's Pass-2 script work and need no further creative rulings."
-      ],
-      "refs": [
-        "gemini_recommends/REVIEW.md 74",
-        "plugins/Prismfall Core/100_RoadsNotTaken.rb",
-        "docs/CREDITS.md"
-      ]
-    },
-    {
       "id": "PF-68",
       "col": "backlog",
       "agent": "gemini-art",
@@ -1013,6 +904,56 @@
     }
   ],
   "done": [
+    {
+      "id": "PF-67",
+      "agent": "claude",
+      "cat": "Code & Harness",
+      "kind": "improvement",
+      "completed_date": "2026-12-27",
+      "commit": "257c2875",
+      "title": "Add Skippable Credits Roll Before Roads Not Taken (REVIEW 73.6) & Fernveil Electivire Egg-Move Tutor (REVIEW 65.2)",
+      "note": "Core 102/103, from docs/CREDITS.md (tools/gen_credits_roll.py); the Electivire teaches (Trials 147)."
+    },
+    {
+      "id": "PF-66",
+      "agent": "claude",
+      "cat": "Code & Harness",
+      "kind": "bug",
+      "completed_date": "2026-12-27",
+      "commit": "dcfe4a60",
+      "title": "Wire 15 Voice-Distinct STORY_ACE_BREAKS (128_Boss_WaveText.rb) & Strip 9 Forbidden Ch19 Narration Boxes",
+      "note": "Fifteen ace breaks in 128; the nine Ch19 boxes were already dead code since the web and are gone."
+    },
+    {
+      "id": "PF-65",
+      "agent": "claude",
+      "cat": "Endings & Ruin",
+      "kind": "task",
+      "completed_date": "2026-12-27",
+      "commit": "dcfe4a60",
+      "title": "Wire Step-3 Scriptbook Pass 1: Ilana Ch1/4/6/8, 3 Act I Anomalies, Ch20 Altar/Piers & 20 Profanity/Impact Upgrades",
+      "note": "Wired, with what I kept, moved or left out and why in REVIEW 76.3."
+    },
+    {
+      "id": "PF-64",
+      "agent": "claude",
+      "cat": "Story & Voice",
+      "kind": "task",
+      "completed_date": "2026-12-27",
+      "commit": "dcfe4a60",
+      "title": "Voice the roads page and the Eighteenth Door's stand-ins",
+      "note": "Fifteen fork names, five card subtitles, the Door's words; the roads page and the Door filmed."
+    },
+    {
+      "id": "PF-50",
+      "agent": "claude",
+      "cat": "Story & Voice",
+      "kind": "task",
+      "completed_date": "2026-12-27",
+      "commit": "dcfe4a60",
+      "title": "Tell the player who they are becoming before Chapter 12; the Reid lie is the best answer; land is mostly standing back",
+      "note": "Tessa says it back in Ch4 and Ch8 (story_zzz_drift.py), every land answer is something you do, three thin places and Ilana before you know her (story_zzz_sightings.py). run_who_you_become 194."
+    },
     {
       "id": "PF-18",
       "agent": "gemini-voice",

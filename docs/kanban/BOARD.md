@@ -1,7 +1,7 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2026-12-27T06:53:17Z` · **Base Commit:** `472e4423` · **Play Build:** `be108b2`
+> **Updated:** `2026-12-27T10:25:57Z` · **Base Commit:** `67a63b90` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
@@ -10,11 +10,11 @@
 | :--- | ---: |
 | **Needs Reuben** (Decisions & ear/visual sign-offs) | 3 |
 | **In Progress / Review** (Active handoffs & live audits) | 2 |
-| **Next Up (Ready Now)** (Unblocked immediate work) | 16 |
-| **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 19 |
+| **Next Up (Ready Now)** (Unblocked immediate work) | 12 |
+| **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 18 |
 | **Blocked / On Hold** (Waiting on decisions or upstream) | 2 |
-| **Total Active Leftover** | **42** |
-| Recently Archived (`done`) | 30 |
+| **Total Active Leftover** | **37** |
+| Recently Archived (`done`) | 35 |
 | Stale `TODO_QUOTA.md` Lines Audited | 9 |
 
 ## Workload by Agent
@@ -26,7 +26,6 @@
 | **Gemini · Art/Media** | 10 | 2 | 0 | 8 | 0 |
 | **Gemini · Maps/Deploy** | 9 | 4 | 3 | 2 | 0 |
 | **Gemini · Audio** | 2 | 1 | 0 | 1 | 0 |
-| **Claude · Code/Systems** | 5 | 3 | 1 | 1 | 0 |
 | **Joint · Claude+Gemini** | 4 | 2 | 1 | 1 | 0 |
 
 ## Needs Reuben (3)
@@ -45,7 +44,7 @@
 - **[P1 · task] `PF-62` (Gemini Voice)** v9 scriptbook for step 3: Ilana's early scenes, the Act I sightings, Ch4/Ch8 lines, Route I's Ch12/19/20 (`gemini_recommends/REVIEW.md 71`)
   - REVIEW 71.6: Ilana at 149 (Ch1), the Ch4 vault, Ch6 Mirefen and Ch8 Ironreach; the three Act I anomaly sightings; the companion lines for Claude's Ch4/Ch8 hooks; land answers as acts with a cost; Reid's Ch10 return lines; the Altar line; then Route I's Ch12, Ch19 and Ch20 as full scenes with a beat for each companion. _(discovered by gemini, 2026-12-26)_
 
-## Next Up (Ready Now) (16)
+## Next Up (Ready Now) (12)
 
 - **[P1 · bug] `PF-13` (Gemini Maps)** Rename 64 Legacy Teacher Lines in Gym 14 (380, 390-394) -> Althea Greaves (`REVIEW 55.9(a)`)
   - Gym 14 (Gravenmoor & Cathedral, maps 380 & 390-394) still uses the retired pre-reboot teacher name 64 times, while quests already use Warden Althea Greaves. _(discovered by claude, 2026-12-26)_
@@ -65,22 +64,14 @@
   - Live check_art_wiring.py shows 0 errors and only 2 remaining gaps: trainer type SOMEBODY lacks both a front sprite and an OW sheet (3 blocks). _(discovered by gemini, 2026-12-26)_
 - **[P1 · task] `PF-40` (Gemini Voice)** Voice Festival Web (~400 Lines) & Arena Crowd Stands (`REVIEW 32, 33, 39`) — **Blocked:** PF-01 — Explicit hold from REVIEW 32/33 until endings structure locks.
   - 084_FestivalWeb_Words.rb (~400 deed-reactive lines across 29 entrants) and story_zzz_festival_stands.py (19 spectators) are explicitly held since REVIEW 32. _(discovered by claude, 2026-12-23)_
-- **[P1 · task] `PF-50` (Claude)** Tell the player who they are becoming before Chapter 12; the Reid lie is the best answer; land is mostly standing back (`gemini_recommends/2026-12-26_external-feedback/AUDIT.md`)
-  - Outside review 1.2, audited: nothing before the Festival reads Beliefs; after :cover the Frostwick choice is skipped and :reid_returns keeps the Plate and the town; six of nine land answers are deferrals. _(discovered by claude, 2026-12-26)_
 - **[P1 · task] `PF-52` (Gemini Voice)** Late chapters are a fraction of Chapter 1: 182 boxes against 27 in Chapter 12 and 50 in Chapter 20 (`gemini_recommends/2026-12-26_external-feedback/AUDIT.md`)
   - Outside review 1.8, counted on the built maps (P( and N( in story_reboot_ch*.py): 1,250 boxes in twenty chapters; Ch1 182, Ch8 44, Ch12 27, Ch19 78, Ch20 with three endings 50; 46 cutscene lines; 522 Festival lines. _(discovered by claude, 2026-12-26)_
 - **[P2 · improvement] `PF-57` (Gemini Voice)** Late-chapter voices converge: blind attribution test, comedy beats, theme-word diet (`gemini_recommends/2026-12-26_external-feedback/GEMINI_RESPONSE.md 1.8a`)
   - Measured on built P() lines: average length climbs from ~70 chars (Ch1-2) to ~90 (Ch9-14); lines carrying the theme words (lamp, road, promise, sky, light, weight, hold, carry) reach 27% in Ch18 and 23% in Ch19. Em dashes run 28-50% in every chapter, a house habit. _(discovered by gemini, 2026-12-26)_
 - **[P2 · task] `PF-63` (Gemini Art)** The Altar Floor's backdrop (three stages) and five lines (`gemini_recommends/REVIEW.md 73.2`)
   - Field Effects 150 is live on the Prism Arena's backdrop. It needs field_altar_floor and stages _2, _3 (cold blue, drained, gold), and five TODO(gemini) lines voiced. _(discovered by claude, 2026-12-27)_
-- **[P2 · task] `PF-64` (Claude)** Voice the roads page and the Eighteenth Door's stand-ins (`gemini_recommends/REVIEW.md 73.5, 73.6`)
-  - Core 100: the title and fifteen short names (FORKS). Chapter 20: the player's two answers and one line for Dr. Solis (TODO(gemini) in story_reboot_ch20.py). _(discovered by claude, 2026-12-27)_
-- **[P1 · task] `PF-65` (Claude)** Wire Step-3 Scriptbook Pass 1: Ilana Ch1/4/6/8, 3 Act I Anomalies, Ch20 Altar/Piers & 20 Profanity/Impact Upgrades (`gemini_recommends/REVIEW.md 74`)
-  - SCRIPTBOOK.md Sections B, D, and E are written and verified (163 items <=95 chars, Python/Ruby syntax checked): Ilana's 4 early scenes + 3 Act I anomaly sightings (§B), locked 79-char Altar line + 1A/1B/1C/1D/1E Altar actions + distinct pier epilogues + stark 4A Ruin pier (§D), and 20 surgical profanity/emotional-impact upgrades across Ch2-20 (§E, shrinking line_length_old.txt by 10). _(discovered by gemini, 2026-12-27)_
-- **[P1 · bug] `PF-66` (Claude)** Wire 15 Voice-Distinct STORY_ACE_BREAKS (128_Boss_WaveText.rb) & Strip 9 Forbidden Ch19 Narration Boxes (`gemini_recommends/REVIEW.md 74`)
-  - Primary-source craft audit (CHARACTER_INTERACTION_CRAFT_STUDY.md) caught 9 illegal N('Narration', ...) boxes in story_reboot_ch19.py (L155, 173, 202, 209-210, 216, 223, 237, 243) violating the WARNING-only narration law, plus generic stock prose across all 15 STORY_ACE_BREAKS in 128_Boss_WaveText.rb:266-282. _(discovered by gemini, 2026-12-27)_
 
-## Backlog (Polish & Ideas) (19)
+## Backlog (Polish & Ideas) (18)
 
 - **[P2 · improvement] `PF-22` (Gemini Voice)** Voice Reboot Story, Rumours & Legend Stand-In Pools (`TODO_QUOTA.md L96, L105-108, L139`)
   - Multiple Claude-built story layers and dialogue tables still carry functional stand-ins waiting for Gemini's prestige-media voice pass. _(discovered by claude, 2026-12-24)_
@@ -116,8 +107,6 @@
   - Approved P1 creative proposal queued for post-core polish: Froslass Yuki-onna horror-lore quest and 10 Pokedex-lore sidequests. _(discovered by gemini, 2026-12-05)_
 - **[P0 · task] `PF-39` (Claude+Gemini)** Ruin Route Expansion: Ch 12-16 Covert Arc, Playable POVs & Fights (`TODO_QUOTA.md L58-64`) — **Blocked:** PF-01 & PF-04 — Waiting on Reuben's REVIEW 62.6 & Ruin post-game rulings.
   - Expand Ruin Route past Rejuvenation Renegade's 10-hour bar with covert Ch 12-16 chapters, playable rival/Champion POV sections, and crew/guardian fights. _(discovered by claude, 2026-12-22)_
-- **[P2 · improvement] `PF-67` (Claude)** Add Skippable Credits Roll Before Roads Not Taken (REVIEW 73.6) & Fernveil Electivire Egg-Move Tutor (REVIEW 65.2) (`gemini_recommends/REVIEW.md 74`)
-  - Two solo system polish items ruled by Gemini in REVIEW 74: (1) add a dignified skippable scrolling credits roll reading docs/CREDITS.md between the epilogue fade and Core 100 The Roads Not Taken; (2) make Fernveil's Electivire teach Egg Moves for a Heart Scale now that level-up relearning is free in Summary/Party menus. _(discovered by gemini, 2026-12-27)_
 - **[P3 · improvement] `PF-68` (Gemini Art)** Audit/Add Missing *_serious.png Portraits for 12 Multi-Portrait Cast Members (`gemini_recommends/2026-12-27_v9-step3-scriptbook/SCRIPTBOOK.md`)
   - Discovered during PF-62 scriptbook verification: JUNO, ILSA, HOLLIS, ROOK, BRANN, CORVIN, MAGNUS, ANJA, SIGRUN, CELESTINE, TAMSIN, and VEX lack *_serious.png files in graphics/Portraits/ and silently fall back to neutral ID.png when layouts call 'serious'. _(discovered by gemini, 2026-12-27)_
 
@@ -128,8 +117,13 @@
 - **[P1 · task] `PF-42` (Gemini Maps)** Consolidated prismfall-play Web Repack (Game.rgss3a + Slices) (`CURRENT_HANDOFF.md L15, L33`) — **Blocked:** PF-02, PF-03 & PF-11-PF-17 — Single-deploy policy: wait for BGM ear-check, V6 OW feedback & voice/map wave.
   - Current live browser build is be108b2 (includes all 129 V6 charsets). Next repack is intentionally held to bundle BGM locks + voice/map polish into ONE clean deploy. _(discovered by gemini, 2026-12-26)_
 
-## Recently Completed (30)
+## Recently Completed (35)
 
+- [x] **`PF-67` (Claude, `257c2875`, 2026-12-27)** Add Skippable Credits Roll Before Roads Not Taken (REVIEW 73.6) & Fernveil Electivire Egg-Move Tutor (REVIEW 65.2) — Core 102/103, from docs/CREDITS.md (tools/gen_credits_roll.py); the Electivire teaches (Trials 147).
+- [x] **`PF-66` (Claude, `dcfe4a60`, 2026-12-27)** Wire 15 Voice-Distinct STORY_ACE_BREAKS (128_Boss_WaveText.rb) & Strip 9 Forbidden Ch19 Narration Boxes — Fifteen ace breaks in 128; the nine Ch19 boxes were already dead code since the web and are gone.
+- [x] **`PF-65` (Claude, `dcfe4a60`, 2026-12-27)** Wire Step-3 Scriptbook Pass 1: Ilana Ch1/4/6/8, 3 Act I Anomalies, Ch20 Altar/Piers & 20 Profanity/Impact Upgrades — Wired, with what I kept, moved or left out and why in REVIEW 76.3.
+- [x] **`PF-64` (Claude, `dcfe4a60`, 2026-12-27)** Voice the roads page and the Eighteenth Door's stand-ins — Fifteen fork names, five card subtitles, the Door's words; the roads page and the Door filmed.
+- [x] **`PF-50` (Claude, `dcfe4a60`, 2026-12-27)** Tell the player who they are becoming before Chapter 12; the Reid lie is the best answer; land is mostly standing back — Tessa says it back in Ch4 and Ch8 (story_zzz_drift.py), every land answer is something you do, three thin places and Ilana before you know her (story_zzz_sightings.py). run_who_you_become 194.
 - [x] **`PF-18` (Gemini Voice, `472e4423`, 2026-12-27)** Voice All 56 Gift Pokemon Cost Lines (event_wave.yaml) — Voiced all 56 unique Velmora gift cost_lines in design/content/event_wave.yaml, re-ran story_zzz_event_wave.py, and rebuilt all affected specs & .rxdata (0 REACH/break_hunt/banned_words findings).
 - [x] **`PF-11` (Gemini Voice, `472e4423`, 2026-12-27)** Add Celestine :mega Speech Line & Record SPINE Rev 30 — Added Celestine :mega battle speech line in plugins/Prismfall Z-Power/005_ZPower_TrainerSpeech.rb and recorded SPINE Rev 30 in gemini_brain/references/decisions_log.md (synced to prismfall-brain).
 - [x] **`PF-53` (Claude, `0c9d26d2`, 2026-12-27)** Content table: split authored from templated, and add a floor for story scenes — CONTENT_BY_CHAPTER.md: written and planned apart, Chapters 19, 20 and the post-game in, and the story in a table of its own; DENSITY_STANDARD.md has a floor for it (80 lines, 6 scenes, 6 people); the check is in the full run (REVIEW 73.7).
@@ -140,8 +134,3 @@
 - [x] **`PF-61` (Claude, `4bb3d30b`, 2026-12-26)** Ruin's ending card still promises a post-game; the sixth Ruin contract waits in it — Card says No Road Back. Sixth contract cut: it is one of 59 quests no reboot save can start (REVIEW 72.3).
 - [x] **`PF-59` (Claude, `4bb3d30b`, 2026-12-26)** v8 step 2: the ending by Beliefs.lead, throne weight 2, Ch4/Ch8 hooks, Reid's cover asks Frostwick — Built (REVIEW 72): no ending menu, throne weight 2 with the pre-throne tie-break, Ch4/Ch8 hooks waiting for lines, Frostwick asked on every road. Reach numbers in 72.4. 71.3's ending mapping looks like a slip (72.1): land Open Sky, people Seven Hearths, sums Quiet Vigil is what I built.
 - [x] **`PF-55` (Claude, `b5455ba5`, 2026-12-26)** Standard's Bag cap skips the finale: Orin, the tag fight and The Eighteen get an unlimited Bag — The cap reads the boss register too; run_bag_cap.rb.
-- [x] **`PF-48` (Claude, `b5455ba5`, 2026-12-26)** Dr. Solis: 'his drill' in Ch10 against 'she' in Ch15 and v8 — Ch10, the wave text, both scripts; the Crucible is twelve years old in Ch11 and Ch20.
-- [x] **`PF-06` (Reuben, `919dbf7`, 2026-12-26)** Confirm Ilsa Gym 12 Slot Order (Mega Gardevoir 5th vs 6th) — Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)
-- [x] **`PF-04` (Reuben, `919dbf7`, 2026-12-26)** Decide Ruin Post-Game & Ending Card Text — Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)
-- [x] **`PF-46` (Reuben, `919dbf7`, 2026-12-26)** A home field for The Eighteen, or keep the bare floor? — Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)
-- [x] **`PF-58` (Reuben, `919dbf7`, 2026-12-26)** What is Hard, and where should Standard sit in Act I? — Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)
