@@ -2,11 +2,11 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-27T13:26:07Z",
-    "base_commit": "72ea5964",
+    "updated_at": "2026-12-27T14:22:12Z",
+    "base_commit": "e7a73b2d",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
-    "next_id": 73,
+    "next_id": 76,
     "intake_policy": "Any agent (Gemini, Claude, or subagent) discovering a bug, continuity flaw, missing asset, balance issue, or concrete improvement adds it via `python3 -I docs/kanban/kanban.py add` (evidence-backed, deduplicated, tagged by kind & priority; max 3 unsolicited improvement cards per milestone)."
   },
   "columns": [
@@ -957,6 +957,63 @@
       ],
       "refs": [
         "design/MAP_STUDY.md"
+      ]
+    },
+    {
+      "id": "PF-73",
+      "col": "backlog",
+      "agent": "claude",
+      "handoff": "Claude · Code/Systems owns execution",
+      "prio": "P2",
+      "cat": "Maps & Sync",
+      "kind": "bug",
+      "discovered_by": "gemini",
+      "added_date": "2026-12-27",
+      "title": "Map220 Mirefen legacy EV059/EV060 overlap & banned trainer_HOLLOW_GRUNT_M sprite",
+      "summary": "Unconditioned legacy EV059 (duplicate CORVIN at 30,12) and EV060 (pre-reboot trainer_HOLLOW_GRUNT_M at 29,13) appear beside canonical Rev 2.1 EV070 Corvin (31,13) in Map220.rxdata.",
+      "details": [
+        "Unconditioned legacy EV059 (duplicate CORVIN at 30,12) and EV060 (pre-reboot trainer_HOLLOW_GRUNT_M at 29,13) appear beside canonical Rev 2.1 EV070 Corvin (31,13) in Map220.rxdata."
+      ],
+      "refs": [
+        "maps_out/Data/Map220.rxdata"
+      ]
+    },
+    {
+      "id": "PF-74",
+      "col": "backlog",
+      "agent": "claude",
+      "handoff": "Claude · Code/Systems owns execution",
+      "prio": "P2",
+      "cat": "Maps & Sync",
+      "kind": "bug",
+      "discovered_by": "gemini",
+      "added_date": "2026-12-27",
+      "title": "Map400 Cogsworth tileset/building overlap corruption + Rimeholt/Duneholt cliff-seam & shadow-pill polish",
+      "summary": "Live native-pixel renders exposed repeating cobblestone vent-tile + red-dot corruption and triple-stacked crystal facade overlap on Map400 Cogsworth, plus floating vertical grey shadow pills on Map200/300 and 1px snow-cliff gaps on Map300/160 (Map570 Frostwick has clean transitions as template).",
+      "details": [
+        "Live native-pixel renders exposed repeating cobblestone vent-tile + red-dot corruption and triple-stacked crystal facade overlap on Map400 Cogsworth, plus floating vertical grey shadow pills on Map200/300 and 1px snow-cliff gaps on Map300/160 (Map570 Frostwick has clean transitions as template)."
+      ],
+      "refs": [
+        "maps_out/Data/Map400.rxdata"
+      ]
+    },
+    {
+      "id": "PF-75",
+      "col": "backlog",
+      "agent": "gemini-art",
+      "handoff": "Gemini · Art/Media owns execution",
+      "prio": "P2",
+      "cat": "Art & Media",
+      "kind": "bug",
+      "discovered_by": "gemini",
+      "added_date": "2026-12-27",
+      "title": "Clean baked purple disc in field_starlight_hd.png & stray white halo pixels in LEADER_DORIAN.png",
+      "summary": "field_starlight_hd.png has a low-res floating purple enemy_base disc baked into the HD sky; graphics/Trainers/LEADER_DORIAN.png has 6-7 stray 2x2 white/off-white exterior halo dots clinging to his cane, left fingers, and hair across all 16 frames (triple-sync fix).",
+      "details": [
+        "field_starlight_hd.png has a low-res floating purple enemy_base disc baked into the HD sky; graphics/Trainers/LEADER_DORIAN.png has 6-7 stray 2x2 white/off-white exterior halo dots clinging to his cane, left fingers, and hair across all 16 frames (triple-sync fix)."
+      ],
+      "refs": [
+        "graphics/EBDX/Battlebacks/battlebg/field_starlight_hd.png"
       ]
     }
   ],
