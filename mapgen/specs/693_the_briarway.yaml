@@ -14,7 +14,7 @@ metadata:
   BattleBack: forest
 biome: route
 rubric: true
-tileset: 55
+tileset: 53
 events:
 - type: warp
   name: North to Verdance Kingsgate Barbican 1

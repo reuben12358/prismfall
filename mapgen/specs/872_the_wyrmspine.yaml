@@ -14,7 +14,7 @@ metadata:
   BattleBack: mountain
 biome: city
 rubric: true
-tileset: 55
+tileset: 52
 events:
 - type: sign
   name: Wyrmspine West Sign

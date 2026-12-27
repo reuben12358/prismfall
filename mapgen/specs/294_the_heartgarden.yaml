@@ -32,7 +32,7 @@ metadata:
   - 12
   BattleBack: field
 biome: city
-tileset: 55
+tileset: 53
 raw: data/raw/294.npy
 events:
 - type: warp

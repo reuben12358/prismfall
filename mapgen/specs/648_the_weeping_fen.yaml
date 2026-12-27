@@ -30,7 +30,7 @@ metadata:
   BattleBack: marsh
 biome: marsh
 rubric: true
-tileset: 58
+tileset: 60
 events:
 - type: warp
   name: North-West Pier to Mirefen 1

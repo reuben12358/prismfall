@@ -14,7 +14,7 @@ metadata:
   BattleBack: mountain
 biome: city
 rubric: true
-tileset: 55
+tileset: 53
 events:
 - type: sign
   name: Old Garrison Command Tent

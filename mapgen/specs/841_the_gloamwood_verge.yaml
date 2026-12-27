@@ -42,7 +42,7 @@ metadata:
   - 17
   BattleBack: forest
 biome: forest
-tileset: 55
+tileset: 53
 events:
 - type: warp
   name: West Gate to Mothwell 1

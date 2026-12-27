@@ -22,7 +22,7 @@ metadata:
   - 23
   - 34
 biome: city
-tileset: 55
+tileset: 53
 rubric: true
 events:
 - type: sign

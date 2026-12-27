@@ -15,7 +15,7 @@ metadata:
   BattleBack: marsh
 biome: marsh
 rubric: true
-tileset: 58
+tileset: 60
 events:
 - type: warp
   name: West to Mirefen 1

@@ -19,7 +19,7 @@ metadata:
   BattleBack: field
   Name: Verdance
 raw: data/raw/280.npy
-tileset: 55
+tileset: 53
 events:
 - type: door
   at: [16, 25]

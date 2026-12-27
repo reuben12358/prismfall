@@ -30,7 +30,7 @@ metadata:
   BattleBack: cave1
 biome: marsh
 rubric: true
-tileset: 58
+tileset: 60
 events:
 - type: warp
   name: North to Wormwood Lea 1

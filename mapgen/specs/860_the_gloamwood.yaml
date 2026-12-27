@@ -14,7 +14,7 @@ metadata:
   BattleBack: forest
 biome: city
 rubric: true
-tileset: 55
+tileset: 53
 events:
 - type: sign
   name: Gloamwood North Sign

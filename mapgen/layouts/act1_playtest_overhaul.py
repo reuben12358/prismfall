@@ -73,7 +73,11 @@ def load_raw(mid):
     return np.load(os.path.join(RAW_DIR, f"{mid}.npy"))
 
 
+REDRAWN = {int(l.split()[0]) for l in open(os.path.join(MAPGEN, "natural", "done.txt"), encoding="utf-8") if l[:1].isdigit()}
+
+
 def save_raw(mid, arr):
+    if mid in REDRAWN: return                      # its ground was drawn again on 2026-12-27 (mapgen/natural): these patches were for the old one
     np.save(os.path.join(RAW_DIR, f"{mid}.npy"), arr)
 
 

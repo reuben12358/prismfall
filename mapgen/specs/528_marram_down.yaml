@@ -242,7 +242,7 @@ events:
   at: [36, 15]
   item: ESCAPEROPE
 - type: item
-  at: [70, 4]
+  at: [62, 10]
   item: STARDUST
   hidden: true
   name: HiddenItem (dune crest)
