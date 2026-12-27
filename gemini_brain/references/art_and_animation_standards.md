@@ -27,7 +27,7 @@ Every pixel-art PNG delivered to `graphics/` MUST pass:
 | **Overworld Walk Sheet** | `128×192` (`4×4` of `32×48`) | `16×24` / frame | Rows: Down, Left, Right, Up. Cols: Stand, StepL, Stand, StepR. Foot baseline `y=45` (px). **`Left == mirror(Right)` (`0.0%` pixel diff!)**. | `Graphics/Characters/<NAME>.png` |
 | **Player Movement Sheets** | `128×192` (walk/run/bike/surf); `384×320` (fish/surffish) | `16×24` | Run sheets MUST have **forward head-tilt parity** (`v4.0`). Anchor feet identically across walk/run/bike/surf/fish so zero jump on transition. | `Graphics/Characters/PLAYER_<X>_*.png` |
 | **4-Pose Acting Sheets** | `128×48` (or `4×4` `128×192`) | `16×24` / cell | Same `32×48` cell & `y=45` baseline as canonical OW; `0` foreign palette colours. Engine auto-detects `4×4` if `h >= 4 * cell_w`. | `Graphics/Characters/pose_<NAME>.png` |
-| **Dialogue Portraits** | `96×96` | `48×48` | See **`prismfall-portrait-standard`**: Main cast (`CAST`) gets expr pack; **Non-main cast gets ONE file `ID.png`**. Desolation extreme close-up 3/4 (`>= 79%` opaque). | `Graphics/Portraits/<ID>[_<expr>].png` |
+| **Dialogue Portraits** | `96×96` | `48×48` | See **`prismfall-portrait-standard` (v2)**: 100% original Prismfall characters born from canon (**ZERO Desolation `SHIV/NOVA/GARRET` reskins or `ImagePaths` templates**, strictly 1-by-1 solo craft, `72%–86%` fill, `24–32` hand-curated colors). Main cast (`CAST`) gets base approved first, then exprs 1-by-1; **Non-main cast gets ONE file `ID.png`**. | `Graphics/Portraits/<ID>[_<expr>].png` |
 | **VS Cut-in Bust** | `256×160` (or `256×136`) | `128×80` | Chest-up with prop/hand; bottom 136px shown (top 24px may crop). **Foes face LEFT** (top-right); **Players face RIGHT** (bottom-left). | `Graphics/EBDX/VS/<ID>.png` |
 | **Battlebacks (HD)** | `864×693` (or EBDX HD pair) | Painted/HD | Natural fields = **100% padless** (`PASS_PADLESS`, zero painted rings). Arenas = Frozen-Lake-aligned floorplates. | `Graphics/EBDX/Battlebacks/...` |
 | **Story CGs** | `512×384` | Full-screen | Locked-palette `_a` (opening) → `_b` (beat swap) with minimal background drift (`MAE < 1.5`). Keep key focal anatomy above `y=288` (above dialogue box!). | `Graphics/Pictures/cg_*.png` |
@@ -74,10 +74,11 @@ Learned from forensic pixel analysis of official B2W2 APNGs (Lance, Steven, Cher
 
 ---
 
-## 7. Portrait Generation Quick Gotchas (Full Spec in `prismfall-portrait-standard`)
-- Downsample with **per-cell median RGB (inner 40%)** → **k-means (`k≈30`) on the 48×48 image** (median-cut at full res destroys small gold/metallic details like brooches!).
-- Never run a blanket "remove isolated light pixels" filter — it erases eye whites/catchlights!
-- Avoid heavy wrinkle lines at 48×48 (turns into muddy noise, learned on Bryn v1); use smooth cel shading + clean anime eyes.
+## 7. Original Prismfall Portrait Standard v2 (Reuben Lock, 2026-12-27 — Full Spec in `prismfall-portrait-standard`)
+- **ZERO Desolation Reskins (`PERMANENT BAN`):** NEVER pass `SHIV / NOVA / GARRET` (`desolation_refs.png`) in `ImagePaths` when generating or designing any Prismfall portrait! Forensic audit (2026-12-27) proved 15/29 legacy portraits cloned Desolation's jaw, ear, almond eye slits, L-hook nose, lip dot, and `y=0` scalping, while 13/29 Pack-4 leaders were stiff tiny 3/4-right mugshots; only `JUNO` (`1/29`) was genuinely original.
+- **Canon-First 1-by-1 Craft:** Build **1 character at a time** from `story/00_WORLD_AND_STORY_BIBLE.md`, `CANON.md`, and their actual dialogue scenes (with read-only hair/outfit color continuity from their OW/Battle Front). Vary camera angle (~30% direct near-frontal eye contact like `JUNO`, ~35% left, ~35% right), facial anatomy, age, expression, and lore lighting.
+- **Native `48×48` Hand-Sculpt (`exact2x` `96×96`):** Unified `72%–86%` opaque fill anchored to `y=47` native, `24–32` hand-curated colors (zero auto-quantized k-means skin mud!), hue-matched dark colored outlines (`0% #000000`, NO universal plum-maroon), hand-sculpted eyes with clean irises/catchlights (never run blanket isolated-light-pixel removers!).
+- **Negative Anti-Clone QA:** Every portrait QA sheet places `SHIV / NOVA / GARRET` in Row 1 strictly as a **NEGATIVE anti-clone check**, plus `JUNO` (soul benchmark), Before vs New, `1×` mock dialogue box fit, and `6×` pixel zoom.
 
 ---
 
@@ -197,7 +198,10 @@ Passing technical metrics (`exact2x=True`, `semi=0`, `0.00%` L/R mirror diff) is
 
 ---
 
-## 11. Sister-Game & JUNO Overworld Standard + Universal HGSS Followers (`LOCKED`, Updated 2026-12-22)
+## 11. Sister-Game & JUNO Overworld Standard + Universal HGSS Followers (`LOCKED`, Updated 2026-12-27)
+- **STRICT JURISDICTION & 1-BY-1 SOLO CRAFT LAW (`LOCKED`, Reuben 2026-12-27):**
+  - The Overworld & Portrait art lane owns **ONLY** `graphics/Characters/` and `graphics/Portraits/` — **NEVER edit `graphics/Trainers/` (2D Battle Fronts)** and **NEVER display 2D Battle Fronts** in OW/Portrait review studios.
+  - **ZERO Factories / ZERO Batch Fixing:** Permanently ban multi-character pack scripts (`build_pack_*.py`, `craft_tweak*.py`), shared multi-character walk/outline/pose helpers, and batch artist subagents. Treat every single character independently as its own child — 1 character at a time.
 - **GENUINE `JUNO` / DESOLATION / HGSS PIXEL-ART CRAFT (`LOCKED` — ZERO ASCII DOLL FACTORIES):**
   - **PERMANENT BAN on Shared Parametric ASCII Chassis Factories** (`pf_ow_engine_v2.py`, `pf_cls_lib.py`, shared `ch_jacket` / egg-head templates, and `seal_strict()` black cages). Every character overworld MUST be crafted from its canonical Battle Front / Portrait silhouette using an **image-first visual craft workflow** (`generate_image` anchored on `JUNO / GARRET / NOVA / SHIV` style plate + canonical character art → clean `1×` native grid extraction & pixel-surgical polish) so hair volume, hats, cloaks, dresses, armor, builds, and expressions match real hand-painted Desolation/HGSS pixel art.
   - **Authentic `JUNO` / Desolation Anatomy & Proportions:** `128×192` (`32×48` cells, `16×24` native `exact2x=True`; or wider RPG Maker XP `exact2x` cells like `40×48`/`48×48` for genuinely massive non-human builds like `GILDER_AUTOMATON` when `16px` clips their silhouette), `14–16px` dynamic width utilizing full canvas (hair/hats/capes break the silhouette!), compact expressive **`1×2` dark/tinted HGSS/Desolation eyes** (NEVER uniform `2×2` Funko-Pop bug-eyes!), clean **`15–26` directional-lit color clusters** (top-left lighting, selective colored dark outlines, `0%` pure `#000000`), `foot_y == 45`, `semi == 0`, `orphans == 0`, natural stride + cloth/hair sway.
