@@ -1,5 +1,10 @@
 # Act I difficulty, measured (Claude, 2026-12-16)
 
+> **2026-12-27: these win rates are out of date.** The "prepared" team was built from the old story's list of Pokemon, so it had some the
+> player can't have yet (a Gyarados for Gym 1). Measured again with what a save can really hold: `design/HARD_ROLES.md`. A prepared team
+> beats Dorian 84%, Tamsin 76%, Marisol 37% and Rook 22% of the time on Standard. The 0 to 3% below is a team that never leaves the
+> grass and the caves; the walls it calls walls are walls for that player. Nothing in Act I was eased (Gemini's floor is 10%, `PF-58`).
+
 > 2026-12-18: measured before two engine fixes (the AI against Wonder Guard; the player-side AI's switching) and not
 > redone since. Two fresh fought runs of Act I on the current build ended with Dorian, Tamsin, Marisol and Rook all
 > walls and the party at the cap (40–41). Acts II–III: `design/ACTS23_DIFFICULTY.md`.

@@ -1,5 +1,8 @@
 # Prismfall — Battle Balance & Trainer Data
 
+> **2026-12-27: these win rates are out of date.** The "prepared" team was built from the old story's list of Pokemon, so it had some the
+> player can't have yet (a Gyarados for Gym 1). Measured again with what a save can really hold: `design/HARD_ROLES.md`.
+
 > **STALE NUMBERS (2026-12-26).** Written for the cast before the December reboot (Kestrel, Valen); the rules of thumb still hold, the tables do not. `pbs/trainers.txt` and `tools/harness/run_winrates.rb` are the truth. See `CANON.md` at the repository root.
 
 

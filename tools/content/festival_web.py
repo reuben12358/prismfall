@@ -61,7 +61,8 @@ def block(tt, nm, ver, lose, extra, off):
         out.append('Items = FULLRESTORE')
         for m in mons:
             nature = next(l.split('= ')[1] for l in m if l.startswith('    Nature'))
-            m += ['    IV = 31'] + (['    EV = ' + SPREAD[nature]] if off == 100 else [])
+            if not any(l.startswith('    IV') for l in m):         # Hard's sheets have theirs placed since 2026-12-27
+                m += ['    IV = 31'] + (['    EV = ' + SPREAD[nature]] if off == 100 else [])
     assert len(mons) == 6, (tt, nm, off, len(mons))
     return '\n'.join(out + [l for m in mons for l in m] + ['#-------------------------------'])
 

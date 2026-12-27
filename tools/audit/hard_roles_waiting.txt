@@ -1,0 +1,2 @@
+# Hard sheets that still do nothing their Standard twin doesn't (tools/audit/hard_roles.py --write). It may only get shorter.
+

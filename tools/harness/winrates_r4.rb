@@ -28,10 +28,29 @@
 #   everything a save can reach. TMs are reusable (Core 067): once found, every member that can learn one may. Several assumed above come later or not at all (no Sitrus Berry anywhere, Leftovers
 #   on the road only in Crownhaven, a Life Orb in Chapter 17); others sooner. PRISM_KIT=assumed: the lists above.
 #===============================================================================
+# 2026-12-27: and so are the Pokemon. Until today the catch list was the old story's (winrate_pools.json, 2026-11-25) with the gifts
+#   and eggs below: a "prepared" team met Dorian with a Gyarados, which this game first gives after Badge 12. It is now
+#   design/pokemon_by_badge.csv, the list the walkthrough and run_walls use, kept current by tools/availability/by_badge.py --check: what a save can hold with
+#   b badges, wild, given or evolved, legendaries and the post-game left out. PRISM_CATCH=old: the lists below, to compare.
+#===============================================================================
 load File.join(HARNESS_DIR, "kit.rb")
+require "csv"
 
 module WR4
   POOL = JSON.parse(File.read(File.join(HARNESS_DIR, "winrate_pools.json")))["species"]
+
+  OLD_CATCH = ENV["PRISM_CATCH"] == "old"
+  # id => [badges it can first be held with, how, how common (percent; a gift or a one-off counts about like a common catch)]
+  BY_BADGE = CSV.read(File.expand_path("../../design/pokemon_by_badge.csv", __dir__), headers: true).each_with_object({}) do |row, h|
+    next if row["legendary"].to_s == "yes" || row["stage"].to_i >= 19
+    h[row["id"].to_sym] = [row["badges"].to_i, row["how"], (row["where"].to_s[/(\d+)%/, 1] || 10).to_f]
+  end
+
+  # Can this one be held with b badges?
+  def self.held?(id, b)
+    row = BY_BADGE[id]
+    return !row.nil? && row[0] <= b
+  end
 
   def self.wild(b)
     out = {}
@@ -137,10 +156,11 @@ module WR4
       opts = cur.get_evolutions.select do |tgt, meth, par|
         ev = GameData::Evolution.try_get(meth)
         next false if !ev
+        next false if !OLD_CATCH && !held?(GameData::Species.get_species_form(tgt, form).id, b)      # the stone, the trade, the place: when the game has them
         if ev.parameter == Integer
           par.to_i <= level
         else
-          b >= 3 && !meth.to_s.start_with?("Location")
+          !OLD_CATCH || (b >= 3 && !meth.to_s.start_with?("Location"))
         end
       end
       break if opts.empty?
@@ -153,6 +173,11 @@ module WR4
 
   # Can its line be reached by the level? (a Lv 1 egg or a Deino joins far under the cap: the player raises it)
   def self.catch_list(b, prepared)
+    if !OLD_CATCH
+      l = {}
+      BY_BADGE.each { |id, (at, how, w)| l[id] = w if at <= b && how != "evolution" && how != "starter" && sp_data(id) }
+      return l
+    end
     l = wild(b)
     EVENTS.each { |sp, (mb, w)| l[sp] = [l[sp] || 0, w].max if b >= mb }
     EGGS.each { |eb, list| list.each { |sp| l[sp] = [l[sp] || 0, EGG_WEIGHT / 2.0].max } if b >= eb }
@@ -334,7 +359,7 @@ module WR4
         cands.each do |sp, _w|
           sd = evolve(sp, cap, b, Random.new(sp.to_s.sum))
           next if !sd || seen[sd.species]
-          next if egg_skip.any? { |eb| EGGS[eb].include?(sp) }
+          next if OLD_CATCH && egg_skip.any? { |eb| EGGS[eb].include?(sp) }
           sc = answer_score(sd, foe, field_mods(f[:field]))
           sc *= 1.25 if mega_for(sd.species, b)
           seen[sd.species] = [sd, sc]
@@ -355,7 +380,7 @@ module WR4
     else
       bag_w = cands.map do |sp, w|
         sd = evolve(sp, cap, b, rng)
-        next nil if !sd || egg_skip.any? { |eb| EGGS[eb].include?(sp) }
+        next nil if !sd || (OLD_CATCH && egg_skip.any? { |eb| EGGS[eb].include?(sp) })
         next nil if bst(sd) < TYP_MIN_BST
         [sd, w * (bst(sd) / 450.0)**TYP_BST_EXP]
       end.compact
@@ -684,7 +709,7 @@ module WR4
     h["L3F"] = loyal(:LOYAL_THREE_FEZANDIPITI, true, "Ch10 Loyal Three 3/3 Fezandipiti, with the Ogre (Bleed)")
     h["L3OA"] = loyal(:LOYAL_THREE_OKIDOGI, false, "Ch10 Loyal Three 1/3 Okidogi, alone (:hesitate)")
     h["L3FA"] = loyal(:LOYAL_THREE_FEZANDIPITI, false, "Ch10 Loyal Three 3/3 Fezandipiti, alone (:hesitate)")
-    (4..18).each { |n| h["G#{n}"] = gym(n, n - 1) }
+    (1..18).each { |n| h["G#{n}"] = gym(n, n - 1) }           # 1 to 3 since 2026-12-27 (PF-58): the same prepared team as everywhere else
     h["K3"] = rival(:RIVAL_KESTREL, "Kestrel", 3, 5, 35, :DESERT, "K3 Kestrel (Ossuary exit, Desert)")
     h["J2"] = rival(:RIVAL_JUNO, "Juno", 2, 5, 35, :CORROSIVE_MIRE, "J2 Juno (Mirefen stilt-walk, Corrosive Mire)")
     h["K4"] = rival(:RIVAL_KESTREL, "Kestrel", 4, 7, 43, :COLOSSEUM, "K4 Kestrel (Ironreach Open final, Colosseum)")

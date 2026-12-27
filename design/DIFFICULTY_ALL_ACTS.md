@@ -1,5 +1,8 @@
 # Difficulty, all five acts (2026-12-21; first written 2026-12-16)
 
+> **2026-12-27: these win rates are out of date.** The "prepared" team was built from the old story's list of Pokemon, so it had some the
+> player can't have yet (a Gyarados for Gym 1). Measured again with what a save can really hold: `design/HARD_ROLES.md`.
+
 > **PARTLY STALE (2026-12-26).** Rows that name the cast before the December reboot, and every row measured before the boss AI's second-best pick moved to Standard (2026-12-21), need measuring again. See `CANON.md` at the repository root.
 
 

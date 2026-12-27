@@ -590,6 +590,14 @@ def validate_mon(t, mon, ref, rep, allow, megaring_items):
                 rep.err(where, "%s is a Mega Stone for %s, not %s" % (it, msp, mon.species))
             elif not megaring_items:
                 rep.warn(where, "holds %s but trainer Items has no MegaRing-flagged item -> cannot Mega Evolve" % it)
+        # an item that shuts out a move its holder knows (Hollis's Magnezone had an Assault Vest and Protect until 2026-12-27)
+        if "Moves" in mon.props:
+            status = [m for m in csv(mon.props["Moves"][0]) if ref.move_info.get(m, {}).get("cat") == "Status"]
+            if it == "ASSAULTVEST" and status:
+                rep.err(where, "an Assault Vest and %s: it can never be used" % ",".join(status))
+            stuck = [m for m in status if m not in ("TRANSFORM", "TRICK", "SWITCHEROO")]
+            if it.startswith("CHOICE") and stuck:
+                rep.err(where, "%s and %s: it would be locked into it" % (it, ",".join(stuck)))
     # nature
     if "Nature" in mon.props and mon.props["Nature"][0] not in NATURES:
         rep.err(where, "unknown nature %s" % mon.props["Nature"][0])

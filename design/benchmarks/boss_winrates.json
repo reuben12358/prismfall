@@ -1,0 +1,633 @@
+{
+ "date": "2026-12-27",
+ "what": "wins of a prepared team (tools/harness/run_winrates.rb, PRISM_PREPARED=1, 30 seeds a starter); teams from design/pokemon_by_badge.csv, items and TMs from design/benchmarks/road_kit.json",
+ "fights": {
+  "G1": {
+   "label": "Gym 1 Dorian (GRAND_STAGE)",
+   "STANDARD": [
+    76,
+    90
+   ],
+   "HARD": [
+    31,
+    90
+   ]
+  },
+  "G2": {
+   "label": "Gym 2 Tamsin (SILKWOOD, double)",
+   "STANDARD": [
+    68,
+    90
+   ],
+   "HARD": [
+    3,
+    90
+   ]
+  },
+  "G3": {
+   "label": "Gym 3 Marisol (WATER_SURFACE)",
+   "STANDARD": [
+    33,
+    90
+   ],
+   "HARD": [
+    9,
+    90
+   ]
+  },
+  "G4": {
+   "label": "Gym 4 Rook (NEON_GRID)",
+   "STANDARD": [
+    20,
+    90
+   ],
+   "HARD": [
+    0,
+    90
+   ]
+  },
+  "G5": {
+   "label": "Gym 5 Sahar (DESERT)",
+   "STANDARD": [
+    15,
+    90
+   ],
+   "HARD": [
+    1,
+    90
+   ]
+  },
+  "G6": {
+   "label": "Gym 6 Corvin (CORROSIVE_MIRE, double)",
+   "STANDARD": [
+    31,
+    90
+   ],
+   "HARD": [
+    16,
+    90
+   ]
+  },
+  "G7": {
+   "label": "Gym 7 Brann (VOLCANIC)",
+   "STANDARD": [
+    30,
+    90
+   ],
+   "HARD": [
+    1,
+    90
+   ]
+  },
+  "G8": {
+   "label": "Gym 8 Kaito (COLOSSEUM)",
+   "STANDARD": [
+    5,
+    90
+   ],
+   "HARD": [
+    0,
+    90
+   ]
+  },
+  "G9": {
+   "label": "Gym 9 Juno (FLOWER_GARDEN)",
+   "STANDARD": [
+    49,
+    90
+   ],
+   "HARD": [
+    43,
+    90
+   ]
+  },
+  "G10": {
+   "label": "Gym 10 Anja (FROZEN_LAKE)",
+   "STANDARD": [
+    12,
+    90
+   ],
+   "HARD": [
+    7,
+    90
+   ]
+  },
+  "G11": {
+   "label": "Gym 11 Odessa (STORMFRONT, double)",
+   "STANDARD": [
+    9,
+    90
+   ],
+   "HARD": [
+    2,
+    90
+   ]
+  },
+  "G12": {
+   "label": "Gym 12 Ilsa (MINDSCAPE)",
+   "STANDARD": [
+    11,
+    90
+   ],
+   "HARD": [
+    6,
+    90
+   ]
+  },
+  "G13": {
+   "label": "Gym 13 Bastian (CRYSTAL_CAVERN)",
+   "STANDARD": [
+    41,
+    90
+   ],
+   "HARD": [
+    21,
+    90
+   ]
+  },
+  "G14": {
+   "label": "Gym 14 Ysolde (HOLLOW_CATHEDRAL)",
+   "STANDARD": [
+    21,
+    90
+   ],
+   "HARD": [
+    4,
+    90
+   ]
+  },
+  "G15": {
+   "label": "Gym 15 Magnus (FACTORY)",
+   "STANDARD": [
+    0,
+    90
+   ],
+   "HARD": [
+    1,
+    90
+   ]
+  },
+  "G16": {
+   "label": "Gym 16 Nyx (NEW_MOON, double)",
+   "STANDARD": [
+    43,
+    90
+   ],
+   "HARD": [
+    8,
+    90
+   ]
+  },
+  "G17": {
+   "label": "Gym 17 Celestine (FAIRY_TALE, double)",
+   "STANDARD": [
+    52,
+    90
+   ],
+   "HARD": [
+    21,
+    90
+   ]
+  },
+  "G18": {
+   "label": "Gym 18 Sigrun (DRAGONS_DEN)",
+   "STANDARD": [
+    3,
+    90
+   ],
+   "HARD": [
+    0,
+    90
+   ]
+  },
+  "R5ROM": {
+   "label": "Ch5 Roman's wall, Sunbleach Flats (Desert; the story goes on if you lose)",
+   "STANDARD": [
+    26,
+    90
+   ],
+   "HARD": [
+    16,
+    90
+   ]
+  },
+  "R6JUN": {
+   "label": "Ch6 Juno on Wormwood Lea (Swamp; the story goes on if you lose)",
+   "STANDARD": [
+    90,
+    90
+   ],
+   "HARD": [
+    90,
+    90
+   ]
+  },
+  "R6VEX": {
+   "label": "Ch6 Vex at the Mirefen Infirmary (Corrosive Mire)",
+   "STANDARD": [
+    79,
+    90
+   ],
+   "HARD": [
+    19,
+    90
+   ]
+  },
+  "R7DAR": {
+   "label": "Ch7 Daro at the Forge gate (Volcanic)",
+   "STANDARD": [
+    75,
+    90
+   ],
+   "HARD": [
+    22,
+    90
+   ]
+  },
+  "R9HOL": {
+   "label": "Ch9 the siege: Hollis at the Vault (Meadow)",
+   "STANDARD": [
+    57,
+    90
+   ],
+   "HARD": [
+    36,
+    90
+   ]
+  },
+  "R9ROM": {
+   "label": "Ch9 the siege: Roman at the gates (City)",
+   "STANDARD": [
+    72,
+    90
+   ],
+   "HARD": [
+    49,
+    90
+   ]
+  },
+  "R10TES": {
+   "label": "Ch10 Tessa's split, the Whalebone Road (Snowy Mountain; the story goes on if you lose)",
+   "STANDARD": [
+    86,
+    90
+   ],
+   "HARD": [
+    75,
+    90
+   ]
+  },
+  "R11SOL": {
+   "label": "Ch11 Dr. Solis on the Windcutter (Mountain)",
+   "STANDARD": [
+    11,
+    90
+   ],
+   "HARD": [
+    4,
+    90
+   ]
+  },
+  "R13ILA": {
+   "label": "Ch13 Ilana at the Forge (Volcanic)",
+   "STANDARD": [
+    2,
+    90
+   ],
+   "HARD": [
+    0,
+    90
+   ]
+  },
+  "R14JUN": {
+   "label": "Ch14 Juno in the Hollow Cathedral",
+   "STANDARD": [
+    4,
+    90
+   ],
+   "HARD": [
+    1,
+    90
+   ]
+  },
+  "E18_TIDE": {
+   "label": "Ch20 the Eighteen: Arceus of the Tide (no field)",
+   "STANDARD": [
+    32,
+    90
+   ],
+   "HARD": [
+    4,
+    90
+   ]
+  },
+  "E18_ECLIPSE": {
+   "label": "Ch20 the Eighteen: Arceus of the Eclipse (no field)",
+   "STANDARD": [
+    8,
+    90
+   ],
+   "HARD": [
+    0,
+    90
+   ]
+  },
+  "E18_DAWN": {
+   "label": "Ch20 the Eighteen: Arceus of the Dawn (no field)",
+   "STANDARD": [
+    1,
+    90
+   ],
+   "HARD": [
+    0,
+    90
+   ]
+  },
+  "R15ROM": {
+   "label": "Ch15 Roman at the Cogworks (Factory; the story goes on if you lose)",
+   "STANDARD": [
+    13,
+    90
+   ],
+   "HARD": [
+    6,
+    90
+   ]
+  },
+  "R15HOLROM": {
+   "label": "Ch15 Hollis and Roman (Factory, double)",
+   "STANDARD": [
+    30,
+    90
+   ],
+   "HARD": [
+    19,
+    90
+   ]
+  },
+  "R15HOLMAG": {
+   "label": "Ch15 Hollis and Magnus (Factory, double)",
+   "STANDARD": [
+    78,
+    90
+   ],
+   "HARD": [
+    70,
+    90
+   ]
+  },
+  "R16ROMTES": {
+   "label": "Ch16 Roman and Tessa (New Moon, double)",
+   "STANDARD": [
+    11,
+    90
+   ],
+   "HARD": [
+    5,
+    90
+   ]
+  },
+  "R16REIMIL": {
+   "label": "Ch16 Reid and Mila (New Moon, double)",
+   "STANDARD": [
+    27,
+    90
+   ],
+   "HARD": [
+    22,
+    90
+   ]
+  },
+  "R16VEX": {
+   "label": "Ch16 Vex in the Drowned Cathedral (New Moon)",
+   "STANDARD": [
+    8,
+    90
+   ],
+   "HARD": [
+    5,
+    90
+   ]
+  },
+  "R17ILA_R": {
+   "label": "Ch17 Ilana on the Cloister steps, Ruin Route (Fairy Tale)",
+   "STANDARD": [
+    9,
+    90
+   ],
+   "HARD": [
+    8,
+    90
+   ]
+  },
+  "R18KAEL": {
+   "label": "Ch18 Ember-Marshal Kael (Glass Dunes)",
+   "STANDARD": [
+    60,
+    90
+   ],
+   "HARD": [
+    50,
+    90
+   ]
+  },
+  "R18YRSA": {
+   "label": "Ch18 Flood-Marshal Yrsa (Glass Dunes)",
+   "STANDARD": [
+    43,
+    90
+   ],
+   "HARD": [
+    39,
+    90
+   ]
+  },
+  "R19JUN_R": {
+   "label": "Ch19 Juno at the Eighteen Gates, Ruin Route (Mountain)",
+   "STANDARD": [
+    9,
+    90
+   ],
+   "HARD": [
+    11,
+    90
+   ]
+  },
+  "R19HAR_R": {
+   "label": "Ch19 Harlan and Zygarde Complete, Ruin Route (Prism Arena)",
+   "STANDARD": [
+    1,
+    90
+   ],
+   "HARD": [
+    1,
+    90
+   ]
+  },
+  "R19HOLAST_R": {
+   "label": "Ch19 Hollis and Astrid at the Eighteen Gates, Ruin Route (Mountain, double)",
+   "STANDARD": [
+    2,
+    90
+   ],
+   "HARD": [
+    0,
+    90
+   ]
+  },
+  "R20TAG": {
+   "label": "Ch20 the tag battle: Reid beside you vs Dr. Solis and Ilana (Prism Arena)",
+   "STANDARD": [
+    2,
+    90
+   ],
+   "HARD": [
+    1,
+    90
+   ]
+  },
+  "R20ORIN": {
+   "label": "Ch20 Director Orin (Prism Arena)",
+   "STANDARD": [
+    3,
+    90
+   ],
+   "HARD": [
+    0,
+    90
+   ]
+  },
+  "R20ORIN_R": {
+   "label": "Ch20 Director Orin, Ruin Route (Prism Arena)",
+   "STANDARD": [
+    1,
+    90
+   ],
+   "HARD": [
+    2,
+    90
+   ]
+  },
+  "R20TESMIL": {
+   "label": "Ch20 Ruin Route: Tessa and Mila (Prism Arena, double)",
+   "STANDARD": [
+    38,
+    90
+   ],
+   "HARD": [
+    21,
+    90
+   ]
+  },
+  "R20REIROM": {
+   "label": "Ch20 Ruin Route: Reid and Roman (Prism Arena, double)",
+   "STANDARD": [
+    4,
+    90
+   ],
+   "HARD": [
+    0,
+    90
+   ]
+  },
+  "RG1BAS_R": {
+   "label": "Ruin last stand: Bastian (Dark Crystal)",
+   "STANDARD": [
+    34,
+    90
+   ],
+   "HARD": [
+    12,
+    90
+   ]
+  },
+  "RG2YSO_R": {
+   "label": "Ruin last stand: Ysolde (Hollow Cathedral; upright here, inverted in the game)",
+   "STANDARD": [
+    1,
+    90
+   ],
+   "HARD": [
+    3,
+    90
+   ]
+  },
+  "RG4TAM_R": {
+   "label": "Ruin last stand: Tamsin (Silkwood)",
+   "STANDARD": [
+    85,
+    90
+   ],
+   "HARD": [
+    78,
+    90
+   ]
+  },
+  "RG4JUN_R": {
+   "label": "Ruin last stand: Juno and Ogerpon (Flower Garden)",
+   "STANDARD": [
+    70,
+    90
+   ],
+   "HARD": [
+    63,
+    90
+   ]
+  },
+  "RG6DOR_R": {
+   "label": "Ruin last stand: Dorian (Grand Stage)",
+   "STANDARD": [
+    34,
+    90
+   ],
+   "HARD": [
+    23,
+    90
+   ]
+  },
+  "RG6KAI_R": {
+   "label": "Ruin last stand: Kaito, Mega Lucario (Colosseum)",
+   "STANDARD": [
+    38,
+    90
+   ],
+   "HARD": [
+    10,
+    90
+   ]
+  },
+  "R20SOL": {
+   "label": "Ch20 the Eighteenth Door: Dr. Solis on her own, you at full health (Prism Arena)",
+   "STANDARD": [
+    75,
+    90
+   ],
+   "HARD": [
+    68,
+    90
+   ]
+  },
+  "R20ILA": {
+   "label": "Ch20 the Eighteenth Door: Ilana on her own, you at full health (Prism Arena)",
+   "STANDARD": [
+    44,
+    90
+   ],
+   "HARD": [
+    21,
+    90
+   ]
+  },
+  "R20DOOR": {
+   "label": "Ch20 the Eighteenth Door: Dr. Solis, then Ilana, one team, no rest (Prism Arena)",
+   "STANDARD": [
+    3,
+    90
+   ],
+   "HARD": [
+    3,
+    90
+   ]
+  }
+ }
+}

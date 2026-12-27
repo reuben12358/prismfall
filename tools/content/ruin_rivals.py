@@ -5,7 +5,7 @@
 A prepared team beat them 70-97% of the time (Juno in the Hollow Cathedral 97%), on the route that should be the hardest
 in the game. They are fought on the Ruin route only, so the road to Orin doesn't change. Species, levels and words stay;
 what changes is the plan: held items, EVs, IVs of 31, and moves for the field each is fought on. Casual (v+200) is left
-as it was.
+as it was. Hard's own jobs: HARD, below.
 """
 import os, re, sys
 
@@ -51,7 +51,7 @@ TEAMS = {
     # Chapters 19-20, four and four ('X=Y': X at Y's level, beside it or in its place). The Gates: Shell Smash and Water Spout behind Isenmar's wall
     ('COMMANDER_HOLLIS', 'Hollis', 4): (FR, [
         ('ARCANINE', 'FLAREBLITZ,EXTREMESPEED,WILLOWISP,PROTECT', 'INTIMIDATE', 'SITRUSBERRY', 'ADAMANT', BULK_P),
-        ('MAGNEZONE=EMPOLEON', 'THUNDERBOLT,FLASHCANNON,VOLTSWITCH,PROTECT', 'STURDY', 'ASSAULTVEST', 'MODEST', BULK_S),
+        ('MAGNEZONE=EMPOLEON', 'THUNDERBOLT,FLASHCANNON,VOLTSWITCH,PROTECT', 'STURDY', 'CHOPLEBERRY', 'MODEST', BULK_S),
         ('EMPOLEON', 'HYDROPUMP,FLASHCANNON,ICEBEAM,GRASSKNOT', 'COMPETITIVE', 'LEFTOVERS', 'MODEST', BULK_S),
         ('METAGROSS', 'METEORMASH,KNOCKOFF,EARTHQUAKE,BULLETPUNCH', 'CLEARBODY', 'METAGROSSITE', 'ADAMANT', BULK_P)]),
     ('CAPTAIN_ASTRID', 'Astrid', 2): (None, [
@@ -82,6 +82,22 @@ TEAMS = {
         ('STOUTLAND', 'RETALIATE,CRUNCH,PLAYROUGH,WILDCHARGE', 'INTIMIDATE', 'CHOICEBAND', 'ADAMANT', FAST_P),
         ('HERACROSS', 'PINMISSILE,ROCKBLAST,CLOSECOMBAT,PROTECT', 'GUTS', 'HERACRONITE', 'ADAMANT', BULK_P)]),
 }
+# Hard is roles, not numbers (Gemini, REVIEW 71.5): what each of them does on Hard that they don't on Standard.
+# {fight: {species: ({move: the move in its place}, item or None)}}
+HARD = {
+    ('RIVAL_JUNO', 'Juno', 7): {'TSAREENA': ({'PLAYROUGH': 'RAPIDSPIN'}, None)},                  # her side of the nave stays clean, and she's faster for it
+    ('RIVAL_JUNO', 'Juno', 8): {'TSAREENA': ({'TRIPLEAXEL': 'RAPIDSPIN'}, None)},
+    ('RIVAL_ROMAN', 'Roman', 5): {'KINGAMBIT': ({'SWORDSDANCE': 'TAUNT'}, None)},                 # goaded into Sucker Punch
+    ('RIVAL_ROMAN', 'Roman', 6): {'WEAVILE': ({'LOWKICK': 'TAUNT'}, None)},
+    ('RIVAL_TESSA', 'Tessa', 3): {'CORVIKNIGHT': ({'IRONHEAD': 'TAUNT'}, None)},                  # Tailwind and Taunt: nobody else sets anything up
+    ('RIVAL_TESSA', 'Tessa', 4): {'CORVIKNIGHT': ({'IRONHEAD': 'TAUNT'}, None)},
+    ('RIVAL_MILA', 'Mila', 2): {'BEARTIC': ({'AQUAJET': 'TAUNT'}, None)},                         # first in the snow
+    ('RIVAL_MILA', 'Mila', 4): {'BEARTIC': ({'AQUAJET': 'TAUNT'}, None)},
+    ('RIVAL_REID', 'Reid', 4): {'LUXRAY': ({'PLAYROUGH': 'VOLTSWITCH'}, None)},                   # Intimidate, and out again
+    ('RIVAL_REID', 'Reid', 6): {'LUXRAY': ({'PLAYROUGH': 'VOLTSWITCH'}, None), 'FLOATZEL': ({'ICESPINNER': 'FLIPTURN'}, None)},
+    ('COMMANDER_HOLLIS', 'Hollis', 4): {'MAGNEZONE': ({'PROTECT': 'REFLECT'}, 'LIGHTCLAY')},      # he holds a line: a wall in front of whoever comes next
+    ('CAPTAIN_ASTRID', 'Astrid', 2): {'AVALUGG': ({'HEAVYSLAM': 'RAPIDSPIN'}, None)},
+}
 
 text = open(P, encoding='utf-8').read()
 new = text
@@ -105,6 +121,9 @@ for (tt, nm, v), (items, team) in TEAMS.items():
         if items or have: out.append('Items = ' + items if items else have.group(0))
         for sp, moves, ab, item, nat, ev in team:
             sp = sp.partition('=')[0]
+            swap, holds = HARD.get((tt, nm, v), {}).get(sp, ({}, None)) if ver == v + 100 else ({}, None)
+            assert set(swap) <= set(moves.split(',')), (tt, nm, v, sp, swap)
+            moves, item = ','.join(swap.get(m, m) for m in moves.split(',')), holds or item
             out.append('Pokemon = %s,%s' % (sp, level[sp][0]))
             if level[sp][1]: out.append(level[sp][1].group(0))
             out += ['    Moves = ' + moves, '    Ability = ' + ab, '    Item = ' + item, '    Nature = ' + nat,
