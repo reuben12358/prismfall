@@ -66,8 +66,8 @@ if [ -f "$ENGINE_BIN" ]; then
   chmod +x "$STAGE/mkxp-z.x86_64"
 fi
 
-echo "==> [3/6] Overlaying packaged Prismfall_DevKit (Plugins, PBS, Data, Graphics, Audio)..."
-for sub in Plugins PBS Data Graphics Audio; do
+echo "==> [3/6] Overlaying packaged Prismfall_DevKit (Plugins, PBS, Data, Graphics, Audio, Fonts)..."
+for sub in Plugins PBS Data Graphics Audio Fonts; do
   if [ -d "$ROOT/dist/Prismfall_DevKit/$sub" ]; then
     rsync -a "$ROOT/dist/Prismfall_DevKit/$sub/" "$STAGE/$sub/"
   fi

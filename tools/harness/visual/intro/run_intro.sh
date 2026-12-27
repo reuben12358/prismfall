@@ -19,6 +19,7 @@ G="$RUN/game"
 for d in "$KIT"/plugins/*/; do n="$(basename "$d")"; rm -rf "$G/Plugins/$n"; cp -r "$d" "$G/Plugins/$n"; done
 find "$G/Plugins" -name '__pycache__' -prune -exec rm -rf {} +
 [[ -d "$KIT/graphics" ]] && cp -r "$KIT/graphics/." "$G/Graphics/"
+cp "$KIT"/fonts/*.ttf "$G/Fonts/" 2>/dev/null || true
 [[ -d "$KIT/art/out/Graphics" ]] && cp -r "$KIT/art/out/Graphics/." "$G/Graphics/"
 [[ -n "$ART" ]] && cp -r "$ART/." "$G/Graphics/"
 # current maps and tilesets (the assembled copy may predate them): tileset registry, map data, MapInfos

@@ -2,8 +2,8 @@
 """One law for the length of a spoken line: 95 characters (PF-56; Gemini's ruling, REVIEW 71.5, 2026-12-27). It was 150 in one
 document, 105 in another and 95 in a third.
 
-95 was meant to be two rows. It isn't: measured in the engine (2026-12-27), the name is drawn on the first row with the words and a row
-holds about 40 characters, so two rows are about 72. The law stays at 95 until that's settled (REVIEW 76).
+95 is two rows since 2026-12-27: the name has a plate of its own and the words a narrow face (Cutscenes 013, PF-71). Before that the name was
+on the first row, a row held about 40 characters, and 95 was three.
 
     python3 -I tools/audit/line_length.py            how many built lines are over, chapter by chapter
     python3 -I tools/audit/line_length.py --check    exit 1 if a line over 95 is not on the old list: it is new, or was edited

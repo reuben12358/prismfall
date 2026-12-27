@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds dist/Prismfall_DevKit.zip — an overlay you copy into an Essentials v21.1 + EBDX project.
-# Layout mirrors a project root: Plugins/, PBS/, Data/, Graphics/ can be copied straight in. Nothing overwrites stock files
+# Layout mirrors a project root: Plugins/, PBS/, Data/, Graphics/, Fonts/ can be copied straight in. Nothing overwrites stock files
 # except the Gen 5 reskin of four stock interior tilesets (Poke Centre, Mart, Interior general, Gyms; see the Graphics step).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -67,6 +67,9 @@ fi
 if [[ -d "$ROOT/art/out/Graphics/Portraits" ]]; then
   mkdir -p "$OUT/Graphics/Portraits" && cp "$ROOT"/art/out/Graphics/Portraits/*.png "$OUT/Graphics/Portraits/"
 fi
+
+# Our speech font (tools/art/make_speech_font.py; Cutscenes 013). A new file name, like everything else here.
+mkdir -p "$OUT/Fonts" && cp "$ROOT"/fonts/*.ttf "$OUT/Fonts/"
 
 # Audio: bundle all staged Prismfall BGM / SE / BGS / ME tracks via audio/install_audio.py
 if [[ -f "$ROOT/audio/install_audio.py" ]]; then

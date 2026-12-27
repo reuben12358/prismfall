@@ -303,6 +303,7 @@ Claude
 
 # Built on
 Pokémon Essentials, by Maruno, Poccil, Flameguru and contributors
+The Power Green fonts, by Marin H. and Maruno
 Elite Battle: DX, by Luka S.J.
 The v21 port of Elite Battle: DX, by Manurocker95 and contributors
 mkxp-z, by the mkxp-z team
