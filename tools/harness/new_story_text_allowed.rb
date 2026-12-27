@@ -4,7 +4,7 @@
 ALLOWED_WORDS = /
   Glassfall\sScar | Glassfall\sSliver | Glassfall\sMemorial\sGarden | the\sGlassfall | AF\s290 |   # ten years ago, forty people, nobody knows why: kept as it stands
   the\sFixed | Fixed\ssleepers | Fallmorn | Lattice |                                              # the people in the glass; a month; Zenith's power lines
-  Forest\sCompact | Prince\sCaedmon | Tribunal\s(?:Ward|Clerk|dome|magistrate|session|Chamber|Press) | Tribunal\sPRESS |   # Elowen's politics; Lucent's law court
+  Forest\sCompact | Prince\sCaedmon | Tribunal\s(?:Ward|Clerk|dome|spire-bell|magistrate|session|Chamber|Press) | Tribunal\sPRESS |   # Elowen's politics; Lucent's law court
   Archseer\s(?:Imre\s)?Dask | Dask's\s(?:Reflection|rule) |                                        # he rules Antumbra, and he isn't in
   Uncle\sRowan | Wenlow | (?:Warden\s)?Morwen(?:\sVane)?(?:'s)? | Mourner-Acolyte |                # Juno's uncle, Corvin's apprentice, Ysolde's teacher, a cathedral
   Hesper\sVane | (?:King\s)?Aurelius(?:'s)? | Lucent(?:'s)?\sTribunal | Tribunal(?:\s(?:Bailiff|Archivist|Lamplighter|floor|vault)|'s\spurse) | Dask\sand\sIlsa |   # who keeps the light; the king who wouldn't give it back; the law court again; he rules Antumbra

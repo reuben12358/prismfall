@@ -1842,7 +1842,7 @@ events:
               wait: true
           - {wait: 6}
           - '\pf[ASTRID,happy]Captain Astrid: Look at the glass beneath your boots, Hrothgar! That''s what our stubborn pride bought us!'
-          - '\pf[ASTRID,serious]Captain Astrid: You and I aren''t bleeding our people in the sleet just to keep Orin''s Crucible fed!'
+          - '\pf[ASTRID,angry]Captain Astrid: I''m not bleeding Isenmar kids in this fucking sleet just to feed Orin''s Crucible!'
           - move:
               who: RB Brann (Dunes)
               route: [turn_right]
@@ -2138,6 +2138,104 @@ events:
           - {script: pbScrollMapToPlayer(0)}
           - var: [RB_CH18_STEP, 4]
           - var: [STORY_CHAPTER, 19]
+          - {script: '$game_player.moveto(22, 20)'}
+          - move:
+              who: player
+              route: [turn_up]
+              wait: true
+          - move:
+              who: RB Mila (Camp)
+              route:
+              - {opacity: 255}
+              wait: false
+          - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+            then:
+            - move:
+                who: RB Roman (Camp)
+                route:
+                - {opacity: 255}
+                wait: false
+            else:
+            - move:
+                who: RB Reid (Camp)
+                route:
+                - {opacity: 255}
+                wait: false
+          - if: Prismfall::Tallies.tessa_splits?
+            then: []
+            else:
+            - move:
+                who: RB Tessa (Camp)
+                route:
+                - {opacity: 255}
+                wait: false
+          - {se: Anim/Fire1}
+          - tone: [-46, -52, -8, 30, 26]
+          - {wait: 40}
+          - '\pf[MILA,neutral]Mila: Official verdict: Ashkaar sand gets inside sealed canteens. How?'
+          - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+            then:
+            - if: Prismfall::Tallies.tessa_splits?
+              then: ['\pf[MILA,smug]Mila: Spite. Same thing keeping Roman awake over those match brackets.']
+              else: ['\pf[TESSA,deadpan]Tessa: Spite. Same thing keeping Roman awake over those match brackets.']
+            - '\pf[ROMAN,deadpan]Roman: Someone has to read Harlan''s tapes while you lot roast salted tubers.'
+            - if: Prismfall::Tallies.tessa_splits?
+              then: ['\pf[MILA,happy]Mila: Sit down, Roman. Eat one before tomorrow ruins everyone''s appetite.']
+              else: ['\pf[TESSA,neutral]Tessa: Sit down, Roman. Eat one before tomorrow ruins everyone''s appetite.']
+            - move:
+                who: RB Roman (Camp)
+                route:
+                - jump: [0, 0]
+                wait: true
+            - {wait: 16}
+            - '\pf[ROMAN,neutral]Roman: ...Pass the salt. Don''t look at me like that, \PN.'
+            - {wait: 24}
+            - '\pf[MILA,sad]Mila: There''s one over. I keep doing one for Reid.'
+            else:
+            - '\pf[REID,happy]Reid: Spite. It''s got to be spite. It''s in my socks and I haven''t taken my boots off.'
+            - if: Prismfall::Tallies.tessa_splits?
+              then: ['\pf[MILA,happy]Mila: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+              else: ['\pf[TESSA,neutral]Tessa: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+            - move:
+                who: RB Reid (Camp)
+                route:
+                - jump: [0, 0]
+                wait: true
+            - {wait: 16}
+            - '\pf[REID,neutral]Reid: ...Pass the salt. Don''t look at me like that, \PN.'
+            - {wait: 24}
+            - if: Prismfall::Tallies.tessa_splits?
+              then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+          - {wait: 30}
+          - {script: $player.heal_party}
+          - tone: [-255, -255, -255, 0, 18]
+          - {wait: 18}
+          - move:
+              who: RB Mila (Camp)
+              route:
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Roman (Camp)
+              route:
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Reid (Camp)
+              route:
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Tessa (Camp)
+              route:
+              - {opacity: 0}
+              wait: false
+          - {script: '$game_player.moveto(22, 21)'}
+          - move:
+              who: player
+              route: [turn_left]
+              wait: true
+          - {wait: 10}
           - tone: [0, 0, 0, 0, 18]
           - {wait: 18}
           - move:
@@ -3023,6 +3121,104 @@ events:
                   - {script: pbScrollMapToPlayer(0)}
                   - var: [RB_CH18_STEP, 4]
                   - var: [STORY_CHAPTER, 19]
+                  - {script: '$game_player.moveto(22, 20)'}
+                  - move:
+                      who: player
+                      route: [turn_up]
+                      wait: true
+                  - move:
+                      who: RB Mila (Camp)
+                      route:
+                      - {opacity: 255}
+                      wait: false
+                  - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+                    then:
+                    - move:
+                        who: RB Roman (Camp)
+                        route:
+                        - {opacity: 255}
+                        wait: false
+                    else:
+                    - move:
+                        who: RB Reid (Camp)
+                        route:
+                        - {opacity: 255}
+                        wait: false
+                  - if: Prismfall::Tallies.tessa_splits?
+                    then: []
+                    else:
+                    - move:
+                        who: RB Tessa (Camp)
+                        route:
+                        - {opacity: 255}
+                        wait: false
+                  - {se: Anim/Fire1}
+                  - tone: [-46, -52, -8, 30, 26]
+                  - {wait: 40}
+                  - '\pf[MILA,neutral]Mila: Official verdict: Ashkaar sand gets inside sealed canteens. How?'
+                  - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+                    then:
+                    - if: Prismfall::Tallies.tessa_splits?
+                      then: ['\pf[MILA,smug]Mila: Spite. Same thing keeping Roman awake over those match brackets.']
+                      else: ['\pf[TESSA,deadpan]Tessa: Spite. Same thing keeping Roman awake over those match brackets.']
+                    - '\pf[ROMAN,deadpan]Roman: Someone has to read Harlan''s tapes while you lot roast salted tubers.'
+                    - if: Prismfall::Tallies.tessa_splits?
+                      then: ['\pf[MILA,happy]Mila: Sit down, Roman. Eat one before tomorrow ruins everyone''s appetite.']
+                      else: ['\pf[TESSA,neutral]Tessa: Sit down, Roman. Eat one before tomorrow ruins everyone''s appetite.']
+                    - move:
+                        who: RB Roman (Camp)
+                        route:
+                        - jump: [0, 0]
+                        wait: true
+                    - {wait: 16}
+                    - '\pf[ROMAN,neutral]Roman: ...Pass the salt. Don''t look at me like that, \PN.'
+                    - {wait: 24}
+                    - '\pf[MILA,sad]Mila: There''s one over. I keep doing one for Reid.'
+                    else:
+                    - '\pf[REID,happy]Reid: Spite. It''s got to be spite. It''s in my socks and I haven''t taken my boots off.'
+                    - if: Prismfall::Tallies.tessa_splits?
+                      then: ['\pf[MILA,happy]Mila: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+                      else: ['\pf[TESSA,neutral]Tessa: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+                    - move:
+                        who: RB Reid (Camp)
+                        route:
+                        - jump: [0, 0]
+                        wait: true
+                    - {wait: 16}
+                    - '\pf[REID,neutral]Reid: ...Pass the salt. Don''t look at me like that, \PN.'
+                    - {wait: 24}
+                    - if: Prismfall::Tallies.tessa_splits?
+                      then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+                  - {wait: 30}
+                  - {script: $player.heal_party}
+                  - tone: [-255, -255, -255, 0, 18]
+                  - {wait: 18}
+                  - move:
+                      who: RB Mila (Camp)
+                      route:
+                      - {opacity: 0}
+                      wait: false
+                  - move:
+                      who: RB Roman (Camp)
+                      route:
+                      - {opacity: 0}
+                      wait: false
+                  - move:
+                      who: RB Reid (Camp)
+                      route:
+                      - {opacity: 0}
+                      wait: false
+                  - move:
+                      who: RB Tessa (Camp)
+                      route:
+                      - {opacity: 0}
+                      wait: false
+                  - {script: '$game_player.moveto(22, 21)'}
+                  - move:
+                      who: player
+                      route: [turn_left]
+                      wait: true
+                  - {wait: 10}
                   - tone: [0, 0, 0, 0, 18]
                   - {wait: 18}
                   - move:
@@ -4452,7 +4648,7 @@ events:
             wait: true
         - {wait: 6}
         - '\pf[ASTRID,happy]Captain Astrid: Look at the glass beneath your boots, Hrothgar! That''s what our stubborn pride bought us!'
-        - '\pf[ASTRID,serious]Captain Astrid: You and I aren''t bleeding our people in the sleet just to keep Orin''s Crucible fed!'
+        - '\pf[ASTRID,angry]Captain Astrid: I''m not bleeding Isenmar kids in this fucking sleet just to feed Orin''s Crucible!'
         - move:
             who: RB Brann (Dunes)
             route: [turn_right]
@@ -4748,6 +4944,104 @@ events:
         - {script: pbScrollMapToPlayer(0)}
         - var: [RB_CH18_STEP, 4]
         - var: [STORY_CHAPTER, 19]
+        - {script: '$game_player.moveto(22, 20)'}
+        - move:
+            who: player
+            route: [turn_up]
+            wait: true
+        - move:
+            who: RB Mila (Camp)
+            route:
+            - {opacity: 255}
+            wait: false
+        - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+          then:
+          - move:
+              who: RB Roman (Camp)
+              route:
+              - {opacity: 255}
+              wait: false
+          else:
+          - move:
+              who: RB Reid (Camp)
+              route:
+              - {opacity: 255}
+              wait: false
+        - if: Prismfall::Tallies.tessa_splits?
+          then: []
+          else:
+          - move:
+              who: RB Tessa (Camp)
+              route:
+              - {opacity: 255}
+              wait: false
+        - {se: Anim/Fire1}
+        - tone: [-46, -52, -8, 30, 26]
+        - {wait: 40}
+        - '\pf[MILA,neutral]Mila: Official verdict: Ashkaar sand gets inside sealed canteens. How?'
+        - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+          then:
+          - if: Prismfall::Tallies.tessa_splits?
+            then: ['\pf[MILA,smug]Mila: Spite. Same thing keeping Roman awake over those match brackets.']
+            else: ['\pf[TESSA,deadpan]Tessa: Spite. Same thing keeping Roman awake over those match brackets.']
+          - '\pf[ROMAN,deadpan]Roman: Someone has to read Harlan''s tapes while you lot roast salted tubers.'
+          - if: Prismfall::Tallies.tessa_splits?
+            then: ['\pf[MILA,happy]Mila: Sit down, Roman. Eat one before tomorrow ruins everyone''s appetite.']
+            else: ['\pf[TESSA,neutral]Tessa: Sit down, Roman. Eat one before tomorrow ruins everyone''s appetite.']
+          - move:
+              who: RB Roman (Camp)
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 16}
+          - '\pf[ROMAN,neutral]Roman: ...Pass the salt. Don''t look at me like that, \PN.'
+          - {wait: 24}
+          - '\pf[MILA,sad]Mila: There''s one over. I keep doing one for Reid.'
+          else:
+          - '\pf[REID,happy]Reid: Spite. It''s got to be spite. It''s in my socks and I haven''t taken my boots off.'
+          - if: Prismfall::Tallies.tessa_splits?
+            then: ['\pf[MILA,happy]Mila: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+            else: ['\pf[TESSA,neutral]Tessa: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+          - move:
+              who: RB Reid (Camp)
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 16}
+          - '\pf[REID,neutral]Reid: ...Pass the salt. Don''t look at me like that, \PN.'
+          - {wait: 24}
+          - if: Prismfall::Tallies.tessa_splits?
+            then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+        - {wait: 30}
+        - {script: $player.heal_party}
+        - tone: [-255, -255, -255, 0, 18]
+        - {wait: 18}
+        - move:
+            who: RB Mila (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Roman (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Reid (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Tessa (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - {script: '$game_player.moveto(22, 21)'}
+        - move:
+            who: player
+            route: [turn_left]
+            wait: true
+        - {wait: 10}
         - tone: [0, 0, 0, 0, 18]
         - {wait: 18}
         - move:
@@ -5633,6 +5927,104 @@ events:
                 - {script: pbScrollMapToPlayer(0)}
                 - var: [RB_CH18_STEP, 4]
                 - var: [STORY_CHAPTER, 19]
+                - {script: '$game_player.moveto(22, 20)'}
+                - move:
+                    who: player
+                    route: [turn_up]
+                    wait: true
+                - move:
+                    who: RB Mila (Camp)
+                    route:
+                    - {opacity: 255}
+                    wait: false
+                - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+                  then:
+                  - move:
+                      who: RB Roman (Camp)
+                      route:
+                      - {opacity: 255}
+                      wait: false
+                  else:
+                  - move:
+                      who: RB Reid (Camp)
+                      route:
+                      - {opacity: 255}
+                      wait: false
+                - if: Prismfall::Tallies.tessa_splits?
+                  then: []
+                  else:
+                  - move:
+                      who: RB Tessa (Camp)
+                      route:
+                      - {opacity: 255}
+                      wait: false
+                - {se: Anim/Fire1}
+                - tone: [-46, -52, -8, 30, 26]
+                - {wait: 40}
+                - '\pf[MILA,neutral]Mila: Official verdict: Ashkaar sand gets inside sealed canteens. How?'
+                - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+                  then:
+                  - if: Prismfall::Tallies.tessa_splits?
+                    then: ['\pf[MILA,smug]Mila: Spite. Same thing keeping Roman awake over those match brackets.']
+                    else: ['\pf[TESSA,deadpan]Tessa: Spite. Same thing keeping Roman awake over those match brackets.']
+                  - '\pf[ROMAN,deadpan]Roman: Someone has to read Harlan''s tapes while you lot roast salted tubers.'
+                  - if: Prismfall::Tallies.tessa_splits?
+                    then: ['\pf[MILA,happy]Mila: Sit down, Roman. Eat one before tomorrow ruins everyone''s appetite.']
+                    else: ['\pf[TESSA,neutral]Tessa: Sit down, Roman. Eat one before tomorrow ruins everyone''s appetite.']
+                  - move:
+                      who: RB Roman (Camp)
+                      route:
+                      - jump: [0, 0]
+                      wait: true
+                  - {wait: 16}
+                  - '\pf[ROMAN,neutral]Roman: ...Pass the salt. Don''t look at me like that, \PN.'
+                  - {wait: 24}
+                  - '\pf[MILA,sad]Mila: There''s one over. I keep doing one for Reid.'
+                  else:
+                  - '\pf[REID,happy]Reid: Spite. It''s got to be spite. It''s in my socks and I haven''t taken my boots off.'
+                  - if: Prismfall::Tallies.tessa_splits?
+                    then: ['\pf[MILA,happy]Mila: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+                    else: ['\pf[TESSA,neutral]Tessa: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+                  - move:
+                      who: RB Reid (Camp)
+                      route:
+                      - jump: [0, 0]
+                      wait: true
+                  - {wait: 16}
+                  - '\pf[REID,neutral]Reid: ...Pass the salt. Don''t look at me like that, \PN.'
+                  - {wait: 24}
+                  - if: Prismfall::Tallies.tessa_splits?
+                    then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+                - {wait: 30}
+                - {script: $player.heal_party}
+                - tone: [-255, -255, -255, 0, 18]
+                - {wait: 18}
+                - move:
+                    who: RB Mila (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - move:
+                    who: RB Roman (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - move:
+                    who: RB Reid (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - move:
+                    who: RB Tessa (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - {script: '$game_player.moveto(22, 21)'}
+                - move:
+                    who: player
+                    route: [turn_left]
+                    wait: true
+                - {wait: 10}
                 - tone: [0, 0, 0, 0, 18]
                 - {wait: 18}
                 - move:
@@ -7064,7 +7456,7 @@ events:
             wait: true
         - {wait: 6}
         - '\pf[ASTRID,happy]Captain Astrid: Look at the glass beneath your boots, Hrothgar! That''s what our stubborn pride bought us!'
-        - '\pf[ASTRID,serious]Captain Astrid: You and I aren''t bleeding our people in the sleet just to keep Orin''s Crucible fed!'
+        - '\pf[ASTRID,angry]Captain Astrid: I''m not bleeding Isenmar kids in this fucking sleet just to feed Orin''s Crucible!'
         - move:
             who: RB Brann (Dunes)
             route: [turn_right]
@@ -7360,6 +7752,104 @@ events:
         - {script: pbScrollMapToPlayer(0)}
         - var: [RB_CH18_STEP, 4]
         - var: [STORY_CHAPTER, 19]
+        - {script: '$game_player.moveto(22, 20)'}
+        - move:
+            who: player
+            route: [turn_up]
+            wait: true
+        - move:
+            who: RB Mila (Camp)
+            route:
+            - {opacity: 255}
+            wait: false
+        - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+          then:
+          - move:
+              who: RB Roman (Camp)
+              route:
+              - {opacity: 255}
+              wait: false
+          else:
+          - move:
+              who: RB Reid (Camp)
+              route:
+              - {opacity: 255}
+              wait: false
+        - if: Prismfall::Tallies.tessa_splits?
+          then: []
+          else:
+          - move:
+              who: RB Tessa (Camp)
+              route:
+              - {opacity: 255}
+              wait: false
+        - {se: Anim/Fire1}
+        - tone: [-46, -52, -8, 30, 26]
+        - {wait: 40}
+        - '\pf[MILA,neutral]Mila: Official verdict: Ashkaar sand gets inside sealed canteens. How?'
+        - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+          then:
+          - if: Prismfall::Tallies.tessa_splits?
+            then: ['\pf[MILA,smug]Mila: Spite. Same thing keeping Roman awake over those match brackets.']
+            else: ['\pf[TESSA,deadpan]Tessa: Spite. Same thing keeping Roman awake over those match brackets.']
+          - '\pf[ROMAN,deadpan]Roman: Someone has to read Harlan''s tapes while you lot roast salted tubers.'
+          - if: Prismfall::Tallies.tessa_splits?
+            then: ['\pf[MILA,happy]Mila: Sit down, Roman. Eat one before tomorrow ruins everyone''s appetite.']
+            else: ['\pf[TESSA,neutral]Tessa: Sit down, Roman. Eat one before tomorrow ruins everyone''s appetite.']
+          - move:
+              who: RB Roman (Camp)
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 16}
+          - '\pf[ROMAN,neutral]Roman: ...Pass the salt. Don''t look at me like that, \PN.'
+          - {wait: 24}
+          - '\pf[MILA,sad]Mila: There''s one over. I keep doing one for Reid.'
+          else:
+          - '\pf[REID,happy]Reid: Spite. It''s got to be spite. It''s in my socks and I haven''t taken my boots off.'
+          - if: Prismfall::Tallies.tessa_splits?
+            then: ['\pf[MILA,happy]Mila: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+            else: ['\pf[TESSA,neutral]Tessa: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+          - move:
+              who: RB Reid (Camp)
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 16}
+          - '\pf[REID,neutral]Reid: ...Pass the salt. Don''t look at me like that, \PN.'
+          - {wait: 24}
+          - if: Prismfall::Tallies.tessa_splits?
+            then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+        - {wait: 30}
+        - {script: $player.heal_party}
+        - tone: [-255, -255, -255, 0, 18]
+        - {wait: 18}
+        - move:
+            who: RB Mila (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Roman (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Reid (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Tessa (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - {script: '$game_player.moveto(22, 21)'}
+        - move:
+            who: player
+            route: [turn_left]
+            wait: true
+        - {wait: 10}
         - tone: [0, 0, 0, 0, 18]
         - {wait: 18}
         - move:
@@ -8245,6 +8735,104 @@ events:
                 - {script: pbScrollMapToPlayer(0)}
                 - var: [RB_CH18_STEP, 4]
                 - var: [STORY_CHAPTER, 19]
+                - {script: '$game_player.moveto(22, 20)'}
+                - move:
+                    who: player
+                    route: [turn_up]
+                    wait: true
+                - move:
+                    who: RB Mila (Camp)
+                    route:
+                    - {opacity: 255}
+                    wait: false
+                - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+                  then:
+                  - move:
+                      who: RB Roman (Camp)
+                      route:
+                      - {opacity: 255}
+                      wait: false
+                  else:
+                  - move:
+                      who: RB Reid (Camp)
+                      route:
+                      - {opacity: 255}
+                      wait: false
+                - if: Prismfall::Tallies.tessa_splits?
+                  then: []
+                  else:
+                  - move:
+                      who: RB Tessa (Camp)
+                      route:
+                      - {opacity: 255}
+                      wait: false
+                - {se: Anim/Fire1}
+                - tone: [-46, -52, -8, 30, 26]
+                - {wait: 40}
+                - '\pf[MILA,neutral]Mila: Official verdict: Ashkaar sand gets inside sealed canteens. How?'
+                - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+                  then:
+                  - if: Prismfall::Tallies.tessa_splits?
+                    then: ['\pf[MILA,smug]Mila: Spite. Same thing keeping Roman awake over those match brackets.']
+                    else: ['\pf[TESSA,deadpan]Tessa: Spite. Same thing keeping Roman awake over those match brackets.']
+                  - '\pf[ROMAN,deadpan]Roman: Someone has to read Harlan''s tapes while you lot roast salted tubers.'
+                  - if: Prismfall::Tallies.tessa_splits?
+                    then: ['\pf[MILA,happy]Mila: Sit down, Roman. Eat one before tomorrow ruins everyone''s appetite.']
+                    else: ['\pf[TESSA,neutral]Tessa: Sit down, Roman. Eat one before tomorrow ruins everyone''s appetite.']
+                  - move:
+                      who: RB Roman (Camp)
+                      route:
+                      - jump: [0, 0]
+                      wait: true
+                  - {wait: 16}
+                  - '\pf[ROMAN,neutral]Roman: ...Pass the salt. Don''t look at me like that, \PN.'
+                  - {wait: 24}
+                  - '\pf[MILA,sad]Mila: There''s one over. I keep doing one for Reid.'
+                  else:
+                  - '\pf[REID,happy]Reid: Spite. It''s got to be spite. It''s in my socks and I haven''t taken my boots off.'
+                  - if: Prismfall::Tallies.tessa_splits?
+                    then: ['\pf[MILA,happy]Mila: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+                    else: ['\pf[TESSA,neutral]Tessa: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+                  - move:
+                      who: RB Reid (Camp)
+                      route:
+                      - jump: [0, 0]
+                      wait: true
+                  - {wait: 16}
+                  - '\pf[REID,neutral]Reid: ...Pass the salt. Don''t look at me like that, \PN.'
+                  - {wait: 24}
+                  - if: Prismfall::Tallies.tessa_splits?
+                    then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+                - {wait: 30}
+                - {script: $player.heal_party}
+                - tone: [-255, -255, -255, 0, 18]
+                - {wait: 18}
+                - move:
+                    who: RB Mila (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - move:
+                    who: RB Roman (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - move:
+                    who: RB Reid (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - move:
+                    who: RB Tessa (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - {script: '$game_player.moveto(22, 21)'}
+                - move:
+                    who: player
+                    route: [turn_left]
+                    wait: true
+                - {wait: 10}
                 - tone: [0, 0, 0, 0, 18]
                 - {wait: 18}
                 - move:
@@ -9676,7 +10264,7 @@ events:
             wait: true
         - {wait: 6}
         - '\pf[ASTRID,happy]Captain Astrid: Look at the glass beneath your boots, Hrothgar! That''s what our stubborn pride bought us!'
-        - '\pf[ASTRID,serious]Captain Astrid: You and I aren''t bleeding our people in the sleet just to keep Orin''s Crucible fed!'
+        - '\pf[ASTRID,angry]Captain Astrid: I''m not bleeding Isenmar kids in this fucking sleet just to feed Orin''s Crucible!'
         - move:
             who: RB Brann (Dunes)
             route: [turn_right]
@@ -9972,6 +10560,104 @@ events:
         - {script: pbScrollMapToPlayer(0)}
         - var: [RB_CH18_STEP, 4]
         - var: [STORY_CHAPTER, 19]
+        - {script: '$game_player.moveto(22, 20)'}
+        - move:
+            who: player
+            route: [turn_up]
+            wait: true
+        - move:
+            who: RB Mila (Camp)
+            route:
+            - {opacity: 255}
+            wait: false
+        - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+          then:
+          - move:
+              who: RB Roman (Camp)
+              route:
+              - {opacity: 255}
+              wait: false
+          else:
+          - move:
+              who: RB Reid (Camp)
+              route:
+              - {opacity: 255}
+              wait: false
+        - if: Prismfall::Tallies.tessa_splits?
+          then: []
+          else:
+          - move:
+              who: RB Tessa (Camp)
+              route:
+              - {opacity: 255}
+              wait: false
+        - {se: Anim/Fire1}
+        - tone: [-46, -52, -8, 30, 26]
+        - {wait: 40}
+        - '\pf[MILA,neutral]Mila: Official verdict: Ashkaar sand gets inside sealed canteens. How?'
+        - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+          then:
+          - if: Prismfall::Tallies.tessa_splits?
+            then: ['\pf[MILA,smug]Mila: Spite. Same thing keeping Roman awake over those match brackets.']
+            else: ['\pf[TESSA,deadpan]Tessa: Spite. Same thing keeping Roman awake over those match brackets.']
+          - '\pf[ROMAN,deadpan]Roman: Someone has to read Harlan''s tapes while you lot roast salted tubers.'
+          - if: Prismfall::Tallies.tessa_splits?
+            then: ['\pf[MILA,happy]Mila: Sit down, Roman. Eat one before tomorrow ruins everyone''s appetite.']
+            else: ['\pf[TESSA,neutral]Tessa: Sit down, Roman. Eat one before tomorrow ruins everyone''s appetite.']
+          - move:
+              who: RB Roman (Camp)
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 16}
+          - '\pf[ROMAN,neutral]Roman: ...Pass the salt. Don''t look at me like that, \PN.'
+          - {wait: 24}
+          - '\pf[MILA,sad]Mila: There''s one over. I keep doing one for Reid.'
+          else:
+          - '\pf[REID,happy]Reid: Spite. It''s got to be spite. It''s in my socks and I haven''t taken my boots off.'
+          - if: Prismfall::Tallies.tessa_splits?
+            then: ['\pf[MILA,happy]Mila: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+            else: ['\pf[TESSA,neutral]Tessa: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+          - move:
+              who: RB Reid (Camp)
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 16}
+          - '\pf[REID,neutral]Reid: ...Pass the salt. Don''t look at me like that, \PN.'
+          - {wait: 24}
+          - if: Prismfall::Tallies.tessa_splits?
+            then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+        - {wait: 30}
+        - {script: $player.heal_party}
+        - tone: [-255, -255, -255, 0, 18]
+        - {wait: 18}
+        - move:
+            who: RB Mila (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Roman (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Reid (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Tessa (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - {script: '$game_player.moveto(22, 21)'}
+        - move:
+            who: player
+            route: [turn_left]
+            wait: true
+        - {wait: 10}
         - tone: [0, 0, 0, 0, 18]
         - {wait: 18}
         - move:
@@ -10857,6 +11543,104 @@ events:
                 - {script: pbScrollMapToPlayer(0)}
                 - var: [RB_CH18_STEP, 4]
                 - var: [STORY_CHAPTER, 19]
+                - {script: '$game_player.moveto(22, 20)'}
+                - move:
+                    who: player
+                    route: [turn_up]
+                    wait: true
+                - move:
+                    who: RB Mila (Camp)
+                    route:
+                    - {opacity: 255}
+                    wait: false
+                - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+                  then:
+                  - move:
+                      who: RB Roman (Camp)
+                      route:
+                      - {opacity: 255}
+                      wait: false
+                  else:
+                  - move:
+                      who: RB Reid (Camp)
+                      route:
+                      - {opacity: 255}
+                      wait: false
+                - if: Prismfall::Tallies.tessa_splits?
+                  then: []
+                  else:
+                  - move:
+                      who: RB Tessa (Camp)
+                      route:
+                      - {opacity: 255}
+                      wait: false
+                - {se: Anim/Fire1}
+                - tone: [-46, -52, -8, 30, 26]
+                - {wait: 40}
+                - '\pf[MILA,neutral]Mila: Official verdict: Ashkaar sand gets inside sealed canteens. How?'
+                - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+                  then:
+                  - if: Prismfall::Tallies.tessa_splits?
+                    then: ['\pf[MILA,smug]Mila: Spite. Same thing keeping Roman awake over those match brackets.']
+                    else: ['\pf[TESSA,deadpan]Tessa: Spite. Same thing keeping Roman awake over those match brackets.']
+                  - '\pf[ROMAN,deadpan]Roman: Someone has to read Harlan''s tapes while you lot roast salted tubers.'
+                  - if: Prismfall::Tallies.tessa_splits?
+                    then: ['\pf[MILA,happy]Mila: Sit down, Roman. Eat one before tomorrow ruins everyone''s appetite.']
+                    else: ['\pf[TESSA,neutral]Tessa: Sit down, Roman. Eat one before tomorrow ruins everyone''s appetite.']
+                  - move:
+                      who: RB Roman (Camp)
+                      route:
+                      - jump: [0, 0]
+                      wait: true
+                  - {wait: 16}
+                  - '\pf[ROMAN,neutral]Roman: ...Pass the salt. Don''t look at me like that, \PN.'
+                  - {wait: 24}
+                  - '\pf[MILA,sad]Mila: There''s one over. I keep doing one for Reid.'
+                  else:
+                  - '\pf[REID,happy]Reid: Spite. It''s got to be spite. It''s in my socks and I haven''t taken my boots off.'
+                  - if: Prismfall::Tallies.tessa_splits?
+                    then: ['\pf[MILA,happy]Mila: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+                    else: ['\pf[TESSA,neutral]Tessa: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+                  - move:
+                      who: RB Reid (Camp)
+                      route:
+                      - jump: [0, 0]
+                      wait: true
+                  - {wait: 16}
+                  - '\pf[REID,neutral]Reid: ...Pass the salt. Don''t look at me like that, \PN.'
+                  - {wait: 24}
+                  - if: Prismfall::Tallies.tessa_splits?
+                    then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+                - {wait: 30}
+                - {script: $player.heal_party}
+                - tone: [-255, -255, -255, 0, 18]
+                - {wait: 18}
+                - move:
+                    who: RB Mila (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - move:
+                    who: RB Roman (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - move:
+                    who: RB Reid (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - move:
+                    who: RB Tessa (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - {script: '$game_player.moveto(22, 21)'}
+                - move:
+                    who: player
+                    route: [turn_left]
+                    wait: true
+                - {wait: 10}
                 - tone: [0, 0, 0, 0, 18]
                 - {wait: 18}
                 - move:
@@ -12288,7 +13072,7 @@ events:
             wait: true
         - {wait: 6}
         - '\pf[ASTRID,happy]Captain Astrid: Look at the glass beneath your boots, Hrothgar! That''s what our stubborn pride bought us!'
-        - '\pf[ASTRID,serious]Captain Astrid: You and I aren''t bleeding our people in the sleet just to keep Orin''s Crucible fed!'
+        - '\pf[ASTRID,angry]Captain Astrid: I''m not bleeding Isenmar kids in this fucking sleet just to feed Orin''s Crucible!'
         - move:
             who: RB Brann (Dunes)
             route: [turn_right]
@@ -12584,6 +13368,104 @@ events:
         - {script: pbScrollMapToPlayer(0)}
         - var: [RB_CH18_STEP, 4]
         - var: [STORY_CHAPTER, 19]
+        - {script: '$game_player.moveto(22, 20)'}
+        - move:
+            who: player
+            route: [turn_up]
+            wait: true
+        - move:
+            who: RB Mila (Camp)
+            route:
+            - {opacity: 255}
+            wait: false
+        - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+          then:
+          - move:
+              who: RB Roman (Camp)
+              route:
+              - {opacity: 255}
+              wait: false
+          else:
+          - move:
+              who: RB Reid (Camp)
+              route:
+              - {opacity: 255}
+              wait: false
+        - if: Prismfall::Tallies.tessa_splits?
+          then: []
+          else:
+          - move:
+              who: RB Tessa (Camp)
+              route:
+              - {opacity: 255}
+              wait: false
+        - {se: Anim/Fire1}
+        - tone: [-46, -52, -8, 30, 26]
+        - {wait: 40}
+        - '\pf[MILA,neutral]Mila: Official verdict: Ashkaar sand gets inside sealed canteens. How?'
+        - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+          then:
+          - if: Prismfall::Tallies.tessa_splits?
+            then: ['\pf[MILA,smug]Mila: Spite. Same thing keeping Roman awake over those match brackets.']
+            else: ['\pf[TESSA,deadpan]Tessa: Spite. Same thing keeping Roman awake over those match brackets.']
+          - '\pf[ROMAN,deadpan]Roman: Someone has to read Harlan''s tapes while you lot roast salted tubers.'
+          - if: Prismfall::Tallies.tessa_splits?
+            then: ['\pf[MILA,happy]Mila: Sit down, Roman. Eat one before tomorrow ruins everyone''s appetite.']
+            else: ['\pf[TESSA,neutral]Tessa: Sit down, Roman. Eat one before tomorrow ruins everyone''s appetite.']
+          - move:
+              who: RB Roman (Camp)
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 16}
+          - '\pf[ROMAN,neutral]Roman: ...Pass the salt. Don''t look at me like that, \PN.'
+          - {wait: 24}
+          - '\pf[MILA,sad]Mila: There''s one over. I keep doing one for Reid.'
+          else:
+          - '\pf[REID,happy]Reid: Spite. It''s got to be spite. It''s in my socks and I haven''t taken my boots off.'
+          - if: Prismfall::Tallies.tessa_splits?
+            then: ['\pf[MILA,happy]Mila: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+            else: ['\pf[TESSA,neutral]Tessa: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+          - move:
+              who: RB Reid (Camp)
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 16}
+          - '\pf[REID,neutral]Reid: ...Pass the salt. Don''t look at me like that, \PN.'
+          - {wait: 24}
+          - if: Prismfall::Tallies.tessa_splits?
+            then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+        - {wait: 30}
+        - {script: $player.heal_party}
+        - tone: [-255, -255, -255, 0, 18]
+        - {wait: 18}
+        - move:
+            who: RB Mila (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Roman (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Reid (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Tessa (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - {script: '$game_player.moveto(22, 21)'}
+        - move:
+            who: player
+            route: [turn_left]
+            wait: true
+        - {wait: 10}
         - tone: [0, 0, 0, 0, 18]
         - {wait: 18}
         - move:
@@ -13469,6 +14351,104 @@ events:
                 - {script: pbScrollMapToPlayer(0)}
                 - var: [RB_CH18_STEP, 4]
                 - var: [STORY_CHAPTER, 19]
+                - {script: '$game_player.moveto(22, 20)'}
+                - move:
+                    who: player
+                    route: [turn_up]
+                    wait: true
+                - move:
+                    who: RB Mila (Camp)
+                    route:
+                    - {opacity: 255}
+                    wait: false
+                - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+                  then:
+                  - move:
+                      who: RB Roman (Camp)
+                      route:
+                      - {opacity: 255}
+                      wait: false
+                  else:
+                  - move:
+                      who: RB Reid (Camp)
+                      route:
+                      - {opacity: 255}
+                      wait: false
+                - if: Prismfall::Tallies.tessa_splits?
+                  then: []
+                  else:
+                  - move:
+                      who: RB Tessa (Camp)
+                      route:
+                      - {opacity: 255}
+                      wait: false
+                - {se: Anim/Fire1}
+                - tone: [-46, -52, -8, 30, 26]
+                - {wait: 40}
+                - '\pf[MILA,neutral]Mila: Official verdict: Ashkaar sand gets inside sealed canteens. How?'
+                - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+                  then:
+                  - if: Prismfall::Tallies.tessa_splits?
+                    then: ['\pf[MILA,smug]Mila: Spite. Same thing keeping Roman awake over those match brackets.']
+                    else: ['\pf[TESSA,deadpan]Tessa: Spite. Same thing keeping Roman awake over those match brackets.']
+                  - '\pf[ROMAN,deadpan]Roman: Someone has to read Harlan''s tapes while you lot roast salted tubers.'
+                  - if: Prismfall::Tallies.tessa_splits?
+                    then: ['\pf[MILA,happy]Mila: Sit down, Roman. Eat one before tomorrow ruins everyone''s appetite.']
+                    else: ['\pf[TESSA,neutral]Tessa: Sit down, Roman. Eat one before tomorrow ruins everyone''s appetite.']
+                  - move:
+                      who: RB Roman (Camp)
+                      route:
+                      - jump: [0, 0]
+                      wait: true
+                  - {wait: 16}
+                  - '\pf[ROMAN,neutral]Roman: ...Pass the salt. Don''t look at me like that, \PN.'
+                  - {wait: 24}
+                  - '\pf[MILA,sad]Mila: There''s one over. I keep doing one for Reid.'
+                  else:
+                  - '\pf[REID,happy]Reid: Spite. It''s got to be spite. It''s in my socks and I haven''t taken my boots off.'
+                  - if: Prismfall::Tallies.tessa_splits?
+                    then: ['\pf[MILA,happy]Mila: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+                    else: ['\pf[TESSA,neutral]Tessa: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+                  - move:
+                      who: RB Reid (Camp)
+                      route:
+                      - jump: [0, 0]
+                      wait: true
+                  - {wait: 16}
+                  - '\pf[REID,neutral]Reid: ...Pass the salt. Don''t look at me like that, \PN.'
+                  - {wait: 24}
+                  - if: Prismfall::Tallies.tessa_splits?
+                    then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+                - {wait: 30}
+                - {script: $player.heal_party}
+                - tone: [-255, -255, -255, 0, 18]
+                - {wait: 18}
+                - move:
+                    who: RB Mila (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - move:
+                    who: RB Roman (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - move:
+                    who: RB Reid (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - move:
+                    who: RB Tessa (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - {script: '$game_player.moveto(22, 21)'}
+                - move:
+                    who: player
+                    route: [turn_left]
+                    wait: true
+                - {wait: 10}
                 - tone: [0, 0, 0, 0, 18]
                 - {wait: 18}
                 - move:
@@ -14900,7 +15880,7 @@ events:
             wait: true
         - {wait: 6}
         - '\pf[ASTRID,happy]Captain Astrid: Look at the glass beneath your boots, Hrothgar! That''s what our stubborn pride bought us!'
-        - '\pf[ASTRID,serious]Captain Astrid: You and I aren''t bleeding our people in the sleet just to keep Orin''s Crucible fed!'
+        - '\pf[ASTRID,angry]Captain Astrid: I''m not bleeding Isenmar kids in this fucking sleet just to feed Orin''s Crucible!'
         - move:
             who: RB Brann (Dunes)
             route: [turn_right]
@@ -15196,6 +16176,104 @@ events:
         - {script: pbScrollMapToPlayer(0)}
         - var: [RB_CH18_STEP, 4]
         - var: [STORY_CHAPTER, 19]
+        - {script: '$game_player.moveto(22, 20)'}
+        - move:
+            who: player
+            route: [turn_up]
+            wait: true
+        - move:
+            who: RB Mila (Camp)
+            route:
+            - {opacity: 255}
+            wait: false
+        - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+          then:
+          - move:
+              who: RB Roman (Camp)
+              route:
+              - {opacity: 255}
+              wait: false
+          else:
+          - move:
+              who: RB Reid (Camp)
+              route:
+              - {opacity: 255}
+              wait: false
+        - if: Prismfall::Tallies.tessa_splits?
+          then: []
+          else:
+          - move:
+              who: RB Tessa (Camp)
+              route:
+              - {opacity: 255}
+              wait: false
+        - {se: Anim/Fire1}
+        - tone: [-46, -52, -8, 30, 26]
+        - {wait: 40}
+        - '\pf[MILA,neutral]Mila: Official verdict: Ashkaar sand gets inside sealed canteens. How?'
+        - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+          then:
+          - if: Prismfall::Tallies.tessa_splits?
+            then: ['\pf[MILA,smug]Mila: Spite. Same thing keeping Roman awake over those match brackets.']
+            else: ['\pf[TESSA,deadpan]Tessa: Spite. Same thing keeping Roman awake over those match brackets.']
+          - '\pf[ROMAN,deadpan]Roman: Someone has to read Harlan''s tapes while you lot roast salted tubers.'
+          - if: Prismfall::Tallies.tessa_splits?
+            then: ['\pf[MILA,happy]Mila: Sit down, Roman. Eat one before tomorrow ruins everyone''s appetite.']
+            else: ['\pf[TESSA,neutral]Tessa: Sit down, Roman. Eat one before tomorrow ruins everyone''s appetite.']
+          - move:
+              who: RB Roman (Camp)
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 16}
+          - '\pf[ROMAN,neutral]Roman: ...Pass the salt. Don''t look at me like that, \PN.'
+          - {wait: 24}
+          - '\pf[MILA,sad]Mila: There''s one over. I keep doing one for Reid.'
+          else:
+          - '\pf[REID,happy]Reid: Spite. It''s got to be spite. It''s in my socks and I haven''t taken my boots off.'
+          - if: Prismfall::Tallies.tessa_splits?
+            then: ['\pf[MILA,happy]Mila: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+            else: ['\pf[TESSA,neutral]Tessa: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+          - move:
+              who: RB Reid (Camp)
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 16}
+          - '\pf[REID,neutral]Reid: ...Pass the salt. Don''t look at me like that, \PN.'
+          - {wait: 24}
+          - if: Prismfall::Tallies.tessa_splits?
+            then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+        - {wait: 30}
+        - {script: $player.heal_party}
+        - tone: [-255, -255, -255, 0, 18]
+        - {wait: 18}
+        - move:
+            who: RB Mila (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Roman (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Reid (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Tessa (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - {script: '$game_player.moveto(22, 21)'}
+        - move:
+            who: player
+            route: [turn_left]
+            wait: true
+        - {wait: 10}
         - tone: [0, 0, 0, 0, 18]
         - {wait: 18}
         - move:
@@ -16081,6 +17159,104 @@ events:
                 - {script: pbScrollMapToPlayer(0)}
                 - var: [RB_CH18_STEP, 4]
                 - var: [STORY_CHAPTER, 19]
+                - {script: '$game_player.moveto(22, 20)'}
+                - move:
+                    who: player
+                    route: [turn_up]
+                    wait: true
+                - move:
+                    who: RB Mila (Camp)
+                    route:
+                    - {opacity: 255}
+                    wait: false
+                - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+                  then:
+                  - move:
+                      who: RB Roman (Camp)
+                      route:
+                      - {opacity: 255}
+                      wait: false
+                  else:
+                  - move:
+                      who: RB Reid (Camp)
+                      route:
+                      - {opacity: 255}
+                      wait: false
+                - if: Prismfall::Tallies.tessa_splits?
+                  then: []
+                  else:
+                  - move:
+                      who: RB Tessa (Camp)
+                      route:
+                      - {opacity: 255}
+                      wait: false
+                - {se: Anim/Fire1}
+                - tone: [-46, -52, -8, 30, 26]
+                - {wait: 40}
+                - '\pf[MILA,neutral]Mila: Official verdict: Ashkaar sand gets inside sealed canteens. How?'
+                - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+                  then:
+                  - if: Prismfall::Tallies.tessa_splits?
+                    then: ['\pf[MILA,smug]Mila: Spite. Same thing keeping Roman awake over those match brackets.']
+                    else: ['\pf[TESSA,deadpan]Tessa: Spite. Same thing keeping Roman awake over those match brackets.']
+                  - '\pf[ROMAN,deadpan]Roman: Someone has to read Harlan''s tapes while you lot roast salted tubers.'
+                  - if: Prismfall::Tallies.tessa_splits?
+                    then: ['\pf[MILA,happy]Mila: Sit down, Roman. Eat one before tomorrow ruins everyone''s appetite.']
+                    else: ['\pf[TESSA,neutral]Tessa: Sit down, Roman. Eat one before tomorrow ruins everyone''s appetite.']
+                  - move:
+                      who: RB Roman (Camp)
+                      route:
+                      - jump: [0, 0]
+                      wait: true
+                  - {wait: 16}
+                  - '\pf[ROMAN,neutral]Roman: ...Pass the salt. Don''t look at me like that, \PN.'
+                  - {wait: 24}
+                  - '\pf[MILA,sad]Mila: There''s one over. I keep doing one for Reid.'
+                  else:
+                  - '\pf[REID,happy]Reid: Spite. It''s got to be spite. It''s in my socks and I haven''t taken my boots off.'
+                  - if: Prismfall::Tallies.tessa_splits?
+                    then: ['\pf[MILA,happy]Mila: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+                    else: ['\pf[TESSA,neutral]Tessa: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+                  - move:
+                      who: RB Reid (Camp)
+                      route:
+                      - jump: [0, 0]
+                      wait: true
+                  - {wait: 16}
+                  - '\pf[REID,neutral]Reid: ...Pass the salt. Don''t look at me like that, \PN.'
+                  - {wait: 24}
+                  - if: Prismfall::Tallies.tessa_splits?
+                    then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+                - {wait: 30}
+                - {script: $player.heal_party}
+                - tone: [-255, -255, -255, 0, 18]
+                - {wait: 18}
+                - move:
+                    who: RB Mila (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - move:
+                    who: RB Roman (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - move:
+                    who: RB Reid (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - move:
+                    who: RB Tessa (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - {script: '$game_player.moveto(22, 21)'}
+                - move:
+                    who: player
+                    route: [turn_left]
+                    wait: true
+                - {wait: 10}
                 - tone: [0, 0, 0, 0, 18]
                 - {wait: 18}
                 - move:
@@ -17853,4 +19029,84 @@ events:
     move: fixed
     cond:
       var: [RB_CH18_STEP, 4]
+  story: reboot_ch18
+- type: event
+  name: RB Mila (Camp)
+  at: [23, 19]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: MILA, dir: left, opacity: 0}
+    cond:
+      var: [RB_CH18_STEP, 4]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 20]
+  story: reboot_ch18
+- type: event
+  name: RB Roman (Camp)
+  at: [21, 19]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: ROMAN, dir: right, opacity: 0}
+    cond:
+      var: [RB_CH18_STEP, 4]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 20]
+  story: reboot_ch18
+- type: event
+  name: RB Reid (Camp)
+  at: [21, 19]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: REID, dir: right, opacity: 0}
+    cond:
+      var: [RB_CH18_STEP, 4]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 20]
+  story: reboot_ch18
+- type: event
+  name: RB Tessa (Camp)
+  at: [23, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: TESSA, dir: left, opacity: 0}
+    cond:
+      var: [RB_CH18_STEP, 4]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 20]
   story: reboot_ch18

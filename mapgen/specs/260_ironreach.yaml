@@ -1743,7 +1743,8 @@ events:
       var: [RB_CH8_STEP, 1]
     through: true
   - commands:
-    - She closes her notebook when she sees you.
+    - {se: GUI menu close}
+    - {wait: 14}
     - '\pf[TESSA,neutral]Tessa: Nothing. Just notes.'
     - '\pf[TESSA,deadpan]Tessa: You''ve got new things. No, they''re nice. I was only wondering where you shop.'
     - tone: [-255, -255, -255, 0, 12]

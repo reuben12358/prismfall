@@ -11,7 +11,8 @@ story does your choice of pokemon at any given time matter": nobody here says a 
   * The friends: Tessa (Ch8), Juno (Ch10), Roman (Ch12, before you leave Skyreach), once enough has been taken.
   * The Veiled Throne (349): the WARNING box is gone. Over the line Vex speaks and the Plate can be taken; under it that
     choice isn't there. Both branches stay Gemini's, word for word.
-Every event is named "RB ..." (the new story only). Lines are stand-ins in voice, for Gemini. Run after
+Every event is named "RB ..." (the new story only). Lines are stand-ins in voice, for Gemini. Nobody tells you what you did: you hear the
+door, the bell or somebody who doesn't know yet (PF-66, 2026-12-27; seven boxes with nobody saying them went). Run after
 story_reboot_ch12.py (it patches that layer's events in the spec).
 
     python3 -I layouts/story_zzz_tipping_point.py && python3 -I build.py 180 220 240 260 280 300 320 340 349 --no-preview
@@ -60,9 +61,9 @@ def lumen_offer():
                   P('VEX', 'neutral', "There's a cash-drawer sitting right inside the door. Nobody's tallied it yet, and the second they do, my name's going straight on the warrant."),
                   N('Vex', "Money's already spoken for either way. Only question is whether it buys you decent kit for the road or vanishes into somebody else's pocket.")],
                  'Go back for it.', 'Leave it.',
-                 [FADE, {'wait': 20}, 'You\'re in and out in four minutes. Nobody looks at you twice. You\'re the one who fought for the vault.',
-                  'There\'s an envelope on top with something written on it. You don\'t stop to read it.', BACK_IN,
-                  P('VEX', 'smug', "See? Easy as blinking—and the roof didn't even fall in.")],
+                 [FADE, {'wait': 20}, SE('Door enter'), {'wait': 30}, SE('GUI storage pick up'), {'wait': 20}, SE('Door exit'), {'wait': 10}, BACK_IN,
+                  P('VEX', 'smug', "Four minutes. Nobody looked round. Why would they? You're the one who fought for the vault."),
+                  N('Vex', "That envelope on top's got writing on it. ...No? Suit yourself.")],
                  [P('VEX', 'deadpan', "Your funeral. Somebody less fussy'll empty it before lunch.")])
 
 
@@ -72,8 +73,8 @@ def mirefen_offer():
                   N('Vex', "Ten minutes, tops. Corvin's down by the docks, the nurse already thinks you're a saint, and you're standing squarely where she'll step out."),
                   P('VEX', 'smug', "I walk off with three crates. One slips neatly into your pack. You've seen what clean medicine runs on the circuit.")],
                  'Keep her talking.', 'No.',
-                 ['You ask the nurse about the gym. She has a lot to say about the gym.', FADE, {'wait': 20},
-                  'Behind her, very quietly, a door closes.', BACK_IN],
+                 [N('Infirmary Nurse', "The gym? Oh, don't get me started. He scrubs that floor himself. Every morning, on his knees."), FADE, {'wait': 30},
+                  SE('Door close'), {'wait': 24}, BACK_IN, N('Infirmary Nurse', "...Anyway. Listen to me go on. It's nice of you to ask. Nobody asks.")],
                  [P('VEX', 'deadpan', "Suit yourself. Heavy oak door anyway—saved my back.")])
 
 
@@ -83,7 +84,9 @@ def cindervault_offer():
                   N('Vex', "Tonight's job is even simpler: stroll the opposite side of town. Eat something warm. Don't look south."),
                   P('VEX', 'smug', "Fifty thousand in clean coin, plus a battle band I've got zero use for. Never been much for brawling myself.")],
                  'Walk somewhere else.', 'No.',
-                 [FADE, {'wait': 20}, 'You have a nice dinner on the other side of town.', 'Around ten, somebody starts ringing a bell, and doesn\'t stop.', BACK_IN],
+                 [FADE, {'wait': 20}, N('Cindervault Cook', "Sit, sit! There's plenty. You're the one who walks the south road of an evening, aren't you?"),
+                  {'wait': 30}, SE('Bell'), {'wait': 24}, SE('Bell'), {'wait': 24}, SE('Bell'), N('Cindervault Cook', "...That's the south gate. That's the bell on the south gate."),
+                  SE('Bell'), {'wait': 24}, SE('Bell'), {'wait': 24}, BACK_IN],
                  [P('VEX', 'deadpan', "Fair enough. Pretend I never stepped out of the alley.")],
                  ask=("What's coming through?", [P('VEX', 'deadpan', "Tell you that and you'd have to grow a conscience about it. Easier for both of us if you just like soup.")]))
 
@@ -94,7 +97,7 @@ def verdance_offer():
                   N('Vex', "Six digits. Belong to a quiet kid named Wendell who waters the conservatory ferns. The ledger stamps his code automatically."),
                   P('VEX', 'neutral', "He'll blink twice, swear he never touched it, and they'll probably let him off. Kid's got the kind of honest face juries forgive.")],
                  'Take the numbers.', 'Leave the boy out of it.',
-                 [FADE, {'wait': 20}, 'The door opens on the first try. The book beside it fills itself in.', 'WENDELL. 11:40.', BACK_IN],
+                 [FADE, {'wait': 20}, SE('PC access'), {'wait': 16}, SE('Door enter'), {'wait': 20}, N('Strongroom Ledger', "11:40. WENDELL."), {'wait': 14}, BACK_IN],
                  [P('VEX', 'deadpan', "Somebody always holds the bag, kid. Usually you just don't have to hear their first name.")])
 
 
@@ -104,7 +107,7 @@ def skyreach_offer():
                   N('Vex', "There's a courier in town slipping letters past the checkpoints in her coat lining. Helps people like us keep breathing."),
                   P('VEX', 'smug', "Drop her name to the watch and every pair of boots on this ridge pivots right off your heels. You don't lift a finger—just tell me what she's called.")],
                  'Tell him.', 'Say nothing.',
-                 ["It's only a name. Takes less than half a breath to say.", P('VEX', 'neutral', "...Huh. Honestly figured you'd make me ask twice.")],
+                 [{'wait': 34}, P('VEX', 'neutral', "...Huh. Honestly figured you'd make me ask twice.")],
                  [P('VEX', 'deadpan', "Have it your way. Keep your collar pulled high.")])
 
 
@@ -184,7 +187,7 @@ def leave_scene_c(): return [FADE, {'wait': 6}, {'selfswitch': ['C', True]}, BAC
 
 def tessa():
     return friend('TESSA', 'Tessa', (18, 18), 'right', step('RB_CH8_STEP', 1), 9, 2,
-                  ['She closes her notebook when she sees you.', P('TESSA', 'neutral', "Nothing. Just notes."),
+                  [SE('GUI menu close'), {'wait': 14}, P('TESSA', 'neutral', "Nothing. Just notes."),
                    P('TESSA', 'deadpan', "You've got new things. No, they're nice. I was only wondering where you shop.")])
 
 
@@ -213,7 +216,7 @@ def vex_pitch():
            ("vex_cindervault", "You had a nice dinner while the south gate burned."),
            ("vex_verdance", "You let a boy who waters ferns carry it for you."),
            ("vex_skyreach", "You gave me a woman's name, and you didn't make me ask twice.")]
-    return ([SE('Door close'), 'Somebody is clapping, slowly, behind one of the mirrors.',
+    return ([SE('Door close'), {'wait': 14}, *[x for _ in range(4) for x in (SE('clap'), {'wait': 14})],                      # slowly, behind one of the mirrors
              P('VEX', 'smug', "Don't mind me. I only came to see which one of them you'd pick."),
              N('Vex', "Two old men, fighting over who gets to keep it. Twelve years of this. Neither of them has looked at you once.")]
             + [IF(took(k), [P('VEX', 'neutral', t)]) for k, t in say]

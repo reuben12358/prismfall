@@ -76,11 +76,11 @@ def bazaar():
 def mirefen():
     talk = [N('Lamplighter', "Three oil-lamps snuffed dead along the south boardwalk. Filled every single reservoir myself at dawn."),
             N('Lamplighter', "Not a breath of wind, either—just a shadow leaning where there shouldn't be a post. You've got Pokémon. You go.")]
-    go = [SE('Door close'), DARK, {'wait': 30}, "Every oil-lamp down the boardwalk snaps black at once.",
-          "A quiet shadow settles right behind your shoulder, smelling faintly of rain and ink.", 'Somebody: "Eyes down, darling. The dark sees better when you don\'t blink."'] + \
+    go = [SE('PC close'), {'wait': 6}, SE('PC close'), {'wait': 6}, SE('PC close'), DARK, {'wait': 34}, SE('Anim/Wind1'), {'wait': 14},
+          N('Somebody', "Eyes down, darling. The dark sees better when you don't blink.")] + \
         fight('nyx',
-              ["The wicks catch fire again, one by one down the planks. Not a footprint left in the mist.", "Tucked neatly against your boot-toe sits a small dark token, still cool to the touch."],
-              ["The wicks catch fire again, one by one down the planks. The boardwalk is empty.", "Your Poké Balls lie lined up straight on the railing, every bruised partner already tended and warm."]) + \
+              [{'wait': 10}, N('Somebody', "Oh, well done. There's something by your boot. Do keep it.")],
+              [{'wait': 10}, N('Somebody', "They're on the railing, darling. All in a row. I've seen to the bruises.")]) + \
         [GONE, LIGHT, N('Lamplighter', "...Every single wick's burning clean. Who in blazes was down there?!")]
     talk += choice('Go and look.', 'Leave it.', go, [N('Lamplighter', "Fair enough. We'll both watch the fog from this end.")])
     return [face('Early Lamplighter', (31, 34), 'NPC 19', 'down', 6, 7, talk)]

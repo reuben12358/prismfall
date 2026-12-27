@@ -78,9 +78,13 @@ def ironreach():
 
 
 # ---- 635: The Ironway Ore-Bridge — Night Rain Climax (Scene 8.3) & Signal Box --------------------------------------
+LAMP = 'RB Signal lantern (Bridge)'            # Kaito's, on the corner of the middle pier. It's what fetches his patrol
+
+
 def ore_bridge():
     turn_in = [
         S('pf_choose(:ch8_reids_bridge, :turn_in)'),
+        SE('Switch'), MV(LAMP, [{'opacity': 70}, 'wait 4', {'opacity': 255}, 'wait 4', {'opacity': 70}, 'wait 4', {'opacity': 255}]),      # dark, light, dark, light
         P('REID', 'shocked', "...You're really flagging Kaito's lanterns? On ME?"),
         P('REID', 'angry', "Yeah. Should've known. Golden rookie never bends—not even for the guy off Ferrow's ferry!"),
         P('REID', 'sad', "Fine. Keep your precious rail key. Keep your clean hands and your eight shiny badges."),
@@ -106,14 +110,16 @@ def ore_bridge():
     ]
     let_cross = [
         S('pf_choose(:ch8_reids_bridge, :let_cross)'),
-        P('REID', 'shocked', "...You're lowering your hand? You're not stopping me?"),
+        *WALK(27, 13, 'left'), SE('Anim/metal'), MV(LAMP, ['through_on', {'jump': [0, -2]}, {'opacity': 0}]), SE('Anim/Water3'),
+        {'tone': [-100, -100, -72, 36, 8]}, {'wait': 12}, TURN('RB Reid (Bridge)', 'up'), {'wait': 8}, TURN('RB Reid (Bridge)', 'right'),
+        P('REID', 'shocked', "You kicked the signal lantern over the rail?! You're really making me own this myself..."),
         P('ILANA', 'happy', "Pragmatic. Even you can read a failing grid when it's staring you in the face, \\PN."),
         N('Ilana', "Lumen's south wards will have steady light by sunrise. Come, Reid—we have work up north."),
         P('REID', 'sad', "...Tell Mina I'm okay, \\PN. Tell her I'm fixing this from inside—even if you hate me for it."),
         MV('RB Reid (Bridge)', ['right', 'right', 'right', {'opacity': 0}]),
         MV('RB Ilana (Bridge)', ['right', 'right', 'right', {'opacity': 0}]),
-        P('TESSA', 'angry', "You just stood there?! You let her walk off with Ironreach's Fist Plate codes?!"),
-        P('TESSA', 'shocked', "And Reid crossed over WITH her?! What is WRONG with you, \\PN?!"),
+        P('TESSA', 'angry', "You cut Kaito's alarm on purpose?! You just handed her Ironreach's Plate on a silver tray!"),
+        P('TESSA', 'angry', "And Reid walked off WITH her?! What the hell is wrong with you, \\PN?!"),
         P('TESSA', 'serious', "I'm heading north to Verdance to warn Juno myself. Catch up if you remember whose side you're on!"),
     ]
     bridge_leap = [
@@ -137,12 +143,18 @@ def ore_bridge():
         P('REID', 'sad', "Listen to me! Lumen's south wards are STILL on dying cells—Mina's block went dark twice this week!"),
         P('REID', 'angry', "Ilana swore the Fist Plate's charge stabilizes the whole south grid by sunrise—nobody in Ironreach gets hurt!"),
         P('ILANA', 'happy', "Precisely. One brass cipher, zero casualties, and warm lamps on your friend's street."),
+        # She's wrong, and she doesn't know it. Orin's core is going to draw on Antumbra, which is where she's from (story/00, section 4)
+        SE('PC access'), TURN('RB Ilana (Bridge)', 'right'),
+        P('ILANA', 'serious', "Solis's load curve, Phase One. It draws on Zenith and Elowen. The outer towns stay untouched."),
+        P('ILANA', 'neutral', "Not a volt off Antumbra's seam, either. I had that clause in writing before I signed on."),
+        P('REID', 'serious', "She let me read it, \\PN! All of it! If those numbers check out, Lumen stops freezing!"),
+        S('pfm_set(:rb_ilana_ch8_seen)'),
         P('REID', 'panic', "And I can't keep trailing two towns behind you like a shadow, \\PN! Just once, let me fix something!"),
         P('REID', 'sad', "Please... don't look at me like a stranger. Tell me what you're going to do."),
         S('Prismfall::StageTableau.hide'),
         CH(["Turn Reid in — stop the handoff",
             "Cover for Reid — tell him to vanish",
-            "Let Reid cross to Ilana",
+            "Put out the signal lantern and let Reid cross",
             "Vault the broken iron truss to snatch the cipher yourself"],
            [turn_in, cover, let_cross, bridge_leap], cancel=0),
         S('$game_screen.weather(:None, 0, 16)'), CLEAR,
@@ -168,6 +180,7 @@ def ore_bridge():
         ev('RB Ilana (Bridge)', (25, 15), page([]), page(climax, 'ILANA', 'left', cond=AT(2)), page(HIDE, cond=AT(3))),
         ev('RB Tessa (Treeline)', (8, 10), page([]), page([], 'TESSA', 'right', cond=AT(2)), page(HIDE, cond=AT(3))),
         ev('RB Quarry Signal Box', (42, 11), page([]), page(sig_box, cond=AT(3))),
+        extra(LAMP[3:], (26, 13), 'pf_road_lantern_lit', 'down', AT(2), AT(3), hidden=False),
     ] + t
 
 

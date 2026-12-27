@@ -488,17 +488,17 @@ module Prismfall
       Prismfall::Cutscene.define(:PF_RB_ENDING_OPEN_SKY) do
         background :color, color: [0, 0, 0]
         title "THE OPEN SKY"
-        text "True Canon Ending \u2014 Postgame Cap 100 Unlocked"
+        text "Unbound Plates \u2014 Postgame Cap 100 Unlocked"
       end
       Prismfall::Cutscene.define(:PF_RB_ENDING_QUIET_VIGIL) do
         background :color, color: [0, 0, 0]
         title "THE QUIET VIGIL"
-        text "Canon Ending \u2014 Postgame Cap 100 Unlocked"
+        text "Standing Watch \u2014 Postgame Cap 100 Unlocked"
       end
       Prismfall::Cutscene.define(:PF_RB_ENDING_SEVEN_HEARTHS) do
         background :color, color: [0, 0, 0]
         title "THE SEVEN HEARTHS"
-        text "Outer Autonomy Ending \u2014 Postgame Cap 100 Unlocked"
+        text "Shared Winter \u2014 Postgame Cap 100 Unlocked"
       end
       Prismfall::Cutscene.define(:PF_RB_ENDING_RUIN) do
         background :color, color: [0, 0, 0]

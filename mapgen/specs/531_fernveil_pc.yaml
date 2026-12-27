@@ -47,16 +47,12 @@ events:
 
         pbPokeCenterPC'}
 - type: event
-  name: Electivire (Move Reminder)
+  name: Electivire (Egg Moves)
   at: [5, 6]
   pages:
   - graphic: {sprite: Followers/ELECTIVIRE, dir: down}
     trigger: action
     move: fixed
     commands:
-    - {script: "if !$bag.has?(:HEARTSCALE)\n  pbMessage(_INTL(\"Electivire (Move Tutor): Bring me a Heart Scale from Chatot's Bounties and I'll remind your Pokémon\
-        \ of any move it forgot!\"))\nelse\n  if pbConfirmMessage(_INTL(\"Electivire: Spend one Heart Scale to relearn a forgotten move?\"))\n    pbChoosePokemon(1,\
-        \ 2, proc { |pkmn| !pkmn.egg? && pkmn.respond_to?(:can_relearn_move?) && pkmn.can_relearn_move? })\n    idx = pbGet(1)\n    if idx >= 0 && defined?(pbRelearnMoveScreen)\n\
-        \      if pbRelearnMoveScreen($player.party[idx])\n        $bag.remove(:HEARTSCALE)\n        pbMessage(_INTL(\"Electivire: Sparks flying! That move is locked\
-        \ back in!\"))\n      end\n    end\n  end\nend"}
+    - {script: pf_electivire_tutor}
 tone: [8, 6, -6, 0]

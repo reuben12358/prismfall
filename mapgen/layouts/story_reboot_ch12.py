@@ -32,6 +32,7 @@ CH12 = {'var': ['STORY_CHAPTER', 12]}
 def lucent():
     note = [
         P('ILSA', 'serious', "Do not linger in the courtyard, \\PN. The glass bells of Lucent have been humming out of key for an hour."),
+        IF('pfm?(:rb_anom_3)', [N('Ilsa', "I told you by that fountain. When they go flat, come and find me. They have gone flat.")]),      # story_zzz_sightings.py
         P('ILSA', 'neutral', "Champion Harlan crossed the Gate of Veils ten minutes ago—with Zygarde's emerald light trailing his heels."),
         P('ILSA', 'serious', "And Director Orin Vey walked right behind him... without a single escort, clerk, or guard."),
         N('Ilsa', "When two old colleagues who held the same sky for twelve years meet alone, someone is about to break the glass. Go!"),
@@ -82,7 +83,7 @@ def veiled_throne():
         P('HARLAN', 'angry', "That's enough, Orin! Twelve years we held the balance together without stripping a single town bare!"),
         P('ORIN', 'neutral', "You kept the roof from caving in, Harlan. Nobody else in Velmora could have—that's why I came alone."),
         P('ORIN', 'serious', "Twelve years of watching the Plates bleed quieter every winter. You call that balance—I call it hospice care."),
-        P('HARLAN', 'serious', "So your cure is draining outer towns, waking sea gods under Lake Rime, and locking us in a cage?!"),
+        P('HARLAN', 'angry', "Draining outer towns, waking Kyogre under Lake Rime—that's your damn cure, Orin?!"),
         P('ORIN', 'neutral', "A cage keeps people breathing until spring. Pride won't warm a drowned harbour, old friend."),
         P('ORIN', 'serious', "I didn't walk up these glass stairs to win an argument. I came for the Mind Plate."),
         SE('Anim/HyperBeam'), {'wait': 20},

@@ -6,7 +6,7 @@ wrapping (PF-56; Gemini's ruling, REVIEW 71.5, 2026-12-27). It was 150 in one do
     python3 -I tools/audit/line_length.py --check    exit 1 if a line over 95 is not on the old list: it is new, or was edited
     python3 -I tools/audit/line_length.py --write    rewrite the old list (it may only get shorter; the voice passes shorten it)
 
-Reads every P(who, mood, text) and N(name, text) in mapgen/layouts/story_*.py, where the reboot's speech is written. The
+Reads every P(who, mood, text) and N(name, text) (and the two helpers like them) in mapgen/layouts/story_*.py, where the reboot's speech is written. The
 speaker's name doesn't count (it has a box of its own), nor do \\\\PN (counted as 8, a long name) and the other codes."""
 import ast
 import glob
@@ -17,6 +17,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OLD = os.path.join(ROOT, 'tools', 'audit', 'line_length_old.txt')
 LAW = 95
+TEXT_AT = {'P': 2, 'N': 1, 'SAID': 3, 'counted': 3}      # which argument of each helper is what's said
 
 
 def rendered(text):
@@ -30,9 +31,9 @@ def lines():
         if re.search(r'story_ch\d', os.path.basename(path)):          # the story before the reboot
             continue
         for node in ast.walk(ast.parse(open(path, encoding='utf-8').read())):
-            if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Name) or node.func.id not in ('P', 'N'):
+            if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Name) or node.func.id not in TEXT_AT:
                 continue
-            want = 2 if node.func.id == 'P' else 1
+            want = TEXT_AT[node.func.id]
             if len(node.args) > want and isinstance(node.args[want], ast.Constant) and isinstance(node.args[want].value, str):
                 yield os.path.basename(path), node.lineno, node.args[want].value
 

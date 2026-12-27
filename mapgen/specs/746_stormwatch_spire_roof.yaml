@@ -320,7 +320,7 @@ events:
           route:
           - jump: [0, 0]
           wait: true
-      - '\pf[MILA,angry]Mila: Get your greasy hands off that switchboard, Vex! I didn''t hike out of a whiteout to watch you mute seven kingdoms!'
+      - '\pf[MILA,angry]Mila: Get your hands off that relay, you bastard! I didn''t climb a whiteout to get muted!'
       - '\pf[MILA,serious]Mila: Crownhaven treated Frostwick like a footnote my whole life. Tonight EVERY receiver in Velmora hears the truth!'
       - '\pf[VEX,angry]Vex: Big mouth for a kid standing on an icy roof! Fine—let''s see if your frost holds up in a stormfront!'
       - if: setBattleRule("field", :STORMFRONT); setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 4)
@@ -478,7 +478,7 @@ events:
           route:
           - jump: [0, 0]
           wait: true
-      - '\pf[MILA,angry]Mila: Get your greasy hands off that switchboard, Vex! I didn''t hike out of a whiteout to watch you mute seven kingdoms!'
+      - '\pf[MILA,angry]Mila: Get your hands off that relay, you bastard! I didn''t climb a whiteout to get muted!'
       - '\pf[MILA,serious]Mila: Crownhaven treated Frostwick like a footnote my whole life. Tonight EVERY receiver in Velmora hears the truth!'
       - '\pf[VEX,angry]Vex: Big mouth for a kid standing on an icy roof! Fine—let''s see if your frost holds up in a stormfront!'
       - if: setBattleRule("field", :STORMFRONT); setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 4)
@@ -637,7 +637,7 @@ events:
           route:
           - jump: [0, 0]
           wait: true
-      - '\pf[MILA,angry]Mila: Get your greasy hands off that switchboard, Vex! I didn''t hike out of a whiteout to watch you mute seven kingdoms!'
+      - '\pf[MILA,angry]Mila: Get your hands off that relay, you bastard! I didn''t climb a whiteout to get muted!'
       - '\pf[MILA,serious]Mila: Crownhaven treated Frostwick like a footnote my whole life. Tonight EVERY receiver in Velmora hears the truth!'
       - '\pf[VEX,angry]Vex: Big mouth for a kid standing on an icy roof! Fine—let''s see if your frost holds up in a stormfront!'
       - if: setBattleRule("field", :STORMFRONT); setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 4)
@@ -796,7 +796,7 @@ events:
           route:
           - jump: [0, 0]
           wait: true
-      - '\pf[MILA,angry]Mila: Get your greasy hands off that switchboard, Vex! I didn''t hike out of a whiteout to watch you mute seven kingdoms!'
+      - '\pf[MILA,angry]Mila: Get your hands off that relay, you bastard! I didn''t climb a whiteout to get muted!'
       - '\pf[MILA,serious]Mila: Crownhaven treated Frostwick like a footnote my whole life. Tonight EVERY receiver in Velmora hears the truth!'
       - '\pf[VEX,angry]Vex: Big mouth for a kid standing on an icy roof! Fine—let''s see if your frost holds up in a stormfront!'
       - if: setBattleRule("field", :STORMFRONT); setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 4)

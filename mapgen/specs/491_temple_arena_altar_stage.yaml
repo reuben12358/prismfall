@@ -1596,7 +1596,7 @@ events:
               who: RB Reid (Ruin plinth)
               route: [down]
               wait: true
-          - '\pf[REID,sad]Reid: I gave up everything chasing your shadow—and I''d still rather lose beside them than win like you!'
+          - '\pf[REID,sad]Reid: I tore myself to hell chasing you. Still rather lose with them than win like you.'
           - move:
               who: RB Tessa (Ruin plinth)
               route: [down]
@@ -1860,7 +1860,7 @@ events:
                 who: RB Solis (Crucible)
                 route: [turn_left, wait 3, turn_right, wait 3, turn_up, wait 4, turn_down]
                 wait: true
-            - '\pf[SOLIS,shocked]Dr. Solis: What?! Who cut the Cogsworth secondary bypass?! My thermal ceiling just halved!'
+            - '\pf[SOLIS,shocked]Dr. Solis: Damn it—who cut the Cogsworth secondary bypass?! My thermal ceiling just halved!'
             - {se: PC access}
             - {wait: 8}
             - move:
@@ -1913,7 +1913,7 @@ events:
                 who: player
                 route: [turn_left, wait 6]
                 wait: true
-            - choices: [Stay with me. We take them both together., Get the stands out. I've got these two.]
+            - choices: [Stay on my flank. We break both of them here., Clear both stand doors. I'll take these two alone.]
               branches:
               - - {script: 'pf_choose(:ch20_door, :together)'}
               - - {script: 'pf_choose(:ch20_door, :alone)'}
@@ -1944,7 +1944,7 @@ events:
                 who: RB Solis (Crucible)
                 route: [turn_down, wait 6, down]
                 wait: true
-            - '\pf[SOLIS,serious]Dr. Solis: Just you? Fine. Dropping safety governors—full tactical output!'
+            - '\pf[SOLIS,serious]Dr. Solis: Clearing the stands at your own expense? Poor math. Dropping governors, full output!'
             - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:DOCTOR_SOLIS, "Dr. Solis", 3)
               then:
               - move:
@@ -2018,8 +2018,8 @@ events:
                 who: RB Solis (Crucible)
                 route: [turn_right]
                 wait: false
-            - '\pf[ILANA,neutral]Ilana: We hold this dais together, Doctor!'
-            - '\pf[SOLIS,serious]Dr. Solis: Agreed. Dropping safety governors—full tactical output!'
+            - '\pf[SOLIS,serious]Dr. Solis: Five minutes, Ilana. Keep the rookies off my console while it vents.'
+            - '\pf[ILANA,deadpan]Ilana: You said five minutes in Ironreach. That cost me two coats.'
             - move:
                 who: RB Ilana (Crucible)
                 route: [turn_down]
@@ -2028,6 +2028,16 @@ events:
                 who: RB Solis (Crucible)
                 route: [turn_down]
                 wait: true
+            - if: Prismfall::Reboot.finale_partner[0] == :RIVAL_REID
+              then: ['\pf[REID,happy]Reid: Great! Sounds like nobody''s insured down here either. Ready, \PN?']
+              else:
+              - if: Prismfall::Reboot.finale_partner[0] == :RIVAL_ROMAN
+                then: ['\pf[ROMAN,deadpan]Roman: Bill Orin for the third coat. Ready, \PN?']
+                else:
+                - if: Prismfall::Reboot.finale_partner[0] == :RIVAL_TESSA
+                  then: ['\pf[TESSA,smug]Tessa: I''ve read your lab notes, Doctor. You round up. Ready, \PN?']
+                  else: ['\pf[MILA,happy]Mila: My gran''s kettle is louder than that machine! Ready, \PN?']
+            - '\pf[SOLIS,happy]Dr. Solis: Delightful. Fresh variables, right on schedule.'
             - if: setBattleRule("field", :PRISM_ARENA); Prismfall::Reboot.partner_battle(Prismfall::Reboot.finale_partner, :DOCTOR_SOLIS, "Dr. Solis", 2, :FIXER_ILANA,
                 "Ilana", 4)
               then:
@@ -2217,6 +2227,41 @@ events:
           - {script: 'defined?(pfm_shake) ? pfm_shake(2, 4, 50) : $game_screen.start_shake(2, 4, 50)'}
           - {script: 'Prismfall::StageTableau.show("pf_stage_ch20_prism_finale", 4.0)'}
           - {script: 'Prismfall::StageTableau.hide'}
+          - if: pf_chose?(:ch20_door, :alone)
+            then:
+            - {script: "e = pfm_event(\"RB Harlan (Crucible)\")\nif e\n  e.moveto(11, 17) if e.opacity == 0\n  r = [PBMoveRoute::THROUGH_ON, PBMoveRoute::OPACITY,\
+                \ 255, PBMoveRoute::CHANGE_SPEED, 3]\n  [e.y - 14, 0].max.times { r.push(PBMoveRoute::UP) }\n  pbMoveRoute(e, r + [PBMoveRoute::TURN_UP])\nend"}
+            else:
+            - {script: "e = pfm_event(\"RB Partner (Crucible)\")\nif e\n  e.character_name = Prismfall::Reboot.finale_partner[0].to_s.sub(\"RIVAL_\", \"\")\n  e.moveto(13,\
+                \ 17) if e.opacity == 0\n  r = [PBMoveRoute::THROUGH_ON, PBMoveRoute::OPACITY, 255, PBMoveRoute::CHANGE_SPEED, 3]\n  [e.y - 14, 0].max.times { r.push(PBMoveRoute::UP)\
+                \ }\n  pbMoveRoute(e, r + [PBMoveRoute::TURN_UP])\nend"}
+          - {waitmove: true}
+          - {wait: 6}
+          - if: '!pfm?(:rb_ch20_seventeen)'
+            then:
+            - {script: 'pfm_set(:rb_ch20_seventeen)'}
+            - if: pf_chose?(:ch20_door, :alone)
+              then: ['\pf[HARLAN,serious]Champion Harlan: Stands are clear—your partner got every soul out both doors. Now look up, \PN.', 'Champion Harlan: Seventeen
+                  Plates. The eighteenth type never needed one: Normal is Arceus''s own.']
+              else:
+              - move:
+                  who: RB Partner (Crucible)
+                  route: [turn_left, wait 8, turn_right, wait 8, turn_up]
+                  wait: true
+              - if: Prismfall::Reboot.finale_partner[0] == :RIVAL_REID
+                then: ['\pf[REID,shocked]Reid: Look round the ring! Seventeen of them lit up, and the last one''s blank!', 'Reid: Seventeen Plates. The eighteenth
+                    type never needed one: Normal is Arceus''s own.']
+                else:
+                - if: Prismfall::Reboot.finale_partner[0] == :RIVAL_ROMAN
+                  then: ['\pf[ROMAN,serious]Roman: Count the pylons, \PN. Seventeen lit, and one that''s been bare this whole time.', 'Roman: Seventeen Plates. The
+                      eighteenth type never needed one: Normal is Arceus''s own.']
+                  else:
+                  - if: Prismfall::Reboot.finale_partner[0] == :RIVAL_TESSA
+                    then: ['\pf[TESSA,shocked]Tessa: It''s Mural Three. Seventeen in a ring, and one blank. It''s been the floor plan all along.', 'Tessa: Seventeen
+                        Plates. The eighteenth type never needed one: Normal is Arceus''s own.']
+                    else: ['\pf[MILA,shocked]Mila: Whoa, my whole scarf''s standing on end! Seventeen of them blazing, and one blank!', 'Mila: Seventeen Plates. The
+                        eighteenth type never needed one: Normal is Arceus''s own.']
+            - '\pf[ORIN,serious]Director Orin: Then answer all eighteen, \PN. Show me what Velmora looks like without my cage.'
           - if: Prismfall::Eighteen.battle
             then:
             - tone: [0, 0, 0, 0, 20]
@@ -2225,6 +2270,25 @@ events:
             - {wait: 20}
             - if: Prismfall::EarnedEnding.kind == :open_sky
               then:
+              - move:
+                  who: player
+                  route: [through_on, up, through_off]
+                  wait: true
+              - {wait: 10}
+              - {se: Anim/HealBell}
+              - {wait: 12}
+              - move:
+                  who: player
+                  route: [through_on, dir_fix_on, down, down, dir_fix_off, through_off]
+                  wait: true
+              - {wait: 10}
+              - '\pf[ORIN,shocked]Director Orin: You''re stepping back from it? With all seventeen hovering right in front of you?!'
+              - move:
+                  who: RB Orin (Crucible)
+                  route: [turn_up]
+                  wait: true
+              - {wait: 8}
+              - '\pf[ORIN,sad]Director Orin: ...Not a lock. Not a charter. You''re really giving them straight back to the wind and tide.'
               - tone: [20, 16, 0, 0, 40]
               - if: Prismfall::EarnedEnding.many_hands?
                 then:
@@ -2232,7 +2296,53 @@ events:
                 else:
                 - {script: 'pf_plates(:up)'}
               - tone: [60, 55, 40, 0, 30]
-              - {wait: 30}
+              - {wait: 24}
+              - {script: "e = pfm_event(\"RB Harlan (Crucible)\")\nif e\n  e.moveto(11, 17) if e.opacity == 0\n  r = [PBMoveRoute::THROUGH_ON, PBMoveRoute::OPACITY,\
+                  \ 255, PBMoveRoute::CHANGE_SPEED, 3]\n  [e.y - 13, 0].max.times { r.push(PBMoveRoute::UP) }\n  pbMoveRoute(e, r + [PBMoveRoute::TURN_UP])\nend"}
+              - {waitmove: true}
+              - {wait: 8}
+              - if: Prismfall::EarnedEnding.empty_ring?
+                then: ['\pf[HARLAN,sad]Champion Harlan: You broke every lock in Velmora on your own spine, kid. Hope the quiet feels worth it.']
+                else:
+                - {se: Cries/SWELLOW}
+                - move:
+                    who: RB Swellow 1 (Crucible)
+                    route:
+                    - {opacity: 255}
+                    - {speed: 4}
+                    - right 5
+                    - up
+                    - right 6
+                    - down
+                    - right 6
+                    - turn_left
+                    - left 8
+                    - up
+                    - left 10
+                    - {opacity: 0}
+                    wait: false
+                - move:
+                    who: RB Swellow 2 (Crucible)
+                    route:
+                    - wait 6
+                    - {opacity: 255}
+                    - {speed: 4}
+                    - left 6
+                    - down
+                    - left 5
+                    - up
+                    - left 6
+                    - turn_right
+                    - right 9
+                    - down
+                    - right 9
+                    - {opacity: 0}
+                    wait: false
+                - {wait: 30}
+                - '\pf[HARLAN,happy]Champion Harlan: Look at those Swellow, right down over the ring. First time in twelve years they didn''t bolt.'
+                - if: pf_chose?(:ch20_door, :alone)
+                  then: ['Champion Harlan: Empty stands, zero bruises, and seventeen Plates flying free. Never seen its like.']
+              - {wait: 20}
               - tone: [-255, -255, -255, 0, 18]
               - {wait: 18}
               - {script: 'pfm_set(:rb_ending_open_sky)'}
@@ -2245,17 +2355,25 @@ events:
               else:
               - if: Prismfall::EarnedEnding.kind == :quiet_vigil
                 then:
-                - {script: 'pf_plates(:back)'}
-                - {script: '[["RB Harlan (Crucible)", 11, 17], ["RB Zygarde (Crucible)", 13, 17]].each { |n, x, y| e = pfm_event(n); e.moveto(x, y) if e }'}
                 - move:
-                    who: RB Harlan (Crucible)
-                    route:
-                    - through_on
-                    - {opacity: 255}
-                    - {speed: 3}
-                    - up 5
-                    - turn_up
-                    wait: false
+                    who: player
+                    route: [through_on, up, through_off]
+                    wait: true
+                - {wait: 8}
+                - {se: Switch}
+                - {wait: 6}
+                - {se: Anim/metal}
+                - {wait: 12}
+                - {script: 'pf_plates(:back)'}
+                - '\pf[ORIN,sad]Director Orin: You refused my seat, beat my math... and still chose to wind the gauges down slowly.'
+                - '\pf[ORIN,neutral]Director Orin: I misjudged you. Maybe one generation''s steady hand beats a permanent cage after all.'
+                - move:
+                    who: player
+                    route: [through_on, dir_fix_on, down, dir_fix_off, through_off]
+                    wait: true
+                - {script: 'e = pfm_event("RB Zygarde (Crucible)"); e.moveto(13, 17) if e'}
+                - {script: "e = pfm_event(\"RB Harlan (Crucible)\")\nif e\n  e.moveto(11, 17) if e.opacity == 0\n  r = [PBMoveRoute::THROUGH_ON, PBMoveRoute::OPACITY,\
+                    \ 255, PBMoveRoute::CHANGE_SPEED, 3]\n  [e.y - 12, 0].max.times { r.push(PBMoveRoute::UP) }\n  pbMoveRoute(e, r + [PBMoveRoute::TURN_UP])\nend"}
                 - move:
                     who: RB Zygarde (Crucible)
                     route:
@@ -2275,7 +2393,12 @@ events:
                     who: player
                     route: [turn_left]
                     wait: true
-                - '\pf[HARLAN,happy]Champion Harlan: Heavy coat to share, Champion. Glad I don''t have to watch the horizon alone anymore.'
+                - if: Prismfall::EarnedEnding.empty_ring?
+                  then: ['\pf[HARLAN,neutral]Champion Harlan: No town marched up these stairs with you. Guess you and I know how a quiet watch feels.']
+                  else:
+                  - '\pf[HARLAN,happy]Champion Harlan: Heavy coat to share, Champion. Glad I don''t have to watch the horizon alone anymore.'
+                  - if: pf_chose?(:ch20_door, :alone)
+                    then: ['Champion Harlan: Took them both solo so nobody in those rows bled. You''re already twice the steward I was.']
                 - move:
                     who: RB Harlan (Crucible)
                     route: [turn_up]
@@ -2295,9 +2418,63 @@ events:
                 - {script: 'pfm_set(:rb_epilogue, :quiet_vigil)'}
                 - transfer: {map: 100, x: 34, y: 54, dir: down}
                 else:
+                - move:
+                    who: RB Orin (Crucible)
+                    route: [through_on, wait 10, left 2, up 3, turn_left]
+                    wait: false
+                - {script: '# walk 6 8 left x
+
+                    px, py, r = $game_player.x, $game_player.y, []
+
+                    (px - 6).abs.times { r.push((px > 6) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+                    (py - 8).abs.times { r.push((py > 8) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+                    pbMoveRoute($game_player, r + [PBMoveRoute::TURN_LEFT])'}
+                - {waitmove: true}
+                - {wait: 8}
+                - {se: GUI storage put down}
+                - move:
+                    who: RB Ball (Crucible)
+                    route:
+                    - {script: self.y_offset = -14}
+                    - {opacity: 255}
+                    - jump: [0, 0]
+                    wait: true
+                - {wait: 14}
+                - {se: Cries/ARCEUS}
+                - {wait: 10}
+                - '\pf[ORIN,shocked]Director Orin: One empty Ball, on the eighteenth pylon... That''s your answer to a starving winter?!'
+                - {script: '# walk 12 12 up y
+
+                    px, py, r = $game_player.x, $game_player.y, []
+
+                    (py - 12).abs.times { r.push((py > 12) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+                    (px - 12).abs.times { r.push((px > 12) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+                    pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+                - {waitmove: true}
+                - move:
+                    who: RB Orin (Crucible)
+                    route: [turn_right]
+                    wait: false
                 - {script: 'pf_plates(:seven)'}
                 - tone: [40, 20, 0, 0, 30]
-                - {wait: 30}
+                - {wait: 24}
+                - if: Prismfall::EarnedEnding.empty_ring?
+                  then: ['\pf[ORIN,sad]Director Orin: You handed every town its Plate back, even after none of them marched for you. Stubborn fool.']
+                  else:
+                  - {script: "e = pfm_event(\"RB Harlan (Crucible)\")\nif e\n  e.moveto(11, 17) if e.opacity == 0\n  r = [PBMoveRoute::THROUGH_ON, PBMoveRoute::OPACITY,\
+                      \ 255, PBMoveRoute::CHANGE_SPEED, 3]\n  [e.y - 13, 0].max.times { r.push(PBMoveRoute::UP) }\n  pbMoveRoute(e, r + [PBMoveRoute::TURN_UP])\n\
+                      end"}
+                  - {waitmove: true}
+                  - {wait: 8}
+                  - '\pf[HARLAN,happy]Champion Harlan: Seven arcs heading home. Not one tower hoarding heat—seven towns keeping each other alive.'
+                  - '\pf[ORIN,neutral]Director Orin: ...Winter will still bite. Let''s see if seven ordinary hearths really outlast my furnace.'
+                  - if: pf_chose?(:ch20_door, :alone)
+                    then: ['\pf[HARLAN,happy]Champion Harlan: And you cleared both doors before a single stone cracked. That''s what a hearth looks like.']
+                - {wait: 20}
                 - tone: [-255, -255, -255, 0, 18]
                 - {wait: 18}
                 - {script: 'pfm_set(:rb_ending_seven_hearths)'}
@@ -3217,4 +3394,72 @@ events:
     commands:
     - {text: 'Seraphine: Keep that spotlight, Champion—you earned every cheer from the gallery tonight.'}
   story: glass_horizon_road_trainers
+- type: event
+  name: RB Swellow 1 (Crucible)
+  at: [3, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/SWELLOW, dir: down, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 20]
+    through: true
+    step_anime: true
+    on_top: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH20_STEP, 1]
+  story: reboot_ch20
+- type: event
+  name: RB Swellow 2 (Crucible)
+  at: [21, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/SWELLOW, dir: down, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 20]
+    through: true
+    step_anime: true
+    on_top: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH20_STEP, 1]
+  story: reboot_ch20
+- type: event
+  name: RB Ball (Crucible)
+  at: [5, 8]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Object ball, dir: down, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 20]
+    through: true
+    on_top: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH20_STEP, 1]
+  story: reboot_ch20
 raw: data/raw/491.npy

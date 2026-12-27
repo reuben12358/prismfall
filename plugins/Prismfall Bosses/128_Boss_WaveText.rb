@@ -264,21 +264,21 @@ end
 # Preserves "shield shattered" for run_warden_sigils.rb while giving every rival
 # and Directorate commander a sharp, character-specific break beat.
 STORY_ACE_BREAKS = {
-  :STORY_ACE_RIVAL_ROMAN      => "{1}'s shield shattered! Roman grits his teeth: 'Still standing. Push harder!'",
-  :STORY_ACE_RIVAL_JUNO       => "{1}'s shield shattered! Juno steadies her breathing: 'Good hit. Now let's see your answer!'",
-  :STORY_ACE_FIXER_VEX        => "{1}'s shield shattered! Vex smirks coldly: 'Cute trick. Now watch the price.'",
-  :STORY_ACE_RADICAL_DARO     => "{1}'s shield shattered! Daro laughs fiercely: 'That's the fire! Don't blink now!'",
-  :STORY_ACE_COMMANDER_HOLLIS => "{1}'s shield shattered! Hollis barks an order: 'Hold formation! Press the line!'",
-  :STORY_ACE_RIVAL_TESSA      => "{1}'s shield shattered! Tessa exhales sharply: 'Not yet. We've come too far to fold!'",
-  :STORY_ACE_RIVAL_MILA       => "{1}'s shield shattered! Mila's eyes brighten: 'Okay, now we're really fighting!'",
-  :STORY_ACE_RIVAL_REID       => "{1}'s shield shattered! Reid grins through the dust: 'That all? Come on, partner, show them!'",
-  :STORY_ACE_DOCTOR_SOLIS     => "{1}'s shield shattered! Dr. Solis adjusts her glasses: 'Fascinating variance. Recalibrating.'",
-  :STORY_ACE_FIXER_ILANA      => "{1}'s shield shattered! Ilana's smile never slips: 'Impressive. Let's raise the stakes.'",
-  :STORY_ACE_ASHKAAR_OFFICER  => "{1}'s shield shattered! Ember-Marshal Kael roars: 'Ashkaar does not yield an inch!'",
-  :STORY_ACE_ISENMAR_OFFICER  => "{1}'s shield shattered! Flood-Marshal Yrsa commands: 'Brace the tide and break them!'",
-  :STORY_ACE_CAPTAIN_ASTRID   => "{1}'s shield shattered! Captain Astrid nods once: 'Clean strike. Now earn the rest!'",
-  :STORY_ACE_CHAMPION_HARLAN  => "{1}'s shield shattered! Champion Harlan smiles calmly: 'Magnificent. Now meet Velmora's peak!'",
-  :STORY_ACE_DIRECTOR_ORIN    => "{1}'s shield shattered! Orin Vey's gaze turns ice-still: 'A fracture is not a defeat.'"
+  :STORY_ACE_RIVAL_ROMAN      => "{1}'s shield shattered! Roman: 'Good. Stop boring me and hit the real line.'",
+  :STORY_ACE_RIVAL_JUNO       => "{1}'s shield shattered! Juno: 'Oh, that was a good one! Right. My turn.'",
+  :STORY_ACE_FIXER_VEX        => "{1}'s shield shattered! Vex: 'Hey! Do you know what repairs cost this quarter?!'",
+  :STORY_ACE_RADICAL_DARO     => "{1}'s shield shattered! Daro: 'Damn right! Wreck the shiny stuff!'",
+  :STORY_ACE_COMMANDER_HOLLIS => "{1}'s shield shattered! Hollis: 'Noted. Next shift steps forward.'",
+  :STORY_ACE_RIVAL_TESSA      => "{1}'s shield shattered! Tessa: 'There. Now nobody gets to pretend this is polite.'",
+  :STORY_ACE_RIVAL_MILA       => "{1}'s shield shattered! Mila: 'Ha! Gran's stove hits softer than that! Again!'",
+  :STORY_ACE_RIVAL_REID       => "{1}'s shield shattered! Reid: 'Ow! Okay, you've been practicing without me!'",
+  :STORY_ACE_DOCTOR_SOLIS     => "{1}'s shield shattered! Solis: 'Lovely! Don't move, I need that reading twice.'",
+  :STORY_ACE_FIXER_ILANA      => "{1}'s shield shattered! Ilana: 'Well. That just doubled my hazard rate.'",
+  :STORY_ACE_ASHKAAR_OFFICER  => "{1}'s shield shattered! Kael: 'Hotter! Make the armor earn its iron!'",
+  :STORY_ACE_ISENMAR_OFFICER  => "{1}'s shield shattered! Yrsa: 'A dent in the hull? Good. Less ballast.'",
+  :STORY_ACE_CAPTAIN_ASTRID   => "{1}'s shield shattered! Astrid: 'Finally. Steel that answers back.'",
+  :STORY_ACE_CHAMPION_HARLAN  => "{1}'s shield shattered! Harlan: 'Ha! Twelve years, and my knees still remember!'",
+  :STORY_ACE_DIRECTOR_ORIN    => "{1}'s shield shattered! Orin: 'Noise. It still ends on my timetable.'"
 }.freeze
 
 STORY_ACE_BREAKS.each do |id, msg|

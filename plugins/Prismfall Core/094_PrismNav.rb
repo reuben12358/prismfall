@@ -340,9 +340,9 @@ module Prismfall
         :min_b => 4,
         :lines => proc { |badges, _map_name|
           if badges < 12
-            "\"Friendly tip: stash spare cash in Fernveil's bank once you find the hidden village. Blackouts hurt a lot less when your savings stay dry.\""
+            "\"Stash spare cash in Fernveil's bank once you find it. Amateurs walk into blackouts broke.\""
           else
-            "\"If someone tells you a battle field is 'purely cosmetic,' laugh and switch to a counter before their boosted STAB sweeps you.\""
+            "\"Anyone calling a field 'cosmetic' deserves to get swept. Pack a real counter.\""
           end
         }
       },

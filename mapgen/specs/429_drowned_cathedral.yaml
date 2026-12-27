@@ -198,9 +198,11 @@ events:
           - wait 2
           - turn_down
           wait: true
-      - '\pf[VEX,angry]Vex: Stay back, both of you! I know how Orin''s math works—there''s no chair at his table for a street fixer!'
+      - '\pf[VEX,angry]Vex: Back off! I know how Orin''s shit ends, and no street fixer gets a chair at that table!'
       - '\pf[VEX,smug]Vex: Once that Crucible fires, guys like me get swept under the rug. One Dread Plate buys me a boat off this continent!'
-      - '\pf[NYX,deadpan]Nyx: You spent four whole acts slithering through everybody else''s basements, Vex. Funny how they all end in mine.'
+      - '\pf[NYX,deadpan]Nyx: Orin froze your accounts at six, darling. You''re robbing my cellar on credit.'
+      - '\pf[VEX,smug]Vex: Correction. I''m taking severance pay in high-grade crystal.'
+      - '\pf[NYX,deadpan]Nyx: All those basements you''ve slithered through, Vex. Funny how they all end in mine.'
       - '\pf[NYX,serious]Nyx: You ran out of tunnels—and out of buyers. Take him down, \PN.'
       - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:FIXER_VEX, "Vex", 5)
         then:
@@ -421,9 +423,11 @@ events:
           - wait 2
           - turn_down
           wait: true
-      - '\pf[VEX,angry]Vex: Stay back, both of you! I know how Orin''s math works—there''s no chair at his table for a street fixer!'
+      - '\pf[VEX,angry]Vex: Back off! I know how Orin''s shit ends, and no street fixer gets a chair at that table!'
       - '\pf[VEX,smug]Vex: Once that Crucible fires, guys like me get swept under the rug. One Dread Plate buys me a boat off this continent!'
-      - '\pf[NYX,deadpan]Nyx: You spent four whole acts slithering through everybody else''s basements, Vex. Funny how they all end in mine.'
+      - '\pf[NYX,deadpan]Nyx: Orin froze your accounts at six, darling. You''re robbing my cellar on credit.'
+      - '\pf[VEX,smug]Vex: Correction. I''m taking severance pay in high-grade crystal.'
+      - '\pf[NYX,deadpan]Nyx: All those basements you''ve slithered through, Vex. Funny how they all end in mine.'
       - '\pf[NYX,serious]Nyx: You ran out of tunnels—and out of buyers. Take him down, \PN.'
       - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:FIXER_VEX, "Vex", 5)
         then:
@@ -626,9 +630,11 @@ events:
           - wait 2
           - turn_down
           wait: true
-      - '\pf[VEX,angry]Vex: Stay back, both of you! I know how Orin''s math works—there''s no chair at his table for a street fixer!'
+      - '\pf[VEX,angry]Vex: Back off! I know how Orin''s shit ends, and no street fixer gets a chair at that table!'
       - '\pf[VEX,smug]Vex: Once that Crucible fires, guys like me get swept under the rug. One Dread Plate buys me a boat off this continent!'
-      - '\pf[NYX,deadpan]Nyx: You spent four whole acts slithering through everybody else''s basements, Vex. Funny how they all end in mine.'
+      - '\pf[NYX,deadpan]Nyx: Orin froze your accounts at six, darling. You''re robbing my cellar on credit.'
+      - '\pf[VEX,smug]Vex: Correction. I''m taking severance pay in high-grade crystal.'
+      - '\pf[NYX,deadpan]Nyx: All those basements you''ve slithered through, Vex. Funny how they all end in mine.'
       - '\pf[NYX,serious]Nyx: You ran out of tunnels—and out of buyers. Take him down, \PN.'
       - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:FIXER_VEX, "Vex", 5)
         then:
@@ -831,9 +837,11 @@ events:
           - wait 2
           - turn_down
           wait: true
-      - '\pf[VEX,angry]Vex: Stay back, both of you! I know how Orin''s math works—there''s no chair at his table for a street fixer!'
+      - '\pf[VEX,angry]Vex: Back off! I know how Orin''s shit ends, and no street fixer gets a chair at that table!'
       - '\pf[VEX,smug]Vex: Once that Crucible fires, guys like me get swept under the rug. One Dread Plate buys me a boat off this continent!'
-      - '\pf[NYX,deadpan]Nyx: You spent four whole acts slithering through everybody else''s basements, Vex. Funny how they all end in mine.'
+      - '\pf[NYX,deadpan]Nyx: Orin froze your accounts at six, darling. You''re robbing my cellar on credit.'
+      - '\pf[VEX,smug]Vex: Correction. I''m taking severance pay in high-grade crystal.'
+      - '\pf[NYX,deadpan]Nyx: All those basements you''ve slithered through, Vex. Funny how they all end in mine.'
       - '\pf[NYX,serious]Nyx: You ran out of tunnels—and out of buyers. Take him down, \PN.'
       - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:FIXER_VEX, "Vex", 5)
         then:
@@ -1036,9 +1044,11 @@ events:
           - wait 2
           - turn_down
           wait: true
-      - '\pf[VEX,angry]Vex: Stay back, both of you! I know how Orin''s math works—there''s no chair at his table for a street fixer!'
+      - '\pf[VEX,angry]Vex: Back off! I know how Orin''s shit ends, and no street fixer gets a chair at that table!'
       - '\pf[VEX,smug]Vex: Once that Crucible fires, guys like me get swept under the rug. One Dread Plate buys me a boat off this continent!'
-      - '\pf[NYX,deadpan]Nyx: You spent four whole acts slithering through everybody else''s basements, Vex. Funny how they all end in mine.'
+      - '\pf[NYX,deadpan]Nyx: Orin froze your accounts at six, darling. You''re robbing my cellar on credit.'
+      - '\pf[VEX,smug]Vex: Correction. I''m taking severance pay in high-grade crystal.'
+      - '\pf[NYX,deadpan]Nyx: All those basements you''ve slithered through, Vex. Funny how they all end in mine.'
       - '\pf[NYX,serious]Nyx: You ran out of tunnels—and out of buyers. Take him down, \PN.'
       - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:FIXER_VEX, "Vex", 5)
         then:

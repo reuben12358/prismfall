@@ -142,7 +142,7 @@ def ashmarch():
         *WALK(58, 35, 'left', first='y'), SE('Player bump'), *[TURN(n, 'face_player', wait=False) for n in CREW], MV(DARO_A, [{'jump': [0, 0]}, 'turn_right']),
         P('DARO', 'smug', "Well, look who wandered off the leash! Didn't you fold in Lumen, orange jacket?"),
         N('Daro', "Heard some grey-coat kid flattened you on Sunbleach Flats too. Looking for a third beating?"),
-        P('REID', 'angry', "Keep my name out of your mouth and send 'em out!"),
+        P('REID', 'angry', "Shut the hell up about Lumen and send your team out already!"),
         IF('setBattleRule("field", :VOLCANIC); setBattleRule("canLose"); TrainerBattle.start(:RADICAL_DARO, "Radical Squad", 2)', [], []),
         SE('Cries/STOUTLAND'), MV(STOUT, [{'opacity': 255}, 'dir_fix_on', 'right', 'dir_fix_off', 'turn_left']), {'wait': 6}, SE('Player jump'),
         *[MV(n, ['through_on', 'wait %d' % (5 * i), {'opacity': 255}, {'jump': [0, 2]}, 'turn_down'], wait=False) for i, n in enumerate(RIDGE)], {'waitmove': True}, TURN('player', 'up'),

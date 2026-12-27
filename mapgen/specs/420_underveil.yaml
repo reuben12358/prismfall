@@ -728,12 +728,18 @@ events:
               who: RB Tessa (Arch)
               route: [turn_right]
               wait: true
-          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they stopped listening back in Lucent!'
+          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they don''t give a fuck who we were anymore!'
           - move:
               who: RB Tessa (Arch)
               route: [turn_down]
               wait: true
-          - '\pf[MILA,serious]Mila: No more splitting up. Together, then—just like we should''ve stood from the start!'
+          - '\pf[ROMAN,deadpan]Roman: Funny. I spent six months calling you soft, \PN. Turns out you were just cheap.'
+          - move:
+              who: RB Tessa (Arch)
+              route: [down, turn_down]
+              wait: true
+          - '\pf[TESSA,angry]Tessa: Step aside, Roman. I''m taking the first turn.'
+          - '\pf[ROMAN,serious]Roman: No. We finish this together, then I never say that name again.'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 5, :RIVAL_TESSA, "Tessa", 3)
             then:
             - {script: 'pfm_set(:rb_ch16_ruin_g1)'}
@@ -753,7 +759,18 @@ events:
               who: RB Mila (Arch)
               route: [down, turn_down]
               wait: true
-          - '\pf[REID,angry]Reid: Roman—Tessa! Hold on—Mila and I aren''t letting them past this arch!'
+          - '\pf[REID,sad]Reid: Ferrow''s pier, \PN. I practised that speech for you in the mirror for twenty minutes.'
+          - move:
+              who: RB Mila (Arch)
+              route: [turn_left]
+              wait: true
+          - '\pf[MILA,serious]Mila: Reid, stop. Look at their face. They''re not even listening.'
+          - '\pf[REID,sad]Reid: Yeah... Shit. I really thought you were my best friend, \PN.'
+          - move:
+              who: RB Mila (Arch)
+              route: [down, turn_down]
+              wait: true
+          - '\pf[MILA,angry]Mila: Stay behind me, Reid. No more favors.'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2)
             then:
             - {se: Anim/Crash}
@@ -1406,12 +1423,18 @@ events:
               who: RB Tessa (Arch)
               route: [turn_right]
               wait: true
-          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they stopped listening back in Lucent!'
+          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they don''t give a fuck who we were anymore!'
           - move:
               who: RB Tessa (Arch)
               route: [turn_down]
               wait: true
-          - '\pf[MILA,serious]Mila: No more splitting up. Together, then—just like we should''ve stood from the start!'
+          - '\pf[ROMAN,deadpan]Roman: Funny. I spent six months calling you soft, \PN. Turns out you were just cheap.'
+          - move:
+              who: RB Tessa (Arch)
+              route: [down, turn_down]
+              wait: true
+          - '\pf[TESSA,angry]Tessa: Step aside, Roman. I''m taking the first turn.'
+          - '\pf[ROMAN,serious]Roman: No. We finish this together, then I never say that name again.'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 5, :RIVAL_TESSA, "Tessa", 3)
             then:
             - {script: 'pfm_set(:rb_ch16_ruin_g1)'}
@@ -1431,7 +1454,18 @@ events:
               who: RB Mila (Arch)
               route: [down, turn_down]
               wait: true
-          - '\pf[REID,angry]Reid: Roman—Tessa! Hold on—Mila and I aren''t letting them past this arch!'
+          - '\pf[REID,sad]Reid: Ferrow''s pier, \PN. I practised that speech for you in the mirror for twenty minutes.'
+          - move:
+              who: RB Mila (Arch)
+              route: [turn_left]
+              wait: true
+          - '\pf[MILA,serious]Mila: Reid, stop. Look at their face. They''re not even listening.'
+          - '\pf[REID,sad]Reid: Yeah... Shit. I really thought you were my best friend, \PN.'
+          - move:
+              who: RB Mila (Arch)
+              route: [down, turn_down]
+              wait: true
+          - '\pf[MILA,angry]Mila: Stay behind me, Reid. No more favors.'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2)
             then:
             - {se: Anim/Crash}
@@ -2115,12 +2149,18 @@ events:
               who: RB Tessa (Arch)
               route: [turn_right]
               wait: true
-          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they stopped listening back in Lucent!'
+          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they don''t give a fuck who we were anymore!'
           - move:
               who: RB Tessa (Arch)
               route: [turn_down]
               wait: true
-          - '\pf[MILA,serious]Mila: No more splitting up. Together, then—just like we should''ve stood from the start!'
+          - '\pf[ROMAN,deadpan]Roman: Funny. I spent six months calling you soft, \PN. Turns out you were just cheap.'
+          - move:
+              who: RB Tessa (Arch)
+              route: [down, turn_down]
+              wait: true
+          - '\pf[TESSA,angry]Tessa: Step aside, Roman. I''m taking the first turn.'
+          - '\pf[ROMAN,serious]Roman: No. We finish this together, then I never say that name again.'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 5, :RIVAL_TESSA, "Tessa", 3)
             then:
             - {script: 'pfm_set(:rb_ch16_ruin_g1)'}
@@ -2140,7 +2180,18 @@ events:
               who: RB Mila (Arch)
               route: [down, turn_down]
               wait: true
-          - '\pf[REID,angry]Reid: Roman—Tessa! Hold on—Mila and I aren''t letting them past this arch!'
+          - '\pf[REID,sad]Reid: Ferrow''s pier, \PN. I practised that speech for you in the mirror for twenty minutes.'
+          - move:
+              who: RB Mila (Arch)
+              route: [turn_left]
+              wait: true
+          - '\pf[MILA,serious]Mila: Reid, stop. Look at their face. They''re not even listening.'
+          - '\pf[REID,sad]Reid: Yeah... Shit. I really thought you were my best friend, \PN.'
+          - move:
+              who: RB Mila (Arch)
+              route: [down, turn_down]
+              wait: true
+          - '\pf[MILA,angry]Mila: Stay behind me, Reid. No more favors.'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2)
             then:
             - {se: Anim/Crash}
@@ -2794,12 +2845,18 @@ events:
               who: RB Tessa (Arch)
               route: [turn_right]
               wait: true
-          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they stopped listening back in Lucent!'
+          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they don''t give a fuck who we were anymore!'
           - move:
               who: RB Tessa (Arch)
               route: [turn_down]
               wait: true
-          - '\pf[MILA,serious]Mila: No more splitting up. Together, then—just like we should''ve stood from the start!'
+          - '\pf[ROMAN,deadpan]Roman: Funny. I spent six months calling you soft, \PN. Turns out you were just cheap.'
+          - move:
+              who: RB Tessa (Arch)
+              route: [down, turn_down]
+              wait: true
+          - '\pf[TESSA,angry]Tessa: Step aside, Roman. I''m taking the first turn.'
+          - '\pf[ROMAN,serious]Roman: No. We finish this together, then I never say that name again.'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 5, :RIVAL_TESSA, "Tessa", 3)
             then:
             - {script: 'pfm_set(:rb_ch16_ruin_g1)'}
@@ -2819,7 +2876,18 @@ events:
               who: RB Mila (Arch)
               route: [down, turn_down]
               wait: true
-          - '\pf[REID,angry]Reid: Roman—Tessa! Hold on—Mila and I aren''t letting them past this arch!'
+          - '\pf[REID,sad]Reid: Ferrow''s pier, \PN. I practised that speech for you in the mirror for twenty minutes.'
+          - move:
+              who: RB Mila (Arch)
+              route: [turn_left]
+              wait: true
+          - '\pf[MILA,serious]Mila: Reid, stop. Look at their face. They''re not even listening.'
+          - '\pf[REID,sad]Reid: Yeah... Shit. I really thought you were my best friend, \PN.'
+          - move:
+              who: RB Mila (Arch)
+              route: [down, turn_down]
+              wait: true
+          - '\pf[MILA,angry]Mila: Stay behind me, Reid. No more favors.'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2)
             then:
             - {se: Anim/Crash}
@@ -3473,12 +3541,18 @@ events:
               who: RB Tessa (Arch)
               route: [turn_right]
               wait: true
-          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they stopped listening back in Lucent!'
+          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they don''t give a fuck who we were anymore!'
           - move:
               who: RB Tessa (Arch)
               route: [turn_down]
               wait: true
-          - '\pf[MILA,serious]Mila: No more splitting up. Together, then—just like we should''ve stood from the start!'
+          - '\pf[ROMAN,deadpan]Roman: Funny. I spent six months calling you soft, \PN. Turns out you were just cheap.'
+          - move:
+              who: RB Tessa (Arch)
+              route: [down, turn_down]
+              wait: true
+          - '\pf[TESSA,angry]Tessa: Step aside, Roman. I''m taking the first turn.'
+          - '\pf[ROMAN,serious]Roman: No. We finish this together, then I never say that name again.'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 5, :RIVAL_TESSA, "Tessa", 3)
             then:
             - {script: 'pfm_set(:rb_ch16_ruin_g1)'}
@@ -3498,7 +3572,18 @@ events:
               who: RB Mila (Arch)
               route: [down, turn_down]
               wait: true
-          - '\pf[REID,angry]Reid: Roman—Tessa! Hold on—Mila and I aren''t letting them past this arch!'
+          - '\pf[REID,sad]Reid: Ferrow''s pier, \PN. I practised that speech for you in the mirror for twenty minutes.'
+          - move:
+              who: RB Mila (Arch)
+              route: [turn_left]
+              wait: true
+          - '\pf[MILA,serious]Mila: Reid, stop. Look at their face. They''re not even listening.'
+          - '\pf[REID,sad]Reid: Yeah... Shit. I really thought you were my best friend, \PN.'
+          - move:
+              who: RB Mila (Arch)
+              route: [down, turn_down]
+              wait: true
+          - '\pf[MILA,angry]Mila: Stay behind me, Reid. No more favors.'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2)
             then:
             - {se: Anim/Crash}
@@ -4152,12 +4237,18 @@ events:
               who: RB Tessa (Arch)
               route: [turn_right]
               wait: true
-          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they stopped listening back in Lucent!'
+          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they don''t give a fuck who we were anymore!'
           - move:
               who: RB Tessa (Arch)
               route: [turn_down]
               wait: true
-          - '\pf[MILA,serious]Mila: No more splitting up. Together, then—just like we should''ve stood from the start!'
+          - '\pf[ROMAN,deadpan]Roman: Funny. I spent six months calling you soft, \PN. Turns out you were just cheap.'
+          - move:
+              who: RB Tessa (Arch)
+              route: [down, turn_down]
+              wait: true
+          - '\pf[TESSA,angry]Tessa: Step aside, Roman. I''m taking the first turn.'
+          - '\pf[ROMAN,serious]Roman: No. We finish this together, then I never say that name again.'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 5, :RIVAL_TESSA, "Tessa", 3)
             then:
             - {script: 'pfm_set(:rb_ch16_ruin_g1)'}
@@ -4177,7 +4268,18 @@ events:
               who: RB Mila (Arch)
               route: [down, turn_down]
               wait: true
-          - '\pf[REID,angry]Reid: Roman—Tessa! Hold on—Mila and I aren''t letting them past this arch!'
+          - '\pf[REID,sad]Reid: Ferrow''s pier, \PN. I practised that speech for you in the mirror for twenty minutes.'
+          - move:
+              who: RB Mila (Arch)
+              route: [turn_left]
+              wait: true
+          - '\pf[MILA,serious]Mila: Reid, stop. Look at their face. They''re not even listening.'
+          - '\pf[REID,sad]Reid: Yeah... Shit. I really thought you were my best friend, \PN.'
+          - move:
+              who: RB Mila (Arch)
+              route: [down, turn_down]
+              wait: true
+          - '\pf[MILA,angry]Mila: Stay behind me, Reid. No more favors.'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2)
             then:
             - {se: Anim/Crash}
@@ -4951,12 +5053,18 @@ events:
               who: RB Tessa (Arch)
               route: [turn_right]
               wait: true
-          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they stopped listening back in Lucent!'
+          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they don''t give a fuck who we were anymore!'
           - move:
               who: RB Tessa (Arch)
               route: [turn_down]
               wait: true
-          - '\pf[MILA,serious]Mila: No more splitting up. Together, then—just like we should''ve stood from the start!'
+          - '\pf[ROMAN,deadpan]Roman: Funny. I spent six months calling you soft, \PN. Turns out you were just cheap.'
+          - move:
+              who: RB Tessa (Arch)
+              route: [down, turn_down]
+              wait: true
+          - '\pf[TESSA,angry]Tessa: Step aside, Roman. I''m taking the first turn.'
+          - '\pf[ROMAN,serious]Roman: No. We finish this together, then I never say that name again.'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 5, :RIVAL_TESSA, "Tessa", 3)
             then:
             - {script: 'pfm_set(:rb_ch16_ruin_g1)'}
@@ -4976,7 +5084,18 @@ events:
               who: RB Mila (Arch)
               route: [down, turn_down]
               wait: true
-          - '\pf[REID,angry]Reid: Roman—Tessa! Hold on—Mila and I aren''t letting them past this arch!'
+          - '\pf[REID,sad]Reid: Ferrow''s pier, \PN. I practised that speech for you in the mirror for twenty minutes.'
+          - move:
+              who: RB Mila (Arch)
+              route: [turn_left]
+              wait: true
+          - '\pf[MILA,serious]Mila: Reid, stop. Look at their face. They''re not even listening.'
+          - '\pf[REID,sad]Reid: Yeah... Shit. I really thought you were my best friend, \PN.'
+          - move:
+              who: RB Mila (Arch)
+              route: [down, turn_down]
+              wait: true
+          - '\pf[MILA,angry]Mila: Stay behind me, Reid. No more favors.'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2)
             then:
             - {se: Anim/Crash}
@@ -5629,12 +5748,18 @@ events:
               who: RB Tessa (Arch)
               route: [turn_right]
               wait: true
-          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they stopped listening back in Lucent!'
+          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they don''t give a fuck who we were anymore!'
           - move:
               who: RB Tessa (Arch)
               route: [turn_down]
               wait: true
-          - '\pf[MILA,serious]Mila: No more splitting up. Together, then—just like we should''ve stood from the start!'
+          - '\pf[ROMAN,deadpan]Roman: Funny. I spent six months calling you soft, \PN. Turns out you were just cheap.'
+          - move:
+              who: RB Tessa (Arch)
+              route: [down, turn_down]
+              wait: true
+          - '\pf[TESSA,angry]Tessa: Step aside, Roman. I''m taking the first turn.'
+          - '\pf[ROMAN,serious]Roman: No. We finish this together, then I never say that name again.'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 5, :RIVAL_TESSA, "Tessa", 3)
             then:
             - {script: 'pfm_set(:rb_ch16_ruin_g1)'}
@@ -5654,7 +5779,18 @@ events:
               who: RB Mila (Arch)
               route: [down, turn_down]
               wait: true
-          - '\pf[REID,angry]Reid: Roman—Tessa! Hold on—Mila and I aren''t letting them past this arch!'
+          - '\pf[REID,sad]Reid: Ferrow''s pier, \PN. I practised that speech for you in the mirror for twenty minutes.'
+          - move:
+              who: RB Mila (Arch)
+              route: [turn_left]
+              wait: true
+          - '\pf[MILA,serious]Mila: Reid, stop. Look at their face. They''re not even listening.'
+          - '\pf[REID,sad]Reid: Yeah... Shit. I really thought you were my best friend, \PN.'
+          - move:
+              who: RB Mila (Arch)
+              route: [down, turn_down]
+              wait: true
+          - '\pf[MILA,angry]Mila: Stay behind me, Reid. No more favors.'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2)
             then:
             - {se: Anim/Crash}
@@ -6448,12 +6584,18 @@ events:
               who: RB Tessa (Arch)
               route: [turn_right]
               wait: true
-          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they stopped listening back in Lucent!'
+          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they don''t give a fuck who we were anymore!'
           - move:
               who: RB Tessa (Arch)
               route: [turn_down]
               wait: true
-          - '\pf[MILA,serious]Mila: No more splitting up. Together, then—just like we should''ve stood from the start!'
+          - '\pf[ROMAN,deadpan]Roman: Funny. I spent six months calling you soft, \PN. Turns out you were just cheap.'
+          - move:
+              who: RB Tessa (Arch)
+              route: [down, turn_down]
+              wait: true
+          - '\pf[TESSA,angry]Tessa: Step aside, Roman. I''m taking the first turn.'
+          - '\pf[ROMAN,serious]Roman: No. We finish this together, then I never say that name again.'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 5, :RIVAL_TESSA, "Tessa", 3)
             then:
             - {script: 'pfm_set(:rb_ch16_ruin_g1)'}
@@ -6473,7 +6615,18 @@ events:
               who: RB Mila (Arch)
               route: [down, turn_down]
               wait: true
-          - '\pf[REID,angry]Reid: Roman—Tessa! Hold on—Mila and I aren''t letting them past this arch!'
+          - '\pf[REID,sad]Reid: Ferrow''s pier, \PN. I practised that speech for you in the mirror for twenty minutes.'
+          - move:
+              who: RB Mila (Arch)
+              route: [turn_left]
+              wait: true
+          - '\pf[MILA,serious]Mila: Reid, stop. Look at their face. They''re not even listening.'
+          - '\pf[REID,sad]Reid: Yeah... Shit. I really thought you were my best friend, \PN.'
+          - move:
+              who: RB Mila (Arch)
+              route: [down, turn_down]
+              wait: true
+          - '\pf[MILA,angry]Mila: Stay behind me, Reid. No more favors.'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2)
             then:
             - {se: Anim/Crash}
@@ -7126,12 +7279,18 @@ events:
               who: RB Tessa (Arch)
               route: [turn_right]
               wait: true
-          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they stopped listening back in Lucent!'
+          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they don''t give a fuck who we were anymore!'
           - move:
               who: RB Tessa (Arch)
               route: [turn_down]
               wait: true
-          - '\pf[MILA,serious]Mila: No more splitting up. Together, then—just like we should''ve stood from the start!'
+          - '\pf[ROMAN,deadpan]Roman: Funny. I spent six months calling you soft, \PN. Turns out you were just cheap.'
+          - move:
+              who: RB Tessa (Arch)
+              route: [down, turn_down]
+              wait: true
+          - '\pf[TESSA,angry]Tessa: Step aside, Roman. I''m taking the first turn.'
+          - '\pf[ROMAN,serious]Roman: No. We finish this together, then I never say that name again.'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 5, :RIVAL_TESSA, "Tessa", 3)
             then:
             - {script: 'pfm_set(:rb_ch16_ruin_g1)'}
@@ -7151,7 +7310,18 @@ events:
               who: RB Mila (Arch)
               route: [down, turn_down]
               wait: true
-          - '\pf[REID,angry]Reid: Roman—Tessa! Hold on—Mila and I aren''t letting them past this arch!'
+          - '\pf[REID,sad]Reid: Ferrow''s pier, \PN. I practised that speech for you in the mirror for twenty minutes.'
+          - move:
+              who: RB Mila (Arch)
+              route: [turn_left]
+              wait: true
+          - '\pf[MILA,serious]Mila: Reid, stop. Look at their face. They''re not even listening.'
+          - '\pf[REID,sad]Reid: Yeah... Shit. I really thought you were my best friend, \PN.'
+          - move:
+              who: RB Mila (Arch)
+              route: [down, turn_down]
+              wait: true
+          - '\pf[MILA,angry]Mila: Stay behind me, Reid. No more favors.'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2)
             then:
             - {se: Anim/Crash}
@@ -7804,12 +7974,18 @@ events:
               who: RB Tessa (Arch)
               route: [turn_right]
               wait: true
-          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they stopped listening back in Lucent!'
+          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they don''t give a fuck who we were anymore!'
           - move:
               who: RB Tessa (Arch)
               route: [turn_down]
               wait: true
-          - '\pf[MILA,serious]Mila: No more splitting up. Together, then—just like we should''ve stood from the start!'
+          - '\pf[ROMAN,deadpan]Roman: Funny. I spent six months calling you soft, \PN. Turns out you were just cheap.'
+          - move:
+              who: RB Tessa (Arch)
+              route: [down, turn_down]
+              wait: true
+          - '\pf[TESSA,angry]Tessa: Step aside, Roman. I''m taking the first turn.'
+          - '\pf[ROMAN,serious]Roman: No. We finish this together, then I never say that name again.'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 5, :RIVAL_TESSA, "Tessa", 3)
             then:
             - {script: 'pfm_set(:rb_ch16_ruin_g1)'}
@@ -7829,7 +8005,18 @@ events:
               who: RB Mila (Arch)
               route: [down, turn_down]
               wait: true
-          - '\pf[REID,angry]Reid: Roman—Tessa! Hold on—Mila and I aren''t letting them past this arch!'
+          - '\pf[REID,sad]Reid: Ferrow''s pier, \PN. I practised that speech for you in the mirror for twenty minutes.'
+          - move:
+              who: RB Mila (Arch)
+              route: [turn_left]
+              wait: true
+          - '\pf[MILA,serious]Mila: Reid, stop. Look at their face. They''re not even listening.'
+          - '\pf[REID,sad]Reid: Yeah... Shit. I really thought you were my best friend, \PN.'
+          - move:
+              who: RB Mila (Arch)
+              route: [down, turn_down]
+              wait: true
+          - '\pf[MILA,angry]Mila: Stay behind me, Reid. No more favors.'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2)
             then:
             - {se: Anim/Crash}
@@ -8482,12 +8669,18 @@ events:
               who: RB Tessa (Arch)
               route: [turn_right]
               wait: true
-          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they stopped listening back in Lucent!'
+          - '\pf[TESSA,angry]Tessa: Save your breath, Reid! Look at their eyes—they don''t give a fuck who we were anymore!'
           - move:
               who: RB Tessa (Arch)
               route: [turn_down]
               wait: true
-          - '\pf[MILA,serious]Mila: No more splitting up. Together, then—just like we should''ve stood from the start!'
+          - '\pf[ROMAN,deadpan]Roman: Funny. I spent six months calling you soft, \PN. Turns out you were just cheap.'
+          - move:
+              who: RB Tessa (Arch)
+              route: [down, turn_down]
+              wait: true
+          - '\pf[TESSA,angry]Tessa: Step aside, Roman. I''m taking the first turn.'
+          - '\pf[ROMAN,serious]Roman: No. We finish this together, then I never say that name again.'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 5, :RIVAL_TESSA, "Tessa", 3)
             then:
             - {script: 'pfm_set(:rb_ch16_ruin_g1)'}
@@ -8507,7 +8700,18 @@ events:
               who: RB Mila (Arch)
               route: [down, turn_down]
               wait: true
-          - '\pf[REID,angry]Reid: Roman—Tessa! Hold on—Mila and I aren''t letting them past this arch!'
+          - '\pf[REID,sad]Reid: Ferrow''s pier, \PN. I practised that speech for you in the mirror for twenty minutes.'
+          - move:
+              who: RB Mila (Arch)
+              route: [turn_left]
+              wait: true
+          - '\pf[MILA,serious]Mila: Reid, stop. Look at their face. They''re not even listening.'
+          - '\pf[REID,sad]Reid: Yeah... Shit. I really thought you were my best friend, \PN.'
+          - move:
+              who: RB Mila (Arch)
+              route: [down, turn_down]
+              wait: true
+          - '\pf[MILA,angry]Mila: Stay behind me, Reid. No more favors.'
           - if: setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2)
             then:
             - {se: Anim/Crash}

@@ -826,7 +826,7 @@ events:
     - {wait: 12}
     - {se: Cries/MAGNEMITE}
     - 'Mina: Reid! The lights—something''s shaking under the street!'
-    - '\pf[ROOK,angry]Rook: Everybody off the tram tracks! Someone just tripped the deep-vault breakers under the Spire!'
+    - '\pf[ROOK,angry]Rook: Off the tram tracks! Some bastard just blew the deep-vault breakers under the Spire!'
     - '\pf[TESSA,shocked]Tessa: ...The Lumen Exhibition pull.'
     - '\pf[MILA,angry]Mila: Wait—you knew?! Never mind, half the square''s boxed in by panicked Electric-types!'
     - '\pf[ROOK,serious]Rook: Listen tight! That breach isn''t a grid fault—somebody''s cutting straight into the Plate Vault under the Spire!'
@@ -1393,6 +1393,19 @@ events:
           wait: true
       - '\pf[TESSA,serious]Tessa: Say nothing out loud—half this square is cheering for him right now.'
       - 'Tessa: Nobody''s going to believe four rookies without proof that holds up in Crownhaven.'
+      - if: Prismfall::Beliefs.leaning == :people
+        then: ['\pf[TESSA,neutral]Tessa: Someone''s cornered in front of you, and you jump right in. Never mind who slips out back.', 'Tessa: Good reflex. Just don''t
+            let it bleed us dry before we''ve got proof.']
+        else:
+        - if: Prismfall::Beliefs.leaning == :sums
+          then: ['\pf[TESSA,deadpan]Tessa: You don''t blink when a choice gets ugly. You go for the proof, whatever wins later.', 'Tessa: Roman would call it smart.
+              Me? Just make sure you remember who we''re doing this for.']
+          else:
+          - if: Prismfall::Beliefs.leaning == :land
+            then: ['\pf[TESSA,neutral]Tessa: You keep handing the call back to the folks who actually live there. Docks, woods, all of it.', 'Tessa: Half these hotshots
+                want to run Velmora. You''d rather clear the pests and get off their turf.']
+            else: ['\pf[TESSA,neutral]Tessa: Still can''t read you. One stop you''re diving in headfirst, the next you''re playing it cold.', 'Tessa: Might be the
+                only thing keeping us alive once Orin stops smiling for the crowd.']
       - '\pf[TESSA,neutral]Tessa: Next road west leads to Duneholt. Somebody there has to know what a Plate''s for.'
       - 'Tessa: We keep climbing, find out why Orin''s pulling these Plates, and refuse to let him write the ending.'
       - var: [RB_CH4_STEP, 4]
@@ -1755,10 +1768,15 @@ events:
       - - {script: 'Prismfall::Tipping.take(:vex_lumen)'}
         - tone: [-255, -255, -255, 0, 12]
         - {wait: 20}
-        - You're in and out in four minutes. Nobody looks at you twice. You're the one who fought for the vault.
-        - There's an envelope on top with something written on it. You don't stop to read it.
+        - {se: Door enter}
+        - {wait: 30}
+        - {se: GUI storage pick up}
+        - {wait: 20}
+        - {se: Door exit}
+        - {wait: 10}
         - tone: [0, 0, 0, 0, 16]
-        - '\pf[VEX,smug]Vex: See? Easy as blinking—and the roof didn''t even fall in.'
+        - '\pf[VEX,smug]Vex: Four minutes. Nobody looked round. Why would they? You''re the one who fought for the vault.'
+        - 'Vex: That envelope on top''s got writing on it. ...No? Suit yourself.'
         - tone: [-255, -255, -255, 0, 12]
         - {wait: 6}
         - selfswitch: [A, true]
@@ -2017,3 +2035,643 @@ events:
     cond:
       var: [RB_CH4_STEP, 4]
   story: reboot_ch4
+- type: event
+  name: RB Woman in earmuffs (Lumen)
+  at: [44, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_anom_3)'}
+    - if: '!pfm?(:rb_anom_3)'
+      then:
+      - {script: 'pfm_set(:rb_anom_3)'}
+      - {se: Cries/PIDOVE}
+      - move:
+          who: RB Pidove (Lumen)
+          route:
+          - through_on
+          - turn_right
+          - right
+          - jump: [0, 0]
+          wait: false
+      - {wait: 18}
+      - {se: Anim/Ice2}
+      - move:
+          who: RB Pidove in the water (Lumen)
+          route:
+          - through_on
+          - turn_left
+          - left
+          - jump: [0, 0]
+          wait: true
+      - {waitmove: true}
+      - {wait: 10}
+      - '\pf[ILSA,shocked]Woman in Earmuffs: ...Too loud. Every tram, every neon wire, and underneath it all, a pane cracking twice.'
+      - move:
+          who: RB Woman in earmuffs (Lumen)
+          route: [face_player]
+          wait: true
+      - {wait: 8}
+      - '\pf[ILSA,neutral]Woman in Earmuffs: You saw it too, didn''t you? That Pidove turned east, and its reflection went west.'
+      - '\pf[ILSA,surprised]Woman in Earmuffs: Wait. Your mind isn''t shouting like the rest of this square. Who are you, circuit runner?'
+      - '\pf[ILSA,neutral]Woman in Earmuffs: \PN... I''ll remember that cadence. When Lucent''s bells go flat, come find me.'
+      - {se: Cries/PIDOVE}
+      - move:
+          who: RB Pidove (Lumen)
+          route:
+          - {speed: 5}
+          - up 3
+          - right 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Pidove in the water (Lumen)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Woman in earmuffs (Lumen)
+          route:
+          - through_on
+          - left 5
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - {script: $game_map.need_refresh = true}
+    trigger: action
+    move: fixed
+    graphic: {sprite: ILSA, dir: up}
+    cond:
+      var: [STORY_CHAPTER, 4]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH4_STEP, 2]
+  story: sightings
+- type: event
+  name: RB Pidove (Lumen)
+  at: [45, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_anom_3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/PIDOVE, dir: up}
+    cond:
+      var: [STORY_CHAPTER, 4]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH4_STEP, 2]
+  story: sightings
+- type: event
+  name: RB Ripple (Lumen)
+  at: [45, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_anom_3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_hush_ripple, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 4]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH4_STEP, 2]
+  story: sightings
+- type: event
+  name: RB Pidove in the water (Lumen)
+  at: [45, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_anom_3)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/PIDOVE, dir: down, opacity: 120}
+    cond:
+      var: [STORY_CHAPTER, 4]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH4_STEP, 2]
+  story: sightings
+- type: event
+  name: RB Lumen fountain 1
+  at: [43, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_anom_3)'}
+    - if: '!pfm?(:rb_anom_3)'
+      then:
+      - {script: 'pfm_set(:rb_anom_3)'}
+      - {se: Cries/PIDOVE}
+      - move:
+          who: RB Pidove (Lumen)
+          route:
+          - through_on
+          - turn_right
+          - right
+          - jump: [0, 0]
+          wait: false
+      - {wait: 18}
+      - {se: Anim/Ice2}
+      - move:
+          who: RB Pidove in the water (Lumen)
+          route:
+          - through_on
+          - turn_left
+          - left
+          - jump: [0, 0]
+          wait: true
+      - {waitmove: true}
+      - {wait: 10}
+      - '\pf[ILSA,shocked]Woman in Earmuffs: ...Too loud. Every tram, every neon wire, and underneath it all, a pane cracking twice.'
+      - move:
+          who: RB Woman in earmuffs (Lumen)
+          route: [face_player]
+          wait: true
+      - {wait: 8}
+      - '\pf[ILSA,neutral]Woman in Earmuffs: You saw it too, didn''t you? That Pidove turned east, and its reflection went west.'
+      - '\pf[ILSA,surprised]Woman in Earmuffs: Wait. Your mind isn''t shouting like the rest of this square. Who are you, circuit runner?'
+      - '\pf[ILSA,neutral]Woman in Earmuffs: \PN... I''ll remember that cadence. When Lucent''s bells go flat, come find me.'
+      - {se: Cries/PIDOVE}
+      - move:
+          who: RB Pidove (Lumen)
+          route:
+          - {speed: 5}
+          - up 3
+          - right 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Pidove in the water (Lumen)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Woman in earmuffs (Lumen)
+          route:
+          - through_on
+          - left 5
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 4]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH4_STEP, 2]
+  story: sightings
+- type: event
+  name: RB Lumen fountain 2
+  at: [43, 19]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_anom_3)'}
+    - if: '!pfm?(:rb_anom_3)'
+      then:
+      - {script: 'pfm_set(:rb_anom_3)'}
+      - {se: Cries/PIDOVE}
+      - move:
+          who: RB Pidove (Lumen)
+          route:
+          - through_on
+          - turn_right
+          - right
+          - jump: [0, 0]
+          wait: false
+      - {wait: 18}
+      - {se: Anim/Ice2}
+      - move:
+          who: RB Pidove in the water (Lumen)
+          route:
+          - through_on
+          - turn_left
+          - left
+          - jump: [0, 0]
+          wait: true
+      - {waitmove: true}
+      - {wait: 10}
+      - '\pf[ILSA,shocked]Woman in Earmuffs: ...Too loud. Every tram, every neon wire, and underneath it all, a pane cracking twice.'
+      - move:
+          who: RB Woman in earmuffs (Lumen)
+          route: [face_player]
+          wait: true
+      - {wait: 8}
+      - '\pf[ILSA,neutral]Woman in Earmuffs: You saw it too, didn''t you? That Pidove turned east, and its reflection went west.'
+      - '\pf[ILSA,surprised]Woman in Earmuffs: Wait. Your mind isn''t shouting like the rest of this square. Who are you, circuit runner?'
+      - '\pf[ILSA,neutral]Woman in Earmuffs: \PN... I''ll remember that cadence. When Lucent''s bells go flat, come find me.'
+      - {se: Cries/PIDOVE}
+      - move:
+          who: RB Pidove (Lumen)
+          route:
+          - {speed: 5}
+          - up 3
+          - right 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Pidove in the water (Lumen)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Woman in earmuffs (Lumen)
+          route:
+          - through_on
+          - left 5
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 4]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH4_STEP, 2]
+  story: sightings
+- type: event
+  name: RB Lumen fountain 3
+  at: [44, 19]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_anom_3)'}
+    - if: '!pfm?(:rb_anom_3)'
+      then:
+      - {script: 'pfm_set(:rb_anom_3)'}
+      - {se: Cries/PIDOVE}
+      - move:
+          who: RB Pidove (Lumen)
+          route:
+          - through_on
+          - turn_right
+          - right
+          - jump: [0, 0]
+          wait: false
+      - {wait: 18}
+      - {se: Anim/Ice2}
+      - move:
+          who: RB Pidove in the water (Lumen)
+          route:
+          - through_on
+          - turn_left
+          - left
+          - jump: [0, 0]
+          wait: true
+      - {waitmove: true}
+      - {wait: 10}
+      - '\pf[ILSA,shocked]Woman in Earmuffs: ...Too loud. Every tram, every neon wire, and underneath it all, a pane cracking twice.'
+      - move:
+          who: RB Woman in earmuffs (Lumen)
+          route: [face_player]
+          wait: true
+      - {wait: 8}
+      - '\pf[ILSA,neutral]Woman in Earmuffs: You saw it too, didn''t you? That Pidove turned east, and its reflection went west.'
+      - '\pf[ILSA,surprised]Woman in Earmuffs: Wait. Your mind isn''t shouting like the rest of this square. Who are you, circuit runner?'
+      - '\pf[ILSA,neutral]Woman in Earmuffs: \PN... I''ll remember that cadence. When Lucent''s bells go flat, come find me.'
+      - {se: Cries/PIDOVE}
+      - move:
+          who: RB Pidove (Lumen)
+          route:
+          - {speed: 5}
+          - up 3
+          - right 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Pidove in the water (Lumen)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Woman in earmuffs (Lumen)
+          route:
+          - through_on
+          - left 5
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 4]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH4_STEP, 2]
+  story: sightings
+- type: event
+  name: RB Lumen fountain 4
+  at: [45, 19]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_anom_3)'}
+    - if: '!pfm?(:rb_anom_3)'
+      then:
+      - {script: 'pfm_set(:rb_anom_3)'}
+      - {se: Cries/PIDOVE}
+      - move:
+          who: RB Pidove (Lumen)
+          route:
+          - through_on
+          - turn_right
+          - right
+          - jump: [0, 0]
+          wait: false
+      - {wait: 18}
+      - {se: Anim/Ice2}
+      - move:
+          who: RB Pidove in the water (Lumen)
+          route:
+          - through_on
+          - turn_left
+          - left
+          - jump: [0, 0]
+          wait: true
+      - {waitmove: true}
+      - {wait: 10}
+      - '\pf[ILSA,shocked]Woman in Earmuffs: ...Too loud. Every tram, every neon wire, and underneath it all, a pane cracking twice.'
+      - move:
+          who: RB Woman in earmuffs (Lumen)
+          route: [face_player]
+          wait: true
+      - {wait: 8}
+      - '\pf[ILSA,neutral]Woman in Earmuffs: You saw it too, didn''t you? That Pidove turned east, and its reflection went west.'
+      - '\pf[ILSA,surprised]Woman in Earmuffs: Wait. Your mind isn''t shouting like the rest of this square. Who are you, circuit runner?'
+      - '\pf[ILSA,neutral]Woman in Earmuffs: \PN... I''ll remember that cadence. When Lucent''s bells go flat, come find me.'
+      - {se: Cries/PIDOVE}
+      - move:
+          who: RB Pidove (Lumen)
+          route:
+          - {speed: 5}
+          - up 3
+          - right 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Pidove in the water (Lumen)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Woman in earmuffs (Lumen)
+          route:
+          - through_on
+          - left 5
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 4]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH4_STEP, 2]
+  story: sightings
+- type: event
+  name: RB Lumen fountain 5
+  at: [46, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_anom_3)'}
+    - if: '!pfm?(:rb_anom_3)'
+      then:
+      - {script: 'pfm_set(:rb_anom_3)'}
+      - {se: Cries/PIDOVE}
+      - move:
+          who: RB Pidove (Lumen)
+          route:
+          - through_on
+          - turn_right
+          - right
+          - jump: [0, 0]
+          wait: false
+      - {wait: 18}
+      - {se: Anim/Ice2}
+      - move:
+          who: RB Pidove in the water (Lumen)
+          route:
+          - through_on
+          - turn_left
+          - left
+          - jump: [0, 0]
+          wait: true
+      - {waitmove: true}
+      - {wait: 10}
+      - '\pf[ILSA,shocked]Woman in Earmuffs: ...Too loud. Every tram, every neon wire, and underneath it all, a pane cracking twice.'
+      - move:
+          who: RB Woman in earmuffs (Lumen)
+          route: [face_player]
+          wait: true
+      - {wait: 8}
+      - '\pf[ILSA,neutral]Woman in Earmuffs: You saw it too, didn''t you? That Pidove turned east, and its reflection went west.'
+      - '\pf[ILSA,surprised]Woman in Earmuffs: Wait. Your mind isn''t shouting like the rest of this square. Who are you, circuit runner?'
+      - '\pf[ILSA,neutral]Woman in Earmuffs: \PN... I''ll remember that cadence. When Lucent''s bells go flat, come find me.'
+      - {se: Cries/PIDOVE}
+      - move:
+          who: RB Pidove (Lumen)
+          route:
+          - {speed: 5}
+          - up 3
+          - right 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Pidove in the water (Lumen)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Woman in earmuffs (Lumen)
+          route:
+          - through_on
+          - left 5
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 4]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH4_STEP, 2]
+  story: sightings
+- type: event
+  name: RB Lumen fountain 6
+  at: [46, 19]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_anom_3)'}
+    - if: '!pfm?(:rb_anom_3)'
+      then:
+      - {script: 'pfm_set(:rb_anom_3)'}
+      - {se: Cries/PIDOVE}
+      - move:
+          who: RB Pidove (Lumen)
+          route:
+          - through_on
+          - turn_right
+          - right
+          - jump: [0, 0]
+          wait: false
+      - {wait: 18}
+      - {se: Anim/Ice2}
+      - move:
+          who: RB Pidove in the water (Lumen)
+          route:
+          - through_on
+          - turn_left
+          - left
+          - jump: [0, 0]
+          wait: true
+      - {waitmove: true}
+      - {wait: 10}
+      - '\pf[ILSA,shocked]Woman in Earmuffs: ...Too loud. Every tram, every neon wire, and underneath it all, a pane cracking twice.'
+      - move:
+          who: RB Woman in earmuffs (Lumen)
+          route: [face_player]
+          wait: true
+      - {wait: 8}
+      - '\pf[ILSA,neutral]Woman in Earmuffs: You saw it too, didn''t you? That Pidove turned east, and its reflection went west.'
+      - '\pf[ILSA,surprised]Woman in Earmuffs: Wait. Your mind isn''t shouting like the rest of this square. Who are you, circuit runner?'
+      - '\pf[ILSA,neutral]Woman in Earmuffs: \PN... I''ll remember that cadence. When Lucent''s bells go flat, come find me.'
+      - {se: Cries/PIDOVE}
+      - move:
+          who: RB Pidove (Lumen)
+          route:
+          - {speed: 5}
+          - up 3
+          - right 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Pidove in the water (Lumen)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Woman in earmuffs (Lumen)
+          route:
+          - through_on
+          - left 5
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 4]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH4_STEP, 2]
+  story: sightings

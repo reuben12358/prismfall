@@ -43,7 +43,7 @@ def rootdeep():
         SE('Cries/ROTOM'), BUBBLE('player'), {'wait': 12}, TURN('player', 'down'),
         P('ROOK', 'panic', "Hey—get off the mic, little gremlin! \\PN, can you hear me through the static?!"),
         P('ROOK', 'serious', "Keep moving—don't stop to catch your breath! Orin just rammed an Emergency Mandate through the Council!"),
-        P('ROOK', 'angry', "Called a dawn quorum while half the outer delegates were still on the sleepers. Didn't even let them vote!"),
+        P('ROOK', 'angry', "Pulled a dawn quorum while the outer trains were still rolling. Rigged the whole damn vote!"),
         N('Rook', "Directorate troops walked straight into Briarwick at sunrise and crated up Tamsin's Insect Plate."),
         P('ROOK', 'sad', "Didn't even break a lock—just handed Tamsin a stamped receipt and called it protective custody."),
         N('Rook', "Same in Duneholt. Sahar went for her lunch, and the Earth Plate was gone."),

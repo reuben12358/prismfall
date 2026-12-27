@@ -14,11 +14,11 @@ class << DemoRun
                :ch12_throne => [:harlan, :plate, :zygarde][WYB], :ch12_ruin_ponr => :canon }.freeze
   # name, chapter, step (variable, value), map, where to stand, how it starts (nil: by itself; [x, y]: walk there; "name": talk), the answers it asks for
   WYB_SCENES = [
-    [:moths,   2, [151, 4], 130, 9, 13, nil, [:ch2_moths], ["Go to the moths.", "Follow the cart.", "Tell Tamsin."]],
+    [:moths,   2, [151, 4], 130, 9, 13, nil, [:ch2_moths], ["Go to the moths.", "Follow the cart.", "Wake Tamsin, and go up there with her."]],
     [:call,    9, [158, 0], 680, 3, 3, nil, [], []],
     [:siege,   9, [158, 1], 280, 46, 53, [46, 50], [:ch9_siege], ["Hold the Market Gates", "Hold the Rootdeep Vault", "It's your town, Juno"]],
     [:perrin, 10, nil, 280, 52, 45, "RB Perrin", [], []],
-    [:kyogre, 10, [159, 2], 308, 16, 24, [16, 22], [:ch10_kyogre, :ch10_mila_split], ["Ride the sled-run", "Open the sea wall.", "Put it back to sleep.", "Leave it be."]],
+    [:kyogre, 10, [159, 2], 308, 16, 24, [16, 22], [:ch10_kyogre, :ch10_mila_split], ["Ride the sled-run", "Open the sea wall.", "Put it back to sleep.", "Put out the lamps. Everybody off the ice."]],
     [:skipper, 11, nil, 730, 30, 28, "RB Rimeholt Skipper", [], []],
     [:throne, 12, [161, 1], 349, 13, 21, [13, 18], [:ch12_throne, :ch12_ruin_ponr], ["Harlan.", "The Plate.", "Zygarde."]],
     [:anja,   13, [162, 1], 363, 28, 10, "RB Anja (Cragholm)", [], []],

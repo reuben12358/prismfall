@@ -203,6 +203,41 @@ GLASS = 'RB Glass (Rimed Sands)'
 FLAMELIGHT = S('n = PBDayNight.isNight? ? 62 : 6\n$game_screen.start_tone_change(Tone.new(n + 8, n + 4, n, 0), 40)')
 
 
+# ---- the same night, by the brazier (EX-17; Gemini, REVIEW 71 and 74): the quiet before Crownhaven ------------------------------
+# Gemini wrote it for all four of them, and no save has all four. Reid and Roman are never in one camp (Roman only turns Orin down if you
+# gave Reid up on the bridge, and then Reid is walking on his own), and Tessa went her own way if you covered for him. So the same
+# argument goes round whoever is there, and Mila has cooked one too many.
+CAMP = {'MILA': ('RB Mila (Camp)', (23, 19), 'left'), 'ROMAN': ('RB Roman (Camp)', (21, 19), 'right'), 'REID': ('RB Reid (Camp)', (21, 19), 'right'), 'TESSA': ('RB Tessa (Camp)', (23, 18), 'left')}
+
+
+def camp():
+    MIL, ROM, REI, TESS = (CAMP[k][0] for k in ('MILA', 'ROMAN', 'REID', 'TESSA'))
+    roman, no_tessa = 'pf_chose?(:ch8_reids_bridge, :turn_in)', 'Prismfall::Tallies.tessa_splits?'
+    here = lambda n: MV(n, [{'opacity': 255}], False)
+    eat = lambda who: IF(no_tessa, [P('MILA', 'happy', "Sit down, %s. Eat one before tomorrow ruins everyone's appetite." % who)],
+                         [P('TESSA', 'neutral', "Sit down, %s. Eat one before tomorrow ruins everyone's appetite." % who)])
+    salt = "...Pass the salt. Don't look at me like that, \\PN."
+    with_roman = [
+        IF(no_tessa, [P('MILA', 'smug', "Spite. Same thing keeping Roman awake over those match brackets.")],
+           [P('TESSA', 'deadpan', "Spite. Same thing keeping Roman awake over those match brackets.")]),
+        P('ROMAN', 'deadpan', "Someone has to read Harlan's tapes while you lot roast salted tubers."),
+        eat('Roman'), MV(ROM, [{'jump': [0, 0]}]), {'wait': 16},
+        P('ROMAN', 'neutral', salt), {'wait': 24},
+        P('MILA', 'sad', "There's one over. I keep doing one for Reid.")]
+    with_reid = [
+        P('REID', 'happy', "Spite. It's got to be spite. It's in my socks and I haven't taken my boots off."),
+        eat('Reid'), MV(REI, [{'jump': [0, 0]}]), {'wait': 16},
+        P('REID', 'neutral', salt), {'wait': 24},
+        IF(no_tessa, [P('MILA', 'sad', "There's one over. I keep doing one for Tessa.")])]
+    return [
+        S('$game_player.moveto(22, 20)'), MV('player', ['turn_up']), here(MIL), IF(roman, [here(ROM)], [here(REI)]), IF(no_tessa, [], [here(TESS)]),
+        SE('Anim/Fire1'), {'tone': [-46, -52, -8, 30, 26]}, {'wait': 40},
+        P('MILA', 'neutral', "Official verdict: Ashkaar sand gets inside sealed canteens. How?"),
+        IF(roman, with_roman, with_reid),
+        {'wait': 30}, S('$player.heal_party'),
+    ] + BLACK + [MV(n, [{'opacity': 0}], False) for n in (MIL, ROM, REI, TESS)] + [S('$game_player.moveto(22, 21)'), MV('player', ['turn_left']), {'wait': 10}]
+
+
 def rimed_sands():
     glass, flood, was = ground()
     ceasefire = 'Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))'
@@ -264,7 +299,7 @@ def rimed_sands():
     # -- after: the field is empty, the glass isn't going anywhere, and Sigrun is waiting where she'll be waiting
     over = BLACK + [
         lay(glass), S('$game_map.fog_opacity = 24'), MV('player', [{'script': 'moveto(22, 21)'}, 'turn_left']), S('pbScrollMapToPlayer(0)'),
-    ] + DONE + FADEIN + [MV('RB Sigrun (Flight)', ['turn_right'])] + fly_offer
+    ] + DONE + camp() + FADEIN + [MV('RB Sigrun (Flight)', ['turn_right'])] + fly_offer
 
     # -- the live ceasefire: row by row, the lances go into the glass and stay there
     def grounded(y):
@@ -287,7 +322,7 @@ def rimed_sands():
         MV(HRO, ['through_on', {'opacity': 255}, 'left 3', {'jump': [-2, 0]}, 'left 5'], False),
         MV(BRA, ['through_on', {'opacity': 255}, 'wait 6', 'left 3', {'jump': [-2, 0]}, 'left 5']), {'wait': 6},
         P('ASTRID', 'happy', "Look at the glass beneath your boots, Hrothgar! That's what our stubborn pride bought us!"),
-        P('ASTRID', 'serious', "You and I aren't bleeding our people in the sleet just to keep Orin's Crucible fed!"),
+        P('ASTRID', 'angry', "I'm not bleeding Isenmar kids in this fucking sleet just to feed Orin's Crucible!"),
         MV(BRA, ['turn_right']),
         P('BRANN', 'serious', "Lower your lances, Ashkaar! Look up—even the White Flame told us to drop the iron!"),
         SE('Cries/RESHIRAM'), *step(ICE, ['turn_up'], wait=False), *step(ASH, ['turn_up'], wait=False), MV(HRO, ['turn_up']), {'wait': 24},
@@ -430,6 +465,7 @@ def rimed_sands():
         ev('RB Sigrun (Flight)', (21, 21), page([]),
            page(fly_offer, 'SIGRUN', 'down', cond=AT(4))),
     ] + t + [
+        *[actor(n, at, k, d, cond=AT(4), until={'var': ['STORY_CHAPTER', 20]}) for k, (n, at, d) in CAMP.items()],
         ev(GLASS, (14, 0), page([]),
            page([IF('!' + RUIN, [lay(glass)]), {'wait': 1200}], cond=AT(4), trigger='parallel', through=True),
            page([IF('!' + RUIN, [lay(glass), tiles(*white)]), {'wait': 1200}], cond=dict(AT(4), self='A'), trigger='parallel', through=True)),

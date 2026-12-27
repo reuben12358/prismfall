@@ -2130,3 +2130,99 @@ events:
     commands:
     - {text: 'Hirdman Bjorn: Look toward the eastern water at dawn—they say the north wind''s herald walks right across the waves.'}
   story: glass_horizon_road_trainers
+- type: event
+  name: RB Mila (Rimeholt brazier)
+  at: [25, 25]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_tessa_split)'}
+    - if: pfm?(:rb_ch10_brew)
+      then: ['\pf[MILA,neutral]Mila: There''s more in the pot. Whalebone Keep can wait till you can feel your hands.']
+      else:
+      - move:
+          who: RB Mila (Rimeholt brazier)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: RB Tessa (Rimeholt brazier)
+          route: [turn_left]
+          wait: true
+      - '\pf[MILA,neutral]Mila: Drink the ginger brew, Tessa. Your teeth are clicking like loose sled-bolts.'
+      - '\pf[TESSA,deadpan]Tessa: I''m fine. I just want a map of Solis''s vent shafts before dawn.'
+      - move:
+          who: RB Mila (Rimeholt brazier)
+          route: [face_player]
+          wait: true
+      - {se: GUI storage put down}
+      - {wait: 6}
+      - move:
+          who: RB Mila (Rimeholt brazier)
+          route: [turn_right]
+          wait: true
+      - '\pf[MILA,happy]Mila: Nobody reads maps with blue fingers. Even \PN took a mug.'
+      - {wait: 16}
+      - '\pf[TESSA,blush]Tessa: ...Fine. If you tell Roman I shivered, I''m burning your cowbells.'
+      - {script: $player.heal_party}
+      - {script: 'pfm_set(:rb_ch10_brew)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: MILA, dir: right}
+    cond:
+      var: [RB_CH10_STEP, 2]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH10_STEP, 3]
+  story: reboot_ch10
+- type: event
+  name: RB Tessa (Rimeholt brazier)
+  at: [27, 25]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_tessa_split)'}
+    - if: pfm?(:rb_ch10_brew)
+      then: ['\pf[MILA,neutral]Mila: There''s more in the pot. Whalebone Keep can wait till you can feel your hands.']
+      else:
+      - move:
+          who: RB Mila (Rimeholt brazier)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: RB Tessa (Rimeholt brazier)
+          route: [turn_left]
+          wait: true
+      - '\pf[MILA,neutral]Mila: Drink the ginger brew, Tessa. Your teeth are clicking like loose sled-bolts.'
+      - '\pf[TESSA,deadpan]Tessa: I''m fine. I just want a map of Solis''s vent shafts before dawn.'
+      - move:
+          who: RB Mila (Rimeholt brazier)
+          route: [face_player]
+          wait: true
+      - {se: GUI storage put down}
+      - {wait: 6}
+      - move:
+          who: RB Mila (Rimeholt brazier)
+          route: [turn_right]
+          wait: true
+      - '\pf[MILA,happy]Mila: Nobody reads maps with blue fingers. Even \PN took a mug.'
+      - {wait: 16}
+      - '\pf[TESSA,blush]Tessa: ...Fine. If you tell Roman I shivered, I''m burning your cowbells.'
+      - {script: $player.heal_party}
+      - {script: 'pfm_set(:rb_ch10_brew)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: TESSA, dir: left}
+    cond:
+      var: [RB_CH10_STEP, 2]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH10_STEP, 3]
+  story: reboot_ch10

@@ -841,7 +841,7 @@ events:
       - '\pf[JUNO,panic]Juno: \PN! Hollis split his column on purpose—he''s pushing into the Rootdeep vault for our Meadow Plate!'
       - '\pf[JUNO,angry]Juno: And Roman''s leading the Directorate vanguard straight against the east Market Gates!'
       - '\pf[JUNO,serious]Juno: I can hold one front with Tsareena, you hold the other. Call your line—and don''t look back!'
-      - choices: [Hold the Rootdeep Vault against Hollis, Hold the Market Gates against Roman, 'It''s your town, Juno. You call it.']
+      - choices: [Hold the Rootdeep Vault against Hollis, Hold the Market Gates against Roman, 'It''s your town, Juno. Send me where you need me.']
         branches:
         - - {script: 'pf_choose(:ch9_siege, :vault)'}
           - '\pf[JUNO,serious]Juno: Then the Market Gates are mine! Hold the roots, \PN—don''t let him set one boot on that stone!'
@@ -1341,7 +1341,7 @@ events:
       - '\pf[JUNO,panic]Juno: \PN! Hollis split his column on purpose—he''s pushing into the Rootdeep vault for our Meadow Plate!'
       - '\pf[JUNO,angry]Juno: And Roman''s leading the Directorate vanguard straight against the east Market Gates!'
       - '\pf[JUNO,serious]Juno: I can hold one front with Tsareena, you hold the other. Call your line—and don''t look back!'
-      - choices: [Hold the Rootdeep Vault against Hollis, Hold the Market Gates against Roman, 'It''s your town, Juno. You call it.']
+      - choices: [Hold the Rootdeep Vault against Hollis, Hold the Market Gates against Roman, 'It''s your town, Juno. Send me where you need me.']
         branches:
         - - {script: 'pf_choose(:ch9_siege, :vault)'}
           - '\pf[JUNO,serious]Juno: Then the Market Gates are mine! Hold the roots, \PN—don''t let him set one boot on that stone!'
@@ -1862,7 +1862,7 @@ events:
       - '\pf[JUNO,panic]Juno: \PN! Hollis split his column on purpose—he''s pushing into the Rootdeep vault for our Meadow Plate!'
       - '\pf[JUNO,angry]Juno: And Roman''s leading the Directorate vanguard straight against the east Market Gates!'
       - '\pf[JUNO,serious]Juno: I can hold one front with Tsareena, you hold the other. Call your line—and don''t look back!'
-      - choices: [Hold the Rootdeep Vault against Hollis, Hold the Market Gates against Roman, 'It''s your town, Juno. You call it.']
+      - choices: [Hold the Rootdeep Vault against Hollis, Hold the Market Gates against Roman, 'It''s your town, Juno. Send me where you need me.']
         branches:
         - - {script: 'pf_choose(:ch9_siege, :vault)'}
           - '\pf[JUNO,serious]Juno: Then the Market Gates are mine! Hold the roots, \PN—don''t let him set one boot on that stone!'
@@ -2364,7 +2364,7 @@ events:
       - '\pf[JUNO,panic]Juno: \PN! Hollis split his column on purpose—he''s pushing into the Rootdeep vault for our Meadow Plate!'
       - '\pf[JUNO,angry]Juno: And Roman''s leading the Directorate vanguard straight against the east Market Gates!'
       - '\pf[JUNO,serious]Juno: I can hold one front with Tsareena, you hold the other. Call your line—and don''t look back!'
-      - choices: [Hold the Rootdeep Vault against Hollis, Hold the Market Gates against Roman, 'It''s your town, Juno. You call it.']
+      - choices: [Hold the Rootdeep Vault against Hollis, Hold the Market Gates against Roman, 'It''s your town, Juno. Send me where you need me.']
         branches:
         - - {script: 'pf_choose(:ch9_siege, :vault)'}
           - '\pf[JUNO,serious]Juno: Then the Market Gates are mine! Hold the roots, \PN—don''t let him set one boot on that stone!'
@@ -2866,7 +2866,7 @@ events:
       - '\pf[JUNO,panic]Juno: \PN! Hollis split his column on purpose—he''s pushing into the Rootdeep vault for our Meadow Plate!'
       - '\pf[JUNO,angry]Juno: And Roman''s leading the Directorate vanguard straight against the east Market Gates!'
       - '\pf[JUNO,serious]Juno: I can hold one front with Tsareena, you hold the other. Call your line—and don''t look back!'
-      - choices: [Hold the Rootdeep Vault against Hollis, Hold the Market Gates against Roman, 'It''s your town, Juno. You call it.']
+      - choices: [Hold the Rootdeep Vault against Hollis, Hold the Market Gates against Roman, 'It''s your town, Juno. Send me where you need me.']
         branches:
         - - {script: 'pf_choose(:ch9_siege, :vault)'}
           - '\pf[JUNO,serious]Juno: Then the Market Gates are mine! Hold the roots, \PN—don''t let him set one boot on that stone!'
@@ -3368,7 +3368,7 @@ events:
       - '\pf[JUNO,panic]Juno: \PN! Hollis split his column on purpose—he''s pushing into the Rootdeep vault for our Meadow Plate!'
       - '\pf[JUNO,angry]Juno: And Roman''s leading the Directorate vanguard straight against the east Market Gates!'
       - '\pf[JUNO,serious]Juno: I can hold one front with Tsareena, you hold the other. Call your line—and don''t look back!'
-      - choices: [Hold the Rootdeep Vault against Hollis, Hold the Market Gates against Roman, 'It''s your town, Juno. You call it.']
+      - choices: [Hold the Rootdeep Vault against Hollis, Hold the Market Gates against Roman, 'It''s your town, Juno. Send me where you need me.']
         branches:
         - - {script: 'pf_choose(:ch9_siege, :vault)'}
           - '\pf[JUNO,serious]Juno: Then the Market Gates are mine! Hold the roots, \PN—don''t let him set one boot on that stone!'
@@ -3919,8 +3919,12 @@ events:
       - - {script: 'Prismfall::Tipping.take(:vex_verdance)'}
         - tone: [-255, -255, -255, 0, 12]
         - {wait: 20}
-        - The door opens on the first try. The book beside it fills itself in.
-        - WENDELL. 11:40.
+        - {se: PC access}
+        - {wait: 16}
+        - {se: Door enter}
+        - {wait: 20}
+        - 'Strongroom Ledger: 11:40. WENDELL.'
+        - {wait: 14}
         - tone: [0, 0, 0, 0, 16]
         - tone: [-255, -255, -255, 0, 12]
         - {wait: 6}

@@ -135,7 +135,7 @@ events:
       - '\pf[HARLAN,angry]Harlan: That''s enough, Orin! Twelve years we held the balance together without stripping a single town bare!'
       - '\pf[ORIN,neutral]Director Orin: You kept the roof from caving in, Harlan. Nobody else in Velmora could have—that''s why I came alone.'
       - '\pf[ORIN,serious]Director Orin: Twelve years of watching the Plates bleed quieter every winter. You call that balance—I call it hospice care.'
-      - '\pf[HARLAN,serious]Harlan: So your cure is draining outer towns, waking sea gods under Lake Rime, and locking us in a cage?!'
+      - '\pf[HARLAN,angry]Harlan: Draining outer towns, waking Kyogre under Lake Rime—that''s your damn cure, Orin?!'
       - '\pf[ORIN,neutral]Director Orin: A cage keeps people breathing until spring. Pride won''t warm a drowned harbour, old friend.'
       - '\pf[ORIN,serious]Director Orin: I didn''t walk up these glass stairs to win an argument. I came for the Mind Plate.'
       - {se: Anim/HyperBeam}
@@ -148,7 +148,15 @@ events:
       - if: Prismfall::Tipping.tipped?
         then:
         - {se: Door close}
-        - Somebody is clapping, slowly, behind one of the mirrors.
+        - {wait: 14}
+        - {se: clap}
+        - {wait: 14}
+        - {se: clap}
+        - {wait: 14}
+        - {se: clap}
+        - {wait: 14}
+        - {se: clap}
+        - {wait: 14}
         - '\pf[VEX,smug]Vex: Don''t mind me. I only came to see which one of them you''d pick.'
         - 'Vex: Two old men, fighting over who gets to keep it. Twelve years of this. Neither of them has looked at you once.'
         - if: Prismfall::Tipping.took?(:vex_lumen)
@@ -1194,7 +1202,7 @@ events:
       - '\pf[HARLAN,angry]Harlan: That''s enough, Orin! Twelve years we held the balance together without stripping a single town bare!'
       - '\pf[ORIN,neutral]Director Orin: You kept the roof from caving in, Harlan. Nobody else in Velmora could have—that''s why I came alone.'
       - '\pf[ORIN,serious]Director Orin: Twelve years of watching the Plates bleed quieter every winter. You call that balance—I call it hospice care.'
-      - '\pf[HARLAN,serious]Harlan: So your cure is draining outer towns, waking sea gods under Lake Rime, and locking us in a cage?!'
+      - '\pf[HARLAN,angry]Harlan: Draining outer towns, waking Kyogre under Lake Rime—that''s your damn cure, Orin?!'
       - '\pf[ORIN,neutral]Director Orin: A cage keeps people breathing until spring. Pride won''t warm a drowned harbour, old friend.'
       - '\pf[ORIN,serious]Director Orin: I didn''t walk up these glass stairs to win an argument. I came for the Mind Plate.'
       - {se: Anim/HyperBeam}
@@ -1207,7 +1215,15 @@ events:
       - if: Prismfall::Tipping.tipped?
         then:
         - {se: Door close}
-        - Somebody is clapping, slowly, behind one of the mirrors.
+        - {wait: 14}
+        - {se: clap}
+        - {wait: 14}
+        - {se: clap}
+        - {wait: 14}
+        - {se: clap}
+        - {wait: 14}
+        - {se: clap}
+        - {wait: 14}
         - '\pf[VEX,smug]Vex: Don''t mind me. I only came to see which one of them you''d pick.'
         - 'Vex: Two old men, fighting over who gets to keep it. Twelve years of this. Neither of them has looked at you once.'
         - if: Prismfall::Tipping.took?(:vex_lumen)
@@ -2234,7 +2250,7 @@ events:
       - '\pf[HARLAN,angry]Harlan: That''s enough, Orin! Twelve years we held the balance together without stripping a single town bare!'
       - '\pf[ORIN,neutral]Director Orin: You kept the roof from caving in, Harlan. Nobody else in Velmora could have—that''s why I came alone.'
       - '\pf[ORIN,serious]Director Orin: Twelve years of watching the Plates bleed quieter every winter. You call that balance—I call it hospice care.'
-      - '\pf[HARLAN,serious]Harlan: So your cure is draining outer towns, waking sea gods under Lake Rime, and locking us in a cage?!'
+      - '\pf[HARLAN,angry]Harlan: Draining outer towns, waking Kyogre under Lake Rime—that''s your damn cure, Orin?!'
       - '\pf[ORIN,neutral]Director Orin: A cage keeps people breathing until spring. Pride won''t warm a drowned harbour, old friend.'
       - '\pf[ORIN,serious]Director Orin: I didn''t walk up these glass stairs to win an argument. I came for the Mind Plate.'
       - {se: Anim/HyperBeam}
@@ -2247,7 +2263,15 @@ events:
       - if: Prismfall::Tipping.tipped?
         then:
         - {se: Door close}
-        - Somebody is clapping, slowly, behind one of the mirrors.
+        - {wait: 14}
+        - {se: clap}
+        - {wait: 14}
+        - {se: clap}
+        - {wait: 14}
+        - {se: clap}
+        - {wait: 14}
+        - {se: clap}
+        - {wait: 14}
         - '\pf[VEX,smug]Vex: Don''t mind me. I only came to see which one of them you''d pick.'
         - 'Vex: Two old men, fighting over who gets to keep it. Twelve years of this. Neither of them has looked at you once.'
         - if: Prismfall::Tipping.took?(:vex_lumen)
@@ -3275,7 +3299,7 @@ events:
       - '\pf[HARLAN,angry]Harlan: That''s enough, Orin! Twelve years we held the balance together without stripping a single town bare!'
       - '\pf[ORIN,neutral]Director Orin: You kept the roof from caving in, Harlan. Nobody else in Velmora could have—that''s why I came alone.'
       - '\pf[ORIN,serious]Director Orin: Twelve years of watching the Plates bleed quieter every winter. You call that balance—I call it hospice care.'
-      - '\pf[HARLAN,serious]Harlan: So your cure is draining outer towns, waking sea gods under Lake Rime, and locking us in a cage?!'
+      - '\pf[HARLAN,angry]Harlan: Draining outer towns, waking Kyogre under Lake Rime—that''s your damn cure, Orin?!'
       - '\pf[ORIN,neutral]Director Orin: A cage keeps people breathing until spring. Pride won''t warm a drowned harbour, old friend.'
       - '\pf[ORIN,serious]Director Orin: I didn''t walk up these glass stairs to win an argument. I came for the Mind Plate.'
       - {se: Anim/HyperBeam}
@@ -3288,7 +3312,15 @@ events:
       - if: Prismfall::Tipping.tipped?
         then:
         - {se: Door close}
-        - Somebody is clapping, slowly, behind one of the mirrors.
+        - {wait: 14}
+        - {se: clap}
+        - {wait: 14}
+        - {se: clap}
+        - {wait: 14}
+        - {se: clap}
+        - {wait: 14}
+        - {se: clap}
+        - {wait: 14}
         - '\pf[VEX,smug]Vex: Don''t mind me. I only came to see which one of them you''d pick.'
         - 'Vex: Two old men, fighting over who gets to keep it. Twelve years of this. Neither of them has looked at you once.'
         - if: Prismfall::Tipping.took?(:vex_lumen)
@@ -4316,7 +4348,7 @@ events:
       - '\pf[HARLAN,angry]Harlan: That''s enough, Orin! Twelve years we held the balance together without stripping a single town bare!'
       - '\pf[ORIN,neutral]Director Orin: You kept the roof from caving in, Harlan. Nobody else in Velmora could have—that''s why I came alone.'
       - '\pf[ORIN,serious]Director Orin: Twelve years of watching the Plates bleed quieter every winter. You call that balance—I call it hospice care.'
-      - '\pf[HARLAN,serious]Harlan: So your cure is draining outer towns, waking sea gods under Lake Rime, and locking us in a cage?!'
+      - '\pf[HARLAN,angry]Harlan: Draining outer towns, waking Kyogre under Lake Rime—that''s your damn cure, Orin?!'
       - '\pf[ORIN,neutral]Director Orin: A cage keeps people breathing until spring. Pride won''t warm a drowned harbour, old friend.'
       - '\pf[ORIN,serious]Director Orin: I didn''t walk up these glass stairs to win an argument. I came for the Mind Plate.'
       - {se: Anim/HyperBeam}
@@ -4329,7 +4361,15 @@ events:
       - if: Prismfall::Tipping.tipped?
         then:
         - {se: Door close}
-        - Somebody is clapping, slowly, behind one of the mirrors.
+        - {wait: 14}
+        - {se: clap}
+        - {wait: 14}
+        - {se: clap}
+        - {wait: 14}
+        - {se: clap}
+        - {wait: 14}
+        - {se: clap}
+        - {wait: 14}
         - '\pf[VEX,smug]Vex: Don''t mind me. I only came to see which one of them you''d pick.'
         - 'Vex: Two old men, fighting over who gets to keep it. Twelve years of this. Neither of them has looked at you once.'
         - if: Prismfall::Tipping.took?(:vex_lumen)

@@ -219,7 +219,7 @@ events:
       - '\pf[SOLIS,serious]Dr. Solis: Extraordinary... Lake Rime''s shelf was never inert bedrock. The Icicle Plate pinned a tidal counter-weight!'
       - '\pf[SOLIS,happy]Dr. Solis: Extracting it has awakened the Sea Basin itself—Kyogre! Record every reading before the abyssal pressure spikes!'
       - '\pf[MILA,panic]Mila: \PN! Look through the north gallery—Kyogre''s storm-front is roaring straight down the Hoarwood toward FROSTWICK!'
-      - '\pf[MILA,angry]Mila: Gran won''t leave the waystation! She keeps that stove lit for lost travellers—she''ll never evacuate in time!'
+      - '\pf[MILA,panic]Mila: Damn it, Gran won''t leave that stove! That storm''s going to bury Frostwick alive!'
       - '\pf[MILA,sad]Mila: We can''t save Frostwick AND stop Solis down here... \PN, we can''t be in two places at once!'
       - {script: 'Prismfall::StageTableau.hide'}
       - if: pf_chose?(:ch8_reids_bridge, :cover)
@@ -234,10 +234,10 @@ events:
             - down
             - down
             wait: true
-        - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full, \PN!'
-        - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you drop out of?!'
-        - '\pf[REID,serious]Reid: Frostwick''s sled-pack is holding the Hoarwood pass. They''ve got an hour in them. Not the night.'
-        - 'Reid: I''m going straight back to them. Guess covering for me wasn''t such a bad bet after all, huh?'
+        - '\pf[REID,happy]Reid: Quit staring like I''m a ghost! Told you on that bridge I owed you one, \PN.'
+        - '\pf[MILA,shocked]Mila: Reid?! How did you get past Anja''s ice-locks without freezing solid?!'
+        - '\pf[REID,serious]Reid: Rode in behind Frostwick''s sled-pack. They''ve got the Hoarwood pass pinned for an hour.'
+        - 'Reid: One hour, not all night! I''m riding back up to buy Gran time. Make yours count!'
         - move:
             who: RB Reid (IceVault)
             route:
@@ -246,7 +246,7 @@ events:
             - up
             - {opacity: 0}
             wait: true
-        - '\pf[MILA,sad]Mila: An hour, \PN. We still can''t be in two places.'
+        - '\pf[MILA,sad]Mila: One hour before that snow-wall breaks. Still leaves one call, \PN—Gran, or Solis.'
       - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis, Cut Dr. Solis's drill cables right on the ice lip]
         branches:
         - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
@@ -298,7 +298,7 @@ events:
       - '\pf[MILA,angry]Mila: It only just woke up!'
       - '\pf[ANJA,deadpan]Anja: Or the sea''s that way. Behind a wall I''d rather keep.'
       - 'Anja: You stopped it, \PN, so it''s up to you. I''ll do it, whatever it is. I might not like it.'
-      - choices: [Open the sea wall., Put it back to sleep., Leave it be.]
+      - choices: [Open the sea wall., Put it back to sleep., Put out the lamps. Everybody off the ice.]
         branches:
         - - {script: 'pf_choose(:ch10_kyogre, :sea)'}
           - '\pf[ANJA,sad]Anja: That wall''s older than the town. ...All right. Mind your heads.'
@@ -340,13 +340,17 @@ events:
           - '\pf[ANJA,shocked]Anja: That''s the shelf. It turned over, going down. It''s sheared the whole southern shelf clean across the strait, into Ossaria''s
             dunes!'
         - - {script: 'pf_choose(:ch10_kyogre, :stay)'}
-          - '\pf[ANJA,neutral]Anja: ...So we just sit here?'
+          - {se: Switch}
+          - {script: 'Prismfall::WarmLights.put_out'}
+          - tone: [-104, -100, -64, 40, 10]
+          - {wait: 16}
+          - '\pf[ANJA,shocked]Anja: You''ve put out every lamp in my vault! And if it stays in this harbour, my boats starve.'
           - if: pf_chose?(:ch10_mila_split, :save_frostwick)
-            then: ['\pf[MILA,serious]Mila: Ten minutes. Then I''m going down that hill to Gran with you or without you.']
+            then: ['\pf[MILA,serious]Mila: Ten minutes in the dark. Then I''m going down that hill to Gran, with you or without you.']
             else:
             - if: pf_chose?(:ch10_mila_split, :stop_solis)
-              then: ['\pf[MILA,sad]Mila: Gran''s under that storm, and I left her there. ...Ten minutes. Then I''m going, and nobody talk to me on the way.']
-              else: ['\pf[MILA,neutral]Mila: Yeah. I think we just sit here.']
+              then: ['\pf[MILA,sad]Mila: Gran''s under that storm, and I left her there. Ten minutes in the dark. Not a second longer.']
+              else: ['\pf[MILA,neutral]Mila: Ten minutes in the dark, then. Nobody talk to it.']
           - tone: [-255, -255, -255, 0, 16]
           - {wait: 20}
           - {wait: 80}
@@ -358,6 +362,7 @@ events:
               - {opacity: 0}
               wait: true
           - {script: pbScrollMapToPlayer(6)}
+          - {script: 'Prismfall::WarmLights.light_up'}
           - tone: [0, 0, 0, 0, 16]
           - {wait: 16}
           - '\pf[ANJA,shocked]Anja: It''s gone. I looked down to pour the tea, and it''s gone.'
@@ -419,7 +424,7 @@ events:
       - '\pf[SOLIS,serious]Dr. Solis: Extraordinary... Lake Rime''s shelf was never inert bedrock. The Icicle Plate pinned a tidal counter-weight!'
       - '\pf[SOLIS,happy]Dr. Solis: Extracting it has awakened the Sea Basin itself—Kyogre! Record every reading before the abyssal pressure spikes!'
       - '\pf[MILA,panic]Mila: \PN! Look through the north gallery—Kyogre''s storm-front is roaring straight down the Hoarwood toward FROSTWICK!'
-      - '\pf[MILA,angry]Mila: Gran won''t leave the waystation! She keeps that stove lit for lost travellers—she''ll never evacuate in time!'
+      - '\pf[MILA,panic]Mila: Damn it, Gran won''t leave that stove! That storm''s going to bury Frostwick alive!'
       - '\pf[MILA,sad]Mila: We can''t save Frostwick AND stop Solis down here... \PN, we can''t be in two places at once!'
       - {script: 'Prismfall::StageTableau.hide'}
       - if: pf_chose?(:ch8_reids_bridge, :cover)
@@ -434,10 +439,10 @@ events:
             - down
             - down
             wait: true
-        - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full, \PN!'
-        - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you drop out of?!'
-        - '\pf[REID,serious]Reid: Frostwick''s sled-pack is holding the Hoarwood pass. They''ve got an hour in them. Not the night.'
-        - 'Reid: I''m going straight back to them. Guess covering for me wasn''t such a bad bet after all, huh?'
+        - '\pf[REID,happy]Reid: Quit staring like I''m a ghost! Told you on that bridge I owed you one, \PN.'
+        - '\pf[MILA,shocked]Mila: Reid?! How did you get past Anja''s ice-locks without freezing solid?!'
+        - '\pf[REID,serious]Reid: Rode in behind Frostwick''s sled-pack. They''ve got the Hoarwood pass pinned for an hour.'
+        - 'Reid: One hour, not all night! I''m riding back up to buy Gran time. Make yours count!'
         - move:
             who: RB Reid (IceVault)
             route:
@@ -446,7 +451,7 @@ events:
             - up
             - {opacity: 0}
             wait: true
-        - '\pf[MILA,sad]Mila: An hour, \PN. We still can''t be in two places.'
+        - '\pf[MILA,sad]Mila: One hour before that snow-wall breaks. Still leaves one call, \PN—Gran, or Solis.'
       - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis, Cut Dr. Solis's drill cables right on the ice lip]
         branches:
         - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
@@ -498,7 +503,7 @@ events:
       - '\pf[MILA,angry]Mila: It only just woke up!'
       - '\pf[ANJA,deadpan]Anja: Or the sea''s that way. Behind a wall I''d rather keep.'
       - 'Anja: You stopped it, \PN, so it''s up to you. I''ll do it, whatever it is. I might not like it.'
-      - choices: [Open the sea wall., Put it back to sleep., Leave it be.]
+      - choices: [Open the sea wall., Put it back to sleep., Put out the lamps. Everybody off the ice.]
         branches:
         - - {script: 'pf_choose(:ch10_kyogre, :sea)'}
           - '\pf[ANJA,sad]Anja: That wall''s older than the town. ...All right. Mind your heads.'
@@ -540,13 +545,17 @@ events:
           - '\pf[ANJA,shocked]Anja: That''s the shelf. It turned over, going down. It''s sheared the whole southern shelf clean across the strait, into Ossaria''s
             dunes!'
         - - {script: 'pf_choose(:ch10_kyogre, :stay)'}
-          - '\pf[ANJA,neutral]Anja: ...So we just sit here?'
+          - {se: Switch}
+          - {script: 'Prismfall::WarmLights.put_out'}
+          - tone: [-104, -100, -64, 40, 10]
+          - {wait: 16}
+          - '\pf[ANJA,shocked]Anja: You''ve put out every lamp in my vault! And if it stays in this harbour, my boats starve.'
           - if: pf_chose?(:ch10_mila_split, :save_frostwick)
-            then: ['\pf[MILA,serious]Mila: Ten minutes. Then I''m going down that hill to Gran with you or without you.']
+            then: ['\pf[MILA,serious]Mila: Ten minutes in the dark. Then I''m going down that hill to Gran, with you or without you.']
             else:
             - if: pf_chose?(:ch10_mila_split, :stop_solis)
-              then: ['\pf[MILA,sad]Mila: Gran''s under that storm, and I left her there. ...Ten minutes. Then I''m going, and nobody talk to me on the way.']
-              else: ['\pf[MILA,neutral]Mila: Yeah. I think we just sit here.']
+              then: ['\pf[MILA,sad]Mila: Gran''s under that storm, and I left her there. Ten minutes in the dark. Not a second longer.']
+              else: ['\pf[MILA,neutral]Mila: Ten minutes in the dark, then. Nobody talk to it.']
           - tone: [-255, -255, -255, 0, 16]
           - {wait: 20}
           - {wait: 80}
@@ -558,6 +567,7 @@ events:
               - {opacity: 0}
               wait: true
           - {script: pbScrollMapToPlayer(6)}
+          - {script: 'Prismfall::WarmLights.light_up'}
           - tone: [0, 0, 0, 0, 16]
           - {wait: 16}
           - '\pf[ANJA,shocked]Anja: It''s gone. I looked down to pour the tea, and it''s gone.'
@@ -639,7 +649,7 @@ events:
       - '\pf[SOLIS,serious]Dr. Solis: Extraordinary... Lake Rime''s shelf was never inert bedrock. The Icicle Plate pinned a tidal counter-weight!'
       - '\pf[SOLIS,happy]Dr. Solis: Extracting it has awakened the Sea Basin itself—Kyogre! Record every reading before the abyssal pressure spikes!'
       - '\pf[MILA,panic]Mila: \PN! Look through the north gallery—Kyogre''s storm-front is roaring straight down the Hoarwood toward FROSTWICK!'
-      - '\pf[MILA,angry]Mila: Gran won''t leave the waystation! She keeps that stove lit for lost travellers—she''ll never evacuate in time!'
+      - '\pf[MILA,panic]Mila: Damn it, Gran won''t leave that stove! That storm''s going to bury Frostwick alive!'
       - '\pf[MILA,sad]Mila: We can''t save Frostwick AND stop Solis down here... \PN, we can''t be in two places at once!'
       - {script: 'Prismfall::StageTableau.hide'}
       - if: pf_chose?(:ch8_reids_bridge, :cover)
@@ -654,10 +664,10 @@ events:
             - down
             - down
             wait: true
-        - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full, \PN!'
-        - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you drop out of?!'
-        - '\pf[REID,serious]Reid: Frostwick''s sled-pack is holding the Hoarwood pass. They''ve got an hour in them. Not the night.'
-        - 'Reid: I''m going straight back to them. Guess covering for me wasn''t such a bad bet after all, huh?'
+        - '\pf[REID,happy]Reid: Quit staring like I''m a ghost! Told you on that bridge I owed you one, \PN.'
+        - '\pf[MILA,shocked]Mila: Reid?! How did you get past Anja''s ice-locks without freezing solid?!'
+        - '\pf[REID,serious]Reid: Rode in behind Frostwick''s sled-pack. They''ve got the Hoarwood pass pinned for an hour.'
+        - 'Reid: One hour, not all night! I''m riding back up to buy Gran time. Make yours count!'
         - move:
             who: RB Reid (IceVault)
             route:
@@ -666,7 +676,7 @@ events:
             - up
             - {opacity: 0}
             wait: true
-        - '\pf[MILA,sad]Mila: An hour, \PN. We still can''t be in two places.'
+        - '\pf[MILA,sad]Mila: One hour before that snow-wall breaks. Still leaves one call, \PN—Gran, or Solis.'
       - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis, Cut Dr. Solis's drill cables right on the ice lip]
         branches:
         - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
@@ -718,7 +728,7 @@ events:
       - '\pf[MILA,angry]Mila: It only just woke up!'
       - '\pf[ANJA,deadpan]Anja: Or the sea''s that way. Behind a wall I''d rather keep.'
       - 'Anja: You stopped it, \PN, so it''s up to you. I''ll do it, whatever it is. I might not like it.'
-      - choices: [Open the sea wall., Put it back to sleep., Leave it be.]
+      - choices: [Open the sea wall., Put it back to sleep., Put out the lamps. Everybody off the ice.]
         branches:
         - - {script: 'pf_choose(:ch10_kyogre, :sea)'}
           - '\pf[ANJA,sad]Anja: That wall''s older than the town. ...All right. Mind your heads.'
@@ -760,13 +770,17 @@ events:
           - '\pf[ANJA,shocked]Anja: That''s the shelf. It turned over, going down. It''s sheared the whole southern shelf clean across the strait, into Ossaria''s
             dunes!'
         - - {script: 'pf_choose(:ch10_kyogre, :stay)'}
-          - '\pf[ANJA,neutral]Anja: ...So we just sit here?'
+          - {se: Switch}
+          - {script: 'Prismfall::WarmLights.put_out'}
+          - tone: [-104, -100, -64, 40, 10]
+          - {wait: 16}
+          - '\pf[ANJA,shocked]Anja: You''ve put out every lamp in my vault! And if it stays in this harbour, my boats starve.'
           - if: pf_chose?(:ch10_mila_split, :save_frostwick)
-            then: ['\pf[MILA,serious]Mila: Ten minutes. Then I''m going down that hill to Gran with you or without you.']
+            then: ['\pf[MILA,serious]Mila: Ten minutes in the dark. Then I''m going down that hill to Gran, with you or without you.']
             else:
             - if: pf_chose?(:ch10_mila_split, :stop_solis)
-              then: ['\pf[MILA,sad]Mila: Gran''s under that storm, and I left her there. ...Ten minutes. Then I''m going, and nobody talk to me on the way.']
-              else: ['\pf[MILA,neutral]Mila: Yeah. I think we just sit here.']
+              then: ['\pf[MILA,sad]Mila: Gran''s under that storm, and I left her there. Ten minutes in the dark. Not a second longer.']
+              else: ['\pf[MILA,neutral]Mila: Ten minutes in the dark, then. Nobody talk to it.']
           - tone: [-255, -255, -255, 0, 16]
           - {wait: 20}
           - {wait: 80}
@@ -778,6 +792,7 @@ events:
               - {opacity: 0}
               wait: true
           - {script: pbScrollMapToPlayer(6)}
+          - {script: 'Prismfall::WarmLights.light_up'}
           - tone: [0, 0, 0, 0, 16]
           - {wait: 16}
           - '\pf[ANJA,shocked]Anja: It''s gone. I looked down to pour the tea, and it''s gone.'
@@ -841,7 +856,7 @@ events:
       - '\pf[SOLIS,serious]Dr. Solis: Extraordinary... Lake Rime''s shelf was never inert bedrock. The Icicle Plate pinned a tidal counter-weight!'
       - '\pf[SOLIS,happy]Dr. Solis: Extracting it has awakened the Sea Basin itself—Kyogre! Record every reading before the abyssal pressure spikes!'
       - '\pf[MILA,panic]Mila: \PN! Look through the north gallery—Kyogre''s storm-front is roaring straight down the Hoarwood toward FROSTWICK!'
-      - '\pf[MILA,angry]Mila: Gran won''t leave the waystation! She keeps that stove lit for lost travellers—she''ll never evacuate in time!'
+      - '\pf[MILA,panic]Mila: Damn it, Gran won''t leave that stove! That storm''s going to bury Frostwick alive!'
       - '\pf[MILA,sad]Mila: We can''t save Frostwick AND stop Solis down here... \PN, we can''t be in two places at once!'
       - {script: 'Prismfall::StageTableau.hide'}
       - if: pf_chose?(:ch8_reids_bridge, :cover)
@@ -856,10 +871,10 @@ events:
             - down
             - down
             wait: true
-        - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full, \PN!'
-        - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you drop out of?!'
-        - '\pf[REID,serious]Reid: Frostwick''s sled-pack is holding the Hoarwood pass. They''ve got an hour in them. Not the night.'
-        - 'Reid: I''m going straight back to them. Guess covering for me wasn''t such a bad bet after all, huh?'
+        - '\pf[REID,happy]Reid: Quit staring like I''m a ghost! Told you on that bridge I owed you one, \PN.'
+        - '\pf[MILA,shocked]Mila: Reid?! How did you get past Anja''s ice-locks without freezing solid?!'
+        - '\pf[REID,serious]Reid: Rode in behind Frostwick''s sled-pack. They''ve got the Hoarwood pass pinned for an hour.'
+        - 'Reid: One hour, not all night! I''m riding back up to buy Gran time. Make yours count!'
         - move:
             who: RB Reid (IceVault)
             route:
@@ -868,7 +883,7 @@ events:
             - up
             - {opacity: 0}
             wait: true
-        - '\pf[MILA,sad]Mila: An hour, \PN. We still can''t be in two places.'
+        - '\pf[MILA,sad]Mila: One hour before that snow-wall breaks. Still leaves one call, \PN—Gran, or Solis.'
       - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis, Cut Dr. Solis's drill cables right on the ice lip]
         branches:
         - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
@@ -920,7 +935,7 @@ events:
       - '\pf[MILA,angry]Mila: It only just woke up!'
       - '\pf[ANJA,deadpan]Anja: Or the sea''s that way. Behind a wall I''d rather keep.'
       - 'Anja: You stopped it, \PN, so it''s up to you. I''ll do it, whatever it is. I might not like it.'
-      - choices: [Open the sea wall., Put it back to sleep., Leave it be.]
+      - choices: [Open the sea wall., Put it back to sleep., Put out the lamps. Everybody off the ice.]
         branches:
         - - {script: 'pf_choose(:ch10_kyogre, :sea)'}
           - '\pf[ANJA,sad]Anja: That wall''s older than the town. ...All right. Mind your heads.'
@@ -962,13 +977,17 @@ events:
           - '\pf[ANJA,shocked]Anja: That''s the shelf. It turned over, going down. It''s sheared the whole southern shelf clean across the strait, into Ossaria''s
             dunes!'
         - - {script: 'pf_choose(:ch10_kyogre, :stay)'}
-          - '\pf[ANJA,neutral]Anja: ...So we just sit here?'
+          - {se: Switch}
+          - {script: 'Prismfall::WarmLights.put_out'}
+          - tone: [-104, -100, -64, 40, 10]
+          - {wait: 16}
+          - '\pf[ANJA,shocked]Anja: You''ve put out every lamp in my vault! And if it stays in this harbour, my boats starve.'
           - if: pf_chose?(:ch10_mila_split, :save_frostwick)
-            then: ['\pf[MILA,serious]Mila: Ten minutes. Then I''m going down that hill to Gran with you or without you.']
+            then: ['\pf[MILA,serious]Mila: Ten minutes in the dark. Then I''m going down that hill to Gran, with you or without you.']
             else:
             - if: pf_chose?(:ch10_mila_split, :stop_solis)
-              then: ['\pf[MILA,sad]Mila: Gran''s under that storm, and I left her there. ...Ten minutes. Then I''m going, and nobody talk to me on the way.']
-              else: ['\pf[MILA,neutral]Mila: Yeah. I think we just sit here.']
+              then: ['\pf[MILA,sad]Mila: Gran''s under that storm, and I left her there. Ten minutes in the dark. Not a second longer.']
+              else: ['\pf[MILA,neutral]Mila: Ten minutes in the dark, then. Nobody talk to it.']
           - tone: [-255, -255, -255, 0, 16]
           - {wait: 20}
           - {wait: 80}
@@ -980,6 +999,7 @@ events:
               - {opacity: 0}
               wait: true
           - {script: pbScrollMapToPlayer(6)}
+          - {script: 'Prismfall::WarmLights.light_up'}
           - tone: [0, 0, 0, 0, 16]
           - {wait: 16}
           - '\pf[ANJA,shocked]Anja: It''s gone. I looked down to pour the tea, and it''s gone.'
@@ -1043,7 +1063,7 @@ events:
       - '\pf[SOLIS,serious]Dr. Solis: Extraordinary... Lake Rime''s shelf was never inert bedrock. The Icicle Plate pinned a tidal counter-weight!'
       - '\pf[SOLIS,happy]Dr. Solis: Extracting it has awakened the Sea Basin itself—Kyogre! Record every reading before the abyssal pressure spikes!'
       - '\pf[MILA,panic]Mila: \PN! Look through the north gallery—Kyogre''s storm-front is roaring straight down the Hoarwood toward FROSTWICK!'
-      - '\pf[MILA,angry]Mila: Gran won''t leave the waystation! She keeps that stove lit for lost travellers—she''ll never evacuate in time!'
+      - '\pf[MILA,panic]Mila: Damn it, Gran won''t leave that stove! That storm''s going to bury Frostwick alive!'
       - '\pf[MILA,sad]Mila: We can''t save Frostwick AND stop Solis down here... \PN, we can''t be in two places at once!'
       - {script: 'Prismfall::StageTableau.hide'}
       - if: pf_chose?(:ch8_reids_bridge, :cover)
@@ -1058,10 +1078,10 @@ events:
             - down
             - down
             wait: true
-        - '\pf[REID,happy]Reid: Don''t look like you''ve seen a ghost! Told you on that bridge I''d pay you back in full, \PN!'
-        - '\pf[MILA,shocked]Mila: Reid?! Where on earth did you drop out of?!'
-        - '\pf[REID,serious]Reid: Frostwick''s sled-pack is holding the Hoarwood pass. They''ve got an hour in them. Not the night.'
-        - 'Reid: I''m going straight back to them. Guess covering for me wasn''t such a bad bet after all, huh?'
+        - '\pf[REID,happy]Reid: Quit staring like I''m a ghost! Told you on that bridge I owed you one, \PN.'
+        - '\pf[MILA,shocked]Mila: Reid?! How did you get past Anja''s ice-locks without freezing solid?!'
+        - '\pf[REID,serious]Reid: Rode in behind Frostwick''s sled-pack. They''ve got the Hoarwood pass pinned for an hour.'
+        - 'Reid: One hour, not all night! I''m riding back up to buy Gran time. Make yours count!'
         - move:
             who: RB Reid (IceVault)
             route:
@@ -1070,7 +1090,7 @@ events:
             - up
             - {opacity: 0}
             wait: true
-        - '\pf[MILA,sad]Mila: An hour, \PN. We still can''t be in two places.'
+        - '\pf[MILA,sad]Mila: One hour before that snow-wall breaks. Still leaves one call, \PN—Gran, or Solis.'
       - choices: [Ride the sled-run to save Frostwick, Stay in the Vault to stop Solis, Cut Dr. Solis's drill cables right on the ice lip]
         branches:
         - - {script: 'pf_choose(:ch10_mila_split, :save_frostwick)'}
@@ -1122,7 +1142,7 @@ events:
       - '\pf[MILA,angry]Mila: It only just woke up!'
       - '\pf[ANJA,deadpan]Anja: Or the sea''s that way. Behind a wall I''d rather keep.'
       - 'Anja: You stopped it, \PN, so it''s up to you. I''ll do it, whatever it is. I might not like it.'
-      - choices: [Open the sea wall., Put it back to sleep., Leave it be.]
+      - choices: [Open the sea wall., Put it back to sleep., Put out the lamps. Everybody off the ice.]
         branches:
         - - {script: 'pf_choose(:ch10_kyogre, :sea)'}
           - '\pf[ANJA,sad]Anja: That wall''s older than the town. ...All right. Mind your heads.'
@@ -1164,13 +1184,17 @@ events:
           - '\pf[ANJA,shocked]Anja: That''s the shelf. It turned over, going down. It''s sheared the whole southern shelf clean across the strait, into Ossaria''s
             dunes!'
         - - {script: 'pf_choose(:ch10_kyogre, :stay)'}
-          - '\pf[ANJA,neutral]Anja: ...So we just sit here?'
+          - {se: Switch}
+          - {script: 'Prismfall::WarmLights.put_out'}
+          - tone: [-104, -100, -64, 40, 10]
+          - {wait: 16}
+          - '\pf[ANJA,shocked]Anja: You''ve put out every lamp in my vault! And if it stays in this harbour, my boats starve.'
           - if: pf_chose?(:ch10_mila_split, :save_frostwick)
-            then: ['\pf[MILA,serious]Mila: Ten minutes. Then I''m going down that hill to Gran with you or without you.']
+            then: ['\pf[MILA,serious]Mila: Ten minutes in the dark. Then I''m going down that hill to Gran, with you or without you.']
             else:
             - if: pf_chose?(:ch10_mila_split, :stop_solis)
-              then: ['\pf[MILA,sad]Mila: Gran''s under that storm, and I left her there. ...Ten minutes. Then I''m going, and nobody talk to me on the way.']
-              else: ['\pf[MILA,neutral]Mila: Yeah. I think we just sit here.']
+              then: ['\pf[MILA,sad]Mila: Gran''s under that storm, and I left her there. Ten minutes in the dark. Not a second longer.']
+              else: ['\pf[MILA,neutral]Mila: Ten minutes in the dark, then. Nobody talk to it.']
           - tone: [-255, -255, -255, 0, 16]
           - {wait: 20}
           - {wait: 80}
@@ -1182,6 +1206,7 @@ events:
               - {opacity: 0}
               wait: true
           - {script: pbScrollMapToPlayer(6)}
+          - {script: 'Prismfall::WarmLights.light_up'}
           - tone: [0, 0, 0, 0, 16]
           - {wait: 16}
           - '\pf[ANJA,shocked]Anja: It''s gone. I looked down to pour the tea, and it''s gone.'

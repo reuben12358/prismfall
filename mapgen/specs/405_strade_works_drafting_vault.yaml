@@ -637,7 +637,7 @@ events:
         - '\pf[ROMAN,deadpan]Roman: ...Pass.'
         - '\pf[ORIN,shocked]Director Orin: Excuse me?'
         - '\pf[ROMAN,smug]Roman: You heard me. If I want the Champion''s chair, I''ll take it on the bracket—not after you clear \PN out of my lane.'
-        - '\pf[ROMAN,serious]Roman: And more than that—I despise sloppy math. Anyone writing off three housing blocks as ''thermal margin'' is a hack.'
+        - '\pf[ROMAN,serious]Roman: Worse, it''s sloppy math. Calling three housing blocks ''thermal margin'' is damn hackwork.'
         - move:
             who: player
             route: [turn_right]
@@ -874,7 +874,7 @@ events:
         - '\pf[ROMAN,deadpan]Roman: ...Pass.'
         - '\pf[ORIN,shocked]Director Orin: Excuse me?'
         - '\pf[ROMAN,smug]Roman: You heard me. If I want the Champion''s chair, I''ll take it on the bracket—not after you clear \PN out of my lane.'
-        - '\pf[ROMAN,serious]Roman: And more than that—I despise sloppy math. Anyone writing off three housing blocks as ''thermal margin'' is a hack.'
+        - '\pf[ROMAN,serious]Roman: Worse, it''s sloppy math. Calling three housing blocks ''thermal margin'' is damn hackwork.'
         - move:
             who: player
             route: [turn_right]
@@ -1111,7 +1111,7 @@ events:
         - '\pf[ROMAN,deadpan]Roman: ...Pass.'
         - '\pf[ORIN,shocked]Director Orin: Excuse me?'
         - '\pf[ROMAN,smug]Roman: You heard me. If I want the Champion''s chair, I''ll take it on the bracket—not after you clear \PN out of my lane.'
-        - '\pf[ROMAN,serious]Roman: And more than that—I despise sloppy math. Anyone writing off three housing blocks as ''thermal margin'' is a hack.'
+        - '\pf[ROMAN,serious]Roman: Worse, it''s sloppy math. Calling three housing blocks ''thermal margin'' is damn hackwork.'
         - move:
             who: player
             route: [turn_right]

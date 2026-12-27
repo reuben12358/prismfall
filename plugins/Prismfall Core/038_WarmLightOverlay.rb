@@ -70,9 +70,41 @@ module Prismfall
       0.18
     end
 
+    # For a scene: every lamp on this map out, and lit again (Claude, 2026-12-27; the Ice Vault, Ch10). The glows go, and the flames that
+    # are a tile of their own on top of a brazier (fw_brazier) with them. Leaving the map lights them, too: it loads its tiles again.
+    FLAMES = [19229].freeze
+    class << self; attr_reader :stamp, :dark; end
+    @stamp = 0
+
+    def self.put_out(map = $game_map)
+      return false if !map || !map.data
+      light_up
+      cells = []
+      map.width.times { |x| map.height.times { |y| 3.times { |z| cells << [x, y, z, map.data[x, y, z]] if FLAMES.include?(map.data[x, y, z]) } } }
+      cells.each { |x, y, z, _t| map.data[x, y, z] = 0 }
+      @dark = [map.map_id, cells]
+      @stamp += 1
+      return true
+    end
+
+    def self.light_up(map = $game_map)
+      return false if !@dark
+      @dark[1].each { |x, y, z, t| map.data[x, y, z] = t } if map && map.data && map.map_id == @dark[0]
+      @dark = nil
+      @stamp += 1
+      return true
+    end
+
+    def self.dark?(map)
+      return false if !@dark || !map || @dark[0] != map.map_id
+      x, y, z, _t = @dark[1][0]
+      @dark = nil if x && map.data[x, y, z] != 0         # the map has been loaded again since: they're lit
+      return !@dark.nil?
+    end
+
     def self.scan_map(map)
       list = []
-      return list if !map || !map.data
+      return list if !map || !map.data || dark?(map)
       mid = map.map_id
       if HERO_LIGHTS[mid]
         HERO_LIGHTS[mid].each do |tx, ty, spr, op, flk|
@@ -126,6 +158,7 @@ module Prismfall
       def rebuild(map)
         clear_sprites
         @map = map
+        @stamp = Prismfall::WarmLights.stamp
         return if !@map
         nodes = Prismfall::WarmLights.scan_map(@map)
         return if nodes.empty?
@@ -152,6 +185,7 @@ module Prismfall
       end
 
       def update
+        return rebuild(@map) if @map && @stamp != Prismfall::WarmLights.stamp
         return if @sprites.empty? || !@map
         @tick += 1
         factor = Prismfall::WarmLights.intensity_factor(@map)

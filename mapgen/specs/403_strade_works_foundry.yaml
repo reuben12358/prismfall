@@ -412,7 +412,27 @@ events:
         - {wait: 10}
         - '\pf[HOLLIS,serious]Commander Hollis: Orders from the Director, \PN. The Foundry Floor is sealed until Solis completes the Crucible test-fire.'
         - '\pf[MAGNUS,serious]Magnus: Roman made his call, kid, and my foundries keep ten thousand Cogsworth families fed.'
-        - '\pf[MAGNUS,angry]Magnus: I won''t let some touring challenger wreck my grid on a hunch. Step off my steel—or prove you can break it!'
+        - '\pf[MAGNUS,angry]Magnus: I won''t let some touring challenger wreck my grid on a hunch. Step off my steel!'
+        - move:
+            who: RB Hollis (Foundry)
+            route: [turn_right]
+            wait: false
+        - move:
+            who: RB Magnus (Foundry)
+            route: [turn_left]
+            wait: true
+        - '\pf[HOLLIS,deadpan]Commander Hollis: Still sure you want the front tile, Warden? My boots are cheaper.'
+        - '\pf[MAGNUS,deadpan]Magnus: You''ve got two kids and a pension, Hollis. I''ve got cold steel.'
+        - '\pf[HOLLIS,neutral]Commander Hollis: Tell my wife I was polite about it.'
+        - move:
+            who: RB Hollis (Foundry)
+            route: [turn_down]
+            wait: false
+        - move:
+            who: RB Magnus (Foundry)
+            route: [turn_down]
+            wait: true
+        - '\pf[MAGNUS,serious]Magnus: I''ll tell her you ducked late. Step up, \PN.'
         - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :LEADER_MAGNUS, "Magnus", 50)
           then:
           - {script: 'pfm_set(:rb_ch15_tag_done)'}
@@ -1052,7 +1072,27 @@ events:
         - {wait: 10}
         - '\pf[HOLLIS,serious]Commander Hollis: Orders from the Director, \PN. The Foundry Floor is sealed until Solis completes the Crucible test-fire.'
         - '\pf[MAGNUS,serious]Magnus: Roman made his call, kid, and my foundries keep ten thousand Cogsworth families fed.'
-        - '\pf[MAGNUS,angry]Magnus: I won''t let some touring challenger wreck my grid on a hunch. Step off my steel—or prove you can break it!'
+        - '\pf[MAGNUS,angry]Magnus: I won''t let some touring challenger wreck my grid on a hunch. Step off my steel!'
+        - move:
+            who: RB Hollis (Foundry)
+            route: [turn_right]
+            wait: false
+        - move:
+            who: RB Magnus (Foundry)
+            route: [turn_left]
+            wait: true
+        - '\pf[HOLLIS,deadpan]Commander Hollis: Still sure you want the front tile, Warden? My boots are cheaper.'
+        - '\pf[MAGNUS,deadpan]Magnus: You''ve got two kids and a pension, Hollis. I''ve got cold steel.'
+        - '\pf[HOLLIS,neutral]Commander Hollis: Tell my wife I was polite about it.'
+        - move:
+            who: RB Hollis (Foundry)
+            route: [turn_down]
+            wait: false
+        - move:
+            who: RB Magnus (Foundry)
+            route: [turn_down]
+            wait: true
+        - '\pf[MAGNUS,serious]Magnus: I''ll tell her you ducked late. Step up, \PN.'
         - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :LEADER_MAGNUS, "Magnus", 50)
           then:
           - {script: 'pfm_set(:rb_ch15_tag_done)'}
@@ -1692,7 +1732,27 @@ events:
         - {wait: 10}
         - '\pf[HOLLIS,serious]Commander Hollis: Orders from the Director, \PN. The Foundry Floor is sealed until Solis completes the Crucible test-fire.'
         - '\pf[MAGNUS,serious]Magnus: Roman made his call, kid, and my foundries keep ten thousand Cogsworth families fed.'
-        - '\pf[MAGNUS,angry]Magnus: I won''t let some touring challenger wreck my grid on a hunch. Step off my steel—or prove you can break it!'
+        - '\pf[MAGNUS,angry]Magnus: I won''t let some touring challenger wreck my grid on a hunch. Step off my steel!'
+        - move:
+            who: RB Hollis (Foundry)
+            route: [turn_right]
+            wait: false
+        - move:
+            who: RB Magnus (Foundry)
+            route: [turn_left]
+            wait: true
+        - '\pf[HOLLIS,deadpan]Commander Hollis: Still sure you want the front tile, Warden? My boots are cheaper.'
+        - '\pf[MAGNUS,deadpan]Magnus: You''ve got two kids and a pension, Hollis. I''ve got cold steel.'
+        - '\pf[HOLLIS,neutral]Commander Hollis: Tell my wife I was polite about it.'
+        - move:
+            who: RB Hollis (Foundry)
+            route: [turn_down]
+            wait: false
+        - move:
+            who: RB Magnus (Foundry)
+            route: [turn_down]
+            wait: true
+        - '\pf[MAGNUS,serious]Magnus: I''ll tell her you ducked late. Step up, \PN.'
         - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :LEADER_MAGNUS, "Magnus", 50)
           then:
           - {script: 'pfm_set(:rb_ch15_tag_done)'}
@@ -2828,7 +2888,27 @@ events:
         - {wait: 10}
         - '\pf[HOLLIS,serious]Commander Hollis: Orders from the Director, \PN. The Foundry Floor is sealed until Solis completes the Crucible test-fire.'
         - '\pf[MAGNUS,serious]Magnus: Roman made his call, kid, and my foundries keep ten thousand Cogsworth families fed.'
-        - '\pf[MAGNUS,angry]Magnus: I won''t let some touring challenger wreck my grid on a hunch. Step off my steel—or prove you can break it!'
+        - '\pf[MAGNUS,angry]Magnus: I won''t let some touring challenger wreck my grid on a hunch. Step off my steel!'
+        - move:
+            who: RB Hollis (Foundry)
+            route: [turn_right]
+            wait: false
+        - move:
+            who: RB Magnus (Foundry)
+            route: [turn_left]
+            wait: true
+        - '\pf[HOLLIS,deadpan]Commander Hollis: Still sure you want the front tile, Warden? My boots are cheaper.'
+        - '\pf[MAGNUS,deadpan]Magnus: You''ve got two kids and a pension, Hollis. I''ve got cold steel.'
+        - '\pf[HOLLIS,neutral]Commander Hollis: Tell my wife I was polite about it.'
+        - move:
+            who: RB Hollis (Foundry)
+            route: [turn_down]
+            wait: false
+        - move:
+            who: RB Magnus (Foundry)
+            route: [turn_down]
+            wait: true
+        - '\pf[MAGNUS,serious]Magnus: I''ll tell her you ducked late. Step up, \PN.'
         - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :LEADER_MAGNUS, "Magnus", 50)
           then:
           - {script: 'pfm_set(:rb_ch15_tag_done)'}
@@ -3468,7 +3548,27 @@ events:
         - {wait: 10}
         - '\pf[HOLLIS,serious]Commander Hollis: Orders from the Director, \PN. The Foundry Floor is sealed until Solis completes the Crucible test-fire.'
         - '\pf[MAGNUS,serious]Magnus: Roman made his call, kid, and my foundries keep ten thousand Cogsworth families fed.'
-        - '\pf[MAGNUS,angry]Magnus: I won''t let some touring challenger wreck my grid on a hunch. Step off my steel—or prove you can break it!'
+        - '\pf[MAGNUS,angry]Magnus: I won''t let some touring challenger wreck my grid on a hunch. Step off my steel!'
+        - move:
+            who: RB Hollis (Foundry)
+            route: [turn_right]
+            wait: false
+        - move:
+            who: RB Magnus (Foundry)
+            route: [turn_left]
+            wait: true
+        - '\pf[HOLLIS,deadpan]Commander Hollis: Still sure you want the front tile, Warden? My boots are cheaper.'
+        - '\pf[MAGNUS,deadpan]Magnus: You''ve got two kids and a pension, Hollis. I''ve got cold steel.'
+        - '\pf[HOLLIS,neutral]Commander Hollis: Tell my wife I was polite about it.'
+        - move:
+            who: RB Hollis (Foundry)
+            route: [turn_down]
+            wait: false
+        - move:
+            who: RB Magnus (Foundry)
+            route: [turn_down]
+            wait: true
+        - '\pf[MAGNUS,serious]Magnus: I''ll tell her you ducked late. Step up, \PN.'
         - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :LEADER_MAGNUS, "Magnus", 50)
           then:
           - {script: 'pfm_set(:rb_ch15_tag_done)'}
@@ -4108,7 +4208,27 @@ events:
         - {wait: 10}
         - '\pf[HOLLIS,serious]Commander Hollis: Orders from the Director, \PN. The Foundry Floor is sealed until Solis completes the Crucible test-fire.'
         - '\pf[MAGNUS,serious]Magnus: Roman made his call, kid, and my foundries keep ten thousand Cogsworth families fed.'
-        - '\pf[MAGNUS,angry]Magnus: I won''t let some touring challenger wreck my grid on a hunch. Step off my steel—or prove you can break it!'
+        - '\pf[MAGNUS,angry]Magnus: I won''t let some touring challenger wreck my grid on a hunch. Step off my steel!'
+        - move:
+            who: RB Hollis (Foundry)
+            route: [turn_right]
+            wait: false
+        - move:
+            who: RB Magnus (Foundry)
+            route: [turn_left]
+            wait: true
+        - '\pf[HOLLIS,deadpan]Commander Hollis: Still sure you want the front tile, Warden? My boots are cheaper.'
+        - '\pf[MAGNUS,deadpan]Magnus: You''ve got two kids and a pension, Hollis. I''ve got cold steel.'
+        - '\pf[HOLLIS,neutral]Commander Hollis: Tell my wife I was polite about it.'
+        - move:
+            who: RB Hollis (Foundry)
+            route: [turn_down]
+            wait: false
+        - move:
+            who: RB Magnus (Foundry)
+            route: [turn_down]
+            wait: true
+        - '\pf[MAGNUS,serious]Magnus: I''ll tell her you ducked late. Step up, \PN.'
         - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :LEADER_MAGNUS, "Magnus", 50)
           then:
           - {script: 'pfm_set(:rb_ch15_tag_done)'}
@@ -4748,7 +4868,27 @@ events:
         - {wait: 10}
         - '\pf[HOLLIS,serious]Commander Hollis: Orders from the Director, \PN. The Foundry Floor is sealed until Solis completes the Crucible test-fire.'
         - '\pf[MAGNUS,serious]Magnus: Roman made his call, kid, and my foundries keep ten thousand Cogsworth families fed.'
-        - '\pf[MAGNUS,angry]Magnus: I won''t let some touring challenger wreck my grid on a hunch. Step off my steel—or prove you can break it!'
+        - '\pf[MAGNUS,angry]Magnus: I won''t let some touring challenger wreck my grid on a hunch. Step off my steel!'
+        - move:
+            who: RB Hollis (Foundry)
+            route: [turn_right]
+            wait: false
+        - move:
+            who: RB Magnus (Foundry)
+            route: [turn_left]
+            wait: true
+        - '\pf[HOLLIS,deadpan]Commander Hollis: Still sure you want the front tile, Warden? My boots are cheaper.'
+        - '\pf[MAGNUS,deadpan]Magnus: You''ve got two kids and a pension, Hollis. I''ve got cold steel.'
+        - '\pf[HOLLIS,neutral]Commander Hollis: Tell my wife I was polite about it.'
+        - move:
+            who: RB Hollis (Foundry)
+            route: [turn_down]
+            wait: false
+        - move:
+            who: RB Magnus (Foundry)
+            route: [turn_down]
+            wait: true
+        - '\pf[MAGNUS,serious]Magnus: I''ll tell her you ducked late. Step up, \PN.'
         - if: setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :LEADER_MAGNUS, "Magnus", 50)
           then:
           - {script: 'pfm_set(:rb_ch15_tag_done)'}

@@ -220,7 +220,7 @@ events:
           route:
           - jump: [0, 0]
           wait: true
-      - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven living kingdoms and call it rescue!'
+      - '\pf[TESSA,angry]Tessa: Don''t feed me that bullshit! You can''t gut seven living kingdoms and call it rescue!'
       - '\pf[TESSA,angry]Tessa: If a glacier cracks or a marsh poisons tomorrow, do you just write the town off as a rounding error?!'
       - '\pf[SOLIS,serious]Dr. Solis: If we do nothing, all seven fall together—and nobody remains to grade our manners.'
       - {se: GUI storage put down}
@@ -434,7 +434,7 @@ events:
           route:
           - jump: [0, 0]
           wait: true
-      - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven living kingdoms and call it rescue!'
+      - '\pf[TESSA,angry]Tessa: Don''t feed me that bullshit! You can''t gut seven living kingdoms and call it rescue!'
       - '\pf[TESSA,angry]Tessa: If a glacier cracks or a marsh poisons tomorrow, do you just write the town off as a rounding error?!'
       - '\pf[SOLIS,serious]Dr. Solis: If we do nothing, all seven fall together—and nobody remains to grade our manners.'
       - {se: GUI storage put down}
@@ -649,7 +649,7 @@ events:
           route:
           - jump: [0, 0]
           wait: true
-      - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven living kingdoms and call it rescue!'
+      - '\pf[TESSA,angry]Tessa: Don''t feed me that bullshit! You can''t gut seven living kingdoms and call it rescue!'
       - '\pf[TESSA,angry]Tessa: If a glacier cracks or a marsh poisons tomorrow, do you just write the town off as a rounding error?!'
       - '\pf[SOLIS,serious]Dr. Solis: If we do nothing, all seven fall together—and nobody remains to grade our manners.'
       - {se: GUI storage put down}
@@ -865,7 +865,7 @@ events:
           route:
           - jump: [0, 0]
           wait: true
-      - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven living kingdoms and call it rescue!'
+      - '\pf[TESSA,angry]Tessa: Don''t feed me that bullshit! You can''t gut seven living kingdoms and call it rescue!'
       - '\pf[TESSA,angry]Tessa: If a glacier cracks or a marsh poisons tomorrow, do you just write the town off as a rounding error?!'
       - '\pf[SOLIS,serious]Dr. Solis: If we do nothing, all seven fall together—and nobody remains to grade our manners.'
       - {se: GUI storage put down}
@@ -1081,7 +1081,7 @@ events:
           route:
           - jump: [0, 0]
           wait: true
-      - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven living kingdoms and call it rescue!'
+      - '\pf[TESSA,angry]Tessa: Don''t feed me that bullshit! You can''t gut seven living kingdoms and call it rescue!'
       - '\pf[TESSA,angry]Tessa: If a glacier cracks or a marsh poisons tomorrow, do you just write the town off as a rounding error?!'
       - '\pf[SOLIS,serious]Dr. Solis: If we do nothing, all seven fall together—and nobody remains to grade our manners.'
       - {se: GUI storage put down}
@@ -1297,7 +1297,7 @@ events:
           route:
           - jump: [0, 0]
           wait: true
-      - '\pf[TESSA,shocked]Tessa: You can''t rip the climate anchors out of seven living kingdoms and call it rescue!'
+      - '\pf[TESSA,angry]Tessa: Don''t feed me that bullshit! You can''t gut seven living kingdoms and call it rescue!'
       - '\pf[TESSA,angry]Tessa: If a glacier cracks or a marsh poisons tomorrow, do you just write the town off as a rounding error?!'
       - '\pf[SOLIS,serious]Dr. Solis: If we do nothing, all seven fall together—and nobody remains to grade our manners.'
       - {se: GUI storage put down}

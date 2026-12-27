@@ -130,7 +130,7 @@ events:
     move: fixed
   - commands:
     - {script: 'pfm_face("RB Trainer(3) Vex", :player) rescue nil'}
-    - '\pf[TESSA,angry]Tessa: Hey! Turn those cages off! You''re half-cooking every wild Pokémon in these woods!'
+    - '\pf[TESSA,angry]Tessa: Hey! Kill those damn cages! You''re frying every wild Pokémon in these woods!'
     - {script: 'pfm_face("RB Ilana", :player) rescue nil'}
     - '\pf[ILANA,neutral]Ilana: A circuit rookie off the beaten path. How tedious.'
     - 'Ilana: Keep her busy for five minutes, Vex. I have a ferry to catch before Lumen.'
@@ -200,7 +200,7 @@ events:
   - commands:
     - {script: pbNoticePlayer(get_self)}
     - {script: 'pfm_face("RB Trainer(3) Vex", :player) rescue nil'}
-    - '\pf[TESSA,angry]Tessa: Hey! Turn those cages off! You''re half-cooking every wild Pokémon in these woods!'
+    - '\pf[TESSA,angry]Tessa: Hey! Kill those damn cages! You''re frying every wild Pokémon in these woods!'
     - {script: 'pfm_face("RB Ilana", :player) rescue nil'}
     - '\pf[ILANA,neutral]Ilana: A circuit rookie off the beaten path. How tedious.'
     - 'Ilana: Keep her busy for five minutes, Vex. I have a ferry to catch before Lumen.'
@@ -271,7 +271,7 @@ events:
     - {script: pbNoticePlayer(get_self)}
     - 'Patrol Scout: Hey! We''ve got a snoop in the ferns! Boss!'
     - {script: 'pfm_face("RB Trainer(3) Vex", :player) rescue nil'}
-    - '\pf[TESSA,angry]Tessa: Hey! Turn those cages off! You''re half-cooking every wild Pokémon in these woods!'
+    - '\pf[TESSA,angry]Tessa: Hey! Kill those damn cages! You''re frying every wild Pokémon in these woods!'
     - {script: 'pfm_face("RB Ilana", :player) rescue nil'}
     - '\pf[ILANA,neutral]Ilana: A circuit rookie off the beaten path. How tedious.'
     - 'Ilana: Keep her busy for five minutes, Vex. I have a ferry to catch before Lumen.'
@@ -344,7 +344,7 @@ events:
     - {script: pbNoticePlayer(get_self)}
     - 'Patrol Scout: Hey! We''ve got a snoop in the ferns! Boss!'
     - {script: 'pfm_face("RB Trainer(3) Vex", :player) rescue nil'}
-    - '\pf[TESSA,angry]Tessa: Hey! Turn those cages off! You''re half-cooking every wild Pokémon in these woods!'
+    - '\pf[TESSA,angry]Tessa: Hey! Kill those damn cages! You''re frying every wild Pokémon in these woods!'
     - {script: 'pfm_face("RB Ilana", :player) rescue nil'}
     - '\pf[ILANA,neutral]Ilana: A circuit rookie off the beaten path. How tedious.'
     - 'Ilana: Keep her busy for five minutes, Vex. I have a ferry to catch before Lumen.'
@@ -415,7 +415,7 @@ events:
     move: fixed
   - commands:
     - {script: 'pfm_face("RB Trainer(3) Vex", :player) rescue nil'}
-    - '\pf[TESSA,angry]Tessa: Hey! Turn those cages off! You''re half-cooking every wild Pokémon in these woods!'
+    - '\pf[TESSA,angry]Tessa: Hey! Kill those damn cages! You''re frying every wild Pokémon in these woods!'
     - {script: 'pfm_face("RB Ilana", :player) rescue nil'}
     - '\pf[ILANA,neutral]Ilana: A circuit rookie off the beaten path. How tedious.'
     - 'Ilana: Keep her busy for five minutes, Vex. I have a ferry to catch before Lumen.'
@@ -484,7 +484,7 @@ events:
     move: fixed
   - commands:
     - {script: 'pfm_face("RB Trainer(3) Vex", :player) rescue nil'}
-    - '\pf[TESSA,angry]Tessa: Hey! Turn those cages off! You''re half-cooking every wild Pokémon in these woods!'
+    - '\pf[TESSA,angry]Tessa: Hey! Kill those damn cages! You''re frying every wild Pokémon in these woods!'
     - {script: 'pfm_face("RB Ilana", :player) rescue nil'}
     - '\pf[ILANA,neutral]Ilana: A circuit rookie off the beaten path. How tedious.'
     - 'Ilana: Keep her busy for five minutes, Vex. I have a ferry to catch before Lumen.'
@@ -553,7 +553,7 @@ events:
     move: fixed
   - commands:
     - {script: 'pfm_face("RB Trainer(3) Vex", :player) rescue nil'}
-    - '\pf[TESSA,angry]Tessa: Hey! Turn those cages off! You''re half-cooking every wild Pokémon in these woods!'
+    - '\pf[TESSA,angry]Tessa: Hey! Kill those damn cages! You''re frying every wild Pokémon in these woods!'
     - {script: 'pfm_face("RB Ilana", :player) rescue nil'}
     - '\pf[ILANA,neutral]Ilana: A circuit rookie off the beaten path. How tedious.'
     - 'Ilana: Keep her busy for five minutes, Vex. I have a ferry to catch before Lumen.'

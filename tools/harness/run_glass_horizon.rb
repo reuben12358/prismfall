@@ -316,6 +316,28 @@ check("the log is back to the story's own line once it's over", GH.objective.nil
 
 # --- services ----------------------------------------------------------------------------------------------------
 check("egg moves: a line's own, not the ones it knows", GH.egg_moves(Pokemon.new(:GARCHOMP, 100)).length > 3 && GH.egg_moves(Pokemon.new(:DITTO, 100)).empty?)
+# Fernveil's Electivire (531): one egg move for one Heart Scale, and the scale stays yours if nothing was learned
+%i[pbChoosePokemon pbLearnMove pbConfirmMessage].each { |m| Object.send(:alias_method, :"__was_#{m}", m) rescue nil }
+$party_was = $player.party.dup
+tutor = lambda do |party, scales, learns, choose = 0|
+  $player.party.replace(party)
+  $bag.remove(:HEARTSCALE, $bag.quantity(:HEARTSCALE)) if $bag.has?(:HEARTSCALE)
+  $bag.add(:HEARTSCALE, scales) if scales > 0
+  taught = []
+  Object.send(:define_method, :pbChoosePokemon) { |*_a| $game_variables[1] = choose }
+  Object.send(:define_method, :pbConfirmMessage) { |*_a| true }
+  Object.send(:define_method, :pbLearnMove) { |pk, mv, *_a| taught << [pk.species, mv]; learns }
+  was = Prismfall::Trials.method(:pick)
+  Prismfall::Trials.define_singleton_method(:pick) { |*_a| 0 }
+  r = pf_electivire_tutor
+  Prismfall::Trials.define_singleton_method(:pick, was)
+  [r, taught.length, $bag.quantity(:HEARTSCALE)]
+end
+chomp, ditto = Pokemon.new(:GARCHOMP, 50), Pokemon.new(:DITTO, 50)
+got = [tutor.call([chomp], 0, true), tutor.call([chomp], 2, true), tutor.call([chomp], 2, false), tutor.call([ditto], 2, true), tutor.call([chomp], 2, true, -1)]
+check("Fernveil's Electivire: an egg move for a Heart Scale, and only if it's learned", got == [[false, 0, 0], [true, 1, 1], [false, 1, 2], [false, 0, 2], [false, 0, 2]], got.inspect)
+%i[pbChoosePokemon pbLearnMove pbConfirmMessage].each { |m| Object.send(:alias_method, m, :"__was_#{m}") rescue nil }
+$player.party.replace($party_was)
 
 # --- real battles ------------------------------------------------------------------------------------------------
 module Prismfall

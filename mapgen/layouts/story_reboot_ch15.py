@@ -158,7 +158,7 @@ def drafting_vault():
         P('ROMAN', 'deadpan', "...Pass."),
         P('ORIN', 'shocked', "Excuse me?"),
         P('ROMAN', 'smug', "You heard me. If I want the Champion's chair, I'll take it on the bracket—not after you clear \\PN out of my lane."),
-        P('ROMAN', 'serious', "And more than that—I despise sloppy math. Anyone writing off three housing blocks as 'thermal margin' is a hack."),
+        P('ROMAN', 'serious', "Worse, it's sloppy math. Calling three housing blocks 'thermal margin' is damn hackwork."),
         # the folder goes down the table, past Orin, and stops at the end where Magnus is
         MV('player', ['turn_right']), SE('Strength push'),
         MV(PAGE4, [{'speed': 5}, 'right', 'right', 'right'], wait=False), MV(FOLDER, [{'speed': 5}, 'right', 'right', 'right']),
@@ -253,7 +253,13 @@ def foundry_floor():
         SE('Anim/metal'), SHAKE(3, 10, 8), MV(FLOOR_SHUTTER, [{'opacity': 255}]), {'wait': 10},
         P('HOLLIS', 'serious', "Orders from the Director, \\PN. The Foundry Floor is sealed until Solis completes the Crucible test-fire."),
         P('MAGNUS', 'serious', "Roman made his call, kid, and my foundries keep ten thousand Cogsworth families fed."),
-        P('MAGNUS', 'angry', "I won't let some touring challenger wreck my grid on a hunch. Step off my steel—or prove you can break it!"),
+        P('MAGNUS', 'angry', "I won't let some touring challenger wreck my grid on a hunch. Step off my steel!"),
+        MV(FLOOR_HOLLIS, ['turn_right'], wait=False), MV(FLOOR_MAGNUS, ['turn_left']),
+        P('HOLLIS', 'deadpan', "Still sure you want the front tile, Warden? My boots are cheaper."),
+        P('MAGNUS', 'deadpan', "You've got two kids and a pension, Hollis. I've got cold steel."),
+        P('HOLLIS', 'neutral', "Tell my wife I was polite about it."),
+        MV(FLOOR_HOLLIS, ['turn_down'], wait=False), MV(FLOOR_MAGNUS, ['turn_down']),
+        P('MAGNUS', 'serious', "I'll tell her you ducked late. Step up, \\PN."),
         IF('setBattleRule("field", :FACTORY); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 2, :LEADER_MAGNUS, "Magnus", 50)', [
             S('pfm_set(:rb_ch15_tag_done)'),
             SE('Anim/Crash'), SHAKE(4, 9, 12), MV(FLOOR_SHUTTER, ['turn_up', 'wait 8']),

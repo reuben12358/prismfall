@@ -135,7 +135,7 @@ def concourse():
         SE('PC close'), DARK, {'wait': 12},
         SE('Cries/MAGNEMITE'),
         N('Mina', 'Reid! The lights—something\'s shaking under the street!'),
-        P('ROOK', 'angry', 'Everybody off the tram tracks! Someone just tripped the deep-vault breakers under the Spire!'),
+        P('ROOK', 'angry', "Off the tram tracks! Some bastard just blew the deep-vault breakers under the Spire!"),
         P('TESSA', 'shocked', '...The Lumen Exhibition pull.'),
         P('MILA', 'angry', 'Wait—you knew?! Never mind, half the square\'s boxed in by panicked Electric-types!'),
         P('ROOK', 'serious', "Listen tight! That breach isn't a grid fault—somebody's cutting straight into the Plate Vault under the Spire!"),
@@ -279,15 +279,22 @@ def concourse():
 
 # ---- 952: Plate Vault 952 (4.5 / 4.6a) ----------------------------------------------------------------------------------
 def vault():
+    # Ilana wants the Plate and nobody hurt for it (Gemini, 2026-12-27): the first the player sees of who she is
+    shunt = [SE('Anim/Thunderbolt'), MV('RB Ilana (vault)', ['turn_right']),
+             P('ILANA', 'angry', "Hands off the main shunt, Vex! Two grid techs are still riding lift B under that arc."),
+             P('ILANA', 'serious', "Wait till their car clears the shaft. I sign off on clean extractions, not charred coats."),
+             MV('RB Ilana (vault)', ['turn_down'])]
     reid_swept = [
         P('REID', 'panic', '...No. Come on, Stoutland—get up—one more hit—'),
         P('ILANA', 'neutral', 'Six. Clean sweep. Put your partner away before it actually gets hurt, boy.'),
-        P('REID', 'angry', "Don't—you don't just walk out with—"),
+        P('REID', 'angry', "Damn it—stop! You don't just walk out of here with our power—!"),
         P('ROOK', 'angry', 'Reid! Get back behind the pillar!'),
         P('VEX', 'smug', 'Look who finally found the stairs. Gym Leader and the rookie!'),
+        *shunt,
         P('ILANA', 'neutral', 'Keep them off the lift for ninety seconds, Vex. I have our Plate.'),
         P('ROOK', 'serious', 'Not on my watch, lady! \\PN—two-on-two! Cut off their exit!')]
     rush = [P('ROOK', 'angry', 'Drop that Plate! You just knocked half a million people into the dark!'),
+            *shunt,
             P('ILANA', 'neutral', 'Backup lamps hold till sunrise, Warden. Stay out of the lift shaft and nobody gets bruised.'),
             P('VEX', 'smug', "Two-on-two in the dark? Don't mind if I do!"),
             P('ROOK', 'serious', 'Stay sharp, \\PN—she\'s the real threat! Watch her Gardevoir!')]

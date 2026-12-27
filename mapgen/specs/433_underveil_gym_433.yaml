@@ -303,7 +303,7 @@ events:
           - {opacity: 0}
           wait: true
       - {script: 'pbReceiveItem(:MEGARING) if !$bag.has?(:MEGARING)'}
-      - '\pf[BRANN,serious]Brann: Don''t come to my forge.'
+      - '\pf[BRANN,serious]Brann: Don''t come to my forge. Your name''s still chalked up on the board. I''ll see to that.'
       - if: $game_player.y < 12
         then:
         - move:

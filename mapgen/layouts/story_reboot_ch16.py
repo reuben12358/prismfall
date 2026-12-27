@@ -194,9 +194,12 @@ def underveil():
             P('ROMAN', 'serious', "Hold the line behind me, all three of you. If \\PN wants the Dread Plate, they're carving through us first."),
             P('REID', 'sad', "\\PN... please. One last time—stop before there's nothing left of who we were on that ferry!"),
             MV(ARCH['TESSA'], ['turn_right']),
-            P('TESSA', 'angry', "Save your breath, Reid! Look at their eyes—they stopped listening back in Lucent!"),
+            P('TESSA', 'angry', "Save your breath, Reid! Look at their eyes—they don't give a fuck who we were anymore!"),
             MV(ARCH['TESSA'], ['turn_down']),
-            P('MILA', 'serious', "No more splitting up. Together, then—just like we should've stood from the start!"),
+            P('ROMAN', 'deadpan', "Funny. I spent six months calling you soft, \\PN. Turns out you were just cheap."),
+            MV(ARCH['TESSA'], ['down', 'turn_down']),
+            P('TESSA', 'angry', "Step aside, Roman. I'm taking the first turn."),
+            P('ROMAN', 'serious', "No. We finish this together, then I never say that name again."),
             IF('setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 5, :RIVAL_TESSA, "Tessa", 3)',
                [S('pfm_set(:rb_ch16_ruin_g1)'), S('$player.heal_party'),
                 # when the light comes back they are where it put them, one at the foot of each pillar (the (Arch, down) events)
@@ -204,7 +207,12 @@ def underveil():
         ]),
         IF('pfm?(:rb_ch16_ruin_g1)', [
             MV(ARCH['REID'], ['down', 'turn_down'], wait=False), MV(ARCH['MILA'], ['down', 'turn_down']),
-            P('REID', 'angry', "Roman—Tessa! Hold on—Mila and I aren't letting them past this arch!"),
+            P('REID', 'sad', "Ferrow's pier, \\PN. I practised that speech for you in the mirror for twenty minutes."),
+            MV(ARCH['MILA'], ['turn_left']),
+            P('MILA', 'serious', "Reid, stop. Look at their face. They're not even listening."),
+            P('REID', 'sad', "Yeah... Shit. I really thought you were my best friend, \\PN."),
+            MV(ARCH['MILA'], ['down', 'turn_down']),
+            P('MILA', 'angry', "Stay behind me, Reid. No more favors."),
             IF('setBattleRule("field", :NEW_MOON); TrainerBattle.start(:RIVAL_REID, "Reid", 4, :RIVAL_MILA, "Mila", 2)', [
                 SE('Anim/Crash'), FLASH(255, 255, 255, 255, 12), SHAKE(6, 9, 16),
                 MV(ARCH['REID'], ['through_on', 'dir_fix_on', {'jump': [-1, -2]}, 'dir_fix_off', 'wait 4', 'turn_up'], wait=False),
@@ -286,9 +294,11 @@ def drowned_cathedral():
         SE('Anim/Crash'), MV(LEAF, [{'opacity': 255}]), SHAKE(4, 9, 12), {'wait': 10}, MV(NAVE_NYX, ['turn_up', 'wait 6']),
         MV(NAVE_NYX, ['right', {'speed': 4}] + ['up'] * 13, wait=False),
         S('pbScrollMapToPlayer(5)'), MV(VEX, [{'jump': [0, 0]}, 'turn_right', 'wait 2', 'turn_down']),
-        P('VEX', 'angry', "Stay back, both of you! I know how Orin's math works—there's no chair at his table for a street fixer!"),
+        P('VEX', 'angry', "Back off! I know how Orin's shit ends, and no street fixer gets a chair at that table!"),
         P('VEX', 'smug', "Once that Crucible fires, guys like me get swept under the rug. One Dread Plate buys me a boat off this continent!"),
-        P('NYX', 'deadpan', "You spent four whole acts slithering through everybody else's basements, Vex. Funny how they all end in mine."),
+        P('NYX', 'deadpan', "Orin froze your accounts at six, darling. You're robbing my cellar on credit."),
+        P('VEX', 'smug', "Correction. I'm taking severance pay in high-grade crystal."),
+        P('NYX', 'deadpan', "All those basements you've slithered through, Vex. Funny how they all end in mine."),
         P('NYX', 'serious', "You ran out of tunnels—and out of buyers. Take him down, \\PN."),
         IF('setBattleRule("field", :NEW_MOON); TrainerBattle.start(:FIXER_VEX, "Vex", 5)', [
             SE('Anim/Paralyze3'), MV(SIPHON, ['step_anime_off', {'jump': [0, 0]}], wait=False), MV(VEX, ['turn_left', 'wait 3', 'turn_right', 'wait 3', 'turn_down']),
@@ -385,7 +395,7 @@ def underveil_gym():
         N('Brann', "I don't un-make things. So take it. There's Cindervault iron in the rim. You can look at that when it gets quiet."),
         IF(UP_FRONT, [MV('player', ['down'])]), {'wait': 4}, MV(IRON_BOX, [{'opacity': 0}]),
         S('pbReceiveItem(:MEGARING) if !$bag.has?(:MEGARING)'),
-        P('BRANN', 'serious', "Don't come to my forge."),
+        P('BRANN', 'serious', "Don't come to my forge. Your name's still chalked up on the board. I'll see to that."),
         IF(UP_FRONT, [MV(BRANN, [{'speed': 3}] + ['down'] * 6 + [{'opacity': 0}]), SE('Door exit')]),
     ] + act4_end
     scene = [IF('$game_variables[165] == 3 && ' + RUIN, ruin), IF('$game_variables[165] == 3 && !' + RUIN, [

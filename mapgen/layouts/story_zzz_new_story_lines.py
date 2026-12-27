@@ -397,7 +397,7 @@ def ruby(s): return s.replace('"', '\\"')
 # Words changed wherever they stand on a map, in the reboot's own events too.
 # Reid wears an orange jacket and no scarf (graphics/Trainers/RIVAL_REID.png); the red scarf is Tessa's. Five lines
 # called him "red scarf" or "scarf-boy", one of them Tessa's own. Stand-ins for Gemini (REVIEW 46); the same words are
-# changed in story_reboot_ch5/7/8/20.py, so building those again gives the same lines.
+# changed in story_reboot_ch5/7/8.py, so building those again gives the same lines.
 WORDS = {
     613: [("Your red-scarf friend beat you to this ridge", "Your orange-jacket friend beat you to this ridge")],
     240: [("a kid in a red scarf marched straight into", "a kid in an orange jacket marched straight into")],
@@ -405,7 +405,6 @@ WORDS = {
     635: [("red scarf from the treeline.", "orange jacket from the treeline."),
           # the bridge's look-at spot told the scene before it happens (a builder's note left in the words; it can be read from Chapter 5)
           ("groan beneath the wind — the exact spot where Reid meets Ilana at night.", "groan beneath the wind.")],       # (no apostrophe: the layer's own "is it there" test trips on one)
-    100: [("Get in line, scarf-boy", "Get in line, orange jacket")],
     # Ironreach is south-west of the Ore-Bridge (the Long Drop north, then Wallshadow Row and Candle Down east): the road
     # back never touches the Ironway, which is the bridge's far side. The objective already says it that way.
     274: [("Run west down the Ironway to the Ore-Bridge!", "Run back up the Long Drop and east to the Ore-Bridge!")],

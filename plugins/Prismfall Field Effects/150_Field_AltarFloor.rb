@@ -58,7 +58,7 @@ module FieldEffects
         type, plate = plate_of(pkmn)
         next if !type
         s[:down][type] = plate
-        battle.pbDisplay(FieldEffects.format("The {1} falls out of the ring, and lies on the floor.", GameData::Item.get(plate).name))       # TODO(gemini)
+        battle.pbDisplay(FieldEffects.format("The {1} drops free of the ring and settles on the altar stone.", GameData::Item.get(plate).name))
       end
     end
 
@@ -68,17 +68,17 @@ module FieldEffects
       case FieldEffects.stage(battle)
       when 2
         state(battle)[:shade] = battler.pokemon
-        battle.pbDisplay(FieldEffects.format("The dark closes round {1}.", battler.pbThis(true)))                                              # TODO(gemini)
+        battle.pbDisplay(FieldEffects.format("Eclipse shadow folds over {1}, blunting the next blow!", battler.pbThis(true)))
       when 3
         return if !battler.canHeal?
         battler.pbRecoverHP((battler.totalhp * HEAL).ceil)
-        battle.pbDisplay(FieldEffects.format("The floor's warmth runs into {1}.", battler.pbThis(true)))                                       # TODO(gemini)
+        battle.pbDisplay(FieldEffects.format("Golden warmth rises from the floor and mends {1}!", battler.pbThis(true)))
       else
         battler.pbCureStatus(false)
         battler.stages.each_key { |id| battler.stages[id] = 0 if battler.stages[id].to_i < 0 }
         battler.statsLoweredThisRound = false if battler.respond_to?(:statsLoweredThisRound=)
         battler.effects[PBEffects::AquaRing] = true                                 # and it goes on running
-        battle.pbDisplay(FieldEffects.format("Cold water runs over {1}, and it's washed clean.", battler.pbThis(true)))                        # TODO(gemini)
+        battle.pbDisplay(FieldEffects.format("A cold tide rings {1}, washing every scar and drop away!", battler.pbThis(true)))
       end
     end
 
@@ -91,7 +91,7 @@ module FieldEffects
       type = move.calcType
       if yours?(user) && s[:down][type]
         plate = s[:down].delete(type)
-        battle.pbDisplay(FieldEffects.format("{1} took up the {2}!", user.pbThis, GameData::Item.get(plate).name))                             # TODO(gemini)
+        battle.pbDisplay(FieldEffects.format("{1} claimed the fallen {2} on the strike!", user.pbThis, GameData::Item.get(plate).name))
         give(battle, user)
       end
       look_down(battle)

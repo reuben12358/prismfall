@@ -165,7 +165,7 @@ def mirefen():
         TURN(COR, 'left'),
         P('CORVIN', 'neutral', "I dislike their brass clipboards as much as you do, Maren. Sadly, coughing Wooper can't breathe principles."),
         MV(MAR, ['right']), MV(INSPECTORS[0], ['dir_fix_on', 'right', 'dir_fix_off']),
-        P('MAREN', 'angry', "And my crews can't eat polite promises, doc! Lock stays on the lift till they blink!"),
+        P('MAREN', 'angry', "My crews can't eat Crownhaven's crap, doc! Chains stay on the lift till they blink!"),
         SE('Anim/Water3'), MV(VEX_M, ['through_on', {'opacity': 130}, 'left', {'opacity': 255}, 'left 2', 'turn_left']),
         *[TURN(n, 'right', wait=False) for n in INSPECTORS + DOCKERS + [MAR, 'player']], TURN(COR, 'right'),
         P('VEX', 'smug', "Real touching speech, Maren. Keep the lift chained all night—makes my work under the bog way quieter."),

@@ -70,7 +70,7 @@ events:
   name: Healing Lodge Sign
   at: [16, 15]
   post: false
-  text: AUDINO'S HEALING LODGE — Full HP/PP Rest, Storage & Electivire Move Reminder.
+  text: AUDINO'S HEALING LODGE — Full HP/PP Rest, Storage & Electivire's Egg Moves.
 - type: event
   name: Fernveil Job Board
   at: [13, 18]
@@ -188,8 +188,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: 'pbMessage(_INTL("Electivire (Link Tutor): Need your moves sharp for the next rank? Visit Audino inside the Healing Lodge for Move Reminders and full
-        rest!"))'}
+    - {script: 'pbMessage(_INTL("Electivire (Link Tutor): Heart Scales off the board? My cousin in the Healing Lodge trades one for an Egg Move. Bzzt!"))'}
 - type: event
   name: Elder Shiftry
   at: [18, 7]

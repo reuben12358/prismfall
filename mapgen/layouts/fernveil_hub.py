@@ -192,7 +192,7 @@ def build_530():
         'end'
     )
     electivire_rb = (
-        'pbMessage(_INTL("Electivire (Link Tutor): Need your moves sharp for the next rank? Visit Audino inside the Healing Lodge for Move Reminders and full rest!"))'
+        'pbMessage(_INTL("Electivire (Link Tutor): Heart Scales off the board? My cousin in the Healing Lodge trades one for an Egg Move. Bzzt!"))'
     )
 
     events = [
@@ -212,7 +212,7 @@ def build_530():
         _sign('Fernveil Welcome Sign', (16, 26),
               "FERNVEIL — VILLAGE HIDDEN IN THE FOREST (Pokémon Only). South: Veil-Gate · Center: Audino's Lodge & Chatot's Board · North: Elder Shiftry's Shrine."),
         _sign('Healing Lodge Sign', (16, 15),
-              "AUDINO'S HEALING LODGE — Full HP/PP Rest, Storage & Electivire Move Reminder."),
+              "AUDINO'S HEALING LODGE — Full HP/PP Rest, Storage & Electivire's Egg Moves."),
         # Cedar Bounty Board + Chatot
         {'type': 'event', 'name': 'Fernveil Job Board', 'at': [13, 18],
          'pages': [{'trigger': 'action', 'move': 'fixed', 'commands': [{'script': board_rb}]}]},
@@ -318,22 +318,7 @@ def build_531():
         'pbSEPlay("PC access") rescue nil\n'
         'pbPokeCenterPC'
     )
-    electivire_move_rb = (
-        'if !$bag.has?(:HEARTSCALE)\n'
-        '  pbMessage(_INTL("Electivire (Move Tutor): Bring me a Heart Scale from Chatot\'s Bounties and I\'ll remind your Pokémon of any move it forgot!"))\n'
-        'else\n'
-        '  if pbConfirmMessage(_INTL("Electivire: Spend one Heart Scale to relearn a forgotten move?"))\n'
-        '    pbChoosePokemon(1, 2, proc { |pkmn| !pkmn.egg? && pkmn.respond_to?(:can_relearn_move?) && pkmn.can_relearn_move? })\n'
-        '    idx = pbGet(1)\n'
-        '    if idx >= 0 && defined?(pbRelearnMoveScreen)\n'
-        '      if pbRelearnMoveScreen($player.party[idx])\n'
-        '        $bag.remove(:HEARTSCALE)\n'
-        '        pbMessage(_INTL("Electivire: Sparks flying! That move is locked back in!"))\n'
-        '      end\n'
-        '    end\n'
-        '  end\n'
-        'end'
-    )
+    electivire_move_rb = 'pf_electivire_tutor'              # an egg move for a Heart Scale (Trials 147)
 
     events = [
         {'type': 'warp', 'name': 'Exit to Fernveil W', 'at': [10, 14],
@@ -344,7 +329,7 @@ def build_531():
         {'type': 'event', 'name': 'Kangaskhan Storage Chest', 'at': [15, 5],
          'pages': [{'trigger': 'action', 'move': 'fixed',
                     'commands': [{'script': pc_rb}]}]},
-        _npc_script('Electivire (Move Reminder)', (5, 6), 'Followers/ELECTIVIRE', 'down', electivire_move_rb),
+        _npc_script('Electivire (Egg Moves)', (5, 6), 'Followers/ELECTIVIRE', 'down', electivire_move_rb),
     ]
 
     head = {

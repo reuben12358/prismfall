@@ -148,6 +148,8 @@ events:
           route: [turn_down, wait 4, down 3, face_player]
           wait: true
       - '\pf[YSOLDE,neutral]Ysolde: Step softly, \PN. Leave the iron clamor of Cragholm on the threshold.'
+      - if: pfm?(:rb_anom_2)
+        then: ['Ysolde: The kettle is on. I did say it would be.']
       - 'Ysolde: Every tremor from Lake Rime and Darkglass rings through Antumbra like a cracked bell.'
       - '\pf[YSOLDE,sad]Ysolde: Crownhaven speaks of the seventeen Plates like weapons, or fuel, or crowns.'
       - move:

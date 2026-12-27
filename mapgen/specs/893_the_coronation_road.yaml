@@ -412,7 +412,25 @@ events:
               route: [down, turn_down]
               wait: true
           - {wait: 8}
-          - '\pf[HOLLIS,serious]Hollis: I spent ten years fighting Isenmar''s shields—and today I''m proud to stand beside Captain Astrid against you.'
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [turn_right]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [turn_left]
+              wait: true
+          - '\pf[ASTRID,deadpan]Captain Astrid: Ten years clashing across your barricades, Hollis. Strange place to share cover.'
+          - '\pf[HOLLIS,deadpan]Hollis: Don''t get used to it, Captain. My boots still outrank yours.'
+          - '\pf[ASTRID,serious]Captain Astrid: Live past \PN first, Commander. Then we''ll argue rank.'
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [turn_down]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [turn_down]
+              wait: true
           - '\pf[ASTRID,angry]Captain Astrid: You stole seven kingdoms'' lifeblood and didn''t even blink at the refugees burning on the dunes!'
           - move:
               who: RB Juno (Eighteen Gates)
@@ -603,7 +621,25 @@ events:
               route: [down, turn_down]
               wait: true
           - {wait: 8}
-          - '\pf[HOLLIS,serious]Hollis: I spent ten years fighting Isenmar''s shields—and today I''m proud to stand beside Captain Astrid against you.'
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [turn_right]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [turn_left]
+              wait: true
+          - '\pf[ASTRID,deadpan]Captain Astrid: Ten years clashing across your barricades, Hollis. Strange place to share cover.'
+          - '\pf[HOLLIS,deadpan]Hollis: Don''t get used to it, Captain. My boots still outrank yours.'
+          - '\pf[ASTRID,serious]Captain Astrid: Live past \PN first, Commander. Then we''ll argue rank.'
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [turn_down]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [turn_down]
+              wait: true
           - '\pf[ASTRID,angry]Captain Astrid: You stole seven kingdoms'' lifeblood and didn''t even blink at the refugees burning on the dunes!'
           - move:
               who: RB Juno (Eighteen Gates)
@@ -795,7 +831,25 @@ events:
               route: [down, turn_down]
               wait: true
           - {wait: 8}
-          - '\pf[HOLLIS,serious]Hollis: I spent ten years fighting Isenmar''s shields—and today I''m proud to stand beside Captain Astrid against you.'
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [turn_right]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [turn_left]
+              wait: true
+          - '\pf[ASTRID,deadpan]Captain Astrid: Ten years clashing across your barricades, Hollis. Strange place to share cover.'
+          - '\pf[HOLLIS,deadpan]Hollis: Don''t get used to it, Captain. My boots still outrank yours.'
+          - '\pf[ASTRID,serious]Captain Astrid: Live past \PN first, Commander. Then we''ll argue rank.'
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [turn_down]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [turn_down]
+              wait: true
           - '\pf[ASTRID,angry]Captain Astrid: You stole seven kingdoms'' lifeblood and didn''t even blink at the refugees burning on the dunes!'
           - move:
               who: RB Juno (Eighteen Gates)
@@ -987,7 +1041,25 @@ events:
               route: [down, turn_down]
               wait: true
           - {wait: 8}
-          - '\pf[HOLLIS,serious]Hollis: I spent ten years fighting Isenmar''s shields—and today I''m proud to stand beside Captain Astrid against you.'
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [turn_right]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [turn_left]
+              wait: true
+          - '\pf[ASTRID,deadpan]Captain Astrid: Ten years clashing across your barricades, Hollis. Strange place to share cover.'
+          - '\pf[HOLLIS,deadpan]Hollis: Don''t get used to it, Captain. My boots still outrank yours.'
+          - '\pf[ASTRID,serious]Captain Astrid: Live past \PN first, Commander. Then we''ll argue rank.'
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [turn_down]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [turn_down]
+              wait: true
           - '\pf[ASTRID,angry]Captain Astrid: You stole seven kingdoms'' lifeblood and didn''t even blink at the refugees burning on the dunes!'
           - move:
               who: RB Juno (Eighteen Gates)
@@ -1179,7 +1251,25 @@ events:
               route: [down, turn_down]
               wait: true
           - {wait: 8}
-          - '\pf[HOLLIS,serious]Hollis: I spent ten years fighting Isenmar''s shields—and today I''m proud to stand beside Captain Astrid against you.'
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [turn_right]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [turn_left]
+              wait: true
+          - '\pf[ASTRID,deadpan]Captain Astrid: Ten years clashing across your barricades, Hollis. Strange place to share cover.'
+          - '\pf[HOLLIS,deadpan]Hollis: Don''t get used to it, Captain. My boots still outrank yours.'
+          - '\pf[ASTRID,serious]Captain Astrid: Live past \PN first, Commander. Then we''ll argue rank.'
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [turn_down]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [turn_down]
+              wait: true
           - '\pf[ASTRID,angry]Captain Astrid: You stole seven kingdoms'' lifeblood and didn''t even blink at the refugees burning on the dunes!'
           - move:
               who: RB Juno (Eighteen Gates)
@@ -1371,7 +1461,25 @@ events:
               route: [down, turn_down]
               wait: true
           - {wait: 8}
-          - '\pf[HOLLIS,serious]Hollis: I spent ten years fighting Isenmar''s shields—and today I''m proud to stand beside Captain Astrid against you.'
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [turn_right]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [turn_left]
+              wait: true
+          - '\pf[ASTRID,deadpan]Captain Astrid: Ten years clashing across your barricades, Hollis. Strange place to share cover.'
+          - '\pf[HOLLIS,deadpan]Hollis: Don''t get used to it, Captain. My boots still outrank yours.'
+          - '\pf[ASTRID,serious]Captain Astrid: Live past \PN first, Commander. Then we''ll argue rank.'
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [turn_down]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [turn_down]
+              wait: true
           - '\pf[ASTRID,angry]Captain Astrid: You stole seven kingdoms'' lifeblood and didn''t even blink at the refugees burning on the dunes!'
           - move:
               who: RB Juno (Eighteen Gates)
@@ -1563,7 +1671,25 @@ events:
               route: [down, turn_down]
               wait: true
           - {wait: 8}
-          - '\pf[HOLLIS,serious]Hollis: I spent ten years fighting Isenmar''s shields—and today I''m proud to stand beside Captain Astrid against you.'
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [turn_right]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [turn_left]
+              wait: true
+          - '\pf[ASTRID,deadpan]Captain Astrid: Ten years clashing across your barricades, Hollis. Strange place to share cover.'
+          - '\pf[HOLLIS,deadpan]Hollis: Don''t get used to it, Captain. My boots still outrank yours.'
+          - '\pf[ASTRID,serious]Captain Astrid: Live past \PN first, Commander. Then we''ll argue rank.'
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [turn_down]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [turn_down]
+              wait: true
           - '\pf[ASTRID,angry]Captain Astrid: You stole seven kingdoms'' lifeblood and didn''t even blink at the refugees burning on the dunes!'
           - move:
               who: RB Juno (Eighteen Gates)
@@ -2021,6 +2147,96 @@ events:
     trigger: action
     move: fixed
     graphic: {sprite: HOLLIS, dir: right}
+    cond:
+      var: [RB_CH19_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 20]
+  story: reboot_ch19
+- type: event
+  name: RB Prof. Larch (Coronation steps)
+  at: [45, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin'}
+    - if: pfm?(:rb_ch19_steps)
+      then: ['\pf[LARCH,happy]Prof. Larch: Go on, go on. I''ll catch you up. I always catch up.']
+      else:
+      - move:
+          who: RB Prof. Larch (Coronation steps)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: RB Juno (Coronation steps)
+          route: [turn_left]
+          wait: true
+      - '\pf[LARCH,sad]Prof. Larch: Twelve flights of marble. Whoever built Crownhaven hated knees.'
+      - '\pf[JUNO,happy]Juno: You climbed Ironreach''s shaft in wool boots, Professor. Don''t play fragile.'
+      - '\pf[LARCH,neutral]Prof. Larch: That was science. This is a parade. Look at \PN, though.'
+      - move:
+          who: RB Juno (Coronation steps)
+          route: [face_player]
+          wait: false
+      - move:
+          who: RB Prof. Larch (Coronation steps)
+          route: [face_player]
+          wait: true
+      - {wait: 14}
+      - '\pf[JUNO,happy]Juno: Yeah. Barely even winded. Makes the rest of us look old.'
+      - {script: 'pfm_set(:rb_ch19_steps)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_PROFESSOR, dir: right}
+    cond:
+      var: [RB_CH19_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 20]
+  story: reboot_ch19
+- type: event
+  name: RB Juno (Coronation steps)
+  at: [46, 15]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin'}
+    - if: pfm?(:rb_ch19_steps)
+      then: ['\pf[LARCH,happy]Prof. Larch: Go on, go on. I''ll catch you up. I always catch up.']
+      else:
+      - move:
+          who: RB Prof. Larch (Coronation steps)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: RB Juno (Coronation steps)
+          route: [turn_left]
+          wait: true
+      - '\pf[LARCH,sad]Prof. Larch: Twelve flights of marble. Whoever built Crownhaven hated knees.'
+      - '\pf[JUNO,happy]Juno: You climbed Ironreach''s shaft in wool boots, Professor. Don''t play fragile.'
+      - '\pf[LARCH,neutral]Prof. Larch: That was science. This is a parade. Look at \PN, though.'
+      - move:
+          who: RB Juno (Coronation steps)
+          route: [face_player]
+          wait: false
+      - move:
+          who: RB Prof. Larch (Coronation steps)
+          route: [face_player]
+          wait: true
+      - {wait: 14}
+      - '\pf[JUNO,happy]Juno: Yeah. Barely even winded. Makes the rest of us look old.'
+      - {script: 'pfm_set(:rb_ch19_steps)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: left}
     cond:
       var: [RB_CH19_STEP, 1]
   - commands: []

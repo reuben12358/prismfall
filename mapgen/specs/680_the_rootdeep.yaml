@@ -1603,7 +1603,7 @@ events:
           wait: true
       - '\pf[ROOK,panic]Rook: Hey—get off the mic, little gremlin! \PN, can you hear me through the static?!'
       - '\pf[ROOK,serious]Rook: Keep moving—don''t stop to catch your breath! Orin just rammed an Emergency Mandate through the Council!'
-      - '\pf[ROOK,angry]Rook: Called a dawn quorum while half the outer delegates were still on the sleepers. Didn''t even let them vote!'
+      - '\pf[ROOK,angry]Rook: Pulled a dawn quorum while the outer trains were still rolling. Rigged the whole damn vote!'
       - 'Rook: Directorate troops walked straight into Briarwick at sunrise and crated up Tamsin''s Insect Plate.'
       - '\pf[ROOK,sad]Rook: Didn''t even break a lock—just handed Tamsin a stamped receipt and called it protective custody.'
       - if: pf_chose?(:ch2_moths, :tamsin)

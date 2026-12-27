@@ -2707,10 +2707,16 @@ events:
       - tone: [-30, -34, -10, 170, 40]
       - {script: PrismfallStaging.black = false}
       - {wait: 50}
+      - {se: Cries/WINGULL}
+      - {wait: 24}
       - move:
           who: player
-          route: [turn_left, wait 24, turn_right, wait 24, turn_up, wait 30]
+          route: [turn_left, wait 24, turn_right, wait 24, turn_up, wait 20]
           wait: true
+      - {se: Door close}
+      - {wait: 22}
+      - 'Behind the Door: ...Come back inside, Mina. Don''t look out the window. Just stay behind the table.'
+      - {wait: 30}
       - move:
           who: player
           route:
@@ -2795,11 +2801,16 @@ events:
       - tone: [-255, -255, -255, 0, 18]
       - {wait: 18}
       - {script: '$game_player.moveto(34, 54); $game_player.direction = 2; $game_player.transparent = false'}
-      - {script: e = pfm_event("RB Reid (epilogue)"); e.opacity = 255 if e}
-      - {script: e = pfm_event("RB Roman (epilogue)"); e.opacity = 255 if e}
-      - {script: e = pfm_event("RB Juno (epilogue)"); e.opacity = 255 if e}
-      - {script: e = pfm_event("RB Tessa (epilogue)"); e.opacity = 255 if e}
-      - {script: e = pfm_event("RB Mila (epilogue)"); e.opacity = 255 if e}
+      - if: Prismfall::EarnedEnding.empty_ring?
+        then:
+        - {script: e = pfm_event("RB Roman (epilogue)"); e.opacity = 255 if e}
+        - {script: e = pfm_event("RB Tessa (epilogue)"); e.opacity = 255 if e}
+        else:
+        - {script: e = pfm_event("RB Reid (epilogue)"); e.opacity = 255 if e}
+        - {script: e = pfm_event("RB Roman (epilogue)"); e.opacity = 255 if e}
+        - {script: e = pfm_event("RB Juno (epilogue)"); e.opacity = 255 if e}
+        - {script: e = pfm_event("RB Tessa (epilogue)"); e.opacity = 255 if e}
+        - {script: e = pfm_event("RB Mila (epilogue)"); e.opacity = 255 if e}
       - {script: e = pfm_event("RB Lapras 1 (epilogue)"); e.opacity = 255 if e}
       - {script: e = pfm_event("RB Lapras 2 (epilogue)"); e.opacity = 255 if e}
       - {script: e = pfm_event("RB Lapras 3 (epilogue)"); e.opacity = 255 if e}
@@ -2838,97 +2849,125 @@ events:
       - {wait: 40}
       - {se: Cries/LAPRAS}
       - {wait: 40}
-      - if: pfm_get(:rb_epilogue) == :open_sky
+      - if: Prismfall::EarnedEnding.empty_ring?
         then:
-        - '\pf[JUNO,happy]Juno: Look at that water. Not a chain or a pylon in sight—just tide and open wind.'
         - move:
-            who: RB Mila (epilogue)
-            route: [turn_right]
+            who: RB Roman (epilogue)
+            route: [face_player]
             wait: true
-        - '\pf[MILA,happy]Mila: And Gran says Frostwick''s chimneys finally smell like pinewood again instead of ozone.'
+        - '\pf[ROMAN,deadpan]Roman: No victory parade, no town flags. You broke the Crucible on raw math and six Pokémon.'
         - move:
             who: RB Tessa (epilogue)
             route: [face_player]
             wait: true
-        - if: pf_chose?(:ch20_door, :alone)
-          then: ['\pf[TESSA,neutral]Tessa: You took that breach solo so none of us bled. Just don''t you dare turn into a statue on me.']
-          else: ['\pf[TESSA,happy]Tessa: Don''t get too misty-eyed. Half of Velmora''s still waiting for our new Champion to buy lunch.']
-        - move:
-            who: RB Reid (epilogue)
-            route:
-            - face_player
-            - jump: [0, 0]
-            wait: true
-        - '\pf[REID,happy]Reid: Eighteen badges, one saved world... and I STILL owe you a rematch, Champion!'
-        - move:
-            who: RB Roman (epilogue)
-            route: [turn_left]
-            wait: true
-        - '\pf[ROMAN,smug]Roman: Get in line, orange jacket. I called first crack at the title.'
-        - move:
-            who: RB Reid (epilogue)
-            route:
-            - turn_right
-            - jump: [0, 0]
-            wait: true
-        - '\pf[REID,shocked]Reid: Hey—I met them on this pier first!'
-      - if: pfm_get(:rb_epilogue) == :quiet_vigil
-        then:
-        - move:
-            who: RB Mila (epilogue)
-            route:
-            - face_player
-            - jump: [0, 0]
-            wait: true
-        - '\pf[MILA,happy]Mila: Every time your watch rotates, Champion, these pilings stay reserved for you.'
-        - move:
-            who: RB Tessa (epilogue)
-            route: [face_player]
-            wait: true
-        - if: pf_chose?(:ch20_door, :alone)
-          then: ['\pf[TESSA,neutral]Tessa: You took that breach solo so none of us bled. Just don''t you dare turn into a statue on me.']
-          else: ['\pf[TESSA,happy]Tessa: Knew you''d keep the sky steady for us. Don''t forget how to take a day off.']
-        - move:
-            who: RB Reid (epilogue)
-            route:
-            - face_player
-            - jump: [0, 0]
-            wait: true
-        - '\pf[REID,happy]Reid: Eighteen badges, a whole region on your watch... and I STILL owe you a rematch, Champion!'
-        - move:
-            who: RB Roman (epilogue)
-            route: [turn_left]
-            wait: true
-        - '\pf[ROMAN,smug]Roman: Get in line, orange jacket. Champions don''t dodge challengers.'
-      - if: pfm_get(:rb_epilogue) == :seven_hearths
-        then:
-        - '\pf[JUNO,happy]Juno: Seven hearths, seven charters—and nobody signing anyone else''s future ever again.'
-        - move:
-            who: RB Tessa (epilogue)
-            route: [face_player]
-            wait: true
-        - if: pf_chose?(:ch20_door, :alone)
-          then: ['\pf[TESSA,neutral]Tessa: You took that breach solo so none of us bled. Just don''t you dare turn into a statue on me.']
-          else: ['\pf[TESSA,smug]Tessa: Took a region of stubborn Wardens, one runaway ferry rookie, and zero gilded thrones.']
-        - move:
-            who: RB Mila (epilogue)
-            route:
-            - face_player
-            - jump: [0, 0]
-            wait: true
-        - '\pf[MILA,happy]Mila: Next Festival''s gonna be loud enough to wake Wyrmspine!'
-        - move:
-            who: RB Reid (epilogue)
-            route:
-            - face_player
-            - jump: [0, 0]
-            wait: true
-        - '\pf[REID,happy]Reid: Eighteen badges, seven free roads... and I STILL owe you a rematch, Champion!'
-        - move:
-            who: RB Roman (epilogue)
-            route: [turn_left]
-            wait: true
-        - '\pf[ROMAN,smug]Roman: Get in line, orange jacket.'
+        - '\pf[TESSA,neutral]Tessa: Nobody marched up from Mirefen, Verdance, or Frostwick. Still—the tides are moving again.'
+        - {wait: 14}
+        - '\pf[TESSA,sad]Tessa: You won. Just try not to spend the rest of your life walking out of every room alone.'
+        else:
+        - if: pfm_get(:rb_epilogue) == :open_sky
+          then:
+          - '\pf[JUNO,happy]Juno: Look past the breakwater—three Lapras riding the spring swell without a single beacon buoy.'
+          - move:
+              who: RB Mila (epilogue)
+              route: [turn_right]
+              wait: true
+          - '\pf[MILA,happy]Mila: Gran wrote from Frostwick. Pine smoke out every chimney, and wild Snom back on the eaves.'
+          - move:
+              who: RB Tessa (epilogue)
+              route: [face_player]
+              wait: true
+          - if: pf_chose?(:ch20_door, :alone)
+            then: ['\pf[TESSA,neutral]Tessa: You took that breach solo so none of us bled. Just don''t you dare turn into a statue on me.']
+            else: ['\pf[TESSA,happy]Tessa: Don''t get misty on my pier. Next boat out, I''m taking Saltmere''s circuit from scratch.']
+          - move:
+              who: RB Reid (epilogue)
+              route:
+              - face_player
+              - jump: [0, 0]
+              wait: true
+          - '\pf[REID,happy]Reid: Mina''s already arguing with Larch over her starter. Told her to beat my Ferrow record first.'
+          - move:
+              who: RB Roman (epilogue)
+              route: [turn_left]
+              wait: true
+          - '\pf[ROMAN,deadpan]Roman: Chaos in seven kingdoms, zero central oversight—and somehow the tide charts look cleaner.'
+          - move:
+              who: RB Roman (epilogue)
+              route: [face_player]
+              wait: true
+          - '\pf[ROMAN,smug]Roman: Keep your roster sharp. Wild Plates mean tougher brackets, and I don''t drop two in a row.'
+        - if: pfm_get(:rb_epilogue) == :seven_hearths
+          then:
+          - move:
+              who: RB Mila (epilogue)
+              route:
+              - face_player
+              - jump: [0, 0]
+              wait: true
+          - '\pf[MILA,happy]Mila: Frostwick''s drifts buried half the lane in February—and Saltmere''s dockers dug us out by noon!'
+          - move:
+              who: RB Juno (epilogue)
+              route: [face_player]
+              wait: true
+          - '\pf[JUNO,happy]Juno: Perrin baked forty loaves for the sleds! Turns out seven towns don''t need a gilded roof.'
+          - move:
+              who: RB Tessa (epilogue)
+              route: [face_player]
+              wait: true
+          - if: pf_chose?(:ch20_door, :alone)
+            then: ['\pf[TESSA,neutral]Tessa: You took that breach solo so none of us bled. Just don''t you dare turn into a statue on me.']
+            else: ['\pf[TESSA,smug]Tessa: Took every stubborn baker, miner, and courier in Velmora—and one rookie who wouldn''t fold.']
+          - move:
+              who: RB Reid (epilogue)
+              route:
+              - face_player
+              - jump: [0, 0]
+              wait: true
+          - '\pf[REID,happy]Reid: Mina hung your Festival ticket over our stove! Says we''re throwing supper for the whole dock.'
+          - move:
+              who: RB Roman (epilogue)
+              route: [turn_left]
+              wait: true
+          - '\pf[ROMAN,deadpan]Roman: Seven towns trading coal without a single Crownhaven invoice. My accountants would faint.'
+          - move:
+              who: RB Mila (epilogue)
+              route:
+              - turn_right
+              - jump: [0, 0]
+              wait: true
+          - '\pf[MILA,happy]Mila: Shut up and grab a bowl, city boy! Gran''s stew beats spreadsheets every single time!'
+        - if: pfm_get(:rb_epilogue) == :quiet_vigil
+          then:
+          - move:
+              who: RB Roman (epilogue)
+              route: [face_player]
+              wait: true
+          - '\pf[ROMAN,serious]Roman: You took Harlan''s ledger instead of walking off. Half the Council already hates your audits.'
+          - '\pf[ROMAN,smug]Roman: Good. Means you''re cutting the right valves. Call me if Magnus tries rewiring a breaker.'
+          - move:
+              who: RB Juno (epilogue)
+              route: [face_player]
+              wait: true
+          - '\pf[JUNO,sad]Juno: I''m sending root-readings from Verdance every fortnight. Don''t drown yourself in ink up there.'
+          - move:
+              who: RB Mila (epilogue)
+              route: [face_player]
+              wait: true
+          - '\pf[MILA,neutral]Mila: Sled-run''s open anytime you need cold air, Champion. Gran saved your bunk by the stove.'
+          - move:
+              who: RB Tessa (epilogue)
+              route: [face_player]
+              wait: true
+          - if: pf_chose?(:ch20_door, :alone)
+            then: ['\pf[TESSA,neutral]Tessa: You took that breach solo so none of us bled. Just don''t you dare turn into a statue on me.']
+            else: ['\pf[TESSA,serious]Tessa: Ferry boards in ten. You took the watch so we stayed free—just don''t turn into Orin.']
+          - move:
+              who: RB Reid (epilogue)
+              route:
+              - face_player
+              - jump: [0, 0]
+              wait: true
+          - '\pf[REID,happy]Reid: Hey, if you ever get stiff behind a desk, I''ll kick the door in and drag you down to the docks.'
       - {wait: 20}
       - move:
           who: RB Roman (epilogue)

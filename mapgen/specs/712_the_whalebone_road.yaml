@@ -248,6 +248,8 @@ events:
           wait: true
       - {waitmove: true}
       - {wait: 8}
+      - '\pf[HOLLIS,deadpan]Hollis: Three permits, Captain Astrid. Not one of them covers an armed escort.'
+      - '\pf[ASTRID,neutral]Captain Astrid: Check page four. I stapled Isenmar''s fleet seal over your stamp.'
       - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!'
       - '\pf[ASTRID,serious]Captain Astrid: We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!'
       - '\pf[HOLLIS,neutral]Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
@@ -290,7 +292,7 @@ events:
           - jump: [0, 0]
           wait: true
       - {wait: 6}
-      - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' leaves an outer town emptier and your glass vaults heavier!'
+      - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' guts an outer town and fattens your damn vaults!'
       - {se: Anim/metal}
       - move:
           who: RB Shield 1 (Standoff)
@@ -333,7 +335,7 @@ events:
         - '\pf[TESSA,sad]Tessa: We stood over a bruised Wingull together on the Strand Road, \PN. I thought we were on the same side.'
         - if: pf_chose?(:ch8_reids_bridge, :cover)
           then: ['\pf[TESSA,angry]Tessa: Then you covered up Reid''s theft, and you did it to my face!']
-          else: ['\pf[TESSA,angry]Tessa: Then you signed Saltmere over to Crownhaven, and Mirefen after it, whenever it got ugly!']
+          else: ['\pf[TESSA,angry]Tessa: You sold out Saltmere and Mirefen the second it got ugly! I''m done covering your ass!']
         - '\pf[TESSA,sad]Tessa: I kept telling myself you had a plan. That if I just kept running beside you, you''d stop compromising.'
         - '\pf[TESSA,angry]Tessa: Captain Astrid—if Isenmar''s outer resistance has room for one more trainer, I''m done making excuses for them!'
         - 'Tessa: And \PN—I''m not throwing away everything we dug out of that Ossuary. Step forward, and you go through me!'
@@ -354,7 +356,7 @@ events:
             - turn_right
             wait: true
         - {wait: 10}
-      - choices: [Stand beside Captain Astrid's outer line, Step between both lines for Anja's League arbitration, Back Hollis's Mandate inspection order]
+      - choices: [Stand beside Captain Astrid's outer line, Walk in between the lines and call for Anja, Back Hollis's Mandate inspection order]
         branches:
         - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
           - move:
@@ -390,8 +392,8 @@ events:
               who: player
               route: [through_on, up, turn_left, wait 4, turn_right, through_off]
               wait: true
-          - '\pf[ASTRID,angry]Captain Astrid: League arbitration... tch. Fine. Warden Anja''s word still means bedrock on Isenmar ice.'
-          - '\pf[HOLLIS,neutral]Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
+          - '\pf[ASTRID,angry]Captain Astrid: Stepping between cold steel empty-handed? Damn gutsy. Stupid, and damn gutsy.'
+          - '\pf[HOLLIS,deadpan]Hollis: Unarmed obstruction on a Mandate road. My column halts for Warden Anja—not for you.'
         - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
           - move:
               who: player
@@ -690,6 +692,8 @@ events:
           wait: true
       - {waitmove: true}
       - {wait: 8}
+      - '\pf[HOLLIS,deadpan]Hollis: Three permits, Captain Astrid. Not one of them covers an armed escort.'
+      - '\pf[ASTRID,neutral]Captain Astrid: Check page four. I stapled Isenmar''s fleet seal over your stamp.'
       - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!'
       - '\pf[ASTRID,serious]Captain Astrid: We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!'
       - '\pf[HOLLIS,neutral]Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
@@ -732,7 +736,7 @@ events:
           - jump: [0, 0]
           wait: true
       - {wait: 6}
-      - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' leaves an outer town emptier and your glass vaults heavier!'
+      - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' guts an outer town and fattens your damn vaults!'
       - {se: Anim/metal}
       - move:
           who: RB Shield 1 (Standoff)
@@ -775,7 +779,7 @@ events:
         - '\pf[TESSA,sad]Tessa: We stood over a bruised Wingull together on the Strand Road, \PN. I thought we were on the same side.'
         - if: pf_chose?(:ch8_reids_bridge, :cover)
           then: ['\pf[TESSA,angry]Tessa: Then you covered up Reid''s theft, and you did it to my face!']
-          else: ['\pf[TESSA,angry]Tessa: Then you signed Saltmere over to Crownhaven, and Mirefen after it, whenever it got ugly!']
+          else: ['\pf[TESSA,angry]Tessa: You sold out Saltmere and Mirefen the second it got ugly! I''m done covering your ass!']
         - '\pf[TESSA,sad]Tessa: I kept telling myself you had a plan. That if I just kept running beside you, you''d stop compromising.'
         - '\pf[TESSA,angry]Tessa: Captain Astrid—if Isenmar''s outer resistance has room for one more trainer, I''m done making excuses for them!'
         - 'Tessa: And \PN—I''m not throwing away everything we dug out of that Ossuary. Step forward, and you go through me!'
@@ -796,7 +800,7 @@ events:
             - turn_right
             wait: true
         - {wait: 10}
-      - choices: [Stand beside Captain Astrid's outer line, Step between both lines for Anja's League arbitration, Back Hollis's Mandate inspection order]
+      - choices: [Stand beside Captain Astrid's outer line, Walk in between the lines and call for Anja, Back Hollis's Mandate inspection order]
         branches:
         - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
           - move:
@@ -832,8 +836,8 @@ events:
               who: player
               route: [through_on, up, turn_left, wait 4, turn_right, through_off]
               wait: true
-          - '\pf[ASTRID,angry]Captain Astrid: League arbitration... tch. Fine. Warden Anja''s word still means bedrock on Isenmar ice.'
-          - '\pf[HOLLIS,neutral]Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
+          - '\pf[ASTRID,angry]Captain Astrid: Stepping between cold steel empty-handed? Damn gutsy. Stupid, and damn gutsy.'
+          - '\pf[HOLLIS,deadpan]Hollis: Unarmed obstruction on a Mandate road. My column halts for Warden Anja—not for you.'
         - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
           - move:
               who: player
@@ -1132,6 +1136,8 @@ events:
           wait: true
       - {waitmove: true}
       - {wait: 8}
+      - '\pf[HOLLIS,deadpan]Hollis: Three permits, Captain Astrid. Not one of them covers an armed escort.'
+      - '\pf[ASTRID,neutral]Captain Astrid: Check page four. I stapled Isenmar''s fleet seal over your stamp.'
       - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!'
       - '\pf[ASTRID,serious]Captain Astrid: We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!'
       - '\pf[HOLLIS,neutral]Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
@@ -1174,7 +1180,7 @@ events:
           - jump: [0, 0]
           wait: true
       - {wait: 6}
-      - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' leaves an outer town emptier and your glass vaults heavier!'
+      - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' guts an outer town and fattens your damn vaults!'
       - {se: Anim/metal}
       - move:
           who: RB Shield 1 (Standoff)
@@ -1217,7 +1223,7 @@ events:
         - '\pf[TESSA,sad]Tessa: We stood over a bruised Wingull together on the Strand Road, \PN. I thought we were on the same side.'
         - if: pf_chose?(:ch8_reids_bridge, :cover)
           then: ['\pf[TESSA,angry]Tessa: Then you covered up Reid''s theft, and you did it to my face!']
-          else: ['\pf[TESSA,angry]Tessa: Then you signed Saltmere over to Crownhaven, and Mirefen after it, whenever it got ugly!']
+          else: ['\pf[TESSA,angry]Tessa: You sold out Saltmere and Mirefen the second it got ugly! I''m done covering your ass!']
         - '\pf[TESSA,sad]Tessa: I kept telling myself you had a plan. That if I just kept running beside you, you''d stop compromising.'
         - '\pf[TESSA,angry]Tessa: Captain Astrid—if Isenmar''s outer resistance has room for one more trainer, I''m done making excuses for them!'
         - 'Tessa: And \PN—I''m not throwing away everything we dug out of that Ossuary. Step forward, and you go through me!'
@@ -1238,7 +1244,7 @@ events:
             - turn_right
             wait: true
         - {wait: 10}
-      - choices: [Stand beside Captain Astrid's outer line, Step between both lines for Anja's League arbitration, Back Hollis's Mandate inspection order]
+      - choices: [Stand beside Captain Astrid's outer line, Walk in between the lines and call for Anja, Back Hollis's Mandate inspection order]
         branches:
         - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
           - move:
@@ -1274,8 +1280,8 @@ events:
               who: player
               route: [through_on, up, turn_left, wait 4, turn_right, through_off]
               wait: true
-          - '\pf[ASTRID,angry]Captain Astrid: League arbitration... tch. Fine. Warden Anja''s word still means bedrock on Isenmar ice.'
-          - '\pf[HOLLIS,neutral]Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
+          - '\pf[ASTRID,angry]Captain Astrid: Stepping between cold steel empty-handed? Damn gutsy. Stupid, and damn gutsy.'
+          - '\pf[HOLLIS,deadpan]Hollis: Unarmed obstruction on a Mandate road. My column halts for Warden Anja—not for you.'
         - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
           - move:
               who: player
@@ -1575,6 +1581,8 @@ events:
           wait: true
       - {waitmove: true}
       - {wait: 8}
+      - '\pf[HOLLIS,deadpan]Hollis: Three permits, Captain Astrid. Not one of them covers an armed escort.'
+      - '\pf[ASTRID,neutral]Captain Astrid: Check page four. I stapled Isenmar''s fleet seal over your stamp.'
       - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!'
       - '\pf[ASTRID,serious]Captain Astrid: We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!'
       - '\pf[HOLLIS,neutral]Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
@@ -1617,7 +1625,7 @@ events:
           - jump: [0, 0]
           wait: true
       - {wait: 6}
-      - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' leaves an outer town emptier and your glass vaults heavier!'
+      - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' guts an outer town and fattens your damn vaults!'
       - {se: Anim/metal}
       - move:
           who: RB Shield 1 (Standoff)
@@ -1660,7 +1668,7 @@ events:
         - '\pf[TESSA,sad]Tessa: We stood over a bruised Wingull together on the Strand Road, \PN. I thought we were on the same side.'
         - if: pf_chose?(:ch8_reids_bridge, :cover)
           then: ['\pf[TESSA,angry]Tessa: Then you covered up Reid''s theft, and you did it to my face!']
-          else: ['\pf[TESSA,angry]Tessa: Then you signed Saltmere over to Crownhaven, and Mirefen after it, whenever it got ugly!']
+          else: ['\pf[TESSA,angry]Tessa: You sold out Saltmere and Mirefen the second it got ugly! I''m done covering your ass!']
         - '\pf[TESSA,sad]Tessa: I kept telling myself you had a plan. That if I just kept running beside you, you''d stop compromising.'
         - '\pf[TESSA,angry]Tessa: Captain Astrid—if Isenmar''s outer resistance has room for one more trainer, I''m done making excuses for them!'
         - 'Tessa: And \PN—I''m not throwing away everything we dug out of that Ossuary. Step forward, and you go through me!'
@@ -1681,7 +1689,7 @@ events:
             - turn_right
             wait: true
         - {wait: 10}
-      - choices: [Stand beside Captain Astrid's outer line, Step between both lines for Anja's League arbitration, Back Hollis's Mandate inspection order]
+      - choices: [Stand beside Captain Astrid's outer line, Walk in between the lines and call for Anja, Back Hollis's Mandate inspection order]
         branches:
         - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
           - move:
@@ -1717,8 +1725,8 @@ events:
               who: player
               route: [through_on, up, turn_left, wait 4, turn_right, through_off]
               wait: true
-          - '\pf[ASTRID,angry]Captain Astrid: League arbitration... tch. Fine. Warden Anja''s word still means bedrock on Isenmar ice.'
-          - '\pf[HOLLIS,neutral]Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
+          - '\pf[ASTRID,angry]Captain Astrid: Stepping between cold steel empty-handed? Damn gutsy. Stupid, and damn gutsy.'
+          - '\pf[HOLLIS,deadpan]Hollis: Unarmed obstruction on a Mandate road. My column halts for Warden Anja—not for you.'
         - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
           - move:
               who: player
@@ -2019,6 +2027,8 @@ events:
           wait: true
       - {waitmove: true}
       - {wait: 8}
+      - '\pf[HOLLIS,deadpan]Hollis: Three permits, Captain Astrid. Not one of them covers an armed escort.'
+      - '\pf[ASTRID,neutral]Captain Astrid: Check page four. I stapled Isenmar''s fleet seal over your stamp.'
       - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!'
       - '\pf[ASTRID,serious]Captain Astrid: We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!'
       - '\pf[HOLLIS,neutral]Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
@@ -2061,7 +2071,7 @@ events:
           - jump: [0, 0]
           wait: true
       - {wait: 6}
-      - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' leaves an outer town emptier and your glass vaults heavier!'
+      - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' guts an outer town and fattens your damn vaults!'
       - {se: Anim/metal}
       - move:
           who: RB Shield 1 (Standoff)
@@ -2104,7 +2114,7 @@ events:
         - '\pf[TESSA,sad]Tessa: We stood over a bruised Wingull together on the Strand Road, \PN. I thought we were on the same side.'
         - if: pf_chose?(:ch8_reids_bridge, :cover)
           then: ['\pf[TESSA,angry]Tessa: Then you covered up Reid''s theft, and you did it to my face!']
-          else: ['\pf[TESSA,angry]Tessa: Then you signed Saltmere over to Crownhaven, and Mirefen after it, whenever it got ugly!']
+          else: ['\pf[TESSA,angry]Tessa: You sold out Saltmere and Mirefen the second it got ugly! I''m done covering your ass!']
         - '\pf[TESSA,sad]Tessa: I kept telling myself you had a plan. That if I just kept running beside you, you''d stop compromising.'
         - '\pf[TESSA,angry]Tessa: Captain Astrid—if Isenmar''s outer resistance has room for one more trainer, I''m done making excuses for them!'
         - 'Tessa: And \PN—I''m not throwing away everything we dug out of that Ossuary. Step forward, and you go through me!'
@@ -2125,7 +2135,7 @@ events:
             - turn_right
             wait: true
         - {wait: 10}
-      - choices: [Stand beside Captain Astrid's outer line, Step between both lines for Anja's League arbitration, Back Hollis's Mandate inspection order]
+      - choices: [Stand beside Captain Astrid's outer line, Walk in between the lines and call for Anja, Back Hollis's Mandate inspection order]
         branches:
         - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
           - move:
@@ -2161,8 +2171,8 @@ events:
               who: player
               route: [through_on, up, turn_left, wait 4, turn_right, through_off]
               wait: true
-          - '\pf[ASTRID,angry]Captain Astrid: League arbitration... tch. Fine. Warden Anja''s word still means bedrock on Isenmar ice.'
-          - '\pf[HOLLIS,neutral]Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
+          - '\pf[ASTRID,angry]Captain Astrid: Stepping between cold steel empty-handed? Damn gutsy. Stupid, and damn gutsy.'
+          - '\pf[HOLLIS,deadpan]Hollis: Unarmed obstruction on a Mandate road. My column halts for Warden Anja—not for you.'
         - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
           - move:
               who: player
@@ -2463,6 +2473,8 @@ events:
           wait: true
       - {waitmove: true}
       - {wait: 8}
+      - '\pf[HOLLIS,deadpan]Hollis: Three permits, Captain Astrid. Not one of them covers an armed escort.'
+      - '\pf[ASTRID,neutral]Captain Astrid: Check page four. I stapled Isenmar''s fleet seal over your stamp.'
       - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!'
       - '\pf[ASTRID,serious]Captain Astrid: We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!'
       - '\pf[HOLLIS,neutral]Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
@@ -2505,7 +2517,7 @@ events:
           - jump: [0, 0]
           wait: true
       - {wait: 6}
-      - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' leaves an outer town emptier and your glass vaults heavier!'
+      - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' guts an outer town and fattens your damn vaults!'
       - {se: Anim/metal}
       - move:
           who: RB Shield 1 (Standoff)
@@ -2548,7 +2560,7 @@ events:
         - '\pf[TESSA,sad]Tessa: We stood over a bruised Wingull together on the Strand Road, \PN. I thought we were on the same side.'
         - if: pf_chose?(:ch8_reids_bridge, :cover)
           then: ['\pf[TESSA,angry]Tessa: Then you covered up Reid''s theft, and you did it to my face!']
-          else: ['\pf[TESSA,angry]Tessa: Then you signed Saltmere over to Crownhaven, and Mirefen after it, whenever it got ugly!']
+          else: ['\pf[TESSA,angry]Tessa: You sold out Saltmere and Mirefen the second it got ugly! I''m done covering your ass!']
         - '\pf[TESSA,sad]Tessa: I kept telling myself you had a plan. That if I just kept running beside you, you''d stop compromising.'
         - '\pf[TESSA,angry]Tessa: Captain Astrid—if Isenmar''s outer resistance has room for one more trainer, I''m done making excuses for them!'
         - 'Tessa: And \PN—I''m not throwing away everything we dug out of that Ossuary. Step forward, and you go through me!'
@@ -2569,7 +2581,7 @@ events:
             - turn_right
             wait: true
         - {wait: 10}
-      - choices: [Stand beside Captain Astrid's outer line, Step between both lines for Anja's League arbitration, Back Hollis's Mandate inspection order]
+      - choices: [Stand beside Captain Astrid's outer line, Walk in between the lines and call for Anja, Back Hollis's Mandate inspection order]
         branches:
         - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
           - move:
@@ -2605,8 +2617,8 @@ events:
               who: player
               route: [through_on, up, turn_left, wait 4, turn_right, through_off]
               wait: true
-          - '\pf[ASTRID,angry]Captain Astrid: League arbitration... tch. Fine. Warden Anja''s word still means bedrock on Isenmar ice.'
-          - '\pf[HOLLIS,neutral]Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
+          - '\pf[ASTRID,angry]Captain Astrid: Stepping between cold steel empty-handed? Damn gutsy. Stupid, and damn gutsy.'
+          - '\pf[HOLLIS,deadpan]Hollis: Unarmed obstruction on a Mandate road. My column halts for Warden Anja—not for you.'
         - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
           - move:
               who: player
@@ -2907,6 +2919,8 @@ events:
           wait: true
       - {waitmove: true}
       - {wait: 8}
+      - '\pf[HOLLIS,deadpan]Hollis: Three permits, Captain Astrid. Not one of them covers an armed escort.'
+      - '\pf[ASTRID,neutral]Captain Astrid: Check page four. I stapled Isenmar''s fleet seal over your stamp.'
       - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!'
       - '\pf[ASTRID,serious]Captain Astrid: We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!'
       - '\pf[HOLLIS,neutral]Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
@@ -2949,7 +2963,7 @@ events:
           - jump: [0, 0]
           wait: true
       - {wait: 6}
-      - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' leaves an outer town emptier and your glass vaults heavier!'
+      - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' guts an outer town and fattens your damn vaults!'
       - {se: Anim/metal}
       - move:
           who: RB Shield 1 (Standoff)
@@ -2992,7 +3006,7 @@ events:
         - '\pf[TESSA,sad]Tessa: We stood over a bruised Wingull together on the Strand Road, \PN. I thought we were on the same side.'
         - if: pf_chose?(:ch8_reids_bridge, :cover)
           then: ['\pf[TESSA,angry]Tessa: Then you covered up Reid''s theft, and you did it to my face!']
-          else: ['\pf[TESSA,angry]Tessa: Then you signed Saltmere over to Crownhaven, and Mirefen after it, whenever it got ugly!']
+          else: ['\pf[TESSA,angry]Tessa: You sold out Saltmere and Mirefen the second it got ugly! I''m done covering your ass!']
         - '\pf[TESSA,sad]Tessa: I kept telling myself you had a plan. That if I just kept running beside you, you''d stop compromising.'
         - '\pf[TESSA,angry]Tessa: Captain Astrid—if Isenmar''s outer resistance has room for one more trainer, I''m done making excuses for them!'
         - 'Tessa: And \PN—I''m not throwing away everything we dug out of that Ossuary. Step forward, and you go through me!'
@@ -3013,7 +3027,7 @@ events:
             - turn_right
             wait: true
         - {wait: 10}
-      - choices: [Stand beside Captain Astrid's outer line, Step between both lines for Anja's League arbitration, Back Hollis's Mandate inspection order]
+      - choices: [Stand beside Captain Astrid's outer line, Walk in between the lines and call for Anja, Back Hollis's Mandate inspection order]
         branches:
         - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
           - move:
@@ -3049,8 +3063,8 @@ events:
               who: player
               route: [through_on, up, turn_left, wait 4, turn_right, through_off]
               wait: true
-          - '\pf[ASTRID,angry]Captain Astrid: League arbitration... tch. Fine. Warden Anja''s word still means bedrock on Isenmar ice.'
-          - '\pf[HOLLIS,neutral]Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
+          - '\pf[ASTRID,angry]Captain Astrid: Stepping between cold steel empty-handed? Damn gutsy. Stupid, and damn gutsy.'
+          - '\pf[HOLLIS,deadpan]Hollis: Unarmed obstruction on a Mandate road. My column halts for Warden Anja—not for you.'
         - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
           - move:
               who: player
@@ -3351,6 +3365,8 @@ events:
           wait: true
       - {waitmove: true}
       - {wait: 8}
+      - '\pf[HOLLIS,deadpan]Hollis: Three permits, Captain Astrid. Not one of them covers an armed escort.'
+      - '\pf[ASTRID,neutral]Captain Astrid: Check page four. I stapled Isenmar''s fleet seal over your stamp.'
       - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!'
       - '\pf[ASTRID,serious]Captain Astrid: We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!'
       - '\pf[HOLLIS,neutral]Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
@@ -3393,7 +3409,7 @@ events:
           - jump: [0, 0]
           wait: true
       - {wait: 6}
-      - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' leaves an outer town emptier and your glass vaults heavier!'
+      - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' guts an outer town and fattens your damn vaults!'
       - {se: Anim/metal}
       - move:
           who: RB Shield 1 (Standoff)
@@ -3436,7 +3452,7 @@ events:
         - '\pf[TESSA,sad]Tessa: We stood over a bruised Wingull together on the Strand Road, \PN. I thought we were on the same side.'
         - if: pf_chose?(:ch8_reids_bridge, :cover)
           then: ['\pf[TESSA,angry]Tessa: Then you covered up Reid''s theft, and you did it to my face!']
-          else: ['\pf[TESSA,angry]Tessa: Then you signed Saltmere over to Crownhaven, and Mirefen after it, whenever it got ugly!']
+          else: ['\pf[TESSA,angry]Tessa: You sold out Saltmere and Mirefen the second it got ugly! I''m done covering your ass!']
         - '\pf[TESSA,sad]Tessa: I kept telling myself you had a plan. That if I just kept running beside you, you''d stop compromising.'
         - '\pf[TESSA,angry]Tessa: Captain Astrid—if Isenmar''s outer resistance has room for one more trainer, I''m done making excuses for them!'
         - 'Tessa: And \PN—I''m not throwing away everything we dug out of that Ossuary. Step forward, and you go through me!'
@@ -3457,7 +3473,7 @@ events:
             - turn_right
             wait: true
         - {wait: 10}
-      - choices: [Stand beside Captain Astrid's outer line, Step between both lines for Anja's League arbitration, Back Hollis's Mandate inspection order]
+      - choices: [Stand beside Captain Astrid's outer line, Walk in between the lines and call for Anja, Back Hollis's Mandate inspection order]
         branches:
         - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
           - move:
@@ -3493,8 +3509,8 @@ events:
               who: player
               route: [through_on, up, turn_left, wait 4, turn_right, through_off]
               wait: true
-          - '\pf[ASTRID,angry]Captain Astrid: League arbitration... tch. Fine. Warden Anja''s word still means bedrock on Isenmar ice.'
-          - '\pf[HOLLIS,neutral]Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
+          - '\pf[ASTRID,angry]Captain Astrid: Stepping between cold steel empty-handed? Damn gutsy. Stupid, and damn gutsy.'
+          - '\pf[HOLLIS,deadpan]Hollis: Unarmed obstruction on a Mandate road. My column halts for Warden Anja—not for you.'
         - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
           - move:
               who: player
@@ -3795,6 +3811,8 @@ events:
           wait: true
       - {waitmove: true}
       - {wait: 8}
+      - '\pf[HOLLIS,deadpan]Hollis: Three permits, Captain Astrid. Not one of them covers an armed escort.'
+      - '\pf[ASTRID,neutral]Captain Astrid: Check page four. I stapled Isenmar''s fleet seal over your stamp.'
       - '\pf[ASTRID,angry]Captain Astrid: One more boot past the whale-rib arch, Hollis, and Isenmar answers your waxed paper with steel!'
       - '\pf[ASTRID,serious]Captain Astrid: We hauled our own timber and buried our own dead through three bad thaws. Crownhaven never sent a sled!'
       - '\pf[HOLLIS,neutral]Hollis: Your harbour shelf is already fracturing, Captain. Pride will not hold Lake Rime''s bedrock together.'
@@ -3837,7 +3855,7 @@ events:
           - jump: [0, 0]
           wait: true
       - {wait: 6}
-      - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' leaves an outer town emptier and your glass vaults heavier!'
+      - '\pf[ASTRID,angry]Captain Astrid: Funny how every Crownhaven ''inspection'' guts an outer town and fattens your damn vaults!'
       - {se: Anim/metal}
       - move:
           who: RB Shield 1 (Standoff)
@@ -3880,7 +3898,7 @@ events:
         - '\pf[TESSA,sad]Tessa: We stood over a bruised Wingull together on the Strand Road, \PN. I thought we were on the same side.'
         - if: pf_chose?(:ch8_reids_bridge, :cover)
           then: ['\pf[TESSA,angry]Tessa: Then you covered up Reid''s theft, and you did it to my face!']
-          else: ['\pf[TESSA,angry]Tessa: Then you signed Saltmere over to Crownhaven, and Mirefen after it, whenever it got ugly!']
+          else: ['\pf[TESSA,angry]Tessa: You sold out Saltmere and Mirefen the second it got ugly! I''m done covering your ass!']
         - '\pf[TESSA,sad]Tessa: I kept telling myself you had a plan. That if I just kept running beside you, you''d stop compromising.'
         - '\pf[TESSA,angry]Tessa: Captain Astrid—if Isenmar''s outer resistance has room for one more trainer, I''m done making excuses for them!'
         - 'Tessa: And \PN—I''m not throwing away everything we dug out of that Ossuary. Step forward, and you go through me!'
@@ -3901,7 +3919,7 @@ events:
             - turn_right
             wait: true
         - {wait: 10}
-      - choices: [Stand beside Captain Astrid's outer line, Step between both lines for Anja's League arbitration, Back Hollis's Mandate inspection order]
+      - choices: [Stand beside Captain Astrid's outer line, Walk in between the lines and call for Anja, Back Hollis's Mandate inspection order]
         branches:
         - - {script: 'pf_choose(:ch10_standoff, :astrid)'}
           - move:
@@ -3937,8 +3955,8 @@ events:
               who: player
               route: [through_on, up, turn_left, wait 4, turn_right, through_off]
               wait: true
-          - '\pf[ASTRID,angry]Captain Astrid: League arbitration... tch. Fine. Warden Anja''s word still means bedrock on Isenmar ice.'
-          - '\pf[HOLLIS,neutral]Hollis: Acceptable. My column holds at the rib-arch until Warden Anja reviews the writ.'
+          - '\pf[ASTRID,angry]Captain Astrid: Stepping between cold steel empty-handed? Damn gutsy. Stupid, and damn gutsy.'
+          - '\pf[HOLLIS,deadpan]Hollis: Unarmed obstruction on a Mandate road. My column halts for Warden Anja—not for you.'
         - - {script: 'pf_choose(:ch10_standoff, :hollis)'}
           - move:
               who: player

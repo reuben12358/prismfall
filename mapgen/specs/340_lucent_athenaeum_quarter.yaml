@@ -467,10 +467,13 @@ events:
   - commands: []
     trigger: action
     move: fixed
-  - commands: ['\pf[ILSA,serious]Ilsa: Do not linger in the courtyard, \PN. The glass bells of Lucent have been humming out of key for an hour.', '\pf[ILSA,neutral]Ilsa:
-        Champion Harlan crossed the Gate of Veils ten minutes ago—with Zygarde''s emerald light trailing his heels.', '\pf[ILSA,serious]Ilsa: And Director Orin Vey
-        walked right behind him... without a single escort, clerk, or guard.', 'Ilsa: When two old colleagues who held the same sky for twelve years meet alone, someone
-        is about to break the glass. Go!']
+  - commands:
+    - '\pf[ILSA,serious]Ilsa: Do not linger in the courtyard, \PN. The glass bells of Lucent have been humming out of key for an hour.'
+    - if: pfm?(:rb_anom_3)
+      then: ['Ilsa: I told you by that fountain. When they go flat, come and find me. They have gone flat.']
+    - '\pf[ILSA,neutral]Ilsa: Champion Harlan crossed the Gate of Veils ten minutes ago—with Zygarde''s emerald light trailing his heels.'
+    - '\pf[ILSA,serious]Ilsa: And Director Orin Vey walked right behind him... without a single escort, clerk, or guard.'
+    - 'Ilsa: When two old colleagues who held the same sky for twelve years meet alone, someone is about to break the glass. Go!'
     trigger: action
     move: fixed
     graphic: {sprite: ILSA, dir: down}

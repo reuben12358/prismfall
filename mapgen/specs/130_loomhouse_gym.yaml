@@ -266,7 +266,7 @@ events:
       - choices:
         - Go to the moths.
         - Follow the cart.
-        - Tell Tamsin.
+        - Wake Tamsin, and go up there with her.
         branches:
         - - script: pf_choose(:ch2_moths, :them)
           - tone:
@@ -338,8 +338,8 @@ events:
             - 0
             - 16
           - wait: 16
-          - '\pf[TESSA,shocked]Tessa: She didn''t ask us who. She didn''t ask anything. She said sorry, and took the lamp,
-            and went.'
+          - '\pf[TESSA,shocked]Tessa: She didn''t ask us who. She said sorry, and took the lamp, and went. We had to run to
+            keep up.'
           - move:
               who: RB Tamsin (Loomhouse)
               route:
@@ -350,7 +350,8 @@ events:
               route:
               - turn_right
               wait: true
-          - '\pf[TAMSIN,sad]Tamsin: Eleven. There were twelve. I''m sorry. I know all of them, so I know which one.'
+          - '\pf[TAMSIN,sad]Tamsin: Eleven flew. There were twelve. I''m sorry. I raised every brood up there, so I know which
+            one.'
           - '\pf[TAMSIN,neutral]Tamsin: They saw me. The people with the cages. I said it was my wood. I''ve never said that
             to anybody before.'
           - move:
@@ -366,8 +367,8 @@ events:
               route:
               - face_player
               wait: true
-          - '\pf[TESSA,neutral]Tessa: ...I think that was right. I think it was right, and I think we''ve just got her into
-            trouble.'
+          - '\pf[TESSA,serious]Tessa: She stood right in their lantern-beams and claimed the wood. We just painted a target
+            on her.'
         cancel: 0
       - tone:
         - -255

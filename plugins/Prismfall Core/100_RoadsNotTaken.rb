@@ -19,23 +19,23 @@
 #===============================================================================
 module Prismfall
   module Roads
-    # [choice key, chapter, what it was]. TODO(gemini): the names are working names.
+    # [choice key, chapter, what it was]. The names are Gemini's (REVIEW 74); 24 characters is what fits.
     FORKS = [
-      [:ch1_tide_stone,     1,  "The Tide Stone"],
-      [:tessa_ch2,          2,  "Tessa's night at the shrine"],
-      [:ch2_moths,          2,  "The moths"],
-      [:ch4_lumen_split,    4,  "Lumen in the dark"],
-      [:ch6_mirefen_strike, 6,  "Mirefen's water"],
-      [:ch8_reids_bridge,   8,  "Reid on the bridge"],
-      [:ch9_siege,          9,  "Verdance under siege"],
-      [:ch10_standoff,      10, "The line at Rimeholt"],
-      [:ch10_mila_split,    10, "Two places at once"],
-      [:ch10_kyogre,        10, "Kyogre, afterwards"],
-      [:ch11_broadcast,     11, "Mila on the air"],
-      [:ch12_throne,        12, "The Veiled Throne"],
-      [:ch12_ruin_ponr,     12, "The Mind Plate"],
-      [:ch18_front,         18, "The Bone-Carters' front"],
-      [:ch20_door,          20, "The stands"]
+      [:ch1_tide_stone,     1,  "Saltmere's Tide Stone"],
+      [:tessa_ch2,          2,  "Gossamer Shrine at Night"],
+      [:ch2_moths,          2,  "Twelve Caged Moths"],
+      [:ch4_lumen_split,    4,  "Blackout in Lumen"],
+      [:ch6_mirefen_strike, 6,  "Mirefen's Bitter Water"],
+      [:ch8_reids_bridge,   8,  "Rain on the Ore-Bridge"],
+      [:ch9_siege,          9,  "Two Fronts at Verdance"],
+      [:ch10_standoff,      10, "Under the Whale-Ribs"],
+      [:ch10_mila_split,    10, "Frostwick or the Drill"],
+      [:ch10_kyogre,        10, "Kyogre Under the Ice"],
+      [:ch11_broadcast,     11, "The Last Page on the Air"],
+      [:ch12_throne,        12, "The Falling Glass Arch"],
+      [:ch12_ruin_ponr,     12, "The Unset Mind Plate"],
+      [:ch18_front,         18, "The Glass Dunes Front"],
+      [:ch20_door,          20, "The Eighteenth Door"]
     ].freeze
     # Answers a new save can't give (Core 053: from before 2026-12-27).
     RETIRED = { :ch10_mila_split => [:reid_returns] }.freeze
@@ -223,7 +223,7 @@ module Prismfall
       def draw_back
         bmp = @layers[:bg].bitmap
         @ui.draw_backdrop(bmp)
-        @ui.draw_header(bmp, _INTL("The roads not taken"), $player ? $player.name : nil)      # TODO(gemini): the title
+        @ui.draw_header(bmp, _INTL("The Roads Not Taken"), $player ? $player.name : nil)
         @ui.draw_footer(bmp, _INTL("[Left / Right] Look back along it   [X] Close"))
       end
 

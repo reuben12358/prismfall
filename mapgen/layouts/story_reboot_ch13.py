@@ -252,7 +252,7 @@ def darkglass_b1f():
             TURN(ILANA, 'right'),
             P('ILANA', 'serious', "Structural tolerance holds for ninety more seconds, Reid. Hold your post and stop shouting."),
             SE('Anim/metal'), SHAKE(2, 9, 12), TURN(REID, 'up'), {'wait': 10}, TURN(REID, 'left'),
-            P('REID', 'angry', "Ninety seconds?! Look at the ceiling struts—they're bending!"),
+            P('REID', 'angry', "Ninety seconds?! Look up, Ilana—the damn struts are bending over those kids' heads!"),
         ]),
     ] + wakes + [
         MV(ILANA, ['turn_up', 'backward']),

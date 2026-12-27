@@ -150,7 +150,7 @@ begin
   check("everybody can bring up what they only heard, three ways, and #{foes.length} of them can hear it from somebody they can't stand",
         W::PEOPLE.keys.all? { |x| t = W::HEARSAY[x]; t && %i[bond grudge respect].all? { |k| t[k] } && t.values.uniq.length == t.length } && foes.all? { |x| W::HEARSAY[x][:foe_bond] && W::HEARSAY[x][:foe_grudge] })
   every = W::WORDS.values.flat_map(&:values).flatten + W::HEARSAY.values.flat_map(&:values).flatten + W::ROUND.values + W::HARLAN_WAITS.values.flatten + W::HARLAN_WAITS_BEATEN + W::HARLAN_FINAL +
-          W::HARLAN_BODY.values.flatten + W::HARLAN_PIECES + W::HARLAN_COMPLETE + W::HARLAN_AT.values.flat_map { |x| x.values.flat_map(&:values) }.flatten + W::PEOPLE.keys.map { |x| fresh if !$prismfall; W.card(x) }
+          W::CHATTER.flat_map { |c| c[:say] } + W::HARLAN_BODY.values.flatten + W::HARLAN_PIECES + W::HARLAN_COMPLETE + W::HARLAN_AT.values.flat_map { |x| x.values.flat_map(&:values) }.flatten + W::PEOPLE.keys.map { |x| fresh if !$prismfall; W.card(x) }
   long = every.select { |t| bare(t).length > 175 }
   check("#{every.length} lines, none of them long (the longest is #{every.map { |t| bare(t).length }.max})", long.empty?, long.map { |t| bare(t) }.first(3).inspect)
   check("no em dash, no narration box, nothing left unfilled but who and what they heard", every.none? { |t| t.include?("\u2014") || t.start_with?("Narration") } &&
@@ -165,6 +165,15 @@ begin
   check("every face is one the portraits know", odd.empty?, odd.inspect)
   check("Harlan: something different to say for each throne, playing or not, the night before and in the ring",
         W::HARLAN_AT[:bench].values.all? { |x| x.values.uniq.length == 4 } && W::HARLAN_AT[:dais][:sits].values.uniq.length == 4 && W::HARLAN_BODY.values.uniq.length == 3)
+
+  hears = lambda { |held, who, n = 1| fresh; held.each { |k, v| Prismfall::Narrative.store[:choices][k] = v }; W.instance_variable_set(:@draw, nil); W.chatter(who, n).first.to_s }
+  mila = { :ch8_reids_bridge => :cover, :ch10_mila_split => :save_frostwick }
+  gone = { :ch8_reids_bridge => :let_cross, :ch15_roman_deal => :backs_orin }
+  check("Reid shouts for you against Mila if he's speaking to you and she is", hears.(mila, :MILA).include?("cowbells") && hears.(mila.merge(:ch8_reids_bridge => :turn_in), :MILA).empty? && hears.(mila.merge(:ch10_mila_split => :stop_solis), :MILA).empty?)
+  check("Tessa asks after Roman's patron only when he has one, and she's still about", hears.(gone, :ROMAN).include?("patron") && hears.(gone.merge(:ch15_roman_deal => :clean), :ROMAN).empty? && hears.(gone.merge(:ch8_reids_bridge => :cover), :ROMAN).empty?)
+  check("Harlan mentions a sling only when he's in one", hears.({ :ch12_throne => :plate }, :HARLAN).include?("sling") && hears.({ :ch12_throne => :harlan }, :HARLAN).empty?)
+  fresh
+  check("nobody talks over anybody: one a round at most, and it's short", W::PEOPLE.keys.all? { |x| W.chatter(x, 1).length <= 4 } && W::CHATTER.flat_map { |c| c[:say] }.all? { |t| bare(t).sub(/\A.*?: /, "").gsub("\\PN", "XXXXXXXX").length <= 95 })
 
   puts "== the teams"
   bad = []

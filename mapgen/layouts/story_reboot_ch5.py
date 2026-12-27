@@ -158,7 +158,7 @@ def script_vault():
         N('Dr. Solis', "Leave them scattered under seven quarrelling towns, and the sea-caves, dunes, and glaciers fail in a decade."),
         P('SOLIS', 'neutral', "Rebind the Jewel at Crownhaven's Crucible, and Velmora endures—even if every Warden curses our name."),
         MV(TES_V, [{'jump': [0, 0]}]),
-        P('TESSA', 'shocked', "You can't rip the climate anchors out of seven living kingdoms and call it rescue!"),
+        P('TESSA', 'angry', "Don't feed me that bullshit! You can't gut seven living kingdoms and call it rescue!"),
         P('TESSA', 'angry', "If a glacier cracks or a marsh poisons tomorrow, do you just write the town off as a rounding error?!"),
         P('SOLIS', 'serious', "If we do nothing, all seven fall together—and nobody remains to grade our manners."),
         SE('GUI storage put down'), MV(FOLIO, [{'opacity': 255}]), MV(SOL_V, ['through_on', 'right', 'turn_down']),

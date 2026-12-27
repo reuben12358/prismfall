@@ -260,6 +260,12 @@ module Prismfall
 
     def lines(ary); (ary || []).each { |t| pbMessage(t) }; end
 
+    # Somebody in the tunnel, the stands or the commentary box, while they walk on (084): the first that fits
+    def chatter(who, n)
+      hit = CHATTER.find { |c| c[:if].call(who, n) }
+      return hit ? hit[:say] : []
+    end
+
     # One round, start to finish, true on a win. 1 the last sixteen, 2 the quarters, 3 the semis, 4 the final.
     def round(n)
       who = draw[:foes][n - 1]
@@ -273,6 +279,7 @@ module Prismfall
       lines([card(who)])
       Floor.enter(who)
       lines([_INTL("Stadium Announcer: {1} put out {2} to be here.", name(who), name(out))]) if out
+      lines(chatter(who, n))
       lines((who == :HARLAN) ? HARLAN_FINAL : harlan_waits) if n == 4
       lines(opening(who))
       harlan_ready if who == :HARLAN

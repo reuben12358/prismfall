@@ -1604,7 +1604,7 @@ events:
           who: RB Inspector 1 (Infirmary)
           route: [dir_fix_on, right, dir_fix_off]
           wait: true
-      - '\pf[MAREN,angry]Maren: And my crews can''t eat polite promises, doc! Lock stays on the lift till they blink!'
+      - '\pf[MAREN,angry]Maren: My crews can''t eat Crownhaven''s crap, doc! Chains stay on the lift till they blink!'
       - {se: Anim/Water3}
       - move:
           who: RB Vex (Mirefen)
@@ -2390,7 +2390,7 @@ events:
           who: RB Inspector 1 (Infirmary)
           route: [dir_fix_on, right, dir_fix_off]
           wait: true
-      - '\pf[MAREN,angry]Maren: And my crews can''t eat polite promises, doc! Lock stays on the lift till they blink!'
+      - '\pf[MAREN,angry]Maren: My crews can''t eat Crownhaven''s crap, doc! Chains stay on the lift till they blink!'
       - {se: Anim/Water3}
       - move:
           who: RB Vex (Mirefen)
@@ -2776,7 +2776,7 @@ events:
           who: RB Inspector 1 (Infirmary)
           route: [dir_fix_on, right, dir_fix_off]
           wait: true
-      - '\pf[MAREN,angry]Maren: And my crews can''t eat polite promises, doc! Lock stays on the lift till they blink!'
+      - '\pf[MAREN,angry]Maren: My crews can''t eat Crownhaven''s crap, doc! Chains stay on the lift till they blink!'
       - {se: Anim/Water3}
       - move:
           who: RB Vex (Mirefen)
@@ -3019,7 +3019,7 @@ events:
           who: RB Inspector 1 (Infirmary)
           route: [dir_fix_on, right, dir_fix_off]
           wait: true
-      - '\pf[MAREN,angry]Maren: And my crews can''t eat polite promises, doc! Lock stays on the lift till they blink!'
+      - '\pf[MAREN,angry]Maren: My crews can''t eat Crownhaven''s crap, doc! Chains stay on the lift till they blink!'
       - {se: Anim/Water3}
       - move:
           who: RB Vex (Mirefen)
@@ -3262,7 +3262,7 @@ events:
           who: RB Inspector 1 (Infirmary)
           route: [dir_fix_on, right, dir_fix_off]
           wait: true
-      - '\pf[MAREN,angry]Maren: And my crews can''t eat polite promises, doc! Lock stays on the lift till they blink!'
+      - '\pf[MAREN,angry]Maren: My crews can''t eat Crownhaven''s crap, doc! Chains stay on the lift till they blink!'
       - {se: Anim/Water3}
       - move:
           who: RB Vex (Mirefen)
@@ -3505,7 +3505,7 @@ events:
           who: RB Inspector 1 (Infirmary)
           route: [dir_fix_on, right, dir_fix_off]
           wait: true
-      - '\pf[MAREN,angry]Maren: And my crews can''t eat polite promises, doc! Lock stays on the lift till they blink!'
+      - '\pf[MAREN,angry]Maren: My crews can''t eat Crownhaven''s crap, doc! Chains stay on the lift till they blink!'
       - {se: Anim/Water3}
       - move:
           who: RB Vex (Mirefen)
@@ -3748,7 +3748,7 @@ events:
           who: RB Inspector 1 (Infirmary)
           route: [dir_fix_on, right, dir_fix_off]
           wait: true
-      - '\pf[MAREN,angry]Maren: And my crews can''t eat polite promises, doc! Lock stays on the lift till they blink!'
+      - '\pf[MAREN,angry]Maren: My crews can''t eat Crownhaven''s crap, doc! Chains stay on the lift till they blink!'
       - {se: Anim/Water3}
       - move:
           who: RB Vex (Mirefen)
@@ -4077,17 +4077,23 @@ events:
     - 'Lamplighter: Not a breath of wind, either—just a shadow leaning where there shouldn''t be a post. You''ve got Pokémon. You go.'
     - choices: [Go and look., Leave it.]
       branches:
-      - - {se: Door close}
+      - - {se: PC close}
+        - {wait: 6}
+        - {se: PC close}
+        - {wait: 6}
+        - {se: PC close}
         - tone: [-255, -255, -255, 0, 10]
-        - {wait: 30}
-        - Every oil-lamp down the boardwalk snaps black at once.
-        - A quiet shadow settles right behind your shoulder, smelling faintly of rain and ink.
-        - 'Somebody: "Eyes down, darling. The dark sees better when you don''t blink."'
+        - {wait: 34}
+        - {se: Anim/Wind1}
+        - {wait: 14}
+        - 'Somebody: Eyes down, darling. The dark sees better when you don''t blink.'
         - if: Prismfall::EarlyFaces.fight(:nyx)
-          then: ['The wicks catch fire again, one by one down the planks. Not a footprint left in the mist.', 'Tucked neatly against your boot-toe sits a small dark
-              token, still cool to the touch.']
-          else: ['The wicks catch fire again, one by one down the planks. The boardwalk is empty.', 'Your Poké Balls lie lined up straight on the railing, every bruised
-              partner already tended and warm.']
+          then:
+          - {wait: 10}
+          - 'Somebody: Oh, well done. There''s something by your boot. Do keep it.'
+          else:
+          - {wait: 10}
+          - 'Somebody: They''re on the railing, darling. All in a row. I''ve seen to the bruises.'
         - selfswitch: [A, true]
         - tone: [0, 0, 0, 0, 24]
         - 'Lamplighter: ...Every single wick''s burning clean. Who in blazes was down there?!'
@@ -4122,11 +4128,13 @@ events:
     - choices: [Keep her talking., No.]
       branches:
       - - {script: 'Prismfall::Tipping.take(:vex_mirefen)'}
-        - You ask the nurse about the gym. She has a lot to say about the gym.
+        - 'Infirmary Nurse: The gym? Oh, don''t get me started. He scrubs that floor himself. Every morning, on his knees.'
         - tone: [-255, -255, -255, 0, 12]
-        - {wait: 20}
-        - Behind her, very quietly, a door closes.
+        - {wait: 30}
+        - {se: Door close}
+        - {wait: 24}
         - tone: [0, 0, 0, 0, 16]
+        - 'Infirmary Nurse: ...Anyway. Listen to me go on. It''s nice of you to ask. Nobody asks.'
         - tone: [-255, -255, -255, 0, 12]
         - {wait: 6}
         - selfswitch: [A, true]
@@ -4317,3 +4325,298 @@ events:
     cond:
       var: [RB_CH6_STEP, 3]
   story: reboot_ch6
+- type: event
+  name: RB Ilana (boardwalk)
+  at: [40, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_ilana_ch6_seen)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: ILANA, dir: right}
+    cond:
+      var: [RB_CH6_STEP, 4]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 8]
+  story: sightings
+- type: event
+  name: RB Courier (boardwalk)
+  at: [41, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_ilana_ch6_seen)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_galepost_courier, dir: left}
+    cond:
+      var: [RB_CH6_STEP, 4]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 8]
+  story: sightings
+- type: event
+  name: RB Crate (boardwalk)
+  at: [41, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_ilana_ch6_seen)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_road_crate, dir: down}
+    cond:
+      var: [RB_CH6_STEP, 4]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 8]
+  story: sightings
+- type: event
+  name: RB Skiff (boardwalk)
+  at: [40, 19]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_ilana_ch6_seen)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_mirefen_barge, dir: left}
+    cond:
+      var: [RB_CH6_STEP, 4]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 8]
+  story: sightings
+- type: event
+  name: RB East boardwalk 1
+  at: [37, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_ilana_ch6_seen)'}
+    - if: '!pfm?(:rb_ilana_ch6_seen)'
+      then:
+      - {script: 'pfm_set(:rb_ilana_ch6_seen)'}
+      - {script: $game_player.turn_generic(6)}
+      - {se: GUI storage put down}
+      - move:
+          who: RB Crate (boardwalk)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {wait: 8}
+      - 'Gale Post Courier: Signed and tallied, ma''am. Coal vouchers and dry wool, straight through Gate B to Gravenmoor.'
+      - '\pf[ILANA,neutral]Ilana: Keep it off the customs log. My aunt''s roof leaks worse every November. Move.'
+      - {se: GUI storage pick up}
+      - move:
+          who: RB Crate (boardwalk)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Courier (boardwalk)
+          route:
+          - through_on
+          - right 2
+          - {opacity: 0}
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Ilana (boardwalk)
+          route: [turn_right, wait 14, face_player]
+          wait: true
+      - {wait: 10}
+      - '\pf[ILANA,deadpan]Ilana: Still staring, \PN? Even fixers pay rent. Take a good look at the tag if you like.'
+      - '\pf[ILANA,serious]Ilana: Ever priced dry birch behind the glass in January? Three weeks'' wages buys one warm room.'
+      - '\pf[ILANA,neutral]Ilana: Corvin patches lungs one bed at a time. Orin''s building a stove that doesn''t go out.'
+      - '\pf[ILANA,deadpan]Ilana: Get out of the mire before dusk. Next time we cross paths, I won''t be off the clock.'
+      - move:
+          who: RB Ilana (boardwalk)
+          route:
+          - through_on
+          - up 4
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH6_STEP, 4]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 8]
+  story: sightings
+- type: event
+  name: RB East boardwalk 2
+  at: [37, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_ilana_ch6_seen)'}
+    - if: '!pfm?(:rb_ilana_ch6_seen)'
+      then:
+      - {script: 'pfm_set(:rb_ilana_ch6_seen)'}
+      - {script: $game_player.turn_generic(6)}
+      - {se: GUI storage put down}
+      - move:
+          who: RB Crate (boardwalk)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {wait: 8}
+      - 'Gale Post Courier: Signed and tallied, ma''am. Coal vouchers and dry wool, straight through Gate B to Gravenmoor.'
+      - '\pf[ILANA,neutral]Ilana: Keep it off the customs log. My aunt''s roof leaks worse every November. Move.'
+      - {se: GUI storage pick up}
+      - move:
+          who: RB Crate (boardwalk)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Courier (boardwalk)
+          route:
+          - through_on
+          - right 2
+          - {opacity: 0}
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Ilana (boardwalk)
+          route: [turn_right, wait 14, face_player]
+          wait: true
+      - {wait: 10}
+      - '\pf[ILANA,deadpan]Ilana: Still staring, \PN? Even fixers pay rent. Take a good look at the tag if you like.'
+      - '\pf[ILANA,serious]Ilana: Ever priced dry birch behind the glass in January? Three weeks'' wages buys one warm room.'
+      - '\pf[ILANA,neutral]Ilana: Corvin patches lungs one bed at a time. Orin''s building a stove that doesn''t go out.'
+      - '\pf[ILANA,deadpan]Ilana: Get out of the mire before dusk. Next time we cross paths, I won''t be off the clock.'
+      - move:
+          who: RB Ilana (boardwalk)
+          route:
+          - through_on
+          - up 4
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH6_STEP, 4]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 8]
+  story: sightings
+- type: event
+  name: RB East boardwalk 3
+  at: [37, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_ilana_ch6_seen)'}
+    - if: '!pfm?(:rb_ilana_ch6_seen)'
+      then:
+      - {script: 'pfm_set(:rb_ilana_ch6_seen)'}
+      - {script: $game_player.turn_generic(6)}
+      - {se: GUI storage put down}
+      - move:
+          who: RB Crate (boardwalk)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {wait: 8}
+      - 'Gale Post Courier: Signed and tallied, ma''am. Coal vouchers and dry wool, straight through Gate B to Gravenmoor.'
+      - '\pf[ILANA,neutral]Ilana: Keep it off the customs log. My aunt''s roof leaks worse every November. Move.'
+      - {se: GUI storage pick up}
+      - move:
+          who: RB Crate (boardwalk)
+          route:
+          - {opacity: 190}
+          - wait 1
+          - {opacity: 120}
+          - wait 1
+          - {opacity: 50}
+          - wait 1
+          - {opacity: 0}
+          wait: true
+      - move:
+          who: RB Courier (boardwalk)
+          route:
+          - through_on
+          - right 2
+          - {opacity: 0}
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Ilana (boardwalk)
+          route: [turn_right, wait 14, face_player]
+          wait: true
+      - {wait: 10}
+      - '\pf[ILANA,deadpan]Ilana: Still staring, \PN? Even fixers pay rent. Take a good look at the tag if you like.'
+      - '\pf[ILANA,serious]Ilana: Ever priced dry birch behind the glass in January? Three weeks'' wages buys one warm room.'
+      - '\pf[ILANA,neutral]Ilana: Corvin patches lungs one bed at a time. Orin''s building a stove that doesn''t go out.'
+      - '\pf[ILANA,deadpan]Ilana: Get out of the mire before dusk. Next time we cross paths, I won''t be off the clock.'
+      - move:
+          who: RB Ilana (boardwalk)
+          route:
+          - through_on
+          - up 4
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH6_STEP, 4]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 8]
+  story: sightings

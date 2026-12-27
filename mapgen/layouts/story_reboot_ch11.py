@@ -183,7 +183,7 @@ def spire_roof():
         P('VEX', 'smug', "Well, well—the frost-kid from the ridge! All by yourself without your shiny circuit escort?"),
         P('VEX', 'smug', "Figured I'd clamp a siphon onto Skyreach's Sky Plate relay while Odessa's busy playing ferry captain!"),
         MV('player', [{'jump': [0, 0]}]),
-        P('MILA', 'angry', "Get your greasy hands off that switchboard, Vex! I didn't hike out of a whiteout to watch you mute seven kingdoms!"),
+        P('MILA', 'angry', "Get your hands off that relay, you bastard! I didn't climb a whiteout to get muted!"),
         P('MILA', 'serious', "Crownhaven treated Frostwick like a footnote my whole life. Tonight EVERY receiver in Velmora hears the truth!"),
         P('VEX', 'angry', "Big mouth for a kid standing on an icy roof! Fine—let's see if your frost holds up in a stormfront!"),
         IF('setBattleRule("field", :STORMFRONT); setBattleRule("canLose"); TrainerBattle.start(:FIXER_VEX, "Vex", 4)', [], []),

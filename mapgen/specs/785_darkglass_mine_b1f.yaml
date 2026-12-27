@@ -2127,7 +2127,7 @@ events:
               who: RB Reid (Darkglass)
               route: [turn_left]
               wait: true
-          - '\pf[REID,angry]Reid: Ninety seconds?! Look at the ceiling struts—they''re bending!'
+          - '\pf[REID,angry]Reid: Ninety seconds?! Look up, Ilana—the damn struts are bending over those kids'' heads!'
         - move:
             who: RB Bore 1 (Darkglass)
             route: [step_anime_off]
@@ -3115,7 +3115,7 @@ events:
               who: RB Reid (Darkglass)
               route: [turn_left]
               wait: true
-          - '\pf[REID,angry]Reid: Ninety seconds?! Look at the ceiling struts—they''re bending!'
+          - '\pf[REID,angry]Reid: Ninety seconds?! Look up, Ilana—the damn struts are bending over those kids'' heads!'
         - move:
             who: RB Bore 1 (Darkglass)
             route: [step_anime_off]
@@ -4097,7 +4097,7 @@ events:
               who: RB Reid (Darkglass)
               route: [turn_left]
               wait: true
-          - '\pf[REID,angry]Reid: Ninety seconds?! Look at the ceiling struts—they''re bending!'
+          - '\pf[REID,angry]Reid: Ninety seconds?! Look up, Ilana—the damn struts are bending over those kids'' heads!'
         - move:
             who: RB Bore 1 (Darkglass)
             route: [step_anime_off]
@@ -5079,7 +5079,7 @@ events:
               who: RB Reid (Darkglass)
               route: [turn_left]
               wait: true
-          - '\pf[REID,angry]Reid: Ninety seconds?! Look at the ceiling struts—they''re bending!'
+          - '\pf[REID,angry]Reid: Ninety seconds?! Look up, Ilana—the damn struts are bending over those kids'' heads!'
         - move:
             who: RB Bore 1 (Darkglass)
             route: [step_anime_off]
@@ -6061,7 +6061,7 @@ events:
               who: RB Reid (Darkglass)
               route: [turn_left]
               wait: true
-          - '\pf[REID,angry]Reid: Ninety seconds?! Look at the ceiling struts—they''re bending!'
+          - '\pf[REID,angry]Reid: Ninety seconds?! Look up, Ilana—the damn struts are bending over those kids'' heads!'
         - move:
             who: RB Bore 1 (Darkglass)
             route: [step_anime_off]
@@ -7261,7 +7261,7 @@ events:
               who: RB Reid (Darkglass)
               route: [turn_left]
               wait: true
-          - '\pf[REID,angry]Reid: Ninety seconds?! Look at the ceiling struts—they''re bending!'
+          - '\pf[REID,angry]Reid: Ninety seconds?! Look up, Ilana—the damn struts are bending over those kids'' heads!'
         - move:
             who: RB Bore 1 (Darkglass)
             route: [step_anime_off]

@@ -3134,3 +3134,452 @@ events:
     commands:
     - {script: 'pf_guild_ferry_station(:EBBMOUTH)'}
   story: field_help_stations
+- type: event
+  name: RB Veiled woman (Ebbmouth)
+  at: [29, 31]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_anom_2)'}
+    - if: '!pfm?(:rb_anom_2)'
+      then:
+      - {script: 'pfm_set(:rb_anom_2)'}
+      - {se: Bell}
+      - {wait: 10}
+      - move:
+          who: RB Ripple (Ebbmouth)
+          route:
+          - through_on
+          - {speed: 2}
+          - up 2
+          wait: false
+      - {wait: 14}
+      - {se: Cries/SHUPPET}
+      - move:
+          who: RB Shuppet (Ebbmouth)
+          route:
+          - jump: [0, 0]
+          - turn_up
+          - wait 4
+          - turn_right
+          wait: true
+      - move:
+          who: RB Veiled woman (Ebbmouth)
+          route: [face_player]
+          wait: true
+      - '\pf[YSOLDE,neutral]Veiled Woman: Mind where your shadow falls. This water is mirroring a bell-tower behind the glass.'
+      - move:
+          who: RB Veiled woman (Ebbmouth)
+          route: [turn_right]
+          wait: true
+      - {wait: 8}
+      - '\pf[YSOLDE,sad]Veiled Woman: Even a stray Shuppet can hear it thinning. Listen. Can you hear the hum under the ebb?'
+      - {wait: 30}
+      - move:
+          who: RB Veiled woman (Ebbmouth)
+          route: [face_player]
+          wait: true
+      - '\pf[YSOLDE,happy]Veiled Woman: Ah... you did tilt your head. Most mainlanders walk right past. May I have your name?'
+      - '\pf[YSOLDE,neutral]Veiled Woman: \PN. Step softly when you reach Antumbra. My hospice always keeps a kettle on.'
+      - move:
+          who: RB Shuppet (Ebbmouth)
+          route:
+          - through_on
+          - up
+          - left
+          - up 3
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Veiled woman (Ebbmouth)
+          route:
+          - through_on
+          - {speed: 3}
+          - left
+          - up 2
+          - left 4
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - {script: $game_map.need_refresh = true}
+    trigger: action
+    move: fixed
+    graphic: {sprite: YSOLDE, dir: right}
+    cond:
+      var: [STORY_CHAPTER, 3]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 4]
+  story: sightings
+- type: event
+  name: RB Shuppet (Ebbmouth)
+  at: [30, 32]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_anom_2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/SHUPPET, dir: right}
+    cond:
+      var: [STORY_CHAPTER, 3]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 4]
+  story: sightings
+- type: event
+  name: RB Ripple (Ebbmouth)
+  at: [31, 32]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_anom_2)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_hush_ripple, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 3]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 4]
+  story: sightings
+- type: event
+  name: RB Ebbmouth water 1
+  at: [28, 31]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_anom_2)'}
+    - if: '!pfm?(:rb_anom_2)'
+      then:
+      - {script: 'pfm_set(:rb_anom_2)'}
+      - {se: Bell}
+      - {wait: 10}
+      - move:
+          who: RB Ripple (Ebbmouth)
+          route:
+          - through_on
+          - {speed: 2}
+          - up 2
+          wait: false
+      - {wait: 14}
+      - {se: Cries/SHUPPET}
+      - move:
+          who: RB Shuppet (Ebbmouth)
+          route:
+          - jump: [0, 0]
+          - turn_up
+          - wait 4
+          - turn_right
+          wait: true
+      - move:
+          who: RB Veiled woman (Ebbmouth)
+          route: [face_player]
+          wait: true
+      - '\pf[YSOLDE,neutral]Veiled Woman: Mind where your shadow falls. This water is mirroring a bell-tower behind the glass.'
+      - move:
+          who: RB Veiled woman (Ebbmouth)
+          route: [turn_right]
+          wait: true
+      - {wait: 8}
+      - '\pf[YSOLDE,sad]Veiled Woman: Even a stray Shuppet can hear it thinning. Listen. Can you hear the hum under the ebb?'
+      - {wait: 30}
+      - move:
+          who: RB Veiled woman (Ebbmouth)
+          route: [face_player]
+          wait: true
+      - '\pf[YSOLDE,happy]Veiled Woman: Ah... you did tilt your head. Most mainlanders walk right past. May I have your name?'
+      - '\pf[YSOLDE,neutral]Veiled Woman: \PN. Step softly when you reach Antumbra. My hospice always keeps a kettle on.'
+      - move:
+          who: RB Shuppet (Ebbmouth)
+          route:
+          - through_on
+          - up
+          - left
+          - up 3
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Veiled woman (Ebbmouth)
+          route:
+          - through_on
+          - {speed: 3}
+          - left
+          - up 2
+          - left 4
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 4]
+  story: sightings
+- type: event
+  name: RB Ebbmouth water 2
+  at: [28, 32]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_anom_2)'}
+    - if: '!pfm?(:rb_anom_2)'
+      then:
+      - {script: 'pfm_set(:rb_anom_2)'}
+      - {se: Bell}
+      - {wait: 10}
+      - move:
+          who: RB Ripple (Ebbmouth)
+          route:
+          - through_on
+          - {speed: 2}
+          - up 2
+          wait: false
+      - {wait: 14}
+      - {se: Cries/SHUPPET}
+      - move:
+          who: RB Shuppet (Ebbmouth)
+          route:
+          - jump: [0, 0]
+          - turn_up
+          - wait 4
+          - turn_right
+          wait: true
+      - move:
+          who: RB Veiled woman (Ebbmouth)
+          route: [face_player]
+          wait: true
+      - '\pf[YSOLDE,neutral]Veiled Woman: Mind where your shadow falls. This water is mirroring a bell-tower behind the glass.'
+      - move:
+          who: RB Veiled woman (Ebbmouth)
+          route: [turn_right]
+          wait: true
+      - {wait: 8}
+      - '\pf[YSOLDE,sad]Veiled Woman: Even a stray Shuppet can hear it thinning. Listen. Can you hear the hum under the ebb?'
+      - {wait: 30}
+      - move:
+          who: RB Veiled woman (Ebbmouth)
+          route: [face_player]
+          wait: true
+      - '\pf[YSOLDE,happy]Veiled Woman: Ah... you did tilt your head. Most mainlanders walk right past. May I have your name?'
+      - '\pf[YSOLDE,neutral]Veiled Woman: \PN. Step softly when you reach Antumbra. My hospice always keeps a kettle on.'
+      - move:
+          who: RB Shuppet (Ebbmouth)
+          route:
+          - through_on
+          - up
+          - left
+          - up 3
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Veiled woman (Ebbmouth)
+          route:
+          - through_on
+          - {speed: 3}
+          - left
+          - up 2
+          - left 4
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 4]
+  story: sightings
+- type: event
+  name: RB Ebbmouth water 3
+  at: [29, 30]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_anom_2)'}
+    - if: '!pfm?(:rb_anom_2)'
+      then:
+      - {script: 'pfm_set(:rb_anom_2)'}
+      - {se: Bell}
+      - {wait: 10}
+      - move:
+          who: RB Ripple (Ebbmouth)
+          route:
+          - through_on
+          - {speed: 2}
+          - up 2
+          wait: false
+      - {wait: 14}
+      - {se: Cries/SHUPPET}
+      - move:
+          who: RB Shuppet (Ebbmouth)
+          route:
+          - jump: [0, 0]
+          - turn_up
+          - wait 4
+          - turn_right
+          wait: true
+      - move:
+          who: RB Veiled woman (Ebbmouth)
+          route: [face_player]
+          wait: true
+      - '\pf[YSOLDE,neutral]Veiled Woman: Mind where your shadow falls. This water is mirroring a bell-tower behind the glass.'
+      - move:
+          who: RB Veiled woman (Ebbmouth)
+          route: [turn_right]
+          wait: true
+      - {wait: 8}
+      - '\pf[YSOLDE,sad]Veiled Woman: Even a stray Shuppet can hear it thinning. Listen. Can you hear the hum under the ebb?'
+      - {wait: 30}
+      - move:
+          who: RB Veiled woman (Ebbmouth)
+          route: [face_player]
+          wait: true
+      - '\pf[YSOLDE,happy]Veiled Woman: Ah... you did tilt your head. Most mainlanders walk right past. May I have your name?'
+      - '\pf[YSOLDE,neutral]Veiled Woman: \PN. Step softly when you reach Antumbra. My hospice always keeps a kettle on.'
+      - move:
+          who: RB Shuppet (Ebbmouth)
+          route:
+          - through_on
+          - up
+          - left
+          - up 3
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Veiled woman (Ebbmouth)
+          route:
+          - through_on
+          - {speed: 3}
+          - left
+          - up 2
+          - left 4
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 4]
+  story: sightings
+- type: event
+  name: RB Ebbmouth water 4
+  at: [28, 30]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_anom_2)'}
+    - if: '!pfm?(:rb_anom_2)'
+      then:
+      - {script: 'pfm_set(:rb_anom_2)'}
+      - {se: Bell}
+      - {wait: 10}
+      - move:
+          who: RB Ripple (Ebbmouth)
+          route:
+          - through_on
+          - {speed: 2}
+          - up 2
+          wait: false
+      - {wait: 14}
+      - {se: Cries/SHUPPET}
+      - move:
+          who: RB Shuppet (Ebbmouth)
+          route:
+          - jump: [0, 0]
+          - turn_up
+          - wait 4
+          - turn_right
+          wait: true
+      - move:
+          who: RB Veiled woman (Ebbmouth)
+          route: [face_player]
+          wait: true
+      - '\pf[YSOLDE,neutral]Veiled Woman: Mind where your shadow falls. This water is mirroring a bell-tower behind the glass.'
+      - move:
+          who: RB Veiled woman (Ebbmouth)
+          route: [turn_right]
+          wait: true
+      - {wait: 8}
+      - '\pf[YSOLDE,sad]Veiled Woman: Even a stray Shuppet can hear it thinning. Listen. Can you hear the hum under the ebb?'
+      - {wait: 30}
+      - move:
+          who: RB Veiled woman (Ebbmouth)
+          route: [face_player]
+          wait: true
+      - '\pf[YSOLDE,happy]Veiled Woman: Ah... you did tilt your head. Most mainlanders walk right past. May I have your name?'
+      - '\pf[YSOLDE,neutral]Veiled Woman: \PN. Step softly when you reach Antumbra. My hospice always keeps a kettle on.'
+      - move:
+          who: RB Shuppet (Ebbmouth)
+          route:
+          - through_on
+          - up
+          - left
+          - up 3
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Veiled woman (Ebbmouth)
+          route:
+          - through_on
+          - {speed: 3}
+          - left
+          - up 2
+          - left 4
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 4]
+  story: sightings

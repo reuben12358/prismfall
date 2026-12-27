@@ -270,7 +270,7 @@ def shrine():
               P('TESSA', 'serious', "Forget shouting at thugs in the dark. Paper doesn't lie."),
               N('Tessa', "Let's get back to Briarwick before they realize this page is gone.")] + back_to_lobby
     ambush = ([S('pfm_face("RB Trainer(3) Vex", :player) rescue nil'),
-               P('TESSA', 'angry', "Hey! Turn those cages off! You're half-cooking every wild Pokémon in these woods!"),
+               P('TESSA', 'angry', "Hey! Kill those damn cages! You're frying every wild Pokémon in these woods!"),
                S('pfm_face("RB Ilana", :player) rescue nil'),
                P('ILANA', 'neutral', 'A circuit rookie off the beaten path. How tedious.'),
                N('Ilana', 'Keep her busy for five minutes, Vex. I have a ferry to catch before Lumen.'),

@@ -954,6 +954,32 @@ def pf_egg_move_tutor
   return true
 end
 
+# Fernveil's Electivire, in the Healing Lodge (531): an egg move for a Heart Scale (Gemini, REVIEW 74; PF-67, 2026-12-27). It used to charge
+# a scale for remembering a move, which the party menu and the Summary do for nothing. The scale goes only if something was learned.
+def pf_electivire_tutor
+  say = lambda { |text| pbMessage(_INTL("Electivire: {1}", text)) }
+  if !$bag.has?(:HEARTSCALE)
+    say.call(_INTL("Bzzt! Chatot's board pays in Heart Scales. Bring me one, and I'll teach an Egg Move."))
+    return false
+  end
+  can = proc { |pk| pk && !pk.egg? && !pk.shadowPokemon? && !Prismfall::GlassHorizon.egg_moves(pk).empty? }
+  if $player.party.none?(&can)
+    say.call(_INTL("Nobody here was born with anything I can bring back out. Try me with somebody else."))
+    return false
+  end
+  return false if !pbConfirmMessage(_INTL("Electivire: Egg Moves! What they'd have been born knowing. One Heart Scale. Deal?"))
+  pbChoosePokemon(1, 3, can)
+  pk = $game_variables[1].to_i >= 0 ? $player.party[$game_variables[1]] : nil
+  return false if !pk
+  moves = Prismfall::GlassHorizon.egg_moves(pk)
+  i = Prismfall::Trials.pick(_INTL("Which one should {1} learn?", pk.name), moves.map { |m| GameData::Move.get(m).name } + ["None"], moves.length)
+  return false if i >= moves.length || !pbLearnMove(pk, moves[i])
+  $bag.remove(:HEARTSCALE)
+  pbSEPlay("Anim/Thunder4")
+  say.call(_INTL("Bzzzt! There it is. It was in there the whole time."))
+  return true
+end
+
 def pf_core_enforcer_tutor
   return false if !Prismfall::GlassHorizon::Chains.opened?(:coreenforcer)
   pk = $player.party.find { |p| p.isSpecies?(:ZYGARDE) && !p.hasMove?(:COREENFORCER) }

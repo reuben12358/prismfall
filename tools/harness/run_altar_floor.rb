@@ -101,13 +101,13 @@ begin
   end
   on, text = hit.call(:ALTAR_FLOOR)
   off, = hit.call(:NONE)
-  check("when an Arceus falls its Plate lies on the floor", text.include?("The Splash Plate falls out of the ring, and lies on the floor."), text[-600..])
-  check("the first of yours to land that type takes it up: x1.5", text.include?("Blastoise took up the Splash Plate!") && off[1].to_i > 0 && (on[1].to_f / off[1] - 1.5).abs < 0.03, [on, off].inspect)
-  check("once", text.scan("took up").length == 1 && (on[2].to_f / off[2] - 1.0).abs < 0.03, [on, off].inspect)
+  check("when an Arceus falls its Plate lies on the floor", text.include?("The Splash Plate drops free of the ring and settles on the altar stone."), text[-600..])
+  check("the first of yours to land that type takes it up: x1.5", text.include?("Blastoise claimed the fallen Splash Plate on the strike!") && off[1].to_i > 0 && (on[1].to_f / off[1] - 1.5).abs < 0.03, [on, off].inspect)
+  check("once", text.scan("claimed the fallen").length == 1 && (on[2].to_f / off[2] - 1.0).abs < 0.03, [on, off].inspect)
   _r, text = fight(1, [mk(:MACHAMP, [:TACKLE], nil, :speed => 999)], [arceus(:SPLASHPLATE, :hp => 1), arceus(:STONEPLATE)], %i[TACKLE TACKLE], %i[SPLASH SPLASH])
-  check("a move of another type leaves it where it is", !text.include?("took up"))
+  check("a move of another type leaves it where it is", !text.include?("claimed the fallen"))
   _r, text = fight(3, [mk(:MACHAMP, [:TACKLE], nil, :speed => 999)], [arceus(:SILKSCARF, :hp => 1), arceus(:STONEPLATE)], %i[TACKLE TACKLE], %i[SPLASH SPLASH])
-  check("the one that needs no Plate leaves none", !text.include?("falls out of the ring") && !text.include?("took up"))
+  check("the one that needs no Plate leaves none", !text.include?("drops free of the ring") && !text.include?("claimed the fallen"))
 
   puts "== Arceus"
   rows, text = fight(1, [mk(:WAILORD, [:SPLASH], nil, :speed => 1)], [arceus(:SPLASHPLATE, :hp => 60_000)], %i[SPLASH SPLASH], %i[JUDGMENT JUDGMENT])
@@ -116,20 +116,20 @@ begin
   rows, text = fight(1, [mk(:WAILORD, [:SURF], nil, :speed => 999)], [arceus(:SPLASHPLATE, :hp => 1), arceus(:STONEPLATE), arceus(:FLAMEPLATE)], %i[TACKLE SPLASH SPLASH], %i[SPLASH JUDGMENT JUDGMENT])
   check("keeps its own type after a knockout", rows.last[:types][1] == [:ROCK], rows.last[:types].inspect)
   _r, text = fight(1, [mk(:WAILORD, [:SURF], nil, :speed => 999)], [arceus(:STONEPLATE, :hp => 1), arceus(:STONEPLATE)], %i[SURF SPLASH SPLASH], %i[SPLASH JUDGMENT JUDGMENT])
-  check("and never takes a Plate up", !text.include?("Arceus took up"))
+  check("and never takes a Plate up", !text.include?("Arceus claimed"))
 
   puts "== what the floor gives"
   hurt = lambda { p = mk(:BLASTOISE, [:SURF, :SPLASH], nil, :speed => 999, :ability => :DAMP); p.status = :POISON; p }
   low = nil
   rows, text = fight(1, [hurt.call], [arceus(:SPLASHPLATE, :hp => 1), arceus(:STONEPLATE)], %i[TACKLE SPLASH SURF], %i[SPLASH LEER SPLASH]) { |bt| low = bt.battlers[0].stages[:DEFENSE]; { :def => low, :ring => bt.battlers[0].effects[PBEffects::AquaRing] } }
-  check("the Tide washes it clean, and the water goes on running", rows[1][:def] == -1 && rows[2][:def] == 0 && rows[2][:b][0].status == :NONE && text.include?("washed clean") && rows[2][:ring], rows.map { |r| [r[:def], r[:b][0].status] }.inspect)
+  check("the Tide washes it clean, and the water goes on running", rows[1][:def] == -1 && rows[2][:def] == 0 && rows[2][:b][0].status == :NONE && text.include?("washing every scar and drop away") && rows[2][:ring], rows.map { |r| [r[:def], r[:b][0].status] }.inspect)
   shade = lambda do |stage|
     _r, tx = fight(stage, [mine.call], [arceus(:SPLASHPLATE, :hp => 1), arceus(:STONEPLATE)], %i[TACKLE SURF SPLASH SPLASH], %i[SPLASH SPLASH JUDGMENT JUDGMENT])
     [drops(tx, "player"), tx]
   end
   dark, text = shade.call(2)
   light, = shade.call(1)
-  check("the Eclipse: the dark closes round it, and the next blow does half", text.include?("The dark closes round Blastoise.") && dark.length == 2 && (dark[0].to_f / light[0] - 0.5).abs < 0.03, [dark, light].inspect)
+  check("the Eclipse: the dark closes round it, and the next blow does half", text.include?("Eclipse shadow folds over Blastoise") && dark.length == 2 && (dark[0].to_f / light[0] - 0.5).abs < 0.03, [dark, light].inspect)
   check("  the next one, and no more", dark.length == 2 && (dark[1].to_f / light[1] - 1.0).abs < 0.03, [dark, light].inspect)
   weak = mine.call
   seen = nil
@@ -137,7 +137,7 @@ begin
     seen ||= (bt.battlers[0].pbReduceHP(bt.battlers[0].hp - 10, false); bt.battlers[0].totalhp)
     { :hp => bt.battlers[0].hp }
   end
-  check("the Dawn gives a quarter of its HP back", rows[1][:hp] == 10 && rows[2][:hp] == 10 + (seen / 4.0).ceil && text.include?("warmth runs into Blastoise"), [rows.map { |r| r[:hp] }, seen].inspect)
+  check("the Dawn gives a quarter of its HP back", rows[1][:hp] == 10 && rows[2][:hp] == 10 + (seen / 4.0).ceil && text.include?("mends Blastoise"), [rows.map { |r| r[:hp] }, seen].inspect)
 
   puts "== the last fight itself"
   # until 2026-12-27 all eighteen went into battle as Normal types (Base Fixes 012)

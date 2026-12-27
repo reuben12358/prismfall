@@ -166,7 +166,7 @@ C = lambda { |k| Prismfall::Choices.get(k) }
 
 begin
   puts "== Chapter 2: the moths"
-  answers = { "Go to the moths." => :them, "Follow the cart." => :proof, "Tell Tamsin." => :tamsin }
+  answers = { "Go to the moths." => :them, "Follow the cart." => :proof, "Wake Tamsin, and go up there with her." => :tamsin }
   %i[ledger ambush].each do |before|
     seen = answers.map do |say, v|
       fresh({ :tessa_ch2 => before }, 151 => 4)
@@ -193,7 +193,7 @@ begin
   end
 
   puts "== Chapter 9: Verdance"
-  opts = { "Hold the Rootdeep Vault against Hollis" => :vault, "Hold the Market Gates against Roman" => :gates, "It's your town, Juno. You call it." => :juno }
+  opts = { "Hold the Rootdeep Vault against Hollis" => :vault, "Hold the Market Gates against Roman" => :gates, "It's your town, Juno. Send me where you need me." => :juno }
   opts.each do |say, v|
     fresh({}, 102 => 9, 158 => 1)
     r = play(280, "RB Juno (Siege)", say)
@@ -203,7 +203,7 @@ begin
   end
 
   puts "== Chapter 10: Kyogre"
-  { "Open the sea wall." => :sea, "Put it back to sleep." => :sleep, "Leave it be." => :stay }.each do |say, v|
+  { "Open the sea wall." => :sea, "Put it back to sleep." => :sleep, "Put out the lamps. Everybody off the ice." => :stay }.each do |say, v|
     { :cover => "Ride the sled-run to save Frostwick", :turn_in => "Ride the sled-run to save Frostwick", :let_cross => "Stay in the Vault to stop Solis" }.each do |bridge, split|
       fresh({ :ch8_reids_bridge => bridge }, 102 => 10, 159 => 2)
       r = play(308, "RB Kyogre trigger 1", *[split, say].compact)
@@ -216,10 +216,10 @@ begin
     [:cover, :turn_in].each do |bridge|
       fresh({ :ch8_reids_bridge => bridge }, 102 => 10, 159 => 2)
       pfm_set(:rb_ch10_reid_back, nil)                                                     # map flags outlive a fresh save here
-      r = play(308, "RB Kyogre trigger 1", split, "Leave it be.")
+      r = play(308, "RB Kyogre trigger 1", split, "Put out the lamps. Everybody off the ice.")
       t = words(r)
       back = (bridge == :cover)
-      check("#{bridge}, #{v}: Reid #{back ? 'rides in, and you still have to pick' : "isn't there"}", C[:ch10_mila_split] == v && t.include?("Reid?! Where on earth") == back && t.include?("Not the night.") == back &&
+      check("#{bridge}, #{v}: Reid #{back ? 'rides in, and you still have to pick' : "isn't there"}", C[:ch10_mila_split] == v && t.include?("Reid?! How did you get past") == back && t.include?("One hour, not all night!") == back &&
             (pfm?(:rb_ch10_reid_back) ? true : false) == back && $game_variables[102] == 11, [C[:ch10_mila_split], pfm?(:rb_ch10_reid_back), $game_variables[102]].inspect)
       check("  the Icicle Plate is #{lost ? 'gone, and Solis says so' : 'still there'}; Frostwick #{town ? 'would turn out for you' : 'took the storm'}",
             T.plate_lost?(:ICICLE) == lost && t.include?("The Plate is already crated") == lost && T.turned_out?(:frostwick) == town && t.include?("The waystation didn't") == !town, [T.plate_lost?(:ICICLE), T.turned_out].inspect)
@@ -239,7 +239,7 @@ begin
         (fresh({}, 102 => 11, 159 => 3); Play.new(308, find(308, "RB Kyogre (IceVault)"), []).sprite.empty?))
 
   puts "== Chapter 11: Mila's broadcast"
-  { "Say all of it." => :all, "Leave Reid out of it." => :spare, "It's your broadcast, Mila." => :mila }.each do |say, v|
+  { "Say all of it." => :all, "Leave Reid out of it." => :spare, "Your broadcast, your call. I'll hold the deck." => :mila }.each do |say, v|
     fresh({}, 102 => 11, 160 => 1)
     r = play(320, "RB Odessa (Evac)", say)
     check("#{v}: recorded, and up she goes", C[:ch11_broadcast] == v && $game_variables[160] == 1 && $game_variables[119] == 8, [C[:ch11_broadcast], $game_variables[160], $game_variables[119]].inspect)
@@ -268,7 +268,7 @@ begin
     end
     fresh(before, 102 => 12, 161 => 1)
     r = play(349, ev_name, tipped ? "Kneel to Orin." : "Lower your Poké Balls and kneel to Orin's Mandate")
-    check("  kneeling still ends it, and Vex only speaks over the line", $over == ":GO_RB_ORIN_COMPACT" && words(r).include?("Somebody is clapping") == tipped, $over.inspect)
+    check("  kneeling still ends it, and Vex only speaks over the line", $over == ":GO_RB_ORIN_COMPACT" && words(r).include?("I only came to see which one of them you'd pick") == tipped, $over.inspect)
     check("  the Plate for yourself is only there over the line", r.asked[0][0].include?("The Plate, for me.") == tipped, r.asked.inspect)
   end
   fresh(vex, 102 => 12, 161 => 1)
@@ -333,9 +333,9 @@ begin
     end
   end
   Object.send(:define_method, :pbMessage) { |*_a| 0 }
-  { { :ch8_reids_bridge => :cover } => "to my face!", { :ch8_reids_bridge => :turn_in, :ch1_tide_stone => :turned_in, :ch6_mirefen_strike => :convoy } => "signed Saltmere over" }.each do |h, line|
+  { { :ch8_reids_bridge => :cover } => "to my face!", { :ch8_reids_bridge => :turn_in, :ch1_tide_stone => :turned_in, :ch6_mirefen_strike => :convoy } => "sold out Saltmere and Mirefen" }.each do |h, line|
     fresh(h, 102 => 10, 159 => 0)
-    r = play(712, "RB Astrid (Standoff)", "Step between both lines for Anja's League arbitration")
+    r = play(712, "RB Astrid (Standoff)", "Walk in between the lines and call for Anja")
     check("  Tessa leaves for what you did: #{line}", words(r).include?(line) && words(r).include?("The rubbings"), words(r)[0, 200])
   end
 
@@ -345,7 +345,7 @@ begin
     :ch2_moths          => [[680, "RB Mandate Call", { 102 => 9, 158 => 0 }], [440, "RB Tamsin (Gloaming)", { 102 => 17 }]],
     :ch4_lumen_split    => [[635, "RB Reid (Bridge)", { 102 => 8, 157 => 2 }, "Turn Reid in — stop the handoff"], [400, "RB Rook (Cogsworth)", { 102 => 15 }]],
     :ch6_mirefen_strike => [[635, "RB Reid (Bridge)", { 102 => 8, 157 => 2 }, "Turn Reid in — stop the handoff"], [400, "RB Rook (Cogsworth)", { 102 => 15 }]],
-    :ch9_siege          => [[712, "RB Astrid (Standoff)", { 102 => 10, 159 => 0 }, "Step between both lines for Anja's League arbitration"], [280, "RB Perrin", { 102 => 10 }]],
+    :ch9_siege          => [[712, "RB Astrid (Standoff)", { 102 => 10, 159 => 0 }, "Walk in between the lines and call for Anja"], [280, "RB Perrin", { 102 => 10 }]],
     :ch10_standoff      => [[363, "RB Anja (Cragholm)", { 102 => 13 }], [893, "RB Hollis (Eighteen Gates)", { 102 => 19, 168 => 0 }]],
     :ch10_kyogre        => [[730, "RB Rimeholt Skipper", { 102 => 11 }], [363, "RB Anja (Cragholm)", { 102 => 13 }]],
     :ch11_broadcast     => [[400, "RB Rook (Cogsworth)", { 102 => 15 }], [440, "RB Great Tree roots 1", { 102 => 17, 166 => 0 }]],
@@ -485,9 +485,9 @@ begin
   fights = lambda { $played.grep(/SOLIS|ILANA/).map { |s| s.scan(/:(DOCTOR_SOLIS|FIXER_ILANA), "[^"]+", (\d+)/).map { |w, v| [w[/SOLIS|ILANA/], v.to_i] } } }
   r = dais.call(carer, false)
   check("the door shut: nobody asks, and it's the tag battle", r.asked.length == 1 && C[:ch20_door] == :together && fights.call == [[["SOLIS", 2], ["ILANA", 4]]], [r.asked, fights.call].inspect)
-  r = dais.call(carer, true, "Stay with me. We take them both together.")
+  r = dais.call(carer, true, "Stay on my flank. We break both of them here.")
   check("the door open, and you keep them with you: the same tag battle", r.asked.length == 2 && C[:ch20_door] == :together && fights.call == [[["SOLIS", 2], ["ILANA", 4]]], [r.asked, fights.call].inspect)
-  r = dais.call(carer, true, "Get the stands out. I've got these two.")
+  r = dais.call(carer, true, "Clear both stand doors. I'll take these two alone.")
   check("the door open, and you send them up: Dr. Solis, then Ilana, four each, nobody beside you", C[:ch20_door] == :alone && fights.call == [[["SOLIS", 3]], [["ILANA", 5]]] && $played.grep(/partner_battle/).empty? &&
         pfm?(:rb_ch20_tag_done) && !words(r).include?("We hold this dais together"), [r.asked, fights.call].inspect)
   check("  asked again after a loss: the answer can change", (pf_choose(:ch20_door, :together); C[:ch20_door] == :together))
@@ -500,7 +500,45 @@ begin
     play(100, "RB Epilogue")
   end
   a = words(porch.call(carer)); b = words(porch.call(count.merge(:ch10_mila_split => :stop_solis)))
-  check("the pier says what the ending was", a.include?("Seven hearths, seven charters") && b.include?("a whole region on your watch"), [a[0, 80], b[0, 80]].inspect)
+  c = words(porch.call(count)); d = words(porch.call(wilds))
+  check("the pier says what the ending was, in four conversations with nothing in common", a.include?("dug us out by noon") && b.include?("No victory parade") && c.include?("You took Harlan's ledger") && d.include?("three Lapras") &&
+        [a, b, c, d].combination(2).all? { |x, y| (x.scan(/: ([^:]{30,})/).flatten & y.scan(/: ([^:]{30,})/).flatten).empty? }, [a[0, 80], b[0, 80], c[0, 80], d[0, 80]].inspect)
+  check("  and nobody is owed a rematch any more", [a, b, c, d].none? { |x| x =~ /owe you a rematch|Get in line/ })
+  # before the Eighteen, somebody counts the Plates: whoever is beside you, or Harlan if you sent them up to the doors. Once
+  counts = lambda do |held, door, again = false|
+    fresh(held.merge(:ch12_ruin_ponr => :canon, :ch20_seat => :refuse, :ch20_door => door), 102 => 20, 169 => 0)
+    pfm_set(:rb_ch20_tag_done); pfm_set(:rb_ch20_orin_done); pfm_set(:rb_ch20_seventeen, again)
+    words(play(491, "RB Crucible finale (Altar Stage)"))[/(\w+): Seventeen Plates\. The eighteenth type never needed one: Normal is Arceus's own\./, 1]
+  end
+  beside = { "Reid" => carer.merge(:ch8_reids_bridge => :cover), "Roman" => carer.merge(:ch15_roman_deal => :clean), "Tessa" => carer, "Mila" => carer.merge(:ch6_mirefen_strike => :convoy) }
+  got = beside.to_h { |who, held| [who, counts.call(held, :together)] }
+  check("the seventeen are counted by whoever is beside you", got.all? { |k, v| k == v }, got.inspect)
+  check("  by Harlan when you've sent them up, and only the first time", counts.call(carer, :alone) == "Harlan" && counts.call(carer, :together, true).nil?)
+  pfm_set(:rb_ch20_seventeen, nil)
+  does = lambda { |held| words(finale.call(held.merge(:ch20_door => :together))) }
+  acts = { "stepping back from it" => wilds, "One empty Ball, on the eighteenth pylon" => carer, "wind the gauges down slowly" => count }
+  check("in each ending you do something about it, and Orin sees it", acts.all? { |say, held| (t = does.call(held)).include?(say) && (acts.keys - [say]).none? { |o| t.include?(o) } })
+  bare = count.merge(:ch10_mila_split => :stop_solis)
+  check("  with nobody behind you, Harlan says so", does.call(bare).include?("No town marched up these stairs with you") && !does.call(count).include?("No town marched"))
+
+  puts "== who you see early, and don't know yet (story_zzz_sightings.py)"
+  seen = { 1 => [149, "RB Sea cave pool 1", "Woman at the Pool", :rb_anom_1, { 102 => 1, 150 => 7 }], 2 => [160, "RB Ebbmouth water 1", "Veiled Woman", :rb_anom_2, { 102 => 3 }],
+           3 => [180, "RB Lumen fountain 1", "Woman in Earmuffs", :rb_anom_3, { 102 => 4, 153 => 0 }], 4 => [220, "RB East boardwalk 1", "Ilana", :rb_ilana_ch6_seen, { 102 => 7, 155 => 4 }] }
+  seen.each do |n, (map, strip, who, flag, vars)|
+    fresh({}, vars)
+    pfm_set(flag, nil)
+    t = words(play(map, strip)); again = words(play(map, strip))
+    check("#{n}: #{who} on #{map}, once", t.include?("#{who}: ") && pfm?(flag) && again.empty?, [t[0, 120], pfm?(flag), again[0, 60]].inspect)
+    check("  and nobody has told you a name", n == 4 || t !~ /Ilana|Ysolde|Ilsa|Orin|Crucible/) if n < 4
+  end
+  pfm_set(:rb_anom_2, true)
+  fresh({}, 102 => 14); one = words(play(384, "RB Ysolde (Hospice)")); pfm_set(:rb_anom_2, nil)
+  fresh({}, 102 => 14); two = words(play(384, "RB Ysolde (Hospice)"))
+  check("Ysolde has the kettle on if she met you, and doesn't mention it if she didn't", one.include?("The kettle is on") && !two.include?("The kettle is on"), one[0, 200])
+  %i[hold_square rush_vault].each do |v|
+    fresh({ :ch4_lumen_split => v }, 102 => 4, 153 => 3); pfm_set(:rb_ch4_vault, nil)
+    check("Ilana waits for the technicians (#{v})", words(play(952, "RB Plate Vault")).include?("Hands off the main shunt"))
+  end
 
   %i[land people sums].zip([wilds, carer, count]).each do |b, held|
     pier = lambda do |door|

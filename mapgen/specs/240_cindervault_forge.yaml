@@ -1843,8 +1843,18 @@ events:
       - - {script: 'Prismfall::Tipping.take(:vex_cindervault)'}
         - tone: [-255, -255, -255, 0, 12]
         - {wait: 20}
-        - You have a nice dinner on the other side of town.
-        - Around ten, somebody starts ringing a bell, and doesn't stop.
+        - 'Cindervault Cook: Sit, sit! There''s plenty. You''re the one who walks the south road of an evening, aren''t you?'
+        - {wait: 30}
+        - {se: Bell}
+        - {wait: 24}
+        - {se: Bell}
+        - {wait: 24}
+        - {se: Bell}
+        - 'Cindervault Cook: ...That''s the south gate. That''s the bell on the south gate.'
+        - {se: Bell}
+        - {wait: 24}
+        - {se: Bell}
+        - {wait: 24}
         - tone: [0, 0, 0, 0, 16]
         - tone: [-255, -255, -255, 0, 12]
         - {wait: 6}
@@ -1862,8 +1872,18 @@ events:
           - - {script: 'Prismfall::Tipping.take(:vex_cindervault)'}
             - tone: [-255, -255, -255, 0, 12]
             - {wait: 20}
-            - You have a nice dinner on the other side of town.
-            - Around ten, somebody starts ringing a bell, and doesn't stop.
+            - 'Cindervault Cook: Sit, sit! There''s plenty. You''re the one who walks the south road of an evening, aren''t you?'
+            - {wait: 30}
+            - {se: Bell}
+            - {wait: 24}
+            - {se: Bell}
+            - {wait: 24}
+            - {se: Bell}
+            - 'Cindervault Cook: ...That''s the south gate. That''s the bell on the south gate.'
+            - {se: Bell}
+            - {wait: 24}
+            - {se: Bell}
+            - {wait: 24}
             - tone: [0, 0, 0, 0, 16]
             - tone: [-255, -255, -255, 0, 12]
             - {wait: 6}

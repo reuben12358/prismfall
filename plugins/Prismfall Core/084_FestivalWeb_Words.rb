@@ -65,6 +65,42 @@ module Prismfall
       }
     }.freeze
 
+    # Somebody else has something to say while they walk on (Gemini's EX-07 to EX-12, REVIEW 74): the first one here that fits, at most one a
+    # round. Everybody in it is where it says they are, and nobody has a patron they turned down or a sling they don't wear.
+    ring = lambda { |t| "Stadium Announcer: #{t}" }
+    chose = lambda { |k, *v| v.include?(Prismfall::Choices.get(k)) }
+    CHATTER = [
+      { :if  => proc { |who, _n| who == :DORIAN },
+        :say => [ring.("Saltmere's own grand tragedian, everybody!"),
+                 say(:DORIAN, "deadpan", "I stage matinees, friend. Please stop saying tragedian, it scares the ushers."),
+                 ring.("Uh, folks, he's smiling, so I think we're safe!"),
+                 say(:DORIAN, "smug", "Hit your mark on the left, \\PN. Try not to step on my closing monologue.")] },
+      { :if  => proc { |who, _n| who == :ROOK },
+        :say => [say(:ROOK, "happy", "Chat, clip this! Wait, is the stadium mic live? Hi, Mum!"),
+                 ring.("Warden Rook, League Bylaw Nine prohibits live polls during coin tosses."),
+                 say(:ROOK, "smug", "Relax, they're voting on \\PN's haircut, not my moveset. Mostly."),
+                 ring.("Technical crew, mute lapel four! Ring the bell before I quit!")] },
+      { :if  => proc { |who, _n| who == :ROMAN && chose.(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.tessa_splits? },          # he took Orin's chair, and she's still about
+        :say => [say(:TESSA, "deadpan", "Orin's box seats are empty. Guess your patron missed your big walkout."),
+                 say(:ROMAN, "smug", "Good. Saves me looking up to see if he's taking notes."),
+                 say(:TESSA, "neutral", "Just don't choke against \\PN. I want my rematch with the real winner."),
+                 say(:ROMAN, "smug", "Buy better seats, Ferrow. You're about to miss the clinic.")] },
+      { :if  => proc { |who, _n| who == :MILA && chose.(:ch8_reids_bridge, :cover, :let_cross) && !chose.(:ch10_mila_split, :stop_solis) },   # Reid's there to shout for you
+        :say => [say(:MILA, "happy", "Row three, \\PN! Frostwick smuggled fourteen cowbells past security!"),
+                 say(:REID, "shocked", "Fourteen?! Mina only had cardboard and duct tape at two in the morning!"),
+                 say(:MILA, "smug", "Too slow, Ferrow. Try not to trip over your own shoelaces up there!"),
+                 say(:REID, "happy", "Double-knotted! Come on, \\PN, shut her section up for me!")] },
+      { :if  => proc { |who, _n| who == :HARLAN && chose.(:ch12_throne, :plate) },                                             # the arm's in a sling
+        :say => [say(:HARLAN, "neutral", "Easy on the brass section. This arm's still arguing with the sling."),
+                 ring.("Wait, Champion, the board never cleared you for a full match!"),
+                 say(:HARLAN, "happy", "Then they can fine me after.")] },
+      { :if  => proc { |_who, n| n == 2 && (Prismfall::FestivalWeb.draw[:foes].first(2) & [:MAREN, :DARO]).empty? },            # the front row, before the quarters
+        :say => [say(:DARO, "angry", "You're taking bets in the front row while Crownhaven's pipes hiss under us?"),
+                 say(:MAREN, "deadpan", "Odds on \\PN just jumped two points. Hate the roof, fine, don't hate math."),
+                 say(:DARO, "neutral", "Damn vulture. Put twenty on the kid from Ferrow."),
+                 say(:MAREN, "smug", "Already wrote your ticket, Daro. You're terrible at pretending.")] }
+    ].freeze
+
     # ... says ...
     HEARD = {
       :turned_in => "you handed that survey straight to the Harbour Office", :deal => "you buried the Saltmere survey",

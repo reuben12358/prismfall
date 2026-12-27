@@ -164,15 +164,15 @@ def loomhouse():
         P('TESSA', 'sad', "I went back up after. I stood there and held the doors for them. Seven flew."),
         N('Tessa', "The other five wouldn't. They can go any time they like. They just sit there.")]
     tamsin = [S('pf_choose(:ch2_moths, :tamsin)')] + FADE + [SE('Door slide'), {'wait': 50}, SE('Cries/DUSTOX'), {'wait': 20}, MV(TAM, [{'opacity': 255}, 'turn_left'])] + BACK_IN + [
-        P('TESSA', 'shocked', "She didn't ask us who. She didn't ask anything. She said sorry, and took the lamp, and went."),
+        P('TESSA', 'shocked', "She didn't ask us who. She said sorry, and took the lamp, and went. We had to run to keep up."),
         TURN(TAM, 'face_player'), TURN(TES, 'right'),
-        P('TAMSIN', 'sad', "Eleven. There were twelve. I'm sorry. I know all of them, so I know which one."),
+        P('TAMSIN', 'sad', "Eleven flew. There were twelve. I'm sorry. I raised every brood up there, so I know which one."),
         P('TAMSIN', 'neutral', "They saw me. The people with the cages. I said it was my wood. I've never said that to anybody before."),
         MV(TAM, ['through_on', 'turn_up', 'up 5', {'opacity': 0}]), TURN(TES, 'face_player'),
-        P('TESSA', 'neutral', "...I think that was right. I think it was right, and I think we've just got her into trouble.")]
+        P('TESSA', 'serious', "She stood right in their lantern-beams and claimed the wood. We just painted a target on her.")]
     scene = [IF("$game_variables[151] == 4 && !Prismfall::Choices.get(:ch2_moths)",
                 [IF(chose('tessa_ch2', 'ambush'), fought, took_page)] + ask
-                + [CH(["Go to the moths.", "Follow the cart.", "Tell Tamsin."], [them, proof, tamsin], cancel=0)]
+                + [CH(["Go to the moths.", "Follow the cart.", "Wake Tamsin, and go up there with her."], [them, proof, tamsin], cancel=0)]
                 + FADE + [{'selfswitch': ['A', True]}] + BACK_IN,
                 [{'selfswitch': ['A', True]}])]
     moth = [SE('Cries/DUSTOX'), N('Weaver Tibb', "It came in behind you, and it's been sat there ever since. I've given it some wool. I don't know if they like wool.")]
@@ -257,7 +257,7 @@ def verdance():
     def fix(cmds):
         for c in cmds:
             if isinstance(c, dict) and 'choices' in c and c['choices'][0].startswith('Hold the Rootdeep') and len(c['choices']) == 2:
-                c['choices'] = c['choices'] + ["It's your town, Juno. You call it."]
+                c['choices'] = c['choices'] + ["It's your town, Juno. Send me where you need me."]
                 c['branches'] = c['branches'] + [juno]
         return put(cmds)
     who = 'Perrin'
@@ -333,17 +333,18 @@ def ice_vault():
     ]
     stay = [
         S('pf_choose(:ch10_kyogre, :stay)'),
-        P('ANJA', 'neutral', "...So we just sit here?"),
+        SE('Switch'), S('Prismfall::WarmLights.put_out'), {'tone': [-104, -100, -64, 40, 10]}, {'wait': 16},                                                  # every lamp in the vault, and you all come off the ice
+        P('ANJA', 'shocked', "You've put out every lamp in my vault! And if it stays in this harbour, my boats starve."),
     ] + by('ch10_mila_split', {
-        'save_frostwick': [P('MILA', 'serious', "Ten minutes. Then I'm going down that hill to Gran with you or without you.")],
-        'stop_solis': [P('MILA', 'sad', "Gran's under that storm, and I left her there. ...Ten minutes. Then I'm going, and nobody talk to me on the way.")]},
-        [P('MILA', 'neutral', "Yeah. I think we just sit here.")]) + FADE + [{'wait': 80}, SE('Anim/Water1'), {'wait': 20}, go(KY), S('pbScrollMapToPlayer(6)')] + BACK_IN + [
+        'save_frostwick': [P('MILA', 'serious', "Ten minutes in the dark. Then I'm going down that hill to Gran, with you or without you.")],
+        'stop_solis': [P('MILA', 'sad', "Gran's under that storm, and I left her there. Ten minutes in the dark. Not a second longer.")]},
+        [P('MILA', 'neutral', "Ten minutes in the dark, then. Nobody talk to it.")]) + FADE + [{'wait': 80}, SE('Anim/Water1'), {'wait': 20}, go(KY), S('pbScrollMapToPlayer(6)'), S('Prismfall::WarmLights.light_up')] + BACK_IN + [
         P('ANJA', 'shocked', "It's gone. I looked down to pour the tea, and it's gone."),
         P('MILA', 'happy', "It went under the wall! It could've gone the whole time!"),
         P('ANJA', 'neutral', "Then what was it waiting for?"),
         SE('Earth4'), {'wait': 14},
     ]
-    box = CH(["Open the sea wall.", "Put it back to sleep.", "Leave it be."], [sea, sleep, stay], cancel=0)
+    box = CH(["Open the sea wall.", "Put it back to sleep.", "Put out the lamps. Everybody off the ice."], [sea, sleep, stay], cancel=0)
     shelf = "Kyogre's parting wake just sheared"
     gran = by('ch10_mila_split', {              # what became of Frostwick: she said she'd go down, so she goes
         'save_frostwick': FADE + [SE('Door exit'), {'wait': 30}] + BACK_IN + [P('MILA', 'happy', "Every stove in Frostwick's still lit. Gran says you can stop holding your breath.")],
@@ -402,14 +403,14 @@ def skyreach():
         N('Mila', "The last page is Ironreach. It says somebody pulled the deep-rail codes. It doesn't say who. We know who."),
         P('MILA', 'sad', "Mina's got a radio in her kitchen. I've seen it. It's got a sock on the aerial."),
         P('MILA', 'neutral', "Do I say it was Reid?"),
-        CH(["Say all of it.", "Leave Reid out of it.", "It's your broadcast, Mila."],
+        CH(["Say all of it.", "Leave Reid out of it.", "Your broadcast, your call. I'll hold the deck."],
            [[S('pf_choose(:ch11_broadcast, :all)'),
              P('MILA', 'serious', "All of it. Okay. ...I'll say it quick.")],
             [S('pf_choose(:ch11_broadcast, :spare)'),
              P('MILA', 'neutral', "Then I'll read up to there and stop. But I'm not going to say that's the end. If somebody asks me, I'm not lying about it.")],
             [S('pf_choose(:ch11_broadcast, :mila)'),
              P('MILA', 'shocked', "Mine? ...I was sort of hoping you'd just tell me."),
-             P('MILA', 'neutral', "Okay. I'll know by the time I'm up there.")]], cancel=0),
+             P('MILA', 'serious', "Fine. I climb into Vex's storm with Reid's name in my pocket. Just hold the deck.")]], cancel=0),
     ]
     fix = Put().at("Bold kid. Catch my master roof key", asks)
     edit(320, C11.skyreach_mast(), C11.TAG, fix, 'Skyreach')
