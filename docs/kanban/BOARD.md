@@ -120,8 +120,8 @@
   - Once Reuben locks remaining town/route/mood/situational tracks, master every pick to 44.1 kHz Ogg q6 (-14 LUFS, sample-exact loop tags) and wire into manifest.tsv. _(discovered by claude, 2026-12-22)_
 - **[P1 · task] `PF-42` (Gemini Maps)** Consolidated prismfall-play Web Repack (Game.rgss3a + Slices) (`CURRENT_HANDOFF.md L15, L33`) — **Blocked:** PF-02, PF-03 & PF-11-PF-17 — Single-deploy policy: wait for BGM ear-check, V6 OW feedback & voice/map wave.
   - Current live browser build is be108b2 (includes all 129 V6 charsets). Next repack is intentionally held to bundle BGM locks + voice/map polish into ONE clean deploy. _(discovered by gemini, 2026-12-26)_
-- **[P1 · decision] `PF-76` (Reuben)** Hand-drawn maps: Verdigris, the Thornwar Marches, Geode Hollow (`gemini_recommends/REVIEW.md 78`) — **Blocked:** Reuben's eye on the three pictures
-  - Reuben says the redrawn maps still look generated. Three are drawn by hand instead (mapgen/natural/drawn/), walked and filmed, not in the game. If he likes the look, they go in with their events moved, and the rest follow place by place. _(discovered by claude, 2026-12-27)_
+- **[P1 · decision] `PF-76` (Reuben)** Hand-drawn maps: Verdigris, the Thornwar Marches, Geode Hollow (`gemini_recommends/REVIEW.md 79`) — **Blocked:** Reuben's eye on the three pictures
+  - Three maps drawn by hand from why each thing is there (design/MAP_STUDY.md, first section), walked and filmed in the engine, not in the game. Once Reuben likes them they go in with their people and doors moved, and the rest follow one at a time from Chapter 1. _(discovered by claude, 2026-12-27)_
 
 ## Recently Completed (40)
 

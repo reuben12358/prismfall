@@ -1,80 +1,73 @@
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.hand import *
-"""The Thornwar Marches.  The country falls away south from Thornwatch.  One long spur of high ground runs out into it with Fort Emberthorn on the
-end, where you can see every yard of the road; so the road has to go round the foot of it, with the river on the other hand.  The two armies'
-old line is across the water, the deserters are camped where neither side can see them, and the trees turn from ember red to blue as the
-Gloamwood gets near."""
-h = Hand(72, 92)
-DIRT = ('auto', 'DirtDark', 'rejuvenation'); BURNT = ('patch', 'S_floorpatch_')
-R = ['nt_tree_red', 'nt_tree_red', 'nt_pine_red', 'nt_tree_red']; G3 = ['nt_tree_purp', 'nt_tree_blue', 'nt_tree_purp', 'nt_tree_red']; GG = ['nt_tree_purp', 'nt_tree_blue', 'nt_tree_blue']
-r, p, d, b, pb, o = 'nt_tree_red', 'nt_pine_red', 'x_dead_char', 'nt_tree_blue', 'nt_pine_blue', 'nt_olive'
-# --- the land
-h.hill([(12, -1), (47, -1), (47, 24), (39, 24), (39, 41), (32, 41), (32, 43), (21, 43), (21, 42), (13, 42), (13, 19), (12, 19)])
-h.hill([(-1, -1), (29, -1), (29, 7), (31, 7), (31, 12), (26, 12), (26, 17), (13, 17), (13, 20), (-1, 20)], 2)
-h.hill([(42, -1), (73, -1), (73, 16), (65, 16), (65, 12), (52, 12), (52, 17), (44, 17), (44, 8), (42, 8)], 2)
-h.fall(57, 11, 3)
-h.river([(58, -1), (58.5, 11)], 3)
-h.river([(58.5, 16), (58.5, 21), (55.5, 24.5), (55, 29), (53.5, 33), (53.5, 43), (50, 47.5), (46, 51.5), (37, 52.5), (31.5, 57), (31, 62), (27, 66), (26, 77), (29, 82), (29, 93)], [6, 5, 4, 4, 4, 5, 4, 4, 4, 4, 4, 4.4, 5, 4, 5])
-h.steps(41, 23, 3)
-# --- the road, and the ways off it
-h.road(DIRT, h.line([(36, -1), (36, 9), (38, 12), (38, 18), (42.4, 21), (42.5, 32), (44, 35), (44, 42), (40, 47), (28, 47.6), (22, 51), (18, 52), (15.4, 56), (15, 66), (12, 71), (7, 75), (-1, 76)], 3)
-       | h.line([(38, 18), (33, 20.5), (31, 23), (31, 29)], 2.4) | h.line([(42.4, 44), (43, 49)], 2)
-       | h.line([(43, 56), (43.4, 60), (48, 64), (52, 66), (52.5, 72), (57, 77), (59, 82)], 2.2) | h.line([(57.6, 31.6), (62, 32), (64.4, 35), (64.4, 40)], 2) | h.line([(17, 53), (12, 53)], 2))
-h.bridge(42, 49, 43, 55, 'v'); h.bridge(52, 30, 57, 32, 'h')
-# --- the pass down from Thornwatch: pines crowding the cliff edges, the old checkpoint half way
-h.wood([(-3, -3), (27, -3), (27, 5), (25, 9), (22, 13), (10, 14), (6, 16), (-3, 17)], R, at=(0, -1))
-h.wood([(45, -3), (55, -3), (55, 6), (50, 9), (47, 12), (46, 6)], R, at=(1, -1)); h.wood([(62, -3), (75, -3), (75, 11), (67, 10), (62, 6)], R, at=(2, -1))
-h.trees(p, (27, 9), (24, 13), (28, 5), (43, 5), (46, 14), (54, 8), (55, 6), (67, 13), (69, 12), (4, 17), (18, 14)); h.trees(r, (48, 13), (64, 9), (1, 16), (5, 15), (21, 12), (24, 9))
-h.trees(r, (31, 2), (39, 3), (32, 13)); h.trees(p, (30, 4), (40, 6), (33, 11), (41, 10), (30, 14)); h.trees(o, (39, 9))
-h.put('pf_signpost', 33, 6); h.some(['nt_bush1', 'nt_rocks_s0', 'nt_fern1'], (34, 4), (40, 8), (32, 9), (41, 13), (42, 16), (35, 13), (31, 6))
-for x, t in ((30, 'h'), (31, 'h'), (32, 'hb'), (33, 'h'), (34, 'h'), (41, 'h'), (42, 'hb'), (43, 'h')): h.tile('wr_pal_' + t, (x, 16))
-h.put('wr_ban_ash_t', 35, 14); h.put('wr_sacks', 42, 17); h.put('wr_rack', 43, 17); h.tile('wr_stakes', (33, 17), (40, 17))
-# --- Fort Emberthorn, on the end of the spur
+"""The Thornwar Marches, drawn from why each thing is there (design/MAP_STUDY.md, the first section).
+The river leaves one way north and Fort Emberthorn stands over it.  Three barricades cross the pass, each open at the other end from the last, so the
+road winds under the tower.  Two ways up: the pass (long grass, and the Outrider in the gap at (25, 42)) or the stair through the fort (the sergeant,
+then the Patrol at the back gate, (16, 27)); you can't miss both.  Trees burn where the front was and nowhere else, but for one that caught in the
+blue wood.  The deserters are across the water, where the fort can't see.  The Full Restore is in sight of the road and only reached
+down the hole in the fort's wall."""
+h = Hand(51, 77, 62, 'sh3', 7)
+DIRT = ('auto', 'DirtDark', 'rejuvenation'); ASH = ('patch', 'S_floorpatch_'); B = h.box
+r, pr, bl, pb, pu, dg, fir, dead, s0, s1 = 'nt_tree_red', 'nt_pine_red', 'nt_tree_blue', 'nt_pine_blue', 'nt_tree_purp', 'nt_dark_sh', 'nt_pine_a', 'x_dead_char', 'sp:snow0', 'sp:snow1'
+def ts(n, *at): h.trees(n, *at)
+def row(t, y, *xs):
+    for x in xs: h.tile(t, (x, y))
+# ---------------------------------------- the land: a rock with a fort on it, a river, and the only way north between the two
+h.ht[B(0, 0, 50, 28)] = 1; h.ht[B(0, 29, 20, 53)] = 1; h.ht[B(21, 36, 21, 47)] = 1; h.ht[B(38, 29, 50, 31)] = 1; h.ht[B(0, 54, 5, 56)] = 1
+h.ht[B(0, 0, 50, 15)] = 2; h.ht[B(0, 16, 7, 20)] = 2; h.ht[B(37, 16, 50, 18)] = 2; h.ht[B(17, 15, 21, 15)] = 1; h.ht[B(41, 19, 50, 21)] = 2
+h.fall(31, 15, 4, 4); h.fall(31, 28, 4, 4)
+h.wet |= B(31, 0, 34, 14) | B(30, 18, 35, 20) | h.line([(33, 19), (34.6, 24), (33, 28)], 4) | B(31, 26, 34, 27) | B(30, 31, 35, 33) | h.line([(33, 32), (34, 38), (32.6, 43), (33.6, 49), (35, 54), (34.2, 61), (31.4, 67), (31, 80)], [4, 4.2, 5, 4, 4, 4, 5, 5])
+h.steps(22, 15, 3, 3); h.steps(24, 28, 3, 3); h.steps(9, 53, 3, 3)
+h.cuts.append((15, 53, 3, 3)); h.ledge(15, 17, 53); h.ledge(15, 17, 55); h.ledge(13, 19, 59)
+# ---------------------------------------- the ways: the road under the fort, the one up through it, and the one to the camp
+h.road(DIRT, h.line([(23.5, -1), (23.5, 14)], 3) | h.line([(23.5, 18), (23.5, 21), (25.5, 24), (25.5, 28)], 3) | h.line([(25.5, 31), (25.8, 33), (28.6, 36), (28.4, 39), (24.6, 41), (24.2, 45), (28.2, 47), (28.4, 51), (26, 56.5), (20, 62.5), (11, 63.4), (-1, 63)], 3)
+       | h.line([(23, 61), (28, 61.5), (32, 61.5)], 2.4) | h.line([(37, 61.5), (40, 61.5)], 2.4) | h.line([(10.5, 57), (10.5, 62)], 2.6) | h.line([(14.5, 30), (14.5, 26), (18, 22.5), (23, 20.5)], 2.2))
+h.bridge(31, 60, 37, 62, 'h')
+# ---------------------------------------- built to stop people: three lines across the pass, each open at the other end
+def pal(y, x0, x1):
+    for x in range(x0, x1 + 1): h.tile('wr_pal_' + ('hb' if (x * 5 + y) % 7 == 3 else 'h'), (x, y))
+pal(49, 21, 26); pal(43, 26, 30); pal(37, 22, 26)
+h.tile('wr_stakes', (22, 50), (24, 50), (28, 44), (30, 44), (23, 38), (25, 38))
+h.put('wr_tower_wreck', 21, 51)
+for y in (56, 57, 58, 59): h.tile('wr_pal_v', (12, y), (20, y))                      # and one round the hole in the wall
+# where nobody has walked for three hundred years the grass is up to the waist
+h.grass(h.poly([(21, 44), (23, 44), (24, 46), (27, 48), (27, 49), (21, 49)]) | h.poly([(26, 39.5), (28, 40.5), (31, 40), (31, 43), (26, 43)]) | h.poly([(21, 32), (24, 32), (26, 35), (26, 37), (22, 37)]) | h.poly([(23, 65), (29, 63.6), (29, 68), (25, 69), (22, 67.5)]))
+# ---------------------------------------- Fort Emberthorn: three generations have lived in it
 def wall(y, x0, x1, but=()):
     for x in range(x0, x1 + 1):
         if x not in but: h.tile('nr_wall_' + ('w' if x == x0 or x - 1 in but else 'e' if x == x1 or x + 1 in but else 'm'), (x, y))
-wall(26, 16, 35, (21, 22, 23, 29, 30, 31, 32)); wall(39, 24, 29, (27,)); wall(38, 34, 36)
-for y in (27, 28, 29, 32, 33, 34): h.tile('nr_wall_v', (16, y))
-for y in (27, 28, 29, 30, 33): h.tile('nr_wall_v', (36, y))
-h.put('gt_tower', 34, 34); h.put('nr_ruin', 20, 25); h.put('nr_ruin', 15, 36); h.put('nr_ruin', 34, 31); h.put('wr_tower_wreck', 17, 39)
-h.put('wr_ban_ash', 28, 25); h.put('wr_ban_ash_t', 33, 25)
-h.put('wr_wartent', 23, 29); h.put('wr_tally', 19, 29); h.put('sh_campfire', 27, 35); h.put('wr_rack', 28, 30); h.put('wr_sacks', 29, 31); h.put('hb_boxes', 18, 33); h.put('wr_supply', 32, 28); h.put('wr_well', 21, 35)
-h.trees(d, (18, 23), (21, 22)); h.trees(p, (14, 31), (14, 24)); h.trees(r, (13, 21), (16, 20), (25, 19), (27, 21), (35, 22), (13, 33)); h.trees(p, (24, 21), (29, 17), (37, 27), (37, 21), (36, 19), (14, 19))
-h.tile('wr_ember0', (25, 25), (17, 38), (21, 38), (23, 26)); h.tile('wr_ember1', (22, 27), (34, 30), (19, 37))
-h.some(['nt_rocks_s0', 'nt_rocks_s2', 'gr_tuft1', 'nt_fern1', 'gr_tuft0'], (23, 27), (18, 36), (17, 35), (20, 40), (33, 33), (32, 32), (14, 34), (15, 40), (30, 40), (27, 39), (31, 41), (26, 41), (24, 28), (14, 27))
-# --- under the spur
-h.put('nt_cave_sh', 18, 44); h.trees(r, (13, 46), (34, 44)); h.trees(p, (16, 47), (37, 42), (23, 46), (11, 45)); h.put('nt_boulder', 26, 45); h.some(['nt_fern1', 'nt_bush1', 'nt_rocks_s0'], (17, 49), (22, 48), (28, 45), (31, 44), (33, 46), (39, 40), (40, 34), (40, 29))
-h.trees(p, (39, 27), (39, 37)); h.trees(r, (39, 35), (47, 26), (50, 25), (47, 38)); h.trees(p, (49, 22), (51, 20), (49, 39), (46, 24)); h.trees(o, (50, 38))
-h.grass(h.poly([(46, 28), (49, 29.5), (50.5, 33), (47.5, 36), (46, 34)]) | h.poly([(46, 41), (49, 43), (47, 46), (45, 46)]) | h.poly([(27, 50), (33, 50), (34, 51), (29, 55), (25, 55), (24, 53)]))
-# the west wood, with a nook in it
-h.wood([(-3, 23), (9, 23), (11, 30), (10, 40), (8, 45), (6, 50), (5, 55), (9, 58), (10, 63), (6, 68), (-3, 71)], R, at=(1, 23))
-h.trees(p, (11, 26), (11, 35), (10, 42), (8, 47), (13, 57), (11, 61)); h.trees(r, (9, 57), (8, 65), (10, 32)); h.trees(b, (5, 68), (1, 71)); h.trees(pb, (9, 68), (4, 71)); h.some(['nt_fern1', 'nt_bush1'], (12, 40), (8, 50), (13, 50), (7, 54), (12, 64), (10, 70), (3, 73))
-h.put('nt_log', 9, 54); h.put('nt_stump', 6, 51)
-# --- the river meadow, and the trees changing toward the Gloamwood
-h.trees(r, (19, 57), (22, 58), (18, 65)); h.trees(p, (21, 56), (20, 67)); h.trees(b, (18, 71), (13, 76)); h.trees(pb, (21, 69), (16, 74), (10, 78), (22, 75)); h.trees('nt_tree_purp', (18, 77), (5, 79))
-h.grass(h.poly([(18, 59), (22, 60), (24, 63), (22, 66), (18.5, 64)]) | h.poly([(11, 73), (16, 71), (17, 74), (13, 76), (10, 76)]) | h.poly([(19, 72), (22.5, 71), (23, 75), (20, 76)]))
-h.wood([(-3, 81), (3, 80), (10, 81), (15, 80), (22, 80), (25, 84), (26, 95), (-3, 95)], GG, at=(0, 80)); h.trees(pb, (8, 79), (24, 82), (2, 79)); h.put('pf_signpost', 9, 72); h.tile(5658, (4, 78), (5, 78), (11, 79), (20, 79), (6, 73)); h.tile(4939, (8, 78), (14, 79), (17, 70))
-h.put('nt_log', 22, 78)
-# --- across the water: where the lines were
-h.road(DIRT, h.box(58, 34, 62, 35) | h.box(65, 28, 69, 29) | h.box(68, 29, 70, 30))
-h.road(BURNT, h.poly([(59, 24), (64, 22), (69, 24), (69, 27), (63, 27.4), (61, 28)]) | h.poly([(59, 37), (62, 37), (63, 40), (61, 43), (58, 42)]))
-h.tile('wr_stakes', (59, 32), (61, 32), (62, 33), (66, 26), (68, 26), (57, 34)); h.tile('wr_sandbags', (58, 33), (60, 33), (65, 27), (67, 27), (69, 27), (70, 28))
-h.put('wr_treb_broken', 65, 23); h.put('wr_ban_ise_t', 63, 25); h.put('wr_ban_ash_t', 58, 37); h.put('wr_bonecart', 60, 39); h.tile('wr_bones0', (62, 27), (61, 37)); h.tile('wr_bones1', (67, 30), (60, 26)); h.tile('wr_ember0', (61, 25), (62, 38), (66, 29)); h.tile('wr_ember2', (60, 41), (68, 26))
-h.trees(d, (60, 23), (67, 33), (61, 43), (57, 44)); h.put('cs_pool_a', 66, 36); h.put('cs_pool_b', 59, 27); h.trees('x_pine_char', (69, 31), (57, 26), (65, 43))
-h.grass(h.poly([(65, 38), (69, 39), (69, 43), (66, 43), (64, 41)]) | h.poly([(60, 45), (64, 46), (63, 49), (58, 49), (57, 47)]))
-h.wood([(70, 17), (75, 17), (75, 95), (69, 95), (70, 86), (68, 70), (66, 55), (67, 47), (71, 40)], R, at=(1, 18)); h.trees(r, (68, 19), (65, 18), (66, 48), (64, 51)); h.trees(p, (63, 19), (66, 20), (69, 36), (68, 45), (65, 53), (54, 19), (62, 52))
-# --- the deserters' rain camp, where the river bank hides it from both forts
-h.put('sh_campfire', 46, 58); h.put('wr_tent_w', 48, 54); h.put('wr_tent_b', 53, 56); h.put('wr_tent_r', 40, 60); h.put('wr_tent_bone', 54, 61)
-h.put('cs_pool_a', 49, 60); h.put('hb_washline', 44, 65); h.put('wr_sacks', 52, 58); h.put('wr_rack', 52, 55); h.put('hb_barrel2', 51, 55); h.put('wr_supply', 39, 57)
-h.trees(r, (54, 50), (57, 51), (36, 57), (38, 66), (59, 56)); h.trees(p, (52, 49), (58, 59), (34, 59), (42, 67), (60, 53), (57, 64)); h.trees(o, (48, 50), (35, 62))
-h.some(['nt_fern1', 'nt_bush1', 'gr_tuft1', 'gr_tuft0'], (45, 56), (51, 63), (38, 59), (40, 64), (57, 60), (50, 57), (46, 54), (43, 63), (56, 53), (48, 66))
-# --- the charcoal burners
-h.road(DIRT, h.poly([(56, 80), (60, 79), (65, 81), (66, 85), (62, 87), (57, 86)]))
-h.put('hb_shed', 62, 78); h.put('nt_stump', 56, 78); h.put('nt_log', 66, 83); h.put('nt_log', 65, 86); h.put('nt_birch_h', 57, 87)
-h.tile('wr_firering', (59, 84), (62, 85)); h.put('wr_sacks', 61, 81); h.put('wr_sacks', 62, 81); h.tile('wr_steam0', (59, 83)); h.tile('wr_steam1', (62, 84)); h.put('nt_stump', 53, 84); h.tile('wr_ember0', (60, 85), (58, 83)); h.tile('cv_tools', (64, 82)); h.trees(d, (54, 80), (66, 78))
-h.wood([(32, 68), (37, 69), (43, 68), (49, 70), (50, 76), (53, 80), (52, 88), (56, 90), (69, 89), (69, 95), (32, 95), (33, 86), (31, 78)], R, at=(0, 69)); h.wood([(56, 68), (64, 60), (69, 62), (69, 77), (62, 77), (58, 73)], R, at=(2, 61))
-h.trees(p, (50, 74), (54, 69), (47, 67), (33, 66), (56, 70), (30, 72), (31, 84), (60, 62), (62, 58), (54, 88)); h.trees(r, (31, 75), (33, 80)); h.grass(h.poly([(35, 64), (39, 65), (41, 68), (36, 68)]) | h.poly([(53, 73), (56, 75), (54, 78), (51.5, 76)]))
-h.some(['nt_fern1', 'nt_bush1', 'nt_fern1'], (51, 77), (55, 72), (34, 70), (31, 79), (53, 87), (60, 88), (67, 87), (30, 88), (35, 60))
-for s, x, y, dd in (('trainer_THORNWATCH', 28, 33, 2), ('trainer_ASHKAAR_SOLDIER_M', 37, 17, 2), ('trainer_ASHKAAR_SOLDIER_F', 45, 38, 4), ('trainer_ISENMAR_SOLDIER_M', 20, 61, 2), ('trainer_ASHKAAR_SOLDIER_M', 21, 74, 2), ('trainer_ASHKAAR_SOLDIER_F', 46, 60, 8), ('trainer_ISENMAR_SOLDIER_M', 48, 61, 6), ('Followers/GOOMY', 50, 61, 4)): h.who(s, x, y, dd)
+wall(31, 7, 19, (13, 14, 15)); wall(52, 7, 19, (9, 10, 11, 15, 16, 17))
+for y in (*range(32, 40), *range(42, 46)): h.tile('nr_wall_v', (19, y))
+h.put('gt_tower', 18, 46); h.put('nr_ruin', 17, 39)
+G0 = K.STAMPS['gl_graves']['layers']
+for n, c, r0 in (('gv_red', 3, 4), ('gv_grey', 5, 4)): K.STAMPS[n] = dict(w=1, h=2, layers=[[[L[r0 + j][c]] for j in range(2)] for L in G0], door=None)
+# a tent to sleep in, a well, a row of beans, the washing; a mark on the board for every day; and the ones who stood the watch before him
+h.put('wr_wartent', 8, 33); h.put('wr_tally', 15, 33); h.put('wr_firering', 11, 39); h.tile(4835, (10, 40), (13, 40)); h.put('wr_well', 16, 41); h.put('hb_washline', 8, 42)
+h.road(('auto', 'Dirt', 'rejuvenation'), B(8, 46, 12, 48)); h.tilled |= B(8, 46, 12, 48)
+for y in (46, 47, 48): row(6857, y, *((8, 9, 10, 11, 12) if y != 47 else (8, 10, 12)))
+for x, n in ((14, 'gv_grey'), (16, 'gv_red'), (18, 'gv_grey')): h.put(n, x, 36)
+# the watch-fire, where the whole road can see it
+h.put('pf_beacon', 13, 48); h.put('fw_smoke_a', 13, 46); h.put('fw_smoke_w', 13, 44)
+h.put('wr_ban_ash_t', 12, 29); h.put('wr_ban_ise_t', 16, 29) if 0 else None
+# ---------------------------------------- the camp nobody in the fort can see: two armies, one pot
+h.put('wr_tent_r', 40, 56); h.put('wr_tent_b', 44, 56); h.put('sh_campfire', 41, 60); h.put('wr_sacks', 39, 59); h.put('hb_barrel', 46, 59)
+h.put('pf_signpost', 8, 60); h.put('pf_signpost', 26, 8); h.put('pf_signpost', 27, 53)
+# ---------------------------------------- the last gate
+pal(12, 15, 22); pal(12, 24, 30)
+# ash lies where they burn
+for q in ([(-3, 21), (7, 22), (8, 28), (6, 34), (6, 44), (6.6, 52), (-3, 53)], [(37, 33), (53, 32), (53, 54), (39, 54), (37, 50), (35.6, 43), (37, 38)], [(21, 49.6), (27, 50), (27, 53), (24, 54), (21, 54)]): h.road(ASH, h.poly(q))
+# ---------------------------------------- a way through the blue wood, to the one tree in it that caught
+h.road(ASH, h.poly([(14, 69), (18, 69), (19, 71), (18, 73), (14.6, 73), (13, 71)])); h.trees(r, (15, 70)); h.tile('wr_ember0', (14, 72)); h.tile('wr_ember1', (18, 71))
+# ---------------------------------------- the ridge: the root-choked hole in the bank, past the long grass
+h.put('nt_cave_sh', 9, 15); h.trees(fir, (13, 16), (16, 17), (7, 19)); h.trees(r, (8, 25), (10, 27)); h.trees(pr, (10, 23)); h.trees('nt_deadtree', (18, 25)); ts(r, (17, 28), (20, 27)); ts(pr, (20, 24)); h.trees(pr, (10, 29)); h.put('nt_boulder', 18, 17); h.tile('nt_rocks_s2', (12, 18), (29, 18)); h.tile('nt_rocks_s0', (8, 18), (28, 26))
+h.grass(h.poly([(10, 20), (14, 19.6), (15, 22), (13, 25), (11, 24)]) | h.poly([(28, 23), (30, 22.6), (31, 25), (30, 27), (28, 27)]))
+# ---------------------------------------- trees.  Red ones burn, and only stand where the line was: round the rock and across the water from it
+h.wood([(-3, 60), (5, 59), (7, 57), (7, 60), (-3, 61)], [bl, pb], 3, 2, at=(-1, 57)); h.wood([(-3, 66), (11.6, 66), (11.6, 80), (-3, 80)], [bl, bl, pb, pu], 3, 2, at=(-1, 66)); h.wood([(20, 68), (22, 68), (24, 70), (28, 71), (28, 80), (20, 80)], [bl, bl, pb, pu], 3, 2, at=(1, 66)); h.wood([(11, 74), (21, 74), (21, 80), (11, 80)], [bl, bl, pb], 3, 2, at=(-1, 74)); ts(pb, (12, 67), (19, 66)); ts(bl, (18, 68)); ts(pu, (11, 70))
+h.wood([(-3, 21), (6, 22), (7, 28), (3, 34), (3, 44), (4, 52), (-3, 53)], [r, r, pr], 3, 2, at=(-1, 21))
+h.wood([(38, 33), (53, 32), (53, 53), (39, 53), (37, 48), (36, 42), (38, 38)], [r, r, pr, dead], 3, 2, at=(37, 33))
+h.wood([(38, 68), (46, 66), (48, 62), (48, 55), (53, 53), (53, 80), (34, 80), (35, 70)], [dg, dg, 'nt_dpine_sh'], 3, 2, at=(37, 53))
+h.wood([(-3, -3), (20, -3), (19, 6), (15, 11), (14, 13), (-3, 14)], [fir], 2, 2, at=(0, -1), lean=(0, 1)); ts(s0, (19, 1), (36, 3), (19, 7)); h.wood([(36, -3), (53, -3), (53, 14), (38, 13), (37, 6)], [fir], 2, 2, at=(0, -1), lean=(0, 1)); h.wood([(42, 23), (53, 23), (53, 28), (40, 27)], [fir], 2, 2, at=(0, 22), lean=(0, 1))
+ts(pr, (6, 22), (6, 26), (5, 30), (5, 36), (6, 41), (5, 47), (6, 51)); ts(r, (4, 24), (4, 28), (4, 32), (4, 34), (4, 38), (4, 40), (4, 43), (4, 45), (4, 49), (7, 29))
+for s_, x, y, f in (('trainer_ASHKAAR_SOLDIER_M', 20, 60, 2), ('trainer_ISENMAR_SOLDIER_M', 25, 42, 4), ('trainer_ASHKAAR_SOLDIER_F', 16, 27, 4), ('trainer_ASHKAAR_SOLDIER_M', 23, 10, 2), ('trainer_ASHKAAR_SOLDIER_F', 40, 62, 6), ('Object ball', 16, 57, 2), ('Object ball', 17, 72, 2), ('Object ball', 9, 21, 2), ('trainer_THORNWATCH', 11, 50, 2), ('Followers/GOOMY', 43, 64, 2), ('trainer_ISENMAR_SOLDIER_M', 41, 63, 6)): h.who(s_, x, y, f)
 if __name__ == '__main__': h.paint(); h.picture(sys.argv[1], 0.75)

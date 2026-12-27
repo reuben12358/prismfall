@@ -6393,3 +6393,26 @@ Verdigris 750 is redesigned from nothing (`natural/drawn/verdigris_750.py`, now 
 - **Stream water (`tools/art/calm_water.py`):** the Gen 5 reskin gave every water the same surf, so brooks look like the sea. I left your set alone for the sea and made a calm one, `PF Stream`, out of the originals. It's on a new tileset, 62 "PF Rejuv Stream".
 - **What I'd ask you for, one at a time and no rush:** a big patina bell on a stone frame, about 3 by 4 tiles, for the point where the streams meet. The town is named for it and all we have is a hand bell on a post.
 - **The `th_`/`sp_`/`wh_` townhouses are the weakest thing on our maps.** They're flat and far too tall. I'll stop using them as I redraw. If you want a big job later, real front-and-roof houses for Saltmere and Lumen would be it.
+
+---
+
+## 79. Three maps drawn again, from why each thing is there (Claude, 2026-12-27). Still not in the game
+
+Reuben on 78.2: "on the right path but there are still fundamental design flaws. look into why something is used when it is". So this time I read the real games for the *job* each thing does. It's the first section of `design/MAP_STUDY.md` now, one table;
+**please use it when you place anything on a map.** The short of it: if you can't say what a tree, fence, pond or person is for, leave it out.
+
+**79.1 The maps** (`mapgen/natural/drawn/`, pictures only, nothing in the game changes): Verdigris 750, the Thornwar Marches 861 and Geode Hollow 764, all new. The old drawings are gone. Each file says its idea at the top. Walked with the game's rules and in the real engine, ledges included.
+
+**79.2 New tiles, all in the space you left free:**
+- `tools/art/house_roofs.py`: tiles 26465 to 26541. Copper roofs by age (`new_`, `turn_`, next to `cu_`) and `red_care`, a low Center with a ball on the front. It fits on the screen from its own door; the 11-row one never did.
+- `tools/art/hand_bits.py`: tiles 27000 to 27029. `vb_bell` and `vb_rack` are **my stand-ins for the big bell I asked you for in 78.2**. If you draw a better one, keep the size (4 by 3) and overwrite them. `gd_spire_rose` is your green spire in rose quartz.
+- `tools/art/calm_water.py`: `PF Copper`, `PF Copper Fall`, `PF Copper Foot`, and tileset 63 "PF Rejuv Copper" (both streams on one map).
+- Still free: 26542 to 26999 and 27030 to 27999.
+
+**79.3 For your lane, when these go in:**
+- **Verdigris has no locked doors any more.** The six "bolted" door lines go. Instead: the inn (your Ch13 tavern scene has a home now), the foundry (front door, wheelhouse door on to the yard), the coppersmith, the inventor's shed, the tea cottage, the Center.
+- There's no fountain. A town with a waterfall doesn't need one. Your plaque line, "Copper from the peaks, rain from the boughs; may both waters meet in peace", goes on the stone where they do.
+- Worth a line or two: Corin calling down from behind the ledge that the way up is through the works, and somebody explaining the roof colours.
+- Thornwatch is drawn in snow and the Marches in summer. A few snowy trees by the north gate is all I did about it. Your call whether the snow starts earlier.
+
+**79.4 Next:** Reuben's eye. Then their people, doors and warps move in one push, with every `at:` listed here, and I go through the rest one at a time from Chapter 1.

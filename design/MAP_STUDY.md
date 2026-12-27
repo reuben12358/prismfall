@@ -6,6 +6,47 @@ Studied from the map files themselves: the towns, routes and caves of Emerald an
 Tectonic (an Essentials fangame with an open repo). Tiles may come from other games.
 **Layouts never do**: nothing here is traced, only measured.
 
+## What each thing is for (2026-12-27). Read this first
+
+Reuben: "look into why something is used when it is". Everything further down says *what* the games put *where*. That is how you end up with trees at good spacings and no reason for any of them.
+This is the other question. Read out of the map files of Emerald and FireRed with everything on them that acts on a player: trainers and how far they see, hidden items, ledges, doors, what people say.
+
+**Before you put a thing down, say which of these jobs it does. If you can't, leave it out.**
+
+| Job | How the games do it |
+|---|---|
+| **Say where to go** | A path is only drawn where you need telling, and every end of it is a door or an exit (Petalburg). The big building is at the end of the street you come in by. |
+| **Stop you, and promise** | Cerulean is a lock: ledges and one small tree shut the south, so you have to go north over the bridge first. The Slowbro, the cut tree, the lake with a shore opposite: "not yet". |
+| **Slow you, steer you** | Woods, rocks and ponds are walls. They bend a route into an S and a trainer stands at each gap, looking across it (102, 117, Route 3). |
+| **Give you a choice** | Grass lies beside the road. 13 of the 23 routes measured can be crossed without a step of it. Only 12% of trainers near the straight way can't be dodged. |
+| **Show before it gives** | An item behind a ledge, a garden behind a fence with one door into it (Cerulean's back yards, Lavaridge's spring through the Center). You see it, then you work out the way. |
+| **Save time going back** | Ledges. 392 runs of them: walking back up takes 10 steps in the middle of the range, and at 40% of them you can't go back at all. |
+| **Pay for looking** | Every dead end has something in it (Mt. Moon has an item in each corner). Only 21% of route items are on screen from the straight way. |
+| **Say who lives here** | Flowers are at the door of someone who cares for them. Route 117's road is a ring because two joggers run round it. Fortree has no streets because it's in the trees. |
+| **Let you rest** | A calm route after a hard one. The Center is about 22 steps from the way in, and the Gym is usually further. |
+
+**One idea a place.** Lavaridge is the hot spring, Fallarbor the ash, Vermilion the pier. Everyone in town talks about it and the ground is shaped by it. If you can't say the idea in a sentence there's nothing to draw yet.
+
+**What the screen shows.** The player sees 16 by 12 tiles, five and a half rows up. A house taller than seven rows never shows its roof to anyone at its door. Something you want seen from the road has to be within five rows of it.
+
+**Other games say the same thing:**
+- *Hollow Knight:* the places are laid out by what the world is. A lake sits where it does because rain has to fall on the city below it (PC Gamer's talk with Team Cherry).
+- *Dark Souls:* an area starts as a rough plan with a purpose. How it looks comes after (Design Works interview).
+- *Breath of the Wild:* evenly spread towers made people feel led about. Things of different pull, half hidden by hills, drew them off by themselves (CEDEC 2017).
+- *A Link to the Past:* cracks were put on the walls you can break, because searching every wall takes too long (Miyamoto). Things nobody noticed were said in three places, not louder in one.
+- *Hoenn:* Masuda wanted it wide and easy to get lost in, like a parent letting go of a hand.
+
+### The three maps done this way, and the reason for each thing
+
+`natural/drawn/`. Each file opens with its idea. Tested: every door has a way to it, and what is meant to be shut is shut.
+
+- **Verdigris 750: a border you can see.** I'd had it facing the wrong way: you arrive from the *east*, tired, and the Center was at the far end. Now it's the first thing you meet. Copper turns one stream green, the other is clean, they meet
+  and don't mix. Stone, straight lines and copper on Zenith's bank; earth, bends and timber on Elowen's. Plants only on the clean water. Roof colour is age: bright, brown, green. The bells hang where the spray greens them. Bell and Thunder Stone
+  are in sight and only reached through the foundry; the way out is a ledge on to the bridge.
+- **The Thornwar Marches 861: nobody told the fort.** The river leaves one way north and the fort stands over it. The zigzag is three barricades, built to hold an army under the tower. Two ways up, a fight on each, and no way round both. Burning
+  trees only where the front was. The sergeant has a well, beans, washing, a tally of days and three graves: three generations.
+- **Geode Hollow 764: a lock is the colour of its key.** You see both locks from the shore before you've done anything. Crystals get bigger toward the prism that made them. The lamps stop where the surveyor had to.
+
 ## What they all do
 
 1. **One wood to a map.** One kind of tree (two at most, a round one and a tall one), planted on a grid, trunk under trunk. Solid at the edges, two trees thick
@@ -78,7 +119,7 @@ What maps made by a person do, and ours didn't:
 ### What Goldenleaf Town does, up close (Rejuvenation 82, the look he asked for, and it uses our own tiles)
 
 - **The hill is five or six low steps, one tile each, stacked and weaving**, not one tall band. Where two steps drift apart there's a ledge with a tree on it. Our set: 6108 to 6150 on the PF Rejuv sheet (`kit='step'`).
-- **There are no lawns.** What isn't street, house or water is a small planted block: trees at the back, tufts and flowers in front, a lamp or a barrel at the corner. Three clear cells side by side is about the most.
+- **There are few lawns** (but Emerald has plenty, and calm is a job too). What isn't street, house or water is a small planted block: trees at the back, tufts and flowers in front, a lamp or a barrel at the corner. Three clear cells side by side is about the most.
 - **Streams are three wide** and run straight, with a few turns. Six wide is a slab of blue.
 - **Houses touch, or nearly**, with a tree standing behind the roof and something at every door.
 - **Four colours of tree in one wood**: one main, one deeper, two greens.
@@ -91,7 +132,6 @@ Planting it properly wasn't enough. Reuben: "theres still plenty more things fun
 - **Houses.** Our `th_*`, `sp_*` and `wh_*` fronts are pieced together by a script: flat, no roof shape, 4 wide and up to 9 tall. A house in these games is about as wide as it is tall, or wider, and you can see its roof. Use the real ones (`gl_*`, `sh_*`) or their new roofs (`tools/art/house_roofs.py`: `cu_`, `red_`, `blue_`).
 - **One family of buildings to a town**, and one thing they share. Here it's the copper roofs. The Center is red, the shop is blue, so you find them at once.
 - **Every door has a way to it**, and the way you walk passes the fronts. No street runs behind a row.
-- **High ground has to look high and be for something.** Three levels, real cliffs between them, steps where you need them, and the way on is at the top. A line in the grass isn't a hill.
+- **High ground has to look high and be for something.** A line in the grass isn't a hill.
 - **A stream isn't the sea.** `PF Stream` (tileset 62) is the calm water.
 - **Bunch things, then leave some calm.** A bed under a window, tools by the workshop door, nothing on the lawn between.
-- **The land changes as you climb:** pink wood at the bottom, orchards half way, firs at the top. You always know how high you are.

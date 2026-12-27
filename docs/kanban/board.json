@@ -951,12 +951,12 @@
       "discovered_by": "claude",
       "added_date": "2026-12-27",
       "title": "Hand-drawn maps: Verdigris, the Thornwar Marches, Geode Hollow",
-      "summary": "Reuben says the redrawn maps still look generated. Three are drawn by hand instead (mapgen/natural/drawn/), walked and filmed, not in the game. If he likes the look, they go in with their events moved, and the rest follow place by place.",
+      "summary": "Three maps drawn by hand from why each thing is there (design/MAP_STUDY.md, first section), walked and filmed in the engine, not in the game. Once Reuben likes them they go in with their people and doors moved, and the rest follow one at a time from Chapter 1.",
       "details": [
-        "Reuben says the redrawn maps still look generated. Three are drawn by hand instead (mapgen/natural/drawn/), walked and filmed, not in the game. If he likes the look, they go in with their events moved, and the rest follow place by place."
+        "Three maps drawn by hand from why each thing is there (design/MAP_STUDY.md, first section), walked and filmed in the engine, not in the game. Once Reuben likes them they go in with their people and doors moved, and the rest follow one at a time from Chapter 1."
       ],
       "refs": [
-        "gemini_recommends/REVIEW.md 78"
+        "gemini_recommends/REVIEW.md 79"
       ],
       "blocker": "Reuben's eye on the three pictures"
     }

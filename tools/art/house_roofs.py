@@ -25,6 +25,9 @@ BOARD = [(135, 91, 60), (109, 74, 48), (103, 69, 46), (78, 54, 36), (77, 53, 35)
 ROOF = {'cu': [(112, 178, 156), (76, 142, 126), (66, 128, 114), (44, 94, 88), (42, 90, 84), (26, 58, 58), (22, 48, 50)],
         'red': [(206, 84, 70), (172, 56, 54), (158, 50, 52), (116, 36, 44), (112, 34, 42), (72, 24, 34), (62, 22, 32)],
         'blue': [(96, 140, 198), (66, 104, 166), (58, 94, 154), (42, 68, 118), (40, 64, 112), (26, 40, 76), (22, 34, 66)]}
+# how old a copper roof is: bright when it goes up, brown after a few winters, green (cu) when nobody remembers it going up.  Small houses only
+AGE = {'new': [(240, 158, 104), (214, 122, 78), (200, 108, 70), (152, 74, 52), (146, 70, 50), (98, 44, 38), (84, 38, 34)],
+       'turn': [(158, 150, 112), (126, 116, 88), (114, 106, 82), (84, 76, 62), (80, 72, 58), (50, 46, 42), (42, 40, 38)]}
 
 
 def main():
@@ -65,7 +68,7 @@ def main():
 
     def roof(a, ramp, only):
         m = boards(a) & only
-        for s, d in zip(BOARD, ROOF[ramp]): a[(a[..., :3] == s).all(2) & m] = (*d, 255)
+        for s, d in zip(BOARD, {**ROOF, **AGE}[ramp]): a[(a[..., :3] == s).all(2) & m] = (*d, 255)
         return a
     done = {}; nxt = [FIRST]; put = []
 
@@ -80,14 +83,16 @@ def main():
                 L[1][r][c] = done[k]
         stamps[name] = dict(w=w, h=h, layers=L, door=door, src=['rejuvenation', 82, 'new roof'])
     stamps = {}
-    for ramp in ROOF:
+    for ramp in (*ROOF, *AGE):
         for n, src, box, door in (('flat', 'gl_flat1', (0, 6, 0, 6), (3, 4)), ('shed', 'gl_shed', (0, 6, 0, 4), (1, 4)), ('mart', 'gl_mart', (0, 6, 0, 6), (2, 4)), ('cot', 'gl_cot', (1, 9, 0, 7), (3, 6)), ('ell', 'gl_ell', (0, 10, 0, 10), (2, 6))):
+            if ramp in AGE and n not in ('flat', 'shed', 'cot'): continue
             r0, r1, c0, c1 = box; a, f = picture(src, r0, min(r1, K.STAMPS[src]['h']), c0, c1); yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
             if n == 'mart': a[:96] = picture('gl_flat1', 0, 3, 0, 6)[0]                             # a crow's feet were left on this one
             if n == 'cot': only = ((yy < 150) | (yy < 192) & ((xx < 24) | (xx > 200))) & (np.hypot(xx - 107, yy - 149) > 24)
             elif n == 'ell': only = (xx > 24) & (xx < 254) & ((yy < 146) | (xx > 144) & (yy < 172)) & (np.hypot(xx - 80, yy - 134) > 24)
             else: only = yy < 96
             keep('%s_%s' % (ramp, n), roof(a, ramp, only), f, door)
+        if ramp in AGE: continue
         # the tall house with a room on its roof, as a Center; and the hall with its wing, as a workshop with nothing hung over the door
         for n, src, box, door in (('pc', 'gl_pc', (0, 11, 3, 9), (3, 10)), ('hall', 'gl_hall', (0, 13, 0, 11), (5, 11))):
             r0, r1, c0, c1 = box; a, f = picture(src, r0, r1, c0, c1); a, f = mend(a, f, 96, 0); yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
@@ -97,6 +102,15 @@ def main():
                 for x in range(80, 144): a[272:308, x] = a[272:308, 146 + x % 16]
             else: only |= (xx >= 256) & (yy >= 192) & ((yy < 272) | (xx >= 320) & (yy < 286)); wipe(a, 136, 284, 218, 336, -90)
             keep('%s_%s' % (ramp, n), roof(a, ramp, only), f, door)
+    # a low Center: the red cottage with a ball where its round window was, so all of it is on the screen from its own door
+    a, f = picture('gl_cot', 1, 9, 0, 7); yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]; a = roof(a, 'red', ((yy < 150) | (yy < 192) & ((xx < 24) | (xx > 200))) & (np.hypot(xx - 107, yy - 149) > 24))
+    for y in range(20):
+        for x in range(20):
+            r = np.hypot(x - 9.5, y - 9.5); m = np.hypot(x - 9.5, y - 9.5)
+            if r > 10.2: continue
+            c = (54, 34, 26) if r > 8.7 else (40, 30, 34) if 2.6 < m <= 3.9 or abs(y - 9.5) < 1.1 and m > 2.6 else (250, 250, 246) if m <= 2.6 else (((236, 96, 84) if x + y < 13 else (206, 62, 58) if x < 14 else (164, 40, 48)) if y < 9.5 else ((246, 244, 238) if x < 13 else (206, 204, 210)))
+            a[130 + 2 * y:132 + 2 * y, 90 + 2 * x:92 + 2 * x] = (*c, 255)
+    keep('red_care', a, f, (3, 6))
     for n, a, ps, pr, tg in put:
         assert n <= LAST; y, x = cell(n); sheet[y:y + 32, x:x + 32] = a
         for t in sets: t['passages'][n], t['priorities'][n], t['terrain_tags'][n] = ps, pr, tg

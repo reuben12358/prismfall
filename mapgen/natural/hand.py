@@ -19,10 +19,11 @@ RAIL = dict(nw=3499, n=3489, ne=3485, w=3480, e=3487, sw=3488, s=3489, se=3495) 
 
 class Hand:
     def __init__(self, W, H, tid=53, kit='sh3', seed=1, cave=None, water=None):
-        self.cave = cave; water = water or (('auto', 'Stream', 'pf') if tid == 62 else ('auto', 'Sea(Grass)', 'rejuvenation'))
+        self.cave = cave; water = water or (('auto', 'Stream', 'pf') if tid in (62, 63) else ('auto', 'Sea(Grass)', 'rejuvenation'))
         self.W, self.H, self.tid, self.kit = W, H, tid, kit
         self.ht = np.zeros((H, W), int); self.lo = np.zeros((H, W), int); self.wet = np.zeros((H, W), bool); self.st = np.zeros((H, W), bool); self.cuts = []; self.stair = []; self.falls = []; self.decks = []
         self.roads = []; self.shades = []; self.tall = np.zeros((H, W), bool); self.items = []; self.singles = []; self.rng = np.random.RandomState(seed); self.people = []; self.lattice = set(); self.tilled = np.zeros((H, W), bool); self.taken = np.zeros((H, W), bool)
+        self.green = np.zeros((H, W), bool)                                   # water off the copper (tileset 63 has both): it meets the clean water with no bank between
         self.water = RC.vauto(water[2], water[1], 0); self.ground = K.SH_GRASS; self.R = 1 if kit == 'step' else len(K.KITS[kit]['rows'])
 
     WEEDS = {K.P1(n) for n in ('gr_tuft0', 'gr_tuft1', 'gr_tuft2', 'gr_clover0', 'gr_clover1', 'nt_fern1', 'nt_bush1')}
@@ -88,6 +89,9 @@ class Hand:
                 if k in sides and (x, y) not in gaps: self.tile(RAIL[k], (x, y))
     def fence(self, x0, x1, y):
         for x in range(x0, x1 + 1): self.tile(FENCE['l' if x == x0 else 'r' if x == x1 else 'm'], (x, y))
+    def ledge(self, x0, x1, y):
+        """a drop you can jump down and not climb"""
+        for x in range(x0, x1 + 1): self.tile('lg_' + ('w' if x == x0 else 'e' if x == x1 else 'm'), (x, y))
     def who(self, sheet, x, y, d=2): self.people.append((sheet, x, y, d))
 
     # ---- ink
@@ -123,13 +127,14 @@ class Hand:
         for pm in self.shades:
             pm = self.two(pm & ~wet); s2 = shapes(pm)
             for y, x in np.argwhere(pm): L[0, y, x] = K.GRASS_PATCH[y % 2][x % 2][s2[y, x]]
-        for y, x in np.argwhere(wet): L[1 if not cl[y, x] else 0, y, x] = self.water + sh[y, x]
-        W1, W2 = (RC.vauto('pf', 'Stream Fall', 0), RC.vauto('pf', 'Stream Foot', 0)) if self.tid == 62 else (RC.vauto('rejuvenation', 'Waterfall', 0), RC.vauto('rejuvenation', 'Waterfall bottom', 0))
+        two = lambda y, x: RC.vauto('pf', 'Copper', 0) if self.green[y, x] else self.water
+        for y, x in np.argwhere(wet): L[1 if not cl[y, x] else 0, y, x] = two(y, x) + sh[y, x]
+        W1, W2 = (RC.vauto('pf', 'Copper Fall', 0), RC.vauto('pf', 'Copper Foot', 0)) if self.green.any() else (RC.vauto('pf', 'Stream Fall', 0), RC.vauto('pf', 'Stream Foot', 0)) if self.tid in (62, 63) else (RC.vauto('rejuvenation', 'Waterfall', 0), RC.vauto('rejuvenation', 'Waterfall bottom', 0))
         for x, y, w, n in self.falls:
             one = np.zeros((H, W), bool); one[y:y + n - 1, x:x + w] = True; s2 = shapes(one, edge=False)
             for Y, X in np.argwhere(one): L[0, Y, X] = W1 + s2[Y, X]; L[1, Y, X] = 0; L[2, Y, X] = 0
             for X in range(x, x + w):
-                Y = y + n - 1; L[0, Y, X] = self.water + 0; L[1, Y, X] = W2 + self.foot(X, x, w)
+                Y = y + n - 1; L[0, Y, X] = two(Y, X); L[1, Y, X] = W2 + self.foot(X, x, w)
         done = np.zeros((H, W), bool)
         for spec, rm in self.roads:
             rm = rm & ~wet & ~cl; s2 = shapes(rm); themes_ = spec
@@ -147,7 +152,7 @@ class Hand:
         for x0, y0, x1, y1, way in self.decks:
             for x in range(x0, x1 + 1):
                 for y in range(y0, y1 + 1):
-                    if wet[y, x]: L[0, y, x] = self.water
+                    if wet[y, x]: L[0, y, x] = two(y, x)
                     L[1, y, x] = K.P1({'v': 'bw_v', 'h': 'bw_h', 'jetty': 'bw_h', 'stone': 'sb_m'}[way])
                     if way == 'h' and y in (y0, y1): L[2, y, x] = RAIL['n'] if y == y0 else RAIL['s']
                     if way == 'stone' and y in (y0, y1): L[2, y, x] = K.P1('qy_rail_' + ('w' if x == x0 else 'e' if x == x1 else 'm'))
