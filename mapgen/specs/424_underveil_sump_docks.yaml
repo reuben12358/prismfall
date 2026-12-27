@@ -5,7 +5,7 @@ parent: 420
 bgm: Islands
 field: WATER_SURFACE
 map_audio: {bgm: Town - Nadir, bgs: Drip - Nadir, bgs_volume: 40, rain: false}
-tone: [-26, -20, 14, 14]
+tone: [-2, 4, 30, 14]
 metadata:
   Outdoor: true
   ShowArea: true

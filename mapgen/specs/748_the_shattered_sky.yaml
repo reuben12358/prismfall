@@ -4,7 +4,7 @@ name: The Shattered Sky
 parent: 340
 bgm: Radio - Lullaby
 field: BLEED
-tone: [-10, -14, 24, 16]
+tone: [14, 10, 30, 16]
 fog: {name: prismfall_seamist, opacity: 32, blend: 0, zoom: 200, sx: 2, sy: -1}
 metadata:
   ShowArea: true

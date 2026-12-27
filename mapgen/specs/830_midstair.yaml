@@ -3,11 +3,7 @@ name: Midstair
 parent: 820
 bgm: Lerucean Town
 field: SCRAPYARD
-tone:
-- -14
-- -10
-- 4
-- 12
+tone: [10, 14, 20, 12]
 fog:
   name: prismfall_seamist
   opacity: 38

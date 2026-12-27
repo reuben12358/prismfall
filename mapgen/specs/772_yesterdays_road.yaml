@@ -7,11 +7,7 @@ map_audio:
   bgs: Wind - Isenmar
   bgs_volume: 45
 field: INVERSE
-tone:
-- -18
-- -14
-- 16
-- 22
+tone: [6, 10, 30, 22]
 fog:
   name: prismfall_glass
   opacity: 26

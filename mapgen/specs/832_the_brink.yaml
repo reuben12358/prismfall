@@ -4,11 +4,7 @@ name: The Brink
 parent: 400
 bgm: Route 3
 field: STORMFRONT
-tone:
-- -10
-- -8
-- 8
-- 12
+tone: [14, 16, 24, 12]
 fog:
   name: prismfall_seamist
   opacity: 36

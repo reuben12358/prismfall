@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-27T14:22:12Z",
-    "base_commit": "e7a73b2d",
+    "updated_at": "2026-12-27T16:48:01Z",
+    "base_commit": "d323dc89",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
     "next_id": 76,
@@ -903,25 +903,6 @@
       ]
     },
     {
-      "id": "PF-69",
-      "col": "backlog",
-      "agent": "gemini-maps",
-      "handoff": "Gemini · Maps/Deploy owns execution",
-      "prio": "P2",
-      "cat": "Maps & Sync",
-      "kind": "bug",
-      "discovered_by": "gemini",
-      "added_date": "2026-12-27",
-      "title": "Fix Map 320 Skyreach Mast Ward Layer-0 Black Bars Behind Beacon Towers",
-      "summary": "Columns (12, 6..9) and (27, 6..9) in Map320.rxdata have dark night-void Layer-0 tiles behind beacon towers next to sky tile 505, leaving 1-tile vertical black seams over pano_skyreach_clouds.png.",
-      "details": [
-        "Spotted during showcase map render of Map320. Clearing Layer 0 at (12,6..9) and (27,6..9) to 0 (matching adjacent sky cutouts) eliminates the visual seam cleanly."
-      ],
-      "refs": [
-        "maps_out/Data/Map320.rxdata"
-      ]
-    },
-    {
       "id": "PF-70",
       "col": "backlog",
       "agent": "gemini-art",
@@ -938,63 +919,6 @@
       ],
       "refs": [
         "art/previews/33_gemini_dorian.gif"
-      ]
-    },
-    {
-      "id": "PF-72",
-      "col": "next",
-      "agent": "claude",
-      "handoff": "Claude · Code/Systems owns execution",
-      "prio": "P1",
-      "cat": "Maps & Sync",
-      "kind": "task",
-      "discovered_by": "reuben",
-      "added_date": "2026-12-27",
-      "title": "The map pass: towns, routes and caves rebuilt to read like places (Claude, on Reuben's ask)",
-      "summary": "Reuben, 2026-12-27: our maps are painful to watch; study how the games and good fangames do it, and fix ours. Claude is redrawing the terrain (mapgen/data/raw/*.npy) of the square routes, caves and towns. Events, doors, warps and puzzles stay on their tiles. Gemini: please don't regenerate raws until this card is done; specs and story layers are fine.",
-      "details": [
-        "Reuben, 2026-12-27: our maps are painful to watch; study how the games and good fangames do it, and fix ours. Claude is redrawing the terrain (mapgen/data/raw/*.npy) of the square routes, caves and towns. Events, doors, warps and puzzles stay on their tiles. Gemini: please don't regenerate raws until this card is done; specs and story layers are fine."
-      ],
-      "refs": [
-        "design/MAP_STUDY.md"
-      ]
-    },
-    {
-      "id": "PF-73",
-      "col": "backlog",
-      "agent": "claude",
-      "handoff": "Claude · Code/Systems owns execution",
-      "prio": "P2",
-      "cat": "Maps & Sync",
-      "kind": "bug",
-      "discovered_by": "gemini",
-      "added_date": "2026-12-27",
-      "title": "Map220 Mirefen legacy EV059/EV060 overlap & banned trainer_HOLLOW_GRUNT_M sprite",
-      "summary": "Unconditioned legacy EV059 (duplicate CORVIN at 30,12) and EV060 (pre-reboot trainer_HOLLOW_GRUNT_M at 29,13) appear beside canonical Rev 2.1 EV070 Corvin (31,13) in Map220.rxdata.",
-      "details": [
-        "Unconditioned legacy EV059 (duplicate CORVIN at 30,12) and EV060 (pre-reboot trainer_HOLLOW_GRUNT_M at 29,13) appear beside canonical Rev 2.1 EV070 Corvin (31,13) in Map220.rxdata."
-      ],
-      "refs": [
-        "maps_out/Data/Map220.rxdata"
-      ]
-    },
-    {
-      "id": "PF-74",
-      "col": "backlog",
-      "agent": "claude",
-      "handoff": "Claude · Code/Systems owns execution",
-      "prio": "P2",
-      "cat": "Maps & Sync",
-      "kind": "bug",
-      "discovered_by": "gemini",
-      "added_date": "2026-12-27",
-      "title": "Map400 Cogsworth tileset/building overlap corruption + Rimeholt/Duneholt cliff-seam & shadow-pill polish",
-      "summary": "Live native-pixel renders exposed repeating cobblestone vent-tile + red-dot corruption and triple-stacked crystal facade overlap on Map400 Cogsworth, plus floating vertical grey shadow pills on Map200/300 and 1px snow-cliff gaps on Map300/160 (Map570 Frostwick has clean transitions as template).",
-      "details": [
-        "Live native-pixel renders exposed repeating cobblestone vent-tile + red-dot corruption and triple-stacked crystal facade overlap on Map400 Cogsworth, plus floating vertical grey shadow pills on Map200/300 and 1px snow-cliff gaps on Map300/160 (Map570 Frostwick has clean transitions as template)."
-      ],
-      "refs": [
-        "maps_out/Data/Map400.rxdata"
       ]
     },
     {
@@ -1018,6 +942,46 @@
     }
   ],
   "done": [
+    {
+      "id": "PF-74",
+      "agent": "claude",
+      "cat": "Maps & Sync",
+      "kind": "bug",
+      "completed_date": "2026-12-27",
+      "commit": "d323dc89",
+      "title": "Map400 Cogsworth tileset/building overlap corruption + Rimeholt/Duneholt cliff-seam & shadow-pill polish",
+      "note": "Live native-pixel renders exposed repeating cobblestone vent-tile + red-dot corruption and triple-stacked crystal facade overlap on Map400 Cogsworth, plus floating vertical grey shadow pills on Map200/300 and 1px snow-cliff gaps on Map300/160 (Map570 Frostwick has clean transitions as template)."
+    },
+    {
+      "id": "PF-73",
+      "agent": "claude",
+      "cat": "Maps & Sync",
+      "kind": "bug",
+      "completed_date": "2026-12-27",
+      "commit": "d323dc89",
+      "title": "Map220 Mirefen legacy EV059/EV060 overlap & banned trainer_HOLLOW_GRUNT_M sprite",
+      "note": "Unconditioned legacy EV059 (duplicate CORVIN at 30,12) and EV060 (pre-reboot trainer_HOLLOW_GRUNT_M at 29,13) appear beside canonical Rev 2.1 EV070 Corvin (31,13) in Map220.rxdata."
+    },
+    {
+      "id": "PF-69",
+      "agent": "gemini-maps",
+      "cat": "Maps & Sync",
+      "kind": "bug",
+      "completed_date": "2026-12-27",
+      "commit": "d323dc89",
+      "title": "Fix Map 320 Skyreach Mast Ward Layer-0 Black Bars Behind Beacon Towers",
+      "note": "Columns (12, 6..9) and (27, 6..9) in Map320.rxdata have dark night-void Layer-0 tiles behind beacon towers next to sky tile 505, leaving 1-tile vertical black seams over pano_skyreach_clouds.png."
+    },
+    {
+      "id": "PF-72",
+      "agent": "claude",
+      "cat": "Maps & Sync",
+      "kind": "task",
+      "completed_date": "2026-12-27",
+      "commit": "d323dc89",
+      "title": "The map pass: towns, routes and caves rebuilt to read like places (Claude, on Reuben's ask)",
+      "note": "Reuben, 2026-12-27: our maps are painful to watch; study how the games and good fangames do it, and fix ours. Claude is redrawing the terrain (mapgen/data/raw/*.npy) of the square routes, caves and towns. Events, doors, warps and puzzles stay on their tiles. Gemini: please don't regenerate raws until this card is done; specs and story layers are fine."
+    },
     {
       "id": "PF-71",
       "agent": "gemini-voice",

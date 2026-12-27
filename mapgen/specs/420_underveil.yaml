@@ -7,11 +7,7 @@ map_audio:
   bgs: Drip - Nadir
   bgs_volume: 35
   rain: false
-tone:
-- -28
-- -24
-- 10
-- 14
+tone: [-4, 0, 26, 14]
 metadata:
   Outdoor: true
   ShowArea: true

@@ -4,7 +4,7 @@ name: The Dreaming Quarter
 parent: 360
 bgm: Radio - Lullaby
 field: BLEED
-tone: [-14, -12, 20, 14]
+tone: [10, 12, 30, 14]
 fog: {name: prismfall_glass, opacity: 38, blend: 1, zoom: 200, sx: 1, sy: 0}
 metadata:
   ShowArea: true

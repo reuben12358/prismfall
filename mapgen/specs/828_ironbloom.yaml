@@ -4,11 +4,7 @@ name: Ironbloom
 parent: 832
 bgm: Radio - Lullaby
 field: BLEED
-tone:
-- 12
-- -16
-- 18
-- 22
+tone: [30, 8, 30, 22]
 fog:
   name: prismfall_spores
   opacity: 48

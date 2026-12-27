@@ -4,11 +4,7 @@ name: The Hanging Stair
 parent: 832
 bgm: Route 3
 field: SCRAPYARD
-tone:
-- -16
-- -12
-- 4
-- 14
+tone: [8, 12, 20, 14]
 fog:
   name: prismfall_seamist
   opacity: 44

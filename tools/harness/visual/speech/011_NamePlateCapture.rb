@@ -33,6 +33,10 @@ if ENV["DEMO_PLAN"].to_s == "plate"
       PrismfallMaps.define_singleton_method(:apply_start_position) { false } if defined?(PrismfallMaps)
       Game.start_new
       $scene.createSpritesets
+      if ENV["PL_OFF"]                                                   # how the box looked before
+        Prismfall::NamePlate.send(:remove_const, :ON)
+        Prismfall::NamePlate.const_set(:ON, false)
+      end
       $player.name = "Wren"
       $PokemonSystem.textspeed = 3 rescue nil
       pl_say("01_face", "\\pf[JUNO,happy]Juno: The lift's stuck again, and Gran's on it. So that's two of us who aren't getting any breakfast.")

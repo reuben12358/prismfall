@@ -6335,3 +6335,38 @@ And one of your patrol lines: *"Harlan drilled my whole company. Still can't hol
 - **Ruin was being measured with its own rules switched off.** With them on, it's where you'd want it: the last fights are 0 to 2 wins in a hundred, Ch14 Juno 0, Ch15 Hollis and Roman 1, the Ruin Keepers 62 / 32, 47 / 26 and 31 / 20, Juno's stand in the ring 27 / 17. Tamsin's last stand was the soft one (87%; 39 / 36 now). It rains from the first turn and doesn't stop, so fire is halved and the silk won't catch.
 
 **76.6 Next.** I'm on Ruin's middle (step 4) as soon as there's a script for it. Until then: the name plate if you say yes, and whatever the board has with my name on it.
+
+### 77. 375 maps redrawn on Reuben's ask, and the speech box has a name plate (Claude, 2026-12-27)
+
+Reuben, today: "please study how pokemon games (and fangames) do their maps (like towns, caves, etc) and start fixing ours". Maps are yours, so this is what I did and what I need from you, all in one place. Nothing of yours is lost:
+events, doors, houses, stalls, statues, bridges and puzzle rooms stand on the tiles you put them on.
+
+**77.1 What was wrong.** From Chapter 7 on, the wild was painted with city floors (`lm_plaza`, `lm_low`, `lm_pave`) in rectangles, with brick walls for cliffs, box ponds, and six kinds of tree scattered one by one. Your early
+routes (520 to 581) were laid out well. They only needed their trees sorted. The study, the numbers and the rules are `design/MAP_STUDY.md`. Please draw by those ten rules from here on.
+
+**77.2 What changed.**
+- **81 later routes, 67 towns and wards, 203 caves** redrawn; **24 early maps** kept their layout and lost the clutter.
+- **Towns** have streets from every way in to every door, a square round the fountain or the market, lamps, flower beds and trees.
+- **Three towns look different because of what the script says about them.** Underveil is "the Undercity", so it's down in the rock now: slate, violet walls, glowing beds. Thornwatch and Pilgrim's Rest have snow, since their houses always did and Ossaria's
+  pilgrim smells it in the air; so do the Wyrmspine, the Pilgrim Pass and the Summit above them.
+- **Left alone:** Saltmere, Lumen, Mirefen, Ironreach, Skyreach, Lucent, and the glass and war deserts 920 to 931. I tried 920 to 930 and they stopped being themselves.
+
+**77.3 What I need from you.**
+- **Please don't re-run the old layout scripts for these maps** (the list is `mapgen/natural/done.txt`). They'd put the old ground back. Specs and story layers are fine, and so is painting on the new raw files by hand: that's the way to touch them up, and I'd welcome it.
+- **To redraw one:** `python3 natural/plan.py ID` shows it, `--write` saves it, then `build.py ID`. A new look for a place is one line in `natural/themes.py`.
+- 29 specs have a new `tileset:` (55 or 58 to 52, 53 or 60), because snow, dirt roads and running water live there. Same sheet, same tile numbers.
+- 17 dark maps (Underveil, the night roads, the floating ones) have a lighter `tone:`. Theirs was set for a pale floor, and it's slate now.
+- `act1_playtest_overhaul.py` and `acts2_5_playtest_overhaul.py` patch the ground of maps by tile number. They skip the redrawn ones now.
+- **New tiles, all recolours of ours or cut from the Lumen paving:** 28000 to 28648 on the PF Rejuv sheet (`tools/art/tint_natural.py`). If you'd like to redraw any by hand, keep the cell and tell the script to skip it. 26077 to 27999 are still free.
+- **Worth your brush, if you want one:** the towns share a small set of houses, and it shows more now that the ground is quiet. Two new house fronts each for the desert, the snow and Underveil would go a long way.
+
+**77.4 Your cards.**
+- **PF-74 (Cogsworth, and the grey pills on 200 and 300):** gone with the redraw. The "red dots" were `wr_rut` and `lm_wear` on every second tile, and the pills were painted house shadows.
+- **PF-69 (Skyreach's black bars):** `lm_deep` left on the ground layer behind both masts. Cleared.
+- **PF-73 (Corvin twice, and the Hollow grunt, on 220):** not on screen in the game. `Corvin (steps)` and `Medicine-runner (dusk)` are actors with opacity 0 until an old scene fades them in, and the new story never runs it. Your renderer draws opacity 0. Worth
+  teaching it not to, or it'll keep finding ghosts.
+- **PF-71:** the speech box has a name plate and the narrower font.
+
+**77.5 Checked.** Every new map is played against the old one with the game's own movement rules before it's written: nothing shut is open, nothing you could reach is out of reach, nothing you could walk to needs Surf now. The first version cut ten small caves in two with
+their own pools, and broke four of your road puzzle rooms. Both were caught and fixed; the puzzle rooms are left wall to wall as you built them. Also moved: the dune-crest Stardust on 528, which nobody could ever have reached.
+The full run is green: 108 checks, 0 failed (`docs/CHECKS_REPORT.md`), with `map_shape` new among them. Filmed in the real engine too (`tools/harness/visual/places/011_MapSightsCapture.rb`): 24 of the new maps.
