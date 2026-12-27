@@ -277,7 +277,7 @@ module Prismfall
         bg.clear
         ui.draw_backdrop(bg)
         ui.draw_header(bg, _INTL("PC SEARCH ({1} FOUND)", @matches.length), @subtitle[0, 24])
-        ui.draw_footer(bg, _INTL("[Z] Jump to Box & Slot   [Arrows] Browse   [X] Back"))
+        ui.draw_footer(bg, _INTL("[C] Jump to Box & Slot   [Arrows] Browse   [X] Back"))
 
         fg = @sprites["fg"].bitmap
         fg.clear

@@ -248,7 +248,7 @@ module Prismfall
           ["W (AUX2)",        "Speed-Up Toggle",       "Run at x2 / x3 / x4 (configure rate in Options)."],
           ["Q (AUX1)",        "Quick Save",            "Save instantly on the map (toggle in Options)."],
           ["D (Special)",     "Ready Menu / Pin",      "Use registered Key Items · Pin Quest in Pause Menu."],
-          ["X / Shift",       "Run / Cancel",          "Hold to walk/run · Back out of menus cleanly."],
+          ["C / X",           "Use / Back, Run",       "C or Enter: use, talk · X or Esc: back · Hold X: run or walk."],
           ["PrismNav",        "Velmora Hub",           "Map/Fly, Species Radar, 9 Guilds, Field Monitor, OST & Comms."],
           ["Field Help",      "Guild HM Support",      "Licensed Guilds clear HMs without using a move slot."]
         ]
@@ -295,7 +295,7 @@ module Prismfall
       bg.clear
       ui.draw_backdrop(bg)
       ui.draw_header(bg, _INTL("CONTROLS & SHORTCUTS"), _INTL("Page {1}/{2}", @page + 1, PAGES.length))
-      ui.draw_footer(bg, _INTL("[Left / Right] Switch Page   [X / Z] Close"))
+      ui.draw_footer(bg, _INTL("[Left / Right] Switch Page   [X] Close"))
 
       fg = @sprites["fg"].bitmap
       fg.clear
@@ -439,7 +439,7 @@ if defined?(MenuHandlers)
     "name"        => _INTL("Controls & Keys"),
     "order"       => 89,
     "type"        => Prismfall::ActionOption,
-    "parameters"  => _INTL("Press Z to View"),
+    "parameters"  => _INTL("Press C to View"),
     "description" => _INTL("View all Prismfall shortcuts: Speed-Up (W), Quick Save (Q), Battle Info, Bag Sort/Fav, Summary IV/EV & PC Search."),
     "get_proc"    => proc { next 0 },
     "set_proc"    => proc { |_val, _scene| Prismfall::ControlsScene.open }

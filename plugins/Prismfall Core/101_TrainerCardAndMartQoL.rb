@@ -5,9 +5,9 @@
 # Poké Mart shopping screens using Prismfall's Midnight-Slate & Warm Gold UI:
 #   1. Trainer Card Back Page — Velmora Accord Dossier (PokemonTrainerCard_Scene):
 #        * Front page preserves 100% of 007_TrainerCard.rb's 18-badge layout
-#          and EBDX front-sprite crop, adding a crisp "[Z / Q] Velmora Dossier"
+#          and EBDX front-sprite crop, adding a crisp "[C / Q] Velmora Dossier"
 #          prompt pill at top-right.
-#        * Pressing [Z], [Q], [Left], or [Right] flips to the Midnight-Glass
+#        * Pressing [C], [Q], [Left], or [Right] flips to the Midnight-Glass
 #          Velmora Accord Dossier:
 #            - Full 3x6 grid of all 18 Wardens, Cities, Type Medallions & status
 #              (highlighting earned seals & the next unchallenged Warden)
@@ -156,7 +156,7 @@ if defined?(PokemonTrainerCard_Scene)
       return if !@sprites || !@sprites["overlay"] || @sprites["overlay"].disposed?
       return if !defined?(Prismfall::InternalUI)
       ui = Prismfall::InternalUI
-      ui.draw_pill(@sprites["overlay"].bitmap, 318, 6, 186, 22, _INTL("[Z / Q] Velmora Dossier ▶"),
+      ui.draw_pill(@sprites["overlay"].bitmap, 318, 6, 186, 22, _INTL("[C / Q] Velmora Dossier ▶"),
                    ui::HEADER_BG, ui::GOLD_DIM, ui::GOLD, 13)
     end
 
@@ -170,7 +170,7 @@ if defined?(PokemonTrainerCard_Scene)
       tel = Prismfall::TrainerDossier.telemetry
       pname = ($player && $player.name) ? $player.name.to_s : "Trainer"
       ui.draw_header(bmp, _INTL("VELMORA ACCORD DOSSIER"), _INTL("{1} · {2}/18 SEALS", pname, tel[:badges]))
-      ui.draw_footer(bmp, _INTL("[Z / Q / Arrows] Front Card   [X] Close"))
+      ui.draw_footer(bmp, _INTL("[C / Q / Arrows] Front Card   [X] Close"))
 
       # 3x6 Grid of all 18 Warden Seals (y = 40..292)
       entries = Prismfall::TrainerDossier.badge_entries

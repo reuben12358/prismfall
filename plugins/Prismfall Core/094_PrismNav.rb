@@ -603,7 +603,7 @@ module Prismfall
         tr = Prismfall::Tracker
         right_hdr = tr.tracking? ? _INTL("CHAIN x{1}", tr.chain) : _INTL("{1}", map_name)
         ui.draw_header(bg, _INTL("SPECIES RADAR"), right_hdr)
-        ui.draw_footer(bg, _INTL("[Z] Track / Stop   [Q] Stop Active Hunt   [X] Back"))
+        ui.draw_footer(bg, _INTL("[C] Track / Stop   [Q] Stop Active Hunt   [X] Back"))
 
         fg = @sprites["fg"].bitmap
         fg.clear
@@ -964,7 +964,7 @@ module Prismfall
         ui.draw_backdrop(bg)
         ui.draw_header(bg, _INTL("VELMORA WORLD MONITOR"), _INTL("{1} · {2}", ui.clock_string, ui.time_phase_label))
         can_notes = defined?(FieldEffects::FieldNotes) && FieldEffects::FieldNotes.seen_count > 0
-        ui.draw_footer(bg, can_notes ? _INTL("[Z] Open Field Notes   [X] Back") : _INTL("[X] Back"))
+        ui.draw_footer(bg, can_notes ? _INTL("[C] Open Field Notes   [X] Back") : _INTL("[X] Back"))
 
         fg = @sprites["fg"].bitmap
         fg.clear
@@ -991,7 +991,7 @@ module Prismfall
           pbDrawTextPositions(fg, [[ln, 22, 102 + (idx * 16), :left, ui::TEXT_MUTED, ui::SHADOW]])
         end
         if can_notes
-          pbDrawTextPositions(fg, [[_INTL("Press [Z] to browse Field Notes"), 22, 168, :left, ui::CYAN, ui::SHADOW]])
+          pbDrawTextPositions(fg, [[_INTL("Press [C] to browse Field Notes"), 22, 168, :left, ui::CYAN, ui::SHADOW]])
         end
 
         # Card 2: Environment, Tide & Repel (top-right)
@@ -1118,7 +1118,7 @@ module Prismfall
         ui.draw_backdrop(bg)
         now_bgm = ($game_system && $game_system.playing_bgm) ? $game_system.playing_bgm.name.to_s : "None"
         ui.draw_header(bg, _INTL("VELMORA JUKEBOX"), _INTL("Now: {1}", now_bgm[0, 22]))
-        ui.draw_footer(bg, _INTL("[Z] Play & Lock Track   [Q] Restore Map BGM   [X] Back"))
+        ui.draw_footer(bg, _INTL("[C] Play & Lock Track   [Q] Restore Map BGM   [X] Back"))
 
         fg = @sprites["fg"].bitmap
         fg.clear
@@ -1241,7 +1241,7 @@ module Prismfall
         bg.clear
         ui.draw_backdrop(bg)
         ui.draw_header(bg, _INTL("VELMORA COMMS"), _INTL("{1} Contacts", @contacts.length))
-        ui.draw_footer(bg, _INTL("[Z] Hail Contact   [Q] Controls & Shortcuts   [X] Back"))
+        ui.draw_footer(bg, _INTL("[C] Hail Contact   [Q] Controls & Shortcuts   [X] Back"))
 
         fg = @sprites["fg"].bitmap
         fg.clear
@@ -1283,7 +1283,7 @@ module Prismfall
             fg.font.size = 16 if fg.font.size > 16
             pbDrawTextPositions(fg, [
               [_INTL("Signal steady."), 218, 124, :left, ui::GREEN, ui::SHADOW],
-              [_INTL("Press [Z / Enter] to open a line."), 218, 148, :left, ui::TEXT_MUTED, ui::SHADOW]
+              [_INTL("Press [C / Enter] to open a line."), 218, 148, :left, ui::TEXT_MUTED, ui::SHADOW]
             ])
           end
         end
@@ -1365,7 +1365,7 @@ if defined?(PokemonPokegear_Scene)
       map_name = "Velmora" if map_name.empty?
       badges   = ($player && $player.respond_to?(:badge_count)) ? $player.badge_count.to_i : 0
       ui.draw_header(bg, _INTL("PRISMNAV"), _INTL("{1} · {2} · {3}/18", map_name[0, 18], ui.clock_string, badges))
-      ui.draw_footer(bg, _INTL("[Arrows] Select App   [Z] Open   [Q] Controls   [X] Close"))
+      ui.draw_footer(bg, _INTL("[Arrows] Select App   [C] Open   [Q] Controls   [X] Close"))
 
       fg = @sprites["fg"].bitmap
       fg.clear

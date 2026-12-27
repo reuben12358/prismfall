@@ -5,7 +5,7 @@
 # (Trials' meta.txt: Requires = Prismfall Core), so in 046 the `defined?(PrismfallQuestLogScene)` guard was always
 # false and the hook never applied. This file loads right after 009_Trials_QuestLog.rb.
 #===============================================================================
-# Also hook PrismfallQuestLogScene (009_Trials_QuestLog.rb) so pressing USE (Z/Enter)
+# Also hook PrismfallQuestLogScene (009_Trials_QuestLog.rb) so pressing USE (C/Enter)
 # on the Main tab toggles the on-screen Quest Pin directly, with a crisp footer prompt!
 if defined?(PrismfallQuestLogScene)
   class PrismfallQuestLogScene
@@ -14,7 +14,7 @@ if defined?(PrismfallQuestLogScene)
       __pf_pin_refresh_main(bmp, w)
       return if !defined?(Prismfall::QuestPinHUD)
       pinned = Prismfall::QuestPinHUD.pinned?
-      badge_txt = pinned ? _INTL("[Z] Pinned to Screen: ON") : _INTL("[Z] Pin to Screen: OFF")
+      badge_txt = pinned ? _INTL("[C] Pinned to Screen: ON") : _INTL("[C] Pin to Screen: OFF")
       col = pinned ? GOLD : GREYED
       pbSetSmallFont(bmp)
       pbDrawTextPositions(bmp, [[badge_txt, w - 28, HEAD_TOP + 5, :right, col, SHADOW]])

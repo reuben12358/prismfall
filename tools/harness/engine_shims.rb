@@ -22,6 +22,7 @@ module Harness
     def display_x; 0; end
     def display_y; 0; end
     def events; {}; end
+    def data; nil; end                     # no tiles: the lights of a scene (Core 038) have nothing to put out
     def update; end
   end
 

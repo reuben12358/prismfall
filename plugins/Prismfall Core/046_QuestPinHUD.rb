@@ -8,7 +8,7 @@
 #   * Enabled by default for new saves ($PokemonGlobal.pf_quest_pinned != false).
 #   * Toggleable from:
 #       1) Pause Menu (press Shift / Special, or via the Quests menu)
-#       2) Quest Log Main tab (press Z / Use to Pin/Unpin)
+#       2) Quest Log Main tab (press C / Use to Pin/Unpin)
 #   * Auto-hides cleanly during battles, menus, message windows, running events
 #     / cutscenes, map transfers, chapter cards, advanced animations, and while
 #     the "MAIN QUEST UPDATED" slide-in banner or location signpost is visible.
