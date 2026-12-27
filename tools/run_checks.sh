@@ -96,6 +96,7 @@ check endings_reach          60 "^endings_reach: FAIL" "$PY" -I tools/audit/endi
 check drift_hooks            60 "FAIL|not 1" "$PY" -I mapgen/layouts/story_zzz_drift.py --selftest
 check story_by_chapter       60 "^BELOW BASELINE" "$PY" -I tools/audit/story_by_chapter.py --check
 check line_length            60 "^line_length: FAIL" "$PY" -I tools/audit/line_length.py --check
+check credits_roll           30 "FAIL|OUT OF DATE" "$PY" -I tools/gen_credits_roll.py --check
 check hard_roles             60 "FAIL" "$PY" -I tools/audit/hard_roles.py --check
 # the shared board (docs/kanban, Gemini, REVIEW 63): board.json is well formed and its two generated views are current
 check kanban_board           60 "" "$PY" -I docs/kanban/kanban.py check

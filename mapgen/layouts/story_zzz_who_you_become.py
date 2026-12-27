@@ -5,7 +5,7 @@ Reuben, 2026-12-23, on the six problems the review found: "fix these first then 
 
   * About Pokemon: the moths in the shrine's cages (Ch2, :ch2_moths), Kyogre after the fight (Ch10, :ch10_kyogre), and the
     throne (Ch12, :ch12_throne), which now asks everybody: Harlan, the Mind Plate or Zygarde, and you can only reach one.
-  * Verdance (Ch9) has a third answer: "It's your town, Juno. You call it." It was the third time the story asked people or
+  * Verdance (Ch9) has a third answer: "It's your town, Juno. Send me where you need me." It was the third time the story asked people or
     the Plate; now it also asks who gets to decide.
   * Mirefen's third road costs somebody: the barges go home empty, and they were Lumen's. The vault costs a baker his oven.
   * Mila's broadcast (Ch11, :ch11_broadcast) is heard: she says it herself, and asks you first whether Reid is in it.

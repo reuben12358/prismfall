@@ -65,7 +65,7 @@ the real engine with `RB_WYB=1|2|3`.
 |---|---|
 | Kindness ended the game | When Orin tries the Crucible early (Ch16), whoever you stood with turns out: Nadir's dockers, Verdance's market, Frostwick. The game over is only for the player **nobody comes for** who has also lost seven Plates. It was 42% of all combinations and most of them were kind players; it's 2.6%, and none who chose people twice |
 | The throne asked nothing | Harlan, the Mind Plate or Zygarde. You can only reach one. All three live; what it costs them is with them until Chapter 19 |
-| People or the Plate, three times | Verdance has a third answer: "It's your town, Juno. You call it." |
+| People or the Plate, three times | Verdance has a third answer: "It's your town, Juno. Send me where you need me." |
 | Mirefen's right answer | Those barges came for Lumen's lamps. Reid says so in Chapter 8, and Rook in Chapter 15 |
 | The vault cost nothing | Perrin's oven was under that arch |
 | No decision about a Pokémon | The moths in the cages (Ch2, yours now), Kyogre after the fight (Ch10), Zygarde (Ch12) |
@@ -83,7 +83,9 @@ decision of their own.
   stories. Now it's 5%, and it still turns a third of them.
 - **Who you became picks the ending.** There's no menu at the end of Chapter 20 (Core 099): land is the Open Sky, people the Seven Hearths, sums the Quiet Vigil.
 - People 38%, sums 36%, land 26% of the 51,030 histories a save can hold (`tools/audit/endings_reach.py`).
+- **Every land answer is something you do** (PF-65, the evening of 2026-12-27). They used to be ways of saying "you choose". Now you go up with Tamsin, go where Juno
+  sends you, hold Mila's deck, put the lamps out and clear the ice. What they're worth hasn't changed.
 
 **Chapter 11 has one of its own since the evening of 2026-12-23** (`:ch11_broadcast`). Before Mila goes up to the relay she asks whether to say it was Reid who
-pulled the deep-rail codes. *Say all of it* is sums, *leave Reid out of it* is people, *it's your broadcast, Mila* is land. Mina rings in the same night, Rook brings it up in Chapter 15 and Reid in Chapter
+pulled the deep-rail codes. *Say all of it* is sums, *leave Reid out of it* is people, *your broadcast, your call; I'll hold the deck* is land. Mina rings in the same night, Rook brings it up in Chapter 15 and Reid in Chapter
 17. The three beliefs stay even: people 35%, sums 36%, land 29% of 43,740 histories.

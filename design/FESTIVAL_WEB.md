@@ -57,7 +57,7 @@ Numbers are how strongly, before word gets round.
 | | let it stay | Mila 3 | Ysolde 4, Larch 2 | Anja 3 |
 | Ch11, Mila's broadcast | say it was Reid | | Tessa 3 | Reid 4, Rook 3, Mila 2 |
 | | leave Reid out of it | Reid 2, Mila 2 | | Tessa 3, Rook 2 |
-| | it's your broadcast, Mila | Mila 4, Reid 3, Rook 3 | Tessa 2 | |
+| | your broadcast, your call | Mila 4, Reid 3, Rook 3 | Tessa 2 | |
 | Ch12, the throne | went to Harlan | Harlan 3, Mila 3 | Kaito 3 | Ilsa 4 |
 | | went for the Plate | Ilsa 3 | Harlan 3, Magnus 3 | Mila 4, Daro 3 |
 | | went to Zygarde | Harlan 3, Larch 3 | Sigrun 3 | Ilsa 3, Mila 3 |
@@ -200,6 +200,11 @@ past-against-present isn't staged there). Before the final it wins 87% on Casual
 Orin 0%, Kael on the Glass Dunes 20%). The kindest first rounds on Standard are Bastian (23%), Brann (17%), Mila and Kael (13%). Harlan is the hardest of them: 0% for that team on Standard and Hard, and for a prepared one 3% before the final and 7% in it on Standard (2026-12-27). So the draw keeps the Champion out of your quarter (`PF-51`): he trades places with the least keen of the next quarter, has to win his way through, and meets you in the semi-final, in the final, or not at all. Before that he stood in round one in 3% of a sums-keeper's stories and round two in 11%.
 Casual was 41% at first, and 0% for Harlan: those teams were as well trained as the Standard ones. They're untrained now (IV 20, no EVs), like every other Casual team of Acts IV and V, and up to
 twelve levels down (`tools/content/festival_web.py` CASUAL, `tune_casual.py FW_...`). Same six Pokémon, same moves.
+
+## Before the bell
+Core 084 `CHATTER` (Gemini's words, PF-66). Four lines at the ringside, once, before the two of you talk: Dorian and Rook against the announcer; Roman, if he took Orin's chair
+and Tessa's still about; Mila, if she and Reid are both there for you; Harlan, with the arm in a sling, if you went for the Plate at the throne; and Daro and Maren in the front
+row before the quarters, unless one of them's in your bracket.
 
 ## Who came to watch
 Core 087, `mapgen/layouts/story_zzz_festival_stands.py`. Nineteen people from the road along the arena's south side, each there or not by what you did, two of them shouting before each round. They

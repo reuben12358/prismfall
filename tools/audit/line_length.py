@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""One law for the length of a spoken line: 95 characters, which is what the Face Window shows in two lines without
-wrapping (PF-56; Gemini's ruling, REVIEW 71.5, 2026-12-27). It was 150 in one document, 105 in another and 95 in a third.
+"""One law for the length of a spoken line: 95 characters (PF-56; Gemini's ruling, REVIEW 71.5, 2026-12-27). It was 150 in one
+document, 105 in another and 95 in a third.
+
+95 was meant to be two rows. It isn't: measured in the engine (2026-12-27), the name is drawn on the first row with the words and a row
+holds about 40 characters, so two rows are about 72. The law stays at 95 until that's settled (REVIEW 76).
 
     python3 -I tools/audit/line_length.py            how many built lines are over, chapter by chapter
     python3 -I tools/audit/line_length.py --check    exit 1 if a line over 95 is not on the old list: it is new, or was edited
     python3 -I tools/audit/line_length.py --write    rewrite the old list (it may only get shorter; the voice passes shorten it)
 
 Reads every P(who, mood, text) and N(name, text) (and the two helpers like them) in mapgen/layouts/story_*.py, where the reboot's speech is written. The
-speaker's name doesn't count (it has a box of its own), nor do \\\\PN (counted as 8, a long name) and the other codes."""
+speaker's name isn't counted, nor are \\\\PN (counted as 8, a long name) and the other codes."""
 import ast
 import glob
 import os

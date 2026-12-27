@@ -93,6 +93,49 @@ begin
   ensure
     kept.each { |m, orig| Input.define_singleton_method(m) { |*a| orig.call(*a) } }
   end
+
+  puts "== the credits, before it (Core 102)"
+  CR = Prismfall::CreditsRoll
+  rows, length = CR.rows
+  check("every line under the one before it", rows.each_cons(2).all? { |a, b| b[2] - a[2] >= CR::LINE } && length > rows.last[2], length.inspect)
+  check("about a minute, if you leave it alone (#{CR.seconds.round} seconds)", CR.seconds.between?(40, 90))
+  check("nothing on it too long for the screen", rows.all? { |k, t, _y| t.length <= (k == :head ? 34 : 50) }, rows.max_by { |r| r[1].length }.inspect)
+  $player.party.replace([Pokemon.new(:GARCHOMP, 90), Pokemon.new(:MIMIKYU, 90)])
+  Object.send(:alias_method, :__was_resolve, :pbResolveBitmap)
+  Object.send(:define_method, :pbResolveBitmap) { |x| x }
+  save(:END_RB_OPEN_SKY, LAND)
+  canon = CR.walkers
+  save(:END_RB_HOLLOW_JEWEL, RUIN)
+  ruin = CR.walkers
+  check("your party walks behind you; after the Hollow Jewel nobody does", canon.last(2) == ["Followers/GARCHOMP", "Followers/MIMIKYU"] && canon.length == 3 && ruin == canon.first(1) && ruin.none? { |f| f.start_with?("Followers") }, [canon, ruin].inspect)
+  kept = %i[trigger? press?].to_h { |m| [m, Input.method(m)] }
+  clock = System.method(:uptime)
+  walked = CR.method(:walkers)
+  begin
+    t = 0.0
+    System.define_singleton_method(:uptime) { t += 0.05 }
+    CR.define_singleton_method(:walkers) { [] }                          # no graphics here to load
+    Input.define_singleton_method(:press?) { |_b| false }
+    Input.define_singleton_method(:trigger?) { |_b| false }
+    $drawn.clear
+    ok = CR.show
+    whole = t
+    check("it rolls from the first line to the last, thanks you, and closes", ok == true && rows.all? { |_k, x, _y| $drawn.include?(x) } && $drawn.include?(CR::LAST) && whole.between?(CR.seconds - 5, CR.seconds + 15), [whole, CR.seconds, (rows.map { |r| r[1] } - $drawn).first(3)].inspect)
+    t = 0.0
+    Input.define_singleton_method(:press?) { |b| b == Input::USE }
+    CR.show
+    check("  quicker with USE held", t < whole / 3, t.inspect)
+    t = 0.0
+    $drawn.clear
+    Input.define_singleton_method(:trigger?) { |b| b == Input::BACK && t > 4 }
+    CR.show
+    check("  and BACK ends it", t < 6 && !$drawn.include?(CR::LAST), t.inspect)
+  ensure
+    kept.each { |m, orig| Input.define_singleton_method(m) { |*a| orig.call(*a) } }
+    System.define_singleton_method(:uptime) { clock.call }
+    CR.define_singleton_method(:walkers) { walked.call }
+    Object.send(:alias_method, :pbResolveBitmap, :__was_resolve)
+  end
 rescue => e
   check("the test ran to the end", false, "#{e.class}: #{e.message} #{e.backtrace.first(4).join(' | ')}")
 end

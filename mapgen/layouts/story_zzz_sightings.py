@@ -15,7 +15,7 @@ inside their chapters: the vault (story_reboot_ch4.py) and the bridge (story_reb
 until somebody has said who they are.
 
     cd mapgen && python3 -I layouts/story_zzz_sightings.py && python3 -I build.py 149 160 180 220 --no-preview
-    Test: tools/harness/run_sightings.rb
+    Test: tools/harness/run_who_you_become.rb
 """
 import os
 import sys
