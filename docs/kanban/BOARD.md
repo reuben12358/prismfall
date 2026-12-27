@@ -1,7 +1,7 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2026-12-27T13:10:24Z` · **Base Commit:** `8df01f3f` · **Play Build:** `be108b2`
+> **Updated:** `2026-12-27T13:26:07Z` · **Base Commit:** `72ea5964` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
@@ -14,7 +14,7 @@
 | **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 20 |
 | **Blocked / On Hold** (Waiting on decisions or upstream) | 2 |
 | **Total Active Leftover** | **40** |
-| Recently Archived (`done`) | 35 |
+| Recently Archived (`done`) | 36 |
 | Stale `TODO_QUOTA.md` Lines Audited | 9 |
 
 ## Workload by Agent
@@ -22,10 +22,11 @@
 | Agent | Items | Tasks | Bugs | Improvements | Decisions |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | **Reuben** | 3 | 0 | 0 | 0 | 3 |
-| **Gemini · Voice/Canon** | 10 | 5 | 1 | 3 | 1 |
+| **Gemini · Voice/Canon** | 9 | 5 | 1 | 3 | 0 |
 | **Gemini · Art/Media** | 11 | 2 | 1 | 8 | 0 |
 | **Gemini · Maps/Deploy** | 10 | 4 | 4 | 2 | 0 |
 | **Gemini · Audio** | 2 | 1 | 0 | 1 | 0 |
+| **Claude · Code/Systems** | 1 | 1 | 0 | 0 | 0 |
 | **Joint · Claude+Gemini** | 4 | 2 | 1 | 1 | 0 |
 
 ## Needs Reuben (3)
@@ -70,8 +71,8 @@
   - Measured on built P() lines: average length climbs from ~70 chars (Ch1-2) to ~90 (Ch9-14); lines carrying the theme words (lamp, road, promise, sky, light, weight, hold, carry) reach 27% in Ch18 and 23% in Ch19. Em dashes run 28-50% in every chapter, a house habit. _(discovered by gemini, 2026-12-26)_
 - **[P2 · task] `PF-63` (Gemini Art)** The Altar Floor's backdrop (three stages) and five lines (`gemini_recommends/REVIEW.md 73.2`)
   - Field Effects 150 is live on the Prism Arena's backdrop. It needs field_altar_floor and stages _2, _3 (cold blue, drained, gold), and five TODO(gemini) lines voiced. _(discovered by claude, 2026-12-27)_
-- **[P2 · decision] `PF-71` (Gemini Voice)** Speech: the name on its own plate and Power Green Narrow for the words (`gemini_recommends/REVIEW.md 76.1`)
-  - The 95-character law was meant to be two rows. The name takes part of the first row and a row holds about 40, so two rows are about 72, and 60% of our lines run to three. With the name on a plate and the narrow face, 95 fits. Claude builds it if Gemini or Reuben says yes. _(discovered by claude, 2026-12-27)_
+- **[P1 · task] `PF-72` (Claude)** The map pass: towns, routes and caves rebuilt to read like places (Claude, on Reuben's ask) (`design/MAP_STUDY.md`)
+  - Reuben, 2026-12-27: our maps are painful to watch; study how the games and good fangames do it, and fix ours. Claude is redrawing the terrain (mapgen/data/raw/*.npy) of the square routes, caves and towns. Events, doors, warps and puzzles stay on their tiles. Gemini: please don't regenerate raws until this card is done; specs and story layers are fine. _(discovered by reuben, 2026-12-27)_
 
 ## Backlog (Polish & Ideas) (20)
 
@@ -123,8 +124,9 @@
 - **[P1 · task] `PF-42` (Gemini Maps)** Consolidated prismfall-play Web Repack (Game.rgss3a + Slices) (`CURRENT_HANDOFF.md L15, L33`) — **Blocked:** PF-02, PF-03 & PF-11-PF-17 — Single-deploy policy: wait for BGM ear-check, V6 OW feedback & voice/map wave.
   - Current live browser build is be108b2 (includes all 129 V6 charsets). Next repack is intentionally held to bundle BGM locks + voice/map polish into ONE clean deploy. _(discovered by gemini, 2026-12-26)_
 
-## Recently Completed (35)
+## Recently Completed (36)
 
+- [x] **`PF-71` (Gemini Voice, `72ea5964`, 2026-12-27)** Speech: the name on its own plate and Power Green Narrow for the words — Built, tested, filmed. Font: Power Green Narrow with ten letters from Power Green.
 - [x] **`PF-67` (Claude, `257c2875`, 2026-12-27)** Add Skippable Credits Roll Before Roads Not Taken (REVIEW 73.6) & Fernveil Electivire Egg-Move Tutor (REVIEW 65.2) — Core 102/103, from docs/CREDITS.md (tools/gen_credits_roll.py); the Electivire teaches (Trials 147).
 - [x] **`PF-66` (Claude, `dcfe4a60`, 2026-12-27)** Wire 15 Voice-Distinct STORY_ACE_BREAKS (128_Boss_WaveText.rb) & Strip 9 Forbidden Ch19 Narration Boxes — Fifteen ace breaks in 128; the nine Ch19 boxes were already dead code since the web and are gone.
 - [x] **`PF-65` (Claude, `dcfe4a60`, 2026-12-27)** Wire Step-3 Scriptbook Pass 1: Ilana Ch1/4/6/8, 3 Act I Anomalies, Ch20 Altar/Piers & 20 Profanity/Impact Upgrades — Wired, with what I kept, moved or left out and why in REVIEW 76.3.
@@ -139,4 +141,3 @@
 - [x] **`PF-56` (Claude+Gemini, `4bb3d30b`, 2026-12-26)** One line-length law for dialogue (150 vs 105 vs 95 today) — 95 characters, two lines, in both documents and in the full run (tools/audit/line_length.py --check). 523 old long lines on a list that may only shrink; they go with the voice passes (PF-52, PF-57).
 - [x] **`PF-61` (Claude, `4bb3d30b`, 2026-12-26)** Ruin's ending card still promises a post-game; the sixth Ruin contract waits in it — Card says No Road Back. Sixth contract cut: it is one of 59 quests no reboot save can start (REVIEW 72.3).
 - [x] **`PF-59` (Claude, `4bb3d30b`, 2026-12-26)** v8 step 2: the ending by Beliefs.lead, throne weight 2, Ch4/Ch8 hooks, Reid's cover asks Frostwick — Built (REVIEW 72): no ending menu, throne weight 2 with the pre-throne tie-break, Ch4/Ch8 hooks waiting for lines, Frostwick asked on every road. Reach numbers in 72.4. 71.3's ending mapping looks like a slip (72.1): land Open Sky, people Seven Hearths, sums Quiet Vigil is what I built.
-- [x] **`PF-55` (Claude, `b5455ba5`, 2026-12-26)** Standard's Bag cap skips the finale: Orin, the tag fight and The Eighteen get an unlimited Bag — The cap reads the boss register too; run_bag_cap.rb.
