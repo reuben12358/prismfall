@@ -1485,7 +1485,7 @@ events:
     - 'Sinking Quarter Diver: It''s cramped and cranky in waist-deep street slush. Take it out to real water?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C10_GIFT_5)
       then: []
-      else: ['Sinking Quarter Diver: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+      else: ['Sinking Quarter Diver: Spines out at everyone who walks the seawall. Show it your team can handle the sting first.']
     - if: pf_event_ready(:EW_C10_GIFT_5)
       then:
       - choices: [Take it., Not now.]

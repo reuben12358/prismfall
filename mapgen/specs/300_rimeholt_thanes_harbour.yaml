@@ -1998,7 +1998,7 @@ events:
     - 'Thane''s Harbour Netter: Born scrapper with an Isenmar jaw. Take it somewhere it can pick fights worth winning?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C10_GIFT_2)
       then: []
-      else: ['Thane''s Harbour Netter: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+      else: ['Thane''s Harbour Netter: Snap-happy brute tore three cod nets getting here. Beat it in a fair bout and you''ve earned it.']
     - if: pf_event_ready(:EW_C10_GIFT_2)
       then:
       - choices: [Take it., Not now.]

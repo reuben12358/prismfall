@@ -6453,7 +6453,7 @@ events:
     - 'Gloaming Swordsmith: A living sword needs a fearless wielder, not an old smith with shaky hands. Will you carry Honedge?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C17_GIFT_2)
       then: []
-      else: ['Gloaming Swordsmith: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+      else: ['Gloaming Swordsmith: A twilight-quenched blade only chooses a hand that can parry it. Cross steel with it once.']
     - if: pf_event_ready(:EW_C17_GIFT_2)
       then:
       - choices: [Take it., Not now.]
@@ -6487,7 +6487,7 @@ events:
     - 'Gloaming Child: Now Mum says it''s agreeing me into too much trouble. Want a friend who''s always game?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C17_GIFT_4)
       then: []
-      else: ['Gloaming Child: It took a knock out there. One Full Heal for it and it''s yours.']
+      else: ['Gloaming Child: Stubbed its tail bouncing down the stone stairs! One Full Heal to cheer it up and it''s yours.']
     - if: pf_event_ready(:EW_C17_GIFT_4)
       then:
       - choices: [Take it., Not now.]

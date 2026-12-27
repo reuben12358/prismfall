@@ -221,7 +221,7 @@ events:
     - 'Siege Camp Engineer: Before someone orders a cannon aimed at it, take this granite tunneller off the front lines?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C11_GIFT_1)
       then: []
-      else: ['Siege Camp Engineer: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+      else: ['Siege Camp Engineer: Won''t stop chewing through our palisade unless a tougher squad puts it in its place first.']
     - if: pf_event_ready(:EW_C11_GIFT_1)
       then:
       - choices: [Take it., Not now.]

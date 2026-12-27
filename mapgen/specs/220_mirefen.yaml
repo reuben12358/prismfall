@@ -3917,7 +3917,7 @@ events:
     - 'Mirefen Bog-Warden: It''s got the grit of ten sump-wardens, but one small bulb shouldn''t shoulder a whole swamp. Take it somewhere green?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C06_GIFT_2)
       then: []
-      else: ['Mirefen Bog-Warden: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+      else: ['Mirefen Bog-Warden: Bog silt breeds fighters, not lap-pets. Let it trade blows with your team before it leaves the mire.']
     - if: pf_event_ready(:EW_C06_GIFT_2)
       then:
       - choices: [Take it., Not now.]

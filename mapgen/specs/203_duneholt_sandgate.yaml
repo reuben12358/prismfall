@@ -253,7 +253,7 @@ events:
     - 'Sandgate Guard: Folk love it, sure, except nobody''s presenting their manifest straight. Will you take our little distraction?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C05_GIFT_2)
       then: []
-      else: ['Sandgate Guard: It took a knock out there. One Super Potion for it and it''s yours.']
+      else: ['Sandgate Guard: Caught a dry windburn out past the sand-berm. Hand over one Super Potion for it and it''s yours.']
     - if: pf_event_ready(:EW_C05_GIFT_2)
       then:
       - choices: [Take it., Not now.]

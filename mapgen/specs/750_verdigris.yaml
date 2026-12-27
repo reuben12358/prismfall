@@ -463,7 +463,7 @@ events:
     - 'Verdigris Brewer: My joints say it''s time to shutter the vats, and a shell that clever shouldn''t sit idle. Take it?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C12_GIFT_5)
       then: []
-      else: ['Verdigris Brewer: It hides till dark, mind. Come by at night and it''s yours.']
+      else: ['Verdigris Brewer: Only pops its head out once the night dew cools the berry barrels. Come back after dark and it''s yours.']
     - if: pf_event_ready(:EW_C12_GIFT_5)
       then:
       - choices: [Take it., Not now.]

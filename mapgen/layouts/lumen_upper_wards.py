@@ -385,7 +385,7 @@ def build_194():
             'at': [21, 10],
             'sprite': 'trainer_MERIDIAN_DIRECTORATE',
             'dir': 'down',
-            'text': 'Directorate Guard: Zenith Council Hall. Sessions of the Six Founding Houses are held under Chair Voss.',
+            'text': 'Directorate Guard: Zenith Council Hall. Sessions of the Six Founding Houses are held under Director Orin Vey.',
         },
         {
             'type': 'npc',
@@ -401,7 +401,7 @@ def build_194():
             'at': [20, 26],
             'sprite': 'NPC 14',
             'dir': 'right',
-            'text': 'Council Clerk: Six Founding Houses, six votes — and Meridian Concord holds the Chair\'s tie-breaker. That is how Mandate politics work.',
+            'text': 'Council Clerk: Six Founding Houses, six votes — and the Directorate holds the tie-breaker. That is how Mandate politics work.',
         },
         {
             'type': 'npc',
@@ -409,7 +409,7 @@ def build_194():
             'at': [12, 25],
             'sprite': 'NPC 21',
             'dir': 'down',
-            'text': 'Steward: Councillor Sallow\'s airships built half this ward before Voss ever strung a wire. Remember that when you hear his speeches.',
+            'text': 'Steward: Councillor Sallow\'s airships built half this ward before the Directorate ever strung a wire. Remember that when you hear his speeches.',
         },
         {
             'type': 'npc',

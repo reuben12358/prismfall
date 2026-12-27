@@ -386,7 +386,7 @@ events:
     - 'Dye-Ford Washer: That kind of patience deserves a grander road than a dye-trough. Will you take the little roller with you?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C02_GIFT_5)
       then: []
-      else: ['Dye-Ford Washer: It took a knock out there. One Potion for it and it''s yours.']
+      else: ['Dye-Ford Washer: Bruised a claw rolling cold river-clay all morning. Trade me one Potion for it and it''s yours.']
     - if: pf_event_ready(:EW_C02_GIFT_5)
       then:
       - choices: [Take it., Not now.]

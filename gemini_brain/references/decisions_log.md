@@ -35,9 +35,10 @@ Do NOT re-litigate, undo, or contradict any locked decision below.
 ## 2. Combat, Fields, Bosses & Economy Locks (`ACTIVE-REV2.1`)
 - **`:FLOODED_DUNES` scrapped (`2026-12-06`, `a93eab02`):** `:WATER_SURFACE` carries the Ch19 chain (`DESERT → WATER_SURFACE → GLASS_DUNES`).
 - **Gemini Owns Iconic Dialogue Elevation Pass (`LOCKED`, 2026-12-07):** Gemini owns elevating spoken dialogue across `story/*.md` and map events (prestige-media craft, 100% Velmora-native). Never alter plot outcomes, switch/variable IDs, choice keys, trainer IDs, battle triggers, item grants, or stage coordinates.
-- **Mega Evolution & Z-Moves (SPINE Rev 19–26):**
+- **Mega Evolution & Z-Moves (SPINE Rev 19–30):**
   - Split Ring at Ring-Day (end of Act IV) → *Blacksmith's Pride* (Brann, Wenlow) & *The Forge Remembers* (15 badges); 12 stones and 3 crystals re-gated (`story_zzz_ring_gates.py`).
   - **One Mega per *trainer*** in tag battles (`PrismfallMega::LIMIT = :trainer`), **one Z-Move per *side***.
+  - **SPINE Rev 30 (`LOCKED`, Reuben 2026-12-26):** Enemy trainers may carry **both a Mega Stone and a Z-Crystal on the same team** (`run_mega.rb`'s team-level mutual-exclusion rule lifted; Celestine fields Mega Mawile alongside Mimikium Z across Gym 17, Ruin Gym, Warden's Gauntlet, and Festival Web, with her voiced `:mega` callout in `plugins/Prismfall Z-Power/005_ZPower_TrainerSpeech.rb`).
 - **Boss Difficulty, Availability Floors & Tuning (`LOCKED`, 2026-11-24 to 2026-12-20):**
   - Multi-bar story bosses (Kyogre, Groudon, Giratina, Zekrom, Arceus, Champion Harlan) and hard Wardens (**Corvin, Magnus, Sigrun**) are **hard on purpose** (no tuning); **Casual bosses keep their full teams and are eased by level instead** (`98037d0`).
   - Perish Song, Destiny Bond, Endeavor, Pain Split blocked against multi-bar bosses; Leech Seed & Curse stay legal.

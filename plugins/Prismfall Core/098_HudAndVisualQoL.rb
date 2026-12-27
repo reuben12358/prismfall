@@ -32,8 +32,8 @@ module Prismfall
     def visible_now?
       return false if active_factor <= 1
       return false if !defined?(Viewport) || !defined?(BitmapSprite)
-      return false if !$scene
-      return false if $game_temp && ($game_temp.in_menu || $game_temp.player_transferring || $game_temp.transition_processing)
+      return false if !$scene || !$game_temp || !$player
+      return false if $game_temp.in_menu || $game_temp.player_transferring || $game_temp.transition_processing
       return false if defined?(Prismfall::SpeedUp) && Prismfall::SpeedUp.locked?
       return false if defined?(Prismfall::ChapterCards) && Prismfall::ChapterCards.respond_to?(:playing?) &&
                       Prismfall::ChapterCards.playing?
@@ -112,6 +112,22 @@ end
 
 if defined?(EventHandlers)
   EventHandlers.add(:on_frame_update, :pf_speed_hud, proc { Prismfall::SpeedHud.update })
+end
+
+# Also refresh SpeedHud on Graphics.update so toggling [W] mid-battle (or inside
+# EBDX / scene loops that do not tick :on_frame_update) updates the badge immediately.
+if defined?(Graphics) && Graphics.respond_to?(:update)
+  module Graphics
+    class << self
+      unless method_defined?(:__pf_hud98_graphics_update)
+        alias __pf_hud98_graphics_update update
+        def update
+          Prismfall::SpeedHud.update
+          __pf_hud98_graphics_update
+        end
+      end
+    end
+  end
 end
 
 #===============================================================================

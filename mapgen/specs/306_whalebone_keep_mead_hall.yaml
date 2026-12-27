@@ -89,7 +89,7 @@ events:
     trigger: action
     move: fixed
     commands: ['Steward: Thane Eirik holds court straight beyond the north doors. Eat something warm before you go in — everyone wants a thing from him and nobody
-        eats.', 'Steward: These walls carry three centuries of Isenmar''s debt-tallies. Half the new notches are Directorate heat ledgers.']
+        eats.', 'Steward: These walls carry three centuries of Isenmar''s debt-tallies. Half the new notches are Conduit heat ledgers.']
 - type: event
   name: Vault Stair Hirdman
   at: [5, 11]
@@ -124,7 +124,7 @@ events:
   name: Debt-Tally Wall West
   at: [10, 10]
   post: false
-  text: DEBT-TALLY LEDGER I — Carved notches mark winter grain loans, sled-wright shares, and ten winters of Directorate Heat Services invoices.
+  text: DEBT-TALLY LEDGER I — Carved notches mark winter grain loans, sled-wright shares, and ten winters of Conduit Heat Services invoices.
 - type: sign
   name: Debt-Tally Wall East
   at: [20, 10]

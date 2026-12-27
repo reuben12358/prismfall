@@ -200,14 +200,14 @@ events:
   name: 'Hoarding: Festival'
   at: [64, 35]
   post: false
-  text: 'HOARDING: "THE FESTIVAL OF CHAMPIONS — AF 300 — AT THE NEW DIRECTORATE PRISM ARENA, CROWNHAVEN. EIGHTEEN BADGES. ONE CHAMPION. LIGHT FOR EVERYONE."'
+  text: 'HOARDING: "THE FESTIVAL OF CHAMPIONS — AF 300 — AT THE NEW CROWN PRISM ARENA, CROWNHAVEN. EIGHTEEN BADGES. ONE CHAMPION. LIGHT FOR EVERYONE."'
 - type: event
   name: 'Hoarding: Fellowship'
   at: [84, 44]
   pages:
   - trigger: action
     commands:
-    - 'HOARDING: "THE DIRECTORATE FELLOWSHIP — WE INVEST IN THE YOUNG." A painted young trainer holds up a badge case.'
+    - 'HOARDING: "THE SPIRE FELLOWSHIP — WE INVEST IN THE YOUNG." A painted young trainer holds up a badge case.'
     - if: ((pf_choice(:pro_fellowship) rescue nil) == :accept)
       then: [The painted badge case looks exactly like yours.]
 - type: sign

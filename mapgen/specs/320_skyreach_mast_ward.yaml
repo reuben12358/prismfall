@@ -1806,7 +1806,7 @@ events:
     - 'Mast Ward Mechanic: I''m three double shifts past delirium. Please take this mischievous spark out of my wiring?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C11_GIFT_2)
       then: []
-      else: ['Mast Ward Mechanic: It sleeps the night through. Come by in daylight and it''s yours.']
+      else: ['Mast Ward Mechanic: Sparks quiet inside the breaker box all night. Come by in daylight when the shop''s humming and it''s yours.']
     - if: pf_event_ready(:EW_C11_GIFT_2)
       then:
       - choices: [Take it., Not now.]

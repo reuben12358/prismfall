@@ -367,7 +367,7 @@ events:
     - 'Fernveil Genin: Terrible shinobi, brilliant lookout. Think you could use a bird that hates sneaking?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C03_GIFT_5)
       then: []
-      else: ['Fernveil Genin: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+      else: ['Fernveil Genin: Master Renzo says earn your partner''s respect in the ring—let this loudmouth test your team first.']
     - if: pf_event_ready(:EW_C03_GIFT_5)
       then:
       - choices: [Take it., Not now.]

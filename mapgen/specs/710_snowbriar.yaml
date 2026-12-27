@@ -373,7 +373,7 @@ events:
     - 'Snowbriar Dairy Farmer: She needs softer pastures and a Trainer who''ll keep her moving warm. Will you take her?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C10_GIFT_1)
       then: []
-      else: ['Snowbriar Dairy Farmer: It only settles next to another Normal type. Bring one along and it''s yours.']
+      else: ['Snowbriar Dairy Farmer: She only leaves the barn willingly if another Normal type walks beside her. Bring one along and she''s yours.']
     - if: pf_event_ready(:EW_C10_GIFT_1)
       then:
       - choices: [Take it., Not now.]

@@ -187,7 +187,7 @@ events:
     - 'Gate of Veils Warden: Whatever side of the veil it came from, it belongs with a Trainer who stands tall. Take him?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C12_GIFT_6)
       then: []
-      else: ['Gate of Veils Warden: It only settles next to another Poison type. Bring one along and it''s yours.']
+      else: ['Gate of Veils Warden: Bristles at strangers unless another Poison type vouches for them. Bring one along and it''s yours.']
     - if: pf_event_ready(:EW_C12_GIFT_6)
       then:
       - choices: [Take it., Not now.]

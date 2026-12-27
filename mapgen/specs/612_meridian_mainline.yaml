@@ -282,7 +282,7 @@ events:
   pages:
   - graphic: {tile: 25935}
     trigger: action
-    commands: [DIRECTORATE TRACK BARRIER — Locked while the Mainline Checkpoint is active. Present your papers on the service road below.]
+    commands: [CROWNLAND TRACK BARRIER — Locked while the Mainline Checkpoint is active. Present your papers on the service road below.]
   - cond: {switch: 576}
     graphic: {tile: 25936}
     through: true
@@ -294,7 +294,7 @@ events:
   pages:
   - graphic: {tile: 25935}
     trigger: action
-    commands: [DIRECTORATE TRACK BARRIER — Locked while the Mainline Checkpoint is active. Present your papers on the service road below.]
+    commands: [CROWNLAND TRACK BARRIER — Locked while the Mainline Checkpoint is active. Present your papers on the service road below.]
   - cond: {switch: 576}
     graphic: {tile: 25936}
     through: true

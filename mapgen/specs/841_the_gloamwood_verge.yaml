@@ -331,7 +331,7 @@ events:
   - graphic: {sprite: pf_neutrality_notice, dir: down}
     trigger: action
     move: fixed
-    commands: ['"DIRECTORATE TIMBER & LATTICE SURVEY — LOT 841. Property of the Forest Compact. (A tiny lantern-moth has chewed through the corner of the wax seal.)"']
+    commands: ['"CHARTER TIMBER & LATTICE SURVEY — LOT 841. Property of the Forest Compact. (A tiny lantern-moth has chewed through the corner of the wax seal.)"']
 - type: event
   name: 'Mega Stone: GALLADITE (Knight''s Barrow)'
   at: [54, 11]
@@ -401,7 +401,7 @@ events:
   dir: left
   sight: 3
   trainer: [MERIDIAN_DIRECTORATE, Mallory, 83]
-  intro: Directorate Forest Compact survey team! Every third tree is tagged — step off the Gloaming road and battle!
+  intro: Charter Forest Compact survey team! Every third tree is tagged — step off the Gloaming road and battle!
   after: Survey disrupted... fine, head east to Gloaming. Even our compasses spin backwards past those dusk-trees.
   field: FAIRY_TALE
 - type: sign

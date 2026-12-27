@@ -2544,7 +2544,7 @@ events:
     - 'Ferry Porter: Nobody''s claimed it, and my knees can''t chase it under the pilings. Want a stubborn little stowaway?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C01_GIFT_4)
       then: []
-      else: ['Ferry Porter: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+      else: ['Ferry Porter: Stubborn rascal won''t climb into a stranger''s pack till it tests your team in a scrap first.']
     - if: pf_event_ready(:EW_C01_GIFT_4)
       then:
       - choices: [Take it., Not now.]

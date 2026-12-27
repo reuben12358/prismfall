@@ -151,7 +151,7 @@ events:
   name: Engine Progress
   at: [67, 33]
   post: false
-  text: DIRECTORATE LOCOMOTIVE 'PROGRESS' — Brass boiler buried axle-deep where the viaduct simply ended in drifting gold sand. Three times Zenith laid rails to Duneholt;
+  text: CROWNLAND LOCOMOTIVE 'PROGRESS' — Brass boiler buried axle-deep where the viaduct simply ended in drifting gold sand. Three times Zenith laid rails to Duneholt;
     three times the dunes kept them.
   fixed: true
 - type: event

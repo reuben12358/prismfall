@@ -89,7 +89,7 @@ events:
   - graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: left}
     trigger: action
     move: fixed
-    commands: ['Directorate Envoy: Directorate Heat Services operates strictly within the tolerances co-signed by Isenmar''s Warden.', 'Directorate Envoy: Any rumour
+    commands: ['Directorate Envoy: Conduit Heat Services operates strictly within the tolerances co-signed by Isenmar''s Warden.', 'Directorate Envoy: Any rumour
         of excess lake-draw is pure dockside superstition.']
   - commands: []
     trigger: action
@@ -136,7 +136,7 @@ events:
         who: Meridian Envoy
         route: [left, turn_up]
         wait: true
-    - 'Directorate Delegate: Your Majesty, Directorate Heat Services extends its deepest sympathy.'
+    - 'Directorate Delegate: Your Majesty, Conduit Heat Services extends its deepest sympathy.'
     - 'Directorate Delegate: The towers operated within the tolerances agreed with your Warden.'
     - 'Directorate Delegate: Responsibility for the—'
     - 'Eirik: Did you know?'
@@ -217,7 +217,7 @@ events:
         - 'Anja: I''d tell you again if it was last winter.'
         - '\pf[ANJA,angry,,Anja (court)]Anja: But it isn''t last winter.'
         - {script: 'pfm_face("Anja (court)", "Meridian Envoy")'}
-        - 'Anja: Directorate Heat Services wrote "within tolerance" on that letter every month.'
+        - 'Anja: Conduit Heat Services wrote "within tolerance" on that letter every month.'
         - 'Anja: Your tolerance. Your towers. Your lake, you thought.'
         - 'Anja: It''s mine. Get out of my hall.'
         - move:

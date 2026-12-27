@@ -892,7 +892,7 @@ events:
     - 'Glasswake Glassblower: My ears are ringing like anvil bells. Please give this loud little critic a quieter trade?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C08_GIFT_1)
       then: []
-      else: ['Glasswake Glassblower: It took a knock out there. One Hyper Potion for it and it''s yours.']
+      else: ['Glasswake Glassblower: Scratched its throat shrieking over the annealing furnace. One Hyper Potion for it and it''s yours.']
     - if: pf_event_ready(:EW_C08_GIFT_1)
       then:
       - choices: [Take it., Not now.]
@@ -926,7 +926,7 @@ events:
     - 'Glasswake Orphan-Keeper: It doesn''t need pity—it needs a steady partner who won''t walk away. Will you stand by it?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C08_GIFT_4)
       then: []
-      else: ['Glasswake Orphan-Keeper: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+      else: ['Glasswake Orphan-Keeper: Grief makes a bone club heavy. Stand your ground in a spar so it knows you won''t crumble either.']
     - if: pf_event_ready(:EW_C08_GIFT_4)
       then:
       - choices: [Take it., Not now.]
@@ -960,7 +960,7 @@ events:
     - 'Glasswake Quarryman: All muscle, zero steering. Reckon you could aim all that granite enthusiasm on the road?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C08_GIFT_5)
       then: []
-      else: ['Glasswake Quarryman: It sleeps the night through. Come by in daylight and it''s yours.']
+      else: ['Glasswake Quarryman: Wedges itself tight into the quarry wall till sunrise. Swing back in daylight and it''s yours.']
     - if: pf_event_ready(:EW_C08_GIFT_5)
       then:
       - choices: [Take it., Not now.]

@@ -411,7 +411,7 @@ events:
     - 'Glassmere Sage: This morning it pointed down the road and looked square at me. It wants a Trainer—not a hermit. Take it?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C12_GIFT_1)
       then: []
-      else: ['Glassmere Sage: It sleeps the night through. Come by in daylight and it''s yours.']
+      else: ['Glassmere Sage: Only sets its fan down to greet travellers while the lake catches sunlight. Return by day and it''s yours.']
     - if: pf_event_ready(:EW_C12_GIFT_1)
       then:
       - choices: [Take it., Not now.]

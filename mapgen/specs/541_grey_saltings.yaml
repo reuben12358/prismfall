@@ -820,7 +820,7 @@ events:
     - 'Salt-Rake: Too sharp a scrapper to spend its life guarding wooden tines. Want it watching your flank?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C02_GIFT_4)
       then: []
-      else: ['Salt-Rake: It sleeps the night through. Come by in daylight and it''s yours.']
+      else: ['Salt-Rake: Curls up deep in the dry driftwood once the sun drops. Catch us in daylight and he''s yours.']
     - if: pf_event_ready(:EW_C02_GIFT_4)
       then:
       - choices: [Take it., Not now.]

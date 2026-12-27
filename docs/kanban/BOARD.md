@@ -1,7 +1,7 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2026-12-27T06:38:17Z` · **Base Commit:** `a0995255` · **Play Build:** `be108b2`
+> **Updated:** `2026-12-27T06:53:17Z` · **Base Commit:** `472e4423` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
@@ -10,11 +10,11 @@
 | :--- | ---: |
 | **Needs Reuben** (Decisions & ear/visual sign-offs) | 3 |
 | **In Progress / Review** (Active handoffs & live audits) | 2 |
-| **Next Up (Ready Now)** (Unblocked immediate work) | 18 |
+| **Next Up (Ready Now)** (Unblocked immediate work) | 16 |
 | **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 19 |
 | **Blocked / On Hold** (Waiting on decisions or upstream) | 2 |
-| **Total Active Leftover** | **44** |
-| Recently Archived (`done`) | 28 |
+| **Total Active Leftover** | **42** |
+| Recently Archived (`done`) | 30 |
 | Stale `TODO_QUOTA.md` Lines Audited | 9 |
 
 ## Workload by Agent
@@ -22,7 +22,7 @@
 | Agent | Items | Tasks | Bugs | Improvements | Decisions |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | **Reuben** | 3 | 0 | 0 | 0 | 3 |
-| **Gemini · Voice/Canon** | 11 | 6 | 1 | 4 | 0 |
+| **Gemini · Voice/Canon** | 9 | 5 | 1 | 3 | 0 |
 | **Gemini · Art/Media** | 10 | 2 | 0 | 8 | 0 |
 | **Gemini · Maps/Deploy** | 9 | 4 | 3 | 2 | 0 |
 | **Gemini · Audio** | 2 | 1 | 0 | 1 | 0 |
@@ -45,10 +45,8 @@
 - **[P1 · task] `PF-62` (Gemini Voice)** v9 scriptbook for step 3: Ilana's early scenes, the Act I sightings, Ch4/Ch8 lines, Route I's Ch12/19/20 (`gemini_recommends/REVIEW.md 71`)
   - REVIEW 71.6: Ilana at 149 (Ch1), the Ch4 vault, Ch6 Mirefen and Ch8 Ironreach; the three Act I anomaly sightings; the companion lines for Claude's Ch4/Ch8 hooks; land answers as acts with a cost; Reid's Ch10 return lines; the Altar line; then Route I's Ch12, Ch19 and Ch20 as full scenes with a beat for each companion. _(discovered by gemini, 2026-12-26)_
 
-## Next Up (Ready Now) (18)
+## Next Up (Ready Now) (16)
 
-- **[P1 · improvement] `PF-11` (Gemini Voice)** Add Celestine :mega Speech Line & Record SPINE Rev 30 (`TODO_QUOTA.md L149`)
-  - SPINE Rev 30 gave Celestine Mega Mawile alongside Mimikium Z, but PrismfallSpeech::LINES only has her :zmove line so Mawile Mega Evolves silently. _(discovered by claude, 2026-12-26)_
 - **[P1 · bug] `PF-13` (Gemini Maps)** Rename 64 Legacy Teacher Lines in Gym 14 (380, 390-394) -> Althea Greaves (`REVIEW 55.9(a)`)
   - Gym 14 (Gravenmoor & Cathedral, maps 380 & 390-394) still uses the retired pre-reboot teacher name 64 times, while quests already use Warden Althea Greaves. _(discovered by claude, 2026-12-26)_
 - **[P1 · bug] `PF-14` (Gemini Voice)** Resolve 8 Legacy Singer Events & Vesper/Lento Sightings (REVIEW 55.5) (`TODO_QUOTA.md L27`)
@@ -59,8 +57,6 @@
   - Walkthrough audit caught badge/class name mismatches, duplicate NPC names, and timeline-out-of-order dialogue lines on late maps. _(discovered by claude, 2026-12-26)_
 - **[P1 · bug] `PF-17` (Gemini Maps)** Resolve Spec/Layer Sync Drift (181, 433 + 293, 313, 708) (`TODO_QUOTA.md L23, L110`)
   - check_build_sync.sh flags specs 181 & 433 drifting from their layers (Rainproof Awning / RB Nyx), plus older drift on 293, 313, 708 where blind layer re-runs delete Gemini edits. _(discovered by claude, 2026-12-25)_
-- **[P1 · task] `PF-18` (Gemini Voice)** Voice All 56 Gift Pokemon Cost Lines (event_wave.yaml) (`TODO_QUOTA.md L20-21`)
-  - Verified live: all 56 wave-2 gift Pokemon currently share 5 generic Claude stand-in cost_lines (15 fights, 15 items, 17 day/night, 9 type checks). _(discovered by claude, 2026-12-25)_
 - **[P1 · task] `PF-19` (Gemini Voice)** Voice 121 'Directorate' Stand-Ins & Scrub Legacy Source Lines (`TODO_QUOTA.md L22`)
   - 84 spoken lines + 37 all-caps signs on 66 maps were auto-swapped to awkward placeholders ('Directorate Heat', 'Directorate Tap', 'Directorate Standard'). _(discovered by claude, 2026-12-25)_
 - **[P2 · improvement] `PF-20` (Gemini Maps)** Ch 13 Empty Road Trainers & Optional-Area _n Ruling (`REVIEW 55.9(b)`)
@@ -132,8 +128,10 @@
 - **[P1 · task] `PF-42` (Gemini Maps)** Consolidated prismfall-play Web Repack (Game.rgss3a + Slices) (`CURRENT_HANDOFF.md L15, L33`) — **Blocked:** PF-02, PF-03 & PF-11-PF-17 — Single-deploy policy: wait for BGM ear-check, V6 OW feedback & voice/map wave.
   - Current live browser build is be108b2 (includes all 129 V6 charsets). Next repack is intentionally held to bundle BGM locks + voice/map polish into ONE clean deploy. _(discovered by gemini, 2026-12-26)_
 
-## Recently Completed (28)
+## Recently Completed (30)
 
+- [x] **`PF-18` (Gemini Voice, `472e4423`, 2026-12-27)** Voice All 56 Gift Pokemon Cost Lines (event_wave.yaml) — Voiced all 56 unique Velmora gift cost_lines in design/content/event_wave.yaml, re-ran story_zzz_event_wave.py, and rebuilt all affected specs & .rxdata (0 REACH/break_hunt/banned_words findings).
+- [x] **`PF-11` (Gemini Voice, `472e4423`, 2026-12-27)** Add Celestine :mega Speech Line & Record SPINE Rev 30 — Added Celestine :mega battle speech line in plugins/Prismfall Z-Power/005_ZPower_TrainerSpeech.rb and recorded SPINE Rev 30 in gemini_brain/references/decisions_log.md (synced to prismfall-brain).
 - [x] **`PF-53` (Claude, `0c9d26d2`, 2026-12-27)** Content table: split authored from templated, and add a floor for story scenes — CONTENT_BY_CHAPTER.md: written and planned apart, Chapters 19, 20 and the post-game in, and the story in a table of its own; DENSITY_STANDARD.md has a floor for it (80 lines, 6 scenes, 6 people); the check is in the full run (REVIEW 73.7).
 - [x] **`PF-44` (Claude, `fbfe7e3d`, 2026-12-27)** Give the late bosses an answer to a setup sweeper — Magnus and Sigrun answer a setup sweeper on Hard; Standard untouched (REVIEW 73.4).
 - [x] **`PF-45` (Claude, `fbfe7e3d`, 2026-12-27)** Hard mode: rebuild the boss teams that are Standard's a level up — 67 boss teams, each with a job its Standard twin doesn't do; design/HARD_ROLES.md; the check is in the full run (REVIEW 73.4).
@@ -147,5 +145,3 @@
 - [x] **`PF-04` (Reuben, `919dbf7`, 2026-12-26)** Decide Ruin Post-Game & Ending Card Text — Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)
 - [x] **`PF-46` (Reuben, `919dbf7`, 2026-12-26)** A home field for The Eighteen, or keep the bare floor? — Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)
 - [x] **`PF-58` (Reuben, `919dbf7`, 2026-12-26)** What is Hard, and where should Standard sit in Act I? — Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)
-- [x] **`PF-54` (Reuben, `919dbf7`, 2026-12-26)** v8: build shape and order (Claude's recommendation) — Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)
-- [x] **`PF-01` (Reuben, `919dbf7`, 2026-12-26)** Rule on 6 v7 Endings & 4-Route Questions (REVIEW 62.6) — Ruled by Gemini in REVIEW 71 (Reuben delegated the decision)

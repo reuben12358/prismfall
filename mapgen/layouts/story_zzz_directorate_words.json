@@ -12,7 +12,7 @@
 "204": [
 [
 "· → Meridian Deep-Works",
-"· → Directorate Deep-Works"
+"· → Spire Deep-Works"
 ],
 [
 "Meridian Foreman",
@@ -36,7 +36,7 @@
 ],
 [
 "MERIDIAN DEEP-WORKS",
-"DIRECTORATE DEEP-WORKS"
+"SPIRE DEEP-WORKS"
 ]
 ],
 "208": [
@@ -68,13 +68,13 @@
 ],
 [
 "Ward & Meridian Standard",
-"Ward & Directorate Standard"
+"Ward & Spire Standard"
 ]
 ],
 "247": [
 [
 "down at Meridian Tap",
-"down at Directorate Tap"
+"down at Conduit Tap"
 ]
 ],
 "249": [
@@ -88,7 +88,7 @@
 ],
 [
 "MERIDIAN STANDARD",
-"DIRECTORATE STANDARD"
+"SPIRE STANDARD"
 ]
 ],
 "302": [
@@ -108,21 +108,21 @@
 ],
 [
 "right. — Meridian Heat",
-"right. — Directorate Heat"
+"right. — Conduit Heat"
 ],
 [
 "a right. Meridian Heat",
-"a right. Directorate Heat"
+"a right. Conduit Heat"
 ]
 ],
 "306": [
 [
 "notches are Meridian heat",
-"notches are Directorate heat"
+"notches are Conduit heat"
 ],
 [
 "winters of Meridian Heat",
-"winters of Directorate Heat"
+"winters of Conduit Heat"
 ],
 [
 "Eirik: Then Meridian came",
@@ -144,7 +144,7 @@
 ],
 [
 "Directorate Envoy: Meridian Heat",
-"Directorate Envoy: Directorate Heat"
+"Directorate Envoy: Conduit Heat"
 ],
 [
 "Meridian Delegate",
@@ -152,7 +152,7 @@
 ],
 [
 "Your Majesty, Meridian Heat",
-"Your Majesty, Directorate Heat"
+"Your Majesty, Conduit Heat"
 ],
 [
 "Eirik: And Meridian",
@@ -164,7 +164,7 @@
 ],
 [
 "Anja: Meridian Heat",
-"Anja: Directorate Heat"
+"Anja: Conduit Heat"
 ]
 ],
 "309": [
@@ -192,7 +192,7 @@
 "360": [
 [
 "Meridian Deep",
-"Directorate Deep"
+"Spire Deep"
 ],
 [
 "Meridian Linesman",
@@ -200,11 +200,11 @@
 ],
 [
 "MERIDIAN DEEP",
-"DIRECTORATE DEEP"
+"SPIRE DEEP"
 ],
 [
 "MERIDIAN ASSAY",
-"DIRECTORATE ASSAY"
+"SPIRE ASSAY"
 ]
 ],
 "363": [
@@ -278,11 +278,11 @@
 "483": [
 [
 "of the Meridian Prism",
-"of the Directorate Prism"
+"of the Crown Prism"
 ],
 [
 "coat — Meridian Concord",
-"coat — Directorate Concord"
+"coat — Lumen Directorate"
 ]
 ],
 "495": [
@@ -300,7 +300,7 @@
 ],
 [
 "— THE MERIDIAN PRISM",
-"— THE DIRECTORATE PRISM"
+"— THE CROWN PRISM"
 ]
 ],
 "498": [
@@ -354,7 +354,7 @@
 ],
 [
 "MERIDIAN SUB-DUNE",
-"DIRECTORATE SUB-DUNE"
+"SPIRE SUB-DUNE"
 ]
 ],
 "610": [
@@ -450,7 +450,7 @@
 ],
 [
 "Meridian Deep",
-"Directorate Deep"
+"Spire Deep"
 ]
 ],
 "781": [
@@ -504,11 +504,11 @@
 ],
 [
 "Meridian Forest",
-"Directorate Forest"
+"Charter Forest"
 ],
 [
 "MERIDIAN TIMBER",
-"DIRECTORATE TIMBER"
+"CHARTER TIMBER"
 ]
 ],
 "926": [
@@ -548,25 +548,25 @@
 "109": [
 [
 "on the hinge: MERIDIAN CONCORD.",
-"on the hinge: DIRECTORATE CONCORD."
+"on the hinge: LUMEN DIRECTORATE."
 ]
 ],
 "180": [
 [
 "EVERYONE. - MERIDIAN CONCORD",
-"EVERYONE. - DIRECTORATE CONCORD"
+"EVERYONE. - LUMEN DIRECTORATE"
 ]
 ],
 "181": [
 [
 "MERIDIAN CONCORD",
-"DIRECTORATE CONCORD"
+"LUMEN DIRECTORATE"
 ]
 ],
 "195": [
 [
 "brass plate: MERIDIAN CONCORD",
-"brass plate: DIRECTORATE CONCORD"
+"brass plate: LUMEN DIRECTORATE"
 ],
 [
 "brushed-brass plate: MERIDIAN DIRECTORATE",
@@ -582,25 +582,25 @@
 "255": [
 [
 "MERIDIAN STANDARD",
-"DIRECTORATE STANDARD"
+"SPIRE STANDARD"
 ]
 ],
 "580": [
 [
 "SLUICEWORKS — MERIDIAN CONCORD",
-"SLUICEWORKS — DIRECTORATE CONCORD"
+"SLUICEWORKS — LUMEN DIRECTORATE"
 ]
 ],
 "590": [
 [
 "MERIDIAN COMPANY",
-"DIRECTORATE COMPANY"
+"LUMEN DIRECTORATE"
 ]
 ],
 "592": [
 [
 "MERIDIAN CONCORD",
-"DIRECTORATE CONCORD"
+"LUMEN DIRECTORATE"
 ]
 ],
 "593": [
@@ -610,29 +610,29 @@
 ],
 [
 "THE NEW MERIDIAN PRISM",
-"THE NEW DIRECTORATE PRISM"
+"THE NEW CROWN PRISM"
 ],
 [
 "THE MERIDIAN FELLOWSHIP",
-"THE DIRECTORATE FELLOWSHIP"
+"THE SPIRE FELLOWSHIP"
 ]
 ],
 "596": [
 [
 "MERIDIAN CONCORD",
-"DIRECTORATE CONCORD"
+"LUMEN DIRECTORATE"
 ]
 ],
 "600": [
 [
 "MERIDIAN LOCOMOTIVE",
-"DIRECTORATE LOCOMOTIVE"
+"CROWNLAND LOCOMOTIVE"
 ]
 ],
 "605": [
 [
 "MERIDIAN SUB-GRID",
-"DIRECTORATE SUB-GRID"
+"LUMEN SUB-GRID"
 ]
 ],
 "612": [
@@ -642,7 +642,7 @@
 ],
 [
 "MERIDIAN TRACK",
-"DIRECTORATE TRACK"
+"CROWNLAND TRACK"
 ],
 [
 "THE MERIDIAN MAINLINE",

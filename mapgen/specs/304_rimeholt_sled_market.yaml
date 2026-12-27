@@ -379,7 +379,7 @@ events:
     - 'Sled Market Fossil Seller: I sell pine runners, not prehistoric sea-crabs. Please give this ancient stowaway a real Trainer?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C10_GIFT_3)
       then: []
-      else: ['Sled Market Fossil Seller: It sleeps the night through. Come by in daylight and it''s yours.']
+      else: ['Sled Market Fossil Seller: Tucks inside its shell whenever the harbour frost sets in at dusk. Come by in daylight and it''s yours.']
     - if: pf_event_ready(:EW_C10_GIFT_3)
       then:
       - choices: [Take it., Not now.]

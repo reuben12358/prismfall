@@ -130,7 +130,7 @@ events:
   dir: right
   sight: 3
   trainer: [ENGINEER, Brace, 82]
-  intro: Directorate Deep Works survey crew! Nobody passes Drill Nine without checking their footing against my steel team!
+  intro: Spire Deep Works survey crew! Nobody passes Drill Nine without checking their footing against my steel team!
   after: Kassan leased the mountain, not the road. Fair enough — climb on up to Cragholm.
   field: MOUNTAIN
 - type: trainer
@@ -205,7 +205,7 @@ events:
   post: false
   text: '↑ CRAGHOLM CANYON CAPITAL.
 
-    Directorate Deep Works notice: Authorised personnel — MIND YOUR HEADS.'
+    Spire Deep Works notice: Authorised personnel — MIND YOUR HEADS.'
 - type: item
   name: Item HYPERPOTION
   at: [14, 89]

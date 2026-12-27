@@ -638,7 +638,7 @@ events:
     - 'Athenaeum Archivist: It needs a strong hand who won''t flinch—or I seal it back in the dust. Will you carry it?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C12_GIFT_3)
       then: []
-      else: ['Athenaeum Archivist: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+      else: ['Athenaeum Archivist: Fed on old grudges in the stacks too long. Beat it once so it learns to trust a living voice.']
     - if: pf_event_ready(:EW_C12_GIFT_3)
       then:
       - choices: [Take it., Not now.]

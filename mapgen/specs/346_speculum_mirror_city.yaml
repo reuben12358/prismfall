@@ -268,7 +268,7 @@ events:
     - 'Mirror City Busker: Honestly, it''s doing Antumbra a public service—till it squeezes a Tribunal magistrate. Take the little realist?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C12_GIFT_2)
       then: []
-      else: ['Mirror City Busker: It took a knock out there. One Hyper Potion for it and it''s yours.']
+      else: ['Mirror City Busker: Got a nick across its hood ducking a stage-cart wheel. One Hyper Potion for the scratch and it''s yours.']
     - if: pf_event_ready(:EW_C12_GIFT_2)
       then:
       - choices: [Take it., Not now.]

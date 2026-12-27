@@ -187,7 +187,7 @@ events:
     - 'Palace Gardener: I''d rather hand it to a real Trainer than watch it tossed past the dunes. Take the little snapper?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C05_GIFT_3)
       then: []
-      else: ['Palace Gardener: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+      else: ['Palace Gardener: Mean little snapper refuses to drop the rose stems unless your team beats it fair and square.']
     - if: pf_event_ready(:EW_C05_GIFT_3)
       then:
       - choices: [Take it., Not now.]

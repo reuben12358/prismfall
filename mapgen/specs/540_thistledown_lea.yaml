@@ -256,7 +256,7 @@ events:
     - 'Shepherd: The flock''s sold for the autumn fair, and it''s pacing the fence posts bored stiff. Take it on your trail?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C02_GIFT_6)
       then: []
-      else: ['Shepherd: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+      else: ['Shepherd: Won''t follow a new whistle until it''s measured your team face to face. Give it a quick bout.']
     - if: pf_event_ready(:EW_C02_GIFT_6)
       then:
       - choices: [Take it., Not now.]
@@ -290,7 +290,7 @@ events:
     - 'Herbalist: Brilliant little artist, catastrophic apothecary assistant. Please take it before it redecorates my kettle!'
     - if: Prismfall::EventMons.cost_paid?(:EW_C02_GIFT_7)
       then: []
-      else: ['Herbalist: It took a knock out there. One Potion for it and it''s yours.']
+      else: ['Herbalist: Nipped itself on my thorn-shears while raiding the ink shelf. One Potion to soothe it and it''s yours.']
     - if: pf_event_ready(:EW_C02_GIFT_7)
       then:
       - choices: [Take it., Not now.]

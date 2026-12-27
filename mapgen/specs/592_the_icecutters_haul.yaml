@@ -119,7 +119,7 @@ events:
   name: Contract Seven Poster
   at: [83, 32]
   post: false
-  text: 'DIRECTORATE CONCORD — CONTRACT SEVEN: HEAT FOR LIFE! Guaranteed winter warmth for every Isenmar hearth. Sign today — ask your local representative!'
+  text: 'LUMEN DIRECTORATE — CONTRACT SEVEN: HEAT FOR LIFE! Guaranteed winter warmth for every Isenmar hearth. Sign today — ask your local representative!'
 - type: event
   name: Meridian Recruiter
   at: [84, 32]

@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-27T06:38:17Z",
-    "base_commit": "a0995255",
+    "updated_at": "2026-12-27T06:53:17Z",
+    "base_commit": "472e4423",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
     "next_id": 69,
@@ -142,29 +142,6 @@
       ]
     },
     {
-      "id": "PF-11",
-      "col": "next",
-      "agent": "gemini-voice",
-      "handoff": "Self-contained Gemini edit + brain sync",
-      "prio": "P1",
-      "cat": "Story & Voice",
-      "kind": "improvement",
-      "discovered_by": "claude",
-      "added_date": "2026-12-26",
-      "title": "Add Celestine :mega Speech Line & Record SPINE Rev 30",
-      "summary": "SPINE Rev 30 gave Celestine Mega Mawile alongside Mimikium Z, but PrismfallSpeech::LINES only has her :zmove line so Mawile Mega Evolves silently.",
-      "details": [
-        "Add :mega line for [:LEADER_CELESTINE, 'Celestine'] in plugins/Prismfall Z-Power/005_ZPower_TrainerSpeech.rb.",
-        "Record SPINE Rev 30 (enemy Mega + Z allowed together) in gemini_brain/references/decisions_log.md and sync prismfall-brain skill."
-      ],
-      "refs": [
-        "TODO_QUOTA.md L149",
-        "REVIEW 59.2",
-        "CURRENT_HANDOFF.md L30",
-        "plugins/Prismfall Z-Power/005_ZPower_TrainerSpeech.rb"
-      ]
-    },
-    {
       "id": "PF-13",
       "col": "next",
       "agent": "gemini-maps",
@@ -223,7 +200,8 @@
       "title": "Rewrite REVIEW 55.1 & 56.2 Stand-In Battle & Handover Lines",
       "summary": "Claude placed functional stand-ins for newly split/upgraded fights and rewards that need Gemini's Velmoran cast voice.",
       "details": [
-        "Includes: Deserter Rask & Poacher Krell losing lines (pbs/trainers.txt — propose to Claude), Gym 14 Edric, Gym 15/16/18 house trainers + Valdr + Peal, Bersi's IS_SAGA_OF_THE_ICE Throat Spray handover, and Ruin Patrols (Core 088_RuinPatrols.rb)."
+        "Includes: Deserter Rask & Poacher Krell losing lines (pbs/trainers.txt — propose to Claude), Gym 14 Edric, Gym 15/16/18 house trainers + Valdr + Peal, Bersi's IS_SAGA_OF_THE_ICE Throat Spray handover, and Ruin Patrols (Core 088_RuinPatrols.rb).",
+        "[2026-12-27] Done: voiced Bersi Gullsong's 2 Throat Spray handover lines (123a) and all 7 chapters' patrol banter + gender-neutral retreat line (088_RuinPatrols.rb). Remaining: Deserter Rask & Poacher Krell losing lines (pbs proposal), Gym 14 Edric, Gym 15/16/18 house trainers + Valdr + Peal."
       ],
       "refs": [
         "TODO_QUOTA.md L24, L144",
@@ -279,28 +257,6 @@
       ]
     },
     {
-      "id": "PF-18",
-      "col": "next",
-      "agent": "gemini-voice",
-      "handoff": "Gemini rewrites event_wave.yaml & runs plan_events.py",
-      "prio": "P1",
-      "cat": "Story & Voice",
-      "kind": "task",
-      "discovered_by": "claude",
-      "added_date": "2026-12-25",
-      "title": "Voice All 56 Gift Pokemon Cost Lines (event_wave.yaml)",
-      "summary": "Verified live: all 56 wave-2 gift Pokemon currently share 5 generic Claude stand-in cost_lines (15 fights, 15 items, 17 day/night, 9 type checks).",
-      "details": [
-        "Replace the 5 repeated stand-ins in design/content/event_wave.yaml with 56 distinct, region-authentic giver lines while keeping the required item/type tokens intact.",
-        "Regenerate via plan_events.py + story_zzz_event_wave.py and rebuild affected maps."
-      ],
-      "refs": [
-        "TODO_QUOTA.md L20-21",
-        "REVIEW 54.1",
-        "design/content/event_wave.yaml"
-      ]
-    },
-    {
       "id": "PF-19",
       "col": "next",
       "agent": "gemini-voice",
@@ -314,7 +270,8 @@
       "summary": "84 spoken lines + 37 all-caps signs on 66 maps were auto-swapped to awkward placeholders ('Directorate Heat', 'Directorate Tap', 'Directorate Standard').",
       "details": [
         "Polish all entries in mapgen/layouts/story_zzz_directorate_words.json — brand names first (thermal/utility/civic names).",
-        "Also scrub leftover pre-reboot director source lines in mapgen/layouts/lumen_upper_wards.py:388,412 (currently only masked by layer)."
+        "Also scrub leftover pre-reboot director source lines in mapgen/layouts/lumen_upper_wards.py:388,412 (currently only masked by layer).",
+        "[2026-12-27] Done: upgraded all 26 corporate-brand maps in story_zzz_directorate_words.json + scrubbed 3 legacy Voss/Meridian source lines in mapgen/layouts/lumen_upper_wards.py:388,404,412. Remaining: polish remaining non-brand Directorate spoken stand-ins."
       ],
       "refs": [
         "TODO_QUOTA.md L22",
@@ -403,7 +360,8 @@
       "summary": "Ruin Route combat mechanics and 63 returning-trainer lines across robbed kingdoms are live with Claude stand-ins.",
       "details": [
         "Bosses 134_Boss_RuinRoute.rb: short cryptic one-liners per character's Ruin rule (must NOT explain the mechanic) + Magnus/Nyx Ruin opening.",
-        "Core 089_RuinReturns.rb: 63 lines in AGAIN/FIRST/HOME/TOOK/JUNK/LOSE/HOMEWARD (especially HOME per-kingdom changes & children's HOMEWARD)."
+        "Core 089_RuinReturns.rb: 63 lines in AGAIN/FIRST/HOME/TOOK/JUNK/LOSE/HOMEWARD (especially HOME per-kingdom changes & children's HOMEWARD).",
+        "[2026-12-27] Done: voiced all Ruin Route boss mechanic speech lines in plugins/Prismfall Bosses/134_Boss_RuinRoute.rb. Remaining: 63 returning-trainer lines in plugins/Prismfall Core/089_RuinReturns.rb."
       ],
       "refs": [
         "TODO_QUOTA.md L58-60",
@@ -1055,6 +1013,26 @@
     }
   ],
   "done": [
+    {
+      "id": "PF-18",
+      "agent": "gemini-voice",
+      "cat": "Story & Voice",
+      "kind": "task",
+      "completed_date": "2026-12-27",
+      "commit": "472e4423",
+      "title": "Voice All 56 Gift Pokemon Cost Lines (event_wave.yaml)",
+      "note": "Voiced all 56 unique Velmora gift cost_lines in design/content/event_wave.yaml, re-ran story_zzz_event_wave.py, and rebuilt all affected specs & .rxdata (0 REACH/break_hunt/banned_words findings)."
+    },
+    {
+      "id": "PF-11",
+      "agent": "gemini-voice",
+      "cat": "Story & Voice",
+      "kind": "improvement",
+      "completed_date": "2026-12-27",
+      "commit": "472e4423",
+      "title": "Add Celestine :mega Speech Line & Record SPINE Rev 30",
+      "note": "Added Celestine :mega battle speech line in plugins/Prismfall Z-Power/005_ZPower_TrainerSpeech.rb and recorded SPINE Rev 30 in gemini_brain/references/decisions_log.md (synced to prismfall-brain)."
+    },
     {
       "id": "PF-53",
       "agent": "claude",

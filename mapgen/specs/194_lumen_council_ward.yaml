@@ -161,7 +161,7 @@ events:
     - 'Council Messenger: It''s burning through grid-tiles from sheer boredom. Give it a real horizon to gallop?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C04_GIFT_1)
       then: []
-      else: ['Council Messenger: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+      else: ['Council Messenger: Too proud to run messages for a slow trainer. Let it test your team''s pace in a bout first.']
     - if: pf_event_ready(:EW_C04_GIFT_1)
       then:
       - choices: [Take it., Not now.]

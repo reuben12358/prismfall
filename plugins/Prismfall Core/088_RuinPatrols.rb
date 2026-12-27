@@ -47,33 +47,33 @@ module Prismfall
 
     # [the first one's line, the second one's]. {1}: the type they've heard about
     LINES = {
-      13 => [["Hold it. That's the face from the Cragholm bill.", "Smaller in person than on the poster."],
-             ["My brother's lying in a Cragholm cart because of you.", "Mine never made it back up the shaft."]],
-      14 => [["Drop your pack. We don't call a halt twice out here.", "Practiced it all morning and still don't plan to."],
-             ["Harlan trained my whole squad. He still can't stand on his own.", "So we're standing in his place."]],
-      15 => [["Target sighted on the rail verge. Always wanted to call that in.", "Save it for the wire. Eyes front."],
-             ["Director Orin told us not to engage without heavy backup.", "The Director isn't watching Cogsworth go cold."]],
-      16 => [["Half the alley lamps went dead down here last night.", "Good thing we brought our own flint."],
-             ["Funny. She used to keep your tournament poster over the kettle.", "Shut up and send your lead out."]],
-      17 => [["Heavy boots for someone the whole wood wants quiet.", "Every owl on the ridge called your road an hour back."],
-             ["Warden Celestine told us not to hate you when we found you.", "Still working on that part."]],
-      18 => [["Six weeks back she was trying to burn my barricade down.", "And I nearly had your gate, too."],
-             ["Ashkaar and Isenmar don't agree on the color of snow.", "Agree on you, though."]],
-      19 => [["Last mile before the Gates. Nobody left behind us to stop you.", "Then we'd better make this mile long."],
-             ["Don't look at me like that. I know the odds.", "I can count too. Send out your team."]]
+      13 => [["Hold it right there. Same coat as the Cragholm handbill.", "Half the size of the bounty stories, too. Don't blink."],
+             ["My brother's still coughing quarry-dust because of that stunt in the shaft.", "Mine never made it back up the hoist. Draw."]],
+      14 => [["Packs down, hands where the lanterns hit 'em. We don't hail twice on Antumbra roads.", "Two bell-watches I waited for these boots to pass."],
+             ["Harlan drilled my whole company. Still can't hold a sword straight after the throne.", "So we're holding the flagstones for him."]],
+      15 => [["Relay match on the southbound verge. Call the spire?", "Wire can wait till they're pinned. Lock the line."],
+             ["Director Orin ordered containment squads only—no lone engagements.", "Orin isn't standing in a dark Cogsworth foundry."]],
+      16 => [["Half the sump lamps went black before dawn. You carry cold air with you.", "Good thing our flints still strike. Step off the grate."],
+             ["Funny. My kid pinned your Saltmere bracket sheet over the stove.", "Save the speech and send your lead."]],
+      17 => [["Heavy tread for someone the whole canopy wants gone.", "Every owl on Gloaming ridge called your stride a mile back."],
+             ["Warden Celestine told the Watch not to hate you when we caught up.", "Still working on the polite half of that order."]],
+      18 => [["Six weeks ago she was lobbing cinders over my glacier trench.", "And you nearly frosted my supply sleds. Even now?"],
+             ["Ashkaar and Isenmar can't agree on how to salt venison.", "Agreed on you in about three seconds, though."]],
+      19 => [["Last mile under the Eighteen Gates. Nothing left behind us to stop you.", "Then we stretch this mile till dawn."],
+             ["Save the pity stare. We saw the lists from Cragholm to Wyrmrest.", "We can count, too. Send out your lead."]]
     }.freeze
-    HEARD = ["Word from the last post was to watch for {1}.",
-             "It's always {1} with you. Every runner said the same.",
-             "The wire said {1}, over and over. So we packed for it.",
-             "Should've switched it up. Everybody on this road knows your {1} tricks."].freeze
-    THIRD = ["Wait... up! Don't finish... without me...",
-             "Sorry! Bad knee on that hill! I'm here!",
-             "Did I miss the fight? Still standing? Good.",
-             "Told you I'd catch up! My turn!"].freeze
-    BEATEN = ["Grab him. Leave the packs. Move!",
-              "Get back to the relay post. Tell them everything they used.",
-              "We bought the next town ten minutes. That's all we came to do.",
-              "Go on, then. The road ahead already heard you coming."].freeze
+    HEARD = ["Runner from the last post flagged your {1} lead. Packed for it.",
+             "Always {1} with you—every relay bird sang the same note.",
+             "The road-watch logged {1} twice over. Try breaking through now.",
+             "Should've mixed up your calls. Everybody on this stretch braced for {1}."].freeze
+    THIRD = ["Hold—wait up! Don't close the ring without me!",
+             "Bad knee on that scree—still made it! My turn!",
+             "Still standing? Good. Save one for the rear guard!",
+             "Told you I'd make the ridge! Step back and let me in!"].freeze
+    BEATEN = ["Hold the flank—leave the kits and fall back!",
+              "Run for the signal-post! Tell the next garrison every trick they threw!",
+              "We bought the town ahead ten minutes. That's all a road-watch owes.",
+              "Keep walking, then. Every lantern down this highway already knows your step."].freeze
 
     module_function
 

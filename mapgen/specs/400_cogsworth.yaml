@@ -2205,7 +2205,7 @@ events:
     - 'Cogsworth Restorer: It needs a Trainer with an open mind and zero interest in committee hearings. Take it?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C15_GIFT_1)
       then: []
-      else: ['Cogsworth Restorer: It took a knock out there. One Full Heal for it and it''s yours.']
+      else: ['Cogsworth Restorer: Still a bit rattled from the restoration cradle. One Full Heal to settle its nerves and it''s yours.']
     - if: pf_event_ready(:EW_C15_GIFT_1)
       then:
       - choices: [Take it., Not now.]
@@ -2239,7 +2239,7 @@ events:
     - 'Cogsworth Electrician: Chief''s about to dock my whole month''s pay. Please take this little battery on the road?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C15_GIFT_2)
       then: []
-      else: ['Cogsworth Electrician: It hides till dark, mind. Come by at night and it''s yours.']
+      else: ['Cogsworth Electrician: Only slips off the flywheel busbars once the night shift powers down. Meet me after dark and it''s yours.']
     - if: pf_event_ready(:EW_C15_GIFT_2)
       then:
       - choices: [Take it., Not now.]
@@ -2273,7 +2273,7 @@ events:
     - 'Cogsworth Clockmaker: It needs an arena, not a bell-tower. Take this spiky little gear-eater off my clockwork?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C15_GIFT_3)
       then: []
-      else: ['Cogsworth Clockmaker: It only settles next to another Grass type. Bring one along and it''s yours.']
+      else: ['Cogsworth Clockmaker: Refuses to unclench from the brass unless another Grass type''s right here. Bring one by and it''s yours.']
     - if: pf_event_ready(:EW_C15_GIFT_3)
       then:
       - choices: [Take it., Not now.]

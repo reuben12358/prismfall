@@ -637,7 +637,7 @@ events:
     - 'Frostwick Beekeeper: You''re bound for warmer roads than mine. Could you give it a meadow worth humming over?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C03_GIFT_3)
       then: []
-      else: ['Frostwick Beekeeper: It sleeps the night through. Come by in daylight and it''s yours.']
+      else: ['Frostwick Beekeeper: Huddles tight in the wax comb after sundown. Come back in daylight and this little survivor''s yours.']
     - if: pf_event_ready(:EW_C03_GIFT_3)
       then:
       - choices: [Take it., Not now.]
@@ -671,7 +671,7 @@ events:
     - 'Frostwick Courier: It deserves a warmer road with a steady Trainer. Will you take it south?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C03_GIFT_7)
       then: []
-      else: ['Frostwick Courier: It hides till dark, mind. Come by at night and it''s yours.']
+      else: ['Frostwick Courier: She only flies dispatch once the Frostwick stars come out. Meet us at night and she''s yours.']
     - if: pf_event_ready(:EW_C03_GIFT_7)
       then:
       - choices: [Take it., Not now.]

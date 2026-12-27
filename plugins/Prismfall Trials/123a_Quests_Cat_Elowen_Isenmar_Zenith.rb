@@ -372,7 +372,7 @@ tr.quest(:IS_SAGA_OF_THE_ICE, {
             [:BERSI_GULLSONG, :sad, "'Steel met steel upon the molten plain, and the smoke wrote names neither Dominar nor Thane could unsay before dusk.'"]
           ] },
           "Silence holds the whole timber hall for five long heartbeats — deeper than any cheer.",
-          [:BERSI_GULLSONG, :happy, "They heard every word. Take this. It's what I drink before the long verses, and a witness has earned a voice of their own."],
+          [:BERSI_GULLSONG, :happy, "Hear that quiet? Thirty winters and I never earned a silence like that. Take my honey-pine draught — a witness who speaks straight deserves a voice that carries."],
           { :complete => true }
         ]],
         ["Sing of the pride that marched both legions into the desert in the first place.", [
@@ -380,7 +380,7 @@ tr.quest(:IS_SAGA_OF_THE_ICE, {
           { :se => "Anim/HealBell" },
           "Bersi strikes one bare chord on his harp and sings without flinching of proud banners, empty ration-sleds, and the bone-carters who buried both sides alike.",
           [:BERSI_GULLSONG, :neutral, "Not a single jarl shouted me down. That's what a true saga sounds like."],
-          [:BERSI_GULLSONG, :happy, "Take this. It's what I drink before the long verses. The Tally honours a witness who won't flatter kings."],
+          [:BERSI_GULLSONG, :happy, "Keep this honey-pine draught for the next hall that needs telling straight. Skaldfast remembers a tongue that won't flatter kings."],
           { :complete => true }
         ]],
         ["Let me gather my thoughts first.", [

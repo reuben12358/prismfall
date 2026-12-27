@@ -616,7 +616,7 @@ events:
     - 'Mothwell Boatman: Got a hero''s heart packed inside a flipper-sized frame. Will you help it grow into its legend?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C17_GIFT_1)
       then: []
-      else: ['Mothwell Boatman: It only settles next to another Water type. Bring one along and it''s yours.']
+      else: ['Mothwell Boatman: Plays shy in the reeds unless another Water type splashes beside the punt. Bring one along and it''s yours.']
     - if: pf_event_ready(:EW_C17_GIFT_1)
       then:
       - choices: [Take it., Not now.]
@@ -650,7 +650,7 @@ events:
     - 'Mothwell Shellfish Seller: Please, take this stubborn bivalve before I have to saw my stall in half!'
     - if: Prismfall::EventMons.cost_paid?(:EW_C17_GIFT_3)
       then: []
-      else: ['Mothwell Shellfish Seller: It sleeps the night through. Come by in daylight and it''s yours.']
+      else: ['Mothwell Shellfish Seller: Clamps tight till morning sun warms the market boards. Come by in daylight and it''s yours.']
     - if: pf_event_ready(:EW_C17_GIFT_3)
       then:
       - choices: [Take it., Not now.]

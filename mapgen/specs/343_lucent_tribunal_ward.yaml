@@ -381,7 +381,7 @@ events:
     - 'Tribunal Clerk: A unanimous writ of expulsion was signed at noon. Care to adopt a tiny rebel?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C12_GIFT_4)
       then: []
-      else: ['Tribunal Clerk: It took a knock out there. One Hyper Potion for it and it''s yours.']
+      else: ['Tribunal Clerk: Wing took a hard knock off the Tribunal spire-bell. Spare one Hyper Potion for it and it''s yours.']
     - if: pf_event_ready(:EW_C12_GIFT_4)
       then:
       - choices: [Take it., Not now.]

@@ -389,7 +389,7 @@ events:
     - 'Charwell Cook: It''s far too proud a knight to waste on my hearth. Will you give it a proper field?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C06_GIFT_1)
       then: []
-      else: ['Charwell Cook: It took a knock out there. One Super Potion for it and it''s yours.']
+      else: ['Charwell Cook: Singed a wingtip swatting at my soup kettle. One Super Potion for the burn and it''s yours.']
     - if: pf_event_ready(:EW_C06_GIFT_1)
       then:
       - choices: [Take it., Not now.]

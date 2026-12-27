@@ -125,7 +125,7 @@ events:
     - 'Glade Forager: Rimewood''s far too sharp a wind for a tiny crawler. Give it a warm corner of your travel pack?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C03_GIFT_8)
       then: []
-      else: ['Glade Forager: It only settles next to another Bug type. Bring one along and it''s yours.']
+      else: ['Glade Forager: Shivers straight under the moss unless another Bug type keeps it warm. Bring one along and it''s yours.']
     - if: pf_event_ready(:EW_C03_GIFT_8)
       then:
       - choices: [Take it., Not now.]

@@ -1499,7 +1499,7 @@ events:
     - 'Ironreach Miner: Folk laugh at ''em till they evolve into monsters. Want a nervous little scrap with huge promise?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C08_GIFT_2)
       then: []
-      else: ['Ironreach Miner: It hides till dark, mind. Come by at night and it''s yours.']
+      else: ['Ironreach Miner: Skittering little thief only sneaks out of the ore bins after dark. Wait till night and it''s yours.']
     - if: pf_event_ready(:EW_C08_GIFT_2)
       then:
       - choices: [Take it., Not now.]
@@ -1533,7 +1533,7 @@ events:
     - 'Ironreach Gardener: It fought too hard to spend its life choking on soot. Take it somewhere the sky''s actually blue?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C08_GIFT_3)
       then: []
-      else: ['Ironreach Gardener: It only settles next to another Grass type. Bring one along and it''s yours.']
+      else: ['Ironreach Gardener: Won''t uncoil its roots unless it smells another Grass type in your company. Bring one by and it''s yours.']
     - if: pf_event_ready(:EW_C08_GIFT_3)
       then:
       - choices: [Take it., Not now.]

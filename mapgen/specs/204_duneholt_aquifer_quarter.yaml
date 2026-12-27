@@ -64,13 +64,13 @@ events:
   name: Aquifer Quarter Sign
   at: [5, 17]
   post: false
-  text: DUNEHOLT — AQUIFER QUARTER. ← Terrace Bazaar · ↓ The Sinkwells · → Directorate Deep-Works.
+  text: DUNEHOLT — AQUIFER QUARTER. ← Terrace Bazaar · ↓ The Sinkwells · → Spire Deep-Works.
   fixed: true
 - type: sign
   name: Deep-Works Warning Sign
   at: [32, 28]
   post: false
-  text: DIRECTORATE DEEP-WORKS — BY LICENSE OF PRINCE-ELECTOR KASSAN. Authorized drill crews & Directorate officers only.
+  text: SPIRE DEEP-WORKS — BY LICENSE OF PRINCE-ELECTOR KASSAN. Authorized drill crews & Directorate officers only.
   fixed: true
 - type: event
   name: Meridian Foreman
@@ -2103,7 +2103,7 @@ events:
     - 'Aquifer Digger: We''re out of lime plaster and patience. Take this enthusiastic digger somewhere with sand to spare?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C05_GIFT_1)
       then: []
-      else: ['Aquifer Digger: It sleeps the night through. Come by in daylight and it''s yours.']
+      else: ['Aquifer Digger: Burrows six feet under once the desert cools at dusk. Come back in daylight and it''s yours.']
     - if: pf_event_ready(:EW_C05_GIFT_1)
       then:
       - choices: [Take it., Not now.]

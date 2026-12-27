@@ -113,7 +113,7 @@ events:
           in ten years.'
         - '\pf[VOSS,happy,,Aurelian Voss]Voss: Here. You''ll want one of these.'
         - {script: 'pfm_item(:BADGECASE, 1, "Badge Case")'}
-        - 'A slim brass case with eighteen empty settings. Stamped on the hinge: DIRECTORATE CONCORD.'
+        - 'A slim brass case with eighteen empty settings. Stamped on the hinge: LUMEN DIRECTORATE.'
         - '\pf[VOSS,neutral,,Aurelian Voss]Voss: We make them for the League anyway. Call it a welcome from a fellow traveler.'
         - '\pf[VOSS,neutral,,Aurelian Voss]Voss: And this, if you''ll take it. A Meridian Fellowship. A little money each month, a discount at any Mart. We give them
           to young trainers with promise.'
@@ -230,7 +230,7 @@ events:
           in ten years.'
         - '\pf[VOSS,happy,,Aurelian Voss]Voss: Here. You''ll want one of these.'
         - {script: 'pfm_item(:BADGECASE, 1, "Badge Case")'}
-        - 'A slim brass case with eighteen empty settings. Stamped on the hinge: DIRECTORATE CONCORD.'
+        - 'A slim brass case with eighteen empty settings. Stamped on the hinge: LUMEN DIRECTORATE.'
         - '\pf[VOSS,neutral,,Aurelian Voss]Voss: We make them for the League anyway. Call it a welcome from a fellow traveler.'
         - '\pf[VOSS,neutral,,Aurelian Voss]Voss: And this, if you''ll take it. A Meridian Fellowship. A little money each month, a discount at any Mart. We give them
           to young trainers with promise.'
@@ -347,7 +347,7 @@ events:
           in ten years.'
         - '\pf[VOSS,happy,,Aurelian Voss]Voss: Here. You''ll want one of these.'
         - {script: 'pfm_item(:BADGECASE, 1, "Badge Case")'}
-        - 'A slim brass case with eighteen empty settings. Stamped on the hinge: DIRECTORATE CONCORD.'
+        - 'A slim brass case with eighteen empty settings. Stamped on the hinge: LUMEN DIRECTORATE.'
         - '\pf[VOSS,neutral,,Aurelian Voss]Voss: We make them for the League anyway. Call it a welcome from a fellow traveler.'
         - '\pf[VOSS,neutral,,Aurelian Voss]Voss: And this, if you''ll take it. A Meridian Fellowship. A little money each month, a discount at any Mart. We give them
           to young trainers with promise.'
@@ -464,7 +464,7 @@ events:
           in ten years.'
         - '\pf[VOSS,happy,,Aurelian Voss]Voss: Here. You''ll want one of these.'
         - {script: 'pfm_item(:BADGECASE, 1, "Badge Case")'}
-        - 'A slim brass case with eighteen empty settings. Stamped on the hinge: DIRECTORATE CONCORD.'
+        - 'A slim brass case with eighteen empty settings. Stamped on the hinge: LUMEN DIRECTORATE.'
         - '\pf[VOSS,neutral,,Aurelian Voss]Voss: We make them for the League anyway. Call it a welcome from a fellow traveler.'
         - '\pf[VOSS,neutral,,Aurelian Voss]Voss: And this, if you''ll take it. A Meridian Fellowship. A little money each month, a discount at any Mart. We give them
           to young trainers with promise.'
@@ -581,7 +581,7 @@ events:
           in ten years.'
         - '\pf[VOSS,happy,,Aurelian Voss]Voss: Here. You''ll want one of these.'
         - {script: 'pfm_item(:BADGECASE, 1, "Badge Case")'}
-        - 'A slim brass case with eighteen empty settings. Stamped on the hinge: DIRECTORATE CONCORD.'
+        - 'A slim brass case with eighteen empty settings. Stamped on the hinge: LUMEN DIRECTORATE.'
         - '\pf[VOSS,neutral,,Aurelian Voss]Voss: We make them for the League anyway. Call it a welcome from a fellow traveler.'
         - '\pf[VOSS,neutral,,Aurelian Voss]Voss: And this, if you''ll take it. A Meridian Fellowship. A little money each month, a discount at any Mart. We give them
           to young trainers with promise.'

@@ -309,7 +309,7 @@ events:
     - 'Fernveil Messenger: Before it broadcasts the watch-words to the whole valley, please take this blabbermouth far away?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C03_GIFT_2)
       then: []
-      else: ['Fernveil Messenger: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+      else: ['Fernveil Messenger: Cheeky bird won''t take orders from anyone it hasn''t out-squawked in battle first. Ready to spar?']
     - if: pf_event_ready(:EW_C03_GIFT_2)
       then:
       - choices: [Take it., Not now.]

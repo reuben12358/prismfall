@@ -23,7 +23,7 @@ events:
   cost:
     kind: item
     item: POTION
-  cost_line: It took a knock out there. One {item} for it and it's yours.
+  cost_line: Scraped its chin on a rusted cleat earlier. Spare one {item} to patch it up, and it's yours.
 - id: EW_C01_GIFT_2
   kind: gift
   chapter: 1
@@ -43,7 +43,7 @@ events:
   decline: No rush, traveller. She's got six more lamp-posts to audit tonight anyway.
   cost:
     kind: night
-  cost_line: It hides till dark, mind. Come by at night and it's yours.
+  cost_line: She only pops out once the streetlamps catch fire. Come find us after dark and she's yours.
 - id: EW_C01_GIFT_3
   kind: gift
   chapter: 1
@@ -64,7 +64,7 @@ events:
   cost:
     kind: show
     type: NORMAL
-  cost_line: It only settles next to another {type} type. Bring one along and it's yours.
+  cost_line: It gets jumpy without another {type} type nearby to steady the breeze. Bring one along and it's yours.
 - id: EW_C01_GIFT_4
   kind: gift
   chapter: 1
@@ -84,7 +84,7 @@ events:
   decline: All right then. Somebody tell the grocer his turnips are down to a dozen.
   cost:
     kind: fight
-  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
+  cost_line: Stubborn rascal won't climb into a stranger's pack till it tests your team in a scrap first.
 - id: EW_C01_GIFT_5
   kind: gift
   chapter: 1
@@ -104,7 +104,7 @@ events:
   decline: Well, if you hear a brioche barking down the lane, you'll know I slipped up.
   cost:
     kind: day
-  cost_line: It sleeps the night through. Come by in daylight and it's yours.
+  cost_line: Snoozes right under the warm hearth all night long. Swing by in daylight and it's yours.
 - id: EW_C01_STATIC_1
   kind: static
   chapter: 1
@@ -230,7 +230,7 @@ events:
   decline: Right then. Back to weaving with iron thimbles on both hands.
   cost:
     kind: night
-  cost_line: It hides till dark, mind. Come by at night and it's yours.
+  cost_line: She tucks herself behind the oak beams till dusk. Drop by at night and she's yours.
 - id: EW_C02_GIFT_2
   kind: gift
   chapter: 2
@@ -251,7 +251,7 @@ events:
   cost:
     kind: show
     type: FAIRY
-  cost_line: It only settles next to another {type} type. Bring one along and it's yours.
+  cost_line: Little thing only swirls up happy beside another {type} type. Bring one by the shop and it's yours.
 - id: EW_C02_GIFT_3
   kind: gift
   chapter: 2
@@ -271,7 +271,7 @@ events:
   decline: No worries. One more quiet patrol won't hurt either of us.
   cost:
     kind: fight
-  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
+  cost_line: Four winters on watch made it picky. Let it test your squad's reflexes in a spar first.
 - id: EW_C02_GIFT_4
   kind: gift
   chapter: 2
@@ -291,7 +291,7 @@ events:
   decline: Suit yourself. Shed's safer with it in the rafters anyway.
   cost:
     kind: day
-  cost_line: It sleeps the night through. Come by in daylight and it's yours.
+  cost_line: Curls up deep in the dry driftwood once the sun drops. Catch us in daylight and he's yours.
 - id: EW_C02_GIFT_5
   kind: gift
   chapter: 2
@@ -312,7 +312,7 @@ events:
   cost:
     kind: item
     item: POTION
-  cost_line: It took a knock out there. One {item} for it and it's yours.
+  cost_line: Bruised a claw rolling cold river-clay all morning. Trade me one {item} for it and it's yours.
 - id: EW_C02_GIFT_6
   kind: gift
   chapter: 2
@@ -332,7 +332,7 @@ events:
   decline: No bother. It can keep glaring at the crows a while longer.
   cost:
     kind: fight
-  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
+  cost_line: Won't follow a new whistle until it's measured your team face to face. Give it a quick bout.
 - id: EW_C02_GIFT_7
   kind: gift
   chapter: 2
@@ -353,7 +353,7 @@ events:
   cost:
     kind: item
     item: POTION
-  cost_line: It took a knock out there. One {item} for it and it's yours.
+  cost_line: Nipped itself on my thorn-shears while raiding the ink shelf. One {item} to soothe it and it's yours.
 - id: EW_C02_STATIC_1
   kind: static
   chapter: 2
@@ -527,7 +527,7 @@ events:
   cost:
     kind: show
     type: WATER
-  cost_line: It only settles next to another {type} type. Bring one along and it's yours.
+  cost_line: Clams right shut unless it senses another {type} type beside you. Bring one down to the pier and it's yours.
 - id: EW_C03_GIFT_2
   kind: gift
   chapter: 3
@@ -547,7 +547,7 @@ events:
   - 20
   cost:
     kind: fight
-  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
+  cost_line: Cheeky bird won't take orders from anyone it hasn't out-squawked in battle first. Ready to spar?
 - id: EW_C03_GIFT_3
   kind: gift
   chapter: 3
@@ -567,7 +567,7 @@ events:
   decline: I'll keep a saucer of honey by the hearth for it a little longer, then.
   cost:
     kind: day
-  cost_line: It sleeps the night through. Come by in daylight and it's yours.
+  cost_line: Huddles tight in the wax comb after sundown. Come back in daylight and this little survivor's yours.
 - id: EW_C03_GIFT_4
   kind: gift
   chapter: 3
@@ -588,7 +588,7 @@ events:
   cost:
     kind: item
     item: POTION
-  cost_line: It took a knock out there. One {item} for it and it's yours.
+  cost_line: Took a bad bump sliding off a timber sling. Spare one {item} for its wing and it's yours.
 - id: EW_C03_GIFT_5
   kind: gift
   chapter: 3
@@ -608,7 +608,7 @@ events:
   - 93
   cost:
     kind: fight
-  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
+  cost_line: Master Renzo says earn your partner's respect in the ring—let this loudmouth test your team first.
 - id: EW_C03_GIFT_6
   kind: gift
   chapter: 3
@@ -629,7 +629,7 @@ events:
   cost:
     kind: item
     item: POTION
-  cost_line: It took a knock out there. One {item} for it and it's yours.
+  cost_line: Got its tail fin nicked on a barnacle piling. One {item} to mend it and it's yours.
 - id: EW_C03_GIFT_7
   kind: gift
   chapter: 3
@@ -649,7 +649,7 @@ events:
   decline: Fair enough. I'll warm its roost by the brazier tonight.
   cost:
     kind: night
-  cost_line: It hides till dark, mind. Come by at night and it's yours.
+  cost_line: She only flies dispatch once the Frostwick stars come out. Meet us at night and she's yours.
 - id: EW_C03_STATIC_1
   kind: static
   chapter: 3
@@ -835,7 +835,7 @@ events:
   decline: Right, back to pacing the marble lobby at forty miles an hour.
   cost:
     kind: fight
-  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
+  cost_line: Too proud to run messages for a slow trainer. Let it test your team's pace in a bout first.
 - id: EW_C05_GIFT_1
   kind: gift
   chapter: 5
@@ -855,7 +855,7 @@ events:
   decline: Splendid. Somebody hand me another bucket before the cellar floats away.
   cost:
     kind: day
-  cost_line: It sleeps the night through. Come by in daylight and it's yours.
+  cost_line: Burrows six feet under once the desert cools at dusk. Come back in daylight and it's yours.
 - id: EW_C05_GIFT_2
   kind: gift
   chapter: 5
@@ -876,7 +876,7 @@ events:
   cost:
     kind: item
     item: SUPERPOTION
-  cost_line: It took a knock out there. One {item} for it and it's yours.
+  cost_line: Caught a dry windburn out past the sand-berm. Hand over one {item} for it and it's yours.
 - id: EW_C05_GIFT_3
   kind: gift
   chapter: 5
@@ -896,7 +896,7 @@ events:
   decline: Hurry if you change your mind—the steward's sharpening his quill.
   cost:
     kind: fight
-  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
+  cost_line: Mean little snapper refuses to drop the rose stems unless your team beats it fair and square.
 - id: EW_C05_STATIC_1
   kind: static
   chapter: 5
@@ -989,7 +989,7 @@ events:
   cost:
     kind: item
     item: SUPERPOTION
-  cost_line: It took a knock out there. One {item} for it and it's yours.
+  cost_line: Singed a wingtip swatting at my soup kettle. One {item} for the burn and it's yours.
 - id: EW_C06_GIFT_2
   kind: gift
   chapter: 6
@@ -1009,7 +1009,7 @@ events:
   decline: Suit yourself. Plenty more muck left for it to wrestle down here.
   cost:
     kind: fight
-  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
+  cost_line: Bog silt breeds fighters, not lap-pets. Let it trade blows with your team before it leaves the mire.
 - id: EW_C06_STATIC_1
   kind: static
   chapter: 6
@@ -1089,7 +1089,7 @@ events:
   decline: Fair enough! Back to listening to my bellows clank in two-part harmony.
   cost:
     kind: fight
-  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
+  cost_line: Won't spin for a soft hand. Step up and let those gears test your team's mettle first.
 - id: EW_C07_GIFT_2
   kind: gift
   chapter: 7
@@ -1110,7 +1110,7 @@ events:
   cost:
     kind: item
     item: SUPERPOTION
-  cost_line: It took a knock out there. One {item} for it and it's yours.
+  cost_line: Scalded its talons dodging a steam-jet. Spare one {item} to cool it down and it's yours.
 - id: EW_C07_GIFT_3
   kind: gift
   chapter: 7
@@ -1130,7 +1130,7 @@ events:
   decline: I'll keep splashing cool bucket-water over its tank till you're ready.
   cost:
     kind: night
-  cost_line: It hides till dark, mind. Come by at night and it's yours.
+  cost_line: Glides best once the caldera updrafts cool after dark. Come back at night and it's yours.
 - id: EW_C07_STATIC_1
   kind: static
   chapter: 7
@@ -1241,7 +1241,7 @@ events:
   cost:
     kind: item
     item: HYPERPOTION
-  cost_line: It took a knock out there. One {item} for it and it's yours.
+  cost_line: Scratched its throat shrieking over the annealing furnace. One {item} for it and it's yours.
 - id: EW_C08_GIFT_2
   kind: gift
   chapter: 8
@@ -1261,7 +1261,7 @@ events:
   decline: Fair enough. Better tie my pry-bar to my belt then.
   cost:
     kind: night
-  cost_line: It hides till dark, mind. Come by at night and it's yours.
+  cost_line: Skittering little thief only sneaks out of the ore bins after dark. Wait till night and it's yours.
 - id: EW_C08_GIFT_3
   kind: gift
   chapter: 8
@@ -1282,7 +1282,7 @@ events:
   cost:
     kind: show
     type: GRASS
-  cost_line: It only settles next to another {type} type. Bring one along and it's yours.
+  cost_line: Won't uncoil its roots unless it smells another {type} type in your company. Bring one by and it's yours.
 - id: EW_C08_GIFT_4
   kind: gift
   chapter: 8
@@ -1302,7 +1302,7 @@ events:
   decline: I'll keep a bowl of warm broth on the stoop till you come back.
   cost:
     kind: fight
-  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
+  cost_line: Grief makes a bone club heavy. Stand your ground in a spar so it knows you won't crumble either.
 - id: EW_C08_GIFT_5
   kind: gift
   chapter: 8
@@ -1322,7 +1322,7 @@ events:
   decline: All right then, back to prying boulders out of the wheel spokes.
   cost:
     kind: day
-  cost_line: It sleeps the night through. Come by in daylight and it's yours.
+  cost_line: Wedges itself tight into the quarry wall till sunrise. Swing back in daylight and it's yours.
 - id: EW_C08_STATIC_1
   kind: static
   chapter: 8
@@ -1474,7 +1474,7 @@ events:
   decline: Back to guarding the vanilla vines with a watering can, then.
   cost:
     kind: night
-  cost_line: It hides till dark, mind. Come by at night and it's yours.
+  cost_line: Drops straight into the orchid mulch while the sun's up. Catch it at night and it's yours.
 - id: EW_C09_STATIC_1
   kind: static
   chapter: 9
@@ -1507,7 +1507,7 @@ events:
   cost:
     kind: show
     type: NORMAL
-  cost_line: It only settles next to another {type} type. Bring one along and it's yours.
+  cost_line: She only leaves the barn willingly if another {type} type walks beside her. Bring one along and she's yours.
 - id: EW_C10_GIFT_2
   kind: gift
   chapter: 10
@@ -1527,7 +1527,7 @@ events:
   decline: Right, back into the salt-barrel with you before you snip my coat.
   cost:
     kind: fight
-  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
+  cost_line: Snap-happy brute tore three cod nets getting here. Beat it in a fair bout and you've earned it.
 - id: EW_C10_GIFT_3
   kind: gift
   chapter: 10
@@ -1547,7 +1547,7 @@ events:
   decline: Great. Anybody know what an extinct crab eats for supper?
   cost:
     kind: day
-  cost_line: It sleeps the night through. Come by in daylight and it's yours.
+  cost_line: Tucks inside its shell whenever the harbour frost sets in at dusk. Come by in daylight and it's yours.
 - id: EW_C10_GIFT_4
   kind: gift
   chapter: 10
@@ -1568,7 +1568,7 @@ events:
   cost:
     kind: item
     item: HYPERPOTION
-  cost_line: It took a knock out there. One {item} for it and it's yours.
+  cost_line: Cold-chipped and stiff from all those centuries in blue ice. One {item} to warm it up and it's yours.
 - id: EW_C10_GIFT_5
   kind: gift
   chapter: 10
@@ -1588,7 +1588,7 @@ events:
   decline: Watch your shins on the next alley corner then, friend.
   cost:
     kind: fight
-  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
+  cost_line: Spines out at everyone who walks the seawall. Show it your team can handle the sting first.
 - id: EW_C10_STATIC_1
   kind: static
   chapter: 10
@@ -1728,7 +1728,7 @@ events:
   decline: Don't wait too long; the quartermaster's already measuring black powder.
   cost:
     kind: fight
-  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
+  cost_line: Won't stop chewing through our palisade unless a tougher squad puts it in its place first.
 - id: EW_C11_GIFT_2
   kind: gift
   chapter: 11
@@ -1748,7 +1748,7 @@ events:
   decline: Wonderful. Guess I'll learn to solder to high-voltage static.
   cost:
     kind: day
-  cost_line: It sleeps the night through. Come by in daylight and it's yours.
+  cost_line: Sparks quiet inside the breaker box all night. Come by in daylight when the shop's humming and it's yours.
 - id: EW_C11_STATIC_1
   kind: static
   chapter: 11
@@ -1810,7 +1810,7 @@ events:
   decline: It is patient. It will sit by the water until the right stride passes again.
   cost:
     kind: day
-  cost_line: It sleeps the night through. Come by in daylight and it's yours.
+  cost_line: Only sets its fan down to greet travellers while the lake catches sunlight. Return by day and it's yours.
 - id: EW_C12_GIFT_2
   kind: gift
   chapter: 12
@@ -1831,7 +1831,7 @@ events:
   cost:
     kind: item
     item: HYPERPOTION
-  cost_line: It took a knock out there. One {item} for it and it's yours.
+  cost_line: Got a nick across its hood ducking a stage-cart wheel. One {item} for the scratch and it's yours.
 - id: EW_C12_GIFT_3
   kind: gift
   chapter: 12
@@ -1851,7 +1851,7 @@ events:
   species: SHUPPET
   cost:
     kind: fight
-  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
+  cost_line: Fed on old grudges in the stacks too long. Beat it once so it learns to trust a living voice.
 - id: EW_C12_GIFT_4
   kind: gift
   chapter: 12
@@ -1872,7 +1872,7 @@ events:
   cost:
     kind: item
     item: HYPERPOTION
-  cost_line: It took a knock out there. One {item} for it and it's yours.
+  cost_line: Wing took a hard knock off the Tribunal spire-bell. Spare one {item} for it and it's yours.
 - id: EW_C12_GIFT_5
   kind: gift
   chapter: 12
@@ -1892,7 +1892,7 @@ events:
   decline: No hurry, traveller. Good fermenting never rushes anyway.
   cost:
     kind: night
-  cost_line: It hides till dark, mind. Come by at night and it's yours.
+  cost_line: Only pops its head out once the night dew cools the berry barrels. Come back after dark and it's yours.
 - id: EW_C12_GIFT_6
   kind: gift
   chapter: 12
@@ -1913,7 +1913,7 @@ events:
   cost:
     kind: show
     type: POISON
-  cost_line: It only settles next to another {type} type. Bring one along and it's yours.
+  cost_line: Bristles at strangers unless another {type} type vouches for them. Bring one along and it's yours.
 - id: EW_C12_STATIC_1
   kind: static
   chapter: 12
@@ -2067,7 +2067,7 @@ events:
   cost:
     kind: item
     item: FULLHEAL
-  cost_line: It took a knock out there. One {item} for it and it's yours.
+  cost_line: Crystalline petals chipped a touch when the geode cracked. One {item} to steady it and it's yours.
 - id: EW_C13_STATIC_1
   kind: static
   chapter: 13
@@ -2118,7 +2118,7 @@ events:
   cost:
     kind: item
     item: FULLHEAL
-  cost_line: It took a knock out there. One {item} for it and it's yours.
+  cost_line: Still a bit rattled from the restoration cradle. One {item} to settle its nerves and it's yours.
 - id: EW_C15_GIFT_2
   kind: gift
   chapter: 15
@@ -2138,7 +2138,7 @@ events:
   decline: Hang on—the streetlamps just dimmed again. Hurry back if you reconsider!
   cost:
     kind: night
-  cost_line: It hides till dark, mind. Come by at night and it's yours.
+  cost_line: Only slips off the flywheel busbars once the night shift powers down. Meet me after dark and it's yours.
 - id: EW_C15_GIFT_3
   kind: gift
   chapter: 15
@@ -2159,7 +2159,7 @@ events:
   cost:
     kind: show
     type: GRASS
-  cost_line: It only settles next to another {type} type. Bring one along and it's yours.
+  cost_line: Refuses to unclench from the brass unless another {type} type's right here. Bring one by and it's yours.
 - id: EW_C15_STATIC_1
   kind: static
   chapter: 15
@@ -2240,7 +2240,7 @@ events:
   cost:
     kind: show
     type: WATER
-  cost_line: It only settles next to another {type} type. Bring one along and it's yours.
+  cost_line: Plays shy in the reeds unless another {type} type splashes beside the punt. Bring one along and it's yours.
 - id: EW_C17_GIFT_2
   kind: gift
   chapter: 17
@@ -2260,7 +2260,7 @@ events:
   decline: Right—I'll set it back on the oak rack and try not to stare at it.
   cost:
     kind: fight
-  cost_line: It won't go with anybody it hasn't sized up. Let it have a go at your team first.
+  cost_line: A twilight-quenched blade only chooses a hand that can parry it. Cross steel with it once.
 - id: EW_C17_GIFT_3
   kind: gift
   chapter: 17
@@ -2280,7 +2280,7 @@ events:
   decline: Guess I'm selling mussels off an upturned barrel for another week.
   cost:
     kind: day
-  cost_line: It sleeps the night through. Come by in daylight and it's yours.
+  cost_line: Clamps tight till morning sun warms the market boards. Come by in daylight and it's yours.
 - id: EW_C17_GIFT_4
   kind: gift
   chapter: 17
@@ -2301,7 +2301,7 @@ events:
   cost:
     kind: item
     item: FULLHEAL
-  cost_line: It took a knock out there. One {item} for it and it's yours.
+  cost_line: Stubbed its tail bouncing down the stone stairs! One {item} to cheer it up and it's yours.
 - id: EW_C17_STATIC_1
   kind: static
   chapter: 17
@@ -2425,7 +2425,7 @@ events:
   cost:
     kind: show
     type: BUG
-  cost_line: It only settles next to another {type} type. Bring one along and it's yours.
+  cost_line: Shivers straight under the moss unless another {type} type keeps it warm. Bring one along and it's yours.
 - id: EW_C15_STATIC_3
   kind: static
   chapter: 15

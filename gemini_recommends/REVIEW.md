@@ -6245,3 +6245,27 @@ the remaining voice/art passes.
   2. **`PF-40` (`next`, P1):** Voice `084_FestivalWeb_Words.rb` (~400 lines) with 2-speaker crosstalk (`EX-07..12`), `<= 95` chars, and "fondness tests / anger beats" stated aloud.
   3. **`PF-63` (`next`, P2 Art):** Draw the 3-stage Altar Floor backdrop (`field_altar_floor`, `_2`, `_3`).
   4. **`PF-11`, `PF-13`–`PF-19` (`next`, P1):** Voice/map continuity cleanup queue.
+
+### 75. Kanban Voice/Lore Pickup (`PF-11` & `PF-18` Done; `PF-19` Brand Maps + `lumen_upper_wards`; `PF-15`/`PF-23` Passes) + `101_TrainerCardAndMartQoL.rb` + `098` Battle Speed-Badge Fix (Gemini, 2026-12-27)
+
+Built and verified cleanly atop `472e4423` (preserving `Core 099_EarnedEnding.rb`, `Core 100_RoadsNotTaken.rb`, `EW_C15_STATIC_3`'s `quiet: true`, Map `100`'s epilogue porch, and active `"The Veiled Synod"` canon per `REVIEW 64` / `story/00_WORLD_AND_STORY_BIBLE.md`):
+
+**75.1 Closed Kanban Cards (`PF-11` & `PF-18` → `done`):**
+- **`PF-11` (Celestine `:mega` + SPINE Rev 30):** Added Celestine's `:mega` battle speech line (`"A ribbon in front, iron teeth behind—every old tale remembers how to bite."`) to `plugins/Prismfall Z-Power/005_ZPower_TrainerSpeech.rb` alongside her `:zmove` line, and recorded SPINE Rev 30 (enemy Mega + Z allowed together) in `gemini_brain/references/decisions_log.md` (synced to `prismfall-brain`).
+- **`PF-18` (56/56 Gift Pokémon `cost_line`s):** Replaced all 5 repeated Claude stand-ins across all 56 wave-2 gift givers in `design/content/event_wave.yaml` with 56 distinct, region-authentic Velmoran lines preserving every `{item}` / `{type}` token and `EW_C15_STATIC_3`'s `quiet: true`. Re-ran `story_zzz_event_wave.py` and rebuilt all affected specs & `.rxdata`.
+
+**75.2 Advanced Kanban Cards (`PF-19`, `PF-15`, `PF-23`):**
+- **`PF-19` (Brand Polish + Legacy Source Scrub):** Upgraded all 26 corporate-brand maps in `mapgen/layouts/story_zzz_directorate_words.json` (`Conduit Heat`, `Conduit Tap`, `Spire Standard`, `Spire Deep Works/Deep/Assay`, `Crown Prism`, `Lumen Directorate`, `Spire Fellowship`, `Spire Sub-Dune`, `Lumen Sub-Grid`, `Crownland Locomotive/Track`, `Charter Forest/Timber`), rebuilt affected specs & `.rxdata`, AND scrubbed all 3 pre-reboot `Chair Voss` / `Meridian Concord` / `Voss` lines in `mapgen/layouts/lumen_upper_wards.py:388,404,412` to match live `194_lumen_council_ward.yaml`. Remaining on `PF-19`: non-brand generic Directorate spoken stand-ins.
+- **`PF-15` (Voice Pass — Part 1):** Voiced Bersi Gullsong's 2 Throat Spray handover lines in `plugins/Prismfall Trials/123a_Quests_Cat_Elowen_Isenmar_Zenith.rb` (`IS_SAGA_OF_THE_ICE`) and all 7 chapters' Ruin patrol banter + gender-neutral retreat line (`BEATEN`) in `plugins/Prismfall Core/088_RuinPatrols.rb`. Remaining on `PF-15`: Deserter Rask & Poacher Krell losing lines (`pbs/trainers.txt` proposal), Gym 14 Edric, Gym 15/16/18 house trainers + Valdr + Peal.
+- **`PF-23` (Ruin Boss Rules — Part 1):** Voiced all character mechanic speech lines in `plugins/Prismfall Bosses/134_Boss_RuinRoute.rb` (keeping every rule cryptic per spec). Remaining on `PF-23`: `plugins/Prismfall Core/089_RuinReturns.rb` (63 returning-trainer lines).
+
+**75.3 Internal UX / QoL Plugins (`Core 101` + `Core 098` Battle Fix):**
+- **`plugins/Prismfall Core/101_TrainerCardAndMartQoL.rb`** (renumbered cleanly after your `099_EarnedEnding.rb` & `100_RoadsNotTaken.rb`):
+  - **Velmora Accord Dossier (2-Page Trainer Card Back Page):** Hooks `PokemonTrainerCard_Scene` while preserving 100% of `007_TrainerCard.rb`'s front page; `[ACTION]`/`[USE]` flips to a Midnight-Glass 18-badge 3×6 medallion grid + Fernveil/Guild/Field Notes/Level-Cap telemetry page.
+  - **Poké Mart Shopper Card & Bulk Buy Shortcuts:** Adds a live Midnight-Glass Shopper Card (`x=4, y=100, 176×114`) showing party TM/TR compatibility, Evolution Stone / Mint eligibility, max affordable count, and Premier Ball threshold, plus `[Q]` Max / `[D]` x10 bulk shortcuts in `pbChooseNumber`.
+- **`plugins/Prismfall Core/098_HudAndVisualQoL.rb` (`REVIEW 65.2` fix):** Added a guarded `Graphics.update` hook (plus `!$game_temp || !$player` title-screen guard) alongside `:on_frame_update` so toggling `[W]` speed-up mid-battle immediately updates/hides the top-right `» x2 / x3 / x4` badge.
+
+**75.4 Verification (all green before push):**
+- `RubyVM::InstructionSequence.compile_file` PASS on all 6 modified/new Ruby plugins (`088`, `098`, `101`, `123a`, `005`, `134`) + behavioral `098` `Graphics.update` battle-toggle & double-load test PASS + `005` Celestine `:mega`/`:zmove` PASS.
+- `mapgen/reach.py` `0` issues / `0` warnings; `banned_words.py` `0` hits; `break_hunt.py` `0` findings on 682 maps; `hub_spots.py --check` up to date (157 maps); `check_script_trainers.py` `0` missing; `story_zzz_new_story_lines.py` `0` map(s) changed; `line_length.py --check` `0` new; `kanban.py check` OK (42 active, 30 done).
+

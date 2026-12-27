@@ -1617,7 +1617,7 @@ events:
     - 'Weaver: My shuttle''s still got tooth dents. Care to take a spirited little menace off the weaving floor?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C02_GIFT_1)
       then: []
-      else: ['Weaver: It hides till dark, mind. Come by at night and it''s yours.']
+      else: ['Weaver: She tucks herself behind the oak beams till dusk. Drop by at night and she''s yours.']
     - if: pf_event_ready(:EW_C02_GIFT_1)
       then:
       - choices: [Take it., Not now.]
@@ -1651,7 +1651,7 @@ events:
     - 'Confectioner: Customers keep trying to buy it by the ounce. Take the sweet little thing somewhere it can grow proper?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C02_GIFT_2)
       then: []
-      else: ['Confectioner: It only settles next to another Fairy type. Bring one along and it''s yours.']
+      else: ['Confectioner: Little thing only swirls up happy beside another Fairy type. Bring one by the shop and it''s yours.']
     - if: pf_event_ready(:EW_C02_GIFT_2)
       then:
       - choices: [Take it., Not now.]
@@ -1685,7 +1685,7 @@ events:
     - 'Night Watchman: My knees are retiring at month''s end, and it refuses to hang up the lantern. Give it a sharper watch?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C02_GIFT_3)
       then: []
-      else: ['Night Watchman: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+      else: ['Night Watchman: Four winters on watch made it picky. Let it test your squad''s reflexes in a spar first.']
     - if: pf_event_ready(:EW_C02_GIFT_3)
       then:
       - choices: [Take it., Not now.]

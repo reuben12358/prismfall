@@ -308,7 +308,7 @@ events:
   name: Tap Seven Notice
   at: [18, 13]
   post: false
-  text: 'DIRECTORATE STANDARD TAP No. 7 — SERVICE STAIR. AUTHORISED ENGINEERS ONLY. (Someone has scratched below it: OUR FIRE.)'
+  text: 'SPIRE STANDARD TAP No. 7 — SERVICE STAIR. AUTHORISED ENGINEERS ONLY. (Someone has scratched below it: OUR FIRE.)'
 - type: sign
   name: Hearthguild Plaque
   at: [11, 8]
@@ -594,7 +594,7 @@ events:
     - 'Slag Ward Smith: It wants bigger machinery to turn than my little hearth. Give it a real battle-field?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C07_GIFT_1)
       then: []
-      else: ['Slag Ward Smith: It won''t go with anybody it hasn''t sized up. Let it have a go at your team first.']
+      else: ['Slag Ward Smith: Won''t spin for a soft hand. Step up and let those gears test your team''s mettle first.']
     - if: pf_event_ready(:EW_C07_GIFT_1)
       then:
       - choices: [Take it., Not now.]

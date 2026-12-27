@@ -230,7 +230,7 @@ events:
   name: Caldera Overlook Plaque
   at: [17, 7]
   post: false
-  text: 'CALDERA RIM OVERLOOK — Below: Slag Ward & Directorate Standard Tap No. 7. Above: Forge Terraces & Hearthguild Bell-Tower.'
+  text: 'CALDERA RIM OVERLOOK — Below: Slag Ward & Spire Standard Tap No. 7. Above: Forge Terraces & Hearthguild Bell-Tower.'
 - type: sign
   name: Caldera Gate Oath Stone
   at: [16, 14]
@@ -500,7 +500,7 @@ events:
     - 'Caldera Gate Sentry: I can''t leave post to haul it sea-ward. Will you carry it back to clean water?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C07_GIFT_3)
       then: []
-      else: ['Caldera Gate Sentry: It hides till dark, mind. Come by at night and it''s yours.']
+      else: ['Caldera Gate Sentry: Glides best once the caldera updrafts cool after dark. Come back at night and it''s yours.']
     - if: pf_event_ready(:EW_C07_GIFT_3)
       then:
       - choices: [Take it., Not now.]

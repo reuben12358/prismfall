@@ -1080,7 +1080,7 @@ events:
     - 'Mill Quay Porter: Clearly it wants a wider voyage than hauling logs to Ebbmouth. Take a born deckhand?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C03_GIFT_4)
       then: []
-      else: ['Mill Quay Porter: It took a knock out there. One Potion for it and it''s yours.']
+      else: ['Mill Quay Porter: Took a bad bump sliding off a timber sling. Spare one Potion for its wing and it''s yours.']
     - if: pf_event_ready(:EW_C03_GIFT_4)
       then:
       - choices: [Take it., Not now.]

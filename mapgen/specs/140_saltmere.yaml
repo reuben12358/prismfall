@@ -1593,7 +1593,7 @@ events:
     - 'Net-Mender: My herring nets can''t survive another masterpiece, though. Reckon you could give this little carpenter a proper road?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C01_GIFT_1)
       then: []
-      else: ['Net-Mender: It took a knock out there. One Potion for it and it''s yours.']
+      else: ['Net-Mender: Scraped its chin on a rusted cleat earlier. Spare one Potion to patch it up, and it''s yours.']
     - if: pf_event_ready(:EW_C01_GIFT_1)
       then:
       - choices: [Take it., Not now.]

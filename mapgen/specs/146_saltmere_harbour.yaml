@@ -1686,7 +1686,7 @@ events:
     - 'Harbour Forecaster: Problem is, Saltmere''s all polite drizzle. It''s itching for real Velmoran weather—thunder, hail, the lot. Take it out yonder?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C01_GIFT_3)
       then: []
-      else: ['Harbour Forecaster: It only settles next to another Normal type. Bring one along and it''s yours.']
+      else: ['Harbour Forecaster: It gets jumpy without another Normal type nearby to steady the breeze. Bring one along and it''s yours.']
     - if: pf_event_ready(:EW_C01_GIFT_3)
       then:
       - choices: [Take it., Not now.]

@@ -552,7 +552,7 @@ events:
     - 'Scaldwater Bather: It''s followed my sandals ever since, hunting for a proper sky. Want a fearless little scrapper?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C07_GIFT_2)
       then: []
-      else: ['Scaldwater Bather: It took a knock out there. One Super Potion for it and it''s yours.']
+      else: ['Scaldwater Bather: Scalded its talons dodging a steam-jet. Spare one Super Potion to cool it down and it''s yours.']
     - if: pf_event_ready(:EW_C07_GIFT_2)
       then:
       - choices: [Take it., Not now.]

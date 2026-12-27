@@ -209,7 +209,7 @@ events:
   name: Meridian Scanner Plaque
   at: [22, 15]
   post: false
-  text: ◆ PRIORITY GUEST ◆ Welcome to Rimeholt. Warmth is a right. — Directorate Heat Services.
+  text: ◆ PRIORITY GUEST ◆ Welcome to Rimeholt. Warmth is a right. — Conduit Heat Services.
 - type: item
   name: Item (Hyper Potion)
   at: [8, 17]
@@ -236,7 +236,7 @@ events:
         pbWait(0.12)
 
         pbSEPlay("Mining ping", 60, 110)'}
-    - ◆ PRIORITY GUEST ◆ Welcome to Rimeholt, \PN. Warmth is a right. Directorate Heat Services.
+    - ◆ PRIORITY GUEST ◆ Welcome to Rimeholt, \PN. Warmth is a right. Conduit Heat Services.
     - {script: 'pfm_face("Gate Skald", :player)'}
     - Mind the ice past the towers. It's thin.
     - It's been thin since the summer. They say it's fine.
@@ -312,7 +312,7 @@ events:
     - 'Icewall Gate Scholar: A relic that stubborn deserves open horizons, not a chilly archive jar. Will you take it?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C10_GIFT_4)
       then: []
-      else: ['Icewall Gate Scholar: It took a knock out there. One Hyper Potion for it and it''s yours.']
+      else: ['Icewall Gate Scholar: Cold-chipped and stiff from all those centuries in blue ice. One Hyper Potion to warm it up and it''s yours.']
     - if: pf_event_ready(:EW_C10_GIFT_4)
       then:
       - choices: [Take it., Not now.]

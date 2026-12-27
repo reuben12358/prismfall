@@ -1078,7 +1078,7 @@ events:
     - 'Lamplighter: Saltmere''s lanes are too short for feet that lively. Fancy taking a bright-eyed scout along?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C01_GIFT_2)
       then: []
-      else: ['Lamplighter: It hides till dark, mind. Come by at night and it''s yours.']
+      else: ['Lamplighter: She only pops out once the streetlamps catch fire. Come find us after dark and she''s yours.']
     - if: pf_event_ready(:EW_C01_GIFT_2)
       then:
       - choices: [Take it., Not now.]
@@ -1112,7 +1112,7 @@ events:
     - 'Baker: Before a customer tries to butter its ears, would you take the little rascal on a real adventure?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C01_GIFT_5)
       then: []
-      else: ['Baker: It sleeps the night through. Come by in daylight and it''s yours.']
+      else: ['Baker: Snoozes right under the warm hearth all night long. Swing by in daylight and it''s yours.']
     - if: pf_event_ready(:EW_C01_GIFT_5)
       then:
       - choices: [Take it., Not now.]
