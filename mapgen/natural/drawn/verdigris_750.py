@@ -1,91 +1,90 @@
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.hand import *
-"""Verdigris: 'copper from the peaks, rain from the boughs; may both waters meet in peace.' Two streams, one off the peak behind the foundry
-and one out of the Elowen wood, meet in the middle of town.  The bell hangs on the point where they do; the market is on the bank below.
-West of the water: timber, tile and orchards.  East of it: brick under copper roofs."""
-h = Hand(72, 58, kit='shc')
-DIRT = ('auto', 'DirtDark', 'rejuvenation'); GRAVEL = ('auto', 'Gravel(G)', 'rejuvenation')
-W1 = ['nt_blossom', 'nt_blossom', 'nt_blossom', 'nt_tree_pink', 'nt_blossom']; P = ['nt_pine_a']
-WHITE, BLUE, RED, PINK, VIO, YEL = 4941, 4939, 5630, 5639, 5658, 5638
-# --- the land
-h.hill([(-1, -1), (24, -1), (24, 7), (21, 7), (21, 8), (15, 8), (15, 13), (8, 13), (8, 10), (-1, 10)])
-h.hill([(34, -1), (34, 9), (30, 9), (30, 15), (41, 15), (41, 18), (57, 18), (57, 15), (62, 15), (62, 12), (72, 12), (72, -1)])
-h.hill([(35, -1), (35, 4), (59, 4), (59, 6), (72, 6), (72, -1)], 2)
-h.fall(11, 12, 3); h.fall(34, 14, 3); h.fall(37, 3, 3)
-h.river([(7, -1), (8, 3), (12, 6.5), (12.5, 12)], [3, 3, 3, 3.2]); h.river([(38.5, -1), (38.5, 3)], 3)
-h.river([(12.5, 17), (13.5, 18.5), (18, 19.5), (25, 19.5), (29, 22), (32, 26)], [5, 4.4, 3, 3, 3, 4])
-h.river([(38.5, 7.5), (38.5, 9), (35.6, 11), (35.5, 14)], [4.4, 4, 3.4, 3])
-h.river([(35.5, 18), (36, 22), (34, 27), (32.5, 33), (33.5, 38), (37, 43), (37.5, 48), (36, 53), (36, 59)], [5, 4, 5, 5, 5, 5, 5, 6, 6])
-h.steps(50, 17, 3)
-# --- the ways
-h.road(DIRT, h.line([(-1, 31.5), (6, 31.5), (10, 33), (17, 33)], 3) | h.line([(18.5, 36), (18, 41), (18.5, 46)], 2.4) | h.line([(18.5, 46), (24, 46.4), (33, 46.4)], 2.8) | h.line([(18.5, 46), (13.5, 48.6)], 2.4))
-h.road(DIRT, h.line([(21, 17), (24, 16), (28, 17), (28.6, 19)], 2))
-h.road(GRAVEL, h.poly([(16, 32), (18, 29), (29, 29), (30, 31), (30, 36), (27, 37), (20, 37), (16, 35)]))
-h.road(GRAVEL, h.line([(35, 34), (44, 34), (48, 31.5), (57, 31.5), (62, 29.5), (73, 29.5)], 3) | h.line([(51.5, 20), (51.5, 31)], 2.8))
-h.road(DIRT, h.line([(56, 33), (56.4, 39), (52, 45), (42, 45.6)], 2.4))
-h.road(DIRT, h.poly([(44, 14), (47, 12), (61, 12), (60, 14), (55.5, 14), (55, 16.7), (45, 16.7)]))
-h.road(DIRT, h.box(45, 49, 52, 50) | h.box(45, 52, 52, 53))
-h.bridge(30, 32, 35, 35, 'stone'); h.bridge(20, 18, 21, 20, 'v'); h.bridge(33, 46, 36, 46, 'jetty')
-# --- the Elowen wood, both sides of its stream
-h.wood([(-3, -3), (6, -3), (7, 5), (4, 9), (-3, 9)], W1, at=(0, -1)); h.wood([(10, -3), (24, -3), (23.5, 4), (16, 5), (10, 3)], W1, at=(1, -1))
-h.trees('nt_blossom', (6, 7)); h.trees('nt_pine_pink', (21, 4), (15, 6), (4, 9), (9, 8))
-h.wood([(-3, 13), (4, 13), (6, 17), (6, 20), (4, 23), (3, 27), (-3, 27)], W1, at=(0, 13))
-h.trees('nt_blossom', (6, 22), (7, 17)); h.trees('nt_pine_pink', (4, 25), (9, 20), (2, 27))
-h.some(['nt_fern1', 'nt_bush1', 'nt_fern1'], (6, 15), (5, 27), (9, 17), (10, 18), (7, 25), (1, 29)); h.trees('nt_blossom', (29, 1), (31, 3)); h.trees('nt_pine_pink', (32, 6), (24, 4))
-# the dell between the hills
-h.wood([(24, -3), (33, -3), (33, 5), (29, 7), (24, 7)], ['nt_blossom', 'nt_blossom', 'nt_blossom'], at=(1, 0))
-h.trees('nt_blossom', (25, 11), (31, 18)); h.trees('nt_pine_pink', (28, 8), (31, 7), (24, 7), (31, 10), (32, 12)); h.trees('nt_tree_pink', (28, 12))
-h.some(['nt_fern1', 4941, 'nt_bush1'], (30, 8), (28, 10), (24, 9), (23, 11), (27, 9), (29, 7))
-# --- the point: the bell between the two waters
-h.put('pf_bellpost', 30, 17); h.put('pf_stonebench', 25, 14); h.put('pf_lantern', 23, 12)
-h.tile(WHITE, (29, 15), (30, 16), (31, 16), (28, 15), (30, 20)); h.tile(BLUE, (31, 20), (31, 21), (27, 15)); h.tile('mn_petals', (26, 13), (27, 14), (32, 20), (29, 14)); h.put('nt_shrub1', 24, 17)
-# rain-gatherer under the wood
-h.put('th_h', 16, 11); h.put('hb_barrel2', 19, 14); h.put('hb_barrel2', 20, 14); h.put('hb_barrel', 15, 15); h.some(['nt_fern1'], (15, 11), (19, 11), (22, 10)); h.put('nt_shrub0', 20, 10)
-# --- the market
-h.put('cv_pc', 19, 22); h.put('pf_fountain', 23, 31)
-h.put('pf_stall2', 26, 28); h.put('pf_stall3', 17, 34); h.put('hb_boxes', 20, 34); h.put('hb_boxes2', 29, 28)
-h.put('pf_planter1', 19, 29); h.put('pf_planter1', 24, 29); h.put('pf_lantern', 29, 29); h.put('lm_bench', 24, 36); h.put('pf_lantern', 17, 28)
-h.put('nt_shrub0', 27, 23); h.tile(YEL, (26, 25), (27, 25), (27, 26)); h.trees('nt_pine_pink', (17, 22))
-# the inn on the road
-h.put('sp_inn', 10, 21); h.put('pf_wagon', 5, 28); h.put('hb_barrel', 16, 27); h.put('hb_keg', 17, 28); h.put('pf_signpost', 14, 29); h.tree('tr_oak', 6, 24)
-h.tile(RED, (9, 28), (8, 28))
-# the tea house on the river
-h.put('sp_cafe', 24, 38); h.put('gl_tables', 29, 39); h.tile(PINK, (23, 43), (23, 42)); h.tile(VIO, (32, 45), (29, 44)); h.put('pf_lantern', 31, 41)
-h.put('th_a', 13, 37); h.put('hb_washline', 10, 38); h.tile(YEL, (12, 43), (12, 42)); h.tile(RED, (17, 43))
-h.put('hb_boat2', 37, 45); h.put('hb_barrel', 32, 43); h.put('hb_rope', 33, 47)
-# the green below the lane, and the wood that shuts the valley
-h.tree('tr_oak2', 25, 49); h.put('pf_logbench', 22, 50); h.trees('nt_blossom', (18, 52), (30, 51)); h.trees('nt_blossom', (28, 53), (15, 53), (21, 54)); h.trees('nt_pine_pink', (32, 53), (17, 50), (24, 54), (31, 49))
-h.some([VIO, 'gr_tuft1', VIO, 'gr_tuft0'], (28, 49), (29, 50), (29, 49), (24, 51), (21, 52), (20, 50)); h.some(['nt_fern1', 'nt_bush1'], (33, 51), (20, 53), (27, 52), (16, 49))
-h.wood([(-3, 57), (31, 57), (31, 61), (-3, 61)], W1, at=(0, 56))
-# the orchard
-h.put('th_w', 2, 36); h.tile(RED, (1, 41), (8, 41))
-h.rail(2, 45, 13, 55, gaps=[(13, 48), (13, 49)])
-for x in (3, 6, 9): h.trees('nt_olive', (x, 48), (x, 51), (x, 54))
-h.put('pf_hayrick', 9, 42); h.put('hb_boxes', 11, 43); h.trees('nt_pine_pink', (0, 43), (0, 40), (0, 36)); h.tree('nt_olive', 7, 34)
-# --- the east bank: mill, copper row, wire works
-h.put('eb_wheel0', 37, 23); h.put('th_k', 40, 22); h.put('nt_log', 41, 30); h.put('wr_sacks', 39, 28); h.put('wr_sacks', 39, 29)
-h.put('th_ac', 44, 20); h.put('th_ad', 54, 21); h.put('th_i', 58, 20); h.put('wh_a', 65, 16)
-h.put('pf_wlamp', 53, 26); h.tile(RED, (43, 31))
-h.put('gw_spool', 63, 23); h.put('gw_spool', 63, 25); h.put('gw_spool', 66, 25); h.put('lm_pylon', 63, 17)
-h.trees('nt_pine_pink', (40, 19), (70, 13), (70, 17)); h.some(['nt_rocks_s0', 'nt_rocks_s2'], (39, 20), (53, 20), (62, 18)); h.some(['nt_fern1', 'nt_bush1'], (42, 21), (62, 20), (70, 22), (71, 24), (56, 20))
-# the foundry and the adit it was built for
-h.put('wh_e', 47, 5); h.put('pf_minemouth', 42, 4); h.put('hb_crates4', 57, 12); h.put('lm_gen', 56, 9); h.put('lm_pylon', 60, 7)
-for t, x, y in (('v', 43, 7), ('v', 43, 8), ('ne', 43, 9), ('h', 44, 9), ('h', 45, 9), ('h', 46, 9)): h.tile('cv_rail_' + t, (x, y))
-h.tile('cv_cart', (45, 9)); h.put('wr_sacks', 45, 13); h.put('wr_sacks', 46, 13); h.put('wr_sacks', 45, 12); h.tile('nt_rocks_s2', (41, 8), (45, 7)); h.tile('nt_rocks_s0', (41, 7)); h.put('nt_boulder', 40, 12); h.tile('cv_tools', (46, 7))
-h.wood([(41, -3), (75, -3), (75, 4), (66, 4), (62, 2), (50, 1), (41, 1)], P, 2, 2, at=(0, -1), lean=(0, 1)); h.trees('nt_pine_a', (47, 1), (53, 2), (55, 1), (58, 2), (61, 3), (63, 2))
-h.trees('nt_pine_a', (35, 1), (68, 8), (70, 7), (66, 6), (70, 9), (64, 8), (62, 9)); h.some(['nt_bush1', 'nt_rocks_s0'], (67, 10), (65, 10), (64, 11))
-# south of the east road: two houses, their beans and their washing
-h.put('th_g', 42, 36); h.put('th_af', 48, 36); h.tile(BLUE, (47, 43), (51, 43)); h.tile(PINK, (41, 43)); h.put('hb_washline', 52, 41)
-h.trees('nt_blossom', (39, 38)); h.trees('nt_tree_pink', (52, 36)); h.rail(44, 48, 53, 55, gaps=[(47, 48), (48, 48)])
-for y in (49, 50, 52, 53):
-    for x in range(45, 53):
-        if (x, y) not in ((48, 49), (51, 53), (52, 53), (46, 52)): h.tile(4853 if y < 52 else 'gr_tuft2', (x, y))
-h.wood([(62, 34), (75, 33), (75, 61), (42, 61), (42, 57), (55, 57), (57, 52), (63, 51), (65, 46), (64, 43), (60, 41)], W1, at=(0, 33))
-h.trees('nt_blossom', (59, 37), (57, 43), (55, 48)); h.trees('nt_blossom', (60, 40), (61, 34)); h.trees('nt_pine_pink', (58, 36), (62, 43), (41, 52), (41, 55), (40, 50), (55, 52), (58, 50))
-h.put('nt_stump', 61, 45); h.tile(VIO, (60, 47), (63, 47)); h.tile(WHITE, (63, 46)); h.some(['nt_fern1', 'nt_bush1', 'nt_fern1'], (64, 45), (59, 45), (59, 41), (54, 46), (43, 55), (58, 39)); h.put('nt_log', 58, 34)
-# small growth, only where nobody mows: under walls, along the banks, round the trunks
-h.some(['gr_tuft0', 'gr_clover0', 'gr_tuft1', 'gr_clover1', 'gr_tuft2'], (8, 20), (9, 21), (5, 26), (1, 28), (2, 34), (9, 35), (10, 36), (22, 38), (21, 41), (22, 42), (23, 40), (32, 38), (15, 47), (16, 48), (14, 52), (15, 51), (26, 51), (27, 50), (23, 50), (30, 53), (40, 40), (40, 41), (39, 42), (41, 36), (46, 30), (43, 29), (54, 39), (53, 38), (54, 36), (59, 44), (61, 45), (60, 48), (62, 46), (41, 21), (39, 21), (22, 21), (23, 21), (28, 24), (25, 21), (17, 25), (18, 26), (16, 18), (17, 17), (23, 13), (22, 14), (36, 12), (39, 13), (41, 12), (42, 10), (65, 9), (64, 10), (61, 11), (64, 21), (62, 22), (70, 26), (59, 34), (60, 36))
-h.tile(4836, (34, 40), (34, 41)); h.tile(4845, (15, 19), (30, 24))
-for s, x, y, d in (('trainer_FOREMAN', 29, 19, 2), ('NPC 06', 18, 36, 2), ('NPC 19', 54, 13, 1), ('NPC 05', 28, 45, 2), ('trainer_ENGINEER', 65, 28, 1), ('NPC 14', 13, 31, 2), ('Followers/BRONZONG', 48, 14, 2), ('Followers/FLOETTE', 27, 31, 1)): h.who(s, x, y, {1: 4, 2: 2}[d])
+"""Verdigris, second drawing.  A town in the lap of a hill.  The hill comes down round it in low steps, two streams come over the steps, and they
+meet below the bell.  Old town and market on the west bank, the copper people's brick row on the east, the foundry on the shelf above them."""
+h = Hand(64, 52, 50, 'step', 5)
+ST = ('auto', 'Gravel Spring', 'pf'); DIRT = ('auto', 'DirtDark', 'rejuvenation')
+b, k, g, l, o, p, d, s = 'nt_blossom', 'nt_tree_pink', 'nt_dark_sh', 'nt_round_sh', 'tr_oak', 'nt_pine_pink', 'nt_pine_a', 'nt_dpine_sh'
+WH, BL, RE, PI, VI, YE, FE = 4941, 4939, 5630, 5639, 5658, 5638, 6857
+def lv(n, *c): h.ht[h.poly(c)] = n
+def up(t, *at):                                                                 # a plant two tiles tall, standing on y
+    a, c = dict(lily=(6844, 6852), rose=(6853, 6861), snow=(6863, 6871), leaf=(7055, 7063), fir=(7062, 7070), sap=(5614, 5622), cyp=(7071, 7079))[t]
+    for x, y in at: h.tile(a, (x, y - 1)); h.tile(c, (x, y))
+def ts(n, *at): h.trees(n, *at)
+# ------------------------------------------------ the hill
+h.ht[:] = 0
+lv(1, (0,0),(64,0),(64,44),(61,44),(61,45),(53,45),(53,46),(42,46),(42,45),(28,45),(28,46),(22,46),(22,47),(19,47),(19,48),(5,48),(5,47),(0,47))
+lv(2, (0,0),(64,0),(64,24),(58,24),(58,20),(56,20),(56,17),(33,17),(33,12),(34,12),(34,9),(33,9),(33,8),(23,8),(23,9),(18,9),(18,8),(12,8),(12,12),(3,12),(3,15),(0,15))
+lv(3, (0,0),(64,0),(64,21),(61,21),(61,18),(57,18),(57,16),(34,16),(34,13),(35,13),(35,8),(34,8),(34,7),(22,7),(22,8),(19,8),(19,7),(11,7),(11,11),(2,11),(2,13),(0,13))
+lv(4, (0,0),(64,0),(64,17),(63,17),(63,14),(59,14),(59,9),(57,9),(57,6),(24,6),(24,4),(14,4),(14,6),(10,6),(10,10),(5,10),(5,8),(0,8))
+lv(5, (0,0),(64,0),(64,12),(61,12),(61,7),(58,7),(58,4),(50,4),(50,5),(40,5),(40,3),(36,3),(36,5),(25,5),(25,2),(13,2),(13,3),(9,3),(9,9),(6,9),(6,5),(0,5))
+# ------------------------------------------------ the two waters
+h.fall(7, 8, 2, 5); h.fall(29, 4, 3, 5); h.fall(31, 44, 3, 2)
+h.wet |= h.box(7, 0, 8, 7) | h.box(29, 0, 31, 3)
+h.wet |= h.box(6, 13, 10, 15) | h.box(7, 14, 13, 16) | h.box(12, 15, 18, 17) | h.box(17, 16, 28, 18) | h.box(28, 9, 32, 11) | h.box(29, 9, 31, 20) | h.box(26, 17, 32, 20) | h.box(29, 21, 32, 36) | h.box(30, 35, 33, 40) | h.box(31, 39, 33, 44) | h.box(29, 46, 35, 48) | h.box(30, 47, 36, 51)
+h.steps(45, 15, 3, 2)
+# ------------------------------------------------ the ways
+h.road(ST, h.box(12, 27, 28, 30) | h.box(16, 30, 25, 33) | h.box(33, 27, 63, 29) | h.box(45, 17, 47, 27) | h.box(37, 29, 38, 40) | h.box(37, 39, 60, 40) | h.box(53, 29, 54, 40))
+h.road(DIRT, h.box(0, 28, 11, 30) | h.box(17, 19, 18, 26) | h.box(15, 34, 16, 42) | h.box(15, 41, 28, 42) | h.box(3, 39, 15, 40) | h.box(17, 13, 18, 15) | h.box(14, 14, 18, 15) | h.box(18, 14, 27, 15))
+h.road(DIRT, h.box(43, 11, 51, 14))
+h.bridge(29, 27, 32, 29, 'stone'); h.bridge(17, 15, 18, 18, 'v'); h.bridge(29, 41, 31, 41, 'jetty')
+# ------------------------------------------------ the houses
+for n, x, y in (('cv_pc', 19, 20), ('sp_inn', 11, 19), ('th_m', 12, 8), ('th_w', 5, 33), ('th_a', 18, 34), ('sp_cafe', 22, 35), ('eb_wheel0', 33, 21), ('th_k', 35, 19), ('th_ac', 39, 17), ('th_ad', 48, 18), ('th_i', 52, 17),
+                ('wh_e', 41, 3), ('th_g', 39, 31), ('th_af', 44, 31), ('th_n', 48, 31), ('wh_a', 56, 30)): h.put(n, x, y)
+# ------------------------------------------------ high ground: the Elowen wood in the west, firs in the east
+ts(b, (0, -1), (3, -1), (10, 0), (16, -1), (22, -1), (25, 0), (1, 2)); ts(k, (13, -1), (4, 1), (19, 0)); ts(g, (-2, 1), (-1, 5))
+ts(b, (2, 5)); ts(p, (5, 3), (25, 2), (27, 1), (11, 4), (16, 5), (22, 4)); ts(b, (18, 4)); ts(k, (-1, 9)); up('sap', (15, 5), (21, 6), (4, 7)); h.some([FE, 'nt_bush1'], (13, 5), (21, 5), (17, 6), (0, 7), (3, 8), (9, 1), (6, 2), (28, 3))
+ts(d, (41, 0), (43, 1), (45, 0), (47, 1), (40, 2), (32, 1), (34, 0), (36, -1), (38, 0), (32, -1), (49, 0), (51, 1), (53, 0), (55, 1), (57, 0), (59, 1), (61, 0), (62, 2), (60, 3), (62, 4), (58, 2), (56, -1), (52, -1), (60, -1), (36, 1)); ts(g, (62, 6)); ts(d, (62, 9), (63, 1))
+h.some([FE, 6893, 'nt_bush1'], (33, 3), (34, 3), (49, 3), (51, 3), (59, 5), (61, 6), (63, 9), (57, 3)); ts(d, (37, 3), (38, 3)); up('sap', (36, 4), (39, 4))
+# the steps down the east side, a tree to a ledge
+ts(d, (57, 10), (61, 14), (58, 14), (62, 18)); ts(p, (59, 18), (61, 21)); ts(b, (59, 21)); h.some([FE, 'nt_rocks_s0', WH], (59, 12), (60, 13), (60, 16), (62, 16), (58, 18), (63, 19), (63, 22), (58, 22))
+# ------------------------------------------------ the foundry shelf
+h.put('pf_minemouth', 36, 6)
+for t, x, y in (('v', 37, 9), ('v', 37, 10), ('ne', 37, 11), ('h', 38, 11), ('h', 39, 11), ('h', 40, 11)): h.tile('cv_rail_' + t, (x, y))
+h.tile('cv_cart', (39, 11)); h.put('sh_crates', 49, 8); h.put('hb_crates4', 52, 13); h.put('lm_gen', 52, 7); h.put('lm_pylon', 55, 7); h.put('wr_sacks', 42, 12); h.put('wr_sacks', 41, 12); h.put('wr_sacks', 42, 13); h.tile('nt_rocks_s2', (35, 11), (39, 8)); h.tile('nt_rocks_s0', (40, 7), (39, 9)); h.put('nt_boulder', 36, 13); h.tile('cv_tools', (40, 13)); h.put('hb_barrel', 51, 9); h.put('hb_barrel', 52, 9)
+up('fir', (54, 12), (55, 13), (39, 14)); h.tile(FE, (55, 14), (54, 14), (38, 14), (35, 14)); h.put('pf_wlamp', 44, 12)
+# ------------------------------------------------ the point, between the waters: the rain-gatherer's garden and the bell
+h.put('hb_barrel2', 17, 11); h.put('hb_barrel2', 18, 11)
+h.put('pf_bellpost', 27, 13); ts(k, (25, 10)); ts(b, (21, 10), (18, 9)); ts(p, (24, 9), (27, 9))
+h.tile(WH, (26, 13), (28, 13), (26, 12), (28, 12), (28, 14)); h.tile(BL, (25, 13), (25, 12), (28, 15)); h.tile(PI, (19, 13), (20, 13), (21, 13)); h.tile(YE, (20, 12)); h.put('pf_stonebench', 22, 13); h.tile('mn_petals', (24, 13), (23, 12), (26, 14), (19, 12), (24, 15)); h.tile(FE, (11, 13), (20, 11), (24, 12), (12, 14))
+# ------------------------------------------------ the west bank wood
+ts(b, (0, 15), (3, 16), (1, 18), (4, 19), (0, 21), (3, 22), (6, 21)); ts(k, (-2, 17), (6, 18)); ts(g, (-2, 20), (-2, 23)); ts(l, (1, 24)); ts(p, (4, 13), (1, 13), (8, 19), (5, 24), (9, 23), (3, 24))
+h.some([FE, 'nt_bush1', FE], (5, 16), (3, 19), (7, 17), (0, 17), (6, 24), (0, 26), (4, 27), (9, 21), (5, 13)); up('lily', (7, 26), (10, 18)); up('sap', (10, 21)); up('rose', (4, 26)); h.tile(WH, (8, 26), (2, 27), (1, 27)); h.tile(RE, (9, 26), (9, 27))
+# ------------------------------------------------ inn, alley, Center
+h.put('hb_barrel', 10, 24); h.put('hb_keg', 10, 26); h.put('pf_signpost', 11, 26); h.tile(BL, (26, 25), (27, 25), (26, 26)); ts(b, (26, 21)); ts(p, (27, 23)); h.tile(FE, (26, 23), (28, 26)); up('lily', (28, 22)); h.tile(PI, (27, 26))
+h.put('pf_planter1', 19, 27); h.put('pf_planter1', 23, 27)
+# the market
+h.put('pf_fountain', 18, 29); h.put('pf_stall2', 13, 28); h.put('pf_stall3', 25, 28); h.put('hb_boxes', 27, 29); h.put('hb_boxes2', 12, 28); h.put('hb_barrel', 16, 32); h.put('hb_keg', 17, 33)
+# the green corners of it: west with the old oak, east down to the river
+ts(o, (12, 32)); h.put('lm_bench', 13, 34); h.tile(RE, (12, 31), (15, 31), (15, 32)); h.tile(FE, (12, 34), (15, 33)); h.put('pf_lantern', 15, 29)
+ts(b, (26, 32)); h.tile(WH, (26, 31), (28, 31)); h.tile(BL, (27, 31), (28, 34)); h.tile(FE, (28, 32), (26, 34))
+# ------------------------------------------------ behind the market: two houses, tea on the bank
+ts(g, (12, 36)); h.tile(4853, (17, 36), (17, 38)); h.tile(4854, (17, 37), (17, 39)); h.tile(RE, (17, 40)); h.put('gl_tables', 27, 36); h.tile(PI, (27, 35), (28, 35)); up('rose', (29, 38))
+h.put('hb_boat2', 30, 39); h.tile('hb_rope', (28, 40)); h.tile('cs_wrock0', (32, 42)); h.tile('cs_wrock1', (31, 43)); ts(p, (26, 43)); ts(b, (18, 43), (21, 44)); ts(p, (24, 43)); h.tile(VI, (17, 44), (17, 45), (24, 45)); h.tile(FE, (21, 45), (25, 45), (28, 44)); up('snow', (29, 44))
+# ------------------------------------------------ the farm and its orchard on the edge of the drop
+h.tile(YE, (4, 38), (11, 38)); h.tile(RE, (4, 37)); h.put('hb_washline', 1, 36); ts(l, (1, 33)); ts(p, (0, 31), (4, 31), (0, 38)); ts(b, (-2, 34)); ts(b, (8, 31)); ts(p, (6, 31)); h.put('nt_shrub1', 10, 31); h.tile(FE, (3, 32), (11, 33), (3, 35), (0, 41))
+for x in (1, 4, 7, 10): ts('nt_olive', (x, 42))
+for x in (2, 5, 8): ts('nt_olive', (x, 44))
+h.fence(5, 13, 46); h.fence(0, 3, 45)
+h.put('hb_boxes', 13, 42); h.put('pf_hayrick', 12, 44); h.tile(FE, (0, 44), (15, 45), (16, 46)); h.tile(RE, (15, 44))
+# ------------------------------------------------ copper row
+h.put('wr_sacks', 34, 24); h.put('wr_sacks', 34, 25); h.put('nt_log', 33, 26); h.put('pf_wlamp', 44, 25); h.put('pf_wlamp', 39, 29); h.put('wr_supply', 58, 26); h.tile(RE, (39, 26), (40, 26)); h.tile(YE, (43, 26), (44, 26))
+h.tile(PI, (48, 26), (51, 26)); h.tile(VI, (52, 26), (55, 26)); up('fir', (56, 23), (56, 25)); h.tile(FE, (57, 25), (57, 24)); ts(b, (59, 24)); h.put('pf_signpost', 62, 25); h.tile(WH, (62, 26), (57, 26)); up('sap', (61, 24)); h.tile(FE, (33, 18), (34, 18), (38, 18)); h.put('nt_shrub0', 36, 17); up('fir', (38, 18))
+# ------------------------------------------------ the block below it
+h.put('nt_shrub1', 47, 30); h.put('nt_shrub0', 39, 30); h.put('nt_shrub1', 42, 30); h.tile(FE, (41, 30), (45, 30), (50, 30)); up('fir', (47, 36), (47, 38)); h.tile(RE, (47, 34)); h.put('nt_azalea0', 51, 30); up('cyp', (52, 34), (52, 38)); h.tile(PI, (52, 36), (52, 35)); h.tile(BL, (47, 33))
+ts(b, (34, 31), (34, 41)); ts(k, (34, 33)); ts(p, (35, 35), (34, 43)); h.put('lm_bench', 34, 38); h.tile(FE, (36, 30), (34, 36), (36, 40)); h.tile(WH, (34, 39), (36, 39), (35, 40)); up('lily', (33, 33), (36, 42)); h.put('pf_lantern', 36, 36)
+# wire works
+ts(d, (62, 32), (62, 35)); h.put('gw_spool', 57, 41); h.put('gw_spool', 59, 42); h.put('lm_pylon', 62, 37); ts(p, (55, 32)); h.tile(FE, (55, 31), (55, 35), (61, 42)); up('fir', (55, 37))
+# the beans and the washing over the drop
+h.road(DIRT, h.box(41, 42, 48, 43))
+for x in range(41, 49): h.tile(4853 if x not in (44,) else 'gr_tuft2', (x, 42)); h.tile('gr_tuft2' if x % 3 else 4854, (x, 43))
+h.put('hb_washline', 50, 42); h.tile(VI, (39, 42), (40, 42)); h.tile(FE, (55, 43), (39, 43), (49, 44)); h.put('nt_shrub1', 54, 41); up('rose', (62, 41)); h.tile(RE, (49, 42), (49, 43)); h.put('hb_barrel', 40, 42)
+# ------------------------------------------------ the wood below the town
+h.wood([(-3, 50), (29, 50), (29, 56), (-3, 56)], [b, b, b, k, g, b, l], at=(0, 50), lean=(0, 1)); h.wood([(37, 49), (68, 49), (68, 56), (37, 56)], [b, b, k, g, b, g], at=(1, 49), lean=(0, 1))
+ts(b, (1, 48), (8, 48), (23, 48), (38, 47), (45, 47), (48, 47), (61, 47)); ts(k, (19, 49), (57, 47)); ts(g, (4, 49), (12, 48), (41, 48), (54, 47)); ts(l, (15, 49), (51, 48)); up('sap', (11, 50), (44, 48), (22, 49)); up('snow', (0, 49), (53, 48)); h.tile(4853, (7, 50), (60, 48)); h.tile(4854, (18, 49), (37, 48))
+ts(p, (26, 47), (37, 46), (62, 45)); h.tile(FE, (40, 46), (50, 47), (24, 47), (6, 49)); h.tile(VI, (56, 46), (57, 46)); h.tile(WH, (43, 47), (26, 46))
+h.tile('mn_petals', (25, 32), (24, 33), (27, 34), (29, 31), (33, 31), (37, 32), (38, 34), (60, 27), (61, 28), (25, 19), (28, 24), (3, 28), (18, 42), (36, 41), (8, 14), (12, 15), (19, 11), (2, 24))
+h.tile('cs_wrock0', (30, 10), (10, 14)); h.tile('cs_wrock1', (31, 11), (8, 14)); h.tile('cs_wrock2', (29, 11), (7, 15)); h.tile(4836, (26, 18), (13, 16), (30, 33)); h.tile(4844, (27, 18), (27, 19), (15, 16), (30, 34), (29, 24))
+for s_, x, y, f in (('trainer_FOREMAN', 26, 15, 6), ('NPC 06', 14, 30, 2), ('NPC 19', 46, 12, 4), ('NPC 05', 25, 41, 2), ('trainer_ENGINEER', 57, 40, 2), ('NPC 14', 9, 29, 6), ('Followers/BRONZONG', 48, 13, 2), ('Followers/FLOETTE', 23, 31, 4)): h.who(s_, x, y, f)
 if __name__ == '__main__': h.paint(); h.picture(sys.argv[1], 0.75)

@@ -72,3 +72,14 @@ What maps made by a person do, and ours didn't:
 - **Open ground is left open.** A path has somewhere to go, and then it stops.
 
 `natural/hand.py` is a drawing board for this: it decides nothing. `natural/drawn/` has the first three, not in the game yet.
+
+**Reuben's ruling (2026-12-27): the research is for designing maps, not for writing programs that generate them.** Every map from here on is designed one at a time.
+
+### What Goldenleaf Town does, up close (Rejuvenation 82, the look he asked for, and it uses our own tiles)
+
+- **The hill is five or six low steps, one tile each, stacked and weaving**, not one tall band. Where two steps drift apart there's a ledge with a tree on it. Our set: 6108 to 6150 on the PF Rejuv sheet (`kit='step'`).
+- **There are no lawns.** What isn't street, house or water is a small planted block: trees at the back, tufts and flowers in front, a lamp or a barrel at the corner. Three clear cells side by side is about the most.
+- **Streams are three wide** and run straight, with a few turns. Six wide is a slab of blue.
+- **Houses touch, or nearly**, with a tree standing behind the roof and something at every door.
+- **Four colours of tree in one wood**: one main, one deeper, two greens.
+- **The test is the player's screen, not the map:** stand anywhere, and the 16 by 12 tiles round you should be a picture on their own.

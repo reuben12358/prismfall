@@ -21,7 +21,7 @@ class Hand:
         self.W, self.H, self.tid, self.kit = W, H, tid, kit
         self.ht = np.zeros((H, W), int); self.wet = np.zeros((H, W), bool); self.st = np.zeros((H, W), bool); self.cuts = []; self.stair = []; self.falls = []; self.decks = []
         self.roads = []; self.shades = []; self.tall = np.zeros((H, W), bool); self.items = []; self.singles = []; self.rng = np.random.RandomState(seed); self.people = []; self.lattice = set(); self.tilled = np.zeros((H, W), bool); self.taken = np.zeros((H, W), bool)
-        self.water = RC.vauto(water[2], water[1], 0); self.ground = K.SH_GRASS; self.R = len(K.KITS[kit]['rows'])
+        self.water = RC.vauto(water[2], water[1], 0); self.ground = K.SH_GRASS; self.R = 1 if kit == 'step' else len(K.KITS[kit]['rows'])
 
     WEEDS = {K.P1(n) for n in ('gr_tuft0', 'gr_tuft1', 'gr_tuft2', 'gr_clover0', 'gr_clover1', 'nt_fern1', 'nt_bush1')}
     # ---- shapes
@@ -110,8 +110,10 @@ class Hand:
             for y, x in np.argwhere(hi): L[0, y, x] = K.P1('%s_m%d%s' % (self.cave, min(3, max(0, dd[y, x] - 1)), 'ab'[int(r[y, x] < 9)]))
         wet = self.two(self.wet)
         for x, y, w, n in self.falls: wet[y:y + n, x:x + w] = False
-        self.wet = wet; sh = shapes(wet | self.fallmask()); m = K.RMap(W, H, self.tid, 1, kit=self.kit); m.ht = self.ht.copy(); m.L = L; m.cls[:] = ' '; m.stairs_at = list(self.cuts) + [(x, y, w, n) for x, y, w, n in self.falls]
-        m.cliffs(); self.pieces = m.pieces; cl = np.zeros((H, W), bool)
+        self.wet = wet; sh = shapes(wet | self.fallmask()); m = K.RMap(W, H, self.tid, 1, kit='sh3' if self.kit == 'step' else self.kit); m.ht = self.ht.copy(); m.L = L; m.cls[:] = ' '; m.stairs_at = list(self.cuts) + [(x, y, w, n) for x, y, w, n in self.falls]
+        if self.kit == 'step': self.steps1(L, m)
+        else: m.cliffs()
+        self.pieces = m.pieces; cl = np.zeros((H, W), bool)
         for x, y in m.pieces: cl[y, x] = True
         self.cl = cl
         for pm in self.shades:
@@ -176,6 +178,20 @@ class Hand:
             for x, y in c: n[y, x] += 1
             keep.append(it)
         self.deep = [(int(x), int(y)) for y, x in np.argwhere(n > 2)]; self.items = keep
+    STEP = dict(nw=6108, n=6109, ne=6110, w=6116, e=6118, sw=6136, s=(6137, 6138), se=6139, ise=6133, isw=6134, ine=6149, inw=6150)
+    def steps1(self, L, m):
+        """low steps in the ground, one tile high, the way Goldenleaf's hill is built: every edge sits on the high side"""
+        ht = np.pad(self.ht, 1, mode='edge'); K1 = self.STEP; m.pieces = {}
+        cut = {(xx, yy) for x, y, w, n in m.stairs_at for yy in range(y, y + n) for xx in range(x, x + w)}
+        for y in range(self.H):
+            for x in range(self.W):
+                if (x, y) in cut: continue
+                h = ht[y + 1, x + 1]; g = lambda dx, dy: ht[y + 1 + dy, x + 1 + dx] < h
+                S, N, W, E = g(0, 1), g(0, -1), g(-1, 0), g(1, 0)
+                k = ('sw' if S and W else 'se' if S and E else 's' if S else 'nw' if N and W else 'ne' if N and E else 'n' if N else 'w' if W else 'e' if E
+                     else 'ise' if g(1, 1) else 'isw' if g(-1, 1) else 'ine' if g(1, -1) else 'inw' if g(-1, -1) else None)
+                if k is None: continue
+                t = K1[k]; t = t[x % 2] if isinstance(t, tuple) else t; L[1, y, x] = t; m.pieces[(x, y)] = (k, 0, h)
     def foot(self, X, x, w): return shapes(np.array([[True] * w]), edge=False)[0, X - x]
 
     def fallmask(self):

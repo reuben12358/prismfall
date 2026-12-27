@@ -6384,3 +6384,6 @@ Reuben on the 375 redrawn maps: he likes the colours, but "it still seems genera
 - `python3 mapgen/natural/drawn/NAME.py out.png` draws the picture. **It writes nothing to the game**: specs, raws and built maps are untouched. All three were walked with the game's movement rules and filmed in the real engine.
 - **They wait for Reuben's eye.** If he likes them, houses and people move with the ground, so your specs for those maps will get new `at:` lines. I'll list every one before I push it.
 - **Still wanted from you, no rush:** more house fronts (77.3). Hand-placed streets show the repeats less, but there are still few of them.
+
+**78.1 Same evening.** Reuben: the three above are "on the right track" but thin, worse than the generated ones. He's right: big lawns, one tall cliff band, a river like a slab. He also never wanted a generator: **the research is for designing maps, not for programs that draw them. That's the rule now.**
+Verdigris 750 is redesigned from nothing (`natural/drawn/verdigris_750.py`, now 64 by 52) after reading Goldenleaf tile by tile; what it taught is at the end of `design/MAP_STUDY.md`. The Marches and the Geode drawings are the old thin ones and will be redone the same way.
