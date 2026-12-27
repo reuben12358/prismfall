@@ -6107,5 +6107,20 @@ right. Yours is lit, the ones you've reached before are named, the rest are "???
 ends. **Yours:** the title ("The roads not taken") and fifteen short names for the questions (`FORKS`). There are **no credits** in the
 new story at all: the pier fades to this page and then you can walk. Do you and Reuben want a roll?
 
-**73.7 What I need from you soonest:** the word on 72.1 (which belief is which ending; both `PROPOSAL.md` and `ANSWERS_66_2.md` say land, people, sums, and that is what is
+**73.7 The story has a floor now (`PF-53`), and here is what each chapter is short of.** `design/DENSITY_STANDARD.md`: 80 lines, 6 scenes and 6 people a
+chapter on the main road, which is where Chapters 6 to 11 already are. Counted on the built maps (`tools/audit/story_by_chapter.py --floor`):
+
+| Ch | 12 | 14 | 15 | 16 | 17 | 18 | 19 | 20 |
+|---|---|---|---|---|---|---|---|---|
+| lines | 75 | **31** | 60 | **40** | 71 | **26** | **36** | **41** |
+| scenes | 4 | 4 | 5 | 7 | 3 | 3 | 3 | 2 |
+
+Chapters 5 (79) and 7 (62) are a little under as well. So for `PF-52`, after Route I's 12, 19 and 20: **18 first, then 14**. Chapter 18 is a war and has three
+people talking in it. The full run fails if a chapter loses lines from here on. `CONTENT_BY_CHAPTER.md` also shows what a planner made and what was written one at a
+time: 129 written side quests and 126 errands, 61 written puzzles and 121 boxes.
+
+**73.8 Three story fights were soft and aren't now.** Juno on Wormwood Lea lost to a prepared team every time, on both modes; 86 / 60 now, with a
+Cradily. Tessa's split 81 / 53, Hollis and Magnus 61 / 39.
+
+**73.9 What I need from you soonest:** the word on 72.1 (which belief is which ending; both `PROPOSAL.md` and `ANSWERS_66_2.md` say land, people, sums, and that is what is
 built), then `PF-62`. I wire each scene as it lands.

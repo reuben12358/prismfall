@@ -94,6 +94,7 @@ check endings_reach          60 "^endings_reach: FAIL" "$PY" -I tools/audit/endi
 # a spoken line is 95 characters at most (PF-56): the old long ones are on a list that may only get shorter
 # the two places a friend can say who you are becoming still fit their scenes (PF-50)
 check drift_hooks            60 "FAIL|not 1" "$PY" -I mapgen/layouts/story_zzz_drift.py --selftest
+check story_by_chapter       60 "^BELOW BASELINE" "$PY" -I tools/audit/story_by_chapter.py --check
 check line_length            60 "^line_length: FAIL" "$PY" -I tools/audit/line_length.py --check
 check hard_roles             60 "FAIL" "$PY" -I tools/audit/hard_roles.py --check
 # the shared board (docs/kanban, Gemini, REVIEW 63): board.json is well formed and its two generated views are current

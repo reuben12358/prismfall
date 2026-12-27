@@ -26,6 +26,66 @@ Reuben, 2026-12-20: "at every point i would love for us to have more content tha
 
 Short of the target (bold): 0 cells, 0 items in all.
 
+## Written, and planned
+
+The table above counts both, because both games it is held against have both. Here they are apart: **written one at a time + filled in by a planner** (side puzzles: puzzle boxes; side quests: errands; event mons: the event wave and the boxes' prizes; puzzle mons: the boxes' prizes; optional areas: side caves). Chapters 19 and 20 have no gym and so no target.
+
+| Ch | side puzzles | side quests | event Pokémon | puzzle-gated Pokémon | optional areas |
+|---|---|---|---|---|---|
+| 1 | 1 + 2 | 7 + 11 | 5 + 14 | 0 + 2 | 3 + 8 |
+| 2 | 6 + 3 | 9 + 11 | 9 + 20 | 0 + 3 | 3 + 14 |
+| 3 | 13 + 2 | 8 + 10 | 5 + 21 | 0 + 2 | 8 + 7 |
+| 4 | 4 + 3 | 10 + 0 | 9 + 3 | 0 + 2 | 4 + 6 |
+| 5 | 4 + 3 | 7 + 8 | 4 + 11 | 0 + 3 | 6 + 7 |
+| 6 | 5 + 4 | 11 + 0 | 5 + 10 | 1 + 4 | 2 + 8 |
+| 7 | 1 + 18 | 5 + 9 | 3 + 13 | 0 + 4 | 6 + 9 |
+| 8 | 3 + 9 | 7 + 4 | 3 + 23 | 0 + 9 | 7 + 8 |
+| 9 | 1 + 9 | 9 + 2 | 10 + 4 | 0 + 2 | 8 + 6 |
+| 10 | 3 + 7 | 3 + 9 | 2 + 16 | 0 + 3 | 2 + 11 |
+| 11 | 0 + 6 | 6 + 3 | 6 + 7 | 0 + 2 | 6 + 1 |
+| 12 | 3 + 10 | 1 + 18 | 1 + 25 | 0 + 10 | 8 + 8 |
+| 13 | 5 + 7 | 11 + 0 | 10 + 10 | 2 + 7 | 2 + 11 |
+| 14 | 1 + 9 | 8 + 16 | 5 + 6 | 0 + 6 | 4 + 27 |
+| 15 | 2 + 8 | 2 + 11 | 4 + 13 | 0 + 5 | 2 + 17 |
+| 16 | 3 + 7 | 4 + 1 | 6 + 1 | 0 + 1 | 9 + 0 |
+| 17 | 3 + 10 | 5 + 11 | 3 + 17 | 0 + 6 | 5 + 12 |
+| 18 | 3 + 4 | 7 + 2 | 4 + 2 | 0 + 2 | 1 + 5 |
+| 19 | 0 + 0 | 8 + 0 | 3 + 0 | 0 + 0 | 0 + 0 |
+| 20 | 0 + 0 | 1 + 0 | 0 + 0 | 0 + 0 | 0 + 0 |
+| all | 61 + 121 | 129 + 126 | 97 + 216 | 3 + 73 | 86 + 165 |
+
+After the story: 9 episodes, 71 event Pokémon of their own (the Registry), and the Quorum's twenty fights. Not in any column.
+
+## The story itself
+
+What the main road tells (tools/audit/story_by_chapter.py): lines somebody says, scenes of four lines or more, the people who speak, the choices that are remembered. The floor is 80 lines, 6 scenes and 6 people a chapter (design/DENSITY_STANDARD.md); bold is under it.
+
+| Ch | lines | scenes | people | story choices | the Ruin route's own lines |
+|---|---|---|---|---|---|
+| 1 | 188 | 15 | 28 | 1 | - |
+| 2 | 108 | 12 | 16 | 2 | - |
+| 3 | 101 | 10 | 20 | 0 | - |
+| 4 | 111 | 10 | 13 | 1 | - |
+| 5 | **79** | 6 | 7 | 0 | - |
+| 6 | 95 | 7 | 12 | 1 | - |
+| 7 | **62** | 6 | 8 | 0 | - |
+| 8 | 83 | 6 | 10 | 1 | - |
+| 9 | 96 | 6 | 8 | 1 | - |
+| 10 | 103 | **5** | 12 | 3 | - |
+| 11 | 112 | 7 | 11 | 1 | - |
+| 12 | **75** | **4** | 8 | 2 | - |
+| 13 | 91 | 7 | 18 | 0 | 13 |
+| 14 | **31** | **4** | **3** | 0 | 14 |
+| 15 | **60** | **5** | 6 | 1 | 12 |
+| 16 | **40** | 7 | 8 | 0 | 43 |
+| 17 | **71** | **3** | 7 | 0 | 7 |
+| 18 | **26** | **3** | **3** | 1 | 21 |
+| 19 | **36** | **3** | **5** | 0 | 12 |
+| 20 | **41** | **2** | 11 | 2 | 14 |
+| all | 1609 | 128 | | 17 | 136 |
+
+That is 21,731 words of main story, an hour and a half or two of reading. The game's length is the rest of this page and the fights: any figure in hours is for somebody who does all of it, and nobody has timed it.
+
 ## What is counted, chapter by chapter
 
 - **Ch1** puzzles: d1_chime, box:c01_tog_1, box:c01_dia_2; quests: FAMILIAR_FACES, EL_FIRST_LESSON, EL_SCARECROW, EL_STOWAWAYS, SQ_LAPRAS_SONG, SQ_INES_TRUNK, CB_KAITO_1, ER_C01_1, ER_C01_2, ER_C01_3, ER_C01_4, ER_C01_5, ER_C01_6, ER_C01_7, ER_C01_8, ER_C01_9, ER_C01_10, ER_C01_12; Pokémon: EL_SCARECROW_SPAR, EL_SUDOWOODO, EL_TANDEMAUS, RB_FERRY_PANPOUR, EW_C01_STATIC_2, EW_C01_GIFT_3, EW_C01_EGG_1, EW_C01_GIFT_4, EW_C01_TRADE_1, EW_C01_STATIC_1, EW_C01_GIFT_2, EW_C01_GIFT_5, direct:103:RB Professor Larch:lines, EW_C01_STATIC_3, EW_C01_GIFT_1, EW_C01_TRADE_2, EW_C01_EGG_2, BOX_C01_TOG_1, BOX_C01_DIA_2
@@ -46,6 +106,8 @@ Short of the target (bold): 0 cells, 0 items in all.
 - **Ch16** puzzles: aurelia_bells, aurelia_sluices, aurelia_manifold, box:c16_tog_1, box:c16_dia_2, box:c16_seq_3, box:c16_rid_4, box:c16_log_5, box:c16_swa_6, box:c16_lev_7; quests: EL_DOLL_WHO_WAITED, ZE_RETURN_TO_SENDER, ZE_LAUREATE, NA_LIFT_STRIKE, ER_C16_1; Pokémon: direct:423:Burned-Stall Vendor (Morpeko Gift):pkmn, direct:825:Amaria:pk, direct:825:Titania:pk, direct:824:Amaria (Deliverer Cameo):LAPRAS, direct:824:Deliverer Lapras:LAPRAS, direct:824:Titania (Deliverer Cameo):LAPRAS, BOX_C16_TOG_1
 - **Ch17** puzzles: x5, sealed_stacks, mirror_maze, box:c17_tog_1, box:c17_dia_2, box:c17_seq_3, box:c17_rid_4, box:c17_log_5, box:c17_swa_6, box:c17_lev_7, box:c17_tog_8, box:c17_dia_9, box:c17_seq_10; quests: AS_KILNS_TWIN, AS_OLD_CINDER, NA_MOON_MARKET_DOGS, OS_TYRANT_HEART, NA_GUTTER_DEBTS, ER_C17_1, ER_C17_2, ER_C17_3, ER_C17_4, ER_C17_5, ER_C17_6, ER_C17_7, ER_C17_8, ER_C17_9, ER_C17_10, ER_C17_11; Pokémon: AS_OLD_CINDER, RB_GLOAMWOOD_URSALUNA, EW_C17_TRADE_3, EW_C17_STATIC_4, EW_C17_GIFT_1, EW_C17_GIFT_3, EW_C17_TRADE_2, EW_C17_STATIC_3, EW_C17_STATIC_2, direct:440:Ashkaar Deserter (Hatenna Hush Gift):pkmn, EW_C17_GIFT_2, EW_C17_GIFT_4, EW_C17_TRADE_1, EW_C17_STATIC_1, BOX_C17_TOG_1, BOX_C17_DIA_2, BOX_C17_SEQ_3, BOX_C17_RID_4, BOX_C17_LOG_5, BOX_C17_SWA_6
 - **Ch18** puzzles: quest:EL_TWILIGHT_CLOISTER, sorting_line, g18_heir, box:c18_tog_1, box:c18_dia_2, box:c18_seq_3, box:c18_rid_4; quests: PMD_S, EL_OLD_PINCER, EL_ENCORE, IS_CAUSEWAY_MATRIARCH, AS_BRAZIER_WRIT, EL_TWILIGHT_CLOISTER, AN_SHIV, ER_C18_1, ER_C18_2; Pokémon: EL_OLD_PINCER, IS_CAUSEWAY_MATRIARCH, RB_RIMED_KINGAMBIT, direct:861:Isenmar Boy (Goomy Puddle Gift):pkmn, BOX_C18_TOG_1, BOX_C18_DIA_2
+- **Ch19** puzzles: -; quests: NA_MEMORY_KATA, IS_SAGA_OF_THE_ICE, AS_DRAGONSWORN, CR_LOST_PROPERTY, CR_DELEGATION_DISPUTE, CR_MASQUE_INVITES, CR_HOLLIS_LEDGER, CR_VALENS_ERRAND; Pokémon: AS_BOSS_HAXORUS, direct:480:Arena Usher:pk, direct:499:Festival Sweets Baker:pk
+- **Ch20** puzzles: -; quests: CR_EIGHTEEN_SHRINES; Pokémon: -
 
 ## Not counted
 

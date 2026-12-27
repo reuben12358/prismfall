@@ -13,6 +13,16 @@ Source: `gemini_recommends/2026-11-22_bigjra-chapter-density-benchmark`. It benc
 | Trial quests wired (no stubs on built maps) | ≥ 3 |
 | Badge-tier encounter overlay | one per new badge |
 | Optional mini-dungeon | where the benchmark table lists one (Ch7, 12, 13, 16, 19) |
+| **Story lines on the main road** (added 2026-12-26) | ≥ 80 |
+| **Story scenes** (four lines or more) | ≥ 6 |
+| **People who speak in them** | ≥ 6 |
+
+**Why the last three.** The floor had trainers, fights and gifts and nothing for the story, and the late chapters show it: Chapter 1 has 188
+lines in 15 scenes, Chapter 18 has 26 in 3. Eighty is where Chapters 6 to 11 sit, so it asks the late game to be as full as the middle, not as
+the opening. Counted on the built maps by `tools/audit/story_by_chapter.py` (the table is in `design/CONTENT_BY_CHAPTER.md`); the full run
+fails if a chapter loses lines, and `--floor` says what each is short of. The Ruin route's own lines are counted apart and have no floor
+yet: on its road a chapter should hold its own against the same 80 once step 4 is written. It is a floor for how much is said, not a
+target for how long people talk: 95 characters a line still holds, and a scene played without words is worth more than four lines about it.
 
 The script's own "Density" section lists these, so map and PBS agents can build straight from it.
 
