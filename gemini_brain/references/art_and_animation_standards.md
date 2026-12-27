@@ -27,7 +27,7 @@ Every pixel-art PNG delivered to `graphics/` MUST pass:
 | **Overworld Walk Sheet** | `128×192` (`4×4` of `32×48`) | `16×24` / frame | Rows: Down, Left, Right, Up. Cols: Stand, StepL, Stand, StepR. Foot baseline `y=45` (px). **`Left == mirror(Right)` (`0.0%` pixel diff!)**. | `Graphics/Characters/<NAME>.png` |
 | **Player Movement Sheets** | `128×192` (walk/run/bike/surf); `384×320` (fish/surffish) | `16×24` | Run sheets MUST have **forward head-tilt parity** (`v4.0`). Anchor feet identically across walk/run/bike/surf/fish so zero jump on transition. | `Graphics/Characters/PLAYER_<X>_*.png` |
 | **4-Pose Acting Sheets** | `128×48` (or `4×4` `128×192`) | `16×24` / cell | Same `32×48` cell & `y=45` baseline as canonical OW; `0` foreign palette colours. Engine auto-detects `4×4` if `h >= 4 * cell_w`. | `Graphics/Characters/pose_<NAME>.png` |
-| **Dialogue Portraits** | `96×96` | `48×48` | See **`prismfall-portrait-standard` (v2)**: 100% original Prismfall characters born from canon (**ZERO Desolation `SHIV/NOVA/GARRET` reskins or `ImagePaths` templates**, strictly 1-by-1 solo craft, `72%–86%` fill, `24–32` hand-curated colors). Main cast (`CAST`) gets base approved first, then exprs 1-by-1; **Non-main cast gets ONE file `ID.png`**. | `Graphics/Portraits/<ID>[_<expr>].png` |
+| **Dialogue Portraits** | `96×96` | `48×48` | See **`prismfall-portrait-standard` (v3)**: Study Desolation (`SHIV/NOVA/GARRET`) + `JUNO` art level (`~78%–98%` tight close-up, `#000000`/ink-dark lashes & occlusion + selective colored outlines, `22–32` colors, ZERO blind Python face-repainting) applied to 100% original Prismfall characters (**ZERO Desolation `ImagePaths` reskins**), strictly 1-by-1. Main cast (`CAST`) gets base approved first; **Non-main cast gets ONE file `ID.png`**. | `Graphics/Portraits/<ID>[_<expr>].png` |
 | **VS Cut-in Bust** | `256×160` (or `256×136`) | `128×80` | Chest-up with prop/hand; bottom 136px shown (top 24px may crop). **Foes face LEFT** (top-right); **Players face RIGHT** (bottom-left). | `Graphics/EBDX/VS/<ID>.png` |
 | **Battlebacks (HD)** | `864×693` (or EBDX HD pair) | Painted/HD | Natural fields = **100% padless** (`PASS_PADLESS`, zero painted rings). Arenas = Frozen-Lake-aligned floorplates. | `Graphics/EBDX/Battlebacks/...` |
 | **Story CGs** | `512×384` | Full-screen | Locked-palette `_a` (opening) → `_b` (beat swap) with minimal background drift (`MAE < 1.5`). Keep key focal anatomy above `y=288` (above dialogue box!). | `Graphics/Pictures/cg_*.png` |
@@ -74,11 +74,15 @@ Learned from forensic pixel analysis of official B2W2 APNGs (Lance, Steven, Cher
 
 ---
 
-## 7. Original Prismfall Portrait Standard v2 (Reuben Lock, 2026-12-27 — Full Spec in `prismfall-portrait-standard`)
-- **ZERO Desolation Reskins (`PERMANENT BAN`):** NEVER pass `SHIV / NOVA / GARRET` (`desolation_refs.png`) in `ImagePaths` when generating or designing any Prismfall portrait! Forensic audit (2026-12-27) proved 15/29 legacy portraits cloned Desolation's jaw, ear, almond eye slits, L-hook nose, lip dot, and `y=0` scalping, while 13/29 Pack-4 leaders were stiff tiny 3/4-right mugshots; only `JUNO` (`1/29`) was genuinely original.
-- **Canon-First 1-by-1 Craft:** Build **1 character at a time** from `story/00_WORLD_AND_STORY_BIBLE.md`, `CANON.md`, and their actual dialogue scenes (with read-only hair/outfit color continuity from their OW/Battle Front). Vary camera angle (~30% direct near-frontal eye contact like `JUNO`, ~35% left, ~35% right), facial anatomy, age, expression, and lore lighting.
-- **Native `48×48` Hand-Sculpt (`exact2x` `96×96`):** Unified `72%–86%` opaque fill anchored to `y=47` native, `24–32` hand-curated colors (zero auto-quantized k-means skin mud!), hue-matched dark colored outlines (`0% #000000`, NO universal plum-maroon), hand-sculpted eyes with clean irises/catchlights (never run blanket isolated-light-pixel removers!).
-- **Negative Anti-Clone QA:** Every portrait QA sheet places `SHIV / NOVA / GARRET` in Row 1 strictly as a **NEGATIVE anti-clone check**, plus `JUNO` (soul benchmark), Before vs New, `1×` mock dialogue box fit, and `6×` pixel zoom.
+## 7. Original Prismfall Portrait Standard v3 (Reuben Lock, 2026-12-27 — Full Spec in `prismfall-portrait-standard`)
+- **Art-Level North Star (Study, Never Reskin):** Study **what makes Desolation (`SHIV / NOVA / GARRET`) and `JUNO` look awesome** — NEVER pass `SHIV / NOVA / GARRET` in `ImagePaths` to reskin them, AND NEVER flee from high-contrast anime craft into flat/soft/zoomed-out art!
+- **6 Empirical Pixel Laws of `SHIV / NOVA / GARRET / JUNO` (`96×96` = `48×48` `exact2x`, `22–32` colors):**
+  1. **Tight Face-and-Collar Close-Up (`~78%–98%` fill, chin at `y=39..45`):** Head commands the box (NO zoomed-out shoulders/chest!).
+  2. **Big `6–7px` Anime Eyes (`24–36` native px each):** Pure `#000000` / `Y<=12` upper lashes, `#ffffff` sclera & catchlights, vivid multi-tone irises, brows hugging `0–1px` above lashes.
+  3. **True Black / Ink-Dark Value Anchors (`DR = 249–255`):** DO NOT ban `#000000` on portraits — all 4 gold benchmarks use `40–269` `#000000` px + `236–351` `Y<20` px paired with hue-shifted selective colored outlines!
+  4. **Layered Hair Ribbons:** Distinct locks across forehead/temples with crisp 1px dark interior creases & cast forehead shadows.
+  5. **Clean Facial Planes + Bold Chin-Cast Shadow:** Pops cleanly in 3D at `1×`.
+  6. **Artist-First Pipeline (ZERO Blind Python Face-Repainting & ZERO Median-Blur Downsampling):** Iterate at concept stage until raw art radiates charisma next to `SHIV / NOVA / GARRET / JUNO`; extract with feature/lineart-preserving quantization; apply surgical micro-cleanup ONLY; judge FIRST on raw 0.2-second visual appeal inline beside `SHIV / NOVA / GARRET / JUNO` at `1×` and `3×`!
 
 ---
 
