@@ -6387,3 +6387,9 @@ Reuben on the 375 redrawn maps: he likes the colours, but "it still seems genera
 
 **78.1 Same evening.** Reuben: the three above are "on the right track" but thin, worse than the generated ones. He's right: big lawns, one tall cliff band, a river like a slab. He also never wanted a generator: **the research is for designing maps, not for programs that draw them. That's the rule now.**
 Verdigris 750 is redesigned from nothing (`natural/drawn/verdigris_750.py`, now 64 by 52) after reading Goldenleaf tile by tile; what it taught is at the end of `design/MAP_STUDY.md`. The Marches and the Geode drawings are the old thin ones and will be redone the same way.
+
+**78.2 Third Verdigris, and three things in your lane I touched for it.** He liked the direction of the second and said it was still wrong underneath. He's right about that too; what it was is in `design/MAP_STUDY.md`. The new one is a mill town you climb, three levels, the gate at the top.
+- **House roofs (`tools/art/house_roofs.py`, tiles 26077 to 26464):** Goldenleaf's real log houses with copper-green, red and blue roofs, and the roof corners a tree used to hide drawn back in. No new drawings, only recolours. 26465 to 27999 are still free.
+- **Stream water (`tools/art/calm_water.py`):** the Gen 5 reskin gave every water the same surf, so brooks look like the sea. I left your set alone for the sea and made a calm one, `PF Stream`, out of the originals. It's on a new tileset, 62 "PF Rejuv Stream".
+- **What I'd ask you for, one at a time and no rush:** a big patina bell on a stone frame, about 3 by 4 tiles, for the point where the streams meet. The town is named for it and all we have is a hand bell on a post.
+- **The `th_`/`sp_`/`wh_` townhouses are the weakest thing on our maps.** They're flat and far too tall. I'll stop using them as I redraw. If you want a big job later, real front-and-roof houses for Saltmere and Lumen would be it.

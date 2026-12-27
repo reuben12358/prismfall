@@ -51,7 +51,8 @@ AUTOS = [('rejuvenation', 126, 'Sea(Grass)'), ('rejuvenation', 126, 'DirtDark'),
          ('pf', 75, 'Saltmere Cobbles'), ('pf', None, 'Saltmere Flags'),           # map builder 8 (tileset 55)
          ('pf', 43, 'Salt Lake'), ('pf', 43, 'Sea Cave'), ('pf', 43, 'Cave Pool'),   # map builder 13 (tileset 57)
          ('pf', 43, 'Lock Water'),                                                     # map builder 13 (tileset 58, Gym 3)
-         ('pf', 43, 'Magma')]                                                          # Ch8 Tap Chamber (tileset 61)
+         ('pf', 43, 'Magma'),                                                          # Ch8 Tap Chamber (tileset 61)
+         ('pf', None, 'Stream'), ('pf', None, 'Stream Crest'), ('pf', None, 'Stream Fall'), ('pf', None, 'Stream Foot')]   # tools/art/calm_water.py (tileset 62)
 
 
 def _ice(x, y):
@@ -130,7 +131,7 @@ VBASE = 100000
 AUTO_TAG = {'Sea(Grass)': 7, 'Sea': 7, 'Ocean': 7, 'Sea deep': 5, 'Hoenn Sea': 7, 'Ocean(Terajuma)_2': 7,
             'Still water': 6, 'Still water - Copy': 6, 'stillwaterr4': 6, 'Still water grey': 6, 'Still water snow': 6,
             'Waterfall': 8, 'Waterfall (1)': 8, 'Waterfall crest': 9, 'Waterfall crest (T)': 9, 'Waterfall bottom': 7,
-            'Waterfall bottom (T)': 7}
+            'Waterfall bottom (T)': 7, 'Stream': 7, 'Stream Fall': 8, 'Stream Crest': 9, 'Stream Foot': 7}
 PREFIX = {'rejuvenation': 'RJ ', 'reborn': 'RB ', 'pf': 'PF '}
 # tileset id -> (name, autotile keys (game, name), biome note).  The sheet is shared.
 TILESETS = {
@@ -167,6 +168,9 @@ TILESETS = {
                             ('pf', 'Cave Pool')]),
     # Ch8: the Tap Chamber under Cindervault's Slag Ward (255): the earth cave kit (cdraw 'E') and the magma pit
     61: ('PF Rejuv Forge', [('pf', 'Magma'), ('pf', 'Cave Pool'), ('rejuvenation', 'Sea deep')]),
+    # the villages' second water: brooks and ponds without the surf (tools/art/calm_water.py)
+    62: ('PF Rejuv Stream', [('pf', 'Stream'), ('rejuvenation', 'DirtDark'), ('pf', 'Stream Crest'), ('pf', 'Stream Fall'), ('pf', 'Stream Foot'),
+                             ('pf', 'Gravel Spring'), ('rejuvenation', 'Dirt')]),
     55: ('PF Rejuv City', [('rejuvenation', 'Ocean'), ('rejuvenation', 'Sea deep'), ('rejuvenation', 'Sand shore_2'),
                            ('pf', 'Saltmere Cobbles'), ('pf', 'Saltmere Flags'), ('rejuvenation', 'DirtDark'),
                            ('pf', 'Gravel Spring')]),

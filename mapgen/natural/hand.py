@@ -11,15 +11,17 @@ from natural.shape import shapes, comps, grow
 from natural.show import draw
 from scipy import ndimage as ND
 
+import json as _j
+K.STAMPS.update(_j.load(open(os.path.join(_M, 'data', 'house_roofs.json'))))
 FENCE = dict(l=4875, m=4876, r=4877)
 RAIL = dict(nw=3499, n=3489, ne=3485, w=3480, e=3487, sw=3488, s=3489, se=3495)            # the timber paddock fence
 
 
 class Hand:
-    def __init__(self, W, H, tid=53, kit='sh3', seed=1, cave=None, water=('auto', 'Sea(Grass)', 'rejuvenation')):
-        self.cave = cave
+    def __init__(self, W, H, tid=53, kit='sh3', seed=1, cave=None, water=None):
+        self.cave = cave; water = water or (('auto', 'Stream', 'pf') if tid == 62 else ('auto', 'Sea(Grass)', 'rejuvenation'))
         self.W, self.H, self.tid, self.kit = W, H, tid, kit
-        self.ht = np.zeros((H, W), int); self.wet = np.zeros((H, W), bool); self.st = np.zeros((H, W), bool); self.cuts = []; self.stair = []; self.falls = []; self.decks = []
+        self.ht = np.zeros((H, W), int); self.lo = np.zeros((H, W), int); self.wet = np.zeros((H, W), bool); self.st = np.zeros((H, W), bool); self.cuts = []; self.stair = []; self.falls = []; self.decks = []
         self.roads = []; self.shades = []; self.tall = np.zeros((H, W), bool); self.items = []; self.singles = []; self.rng = np.random.RandomState(seed); self.people = []; self.lattice = set(); self.tilled = np.zeros((H, W), bool); self.taken = np.zeros((H, W), bool)
         self.water = RC.vauto(water[2], water[1], 0); self.ground = K.SH_GRASS; self.R = 1 if kit == 'step' else len(K.KITS[kit]['rows'])
 
@@ -112,7 +114,9 @@ class Hand:
         for x, y, w, n in self.falls: wet[y:y + n, x:x + w] = False
         self.wet = wet; sh = shapes(wet | self.fallmask()); m = K.RMap(W, H, self.tid, 1, kit='sh3' if self.kit == 'step' else self.kit); m.ht = self.ht.copy(); m.L = L; m.cls[:] = ' '; m.stairs_at = list(self.cuts) + [(x, y, w, n) for x, y, w, n in self.falls]
         if self.kit == 'step': self.steps1(L, m)
-        else: m.cliffs()
+        else:
+            m.cliffs(); tall = m.pieces
+            if self.lo.any(): h0, self.ht = self.ht, self.lo; self.steps1(L, m); self.ht = h0; m.pieces = {**m.pieces, **tall}
         self.pieces = m.pieces; cl = np.zeros((H, W), bool)
         for x, y in m.pieces: cl[y, x] = True
         self.cl = cl
@@ -120,7 +124,7 @@ class Hand:
             pm = self.two(pm & ~wet); s2 = shapes(pm)
             for y, x in np.argwhere(pm): L[0, y, x] = K.GRASS_PATCH[y % 2][x % 2][s2[y, x]]
         for y, x in np.argwhere(wet): L[1 if not cl[y, x] else 0, y, x] = self.water + sh[y, x]
-        W1, W2 = RC.vauto('rejuvenation', 'Waterfall', 0), RC.vauto('rejuvenation', 'Waterfall bottom', 0)
+        W1, W2 = (RC.vauto('pf', 'Stream Fall', 0), RC.vauto('pf', 'Stream Foot', 0)) if self.tid == 62 else (RC.vauto('rejuvenation', 'Waterfall', 0), RC.vauto('rejuvenation', 'Waterfall bottom', 0))
         for x, y, w, n in self.falls:
             one = np.zeros((H, W), bool); one[y:y + n - 1, x:x + w] = True; s2 = shapes(one, edge=False)
             for Y, X in np.argwhere(one): L[0, Y, X] = W1 + s2[Y, X]; L[1, Y, X] = 0; L[2, Y, X] = 0

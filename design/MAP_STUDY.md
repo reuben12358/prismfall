@@ -83,3 +83,15 @@ What maps made by a person do, and ours didn't:
 - **Houses touch, or nearly**, with a tree standing behind the roof and something at every door.
 - **Four colours of tree in one wood**: one main, one deeper, two greens.
 - **The test is the player's screen, not the map:** stand anywhere, and the 16 by 12 tiles round you should be a picture on their own.
+
+### What was still wrong underneath (2026-12-27, third Verdigris)
+
+Planting it properly wasn't enough. Reuben: "theres still plenty more things fundamentally wrong with it". What they were:
+
+- **Houses.** Our `th_*`, `sp_*` and `wh_*` fronts are pieced together by a script: flat, no roof shape, 4 wide and up to 9 tall. A house in these games is about as wide as it is tall, or wider, and you can see its roof. Use the real ones (`gl_*`, `sh_*`) or their new roofs (`tools/art/house_roofs.py`: `cu_`, `red_`, `blue_`).
+- **One family of buildings to a town**, and one thing they share. Here it's the copper roofs. The Center is red, the shop is blue, so you find them at once.
+- **Every door has a way to it**, and the way you walk passes the fronts. No street runs behind a row.
+- **High ground has to look high and be for something.** Three levels, real cliffs between them, steps where you need them, and the way on is at the top. A line in the grass isn't a hill.
+- **A stream isn't the sea.** `PF Stream` (tileset 62) is the calm water.
+- **Bunch things, then leave some calm.** A bed under a window, tools by the workshop door, nothing on the lawn between.
+- **The land changes as you climb:** pink wood at the bottom, orchards half way, firs at the top. You always know how high you are.
