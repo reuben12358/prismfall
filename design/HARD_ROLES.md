@@ -39,7 +39,7 @@ yet, or can't have at all: Gyarados before Gym 1. Don't compare them with these.
 |  | Roman (4) | 33% | 21% | Weavile: Taunt |
 |  | Roman (5) | 12% | 6% | Kingambit: Taunt |
 |  | Roman (6) | 4% | 0% | Weavile: Taunt |
-|  | Juno (6) | 100% | 100% | Roselia: Toxic Spikes, Whimsicott: Encore |
+|  | Juno (6) | 86% | 60% | Cradily: Stealth Rock, Roselia: Toxic Spikes, Whimsicott: Encore |
 |  | Juno (7) | 4% | 1% | Tsareena: Rapid Spin |
 |  | Juno (8) | 10% | 12% | Tsareena: Rapid Spin |
 |  | Vex (2) |  |  | Liepard: Taunt |
@@ -51,7 +51,7 @@ yet, or can't have at all: Gyarados before Gym 1. Don't compare them with these.
 |  | Hollis (2) | 33% | 21% | Magnezone: Reflect |
 |  | Hollis (3) |  |  | Empoleon: Stealth Rock, Magnezone: Reflect |
 |  | Hollis (4) | 2% | 0% | Magnezone: Reflect |
-|  | Tessa (2) | 96% | 83% | Alcremie: Encore |
+|  | Tessa (2) | 81% | 53% | Alcremie: Encore, Ampharos: Volt Switch |
 |  | Tessa (3) | 12% | 6% | Corviknight: Taunt |
 |  | Tessa (4) | 42% | 23% | Corviknight: Taunt |
 |  | Mila (2) | 30% | 24% | Beartic: Taunt |
@@ -73,7 +73,7 @@ yet, or can't have at all: Gyarados before Gym 1. Don't compare them with these.
 | Ch19 | Harlan (2) | 1% | 1% | Conkeldurr: Taunt |
 | Ch20 | Orin (1) | 3% | 0% | Milotic: Haze |
 | Ch20 | Orin (2) | 1% | 2% | Milotic: Haze |
-| Ch15 beside Hollis | Magnus (50) | 87% | 78% | Scizor: U-turn |
+| Ch15 beside Hollis | Magnus (50) | 61% | 39% | Scizor: U-turn |
 | Ruin | Bastian (96) | 38% | 13% | Aggron: Dragon Tail |
 | Ruin | Ysolde (96) | 1% | 3% | Mimikyu: Taunt |
 | Ruin | Tamsin (96) | 94% | 87% | Slitherwing: Whirlwind |

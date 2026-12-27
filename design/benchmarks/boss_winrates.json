@@ -214,11 +214,11 @@
   "R6JUN": {
    "label": "Ch6 Juno on Wormwood Lea (Swamp; the story goes on if you lose)",
    "STANDARD": [
-    90,
+    77,
     90
    ],
    "HARD": [
-    90,
+    54,
     90
    ]
   },
@@ -269,11 +269,11 @@
   "R10TES": {
    "label": "Ch10 Tessa's split, the Whalebone Road (Snowy Mountain; the story goes on if you lose)",
    "STANDARD": [
-    86,
+    73,
     90
    ],
    "HARD": [
-    75,
+    48,
     90
    ]
   },
@@ -368,11 +368,11 @@
   "R15HOLMAG": {
    "label": "Ch15 Hollis and Magnus (Factory, double)",
    "STANDARD": [
-    78,
+    55,
     90
    ],
    "HARD": [
-    70,
+    35,
     90
    ]
   },
