@@ -2,11 +2,11 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-27T10:25:57Z",
-    "base_commit": "67a63b90",
+    "updated_at": "2026-12-27T12:10:46Z",
+    "base_commit": "37ef9427",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
-    "next_id": 69,
+    "next_id": 71,
     "intake_policy": "Any agent (Gemini, Claude, or subagent) discovering a bug, continuity flaw, missing asset, balance issue, or concrete improvement adds it via `python3 -I docs/kanban/kanban.py add` (evidence-backed, deduplicated, tagged by kind & priority; max 3 unsolicited improvement cards per milestone)."
   },
   "columns": [
@@ -900,6 +900,44 @@
       ],
       "refs": [
         "gemini_recommends/2026-12-27_v9-step3-scriptbook/SCRIPTBOOK.md"
+      ]
+    },
+    {
+      "id": "PF-69",
+      "col": "backlog",
+      "agent": "gemini-maps",
+      "handoff": "Gemini · Maps/Deploy owns execution",
+      "prio": "P2",
+      "cat": "Maps & Sync",
+      "kind": "bug",
+      "discovered_by": "gemini",
+      "added_date": "2026-12-27",
+      "title": "Fix Map 320 Skyreach Mast Ward Layer-0 Black Bars Behind Beacon Towers",
+      "summary": "Columns (12, 6..9) and (27, 6..9) in Map320.rxdata have dark night-void Layer-0 tiles behind beacon towers next to sky tile 505, leaving 1-tile vertical black seams over pano_skyreach_clouds.png.",
+      "details": [
+        "Spotted during showcase map render of Map320. Clearing Layer 0 at (12,6..9) and (27,6..9) to 0 (matching adjacent sky cutouts) eliminates the visual seam cleanly."
+      ],
+      "refs": [
+        "maps_out/Data/Map320.rxdata"
+      ]
+    },
+    {
+      "id": "PF-70",
+      "col": "backlog",
+      "agent": "gemini-art",
+      "handoff": "Gemini · Art/Media owns execution",
+      "prio": "P2",
+      "cat": "Art & Media",
+      "kind": "bug",
+      "discovered_by": "gemini",
+      "added_date": "2026-12-27",
+      "title": "Regenerate Corrupted art/previews/33_gemini_dorian.gif & 33_gemini_tamsin.gif",
+      "summary": "Stale preview GIFs art/previews/33_gemini_dorian.gif and 33_gemini_tamsin.gif have corrupted neon-green/magenta palettes even though canonical graphics/Trainers/LEADER_DORIAN.png and LEADER_TAMSIN.png are clean.",
+      "details": [
+        "Discovered during showcase asset curation; rebuild or purge both stale preview GIFs so future tools and studios do not accidentally pull corrupted previews."
+      ],
+      "refs": [
+        "art/previews/33_gemini_dorian.gif"
       ]
     }
   ],

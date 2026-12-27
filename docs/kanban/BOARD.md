@@ -1,7 +1,7 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2026-12-27T10:25:57Z` · **Base Commit:** `67a63b90` · **Play Build:** `be108b2`
+> **Updated:** `2026-12-27T12:10:46Z` · **Base Commit:** `37ef9427` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
@@ -11,9 +11,9 @@
 | **Needs Reuben** (Decisions & ear/visual sign-offs) | 3 |
 | **In Progress / Review** (Active handoffs & live audits) | 2 |
 | **Next Up (Ready Now)** (Unblocked immediate work) | 12 |
-| **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 18 |
+| **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 20 |
 | **Blocked / On Hold** (Waiting on decisions or upstream) | 2 |
-| **Total Active Leftover** | **37** |
+| **Total Active Leftover** | **39** |
 | Recently Archived (`done`) | 35 |
 | Stale `TODO_QUOTA.md` Lines Audited | 9 |
 
@@ -23,8 +23,8 @@
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | **Reuben** | 3 | 0 | 0 | 0 | 3 |
 | **Gemini · Voice/Canon** | 9 | 5 | 1 | 3 | 0 |
-| **Gemini · Art/Media** | 10 | 2 | 0 | 8 | 0 |
-| **Gemini · Maps/Deploy** | 9 | 4 | 3 | 2 | 0 |
+| **Gemini · Art/Media** | 11 | 2 | 1 | 8 | 0 |
+| **Gemini · Maps/Deploy** | 10 | 4 | 4 | 2 | 0 |
 | **Gemini · Audio** | 2 | 1 | 0 | 1 | 0 |
 | **Joint · Claude+Gemini** | 4 | 2 | 1 | 1 | 0 |
 
@@ -71,7 +71,7 @@
 - **[P2 · task] `PF-63` (Gemini Art)** The Altar Floor's backdrop (three stages) and five lines (`gemini_recommends/REVIEW.md 73.2`)
   - Field Effects 150 is live on the Prism Arena's backdrop. It needs field_altar_floor and stages _2, _3 (cold blue, drained, gold), and five TODO(gemini) lines voiced. _(discovered by claude, 2026-12-27)_
 
-## Backlog (Polish & Ideas) (18)
+## Backlog (Polish & Ideas) (20)
 
 - **[P2 · improvement] `PF-22` (Gemini Voice)** Voice Reboot Story, Rumours & Legend Stand-In Pools (`TODO_QUOTA.md L96, L105-108, L139`)
   - Multiple Claude-built story layers and dialogue tables still carry functional stand-ins waiting for Gemini's prestige-media voice pass. _(discovered by claude, 2026-12-24)_
@@ -109,6 +109,10 @@
   - Expand Ruin Route past Rejuvenation Renegade's 10-hour bar with covert Ch 12-16 chapters, playable rival/Champion POV sections, and crew/guardian fights. _(discovered by claude, 2026-12-22)_
 - **[P3 · improvement] `PF-68` (Gemini Art)** Audit/Add Missing *_serious.png Portraits for 12 Multi-Portrait Cast Members (`gemini_recommends/2026-12-27_v9-step3-scriptbook/SCRIPTBOOK.md`)
   - Discovered during PF-62 scriptbook verification: JUNO, ILSA, HOLLIS, ROOK, BRANN, CORVIN, MAGNUS, ANJA, SIGRUN, CELESTINE, TAMSIN, and VEX lack *_serious.png files in graphics/Portraits/ and silently fall back to neutral ID.png when layouts call 'serious'. _(discovered by gemini, 2026-12-27)_
+- **[P2 · bug] `PF-69` (Gemini Maps)** Fix Map 320 Skyreach Mast Ward Layer-0 Black Bars Behind Beacon Towers (`maps_out/Data/Map320.rxdata`)
+  - Columns (12, 6..9) and (27, 6..9) in Map320.rxdata have dark night-void Layer-0 tiles behind beacon towers next to sky tile 505, leaving 1-tile vertical black seams over pano_skyreach_clouds.png. _(discovered by gemini, 2026-12-27)_
+- **[P2 · bug] `PF-70` (Gemini Art)** Regenerate Corrupted art/previews/33_gemini_dorian.gif & 33_gemini_tamsin.gif (`art/previews/33_gemini_dorian.gif`)
+  - Stale preview GIFs art/previews/33_gemini_dorian.gif and 33_gemini_tamsin.gif have corrupted neon-green/magenta palettes even though canonical graphics/Trainers/LEADER_DORIAN.png and LEADER_TAMSIN.png are clean. _(discovered by gemini, 2026-12-27)_
 
 ## Blocked / On Hold (2)
 
