@@ -29,16 +29,16 @@ Fights that only the Ruin route has are fought by its rules (Bosses 134). On Har
 | Gym 10 | Anja | 13% | 8% | Glalie: Spikes |
 | Gym 11 | Odessa | 10% | 2% | Corviknight: Defog |
 | Gym 12 | Ilsa | 12% | 7% | Gardevoir: Taunt |
-| Gym 13 | Bastian | 34% | 18% | Carbink: a Red Card |
+| Gym 13 | Bastian | 31% | 17% | Carbink: a Red Card |
 | Gym 14 | Ysolde | 23% | 4% | Chandelure: Trick, Gengar: Encore, Sableye: Encore, Sableye: Taunt |
 | Gym 15 | Magnus | 0% | 1% | Kingambit: Taunt, Magnezone: Volt Switch |
-| Gym 16 | Nyx | 34% | 8% | Grimmsnarl: Parting Shot |
+| Gym 16 | Nyx | 31% | 7% | Grimmsnarl: Parting Shot |
 | Gym 17 | Celestine | 42% | 23% | Mawile: Taunt, Togekiss: Encore |
 | Gym 18 | Sigrun | 3% | 0% | Garchomp: Dragon Tail, Garchomp: Stealth Rock |
 |  | Roman (1) | 28% | 19% | Gliscor: Stealth Rock |
 |  | Roman (2) | 53% | 41% | Weavile: Taunt |
 |  | Roman (3) | 14% | 7% | Gliscor: Stealth Rock, Weavile: Taunt |
-|  | Roman (4) | 24% | 12% | Weavile: Taunt |
+|  | Roman (4) | 1% | 0% | Weavile: Taunt |
 |  | Roman (5) | 0% | 0% | Kingambit: Taunt |
 |  | Roman (6) | 0% | 0% | Weavile: Taunt |
 |  | Juno (6) | 86% | 60% | Cradily: Stealth Rock, Roselia: Toxic Spikes, Whimsicott: Encore |
@@ -50,10 +50,10 @@ Fights that only the Ruin route has are fought by its rules (Bosses 134). On Har
 |  | Vex (5) | 9% | 6% | Honchkrow: Taunt |
 | Ch7 | Daro (1) | 44% | 24% | Magmortar: Clear Smog |
 |  | Hollis (1) | 39% | 27% | Magnezone: Reflect |
-|  | Hollis (2) | 24% | 12% | Magnezone: Reflect |
+|  | Hollis (2) | 1% | 0% | Magnezone: Reflect |
 |  | Hollis (3) |  |  | Empoleon: Stealth Rock, Magnezone: Reflect |
 |  | Hollis (4) | 1% | 0% | Magnezone: Reflect |
-|  | Tessa (2) | 61% | 49% | Alcremie: Encore, Ampharos: Volt Switch |
+|  | Tessa (2) | 68% | 49% | Alcremie: Encore, Ampharos: Volt Switch |
 |  | Tessa (3) | 0% | 0% | Corviknight: Taunt |
 |  | Tessa (4) | 0% | 0% | Corviknight: Taunt |
 |  | Mila (2) | 0% | 0% | Beartic: Taunt |
@@ -69,7 +69,7 @@ Fights that only the Ruin route has are fought by its rules (Bosses 134). On Har
 |  | Ilana (4) | 2% | 1% | Togekiss: Encore |
 |  | Ilana (5) | 49% | 23% | Garchomp: Stealth Rock, Milotic: Haze |
 | Ch18 | Ember-Marshal Kael | 50% | 39% | Chandelure: Taunt |
-| Ch18 | Flood-Marshal Yrsa | 36% | 27% | Glalie: Spikes |
+| Ch18 | Flood-Marshal Yrsa | 42% | 38% | Glalie: Spikes |
 | Ruin Ch19 | Astrid (2) | 1% | 0% | Avalugg: Rapid Spin |
 | Ch19 | Harlan (1) |  |  | Conkeldurr: Taunt |
 | Ch19 | Harlan (2) | 0% | 0% | Conkeldurr: Taunt |

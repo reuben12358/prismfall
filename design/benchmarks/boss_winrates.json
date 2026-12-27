@@ -137,11 +137,11 @@
   "G13": {
    "label": "Gym 13 Bastian (CRYSTAL_CAVERN)",
    "STANDARD": [
-    31,
+    28,
     90
    ],
    "HARD": [
-    16,
+    15,
     90
    ]
   },
@@ -170,11 +170,11 @@
   "G16": {
    "label": "Gym 16 Nyx (NEW_MOON, double)",
    "STANDARD": [
-    31,
+    28,
     90
    ],
    "HARD": [
-    7,
+    6,
     90
    ]
   },
@@ -269,7 +269,7 @@
   "R10TES": {
    "label": "Ch10 Tessa's split, the Whalebone Road (Snowy Mountain; the story goes on if you lose)",
    "STANDARD": [
-    55,
+    61,
     90
    ],
    "HARD": [
@@ -357,11 +357,11 @@
   "R15HOLROM": {
    "label": "Ch15 Hollis and Roman (Factory, double)",
    "STANDARD": [
-    22,
+    1,
     90
    ],
    "HARD": [
-    11,
+    0,
     90
    ]
   },
@@ -434,11 +434,11 @@
   "R18YRSA": {
    "label": "Ch18 Flood-Marshal Yrsa (Glass Dunes)",
    "STANDARD": [
-    32,
+    38,
     90
    ],
    "HARD": [
-    24,
+    34,
     90
    ]
   },

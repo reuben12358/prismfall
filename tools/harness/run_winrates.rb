@@ -502,7 +502,7 @@ if ENV["PRISM_FOE_NOMEGA"] == "1"
 end
 # Fought on the Ruin route and nowhere else, so with its rules on. Until 2026-12-27 you had to ask for them (PRISM_RUIN=1), and the benchmark
 # hadn't: Kaito's last stand read 42% where it's 1%.
-RUIN_ONLY = /_R\z|\AR14JUN\z|\AR16(ROMTES|REIMIL)\z|\AR20(TESMIL|REIROM)\z/
+RUIN_ONLY = /_R\z|\AR14JUN\z|\AR15HOLROM\z|\AR16(ROMTES|REIMIL)\z|\AR20(TESMIL|REIROM)\z/
 RESULTS = []
 ERRORS = []
 MODES.each do |mode|

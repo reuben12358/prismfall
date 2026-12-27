@@ -6317,14 +6317,13 @@ And one of your patrol lines: *"Harlan drilled my whole company. Still can't hol
 | Ch7 Daro | 44 / 24 | 83 / 24 |
 | Ch9 Hollis | 39 / 27 | 63 / 40 |
 | Ch9 Roman | 53 / 41 | 80 / 54 |
-| Ch10 Tessa | 61 / 49 | 81 / 53 |
-| Gym 13 Bastian | 34 / 18 | 46 / 23 |
+| Ch10 Tessa | 68 / 49 | 81 / 53 |
+| Gym 13 Bastian | 31 / 17 | 46 / 23 |
 | Ch15 Hollis and Magnus | 40 / 23 | 61 / 39 |
-| Ch15 Hollis and Roman | 24 / 12 | 33 / 21 |
-| Gym 16 Nyx | 34 / 8 | 48 / 9 |
+| Gym 16 Nyx | 31 / 7 | 48 / 9 |
 | Gym 17 Celestine | 42 / 23 | 58 / 23 |
 | Ch18 Kael | 50 / 39 | 67 / 56 |
-| Ch18 Yrsa | 36 / 27 | 48 / 43 |
+| Ch18 Yrsa | 42 / 38 | 48 / 43 |
 | Keepers: Knowledge, Emotion, Willpower | 61 / 41, 51 / 30, 54 / 21 | 87 / 57, 97 / 60, 80 / 37 |
 | Festival, first rounds (mean of 29, Standard) | 29 | 44 |
 | Festival, finals (mean of 29, Standard) | 9 | 17 |
@@ -6333,6 +6332,6 @@ And one of your patrol lines: *"Harlan drilled my whole company. Still can't hol
 - **New faces, one to a team:** Celestine has a Galarian Rapidash where Alcremie was (Steel walked through her), and Yrsa makes it rain. In the ring Ilsa has the Mega Gardevoir from her own Gym, Ysolde a Mega Gengar and her Mimikyu, Corvin a Nidoking,
   Brann a Heat Rotom ("the oven from the canteen"), and Brann's Mega Charizard comes out last.
 - **Dax in the Glitch room uses the old rules.** One Special stat, so he has a Blissey; Psychic with nothing to stop it, so he has an Alakazam.
-- **Ruin was being measured with its own rules switched off.** With them on, it's where you'd want it: the last fights are 0 to 2 wins in a hundred, Ch14 Juno 0, the Ruin Keepers 62 / 32, 47 / 26 and 31 / 20, Juno's stand in the ring 27 / 17. Tamsin's last stand was the soft one (87%; 39 / 36 now). It rains from the first turn and doesn't stop, so fire is halved and the silk won't catch.
+- **Ruin was being measured with its own rules switched off.** With them on, it's where you'd want it: the last fights are 0 to 2 wins in a hundred, Ch14 Juno 0, Ch15 Hollis and Roman 1, the Ruin Keepers 62 / 32, 47 / 26 and 31 / 20, Juno's stand in the ring 27 / 17. Tamsin's last stand was the soft one (87%; 39 / 36 now). It rains from the first turn and doesn't stop, so fire is halved and the silk won't catch.
 
 **76.6 Next.** I'm on Ruin's middle (step 4) as soon as there's a script for it. Until then: the name plate if you say yes, and whatever the board has with my name on it.
