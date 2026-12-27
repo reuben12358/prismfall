@@ -53,7 +53,7 @@ AUTOS = [('rejuvenation', 126, 'Sea(Grass)'), ('rejuvenation', 126, 'DirtDark'),
          ('pf', 43, 'Lock Water'),                                                     # map builder 13 (tileset 58, Gym 3)
          ('pf', 43, 'Magma'),                                                          # Ch8 Tap Chamber (tileset 61)
          ('pf', None, 'Stream'), ('pf', None, 'Stream Crest'), ('pf', None, 'Stream Fall'), ('pf', None, 'Stream Foot'),   # tools/art/calm_water.py (tileset 62)
-         ('pf', None, 'Copper'), ('pf', None, 'Copper Fall'), ('pf', None, 'Copper Foot')]                                 # and a stream that runs off copper (tileset 63)
+         ('pf', None, 'Copper'), ('pf', None, 'Copper Fall')]                                 # and a stream that runs off copper (tileset 63)
 
 
 def _ice(x, y):
@@ -133,7 +133,7 @@ AUTO_TAG = {'Sea(Grass)': 7, 'Sea': 7, 'Ocean': 7, 'Sea deep': 5, 'Hoenn Sea': 7
             'Still water': 6, 'Still water - Copy': 6, 'stillwaterr4': 6, 'Still water grey': 6, 'Still water snow': 6,
             'Waterfall': 8, 'Waterfall (1)': 8, 'Waterfall crest': 9, 'Waterfall crest (T)': 9, 'Waterfall bottom': 7,
             'Waterfall bottom (T)': 7, 'Stream': 7, 'Stream Fall': 8, 'Stream Crest': 9, 'Stream Foot': 7,
-            'Copper': 7, 'Copper Fall': 8, 'Copper Foot': 7}
+            'Copper': 7, 'Copper Fall': 8}
 PREFIX = {'rejuvenation': 'RJ ', 'reborn': 'RB ', 'pf': 'PF '}
 # tileset id -> (name, autotile keys (game, name), biome note).  The sheet is shared.
 TILESETS = {
@@ -173,8 +173,8 @@ TILESETS = {
     # the villages' second water: brooks and ponds without the surf (tools/art/calm_water.py)
     62: ('PF Rejuv Stream', [('pf', 'Stream'), ('rejuvenation', 'DirtDark'), ('pf', 'Stream Crest'), ('pf', 'Stream Fall'), ('pf', 'Stream Foot'),
                              ('pf', 'Gravel Spring'), ('rejuvenation', 'Dirt')]),
-    63: ('PF Rejuv Copper', [('pf', 'Stream'), ('rejuvenation', 'DirtDark'), ('pf', 'Copper'), ('pf', 'Copper Fall'), ('pf', 'Copper Foot'),
-                             ('pf', 'Gravel Spring'), ('rejuvenation', 'Dirt')]),
+    63: ('PF Rejuv Copper', [('pf', 'Stream'), ('rejuvenation', 'DirtDark'), ('pf', 'Copper'), ('pf', 'Copper Fall'), ('pf', 'Stream Foot'),
+                             ('pf', 'Gravel Spring'), ('pf', 'Stream Fall')]),
     55: ('PF Rejuv City', [('rejuvenation', 'Ocean'), ('rejuvenation', 'Sea deep'), ('rejuvenation', 'Sand shore_2'),
                            ('pf', 'Saltmere Cobbles'), ('pf', 'Saltmere Flags'), ('rejuvenation', 'DirtDark'),
                            ('pf', 'Gravel Spring')]),

@@ -4,7 +4,7 @@ board, and bells hung in it.  The crystals are our own in another colour, so a l
 
     python3 -I tools/art/hand_bits.py
 
-gd_spire_rose (2x3): the green spire in rose quartz.  vb_bell (4x3): the town's big bell, gone green.  vb_rack (5x3): three bells on one beam in the spray of the fall, one just cast, one half turned, one green.
+cw_*: the old stone wall made solid.  gd_spire_rose (2x3): the green spire in rose quartz.  vb_bell (4x3): the town's big bell, gone green.  vb_rack (5x3): three bells on one beam in the spray of the fall, one just cast, one half turned, one green.
 Takes blank cells of the PF Rejuv sheet from 27000; writes both copies of the sheet, the walk flags of every PF Rejuv tileset, mapgen/data/house_roofs.json."""
 import json
 import os
@@ -78,6 +78,30 @@ def main():
                 for t in sets: t['passages'][n], t['priorities'][n], t['terrain_tags'][n] = (15 if solid else 0), (0 if r == h - 1 else 1), 0
                 L[1][r][c] = n; n += 1
         stamps[name] = dict(w=w, h=h, layers=L, door=None, src=['rejuvenation', 71, 'bells'])
+    # Goldenleaf's old stone wall, as a wall nobody walks through (the originals are open ground on the sheet)
+    for name, src in (('cw_top', 4220), ('cw_face', 4226), ('cw_base', 4242), ('cw_w', 4201), ('cw_e', 4205)):
+        y, x = cell(src); q = sheet[y:y + 32, x:x + 32].copy(); y, x = cell(n); sheet[y:y + 32, x:x + 32] = q
+        for t in sets: t['passages'][n], t['priorities'][n], t['terrain_tags'][n] = 15, 0, 0
+        stamps[name] = dict(w=1, h=1, layers=[[[0]], [[n]], [[0]]], door=None, src=['rejuvenation', 82, 'old wall']); n += 1
+    # the beam and the legs of the timber bridge, which nobody walks on; and the red steps in the violet rock's own colours
+    for name, src in [('pr_beam%d' % i, 4272 + i) for i in range(3)] + [('pr_leg%d' % i, 4296 + i) for i in range(3)] + [('st_dark%d' % i, 13952 + i) for i in range(3)]:
+        y, x = cell(src); q = sheet[y:y + 32, x:x + 32].copy(); y, x = cell(n)
+        if name.startswith('st_'):
+            t = q[..., :3].astype(float).mean(2, keepdims=True) / 255; a, b, c = (np.array(v, float) for v in ((40, 38, 58), (134, 132, 164), (206, 208, 232)))
+            q[..., :3] = np.where(t < 0.5, a + (b - a) * t * 2, b + (c - b) * (t * 2 - 1)).clip(0, 255) // 8 * 8
+        sheet[y:y + 32, x:x + 32] = q
+        for t in sets: t['passages'][n], t['priorities'][n], t['terrain_tags'][n] = (0 if name.startswith('st_') else 15), 0, 0
+        stamps[name] = dict(w=1, h=1, layers=[[[0]], [[n]], [[0]]], door=None, src=['rejuvenation', 82, 'bridge and steps']); n += 1
+    # where the copper stream runs into clean water the two mix: see-through tints, one for every way the mix can fall across a tile (0, 1 or 2 at each corner)
+    mid = [np.array(Image.open(os.path.join(os.path.dirname(SHEETS[0]), '../Autotiles/PF %s.png' % a)).convert('RGBA'))[72:88, 40:56, :3].reshape(-1, 3).mean(0) for a in ('Copper', 'Stream')]
+    u = (np.arange(32) + 0.5) / 32; X, Y = np.meshgrid(u, u)
+    for k, rgb in zip('gb', mid):
+        for c in range(1, 81):
+            a, b, d, e = c // 27, c // 9 % 3, c // 3 % 3, c % 3                                    # nw ne sw se
+            q = np.zeros((32, 32, 4), np.uint8); q[..., :3] = rgb.round(); q[..., 3] = (((a * (1 - X) + b * X) * (1 - Y) + (d * (1 - X) + e * X) * Y) * 0.25 * 255).round()
+            y, x = cell(n); sheet[y:y + 32, x:x + 32] = q
+            for t in sets: t['passages'][n], t['priorities'][n], t['terrain_tags'][n] = 15, 0, 7
+            stamps['mix_%s%d' % (k, c)] = dict(w=1, h=1, layers=[[[0]], [[n]], [[0]]], door=None, src=['own', 0, 'two waters']); n += 1
     im = Image.fromarray(sheet)
     for s in SHEETS: im.save(s)
     json.dump(reg, open(REG, 'w')); json.dump(stamps, open(OUT, 'w'), separators=(',', ':')); print('hand_bits: %d tiles from %d' % (n - FIRST, FIRST))

@@ -6,7 +6,38 @@ Studied from the map files themselves: the towns, routes and caves of Emerald an
 Tectonic (an Essentials fangame with an open repo). Tiles may come from other games.
 **Layouts never do**: nothing here is traced, only measured.
 
-## What each thing is for (2026-12-27). Read this first
+## How the ground is built (2026-12-28). Read this before the rest
+
+Reuben, on the maps below: "I am questioning the damn architecture". He was right, and the fault was one thing under all the others: **our cliffs were the wrong kind.** We drew one wall three tiles tall with a flat lawn on top, and it began and
+ended in the middle of a field. No game does that. This is read tile by tile out of Emerald (Routes 111, 112, 113, 114, 115, Fallarbor, Meteor Falls, Victory Road), Rejuvenation's Goldenleaf and Tectonic. To be sure of it I rebuilt the hill of Route 114 with our
+tiles, as practice only; it isn't in the game.
+
+**1. One step up is one tile of rock.** It lies on the high side of the line and goes all the way round: a lit wall on the west, a dark one on the east, a face to the south, a thin rim to the north, with a corner piece at every turn.
+
+**2. Height is how many lines there are.** A tall cliff is two, three, five lines side by side. Where they part there's a shelf. Two squares that touch are never more than one step apart, corners included. A mountain has rock on top, not grass, and runs off the map.
+
+**3. A line never just stops.** It closes on itself, runs off the map, or goes into more rock. It runs straight for four to eight tiles and then jogs by one or two; the lines beside it jog with it, but not always at the same place.
+
+**4. Whatever crosses a line obeys it.**
+
+| What | How |
+|---|---|
+| Steps | As many rows as there are lines, set into the face, one or two wide |
+| A stream | Falls exactly on those rows, with foam at the foot. Between two lines it runs along the shelf and may turn |
+| A bridge | From bank to bank at the same height, legs in the water |
+| A house | Backed against the line, or a whole shelf away from it. Never across it |
+| A wall or a fence | One tile back from the edge, along the edge, with corners. It has two ends that end in something |
+| A ledge | The thin piece with sides and corners. It ends in rock or a tree, never in the open |
+
+**5. Nothing you can't walk on is blank.** If it's shut, it's wood, water or rock, right up to the line. Deep wood is a tight grid, every other row half a tree over. Trunks never stand on a face, and trees don't grow out of bare rock.
+
+**6. Caves are the same thing indoors.** The floor is the lowest level. Two or three lines go up to the rock, which has the same top as the ledges inside and runs off every side of the map. It isn't black. Inside: raised platforms with steps as tall as their lines, planks from one to the next.
+
+**The brush is `mapgen/natural/land.py`.** You give it heights by hand (`level`, `raise_`, or `low` in a cave), it inks the pieces and falls, and `h.bad` lists every square that breaks rule 1, 2 or 4. **It decides nothing.** Four rocks: `PALE`, `DARK` (violet), `RED` (copper), `EARTH` (grass on top only).
+
+**What this replaces.** Kit `sh3` (the three-tile band), the `cvS`/`cvR` cave walls and everything further down that calls a cliff "a lip, a face and a foot" are the old way. Most maps in the game still have it. They get this one as they are redrawn, one at a time.
+
+## What each thing is for (2026-12-27)
 
 Reuben: "look into why something is used when it is". Everything further down says *what* the games put *where*. That is how you end up with trees at good spacings and no reason for any of them.
 This is the other question. Read out of the map files of Emerald and FireRed with everything on them that acts on a player: trainers and how far they see, hidden items, ledges, doors, what people say.
@@ -40,11 +71,10 @@ This is the other question. Read out of the map files of Emerald and FireRed wit
 
 `natural/drawn/`. Each file opens with its idea. Tested: every door has a way to it, and what is meant to be shut is shut.
 
-- **Verdigris 750: a border you can see.** I'd had it facing the wrong way: you arrive from the *east*, tired, and the Center was at the far end. Now it's the first thing you meet. Copper turns one stream green, the other is clean, they meet
-  and don't mix. Stone, straight lines and copper on Zenith's bank; earth, bends and timber on Elowen's. Plants only on the clean water. Roof colour is age: bright, brown, green. The bells hang where the spray greens them. Bell and Thunder Stone
-  are in sight and only reached through the foundry; the way out is a ledge on to the bridge.
-- **The Thornwar Marches 861: nobody told the fort.** The river leaves one way north and the fort stands over it. The zigzag is three barricades, built to hold an army under the tower. Two ways up, a fight on each, and no way round both. Burning
-  trees only where the front was. The sergeant has a well, beans, washing, a tally of days and three graves: three generations.
+- **Verdigris 750: a border you can see.** You arrive from the *east*, tired, and the Center is the first thing you meet. Copper turns one stream green, the other is clean; both come down the mountain and mix below the last fall. Stone, straight
+  lines and copper on Zenith's bank; earth, bends and timber on Elowen's. Plants only on the clean water, nothing on the copper. Roof colour is age: bright, brown, green. The bells hang on a shelf of the mountain beside the fall that greens them.
+- **The Thornwar Marches 861: nobody told the fort.** The river leaves one way north and the fort stands over it. The zigzag is three barricades, built to hold an army under the wall. Two ways up, a fight on each, and no way round both. Burning
+  trees only where the front was. The sergeant has a well, beans, washing, a tally of days and two graves.
 - **Geode Hollow 764: a lock is the colour of its key.** You see both locks from the shore before you've done anything. Crystals get bigger toward the prism that made them. The lamps stop where the surveyor had to.
 
 ## What they all do
@@ -57,7 +87,7 @@ This is the other question. Read out of the map files of Emerald and FireRed wit
 4. **You walk a corridor.** Five to twelve tiles wide on a route, widening where there's grass, a trainer or a view. Nothing walkable is further
    than three or four tiles from something.
 5. **Water has a bank.** Ponds and rivers are never boxes, and never touch a different ground without a shore.
-6. **High ground reads.** A cliff has a lip, a face and a foot, corners that turn, and steps where the road goes up. Trees grow on top of it.
+6. **High ground reads.** (The cliff itself: see "How the ground is built" at the top. What stood here was wrong.)
 7. **Tall grass is a shape**, not a rectangle, and it lies beside the road, not on it.
 8. **No confetti.** Flowers come in beds of two by two or three by two. Stones lie at the foot of a cliff or on a bank. If a thing doesn't mark a place, it isn't there.
 9. **Towns are streets.** Straight, two or three tiles wide, from every way in to every door. Houses stand along them with room in front; a square round the

@@ -24,7 +24,7 @@ class Hand:
         self.ht = np.zeros((H, W), int); self.lo = np.zeros((H, W), int); self.wet = np.zeros((H, W), bool); self.st = np.zeros((H, W), bool); self.cuts = []; self.stair = []; self.falls = []; self.decks = []
         self.roads = []; self.shades = []; self.tall = np.zeros((H, W), bool); self.items = []; self.singles = []; self.rng = np.random.RandomState(seed); self.people = []; self.lattice = set(); self.tilled = np.zeros((H, W), bool); self.taken = np.zeros((H, W), bool)
         self.green = np.zeros((H, W), bool)                                   # water off the copper (tileset 63 has both): it meets the clean water with no bank between
-        self.water = RC.vauto(water[2], water[1], 0); self.ground = K.SH_GRASS; self.R = 1 if kit == 'step' else len(K.KITS[kit]['rows'])
+        self.water = RC.vauto(water[2], water[1], 0); self.ground = K.SH_GRASS; self.R = 1 if kit in ('step', 'rock') else len(K.KITS[kit]['rows'])
 
     WEEDS = {K.P1(n) for n in ('gr_tuft0', 'gr_tuft1', 'gr_tuft2', 'gr_clover0', 'gr_clover1', 'nt_fern1', 'nt_bush1')}
     # ---- shapes
@@ -104,6 +104,23 @@ class Hand:
         else: L[1, y, x], L[2, y, x] = b, t
     def full(self, v): return (v - RC.VBASE) % 48 == 0 if v >= RC.VBASE else v % 48 == 0
 
+    def mix(self, L, wet, cl):
+        """the copper stream comes into clean water: no line between them, they run together over two tiles"""
+        w = wet & ~cl; v = np.full((self.H + 1, self.W + 1), 9.0)
+        for y, x in np.argwhere(w):
+            for a, b in ((0, 1), (1, 0)):
+                Y, X = y + a, x + b
+                if Y < self.H and X < self.W and w[Y, X] and self.green[Y, X] != self.green[y, x]: v[Y, X] = v[y + 1, x + 1] = 0
+        if v.min() > 0: return
+        q = np.round(np.clip(2 - ND.distance_transform_edt(v > 0), 0, 2)).astype(int)
+        dry = np.pad(~w | (L[2] > 0) & ((L[1] - RC.VBASE) % 48 != 0), 1, constant_values=False); q[dry[:-1, :-1] | dry[1:, :-1] | dry[:-1, 1:] | dry[1:, 1:]] = 0      # not over the bank
+        for y, x in np.argwhere(w):
+            c = q[y, x] * 27 + q[y, x + 1] * 9 + q[y + 1, x] * 3 + q[y + 1, x + 1]
+            if not c: continue
+            t = K.P1('mix_%s%d' % ('b' if self.green[y, x] else 'g', c))
+            if not L[2, y, x]: L[2, y, x] = t
+            elif self.full(L[1, y, x]): L[0, y, x], L[1, y, x] = L[1, y, x], t                     # something hangs over it: the water goes down a layer
+
     def paint(self):
         H, W = self.H, self.W; L = np.zeros((3, H, W), np.int64); self.L = L
         for y in range(H):
@@ -114,25 +131,33 @@ class Hand:
                 for x in range(W): L[0, y, x] = f[0 if r[y, x] < 11 else 1 if r[y, x] < 16 else 2 if r[y, x] < 19 else 3]
             hi = self.ht >= 2; dd = ND.distance_transform_cdt(np.pad(hi, 1, constant_values=True), 'chessboard')[1:-1, 1:-1]
             for y, x in np.argwhere(hi): L[0, y, x] = K.P1('%s_m%d%s' % (self.cave, min(3, max(0, dd[y, x] - 1)), 'ab'[int(r[y, x] < 9)]))
-        wet = self.two(self.wet)
-        for x, y, w, n in self.falls: wet[y:y + n, x:x + w] = False
-        self.wet = wet; sh = shapes(wet | self.fallmask()); m = K.RMap(W, H, self.tid, 1, kit='sh3' if self.kit == 'step' else self.kit); m.ht = self.ht.copy(); m.L = L; m.cls[:] = ' '; m.stairs_at = list(self.cuts) + [(x, y, w, n) for x, y, w, n in self.falls]
-        if self.kit == 'step': self.steps1(L, m)
+        if self.kit == 'rock':                                                                        # natural/land.py: one tile a step, all the way round
+            wet = self.two(self.wet); self.pieces, fl = self.rock(L, wet); lab, k = ND.label(fl); self.falls = []
+            for s in ND.find_objects(lab): self.falls.append((s[1].start, s[0].start, s[1].stop - s[1].start, s[0].stop - s[0].start + 1))
+            for x, y, w, n in self.falls: wet[y:y + n, x:x + w] = False
+            self.wet = wet; sh = shapes(wet | self.fallmask()); m = None
         else:
-            m.cliffs(); tall = m.pieces
-            if self.lo.any(): h0, self.ht = self.ht, self.lo; self.steps1(L, m); self.ht = h0; m.pieces = {**m.pieces, **tall}
-        self.pieces = m.pieces; cl = np.zeros((H, W), bool)
-        for x, y in m.pieces: cl[y, x] = True
+            wet = self.two(self.wet)
+            for x, y, w, n in self.falls: wet[y:y + n, x:x + w] = False
+            self.wet = wet; sh = shapes(wet | self.fallmask()); m = K.RMap(W, H, self.tid, 1, kit='sh3' if self.kit == 'step' else self.kit); m.ht = self.ht.copy(); m.L = L; m.cls[:] = ' '; m.stairs_at = list(self.cuts) + [(x, y, w, n) for x, y, w, n in self.falls]
+            if self.kit == 'step': self.steps1(L, m)
+            else:
+                m.cliffs(); tall = m.pieces
+                if self.lo.any(): h0, self.ht = self.ht, self.lo; self.steps1(L, m); self.ht = h0; m.pieces = {**m.pieces, **tall}
+            self.pieces = m.pieces
+        cl = np.zeros((H, W), bool)
+        for x, y in self.pieces: cl[y, x] = True
         self.cl = cl
         for pm in self.shades:
-            pm = self.two(pm & ~wet); s2 = shapes(pm)
+            pm = self.two(pm & ~wet & ~getattr(self, "rocky", np.zeros_like(pm))); s2 = shapes(pm)
             for y, x in np.argwhere(pm): L[0, y, x] = K.GRASS_PATCH[y % 2][x % 2][s2[y, x]]
         two = lambda y, x: RC.vauto('pf', 'Copper', 0) if self.green[y, x] else self.water
         for y, x in np.argwhere(wet): L[1 if not cl[y, x] else 0, y, x] = two(y, x) + sh[y, x]
-        W1, W2 = (RC.vauto('pf', 'Copper Fall', 0), RC.vauto('pf', 'Copper Foot', 0)) if self.green.any() else (RC.vauto('pf', 'Stream Fall', 0), RC.vauto('pf', 'Stream Foot', 0)) if self.tid in (62, 63) else (RC.vauto('rejuvenation', 'Waterfall', 0), RC.vauto('rejuvenation', 'Waterfall bottom', 0))
+        W1, W2 = (RC.vauto('pf', 'Stream Fall', 0), RC.vauto('pf', 'Stream Foot', 0)) if self.tid in (62, 63) else (RC.vauto('rejuvenation', 'Waterfall', 0), RC.vauto('rejuvenation', 'Waterfall bottom', 0))
+        WG = RC.vauto('pf', 'Copper Fall', 0) if self.green.any() else W1
         for x, y, w, n in self.falls:
             one = np.zeros((H, W), bool); one[y:y + n - 1, x:x + w] = True; s2 = shapes(one, edge=False)
-            for Y, X in np.argwhere(one): L[0, Y, X] = W1 + s2[Y, X]; L[1, Y, X] = 0; L[2, Y, X] = 0
+            for Y, X in np.argwhere(one): L[0, Y, X] = (WG if self.green[Y, X] else W1) + s2[Y, X]; L[1, Y, X] = 0; L[2, Y, X] = 0
             for X in range(x, x + w):
                 Y = y + n - 1; L[0, Y, X] = two(Y, X); L[1, Y, X] = W2 + self.foot(X, x, w)
         done = np.zeros((H, W), bool)
@@ -148,7 +173,7 @@ class Hand:
                     a = L[1, y, x]
                     if self.full(a) or a < RC.VBASE: L[0, y, x] = a
                 L[1, y, x] = v; done[y, x] = True
-        self.done = done
+        self.done = done; self.fell = self.fallmask()
         for x0, y0, x1, y1, way in self.decks:
             for x in range(x0, x1 + 1):
                 for y in range(y0, y1 + 1):
@@ -156,6 +181,7 @@ class Hand:
                     L[1, y, x] = K.P1({'v': 'bw_v', 'h': 'bw_h', 'jetty': 'bw_h', 'stone': 'sb_m'}[way])
                     if way == 'h' and y in (y0, y1): L[2, y, x] = RAIL['n'] if y == y0 else RAIL['s']
                     if way == 'stone' and y in (y0, y1): L[2, y, x] = K.P1('qy_rail_' + ('w' if x == x0 else 'e' if x == x1 else 'm'))
+        if self.kit == 'rock': self.late(L)
         for y, x in np.argwhere(self.tall & ~wet & ~cl & ~done): L[1, y, x] = 4838
         for x, y, w, n, kind in self.stair:
             tab = K.STAIRS_STONE if kind == 'stone' else K.STAIRS_TIMBER
@@ -168,6 +194,7 @@ class Hand:
         for it in sorted(self.items, key=lambda i: (i[0], i[1])):
             if it[2] == 'tree': self.ink_tree(L, *it[3:])
             else: self.ink_stamp(L, *it[3:])
+        if self.green.any(): self.mix(L, wet, cl)
         self.out = RC.resolve(L, self.tid); return self.out
 
     def cells(self, it):
@@ -183,6 +210,9 @@ class Hand:
         n = np.zeros((self.H, self.W), int); keep = []
         for it in sorted(self.items, key=lambda i: (i[1] in self.lattice, i[1])):
             c = self.cells(it)
+            if self.kit == 'rock' and it[1] in self.lattice:                       # deep wood keeps its feet off rock faces, water and road
+                low = max(y for x, y in c) if c else 0
+                if any(y == low and (self.cl[y, x] or self.wet[y, x] or self.done[y, x] or self.fell[y, x]) for x, y in c): continue
             if it[1] in self.lattice and any(n[y, x] >= 2 for x, y in c): continue
             for x, y in c: n[y, x] += 1
             keep.append(it)

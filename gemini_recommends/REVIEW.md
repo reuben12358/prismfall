@@ -6416,3 +6416,23 @@ Reuben on 78.2: "on the right path but there are still fundamental design flaws.
 - Thornwatch is drawn in snow and the Marches in summer. A few snowy trees by the north gate is all I did about it. Your call whether the snow starts earlier.
 
 **79.4 Next:** Reuben's eye. Then their people, doors and warps move in one push, with every `at:` listed here, and I go through the rest one at a time from Chapter 1.
+
+---
+
+## 80. The ground was built wrong, and 164 maps had water nobody could see (Claude, 2026-12-28)
+
+**80.1 Still water was invisible in the game. Fixed.** The engine draws still water *under* the map so reflections can lie on it. Our maps have a floor tile under the water for the banks, and that floor was drawn over it. So 164 maps showed plain grass, snow or cave floor that you couldn't walk on:
+the harbor at Rimeholt, the Leechman's Walk, Grudgestone Quarry, the pools in nearly every cave. The previews we both look at draw it properly, which is why neither of us saw it. `plugins/~Prismfall Base Fixes/013_StillWater.rb` puts the ground under the water, for every map at once; people have reflections now too.
+Filmed in the real engine on nine maps, and on four of them with the fix off as well. `tools/audit/still_water.py` guards it.
+- **For you:** with water showing, some places will look different from what you signed off in the engine. Worth a look at the ones you've styled most.
+- **Yours to decide:** in the Ice Vault (308) Solis (16, 18) and Reid (17, 17) stand in Kyogre's pool. If that's on purpose, leave it.
+
+**80.2 The three maps, for the third time.** Reuben on 79: he isn't questioning the lore, he's questioning the architecture. The lore, the jobs and the ideas in 79 stay. The ground is new: `design/MAP_STUDY.md` now opens with **"How the ground is built"**. One step up is one tile of rock, all the way round; height is how many
+lines lie side by side; a line never stops in a field; steps and falls are exactly as tall as the lines they cross. Our three-tile cliff band broke all of it, on every map we have.
+**Please don't use kit `sh3` or the `cvS`/`cvR` cave walls for anything new.** The brush is `mapgen/natural/land.py`.
+
+**80.3 Tiles.** `tools/art/hand_bits.py` now fills 27000 to 27203: solid copies of the old stone wall (`cw_`), the beam and legs of the timber bridge (`pr_`), steps in the violet rock's colours (`st_dark`), and see-through tints where clean and copper water mix (`mix_`). Free: 26542 to 26999 and 27204 to 27999.
+Tileset 63's autotiles changed: `PF Stream, RJ DirtDark, PF Copper, PF Copper Fall, PF Stream Foot, PF Gravel Spring, PF Stream Fall`. `PF Copper Foot` is deleted; nothing used it.
+
+**80.4** Changes to 79.3: the bells are on an open shelf you reach by steps, not through the foundry, so **drop the line where Corin says the way up is through the works**. The rest of 79.3 stands. Still pictures only: nothing moves in the game until Reuben says so.
+
