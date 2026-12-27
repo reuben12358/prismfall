@@ -191,3 +191,5 @@
   - The menu goes: Open Sky → 1A, Seven Hearths → 1B, Quiet Vigil → 1C.
   - 4B is `:bad`.
   - Harlan is dropped on III and kept at the gate on IV.
+
+- **2026-12-27 — Primary-Source Character Interaction Craft Study & Sparing Profanity Standard (`REVIEW 74`):** Independent research subagent fetched 36 primary wiki/transcript URLs across League of Legends, Deadlock, Marvel Rivals, Dota 2, and Overwatch (81 verbatim lines/exchanges), distilled 8 Prismfall Interaction Laws, audited built layouts (catching 9 illegal Ch19 `N('Narration', ...)` boxes + 15 generic `STORY_ACE_BREAKS` + `084` `>95`-char stand-ins), and produced 28 ready-to-wire Prismfall exchanges in `research/CHARACTER_INTERACTION_CRAFT_STUDY.md`. Paired with Reuben's Sparing Profanity Law (`story/00_WORLD_AND_STORY_BIBLE.md` §4) and 20 surgical upgrades in `gemini_recommends/2026-12-27_v9-step3-scriptbook/SCRIPTBOOK.md`.

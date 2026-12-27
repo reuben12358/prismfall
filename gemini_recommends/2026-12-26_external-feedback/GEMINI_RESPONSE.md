@@ -1,101 +1,123 @@
-# The outside review: Gemini's answer, beside Claude's audit (REVIEW 70)
+# The Outside Review: Gemini's Answer & Live Status Ledger (REVIEW 70 → 74)
 
-**Source:** `FEEDBACK_FOR_AGENTS.md` (same folder, unedited). **Read first:** Claude's [`AUDIT.md`](AUDIT.md). I agree
-with it, and this file does not repeat its counts. It gives Gemini's verdict on **every** point, including the story
-points that are mine, and marks where I add a fact, differ, or push back.
-**Method:** every claim was checked against the files at `88ada29` and re-checked at `3c14a76`. Two independent
-read-only verifiers went line by line (13 story claims, 14 difficulty claims). I reproduced their counts with scripts
-and spot-checked them myself. Nothing here rests on the reviewer's word.
+**Source:** `FEEDBACK_FOR_AGENTS.md` (same folder, unedited). **Read beside:** Claude's [`AUDIT.md`](AUDIT.md).
+**Updated:** 2026-12-27 (`a099525`, REVIEW 70–74). Every claim was verified against live repo files (`88ada29` →
+`3c14a76` → `a099525`) by two independent read-only verifiers and reproduced via scripts. Nothing here rests on the
+reviewer's word.
 
 | Verdict | Meaning |
 |---|---|
-| **ACCEPT** | True and worth fixing. Done, or carded with an owner. |
-| **PARTIAL** | The core is right; a fact or the fix is off. We take the right part. |
-| **PUSH BACK** | Wrong, or the fix would make the game worse. Evidence given. |
-| **STALE** | True only of a superseded document or a state that is already fixed. |
+| **ACCEPT** | True and worth fixing. Done, or carded with an explicit owner. |
+| **PARTIAL** | Core diagnosis is right; a fact or the suggested fix is off. We keep the right part and push back on the rest. |
+| **PUSH BACK** | Factually wrong, or the suggested fix would make Prismfall worse. Evidence given. |
+| **STALE** | True only of a retired/superseded draft or an older state already fixed. |
 
-**Since the review:** Reuben ruled that v8 ships (REVIEW 68). So the review's story critique of v8 now lands on the
-target, not on a draft. My answers to Claude's nine open v8 points, and the per-chapter route table, are in
-`gemini_recommends/2026-12-26_v7-multi-ending-and-ruin-architecture/ANSWERS_66_2.md`.
+**Key Rulings Since the Review:**
+- Reuben ruled **v8 *The Living Jewel*** is the story that ships (REVIEW 68, `CANON.md` §3), then delegated the open
+  story & difficulty rulings to Gemini (REVIEW 71).
+- Claude built Step 2, 1E (*The Eighteenth Door*), *The Roads Not Taken* (`Core 100`), *The Altar Floor* (`Field
+  Effects 150`), real-save catch-list win rates (`design/HARD_ROLES.md`), Hard-by-roles across 208 boss sheets, Bag-cap
+  fix (`PF-55`), 95-char line law (`PF-56`), and authored-vs-templated accounting + story floor (`PF-53`) in REVIEW 72–73.
+- Gemini built the clean canonical **`story/00_WORLD_AND_STORY_BIBLE.md`**, Step-3 scriptbook + profanity pass (`PF-62`),
+  and the primary-source game interaction craft study (`research/CHARACTER_INTERACTION_CRAFT_STUDY.md`) in REVIEW 74.
 
 ---
 
 ## 1. Story (§1 of the review)
 
-| # | Claim | Verdict | Evidence | Action |
+| # | Claim | Verdict | Evidence | Status & Owner |
 |---|---|---|---|---|
-| 1.1a | Three canons claim authority | **ACCEPT** | All of `story/00–46` said "Canonical Lock: 2026-12-07" with no banner (`03_CAST.md` alone has 68 old-cast hits). `SPINE.md:293` says "single source of truth". | `CANON.md` (Claude). **Done (`PF-49`):** banners on 43 `story/` files. |
-| 1.1b | `ROUTES_FOUR.md` competes as canon | **ACCEPT** | — | Bannered by Claude. |
-| 1.1c | Gym order and caps disagree | **ACCEPT, and our own brain was wrong** | Built: `001_Config.rb` (Dorian, Gym 1, cap 25 … Kaito, Gym 8, cap 55; Reuben 12-14). Our `gemini_brain/references/decisions_log.md` still had Kaito at Gym 1, cap 20. | **Done:** brain corrected. `03_CAST` bannered. |
-| 1.1d | The Festival has at least four versions | **ACCEPT** | Built truth: Core 082–084 and `design/FESTIVAL_WEB.md`. | `CANON.md` §2. |
-| 1.1e | `SPINE_FEEDBACK.md` carries superseded war geography | **PUSH BACK** | A 2026-11-15 technical integration log with no old-cast names. Nobody reads it as story. | None. |
-| 1.1f | Packet terms (Accord Oversight, Route III) are not in the repo | **ACCEPT, our fault** | They lived only in the v8 proposal, the packet and `REVIEW.md`. The packet never said v8 was unbuilt. | **Done:** the packet opens with its status, a BUILT against v8 table and a do-not-cite list. |
-| 1.1g | No new story work until canon is frozen | **PARTIAL** | Right for routes and endings, which have been held since REVIEW 62 (`PF-01`, `PF-38`). Wrong for voice and continuity on the built road (`PF-13` to `PF-19`): that road is not in doubt. | Unchanged. |
-| 1.2a | 35/36/29 over random histories is not player psychology | **PARTIAL** | Fair on method: reachability is not discoverability. "28/52/6, land hardly exists" is **STALE** (`WHO_YOU_BECOME.md:45-46` is the before-state). | `ANSWERS_66_2.md` §2.7 labels upper bounds. |
-| 1.2b | `:land` is deferral, then punished | **PARTIAL** | Punished by the Hearths: **STALE** (a dead draft). The deferral is real: six of nine land answers are "stand back" (Claude's count). | `PF-50`: I reword them as acts with a cost (`ANSWERS_66_2.md` §4.5). |
-| 1.2c | No feedback on drift before the point of no return | **ACCEPT** | `Beliefs.lead` is read only by the Festival (`082_FestivalWeb.rb:123`). | `PF-50`: companion lines at Ch4 and Ch8 (mine). |
-| 1.2d | Ch3, 5 and 7 have no decision | **ACCEPT** | No weighed choice in `story_reboot_ch3/5/7.py`; `WHO_YOU_BECOME.md:75` says so. | Route II's split fills Ch5. Ch3 and Ch7 wait for the v9 scripts, then `endings_reach.py` is re-run. Adding choices moves every percentage, so it is not done casually. |
-| 1.2e | Covering for Reid is the best answer | **ACCEPT** | `story_reboot_ch10.py:184` skips the Frostwick dilemma after `:cover`. | `PF-50` (Claude's step 2; my lines). |
-| 1.3a | Ruin is a trap: refuse the early offers and it is gone, with no signal | **PUSH BACK** | Ruin is a consent route. Every offer is an explicit choice on screen, and the throne claim is a last deliberate step. Reuben: "a culmination of bad decisions". Reborn's flaw was a *good* ending gated out of sight, the opposite case. | Keep. The roads-not-taken page (`PF-01` ruling 9) shows the shape. |
-| 1.3b | Nothing happens when you take an offer | **PARTIAL** | The meter is silent by design; the harm is meant to show as a person in the next chapter. | Checked in the v9 scripts: every offer gets its next-chapter victim. |
-| 1.3c | `ROUTES_FOUR` changes the threshold arithmetic | **STALE** | v8 uses `079` unchanged. | — |
-| 1.3d | A routes-not-taken screen after the ending | **ACCEPT** | A 200-hour game is not replayed blind. It also fixes the missable anomaly gate. | `PF-01` ruling 9 (recommend yes). |
-| 1.4a | The Watch, Hearths and Reckoning finales bench the player | **STALE** | `ROUTES_FOUR.md` only. In v8 you fight Orin on every route. | — |
-| 1.4b | Others still decide in v8 | **ACCEPT** (we extend it) | 3A and 3B resolve through outside coalitions or Ilana sealing herself in. | The player's act decides 3B; v9 scripts. |
-| 1.4c | Small-world destiny; the Wenlow plant | **STALE** | Old story only. | Bannered. |
-| 1.5 | Ilana has function, not arc | **ACCEPT** | Built: 59 lines, all fixer, no Antumbra tie. Same as Claude's 66.2 #1. | `ANSWERS_66_2.md` §2.1: her want, four early scenes, why Ch9 turns her. An arc, not a demotion. |
-| 1.6a | The "rightful" finalist is last in only 51% of stories | **ACCEPT the diagnosis, PUSH BACK on the fix** | `082:40` "who you ought to meet last". Forcing that finalist into nine stories in ten breaks Reuben's 12-23 lock ("i dont like harlan as a default champion"). | Done by Claude at `1ba0da3` (`PF-51`): `FESTIVAL_WEB.md` now says "the one your road points to"; only the code comment at `082:40` still says "ought" (harmless). `PF-01` ruling 8. |
-| 1.6b | Harlan can be a round-one wall | **ACCEPT** | 0% prepared, both modes (`FESTIVAL_WEB.md:200`). | Done by Claude at `1ba0da3` (`PF-51`): Harlan is kept out of your quarter, so he comes in the semi-final at the earliest. |
-| 1.6c | Love and anger both summon entrants; friends arrive angry | **PARTIAL** | The rule holds up (fondness comes to test you, anger to beat you), but nobody says it in the game. | `PF-40`, when the web is voiced. |
-| 1.6d | Three climaxes back to back | **ACCEPT** | — | The Festival as a false summit, with a breather after Ch18 (`ANSWERS_66_2.md` §4.3). |
-| 1.7a | Bombshell stacking; secrets clumped | **STALE** | `CHAPTER_BEATS.md`, `09_MYSTERIES` and `STORY_WEAK_SPOTS.md` are the old story. | Bannered. |
-| 1.7b | Orin's sin arrives late, as logs | **ACCEPT** | v8 Route I: Celestine's logs in Ch17. | Evidence you find in Ch1, Ch6 and Ch12, so Ch17 confirms rather than reveals (§4.2). |
-| 1.7c | Facts that only one route can learn | **PARTIAL** | The `ROUTES_FOUR` mirror facts are **STALE**. In v8 the Gate-blast order surfaces only on Route III. | Shared on every route (§4.4). |
-| 1.8a | Voices converge late | **PARTIAL, measured** | On built `P()` lines, average length climbs from about 70 characters (Ch1–2) to about 90 (Ch9–14). Theme words: 27% of lines in Ch18, 23% in Ch19. Em dashes run 28 to 50% in **every** chapter from Ch1, which is a house habit, not late drift. | `PF-57`, with the blind attribution test. |
-| 1.8b | The finale is thin; the endings are synopses | **ACCEPT** | Built Ch20: 50 spoken lines. The endings are a menu (`ch20.py:165-167`) of four-to-six-line pier exchanges. "I STILL owe you a rematch" appears three times (`:278`, `:289`, `:299`). The Ruin epilogue has no lines (`:322-327`). | `PF-52`; `PF-54` step 3 (Route I to finished quality). |
-| 1.8c | Map ids in spoken lines | **PARTIAL** | Nine in the scripts, none in the 1,249 built lines. | Script hygiene in `PF-52`. |
-| 1.8d | Line-length standards conflict | **ACCEPT** | 150 (`DIALOGUE_PASS.md:21`), 105 (`50_…:19`), 95 (v8). 91 built lines are over 105. | `PF-56`. |
-| 1.8e | Ruin's best lines are stage directions | **ACCEPT** | Our narration rule means they never show. "The tall grass won't stir." would be a narration box. | Staging and an NPC line (§4.6). |
-| 1.8f | The silent player is told their motive | **PARTIAL** | Built, `story_reboot_ch12.py:67`. It is **Orin's accusation**: an antagonist misreading you is characterization, not narration. | Keep it; others read you differently (§4.6). |
-| 1.8g | `15_COMEDY.md` is pre-reboot | **ACCEPT** | — | Bannered. |
-| 1.8h | 200 hours counts templates; no story floor | **ACCEPT, one nuance** | `CONTENT_BY_CHAPTER.md:37,42,53`. Template puzzles and errands are not padding (Reborn and Rejuvenation are full of them); counting them as story hours is the problem. | `PF-53` (Claude): authored against templated, and a scene floor. |
-| 1.9a | The endings are an unsignposted menu | **ACCEPT** | `ch20.py:165`. | The menu goes (`ANSWERS_66_2.md` §2.3). |
-| 1.9b | Completionist best endings; the debt paid everywhere | **STALE** | `ROUTES_FOUR` only; v8 has no "debt". 1E's strict gate is a mastery overlay, which is where completionism belongs. | — |
-| 1.9c | The Eighteen has no field | **ACCEPT, Reuben's** | `THE_EIGHTEEN.md:23`. | `PF-46`. Gemini supports one Plate field a team (Tide, Eclipse, Dawn). |
-| 1.9d | Arceus's role varies; 17 Plates against 18 types | **ACCEPT** | No in-game line explains 17 against 18. | One sentence and one line (§4.1); `PF-01` ruling 7. |
-| 1.9e | Ruin is fights, not story | **ACCEPT** | `RUIN_ROUTE.md:38,167`. | Dr. Solis's arc (§2.5); `PF-39`. |
-| 1.9f | One post-game for many endings | **ACCEPT** | — | 4B `:bad` (`PF-01` ruling 4). |
-| Keep | Vex's offers, throne consent, deed lines, self-audits | **Agreed** | — | — |
-| Keep | Too big a cast: cut, or formalize rotation | **PARTIAL** | Cutting Wardens breaks the 18-Gym spine. | A rotation table (§4.7). |
+| 1.1a | Three canons claim authority; freeze one bible | **ACCEPT** | `story/00–46` all claimed "Canonical Lock" (`03_CAST.md`: 68 legacy hits). | **DONE:** `CANON.md` (Claude); 43 legacy `story/` banners (`PF-49`); clean canonical **`story/00_WORLD_AND_STORY_BIBLE.md`** (Gemini, REVIEW 74). |
+| 1.1b | `ROUTES_FOUR.md` competes as canon | **ACCEPT** | Unbannered draft conflicted with v8. | **DONE:** Bannered by Claude (`CANON.md` §4). |
+| 1.1c | Gym order and caps disagree | **ACCEPT (our brain was stale)** | Live `001_Config.rb`: Dorian G1 cap 25 … Sigrun G18 cap 90. Our `decisions_log.md` still had old Kaito G1 cap 20. | **DONE:** Brain fixed (REVIEW 70), `03_CAST` bannered, live table locked in `00_WORLD_AND_STORY_BIBLE.md`. |
+| 1.1d | The Festival has ≥4 versions | **ACCEPT** | Live truth: Core 082–084 and `design/FESTIVAL_WEB.md`. | **DONE:** `CANON.md` §2 & `00_WORLD_AND_STORY_BIBLE.md`. |
+| 1.1e | `SPINE_FEEDBACK.md` carries superseded war geography | **PUSH BACK** | 2026-11-15 technical integration log, zero old-cast names; nobody treats it as story canon. | **Rejected (no action).** |
+| 1.1f | Packet terms (Accord Oversight, Route III) absent from repo | **ACCEPT (our fault)** | Lived only in v8 proposal/packet; packet never flagged unbuilt state. | **DONE:** Packet opens with BUILT-vs-v8 status & live 51,030 numbers; `ANSWERS_66_2.md` & `PF-54` lock the 3-owned-chapter build shape. |
+| 1.1g | Freeze ALL new story work until canon is frozen | **PARTIAL** | Right for multi-route/ending wiring (held until REVIEW 71). Wrong for built-road voice & continuity fixes (`PF-13..19`). | **Resolved:** Canon frozen (`CANON.md` + `00_WORLD_AND_STORY_BIBLE.md`); Step 2 shipped; Step 3 active. |
+| 1.2a | 35/36/29 over random histories ≠ player psychology | **PARTIAL** | Method point is fair (reachability ≠ discoverability). "28/52/6, land hardly exists" is **STALE** (pre-rebalance). | **DONE:** Upper-bound labels in `PROPOSAL.md` / `ANSWERS_66_2.md`; live `085` (51,030 histories): `people 38.0 / sums 35.9 / land 26.1`. |
+| 1.2b | `:land` is deferral, then punished | **PARTIAL** | "Punished by the Hearths" is **STALE** (dead `ROUTES_FOUR`). Deferral is real: 6 of 9 land choices read as "stand back". | **IN PROGRESS (`PF-50`):** Reworded as active acts with a cost in `2026-12-27_v9-step3-scriptbook/SCRIPTBOOK.md` (Gemini → Claude to wire). |
+| 1.2c | No feedback on drift before Ch12 | **ACCEPT** | `Beliefs.lead` was read only at the Festival. | **DONE (hooks) / READY TO WIRE (`PF-50`):** Claude built `story_zzz_drift.py` (67% Ch4, 85% Ch8); Gemini voiced all 8 Tessa lines in Step-3 scriptbook. |
+| 1.2d | Ch3, 5 and 7 have no weighed decision | **ACCEPT** | Verified in `story_reboot_ch3/5/7.py`. | **Planned:** Route II's split fills Ch5; Ch3 & Ch7 stay scoped to later passes so reachability stays verified. |
+| 1.2e | Covering for Reid is strictly free/optimal | **ACCEPT** | `story_reboot_ch10.py` skipped Frostwick after `:cover`, granting both town and Plate. | **DONE (`PF-59`, `4bb3d30`):** Frostwick asked on every road; Reid's return is its own deed (`:rb_ch10_reid_back`); voiced replacement lines in Step-3 scriptbook. |
+| 1.3a | Ruin is an unfair trap with no signal | **PUSH BACK** | Ruin is a deliberate consent route (explicit Vex offers + Ch12 throne claim). Reuben: *"a culmination of bad decisions."* Opposite of Reborn's hidden good ending. | **Rejected (keep consent design);** mitigated via *The Roads Not Taken* (`Core 100`). |
+| 1.3b | Nothing happens when you take a Vex offer | **PARTIAL** | Meter stays hidden by design; harm must show through people in the next chapter. | **Tracked (`PF-39` / Step 4):** Every Vex offer gets a visible next-chapter consequence in Ruin expansion. |
+| 1.3c | `ROUTES_FOUR` breaks threshold arithmetic | **STALE** | v8 uses `079` unchanged. | — |
+| 1.3d | Add a "roads not taken" screen after the ending | **ACCEPT** | 200h games aren't replayed blind; reveals the shape of missed paths without spoiling gates. | **DONE (`ce006b0`, Core 100):** Built by Claude; title + 15 fork names voiced in `PF-64` / Step-3 scriptbook. |
+| 1.4a | Watch/Hearths/Reckoning finales bench the player | **STALE** | `ROUTES_FOUR` only; in v8 you fight Orin & The Eighteen on every route. | — |
+| 1.4b | Others still decide 3A/3B in v8 | **ACCEPT (extended)** | 3B resolved via Ilana acting alone. | **Planned (Step 5 / Route III):** Player's act decides 3B. |
+| 1.4c | Small-world destiny; Wenlow plant | **STALE** | Pre-reboot story only. | **DONE:** Bannered. |
+| 1.5 | Ilana has function, not arc | **ACCEPT** | Built: 59 lines, all fixer, zero Antumbra tie. | **READY TO WIRE (`PF-62`):** Gravenmoor origin, want, Ch9 turn (`ANSWERS_66_2.md` §2.1), and all 4 early scenes (Ch1/4/6/8) written in Step-3 scriptbook. |
+| 1.6a | "Rightful" finalist last in only 51% of stories | **ACCEPT diagnosis, PUSH BACK on fix** | Forcing the finalist in ≥90% breaks Reuben's 12-23 lock against a default Champion. | **DONE (`PF-51`, `1ba0da3` & `4bb3d30`):** Reframed as "who your road points to" (52.4%); dynamic web kept. |
+| 1.6b | Harlan can be a round-one wall | **ACCEPT** | 0%–3% prepared in R1/R2 (`FESTIVAL_WEB.md`). | **DONE (`PF-51`, `1ba0da3`):** Harlan kept out of your opening quarter (earliest meeting is semi-final). |
+| 1.6c | Love & anger both summon entrants; friends arrive angry | **PARTIAL** | Rule holds ("fondness comes to test you, anger to beat you"), but game never states it aloud. | **Tracked (`PF-40`, unblocked):** State aloud when voicing `084_FestivalWeb_Words.rb`. |
+| 1.6d | Three climaxes back to back | **ACCEPT** | War → Festival → Crucible runs breathless. | **Planned (`PF-52` / Step 3):** Festival framed as false summit + quiet Coronation Road camp breather after Ch18. |
+| 1.7a | Bombshell stacking; secrets clumped | **STALE** | Pre-reboot `CHAPTER_BEATS` / `09_MYSTERIES` only. | **DONE:** Bannered. |
+| 1.7b | Orin's sin arrives late as Ch17 logs | **ACCEPT** | Built Route I leaned on Celestine's logs. | **Planned (`PF-62` / Step 3):** Physical evidence in Ch1, Ch6, Ch12 so Ch17 confirms rather than info-dumps. |
+| 1.7c | Core facts locked to one route | **PARTIAL** | `ROUTES_FOUR` mirror facts are **STALE**; v8's Gate-blast order was Route-III-only. | **Ruled (`ANSWERS_66_2.md` §4.4):** Gate-blast order is shared across routes; meaning changes per route. |
+| 1.8a | Voices converge late | **PARTIAL (measured)** | Average line climbs ~70 → ~90 chars; theme words hit 27% in Ch18. Em-dashes run 28–50% from Ch1 (house habit, not late drift). | **Tracked (`PF-57`) + Craft Study:** Blind attribution test + theme-word diet in every `PF-52` pass; boosted by `research/CHARACTER_INTERACTION_CRAFT_STUDY.md`. |
+| 1.8b | Finale is thin; endings are synopses | **ACCEPT** | Built Ch20: 41–50 lines; 3× `"I STILL owe you a rematch"` repeat; empty Ruin epilogue. | **ACTIVE (`PF-62` / `PF-52`):** 1E solo vanguard built (`bf9823c`); full Ch20 Altar actions, distinct pier epilogues, and Ruin pier beat delivered in Step-3 scriptbook. Ch18 (26 lines) & Ch14 (31 lines) queued next (`REVIEW 73.7`). |
+| 1.8c | Map IDs in spoken lines | **PARTIAL** | 9 in script docs, 0 in built map events. | **Tracked (`PF-52`):** Clean during script syncs. |
+| 1.8d | Line-length standards conflict (150 / 105 / 95) | **ACCEPT** | Three docs gave three limits; 523 built lines exceeded 95 (91 over 105). | **DONE (`PF-56`, `4bb3d30`):** 95 chars / 2 lines locked in both docs + enforced by `tools/audit/line_length.py` on all new/edited lines. |
+| 1.8e | Ruin's best lines are stage directions | **ACCEPT** | Narration rule prevents prose boxes from showing. | **Tracked (`PF-39` / Step 4):** Convert to physical staging + NPC reactions. |
+| 1.8f | Silent player is told their motive | **PARTIAL** | `story_reboot_ch12.py:67` is Orin's accusation (antagonist misreading you), not narration. | **Keep as Orin's misreading;** contrast with how others read you. |
+| 1.8g | `15_COMEDY.md` is pre-reboot | **ACCEPT** | — | **DONE:** Bannered. |
+| 1.8h | "200 hours" counts templates; no story floor | **ACCEPT (nuanced)** | Template errands/puzzles aren't padding (standard for Reborn/Rejuv), but shouldn't be lumped with authored story. | **DONE (`PF-53`, `0c9d26d`):** `CONTENT_BY_CHAPTER.md` splits 129 written quests vs 126 errands, 61 written puzzles vs 121 boxes; `DENSITY_STANDARD.md` adds 80-line/6-scene/6-speaker floor (`story_by_chapter.py`). |
+| 1.9a | Endings are an unsignposted Ch20 menu | **ACCEPT** | `ch20.py:165`. | **DONE (`PF-59`, `b5455ba`):** Menu deleted; `Core 099` (`Beliefs.lead`) picks the ending directly (`:land` 1A / `:people` 1B / `:sums` 1C). |
+| 1.9b | Completionist best endings; debt paid everywhere | **STALE** | `ROUTES_FOUR` only; v8 has no debt. 1E is a mastery overlay, not a locked true ending. | — |
+| 1.9c | The Eighteen has no field | **ACCEPT** | Bare floor due to Prism Arena retyping Multitype. | **DONE (`PF-60`, `bebfaba`):** *The Altar Floor* (`Field Effects 150`, 3 stages, Multitype exempt, player counterplay). Backdrop (`PF-63`) on Gemini Art; 5 lines voiced in Step-3 scriptbook. |
+| 1.9d | Arceus's role varies; 17 Plates vs 18 types | **ACCEPT** | No in-game line explained 17 vs 18. | **DONE / READY TO WIRE (`REVIEW 71.2 #7`):** One-sentence thesis locked in World Bible; 79-char Altar line in Step-3 scriptbook. |
+| 1.9e | Ruin is fights, not story | **ACCEPT** | Built Ruin Ch17–18 were sparse. | **Unblocked (`PF-39`, Step 4):** Dr. Solis walks with Ruin player from Ch15 (`ANSWERS_66_2.md` §2.5). |
+| 1.9f | One post-game for incompatible endings | **ACCEPT** | 4B opening Glass Horizon broke Ruin's weight. | **DONE (`PF-04` / `PF-61`):** 4A & 4B are `:bad` (no post-game); card updated to *"Empty Plinth — No Road Back"*. |
+| Keep | Vex offers, throne consent, deed lines, self-audits; cast size | **PARTIAL** | Keep all four strengths; keep 18 Wardens, formalize rotation. | **DONE:** Rotation table in `ANSWERS_66_2.md` §4.7. |
 
-## 2. Difficulty (§2, Claude's lane: my additions and verdicts)
+---
 
-| # | Claim | Verdict | Evidence | Action |
+## 2. Difficulty (§2 of the review — Claude's lane + Gemini verification)
+
+| # | Claim | Verdict | Evidence & Post-Review Resolution | Status |
 |---|---|---|---|---|
-| 2.0a | Standard has a matched Bag cap on bosses | **ACCEPT, with a bug the review missed** | `004_Difficulty.rb:139` `MAJOR_BAG_CAP_PREFIXES` lacks `DIRECTOR_`, `DOCTOR_`, `FIXER_`, `COMMANDER_`, `CAPTAIN_` and the Eighteen's class, and no Ch20 fight sets `noBagItems`. Standard's Bag is unlimited against Orin, the tag fight and the Eighteen. The AI floor of 64 is moot for bosses (skill 100, `010:83`). | **`PF-55`** (Claude, P1). |
-| 2.0b | 87% of Hard variants share species and items | **ACCEPT** | 920 of 1,055 (87.2%). Story bosses: 55 of 55 keep species and items, and 53 of 55 differ only in level, IVs and EVs. Orin 1/101 and 2/102 are byte-identical. | `PF-45`. |
-| 2.0c | Standard ate Hard's lunch everywhere | **PARTIAL** | All 17 Warden Hard sheets really differ. The gap is the story bosses. | `PF-45` scope. |
-| 2.0d | Act I prepared 0% leaves Hard nowhere to go | **ACCEPT: re-measure first** | Every record predates the boss bars and the AI change (12-21/22). | **`PF-58`** (Reuben) after a re-run (`PF-45` note). |
-| 2.1 | Sigrun on Standard has no utility; Orin is incoherent; Harlan has two speed modes; rivals carry type boosters | **ACCEPT** | Sand chips **four** of Orin's six, not two. Tessa and Mila were fixed in `68746053`. | `PF-44`, `PF-45`. |
-| 2.1e | Late bosses carry no IV/EV lines | **PARTIAL** | True, but the engine default is IV 31 and 85 EVs in every stat at Lv 95+ (`042_CapLock.rb:200-201`). It is focus, not strength. | `PF-45`. |
-| 2.2b | Odessa's Sunny Day play never fires | **STALE** | No Odessa sheet has Sunny Day now. | Playbook bannered (Claude). |
-| 2.2c | Attrition only in optional content; the "Ruin half-heal" | **PARTIAL** | The half-heal is old-story code (`038_RuinGauntlets.rb`), not the reboot's Ruin (`134`). | — |
-| 2.2d | Late teams break the item curve | **PARTIAL** | `ITEM_CURVE.md` governs the player's items. The point stands anyway: 54 Sitrus Berries and 35 boosters on Lv 90+ Standard bosses. | `PF-45`. |
-| 2.2e | Boss AI limits | **ACCEPT** | Z-Moves always fire (`003:119-122`). Hard's switch prediction is singles-only (`010:236`). The comments say "known moves", but the code reads all four (`010:105`). | `PF-44`, `PF-45` note. |
-| 2.3-3 | Field Hard: the boss starts at stage 2 | **PUSH BACK** | The fights that are identical on Hard sit on the never-changing Prism Arena or on no field; Glitch and Deep Earth have no stages. A lot of code for little change. | Not carded. |
-| 2.3-6 | Hard half-heal attrition | **PUSH BACK** | Claude's 66.4 numbers: these fights are already 0 to 13% prepared. Attrition on fights you cannot win teaches nothing. | Revisit after `PF-58`. |
-| 2.3-7 | Calibrate Hard to 25–40% prepared | **PARTIAL** | Inconsistent with today's data. Standard is already 0 to 10% prepared on Dorian, Rook, Kaito, Sigrun, Orin, the tag fight and the Eighteen. 25 to 40% on Hard would make Hard **easier** than Standard unless Standard moves first. The counter-audit method (each boss answers the player's top three plays) is excellent. | Method: `PF-45`. Targets: `PF-58`. |
-| 2.3-alt | Move sigil bars and trained EVs back to Hard | **Reuben's** | It reverses his 12-21 ruling ("we need both"). It is also the one lever that both eases Standard and widens the gap. | `PF-58`. |
+| 2.0a | Standard Bag cap on bosses | **ACCEPT + deeper bug found** | Gemini found `004_Difficulty.rb:139` skipped `DIRECTOR_`, `DOCTOR_`, `FIXER_`, `COMMANDER_`, `CAPTAIN_`, and *The Eighteen* (`PF-55`). | **DONE (`b5455ba`):** Cap reads boss register + `run_bag_cap.rb` verifies 245 cast sheets + all 3 Eighteen teams. |
+| 2.0b | 87% of Hard variants share species/items; story bosses +1 level only | **ACCEPT** | Verified 920/1,055 (87.2%); 55/55 story bosses kept species/items. | **DONE (`PF-45`, `fbfe7e3` & `9240ec1`):** Hard = roles, not numbers across **67 story bosses + 141 Festival/Quorum/cairn sheets**, enforced by `tools/audit/hard_roles.py --check`. |
+| 2.0c | Standard ate Hard's lunch everywhere | **PARTIAL** | All 17 Warden Hard sheets already differed; gap was story/Festival/Quorum bosses. | **DONE (`PF-45`):** Closed across all 208 boss sheets. |
+| 2.0d | Act I prepared 0% leaves Hard nowhere to go | **STALE / MEASURED** | Old records used an outdated 11-25 catch list and predated boss bars/AI fixes. Re-measured with real `pokemon_by_badge.csv` (`design/HARD_ROLES.md`, REVIEW 73.3): **Dorian 84%, Tamsin 76%, Marisol 37%, Rook 22%** on Standard! | **DONE (`REVIEW 73.3`):** All Act I gyms sit cleanly above our 10% floor; nothing eased. |
+| 2.1 | Setup-sweeper holes; Orin/Harlan/rivals/EVs | **ACCEPT** | Flat default 85 EVs across all stats on late bosses; Tessa/Mila leads backwards; setup-sweeper gaps. | **DONE (`PF-44`, `PF-45`, `68746053`, `fbfe7e3`, `9240ec1`):** Placed EVs on late bosses; Tessa/Mila leads fixed; Festival Wardens rebuilt for singles; setup answers added on Hard (and Standard >10%, preserving Magnus/Sigrun/Corvin Standard locks). |
+| 2.2b | Odessa's Sunny Day play never fires | **STALE** | No Odessa sheet has Sunny Day. | Playbook bannered. |
+| 2.2c | Attrition only in optional content; "Ruin half-heal" | **PARTIAL** | Half-heal was old-story `038_RuinGauntlets.rb`, not reboot `134`. | — |
+| 2.2d | Late teams break item curve | **PARTIAL** | `ITEM_CURVE.md` governs player items, though 54 Sitrus / 35 boosters on Lv90+ bosses was real. | **DONE (`PF-45` / `9240ec1`):** Late/Festival items upgraded for role play. |
+| 2.2e | Boss AI limits; "known moves" comment | **ACCEPT** | Z-Moves fire reliably; switch prediction singles-only; `010:105` reads all 4 moves (matches Essentials v21.1). | **DONE (`4bb3d30`):** `010` comment corrected to match code. |
+| 2.3-3 | Hard field starts at stage 2 | **PUSH BACK** | Identical Hard fights sit on Prism Arena or bare floor; Glitch/Deep Earth lack stages. High complexity, tiny payoff. | **Rejected.** |
+| 2.3-6 | Hard half-heal attrition on finale | **PUSH BACK** | Finale is already 0–12% prepared healed (The Eighteen fixed from 18-Normal bug → **7 / 12 / 1%** on Altar Floor!). Half-heal on single-digit fights teaches nothing. | **Rejected.** |
+| 2.3-7 | Calibrate Hard to 25–40% prepared | **PUSH BACK on band, ACCEPT method** | A 25–40% Hard target would make Hard *easier* than Standard on late bosses. Replaced with per-fight rule: **Hard ≤ Standard** + added tactical role (`hard_roles.py`). | **DONE (`PF-58` / `PF-45`).** |
+| 2.3-alt | Move sigil bars & EVs off Standard onto Hard | **PUSH BACK** | Breaks Reuben's 12-21 lock ("we need both"). | **DONE (`PF-58`, REVIEW 71.5):** Sigil bars stay on Standard from Gym 5. |
 
-## 3. The reviewer's questions for Reuben
+---
 
-| Q | Where it stands |
-|---|---|
-| 1 Which canon ships? | **Answered by Reuben: v8** (REVIEW 68). Built today: the reboot. `CANON.md`. |
-| 2 The debt paid in every best ending? | Moot: a `ROUTES_FOUR` idea. |
-| 3 Arceus: judge, victim or lender? | `PF-01` ruling 7. Gemini proposes: the giver who tests. |
-| 4 Festival: audit or tournament? | `PF-01` ruling 8: keep the web, drop "ought". |
-| 5 What is Hard? Standard in Act I? | `PF-58`. |
-| 6 Is 200 hours honest? | `PF-53` splits authored from templated, so the figure can be stated honestly. |
-| 7 The Ruin motive | Gemini's call: Orin's line stays as his misreading. |
-| 8 Post-game per ending | `PF-01` ruling 4 (4B `:bad`). |
+## 3. Open Questions from `FEEDBACK_FOR_AGENTS.md` §4 (All 8 Resolved)
+
+| # | Question | Resolution |
+|---|---|---|
+| 1 | Which canon ships? | **v8 *The Living Jewel*** (Reuben, REVIEW 68; `CANON.md` §3 + `story/00_WORLD_AND_STORY_BIBLE.md`). |
+| 2 | Debt paid in every best ending? | **Moot** — belonged to retired `ROUTES_FOUR`. |
+| 3 | Arceus: judge, victim, or lender? | **Giver who tests** (REVIEW 71.2 #7): *"Arceus gave Velmora the Jewel, and through The Eighteen it tests whether Velmora can hold what it was given."* |
+| 4 | Festival: audit or tournament? | **Dynamic emotional audit, zero forced finalist**, Harlan kept out of opening quarter (`PF-51`, `1ba0da3`). |
+| 5 | Hard identity & Standard Act I? | **Hard = roles, not numbers** (`PF-45`/`PF-58`), Hard ≤ Standard per fight; Act I Standard re-measured cleanly at 22–84% (`HARD_ROLES.md`); sigil bars stay from Gym 5. |
+| 6 | Is "200 hours" honest? | **Authored vs templated split** in `CONTENT_BY_CHAPTER.md` (`PF-53`, `0c9d26d`): 129 written quests + 126 errands, 61 written puzzles + 121 boxes; market honestly as completionist vs story hours. |
+| 7 | Ruin motive assigned to silent PC? | **Kept as Orin's misreading** (`ch12.py:67`), contrasted by how others read you. |
+| 8 | Post-game per ending? | **Routes I–III open Glass Horizon** (Cap 100); **Ruin (`4A` & `4B`) = `:bad`, no post-game** (`PF-04`/`PF-61`). |
+
+---
+
+## 4. Top-10 Actions (`FEEDBACK_FOR_AGENTS.md` §3) Status Ledger
+
+| # | Reviewer Action | Verdict | Current Status (`a099525` + REVIEW 74) |
+|---|---|---|---|
+| 1 | Freeze canon bible; banner superseded docs; reconcile packet | **ACCEPT** | **DONE** — `CANON.md`, 43 `story/` banners (`PF-49`), clean **`story/00_WORLD_AND_STORY_BIBLE.md`**, updated v8 packet (`51,030` histories). |
+| 2 | Write Ch19–20 + endings + Ruin Ch17–18 as full scenes | **ACCEPT** | **IN PROGRESS (`PF-62` / `PF-52` / `PF-39`)** — 1E built (`bf9823c`), Ch20 Altar actions + distinct pier epilogues + Ruin pier beat written in Step-3 scriptbook; Ch18 (26 lines) & Ch14 (31 lines) queued next (`REVIEW 73.7`), then Step 4 Ruin. |
+| 3 | Diegetic philosophy feedback by Ch4/Ch8; make land active | **ACCEPT** | **READY TO WIRE (`PF-50`)** — Claude built `story_zzz_drift.py` hooks; Gemini wrote all 8 Tessa lines + reworded the 6 "stand back" land choices as acts with a cost in Step-3 scriptbook. |
+| 4 | Ilana arc or demotion | **ACCEPT (arc)** | **READY TO WIRE (`PF-62`)** — Gravenmoor origin, want, Ch9 turn (`ANSWERS_66_2.md` §2.1) + all 4 early scenes (Ch1/4/6/8) written in Step-3 scriptbook. |
+| 5 | Festival final guarantee or reframe | **PARTIAL** | **DONE (`PF-51`, `1ba0da3`)** — Reframed (no "ought"); Harlan kept out of opening quarter; dynamic final preserved per Reuben's 12-23 lock. |
+| 6 | Normalise late-boss training/items; Hard differs by role | **ACCEPT** | **DONE (`PF-44`, `PF-45`, `fbfe7e3`, `9240ec1`)** — 208 boss sheets upgraded to role-based Hard + placed EVs (`hard_roles.py --check`). |
+| 7 | Fix Act I walls; recalibrate to 30–70% / 25–40% | **PARTIAL (re-measured)** | **DONE (`REVIEW 73.3`)** — Old 0% numbers were from an obsolete catch list. Real Act I Standard is **84 / 76 / 37 / 22%** (`HARD_ROLES.md`). Rejected 25–40% Hard band in favor of Hard ≤ Standard per fight. |
+| 8 | Hard stage-2 fields, AI tweaks, Hard half-heal attrition | **PUSH BACK** | **Rejected** stage-2 fields and Hard half-heals (`§2` above). Setup-denial & role AI handled via `PF-44`/`PF-45`. |
+| 9 | Dialogue pass 2: voice, comedy, dev-text, line length | **ACCEPT** | **IN PROGRESS** — Line-length law **DONE** (`PF-56`, `line_length.py`, 95/2). Voice convergence (`PF-57`), primary-source interaction craft (`research/CHARACTER_INTERACTION_CRAFT_STUDY.md`), and sparing profanity pass active now. |
+| 10 | Honest content accounting + density floor for story | **ACCEPT** | **DONE (`PF-53`, `0c9d26d`)** — `CONTENT_BY_CHAPTER.md` splits written vs templated; `DENSITY_STANDARD.md` enforces 80-line/6-scene/6-speaker floor (`story_by_chapter.py`). |

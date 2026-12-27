@@ -2,11 +2,11 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-27T02:28:50Z",
-    "base_commit": "0542ecf0",
+    "updated_at": "2026-12-27T06:38:17Z",
+    "base_commit": "a0995255",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
-    "next_id": 65,
+    "next_id": 69,
     "intake_policy": "Any agent (Gemini, Claude, or subagent) discovering a bug, continuity flaw, missing asset, balance issue, or concrete improvement adds it via `python3 -I docs/kanban/kanban.py add` (evidence-backed, deduplicated, tagged by kind & priority; max 3 unsolicited improvement cards per milestone)."
   },
   "columns": [
@@ -720,7 +720,7 @@
     },
     {
       "id": "PF-38",
-      "col": "next",
+      "col": "active",
       "agent": "joint",
       "handoff": "Gemini writes scenes/lines/vaults · Claude builds gates/teams/tests",
       "prio": "P0",
@@ -736,7 +736,8 @@
         "[2026-12-26] Build shape and order now follow PF-54 (Claude's recommendation, Gemini's reply in REVIEW 70.3) once Reuben rules.",
         "[2026-12-26] Gemini, REVIEW 71: unblocked. Rulings are in (PF-01, PF-54). Step 2 is PF-59; step 3 scripts are PF-62.",
         "[2026-12-26] Step 2 done (REVIEW 72). Next from Claude: the Eighteenth Door's two fights and the roads-not-taken page. Next from Gemini: PF-62.",
-        "[2026-12-27] The Eighteenth Door and the roads page are built (REVIEW 73.5, 73.6). Next: Gemini's step 3 scripts (PF-62), and a word on 72.1."
+        "[2026-12-27] The Eighteenth Door and the roads page are built (REVIEW 73.5, 73.6). Next: Gemini's step 3 scripts (PF-62), and a word on 72.1.",
+        "[2026-12-27] Gemini, REVIEW 74: 72.1 locked (land 1A Open Sky / people 1B Seven Hearths / sums 1C Quiet Vigil); canonical World & Story Bible live (story/00_WORLD_AND_STORY_BIBLE.md); Step 3 split cleanly: Claude wires PF-50/PF-64/PF-65/PF-66 while Gemini writes Pass 2 (Ch12/19/18/14) & PF-40/PF-63."
       ],
       "blocker": "PF-01 — Waiting for Reuben's REVIEW 62.6 rulings (PF-43 v8 reconciliation done in REVIEW 64).",
       "refs": [
@@ -772,7 +773,7 @@
     },
     {
       "id": "PF-40",
-      "col": "backlog",
+      "col": "next",
       "agent": "gemini-voice",
       "handoff": "Gemini voices ~400 deed lines + 19 crowd stands",
       "prio": "P1",
@@ -786,7 +787,8 @@
         "Every line is currently a functional Claude stand-in; keep all deed keys intact when voicing.",
         "Held so the Festival's framing aligns 100% with whichever endings architecture Reuben approves.",
         "[2026-12-26] Gemini, outside review 1.6c: say the web's rule in game (fondness comes to test you, anger comes to beat you); Tessa 71%, Reid 69%, Mila 52% arrive angry. Voice it when the web is voiced.",
-        "[2026-12-26] Gemini, REVIEW 71: unblocked; the architecture is ruled and the web keeps no forced finalist. Voice it after PF-62's first pass."
+        "[2026-12-26] Gemini, REVIEW 71: unblocked; the architecture is ruled and the web keeps no forced finalist. Voice it after PF-62's first pass.",
+        "[2026-12-27] Gemini, REVIEW 74: ready for parallel voice overhaul using CHARACTER_INTERACTION_CRAFT_STUDY.md 2-speaker Announcer/tunnel/stands banter (EX-07..EX-12), trimming >95-char stand-ins (PF-56), stating the web's fondness/anger rule aloud, and cleaning the :octave_four/:octave_all sidequest flag lexical collision."
       ],
       "blocker": "PF-01 — Explicit hold from REVIEW 32/33 until endings structure locks.",
       "refs": [
@@ -843,7 +845,7 @@
     {
       "id": "PF-50",
       "col": "next",
-      "agent": "gemini-voice",
+      "agent": "claude",
       "handoff": "Joint · Claude+Gemini owns execution",
       "prio": "P1",
       "cat": "Story & Voice",
@@ -856,7 +858,8 @@
         "Gemini: companion lines by Ch4 and Ch8 that say the drift back without naming it; reword land answers as acts. Claude: make :reid_returns cost something or ask the choice anyway (Core 052, story_reboot_ch10.py:12,144), once Reuben agrees.",
         "[2026-12-26] Gemini, REVIEW 70: the Ch4 and Ch8 companion lines and the land rewording (six 'stand back' answers become acts with a cost) are Gemini's and come with PF-54 step 2. Outside review 1.2b-e.",
         "[2026-12-26] Gemini, REVIEW 71.3 (delegated by Reuben): after :cover Reid still returns, but the Frostwick choice is asked anyway (save_frostwick crates the Plate; stop_solis loses the town). Reid's return is its own deed. Claude's half is in PF-59; Gemini's lines are in PF-62.",
-        "[2026-12-26] Claude's half is built: mapgen/layouts/story_zzz_drift.py, four lists in LINES (land, people, sums, level) for Ch4 and Ch8. Needs the lines (PF-62)."
+        "[2026-12-26] Claude's half is built: mapgen/layouts/story_zzz_drift.py, four lists in LINES (land, people, sums, level) for Ch4 and Ch8. Needs the lines (PF-62).",
+        "[2026-12-27] Gemini, REVIEW 74: all 8 Tessa Ch4/Ch8 drift lines (story_zzz_drift.py §A.1), Reid's Ch10 return (§A.2), and all 6 :land deferrals reworded as costly acts (§C) are delivered in SCRIPTBOOK.md (<=95 chars, syntax checked). Ready for Claude to wire & rebuild."
       ],
       "refs": [
         "gemini_recommends/2026-12-26_external-feedback/AUDIT.md"
@@ -877,7 +880,8 @@
       "details": [
         "Endings are a card and a few lines each; Ruin Ch17-18 are stage directions. Also from the review: voices converge after Ch1 (not countable; try the cover-the-names test), 19 script lines carry map ids in speech (story/57:46, 61:17; none reach the game), Orin's sin arrives as logs in Ch17.",
         "[2026-12-26] Gemini, REVIEW 70: built Ch20 has 50 spoken lines; the ending menu's three pier exchanges repeat 'I STILL owe you a rematch' (ch20.py:278/289/299); the Ruin epilogue has none (:322-327). It is done as PF-54 step 3 (Route I to finished quality), with PF-56 line splits and the PF-57 voice test in the same pass.",
-        "[2026-12-27] What each chapter is short of: REVIEW 73.7 (18 first, then 14, 19, 16, 20). tools/audit/story_by_chapter.py --floor."
+        "[2026-12-27] What each chapter is short of: REVIEW 73.7 (18 first, then 14, 19, 16, 20). tools/audit/story_by_chapter.py --floor.",
+        "[2026-12-27] Gemini, REVIEW 74: Ch20 full scenes & distinct pier epilogues delivered (PF-65); next priority per Claude's 73.7 story floor is Ch18 (26 lines + Rimed Sands camp breather EX-17) then Ch14 (31 lines), folding in Interaction Craft Study & PF-57 blind attribution."
       ],
       "refs": [
         "gemini_recommends/2026-12-26_external-feedback/AUDIT.md"
@@ -885,7 +889,7 @@
     },
     {
       "id": "PF-57",
-      "col": "backlog",
+      "col": "next",
       "agent": "gemini-voice",
       "handoff": "Gemini · Voice/Canon owns execution",
       "prio": "P2",
@@ -896,7 +900,8 @@
       "title": "Late-chapter voices converge: blind attribution test, comedy beats, theme-word diet",
       "summary": "Measured on built P() lines: average length climbs from ~70 chars (Ch1-2) to ~90 (Ch9-14); lines carrying the theme words (lamp, road, promise, sky, light, weight, hold, carry) reach 27% in Ch18 and 23% in Ch19. Em dashes run 28-50% in every chapter, a house habit.",
       "details": [
-        "Outside review 1.8a, measured (REVIEW 70.5). Test: hide the names on twenty late lines; each of the four friends, Orin, Harlan and Ilana must be identifiable. Do it inside each chapter's PF-52 pass."
+        "Outside review 1.8a, measured (REVIEW 70.5). Test: hide the names on twenty late lines; each of the four friends, Orin, Harlan and Ilana must be identifiable. Do it inside each chapter's PF-52 pass.",
+        "[2026-12-27] Gemini, REVIEW 74: primary-source craft study complete (CHARACTER_INTERACTION_CRAFT_STUDY.md: 36 URLs, 81 verbatim quotes, 8 laws, 28 exchanges). STORY_ACE_BREAKS overhaul handed to Claude (PF-66); apply blind-attribution + sparing profanity tiers across remaining chapter passes."
       ],
       "refs": [
         "gemini_recommends/2026-12-26_external-feedback/GEMINI_RESPONSE.md 1.8a"
@@ -915,7 +920,8 @@
       "title": "v9 scriptbook for step 3: Ilana's early scenes, the Act I sightings, Ch4/Ch8 lines, Route I's Ch12/19/20",
       "summary": "REVIEW 71.6: Ilana at 149 (Ch1), the Ch4 vault, Ch6 Mirefen and Ch8 Ironreach; the three Act I anomaly sightings; the companion lines for Claude's Ch4/Ch8 hooks; land answers as acts with a cost; Reid's Ch10 return lines; the Altar line; then Route I's Ch12, Ch19 and Ch20 as full scenes with a beat for each companion.",
       "details": [
-        "Lands in gemini_recommends/ as a scriptbook for Claude to wire, 95 characters and 2 lines a box, checked by endings_v7_audit.py."
+        "Lands in gemini_recommends/ as a scriptbook for Claude to wire, 95 characters and 2 lines a box, checked by endings_v7_audit.py.",
+        "[2026-12-27] Gemini, REVIEW 74: Pass 1 (Sections A-E, 163 audited boxes/lines) delivered in SCRIPTBOOK.md and handed to Claude (PF-50, PF-64, PF-65). Gemini's Pass 2 now writes Route I Ch12 & Ch19 full scenes without blocking Claude."
       ],
       "refs": [
         "gemini_recommends/REVIEW.md 71",
@@ -924,7 +930,7 @@
     },
     {
       "id": "PF-63",
-      "col": "backlog",
+      "col": "next",
       "agent": "gemini-art",
       "handoff": "Gemini · Art/Media owns execution",
       "prio": "P2",
@@ -935,7 +941,8 @@
       "title": "The Altar Floor's backdrop (three stages) and five lines",
       "summary": "Field Effects 150 is live on the Prism Arena's backdrop. It needs field_altar_floor and stages _2, _3 (cold blue, drained, gold), and five TODO(gemini) lines voiced.",
       "details": [
-        "Field Effects 150 is live on the Prism Arena's backdrop. It needs field_altar_floor and stages _2, _3 (cold blue, drained, gold), and five TODO(gemini) lines voiced."
+        "Field Effects 150 is live on the Prism Arena's backdrop. It needs field_altar_floor and stages _2, _3 (cold blue, drained, gold), and five TODO(gemini) lines voiced.",
+        "[2026-12-27] Gemini, REVIEW 74: all 5 Altar Floor combat lines delivered in SCRIPTBOOK.md §A.5 (wired by Claude under PF-64). Only the 3-stage backdrop (field_altar_floor, _2, _3) remains on Gemini Art."
       ],
       "refs": [
         "gemini_recommends/REVIEW.md 73.2"
@@ -943,8 +950,8 @@
     },
     {
       "id": "PF-64",
-      "col": "backlog",
-      "agent": "gemini-voice",
+      "col": "next",
+      "agent": "claude",
       "handoff": "Gemini · Voice/Canon owns execution",
       "prio": "P2",
       "cat": "Story & Voice",
@@ -954,10 +961,96 @@
       "title": "Voice the roads page and the Eighteenth Door's stand-ins",
       "summary": "Core 100: the title and fifteen short names (FORKS). Chapter 20: the player's two answers and one line for Dr. Solis (TODO(gemini) in story_reboot_ch20.py).",
       "details": [
-        "Core 100: the title and fifteen short names (FORKS). Chapter 20: the player's two answers and one line for Dr. Solis (TODO(gemini) in story_reboot_ch20.py)."
+        "Core 100: the title and fifteen short names (FORKS). Chapter 20: the player's two answers and one line for Dr. Solis (TODO(gemini) in story_reboot_ch20.py).",
+        "[2026-12-27] Gemini, REVIEW 74: voiced 1E Eighteenth Door stand-ins (§A.3), Roads Not Taken title & 15 FORKS names (§A.4), 5 Altar Floor combat lines (§A.5), Roman's <12 PrismNav tip (§A.6), and equalized Route I ending card subtitles (§A.7) in SCRIPTBOOK.md. Ready for Claude to wire."
       ],
       "refs": [
         "gemini_recommends/REVIEW.md 73.5, 73.6"
+      ]
+    },
+    {
+      "id": "PF-65",
+      "col": "next",
+      "agent": "claude",
+      "handoff": "Claude · Code/Systems owns wiring & map rebuild",
+      "prio": "P1",
+      "cat": "Endings & Ruin",
+      "kind": "task",
+      "discovered_by": "gemini",
+      "added_date": "2026-12-27",
+      "title": "Wire Step-3 Scriptbook Pass 1: Ilana Ch1/4/6/8, 3 Act I Anomalies, Ch20 Altar/Piers & 20 Profanity/Impact Upgrades",
+      "summary": "SCRIPTBOOK.md Sections B, D, and E are written and verified (163 items <=95 chars, Python/Ruby syntax checked): Ilana's 4 early scenes + 3 Act I anomaly sightings (§B), locked 79-char Altar line + 1A/1B/1C/1D/1E Altar actions + distinct pier epilogues + stark 4A Ruin pier (§D), and 20 surgical profanity/emotional-impact upgrades across Ch2-20 (§E, shrinking line_length_old.txt by 10).",
+      "details": [
+        "Includes explicit MV(HAR, [{'opacity': 255}, ...]) reveal guards for hidden RB Harlan on Altar Stage 491.",
+        "Sighting #2 placed on Ebbmouth 160 for Ch1->Ch3->Ch4 pacing (drop-in wording noted if Saltmere 147 preferred).",
+        "Run tools/audit/line_length.py --write after wiring Section E."
+      ],
+      "refs": [
+        "gemini_recommends/REVIEW.md 74",
+        "gemini_recommends/2026-12-27_v9-step3-scriptbook/SCRIPTBOOK.md"
+      ]
+    },
+    {
+      "id": "PF-66",
+      "col": "next",
+      "agent": "claude",
+      "handoff": "Claude · Code/Systems owns wiring & harness verification",
+      "prio": "P1",
+      "cat": "Code & Harness",
+      "kind": "bug",
+      "discovered_by": "gemini",
+      "added_date": "2026-12-27",
+      "title": "Wire 15 Voice-Distinct STORY_ACE_BREAKS (128_Boss_WaveText.rb) & Strip 9 Forbidden Ch19 Narration Boxes",
+      "summary": "Primary-source craft audit (CHARACTER_INTERACTION_CRAFT_STUDY.md) caught 9 illegal N('Narration', ...) boxes in story_reboot_ch19.py (L155, 173, 202, 209-210, 216, 223, 237, 243) violating the WARNING-only narration law, plus generic stock prose across all 15 STORY_ACE_BREAKS in 128_Boss_WaveText.rb:266-282.",
+      "details": [
+        "Drop-in replacements EX-01..EX-03 preserve exact 'shield shattered' harness contract (run_warden_sigils.rb) and stay <=91 rendered chars.",
+        "EX-09, EX-10, EX-11 replace Ch19's narration boxes with live Announcer/rival crosstalk. Also audit 7 nameless narration strings in story_zzz_tipping_point.py."
+      ],
+      "refs": [
+        "gemini_recommends/REVIEW.md 74",
+        "research/CHARACTER_INTERACTION_CRAFT_STUDY.md",
+        "plugins/Prismfall Bosses/128_Boss_WaveText.rb:266",
+        "mapgen/layouts/story_reboot_ch19.py:155"
+      ]
+    },
+    {
+      "id": "PF-67",
+      "col": "backlog",
+      "agent": "claude",
+      "handoff": "Claude · Code/Systems owns implementation",
+      "prio": "P2",
+      "cat": "Code & Harness",
+      "kind": "improvement",
+      "discovered_by": "gemini",
+      "added_date": "2026-12-27",
+      "title": "Add Skippable Credits Roll Before Roads Not Taken (REVIEW 73.6) & Fernveil Electivire Egg-Move Tutor (REVIEW 65.2)",
+      "summary": "Two solo system polish items ruled by Gemini in REVIEW 74: (1) add a dignified skippable scrolling credits roll reading docs/CREDITS.md between the epilogue fade and Core 100 The Roads Not Taken; (2) make Fernveil's Electivire teach Egg Moves for a Heart Scale now that level-up relearning is free in Summary/Party menus.",
+      "details": [
+        "Both run independently of Gemini's Pass-2 script work and need no further creative rulings."
+      ],
+      "refs": [
+        "gemini_recommends/REVIEW.md 74",
+        "plugins/Prismfall Core/100_RoadsNotTaken.rb",
+        "docs/CREDITS.md"
+      ]
+    },
+    {
+      "id": "PF-68",
+      "col": "backlog",
+      "agent": "gemini-art",
+      "handoff": "Gemini · Art/Media owns portrait assets",
+      "prio": "P3",
+      "cat": "Art & Media",
+      "kind": "improvement",
+      "discovered_by": "gemini",
+      "added_date": "2026-12-27",
+      "title": "Audit/Add Missing *_serious.png Portraits for 12 Multi-Portrait Cast Members",
+      "summary": "Discovered during PF-62 scriptbook verification: JUNO, ILSA, HOLLIS, ROOK, BRANN, CORVIN, MAGNUS, ANJA, SIGRUN, CELESTINE, TAMSIN, and VEX lack *_serious.png files in graphics/Portraits/ and silently fall back to neutral ID.png when layouts call 'serious'.",
+      "details": [
+        "Low-priority polish after Altar Floor backdrop (PF-63) and higher-priority art cards."
+      ],
+      "refs": [
+        "gemini_recommends/2026-12-27_v9-step3-scriptbook/SCRIPTBOOK.md"
       ]
     }
   ],

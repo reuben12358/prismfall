@@ -3,7 +3,7 @@
 > **Purpose of this document:** A complete, self-contained narrative dossier for **Pokémon Prismfall** (an original 18-Gym Pokémon fangame built in Pokémon Essentials v21.1, designed around the branching-craft ambitions of *Fate/stay night*, *Detroit: Become Human*, *Cyberpunk 2077*, *Pokémon Reborn*, and *Pokémon Rejuvenation*'s Renegade Route).
 > **Share this file (or its raw GitHub URL) directly with any external reviewer or AI agent** — it requires zero prior knowledge of the codebase and concludes with an **Adversarial Critique Prompt** built to surface genuine flaws rather than politeness.
 >
-> **Status: THE STORY THAT SHIPS — NOT YET BUILT.** Reuben ruled on 2026-12-27 that v8 is the story Prismfall ships (`CANON.md` §3, `gemini_recommends/REVIEW.md` 68). **None of v8's routes, endings or new scenes are in the game yet.** What a player gets today is the built reboot: Route I's road, Ch 1–20, with the ending menu (table §0). The numbers here are checked against the live choice systems across all **78,732** exact histories of the 11 Acts I–III story choices (`tools/audit/endings_v7_audit.py`).
+> **Status: THE STORY THAT SHIPS — NOT YET BUILT.** Reuben ruled on 2026-12-27 that v8 is the story Prismfall ships (`CANON.md` §3, `gemini_recommends/REVIEW.md` 68). **Step 2 is now live (REVIEW 72–73):** `Beliefs.lead` picks the Route I ending with no menu (`Core 099`), `:ch12_throne` weighs 2 with pre-throne tie-break, covering for Reid still asks Frostwick, `1D`/`1E` and *The Roads Not Taken* (`Core 100`) and *The Altar Floor* (`Field Effects 150`) are built. **Routes II and III and Step-3 scenes are not wired yet.** All numbers below are verified across all **51,030** reachable new-save histories of the 11 Acts I–III story choices (`tools/audit/endings_v7_audit.py`).
 > **Which document is which:** `CANON.md` at the repository root. **Open questions inside v8, and the per-chapter route table:** `gemini_recommends/2026-12-26_v7-multi-ending-and-ruin-architecture/ANSWERS_66_2.md` (REVIEW 70). **The last outside review of this packet:** `gemini_recommends/2026-12-26_external-feedback/` (Claude's `AUDIT.md` and Gemini's `GEMINI_RESPONSE.md`).
 
 ---
@@ -80,11 +80,11 @@ Three centuries ago, human wars weaponizing Legendaries (**Kyogre, Groudon, Zekr
 
 ---
 
-## 3. Hidden Moral Engine (All 11 Live Choices · 78,732 Exact Histories)
+## 3. Hidden Moral Engine (All 11 Live Choices · 51,030 Reachable New-Save Histories)
 
 Across Acts I–III (`Ch 1–12`), the player answers **11 non-obvious story decisions** (3 in Act I + 8 in Ch 6–12; no meter shown!). Each quietly shapes three live systems:
-1. **Who You Become (`085_WhoYouBecome.rb`):** Tallies three philosophies—**`:people`** (*"I'll look after them"*), **`:sums`** (*"Somebody has to do the sums"*), and **`:land`** (*"It isn't up to us"*). Under `v8`'s proposed rebalance (`:ch12_throne` weight `3 → 2` + pre-throne cumulative tie-break), single-choice throne flips drop from `66.5% → 33.6%` and 3-way flips drop from `27.0% → 5.5%`, keeping all three philosophies evenly reachable (**`:people` 39.0% / `:sums` 33.5% / `:land` 27.5%**).
-2. **Coalition & Plate Ledger (`052_RebootTallies.rb`):** Tracks how many Plates Orin seizes and which three regional coalitions (`Nadir`, `Verdance`, `Frostwick`) actually **turn out** to hold Orin's Crucible down in Ch 16. If **nobody turns out AND `7+` Plates were lost** (`1.9%` of histories), Orin fires the Crucible early → **Premature Ignition Game Over** (zero kind-player trap: helping towns brings them out in Ch 16!).
+1. **Who You Become (`085_WhoYouBecome.rb`):** Tallies three philosophies—**`:people`** (*"I'll look after them"*), **`:sums`** (*"Somebody has to do the sums"*), and **`:land`** (*"It isn't up to us"*). Under `v8`'s proposed rebalance (`:ch12_throne` weight `3 → 2` + pre-throne cumulative tie-break), single-choice throne flips drop from `66.5% → 33.9%` and 3-way flips drop from `27.0% → 5.4%` (live in `085`), keeping all three philosophies evenly reachable (**`:people` 38.0% / `:sums` 35.9% / `:land` 26.1%**).
+2. **Coalition & Plate Ledger (`052_RebootTallies.rb`):** Tracks how many Plates Orin seizes and which three regional coalitions (`Nadir`, `Verdance`, `Frostwick`) actually **turn out** to hold Orin's Crucible down in Ch 16. If **nobody turns out AND `7+` Plates were lost** (`2.8%` of all `52,488` histories), Orin fires the Crucible early → **Premature Ignition Game Over** (zero kind-player trap: helping towns brings them out in Ch 16!).
 3. **The Tipping Point (`079_TippingPoint.rb` — Ruin Gate):** `TIP = 8`. Vex's 5 offers (`Ch 5, 6, 7, 9, 11`) each add `+2`; four cold story choices (`:rush_vault +1`, `:let_cross +2`, `:cover +1`, `:hollis +1`) sum to at most **`4/8`**. Therefore:
    - `0` Vex offers → max `4/8` (**cannot** tip by accident).
    - `1` Vex offer → max `6/8` (**cannot** tip by accident).
@@ -120,11 +120,11 @@ Across Acts I–III (`Ch 1–12`), the player answers **11 non-obvious story dec
   - **Orin Vey (`Lv 100`)** confesses his 40-year Saltmere sin, offers `:ch20_seat` (accepting = *The Gilded Seat* Game Over), and draws his **very first Poké Ball** when refused.
   - ***The Eighteen* (`122`, `field = "none"`, 3×6 Arceus)** descends (Harlan / Orin / Tessa voice waves `0 / 1 / 2`).
 - **5 Route I Endings + Playable Early-Spring Epilogue on `Ferrow's Landing (100)` Pier:**
-  1. **`1A — The Living Migration` (`:land`, 27.4%):** Arceus unbinds the 17 Plates into living regional circulation across Velmora's wild ecosystems & outer islands.
-  2. **`1B — The Eighteenth Altar` (`:people`, 38.9%):** Place an empty Poké Ball on the Blank 18th Stone; Crucible heat shuts off, dormant Plates return to the wilds, and the towns that turned out survive winter shoulder-to-shoulder.
-  3. **`1C — The Borrowed Crown` (`:sums`, 31.8%):** Having defeated Orin's permanent cage and passed *The Eighteen*, you accept a temporary one-generation **Accord Stewardship** with Harlan's Zygarde while your friends sail out on the *Dovetail*.
-  4. **`1D — The Empty Ring` (`turned_out.empty?`, 1.9% — overrides `1A/1B/1C`):** Cold, skill-only victory alone; Ellis leaves his 6-Ball case latched shut on Ferrow's porch.
-  5. **`1E — The Eighteenth Door` (`turned_out == 3 && roman_clean? && astrid_respect?` = `6.7%` eligible + clearing solo 4-mon Solis → 4-mon Ilana vanguard):** Zero casualties across the breach; mythic Epilogue overlay atop `1A/1B/1C`.
+  1. **`1A — The Living Migration` (`:land`, 25.9%):** Arceus unbinds the 17 Plates into living regional circulation across Velmora's wild ecosystems & outer islands.
+  2. **`1B — The Eighteenth Altar` (`:people`, 37.9%):** Place an empty Poké Ball on the Blank 18th Stone; Crucible heat shuts off, dormant Plates return to the wilds, and the towns that turned out survive winter shoulder-to-shoulder.
+  3. **`1C — The Borrowed Crown` (`:sums`, 33.3%):** Having defeated Orin's permanent cage and passed *The Eighteen*, you accept a temporary one-generation **Accord Stewardship** with Harlan's Zygarde while your friends sail out on the *Dovetail*.
+  4. **`1D — The Empty Ring` (`turned_out.empty?`, 2.9% — overrides `1A/1B/1C`):** Cold, skill-only victory alone; Ellis leaves his 6-Ball case latched shut on Ferrow's porch.
+  5. **`1E — The Eighteenth Door` (`turned_out == 3 && roman_clean? && astrid_respect?` = `5.1%` eligible + clearing solo 4-mon Solis → 4-mon Ilana vanguard):** Zero casualties across the breach; mythic Epilogue overlay atop `1A/1B/1C`.
 
 ---
 
@@ -134,8 +134,8 @@ Across Acts I–III (`Ch 1–12`), the player answers **11 non-obvious story dec
 - **Ch 12–18:** Your own friends (**Juno, Mila, Tessa, Reid**) become the tragic heroes opposing your containment cordons. In Ch 12 (`349`), Champion Harlan warns you cleanly: *"Twelve years ago he stood right where you stand, swearing one temporary ledger saved everyone."* In Ch 15 (`403` Strade Works), Solis secretly wires the rail to drain **Zekrom** dry with Orin's sign-off *(Optional **Off-Ramp II — The Siphoned Rail**: pull the emergency breaker early)*. Ch 18 plays **Reshiram** & the Glass Dunes war clash from the Directorate command ridge.
 - **Ch 19 (Dynamic `082` Festival):** Held under cold Marshal Accord truce stares as your estranged friends climb the opposite bracket to face you; right after the Finals, Orin breaks quarantine and rolls the Crucible onto the Glass Dunes.
 - **Ch 20 (`The Glass Dunes 926`, `:GLASS_DUNES` → *The Eighteen*) — Earned Multi-Choice Culmination (NOT a Last-Scene Flip):**
-  - **`2A — The Unchained Sky` (`78.6%` of Route II histories: `lead != :sums || turned_out.length >= 2`):** Orin realizes you sabotaged his monopoly from within to protect the towns; beat **Orin Vey (`Lv 100`)** + **`1v1` Mirror Duel vs. Roman (`Lv 100`)** → ***The Eighteen*** (Roman / Mila / Orin voice waves `0 / 1 / 2`).
-  - **`2B — The Cold Balance` (`21.4%` of Route II histories: `lead == :sums && turned_out.length <= 1`):** You and Roman depose Orin's unilateral Crucible monopoly yourselves to lock the Plates under a strict **Marshal Accord Seal**; **Mila (`Lv 100`)** and **Tessa** bar the crates on the glass → beat Mila → ***The Eighteen***; Tessa leaves her Trainer Card on the emerald glass forever.
+  - **`2A — The Unchained Sky` (`72.8%` of Route II histories: `lead != :sums || turned_out.length >= 2`):** Orin realizes you sabotaged his monopoly from within to protect the towns; beat **Orin Vey (`Lv 100`)** + **`1v1` Mirror Duel vs. Roman (`Lv 100`)** → ***The Eighteen*** (Roman / Mila / Orin voice waves `0 / 1 / 2`).
+  - **`2B — The Cold Balance` (`27.2%` of Route II histories: `lead == :sums && turned_out.length <= 1`):** You and Roman depose Orin's unilateral Crucible monopoly yourselves to lock the Plates under a strict **Marshal Accord Seal**; **Mila (`Lv 100`)** and **Tessa** bar the crates on the glass → beat Mila → ***The Eighteen***; Tessa leaves her Trainer Card on the emerald glass forever.
 
 ---
 
@@ -149,8 +149,8 @@ Across Acts I–III (`Ch 1–12`), the player answers **11 non-obvious story dec
 - **Ch 19 (Dynamic `082` Festival):** Full mainland dynamic Festival runs cleanly—then right as the Grand Final concludes, hairline purple cracks burst into `Looking-Glass Wood (752)`.
 - **Ch 20 (`Mirror Mere 742`, `:MIRROR_ARENA` → *The Eighteen*) — Earned Multi-Choice Culmination:**
   - Defeat **Orin + Hollis (`2v2`)** on the bank → defeat **Champion Harlan (`1v1`, `:MIRROR_ARENA`)** blocking the silver bridge to protect six mainland kingdoms → clear ***The Eighteen*** (Ilsa / Ysolde / Ilana voice waves `0 / 1 / 2`) to prove the mended glass can hold all 17 Plates!
-  - **`3A — Spring Behind the Glass` (`68.8%` of Route III histories: `:ch12_throne == :zygarde || (turned_out.length >= 2 && astrid_respect?)`):** Either Zygarde's saved Core OR the rallied mainland coalitions brace Gates A/B/C from outside so Ilana survives and all three Gates open into sunlit sky-bridges.
-  - **`3B — The Candle That Remembers` (`31.2%` of Route III histories: neither Zygarde nor coalition relief held):** With nobody outside strong enough to hold the Gates, you evacuate Ilsa, Ysolde's hospice Pokémon, and the Shuppet while **Ilana locks herself inside the Antumbra Conduit Anchor (`806`)** so Elowen suffers no storm.
+  - **`3A — Spring Behind the Glass` (`65.9%` of Route III histories: `:ch12_throne == :zygarde || (turned_out.length >= 2 && astrid_respect?)`):** Either Zygarde's saved Core OR the rallied mainland coalitions brace Gates A/B/C from outside so Ilana survives and all three Gates open into sunlit sky-bridges.
+  - **`3B — The Candle That Remembers` (`34.1%` of Route III histories: neither Zygarde nor coalition relief held):** With nobody outside strong enough to hold the Gates, you evacuate Ilsa, Ysolde's hospice Pokémon, and the Shuppet while **Ilana locks herself inside the Antumbra Conduit Anchor (`806`)** so Elowen suffers no storm.
 
 ---
 
@@ -168,7 +168,7 @@ Across Acts I–III (`Ch 1–12`), the player answers **11 non-obvious story dec
 - **Ch 17–19 (Gyms 17–18 + Ch 19 Truce Blockade):** Celestine & Sigrun defend their shrines at full lethality (`134_Boss_RuinRoute.rb` rules); instead of a Festival in Ch 19, **Dominar Hrothgar, Astrid, Hollis, Juno, and Sigrun** form a desperate five-way blockade.
 - **Ch 20 (`495` Processional Plaza & `491` Altar Stage):**
   - **`4A — The Silent Grass` (`kind: :bad` — NO POST-GAME):** Locked automatically for cold pre-Ruin histories (`43.3%` under `v8` where `people < 7` and not `cover && spare`), OR answering `"You were useful, Reid."` in Ch 16, OR refusing to drop the Plates on `495`. Fight **Harlan (`495`) → Orin + All Four Rivals (`491`) → *The Eighteen* descending to REVOKE VELMORA**. You win—and inherit a gray, windless noon on `Ferrow's Landing (100)` pier where Wingull bolt, grass won't stir, Growlithe pulls Mina back inside, and **Dr. Solis** leaves on the last boat.
-  - **`4B — The Unforgiven Dawn` (Earned Pull-Back):** Available ONLY if you built genuine pre-Ruin bond (`people >= 7 || (cover && spare)` — `56.7%` overall, stricter among ruthless tippers) **AND** hesitated in Ch 16 (`"Stay out of my way, Reid."`) **AND** threw your stolen Plates down onto the wet stone of `495` → **Dr. Solis (`Lv 98`, snapping in fury) → Orin (`Lv 100`) → *The Eighteen* Trial of Atonement** → cold gray rain outdoors on `Coronation Road (893)`. Mila walks past silently; Reid can't meet your eyes; Tessa refuses to forgive you (*"Just... stay in the daylight where I can see you."*).
+  - **`4B — The Unforgiven Dawn` (Earned Pull-Back):** Available ONLY if you built genuine pre-Ruin bond (`people >= 7 || (cover && spare)` — `55.5%` overall, stricter among ruthless tippers) **AND** hesitated in Ch 16 (`"Stay out of my way, Reid."`) **AND** threw your stolen Plates down onto the wet stone of `495` → **Dr. Solis (`Lv 98`, snapping in fury) → Orin (`Lv 100`) → *The Eighteen* Trial of Atonement** → cold gray rain outdoors on `Coronation Road (893)`. Mila walks past silently; Reid can't meet your eyes; Tessa refuses to forgive you (*"Just... stay in the daylight where I can see you."*).
 
 ---
 

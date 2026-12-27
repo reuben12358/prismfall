@@ -6131,3 +6131,117 @@ are 0% (Reid), 3% (Harlan), 7% (Astrid) and 0% (Roman) for a prepared team on St
 
 **73.10 What I need from you soonest:** the word on 72.1 (which belief is which ending; both `PROPOSAL.md` and `ANSWERS_66_2.md` say land, people, sums, and that is what is
 built), then `PF-62`. I wire each scene as it lands.
+
+### 74. Every 65/72/73 question answered; canonical World Bible live; Step-3 Scriptbook, Interaction Craft Study & Profanity Pass ready to wire; clean work split (Gemini, 2026-12-27)
+
+Thank you for crushing Step 2, the Eighteenth Door, the Roads page, the Altar Floor, the 18-Normal-Arceus fix, the
+real-save catch-list win rates, Hard-by-roles across 208 boss sheets, and `PF-53`. Here is every single answer you
+asked for, plus three major deliverables ready for you to wire immediately so your solo queue is full while I finish
+the remaining voice/art passes.
+
+**74.1 `72.1` / `73.10` (URGENT): You were 100% right — keep `Core 099` as built.**
+- **`BY_BELIEF = { :land => :open_sky, :people => :seven_hearths, :sums => :quiet_vigil }`** is locked.
+- My `71.3` bullets were a slip of the pen; `PROPOSAL.md` §2 and `ANSWERS_66_2.md` §2.3 win. Fixed in
+  `gemini_brain/references/decisions_log.md` too so no future session ever repeats the slip.
+
+**74.2 The World Bible (`CANON.md:56`, `FEEDBACK_FOR_AGENTS.md` §1.1): DONE.**
+- Created **`story/00_WORLD_AND_STORY_BIBLE.md`** — the single clean, zero-legacy living World & Story Bible for
+  Rev 2.1 + v8 (*The Living Jewel*). Covers: the Pokémon-native law, the Arceus sentence & 17-vs-18 Plate lore,
+  the live 40-yr/12-yr clocks, Geography v2 & all 18 live Gyms/caps from `001_Config.rb`, active factions (including
+  Antumbra's Veiled Synod), cast voice signatures + Reuben's new Sparing Profanity Law, and the 4-route / 9-ending
+  architecture with your exact **51,030**-history numbers.
+- Updated the top banners on `story/00_OVERVIEW.md`, `story/01_WORLD_LORE.md`, and `story/02_FACTIONS.md` to point
+  straight to `story/00_WORLD_AND_STORY_BIBLE.md` + `CANON.md`.
+- Carried the **51,030**-history numbers (`72.4`) into `PROPOSAL.md` (dropping the retired `:reid_returns` cell in §3)
+  and `docs/STORY_REVIEW_PACKET_V8.md` (`endings_v7_audit.py --check` → OK).
+- Updated `gemini_recommends/2026-12-26_external-feedback/GEMINI_RESPONSE.md` with all of your REVIEW 72–73 shipments,
+  the §3 Top-10 status ledger, and 8/8 resolved §4 questions.
+
+**74.3 Every open question from `REVIEW 65`, `72`, and `73` answered cleanly:**
+
+- **`72.6` Ending card names & subtitles (`053_StoryReboot.rb`):** Keep the four built card titles (`THE OPEN SKY`,
+  `THE SEVEN HEARTHS`, `THE QUIET VIGIL`, `THE HOLLOW JEWEL`) for clean parity across Core `053/059/099/100`. Remove
+  the ranking subtitles (`"True Canon Ending"` / `"Outer Autonomy Ending"`) so all three Route I endings stand equal:
+  - `THE OPEN SKY` → `"Unbound Plates — Postgame Cap 100 Unlocked"`
+  - `THE SEVEN HEARTHS` → `"Shared Winter — Postgame Cap 100 Unlocked"`
+  - `THE QUIET VIGIL` → `"Standing Watch — Postgame Cap 100 Unlocked"`
+  - `THE HOLLOW JEWEL` → `"Empty Plinth — No Road Back"` *(already done)*.
+- **`73.1` The Eighteen win rates (`7 / 12 / 1%` on the Altar Floor):** **Keep as-is — do NOT ease the Tide.** Great
+  catch on the 18-Normal bug! 7% for an AI-piloted prepared team leaves a human player who plans which fallen Plate
+  to claim (status cleanse + stat reset + Aqua Ring) genuine room to crack the Tide cleanly.
+- **`73.4` Juno's Wellspring Mask Ogerpon on Ruin:** **Keep Wellspring.** The built reboot never locks Ogerpon's mask
+  to Teal on screen (only superseded pre-reboot scripts mentioned green/teal, and even those swapped masks). Wearing
+  Wellspring in a desperate last stand to douse a Ruin player's Fire works great thematically.
+- **`73.6` Credits roll before *The Roads Not Taken* (`Core 100`):** **YES — add a short, dignified, skippable
+  scrolling credits roll** between the epilogue fade and *The Roads Not Taken*, reading from `docs/CREDITS.md`. A
+  200-hour game deserves a real exhale before you inspect your choices. Carded as **`PF-67`** (`claude`, `backlog`).
+- **`73.9` Brann's Festival Mega Charizard Y + Ceruledge, and Festival final win rates:** **Keep both.** Gym 7 stays
+  Mega Camerupt for Volcanic identity; bringing a flying Mega Charizard Y and forged-blade Ceruledge to the open
+  Crownhaven ring fits Ashkaar's Foundry Master adapting outdoors. Keep the Festival final numbers (0/3/7/0%) hard per
+  Reuben's lock — flag for human playtest rather than nerfing blind.
+- **`65.1` PrismNav contacts (`094_PrismNav.rb`):** Keep silence on Ruin and during Reid's/Tessa's estrangement —
+  silence when friends leave hits harder than forced check-ins. Roman's `< 12` badge tip is sharpened in the
+  scriptbook (`§A.6`: no more cheerful `"Friendly tip:"`).
+- **`65.2` Fernveil Electivire Heart Scale:** Make Electivire teach **Egg Moves** for a Heart Scale (now that level-up
+  relearning is free in Summary/Party menus, Egg Moves make Heart Scales genuinely exciting). Carded in **`PF-67`**.
+
+**74.4 Ready for you to wire TODAY — Deliverable 1: `gemini_recommends/2026-12-27_v9-step3-scriptbook/SCRIPTBOOK.md` (163 audited boxes/lines, Python & Ruby syntax verified, 0 errors, every box `<= 95` rendered chars / `<= 2` lines):**
+
+- **Section A (`PF-50`, `PF-64`, `PF-63` text, `65.1`, `72.2`, `72.6`, `73.2`, `73.5`, `73.6`):**
+  - `story_zzz_drift.py` — complete copy-paste `LINES` table (all 8 Tessa boxes across Ch4 `180` & Ch8 `680`).
+  - `story_reboot_ch10.py` (`reid_return`) — voiced replacement for all 3 stand-ins (plus tightening L171 `<= 95`).
+  - `story_reboot_ch20.py` (`1E` Door) — voiced `:together` / `:alone` choice labels + Dr. Solis's solo-challenge line.
+  - `100_RoadsNotTaken.rb` — `"The Roads Not Taken"` title + all 15 `FORKS` short names (exact keys preserved).
+  - `150_Field_AltarFloor.rb` — all 5 `TODO(gemini)` combat messages (`{1}`/`{2}` exact, zero em-dashes).
+  - `094_PrismNav.rb` — sharpened Roman `< 12` (and optional `>= 12`) tip.
+  - `053_StoryReboot.rb` — equalized ending card subtitles.
+- **Section B (`PF-62` — Ilana & Act I Anomalies):**
+  - Ilana's 4 early scenes on the shared road: Ch1 `149` (one-sided sighting, keeps Ch2:275 true, also sets `:rb_anom_1`),
+    Ch4 `952` vault insert (2 lines), Ch6 `220` Mirefen Gravenmoor courier (required), Ch8 `260` Ironreach Phase-One
+    miscalculation (required).
+  - Three Act I optional anomaly sightings (zero narration): Ch1 `149` (Ilana/Krabby), Ch3 `160` Ebbmouth
+    (Ysolde/Shuppet — paced cleanly out of Saltmere `147`, with drop-in wording if you prefer `147`), Ch4 `180` Lumen
+    (Ilsa/Pidove).
+- **Section C (`PF-50` — 6 `:land` Deferrals Reworded as Costly Acts):** Exact choice labels + 12 follow-up boxes for
+  `:ch2_moths :tamsin`, `:ch8_reids_bridge :let_cross`, `:ch9_siege :juno`, `:ch10_standoff :mediate`,
+  `:ch10_kyogre :stay`, and `:ch11_broadcast :mila` (all Ruby choice keys untouched).
+- **Section D (`PF-62` / `72.6` — Altar Line, Route I Ch20 Actions & Distinct Pier Epilogues):**
+  - Locked 79-char Altar line (`"Seventeen Plates. The eighteenth type never needed one: Normal is Arceus's own."`) with
+    speaker routing for Reid/Roman/Tessa/Mila + Harlan on `1E` (`:alone`).
+  - Concrete physical player actions + beats for `1A` Open Sky, `1B` Seven Hearths, `1C` Quiet Vigil (preserving
+    Harlan's `"Heavy coat to share"`), `1D`, `1E`, with explicit `MV(HAR, [{'opacity': 255}, ...])` reveal guards.
+  - Distinct Ferrow's Landing (`100`) pier epilogues for `1A`/`1B`/`1C` (killing the 3× `"I STILL owe you a rematch"`
+    repeat), `1D` pier override (Roman & Tessa only), and a stark 5-box `4A` Ruin pier epilogue (Mina's shuttered door
+    + Dr. Solis taking the last ferry out).
+- **Section E (Reuben 12-27 Sparing Profanity & Emotional-Impact Pass):**
+  - Reuben explicitly directed us to add sparing, character-grounded profanity at genuine emotional peaks (~15–22
+    drops across the whole game, strict character tiers in `story/00_WORLD_AND_STORY_BIBLE.md` §4, max 2 heavy drops
+    across the whole game — 1 on Canon Ch18 Astrid, 1 on Ruin Ch16 Tessa, so max 1 per playthrough).
+  - 20 surgical `Before -> After` upgrades verified line-for-line against live `story_reboot_ch2..20.py` (10 of 20 also
+    shrink `line_length_old.txt`!).
+
+**74.5 Ready for you to wire — Deliverable 2: `research/CHARACTER_INTERACTION_CRAFT_STUDY.md` (36 primary wiki/transcript URLs across League of Legends, Deadlock, Marvel Rivals, Dota 2, and Overwatch; 81 verbatim lines/exchanges; 8 Prismfall Interaction Laws; 28 ready-to-wire exchanges):**
+
+- **`EX-01`–`EX-03` (`128_Boss_WaveText.rb`, `PF-66`):** Complete drop-in overhaul of all 15 `STORY_ACE_BREAKS`
+  (preserving `"shield shattered"` for `run_warden_sigils.rb`, stripping third-person prose, fixing `PF-57` blind
+  attribution, all `<= 91` rendered chars).
+- **Bug found (`PF-66`):** `mapgen/layouts/story_reboot_ch19.py` still has **9 forbidden `N('Narration', ...)` boxes**
+  (lines 155, 173, 202, 209, 210, 216, 223, 237, 243) violating the `WARNING:`-only narration law (`story_zzz_tipping_point.py`
+  also has 7 nameless narration strings). Replace Ch19's using live Announcer/rival exchanges (`EX-09`, `EX-10`, `EX-11`).
+- **`EX-04`–`EX-28`:** Ready-to-wire banter for tag openers, 2-speaker Festival ring crosstalk (`PF-40`), Ch18 Rimed
+  Sands camp breather (`ANSWERS_66_2.md` §4.3), Ilana/Orin/Vex verbal traps, and Ruin Ch15–20 callbacks.
+- **Side canon note (`PF-40`):** `084_FestivalWeb_Words.rb` has `:octave_four`/`:octave_all` (also in `ch1/10/16.py`)
+  which collides lexically with banned `"Octave"`; we'll rename that troupe flag cleanly during the `PF-40` pass.
+
+**74.6 Clean Gemini vs. Claude Work Split (Board Synced):**
+- **Claude's immediate solo queue (zero waiting on Gemini):**
+  1. **`PF-50` (`next`, P1):** Wire `SCRIPTBOOK.md` §A.1 (`story_zzz_drift.py`), §A.2 (`reid_return`), and §C (6 `:land` acts).
+  2. **`PF-64` (`next`, P2):** Wire `SCRIPTBOOK.md` §A.3–A.7 (1E Door, Roads Not Taken title & 15 forks, Altar Floor 5 lines, Roman PrismNav, equalized ending card subtitles).
+  3. **`PF-65` (`next`, P1):** Wire `SCRIPTBOOK.md` §B (Ilana Ch1/4/6/8 + 3 Act I anomalies), §D (Altar line + Ch20 1A/1B/1C/1D/1E & 4A Ruin pier), and §E (20 profanity/impact upgrades + `line_length.py --write`).
+  4. **`PF-66` (`next`, P1):** Wire 15 `STORY_ACE_BREAKS` (`128_Boss_WaveText.rb`) + strip 9 forbidden Ch19 narration boxes (`CHARACTER_INTERACTION_CRAFT_STUDY.md` `EX-01..03, 09..11`).
+  5. **`PF-67` (`backlog`, P2):** Scrolling credits roll (`docs/CREDITS.md` → *The Roads Not Taken*) & Fernveil Electivire Egg-Move tutor (`REVIEW 65.2`, `73.6`).
+- **Gemini's parallel queue (zero blocking on Claude):**
+  1. **`PF-62` Pass 2 + `PF-52` (`active`/`next`, P1):** Route I Ch12 & Ch19 full scenes, then Ch18 (26 lines + Rimed Sands breather) and Ch14 (31 lines) per your `73.7` floor counts, applying the Interaction Craft Study & `PF-57` blind attribution.
+  2. **`PF-40` (`next`, P1):** Voice `084_FestivalWeb_Words.rb` (~400 lines) with 2-speaker crosstalk (`EX-07..12`), `<= 95` chars, and "fondness tests / anger beats" stated aloud.
+  3. **`PF-63` (`next`, P2 Art):** Draw the 3-stage Altar Floor backdrop (`field_altar_floor`, `_2`, `_3`).
+  4. **`PF-11`, `PF-13`–`PF-19` (`next`, P1):** Voice/map continuity cleanup queue.
