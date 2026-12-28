@@ -82,10 +82,10 @@ decision of their own.
 - **The throne weighs 2, like everything else** (it was 3), and a tie goes to who you were when you walked in. On its own it could make you any of the three in 27% of
   stories. Now it's 5%, and it still turns a third of them.
 - **Who you became picks the ending.** There's no menu at the end of Chapter 20 (Core 099): land is the Open Sky, people the Seven Hearths, sums the Quiet Vigil.
-- People 38%, sums 36%, land 26% of the 51,030 histories a save can hold (`tools/audit/endings_reach.py`).
+- People 38%, sums 36%, land 26% of the 51,030 histories a save can hold (`tools/audit/endings_reach.py`). For somebody who has a character, and not a coin: `--player`.
 - **Every land answer is something you do** (PF-65, the evening of 2026-12-27). They used to be ways of saying "you choose". Now you go up with Tamsin, go where Juno
   sends you, hold Mila's deck, put the lamps out and clear the ice. What they're worth hasn't changed.
 
 **Chapter 11 has one of its own since the evening of 2026-12-23** (`:ch11_broadcast`). Before Mila goes up to the relay she asks whether to say it was Reid who
 pulled the deep-rail codes. *Say all of it* is sums, *leave Reid out of it* is people, *your broadcast, your call; I'll hold the deck* is land. Mina rings in the same night, Rook brings it up in Chapter 15 and Reid in Chapter
-17. The three beliefs stay even: people 35%, sums 36%, land 29% of 43,740 histories.
+17. (That night the three were at 35, 36 and 29% of 43,740 histories. The numbers now are above, and in `design/V8_SPEC.md`.)

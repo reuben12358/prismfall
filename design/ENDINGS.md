@@ -1,6 +1,6 @@
 # Every ending, and how to reach it (Claude, 2026-12-22)
 
-**This is what's built today.** v8 (`CANON.md`, section 3) is being built over it: since 2026-12-27 the three good endings aren't on a menu.
+**This is what's built today, and how to reach it.** What v8 adds, and which of it is built, is one page: `design/V8_SPEC.md`. `tools/audit/v8_spec.py --check` holds both to the code.
 
 The new story (S195). Checked against the built maps, not the scripts. Choice keys are in `Core 053`; early endings in
 `Core 057` (`WORLD_GAME_OVERS`), all kept in the Ledger.
@@ -10,14 +10,16 @@ The new story (S195). Checked against the built maps, not the scripts. Choice ke
 | Ending | How |
 |---|---|
 | **The Open Sky** | Refuse Orin's seat, beat him, beat the Eighteen, and be somebody who left things to the people and the Pokémon who live there (`:land` leads, 26%) |
-| **The Quiet Vigil** | The same, and be somebody who did the sums (`:sums` leads, 33%) |
+| **The Quiet Vigil** | The same, and be somebody who did the sums (`:sums` leads, 36%) |
 | **The Seven Hearths** | The same, and be somebody who looked after people (`:people` leads, 38%) |
 | **The Hollow Jewel** | Ruin. Pass the tipping point (below), take the Plate in Ch12, and win everything after it. No post-game |
 
 The first three open the post-game. Nobody picks one: `Prismfall::EarnedEnding` (Core 099) reads who you became (Core 085, `WHO_YOU_BECOME.md`).
-Two things change what you see inside whichever it is: if **nobody turned out for you** in Chapter 16 and you got through anyway (2.9%), the case on Tessa's porch
-stays shut; and if you stood with the outer towns **three times out of four** (the dockworkers' survey, Maren's strike, Astrid, Frostwick) the Plates part seven ways as
-they leave in the Open Sky. That used to be the hidden gate of the Seven Hearths.
+Three things change what you see inside whichever it is, and none of them changes which it is. If **nobody turned out for you** in Chapter 16 and you got through anyway
+(2.9%), the case on Tessa's porch stays shut, Harlan and Orin say less, and only Roman and Tessa are on the pier. That's nearly always the Quiet Vigil (1,300 of the 1,458 histories), and somebody who does the sums every single time always gets it: signing for the convoy, guarding the
+vault and stopping Dr. Solis leave no town that owes them anything. If **all three towns** turned out, you told the truth on Reid's bridge, and Astrid respects you
+(5.1%), you can send your friend up to clear the stands and take Dr. Solis and Ilana alone. And if you stood with the outer towns **three times out of four** (the
+dockworkers' survey, Maren's strike, Astrid, Frostwick) the Plates part seven ways as they leave in the Open Sky. That used to be the hidden gate of the Seven Hearths. (Shares count every answer as equally likely. Players don't: `V8_SPEC.md`, section 3.)
 
 ### The tipping point (`Core 079`)
 
@@ -58,6 +60,7 @@ is always possible, whatever you've done.
 | The Sands Rise | Groudon, Ch13 |
 | The Depths Open | Giratina, Ch14 |
 | The Lamps Stay Lit | Zekrom, Ch15 |
+| The Water Closes | the Zoroark under the Dread Plate, Ch16 (Ruin) |
 | Wyrmrest Burns | Reshiram, Ch18 |
 | The Gates Stay Shut | Hollis at the Gates, Ch19 |
 | The Crucible Holds | Orin, Ch20 (both routes) |

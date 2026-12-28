@@ -3,6 +3,9 @@
 An outside reviewer found three generations of story in this repository, each claiming authority. This page settles
 which is which. Every other document either agrees with it or carries a banner pointing here.
 
+**What v8 is, in one table (routes, gates, endings and their names, post-game, fields, what is built): `design/V8_SPEC.md`.** Quote that page. A check
+holds it to the code (`tools/audit/v8_spec.py`).
+
 ## 1. Ground truth: what is built
 
 The game is what `pbs/`, `plugins/`, `mapgen/layouts/` and `maps_out/` say. When a document and those disagree, the
@@ -24,20 +27,20 @@ fixers, Dr. Solis. Eleven weighed choices, Vex's five offers, the Festival web, 
 | The Eighteen | `design/THE_EIGHTEEN.md`; Bosses 122 |
 | The post-game | `design/GLASS_HORIZON.md` |
 
-## 3. The story that ships: the four routes (v8, *The Living Jewel*). Decided, not yet built
+## 3. The story that ships: the four routes (v8, *The Living Jewel*). Decided; Route I is being built over section 2
 
 **Reuben, 2026-12-27: "the one i recently worked with gemini on, thats the story that ships".**
 
 `gemini_recommends/2026-12-26_v7-multi-ending-and-ruin-architecture/PROPOSAL.md` (Gemini, v8) and its
 `SHOWCASE_SCRIPTBOOK.md`; `docs/STORY_REVIEW_PACKET_V8.md` describes it. This is the target. Section 2 is what a
-player gets today, and stays so until v8's routes are built over it: the Accord Oversight route and the Ilana and
+player gets today, with the parts of v8's Route I that are in it by now (`design/V8_SPEC.md`, section 5). The Accord Oversight route and the Ilana and
 Antumbra route are in no map or plugin yet.
 
 **How it is built.** Reuben left the open rulings to Gemini ("ill leave the decisions up to you", 2026-12-27) and told Claude to
 get to work: `gemini_recommends/REVIEW.md` 71 has all of them. One shared road; each route owns three chapters (II: 5, 15, 20;
 III: 9, 14, 20; IV: 12, 16, 20). Route I to finished quality first, then Ruin, then II, then III. 4B has no post-game; 1D and 1E
 are variations inside Route I's ending. Where the documents differ, `REVIEW.md` 71 wins, then Gemini's `ANSWERS_66_2.md`, then
-the proposal. What is built of it so far: `REVIEW.md` 72.
+the proposal; `design/V8_SPEC.md` is all of that already added up.
 
 ## 4. Superseded proposals (kept for their reasoning; do not build from them)
 

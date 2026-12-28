@@ -13,6 +13,7 @@ and enumerates every history a save can hold (52,488 of the eleven story choices
 never asked; no new save can hold it (`possible`).
 
     python3 -I tools/audit/endings_reach.py            the report
+    python3 -I tools/audit/endings_reach.py --player   the same questions for somebody who has a character (below)
     python3 -I tools/audit/endings_reach.py --check    exit 1 if a table can't be read or an ending can't be reached
 
 Nothing here reads the player's Pokemon, because nothing in those modules does.
@@ -127,8 +128,70 @@ def story_weight(D, c):
     return sum(w for (k, v), w in D['story'].items() if c.get(k) == v)
 
 
+# Every share in the report counts each answer as equally likely, which nobody playing does. So: somebody who answers one belief's way
+# most of the time, and anyhow the rest of it. MOSTLY 0.5 is half of their answers on purpose and the other half at random (two thirds of
+# their answers come out that belief's way). Two questions have no answer for the land and one has none for people; those are always at random.
+MOSTLY = (0.3, 0.5, 0.7, 0.9)
+
+
+def histories(D):
+    keys = list(D['weights'])
+    for vals in itertools.product(*[[v for v in D['weights'][k] if possible({'ch10_mila_split': v})] for k in keys]):
+        yield dict(zip(keys, vals))
+
+
+def in_character(D, belief, mostly):
+    """a chance for every history, for somebody like that"""
+    W = D['weights']
+    odds = {}
+    for k in W:
+        said = [v for v in W[k] if possible({'ch10_mila_split': v})]
+        mine = [v for v in said if belief in W[k][v]]
+        for v in said:
+            odds[(k, v)] = (mostly * (v in mine) / len(mine) + (1 - mostly) / len(said)) if mine else 1.0 / len(said)
+
+    def chance(c):
+        p = 1.0
+        for kv in c.items(): p *= odds[kv]
+        return p
+    return chance
+
+
+def player(D):
+    keys = list(D['weights'])
+    rows = []
+    for c in histories(D):
+        out = turned_out(D, c)
+        if not out and plates_lost(D, c) >= D['ignition_at']: continue
+        early = score(D, c, keys[:3])
+        by8 = score(D, c, keys[:5])
+        rows.append((c, lead(D, c)[0], not out, early['sums'] >= 3, by8['land'] + by8['people'] >= 5))
+    print('endings_reach: somebody who answers one way on purpose this often, and anyhow otherwise (of the stories that get past Chapter 16)')
+    print('  %-8s %-8s %-22s %-26s %-16s %s' % ('belief', 'mostly', 'ends as who they are', 'and nobody turned out', "Route II's gate", "Route III's gate (before the sightings)"))
+    for b in BELIEFS:
+        for m in MOSTLY:
+            chance = in_character(D, b, m)
+            t = collections.Counter()
+            for c, who, alone, two, three in rows:
+                p = chance(c)
+                t['all'] += p
+                t['own'] += p * (who == b)
+                t['alone'] += p * (who == b and alone)
+                t['two'] += p * two
+                t['three'] += p * three
+            pc = lambda n, d: '%.0f%%' % (100 * n / d)
+            print('  %-8s %-8s %-22s %-26s %-16s %s' % (b, '%d%%' % (100 * m), pc(t['own'], t['all']), pc(t['alone'], t['own']) + ' of those', pc(t['two'], t['all']), pc(t['three'], t['all'])))
+    print('  one answer changed and nothing else: how often that makes you somebody else')
+    know = {tuple(c.values()): who for c, who, *_rest in rows}
+    for i, k in enumerate(keys):
+        turned = sum(1 for vals, who in know.items() if any(know.get(vals[:i] + (v,) + vals[i + 1:], who) != who for v in D['weights'][k]))
+        print('    %-20s %.0f%%' % (k, 100.0 * turned / len(know)))
+    return 0
+
+
 def main(argv):
     D = load()
+    if '--player' in argv: return player(D)
     W = D['weights']
     keys = list(W)
     throne = keys[-1]
