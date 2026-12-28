@@ -14,3 +14,7 @@
 860 The Gloamwood
 872 The Wyrmspine
 752 The Looking-Glass Wood
+741 The Wired Wood
+781 Hindmoor
+790 Downflame Road
+800 The Noonless Road

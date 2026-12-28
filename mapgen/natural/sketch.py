@@ -82,6 +82,8 @@ class Sketch(Land):
         elif S['w'] >= 4 and S['h'] >= 4: self.wild[max(0, y):y + S['h'], max(0, x):x + S['w']] = False; self.cleared[max(0, y):y + S['h'], max(0, x):x + S['w']] = True            # no wood grows through a house
         super().put(name, x, y, base)
     def paint(self):
+        grass = {K.P1(v) for v in self.key.values() if isinstance(v, str) and v.startswith('tg_')}; deck = {(x, y) for x0, y0, x1, y1, _ in self.boards for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)}
+        self.singles = [t for t in self.singles if not (t[0] in grass and (t[1], t[2]) in deck)]           # nothing grows through a deck
         if self.woods:
             self.deepwood(*self.woods); pitch, lean, at = self.woods[1:]
             for m, names in self.others: self.deepwood(names, pitch, lean, at, m & ~self.cleared); self.wild |= m & ~self.cleared      # a second kind of wood, further up or further in
