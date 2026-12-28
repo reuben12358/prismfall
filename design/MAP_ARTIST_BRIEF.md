@@ -30,7 +30,9 @@ numbers changed. A loop over a list of places *you* wrote out is fine. If two of
 
 ## The bar
 
-Open these pictures first and look at them properly (Read the PNG): `/home/claude/scratch/hand/show/hanging_stair.png`, `slag_mesa.png`, `brink.png`, `smokestack_parade.png`, `dry_tide.png`, `drownings_new.png`, `gloamwood_verge.png`, `downflame_road.png`.
+**The best we have, drawn by the others on this job: `/home/claude/scratch/hand/bar/`** (the Ferrymen's Mile, Frostwick Pass, Rimewood Path, Leechman's Walk, Lake Sallow, the Blindwater, Kingsmead). Look at every one, properly. Notice that no two have the same bones, that every one has something you'd tell a friend about, and that you can say what each Pokémon is up to. Yours has to hang next to them **and not look like any of them**. `houses.png` in there is what the town houses look like now.
+
+Then the lead's own, for the land: `/home/claude/scratch/hand/show/hanging_stair.png`, `slag_mesa.png`, `brink.png`, `smokestack_parade.png`, `dry_tide.png`, `drownings_new.png`, `gloamwood_verge.png`, `downflame_road.png`.
 Then `/home/claude/scratch/hand/ref/three.png`: Emerald's Routes 119, 120 and 114. Then your map's old picture (same folder) and its old file in `mapgen/natural/drawn/`. The old drawing is a first draft with square ponds, square grass, straight cliffs, right-angle roads and bare floor. You are replacing it, not touching it up.
 
 Read `design/MAP_STUDY.md` down to "What each thing is for" and its table of jobs. The short of it:
@@ -116,6 +118,9 @@ To read places off a picture: `MAP_DRAFTS=$PWD python3 /home/claude/scripts/grid
 5. Look at it again as somebody who doesn't like it. Crop into it at full size (scale 1) in four or five places: where a road meets a stair, where water meets rock, where things stand together. Fix what you'd be embarrassed by. Expect two or three rounds of this.
 
 The machine has two cores shared by everybody, so run one proof at a time and don't loop it.
+
+**Walk it with the gates shut.** The proof doesn't do this. For every gate on your map (a thorn wall, a silk curtain, a cut tree, a rock to smash, a boulder puzzle, water you need Surf for), compare the old map with yours: from every exit, on foot and
+swimming, with the gate shut, you must reach exactly the same people, items and doors as before. Two worked scripts you can copy and adapt: `/home/claude/scratch/art/dill/ref/gates.py` and `/home/claude/scratch/art/gorse/ref/gates.py`.
 
 ## When a map is done
 
