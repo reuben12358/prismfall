@@ -55,20 +55,8 @@ def check(h, mid, moved=None, waive=()):
     if new: msg.append('COMES OPEN: %s' % new[:12])
     bare = [(x, y, n) for x, y, k, n, g in a['events'] if not g and k == 'spot' and 'Door' not in n and not a['land'][y, x] and op(*mv.get((x, y), (x, y)))]
     if bare: msg.append('NOTHING TO SEE where there was something: ' + '; '.join('%s@%d,%d' % (n, x, y) for x, y, n in bare))
-    for l in getattr(h, 'alive', []):                                                              # the Pokemon that live here: on ground they can stand on, and not in anybody's way
-        (x, y), d = l['at'], l['does']; say = lambda t: msg.append('LIFE %s at %d,%d: %s' % (l['who'], x, y, t))
-        if not os.path.exists(os.path.join(RD.GFX, 'Characters', 'Followers', l['who'] + '.png')): say('no such sprite')
-        for q in [(x, y), *l['path']]:
-            if not (0 <= q[0] < W and 0 <= q[1] < H): say('off the map'); continue
-            if d == 'flies': continue
-            if d == 'swims':
-                if not any(ts['terrain_tags'][int(L[z, q[1], q[0]])] in (5, 6, 7, 8, 9) for z in range(3)): say('%s is not water' % (q,))
-            elif not op(*q): say('%s is solid' % (q,))
-            if q in live: say('%s already has something on it' % (q,))
-        if d in ('stands', 'sleeps', 'grazes') and (x, y) in got:                                     # does it plug the way?
-            n = [(x + i, y + j) in got for i, j in ((0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1))]
-            if sum(n[k] != n[k - 1] for k in range(8)) > 2 and sum(n) < 7: say('it plugs a gap: people have to get past')
-        if d in ('walks', 'swims', 'flies') and len(l['path']) < 1: say('it needs a path')
+    from natural import life                                                                       # the Pokemon that live here: on ground they can stand on, and not in anybody's way
+    msg += life.faults(getattr(h, 'alive', []), L, ts, [(e[0], e[1], e[3], e[4][0][1] if e[4] else 0) for e in a['events']], got)
     bad = [b for b in h.bad if not (getattr(h, 'ridges', False) and b[2] == 'thin')]                # h.ridges = True: dunes, where a ridge may be one tile across
     if bad: msg.append('LINES: %s' % bad)
     if h.deep: msg.append('TOO DEEP: %s' % h.deep[:12])

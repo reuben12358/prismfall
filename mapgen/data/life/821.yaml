@@ -1,0 +1,17 @@
+# Who lives on map 821.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: WINGULL, at: [40, 26], does: flies, path: [[52, 23], [58, 34], [44, 38], [34, 30]], face: down, shy: 3, why: "the gulls had the roofs before the boats came back"}
+- {who: WINGULL, at: [41, 27], does: flies, path: [[53, 24], [59, 35], [45, 39], [35, 31]], face: down, shy: 3, why: "the gulls had the roofs before the boats came back"}
+- {who: PELIPPER, at: [30, 14], does: stands, path: [], face: down, shy: 3, why: "waits by the medic for scraps, every day, same spot"}
+- {who: KRABBY, at: [24, 18], does: grazes, path: [], face: down, shy: 3, why: "the beach is theirs at low water"}
+- {who: KRABBY, at: [47, 17], does: bolts, path: [], face: down, shy: 3, why: "sideways into the sea when you walk up"}
+- {who: KRABBY, at: [14, 58], does: grazes, path: [], face: down, shy: 3, why: "digging at the end of the spit"}
+- {who: KINGLER, at: [17, 59], does: stands, path: [], face: left, shy: 3, why: "big enough not to run"}
+- {who: LAPRAS, at: [26, 57], does: swims, path: [[26, 63], [48, 64], [48, 57]], face: down, shy: 3, why: "swims the length of the street and back, the way it did when it was a ferry stop"}
+- {who: MANTYKE, at: [58, 22], does: swims, path: [[58, 32], [52, 36], [56, 42]], face: down, shy: 3, why: "chasing the buoys"}
+- {who: WISHIWASHI, at: [10, 21], does: swims, path: [[16, 22], [17, 30], [11, 32]], face: down, shy: 3, why: "a shoal in between the chimneys"}
+- {who: MACHOKE, at: [13, 47], does: walks, path: [[13, 51]], face: down, shy: 3, why: "unloads the fish from the crane to the stall"}
+- {who: CRAMORANT, at: [33, 28], does: stands, path: [], face: down, shy: 3, why: "fishes off the end of the dive jetty"}
+- {who: CORPHISH, at: [40, 52], does: stands, path: [], face: up, shy: 3, why: "sits under the piano when nobody is playing it"}
+- {who: WOOLOO, at: [67, 30], does: grazes, path: [], face: down, shy: 3, why: "the lighthouse keeper keeps three"}
+- {who: WOOLOO, at: [66, 40], does: grazes, path: [], face: down, shy: 3, why: "the lighthouse keeper keeps three"}
+- {who: WOOLOO, at: [76, 48], does: sleeps, path: [], face: down, shy: 3, why: "the third, asleep in the long grass"}

@@ -13,6 +13,7 @@ import rmarshal as M
 import rjson
 import rpg as G
 import terrain as T
+from natural import life as LIFE
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -383,6 +384,11 @@ def build_map(spec, ctx):
         events[nid] = G.event(nid, name, x, y, pages_from(e, ctx, mid))
         occupied[(x, y)] = nid
         nid += 1
+    # The Pokemon that live here (data/life/ID.yaml, from the drawing): last, so every id above is what it was.  An event
+    # with a picture and a name and nothing to run; plugins/Prismfall Core/104_MapLife.rb does the rest.
+    if os.path.exists(LIFE.file(mid)):
+        import render as R
+        events.update(LIFE.events(mid, layers, R.tilesets()[spec['_tileset']], set(occupied), nid, warn=lambda m_: ctx.warn(mid, m_)))
     bgm = spec.get('bgm', '')
     m = G.rmap(spec['_tileset'], W, H, G.table3(layers), events, bgm=bgm, encounter_step=spec.get('encounter_step', 30))
     check_reach(spec, ctx, m)
@@ -507,7 +513,7 @@ def pass_check(spec, ctx, m):
     import render as R
     import passguard as PG
     ts = R.tilesets()[m.tileset_id]
-    hs = PG.hits(m.data.data, ts, [(e.x, e.y) for e in m.events.values()])
+    hs = PG.hits(m.data.data, ts, [(e.x, e.y) for e in m.events.values() if not e.name.startswith('Life:')])
     if hs:
         x, y, z, t = hs[0]
         ctx.warn(spec['id'], 'PASS %d decorated solid cell(s) walkable, e.g. %s (tile %d, layer %d) at %d,%d: '

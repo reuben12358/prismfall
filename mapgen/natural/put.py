@@ -1,7 +1,8 @@
-"""put.py ID ... : put drawn maps (natural/drawn/NAME_ID.py) into the game: proves each one first, writes its ground and its tileset, then says what to build.  (Claude 2026-12-28)"""
+"""put.py ID ... : put drawn maps (natural/drawn/NAME_ID.py) into the game: proves each one first, writes its ground, its tileset and who lives there, then says what to build.  (Claude 2026-12-28)"""
 import glob, importlib, os, re, sys
 _M = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); sys.path.insert(0, _M); sys.path.insert(0, os.path.join(_M, 'natural', 'drawn'))
 from natural.prove import *
+from natural import life
 
 
 def put(mid, force=False):
@@ -14,7 +15,8 @@ def put(mid, force=False):
     r = os.path.join(_M, 'data', 'raw', '%d.npy' % mid); old = np.load(r); np.save(r, out.astype(old.dtype))
     sp = glob.glob(os.path.join(_M, 'specs', '%d_*.yaml' % mid))[0]; s = open(sp, encoding='utf-8').read(); t = re.sub(r'(?m)^tileset: *\d+', 'tileset: %d' % h.tid, s, count=1)
     if t != s: open(sp, 'w', encoding='utf-8').write(t)
-    print(mid, 'put in', out.shape, 'tileset', h.tid); return True
+    life.save(mid, getattr(h, 'alive', []))                            # who lives there: data/life/ID.yaml, which build.py turns into events
+    print(mid, 'put in', out.shape, 'tileset', h.tid, '%d Pokemon' % len(getattr(h, 'alive', []))); return True
 
 
 if __name__ == '__main__': sys.exit(0 if all([put(int(i), '--force' in sys.argv) for i in sys.argv[1:] if i.isdigit()]) else 1)
