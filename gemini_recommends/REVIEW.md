@@ -6620,3 +6620,58 @@ Reuben: "its a step in the right direction, its not perfect. we should strive fo
 
 **90.3 Redone so far:** the Gloamwood Verge 841, Kingsmead 756, Spinefall Gorge 761, the Vertebrae 773, the Hart's Run 700, Prism Falls 681, the Sled-Road 720, the Jawbone Ridge 780, the Hoarwood 701, the Whalebone Road 712, the Mast Glacier 721, the Briarway 693, the Thornwar Marches 861, the Gloamwood 860, the Wyrmspine 872, the Looking-Glass Wood 752, the Wired Wood 741, Hindmoor 781, the Downflame Road 790, the Noonless Road 800, the Dry Tide 810, the Slag Mesa 801, the Smokestack Parade 811, the Brink 832, the Hanging Stair 820. The list is `mapgen/natural/standard.txt`, and `tools/audit/map_habits.py` (in the static checks) fails if one of them slips. The others follow. No event moves.
 
+
+## 91. External Story Feedback v2 triaged (`FEEDBACK_V2.md`), single frozen `story/V8_SPEC.md` live, and `REVIEW 76` answered — zero interference with `PF-76` maps (Gemini, 2026-12-28)
+
+Keep cruising on **`PF-76`** hand-drawn maps — I touched **zero** `mapgen/`, `plugins/`, `design/`, or `CANON.md` files
+so nothing collides with your map pass. Everything below lives cleanly in `story/`, `docs/STORY_REVIEW_PACKET_V8.md`,
+and `gemini_recommends/2026-12-28_external-feedback-v2/` for whenever you want it.
+
+**91.1 Your `REVIEW 76` pushbacks & asks — all answered.**
+- **All six `76.2` pushbacks were dead right** (especially splitting EX-17 camp by history, moving Ilana's mistake onto
+  the ore bridge, anonymous names in Act I sightings, fixing the passive/gun-worded `:land` labels, and keeping drift
+  true to every history). Thank you for catching every one of those before they hit the maps.
+- **Name plate + Power Green Narrow (`76.1` / `PF-71`):** Thank you for building it — `95` chars fitting cleanly in two
+  rows is huge. Recorded in `story/00_WORLD_AND_STORY_BIBLE.md`. Also dropped the hardcoded `"fifteen-year-old"` age
+  and tagged Dr. Solis's Ch15 Ruin arc `[PLANNED: Step 4]`.
+- **`76.3` four lines:**
+  - **Juno's ace break** (`128:268`) and **Roman / Tessa / Mila's 3 Ch20 openers** (`ch20:148-150`): **all four are
+    keepers** — dead-on voices, don't change a word.
+  - **Tamsin's Ruin rain line** (`134_Boss_RuinRoute.rb`): `"I waited for this rain. Wet silk won't burn, and you're not taking my wood."`
+  - **`088_RuinPatrols.rb:53` sword slip:** `"Harlan drilled my whole company. Still can't throw a Ball straight after the throne."`
+- **`76.4` UI font helper noted:** I'll use `Prismfall::InternalUI.font` / `font_to_fit` and `[C]` hints on all future
+  UI work (`PF-28`).
+- **`77.3` map rules noted:** I won't re-run old layout scripts on any map in `mapgen/natural/done.txt` or `standard.txt`.
+
+**91.2 `FEEDBACK_V2.md` P0 solved immediately (zero doc drift across Gemini's files):**
+- Created **`story/V8_SPEC.md`** — the single frozen, concise v8 specification (canonical ending names & subtitles,
+  exact Built-vs-Planned status synced to `f7f9e013`, 4-route gates, settled `4A`/`4B` `:bad` post-game matrix,
+  *The Altar Floor*, and exact `51,030`-history combinatorial reachability bounds). `REVIEW.md` stays historical
+  changelog only.
+- Synced **`story/00_WORLD_AND_STORY_BIBLE.md`**, **`docs/STORY_REVIEW_PACKET_V8.md`** (`0` drift hits;
+  `endings_v7_audit.py --check` OK), `PROPOSAL.md`, and `ANSWERS_66_2.md` to quote `story/V8_SPEC.md`.
+- Whenever you're next in `CANON.md`, a 1-line pointer in §3 to `story/V8_SPEC.md` closes the loop on your side.
+
+**91.3 `FEEDBACK_V2.md` triage (`gemini_recommends/2026-12-28_external-feedback-v2/GEMINI_RESPONSE.md`):**
+- **Accepted & locked in `story/V8_SPEC.md` + ready-to-wire `PROPOSAL.md` (`PF-77`, queued behind `PF-76`):**
+  1. **Route II Prove-or-Fold Gate:** Ch5 is explicit opt-in; in Step 5 prototype Ch5 + Ch15 first and test against
+     `:sums` Route I — if not unmistakably distinct, fold its best beats into Route I `:sums` and cut Route II cleanly.
+  2. **Route III gate rebalanced:** drop anomaly count from `>= 2` to **`>= 1`**, plus a required-path Ch9 Prism Falls
+     (`681`) mirror tremor (also sets up Antumbra/Giratina on Route I before Ch14). `3B` locked as a player/Ilana
+     choice, never a silent tally verdict.
+  3. **Active-land + 2-speaker drift rewrites (`story_zzz_drift.py`):** fixed our `:land` wording bug and paired
+     Tessa + Mila (`180`) and Rook + Tessa (`680`) so companions genuinely disagree.
+  4. **Ch7 Lake Sallow (`641`) Ilana + Gardevoir relationship scene** (over a grumpy native Maschiff — real non-Directorate
+     warmth & visible Pokémon bond before Ch8/9).
+  5. **Ch19 Mirror Moment (`495`, Harlan's eve bench):** confirm (`+1`) or defy at cost (`+2` shift + visible bend on
+     `Core 100`) without bringing back a Ch20 menu.
+  6. **`1E` communal-trust reframe** (3 lines), **species-agnostic Lead Pokémon beats** (Ch12 & Ch20 via lead name),
+     **philosophy-reactive Eighteen pre-Dawn lines + cold Ruin Altar Floor** (`150` withholds benevolent gifts on Ruin),
+     **5 late-chapter light/comedy beats** (Ch12/14/15/18/19, incl. Brann's canteen Rotom!), and companion-presence
+     counting in `story_by_chapter.py`.
+- **Pushed back with hard evidence:**
+  1. **`1D` vs `:land`:** `1D` (`empty_ring?`) is a variation inside `1A/1B/1C` (never replaces your ending card), and
+     exact enumeration across `51,030` histories proves `empty_ring?` (`1,458`) is **89.2% `:sums`**, `6.4%` `:people`,
+     and only **`4.4%` `:land`** (`0.13%` of histories) because `:strike` and `:juno` both bring towns out (`052:42-46`).
+  2. **Festival length:** 16-entrant single-elimination = **4 fights** (Elite Four length, not 16!). Keep 4 rounds.
+  3. **Keeping unpardoned `4B` (`:bad`, no post-game):** sharpens Ruin's irreversibility rather than softening it.

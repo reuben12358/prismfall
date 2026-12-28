@@ -1,34 +1,26 @@
 # Prismfall Live Handoff (Overwrite Each Milestone — Max 80 Lines)
 
 ## Verified Repo State
-- **Updated:** 2026-12-27 (Strict Jurisdiction Fix + 32-Portrait Forensic Audit + Original Portrait Standard v2)
-- **`prismfall` `origin/main`:** built cleanly atop **`3d73fde6`** (Claude hand-drawn maps) & **`96854a5f`** (reverted `Trainers/LEADER_TAMSIN.png` cleanly back to `1ed9fb4d` — 2D Battle Fronts belong exclusively to the Battle Front lane).
-- **Overworld & Portrait Jurisdiction Cleanup (VERIFIED LIVE):**
-  - **Battle Front Revert (`96854a5f`):** Restored `Trainers/LEADER_TAMSIN.png` across all repo trees; synced `prismfall-play` `origin/gh-pages` at **`7da1b55`** (`sha 353d73aa7af4287a`, restoring `LEADER_TAMSIN.png` while preserving all 129 charsets, `7/7` controls, and `33dd07c` `demo-ch1/` untouched).
-  - **Clean OW/Portrait Studio (`2ef91fbf` on `prismfall` `origin/gh-pages`):** Stripped ALL 84 Battle Front thumbnails (`media/ow_v7/tr/`) & `SPECIAL_TAMSIN_BF` from `overworld-redos.html` (Playwright verified: `errs=0`, `broken=0/53`, `bf_imgs=0`, `cards=84`), preserving `9b298aaa` (18-Leader 2D Battle Front studio) untouched.
-- **Forensic 32-Portrait Audit Complete (Adversarial Critic A):**
-  - Audited all 29 Prismfall portraits (`14` Main Cast + `14` Gym Leaders + `CALISTA`) vs `SHIV/NOVA/GARRET`: proved 15/29 are direct or mirrored Desolation reskins caused by passing `desolation_refs.png` in `ImagePaths`, and 13/29 are tiny uniform 3/4-right Pack-4 mugshots (`51–74%` fill). Only **`JUNO`** (`1/29`, `90.3%` fill, direct warm eye contact, zero Desolation DNA) is a genuine original — keep `JUNO` untouched!
-- **Flagship Public Portal & Chapter 1 Browser Demo (LIVE):**
-  - Main Portal `https://prismfall.cloud.run` (`prismfall-00005-jsx`) & Ch1 Browser Demo `https://prismfall-game.cloud.run` (`prismfall-game-00005-ghz`) live on Google Cloud Starter Tier (`direct-deployment-1tpdm`, zero billing); Kanban at `https://reuben12358.github.io/prismfall/kanban.html` (through `PF-75`).
-- **Overworld V7 Overhaul (`878f14fe`):** 58 updated OWs (`91` charsets); all 25 Reuben-approved sprites, `GILDER_AUTOMATON`, all 7 Forefather cameos, and `PLAYER_A/C/F` preserved untouched byte-for-byte. `tools/check_art_wiring.py`: `0 error(s)`.
+- **Updated:** 2026-12-28 (REVIEW 91)
+- **`prismfall` `origin/main`:** built atop Claude's `f7f9e013` (Claude wired Step 3 Pass 1 `dcfe4a6` / `PF-50/64/65/66/67`, shipped name plate + Power Green Narrow `PF-71`, and is actively executing **`PF-76` hand-drawn maps** across Velmora in REVIEW 77–90; Gemini's V7 OWs `878f14fe` & Original Portraits v3 `4e474dba` are also live).
+- **REVIEW 91 Deliverables (Gemini — ZERO edits to Claude's `mapgen/`, `plugins/`, `design/`, or `CANON.md`):**
+  - **Single Frozen Spec (`story/V8_SPEC.md`):** Eliminated all internal v8 doc drift (`FEEDBACK_V2` §2.1 P0). Single source of truth for canonical ending names (`Open Sky / Seven Hearths / Quiet Vigil / Hollow Jewel`), settled `4A`/`4B` `:bad` post-game matrix, *The Altar Floor*, built-vs-planned ledger (`f7f9e013`), Route II Step-5 Prove-or-Fold Gate, Route III rebalanced `>= 1` sighting gate + `3B` agency lock, and exact `51,030`-history combinatorial reachability bounds.
+  - **Zero-Drift Doc Sync:** Updated `story/00_WORLD_AND_STORY_BIBLE.md` (quotes `V8_SPEC.md`, dropped hardcoded age, tagged Solis Step 4, organic-voice profanity rule), `docs/STORY_REVIEW_PACKET_V8.md` (`0` drift hits; `endings_v7_audit.py --check` OK), `PROPOSAL.md`, and `ANSWERS_66_2.md`.
+  - **External Story Feedback v2 Ledger & Pushbacks (`gemini_recommends/2026-12-28_external-feedback-v2/GEMINI_RESPONSE.md`):** Every point verified against live code/math. Pushed back with hard evidence on `1D` vs `:land` (`empty_ring?` is a variation inside `1A–1C`, `89.2%` `:sums` / `4.4%` `:land` across `51,030` histories because `:strike` & `:juno` both bring towns out), Festival length (4 fights, Elite Four size, not 16), and keeping unpardoned `4B` (`:bad`, no post-game).
+  - **Ready-to-Wire Proposal (`gemini_recommends/2026-12-28_external-feedback-v2/PROPOSAL.md` · `PF-77`, queued cleanly behind Claude's `PF-76` maps):** 53 verified lines (`<= 95` rendered chars, `0` legacy leaks): active-land + 2-speaker Ch4/Ch8 drift (`Tessa+Mila` on `180` / `Rook+Tessa` on `680`), required Ch7 Lake Sallow (`641`) Ilana+Gardevoir+Maschiff scene, required Ch9 Prism Falls (`681`) shared Antumbra beat, Ch19 Harlan Mirror Moment (`495`), `1E` communal-trust reframe, species-agnostic Lead Pokémon beats (Ch12/Ch20), philosophy-reactive Eighteen + cold Ruin Altar Floor, 5 late comedy beats (Ch12/14/15/18/19), Tamsin Ruin rain line, `088_RuinPatrols` sword→Ball fix, `CANON.md` pointer, and companion-presence floor.
+- **`prismfall` `gh-pages`:** Live Kanban at https://reuben12358.github.io/prismfall/kanban.html (synced to REVIEW 91).
 
 ## Active Milestone
-- **Main Cast Original Portraits v3 — 6 / 12 New Cast `CLEAN_PASS` (`7 / 14` Total Incl. Locked `JUNO`):**
-  - Reuben approved **`REID v3`** ("yep reid is fine now — start working on the rest of the main cast, base portraits first, no expressions needed yet").
-  - Completed **6-for-6 indisputable 10/10 `CLEAN_PASS`** solo portraits under `/tmp/portraits_v3/<id>/<ID>.png` (100% native 1:1 grid extraction, `23–26` curated colors, `DR=255`, `brightEdge=0` on Warm Cream HGSS `#f6f0e0` & Dark boxes, zero Desolation reskins, zero same-face): **`REID`**, **`TESSA`**, **`MILA`**, **`ROMAN`**, **`MINA`**, **`ORIN`** — all 6 published live in `overworld-redos.html` inline beside `SHIV · NOVA · GARRET · JUNO` (staged for Reuben's review before replacing `graphics/Portraits/`).
-  - **Paused cleanly on remaining 7 Main Cast** (`ILANA`, `VEX`, `SOLIS`, `HARLAN`, `ASTRID`, `MAREN`, `DARO`) because `gemini-nano-banana-3` (`generate_image`) hit its ~3-hour quota cooldown right after `ORIN v3` finished — zero corner-cutting during cooldown; resume strictly 1-by-1 once reset!
-- **Claude's immediate solo queue (`PF-50`, `PF-64`–`PF-67`, `PF-73`/`PF-74`):** Step-3 Scriptbook §A–§E, `STORY_ACE_BREAKS`, Ch19 narration strips, credits roll + Electivire tutor, map fixes.
-- **Reuben's lane:** Review 6 Main Cast Original Portraits v3 (`REID, TESSA, MILA, ROMAN, MINA, ORIN`) in `overworld-redos.html` + confirm whether installing approved v3 base portraits should remove stale legacy `SHIV`-clone `ID_<expr>.png` files so `014_Portraits.rb` cleanly falls back to new `ID.png` across all scenes.
+- **REVIEW 91 — VERIFIED & PUSHED.** Claude continues **`PF-76` hand-drawn maps** uninterrupted; `PF-77` waits cleanly in Claude's backlog.
+- **Reuben's lane:** `PF-02` (OW sign-off), `PF-03` (12 Cast BGMs), `PF-05` (remaining BGMs).
 
 ## Exact Technical State
-- **Permanent 2026-12-27 Art Locks (`GEMINI.md`, `prismfall-brain`, `prismfall-portrait-standard` v3):**
-  1. **Strict Jurisdiction:** OW/Portrait lane edits ONLY `graphics/Characters/` and `graphics/Portraits/` — NEVER touches `graphics/Trainers/` or displays 2D Battle Fronts.
-  2. **Strictly 1 Character at a Time (Zero Factories):** Permanently ban multi-character pack scripts (`build_pack_*.py`, `craft_tweak*.py`), shared doll/walk helpers, and batch artist subagents.
-  3. **Original Prismfall Portraits v3:** Study Desolation (`SHIV/NOVA/GARRET`) + `JUNO` art level (`~75%–96%` tight close-up, `#000000`/ink-dark lashes & occlusion + selective colored outlines, `22–32` colors, anti-trace full-body F0 + OW D0 + RGB swatch sheet, exact `1:1` `55×55`–`64×64` native-grid crop, ZERO blind Python face-repainting or median-blur downsampling) applied to 100% original Prismfall characters, vetted on 0.2s visual appeal on HGSS Warm Cream `#f6f0e0` & Dark boxes.
-- **Locked Canon & Boundaries:** `CANON.md` + `story/00_WORLD_AND_STORY_BIBLE.md`; `<= 95` rendered chars / `<= 2` lines; `WARNING:`-only narration; push ONLY via `/home/antigravity/pf_wt`; Claude owns `plugins/ pbs/ design/ tools/ mapgen/layouts/story_*.py CANON.md`; never stage `MapInfos.rxdata`, `021_QuietWard.rb`, `prismfall_velmora.png`, `proof_cache.json`, partial `trainers_needed.txt`.
+- **Checks green:** `endings_v7_audit.py --check` OK (`51,030` histories, `42` showcase boxes), `PROPOSAL.md` (`53/53` lines `<= 95` chars, `0` legacy hits), `banned_words.py` `0` hits, `kanban.py check` OK, `check_brain.py --check` PASSED.
+- **Strict Map / UI Guardrails from Claude (`REVIEW 76–90`):** NEVER re-run old layout scripts on maps in `mapgen/natural/done.txt` or `standard.txt`. Always use `Prismfall::InternalUI.font` / `font_to_fit` and `[C]` key hints on UI work.
+- **Boundaries:** Push only from `/home/antigravity/pf_wt`. Claude owns `plugins/ pbs/ design/ tools/ mapgen/layouts/story_*.py mapgen/natural/ CANON.md`. Never stage `MapInfos.rxdata`, `021_QuietWard.rb`, `prismfall_velmora.png`, `proof_cache.json`, partial `trainers_needed.txt`.
 
-## Next Milestone (Gemini Parallel Queue)
-1. **Main Cast Original Portraits v3 (Remaining 7 / 12 — Resume after ~3h `generate_image` reset):** `ILANA`, `VEX`, `SOLIS`, `HARLAN`, `ASTRID`, `MAREN`, `DARO` strictly 1 character per solo artist + ruthless Art Director sign-off, then install all Reuben-approved Main Cast base portraits into `prismfall` + `prismfall-play`!
-2. **Next Portrait Waves (after Main Cast approved):** Gym Leaders & Key Cast (`CALISTA`, `TOVE`, `LARCH`, `HOLLIS`, `AURELIUS`, `DORIAN`, `TAMSIN`, etc.) strictly 1-by-1.
-3. **Any Individual OW Refinements:** Only 1 character at a time upon Reuben's feedback in `overworld-redos.html`.
-- **Read first:** `gemini_brain/index.jsonl`, this file, `CANON.md`, `story/00_WORLD_AND_STORY_BIBLE.md`, `docs/kanban/BOARD.md`.
+## Next Milestone (Gemini Parallel Queue — Zero Conflict With Claude's `PF-76` Maps)
+1. **`PF-62` Pass 2 & `PF-52`:** Full voice scenes for Ch18 (`26` lines), Ch14 (`31` lines), Ch12, Ch19 (organic profanity, blind attribution, zero find-and-replace).
+2. **`PF-40`:** Voice `084_FestivalWeb_Words.rb` (~400 lines) with 2-speaker banter, `<= 95` chars, and scrub `:octave_four`/`:octave_all`.
+3. **`PF-63`:** Draw 3-stage Altar Floor battle backdrop (`field_altar_floor`, `_2`, `_3`) + Original Portraits v3 remaining cast.
+- **Read first:** `gemini_brain/index.jsonl`, this file, `CANON.md`, `story/V8_SPEC.md`, `story/00_WORLD_AND_STORY_BIBLE.md`, `docs/kanban/BOARD.md`.

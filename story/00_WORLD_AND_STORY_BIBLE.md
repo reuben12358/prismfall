@@ -1,13 +1,12 @@
 # POKÉMON PRISMFALL — Canonical World & Story Bible
 
-> **Status: SINGLE LIVING CANON (2026-12-27).** Replaces the legacy world/lore sections of `story/00_OVERVIEW.md`,
-> `story/01_WORLD_LORE.md`, and `story/02_FACTIONS.md` (now archived with banners). Read beside **`CANON.md`** at the
-> repository root.
+> **Status: SINGLE LIVING CANON (2026-12-28).** Replaces the legacy world/lore sections of `story/00_OVERVIEW.md`,
+> `story/01_WORLD_LORE.md`, and `story/02_FACTIONS.md` (now archived with banners). Read beside **`CANON.md`** (ground
+> truth) and **`story/V8_SPEC.md`** (the single frozen v8 route/ending/gate specification).
 > - **Built today:** Story Reboot Rev 2.1 (`story/50`–`70_REBOOT_SCRIPT_*.md`, `mapgen/layouts/story_reboot_ch1..20.py`,
 >   Core `052/053/079/082–085/099/100`, Field Effects `150`, Bosses `122/134/137`).
-> - **Story that ships:** **v8 *The Living Jewel*** (`gemini_recommends/2026-12-26_v7-multi-ending-and-ruin-architecture/PROPOSAL.md`,
->   `ANSWERS_66_2.md`, and rulings in `gemini_recommends/REVIEW.md` 71–74). Where older prose and live code/REVIEW 71+
->   differ, **`CANON.md` + live code + REVIEW 71+ win**.
+> - **Story that ships:** **v8 *The Living Jewel*** — locked in **`story/V8_SPEC.md`** (`gemini_recommends/REVIEW.md` is
+>   historical changelog only). Where older prose and live code differ on what is built today, live code wins.
 
 ---
 
@@ -34,9 +33,9 @@
      stabilize core power grids and winter clinics. Drawing on the Plates accelerated **the Bleed** — overlapping
      Imprint distortions that drive wild Pokémon into crystalline rages and fray the edges of outer towns and Antumbra.
      *(Commander Hollis's own "ten years" refers strictly to his personal decade in the coat.)*
-4. **Who You Are:** You step off the *Dovetail* at Ferrow's Landing as an **ordinary fifteen-year-old rookie** entering
+4. **Who You Are:** You step off the *Dovetail* at Ferrow's Landing as an **ordinary circuit rookie** entering
    Velmora's 18-Warden circuit toward the decennial **Festival of Champions** — no secret heritage, no scanner reading,
-   no prophecy. Everything you become is earned strictly by what you do on the road.
+   no prophecy, no hardcoded age. Everything you become is earned strictly by what you do on the road.
 5. **Choir Glass (Z-Crystals) & Keystone Rings:** Slivers of Crownhaven glass sung over by the Prism Choir and steeped
    in regional Imprints; a Warden's Keystone Ring awakens both Mega Stones and Choir Glass.
 
@@ -103,7 +102,7 @@
 ## 4. Core Cast, Voice Signatures & Sparing Profanity Standard
 
 ### Voice Craft Law (`PF-56`, `PF-57`)
-- **Box Limit:** Strictly **`<= 95` rendered characters** (counting `\PN` as 12 chars) and **`<= 2` lines** (`tools/audit/line_length.py`).
+- **Box Limit:** Strictly **`<= 95` rendered characters** (counting `\PN` as 12 chars) and **`<= 2` lines** (`tools/audit/line_length.py`; fits cleanly in 2 rows with the dedicated name plate and Power Green Narrow font shipped in `72ea5964` / `PF-71`).
 - **Blind-Attribution Rule:** Cover the speaker name on any twenty late-chapter lines; you must still tell Tessa, Reid,
   Mila, Roman, Juno, Ilana, Solis, Orin, and Harlan apart. Avoid theme-word crutches (*lamp, road, promise, sky, light,
   weight, hold, carry*) and overuse of em-dashes (`—`).
@@ -113,8 +112,7 @@
 ### Sparing, Character-Grounded Profanity Law (Reuben, 2026-12-27)
 Characters live in a continent on the edge of war, betrayal, and ecological collapse — not a sanitized Saturday-morning
 cartoon. Earned, sparing profanity heightens emotional shock, fury, and grief **precisely because it is rare**.
-- **Scarcity Budget:** Roughly **15–22 earned drops** across the entire 20-chapter game + Ruin route + boss breaks.
-  Zero ambient throwaway swearing from random town NPCs; never swear just to sound edgy.
+- **Scarcity & Organic-Voice Law:** Roughly **15–22 earned drops** across the entire 20-chapter game + Ruin route + boss breaks. Zero ambient throwaway swearing, and **never run find-and-replace "profanity passes"** that drop swears into generic thesis sentences — write sharp language organically inside character-specific voice rewrites (`FEEDBACK_V2` §2.7).
 - **Peak Ceiling:** Standard sharp tier is `hell / damn / crap / ass / bastard / bullshit / shit`. Reserve at most
   **1–2 heavier drops** across the whole game strictly for catastrophic betrayal or Ruin-route shattering moments.
 - **Voice Stratification:**
@@ -133,7 +131,7 @@ cartoon. Earned, sparing profanity heightens emotional shock, fury, and grief **
 - **Juno:** Verdance's young Warden (Gym 9); earnest, stubborn beneath her gentle manners; fights with Wellspring Ogerpon in her desperate Ruin last stand.
 - **Orin Vey:** Never raises his voice; truly believes his Crucible is the only answer to cold winters and dead tides. Fights once in Ch20 (Lv 100); his sin surfaces via physical evidence in Ch1, Ch6, and Ch12 before Celestine's Ch17 logs confirm it.
 - **Ilana:** Orin's fixer — **born in Gravenmoor**, knows the Gate-blast order, and secretly works inside the Directorate so that order is never carried out. Wrong about the Crucible in Ch8; turns at Prism Falls in Ch9 on Route III when she sees Solis's draw schedule spending Antumbra's seam.
-- **Dr. Solis (female):** Clinical Plate researcher; fascinated by resonance above politics. Walks beside the **Ruin** player from Ch15 when a Plate answers your bare hand instead of her Crucible; leaves you on the pier in `4A`, fights you for the Plates in `4B`.
+- **Dr. Solis (female):** Clinical Plate researcher; fascinated by resonance above politics. **[PLANNED: Step 4]** Walks beside the **Ruin** player from Ch15 when a Plate answers your bare hand instead of her Crucible; leaves you on the pier in `4A`, fights you for the Plates in `4B`. *(Built today: last seen at Lake Rime on Ruin; `REVIEW 76.1`.)*
 - **Vex:** Chaotic shadow fixer offering five incremental Ruin bargains (`079_TippingPoint.rb`); breaks when Ruin goes beyond his fun.
 - **Champion Harlan:** Weathered Champion paired with **Zygarde**; weary of holding the realm together, dropped from Route III's Ch20, stands at the Coronation gate (`495`) on Route IV as a Champion stopping a thief.
 
@@ -141,8 +139,7 @@ cartoon. Earned, sparing profanity heightens emotional shock, fury, and grief **
 
 ## 5. Story Architecture: One Shared Road, Four Routes, Nine Endings
 
-> Locked by Reuben (REVIEW 68) and Gemini's delegated rulings (REVIEW 71–73; `CANON.md` §3). Exact live reachability
-> across all **51,030** new-save histories verified by `tools/audit/endings_reach.py` and `tools/audit/endings_v7_audit.py`.
+> **Quotes `story/V8_SPEC.md` (single authoritative v8 spec).** Exact **combinatorial reachability bounds** (not predicted player distributions) across all **51,030** surviving new-save histories verified by `tools/audit/endings_reach.py` and `tools/audit/endings_v7_audit.py`.
 
 ### Hidden Moral Engine (`085_WhoYouBecome.rb`, `052_RebootTallies.rb`, `079_TippingPoint.rb`)
 - **Three Philosophies (`Beliefs.lead`, Ch1–12):**
@@ -158,7 +155,7 @@ cartoon. Earned, sparing profanity heightens emotional shock, fury, and grief **
 
 ### The Four Routes (Each Owns Three Chapters + Shared Road)
 - **Route I — The Open Road (Default, Built & Being Deepened First — Step 3):** Shared Ch1–19 + full Ch12/19/20; endings **`1A` Open Sky**, **`1B` Seven Hearths**, **`1C` Quiet Vigil** (with `1D`/`1E` inside).
-- **Route II — Accord Oversight (Split Ch5 · Middle Ch15 · Finale Ch20):** Ch5 Oversight Compact (`Act I sums >= 3`, `24.9%`); owns **Ch5, Ch15 (Glass Dunes/Cogsworth), Ch20**; endings **`2A` The Unchained Sky (`72.8%`)** and **`2B` The Cold Balance (`27.2%`)**. *(Blind-submission Game Overs in Ch12 & Ch20 remain Game Overs on Route I.)*
+- **Route II — Accord Oversight (Split Ch5 · Middle Ch15 · Finale Ch20 — `[PLANNED: Step 5, Prove-or-Fold Gate]`):** Explicit Ch5 opt-in (`Act I sums >= 3`, `24.9%` reachability); owns **Ch5, Ch15, Ch20**; endings **`2A` The Unchained Sky (`72.8%`)** and **`2B` The Cold Balance (`27.2%`)**. Prototype Ch5+Ch15 first; if it does not feel distinct from `:sums` Route I, fold its best beats into Route I `:sums` (`story/V8_SPEC.md` §3).
 - **Route III — Behind the Glass (Split Ch9 · Middle Ch14 · Finale Ch20):** Prism Falls (`681`) turn with Ilana after Act I anomaly sightings + `Ch1–8 land+people >= 5` (`69.4%` upper bound); owns **Ch9, Ch14 (Gravenmoor, Ilana's home), Ch20 (Mirror Mere `742` / Altar)**; Ch13 Vex raids Darkglass, Ch17 Commander Hollis takes Pixie Plate, Ch20 Solis → you+Ilana vs Orin+Hollis → The Eighteen; endings **`3A` Spring Behind the Glass (`65.9%`)** and **`3B` The Candle That Remembers (`34.1%`)**.
 - **Route IV — The Ruin Route (Split Ch12 · Middle Ch16 · Finale Ch20):** Vex's offers (`079`) + claiming the Mind Plate at Ch12 (overrides all three routes); owns **Ch12, Ch16 (mirror fights), Ch20**; **Dr. Solis** walks with you from Ch15; Harlan holds Coronation Gate (`495`); endings **`4A` The Hollow Jewel (`:bad`, no post-game)** and **`4B` The Unforgiven Dawn (`:bad`, keeps its scene, no post-game)**.
 - **Shared Climaxes & Post-Game:** Routes I–III run the **dynamic `082` Festival of Champions** in Ch19 (false summit, zero forced finalist, Harlan kept out of your opening quarter, quiet camp breather after Ch18). All four routes end on **The Eighteen (`122`)** on **the Altar Floor (`150`)**. Routes I–III unlock **Glass Horizon** post-game (Cap 100, `977` sole post-game Arceus) and show **The Roads Not Taken (`100`)** after the epilogue (and credits roll).
@@ -167,7 +164,7 @@ cartoon. Earned, sparing profanity heightens emotional shock, fury, and grief **
 
 ## 6. Document Authority Map
 
-- **Always read first:** `CANON.md` (ground truth) + this file (`story/00_WORLD_AND_STORY_BIBLE.md`).
+- **Always read first:** `CANON.md` (ground truth) + `story/V8_SPEC.md` (single frozen v8 spec) + this file (`story/00_WORLD_AND_STORY_BIBLE.md`).
 - **Built chapter scripts:** `story/50_REBOOT_SCRIPT_CH1.md` – `story/70_REBOOT_SCRIPT_RUIN_FINALE.md` and `mapgen/layouts/story_reboot_ch1..20.py`.
 - **v8 / v9 expansion blueprints:** `gemini_recommends/2026-12-26_v7-multi-ending-and-ruin-architecture/PROPOSAL.md`, `ANSWERS_66_2.md`, `gemini_recommends/2026-12-27_v9-step3-scriptbook/SCRIPTBOOK.md`, and `gemini_recommends/REVIEW.md` 71+.
 - **Archived legacy files (NEVER cite as canon):** `story/00_OVERVIEW.md` – `story/46_TRIALS_SCRIPTS_ACT3_5.md` (all bannered; `00–02` retained only as historical reference for minor place flavor superseded by this document).

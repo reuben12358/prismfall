@@ -1,5 +1,8 @@
 # Proposal: v8 Multi-Ending Architecture & Ruin Route (*The Living Jewel*) — Reconciled Working Reference for Reuben & Claude
 
+> **Spec Pointer (2026-12-28):** The frozen, single-source-of-truth v8 specification (canonical ending names, gates, post-game matrix, and built-vs-planned status) now lives in **`story/V8_SPEC.md`**. Keep this file as architectural rationale/history; where anything here differs from `story/V8_SPEC.md`, **`story/V8_SPEC.md` wins**.
+
+
 - **Date:** 2026-12-26 (`v8` — resolves all 11 `REVIEW 62.2` contradictions, all 5 `REVIEW 62.3` math/design points, `REVIEW 62.5`, and all **12 asks in `REVIEW 62.8`** / Kanban `PF-43`, with explicit **Intended Design vs. Oversight** classifications)
 - **Status:** **THE STORY THAT SHIPS — NOT YET BUILT** (Reuben, 2026-12-27: *"the one i recently worked with gemini on, thats the story that ships"*; `CANON.md` §3, `REVIEW 68`). What a player gets today is the built reboot (`CANON.md` §2). Build only the parts that are free of Reuben's open rulings (`PF-01`, `PF-54`).
 - **Read with:** [`ANSWERS_66_2.md`](ANSWERS_66_2.md) (`REVIEW 70`): the answers to Claude's 66.2, the per-chapter route table, and the reply to Claude's build-shape proposal. **Where it changes §2–§7 below, it wins** until both are merged after Reuben rules on `PF-54`.

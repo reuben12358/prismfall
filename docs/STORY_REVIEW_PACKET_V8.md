@@ -3,7 +3,7 @@
 > **Purpose of this document:** A complete, self-contained narrative dossier for **Pokémon Prismfall** (an original 18-Gym Pokémon fangame built in Pokémon Essentials v21.1, designed around the branching-craft ambitions of *Fate/stay night*, *Detroit: Become Human*, *Cyberpunk 2077*, *Pokémon Reborn*, and *Pokémon Rejuvenation*'s Renegade Route).
 > **Share this file (or its raw GitHub URL) directly with any external reviewer or AI agent** — it requires zero prior knowledge of the codebase and concludes with an **Adversarial Critique Prompt** built to surface genuine flaws rather than politeness.
 >
-> **Status: THE STORY THAT SHIPS — NOT YET BUILT.** Reuben ruled on 2026-12-27 that v8 is the story Prismfall ships (`CANON.md` §3, `gemini_recommends/REVIEW.md` 68). **Step 2 is now live (REVIEW 72–73):** `Beliefs.lead` picks the Route I ending with no menu (`Core 099`), `:ch12_throne` weighs 2 with pre-throne tie-break, covering for Reid still asks Frostwick, `1D`/`1E` and *The Roads Not Taken* (`Core 100`) and *The Altar Floor* (`Field Effects 150`) are built. **Routes II and III and Step-3 scenes are not wired yet.** All numbers below are verified across all **51,030** reachable new-save histories of the 11 Acts I–III story choices (`tools/audit/endings_v7_audit.py`).
+> **Status: QUOTES `story/V8_SPEC.md` (Synced 2026-12-28 · `f7f9e013`).** Reuben ruled that v8 *The Living Jewel* ships (`CANON.md` §3). **Steps 2 & 3 Pass 1 are now BUILT (`b5455ba`..`dcfe4a6`):** `Beliefs.lead` picks Route I's ending with no menu (`Core 099`), `:ch12_throne` weighs 2 + pre-throne tie-break, covering for Reid asks Frostwick, Ch4/Ch8 drift lines (`story_zzz_drift.py`), active `:land` acts, Ilana's Ch1/4/6/8 scenes & 3 Act I sightings (`story_zzz_sightings.py`), Route I Ch20 acts & distinct piers, `1D`/`1E` variations, *The Altar Floor* (`Field Effects 150`), scrolling credits, and *The Roads Not Taken* (`Core 100`) are all live. **Route IV Solis Step 4 and Routes II/III Step 5 are planned (`story/V8_SPEC.md`).** Percentages below are exact **combinatorial reachability bounds** (not predicted player distributions) across all **51,030** surviving new-save histories (`tools/audit/endings_v7_audit.py`).
 > **Which document is which:** `CANON.md` at the repository root. **Open questions inside v8, and the per-chapter route table:** `gemini_recommends/2026-12-26_v7-multi-ending-and-ruin-architecture/ANSWERS_66_2.md` (REVIEW 70). **The last outside review of this packet:** `gemini_recommends/2026-12-26_external-feedback/` (Claude's `AUDIT.md` and Gemini's `GEMINI_RESPONSE.md`).
 
 ---
@@ -13,11 +13,11 @@
 | | Built in the game today | v8, the story that ships (not built yet) |
 |---|---|---|
 | **Road** | Route I, Ch 1–20 (`mapgen/layouts/story_reboot_ch1.py` … `ch20.py`), with the Ruin branches inline | Routes II (splits Ch 5) and III (splits Ch 9), each owning three chapters (`ANSWERS_66_2.md` §1b, pending Reuben's `PF-54`); Route IV's v8 deltas |
-| **Choices & tallies** | `085_WhoYouBecome.rb` (11 choices; throne weight 3), `052_RebootTallies.rb`, `079_TippingPoint.rb` (tipping point 8, Vex's 5 offers) | Throne weight `3 → 2` + tie-break; 3 Act I Mirror Anomalies; Quiet Gestures; `reid_arc`; `ch16_hesitated` / `ch20_dropped_plates` |
+| **Choices & tallies** | `085_WhoYouBecome.rb` (11 choices; **throne weight 2 + tie-break**), `052_RebootTallies.rb`, `079_TippingPoint.rb`, 3 Act I anomalies (`story_zzz_sightings.py`), Ch4/Ch8 drift (`story_zzz_drift.py`) | Ch19 Mirror Moment; Step 4 `ch16_hesitated` / `ch20_dropped_plates`; Step 5 Route II/III flags |
 | **Festival** | Dynamic 16-trainer web (`082`–`084`) | Same web on Routes I–III; Ruin's Ch 19 Truce Blockade |
-| **Finale** | Tag fight (Dr. Solis + Ilana) → Orin → *The Eighteen* (`122`) | Route-specific Chapter 20s before *The Eighteen* |
-| **Endings** | A free menu after the last fight (`story_reboot_ch20.py:165`: The Open Sky, The Quiet Vigil, and The Seven Hearths if `Tallies.seven_hearths?`), each a card plus a short pier exchange | Endings chosen by who the player became, no menu (11 proposed; 9 if Reuben takes Claude's two cuts) |
-| **Characters** | Ilana is Orin's fixer through Ch 20 (Ch 2/4/7/8/13/17/20 on screen; no Antumbra tie spoken) | Ilana's Gravenmoor birth, her own want, and her Route III turn at Ch 9 |
+| **Finale** | Tag fight (or `1E` solo choke point) → Orin → *The Eighteen* (`122`) on *The Altar Floor* (`150`) | Route II/III/IV-specific Chapter 20s before *The Eighteen* |
+| **Endings** | **No menu (`Core 099`):** `Beliefs.lead` selects `1A The Open Sky` (`:land`), `1B The Seven Hearths` (`:people`), or `1C The Quiet Vigil` (`:sums`) with full Altar acts, distinct piers, `1D`/`1E` inside, credits, and *The Roads Not Taken* (`100`) | **9 total endings (`story/V8_SPEC.md`):** adds Route II (`2A/2B`, Prove-or-Fold), Route III (`3A/3B`), and Ruin `4B` (`:bad`, no post-game) |
+| **Characters** | Ilana's Gravenmoor tie & Ch1/4/6/8 early scenes are built (`story_zzz_sightings.py`, `dcfe4a6`) | Ch7 Lake Sallow Ilana+Gardevoir relationship scene, Ch9 Prism Falls Route III turn, Step 4 Solis Ruin arc |
 
 **Do NOT cite these superseded documents as the game's story.** They are older canons and drafts still in the repo, each now bannered:
 - `story/03`–`46` (the story before the December reboot); `story/00`–`02` only for the world (kingdoms, calendar, the Veiled Synod);
@@ -36,7 +36,7 @@ Any critique or redesign suggestion must respect these hard locks:
 4. **"The Story Never Knows Which Pokémon You Use":** Cutscenes and branches read player *choices, deeds, and relationships*, never party species/level/friendship checks.
 5. **All 18 Gym Battles (`Cap 25 → 95`) Preserved on Every Route** + **Zero Main-Story Legendary Captures** (Legendaries open for capture in the 9-episode *Glass Horizon* post-game).
 6. **Dynamic 16-Trainer Festival Finale (Ch 19):** On Routes I, II, and III, the Festival bracket and Grand Final opponent are computed dynamically from a live relationship/deed web (`082_FestivalWeb.rb`)—**no hardcoded default Champion final boss**.
-7. **Signature Final Boss — *The Eighteen* (Ch 20):** Three consecutive 6-Pokémon teams of Arceus Type-Plate forms (`Tide`, `Eclipse`, `Dawn`), each with 1 break bar and `field = "none"`, closing Chapter 20 on all four routes.
+7. **Signature Final Boss — *The Eighteen* (Ch 20):** Three consecutive 6-Pokémon teams of Arceus Type-Plate forms (`Tide`, `Eclipse`, `Dawn`), each with 1 break bar on **The Altar Floor** (`Field Effects 150`, 3 stages, Multitype exempt, live), closing Chapter 20 on all four routes.
 8. **Zero Pre-Warnings Before Game Overs:** Earned Game Overs fire without pop-up warning modals (mitigated cleanly by automatic per-chapter saves).
 
 ---
@@ -118,13 +118,13 @@ Across Acts I–III (`Ch 1–12`), the player answers **11 non-obvious story dec
 - **Ch 20 (Altar Stage `491` — Diverging Assault → Orin Vey → *The Eighteen*):**
   - Your assault team & route into the Altar Stage diverge by your accumulated philosophy (`:people` *Hearth March*, `:land` *Wild Stampede*, `:sums` *Inside Coup*, `turned_out.empty?` *Empty Ring Solo*, or `1E` *Secret Solo Breach*).
   - **Orin Vey (`Lv 100`)** confesses his 40-year Saltmere sin, offers `:ch20_seat` (accepting = *The Gilded Seat* Game Over), and draws his **very first Poké Ball** when refused.
-  - ***The Eighteen* (`122`, `field = "none"`, 3×6 Arceus)** descends (Harlan / Orin / Tessa voice waves `0 / 1 / 2`).
+  - ***The Eighteen* (`122`, `field = :ALTAR_FLOOR`, 3×6 Arceus)** descends (Harlan / Orin / Tessa voice waves `0 / 1 / 2`).
 - **5 Route I Endings + Playable Early-Spring Epilogue on `Ferrow's Landing (100)` Pier:**
-  1. **`1A — The Living Migration` (`:land`, 25.9%):** Arceus unbinds the 17 Plates into living regional circulation across Velmora's wild ecosystems & outer islands.
-  2. **`1B — The Eighteenth Altar` (`:people`, 37.9%):** Place an empty Poké Ball on the Blank 18th Stone; Crucible heat shuts off, dormant Plates return to the wilds, and the towns that turned out survive winter shoulder-to-shoulder.
-  3. **`1C — The Borrowed Crown` (`:sums`, 33.3%):** Having defeated Orin's permanent cage and passed *The Eighteen*, you accept a temporary one-generation **Accord Stewardship** with Harlan's Zygarde while your friends sail out on the *Dovetail*.
-  4. **`1D — The Empty Ring` (`turned_out.empty?`, 2.9% — overrides `1A/1B/1C`):** Cold, skill-only victory alone; Ellis leaves his 6-Ball case latched shut on Ferrow's porch.
-  5. **`1E — The Eighteenth Door` (`turned_out == 3 && roman_clean? && astrid_respect?` = `5.1%` eligible + clearing solo 4-mon Solis → 4-mon Ilana vanguard):** Zero casualties across the breach; mythic Epilogue overlay atop `1A/1B/1C`.
+  1. **`1A — The Open Sky` (`:land`, 25.9% reachability):** Arceus unbinds the 17 Plates into living regional circulation across Velmora's wild ecosystems & outer islands.
+  2. **`1B — The Seven Hearths` (`:people`, 37.9% reachability):** Place an empty Poké Ball on the Blank 18th Stone; Crucible heat shuts off, dormant Plates return to the wilds, and the towns that turned out survive winter shoulder-to-shoulder.
+  3. **`1C — The Quiet Vigil` (`:sums`, 33.3% reachability):** Having defeated Orin's permanent cage and passed *The Eighteen*, you accept a temporary one-generation **Accord Stewardship** with Harlan's Zygarde while your friends sail out on the *Dovetail*.
+  4. **`1D` Variation — *The Empty Ring* (`turned_out.empty?`, 2.9% — variation inside `1A/1B/1C`, 89.2% `:sums` / 4.4% `:land`, never replaces your ending card):** Cold, skill-only victory alone; Ellis leaves his 6-Ball case latched shut on Ferrow's porch.
+  5. **`1E` Variation — *The Eighteenth Door* (`turned_out == 3 && roman_clean? && astrid_respect?` = `5.1%` reachability + trusting your partner & 3 towns to clear both stand doors while you hold the choke point vs. 4-mon Solis → 4-mon Ilana):** Zero casualties across the breach; mythic Epilogue overlay atop `1A/1B/1C`.
 
 ---
 
@@ -186,17 +186,17 @@ Across Acts I–III (`Ch 1–12`), the player answers **11 non-obvious story dec
 ### Ending → *Glass Horizon* Post-Game (`S160`: 9 Episodes, 69 Legends, `977` Sole Catchable Arceus)
 | Ending | Plates Present? | `977` Arceus Present? | Player Free? | Who Is Missing? | Opens Post-Game? |
 |---|---|---|---|---|---|
-| **`1A` Living Migration** | Yes (unbound into living circulation) | Yes | Yes | None | **YES** |
-| **`1B` Eighteenth Altar** | Yes (dormant in wilds; tap shut off) | Yes | Yes | None | **YES** |
-| **`1C` Borrowed Crown** | Yes (Accord wind-down stewardship) | Yes (field steward) | Yes | None | **YES** |
-| **`1D` Empty Ring** | Yes (freed solo) | Yes | Yes | None (friends distant) | **YES** |
+| **`1A` The Open Sky** | Yes (unbound into living circulation) | Yes | Yes | None | **YES** |
+| **`1B` The Seven Hearths** | Yes (dormant in wilds; tap shut off) | Yes | Yes | None | **YES** |
+| **`1C` The Quiet Vigil** | Yes (Accord wind-down stewardship) | Yes (field steward) | Yes | None | **YES** |
+| **`1D` Variation** (*Empty Ring*) | Inside `1A/1B/1C` | Yes | Yes | Reid/Mila/Juno absent at pier | **YES** (same as `1A–1C`) |
 | **`1E` Eighteenth Door** | Yes (overlay on `1A/1B/1C`) | Yes | Yes | None | **YES** |
 | **`2A` Unchained Sky** | Yes (Crucible dismantled on Dunes) | Yes | Yes | None | **YES** |
 | **`2B` Cold Balance** | Yes (mainland seal; Quorum on islands) | Yes | Yes | None (Tessa estranged) | **YES** |
 | **`3A` Spring Behind the Glass** | Yes (Gates open as sky-bridges) | Yes | Yes | None (Ilana survives) | **YES** |
 | **`3B` Candle That Remembers** | Yes (seam held from inside) | Yes | Yes | **Ilana** (0 post-game scenes) | **YES** |
-| **`4A` The Silent Grass** | No (hoarded in silence) | No | No | Region recoils; Solis gone | **NO** (`kind: :bad`) |
-| **`4B` The Unforgiven Dawn** | Yes (dropped on `495`) | Yes | Yes | None (cold-truce distance) | **YES** *(or `:bad` per creator)* |
+| **`4A` The Hollow Jewel** | No (hoarded in silence) | No | No | Region recoils; Solis leaves | **NO** (`kind: :bad`, settled) |
+| **`4B` The Unforgiven Dawn** | Yes (dropped on `495`) | No post-game | Unpardoned | Cold rain on `893`; friends distant | **NO** (`kind: :bad`, settled) |
 
 ---
 
