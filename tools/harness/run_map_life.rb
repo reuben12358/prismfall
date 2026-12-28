@@ -122,6 +122,11 @@ begin
     check("the ones that graze stay within two squares of home", all.all? { |e| e.pf_life[:does] != :grazes || went[e].keys.all? { |x, y| (x - e.original_x).abs + (y - e.original_y).abs <= 2 } })
     check("the ones that don't, don't", all.all? { |e| !%i[stands sleeps bolts].include?(e.pf_life[:does]) || went[e].length == 1 })
 
+    birds = all.select { |e| e.pf_life[:pts] }.group_by { |e| e.pf_life[:who] }.values.select { |b| b.length > 1 }
+    near = 99
+    tick(3600) { birds.each { |b| b.combination(2) { |p, q| near = [near, Math.hypot(p.real_x - q.real_x, p.real_y - q.real_y) / 128].min } } }
+    check("two of a kind don't fly through each other", near > 1, near) if birds.any?
+
     # into every one of them, from every side you can get at it, on foot
     slow = []; tried = 0
     all.map(&:id).each do |i|
@@ -242,7 +247,7 @@ begin
     npc.moveto(0, 0)
     runs = false
     tick(1200)
-    check("and it's back at work after", e.pf_life[:off].empty? && went_on = true, e.pf_life[:off].inspect)
+    check("and it's back at work after", e.pf_life[:off].empty?, e.pf_life[:off].inspect)
 
     # a save
     go(821, 13, 44, 2)
@@ -258,8 +263,9 @@ begin
     $game_map = back
     $map_factory.maps[0] = back
     $now = 3.0                                       # the game was closed: its clock starts again
-    20.times { tick(60) }
-    check("and it carries on from there", [e2.x, e2.y] != before[0, 2] || e2.pf_life[:i] != before[2][:i], before.inspect)
+    been = {}
+    tick(1200) { been[[e2.x, e2.y]] = true }
+    check("and it carries on from there", been.length > 3, been.keys.inspect)
 
     puts "== Ruin"
     go(821, 0, 0, 2, ruin: true)

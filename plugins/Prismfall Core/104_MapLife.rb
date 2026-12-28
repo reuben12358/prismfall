@@ -49,7 +49,7 @@ module Prismfall
     def read(name)
       m = /\ALife:(\S+) (\d+) (\w+)(.*)\z/.match(name.to_s)
       return false if !m
-      l = { :v => V, :who => m[1], :does => m[3].to_sym, :face => 2, :way => "", :i => 0, :wait => rand * 1.5, :off => [] }
+      l = { :v => V, :who => m[1], :n => m[2].to_i, :does => m[3].to_sym, :face => 2, :way => "", :i => 0, :wait => rand * 1.5, :off => [] }
       m[4].scan(/(\w+)=(\S+)/) do |k, v|
         case k
         when "face", "shy" then l[k.to_sym] = v.to_i
@@ -299,7 +299,11 @@ module Prismfall
         @pattern = rand(4)
         l[:beat] = rand
         case l[:does]
-        when :flies  then l[:pace] = 2.9 + (rand * 0.9); self.move_speed = 3.2 + (rand * 0.4)
+        when :flies
+          # Two of a kind go round together, one after the other, not each at its own pace and now and then through each other
+          l[:pace] = 2.9 + ((l[:who].sum + @map_id) % 10 * 0.09)
+          l[:s] = (map.events.object_id % 997 * 0.06) + (l[:n] * 3.4) + (rand * 0.7)
+          self.move_speed = 3.2 + (rand * 0.4)
         when :swims  then self.move_speed = 1.7 + (rand * 0.4)
         when :walks  then self.move_speed = 2.1 + (rand * 0.4)
         when :grazes then self.move_speed = 1.9 + (rand * 0.4)
@@ -317,7 +321,6 @@ module Prismfall
           l.delete(:shy)
         end
         pf_life_part_way(l) if l[:way] != ""
-        l[:s] = rand * 60 if l[:pts]
         return l
       end
 
