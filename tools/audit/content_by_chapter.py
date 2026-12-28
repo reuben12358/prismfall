@@ -309,6 +309,21 @@ def target():
     return {ch: {c: max(b['reborn'][str(ch)][c], b['rejuvenation'][str(ch)][c]) + 1 for c in COLS} for ch in CHAPTERS}, b
 
 
+def story_page():
+    """the part of the page about the main story, from story_by_chapter.py"""
+    sn = story.numbers(story.count())
+    rows, stot = story.table(sn)
+    return ['## The story itself', '',
+            'What the main road tells (tools/audit/story_by_chapter.py): lines somebody says, scenes of four lines or more, the people who '
+            'speak, the choices that are remembered. The floor is %d lines, %d scenes and %d people a chapter (design/DENSITY_STANDARD.md); bold is under it.'
+            % (story.FLOOR['lines'], story.FLOOR['scenes'], story.FLOOR['people']), '', *rows, '',
+            'That is %s words of main story, an hour and a half or two of reading. The game\'s length is the rest of this page and the fights: '
+            'any figure in hours is for somebody who does all of it, and nobody has timed it.' % format(stot['words'], ','), '',
+            '**The five friends**, lines and how many scenes those are in. Every branch is counted, so this is the most anybody can meet: Reid\'s Chapter 10 is only '
+            'for somebody who covered for him, and Tessa\'s Chapter 14 is two different conversations. A measure, not a floor. The Festival\'s own lines (Core 084) are left out.', '',
+            *story.friends(sn), '']
+
+
 def main():
     tab, missing, never, after = count()
     tgt, bench = target()
@@ -340,15 +355,7 @@ def main():
         lines.append('| %d | %s |' % (ch, ' | '.join('%d + %d' % (n[ch][c] - made[ch][c], made[ch][c]) for c in COLS)))
     lines.append('| all | %s |' % ' | '.join('%d + %d' % (sum(n[ch][c] - made[ch][c] for ch in tab), sum(made[ch][c] for ch in tab)) for c in COLS))
     lines += ['', 'After the story: %d episodes, %d event Pokémon of their own (the Registry), and the Quorum\'s twenty fights. Not in any column.' % (after['episodes'], after['mons']), '']
-    sn = story.numbers(story.count())
-    rows, stot = story.table(sn)
-    lines += ['## The story itself', '',
-              'What the main road tells (tools/audit/story_by_chapter.py): lines somebody says, scenes of four lines or more, the people who '
-              'speak, the choices that are remembered. The floor is %d lines, %d scenes and %d people a chapter (design/DENSITY_STANDARD.md); bold is under it.'
-              % (story.FLOOR['lines'], story.FLOOR['scenes'], story.FLOOR['people']), '', *rows, '',
-              'That is %s words of main story, an hour and a half or two of reading. The game\'s length is the rest of this page and the fights: '
-              'any figure in hours is for somebody who does all of it, and nobody has timed it.' % format(stot['words'], ','), '',
-              '## What is counted, chapter by chapter', '']
+    lines += story_page() + ['## What is counted, chapter by chapter', '']
     for ch in tab:
         lines.append('- **Ch%d** puzzles: %s; quests: %s; Pokémon: %s' % (
             ch, ', '.join(tab[ch]['side_puzzles']) or '-', ', '.join(tab[ch]['side_quests']) or '-',

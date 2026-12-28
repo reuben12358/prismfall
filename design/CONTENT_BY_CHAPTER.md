@@ -62,29 +62,54 @@ What the main road tells (tools/audit/story_by_chapter.py): lines somebody says,
 
 | Ch | lines | scenes | people | story choices | the Ruin route's own lines |
 |---|---|---|---|---|---|
-| 1 | 188 | 15 | 28 | 1 | - |
-| 2 | 108 | 12 | 16 | 2 | - |
-| 3 | 101 | 10 | 20 | 0 | - |
-| 4 | 122 | 10 | 13 | 1 | - |
+| 1 | 186 | 15 | 28 | 1 | - |
+| 2 | 106 | 12 | 15 | 2 | - |
+| 3 | 100 | 11 | 20 | 0 | - |
+| 4 | 118 | 10 | 13 | 1 | - |
 | 5 | **79** | 6 | 7 | 0 | - |
-| 6 | 99 | 7 | 13 | 1 | - |
-| 7 | **64** | 6 | 9 | 0 | - |
+| 6 | 105 | 8 | 15 | 1 | - |
+| 7 | **63** | 6 | 8 | 0 | - |
 | 8 | 86 | 6 | 10 | 1 | - |
 | 9 | 97 | 6 | 9 | 1 | - |
-| 10 | 111 | 6 | 13 | 3 | - |
+| 10 | 110 | 6 | 12 | 3 | - |
 | 11 | 112 | 7 | 11 | 1 | - |
 | 12 | **76** | **4** | 8 | 2 | - |
-| 13 | 91 | 7 | 18 | 0 | 13 |
+| 13 | 88 | 7 | 17 | 0 | 13 |
 | 14 | **32** | **4** | **3** | 0 | 14 |
-| 15 | **60** | **5** | 6 | 1 | 16 |
-| 16 | **40** | 7 | 8 | 0 | 50 |
+| 15 | **67** | **5** | 6 | 1 | 8 |
+| 16 | **68** | **4** | 10 | 0 | 16 |
 | 17 | **71** | **3** | 7 | 0 | 7 |
-| 18 | **26** | **3** | **3** | 1 | 30 |
-| 19 | **41** | **4** | 7 | 0 | 14 |
-| 20 | **73** | **2** | 11 | 2 | 15 |
-| all | 1677 | 130 | | 17 | 159 |
+| 18 | **51** | **4** | 10 | 1 | 5 |
+| 19 | **39** | **4** | 6 | 0 | 14 |
+| 20 | **71** | **2** | 10 | 2 | 14 |
+| all | 1725 | 130 | | 17 | 91 |
 
-That is 22,751 words of main story, an hour and a half or two of reading. The game's length is the rest of this page and the fights: any figure in hours is for somebody who does all of it, and nobody has timed it.
+That is 23,806 words of main story, an hour and a half or two of reading. The game's length is the rest of this page and the fights: any figure in hours is for somebody who does all of it, and nobody has timed it.
+
+**The five friends**, lines and how many scenes those are in. Every branch is counted, so this is the most anybody can meet: Reid's Chapter 10 is only for somebody who covered for him, and Tessa's Chapter 14 is two different conversations. A measure, not a floor. The Festival's own lines (Core 084) are left out.
+
+| Ch | Tessa | Reid | Mila | Roman | Juno | of the five |
+|---|---|---|---|---|---|---|
+| 1 | 19 in 2 | 20 in 2 | - | - | 12 in 1 | 3 |
+| 2 | 39 in 6 | 9 in 1 | - | - | 8 in 3 | 3 |
+| 3 | - | - | 22 in 2 | - | - | 1 |
+| 4 | 20 in 2 | 18 in 4 | 3 in 2 | 5 in 1 | - | 4 |
+| 5 | 17 in 2 | - | - | 17 in 1 | - | 2 |
+| 6 | 5 in 1 | - | - | - | 17 in 1 | 2 |
+| 7 | - | 12 in 2 | - | - | - | 1 |
+| 8 | 12 in 1 | 18 in 1 | - | - | - | 2 |
+| 9 | 3 in 1 | - | - | 11 in 1 | 37 in 3 | 3 |
+| 10 | 14 in 2 | 3 in 1 | 26 in 2 | - | - | 3 |
+| 11 | - | - | 33 in 3 | 8 in 1 | - | 2 |
+| 12 | - | - | 9 in 1 | - | - | 1 |
+| 13 | - | 4 in 1 | - | - | - | 1 |
+| 14 | 7 in 1 | - | - | - | - | 1 |
+| 15 | - | - | - | 18 in 2 | - | 1 |
+| 16 | 3 in 1 | - | - | 3 in 1 | 2 in 1 | 3 |
+| 17 | 3 in 1 | 11 in 1 | 5 in 1 | - | - | 3 |
+| 18 | 12 in 2 | 2 in 2 | 6 in 2 | 2 in 2 | - | 4 |
+| 19 | - | - | - | - | 2 in 1 | 1 |
+| 20 | 9 in 2 | 6 in 2 | 7 in 2 | 9 in 2 | 3 in 1 | 5 |
 
 ## What is counted, chapter by chapter
 

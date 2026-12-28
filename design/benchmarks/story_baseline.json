@@ -1,18 +1,18 @@
 {
  "1": {
-  "lines": 188,
+  "lines": 186,
   "scenes": 15
  },
  "2": {
-  "lines": 108,
+  "lines": 106,
   "scenes": 12
  },
  "3": {
-  "lines": 101,
-  "scenes": 10
+  "lines": 100,
+  "scenes": 11
  },
  "4": {
-  "lines": 122,
+  "lines": 118,
   "scenes": 10
  },
  "5": {
@@ -20,11 +20,11 @@
   "scenes": 6
  },
  "6": {
-  "lines": 99,
-  "scenes": 7
+  "lines": 105,
+  "scenes": 8
  },
  "7": {
-  "lines": 64,
+  "lines": 63,
   "scenes": 6
  },
  "8": {
@@ -36,7 +36,7 @@
   "scenes": 6
  },
  "10": {
-  "lines": 111,
+  "lines": 110,
   "scenes": 6
  },
  "11": {
@@ -48,7 +48,7 @@
   "scenes": 4
  },
  "13": {
-  "lines": 91,
+  "lines": 88,
   "scenes": 7
  },
  "14": {
@@ -56,27 +56,27 @@
   "scenes": 4
  },
  "15": {
-  "lines": 60,
+  "lines": 67,
   "scenes": 5
  },
  "16": {
-  "lines": 40,
-  "scenes": 7
+  "lines": 68,
+  "scenes": 4
  },
  "17": {
   "lines": 71,
   "scenes": 3
  },
  "18": {
-  "lines": 26,
-  "scenes": 3
+  "lines": 51,
+  "scenes": 4
  },
  "19": {
-  "lines": 41,
+  "lines": 39,
   "scenes": 4
  },
  "20": {
-  "lines": 73,
+  "lines": 71,
   "scenes": 2
  }
 }

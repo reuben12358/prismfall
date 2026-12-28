@@ -17,12 +17,17 @@ Source: `gemini_recommends/2026-11-22_bigjra-chapter-density-benchmark`. It benc
 | **Story scenes** (four lines or more) | ≥ 6 |
 | **People who speak in them** | ≥ 6 |
 
-**Why the last three.** The floor had trainers, fights and gifts and nothing for the story, and the late chapters show it: Chapter 1 has 188
-lines in 15 scenes, Chapter 18 has 26 in 3. Eighty is where Chapters 6 to 11 sit, so it asks the late game to be as full as the middle, not as
+**Why the last three.** The floor had trainers, fights and gifts and nothing for the story, and the late chapters show it: Chapter 1 has 186
+lines in 15 scenes, Chapter 14 has 32 in 4. Eighty is where Chapters 6 to 11 sit, so it asks the late game to be as full as the middle, not as
 the opening. Counted on the built maps by `tools/audit/story_by_chapter.py` (the table is in `design/CONTENT_BY_CHAPTER.md`); the full run
 fails if a chapter loses lines, and `--floor` says what each is short of. The Ruin route's own lines are counted apart and have no floor
 yet: on its road a chapter should hold its own against the same 80 once step 4 is written. It is a floor for how much is said, not a
 target for how long people talk: 95 characters a line still holds, and a scene played without words is worth more than four lines about it.
+
+**Corrected 2026-12-28.** The counter read "Chapter 18, and not on Ruin" as "on Ruin", so the war on the Glass Dunes was counted as the Ruin route's:
+Chapter 18 has 51 lines and ten people, not 26 and three, and Chapter 16 has 68, not 40. The thinnest chapters are **14 (32 lines, three people)** and
+19 (39, and the Festival's own words on top), then 18. The same tool now counts the five friends, chapter by chapter: a measure, not a floor. Chapters 3,
+7, 12, 13, 14, 15 and 19 have one of the five in them, and Juno has nothing to say from Chapter 10 to Chapter 15.
 
 The script's own "Density" section lists these, so map and PBS agents can build straight from it.
 
