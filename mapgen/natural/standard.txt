@@ -10,3 +10,7 @@
 712 The Whalebone Road
 721 The Mast Glacier  open=15 it's a harbour: the ships need the room
 693 The Briarway  open=15 the drive's four wide, because it's royal
+861 The Thornwar Marches
+860 The Gloamwood
+872 The Wyrmspine
+752 The Looking-Glass Wood

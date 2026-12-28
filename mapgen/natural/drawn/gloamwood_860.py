@@ -1,44 +1,42 @@
-"""The Gloamwood (860).  The idea: it's a dark house with lit rooms.  The wood's solid and the clearings are round, one thing in each and lanterns at its door, and the paths between them
-are only as wide as you are; the biggest room is the Great Tree's.  0 the low rooms, 4 the middle, 8 the high."""
+"""The Gloamwood (860).  The idea: it's a dark house with lit rooms.  The wood's solid and the clearings are what the light keeps open, one thing in each and lanterns at its door; the paths
+between them are only as wide as you are, and none of them goes straight.  The Moth Water runs through the cellar.  0 the low rooms, 4 the middle, 8 the high, where the Great Tree is."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
-COVER = '''
-0-63| 0 #*108
-'''
-KEY = dict(f=[4939, 4941, 5639], w='nt_reed1', v='tg_violet', p='tg_pink')
-WAIVE = {(56, 20)}
-h = Sketch(108, 64, 53, rock('violet') if 0 else rock('slate'), "0-63| 0", COVER, KEY, wood=['nt_tree_blue', 'nt_tree_blue', 'nt_tree_blue', 'nt_tree_purp'], water=('auto', 'Still water', 'rejuvenation'), roads=[('auto', 'DirtDark', 'rejuvenation')], steps='slate')
-Y, X = np.mgrid[0:64, 0:108]
-def scarp(top, n, *runs):
-    for i in range(n): h.level(top - i, *[(max(0, a - i), min(107, b + i), y + i) for a, b, y in runs])
-scarp(4, 4, (0, 24, 38), (25, 66, 41), (67, 107, 40)); scarp(8, 4, (0, 26, 22), (27, 60, 20), (61, 107, 20)); h.settle()
-def room(cx, cy, rx, ry):
-    m = ((X - cx) / rx) ** 2 + ((Y - cy) / ry) ** 2 <= 1; h.wild &= ~m; h.cleared |= m
-def way(*pts, w=1):
-    """a path one person wide, and its own trodden middle"""
-    m = np.zeros((64, 108), bool)
-    for (x0, y0), (x1, y1) in zip(pts, pts[1:]): m[min(y0, y1):max(y0, y1) + w + 1, min(x0, x1):max(x0, x1) + w + 1] = True
-    h.road(('auto', 'DirtDark', 'rejuvenation'), m); c = ND.binary_dilation(m, np.ones((3, 3))); h.wild &= ~c; h.cleared |= c
-room(70, 14, 9, 5); room(56, 13, 10, 5.5); room(42, 13, 7, 4.5); room(95, 13, 8, 6); room(26, 11, 7, 4); room(8, 13, 6, 5); room(16, 20, 6.5, 3.6); room(56, 18, 4, 4.4); room(66, 7, 2.6, 2.6)                            # the high rooms
-room(74, 30, 13, 5.5); room(52, 32, 11, 5.5); room(29, 33, 8, 4.5); room(45, 37, 5, 4); room(58, 27.5, 7, 3.4); room(47, 29, 5, 3.6)                                                                                     # the middle ones
-room(82, 48, 12, 4.8); room(97, 51, 8, 5.5); room(62, 51, 9, 4.5); room(52, 55, 6, 6); room(18, 48, 9, 4.8); room(10, 58, 6, 4.5); room(101, 53, 6, 4)                       # and the low
-way((69, 0), (69, 20), w=3); way((36, 13), (86, 13), w=2); way((12, 12), (36, 12)); way((8, 14), (8, 18), (14, 18)); way((69, 23), (69, 31), w=3); way((42, 32), (69, 32), w=2); way((30, 32), (42, 32)); way((30, 33), (30, 48), w=2)
-way((74, 32), (74, 48), w=3); way((56, 48), (90, 48), w=2); way((90, 46), (107, 46), w=4); way((22, 48), (30, 48), w=2); way((12, 50), (12, 57)); way((52, 50), (56, 50), w=2); way((45, 34), (45, 37)); way((75, 34), (75, 38)) if 0 else None; way((97, 50), (102, 54)) if 0 else None
-h.level(8, (62, 78, 20)); h.settle(); h.wild &= h.ht % 4 == 0
-pond = ((X - 52.5) / 5.5) ** 2 + ((Y - 32.5) / 3.6) ** 2 <= 1; pond = ND.binary_opening(pond, np.ones((3, 3))); h.wet |= pond
-h.flight(69, 20, 4, 4, 'slate'); h.flight(74, 40, 4, 4, 'slate'); h.flight(30, 41, 3, 4, 'slate'); h.planks(45, 32, 60, 34, 'pier')
-h.put('pf_g_elder', 50, 1)
-HUNG = []
-def lit(cx, cy, rx, ry, *skip):
-    """lanterns round a room"""
-    for a in (30, 150, 210, 330):
-        x, y = int(round(cx + (rx - 1.5) * np.cos(np.radians(a)))), int(round(cy - (ry - 1.5) * np.sin(np.radians(a)))) - 2
-        if (a not in skip) and h.ht[y + 2, x] % 4 == 0 and not h.wet[y + 2, x] and all(abs(x - u) + abs(y - v) > 5 for u, v in HUNG): h.put('pf_wlamp', x, y); HUNG.append((x, y))
-lit(70, 14, 9, 5); lit(42, 13, 7, 4.5); lit(95, 13, 8, 6); lit(26, 11, 7, 4); lit(8, 13, 6, 5); lit(74, 30, 13, 5.5); lit(29, 33, 8, 4.5); lit(82, 48, 12, 4.8); lit(97, 51, 8, 5.5); lit(62, 51, 9, 4.5, 30); lit(18, 48, 9, 4.8); lit(10, 58, 6, 4.5)
-def bed(x0, y0, w, n, key):
-    for y in range(y0, y0 + n):
-        for x in range(x0, x0 + w): h.wild[y, x] or h.put(KEY[key], x, y)
-for b in ((92, 15, 5, 3, 'v'), (24, 13, 5, 2, 'p'), (4, 10, 4, 2, 'v'), (79, 31, 6, 3, 'p'), (24, 34, 5, 3, 'v'), (84, 50, 6, 2, 'v'), (12, 45, 5, 2, 'p'), (62, 53, 6, 2, 'v'), (62, 28, 5, 3, 'v'), (100, 47, 4, 1, 'p') if 0 else (92, 53, 4, 2, 'p')): bed(*b)
-for n, x, y in (('pf_signpost', 66, 6), ('pf_signpost', 41, 33), ('pf_signpost', 90, 50), ('pf_shrine', 56, 13) if 0 else ('pf_shrine', 14, 45), ('fw_stone', 93, 52), ('fw_stone', 5, 10) if 0 else ('fw_stone', 40, 10), ('sh_campfire', 48, 52), ('nt_log', 66, 50), ('nt_log', 14, 21), ('nt_stump_big', 92, 9), ('nt_stump_big', 6, 54), ('pf_stonebench', 72, 11), ('pf_stonebench', 80, 28), ('hb_boat1', 54, 31) if 0 else ('hb_boat2', 49, 30), ('x_boulder_violet', 100, 11), ('x_boulder_violet', 30, 9), ('x_boulder_violet', 24, 30), ('x_boulder_violet', 88, 46), ('x_boulder_violet', 100, 54), ('x_boulder_violet', 21, 50), ('x_boulder_violet', 13, 59), ('x_boulder_violet', 64, 15), ('x_boulder_violet', 46, 15)): h.put(n, x, y)
-if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)
+d = Canvas(108, 64, '#')
+R = lambda *p: d.area('.', *p)
+# ---- the high rooms: Lind's, the archive stone's, the Tree's, and the seed's; the road goes through one corner of the Tree's
+R((3, 11), (7, 8), (12, 9), (14, 13), (12, 18), (20, 17), (23, 20), (18, 24), (11, 22), (7, 19), (3, 17)); R((19, 10), (25, 7), (32, 8), (34, 12), (29, 16), (22, 15)); R((36, 9), (42, 7), (47, 10), (47, 16), (42, 18), (36, 16))
+R((49, 10), (56, 8), (64, 10), (67, 5), (68, -2), (74, -2), (75, 6), (79, 10), (80, 17), (74, 21), (62, 20), (56, 22), (51, 19)); R((87, 10), (92, 6), (100, 7), (104, 12), (101, 18), (92, 20), (87, 16))
+# ---- the middle: the pond's room, the big one the road crosses, and the botanist's
+R((41, 29), (47, 25), (56, 25), (64, 24), (66, 30), (64, 36), (55, 38), (48, 41), (42, 40), (40, 35)); R((62, 25), (72, 23), (82, 25), (88, 30), (86, 35), (78, 38), (72, 40), (68, 36), (62, 34)); R((20, 32), (26, 28), (34, 30), (37, 34), (33, 38), (26, 38), (21, 36))
+# ---- the low rooms
+R((8, 46), (14, 43), (24, 43), (29, 47), (25, 52), (15, 54), (9, 51)); R((4, 56), (10, 53), (16, 56), (15, 61), (8, 64), (4, 61)); R((46, 53), (52, 49), (60, 47), (70, 46), (72, 52), (62, 55), (58, 60), (51, 62), (46, 59)); R((70, 46), (78, 43), (88, 44), (97, 44), (108, 44), (108, 53), (105, 58), (98, 58), (90, 54), (80, 53), (72, 53))
+# ---- the ways between: one person wide, and they wander
+def way(*pts, w=2):
+    d.run('.', w + 2, *pts, on='#'); return pts
+W = [way((12, 13), (17, 12), (22, 12), (31, 12), (37, 13), (46, 13), (52, 16), (60, 17), (70, 16), (80, 14), (88, 13), (95, 13)), way((8, 17), (12, 20), (17, 21)), way((22, 34), (30, 33), (38, 33), (44, 34), (50, 33)), way((31, 34), (30, 40), (31, 45), (26, 48), (16, 48)), way((14, 50), (11, 55), (10, 59)), way((45, 34), (45, 38)), way((55, 52), (62, 50), (70, 50))]
+# ---- the Moth Water: under the high rooms, through the pond, and out at the bottom
+d.run('~', 3, (49, 25), (51, 28), (53, 31), (52, 36), (49, 40), (44, 44), (38, 48), (36, 54), (38, 60), (36, 68), off=''); d.area('~', (48, 31), (54, 29), (59, 30), (60, 34), (56, 37), (50, 37), (47, 34))
+for p in W: d.run('_', 2, *p, off='~')
+d.run('_', 4, (71, -3), (71, 8), (69, 14), (71, 20), (70, 28), (73, 34), (76, 40), (76, 46), (86, 48), (97, 47), (112, 48), off='~')
+# ---- what's lit grows
+G = lambda k, *p: d.area(k, *p, on='.')
+G('v', (3, 11), (7, 8), (12, 9), (12, 11), (5, 13)); G('p', (22, 14), (29, 14), (27, 17), (22, 16)); G('"', (36, 9), (42, 7), (47, 10), (46, 12), (37, 12)); G('v', (74, 16), (80, 12), (80, 18), (75, 21)); G('"', (55, 18), (66, 18), (64, 21), (56, 22)); G('v', (90, 15), (100, 15), (103, 13), (101, 18), (92, 20)); G('p', (88, 9), (92, 6), (97, 6), (93, 10))
+G('v', (62, 28), (68, 25), (69, 33), (64, 34)); G('p', (78, 26), (84, 26), (88, 31), (86, 35), (80, 34)); G('"', (41, 30), (46, 27), (47, 31), (43, 33)); G('v', (55, 26), (62, 25), (62, 28), (57, 29)); G('v', (21, 36), (28, 35), (30, 37), (26, 39)); G('"', (47, 38), (55, 38), (49, 41)); G('p', (23, 30), (28, 28), (33, 30), (27, 32))
+G('p', (9, 45), (15, 43), (22, 44), (17, 47), (10, 48)); G('v', (18, 50), (25, 50), (22, 53), (15, 54)); G('v', (58, 53), (64, 52), (61, 55), (57, 60), (52, 62), (54, 58)); G('"', (78, 50), (88, 50), (92, 54), (80, 53)); G('p', (92, 51), (102, 51), (105, 54), (98, 56), (92, 54)); G('v', (84, 44), (96, 44), (94, 46), (85, 46)); G('v', (4, 58), (8, 56), (8, 62), (4, 61))
+d.area('#', (30, 9), (33, 7), (35, 10), (33, 11)) if 0 else None; d.area('#', (60, 9), (65, 8), (66, 12), (61, 13)); d.area('#', (46, 46), (50, 48), (48, 51), (45, 52)); d.area('#', (81, 13), (86, 9), (87, 11), (82, 13)); d.area('#', (33, 43), (36, 46), (35, 50), (31, 48))
+G('"', (57, 14), (66, 14), (66, 15), (57, 15)) if 0 else None; G('"', (49, 14), (52, 13), (56, 15), (60, 18), (54, 19), (50, 18)); G('"', (61, 15), (67, 11), (67, 15), (62, 16)); G('p', (74, 5), (76, 8), (79, 11), (78, 13), (74, 14)); G('v', (74, 21), (81, 24), (78, 26), (75, 25)) if 0 else None; G('"', (34, 35), (43, 36), (43, 40), (34, 38)); G('p', (57, 36), (64, 34), (72, 38), (64, 38), (57, 38)); G('v', (46, 54), (52, 53), (50, 60), (46, 59)); G('"', (60, 47), (72, 45), (73, 48), (62, 49)); G('p', (79, 44), (84, 44), (84, 45), (79, 46)); G('v', (99, 44), (108, 44), (108, 45), (99, 45)); G('"', (103, 51), (108, 51), (108, 53), (105, 56))
+G('"', (9, 19), (17, 19), (21, 19), (17, 19), (12, 23), (9, 21)); G('"', (12, 55), (16, 57), (14, 61), (12, 60)); G('"', (26, 45), (29, 47), (26, 50), (24, 50)); G('p', (33, 9), (36, 9), (36, 11), (33, 11)); G('p', (36, 15), (46, 15), (45, 17), (38, 17)); G('v', (90, 8), (92, 11), (88, 12)); G('"', (97, 8), (102, 8), (104, 12), (99, 12))
+COVER = d.text()
+KEY = dict(v='tg_violet', p='tg_pink')
+h = Sketch(108, 64, 53, rock('slate'), "0-63| 0", COVER, KEY, wood=['nt_tree_blue'] * 3 + ['nt_tree_purp'], water=('auto', 'Still water', 'rejuvenation'), roads=[('auto', 'DirtDark', 'rejuvenation')], steps='slate')
+edge(h, 8, (0, 22), (8, 24), (26, 21), (44, 22), (62, 20), (80, 21), (92, 23)); edge(h, 7, (0, 24), (7, 25), (27, 23), (44, 23), (62, 21), (81, 22), (93, 24)); edge(h, 6, (0, 25), (6, 27), (28, 24), (44, 24), (62, 22), (82, 24), (94, 26)); edge(h, 5, (0, 28), (5, 28), (29, 25), (44, 25), (62, 23), (83, 26), (95, 27))
+edge(h, 4, (0, 39), (12, 38), (26, 40), (36, 41), (68, 40), (84, 39), (98, 37)); edge(h, 3, (0, 40), (11, 39), (26, 41), (36, 42), (68, 41), (85, 40), (99, 39)); edge(h, 2, (0, 43), (10, 40), (26, 42), (36, 43), (68, 42), (86, 41), (100, 40)); edge(h, 1, (0, 44), (9, 42), (26, 43), (36, 44), (56, 45), (68, 43), (87, 42), (101, 42))
+h.ridges = True; h.settle(); h.wild |= (h.ht % 4 != 0) & False; h.wet &= h.c == '~'
+h.flight(69, 20, 4, 4, 'slate'); h.flight(74, 40, 4, 4, 'slate'); h.flight(29, 40, 3, 4, 'slate'); h.planks(46, 32, 61, 34, 'pier'); h.put('pf_g_elder', 50, 1)
+for x, y in ((66, 13), (74, 18), (74, 24), (66, 25), (82, 11), (90, 10), (99, 10), (98, 16), (45, 10), (38, 15), (33, 10), (21, 9), (13, 10), (5, 14), (18, 21), (44, 30), (62, 30), (72, 34), (79, 30), (83, 33), (37, 30), (24, 31), (27, 38), (34, 37), (72, 45), (80, 43), (88, 49), (96, 43), (105, 45), (98, 55), (64, 45), (58, 53), (49, 57), (27, 45), (18, 45), (10, 47), (13, 53), (6, 60)): h.put('pf_wlamp', x, y - 1)
+for n, x, y in (('pf_signpost', 66, 6), ('pf_signpost', 41, 33), ('pf_signpost', 90, 50), ('pf_shrine', 14, 45), ('fw_stone', 93, 52), ('fw_stone', 40, 10), ('fw_stone', 97, 17), ('sh_campfire', 48, 52), ('nt_log', 66, 53), ('nt_log', 20, 22), ('nt_stump_big', 92, 9), ('nt_stump_big', 6, 53), ('pf_stonebench', 62, 13), ('pf_stonebench', 80, 28), ('hb_boat2', 50, 30), ('nt_reed1', 49, 36), ('nt_reed1', 59, 31), ('nt_reed1', 38, 57), ('nt_reed1', 49, 28),
+                ('x_boulder_violet', 100, 14), ('x_boulder_violet', 30, 9), ('x_boulder_violet', 63, 36), ('x_boulder_violet', 88, 46), ('x_boulder_violet', 101, 54), ('x_boulder_violet', 23, 50), ('x_boulder_violet', 13, 58), ('x_boulder_violet', 46, 8), ('x_boulder_slate', 48, 46), ('x_boulder_slate', 37, 46), ('x_boulder_slate', 54, 26), ('x_boulder_slate', 39, 52), ('x_boulder_slate', 84, 28)): h.put(n, x, y)
+if __name__ == '__main__':
+    h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)
