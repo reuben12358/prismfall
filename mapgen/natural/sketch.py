@@ -99,9 +99,11 @@ class Sketch(Land):
 
     def dye(self, L):
         """colour in the water: self.dyes = {'r': mask, 'b': mask, 'y': mask}"""
+        deck = np.zeros((self.H, self.W), bool)
+        for x0, y0, x1, y1, _ in self.boards: deck[max(0, y0):y1 + 1, max(0, x0):x1 + 1] = True
         for k, m in self.dyes.items():
             p = np.pad(m, 1, mode='edge'); v = p[:-1, :-1] & p[1:, :-1] & p[:-1, 1:] & p[1:, 1:]            # a corner is dyed when all four tiles round it are
-            for y, x in np.argwhere(self.wet & ~self.fell):
+            for y, x in np.argwhere(self.wet & ~self.fell & ~deck):
                 c = v[y, x] * 8 + v[y, x + 1] * 4 + v[y + 1, x] * 2 + v[y + 1, x + 1]
                 if c and not L[2, y, x]: L[2, y, x] = K.P1('dy_%s%d' % (k, c))
                 elif c and self.full(L[1, y, x]): L[0, y, x], L[1, y, x] = L[1, y, x], K.P1('dy_%s%d' % (k, c))
@@ -109,7 +111,7 @@ class Sketch(Land):
     def lay(self, mid, x0, y0, x1, y1, skip=(), only=None):
         """only what stood on the ground there: a wreck, a stage.  only=[stamps]: just these"""
         self.keep(mid)
-        if only: skip = set(range(384, 28000)) - {v for n in only for l in K.STAMPS[n]['layers'] for r in l for v in r}
+        if only: skip = set(range(384, 65536)) - {v for n in only for l in K.STAMPS[n]['layers'] for r in l for v in r}
         self.laid = getattr(self, 'laid', []) + [(x0, y0, x1, y1, set(skip))]
 
     def porch(self, x, y, w, n, kind='red'):
@@ -156,3 +158,16 @@ class Sketch(Land):
             a = int(L[1, y, x]); up = 0 < a < len(P) and ts['priorities'][a] > 0
             if a and not up: L[2, y, x] = t                                                          # over what lies there; under a crown
             else: L[2, y, x], L[1, y, x] = a or L[2, y, x], t
+
+
+def valley(h, n, ground, base=0):
+    """rock that closes round the ground you drew: every line of it one tile further from where you can walk, n lines high"""
+    d = ND.distance_transform_cdt(~np.pad(ground, 1, mode='edge'), 'chessboard')[1:-1, 1:-1]; h.ht = np.maximum(h.ht, base + np.minimum(d, n))
+
+
+def dune(h, cx, cy, r, base, n=2, flat=0.62):
+    """a dune the way wind builds one: a long back to the north-west, the horns and the steep side to the south-east"""
+    Y, X = np.mgrid[0:h.H, 0:h.W]
+    for i in range(n):
+        q = r - i * 1.6; m = ((X - cx) / q) ** 2 + ((Y - cy) / (q * flat)) ** 2 <= 1; m &= ~(((X - cx - q * .55) / (q * .8)) ** 2 + ((Y - cy - q * flat * .75) / (q * flat * .8)) ** 2 <= 1)
+        h.raise_(base + 1 + i, ND.binary_opening(np.pad(m, 4, mode='edge'), np.ones((3, 3)))[4:-4, 4:-4])

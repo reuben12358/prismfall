@@ -55,7 +55,8 @@ def check(h, mid, moved=None, waive=()):
     if new: msg.append('COMES OPEN: %s' % new[:12])
     bare = [(x, y, n) for x, y, k, n, g in a['events'] if not g and k == 'spot' and 'Door' not in n and not a['land'][y, x] and op(*mv.get((x, y), (x, y)))]
     if bare: msg.append('NOTHING TO SEE where there was something: ' + '; '.join('%s@%d,%d' % (n, x, y) for x, y, n in bare))
-    if h.bad: msg.append('LINES: %s' % h.bad)
+    bad = [b for b in h.bad if not (getattr(h, 'ridges', False) and b[2] == 'thin')]                # h.ridges = True: dunes, where a ridge may be one tile across
+    if bad: msg.append('LINES: %s' % bad)
     if h.deep: msg.append('TOO DEEP: %s' % h.deep[:12])
     return msg, got
 

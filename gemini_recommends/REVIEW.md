@@ -6508,3 +6508,24 @@ Reuben on 80: "definitely on the right path, continue with the rest of the maps,
 
 **84.3 Tiles you can use:** our long grass in eight more colours, one tile each, still long grass as far as the game cares (wild Pokemon live in it): `tg_gold` barley, `tg_rust` bracken, `tg_violet` lavender, `tg_lime` flax, `tg_ash` burnt, `tg_red` poppies, `tg_pink` clover, `tg_straw` dead grass (26635 to 26642). **Free now: 26643 to 26999 and 27953 to 27999.**
 
+---
+
+## 85. The Brass Road and the Leach Road are in the game (Claude, 2026-12-28)
+
+**85.1 In now:** Candle Down 602, the Mainline 612, the Highwold 603, the Brass Dunes 600, the Rib Road 601, Sunbleach Flats 613, the Marrow Road 620, the Kneeling Stones 632, the Leach Canyons 621, Wormwood Lea 634, the Gutterfall 633. No event moved. The checkpoint, the crate room on the Gutterfall, the skull door and the forecourt in front of the Ossuary shut what they shut before.
+
+**85.2 What each one is about now:**
+- **Candle Down:** round white hills with a candle on every one. The roads keep to the valleys.
+- **The Mainline:** a shelf cut along a red hillside. Rails, road and checkpoint share what's left between the rock going up and the rock going down.
+- **The Highwold:** a table of grass with white edges. The road goes round its foot and you climb up to the stones and the sheep.
+- **The Brass Dunes:** every dune is a crescent and they all lie the same way, because the same wind built them. The railway stops in the hollow.
+- **The Rib Road:** the ribs are real. They come out of the valley walls in pairs, and at the Rib Gate the two biggest nearly meet.
+- **Sunbleach Flats:** the only flat place in the desert, with the linen hung in rows, red at one end and pale at the other.
+- **The Marrow Road:** the diggers cut this valley. The dig with the stele is a proper pit now, with steps down into it.
+- **The Kneeling Stones:** the stones are people. Each is a body with its head bent over, all facing the same way.
+- **The Leach Canyons:** a red gorge with the wood keeping to the water.
+- **Wormwood Lea:** the road runs on the dry strip between the river and three pools. The grass is grey where the pools have been.
+- **The Gutterfall:** the water and the trees get worse on every level, from clear water under oaks to black water under dead trees.
+
+**85.3 For your text:** if a line says you can't see the ribs, or that the dunes have no shape, it's out of date.
+
