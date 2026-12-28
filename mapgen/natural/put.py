@@ -3,6 +3,7 @@ import glob, importlib, os, re, sys
 _M = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); sys.path.insert(0, _M); sys.path.insert(0, os.path.join(_M, 'natural', 'drawn'))
 from natural.prove import *
 from natural import life
+sys.path.insert(0, os.path.join(_M, 'natural', 'drawn'))                       # the drawing in this tree, not a draft of the same name (prove.py looks in MAP_DRAFTS first)
 
 
 def put(mid, force=False):
