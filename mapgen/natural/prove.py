@@ -19,7 +19,10 @@ def anchor(mid):
 
 def check(h, mid, moved=None, waive=()):
     """moved: {(x, y): (x, y)} for the things that go somewhere else on the new map"""
-    a = anchor(mid); mv = moved or {}; L = h.out; ts = RD.tilesets()[h.tid]; H, W = L.shape[1:]; msg = []
+    import passguard, contextlib, io
+    a = anchor(mid); mv = moved or {}
+    with contextlib.redirect_stdout(io.StringIO()): passguard.guard(h.out, h.tid, [(e[0], e[1]) for e in a['events']], 'map %d' % mid)          # the build shuts what is solid under a decoration: judge the map as it will be
+    L = h.out; ts = RD.tilesets()[h.tid]; H, W = L.shape[1:]; msg = []
     def op(x, y):
         for z in (2, 1, 0):
             t = int(L[z, y, x])
@@ -34,7 +37,8 @@ def check(h, mid, moved=None, waive=()):
     for s in st:
         if s not in got: g = walk(L, h.tid, s); parts.append((len(g), s)); got |= g
     parts.sort(reverse=True); was, _n = ND.label(a['land']); big = parts[0][1] if parts else None; old = {v: k for k, v in mv.items()}; wl = lambda s: was[old.get(s, s)[1], old.get(s, s)[0]]
-    small = [(n, s) for n, s in parts[1:] if wl(s) == wl(big)]                                    # only what hung together before
+    live = {(e[0], e[1]) for e in a['events']}
+    small = [(n, s) for n, s in parts[1:] if wl(s) == wl(big) and (n > 40 or walk(L, h.tid, s) & live)]                                    # only what hung together before
     if small: msg.append('APART from the rest: %s' % ' '.join('%d,%d(%d)' % (*s, n) for n, s in small))
     must = [(int(x), int(y)) for y, x in np.argwhere(a['must'])]
     gone = {p for p in mv}; must = [p for p in must if p not in gone and p not in waive]

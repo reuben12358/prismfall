@@ -150,6 +150,17 @@ def main():
             v = (a * (1 - X) + b * X) * (1 - Y) + (d * (1 - X) + e * X) * Y; q[..., 3] = (np.clip(v * 1.5 - 0.25, 0, 1) * al * 255).round(); y, x = cell(m); sheet[y:y + 32, x:x + 32] = q
             for t in sets: t['passages'][m], t['priorities'][m], t['terrain_tags'][m] = 15, 0, 7
             stamps['dy_%s%d' % (k, c)] = dict(w=1, h=1, layers=[[[0]], [[m]], [[0]]], door=None, src=['own', 0, 'dye in the water']); m += 1
+    for old, new in (('pf_seastack', 'bs_stack'), ('pf_seastack2', 'bs_stack2'), ('pf_seaarch', 'bs_arch')):  # the sea stacks of the north: black rock with snow on it
+        S = K.STAMPS[old]; made = {0: 0}; r, w = np.array(ROCK['basalt'], float), np.array([(104, 132, 172), (150, 178, 210), (198, 218, 236), (232, 242, 250), (252, 252, 252)], float)
+        for t0 in sorted({v for l in S['layers'] for row in l for v in row} - {0}):
+            y, x = cell(t0); q = sheet[y:y + 32, x:x + 32].copy(); c = q[..., :3].astype(float); green = (c[..., 1] > c[..., 0] * 1.08) & (c[..., 1] > c[..., 2] * 1.08); u = c @ (0.299, 0.587, 0.114) / 255
+            for ramp, on, k0 in ((r, ~green, np.clip((u - 0.25) / 0.6, 0, 1)), (w, green, np.clip((u - 0.15) / 0.4, 0, 1))):
+                j = np.minimum((k0 * 4).astype(int), 3); f = (k0 * 4 - j)[..., None]; c[on] = (ramp[j] * (1 - f) + ramp[j + 1] * f)[on]
+            q[..., :3] = np.minimum(np.round(c / 4) * 4, 252); y, x = cell(m); sheet[y:y + 32, x:x + 32] = q; made[t0] = m
+            for t in sets: t['passages'][m], t['priorities'][m], t['terrain_tags'][m] = t['passages'][t0], t['priorities'][t0], t['terrain_tags'][t0]
+            m += 1
+        stamps[new] = dict(w=S['w'], h=S['h'], layers=[[[made[v] for v in row] for row in l] for l in S['layers']], door=None, src=['own', 0, old + ' in black rock and snow'])
+    assert m < 27000, m; print('small bits end at', m)
     for t in sets: t['passages'][26107] = 0                                                               # the door of the recoloured sheds (house_roofs.py): it stood shut
     im = Image.fromarray(sheet)
     for s in SHEETS: im.save(s)

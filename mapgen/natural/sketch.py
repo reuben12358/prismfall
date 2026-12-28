@@ -7,7 +7,7 @@ A later line goes over an earlier one, so a big wood is laid first and its edge 
     .    open ground            _ = +  the first, second and third road       #  deep wood: in the shade, shut, trees shoulder to shoulder
     ~    water                  "    tall grass                               ^  steps up the face they stand on
     `    grass, where the ground is something else
-    %    the other water (a pond where ~ is the sea)
+    %    the other water (a pond where ~ is the sea)     wood2={'&': [trees]}  a second kind of deep wood under its own letter
     ,    a tuft                 h    a bush, shut                             :  rock underfoot
 
 Everything else is in the map's own KEY: a letter for a tree (its foot: the left cell of two, the middle of three), a stone, a flower bed.
@@ -36,12 +36,12 @@ def _grid(txt, W, H, fill, levels=False):
 
 
 class Sketch(Land):
-    def __init__(self, W, H, tid, rock, levels, cover, key=None, wood=None, seed=1, water=None, floor=None, shade='g', roads=(), steps='wood', tall=4838, rocky=(), pitch=(3, 2), lean=(0, 1), at=(0, 0), sand='Sand shore_2', pond=None, ease=True, hedge=None, ground=None):
+    def __init__(self, W, H, tid, rock, levels, cover, key=None, wood=None, seed=1, water=None, floor=None, shade='g', roads=(), steps='wood', tall=4838, rocky=(), pitch=(3, 2), lean=(0, 1), at=(0, 0), sand='Sand shore_2', pond=None, ease=True, hedge=None, ground=None, wood2=None):
         super().__init__(W, H, tid, rock, seed, water); self.floor = floor; self.hedge = [K.P1(t) if isinstance(t, str) else t for t in (themes.TINT['hedge_' + hedge] if isinstance(hedge, str) else hedge or (4852, 4853, 4854))]
         if ground: self.ground = [[ground] * 2] * 2 if isinstance(ground, int) else ground
         self.key = dict(key or {}); self.shadeset = shade; self.tallid = tall
         self.ht = _grid(levels, W, H, 0, True).astype(int); ease and self.settle(); c = self.c = _grid(cover, W, H, '.')
-        self.wet |= (c == '~') | (c == '%'); self.green |= c == '%'; self.other = RC.vauto(pond[2], pond[1], 0) if pond else None; self.wild = c == '#'; self.noplant = np.zeros((H, W), bool); self.tall |= c == '"'
+        self.wet |= (c == '~') | (c == '%'); self.green |= c == '%'; self.other = RC.vauto(pond[2], pond[1], 0) if pond else None; self.wild = c == '#'; self.others = [(c == k, v) for k, v in (wood2 or {}).items()]; self.noplant = np.zeros((H, W), bool); self.cleared = self.noplant.copy(); self.tall |= c == '"'
         for ch, spec in zip('_=+', roads): self.road(spec, c == ch)
         for y, x in np.argwhere(c == ','): self.tile('gr_tuft%d' % self.rng.randint(3), (x, y))
         for y, x in np.argwhere(c == 'h'): self.tile(self.hedge[1 if 0 < x < W - 1 and c[y, x - 1] == c[y, x + 1] == 'h' else 2 if x and c[y, x - 1] == 'h' else 0], (x, y))
@@ -52,13 +52,14 @@ class Sketch(Land):
         self.woods = (wood, pitch, lean, at) if wood else None
         for y, x in np.argwhere(np.isin(c, list(self.key))): self.mark(self.key[c[y, x]], int(x), int(y))
 
-    def deepwood(self, names, pitch, lean, at):
+    def deepwood(self, names, pitch, lean, at, where=None):
         """trees shoulder to shoulder on one grid, wherever all of a tree's feet are in the wood"""
+        wild = self.wild if where is None else where
         for j, y in enumerate(range(at[1], self.H + 2, pitch[1])):
             for x in range(at[0] - pitch[0] + lean[j % len(lean)], self.W + 2, pitch[0]):
                 n = names[(j * 7 + x * 3) % len(names)] if len(names) > 1 else names[0]; w = 2 if 'pine' in n else 3
                 f = [(x + i, y - j) for i in range(w) for j in range(2)]
-                if all(not (0 <= a < self.W) or b >= self.H or b < 0 or self.wild[b, a] and not self.noplant[b, a] for a, b in f) and any(0 <= a < self.W for a, b in f): self.lattice.add(len(self.items)); self.tree(n, x, y - 1)
+                if all(not (0 <= a < self.W) or b >= self.H or b < 0 or wild[b, a] and not self.noplant[b, a] for a, b in f) and any(0 <= a < self.W for a, b in f): self.lattice.add(len(self.items)); self.tree(n, x, y - 1)
 
     TREES = ('tree', 'pine', 'round', 'dark', 'lime', 'olive', 'teal', 'blossom', 'oak', 'conifer', 'dead')
     def mark(self, v, x, y):
@@ -74,13 +75,17 @@ class Sketch(Land):
         """a puzzle's room, or anything else that has to stay tile for tile: (x0, y0, x1, y1) as it was on the old map"""
         import io, subprocess
         d = subprocess.run(['git', '-C', _M, 'show', '08be95f2:mapgen/data/raw/%d.npy' % mid], capture_output=True).stdout; self.old = np.load(io.BytesIO(d)); self.kept = getattr(self, 'kept', []) + list(boxes)
+        for x0, y0, x1, y1 in boxes: self.wild[y0:y1 + 1, x0:x1 + 1] = False; self.cleared[y0:y1 + 1, x0:x1 + 1] = True; self.noplant[y0:y1 + 1, x0:x1 + 1] = False
     def put(self, name, x, y, base=None):
         S = K.STAMPS[name]
         if 'tree' in name and S['w'] >= 4: self.noplant[max(0, y):y + S['h'], max(0, x):x + S['w']] = True             # a giant stands in the wood; nothing else does where it stands
-        elif S['w'] >= 4 and S['h'] >= 4: self.wild[max(0, y):y + S['h'], max(0, x):x + S['w']] = False            # no wood grows through a house
+        elif S['w'] >= 4 and S['h'] >= 4: self.wild[max(0, y):y + S['h'], max(0, x):x + S['w']] = False; self.cleared[max(0, y):y + S['h'], max(0, x):x + S['w']] = True            # no wood grows through a house
         super().put(name, x, y, base)
     def paint(self):
-        if self.woods: self.deepwood(*self.woods); self.woods = None
+        if self.woods:
+            self.deepwood(*self.woods); pitch, lean, at = self.woods[1:]
+            for m, names in self.others: self.deepwood(names, pitch, lean, at, m & ~self.cleared); self.wild |= m & ~self.cleared      # a second kind of wood, further up or further in
+            self.woods = None
         super().paint()
         for x0, y0, x1, y1 in getattr(self, 'kept', []): self.out[:, y0:y1 + 1, x0:x1 + 1] = self.old[:, y0:y1 + 1, x0:x1 + 1]
         for x0, y0, x1, y1, skip in getattr(self, 'laid', []):
@@ -118,7 +123,9 @@ class Sketch(Land):
 
     def planks(self, x0, y0, x1, y1, open_=()):
         """a timber quay or pier: planks on the ground itself, so things and people stand on it; the last row has the edge of the boards but for the columns in open_"""
-        self.boards.append((x0, y0, x1, y1, open_))
+        self.boards.append((x0, y0, x1, y1, open_)); self.clear(x0, y0, x1, y1)
+    def clear(self, x0, y0, x1, y1): b = self.box(max(0, x0), max(0, y0), x1, y1); self.wild[b] = False; self.cleared |= b; self.others = [(m & ~b, v) for m, v in self.others]
+    def flight(self, x, y, w=2, n=1, kind='red'): super().flight(x, y, w, n, kind); self.clear(x, y, x + w - 1, y + n - 1)
     def late(self, L):
         super().late(L); top, body, end = (7964, 7965, 7966), (7972, 7973, 7974), (7980, 7981, 7982)
         for x0, y0, x1, y1, op in self.boards:

@@ -6467,5 +6467,28 @@ Reuben on 80: "definitely on the right path, continue with the rest of the maps,
 - **Gossamer Wood** is solid silk wood with the road cut through it. The further in, the more web.
 - **Briarwick** has its oldest tree (the Loomhouse Gym) on the shelf at the head of the main street, so you see it from the south gate. The Poke Center has a red roof and the Mart a blue one, like the other towns. The market posters, stalls, looms and washing are where they were.
 
-**82.3 Tiles:** see-through dye tints at 26542 to 26586 (`dy_`). **Free now: 26587 to 26999 and 27953 to 27999.**
+**82.3 Tiles:** see-through dye tints at 26542 to 26586 (`dy_`). **Free: see 83.4.**
+
+---
+
+## 83. The Hoar Road is in the game (Claude, 2026-12-28)
+
+**83.1 In now:** Spinners' Rise 566, Frostwick Pass 577, Frostwick 570, Rimewood Path 578, the Wolfsrime 579, the Rimewood 562, Gullcry Cliffs 561, Frostflat Causeway 560, Ebbmouth 160, Mill Quay 167. No event moved.
+
+**83.2 What each one is about now:**
+- **Spinners' Rise:** the drove road climbs four banks out of the wood, with fewer trees above each one, and the first snow at the top.
+- **Frostwick Pass:** two crags with the road three tiles wide between them.
+- **Frostwick:** the frozen brook is the border. Elowen's trees stand on the west bank, Isenmar's longhouses on the east, with two bridges.
+- **Rimewood Path:** the blazes are real now. A red tree every twenty paces marks the way through, and the one blue tree is where the Unblazed starts.
+- **The Wolfsrime:** the same road left to itself. The trees are the dark kind and the paving only shows in pieces.
+- **Gullcry Cliffs:** black rock, four steps down to the sea, all the way up the map.
+- **Frostflat Causeway:** the road stands above the sea. The border fence crosses it halfway, with ice pools on one side and pink salt pans on the other.
+- **Ebbmouth:** a harbour town, with a timber quay round three sides of the basin.
+
+**83.3 Three things that were broken and aren't now:**
+- **The wind gap (577)** could be walked round on both sides. Now the gusts are the only way through, which is what its own notes ask for. You can stand still in the gap while it blows, so it's fair.
+- **The customs chain (560)** could be walked round along the sea edge. Now it shuts the road.
+- **The Handfast Arch (577)** and **the Exchange (570)** weren't on the map at all: a sign and a door with nothing there. Both stand now.
+
+**83.4 Tiles:** the sea stacks and the arch again in black rock with snow on top (`bs_stack`, `bs_stack2`, `bs_arch`, 26587 to 26634). Recolours, nothing drawn. **Free now: 26635 to 26999 and 27953 to 27999.**
 
