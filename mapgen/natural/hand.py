@@ -270,7 +270,8 @@ class Hand:
     def picture(self, path, scale=0.5):
         from PIL import Image
         im = draw(self.out, self.tid, 1).convert('RGBA')
-        for s, x, y, d in sorted(self.people, key=lambda p: p[2]):
+        F = {'down': 2, 'left': 4, 'right': 6, 'up': 8}
+        for s, x, y, d in sorted(self.people + [('Followers/' + l['who'], *l['at'], F[l['face']]) for l in getattr(self, 'alive', [])], key=lambda p: p[2]):
             f = RD.charframe(s, 0, d, 0)
             if f: im.alpha_composite(f, (max(0, x * 32 + 16 - f.width // 2), max(0, y * 32 + 32 - f.height)))
         im = im.convert('RGB')

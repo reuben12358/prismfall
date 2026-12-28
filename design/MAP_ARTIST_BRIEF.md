@@ -1,0 +1,120 @@
+# For whoever draws a map
+
+You're drawing maps for Pokémon Prismfall, by hand, one at a time. Claude (the lead) looks at every picture you make and is the only one who puts maps in the game.
+Reuben, who owns the game, looks at them after that. This page is everything you need that isn't in the tools.
+
+## What Reuben has said, in his own words
+
+- "everything looks… generated… artificially placed…? it doesnt seem natural"
+- "this is why i kept asking you to research games… i didnt know u were using the research to write programs to sequentially generate routes… i would have shut down this a long time ago"
+- "look into why something is used when it is, that should open up a completely different way of thinking"
+- "Let me be clear here, I am not questioning the lore of the place, I am questioning the damn architecture. I am questioning YOUR ability to draw maps"
+- "its a step in the right direction, its not perfect. we should strive for perfection"
+- "some stuff is looking a bit outta place..?"
+- "i love the large maps but… large empty maps, u need to add more life to these maps, remember, we are in a pokemon world, give it some character!"
+- "some of our buildings are way too 2d… like cardboard cutaways being held there"
+- "make sure that we arent losing the essense of individuality when parallelizing, do not forget our initial issue of stuff looking generated because we used programs to write it"
+- He likes the colours. Keep each map's own.
+
+**So: you choose every corner, every tree out on its own, every Pokémon.** No loops that scatter things, no helper that lays out a road or a cliff for you, no starting from another map's file with the
+numbers changed. A loop over a list of places *you* wrote out is fine. If two of your maps could swap names and nobody would notice, one of them isn't finished.
+
+## Before you draw anything: write these down (they go at the top of your file, in plain words)
+
+1. **What is this place, and what's the one thing you'd tell a friend about it?** One sentence. The old drawing has an idea at the top. Keep it if it's good; make it stronger.
+2. **The one big thing** that runs through the whole map: a river, a cliff, a lake, a ruin, a road cut into a hill. It goes corner to corner or fills the middle, and everything else gives way to it.
+   Not the same kind of thing, or the same corner to corner, as the map next door.
+3. **Who lives here and what are they doing?** Which Pokémon, and why there. Who uses the road and for what.
+4. **Three or four small places** along the way that each tell a bit of story without a word of text: a camp somebody just left, a cart that lost a wheel and the Pokémon eating what fell off it, a tree a
+   colony has moved into, a line of washing, a grave somebody keeps clean. Things somebody would remember the map by. Each has a reason to be exactly where it is.
+
+## The bar
+
+Open these pictures first and look at them properly (Read the PNG): `/home/claude/scratch/hand/show/hanging_stair.png`, `slag_mesa.png`, `brink.png`, `smokestack_parade.png`, `dry_tide.png`, `drownings_new.png`, `gloamwood_verge.png`, `downflame_road.png`.
+Then `/home/claude/scratch/hand/ref/three.png`: Emerald's Routes 119, 120 and 114. Then your map's old picture (same folder) and its old file in `mapgen/natural/drawn/`. The old drawing is a first draft with square ponds, square grass, straight cliffs, right-angle roads and bare floor. You are replacing it, not touching it up.
+
+Read `design/MAP_STUDY.md` down to "What each thing is for" and its table of jobs. The short of it:
+
+- **Start full, then carve.** Canvas starts as all wood (or rock, or sea). Cut the ground out.
+- **Slants, not steps.** Shapes turn one or two tiles at a time. Nothing is a rectangle unless a person built it, and then it looks built.
+- **Grass fills corners** in stands of 30 to 100, against the wood, the bank or the rock. No lawns: nothing walkable is more than two steps from something, unless it's a road or a square with a reason.
+- **One step up is one line of rock.** A cliff is 3 or 4 lines. Give each its own `edge()`. Let them part into a shelf somewhere and close up at the stairs and the falls. Steps are exactly as tall as the lines they cross.
+- **Roads come square to their steps and bend with the land.** `python3 mapgen/natural/joins.py NAME` lists any that miss.
+- **A pool tapers. A river has bends.** Water starts somewhere and goes somewhere.
+- **Everything you can't walk on is wood, water or rock.** Never blank.
+- **Heights and falls:** waterfalls only draw straight down, over rows where the water's column doesn't shift; keep the river's x steady for a few rows above and below a cliff.
+
+## Things (props): one reason each, or leave it out
+
+This is what "out of place" was. Before you put a thing down, finish the sentence "it's here because…". Not "to fill the gap".
+
+- A boat is in the water, or pulled up on a bank next to it. Not on a road, not in a field.
+- A lamp or a brazier marks a bend, a stair, a bridge or a door. Not one every eight tiles unless the place is about its lamps.
+- A boulder lies at the foot of a face, in a stream or on a bank. Not alone in the grass.
+- A statue has a square, or a ruin, or a grave round it. A bench faces something. A market stall has a street or a crowd.
+- Crates and barrels stand by a door, a quay or a cart. A sign stands where the road forks or a place begins.
+- Things from one country stay in it: no glowing pylons in a wood, no noodle stalls on a moor.
+- Trees of one odd colour stand together, or one stands alone because that's the point of it.
+- Group things. Three things that belong together beat nine spread out.
+
+## Houses
+
+A house never stands bare on open ground like a cutout. It has its back to something (a bank, trees, another house), a path to its door, and a yard: a fence, a garden bed, a woodpile, washing, a well. Two or three sit
+together at different depths, never in a level row unless it's a planned street. The house pieces are being redone with real depth right now at the same size, so use the names that exist.
+Best ones for out-of-town places: `gl_cot gl_ell gl_flat1 gl_flat2 gl_shed sh_cot sh_small sh_inn kf_aframe ch_chalet_a ch_chalet_b wb_long wb_hut cu_cot cu_ell red_cot blue_cot cv_little`. Look at `/home/claude/scratch/hand/ref/bld.png`.
+
+## Pokémon: the map is somebody's home
+
+`h.life(who, x, y, does, path=[...], face='left', why='...')`. `who` is the internal name (`MACHOKE`). `python3 /home/claude/scripts/who.py ID` lists the wild ones on the map; start there, and add ones that would work, nest or
+beg here. Between **6 and 14** on a road, more on a big one, **each doing one particular thing in one particular place**, usually in twos and threes: a mother and two young, a pair arguing over fish, a line of Ducklett crossing.
+
+| does | what it does in the game |
+|---|---|
+| `stands` | on the spot, looking the way you say |
+| `walks` | goes along `path` (squares you list, one after another) and back again. For work: hauling, patrolling, herding |
+| `grazes` | drifts a step or two round where it is |
+| `sleeps` | asleep. Wakes and looks at you if you speak to it |
+| `bolts` | runs off when you come near, and it's gone until you come back |
+| `swims` | along `path`, in water |
+| `flies` | along `path`, over everything |
+
+`why` is one plain sentence for the next person to read; players never see it. Don't put one in a doorway, on another thing, in front of a trainer, or where the way is one or two tiles wide. No legendaries or mythicals, no fossils out of
+place, nothing with a story role (Zygarde, Giratina, Kyogre, Shuppet, Absol by itself).
+
+## What has to stay
+
+- **Every event stays exactly where it is**: people, trainers, signs, items, exits, puzzle boxes. `python3 /home/claude/scripts/sv.py ID | cut -c1-2500` prints the ground and lists them all. Draw the land round them so each one makes sense: a sign beside a road, a trainer on or beside it, an item in a pocket off the way.
+- **Same size, same exits.** The same tileset unless you have to change it.
+- **Whatever was shut has to stay shut.** If there's a gate, a thorn wall, a puzzle or a Surf-only place, you mustn't be able to walk (or swim) round it on your map. If the old file has `h.keep(ID, (x0,y0,x1,y1))`, that's a puzzle room: keep the line as it is and draw up to it.
+- No new items, people or text. You're drawing land, things and Pokémon.
+- **Never copy the layout of a map from another game.** Learn how they do it; draw ours.
+
+## How to work
+
+Your own folder: `/home/claude/scratch/art/<your name>/`. Make a file there called `NAME_ID.py` (the same name as the old one in `mapgen/natural/drawn/`). **Don't write anywhere else.** Don't build, don't commit, don't edit the tools, don't run the test suites. Read-only for everything in `/home/claude/prismfall`.
+
+```
+cd /home/claude/scratch/art/<your name>
+MAP_DRAFTS=$PWD python3 /home/claude/prismfall/mapgen/natural/prove.py NAME_ID ID /home/claude/scratch/art/<your name>/NAME_ID.png 0.6 | tail -12
+```
+
+It must end `SHUT 0` and `CUT OFF 0`, with no `LIFE`, `LINES`, `TOO DEEP`, `NOBODY CAN TALK TO` or `COMES OPEN`. (`water on a …` under LINES means a river runs diagonally over a cliff: straighten it.) `NOTHING TO SEE` means a sign or hidden thing needs its object drawn: `pf_signpost` goes at (x, y-1) for a sign at (x, y).
+
+**A good file to read for how it's written:** `mapgen/natural/drawn/hanging_stair_820.py`, then the last 100 lines of `mapgen/natural/sketch.py`. Read it for the *tools* and then write yours from nothing.
+Letters: `#` deep wood, `.` open ground, `~` water, `%` second water, `_ = +` first, second and third road, `"` tall grass on green maps, `s` sand, `,` a tuft, `h` bush; anything else is in your `KEY` (`dict(b='tg_ash')`).
+`Canvas.area(letter, corners...)`, `Canvas.run(letter, width, points...)` (a width-4 run centred on x covers x-2 to x+1). `edge(h, top, (x, y)…)`: from column x on, the last row of high ground is y. A flight of steps goes at that y. `mass(h, base, n, corners...)` for a body of rock. `h.planks(x0,y0,x1,y1,'pier')` for a bridge.
+Stamps: `python3 -c "import sys; sys.path[:0]=['/home/claude/prismfall/mapgen','/home/claude/prismfall/mapgen/layouts']; from natural.sketch import *; print([(n,K.STAMPS[n]['w'],K.STAMPS[n]['h']) for n in K.STAMPS if 'WORD' in n])"`.
+
+**Draw it in passes, and look at the picture (Read the PNG) after every one:**
+
+1. The ground only: the big thing, the cliffs, the water, the road. No things yet. Is it a place? Would you know it from the others at a glance? If not, start again now, it's cheap.
+2. Steps, bridges, grass, single trees.
+3. The small places, the houses, the things that have reasons.
+4. The Pokémon.
+5. Look at it again as somebody who doesn't like it. Crop into it at full size (scale 1) in four or five places: where a road meets a stair, where water meets rock, where things stand together. Fix what you'd be embarrassed by. Expect two or three rounds of this.
+
+The machine has two cores shared by everybody, so run one proof at a time and don't loop it.
+
+## When a map is done
+
+Say so in your report, per map: the one sentence, the big thing, the small places, who lives there, what you're least happy with, and anything that didn't fit (an event in a daft spot, a missing piece of art). Be honest about the weak parts; the lead will see them anyway.
