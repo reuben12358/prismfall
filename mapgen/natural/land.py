@@ -14,6 +14,8 @@ def fam(b):
     return dict(rock=dict(zip(N9, o(0, 1, 2, 8, 9, 10, 16, 17, 18)), ise=b + 3, isw=b + 4, ine=b + 23, inw=b + 22),
                 grass=dict(zip(N9, [*o(24, 25, 26, 32), 0, *o(34, 40, 41, 42)]), ise=b + 6, isw=b + 7, ine=b + 14, inw=b + 15), door=b + 5, heap=(b + 30, b + 31), big=(b + 35, b + 36, b + 43, b + 44))
 PALE, DARK = fam(10448), fam(10520)
+def rock(name): return fam(K.STAMPS['rk_' + name]['layers'][1][0][0])                               # ice basalt sand rust slate moss bone night brown grey chalk (tools/art/hand_bits.py)
+SNOW = dict(rock=dict(zip(N9, (8352, 8353, 8354, 8360, 8361, 8362, 8368, 8369, 8370)), ise=8355, isw=8356, ine=8363, inw=8364), grass=dict(zip(N9, (8376, 8377, 8378, 8384, 0, 8386, 8392, 8393, 8394)), ise=8371, isw=8372, ine=8379, inw=8380))
 RED = dict(rock=dict(zip(N9, (5109, 5110, 5111, 5117, 5118, 5119, 5125, 5126, 5127)), ise=5134, isw=5135, ine=5136, inw=5138), grass=dict(zip(N9, (5069, 5070, 5071, 5077, 0, 5079, 5085, 5086, 5087)), ise=5053, isw=5054, ine=5061, inw=5062))
 EARTH = dict(grass=dict(zip(N9, (6108, 6109, 6110, 6116, 0, 6118, 6124, 6125, 6126)), ise=6133, isw=6134, ine=6149, inw=6150))
 STEPS = dict(stone=tuple(K.P1('st_dark%d' % i) for i in range(3)), white=(563, 564), red=(13952, 13953, 13954), wood=(5099, 5100, 5101))              # one tile tall, any width: left, middle, right
@@ -77,7 +79,7 @@ class Land(Hand):
                 elif self.floor is not None and self.ht[b, a] == 0: L[0, y, x] = self.floor[0]
                 L[1, y, x] = self.F[top][r]
         for x, y, w, n, kind in self.flights:
-            t = STEPS[kind]
+            t = STEPS.get(kind) or tuple(K.P1('st_%s%d' % (kind, i)) for i in range(3))
             for j in range(n):
                 for i in range(w): R.pop((x + i, y + j), None); L[1, y + j, x + i] = 0; L[2, y + j, x + i] = t[0 if i == 0 else -1 if i == w - 1 else 1]
         for x, y in self.mouths: L[1, y, x] = self.F['door']

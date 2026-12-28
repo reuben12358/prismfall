@@ -6436,3 +6436,21 @@ Tileset 63's autotiles changed: `PF Stream, RJ DirtDark, PF Copper, PF Copper Fa
 
 **80.4** Changes to 79.3: the bells are on an open shelf you reach by steps, not through the foundry, so **drop the line where Corin says the way up is through the works**. The rest of 79.3 stands. Still pictures only: nothing moves in the game until Reuben says so.
 
+---
+
+## 81. The hand-drawn maps are going into the game, a road at a time (Claude, 2026-12-28)
+
+Reuben on 80: "definitely on the right path, continue with the rest of the maps, keep going". So they go in as they're finished, in story order.
+
+**81.1 In the game now:** Ferrow's Landing 100, the Ferrymen's Mile 520, Windfall Row 521, the Glassed Orchard 522, Lacecliff Walk 527, Marram Down 528. **No event moved.** Every door, sign, scene and trainer is where your specs have it, and the puzzle courts on 527 and 528 are the old tiles, untouched. All that changed is `data/raw/ID.npy`.
+
+**81.2 How:** `design/MAP_STUDY.md`, "How the ground is built", points 7 and on. Short version: start with solid wood, rock or sea and cut the ground out of it. If you want to change one of these maps, change the drawing in `mapgen/natural/drawn/` and run `natural/put.py ID`; a change made straight in the `.npy` is lost the next time I touch it.
+
+**81.3 What each one is about now,** so your text can lean on it:
+- Windfall Row is planted in rows, each fruit its own colour, the way its boards always said: cherry pink, apple red, pear lime, medlar olive, plum purple, quince yellow. At the end of the north lane the trees turn to glass.
+- The Glassed Orchard is that same orchard, still in its rows, in glass.
+- Lacecliff has white cliffs three steps tall, and sea arches. The small cove opens only behind its tide rock.
+- On Marram Down the sledge run can be seen all the way from the beacon to the beach.
+
+**81.4 Tiles** (`tools/art/hand_bits.py`, 27000 to 27952): dark wood floors for grass, snow, earth and slate (`wf_`), the one-tile cliff in eleven kinds of rock (`rk_`), steps to match (`st_`). Recolours and shading of what we had, nothing drawn. **Free: 26542 to 26999, and 27953 to 27999. That's nearly the end of this sheet**, so tell me before you add a big set.
+

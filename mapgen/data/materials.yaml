@@ -51,6 +51,9 @@ tilesets:
     - [1760, 1807, modern]       # Goldenleaf: train
     - [2304, 2359, modern]       # Goldenleaf: Poke Center / Mart
     - [11496, 14431, modern]     # Aevium Past: city blocks, cars, signage
+    - [13920, 13997, stone]          # the brown rock and its steps (hand-drawn maps, 2026-12-28)
+    - [13952, 13954, wood]
+    - [17519, 17519, plant]
     - [14560, 17743, modern]     # Aevium Past: city blocks
     - [14429, 14431, shadow]     # depthkit.py pure translucent black cast shadows (listed after modern so it wins)
     - [17093, 17095, shadow]
@@ -63,6 +66,9 @@ tilesets:
     - [1760, 1807, modern]       # Goldenleaf: train
     - [2304, 2359, modern]       # Goldenleaf: Poke Center / Mart
     - [11496, 14431, modern]     # Aevium Past: city blocks, cars, signage
+    - [13920, 13997, stone]          # the brown rock and its steps (hand-drawn maps, 2026-12-28)
+    - [13952, 13954, wood]
+    - [17519, 17519, plant]
     - [14560, 17743, modern]     # Aevium Past: city blocks
     - [14429, 14431, shadow]     # depthkit.py pure translucent black cast shadows
     - [17093, 17095, shadow]
@@ -75,6 +81,9 @@ tilesets:
     - [1760, 1807, modern]       # Goldenleaf: train
     - [2304, 2359, modern]       # Goldenleaf: Poke Center / Mart
     - [11496, 14431, modern]     # Aevium Past: city blocks, cars, signage
+    - [13920, 13997, stone]          # the brown rock and its steps (hand-drawn maps, 2026-12-28)
+    - [13952, 13954, wood]
+    - [17519, 17519, plant]
     - [14560, 17743, modern]     # Aevium Past: city blocks
     - [14429, 14431, shadow]     # depthkit.py pure translucent black cast shadows
     - [17093, 17095, shadow]
@@ -87,6 +96,9 @@ tilesets:
     - [1760, 1807, modern]       # Goldenleaf: train
     - [2304, 2359, modern]       # Goldenleaf: Poke Center / Mart
     - [11496, 14431, modern]     # Aevium Past: city blocks, cars, signage
+    - [13920, 13997, stone]          # the brown rock and its steps (hand-drawn maps, 2026-12-28)
+    - [13952, 13954, wood]
+    - [17519, 17519, plant]
     - [14560, 17743, modern]     # Aevium Past: city blocks
     - [14429, 14431, shadow]     # depthkit.py pure translucent black cast shadows
     - [17093, 17095, shadow]
@@ -99,6 +111,9 @@ tilesets:
     - [1760, 1807, modern]       # Goldenleaf: train
     - [2304, 2359, modern]       # Goldenleaf: Poke Center / Mart
     - [11496, 14431, modern]     # Aevium Past: city blocks, cars, signage
+    - [13920, 13997, stone]          # the brown rock and its steps (hand-drawn maps, 2026-12-28)
+    - [13952, 13954, wood]
+    - [17519, 17519, plant]
     - [14560, 17743, modern]     # Aevium Past: city blocks
     - [14429, 14431, shadow]     # depthkit.py pure translucent black cast shadows
     - [17093, 17095, shadow]

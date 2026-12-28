@@ -35,6 +35,18 @@ tiles, as practice only; it isn't in the game.
 
 **The brush is `mapgen/natural/land.py`.** You give it heights by hand (`level`, `raise_`, or `low` in a cave), it inks the pieces and falls, and `h.bad` lists every square that breaks rule 1, 2 or 4. **It decides nothing.** Four rocks: `PALE`, `DARK` (violet), `RED` (copper), `EARTH` (grass on top only).
 
+**7. Start full, then carve (2026-12-28).** Next to the real maps the first three still looked wrong, and this is why: in the games the woods, the rock and the water are big solid masses and you walk through what is left. Ours were lawns with thin things standing about.
+So a map starts as all wood (or all rock, or all sea) and I cut the ground out of it. Then: trees touch, and the floor under them is dark (`wf_` tiles). Shelves between two lines are planted. Long grass comes in stands of twenty tiles and up. A hedge or a flower bed is a run or a block, never one here and one there.
+
+**The drawing is a picture made of letters: `mapgen/natural/sketch.py`.** One letter a tile, heights in one drawing and what stands on them in the other. Nothing is placed that isn't in the drawing. The maps are in `natural/drawn/`, each with its one idea at the top.
+
+- `natural/survey.py ID -l` prints what has to stay where it is: doors, people, signs, the squares scenes walk on.
+- `natural/prove.py NAME ID out.png` says what the drawing would break: a scene's square shut, an arrival cut off, a sign with nothing drawn for it, a line that isn't a line.
+- `natural/put.py ID` proves it once more and puts it in. Then `build.py ID`.
+- A puzzle's room stays tile for tile (`h.keep`). What a gate shuts off has to stay shut off: test it by walking with the gate closed.
+
+**Rock for every country:** `rock('ice')`, `basalt sand rust slate moss bone night brown grey chalk`, with steps to match. The tops are see-through, so they lie on any ground.
+
 **What this replaces.** Kit `sh3` (the three-tile band), the `cvS`/`cvR` cave walls and everything further down that calls a cliff "a lip, a face and a foot" are the old way. Most maps in the game still have it. They get this one as they are redrawn, one at a time.
 
 ## What each thing is for (2026-12-27)

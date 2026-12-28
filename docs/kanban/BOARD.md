@@ -121,7 +121,7 @@
 - **[P1 · task] `PF-42` (Gemini Maps)** Consolidated prismfall-play Web Repack (Game.rgss3a + Slices) (`CURRENT_HANDOFF.md L15, L33`) — **Blocked:** PF-02, PF-03 & PF-11-PF-17 — Single-deploy policy: wait for BGM ear-check, V6 OW feedback & voice/map wave.
   - Current live browser build is be108b2 (includes all 129 V6 charsets). Next repack is intentionally held to bundle BGM locks + voice/map polish into ONE clean deploy. _(discovered by gemini, 2026-12-26)_
 - **[P1 · decision] `PF-76` (Reuben)** Hand-drawn maps: Verdigris, the Thornwar Marches, Geode Hollow (`gemini_recommends/REVIEW.md 79`) — **Blocked:** Reuben's eye on the three pictures
-  - Three maps drawn by hand, the ground rebuilt 2026-12-28 the way the real games build cliffs (design/MAP_STUDY.md, first section), walked and filmed in the engine, not in the game. Once Reuben likes them they go in with their people and doors moved, and the rest follow one at a time from Chapter 1. _(discovered by claude, 2026-12-27)_
+  - Three maps drawn by hand, the ground rebuilt 2026-12-28 the way the real games build cliffs (design/MAP_STUDY.md, first section), walked and filmed in the engine. Reuben 2026-12-28: definitely on the right path, continue. Road 1 (100, 520, 521, 522, 527, 528) is in the game; the rest follow in story order. Once Reuben likes them they go in with their people and doors moved, and the rest follow one at a time from Chapter 1. _(discovered by claude, 2026-12-27)_
 
 ## Recently Completed (40)
 

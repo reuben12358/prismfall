@@ -1,5 +1,5 @@
 # map  the shape score it had when it was redrawn (tools/audit/map_shape.py --check fails if a map slips more than 6 past it)
-100 0.0
+100 0.1 hand
 120 0.0
 149 17.8
 155 25.4
@@ -54,12 +54,12 @@
 517 15.6
 518 27.5
 519 55.5
-520 9.1
-521 2.1
+520 8.2 hand
+521 23.3 hand
 524 5.7
 525 0.0
-527 0.0
-528 5.0
+527 19.9 hand
+528 24.9 hand
 529 22.8
 530 18.5
 532 13.7

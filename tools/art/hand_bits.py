@@ -102,6 +102,48 @@ def main():
             y, x = cell(n); sheet[y:y + 32, x:x + 32] = q
             for t in sets: t['passages'][n], t['priorities'][n], t['terrain_tags'][n] = 15, 0, 7
             stamps['mix_%s%d' % (k, c)] = dict(w=1, h=1, layers=[[[0]], [[n]], [[0]]], door=None, src=['own', 0, 'two waters']); n += 1
+    # the floor of deep wood: the ground in the shade of the crowns, soft at its edges.  One set to a ground: grass, snow, dry earth, night slate
+    sys.path[:0] = [os.path.join(ROOT, 'mapgen'), os.path.join(ROOT, 'mapgen', 'layouts')]
+    from natural.shape import shapes
+    code = {}
+    for b in range(256):
+        a = np.ones((3, 3), bool); a[[0, 0, 0, 1, 1, 2, 2, 2], [0, 1, 2, 0, 2, 0, 1, 2]] = [bool(b >> i & 1) for i in range(8)]; code.setdefault(int(shapes(a)[1, 1]), a)
+    yy, xx = np.mgrid[0:32, 0:32] + 0.5; rs = np.random.RandomState(5); grain = rs.rand(8, 8).repeat(4, 0).repeat(4, 1) * 5
+    for g, base, shade in (('g', 5095, (0.42, 0.55, 0.52)), ('s', 10395, (0.62, 0.72, 0.84)), ('e', None, (0.5, 0.5, 0.56)), ('n', None, (0.5, 0.5, 0.6))):
+        if base is None: base = K.P1('E_f0' if g == 'e' else 'L_f0')
+        y, x = cell(base); src = sheet[y:y + 32, x:x + 32, :3].astype(float)
+        for c, a in sorted(code.items()):
+            d = np.full((32, 32), 99.0)
+            for j in range(3):
+                for i in range(3):
+                    if not a[j, i]: d = np.minimum(d, np.hypot(np.maximum(np.maximum((i - 1) * 32 - xx, xx - (i - 1) * 32 - 32), 0), np.maximum(np.maximum((j - 1) * 32 - yy, yy - (j - 1) * 32 - 32), 0)))
+            k = np.clip((d + grain - 7) / 9, 0, 1)[..., None]; k = np.round(k * 3) / 3
+            y, x = cell(n); sheet[y:y + 32, x:x + 32, :3] = (src * (1 - k + k * np.array(shade))).round().clip(0, 255); sheet[y:y + 32, x:x + 32, 3] = 255
+            for t in sets: t['passages'][n], t['priorities'][n], t['terrain_tags'][n] = 0, 0, 0
+            stamps['wf_%s%02d' % (g, c)] = dict(w=1, h=1, layers=[[[n]], [[0]], [[0]]], door=None, src=['own', 0, 'wood floor']); n += 1
+    # the one-tile cliff (natural/land.py) in the rock of every country: block 10448, 8 by 6, in other colours.  Its tops are see-through, so it lies on any ground
+    ROCK = dict(ice=[(24, 44, 84), (58, 104, 160), (124, 186, 224), (196, 232, 246), (246, 252, 255)], basalt=[(22, 20, 26), (52, 48, 58), (88, 82, 92), (128, 120, 128), (176, 168, 172)], sand=[(96, 60, 40), (160, 108, 64), (212, 164, 100), (238, 206, 148), (252, 236, 196)],
+                rust=[(70, 24, 24), (130, 48, 36), (186, 84, 52), (222, 134, 86), (244, 190, 142)], slate=[(30, 36, 54), (62, 74, 100), (104, 120, 148), (156, 172, 194), (208, 220, 232)], moss=[(30, 40, 34), (62, 80, 58), (104, 124, 88), (150, 166, 124), (200, 208, 172)],
+                bone=[(110, 98, 92), (164, 150, 138), (208, 196, 180), (234, 226, 212), (252, 248, 240)], night=[(18, 14, 36), (46, 36, 78), (84, 66, 128), (128, 106, 170), (184, 166, 210)], brown=[(58, 34, 26), (110, 70, 46), (164, 112, 72), (200, 152, 102), (230, 196, 148)],
+                grey=[(44, 46, 52), (88, 92, 98), (134, 138, 142), (178, 182, 184), (220, 222, 222)], chalk=[(112, 118, 132), (166, 172, 180), (210, 214, 214), (236, 238, 234), (255, 255, 252)])
+    blk = np.stack([sheet[cell(10448 + i)[0]:cell(10448 + i)[0] + 32, cell(10448 + i)[1]:cell(10448 + i)[1] + 32] for i in range(48)]).copy(); lum = blk[..., :3].astype(float) @ (0.299, 0.587, 0.114); on = blk[..., 3] > 0; lo, hi = np.percentile(lum[on], (1, 99))
+    k = np.clip((lum - lo) / (hi - lo), 0, 1) * 4
+    for name, ramp in ROCK.items():
+        r = np.array(ramp, float); i = np.minimum(k.astype(int), 3); f = (k - i)[..., None]; q = blk.copy(); q[..., :3] = np.minimum(np.round((r[i] * (1 - f) + r[i + 1] * f) / 4) * 4, 252); first = n
+        for j in range(48):
+            y, x = cell(n); sheet[y:y + 32, x:x + 32] = q[j]
+            for t in sets: t['passages'][n], t['priorities'][n], t['terrain_tags'][n] = t['passages'][10448 + j], t['priorities'][10448 + j], t['terrain_tags'][10448 + j]
+            n += 1
+        stamps['rk_' + name] = dict(w=8, h=6, layers=[[[0] * 8] * 6, [[first + b * 8 + a for a in range(8)] for b in range(6)], [[0] * 8] * 6], door=None, src=['own', 10448, 'rock recoloured'])
+    for name, ramp in ROCK.items():                                                                       # and the steps that go with it
+        r = np.array(ramp, float)
+        for i in range(3):
+            y, x = cell(13952 + i); q = sheet[y:y + 32, x:x + 32].copy(); u = np.clip(q[..., :3].astype(float).mean(2) / 255 * 1.15, 0, 1) * 4; j = np.minimum(u.astype(int), 3); f = (u - j)[..., None]
+            q[..., :3] = np.minimum(np.round((r[j] * (1 - f) + r[j + 1] * f) / 4) * 4, 252); y, x = cell(n); sheet[y:y + 32, x:x + 32] = q
+            for t in sets: t['passages'][n], t['priorities'][n], t['terrain_tags'][n] = 0, 0, 0
+            stamps['st_%s%d' % (name, i)] = dict(w=1, h=1, layers=[[[0]], [[n]], [[0]]], door=None, src=['own', 0, 'steps']); n += 1
+    assert n <= 28000, n
+    for t in sets: t['passages'][26107] = 0                                                               # the door of the recoloured sheds (house_roofs.py): it stood shut
     im = Image.fromarray(sheet)
     for s in SHEETS: im.save(s)
     json.dump(reg, open(REG, 'w')); json.dump(stamps, open(OUT, 'w'), separators=(',', ':')); print('hand_bits: %d tiles from %d' % (n - FIRST, FIRST))

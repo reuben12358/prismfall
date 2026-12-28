@@ -148,13 +148,14 @@ class Hand:
         cl = np.zeros((H, W), bool)
         for x, y in self.pieces: cl[y, x] = True
         self.cl = cl
+        if hasattr(self, 'under'): self.under(L)
         for pm in self.shades:
             pm = self.two(pm & ~wet & ~getattr(self, "rocky", np.zeros_like(pm))); s2 = shapes(pm)
             for y, x in np.argwhere(pm): L[0, y, x] = K.GRASS_PATCH[y % 2][x % 2][s2[y, x]]
-        two = lambda y, x: RC.vauto('pf', 'Copper', 0) if self.green[y, x] else self.water
+        other = getattr(self, 'other', None) or RC.vauto('pf', 'Copper', 0); two = lambda y, x: other if self.green[y, x] else self.water
         for y, x in np.argwhere(wet): L[1 if not cl[y, x] else 0, y, x] = two(y, x) + sh[y, x]
         W1, W2 = (RC.vauto('pf', 'Stream Fall', 0), RC.vauto('pf', 'Stream Foot', 0)) if self.tid in (62, 63) else (RC.vauto('rejuvenation', 'Waterfall', 0), RC.vauto('rejuvenation', 'Waterfall bottom', 0))
-        WG = RC.vauto('pf', 'Copper Fall', 0) if self.green.any() else W1
+        WG = RC.vauto('pf', 'Copper Fall', 0) if self.green.any() and not getattr(self, 'other', None) else W1
         for x, y, w, n in self.falls:
             one = np.zeros((H, W), bool); one[y:y + n - 1, x:x + w] = True; s2 = shapes(one, edge=False)
             for Y, X in np.argwhere(one): L[0, Y, X] = (WG if self.green[Y, X] else W1) + s2[Y, X]; L[1, Y, X] = 0; L[2, Y, X] = 0
@@ -177,24 +178,27 @@ class Hand:
         for x0, y0, x1, y1, way in self.decks:
             for x in range(x0, x1 + 1):
                 for y in range(y0, y1 + 1):
+                    if (x, y) in getattr(self, 'gaps', ()): continue
                     if wet[y, x]: L[0, y, x] = two(y, x)
                     L[1, y, x] = K.P1({'v': 'bw_v', 'h': 'bw_h', 'jetty': 'bw_h', 'stone': 'sb_m'}[way])
                     if way == 'h' and y in (y0, y1): L[2, y, x] = RAIL['n'] if y == y0 else RAIL['s']
                     if way == 'stone' and y in (y0, y1): L[2, y, x] = K.P1('qy_rail_' + ('w' if x == x0 else 'e' if x == x1 else 'm'))
         if self.kit == 'rock': self.late(L)
-        for y, x in np.argwhere(self.tall & ~wet & ~cl & ~done): L[1, y, x] = 4838
+        for y, x in np.argwhere(self.tall & ~wet & ~cl & ~done): L[1, y, x] = getattr(self, 'tallid', 4838)
         for x, y, w, n, kind in self.stair:
             tab = K.STAIRS_STONE if kind == 'stone' else K.STAIRS_TIMBER
             for Y in range(y, y + n):
                 for i, X in enumerate(range(x, x + w)): L[2, Y, X] = tab[0 if i == 0 else 2 if i == w - 1 else 1]; L[1, Y, X] = 0
         for t, x, y in self.singles:
+            if hasattr(self, 'c') and cl[y, x]: continue                                               # nothing grows on a face
             if t in self.WEEDS and (wet[y, x] or done[y, x] and t != 4853 and not self.tilled[y, x]): continue
             self.stack(L, x, y, t)
         self.thin()
         for it in sorted(self.items, key=lambda i: (i[0], i[1])):
             if it[2] == 'tree': self.ink_tree(L, *it[3:])
             else: self.ink_stamp(L, *it[3:])
-        if self.green.any(): self.mix(L, wet, cl)
+        if hasattr(self, 'brush'): self.brush(L, RD.tilesets()[self.tid])
+        if self.green.any() and not getattr(self, 'other', None): self.mix(L, wet, cl)
         self.out = RC.resolve(L, self.tid); return self.out
 
     def cells(self, it):

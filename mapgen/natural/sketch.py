@@ -1,0 +1,129 @@
+"""sketch.py - a map drawn square by square (Claude 2026-12-28).  Two drawings, both by hand; nothing is placed that isn't in them.
+
+LEVELS, how high the ground is:      "4-6| 5:28 4:30 3"         rows 4 to 6: height 5 up to column 28, 4 up to column 30, 3 from there on
+COVER, what is on it, a letter a tile: "4-6| 0 #*26 31 _*5 40 hhf"    from column 0 twenty-six of #, from column 31 five of _, from column 40 h h f
+A later line goes over an earlier one, so a big wood is laid first and its edge is cut afterwards, tile by tile.
+
+    .    open ground            _ = +  the first, second and third road       #  deep wood: in the shade, shut, trees shoulder to shoulder
+    ~    water                  "    tall grass                               ^  steps up the face they stand on
+    `    grass, where the ground is something else
+    %    the other water (a pond where ~ is the sea)
+    ,    a tuft                 h    a bush, shut                             :  rock underfoot
+
+Everything else is in the map's own KEY: a letter for a tree (its foot: the left cell of two, the middle of three), a stone, a flower bed.
+A house goes down by its door: house('blue_cot', 14, 41)."""
+from natural.land import *
+import re
+_M = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+
+
+def _grid(txt, W, H, fill, levels=False):
+    g = np.full((H, W), fill)
+    for ln in txt.strip('\n').split('\n'):
+        ln = ln.split('//')[0].rstrip()
+        if not ln.strip(): continue
+        a, b = ln.split('|', 1); a = [int(v) for v in a.strip().split('-')]; y0, y1 = a[0], a[-1]; t = b.split()
+        if levels:
+            x = 0
+            for w in t:
+                v, _, e = w.partition(':'); e = int(e) if e else W; g[y0:y1 + 1, x:e] = int(v); x = e
+        else:
+            for x, p in zip(t[::2], t[1::2]):
+                x = int(x); m = re.fullmatch(r'(.)\*(\d+)', p); p = m[1] * int(m[2]) if m else p
+                for i, c in enumerate(p):
+                    if x + i < W: g[y0:y1 + 1, x + i] = c
+    return g
+
+
+class Sketch(Land):
+    def __init__(self, W, H, tid, rock, levels, cover, key=None, wood=None, seed=1, water=None, floor=None, shade='g', roads=(), steps='wood', tall=4838, rocky=(), pitch=(3, 2), lean=(0, 1), at=(0, 0), sand='Sand shore_2', pond=None, ease=True, hedge=None, ground=None):
+        super().__init__(W, H, tid, rock, seed, water); self.floor = floor; self.hedge = [K.P1(t) if isinstance(t, str) else t for t in (themes.TINT['hedge_' + hedge] if isinstance(hedge, str) else hedge or (4852, 4853, 4854))]
+        if ground: self.ground = [[ground] * 2] * 2 if isinstance(ground, int) else ground
+        self.key = dict(key or {}); self.shadeset = shade; self.tallid = tall
+        self.ht = _grid(levels, W, H, 0, True).astype(int); ease and self.settle(); c = self.c = _grid(cover, W, H, '.')
+        self.wet |= (c == '~') | (c == '%'); self.green |= c == '%'; self.other = RC.vauto(pond[2], pond[1], 0) if pond else None; self.wild = c == '#'; self.tall |= c == '"'
+        for ch, spec in zip('_=+', roads): self.road(spec, c == ch)
+        for y, x in np.argwhere(c == ','): self.tile('gr_tuft%d' % self.rng.randint(3), (x, y))
+        for y, x in np.argwhere(c == 'h'): self.tile(self.hedge[1 if 0 < x < W - 1 and c[y, x - 1] == c[y, x + 1] == 'h' else 2 if x and c[y, x - 1] == 'h' else 0], (x, y))
+        lab, n = ND.label(c == '^')
+        for s in ND.find_objects(lab): self.flight(s[1].start, s[0].start, s[1].stop - s[1].start, s[0].stop - s[0].start, steps)
+        self.sand = c == 's'; self.sandset = sand; self.boards = []; self.raws = []; self.after = []
+        self.rocky |= (c == ':') | np.isin(self.ht, rocky)
+        if wood: self.deepwood(wood, pitch, lean, at)
+        for y, x in np.argwhere(np.isin(c, list(self.key))): self.mark(self.key[c[y, x]], int(x), int(y))
+
+    def deepwood(self, names, pitch, lean, at):
+        """trees shoulder to shoulder on one grid, wherever all of a tree's feet are in the wood"""
+        for j, y in enumerate(range(at[1], self.H + 2, pitch[1])):
+            for x in range(at[0] - pitch[0] + lean[j % len(lean)], self.W + 2, pitch[0]):
+                n = names[(j * 7 + x * 3) % len(names)] if len(names) > 1 else names[0]; w = 2 if 'pine' in n else 3
+                f = [(x + i, y - j) for i in range(w) for j in range(2)]
+                if all(not (0 <= a < self.W) or b >= self.H or b < 0 or self.wild[b, a] for a, b in f) and any(0 <= a < self.W for a, b in f): self.lattice.add(len(self.items)); self.tree(n, x, y - 1)
+
+    TREES = ('tree', 'pine', 'round', 'dark', 'lime', 'olive', 'teal', 'blossom', 'oak', 'conifer', 'dead')
+    def mark(self, v, x, y):
+        if isinstance(v, (list, tuple)): v = v[int(self.rng.randint(len(v)))]
+        if isinstance(v, int): self.tile(v, (x, y)); return
+        if v.startswith('sp:') or (K.STAMPS[v]['h'] >= 3 and v.split('_')[0] in ('nt', 'tr', 'x') and any(w in v for w in self.TREES)):
+            w = 3 if v.startswith('sp:') else K.STAMPS[v]['w']; self.tree(v, x - (w == 3), y - 1); return
+        S = K.STAMPS[v]
+        if S['w'] == S['h'] == 1: self.tile(v, (x, y))
+        else: self.put(v, x, y - S['h'] + 1)
+
+    def keep(self, mid, *boxes):
+        """a puzzle's room, or anything else that has to stay tile for tile: (x0, y0, x1, y1) as it was on the old map"""
+        import io, subprocess
+        d = subprocess.run(['git', '-C', _M, 'show', '08be95f2:mapgen/data/raw/%d.npy' % mid], capture_output=True).stdout; self.old = np.load(io.BytesIO(d)); self.kept = getattr(self, 'kept', []) + list(boxes)
+    def paint(self):
+        super().paint()
+        for x0, y0, x1, y1 in getattr(self, 'kept', []): self.out[:, y0:y1 + 1, x0:x1 + 1] = self.old[:, y0:y1 + 1, x0:x1 + 1]
+        for x0, y0, x1, y1, skip in getattr(self, 'laid', []):
+            for y in range(y0, y1 + 1):
+                for x in range(x0, x1 + 1):
+                    for z in (1, 2):
+                        t = int(self.old[z, y, x])
+                        if t >= 384 and t not in skip: self.out[z, y, x] = t
+        return self.out
+
+    def lay(self, mid, x0, y0, x1, y1, skip=()):
+        """only what stood on the ground there: a wreck, a stage"""
+        self.keep(mid); self.laid = getattr(self, 'laid', []) + [(x0, y0, x1, y1, set(skip))]
+
+    def coast(self, top, *runs):
+        """a sea cliff: runs (x0, x1, y), the last row of the ground on top; under it one line for every step down to the water, each a tile further out"""
+        for n in range(top, 0, -1): self.level(n, *[(max(0, a - (top - n)), min(self.W - 1, b + top - n), y + top - n) for a, b, y in runs])
+
+    def house(self, name, x, y):
+        a, b = K.STAMPS[name]['door']; self.put(name, x - a, y - b)
+
+    def planks(self, x0, y0, x1, y1, open_=()):
+        """a timber quay or pier: planks on the ground itself, so things and people stand on it; the last row has the edge of the boards but for the columns in open_"""
+        self.boards.append((x0, y0, x1, y1, open_))
+    def late(self, L):
+        super().late(L); top, body, end = (7964, 7965, 7966), (7972, 7973, 7974), (7980, 7981, 7982)
+        for x0, y0, x1, y1, op in self.boards:
+            for y in range(max(0, y0), min(self.H, y1 + 1)):
+                for x in range(x0, x1 + 1):
+                    r = top if y == y0 and x0 > -1 and not op == 'pier' else end if y == y1 and op != 'pier' and x not in op else body; L[0, y, x] = r[0 if x == x0 else 2 if x == x1 else 1]; L[1, y, x] = L[2, y, x] = 0
+        for z, x, y, t in self.raws:
+            if 0 <= x < self.W and 0 <= y < self.H: L[z, y, x] = t
+
+    def under(self, L):
+        """the floor of the wood"""
+        for y, x in np.argwhere(self.c == '`'): L[0, y, x] = K.SH_GRASS[y % 2][x % 2]
+        if self.sand.any():                                                                              # sand runs on under whatever meets it, and only the sea has an edge
+            s3 = shapes(~self.wet)
+            for y, x in np.argwhere(self.sand & ~self.wet): L[0, y, x] = RC.vauto('rejuvenation', self.sandset, 0) + s3[y, x]
+        m = self.two(self.wild & ~self.cl) & ~self.wet; s2 = shapes(m)
+        for y, x in np.argwhere(m): L[0, y, x] = K.P1('wf_%s%02d' % (self.shadeset, s2[y, x]))
+
+    def brush(self, L, ts):
+        """a bush wherever the wood has no trunk: what you can't walk on is never blank"""
+        P = ts['passages']; solid = lambda y, x: any(0 < t < len(P) and P[t] & 15 == 15 for t in (int(L[z, y, x]) for z in range(3)))
+        b = np.array([[self.wild[y, x] and not solid(y, x) and not self.wet[y, x] and not self.fell[y, x] for x in range(self.W)] for y in range(self.H)])
+        for y, x in np.argwhere(b):
+            if L[1, y, x] and L[2, y, x]: continue
+            t = self.hedge[1 if 0 < x < self.W - 1 and b[y, x - 1] and b[y, x + 1] else 2 if x and b[y, x - 1] else 0]
+            a = int(L[1, y, x]); up = 0 < a < len(P) and ts['priorities'][a] > 0
+            if a and not up: L[2, y, x] = t                                                          # over what lies there; under a crown
+            else: L[2, y, x], L[1, y, x] = a or L[2, y, x], t
