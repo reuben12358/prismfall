@@ -192,9 +192,30 @@ What maps made by a person do, and ours didn't:
 
 Planting it properly wasn't enough. Reuben: "theres still plenty more things fundamentally wrong with it". What they were:
 
-- **Houses.** Our `th_*`, `sp_*` and `wh_*` fronts are pieced together by a script: flat, no roof shape, 4 wide and up to 9 tall. A house in these games is about as wide as it is tall, or wider, and you can see its roof. Use the real ones (`gl_*`, `sh_*`) or their new roofs (`tools/art/house_roofs.py`: `cu_`, `red_`, `blue_`).
+- **Houses.** Our `th_*`, `sp_*` and `wh_*` fronts were pieced together by a script: flat, no roof shape. They're painted by hand now, under the same names (see "A building, in numbers").
 - **One family of buildings to a town**, and one thing they share. Here it's the copper roofs. The Center is red, the shop is blue, so you find them at once.
 - **Every door has a way to it**, and the way you walk passes the fronts. No street runs behind a row.
 - **High ground has to look high and be for something.** A line in the grass isn't a hill.
 - **A stream isn't the sea.** `PF Stream` (tileset 62) is the calm water.
 - **Bunch things, then leave some calm.** A bed under a window, tools by the workshop door, nothing on the lawn between.
+
+## A building, in numbers (2026-12-28)
+
+Nine houses of Tectonic's, measured at one dot to two pixels, with the towns of Emerald and FireRed beside them. Reuben said ours looked "like cardboard cutaways being held there". The difference is this:
+
+| | What they do | What our old fronts did |
+|---|---|---|
+| Width of the roof against the walls | 3 or 4 dots wider on each side, on a house 64 to 80 dots wide; 1 when it has corner posts instead | the same, to the dot |
+| Share of the height that is roof | 65 to 85% to the lowest point of the eave | 40%, and it was a wall lying down |
+| Shape against the ground | never a rectangle: the ends of the roof come in towards the top, or the end faces you and the same angle is at the top and the bottom of it | a rectangle on a rectangle |
+| Light | left slope lightest, front middle, right darkest, back slope or flat top lightest of all; a roof has 4 to 6 tones, in bands, each a step apart | one tone with a pattern on it |
+| Under the eave | a dark board, then 3 or 4 dots of wall two tones down | a line |
+| Chimney | 10 to 16 dots wide, you see down into it, right side dark, a shadow down the slope | 3 dots, or none |
+| Colours | 20 to 57 in a whole house | 69 to 158 |
+| Shadow on the ground | Emerald: a whole tile to the right and nearly one down, 10% darker, cut at the corner. Tectonic: 3 or 4 dots, 47% black | none |
+
+**How to draw one.** You look down on it from the front. A front slope is as tall on the screen as it is deep and high together, so the back corners of the eaves are *up the screen* and the ridge is higher still:
+that is where the slanted outline comes from. A ridge that runs away from you runs straight up the screen. Whatever stands forward stands lower. Then the second question, which matters more: who lives there, and
+what have they added to it? `tools/art/houses/` has the brushes and every house, each with a line about its people; none of them is a pattern with the numbers changed.
+
+**The shadow** isn't part of the drawing. `mapgen/shade.py` lays the same one at the right and along the foot of every building when a map is built. Don't draw one, and don't put one in a map.

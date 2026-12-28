@@ -130,6 +130,8 @@ def prepare(spec, ctx):
         layers = np.load(os.path.join(HERE, spec['raw'])).astype(np.int32)
         for ed in spec.get('tile_edits', []):
             if len(ed) == 4: layers[ed[0], ed[2], ed[1]] = ed[3]
+        import shade
+        layers = shade.cast(layers, spec['tileset'])                       # the shadow every building throws on the ground
         spec['_layers'] = layers
         spec['_tevents'] = []
         spec['_tileset'] = spec['tileset']

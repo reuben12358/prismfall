@@ -269,7 +269,7 @@ class Hand:
 
     def picture(self, path, scale=0.5):
         from PIL import Image
-        im = draw(self.out, self.tid, 1).convert('RGBA')
+        import shade; im = draw(shade.cast(self.out, self.tid), self.tid, 1).convert('RGBA')
         F = {'down': 2, 'left': 4, 'right': 6, 'up': 8}
         for s, x, y, d in sorted(self.people + [('Followers/' + l['who'], *l['at'], F[l['face']]) for l in getattr(self, 'alive', [])], key=lambda p: p[2]):
             f = RD.charframe(s, 0, d, 0)
