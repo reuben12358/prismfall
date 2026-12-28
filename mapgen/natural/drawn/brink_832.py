@@ -25,7 +25,7 @@ for x, y, w in ((20, 16, 4), (39, 19, 4), (63, 17, 5)): h.flight(x, y, w, 1, 'ch
 g = h.c != "'"; RAILM = K.P1('lm_railing_m')                                                           # the rail: wherever the ground stops on the side with the view
 h.raws += [(2, x, y, RAILM) for y in range(20, 55) for x in range(88) if g[y, x] and not g[y + 1, x] and not (67 < x < 72 and y < 40) and (x, y) != (66, 36)]
 x = 17                                                                                                 # the hotels, shoulder to shoulder, each a step down from the last until the middle and up again after it
-for n in ('th_p', 'th_ac', 'th_aa', 'th_x', 'th_i', 'th_ac', 'th_p', 'th_aa'):
+for n in ('th_p', 'th_ac', 'th_aa', 'th_x', 'th_i', 'th_al', 'th_p', 'th_am'):
     S = K.STAMPS[n]
     if x + S['w'] > 62: break
     y = min(int(np.argmax(h.c[8:, q] == '_')) + 8 for q in range(x, x + S['w'])); h.put(n, x, y - S['h']); x += S['w']

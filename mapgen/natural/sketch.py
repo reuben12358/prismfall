@@ -74,7 +74,7 @@ class Sketch(Land):
     def keep(self, mid, *boxes):
         """a puzzle's room, or anything else that has to stay tile for tile: (x0, y0, x1, y1) as it was on the old map"""
         import io, subprocess
-        d = subprocess.run(['git', '-C', _M, 'show', '08be95f2:mapgen/data/raw/%d.npy' % mid], capture_output=True).stdout; self.old = np.load(io.BytesIO(d)); self.kept = getattr(self, 'kept', []) + list(boxes)
+        d = subprocess.run(['git', '-C', _M, 'show', '08be95f2:mapgen/data/raw/%d.npy' % mid], capture_output=True).stdout; import house_swap; self.old = house_swap.renew(np.load(io.BytesIO(d))); self.kept = getattr(self, 'kept', []) + list(boxes)
         for x0, y0, x1, y1 in boxes: self.wild[y0:y1 + 1, x0:x1 + 1] = False; self.cleared[y0:y1 + 1, x0:x1 + 1] = True; self.noplant[y0:y1 + 1, x0:x1 + 1] = False
     def put(self, name, x, y, base=None):
         S = K.STAMPS[name]

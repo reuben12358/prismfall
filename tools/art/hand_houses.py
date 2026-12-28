@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """The houses of the cities, painted again as buildings (Claude 2026-12-28).  Every th_*, sp_* and wh_* used to be a flat wall with a flat roof of the same width on top of it, put together by a
-script out of textures.  Now each one is painted by hand in tools/art/houses/ (brush.py has the brushes; row.py, street.py, lane.py, hill.py, shops.py and works.py the houses), under its old name, on its old tiles,
+script out of textures.  Now each one is painted by hand in tools/art/houses/ (brush.py has the brushes; row.py, street.py, lane.py, hill.py, shops.py and works.py the houses, more.py fourteen new ones), under its old name, on its old tiles,
 with its door where it was.
 
     python3 -I tools/art/hand_houses.py            paint them, lay their shadows, put them on every map that has them
-    python3 -I tools/art/hand_houses.py --check    is every one of them whole, on every map, and does it stand where the old one stood
+    python3 -I tools/art/hand_houses.py --check [COMMIT]    no old house left on any map, every new one whole, you can walk exactly where you could, and the built maps have them (COMMIT: the maps
+                                                            to compare with, from before)
 
 Safe to run again: a tile of a house always gets the same number (mapgen/data/house_tiles.json), whatever is painted on it.  Run it after merging a map somebody drew with the old houses; it finds
 them by their old numbers and changes them.  Writes both copies of the PF Rejuv sheet, the walk flags of every PF Rejuv tileset, the stamps (stamps_rjc.json), data/house_shade.json and data/raw;
@@ -16,7 +17,18 @@ Image.MAX_IMAGE_PIXELS = None
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); G = lambda *p: os.path.join(ROOT, 'mapgen', 'data', *p)
 sys.path[:0] = [os.path.join(ROOT, 'tools', 'art', 'houses'), os.path.join(ROOT, 'mapgen')]
 SHEETS = [os.path.join(ROOT, *p, 'Tilesets', 'PF Rejuv.png') for p in (('graphics',), ('maps_out', 'Graphics'))]; REG = os.path.join(ROOT, 'maps_out', 'tilesets_prismfall.json')
+import house_swap
 SHADOW = (26, 20, 52, 92); cell = lambda t: ((t - 384) // 8 * 32, (t - 384) % 8 * 32)
+# where a town used one front for several houses, the second and third are somebody else's now: (the house, where its top left corner is): who lives there instead.  Same size, same door
+INSTEAD = {
+    140: {('sp_books', 0, 0): 'th_ah', ('sp_books', 56, 0): 'th_ag', ('sp_books', 67, 0): 'th_ah', ('sp_books', 65, 17): 'th_ag', ('sp_books', 13, 35): 'th_ah', ('sp_books', 37, 42): 'th_ag', ('th_o', 59, 1): 'th_aj', ('th_o', 16, 35): 'th_aj', ('th_s', 81, 14): 'th_h'},
+    146: {('wh_a', 79, 12): 'wh_h', ('wh_a', 0, 24): 'wh_h', ('wh_f', 6, 12): 'th_ab', ('wh_d', 72, 12): 'wh_g', ('wh_d', 20, 24): 'wh_g'},
+    147: {('th_h', 78, 8): 'th_ak', ('th_ae', 49, 8): 'th_ao', ('th_t', 19, 51): 'th_ak', ('th_s', 43, 51): 'th_h', ('th_q', 59, 8): 'th_u', ('th_m', 52, 41): 'th_ap'},
+    280: {('th_y', 12, 39): 'th_an', ('th_k', 25, 31): 'th_ai', ('th_k', 19, 38): 'th_a', ('th_ae', 23, 38): 'th_ao', ('sp_chand', 82, 57): 'sp_berry', ('th_m', 88, 58): 'th_ap', ('th_m', 28, 68): 'th_ap', ('th_h', 12, 68): 'th_ak'},
+    811: {('th_k', 48, 9): 'th_ai', ('th_k', 92, 9): 'th_ai', ('th_ac', 60, 7): 'th_al'}, 820: {('wh_c', 45, 28): 'wh_i', ('wh_c', 21, 47): 'wh_i'}, 821: {('th_y', 51, 33): 'th_an', ('th_y', 45, 61): 'th_an', ('th_ac', 43, 64): 'th_al'},
+    832: {('th_ac', 44, 7): 'th_al', ('th_aa', 56, 4): 'th_am'}}
+# a square you can walk now and couldn't: behind the ferryman's roof, where one shut tile of somebody else's lay
+FREED = {'147': [(87, 9)]}
 # every other building that stands on these maps, for its shadow: read off its picture, or here, where its walls meet the ground (x0, x1, y in dots of the drawing) when the picture has a yard in it
 YARD = [(8, 127, 108)]; HALL = [(0, 127, 192), (128, 175, 176)]
 OTHERS = {**dict.fromkeys("""blue_cot blue_flat blue_mart blue_shed ch_chalet_a ch_chalet_b ch_chalet_pc ch_chalet_shop cu_flat cu_cot cu_shed cu_mart cu_pc cv_customs cv_lantern cv_little cv_mart cv_pc gl_cot gl_flat1
@@ -28,7 +40,7 @@ OTHERS = {**dict.fromkeys("""blue_cot blue_flat blue_mart blue_shed ch_chalet_a 
 
 def painted():
     out = {}
-    for m in ('row', 'street', 'lane', 'hill', 'shops', 'works'):
+    for m in ('row', 'street', 'lane', 'hill', 'shops', 'works', 'more'):
         if os.path.exists(os.path.join(ROOT, 'tools', 'art', 'houses', m + '.py')): out.update(__import__(m).ALL)
     return out
 
@@ -64,6 +76,7 @@ def main():
                 if k not in tiles: t = tiles[k] = free.pop(0); a = np.zeros((16, 16, 4), np.uint8); a[q] = SHADOW; put(t, a.repeat(2, 0).repeat(2, 1), 0, 0, 13)
                 cells.append([dx, dy, tiles[k]])
         shade[name] = dict(row=row, cells=cells)
+    for n, o in T['like'].items(): stamps.setdefault(n, dict(w=stamps[o]['w'], h=stamps[o]['h'], layers=None, door=stamps[o]['door'], src=['own', 0, 'painted by hand']))
     for n, f in now.items():
         a = f().picture(); w, h = stamps[n]['w'], stamps[n]['h']; assert a.shape[:2] == (h * 16, w * 16), n; m = shadow(h, w, stand(a), np.pad(a[..., 3] > 0, ((0, 16), (0, 16)))); a[m[:h * 16, :w * 16]] = SHADOW
         a = a.repeat(2, 0).repeat(2, 1); L = [[[0] * w for _ in range(h)] for _ in range(3)]
@@ -92,38 +105,59 @@ def main():
 
 
 # ---------------------------------------------------------------- the maps
-def find(a, T, names=None):
-    """every old house on a map: [(name, x, y, cells that are there, cells that could be)], and the old tiles that belong to none"""
-    old = {n: np.array(g) for n, g in T['old'].items()}; where = collections.defaultdict(list)
-    for n, g in old.items():
-        for (r, c), t in np.ndenumerate(g): where[int(t)].append((n, r, c))
-    H, W = a.shape[1:]; left = {(int(z), int(y), int(x)): int(a[z, y, x]) for z, y, x in np.argwhere(np.isin(a, list(where)))}; votes = collections.Counter((n, x - c, y - r) for (z, y, x), t in left.items() for n, r, c in where[t]); out = []
-    def score(k): n, x, y = k; return [(z, y + r, x + c) for (r, c), t in np.ndenumerate(old[n]) for z in range(3) if left.get((z, y + r, x + c)) == t]
-    cand = sorted(votes, key=lambda k: (-votes[k], k))
-    while left and cand:
-        best = None
-        for k in cand:
-            if best and votes[k] < best[0]: break
-            s = score(k); n, x, y = k; size = sum(0 <= x + c < W and 0 <= y + r < H for r, c in np.ndindex(old[n].shape))
-            if s and (best is None or (len(s), len(s) / size) > best[:2]): best = (len(s), len(s) / size, k, s, size)
-        if not best: break
-        out.append((*best[2], len(best[3]), best[4], best[3])); cand.remove(best[2])
-        for q in best[3]: del left[q]
-    return out, left
-
-
 def restamp(T, done):
-    built = []; mart = set(T['mart'])
+    """data/raw: the old fronts changed for the new, then INSTEAD.  Returns the maps that have any"""
+    built = []; new = {n: np.array(g) for n, g in T['new'].items()}; ours = {t for n in done for t in new[n].ravel().tolist()}
     for f in sorted(glob.glob(G('raw', '*.npy'))):
-        a = np.load(f); had = set(np.unique(a).tolist())
-        if had & {t for n in done for r in T['new'][n] for t in r}: built.append(os.path.basename(f)[:-4])
-        if not had & {t for g in T['old'].values() for r in g for t in r}: continue
-        b = a.copy(); ch = 0
-        for n, x, y, k, size, cells in find(a, T)[0]:
-            if n not in done or k <= 6 and all(int(a[c]) in mart for c in cells): continue                # the mart in its old coat shares eight tiles with th_s
-            for z, Y, X in cells: b[z, Y, X] = T['new'][n][Y - y][X - x]; ch += 1
-        if ch: np.save(f, b.astype(a.dtype)); built.append(os.path.basename(f)[:-4])
+        a = np.load(f); mid = os.path.basename(f)[:-4]; b = house_swap.renew(a, done); H, W = a.shape[1:]
+        for (n, x, y), m in INSTEAD.get(int(mid) if mid.isdigit() else -1, {}).items():
+            for r, c in np.ndindex(new[n].shape):
+                if 0 <= y + r < H and 0 <= x + c < W: q = b[:, y + r, x + c]; q[q == new[n][r, c]] = new[m][r, c]
+        if (a != b).any(): np.save(f, b.astype(a.dtype))
+        if set(np.unique(b).tolist()) & ours: built.append(mid)
     return sorted(set(built), key=lambda s: (len(s), s))
 
 
-if __name__ == '__main__': main()
+def check(base=None):
+    """every way this could have gone wrong that a machine can see"""
+    import io, subprocess, render as RD, shade, rmarshal as M
+    T = json.load(open(G('house_tiles.json'))); mart = set(T['mart']); old = {t for g in T['old'].values() for r in g for t in r} - mart; new = {n: np.array(g) for n, g in T['new'].items()}; own = {int(t): (n, r, c) for n, g in new.items() for (r, c), t in np.ndenumerate(g)}; bad = []; seen = collections.Counter(); maps = 0; same = 0; lit = 0; stale = []
+    def ways(L, ts):
+        """for every square, which of the four ways you can go and what is underfoot, as the game works it out"""
+        P, Q, G_ = (np.array(ts[k]) for k in ('passages', 'priorities', 'terrain_tags')); H, W = L.shape[1:]; out = np.full((H, W), 15); done = np.zeros((H, W), bool); tag = np.zeros((H, W), int)
+        for z in (2, 1, 0):
+            t = L[z]; on = (t > 0) & (G_[t] != 13); full = on & (P[t] & 15 == 15); out = np.where(on & ~done, np.where(full, 0, out & ~(P[t] & 15)), out); done |= full | on & (Q[t] == 0); tag = np.where((tag == 0) & on, G_[t], tag)
+        return out, tag
+    specs = {}
+    import re
+    for f in glob.glob(os.path.join(ROOT, 'mapgen', 'specs', '*.yaml')):
+        s = open(f, encoding='utf-8').read(); r = re.search(r'(?m)^raw: *[\'"]?data/raw/(\w+)\.npy', s); t = re.search(r'(?m)^tileset: *(\d+)', s); i = re.search(r'(?m)^id: *(\d+)', s)
+        if r and t and i: specs[r[1]] = (int(i[1]), int(t[1]))
+    for f in sorted(glob.glob(G('raw', '*.npy'))):
+        mid = os.path.basename(f)[:-4]; a = np.load(f).astype(int); u = set(np.unique(a).tolist())
+        if u & old: bad.append('%s still has %d tiles of the old houses: run tools/art/hand_houses.py' % (mid, int(np.isin(a, list(old)).sum())))
+        if mid not in specs: continue
+        ts = RD.tilesets().get(specs[mid][1])
+        if not ts or ts['tileset_name'] != 'PF Rejuv': continue
+        c = shade.cast(a, specs[mid][1]); lit += int((c != a).any(0).sum())
+        if any((x != y).any() for x, y in zip(ways(a, ts), ways(c, ts))): bad.append('%s: a shadow changes where you can walk' % mid)
+        p = os.path.join(ROOT, 'maps_out', 'Data', 'Map%03d.rxdata' % specs[mid][0])
+        if os.path.exists(p) and not (M.load_file(p).data.data == c).all(): stale.append(mid)
+        if not u & set(own): continue
+        maps += 1; at = collections.defaultdict(set); H, W = a.shape[1:]
+        for z, y, x in np.argwhere(np.isin(a, list(own))): n, r, q = own[int(a[z, y, x])]; at[(n, int(x) - q, int(y) - r)].add((r, q))
+        for (n, x, y), cells in at.items():
+            seen[n] += 1; inb = {(r, q) for r, q in np.ndindex(new[n].shape) if 0 <= y + r < H and 0 <= x + q < W}
+            if len(cells) < len(inb): tops = {r for r, _ in cells}; q = 'its top %d rows, whole' % len(tops) if cells == {(r, c_) for r, c_ in inb if r in tops} and tops == set(range(len(tops))) else '%d of its %d tiles: something else has the rest' % (len(cells), len(inb)); print('  %s %s at %d,%d shows %s' % (mid, n, x, y, q))
+        if base:
+            o = np.load(io.BytesIO(subprocess.run(['git', '-C', ROOT, 'show', '%s:mapgen/data/raw/%s.npy' % (base, mid)], capture_output=True).stdout)).astype(int)
+            if o.shape != a.shape: bad.append('%s changed size' % mid); continue
+            w0, w1 = ways(o, ts), ways(a, ts); same += 1
+            for X, Y in FREED.get(mid, ()): w0[0][Y, X] = w1[0][Y, X]
+            if (w0[0] != w1[0]).any(): bad.append('%s: %d squares can be walked differently, e.g. %s' % (mid, int((w0[0] != w1[0]).sum()), [tuple(int(v) for v in q[::-1]) for q in np.argwhere(w0[0] != w1[0])[:4]]))
+    print('%d houses stand on %d maps, %d kinds; %d maps walk as they did; %d squares have a shadow on them' % (sum(seen.values()), maps, len(seen), same, lit)); print('built maps behind their drawing: %s' % (' '.join(stale) or 'none')); [print('BAD', b) for b in bad]; return not bad and not stale
+
+
+if __name__ == '__main__':
+    if '--check' in sys.argv: i = sys.argv.index('--check'); sys.exit(0 if check(sys.argv[i + 1] if len(sys.argv) > i + 1 else None) else 1)
+    main()
