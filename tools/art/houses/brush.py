@@ -1,4 +1,4 @@
-"""brush.py - the brushes the houses are painted with (Claude 2026-12-28).  No house is decided here: every wall, slope, window and pot is put down by hand in street.py, row.py, shops.py and works.py.
+"""brush.py - the brushes the houses are painted with (Claude 2026-12-28).  No house is decided here: every wall, slope, window and pot is put down by hand in row.py, street.py, lane.py, hill.py, shops.py and works.py.
 
 One pixel here is two on the screen.  A pixel holds a material and a tone (0 the lightest, 6 the darkest, 7 ink), never a loose colour, so a shadow that falls across a roof, a gutter and a window
 darkens each of them in its own colours, there are no gradients, and no outline is black.  Light comes from the top left.
@@ -67,6 +67,11 @@ def hsh(*k):
     v = v * 26544357 % 4294967291; return ((v ^ (v >> 15)) % 10007) / 10007.0
 
 
+def bend(*pts):
+    """a verge that isn't straight: (how far out, how far down), one after another"""
+    return lambda d: np.interp(d, [0] + [p[0] for p in pts], [0] + [p[1] for p in pts])
+
+
 class Board:
     def __init__(s, w, h, seed=1):
         s.W, s.H, s.seed = w * 16, h * 16, seed; s.m = np.zeros((s.H, s.W), int); s.t = np.zeros((s.H, s.W), int); s.on = np.zeros((s.H, s.W), bool)
@@ -83,6 +88,9 @@ class Board:
             if y0 == y1: continue
             c = (y0 <= y) & (y < y1) | (y1 <= y) & (y < y0); m ^= c & (x < x0 + (y - y0) * (x1 - x0) / (y1 - y0))
         return m
+    def below(s, cx, ya, p, x0, x1, y1):
+        """the wall under a gable, right up to its verge: the same cx, ya and p as the roof"""
+        d = np.where(s.X < cx, cx - 1 - s.X, s.X - cx); return (s.X >= x0) & (s.X <= x1) & (s.Y <= y1) & (s.Y >= ya + np.floor(p(d) if callable(p) else p * d))
     def disc(s, cx, cy, r, ry=None): return ((s.X + .5 - cx) / r) ** 2 + ((s.Y + .5 - cy) / (ry or r)) ** 2 <= 1
     def edge(s, m, dx, dy):
         """the pixels of m with nothing of m on that side of them"""
@@ -136,20 +144,21 @@ class Board:
         s.rows(m, s.X, s.Y - y0, mat, t, **k)
     def side(s, m, x0, way, mat, t, p=0.0, **k):
         """a slope that runs away from you: x0 its ridge, way -1 falls to the left, 1 to the right.  p: how fast the verge drops as it goes out"""
-        d = (s.X - x0) * way; d = d if way > 0 else d - 1; s.rows(m, s.Y - np.floor(p * d), np.maximum(d, 0), mat, t, **k)
+        d = (s.X - x0) * way; d = d if way > 0 else d - 1; s.rows(m, s.Y - np.floor(p(d) if callable(p) else p * d), np.maximum(d, 0), mat, t, **k)
 
     def gable(s, cx, half, ya, p, deep, mat, kind='slate', lit=2, dim=4, verge=2, vm=None, ridge=True, left=None, right=None, **k):
         """a roof whose end faces you.  The ridge is the line between columns cx-1 and cx, half how far the slopes go out, ya where the point of the verge is, p how steep, deep how far back it runs.
-        left / right: that side goes out further or less (a cat-slide)"""
-        L, Q = left or half, right or half; d = np.where(s.X < cx, cx - 1 - s.X, s.X - cx); y = ya + np.floor(p * d); inn = np.where(s.X < cx, d < L, d < Q); m = inn & (s.Y >= y - deep) & (s.Y < y)
+        left / right: that side goes out further or less (a cat-slide).  p can be bend(...), for a roof that changes its pitch"""
+        fall = p if callable(p) else lambda d: p * d
+        L, Q = left or half, right or half; d = np.where(s.X < cx, cx - 1 - s.X, s.X - cx); y = ya + np.floor(fall(d)); inn = np.where(s.X < cx, d < L, d < Q); m = inn & (s.Y >= y - deep) & (s.Y < y)
         s.side(m & (s.X < cx), cx, -1, mat, lit, p, **k); s.side(m & (s.X >= cx), cx, 1, mat, dim, p, seed=7, **k)
         top = inn & (s.Y == y - deep); s.fill(top, mat, 6)
         if ridge:
             for x, t in ((cx - 2, lit - 1), (cx - 1, lit - 2), (cx, lit - 1), (cx + 1, dim)):
-                yy = int(ya + np.floor(p * (cx - 1 - x if x < cx else x - cx)))
+                yy = int(ya + np.floor(fall(cx - 1 - x if x < cx else x - cx)))
                 for q in range(yy - deep + 1, yy): s.dot(mat, max(0, t + (1 if (q - ya) % 5 == 0 else 0)), (x, q))
         vm = vm or mat; v = inn & (s.Y >= y) & (s.Y < y + verge); s.fill(v & (s.X < cx), vm, lit - 1); s.fill(v & (s.X >= cx), vm, dim); s.fill(v & (s.Y == y + verge - 1), vm, 5); s.fill(inn & (s.Y == y + verge), vm, 7)
-        for x, w in ((cx - L, L), (cx + Q - 1, Q)): yy = int(ya + np.floor(p * (w - 1))); s.vl(x, yy - deep, yy + verge, mat, 6)
+        for x, w in ((cx - L, L), (cx + Q - 1, Q)): yy = int(ya + np.floor(fall(w - 1))); s.vl(x, yy - deep, yy + verge, mat, 6)
         under = inn & (s.Y > y + verge) & (s.Y <= y + verge + 3); s.shade(under, 2); s.shade(inn & (s.Y == y + verge + 4), 1); return m
     def hip(s, x0, x1, E, deep, rise, run, mat, kind='slate', lit=2, face=3, dim=4, flat=None, lrun=None, rrun=None, frun=None, left=True, right=True, caps=True, **k):
         """a roof that falls to the front and to both sides.  Its eaves are a rectangle on the ground plan, x0..x1 wide and `deep` from front to back, E the screen row of the front eave; the top
@@ -181,6 +190,10 @@ class Board:
         """a pointed round roof: r at the foot, its courses bend round it, lit on the left, dark on the right"""
         h = base - tip; u = (s.Y + .5 - tip) / h; w = r * u + flare * np.clip(u - .7, 0, 1) / .3; z = np.where(w > 0, (s.X + .5 - cx) / np.maximum(w, .01), 9); y = s.Y - bend * np.sqrt(np.clip(1 - z * z, 0, 1)) * u; m = (abs(z) <= 1) & (y < base - bend) & (s.Y >= tip); m |= (abs(z) <= 1) & (s.Y < base - bend) & (s.Y >= tip)
         a = np.floor(np.arcsin(np.clip(z, -1, 1)) * r * 1.0).astype(int) + 200; t = np.where(z < -.72, lit + 1, np.where(z < -.2, lit, np.where(z < .3, lit + 2, np.where(z < .72, lit + 3, lit + 4)))); s.rows(m, a, np.floor(np.maximum(y - tip, 0)), mat, t, kind=kind, ch=ch, tw=tw, top=0, low=1); return m
+    def dome(s, cx, r, base, h, mat, ribs=5, bend=2):
+        """a round roof in sheet metal, its ribs running to the top"""
+        u = np.clip((base - s.Y - .5) / h, 0, 1); w = r * np.sqrt(np.clip(1 - u * u, 0, 1)); z = np.where(w > 0, (s.X + .5 - cx) / np.maximum(w, .01), 9); m = (abs(z) <= 1) & (s.Y >= base - h) & (s.Y < base + np.floor(bend * np.sqrt(np.clip(1 - np.clip(z, -1, 1) ** 2, 0, 1))))
+        t = np.where(z < -.75, 2, np.where(z < -.25, 1, np.where(z < .2, 2, np.where(z < .6, 3, 4)))); s.fill(m, mat, t); k = np.floor((np.arcsin(np.clip(z, -1, 1)) / np.pi + .5) * ribs * 2).astype(int); e = np.zeros_like(m); e[:, 1:] = k[:, 1:] != k[:, :-1]; s.shade(m & e, 1); g = m & (z > -.5) & (z < -.3) & (u > .25) & (u < .8); s.shade(g, -1); return m
     def drum(s, cx, r, y0, y1, mat, kind='plaster', t=2, bend=2, seed=3):
         """a round wall"""
         z = (s.X + .5 - cx) / r; m = (abs(z) <= 1) & (s.Y >= y0) & (s.Y <= y1 + np.floor(bend * np.sqrt(np.clip(1 - z * z, 0, 1)))); s.wall(m, mat, kind, t, seed, right=0, left=0)
@@ -322,6 +335,35 @@ class Board:
         for i, j, t in ((1, 4, 3), (2, 4, 4), (3, 4, 3), (4, 4, 4), (5, 4, 5), (0, 3, 2), (1, 3, 2), (2, 3, 3), (3, 3, 2), (4, 3, 4), (5, 3, 3), (6, 3, 5), (1, 2, 2), (2, 2, 3), (4, 2, 3), (5, 2, 4), (3, 1, 2)): s.dot('leaf', t, (x + i, y + j))
         for i, j, t in ((1, 2, 1), (4, 1, 1), (3, 3, 2), (5, 3, 2), (2, 0, 1)): s.dot(flower, t, (x + i, y + j))
     def lampion(s, x, y): s.b(x, y, x + 3, y + 5, 'iron', 5); s.b(x + 1, y + 1, x + 2, y + 4, 'lamp', 1); s.hl(x, x + 3, y, 'iron', 3); s.dot('iron', 4, (x + 1, y - 1), (x + 2, y - 1)); s.dot('lamp', 0, (x + 1, y + 2))
+
+    def swap(s, **k):
+        """the same house in other paint: swap(brick='sage')"""
+        m = s.m.copy()
+        for a, b in k.items(): s.m[m == MI[a]] = MI[b]
+    def lean(s, by):
+        """the whole house leans: its top is `by` dots over from its foot"""
+        for y in range(s.H):
+            k = int(round(by * (s.H - 1 - y) / s.H))
+            for q in (s.m, s.t, s.on):
+                r = np.roll(q[y], k); q[y] = r
+                if k > 0: s.on[y, :k] = False
+                elif k < 0: s.on[y, k:] = False
+    def awning(s, x0, x1, y, h=6, a='red', b='cloth', step=4):
+        """striped canvas over a shop window: it comes out towards you, so the front of it is the light part"""
+        for i, x in enumerate(range(x0, x1 + 1)):
+            c = a if (i // step) % 2 == 0 else b; s.vl(x, y, y + h - 1, c, 2); s.vl(x, y, y + 1, c, 3); s.vl(x, y + h - 2, y + h - 1, c, 1)
+            if i % step not in (0, step - 1): s.dot(c, 3, (x, y + h))
+            else: s.dot(c, 5, (x, y + h - 1))
+        s.hl(x0, x1, y, 'iron', 4); s.shade(s.box(x1 - 2, y + 1, x1, y + h), 1); s.sb(x0 + 1, y + h + 1, x1, y + h + 3, 2)
+    def steps(s, x0, x1, y0, y1, mat='stone', each=3):
+        """a flight that comes straight out towards you"""
+        for i, y in enumerate(range(y0, y1 + 1, each)): s.b(x0, y, x1, y, mat, 0); s.b(x0, y + 1, x1, min(y1, y + each - 2), mat, 2) if each > 2 else None; s.hl(x0, x1, min(y1, y + each - 1), mat, 4)
+        s.vl(x1, y0, y1, mat, 5); s.vl(x0, y0, y1, mat, 1)
+    def bird(s, x, y, body='wood', way=1):
+        """a small one sitting: 5 by 5"""
+        r = ['.aa..', '.aab.', 'caaa.', '.dda.', '..e..']; s.art(x, y, r, {'a': (body, 2), 'b': ('dark', 6), 'c': (body, 5), 'd': ('cream', 1), 'e': (body, 6)}, way < 0)
+    def bench(s, x0, x1, y): s.b(x0, y, x1, y + 1, 'wood', 2); s.hl(x0, x1, y, 'wood', 1); s.hl(x0, x1, y + 2, 'wood', 6); s.b(x0 + 1, y + 2, x0 + 2, y + 5, 'wood', 5); s.b(x1 - 2, y + 2, x1 - 1, y + 5, 'wood', 5)
+    def board(s, x, y, w, h, mat='wood', t=2): s.b(x, y, x + w - 1, y + h - 1, mat, t); s.hl(x, x + w - 1, y, mat, max(0, t - 2)); s.vl(x + w - 1, y, y + h - 1, mat, t + 3); s.hl(x, x + w - 1, y + h - 1, mat, 6); s.vl(x, y, y + h - 1, mat, t + 2); s.sb(x + 1, y + h, x + w, y + h, 1)
 
     # ---- done (the shadow on the ground isn't painted here: tools/art/hand_houses.py lays the same one round every building)
     def picture(s, scale=1):

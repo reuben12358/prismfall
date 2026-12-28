@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The houses of the cities, painted again as buildings (Claude 2026-12-28).  Every th_*, sp_* and wh_* used to be a flat wall with a flat roof of the same width on top of it, put together by a
-script out of textures.  Now each one is painted by hand in tools/art/houses/ (brush.py has the brushes; row.py, street.py, shops.py and works.py the houses), under its old name, on its old tiles,
+script out of textures.  Now each one is painted by hand in tools/art/houses/ (brush.py has the brushes; row.py, street.py, lane.py, hill.py, shops.py and works.py the houses), under its old name, on its old tiles,
 with its door where it was.
 
     python3 -I tools/art/hand_houses.py            paint them, lay their shadows, put them on every map that has them
@@ -28,7 +28,7 @@ OTHERS = {**dict.fromkeys("""blue_cot blue_flat blue_mart blue_shed ch_chalet_a 
 
 def painted():
     out = {}
-    for m in ('row', 'street', 'shops', 'works'):
+    for m in ('row', 'street', 'lane', 'hill', 'shops', 'works'):
         if os.path.exists(os.path.join(ROOT, 'tools', 'art', 'houses', m + '.py')): out.update(__import__(m).ALL)
     return out
 

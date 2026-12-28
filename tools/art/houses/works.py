@@ -137,4 +137,109 @@ def wh_c():
     s.outline(); return s
 
 
-ALL = dict(wh_a=wh_a, wh_b=wh_b, wh_c=wh_c)
+def wh_d():
+    """The wool hall.  Fleeces come in under the arches and go up through the floor; the buyers walk about upstairs and pretend not to want them.  Somebody's best ewe has got in at the side, where it's
+    cool, and she isn't for sale."""
+    s = Board(7, 9, 313)
+    s.wall(s.box(6, 60, 105, 98), 'amber', 'plaster', 2, right=6)
+    s.hip(1, 110, 60, 34, 25, 15, 'orange', 'shake', ch=5, tw=7, top=2, low=1); s.eave(1, 110, 60, 'orange', 3, 4, tails=7, wx0=6, wx1=105)
+    # the lantern on the ridge, open to let the warm air out
+    s.sb(66, 14, 72, 24, 2); s.b(47, 8, 65, 24, 'cream', 2); s.vl(47, 8, 24, 'cream', 0); s.b(62, 8, 65, 24, 'cream', 4); s.b(50, 12, 55, 22, 'dark', 6); s.b(58, 12, 62, 22, 'dark', 6); s.hl(45, 67, 24, 'cream', 1); s.hl(45, 67, 25, 'cream', 5); [s.hl(50, 62, y, 'cream', 3) for y in (15, 18, 21)]; s.vl(56, 12, 22, 'cream', 1); s.vl(57, 12, 22, 'cream', 4)
+    s.hip(45, 67, 9, 7, 3, 7, 'teal', 'seam', ch=3, tw=4); s.hl(45, 67, 9, 'teal', 1); s.hl(45, 67, 10, 'teal', 6); s.b(55, 0, 57, 2, 'brass', 1); s.vl(57, 0, 2, 'brass', 4)
+    s.stack(14, 10, 10, 21, 'brick', 'stone', pots=1)
+    # two little gables and the one with the hoist
+    s.dormer(26, 34, 14, 12, 'orange', 'shake', wall='amber', frame='oak', lit=False, back=8); s.dormer(88, 34, 14, 12, 'orange', 'shake', wall='amber', frame='oak', lit=True, back=8)
+    s.shade(s.poly((72, 48), (79, 55), (79, 60), (72, 60)), 2); s.wall(s.below(56, 30, .95, 40, 71, 78), 'amber', 'plaster', 1, right=4, seed=4); s.gable(56, 20, 30, .95, 14, 'orange', 'shake', 1, 4, 3, vm='oak', ch=5, tw=6, top=0, low=0)
+    s.b(54, 28, 57, 36, 'oak', 2); s.vl(57, 28, 36, 'oak', 5); s.door(48, 45, 16, 24, 'oak', arch=0, knob=0, frame='wood', step=None, t=3); s.vl(56, 46, 68, 'oak', 7); s.hl(49, 62, 51, 'iron', 3); s.hl(49, 62, 63, 'iron', 3); s.b(46, 69, 65, 70, 'wood', 1); s.hl(46, 65, 71, 'wood', 5); [s.dot('gold', 3 if y % 3 else 5, (55, y)) for y in range(37, 46)]
+    # the upstairs: a row of lights, all braces
+    for x in (6, 22, 38, 72, 88, 103): s.post(x, 64, 96, 'oak', 3, 3)
+    s.beam(6, 40, 82, 'oak', 2, 3); s.beam(72, 105, 82, 'oak', 2, 3); s.beam(40, 72, 82, 'oak', 2, 3)
+    for x, l in ((10, True), (26, True), (76, False), (92, True)): s.win(x, 67, 11, 14, 2, 3, 'oak', lit=l, sill=None)
+    for a, b in ((9, 21), (25, 37), (75, 87), (91, 102)): s.brace(a, 95, a + 5, 85, 'oak', 3); s.brace(b, 95, b - 5, 85, 'oak', 4)
+    for x in (47, 56, 65): s.b(x, 85, x + 1, 95, 'oak', 3)
+    # stone below, open to the weather
+    s.wall(s.box(8, 98, 103, 143), 'moor', 'stone', 2, right=6); s.jetty(3, 108, 95, 'oak', 9, 4, 4)
+    for x0 in (13, 78):
+        m = s.box(x0, 116, x0 + 20, 139) | s.disc(x0 + 10.5, 117, 10.5, 9.5) & (s.Y < 117); q = np.zeros_like(m)
+        for dx, dy in ((-2, 0), (2, 0), (0, -2), (-1, -1), (1, -1)): z = np.zeros_like(m); H, W = m.shape; z[max(0, dy):H + min(0, dy), max(0, dx):W + min(0, dx)] = m[max(0, -dy):H - max(0, dy), max(0, -dx):W - max(0, dx)]; q |= z
+        s.fill(q | m, 'stone', 2); s.fill(s.edge(q | m, -1, 0) | s.edge(q | m, 0, -1) & (s.X < x0 + 10), 'stone', 1); s.fill(m, 'dark', 6); s.shade(m & (s.Y > 132), -1)
+    def bale(x, y): s.b(x, y, x + 8, y + 7, 'cream', 2); s.hl(x + 1, x + 7, y, 'cream', 0); s.vl(x + 8, y + 1, y + 7, 'cream', 4); s.hl(x, x + 8, y + 7, 'cream', 5); s.vl(x + 3, y, y + 6, 'wood', 3); s.dot('cream', 1, (x + 1, y + 3), (x + 6, y + 2)); s.dot('cream', 4, (x + 5, y + 5))
+    bale(79, 132); bale(89, 132); bale(84, 124); bale(14, 132) if 0 else None
+    s.art(15, 123, ['..yy....yyyy....', '.nnyy.yyyyyyyy..', 'nnnnyyyywyyyywy.', 'nennyywyyyywyyyy', 'nnnnyyyyyywyyyyyo', '.nnyyywyyyyyyyyoo', '..yyyyyyyywyyyy..', '..yyywyyyyyyyyy..', '...yyyyyywyyyy...', '...nn.nn..nn.nn..', '...nn.nn..nn.nn..', '...dd.dd..dd.dd..'], {'y': ('cream', 1), 'w': ('gold', 0), 'n': ('navyp', 2), 'e': ('dark', 6), 'd': ('navyp', 5), 'o': ('gold', 1)})
+    s.foot(8, 103, 137, 143, 'moor', 2); gates(s, 42, 112, 28, 32, 'oak', arch=11, frame='stone', t=3); s.lampion(36, 114); s.lampion(73, 114); s.hl(40, 71, 143, 'stone', 5)
+    s.outline(); return s
+
+
+def wh_e():
+    """The engine works.  The glass in the roof faces the harbour because that's where the morning is.  They mend anything that turns.  The chimney was meant to be taller, and the man who wanted it
+    taller was meant to be paying."""
+    s = Board(8, 8, 317)
+    s.wall(s.box(5, 58, 120, 127), 'brick', 'brick', 2, right=8)
+    # three ridges, one behind another: glass in front, slates falling away behind
+    s.b(4, 10, 104, 60, 'dark', 6)
+    for i, y in enumerate((10, 26, 42)):
+        s.rows(s.box(5, y, 103, y + 7), s.X, s.Y - y, 'blue', 2, kind='slate', ch=4, tw=7, seed=i, top=0, low=0); s.hl(5, 103, y + 7, 'grey', 1)
+        s.b(5, y + 8, 103, y + 15, 'glass', 3)
+        for x in range(5, 104):
+            k = (x + i * 5) % 33; s.dot('glass', 1 if k < 2 else 2, *[(x - q // 2, y + 8 + q) for q in range(8) if 5 <= x - q // 2]) if k < 5 else None
+        for x in range(5, 104, 7): s.vl(x, y + 8, y + 15, 'iron', 3)
+        s.hl(5, 103, y + 12, 'iron', 3); s.hl(5, 103, y + 8, 'glass', 5); s.hl(5, 103, y + 15, 'grey', 4)
+    s.b(40, 35, 46, 37, 'dark', 6); s.b(61, 51, 67, 53, 'wood', 2)                                       # a pane out, and a pane that's a board
+    for x, t in ((1, 1), (103, 3)):                                                                      # the walls at each end go up and down with it
+        for y in (10, 26, 42): m = s.poly((x, y + 16), (x, y + 1), (x + 5, y), (x + 5, y + 16)); s.wall(m, 'brick', 'brick', 1 + t, right=0, left=0); s.hl(x, x + 4, y, 'stone', t - 1); s.hl(x, x + 4, y + 1, 'stone', t + 1)
+    s.b(1, 58, 107, 61, 'stone', 2); s.hl(1, 107, 58, 'stone', 0); s.hl(1, 107, 61, 'stone', 5); s.sb(5, 62, 107, 65, 2); s.sb(5, 66, 107, 66, 1)
+    # piers, arches of glass between them
+    for x in (5, 30, 76, 98): s.b(x, 62, x + 5, 122, 'brick', 2 if x < 60 else 3); s.vl(x, 62, 122, 'brick', 1); s.vl(x + 5, 62, 122, 'brick', 5); s.b(x - 1, 74, x + 6, 75, 'stone', 1); s.hl(x - 1, x + 6, 76, 'stone', 5)
+    def arch(x, w, y, h, lit):
+        r_ = w / 2; m = s.box(x, y + int(r_), x + w - 1, y + h) | s.disc(x + r_, y + r_, r_) & (s.Y < y + r_); q = np.zeros_like(m); q[:-2] |= m[2:]; q[:, :-1] |= m[:, 1:]; q[:, 1:] |= m[:, :-1]; q |= m; s.fill(q, 'stone', 2); s.fill(m, 'lamp' if lit else 'glass', 2 if lit else 4); s.shade(m & (s.Y < y + 4), 1); s.shade(m & ((s.X + s.Y) % 11 < 3) & ~lit, -1) if not lit else None
+        for k in range(x + 4, x + w - 1, 5): s.fill(m & (s.X == k), 'iron', 4)
+        for k in range(y + 6, y + h, 6): s.fill(m & (s.Y == k), 'iron', 4)
+        s.hl(x - 2, x + w + 1, y + h + 1, 'stone', 1); s.hl(x - 2, x + w + 1, y + h + 2, 'stone', 5)
+    arch(12, 17, 80, 30, True); arch(83, 14, 80, 30, True)
+    # the wheel over the gate
+    m = s.disc(56.5, 74, 7.5); t_ = np.floor((np.arctan2(s.Y + .5 - 74, s.X + .5 - 56.5) + np.pi) / (np.pi / 8)) % 2 == 0; s.fill(m & ((s.disc(56.5, 74, 6)) | t_), 'brass', 2); s.shade(s.disc(56.5, 74, 7.5) & (s.X + s.Y > 134), 1); s.fill(s.disc(56.5, 74, 3.2), 'brick', 3); s.fill(s.disc(56.5, 74, 1.6), 'brass', 1); s.sb(52, 82, 64, 82, 1)
+    s.foot(5, 104, 121, 127, 'grey', 2); gates(s, 38, 88, 36, 40, 'fir', arch=13, frame='grey', open_=8)
+    s.b(53, 112, 59, 119, 'lamp', 3); s.dot('lamp', 0, (55, 114), (57, 116)); s.dot('gold', 1, (54, 108), (58, 110), (56, 105))                                 # sparks
+    for x in (50, 61): s.vl(x, 122, 127, 'iron', 1); s.vl(x + 1, 122, 127, 'iron', 5)
+    # the chimney, and the shed at its foot
+    s.wall(s.box(104, 84, 122, 121), 'rust', 'brick', 3, right=5, seed=3); s.sb(104, 84, 107, 121, 1)
+    s.drum(114, 8.5, 14, 92, 'brick', 'brick', 2, bend=2)
+    for y, r_ in ((14, 10), (18, 9.5), (40, 9), (66, 9)): s.drum(114, r_, y, y + 2, 'stone', 'plaster', 1, bend=2)
+    s.fill(s.disc(114, 14, 10, 3.6), 'stone', 1); s.fill(s.disc(114, 14, 7.4, 2.3), 'dark', 6); s.shade(s.disc(114, 14, 10, 3.6) & (s.X > 119), 1); s.fill(s.box(106, 20, 122, 26) & (s.m == MI['brick']) & (hsh(s.X, s.Y, 3) < .4), 'soot', 4)
+    for y in range(24, 90, 4): s.hl(109, 111, y, 'iron', 3)
+    s.front(s.poly((102, 92), (105, 82), (123, 82), (126, 92)), 82, 'blue', 3, kind='slate', ch=3, tw=6, top=0, low=0); s.hl(102, 125, 92, 'blue', 1); s.hl(102, 125, 93, 'oak', 7); s.sb(104, 94, 122, 96, 2); s.wall(s.box(109, 98, 119, 121), 'oak', 'plank', 3, right=1); s.b(108, 96, 120, 97, 'stone', 2)
+    m = s.poly((104, 124), (108, 114), (112, 116), (116, 112), (122, 120), (125, 127), (102, 127)); s.fill(m, 'soot', 5); s.shade(m & (hsh(s.X // 2, s.Y // 2, 7) < .3), -2); s.shade(m & (hsh(s.X // 2, s.Y // 2, 8) < .2), 1)
+    s.outline(); return s
+
+
+def wh_f():
+    """The hop kiln.  The white cowl swings with its back to the wind and draws the heat up through the hops.  You can smell the place in September before you can see it, and nobody who lives by it
+    can sleep, or can stay awake."""
+    s = Board(5, 9, 331)
+    # the barn
+    s.wall(s.below(31, 36, 1.05, 5, 57, 104), 'amber', 'plaster', 2, right=0)
+    s.gable(31, 30, 36, 1.05, 28, 'orange', 'shake', 2, 4, 3, vm='oak', left=30, right=29, ch=5, tw=7, top=1, low=1)
+    m = s.poly((12, 40), (20, 32), (20, 44), (12, 52)); s.rows(m, s.Y + (s.X - 12), 31 - s.X, 'terra', 2, kind='shake', ch=5, tw=7, seed=8, top=0, low=0)
+    s.b(29, 28, 32, 42, 'oak', 2); s.vl(32, 28, 42, 'oak', 5)
+    for y in range(43, 66): s.dot('gold', 3 if y % 3 else 5, (31, y))
+    s.beam(14, 48, 57, 'oak', 2, 3); s.door(24, 60, 14, 17, 'oak', arch=0, knob=0, frame=None, step=None, t=3); s.vl(31, 61, 76, 'oak', 7); s.b(22, 77, 40, 78, 'wood', 1); s.hl(22, 40, 79, 'wood', 5); s.b(22, 58, 40, 59, 'oak', 2)
+    s.b(27, 66, 36, 76, 'cream', 3); s.b(28, 65, 35, 75, 'cream', 1); s.b(33, 66, 36, 76, 'cream', 4); s.hl(29, 34, 64, 'wood', 3); s.b(30, 70, 32, 72, 'leaf', 2)                     # a pocket of hops, going up
+    for x in (5, 44, 55): s.post(x, 68, 104, 'oak', 3, 3)
+    s.brace(9, 82, 20, 62, 'oak', 3); s.beam(5, 57, 84, 'oak', 2, 3); s.win(11, 88, 10, 11, 2, 2, 'oak', lit=True); s.win(29, 88, 10, 11, 2, 2, 'oak', lit=False); s.shutters(29, 88, 10, 11, 'oak', sw=3, left='hung'); s.vl(24, 86, 104, 'oak', 3); s.vl(25, 86, 104, 'oak', 5)
+    s.wall(s.box(8, 104, 57, 143), 'moor', 'rubble', 2, right=0); s.jetty(3, 57, 102, 'oak', 8, 4, 4); s.sb(50, 60, 57, 143, 1)
+    s.foot(8, 57, 138, 143, 'moor', 2); gates(s, 30, 114, 21, 30, 'oak', arch=8, frame='stone', t=3); s.lampion(24, 114)
+    # bines on a string, up the corner
+    s.vl(11, 106, 140, 'gold', 4); s.ivy(s.poly((9, 104), (14, 104), (16, 122), (14, 140), (8, 140), (8, 120)), 6, .7); s.dot('leaf', 0, (10, 110), (13, 116), (11, 122), (14, 128), (10, 134), (12, 107), (9, 118))
+    for x, y in ((14, 130), (20, 132)): m = s.disc(x + 3, y + 6, 4, 6); s.fill(m, 'cream', 2); s.shade(m & (s.X > x + 3), 1); s.fill(s.edge(m, 0, 1) | s.edge(m, 1, 0), 'cream', 5); s.hl(x + 1, x + 5, y, 'wood', 3); s.dot('leaf', 2, (x + 2, y - 1), (x + 4, y - 1))
+    # the kiln
+    s.drum(64, 13, 78, 139, 'brick', 'brick', 2, bend=3); s.drum(64, 13.5, 136, 139, 'stone', 'plaster', 3, bend=3)
+    s.cone(64, 16, 22, 82, 'orange', bend=4, ch=4, tw=5, kind='slate')
+    for x in range(48, 80):
+        z = (x + .5 - 64) / 16.0; y = 78 + int(round(4 * np.sqrt(max(0, 1 - z * z)))); s.dot('orange', 1 if z < .2 else 4, (x, y - 1)); s.dot('oak', 7, (x, y)); s.sb(x, y + 1, x, y + 4, 2) if abs(z) < .8 else None; s.sb(x, y + 5, x, y + 5, 1) if abs(z) < .8 else None
+    # the cowl, tipped back out of the wind, and the fly that turns it
+    s.fill(s.poly((59, 32), (69, 32), (75, 10), (68, 8)), 'white', 1); s.shade(s.poly((65, 32), (69, 32), (75, 10), (72, 9)), 2); s.fill(s.poly((59, 32), (62, 32), (66, 12), (64, 20)), 'dark', 6); s.ln(59, 32, 68, 8, 'white', 0); s.ln(69, 32, 75, 10, 'white', 5); s.hl(58, 70, 33, 'white', 0); s.hl(58, 70, 34, 'white', 5); s.b(56, 9, 68, 10, 'oak', 3); s.hl(56, 68, 9, 'oak', 1); s.fill(s.poly((52, 5), (57, 8), (57, 12), (52, 15)), 'red', 2)
+    s.win(60, 96, 9, 10, 2, 2, 'grey', lit=True, sill='stone'); s.b(59, 94, 69, 95, 'rust', 3); s.b(59, 122, 69, 136, 'dark', 6); s.b(60, 128, 68, 136, 'lamp', 4); s.b(61, 131, 67, 136, 'lamp', 2); s.dot('lamp', 0, (63, 132), (65, 133)); s.hl(58, 70, 121, 'stone', 1); s.hl(58, 70, 122, 'stone', 5)
+    s.outline(); return s
+
+
+ALL = dict(wh_a=wh_a, wh_b=wh_b, wh_c=wh_c, wh_d=wh_d, wh_e=wh_e, wh_f=wh_f)
