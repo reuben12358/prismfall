@@ -1,115 +1,55 @@
-"""Prism Falls (681).  The idea: the river falls twice, and you cross it between.  Three falls above the road and three below, with the whole blossom wood standing back from the
-spray, and the rainbow is planted: every bank between the falls grows its own colour, red to violet, west to east.  0 the lower lake, 4 the road, 8 the upper lake."""
+"""Prism Falls (681).  The idea: the river falls twice, and you cross it between.  It comes over the first edge in three, and the road goes from bank to bank between the two rows of falls;
+and the rainbow's planted: every bank grows its own colour, red to violet, west to east.  0 the lower lake, 4 the road, 8 the upper lake."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
-COVER = '''
-0-79| 0 #*132
-// ----- the rainbow stair to the Briarway
-0-1| 30 .*13
-1-7| 32 .*11
-8-20| 27 .*14
-17-19| 25 .*4
-// ----- the high meadow in the east
-14-27| 93 .*19
-16| 89 ....
-// ----- the west bank and the road
-28-34| 25 .*17
-31-37| 13 .*12
-35-45| 0 .*40
-46-49| 23 .*4
-46-49| 33 .*8
-// ----- between the falls
-28-49| 50 .*8
-28-46| 65 .*10
-30-49| 84 .*7
-// ----- the east bank and the road
-32-37| 90 .*14
-36-45| 82 .*50
-46-48| 91 .*8
-46-49| 114 .*8
-// ----- the lower shore, west
-54-65| 13 .*14
-62-70| 16 .*12
-70-77| 22 .*46
-67-70| 33 .*8
-60-67| 25 .*5
-// ----- the lower shore, east
-54-60| 116 .*7
-60-65| 84 .*40
-61-66| 82 .*10
-// ----- the grotto's rock
-58-63| 57 .*9
-// ----- the upper lake
-0-7| 56 #*14
-7-9| 54 ~*14
-10-12| 51 ~*24
-13-15| 46 ~*32
-16-20| 42 ~*41
-21-23| 43 ~*7
-// ----- three falls, and three rivers
-21-50| 44 ~*6
-21-50| 58 ~*7
-21-50| 75 ~*7
-30-34| 74 ~*9
-// ----- the lower lake
-51-54| 44 ~*6 58 ~*7 75 ~*7
-55-57| 38 ~*48
-58-63| 30 ~*27 66 ~*17
-64-67| 30 ~*54
-68-69| 34 ~*48
-70-71| 40 ~*40
-// ----- the road
-39-41| 0 _*132
-0-39| 36 ___
-41-60| 20 ____
-59-61| 13 _*10
-24-39| 98 ____
-41-62| 110 ____
-17-24| 98 ___
-17-18| 98 _*8
-// ----- the rainbow, planted: red, gold, green, blue, violet
-32-37| 51 r*6
-42-45| 51 r*6
-32-37| 66 g*8
-43-45| 66 g*8
-31-37| 84 l*5
-43-46| 84 l*5
-32-37| 5 "*6
-30-34| 28 v*6
-43-45| 4 v*7
-20-23| 102 v*7
-33-36| 92 p*5
-43-45| 100 p*7
-63-65| 114 p*8
-72-73| 46 "*8
-13-15| 28 p*5
-54-57| 15 p*4
-// ----- odds and ends
-38| 24 ffff
-42| 26 ffffff
-38| 104 fff
-42| 118 fffff
-30| 24 .
-38| 5 .
-52| 14 hhh
-61| 100 ffff
-12| 39 w
-30| 57 w
-45| 72 w
-58| 29 w
-66| 28 w
-62| 83 w
-'''
-KEY = dict(f=[4939, 4941, 5639], w='nt_reed1', r='tg_red', g='tg_gold', l='tg_lime', v='tg_violet', p='tg_pink')
+d = Canvas(132, 80, '#')
+# ---- the high ground: the stair down from the Briarway, and the meadow over in the east
+d.area('.', (28, -2), (43, -2), (42, 6), (45, 11), (43, 16), (44, 24), (27, 25), (24, 19), (27, 12), (29, 5)); d.area('.', (86, 18), (93, 13), (104, 12), (113, 16), (113, 26), (104, 29), (90, 26), (84, 24))
+# ---- the road's level
+d.area('.', (0, 33), (12, 31), (24, 28), (44, 28), (46, 50), (32, 52), (18, 51), (8, 46), (0, 46)); d.area('.', (44, 27), (84, 27), (84, 51), (44, 51)); d.area('.', (84, 27), (92, 31), (104, 32), (116, 30), (124, 33), (132, 34), (132, 46), (122, 48), (108, 51), (84, 51))
+# ---- the lower lake's two shores
+d.area('.', (16, 53), (26, 53), (28, 58), (30, 64), (34, 69), (44, 70), (62, 71), (70, 74), (68, 78), (50, 79), (28, 78), (22, 74), (18, 69), (12, 65), (11, 59)); d.area('.', (106, 52), (118, 52), (124, 58), (124, 66), (114, 68), (100, 67), (88, 69), (80, 66), (82, 61), (94, 59), (104, 58))
+# ---- the upper lake
+d.area('~', (54, 6), (66, 3), (76, 5), (86, 10), (90, 15), (86, 22), (82, 27), (42, 27), (43, 18), (47, 11))
+# ---- three rivers, and none of them straight
+d.run('~', 6, (48, 24), (48, 30), (45, 36), (44, 42), (46, 47), (46, 56)); d.run('~', 7, (62, 24), (62, 31), (64, 37), (62, 44), (61, 49), (61, 56)); d.run('~', 7, (78, 24), (78, 30), (75, 35), (75, 42), (78, 47), (78, 56))
+for a in (((52, 22), (57, 22), (57, 29), (52, 29)), ((67, 22), (73, 22), (73, 29), (67, 29))): d.area('.', *a)                                             # the two rocks that split it
+# ---- the lower lake
+d.area('~', (30, 60), (38, 55), (52, 54), (70, 54), (86, 55), (94, 58), (88, 62), (82, 66), (84, 70), (78, 74), (66, 72), (58, 69), (46, 69), (36, 68), (31, 64)); d.run('~', 7, (78, 72), (86, 76), (94, 84))
+d.area('.', (57, 58), (64, 57), (67, 60), (66, 64), (58, 64), (56, 61))                                       # the grotto's rock
+# ---- the wood comes down to the road where it's let
+d.area('#', (25, 42), (31, 42), (33, 46), (27, 47)); d.area('#', (27, 31), (32, 31), (31, 34), (27, 34)); d.area('#', (98, 57), (106, 53), (109, 56), (104, 60), (99, 61)); d.area('#', (27, 66), (34, 70), (31, 73), (26, 70)); d.area('#', (103, 43), (108, 43), (108, 47), (103, 47)); d.area('#', (17, 44), (19, 44), (19, 49), (15, 48)); d.area('"', (0, 43), (6, 43), (8, 46), (0, 45), on='.'); d.area('v', (118, 43), (131, 42), (131, 46), (118, 47), on='.'); d.area('g', (112, 34), (131, 37), (131, 39), (112, 39), on='.') if 0 else None; d.area('#', (39, 13), (43, 13), (43, 18), (39, 17))
+# ---- the road
+d.run('_', 3, (-3, 40), (10, 40), (22, 42), (34, 40), (46, 40), (62, 40), (76, 40), (92, 39), (106, 41), (118, 40), (136, 40), off='~')
+d.run('_', 4, (36, -3), (36, 6), (34, 13), (37, 20), (37, 30), (36, 40), off='~'); d.run('_', 2, (21, 42), (21, 56), (18, 63), (24, 71), (32, 76), (44, 76), off='~'); d.run('_', 2, (111, 41), (111, 57), (106, 62), (92, 64), (84, 65), off='~'); d.run('_', 2, (100, 40), (100, 22), (94, 18), off='~')
+# ---- the rainbow, bank by bank
+d.area('"', (0, 32), (11, 31), (20, 30), (22, 36), (12, 38), (0, 38), on='.'); d.area('"', (5, 43), (18, 44), (18, 51), (9, 47), on='.'); d.area('"', (24, 45), (34, 42), (40, 44), (42, 50), (30, 52), on='.')
+d.area('r', (40, 29), (44, 29), (43, 36), (41, 38), (40, 37), on='.'); d.area('v', (113, 47), (118, 44), (131, 43), (131, 46), (120, 49), on='.'); d.area('r', (48, 31), (59, 30), (60, 37), (50, 38), on='.'); d.area('r', (48, 43), (58, 43), (57, 50), (50, 50), on='.')
+d.area('g', (66, 30), (75, 30), (72, 37), (67, 38), on='.'); d.area('g', (65, 44), (73, 43), (75, 50), (65, 50), on='.')
+d.area('l', (82, 29), (89, 31), (96, 33), (94, 37), (80, 37), on='.'); d.area('l', (81, 43), (92, 47), (96, 43), (108, 44), (108, 50), (84, 50), on='.')
+d.area('v', (102, 32), (116, 30), (126, 33), (126, 37), (110, 38), (102, 38), on='.'); d.area('v', (114, 43), (130, 43), (130, 46), (120, 48), (114, 49), on='.')
+d.area('v', (102, 13), (112, 16), (112, 25), (104, 28), (102, 22), on='.'); d.area('p', (87, 19), (93, 14), (99, 13), (98, 17), (92, 21), (98, 25), (92, 27), on='.')
+d.area('p', (27, 13), (32, 11), (33, 18), (34, 24), (27, 25), (25, 19), on='.'); d.area('p', (11, 58), (17, 54), (19, 58), (15, 65), (11, 63), on='.'); d.area('p', (24, 55), (28, 59), (30, 66), (25, 67), (22, 61), on='.')
+d.area('"', (46, 71), (60, 71), (70, 75), (66, 78), (48, 78), on='.'); d.area('v', (113, 54), (120, 54), (124, 59), (123, 66), (115, 67), (108, 66), (112, 60), on='.'); d.area('p', (88, 66), (102, 65), (100, 67), (88, 69), on='.')
+COVER = d.text()
+KEY = dict(r='tg_red', g='tg_gold', l='tg_lime', v='tg_violet', p='tg_pink')
 h = Sketch(132, 80, 53, rock('chalk'), "0-79| 0", COVER, KEY, wood=['nt_blossom', 'nt_blossom', 'nt_tree_pink'], water=('auto', 'Still water', 'rejuvenation'), roads=[('street', 'pale')], steps='chalk')
-def scarp(top, n, *runs):
-    for i in range(n): h.level(top - i, *[(max(0, a - i), min(131, b + i), y + i) for a, b, y in runs])
-scarp(4, 4, (0, 14, 51), (15, 100, 50), (101, 131, 49)); scarp(8, 4, (0, 24, 23), (25, 90, 23), (91, 114, 27), (115, 131, 25)); h.settle()
-h.level(9, (0, 24, 12), (112, 131, 14)); h.level(10, (0, 23, 11), (113, 131, 13)); h.settle()
-h.flight(35, 23, 5, 4, 'chalk'); h.flight(98, 27, 4, 4, 'chalk'); h.flight(20, 50, 4, 4, 'chalk'); h.flight(110, 49, 4, 4, 'chalk')
-h.planks(42, 39, 51, 41, 'pier'); h.planks(56, 39, 66, 41, 'pier'); h.planks(73, 39, 83, 41, 'pier'); h.planks(80, 62, 87, 64, 'pier')
-h.put('pf_lacearch', 34, 6); h.put('pf_fountain', 26, 30) if 0 else None; h.house('gl_cot', 18, 34); h.house('gl_shed', 88, 34)
-h.put('pf_minemouth', 61, 58)
-for n, x, y in (('pf_signpost', 30, 28), ('pf_signpost', 8, 37), ('pf_signpost', 124, 37), ('pf_stonebench', 26, 34), ('pf_stonebench', 95, 36), ('pf_stonebench', 45, 74), ('pf_wlamp', 33, 36), ('pf_wlamp', 41, 36), ('pf_wlamp', 96, 36), ('pf_wlamp', 34, 21), ('pf_wlamp', 41, 21), ('nr_col', 34, 26), ('nr_col', 41, 26), ('nr_col', 97, 30), ('nr_col', 102, 30), ('hb_boat1', 40, 61), ('hb_boat2', 86, 58), ('x_boulder_grey', 53, 47), ('x_boulder_grey', 73, 47), ('x_boulder_grey', 86, 30), ('x_boulder_grey', 29, 18), ('x_boulder_grey', 17, 63), ('x_boulder_grey', 104, 25), ('pf_shrine', 50, 72), ('nt_log', 60, 75), ('hb_washline', 23, 31), ('wr_tripod', 54, 36)): h.put(n, x, y)
+edge(h, 8, (0, 26), (10, 24), (22, 23), (87, 24), (94, 26), (113, 24), (122, 20)); edge(h, 7, (0, 27), (11, 26), (21, 24), (88, 26), (95, 27), (114, 25), (123, 22)); edge(h, 6, (0, 29), (9, 28), (20, 25), (89, 27), (96, 28), (115, 27), (124, 25)); edge(h, 5, (0, 30), (8, 30), (19, 26), (90, 28), (97, 29), (116, 28), (125, 28))
+edge(h, 4, (0, 46), (8, 48), (17, 50), (87, 50), (103, 49), (120, 47), (127, 45)); edge(h, 3, (0, 47), (7, 50), (18, 51), (88, 51), (102, 50), (121, 48), (128, 46)); edge(h, 2, (0, 50), (6, 52), (18, 52), (90, 52), (102, 51), (122, 50), (129, 48)); edge(h, 1, (0, 51), (5, 54), (18, 53), (91, 53), (102, 52), (123, 53), (130, 50))
+mass(h, 8, 3, (0, -4), (24, -4), (22, 5), (16, 9), (12, 15), (0, 18)); mass(h, 8, 3, (112, -4), (136, -4), (136, 14), (126, 13), (120, 8)); mass(h, 0, 3, (96, 84), (100, 75), (110, 72), (122, 73), (136, 68), (136, 84))
+h.settle(); h.wet &= h.ht % 4 == 0; h.wet |= np.isin(h.c, ['~'])
+h.flight(35, 23, 5, 4, 'chalk'); h.flight(100, 26, 2, 4, 'chalk'); h.flight(20, 50, 3, 4, 'chalk'); h.flight(110, 49, 3, 4, 'chalk')
+h.planks(40, 39, 49, 41, 'pier'); h.planks(58, 39, 68, 41, 'pier'); h.planks(70, 39, 80, 41, 'pier'); h.planks(79, 62, 86, 64, 'pier'); h.planks(59, 62, 63, 71, 'pier')
+m = mass(h, 0, 2, (58, 56), (66, 56), (66, 60), (58, 60)); h.wild &= ~m; h.wet &= ~m; h.settle(); h.put('pf_minemouth', 61, 57); h.raws += [(1, 62, 59, 22778), (2, 62, 59, 0)]
+h.put('pf_lacearch', 33, 5); h.house('gl_cot', 17, 34); h.house('gl_shed', 89, 35)
+def tree(x, y): h.tree('nt_blossom', x, y)
+for x, y in ((4, 33), (32, 48), (12, 45), (53, 33), (54, 47), (69, 33), (70, 47), (92, 47), (108, 33), (121, 33), (110, 18), (30, 17), (119, 57), (25, 61), (14, 57), (58, 75), (95, 68), (40, 9)): tree(x, y)
+F = [4939, 4941, 5639]
+for x0, y0, w, n in ((14, 36, 2, 1), (24, 37, 3, 1), (31, 31, 1, 3), (40, 30, 1, 3), (39, 4, 1, 2), (30, 8, 2, 1), (47, 73, 3, 1), (100, 66, 3, 1), (86, 37, 3, 1), (126, 38, 3, 1)):
+    for y in range(y0, y0 + n):
+        for x in range(x0, x0 + w): h.tile(F[(x * 2 + y) % 3], (x, y))
+for n, x, y in (('pf_signpost', 30, 28), ('pf_signpost', 8, 37), ('pf_signpost', 124, 37), ('pf_stonebench', 26, 35), ('pf_stonebench', 95, 37), ('pf_stonebench', 45, 77), ('pf_wlamp', 32, 21), ('pf_wlamp', 40, 21), ('pf_wlamp', 33, 36), ('pf_wlamp', 41, 36), ('pf_wlamp', 50, 36), ('pf_wlamp', 56, 36), ('pf_wlamp', 69, 36), ('pf_wlamp', 82, 36), ('pf_wlamp', 98, 36), ('pf_wlamp', 109, 37), ('pf_wlamp', 18, 46), ('pf_wlamp', 24, 46), ('pf_wlamp', 114, 45),
+                ('hb_washline', 24, 32), ('hb_boat1', 40, 61), ('hb_boat2', 74, 66), ('hb_boat3', 64, 14), ('hb_barrel2', 22, 31), ('pf_shrine', 52, 72), ('nt_log', 96, 60), ('wr_tripod', 57, 36), ('hb_post1', 58, 66), ('hb_post1', 64, 66),
+                ('x_boulder_grey', 41, 28), ('x_boulder_grey', 53, 28), ('x_boulder_grey', 68, 28), ('x_boulder_grey', 84, 28), ('x_boulder_grey', 40, 54), ('x_boulder_grey', 52, 55), ('x_boulder_grey', 72, 55), ('x_boulder_grey', 84, 54), ('x_boulder_grey', 88, 63), ('x_boulder_grey', 28, 69), ('x_boulder_grey', 82, 71), ('nt_reed1', 45, 14), ('nt_reed1', 51, 9), ('nt_reed1', 88, 18), ('nt_reed1', 33, 58), ('nt_reed1', 38, 67), ('nt_reed1', 44, 36), ('nt_reed1', 80, 45), ('nt_reed1', 90, 60)): h.put(n, x, y)
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

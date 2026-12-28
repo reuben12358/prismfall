@@ -2,3 +2,6 @@
 756 Kingsmead
 761 Spinefall Gorge
 773 The Vertebrae
+700 The Hart's Run  open=40 the hill the hart's cut in is weeded, and the horses need the run
+681 Prism Falls
+720 The Thane's Sled-Road  open=30 the frozen sea counts, and it's bare because it's ice

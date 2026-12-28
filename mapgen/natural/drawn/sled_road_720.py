@@ -1,81 +1,42 @@
-"""The Thane's Sled-Road (720).  The idea: the coast is on your right hand and there isn't one on your left.  The road runs along the edge of the frozen sea: woods to the south, then
-the packed road, then blue ice as far as the ridge where it breaks, then black water.  One lane goes out across it to a ship that didn't get home.  0 the ice and the road, 4 the land."""
+"""The Thane's Sled-Road (720).  The idea: the coast is on your right hand and there isn't one on your left.  The shore bends in and out and the road bends with it, and past the shore it's
+blue ice as far as the ridge where it breaks, then black water.  One lane goes out across it to a ship that didn't get home.  0 the ice and the road, 4 the land."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
-COVER = '''
-0-71| 0 #*140
-// ----- the frozen sea
-0-9| 53 %*66
-10-12| 55 %*62
-13-14| 53 .*66
-15-25| 53 ~*64
-11-12| 58 .*7 80 .*8 108 .*6
-13| 66 %*7 114 %*4
-14| 58 ~*8 74 ~*10 104 ~*6
-26-28| 53 ~~~ 84 ~~~
-26-27| 86 ~*30
-// ----- the wreck, and the lane out to it
-4-13| 88 .*16
-2-4| 94 .*8
-14-27| 93 .*7
-// ----- up to Stillwater
-0-20| 28 .*11
-13-20| 31 .*13
-// ----- the road's own ground
-26-42| 0 .*140
-22-26| 56 .*28
-23-27| 86 .*22
-43-45| 6 .*8
-// ----- the way to the east shelf
-12-19| 121 .*9
-24-29| 121 .*9
-// ----- pockets in the coast
-43-51| 34 .*13
-43-46| 53 .*10
-43-51| 68 .*13
-43-50| 95 .*10
-43| 126 .*8
-// ----- the river, and its ice
-23-32| 107 ~*9
-33-39| 108 ~*7
-40-55| 106 ~*8
-// ----- the road
-34-38| 0 _*140
-0-34| 32 _*5
-14-33| 95 ___
-17-34| 125 ___
-39-48| 101 ___
-39-48| 41 ___
-// ----- what grows
-30-32| 8 "*9
-28-31| 45 "*8
-40-42| 52 "*10
-40-41| 84 "*9
-27-30| 88 "*5
-29-31| 118 "*6
-46-48| 36 "*5
-46-48| 73 "*6
-16-18| 38 "*5
-// ----- hedges
-29| 20 hhhh
-43| 53 hhhh
-42| 20 hhhh
-24| 57 hhh
-32| 100 .
-'''
-KEY = dict()
-h = Sketch(140, 72, 52, rock('ice'), "0-71| 0", COVER, KEY, wood=['x_pine_snow', 'x_tree_snow', 'x_pine_snow'], water=('auto', 'Frozen Pond', 'pf'), roads=[('auto', 'Packed Snow', 'pf')], steps='ice', tall=8331, shade='s', hedge='snow', ground=10395, pond=('auto', 'Sea deep', 'rejuvenation'))
-def scarp(top, n, *runs):
-    for i in range(n): h.level(top - i, *[(max(0, a - i), min(139, b + i), y + i) for a, b, y in runs])
-scarp(4, 4, (0, 25, 24), (26, 47, 21), (48, 49, 21)); scarp(4, 4, (121, 139, 20)); h.level(5, (0, 24, 14)); h.level(6, (0, 23, 13)); h.level(5, (133, 139, 14))
-def south(top, n, *boxes):
-    for i in range(n):
-        for a, b, y in boxes: h.raise_(top - i, h.box(max(0, a - i), y - i, min(139, b + i), 71))
-south(2, 2, (0, 4, 46), (0, 31, 48), (83, 93, 48), (83, 104, 54), (116, 139, 46)); h.settle(); h.wet &= h.ht == 0
-h.flight(32, 21, 5, 4, 'ice'); h.flight(125, 20, 3, 4, 'ice'); h.planks(106, 33, 116, 39, 'pier')
-h.house('wb_long', 63, 27); h.house('wb_hut', 75, 27); h.house('wb_hut', 88, 29) if 0 else None
-for n, x, y in (('fw_boat_over', 99, 7), ('pf_anchor', 97, 4), ('lm_mast', 91, 3), ('wr_tower_wreck', 93, 9), ('sh_crates', 101, 10), ('fw_wood', 90, 12), ('fw_skull', 99, 13), ('pf_signpost', 30, 29), ('pf_signpost', 9, 39), ('pf_signpost', 131, 39), ('fw_brazier', 78, 29), ('fw_brazier', 94, 29), ('fw_brazier', 10, 40), ('fw_brazier', 132, 40), ('fw_brazier', 126, 13), ('fw_rack', 80, 25), ('fw_rack', 70, 25), ('fw_wood', 57, 27), ('fw_sled', 81, 28), ('fw_sled', 46, 39), ('fw_sled', 116, 40), ('wr_bonecart', 26, 34) if 0 else ('wr_bonecart', 87, 40), ('wr_sledfort', 44, 32), ('wr_sledfort', 65, 38) if 0 else ('wr_sledfort', 92, 40), ('wr_sledfort', 127, 32),
-                ('fw_hole', 60, 21), ('fw_hole', 71, 20), ('fw_hole', 80, 22), ('fw_crack0', 66, 17), ('fw_crack1', 84, 18), ('fw_crack0', 104, 19), ('fw_crack1', 57, 18), ('fw_hole', 104, 24), ('x_boulder_ice', 55, 12), ('x_boulder_ice', 60, 11), ('x_boulder_ice', 73, 11), ('x_boulder_ice', 76, 13), ('x_boulder_ice', 84, 11), ('x_boulder_ice', 106, 12), ('x_boulder_ice', 113, 13), ('x_boulder_ice', 88, 17), ('x_boulder_ice', 73, 18), ('x_boulder_ice', 110, 17), ('bs_stack', 62, 3), ('bs_arch', 72, 4), ('bs_stack2', 110, 4), ('fw_floe0', 58, 7), ('fw_floe1', 80, 3), ('fw_floe0', 84, 9), ('fw_floe1', 106, 9), ('fw_floe0', 67, 10),
-                ('fw_stone', 2, 33), ('fw_stone', 18, 33), ('fw_stone', 50, 33), ('fw_stone', 70, 33), ('fw_stone', 90, 33), ('fw_stone', 118, 33), ('fw_stone', 136, 33), ('fw_ban_i', 121, 38) if 0 else ('fw_ban_i', 40, 3), ('fw_ban_i', 29, 3)): h.put(n, x, y)
-if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)
+d = Canvas(140, 72, '#')
+# ---- the sea: black water, then the ridge, then ice right up to the shore
+d.area('%', (48, -3), (143, -3), (143, 8), (128, 10), (116, 12), (106, 11), (96, 13), (84, 11), (74, 14), (64, 12), (56, 14), (47, 10)); d.area('.', (47, 9), (56, 12), (64, 10), (74, 12), (84, 9), (96, 11), (106, 9), (116, 10), (121, 9), (122, 13), (112, 15), (98, 15), (86, 14), (74, 16), (62, 14), (54, 16), (47, 13))
+d.area('~', (47, 13), (54, 16), (62, 14), (74, 16), (86, 14), (98, 15), (112, 15), (120, 13), (119, 20), (114, 26), (106, 29), (97, 27), (86, 28), (78, 24), (66, 23), (58, 26), (51, 24), (47, 19))
+# ---- the wreck's floe, and the lane out to it
+d.area('.', (89, 3), (96, 1), (103, 3), (105, 9), (102, 14), (92, 14), (87, 9)); d.run('.', 5, (96, 12), (98, 18), (95, 24), (95, 30))
+# ---- the shore, and the land it's cut out of
+d.area('.', (0, 31), (10, 28), (22, 27), (34, 25), (46, 26), (52, 25), (58, 27), (66, 24), (78, 25), (86, 29), (97, 28), (106, 30), (114, 28), (120, 24), (130, 26), (140, 29), (140, 44), (130, 44), (120, 43), (108, 45), (96, 47), (84, 44), (72, 45), (58, 46), (46, 44), (34, 43), (20, 44), (8, 43), (0, 40))
+d.area('.', (28, -2), (39, -2), (40, 8), (43, 13), (43, 20), (38, 26), (30, 26), (31, 14), (28, 7)); d.area('.', (120, 11), (130, 12), (131, 19), (129, 27), (121, 27), (122, 19))
+d.area('.', (35, 42), (47, 44), (46, 50), (41, 53), (36, 50)); d.area('.', (67, 44), (80, 44), (78, 50), (72, 52), (68, 49)); d.area('.', (96, 45), (106, 44), (105, 50), (100, 52), (96, 50)); d.area('.', (6, 42), (14, 42), (14, 46), (8, 47))
+# ---- the frozen river, down out of the south
+d.run('~', 6, (111, 22), (110, 30), (112, 36), (109, 43), (111, 50), (107, 57), (109, 64), (105, 75), off='')
+# ---- the road
+d.run('_', 4, (-4, 36), (10, 36), (22, 34), (34, 35), (46, 37), (58, 36), (70, 34), (82, 36), (96, 37), (108, 36), (122, 34), (132, 36), (144, 36), off='~')
+d.run('_', 4, (34, -3), (34, 8), (36, 14), (34, 20), (34, 34), off='~%'); d.run('_', 3, (95, 34), (95, 24), (98, 18), (97, 12), off='~'); d.run('_', 2, (126, 34), (126, 17), off='~'); d.run('_', 2, (42, 37), (42, 48), off='~'); d.run('_', 2, (101, 37), (101, 47), off='~'); d.run('_', 2, (72, 36), (72, 47), off='~')
+# ---- what grows under it
+d.area('"', (2, 31), (12, 28), (24, 28), (30, 30), (20, 32), (8, 34), (2, 34), on='.'); d.area('"', (44, 28), (54, 27), (62, 28), (62, 32), (52, 34), (44, 33), on='.'); d.area('"', (47, 40), (60, 39), (70, 38), (70, 44), (58, 46), (48, 44), on='.')
+d.area('"', (76, 39), (88, 40), (98, 40), (98, 46), (86, 44), (76, 43), on='.'); d.area('"', (4, 40), (18, 38), (32, 38), (38, 40), (32, 43), (20, 43), (8, 42), on='.'); d.area('"', (114, 28), (122, 27), (122, 31), (114, 32), on='.'); d.area('"', (128, 28), (140, 30), (140, 33), (128, 32), on='.')
+d.area('"', (115, 38), (128, 39), (140, 40), (140, 44), (128, 44), (115, 43), on='.'); d.area('"', (36, 46), (46, 46), (42, 53), (36, 51), on='.'); d.area('"', (74, 46), (80, 45), (78, 50), (72, 52), on='.'); d.area('"', (30, 8), (32, 14), (33, 22), (31, 25), (31, 14), on='.'); d.area('"', (38, 10), (43, 13), (43, 19), (38, 24), on='.')
+d.area('"', (63, 25), (76, 25), (84, 29), (93, 31), (93, 34), (82, 33), (72, 31), (64, 32), on='.'); d.area('"', (98, 30), (106, 31), (106, 34), (99, 34), on='.'); d.area('"', (34, 27), (44, 27), (44, 33), (36, 32), on='.'); d.area('"', (28, -2), (32, -2), (32, 6), (29, 7), on='.'); d.area('"', (37, -2), (39, -2), (41, 8), (38, 8), on='.')
+d.area('#', (66, 40), (71, 40), (71, 45), (65, 45)); d.area('#', (90, 40), (95, 40), (96, 46), (89, 46)); d.area('#', (16, 41), (22, 41), (21, 45), (15, 44)); d.area('#', (121, 12), (124, 12), (123, 18), (121, 18)); d.area('#', (129, 40), (134, 41), (133, 45), (128, 45))
+d.area('"', (127, 12), (130, 13), (130, 20), (128, 20), on='.'); d.area('"', (102, 40), (107, 40), (106, 49), (103, 50), on='.')
+COVER = d.text()
+h = Sketch(140, 72, 52, rock('ice'), "0-71| 0", COVER, {}, wood=['x_pine_snow', 'x_tree_snow', 'x_pine_snow'], water=('auto', 'Frozen Pond', 'pf'), roads=[('auto', 'Packed Snow', 'pf')], steps='ice', tall=8331, shade='s', hedge='snow', ground=10395, pond=('auto', 'Sea deep', 'rejuvenation'))
+mass(h, 0, 4, (-4, -4), (47, -4), (47, 8), (45, 14), (45, 22), (40, 26), (26, 26), (14, 25), (6, 28), (-4, 29)); mass(h, 0, 4, (119, 8), (128, 7), (144, 9), (144, 27), (136, 25), (121, 25), (119, 22), (118, 14)); mass(h, 4, 3, (-4, -4), (24, -4), (26, 6), (22, 12), (14, 15), (-4, 18))
+mass(h, 0, 3, (-4, 52), (8, 50), (20, 51), (30, 54), (38, 57), (52, 55), (64, 54), (74, 56), (88, 53), (98, 56), (102, 62), (100, 76), (-4, 76)); mass(h, 0, 3, (114, 60), (118, 52), (128, 49), (144, 50), (144, 76), (112, 76))
+h.ridges = True; h.settle(); h.wet &= h.ht == 0; h.flight(32, 22, 4, 4, 'ice'); h.flight(125, 21, 2, 4, 'ice'); h.planks(106, 34, 117, 37, 'pier')
+h.house('wb_long', 58, 28); h.house('wb_hut', 81, 29); h.house('wb_hut', 23, 30)
+for n, x, y in (('fw_boat_over', 99, 7), ('pf_anchor', 97, 4), ('lm_mast', 91, 4), ('wr_tower_wreck', 93, 9), ('sh_crates', 101, 9), ('fw_wood', 90, 12), ('fw_skull', 89, 9), ('pf_signpost', 30, 29), ('pf_signpost', 9, 39), ('pf_signpost', 131, 39), ('fw_brazier', 31, 20), ('fw_brazier', 37, 20), ('fw_brazier', 92, 28), ('fw_brazier', 98, 28), ('fw_brazier', 124, 19), ('fw_brazier', 128, 19), ('fw_brazier', 104, 32), ('fw_brazier', 118, 32), ('fw_brazier', 53, 28), ('fw_brazier', 86, 30),
+                ('fw_rack', 65, 27), ('fw_rack', 77, 29), ('fw_wood', 50, 28), ('fw_sled', 46, 38), ('fw_sled', 118, 40), ('wr_bonecart', 26, 38), ('wr_sledfort', 40, 33), ('wr_sledfort', 90, 32), ('wr_sledfort', 133, 32), ('fw_boat', 83, 26), ('fw_boat', 69, 24),
+                ('fw_hole', 60, 21), ('fw_hole', 71, 20), ('fw_hole', 80, 22), ('fw_hole', 104, 24), ('fw_crack0', 66, 18), ('fw_crack1', 84, 18), ('fw_crack0', 104, 19), ('fw_crack1', 57, 19), ('fw_crack0', 109, 52), ('fw_crack1', 107, 61),
+                ('x_boulder_ice', 49, 11), ('x_boulder_ice', 55, 13), ('x_boulder_ice', 62, 11), ('x_boulder_ice', 69, 12), ('x_boulder_ice', 76, 14), ('x_boulder_ice', 82, 11), ('x_boulder_ice', 107, 11), ('x_boulder_ice', 113, 12), ('x_boulder_ice', 118, 11), ('x_boulder_ice', 88, 17), ('x_boulder_ice', 73, 18), ('x_boulder_ice', 112, 18), ('x_boulder_ice', 48, 22), ('x_boulder_ice', 44, 27), ('x_boulder_ice', 102, 50), ('x_boulder_ice', 121, 15), ('x_boulder_ice', 78, 44),
+                ('bs_stack', 62, 4), ('bs_arch', 72, 4), ('bs_stack2', 112, 3), ('bs_stack', 126, 3), ('fw_floe0', 58, 9), ('fw_floe1', 80, 3), ('fw_floe0', 84, 8), ('fw_floe1', 106, 5), ('fw_floe0', 67, 9), ('fw_floe1', 52, 5), ('fw_floe0', 120, 6),
+                ('fw_stone', 6, 33), ('fw_stone', 20, 31), ('fw_stone', 48, 34), ('fw_stone', 72, 31), ('fw_stone', 88, 33), ('fw_stone', 121, 31), ('fw_stone', 137, 33), ('fw_ban_i', 29, 3), ('fw_ban_i', 38, 3), ('fw_drift0', 66, 41), ('fw_drift1', 92, 43), ('fw_drift2', 16, 41)): h.put(n, x, y)
+for x, y in ((79, 42), (52, 43), (15, 30), (92, 40), (123, 41), (135, 31), (40, 18)): h.tree('x_pine_snow', x, y)
+if __name__ == '__main__':
+    h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)
