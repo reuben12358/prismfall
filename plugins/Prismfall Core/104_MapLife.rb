@@ -113,7 +113,7 @@ module Prismfall
     def make_way(who)
       return if !who || !who.map || !who.map.events || (who.is_a?(Game_Event) && who.pf_life)
       it = at(who.map, who.x, who.y)
-      it&.pf_life_aside(who.direction)
+      it&.pf_life_aside(who.direction, true)
     end
 
     # One of them has taken fright: so do the others like it close by, one after another
@@ -425,7 +425,7 @@ module Prismfall
         end
         return if MapLife.scene?
         away = here ? [($game_player.x - @x).abs, ($game_player.y - @y).abs].max : 99
-        return pf_life_aside($game_player.direction) if away == 0 && !$game_player.moving?       # you came down on top of it
+        return pf_life_aside($game_player.direction, true) if away == 0 && !$game_player.moving?       # you came down on top of it
         if l[:shy] && here
           l[:spook] -= dt if l[:spook]
           return pf_life_notice(l) if away <= l[:shy] || (l[:spook] && l[:spook] <= 0)
@@ -436,7 +436,10 @@ module Prismfall
           pf_life_settle(l)
         end
         self.move_speed = l[:pace0] if @move_speed != l[:pace0]
-        return pf_life_back(l, away) if !l[:off].empty?
+        if !l[:off].empty?
+          pf_life_back(l, away)
+          return if moving? || l[:way] != ""
+        end
         l[:wait] -= dt if l[:wait] > 0
         case l[:does]
         when :walks, :swims then (l[:wait] > 0) ? pf_life_glance(l, away, dt) : pf_life_walk(l)
@@ -548,20 +551,24 @@ module Prismfall
 
       #--- out of the way -------------------------------------------------------------------------------------------------------
       # `dir` is the way the one who wants the square is going. A step to one side; or if there's no room, they go through it.
-      def pf_life_aside(dir)
+      # With somebody already on its square (`under`) any way out will do: on ahead, or back.
+      def pf_life_aside(dir, under = false)
         l = pf_life
         dir = 2 if !BY_DIR[dir]
         side = nil
         if !moving? && !jumping?
-          side = SIDES[dir].shuffle.find { |d| pf_life_open?(d) && pf_life_clear?(@x + BY_DIR[d][0], @y + BY_DIR[d][1]) }
+          ways = SIDES[dir].shuffle
+          ways.push(dir, 10 - dir) if under
+          side = ways.find { |d| pf_life_open?(d) && pf_life_clear?(@x + BY_DIR[d][0], @y + BY_DIR[d][1]) }
         end
         return l[:ghost] = 0.8 if !side
-        l[:hold] = 0
-        l[:off].push(side)
+        l[:off].push(side) if l[:does] != :grazes                     # (that one finds its own way home)
         look = @direction
         self.move_speed = 3.6
         move_generic(side)
-        @direction = look if l[:does] == :sleeps                      # it shuffles over without waking
+        return @direction = look if l[:does] == :sleeps               # it shuffles over without waking
+        l[:hold] = 0.9                                                # the rest watch you go by
+        l[:look] = true
       end
 
       # Back to its place, once you've left it room
