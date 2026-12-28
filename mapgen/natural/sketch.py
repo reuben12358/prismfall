@@ -196,3 +196,42 @@ def adrift(h, name, x, y):
         for i in range(S['w']):
             t = [int(S['layers'][z][j][i]) for z in range(3)]; t = [v for v in t if v]
             if t: h.raws.append((2, x + i, y + j, t[-1])); len(t) > 1 and h.raws.append((1, x + i, y + j, t[-2]))
+
+
+# ---------------------------------------------------------------- the brush (Claude 2026-12-28).  Emerald's woods, rivers and long grass are big shapes with a slant to them, fitted against each other.
+# Ours came out as boxes because a row of letters is a box by nature.  Here you give the corners of a shape, by hand, and get the letters.  It adds nothing and moves nothing.
+class Canvas:
+    """a drawing in letters.  area(letter, corners...) fills a shape; run(letter, width, points...) is a stroke along points; on= says which letters it may go over (default: all).
+    A shape's edge can only turn on whole tiles and never leaves a one-tile spike, because nothing in the tileset can draw one."""
+    def __init__(self, W, H, fill='#'): self.W, self.H = W, H; self.g = np.full((H, W), fill)
+    def _put(self, ch, m, on, off):
+        two = np.ones((2, 2), bool); m = ND.binary_opening(np.pad(m, 3, mode='edge'), two)[3:-3, 3:-3]
+        if on: m &= np.isin(self.g, list(on))
+        if off: m &= ~np.isin(self.g, list(off))
+        self.g[m] = ch; return m
+    def area(self, ch, *pts, on=None, off=None):
+        from PIL import Image, ImageDraw
+        k = 8; im = Image.new('L', ((self.W + 16) * k, (self.H + 16) * k)); ImageDraw.Draw(im).polygon([((x + 8) * k, (y + 8) * k) for x, y in pts], fill=1)
+        a = np.array(im).reshape(self.H + 16, k, self.W + 16, k).mean((1, 3))[8:-8, 8:-8]; return self._put(ch, a >= .5, on, off)
+    def run(self, ch, w, *pts, on=None, off=None):
+        m = np.zeros((self.H, self.W), bool); Y, X = np.mgrid[0:self.H, 0:self.W]
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            n = int(max(abs(x1 - x0), abs(y1 - y0)) * 2) + 1
+            for t in np.linspace(0, 1, n + 1):
+                x, y = x0 + (x1 - x0) * t - w / 2, y0 + (y1 - y0) * t - w / 2; i, j = int(np.floor(x + .5)), int(np.floor(y + .5)); m[max(0, j):max(0, j + w), max(0, i):max(0, i + w)] = True
+        return self._put(ch, m, on, off)
+    def text(self):
+        out = []
+        for y, r in enumerate(self.g):
+            x = 0; t = []
+            while x < self.W:
+                e = x
+                while e < self.W and r[e] == r[x]: e += 1
+                t.append('%d %s*%d' % (x, r[x], e - x)); x = e
+            out.append('%d| %s' % (y, ' '.join(t)))
+        return '\n'.join(out)
+
+
+def edge(h, top, *steps):
+    """one line of a cliff, drawn from west to east: (x, y) = from column x on, the last row of the high ground is y.  Each line of a cliff gets its own, so they can part and make a shelf."""
+    xs = [s[0] for s in steps] + [h.W]; h.level(top, *[(xs[i], xs[i + 1] - 1, steps[i][1]) for i in range(len(steps))])

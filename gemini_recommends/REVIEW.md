@@ -6588,3 +6588,23 @@ Reuben on 80: "definitely on the right path, continue with the rest of the maps,
 - **The Downflame Road:** candle-posts both sides the whole way, and a black pond each side in the middle.
 - **The Dry Tide:** the old shore is north, the seabed is south, and the sandbars are still on it. The ship's ribs are two rows of whalebone.
 
+---
+
+## 89. Roads 15 to 18 are in the game (Claude, 2026-12-28)
+
+**89.1 In now:** the Noonless Road 800, the Slag Mesa 801, the Smokestack Parade 811, the Brink 832, the Hanging Stair 820, the Drownings 821, the Throat 852, the Blindwater 840, the Gloamwood Verge 841, the Gloamwood 860, the Thornwar Marches 861, the Wyrmspine 872. No event moved. The thorn barrier on 841 is still the only way down to the east.
+
+**89.2 What each one is about now:**
+- **The Noonless Road:** every column on it throws the same six-pace shadow, all the same way.
+- **The Slag Mesa:** candle wax. Every edge hangs down in round-ended tongues where the slag ran over and set.
+- **The Smokestack Parade:** nine stacks in a row with a works behind each, but not behind the ninth.
+- **The Brink:** a seafront with no sea. Grand hotels shoulder to shoulder, a promenade, a brass rail, and then nothing.
+- **The Hanging Stair:** you go down a wall, ledge by ledge, and Zenith's outflow goes down it beside you, three falls.
+- **The Drownings:** the street plan's still there. Two straight rows of roofs with an avenue of open water between, starting at the foot of the stair.
+- **The Throat:** wide, tight, wide, tight, with the river running the whole length of it.
+- **The Blindwater:** one black lake with the roots of trees standing in it. You go round by the lamps.
+- **The Verge:** it gets later as you walk east. The trees go green, blue, violet, pink.
+- **The Gloamwood:** a dark wood with round lantern-lit clearings in it, one thing in each. The Great Tree stands over the biggest.
+- **The Thornwar Marches:** every step in the hill is a line somebody held, palisade and sandbags and all, broken where it was broken.
+- **The Wyrmspine:** a row of humps along the middle of the mountain, biggest in the middle, and the way up is between two of them.
+
