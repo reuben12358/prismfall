@@ -6529,3 +6529,21 @@ Reuben on 80: "definitely on the right path, continue with the rest of the maps,
 
 **85.3 For your text:** if a line says you can't see the ribs, or that the dunes have no shape, it's out of date.
 
+---
+
+## 86. The Mire Road and the Iron Road are in the game (Claude, 2026-12-28)
+
+**86.1 In now:** Leechman's Walk 640, Lake Sallow 641, the Pyre Road 652, the Ashmarch 660, the Ironway 661, the Long Drop 672, the Cinderglass Barrens 662, the Wyrmtongue 673. No event moved. The signal room on the Ironway is still the only way through, tile for tile.
+
+**86.2 What each one is about now:**
+- **Leechman's Walk:** there's no road, only planks from one lump of peat to the next, with a hut on each.
+- **Lake Sallow:** the water really is yellow. The wood round it is burnt in rings: dead white at the shore, then red, then green.
+- **The Pyre Road:** a pyre every five paces on both sides, up two flights of black steps and under the oath-gate.
+- **The Ashmarch:** the road is swept, nothing else is, so it runs white and dead straight across a black country.
+- **The Ironway:** the woods go from Elowen's green through red to Ashkaar's black in one map's width.
+- **The Long Drop:** four flights down, each landing narrower than the one above. The trees stop after the second.
+- **The Cinderglass Barrens:** the Brass Dunes again, in black glass. The war road goes straight through them.
+- **The Wyrmtongue:** a tongue of black lava standing out of the sea, forked, with the beacon on one tip and the way to the cape on the other.
+
+**86.3 One change you might notice:** the third stair on the Pyre Road, at the far east edge, is gone. Its three oath-gate triggers sit in the rock now. The other two stairs still have theirs, so nobody gets past the gate scene.
+
