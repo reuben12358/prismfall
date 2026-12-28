@@ -1,66 +1,36 @@
-"""The Hanging Stair (820).  The idea: you're going down a wall.  Four ledges, one under another, each only as deep as a house and its washing, and what Zenith pours away goes down the
-wall beside you the whole time: over one ledge, across it in a gutter, and over the next.  0 the foot, 4, 8 and 12 the ledges."""
+"""The Hanging Stair (820).  The idea: you're going down a wall.  Four ledges, one under another, with houses and washing on them, and what Zenith pours away goes down the wall with you: over one
+ledge, across the next in a gutter, under your feet, over the edge again, and out the bottom on the far side from where it came in.  0 the foot, 4, 8 and 12 the ledges."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
-COVER = '''
-0-71| 0 #*72
-// ----- the head of it
-0-9| 25 .*28
-// ----- the first ledge
-14-25| 10 .*54
-// ----- the second
-31-43| 19 .*46
-34-40| 65 .*7
-// ----- the foot
-49-65| 9 .*52
-66-71| 28 .*20
-// ----- the wall between them
-10-13| 20 .*38
-26-30| 14 .*50
-44-48| 16 .*46
-// ----- the outflow, all the way down
-3-9| 20 ~*5
-10-13| 20 ~*5
-14-23| 20 ~*5
-24-30| 22 ~*5
-31-42| 22 ~*5
-43-52| 22 ~*5
-53-60| 21 ~*7
-56-59| 46 ~*7
-// ----- the way down
-0-10| 34 _*5
-14-17| 34 _*5
-16-18| 12 _*48
-17-25| 56 ____
-31-37| 56 ____
-35-38| 34 _*38
-36-43| 34 ____
-49-62| 34 ____
-57-60| 12 _*34
-60-71| 34 _*5
-69-71| 32 _*13
-// ----- what grows on a wall
-22-24| 28 b*7
-41-42| 28 b*5
-40-42| 44 b*8
-51-53| 10 b*7
-62-64| 50 b*7
-4-6| 44 b*6
-22-24| 45 v*5
-'''
+d = Canvas(72, 72, '#'); R = lambda *p: d.area('.', *p)
+R((25, -1), (46, -1), (53, 3), (53, 8), (47, 11), (25, 12), (23, 5))
+R((9, 16), (16, 14), (28, 14), (48, 13), (56, 11), (64, 14), (66, 20), (64, 27), (44, 28), (30, 29), (12, 29), (8, 26))
+R((14, 32), (28, 32), (44, 31), (62, 30), (66, 32), (72, 33), (72, 41), (67, 43), (67, 48), (60, 51), (50, 50), (42, 46), (28, 45), (18, 43), (13, 38))
+R((9, 50), (18, 47), (40, 48), (50, 51), (62, 54), (67, 58), (67, 65), (57, 68), (48, 67), (46, 73), (30, 73), (28, 68), (19, 67), (9, 65), (7, 57))
+# ---- the gutter
+d.run('~', 4, (28, -3), (28, 15), (26, 18), (22, 23), (21, 26), (21, 34), (23, 39), (30, 42), (42, 42), (50, 43), (53, 45), (53, 55), (57, 59), (64, 62), (76, 64), off='')
+# ---- the road
+d.run('_', 5, (36, -3), (36, 14), (37, 18), (48, 20), (58, 21), (58, 26), off='~'); d.run('_', 3, (36, 19), (30, 19), (18, 19), (14, 20), off='~'); d.run('_', 4, (58, 28), (57, 33), (49, 36), (40, 37), (36, 40), (36, 48), (35, 55), (38, 64), off='~'); d.run('_', 5, (56, 35), (64, 37), (75, 37), off='~')
+d.run('_', 3, (35, 57), (24, 56), (14, 59), off='~'); d.run('_', 3, (37, 61), (44, 60), (50, 62), off='~'); d.area('_', (36, 62), (40, 62), (45, 68), (45, 73), (32, 73), (32, 68), on='.')
+G = lambda k, *p: d.area(k, *p, on='.')
+G('b', (40, 0), (47, 0), (52, 4), (52, 8), (46, 9), (40, 8)); G('v', (9, 21), (18, 21), (18, 26), (12, 28), (9, 26)); G('b', (28, 22), (44, 21), (45, 26), (30, 27), (26, 25)); G('v', (52, 13), (56, 12), (63, 15), (64, 20), (56, 18), (52, 17)); G('b', (47, 23), (54, 24), (54, 26), (47, 26))
+G('v', (25, 33), (42, 32), (44, 34), (36, 36), (27, 36)); G('b', (15, 33), (18, 33), (19, 39), (16, 40)); G('v', (55, 41), (66, 42), (66, 48), (59, 50), (56, 46)); G('b', (40, 39), (52, 39), (58, 40), (52, 43), (42, 41)); G('b', (24, 42), (32, 43), (32, 44), (24, 44))
+G('v', (9, 51), (18, 48), (30, 49), (30, 52), (16, 55), (9, 56)); G('b', (12, 61), (24, 59), (30, 61), (28, 66), (18, 66), (11, 64)); G('v', (40, 50), (49, 52), (50, 57), (42, 58)); G('b', (46, 64), (56, 62), (66, 65), (57, 67), (48, 66)); G('b', (57, 54), (64, 56), (66, 59), (60, 58))
+COVER = d.text()
 KEY = dict(v='tg_violet', b='tg_ash')
 G4 = [[K.P1('L_f1'), K.P1('L_f3')], [K.P1('L_f0'), K.P1('L_f2')]]
-h = Sketch(72, 72, 60, rock('slate'), "0-71| 0", COVER, KEY, water=('auto', 'Cave Pool', 'pf'), roads=[('street', 'dusk')], steps='slate', shade='n', hedge='night', ground=G4)
-g = h.c != '#'; h.wild[:] = False
-def scarp(top, n, *runs):
-    for i in range(n): h.level(top - i, *[(max(0, a - i), min(71, b + i), y + i) for a, b, y in runs])
-scarp(4, 4, (0, 71, 44)); scarp(8, 4, (0, 71, 26)); scarp(12, 4, (0, 71, 10)); d = ND.distance_transform_cdt(~np.pad(g, 1, mode='edge'), 'chessboard')[1:-1, 1:-1]; h.ht = h.ht + np.minimum(d, 3); h.ridges = True; h.settle()
-h.flight(34, 10, 5, 4, 'slate'); h.flight(56, 26, 4, 4, 'slate'); h.flight(34, 44, 4, 4, 'slate')
-h.raws += [(z, int(x), int(y), K.P1('L_m3a' if (x + y) % 2 else 'L_m3b') if z == 0 else 0) for y, x in np.argwhere(d >= 4) for z in (0, 1, 2)]                       # and the dark, where the wall goes on
-h.planks(18, 16, 26, 18, 'pier'); h.planks(20, 35, 28, 37, 'pier'); h.planks(19, 57, 29, 60, 'pier')
-def home(n, dx, dy):
-    S = K.STAMPS[n]; h.put(n, dx, dy - S['h'])
-for n, x, y in (('wh_a', 26, 7), ('wh_c', 42, 7), ('wh_b', 46, 8) if 0 else ('wh_c', 47, 25), ('wh_a', 42, 34) if 0 else ('gl_shed', 60, 21), ('wh_d', 58, 35) if 0 else ('wh_c', 45, 35), ('wh_a', 12, 57), ('wh_c', 44, 56) if 0 else ('wh_a', 41, 56), ('wh_c', 53, 57)): home(n, x, y) if n in K.STAMPS else print('no', n)
-for n, x, y in (('gt_tower', 29, 0) if 0 else ('lm_arclamp', 33, 5), ('lm_arclamp', 39, 5), ('pf_signpost', 39, 8), ('pf_signpost', 15, 24), ('lm_pylon', 12, 14), ('hb_crane', 16, 20), ('lm_lift', 40, 34), ('lm_lift', 30, 14) if 0 else ('lm_lift', 30, 33), ('fw_brazier', 44, 19), ('hb_washline', 28, 20), ('hb_washline', 48, 38), ('hb_washline', 12, 61), ('hb_washline', 30, 51), ('hb_crates4', 53, 24), ('hb_crates4', 29, 39) if 0 else ('hb_boxes', 60, 40), ('hb_boxes', 42, 22), ('hb_barrel2', 54, 15), ('hb_barrel2', 63, 25), ('hb_barrel2', 31, 41), ('lm_noodles', 38, 21), ('lm_noodles', 53, 39), ('sh_campfire', 30, 62), ('lm_arclamp', 32, 19), ('lm_arclamp', 54, 19), ('lm_arclamp', 38, 39), ('lm_arclamp', 61, 32), ('lm_arclamp', 32, 53), ('lm_arclamp', 39, 53), ('lm_arclamp', 32, 63), ('lm_arclamp', 39, 63), ('gt_tower', 29, 61) if 0 else ('gt_tower', 45, 64), ('gt_tower', 28, 64), ('x_boulder_slate', 12, 22), ('x_boulder_slate', 21, 41), ('x_boulder_slate', 52, 41), ('x_boulder_slate', 13, 54), ('x_boulder_slate', 57, 51), ('x_boulder_slate', 33, 23) if 0 else ('hb_junk', 25, 62) if 'hb_junk' in K.STAMPS else ('nr_ruin', 22, 62)): h.put(n, x, y)
-if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)
+h = Sketch(72, 72, 60, rock('slate'), "0-71| 0", COVER, KEY, wood=['x_pine_night', 'x_tree_night', 'x_pine_night'], water=('auto', 'Cave Pool', 'pf'), roads=[('street', 'dusk')], steps='slate', shade='n', hedge='night', ground=G4)
+for i in range(4):
+    edge(h, 12 - i, *[(max(0, x + s * i), y + i) for x, y, s in ((0, 13, 0), (12, 12, 0), (18, 11, 0), (23, 10, 0), (48, 9, 1), (55, 7, 1))])
+    edge(h, 8 - i, *[(max(0, x + s * i), y + i) for x, y, s in ((0, 26, 0), (10, 28, -1), (32, 27, 0), (46, 26, 0), (65, 23, 1))])
+    edge(h, 4 - i, *[(max(0, x + s * i), y + i + (2 if i > 1 and x > 45 else 0)) for x, y, s in ((0, 41, 0), (14, 43, 0), (22, 44, 0), (42, 45, -1), (47, 47, -1), (61, 48, -1))])
+h.wild &= h.ht % 4 == 0; h.ridges = True; h.settle(); h.wet &= h.c == '~'
+h.flight(34, 10, 5, 4, 'slate'); h.flight(56, 26, 5, 4, 'slate'); h.flight(34, 44, 4, 4, 'slate')
+h.planks(21, 17, 29, 20, 'pier'); h.planks(34, 38, 37, 43, 'pier')
+for n, x, y in (('wh_a', 41, 8), ('wh_c', 47, 9), ('gl_shed', 30, 17), ('wh_b', 43, 17), ('gl_shed', 61, 20), ('wh_c', 14, 18) if 0 else ('gl_shed', 9, 20), ('wh_c', 26, 34), ('wh_c', 45, 34), ('gl_shed', 63, 34), ('gl_shed', 15, 36), ('wh_b', 12, 54), ('wh_c', 21, 53), ('wh_a', 41, 54), ('wh_c', 60, 59)): h.put(n, x, y - K.STAMPS[n]['h'] + 1)     # every house has its back to the wall
+for n, x, y in (('lm_arclamp', 33, 5), ('lm_arclamp', 39, 5), ('pf_signpost', 39, 8), ('pf_signpost', 15, 24), ('lm_pylon', 12, 14), ('hb_crane', 17, 21), ('lm_lift', 40, 34), ('lm_lift', 32, 33), ('fw_brazier', 54, 24), ('fw_brazier', 62, 24), ('fw_brazier', 33, 36) if 0 else ('fw_brazier', 38, 42), ('fw_brazier', 32, 43), ('hb_washline', 36, 24), ('hb_washline', 29, 21), ('hb_washline', 50, 38), ('hb_washline', 60, 39), ('hb_washline', 14, 61), ('hb_washline', 27, 52), ('hb_washline', 48, 58), ('hb_crates4', 49, 18), ('hb_boxes', 61, 42), ('hb_boxes', 42, 21) if 0 else ('hb_boxes', 41, 24), ('hb_barrel2', 50, 17), ('hb_barrel2', 63, 26), ('hb_barrel2', 28, 38), ('lm_noodles', 40, 16), ('lm_noodles', 56, 39),
+                ('sh_campfire', 27, 60), ('lm_arclamp', 39, 15), ('lm_arclamp', 53, 17), ('lm_arclamp', 43, 36), ('lm_arclamp', 53, 30), ('lm_arclamp', 61, 30), ('lm_arclamp', 33, 50), ('lm_arclamp', 38, 50), ('lm_arclamp', 32, 58), ('lm_arclamp', 41, 57), ('gt_tower', 46, 65), ('gt_tower', 28, 65), ('x_boulder_slate', 10, 24), ('x_boulder_slate', 21, 40), ('x_boulder_slate', 57, 44), ('x_boulder_slate', 10, 52), ('x_boulder_slate', 51, 57), ('x_boulder_slate', 25, 25), ('x_boulder_slate', 46, 25), ('x_boulder_slate', 52, 7) if 0 else ('x_boulder_slate', 24, 5), ('x_boulder_slate', 24, 64), ('x_boulder_slate', 55, 66), ('x_boulder_slate', 60, 48), ('x_boulder_slate', 56, 57), ('hb_boat1', 60, 62) if 0 else ('hb_barrel2', 20, 58), ('hb_crates4', 44, 60), ('hb_barrel2', 47, 50), ('lm_statue', 38, 63), ('lm_noodles', 33, 66), ('lm_noodles', 43, 66), ('lm_bench', 34, 63), ('lm_bench', 42, 62), ('lm_arclamp', 56, 35), ('hb_crates4', 58, 31) if 0 else ('hb_barrel2', 59, 34), ('lm_bench', 53, 34), ('hb_washline', 30, 55), ('hb_boxes', 40, 55)): h.put(n, x, y)
+for x, y in ((62, 16), (11, 25), (40, 25), (64, 46), (26, 49), (18, 63), (62, 65), (52, 64), (43, 34), (22, 6)): h.tree('x_tree_night', x, y)
+if __name__ == '__main__':
+    h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

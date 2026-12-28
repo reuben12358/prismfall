@@ -18,3 +18,8 @@
 781 Hindmoor
 790 Downflame Road
 800 The Noonless Road
+810 The Dry Tide
+801 The Slag Mesa
+811 The Smokestack Parade
+832 The Brink open=22 the promenade's as wide as a square, and it's all paving
+820 The Hanging Stair

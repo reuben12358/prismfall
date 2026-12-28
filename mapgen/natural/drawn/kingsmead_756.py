@@ -36,7 +36,7 @@ WEST = mass(h, 0, 4, (0, 94), (0, 82), (10, 75), (20, 73), (29, 69), (38, 66), (
 TOP = mass(h, 4, 4, (0, 96), (0, 90), (11, 83), (24, 80), (33, 74), (42, 71), (45, 73), (43, 82), (42, 96)) | mass(h, 4, 4, (66, 96), (68, 87), (72, 82), (72, 66), (68, 62), (68, 55), (73, 49), (80, 45), (80, 96))
 for m in (WEST, EAST): h.wild &= ~m; h.cleared |= m
 h.wild |= (WEST | EAST) & (h.ht == 4) | TOP & (h.ht == 8); h.ridges = True; h.settle()
-h.flight(31, 26, 2, 2, 'chalk'); h.planks(45, 33, 51, 35, 'pier')
+h.flight(30, 26, 2, 2, 'chalk'); h.planks(45, 33, 51, 35, 'pier')
 def pad(x0, y0, x1, y1, *gaps):
     for x in range(x0, x1 + 1):
         for y, k in ((y0, 'n'), (y1, 's')): (x, y) in gaps or h.tile(RAIL[k], (x, y))

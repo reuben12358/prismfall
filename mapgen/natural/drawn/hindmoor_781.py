@@ -23,7 +23,7 @@ h = Sketch(70, 64, 60, rock('night'), "0-63| 0", COVER, KEY, wood=['x_tree_night
 edge(h, 3, (0, 34), (12, 33), (27, 33), (46, 33), (60, 34)); edge(h, 2, (0, 35), (11, 34), (28, 34), (47, 34), (61, 35)); edge(h, 1, (0, 37), (10, 36), (29, 35), (48, 35), (62, 37))
 for i in range(3): h.level(6 - i, (0, 19 + i, 12 + i), (20 + i, 25 + i, 11 + i))
 h.ridges = True; h.settle(); h.wet &= h.ht % 3 == 0
-h.flight(13, 12, 2, 3, 'night'); h.flight(35, 33, 2, 3, 'night'); h.planks(34, 37, 37, 47, 'pier'); h.planks(18, 53, 23, 56, 'pier')
+h.flight(12, 12, 3, 3, 'night'); h.flight(34, 33, 3, 3, 'night'); h.planks(34, 37, 37, 47, 'pier'); h.planks(18, 53, 23, 56, 'pier')
 h.house('sh_cot', 11, 8); h.house('gl_shed', 28, 53)
 for x, y in ((46, 9), (60, 9), (28, 28), (17, 26), (43, 44), (12, 49), (24, 59), (39, 8), (55, 21), (28, 12), (10, 20), (40, 23), (59, 24), (49, 39), (4, 46), (42, 58), (23, 42)): h.put('pf_roadstone', x, y)                            # a stone to a pool
 for n, x, y in (('pf_signpost', 62, 25), ('pf_signpost', 6, 27), ('pf_signpost', 24, 51), ('fw_stone', 53, 24), ('fw_stone', 54, 32), ('fw_brazier', 56, 24), ('fw_brazier', 56, 31), ('pf_shrine', 45, 15), ('hb_boat1', 12, 57), ('hb_boat2', 28, 41), ('hb_crates4', 16, 52), ('hb_barrel2', 32, 52), ('nr_colfall', 5, 32), ('nt_log', 20, 19), ('L_stal', 38, 19), ('L_stal', 62, 32), ('L_stal', 9, 25), ('L_stal', 32, 12), ('L_stal', 48, 45),

@@ -1,77 +1,36 @@
-"""The Dry Tide (810).  The idea: the tide's out and it isn't coming back.  North's the old shore, with its cliff and its boats; south's the bottom of the sea, and the sandbars still lie on
-it the way the last tide left them, one behind another, so you can't walk straight across.  0 the seabed, 1 the bars, 4 the shore."""
+"""The Dry Tide (810).  The idea: the tide's out and it isn't coming back.  North and east is the old coast, a headland and two bays; south of it is the bottom of the sea.  What's left of
+the water lies in the one channel the last ebb cut, corner to corner, and you cross where it's dried through.  0 the seabed, 4 the shore."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
-COVER = '''
-0-59| 0 #*96
-// ----- the shore
-0-6| 25 .*27
-5-9| 19 .*34
-9-17| 14 .*47
-12-18| 34 .*42
-14-20| 36 .*26
-12-19| 74 .*22
-5-12| 77 .*12
-// ----- the bottom of the sea
-23-50| 0 .*62
-21-24| 11 .*12
-24-47| 62 .*32
-51-52| 14 .*40
-// ----- what's left of it
-31| 47 ~*7
-32-34| 42 ~*14
-35-38| 40 ~*16
-39| 43 ~*13
-40| 52 ~*5
-42-43| 14 ~*10
-44-47| 11 ~*14
-48| 15 ~*10
-// ----- the roads
-0-14| 34 _*5
-13-17| 74 _*22
-14-16| 18 _*60
-14-20| 16 ____
-18-28| 16 ____
-14-28| 36 ____
-17-28| 70 ____
-28-31| 0 _*40
-26-30| 36 _*36
-// ----- what's drying
-16-17| 40 .
-33-35| 8 a*6
-41-43| 28 a*6
-47-49| 32 a*7
-36-38| 58 a*7
-33-36| 74 a*7
-43-45| 80 a*6
-24-26| 24 a*6
-11-13| 26 a*7
-18-19| 50 a*6
-7-9| 84 a*4
-47-49| 3 a*6
-3-5| 42 a*5
-'''
-KEY = dict(a='tg_straw')
+d = Canvas(96, 60, '#'); R = lambda *p: d.area('.', *p)
+# ---- the shore, and its headland
+R((11, 11), (18, 7), (26, 9), (31, 5), (33, -1), (40, -1), (43, 3), (51, 2), (59, 5), (61, 9), (70, 11), (76, 9), (79, 5), (87, 5), (89, 9), (96, 11), (96, 28), (84, 28), (78, 24), (74, 20), (60, 20), (56, 24), (46, 24), (41, 21), (33, 21), (26, 20), (12, 19), (9, 15))
+# ---- the bottom of the sea
+R((-1, 23), (12, 22), (26, 24), (41, 25), (46, 31), (58, 31), (62, 24), (74, 24), (78, 29), (84, 32), (96, 32), (96, 41), (89, 45), (78, 47), (68, 48), (56, 53), (42, 54), (28, 51), (16, 54), (6, 53), (-1, 52))
+# ---- the channel the last tide cut
+d.run('~', 4, (65, 29), (61, 33), (54, 36), (48, 38), off=''); d.run('~', 5, (37, 42), (33, 42), (25, 44), (17, 46), (12, 47), off=''); d.area('~', (24, 41), (31, 41), (34, 42), (33, 44), (27, 47), (19, 48), (18, 45)); d.area('~', (83, 38), (90, 38), (92, 41), (86, 44), (81, 42))
+d.area('.', (35, 39), (41, 39), (41, 42), (38, 42)); d.area('.', (36, 45), (41, 43), (41, 46), (36, 46)); d.area('.', (45, 35), (50, 35), (46, 39), (45, 41)); d.area('.', (9, 47), (14, 50), (13, 52), (9, 52)); d.area('.', (62, 26), (65, 26), (63, 28), (62, 29))
+# ---- the roads
+d.run('_', 4, (-3, 30), (8, 30), (18, 29), (28, 29), (36, 28), (37, 24), (37, 18), (37, 8), (36, -3), off='~'); d.run('_', 4, (37, 16), (47, 17), (57, 17), (66, 15), (76, 15), (86, 15), (99, 15), off='~')
+d.run('_', 3, (70, 16), (70, 27), (70, 33), (66, 38), (57, 42), (46, 43), (42, 39), (39, 34), (36, 29), off='~')
+G = lambda k, *p: d.area(k, *p, on='.')
+G('a', (12, 10), (18, 8), (27, 9), (30, 12), (31, 17), (24, 18), (20, 13), (14, 13), (11, 14)); G('a', (42, 4), (51, 3), (57, 6), (56, 12), (47, 13), (42, 10)); G('a', (43, 20), (57, 20), (55, 23), (47, 23)); d.area('a', (47, 26), (57, 26), (57, 27), (47, 27), on='.#'); G('a', (62, 11), (69, 12), (66, 13), (61, 13)); G('a', (75, 18), (88, 18), (95, 20), (95, 27), (84, 26), (77, 22))
+G('b', (38, 39), (42, 42), (41, 46), (33, 47), (37, 45)); G('b', (10, 44), (18, 42), (24, 39), (28, 39), (18, 45), (10, 49), (4, 51), (3, 47)); G('b', (50, 34), (58, 31), (59, 32), (50, 36), (46, 39), (45, 37)); G('b', (64, 34), (67, 30), (67, 33), (60, 38), (53, 39), (58, 37)); G('b', (80, 37), (89, 36), (94, 41), (90, 44), (80, 44), (79, 40))
+G('r', (0, 35), (9, 34), (15, 36), (14, 42), (6, 45), (0, 44)); G('r', (0, 24), (12, 23), (20, 25), (16, 27), (0, 27)); G('r', (40, 27), (45, 31), (52, 32), (46, 35), (42, 33)); G('r', (46, 43), (60, 42), (62, 46), (54, 51), (44, 50)); G('r', (72, 27), (77, 30), (84, 33), (80, 36), (71, 36)); G('r', (64, 40), (70, 38), (70, 45), (63, 46)); G('r', (25, 32), (34, 32), (36, 37), (30, 38)); G('r', (18, 50), (28, 48), (34, 51), (30, 52), (17, 53))
+COVER = d.text()
+KEY = dict(a='tg_straw', r='tg_rust', b='tg_ash')
 G4 = [[K.P1('S_f1'), K.P1('S_f0')], [K.P1('S_f3'), K.P1('S_f1')]]
 h = Sketch(96, 60, 60, rock('bone'), "0-59| 0", COVER, KEY, wood=['x_dead_bone'], water=('auto', 'Still water', 'rejuvenation'), roads=[('street', 'pale')], steps='bone', shade='e', hedge='char', ground=G4)
-Y, X = np.mgrid[0:60, 0:96]; g = h.c != '#'; h.wild[:] = False
-def scarp(top, n, *runs):
-    for i in range(n): h.level(top - i, *[(max(0, a - i), min(95, b + i), y + i) for a, b, y in runs])
-scarp(4, 4, (0, 30, 19), (31, 61, 21), (62, 95, 20)); d = ND.distance_transform_cdt(~np.pad(g, 1, mode='edge'), 'chessboard')[1:-1, 1:-1]; h.ht = h.ht + np.minimum(d, 3); h.ridges = True; h.settle()
-road = np.array([[c == '_' for c in r] for r in h.c])
-def bar(cx, cy, w, t):
-    """a sandbar: long, low, bent like the edge of a wave"""
-    m = np.zeros((60, 96), bool)
-    for x in range(int(cx - w), int(cx + w) + 1):
-        if 0 <= x < 96: y = cy - int(round(((x - cx) / w) ** 2 * 2.4)); m[y - t:y + 1, x] = True
-    m &= (h.ht == 0) & ~(h.c == '~') & ~road & g; h.raise_(1, ND.binary_opening(m, np.ones((3, 3))))
-for b in ((9, 40, 7, 3), (30, 46, 7, 2), (48, 45, 7, 3), (64, 34, 5, 3), (68, 41, 6, 3), (84, 31, 7, 3), (86, 41, 6, 3), (24, 34, 0, 0), (52, 50, 0, 0), (8, 26, 6, 2), (30, 26, 4, 2), (51, 25, 7, 2) if 0 else (50, 25, 0, 0), (84, 27, 7, 2), (6, 46, 0, 0)):
-    if b[2]: bar(*b)
-h.wet &= h.ht == 0; h.wild = ~g & (h.ht % 4 == 3)
-h.flight(16, 19, 4, 4, 'bone'); h.flight(36, 21, 4, 4, 'bone'); h.flight(70, 20, 4, 4, 'bone'); h.planks(38, 35, 57, 37, 'pier')
-for x in (20, 23, 29, 32, 35): h.put('pf_whalebone', x, 34); h.put('pf_whalebone', x, 39)              # the ship: her ribs, port and starboard
-h.put('wr_tower_wreck', 17, 37) if 0 else None
-for n, x, y in (('pf_signpost', 89, 13), ('pf_signpost', 43, 17), ('pf_signpost', 5, 32), ('wr_tent_bone', 40, 15) if 0 else ('wr_tent_bone', 41, 11), ('hb_crates4', 45, 13), ('fw_brazier', 37, 17), ('pf_well', 60, 13) if 'pf_well' in K.STAMPS else ('hb_barrel2', 60, 14), ('hb_boat1', 24, 41), ('hb_boat2', 9, 34), ('hb_boat2', 47, 38), ('hb_boat2', 21, 8), ('hb_boat1', 48, 33), ('pf_anchor', 37, 36), ('pf_anchor', 30, 18) if 0 else ('hb_boxes', 13, 26), ('wr_tent_bone', 5, 25), ('wr_bonecart', 11, 28), ('wr_ban_bone', 34, 14) if 'wr_ban_bone' in K.STAMPS else ('fw_ban_i', 33, 13), ('wr_tent_bone', 76, 40), ('wr_bonecart', 68, 43), ('sh_crates', 72, 44), ('pf_minemouth', 81, 7), ('fw_brazier', 80, 9), ('fw_brazier', 84, 9),
-                ('x_dead_bone', 28, 8), ('x_dead_bone', 50, 8), ('x_dead_bone', 78, 9), ('x_dead_bone', 88, 26) if 0 else ('x_dead_bone', 90, 33), ('x_dead_bone', 44, 24), ('x_dead_bone', 2, 36) if 0 else ('x_dead_bone', 58, 46), ('x_dead_bone', 25, 1) if 0 else ('x_dead_bone', 47, 2), ('x_boulder_salt', 30, 6), ('x_boulder_salt', 18, 10), ('x_boulder_salt', 55, 13), ('x_boulder_salt', 65, 13), ('x_boulder_salt', 88, 18), ('x_boulder_salt', 13, 37), ('x_boulder_salt', 40, 47), ('x_boulder_salt', 58, 30), ('x_boulder_salt', 76, 29), ('x_boulder_salt', 90, 45), ('x_boulder_salt', 27, 49), ('x_boulder_salt', 5, 42), ('wr_bones1', 33, 32), ('wr_bones0', 47, 48), ('wr_bones1', 79, 36), ('wr_bones0', 12, 24)): h.put(n, x, y)
-if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)
+for i in range(4): edge(h, 4 - i, *[(max(0, x - (i if 41 < x < 58 else 0) + (i if x in (60, 74, 78, 84) else 0)), y + i + (2 if i > 1 and x in (46, 56) else 0)) for x, y in ((0, 18), (12, 19), (26, 20), (33, 21), (41, 21), (46, 24), (56, 24), (60, 20), (74, 20), (78, 24), (84, 28))])
+mass(h, 4, 3, (-4, -4), (30, -4), (29, 3), (24, 6), (16, 4), (8, 8), (6, 15), (-4, 14)); mass(h, 4, 3, (44, -4), (100, -4), (100, 7), (91, 6), (88, 2), (78, 2), (74, 6), (64, 7), (60, 2), (52, -1)); mass(h, 0, 4, (-4, 64), (-4, 53), (6, 57), (28, 55), (44, 58), (58, 56), (70, 51), (90, 48), (100, 43), (100, 64))
+h.wild &= (h.ht % 4 == 0) | (h.ht == 7); h.ridges = True; h.settle(); h.wet &= (h.c == '~') & (h.ht == 0)
+h.flight(35, 21, 4, 4, 'bone'); h.flight(69, 20, 3, 4, 'bone')
+for x in (21, 24, 27, 30): h.put('pf_whalebone', x, 34); h.put('pf_whalebone', x, 38)              # the ship: her ribs, port and starboard, half in what's left of the water
+for n, x, y in (('pf_signpost', 89, 13), ('pf_signpost', 43, 17), ('pf_signpost', 5, 32), ('pf_minemouth', 81, 7), ('wr_ban_bone', 34, 14), ('wr_ban_bone', 33, 3), ('wr_ban_bone', 39, 3), ('wr_ban_bone', 91, 12), ('wr_tent_bone', 40, 11), ('hb_crates4', 44, 13), ('fw_brazier', 34, 19), ('fw_brazier', 39, 19), ('fw_brazier', 34, 26), ('fw_brazier', 68, 18), ('fw_brazier', 72, 18), ('fw_brazier', 72, 25), ('pf_well', 60, 11),
+                ('hb_boat1', 24, 9), ('hb_boat2', 52, 21), ('hb_boat1', 12, 25), ('hb_boat2', 84, 39), ('hb_boat1', 52, 35), ('wr_bones0', 71, 43), ('hb_boat1', 6, 40), ('pf_anchor', 34, 36), ('wr_tent_bone', 5, 25), ('wr_bonecart', 11, 27), ('wr_tent_bone', 73, 39), ('wr_bonecart', 67, 42), ('sh_crates', 77, 43), ('hb_boxes', 22, 27), ('hb_barrel2', 46, 14),
+                ('x_boulder_salt', 41, 45), ('x_boulder_salt', 9, 45), ('x_boulder_salt', 63, 39), ('x_boulder_salt', 90, 34), ('x_boulder_salt', 29, 24), ('x_boulder_salt', 48, 26), ('x_boulder_salt', 53, 26), ('wr_bones1', 50, 27), ('x_boulder_salt', 85, 11), ('x_boulder_salt', 32, 8), ('x_boulder_salt', 74, 47), ('x_boulder_salt', 38, 50), ('wr_bones1', 33, 32), ('wr_bones0', 15, 38), ('wr_bones1', 86, 34), ('cs_kelp0', 60, 36), ('cs_kelp1', 40, 38), ('cs_kelp0', 16, 43), ('cs_shell0', 65, 34), ('cs_shell1', 43, 36), ('cs_shell0', 14, 50), ('cs_shell1', 92, 44)): h.put(n, x, y)
+for x, y in ((22, 6), (47, 6), (56, 9), (64, 10), (28, 13), (77, 19), (90, 22), (83, 24), (4, 36), (12, 40), (55, 46), (48, 48), (79, 31), (75, 28), (33, 34), (65, 42), (42, 30), (22, 51), (92, 9)): h.tree('x_dead_bone', x, y)
+if __name__ == '__main__':
+    print([(x, [y for y in range(1, 60) if h.ht[y, x] != h.ht[y - 1, x]]) for x in (35, 38, 69, 71)])
+    h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

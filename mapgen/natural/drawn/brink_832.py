@@ -1,64 +1,38 @@
-"""The Brink (832).  The idea: a seafront with no sea.  One long terrace of grand hotels all looking the same way, a promenade under them as wide as a square, a brass rail the whole
-length of it, and past the rail there isn't anything.  0 is the drop, 3 the promenade, 4 the hotels' terrace."""
+"""The Brink (832).  The idea: a seafront with no sea.  It was built round a bay, so everything bends the way a bay does: a crescent of grand hotels stepping round it, a promenade under them, a
+brass rail the whole length of it, and past the rail there isn't anything.  A piece of the same promenade hangs out there with its lamp still standing.  0 is the drop, 3 the promenade, 4 the
+hotels' terrace; the park's behind them, where you don't have to look at it."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
-COVER = '''
-0-55| 0 '*88
-// ----- the terrace of hotels
-5-15| 12 .*62
-0-5| 56 .*17
-// ----- the promenade
-16-31| 0 .*88
-32-33| 6 .*20
-32-33| 58 .*22
-34-37| 60 .*16
-// ----- the bay with the two telescopes
-32-38| 34 .*20
-39-40| 37 .*14
-// ----- the lift-head's balcony, hung underneath
-42-48| 54 .*24
-// ----- pavings
-0-14| 63 _*5
-12-14| 14 _*58
-14-21| 20 ____
-14-21| 39 ____
-14-21| 63 _*5
-21-28| 0 _*88
-28-39| 42 ____
-28-37| 68 ____
-43-46| 56 _*20
-// ----- gardens
-17-19| 4 p*7
-17-19| 28 b*8
-17-19| 48 v*8
-17-19| 74 p*8
-30-32| 10 v*8
-30-32| 24 b*7
-30-32| 60 p*6
-30-31| 76 v*7
-35-37| 35 v*4
-35-37| 48 b*4
-2-4| 57 p*4
-44-46| 72 .
-'''
+d = Canvas(88, 56, "'"); A = lambda k, *p: d.area(k, *p, on="'.#"); R = lambda *p: A('.', *p)
+A('#', (-1, -1), (88, -1), (88, 20), (-1, 20))
+R((-1, 18), (8, 17), (13, 14), (13, 7), (18, 8), (19, 12), (56, 13), (59, 8), (59, -1), (72, -1), (72, 6), (76, 12), (82, 16), (88, 17), (88, 30), (82, 31), (78, 33), (74, 37), (62, 37), (57, 33), (54, 38), (50, 41), (40, 41), (36, 37), (27, 33), (18, 33), (8, 36), (-1, 35))
+R((58, 45), (77, 45), (80, 47), (76, 50), (62, 51), (57, 48)); R((9, 45), (20, 43), (26, 45), (22, 49), (12, 49)); 
+# ---- the promenade, round the bay; the hotels' own street; and the ways between
+d.run('_', 5, (-3, 25), (8, 24), (20, 26), (32, 29), (46, 29), (58, 26), (70, 23), (80, 24), (91, 24)); d.run('_', 3, (17, 14), (28, 15), (38, 17), (54, 17), (62, 15), (74, 14)); d.run('_', 5, (65, -3), (65, 12), (65, 24))
+d.run('_', 4, (22, 14), (22, 26)); d.run('_', 4, (41, 16), (41, 28)); d.run('_', 4, (46, 29), (46, 40)); d.run('_', 4, (70, 23), (70, 41)); d.run('_', 3, (60, 47), (76, 47)); d.run('_', 4, (70, 44), (70, 47)); d.run('_', 3, (12, 46), (23, 46))
+G = lambda k, *p: d.area(k, *p, on='.')
+G('p', (0, 18), (10, 17), (18, 19), (18, 22), (8, 21), (0, 22)); G('b', (26, 19), (37, 20), (37, 25), (30, 24), (26, 23)); G('v', (45, 20), (56, 20), (60, 18), (61, 22), (52, 25), (45, 25)); G('p', (72, 17), (82, 18), (87, 19), (87, 21), (76, 20), (72, 20)); G('b', (75, 9), (80, 15), (74, 15))
+G('v', (0, 29), (10, 28), (18, 30), (16, 32), (8, 34), (0, 33)); G('p', (24, 31), (32, 33), (36, 36), (42, 34), (42, 40), (40, 40), (36, 35)); G('b', (49, 33), (55, 30), (56, 33), (53, 37), (50, 39)); G('v', (59, 30), (67, 28), (67, 34), (61, 34)); G('p', (74, 28), (87, 27), (86, 29), (78, 31), (74, 35)); G('p', (59, 49), (76, 49), (70, 51), (60, 51)); G('b', (11, 48), (22, 48), (20, 49), (13, 49)); G('v', (61, 1), (62, 5), (60, 9)) 
+COVER = d.text()
 KEY = dict(v='tg_violet', b='tg_ash', p='tg_pink')
 G4 = [[K.P1('L_f1'), K.P1('L_f3')], [K.P1('L_f0'), K.P1('L_f2')]]
-h = Sketch(88, 56, 60, rock('chalk'), "0-55| 0", COVER, KEY, water=('auto', 'Still water', 'rejuvenation'), roads=[('street', 'dusk')], steps='chalk', shade='n', ground=G4)
-isles(h, higher=((12, 0, 73, 15),)); grate(h, 68, 71, 38, 42, False)
-for x, w in ((20, 4), (39, 4), (63, 5)): h.flight(x, 15, w, 1, 'chalk')
-g = h.c != "'"; R = K.P1('lm_railing_m')                                                               # the rail: wherever the ground stops on the side with the view
-for y in range(16, 55):
-    for x in range(88):
-        if g[y, x] and not g[y + 1, x] and not 67 < x < 72 and y != 48: h.raws.append((2, x, y, R))
-x = 19                                                                                                 # the hotels, shoulder to shoulder
-for n in ('th_p', 'th_ac', 'th_aa', 'th_x', 'th_ac', 'th_p', 'th_aa', 'th_ac', 'th_i'):
+h = Sketch(88, 56, 60, rock('chalk'), "0-55| 0", COVER, KEY, wood=['x_tree_night', 'x_pine_night', 'x_tree_night'], water=('auto', 'Still water', 'rejuvenation'), roads=[('street', 'dusk')], steps='chalk', shade='n', hedge='night', ground=G4)
+isles(h); T = np.zeros((56, 88), bool)
+for x in range(88): T[:int(round(np.interp(x, (12, 18, 27, 32, 36, 56, 60, 68, 78), (15, 16, 16, 18, 19, 19, 17, 17, 14)))) + 1, x] = True
+T[:, :12] = T[:, 80:] = False; h.raise_(4, T & (h.ht == 3)); h.settle(); grate(h, 68, 71, 37, 44, False)
+for x, y, w in ((20, 16, 4), (39, 19, 4), (63, 17, 5)): h.flight(x, y, w, 1, 'chalk')
+g = h.c != "'"; RAILM = K.P1('lm_railing_m')                                                           # the rail: wherever the ground stops on the side with the view
+h.raws += [(2, x, y, RAILM) for y in range(20, 55) for x in range(88) if g[y, x] and not g[y + 1, x] and not (67 < x < 72 and y < 40) and (x, y) != (66, 36)]
+x = 17                                                                                                 # the hotels, shoulder to shoulder, each a step down from the last until the middle and up again after it
+for n in ('th_p', 'th_ac', 'th_aa', 'th_x', 'th_i', 'th_ac', 'th_p', 'th_aa'):
     S = K.STAMPS[n]
-    if x < 63 <= x + S['w']: x = 69
-    if x + S['w'] > 74: break
-    h.put(n, x, 12 - S['h']); x += S['w'] + (0 if x != 13 else 0)
-for x in range(4, 86, 8): h.put('lm_arclamp', x, 18) if not any(a - 2 < x < b + 2 for a, b in ((20, 23), (39, 42), (63, 67))) else None
-for x in range(8, 86, 10): h.put('lm_bench', x, 29) if not 40 < x < 47 and not 66 < x < 73 else None
-for n, x, y in (('lm_viewer', 43, 38), ('lm_viewer', 47, 38), ('lm_viewer', 12, 31), ('lm_viewer', 30, 29) if 0 else ('lm_viewer', 22, 31), ('lm_viewer', 82, 29) if 0 else ('lm_viewer', 62, 31), ('lm_sun', 41, 29) if 0 else ('lm_statue', 36, 33), ('lm_statue', 50, 33), ('pf_signpost', 62, 12), ('pf_signpost', 8, 21), ('lm_kiosk', 33, 18), ('lm_kiosk', 57, 18), ('lm_shelter', 45, 17) if 0 else ('lm_news', 45, 17), ('lm_holo', 25, 17), ('hb_crane', 73, 42) if 0 else ('lm_lift', 58, 41), ('fw_brazier', 56, 42) if 0 else ('hb_boxes', 75, 44), ('lm_topiary', 19, 13), ('lm_topiary', 24, 13), ('lm_topiary', 38, 13), ('lm_topiary', 43, 13), ('lm_topiary', 62, 14) if 0 else ('lm_topiary', 68, 13), ('fw_stone', 66, 35) if 0 else ('fw_stone', 64, 33), ('lm_statue', 14, 8), ('lm_tree', 16, 6)): h.put(n, x, y)
-for x, y in ((6, 44), (24, 48), (36, 6) if 0 else (2, 5), (80, 5), (80, 38), (44, 50)): adrift(h, 'lm_airship', x, y)
-if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)
+    if x + S['w'] > 62: break
+    y = min(int(np.argmax(h.c[8:, q] == '_')) + 8 for q in range(x, x + S['w'])); h.put(n, x, y - S['h']); x += S['w']
+for x, y in ((4, 19), (12, 19), (28, 21), (36, 23), (46, 23), (54, 21), (74, 18), (82, 18), (8, 28), (18, 29), (28, 32), (52, 30), (60, 28), (76, 26), (84, 26), (62, 9), (68, 9), (66, 46) if 0 else (74, 46), (17, 44)): h.put('lm_arclamp', x, y)
+for x, y in ((3, 28), (12, 28), (22, 30), (33, 33), (55, 29), (64, 27), (79, 27), (42, 38), (50, 38), (63, 49), (13, 47) if 0 else (20, 47), (30, 19), (50, 24)): h.put('lm_bench', x, y)
+for n, x, y in (('lm_viewer', 43, 38), ('lm_viewer', 47, 38), ('lm_viewer', 12, 33), ('lm_viewer', 22, 31), ('lm_viewer', 61, 35), ('lm_viewer', 80, 29), ('lm_statue', 38, 34), ('lm_statue', 51, 34), ('pf_signpost', 62, 12), ('pf_signpost', 8, 21), ('lm_kiosk', 34, 21), ('lm_kiosk', 57, 20), ('lm_news', 45, 21), ('lm_holo', 25, 19), ('lm_lift', 61, 44), ('hb_boxes', 77, 46), ('fw_stone', 64, 33), ('lm_statue', 14, 8), ('lm_tree', 15, 10), ('lm_statue', 14, 44), ('lm_topiary', 19, 14), ('lm_topiary', 24, 14), ('lm_topiary', 38, 17), ('lm_topiary', 43, 17), ('lm_topiary', 62, 15), ('lm_topiary', 68, 15), ('lm_topiary', 73, 25), ('lm_topiary', 66, 25) if 0 else ('lm_topiary', 67, 34), ('lm_topiary', 72, 34), ('lm_tree', 78, 15)): h.put(n, x, y)
+for x, y in ((71, 3), (59, 5), (73, 10), (70, 12)): h.tree('x_tree_night', x, y)
+for x, y in ((38, 47), (2, 41), (80, 38), (46, 51), (30, 41)): adrift(h, 'lm_airship', x, y)
+if __name__ == '__main__':
+    h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

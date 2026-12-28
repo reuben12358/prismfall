@@ -131,7 +131,25 @@ class Sketch(Land):
         """a timber quay or pier: planks on the ground itself, so things and people stand on it; the last row has the edge of the boards but for the columns in open_"""
         self.boards.append((x0, y0, x1, y1, open_)); self.clear(x0, y0, x1, y1)
     def clear(self, x0, y0, x1, y1): b = self.box(max(0, x0), max(0, y0), x1, y1); self.wild[b] = False; self.cleared |= b; self.others = [(m & ~b, v) for m, v in self.others]
-    def flight(self, x, y, w=2, n=1, kind='red'): super().flight(x, y, w, n, kind); self.clear(x, y, x + w - 1, y + n - 1)
+    def flight(self, x, y, w=2, n=1, kind='red'): super().flight(x, y, w, n, kind); self.clear(x, y, x + w - 1, y + n - 1); self.meet(x, y, w, n)
+    def meet(self, x, y, w, n, reach=2):
+        """a road comes to its steps exactly as wide as they are, and square on: the last rows above and below take the steps' own columns"""
+        grass = {K.P1(v) for v in self.key.values() if isinstance(v, str) and v.startswith('tg_')}
+        for spec, m in self.roads:
+            for rows in (range(y - 1, y - reach - 2, -1), range(y + n, y + n + reach + 1)):
+                for k, r in enumerate(rows):
+                    if not 0 <= r < self.H or not m[r, x:x + w].any(): break
+                    i = x + int(np.argmax(m[r, x:x + w])); a = b = i
+                    while a > 0 and m[r, a - 1]: a -= 1
+                    while b < self.W - 1 and m[r, b + 1]: b += 1
+                    if b - a + 1 > w + 4: break                                                       # a square or a crossing, not a road coming in
+                    if k == reach and (min(b, x + w - 1) - max(a, x) >= min(w, 2) - 1 or self.wet[r, x:x + w].any()): break
+                    if k < reach:
+                        for q in range(a, b + 1):
+                            if not x <= q < x + w: m[r, q] = False; self.c[r, q] = '.'
+                    for q in range(x, min(self.W, x + w)):
+                        if not self.wet[r, q] and not self.wild[r, q]: m[r, q] = True; self.c[r, q] = '_'
+                    self.singles = [t for t in self.singles if not (t[0] in grass and t[2] == r and x <= t[1] < x + w)]
     def late(self, L):
         super().late(L); top, body, end = (7964, 7965, 7966), (7972, 7973, 7974), (7980, 7981, 7982)
         for x0, y0, x1, y1, op in self.boards:
