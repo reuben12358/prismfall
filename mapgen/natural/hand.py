@@ -199,6 +199,7 @@ class Hand:
             else: self.ink_stamp(L, *it[3:])
         if hasattr(self, 'brush'): self.brush(L, RD.tilesets()[self.tid])
         if self.green.any() and not getattr(self, 'other', None): self.mix(L, wet, cl)
+        if getattr(self, 'dyes', None): self.dye(L)
         self.out = RC.resolve(L, self.tid); return self.out
 
     def cells(self, it):

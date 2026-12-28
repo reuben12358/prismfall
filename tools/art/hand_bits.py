@@ -143,6 +143,13 @@ def main():
             for t in sets: t['passages'][n], t['priorities'][n], t['terrain_tags'][n] = 0, 0, 0
             stamps['st_%s%d' % (name, i)] = dict(w=1, h=1, layers=[[[0]], [[n]], [[0]]], door=None, src=['own', 0, 'steps']); n += 1
     assert n <= 28000, n
+    m = 26542                                                                                               # what the dye-works rinse into the river: see-through, soft where a colour stops.  One for every way it can cover a tile (its four corners)
+    for k, rgb, al in (('r', (206, 40, 58), 0.56), ('b', (54, 34, 190), 0.56), ('y', (250, 206, 40), 0.66)):
+        for c in range(1, 16):
+            a, b, d, e = c >> 3 & 1, c >> 2 & 1, c >> 1 & 1, c & 1; q = np.zeros((32, 32, 4), np.uint8); q[..., :3] = rgb
+            v = (a * (1 - X) + b * X) * (1 - Y) + (d * (1 - X) + e * X) * Y; q[..., 3] = (np.clip(v * 1.5 - 0.25, 0, 1) * al * 255).round(); y, x = cell(m); sheet[y:y + 32, x:x + 32] = q
+            for t in sets: t['passages'][m], t['priorities'][m], t['terrain_tags'][m] = 15, 0, 7
+            stamps['dy_%s%d' % (k, c)] = dict(w=1, h=1, layers=[[[0]], [[m]], [[0]]], door=None, src=['own', 0, 'dye in the water']); m += 1
     for t in sets: t['passages'][26107] = 0                                                               # the door of the recoloured sheds (house_roofs.py): it stood shut
     im = Image.fromarray(sheet)
     for s in SHEETS: im.save(s)

@@ -6452,5 +6452,20 @@ Reuben on 80: "definitely on the right path, continue with the rest of the maps,
 - Lacecliff has white cliffs three steps tall, and sea arches. The small cove opens only behind its tide rock.
 - On Marram Down the sledge run can be seen all the way from the beacon to the beach.
 
-**81.4 Tiles** (`tools/art/hand_bits.py`, 27000 to 27952): dark wood floors for grass, snow, earth and slate (`wf_`), the one-tile cliff in eleven kinds of rock (`rk_`), steps to match (`st_`). Recolours and shading of what we had, nothing drawn. **Free: 26542 to 26999, and 27953 to 27999. That's nearly the end of this sheet**, so tell me before you add a big set.
+**81.4 Tiles** (`tools/art/hand_bits.py`, 27000 to 27952): dark wood floors for grass, snow, earth and slate (`wf_`), the one-tile cliff in eleven kinds of rock (`rk_`), steps to match (`st_`). Recolours and shading of what we had, nothing drawn. **Free: see 82.3. That's nearly the end of this sheet**, so tell me before you add a big set.
+
+---
+
+## 82. The Weavers' Road is in the game (Claude, 2026-12-28)
+
+**82.1 In now:** the Grey Saltings 541, the Dyers' Ford 552, Thistledown Lea 540, Gossamer Wood 524, Briarwick 120. Same rules as 81: no event moved, puzzle courts untouched, the drawings are in `mapgen/natural/drawn/`.
+
+**82.2 What each one is about now:**
+- **The Grey Saltings** is a tidal marsh. The road keeps to the banks between the creeks, and the salt pans and the chalk hill are the only dry ground of any size.
+- **The Dyers' Ford** runs in three colours. Red, blue and yellow come off the three dye houses, each with its own coloured roof, and the river carries all three side by side past the ford.
+- **Thistledown Lea** is the manor's park. The house stands on a rise at the head of its own avenue and the river closes the park off below.
+- **Gossamer Wood** is solid silk wood with the road cut through it. The further in, the more web.
+- **Briarwick** has its oldest tree (the Loomhouse Gym) on the shelf at the head of the main street, so you see it from the south gate. The Poke Center has a red roof and the Mart a blue one, like the other towns. The market posters, stalls, looms and washing are where they were.
+
+**82.3 Tiles:** see-through dye tints at 26542 to 26586 (`dy_`). **Free now: 26587 to 26999 and 27953 to 27999.**
 

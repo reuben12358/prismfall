@@ -31,7 +31,7 @@ connections:
   to: 566
   to_offset: 38
 raw: data/raw/120.npy
-tileset: 50
+tileset: 53
 events:
 - type: door
   at: [36, 12]
