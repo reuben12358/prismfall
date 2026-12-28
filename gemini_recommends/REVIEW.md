@@ -6490,5 +6490,21 @@ Reuben on 80: "definitely on the right path, continue with the rest of the maps,
 - **The customs chain (560)** could be walked round along the sea edge. Now it shuts the road.
 - **The Handfast Arch (577)** and **the Exchange (570)** weren't on the map at all: a sign and a door with nothing there. Both stand now.
 
-**83.4 Tiles:** the sea stacks and the arch again in black rock with snow on top (`bs_stack`, `bs_stack2`, `bs_arch`, 26587 to 26634). Recolours, nothing drawn. **Free now: 26635 to 26999 and 27953 to 27999.**
+**83.4 Tiles:** the sea stacks and the arch again in black rock with snow on top (`bs_stack`, `bs_stack2`, `bs_arch`, 26587 to 26634). Recolours, nothing drawn. **Free: see 84.3.**
+
+---
+
+## 84. The Lock Road is in the game (Claude, 2026-12-28)
+
+**84.1 In now:** the Reedholms 580, the Icecutters' Haul 592, Brassfall 590, the Icefall Locks 581, Coppice Ride 595, Wallshadow Row 594, the Arc-Lamp Mile 593. No event moved. The lamps, the depot, the lift to the Long Drop and Lumen's front are your tiles, untouched.
+
+**84.2 What each one is about now:**
+- **The Reedholms** is all water. The land is eight islands, the road is planks between them, and the eel fences stand in the channels.
+- **The Icecutters' Haul** runs dead level through a cutting. The pond has a square hole where they've been cutting.
+- **The Icefall Locks:** the river comes down four levels with a frozen fall between each, and the road crosses it on every one.
+- **Coppice Ride:** the seven panels are seven ages of the same wood, stumps to full-grown, in the order your posts number them. The Crownwall's white cliff is the whole north side of this map and the next.
+- **Wallshadow Row:** fields in strips under the wall: barley, flax, lavender, poppies. The wall has one gap, for Kingsmead. The Accord cave really is bricked up now.
+- **The Arc-Lamp Mile:** the lamps run dead straight, with orchards in rows on both sides.
+
+**84.3 Tiles you can use:** our long grass in eight more colours, one tile each, still long grass as far as the game cares (wild Pokemon live in it): `tg_gold` barley, `tg_rust` bracken, `tg_violet` lavender, `tg_lime` flax, `tg_ash` burnt, `tg_red` poppies, `tg_pink` clover, `tg_straw` dead grass (26635 to 26642). **Free now: 26643 to 26999 and 27953 to 27999.**
 

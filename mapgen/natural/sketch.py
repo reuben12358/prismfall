@@ -106,9 +106,11 @@ class Sketch(Land):
                 if c and not L[2, y, x]: L[2, y, x] = K.P1('dy_%s%d' % (k, c))
                 elif c and self.full(L[1, y, x]): L[0, y, x], L[1, y, x] = L[1, y, x], K.P1('dy_%s%d' % (k, c))
 
-    def lay(self, mid, x0, y0, x1, y1, skip=()):
-        """only what stood on the ground there: a wreck, a stage"""
-        self.keep(mid); self.laid = getattr(self, 'laid', []) + [(x0, y0, x1, y1, set(skip))]
+    def lay(self, mid, x0, y0, x1, y1, skip=(), only=None):
+        """only what stood on the ground there: a wreck, a stage.  only=[stamps]: just these"""
+        self.keep(mid)
+        if only: skip = set(range(384, 28000)) - {v for n in only for l in K.STAMPS[n]['layers'] for r in l for v in r}
+        self.laid = getattr(self, 'laid', []) + [(x0, y0, x1, y1, set(skip))]
 
     def porch(self, x, y, w, n, kind='red'):
         """steps laid over a house's front: n rows of them, w wide"""

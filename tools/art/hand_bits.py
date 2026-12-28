@@ -160,6 +160,13 @@ def main():
             for t in sets: t['passages'][m], t['priorities'][m], t['terrain_tags'][m] = t['passages'][t0], t['priorities'][t0], t['terrain_tags'][t0]
             m += 1
         stamps[new] = dict(w=S['w'], h=S['h'], layers=[[[made[v] for v in row] for row in l] for l in S['layers']], door=None, src=['own', 0, old + ' in black rock and snow'])
+    y, x = cell(4838); q0 = sheet[y:y + 32, x:x + 32].copy(); u = q0[..., :3].astype(float) @ (0.299, 0.587, 0.114); on = q0[..., 3] > 0; lo, hi = np.percentile(u[on], (2, 98)); k = np.clip((u - lo) / (hi - lo), 0, 1) * 4; j = np.minimum(k.astype(int), 3); f = (k - j)[..., None]
+    for name, ramp in dict(gold=[(116, 78, 24), (176, 126, 40), (222, 176, 66), (246, 214, 110), (255, 242, 176)], rust=[(92, 34, 22), (148, 60, 32), (198, 96, 48), (228, 140, 78), (246, 190, 130)], violet=[(52, 34, 96), (92, 64, 150), (136, 102, 196), (182, 150, 224), (224, 204, 246)],
+                           lime=[(56, 92, 24), (96, 140, 36), (142, 186, 58), (188, 220, 98), (226, 244, 160)], ash=[(48, 46, 52), (84, 82, 90), (126, 124, 130), (170, 168, 172), (212, 210, 212)], red=[(98, 18, 30), (158, 30, 42), (208, 54, 58), (234, 106, 92), (250, 176, 150)],
+                           pink=[(120, 38, 80), (180, 70, 122), (222, 114, 160), (244, 164, 196), (255, 216, 230)], straw=[(120, 104, 66), (166, 148, 96), (206, 190, 134), (232, 220, 174), (250, 244, 214)]).items():      # long grass in the colours of what grows there: barley, bracken, lavender, flax, burnt, poppies, clover, dead grass
+        r = np.array(ramp, float); q = q0.copy(); q[..., :3] = np.minimum(np.round((r[j] * (1 - f) + r[j + 1] * f) / 4) * 4, 252); y, x = cell(m); sheet[y:y + 32, x:x + 32] = q
+        for t in sets: t['passages'][m], t['priorities'][m], t['terrain_tags'][m] = t['passages'][4838], t['priorities'][4838], t['terrain_tags'][4838]
+        stamps['tg_' + name] = dict(w=1, h=1, layers=[[[0]], [[m]], [[0]]], door=None, src=['own', 4838, 'long grass recoloured']); m += 1
     assert m < 27000, m; print('small bits end at', m)
     for t in sets: t['passages'][26107] = 0                                                               # the door of the recoloured sheds (house_roofs.py): it stood shut
     im = Image.fromarray(sheet)
