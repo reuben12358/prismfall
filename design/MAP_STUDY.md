@@ -6,6 +6,27 @@ Studied from the map files themselves: the towns, routes and caves of Emerald an
 Tectonic (an Essentials fangame with an open repo). Tiles may come from other games.
 **Layouts never do**: nothing here is traced, only measured.
 
+## Ours next to theirs, measured (2026-12-28, evening). The standard from here on
+
+Reuben: "its not perfect. we should strive for perfection". So the 80 maps drawn by hand were put next to Emerald's 17 biggest routes at the same scale, and counted (`tools/audit/map_habits.py`):
+
+| | ground you can walk on | long grass, of that | tiles in a stand of it | how much of its box it fills | ground 3+ tiles from anything |
+|---|---|---|---|---|---|
+| Emerald's routes | 39% | 16% | 23 | 59% | **6%** |
+| Ours, first drawing | 44% | 6% | 17 | **90%** | **22%** |
+
+What that looks like, and what to do instead:
+
+1. **A row of letters is a box by nature.** Our grass was mats, our ponds were pools, our roads turned at right angles. Theirs are big shapes with a slant, turning one or two tiles at a time. Draw with `Canvas` in `sketch.py`: `area(letter, corners...)` for a wood, a lake or
+   a stand of grass, `run(letter, width, points...)` for a river or a road. You give every corner; it only keeps them on whole tiles.
+2. **One big thing goes through the whole map**, usually water or a cliff, and corner to corner, not side to side. The road bends with it. (Route 119's river, 120's wall.)
+3. **Grass fills corners.** It lies against the wood, the bank or the rock, in stands of 30 to 100, never in the middle of a lawn.
+4. **No lawns.** If a square is more than two steps from everything, the wood comes in, or the grass does. Leave a clearing only round something.
+5. **A cliff's lines part.** Give each line its own `edge()`. They come together at a fall or a stair and drift apart either side, and the shelf that makes has trees on it. A cliff that runs level from one side of the map to the other is a shelf in a shop.
+6. **Lamps, stones and stumps don't fill space.** A lamp stands at a bend. Stones lie in water, at the foot of a face or on a bank.
+
+The first map done to this is the Gloamwood Verge 841. Every other one gets the same, in story order.
+
 ## How the ground is built (2026-12-28). Read this before the rest
 
 Reuben, on the maps below: "I am questioning the damn architecture". He was right, and the fault was one thing under all the others: **our cliffs were the wrong kind.** We drew one wall three tiles tall with a flat lawn on top, and it began and

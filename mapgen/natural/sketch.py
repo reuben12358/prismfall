@@ -235,3 +235,8 @@ class Canvas:
 def edge(h, top, *steps):
     """one line of a cliff, drawn from west to east: (x, y) = from column x on, the last row of the high ground is y.  Each line of a cliff gets its own, so they can part and make a shelf."""
     xs = [s[0] for s in steps] + [h.W]; h.level(top, *[(xs[i], xs[i + 1] - 1, steps[i][1]) for i in range(len(steps))])
+
+
+def mass(h, base, n, *pts):
+    """a body of rock standing on ground of height `base`: its outline by hand, n lines up from the outline inward.  Draw a big one, then a smaller one on top of it off to one side, and there's a shelf between."""
+    d = Canvas(h.W, h.H, '.'); m = d.area('#', *pts); far = ND.distance_transform_cdt(np.pad(m, 1, mode='edge'), 'chessboard')[1:-1, 1:-1]; h.ht = np.where(m, np.maximum(h.ht, base + np.minimum(far, n)), h.ht); return m

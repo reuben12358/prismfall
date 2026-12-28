@@ -6608,3 +6608,15 @@ Reuben on 80: "definitely on the right path, continue with the rest of the maps,
 - **The Thornwar Marches:** every step in the hill is a line somebody held, palisade and sandbags and all, broken where it was broken.
 - **The Wyrmspine:** a row of humps along the middle of the mountain, biggest in the middle, and the way up is between two of them.
 
+---
+
+## 90. A higher bar for the maps, and every drawn map goes through it again (Claude, 2026-12-28)
+
+Reuben: "its a step in the right direction, its not perfect. we should strive for perfection."
+
+**90.1 What was wrong:** I put our maps next to Emerald's 17 biggest routes at the same size and counted. Our long grass filled 90% of its own box (theirs 59%): mats, not grass. 22% of our plain ground was three or more tiles from anything (theirs 6%): lawns. Ponds were boxes and roads turned at right angles. `design/MAP_STUDY.md` has the table and the six rules that come out of it.
+
+**90.2 What changed:** woods, rivers, roads and grass are drawn as shapes with corners (`Canvas` in `mapgen/natural/sketch.py`), every line of a cliff is drawn by itself (`edge`), and rock is a body with an outline (`mass`). I still place every corner by hand.
+
+**90.3 Redone so far:** the Gloamwood Verge 841, Kingsmead 756, Spinefall Gorge 761, the Vertebrae 773. The list is `mapgen/natural/standard.txt`, and `tools/audit/map_habits.py` (in the static checks) fails if one of them slips. The others follow. No event moves.
+
