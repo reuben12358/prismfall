@@ -4,7 +4,9 @@
 773 The Vertebrae
 700 The Hart's Run  open=40 the hill the hart's cut in is weeded, and the horses need the run
 681 Prism Falls
-720 The Thane's Sled-Road  open=30 the frozen sea counts, and it's bare because it's ice
+720 The Thane's Sled-Road  open=15 the ridge where the ice breaks is bare
 780 The Jawbone Ridge
-701 The Hoarwood  open=29 two brooks of ice run through it, and ice is walked on
+701 The Hoarwood  open=19 the glade under the great tree, and the round clearing the rides were cut to
 712 The Whalebone Road
+721 The Mast Glacier  open=15 it's a harbour: the ships need the room
+693 The Briarway  open=15 the drive's four wide, because it's royal

@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-27T17:24:30Z",
-    "base_commit": "74fd7af6",
+    "updated_at": "2026-12-28T17:01:22Z",
+    "base_commit": "4aa5bc7e",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
     "next_id": 77,
@@ -942,23 +942,23 @@
     },
     {
       "id": "PF-76",
-      "col": "blocked",
-      "agent": "reuben",
-      "handoff": "Reuben owns execution",
+      "col": "active",
+      "agent": "claude",
+      "handoff": "Claude owns execution",
       "prio": "P1",
       "cat": "Maps & Sync",
-      "kind": "decision",
+      "kind": "task",
       "discovered_by": "claude",
       "added_date": "2026-12-27",
-      "title": "Hand-drawn maps: Verdigris, the Thornwar Marches, Geode Hollow",
-      "summary": "Three maps drawn by hand, the ground rebuilt 2026-12-28 the way the real games build cliffs (design/MAP_STUDY.md, first section), walked and filmed in the engine. Reuben 2026-12-28: definitely on the right path, continue. Road 1 (100, 520, 521, 522, 527, 528) is in the game; the rest follow in story order. Once Reuben likes them they go in with their people and doors moved, and the rest follow one at a time from Chapter 1.",
+      "title": "Hand-drawn maps: the whole game, to the standard of the real ones",
+      "summary": "81 maps are drawn by hand and in the game: roads 1 to 18. Reuben 2026-12-28: a step in the right direction, not perfect, strive for perfection. So they were measured against Emerald's routes (design/MAP_STUDY.md) and every one gets redrawn to that standard. 12 done so far: mapgen/natural/standard.txt has the list, tools/audit/map_habits.py holds them to it. Next: the other 69, then road 19 (892, 880, 893), then the towns.",
       "details": [
-        "Three maps drawn by hand, the ground rebuilt 2026-12-28 the way the real games build cliffs (design/MAP_STUDY.md, first section), walked and filmed in the engine. Reuben 2026-12-28: definitely on the right path, continue. Road 1 (100, 520, 521, 522, 527, 528) is in the game; the rest follow in story order. Once Reuben likes them they go in with their people and doors moved, and the rest follow one at a time from Chapter 1."
+        "81 maps are drawn by hand and in the game: roads 1 to 18. Reuben 2026-12-28: a step in the right direction, not perfect, strive for perfection. So they were measured against Emerald's routes (design/MAP_STUDY.md) and every one gets redrawn to that standard. 12 done so far: mapgen/natural/standard.txt has the list, tools/audit/map_habits.py holds them to it. Next: the other 69, then road 19 (892, 880, 893), then the towns."
       ],
       "refs": [
-        "gemini_recommends/REVIEW.md 79"
-      ],
-      "blocker": "Reuben's eye on the three pictures"
+        "gemini_recommends/REVIEW.md 82 to 90",
+        "design/MAP_STUDY.md"
+      ]
     }
   ],
   "done": [

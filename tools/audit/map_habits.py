@@ -17,7 +17,9 @@ def ours(i, T=RD.tilesets()):
     m = M.load_file(os.path.join(ROOT, 'maps_out', 'Data', 'Map%03d.rxdata' % i)); L = m.data.data; P = T[m.tileset_id]; pas, pri, tag = (np.array(P[k]) for k in ('passages', 'priorities', 'terrain_tags'))
     ok = np.ones(L.shape[1:], bool); dec = ~ok
     for z in (2, 1, 0): t = L[z]; d = (t > 0) & ~dec & (pri[t] == 0) & (tag[t] != 13); ok &= ~(d & ((pas[t] & 15) == 15)); dec |= d
-    g = np.isin(tag[L], (2, 3, 10)).any(0); wet = np.isin(tag[L], (5, 6, 7, 8, 9)).any(0); return nums(ok & ~wet & dec, g & ok & ~wet)
+    g = np.isin(tag[L], (2, 3, 10)).any(0); wet = np.isin(tag[L], (5, 6, 7, 8, 9)).any(0)
+    for k, n in enumerate(P['autotile_names'], 1): wet |= ('Frozen' in str(n)) & ((L >= 48 * k) & (L < 48 * k + 48)).any(0)          # a frozen lake is a lake, whoever can stand on it
+    return nums(ok & ~wet & dec, g & ok & ~wet)
 
 if __name__ == '__main__':
     N = os.path.join(ROOT, 'mapgen', 'natural'); L = [l for l in open(os.path.join(N, 'standard.txt'), encoding='utf-8') if l[:1].isdigit()]; std = {int(l.split()[0]): int((re.search(r'open=(\d+)', l) or [0, 14])[1]) for l in L}

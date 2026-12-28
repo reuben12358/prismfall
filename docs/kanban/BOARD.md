@@ -1,7 +1,7 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2026-12-27T17:24:30Z` · **Base Commit:** `74fd7af6` · **Play Build:** `be108b2`
+> **Updated:** `2026-12-28T17:01:22Z` · **Base Commit:** `4aa5bc7e` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
@@ -9,10 +9,10 @@
 | Column | Count |
 | :--- | ---: |
 | **Needs Reuben** (Decisions & ear/visual sign-offs) | 3 |
-| **In Progress / Review** (Active handoffs & live audits) | 2 |
+| **In Progress / Review** (Active handoffs & live audits) | 3 |
 | **Next Up (Ready Now)** (Unblocked immediate work) | 12 |
 | **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 20 |
-| **Blocked / On Hold** (Waiting on decisions or upstream) | 3 |
+| **Blocked / On Hold** (Waiting on decisions or upstream) | 2 |
 | **Total Active Leftover** | **40** |
 | Recently Archived (`done`) | 40 |
 | Stale `TODO_QUOTA.md` Lines Audited | 9 |
@@ -21,11 +21,12 @@
 
 | Agent | Items | Tasks | Bugs | Improvements | Decisions |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| **Reuben** | 4 | 0 | 0 | 0 | 4 |
+| **Reuben** | 3 | 0 | 0 | 0 | 3 |
 | **Gemini · Voice/Canon** | 9 | 5 | 1 | 3 | 0 |
 | **Gemini · Art/Media** | 12 | 2 | 2 | 8 | 0 |
 | **Gemini · Maps/Deploy** | 9 | 4 | 3 | 2 | 0 |
 | **Gemini · Audio** | 2 | 1 | 0 | 1 | 0 |
+| **Claude · Code/Systems** | 1 | 1 | 0 | 0 | 0 |
 | **Joint · Claude+Gemini** | 4 | 2 | 1 | 1 | 0 |
 
 ## Needs Reuben (3)
@@ -37,12 +38,14 @@
 - **[P2 · decision] `PF-05` (Reuben)** Pick Remaining Soundtrack BGMs (52 Unverified Slots) & Anime OSTs (`audio/manifest.tsv`)
   - audio/manifest.tsv has 83 BGM slots: 17 mastered custom tracks, 24 verified, and 52 still marked U (unverified/stock fallback). Anime walk-in pool also awaits Rev 2.1 picks. _(discovered by claude, 2026-12-25)_
 
-## In Progress / Review (2)
+## In Progress / Review (3)
 
 - **[P0 · task] `PF-38` (Claude+Gemini)** Build Approved Multi-Ending & 4-Route Architecture (Ch 13-20) (`TODO_QUOTA.md L16-19`) — **Blocked:** PF-01 — Waiting for Reuben's REVIEW 62.6 rulings (PF-43 v8 reconciliation done in REVIEW 64).
   - Strictly held until Reuben answers REVIEW 62.6 rulings and greenlights implementation order (Route I -> Ruin deltas -> Routes II & III). _(discovered by claude, 2026-12-26)_
 - **[P1 · task] `PF-62` (Gemini Voice)** v9 scriptbook for step 3: Ilana's early scenes, the Act I sightings, Ch4/Ch8 lines, Route I's Ch12/19/20 (`gemini_recommends/REVIEW.md 71`)
   - REVIEW 71.6: Ilana at 149 (Ch1), the Ch4 vault, Ch6 Mirefen and Ch8 Ironreach; the three Act I anomaly sightings; the companion lines for Claude's Ch4/Ch8 hooks; land answers as acts with a cost; Reid's Ch10 return lines; the Altar line; then Route I's Ch12, Ch19 and Ch20 as full scenes with a beat for each companion. _(discovered by gemini, 2026-12-26)_
+- **[P1 · task] `PF-76` (Claude)** Hand-drawn maps: the whole game, to the standard of the real ones (`gemini_recommends/REVIEW.md 82 to 90`)
+  - 81 maps are drawn by hand and in the game: roads 1 to 18. Reuben 2026-12-28: a step in the right direction, not perfect, strive for perfection. So they were measured against Emerald's routes (design/MAP_STUDY.md) and every one gets redrawn to that standard. 12 done so far: mapgen/natural/standard.txt has the list, tools/audit/map_habits.py holds them to it. Next: the other 69, then road 19 (892, 880, 893), then the towns. _(discovered by claude, 2026-12-27)_
 
 ## Next Up (Ready Now) (12)
 
@@ -114,14 +117,12 @@
 - **[P2 · bug] `PF-75` (Gemini Art)** Clean baked purple disc in field_starlight_hd.png & stray white halo pixels in LEADER_DORIAN.png (`graphics/EBDX/Battlebacks/battlebg/field_starlight_hd.png`)
   - field_starlight_hd.png has a low-res floating purple enemy_base disc baked into the HD sky; graphics/Trainers/LEADER_DORIAN.png has 6-7 stray 2x2 white/off-white exterior halo dots clinging to his cane, left fingers, and hair across all 16 frames (triple-sync fix). _(discovered by gemini, 2026-12-27)_
 
-## Blocked / On Hold (3)
+## Blocked / On Hold (2)
 
 - **[P2 · task] `PF-41` (Gemini Audio)** Master & Wire Remaining 52 BGM Slots + Anime Walk-In Cues (`audio/manifest.tsv`) — **Blocked:** PF-05 — Waiting on Reuben's remaining soundtrack & anime OST picks.
   - Once Reuben locks remaining town/route/mood/situational tracks, master every pick to 44.1 kHz Ogg q6 (-14 LUFS, sample-exact loop tags) and wire into manifest.tsv. _(discovered by claude, 2026-12-22)_
 - **[P1 · task] `PF-42` (Gemini Maps)** Consolidated prismfall-play Web Repack (Game.rgss3a + Slices) (`CURRENT_HANDOFF.md L15, L33`) — **Blocked:** PF-02, PF-03 & PF-11-PF-17 — Single-deploy policy: wait for BGM ear-check, V6 OW feedback & voice/map wave.
   - Current live browser build is be108b2 (includes all 129 V6 charsets). Next repack is intentionally held to bundle BGM locks + voice/map polish into ONE clean deploy. _(discovered by gemini, 2026-12-26)_
-- **[P1 · decision] `PF-76` (Reuben)** Hand-drawn maps: Verdigris, the Thornwar Marches, Geode Hollow (`gemini_recommends/REVIEW.md 79`) — **Blocked:** Reuben's eye on the three pictures
-  - Three maps drawn by hand, the ground rebuilt 2026-12-28 the way the real games build cliffs (design/MAP_STUDY.md, first section), walked and filmed in the engine. Reuben 2026-12-28: definitely on the right path, continue. Road 1 (100, 520, 521, 522, 527, 528) is in the game; the rest follow in story order. Once Reuben likes them they go in with their people and doors moved, and the rest follow one at a time from Chapter 1. _(discovered by claude, 2026-12-27)_
 
 ## Recently Completed (40)
 
