@@ -5,3 +5,6 @@
 700 The Hart's Run  open=40 the hill the hart's cut in is weeded, and the horses need the run
 681 Prism Falls
 720 The Thane's Sled-Road  open=30 the frozen sea counts, and it's bare because it's ice
+780 The Jawbone Ridge
+701 The Hoarwood  open=29 two brooks of ice run through it, and ice is walked on
+712 The Whalebone Road

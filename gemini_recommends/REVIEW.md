@@ -6618,5 +6618,5 @@ Reuben: "its a step in the right direction, its not perfect. we should strive fo
 
 **90.2 What changed:** woods, rivers, roads and grass are drawn as shapes with corners (`Canvas` in `mapgen/natural/sketch.py`), every line of a cliff is drawn by itself (`edge`), and rock is a body with an outline (`mass`). I still place every corner by hand.
 
-**90.3 Redone so far:** the Gloamwood Verge 841, Kingsmead 756, Spinefall Gorge 761, the Vertebrae 773, the Hart's Run 700, Prism Falls 681, the Sled-Road 720. The list is `mapgen/natural/standard.txt`, and `tools/audit/map_habits.py` (in the static checks) fails if one of them slips. The others follow. No event moves.
+**90.3 Redone so far:** the Gloamwood Verge 841, Kingsmead 756, Spinefall Gorge 761, the Vertebrae 773, the Hart's Run 700, Prism Falls 681, the Sled-Road 720, the Jawbone Ridge 780, the Hoarwood 701, the Whalebone Road 712. The list is `mapgen/natural/standard.txt`, and `tools/audit/map_habits.py` (in the static checks) fails if one of them slips. The others follow. No event moves.
 
