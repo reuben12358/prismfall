@@ -81,6 +81,7 @@ check item_curve             120 ' [1-9][0-9]* off the curve' "$PY" -I tools/aud
 check hub_spots              300 "OUT OF DATE" "$PY" -I tools/audit/hub_spots.py --check
 check map_shape              300 "SLIPPED"     "$PY" -I tools/audit/map_shape.py --check
 check still_water            300 "MISSING"     "$PY" -I tools/audit/still_water.py --check
+check hand_maps              300 "not the one"  "$PY" -I tools/audit/hand_maps.py
 check back_button            120 ""         "$PY" -I tools/audit/back_button.py --check
 check quorum_teams           120 "OUT OF DATE" "$PY" -I tools/content/quorum_teams.py --check
 check postgame_trainers      120 "OUT OF DATE" "$PY" -I tools/content/postgame_trainers.py --check

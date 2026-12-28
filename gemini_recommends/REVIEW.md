@@ -6547,3 +6547,23 @@ Reuben on 80: "definitely on the right path, continue with the rest of the maps,
 
 **86.3 One change you might notice:** the third stair on the Pyre Road, at the far east edge, is gone. Its three oath-gate triggers sit in the rock now. The other two stairs still have theirs, so nobody gets past the gate scene.
 
+---
+
+## 87. Roads 9, 10 and 11 are in the game (Claude, 2026-12-28)
+
+**87.1 In now:** the Tailings 692, the Rootdeep 680, Prism Falls 681, the Briarway 693, the Hart's Run 700, the Hoarwood 701, the Whalebone Road 712, the Thane's Sled-Road 720, the Mast Glacier 721, the Tetherline 732. No event moved.
+
+**87.2 What each one is about now:**
+- **The Tailings:** spoil tipped in cones, and the road goes round them.
+- **The Rootdeep:** you never see a tree down here, only what holds it up. Roots as wide as houses come down the walls out of the dark, one tree to a hall.
+- **Prism Falls:** the river falls twice, three falls each time, and the road crosses between. The banks between the falls are planted in the rainbow's order, west to east.
+- **The Briarway:** a straight royal drive between hedges. The nearer Verdance, the more of it is clipped.
+- **The Hart's Run:** the chalk hart is a hart: antlers, eye, tail, 34 tiles long, leaping west. The trapdoor is its eye. Under its feet is a straight gallop with a rail down each side.
+- **The Hoarwood:** a royal forest. Straight rides through solid trees, all meeting at one round clearing.
+- **The Whalebone Road:** eight arches over the road, one to a thane. The ninth stands beside the road and nothing goes through it.
+- **The Sled-Road:** woods, the road, blue ice, the ridge where the ice breaks, black water, in that order going north. One lane goes out to the wreck.
+- **The Mast Glacier:** airships moored in two rows, each with its mast and its anchor.
+- **The Tetherline:** four rocks in the sky with iron walks between them. You can see the sky under the walks.
+
+**87.3 A mistake of mine, fixed:** commit `4f671664` said 692, 680 and 681 were in the game. Their drawings were saved but the maps weren't rebuilt, so the game still had the old ones. They're rebuilt now, and `tools/audit/hand_maps.py` runs with the static checks so it can't happen quietly again.
+
