@@ -218,4 +218,16 @@ Nine houses of Tectonic's, measured at one dot to two pixels, with the towns of 
 that is where the slanted outline comes from. A ridge that runs away from you runs straight up the screen. Whatever stands forward stands lower. Then the second question, which matters more: who lives there, and
 what have they added to it? `tools/art/houses/` has the brushes and every house, each with a line about its people; none of them is a pattern with the numbers changed.
 
+**Which house goes where.** There are 64 now: `th_a` to `th_ap`, `wh_a` to `wh_i`, and the `sp_` shops. They have people in them, so read the line about each in `tools/art/houses/` before you use it: a
+house with an upturned boat for a porch wants water near it. Don't use one twice on a screen. These share a size and a door, so
+swapping one for another is only changing its name:
+
+- 3 wide: `th_h` `th_s` `th_t` `th_ak`; `th_o` `th_aj`; `th_b` `th_l` `th_af`; `sp_books` `th_ag` `th_ah`
+- 4 wide: `th_d` `th_q` `th_u`; `sp_pots` `sp_salt`; `th_a` `th_f` `th_k` `th_ai`; `th_aa` `th_am`
+- 5 wide: `th_m` `th_v` `th_ap`; `th_r` `sp_tav`; `th_ae` `th_ao`; `th_ab` `wh_f`
+- 6 wide: `sp_chand` `sp_berry`; `wh_c` `wh_i`; `wh_a` `wh_h`; `th_p` `th_ac` `th_al`
+- 7 wide: `th_y` `th_an`; `wh_b` `th_x`; `wh_d` `wh_g`
+
+Lay plain ground under a house: its outline isn't square any more, and what's behind the roof shows.
+
 **The shadow** isn't part of the drawing. `mapgen/shade.py` lays the same one at the right and along the foot of every building when a map is built. Don't draw one, and don't put one in a map.

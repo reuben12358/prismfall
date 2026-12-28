@@ -196,8 +196,16 @@ def wh_e():
         for k in range(y + 6, y + h, 6): s.fill(m & (s.Y == k), 'iron', 4)
         s.hl(x - 2, x + w + 1, y + h + 1, 'stone', 1); s.hl(x - 2, x + w + 1, y + h + 2, 'stone', 5)
     arch(12, 17, 80, 30, True); arch(83, 14, 80, 30, True)
-    # the wheel over the gate
-    m = s.disc(56.5, 74, 7.5); t_ = np.floor((np.arctan2(s.Y + .5 - 74, s.X + .5 - 56.5) + np.pi) / (np.pi / 8)) % 2 == 0; s.fill(m & ((s.disc(56.5, 74, 6)) | t_), 'brass', 2); s.shade(s.disc(56.5, 74, 7.5) & (s.X + s.Y > 134), 1); s.fill(s.disc(56.5, 74, 3.2), 'brick', 3); s.fill(s.disc(56.5, 74, 1.6), 'brass', 1); s.sb(52, 82, 64, 82, 1)
+    # vents along the ridges, each turned a little differently
+    for x, y in ((18, 5), (88, 3), (24, 21), (82, 20)):
+        s.shade(s.poly((x + 6, y + 6), (x + 10, y + 10), (x + 10, y + 13), (x + 2, y + 13)), 1); s.b(x, y + 3, x + 5, y + 11, 'grey', 2); s.vl(x, y + 3, y + 11, 'grey', 1); s.vl(x + 5, y + 3, y + 11, 'grey', 5); s.b(x - 1, y, x + 6, y + 3, 'grey', 1); s.b(x + 1, y + 1, x + 4, y + 2, 'dark', 6); s.hl(x - 1, x + 6, y + 3, 'grey', 5)
+    # the front of the middle bay goes up past the gutter in steps, and throws its shadow across the glass
+    s.shade(s.poly((79, 44), (88, 53), (88, 62), (79, 62)), 2); s.shade(s.poly((67, 34), (74, 41), (79, 44), (79, 52), (67, 52)), 1)
+    for a, b, y in ((34, 78, 48), (40, 72, 38), (46, 66, 29)): s.wall(s.box(a, y, b, 78), 'brick', 'brick', 2, right=3, seed=6); s.b(a - 1, y - 3, b + 1, y - 1, 'stone', 1); s.hl(a - 1, b + 1, y - 3, 'stone', 0); s.hl(a - 1, b + 1, y - 1, 'stone', 4); s.b(b - 3, y - 3, b + 1, y - 1, 'stone', 3); s.sb(a, y, b, y + 1, 1)
+    s.b(54, 18, 58, 25, 'stone', 1); s.vl(58, 18, 25, 'stone', 4); s.vl(54, 18, 25, 'stone', 0); s.hl(53, 59, 18, 'stone', 0); s.vl(56, 10, 17, 'iron', 2); s.hl(53, 60, 12, 'iron', 2); s.dot('iron', 1, (61, 11), (61, 13), (60, 12), (53, 11), (53, 13)); s.dot('brass', 1, (56, 9))
+    # the wheel, up where the harbour can see it, and the name under it
+    m = s.disc(56.5, 47, 10); t_ = np.floor((np.arctan2(s.Y + .5 - 47, s.X + .5 - 56.5) + np.pi) / (np.pi / 8)) % 2 == 0; s.shade(s.disc(58.5, 49.5, 9), 2); s.fill(m & (s.disc(56.5, 47, 8.2) | t_), 'brass', 2); s.shade(m & (s.m == MI['brass']) & (s.X + s.Y > 108), 1); s.shade(m & (s.m == MI['brass']) & (s.X + s.Y < 98), -1); s.fill(s.disc(56.5, 47, 5.4), 'lamp', 2); s.vl(56, 42, 51, 'brass', 3); s.hl(52, 60, 47, 'brass', 3); s.fill(s.disc(56.5, 47, 1.9), 'brass', 1)
+    s.b(40, 63, 73, 70, 'fir', 4); s.hl(40, 73, 63, 'brass', 1); s.hl(40, 73, 70, 'brass', 4); [s.b(x, 65, x + 1 + (x % 3 == 0), 68, 'brass', 1) for x in (43, 46, 50, 53, 57, 60, 64, 67, 70)]; s.sb(41, 71, 74, 72, 1)
     s.foot(5, 104, 121, 127, 'grey', 2); gates(s, 38, 88, 36, 40, 'fir', arch=13, frame='grey', open_=8)
     s.b(53, 112, 59, 119, 'lamp', 3); s.dot('lamp', 0, (55, 114), (57, 116)); s.dot('gold', 1, (54, 108), (58, 110), (56, 105))                                 # sparks
     for x in (50, 61): s.vl(x, 122, 127, 'iron', 1); s.vl(x + 1, 122, 127, 'iron', 5)

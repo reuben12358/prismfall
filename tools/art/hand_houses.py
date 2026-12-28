@@ -25,10 +25,18 @@ INSTEAD = {
     146: {('wh_a', 79, 12): 'wh_h', ('wh_a', 0, 24): 'wh_h', ('wh_f', 6, 12): 'th_ab', ('wh_d', 72, 12): 'wh_g', ('wh_d', 20, 24): 'wh_g'},
     147: {('th_h', 78, 8): 'th_ak', ('th_ae', 49, 8): 'th_ao', ('th_t', 19, 51): 'th_ak', ('th_s', 43, 51): 'th_h', ('th_q', 59, 8): 'th_u', ('th_m', 52, 41): 'th_ap'},
     280: {('th_y', 12, 39): 'th_an', ('th_k', 25, 31): 'th_ai', ('th_k', 19, 38): 'th_a', ('th_ae', 23, 38): 'th_ao', ('sp_chand', 82, 57): 'sp_berry', ('th_m', 88, 58): 'th_ap', ('th_m', 28, 68): 'th_ap', ('th_h', 12, 68): 'th_ak'},
+    420: {('wh_d', 40, 51): 'wh_g', ('th_aa', 50, 26): 'th_am'},                                            # Underveil: the way down to the docks, and the bell tower
     811: {('th_k', 48, 9): 'th_ai', ('th_k', 92, 9): 'th_ai', ('th_ac', 60, 7): 'th_al'}, 820: {('wh_c', 45, 28): 'wh_i', ('wh_c', 21, 47): 'wh_i'}, 821: {('th_y', 51, 33): 'th_an', ('th_y', 45, 61): 'th_an', ('th_ac', 43, 64): 'th_al'},
     832: {('th_ac', 44, 7): 'th_al', ('th_aa', 56, 4): 'th_am'}}
 # a square you can walk now and couldn't: behind the ferryman's roof, where one shut tile of somebody else's lay
 FREED = {'147': [(87, 9)]}
+# what the old square roofs hid and these don't: a strip of somebody's wall laid just where a roof would cover it.  Underveil gets the middle of its cliff back,
+# Gravenmoor its grass, Cindervault its bare earth.
+# map: [(layer, x, y, what lies there, what should)]
+MEND = {
+    249: [(1, x, y, t, 0) for x in (7, 14) for y, t in ((1, 23688), (2, 23682), (3, 23683))],
+    380: [(1, x, 14, 20216, 0) for x in range(62, 66)],
+    420: [(1, x, 25, 24430, 28067) for x in range(7, 11)] + [(1, x, 26, 24430, 28067) for x in range(50, 54)] + [(1, x, 51, 20481, 28067) for x in range(40, 47)] + [(1, 78, 27, 20563, 28067), (1, 78, 28, 20563, 28070)] + [(1, 78, y, 20563, 0) for y in (29, 30, 31)]}
 # every other building that stands on these maps, for its shadow: read off its picture, or here, where its walls meet the ground (x0, x1, y in dots of the drawing) when the picture has a yard in it
 YARD = [(8, 127, 108)]; HALL = [(0, 127, 192), (128, 175, 176)]
 OTHERS = {**dict.fromkeys("""blue_cot blue_flat blue_mart blue_shed ch_chalet_a ch_chalet_b ch_chalet_pc ch_chalet_shop cu_flat cu_cot cu_shed cu_mart cu_pc cv_customs cv_lantern cv_little cv_mart cv_pc gl_cot gl_flat1
@@ -113,6 +121,8 @@ def restamp(T, done):
         for (n, x, y), m in INSTEAD.get(int(mid) if mid.isdigit() else -1, {}).items():
             for r, c in np.ndindex(new[n].shape):
                 if 0 <= y + r < H and 0 <= x + c < W: q = b[:, y + r, x + c]; q[q == new[n][r, c]] = new[m][r, c]
+        for z, x, y, t, u in MEND.get(int(mid) if mid.isdigit() else -1, ()):
+            if b[z, y, x] == t: b[z, y, x] = u
         if (a != b).any(): np.save(f, b.astype(a.dtype))
         if set(np.unique(b).tolist()) & ours: built.append(mid)
     return sorted(set(built), key=lambda s: (len(s), s))

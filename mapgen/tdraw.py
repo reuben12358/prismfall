@@ -1299,7 +1299,8 @@ def tuft(v):
 
 # ------------------------------------------------------------------ the catalogue
 def townhouses():
-    """the Saltmere catalogue: name -> (image, code, door).  Widths 3-7, one to three upper storeys, eaves and gable
+    """NOT USED ANY MORE for the pictures: every one of these is painted by hand in tools/art/houses/ (tools/art/hand_houses.py puts them in the sheet).
+    the Saltmere catalogue: name -> (image, code, door).  Widths 3-7, one to three upper storeys, eaves and gable
     fronts, five roof and nine wall finishes, shops with awnings and signs.  Names: th_* houses, sp_* shops,
     wh_* warehouses."""
     out = {}
