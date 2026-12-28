@@ -82,7 +82,7 @@ Learned from forensic pixel analysis of official B2W2 APNGs (Lance, Steven, Cher
   3. **True Black / Ink-Dark Value Anchors (`DR = 249–255`):** DO NOT ban `#000000` on portraits — all 4 gold benchmarks use `40–269` `#000000` px + `236–351` `Y<20` px paired with hue-shifted selective colored outlines!
   4. **Layered Hair Ribbons:** Distinct locks across forehead/temples with crisp 1px dark interior creases & cast forehead shadows.
   5. **Clean Facial Planes + Bold Chin-Cast Shadow:** Pops cleanly in 3D at `1×`.
-  6. **Artist-First Pipeline (ZERO Blind Python Face-Repainting & ZERO Median-Blur Downsampling):** Iterate at concept stage until raw art radiates charisma next to `SHIV / NOVA / GARRET / JUNO`; extract with feature/lineart-preserving quantization; apply surgical micro-cleanup ONLY; judge FIRST on raw 0.2-second visual appeal inline beside `SHIV / NOVA / GARRET / JUNO` at `1×` and `3×`!
+  6. **Artist-First Native-Grid Pipeline (ZERO Blind Python Face-Repainting, ZERO Median-Blur, ZERO Mixels):** Build an anti-trace card (`Trainers` F0 + `Characters` D0 + RGB swatches ONLY; omit `EBDX/VS` headshot & `SHIV/NOVA/GARRET`), generate `48×48`–`64×64` native-grid concepts, extract 1:1 with `<= ~45` surgical px (`>= 95%` untouched), and pass **FOUR gates**: (a) 0.2s visual appeal inline beside `SHIV / NOVA / GARRET / JUNO`, (b) **Greyscale Inner-Face-Only Same-Face Gate**, (c) **Warm Cream `#f6f0e0` `brightEdge == 0`**, and (d) **Periodic-Mixel Gate (`dup_rows_opq == 0`, zero `40→48` resize aliasing)**!
 
 ---
 
