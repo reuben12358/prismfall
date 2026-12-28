@@ -105,6 +105,8 @@ Letters: `#` deep wood, `.` open ground, `~` water, `%` second water, `_ = +` fi
 `Canvas.area(letter, corners...)`, `Canvas.run(letter, width, points...)` (a width-4 run centred on x covers x-2 to x+1). `edge(h, top, (x, y)…)`: from column x on, the last row of high ground is y. A flight of steps goes at that y. `mass(h, base, n, corners...)` for a body of rock. `h.planks(x0,y0,x1,y1,'pier')` for a bridge.
 Stamps: `python3 -c "import sys; sys.path[:0]=['/home/claude/prismfall/mapgen','/home/claude/prismfall/mapgen/layouts']; from natural.sketch import *; print([(n,K.STAMPS[n]['w'],K.STAMPS[n]['h']) for n in K.STAMPS if 'WORD' in n])"`.
 
+To read places off a picture: `MAP_DRAFTS=$PWD python3 /home/claude/scripts/grid.py NAME_ID ID x0 y0 x1 y1 out.png 24` crops a piece with its square numbers along the edges.
+
 **Draw it in passes, and look at the picture (Read the PNG) after every one:**
 
 1. The ground only: the big thing, the cliffs, the water, the road. No things yet. Is it a place? Would you know it from the others at a glance? If not, start again now, it's cheap.

@@ -175,6 +175,9 @@ TILESETS = {
                              ('pf', 'Gravel Spring'), ('rejuvenation', 'Dirt')]),
     63: ('PF Rejuv Copper', [('pf', 'Stream'), ('rejuvenation', 'DirtDark'), ('pf', 'Copper'), ('pf', 'Copper Fall'), ('pf', 'Stream Foot'),
                              ('pf', 'Gravel Spring'), ('pf', 'Stream Fall')]),
+    # the first road (520): 56's sea and warm sand with a beck coming over the cliff into the cove (Claude 2026-12-28)
+    64: ('PF Rejuv Cove', [('rejuvenation', 'Ocean'), ('rejuvenation', 'Waterfall'), ('rejuvenation', 'Sand shore'), ('rejuvenation', 'Sea(Grass)'),
+                           ('rejuvenation', 'DirtDark'), ('rejuvenation', 'Dirt'), ('rejuvenation', 'Waterfall bottom')]),
     55: ('PF Rejuv City', [('rejuvenation', 'Ocean'), ('rejuvenation', 'Sea deep'), ('rejuvenation', 'Sand shore_2'),
                            ('pf', 'Saltmere Cobbles'), ('pf', 'Saltmere Flags'), ('rejuvenation', 'DirtDark'),
                            ('pf', 'Gravel Spring')]),
