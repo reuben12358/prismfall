@@ -6567,3 +6567,24 @@ Reuben on 80: "definitely on the right path, continue with the rest of the maps,
 
 **87.3 A mistake of mine, fixed:** commit `4f671664` said 692, 680 and 681 were in the game. Their drawings were saved but the maps weren't rebuilt, so the game still had the old ones. They're rebuilt now, and `tools/audit/hand_maps.py` runs with the static checks so it can't happen quietly again.
 
+---
+
+## 88. Roads 12, 13 and 14 are in the game (Claude, 2026-12-28)
+
+**88.1 In now:** Conductors' Causeway 740, the Wired Wood 741, Kingsmead 756, the Looking-Glass Wood 752, Widdershins Walk 755, Yesterday's Road 772, the Obsidian Barrows 760, Spinefall Gorge 761, the Vertebrae 773, the Jawbone Ridge 780, Hindmoor 781, the Downflame Road 790, the Dry Tide 810. No event moved. The Mirror Heart veil on 752 is still the only way into Gardevoir's glade.
+
+**88.2 What each one is about now:**
+- **The Causeway:** the conductors stand in ranks and the road goes between them. The far rock's rod is dead.
+- **The Wired Wood:** two lanes cut straight through the wood for the wires, a pylon every nine paces, and the road only follows them when it suits.
+- **Kingsmead:** it's a field. Three railed paddocks of gold grass and the fair in between.
+- **The Looking-Glass Wood:** the west half and the east half are the same drawing, pools and all. Only the colour's wrong: violet on one side, blue on the other.
+- **Widdershins Walk:** four courts in the dark, every walk between them turns left. The columns' shadows fall toward the light.
+- **Yesterday's Road:** fold it at the sundial and the north half lies on the south half.
+- **The Barrows:** black mounds in ranks along the road, each with a mirror for a door. The mirror with no tomb is on its own rock.
+- **Spinefall:** the river runs down a backbone. The joints break the surface dead straight from top to bottom.
+- **The Vertebrae:** round bone drums, one on top of another, and the road goes over the edge of each.
+- **The Jawbone:** you walk through the mouth. Teeth hang from the ridge and meet teeth from below. One's fallen across the road, which is why you go up over the ridge.
+- **Hindmoor:** bald. Pools, one upright stone to each, and sheets of ash grass.
+- **The Downflame Road:** candle-posts both sides the whole way, and a black pond each side in the middle.
+- **The Dry Tide:** the old shore is north, the seabed is south, and the sandbars are still on it. The ship's ribs are two rows of whalebone.
+

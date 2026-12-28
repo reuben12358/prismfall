@@ -171,3 +171,28 @@ def dune(h, cx, cy, r, base, n=2, flat=0.62):
     for i in range(n):
         q = r - i * 1.6; m = ((X - cx) / q) ** 2 + ((Y - cy) / (q * flat)) ** 2 <= 1; m &= ~(((X - cx - q * .55) / (q * .8)) ** 2 + ((Y - cy - q * flat * .75) / (q * flat * .8)) ** 2 <= 1)
         h.raise_(base + 1 + i, ND.binary_opening(np.pad(m, 4, mode='edge'), np.ones((3, 3)))[4:-4, 4:-4])
+
+
+# ---------------------------------------------------------------- maps with nothing under them (Claude 2026-12-28)
+def isles(h, sky="'", n=3, higher=()):
+    """Every piece of ground hangs in the open: n lines of rock round the outside of it, each a tile further out and a line lower, then nothing.  `higher` are boxes that stand a step up."""
+    g = h.c != sky; far = lambda m: ND.distance_transform_cdt(np.pad(~m, 1, mode='edge'), 'chessboard')[1:-1, 1:-1]; h.ht = np.clip(n + 1 - far(g), 0, n); h.ridges = True
+    for b in higher: u = g & h.box(*b); h.ht = np.maximum(h.ht, np.where(g & ~u, 0, np.clip(n + 2 - far(u), 0, n + 1))); h.ht[u] = n + 1
+    gone = h.ht == 0; h.raws += [(z, int(x), int(y), 505 if z == 1 else 0) for y, x in np.argwhere(gone) for z in (0, 1, 2)]
+    h.raws += [(0, int(x), int(y), 0) for y, x in np.argwhere(~gone & ND.binary_dilation(gone, np.ones((3, 3))))]                       # so that the sky shows behind the outermost rim
+
+
+def grate(h, x0, x1, y0, y1, rail=True):
+    """An iron walk with nothing under it."""
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1): h.raws += [(0, x, y, 0), (1, x, y, K.P1('lm_grate')), (2, x, y, 0)]
+    if rail and x1 - x0 > y1 - y0: h.raws += [(2, x, y, K.P1('lm_railing_m')) for x in range(x0 + 3, x1 - 2) for y in (y0 - 1, y1 + 1)]
+
+
+def adrift(h, name, x, y):
+    """Something that floats out there: painted last, over nothing."""
+    S = K.STAMPS[name]
+    for j in range(S['h']):
+        for i in range(S['w']):
+            t = [int(S['layers'][z][j][i]) for z in range(3)]; t = [v for v in t if v]
+            if t: h.raws.append((2, x + i, y + j, t[-1])); len(t) > 1 and h.raws.append((1, x + i, y + j, t[-2]))
