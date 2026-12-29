@@ -1,0 +1,16 @@
+# Who lives on map 682.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: THIEVUL, at: [38, 8], does: stands, path: [], face: right, shy: 3, why: "on top of the bank, watching who comes in.  Its family were what the bank was for"}
+- {who: NICKIT, at: [62, 50], does: bolts, path: [], face: left, shy: 3, why: "has not got the nerve for it yet"}
+- {who: VIVILLON, at: [14, 14], does: flies, path: [[27, 14], [27, 22], [14, 22]], face: down, shy: 3, why: "was one of the small creatures, last year; it still comes back to the porch"}
+- {who: SMOLIV, at: [15, 21], does: sleeps, path: [], face: down, shy: 3, why: "in front of the hearth, out of habit; there has been no fire in it for two reigns"}
+- {who: OINKOLOGNE, at: [19, 31], does: grazes, path: [], face: left, shy: 3, why: "knows where the acorns are"}
+- {who: LECHONK, at: [18, 29], does: grazes, path: [], face: right, shy: 3, why: "knows where the big one is"}
+- {who: LECHONK, at: [19, 33], does: bolts, path: [], face: left, shy: 3, why: "found one, and is not going to share it"}
+- {who: PINSIR, at: [49, 13], does: stands, path: [], face: left, shy: 3, why: "this is its log"}
+- {who: JIGGLYPUFF, at: [45, 37], does: stands, path: [], face: down, shy: 3, why: "on the island, singing to a full house"}
+- {who: FURRET, at: [43, 39], does: sleeps, path: [], face: right, shy: 3, why: "got as far as the second verse"}
+- {who: MARILL, at: [45, 40], does: sleeps, path: [], face: left, shy: 3, why: "did not get that far"}
+- {who: YANMA, at: [33, 41], does: flies, path: [[54, 41], [54, 33]], face: right, shy: 3, why: "up and down the pond all day; every gnat on it knows the timetable"}
+- {who: SURSKIT, at: [38, 44], does: swims, path: [[49, 44]], face: right, shy: 3, why: "skates along the south bank"}
+- {who: SPIDOPS, at: [31, 53], does: stands, path: [], face: down, shy: 3, why: "no nets in the Chase, the ranger says.  Nobody has explained that to this one"}
+- {who: HOPPIP, at: [80, 13], does: flies, path: [[64, 13]], face: left, shy: 3, why: "goes across the hay with the wind and walks back"}

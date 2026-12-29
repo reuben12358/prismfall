@@ -1,0 +1,34 @@
+# Who lives on map 566.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: WOOLOO, at: [40, 107], does: walks, path: [[40, 113]], face: down, shy: 3, why: "coming down to be sold; the front one"}
+- {who: WOOLOO, at: [41, 106], does: walks, path: [[41, 113]], face: down, shy: 3, why: "the one that follows the front one"}
+- {who: WOOLOO, at: [44, 105], does: walks, path: [[41, 107], [41, 111]], face: down, shy: 3, why: "the one that stops to eat"}
+- {who: HERDIER, at: [47, 104], does: walks, path: [[43, 106], [40, 108], [40, 112]], face: left, shy: 3, why: "sees that they get there"}
+- {who: SKIDDO, at: [51, 112], does: stands, path: [], face: left, shy: 3, why: "looks down at you from the top of the bank, the way the boy's does"}
+- {who: SKIDDO, at: [52, 114], does: grazes, path: [], face: left, shy: 3, why: "doesn't look"}
+- {who: SPINARAK, at: [37, 118], does: stands, path: [], face: right, shy: 3, why: "the last web in the wood is hers"}
+- {who: DRILBUR, at: [17, 92], does: stands, path: [], face: up, shy: 3, why: "digs the tailors' chalk, and keeps the flints"}
+- {who: DRILBUR, at: [25, 92], does: sleeps, path: [], face: left, shy: 3, why: "has dug enough of it"}
+- {who: LILLIPUP, at: [72, 91], does: sleeps, path: [], face: left, shy: 3, why: "is in charge"}
+- {who: MAREEP, at: [57, 93], does: grazes, path: [], face: left, shy: 3, why: "waiting for the shears"}
+- {who: MAREEP, at: [61, 93], does: stands, path: [], face: down, shy: 3, why: "has worked out what the shears are"}
+- {who: DUBWOOL, at: [21, 59], does: stands, path: [], face: left, shy: 3, why: "can hear her lamb and can't see it. It's behind the fall"}
+- {who: WOOLOO, at: [24, 57], does: stands, path: [], face: left, shy: 3, why: "next to be washed"}
+- {who: WOOLOO, at: [26, 58], does: stands, path: [], face: left, shy: 3, why: "next but one"}
+- {who: TAUROS, at: [58, 54], does: grazes, path: [], face: left, shy: 3, why: "has a field to himself, and there's a reason"}
+- {who: WOOLOO, at: [48, 34], does: sleeps, path: [], face: right, shy: 3, why: "everybody stops at the cross"}
+- {who: NOCTOWL, at: [57, 37], does: sleeps, path: [], face: down, shy: 3, why: "there is only one tree up here, and this is whose it is"}
+- {who: SWABLU, at: [45, 30], does: stands, path: [], face: down, shy: 3, why: "nests in anything soft, and somebody's hung it out for her"}
+- {who: ALTARIA, at: [65, 44], does: flies, path: [[69, 34], [76, 24], [68, 13], [62, 4]], face: up, shy: 3, why: "rides the wind up the edge of the hill"}
+- {who: FLAAFFY, at: [53, 11], does: stands, path: [], face: right, shy: 3, why: "keeps the spinner's hands warm"}
+- {who: GOGOAT, at: [34, 7], does: sleeps, path: [], face: down, shy: 3, why: "the only one left who remembers what the ring was for"}
+- {who: DEERLING, at: [28, 37], does: bolts, path: [], face: right, shy: 3, why: "comes out of the trees for the long grass, and is gone if you so much as look"}
+- {who: DEERLING, at: [26, 38], does: bolts, path: [], face: right, shy: 3, why: "goes when the other one goes"}
+- {who: SWABLU, at: [66, 43], does: flies, path: [[70, 34], [76, 26], [68, 15], [62, 6]], face: up, shy: 3, why: "learning the wind, one wingbeat behind its mother"}
+- {who: SWABLU, at: [64, 45], does: flies, path: [[69, 36], [75, 28], [67, 16], [61, 7]], face: up, shy: 3, why: "learning it, two wingbeats behind"}
+- {who: WOOLOO, at: [32, 64], does: sleeps, path: [], face: right, shy: 3, why: "asleep in the cut hay, which was the plan all along"}
+- {who: WOOLOO, at: [40, 61], does: grazes, path: [], face: left, shy: 3, why: "eats the stubble round the ricks"}
+- {who: WOOLOO, at: [43, 65], does: grazes, path: [], face: right, shy: 3, why: "would sooner have the rick"}
+- {who: SWINUB, at: [44, 19], does: grazes, path: [], face: up, shy: 3, why: "smells something under the ice"}
+- {who: SWINUB, at: [46, 20], does: stands, path: [], face: up, shy: 3, why: "smells it too"}
+- {who: SNOM, at: [49, 3], does: stands, path: [], face: left, shy: 3, why: "eating the first snow"}
+- {who: SNOM, at: [47, 1], does: sleeps, path: [], face: right, shy: 3, why: "has eaten the first snow"}

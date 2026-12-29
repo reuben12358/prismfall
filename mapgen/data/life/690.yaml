@@ -1,0 +1,30 @@
+# Who lives on map 690.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MORELULL, at: [13, 41], does: walks, path: [[13, 38], [15, 36], [15, 32], [14, 28]], face: up, shy: 3, why: "carries its light in from the beds when the lamps want changing"}
+- {who: MORELULL, at: [13, 42], does: walks, path: [[13, 39], [15, 37], [15, 33], [14, 29]], face: up, shy: 3, why: "follows the first"}
+- {who: MORELULL, at: [14, 38], does: grazes, path: [], face: down, shy: 3, why: "has gone out, and is a bit embarrassed"}
+- {who: PARASECT, at: [14, 46], does: stands, path: [], face: left, shy: 3, why: "works the beds.  The grower says he only holds the watering-can"}
+- {who: PARAS, at: [16, 48], does: grazes, path: [], face: down, shy: 3, why: "is learning the beds"}
+- {who: TOEDSCOOL, at: [24, 45], does: bolts, path: [], face: down, shy: 3, why: "isn't a mushroom and is tired of being picked"}
+- {who: SHROOMISH, at: [15, 52], does: stands, path: [], face: up, shy: 3, why: "waits to be watered with the rest"}
+- {who: ODDISH, at: [59, 48], does: sleeps, path: [], face: down, shy: 3, why: "got planted out with the balm-mushrooms and nobody has had the heart"}
+- {who: ODDISH, at: [61, 49], does: sleeps, path: [], face: down, shy: 3, why: "got planted out as well"}
+- {who: SKWOVET, at: [65, 51], does: bolts, path: [], face: down, shy: 3, why: "is one of the strays the Breloom is there for"}
+- {who: GREEDENT, at: [6, 15], does: sleeps, path: [], face: down, shy: 3, why: "lies under the tap of the ale-barrel with his mouth open"}
+- {who: VOLBEAT, at: [30, 27], does: flies, path: [[37, 33], [43, 28], [35, 26]], face: down, shy: 3, why: "dances with her over the pool"}
+- {who: ILLUMISE, at: [41, 33], does: flies, path: [[33, 27], [28, 31], [38, 34]], face: down, shy: 3, why: "dances with him, and leads"}
+- {who: AMPHAROS, at: [71, 31], does: stands, path: [], face: down, shy: 3, why: "stands where the Falls road comes in when the mist is down"}
+- {who: MAREEP, at: [69, 31], does: grazes, path: [], face: down, shy: 3, why: "is its first year on the road"}
+- {who: NOIBAT, at: [47, 21], does: sleeps, path: [], face: down, shy: 3, why: "sleeps in the day.  In Lanternroot that has been four hundred years"}
+- {who: PHANTUMP, at: [48, 22], does: stands, path: [], face: right, shy: 3, why: "lives in the stump, and would like it back"}
+- {who: SUDOWOODO, at: [25, 37], does: stands, path: [], face: down, shy: 3, why: "is standing very still at the end of a root"}
+- {who: SPINARAK, at: [40, 20], does: stands, path: [], face: left, shy: 3, why: "puts the string of lights back up whenever the wind has had it down"}
+- {who: NOCTOWL, at: [40, 18], does: stands, path: [], face: left, shy: 3, why: "sits by the door and counts people in.  She has never counted anybody out"}
+- {who: ROSELIA, at: [66, 12], does: stands, path: [], face: down, shy: 3, why: "is the guild's best customer and its best supplier"}
+- {who: RIBOMBEE, at: [66, 17], does: flies, path: [[60, 18], [54, 13], [64, 11]], face: down, shy: 3, why: "does the guild's rounds"}
+- {who: INDEEDEE, at: [25, 17], does: stands, path: [], face: left, shy: 3, why: "brings the lamp-moss tea out to people who look as if they need it"}
+- {who: RHYDON, at: [30, 49], does: stands, path: [], face: right, shy: 3, why: "turns the winch.  He can stop it with one finger and likes to be asked"}
+- {who: GOLBAT, at: [37, 52], does: flies, path: [[41, 45], [33, 41], [45, 50]], face: down, shy: 3, why: "comes up the shaft every evening and is surprised every evening"}
+- {who: CARBINK, at: [57, 40], does: stands, path: [], face: left, shy: 3, why: "sat down on the scales for a rest.  It has been weighed, sold and brought back twice"}
+- {who: EXCADRILL, at: [30, 42], does: stands, path: [], face: up, shy: 3, why: "has come up off the shift and hasn't opened his eyes yet"}
+- {who: DIGLETT, at: [32, 42], does: grazes, path: [], face: down, shy: 3, why: "came up with him"}
+- {who: TANGELA, at: [50, 48], does: sleeps, path: [], face: down, shy: 3, why: "is a heap of root somebody was going to clear"}

@@ -1,0 +1,29 @@
+# Who lives on map 974.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CORSOLA, at: [10, 23], does: stands, path: [], face: right, shy: 3, why: "on the pink side"}
+- {who: CORSOLA, at: [21, 43], does: stands, path: [], face: up, shy: 3, why: "on the pink side, looking at the white side"}
+- {who: CORSOLA, at: [60, 41], does: stands, path: [], face: left, shy: 3, why: "on the pink side.  It moves a step towards the sea every week or so"}
+- {who: CORSOLA_1, at: [23, 38], does: stands, path: [], face: down, shy: 3, why: "on the white side.  It was here first, and it remembers"}
+- {who: CORSOLA_1, at: [51, 42], does: stands, path: [], face: down, shy: 3, why: "on the white side"}
+- {who: CURSOLA, at: [24, 23], does: stands, path: [], face: left, shy: 3, why: "has been on the white side longest, and isn't really on either now"}
+- {who: MAREANIE, at: [25, 45], does: stands, path: [], face: left, shy: 3, why: "follows the pink ones about.  It has its reasons"}
+- {who: SALAZZLE, at: [13, 21], does: stands, path: [], face: up, shy: 3, why: "has taken over the shrine, and receives visitors"}
+- {who: SALANDIT, at: [10, 20], does: stands, path: [], face: right, shy: 3, why: "brings her something"}
+- {who: SALANDIT, at: [11, 26], does: walks, path: [[11, 23], [12, 22]], face: down, shy: 3, why: "brings her something better"}
+- {who: CERULEDGE, at: [19, 13], does: stands, path: [], face: right, shy: 3, why: "stands at the end of the reef where it broke, looking across at the fire"}
+- {who: LANTURN, at: [18, 29], does: swims, path: [[18, 32], [16, 30]], face: down, shy: 3, why: "got left in here when the rest of the lagoon went, and does very well"}
+- {who: CHINCHOU, at: [68, 30], does: swims, path: [[69, 32], [67, 29]], face: down, shy: 3, why: "the same, on the other side.  They used to be neighbours"}
+- {who: MAGMORTAR, at: [52, 25], does: stands, path: [], face: down, shy: 3, why: "sits on the newest rock there is, and warms it up when it starts to set"}
+- {who: TURTONATOR, at: [50, 28], does: sleeps, path: [], face: down, shy: 3, why: "hot underneath and spray on top: it has never been so comfortable"}
+- {who: TALONFLAME, at: [54, 3], does: flies, path: [[62, 2], [63, 10], [52, 11]], face: down, shy: 3, why: "nests in the lamp of the lighthouse, which is why ships think it has been mended"}
+- {who: MACHAMP, at: [63, 31], does: stands, path: [], face: up, shy: 3, why: "turns Calder's pump, and has two hands left over"}
+- {who: CARKOL, at: [58, 32], does: stands, path: [], face: up, shy: 3, why: "keeps the generator fed"}
+- {who: MAGNETON, at: [42, 11], does: stands, path: [], face: down, shy: 3, why: "watches the door for Falk's people, and takes a note of who comes"}
+- {who: PORYGON2, at: [44, 10], does: stands, path: [], face: up, shy: 3, why: "reads the screens so that nobody has to stand there"}
+- {who: HEATMOR, at: [39, 16], does: stands, path: [], face: left, shy: 3, why: "came for a drink at the hot pool"}
+- {who: PALOSSAND, at: [74, 30], does: stands, path: [], face: left, shy: 3, why: "nobody has ever seen who built it.  Don't put a hand in the door"}
+- {who: SANDYGAST, at: [72, 32], does: stands, path: [], face: right, shy: 3, why: "wants to be as big as that one day"}
+- {who: SANDYGAST, at: [76, 33], does: stands, path: [], face: left, shy: 3, why: "has found a spade"}
+- {who: WIMPOD, at: [72, 29], does: bolts, path: [], face: left, shy: 3, why: "one of three, going through what the tide has left"}
+- {who: WIMPOD, at: [73, 34], does: bolts, path: [], face: up, shy: 3, why: "the second"}
+- {who: TORKOAL, at: [45, 39], does: sleeps, path: [], face: down, shy: 3, why: "has laid in the warm cinders by the bridge, as her mother did"}
+- {who: PELIPPER, at: [72, 47], does: stands, path: [], face: left, shy: 3, why: "sits on the only bit of reef that has nobody on it"}

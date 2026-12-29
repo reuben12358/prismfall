@@ -20,7 +20,7 @@ Words in quotes are said in the game, so the building has to agree with them. Th
 | 8 | `lm_athenaeum.png` | Lucent Athenaeum, map 340 | 384 x 320 | 192 | Provost Ilsa Marr's great library, at the top of a stair. "Silence is a courtesy to people who can hear you." White stone and mirror. |
 | 9 | `lm_strade_works.png` | Strade Works, Cogsworth, map 400 | 320 x 256 | 160 | The foundry where Zekrom is held. A shift goes in here "when the whistle goes". Stacks, pipes, one small door in a big gate. |
 | 10 | `lm_whalebone_keep.png` | Whalebone Keep, Rimeholt, map 305 | 384 x 256 | see below | "Royal seat of Thane Eirik Sorrel on the rock island of Lake Rime." Whale ribs, dark timber, snow. An open arch, not a door: x 96 to 288. |
-| 11 | `lm_vane_hall.png` | Vane Hall, Gravenmoor, map 380 | 320 x 320 | 160 | Kestrel's family house, and nobody lives in it. Its clocks stopped one after another on the night of the AF 290 Festival, the last at 11:40. No jokes here. |
+| 11 | `lm_vane_hall.png` | Vane Hall, Gravenmoor, map 380 | 320 x 320 | 160 | The Vane family's house, and nobody lives in it. Its clocks stopped one after another on the night of the AF 290 Festival, the last at 11:40. No jokes here. |
 | 12 | `lm_gale_hangar.png` | Skyreach Gym, map 320 | 384 x 256 | 192 | Odessa Gale's gym, on a deck in the sky. It has a "hangar door", with a chalk slate on it. Windsocks, mail sacks, room for an airship. |
 
 ## Exactly

@@ -1,0 +1,29 @@
+# Who lives on map 850.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: VENOMOTH, at: [33, 22], does: flies, path: [[35, 28], [42, 29], [45, 22], [39, 19]], face: right, shy: 3, why: "down for the lamp"}
+- {who: BEAUTIFLY, at: [44, 26], does: flies, path: [[40, 31], [32, 29], [35, 20], [42, 20]], face: left, shy: 3, why: "down for the lamp"}
+- {who: DUSTOX, at: [38, 33], does: flies, path: [[31, 31], [30, 24], [38, 19], [46, 27]], face: left, shy: 3, why: "down for the lamp"}
+- {who: MOTHIM, at: [24, 29], does: flies, path: [[30, 28], [33, 30], [27, 32], [20, 30]], face: right, shy: 3, why: "along the string of lanterns and back. It thinks they are all one very long lamp"}
+- {who: MASQUERAIN, at: [52, 28], does: flies, path: [[46, 31], [42, 28], [49, 25]], face: left, shy: 3, why: "the other string"}
+- {who: VENONAT, at: [37, 22], does: stands, path: [], face: right, shy: 3, why: "can't fly yet. It has walked down"}
+- {who: LARVESTA, at: [35, 24], does: stands, path: [], face: up, shy: 3, why: "the Volcarona's, told to stay off the bridge"}
+- {who: SILCOON, at: [47, 6], does: sleeps, path: [], face: down, shy: 3, why: "on the rack with the rest, till it opens"}
+- {who: CASCOON, at: [48, 6], does: sleeps, path: [], face: down, shy: 3, why: "on the rack with the rest, till it opens"}
+- {who: SILCOON, at: [49, 5], does: sleeps, path: [], face: down, shy: 3, why: "on the rack with the rest. That one was yesterday's; she's keeping it another night"}
+- {who: WURMPLE, at: [60, 5], does: walks, path: [[54, 5]], face: left, shy: 3, why: "next year's, going round the spinner's feet"}
+- {who: LEAVANNY, at: [56, 15], does: stands, path: [], face: left, shy: 3, why: "does the hems. The Guild would shut without her"}
+- {who: ARIADOS, at: [52, 13], does: stands, path: [], face: left, shy: 3, why: "spins as well, by the yard, and isn't in the Guild. There have been words"}
+- {who: LILLIPUP, at: [40, 38], does: stands, path: [], face: up, shy: 3, why: "has barked at every one of them so far tonight. There have been nine hundred"}
+- {who: FIDOUGH, at: [33, 50], does: stands, path: [], face: down, shy: 3, why: "the baker's. It is not for sale and people keep asking"}
+- {who: MUNCHLAX, at: [22, 45], does: sleeps, path: [], face: left, shy: 3, why: "has moved into one corner of the dent"}
+- {who: BURMY, at: [19, 45], does: stands, path: [], face: down, shy: 3, why: "in hay"}
+- {who: BURMY, at: [49, 15], does: stands, path: [], face: down, shy: 3, why: "in somebody's best silk"}
+- {who: BUNNELBY, at: [27, 40], does: bolts, path: [], face: up, shy: 3, why: "it wasn't a turnip"}
+- {who: SHIINOTIC, at: [65, 44], does: stands, path: [], face: left, shy: 3, why: "lit when the pool is, and nobody has worked out which of them starts it"}
+- {who: MORELULL, at: [55, 47], does: stands, path: [], face: right, shy: 3, why: "round the pool, facing in"}
+- {who: MORELULL, at: [59, 50], does: stands, path: [], face: up, shy: 3, why: "round the pool, facing in"}
+- {who: MORELULL, at: [57, 49], does: stands, path: [], face: left, shy: 3, why: "round the pool, facing in"}
+- {who: MACHOKE, at: [32, 24], does: walks, path: [[32, 22], [28, 22]], face: down, shy: 3, why: "Nadir's, off the boat: silk down, ore up, and wipe your hands in between"}
+- {who: KRICKETUNE, at: [46, 40], does: stands, path: [], face: left, shy: 3, why: "plays until the last lamp is out, and the last lamp is never out"}
+- {who: TOEDSCOOL, at: [38, 53], does: walks, path: [[38, 45]], face: up, shy: 3, why: "up from the Rootdeep to see what all the light is about"}
+- {who: NOIBAT, at: [6, 24], does: flies, path: [[11, 28], [6, 32], [2, 28]], face: right, shy: 3, why: "comes to where the lamps begin, and goes back in"}
+- {who: LANTURN, at: [47, 32], does: swims, path: [[52, 31], [50, 28]], face: right, shy: 3, why: "goes along under the lanterns with one of its own"}

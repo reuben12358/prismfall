@@ -35,7 +35,7 @@ h.wild &= (h.ht % 4 == 0) | (h.ht == 7) | (h.ht == 3); h.ridges = True; h.settle
 for x, y in ((18, 22), (56, 20), (94, 22)): h.flight(x, y, 4, 4, 'grey')
 grate(h, 57, 63, 42, 48)
 # ---- the works, shoulder to shoulder in threes and twos, each with its stack behind the roof
-for n, x, sx, sy in (('th_k', 12, 13, 6), ('wh_e', 16, 21, 5), ('wh_a', 24, 25, 4), ('wh_a', 38, 39, 4), ('th_ac', 44, 46, 3), ('th_ac', 61, 63, 3), ('wh_a', 67, 71, 4), ('wh_e', 92, 97, 5)):
+for n, x, sx, sy in (('th_k', 12, 13, 6), ('wh_e', 16, 21, 5), ('wh_a', 24, 25, 4), ('wh_h', 38, 39, 4), ('th_ac', 44, 46, 3), ('th_al', 61, 63, 3), ('wh_h', 67, 71, 4), ('wh_e', 92, 97, 5)):
     h.put('lm_mast', sx, sy); h.put('lm_steam0', sx, sy - 1, 9); h.put('lm_steam1', sx, sy - 3, 9); h.put(n, x, 16 - K.STAMPS[n]['h'])
 # ---- the fifth stack stands out in its own yard, and it's the only one that gives clean air: so there's a garden round it, that nobody planted
 h.put('lm_mast', 54, 5); h.shades.append(Canvas(120, 64, '.').area('#', (52, 6), (57, 5), (61, 8), (61, 13), (59, 15), (52, 15), (50, 12), (50, 8)))

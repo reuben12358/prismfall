@@ -1,0 +1,12 @@
+# Who lives on map 742.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: LAPRAS, at: [15, 28], does: swims, path: [[15, 28], [15, 32]], face: down, shy: 3, why: "sang with her every summer; comes in as far as the ice and waits for her to start"}
+- {who: DUCKLETT, at: [47, 34], does: stands, path: [], face: left, shy: 3, why: "looking at itself in the water"}
+- {who: SWANNA, at: [45, 34], does: swims, path: [[45, 34], [45, 33]], face: right, shy: 3, why: "what looks back at the Ducklett"}
+- {who: DEWGONG, at: [32, 36], does: sleeps, path: [], face: left, shy: 3, why: "on the ice in midsummer, not asking questions"}
+- {who: SMEARGLE, at: [52, 46], does: stands, path: [], face: right, shy: 3, why: "painting the painter"}
+- {who: GOLDUCK, at: [21, 43], does: stands, path: [], face: up, shy: 3, why: "dives with Ondine; is the one that comes up where they went in"}
+- {who: MASQUERAIN, at: [38, 34], does: flies, path: [[38, 34], [43, 33], [41, 38]], face: down, shy: 3, why: "over the open water by the ice"}
+- {who: MASQUERAIN, at: [40, 36], does: flies, path: [[40, 36], [44, 34], [39, 40]], face: down, shy: 3, why: "over the open water by the ice"}
+- {who: FLOETTE, at: [59, 26], does: stands, path: [], face: left, shy: 3, why: "in the long grass, where it is properly summer"}
+- {who: RIBOMBEE, at: [61, 27], does: flies, path: [[61, 27], [57, 25], [59, 24]], face: down, shy: 3, why: "from flower to flower to the edge of the ice, and back"}
+- {who: SAWSBUCK, at: [10, 38], does: bolts, path: [], face: right, shy: 3, why: "down to drink, and gone if you come any nearer"}

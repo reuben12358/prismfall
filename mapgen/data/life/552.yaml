@@ -1,0 +1,22 @@
+# Who lives on map 552.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: DUCKLETT, at: [62, 38], does: swims, path: [[59, 39], [62, 38], [66, 37], [70, 36]], face: left, shy: 3, why: "in line, crossing above the colours: first"}
+- {who: DUCKLETT, at: [64, 37], does: swims, path: [[61, 38], [64, 37], [68, 37], [71, 35]], face: left, shy: 3, why: "in line: second"}
+- {who: DUCKLETT, at: [67, 37], does: swims, path: [[63, 37], [67, 37], [70, 35], [73, 35]], face: left, shy: 3, why: "in line: third"}
+- {who: DUCKLETT, at: [71, 36], does: swims, path: [[68, 36], [71, 36], [73, 34], [76, 33]], face: left, shy: 3, why: "in line: last, and always behind"}
+- {who: SWANNA, at: [65, 36], does: sleeps, path: [], face: left, shy: 3, why: "sitting on the islet, one eye on the line"}
+- {who: PSYDUCK, at: [52, 41], does: swims, path: [[47, 43], [55, 40]], face: left, shy: 3, why: "has been in the yellow so long nobody can tell"}
+- {who: BIDOOF, at: [63, 10], does: stands, path: [], face: up, shy: 3, why: "wants to know who put a grate on its stream"}
+- {who: BIDOOF, at: [63, 7], does: stands, path: [], face: right, shy: 3, why: "thinking about a dam"}
+- {who: SKIDDO, at: [36, 13], does: walks, path: [[45, 14], [36, 13], [33, 17]], face: right, shy: 3, why: "carries wet cloth from the vats to the lines and back all day"}
+- {who: SKIDDO, at: [38, 32], does: stands, path: [], face: right, shy: 3, why: "was pulling the merchant's wagon until the silk came down"}
+- {who: MACHOKE, at: [21, 48], does: stands, path: [], face: up, shy: 3, why: "beats cloth at the mill; the wheel is stuck, so it is waiting"}
+- {who: TIMBURR, at: [24, 49], does: sleeps, path: [], face: left, shy: 3, why: "waiting too"}
+- {who: WOOLOO, at: [58, 49], does: grazes, path: [], face: down, shy: 3, why: "in the fold, not shorn yet"}
+- {who: WOOLOO, at: [66, 51], does: grazes, path: [], face: left, shy: 3, why: "in the fold, not shorn yet"}
+- {who: WOOLOO, at: [60, 47], does: sleeps, path: [], face: down, shy: 3, why: "shorn this morning, worn out by it"}
+- {who: MAREEP, at: [54, 61], does: grazes, path: [], face: down, shy: 3, why: "has got into the woad, and was told not to"}
+- {who: SENTRET, at: [27, 62], does: stands, path: [], face: right, shy: 3, why: "up on its tail over the grass, on watch"}
+- {who: SENTRET, at: [29, 63], does: bolts, path: [], face: down, shy: 3, why: "what it is watching over"}
+- {who: SMOLIV, at: [33, 65], does: bolts, path: [], face: down, shy: 3, why: "sitting in the weld"}
+- {who: SPINARAK, at: [22, 13], does: stands, path: [], face: down, shy: 3, why: "has hung its own line up next to theirs"}
+- {who: BUTTERFREE, at: [60, 5], does: flies, path: [[63, 3], [58, 5], [62, 6]], face: down, shy: 3, why: "after the white flowers, that no other butterfly wants"}

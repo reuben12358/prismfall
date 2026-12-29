@@ -1,0 +1,43 @@
+# Who lives on map 603.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MAREEP, at: [51, 23], does: stands, path: [], face: right, shy: 3, why: "has come right up to the edge of the paving, and that is as far as it goes"}
+- {who: MAREEP, at: [50, 27], does: stands, path: [], face: right, shy: 3, why: "has come right up to the edge of the paving, and that is as far as it goes"}
+- {who: MAREEP, at: [52, 30], does: stands, path: [], face: right, shy: 3, why: "has come right up to the edge of the paving, and that is as far as it goes"}
+- {who: MAREEP, at: [50, 33], does: stands, path: [], face: right, shy: 3, why: "has come right up to the edge of the paving, and that is as far as it goes"}
+- {who: AMPHAROS, at: [47, 34], does: stands, path: [], face: right, shy: 3, why: "the one they follow home; it lights up when it is time"}
+- {who: MAREEP, at: [37, 24], does: stands, path: [], face: left, shy: 3, why: "one of Colm's, drinking"}
+- {who: MAREEP, at: [32, 31], does: stands, path: [], face: up, shy: 3, why: "one of Colm's, drinking"}
+- {who: MAREEP, at: [25, 31], does: grazes, path: [], face: down, shy: 3, why: "one of Colm's; came with the others and has forgotten why"}
+- {who: MAREEP, at: [46, 43], does: sleeps, path: [], face: down, shy: 3, why: "is in the pen because it walks off edges"}
+- {who: MAREEP, at: [49, 43], does: stands, path: [], face: down, shy: 3, why: "is in the pen for the same reason"}
+- {who: BOLTUND, at: [42, 37], does: walks, path: [[42, 31]], face: up, shy: 3, why: "keeps the flock from going back to the pond"}
+- {who: BOUFFALANT, at: [78, 31], does: walks, path: [[76, 31]], face: left, shy: 3, why: "goes first: they have been crossing the wold since this morning, and they will be done by dark"}
+- {who: BOUFFALANT, at: [81, 30], does: walks, path: [[79, 30]], face: left, shy: 3, why: "goes second: they have been crossing the wold since this morning, and they will be done by dark"}
+- {who: BOUFFALANT, at: [84, 31], does: walks, path: [[82, 31]], face: left, shy: 3, why: "goes third: they have been crossing the wold since this morning, and they will be done by dark"}
+- {who: BOUFFALANT, at: [90, 27], does: sleeps, path: [], face: down, shy: 3, why: "has stopped for a while"}
+- {who: TORTERRA, at: [78, 27], does: sleeps, path: [], face: down, shy: 3, why: "came up here before the shepherd was born and went to sleep in the lee of the stones; it is the only tree on the wold"}
+- {who: FLETCHLING, at: [77, 25], does: flies, path: [[79, 25], [80, 27], [77, 28]], face: right, shy: 3, why: "has a nest in the tree"}
+- {who: FLETCHLING, at: [80, 28], does: stands, path: [], face: left, shy: 3, why: "has a nest in it too"}
+- {who: ALTARIA, at: [88, 15], does: flies, path: [[94, 17], [90, 20], [83, 17]], face: right, shy: 3, why: "goes along under a cloud, and it is hard to say which of them is casting the shadow"}
+- {who: SWABLU, at: [46, 22], does: flies, path: [[50, 25], [45, 28], [40, 26]], face: right, shy: 3, why: "is practising being a cloud"}
+- {who: SWABLU, at: [42, 24], does: flies, path: [[47, 23], [49, 27], [43, 28]], face: right, shy: 3, why: "the same"}
+- {who: SWABLU, at: [63, 43], does: flies, path: [[67, 44], [62, 46]], face: right, shy: 3, why: "the same, on its own"}
+- {who: STARLY, at: [33, 40], does: flies, path: [[33, 34]], face: up, shy: 3, why: "goes straight up out of the grass, singing, and drops back into it"}
+- {who: STARLY, at: [91, 37], does: flies, path: [[91, 30]], face: up, shy: 3, why: "the same, at the other end"}
+- {who: GOSSIFLEUR, at: [40, 21], does: stands, path: [], face: right, shy: 3, why: "stands in the line of the grass and leans the way it leans"}
+- {who: GOSSIFLEUR, at: [43, 20], does: stands, path: [], face: right, shy: 3, why: "the same"}
+- {who: ELDEGOSS, at: [47, 18], does: stands, path: [], face: right, shy: 3, why: "lets a bit of itself go in every gust"}
+- {who: WHIMSICOTT, at: [60, 11], does: flies, path: [[70, 10], [80, 11], [90, 14]], face: right, shy: 3, why: "gets on the wind at one end and off it at the other"}
+- {who: LINOONE, at: [81, 44], does: stands, path: [], face: left, shy: 3, why: "has found the picnic, or most of it"}
+- {who: CORVIKNIGHT, at: [117, 16], does: stands, path: [], face: down, shy: 3, why: "has a nest on the piece that came away, since nobody goes there"}
+- {who: CORVISQUIRE, at: [119, 19], does: stands, path: [], face: left, shy: 3, why: "is too big for the nest and has not been told"}
+- {who: CRUSTLE, at: [100, 55], does: sleeps, path: [], face: down, shy: 3, why: "has a piece of the edge on its back"}
+- {who: DWEBBLE, at: [101, 53], does: grazes, path: [], face: down, shy: 3, why: "is trying them for size"}
+- {who: MORELULL, at: [56, 63], does: stands, path: [], face: down, shy: 3, why: "comes out at the foot of the wood, where it is dark enough"}
+- {who: MORELULL, at: [58, 64], does: stands, path: [], face: down, shy: 3, why: "the same"}
+- {who: SHIINOTIC, at: [53, 63], does: stands, path: [], face: down, shy: 3, why: "shows people where the edge of the road is"}
+- {who: STANTLER, at: [30, 71], does: walks, path: [[30, 63]], face: up, shy: 3, why: "crosses the road here every evening"}
+- {who: STANTLER, at: [33, 72], does: stands, path: [], face: up, shy: 3, why: "waits to see that the first one got over"}
+- {who: CAMERUPT, at: [125, 47], does: sleeps, path: [], face: down, shy: 3, why: "pulls the bone-sled, and will not go on grass"}
+- {who: NUMEL, at: [125, 49], does: grazes, path: [], face: down, shy: 3, why: "is learning to"}
+- {who: TRAPINCH, at: [118, 54], does: stands, path: [], face: up, shy: 3, why: "came in on somebody's boots"}
+- {who: MUDBRAY, at: [112, 55], does: stands, path: [], face: right, shy: 3, why: "pulls the ox-cart from the Elowen side, and has seen the Camerupt"}

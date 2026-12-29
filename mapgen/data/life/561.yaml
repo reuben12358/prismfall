@@ -1,0 +1,49 @@
+# Who lives on map 561.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: PELIPPER, at: [18, 62], does: sleeps, path: [], face: down, shy: 3, why: "it has nested in the middle of the road, on the piece the slide left standing: nobody will ever come along it"}
+- {who: WINGULL, at: [22, 58], does: flies, path: [[26, 57], [31, 60], [27, 65], [21, 66], [14, 64], [15, 59]], face: right, shy: 3, why: "round and round the piece of road, wanting the nest"}
+- {who: WINGULL, at: [34, 66], does: flies, path: [[40, 63], [47, 65], [43, 69], [35, 68]], face: right, shy: 3, why: "up the gut on the wind and down again"}
+- {who: WINGULL, at: [50, 63], does: flies, path: [[45, 61], [38, 65], [46, 68], [54, 67]], face: left, shy: 3, why: "up the gut on the wind and down again, the other way"}
+- {who: SEALEO, at: [39, 61], does: sleeps, path: [], face: left, shy: 3, why: "hauled out on the tide ledge under the nesting shelf, with the pups round her"}
+- {who: SPHEAL, at: [36, 61], does: stands, path: [], face: right, shy: 3, why: "a pup, looking back at its mother"}
+- {who: SPHEAL, at: [41, 60], does: stands, path: [], face: down, shy: 3, why: "a pup, thinking about the water"}
+- {who: SPHEAL, at: [34, 60], does: walks, path: [[38, 60]], face: right, shy: 3, why: "a pup that has found out it can roll"}
+- {who: CRAMORANT, at: [43, 22], does: sleeps, path: [], face: down, shy: 3, why: "on its nest"}
+- {who: CRAMORANT, at: [46, 22], does: stands, path: [], face: right, shy: 3, why: "on its nest, shouting at the one next door"}
+- {who: CRAMORANT, at: [48, 22], does: stands, path: [], face: left, shy: 3, why: "on its nest, shouting back"}
+- {who: CRAMORANT, at: [48, 27], does: walks, path: [[48, 24]], face: up, shy: 3, why: "up and down the brink of the ledge, making its mind up to dive"}
+- {who: CRAMORANT, at: [43, 30], does: sleeps, path: [], face: left, shy: 3, why: "on the last nest in the row, where it is out of the wind"}
+- {who: CRAMORANT, at: [55, 27], does: swims, path: [[58, 30], [56, 29]], face: left, shy: 3, why: "fishing the bight below the rookery"}
+- {who: EISCUE, at: [54, 2], does: stands, path: [], face: right, shy: 3, why: "a row of them on the ledge, all facing the sea"}
+- {who: EISCUE, at: [55, 4], does: stands, path: [], face: right, shy: 3, why: "in the row"}
+- {who: WINGULL, at: [53, 5], does: sleeps, path: [], face: left, shy: 3, why: "on a nest at the back of the shelf"}
+- {who: EISCUE, at: [54, 7], does: stands, path: [], face: left, shy: 3, why: "in the row, facing the wrong way"}
+- {who: EISCUE, at: [56, 86], does: stands, path: [], face: right, shy: 3, why: "the south colony, at the edge"}
+- {who: EISCUE, at: [55, 88], does: walks, path: [[55, 92]], face: down, shy: 3, why: "up and down the ledge behind the others, looking for its place"}
+- {who: EISCUE, at: [57, 90], does: stands, path: [], face: right, shy: 3, why: "the south colony, at the edge"}
+- {who: EISCUE, at: [57, 93], does: stands, path: [], face: down, shy: 3, why: "the south colony, last in the row"}
+- {who: WINGULL, at: [54, 89], does: sleeps, path: [], face: right, shy: 3, why: "on a nest at the back of the shelf"}
+- {who: WINGULL, at: [56, 85], does: stands, path: [], face: left, shy: 3, why: "about to take somebody else's place"}
+- {who: WINGULL, at: [60, 12], does: flies, path: [[61, 18], [58, 23], [60, 8], [57, 4]], face: down, shy: 3, why: "along the face past the ledges"}
+- {who: WINGULL, at: [47, 29], does: flies, path: [[52, 32], [58, 33], [62, 28], [55, 22], [48, 20]], face: right, shy: 3, why: "over the rookery and out round the stacks, all day"}
+- {who: WINGULL, at: [57, 80], does: flies, path: [[62, 86], [61, 96], [57, 100], [60, 90]], face: right, shy: 3, why: "along the face past the ledges"}
+- {who: WATTREL, at: [34, 55], does: bolts, path: [], face: down, shy: 3, why: "a chick, much too near the edge"}
+- {who: WATTREL, at: [37, 55], does: stands, path: [], face: left, shy: 3, why: "a chick calling it back"}
+- {who: MURKROW, at: [47, 40], does: stands, path: [], face: down, shy: 3, why: "taking the signal fire to pieces, a stick at a time, for its own nest"}
+- {who: MURKROW, at: [50, 41], does: stands, path: [], face: left, shy: 3, why: "holding a stick for it"}
+- {who: BERGMITE, at: [11, 33], does: grazes, path: [], face: right, shy: 3, why: "licking the ice off the foot of the hill, out of the wind"}
+- {who: BERGMITE, at: [10, 26], does: sleeps, path: [], face: down, shy: 3, why: "mistaken for ice twice a day"}
+- {who: PILOSWINE, at: [11, 81], does: stands, path: [], face: left, shy: 3, why: "the sled beast from the rescue camp, waiting to be loaded"}
+- {who: MACHOKE, at: [22, 74], does: walks, path: [[20, 74]], face: left, shy: 3, why: "clearing the slide by hand, one stone at a time"}
+- {who: CHATOT, at: [14, 76], does: stands, path: [], face: right, shy: 3, why: "it has learnt what the sign says and tells everybody"}
+- {who: HERDIER, at: [46, 88], does: stands, path: [], face: right, shy: 3, why: "it sits by the stone and watches for a boat"}
+- {who: WATTREL, at: [27, 79], does: flies, path: [[30, 83], [27, 88], [22, 85], [23, 80]], face: left, shy: 3, why: "in and out of the hole the sea comes up through; the nests are under the lip"}
+- {who: WATTREL, at: [22, 87], does: flies, path: [[21, 81], [26, 77], [31, 80], [29, 88]], face: up, shy: 3, why: "the same, the other way round"}
+- {who: DELIBIRD, at: [17, 104], does: walks, path: [[17, 100], [14, 94], [13, 88]], face: up, shy: 3, why: "the post for Ebbmouth, looking for a way round the slide"}
+- {who: PERRSERKER, at: [34, 114], does: stands, path: [], face: up, shy: 3, why: "under the racks, waiting for one to fall"}
+- {who: MACHOP, at: [40, 109], does: walks, path: [[47, 110]], face: right, shy: 3, why: "hauling the net up from the pier"}
+- {who: KRABBY, at: [47, 115], does: grazes, path: [], face: left, shy: 3, why: "after the bait barrel"}
+- {who: WINGULL, at: [54, 108], does: stands, path: [], face: down, shy: 3, why: "on the end of the pier, on principle"}
+- {who: WINGULL, at: [39, 111], does: flies, path: [[44, 114], [48, 109], [41, 107], [34, 110]], face: right, shy: 3, why: "round the smoke, screaming"}
+- {who: DEWGONG, at: [59, 114], does: sleeps, path: [], face: left, shy: 3, why: "a skerry to itself"}
+- {who: WALREIN, at: [48, 123], does: stands, path: [], face: right, shy: 3, why: "this is his rock"}
+- {who: SPHEAL, at: [51, 122], does: stands, path: [], face: left, shy: 3, why: "keeping very still"}

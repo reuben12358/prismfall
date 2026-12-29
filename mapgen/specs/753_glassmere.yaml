@@ -29,7 +29,7 @@ metadata:
   BattleBack: city
 biome: city
 rubric: true
-tileset: 53
+tileset: 60
 events:
 - type: door
   name: Glassmere Pokémon Center

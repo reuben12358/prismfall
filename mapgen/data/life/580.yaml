@@ -1,0 +1,42 @@
+# Who lives on map 580.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SEALEO, at: [49, 42], does: sleeps, path: [], face: left, shy: 3, why: "outside the smoke hut, on the warm side; knows to the minute when the door opens"}
+- {who: BUIZEL, at: [42, 38], does: bolts, path: [], face: right, shy: 3, why: "has a fish off the rack in its mouth and has seen you see it"}
+- {who: CRAMORANT, at: [34, 40], does: stands, path: [], face: down, shy: 3, why: "on the bank over the eel-man's trap, waiting for him to turn round"}
+- {who: EELEKTRIK, at: [28, 43], does: swims, path: [[26, 41], [29, 40], [31, 41], [29, 42]], face: left, shy: 3, why: "far too big for the trap: comes for what is in it"}
+- {who: FARFETCHD, at: [38, 52], does: grazes, path: [], face: left, shy: 3, why: "going over the stubble for a stalk worth fighting with"}
+- {who: FARFETCHD, at: [36, 51], does: stands, path: [], face: right, shy: 3, why: "has found one, and wants the other to see"}
+- {who: MUDBRAY, at: [42, 49], does: sleeps, path: [], face: right, shy: 3, why: "in front of the sledge, until somebody loads it"}
+- {who: SWANNA, at: [58, 38], does: swims, path: [[57, 41], [58, 38], [62, 33], [66, 29]], face: down, shy: 3, why: "taking them down to look at the bridge"}
+- {who: DUCKLETT, at: [60, 36], does: swims, path: [[58, 39], [60, 36], [64, 31], [68, 28]], face: down, shy: 3, why: "close behind her"}
+- {who: DUCKLETT, at: [62, 34], does: swims, path: [[60, 37], [62, 34], [66, 30], [70, 26]], face: down, shy: 3, why: "second"}
+- {who: DUCKLETT, at: [64, 31], does: swims, path: [[62, 35], [64, 31], [69, 28], [71, 25]], face: left, shy: 3, why: "last, and always will be"}
+- {who: SWANNA, at: [69, 18], does: sleeps, path: [], face: right, shy: 3, why: "on the nest: hers is the one there's a glass trained on"}
+- {who: SWANNA, at: [71, 17], does: stands, path: [], face: left, shy: 3, why: "her mate, and he has noticed the glass"}
+- {who: PELIPPER, at: [76, 31], does: stands, path: [], face: down, shy: 3, why: "home with a billful"}
+- {who: WINGULL, at: [76, 32], does: stands, path: [], face: up, shy: 3, why: "shouting for some of it"}
+- {who: WINGULL, at: [62, 34], does: flies, path: [[66, 30], [72, 26], [68, 34], [60, 40]], face: right, shy: 3, why: "the elder one, gone to get its own"}
+- {who: PELIPPER, at: [74, 34], does: sleeps, path: [], face: left, shy: 3, why: "on eggs, with her bill shut for once"}
+- {who: WINGULL, at: [72, 33], does: grazes, path: [], face: down, shy: 3, why: "the other one that is shouting"}
+- {who: WINGULL, at: [52, 58], does: flies, path: [[46, 60], [50, 66], [57, 62]], face: left, shy: 3, why: "looking at what the cutters have turned up"}
+- {who: PELIPPER, at: [80, 54], does: flies, path: [[72, 48], [84, 56], [90, 62]], face: left, shy: 3, why: "coming in with the shopping"}
+- {who: BIBAREL, at: [78, 41], does: stands, path: [], face: right, shy: 3, why: "looking his dam over. There is always something"}
+- {who: BIDOOF, at: [88, 37], does: walks, path: [[88, 40], [86, 40]], face: left, shy: 3, why: "fetching a stick from the wood end to the water end, over and over"}
+- {who: BIDOOF, at: [81, 33], does: swims, path: [[83, 30], [85, 33], [82, 35]], face: down, shy: 3, why: "the pond behind the dam is theirs, and this one is enjoying it"}
+- {who: MACHOKE, at: [88, 48], does: stands, path: [], face: up, shy: 3, why: "about to have the next block onto his shoulder"}
+- {who: SPHEAL, at: [31, 61], does: swims, path: [[27, 62], [24, 58], [28, 57]], face: left, shy: 3, why: "pushing one of the wharf's lost blocks along with its nose"}
+- {who: FLOATZEL, at: [95, 17], does: stands, path: [], face: right, shy: 3, why: "at the top of the slide she has worn into the bank, waiting her turn"}
+- {who: BUIZEL, at: [102, 22], does: swims, path: [[102, 25], [100, 26], [101, 23]], face: up, shy: 3, why: "has been down it and is coming round for another"}
+- {who: BUIZEL, at: [95, 20], does: grazes, path: [], face: right, shy: 3, why: "pushing in"}
+- {who: MAGNEMITE, at: [18, 9], does: flies, path: [[22, 10], [15, 9]], face: right, shy: 3, why: "round the pylon that still has something in it"}
+- {who: MAGNEMITE, at: [23, 12], does: flies, path: [[20, 10], [24, 9]], face: left, shy: 3, why: "the same"}
+- {who: WALREIN, at: [56, 82], does: sleeps, path: [], face: left, shy: 3, why: "it's his beach"}
+- {who: SPHEAL, at: [58, 83], does: sleeps, path: [], face: down, shy: 3, why: "asleep in a heap"}
+- {who: SPHEAL, at: [59, 83], does: sleeps, path: [], face: left, shy: 3, why: "asleep in the same heap"}
+- {who: SEALEO, at: [59, 81], does: sleeps, path: [], face: right, shy: 3, why: "it's his beach, she just runs it"}
+- {who: SPHEAL, at: [61, 79], does: grazes, path: [], face: left, shy: 3, why: "not tired"}
+- {who: LAPRAS, at: [22, 74], does: swims, path: [[26, 76], [31, 78], [26, 82], [20, 79]], face: right, shy: 3, why: "goes round and round where the landing was. It used to carry people over to Holmsby"}
+- {who: PSYDUCK, at: [49, 81], does: swims, path: [[50, 79], [49, 77]], face: left, shy: 3, why: "has been following the empty boat since breakfast"}
+- {who: GOLDUCK, at: [52, 70], does: swims, path: [[56, 66], [59, 63], [54, 74], [50, 76]], face: up, shy: 3, why: "goes down in the deep part and comes up with something"}
+- {who: PSYDUCK, at: [11, 58], does: stands, path: [], face: up, shy: 3, why: "came over by the stones and has only now thought about going back"}
+- {who: MARILL, at: [50, 17], does: swims, path: [[53, 18], [54, 21], [50, 20]], face: right, shy: 3, why: "up and down the cove"}
+- {who: AZURILL, at: [46, 20], does: stands, path: [], face: right, shy: 3, why: "on the edge of it, being told that the water is lovely"}

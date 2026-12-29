@@ -1,0 +1,18 @@
+# Who lives on map 663.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: BONSLY, at: [61, 27], does: stands, path: [], face: down, shy: 3, why: "the Sudowoodo's eldest, being a sapling"}
+- {who: BONSLY, at: [63, 28], does: stands, path: [], face: down, shy: 3, why: "being a sapling, but it moved"}
+- {who: BONSLY, at: [64, 24], does: grazes, path: [], face: left, shy: 3, why: "has forgotten it was meant to be a sapling"}
+- {who: SAWSBUCK, at: [55, 26], does: stands, path: [], face: right, shy: 3, why: "the only green antlers in the ash, at the only green grass"}
+- {who: DEERLING, at: [56, 28], does: sleeps, path: [], face: left, shy: 3, why: "asleep in the only grass it has ever seen"}
+- {who: DURANT, at: [34, 24], does: walks, path: [[34, 24], [48, 24]], face: right, shy: 3, why: "along the top of the trunk: it is the main road from the nest"}
+- {who: DURANT, at: [36, 25], does: walks, path: [[36, 25], [48, 25]], face: right, shy: 3, why: "along the top of the trunk with something in its jaws"}
+- {who: HEATMOR, at: [32, 28], does: stands, path: [], face: up, shy: 3, why: "knows where the road along the trunk comes down"}
+- {who: COALOSSAL, at: [42, 17], does: sleeps, path: [], face: left, shy: 3, why: "people take it for a boulder"}
+- {who: CARKOL, at: [43, 16], does: sleeps, path: [], face: right, shy: 3, why: "learning to be taken for a boulder"}
+- {who: NUMEL, at: [29, 11], does: sleeps, path: [], face: right, shy: 3, why: "its hump against the warm edge of the pool"}
+- {who: GOLETT, at: [33, 35], does: stands, path: [], face: down, shy: 3, why: "the sentry at the shed: five days without blinking"}
+- {who: SIZZLIPEDE, at: [20, 14], does: grazes, path: [], face: right, shy: 3, why: "comes and goes by the lava tube"}
+- {who: SIZZLIPEDE, at: [19, 12], does: grazes, path: [], face: down, shy: 3, why: "comes and goes by the lava tube"}
+- {who: DRUDDIGON, at: [26, 38], does: sleeps, path: [], face: left, shy: 3, why: "in the sun on top of the trunk"}
+- {who: SKARMORY, at: [45, 9], does: stands, path: [], face: down, shy: 3, why: "nests in the broken end; there's nothing soft in it"}
+- {who: CARBINK, at: [51, 37], does: stands, path: [], face: left, shy: 3, why: "grew here"}

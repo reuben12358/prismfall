@@ -1,0 +1,21 @@
+# Who lives on map 283.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: EXEGGUTOR, at: [24, 30], does: stands, path: [], face: down, shy: 3, why: "was in the Palm House with the palms, and nobody had ever counted them"}
+- {who: TROPIUS, at: [30, 38], does: grazes, path: [], face: down, shy: 3, why: "the same"}
+- {who: BELLOSSOM, at: [23, 12], does: stands, path: [], face: down, shy: 3, why: "three on the terrace, waiting for the sun to come round"}
+- {who: BELLOSSOM, at: [25, 12], does: stands, path: [], face: down, shy: 3, why: "the second"}
+- {who: BELLOSSOM, at: [24, 13], does: stands, path: [], face: down, shy: 3, why: "the third, and it starts"}
+- {who: LILLIGANT, at: [16, 11], does: stands, path: [], face: left, shy: 3, why: "follows the Head Botanist about and disagrees"}
+- {who: PETILIL, at: [17, 12], does: grazes, path: [], face: down, shy: 3, why: "follows Lilligant"}
+- {who: CARNIVINE, at: [37, 11], does: stands, path: [], face: left, shy: 3, why: "eats the glazier's putty as fast as he puts it in"}
+- {who: VICTREEBEL, at: [43, 11], does: stands, path: [], face: left, shy: 3, why: "outgrew its pot, and holds the door of the long house for people"}
+- {who: LUDICOLO, at: [8, 25], does: swims, path: [[10, 25], [7, 25]], face: right, shy: 3, why: "was a Lotad when they put it in"}
+- {who: LOTAD, at: [18, 25], does: swims, path: [[20, 27], [18, 27]], face: left, shy: 3, why: "still is"}
+- {who: LOTAD, at: [28, 26], does: swims, path: [[29, 26]], face: down, shy: 3, why: "lives in the short end and has never seen the long one"}
+- {who: SURSKIT, at: [10, 26], does: swims, path: [[5, 24], [12, 25]], face: left, shy: 3, why: "skates the length of it"}
+- {who: MASQUERAIN, at: [6, 23], does: flies, path: [[12, 24], [20, 25], [12, 27]], face: right, shy: 3, why: "used to"}
+- {who: SHELMET, at: [11, 33], does: stands, path: [], face: up, shy: 3, why: "was in the orchids till a minute ago"}
+- {who: ROSELIA, at: [5, 12], does: stands, path: [], face: left, shy: 3, why: "talks to the ones that got out"}
+- {who: ROSELIA, at: [13, 9], does: stands, path: [], face: up, shy: 3, why: "talks to the ones still in"}
+- {who: MUNCHLAX, at: [35, 30], does: sleeps, path: [], face: down, shy: 3, why: "round the side of the berry shop, where they put out what doesn't sell"}
+- {who: COMBEE, at: [45, 6], does: flies, path: [[46, 9], [45, 20], [44, 16]], face: down, shy: 3, why: "works the irises from the top of the wall to the bottom"}
+- {who: MEOWTH, at: [20, 19], does: stands, path: [], face: right, shy: 3, why: "sits on the corner where it can see both doors"}

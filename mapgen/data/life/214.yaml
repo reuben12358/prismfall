@@ -1,0 +1,16 @@
+# Who lives on map 214.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MUDSDALE, at: [24, 16], does: stands, path: [], face: left, shy: 3, why: "still turns up to carry, every morning; there is less to carry every morning"}
+- {who: CHANSEY, at: [35, 5], does: stands, path: [], face: right, shy: 3, why: "on duty at the shade-post"}
+- {who: PSYDUCK, at: [36, 7], does: sleeps, path: [], face: down, shy: 3, why: "stood in the sun too long"}
+- {who: SKWOVET, at: [37, 7], does: sleeps, path: [], face: left, shy: 3, why: "stood in the sun too long as well"}
+- {who: MACHOP, at: [26, 14], does: stands, path: [], face: up, shy: 3, why: "holding the frame up while the mason knocks the wedges in"}
+- {who: TIMBURR, at: [24, 11], does: stands, path: [], face: right, shy: 3, why: "passes him the timber"}
+- {who: LILLIPUP, at: [13, 8], does: stands, path: [], face: up, shy: 3, why: "its people went last month and it is still at the door"}
+- {who: MIMIKYU, at: [11, 20], does: stands, path: [], face: down, shy: 3, why: "somebody has moved into the house that went down"}
+- {who: TRAPINCH, at: [8, 25], does: stands, path: [], face: right, shy: 3, why: "thinks this was all done for it"}
+- {who: TRAPINCH, at: [32, 18], does: sleeps, path: [], face: left, shy: 3, why: "thinks this was all done for it"}
+- {who: WHISCASH, at: [19, 23], does: swims, path: [[22, 23], [19, 22]], face: right, shy: 3, why: "has lived in the tunnel for longer than there has been a street over it"}
+- {who: GEODUDE, at: [29, 23], does: stands, path: [], face: left, shy: 3, why: "used to be part of the ceiling"}
+- {who: EKANS, at: [4, 17], does: bolts, path: [], face: right, shy: 3, why: "in the dry grass behind the well"}
+- {who: ZUBAT, at: [9, 23], does: flies, path: [[20, 20], [32, 17], [20, 24]], face: right, shy: 3, why: "up and down the tear, looking for the dark"}
+- {who: VULLABY, at: [28, 5], does: flies, path: [[20, 3], [12, 1], [24, 9]], face: left, shy: 3, why: "has noticed that people are leaving"}

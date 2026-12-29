@@ -1,0 +1,23 @@
+# Who lives on map 963.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: GOLURK, at: [14, 40], does: stands, path: [], face: down, shy: 3, why: "guards this half of the gate"}
+- {who: GOLURK, at: [44, 42], does: stands, path: [], face: down, shy: 3, why: "guards that half of the gate.  It has noticed that it's further away than it was, and nobody has told it what to do about that"}
+- {who: FURFROU_7, at: [3, 14], does: stands, path: [], face: right, shy: 3, why: "was told to wait by the bench.  It is waiting.  It can see her from there, in the second row"}
+- {who: YAMASK, at: [7, 24], does: flies, path: [[9, 25], [11, 24], [12, 27], [9, 28], [6, 27]], face: down, shy: 3, why: "goes along the rows holding up its mask to every face, to see if it fits"}
+- {who: AEGISLASH, at: [19, 15], does: stands, path: [], face: right, shy: 3, why: "the King's own.  It hasn't been put down in three hundred years"}
+- {who: DOUBLADE, at: [27, 16], does: stands, path: [], face: left, shy: 3, why: "the same, on his other side"}
+- {who: GHOLDENGO, at: [12, 15], does: stands, path: [], face: right, shy: 3, why: "keeps the treasury, and is most of it"}
+- {who: GIMMIGHOUL_1, at: [11, 16], does: walks, path: [[16, 16]], face: down, shy: 3, why: "brings the coins back one at a time when they roll"}
+- {who: GIMMIGHOUL_1, at: [19, 17], does: stands, path: [], face: left, shy: 3, why: "has found one that rolled"}
+- {who: SABLEYE, at: [33, 14], does: stands, path: [], face: right, shy: 3, why: "has eaten the light out of that pylon and is looking at the next"}
+- {who: ARCANINE_1, at: [33, 30], does: stands, path: [], face: down, shy: 3, why: "in the collection.  Nobody outside has seen one like it for three hundred years"}
+- {who: SAMUROTT_1, at: [36, 27], does: stands, path: [], face: left, shy: 3, why: "in the collection, next along"}
+- {who: DECIDUEYE_1, at: [39, 30], does: stands, path: [], face: right, shy: 3, why: "in the collection, and has its back to the others"}
+- {who: LILLIGANT_1, at: [44, 26], does: stands, path: [], face: left, shy: 3, why: "in the collection.  She practises when she thinks nobody can see"}
+- {who: GOODRA_1, at: [35, 36], does: stands, path: [], face: down, shy: 3, why: "in the collection.  Has got as far as the end of the lawn, and stopped at the edge of it from habit"}
+- {who: UNOWN_17, at: [8, 35], does: flies, path: [[8, 36]], face: down, shy: 3, why: "R"}
+- {who: UNOWN_20, at: [10, 35], does: flies, path: [[10, 36]], face: down, shy: 3, why: "U"}
+- {who: UNOWN_8, at: [12, 35], does: flies, path: [[12, 36]], face: down, shy: 3, why: "I"}
+- {who: UNOWN_13, at: [14, 35], does: flies, path: [[14, 36]], face: down, shy: 3, why: "N"}
+- {who: SOLROCK, at: [18, 9], does: flies, path: [[23, 5], [29, 9], [29, 15], [18, 16]], face: down, shy: 3, why: "goes round the ring the way the sun did, in the King's day"}
+- {who: LUNATONE, at: [29, 15], does: flies, path: [[18, 16], [18, 9], [23, 5], [29, 9]], face: down, shy: 3, why: "goes round opposite it"}
+- {who: CHANDELURE, at: [27, 30], does: flies, path: [[27, 34], [19, 34], [19, 30]], face: down, shy: 3, why: "hangs over the broken stair and lights it, for whatever people are worth to it"}

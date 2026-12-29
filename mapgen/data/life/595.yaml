@@ -1,0 +1,32 @@
+# Who lives on map 595.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: TIMBURR, at: [13, 49], does: walks, path: [[13, 46], [13, 49]], face: up, shy: 3, why: "carries the poles out to the ride one at a time"}
+- {who: TIMBURR, at: [13, 40], does: stands, path: [], face: left, shy: 3, why: "stacks them in the cart"}
+- {who: SQUAWKABILLY, at: [12, 44], does: stands, path: [], face: left, shy: 3, why: "sits on a stool and says the woodward's words back at the Timburr"}
+- {who: DEERLING, at: [14, 23], does: grazes, path: [], face: down, shy: 3, why: "got through the hurdles and is eating next year"}
+- {who: DEERLING, at: [16, 25], does: grazes, path: [], face: down, shy: 3, why: "the same"}
+- {who: DEERLING, at: [20, 21], does: bolts, path: [], face: right, shy: 3, why: "keeps watch for the other two"}
+- {who: LILLIPUP, at: [17, 31], does: stands, path: [], face: up, shy: 3, why: "is supposed to keep three Deerling off the shoots, on its own"}
+- {who: CUTIEFLY, at: [22, 29], does: flies, path: [[24, 32], [19, 32], [21, 27]], face: down, shy: 3, why: "comes for the bluebells"}
+- {who: SMOLIV, at: [45, 19], does: stands, path: [], face: down, shy: 3, why: "stands in the row and hopes to be taken for a switch"}
+- {who: SMOLIV, at: [45, 22], does: stands, path: [], face: down, shy: 3, why: "the same"}
+- {who: SEWADDLE, at: [45, 26], does: grazes, path: [], face: down, shy: 3, why: "eats the leaves nobody will miss"}
+- {who: COMBEE, at: [55, 29], does: flies, path: [[58, 27], [60, 30], [57, 32]], face: down, shy: 3, why: "works out of the first hive"}
+- {who: COMBEE, at: [60, 26], does: flies, path: [[58, 24], [55, 26]], face: down, shy: 3, why: "works out of the second"}
+- {who: TEDDIURSA, at: [58, 36], does: stands, path: [], face: up, shy: 3, why: "has found the third hive, and is waiting for its nerve"}
+- {who: SWADLOON, at: [71, 54], does: stands, path: [], face: down, shy: 3, why: "the Sewaddle from the third panel, two years on"}
+- {who: PIKIPEK, at: [68, 49], does: stands, path: [], face: left, shy: 3, why: "drums on the young trunks to see which are hollow"}
+- {who: SUDOWOODO, at: [94, 44], does: stands, path: [], face: down, shy: 3, why: "stands in the row; the woodward knows, and cuts round it"}
+- {who: SAWSBUCK, at: [87, 18], does: stands, path: [], face: down, shy: 3, why: "what the Deerling in the second panel will be, by the time that panel is this one"}
+- {who: LEAVANNY, at: [88, 31], does: stands, path: [], face: left, shy: 3, why: "what the Sewaddle will be; it sews for the small ones"}
+- {who: HOOTHOOT, at: [81, 26], does: sleeps, path: [], face: down, shy: 3, why: "sleeps in the darkest piece till the sun is off it"}
+- {who: GURDURR, at: [52, 46], does: walks, path: [[52, 51]], face: down, shy: 3, why: "brings the cordwood across to the clamp"}
+- {who: ROLYCOLY, at: [54, 48], does: sleeps, path: [], face: down, shy: 3, why: "keeps warm against the clamp, and nobody can tell it from the charcoal"}
+- {who: ROLYCOLY, at: [58, 50], does: stands, path: [], face: left, shy: 3, why: "the same"}
+- {who: FURFROU, at: [64, 19], does: stands, path: [], face: down, shy: 3, why: "the pilgrim's, and it's been a long walk since anybody trimmed it"}
+- {who: LAPRAS, at: [26, 39], does: swims, path: [[31, 39]], face: right, shy: 3, why: "has started taking people over for nothing, a little way down from the ferryman"}
+- {who: EISCUE, at: [33, 14], does: swims, path: [[36, 10]], face: down, shy: 3, why: "came down the Ebb on a piece of the Locks, and the piece has melted"}
+- {who: SENTRET, at: [22, 38], does: stands, path: [], face: right, shy: 3, why: "is waiting for the Lapras, not for the ferry"}
+- {who: TREVENANT, at: [93, 57], does: stands, path: [], face: left, shy: 3, why: "has kept this piece since before there was a woodward"}
+- {who: PHANTUMP, at: [82, 57], does: bolts, path: [], face: right, shy: 3, why: "looks at you from behind a stool"}
+- {who: PHANTUMP, at: [91, 60], does: stands, path: [], face: left, shy: 3, why: "has not decided about you"}
+- {who: PHANTUMP, at: [87, 62], does: grazes, path: [], face: down, shy: 3, why: "plays round the ring"}

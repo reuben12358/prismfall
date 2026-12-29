@@ -8,7 +8,7 @@
 - {who: FLOATZEL, at: [69, 31], does: sleeps, path: [], face: right, shy: 3, why: "has eaten"}
 - {who: GOLDEEN, at: [62, 37], does: swims, path: [[62, 33]], face: up, shy: 3, why: "between the two falls, going up to look and thinking better of it"}
 - {who: RIBOMBEE, at: [51, 36], does: flies, path: [[70, 36], [70, 33], [110, 33]], face: right, shy: 3, why: "does the banks in order, red to violet, and mixes them on its legs"}
-- {who: PSYDUCK, at: [61, 67], does: stands, path: [], face: down, shy: 3, why: "on the end of the jetty with its head in its hands; the falls are very loud"}
+- {who: PSYDUCK, at: [61, 68], does: stands, path: [], face: up, shy: 3, why: "on the end of the jetty with its head in its hands; the falls are very loud"}
 - {who: SPRITZEE, at: [112, 60], does: grazes, path: [], face: down, shy: 3, why: "one of a pair that nest in the violets"}
 - {who: SPRITZEE, at: [116, 57], does: sleeps, path: [], face: down, shy: 3, why: "and it is on the nest"}
 - {who: GIRAFARIG, at: [88, 45], does: grazes, path: [], face: left, shy: 3, why: "eating the green stripe out of the rainbow from both ends"}

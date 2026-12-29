@@ -1,0 +1,36 @@
+# Who lives on map 692.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: ROLYCOLY, at: [56, 20], does: walks, path: [[56, 28]], face: down, shy: 3, why: "down the run on its own wheel, and then it has to walk back up"}
+- {who: ROLYCOLY, at: [57, 18], does: stands, path: [], face: down, shy: 3, why: "next"}
+- {who: ROLYCOLY, at: [60, 32], does: sleeps, path: [], face: down, shy: 3, why: "went over the barrier, and is having a lie down"}
+- {who: EXCADRILL, at: [46, 38], does: stands, path: [], face: up, shy: 3, why: "digging for the rest of the wagon.  Somebody told it the wagon was full"}
+- {who: GURDURR, at: [40, 37], does: stands, path: [], face: right, shy: 3, why: "was sent to clear the road, and is working out where to start"}
+- {who: TRUBBISH, at: [64, 33], does: stands, path: [], face: right, shy: 3, why: "front of the queue for whatever the salvager doesn't want"}
+- {who: TRUBBISH, at: [62, 33], does: stands, path: [], face: right, shy: 3, why: "behind it in the queue"}
+- {who: MEOWTH_2, at: [70, 33], does: stands, path: [], face: left, shy: 3, why: "minds the salvager's good pile, and has a claw on it"}
+- {who: ARON, at: [51, 47], does: stands, path: [], face: left, shy: 3, why: "eats what the super nerd has sorted, in the order he sorted it"}
+- {who: ARON, at: [48, 47], does: stands, path: [], face: right, shy: 3, why: "the same, from the other end"}
+- {who: NOSEPASS, at: [55, 42], does: stands, path: [], face: up, shy: 3, why: "points north all day.  The super nerd keeps his magnets well away from it"}
+- {who: COPPERAJAH, at: [57, 57], does: walks, path: [[57, 46]], face: down, shy: 3, why: "brings the ore up out of the quarry.  It's what there isn't any of in the heaps"}
+- {who: TORKOAL, at: [61, 44], does: sleeps, path: [], face: down, shy: 3, why: "lies as near to the black heap as the road lets it: it is warm there"}
+- {who: LARVESTA, at: [79, 45], does: grazes, path: [], face: down, shy: 3, why: "goes over the hot clinker, looking for the bit that is still alight"}
+- {who: KLANG, at: [17, 16], does: stands, path: [], face: down, shy: 3, why: "goes round when the flywheels under the hill go round, and nobody has turned those for three hundred years"}
+- {who: KLINK, at: [19, 17], does: stands, path: [], face: down, shy: 3, why: "goes round when the other one does"}
+- {who: AZUMARILL, at: [19, 38], does: swims, path: [[25, 38], [28, 42], [24, 45], [18, 42]], face: down, shy: 3, why: "takes her two round the pond.  Her mother's mother wouldn't have put a foot in it"}
+- {who: MARILL, at: [17, 38], does: swims, path: [[23, 38], [27, 41], [23, 44], [17, 42]], face: down, shy: 3, why: "first after her"}
+- {who: AZURILL, at: [16, 40], does: swims, path: [[21, 38], [26, 40], [22, 44], [17, 41]], face: down, shy: 3, why: "and the small one, last"}
+- {who: GOGOAT, at: [9, 29], does: stands, path: [], face: right, shy: 3, why: "keeps the ledge of the old heap cropped"}
+- {who: SKIDDO, at: [12, 30], does: grazes, path: [], face: down, shy: 3, why: "learning to"}
+- {who: HIPPOPOTAS, at: [88, 57], does: sleeps, path: [], face: down, shy: 3, why: "thinks it is in a desert"}
+- {who: MASCHIFF, at: [83, 55], does: stands, path: [], face: left, shy: 3, why: "has smelt something in the ground here, and is about to start digging"}
+- {who: WHISMUR, at: [84, 66], does: stands, path: [], face: down, shy: 3, why: "shouts down the gorge, and waits.  It always gets an answer"}
+- {who: MINCCINO, at: [52, 34], does: walks, path: [[57, 34]], face: down, shy: 3, why: "sweeps the chalk off the road.  It has the heap to do after that"}
+- {who: ROGGENROLA, at: [82, 31], does: walks, path: [[82, 40]], face: down, shy: 3, why: "three of them, off one heap and on to the next.  They haven't noticed there's a road"}
+- {who: ROGGENROLA, at: [82, 30], does: walks, path: [[82, 39]], face: down, shy: 3, why: "the second of the three"}
+- {who: ROGGENROLA, at: [82, 29], does: walks, path: [[82, 38]], face: down, shy: 3, why: "the third, who is only following"}
+- {who: MACHOKE, at: [56, 65], does: stands, path: [], face: up, shy: 3, why: "loads the carts"}
+- {who: TIMBURR, at: [54, 65], does: stands, path: [], face: right, shy: 3, why: "hands him the next one"}
+- {who: LEAVANNY, at: [29, 32], does: stands, path: [], face: right, shy: 3, why: "cuts coats for the small ones out of what grows here now"}
+- {who: SEWADDLE, at: [31, 33], does: stands, path: [], face: left, shy: 3, why: "is being measured"}
+- {who: SEWADDLE, at: [30, 31], does: stands, path: [], face: up, shy: 3, why: "has got its coat on, and it is a bit big"}
+- {who: BUNNELBY, at: [5, 20], does: bolts, path: [], face: right, shy: 3, why: "lives under the oldest heap, and was here before the wood was"}
+- {who: BUNNELBY, at: [7, 20], does: bolts, path: [], face: left, shy: 3, why: "goes when the other one goes"}

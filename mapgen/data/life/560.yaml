@@ -1,0 +1,22 @@
+# Who lives on map 560.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: WALREIN, at: [16, 20], does: stands, path: [], face: right, shy: 3, why: "breaking the ice out from round the next boat with his tusks: a boat a day"}
+- {who: MACHOKE, at: [12, 23], does: walks, path: [[8, 23]], face: left, shy: 3, why: "dragging the sawn blocks clear of the channel"}
+- {who: CUBCHOO, at: [6, 26], does: stands, path: [], face: left, shy: 3, why: "fishing. It has not caught anything"}
+- {who: SEEL, at: [22, 23], does: stands, path: [], face: down, shy: 3, why: "come up through its hole to see what the noise is"}
+- {who: SPHEAL, at: [23, 22], does: sleeps, path: [], face: left, shy: 3, why: "asleep against the hull, out of the wind"}
+- {who: SPINDA, at: [10, 28], does: walks, path: [[12, 26], [9, 26], [8, 29]], face: right, shy: 3, why: "it cannot walk straight on a road, never mind on ice"}
+- {who: AVALUGG, at: [38, 2], does: sleeps, path: [], face: right, shy: 3, why: "one of the floes, nearly"}
+- {who: WINGULL, at: [39, 1], does: sleeps, path: [], face: left, shy: 3, why: "riding on it"}
+- {who: SEALEO, at: [28, 1], does: sleeps, path: [], face: right, shy: 3, why: "hauled out on the pack"}
+- {who: SPHEAL, at: [30, 1], does: stands, path: [], face: left, shy: 3, why: "hers"}
+- {who: SEEL, at: [45, 0], does: stands, path: [], face: down, shy: 3, why: "on a floe that is going the wrong way"}
+- {who: TAUROS, at: [46, 11], does: stands, path: [], face: up, shy: 3, why: "it pulled the wagon this far and has found out what is in it: licking the salt"}
+- {who: SKITTY, at: [8, 22], does: stands, path: [], face: up, shy: 3, why: "after the picnic"}
+- {who: SPHEAL, at: [59, 21], does: stands, path: [], face: left, shy: 3, why: "the fur-trader's. It came down the whole causeway on the sled and stopped when the salt did"}
+- {who: WIGLETT, at: [43, 24], does: bolts, path: [], face: left, shy: 3, why: "in the wet sand, down it goes"}
+- {who: WIGLETT, at: [45, 25], does: bolts, path: [], face: up, shy: 3, why: "the same"}
+- {who: WIGLETT, at: [46, 23], does: bolts, path: [], face: down, shy: 3, why: "the same"}
+- {who: WIGLETT, at: [61, 22], does: bolts, path: [], face: right, shy: 3, why: "over the creek, by itself"}
+- {who: DEWGONG, at: [36, 24], does: swims, path: [[36, 21], [38, 21], [37, 26], [43, 28]], face: up, shy: 3, why: "up the creek with the tide and down again"}
+- {who: WINGULL, at: [53, 1], does: flies, path: [[60, 3], [62, 9], [56, 6], [48, 4]], face: right, shy: 3, why: "round the end of the jetty"}
+- {who: WINGULL, at: [22, 26], does: flies, path: [[26, 22], [21, 18], [14, 22], [16, 28]], face: up, shy: 3, why: "over the fleet, in case anybody has left a fish"}

@@ -1,0 +1,21 @@
+# Who lives on map 204.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MUDSDALE, at: [4, 13], does: stands, path: [], face: right, shy: 3, why: "unloaded, and standing in the only shade there is"}
+- {who: MUDBRAY, at: [6, 13], does: grazes, path: [], face: left, shy: 3, why: "with her"}
+- {who: NUMEL, at: [1, 8], does: sleeps, path: [], face: right, shy: 3, why: "asleep round the back, by the water jars"}
+- {who: SKIDDO, at: [9, 26], does: stands, path: [], face: right, shy: 3, why: "at the mint, and nobody has noticed yet"}
+- {who: SKIDDO, at: [8, 29], does: stands, path: [], face: up, shy: 3, why: "keeping a lookout for the one at the mint"}
+- {who: PIDOVE, at: [13, 17], does: bolts, path: [], face: right, shy: 3, why: "pecking about on the pavement"}
+- {who: PIDOVE, at: [14, 18], does: bolts, path: [], face: left, shy: 3, why: "pecking about on the pavement"}
+- {who: PIDOVE, at: [11, 18], does: bolts, path: [], face: down, shy: 3, why: "pecking about on the pavement"}
+- {who: SINISTEA, at: [33, 11], does: stands, path: [], face: down, shy: 3, why: "the tea-house keeps finding it on the tray"}
+- {who: WOOPER, at: [34, 7], does: stands, path: [], face: right, shy: 3, why: "moved into the leak the day it appeared"}
+- {who: BALTOY, at: [16, 12], does: grazes, path: [], face: right, shy: 3, why: "older than the ledgers, and turns up at the archive every morning"}
+- {who: SKITTY, at: [22, 9], does: sleeps, path: [], face: left, shy: 3, why: "on the warm flags under the sail"}
+- {who: MAGNEMITE, at: [39, 16], does: flies, path: [[41, 18], [39, 22], [36, 18]], face: down, shy: 3, why: "drawn to the engine like a moth"}
+- {who: MAGNEMITE, at: [40, 21], does: flies, path: [[36, 21], [37, 16], [41, 17]], face: left, shy: 3, why: "the other one"}
+- {who: MACHOKE, at: [25, 23], does: walks, path: [[25, 17], [15, 17], [13, 17], [13, 12]], face: up, shy: 3, why: "carries water up to the street of doors, two jars at a time"}
+- {who: BARBOACH, at: [24, 28], does: swims, path: [[27, 28], [23, 27]], face: right, shy: 3, why: "came down out of the well when it was still full"}
+- {who: BARBOACH, at: [14, 27], does: swims, path: [[17, 28], [14, 26]], face: left, shy: 3, why: "on the other side of the bridge from the other one"}
+- {who: SANDILE, at: [20, 34], does: stands, path: [], face: left, shy: 3, why: "lying in the sun at the foot of the steps, where everyone has to walk round it"}
+- {who: TOEDSCOOL, at: [29, 35], does: walks, path: [[38, 34]], face: right, shy: 3, why: "late for something"}
+- {who: RUFFLET, at: [30, 2], does: flies, path: [[24, 3], [18, 1], [34, 4]], face: left, shy: 3, why: "up over the roofs of the upper town"}

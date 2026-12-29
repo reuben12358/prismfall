@@ -1,0 +1,33 @@
+# Who lives on map 893.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MUNCHLAX, at: [87, 23], does: stands, path: [], face: left, shy: 3, why: "came for the bells.  Is watching the basket"}
+- {who: TOGEKISS, at: [45, 36], does: stands, path: [], face: left, shy: 3, why: "I.  It goes where there isn't a fight.  It's been here since the Festival was called"}
+- {who: CHIMECHO, at: [42, 25], does: flies, path: [[46, 24], [44, 22]], face: right, shy: 3, why: "IV.  hums the note the pedestal hums"}
+- {who: KIRLIA, at: [36, 14], does: stands, path: [], face: up, shy: 3, why: "V.  dancing where the colours come through"}
+- {who: WALREIN, at: [40, 14], does: sleeps, path: [], face: left, shy: 3, why: "VI.  On foot, from Rimeholt.  It took all winter"}
+- {who: SPHEAL, at: [44, 10], does: stands, path: [], face: right, shy: 3, why: "VI.  rolled"}
+- {who: CLAYDOL, at: [62, 36], does: stands, path: [], face: left, shy: 3, why: "VII.  Made in Ossaria before there was an Ossaria.  Nobody asked it to come"}
+- {who: WHISMUR, at: [60, 34], does: stands, path: [], face: right, shy: 3, why: "VIII.  Not making a sound"}
+- {who: FLORGES, at: [58, 28], does: stands, path: [], face: left, shy: 3, why: "IX.  Looks after the cherries, as she was asked to"}
+- {who: FLABEBE, at: [61, 28], does: flies, path: [[61, 27], [63, 30]], face: left, shy: 3, why: "IX.  one of the cherries is hers"}
+- {who: GREEDENT, at: [58, 26], does: stands, path: [], face: left, shy: 3, why: "X.  They still leave him apples.  He'd want somebody to have them"}
+- {who: SYLVEON, at: [63, 13], does: stands, path: [], face: left, shy: 3, why: "XI.  Brings the ribbon.  Has done every Festival, and nobody's seen it come"}
+- {who: LUCARIO, at: [65, 14], does: stands, path: [], face: down, shy: 3, why: "XII.  Looks where he's looking"}
+- {who: SKITTY, at: [53, 10], does: sleeps, path: [], face: left, shy: 3, why: "XIII.  The stone's warm"}
+- {who: AEGISLASH, at: [48, 8], does: stands, path: [], face: down, shy: 3, why: "the watch on the gate"}
+- {who: AEGISLASH, at: [55, 7], does: stands, path: [], face: down, shy: 3, why: "the watch on the gate"}
+- {who: SWANNA, at: [24, 27], does: swims, path: [[29, 25], [32, 27], [28, 29], [21, 28]], face: left, shy: 3, why: "goes round the last pool"}
+- {who: SWANNA, at: [22, 28], does: swims, path: [[20, 29], [25, 26], [31, 26], [27, 30]], face: left, shy: 3, why: "behind the first, all their lives"}
+- {who: SLOWPOKE, at: [19, 33], does: stands, path: [], face: up, shy: 3, why: "has its tail in the water.  Hasn't noticed there's no fish"}
+- {who: BLISSEY, at: [12, 26], does: stands, path: [], face: down, shy: 3, why: "the medic's"}
+- {who: SAWSBUCK, at: [34, 34], does: grazes, path: [], face: left, shy: 3, why: "in flower, like everything else"}
+- {who: BRONZONG, at: [80, 34], does: stands, path: [], face: left, shy: 3, why: "the only one that's in tune"}
+- {who: CHINGLING, at: [76, 33], does: stands, path: [], face: right, shy: 3, why: "hits the low one when it thinks nobody's looking"}
+- {who: RAPIDASH, at: [36, 48], does: stands, path: [], face: right, shy: 3, why: "brought somebody this far, and watches the road"}
+- {who: MUDSDALE, at: [38, 49], does: sleeps, path: [], face: left, shy: 3, why: "brought eleven of them"}
+- {who: MUDBRAY, at: [40, 50], does: grazes, path: [], face: left, shy: 3, why: "came too"}
+- {who: PONYTA, at: [35, 50], does: grazes, path: [], face: left, shy: 3, why: "hers"}
+- {who: DRAGONITE, at: [62, 48], does: stands, path: [], face: left, shy: 3, why: "can't come any further, and waits, and waves"}
+- {who: FLYGON, at: [69, 47], does: sleeps, path: [], face: left, shy: 3, why: "a week from Duneholt"}
+- {who: TROPIUS, at: [73, 48], does: stands, path: [], face: left, shy: 3, why: "somebody's had the fruit off it already"}
+- {who: PELIPPER, at: [66, 49], does: stands, path: [], face: up, shy: 3, why: "has a letter for whoever it is that wins"}
+- {who: ARCANINE, at: [32, 48], does: sleeps, path: [], face: left, shy: 3, why: "The tree's grown up through the carriage since.  It still lies down beside it"}

@@ -1,13 +1,13 @@
 # Who lives on map 661.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: CYCLIZAR, at: [6, 27], does: walks, path: [[24, 27], [24, 26], [6, 26]], face: down, shy: 3, why: "racing whatever comes over the bridge"}
-- {who: CYCLIZAR, at: [7, 26], does: walks, path: [[7, 27], [22, 27], [22, 26]], face: down, shy: 3, why: "losing"}
+- {who: CYCLIZAR, at: [6, 27], does: walks, path: [[21, 27]], face: down, shy: 3, why: "racing whatever comes along the line, as far as the wall"}
+- {who: CYCLIZAR, at: [4, 28], does: walks, path: [[19, 28]], face: down, shy: 3, why: "losing"}
 - {who: FLAMIGO, at: [24, 19], does: swims, path: [[25, 19]], face: down, shy: 3, why: "on one leg in the brook, where it is still clean"}
 - {who: FLAMIGO, at: [26, 22], does: swims, path: [[26, 23]], face: left, shy: 3, why: "the same"}
 - {who: FLAMIGO, at: [25, 24], does: swims, path: [[26, 24]], face: right, shy: 3, why: "the same, other leg"}
 - {who: FLAAFFY, at: [7, 16], does: grazes, path: [], face: down, shy: 3, why: "the clearing is its own"}
 - {who: FLAAFFY, at: [11, 12], does: sleeps, path: [], face: down, shy: 3, why: "it was here first"}
-- {who: THROH, at: [13, 42], does: stands, path: [], face: right, shy: 3, why: "one bow, then a throw"}
-- {who: SAWK, at: [16, 42], does: stands, path: [], face: left, shy: 3, why: "one bow, then a kick; every day, at the border, for the guard to watch"}
+- {who: THROH, at: [10, 41], does: stands, path: [], face: right, shy: 3, why: "bows to the one on the other side, every morning"}
+- {who: SAWK, at: [12, 41], does: stands, path: [], face: left, shy: 3, why: "bows back; they used to spar, and then somebody built a wall"}
 - {who: GOLETT, at: [3, 42], does: stands, path: [], face: down, shy: 3, why: "has stood at the border so long that people hang their coats on it"}
 - {who: MACHOKE, at: [44, 33], does: stands, path: [], face: right, shy: 3, why: "shifting the rockfall with its hands"}
 - {who: TIMBURR, at: [43, 36], does: walks, path: [[43, 32], [42, 32], [42, 37]], face: down, shy: 3, why: "carries sleepers up to the gap and goes back for another"}

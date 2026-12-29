@@ -1,0 +1,39 @@
+# Who lives on map 672.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MAGNEMITE, at: [29, 16], does: stands, path: [], face: right, shy: 3, why: "reads the plate of everybody who goes through the gate"}
+- {who: KLINK, at: [16, 13], does: stands, path: [], face: down, shy: 3, why: "fell out of the winding wheel and is still going round"}
+- {who: TIMBURR, at: [45, 14], does: stands, path: [], face: up, shy: 3, why: "waiting to be told which end of the crates to pick up"}
+- {who: MACHOKE, at: [18, 33], does: walks, path: [[18, 38], [19, 43]], face: down, shy: 3, why: "carrying down.  One hour"}
+- {who: GURDURR, at: [22, 25], does: walks, path: [[28, 24], [22, 25], [18, 29]], face: right, shy: 3, why: "carrying up.  Two hours"}
+- {who: PURRLOIN, at: [23, 36], does: stands, path: [], face: left, shy: 3, why: "the burglar's, sitting on what they've got so far"}
+- {who: SWOOBAT, at: [34, 33], does: flies, path: [[41, 30], [43, 36], [36, 40], [29, 34], [33, 28]], face: down, shy: 3, why: "round and round the shaft, a pair: up on the warm air, down again"}
+- {who: SWOOBAT, at: [42, 35], does: flies, path: [[35, 39], [29, 33], [35, 29], [42, 31]], face: down, shy: 3, why: "the other of the pair"}
+- {who: SAWK, at: [16, 63], does: stands, path: [], face: right, shy: 3, why: "in the ring at the adit where the champions used to train, sizing him up"}
+- {who: THROH, at: [18, 63], does: stands, path: [], face: left, shy: 3, why: "in the ring, sizing him up back"}
+- {who: MACHOP, at: [20, 64], does: stands, path: [], face: up, shy: 3, why: "has the best seat for it"}
+- {who: DRILBUR, at: [12, 59], does: walks, path: [[15, 60]], face: down, shy: 3, why: "brings the spoil out of the adit, a heap at a time"}
+- {who: ARON, at: [47, 56], does: grazes, path: [], face: down, shy: 3, why: "eating the nails out of a crate that came down the wrong way"}
+- {who: SKARMORY, at: [10, 78], does: stands, path: [], face: right, shy: 3, why: "nests on the ledge nobody can get to, and watches them all go by"}
+- {who: MUDBRAY, at: [23, 82], does: sleeps, path: [], face: down, shy: 3, why: "half way up, and not one step further till it has had its rest"}
+- {who: CARKOL, at: [25, 78], does: stands, path: [], face: down, shy: 3, why: "keeps the stoker's fire in"}
+- {who: LITWICK, at: [29, 95], does: stands, path: [], face: down, shy: 3, why: "the lamps go out down here, and it's kind enough to stand in for one.  You do feel tired after you've passed it"}
+- {who: LITWICK, at: [36, 104], does: stands, path: [], face: left, shy: 3, why: "the next one.  A little more tired"}
+- {who: LAMPENT, at: [20, 97], does: stands, path: [], face: right, shy: 3, why: "the last light in the side gallery, over somebody who sat down"}
+- {who: GARBODOR, at: [48, 97], does: sleeps, path: [], face: down, shy: 3, why: "has filled the end of the gallery with what the Drop drops"}
+- {who: CARBINK, at: [47, 117], does: sleeps, path: [], face: down, shy: 3, why: "on the ledge with its own kind, shining for nobody"}
+- {who: CHINCHOU, at: [24, 115], does: swims, path: [[27, 115], [27, 118], [24, 116]], face: down, shy: 3, why: "two lights going round the sump, and nothing else down here to see by"}
+- {who: CHINCHOU, at: [26, 117], does: swims, path: [[23, 115], [26, 114], [28, 117]], face: down, shy: 3, why: "the other two lights"}
+- {who: WOOPER_1, at: [28, 111], does: stands, path: [], face: down, shy: 3, why: "came up from Nadir to see what the light was"}
+- {who: MAGNEMITE, at: [35, 17], does: stands, path: [], face: left, shy: 3, why: "reads it again, to be sure"}
+- {who: TIMBURR, at: [47, 15], does: stands, path: [], face: left, shy: 3, why: "waiting with him"}
+- {who: MURKROW, at: [26, 12], does: stands, path: [], face: right, shy: 3, why: "sits by the crane, because things fall off it"}
+- {who: NOIBAT, at: [28, 60], does: flies, path: [[35, 52], [30, 50], [24, 58], [32, 65]], face: down, shy: 3, why: "lives under the gantry, and shouts at the bottom to see how far it is"}
+- {who: MACHOKE, at: [20, 79], does: sleeps, path: [], face: down, shy: 3, why: "asleep sitting up, on his way to the top"}
+- {who: TRUBBISH, at: [46, 80], does: stands, path: [], face: down, shy: 3, why: "waits on the bend, where the carts shed things"}
+- {who: WOOPER_1, at: [29, 120], does: stands, path: [], face: up, shy: 3, why: "came with the other one"}
+- {who: DRIFLOON, at: [40, 28], does: flies, path: [[44, 33], [39, 38], [30, 36], [32, 29]], face: down, shy: 3, why: "got into the warm air over the shaft and can't get out of it"}
+- {who: BUNNELBY, at: [49, 29], does: grazes, path: [], face: down, shy: 3, why: "as far down as the grass goes, and so as far down as it goes"}
+- {who: BUNNELBY, at: [51, 32], does: grazes, path: [], face: down, shy: 3, why: "the other one, who would like to go home now"}
+- {who: TINKATINK, at: [48, 57], does: stands, path: [], face: left, shy: 3, why: "wants those nails too, and has brought a hammer to discuss it"}
+- {who: GLIGAR, at: [56, 81], does: stands, path: [], face: up, shy: 3, why: "hangs about the cart that went over the edge, in case another one does"}
+- {who: SABLEYE, at: [45, 116], does: stands, path: [], face: right, shy: 3, why: "has been waiting for the Carbink to go to sleep properly.  It has been waiting for a year"}
+- {who: GREAVARD, at: [16, 105], does: sleeps, path: [], face: down, shy: 3, why: "waits outside the tent for whoever went in"}

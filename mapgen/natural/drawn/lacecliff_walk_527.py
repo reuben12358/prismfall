@@ -1,223 +1,87 @@
-"""Lacecliff Walk (527).  The idea: white cliffs, three steps down to the sea, worn into arches.  The road keeps to the top; the two coves are where the cliff has come down
-far enough for stairs.  In the middle an old court of four lanterns stands across the way, a wood on one side of it and a chalk spur on the other, so there is no way round.
-0 the sea and the coves, 1 and 2 bare chalk, 3 the heath, 4 the high down with the dew pond."""
+"""Lacecliff Walk (527).  The idea: the sea is eating this road, and you see it do it in three goes.  First it's a cave under the turf, then it's right through and the way is a span with the tide on both sides, and
+the third time the arch has come down and taken the stairs with it.
+The big thing: one long ragged gash.  The tide comes in under the middle arch and runs forty squares up into the down, and everything else, the court, the road, the woods, has had to fit round it.
+Who lives here: Wingull and Pelipper, on every ledge nobody can climb to.  A Wailmer in the gash.  Wooloo on the high down, left behind by the shepherds.  Wiglett in the sand and Dwebble in the fallen chalk.
+The road carries Saltmere's salt one way and Briarwick's lace the other.
+Small places: the salt cart that's stuck by the west road, its Mudbray unhitched and a Wooloo at the load.  The fishers' camp in the cove, with the crab that's theirs as well.  The painter's end of the headland, where
+the bench looks along the Lace as it walks out to sea.  The rubble on the old steps, and the way up you can see and can't use.  The hermit's shed, his lamp, and on the rocks below it a boat he doesn't know anything about.
+0 the sea and what it leaves bare, 4 the heath, 5 a shelf, 6 the downs."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
-COVER = '''
-0-50| 0 #*140
-// the west heath
-6-8| 9 .*18 31 .*10
-9-12| 1 .*42
-6-12| 42 .*13
-13-15| 1 .*52
-16-17| 1 .*24 34 .*18
-18| 0 .*24 34 .*18
-19-22| 0 .*56
-23-24| 0 .*56
-25-27| 4 .*52
-28-29| 8 .*22 32 .*24
-30-31| 14 .*12 28 .*12 44 .*12
-32-35| 28 .*13 46 .*10
-36-41| 29 .*12
-33-41| 57 .*7
-42-47| 57 .*7
-30-32| 57 .*8
-29| 57 .*12
-// the middle
-17-24| 65 .*20
-25-28| 65 ...... 74 .*13
-29-32| 65 .*24
-33-36| 65 .*42
-37-41| 66 .*16 86 .*18
-12-16| 72 .*9
-// east: the arches, the heath, the lamp
-11-15| 90 .*48
-16-18| 88 .*51
-19-24| 98 .*42
-25-28| 96 .*42
-29-32| 94 .*36
-33-37| 98 .*30
-38-41| 106 .*22
-42-52| 111 .*14
-22-26| 136 .*4
-// the high down
-6-10| 90 .*46
-// roads
-22-24| 126 _*14
-20-22| 110 _*18
-19-21| 106 _*8
-19-30| 103 ___
-30-34| 103 ___
-33-35| 80 _*24
-24-35| 78 ___
-20-25| 76 ___
-18-20| 66 _*12
-20-30| 66 ___
-29-31| 58 _*10
-31-41| 58 ___
-20-21| 50 _*12
-21-23| 42 _*10
-19-21| 34 _*10
-21-23| 24 _*12
-23-25| 12 _*14
-21-23| 6 _*8
-19-21| 0 _*8
-23-38| 31 ___
-35-37| 91 ___
-22-47| 118 ___
-10| 95 __ 124 __
-11-19| 95 __ 124 __
-18-19| 95 _*10
-// steps
-10| 95 ^^ 124 ^^
-38-40| 31 ^^^
-37-39| 91 ^^^
-// the sea and the coves
-51-63| 0 ~*140
-41-50| 0 ~*140
-41-49| 21 s*23
-43-50| 66 s*14
-40-50| 80 s*22
-50| 27 s*12
-51| 30 s*6
-50| 80 ~~ 98 ~*4
-51| 86 s*10
-49-50| 67 ~~~~
-50| 71 ~*8
-47-50| 76 ~*7
-49| 82 ~~
-// trees by hand, long grass, thrift
-6-8| 10 ##
-8| 38 T
-12| 8 T
-14| 38 T
-10-13| 23 "*6
-6-7| 31 hhh
-11| 5 hhh
-15| 19 hh
-8| 51 T
-12| 44 hhh
-13| 28 T
-29| 38 T
-31| 40 ,
-20| 26 hh
-25| 26 h
-19| 12 hhhh
-28| 24 T
-30| 30 hh
-36| 34 T
-37| 36 hh
-33| 59 .
-35-37| 62 "
-22-23| 72 "*3
-27-29| 90 "*4
-30| 89 hhh
-24-26| 86 "*5
-23| 84 T
-29| 84 T
-36| 68 T
-38| 80 T
-37| 101 hh
-12| 98 T
-15| 121 T
-18| 109 T
-14| 129 "*5
-15| 129 "*5
-16| 130 "*3
-13| 118 hhhh
-25| 118 .
-25| 113 T
-31| 108 hhhh
-28| 115 hhh
-33| 107 hh
-36| 128 T
-31| 116 ,
-39| 124 hh
-26| 107 hhh
-42| 114 hhh
-51| 114 hh 120 hh
-8| 94 T
-7| 104 hhh
-8| 122 T
-13-15| 2 "*7
-14-16| 3 "*7
-10-11| 14 "*6
-14-15| 14 "*5
-24-26| 40 "*8
-27-28| 42 "*6
-30-32| 32 .
-31-34| 35 "*5
-27| 17 "*6
-28| 16 "*6
-20-22| 80 "*4
-38-40| 70 "*6
-36| 72 "*6
-26-28| 82 "*4
-12-14| 104 "*7
-13-15| 112 "*6
-26-29| 122 "*7
-30-31| 121 "*6
-24-26| 109 """
-35-37| 122 "*5
-8-9| 99 """
-7| 114 "*6
-18| 12 T
-17| 28 #
-12| 24 T
-26| 28 T
-29| 25 T
-32| 48 #
-23| 73 T
-31| 74 T
-38| 88 T
-16| 101 T
-26| 100 T
-27| 130 T
-34| 112 T
-17| 132 T
-8| 20 tt
-9| 21 ttt
-12-13| 36 ff
-18-19| 46 tt
-24| 20 hh
-25| 8 hhh
-17| 14 hhh
-16| 40 hhh
-26| 34 hh
-25| 28 hh
-36| 34 tt
-37| 30 t
-21| 70 tt
-22| 70 tt
-32| 82 hhh
-36| 95 hh
-32| 98 tt
-23| 106 hh
-24| 114 tt
-25| 114 tt
-18| 117 hh
-25| 128 hh
-40| 114 hh
-44| 113 tt
-46| 121 tt
-47| 121 tt
-9| 118 tt
-8| 130 hh
-14| 92 hh
-17| 108 hhh
-'''
-KEY = dict(T='nt_teal_a', P='nt_pine_a', t=[5639, 5651], f=[4941, 4941], r='S_rock0')
-h = Sketch(140, 64, 56, rock('chalk'), "0-63| 0", COVER, KEY, wood=['nt_teal_a'], water=('auto', 'Ocean', 'rejuvenation'), roads=[('auto', 'Dirt', 'rejuvenation')], steps='chalk', sand='Sand shore', rocky=(), pond=('auto', 'Sea(Grass)', 'rejuvenation'))
-h.coast(3, (0, 5, 43), (6, 13, 45), (14, 18, 42), (19, 26, 39), (27, 37, 38), (38, 43, 39), (44, 49, 42), (50, 55, 44), (56, 63, 48), (64, 69, 41), (70, 77, 40), (78, 80, 43), (81, 87, 38), (88, 97, 37), (98, 102, 39), (103, 109, 43), (110, 112, 48), (113, 123, 51), (124, 128, 46), (129, 133, 42), (134, 139, 36))
-h.level(4, (0, 6, 3), (7, 27, 4), (28, 33, 5), (34, 41, 4), (42, 60, 3), (61, 74, 5), (75, 86, 9), (87, 99, 10), (100, 112, 9), (113, 122, 11), (123, 131, 10), (132, 139, 8)); h.level(5, (0, 70, 1), (71, 84, 5), (85, 104, 3), (105, 139, 2))
-spur = h.box(53, 28, 56, 45); h.raise_(4, spur); h.settle(); h.rocky |= np.isin(h.ht, (1, 2)) | spur; h.wild &= ~spur      # the chalk spur from the court down to the cliff
-h.wet &= h.ht == 0; h.sand &= h.ht == 0; h.wild &= h.ht > 2
-h.green |= h.box(110, 4, 118, 7); h.wet |= h.box(111, 4, 117, 7) | h.box(110, 5, 118, 6)
+# ---- how high: 0 the sea and what it leaves bare, 4 the heath the road is on, 5 and 6 the downs
+U = Canvas(140, 64, '4')
+U.area('5', (-2, -2), (142, -2), (142, 13), (135, 15), (129, 19), (119, 19), (113, 18), (110, 16), (103, 16), (100, 12), (94, 9), (86, 11), (80, 15), (72, 18), (66, 14), (60, 13), (56, 16), (50, 14), (41, 14), (39, 20), (33, 20), (29, 18), (25, 15), (19, 14), (11, 14), (5, 16), (-2, 17))
+U.area('6', (-2, -2), (142, -2), (142, 11), (135, 12), (131, 12), (127, 15), (120, 15), (116, 13), (112, 15), (103, 15), (100, 11), (94, 8), (84, 9), (78, 12), (70, 14), (66, 12), (60, 11), (55, 14), (50, 13), (40, 13), (34, 16), (30, 15), (26, 13), (11, 13), (5, 15), (-2, 16))
+U.area('2', (52, 24), (54, 24), (54, 36), (51, 36), (52, 31)); U.area('1', (52, 32), (54, 32), (54, 36), (50, 36))                                                       # the crack
+U.area('2', (-2, 29), (4, 29), (10, 34), (13, 39), (8, 41), (-2, 36)); U.area('2', (52, 46), (66, 46), (64, 62), (52, 62)); U.area('2', (127, 40), (131, 36), (131, 46), (127, 53), (124, 60), (106, 60), (106, 53), (122, 53))      # shelves
+U.area('1', (77, 41), (81, 42), (80, 46), (77, 46))
+U.area('0', (-2, 34), (4, 34), (8, 38), (11, 42), (19, 42), (20, 40), (24, 40), (27, 37), (29, 35), (36, 35), (40, 37), (42, 41), (43, 45), (47, 45), (48, 39), (50, 35), (53, 35), (51, 39), (51, 43), (53, 47), (53, 52), (56, 54), (55, 59),
+       (61, 60), (63, 53), (64, 48), (65, 43), (67, 42), (69, 41), (75, 41), (77, 42), (77, 46), (80, 46), (80, 42), (88, 42), (89, 36), (95, 36), (95, 42), (101, 42), (102, 46), (104, 51), (108, 55), (112, 59), (119, 59), (123, 55), (126, 51),
+       (128, 46), (129, 39), (132, 35), (137, 33), (142, 33), (142, 66), (-2, 66))
+U.area('1', (125, 61), (128, 58), (134, 57), (139, 58), (136, 60), (131, 61), (129, 63))                                                              # what's left of another headland
+U.area('0', (69, 29), (68, 26), (70, 23), (68, 19), (69, 15), (73, 13), (77, 14), (79, 11), (84, 9), (86, 6), (91, 4), (96, 4), (98, 7), (96, 10), (92, 11), (90, 14), (87, 15), (86, 19), (82, 20), (80, 24), (76, 25), (75, 29))      # the gash
+# ---- what lies on it
+d = Canvas(140, 64, '#')
+G = lambda *p: d.area('.', *p)
+G((-2, 17), (6, 16), (17, 14), (19, 17), (24, 19), (30, 19), (42, 14), (56, 16), (62, 14), (64, 22), (52, 23), (50, 30), (44, 40), (38, 33), (28, 33), (21, 33), (18, 31), (13, 32), (9, 31), (-2, 30))
+G((55, 28), (78, 28), (84, 21), (92, 15), (142, 22), (142, 31), (128, 35), (124, 52), (106, 52), (100, 40), (84, 41), (80, 41), (78, 37), (68, 37), (62, 48), (56, 48))
+G((3, 7), (9, 4), (16, 5), (25, 2), (34, 4), (42, 6), (52, 5), (55, 9), (50, 14), (40, 14), (37, 15), (30, 15), (25, 14), (12, 14), (4, 11))
+G((103, 7), (109, 3), (120, 3), (128, 3), (131, 6), (133, 9), (130, 14), (127, 19), (118, 18), (119, 14), (110, 15), (102, 14)); G((94, 15), (112, 17), (120, 19), (128, 18), (136, 15), (142, 15), (142, 24), (96, 30))
+d.area('#', (113, 19), (118, 20), (117, 23), (113, 22)); d.area('#', (106, 36), (114, 35), (118, 37), (117, 41), (111, 41), (107, 39)); d.area('#', (133, 26), (142, 26), (142, 31), (132, 31))
+d.g[U.g == '0'] = '~'
+S = lambda *p: d.area('s', *p, on='~')
+S((21, 34), (43, 34), (45, 45), (42, 48), (38, 48), (35, 50), (32, 53), (27, 53), (23, 50), (17, 48), (18, 41)); S((65, 43), (76, 43), (81, 46), (78, 48), (72, 50), (66, 50), (63, 47)); S((77, 45), (80, 42), (102, 41), (102, 49), (96, 51), (87, 50), (82, 47), (77, 47))
+d.area('~', (88, 34), (96, 34), (95, 42), (93, 45), (90, 44), (89, 40))
+d.area('%', (111, 9), (112, 6), (115, 4), (121, 2), (127, 2), (128, 4), (123, 6), (119, 9), (114, 10))
+R = lambda w, *p: d.run('_', w, *p, on='.#')
+R(3, (142, 24), (132, 24), (126, 27), (119, 28), (110, 29), (98, 28), (90, 29), (84, 29), (79, 33), (74, 35), (67, 35), (62, 32), (60, 31), (60, 28)); R(3, (60, 22), (60, 19), (53, 18), (45, 18), (39, 22), (30, 23), (23, 21), (14, 19), (6, 20), (-2, 20)); R(3, (31, 23), (32, 27), (32, 31)); R(3, (82, 31), (82, 38))
+R(2, (16, 20), (16, 13)); R(2, (106, 29), (107, 24), (107, 15)); R(2, (125, 27), (127, 22), (127, 18)); R(2, (113, 29), (119, 33), (119, 37), (119, 43), (117, 47), (113, 47))
+A = lambda k, *p: d.area(k, *p, on='.')
+A('p', (13, 5), (17, 4), (21, 2), (30, 2), (35, 5), (30, 6), (27, 9), (23, 9), (20, 11), (18, 8), (14, 8))                                                              # the sea-pinks, up against the wood
+A('"', (31, 11), (36, 9), (39, 11), (38, 15), (33, 15), (31, 14)); A('"', (3, 8), (9, 8), (12, 10), (12, 13), (4, 13)); A('"', (37, 6), (43, 6), (53, 5), (56, 9), (51, 13), (47, 13), (47, 10), (42, 8), (37, 8))
+A('"', (0, 17), (6, 16), (13, 14), (13, 17), (7, 18), (0, 18)); A('g', (0, 23), (8, 23), (13, 25), (12, 29), (6, 28), (0, 28)); A('"', (17, 27), (22, 25), (28, 26), (29, 30), (24, 32), (17, 31)); A('"', (36, 27), (44, 23), (48, 24), (47, 30), (43, 33), (37, 31))
+A('g', (47, 16), (50, 15), (58, 15), (60, 17), (54, 17), (48, 17)); A('"', (62, 37), (67, 37), (63, 42), (61, 41)); A('g', (56, 32), (59, 33), (60, 37), (57, 39))
+A('g', (97, 16), (104, 16), (105, 24), (101, 26), (94, 26), (92, 22)); A('"', (84, 22), (91, 16), (97, 15), (92, 22), (92, 26), (84, 26)); A('"', (110, 20), (115, 23), (121, 23), (121, 26), (112, 26), (109, 24)); A('g', (129, 19), (133, 16), (142, 14), (142, 18), (134, 20), (130, 22)); A('"', (120, 31), (127, 30), (126, 34), (124, 39), (121, 38))
+A('g', (98, 31), (109, 31), (112, 34), (106, 37), (102, 36)); A('"', (106, 41), (110, 42), (111, 48), (116, 50), (109, 50), (106, 46)); A('"', (125, 7), (130, 5), (134, 9), (130, 14), (125, 14), (127, 10)); A('"', (103, 3), (108, 3), (108, 6), (104, 7))
+COVER = d.text()
+KEY = dict(T='nt_teal_a', t=[5639, 5651], g='tg_gold', p='tg_pink')
+h = Sketch(140, 64, 56, rock('chalk'), '0-63| 0', COVER, KEY, wood=['nt_teal_a'], water=('auto', 'Ocean', 'rejuvenation'), roads=[('auto', 'Dirt', 'rejuvenation')], steps='chalk', sand='Sand shore', pond=('auto', 'Sea(Grass)', 'rejuvenation'))
+h.ht = U.g.astype(int); h.settle();
+for x, y in ((63, 11), (63, 13), (66, 22), (44, 35), (44, 36), (44, 40), (59, 58)): h.ht[y, x] -= 1                      # seven places where a rib came to a single tile: taken down one
+h.settle(); h.wet &= (h.ht == 0) | h.green; h.sand &= h.ht == 0; h.rocky |= np.isin(h.ht, (1, 2, 3)) | (h.ht == 5) & h.box(97, 0, 104, 15); h.wild &= h.ht >= 4; h.sand |= (h.ht == 0) & ~h.two(h.wet)
+h.flight(31, 31, 3, 4, 'chalk'); h.flight(81, 38, 3, 4, 'chalk'); h.flight(15, 12, 2, 2, 'chalk'); h.flight(106, 14, 2, 2, 'chalk'); h.flight(126, 18, 2, 1, 'chalk'); h.flight(121, 14, 2, 1, 'chalk'); h.flight(43, 12, 3, 2, 'chalk')
+SEA = RC.vauto('rejuvenation', 'Ocean', 0); SAND = RC.vauto('rejuvenation', 'Sand shore', 0)
+near = lambda m: ND.binary_dilation(m, np.ones((3, 3), bool)); foot = h.ht == 1
+h.raws += [(0, int(x), int(y), SEA) for y, x in np.argwhere(foot & near(h.wet))] + [(0, int(x), int(y), SAND) for y, x in np.argwhere(foot & near(h.sand) & ~near(h.wet))]      # what shows round the corners of the lowest rock is water or sand, not turf
+def span(name, x, y, w, n):                                                                        # an arch: the rock under the turf is out, and the sea shows
+    h.raws.extend((z, i, j, SEA if z == 0 else 0) for i in range(x, x + w) for j in range(y + 1, y + n) for z in (0, 1, 2)); h.put(name, x, y)
+span('pf_seaarch', 69, 37, 6, 4); span('pf_seaarch', 89, 32, 6, 4)
 h.keep(527, (56, 22, 64, 28))
-h.tile('nt_rocks_s1', (75, 48))
-for n, x, y in (('pf_lacearch', 101, 25), ('pf_seaarch', 17, 53), ('pf_lacearch', 46, 52), ('pf_seastack', 63, 55), ('pf_seastack2', 84, 56), ('pf_lacearch', 104, 53), ('pf_seastack', 133, 50), ('pf_seastack2', 6, 56), ('ck_boulder', 60, 58), ('hb_boat2', 37, 52),
-                ('pf_signpost', 136, 20), ('pf_roadstone', 129, 26), ('pf_shrine', 0, 0), ('pf_stonebench', 57, 40), ('gl_shed', 111, 40), ('pf_sigpole', 104, 6), ('pf_beacon', 117, 46), ('sh_campfire', 32, 43), ('hb_shed', 39, 42), ('hb_boxes', 88, 43), ('hb_barrel', 98, 44),
-                ('hb_rope', 44, 45), ('hb_barrels', 41, 44), ('pf_stonebench', 115, 48), ('nr_col', 49, 6), ('nr_col', 47, 11), ('nr_col', 41, 11), ('nr_col', 49, 8), ('ck_boulder', 40, 15), ('hb_boxes', 66, 47), ('hb_barrel2', 70, 45), ('ck_boulder', 100, 41), ('ck_boulder', 84, 42), ('nt_log', 94, 45), ('ck_boulder', 25, 47), ('hb_rope', 86, 47)):
-    if (x, y) != (0, 0): h.put(n, x, y)
+for n, x, y in (('pf_seaarch', 49, 55), ('pf_seaarch', 43, 58), ('pf_seastack', 40, 60), ('pf_seastack', 93, 4), ('pf_seastack', 122, 58),                       # the Lace, going out to sea a leg at a time; the Wingull's stack
+                ('pf_sigpole', 104, 6), ('pf_signpost', 136, 20), ('pf_roadstone', 129, 26), ('pf_stonebench', 56, 41), ('wr_tripod', 60, 39), ('hb_barrel', 63, 29), ('hb_keg', 57, 30),
+                ('gl_shed', 111, 40), ('pf_wlamp', 118, 46), ('pf_p_net', 109, 46), ('hb_barrels', 115, 44), ('hb_wheelhouse', 130, 56), ('hb_boat3', 130, 58), ('hb_boxes', 135, 57), ('hb_barrel', 127, 59), ('hb_plank', 122, 63),          # the hermit's shed, and what he hasn't seen
+                ('sh_campfire', 32, 43), ('hb_shed', 40, 39), ('hb_boat2', 41, 46), ('pf_p_net', 35, 38), ('hb_barrel', 39, 41), ('cs_pool_a', 19, 47), ('cs_pool_b', 23, 47), ('hb_boxes', 65, 47), ('ck_boulder', 74, 47),
+                ('hb_boat3', 25, 41), ('hb_boat4', 79, 56), ('pf_wagon', 17, 22), ('hb_salt1', 21, 22), ('ck_boulder', 46, 14), ('ck_boulder', 41, 14), ('ck_boulder', 97, 42), ('ck_boulder', 28, 37), ('nt_log', 84, 44)): h.put(n, x, y)
+for n, *at in (('wr_sacks', (20, 23), (20, 22)), ('hb_buoy', (72, 58), (68, 57), (64, 59)), ('cs_wrock0', (48, 60), (42, 62), (71, 17), (106, 57), (125, 57), (124, 63)), ('cs_wrock1', (55, 61), (85, 17), (108, 60), (135, 63), (4, 47)), ('cs_kelp1', (127, 44), (130, 41)), ('gr_tuft1', (90, 26), (112, 27), (122, 28), (131, 27), (46, 22), (22, 24)), ('cs_wrock2', (131, 38), (128, 48), (49, 61), (90, 12), (120, 62), (15, 48), (137, 57)),
+               ('cs_wrack0', (24, 51), (36, 48), (90, 48)), ('cs_wrack1', (30, 52), (70, 48), (96, 49)), ('cs_wrack2', (39, 47), (86, 47)), ('cs_shell0', (25, 49), (33, 50), (84, 46)), ('cs_shell1', (28, 48), (99, 47), (68, 45)), ('cs_kelp0', (72, 41), (91, 39), (77, 22)), ('cs_kelp1', (70, 42), (92, 41), (72, 19), (88, 8))): h.tile(n, *at)
+h.tile('cv_nest', (59, 49), (61, 51), (58, 53), (60, 55), (2, 31), (5, 32), (0, 30)); h.tile('cv_guano', (60, 50), (59, 52), (3, 30), (1, 32))
+for x, y in ((14, 30), (40, 25), (26, 10), (108, 5), (122, 10), (97, 14)): h.tree('nt_teal_a', x, y)
+h.fence(70, 77, 33); h.fence(88, 95, 31)
+L = h.life
+L('WAILMER', 74, 18, 'swims', path=[(78, 17), (74, 23), (71, 21)], why='came in under the arch on a big tide and has decided it likes it')
+L('WINGULL', 97, 7, 'flies', path=[(95, 2), (91, 5), (94, 10)], face='left', why='two hundred nest on the stack and there is never room to land')
+
+L('WINGULL', 83, 55, 'flies', path=[(86, 57), (82, 59), (78, 55)], face='left', why='following the boat in, because it smells of fish')
+L('PELIPPER', 84, 58, 'flies', path=[(88, 55), (80, 54)], face='left', why='following the boat in, and it can carry more')
+L('WINGULL', 116, 10, 'stands', face='right', why='at the dew pond, in the middle of an argument'); L('WINGULL', 118, 10, 'stands', face='left', why='the other side of the argument')
+L('PELIPPER', 4, 30, 'sleeps', face='left', why='on the ledge out of the wind, where nobody can reach it'); L('WINGULL', 60, 52, 'stands', face='left', why='sitting on eggs')
+L('WOOLOO', 113, 12, 'grazes', why='the shepherds went, the flock stayed'); L('WOOLOO', 109, 11, 'grazes', face='left', why='the shepherds went, the flock stayed'); L('DUBWOOL', 111, 13, 'stands', face='down', why='the old ram, watching who comes up the steps')
+L('FLABEBE', 21, 6, 'flies', path=[(24, 4), (27, 6), (23, 8)], why='dancing in the sea-pinks'); L('FLABEBE', 26, 5, 'flies', path=[(22, 7), (19, 5), (23, 3)], why='dancing the other way round')
+L('KRABBY', 34, 46, 'stands', face='up', why="the fishers' own crab, by the fire"); L('FIDOUGH', 38, 47, 'stands', face='left', why='begging from the fisher')
+L('WIGLETT', 88, 47, 'bolts', why='up out of the sand till somebody walks on it'); L('WIGLETT', 90, 49, 'bolts', why='up out of the sand till somebody walks on it')
+L('MUDBRAY', 15, 23, 'stands', face='right', why='unhitched from the salt cart while the carter looks for a wheelwright'); L('WOOLOO', 21, 24, 'stands', face='up', why='licking the salt that fell off')
+L('HOPPIP', 96, 27, 'flies', path=[(90, 30), (84, 34), (78, 38), (90, 33)], face='left', why='the wind has got it'); L('HOPPIP', 98, 25, 'flies', path=[(91, 28), (86, 31), (80, 36), (92, 30)], face='left', why='and this one')
+L('BUNEARY', 123, 17, 'bolts', why='in the gorse on the shelf'); L('BUNEARY', 120, 16, 'bolts', why='in the gorse on the shelf')
+L('DWEBBLE', 47, 17, 'stands', face='down', why='moved into a lump of the arch')
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

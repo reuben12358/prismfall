@@ -1,0 +1,41 @@
+# Who lives on map 600.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CAMERUPT, at: [45, 58], does: sleeps, path: [], face: right, shy: 3, why: "carries a stall, three rugs and a family of four, and has just been told it can lie down"}
+- {who: NUMEL, at: [47, 58], does: sleeps, path: [], face: left, shy: 3, why: "same caravan, less of it"}
+- {who: NUMEL, at: [52, 58], does: stands, path: [], face: up, shy: 3, why: "drinks for four days at a time and is on its second"}
+- {who: FLAMIGO, at: [51, 52], does: swims, path: [[53, 51], [55, 50], [57, 49]], face: right, shy: 3, why: "walks up and down the shallows turning things over"}
+- {who: FLAMIGO, at: [56, 45], does: stands, path: [], face: down, shy: 3, why: "one leg, asleep or not, nobody can tell"}
+- {who: KROKOROK, at: [79, 36], does: stands, path: [], face: left, shy: 3, why: "lies in the dining car's shadow from two o'clock and isn't moving over"}
+- {who: SANDILE, at: [77, 36], does: stands, path: [], face: right, shy: 3, why: "thinks that it was there first"}
+- {who: SILICOBRA, at: [82, 37], does: stands, path: [], face: left, shy: 3, why: "has seen this argument before and is waiting for them both to lose it"}
+- {who: TRAPINCH, at: [102, 30], does: stands, path: [], face: down, shy: 3, why: "bottom of its own hole, mouth open"}
+- {who: TRAPINCH, at: [106, 33], does: stands, path: [], face: left, shy: 3, why: "next hole along"}
+- {who: TRAPINCH, at: [111, 31], does: stands, path: [], face: up, shy: 3, why: "and the next.  They like a road"}
+- {who: HIPPOWDON, at: [89, 54], does: sleeps, path: [], face: down, shy: 3, why: "it's not a dune.  It breathes about once a minute"}
+- {who: HIPPOPOTAS, at: [91, 56], does: sleeps, path: [], face: left, shy: 3, why: "in the lee of the big one, out of the wind"}
+- {who: ORTHWORM, at: [90, 36], does: stands, path: [], face: up, shy: 3, why: "eats iron.  It's how the line got shorter"}
+- {who: SANDSHREW, at: [64, 30], does: stands, path: [], face: right, shy: 3, why: "digs where the ganger digs; it all falls back in by morning and neither of them minds"}
+- {who: CACTURNE, at: [43, 34], does: stands, path: [], face: right, shy: 3, why: "stands quite still when you look round"}
+- {who: CACTURNE, at: [40, 35], does: stands, path: [], face: right, shy: 3, why: "a step nearer than it was"}
+- {who: CACNEA, at: [37, 35], does: stands, path: [], face: right, shy: 3, why: "hasn't got the hang of keeping still yet"}
+- {who: BALTOY, at: [100, 59], does: grazes, path: [], face: down, shy: 3, why: "goes round and round the fallen column, as it did when it was standing"}
+- {who: RUFFLET, at: [100, 15], does: stands, path: [], face: down, shy: 3, why: "has been getting ready to jump since the spring"}
+- {who: DRIFLOON, at: [58, 16], does: flies, path: [[72, 24], [86, 34], [100, 44], [114, 54]], face: right, shy: 3, why: "goes where the wind goes, and here the wind only goes one way"}
+- {who: DRIFLOON, at: [56, 18], does: flies, path: [[70, 26], [84, 36], [98, 46], [112, 56]], face: right, shy: 3, why: "behind it"}
+- {who: DRIFLOON, at: [60, 15], does: flies, path: [[74, 23], [88, 33], [102, 43], [116, 53]], face: right, shy: 3, why: "and behind that"}
+- {who: SANDILE, at: [23, 58], does: sleeps, path: [], face: down, shy: 3, why: "moved in under the cart the day it was left"}
+- {who: PYROAR, at: [42, 16], does: sleeps, path: [], face: down, shy: 3, why: "has the longest shadow on the map, all the way down one side of a dune, and has never had to discuss it"}
+- {who: LITLEO, at: [40, 17], does: sleeps, path: [], face: right, shy: 3, why: "in what is left of the shadow"}
+- {who: LITLEO, at: [45, 14], does: stands, path: [], face: right, shy: 3, why: "has just found out what a Drifloon is"}
+- {who: DODRIO, at: [54, 22], does: walks, path: [[54, 32]], face: down, shy: 3, why: "runs letters down from the Highwold.  Two of the heads know the way"}
+- {who: ZEBSTRIKA, at: [53, 44], does: stands, path: [], face: left, shy: 3, why: "stands off while the young ones drink, and watches the reeds"}
+- {who: BLITZLE, at: [50, 46], does: stands, path: [], face: down, shy: 3, why: "drinking"}
+- {who: BLITZLE, at: [53, 46], does: stands, path: [], face: down, shy: 3, why: "pushing in"}
+- {who: TROPIUS, at: [61, 53], does: sleeps, path: [], face: left, shy: 3, why: "there are five trees at this water and one of them is asleep"}
+- {who: FLAMIGO, at: [48, 53], does: swims, path: [[50, 53], [52, 52]], face: right, shy: 3, why: "follows the first one and gets what it misses"}
+- {who: ELECTRIKE, at: [102, 26], does: stands, path: [], face: right, shy: 3, why: "the pylon has been dead for years, but not quite"}
+- {who: ELECTRIKE, at: [104, 28], does: grazes, path: [], face: right, shy: 3, why: "runs round it rubbing its back on it until it sparks"}
+- {who: RUFFLET, at: [98, 23], does: stands, path: [], face: up, shy: 3, why: "has jumped, once, and is at the bottom explaining how"}
+- {who: WATTREL, at: [98, 25], does: flies, path: [[104, 27], [110, 18], [104, 9], [94, 11], [92, 19]], face: right, shy: 3, why: "rides the hot air round the mesa"}
+- {who: HIPPOPOTAS, at: [88, 57], does: stands, path: [], face: up, shy: 3, why: "can't get comfortable"}
+- {who: BALTOY, at: [104, 51], does: grazes, path: [], face: down, shy: 3, why: "has a column of its own"}
+- {who: SKORUPI, at: [28, 60], does: bolts, path: [], face: down, shy: 3, why: "lives in the crate that fell off the cart"}

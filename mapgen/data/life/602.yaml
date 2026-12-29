@@ -1,0 +1,27 @@
+# Who lives on map 602.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: GREAVARD, at: [30, 50], does: walks, path: [[30, 46]], face: up, shy: 3, why: "goes round the cairns every evening with its own light, to see which are out"}
+- {who: GREAVARD, at: [30, 44], does: walks, path: [[29, 41]], face: up, shy: 3, why: "goes in front of the first one"}
+- {who: GREAVARD, at: [31, 52], does: walks, path: [[31, 48]], face: up, shy: 3, why: "is the smallest, and always behind"}
+- {who: HOUNDSTONE, at: [17, 30], does: stands, path: [], face: left, shy: 3, why: "sits by the fire nobody lights, and looks into the notch"}
+- {who: LITWICK, at: [26, 52], does: stands, path: [], face: down, shy: 3, why: "stands at the end of the row and passes for the thirteenth candle"}
+- {who: XATU, at: [36, 29], does: stands, path: [], face: left, shy: 3, why: "has looked at the notch from up there for ten years"}
+- {who: BRAVIARY, at: [72, 6], does: flies, path: [[70, 3], [66, 3], [64, 6], [67, 9], [71, 8]], face: left, shy: 3, why: "rides the warm air off the highest fire"}
+- {who: RUFFLET, at: [69, 2], does: stands, path: [], face: up, shy: 3, why: "watches how it is done"}
+- {who: GRAVELER, at: [36, 38], does: sleeps, path: [], face: down, shy: 3, why: "came to rest on the ledge on its way down, and has not decided to go on"}
+- {who: GRAVELER, at: [99, 38], does: stands, path: [], face: left, shy: 3, why: "got to the bottom, and is waiting to be admired"}
+- {who: WOOLOO, at: [56, 54], does: stands, path: [], face: up, shy: 3, why: "rolled down off the hill this morning and cannot get back up"}
+- {who: WOOLOO, at: [59, 53], does: stands, path: [], face: up, shy: 3, why: "rolled down after it"}
+- {who: WOOLOO, at: [45, 51], does: sleeps, path: [], face: down, shy: 3, why: "rolled down yesterday, the other side"}
+- {who: DUBWOOL, at: [55, 45], does: stands, path: [], face: down, shy: 3, why: "is still up there, and is not going to come and get them"}
+- {who: MUDSDALE, at: [86, 30], does: grazes, path: [], face: down, shy: 3, why: "pulls the coach, and has stopped for lunch"}
+- {who: MUDBRAY, at: [86, 32], does: grazes, path: [], face: down, shy: 3, why: "pulls it too"}
+- {who: RAPIDASH, at: [97, 20], does: stands, path: [], face: down, shy: 3, why: "the change of horses, ready since noon"}
+- {who: HOUNDOUR, at: [93, 23], does: stands, path: [], face: left, shy: 3, why: "the envoy's; sits very straight and has not made a sound"}
+- {who: HOUNDOUR, at: [94, 24], does: stands, path: [], face: left, shy: 3, why: "the same"}
+- {who: HOPPIP, at: [61, 34], does: flies, path: [[66, 33], [75, 34]], face: right, shy: 3, why: "goes down the valley with the wind"}
+- {who: HOPPIP, at: [64, 34], does: flies, path: [[69, 34], [76, 33]], face: right, shy: 3, why: "the same"}
+- {who: SKIPLOOM, at: [58, 33], does: flies, path: [[63, 34], [72, 33]], face: right, shy: 3, why: "has done it before and lets them go first"}
+- {who: DIGGERSBY, at: [38, 45], does: stands, path: [], face: up, shy: 3, why: "is digging into the bottom of the big hill"}
+- {who: BUNNELBY, at: [41, 46], does: grazes, path: [], face: down, shy: 3, why: "is meant to be moving the spoil"}
+- {who: BUNNELBY, at: [34, 48], does: bolts, path: [], face: left, shy: 3, why: "has gone off into the barley instead"}
+- {who: NATU, at: [12, 24], does: grazes, path: [], face: down, shy: 3, why: "comes to look at whoever has come to look"}

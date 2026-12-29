@@ -1,0 +1,9 @@
+# Who lives on map 635.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MACHOP, at: [8, 18], does: stands, path: [], face: right, shy: 3, why: "shovels the ore out of the truck and into the wagon, and has done since it was light"}
+- {who: TAUROS, at: [3, 18], does: stands, path: [], face: left, shy: 3, why: "in front of the wagon; the ore goes the rest of the way with him"}
+- {who: WATCHOG, at: [40, 12], does: stands, path: [], face: left, shy: 3, why: "watches the west lamp.  When it lights, a truck may cross.  It has never lit"}
+- {who: BOMBIRDIER, at: [15, 3], does: stands, path: [], face: right, shy: 3, why: "nests on the shelf, and drops things on the bridge to hear them ring"}
+- {who: MAGNEMITE, at: [28, 12], does: flies, path: [[35, 12]], face: right, shy: 3, why: "goes along the truss feeling for rust"}
+- {who: MAGNEMITE, at: [31, 18], does: flies, path: [[28, 18]], face: left, shy: 3, why: "has found some, and keeps coming back to it"}
+- {who: SKIDDO, at: [33, 22], does: sleeps, path: [], face: down, shy: 3, why: "on a shelf nobody can see a way down to"}
+- {who: GYARADOS, at: [19, 27], does: swims, path: [[24, 27]], face: right, shy: 3, why: "under the fall, where the river drops whatever fell off the bridge"}

@@ -1,0 +1,43 @@
+# Who lives on map 524.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: ARIADOS, at: [54, 43], does: stands, path: [], face: right, shy: 3, why: "keeps the Weft Bridge in repair; it was her mother who showed the guilds how"}
+- {who: SPINARAK, at: [63, 43], does: stands, path: [], face: left, shy: 3, why: "learning the other end of the bridge"}
+- {who: JOLTIK, at: [57, 46], does: walks, path: [[61, 46]], face: right, shy: 3, why: "three of them crossing in a line, holding on when it bounces"}
+- {who: JOLTIK, at: [56, 46], does: walks, path: [[60, 46]], face: right, shy: 3, why: "the second"}
+- {who: JOLTIK, at: [55, 46], does: walks, path: [[59, 46]], face: right, shy: 3, why: "the last, who is not sure about this"}
+- {who: GOGOAT, at: [6, 57], does: stands, path: [], face: down, shy: 3, why: "pulls the carter's wagon; it isn't going anywhere this morning and doesn't mind"}
+- {who: SPINARAK, at: [9, 57], does: stands, path: [], face: up, shy: 3, why: "did the wagon last night. Very pleased with it"}
+- {who: FIDOUGH, at: [25, 19], does: grazes, path: [], face: right, shy: 3, why: "plays at the mouth of Fernhole, where its mother is"}
+- {who: FIDOUGH, at: [22, 18], does: grazes, path: [], face: left, shy: 3, why: "the other one"}
+- {who: COMBEE, at: [15, 8], does: flies, path: [[18, 9], [16, 7]], face: left, shy: 3, why: "after the honey bun on the shrine stone"}
+- {who: MORELULL, at: [14, 13], does: sleeps, path: [], face: up, shy: 3, why: "the same"}
+- {who: MASQUERAIN, at: [61, 31], does: flies, path: [[66, 34], [63, 37]], face: right, shy: 3, why: "hunts over the plunge pool"}
+- {who: BUTTERFREE, at: [60, 49], does: flies, path: [[56, 56], [51, 64], [55, 58]], face: down, shy: 3, why: "goes with the other one"}
+- {who: SKWOVET, at: [72, 61], does: walks, path: [[72, 65]], face: down, shy: 3, why: "carries too, and eats a little of it on the way"}
+- {who: CATERPIE, at: [76, 88], does: stands, path: [], face: up, shy: 3, why: "come to watch the fight over the sap, from closer than is wise"}
+- {who: PHANTUMP, at: [62, 89], does: bolts, path: [], face: left, shy: 3, why: "listens from behind the log and hopes nobody has seen it"}
+- {who: SURSKIT, at: [55, 90], does: swims, path: [[58, 90], [58, 93]], face: right, shy: 3, why: "skates on the still pool"}
+- {who: SWADLOON, at: [14, 81], does: sleeps, path: [], face: down, shy: 3, why: "hangs with the cocoons as well"}
+- {who: KRICKETOT, at: [50, 88], does: stands, path: [], face: left, shy: 3, why: "choir"}
+- {who: HOOTHOOT, at: [35, 22], does: sleeps, path: [], face: left, shy: 3, why: "up all night, and the lane to Briarwick is the quietest place it knows"}
+- {who: SEEDOT, at: [43, 13], does: stands, path: [], face: down, shy: 3, why: "pretends to be something that fell off the tree"}
+- {who: SEEDOT, at: [42, 14], does: stands, path: [], face: right, shy: 3, why: "pretends too, but keeps looking at the other one"}
+- {who: WURMPLE, at: [39, 93], does: walks, path: [[42, 93]], face: right, shy: 3, why: "crossing the road. It started this morning"}
+- {who: SEWADDLE, at: [26, 44], does: grazes, path: [], face: left, shy: 3, why: "has wandered off from the nest and is having the time of its life"}
+- {who: SPIDOPS, at: [31, 75], does: stands, path: [], face: right, shy: 3, why: "has a line across the grass here and would like you to try it"}
+- {who: VENOMOTH, at: [42, 79], does: flies, path: [[38, 80], [36, 75], [44, 74]], face: left, shy: 3, why: "the oldest guest in the fallen giant"}
+- {who: MORELULL, at: [16, 12], does: sleeps, path: [], face: left, shy: 3, why: "dances round the ring at night, so it sleeps by day"}
+- {who: MORELULL, at: [16, 10], does: sleeps, path: [], face: left, shy: 3, why: "the same"}
+- {who: LEAFEON, at: [74, 12], does: sleeps, path: [], face: left, shy: 3, why: "came to the moss-stone as something else and stayed in the sun"}
+- {who: BUTTERFREE, at: [58, 50], does: flies, path: [[54, 57], [49, 65], [52, 60]], face: down, shy: 3, why: "goes up and down the ravine, where the light is"}
+- {who: SCYTHER, at: [67, 45], does: stands, path: [], face: up, shy: 3, why: "cuts the high strands for the silk-picker, who tells it which"}
+- {who: SKWOVET, at: [72, 59], does: walks, path: [[72, 64]], face: down, shy: 3, why: "carries what it finds down to the Grotto and comes back for more"}
+- {who: LEDYBA, at: [75, 85], does: stands, path: [], face: right, shy: 3, why: "come to watch the big ones fight over the sap"}
+- {who: LEDYBA, at: [75, 87], does: stands, path: [], face: right, shy: 3, why: "the same"}
+- {who: VENONAT, at: [38, 74], does: stands, path: [], face: right, shy: 3, why: "on the doorstep of the fallen giant"}
+- {who: VENONAT, at: [38, 86], does: sleeps, path: [], face: right, shy: 3, why: "the giant's full, so it sleeps outside"}
+- {who: LEAVANNY, at: [17, 79], does: stands, path: [], face: down, shy: 3, why: "dresses the small ones while the weaver picks; between them nobody goes cold"}
+- {who: SWADLOON, at: [9, 82], does: sleeps, path: [], face: down, shy: 3, why: "hangs with the cocoons until somebody notices"}
+- {who: KRICKETUNE, at: [47, 88], does: stands, path: [], face: right, shy: 3, why: "takes choir practice by the still pool"}
+- {who: KRICKETOT, at: [50, 87], does: stands, path: [], face: left, shy: 3, why: "choir"}
+- {who: KRICKETOT, at: [50, 89], does: stands, path: [], face: left, shy: 3, why: "choir"}
+- {who: KRICKETOT, at: [49, 91], does: sleeps, path: [], face: left, shy: 3, why: "choir, in theory"}

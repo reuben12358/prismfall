@@ -1,0 +1,22 @@
+# Who lives on map 249.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MAGNEMITE, at: [19, 12], does: stands, path: [], face: up, shy: 3, why: "the Directorate's: reads the gauge, writes down that it's fine"}
+- {who: HOUNDOUR, at: [10, 26], does: stands, path: [], face: up, shy: 3, why: "lying by the bowl they left; it's waiting for the door to open"}
+- {who: GOLETT, at: [11, 13], does: stands, path: [], face: right, shy: 3, why: "mends the stair; has mended it since before there was a Hearthguild"}
+- {who: LITWICK, at: [8, 13], does: grazes, path: [], face: down, shy: 3, why: "likes the warm steps"}
+- {who: LITWICK, at: [10, 13], does: stands, path: [], face: right, shy: 3, why: "likes them too"}
+- {who: SLUGMA, at: [4, 15], does: grazes, path: [], face: down, shy: 3, why: "came up out of the crack to see"}
+- {who: SLUGMA, at: [30, 22], does: stands, path: [], face: left, shy: 3, why: "came up out of another"}
+- {who: SLUGMA, at: [12, 19], does: grazes, path: [], face: down, shy: 3, why: "has moved in"}
+- {who: KANGASKHAN, at: [33, 9], does: stands, path: [], face: left, shy: 3, why: "packed, with the little one in the pouch; waiting for the word"}
+- {who: MACHOP, at: [36, 10], does: walks, path: [[29, 10], [29, 15]], face: down, shy: 3, why: "carrying bundles down for the whole terrace"}
+- {who: TANDEMAUS, at: [37, 9], does: stands, path: [], face: left, shy: 3, why: "has packed everything it owns, and is sitting on it"}
+- {who: ROLYCOLY, at: [38, 8], does: stands, path: [], face: down, shy: 3, why: "for sale as coal; mostly rock"}
+- {who: MEOWTH, at: [20, 19], does: stands, path: [], face: right, shy: 3, why: "waiting for the broth seller to look away"}
+- {who: SNUBBULL, at: [22, 21], does: stands, path: [], face: left, shy: 3, why: "watching the Meowth"}
+- {who: GARBODOR, at: [40, 30], does: sleeps, path: [], face: down, shy: 3, why: "the salvage yard was built round it"}
+- {who: TRUBBISH, at: [38, 30], does: grazes, path: [], face: down, shy: 3, why: "sorting"}
+- {who: TRUBBISH, at: [36, 30], does: grazes, path: [], face: down, shy: 3, why: "unsorting"}
+- {who: KOFFING, at: [24, 7], does: flies, path: [[18, 6], [21, 9], [26, 14]], face: down, shy: 3, why: "rides up and down on the heat off the pool"}
+- {who: RATTATA, at: [13, 27], does: bolts, path: [], face: down, shy: 3, why: "leaving"}
+- {who: RATTATA, at: [17, 26], does: bolts, path: [], face: down, shy: 3, why: "leaving faster"}
+- {who: MUDBRAY, at: [14, 32], does: stands, path: [], face: left, shy: 3, why: "in harness, in case"}

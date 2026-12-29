@@ -1,0 +1,21 @@
+# Who lives on map 592.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MUDSDALE, at: [40, 36], does: sleeps, path: [], face: right, shy: 3, why: "the front of the queue: lay down in the shafts when the barrier came across, and has decided it likes it"}
+- {who: MUDSDALE, at: [33, 36], does: sleeps, path: [], face: right, shy: 3, why: "second in the queue"}
+- {who: MUDBRAY, at: [25, 35], does: stands, path: [], face: right, shy: 3, why: "third, its first winter in harness, and cannot see what the matter is"}
+- {who: PAWMO, at: [38, 34], does: stands, path: [], face: left, shy: 3, why: "has come out in sympathy, and for the fire"}
+- {who: SEEL, at: [22, 47], does: swims, path: [[27, 47]], face: right, shy: 3, why: "up and down the long cut; it is the only stretch of open water between here and the sea"}
+- {who: BERGMITE, at: [29, 50], does: stands, path: [], face: down, shy: 3, why: "standing in the row with the blocks, hoping to be left alone"}
+- {who: BERGMITE, at: [24, 44], does: sleeps, path: [], face: left, shy: 3, why: "was loaded once by mistake, got as far as Ebbmouth, and has come back"}
+- {who: LINOONE_1, at: [101, 37], does: walks, path: [[76, 37]], face: left, shy: 3, why: "can't turn at a run. This is the only road in the country that was made for it"}
+- {who: SAWSBUCK_3, at: [67, 31], does: walks, path: [[67, 46]], face: down, shy: 3, why: "down to the hollow in the evening and back up in the morning, by the way her grandmother went, and the sledges stop for her"}
+- {who: DEERLING_3, at: [66, 29], does: walks, path: [[66, 44]], face: down, shy: 3, why: "behind her"}
+- {who: DEERLING_3, at: [71, 34], does: bolts, path: [], face: left, shy: 3, why: "hers, and has not made up its mind about the road"}
+- {who: GURDURR, at: [57, 44], does: stands, path: [], face: left, shy: 3, why: "looks at the legs of the trestle every day. So far, so good"}
+- {who: WATTREL, at: [53, 30], does: flies, path: [[54, 22], [52, 44], [47, 54], [52, 40]], face: down, shy: 3, why: "up the gorge, under the road, down the other side"}
+- {who: WATTREL, at: [48, 52], does: flies, path: [[53, 42], [54, 24], [53, 33]], face: up, shy: 3, why: "after the first one"}
+- {who: CRABOMINABLE, at: [22, 17], does: stands, path: [], face: up, shy: 3, why: "there's something in that block, and it means to have it out"}
+- {who: EXCADRILL, at: [95, 33], does: stands, path: [], face: right, shy: 3, why: "would like it known that he could have done the whole cutting in a fortnight"}
+- {who: DRILBUR, at: [102, 34], does: grazes, path: [], face: left, shy: 3, why: "his, clearing up what comes down"}
+- {who: ABOMASNOW, at: [92, 17], does: sleeps, path: [], face: down, shy: 3, why: "at the top of the stair, with its back to the view"}
+- {who: SNOVER, at: [90, 15], does: stands, path: [], face: right, shy: 3, why: "pretending to be a small tree"}
+- {who: SNOVER, at: [93, 19], does: stands, path: [], face: left, shy: 3, why: "pretending to be a different small tree"}

@@ -41,9 +41,9 @@ T = lambda n, *at: [h.tree(n, x, y) for x, y in at]
 # ---- the houses, the hollow trees and the two gates
 h.house('pf_g_tree6_ice', 5, 9); h.house('wb_inn', 19, 21); h.house('pf_g_tree6_ice', 40, 21); h.house('wb_smoke', 48, 21); h.house('wb_pc', 6, 34); h.house('ch_chalet_c', 16, 34); h.house('wb_smoke', 40, 34); h.house('wb_hut', 48, 35); h.house('wb_short', 55, 34); P(('wb_gate', 54, 21), ('wb_gate', 3, 40))
 P(('fw_smoke_w', 50, 14), ('fw_smoke_w', 8, 27), ('fw_smoke_w', 18, 27), ('fw_smoke_w', 42, 27), ('fw_smoke_w', 49, 29), ('fw_smoke_w', 56, 27))
-h.tile('fw_pal_v', *[(58, y) for y in (16, 17, 18, 19, 20, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39)])
+h.tile('fw_pal_v', *[(58, y) for y in (16, 17, 18, 19, 20, 21, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39)])
 # ---- the weavers' terrace: the second tree, the walk between them, and the silk out
-P(('pf_g_tree4_ice', 14, 2), ('fw_walk_w', 9, 4), ('fw_walk_h', 10, 4), ('fw_walk_h', 11, 4), ('fw_walk_h', 12, 4), ('fw_walk_h', 13, 4), ('fw_walk_e', 14, 4), ('gw_rack', 11, 8), ('gw_spool', 15, 9), ('gw_rack', 18, 8), ('gw_cocoons', 21, 8), ('pf_wlamp', 8, 9))
+P(('pf_g_tree4_ice', 14, 2), ('fw_walk_w', 9, 4), ('fw_walk_h', 10, 4), ('fw_walk_h', 11, 4), ('fw_walk_h', 12, 4), ('fw_walk_h', 13, 4), ('fw_walk_e', 14, 4), ('gw_rack', 11, 8), ('gw_spool', 15, 9), ('gw_rack', 18, 8), ('gw_cocoons', 21, 8), ('pf_wlamp', 3, 8))
 # ---- the inn and the square
 P(('pf_signpost', 22, 21), ('fw_wood', 11, 20), ('fw_wood', 11, 21), ('hb_barrel2', 13, 21), ('fw_stone', 23, 24), ('fw_brazier', 21, 24), ('fw_brazier', 25, 24), ('pf_logbench', 21, 27), ('pf_logbench', 24, 28), ('fw_ban_e', 27, 21), ('fw_sled', 15, 22), ('fw_ban_i', 35, 26))
 P(('fw_stall_e', 15, 25), ('hb_keg', 13, 26))

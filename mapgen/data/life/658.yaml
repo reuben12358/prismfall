@@ -1,0 +1,25 @@
+# Who lives on map 658.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: AMPHAROS, at: [49, 25], does: stands, path: [], face: down, shy: 3, why: "somebody has to; she stands at the edge with her tail lit from dusk"}
+- {who: CHINCHOU, at: [23, 25], does: swims, path: [[23, 25], [21, 27]], face: down, shy: 3, why: "under the lanterns, looking up"}
+- {who: CHINCHOU, at: [24, 28], does: swims, path: [[24, 28], [25, 25]], face: down, shy: 3, why: "under the lanterns, looking up"}
+- {who: LANTURN, at: [14, 32], does: swims, path: [[14, 32], [7, 32]], face: down, shy: 3, why: "sees the lanterns out through the gap"}
+- {who: VOLBEAT, at: [27, 22], does: flies, path: [[27, 22], [22, 24], [18, 28], [23, 29]], face: down, shy: 3, why: "signalling to a lantern; it does not signal back"}
+- {who: ILLUMISE, at: [30, 23], does: stands, path: [], face: left, shy: 3, why: "watching him do it"}
+- {who: EXEGGUTOR_1, at: [9, 20], does: stands, path: [], face: down, shy: 3, why: "being a palm tree"}
+- {who: EXEGGUTOR_1, at: [11, 17], does: stands, path: [], face: down, shy: 3, why: "being a palm tree, a bit behind the first one"}
+- {who: DRAMPA, at: [25, 17], does: stands, path: [], face: left, shy: 3, why: "has decided Kiki is his to look after"}
+- {who: ROCKRUFF, at: [26, 36], does: grazes, path: [], face: left, shy: 3, why: "digging, for the sake of digging"}
+- {who: TRUMBEAK, at: [27, 33], does: flies, path: [[27, 33], [32, 32], [33, 37], [27, 37]], face: down, shy: 3, why: "Keoni's flock, up on the warm air"}
+- {who: TRUMBEAK, at: [31, 36], does: flies, path: [[31, 36], [27, 36], [26, 32], [32, 32]], face: down, shy: 3, why: "Keoni's flock, up on the warm air"}
+- {who: PIKIPEK, at: [28, 35], does: stands, path: [], face: up, shy: 3, why: "Keoni's youngest, not up on anything yet"}
+- {who: TURTONATOR, at: [53, 39], does: sleeps, path: [], face: left, shy: 3, why: "asleep where the sand is warmest; people walk round him"}
+- {who: PYUKUMUKU, at: [42, 39], does: stands, path: [], face: down, shy: 3, why: "somebody threw it back; it came out again"}
+- {who: WISHIWASHI, at: [43, 44], does: swims, path: [[43, 44], [40, 45], [43, 47]], face: down, shy: 3, why: "the shoal Makoa has been trying for all day"}
+- {who: WISHIWASHI, at: [42, 45], does: swims, path: [[42, 45], [39, 46], [42, 48]], face: down, shy: 3, why: "the shoal Makoa has been trying for all day"}
+- {who: WISHIWASHI, at: [44, 45], does: swims, path: [[44, 45], [41, 46], [44, 48]], face: down, shy: 3, why: "the shoal Makoa has been trying for all day"}
+- {who: MANTINE, at: [30, 51], does: swims, path: [[30, 51], [14, 50]], face: down, shy: 3, why: "along the south of the island and back"}
+- {who: MANTYKE, at: [32, 52], does: swims, path: [[32, 52], [16, 51]], face: down, shy: 3, why: "trying to keep up"}
+- {who: ORANGURU, at: [64, 32], does: swims, path: [[64, 33], [65, 32]], face: down, shy: 3, why: "in the hot pool, and not getting out for you"}
+- {who: COMFEY, at: [47, 24], does: stands, path: [], face: down, shy: 3, why: "made itself out of the flowers in the keeper's yard"}
+- {who: KRABBY, at: [14, 40], does: walks, path: [[14, 40], [17, 40]], face: left, shy: 3, why: "along the tideline, sideways"}
+- {who: WINGULL, at: [33, 32], does: stands, path: [], face: left, shy: 3, why: "waiting for Bob to turn round"}

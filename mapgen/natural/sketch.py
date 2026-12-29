@@ -268,3 +268,96 @@ def edge(h, top, *steps):
 def mass(h, base, n, *pts):
     """a body of rock standing on ground of height `base`: its outline by hand, n lines up from the outline inward.  Draw a big one, then a smaller one on top of it off to one side, and there's a shelf between."""
     d = Canvas(h.W, h.H, '.'); m = d.area('#', *pts); far = ND.distance_transform_cdt(np.pad(m, 1, mode='edge'), 'chessboard')[1:-1, 1:-1]; h.ht = np.where(m, np.maximum(h.ht, base + np.minimum(far, n)), h.ht); return m
+
+
+# ---- brushes for places that are not plain ground (Fern, 2026-12-28): 740, 755, 772 are Hung, 840 is Rooted, 420 and 425 are Lit.  They decide nothing: the map says which squares.
+class Dyed(Sketch):
+    """Rock that's another colour where the map says so, in the same pieces.      h.dyed = [(mask, 'bone'), (mask, 'brown')]"""
+    dyed = ()
+    def recolour(self, L):
+        a = self.F['rock']['nw']
+        for m, kind in self.dyed:
+            b = rock(kind)['rock']['nw']
+            for y, x in np.argwhere(m):
+                for z in (0, 1):
+                    if a <= L[z, y, x] < a + 48: L[z, y, x] += b - a
+    def rock(self, L, wet): R, fl = super().rock(L, wet); self.recolour(L); return R, fl
+
+
+class Rooted(Dyed):
+    """Roots.  h.root: every square of them.  h.over: the ones that hang down over the wall, drawn as one long thing and not cut up by the wall's own lines; h.flat: how high those stand by themselves (0, 1, 2)."""
+    over = None
+    def rock(self, L, wet):
+        self.dyed = [(self.root, 'brown')]; R, fl = super().rock(L, wet)
+        if self.over is None: return R, fl
+        keep = self.ht, self.bad; self.ht = self.flat; F = rock('brown')['rock']
+        for (x, y), k in self.roles().items():
+            if self.over[y, x]: L[1, y, x] = F[k]
+        self.ht, self.bad = keep
+        for y, x in np.argwhere(self.over & (self.flat > 1)): L[0, y, x] = F['c']
+        return R, fl
+
+
+class Hung(Dyed):
+    """Rock with nothing under it.  Where a stone meets the sky it has one line, however high it is there, so it can be thin at the back and deep at the front and come to a point.
+    h.sky: the squares with nothing in them.  h.iron: [(layer, x, y, tile)] laid last of all, over the drop: spans, rails, things that float.  Make it with ease=False, set h.ht yourself, then h.settle()."""
+    iron = ()
+    def roles(self):
+        S = self.sky; T = self.ht; R = {}; self.bad = []; at = lambda x, y: (min(max(x, 0), self.W - 1), min(max(y, 0), self.H - 1))
+        for y, x in np.argwhere(~S):
+            v = T[y, x]; low = {}
+            for dx, dy in ((0, -1), (0, 1), (-1, 0), (1, 0), (1, 1), (-1, 1), (1, -1), (-1, -1)):
+                a, b = at(x + dx, y + dy); low[dx, dy] = S[b, a] or T[b, a] < v
+                if not S[b, a] and v - T[b, a] > 1: self.bad.append((int(x), int(y), int(v - T[b, a])))
+            N, Z, A, E = low[0, -1], low[0, 1], low[-1, 0], low[1, 0]
+            k = ('sw' if Z and A else 'se' if Z and E else 's' if Z else 'nw' if N and A else 'ne' if N and E else 'n' if N else 'w' if A else 'e' if E
+                 else 'ise' if low[1, 1] else 'isw' if low[-1, 1] else 'ine' if low[1, -1] else 'inw' if low[-1, -1] else None)
+            if k: R[(int(x), int(y))] = k
+        return R
+    def settle(self):
+        S = self.sky
+        while True:
+            p = np.pad(np.where(S, 99, self.ht), 1, constant_values=99); m = ND.minimum_filter(p, size=3)[1:-1, 1:-1] + 1
+            if (self.ht <= m)[~S].all(): return
+            self.ht = np.where(S, self.ht, np.minimum(self.ht, m))
+    def rock(self, L, wet):
+        R, fl = Sketch.rock(self, L, wet); near = ND.binary_dilation(self.sky, np.ones((3, 3))); F = self.F['rock']
+        for (x, y), k in R.items():
+            if near[y, x] and (self.rocky[y, x] or k not in ('n', 's', 'ise', 'isw', 'ine', 'inw')): L[0, y, x], L[1, y, x] = 0, F[k]          # the sky shows round a corner, not grass
+        self.recolour(L); return R, fl
+    def brush(self, L, ts):
+        super().brush(L, ts); span = {(x, y) for z, x, y, v in self.iron if z == 1}
+        for y, x in np.argwhere(self.rocky & (L[2] == 0)):
+            if (x, y) not in span: L[2, y, x] = 505                                                      # nobody steps off a span onto the underside of a stone
+    def late(self, L):
+        super().late(L)
+        for y, x in np.argwhere(self.sky): L[:, y, x] = 0, 505, 0
+        for z, x, y, t in self.iron: L[z, y, x] = t
+
+
+class Lit(Dyed):
+    """One patch of light on a dark map.  h.lit: where it falls.  In it the rock's pale, dusk paving's warm, bare ground is dust at the edge and grass in the middle, and the light goes down into the water."""
+    pale = 'bone'
+    def rock(self, L, wet): self.dyed = [(self.lit, self.pale)]; return super().rock(L, wet)
+    def under(self, L):
+        super().under(L); flat = self.two(self.lit & ~self.cl & ~self.wet & ~self.rocky); near = ND.binary_dilation(~self.lit, np.ones((3, 3)))
+        green = self.two(flat & ~near); dust = flat & ~green; s = shapes(dust | self.cl | self.wet | self.rocky); by = ND.binary_dilation(green, np.ones((3, 3)))
+        for y, x in np.argwhere(flat):
+            if by[y, x]: L[0, y, x] = K.SH_GRASS[y % 2][x % 2]
+            if dust[y, x]: L[1, y, x] = L[1, y, x] or K.P1('S_floorpatch_%02d' % s[y, x])
+    def brush(self, L, ts):
+        super().brush(L, ts); a, b = themes.TINT['street_dusk'][0], themes.TINT['street_warm'][0]
+        for x, y in getattr(self, 'knock', ()): L[1, y, x] = L[2, y, x] or L[1, y, x]; L[2, y, x] = 505     # h.knock: doors you knock at, drawn and shut.  Any town could use this line
+        for z, y, x in np.argwhere((L >= a) & (L < a + 51)):
+            if self.lit[y, x]: L[z, y, x] = b + min(int(L[z, y, x]) - a, 48)
+        for z, y, x in np.argwhere(L == self.water):                                                     # only out in the middle, where there's no bank to match
+            if self.lit[y, x]: L[z, y, x] = RC.vauto('rejuvenation', 'Still water', 0)
+
+
+def part(h, name, x, y, rows):
+    """some rows of a tall thing, one under another: a tower with more floors, or one that's lost the bottom of itself in the water.   part(h, 'gt_tower', 51, 25, [0, 1, 2, 3, 4, 3, 4, 5])"""
+    S = K.STAMPS[name]
+    for j, q in enumerate(rows):
+        for i in range(S['w']):
+            t = [int(S['layers'][z][q][i]) for z in range(3)]; t = [v for v in t if v]
+            if t: h.raws.append((2, x + i, y + j, t[-1])); len(t) > 1 and h.raws.append((1, x + i, y + j, t[-2]))

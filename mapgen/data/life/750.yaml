@@ -1,0 +1,13 @@
+# Who lives on map 750.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CUTIEFLY, at: [10, 13], does: flies, path: [[14, 13], [14, 8], [10, 8]], face: down, shy: 3, why: "works for the chandler, and is paid in may"}
+- {who: BUDEW, at: [10, 16], does: stands, path: [], face: down, shy: 3, why: "in the mint, where it was planted, it says"}
+- {who: BUDEW, at: [13, 9], does: grazes, path: [], face: right, shy: 3, why: "was planted too, and has got out"}
+- {who: WOOPER, at: [24, 37], does: swims, path: [[31, 37]], face: right, shy: 3, why: "in the clear water; goes down as far as where it turns green, and back"}
+- {who: CLODSIRE, at: [41, 35], does: swims, path: [[41, 38], [37, 38]], face: down, shy: 3, why: "in the green water; comes up as far as where it turns clear, and stops to talk"}
+- {who: CHINGLING, at: [38, 15], does: stands, path: [], face: left, shy: 3, why: "under the new bells, learning the note"}
+- {who: PIDOVE, at: [30, 32], does: bolts, path: [], face: right, shy: 3, why: "after crumbs on the earth side"}
+- {who: PIDOVE, at: [32, 33], does: bolts, path: [], face: right, shy: 3, why: "after the same crumbs"}
+- {who: PIDOVE, at: [38, 34], does: grazes, path: [], face: left, shy: 3, why: "after crumbs on the stone side, where they are easier to see"}
+- {who: CUFANT, at: [51, 28], does: walks, path: [[51, 24]], face: up, shy: 3, why: "carries copper to the forge, a trunkful at a time"}
+- {who: JOLTIK, at: [62, 28], does: sleeps, path: [], face: left, shy: 3, why: "under the wire drum, full"}
+- {who: PURRLOIN, at: [40, 50], does: sleeps, path: [], face: right, shy: 3, why: "on the big house step; the notice on the door is about it as far as it knows"}

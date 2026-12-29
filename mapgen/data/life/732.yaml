@@ -1,0 +1,25 @@
+# Who lives on map 732.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CORVIKNIGHT, at: [9, 31], does: stands, path: [], face: left, shy: 3, why: "next off with the Skyreach sack, waiting for somebody to buckle it on"}
+- {who: ROOKIDEE, at: [15, 31], does: stands, path: [], face: left, shy: 3, why: "standing the way the big one stands"}
+- {who: ROOKIDEE, at: [16, 30], does: stands, path: [], face: left, shy: 3, why: "and so is this one"}
+- {who: PELIPPER, at: [12, 24], does: walks, path: [[12, 20], [12, 17], [12, 20], [12, 24]], face: up, shy: 3, why: "down the jetty and back with its bill full of letters"}
+- {who: MAGNEMITE, at: [31, 24], does: flies, path: [[43, 24]], face: right, shy: 3, why: "runs along the north cable feeling for a bad strand"}
+- {who: MAGNETON, at: [95, 38], does: flies, path: [[79, 38]], face: left, shy: 3, why: "and the south one"}
+- {who: GURDURR, at: [53, 33], does: walks, path: [[57, 33], [57, 30], [57, 33]], face: right, shy: 3, why: "carries the pins from the store to the winch"}
+- {who: TIMBURR, at: [54, 35], does: stands, path: [], face: right, shy: 3, why: "wants to carry something too"}
+- {who: HOPPIP, at: [66, 40], does: stands, path: [], face: left, shy: 3, why: "the wind drops them here, behind the winch house"}
+- {who: HOPPIP, at: [68, 39], does: grazes, path: [], face: left, shy: 3, why: "same"}
+- {who: SKIPLOOM, at: [65, 42], does: stands, path: [], face: left, shy: 3, why: "same, last year"}
+- {who: JUMPLUFF, at: [70, 39], does: sleeps, path: [], face: left, shy: 3, why: "has never seen a reason to go on"}
+- {who: SWABLU, at: [106, 18], does: sleeps, path: [], face: left, shy: 3, why: "one of the brood"}
+- {who: SWABLU, at: [107, 18], does: stands, path: [], face: left, shy: 3, why: "one of the brood"}
+- {who: SWABLU, at: [107, 21], does: stands, path: [], face: up, shy: 3, why: "one of the brood, asking"}
+- {who: SKARMORY, at: [121, 14], does: flies, path: [[119, 17], [121, 14]], face: left, shy: 3, why: "goes up and down the face, looking at the nest"}
+- {who: GOGOAT, at: [110, 37], does: grazes, path: [], face: left, shy: 3, why: "the porters' goats.  Nobody came back for them"}
+- {who: SKIDDO, at: [112, 39], does: grazes, path: [], face: left, shy: 3, why: "born since"}
+- {who: SKIDDO, at: [108, 38], does: grazes, path: [], face: left, shy: 3, why: "born since"}
+- {who: DRIFLOON, at: [118, 31], does: stands, path: [], face: left, shy: 3, why: "holds on to the porters' shrine when it blows"}
+- {who: XATU, at: [63, 54], does: stands, path: [], face: up, shy: 3, why: "it's looking at the storm.  It knows what the crews don't say they saw"}
+- {who: NATU, at: [62, 55], does: stands, path: [], face: up, shy: 3, why: "looking where that one's looking"}
+- {who: MURKROW, at: [59, 58], does: stands, path: [], face: left, shy: 3, why: "the seals on the old letters still shine"}
+- {who: MURKROW, at: [61, 59], does: stands, path: [], face: left, shy: 3, why: "got one"}

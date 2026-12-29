@@ -1,0 +1,27 @@
+# Who lives on map 673.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: PELIPPER, at: [50, 40], does: stands, path: [], face: left, shy: 3, why: "waits by the crates for the ones that come up done"}
+- {who: PELIPPER, at: [49, 39], does: stands, path: [], face: right, shy: 3, why: "has got there first"}
+- {who: WINGULL, at: [47, 14], does: flies, path: [[41, 18], [45, 24], [51, 20], [53, 13]], face: down, shy: 3, why: "goes round and round in the steam, and picks out what the fire has cooked"}
+- {who: OCTILLERY, at: [45, 16], does: swims, path: [[43, 17], [45, 18]], face: down, shy: 3, why: "likes the sea hot, and has found where it is"}
+- {who: RUFFLET, at: [7, 22], does: stands, path: [], face: left, shy: 3, why: "stands at the edge where the hot wind comes up, and hasn't gone yet"}
+- {who: RUFFLET, at: [9, 24], does: stands, path: [], face: left, shy: 3, why: "will go if the other one goes"}
+- {who: BRAVIARY, at: [4, 14], does: flies, path: [[2, 26], [12, 32], [22, 30], [16, 22], [12, 14]], face: down, shy: 3, why: "rides the hot air off the tip, over and over, to show them how"}
+- {who: MASCHIFF, at: [30, 6], does: stands, path: [], face: down, shy: 3, why: "the pickets' dog, awake"}
+- {who: MASCHIFF, at: [37, 10], does: sleeps, path: [], face: down, shy: 3, why: "the pickets' other dog"}
+- {who: MUDBRAY, at: [38, 23], does: stands, path: [], face: left, shy: 3, why: "has been in front of that wagon since the cape was shut"}
+- {who: MAGMAR, at: [38, 50], does: stands, path: [], face: left, shy: 3, why: "shows the little ones how to put a hand in the fire"}
+- {who: MAGBY, at: [36, 51], does: stands, path: [], face: up, shy: 3, why: "has put its hand in, and is very pleased"}
+- {who: MAGBY, at: [40, 50], does: stands, path: [], face: left, shy: 3, why: "hasn't dared yet"}
+- {who: TURTONATOR, at: [46, 48], does: sleeps, path: [], face: down, shy: 3, why: "sleeps on the thin place, shell down, because it is warm underneath"}
+- {who: NUMEL, at: [20, 42], does: stands, path: [], face: down, shy: 3, why: "carries the medic's water, and is waiting to be unloaded"}
+- {who: SKARMORY, at: [62, 11], does: stands, path: [], face: left, shy: 3, why: "sharpens its wings on the beacon's rock, and nobody has ever told it not to"}
+- {who: DHELMISE, at: [59, 49], does: swims, path: [[61, 45], [68, 45], [72, 50], [70, 54], [59, 54]], face: right, shy: 3, why: "goes round the wreck.  It was her anchor"}
+- {who: WINGULL, at: [64, 49], does: stands, path: [], face: left, shy: 3, why: "has the best seat on the wreck"}
+- {who: WINGULL, at: [52, 21], does: flies, path: [[45, 15], [42, 22], [48, 26]], face: down, shy: 3, why: "round the steam the other way, and gets there second"}
+- {who: SLUGMA, at: [31, 53], does: walks, path: [[35, 52], [30, 54]], face: down, shy: 3, why: "up and down the bank; if it stops it sets"}
+- {who: SALANDIT, at: [44, 48], does: bolts, path: [], face: right, shy: 3, why: "was after the big one's warm place"}
+- {who: KRABBY, at: [65, 38], does: stands, path: [], face: down, shy: 3, why: "goes through what the sea has brought up from the wreck"}
+- {who: KRABBY, at: [66, 36], does: stands, path: [], face: left, shy: 3, why: "has found a spoon, and is not sharing it"}
+- {who: MANTYKE, at: [12, 31], does: swims, path: [[18, 31], [20, 29], [14, 30]], face: down, shy: 3, why: "practises jumping in the bay, where nobody big can see"}
+- {who: MANTYKE, at: [17, 33], does: swims, path: [[12, 32], [15, 30]], face: down, shy: 3, why: "keeps score"}
+- {who: WAILMER, at: [6, 5], does: swims, path: [[11, 8], [9, 4], [4, 8]], face: down, shy: 3, why: "comes in as far as the water is warm, and no further"}

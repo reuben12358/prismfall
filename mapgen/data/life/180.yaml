@@ -1,0 +1,45 @@
+# Who lives on map 180.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: FURFROU, at: [14, 8], does: walks, path: [[37, 8]], face: right, shy: 3, why: "walks itself. The butler was let go, and it saw no reason to change the hour"}
+- {who: PERSIAN, at: [8, 7], does: sleeps, path: [], face: left, shy: 3, why: "on the warmest step in the city, which is hers"}
+- {who: INDEEDEE, at: [33, 7], does: stands, path: [], face: down, shy: 3, why: "keeps the apartment house's door, and has never had to touch it"}
+- {who: MACHAMP, at: [75, 13], does: stands, path: [], face: left, shy: 3, why: "the Skyport's porter: four trunks, four hands, and nobody has come to say where they go"}
+- {who: METANG, at: [81, 16], does: stands, path: [], face: down, shy: 3, why: "one side of the carpet"}
+- {who: METANG, at: [89, 16], does: stands, path: [], face: down, shy: 3, why: "the other side of the carpet"}
+- {who: YAMPER, at: [13, 27], does: sleeps, path: [], face: up, shy: 3, why: "first in the queue since last night"}
+- {who: PACHIRISU, at: [14, 27], does: stands, path: [], face: up, shy: 3, why: "second, and wide awake"}
+- {who: EMOLGA, at: [14, 29], does: stands, path: [], face: left, shy: 3, why: "third. Has let nobody in"}
+- {who: SHINX, at: [13, 29], does: stands, path: [], face: right, shy: 3, why: "says it was here before the Emolga"}
+- {who: TOXTRICITY, at: [18, 31], does: stands, path: [], face: down, shy: 3, why: "playing to the queue, for money"}
+- {who: ELECTIVIRE, at: [9, 24], does: walks, path: [[10, 24], [10, 23], [9, 23]], face: left, shy: 3, why: "the Gym's roadie: generator to stage door and back"}
+- {who: LITLEO, at: [26, 13], does: sleeps, path: [], face: down, shy: 3, why: "in the yard under the cherry; belongs to a third floor"}
+- {who: SMEARGLE, at: [40, 21], does: stands, path: [], face: left, shy: 3, why: "does your likeness in four minutes. The tail is not washed between customers"}
+- {who: MINCCINO, at: [52, 24], does: stands, path: [], face: up, shy: 3, why: "has done this bench. Will do it again when somebody has sat on it"}
+- {who: CINCCINO, at: [38, 27], does: grazes, path: [], face: right, shy: 3, why: "does the paving, a slab at a time, and has got this far since spring"}
+- {who: SNORLAX, at: [34, 16], does: sleeps, path: [], face: down, shy: 3, why: "came for the lunch hour. Nobody has said which day"}
+- {who: SKWOVET, at: [36, 16], does: stands, path: [], face: left, shy: 3, why: "going through what the Snorlax has not finished"}
+- {who: SKWOVET, at: [34, 19], does: bolts, path: [], face: up, shy: 3, why: "the same, but it knows it is wrong"}
+- {who: BUTTERFREE, at: [36, 29], does: flies, path: [[33, 26], [37, 13], [33, 18]], face: left, shy: 3, why: "does the beds in order"}
+- {who: CHATOT, at: [44, 11], does: flies, path: [[50, 11], [47, 14]], face: down, shy: 3, why: "shouts the time of the next tram, which is a joke now"}
+- {who: SWANNA, at: [62, 16], does: swims, path: [[61, 21], [63, 24], [63, 17]], face: down, shy: 3, why: "the garden's; she was here before the garden"}
+- {who: DUCKLETT, at: [61, 15], does: swims, path: [[61, 19], [63, 22], [63, 15]], face: down, shy: 3, why: "hers"}
+- {who: DUCKLETT, at: [63, 14], does: swims, path: [[62, 18], [62, 21], [64, 16]], face: left, shy: 3, why: "hers, and looking at the edge"}
+- {who: LUDICOLO, at: [70, 36], does: walks, path: [[55, 36]], face: left, shy: 3, why: "the front of the parade. It is rehearsing until somebody says go"}
+- {who: LOUDRED, at: [72, 36], does: walks, path: [[57, 36]], face: left, shy: 3, why: "the band"}
+- {who: KRICKETUNE, at: [74, 36], does: walks, path: [[59, 36]], face: left, shy: 3, why: "the other half of the band, and not speaking to the first half"}
+- {who: MANECTRIC, at: [25, 35], does: stands, path: [], face: right, shy: 3, why: "pulls the breakdown trolley, and is looking at the tram as if it could"}
+- {who: GREEDENT, at: [68, 22], does: bolts, path: [], face: right, shy: 3, why: "in among the canapes"}
+- {who: APPLETUN, at: [69, 19], does: sleeps, path: [], face: left, shy: 3, why: "is the dessert trolley"}
+- {who: HERDIER, at: [42, 46], does: sleeps, path: [], face: up, shy: 3, why: "tied to nothing outside the Arcade, and staying"}
+- {who: FIDOUGH, at: [51, 48], does: stands, path: [], face: left, shy: 3, why: "rising"}
+- {who: DACHSBUN, at: [52, 47], does: stands, path: [], face: left, shy: 3, why: "the baker's: sits by the stall and is better than a sign"}
+- {who: GARBODOR, at: [75, 45], does: stands, path: [], face: down, shy: 3, why: "the bins. It does not empty them, it is where they go"}
+- {who: MEOWTH, at: [14, 42], does: bolts, path: [], face: right, shy: 3, why: "knows the day the fish boxes come out"}
+- {who: MAGIKARP, at: [62, 43], does: swims, path: [[62, 41], [62, 45]], face: up, shy: 3, why: "has been told what happens to a Magikarp that gets up a waterfall, and there are only three of them"}
+- {who: GROWLITHE, at: [11, 57], does: stands, path: [], face: left, shy: 3, why: "at the West Gate, to see who has come"}
+- {who: SENTRET, at: [42, 59], does: stands, path: [], face: down, shy: 3, why: "on its tail at the rail, looking at Nadir"}
+- {who: HOPPIP, at: [52, 63], does: flies, path: [[30, 66], [14, 69], [36, 70], [62, 66]], face: left, shy: 3, why: "went over the edge on purpose"}
+- {who: SKIPLOOM, at: [58, 64], does: flies, path: [[40, 68], [24, 70], [50, 69]], face: left, shy: 3, why: "went after it"}
+- {who: NOIBAT, at: [20, 69], does: flies, path: [[34, 70], [52, 69], [70, 70], [44, 68]], face: right, shy: 3, why: "lives under the city and only knows its feet"}
+- {who: MORPEKO, at: [90, 60], does: stands, path: [], face: up, shy: 3, why: "at the noodle cart, before it opens, every day"}
+- {who: TRUBBISH, at: [89, 54], does: stands, path: [], face: left, shy: 3, why: "what comes down the steps from the market"}
+- {who: ZIGZAGOON_1, at: [90, 55], does: grazes, path: [], face: left, shy: 3, why: "doing the crates before the Trubbish thinks of it"}

@@ -1,0 +1,33 @@
+# Who lives on map 760.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: GOLETT, at: [32, 37], does: stands, path: [], face: down, shy: 3, why: "one either side of the door, that's how it was left"}
+- {who: GOLETT, at: [35, 37], does: stands, path: [], face: up, shy: 3, why: "the other one.  Has turned round to look in the mirror, and it's been a while"}
+- {who: GREAVARD, at: [53, 37], does: sleeps, path: [], face: left, shy: 3, why: "the big one's.  Comes for the candles"}
+- {who: GREAVARD, at: [57, 38], does: stands, path: [], face: up, shy: 3, why: "hasn't seen itself before"}
+- {who: MIMIKYU, at: [48, 37], does: stands, path: [], face: right, shy: 3, why: "stands well back from the candles, and from everybody"}
+- {who: DONPHAN, at: [17, 55], does: stands, path: [], face: up, shy: 3, why: "walked from the far side of Ossaria.  There's one of theirs in that one"}
+- {who: DONPHAN, at: [20, 55], does: stands, path: [], face: up, shy: 3, why: "walked from the far side of Ossaria"}
+- {who: PHANPY, at: [18, 56], does: stands, path: [], face: right, shy: 3, why: "wants to know how long"}
+- {who: DUSCLOPS, at: [26, 55], does: walks, path: [[30, 55], [42, 55], [46, 55], [42, 55], [30, 55]], face: right, shy: 3, why: "counts the doors.  Goes back and counts them again"}
+- {who: DUSKULL, at: [25, 54], does: walks, path: [[29, 54], [41, 54], [45, 54], [41, 54], [29, 54]], face: right, shy: 3, why: "counts after it"}
+- {who: COFAGRIGUS, at: [51, 53], does: stands, path: [], face: down, shy: 3, why: "there's one missing in this rank.  It's standing in for it"}
+- {who: YAMASK, at: [43, 54], does: stands, path: [], face: up, shy: 3, why: "looking for the one that goes with the mask"}
+- {who: SABLEYE, at: [60, 46], does: stands, path: [], face: up, shy: 3, why: "eats glass"}
+- {who: SABLEYE, at: [54, 45], does: bolts, path: [], face: right, shy: 3, why: "eats glass, but not if you're watching"}
+- {who: LIEPARD, at: [39, 43], does: sleeps, path: [], face: left, shy: 3, why: "the brazier's warm"}
+- {who: GARDEVOIR, at: [56, 25], does: stands, path: [], face: up, shy: 3, why: "comes every night.  In the mirror there are two of them"}
+- {who: XATU, at: [56, 21], does: stands, path: [], face: down, shy: 3, why: "stands on the roof of it with one eye on what was and one on what's coming"}
+- {who: BALTOY, at: [69, 25], does: stands, path: [], face: down, shy: 3, why: "spins in front of the second mirror"}
+- {who: BALTOY, at: [73, 25], does: stands, path: [], face: down, shy: 3, why: "spins in front of the fourth.  The other way"}
+- {who: SIGILYPH, at: [82, 18], does: flies, path: [[60, 28], [48, 24], [66, 27]], face: left, shy: 3, why: "flies the street end to end, as it was told to, by a city that isn't there"}
+- {who: SANDYGAST, at: [40, 26], does: stands, path: [], face: down, shy: 3, why: "came out with the sand"}
+- {who: PALOSSAND, at: [7, 28], does: stands, path: [], face: down, shy: 3, why: "It's built itself on the only beach there is"}
+- {who: GOTHITELLE, at: [40, 8], does: stands, path: [], face: up, shy: 3, why: "reads the stars in the glass, because up there they move"}
+- {who: INKAY, at: [26, 13], does: flies, path: [[22, 16], [30, 14], [31, 9], [24, 9]], face: left, shy: 3, why: "two of the stars are these"}
+- {who: INKAY, at: [64, 11], does: flies, path: [[72, 12], [79, 13], [70, 11]], face: right, shy: 3, why: "two of the stars are these"}
+- {who: MISDREAVUS, at: [9, 42], does: flies, path: [[2, 46], [8, 50], [13, 43]], face: left, shy: 3, why: "over the ones under the glass.  You can hear it from the third rank"}
+- {who: MUSHARNA, at: [18, 41], does: sleeps, path: [], face: right, shy: 3, why: "whoever's in there still has dreams"}
+- {who: MIGHTYENA, at: [76, 50], does: stands, path: [], face: up, shy: 3, why: "has her den in the broken one"}
+- {who: POOCHYENA, at: [74, 49], does: sleeps, path: [], face: right, shy: 3, why: "hers"}
+- {who: POOCHYENA, at: [79, 50], does: grazes, path: [], face: left, shy: 3, why: "hers"}
+- {who: MANDIBUZZ, at: [84, 42], does: flies, path: [[72, 41], [66, 49], [80, 54], [87, 47]], face: left, shy: 3, why: "goes round and round the old field.  Nothing's died here for three hundred years, and it hasn't lost hope"}
+- {who: VULLABY, at: [87, 39], does: stands, path: [], face: left, shy: 3, why: "hers, waiting"}

@@ -1,0 +1,36 @@
+# Who lives on map 680.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: PARASECT, at: [23, 36], does: grazes, path: [], face: down, shy: 3, why: "the mushroom goes where the wood is softest, and takes the rest of it along"}
+- {who: KOMALA, at: [53, 34], does: sleeps, path: [], face: down, shy: 3, why: "asleep with its arms round the biggest log it has ever had"}
+- {who: BIBAREL, at: [40, 71], does: stands, path: [], face: up, shy: 3, why: "has been at the end of this root for a month"}
+- {who: BIDOOF, at: [38, 71], does: stands, path: [], face: right, shy: 3, why: "gets the shavings"}
+- {who: TREVENANT, at: [54, 22], does: stands, path: [], face: down, shy: 3, why: "stands very still between two trunks and hopes nobody counts them"}
+- {who: BRAMBLIN, at: [31, 50], does: walks, path: [[26, 58], [20, 65]], face: down, shy: 3, why: "blown down the root by the draught from the lift, and up again by the draught from the tunnel"}
+- {who: SHIINOTIC, at: [59, 59], does: stands, path: [], face: up, shy: 3, why: "leads the dance"}
+- {who: MORELULL, at: [55, 56], does: stands, path: [], face: right, shy: 3, why: "is in the dance"}
+- {who: MORELULL, at: [63, 56], does: stands, path: [], face: left, shy: 3, why: "is in the dance, and going the wrong way round"}
+- {who: FOONGUS, at: [12, 60], does: stands, path: [], face: down, shy: 3, why: "sits in the corner being something you'd want to pick up"}
+- {who: TOEDSCOOL, at: [50, 68], does: bolts, path: [], face: left, shy: 3, why: "runs away on two legs, and very fast"}
+- {who: TOEDSCRUEL, at: [52, 66], does: bolts, path: [], face: left, shy: 3, why: "runs away after it"}
+- {who: BOLDORE, at: [45, 73], does: stands, path: [], face: down, shy: 3, why: "stuck half way out of the floor for years, and no longer minds"}
+- {who: ONIX, at: [40, 95], does: sleeps, path: [], face: down, shy: 3, why: "has lain down along the ore-road, and everybody takes it for another root"}
+- {who: HARIYAMA, at: [32, 98], does: stands, path: [], face: up, shy: 3, why: "warms its hands at the brazier, one and then the other"}
+- {who: LIEPARD, at: [34, 95], does: sleeps, path: [], face: down, shy: 3, why: "has the warm side"}
+- {who: MABOSTIFF, at: [30, 97], does: sleeps, path: [], face: down, shy: 3, why: "came in with somebody who went up in the lift"}
+- {who: TYMPOLE, at: [15, 91], does: swims, path: [[20, 92], [17, 94]], face: down, shy: 3, why: "sings back to the drips"}
+- {who: TYMPOLE, at: [19, 93], does: swims, path: [[14, 93], [16, 90]], face: down, shy: 3, why: "sings the other part"}
+- {who: DRUDDIGON, at: [66, 86], does: sleeps, path: [], face: down, shy: 3, why: "likes the grotto because nobody else goes near the root that bleeds"}
+- {who: TORTERRA, at: [33, 116], does: sleeps, path: [], face: down, shy: 3, why: "lay down here before the roots came through, and its tree went on growing.  It's the only one you'll see down here, and every root on the map is on its way to it"}
+- {who: GROTLE, at: [31, 118], does: sleeps, path: [], face: right, shy: 3, why: "lies as close as it can get"}
+- {who: TURTWIG, at: [35, 118], does: stands, path: [], face: left, shy: 3, why: "waiting for one of them to wake up"}
+- {who: CUTIEFLY, at: [36, 113], does: flies, path: [[37, 110], [33, 109], [30, 112], [33, 114]], face: down, shy: 3, why: "found the one tree, and isn't going to tell anybody"}
+- {who: DUGTRIO, at: [34, 7], does: stands, path: [], face: down, shy: 3, why: "dug under the north ravine, which is why it came down, and would rather not talk about it"}
+- {who: DIGLETT, at: [31, 9], does: stands, path: [], face: right, shy: 3, why: "was digging with it"}
+- {who: DIGLETT, at: [37, 10], does: stands, path: [], face: left, shy: 3, why: "says it was the other one"}
+- {who: LILLIPUP, at: [25, 26], does: stands, path: [], face: up, shy: 3, why: "somebody's, sitting by the boxes.  As far as it knows this is where they live now"}
+- {who: VOLBEAT, at: [44, 25], does: flies, path: [[48, 29], [44, 33], [40, 29]], face: down, shy: 3, why: "writes his name in the dark, over and over"}
+- {who: ILLUMISE, at: [47, 31], does: flies, path: [[43, 28], [45, 24], [50, 27]], face: down, shy: 3, why: "pretends not to be able to read it"}
+- {who: NINCADA, at: [38, 61], does: stands, path: [], face: left, shy: 3, why: "has its nose in the great root and has not taken it out for years"}
+- {who: NINCADA, at: [37, 66], does: stands, path: [], face: left, shy: 3, why: "the same, a bit further down the same root"}
+- {who: NINJASK, at: [40, 58], does: flies, path: [[44, 65], [36, 72], [30, 64], [36, 54]], face: down, shy: 3, why: "got out of its shell this morning and has not stopped since"}
+- {who: SURSKIT, at: [7, 64], does: swims, path: [[11, 67], [8, 69]], face: down, shy: 3, why: "skates on the only flat water for a mile"}
+- {who: GRAVELER, at: [54, 100], does: walks, path: [[47, 100]], face: down, shy: 3, why: "rolls along where the carts used to, and rolls back"}

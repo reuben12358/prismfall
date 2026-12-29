@@ -1,0 +1,19 @@
+# Who lives on map 648.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: WOOPER, at: [37, 50], does: walks, path: [[37, 50], [37, 46]], face: up, shy: 3, why: "going up the steps to where the pond went"}
+- {who: WOOPER, at: [36, 51], does: walks, path: [[36, 51], [36, 47]], face: up, shy: 3, why: "going up the steps behind the first one"}
+- {who: WOOPER, at: [38, 52], does: walks, path: [[38, 52], [38, 48]], face: up, shy: 3, why: "last, and stopping to look at things"}
+- {who: QUAGSIRE, at: [40, 46], does: stands, path: [], face: down, shy: 3, why: "at the top already, waiting for the three of them"}
+- {who: PALPITOAD, at: [61, 33], does: swims, path: [[61, 33], [61, 31], [62, 34]], face: down, shy: 3, why: "won't leave the last pool; goes round it"}
+- {who: BARBOACH, at: [14, 45], does: swims, path: [[14, 45], [16, 46], [14, 47]], face: down, shy: 3, why: "in the pool under the bell, with less room every week"}
+- {who: DUCKLETT, at: [47, 24], does: swims, path: [[47, 24], [47, 32]], face: down, shy: 3, why: "following the swan round the chapel"}
+- {who: DUCKLETT, at: [47, 22], does: swims, path: [[47, 22], [47, 30]], face: down, shy: 3, why: "following the swan round the chapel"}
+- {who: SWANNA, at: [47, 27], does: swims, path: [[47, 27], [47, 35]], face: down, shy: 3, why: "round the chapel, the way they always went round the island"}
+- {who: LITWICK, at: [35, 31], does: stands, path: [], face: right, shy: 3, why: "there were two candles; nobody has counted lately"}
+- {who: WEEZING_1, at: [35, 35], does: flies, path: [[35, 35], [39, 35], [39, 32], [35, 32]], face: down, shy: 3, why: "breathes in the bad air over the beds and lets out clean"}
+- {who: MISDREAVUS, at: [15, 24], does: stands, path: [], face: right, shy: 3, why: "crying along with the pools; she does the high part"}
+- {who: TOXEL, at: [57, 22], does: sleeps, path: [], face: right, shy: 3, why: "in the warm, where the tender can keep an eye on it"}
+- {who: DRIFLOON, at: [45, 30], does: flies, path: [[45, 30], [52, 24], [58, 16], [52, 24]], face: down, shy: 3, why: "going up with the rain"}
+- {who: DRIFLOON, at: [27, 32], does: flies, path: [[27, 32], [22, 22], [26, 12], [22, 22]], face: down, shy: 3, why: "going up with the rain"}
+- {who: GOOMY, at: [27, 24], does: grazes, path: [], face: right, shy: 3, why: "on the brim, being rained on from underneath"}
+- {who: GOOMY, at: [27, 25], does: stands, path: [], face: right, shy: 3, why: "on the brim, being rained on from underneath"}
+- {who: GULPIN, at: [67, 23], does: sleeps, path: [], face: left, shy: 3, why: "full of something it found in the creek"}

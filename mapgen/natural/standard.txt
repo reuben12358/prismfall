@@ -2,7 +2,7 @@
 756 Kingsmead
 761 Spinefall Gorge
 773 The Vertebrae
-700 The Hart's Run
+700 The Hart's Run  open=36 the hill the hart's cut in is weeded, and the horses need the run
 681 Prism Falls
 720 The Thane's Sled-Road
 780 The Jawbone Ridge
@@ -43,3 +43,79 @@
 821 The Drownings
 840 The Blindwater
 852 The Throat
+160 Ebbmouth
+167 Ebbmouth - Mill Quay
+524 Gossamer Wood
+527 Lacecliff Walk
+528 Marram Down
+540 Thistledown Lea
+541 The Grey Saltings
+552 The Dyers' Ford
+560 Frostflat Causeway
+561 Gullcry Cliffs
+566 Spinners' Rise
+580 The Reedholms
+581 The Icefall Locks
+590 Brassfall
+592 The Icecutters' Haul
+593 The Arc-Lamp Mile
+594 Wallshadow Row
+595 Coppice Ride
+602 Candle Down
+603 The Highwold
+621 The Leach Canyons
+628 Sinkfield
+632 The Kneeling Stones
+633 The Gutterfall
+634 Wormwood Lea
+635 The Ironway Ore-Bridge
+648 The Weeping Fen
+658 Lantern Isle
+662 The Cinderglass Barrens
+663 The Petrified Ashwood
+668 Emberfall
+672 The Long Drop
+673 The Wyrmtongue
+680 The Rootdeep
+682 The Royal Chase
+692 The Tailings
+750 Verdigris
+120 Briarwick
+140 Saltmere
+146 Saltmere - Harbour & Breakwater
+147 Saltmere - Old Town
+180 Lumen City - The Concourse
+181 Lumen City - The Lowlight
+203 Duneholt - Sandgate
+204 Duneholt - Aquifer Quarter
+214 Duneholt - Sinkwells
+240 Cindervault - Forge Terraces
+249 Cindervault - Slag Ward
+280 Verdance - Market Terraces
+283 Verdance - Glasshouse Ward
+296 Verdance - Rootward
+300 Rimeholt - Thane's Harbour
+320 Skyreach - Mast Ward
+323 Skyreach - Lower Gantries
+360 Cragholm
+380 Gravenmoor
+420 Underveil - Lantern Tiers
+425 Underveil - Barons' Stair
+600 The Brass Dunes
+601 The Rib Road
+612 The Crownland Mainline
+613 Sunbleach Flats
+620 The Marrow Road
+690 Lanternroot
+732 The Tetherline
+742 Mirror Mere
+743 Antumbra Threshold
+753 Glassmere
+760 The Obsidian Barrows
+850 Mothwell
+880 The Pilgrim Pass
+892 Dominar's Toll
+893 The Coronation Road
+963 Crownhaven - Ruined Crown
+974 Ashen Atoll
+975 Starfall Observatory

@@ -1,0 +1,40 @@
+# Who lives on map 420.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SUNFLORA, at: [51, 25], does: stands, path: [], face: up, shy: 3, why: "turns to face the sun; it doesn't move, so neither has she"}
+- {who: SUNKERN, at: [49, 25], does: stands, path: [], face: up, shy: 3, why: "the same as its mother"}
+- {who: HOPPIP, at: [60, 3], does: flies, path: [[57, 14], [52, 26], [49, 38], [36, 48], [22, 62], [36, 48], [49, 38], [57, 14]], face: down, shy: 3, why: "down the crack with the draught, over everything, and back up it"}
+- {who: SKIPLOOM, at: [57, 12], does: flies, path: [[50, 30], [40, 44], [26, 60], [40, 44], [52, 24], [62, 2]], face: down, shy: 3, why: "the same draught, a bit behind"}
+- {who: PIDOVE, at: [38, 37], does: grazes, path: [], face: down, shy: 3, why: "came down after a crumb once and has never found the way up"}
+- {who: PIDOVE, at: [46, 36], does: grazes, path: [], face: down, shy: 3, why: "was hatched here and thinks the sky is a stripe"}
+- {who: LOTAD, at: [57, 14], does: swims, path: [[57, 10], [62, 9], [66, 9], [62, 9], [57, 10]], face: down, shy: 3, why: "keeps to the bright side of the cathedral"}
+- {who: HELIOPTILE, at: [50, 32], does: sleeps, path: [], face: down, shy: 3, why: "flat out on the warm stones with its frill open"}
+- {who: HELIOLISK, at: [48, 29], does: sleeps, path: [], face: down, shy: 3, why: "flat out next to it"}
+- {who: LILLIGANT, at: [46, 30], does: stands, path: [], face: up, shy: 3, why: "has the best bed of the lot and knows it"}
+- {who: COMBEE, at: [42, 42], does: flies, path: [[55, 32], [49, 23], [55, 32], [31, 41]], face: down, shy: 3, why: "every flower in the city in one round"}
+- {who: MINCCINO, at: [33, 45], does: stands, path: [], face: left, shy: 3, why: "sweeps the gardener's step; the dust shows, in the light"}
+- {who: LEAVANNY, at: [43, 50], does: stands, path: [], face: right, shy: 3, why: "takes in the washing for people who can't get down before the light goes"}
+- {who: ESPEON, at: [52, 39], does: sleeps, path: [], face: down, shy: 3, why: "the light's the only bit of the city it'll sit in"}
+- {who: UMBREON, at: [27, 30], does: stands, path: [], face: right, shy: 3, why: "the Octave singer's, keeping time with its rings"}
+- {who: MORELULL, at: [52, 53], does: grazes, path: [], face: down, shy: 3, why: "walks up and down the mushroom rows so whoever picks them can see"}
+- {who: SHIINOTIC, at: [55, 53], does: stands, path: [], face: down, shy: 3, why: "grows on the same wall it lights"}
+- {who: PARAS, at: [50, 54], does: stands, path: [], face: right, shy: 3, why: "counts as a mushroom if it keeps still, and that's the plan"}
+- {who: VOLBEAT, at: [65, 52], does: flies, path: [[68, 49], [70, 53], [66, 56]], face: down, shy: 3, why: "writing something in the dark over the crystals"}
+- {who: ILLUMISE, at: [69, 52], does: flies, path: [[65, 55], [64, 51], [68, 50]], face: down, shy: 3, why: "telling him what to write"}
+- {who: SABLEYE, at: [9, 18], does: stands, path: [], face: left, shy: 3, why: "has found a crystal and is deciding whether it's food"}
+- {who: LAMPENT, at: [33, 20], does: flies, path: [[33, 14], [30, 10], [22, 6], [30, 10]], face: down, shy: 3, why: "goes round the street lamps at closing time and gets blamed when one is out"}
+- {who: MUNCHLAX, at: [32, 18], does: stands, path: [], face: up, shy: 3, why: "waits by the noodle cart for the bottom of the pot"}
+- {who: CHANSEY, at: [17, 35], does: walks, path: [[25, 35], [29, 36], [33, 38], [39, 37]], face: down, shy: 3, why: "carries bandages from the Center to the market, all day"}
+- {who: PURRLOIN, at: [12, 46], does: sleeps, path: [], face: down, shy: 3, why: "on the smith's warm step"}
+- {who: PURRLOIN, at: [8, 46], does: sleeps, path: [], face: down, shy: 3, why: "has an opinion about the smith"}
+- {who: MASCHIFF, at: [77, 36], does: stands, path: [], face: left, shy: 3, why: "the watchman's, learning to look like that"}
+- {who: MACHOKE, at: [74, 40], does: walks, path: [[71, 42], [68, 41], [65, 42]], face: down, shy: 3, why: "brings the sandbags down from the wagon"}
+- {who: MACHOP, at: [72, 43], does: stands, path: [], face: up, shy: 3, why: "fills them"}
+- {who: SCRAGGY, at: [58, 43], does: stands, path: [], face: down, shy: 3, why: "has a place on the barricade and is not giving it up"}
+- {who: SCRAGGY, at: [64, 44], does: stands, path: [], face: down, shy: 3, why: "has the place next to it"}
+- {who: SCRAFTY, at: [57, 41], does: stands, path: [], face: right, shy: 3, why: "says when"}
+- {who: DUSKULL, at: [30, 60], does: flies, path: [[33, 56], [36, 53], [32, 58], [27, 64], [21, 67], [27, 64]], face: down, shy: 3, why: "goes with the lamps as far as the mouth, and comes back for the next"}
+- {who: CHINCHOU, at: [60, 65], does: swims, path: [[65, 64], [71, 65], [66, 66]], face: down, shy: 3, why: "a lamp that goes round the old towers"}
+- {who: CHINCHOU, at: [70, 63], does: swims, path: [[74, 62], [72, 66], [68, 64]], face: down, shy: 3, why: "another"}
+- {who: LANTURN, at: [82, 58], does: swims, path: [[80, 56], [79, 59], [82, 60]], face: down, shy: 3, why: "lives in what was somebody's top floor"}
+- {who: WIMPOD, at: [53, 61], does: bolts, path: [], face: down, shy: 3, why: "off the crane's rope and under the quay"}
+- {who: WIMPOD, at: [52, 61], does: bolts, path: [], face: down, shy: 3, why: "with the first"}
+- {who: POLIWRATH, at: [49, 65], does: stands, path: [], face: left, shy: 3, why: "holds the boat still; he's stronger than the bollard"}

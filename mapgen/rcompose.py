@@ -178,6 +178,7 @@ TILESETS = {
     # the first road (520): 56's sea and warm sand with a beck coming over the cliff into the cove (Claude 2026-12-28)
     64: ('PF Rejuv Cove', [('rejuvenation', 'Ocean'), ('rejuvenation', 'Waterfall'), ('rejuvenation', 'Sand shore'), ('rejuvenation', 'Sea(Grass)'),
                            ('rejuvenation', 'DirtDark'), ('rejuvenation', 'Dirt'), ('rejuvenation', 'Waterfall bottom')]),
+    65: ('PF Rejuv Port', [('rejuvenation', 'Ocean'), ('rejuvenation', 'Sea deep'), ('rejuvenation', 'Sand shore_2'), ('pf', 'Saltmere Cobbles'), ('pf', 'Saltmere Flags'), ('pf', 'Salt Lake'), ('pf', 'Gravel Spring')]),   # Saltmere: the city with the salt lake's water (Bryony)
     55: ('PF Rejuv City', [('rejuvenation', 'Ocean'), ('rejuvenation', 'Sea deep'), ('rejuvenation', 'Sand shore_2'),
                            ('pf', 'Saltmere Cobbles'), ('pf', 'Saltmere Flags'), ('rejuvenation', 'DirtDark'),
                            ('pf', 'Gravel Spring')]),

@@ -1,0 +1,25 @@
+# Who lives on map 581.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SPHEAL, at: [47, 77], does: walks, path: [[51, 76], [46, 75], [42, 77], [47, 78]], face: right, shy: 3, why: "the puck. It was its idea"}
+- {who: PLUSLE, at: [44, 76], does: walks, path: [[48, 76], [45, 78]], face: right, shy: 3, why: "centre forward"}
+- {who: MINUN, at: [50, 78], does: walks, path: [[46, 78], [49, 76]], face: left, shy: 3, why: "other side, and very annoyed about the last one"}
+- {who: EISCUE, at: [52, 76], does: stands, path: [], face: left, shy: 3, why: "in goal. Has let in one, with its face"}
+- {who: PACHIRISU, at: [45, 73], does: stands, path: [], face: down, shy: 3, why: "watching from the bank, with a nut for whoever wins"}
+- {who: CAMERUPT, at: [30, 60], does: stands, path: [], face: up, shy: 3, why: "hired by the keeper to thaw the gate; it's going well, and so is the ice it's standing on"}
+- {who: SLOWPOKE, at: [30, 46], does: stands, path: [], face: up, shy: 3, why: "has its tail down the hole. The people on the boat have had fish twice since November"}
+- {who: HERDIER, at: [30, 43], does: sleeps, path: [], face: left, shy: 3, why: "the boat's dog"}
+- {who: MUDSDALE, at: [35, 50], does: stands, path: [], face: down, shy: 3, why: "the tow-horse, with the rope off. Has walked this path both ways every day of its life and is standing on it now"}
+- {who: DEDENNE, at: [52, 45], does: sleeps, path: [], face: right, shy: 3, why: "got in under the fence, for the warm"}
+- {who: TOGEDEMARU, at: [56, 45], does: sleeps, path: [], face: left, shy: 3, why: "the same, and on its back"}
+- {who: YAMPER, at: [47, 45], does: grazes, path: [], face: right, shy: 3, why: "runs up and down beside the hum and is not tired"}
+- {who: TADBULB, at: [40, 45], does: swims, path: [[42, 44], [42, 45], [40, 44]], face: right, shy: 3, why: "in the ring, where the water has gone as warm as a bath"}
+- {who: AVALUGG, at: [30, 88], does: sleeps, path: [], face: down, shy: 3, why: "came down the flight in the autumn, lay down in the last lock for a minute, and is now what the lock is full of"}
+- {who: BERGMITE, at: [25, 91], does: grazes, path: [], face: right, shy: 3, why: "his"}
+- {who: BERGMITE, at: [31, 86], does: sleeps, path: [], face: left, shy: 3, why: "his, and asleep up against him"}
+- {who: KLINK, at: [34, 79], does: stands, path: [], face: down, shy: 3, why: "has been trying itself against the winding gear, and is only a tooth out"}
+- {who: BOUFFALANT, at: [17, 105], does: stands, path: [], face: left, shy: 3, why: "in front of the sledge, waiting for the load"}
+- {who: HARIYAMA, at: [25, 108], does: stands, path: [], face: left, shy: 3, why: "does the work of the crane when the crane is frozen, which is now"}
+- {who: DEWGONG, at: [38, 113], does: swims, path: [[38, 107], [40, 101], [37, 116]], face: up, shy: 3, why: "up to the foot of the fall and back; it would go further if there were any further"}
+- {who: SNOM, at: [62, 11], does: stands, path: [], face: right, shy: 3, why: "as near to the grass as it cares to go"}
+- {who: SKWOVET, at: [65, 12], does: stands, path: [], face: left, shy: 3, why: "as near to the snow as it cares to go; they have been looking at each other for some time"}
+- {who: SANDSHREW_1, at: [43, 10], does: walks, path: [[43, 14], [43, 6]], face: down, shy: 3, why: "runs, sits down, and slides"}
+- {who: WATTREL, at: [46, 34], does: flies, path: [[38, 40], [30, 52], [42, 60], [52, 40]], face: left, shy: 3, why: "rides the draught that comes down the gorge"}

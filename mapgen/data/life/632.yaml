@@ -1,0 +1,13 @@
+# Who lives on map 632.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CACTURNE, at: [34, 33], does: stands, path: [], face: right, shy: 3, why: "has been standing in line with the stones since morning, facing the way they face.  At dusk somebody will come close enough"}
+- {who: SILICOBRA, at: [33, 25], does: sleeps, path: [], face: down, shy: 3, why: "is coiled up in the only shade there is at noon"}
+- {who: ORICORIO, at: [38, 18], does: stands, path: [], face: left, shy: 3, why: "dances for the great stone"}
+- {who: ORICORIO, at: [38, 20], does: stands, path: [], face: left, shy: 3, why: "dances for the great stone, a beat behind the first"}
+- {who: TRAPINCH, at: [16, 19], does: stands, path: [], face: up, shy: 3, why: "has its pit where the wind drops what it cuts off the tenth one"}
+- {who: TRAPINCH, at: [24, 12], does: sleeps, path: [], face: down, shy: 3, why: "waits in its pit with its mouth open"}
+- {who: SANDSLASH, at: [23, 32], does: stands, path: [], face: right, shy: 3, why: "sharpens its claws on a pilgrim's back"}
+- {who: BALTOY, at: [20, 39], does: walks, path: [[26, 40], [33, 38], [26, 40]], face: down, shy: 3, why: "goes round the stones and spins once in front of every one"}
+- {who: MARACTUS, at: [19, 49], does: stands, path: [], face: left, shy: 3, why: "has come for the water, and shakes for it"}
+- {who: NUMEL, at: [59, 26], does: sleeps, path: [], face: down, shy: 3, why: "belongs to the caravan.  It was told to wait"}
+- {who: YAMASK, at: [70, 26], does: stands, path: [], face: left, shy: 3, why: "is on the other side of the barrier, looking through"}
+- {who: MANDIBUZZ, at: [30, 15], does: flies, path: [[44, 17], [50, 27], [32, 30], [14, 24]], face: down, shy: 3, why: "goes from head to head and never finds one that falls over"}

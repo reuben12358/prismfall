@@ -1,0 +1,22 @@
+# Who lives on map 167.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: WOOLOO, at: [5, 9], does: stands, path: [], face: right, shy: 3, why: "one of the shearers' two, waiting outside the hall to be told whether it has a vote"}
+- {who: WOOLOO, at: [6, 10], does: stands, path: [], face: right, shy: 3, why: "the other. It thinks they do"}
+- {who: RATICATE, at: [20, 15], does: stands, path: [], face: up, shy: 3, why: "no grain moves till the tolls drop, so it has all week"}
+- {who: RATTATA, at: [13, 14], does: stands, path: [], face: up, shy: 3, why: "hers, at the short end of the sacks"}
+- {who: RATTATA, at: [17, 14], does: stands, path: [], face: right, shy: 3, why: "hers, keeping a lookout and not very well"}
+- {who: GURDURR, at: [17, 19], does: stands, path: [], face: up, shy: 3, why: "on strike, in line with everybody else, with its girder on its shoulder"}
+- {who: TIMBURR, at: [18, 20], does: stands, path: [], face: up, shy: 3, why: "copying it"}
+- {who: MUDBRAY, at: [4, 16], does: stands, path: [], face: left, shy: 3, why: "in the shafts of the carter's cart. Nobody has told it"}
+- {who: HOUNDOUR, at: [13, 16], does: sleeps, path: [], face: left, shy: 3, why: "by the fire, since there is one"}
+- {who: TRUBBISH, at: [22, 12], does: stands, path: [], face: down, shy: 3, why: "behind the mill, where the sweepings go"}
+- {who: STUNFISK, at: [12, 23], does: sleeps, path: [], face: down, shy: 3, why: "perfectly happy. This is what it likes"}
+- {who: SHELLOS, at: [15, 24], does: grazes, path: [], face: right, shy: 3, why: "over the mud, looking for the sea it came in with"}
+- {who: TYMPOLE, at: [20, 25], does: swims, path: [[19, 25], [21, 24]], face: left, shy: 3, why: "in the last of the water, and it is the last of the water"}
+- {who: SWANNA, at: [34, 1], does: swims, path: [[36, 1], [36, 4], [31, 4], [31, 1]], face: right, shy: 3, why: "round the pond with three behind her"}
+- {who: DUCKLETT, at: [33, 1], does: swims, path: [[36, 1], [36, 4], [31, 4], [31, 1]], face: right, shy: 3, why: "the first of them"}
+- {who: DUCKLETT, at: [32, 1], does: swims, path: [[36, 1], [36, 4], [31, 4], [31, 1]], face: right, shy: 3, why: "the second"}
+- {who: DUCKLETT, at: [31, 2], does: swims, path: [[31, 1], [36, 1], [36, 4], [31, 4]], face: up, shy: 3, why: "the one that is always a bit behind"}
+- {who: CHEWTLE, at: [34, 13], does: swims, path: [[34, 15], [35, 14]], face: up, shy: 3, why: "under the dam, snapping at what comes over it"}
+- {who: WINGULL, at: [34, 11], does: flies, path: [[35, 16], [33, 24], [30, 17]], face: down, shy: 3, why: "down the race past the wheels and back up"}
+- {who: KRABBY, at: [37, 22], does: grazes, path: [], face: left, shy: 3, why: "after the crabber's customers"}
+- {who: LUVDISC, at: [35, 25], does: swims, path: [[35, 22], [35, 21]], face: up, shy: 3, why: "hanging about by the posts, like him"}

@@ -1,0 +1,35 @@
+# Who lives on map 540.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: HOUNDSTONE, at: [65, 53], does: sleeps, path: [], face: right, shy: 3, why: "lies on the last Thistledown's grave. It went over with him in the boat and it hasn't come back"}
+- {who: PONYTA, at: [35, 18], does: walks, path: [[43, 18], [45, 21], [45, 25], [43, 27], [35, 27], [33, 25], [33, 20]], face: right, shy: 3, why: "the drover's, running the ring they've worn"}
+- {who: PONYTA, at: [38, 18], does: walks, path: [[43, 18], [45, 21], [45, 25], [43, 27], [35, 27], [33, 25], [33, 20], [35, 18]], face: right, shy: 3, why: "half a length behind"}
+- {who: HOPPIP, at: [32, 33], does: flies, path: [[46, 31], [57, 29], [75, 31], [88, 28]], face: right, shy: 3, why: "goes over with the thistledown whenever the wind gets up"}
+- {who: HOPPIP, at: [36, 34], does: flies, path: [[50, 32], [60, 30], [78, 33], [90, 30]], face: right, shy: 3, why: "with it"}
+- {who: MURKROW, at: [59, 26], does: stands, path: [], face: right, shy: 3, why: "one of the crows that have the lawn now"}
+- {who: MURKROW, at: [57, 28], does: stands, path: [], face: up, shy: 3, why: "another, watching the windows"}
+- {who: HONCHKROW, at: [62, 14], does: stands, path: [], face: down, shy: 3, why: "the crows are his, and so he thinks is the house"}
+- {who: LITWICK, at: [64, 24], does: stands, path: [], face: down, shy: 3, why: "keeps the lamps lit up the drive. Nobody asked it to"}
+- {who: LITWICK, at: [68, 32], does: stands, path: [], face: down, shy: 3, why: "the bottom lamp"}
+- {who: COTTONEE, at: [80, 30], does: flies, path: [[86, 27], [92, 30], [84, 33]], face: left, shy: 3, why: "hard to tell from what it is sitting in"}
+- {who: SKIPLOOM, at: [104, 37], does: flies, path: [[114, 36], [126, 36], [112, 30], [97, 31]], face: right, shy: 3, why: "the same wind, the other end of the Lea"}
+- {who: MURKROW, at: [75, 29], does: stands, path: [], face: left, shy: 3, why: "the third crow, posted at the bend"}
+- {who: NACLI, at: [7, 28], does: stands, path: [], face: down, shy: 3, why: "came out with the other one and wishes it had not"}
+- {who: SPEAROW, at: [109, 40], does: grazes, path: [], face: left, shy: 3, why: "nor is this one"}
+- {who: PANCHAM, at: [113, 25], does: sleeps, path: [], face: left, shy: 3, why: "ate too much bamboo"}
+- {who: SENTRET, at: [48, 32], does: stands, path: [], face: right, shy: 3, why: "stands on its tail in the thistles to see who is coming"}
+- {who: SENTRET, at: [50, 31], does: stands, path: [], face: left, shy: 3, why: "looks the other way, so that between them they see everybody"}
+- {who: PONYTA, at: [38, 24], does: sleeps, path: [], face: left, shy: 3, why: "this spring's foal, lying in the middle of the ring while the big ones go round it"}
+- {who: FARFETCHD, at: [76, 47], does: stands, path: [], face: right, shy: 3, why: "has found the best leek on the bank and is guarding it from nobody"}
+- {who: DODUO, at: [109, 29], does: grazes, path: [], face: left, shy: 3, why: "picks over the pink clover, both heads disagreeing where"}
+- {who: DODUO, at: [112, 30], does: grazes, path: [], face: right, shy: 3, why: "its mate"}
+- {who: MUDBRAY, at: [89, 40], does: stands, path: [], face: left, shy: 3, why: "in front of the hay wagon since breakfast"}
+- {who: SKWOVET, at: [87, 43], does: bolts, path: [], face: left, shy: 3, why: "after the mowers' lunch"}
+- {who: BIBAREL, at: [101, 47], does: stands, path: [], face: left, shy: 3, why: "dammed the race with the old mill wheel in it"}
+- {who: BIDOOF, at: [97, 46], does: walks, path: [[99, 44], [99, 38]], face: up, shy: 3, why: "goes for another branch"}
+- {who: BIDOOF, at: [101, 45], does: stands, path: [], face: right, shy: 3, why: "has brought one"}
+- {who: DUCKLETT, at: [40, 53], does: swims, path: [[55, 50], [60, 58], [44, 58]], face: right, shy: 3, why: "first of a line of four"}
+- {who: DUCKLETT, at: [38, 53], does: swims, path: [[54, 50], [59, 58], [43, 58]], face: right, shy: 3, why: "second"}
+- {who: DUCKLETT, at: [36, 54], does: swims, path: [[52, 51], [58, 58], [42, 57]], face: right, shy: 3, why: "third"}
+- {who: SWANNA, at: [43, 52], does: swims, path: [[57, 49], [62, 59], [46, 58]], face: right, shy: 3, why: "their mother, in front"}
+- {who: PSYDUCK, at: [26, 48], does: stands, path: [], face: down, shy: 3, why: "sits by the fisherman and waits to be given one"}
+- {who: NACLI, at: [11, 28], does: stands, path: [], face: down, shy: 3, why: "came out of the mine to see the sun"}
+- {who: SPEAROW, at: [106, 39], does: stands, path: [], face: right, shy: 3, why: "not afraid of the shepherd"}

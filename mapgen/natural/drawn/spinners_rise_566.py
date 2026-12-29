@@ -1,178 +1,122 @@
-"""Spinners' Rise (566).  The idea: the drove road climbs out of the wood.  Four banks, and above each one there are fewer trees than below it, until at the top there is
-grass, stone, sky and the first snow.  Water comes down the same hill on the other side: a spring under the ridge, the fall at the sheep-wash, the mill brook past the cottages.
-0 the wood, 2 the cottages, 4 the sheep-wash, 6 the ridge with the Fleece Cross, 8 the fell, 9 the old hill fort."""
+"""Spinners' Rise (566), drawn by Aster.
+
+WHAT IT IS.  The drove road out of the wood, and it loses its sides as you climb.  At the bottom five hundred years of sheep have worn it into the chalk, and you walk in a white trench deeper
+than a house with the wood leaning over you.  Then it's a lane between two field walls.  Then it's a pale line in the grass, and then there's nothing either side of you but sky.
+THE BIG THING.  The hill: one long chalk down, with the road cut into its foot and its top falling away on both sides to the wood you came out of.  Every bank there are fewer trees than below
+it; by the cross there's one, and above that none.
+WHO LIVES HERE.  Whoever has wool.  The sheep have right of way and know it.  Drilbur dig the tailors' chalk.  Swablu nest where there's nothing to nest in.  Snom at the first snow, eating it.
+SMALL PLACES.  The road stone, that stands in the middle of the lane because the lane was always there.  The tailors' chalk pit.  The sheep-wash, and the mother outside it who can't find her lamb.
+The last tree.  The ring on the top, with an old Gogoat asleep in the middle of it who is the only one that remembers what it was for.
+3 the wood and the hamlet (the lane is cut down to 0 in it), 5 the wash, 7 the ridge and the cross, 10 the fell, 11 the ring."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
-COVER = '''
-22-119| 0 #*80
-0-21| 0 &*80
-22-34| 0 &*11 60 &*20
-// ----- the wood at the foot
-117-119| 37 .*7
-112-116| 35 .*12
-107-111| 30 .*15
-103-106| 24 .*18
-100-102| 22 .*10
-105-111| 14 .*13
-// ----- the cottages
-93-97| 18 .*15
-84-92| 16 .*48
-81-83| 44 .*20
-91-98| 42 .*14
-92-95| 56 .*13
-84-91| 64 .*11
-78-80| 44 .*20
-// over the field wall
-72-77| 44 .*18
-72-75| 33 .*11
-// ----- the sheep-wash
-61-69| 50 .*14
-47-60| 41 .*22
-46| 45 .*9
-56-59| 20 .*21
-50-54| 27 .*14
-61-65| 33 .*17
-58-62| 9 .*7
-61-65| 10 .*6
-// ----- the ridge
-24-33| 41 .*20
-27-33| 27 .*14
-34-43| 21 .*34
-34-41| 55 .*8
-33-42| 12 .*9
-44| 45 .*8
-26-29| 60 .*5
-// ----- the fell
-0-2| 41 .*7
-3-14| 27 .*23
-9-15| 44 .*16
-14-21| 36 .*24
-15-20| 58 .*15
-21-23| 62 .*6
-// ----- roads
-112-119| 39 ___
-109-112| 36 _*6
-106-109| 31 _*8
-104-106| 27 _*7
-87-105| 25 ___
-85-88| 27 _*14
-84-85| 38 ___
-86-88| 41 _*8
-87-89| 48 _*14
-88-90| 60 _*12
-74-75| 38 _*8
-74-76| 45 _*13
-70-76| 56 ___
-65-70| 56 ___
-62-65| 53 _*5
-59-62| 50 _*5
-47-60| 48 ___
-57-58| 20 _*29
-33-46| 47 ___
-28-34| 45 _*10
-27-30| 53 ____
-22-28| 55 ___
-18-21| 54 ____
-15-18| 50 _*6
-11-15| 47 ____
-5-11| 45 ___
-0-5| 43 ___
-37-38| 25 _*23
-17-18| 56 _*14
-// ----- water
-36-40| 13 %*4
-37-39| 12 %*6
-41-53| 13 ~~~
-54-55| 13 ~~~
-56-57| 12 ~*8
-58-63| 16 ~~~~
-64-69| 15 ~~~~
-70-75| 14 ~~~~
-76-81| 13 ~~~~
-82-87| 11 ~~~~
-88-92| 9 ~~~~
-93-99| 7 ~~~~
-100-119| 5 ~~~~
-// ----- long grass
-106-110| 15 "*8
-81-83| 46 "*11
-62-64| 35 "*11
-48-52| 54 "*6
-34-36| 28 "*11
-39-41| 34 "*9
-35-38| 56 "*5
-15-19| 40 "*7
-11-14| 52 "*6
-9-12| 27 .
-// ----- hedges, beds, heather
-94-95| 20 hhhh
-90-91| 30 ffff
-92| 30 hhhh
-84| 58 hhh
-92| 62 ff
-92| 70 fff
-91| 66 hh
-66| 60 hh
-67| 60 ff
-95| 60 hh
-74| 34 hh
-45| 50 .
-40| 22 ff
-42| 24 hhhh
-31| 30 z
-29| 33 z
-31| 36 z
-29| 39 z
-25| 48 z
-26| 43 z
-32| 59 z
-19| 62 z
-6| 48 z
-10| 55 z
-20| 47 .
-51| 43 ff
-49| 43 ff
-68| 51 hh
-61| 11 v
-65| 12 v
-86| 15 v
-90| 16 v
-40| 19 v
-// trees by hand, fewer on every bank
-113| 45 T
-109| 27 T
-95| 29 T
-90| 19 T
-63| 62 T
-48| 61 T
-42| 38 T
-28| 29 P
-40| 59 P
-19| 59 P
-5| 50 P
-20| 38 P
-'''
-KEY = dict(T='tr_oak2', P='x_pine_snow', f=[4939, 4941], z=['nt_azalea0', 'nt_azalea1', 'nt_azalea2'], v='nt_reed1')
-h = Sketch(80, 120, 53, EARTH, "0-119| 0", COVER, KEY, wood=['tr_oak2'], wood2={'&': ['x_tree_snow', 'x_pine_snow', 'x_tree_snow']}, roads=[('auto', 'DirtDark', 'rejuvenation')], steps='red', pond=('auto', 'Still water', 'rejuvenation'))
-def scarp(top, n, *runs):
-    for i in range(n): h.level(top - i, *[(max(0, a - i), min(79, b + i), y + i) for a, b, y in runs])
-scarp(2, 2, (0, 9, 106), (10, 19, 102), (20, 34, 98), (35, 46, 101), (47, 58, 104), (59, 68, 108), (69, 79, 112))
-scarp(4, 2, (0, 9, 73), (10, 22, 70), (23, 34, 67), (35, 48, 66), (49, 64, 70), (65, 72, 73), (73, 79, 76))
-scarp(6, 2, (0, 9, 57), (10, 19, 54), (20, 26, 49), (27, 41, 46), (42, 54, 44), (55, 62, 46), (63, 71, 50), (72, 79, 54))
-scarp(8, 2, (0, 11, 30), (12, 24, 27), (25, 38, 24), (39, 61, 22), (62, 70, 25), (71, 79, 29))
-h.level(9, (0, 14, 12), (15, 22, 8), (61, 79, 12), (55, 60, 8)); h.level(10, (0, 9, 6), (66, 79, 7)); h.raise_(9, h.box(29, 3, 41, 12))
-h.settle()
-h.flight(25, 98, 3, 2, 'red'); h.flight(56, 70, 3, 2, 'red'); h.flight(47, 44, 3, 2, 'red'); h.flight(55, 22, 3, 2, 'red'); h.flight(34, 12, 3, 1, 'red')
+d = Canvas(80, 120, '#'); R = lambda *p: d.area('.', *p)
+# ---- the lane, down in the chalk
+R((36, 121), (36, 114), (38, 111), (38, 108), (43, 104), (47, 101), (47, 96), (41, 95), (37, 94), (37, 90), (44, 90), (50, 94), (53, 98), (53, 104), (50, 107), (45, 109), (44, 113), (45, 117), (45, 121))
+R((50, 109), (54, 109), (56, 113), (54, 117), (50, 117))
+# ---- the hamlet, and the pit west of it
+R((36, 82), (45, 81), (64, 81), (66, 84), (76, 83), (78, 89), (75, 95), (66, 97), (59, 95), (55, 91), (50, 92), (45, 90), (36, 91))
+R((12, 86), (20, 83), (30, 84), (37, 85), (37, 91), (30, 93), (27, 97), (19, 97), (13, 94)); d.area(':', (14, 88), (18, 87), (29, 87), (30, 90), (27, 92), (26, 95), (19, 96), (15, 93), on='.')
+# ---- behind the wall
+R((35, 72), (64, 72), (64, 80), (44, 80), (44, 76), (35, 76))
+# ---- the wash and its fields
+R((11, 55), (24, 55), (30, 51), (40, 48), (52, 48), (60, 51), (65, 56), (66, 64), (63, 71), (44, 72), (37, 70), (30, 66), (22, 67), (16, 64), (11, 63))
+# ---- the ridge
+R((13, 48), (13, 41), (16, 34), (20, 30), (24, 28), (31, 27), (43, 25), (60, 24), (69, 27), (70, 33), (67, 41), (63, 47), (50, 47), (40, 47), (33, 49), (27, 50), (23, 53), (13, 53))
+# ---- the fell
+R((26, -1), (58, -1), (58, 8), (64, 12), (73, 15), (73, 22), (62, 23), (44, 23), (34, 23), (28, 21), (25, 16))
+# ---- the spring, the wash, and where it goes
+d.run('~', 4, (18, 44), (18, 56)); d.area('~', (15, 43), (17, 41), (21, 42), (22, 45), (20, 48), (16, 48)); d.area('~', (15, 55), (20, 55), (20, 61), (16, 61), (15, 60)); d.run('~', 3, (17.5, 60), (17, 65), (13, 69), (6, 71), (-3, 72))
+# ---- the road
+d.run('_', 3, (40.5, 121), (40.5, 108), (43, 106), (48, 103), (49.5, 100), (49.5, 97), (46, 94), (40.5, 92), (40.5, 90), (39.5, 87), (39.5, 84), off='~'); d.area('_', (38, 118), (38, 114), (40, 112), (42, 112), (43, 114), (43, 118))
+d.run('_', 2, (40, 88), (47, 89), (53, 89), (60, 90), (71, 91.5), off='~'); d.run('_', 2, (39, 89), (34, 87.5), (32, 85), (25, 85), off='~:')
+d.run('_', 3, (39.5, 75), (46, 76), (56, 76), (59.5, 74), (59.5, 69), (57, 65), (52, 61), (48, 56), (45.5, 52), (45.5, 44), (48, 39), (51, 35), (54, 30), (57, 26), (58.5, 24), (58.5, 19), (56, 15), (51, 10), (47, 6), (44.5, 2), (44.5, -3), off='~')
+d.run('_', 2, (47, 57), (38, 58), (30, 57), (21, 58), off='~')
+d.run('_', 2, (48, 35), (41, 36.5), (33, 37), (27, 39), (23, 43), off='~')                                          # the flocks' own way from the cross to the water
+# ---- how high.  Letters past 9: a is ten, b the ring
+hi = Canvas(80, 120, '3'); V = lambda n, *p: hi.area(n, *p)
+V('2', (33, 121), (33, 112), (35, 108), (35, 105), (41, 102), (44, 100), (45, 97), (41, 95), (37, 94), (37, 92), (43, 92), (49, 94), (53, 97), (54, 101), (55, 104), (52, 108), (47, 111), (48, 116), (49, 121))
+V('1', (34.5, 121), (34.5, 113), (37, 109), (37, 106), (42, 104), (46, 101), (53, 101), (53, 104), (50, 107), (45, 109), (45, 110), (46, 113), (47, 117), (47, 121))
+V('0', (36, 121), (36, 114), (38, 111), (38, 110), (43, 110), (44, 113), (45, 117), (45, 121))
+V('2', (14, 88), (18, 87), (29, 87), (30, 90), (27, 92), (26, 95), (19, 96), (15, 93))
+V('4', (-2, 93), (6, 92), (11, 90), (13, 85), (20, 82), (28, 82), (33, 84), (35, 84), (35, 74), (41, 73), (63, 73), (64, 76), (64, 83), (70, 82), (82, 85), (82, -2), (-2, -2))
+V('5', (-2, 87), (5, 87), (10, 85), (12, 82), (20, 80), (28, 79), (33, 81), (34, 81), (34, 73), (41, 72), (63, 72), (65, 74), (67, 78), (72, 79), (82, 79), (82, -2), (-2, -2))
+V('6', (-2, 68), (8, 68), (11, 64), (12, 55), (24, 55), (28, 52), (36, 50), (41, 48), (50, 48), (56, 50), (62, 51), (67, 48), (71, 42), (74, 35), (78, 29), (82, 26), (82, 18), (77, 14), (71, 11), (66, 8), (66, -2), (16, -2), (15, 12), (14, 24), (11, 33), (9, 41), (4, 46), (-2, 49))
+V('7', (-2, 66), (7, 66), (10, 63), (11, 54), (23, 54), (28, 50), (34, 49), (41, 47), (50, 47), (55, 48), (61, 48), (65, 46), (69, 40), (72, 33), (75, 28), (78, 24), (78, 17), (75, 13), (69, 11), (64, 8), (64, -2), (18, -2), (17, 12), (16, 25), (13, 34), (11, 43), (6, 48), (-2, 51))
+V('8', (22, -2), (21, 10), (20, 20), (24, 26), (34, 27), (42, 25), (50, 24), (63, 24), (70, 26), (74, 24), (76, 18), (73, 14), (67, 11), (62, 8), (62, -2)); V('9', (24, -2), (23, 10), (23, 19), (27, 24), (35, 25), (43, 23), (62, 23), (70, 24.5), (74, 22), (74, 16), (71, 13), (66, 12), (60, 8), (60, -2))
+V('a', (26, -2), (25, 10), (25, 18), (29, 22), (36, 23), (44, 22), (62, 22), (69, 23), (72, 21.5), (72, 16), (64, 13), (58, 8), (58, -2))
+V('b', (30, 1), (38, 1), (43, 4), (44, 8), (42, 12), (36, 14), (30, 13), (27, 10), (27, 5)); V('a', (31, 3), (37, 3), (41, 5), (41, 9), (38, 11.5), (32, 11.5), (30, 9), (30, 5)); V('a', (34, 10), (37, 10), (37, 15), (34, 15))
+# ---- what grows on it: green at the foot, bleached by the wind further up, and at the top with the frost on it
+G = lambda k, *p: d.area(k, *p, on='.')
+G('"', (55, 90), (60, 92), (59, 95), (55, 92)); G('"', (64, 94), (70, 93), (76, 88), (78, 90), (74, 95), (66, 97)); G('"', (29, 88), (37, 86), (37, 88), (31, 89)); G('"', (28, 92), (36, 90), (30, 93), (27, 97)); G('"', (49, 81), (56, 81), (53, 83), (48, 84))
+G('"', (35, 72), (41, 73), (39, 75), (35, 76)); G('"', (47, 77), (54, 78), (53, 80), (44, 80), (44, 78)); G('"', (61, 73), (64, 73), (64, 80), (60, 80), (62, 77))
+G('"', (44, 66), (49, 67), (54, 70), (54, 72), (38, 72), (36, 69)); G('"', (22, 63), (27, 64), (32, 67), (28, 69), (22, 67)); G('m', (24, 61), (43, 60), (48, 65), (38, 69), (32, 67), (27, 64)); G('l', (54, 49), (60, 51), (66, 57), (66, 64), (62, 63), (60, 59), (55, 56)); G('l', (24, 55), (30, 51), (40, 49), (42, 49), (41, 54), (32, 55), (25, 56))
+G('t', (24, 29), (34, 26), (42, 26), (40, 29), (37, 33), (29, 35), (24, 37), (19, 38), (20, 34)); G('t', (28, 41), (34, 39), (40, 40), (43, 45), (36, 48), (28, 49), (25, 46)); G('t', (58, 29), (64, 26), (69, 28), (69, 34), (66, 41), (62, 46), (54, 46), (58, 40), (62, 35)); G('g', (13, 46), (14, 36), (17, 34), (17, 38), (15, 42)); G('g', (47, 44), (53, 42), (55, 45), (50, 47)); G('g', (45, 25), (54, 24), (51, 27), (46, 28))
+G('t', (50, 17), (53, 17), (56, 20), (55, 22), (42, 22), (45, 19)); G('f', (61, 14), (66, 14), (72, 17), (68, 19), (61, 19)); G('f', (26, 14), (32, 15), (43, 19), (43, 22), (32, 22), (26, 18)); G('f', (52, -1), (57, -1), (57, 8), (61, 13), (56, 11), (52, 5)); G('f', (31, 3), (38, 3), (41, 5), (37, 6), (32, 8), (30, 8))
+# ---- the dew pond, that the shepherds dug because chalk won't hold water, frozen over
+d.area('=', (45, 12), (48, 12), (50, 14), (50, 16), (48, 18), (45, 18), (43, 16), (43, 14), on='.t')
+G('m', (42, 28), (49, 28), (52, 31), (49, 34), (44, 35), (41, 32))
+COVER = d.text()
+KEY = dict(m=['gr_worn00', 'gr_worn01', 'gr_worn10', 'gr_worn11'], l='tg_lime', t='tg_straw', g='tg_gold', f='tg_ash')
+h = Sketch(80, 120, 53, rock('chalk'), "0-119| 3", COVER, KEY, wood=['tr_oak2'], roads=[('auto', 'Dirt', 'rejuvenation'), ('patch', 'wf_s')], steps='chalk')
+h.ht = np.vectorize(lambda c: int(c, 16))(hi.g); h.settle(); h.ridges = True
+h.flight(39, 109, 3, 1, 'chalk'); h.flight(48, 100, 3, 1, 'chalk'); h.flight(39, 91, 3, 1, 'chalk'); h.flight(24, 86, 2, 1, 'chalk'); h.flight(58, 71, 3, 2, 'chalk'); h.flight(44, 46, 3, 2, 'chalk'); h.flight(57, 21, 3, 3, 'chalk')
+for y, x0, x1 in ((79, 67, 80), (80, 67, 80), (81, 72, 80), (82, 72, 80), (83, 72, 80), (80, 14, 34), (81, 14, 34), (82, 14, 34), (83, 14, 34), (48, 56, 66), (49, 56, 66), (50, 56, 66)): h.noplant[y, x0:x1] = True      # nothing planted right under these banks: you should see them
 h.keep(566, (35, 76, 43, 83), (44, 80, 63, 80))
-def wall(x0, x1, y, gaps=()):
-    for x in range(x0, x1 + 1):
-        if x not in gaps: h.tile('nr_wall_w' if x == x0 or x - 1 in gaps else 'nr_wall_e' if x == x1 or x + 1 in gaps else 'nr_wall_m', (x, y))
-wall(22, 43, 55, (33, 34)); wall(22, 40, 60, (35, 36))
-for x in range(16, 20): h.tile('pf_stepstone%d' % (x % 2), (x, 58)); h.tile('pf_stepstone%d' % ((x + 1) % 2), (x, 59))
-h.house('turn_cot', 71, 90); h.house('cu_flat', 60, 87); h.house('new_flat', 51, 86)
-h.rail(43, 91, 54, 97, gaps=((48, 91), (49, 91)))
-for n, x, y in (('pf_fleececross', 48, 29), ('pf_shrine', 52, 28), ('hb_rugline', 44, 25), ('hb_rugline2', 50, 24), ('pf_stall2', 42, 29), ('pf_hayrick', 29, 51), ('pf_hayrick', 37, 51), ('pf_hayrick', 44, 93), ('pf_wagon', 50, 93), ('hb_barrel2', 55, 85), ('pf_well', 65, 84), ('pf_signpost', 42, 111), ('pf_roadstone', 42, 115),
-                ('nr_col', 31, 4), ('nr_col', 34, 3), ('nr_col', 38, 3), ('nr_col', 40, 7), ('nr_col', 31, 8), ('nr_col', 39, 10), ('nr_colfall', 31, 11), ('x_boulder_grey', 58, 12), ('x_boulder_grey', 41, 27), ('x_boulder_grey', 26, 35), ('x_boulder_grey', 59, 36), ('x_boulder_grey', 45, 48), ('x_boulder_grey', 24, 34), ('nt_log', 33, 107), ('nt_stump_big', 20, 90),
-                ('pf_logbench', 52, 32), ('sh_crates', 58, 91), ('x_boulder_grey', 66, 21), ('x_boulder_grey', 47, 19)): h.put(n, x, y)
+# ---- the lane's own walls, from the bank's edge to the next bank, with a gate each side.  Corner to corner, as I read it off the picture
+WALLS = [((56, 70), (56, 69), (54, 69), (54, 67), (52, 67), (52, 65), (50, 65), (50, 63), (48, 63), (48, 61), (46, 61), (46, 60)), ((40, 55), (43, 55), (43, 49)),
+         ((62, 70), (62, 64), (60, 64), (60, 62), (58, 62), (58, 60), (55, 60)), ((53, 56), (53, 54), (51, 54), (51, 49)), ((21, 61), (24, 61)), ((21, 55), (27, 55))]
+for w in WALLS:
+    for (x0, y0), (x1, y1) in zip(w, w[1:]):
+        if y0 == y1:
+            for x in range(min(x0, x1), max(x0, x1) + 1): h.tile('nr_wall_w' if x == min(x0, x1) else 'nr_wall_e' if x == max(x0, x1) else 'nr_wall_m', (x, y0))
+        else:
+            for y in range(min(y0, y1), max(y0, y1) + 1):
+                if not any(b == (x0, y) for b in w[1:-1]): h.tile('nr_wall_v', (x0, y))
+# ---- the hamlet
+h.house('turn_cot', 71, 90); h.house('turn_flat', 58, 88); h.house('gl_flat1', 50, 87)
+for x in range(15, 20): h.tile('pf_stepstone%d' % (x % 2), (x, 59))
+# ---- the lane: the stone it goes round, the last of the wood's silk over it
+for n, x, y in (('pf_roadstone', 40, 115), ('pf_signpost', 42, 111), ('pf_p_web', 34, 116), ('pf_p_web1', 46, 114), ('gw_cocoons', 47, 116), ('ak_fern', 36, 116), ('ck_boulder', 50, 103), ('nt_log', 47, 107),
+# ---- the tailors' chalk pit
+                ('ck_rock_big', 15, 88), ('ck_boulder', 19, 87), ('ck_boulder', 27, 88), ('ck_boulder', 18, 93), ('ck_boulder', 12, 91), ('cv_cart_salt', 22, 88), ('cv_cart', 21, 91), ('cv_tools', 18, 90), ('hb_boxes2', 28, 82), ('wr_supply', 34, 84), ('hb_keg', 27, 83),
+# ---- the hamlet: a well, a fold, a row of beans, what's been spun hanging out to dry
+                ('pf_well', 64, 87), ('fw_wood', 54, 88), ('hb_barrel2', 62, 87), ('hb_rugline', 53, 82), ('hb_washline', 64, 83), ('nt_shrub1', 67, 89), ('nt_shrub1', 75, 89), ('pf_logbench', 67, 91), ('hb_barrel2', 47, 85), ('pf_p_loom', 61, 85), ('fw_rack', 46, 86) if 0 else ('hb_keg', 53, 88),
+# ---- the wash
+                ('fw_brazier', 27, 59) if 0 else ('hb_rugline2', 28, 53), ('hb_rugline', 32, 53), ('pf_hayrick', 34, 61), ('pf_hayrick', 38, 62), ('pf_hayrick', 41, 64), ('pf_wagon', 36, 65), ('hb_barrel2', 22, 55), ('x_boulder_grey', 21, 53), ('ck_boulder', 11, 61),
+# ---- the fair ground and the cross
+                ('pf_fleececross', 50, 32), ('hb_dyeline', 44, 28), ('pf_logbench', 47, 30), ('pf_stonebench', 63, 38), ('ck_boulder', 34, 27), ('ck_boulder', 60, 27), ('ck_boulder', 52, 50), ('ck_boulder', 25, 28),
+# ---- the fell: the spinner's hut on wheels, stones, and nothing else
+                ('wr_supply', 55, 10), ('hb_rugline', 57, 11) if 0 else ('fw_wood', 57, 11), ('sh_campfire', 53, 14) if 0 else ('wr_firering', 57, 13), ('fw_stone', 34, 13), ('fw_stone', 37, 13), ('fw_stone', 32, 4), ('fw_stone', 39, 4), ('fw_stone', 30, 8), ('ck_boulder', 69, 17), ('ck_boulder', 27, 20)): h.put(n, x, y)
+# ---- the trees that stand on their own, fewer every bank, and then the last one
+for n, x, y in (('tr_oak2', 76, 91), ('tr_oak2', 61, 77), ('tr_oak', 36, 73), ('tr_oak2', 24, 62), ('tr_oak2', 26, 64), ('tr_oak2', 63, 57), ('tr_oak2', 61, 59), ('tr_oak2', 58, 50), ('tr_oak2', 68, 79), ('tr_oak2', 75, 80), ('tr_oak2', 78, 80), ('tr_oak2', 16, 81), ('tr_oak2', 23, 80), ('nt_olive', 30, 80), ('nt_olive', 12, 55), ('nt_olive', 45, 70), ('nt_olive', 28, 49), ('nt_olive', 13, 41), ('nt_olive', 66, 40), ('x_tree_dry', 57, 35)): h.tree(n, x, y)
+h.rail(55, 91, 63, 94, gaps=((59, 91), (60, 91)), sides='nwe')
+for t, *at in ((4939, (62, 94), (66, 93), (67, 93)), (4941, (69, 92), (73, 92), (74, 92)), (4940, (57, 90), (56, 90)), ('nt_fern0', (38, 113), (43, 110), (47, 104), (51, 101), (46, 97), (50, 95)), ('fw_drift1', (26, 0), (26, 1), (27, 0), (26, 3), (42, 0), (41, 1), (51, 1), (57, 6), (56, 9), (40, 9), (39, 10), (62, 20), (66, 21), (28, 20)), ('fw_drift0', (28, 1), (42, 2), (50, 0), (65, 21), (38, 10)), ('fw_drift2', (27, 5), (52, 3), (57, 8), (62, 21)),
+          ('wr_frost0', (31, 17), (35, 18), (45, 8), (53, 6), (62, 16), (52, 19)), ('wr_frost1', (29, 17), (40, 17), (54, 7), (66, 18), (46, 9)), ('wr_frost2', (41, 5), (36, 16), (64, 15), (55, 6)), ('fw_gust0', (60, 16), (47, 21), (66, 30)), ('fw_gust1', (68, 20), (52, 4), (31, 35)), ('fw_gust2', (39, 16), (63, 33), (28, 43))): h.tile(t, *at)
+# ---- who lives here
+for who, x, y, does, path, face, why in (
+    ('WOOLOO', 40, 107, 'walks', ((40, 113),), 'down', 'coming down to be sold; the front one'), ('WOOLOO', 41, 106, 'walks', ((41, 113),), 'down', 'the one that follows the front one'), ('WOOLOO', 44, 105, 'walks', ((41, 107), (41, 111)), 'down', 'the one that stops to eat'), ('HERDIER', 47, 104, 'walks', ((43, 106), (40, 108), (40, 112)), 'left', 'sees that they get there'),
+    ('SKIDDO', 51, 112, 'stands', (), 'left', "looks down at you from the top of the bank, the way the boy's does"), ('SKIDDO', 52, 114, 'grazes', (), 'left', "doesn't look"),
+    ('SPINARAK', 37, 118, 'stands', (), 'right', 'the last web in the wood is hers'),
+    ('DRILBUR', 17, 92, 'stands', (), 'up', "digs the tailors' chalk, and keeps the flints"), ('DRILBUR', 25, 92, 'sleeps', (), 'left', "has dug enough of it"),
+    ('LILLIPUP', 72, 91, 'sleeps', (), 'left', 'is in charge'),
+    ('MAREEP', 57, 93, 'grazes', (), 'left', 'waiting for the shears'), ('MAREEP', 61, 93, 'stands', (), 'down', "has worked out what the shears are"),
+    ('DUBWOOL', 21, 59, 'stands', (), 'left', "can hear her lamb and can't see it. It's behind the fall"), ('WOOLOO', 24, 57, 'stands', (), 'left', 'next to be washed'), ('WOOLOO', 26, 58, 'stands', (), 'left', 'next but one'),
+    ('TAUROS', 58, 54, 'grazes', (), 'left', "has a field to himself, and there's a reason"),
+    ('WOOLOO', 48, 34, 'sleeps', (), 'right', 'everybody stops at the cross'), ('NOCTOWL', 57, 37, 'sleeps', (), 'down', 'there is only one tree up here, and this is whose it is'),
+    ('SWABLU', 45, 30, 'stands', (), 'down', "nests in anything soft, and somebody's hung it out for her"), ('ALTARIA', 65, 44, 'flies', ((69, 34), (76, 24), (68, 13), (62, 4)), 'up', 'rides the wind up the edge of the hill'),
+    ('FLAAFFY', 53, 11, 'stands', (), 'right', "keeps the spinner's hands warm"), ('GOGOAT', 34, 7, 'sleeps', (), 'down', 'the only one left who remembers what the ring was for'),
+    ('DEERLING', 28, 37, 'bolts', (), 'right', 'comes out of the trees for the long grass, and is gone if you so much as look'), ('DEERLING', 26, 38, 'bolts', (), 'right', 'goes when the other one goes'),
+    ('SWABLU', 66, 43, 'flies', ((70, 34), (76, 26), (68, 15), (62, 6)), 'up', 'learning the wind, one wingbeat behind its mother'), ('SWABLU', 64, 45, 'flies', ((69, 36), (75, 28), (67, 16), (61, 7)), 'up', 'learning it, two wingbeats behind'),
+    ('WOOLOO', 32, 64, 'sleeps', (), 'right', 'asleep in the cut hay, which was the plan all along'), ('WOOLOO', 40, 61, 'grazes', (), 'left', 'eats the stubble round the ricks'), ('WOOLOO', 43, 65, 'grazes', (), 'right', 'would sooner have the rick'),
+    ('SWINUB', 44, 19, 'grazes', (), 'up', 'smells something under the ice'), ('SWINUB', 46, 20, 'stands', (), 'up', 'smells it too'),
+    ('SNOM', 49, 3, 'stands', (), 'left', 'eating the first snow'), ('SNOM', 47, 1, 'sleeps', (), 'right', 'has eaten the first snow')): h.life(who, x, y, does, path, face, why)
+# ---- the woods either side: dark at the foot, paler where it's high, frost on the ones furthest north
+leaf = Canvas(80, 120, '#')
+leaf.area('m', (-2, 26), (30, 22), (82, 16), (82, 50), (66, 52), (60, 46), (20, 50), (-2, 56)); leaf.area('n', (-2, 10), (24, 8), (24, 24), (12, 32), (-2, 34)); leaf.area('n', (62, 6), (82, 8), (82, 26), (76, 22), (66, 13)); leaf.area('s', (-2, -2), (26, -2), (24, 12), (12, 18), (-2, 20)); leaf.area('s', (60, -2), (82, -2), (82, 14), (74, 12), (62, 8))
+SORTS = {'#': ['tr_oak2'] * 5, 'm': ['tr_oak2', 'tr_oak2', 'tr_oak', 'tr_oak2', 'nt_olive'], 'n': ['tr_oak2', 'x_tree_snow', 'tr_oak2', 'nt_pine_a', 'x_tree_snow'], 's': ['x_tree_snow', 'x_pine_snow', 'x_tree_snow', 'x_tree_snow', 'x_pine_snow']}
+h.deepwood(*h.woods); h.woods = None
+for i, t in enumerate(h.items):
+    if t[1] in h.lattice: k = SORTS[leaf.g[min(max(t[5] + 1, 0), 119), min(max(t[4] + 1, 0), 79)]]; h.items[i] = (*t[:3], k[(t[4] // 3 * 2 + t[5] // 2) % 5], *t[4:])
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

@@ -1,0 +1,33 @@
+# Who lives on map 613.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: AIPOM, at: [12, 19], does: walks, path: [[9, 19]], face: down, shy: 3, why: "pegs out from this end"}
+- {who: AIPOM, at: [14, 19], does: walks, path: [[17, 19]], face: right, shy: 3, why: "pegs out from that end.  They race"}
+- {who: KANGASKHAN, at: [21, 28], does: walks, path: [[21, 30], [28, 30]], face: left, shy: 3, why: "carries the wet ones, two at a time, one in each hand and one in the pocket"}
+- {who: CASTFORM, at: [27, 20], does: flies, path: [[30, 20], [30, 24], [24, 24]], face: down, shy: 3, why: "kept for the weather.  It hasn't changed in nine years and neither has the weather"}
+- {who: MINCCINO, at: [21, 43], does: walks, path: [[31, 43]], face: right, shy: 3, why: "sweeps the dust off the top edge"}
+- {who: MINCCINO, at: [32, 47], does: walks, path: [[22, 47]], face: left, shy: 3, why: "and off the bottom one"}
+- {who: CINCCINO, at: [34, 43], does: stands, path: [], face: left, shy: 3, why: "finds the bits they missed"}
+- {who: ZANGOOSE, at: [69, 25], does: sleeps, path: [], face: left, shy: 3, why: "back to back with a Seviper.  There is one shadow, and nobody fights in it"}
+- {who: SEVIPER, at: [71, 25], does: sleeps, path: [], face: right, shy: 3, why: "back to back with a Zangoose.  It starts again the minute the sun goes down"}
+- {who: GUMSHOOS, at: [74, 28], does: stands, path: [], face: up, shy: 3, why: "moves over a yard every quarter of an hour, with the shade, and has got it exactly"}
+- {who: SANDSLASH, at: [67, 28], does: sleeps, path: [], face: down, shy: 3, why: "curled up against the rock, where it's been cool the longest"}
+- {who: SKITTY, at: [73, 23], does: sleeps, path: [], face: down, shy: 3, why: "somebody's.  It came for the linen and stayed for the dark"}
+- {who: MARACTUS, at: [86, 53], does: stands, path: [], face: up, shy: 3, why: "dances at noon, for rain"}
+- {who: MARACTUS, at: [90, 51], does: stands, path: [], face: left, shy: 3, why: "dances back"}
+- {who: MASQUERAIN, at: [82, 48], does: flies, path: [[85, 47], [84, 50], [81, 51]], face: down, shy: 3, why: "keeps low over the water.  It can see it all day"}
+- {who: MASQUERAIN, at: [85, 49], does: flies, path: [[82, 50], [81, 48], [84, 47]], face: left, shy: 3, why: "sees it as well"}
+- {who: PHANTUMP, at: [97, 52], does: grazes, path: [], face: down, shy: 3, why: "lives in the dead tree, and has got hold of a pillowcase"}
+- {who: PHANTUMP, at: [100, 57], does: grazes, path: [], face: left, shy: 3, why: "wants a pillowcase"}
+- {who: LEAVANNY, at: [90, 37], does: stands, path: [], face: right, shy: 3, why: "folds.  Won't let anybody help"}
+- {who: SOLROCK, at: [50, 24], does: flies, path: [[55, 20], [61, 21], [60, 26], [54, 27]], face: right, shy: 3, why: "goes round the top of the rock, and never on the side the shadow is"}
+- {who: LARVESTA, at: [48, 35], does: sleeps, path: [], face: down, shy: 3, why: "sleeps by the beacon, because it was told that somebody would come for it here"}
+- {who: SWABLU, at: [85, 23], does: flies, path: [[86, 23]], face: down, shy: 3, why: "sits on the line with the washing.  Taken in twice this week and folded once"}
+- {who: SWABLU, at: [88, 23], does: flies, path: [[89, 23]], face: left, shy: 3, why: "the same"}
+- {who: SWABLU, at: [92, 31], does: flies, path: [[93, 31]], face: down, shy: 3, why: "the one that was folded"}
+- {who: MIMIKYU, at: [89, 30], does: stands, path: [], face: up, shy: 3, why: "trying on something longer"}
+- {who: PURUGLY, at: [96, 37], does: sleeps, path: [], face: left, shy: 3, why: "clean linen, just folded, still warm.  Where else"}
+- {who: COTTONEE, at: [96, 26], does: stands, path: [], face: left, shy: 3, why: "came in on a wind, and thinks the sheets might be family"}
+- {who: COTTONEE, at: [98, 28], does: stands, path: [], face: left, shy: 3, why: "hopes so"}
+- {who: MAREEP, at: [61, 7], does: grazes, path: [], face: left, shy: 3, why: "the drover's.  It was yellow when it left the Sandgate"}
+- {who: MAREEP, at: [63, 9], does: grazes, path: [], face: down, shy: 3, why: "the drover's.  Half way"}
+- {who: MAREEP, at: [68, 8], does: grazes, path: [], face: left, shy: 3, why: "the drover's.  Been here a week"}
+- {who: PSYDUCK, at: [83, 53], does: stands, path: [], face: up, shy: 3, why: "can see the water.  Has been told that there isn't any.  Its head hurts"}

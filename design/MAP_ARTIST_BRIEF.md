@@ -133,7 +133,20 @@ To read places off a picture: `MAP_DRAFTS=$PWD python3 /home/claude/scripts/grid
 The machine has two cores shared by everybody, so run one proof at a time and don't loop it.
 
 **Walk it with the gates shut.** The proof doesn't do this. For every gate on your map (a thorn wall, a silk curtain, a cut tree, a rock to smash, a boulder puzzle, water you need Surf for), compare the old map with yours: from every exit, on foot and
-swimming, with the gate shut, you must reach exactly the same people, items and doors as before. Two worked scripts you can copy and adapt: `/home/claude/scratch/art/dill/ref/gates.py` and `/home/claude/scratch/art/gorse/ref/gates.py`.
+swimming, with the gate shut, you must reach exactly the same people, items and doors as before. `/home/claude/scratch/art/dill/ref/ways.py NAME_ID` walks a draft from every
+door and every edge, with people counted as walls too; copy it and set the folder to yours. Compare with the game as it was (08be95f2), never with somebody's first drawing: that's how a jetty to a Surf secret got through. If the original let you swim
+round a puzzle, shut it: people are meant to meet our puzzles.
+
+**Traps other people fell into.**
+
+- A decal you can see through, laid over water or a wall with nothing above it, disappears when the map goes in (`passguard` takes it out so nobody walks through). These are safe: `pf_glow`, `lm_steam*`, `fw_smoke_*`.
+- The grassy edges of `DARK` rock carry terrain tag 13, and the game lets you walk over them even though they look solid. Use slate.
+- `Lock Water` isn't water to the game: nothing can swim in it. Use `Sea Cave`.
+- `python3 -I mapgen/natural/joins.py path/to/your_map_123.py` checks your draft; with only a name it checks the one that's in the game.
+- Rings. Heaps, shafts and hills drawn as one line inside the other at even steps look like a contour map. Let one line run out, slump one side, merge two.
+- Rock against open sky, and decks hung off the side of it: copy the `Hung` class out of `/home/claude/scratch/art/heath/mast_ward_320.py` (it has everybody's fixes in it). A row of scene triggers is a gate too: `/home/claude/scratch/art/aster/_gates.py` counts them.
+- Pieces people say we don't have, and we do: `mn_palm`, `mn_palm_big`, `mn_trunk`, `mn_trunk_open`, `nr_ruin`, `nr_colfall`, `pf_whalebone`, `lm_airship`, `wr_wartent`, `wr_bonecart`, `fw_skull`, `hb_crane`, `hb_boat1` to `4`, `cv_nest`, `mn_webhang`.
+  Look through `K.STAMPS` by name before you do without. What we really don't have is in `gemini_recommends/2026-12-28_things-for-the-maps/REQUEST.md`; if your thing isn't in there, say so in your report.
 
 ## When a map is done
 

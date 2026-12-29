@@ -4,7 +4,7 @@ ONE SENTENCE   One long slope, green at the bottom and burnt at the top, and the
 THE BIG THING  The slope: a brown face that comes in at the top left and goes out at the bottom right, corner to corner.  Everything under it is Elowen's and grows, everything over it is Ashkaar's
                and is ash; where you climb it you go from one to the other in three steps.  A second face stands on the first, with the closed spur on its lip.
 WHO            The gang that lays the line (Timburr and Machoke with them), the Carkol that run on it whether it's open or not, the Aron that eat it.  In the green, Cyclizar and Flamigo.
-SMALL PLACES   1. the truce post: two flags, one table   2. the rockfall on the low line, and the gang's camp beside it   3. the shut mine, and the ochre it has bled ever since, down the face and into
+SMALL PLACES   1. the truce line: a wall from wood to wood across both roads, and the only way through it is the signal house; two flags, one table   2. the rockfall on the low line, and the gang's camp beside it   3. the shut mine, and the ochre it has bled ever since, down the face and into
                the brook   4. the cart that got away: from the spur's lip, down the incline, to where the Aron found it   5. the clearing up the brook that nobody has burnt yet
 0 the green, 3 the burnt, 6 the spur."""
 import os, sys
@@ -32,6 +32,7 @@ G('r', (39, 53), (50, 53), (58, 50), (66, 45), (67, 48), (60, 53), (51, 56), (40
 G('l', (1, 14), (8, 9), (15, 11), (11, 14), (3, 20)); G('l', (-1, 32), (6, 32), (9, 35), (6, 38), (-1, 38)); G('l', (-1, 24), (6, 24), (4, 27), (-1, 27)); G('l', (24, 32), (27, 32), (27, 38), (24, 38)); G('l', (20, 42), (29, 43), (32, 48), (20, 46))
 G('r', (33, 23), (39, 24), (45, 28), (33, 28)); G('r', (47, 31), (50, 36), (50, 39), (47, 39)); G('r', (36, 42), (46, 42), (48, 48), (36, 48)); G('r', (53, 42), (62, 40), (60, 46), (50, 48))
 G('a', (60, 21), (66, 21), (66, 27), (62, 26)); G('a', (47, 26), (52, 20), (53, 24), (50, 29)); G('a', (64, 33), (69, 33), (72, 41), (66, 37)); G('a', (73, 38), (82, 33), (82, 41), (77, 46), (72, 47)); G('a', (72, 49), (75, 53), (72, 55)); G('a', (52, 9), (62, 8), (66, 11), (56, 12)); G('a', (34, 15), (42, 15), (42, 17), (34, 17)); G('a', (71, 20), (82, 22), (82, 28), (77, 28))
+d.g[24:27, 20:24] = '#'; d.g[44:48, 11:22] = '#'                                                        # the wood comes down to both ends of the truce line, and to the water
 COVER = d.text(); KEY = dict(l='tg_lime', r='tg_rust', a='tg_ash')
 h = Sketch(80, 56, 60, rock('brown'), "0-55| 0", COVER, KEY, wood=['tr_oak', 'tr_oak2', 'nt_lime'], wood2={'D': ['x_tree_rust', 'x_pine_rust', 'x_tree_rust'], 'K': ['x_dead_char', 'x_tree_char', 'x_pine_char']}, water=('auto', 'Still water', 'rejuvenation'), roads=[('patch', 'S_floorpatch_'), ('patch', 'L_floorpatch_')], steps='brown')
 edge(h, 1, (0, -1), (25, 3), (26, 8), (27, 14), (28, 19), (29, 23), (38, 25), (45, 28), (49, 35), (58, 38), (67, 46), (69, 57))
@@ -51,6 +52,9 @@ rail('h', *[(x, 29) for x in [*range(0, 41), 43, 44]]); rail('sw', (46, 29)); ra
 rail('h', *[(x, 40) for x in range(0, 52)]); rail('nw', (52, 40)); rail('v', *[(52, y) for y in range(31, 40)]); rail('se', (52, 30)); rail('h', *[(x, 30) for x in range(53, 80) if x != 67])   # up from the ford and away
 rail('v', *[(67, y) for y in range(14, 30)]); rail('sw', (67, 13)); rail('h', *[(x, 13) for x in range(36, 67) if x not in (47, 48, 53)]); h.raws += [(2, 67, 30, K.P1('cv_points')), (2, 46, 40, K.P1('cv_points'))]     # the closed spur
 rust = h.wet & (h.box(50, 18, 67, 55) | h.box(35, 48, 51, 55)); h.dyes = {'r': rust, 'y': ND.binary_erosion(rust, np.ones((3, 3)))}
+# ---- the truce line: shut across the low line, shut across the ford road, and everything that wants to go over goes through the signal house, one at a time
+h.raws += [(2, 23, y, K.P1('nr_wall_v')) for y in (27, 28, 29, 30)] + [(0, 23, 29, BED), (1, 23, 29, K.P1('cv_rail_h'))]
+h.raws += [(2, 11, y, K.P1('nr_wall_v')) for y in (38, 39, 40, 41, 42, 43)] + [(0, 11, 40, BED), (1, 11, 40, K.P1('cv_rail_h'))]
 def brush(L, ts, laid=h.brush):
     laid(L, ts)                                                                                          # undergrowth goes the colour of the wood it's under: green, rust, charcoal
     for z in (1, 2):
@@ -60,7 +64,7 @@ h.brush = brush
 def cart(n, x, y): h.raws += [(0, x, y, CINDER if h.ht[y, x] else BED), (1, x, y, K.P1('cv_rail_h')), (2, x, y, K.P1(n))]
 for x in (40, 41, 43): cart('cv_cart', x, 13)
 # ---- things, and why
-for n, x, y in (('pf_signpost', 8, 43), ('fw_ban_e', 5, 37), ('wr_ban_ash', 10, 36), ('nr_col', 5, 42), ('nr_col', 11, 42), ('wr_tent_b', 1, 33), ('hb_tables', 5, 35), ('wr_firering', 4, 34),                       # the truce post: a flag each, a table between them
+for n, x, y in (('pf_signpost', 8, 43), ('fw_ban_e', 10, 36), ('wr_ban_ash', 14, 41), ('wr_tent_b', 1, 33), ('hb_tables', 5, 35), ('wr_firering', 4, 34),                       # the truce post: a flag each, a table between them
                 ('x_boulder_earth', 46, 29), ('x_boulder_earth', 47, 31), ('x_boulder_earth', 45, 33), ('nt_rocks_s0', 45, 32), ('nt_rocks_s2', 48, 33), ('hb_plank', 35, 27), ('cv_tools', 42, 30),                      # the rockfall
                 ('gl_shed', 35, 31), ('sh_campfire', 34, 37), ('hb_boxes', 39, 35), ('cv_lamp_on', 40, 36), ('hb_washline', 41, 34), ('pf_sigpole', 48, 41),                                                               # the gang's camp
                 ('pf_minemouth', 54, 17), ('wr_pal_hb', 53, 19) if 0 else ('cv_lamp_off', 58, 19), ('cv_pump', 51, 21),                                                                                              # the mine, and the pump that gave up
@@ -72,10 +76,10 @@ for n, x, y in (('tr_oak', 9, 13), ('nt_lime', 6, 18), ('tr_oak2', 3, 22), ('tr_
                 ('x_dead_char', 61, 23), ('x_dead_char', 64, 25), ('x_pine_char', 50, 27), ('x_dead_char', 66, 35), ('x_tree_char', 77, 42), ('x_dead_char', 73, 44), ('x_dead_char', 57, 27) if 0 else ('x_pine_char', 78, 25), ('x_dead_char', 59, 11), ('x_dead_char', 66, 11), ('x_pine_rust', 40, 9), ('x_dead_char', 74, 21)): h.tree(n, x, y)
 # ---- who lives here
 L = h.life
-L('CYCLIZAR', 6, 27, 'walks', [(24, 27), (24, 26), (6, 26)], why='racing whatever comes over the bridge'); L('CYCLIZAR', 7, 26, 'walks', [(7, 27), (22, 27), (22, 26)], why='losing')
+L('CYCLIZAR', 6, 27, 'walks', [(21, 27)], why='racing whatever comes along the line, as far as the wall'); L('CYCLIZAR', 4, 28, 'walks', [(19, 28)], why='losing')
 L('FLAMIGO', 24, 19, 'swims', [(25, 19)], face='down', why='on one leg in the brook, where it is still clean'); L('FLAMIGO', 26, 22, 'swims', [(26, 23)], face='left', why='the same'); L('FLAMIGO', 25, 24, 'swims', [(26, 24)], face='right', why='the same, other leg')
 L('FLAAFFY', 7, 16, 'grazes', why='the clearing is its own'); L('FLAAFFY', 11, 12, 'sleeps', why='it was here first')
-L('THROH', 13, 42, 'stands', face='right', why='one bow, then a throw'); L('SAWK', 16, 42, 'stands', face='left', why='one bow, then a kick; every day, at the border, for the guard to watch'); L('GOLETT', 3, 42, 'stands', face='down', why='has stood at the border so long that people hang their coats on it')
+L('THROH', 10, 41, 'stands', face='right', why='bows to the one on the other side, every morning'); L('SAWK', 12, 41, 'stands', face='left', why='bows back; they used to spar, and then somebody built a wall'); L('GOLETT', 3, 42, 'stands', face='down', why='has stood at the border so long that people hang their coats on it')
 L('MACHOKE', 44, 33, 'stands', face='right', why='shifting the rockfall with its hands'); L('TIMBURR', 43, 36, 'walks', [(43, 32), (42, 32), (42, 37)], why='carries sleepers up to the gap and goes back for another'); L('DRILBUR', 48, 35, 'grazes', why='is making it worse')
 L('CARKOL', 77, 30, 'walks', [(69, 30), (69, 29), (77, 29)], why='runs the line whether anybody opens it or not'); L('ROLYCOLY', 78, 29, 'walks', [(71, 29), (71, 31), (78, 31)], why='learning the line')
 L('ARON', 72, 22, 'stands', face='left', why='eating the cart that got away'); L('ARON', 72, 23, 'stands', face='left', why='eating the other side of it'); L('LAIRON', 70, 26, 'sleeps', why='has eaten a cart')

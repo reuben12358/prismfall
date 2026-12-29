@@ -1,90 +1,99 @@
-"""The Icecutters' Haul (592).  The idea: a road made by dragging ice.  It runs dead level through a cutting, wide enough for two teams of Mudsdale, with the rock left standing on
-both sides, and it opens only where the work is: the pond they cut, the pickets' hut, and Sawyer's Cross with a barred gate north and another south.
-0 the road, 2 to 4 the banks it was cut through."""
+"""The Icecutters' Haul (592).
+
+ONE SENTENCE   The land goes up and down like a sea and the road takes no notice: sixty years of dragging ice along it wore it dead flat, and where a hill was in the way they went through the hill.
+THE BIG THING  The Haul, edge to edge, the only straight line in the country: two lanes, one for each way, with a ridge of snow between them that nobody's sledge has ever crossed.  The folds of the hill
+               lie across it, so it is in a trench, then on a bank, then in a trench, then forty foot up on logs over a gorge, then in the deepest trench of all; and it never climbs a step.
+WHO            The union.  Which is on strike.  The lane that goes to Lumen is full of sledges that stopped where they stood, and the horses have lain down in the shafts.
+SMALL PLACES   1. the picket: hut, two fires, a barrier across one lane and not the other  2. the pond, cut in rows like a loaf, with the ramp the blocks come up  3. the trestle, and the fall
+               it goes past  4. Sawyer's Cross, where the deer had a road before anybody else did, and still use it  5. the deep cut, and the stair somebody made up the side of it to look down
+0 the pond and the gorge, 3 the road, 6 the hills it goes through, 9 the big one."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
-COVER = '''
-0-69| 0 #*110
-// ----- the road, end to end
-32-38| 0 .*110
-31-39| 8 .*20
-38-41| 14 .*70
-30-33| 100 .*4
-// ----- the ice pond
-40-47| 18 .*16
-39-48| 30 .*14
-42-45| 14 .*5
-// ----- the pickets
-27-32| 36 .*14
-// ----- up the side road
-20-31| 27 .*5
-14-19| 19 .*13
-12-13| 25 .*6
-// ----- Sawyer's Cross
-17-31| 64 .*9
-26-32| 62 .*13
-28-32| 82 .*18
-38-46| 63 .*10
-46-52| 48 .*24
-49-53| 62 .*24
-54-56| 64 .*10
-// ----- the shelf with the old ice
-24-30| 86 .*7
-15-20| 88 .*6
-20-24| 87 .*5
-// ----- roads
-34-36| 0 _*110
-16-34| 28 ___
-15-16| 22 _*9
-18-34| 67 ____
-36-55| 67 ____
-18-34| 88 ___
-49-50| 54 _*13
-31-33| 40 ___
-// ----- the pond, and the hole they have cut in it
-41-46| 20 ~*11
-42-45| 18 ~*15
-43-44| 23 %*6
-// ----- the tarns nobody cuts
-15-19| 48 ~*11
-20-22| 50 ~*8
-14| 50 ~*7
-49-51| 92 ~*8
-52-54| 90 ~*8
-// ----- long grass
-37-38| 50 "*8
-37-38| 92 "*8
-31-32| 18 "*7
-17-18| 20 "*4
-50-52| 76 "*7
-28-31| 95 "*4
-47-51| 63 .
-// ----- hedges
-39| 36 hhhh
-33| 54 hhhh
-32| 70 .
-33| 76 hhhh
-37| 8 hhhh
-47| 49 .
-51| 49 hhh
-26| 37 hhh
-22| 70 hh
-'''
-KEY = dict(T='x_tree_snow', P='x_pine_snow')
-h = Sketch(110, 70, 52, rock('ice'), "0-69| 0", COVER, KEY, wood=['x_pine_snow', 'x_tree_snow', 'x_tree_snow'], water=('auto', 'Frozen Pond', 'pf'), roads=[('auto', 'Packed Snow', 'pf')], steps='ice', tall=8331, shade='s', hedge='snow', ground=10395, pond=('auto', 'Sea deep', 'rejuvenation'))
-def scarp(top, n, *runs):
-    for i in range(n): h.level(top - i, *[(max(0, a - i), min(109, b + i), y + i) for a, b, y in runs])
-def south(top, n, *boxes):
-    """the bank on the far side of the road: its face looks away from you, so only its rim shows"""
-    for i in range(n):
-        for a, b, y in boxes: h.raise_(top - i, h.box(max(0, a - i), y - i, min(109, b + i), 69))
-scarp(4, 4, (0, 5, 27), (6, 33, 20), (34, 47, 22), (48, 60, 26), (75, 84, 25), (94, 109, 25), (74, 109, 21))
-south(4, 4, (0, 12, 44), (0, 30, 53), (31, 42, 53), (43, 58, 57), (78, 88, 60), (0, 109, 62), (89, 109, 60), (106, 109, 46))
-h.level(6, (0, 24, 9), (34, 60, 9), (76, 109, 10)); h.settle()
-h.flight(28, 20, 3, 4, 'ice'); h.flight(88, 21, 3, 4, 'ice')
-h.put('gt_gate6', 61, 9); h.put('gt_gate4', 62, 55); h.house('wb_hut', 41, 30)
-for n, x, y in (('pf_signpost', 8, 33), ('pf_signpost', 68, 16), ('pf_signpost', 68, 53), ('pf_signpost', 83, 31), ('pf_signpost', 74, 33), ('pf_wlamp', 75, 32), ('pf_barricade', 37, 32), ('pf_barricade', 44, 32), ('fw_wood', 45, 29), ('fw_brazier', 37, 28), ('fw_brazier', 46, 31), ('fw_ban_i', 38, 29),
-                ('pf_sledge', 52, 46), ('pf_sledge', 55, 48), ('pf_sledge', 34, 41), ('pf_sledge', 36, 44), ('x_boulder_ice', 22, 39), ('x_boulder_ice', 25, 39), ('x_boulder_ice', 35, 42), ('x_boulder_ice', 38, 41), ('x_boulder_ice', 38, 44), ('x_boulder_ice', 57, 50), ('x_boulder_ice', 50, 50), ('x_boulder_ice', 21, 14), ('fw_wood', 33, 46), ('fw_hole', 21, 42), ('fw_hole', 30, 45), ('fw_crack0', 22, 45), ('fw_crack1', 29, 42),
-                ('hb_crane', 34, 37), ('lm_pylon_off', 80, 38), ('lm_pylon_off', 30, 28), ('pf_g_tree4_ice', 76, 24), ('pf_wlamp', 12, 32), ('pf_wlamp', 48, 32), ('pf_wlamp', 100, 32), ('fw_stone', 66, 36), ('fw_stone', 71, 36)): h.put(n, x, y)
+d = Canvas(110, 70, '#'); R = lambda *p: d.area('.', *p); W = lambda *p: d.area('#', *p); I = lambda *p: d.area('~', *p); G = lambda *p: d.area('"', *p, on='.')
+# ---- the trench, the bank and the trench again: what the road needs and not a yard more
+R((-1, 33), (111, 33), (111, 42), (-1, 42)); R((79, 32), (111, 32), (111, 34), (79, 34))
+# ---- north of it.  The turn-out and the ledge the ice block went off; the picket's corner; the cross; the look-out over the deep cut
+R((24, 34), (25, 28), (26, 23), (31, 23), (33, 28), (35, 31), (36, 34)); R((17, 16), (20, 12), (27, 11), (30, 14), (30, 20), (26, 20), (22, 19), (18, 19)); R((36, 34), (38, 28), (45, 28), (46, 31), (47, 34))
+R((60, 34), (62, 29), (63, 24), (63, 16), (72, 16), (73, 21), (72, 25), (76, 29), (79, 34)); R((87, 26), (87, 21), (89, 15), (94, 14), (96, 17), (93, 21), (91, 26))
+# ---- south of it.  The pond; the yard across the gorge, and the road to Snowbriar; the hollow under the big hill
+R((14, 43), (35, 43), (34, 49), (31, 54), (25, 57), (18, 56), (14, 51)); R((49, 43), (78, 43), (80, 48), (88, 48), (88, 53), (80, 55), (74, 57), (62, 57), (57, 55), (51, 56), (48, 50))
+# ---- ice: the pond; the tarn, that nobody cuts because nobody can get a sledge to it; and the beck out of it, down past the road and off south
+I((17, 47), (21, 45), (29, 45), (32, 47), (31, 51), (26, 54), (20, 54), (16, 51)); I((46, 3), (52, 1), (59, 2), (62, 5), (60, 8), (57, 10), (57, 14), (52, 14), (51, 9), (47, 7)); I((52, 19), (57, 19), (57, 23), (56, 28), (56, 44), (51, 44), (51, 28), (52, 24)); d.run('~', 5, (53, 42), (50, 44), (47, 47), (46, 51), (45, 56), (42, 62), (38, 72))
+# ---- the road
+d.run('_', 2, (-3, 36), (113, 36)); d.run('_', 2, (7, 40), (103, 40)); d.run('_', 2, (2, 36), (3, 38), (7, 40)); d.run('_', 2, (103, 40), (106, 38), (108, 36)); d.run('_', 4, (-3, 36), (1, 36)); d.run('_', 4, (109, 36), (113, 36))
+d.run('_', 3, (28, 34), (28, 24), off='~'); d.run('_', 3, (28, 19), (27, 16), (23, 17), off='~'); d.run('_', 4, (67, 17), (67, 40), off='~'); d.run('_', 4, (67, 44), (67, 54), off='~'); d.run('_', 3, (64, 49), (57, 49), off='~'); d.run('_', 3, (89, 33), (89, 20), (91, 17), off='~'); d.run('_', 4, (27, 44), (27, 46), off='~')
+# ---- grass, in under the hills
+G((25, 28), (27, 25), (27, 34), (24, 34)); G((30, 27), (34, 30), (36, 34), (31, 34)); G((17, 14), (20, 12), (26, 12), (24, 15), (19, 18)); G((60, 34), (62, 30), (64, 27), (64, 34)); G((72, 27), (76, 30), (78, 34), (72, 34))
+G((14, 44), (19, 44), (16, 48), (15, 52), (14, 51)); G((26, 54), (32, 50), (34, 47), (33, 53), (28, 57), (23, 56)); G((57, 51), (64, 51), (64, 55), (61, 57), (57, 55)); G((72, 45), (78, 45), (80, 49), (76, 51), (72, 49)); G((76, 52), (87, 49), (88, 53), (79, 55), (74, 56)); G((57, 44), (64, 44), (64, 47), (60, 46)); G((91, 15), (94, 14), (95, 17), (93, 21), (92, 19))
+COVER = d.text(); KEY = {}
+h = Sketch(110, 70, 52, rock('ice'), "0-69| 3", COVER, KEY, wood=['x_pine_snow', 'x_tree_snow', 'x_pine_snow'], water=('auto', 'Frozen Pond', 'pf'), roads=[('auto', 'Packed Snow', 'pf')], steps='ice', tall=8331, shade='s', hedge='snow', ground=10395)
+h.ridges = True
+def up(n, *p): h.raise_(n, Canvas(110, 70, '.').area('#', *p))
+def low(*p): h.ht[Canvas(110, 70, '.').area('#', *p)] = 0
+# ---- the folds.  They all lie the same way, from the north-east to the south-west, and the road goes across them.  The one you come in through:
+up(6, (-1, -1), (53, -1), (51, 9), (48, 16), (46, 22), (47, 28), (36, 28), (34, 25), (32, 23), (25, 23), (23, 28), (20, 32), (12, 32), (11, 33), (-1, 33)); up(6, (-1, 42), (12, 42), (11, 48), (7, 57), (2, 71), (-1, 71)); up(9, (-1, -1), (24, -1), (15, 5), (9, 13), (3, 21), (-1, 24))
+# the one the picket is camped under, that comes out again on the other side of the road between the pond and the gorge
+up(6, (36, 42), (46, 42), (45, 46), (41, 54), (36, 62), (32, 71), (24, 71), (31, 60), (35, 52)); up(7, (38, 45), (43, 45), (40, 53), (34, 63), (30, 71), (27, 71), (32, 61), (36, 52))
+# the one with the Cross in the saddle of it
+up(6, (50, -1), (111, -1), (111, 32), (80, 32), (78, 29), (74, 24), (62, 24), (61, 27), (60, 20), (59, 16), (49, 16))
+# and the big one: another three on top, drawing back from the edge as it goes east
+up(9, (82, -1), (111, -1), (111, 26), (105, 26), (103, 24), (97, 24), (95, 29), (81, 29), (79, 24), (77, 18), (79, 9)); up(6, (90, 42), (111, 42), (111, 71), (84, 71), (87, 62), (90, 54)); up(9, (97, 49), (111, 47), (111, 71), (91, 71), (94, 60)); up(5, (78, 42), (91, 42), (91, 48), (80, 48))
+# ---- and what's lower than the road
+low((13, 44), (35, 44), (34, 50), (30, 58), (24, 71), (3, 71), (8, 58), (12, 50)); low((48, 44), (77, 44), (79, 49), (89, 49), (89, 55), (86, 63), (83, 71), (34, 71), (38, 62), (43, 54), (45, 48)); low((52, 19), (57, 19), (57, 23), (56, 28), (56, 46), (51, 46), (51, 28), (51, 23))
+h.settle()
+for x, y in h.roles(): h.wet[y, x] = False                                                             # no ice lying on a face
+h.flight(25, 41, 4, 3, 'ice'); h.flight(65, 41, 4, 3, 'ice'); h.flight(27, 20, 3, 3, 'ice'); h.flight(65, 21, 4, 3, 'ice'); h.flight(88, 26, 3, 6, 'ice')
+def put(z, x, y, t): h.raws.append((z, x, y, K.P1(t) if isinstance(t, str) else t))
+P = lambda *t: [h.put(n, x, y) for n, x, y in t]
+# ---- the fall at the head of the gorge: six lines of rock, and it goes past the end of the sleepers
+for y, r in ((14, -1), (15, 0), (16, 1), (17, 2), (18, 0), (19, 3)):
+    for x, c in ((52, 0), (53, 1), (54, 2), (55, 1), (56, 3)):
+        if r < 0: put(2, x, y - 1, 19290 + c)
+        put(0, x, y, h.water if y == 19 else 10395); put(1, x, y, 19294 + 4 * max(r, 0) + c); put(2, x, y, 0)
+# ---- the trestle: the whole road, both lanes, on birch logs
+for x in range(48, 59):
+    for y in range(34, 41): put(0, x, y, h.water); put(1, x, y, 'fw_bridge_n%d' % (x % 2) if y == 34 else 'fw_bridge_s%d' % (x % 2) if y == 40 else 'fw_bridge_m%d' % ((x + 2 * y) % 3 == 0)); put(2, x, y, 0)
+h.clear(48, 34, 58, 40)
+for x in range(51, 56): put(0, x, 41, h.water); put(1, x, 41, 'pr_beam1'); put(2, x, 41, 0)
+P(('nt_birch_v', 51, 42), ('nt_birch_v', 53, 42), ('nt_birch_v', 55, 42))
+# ---- the pond, cut in rows
+LEAD, DEEP = RC.vauto('rejuvenation', 'KristilineWatersFrozen', 0), RC.vauto('reborn', 'Still water snow', 0)
+def slot(x0, y0, x1, y1):
+    m = h.box(x0, y0, x1, y1); s = shapes(m)
+    for y, x in np.argwhere(m): put(0, x, y, h.water if s[y, x] else DEEP); put(1, x, y, LEAD + int(s[y, x]) if s[y, x] else 0); put(2, x, y, 0)
+slot(20, 46, 29, 48); slot(19, 50, 25, 51)
+P(*[('cr_clear_t', x, y) for x, y in ((26, 49), (27, 49), (28, 49), (22, 43), (23, 43), (22, 44), (30, 43))]); P(('hb_crane', 32, 42), ('fw_sled', 20, 44), ('fw_crack0', 22, 52), ('fw_crack1', 26, 52))
+# ---- the picket: one lane shut
+h.house('wb_hut', 41, 30); P(('fw_smoke_w', 42, 24), ('fw_wood', 44, 30), ('fw_wood', 44, 31), ('fw_brazier', 37, 32), ('fw_brazier', 45, 32), ('fw_ban_i', 38, 29), ('pf_barricade', 45, 35), ('pf_barricade', 45, 36), ('pf_logbench', 35, 33))
+# and what's behind it, as far back as the trees: block, sledge, horse
+P(('cr_clear_t', 36, 35), ('fw_sled', 37, 36), ('cr_clear_t', 29, 35), ('fw_sled', 30, 36), ('cr_clear_t', 21, 34), ('fw_sled', 22, 35))
+# ---- where one went over the edge, last winter or the one before
+P(('cr_clear_t', 21, 14), ('fw_sled', 18, 17), ('fw_drift0', 20, 18), ('fw_drift1', 23, 15))
+# ---- Sawyer's Cross
+h.put('gt_gate6', 61, 9); h.put('gt_gate4', 62, 55); h.put('pf_g_tree4_ice', 72, 25)
+P(('pf_signpost', 68, 16), ('pf_signpost', 68, 53), ('pf_signpost', 74, 33), ('pf_signpost', 8, 33), ('pf_signpost', 83, 31), ('fw_stone', 64, 33), ('fw_stone', 69, 33), ('fw_stone', 64, 37), ('fw_stone', 69, 37))
+# ---- the yard: hay, a shed, and the sledges that aren't going anywhere either
+P(('hb_shed', 63, 51), ('pf_hayrick', 61, 52), ('pf_hayrick', 59, 45), ('fw_sled', 57, 47), ('fw_sled', 54, 51))
+# ---- the deep cut: what comes off the wall in a thaw; and the seat at the top
+P(('x_boulder_ice', 97, 32), ('x_boulder_ice', 104, 32), ('x_boulder_ice', 99, 33), ('pf_logbench', 91, 22))
+for x in (62, 64, 66, 68, 70): h.tree('x_pine_snow', x, 8)                                               # the wood comes up to the back of the gate
+# ---- who lives here
+L = h.life
+# the strike
+L('MUDSDALE', 40, 36, 'sleeps', face='right', why='the front of the queue: lay down in the shafts when the barrier came across, and has decided it likes it'); L('MUDSDALE', 33, 36, 'sleeps', face='right', why='second in the queue'); L('MUDBRAY', 25, 35, 'stands', face='right', why='third, its first winter in harness, and cannot see what the matter is')
+L('PAWMO', 38, 34, 'stands', face='left', why='has come out in sympathy, and for the fire')
+# the pond
+L('SEEL', 22, 47, 'swims', [(27, 47)], face='right', why='up and down the long cut; it is the only stretch of open water between here and the sea'); L('BERGMITE', 29, 50, 'stands', face='down', why='standing in the row with the blocks, hoping to be left alone'); L('BERGMITE', 24, 44, 'sleeps', face='left', why='was loaded once by mistake, got as far as Ebbmouth, and has come back')
+# the ridge between the lanes
+L('LINOONE_1', 101, 37, 'walks', [(76, 37)], face='left', why="can't turn at a run. This is the only road in the country that was made for it")
+# the Cross: the deer had it first
+L('SAWSBUCK_3', 67, 31, 'walks', [(67, 46)], face='down', why='down to the hollow in the evening and back up in the morning, by the way her grandmother went, and the sledges stop for her'); L('DEERLING_3', 66, 29, 'walks', [(66, 44)], face='down', why='behind her'); L('DEERLING_3', 71, 34, 'bolts', face='left', why='hers, and has not made up its mind about the road')
+# the trestle
+L('GURDURR', 57, 44, 'stands', face='left', why='looks at the legs of the trestle every day. So far, so good'); L('WATTREL', 53, 30, 'flies', [(54, 22), (52, 44), (47, 54), (52, 40)], face='down', why='up the gorge, under the road, down the other side'); L('WATTREL', 48, 52, 'flies', [(53, 42), (54, 24), (53, 33)], face='up', why='after the first one')
+# the ledge
+L('CRABOMINABLE', 22, 17, 'stands', face='up', why="there's something in that block, and it means to have it out")
+# the deep cut
+L('EXCADRILL', 95, 33, 'stands', face='right', why='would like it known that he could have done the whole cutting in a fortnight'); L('DRILBUR', 102, 34, 'grazes', face='left', why='his, clearing up what comes down')
+L('ABOMASNOW', 92, 17, 'sleeps', face='down', why='at the top of the stair, with its back to the view'); L('SNOVER', 90, 15, 'stands', face='right', why='pretending to be a small tree'); L('SNOVER', 93, 19, 'stands', face='left', why='pretending to be a different small tree')
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

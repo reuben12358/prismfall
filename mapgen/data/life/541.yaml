@@ -1,0 +1,25 @@
+# Who lives on map 541.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: NACLI, at: [33, 29], does: walks, path: [[41, 30]], face: right, shy: 3, why: "the herd crosses here every hour, salt pan to chalk and back"}
+- {who: NACLI, at: [32, 30], does: walks, path: [[40, 31]], face: right, shy: 3, why: "the herd crosses here"}
+- {who: NACLI, at: [34, 31], does: walks, path: [[42, 31]], face: right, shy: 3, why: "the herd crosses here"}
+- {who: NACLI, at: [27, 19], does: stands, path: [], face: left, shy: 3, why: "eating what is left of the cargo"}
+- {who: CRABRAWLER, at: [47, 101], does: stands, path: [], face: right, shy: 3, why: "next bout"}
+- {who: CRABRAWLER, at: [48, 101], does: stands, path: [], face: left, shy: 3, why: "next bout, other corner"}
+- {who: KRABBY, at: [51, 101], does: stands, path: [], face: left, shy: 3, why: "wants a go, is too small"}
+- {who: FLAMIGO, at: [60, 102], does: stands, path: [], face: left, shy: 3, why: "wading by the old pans, on one leg"}
+- {who: FLAMIGO, at: [51, 103], does: stands, path: [], face: right, shy: 3, why: "the old pans went green and the flock moved in"}
+- {who: FLAMIGO, at: [58, 97], does: stands, path: [], face: down, shy: 3, why: "the old pans went green and the flock moved in"}
+- {who: SQUAWKABILLY, at: [47, 67], does: stands, path: [], face: left, shy: 3, why: "the first of the four colours"}
+- {who: SQUAWKABILLY, at: [48, 62], does: stands, path: [], face: up, shy: 3, why: "the second"}
+- {who: SQUAWKABILLY, at: [46, 69], does: flies, path: [[41, 67], [44, 60], [50, 63]], face: down, shy: 3, why: "the third, showing off"}
+- {who: STUNFISK, at: [56, 74], does: sleeps, path: [], face: down, shy: 3, why: "flat in the mud, looks like the mud"}
+- {who: STUNFISK, at: [45, 87], does: sleeps, path: [], face: down, shy: 3, why: "flat in the mud, looks like the mud"}
+- {who: SHELLOS, at: [9, 44], does: grazes, path: [], face: down, shy: 3, why: "comes up the creek with the tide and forgets to go back"}
+- {who: SHELLOS, at: [12, 46], does: grazes, path: [], face: left, shy: 3, why: "follows the other one"}
+- {who: BUIZEL, at: [30, 79], does: swims, path: [[20, 80], [13, 79]], face: left, shy: 3, why: "rides the ebb out past the lane posts and swims back up"}
+- {who: PSYDUCK, at: [47, 53], does: swims, path: [[51, 56], [54, 60], [50, 55]], face: down, shy: 3, why: "has forgotten which creek it came up"}
+- {who: MANTYKE, at: [4, 70], does: swims, path: [[5, 77], [3, 66]], face: down, shy: 3, why: "in off the sea with the tide"}
+- {who: CRAMORANT, at: [22, 82], does: stands, path: [], face: left, shy: 3, why: "drying its wings by the tide bell"}
+- {who: SANDYGAST, at: [23, 74], does: stands, path: [], face: left, shy: 3, why: "that one too"}
+- {who: WOOLOO, at: [20, 59], does: stands, path: [], face: up, shy: 3, why: "being carded, whatever it thinks about it"}
+- {who: SKWOVET, at: [39, 43], does: stands, path: [], face: up, shy: 3, why: "sitting on the forager's whole morning"}

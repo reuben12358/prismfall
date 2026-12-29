@@ -1,7 +1,7 @@
 """Prism Falls (681).  The idea: the river falls twice, and you cross it between.  It comes over the first edge in three, and the road goes from bank to bank between the two rows of falls;
 and the rainbow's planted: every bank grows its own colour, red to violet, west to east.  0 the lower lake, 4 the road, 8 the upper lake.
 Small places: the one-tree island in the upper lake, and what goes round it; the herbalist's garden, with a hole in the fence that a Farfetch'd made; Iris's easel, set up where she can see all three falls
-at once; and the lamp-shrine at the end of the lower path, by the jetty to the grotto."""
+at once; and the lamp-shrine at the end of the lower path, by the jetty that stops short of the grotto."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -43,7 +43,7 @@ edge(h, 4, (0, 46), (8, 48), (17, 50), (87, 50), (103, 49), (120, 47), (127, 45)
 mass(h, 8, 3, (0, -4), (24, -4), (22, 5), (16, 9), (12, 15), (0, 18)); mass(h, 8, 3, (112, -4), (136, -4), (136, 14), (126, 13), (120, 8)); mass(h, 0, 3, (96, 84), (100, 75), (110, 72), (122, 73), (136, 68), (136, 84))
 h.settle(); h.wet &= h.ht % 4 == 0; h.wet |= np.isin(h.c, ['~'])
 h.flight(35, 23, 4, 4, 'chalk'); h.flight(100, 26, 2, 4, 'chalk'); h.flight(20, 50, 2, 4, 'chalk'); h.flight(110, 49, 2, 4, 'chalk')
-h.planks(40, 39, 49, 41, 'pier'); h.planks(58, 39, 68, 41, 'pier'); h.planks(70, 39, 80, 41, 'pier'); h.planks(79, 62, 86, 64, 'pier'); h.planks(59, 62, 63, 71, 'pier')
+h.planks(40, 39, 49, 41, 'pier'); h.planks(58, 39, 68, 41, 'pier'); h.planks(70, 39, 80, 41, 'pier'); h.planks(79, 62, 86, 64, 'pier'); h.planks(59, 68, 63, 71, 'pier')                         # the jetty stops short of the grotto's rock: you swim the rest
 m = mass(h, 0, 2, (58, 56), (66, 56), (66, 60), (58, 60)); h.wild &= ~m; h.wet &= ~m; h.settle(); h.put('pf_minemouth', 61, 57); h.raws += [(1, 62, 59, 22778), (2, 62, 59, 0)]
 h.put('pf_lacearch', 33, 5); h.house('cu_cot', 17, 34)
 for x, y in ((4, 33), (32, 48), (12, 45), (53, 33), (70, 47), (92, 47), (108, 33), (119, 32), (110, 18), (30, 17), (119, 57), (25, 61), (14, 57), (60, 75), (40, 9), (65, 13)): h.tree('nt_blossom', x, y)
@@ -58,7 +58,7 @@ h.put('wr_tripod', 39, 35); h.tile('pf_p_vat_r', (40, 37)); h.tile('pf_p_vat_y',
 # ---- the shrine at the end of the lower path
 h.put('pf_shrine', 52, 72); h.tile(F[2], (51, 74), (54, 74)); h.tile(F[1], (51, 73), (54, 73))
 # ---- a boat at each landing, tied up
-for n, x, y in (('hb_boat1', 55, 65), ('hb_post1', 58, 67), ('hb_post1', 64, 66), ('hb_boat2', 80, 65)): h.put(n, x, y)
+for n, x, y in (('hb_boat1', 55, 65), ('hb_post1', 58, 68), ('hb_post1', 64, 68), ('hb_boat2', 80, 65)): h.put(n, x, y)
 # ---- what stands in the water: stones under the falls, reeds where it's slack
 for n, x, y in (('x_boulder_grey', 53, 27), ('x_boulder_grey', 84, 28), ('x_boulder_grey', 51, 55), ('x_boulder_grey', 72, 56), ('x_boulder_grey', 28, 69), ('x_boulder_grey', 82, 71), ('nt_reed1', 45, 14), ('nt_reed1', 46, 13), ('nt_reed1', 51, 9), ('nt_reed1', 88, 18), ('nt_reed1', 87, 19), ('nt_reed1', 33, 58), ('nt_reed1', 34, 57), ('nt_reed1', 38, 67),
                 ('nt_reed1', 80, 45), ('nt_reed1', 90, 60), ('nt_reed1', 63, 16), ('nt_reed1', 61, 14), ('nt_reed1', 62, 15)): h.put(n, x, y)
@@ -74,8 +74,9 @@ h.life('JUMPLUFF', 45, 25, 'flies', path=[(92, 25)], why='lets the spray carry i
 h.life('FLOATZEL', 69, 31, 'sleeps', face='right', why='has eaten')
 h.life('GOLDEEN', 62, 37, 'swims', path=[(62, 33)], face='up', why='between the two falls, going up to look and thinking better of it')
 h.life('RIBOMBEE', 51, 36, 'flies', path=[(70, 36), (70, 33), (110, 33)], face='right', why='does the banks in order, red to violet, and mixes them on its legs')
-h.life('PSYDUCK', 61, 67, 'stands', face='down', why='on the end of the jetty with its head in its hands; the falls are very loud')
+h.life('PSYDUCK', 61, 68, 'stands', face='up', why='on the end of the jetty with its head in its hands; the falls are very loud')
 h.life('SPRITZEE', 112, 60, 'grazes', why='one of a pair that nest in the violets')
 h.life('SPRITZEE', 116, 57, 'sleeps', why='and it is on the nest')
 h.life('GIRAFARIG', 88, 45, 'grazes', face='left', why='eating the green stripe out of the rainbow from both ends')
+h.tall[h.box(58, 68, 64, 71)] = False                                                                    # no grass through the boards
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

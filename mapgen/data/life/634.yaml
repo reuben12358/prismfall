@@ -1,0 +1,21 @@
+# Who lives on map 634.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: BOUFFALANT, at: [48, 32], does: grazes, path: [], face: down, shy: 3, why: "comes down to the flash in the evening to stand in it"}
+- {who: BOUFFALANT, at: [54, 29], does: stands, path: [], face: left, shy: 3, why: "stands with it, and faces the other way"}
+- {who: BOUFFALANT, at: [41, 25], does: sleeps, path: [], face: down, shy: 3, why: "has eaten"}
+- {who: WOOLOO, at: [63, 5], does: grazes, path: [], face: down, shy: 3, why: "is kept up here where it's dry"}
+- {who: WOOLOO, at: [66, 7], does: grazes, path: [], face: down, shy: 3, why: "is kept up here where it's dry"}
+- {who: WOOLOO, at: [68, 4], does: sleeps, path: [], face: down, shy: 3, why: "has found the one hollow with no wind in it"}
+- {who: STOUTLAND, at: [65, 10], does: stands, path: [], face: down, shy: 3, why: "lies across the top of the steps.  Nobody goes down to drink while he's there"}
+- {who: GRAVELER, at: [64, 17], does: sleeps, path: [], face: down, shy: 3, why: "is where it stopped rolling"}
+- {who: GOGOAT, at: [32, 47], does: stands, path: [], face: right, shy: 3, why: "is standing between the kid and the water"}
+- {who: SKIDDO, at: [34, 47], does: stands, path: [], face: left, shy: 3, why: "only wants to see the colours"}
+- {who: PSYDUCK, at: [13, 44], does: stands, path: [], face: down, shy: 3, why: "had one mouthful"}
+- {who: FOONGUS, at: [21, 50], does: stands, path: [], face: down, shy: 3, why: "does well here"}
+- {who: FOONGUS, at: [19, 53], does: stands, path: [], face: left, shy: 3, why: "does well here"}
+- {who: COMBEE, at: [28, 44], does: flies, path: [[22, 52], [10, 47], [26, 41]], face: down, shy: 3, why: "works the pink flowers.  The honey comes out pink as well, and nobody buys it"}
+- {who: SURSKIT, at: [7, 24], does: swims, path: [[7, 28], [8, 20]], face: down, shy: 3, why: "skates up the old river and back"}
+- {who: SURSKIT, at: [63, 38], does: swims, path: [[62, 41], [63, 34]], face: down, shy: 3, why: "skates down the moon and back"}
+- {who: WOOPER, at: [50, 46], does: swims, path: [[49, 47], [50, 48]], face: down, shy: 3, why: "has the warm place under the pipe"}
+- {who: QUAGSIRE, at: [53, 49], does: stands, path: [], face: left, shy: 3, why: "thinks this is the best place on the whole river, and it's warm"}
+- {who: MASQUERAIN, at: [29, 32], does: flies, path: [[20, 24], [13, 30], [24, 34]], face: down, shy: 3, why: "hunts over the creek"}
+- {who: RUFFLET, at: [59, 10], does: stands, path: [], face: left, shy: 3, why: "is working up to it: the river is a long way down"}

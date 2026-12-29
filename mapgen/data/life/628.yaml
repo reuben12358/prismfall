@@ -1,0 +1,14 @@
+# Who lives on map 628.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CUBONE, at: [16, 10], does: stands, path: [], face: up, shy: 3, why: "has come a long way to look at a skull that size"}
+- {who: MANDIBUZZ, at: [19, 3], does: stands, path: [], face: down, shy: 3, why: "sits between the eyes and counts who comes back"}
+- {who: VULLABY, at: [13, 3], does: sleeps, path: [], face: right, shy: 3, why: "nests in the left eye"}
+- {who: VULLABY, at: [14, 2], does: stands, path: [], face: right, shy: 3, why: "nests in the left eye"}
+- {who: MUDSDALE, at: [7, 24], does: stands, path: [], face: up, shy: 3, why: "the plough horse: stands where she can see the farmhouse roof"}
+- {who: GOLETT, at: [9, 24], does: walks, path: [[9, 24], [13, 24]], face: right, shy: 3, why: "was told to mind the barley, and there is still some barley"}
+- {who: WINGULL, at: [25, 8], does: stands, path: [], face: left, shy: 3, why: "bobbing on the sand as if it were a harbour"}
+- {who: WINGULL, at: [33, 14], does: flies, path: [[33, 14], [35, 13], [34, 16]], face: down, shy: 3, why: "round the boat, looking for the fish"}
+- {who: BALTOY, at: [31, 17], does: flies, path: [[31, 17], [33, 18], [32, 20], [30, 19]], face: down, shy: 3, why: "caught in the whirlpool; goes round"}
+- {who: SANDYGAST, at: [29, 11], does: stands, path: [], face: left, shy: 3, why: "has built itself on the safe side, like anyone would"}
+- {who: DWEBBLE, at: [25, 18], does: grazes, path: [], face: left, shy: 3, why: "trying a bit of rib on for size"}
+- {who: DIGLETT_1, at: [11, 22], does: stands, path: [], face: down, shy: 3, why: "up in the barley for a look round"}
+- {who: DIGLETT_1, at: [12, 25], does: stands, path: [], face: left, shy: 3, why: "up in the barley for a look round"}

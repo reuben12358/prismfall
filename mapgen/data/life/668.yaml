@@ -1,0 +1,12 @@
+# Who lives on map 668.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: TURTONATOR, at: [37, 24], does: sleeps, path: [], face: right, shy: 3, why: "shell to the fire and nose to the ice; it has worked out exactly where"}
+- {who: MAGMAR, at: [33, 30], does: stands, path: [], face: left, shy: 3, why: "breathing on the edge of the ice, to see if it will go back"}
+- {who: SALANDIT, at: [21, 25], does: bolts, path: [], face: right, shy: 3, why: "keeps to the red side"}
+- {who: SALANDIT, at: [48, 25], does: grazes, path: [], face: left, shy: 3, why: "got across, and is not sure about it"}
+- {who: DARUMAKA, at: [35, 41], does: walks, path: [[35, 47]], face: down, shy: 3, why: "sliding down the river on its back"}
+- {who: DARUMAKA, at: [38, 48], does: walks, path: [[38, 42]], face: up, shy: 3, why: "walking back up to do it again"}
+- {who: NUMEL, at: [25, 51], does: sleeps, path: [], face: right, shy: 3, why: "in the one warm bed in Emberfall, against the big one"}
+- {who: NUMEL, at: [29, 50], does: sleeps, path: [], face: left, shy: 3, why: "on the other side of the big one"}
+- {who: SIZZLIPEDE, at: [20, 46], does: sleeps, path: [], face: left, shy: 3, why: "went to sleep by the hearth when it was hot, and has not noticed"}
+- {who: LITWICK, at: [54, 45], does: stands, path: [], face: down, shy: 3, why: "the Lampent's; it keeps a light on the step"}
+- {who: LITWICK, at: [46, 43], does: grazes, path: [], face: left, shy: 3, why: "and one to see people off the ice"}

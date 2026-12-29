@@ -1,0 +1,21 @@
+# Who lives on map 425.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: COMBEE, at: [8, 5], does: flies, path: [[10, 12], [12, 11], [24, 12], [12, 11], [10, 12]], face: down, shy: 3, why: "found the garden on the roof by itself, and then the beds"}
+- {who: COMBEE, at: [7, 6], does: flies, path: [[11, 13], [9, 11], [8, 4]], face: down, shy: 3, why: "does the near beds"}
+- {who: CHIMECHO, at: [23, 8], does: flies, path: [[24, 10], [22, 9]], face: down, shy: 3, why: "rings when the big bell does, a beat late"}
+- {who: CHIMECHO, at: [13, 8], does: flies, path: [[12, 10], [13, 11]], face: down, shy: 3, why: "rings a beat after that"}
+- {who: PIDOVE, at: [10, 15], does: grazes, path: [], face: down, shy: 3, why: "up here there are crumbs with butter on"}
+- {who: PIDOVE, at: [24, 15], does: grazes, path: [], face: down, shy: 3, why: "the same"}
+- {who: DELCATTY, at: [26, 14], does: sleeps, path: [], face: down, shy: 3, why: "has the one step that gets the sun all day"}
+- {who: AIPOM, at: [15, 4], does: stands, path: [], face: down, shy: 3, why: "the only thing that has ever been up there; drops nuts on hats"}
+- {who: AIPOM, at: [21, 6], does: stands, path: [], face: down, shy: 3, why: "has better aim"}
+- {who: MANECTRIC, at: [13, 21], does: stands, path: [], face: down, shy: 3, why: "the Directorate's; the only Pokemon out on this landing are theirs"}
+- {who: MANECTRIC, at: [22, 22], does: stands, path: [], face: down, shy: 3, why: "the Directorate's"}
+- {who: MACHOP, at: [19, 36], does: stands, path: [], face: right, shy: 3, why: "works the winch, and has stopped to listen"}
+- {who: TIMBURR, at: [12, 36], does: stands, path: [], face: up, shy: 3, why: "mends the treads; nobody's let him up to the top ones"}
+- {who: GRIMER, at: [20, 42], does: stands, path: [], face: down, shy: 3, why: "where the drips end up"}
+- {who: HATENNA, at: [6, 49], does: bolts, path: [], face: down, shy: 3, why: "can't bear that many people being that upset"}
+- {who: GROWLITHE, at: [25, 47], does: stands, path: [], face: up, shy: 3, why: "its person went up to the landing and told it to stay"}
+- {who: SKITTY, at: [24, 49], does: grazes, path: [], face: down, shy: 3, why: "doesn't see why the game had to stop"}
+- {who: RATTATA_1, at: [10, 49], does: bolts, path: [], face: down, shy: 3, why: "a quiet night for people is a good night for rats"}
+- {who: RATTATA_1, at: [11, 50], does: bolts, path: [], face: down, shy: 3, why: "with the first"}
+- {who: LITWICK, at: [28, 47], does: stands, path: [], face: left, shy: 3, why: "keeps the light on in the hall for whoever is late"}

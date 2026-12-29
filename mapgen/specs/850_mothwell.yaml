@@ -29,7 +29,7 @@ metadata:
   BattleBack: city
 biome: city
 rubric: true
-tileset: 53
+tileset: 57
 events:
 - type: door
   name: Mothwell Pokémon Center

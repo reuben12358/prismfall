@@ -1,0 +1,45 @@
+# Who lives on map 146.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SHELLOS, at: [30, 1], does: swims, path: [[33, 2]], face: down, shy: 3, why: "comes down out of the lake with the brine"}
+- {who: HERDIER, at: [81, 9], does: stands, path: [], face: left, shy: 3, why: "watch dog, proud as a king"}
+- {who: HERDIER, at: [82, 10], does: sleeps, path: [], face: down, shy: 3, why: "the other one, on her night off"}
+- {who: LILLIPUP, at: [83, 8], does: grazes, path: [], face: down, shy: 3, why: "bursting out of the kennel"}
+- {who: LILLIPUP, at: [80, 10], does: grazes, path: [], face: down, shy: 3, why: "bursting out of the kennel"}
+- {who: CASTFORM, at: [74, 7], does: stands, path: [], face: right, shy: 3, why: "the forecaster looks at it before he looks at anything"}
+- {who: SLAKOTH, at: [2, 21], does: sleeps, path: [], face: down, shy: 3, why: "on the end of the bench with the old men"}
+- {who: MAGBY, at: [33, 22], does: stands, path: [], face: up, shy: 3, why: "blows the fire at the smithy"}
+- {who: ZIGZAGOON, at: [19, 16], does: grazes, path: [], face: down, shy: 3, why: "works the alley, both walls"}
+- {who: POLITOED, at: [73, 21], does: stands, path: [], face: left, shy: 3, why: "minds the tide gate"}
+- {who: MACHAMP, at: [57, 36], does: walks, path: [[50, 36]], face: left, shy: 3, why: "two crates to each pair of arms, crane to stalls"}
+- {who: TIMBURR, at: [61, 34], does: stands, path: [], face: left, shy: 3, why: "minds the crane"}
+- {who: POLIWHIRL, at: [38, 31], does: grazes, path: [], face: down, shy: 3, why: "washes the stones down between customers"}
+- {who: KRABBY, at: [45, 37], does: walks, path: [[45, 45]], face: down, shy: 3, why: "out of a crate and going home"}
+- {who: KRABBY, at: [44, 36], does: walks, path: [[44, 44]], face: down, shy: 3, why: "behind it"}
+- {who: KRABBY, at: [45, 34], does: walks, path: [[45, 42]], face: down, shy: 3, why: "has just got the lid up"}
+- {who: PURRLOIN, at: [35, 31], does: stands, path: [], face: up, shy: 3, why: "waits for the scales to be looked at"}
+- {who: PURRLOIN, at: [38, 29], does: stands, path: [], face: left, shy: 3, why: "sees that they are"}
+- {who: WINGULL, at: [47, 27], does: bolts, path: [], face: down, shy: 3, why: "four after the heads and tails"}
+- {who: WINGULL, at: [49, 27], does: bolts, path: [], face: left, shy: 3, why: "the second"}
+- {who: WINGULL, at: [51, 29], does: bolts, path: [], face: left, shy: 3, why: "the third"}
+- {who: ARIADOS, at: [3, 41], does: stands, path: [], face: up, shy: 3, why: "mends nets for the west mole; nobody taught it"}
+- {who: SPINARAK, at: [5, 41], does: stands, path: [], face: up, shy: 3, why: "is being taught"}
+- {who: WOOPER, at: [18, 42], does: swims, path: [[20, 44]], face: down, shy: 3, why: "on the slip, one each side of a puddle"}
+- {who: WOOPER, at: [16, 41], does: stands, path: [], face: down, shy: 3, why: "the other side"}
+- {who: PSYDUCK, at: [44, 47], does: stands, path: [], face: down, shy: 3, why: "at the end of the boat steps with a headache"}
+- {who: CHARCADET, at: [83, 47], does: stands, path: [], face: left, shy: 3, why: "wants to be a legionary"}
+- {who: CHARCADET, at: [82, 48], does: stands, path: [], face: right, shy: 3, why: "so does this"}
+- {who: NUMEL, at: [83, 41], does: stands, path: [], face: right, shy: 3, why: "carried the tents"}
+- {who: GROWLITHE, at: [86, 56], does: sleeps, path: [], face: down, shy: 3, why: "by the fire"}
+- {who: LOUDRED, at: [36, 64], does: stands, path: [], face: down, shy: 3, why: "leads the booing"}
+- {who: WHISMUR, at: [34, 64], does: stands, path: [], face: down, shy: 3, why: "second voice"}
+- {who: WHISMUR, at: [38, 64], does: stands, path: [], face: down, shy: 3, why: "third voice"}
+- {who: WHISMUR, at: [40, 64], does: stands, path: [], face: down, shy: 3, why: "has gone off early"}
+- {who: PELIPPER, at: [55, 47], does: flies, path: [[63, 52], [54, 56], [46, 52]], face: down, shy: 3, why: "round the rock with something in its beak"}
+- {who: CRAMORANT, at: [48, 63], does: stands, path: [], face: down, shy: 3, why: "on the edge of the rock pool"}
+- {who: VOLBEAT, at: [20, 46], does: flies, path: [[26, 44], [24, 50]], face: down, shy: 3, why: "round the lamp"}
+- {who: ILLUMISE, at: [26, 48], does: flies, path: [[20, 50], [22, 44]], face: down, shy: 3, why: "round the lamp, the other way"}
+- {who: WAILMER, at: [38, 47], does: swims, path: [[33, 45], [39, 56]], face: down, shy: 3, why: "let in because it likes the band"}
+- {who: TENTACOOL, at: [72, 47], does: swims, path: [[73, 53], [67, 52]], face: down, shy: 3, why: "in the slack behind the rock"}
+- {who: CHINCHOU, at: [18, 53], does: swims, path: [[17, 47], [14, 55]], face: down, shy: 3, why: "answers the lighthouse"}
+- {who: FINIZEN, at: [48, 70], does: swims, path: [[58, 69]], face: down, shy: 3, why: "plays round the barge.  It is not political"}
+- {who: FINIZEN, at: [50, 71], does: swims, path: [[60, 70]], face: down, shy: 3, why: "with it"}
+- {who: MANTYKE, at: [11, 66], does: swims, path: [[14, 69], [3, 70]], face: down, shy: 3, why: "waits for the packet to sail"}

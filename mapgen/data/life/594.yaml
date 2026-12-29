@@ -1,0 +1,39 @@
+# Who lives on map 594.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: STOUTLAND, at: [19, 40], does: sleeps, path: [], face: left, shy: 3, why: "the inn dog, asleep by the mounting block, where the whole of Velmora has to step round it"}
+- {who: CHATOT, at: [27, 45], does: stands, path: [], face: left, shy: 3, why: "sits by the signpost and tells everybody what the last traveller said"}
+- {who: MUDSDALE, at: [56, 35], does: stands, path: [], face: left, shy: 3, why: "first in the queue at the tithe barn"}
+- {who: MUDBRAY, at: [59, 37], does: stands, path: [], face: left, shy: 3, why: "second, and new to it"}
+- {who: MAUSHOLD, at: [91, 34], does: stands, path: [], face: up, shy: 3, why: "lives in the full barn: sixteen of them keep nine"}
+- {who: TANDEMAUS, at: [89, 35], does: bolts, path: [], face: right, shy: 3, why: "out with a mouthful of tithe"}
+- {who: HERDIER, at: [86, 36], does: stands, path: [], face: right, shy: 3, why: "one of Hob's, keeping the road clear for the wagons"}
+- {who: LILLIPUP, at: [90, 38], does: grazes, path: [], face: down, shy: 3, why: "the other one, learning"}
+- {who: MUDSDALE, at: [82, 46], does: stands, path: [], face: up, shy: 3, why: "has the tenth rick behind it and is waiting for a gap in the road"}
+- {who: TAUROS, at: [29, 53], does: walks, path: [[29, 59]], face: down, shy: 3, why: "ploughs down the strip and back"}
+- {who: TAUROS, at: [28, 53], does: walks, path: [[28, 59]], face: down, shy: 3, why: "its yoke-mate"}
+- {who: ROOKIDEE, at: [31, 51], does: stands, path: [], face: left, shy: 3, why: "follows the plough for the worms"}
+- {who: ROOKIDEE, at: [33, 49], does: grazes, path: [], face: down, shy: 3, why: "follows it too, further back, where it is safer"}
+- {who: PIDOVE, at: [32, 53], does: bolts, path: [], face: left, shy: 3, why: "the same"}
+- {who: STOUTLAND, at: [97, 54], does: sleeps, path: [], face: right, shy: 3, why: "the old farmer's: whoever worked this strip is under the stone, and nobody has the heart to tell it"}
+- {who: SUNFLORA, at: [54, 43], does: stands, path: [], face: down, shy: 3, why: "stand on the first ground the shadow never gets to"}
+- {who: SUNFLORA, at: [56, 43], does: stands, path: [], face: down, shy: 3, why: "stand on the first ground the shadow never gets to"}
+- {who: SUNFLORA, at: [58, 43], does: stands, path: [], face: down, shy: 3, why: "stand on the first ground the shadow never gets to"}
+- {who: SUNFLORA, at: [60, 43], does: stands, path: [], face: down, shy: 3, why: "stand on the first ground the shadow never gets to"}
+- {who: SKIDDO, at: [18, 11], does: grazes, path: [], face: down, shy: 3, why: "has a ledge of the wall, and nobody can tithe it there"}
+- {who: SKIDDO, at: [21, 12], does: grazes, path: [], face: down, shy: 3, why: "the same"}
+- {who: GOGOAT, at: [116, 12], does: stands, path: [], face: down, shy: 3, why: "watches the whole Row from its ledge"}
+- {who: CHIMECHO, at: [77, 18], does: flies, path: [[75, 17], [73, 19], [76, 20]], face: down, shy: 3, why: "hangs about the bricked-up door; something in there rings back"}
+- {who: COMBEE, at: [58, 24], does: flies, path: [[62, 22], [64, 28], [68, 26]], face: down, shy: 3, why: "works the lavender and carries it over to the clover"}
+- {who: COMBEE, at: [104, 28], does: flies, path: [[108, 31], [112, 28], [109, 25]], face: down, shy: 3, why: "works the far strips"}
+- {who: CUTIEFLY, at: [31, 24], does: flies, path: [[29, 28], [37, 26], [38, 21]], face: down, shy: 3, why: "takes what the Combee leave"}
+- {who: GEODUDE, at: [141, 22], does: sleeps, path: [], face: down, shy: 3, why: "moved into the heap of road stone in spring; the road-mender works round it"}
+- {who: GEODUDE, at: [139, 22], does: stands, path: [], face: left, shy: 3, why: "the same heap"}
+- {who: CACTURNE, at: [131, 53], does: stands, path: [], face: down, shy: 3, why: "somebody put it in the barley to keep the birds off"}
+- {who: ROOKIDEE, at: [133, 54], does: stands, path: [], face: left, shy: 3, why: "is not kept off"}
+- {who: MILTANK, at: [74, 64], does: grazes, path: [], face: down, shy: 3, why: "down in the brook meadow till milking"}
+- {who: MILTANK, at: [72, 71], does: grazes, path: [], face: down, shy: 3, why: "the same"}
+- {who: LECHONK, at: [76, 53], does: grazes, path: [], face: down, shy: 3, why: "has the run of the yard"}
+- {who: LECHONK, at: [68, 52], does: sleeps, path: [], face: down, shy: 3, why: "has had it"}
+- {who: TYMPOLE, at: [63, 56], does: swims, path: [[68, 57]], face: right, shy: 3, why: "in the farm pond"}
+- {who: TYMPOLE, at: [67, 58], does: swims, path: [[62, 58]], face: left, shy: 3, why: "in the farm pond"}
+- {who: DEERLING, at: [35, 60], does: bolts, path: [], face: left, shy: 3, why: "in the barley at the wood end, where nobody looks"}
+- {who: DEERLING, at: [37, 62], does: bolts, path: [], face: left, shy: 3, why: "its twin"}

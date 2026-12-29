@@ -1,0 +1,37 @@
+# Who lives on map 612.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: DRILBUR, at: [40, 23], does: stands, path: [], face: up, shy: 3, why: "tunnels are its business: it started on the fall by itself the first night, and nobody's asked it to stop"}
+- {who: HELIOPTILE, at: [46, 26], does: sleeps, path: [], face: down, shy: 3, why: "flat out on the loop line: no train, no shade, hot iron"}
+- {who: HELIOPTILE, at: [48, 26], does: sleeps, path: [], face: right, shy: 3, why: "the same rail, one sleeper along"}
+- {who: MUDSDALE, at: [51, 35], does: sleeps, path: [], face: right, shy: 3, why: "in harness since Tuesday, asleep standing up, facing the gate because that's the way it was going"}
+- {who: MILTANK, at: [46, 34], does: stands, path: [], face: right, shy: 3, why: "the drover's: first of three, nose to tail, in a queue"}
+- {who: MILTANK, at: [45, 35], does: stands, path: [], face: right, shy: 3, why: "second"}
+- {who: BOUFFALANT, at: [42, 35], does: stands, path: [], face: right, shy: 3, why: "third, and it's sat down across the rails"}
+- {who: YAMPER, at: [40, 30], does: grazes, path: [], face: down, shy: 3, why: "went round every tent in the first week and found out who cooks"}
+- {who: MANDIBUZZ, at: [44, 30], does: flies, path: [[53, 27], [60, 25], [67, 29], [62, 35], [54, 36], [47, 34]], face: right, shy: 3, why: "goes round and round over the queue.  It can wait longer than they can"}
+- {who: MAGNEMITE, at: [24, 12], does: stands, path: [], face: right, shy: 3, why: "came to look at the magnet, and that was a month ago"}
+- {who: MAGNEMITE, at: [28, 13], does: stands, path: [], face: left, shy: 3, why: "the same"}
+- {who: NOSEPASS, at: [24, 21], does: stands, path: [], face: up, shy: 3, why: "has always pointed north.  On this hill north is wherever that thing is"}
+- {who: TIMBURR, at: [79, 12], does: walks, path: [[80, 12], [81, 12], [82, 12], [83, 12], [84, 12]], face: down, shy: 3, why: "carries sleepers up to the gap and goes back for another"}
+- {who: GURDURR, at: [80, 10], does: stands, path: [], face: down, shy: 3, why: "waits in the gap with nothing to stand on for the next sleeper"}
+- {who: CONKELDURR, at: [91, 12], does: stands, path: [], face: left, shy: 3, why: "foreman.  Nobody's told him the siding's shut and he isn't going to ask"}
+- {who: GEODUDE, at: [40, 48], does: stands, path: [], face: down, shy: 3, why: "went down the hill in a truck of ballast.  Third stone from the left"}
+- {who: GEODUDE, at: [42, 51], does: stands, path: [], face: left, shy: 3, why: "another"}
+- {who: GRAVELER, at: [36, 47], does: stands, path: [], face: right, shy: 3, why: "rolled down after the little ones and has been counting them since"}
+- {who: LYCANROC, at: [74, 41], does: sleeps, path: [], face: down, shy: 3, why: "the one cool place for a mile, and the pack has it"}
+- {who: ROCKRUFF, at: [72, 42], does: sleeps, path: [], face: right, shy: 3, why: "asleep against the warm side of the big one"}
+- {who: ROCKRUFF, at: [76, 43], does: stands, path: [], face: down, shy: 3, why: "its turn to keep watch on the wash"}
+- {who: DONPHAN, at: [88, 52], does: stands, path: [], face: down, shy: 3, why: "there's water a yard down under a dry stream if you know how to ask"}
+- {who: PHANPY, at: [90, 53], does: stands, path: [], face: left, shy: 3, why: "thirsty, being taught"}
+- {who: PHANPY, at: [85, 51], does: stands, path: [], face: right, shy: 3, why: "thirsty, not listening"}
+- {who: EXCADRILL, at: [35, 24], does: stands, path: [], face: right, shy: 3, why: "watches the young one dig and thinks it would have gone in from the side"}
+- {who: HELIOLISK, at: [50, 26], does: stands, path: [], face: right, shy: 3, why: "lies nearest the gate, with its frill up at the Directorate's yellow lights"}
+- {who: MAGNEMITE, at: [25, 14], does: stands, path: [], face: up, shy: 3, why: "came for the other two"}
+- {who: GEODUDE, at: [46, 51], does: stands, path: [], face: left, shy: 3, why: "rolled further than the others and is quietly pleased about it"}
+- {who: KLAWF, at: [99, 23], does: stands, path: [], face: down, shy: 3, why: "sits at the bottom of the face in the hour it has a shadow, waiting for something to have the same idea"}
+- {who: BRONZOR, at: [114, 20], does: stands, path: [], face: right, shy: 3, why: "hangs in front of the tunnel and hums back at it"}
+- {who: DEDENNE, at: [122, 23], does: stands, path: [], face: left, shy: 3, why: "has found where the wire goes into the ground"}
+- {who: EMOLGA, at: [14, 49], does: flies, path: [[20, 47], [24, 52], [17, 54]], face: right, shy: 3, why: "off the roof of the hut and down to the grass, all day"}
+- {who: EMOLGA, at: [16, 52], does: flies, path: [[22, 55], [15, 46]], face: right, shy: 3, why: "after the first one"}
+- {who: GROWLITHE, at: [60, 34], does: stands, path: [], face: left, shy: 3, why: "the Directorate's.  Knows every smell in the queue by now, and would let half of them through"}
+- {who: TRUBBISH, at: [33, 31], does: stands, path: [], face: right, shy: 3, why: "grew up behind the tents.  Give a queue three weeks and you get one of these"}
+- {who: TRUBBISH, at: [32, 30], does: stands, path: [], face: right, shy: 3, why: "or two"}

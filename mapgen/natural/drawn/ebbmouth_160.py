@@ -1,108 +1,105 @@
-"""Ebbmouth (160).  The idea: everything here faces the water.  The Ebb comes down through the middle of the town past two mills, under two bridges, and opens into a harbour with
-a timber quay round three sides of it; the streets are only the ways between one landing and the next.  0 the town, 2 the net-menders' bank, 4 the hill."""
+"""Ebbmouth (160).
+What you'd tell a friend: the river goes through the town twice.  Once down the middle, under the lock gates; and once round the back as a mill-race, past the clinic, along the wall of the Guild Hall, under the market and out through
+    a boat pool, and a boy races his toy boat down it against a Buizel.
+The one big thing: that water.  The Ebb down the middle and the race round behind it make the hall, the mill and the pier an island, and every street is only the way from one landing to the next.
+Who's here: a fishing port with its Guild on strike, so there's a fire and a bench and a Machoke with its arms folded, and the fish still have to be weighed.
+Small places: the pickets' fire outside the clinic; the tow-horse on the path to the Mill Quay; the race and the pool; the creek behind the net loft where the diver and the old boat are; the fish quay, with Seels under the scales;
+    the two whale's ribs the old whaler stands between; the mole, and a Slowpoke on the end of it.
+Heights: 0 the town, 2 the net-menders' bank, the hill in the corner, and along the bottom the back of the same tor the road runs under in Gullcry."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
-COVER = '''
-0-53| 0 #*60
-// ----- the net-menders' bank
-8-11| 2 .*22
-2| 6 .
-// ----- the towpath
-0-15| 27 .*5
-13-19| 18 .*14
-// ----- the west town
-19-26| 18 .*16
-21-25| 3 .*17
-25-34| 2 .*28
-31-37| 24 .*6
-35-41| 2 .*28
-36-50| 4 .*25
-44-53| 10 .*18
-// ----- the east bank
-7-9| 38 .*14
-10-13| 38 ..
-14-20| 38 .*19
-14-17| 53 .*6
-21-36| 37 .*20
-27-36| 36 .
-34-37| 54 .*6
-37-52| 48 .*10
-// ----- the Ebb
-0-18| 32 ~*6
-19-26| 34 ~~~~
-27| 32 ~*5
-28-36| 30 ~*6
-// ----- the harbour
-37-38| 30 ~*17
-39-42| 31 ~*22
-43-46| 31 ~*17
-47-50| 30 ~*17
-51-53| 28 ~*18
-// ----- streets
-16-17| 19 _*13
-14-31| 19 ___
-28-30| 8 _*22
-21-28| 6 ___
-22-28| 13 ___
-26-28| 27 ___
-30-53| 21 ___
-36-37| 8 _*13
-31-36| 16 __
-44-45| 6 _*15
-9-10| 5 _*17
-11| 19 ___
-28-30| 36 _*21
-16-30| 39 ___
-16-17| 38 _*16
-14-16| 45 ___
-27-28| 51 ___
-30-37| 54 ___
-35-36| 54 _*6
-7-16| 41 __
-// ----- wood inside the town
-16-19| 1 #*3
-31-34| 14 .
-38-39| 11 #*9
-40-43| 11 #*4
-46-49| 13 #*7
-22-24| 41 #*4
-19-23| 53 #*7
-38-41| 57 ###
-43| 11 .
-// ----- gardens
-26-27| 21 fff
-31| 30 .
-33| 38 hh
-18| 43 hhhh
-12| 38 .
-18| 21 .
-46| 5 hhh
-50| 9 hhh
-9| 24 .
-// ----- trees by hand
-33| 19 P
-25| 4 P
-39| 4 T
-32| 24 .
-43| 58 P
-51| 50 P
-21| 38 P
-34| 37 P
-47| 9 T
-'''
-KEY = dict(T='x_tree_snow', P='x_pine_snow', f=['fw_drift0', 'fw_drift1'])
-h = Sketch(60, 54, 52, rock('basalt'), "0-53| 0", COVER, KEY, wood=['x_tree_snow', 'x_pine_snow', 'x_tree_snow'], water=('auto', 'Sea deep', 'rejuvenation'), roads=[('auto', 'Packed Snow', 'pf')], steps='basalt', tall=8331, shade='s', hedge='snow', ground=10395)
-for i in range(2): h.level(2 - i, (0, 24 + i, 12 + i))
-for i in range(4): h.raise_(1 + i, h.box(46 + i, 0, 59, 7 - i)); h.raise_(1 + i, h.box(53 + i, 0, 59, 12 - i))
-h.settle(); h.flight(19, 12, 3, 2, 'basalt')
-h.planks(28, 0, 31, 15, 'pier'); h.planks(31, 16, 38, 17, 'pier'); h.planks(29, 28, 36, 30, 'pier')
-h.planks(26, 37, 31, 41, 'pier'); h.planks(28, 42, 30, 49, 'pier'); h.planks(36, 37, 47, 38, 'pier'); h.planks(37, 39, 38, 44, 'pier'); h.planks(43, 39, 44, 43, 'pier'); h.planks(48, 41, 53, 42, 'pier'); h.planks(48, 43, 49, 50, 'pier')
-for n, x, y in (('wb_short', 6, 8), ('wb_hut', 14, 8), ('wb_pc', 7, 20), ('wb_long2', 14, 21), ('wb_inn', 28, 25), ('wb_long3', 9, 35), ('wb_smoke', 7, 43), ('wb_hut', 27, 36), ('wb_short', 42, 6), ('wb_inn', 46, 13), ('wb_long3', 52, 26)): h.house(n, x, y)
-h.lay(160, 40, 30, 54, 36, skip={4852, 4853, 4854})
-for n, x, y in (('eb_wheel1', 34, 2), ('eb_wheel1', 31, 32), ('eb_intake', 26, 37), ('df_sluice', 33, 19), ('df_sluice', 36, 19), ('fw_stall_i', 10, 25), ('fw_stall_e', 14, 24), ('fw_stall_i', 17, 31), ('pf_beacon', 23, 26), ('pf_beacon', 38, 31), ('fw_brazier', 12, 22), ('fw_brazier', 31, 26), ('fw_brazier', 49, 14), ('fw_brazier', 4, 29), ('pf_wlamp', 24, 32), ('pf_wlamp', 25, 41), ('pf_wlamp', 18, 14), ('pf_wlamp', 38, 12), ('pf_wlamp', 38, 25), ('pf_wlamp', 24, 47), ('pf_wlamp', 53, 44),
-                ('pf_signpost', 30, 1), ('pf_signpost', 22, 16), ('pf_signpost', 24, 45), ('pf_signpost', 26, 37), ('pf_signpost', 27, 39), ('pf_signpost', 57, 34), ('pf_pcsign', 9, 21), ('hb_banner', 48, 14), ('fw_ban_i', 43, 14), ('sh_crates', 25, 10), ('sh_crates', 18, 6), ('fw_sled', 16, 9), ('fw_rack', 8, 45), ('fw_rack', 10, 45), ('fw_rack', 15, 32), ('fw_rack', 17, 51), ('fw_boat_over', 9, 48), ('fw_boat_over', 25, 47), ('hb_barrel2', 25, 44), ('hb_barrels', 27, 45),
-                ('hb_boat2', 39, 41), ('hb_boat1', 34, 41), ('hb_boat3', 45, 41), ('hb_boat2', 40, 45), ('fw_boat', 33, 47), ('fw_boat', 43, 49), ('hb_boat4', 49, 39), ('hb_boat1', 50, 43), ('pf_sigpole', 52, 35), ('hb_tubs', 53, 49), ('fw_smoke_w', 7, 36), ('fw_smoke_w', 54, 18), ('fw_wood', 12, 45), ('fw_wood', 47, 20), ('bs_stack2', 30, 50), ('fw_floe0', 35, 51), ('fw_floe1', 41, 52)):
-    if n in K.STAMPS: h.put(n, x, y)
-    else: print('no', n)
+
+d = Canvas(60, 54, '#'); R = lambda *p: d.area('.', *p)
+# ---- the net-menders' bank
+R((2, 7), (18, 7), (19, 9), (19, 12), (2, 12)); R((5, 2), (8, 2), (8, 8), (5, 8)); R((8, 5), (13, 5), (13, 8), (8, 8))
+# ---- the west town, under it
+R((16, 13), (24, 14), (24, 20), (22, 24), (24, 28), (24, 38), (12, 38), (12, 36), (2, 36), (2, 28), (3, 21), (13, 20), (16, 16)); R((3, 36), (23, 36), (23, 50), (24, 54), (19, 54), (17, 52), (8, 52), (4, 50), (3, 46), (2, 40))
+# ---- the island between the race and the river
+R((28, -1), (33, -1), (33, 40), (24, 40), (24, 26), (32, 26), (32, 18), (23, 18), (23, 15), (28, 14)); R((22, 38), (32, 38), (32, 47), (22, 47))
+# ---- the east bank
+R((37, 6), (47, 6), (52, 14), (60, 14), (60, 38), (35, 38), (35, 30), (38, 22))
+d.area('#', (41, 24), (45, 23), (45, 27), (41, 27)); d.area('#', (2, 21), (5, 22), (5, 25), (2, 26)); d.area('.', (23, 50), (25, 50), (25, 54), (23, 54)); d.area('#', (57, 21), (60, 21), (60, 27), (57, 26)); d.area('#', (58, 28), (60, 28), (60, 33), (58, 33)); d.area('#', (53, 14), (56, 14), (55, 16), (53, 16))
+# ---- the Ebb, and the harbour it makes
+d.area('~', (32, -1), (38, -1), (38, 9), (39, 13), (39, 19), (38, 22), (38, 27), (37, 31), (36, 34), (36, 40), (30, 40), (30, 31), (33, 29), (33, 19), (32, 15)); d.area('~', (31, 11), (34, 11), (34, 14), (31, 14))
+d.area('~', (30, 38), (60, 38), (60, 52), (54, 52), (46, 52), (38, 51), (31, 52), (27, 50), (24, 50), (24, 47), (27, 46), (29, 44), (32, 44), (32, 39))
+d.area('%', (38, 42), (47, 41), (48, 47), (52, 50), (60, 50), (60, 39), (58, 39), (58, 51), (44, 50), (36, 48), (35, 44), on='~')
+# ---- the race: off the river above the lock, round the back of the hall, under the market, through the boat pool and out by the south bridge
+d.run('~', 3, (33, 12.5), (25.5, 12.5), (25.5, 17), (23.5, 19.5)); d.run('~', 2, (23, 18), (23, 32)); d.run('~', 3, (22.5, 31), (20.5, 36), (20.5, 46), (22, 48.5), (27, 48.5))
+d.area('~', (22, 43), (22, 48), (18, 49), (14, 48), (13, 46), (15, 44))
+# ---- the creek behind the nets, that comes in from the holms
+d.area('~', (60, 17), (55, 17), (53, 18), (50, 18), (50, 20), (54, 21), (60, 21))
+# ---- the stones: the market, the hall's front, the fish quay
+d.area('_', (4, 28), (8, 27), (24, 27), (24, 31), (18, 32), (18, 31), (4, 31)); d.area('_', (25, 27), (32, 27), (32, 31), (30, 32), (25, 32)); d.area('_', (38, 28), (57, 28), (58, 30), (58, 37), (55, 37), (55, 35), (41, 35), (40, 33), (38, 31))
+# ---- lanes, trodden in the snow
+d.run('=', 3, (29.5, -1), (29.5, 9), (29.5, 16.5), (25, 16.5), (21, 16.5), (16.5, 14.5), (16.5, 14), off='~'); d.run('=', 2, (21, 17), (21, 27)); d.run('=', 2, (5, 10.5), (10, 10), (14, 11), (16.5, 11)); d.run('=', 3, (16.5, 9), (16.5, 12))
+d.run('=', 2, (7.5, 21), (7.5, 27)); d.run('=', 2, (14.5, 22), (16, 24), (16, 27)); d.run('=', 2, (24, 32), (24.5, 38)); d.run('=', 2, (17.5, 31), (17.5, 36), (13, 37), (12, 41), (8, 45), (8, 48), (12, 50), (18, 51), (21, 51)); d.run('=', 2, (18, 37), (18, 37)); d.run('=', 3, (22, 46), (22, 54)); d.run('=', 2, (4, 37), (13, 37))
+d.run('=', 3, (39, 16.5), (52, 16.5)); d.run('=', 2, (46.5, 14), (46.5, 16)); d.run('=', 2, (39.5, 16), (39.5, 13), (39, 8), (43, 7.5)); d.run('=', 2, (40, 17), (40, 23), (39.5, 28)); d.run('=', 2, (52.5, 27), (52.5, 28)); d.run('=', 2, (50, 16.5), (58, 16)); d.run('=', 2, (57, 36), (60, 36))
+# ---- the pool the ice-fisher has
+d.area('+', (13, 31), (17, 31), (17, 33), (13, 33))
+COVER = d.text()
+KEY = {}
+h = Sketch(60, 54, 52, rock('basalt'), "0-53| 0", COVER, KEY, wood=['x_pine_snow', 'x_tree_snow'], water=('auto', 'Still water snow', 'reborn'), roads=[('street', 'slate'), ('auto', 'Packed Snow', 'pf'), ('auto', 'Frozen Pond', 'pf')], steps='basalt', tall=8331, shade='s', hedge='snow', ground=10395, pond=('auto', 'Sea deep', 'rejuvenation'))
+mass(h, 0, 2, (-4, -4), (20, -4), (21, 3), (20, 8), (20, 14), (-4, 14))                       # the bank
+mass(h, 0, 5, (49, -4), (64, -4), (64, 14), (57, 14), (55, 11), (53, 9), (53, 5), (50, 2))     # the hill the holms start behind
+mass(h, 0, 4, (25, 58), (25, 52), (29, 51), (32, 52), (35, 50), (38, 50), (40, 51.5), (44, 52), (46, 50), (51, 50), (53, 52), (56, 52), (58, 51), (64, 51), (64, 58)); # the back of the tor
+mass(h, 0, 4, (-4, 58), (-4, 50), (4, 50), (6, 52), (10, 51), (13, 53), (17, 52), (19, 53), (19, 58))
+h.settle(); h.ht = sum(ND.binary_opening(np.pad(h.ht >= n, 2, mode='edge'), np.ones((2, 2)))[2:-2, 2:-2].astype(int) for n in range(1, 8)); h.settle()       # no spur of rock one tile thin
+h.wet &= h.ht == 0; h.rocky |= h.ht > 2; h.rocky[50:] |= h.ht[50:] > 0; h.wild &= ~h.rocky
+h.flight(15, 12, 3, 2, 'basalt')
+h.planks(31, 16, 39, 17, 'pier'); h.planks(33, 28, 38, 30, 'pier'); h.planks(23, 15, 27, 17, 'pier'); h.planks(28, 11, 30, 13, 'pier'); h.planks(22, 27, 24, 32, 'pier'); h.planks(18, 36, 23, 37, 'pier'); h.planks(21, 46, 23, 50, 'pier')
+h.planks(23, 38, 29, 39, 'pier'); h.planks(23, 40, 31, 43, 'pier'); h.planks(36, 35, 54, 38, 'pier'); h.planks(55, 38, 57, 48, 'pier'); h.planks(50, 44, 54, 48, 'pier'); h.planks(56, 16, 58, 18, 'pier')
+for n, x, y in (('wb_short', 6, 8), ('wb_hut', 14, 8), ('wb_pc', 7, 20), ('wb_long2', 14, 21), ('wb_long', 28, 25), ('wb_long3', 9, 35), ('wb_smoke', 7, 43), ('wb_hut', 27, 36), ('wb_long', 42, 6), ('wb_inn', 46, 13), ('wb_long3', 52, 26)): h.house(n, x, y)
+for y, t in ((34, 'fw_pal_h'), (37, 'fw_pal_h')): h.tile(t, (59, y))                          # nobody walks round the gate
+for n, x, y in (
+        # signs
+        ('pf_signpost', 30, 1), ('pf_signpost', 22, 16), ('pf_signpost', 24, 45), ('pf_signpost', 27, 39), ('pf_signpost', 57, 34), ('pf_pcsign', 9, 21),
+        # the two mills, the lock, and what the Directorate has put in the way
+        ('eb_wheel1', 35, 3), ('eb_wheel1', 30, 33), ('eb_intake', 26, 37), *(('df_sluice', x, 18) for x in (33, 34, 35, 36, 37, 38)), ('hb_shed', 41, 18), ('hb_banner', 48, 14), ('fw_ban_i', 44, 13), ('fw_brazier', 49, 14),
+        # the bank
+        ('hb_washline', 9, 6), ('fw_wood', 9, 8), ('pf_p_net', 17, 7), ('fw_sled', 1, 11),
+        # the market, the pickets' fire
+        ('fw_stall_i', 12, 25), ('hb_fish', 18, 26), ('hb_barrel2', 11, 26), ('fw_brazier', 6, 25), ('fw_ban_i', 10, 24), ('pf_logbench', 4, 27), ('pf_bellpost', 32, 26), ('fw_brazier', 25, 26),
+        # the anglers and the smokery
+        ('fw_rack', 14, 34), ('fw_rack', 3, 38), ('fw_rack', 11, 42), ('fw_wood', 2, 42), ('fw_wood', 2, 41), ('fw_smoke_w', 9, 37), ('fw_boat_over', 4, 45), ('fw_boat_over', 9, 48), ('hb_barrel', 11, 39), ('pf_p_net', 13, 39), ('pf_p_net', 13, 42), ('hb_post1', 14, 43), ('fw_rack', 13, 50),
+        # the west quay
+        ('hb_barrel2', 23, 41), ('hb_cask', 24, 42), ('pf_wlamp', 31, 41), ('pf_wlamp', 25, 33), ('pf_wlamp', 38, 25), ('pf_wlamp', 19, 33), ('pf_wlamp', 40, 13), ('fw_boat_over', 25, 44), ('hb_boat2', 14, 45), ('hb_boat3', 17, 47),
+        # the fish quay
+        ('hb_crane', 38, 31), ('hb_tubs', 41, 31), ('hb_fishstall', 45, 31), ('hb_crates4', 50, 34), ('hb_boxes', 51, 32), ('hb_barrels', 53, 32), ('pf_sigpole', 52, 35), ('wr_tripod', 37, 34), ('pf_whalebone', 55, 31), ('pf_whalebone', 58, 31),
+        # the mole and the yard on it
+        ('hb_wheelhouse', 52, 43), ('fw_boat', 51, 47), ('x_boulder_basalt', 58, 39), ('x_boulder_basalt', 58, 42), ('x_boulder_basalt', 58, 45), ('pf_beacon', 47, 50), ('x_boulder_basalt', 26, 52), ('x_boulder_basalt', 9, 52),
+        # nets
+        ('pf_p_net', 56, 22), ('pf_p_net', 56, 25), ('hb_boat3', 51, 18), ('fw_wood', 46, 19),
+        # on the water
+        ('hb_boat1', 33, 9), ('hb_boat2', 39, 39), ('hb_boat1', 43, 39), ('hb_boat4', 48, 39), ('hb_boat3', 33, 42), ('fw_boat', 35, 46), ('hb_buoy2', 45, 45), ('hb_posts3', 36, 39), ('hb_posts3', 53, 39), ('hb_posts3', 30, 45)): h.put(n, x, y)
+for n, x, y in (('x_pine_snow', 11, 22), ('x_pine_snow', 12, 23), ('x_pine_snow', 10, 38), ('x_pine_snow', 36, 32), ('x_pine_snow', 0, 9), ('x_pine_snow', 50, 6), ('x_tree_snow', 1, 49), ('x_pine_snow', 13, 16)): h.tree(n, x, y)
+for n, *at in (('fw_reeds0', (25, 50), (27, 50), (53, 20), (58, 20), (13, 48)), ('fw_reeds1', (26, 50), (55, 20), (57, 20), (54, 15), (15, 43))):
+    for x, y in at: h.put(n, x, y)
+for n, *at in (('fw_hole_t', (13, 32),), ('fw_crack1', (15, 31),), ('hb_bollard0', (28, 4), (28, 9), (31, 7), (39, 38), (44, 38), (54, 41), (55, 43)), ('hb_rope', (41, 38), (25, 43), (28, 7)), ('hb_keg', (54, 34),), ('cs_wrack1', (26, 46), (28, 44)), ('cs_wrack3', (29, 52),), ('cs_wrockb0', (42, 50), (54, 50), (32, 50)), ('cs_wrockb1', (59, 41), (44, 51)), ('cv_nest', (36, 53), (39, 53), (50, 53), (51, 52)), ('fw_floe0', (40, 48), (58, 49)), ('fw_floe1', (36, 44),), ('fw_drift1', (12, 45), (48, 24)), ('fw_drift0', (3, 24),)):
+    for q in at: h.tile(n, q)
+# ---- who lives here
+for who, x, y, does, path, face, why in (
+    # the river
+    ('MUDSDALE', 29, 10, 'walks', ((29, 6),), 'up', 'the tow-horse: hauling the barge on the river beside it up to the Mill Quay, and losing a step every time the tide turns'),
+    ('BIBAREL', 26, 13, 'swims', ((25, 12), (26, 12)), 'left', 'it lives where the race begins and would like to stop it up'),
+    ('GOLDUCK', 35, 21, 'swims', ((35, 26), (34, 23)), 'down', 'in the slack under the lock gates, where the fish wait to be let up'),
+    ('STOUTLAND', 10, 10, 'sleeps', (), 'right', 'the Reyes dog, on the path, where it can hear the door'),
+    # the market
+    ('GLAMEOW', 15, 26, 'stands', (), 'left', "round the side of the eel stall, where the eel man can't see it"), ('MACHOKE', 10, 27, 'stands', (), 'left', 'on strike with the rest of them, arms folded'),
+    ('CRABRAWLER', 6, 28, 'stands', (), 'right', "it isn't in the Guild. It just likes the shouting"),
+    # the anglers, the smokery, the pool
+    ('PIPLUP', 15, 33, 'stands', (), 'left', "the ice-fisher's: it is meant to be watching the line"), ('TORKOAL', 11, 41, 'sleeps', (), 'left', "the smokery's other chimney"),
+    ('BUIZEL', 20, 39, 'swims', ((20, 45), (19, 45)), 'down', "racing the boy's boat down the mill-race. It lets the boat win"), ('WOOPER', 18, 43, 'stands', (), 'down', 'at the finishing line'),
+    # the south bridge
+    ('PSYDUCK', 25, 48, 'swims', ((28, 48), (26, 47)), 'right', 'looking for an egg'), ('PSYDUCK', 24, 52, 'stands', (), 'left', 'it has found out who has the egg, and is working up to asking'),
+    # the creek
+    ('SHELLDER', 58, 17, 'stands', (), 'left', 'it follows the diver home'),
+    # the fish quay
+    ('BEARTIC', 41, 36, 'walks', ((44, 36), (44, 37)), 'right', 'crane to scales, crane to scales'), ('PELIPPER', 48, 35, 'stands', (), 'up', 'it has its eye on the end tank'),
+    ('SEEL', 46, 42, 'swims', ((44, 42), (47, 43)), 'up', 'under the scales with its mouth open'), ('SEEL', 41, 42, 'swims', ((42, 43), (40, 43)), 'up', 'the same trick, less practised'),
+    # the harbour
+    ('WAILMER', 40, 46, 'swims', ((44, 48), (38, 47)), 'right', "round and round the harbour. It got in on a spring tide and hasn't thought to leave"), ('WINGULL', 34, 49, 'flies', ((40, 43), (48, 46), (41, 50)), 'up', 'after whatever the boats drop'),
+    ('SLOWPOKE', 56, 47, 'stands', (), 'right', 'fishing off the end of the mole with its own tail'), ('CRAMORANT', 39, 52, 'stands', (), 'up', 'the first of the cliff birds, on the back of the tor, seeing what came in')):
+    h.life(who, x, y, does, path, face, why)
+WAIVE = [(7, 43)]          # the smokery's door is locked and says so; you can walk up to it now
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

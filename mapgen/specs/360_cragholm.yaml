@@ -23,7 +23,7 @@ metadata:
   - 2
   BattleBack: rocky
 biome: town
-tileset: 56
+tileset: 60
 rubric: true
 events:
 - type: sign

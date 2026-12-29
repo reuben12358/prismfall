@@ -1,0 +1,19 @@
+# Who lives on map 621.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: GRIMER, at: [10, 20], does: swims, path: [[10, 21], [12, 22]], face: down, shy: 3, why: "wades up to the mouth of the adit, where the brine comes out warm, and lets it run over him"}
+- {who: GULPIN, at: [23, 29], does: stands, path: [], face: left, shy: 3, why: "sits where the blue brook goes over the edge with his mouth open"}
+- {who: GLIGAR, at: [24, 12], does: flies, path: [[31, 17], [36, 13], [31, 17]], face: down, shy: 3, why: "drops off the ledge, crosses the pinch without a wingbeat, and climbs the other wall"}
+- {who: SKWOVET, at: [29, 7], does: bolts, path: [], face: left, shy: 3, why: "is robbing the fisherman's cask.  Dunn doesn't eat what's in it either, but he hasn't told her"}
+- {who: TORKOAL, at: [61, 27], does: stands, path: [], face: up, shy: 3, why: "breathes into the kiln.  It's his fire: the char-burner only shovels"}
+- {who: MUDBRAY, at: [52, 31], does: walks, path: [[51, 37], [52, 41], [55, 46]], face: down, shy: 3, why: "brings bones up from the Charwell road to the kiln and goes back for more"}
+- {who: SANDSHREW, at: [66, 31], does: stands, path: [], face: down, shy: 3, why: "drinks from the last bed, the clean one"}
+- {who: FLAAFFY, at: [64, 31], does: stands, path: [], face: right, shy: 3, why: "is next at the clean bed, and waits"}
+- {who: EKANS, at: [62, 31], does: stands, path: [], face: right, shy: 3, why: "is behind the Flaaffy and leaves her alone: nobody fights in the queue"}
+- {who: TRUBBISH, at: [29, 51], does: grazes, path: [], face: down, shy: 3, why: "picks through what the foundry threw in the river"}
+- {who: TRUBBISH, at: [24, 51], does: stands, path: [], face: right, shy: 3, why: "has found something and is not going to share it"}
+- {who: MASCHIFF, at: [65, 44], does: stands, path: [], face: left, shy: 3, why: "is digging for the bone he buried, half a yard from where it is"}
+- {who: MASCHIFF, at: [63, 43], does: sleeps, path: [], face: down, shy: 3, why: "sleeps on his own bones, so that nobody has to look for them"}
+- {who: AZUMARILL, at: [66, 7], does: swims, path: [[64, 7], [65, 6]], face: left, shy: 3, why: "found the last clean water on the Leach and doesn't leave it"}
+- {who: AZURILL, at: [65, 10], does: grazes, path: [], face: down, shy: 3, why: "has never seen the river, and thinks this is one"}
+- {who: AZURILL, at: [61, 8], does: stands, path: [], face: right, shy: 3, why: "is being called in and pretends not to hear"}
+- {who: DRIFLOON, at: [41, 28], does: flies, path: [[36, 36], [39, 44], [37, 36]], face: down, shy: 3, why: "goes down the gorge on the air over the water"}
+- {who: GOLETT, at: [48, 11], does: stands, path: [], face: down, shy: 3, why: "stands at the brink where somebody left him to keep watch.  The somebody has been gone six hundred years"}

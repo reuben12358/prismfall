@@ -25,7 +25,7 @@ metadata:
   BattleBack: forest
 biome: forest
 rubric: true
-tileset: 53
+tileset: 60
 events:
 - type: event
   name: East Trail to Looking-Glass Wood 1

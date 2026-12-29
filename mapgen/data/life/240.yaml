@@ -1,0 +1,23 @@
+# Who lives on map 240.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SALAMENCE, at: [33, 4], does: flies, path: [[41, 6], [30, 14], [38, 24], [44, 12]], face: down, shy: 3, why: "banking; keep your chin down"}
+- {who: BAGON, at: [42, 8], does: stands, path: [], face: down, shy: 3, why: "going to jump off the rim and fly, like every morning"}
+- {who: MACHOKE, at: [33, 8], does: walks, path: [[15, 8]], face: left, shy: 3, why: "ore from the shed to the Foundry, forty times a day"}
+- {who: TIMBURR, at: [35, 8], does: walks, path: [[17, 8]], face: left, shy: 3, why: "the same, with a smaller piece"}
+- {who: MAGMAR, at: [24, 6], does: stands, path: [], face: up, shy: 3, why: "warming its hands at the biggest fire in town"}
+- {who: TINKATINK, at: [37, 13], does: stands, path: [], face: right, shy: 3, why: "choosing something from the cart; it has been asked not to"}
+- {who: FRAXURE, at: [37, 23], does: stands, path: [], face: right, shy: 3, why: "fourth bout"}
+- {who: CHARMELEON, at: [39, 23], does: stands, path: [], face: left, shy: 3, why: "fourth bout, and winning"}
+- {who: AXEW, at: [37, 17], does: stands, path: [], face: down, shy: 3, why: "watching its brother lose"}
+- {who: MAGBY, at: [39, 16], does: stands, path: [], face: down, shy: 3, why: "shouting"}
+- {who: TEPIG, at: [40, 17], does: stands, path: [], face: down, shy: 3, why: "shouting something else"}
+- {who: TORKOAL, at: [26, 23], does: sleeps, path: [], face: left, shy: 3, why: "it is what boils the water"}
+- {who: HOUNDOUR, at: [13, 24], does: stands, path: [], face: up, shy: 3, why: "waiting for yesterday's bread to become the day before's"}
+- {who: GROWLITHE, at: [12, 22], does: sleeps, path: [], face: down, shy: 3, why: "has given up waiting"}
+- {who: FLETCHLING, at: [9, 27], does: grazes, path: [], face: down, shy: 3, why: "picking about in the fireweed"}
+- {who: PAWNIARD, at: [10, 35], does: stands, path: [], face: left, shy: 3, why: "testing one; it is adequate"}
+- {who: HONEDGE, at: [16, 38], does: stands, path: [], face: down, shy: 3, why: "on the doorstep of Excellent Swords; it is not for sale and has not been told"}
+- {who: MUDSDALE, at: [25, 36], does: stands, path: [], face: left, shy: 3, why: "brought the wagon up from the Pyre Road"}
+- {who: CARKOL, at: [40, 39], does: walks, path: [[24, 39]], face: left, shy: 3, why: "delivers itself, and takes the empties"}
+- {who: ARON, at: [34, 37], does: stands, path: [], face: up, shy: 3, why: "eating a lopsided horseshoe"}
+- {who: LITWICK, at: [25, 14], does: stands, path: [], face: down, shy: 3, why: "comes out for the bell"}
+- {who: DRUDDIGON, at: [4, 9], does: sleeps, path: [], face: right, shy: 3, why: "the Keep's; asleep on duty, with one eye"}

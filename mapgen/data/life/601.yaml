@@ -1,0 +1,33 @@
+# Who lives on map 601.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: HOUNDSTONE, at: [32, 12], does: sleeps, path: [], face: left, shy: 3, why: "lies where the head ought to be.  It isn't here, and nobody's found it, and the dog won't say"}
+- {who: GREAVARD, at: [33, 15], does: stands, path: [], face: right, shy: 3, why: "sits by the road with its light on and gets up for everybody who goes past, in case"}
+- {who: DURANT, at: [24, 33], does: walks, path: [[28, 33], [29, 36]], face: down, shy: 3, why: "out of the hole in the bone and off to the grass"}
+- {who: DURANT, at: [27, 33], does: walks, path: [[29, 34], [29, 38]], face: down, shy: 3, why: "the one in front of it, or behind, they never sort it out"}
+- {who: DURANT, at: [28, 37], does: walks, path: [[28, 34], [25, 33]], face: up, shy: 3, why: "on the way home with something"}
+- {who: HEATMOR, at: [26, 36], does: stands, path: [], face: up, shy: 3, why: "found the door on Monday.  Has been sitting outside it since with its mouth open"}
+- {who: MANDIBUZZ, at: [64, 25], does: stands, path: [], face: down, shy: 3, why: "stands over the nest and watches the stair"}
+- {who: VULLABY, at: [62, 26], does: stands, path: [], face: down, shy: 3, why: "trying on a bone"}
+- {who: VULLABY, at: [61, 27], does: stands, path: [], face: right, shy: 3, why: "wants that bone"}
+- {who: SIGILYPH, at: [28, 20], does: flies, path: [[23, 36], [20, 56], [19, 76], [21, 96], [28, 112], [44, 100], [47, 76], [46, 44], [44, 20]], face: down, shy: 3, why: "goes all the way round the animal once a day, at the same time, and has since before there was a road"}
+- {who: GOLETT, at: [33, 60], does: stands, path: [], face: down, shy: 3, why: "one side of the gate"}
+- {who: GOLETT, at: [40, 60], does: stands, path: [], face: down, shy: 3, why: "the other side.  They've never been seen to move and there are tracks"}
+- {who: COPPERAJAH, at: [37, 93], does: stands, path: [], face: left, shy: 3, why: "in harness, waiting to be told the cart is full"}
+- {who: CUFANT, at: [42, 94], does: stands, path: [], face: up, shy: 3, why: "too small for the harness.  Leans on a block to help, and the block has not noticed"}
+- {who: MUDBRAY, at: [46, 67], does: stands, path: [], face: up, shy: 3, why: "unhitched, and eating what the wagon had in it"}
+- {who: MUDBRAY, at: [49, 68], does: sleeps, path: [], face: right, shy: 3, why: "already eaten"}
+- {who: FLAAFFY, at: [62, 71], does: stands, path: [], face: left, shy: 3, why: "lights the camp at night, and knows it, and has the best place at the fire"}
+- {who: MEOWTH, at: [54, 71], does: stands, path: [], face: right, shy: 3, why: "came with the last caravan and will leave with the next one that has fish"}
+- {who: SANDACONDA, at: [12, 62], does: sleeps, path: [], face: down, shy: 3, why: "wound up between two of the blades, on the side the sun goes to last"}
+- {who: SILICOBRA, at: [13, 70], does: stands, path: [], face: up, shy: 3, why: "being shown how"}
+- {who: SANDSHREW, at: [55, 98], does: bolts, path: [], face: down, shy: 3, why: "digs under the bench when nobody is sitting on it"}
+- {who: SANDSHREW, at: [51, 108], does: bolts, path: [], face: right, shy: 3, why: "lives under the stair"}
+- {who: VESPIQUEN, at: [27, 115], does: stands, path: [], face: down, shy: 3, why: "there's a nest in the last joint but one.  Out of the strong came something sweet"}
+- {who: COMBEE, at: [28, 114], does: flies, path: [[31, 105], [28, 102], [26, 105]], face: up, shy: 3, why: "to the gold grass and back.  There is always something in flower in there"}
+- {who: COMBEE, at: [26, 114], does: flies, path: [[33, 102], [30, 99], [25, 103]], face: up, shy: 3, why: "same way, a bit behind"}
+- {who: COMBEE, at: [30, 103], does: flies, path: [[32, 101], [27, 112], [28, 114]], face: down, shy: 3, why: "on the way home, full"}
+- {who: KECLEON, at: [60, 67], does: stands, path: [], face: down, shy: 3, why: "keeps a shop at the front of the red tent, and is quite sure nobody can see it"}
+- {who: SKORUPI, at: [46, 29], does: bolts, path: [], face: down, shy: 3, why: "lives where the rib was, because the sand is still loose"}
+- {who: NACLSTACK, at: [12, 91], does: stands, path: [], face: right, shy: 3, why: "sweats salt when the sun is on it, and the sun is on it"}
+- {who: NACLI, at: [11, 93], does: stands, path: [], face: right, shy: 3, why: "trying to"}
+- {who: MUDBRAY, at: [13, 92], does: stands, path: [], face: left, shy: 3, why: "got loose from the camp the night before last and has found something to lick"}
+- {who: KLAWF, at: [48, 97], does: stands, path: [], face: up, shy: 3, why: "waits under the end of the rib for whatever runs along it and drops off"}

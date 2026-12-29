@@ -1,0 +1,46 @@
+# Who lives on map 280.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SCYTHER, at: [63, 57], does: walks, path: [[63, 60], [62, 64]], face: down, shy: 3, why: "cuts the path from the footbridge every morning, and every evening the roses have shut it again"}
+- {who: SKIDDO, at: [57, 66], does: grazes, path: [], face: down, shy: 3, why: "eats the roses from the bottom end; it has made no difference"}
+- {who: GOGOAT, at: [70, 63], does: stands, path: [], face: left, shy: 3, why: "eats them from the other side"}
+- {who: COMBEE, at: [60, 56], does: flies, path: [[66, 55], [66, 62], [58, 61]], face: down, shy: 3, why: "too much to carry"}
+- {who: COMBEE, at: [68, 30], does: flies, path: [[66, 27], [70, 32], [72, 29]], face: down, shy: 3, why: "too much to carry"}
+- {who: COMBEE, at: [57, 16], does: flies, path: [[61, 13], [62, 19], [56, 21]], face: down, shy: 3, why: "too much to carry"}
+- {who: VESPIQUEN, at: [71, 78], does: stands, path: [], face: left, shy: 3, why: "has told them all to stop, and nobody is listening"}
+- {who: COMBEE, at: [66, 78], does: sleeps, path: [], face: down, shy: 3, why: "so full it fell off"}
+- {who: RIBOMBEE, at: [56, 63], does: sleeps, path: [], face: down, shy: 3, why: "so full it fell off too"}
+- {who: ROSERADE, at: [79, 20], does: stands, path: [], face: up, shy: 3, why: "the Queen's own: ties back the red bed, and has run out of string"}
+- {who: FLORGES, at: [92, 16], does: stands, path: [], face: left, shy: 3, why: "does the other three, and does not see the difficulty"}
+- {who: CHESNAUGHT, at: [69, 12], does: stands, path: [], face: down, shy: 3, why: "stands at the Queen's gate opposite the serjeant, and has roses growing on it"}
+- {who: PIDOVE, at: [67, 14], does: bolts, path: [], face: right, shy: 3, why: "drinks at the fountain, when there is nobody by"}
+- {who: PIDOVE, at: [73, 14], does: bolts, path: [], face: left, shy: 3, why: "drinks at the fountain, when there is nobody by"}
+- {who: PIDOVE, at: [75, 20], does: bolts, path: [], face: up, shy: 3, why: "drinks at the fountain, when there is nobody by"}
+- {who: COMFEY, at: [29, 21], does: flies, path: [[27, 21], [31, 21], [31, 25], [27, 24]], face: down, shy: 3, why: "brings flowers to every one of them, and has never been able to take any away"}
+- {who: COMFEY, at: [29, 27], does: flies, path: [[26, 27], [31, 26]], face: down, shy: 3, why: "does the bottom row"}
+- {who: SPRITZEE, at: [24, 28], does: stands, path: [], face: right, shy: 3, why: "comes for the smell"}
+- {who: CHIMECHO, at: [17, 27], does: flies, path: [[22, 27], [12, 27]], face: down, shy: 3, why: "rings when the door opens"}
+- {who: FURFROU, at: [85, 35], does: stands, path: [], face: down, shy: 3, why: "is being taken for a walk, as soon as somebody comes out"}
+- {who: FURFROU, at: [89, 36], does: stands, path: [], face: left, shy: 3, why: "has been clipped to match the hedge and is ashamed"}
+- {who: DELCATTY, at: [80, 39], does: sleeps, path: [], face: down, shy: 3, why: "has the sun here till four and does not intend to share it"}
+- {who: MUDSDALE, at: [21, 47], does: stands, path: [], face: up, shy: 3, why: "tied to the rail outside the stable while somebody has a drink"}
+- {who: RAPIDASH, at: [24, 46], does: stands, path: [], face: up, shy: 3, why: "tied to the rail, a little further from the hay"}
+- {who: YAMPER, at: [31, 47], does: walks, path: [[36, 46], [27, 46]], face: right, shy: 3, why: "sees everybody off the Bridleway and comes back"}
+- {who: SWANNA, at: [71, 51], does: swims, path: [[84, 53], [68, 51]], face: left, shy: 3, why: "takes them up as far as the bend and back, every day"}
+- {who: DUCKLETT, at: [74, 51], does: swims, path: [[87, 53], [70, 50]], face: left, shy: 3, why: "first"}
+- {who: DUCKLETT, at: [77, 52], does: swims, path: [[90, 54], [73, 51]], face: left, shy: 3, why: "second"}
+- {who: DUCKLETT, at: [81, 80], does: swims, path: [[88, 80]], face: right, shy: 3, why: "was here when it was a moat"}
+- {who: DUCKLETT, at: [87, 81], does: swims, path: [[80, 80]], face: left, shy: 3, why: "the same"}
+- {who: LOTAD, at: [12, 53], does: swims, path: [[20, 54], [6, 54]], face: right, shy: 3, why: "carries one of the lilies about"}
+- {who: FOONGUS, at: [13, 80], does: stands, path: [], face: right, shy: 3, why: "has been waiting for the heap to turn for three years"}
+- {who: SHROOMISH, at: [18, 78], does: stands, path: [], face: left, shy: 3, why: "has been waiting two"}
+- {who: TRUBBISH, at: [9, 80], does: sleeps, path: [], face: down, shy: 3, why: "gave up"}
+- {who: ODDISH, at: [27, 62], does: stands, path: [], face: down, shy: 3, why: "stands on the bed; it tried getting into it"}
+- {who: ODDISH, at: [32, 61], does: stands, path: [], face: down, shy: 3, why: "the same"}
+- {who: MUDBRAY, at: [13, 77], does: stands, path: [], face: left, shy: 3, why: "brings the cuttings down from the footbridge in the cart"}
+- {who: TANGELA, at: [23, 77], does: stands, path: [], face: down, shy: 3, why: "has got in with the washing"}
+- {who: CHANSEY, at: [52, 58], does: stands, path: [], face: left, shy: 3, why: "hangs out the Center's sheets"}
+- {who: FIDOUGH, at: [81, 74], does: sleeps, path: [], face: down, shy: 3, why: "is proving on the baker's step"}
+- {who: SINISTEA, at: [82, 64], does: stands, path: [], face: down, shy: 3, why: "has been on the end of the potter's shelf since spring with a price on it"}
+- {who: GREEDENT, at: [86, 64], does: stands, path: [], face: up, shy: 3, why: "does the tables when people leave"}
+- {who: ESPURR, at: [91, 74], does: stands, path: [], face: down, shy: 3, why: "sits outside the herbalist's and looks at whoever goes past"}
+- {who: SILCOON, at: [57, 77], does: stands, path: [], face: down, shy: 3, why: "has hung itself at the end of the row and hopes to be lit"}
+- {who: DUSTOX, at: [47, 74], does: flies, path: [[51, 77], [55, 74]], face: down, shy: 3, why: "goes round the lanterns"}

@@ -1,0 +1,43 @@
+# Who lives on map 620.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MUDBRAY, at: [42, 48], does: walks, path: [[42, 43], [46, 41]], face: up, shy: 3, why: "up the stair with a full basket on each side"}
+- {who: MUDBRAY, at: [41, 49], does: walks, path: [[41, 44], [36, 42]], face: up, shy: 3, why: "behind the first, and tips its lot out on the other heap"}
+- {who: MUDBRAY, at: [38, 50], does: stands, path: [], face: right, shy: 3, why: "being loaded, and looking at the stair"}
+- {who: DIGGERSBY, at: [36, 50], does: stands, path: [], face: right, shy: 3, why: "fills a basket with each ear"}
+- {who: DIGGERSBY, at: [28, 56], does: stands, path: [], face: up, shy: 3, why: "cutting down the side of the block nobody signed for.  It didn't sign either"}
+- {who: BUNNELBY, at: [27, 57], does: stands, path: [], face: right, shy: 3, why: "learning, from a safe distance"}
+- {who: BUNNELBY, at: [30, 59], does: grazes, path: [], face: down, shy: 3, why: "digging the wrong bit, very fast"}
+- {who: GOLURK, at: [72, 39], does: stands, path: [], face: down, shy: 3, why: "lifted the slab off the mouth last night, and has stood beside it since, in case it's wanted back"}
+- {who: SMEARGLE, at: [61, 42], does: stands, path: [], face: up, shy: 3, why: "drawing the face.  It has done nine and it keeps coming out smiling"}
+- {who: MURKROW, at: [60, 23], does: stands, path: [], face: down, shy: 3, why: "moved into the left eye this morning"}
+- {who: MURKROW, at: [71, 23], does: stands, path: [], face: left, shy: 3, why: "moved into the right one.  They can see each other round the nose"}
+- {who: LILLIPUP, at: [66, 43], does: bolts, path: [], face: left, shy: 3, why: "has got a bone.  It isn't its bone"}
+- {who: HERDIER, at: [70, 44], does: stands, path: [], face: left, shy: 3, why: "saw that"}
+- {who: YAMASK, at: [13, 36], does: stands, path: [], face: right, shy: 3, why: "up from the Necropolis to look.  It holds its mask up to show it the face, or the other way about"}
+- {who: YAMASK, at: [15, 37], does: stands, path: [], face: right, shy: 3, why: "came with the first one and would rather go home"}
+- {who: COFAGRIGUS, at: [50, 38], does: stands, path: [], face: right, shy: 3, why: "has come to see if it's anybody it knows"}
+- {who: DIGLETT_1, at: [12, 58], does: stands, path: [], face: down, shy: 3, why: "this square's theirs.  They came up in it one night and that was that"}
+- {who: DIGLETT_1, at: [14, 58], does: stands, path: [], face: right, shy: 3, why: "the same"}
+- {who: DIGLETT_1, at: [13, 59], does: stands, path: [], face: left, shy: 3, why: "the same"}
+- {who: DUGTRIO_1, at: [17, 59], does: stands, path: [], face: down, shy: 3, why: "all three heads agree about whose square it is"}
+- {who: SANDYGAST, at: [50, 42], does: stands, path: [], face: left, shy: 3, why: "third heap along.  Somebody left a spade in it and it got up"}
+- {who: SANDYGAST, at: [25, 44], does: stands, path: [], face: right, shy: 3, why: "sits with the heaps and lets itself be tipped on"}
+- {who: PALOSSAND, at: [114, 59], does: sleeps, path: [], face: down, shy: 3, why: "what a heap comes to if you leave it alone for long enough"}
+- {who: SANDSHREW, at: [78, 58], does: stands, path: [], face: up, shy: 3, why: "the head of the dig.  Brushes"}
+- {who: SANDSHREW, at: [82, 58], does: stands, path: [], face: up, shy: 3, why: "brushes"}
+- {who: SANDSHREW, at: [85, 51], does: stands, path: [], face: down, shy: 3, why: "lays the small ones out in order and counts them"}
+- {who: SANDSLASH, at: [71, 53], does: stands, path: [], face: right, shy: 3, why: "sits by the head.  It's the only one that knows what it was"}
+- {who: PATRAT, at: [73, 45], does: stands, path: [], face: left, shy: 3, why: "lookout, top of the stair.  Whistles if a digger comes"}
+- {who: WATCHOG, at: [79, 49], does: stands, path: [], face: left, shy: 3, why: "second lookout, bottom of the stair, in case the first one goes for its lunch"}
+- {who: DWEBBLE, at: [28, 51], does: stands, path: [], face: left, shy: 3, why: "trying a jawbone on for size"}
+- {who: DWEBBLE, at: [26, 51], does: stands, path: [], face: right, shy: 3, why: "was going to have that jawbone"}
+- {who: CRUSTLE, at: [42, 27], does: stands, path: [], face: left, shy: 3, why: "carries a block that's still got its number painted on"}
+- {who: KLAWF, at: [92, 25], does: stands, path: [], face: down, shy: 3, why: "keeps to the foot of the wall and comes along it sideways when you do"}
+- {who: VIBRAVA, at: [30, 25], does: flies, path: [[40, 17], [52, 9], [66, 7], [78, 12], [70, 24], [50, 28]], face: right, shy: 3, why: "rides up the warm side of the hill and over the top of the head"}
+- {who: FLYGON, at: [100, 45], does: flies, path: [[114, 36], [120, 20], [108, 10], [96, 20], [92, 36]], face: right, shy: 3, why: "grew up in this sand and comes back round to it every evening"}
+- {who: SKIDDO, at: [90, 42], does: stands, path: [], face: right, shy: 3, why: "waits for the bucket"}
+- {who: SKIDDO, at: [91, 43], does: stands, path: [], face: up, shy: 3, why: "doesn't wait for the bucket"}
+- {who: GOGOAT, at: [96, 42], does: stands, path: [], face: left, shy: 3, why: "walked here from the Kneeling Stones and is walking back"}
+- {who: TORKOAL, at: [104, 17], does: stands, path: [], face: up, shy: 3, why: "harnessed to the wagon.  Won't take another step up that road, and it isn't because of the sign"}
+- {who: DUGTRIO_1, at: [110, 10], does: bolts, path: [], face: down, shy: 3, why: "the holes in the north road are nothing to do with it"}
+- {who: HELIOPTILE, at: [89, 17], does: sleeps, path: [], face: down, shy: 3, why: "has the camp bed on the ridge, and the ridge"}
+- {who: PATRAT, at: [25, 17], does: stands, path: [], face: left, shy: 3, why: "moved into the old camp when they left it, and keeps the fire swept"}

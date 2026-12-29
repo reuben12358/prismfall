@@ -1,0 +1,43 @@
+# Who lives on map 662.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: GROWLITHE, at: [31, 38], does: stands, path: [], face: up, shy: 3, why: "on parade: first in the row, and doing it properly"}
+- {who: GROWLITHE, at: [33, 38], does: stands, path: [], face: up, shy: 3, why: "on parade"}
+- {who: GROWLITHE, at: [35, 38], does: stands, path: [], face: left, shy: 3, why: "on parade, watching the lizards on the ledge"}
+- {who: GROWLITHE, at: [37, 38], does: sleeps, path: [], face: down, shy: 3, why: "on parade, asleep"}
+- {who: SALANDIT, at: [22, 41], does: stands, path: [], face: right, shy: 3, why: "the lizard the prospector's Klawf glares at: warm on the glass ledge, just out of reach"}
+- {who: CAMERUPT, at: [57, 31], does: sleeps, path: [], face: down, shy: 3, why: "has the good place by the pool, and has had it all day"}
+- {who: NUMEL, at: [60, 24], does: stands, path: [], face: left, shy: 3, why: "next for the pool"}
+- {who: NUMEL, at: [61, 26], does: stands, path: [], face: left, shy: 3, why: "next after that"}
+- {who: GOLETT, at: [65, 31], does: stands, path: [], face: up, shy: 3, why: "on guard at the end of the road.  The relief should have come up it a long time ago"}
+- {who: GOLETT, at: [65, 47], does: stands, path: [], face: down, shy: 3, why: "on guard at the other end, for the same relief"}
+- {who: MANDIBUZZ, at: [58, 5], does: flies, path: [[66, 10], [72, 24], [66, 35], [58, 22]], face: down, shy: 3, why: "lives in the wrecked trebuchet, and goes round the tower tops to see what has come up the road"}
+- {who: COALOSSAL, at: [97, 26], does: sleeps, path: [], face: down, shy: 3, why: "came down the tube when it was a river of fire and lay down when it stopped"}
+- {who: CARKOL, at: [36, 68], does: walks, path: [[36, 66], [33, 67], [31, 69], [31, 70]], face: down, shy: 3, why: "takes the cut slabs from the floor to the sled"}
+- {who: CARKOL, at: [30, 74], does: stands, path: [], face: left, shy: 3, why: "works the bottom of the cut: leans on the glass till it cracks"}
+- {who: MUDSDALE, at: [84, 39], does: stands, path: [], face: right, shy: 3, why: "pulls the glass up to Glasswake, which buys every shard.  It knows the way round and does not wait to be told"}
+- {who: SABLEYE, at: [21, 83], does: stands, path: [], face: up, shy: 3, why: "has been taking the best shards off the cutters' floor and keeping them in the corner"}
+- {who: DURANT, at: [101, 66], does: walks, path: [[105, 66], [108, 64], [112, 64]], face: right, shy: 3, why: "carries glass home, a piece at a time"}
+- {who: DURANT, at: [107, 63], does: walks, path: [[111, 64], [107, 64], [102, 64]], face: left, shy: 3, why: "on its way back for more"}
+- {who: HEATMOR, at: [115, 62], does: stands, path: [], face: left, shy: 3, why: "sits by the Durant's front door, licking its lips.  It has all afternoon"}
+- {who: VIBRAVA, at: [96, 13], does: flies, path: [[108, 17], [118, 30], [104, 34], [92, 22]], face: down, shy: 3, why: "hunting over the grass, trough after trough"}
+- {who: DRUDDIGON, at: [123, 28], does: stands, path: [], face: down, shy: 3, why: "spreads her wings on the black glass to get warm before she flies"}
+- {who: TURTONATOR, at: [91, 17], does: sleeps, path: [], face: down, shy: 3, why: "has the closed end of the trough to itself"}
+- {who: SIZZLIPEDE, at: [106, 50], does: bolts, path: [], face: up, shy: 3, why: "out of the grotto for the first time"}
+- {who: SANDACONDA, at: [73, 78], does: sleeps, path: [], face: down, shy: 3, why: "coiled up in the sand off the road, where it takes the heat all night"}
+- {who: HOUNDOOM, at: [31, 35], does: stands, path: [], face: right, shy: 3, why: "the drill captain's, sitting at his heel"}
+- {who: SLUGMA, at: [47, 25], does: walks, path: [[45, 27], [46, 30]], face: down, shy: 3, why: "round the pool and back, because if it stops it sets"}
+- {who: MAGCARGO, at: [51, 31], does: stands, path: [], face: down, shy: 3, why: "sits by the shell on the edge of the pool as if it were hers"}
+- {who: VIBRAVA, at: [99, 12], does: flies, path: [[110, 18], [119, 32], [103, 36], [90, 24]], face: down, shy: 3, why: "the other one hunting over the grass, half a trough behind"}
+- {who: SALANDIT, at: [21, 43], does: sleeps, path: [], face: down, shy: 3, why: "the other lizard, asleep in the sun"}
+- {who: SIZZLIPEDE, at: [111, 49], does: bolts, path: [], face: left, shy: 3, why: "out of the grotto too, and lost"}
+- {who: DURANT, at: [97, 69], does: stands, path: [], face: left, shy: 3, why: "cutting a piece off the edge of the sheet"}
+- {who: TRAPINCH, at: [76, 81], does: stands, path: [], face: down, shy: 3, why: "at the bottom of its pit, waiting"}
+- {who: SILICOBRA, at: [75, 77], does: sleeps, path: [], face: down, shy: 3, why: "coiled up like the big one, as near as it can manage"}
+- {who: SILICOBRA, at: [71, 80], does: stands, path: [], face: left, shy: 3, why: "can't get comfortable"}
+- {who: CHARCADET, at: [69, 49], does: stands, path: [], face: down, shy: 3, why: "stands the way the Golett stands.  Nobody has asked it to"}
+- {who: HOUNDOUR, at: [58, 50], does: stands, path: [], face: down, shy: 3, why: "has the top of the red grass, and is waiting for the other one to move"}
+- {who: HOUNDOUR, at: [53, 57], does: stands, path: [], face: up, shy: 3, why: "has the bottom of it"}
+- {who: SANDSHREW, at: [55, 54], does: sleeps, path: [], face: down, shy: 3, why: "rolled up in the middle of the grass until both of them go home"}
+- {who: PYROAR_female, at: [120, 22], does: sleeps, path: [], face: down, shy: 3, why: "lies up in the long red grass, which is exactly her colour"}
+- {who: LITLEO, at: [118, 23], does: stands, path: [], face: right, shy: 3, why: "is creeping up on her tail"}
+- {who: LITLEO, at: [123, 20], does: grazes, path: [], face: down, shy: 3, why: "has gone after a Vibrava that is forty feet up"}
+- {who: HERACROSS, at: [123, 42], does: stands, path: [], face: up, shy: 3, why: "has been licking the glass tree for an hour, waiting for it to taste of something"}

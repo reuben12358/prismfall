@@ -1,0 +1,22 @@
+# Who lives on map 181.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: PURRLOIN, at: [52, 19], does: sleeps, path: [], face: left, shy: 3, why: "in the sun. It has eleven minutes left"}
+- {who: GLAMEOW, at: [55, 21], does: sleeps, path: [], face: right, shy: 3, why: "in the sun"}
+- {who: SKITTY, at: [51, 18], does: sleeps, path: [], face: right, shy: 3, why: "in the sun"}
+- {who: LITTEN, at: [54, 19], does: stands, path: [], face: up, shy: 3, why: "watching it go up the wall"}
+- {who: GRIMER, at: [26, 8], does: swims, path: [[26, 6], [26, 10]], face: down, shy: 3, why: "goes up to the hole to see what has come"}
+- {who: TRUBBISH, at: [28, 10], does: stands, path: [], face: left, shy: 3, why: "fishes out anything with a handle"}
+- {who: TYNAMO, at: [33, 20], does: swims, path: [[33, 23], [32, 18]], face: down, shy: 3, why: "came down with the water from somewhere cleaner"}
+- {who: LOMBRE, at: [25, 32], does: swims, path: [[24, 30], [26, 29], [24, 33]], face: up, shy: 3, why: "the raft's captain, or so it says"}
+- {who: LAMPENT, at: [18, 12], does: walks, path: [[9, 12], [22, 12]], face: left, shy: 3, why: "does the lamps on Shadow Row at the same time every evening, and it is always evening"}
+- {who: LITWICK, at: [7, 13], does: stands, path: [], face: right, shy: 3, why: "on the corner, for people coming down the steps out of the light"}
+- {who: JOLTIK, at: [42, 13], does: stands, path: [], face: up, shy: 3, why: "on the box, drinking"}
+- {who: JOLTIK, at: [18, 13], does: stands, path: [], face: left, shy: 3, why: "on the other box, drinking"}
+- {who: CHARJABUG, at: [34, 25], does: walks, path: [[43, 24]], face: right, shy: 3, why: "Market Row's battery: takes the light to whoever's has gone out"}
+- {who: MORPEKO, at: [28, 23], does: stands, path: [], face: right, shy: 3, why: "has its elbows on the noodle cart"}
+- {who: RATTATA_1, at: [17, 26], does: bolts, path: [], face: right, shy: 3, why: "under the greengrocer's stall, with a radish"}
+- {who: HOUNDOUR, at: [27, 35], does: sleeps, path: [], face: left, shy: 3, why: "the fire in the bucket is his and he lets people sit at it"}
+- {who: MACHOKE, at: [8, 33], does: stands, path: [], face: up, shy: 3, why: "winds the lift when the power is down to a hum"}
+- {who: PANCHAM, at: [16, 38], does: stands, path: [], face: right, shy: 3, why: "leader of a gang"}
+- {who: ZORUA, at: [18, 39], does: stands, path: [], face: left, shy: 3, why: "is a different one of the gang every day"}
+- {who: ZUBAT, at: [38, 3], does: flies, path: [[24, 2], [12, 4], [30, 6], [50, 3]], face: left, shy: 3, why: "lives behind the pipes"}
+- {who: NOIBAT, at: [40, 41], does: flies, path: [[20, 42], [6, 41], [30, 43], [54, 41]], face: left, shy: 3, why: "the same one that you can see from the top of the city, but from here it has a face"}

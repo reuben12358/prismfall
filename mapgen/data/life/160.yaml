@@ -1,0 +1,23 @@
+# Who lives on map 160.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MUDSDALE, at: [29, 10], does: walks, path: [[29, 6]], face: up, shy: 3, why: "the tow-horse: hauling the barge on the river beside it up to the Mill Quay, and losing a step every time the tide turns"}
+- {who: BIBAREL, at: [26, 13], does: swims, path: [[25, 12], [26, 12]], face: left, shy: 3, why: "it lives where the race begins and would like to stop it up"}
+- {who: GOLDUCK, at: [35, 21], does: swims, path: [[35, 26], [34, 23]], face: down, shy: 3, why: "in the slack under the lock gates, where the fish wait to be let up"}
+- {who: STOUTLAND, at: [10, 10], does: sleeps, path: [], face: right, shy: 3, why: "the Reyes dog, on the path, where it can hear the door"}
+- {who: GLAMEOW, at: [15, 26], does: stands, path: [], face: left, shy: 3, why: "round the side of the eel stall, where the eel man can't see it"}
+- {who: MACHOKE, at: [10, 27], does: stands, path: [], face: left, shy: 3, why: "on strike with the rest of them, arms folded"}
+- {who: CRABRAWLER, at: [6, 28], does: stands, path: [], face: right, shy: 3, why: "it isn't in the Guild. It just likes the shouting"}
+- {who: PIPLUP, at: [15, 33], does: stands, path: [], face: left, shy: 3, why: "the ice-fisher's: it is meant to be watching the line"}
+- {who: TORKOAL, at: [11, 41], does: sleeps, path: [], face: left, shy: 3, why: "the smokery's other chimney"}
+- {who: BUIZEL, at: [20, 39], does: swims, path: [[20, 45], [19, 45]], face: down, shy: 3, why: "racing the boy's boat down the mill-race. It lets the boat win"}
+- {who: WOOPER, at: [18, 43], does: stands, path: [], face: down, shy: 3, why: "at the finishing line"}
+- {who: PSYDUCK, at: [25, 48], does: swims, path: [[28, 48], [26, 47]], face: right, shy: 3, why: "looking for an egg"}
+- {who: PSYDUCK, at: [24, 52], does: stands, path: [], face: left, shy: 3, why: "it has found out who has the egg, and is working up to asking"}
+- {who: SHELLDER, at: [58, 17], does: stands, path: [], face: left, shy: 3, why: "it follows the diver home"}
+- {who: BEARTIC, at: [41, 36], does: walks, path: [[44, 36], [44, 37]], face: right, shy: 3, why: "crane to scales, crane to scales"}
+- {who: PELIPPER, at: [48, 35], does: stands, path: [], face: up, shy: 3, why: "it has its eye on the end tank"}
+- {who: SEEL, at: [46, 42], does: swims, path: [[44, 42], [47, 43]], face: up, shy: 3, why: "under the scales with its mouth open"}
+- {who: SEEL, at: [41, 42], does: swims, path: [[42, 43], [40, 43]], face: up, shy: 3, why: "the same trick, less practised"}
+- {who: WAILMER, at: [40, 46], does: swims, path: [[44, 48], [38, 47]], face: right, shy: 3, why: "round and round the harbour. It got in on a spring tide and hasn't thought to leave"}
+- {who: WINGULL, at: [34, 49], does: flies, path: [[40, 43], [48, 46], [41, 50]], face: up, shy: 3, why: "after whatever the boats drop"}
+- {who: SLOWPOKE, at: [56, 47], does: stands, path: [], face: right, shy: 3, why: "fishing off the end of the mole with its own tail"}
+- {who: CRAMORANT, at: [39, 52], does: stands, path: [], face: up, shy: 3, why: "the first of the cliff birds, on the back of the tor, seeing what came in"}

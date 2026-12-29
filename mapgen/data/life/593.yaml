@@ -1,0 +1,26 @@
+# Who lives on map 593.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SKWOVET, at: [30, 20], does: stands, path: [], face: left, shy: 3, why: "sits by the tin hopper and takes the ripe ones out; the picker never notices"}
+- {who: SKWOVET, at: [26, 23], does: grazes, path: [], face: down, shy: 3, why: "does the windfalls under the same tree"}
+- {who: GREEDENT, at: [27, 18], does: stands, path: [], face: left, shy: 3, why: "sat down by the crates bound for the city and has started on the first"}
+- {who: APPLIN, at: [27, 32], does: stands, path: [], face: down, shy: 3, why: "holds very still in the windfalls while the Skwovet are about"}
+- {who: SHINX, at: [19, 38], does: sleeps, path: [], face: down, shy: 3, why: "sleeps on the last warm slab, under the last lamp"}
+- {who: PAWMI, at: [20, 41], does: stands, path: [], face: left, shy: 3, why: "sits at the end of the wires and rubs its cheeks on them"}
+- {who: HOOTHOOT, at: [9, 37], does: stands, path: [], face: right, shy: 3, why: "sits just outside the light and looks in at it"}
+- {who: HOOTHOOT, at: [9, 39], does: stands, path: [], face: right, shy: 3, why: "the other one: neither has ever gone nearer"}
+- {who: YAMPER, at: [24, 40], does: walks, path: [[47, 40]], face: right, shy: 3, why: "runs lamp to lamp along the wire, all night"}
+- {who: SPINARAK, at: [48, 36], does: stands, path: [], face: right, shy: 3, why: "has moved in at Lamp 47, the only dark one: nothing burns the web"}
+- {who: VOLBEAT, at: [60, 41], does: flies, path: [[61, 39], [63, 39], [64, 41], [63, 42]], face: down, shy: 3, why: "goes round and round the lamp"}
+- {who: ILLUMISE, at: [64, 39], does: flies, path: [[63, 41], [61, 42], [60, 40], [62, 38]], face: down, shy: 3, why: "goes round it the other way"}
+- {who: SKWOVET, at: [77, 36], does: stands, path: [], face: down, shy: 3, why: "there is a man waiting, so it waits: second in the queue for the tram"}
+- {who: YAMPER, at: [78, 37], does: stands, path: [], face: down, shy: 3, why: "third in the queue"}
+- {who: QUAGSIRE, at: [31, 46], does: stands, path: [], face: left, shy: 3, why: "sits where the pipe comes out and has whatever comes through it"}
+- {who: WOOPER, at: [28, 47], does: swims, path: [[25, 50]], face: up, shy: 3, why: "waits in the water in case Quagsire misses one"}
+- {who: VOLTORB, at: [62, 54], does: stands, path: [], face: down, shy: 3, why: "lives in the tram, and keeps its lights on"}
+- {who: VOLTORB, at: [64, 55], does: sleeps, path: [], face: down, shy: 3, why: "lives in the tram too; full, and sleeping it off"}
+- {who: ELECTRODE, at: [57, 51], does: stands, path: [], face: up, shy: 3, why: "sits where the way in is; nobody has been to fetch the tram back"}
+- {who: MURKROW, at: [67, 55], does: bolts, path: [], face: left, shy: 3, why: "comes for the brass screws"}
+- {who: MAGNEMITE, at: [65, 49], does: flies, path: [[66, 48], [68, 50], [67, 52]], face: down, shy: 3, why: "tries the dead pylon every night in case"}
+- {who: LAMPENT, at: [47, 55], does: stands, path: [], face: up, shy: 3, why: "what the lamplighters lit the lamps with, before; it still comes when this one is lit"}
+- {who: LAMPENT, at: [45, 56], does: stands, path: [], face: up, shy: 3, why: "the other one; there used to be a hundred"}
+- {who: MAGNEMITE, at: [75, 9], does: flies, path: [[76, 7], [79, 7], [80, 9], [78, 11]], face: down, shy: 3, why: "goes round the live pylon"}
+- {who: MAGNEMITE, at: [80, 8], does: flies, path: [[78, 6], [75, 7], [76, 10]], face: down, shy: 3, why: "and round it the other way"}

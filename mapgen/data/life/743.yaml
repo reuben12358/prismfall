@@ -1,0 +1,17 @@
+# Who lives on map 743.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: XATU, at: [42, 30], does: stands, path: [], face: left, shy: 3, why: "one eye on what was and one on what will be; the only one here who can look both ways"}
+- {who: MRMIME, at: [40, 16], does: stands, path: [], face: down, shy: 3, why: "at the head of the steps with its hands flat on something you can not see"}
+- {who: SAWSBUCK, at: [25, 34], does: swims, path: [[25, 34], [26, 34]], face: up, shy: 3, why: "the deer in the lake; there is no deer on the bank"}
+- {who: INKAY, at: [23, 29], does: flies, path: [[23, 29], [30, 28], [28, 34], [22, 33]], face: down, shy: 3, why: "hangs over the lake whichever way up it likes"}
+- {who: INKAY, at: [56, 27], does: flies, path: [[56, 27], [47, 28], [52, 35], [57, 34]], face: down, shy: 3, why: "hangs over the lake whichever way up it likes"}
+- {who: ESPURR, at: [34, 46], does: stands, path: [], face: up, shy: 3, why: "the keeper's: looks at the city, and has not blinked"}
+- {who: SLOWPOKE, at: [45, 39], does: stands, path: [], face: up, shy: 3, why: "knows the rule; could not look round in time to break it"}
+- {who: STANTLER, at: [63, 34], does: stands, path: [], face: up, shy: 3, why: "the herd: all of them looking the one way"}
+- {who: STANTLER, at: [66, 35], does: stands, path: [], face: up, shy: 3, why: "the herd: all of them looking the one way"}
+- {who: STANTLER, at: [69, 35], does: stands, path: [], face: up, shy: 3, why: "the herd: all of them looking the one way"}
+- {who: WOBBUFFET, at: [27, 42], does: stands, path: [], face: up, shy: 3, why: "with its back to you, which for a Wobbuffet is saying something"}
+- {who: WYNAUT, at: [25, 42], does: stands, path: [], face: up, shy: 3, why: "copying"}
+- {who: PHANTUMP, at: [14, 25], does: bolts, path: [], face: up, shy: 3, why: "looked round once"}
+- {who: HONEDGE, at: [9, 12], does: stands, path: [], face: up, shy: 3, why: "somebody's sword, left at the shrine; it breathes"}
+- {who: CHANDELURE, at: [27, 8], does: flies, path: [[27, 8], [32, 8]], face: down, shy: 3, why: "where a street lamp should be, and moving up and down the street"}
+- {who: MEOWSTIC, at: [59, 16], does: stands, path: [], face: up, shy: 3, why: "waiting at the door to be let in"}

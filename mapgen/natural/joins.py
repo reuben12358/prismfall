@@ -1,4 +1,4 @@
-"""joins.py [NAME_ID...] : do the roads meet the steps and the decks?  Prints every flight of steps whose road is a tile off, or wider or narrower than it is.  (Claude 2026-12-28)"""
+"""joins.py [NAME_ID or path/to/NAME_ID.py ...] : do the roads meet the steps and the decks?  Prints every flight of steps whose road is a tile off, or wider or narrower than it is.  (Claude 2026-12-28)"""
 import importlib, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(HERE, '..'), os.path.join(HERE, '..', 'layouts'), os.path.join(HERE, 'drawn')]
 def runs(row, x, w):
@@ -16,6 +16,7 @@ if __name__ == '__main__':
     names = sys.argv[1:] or [f[:-3] for i in std for f in os.listdir(os.path.join(HERE, 'drawn')) if f.endswith('_%s.py' % i)]
     n = 0
     for name in names:
+        if name.endswith('.py'): sys.path.insert(0, os.path.dirname(os.path.abspath(name))); name = os.path.basename(name)[:-3]      # a draft: the file you name, not the one that's in the game
         h = importlib.import_module(name).h; road = h.c == '_'
         for x, y, w, k, *_ in h.flights:
             for side, r in (('above', y - 1), ('below', y + k)):

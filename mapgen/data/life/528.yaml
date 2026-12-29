@@ -1,0 +1,26 @@
+# Who lives on map 528.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: HERDIER, at: [36, 53], does: walks, path: [[36, 38], [28, 38], [28, 30]], face: up, shy: 3, why: "hauls the sledges back up the boards all day, two coppers a drag"}
+- {who: SANDYGAST, at: [47, 61], does: stands, path: [], face: left, shy: 3, why: "sat down next to the sand trophy and hopes nobody compares them"}
+- {who: SANDYGAST, at: [41, 64], does: sleeps, path: [], face: down, shy: 3, why: "last week's sandcastle"}
+- {who: SILICOBRA, at: [60, 17], does: bolts, path: [], face: down, shy: 3, why: "asleep on the warm side of the crest"}
+- {who: SANDSHREW, at: [33, 17], does: stands, path: [], face: right, shy: 3, why: "digging where the marram holds the sand up"}
+- {who: SANDSHREW, at: [30, 15], does: bolts, path: [], face: down, shy: 3, why: "the other end of the same hole"}
+- {who: BUNNELBY, at: [39, 34], does: bolts, path: [], face: down, shy: 3, why: "the warren under the bank"}
+- {who: BUNNELBY, at: [43, 32], does: bolts, path: [], face: down, shy: 3, why: "the warren under the bank"}
+- {who: BUNNELBY, at: [47, 33], does: stands, path: [], face: down, shy: 3, why: "the one on watch"}
+- {who: TYMPOLE, at: [86, 13], does: swims, path: [[90, 12], [88, 15], [84, 16]], face: down, shy: 3, why: "spring in the slack"}
+- {who: TYMPOLE, at: [89, 11], does: swims, path: [[93, 12], [88, 13]], face: left, shy: 3, why: "spring in the slack"}
+- {who: SURSKIT, at: [92, 13], does: swims, path: [[94, 11], [88, 10], [85, 14]], face: down, shy: 3, why: "skating between them"}
+- {who: WINGULL, at: [90, 18], does: stands, path: [], face: up, shy: 3, why: "come to wash the salt off"}
+- {who: WINGULL, at: [88, 18], does: stands, path: [], face: right, shy: 3, why: "waiting its turn at the pool"}
+- {who: ROOKIDEE, at: [88, 21], does: flies, path: [[84, 24], [90, 27], [94, 22]], face: down, shy: 3, why: "thinks the kite is another bird and wants it gone"}
+- {who: MAREEP, at: [28, 68], does: grazes, path: [], face: down, shy: 3, why: "the marram shepherd's, fat on salt grass"}
+- {who: MAREEP, at: [34, 68], does: grazes, path: [], face: left, shy: 3, why: "the marram shepherd's"}
+- {who: MAREEP, at: [10, 62], does: grazes, path: [], face: right, shy: 3, why: "has found the barrel off the barge"}
+- {who: GOSSIFLEUR, at: [60, 34], does: flies, path: [[50, 32], [40, 30], [30, 26], [45, 33]], face: left, shy: 3, why: "bowling along on the wind"}
+- {who: GOSSIFLEUR, at: [63, 33], does: flies, path: [[53, 31], [43, 29], [33, 25], [48, 32]], face: left, shy: 3, why: "after its sister"}
+- {who: MEOWTH, at: [84, 41], does: stands, path: [], face: left, shy: 3, why: "looking into the players' hampers"}
+- {who: MIMEJR, at: [74, 46], does: stands, path: [], face: up, shy: 3, why: "knows every line of the play"}
+- {who: MUDSDALE, at: [102, 37], does: stands, path: [], face: left, shy: 3, why: "in the shafts, waiting for the gate like everybody else"}
+- {who: NACLI, at: [105, 38], does: grazes, path: [], face: down, shy: 3, why: "follows the salt carts"}
+- {who: NACLI, at: [108, 38], does: stands, path: [], face: left, shy: 3, why: "follows the salt carts"}

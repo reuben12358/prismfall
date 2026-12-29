@@ -51,7 +51,7 @@ def check(h, mid, moved=None, waive=()):
         x, y = mv.get((x, y), (x, y))
         if not any((x + dx, y + dy) in got for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0))): far.append('%s@%d,%d' % (ev.get((x, y), (0, 0, 0, '?'))[3], x, y))
     if far: msg.append('NOBODY CAN TALK TO: ' + '; '.join(far))
-    new = [(e[0], e[1], e[3]) for e in a['events'] if (e[0], e[1]) in got and a['land'][e[1], e[0]] and not any(0 <= e[1] + j < a['H'] and 0 <= e[0] + i < a['W'] and a['reached'][e[1] + j, e[0] + i] for i, j in ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0)))]
+    new = [(e[0], e[1], e[3]) for e in a['events'] if (e[0], e[1]) in got and (e[0], e[1]) not in waive and a['land'][e[1], e[0]] and not any(0 <= e[1] + j < a['H'] and 0 <= e[0] + i < a['W'] and a['reached'][e[1] + j, e[0] + i] for i, j in ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0)))]
     if new: msg.append('COMES OPEN: %s' % new[:12])
     bare = [(x, y, n) for x, y, k, n, g in a['events'] if not g and k == 'spot' and 'Door' not in n and not a['land'][y, x] and op(*mv.get((x, y), (x, y)))]
     if bare: msg.append('NOTHING TO SEE where there was something: ' + '; '.join('%s@%d,%d' % (n, x, y) for x, y, n in bare))

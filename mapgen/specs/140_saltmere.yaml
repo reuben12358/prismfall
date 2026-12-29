@@ -43,7 +43,7 @@ fog:
   sx: 2
   sy: 0
 raw: data/raw/140.npy
-tileset: 55
+tileset: 65
 events:
 - type: door
   at: [34, 24]

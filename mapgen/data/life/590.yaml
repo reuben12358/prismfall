@@ -1,0 +1,12 @@
+# Who lives on map 590.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: BEARTIC, at: [25, 13], does: stands, path: [], face: up, shy: 3, why: "does the cutting, with its hands. Nobody has managed to explain to it about the strike"}
+- {who: CUBCHOO, at: [22, 16], does: stands, path: [], face: up, shy: 3, why: "has been told it can carry the next one, and is looking at the size of them"}
+- {who: ROLYCOLY, at: [18, 11], does: stands, path: [], face: up, shy: 3, why: "stands in front of the Union boiler and is allowed to warm its lamp at it"}
+- {who: MAGNETON, at: [34, 5], does: flies, path: [[32, 2], [30, 5], [32, 6]], face: left, shy: 3, why: "round and round the lift's tracks, which have stopped, and it wants to know why"}
+- {who: MEOWTH, at: [10, 15], does: sleeps, path: [], face: left, shy: 3, why: "on the pipe"}
+- {who: TORKOAL, at: [35, 16], does: sleeps, path: [], face: down, shy: 3, why: "under the valve, which drips, and every drip is warm"}
+- {who: GUMSHOOS, at: [33, 28], does: stands, path: [], face: down, shy: 3, why: "the company's: counts people into the store and counts them out again"}
+- {who: RATTATA_1, at: [27, 25], does: bolts, path: [], face: right, shy: 3, why: "has found the one side of the store that isn't watched"}
+- {who: SLUGMA, at: [8, 30], does: sleeps, path: [], face: left, shy: 3, why: "against the cottage wall. They don't get the pipe, so they got him"}
+- {who: SNORUNT, at: [12, 33], does: stands, path: [], face: down, shy: 3, why: "one side of the door: a house that Snorunt come to does well, so nobody has sent them off"}
+- {who: SNORUNT, at: [14, 33], does: stands, path: [], face: down, shy: 3, why: "the other side of it"}

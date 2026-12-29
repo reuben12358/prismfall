@@ -1,0 +1,25 @@
+# Who lives on map 527.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: WAILMER, at: [74, 18], does: swims, path: [[78, 17], [74, 23], [71, 21]], face: down, shy: 3, why: "came in under the arch on a big tide and has decided it likes it"}
+- {who: WINGULL, at: [97, 7], does: flies, path: [[95, 2], [91, 5], [94, 10]], face: left, shy: 3, why: "two hundred nest on the stack and there is never room to land"}
+- {who: WINGULL, at: [83, 55], does: flies, path: [[86, 57], [82, 59], [78, 55]], face: left, shy: 3, why: "following the boat in, because it smells of fish"}
+- {who: PELIPPER, at: [84, 58], does: flies, path: [[88, 55], [80, 54]], face: left, shy: 3, why: "following the boat in, and it can carry more"}
+- {who: WINGULL, at: [116, 10], does: stands, path: [], face: right, shy: 3, why: "at the dew pond, in the middle of an argument"}
+- {who: WINGULL, at: [118, 10], does: stands, path: [], face: left, shy: 3, why: "the other side of the argument"}
+- {who: PELIPPER, at: [4, 30], does: sleeps, path: [], face: left, shy: 3, why: "on the ledge out of the wind, where nobody can reach it"}
+- {who: WINGULL, at: [60, 52], does: stands, path: [], face: left, shy: 3, why: "sitting on eggs"}
+- {who: WOOLOO, at: [113, 12], does: grazes, path: [], face: down, shy: 3, why: "the shepherds went, the flock stayed"}
+- {who: WOOLOO, at: [109, 11], does: grazes, path: [], face: left, shy: 3, why: "the shepherds went, the flock stayed"}
+- {who: DUBWOOL, at: [111, 13], does: stands, path: [], face: down, shy: 3, why: "the old ram, watching who comes up the steps"}
+- {who: FLABEBE, at: [21, 6], does: flies, path: [[24, 4], [27, 6], [23, 8]], face: down, shy: 3, why: "dancing in the sea-pinks"}
+- {who: FLABEBE, at: [26, 5], does: flies, path: [[22, 7], [19, 5], [23, 3]], face: down, shy: 3, why: "dancing the other way round"}
+- {who: KRABBY, at: [34, 46], does: stands, path: [], face: up, shy: 3, why: "the fishers' own crab, by the fire"}
+- {who: FIDOUGH, at: [38, 47], does: stands, path: [], face: left, shy: 3, why: "begging from the fisher"}
+- {who: WIGLETT, at: [88, 47], does: bolts, path: [], face: down, shy: 3, why: "up out of the sand till somebody walks on it"}
+- {who: WIGLETT, at: [90, 49], does: bolts, path: [], face: down, shy: 3, why: "up out of the sand till somebody walks on it"}
+- {who: MUDBRAY, at: [15, 23], does: stands, path: [], face: right, shy: 3, why: "unhitched from the salt cart while the carter looks for a wheelwright"}
+- {who: WOOLOO, at: [21, 24], does: stands, path: [], face: up, shy: 3, why: "licking the salt that fell off"}
+- {who: HOPPIP, at: [96, 27], does: flies, path: [[90, 30], [84, 34], [78, 38], [90, 33]], face: left, shy: 3, why: "the wind has got it"}
+- {who: HOPPIP, at: [98, 25], does: flies, path: [[91, 28], [86, 31], [80, 36], [92, 30]], face: left, shy: 3, why: "and this one"}
+- {who: BUNEARY, at: [123, 17], does: bolts, path: [], face: down, shy: 3, why: "in the gorse on the shelf"}
+- {who: BUNEARY, at: [120, 16], does: bolts, path: [], face: down, shy: 3, why: "in the gorse on the shelf"}
+- {who: DWEBBLE, at: [47, 17], does: stands, path: [], face: down, shy: 3, why: "moved into a lump of the arch"}

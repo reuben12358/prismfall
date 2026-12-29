@@ -1,0 +1,45 @@
+# Who lives on map 140.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: GROWLITHE, at: [45, 9], does: stands, path: [], face: down, shy: 3, why: "sits with the gate warden, facing the other way"}
+- {who: ZORUA, at: [57, 8], does: stands, path: [], face: up, shy: 3, why: "at the mask shop window, trying them on"}
+- {who: FIDOUGH, at: [62, 8], does: sleeps, path: [], face: down, shy: 3, why: "on the warm step of the bakery"}
+- {who: HOOTHOOT, at: [9, 8], does: sleeps, path: [], face: down, shy: 3, why: "works nights with the telescope"}
+- {who: DUCKLETT, at: [21, 5], does: swims, path: [[20, 6]], face: down, shy: 3, why: "head of the brine"}
+- {who: DUCKLETT, at: [21, 14], does: swims, path: [[21, 17]], face: down, shy: 3, why: "three of them going down through the town one basin at a time"}
+- {who: DUCKLETT, at: [21, 24], does: swims, path: [[22, 27]], face: down, shy: 3, why: "the one in front"}
+- {who: MEOWTH, at: [5, 20], does: sleeps, path: [], face: down, shy: 3, why: "on the bottom stair, in the sun"}
+- {who: RALTS, at: [14, 31], does: stands, path: [], face: up, shy: 3, why: "outside the dancing school, doing the steps"}
+- {who: MACHOKE, at: [9, 35], does: walks, path: [[14, 35]], face: down, shy: 3, why: "between the weighhouse and the cart"}
+- {who: CHINGLING, at: [41, 26], does: stands, path: [], face: up, shy: 3, why: "under the Salt Bell, waiting to be asked"}
+- {who: MEOWTH, at: [29, 27], does: stands, path: [], face: down, shy: 3, why: "watching the fish"}
+- {who: MEOWTH, at: [30, 35], does: stands, path: [], face: left, shy: 3, why: "watching the other fish"}
+- {who: CRAMORANT, at: [32, 27], does: stands, path: [], face: down, shy: 3, why: "behind the tubs, very still"}
+- {who: PELIPPER, at: [33, 29], does: flies, path: [[24, 33], [30, 40]], face: down, shy: 3, why: "the gulls by the fish stalls: do not stand under it"}
+- {who: SWIRLIX, at: [32, 39], does: stands, path: [], face: up, shy: 3, why: "at the caramel cart.  It has been here since it opened"}
+- {who: MIMEJR, at: [41, 39], does: stands, path: [], face: up, shy: 3, why: "in front of the good seats, doing what they do on the stage"}
+- {who: SMEARGLE, at: [40, 37], does: stands, path: [], face: left, shy: 3, why: "painting the side of the piano"}
+- {who: LILLIPUP, at: [38, 39], does: stands, path: [], face: up, shy: 3, why: "with a ticket, or part of one"}
+- {who: PIDOVE, at: [54, 32], does: bolts, path: [], face: down, shy: 3, why: "bathers"}
+- {who: PIDOVE, at: [56, 32], does: bolts, path: [], face: left, shy: 3, why: "bathers"}
+- {who: PIDOVE, at: [60, 29], does: bolts, path: [], face: left, shy: 3, why: "bathers"}
+- {who: SKITTY, at: [56, 38], does: stands, path: [], face: right, shy: 3, why: "with the breeder, hopes to be cast"}
+- {who: IGGLYBUFF, at: [60, 38], does: stands, path: [], face: left, shy: 3, why: "with the breeder, sings"}
+- {who: BOUNSWEET, at: [84, 20], does: stands, path: [], face: down, shy: 3, why: "in with the berries at the berry shop, being one"}
+- {who: ESPURR, at: [74, 45], does: stands, path: [], face: down, shy: 3, why: "on the step of the pointed house.  Looks at everyone"}
+- {who: MUDBRAY, at: [74, 47], does: stands, path: [], face: left, shy: 3, why: "pulled the cart in from the Marram road"}
+- {who: PATRAT, at: [69, 46], does: bolts, path: [], face: down, shy: 3, why: "on the wagon as soon as nobody looks"}
+- {who: ROCKRUFF, at: [48, 54], does: stands, path: [], face: right, shy: 3, why: "Hound Number Three.  It means it"}
+- {who: HERDIER, at: [29, 57], does: sleeps, path: [], face: left, shy: 3, why: "by the old actor, who does his lines at it"}
+- {who: LITWICK, at: [73, 54], does: stands, path: [], face: left, shy: 3, why: "goes round with the lamplighter"}
+- {who: CHATOT, at: [34, 57], does: stands, path: [], face: up, shy: 3, why: "on the sea wall, has everybody's lines"}
+- {who: WINGULL, at: [51, 52], does: bolts, path: [], face: left, shy: 3, why: "after what the pies dropped"}
+- {who: BUIZEL, at: [21, 46], does: swims, path: [[21, 41]], face: down, shy: 3, why: "round the salt boats"}
+- {who: LUVDISC, at: [20, 45], does: swims, path: [[21, 43]], face: down, shy: 3, why: "in the basin"}
+- {who: MACHOP, at: [12, 51], does: walks, path: [[20, 50]], face: down, shy: 3, why: "carries for the basin"}
+- {who: NACLSTACK, at: [27, 67], does: stands, path: [], face: down, shy: 3, why: "takes a bit off each heap"}
+- {who: NACLI, at: [24, 70], does: stands, path: [], face: up, shy: 3, why: "follows the raker boy"}
+- {who: GARGANACL, at: [34, 65], does: walks, path: [[40, 65]], face: down, shy: 3, why: "pulls the barrow along the planks"}
+- {who: FLAMIGO, at: [67, 64], does: stands, path: [], face: right, shy: 3, why: "on one leg, by the oldest pan"}
+- {who: FLAMIGO, at: [66, 65], does: stands, path: [], face: left, shy: 3, why: "on the other"}
+- {who: WINGULL, at: [84, 67], does: bolts, path: [], face: down, shy: 3, why: "after what the rakers turn up"}
+- {who: WINGULL, at: [80, 67], does: bolts, path: [], face: left, shy: 3, why: "after what the rakers turn up"}
+- {who: FINNEON, at: [65, 70], does: swims, path: [[64, 65]], face: down, shy: 3, why: "under the harbour causeway"}

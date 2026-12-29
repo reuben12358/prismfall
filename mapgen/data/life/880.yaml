@@ -1,0 +1,49 @@
+# Who lives on map 880.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: NINETALES, at: [103, 52], does: sleeps, path: [], face: left, shy: 3, why: "1.  Lies by the fire.  There's one in the oldest drawing of it, and nobody likes to say it's the same one"}
+- {who: VULPIX, at: [98, 53], does: stands, path: [], face: right, shy: 3, why: "1.  hers"}
+- {who: FEEBAS, at: [86, 59], does: swims, path: [[86, 57], [89, 57], [89, 60]], face: up, shy: 3, why: "2.  Comes every day"}
+- {who: MILOTIC, at: [88, 58], does: swims, path: [[87, 60], [88, 58]], face: up, shy: 3, why: "2.  Used to"}
+- {who: AMPHAROS, at: [78, 51], does: stands, path: [], face: right, shy: 3, why: "3.  Stands where the road forks, lit, for whoever's late"}
+- {who: MAREEP, at: [86, 53], does: grazes, path: [], face: left, shy: 3, why: "3.  its flock"}
+- {who: LEAFEON, at: [64, 56], does: sleeps, path: [], face: left, shy: 3, why: "4.  The green goes as far as wherever it's asleep"}
+- {who: AVALUGG, at: [50, 58], does: sleeps, path: [], face: right, shy: 3, why: "5.  It came down with the ice.  It's in no hurry either"}
+- {who: BERGMITE, at: [48, 59], does: stands, path: [], face: right, shy: 3, why: "5.  thinks it's a big one"}
+- {who: HARIYAMA, at: [40, 55], does: stands, path: [], face: left, shy: 3, why: "6.  Slaps the big stone, a thousand a day, and it's moved a foot"}
+- {who: MAKUHITA, at: [35, 56], does: stands, path: [], face: up, shy: 3, why: "6.  has done eleven"}
+- {who: MUK, at: [72, 36], does: sleeps, path: [], face: right, shy: 3, why: "7.  The flowers are all round the edge of it"}
+- {who: GLOOM, at: [76, 37], does: stands, path: [], face: left, shy: 3, why: "7.  finds nothing wrong with the smell"}
+- {who: CUBONE, at: [62, 38], does: stands, path: [], face: right, shy: 3, why: "8.  Digs here.  Hasn't found her"}
+- {who: MAROWAK, at: [68, 37], does: stands, path: [], face: left, shy: 3, why: "8.  watches it dig"}
+- {who: SWELLOW, at: [52, 37], does: stands, path: [], face: up, shy: 3, why: "9.  Too early in the year for it to be here"}
+- {who: TAILLOW, at: [51, 36], does: stands, path: [], face: up, shy: 3, why: "9.  came with the other one"}
+- {who: SOLROCK, at: [38, 39], does: stands, path: [], face: right, shy: 3, why: "10.  Always on the left"}
+- {who: LUNATONE, at: [43, 39], does: stands, path: [], face: left, shy: 3, why: "10.  Always on the right.  Except that the pedlar swears it was the other way round yesterday"}
+- {who: LEAVANNY, at: [51, 26], does: stands, path: [], face: up, shy: 3, why: "11.  Mends it"}
+- {who: SNOM, at: [55, 26], does: stands, path: [], face: left, shy: 3, why: "11.  eats it"}
+- {who: STONJOURNER, at: [70, 27], does: stands, path: [], face: down, shy: 3, why: "12.  One of these is not a stone"}
+- {who: ROGGENROLA, at: [69, 26], does: stands, path: [], face: down, shy: 3, why: "12.  Nor is this"}
+- {who: LITWICK, at: [35, 21], does: stands, path: [], face: up, shy: 3, why: "13.  One of the candles"}
+- {who: LITWICK, at: [37, 20], does: stands, path: [], face: up, shy: 3, why: "13.  one of the candles"}
+- {who: LAMPENT, at: [40, 18], does: flies, path: [[37, 16], [34, 18], [37, 21]], face: left, shy: 3, why: "13.  Goes round the outside, and the shadows go round the inside"}
+- {who: DRUDDIGON, at: [31, 21], does: stands, path: [], face: left, shy: 3, why: "14.  Doesn't move.  Looks at you until you've said something true"}
+- {who: UMBREON, at: [20, 15], does: stands, path: [], face: down, shy: 3, why: "15.  Sits where the light stops.  After dark it walks people the last bit"}
+- {who: HONEDGE, at: [13, 22], does: stands, path: [], face: down, shy: 3, why: "16.  a sword somebody left"}
+- {who: PAWNIARD, at: [16, 22], does: stands, path: [], face: up, shy: 3, why: "16.  trying to get one of them to come loose"}
+- {who: CLEFAIRY, at: [7, 14], does: walks, path: [[8, 13], [9, 14], [8, 15], [6, 14]], face: right, shy: 3, why: "17.  The ring in the snow is only their feet"}
+- {who: CLEFFA, at: [8, 14], does: stands, path: [], face: down, shy: 3, why: "17.  in the middle of the ring"}
+- {who: SNORLAX, at: [3, 22], does: sleeps, path: [], face: right, shy: 3, why: "18.  This one's for anybody"}
+- {who: EEVEE, at: [5, 22], does: stands, path: [], face: up, shy: 3, why: "18.  so anybody comes"}
+- {who: BIDOOF, at: [7, 22], does: stands, path: [], face: up, shy: 3, why: "18.  and sits down"}
+- {who: DUNSPARCE, at: [6, 24], does: stands, path: [], face: up, shy: 3, why: "18.  and looks at it"}
+- {who: WOOLOO, at: [8, 24], does: stands, path: [], face: up, shy: 3, why: "18.  and then goes home"}
+- {who: STOUTLAND, at: [22, 5], does: stands, path: [], face: down, shy: 3, why: "19.  Waiting for the one who put down the tools"}
+- {who: PILOSWINE, at: [48, 7], does: grazes, path: [], face: right, shy: 3, why: "the old one's herd"}
+- {who: SWINUB, at: [45, 8], does: walks, path: [[47, 9], [50, 9]], face: right, shy: 3, why: "the old one's herd, at the back"}
+- {who: SWINUB, at: [44, 8], does: walks, path: [[46, 9], [49, 9]], face: right, shy: 3, why: "behind that one"}
+- {who: INDEEDEE, at: [51, 40], does: stands, path: [], face: down, shy: 3, why: "brings round the tea"}
+- {who: URSARING, at: [23, 60], does: sleeps, path: [], face: right, shy: 3, why: "has slept in the hospice yard every winter since before there was a hospice"}
+- {who: TEDDIURSA, at: [29, 58], does: stands, path: [], face: up, shy: 3, why: "hers, awake, and at the door"}
+- {who: SNEASEL, at: [104, 28], does: stands, path: [], face: up, shy: 3, why: "dividing up a sledge"}
+- {who: SNEASEL, at: [101, 28], does: bolts, path: [], face: right, shy: 3, why: "not happy with its half"}
+- {who: CRYOGONAL, at: [66, 8], does: flies, path: [[76, 4], [72, 16], [64, 14]], face: down, shy: 3, why: "the only thing that's ever crossed the ice up there"}
+- {who: BRAVIARY, at: [87, 14], does: stands, path: [], face: left, shy: 3, why: "stands where it can see both sides of the pass"}

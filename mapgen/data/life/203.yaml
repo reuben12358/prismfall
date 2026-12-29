@@ -1,0 +1,14 @@
+# Who lives on map 203.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MUDSDALE, at: [13, 15], does: stands, path: [], face: up, shy: 3, why: "next in the queue for the basin, and knows it"}
+- {who: MUDBRAY, at: [14, 16], does: stands, path: [], face: left, shy: 3, why: "behind its mother in the queue"}
+- {who: PHANPY, at: [12, 16], does: stands, path: [], face: right, shy: 3, why: "has pushed in"}
+- {who: CAMERUPT, at: [28, 18], does: sleeps, path: [], face: left, shy: 3, why: "lay down behind the sandbags at noon and is not getting up for anybody"}
+- {who: NUMEL, at: [30, 17], does: grazes, path: [], face: left, shy: 3, why: "its calf, bored"}
+- {who: SANDSHREW, at: [25, 20], does: stands, path: [], face: left, shy: 3, why: "hired by the day to dig out the arch"}
+- {who: SANDSHREW, at: [24, 19], does: stands, path: [], face: down, shy: 3, why: "hired by the day to dig out the arch"}
+- {who: MACHOP, at: [23, 18], does: walks, path: [[27, 15]], face: right, shy: 3, why: "carries the sand off, a sledge at a time"}
+- {who: HIPPOPOTAS, at: [17, 20], does: sleeps, path: [], face: right, shy: 3, why: "likes the sand where it is"}
+- {who: MEOWTH, at: [28, 11], does: stands, path: [], face: up, shy: 3, why: "waiting for a date to fall off the oven tray"}
+- {who: GROWLITHE, at: [25, 14], does: stands, path: [], face: left, shy: 3, why: "the gate guard brings her to work"}
+- {who: MANDIBUZZ, at: [12, 9], does: flies, path: [[16, 13], [11, 17], [7, 12]], face: right, shy: 3, why: "going round and round over the queue, because you never know"}
+- {who: HELIOPTILE, at: [7, 13], does: stands, path: [], face: down, shy: 3, why: "charging up on the hot stone in front of the guardhouse"}

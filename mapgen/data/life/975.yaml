@@ -1,0 +1,29 @@
+# Who lives on map 975.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CLEFABLE, at: [40, 40], does: stands, path: [], face: up, shy: 3, why: "leads the dance"}
+- {who: CLEFAIRY, at: [37, 40], does: stands, path: [], face: up, shy: 3, why: "in the ring round the star"}
+- {who: CLEFAIRY, at: [36, 37], does: stands, path: [], face: right, shy: 3, why: "in the ring"}
+- {who: CLEFAIRY, at: [37, 34], does: stands, path: [], face: down, shy: 3, why: "in the ring"}
+- {who: CLEFAIRY, at: [42, 38], does: stands, path: [], face: left, shy: 3, why: "in the ring"}
+- {who: CLEFAIRY, at: [33, 36], does: stands, path: [], face: right, shy: 3, why: "isn't in the ring yet.  She's counting herself in"}
+- {who: MINIOR_7, at: [45, 30], does: stands, path: [], face: down, shy: 3, why: "came with the star, and fell off on the way in"}
+- {who: MINIOR_10, at: [49, 22], does: stands, path: [], face: left, shy: 3, why: "the same"}
+- {who: MINIOR_12, at: [53, 16], does: flies, path: [[57, 11], [52, 19]], face: down, shy: 3, why: "the same, and has worked out how to get off the ground again"}
+- {who: METANG, at: [47, 23], does: stands, path: [], face: down, shy: 3, why: "felt it land from the other side of the country"}
+- {who: BELDUM, at: [48, 27], does: flies, path: [[44, 32], [49, 24]], face: down, shy: 3, why: "goes up and down the furrow, picking up the iron"}
+- {who: BELDUM, at: [42, 34], does: stands, path: [], face: left, shy: 3, why: "is stuck to the star"}
+- {who: BEHEEYEM, at: [43, 14], does: stands, path: [], face: up, shy: 3, why: "waits on the summit with its bag packed.  It says somebody is coming for it"}
+- {who: ELGYEM, at: [42, 14], does: stands, path: [], face: up, shy: 3, why: "waits with it"}
+- {who: ELGYEM, at: [41, 9], does: stands, path: [], face: up, shy: 3, why: "waits with it, a bit nearer"}
+- {who: GOTHITELLE, at: [30, 12], does: stands, path: [], face: up, shy: 3, why: "reads what is going to happen, and writes down only the good parts"}
+- {who: NOCTOWL, at: [12, 27], does: stands, path: [], face: right, shy: 3, why: "keeps the west lens, and does not like being looked back at"}
+- {who: HOOTHOOT, at: [11, 30], does: stands, path: [], face: up, shy: 3, why: "learning to stay awake"}
+- {who: HOOTHOOT, at: [17, 29], does: sleeps, path: [], face: down, shy: 3, why: "not learning to stay awake"}
+- {who: UMBREON, at: [20, 36], does: stands, path: [], face: down, shy: 3, why: "sits in the purple trees, where the moon gets through"}
+- {who: ORBEETLE, at: [61, 31], does: stands, path: [], face: up, shy: 3, why: "has read everything they carried out, and is waiting for them to carry out some more"}
+- {who: BLIPBUG, at: [62, 32], does: walks, path: [[62, 30]], face: down, shy: 3, why: "brings the next one"}
+- {who: BLIPBUG, at: [59, 32], does: stands, path: [], face: right, shy: 3, why: "is on page two"}
+- {who: ALTARIA, at: [60, 45], does: sleeps, path: [], face: down, shy: 3, why: "that one is not a cloud"}
+- {who: SWABLU, at: [57, 47], does: sleeps, path: [], face: down, shy: 3, why: "nor is that"}
+- {who: SWABLU, at: [65, 44], does: sleeps, path: [], face: down, shy: 3, why: "nor that"}
+- {who: SWABLU, at: [10, 47], does: flies, path: [[6, 43], [12, 50]], face: down, shy: 3, why: "was a cloud until a minute ago"}
+- {who: DRAGONITE, at: [20, 6], does: flies, path: [[10, 16], [2, 24], [12, 34], [30, 5]], face: down, shy: 3, why: "brings the post up.  Nobody else will"}

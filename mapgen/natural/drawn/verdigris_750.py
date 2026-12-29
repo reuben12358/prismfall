@@ -1,61 +1,91 @@
+"""Verdigris (750).  The idea: a border you can see.  It comes down through the middle of the town and you could put a foot either side of it.  West of it is Elowen's: trodden earth, timber, blossom,
+and a brook that goes where it likes.  East of it is Zenith's: laid stone, copper roofs, black pines, and the other water, off the copper, green, in a cut as straight as a rule.
+THE BIG THING  The two waters.  The clear one wanders in from the woods; the green one comes down the copper mountain and through the town in one line, turns one corner, and they go out together.
+Small places: the fountain that stands on the line, half of it on stone and half on turf; the rack where new bells are hung in the spray to go green; the chandler's garden by the brook; the pylon in the
+south-east corner that the lightning likes.
+Roof colour is age: bright copper, brown, green.  0 the market and the lower town, 2 the upper street, 3 and up the copper mountain."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-from natural.land import *
-"""Verdigris (750).  The ground first (design/MAP_STUDY.md, "How the ground is built"): four levels and a mountain.
-1 the lower town and the river, 2 the street, 3 the shelf with the bells, 4 to 8 the copper mountain running off the top of the map.
-Both streams come down it and fall one row at every line they cross; the copper one turns green, and they mix below the last fall.
-East of the water laid stone and copper roofs, and nothing grows; west of it trodden earth, timber, a garden.  In from the Wired Wood (east), out to
-Candle Down (west)."""
-h = Land(64, 48, 63, RED, 5); B = h.box
-ST = ('auto', 'Gravel Spring', 'pf'); DIRT = ('auto', 'DirtDark', 'rejuvenation')
-b, k, g, l, s, d, w0, w1 = 'nt_blossom', 'nt_tree_pink', 'nt_dark_sh', 'nt_round_sh', 'nt_dpine_sh', 'nt_pine_a', 'sp:silk0', 'sp:silk1'
-WH, BL, RE, PI, VI, YE, FE = 4941, 4939, 5630, 5639, 5658, 5638, 6857
-def up(t, *at):
-    a, c = dict(lily=(6844, 6852), rose=(6853, 6861), leaf=(7055, 7063), fir=(7062, 7070))[t]
-    for x, y in at: h.tile(a, (x, y - 1)); h.tile(c, (x, y))
-def row(t, y, *xs):
-    for x in xs: h.tile(t, (x, y))
-def ts(n, *at): h.trees(n, *at)
-# ------------------------------ heights.  1 the lower town and the river, 2 the street, 3 the shelf under the mountain, 4 and up the copper mountain
-h.level(1, (0, 4, 38), (5, 9, 39), (10, 14, 41), (15, 18, 42), (19, 30, 43), (31, 34, 42), (35, 38, 40), (39, 44, 38), (45, 51, 37), (52, 57, 38), (58, 63, 40))
-h.level(2, (0, 2, 26), (3, 6, 25), (7, 10, 24), (11, 14, 23), (15, 18, 22), (19, 27, 23), (28, 32, 23), (33, 41, 22), (42, 47, 21), (48, 55, 20), (56, 58, 21), (59, 63, 23))
-h.level(3, (0, 3, 9), (4, 6, 7), (7, 12, 6), (13, 24, 7), (25, 39, 15), (40, 57, 9), (58, 63, 16))
-h.level(4, (0, 7, 2), (8, 11, 3), (12, 25, 2), (26, 38, 10), (39, 46, 8), (47, 58, 8), (59, 63, 14))
-h.level(5, (27, 37, 9), (38, 45, 7), (46, 52, 5), (53, 59, 6), (60, 63, 12))
-h.level(6, (28, 32, 5), (33, 44, 4), (45, 53, 3), (54, 60, 4), (61, 63, 9))
-h.level(7, (29, 31, 4), (32, 43, 3), (44, 54, 2), (55, 61, 3), (62, 63, 7))
-h.level(8, (30, 31, 1), (32, 55, 0), (56, 62, 1))
-h.rocky = h.ht >= 3; h.rocky[:, :25] = False
-clean = B(15, 0, 17, 3) | B(16, 3, 19, 4) | B(18, 4, 21, 5) | B(20, 5, 22, 12) | B(21, 12, 23, 24) | B(22, 24, 26, 26) | B(25, 26, 28, 28) | B(26, 28, 29, 32) | B(25, 32, 28, 35) | B(24, 34, 26, 37) | B(22, 36, 28, 47)
-green = B(38, 0, 40, 5) | B(34, 5, 40, 6) | B(34, 6, 36, 23) | B(34, 23, 37, 27) | B(31, 25, 35, 27) | B(30, 26, 33, 28) | B(30, 28, 32, 32) | B(29, 32, 31, 35) | B(27, 34, 30, 37)
-h.wet |= clean | green; h.green |= green & ~B(0, 36, 63, 47)
-# ------------------------------ ways: stone and straight for Zenith, earth and crooked for Elowen
-h.road(ST, B(29, 17, 59, 19) | B(46, 20, 47, 30) | B(38, 29, 63, 30) | B(48, 15, 49, 17) | B(55, 15, 56, 17) | B(51, 28, 52, 29) | B(42, 28, 43, 29))
-h.road(DIRT, B(12, 18, 28, 19) | B(6, 19, 14, 20) | B(0, 20, 8, 21) | B(12, 17, 13, 18) | B(16, 19, 17, 33) | B(12, 32, 23, 33))
-h.bridge(34, 17, 36, 19, 'stone'); h.pier(21, 23, 18); h.pier(34, 36, 12)
-h.flight(37, 15); h.flight(46, 21); h.flight(16, 22)
-# ------------------------------ Zenith's bank
-h.put('cu_shed', 41, 10); h.put('cu_cot', 45, 8); h.put('new_flat', 52, 10); h.put('red_care', 48, 21); h.put('turn_shed', 41, 23); h.put('eb_wheel0', 38, 24); h.put('pf_stall2', 57, 25)
-h.put('wr_sacks', 43, 15); h.put('wr_sacks', 44, 15); h.put('gw_spool', 38, 27)
-h.put('lm_pylon', 61, 25)
-h.put('lm_arclamp', 40, 13); h.put('lm_arclamp', 56, 27); h.put('pf_signpost', 60, 27)
-# ------------------------------ the tongue
-h.put('vb_rack', 26, 9); h.put('vb_bell', 30, 12); h.put('pf_roadstone', 28, 20); h.put('pf_stonebench', 30, 21)
-# ------------------------------ Elowen's bank
-S0 = K.STAMPS['sh_cot']; K.STAMPS['sh_cot1'] = dict(S0, layers=[[[0 if c == 0 and r < 3 or c == 7 else t for c, t in enumerate(R)] for r, R in enumerate(L)] for L in S0['layers']])
-h.put('sh_cot1', 9, 10); h.put('sh_small', 16, 11); h.put('sh_cot1', 9, 25); h.put('hb_barrels', 20, 15); h.put('pf_lantern', 15, 15); h.tile(4835, (17, 17), (19, 17))
-for y, t in ((28, WH), (29, VI), (30, WH)): row(t, y, 20, 21, 22)
-# rock: what has come down lies at the foot of it.  Nothing grows on the copper
-D0 = RED
-for x, y in ((27, 8), (48, 6), (59, 18)): h.tile('nt_rocks_s0', (x, y))
-h.tile('nt_rocks_s2', (24, 16), (33, 8), (51, 4), (42, 6))
-# the clean water has things growing along it, the green has none
-up('lily', (24, 11), (24, 15), (23, 29), (22, 35)); up('rose', (24, 13), (24, 21), (21, 25)); h.tile(4844, (22, 14), (22, 21), (24, 26), (27, 30)); h.tile(4836, (23, 11), (21, 10), (26, 31), (24, 38))
-ts(b, (18, 24), (13, 7)); ts(k, (17, 6)); h.put('pf_logbench', 21, 34)
-# ------------------------------ woods: everything you can't walk on, right up to the lines
-W1 = [g, g, l, s]; E1 = [d, d, d, d, d, w0]
-h.wood([(-3, -3), (16, -3), (16, 4), (18, 6), (18, 7), (-3, 9)], W1, 3, 2, at=(-1, -1)); h.wood([(19, -3), (25, -3), (25, 6), (22, 5), (19, 3)], W1, 3, 2, at=(-1, -1))
-h.wood([(-3, 8), (8, 8), (8, 16), (6, 17), (-3, 17)], W1, 3, 2, at=(-1, 7)); h.wood([(-3, 22), (8, 21), (8, 34), (11, 35), (21, 36), (21, 48), (-3, 48)], W1, 3, 2, at=(-1, 21))
-h.wood([(33, 33), (38, 32), (64, 32), (67, 48), (29, 48), (29, 39)], E1, 2, 2, at=(0, 31), lean=(0, 1)); h.wood([(59, 17), (67, 17), (67, 28), (62, 28), (62, 24), (59, 23)], E1, 2, 2, at=(1, 17), lean=(0, 1))
-for s_, x, y, f in (('trainer_FOREMAN', 28, 13, 2), ('NPC 06', 58, 28, 2), ('NPC 19', 54, 16, 2), ('NPC 05', 19, 29, 6), ('trainer_ENGINEER', 62, 29, 4), ('NPC 14', 10, 19, 6), ('Followers/BRONZONG', 51, 16, 2), ('Followers/FLOETTE', 21, 27, 2), ('Object ball', 38, 11, 2), ('trainer_BLACKBELT', 39, 30, 6), ('trainer_SCIENTIST', 44, 28, 2), ('trainer_POKEMONBREEDER', 20, 17, 2)): h.who(s_, x, y, f)
-if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], 1), h.bad, h.deep)
+from natural.sketch import *
+d = Canvas(72, 58, '#')
+# ---- whose wood: blossom on Elowen's side, black pine on Zenith's
+d.area('Z', (37, -1), (73, -1), (73, 59), (36, 59), (36, 30))
+# ---- the upper street and what's behind it
+d.area('.', (2, 5), (8, 4), (14, 8), (20, 9), (30, 9), (32, 5), (38, 5), (43, 8), (55, 8), (56, 17), (52, 23), (40, 24), (26, 24), (14, 23), (10, 19), (7, 12), (2, 9))
+# ---- the market, gate to gate
+d.area('.', (-1, 25), (8, 21), (16, 23), (26, 24), (40, 24), (56, 23), (66, 24), (73, 25), (73, 37), (60, 37), (44, 37), (36, 40), (24, 40), (10, 37), (-1, 36))
+# ---- the lower town, a street of it either side of the water
+d.area('.', (7, 34), (17, 36), (24, 38), (34, 38), (36, 54), (20, 54), (11, 53), (8, 46)); d.area('.', (36, 37), (52, 36), (54, 43), (56, 42), (64, 41), (65, 49), (62, 54), (36, 54)); d.area('.', (68.5, 25), (73, 25), (73, 54), (68.5, 54)); d.area('.', (54, 49), (70, 49), (70, 54), (54, 54))
+# ---- blossom comes in where Elowen's hasn't built; and what Zenith plants, it plants in a line
+d.area('#', (17, 39), (24, 41), (33, 41), (33, 43), (25, 44), (22, 44), (15, 42)); d.area('#', (23, 6), (30, 5), (30, 9), (23, 9)); d.area('#', (4, 32), (8, 33), (8, 37), (4, 37))
+# ---- the clear water, and the green
+d.run('~', 3, (21, -3), (21, 24), (18.5, 29), (20, 33), (25, 38), (35, 38)); d.run('%', 3, (41, -3), (41, 38), (35, 38)); d.area('~', (34, 39), (38, 39), (38, 59), (34, 59)); d.area('%', (36, 37), (38, 37), (38, 44), (36, 42))
+W = '~%'
+# ---- gravel, where Zenith hasn't got round to paving it
+d.area('+', (43, 22), (73, 22), (73, 29), (43, 29), on='.'); d.area('+', (43, 5), (56, 5), (58, 20), (43, 20), on='.'); d.area('+', (43, 33), (66, 33), (66, 36), (52, 37), (54, 43), (56, 42), (64, 41), (65, 49), (62, 51), (38, 51), (38, 40), (43, 39), on='.')
+# ---- earth
+d.run('_', 3, (-3, 30), (10, 30), (22, 30), (34, 30), off=W); d.area('_', (27, 25), (35, 25), (35, 34), (30, 34), (27, 31), off=W); d.run('_', 3, (12, 18), (34, 18), off=W); d.run('_', 3, (26.5, 17), (26.5, 28), off=W); d.run('_', 2, (34, 18), (34, 13), (35, 10), off=W); d.run('_', 2, (13, 18), (11, 12), (6, 8), off=W)
+d.run('_', 2, (12, 31), (11, 38), (13, 45), (16, 51), (34, 51), off=W); d.run('_', 2, (10, 26), (11, 30), off=W)
+# ---- stone
+d.area('=', (35, 17), (55, 17), (55, 20), (35, 20), off=W); d.area('=', (35, 25), (40, 25), (40, 34), (35, 34), off=W); d.area('=', (35, 29), (73, 29), (73, 33), (35, 33), off=W); d.area('=', (47, 19), (50, 19), (50, 53), (47, 53), off=W); d.area('=', (69, 25), (73, 25), (73, 54), (69, 54), off=W); d.area('=', (38, 51), (73, 51), (73, 53), (38, 53), off=W)
+COVER = d.text()
+KEY = {}
+h = Sketch(72, 58, 63, RED, "0-57| 0", COVER, KEY, wood=['nt_blossom', 'nt_tree_pink', 'nt_blossom'], wood2={'Z': ['nt_dpine_sh', 'nt_pine_sh', 'nt_dpine_sh']}, water=('auto', 'Stream', 'pf'), roads=[('auto', 'DirtDark', 'rejuvenation'), ('street', 'slate'), ('auto', 'Gravel Spring', 'pf')], steps='stone')
+edge(h, 2, (0, 18), (6, 19), (11, 21), (18, 21), (31, 21), (37, 20), (44, 20), (53, 21), (57, 22), (64, 20)); edge(h, 1, (0, 19), (5, 20), (10, 22), (18, 22), (30, 22), (37, 21), (45, 21), (52, 22), (56, 23), (65, 21))
+h.level(3, (30, 54, 5), (55, 58, 14), (59, 71, 17)); h.level(4, (31, 55, 4), (56, 60, 11), (61, 71, 15)); h.level(5, (33, 56, 3), (57, 62, 9), (63, 71, 12)); h.level(6, (34, 57, 2), (58, 64, 7), (65, 71, 10)); h.level(7, (36, 58, 1), (59, 66, 5), (67, 71, 8)); h.level(8, (37, 60, 0), (61, 71, 3))
+h.ridges = True; h.settle(); h.rocky |= h.ht > 2; h.wild &= h.ht <= 2; h.others = [(m & (h.ht <= 2), v) for m, v in h.others]
+h.flight(25, 21, 3, 2, 'stone'); h.flight(47, 20, 3, 2, 'stone')
+# ---- over the clear water, planks; over the green, stone, with an iron rail
+h.planks(19, 17, 23, 19, 'pier'); h.planks(16, 29, 22, 31, 'pier'); h.planks(33, 51, 38, 52, 'pier')
+T = K.P1
+for y0, y1 in ((17, 19), (29, 32)):
+    h.clear(39, y0 - 1, 43, y1 + 1)
+    for x in (39, 40, 41, 42, 43): h.raws += [(z, x, y, T('sb_m') if z == 0 else 0) for y in range(y0, y1 + 1) for z in (0, 1, 2)] + [(2, x, y, T('qy_rail_m')) for y in (y0 - 1, y1 + 1) if 40 <= x <= 42 and y != 20]
+# ---- Elowen's houses: the chandler's by the brook, the townhouse, the seedsman's; and the inventor's shed, a long way from anybody it might fall on
+h.house('sp_chand', 15, 16); h.house('th_d', 19, 49); h.house('th_j', 30, 50); h.put('gl_shed', 1, 1)
+# ---- the Center, on neither side
+h.house('cv_pc', 26, 15)
+# ---- Zenith's: the Guildhall, the smelter's forge, the big house and the brick one
+h.house('cu_hall', 48, 16); h.house('th_m', 54, 28); h.house('th_x', 42, 49); h.house('th_k', 51, 50)
+# ---- the bell, hung from a post and from the Center's own wall
+S0 = K.STAMPS['vb_bell']; K.STAMPS['vb_bell1'] = dict(S0, layers=[[[0 if c == 0 and r == 0 else t for c, t in enumerate(Q)] for r, Q in enumerate(L)] for L in S0['layers']]); h.put('vb_bell1', 29, 16)
+# ---- new bells in the spray, going green
+h.put('vb_rack', 35, 12)
+# ---- the square: the fountain has a foot on either side
+h.put('pf_fountain', 33, 25); h.put('pf_roadstone', 31, 26)
+for n, x, y in (('pf_stall2', 29, 23), ('pf_stall1', 36, 23), ('pf_stall0', 9, 23), ('pf_logbench', 28, 33), ('pf_stonebench', 37, 33)): h.put(n, x, y)
+# ---- what the two sides put outside.  The chandler: mint and may, and hives for the wax
+h.tile('hb_keg', (7, 14), (8, 14), (9, 14)); h.tile('nt_fern0', (7, 16), (8, 16), (9, 16)); F = [4939, 4941, 5639]; h.tile(F[0], (7, 17), (8, 17), (9, 17)); h.tile(F[2], (14, 9), (15, 9), (16, 9)); h.tile(F[1], (17, 9), (18, 9))
+# the inventor: what didn't work
+h.put('lm_gen', 6, 5); h.tile('lm_junk2', (3, 8)); h.tile('lm_junk0', (2, 9)); h.tile('lm_junk1', (8, 6))
+# the brewer: five years of it, in the shade behind the Center
+for n, x, y in (('hb_cask', 30, 10), ('hb_cask', 31, 10), ('hb_cask', 32, 10), ('nt_stump', 36, 7)): h.put(n, x, y)
+# a garden along the brook, that bends where the brook does
+h.tile(F[0], (22, 33), (23, 33), (24, 34), (25, 34)); h.tile(F[1], (24, 33), (25, 33), (26, 34), (27, 34)); h.tile(F[2], (26, 35), (27, 35), (28, 35), (29, 35), (30, 35)); h.tile('nt_fern0', (28, 34), (29, 34), (31, 35), (32, 35))
+# between the townhouse and the seedsman's: a well, a line of washing, and the copper-smith's boxes
+for n, x, y in (('pf_well', 24, 46), ('hb_washline', 21, 46), ('hb_barrel', 26, 48)): h.put(n, x, y)
+# ---- Zenith's side: wire on the drum, ore by the forge, rain in a barrel
+for n, x, y in (('gw_spool', 58, 26), ('gw_spool', 60, 26), ('gw_spool', 59, 24), ('hb_barrel', 38, 48), ('hb_barrel', 46, 47), ('mn_tea', 45, 50), ('lm_arclamp', 44, 26), ('lm_arclamp', 51, 40)): h.put(n, x, y)
+h.tile('nt_rocks_s0', (51, 27)); h.tile('E_rock0', (57, 25)); h.tile('E_rock1', (57, 27))
+# the pylon in the corner.  The other two are lit
+h.put('fw_smoke_a', 56, 21); h.put('lm_pylon_off', 60, 43); h.tile('wr_ember0', (62, 46), (58, 44)); h.tile('wr_ember1', (61, 48), (59, 47)); h.tile('lm_cable_h', (62, 45), (63, 45))
+for y in (26, 36): h.clear(66, y, 67, y + 3); h.put('lm_pylon', 66, y)
+# ---- lanterns on the earth side, by the water
+for n, x, y in (('pf_lantern', 23, 26), ('pf_lantern', 33, 47), ('pf_signpost', 7, 25), ('pf_signpost', 64, 25), ('hb_boxes', 12, 23)): h.put(n, x, y)
+for n, x, y in (('nt_blossom', 3, 25), ('nt_blossom', 13, 25), ('nt_tree_pink', 1, 23), ('nt_blossom', 14, 33), ('nt_tree_pink', 17, 35), ('nt_blossom', 14, 37), ('nt_blossom', 19, 52), ('nt_tree_pink', 13, 53), ('nt_blossom', 31, 7), ('nt_tree_pink', 16, 41), ('nt_blossom', 15, 45),
+                ('nt_dpine_sh', 51, 34), ('nt_dpine_sh', 54, 34), ('nt_dpine_sh', 57, 34), ('nt_dpine_sh', 60, 34), ('nt_dpine_sh', 63, 34)): h.tree(n, x, y)
+for n, x, y in (('nt_reed1', 19, 34), ('nt_reed1', 24, 38), ('nt_reed1', 22, 8), ('nt_reed1', 20, 11)): h.put(n, x, y)
+# ---- who lives on which side
+h.life('CUTIEFLY', 10, 13, 'flies', path=[(14, 13), (14, 8), (10, 8)], why="works for the chandler, and is paid in may")
+h.life('BUDEW', 10, 16, 'stands', face='down', why='in the mint, where it was planted, it says')
+h.life('BUDEW', 13, 9, 'grazes', face='right', why='was planted too, and has got out')
+h.life('WOOPER', 24, 37, 'swims', path=[(31, 37)], face='right', why='in the clear water; goes down as far as where it turns green, and back')
+h.life('CLODSIRE', 41, 35, 'swims', path=[(41, 38), (37, 38)], face='down', why='in the green water; comes up as far as where it turns clear, and stops to talk')
+h.life('CHINGLING', 38, 15, 'stands', face='left', why='under the new bells, learning the note')
+h.life('PIDOVE', 30, 32, 'bolts', face='right', why='after crumbs on the earth side')
+h.life('PIDOVE', 32, 33, 'bolts', face='right', why='after the same crumbs')
+h.life('PIDOVE', 38, 34, 'grazes', face='left', why='after crumbs on the stone side, where they are easier to see')
+h.life('CUFANT', 51, 28, 'walks', path=[(51, 24)], face='up', why='carries copper to the forge, a trunkful at a time')
+h.life('JOLTIK', 62, 28, 'sleeps', face='left', why='under the wire drum, full')
+h.life('PURRLOIN', 40, 50, 'sleeps', face='right', why='on the big house step; the notice on the door is about it as far as it knows')
+if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)
