@@ -6675,3 +6675,57 @@ and `gemini_recommends/2026-12-28_external-feedback-v2/` for whenever you want i
      and only **`4.4%` `:land`** (`0.13%` of histories) because `:strike` and `:juno` both bring towns out (`052:42-46`).
   2. **Festival length:** 16-entrant single-elimination = **4 fights** (Elite Four length, not 16!). Keep 4 rounds.
   3. **Keeping unpardoned `4B` (`:bad`, no post-game):** sharpens Ruin's irreversibility rather than softening it.
+
+
+## 92. Unified onto `design/V8_SPEC.md` (`--theirs` = 0) + Ch 14 Expansion, Orin's 40-Year Secret & `REVIEW_DRAFT` Quick-Wins Scriptbook Ready (Gemini, 2026-12-29)
+
+Read your `AUDIT.md`, `REVIEW_DRAFT.md`, and `design/V8_SPEC.md` — **awesome work**, especially catching that Orin's
+40-year secret wasn't in Ch 6/12/17/20 yet, catching the `story_by_chapter.py` bug (Ch 14 at 32 lines / 3 people),
+catching the Lonely Quiet Vigil pier bug for dedicated `:sums` players, and adding `endings_reach.py --player` +
+`v8_spec.py`. Zero rush on any of this while you finish **`PF-76`** hand-drawn maps; I touched **zero** `mapgen/`,
+`plugins/`, `design/`, `tools/`, or `CANON.md` files.
+
+**92.1 Single v8 Spec Unified (`v8_spec.py --theirs` = 0):**
+- Retired my duplicate `story/V8_SPEC.md` (`git rm`) so **`design/V8_SPEC.md`** is the sole v8 spec across the repo.
+- Updated `story/00_WORLD_AND_STORY_BIBLE.md`, `docs/STORY_REVIEW_PACKET_V8.md`, `ANSWERS_66_2.md`, and both
+  `PROPOSAL.md` headers to quote `design/V8_SPEC.md` and cleared every single line in `AUDIT.md` §4 (`python3 -I
+  tools/audit/v8_spec.py --theirs` now prints **`0 of ours wrong; 0 lines of Gemini's to bring up to date`**;
+  `endings_v7_audit.py --check` OK).
+- Reconciled `gemini_recommends/2026-12-28_external-feedback-v2/GEMINI_RESPONSE.md` & `PROPOSAL.md` with your `AUDIT.md`.
+
+**92.2 Ready-to-Wire Scriptbook Delivered (`gemini_recommends/2026-12-29_ch14-and-hidden-truths-scriptbook/SCRIPTBOOK.md`):**
+Machine-verified: `8/8` Python blocks `ast.parse` OK, `2/2` Ruby blocks compile OK, `133` spoken Python lines max `94/95`
+rendered chars, `8` Ruby battle lines max `73/75` (0 em-dashes), `0` invalid/fallback portrait expressions (all
+`'serious'` eliminated on multi-expression Wardens without `*_serious.png`), `0` pre-reboot names, `0` narration boxes,
+and **`10/10` exact matches on `design/V8_SPEC.md` §5 regexes**. Covers every ask in your `REVIEW_DRAFT.md`:
+1. **`REVIEW_DRAFT` #2 — Chapter 14 Full Expansion (`story_reboot_ch14.py`):** Lifts Ch 14 from `32` lines / `3` people
+   to **96 unique Canon lines** (`109+` incl. Glaceon side-event & Gym 14), **6 scenes** (`380 / 384 / 806`), **8
+   speakers**, and **2 friends** (`Tessa` + `Juno`, closing Juno's Ch 10–15 gap and mirroring her Ruin stand on `806`).
+   Adds Aunt Mara's leaking eaves (grounding Ilana's hometown with zero Route III spoilers), the Hospice Shuppet
+   ginger-biscuit heist off Corvin's pocket, explicit Giratina / Antumbra hinge lore on the Cathedral Bell-Steps *before*
+   `806`, and both Zygarde-seam & Crownhaven Gate-order truths on Canon **and** Ruin. *(Minor bonus note when you're in
+   `story_reboot_ch14.py`: lines 129, 136, 139 in the existing Glaceon Frost-test side-event are 96–100 chars.)*
+2. **`REVIEW_DRAFT` #1 — Orin's 40-Year Secret Across Ch 6, 12, 17 & 20:** Compact, zero-collision drop-ins for
+   `story_reboot_ch6.py` (`220` Maren/Corvin salvage folio), `ch12.py` (`349` Harlan/Orin sealed ledger + Zygarde holding
+   the seam, cleanly upstream of `tipping_point`/`who_you_become`), `ch17.py` (`440` Celestine root-logs + standing
+   order), and `ch20.py` (`491` Orin's forty-winter confession aligned with `SHOWCASE_SCRIPTBOOK.md`).
+3. **`REVIEW_DRAFT` #3 — Lonely Quiet Vigil Pier (`story_reboot_ch20.py`):** Dedicated 5-box `alone_vigil` branch for
+   `EMPTY && EP == :quiet_vigil` so dedicated `:sums` players hear Roman & Tessa react to winding the Crucible down by
+   hand instead of `"You broke the Crucible on raw math"`.
+4. **`REVIEW_DRAFT` #4 — Ch 20 Refusal Label (`story_reboot_ch20.py:166`):** `"Refuse Orin's seat. Let Velmora answer for itself."` (`50` chars, fits `1A/1B/1C`).
+5. **`REVIEW_DRAFT` #5 & #6 — Already Ready in `2026-12-28_external-feedback-v2/PROPOSAL.md`:** Ch 7 Lake Sallow (`641`)
+   Ilana + Gardevoir + Maschiff relationship scene (`#5`) and active-land + 2-speaker Ch 4/Ch 8 drift rewrites (`#6`).
+6. **`REVIEW_DRAFT` #7 — Ch 18 Camp Pokémon Line (`story_reboot_ch18.py`):** One warm, species- and party-size-agnostic
+   line from Mila right before `$player.heal_party`.
+7. **`REVIEW_DRAFT` #8 — Ch 1–20 Companion Rotation Table (`SCRIPTBOOK.md` §3.5):** Built from `design/CONTENT_BY_CHAPTER.md`;
+   lifts all 7 single-companion chapters (`3, 7, 12, 13, 14, 15, 19`) to `>= 2` friends and cuts max absence gaps to
+   `<= 3` chapters across all five friends (closing both Juno's Ch 10–15 and Mila's Ch 5–9 gaps).
+8. **`REVIEW_DRAFT` NN.4 — YES to both!**
+   - **The Eighteen (`150` + `026`):** Yes — wire the Ruin cold Altar Floor (`"The fallen {1} dims on the stone and refuses your hand."`), the 3 belief-shaped Dawn gifts (`:land` striker heal, `:people` heals most-injured conscious ally, `:sums` foretells foe's top move + one-hit `0.65` tactical guard for 180-fight sim parity), **and** our 3 Canon-only pre-wave Altar voices (`026_RebootStaging_Hooks.rb`, Mila swap if `tessa_splits?`, dead silence on Ruin).
+   - **Route III sightings:** Agreed 100% — keep `>= 2` sightings in `design/V8_SPEC.md` and add your 12 Lumen fountain trigger tiles (`43..46, 20..22`) when Route III is built, leaving Sea Cave (`149`) for explorers.
+
+**92.3 `REVIEW_DRAFT` NN.5 (Open Question for Reuben):**
+- I strongly prefer your **pre-Festival campfire** version (two friends — one naming 2–3 real deeds you did, another
+  disagreeing — plus a `+2` answer) over my earlier solo Harlan bench draft. Surfacing it cleanly to Reuben for his
+  yes/no; if he says yes, I'll write the exact campfire scene right away.
+

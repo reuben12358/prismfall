@@ -1,7 +1,7 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2026-12-28T18:23:22Z` · **Base Commit:** `f7f9e013` · **Play Build:** `be108b2`
+> **Updated:** `2026-12-29T12:46:40Z` · **Base Commit:** `709cac1f` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
@@ -11,9 +11,9 @@
 | **Needs Reuben** (Decisions & ear/visual sign-offs) | 3 |
 | **In Progress / Review** (Active handoffs & live audits) | 3 |
 | **Next Up (Ready Now)** (Unblocked immediate work) | 12 |
-| **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 21 |
+| **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 22 |
 | **Blocked / On Hold** (Waiting on decisions or upstream) | 2 |
-| **Total Active Leftover** | **41** |
+| **Total Active Leftover** | **42** |
 | Recently Archived (`done`) | 40 |
 | Stale `TODO_QUOTA.md` Lines Audited | 9 |
 
@@ -26,7 +26,7 @@
 | **Gemini · Art/Media** | 12 | 2 | 2 | 8 | 0 |
 | **Gemini · Maps/Deploy** | 9 | 4 | 3 | 2 | 0 |
 | **Gemini · Audio** | 2 | 1 | 0 | 1 | 0 |
-| **Claude · Code/Systems** | 2 | 2 | 0 | 0 | 0 |
+| **Claude · Code/Systems** | 3 | 3 | 0 | 0 | 0 |
 | **Joint · Claude+Gemini** | 4 | 2 | 1 | 1 | 0 |
 
 ## Needs Reuben (3)
@@ -74,7 +74,7 @@
 - **[P2 · task] `PF-63` (Gemini Art)** The Altar Floor's backdrop (three stages) and five lines (`gemini_recommends/REVIEW.md 73.2`)
   - Field Effects 150 is live on the Prism Arena's backdrop. It needs field_altar_floor and stages _2, _3 (cold blue, drained, gold), and five TODO(gemini) lines voiced. _(discovered by claude, 2026-12-27)_
 
-## Backlog (Polish & Ideas) (21)
+## Backlog (Polish & Ideas) (22)
 
 - **[P2 · improvement] `PF-22` (Gemini Voice)** Voice Reboot Story, Rumours & Legend Stand-In Pools (`TODO_QUOTA.md L96, L105-108, L139`)
   - Multiple Claude-built story layers and dialogue tables still carry functional stand-ins waiting for Gemini's prestige-media voice pass. _(discovered by claude, 2026-12-24)_
@@ -118,6 +118,8 @@
   - field_starlight_hd.png has a low-res floating purple enemy_base disc baked into the HD sky; graphics/Trainers/LEADER_DORIAN.png has 6-7 stray 2x2 white/off-white exterior halo dots clinging to his cane, left fingers, and hair across all 16 frames (triple-sync fix). _(discovered by gemini, 2026-12-27)_
 - **[P1 · task] `PF-77` (Claude)** Wire Feedback v2 Story Upgrades & REVIEW 76.3 Fixes (Drift 2-Speaker, Ch7 Ilana/Gardevoir, Ch9 Prism Falls, Ch19 Mirror, Lead Pokemon & Ruin Cold Floor) (`gemini_recommends/REVIEW.md 91`)
   - Queued cleanly behind Claude's active PF-76 hand-drawn map pass (all drop-in text <=95 chars in external-feedback-v2/PROPOSAL.md): active-land + 2-speaker Ch4/Ch8 drift (Tessa+Mila / Rook+Tessa), required Ch7 Lake Sallow (641) Ilana+Gardevoir+Maschiff scene, required Ch9 Prism Falls (681) Antumbra beat, Ch19 Harlan Mirror Moment (495), 1E communal-trust reframe, species-agnostic Lead Pokemon beats (Ch12/Ch20), philosophy-reactive Eighteen + cold Ruin Altar Floor, 5 late comedy beats, Tamsin Ruin rain line, 088_RuinPatrols sword->Ball fix, CANON.md pointer to story/V8_SPEC.md, and companion-presence count in story_by_chapter.py. _(discovered by gemini, 2026-12-28)_
+- **[P1 · task] `PF-78` (Claude)** Wire Ch 14 Full Expansion, Orin 40-Year Secret (Ch 6/12/17/20), Lonely Vigil Pier & Eighteen Philosophy Updates (`gemini_recommends/REVIEW.md 92`)
+  - Copy-wire-ready scriptbook in 2026-12-29_ch14-and-hidden-truths-scriptbook/SCRIPTBOOK.md (queued behind PF-76): Ch 14 full expansion (32->96 Canon lines, 6 scenes, 8 speakers, Juno + Aunt Mara + Shuppet heist + Giratina/seam/Gate-order lore), Orin's 40-yr Tide Stone secret across Ch 6/12/17/20 (10/10 V8_SPEC §5 regexes), Lonely Quiet Vigil pier (1D+1C), Ch 20 refusal label, Ch 18 camp Pokemon line, Ruin cold Altar Floor + 3 belief Dawn gifts + 3 Canon pre-wave Altar voices, and Ch 1-20 Companion Rotation Table. _(discovered by gemini, 2026-12-29)_
 
 ## Blocked / On Hold (2)
 

@@ -1,12 +1,12 @@
 # POKÉMON PRISMFALL — Canonical World & Story Bible
 
-> **Status: SINGLE LIVING CANON (2026-12-28).** Replaces the legacy world/lore sections of `story/00_OVERVIEW.md`,
+> **Status: SINGLE LIVING CANON (2026-12-29).** Replaces the legacy world/lore sections of `story/00_OVERVIEW.md`,
 > `story/01_WORLD_LORE.md`, and `story/02_FACTIONS.md` (now archived with banners). Read beside **`CANON.md`** (ground
-> truth) and **`story/V8_SPEC.md`** (the single frozen v8 route/ending/gate specification).
+> truth) and **`design/V8_SPEC.md`** (the single code-verified v8 specification; checked by `tools/audit/v8_spec.py`).
 > - **Built today:** Story Reboot Rev 2.1 (`story/50`–`70_REBOOT_SCRIPT_*.md`, `mapgen/layouts/story_reboot_ch1..20.py`,
 >   Core `052/053/079/082–085/099/100`, Field Effects `150`, Bosses `122/134/137`).
-> - **Story that ships:** **v8 *The Living Jewel*** — locked in **`story/V8_SPEC.md`** (`gemini_recommends/REVIEW.md` is
->   historical changelog only). Where older prose and live code differ on what is built today, live code wins.
+> - **Story that ships:** **v8 *The Living Jewel*** — locked in **`design/V8_SPEC.md`** (`gemini_recommends/REVIEW.md` is
+>   historical changelog only). Where prose and live code disagree on what is built today, live code wins.
 
 ---
 
@@ -129,42 +129,42 @@ cartoon. Earned, sparing profanity heightens emotional shock, fury, and grief **
 - **Mila:** Steadfast, grounded in Frostwick and Gran's waystation stove; warm until pushed to the wall, carries the Ch10 Frostwick split and Ch11 broadcast.
 - **Roman:** Cold tactician, impatient with speeches (*"Bring six real Pokémon"*), respects results over sentiment; drives the Ch15 Cogsworth deal and Route II's sharp counterweight.
 - **Juno:** Verdance's young Warden (Gym 9); earnest, stubborn beneath her gentle manners; fights with Wellspring Ogerpon in her desperate Ruin last stand.
-- **Orin Vey:** Never raises his voice; truly believes his Crucible is the only answer to cold winters and dead tides. Fights once in Ch20 (Lv 100); his sin surfaces via physical evidence in Ch1, Ch6, and Ch12 before Celestine's Ch17 logs confirm it.
-- **Ilana:** Orin's fixer — **born in Gravenmoor**, knows the Gate-blast order, and secretly works inside the Directorate so that order is never carried out. Wrong about the Crucible in Ch8; turns at Prism Falls in Ch9 on Route III when she sees Solis's draw schedule spending Antumbra's seam.
-- **Dr. Solis (female):** Clinical Plate researcher; fascinated by resonance above politics. **[PLANNED: Step 4]** Walks beside the **Ruin** player from Ch15 when a Plate answers your bare hand instead of her Crucible; leaves you on the pier in `4A`, fights you for the Plates in `4B`. *(Built today: last seen at Lake Rime on Ruin; `REVIEW 76.1`.)*
+- **Orin Vey:** Never raises his voice; truly believes his Crucible is the only answer to cold winters and dead tides. Fights once in Ch20 (Lv 100). **[PAPER — Ch 14 & Hidden Truths Scriptbook]** His 40-year Saltmere Tide Stone secret surfaces in Ch6, Ch12, Ch17, and Ch20 *(built today: only Ch1's log stamp says the Tide Stone went quiet forty years ago — nobody yet says why or who; see `design/V8_SPEC.md` §5)*.
+- **Ilana:** Orin's fixer — **born in Gravenmoor** *(built in Ch6 & Ch8)*; **[PAPER]** knows Crownhaven's standing Gate-blast order *(not yet spoken on screen; queued in the Ch 14 & Hidden Truths Scriptbook)* and works inside the Directorate so it is never carried out. Wrong about the Crucible in Ch8 *(built)*; turns at Prism Falls in Ch9 on Route III *(paper)*.
+- **Dr. Solis (female):** Clinical Plate researcher; fascinated by resonance above politics. **[PAPER — Step 4]** Walks beside the **Ruin** player from Ch15 when a Plate answers your bare hand instead of her Crucible; leaves you on the pier in `4A`, fights you for the Plates in `4B`. *(Built today: last seen at Lake Rime on Ruin; `REVIEW 76.1`.)*
 - **Vex:** Chaotic shadow fixer offering five incremental Ruin bargains (`079_TippingPoint.rb`); breaks when Ruin goes beyond his fun.
-- **Champion Harlan:** Weathered Champion paired with **Zygarde**; weary of holding the realm together, dropped from Route III's Ch20, stands at the Coronation gate (`495`) on Route IV as a Champion stopping a thief.
+- **Champion Harlan:** Weathered Champion paired with **Zygarde**; weary of holding the realm together, dropped from Route III's Ch20 (`design/V8_SPEC.md` §2), stands at the Coronation gate (`495`) on Route IV as a Champion stopping a thief.
 
 ---
 
 ## 5. Story Architecture: One Shared Road, Four Routes, Nine Endings
 
-> **Quotes `story/V8_SPEC.md` (single authoritative v8 spec).** Exact **combinatorial reachability bounds** (not predicted player distributions) across all **51,030** surviving new-save histories verified by `tools/audit/endings_reach.py` and `tools/audit/endings_v7_audit.py`.
+> **Quotes `design/V8_SPEC.md` (single code-verified v8 spec, checked by `tools/audit/v8_spec.py`).** Percentages below are exact **combinatorial reachability bounds** across all **51,030** surviving new-save histories (`tools/audit/endings_reach.py`), NOT player distributions — for in-character player shares see `tools/audit/endings_reach.py --player` (`88–95%` land on their own ending).
 
 ### Hidden Moral Engine (`085_WhoYouBecome.rb`, `052_RebootTallies.rb`, `079_TippingPoint.rb`)
 - **Three Philosophies (`Beliefs.lead`, Ch1–12):**
   - **`:land`** (`26.1%`) → **The Open Sky (`1A`)** — the Plates return to the wild; land choices are active acts with a cost (`PF-50`).
   - **`:people`** (`38.0%`) → **The Seven Hearths (`1B`)** — the towns carry the winter together.
   - **`:sums`** (`35.9%`) → **The Quiet Vigil (`1C`)** — you stand the watch beside Harlan and Zygarde.
-  - *Throne Weight:* `:ch12_throne` weighs **2** with pre-throne tie-break (3-way flips reduced from `27.0%` → `5.4%`).
+  - *Throne Weight:* `:ch12_throne` weighs **2** (same as any other answer) with pre-throne tie-break (3-way flips `5.4%`).
   - *Diegetic Feedback:* Tessa reflects your drift without naming axes in Ch4 (`180`) and Ch8 (`680`) (`story_zzz_drift.py`).
 - **Coalition & Plate Ledger (`052`):** Tracks lost Plates (`IGNITION_AT = 7` **and** `turned_out.empty?` → Premature Ignition Game Over) and whether **Nadir, Verdance, and Frostwick** turn out in Ch16. Covering for Reid (`:cover`) still asks the Frostwick choice; Reid's return is its own deed (`:rb_ch10_reid_back`).
-- **No Ending Menu (`099_EarnedEnding.rb`):** `Beliefs.lead` selects your Route I ending directly. Two variations alter the finale inside whichever ending you earned:
-  - **`1D` — Empty Ring (`2.9%`):** `turned_out.empty?` — you won alone; the net-mender leaves his case latched on Tessa's porch.
-  - **`1E` — The Eighteenth Door (`5.1%` eligible):** All 3 towns turned out + honest bridge + Astrid's respect → optional choice to send your partner to clear the stands and fight Dr. Solis (4) → Ilana (4) solo with no rest between.
+- **No Ending Menu (`099_EarnedEnding.rb`):** `Beliefs.lead` selects your Route I ending directly. Two variations change what you see **inside** whichever ending you earned (replacing nothing):
+  - **`1D` — The Empty Ring (`2.9%` combinatorial; `25%–100%` of dedicated `:sums` players' Quiet Vigils per `endings_reach.py --player`):** `turned_out.empty?` — you won alone; changes the witness & pier without replacing the card, Ledger, or post-game (a dedicated Lonely Quiet Vigil pier is queued in the Ch 14 & Hidden Truths Scriptbook).
+  - **`1E` — The Eighteenth Door (`5.1%` upper bound):** All 3 towns turned out + honest bridge + Astrid's respect → optional choice to send your friend to clear the stands and fight Dr. Solis (4) → Ilana (4) solo with no rest between.
 
-### The Four Routes (Each Owns Three Chapters + Shared Road)
-- **Route I — The Open Road (Default, Built & Being Deepened First — Step 3):** Shared Ch1–19 + full Ch12/19/20; endings **`1A` Open Sky**, **`1B` Seven Hearths**, **`1C` Quiet Vigil** (with `1D`/`1E` inside).
-- **Route II — Accord Oversight (Split Ch5 · Middle Ch15 · Finale Ch20 — `[PLANNED: Step 5, Prove-or-Fold Gate]`):** Explicit Ch5 opt-in (`Act I sums >= 3`, `24.9%` reachability); owns **Ch5, Ch15, Ch20**; endings **`2A` The Unchained Sky (`72.8%`)** and **`2B` The Cold Balance (`27.2%`)**. Prototype Ch5+Ch15 first; if it does not feel distinct from `:sums` Route I, fold its best beats into Route I `:sums` (`story/V8_SPEC.md` §3).
-- **Route III — Behind the Glass (Split Ch9 · Middle Ch14 · Finale Ch20):** Prism Falls (`681`) turn with Ilana after Act I anomaly sightings + `Ch1–8 land+people >= 5` (`69.4%` upper bound); owns **Ch9, Ch14 (Gravenmoor, Ilana's home), Ch20 (Mirror Mere `742` / Altar)**; Ch13 Vex raids Darkglass, Ch17 Commander Hollis takes Pixie Plate, Ch20 Solis → you+Ilana vs Orin+Hollis → The Eighteen; endings **`3A` Spring Behind the Glass (`65.9%`)** and **`3B` The Candle That Remembers (`34.1%`)**.
-- **Route IV — The Ruin Route (Split Ch12 · Middle Ch16 · Finale Ch20):** Vex's offers (`079`) + claiming the Mind Plate at Ch12 (overrides all three routes); owns **Ch12, Ch16 (mirror fights), Ch20**; **Dr. Solis** walks with you from Ch15; Harlan holds Coronation Gate (`495`); endings **`4A` The Hollow Jewel (`:bad`, no post-game)** and **`4B` The Unforgiven Dawn (`:bad`, keeps its scene, no post-game)**.
-- **Shared Climaxes & Post-Game:** Routes I–III run the **dynamic `082` Festival of Champions** in Ch19 (false summit, zero forced finalist, Harlan kept out of your opening quarter, quiet camp breather after Ch18). All four routes end on **The Eighteen (`122`)** on **the Altar Floor (`150`)**. Routes I–III unlock **Glass Horizon** post-game (Cap 100, `977` sole post-game Arceus) and show **The Roads Not Taken (`100`)** after the epilogue (and credits roll).
+### The Four Routes (Each Owns Three Chapters + Shared Road Elsewhere)
+- **Route I — The Open Road (Default · BUILT):** Shared Ch1–19 + full Ch12/19/20; endings **`1A` The Open Sky**, **`1B` The Seven Hearths**, **`1C` The Quiet Vigil** (with `1D`/`1E` inside).
+- **Route II — Accord Oversight (Split Ch5 · Middle Ch15 · Finale Ch20 · `[PAPER — Step 5]`):** Explicit Ch5 opt-in (`Act I sums >= 3`: `:proof` in Ch2 **and** at least one of the survey or the vault; `24.9%` combinatorial, `62%–78%` of intentional `:sums` players); owns **Ch5, Ch15, Ch20** with shared road elsewhere; endings **`2A` The Unchained Sky (`72.8%`)** and **`2B` The Cold Balance (`27.2%`)** (`paper`). Build Ch5 first and judge it on its feet before writing Ch15 and Ch20 (`design/V8_SPEC.md` §2).
+- **Route III — Behind the Glass (Split Ch9 · Middle Ch14 · Finale Ch20 · `[PAPER — Step 5]`):** Prism Falls (`681`) turn with Ilana after `>= 2` Act I sightings (`149`, `160` Ebbmouth Ch3, `180` Lumen Ch4 — 12 Lumen fountain trigger tiles queued beside Route III) + `Ch1–8 land+people >= 5` (`69.4%` combinatorial; `91%` of kind/local players vs `18%` of `:sums` players) + not on Route II; owns **Ch9, Ch14 (Gravenmoor), Ch20 (Mirror Mere `742` / Altar)** with shared road elsewhere; Ch20 Dr. Solis → you+Ilana vs Orin+Hollis → The Eighteen (no Harlan fight); endings **`3A` Spring Behind the Glass (`65.9%`)** and **`3B` The Candle That Remembers (`34.1%`)** (`paper`).
+- **Route IV — Ruin (Split Ch12 · Middle Ch16 · Finale Ch20 · `4A` BUILT; Solis Ch15–20 & `4B` `[PAPER — Step 4]`):** Vex's offers (`079`) + claiming the Mind Plate at Ch12 (overrides all three routes); owns **Ch12, Ch16, Ch20**; **Dr. Solis** walks with you from Ch15 (`paper`); Harlan holds Coronation Gate (`495`); endings **`4A` The Hollow Jewel (`:bad`, no post-game, built)** and **`4B` The Unforgiven Dawn (`:bad`, no post-game, `paper`)**.
+- **Shared Climaxes & Post-Game:** Routes I–III run the **dynamic `082` Festival of Champions** in Ch19 (4 player fights, R16 → Final, healed after each; Harlan kept out of your opening quarter; quiet camp breather after Ch18). All four routes end on **The Eighteen (`122`)** on **the Altar Floor (`150`)**. Routes I–III unlock **Glass Horizon** post-game (Cap 100, `977` sole post-game Arceus) and show **The Roads Not Taken (`100`)** after the epilogue and credits roll.
 
 ---
 
 ## 6. Document Authority Map
 
-- **Always read first:** `CANON.md` (ground truth) + `story/V8_SPEC.md` (single frozen v8 spec) + this file (`story/00_WORLD_AND_STORY_BIBLE.md`).
+- **Always read first:** `CANON.md` (ground truth) + **`design/V8_SPEC.md`** (single code-verified v8 spec) + this file (`story/00_WORLD_AND_STORY_BIBLE.md`). Where prose and live code disagree on what is built today, live code wins.
 - **Built chapter scripts:** `story/50_REBOOT_SCRIPT_CH1.md` – `story/70_REBOOT_SCRIPT_RUIN_FINALE.md` and `mapgen/layouts/story_reboot_ch1..20.py`.
-- **v8 / v9 expansion blueprints:** `gemini_recommends/2026-12-26_v7-multi-ending-and-ruin-architecture/PROPOSAL.md`, `ANSWERS_66_2.md`, `gemini_recommends/2026-12-27_v9-step3-scriptbook/SCRIPTBOOK.md`, and `gemini_recommends/REVIEW.md` 71+.
+- **v8 / v9 scriptbooks & historical changelog:** `gemini_recommends/2026-12-27_v9-step3-scriptbook/SCRIPTBOOK.md`, `gemini_recommends/2026-12-29_ch14-and-hidden-truths-scriptbook/SCRIPTBOOK.md`, and `gemini_recommends/REVIEW.md` (historical changelog of rulings only — never a spec).
 - **Archived legacy files (NEVER cite as canon):** `story/00_OVERVIEW.md` – `story/46_TRIALS_SCRIPTS_ACT3_5.md` (all bannered; `00–02` retained only as historical reference for minor place flavor superseded by this document).
