@@ -511,7 +511,9 @@ MODES.each do |mode|
     f = WR::FIGHTS[fight] or next
     if ENV["PRISM_RUIN"] == "1" || (ENV["PRISM_RUIN"] != "0" && fight =~ RUIN_ONLY)
       Prismfall.start_ruin_route(true)                             # the Ruin route's rules (Bosses 134)
+      pf_choose(:ch12_ruin_ponr, :ruin)                            # and the answer that puts you on it: some rules ask for that (the cold Altar Floor)
     else
+      Prismfall::Narrative.store[:choices].delete(:ch12_ruin_ponr) rescue nil
       %i[ruin_act4 ruin_route].each { |k| Prismfall.state.narrative.delete(k) }
       Prismfall::Narrative.refresh_mirrors rescue nil
     end

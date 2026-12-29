@@ -173,7 +173,7 @@ def prism_falls():
         SCROLL(61, 25, 5), {'waitmove': True}, {'wait': 14},
         SE('Anim/Water2'), S('pf_falls_up(57, 66, 2.0)'), {'wait': 40}, SE('Anim/Water2'), {'wait': 14},
         P('TESSA', 'shocked', "Hold on, stop! Did the middle waterfall just run UPWARD for two seconds?!"),
-        HOME, {'waitmove': True}, TURN(TES, 'down'), {'wait': 16}, TURN(TES, 'face_player'), {'wait': 8},
+        S('pbScrollMapToPlayer(5)'), {'waitmove': True}, TURN(TES, 'down'), {'wait': 16}, TURN(TES, 'face_player'), {'wait': 8},
         P('TESSA', 'serious', "My reflection didn't blink when I did. That's the glass behind Elowen, isn't it?"),
         P('TESSA', 'sad', "Whatever Orin's pulling out of these Plates, it's cracking walls we can't even see yet."),
         IF('$game_player.x >= 37', [up(35)], [up(38)]),

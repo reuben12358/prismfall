@@ -197,7 +197,7 @@ def unsaid():
 WAITING = [
     (r'credits roll \(`Core 100`', 'the credits are Core 102 and 103; Core 100 is the roads not taken'),
     (r'`95` chars = clean 2 rows', '95 characters usually fit two rows, not always (REVIEW 76.1: 83% of lines that long do); tools/audit/line_length.py measures them'),
-    (r'Ch18 \(`26` lines\), Ch14 \(`31` lines\)', "Chapter 18 has 51 lines and Chapter 14 has 33: my counter was broken, and that isn't your mistake. Chapter 14 is the thinnest late chapter, not 18"),
+    (r'Ch18 \(`26` lines\), Ch14 \(`31` lines\)', "Chapter 18 has 53 lines and Chapter 14 has 34, with today's jokes in: the 26 was my broken counter, not your mistake. Chapter 14 is the thinnest late chapter, not 18"),
     (r'`>= 1` Act I/shared Antumbra sighting', "with Prism Falls counted this is met by nearly everybody who gets to Chapter 9 (the only way round is Lanternroot's root-arch), so it's no longer a gate: the beliefs and following Ilana are"),
     (r"Orin's physical evidence in Ch1/Ch6/Ch12", "only Chapter 1's is in the game (the Tide Stone's log stops), and it doesn't say who did it. Nobody mentions the Gate-blast order on any road"),
     (r"Harlan's eve bench before Ch20", 'the bench is the night before the Festival: Chapter 19, step 1. After the Festival it goes straight to Chapter 20'),
