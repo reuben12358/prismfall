@@ -298,6 +298,7 @@ module Prismfall
         @through = true
         @pattern = rand(4)
         l[:beat] = rand
+        l[:calm] = 0.8                                                # nothing bolts before the screen has come up
         case l[:does]
         when :flies
           # Two of a kind go round together, one after the other, not each at its own pace and now and then through each other
@@ -429,7 +430,8 @@ module Prismfall
         return if MapLife.scene?
         away = here ? [($game_player.x - @x).abs, ($game_player.y - @y).abs].max : 99
         return pf_life_aside($game_player.direction, true) if away == 0 && !$game_player.moving?       # you came down on top of it
-        if l[:shy] && here
+        l[:calm] -= dt if l[:calm] > 0
+        if l[:shy] && here && l[:calm] <= 0
           l[:spook] -= dt if l[:spook]
           return pf_life_notice(l) if away <= l[:shy] || (l[:spook] && l[:spook] <= 0)
         end
@@ -711,7 +713,8 @@ module Prismfall
         x, y = a[0] + ((b[0] - a[0]) * t), a[1] + ((b[1] - a[1]) * t)
         @real_x, @real_y = x * Game_Map::REAL_RES_X, y * Game_Map::REAL_RES_Y
         @x, @y = x.round, y.round
-        if l[:shy] && map == $game_map && !MapLife.scene? && [($game_player.x - @x).abs, ($game_player.y - @y).abs].max <= l[:shy]
+        l[:calm] -= dt if l[:calm] > 0
+        if l[:shy] && l[:calm] <= 0 && map == $game_map && !MapLife.scene? && [($game_player.x - @x).abs, ($game_player.y - @y).abs].max <= l[:shy]
           l[:from] = [$game_player.x, $game_player.y]                 # Ruin: not even the gulls stay
           l[:run] = 0
           return pf_life_take_off(l)
