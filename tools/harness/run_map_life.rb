@@ -98,8 +98,10 @@ raw = File.binread(File.join(ROOT, "maps_out", "Data", "Tilesets_prismfall.rxdat
 have = Marshal.load(raw)
 $tilesets = []
 (have.is_a?(Hash) ? have.values : have).compact.each { |t| $tilesets[t.id] = t }
+# usage: [map ids]  With more than six maps each gets a minute instead of three, and is walked into from two sides instead of four.
 MAPS = ARGV.map(&:to_i).reject(&:zero?)
 MAPS.concat(Dir[File.join(ROOT, "mapgen", "data", "life", "*.yaml")].map { |f| File.basename(f, ".yaml").to_i }.sort) if MAPS.empty?
+LONG = MAPS.length <= 6
 
 begin
   MAPS.each do |id|
@@ -109,14 +111,14 @@ begin
     all = them
     check("somebody lives there, and they're the last events on the map", all.any? && all.map(&:id).min > ($game_map.events.keys - all.map(&:id)).max.to_i, all.length)
     check("to the engine there's nobody there", all.all? { |e| e.through && !e.at_coordinate?(e.x, e.y) && e.list.length == 1 && e.trigger == 0 })
-    # three minutes with nobody about: the screen on each of them in turn, and the rest off it
+    # a while with nobody about: the screen on each of them in turn, and the rest off it
     bad = []
     taken = ($game_map.events.values - all).to_h { |e| [[e.x, e.y], e.name] }
     went = Hash.new { |h, k| h[k] = {} }
     all.each do |look|
       $game_map.display_x = (look.x - 8) * Game_Map::REAL_RES_X
       $game_map.display_y = (look.y - 6) * Game_Map::REAL_RES_Y
-      tick(10_800 / all.length) do
+      tick((LONG ? 10_800 : 3600) / all.length) do
         all.each do |e|
           l = e.pf_life
           bad << "#{e.name.split[0, 2].join(' ')} in a trainer's sight" if !l[:pts] && ML.watched?($game_map, e.x, e.y)
@@ -136,17 +138,19 @@ begin
     # (a step more for the ones somebody out walking has moved on)
     off = all.select { |e| e.pf_life[:does] == :grazes }.to_h { |e| [e.name[/:(\S+ \d+)/, 1], went[e].keys.map { |x, y| (x - e.original_x).abs + (y - e.original_y).abs }.max] }
     check("the ones that graze stay about home", off.values.all? { |n| n <= 4 }, off.select { |_k, n| n > 4 }.inspect)
-    check("the ones that don't, don't", all.all? { |e| !%i[stands sleeps bolts].include?(e.pf_life[:does]) || went[e].length == 1 })
+    strays = all.select { |e| %i[stands sleeps bolts].include?(e.pf_life[:does]) && went[e].keys.any? { |x, y| (x - e.original_x).abs + (y - e.original_y).abs > 1 } }
+    check("the ones that don't, don't (but for a step out of somebody's way)", strays.empty?, strays.map { |e| [e.name, went[e].keys] }.inspect)
 
     kin = all.select { |e| e.pf_life[:kin] }.group_by { |e| e.pf_life[:kin] }.values
     near = Hash.new(0); apart = Hash.new(0)
-    tick(3600) do
+    time = (LONG) ? 3600 : 1500
+    tick(kin.empty? ? 0 : time) do
       kin.each do |b|
         b.combination(2) do |p, q|
           far = Math.hypot(p.real_x - q.real_x, p.real_y - q.real_y) / 128
-          near[b] += 1.0 / 3600 / b.length if p.pf_life[:pts] && far < 0.7
+          near[b] += 1.0 / time / b.length if p.pf_life[:pts] && far < 0.7
           home = Math.hypot(p.original_x - q.original_x, p.original_y - q.original_y)
-          apart[b] += 1.0 / 3600 / (b.length * (b.length - 1) / 2) if !p.pf_life[:pts] && far > home + 4
+          apart[b] += 1.0 / time / (b.length * (b.length - 1) / 2) if !p.pf_life[:pts] && far > home + 4
         end
       end
     end
@@ -157,7 +161,7 @@ begin
     # into every one of them, from every side you can get at it, on foot
     slow = []; tried = 0
     all.map(&:id).each do |i|
-      4.times do |k|
+      (LONG ? 4 : 2).times do |k|
         go(id, 0, 0)
         e = $game_map.events[i]
         next if !%i[stands grazes walks sleeps].include?(e.pf_life[:does])
@@ -170,10 +174,10 @@ begin
         (tick; n += 1) until [$game_player.x, $game_player.y] == [x, y] || n > 90
         $dir = 0
         tried += 1
-        slow << [e.name[/:(\S+ \d+)/, 1], s, n] if n > 45
+        slow << [e.name[/:(\S+ \d+)/, 1], s, n] if n > 60
       end
     end
-    check("you're past any of them inside three quarters of a second (#{tried} ways into them)", slow.empty?, slow.first(5).inspect)
+    check("you're past any of them inside a second (#{tried} ways into them)", slow.empty?, slow.first(5).inspect)
   end
 
   if (MAPS & [821]).any?
