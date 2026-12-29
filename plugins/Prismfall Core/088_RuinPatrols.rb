@@ -50,7 +50,7 @@ module Prismfall
       13 => [["Hold it right there. Same coat as the Cragholm handbill.", "Half the size of the bounty stories, too. Don't blink."],
              ["My brother's still coughing quarry-dust because of that stunt in the shaft.", "Mine never made it back up the hoist. Draw."]],
       14 => [["Packs down, hands where the lanterns hit 'em. We don't hail twice on Antumbra roads.", "Two bell-watches I waited for these boots to pass."],
-             ["Harlan drilled my whole company. Still can't hold a sword straight after the throne.", "So we're holding the flagstones for him."]],
+             ["Harlan drilled my whole company. Still can't throw a Ball straight after the throne.", "So we're holding the flagstones for him."]],
       15 => [["Relay match on the southbound verge. Call the spire?", "Wire can wait till they're pinned. Lock the line."],
              ["Director Orin ordered containment squads only—no lone engagements.", "Orin isn't standing in a dark Cogsworth foundry."]],
       16 => [["Half the sump lamps went black before dawn. You carry cold air with you.", "Good thing our flints still strike. Step off the grate."],

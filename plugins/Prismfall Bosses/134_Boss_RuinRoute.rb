@@ -68,6 +68,7 @@ module Prismfall
         :astrid_wall  => "Isenmar shield-wall! Lock timber and ice!",
         :harlan_order => "Zygarde doesn't abide crooked scales. Back to zero.",
         :harlan_last  => "Every last cell, old friend. Show them what holds Velmora upright.",
+        :tamsin_rain  => "I waited for this rain. Wet silk won't burn, and you're not taking my wood.",
         :orin_damp    => "This dampener quieted a guardian of the earth. You think your ring sings louder?",
         :orin_break   => "Notch it higher. Strip the last of their parlor tricks off the floor."
       }.freeze
@@ -200,6 +201,7 @@ module Prismfall
         end
         if with?(m, :LEADER_TAMSIN) && (b = theirs(battle).find { |x| of?(battle, x, :LEADER_TAMSIN) })
           battle.pbStartWeather(b, :Rain, false)      # she waited for the weather: a wet wood doesn't burn
+          say(battle, m, :tamsin_rain, :LEADER_TAMSIN)
         end
         if m[:gates]
           say(battle, m, :juno_gates, :RIVAL_JUNO)

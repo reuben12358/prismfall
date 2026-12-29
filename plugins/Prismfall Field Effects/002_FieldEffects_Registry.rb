@@ -8,6 +8,7 @@ module FieldEffects
   @registry      = {}   # id => frozen definition Hash
   @stage_cache   = {}   # [id, stage] => merged definition
   @borrow_cache  = {}   # [id, stage] => borrowable view of definition
+  @ruin_cache    = {}   # id => the definition with its :ruin laid over it
 
   #=============================================================================
   # Registration
@@ -26,6 +27,7 @@ module FieldEffects
     self.normalize!(defn)
     defn[:stages]&.each_value { |stage_defn| self.normalize!(stage_defn) }
     @registry[id] = defn.freeze
+    @ruin_cache.delete(id)
     @stage_cache.delete_if { |k, _v| k[0] == id }
     @borrow_cache.delete_if { |k, _v| k[0] == id }
     return id
@@ -38,10 +40,18 @@ module FieldEffects
   end
 
   def self.exists?(id);  return @registry.key?(id); end
-  def self.get(id);      return @registry[id];      end
-  def self.[](id);       return @registry[id];      end
+  def self.get(id);      return self.today(id);     end
+  def self.[](id);       return self.today(id);     end
   def self.ids;          return @registry.keys;     end
   def self.each(&block); @registry.each(&block);    end
+
+  # A field can be something else on the Ruin route: what its :ruin says is laid over it (the Altar Floor goes cold). Everybody who
+  # reads a field reads this: the battle, the AI, the Field Notes, the info page.
+  def self.today(id)
+    base = @registry[id]
+    return base if !base || !base[:ruin] || !defined?(Prismfall::Tallies) || !Prismfall::Tallies.ruin?
+    return @ruin_cache[id] ||= base.merge(base[:ruin]).freeze
+  end
 
   def self.name_of(id)
     return "" if id.nil? || id == NONE
@@ -50,10 +60,10 @@ module FieldEffects
 
   # Definition with a stage's overrides merged in (stage 1 = base definition).
   def self.definition_for(id, stage = 1)
-    base = @registry[id]
+    base = self.today(id)
     return nil if !base
     return base if stage.nil? || stage <= 1 || !base[:stages] || !base[:stages][stage]
-    key = [id, stage]
+    key = (base.equal?(@registry[id])) ? [id, stage] : [id, stage, :ruin]
     return @stage_cache[key] ||= base.merge(base[:stages][stage]).freeze
   end
 
