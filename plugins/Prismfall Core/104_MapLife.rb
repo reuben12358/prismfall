@@ -7,6 +7,8 @@
 #     Life:MACHOKE 1 walks way=D4.U4. face=2         goes that way for ever, resting at the dots
 #     Life:LAPRAS 1 swims way=R22.D7.L22.U7. face=2  the same, on water, sitting low in it
 #     Life:WINGULL 1 flies pts=40,26;52,23;58,34     round those squares, high up, in one long curve
+#     ... kin=1                                      with the others of kin 1, a mother and her young, say: one pace, and they
+#                                                    wait for each other at the rests
 #     Life:KRABBY 1 grazes yard=077d40 face=2        potters about the squares round home that have a bit in `yard`
 #     Life:PELIPPER 1 stands face=2                  on the spot; looks round at you now and then
 #     Life:WOOLOO 3 sleeps face=2
@@ -20,7 +22,8 @@
 #     through it. It goes back when you've gone.
 #   - Whoever walks, jumps or is put on its square (an actor in a scene, a trainer coming over) gets it: it moves.
 #   - While a scene runs they finish their step and stand still. The flying ones carry on, over everything.
-#   - They never step on an event's square, the player's, or a follower's.
+#   - They never step on an event's square, the player's, or a follower's, nor where somebody waiting to battle is looking
+#     (build.py walks their ways round it; here it's for the trainers who turn, and for a step aside).
 # Off the screen a walker only counts its steps; the rest do nothing at all.
 #
 # On the Ruin Route (Tallies.ruin?) nothing sleeps where you walk, and every one of them runs while you're six squares off.
@@ -52,7 +55,7 @@ module Prismfall
       l = { :v => V, :who => m[1], :n => m[2].to_i, :does => m[3].to_sym, :face => 2, :way => "", :i => 0, :wait => rand * 1.5, :off => [] }
       m[4].scan(/(\w+)=(\S+)/) do |k, v|
         case k
-        when "face", "shy" then l[k.to_sym] = v.to_i
+        when "face", "shy", "kin" then l[k.to_sym] = v.to_i
         when "way"         then l[:way] = v.gsub(/([DLRU])(\d+)/) { $1 * $2.to_i }
         when "yard"        then l[:yard] = v.to_i(16)
         when "pts"         then l[:pts] = v.split(";").map { |p| p.split(",").map(&:to_i) }
@@ -88,16 +91,27 @@ module Prismfall
       GameData::Species.play_cry_from_species(sp, form, volume) if GameData::Species.exists?(sp)
     end
 
-    # Everybody living on a map (looked up once for each setting-up of it)
-    def on(map)
+    # Everybody living on a map, and everybody waiting there to battle (looked up once for each setting-up of it)
+    def book(map)
       evs = map.events
       @on ||= {}.compare_by_identity
       had = @on[evs]
-      return had[1] if had && had[0] == evs.length
+      return had if had && had[:size] == evs.length
       @on.clear if @on.length > 12
-      them = evs.values.select { |e| e.pf_life }
-      @on[evs] = [evs.length, them]
-      return them
+      eyes = evs.values.map { |e| [e, e.name[/(?:sight|trainer)\((\d+)\)/i, 1].to_i] }.select { |_e, far| far > 0 }
+      return @on[evs] = { :size => evs.length, :them => evs.values.select { |e| e.pf_life }, :eyes => eyes }
+    end
+
+    def on(map); return book(map)[:them]; end
+
+    # Is somebody who's waiting to battle looking at this square?
+    def watched?(map, x, y)
+      return book(map)[:eyes].any? do |e, far|
+        next false if e.trigger != 2 || !BY_DIR[e.direction]
+        dx, dy = BY_DIR[e.direction]
+        n = ((x - e.x) * dx) + ((y - e.y) * dy)
+        n.between?(1, far) && x == e.x + (dx * n) && y == e.y + (dy * n)
+      end
     end
 
     # The one standing on a square, if it's one you could bump into
@@ -298,15 +312,17 @@ module Prismfall
         @through = true
         @pattern = rand(4)
         l[:beat] = rand
+        l[:seed] = (l[:kin]) ? ((map.events.object_id / 8) + (l[:kin] * 131)) % 9973 : rand(9973)       # a family's is the same
         l[:calm] = 0.8                                                # nothing bolts before the screen has come up
         case l[:does]
         when :flies
-          # Two of a kind go round together, one after the other, not each at its own pace and now and then through each other
-          l[:pace] = 2.9 + ((l[:who].sum + @map_id) % 10 * 0.09)
-          l[:s] = (map.events.object_id % 997 * 0.06) + (l[:n] * 3.4) + (rand * 0.7)
+          # A family goes round one after another, not each at its own pace and now and then through each other
+          l[:pace] = 2.9 + (pf_life_luck(l, 1) * 0.9)
+          l[:s] = pf_life_luck(l, 2) * 60
+          l[:s] += (l[:nth] = pf_life_kin(l).count { |e| e.id < @id }) * 3.4 if l[:kin]
           self.move_speed = 3.2 + (rand * 0.4)
-        when :swims  then self.move_speed = 1.7 + (rand * 0.4)
-        when :walks  then self.move_speed = 2.1 + (rand * 0.4)
+        when :swims  then self.move_speed = 1.7 + (pf_life_luck(l, 1) * 0.4)
+        when :walks  then self.move_speed = 2.1 + (pf_life_luck(l, 1) * 0.4)
         when :grazes then self.move_speed = 1.9 + (rand * 0.4)
         when :sleeps then @step_anime = false; @pattern = 0; l[:zee] = rand * 2
         else              self.move_speed = 2.0 + (rand * 0.5)
@@ -327,17 +343,41 @@ module Prismfall
 
       # It had set out long before you came
       def pf_life_part_way(l)
-        x, y, i = @x, @y, rand(l[:way].length)
+        x, y, i = @x, @y, (pf_life_luck(l, 2) * l[:way].length).floor
         l[:way][0, i].each_char do |c|
           next if !WAY[c]
           x += WAY[c][0]
           y += WAY[c][1]
         end
-        return if !map.valid?(x, y) || !pf_life_clear?(x, y)
+        return if !map.valid?(x, y) || !pf_life_clear?(x, y, false)
         l[:i] = i
+        l[:rests] = l[:way][0, i].count(".")
         k = l[:way][i]
         moveto(x, y)
         @direction = WAY[k][2] if WAY[k]
+      end
+
+      # A number from 0 to 1 that's the same for all of a family
+      def pf_life_luck(l, n); return ((l[:seed] * 0.618) + (n * n * 0.377)) % 1; end
+
+      # The rest of its family
+      def pf_life_kin(l)
+        return [] if !l[:kin]
+        mark = / kin=#{l[:kin]}\b/
+        return map.events.values.select { |e| e != self && e.name.start_with?("Life:") && e.name =~ mark }
+      end
+
+      def pf_life_rest(l)
+        l[:rests] = (l[:rests] || 0) + 1
+        l[:late] = 6
+        return l[:wait] = 0.7 + (pf_life_luck(l, l[:rests] + 3) * 1.7)
+      end
+
+      # Is one of them still on its way here? (It's not waited for for ever: somebody may be standing in its road.)
+      def pf_life_late?(l)
+        return false if !l[:kin] || (l[:late] || 0) <= 0
+        l[:late] -= 0.25
+        return pf_life_kin(l).any? { |e| (o = e.pf_life) && !e.instance_variable_get(:@erased) && !o[:run] && (o[:rests] || 0) < (l[:rests] || 0) }
       end
 
       #--- the engine's questions ----------------------------------------------------------------------------------------------
@@ -411,7 +451,7 @@ module Prismfall
         k = l[:way][l[:i]]
         l[:i] = (l[:i] + 1) % l[:way].length
         l[:back] = nil
-        return l[:wait] = 0.6 + (rand * 1.8) if !WAY[k]
+        return pf_life_rest(l) if !WAY[k]
         @x += WAY[k][0]
         @y += WAY[k][1]
         @direction = WAY[k][2]
@@ -492,19 +532,28 @@ module Prismfall
         i = (i - 1) % n if l[:back]
         k = way[i]
         if WAY[k]
+          if l[:late] && way[i - 1] == "." && !l[:back] && pf_life_late?(l)
+            return l[:wait] = 0.25
+          end
+          l[:late] = nil
           d = (l[:back]) ? 10 - WAY[k][2] : WAY[k][2]
-          if !pf_life_clear?(@x + BY_DIR[d][0], @y + BY_DIR[d][1])
+          # (another of them in the road, coming the other way: after a moment they squeeze past each other)
+          if !pf_life_clear?(@x + BY_DIR[d][0], @y + BY_DIR[d][1], (l[:stuck] || 0) < 4)
             @direction = d
             l[:wait] = 0.2
             l[:stuck] = (l[:stuck] || 0) + 1
             return if l[:stuck] < 14
-            l[:back] = !l[:back]
-            return l[:stuck] = 0
+            ([self] + pf_life_kin(l)).each do |e|                    # all of the family
+              next if !(o = e.pf_life) || !o[:way]
+              o[:back] = !o[:back]
+              o[:stuck] = 0
+            end
+            return
           end
           l[:stuck] = 0
           move_generic(d)
         else
-          l[:wait] = 0.7 + (rand * 1.7)
+          pf_life_rest(l)
         end
         l[:i] = (l[:back]) ? i : (i + 1) % n
       end
@@ -518,7 +567,9 @@ module Prismfall
           d = [2, 4, 6, 8].shuffle.find do |q|
             x, y = @x + BY_DIR[q][0], @y + BY_DIR[q][1]
             i, j = x - @original_x + 2, y - @original_y + 2
-            i.between?(0, 4) && j.between?(0, 4) && l[:yard].to_i[24 - (j * 5) - i] == 1 && pf_life_open?(q) && pf_life_clear?(x, y)
+            mine = i.between?(0, 4) && j.between?(0, 4) && l[:yard].to_i[24 - (j * 5) - i] == 1
+            mine ||= (i - 2).abs + (j - 2).abs < (@x - @original_x).abs + (@y - @original_y).abs      # pushed out of it, it comes back
+            mine && pf_life_open?(q) && pf_life_clear?(x, y)
           end
           return if !d
           move_generic(d)
@@ -535,8 +586,9 @@ module Prismfall
         return map.passable?(@x, @y, d, self) && map.passable?(x, y, 10 - d, self)
       end
 
-      # Nobody and nothing on that square: not the player, a follower, another of them, nor any event at all (a warp has no picture)
-      def pf_life_clear?(x, y)
+      # Nobody and nothing on that square: not the player, a follower, another of them, nor any event at all (a warp has no picture),
+      # and nobody waiting to battle has an eye on it (unless it's in somebody's eye already, and getting out)
+      def pf_life_clear?(x, y, living = true)
         if map == $game_map
           return false if $game_player.x == x && $game_player.y == y
           busy = false
@@ -546,12 +598,12 @@ module Prismfall
         map.events.each_value do |e|
           next if e == self
           if e.pf_life
-            return false if e.x == x && e.y == y && e.pf_life_solid?
+            return false if living && e.x == x && e.y == y && e.pf_life_solid?
           elsif e.at_coordinate?(x, y)
             return false
           end
         end
-        return true
+        return !MapLife.watched?(map, x, y) || MapLife.watched?(map, @x, @y)
       end
 
       #--- out of the way -------------------------------------------------------------------------------------------------------
@@ -725,7 +777,7 @@ module Prismfall
         return if !@pf_near
         dx, dy = b[0] - a[0], b[1] - a[1]
         @direction = (dx.abs * 1.3 >= dy.abs) ? ((dx > 0) ? 6 : 4) : ((dy > 0) ? 2 : 8)
-        self.y_offset = -HEIGHT + (Math.sin((System.uptime * 1.4) + (l[:beat] * 6)) * 4).round
+        self.y_offset = -HEIGHT - ((l[:nth] || 0) % 2 * 8) + (Math.sin((System.uptime * 1.4) + (l[:beat] * 6)) * 4).round
         l[:glide] = (l[:glide] || (rand * 5)) - dt                    # a while of beating its wings, and a while of holding them still
         l[:glide] = 3 + (rand * 4) if l[:glide] < -1.1
         pf_life_flap(dt) if l[:glide] > 0 || @pattern != 0
