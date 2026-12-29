@@ -192,6 +192,16 @@ begin
     tick(240)
     check("then it looks where it was looking", e.direction == 2 || e.pf_life[:hold].to_f > 0, e.direction)
 
+    e.pf_life[:still] = true                         # one that doesn't turn (h.life(..., turns=False))
+    $cries.clear; $balloons.clear
+    e.direction = 8
+    tick(600)
+    $game_player.check_event_trigger_there([0, 2])
+    tick(30)
+    check("one that never turns only cries", e.direction == 8 && $cries == [["PELIPPER", 80]] && $balloons.empty?, [e.direction, $cries, $balloons.length].inspect)
+    $dir = 4; tick(40); $dir = 0; tick(30)
+    check("and doesn't look round when it's moved over, either", e.direction == 8 && e.y != 14, [e.direction, e.x, e.y].inspect)
+
     e = one(:sleeps)
     put_me(e.x - 1, e.y, 6)
     tick(30)
@@ -200,7 +210,7 @@ begin
     tick(5)
     check("spoken to, it wakes and looks at you", e.instance_variable_get(:@step_anime) && e.direction == 4 && $balloons.last == [e, :dots])
     tick(200)
-    check("and goes back to sleep", !e.instance_variable_get(:@step_anime) && e.direction == e.pf_life[:face])
+    check("and goes back to sleep", !e.instance_variable_get(:@step_anime) && e.direction == e.pf_life[:face], [e.direction, e.pf_life, $game_player.x, $game_player.y, e.x, e.y].inspect)
     $dir = 6; tick(40); $dir = 0
     check("walked into, it shuffles over and sleeps on", [e.x, e.y] != [e.original_x, e.original_y] && !e.instance_variable_get(:@step_anime), [e.x, e.y].inspect)
     put_me(e.original_x - 6, e.original_y)

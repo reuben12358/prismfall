@@ -11,6 +11,7 @@ An event is a picture and a name, nothing more: through, no commands.  The name 
     Life:WINGULL 1 flies pts=40,26;52,23;58,34 face=4
     Life:KRABBY 2 grazes yard=00e7c4 face=2          the squares round home it may stand on: 5 by 5, a bit each, from the top left
     Life:KRABBY 1 bolts shy=3 face=2
+    Life:STANTLER 1 stands face=8 turns=0            never looks round, not even when it's spoken to (h.life(..., turns=False))
     Life:LECHONK 2 walks way=L6.R6. kin=1 face=4     with the others of kin 1: they set out together, keep one pace, and wait for each other at the rests
 """
 import os, re
@@ -41,8 +42,8 @@ def save(mid, alive):
     with open(file(mid), 'w', encoding='utf-8') as f:
         f.write('# Who lives on map %d.  Written by mapgen/natural/put.py from the map\'s own drawing: change it there.\n' % mid)
         for l in alive:
-            f.write('- {who: %s, at: [%d, %d], does: %s, path: [%s], face: %s, shy: %d, why: %s}\n' % (
-                l['who'], *l['at'], l['does'], ', '.join('[%d, %d]' % tuple(p) for p in l['path']), l['face'], l['shy'], q(l['why'])))
+            f.write('- {who: %s, at: [%d, %d], does: %s, path: [%s], face: %s, shy: %d, %swhy: %s}\n' % (
+                l['who'], *l['at'], l['does'], ', '.join('[%d, %d]' % tuple(p) for p in l['path']), l['face'], l['shy'], '' if l.get('turns', True) else 'turns: false, ', q(l['why'])))
 
 
 def load(mid):
@@ -166,6 +167,7 @@ def name(l, n, g, k=0):
     elif d == 'grazes': f.insert(0, ' yard=%06x' % g.yard(x, y))
     elif d == 'bolts': f.insert(0, ' shy=%d' % l.get('shy', 3))
     if k: f.insert(1, ' kin=%d' % k)
+    if not l.get('turns', True): f.append(' turns=0')
     return 'Life:%s %d %s%s' % (l['who'], n, d, ''.join(f))
 
 

@@ -7,6 +7,7 @@
 #     Life:MACHOKE 1 walks way=D4.U4. face=2         goes that way for ever, resting at the dots
 #     Life:LAPRAS 1 swims way=R22.D7.L22.U7. face=2  the same, on water, sitting low in it
 #     Life:WINGULL 1 flies pts=40,26;52,23;58,34     round those squares, high up, in one long curve
+#     ... turns=0                                    never looks round at you: spoken to, it cries, and that's all
 #     ... kin=1                                      with the others of kin 1, a mother and her young, say: one pace, and they
 #                                                    wait for each other at the rests
 #     Life:KRABBY 1 grazes yard=077d40 face=2        potters about the squares round home that have a bit in `yard`
@@ -56,6 +57,7 @@ module Prismfall
       m[4].scan(/(\w+)=(\S+)/) do |k, v|
         case k
         when "face", "shy", "kin" then l[k.to_sym] = v.to_i
+        when "turns"       then l[:still] = (v == "0")
         when "way"         then l[:way] = v.gsub(/([DLRU])(\d+)/) { $1 * $2.to_i }
         when "yard"        then l[:yard] = v.to_i(16)
         when "pts"         then l[:pts] = v.split(";").map { |p| p.split(",").map(&:to_i) }
@@ -188,7 +190,12 @@ module Prismfall
       @curves ||= {}
       return @curves[name] if @curves[name]
       p = pts.map { |x, y| [x.to_f, y.to_f] }
-      if p.length == 2
+      p = p.each_with_index.reject { |q, i| i > 0 && q == p[i - 1] }.map(&:first)
+      p.pop if p.length > 1 && p[-1] == p[0]
+      if p.length == 1                                                # only the one square: it hangs about there
+        x, y = p[0]
+        p = [[x - 0.6, y], [x, y - 0.3], [x + 0.6, y], [x, y + 0.3]]
+      elsif p.length == 2
         (ax, ay), (bx, by) = p
         len = Math.hypot(bx - ax, by - ay)
         k = (len == 0) ? 0 : [len * 0.2, 2.5].min / len
@@ -509,7 +516,7 @@ module Prismfall
       # Now and then it looks round at you as you go by
       def pf_life_glance(l, away, dt)
         l[:glance] = (l[:glance] || (rand * 3)) - dt
-        return if away > 2 || l[:glance] > 0
+        return if away > 2 || l[:glance] > 0 || l[:still]
         l[:glance] = 5 + (rand * 8)
         return if rand(5) < 2
         turn_toward_player
@@ -623,7 +630,7 @@ module Prismfall
         look = @direction
         self.move_speed = 3.6
         move_generic(side)
-        return @direction = look if l[:does] == :sleeps               # it shuffles over without waking
+        return @direction = look if l[:does] == :sleeps || l[:still]  # it shuffles over without waking, or without looking round
         l[:hold] = 0.9                                                # the rest watch you go by
         l[:look] = true
       end
@@ -637,7 +644,7 @@ module Prismfall
         l[:off].pop
         look = @direction
         move_generic(d)
-        @direction = look if l[:does] == :sleeps
+        @direction = look if l[:does] == :sleeps || l[:still]
         l[:hold] = 0.05 if l[:off].empty? && l[:way] == ""            # and it turns the way it was
       end
 
@@ -647,6 +654,11 @@ module Prismfall
         l = pf_life
         return true if (l[:hold] || 0) > 0.4 && (l[:met] || 0) > 0
         return false if l[:does] == :swims && (l[:met] || 0) > 0
+        if l[:still]                                                  # you hear it, and it doesn't look round
+          MapLife.cry(l[:who], 80) if (l[:met] || 0) <= 0
+          l[:met] = (l[:does] == :swims) ? 6 : 1.2 if (l[:met] || 0) <= 0
+          return true
+        end
         l[:hold] = 1.7
         l[:met] = 6
         if moving? || jumping?
@@ -667,7 +679,7 @@ module Prismfall
         l[:from] = [$game_player.x, $game_player.y]
         l[:hold] = 0
         l[:jolt] = System.uptime + 0.38 + (rand * 0.12)
-        turn_toward_player
+        turn_toward_player if !l[:still]
         MapLife.balloon(self, :exclaim)
         MapLife.cry(l[:who], 45)
         MapLife.startle(self, l[:who])
