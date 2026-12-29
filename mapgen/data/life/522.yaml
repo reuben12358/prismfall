@@ -1,0 +1,6 @@
+# Who lives on map 522.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: LILLIPUP, at: [1, 35], does: stands, path: [], face: right, shy: 3, why: "will not put a foot over the line (not a Skwovet: the only one here is Biscuit)"}
+- {who: NATU, at: [32, 11], does: stands, path: [], face: left, shy: 3, why: "has been looking at the wave since it stopped"}
+- {who: SABLEYE, at: [35, 6], does: bolts, path: [], face: left, shy: 3, why: "eats what it finds; there is a lot of it here"}
+- {who: SNOM, at: [8, 12], does: grazes, path: [], face: down, shy: 3, why: "thinks it is snow"}
+- {who: SNOM, at: [36, 21], does: grazes, path: [], face: down, shy: 3, why: "thinks so too"}

@@ -1,0 +1,16 @@
+# Who lives on map 781.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: DUSCLOPS, at: [64, 14], does: walks, path: [[64, 7], [63, 7], [63, 14]], face: down, shy: 3, why: "counts the graves up one side and down the other, and it never comes out the same"}
+- {who: BANETTE, at: [67, 13], does: stands, path: [], face: up, shy: 3, why: "was that child's doll"}
+- {who: HONCHKROW, at: [61, 15], does: stands, path: [], face: up, shy: 3, why: "comes to the funerals"}
+- {who: SNEASEL, at: [60, 10], does: bolts, path: [], face: up, shy: 3, why: "after what people leave on the graves"}
+- {who: WOOLOO, at: [45, 31], does: grazes, path: [], face: down, shy: 3, why: "one of the flock"}
+- {who: WOOLOO, at: [47, 31], does: stands, path: [], face: up, shy: 3, why: "one of the flock"}
+- {who: WOOLOO, at: [44, 32], does: sleeps, path: [], face: down, shy: 3, why: "one of the flock"}
+- {who: WOOLOO, at: [46, 27], does: grazes, path: [], face: down, shy: 3, why: "the one that's always on the wrong side of the wall"}
+- {who: MIGHTYENA, at: [40, 30], does: stands, path: [], face: up, shy: 3, why: "the shepherd's dog. It has never touched one. They have never asked"}
+- {who: LIEPARD, at: [13, 9], does: sleeps, path: [], face: down, shy: 3, why: "on the step, where the warm comes out under the door"}
+- {who: LAPRAS, at: [12, 55], does: swims, path: [[5, 57], [9, 59]], face: down, shy: 3, why: "comes in for its passengers at the usual time; nobody has told it the slip is shut"}
+- {who: LINOONE_1, at: [9, 46], does: walks, path: [[20, 46]], face: down, shy: 3, why: "has found the only straight half-mile on the moor"}
+- {who: MISDREAVUS, at: [49, 5], does: flies, path: [[57, 8], [53, 17], [47, 12]], face: down, shy: 3, why: "looking at itself in the big pool, which shows it from behind"}
+- {who: MISDREAVUS, at: [27, 31], does: flies, path: [[20, 28], [24, 23], [30, 26]], face: down, shy: 3, why: "the same, at the next one"}
+- {who: GOURGEIST, at: [31, 28], does: stands, path: [], face: up, shy: 3, why: "in the long grass, humming"}

@@ -1,0 +1,37 @@
+# Who lives on map 521.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: COMBEE, at: [39, 21], does: flies, path: [[44, 17], [40, 24]], face: down, shy: 3, why: "to the cherries and back to the wall"}
+- {who: COMBEE, at: [43, 23], does: flies, path: [[50, 20], [40, 22]], face: down, shy: 3, why: "the same, the other way"}
+- {who: COMBEE, at: [38, 25], does: flies, path: [[33, 15], [39, 23]], face: down, shy: 3, why: "further out than she should be"}
+- {who: CHERUBI, at: [47, 18], does: stands, path: [], face: down, shy: 3, why: "three of them, who think they are hanging on a tree"}
+- {who: CHERUBI, at: [48, 18], does: stands, path: [], face: down, shy: 3, why: "the second"}
+- {who: CHERUBI, at: [49, 19], does: stands, path: [], face: right, shy: 3, why: "the third has worked it out"}
+- {who: MANKEY, at: [73, 14], does: stands, path: [], face: down, shy: 3, why: "the troop: this one drops them"}
+- {who: MANKEY, at: [76, 13], does: stands, path: [], face: left, shy: 3, why: "this one catches"}
+- {who: MANKEY, at: [72, 18], does: walks, path: [[76, 18]], face: down, shy: 3, why: "this one runs off with them"}
+- {who: GREEDENT, at: [66, 36], does: stands, path: [], face: down, shy: 3, why: "windfalls: orchard law says it may"}
+- {who: SKWOVET, at: [68, 37], does: bolts, path: [], face: left, shy: 3, why: "learning"}
+- {who: SKWOVET, at: [70, 37], does: bolts, path: [], face: left, shy: 3, why: "learning too"}
+- {who: MUNCHLAX, at: [19, 34], does: sleeps, path: [], face: down, shy: 3, why: "under the medlars with the cores all round it"}
+- {who: FIDOUGH, at: [53, 46], does: sleeps, path: [], face: down, shy: 3, why: "on the warm side of the farmhouse"}
+- {who: MUDSDALE, at: [65, 43], does: stands, path: [], face: left, shy: 3, why: "the cart horse, let out of the shafts"}
+- {who: PIDOVE, at: [52, 48], does: grazes, path: [], face: down, shy: 3, why: "pecking about the yard"}
+- {who: PIDOVE, at: [54, 47], does: grazes, path: [], face: down, shy: 3, why: "pecking"}
+- {who: MILTANK, at: [43, 48], does: grazes, path: [], face: down, shy: 3, why: "waiting for somebody with a bucket"}
+- {who: LOTAD, at: [29, 50], does: swims, path: [[34, 50], [32, 53]], face: down, shy: 3, why: "three in a line across the pond"}
+- {who: LOTAD, at: [28, 50], does: swims, path: [[33, 50], [31, 53]], face: down, shy: 3, why: "behind it"}
+- {who: LOTAD, at: [27, 51], does: swims, path: [[32, 51], [30, 53]], face: down, shy: 3, why: "last"}
+- {who: KRICKETOT, at: [14, 57], does: stands, path: [], face: left, shy: 3, why: "come to hear the big one play"}
+- {who: KRICKETOT, at: [14, 59], does: stands, path: [], face: left, shy: 3, why: "and this one"}
+- {who: WINGULL, at: [104, 38], does: stands, path: [], face: down, shy: 3, why: "lives in the mill and pays no rent"}
+- {who: WINGULL, at: [105, 33], does: stands, path: [], face: left, shy: 3, why: "nor does this"}
+- {who: WINGULL, at: [101, 32], does: flies, path: [[107, 36], [96, 40]], face: down, shy: 3, why: "round where the sails were"}
+- {who: HOPPIP, at: [104, 30], does: flies, path: [[94, 34], [86, 43]], face: down, shy: 3, why: "off the hill on the wind"}
+- {who: SPINDA, at: [100, 56], does: grazes, path: [], face: down, shy: 3, why: "has been at the press"}
+- {who: GOSSIFLEUR, at: [17, 9], does: stands, path: [], face: down, shy: 3, why: "three down off the bank, dancing at nobody"}
+- {who: GOSSIFLEUR, at: [19, 10], does: stands, path: [], face: down, shy: 3, why: "the second"}
+- {who: GOSSIFLEUR, at: [21, 12], does: stands, path: [], face: down, shy: 3, why: "the third"}
+- {who: SENTRET, at: [58, 28], does: stands, path: [], face: right, shy: 3, why: "stands on its tail looking at the glass and does not go in"}
+- {who: SMOLIV, at: [87, 29], does: walks, path: [[87, 38]], face: down, shy: 3, why: "in the lane between the apples and the pears"}
+- {who: SMOLIV, at: [87, 28], does: walks, path: [[87, 37]], face: down, shy: 3, why: "behind it"}
+- {who: WINGULL, at: [30, 66], does: flies, path: [[36, 64], [26, 67]], face: down, shy: 3, why: "comes up over the edge"}
+- {who: KRICKETOT, at: [97, 60], does: bolts, path: [], face: down, shy: 3, why: "in the quinces"}

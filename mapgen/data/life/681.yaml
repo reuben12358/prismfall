@@ -1,0 +1,14 @@
+# Who lives on map 681.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MILOTIC, at: [58, 9], does: swims, path: [[73, 9], [73, 19], [58, 19], [58, 9]], face: right, shy: 3, why: "goes round the island, and has all morning; people come for the falls and end up watching this"}
+- {who: FEEBAS, at: [60, 17], does: swims, path: [[60, 15]], face: down, shy: 3, why: "in the reeds, watching it go by"}
+- {who: FEEBAS, at: [62, 18], does: swims, path: [[65, 18]], face: down, shy: 3, why: "also watching, and thinking"}
+- {who: CHIMECHO, at: [32, 10], does: stands, path: [], face: right, shy: 3, why: "hangs about the arch, because the wind comes through it"}
+- {who: FARFETCHD, at: [27, 31], does: bolts, path: [], face: down, shy: 3, why: "in the herbalist's beds, through the gap it made, after the only leek"}
+- {who: JUMPLUFF, at: [45, 25], does: flies, path: [[92, 25]], face: down, shy: 3, why: "lets the spray carry it along the top of all three falls, and walks back"}
+- {who: FLOATZEL, at: [69, 31], does: sleeps, path: [], face: right, shy: 3, why: "has eaten"}
+- {who: GOLDEEN, at: [62, 37], does: swims, path: [[62, 33]], face: up, shy: 3, why: "between the two falls, going up to look and thinking better of it"}
+- {who: RIBOMBEE, at: [51, 36], does: flies, path: [[70, 36], [70, 33], [110, 33]], face: right, shy: 3, why: "does the banks in order, red to violet, and mixes them on its legs"}
+- {who: PSYDUCK, at: [61, 67], does: stands, path: [], face: down, shy: 3, why: "on the end of the jetty with its head in its hands; the falls are very loud"}
+- {who: SPRITZEE, at: [112, 60], does: grazes, path: [], face: down, shy: 3, why: "one of a pair that nest in the violets"}
+- {who: SPRITZEE, at: [116, 57], does: sleeps, path: [], face: down, shy: 3, why: "and it is on the nest"}
+- {who: GIRAFARIG, at: [88, 45], does: grazes, path: [], face: left, shy: 3, why: "eating the green stripe out of the rainbow from both ends"}

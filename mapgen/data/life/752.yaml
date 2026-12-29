@@ -1,0 +1,20 @@
+# Who lives on map 752.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SHELLOS, at: [9, 26], does: stands, path: [], face: right, shy: 3, why: "pink on the west bank, blue on the east; neither has ever been across"}
+- {who: SHELLOS_1, at: [74, 26], does: stands, path: [], face: left, shy: 3, why: "pink on the west bank, blue on the east; neither has ever been across"}
+- {who: SHELLOS, at: [8, 30], does: grazes, path: [], face: down, shy: 3, why: "pink on the west bank, blue on the east; neither has ever been across"}
+- {who: SHELLOS_1, at: [75, 30], does: grazes, path: [], face: down, shy: 3, why: "pink on the west bank, blue on the east; neither has ever been across"}
+- {who: BASCULIN, at: [30, 33], does: swims, path: [[36, 33], [34, 35]], face: down, shy: 3, why: "turns when the other one turns"}
+- {who: BASCULIN_1, at: [53, 33], does: swims, path: [[47, 33], [49, 35]], face: down, shy: 3, why: "turns when the other one turns"}
+- {who: MEOWSTIC, at: [26, 10], does: walks, path: [[26, 15]], face: down, shy: 3, why: "up the road and down the road, in step with the one it cannot see"}
+- {who: MEOWSTIC_female, at: [57, 10], does: walks, path: [[57, 15]], face: down, shy: 3, why: "up the road and down the road, in step with the one it cannot see"}
+- {who: ZANGOOSE, at: [40, 14], does: stands, path: [], face: right, shy: 3, why: "has decided that the thing across the glade is only a reflection, and is keeping an eye on it in case"}
+- {who: SEVIPER, at: [43, 14], does: stands, path: [], face: left, shy: 3, why: "has decided that the thing across the glade is only a reflection, and is keeping an eye on it in case"}
+- {who: ESPEON, at: [13, 32], does: sleeps, path: [], face: down, shy: 3, why: "one of them ought to be awake"}
+- {who: UMBREON, at: [70, 32], does: sleeps, path: [], face: down, shy: 3, why: "one of them ought to be awake"}
+- {who: PLUSLE, at: [29, 47], does: stands, path: [], face: down, shy: 3, why: "waiting for the train"}
+- {who: MINUN, at: [54, 47], does: stands, path: [], face: down, shy: 3, why: "waiting for the train"}
+- {who: PSYDUCK, at: [39, 31], does: stands, path: [], face: down, shy: 3, why: "has looked across at the other bank and got a headache"}
+- {who: DITTO, at: [44, 31], does: stands, path: [], face: down, shy: 3, why: "is meant to be the Psyduck.  The one that doesn't match"}
+- {who: WOBBUFFET, at: [57, 6], does: stands, path: [], face: up, shy: 3, why: "walked up the road to say hello to somebody"}
+- {who: BUNEARY, at: [58, 14], does: stands, path: [], face: right, shy: 3, why: "at the table.  Has been told there is no room"}
+- {who: KOMALA, at: [61, 16], does: sleeps, path: [], face: down, shy: 3, why: "fell asleep before the tea came, whenever that was"}

@@ -1,0 +1,21 @@
+# Who lives on map 755.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: BRONZOR, at: [52, 28], does: flies, path: [[46, 30], [45, 36], [52, 42], [59, 37], [59, 30]], face: down, shy: 3, why: "one of three that go round the light, against the clock"}
+- {who: BRONZOR, at: [45, 36], does: flies, path: [[52, 42], [59, 37], [59, 30], [52, 28], [46, 30]], face: down, shy: 3, why: "one of three that go round the light, against the clock"}
+- {who: BRONZOR, at: [59, 37], does: flies, path: [[59, 30], [52, 28], [46, 30], [45, 36], [52, 42]], face: down, shy: 3, why: "one of three that go round the light, against the clock"}
+- {who: SIGILYPH, at: [89, 28], does: flies, path: [[89, 20], [74, 19], [44, 18], [27, 24], [27, 38], [54, 46], [76, 42], [89, 41]], face: down, shy: 3, why: "has walked the whole ring for four thousand years and only ever gone down"}
+- {who: XATU, at: [60, 22], does: stands, path: [], face: down, shy: 3, why: "stands at the edge all day and looks at the light, the way they look at any sun"}
+- {who: NATU, at: [59, 23], does: stands, path: [], face: down, shy: 3, why: "the same"}
+- {who: NATU, at: [61, 23], does: stands, path: [], face: down, shy: 3, why: "the same, with one eye on the others"}
+- {who: POLTEAGEIST, at: [25, 37], does: stands, path: [], face: left, shy: 3, why: "host"}
+- {who: SINISTEA, at: [24, 39], does: stands, path: [], face: left, shy: 3, why: "sits where a guest would"}
+- {who: SINISTEA, at: [23, 37], does: stands, path: [], face: down, shy: 3, why: "another guest"}
+- {who: GOTHITA, at: [95, 36], does: stands, path: [], face: up, shy: 3, why: "the one in the mirror is walking away"}
+- {who: ESPURR, at: [31, 22], does: stands, path: [], face: left, shy: 3, why: "hasn't blinked yet"}
+- {who: ESPURR, at: [30, 20], does: stands, path: [], face: left, shy: 3, why: "nor has this one"}
+- {who: DUSKULL, at: [40, 50], does: grazes, path: [], face: down, shy: 3, why: "goes from column to column and stays out of the shadows, because they point the wrong way"}
+- {who: HONEDGE, at: [92, 35], does: stands, path: [], face: left, shy: 3, why: "stuck in the ground like a gatepost, for something to do"}
+- {who: VELUZA, at: [66, 29], does: flies, path: [[74, 30], [80, 27], [72, 28]], face: down, shy: 3, why: "swims here because nobody's told it"}
+- {who: VELUZA, at: [68, 30], does: flies, path: [[76, 29], [82, 27], [74, 29]], face: down, shy: 3, why: "follows the first one"}
+- {who: LANTURN, at: [21, 33], does: flies, path: [[12, 41], [6, 46], [9, 52], [5, 40]], face: down, shy: 3, why: "a light under the dial court, going down and down"}
+- {who: BRUXISH, at: [44, 26], does: flies, path: [[40, 30], [34, 32], [40, 27]], face: down, shy: 3, why: "round and round between two spans"}
+- {who: DHELMISE, at: [8, 48], does: flies, path: [[8, 50], [9, 48]], face: down, shy: 3, why: "hangs there like an anchor somebody let go of"}

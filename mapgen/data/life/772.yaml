@@ -1,0 +1,16 @@
+# Who lives on map 772.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: LILLIPUP, at: [50, 61], does: stands, path: [], face: left, shy: 3, why: "under the table for two, hoping"}
+- {who: HOUNDSTONE, at: [51, 3], does: sleeps, path: [], face: down, shy: 3, why: "has been lying by the two graves since"}
+- {who: MISDREAVUS, at: [26, 50], does: stands, path: [], face: right, shy: 3, why: "the Mismagius on the other side of the fold, before"}
+- {who: ZORUA, at: [24, 10], does: stands, path: [], face: right, shy: 3, why: "the Zoroark's great-grandchild, in its place, doing its face"}
+- {who: LITWICK, at: [64, 36], does: stands, path: [], face: down, shy: 3, why: "waiting for the lamp to be lit"}
+- {who: CHANDELURE, at: [64, 28], does: stands, path: [], face: down, shy: 3, why: "the lamp's been out for years and it's still here"}
+- {who: PHANTUMP, at: [25, 61], does: grazes, path: [], face: down, shy: 3, why: "lost, and near the trees it got lost in"}
+- {who: TREVENANT, at: [25, 3], does: stands, path: [], face: down, shy: 3, why: "not lost any more"}
+- {who: SOLOSIS, at: [45, 50], does: grazes, path: [], face: down, shy: 3, why: "one cell, no worries"}
+- {who: REUNICLUS, at: [45, 14], does: stands, path: [], face: down, shy: 3, why: "the same one, with a good many"}
+- {who: MAGNEMITE, at: [41, 45], does: flies, path: [[44, 44], [46, 45], [43, 46]], face: down, shy: 3, why: "one of three that go about together"}
+- {who: MAGNEMITE, at: [45, 44], does: flies, path: [[43, 46], [41, 45], [44, 44]], face: down, shy: 3, why: "two of three"}
+- {who: MAGNETON, at: [41, 19], does: flies, path: [[44, 20], [46, 19], [43, 18]], face: down, shy: 3, why: "three of three"}
+- {who: DUCKLETT, at: [20, 53], does: swims, path: [[21, 53], [21, 57], [19, 57]], face: down, shy: 3, why: "on the pond while there is one"}
+- {who: BRAMBLIN, at: [20, 11], does: walks, path: [[21, 10], [22, 9], [22, 8], [21, 7]], face: down, shy: 3, why: "blows about on the bottom of it"}

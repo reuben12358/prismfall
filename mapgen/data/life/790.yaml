@@ -1,0 +1,17 @@
+# Who lives on map 790.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: LITWICK, at: [47, 7], does: stands, path: [], face: up, shy: 3, why: "lined up under the tapers to be hung with the rest"}
+- {who: LITWICK, at: [48, 7], does: stands, path: [], face: up, shy: 3, why: "lined up under the tapers to be hung with the rest"}
+- {who: LITWICK, at: [49, 7], does: stands, path: [], face: up, shy: 3, why: "lined up under the tapers to be hung with the rest"}
+- {who: LITWICK, at: [50, 7], does: stands, path: [], face: up, shy: 3, why: "lined up under the tapers to be hung with the rest"}
+- {who: BRONZONG, at: [38, 12], does: stands, path: [], face: down, shy: 3, why: "the hospice never had to buy a bell"}
+- {who: BRAIXEN, at: [16, 6], does: walks, path: [[16, 13]], face: down, shy: 3, why: "the lamplighter: goes post to post with the stick out of its own tail"}
+- {who: DUSTOX, at: [15, 25], does: flies, path: [[17, 24], [18, 27], [16, 28]], face: down, shy: 3, why: "a moth, and there is a light"}
+- {who: DUSTOX, at: [38, 19], does: flies, path: [[40, 21], [38, 23], [37, 20]], face: down, shy: 3, why: "a moth, and there is a light"}
+- {who: VENONAT, at: [18, 28], does: stands, path: [], face: left, shy: 3, why: "has been looking straight at that candle since it was lit"}
+- {who: LANTURN, at: [26, 39], does: swims, path: [[33, 39]], face: down, shy: 3, why: "goes along under the planks; count the lights in the water and there is always one too many"}
+- {who: LANTURN, at: [33, 32], does: swims, path: [[28, 32]], face: down, shy: 3, why: "goes along under the planks; count the lights in the water and there is always one too many"}
+- {who: CHINCHOU, at: [53, 40], does: swims, path: [[59, 40]], face: down, shy: 3, why: "goes along under the planks; count the lights in the water and there is always one too many"}
+- {who: INKAY, at: [69, 19], does: stands, path: [], face: right, shy: 3, why: "where the post used to be, being the light"}
+- {who: INKAY, at: [74, 14], does: stands, path: [], face: left, shy: 3, why: "where the post used to be, being the light"}
+- {who: MALAMAR, at: [64, 25], does: stands, path: [], face: right, shy: 3, why: "put them there. It is the only thing on this road that sees the flames the right way up"}
+- {who: HAUNTER, at: [45, 48], does: stands, path: [], face: left, shy: 3, why: "has been trying to blow it out for years. It has no breath"}

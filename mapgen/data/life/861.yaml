@@ -1,0 +1,14 @@
+# Who lives on map 861.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MACHOKE, at: [28, 45], does: stands, path: [], face: down, shy: 3, why: "keeps the garrison's line whole; it was told to, and nobody has told it to stop"}
+- {who: CYCLIZAR, at: [33, 34], does: stands, path: [], face: right, shy: 3, why: "saddled every morning to take the dispatch, if there is ever a dispatch"}
+- {who: CAPSAKID, at: [44, 36], does: stands, path: [], face: down, shy: 3, why: "in with the beans; they have been watering it"}
+- {who: TALONFLAME, at: [27, 23], does: flies, path: [[35, 23], [35, 30], [27, 30]], face: down, shy: 3, why: "nests on the tower and goes round it at every change of the watch"}
+- {who: FRAXURE, at: [58, 37], does: sleeps, path: [], face: right, shy: 3, why: "in the red grass past the graves; it does not let anything else sleep there"}
+- {who: CHANSEY, at: [35, 56], does: stands, path: [], face: right, shy: 3, why: "the medic is a deserter and so is this"}
+- {who: DRAMPA, at: [46, 57], does: stands, path: [], face: right, shy: 3, why: "keeps an eye on the boy, who has not noticed"}
+- {who: GOOMY, at: [54, 56], does: swims, path: [[58, 56]], face: down, shy: 3, why: "one of the puddle"}
+- {who: GOOMY, at: [56, 58], does: swims, path: [[56, 60], [57, 60]], face: down, shy: 3, why: "another of the puddle"}
+- {who: SLIGGOO, at: [53, 58], does: swims, path: [[53, 55]], face: down, shy: 3, why: "was a Goomy last week; still thinks it fits"}
+- {who: AXEW, at: [33, 71], does: stands, path: [], face: right, shy: 3, why: "sharpening its tusks on the trebuchet, as its mother did"}
+- {who: AXEW, at: [38, 72], does: stands, path: [], face: left, shy: 3, why: "has the other end"}
+- {who: DRUDDIGON, at: [15, 72], does: sleeps, path: [], face: right, shy: 3, why: "lies up against the iron of the siege tower once the sun has been on it"}

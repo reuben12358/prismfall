@@ -1,0 +1,24 @@
+# Who lives on map 640.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: HOUNDSTONE, at: [19, 22], does: sleeps, path: [], face: left, shy: 3, why: "it was the first leechman's, and nobody's told it"}
+- {who: PHANTUMP, at: [25, 14], does: flies, path: [[28, 15], [30, 12], [27, 9]], face: down, shy: 3, why: "out of the big stumps, round and round them"}
+- {who: PHANTUMP, at: [19, 18], does: flies, path: [[16, 18], [14, 15], [18, 11], [20, 13]], face: down, shy: 3, why: "the other one"}
+- {who: GRIMER, at: [22, 28], does: swims, path: [[26, 28], [26, 30], [23, 31], [23, 28]], face: down, shy: 3, why: "the middle of the mere is his"}
+- {who: GRIMER, at: [38, 21], does: swims, path: [[38, 18], [36, 14], [32, 12], [36, 22]], face: down, shy: 3, why: "and hers"}
+- {who: YANMA, at: [24, 25], does: flies, path: [[31, 26], [37, 22], [30, 15], [23, 19]], face: down, shy: 3, why: "hunting over open water"}
+- {who: CARNIVINE, at: [29, 24], does: stands, path: [], face: down, shy: 3, why: "waiting with its mouth open"}
+- {who: SEVIPER, at: [38, 25], does: stands, path: [], face: right, shy: 3, why: "has been staring at the Zangoose since morning"}
+- {who: ZANGOOSE, at: [41, 25], does: stands, path: [], face: left, shy: 3, why: "has been staring back; two squares of water, and neither will swim"}
+- {who: WHISCASH, at: [25, 38], does: swims, path: [[26, 38], [26, 39]], face: down, shy: 3, why: "eats Gil's bait and then Gil's float"}
+- {who: WOOPER_1, at: [52, 38], does: swims, path: [[53, 38], [53, 39], [52, 39]], face: down, shy: 3, why: "the Clodsire's youngest"}
+- {who: WOOPER_1, at: [49, 39], does: stands, path: [], face: right, shy: 3, why: "daring itself to jump in"}
+- {who: WOOPER_1, at: [47, 38], does: grazes, path: [], face: down, shy: 3, why: "won't leave its mother"}
+- {who: SKUNTANK, at: [48, 41], does: sleeps, path: [], face: down, shy: 3, why: "lies next to the gland; it smells of home"}
+- {who: STUNKY, at: [46, 42], does: grazes, path: [], face: down, shy: 3, why: "hers"}
+- {who: STUNKY, at: [50, 43], does: bolts, path: [], face: down, shy: 3, why: "hers, the nervous one"}
+- {who: TOEDSCOOL, at: [52, 22], does: walks, path: [[48, 22], [48, 27], [46, 27]], face: down, shy: 3, why: "two in a file, on an errand of their own"}
+- {who: TOEDSCOOL, at: [53, 22], does: walks, path: [[49, 22], [48, 26], [47, 26]], face: down, shy: 3, why: "the second in the file"}
+- {who: GULPIN, at: [72, 23], does: stands, path: [], face: right, shy: 3, why: "eating the wagon"}
+- {who: GULPIN, at: [76, 25], does: stands, path: [], face: left, shy: 3, why: "eating the wagon from the other end"}
+- {who: CROAGUNK, at: [67, 44], does: stands, path: [], face: up, shy: 3, why: "the neighbour's; it's what you get instead of a doorbell"}
+- {who: BELLSPROUT, at: [23, 52], does: grazes, path: [], face: down, shy: 3, why: "drinking"}
+- {who: SHROODLE, at: [9, 36], does: bolts, path: [], face: down, shy: 3, why: "painting the new timber"}

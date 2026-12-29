@@ -53,7 +53,7 @@ connections:
   to: 527
   to_offset: 22
 raw: data/raw/520.npy
-tileset: 56
+tileset: 64
 events:
 - type: event
   name: Juno tutorial 1

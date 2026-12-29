@@ -1,0 +1,25 @@
+# Who lives on map 577.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MAMOSWINE, at: [46, 77], does: sleeps, path: [], face: left, shy: 3, why: "in harness in front of the sledge at the toll hut; lay down when nobody came out"}
+- {who: STOUTLAND, at: [19, 83], does: sleeps, path: [], face: left, shy: 3, why: "the bothy keeper's, on the warm side of the woodpile"}
+- {who: HOUNDOOM, at: [32, 70], does: stands, path: [], face: down, shy: 3, why: "the watch: looks down through the break in the stakes at whoever is on the stair"}
+- {who: HOUNDOUR, at: [31, 68], does: sleeps, path: [], face: right, shy: 3, why: "her pup, as near the fire as it can get"}
+- {who: WEAVILE, at: [36, 60], does: stands, path: [], face: right, shy: 3, why: "on the ledge over the gap, picking which sledge"}
+- {who: SNEASEL, at: [47, 54], does: stands, path: [], face: left, shy: 3, why: "across the gap from the Weavile, waiting to be told"}
+- {who: GURDURR, at: [58, 64], does: walks, path: [[58, 64], [56, 64], [54, 64]], face: left, shy: 3, why: "bringing a beam down for the broken fence"}
+- {who: TIMBURR, at: [53, 67], does: stands, path: [], face: left, shy: 3, why: "at the break, waiting for the beam"}
+- {who: PILOSWINE, at: [55, 82], does: grazes, path: [], face: down, shy: 3, why: "turning over what the slide brought down: roots, mostly"}
+- {who: SWINUB, at: [53, 82], does: grazes, path: [], face: right, shy: 3, why: "hers, following the hole she makes"}
+- {who: SWINUB, at: [57, 83], does: stands, path: [], face: down, shy: 3, why: "hers, with its nose stuck in the snow"}
+- {who: BEARTIC, at: [49, 31], does: stands, path: [], face: right, shy: 3, why: "fishing: has not moved since morning"}
+- {who: CUBCHOO, at: [48, 29], does: stands, path: [], face: right, shy: 3, why: "watching how it is done"}
+- {who: CUBCHOO, at: [53, 31], does: walks, path: [[53, 31], [58, 31]], face: left, shy: 3, why: "tired of watching how it is done, and sliding"}
+- {who: BERGMITE, at: [53, 20], does: sleeps, path: [], face: down, shy: 3, why: "huddled at the foot of the fall"}
+- {who: BERGMITE, at: [52, 20], does: sleeps, path: [], face: right, shy: 3, why: "huddled at the foot of the fall"}
+- {who: BERGMITE, at: [53, 21], does: sleeps, path: [], face: left, shy: 3, why: "huddled at the foot of the fall"}
+- {who: SAWSBUCK_3, at: [30, 24], does: stands, path: [], face: right, shy: 3, why: "stands to windward of the young ones"}
+- {who: DEERLING_3, at: [27, 22], does: sleeps, path: [], face: right, shy: 3, why: "in the lee of the wood"}
+- {who: DEERLING_3, at: [28, 21], does: sleeps, path: [], face: down, shy: 3, why: "in the lee of the wood, up against the other one"}
+- {who: DEERLING_3, at: [27, 24], does: bolts, path: [], face: right, shy: 3, why: "awake, and not sure about you"}
+- {who: DELIBIRD, at: [28, 39], does: walks, path: [[28, 39], [14, 38]], face: left, shy: 3, why: "carrying something to Frostwick; it is always carrying something to Frostwick"}
+- {who: SNOM, at: [13, 34], does: sleeps, path: [], face: down, shy: 3, why: "on the border, where nobody can say whose it is"}
+- {who: CORVIKNIGHT, at: [30, 55], does: flies, path: [[30, 55], [45, 52], [56, 50], [45, 60]], face: right, shy: 3, why: "rides the wind that comes up the ridge"}

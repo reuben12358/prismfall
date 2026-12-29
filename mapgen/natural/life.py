@@ -25,7 +25,7 @@ WAY = {'D': (0, 1, 2), 'L': (-1, 0, 4), 'R': (1, 0, 6), 'U': (0, -1, 8)}
 SPRITES = '/home/claude/ref/ebdx/Graphics/Characters/Followers'
 
 
-def most(W, H): return max(14, min(24, 14 + round((W * H - 2500) / 450)))                        # 14 on a small map, 24 from 100 by 70 up
+def most(W, H): return max(22, min(48, round(W * H / 145)))                                      # 22 on a small map, 48 from 100 by 70 up: Reuben wants them full
 
 
 def file(mid): return os.path.join(DATA, '%d.yaml' % mid)

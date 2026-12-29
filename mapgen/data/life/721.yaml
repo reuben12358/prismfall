@@ -1,0 +1,14 @@
+# Who lives on map 721.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: COPPERAJAH, at: [45, 14], does: stands, path: [], face: left, shy: 3, why: "lifts what the crane sets down, and puts it where the crane should have"}
+- {who: DRIFBLIM, at: [29, 17], does: stands, path: [], face: right, shy: 3, why: "has tied up between two airships and expects to be loaded"}
+- {who: DRIFLOON, at: [27, 15], does: flies, path: [[27, 17], [31, 17], [31, 15]], face: down, shy: 3, why: "its tender"}
+- {who: KILOWATTREL, at: [42, 22], does: stands, path: [], face: left, shy: 3, why: "sits by the empty mast and looks up the valley; the ship is nine days late"}
+- {who: WATTREL, at: [48, 27], does: grazes, path: [], face: down, shy: 3, why: "used to being thrown scraps off that ship"}
+- {who: WATTREL, at: [43, 22], does: flies, path: [[49, 22], [49, 27], [43, 27]], face: down, shy: 3, why: "goes up to look, and comes back"}
+- {who: SNORUNT, at: [15, 34], does: stands, path: [], face: right, shy: 3, why: "lives in the hull"}
+- {who: SNORUNT, at: [13, 40], does: bolts, path: [], face: up, shy: 3, why: "also lives in the hull, and was out"}
+- {who: MUNCHLAX, at: [48, 60], does: bolts, path: [], face: up, shy: 3, why: "under the mooring-master's racks with its mouth open"}
+- {who: BRAVIARY, at: [36, 60], does: flies, path: [[60, 60], [60, 76], [36, 76]], face: down, shy: 3, why: "has the crossroads, and everything small that crosses it"}
+- {who: EISCUE, at: [58, 99], does: stands, path: [], face: up, shy: 3, why: "at the hole; its turn"}
+- {who: EISCUE, at: [59, 101], does: stands, path: [], face: up, shy: 3, why: "next"}
+- {who: EISCUE, at: [61, 103], does: walks, path: [[66, 103]], face: left, shy: 3, why: "was told there was a queue"}

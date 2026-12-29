@@ -1,0 +1,23 @@
+# Who lives on map 872.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: BAGON, at: [63, 36], does: stands, path: [], face: down, shy: 3, why: "next off the edge"}
+- {who: BAGON, at: [63, 34], does: stands, path: [], face: down, shy: 3, why: "waiting its turn"}
+- {who: BAGON, at: [64, 32], does: stands, path: [], face: down, shy: 3, why: "waiting its turn"}
+- {who: BAGON, at: [62, 42], does: stands, path: [], face: up, shy: 3, why: "has just been, and is looking at where it went wrong"}
+- {who: SHELGON, at: [60, 43], does: sleeps, path: [], face: down, shy: 3, why: "jumped until it couldn't get up; it knows something now that they don't"}
+- {who: HAKAMOO, at: [27, 13], does: stands, path: [], face: down, shy: 3, why: "takes the drill"}
+- {who: JANGMOO, at: [25, 16], does: stands, path: [], face: up, shy: 3, why: "drill, every morning: whatever the big one does, they do"}
+- {who: JANGMOO, at: [27, 16], does: stands, path: [], face: up, shy: 3, why: "drill, every morning: whatever the big one does, they do"}
+- {who: JANGMOO, at: [29, 16], does: stands, path: [], face: up, shy: 3, why: "drill, every morning: whatever the big one does, they do"}
+- {who: ALTARIA, at: [82, 16], does: sleeps, path: [], face: down, shy: 3, why: "on the ground under its own pole; the young ones have got it"}
+- {who: SWABLU, at: [81, 12], does: flies, path: [[85, 13], [89, 12], [85, 10]], face: down, shy: 3, why: "pole to pole"}
+- {who: SWABLU, at: [89, 11], does: flies, path: [[84, 12], [81, 11], [86, 14]], face: down, shy: 3, why: "pole to pole"}
+- {who: DRAGONITE, at: [92, 12], does: stands, path: [], face: left, shy: 3, why: "being fetched its saddle: it takes the post down to Thornwatch"}
+- {who: NOIVERN, at: [66, 13], does: sleeps, path: [], face: down, shy: 3, why: "works nights"}
+- {who: HAXORUS, at: [57, 29], does: stands, path: [], face: up, shy: 3, why: "splits the logs for the roost-fire, with its face"}
+- {who: AXEW, at: [60, 29], does: walks, path: [[63, 29]], face: down, shy: 3, why: "carries off the small bits"}
+- {who: GOODRA, at: [52, 55], does: swims, path: [[56, 54], [51, 53]], face: down, shy: 3, why: "only comes out of there to eat"}
+- {who: DRUDDIGON, at: [38, 52], does: sleeps, path: [], face: down, shy: 3, why: "flat on the warm ground by the spring; it can't move until it's warm"}
+- {who: CUBCHOO, at: [60, 47], does: bolts, path: [], face: up, shy: 3, why: "after a towel"}
+- {who: FRIGIBAX, at: [4, 50], does: walks, path: [[26, 50]], face: down, shy: 3, why: "racing the other one, up and down under the long grass with only a fin out"}
+- {who: FRIGIBAX, at: [6, 51], does: walks, path: [[27, 51]], face: down, shy: 3, why: "racing the other one, up and down under the long grass with only a fin out"}
+- {who: ARCTIBAX, at: [24, 44], does: stands, path: [], face: down, shy: 3, why: "too big for that sort of thing.  Watching, though"}

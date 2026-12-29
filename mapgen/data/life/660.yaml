@@ -1,0 +1,25 @@
+# Who lives on map 660.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CAMERUPT, at: [76, 36], does: walks, path: [[88, 36], [76, 36]], face: down, shy: 3, why: "pulls the sweeping-board, there and back, all night"}
+- {who: NUMEL, at: [74, 37], does: walks, path: [[86, 37], [74, 37]], face: down, shy: 3, why: "walks behind it, learning"}
+- {who: FALINKS, at: [28, 34], does: walks, path: [[46, 34], [28, 34]], face: right, shy: 3, why: "marches because there is a road"}
+- {who: FALINKS, at: [34, 38], does: walks, path: [[6, 38], [34, 38]], face: left, shy: 3, why: "marches back"}
+- {who: HIPPOPOTAS, at: [32, 31], does: sleeps, path: [], face: down, shy: 3, why: "breathes out a bucket of ash for every bucket the garrison digs"}
+- {who: HIPPOPOTAS, at: [29, 29], does: sleeps, path: [], face: down, shy: 3, why: "the other one"}
+- {who: DIGGERSBY, at: [70, 17], does: stands, path: [], face: down, shy: 3, why: "digs the house out before breakfast"}
+- {who: BUNNELBY, at: [67, 16], does: grazes, path: [], face: down, shy: 3, why: "helping"}
+- {who: BUNNELBY, at: [73, 16], does: grazes, path: [], face: down, shy: 3, why: "helping in the wrong direction"}
+- {who: MURKROW, at: [49, 26], does: stands, path: [], face: left, shy: 3, why: "after anything shiny the two sides left"}
+- {who: MURKROW, at: [46, 28], does: bolts, path: [], face: down, shy: 3, why: "has a buckle"}
+- {who: SKARMORY, at: [82, 12], does: flies, path: [[88, 5], [90, 16], [74, 22]], face: down, shy: 3, why: "looks for iron from up there"}
+- {who: DURANT, at: [47, 44], does: walks, path: [[51, 45], [50, 47]], face: down, shy: 3, why: "carrying the caravan home"}
+- {who: DURANT, at: [46, 44], does: walks, path: [[51, 44], [51, 48]], face: down, shy: 3, why: "carrying the caravan home"}
+- {who: HEATMOR, at: [48, 49], does: stands, path: [], face: up, shy: 3, why: "waiting at the other end for the Durant"}
+- {who: NUMEL, at: [8, 42], does: grazes, path: [], face: down, shy: 3, why: "lives off the road on what the wind leaves"}
+- {who: TORKOAL, at: [21, 41], does: sleeps, path: [], face: down, shy: 3, why: "has not noticed how much of it is ash now"}
+- {who: RUNERIGUS, at: [74, 54], does: stands, path: [], face: right, shy: 3, why: "was carved for the temple and has not been told it is shut"}
+- {who: MAGBY, at: [88, 53], does: grazes, path: [], face: down, shy: 3, why: "making shapes in the ash"}
+- {who: MAGBY, at: [91, 53], does: grazes, path: [], face: down, shy: 3, why: "treading on them"}
+- {who: TURTONATOR, at: [84, 47], does: sleeps, path: [], face: down, shy: 3, why: "sunning itself on the hot side"}
+- {who: MAGCARGO, at: [104, 40], does: grazes, path: [], face: down, shy: 3, why: "came down off the crater and has set"}
+- {who: HOUNDOUR, at: [81, 32], does: stands, path: [], face: right, shy: 3, why: "the east fort's"}
+- {who: FLETCHINDER, at: [100, 15], does: flies, path: [[108, 6], [104, 22], [94, 14]], face: down, shy: 3, why: "beats up what hides in the grass"}

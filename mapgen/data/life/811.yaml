@@ -1,0 +1,23 @@
+# Who lives on map 811.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: GURDURR, at: [58, 19], does: walks, path: [[58, 29]], face: down, shy: 3, why: "off shift: down the middle stair in a line, the way they do every day"}
+- {who: TIMBURR, at: [57, 17], does: walks, path: [[57, 27]], face: down, shy: 3, why: "off shift: down the middle stair in a line, the way they do every day"}
+- {who: TIMBURR, at: [59, 16], does: walks, path: [[59, 26]], face: down, shy: 3, why: "off shift: down the middle stair in a line, the way they do every day"}
+- {who: CONKELDURR, at: [52, 53], does: sleeps, path: [], face: left, shy: 3, why: "first off, first to a table, first asleep at it"}
+- {who: TORKOAL, at: [54, 52], does: stands, path: [], face: right, shy: 3, why: "the kettle at the tea hut stands on it"}
+- {who: KLINK, at: [25, 28], does: stands, path: [], face: down, shy: 3, why: "keeps the first clock right"}
+- {who: KLINKLANG, at: [91, 28], does: sleeps, path: [], face: down, shy: 3, why: "is supposed to keep the third clock right, which is why it runs late"}
+- {who: ODDISH, at: [52, 12], does: sleeps, path: [], face: down, shy: 3, why: "came up in the clean air with the flowers and has not been moved"}
+- {who: CUTIEFLY, at: [57, 9], does: flies, path: [[53, 10], [55, 13], [59, 11]], face: down, shy: 3, why: "there is nowhere else for it to go in the whole district"}
+- {who: COALOSSAL, at: [34, 11], does: sleeps, path: [], face: down, shy: 3, why: "asleep against the heap; you take it for more of the heap"}
+- {who: ROLYCOLY, at: [32, 13], does: grazes, path: [], face: down, shy: 3, why: "goes round and round the two empty carts"}
+- {who: COPPERAJAH, at: [77, 16], does: walks, path: [[90, 16]], face: down, shy: 3, why: "shifts what the crane puts down, one works to the next"}
+- {who: CUFANT, at: [74, 16], does: walks, path: [[87, 16]], face: down, shy: 3, why: "behind its mother, learning the round"}
+- {who: KOFFING, at: [30, 5], does: flies, path: [[24, 3], [15, 5], [37, 5]], face: down, shy: 3, why: "does the rounds of the smoke"}
+- {who: TAILLOW, at: [106, 6], does: flies, path: [[108, 4], [111, 7], [108, 10]], face: down, shy: 3, why: "nests in the ninth stack: it has never once been warm"}
+- {who: TAILLOW, at: [111, 9], does: flies, path: [[108, 11], [105, 7], [108, 5]], face: down, shy: 3, why: "nests in the ninth stack: it has never once been warm"}
+- {who: REVAVROOM, at: [86, 35], does: stands, path: [], face: left, shy: 3, why: "the rank: engines ticking over, waiting for whoever wants taking home"}
+- {who: VAROOM, at: [89, 35], does: stands, path: [], face: left, shy: 3, why: "the rank: engines ticking over, waiting for whoever wants taking home"}
+- {who: VAROOM, at: [91, 35], does: stands, path: [], face: left, shy: 3, why: "the rank: engines ticking over, waiting for whoever wants taking home"}
+- {who: UNFEZANT, at: [24, 44], does: stands, path: [], face: left, shy: 3, why: "the old champion, home in the loft and not racing again"}
+- {who: TRANQUILL, at: [22, 35], does: flies, path: [[10, 42], [24, 48], [36, 41]], face: down, shy: 3, why: "out for its hour round the allotments"}
+- {who: DIGGERSBY, at: [32, 37], does: stands, path: [], face: down, shy: 3, why: "digs the second plot for half of what comes up; done for the day, looking at its rows over the fence"}

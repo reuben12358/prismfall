@@ -1,0 +1,14 @@
+# Who lives on map 773.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SKARMORY, at: [20, 19], does: stands, path: [], face: right, shy: 3, why: "on the nest side of the knuckle, watching the stair for anybody with a rope"}
+- {who: SKARMORY, at: [20, 4], does: flies, path: [[48, 4], [48, 24], [20, 24]], face: right, shy: 3, why: "the other one, going round the rim of the top drum all day"}
+- {who: ARON, at: [41, 22], does: stands, path: [], face: right, shy: 3, why: "at the spring with the big one on the stair; it drinks when that one says so"}
+- {who: GLIGAR, at: [20, 61], does: bolts, path: [], face: up, shy: 3, why: "is meant to be learning to drop off the rim, like the one on the road"}
+- {who: TYRANITAR, at: [17, 49], does: sleeps, path: [], face: left, shy: 3, why: "sleeps by the big water.  Nothing else on this drum has a bed this good, and none of them say so"}
+- {who: LARVITAR, at: [20, 48], does: stands, path: [], face: down, shy: 3, why: "eating the drum, a mouthful at a time, till it wakes"}
+- {who: BRONZONG, at: [48, 55], does: stands, path: [], face: down, shy: 3, why: "hums by the hollow drum, and the drum hums back"}
+- {who: EXCADRILL, at: [16, 88], does: stands, path: [], face: up, shy: 3, why: "has a hole of its own, and it is deeper than theirs"}
+- {who: ARON, at: [22, 82], does: grazes, path: [], face: down, shy: 3, why: "eating the rail as fast as they lay it"}
+- {who: ARON, at: [25, 84], does: stands, path: [], face: left, shy: 3, why: "starting at the other end"}
+- {who: STUNFISK, at: [55, 76], does: sleeps, path: [], face: down, shy: 3, why: "was at the bottom of the water when there was some"}
+- {who: ROGGENROLA, at: [28, 110], does: sleeps, path: [], face: down, shy: 3, why: "somebody put it on the pile, and it liked it there"}
+- {who: GIGALITH, at: [45, 113], does: sleeps, path: [], face: down, shy: 3, why: "in the last of the sun, storing it up"}

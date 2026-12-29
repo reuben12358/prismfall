@@ -46,7 +46,7 @@ h.life('WINGULL', 40, 26, 'flies', [(52, 23), (58, 34), (44, 38), (34, 30)], why
 h.life('PELIPPER', 30, 14, 'stands', face='down', why='waits by the medic for scraps, every day, same spot')
 h.life('KRABBY', 24, 18, 'grazes', why='the beach is theirs at low water'); h.life('KRABBY', 47, 17, 'bolts', why='sideways into the sea when you walk up'); h.life('KRABBY', 14, 58, 'grazes', why='digging at the end of the spit'); h.life('KINGLER', 17, 59, 'stands', face='left', why='big enough not to run')
 h.life('LAPRAS', 26, 57, 'swims', [(26, 63), (48, 64), (48, 57)], why='swims the length of the street and back, the way it did when it was a ferry stop')
-h.life('MANTYKE', 58, 22, 'swims', [(59, 33), (52, 36), (56, 42)], why='chasing the buoys'); h.life('WISHIWASHI', 10, 21, 'swims', [(16, 22), (17, 30), (11, 32)], why='a shoal in between the chimneys')
+h.life('MANTYKE', 58, 22, 'swims', [(58, 28), (53, 28), (60, 24)], why='chasing the buoys'); h.life('WISHIWASHI', 10, 21, 'swims', [(16, 22), (17, 30), (11, 32)], why='a shoal in between the chimneys')
 h.life('MACHOKE', 13, 47, 'walks', [(13, 51)], why='unloads the fish from the crane to the stall'); h.life('CRAMORANT', 33, 28, 'stands', face='down', why='fishes off the end of the dive jetty')
 h.life('LOUDRED', 41, 50, 'stands', face='left', why='listens to the piano; joins in') if 0 else h.life('CORPHISH', 40, 52, 'stands', face='up', why='sits under the piano when nobody is playing it')
 h.life('WOOLOO', 67, 30, 'grazes', why='the lighthouse keeper keeps three'); h.life('WOOLOO', 66, 40, 'grazes', why='the lighthouse keeper keeps three'); h.life('WOOLOO', 76, 48, 'sleeps', why='the third, asleep in the long grass')

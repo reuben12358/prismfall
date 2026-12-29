@@ -1,0 +1,13 @@
+# Who lives on map 693.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: LINOONE, at: [31, 28], does: walks, path: [[31, 18]], face: up, shy: 3, why: "can only run in straight lines, and this is the only one left"}
+- {who: FLOETTE, at: [28, 16], does: stands, path: [], face: down, shy: 3, why: "has the left-hand beds"}
+- {who: FLOETTE, at: [44, 16], does: stands, path: [], face: down, shy: 3, why: "has the right-hand beds, and thinks they are better"}
+- {who: KLEFKI, at: [39, 9], does: stands, path: [], face: up, shy: 3, why: "hangs about under the Kingsgate, because of the key"}
+- {who: ROSELIA, at: [53, 21], does: grazes, path: [], face: left, shy: 3, why: "in the nursery, keeping the may from telling the thorn what to do"}
+- {who: SEVIPER, at: [41, 69], does: sleeps, path: [], face: left, shy: 3, why: "in the briars by the arch; the reason nobody has cut them"}
+- {who: LIEPARD, at: [22, 75], does: sleeps, path: [], face: left, shy: 3, why: "outside the tea-house gate, where the trays go by"}
+- {who: POLTEAGEIST, at: [30, 95], does: stands, path: [], face: down, shy: 3, why: "pours"}
+- {who: SINISTEA, at: [31, 97], does: stands, path: [], face: left, shy: 3, why: "was set out with the other cups, and got tired of waiting"}
+- {who: DUCKLETT, at: [15, 93], does: swims, path: [[21, 93]], face: right, shy: 3, why: "first of three, crossing the pond for the crumbs"}
+- {who: DUCKLETT, at: [13, 94], does: swims, path: [[19, 94]], face: right, shy: 3, why: "second"}
+- {who: DUCKLETT, at: [11, 95], does: swims, path: [[13, 95]], face: right, shy: 3, why: "going back to look at something"}

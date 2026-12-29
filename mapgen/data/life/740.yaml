@@ -1,0 +1,22 @@
+# Who lives on map 740.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: EMOLGA, at: [30, 27], does: flies, path: [[30, 24], [24, 23], [18, 26], [24, 28], [31, 30]], face: down, shy: 3, why: "gliding from pine to pine along the terrace, over the bells"}
+- {who: EMOLGA, at: [37, 34], does: grazes, path: [], face: down, shy: 3, why: "its tree's one of the three that were hit, and it hasn't moved out"}
+- {who: ZEBSTRIKA, at: [42, 40], does: stands, path: [], face: left, shy: 3, why: "mother of the two, watching the road"}
+- {who: BLITZLE, at: [43, 39], does: grazes, path: [], face: down, shy: 3, why: "eating the gold grass for the tingle"}
+- {who: BLITZLE, at: [43, 42], does: grazes, path: [], face: down, shy: 3, why: "the other one"}
+- {who: VOLTORB, at: [45, 42], does: stands, path: [], face: up, shy: 3, why: "has seen what people do when they find a ball on the ground, and is waiting"}
+- {who: ELECTABUZZ, at: [26, 35], does: stands, path: [], face: up, shy: 3, why: "drinking out of the generator"}
+- {who: PLUSLE, at: [29, 64], does: stands, path: [], face: down, shy: 3, why: "has one of the two live rails"}
+- {who: MINUN, at: [31, 66], does: stands, path: [], face: up, shy: 3, why: "has the other"}
+- {who: MAREEP, at: [46, 67], does: sleeps, path: [], face: down, shy: 3, why: "the flock comes to the one stone that doesn't hum"}
+- {who: MAREEP, at: [48, 70], does: sleeps, path: [], face: down, shy: 3, why: "the flock"}
+- {who: MAREEP, at: [53, 65], does: sleeps, path: [], face: down, shy: 3, why: "the flock, by itself as usual"}
+- {who: FLAAFFY, at: [47, 65], does: sleeps, path: [], face: down, shy: 3, why: "half grown, asleep in the flowers"}
+- {who: JOLTIK, at: [49, 73], does: grazes, path: [], face: down, shy: 3, why: "newly hatched; the web is the first thing it has seen"}
+- {who: JOLTIK, at: [48, 72], does: grazes, path: [], face: down, shy: 3, why: "the other one"}
+- {who: KILOWATTREL, at: [67, 28], does: stands, path: [], face: left, shy: 3, why: "nests by the mast, and likes the gusts off the pier"}
+- {who: WATTREL, at: [63, 40], does: flies, path: [[60, 42], [62, 46], [68, 45], [70, 41]], face: down, shy: 3, why: "flying lessons, on the side with nothing under it"}
+- {who: MAGNEMITE, at: [58, 6], does: flies, path: [[60, 9], [57, 12], [54, 9], [56, 5]], face: down, shy: 3, why: "goes round and round the rod"}
+- {who: MAGNEMITE, at: [5, 34], does: flies, path: [[8, 37], [4, 40], [1, 37]], face: down, shy: 3, why: "goes round and round a different rod"}
+- {who: ALTARIA, at: [14, 52], does: flies, path: [[8, 46], [10, 34], [14, 20], [10, 34]], face: down, shy: 3, why: "you take it for a cloud"}
+- {who: PIKACHU, at: [6, 71], does: stands, path: [], face: right, shy: 3, why: "waiting for the coach with the conductor"}

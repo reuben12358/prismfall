@@ -1,0 +1,19 @@
+# Who lives on map 801.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: TALONFLAME, at: [38, 24], does: flies, path: [[48, 22], [50, 30], [42, 35], [35, 30]], face: down, shy: 3, why: "rides the hot air off the pit, round and round"}
+- {who: FLETCHINDER, at: [44, 34], does: flies, path: [[35, 31], [37, 23], [47, 21], [51, 28]], face: down, shy: 3, why: "rides the hot air off the pit, round and round"}
+- {who: MAGCARGO, at: [52, 32], does: sleeps, path: [], face: down, shy: 3, why: "as near the fire as the rock holds"}
+- {who: SLUGMA, at: [33, 30], does: grazes, path: [], face: down, shy: 3, why: "it hatched here"}
+- {who: SLUGMA, at: [32, 32], does: grazes, path: [], face: down, shy: 3, why: "it hatched here"}
+- {who: MACHOKE, at: [30, 11], does: walks, path: [[44, 11]], face: down, shy: 3, why: "pushes the empties back along the tramway"}
+- {who: MEOWTH_2, at: [34, 14], does: stands, path: [], face: left, shy: 3, why: "picks the good iron out of the tipped cart"}
+- {who: PERRSERKER, at: [36, 14], does: stands, path: [], face: left, shy: 3, why: "takes it off the small one"}
+- {who: DURANT, at: [58, 47], does: walks, path: [[65, 47]], face: down, shy: 3, why: "a line of them from the den to the burrow and back, carrying filings"}
+- {who: DURANT, at: [60, 47], does: walks, path: [[65, 47], [57, 47]], face: down, shy: 3, why: "a line of them from the den to the burrow and back, carrying filings"}
+- {who: DURANT, at: [62, 47], does: walks, path: [[57, 47], [65, 47]], face: down, shy: 3, why: "a line of them from the den to the burrow and back, carrying filings"}
+- {who: HIPPOWDON, at: [70, 9], does: sleeps, path: [], face: down, shy: 3, why: "likes ash better than sand, it holds the heat"}
+- {who: MUDSDALE, at: [23, 52], does: stands, path: [], face: left, shy: 3, why: "at the water with the pickers' tent behind it"}
+- {who: WOOPER_1, at: [19, 45], does: bolts, path: [], face: down, shy: 3, why: "sits on the bank until it sees you"}
+- {who: WOOPER_1, at: [10, 48], does: grazes, path: [], face: down, shy: 3, why: "the pond is warm all year"}
+- {who: MAGNETON, at: [73, 25], does: flies, path: [[77, 21], [75, 26]], face: down, shy: 3, why: "hangs about the pylon for what leaks out of it"}
+- {who: GARBODOR, at: [7, 23], does: sleeps, path: [], face: down, shy: 3, why: "in the red grass under the tip, where it all used to land"}
+- {who: KROOKODILE, at: [80, 33], does: stands, path: [], face: left, shy: 3, why: "watches the road from the long grass"}

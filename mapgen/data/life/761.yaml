@@ -1,0 +1,18 @@
+# Who lives on map 761.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: URSARING, at: [29, 54], does: stands, path: [], face: right, shy: 3, why: "waits under the fall for the ones that miss"}
+- {who: TEDDIURSA, at: [27, 55], does: stands, path: [], face: right, shy: 3, why: "being shown how; has caught nothing"}
+- {who: BASCULIN, at: [35, 57], does: swims, path: [[35, 53]], face: up, shy: 3, why: "trying to get up the fall"}
+- {who: BASCULIN, at: [31, 54], does: swims, path: [[31, 53], [32, 53]], face: up, shy: 3, why: "trying again"}
+- {who: BASCULIN, at: [38, 55], does: swims, path: [[38, 53], [36, 53]], face: up, shy: 3, why: "looking for a way round"}
+- {who: SANDSLASH, at: [51, 71], does: stands, path: [], face: left, shy: 3, why: "does the digging for Maren, and is better at it than the students were"}
+- {who: CUBONE, at: [54, 75], does: bolts, path: [], face: left, shy: 3, why: "takes one bone every night; Maren leaves out one it can have"}
+- {who: MAROWAK, at: [34, 71], does: stands, path: [], face: right, shy: 3, why: "waits at the near end of the bridge for the little one to come back"}
+- {who: VIBRAVA, at: [13, 40], does: stands, path: [], face: right, shy: 3, why: "stays close to the big one on the road, which was this small last spring"}
+- {who: TRAPINCH, at: [11, 36], does: sleeps, path: [], face: down, shy: 3, why: "at the bottom of its own pit"}
+- {who: RHYDON, at: [48, 22], does: stands, path: [], face: right, shy: 3, why: "has slept on this shelf for years, and is saying so"}
+- {who: DONPHAN, at: [53, 22], does: stands, path: [], face: left, shy: 3, why: "has slept on it since Tuesday"}
+- {who: KLAWF, at: [18, 22], does: walks, path: [[21, 22]], face: left, shy: 3, why: "goes sideways along the foot of the cliff, waiting for something to look the other way"}
+- {who: CARBINK, at: [63, 43], does: sleeps, path: [], face: down, shy: 3, why: "came out with the crystals and thinks it is one"}
+- {who: GURDURR, at: [17, 45], does: stands, path: [], face: right, shy: 3, why: "holds the engineer's beam until he's made up his mind"}
+- {who: HIPPOWDON, at: [24, 78], does: sleeps, path: [], face: left, shy: 3, why: "across the warm ground by the west road; it was here before the road"}
+- {who: HIPPOPOTAS, at: [25, 80], does: sleeps, path: [], face: left, shy: 3, why: "asleep because the big one is"}

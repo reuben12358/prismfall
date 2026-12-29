@@ -1,0 +1,22 @@
+# Who lives on map 810.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: PELIPPER, at: [53, 23], does: stands, path: [], face: down, shy: 3, why: "mouth open, waiting for the tide to bring something in"}
+- {who: WINGULL, at: [46, 27], does: flies, path: [[52, 29], [58, 25], [54, 19], [47, 21]], face: down, shy: 3, why: "still come down to the quay at the hour the boats came home"}
+- {who: WINGULL, at: [57, 32], does: flies, path: [[50, 34], [44, 31], [48, 25], [55, 24]], face: down, shy: 3, why: "still come down to the quay at the hour the boats came home"}
+- {who: AMPHAROS, at: [25, 15], does: stands, path: [], face: down, shy: 3, why: "the light on this headland was its job; the tower was sold for the stone, and it still goes up there"}
+- {who: DHELMISE, at: [33, 35], does: stands, path: [], face: left, shy: 3, why: "looks after the anchor. It is not clear which of them is which"}
+- {who: SANDACONDA, at: [26, 36], does: sleeps, path: [], face: down, shy: 3, why: "coiled up in the hold, where it is out of the wind"}
+- {who: CRUSTLE, at: [36, 40], does: grazes, path: [], face: down, shy: 3, why: "lives in what came out of the wreck"}
+- {who: DWEBBLE, at: [18, 40], does: stands, path: [], face: right, shy: 3, why: "has found a keg and is thinking about it"}
+- {who: MANDIBUZZ, at: [85, 34], does: stands, path: [], face: left, shy: 3, why: "on the whale: what the carters leave, it wears"}
+- {who: VULLABY, at: [88, 36], does: stands, path: [], face: up, shy: 3, why: "on the whale: what the carters leave, it wears"}
+- {who: MANDIBUZZ, at: [80, 30], does: flies, path: [[90, 30], [92, 36], [82, 38]], face: down, shy: 3, why: "on the whale: what the carters leave, it wears"}
+- {who: CAMERUPT, at: [14, 27], does: stands, path: [], face: right, shy: 3, why: "in the shafts of the bone cart, and in no hurry"}
+- {who: CORSOLA_1, at: [80, 12], does: stands, path: [], face: up, shy: 3, why: "dead coral, sitting in front of the cave to listen for the sea"}
+- {who: CORSOLA_1, at: [83, 12], does: stands, path: [], face: up, shy: 3, why: "dead coral, sitting in front of the cave to listen for the sea"}
+- {who: CORSOLA_1, at: [85, 11], does: stands, path: [], face: left, shy: 3, why: "dead coral, sitting in front of the cave to listen for the sea"}
+- {who: MAGIKARP, at: [85, 40], does: swims, path: [[90, 40], [88, 42]], face: down, shy: 3, why: "the last one; it goes from one end of the sea to the other in five lengths"}
+- {who: KROOKODILE, at: [80, 41], does: stands, path: [], face: right, shy: 3, why: "can wait"}
+- {who: HIPPOWDON, at: [61, 45], does: sleeps, path: [], face: down, shy: 3, why: "the calves are at the water; it is not going to worry about it"}
+- {who: HIPPOPOTAS, at: [40, 45], does: grazes, path: [], face: down, shy: 3, why: "down to the water and back to their mother"}
+- {who: HIPPOPOTAS, at: [38, 46], does: grazes, path: [], face: down, shy: 3, why: "down to the water and back to their mother"}
+- {who: CACTURNE, at: [50, 8], does: stands, path: [], face: down, shy: 3, why: "stands in the straw all day like something put there; it walks at night"}

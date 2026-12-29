@@ -1,0 +1,19 @@
+# Who lives on map 832.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: DRIFLOON, at: [32, 38], does: flies, path: [[27, 43], [34, 50], [40, 46]], face: down, shy: 3, why: "nobody has ever seen one come back up from below, but they always do"}
+- {who: DRIFLOON, at: [30, 40], does: flies, path: [[25, 45], [32, 52], [38, 48]], face: down, shy: 3, why: "nobody has ever seen one come back up from below, but they always do"}
+- {who: DRIFBLIM, at: [48, 52], does: flies, path: [[36, 53], [28, 41]], face: down, shy: 3, why: "the old one, slower"}
+- {who: GOTHITA, at: [45, 39], does: stands, path: [], face: down, shy: 3, why: "stands at the end of the pier and looks at something. Every day"}
+- {who: ESPURR, at: [36, 34], does: sleeps, path: [], face: down, shy: 3, why: "on the grass behind the bench, in the sun that comes up from below"}
+- {who: FURFROU, at: [30, 28], does: walks, path: [[54, 28]], face: down, shy: 3, why: "somebody at the hotel still has it walked at the same hour"}
+- {who: PERSIAN, at: [21, 13], does: sleeps, path: [], face: down, shy: 3, why: "the grand hotel cat, on the steps"}
+- {who: DELIBIRD, at: [54, 15], does: walks, path: [[28, 14]], face: down, shy: 3, why: "takes the post along the crescent, door to door"}
+- {who: PIDOVE, at: [58, 23], does: bolts, path: [], face: left, shy: 3, why: "crumbs from the kiosk"}
+- {who: PIDOVE, at: [57, 24], does: bolts, path: [], face: up, shy: 3, why: "crumbs from the kiosk"}
+- {who: PIDOVE, at: [55, 24], does: bolts, path: [], face: right, shy: 3, why: "crumbs from the kiosk"}
+- {who: MINCCINO, at: [41, 21], does: walks, path: [[41, 25]], face: down, shy: 3, why: "sweeps the steps down from the crescent; nobody pays it"}
+- {who: MUDBRAY, at: [64, 22], does: stands, path: [], face: down, shy: 3, why: "carried a family up the Hanging Stair and will not take another step"}
+- {who: LILLIPUP, at: [18, 26], does: stands, path: [], face: left, shy: 3, why: "with the refugee, guarding a bag"}
+- {who: SWABLU, at: [82, 33], does: flies, path: [[86, 40], [79, 44], [84, 48]], face: down, shy: 3, why: "nests under the rim"}
+- {who: SWABLU, at: [84, 34], does: flies, path: [[87, 42], [80, 46], [85, 50]], face: down, shy: 3, why: "nests under the rim"}
+- {who: NOIBAT, at: [63, 48], does: bolts, path: [], face: down, shy: 3, why: "hangs in the lift shaft in the day"}
+- {who: HERDIER, at: [78, 23], does: stands, path: [], face: right, shy: 3, why: "with the cordon engineer, on duty"}

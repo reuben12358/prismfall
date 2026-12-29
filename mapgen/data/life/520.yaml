@@ -1,0 +1,46 @@
+# Who lives on map 520.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: PIDGEY, at: [20, 99], does: bolts, path: [], face: down, shy: 3, why: "three of them at crumbs by the first bend; they go up when you come"}
+- {who: PIDGEY, at: [21, 100], does: bolts, path: [], face: left, shy: 3, why: "the second"}
+- {who: PIDGEY, at: [20, 101], does: bolts, path: [], face: up, shy: 3, why: "the third, always last"}
+- {who: CHANSEY, at: [48, 103], does: stands, path: [], face: left, shy: 3, why: "the medic keeps her: she looks at the queue"}
+- {who: BIDOOF, at: [45, 104], does: stands, path: [], face: right, shy: 3, why: "first in the queue at the tent"}
+- {who: WINGULL, at: [44, 104], does: stands, path: [], face: right, shy: 3, why: "second, a bad wing"}
+- {who: LECHONK, at: [42, 104], does: stands, path: [], face: right, shy: 3, why: "third, nothing wrong with it, there was food"}
+- {who: KRABBY, at: [8, 97], does: walks, path: [[8, 101], [11, 101]], face: down, shy: 3, why: "up and down the tide line"}
+- {who: SLOWPOKE, at: [6, 97], does: stands, path: [], face: left, shy: 3, why: "fishing with its tail in the sea.  It has been a while"}
+- {who: WIGLETT, at: [9, 102], does: bolts, path: [], face: left, shy: 3, why: "down its hole"}
+- {who: WIGLETT, at: [11, 102], does: bolts, path: [], face: left, shy: 3, why: "down its hole too"}
+- {who: WINGULL, at: [10, 88], does: stands, path: [], face: down, shy: 3, why: "on the nest, on a ledge you can get to if you look"}
+- {who: WINGULL, at: [10, 91], does: stands, path: [], face: up, shy: 3, why: "bringing it something"}
+- {who: WAILMER, at: [5, 86], does: swims, path: [[4, 90], [4, 100]], face: down, shy: 3, why: "comes in under the fall to scratch"}
+- {who: WINGULL, at: [2, 96], does: flies, path: [[8, 90], [12, 84], [6, 100]], face: down, shy: 3, why: "round and round the stack"}
+- {who: MEOWTH, at: [14, 88], does: stands, path: [], face: down, shy: 3, why: "sits where the toll man sat and looks at your pockets"}
+- {who: GROWLITHE, at: [11, 71], does: sleeps, path: [], face: down, shy: 3, why: "the guards brought it to watch the bridge"}
+- {who: MUDBRAY, at: [28, 70], does: stands, path: [], face: right, shy: 3, why: "the hay cart horse, eating the hay it was meant to deliver"}
+- {who: SKWOVET, at: [33, 72], does: bolts, path: [], face: left, shy: 3, why: "helping it"}
+- {who: DUCKLETT, at: [49, 71], does: swims, path: [[47, 73], [51, 70]], face: down, shy: 3, why: "alone on the duck pond, waiting for ducks"}
+- {who: PSYDUCK, at: [47, 78], does: stands, path: [], face: up, shy: 3, why: "three of these came instead"}
+- {who: PSYDUCK, at: [49, 77], does: stands, path: [], face: up, shy: 3, why: "the second"}
+- {who: PSYDUCK, at: [51, 76], does: stands, path: [], face: up, shy: 3, why: "the third, further round"}
+- {who: OINKOLOGNE, at: [32, 57], does: walks, path: [[26, 57]], face: left, shy: 3, why: "takes them over the road to drink"}
+- {who: LECHONK, at: [33, 57], does: walks, path: [[27, 57]], face: left, shy: 3, why: "behind her"}
+- {who: LECHONK, at: [34, 57], does: walks, path: [[28, 57]], face: left, shy: 3, why: "behind that one"}
+- {who: SKWOVET, at: [21, 54], does: stands, path: [], face: up, shy: 3, why: "the ferry tickets in the well are its nest"}
+- {who: HOOTHOOT, at: [14, 54], does: sleeps, path: [], face: down, shy: 3, why: "sat down to wait for the dark, well short of the hedges"}
+- {who: PIKIPEK, at: [42, 55], does: stands, path: [], face: right, shy: 3, why: "not afraid of the scarecrow"}
+- {who: PIKIPEK, at: [45, 56], does: stands, path: [], face: left, shy: 3, why: "not either"}
+- {who: FIDOUGH, at: [54, 39], does: sleeps, path: [], face: down, shy: 3, why: "by the shed door, for the warm and the tarts"}
+- {who: BIDOOF, at: [31, 35], does: stands, path: [], face: right, shy: 3, why: "foreman of the dam"}
+- {who: BIDOOF, at: [41, 38], does: walks, path: [[40, 39]], face: left, shy: 3, why: "fetching the next log"}
+- {who: BIDOOF, at: [38, 40], does: stands, path: [], face: up, shy: 3, why: "saying it won't hold"}
+- {who: FLETCHLING, at: [23, 34], does: stands, path: [], face: right, shy: 3, why: "one of the birdies"}
+- {who: PIDGEY, at: [23, 36], does: stands, path: [], face: right, shy: 3, why: "another"}
+- {who: PIKIPEK, at: [24, 37], does: stands, path: [], face: up, shy: 3, why: "the one that is not hers"}
+- {who: WOOLOO, at: [51, 15], does: grazes, path: [], face: down, shy: 3, why: "still in the fold"}
+- {who: WOOLOO, at: [53, 17], does: sleeps, path: [], face: down, shy: 3, why: "too lazy to get out"}
+- {who: MAREEP, at: [52, 16], does: grazes, path: [], face: down, shy: 3, why: "thinks it is a Wooloo"}
+- {who: HERDIER, at: [47, 16], does: sleeps, path: [], face: down, shy: 3, why: "was watching the gate"}
+- {who: CHEWTLE, at: [39, 11], does: stands, path: [], face: up, shy: 3, why: "waits for what Tam catches, and has it"}
+- {who: WINGULL, at: [18, 20], does: flies, path: [[24, 22], [16, 28], [10, 24]], face: down, shy: 3, why: "over the boat"}
+- {who: MANTYKE, at: [17, 23], does: swims, path: [[12, 27], [18, 28]], face: down, shy: 3, why: "in the bight"}
+- {who: WINGULL, at: [26, 15], does: stands, path: [], face: down, shy: 3, why: "on the edge, watching the boat come in"}

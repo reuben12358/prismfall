@@ -1,0 +1,15 @@
+# Who lives on map 720.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: WALREIN, at: [95, 7], does: sleeps, path: [], face: left, shy: 3, why: "on the deck, in the captain's place; it was a good ship and it's a better rock"}
+- {who: SEALEO, at: [99, 13], does: stands, path: [], face: left, shy: 3, why: "at the foot of the hull, wanting to be let up"}
+- {who: SPHEAL, at: [76, 17], does: walks, path: [[52, 17]], face: left, shy: 3, why: "rolls the length of the bay"}
+- {who: SPHEAL, at: [60, 20], does: walks, path: [[60, 16]], face: up, shy: 3, why: "rolls across it"}
+- {who: SPHEAL, at: [104, 18], does: walks, path: [[110, 18]], face: right, shy: 3, why: "has the other side of the lane to itself"}
+- {who: DEWGONG, at: [53, 8], does: swims, path: [[61, 8]], face: right, shy: 3, why: "along the edge of the ice, where the fish come up to breathe"}
+- {who: BEARTIC, at: [76, 14], does: stands, path: [], face: up, shy: 3, why: "on the ridge, over the black water, waiting for the Dewgong to frighten something its way"}
+- {who: PILOSWINE, at: [58, 40], does: grazes, path: [], face: left, shy: 3, why: "second in the traces behind the Mamoswine, and eating while it can"}
+- {who: SWINUB, at: [60, 42], does: bolts, path: [], face: down, shy: 3, why: "the Piloswine's; nose down, looking for whatever's under the snow"}
+- {who: DELIBIRD, at: [71, 51], does: stands, path: [], face: up, shy: 3, why: "counting what it's kept back"}
+- {who: SNOVER, at: [40, 44], does: stands, path: [], face: down, shy: 3, why: "in among the stumps, being a tree, till they've gone"}
+- {who: SNOM, at: [98, 49], does: grazes, path: [], face: down, shy: 3, why: "eating the snow off the one place nobody has walked"}
+- {who: AVALUGG, at: [107, 48], does: walks, path: [[109, 48]], face: down, shy: 3, why: "came down the river as a floe and has decided to stop here"}
+- {who: BERGMITE, at: [109, 45], does: walks, path: [[109, 42]], face: up, shy: 3, why: "off its back and away"}

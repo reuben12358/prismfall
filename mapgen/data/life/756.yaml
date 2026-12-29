@@ -1,0 +1,17 @@
+# Who lives on map 756.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SCYTHER, at: [13, 34], does: walks, path: [[13, 38]], face: left, shy: 3, why: "mows the field: up the edge of the standing hay and back down it"}
+- {who: MUDSDALE, at: [24, 37], does: stands, path: [], face: right, shy: 3, why: "in front of the hay cart, waiting to be told"}
+- {who: MUDSDALE, at: [20, 18], does: stands, path: [], face: up, shy: 3, why: "at the forge door, next in line for a shoe"}
+- {who: PONYTA, at: [40, 19], does: grazes, path: [], face: left, shy: 3, why: "one of the two young ones in the long paddock"}
+- {who: MUDBRAY, at: [36, 32], does: grazes, path: [], face: right, shy: 3, why: "the keeper's own, not for sale, whatever anybody offers"}
+- {who: DODRIO, at: [21, 43], does: walks, path: [[27, 43], [27, 44], [21, 44], [21, 43]], face: right, shy: 3, why: "being trotted round the ring; all three heads think they are winning"}
+- {who: MUDBRAY, at: [17, 46], does: stands, path: [], face: left, shy: 3, why: "came off the wagon this morning and is to be sold"}
+- {who: LOMBRE, at: [33, 53], does: swims, path: [[36, 53], [36, 51]], face: down, shy: 3, why: "has the pool the horses drink at, and pulls their tails"}
+- {who: LOTAD, at: [31, 55], does: swims, path: [[28, 55]], face: down, shy: 3, why: "looks like a leaf until it moves"}
+- {who: GOGOAT, at: [34, 58], does: stands, path: [], face: up, shy: 3, why: "down at the pool for its evening drink"}
+- {who: SAWSBUCK, at: [29, 63], does: stands, path: [], face: right, shy: 3, why: "stands by the stone most evenings; nobody knows why this one"}
+- {who: DUBWOOL, at: [61, 74], does: stands, path: [], face: down, shy: 3, why: "leads the flock, and has led it off the road"}
+- {who: WOOLOO, at: [62, 77], does: grazes, path: [], face: down, shy: 3, why: "eating what it was told not to"}
+- {who: WOOLOO, at: [64, 79], does: grazes, path: [], face: down, shy: 3, why: "so is this one"}
+- {who: WOOLOO, at: [60, 79], does: sleeps, path: [], face: down, shy: 3, why: "has walked from Wallshadow and is done walking"}
+- {who: HERDIER, at: [59, 73], does: walks, path: [[59, 81]], face: down, shy: 3, why: "runs up and down behind them, trying to get them back on the road to the fair"}

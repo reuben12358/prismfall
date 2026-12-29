@@ -1,0 +1,22 @@
+# Who lives on map 860.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: PICHU, at: [22, 11], does: sleeps, path: [], face: down, shy: 3, why: "sat in all three of them; this one was just right"}
+- {who: URSALUNA, at: [30, 13], does: stands, path: [], face: left, shy: 3, why: "back from their walk"}
+- {who: URSARING, at: [27, 13], does: stands, path: [], face: left, shy: 3, why: "back from their walk"}
+- {who: TEDDIURSA, at: [24, 12], does: stands, path: [], face: left, shy: 3, why: "has found out who"}
+- {who: FLORGES, at: [39, 9], does: stands, path: [], face: right, shy: 3, why: "at the ring, where they meet every dusk, and here it always is"}
+- {who: HATTERENE, at: [41, 9], does: stands, path: [], face: left, shy: 3, why: "at the ring, where they meet every dusk, and here it always is"}
+- {who: TOGEKISS, at: [40, 11], does: stands, path: [], face: up, shy: 3, why: "at the ring, where they meet every dusk, and here it always is"}
+- {who: WHIMSICOTT, at: [51, 7], does: flies, path: [[60, 4], [62, 9], [54, 2]], face: down, shy: 3, why: "lives in the top of the Great Tree and is seldom in it"}
+- {who: KLEFKI, at: [57, 14], does: stands, path: [], face: up, shy: 3, why: "has the key to the Great Tree, and won't say so"}
+- {who: FROSMOTH, at: [56, 29], does: flies, path: [[58, 34], [51, 36], [49, 31]], face: down, shy: 3, why: "a moon-moth: round and round over the pond where the real one ought to be"}
+- {who: FROSMOTH, at: [52, 37], does: flies, path: [[48, 33], [54, 28], [59, 33]], face: down, shy: 3, why: "a moon-moth: round and round over the pond where the real one ought to be"}
+- {who: PIDGEY, at: [61, 50], does: stands, path: [], face: right, shy: 3, why: "has eaten every crumb of the way back"}
+- {who: PIDGEY, at: [57, 53], does: stands, path: [], face: right, shy: 3, why: "has eaten every crumb of the way back"}
+- {who: PIDGEY, at: [63, 51], does: bolts, path: [], face: up, shy: 3, why: "has eaten every crumb of the way back"}
+- {who: IMPIDIMP, at: [11, 47], does: bolts, path: [], face: right, shy: 3, why: "after the cake that was left at the shrine"}
+- {who: IMPIDIMP, at: [12, 48], does: bolts, path: [], face: up, shy: 3, why: "the same cake"}
+- {who: LEAVANNY, at: [93, 14], does: stands, path: [], face: right, shy: 3, why: "sews for the whole wood"}
+- {who: SEWADDLE, at: [94, 14], does: stands, path: [], face: left, shy: 3, why: "being fitted for a coat"}
+- {who: SEWADDLE, at: [95, 14], does: stands, path: [], face: left, shy: 3, why: "next"}
+- {who: COMFEY, at: [81, 30], does: flies, path: [[83, 32], [86, 30], [82, 27]], face: down, shy: 3, why: "choosing"}
+- {who: VOLBEAT, at: [58, 52], does: sleeps, path: [], face: down, shy: 3, why: "off duty: it goes in one of the lanterns"}

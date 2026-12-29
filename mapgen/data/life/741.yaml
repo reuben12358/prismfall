@@ -1,0 +1,20 @@
+# Who lives on map 741.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CHARJABUG, at: [28, 49], does: stands, path: [], face: right, shy: 3, why: "the cable is down between these two posts, and the three of them have closed up nose to tail and are carrying it"}
+- {who: CHARJABUG, at: [29, 49], does: stands, path: [], face: right, shy: 3, why: "the cable is down between these two posts, and the three of them have closed up nose to tail and are carrying it"}
+- {who: CHARJABUG, at: [30, 49], does: stands, path: [], face: right, shy: 3, why: "the cable is down between these two posts, and the three of them have closed up nose to tail and are carrying it"}
+- {who: SHINX, at: [32, 39], does: sleeps, path: [], face: down, shy: 3, why: "comes to the foot of the post to charge up, with its mother across the road"}
+- {who: LUXIO, at: [31, 37], does: stands, path: [], face: right, shy: 3, why: "comes to the foot of the post to charge up, with its mother across the road"}
+- {who: COMBEE, at: [52, 20], does: flies, path: [[54, 14], [51, 16], [56, 24]], face: down, shy: 3, why: "on the blossom side"}
+- {who: COMBEE, at: [55, 23], does: flies, path: [[52, 15], [54, 19], [53, 24]], face: down, shy: 3, why: "on the blossom side"}
+- {who: COMBEE, at: [63, 22], does: flies, path: [[60, 23], [53, 20], [55, 25]], face: down, shy: 3, why: "takes it all back to the queen"}
+- {who: KLINK, at: [70, 19], does: flies, path: [[72, 14], [69, 14], [67, 22]], face: down, shy: 3, why: "on the copper side: turns on its own axis from tree to tree and does what the others do"}
+- {who: KLINK, at: [72, 24], does: flies, path: [[70, 18], [72, 18], [68, 23]], face: down, shy: 3, why: "on the copper side: turns on its own axis from tree to tree and does what the others do"}
+- {who: JOLTIK, at: [40, 34], does: stands, path: [], face: up, shy: 3, why: "nests in the warm of the junction box"}
+- {who: JOLTIK, at: [37, 34], does: stands, path: [], face: left, shy: 3, why: "nests in the warm of the junction box"}
+- {who: JOLTIK, at: [41, 35], does: bolts, path: [], face: left, shy: 3, why: "nests in the warm of the junction box"}
+- {who: DEDENNE, at: [23, 15], does: stands, path: [], face: up, shy: 3, why: "has both hands on the stump and its eyes shut"}
+- {who: GREEDENT, at: [18, 14], does: bolts, path: [], face: right, shy: 3, why: "has got as far as the edge of the cloth"}
+- {who: MAUSHOLD, at: [14, 56], does: stands, path: [], face: down, shy: 3, why: "at home"}
+- {who: TANDEMAUS, at: [16, 59], does: grazes, path: [], face: down, shy: 3, why: "the two eldest, out to play"}
+- {who: SAWSBUCK, at: [38, 53], does: stands, path: [], face: left, shy: 3, why: "grazes the violet under the wire; its antlers crackle"}
+- {who: DEERLING, at: [40, 51], does: grazes, path: [], face: down, shy: 3, why: "with the big one"}

@@ -1,194 +1,70 @@
-"""Ferrow's Landing (100), "Elowen's Door on the Sea", the first place you set foot.  The idea: everything looks at the water.
-1 the quay and the sea, 2 a planted strip, 3 the square and the lane north, 4 another strip, 5 the two shelves above it: the Center west, Larch's station east.
-You come up the pier, the steps are either side of the wall, the anchor stands on the pier's line, and the road goes on straight past it."""
+"""Ferrow's Landing (100), "Elowen's Door on the Sea", the first place you set foot.
+
+One sentence: a small harbour in a bowl of chalk, where everybody's front door looks at the water and everybody's washing is on somebody else's wall.
+The big thing: the bowl.  Two arms of cliff come round the harbour, the lighthouse on one and the ring on the other; the sea wall joins them, the town stands on the wall, and the bank stands over the town with a shelf either side of
+the lane: the Center on the left one, Larch's station on the right.  You come up the pier with the ship beside you and see all of it at once.
+Who lives here: 212 people and what they feed.  Machop who carry, a Cramorant who steals, Pidove who own the square until you walk across it, a Slowpoke the inn has given up on.
+Small places: the lookout on the west arm; the net loft side of the quay with kelp drying; the keeper's cottage and its washing; the sparring yard; Larch's specimen beds; the porter's crates with one turnip box chewed open;
+two coves either side of the quay where the boats are pulled up.
+Heights: 0 the quay and the sand, 2 the town and the lane, 4 the two shelves."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
-LEVELS = """
-0-3| 5:25 4:28 3:44 4:45 5
-4-5| 5:27 4:29 3:44 4:45 5
-6| 5:28 4:30 3:43 4:45 5
-7| 5:29 4:30 3:42 4:44 5
-8-15| 5:29 4:30 3:42 4:43 5
-16-17| 5:29 4:30 3:42 4:49 5
-18| 4:10 5:29 4:30 3:47 4:60 5
-19| 4:10 5:21 4:30 3:47 4:60 5
-20| 4:30 3:58 4
-21| 3:9 4:21 3:60 4
-22-34| 3
-35| 3:29 2:44 3
-36| 3:18 2:52 3
-37| 3:18 2:29 1:44 2:53 3
-38-42| 3:18 2:19 1:52 2:54 3
-43-44| 3:18 2:19 1:53 2:55 3:62 2
-45| 3:9 2:19 1:54 2
-46| 3:8 2:10 1
-47| 3:6 2:9 1
-48| 2:8 1
-49-59| 1
-"""
-COVER = """
-0-3| 0 #*28 44 #*24
-4-8| 0 #*20 28 ## 44 #*7 57 #*11
-9-11| 0 #*11 15 # 29 ## 42 ## 57 #*11
-12-15| 0 #*11 28 ## 42 ## 58 #*10
-16-17| 0 #*9 60 #*8
-18-20| 0 #*7 62 #*6
-21-24| 0 #*7
-25-34| 0 #*3
-35-46| 0 ##
-47| 0 #
-5-7| 22 ####
-0| 29 h. 31 _*5 36 .hf##T
-1| 29 h. 31 _*5 36 .
-2-3| 29 h. 31 _*5
-4| 29 .. 31 _*5 
-5-6| 30 .. 32 _*5
-7| 30 .. 32 _*5 37 .,
-8| 32 _*5 40 _*2
-7| 40 _*2
-9| 30 h 33 _*5 38 .__
-10| 34 _*4 38 _*3
-11| 35 _*4
-12-16| 35 _*4
-17| 32 __ 35 _*4
-18| 32 _*7
-19-21| 34 _*4
-22| 33 _*4
-23| 32 _*5
-24| 31 _*7
-25-26| 28 _*13
-27-32| 24 _*19
-33| 23 _*21
-31-32| 43 _*25
-30| 44 _*24
-33-34| 46 _*4
-35| 24 ,^^^ 47 ^^^
-36| 25 ___ 46 ____
-37| 25 ^^^ 47 ^^^
-34| 24 _*4
-31-32| 18 _*6
-31| 11 _*3
-33-34| 8 __
-32| 8 __ 11 __
-34| 8 _*12
-33| 18 __
-35-39| 8 __
-40-42| 5 _*5
-43| 5 _*10
-42| 13 __
-15| 12 __
-16| 12 _*6 24 __ 53 __
-17| 13 _*13
-18| 24 ^^ 45 _*9
-19| 24 __
-20| 24 ^^
-21-22| 24 __
-23-24| 24 __ 
-12-14| 53 __
-15| 45 ^^ 53 __
-16| 45 __
-17| 45 ^^
-16-17| 47 __
-15-17| 47 ..
-18-20| 45 __
-21-22| 43 __
-23-24| 40 _*4
-// the quay
-38-47| 19 s*33
-43-47| 52 s
-48| 19 ~*34
-47| 9 ~*10 53 ~*15
-46| 10 ~*9 53 ~*15
-49-59| 0 ~*68
-48| 8 ~*60
-// the lane
-1| 28 P
-3| 28 P
-6-11| 30 h
-0| 36 hh.T.f.T
-7| 38 ff 41 h
-12| 41 h
-14| 40 T
-17| 40 T
-19| 42 T
-20| 29 hh
-21| 30 .T 38 .hh
-22| 28 hh
-// the west shelf
-0-9| 0 #*21
-7-9| 21 .
-10-11| 0 #*11 15 #*2 20 h
-12-17| 0 #*10
-12-13| 20 h
-16| 10 hh 19 hhff 26 ffhh
-17| 10 hhh 19 hhff 26 ffhh
-20| 10 hhhffhhhhhh
-19| 20 hhhf 26 fhhh
-21| 22 hh
-22-23| 7 #*14
-24| 7 ## 19 ####
-23| 21 hh
-25-26| 24 __
-// the lighthouse and the point
-25-32| 0 #*3
-33-44| 0 ##
-44| 3 hh...ff 12 hh 15 hh
-45| 0 ## 3 , 6 h 10 hhhffhh
-46| 1 , 4 hh
-42| 2 hh
-34-35| 8 ___
-34| 13 hhffhhh
-// the square
-33| 29 F*15
-35| 29 hhhhffhhhhhffhh
-36| 19 hhhff 28 h 50 hh
-// east
-0-5| 45 #*23
-6-8| 45 #### 57 #*11
-9-11| 58 #*10
-12-16| 59 #*9
-17-18| 60 #*8
-10| 48 hh
-11| 48 ff
-12| 57 ff
-13| 57 ff
-14| 43 hh 56 hh
-15| 55 hhhh
-16| 43 hh 45 __ 47 hhff 57 hh
-17| 45 ^^
-18| 48 hhhffhhhhhhh
-20| 60 #*8
-21| 60 #*8
-20-21| 48 #*10
-22-23| 48 #### 59 #*9
-24| 50 ## 66 ##
-25-27| 66 ## 50 hh
-28| 46 __ 55 __ 63 __ 
-29| 46 __ 50 hhff. 55 __ 57 .ffhh. 63 __ 65 hh
-33| 50 hh
-34| 50 hh
-35| 44 hh
-// the proving ring's yard
-34-37| 61 +*4
-33-42| 66 ##
-39| 54 h 58 hhh 65 T
-41| 55 hh 59 , 61 hhh
-42| 60 ,
-43| 56 hhff 62 hhhh
-44| 58 ,
-"""
-KEY = dict(T='tr_oak', P='tr_pine', F=FENCE['m'], f=[5638, 5650, 5646], g=4941, r='E_rock0', l='gl_lamp')
-h = Sketch(68, 60, 51, EARTH, LEVELS, COVER, KEY, wood=['tr_oak'], water=('auto', 'Ocean', 'rejuvenation'), roads=[('auto', 'Gravel Spring', 'pf'), ('auto', 'Gravel Spring', 'pf'), ('auto', 'DirtDark', 'rejuvenation')], steps='red')
+d = Canvas(68, 60, '#'); R = lambda *p: d.area('.', *p)
+R((31, -1), (36, -1), (36, 2), (43, 3), (43, 18), (49, 19), (57, 20), (62, 22), (66, 24), (67, 27), (67, 40), (65, 43), (61, 47), (63, 52), (62, 54), (60, 48), (60, 45), (54, 44), (54, 37), (18, 37), (18, 46), (9, 46), (9, 50), (4, 53), (-1, 53), (-1, 45), (2, 40), (2, 29), (6, 25), (13, 22), (22, 20), (29, 19), (30, 6), (31, 3))
+R((11, 10), (15, 8), (20, 8), (24, 6), (27, 5), (28, 18), (12, 19), (10, 16)); R((46, 5), (50, 3), (57, 4), (60, 8), (60, 15), (57, 18), (50, 18), (44, 17), (44, 6)); R((0, 45), (9, 45), (9, 50), (4, 53), (0, 53))
+d.area('s', (19, 36), (53, 36), (53, 45), (60, 45), (60, 48), (57, 51), (53, 49), (53, 48), (19, 48), (17, 50), (12, 51), (9, 50), (9, 46), (19, 46))
+# ---- the lane off the Mile, brown; the square and the street, paved
+d.run('_', 4, (33, -2), (33, 3), (35, 5.5), (38, 8.5), (38, 13), (37, 17), (35.5, 20), (34, 23), (34, 25)); d.run('_', 2, (24, 15), (25, 17), (25, 20), (26, 24), (28, 27)); d.run('_', 2, (24, 16), (13, 17)); d.run('_', 2, (53, 12), (53, 14), (47, 14), (46, 16), (46, 19), (44, 21), (42, 25))
+d.run('_', 2, (25, 32), (17, 32), (9, 33), (8, 36), (7, 42)); d.run('_', 2, (8, 40), (10, 43), (14, 43)); d.run('_', 2, (60, 31), (60, 39), (56, 40))
+d.area('=', (26, 26), (30, 26), (30, 24), (40, 24), (40, 26), (43, 26), (43, 29), (66, 29), (66, 32), (50, 32), (50, 35), (47, 35), (47, 33), (28, 33), (28, 35), (25, 35), (25, 28), (26, 28))
+G = lambda *p: d.area('"', *p, on='.')
+G((46, 6), (49, 6), (49, 12), (46, 12)); G((11, 18), (17, 18), (12, 20)) ; G((60, 40), (66, 37), (65, 44), (61, 45)); G((0, 46), (4, 45), (6, 49), (2, 53), (0, 53)); G((14, 20), (21, 20), (21, 24), (15, 24)); G((57, 9), (60, 9), (60, 16), (56, 18))
+for b in (((57, 12), (60, 12), (60, 14), (57, 14)), ((30, 19), (32, 19), (32, 22), (30, 22)), ((62, 35), (66, 35), (66, 39), (62, 39))): d.area('+', *b)          # dug ground: Larch's beds, the lane garden, the ring's yard
+COVER = d.text() + '''
+34| 30 ffff 36 ffff 41 fff
+16| 26 ff
+28| 50 ff 59 f
+43| 15 ff
+7| 37 ff 41 f
+23| 39 f
+15| 58 hh
+10-11| 42 h
+19-22| 29 h
+36| 8 hhhh
+'''
+KEY = dict(f=[5638, 5650, 5646])
+h = Sketch(68, 60, 51, rock('chalk'), "0-59| 0", COVER, KEY, wood=['tr_oak'], water=('auto', 'Ocean', 'rejuvenation'), roads=[('auto', 'DirtDark', 'rejuvenation'), ('street', 'warm'), ('auto', 'Dirt', 'rejuvenation')], steps='chalk')
+# ---- the sea wall and the two arms of the harbour: two lines
+mass(h, 0, 1, (-1, -1), (69, -1), (69, 58), (64, 58), (64, 54), (62, 54), (62, 50), (60, 50), (60, 46), (56, 46), (56, 45), (53, 45), (53, 42), (52, 42), (52, 37), (45, 37), (45, 38), (29, 38), (29, 37), (19, 37), (19, 47), (10, 47), (10, 50), (8, 50), (8, 52), (4, 52), (4, 54), (-1, 54))
+mass(h, 1, 1, (-1, -1), (69, -1), (69, 57), (65, 57), (65, 53), (63, 53), (63, 49), (61, 49), (61, 45), (57, 45), (57, 44), (54, 44), (54, 41), (53, 41), (53, 36), (44, 36), (44, 37), (30, 37), (30, 36), (18, 36), (18, 46), (9, 46), (9, 49), (7, 49), (7, 51), (3, 51), (3, 53), (-1, 53))
+# ---- the bank behind the town: two lines, and a shelf either side of the lane
+mass(h, 2, 1, (-1, -1), (26, -1), (26, 2), (28, 2), (28, 6), (30, 6), (30, 18), (29, 18), (29, 19), (22, 19), (22, 20), (13, 20), (13, 22), (7, 22), (7, 24), (-1, 24)); mass(h, 3, 1, (-1, -1), (25, -1), (25, 3), (27, 3), (27, 7), (29, 7), (29, 17), (28, 17), (28, 18), (21, 18), (21, 19), (12, 19), (12, 21), (6, 21), (6, 23), (-1, 23))
+mass(h, 2, 1, (69, -1), (45, -1), (45, 4), (43, 4), (43, 18), (49, 18), (49, 19), (57, 19), (57, 21), (69, 21)); mass(h, 3, 1, (69, -1), (46, -1), (46, 5), (44, 5), (44, 17), (50, 17), (50, 18), (58, 18), (58, 20), (69, 20))
+h.settle(); h.wild &= h.ht > 0; h.sand &= h.ht == 0; h.wet |= (h.ht == 0) & ~h.sand
+for x, y, w in ((25, 35, 3), (47, 35, 3), (24, 17, 2), (45, 16, 2)): h.flight(x, y, w, 2, 'chalk')
+h.planks(50, 40, 52, 45, (50, 51, 52)); h.planks(21, 48, 22, 51, 'pier'); h.planks(19, 46, 52, 47, (33, 34, 35, 21, 22)); h.planks(33, 48, 35, 59, 'pier'); h.raws += [(1 if z == 0 else 2, x, y, t) for x, y, z, t in K.SHIP]
 h.house('red_care', 24, 14); h.house('blue_ell', 11, 30); h.house('blue_mart', 46, 28); h.put('lb_lab', 50, 6); h.house('blue_flat', 22, 44); h.house('blue_shed', 44, 43); h.house('red_flat', 56, 37)
-h.put('lighthouse', 3, 25); h.house('blue_cot', 14, 41); h.house('blue_flat', 40, 5); h.house('gl_shed', 32, 16); h.put('sh_small', 11, 10); h.put('sh_small', 19, 25); h.house('blue_cot', 55, 27); h.house('turn_flat', 63, 27)
-h.put('pf_anchor', 32, 29)
-h.rail(60, 33, 65, 38, gaps=((60, 35), (60, 36)))
-# the quay: planks along the water, the pier on the line of the anchor, the Dovetail beside it
-h.planks(19, 46, 52, 47, (33, 34, 35)); h.planks(33, 48, 35, 59, 'pier'); h.raws += [(1 if z == 0 else 2, x, y, t) for x, y, z, t in K.SHIP]
-for n, x, y in (('hb_tubs', 32, 41), ('pf_p_net', 30, 40), ('sh_crates', 27, 39), ('hb_fish', 37, 38), ('hb_barrels', 26, 41), ('hb_boat1', 27, 43), ('sh_crates', 50, 38), ('hb_boat3', 48, 43), ('pf_p_awning', 36, 41), ('hb_boxes', 35, 39), ('hb_banner', 47, 40), ('pf_p_net', 49, 41),
-                ('hb_boat1', 23, 48), ('hb_boat3', 28, 49), ('hb_boat4', 29, 53), ('hb_bollard0', 24, 47), ('hb_bollard0', 42, 47), ('hb_barrels', 47, 43), ('pf_seastack', 10, 50), ('pf_seastack2', 62, 51), ('pf_seastack2', 23, 53),
-                # the square, and what people keep by their doors
-                ('pf_stall0', 25, 24), ('pf_stall1', 39, 25), ('pf_signpost', 35, 8), ('pf_signpost', 28, 33), ('pf_signpost', 27, 26), ('pf_morris', 38, 26), ('pf_roadstone', 37, 46), ('pf_signpost', 54, 37), ('pf_logbench', 29, 31), ('pf_logbench', 36, 31), ('gl_lamp', 23, 30), ('gl_lamp', 43, 30), ('gl_lamp', 33, 17), ('gl_lamp', 36, 7), ('hb_washline', 48, 21), ('hb_barrel2', 28, 13), ('pf_stonebench', 3, 45),
-                ('hb_cask', 50, 27), ('hb_rugline', 15, 12), ('pf_logbench', 19, 14), ('pf_well', 38, 19)): h.put(n, x, y)
+h.put('lighthouse', 3, 25); h.house('blue_cot', 14, 41); h.house('blue_flat', 40, 5); h.house('gl_shed', 32, 16); h.put('sh_small', 11, 10); h.put('sh_small', 19, 25); h.house('blue_cot', 55, 27); h.house('turn_flat', 63, 27); h.put('pf_anchor', 32, 29)
+h.fence(31, 42, 35); h.rail(61, 34, 66, 39, gaps=((61, 36), (61, 37))); 
+# ---- signs
+for n, x, y in (('pf_signpost', 54, 37), ('pf_roadstone', 37, 46), ('pf_signpost', 35, 8), ('pf_signpost', 28, 33), ('pf_signpost', 27, 26), ('pf_morris', 38, 26), ('hb_barrels', 47, 43), ('pf_signpost', 43, 24),
+                # the quay: what is landed, what is dried, what is sold
+                ('hb_tubs', 31, 39), ('hb_fish', 35, 39), ('pf_p_net', 25, 39), ('pf_p_net', 27, 39), ('hb_boxes', 25, 43), ('pf_stall0', 37, 41), ('hb_crates4', 40, 38), ('sh_crates', 48, 38), ('hb_rope', 49, 45), ('hb_bollard0', 24, 47), ('hb_bollard0', 42, 47), ('hb_bollard0', 32, 50), ('hb_rope', 28, 43),
+                ('hb_boat1', 23, 49), ('hb_boat3', 18, 50), ('hb_boat4', 28, 52), ('hb_boat2', 12, 48), ('hb_boat4', 56, 48), ('pf_p_net', 15, 47), ('hb_crane', 57, 43), ('hb_barrels', 54, 47), ('hb_post1', 20, 51),
+                ('pf_lacearch', 7, 53), ('pf_seastack2', 24, 54), ('hb_buoy2', 27, 56),
+                # the square and the street
+                ('pf_stall1', 25, 30), ('pf_logbench', 39, 32), ('pf_logbench', 29, 31), ('gl_lamp', 24, 33), ('gl_lamp', 45, 33), ('gl_lamp', 40, 23), ('gl_lamp', 29, 23), ('gl_lamp', 40, 15), ('hb_cask', 49, 27), ('hb_barrel2', 59, 27), ('hb_barrel2', 42, 28),
+                # yards
+                ('hb_washline', 11, 42), ('hb_barrel2', 18, 41), ('hb_washline', 49, 22), ('pf_well', 41, 19), ('pf_logbench', 19, 15), ('hb_crates4', 13, 8), ('hb_boxes', 18, 11), ('hb_barrel2', 20, 13), ('hb_rugline', 16, 13), ('pf_logbench', 47, 11),
+                ('pf_stonebench', 5, 44), ('pf_beacon', 1, 46), ('hb_keg', 59, 8), ('pf_logbench', 57, 16), ('pf_sigpole', 58, 8)): h.put(n, x, y)
+h.trees('tr_oak', (41, 12), (14, 24), (24, 21), (47, 20), (50, 19), (59, 21), (15, 33), (63, 41), (30, 9), (61, 9), (21, 33))
+# ---- who lives here
+L = h.life
+L('PIDOVE', 30, 26, 'bolts', why='four in the square, until you walk across it'); L('PIDOVE', 31, 27, 'bolts', face='right', why='the second'); L('PIDOVE', 29, 28, 'bolts', face='left', why='the third'); L('PIDOVE', 32, 26, 'bolts', why='the fourth')
+L('MACHOP', 43, 46, 'walks', [(48, 46)], face='right', why='carries along the quay'); L('CRAMORANT', 46, 44, face='right', why='next to the fish barrels, very still'); L('SLOWPOKE', 14, 34, 'sleeps', why='the inn has given up moving it')
+L('WINGULL', 21, 50, face='down', why='on the little jetty'); L('WINGULL', 30, 50, 'flies', [(24, 55), (38, 48), (20, 49)], why='round the pier'); L('PELIPPER', 54, 51, 'flies', [(44, 40), (52, 32)], why='brings the Gale Post in to Orla'); L('MAGIKARP', 31, 57, 'swims', [(31, 53), (28, 57)], why='the one Odo keeps throwing back')
+L('BUIZEL', 26, 50, 'swims', [(26, 54), (18, 53)], why='in and out of the boats'); L('KRABBY', 15, 49, 'walks', [(11, 49)], face='left', why='under the nets, waiting'); L('TYROGUE', 63, 36, face='right', why='sparring'); L('MACHOP', 64, 36, face='left', why='sparring with it')
+L('SMEARGLE', 58, 11, face='left', why='has started on the side of the station and nobody has noticed yet'); L('SKITTY', 46, 10, face='up', why='comes for the lute'); L('PICHU', 47, 9, face='left', why='so does this'); L('GOSSIFLEUR', 58, 13, face='down', why='in the specimen beds, asleep or a specimen'); L('CHANSEY', 22, 16, face='down', why='out of the Center for some air'); L('LILLIPUP', 42, 32, face='left', why='with the woman with the crate, hoping'); L('MARILL', 33, 26, face='down', why='wants a turn at the rope')
+L('WINGULL', 3, 47, face='right', why='on the point'); L('SENTRET', 33, 9, 'bolts', why='in the hedge by the lane (not a Skwovet: the town is looking for one)')
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

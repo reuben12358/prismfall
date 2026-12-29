@@ -1,0 +1,18 @@
+# Who lives on map 852.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: GOLBAT, at: [38, 4], does: flies, path: [[44, 6], [47, 11], [44, 18], [37, 13], [33, 5]], face: down, shy: 3, why: "out over the river and back through the teeth, after whatever the lamps bring in"}
+- {who: ZUBAT, at: [24, 9], does: sleeps, path: [], face: down, shy: 3, why: "hung up for the day between two teeth"}
+- {who: ZUBAT, at: [33, 11], does: sleeps, path: [], face: down, shy: 3, why: "the same, on the other side of the road"}
+- {who: WOOPER_1, at: [14, 22], does: swims, path: [[15, 22], [15, 21], [14, 22]], face: down, shy: 3, why: "one of the Clodsire's young, in the pool its mother won't fit in"}
+- {who: WOOPER_1, at: [15, 30], does: grazes, path: [], face: down, shy: 3, why: "the other one, which won't sit still"}
+- {who: NOIBAT, at: [8, 31], does: stands, path: [], face: right, shy: 3, why: "listening to the crystal: it says everything twice"}
+- {who: NOIBAT, at: [9, 28], does: stands, path: [], face: down, shy: 3, why: "waiting for its own squeak to come back"}
+- {who: TOXICROAK, at: [28, 39], does: stands, path: [], face: left, shy: 3, why: "the broker's other half: nobody lifts the rope till it nods"}
+- {who: CROAGUNK, at: [30, 36], does: walks, path: [[30, 37], [30, 38], [31, 38], [32, 37], [32, 36], [31, 36]], face: down, shy: 3, why: "up and down in front of the crates, being a guard"}
+- {who: WHISCASH, at: [24, 58], does: swims, path: [[20, 57], [17, 60], [19, 58], [25, 56]], face: down, shy: 3, why: "the biggest thing in the lake, going round it"}
+- {who: BARBOACH, at: [21, 66], does: swims, path: [[24, 67], [26, 65], [23, 65]], face: down, shy: 3, why: "keeping under the pier, out of the Whiscash's way"}
+- {who: GRIMER, at: [10, 70], does: grazes, path: [], face: down, shy: 3, why: "came up the river after the sweet smell and is eating it"}
+- {who: GRIMER, at: [12, 74], does: stands, path: [], face: left, shy: 3, why: "the same smell, a better patch"}
+- {who: GREAVARD, at: [51, 61], does: sleeps, path: [], face: down, shy: 3, why: "still waiting for a boat"}
+- {who: LITWICK, at: [56, 58], does: stands, path: [], face: left, shy: 3, why: "sitting in with the candles"}
+- {who: STUNKY, at: [28, 82], does: bolts, path: [], face: down, shy: 3, why: "down here nobody notices it"}
+- {who: STUNKY, at: [29, 84], does: bolts, path: [], face: down, shy: 3, why: "with the first one"}

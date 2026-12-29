@@ -1,0 +1,22 @@
+# Who lives on map 562.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SPIDOPS, at: [38, 10], does: stands, path: [], face: up, shy: 3, why: "at the great tree, looking at the weaving"}
+- {who: TAROUNTULA, at: [36, 10], does: grazes, path: [], face: left, shy: 3, why: "carrying thread to the loom"}
+- {who: TAROUNTULA, at: [30, 11], does: stands, path: [], face: right, shy: 3, why: "carrying thread to the loom"}
+- {who: ABOMASNOW, at: [13, 36], does: sleeps, path: [], face: down, shy: 3, why: "asleep on its feet in the firs; people walk past it"}
+- {who: SNOVER, at: [13, 38], does: sleeps, path: [], face: right, shy: 3, why: "asleep against it"}
+- {who: SNOVER, at: [13, 37], does: sleeps, path: [], face: left, shy: 3, why: "asleep against it"}
+- {who: HERDIER, at: [5, 42], does: sleeps, path: [], face: left, shy: 3, why: "the trapper's team, in harness, in a heap"}
+- {who: HERDIER, at: [6, 43], does: sleeps, path: [], face: left, shy: 3, why: "the trapper's team, in harness, in a heap"}
+- {who: LILLIPUP, at: [7, 43], does: sleeps, path: [], face: left, shy: 3, why: "learning to be in the team"}
+- {who: ZIGZAGOON_1, at: [27, 25], does: stands, path: [], face: left, shy: 3, why: "in the ashes, for whatever they were cooking"}
+- {who: ZIGZAGOON_1, at: [28, 27], does: grazes, path: [], face: up, shy: 3, why: "in the boxes"}
+- {who: EISCUE, at: [20, 34], does: walks, path: [[20, 34], [24, 33]], face: right, shy: 3, why: "on the ice, for the fun of it"}
+- {who: EISCUE, at: [24, 35], does: stands, path: [], face: right, shy: 3, why: "on the ice, waiting for a turn"}
+- {who: EISCUE, at: [25, 34], does: stands, path: [], face: down, shy: 3, why: "on the ice, with its face off to cool"}
+- {who: PACHIRISU, at: [41, 43], does: walks, path: [[41, 43], [44, 43], [45, 40], [44, 38]], face: right, shy: 3, why: "has been following the boy round the tree since this morning"}
+- {who: HOOTHOOT, at: [40, 36], does: sleeps, path: [], face: right, shy: 3, why: "in the roots of the big tree"}
+- {who: HOOTHOOT, at: [41, 36], does: sleeps, path: [], face: down, shy: 3, why: "in the roots of the big tree"}
+- {who: NOCTOWL, at: [42, 36], does: sleeps, path: [], face: left, shy: 3, why: "in the roots of the big tree, with the young ones"}
+- {who: CRYOGONAL, at: [9, 17], does: flies, path: [[9, 17], [19, 17], [35, 16]], face: down, shy: 3, why: "down the cut with the cold air"}
+- {who: DEERLING_3, at: [19, 46], does: bolts, path: [], face: left, shy: 3, why: "scraping for moss in the low wood"}
+- {who: DEERLING_3, at: [21, 47], does: grazes, path: [], face: right, shy: 3, why: "scraping for moss in the low wood"}

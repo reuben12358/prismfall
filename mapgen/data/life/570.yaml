@@ -1,0 +1,21 @@
+# Who lives on map 570.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: LEAVANNY, at: [13, 10], does: stands, path: [], face: up, shy: 3, why: "the weaver's partner: cuts and sews, and has views on the weaver's edges"}
+- {who: SPINARAK, at: [19, 10], does: stands, path: [], face: left, shy: 3, why: "pays out thread"}
+- {who: SEEL, at: [32, 19], does: stands, path: [], face: up, shy: 3, why: "comes up the hole behind the fisherman to see how he is doing"}
+- {who: PIDOVE, at: [38, 12], does: grazes, path: [], face: right, shy: 3, why: "the courier's; the sleet's got into its wings"}
+- {who: PIDOVE, at: [42, 13], does: stands, path: [], face: left, shy: 3, why: "the courier's other one"}
+- {who: PIDOVE, at: [41, 10], does: flies, path: [[41, 10], [36, 9], [39, 14]], face: down, shy: 3, why: "the courier's youngest, showing off"}
+- {who: TEDDIURSA, at: [18, 27], does: stands, path: [], face: left, shy: 3, why: "at the end of the honey stall, being good"}
+- {who: CUBCHOO, at: [8, 26], does: stands, path: [], face: right, shy: 3, why: "playing Kingdoms with the two in masks; it is the whale"}
+- {who: DELIBIRD, at: [38, 23], does: stands, path: [], face: right, shy: 3, why: "waiting outside the Exchange with something for somebody"}
+- {who: PERSIAN, at: [28, 33], does: sleeps, path: [], face: right, shy: 3, why: "the old woman's, as near the brazier as fur allows"}
+- {who: SWINUB, at: [46, 40], does: grazes, path: [], face: left, shy: 3, why: "sled-Swinub, in the pen"}
+- {who: SWINUB, at: [48, 41], does: sleeps, path: [], face: right, shy: 3, why: "sled-Swinub, asleep on the other two"}
+- {who: SWINUB, at: [49, 41], does: sleeps, path: [], face: left, shy: 3, why: "sled-Swinub, asleep on the other two"}
+- {who: SWINUB, at: [47, 37], does: stands, path: [], face: right, shy: 3, why: "sled-Swinub, out through the gate, looking pleased"}
+- {who: SEALEO, at: [54, 40], does: stands, path: [], face: up, shy: 3, why: "under the racks, hoping"}
+- {who: SPHEAL, at: [33, 40], does: grazes, path: [], face: left, shy: 3, why: "rolling about at the mouth of the brook"}
+- {who: SPHEAL, at: [33, 42], does: sleeps, path: [], face: right, shy: 3, why: "has stopped rolling"}
+- {who: SPHEAL, at: [34, 42], does: sleeps, path: [], face: left, shy: 3, why: "has stopped rolling, against the other one"}
+- {who: MACHOKE, at: [39, 40], does: stands, path: [], face: left, shy: 3, why: "splitting wood for the lodge"}
+- {who: WINGULL, at: [40, 45], does: flies, path: [[40, 45], [30, 44], [18, 46], [33, 47]], face: down, shy: 3, why: "works the harbour"}

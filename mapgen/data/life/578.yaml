@@ -1,0 +1,26 @@
+# Who lives on map 578.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: BIBAREL, at: [28, 79], does: stands, path: [], face: down, shy: 3, why: "has opinions about how they fell trees here"}
+- {who: BIDOOF, at: [25, 80], does: grazes, path: [], face: right, shy: 3, why: "starting on a stump"}
+- {who: TORKOAL, at: [9, 53], does: sleeps, path: [], face: left, shy: 3, why: "against the warm side of the kiln; the burners step over it"}
+- {who: CUBCHOO, at: [32, 46], does: walks, path: [[32, 46], [14, 46]], face: left, shy: 3, why: "riding the Long Ice on its bottom, and back, and again"}
+- {who: BUNEARY, at: [21, 64], does: bolts, path: [], face: down, shy: 3, why: "near its burrow"}
+- {who: BUNEARY, at: [20, 63], does: stands, path: [], face: right, shy: 3, why: "near its burrow, on watch"}
+- {who: MORELULL, at: [48, 64], does: stands, path: [], face: left, shy: 3, why: "on the dark side of the bend"}
+- {who: MORELULL, at: [47, 63], does: stands, path: [], face: left, shy: 3, why: "on the dark side of the bend"}
+- {who: MORELULL, at: [49, 67], does: stands, path: [], face: left, shy: 3, why: "on the dark side of the bend"}
+- {who: SKWOVET, at: [53, 49], does: stands, path: [], face: left, shy: 3, why: "under the berry tree, waiting for one to drop"}
+- {who: SKWOVET, at: [53, 51], does: grazes, path: [], face: up, shy: 3, why: "under the berry tree, not waiting"}
+- {who: COMBEE, at: [59, 81], does: flies, path: [[59, 81], [57, 79], [60, 78]], face: left, shy: 3, why: "too cold to go far, and cross about it"}
+- {who: COMBEE, at: [61, 79], does: flies, path: [[61, 79], [59, 78], [61, 81]], face: down, shy: 3, why: "cannot remember which stump is hers"}
+- {who: TEDDIURSA, at: [56, 81], does: stands, path: [], face: right, shy: 3, why: "looking at the hives and thinking about it"}
+- {who: URSARING, at: [64, 79], does: sleeps, path: [], face: left, shy: 3, why: "its mother; won't be up before March"}
+- {who: GROWLITHE, at: [62, 74], does: sleeps, path: [], face: right, shy: 3, why: "the trapper's, by the fire"}
+- {who: FROSMOTH, at: [66, 33], does: flies, path: [[66, 33], [69, 32], [70, 35], [65, 36], [63, 33]], face: down, shy: 3, why: "round and round the silk"}
+- {who: SNOM, at: [64, 33], does: sleeps, path: [], face: down, shy: 3, why: "on the snow under the silk"}
+- {who: SNOM, at: [69, 34], does: grazes, path: [], face: down, shy: 3, why: "eating what falls"}
+- {who: NOCTOWL, at: [47, 19], does: stands, path: [], face: right, shy: 3, why: "watches who takes the wrong turn"}
+- {who: PHANTUMP, at: [45, 12], does: bolts, path: [], face: left, shy: 3, why: "took the wrong turn once"}
+- {who: DUNSPARCE, at: [25, 27], does: sleeps, path: [], face: left, shy: 3, why: "against the fallen birch; has been there longer than the birch"}
+- {who: STANTLER, at: [61, 5], does: sleeps, path: [], face: right, shy: 3, why: "the herd, asleep on its feet"}
+- {who: STANTLER, at: [59, 4], does: sleeps, path: [], face: left, shy: 3, why: "the herd, asleep on its feet"}
+- {who: STANTLER, at: [62, 3], does: sleeps, path: [], face: down, shy: 3, why: "the herd, asleep on its feet"}

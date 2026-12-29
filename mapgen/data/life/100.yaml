@@ -1,0 +1,25 @@
+# Who lives on map 100.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: PIDOVE, at: [30, 26], does: bolts, path: [], face: down, shy: 3, why: "four in the square, until you walk across it"}
+- {who: PIDOVE, at: [31, 27], does: bolts, path: [], face: right, shy: 3, why: "the second"}
+- {who: PIDOVE, at: [29, 28], does: bolts, path: [], face: left, shy: 3, why: "the third"}
+- {who: PIDOVE, at: [32, 26], does: bolts, path: [], face: down, shy: 3, why: "the fourth"}
+- {who: MACHOP, at: [43, 46], does: walks, path: [[48, 46]], face: right, shy: 3, why: "carries along the quay"}
+- {who: CRAMORANT, at: [46, 44], does: stands, path: [], face: right, shy: 3, why: "next to the fish barrels, very still"}
+- {who: SLOWPOKE, at: [14, 34], does: sleeps, path: [], face: down, shy: 3, why: "the inn has given up moving it"}
+- {who: WINGULL, at: [21, 50], does: stands, path: [], face: down, shy: 3, why: "on the little jetty"}
+- {who: WINGULL, at: [30, 50], does: flies, path: [[24, 55], [38, 48], [20, 49]], face: down, shy: 3, why: "round the pier"}
+- {who: PELIPPER, at: [54, 51], does: flies, path: [[44, 40], [52, 32]], face: down, shy: 3, why: "brings the Gale Post in to Orla"}
+- {who: MAGIKARP, at: [31, 57], does: swims, path: [[31, 53], [28, 57]], face: down, shy: 3, why: "the one Odo keeps throwing back"}
+- {who: BUIZEL, at: [26, 50], does: swims, path: [[26, 54], [18, 53]], face: down, shy: 3, why: "in and out of the boats"}
+- {who: KRABBY, at: [15, 49], does: walks, path: [[11, 49]], face: left, shy: 3, why: "under the nets, waiting"}
+- {who: TYROGUE, at: [63, 36], does: stands, path: [], face: right, shy: 3, why: "sparring"}
+- {who: MACHOP, at: [64, 36], does: stands, path: [], face: left, shy: 3, why: "sparring with it"}
+- {who: SMEARGLE, at: [58, 11], does: stands, path: [], face: left, shy: 3, why: "has started on the side of the station and nobody has noticed yet"}
+- {who: SKITTY, at: [46, 10], does: stands, path: [], face: up, shy: 3, why: "comes for the lute"}
+- {who: PICHU, at: [47, 9], does: stands, path: [], face: left, shy: 3, why: "so does this"}
+- {who: GOSSIFLEUR, at: [58, 13], does: stands, path: [], face: down, shy: 3, why: "in the specimen beds, asleep or a specimen"}
+- {who: CHANSEY, at: [22, 16], does: stands, path: [], face: down, shy: 3, why: "out of the Center for some air"}
+- {who: LILLIPUP, at: [42, 32], does: stands, path: [], face: left, shy: 3, why: "with the woman with the crate, hoping"}
+- {who: MARILL, at: [33, 26], does: stands, path: [], face: down, shy: 3, why: "wants a turn at the rope"}
+- {who: WINGULL, at: [3, 47], does: stands, path: [], face: right, shy: 3, why: "on the point"}
+- {who: SENTRET, at: [33, 9], does: bolts, path: [], face: down, shy: 3, why: "in the hedge by the lane (not a Skwovet: the town is looking for one)"}

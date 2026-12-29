@@ -1,0 +1,19 @@
+# Who lives on map 579.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MIGHTYENA, at: [58, 30], does: walks, path: [[58, 30], [58, 39]], face: down, shy: 3, why: "on top of the bank, keeping level with whoever is on the road"}
+- {who: MIGHTYENA, at: [58, 34], does: stands, path: [], face: left, shy: 3, why: "on top of the bank, looking down at the road"}
+- {who: MIGHTYENA, at: [58, 61], does: stands, path: [], face: down, shy: 3, why: "at the edge of the trees below the river, counting the flock"}
+- {who: DUBWOOL, at: [53, 73], does: stands, path: [], face: up, shy: 3, why: "the ram: stands in the gap where the gate was"}
+- {who: WOOLOO, at: [54, 70], does: sleeps, path: [], face: left, shy: 3, why: "the flock that never got to the Pass"}
+- {who: WOOLOO, at: [53, 71], does: sleeps, path: [], face: right, shy: 3, why: "the flock that never got to the Pass"}
+- {who: WOOLOO, at: [54, 71], does: sleeps, path: [], face: down, shy: 3, why: "the flock that never got to the Pass"}
+- {who: WOOLOO, at: [49, 70], does: grazes, path: [], face: left, shy: 3, why: "out through the broken rail, as usual"}
+- {who: TREVENANT, at: [41, 18], does: stands, path: [], face: down, shy: 3, why: "the wood taking the road back, in person"}
+- {who: MURKROW, at: [34, 55], does: stands, path: [], face: right, shy: 3, why: "on the wagon, where there was once something to eat"}
+- {who: MURKROW, at: [38, 58], does: stands, path: [], face: left, shy: 3, why: "the wagon crows"}
+- {who: MURKROW, at: [36, 53], does: flies, path: [[36, 53], [41, 51], [33, 50]], face: down, shy: 3, why: "the wagon crows"}
+- {who: SNOM, at: [21, 46], does: sleeps, path: [], face: down, shy: 3, why: "lives in the flue of the cold kiln; out for some air"}
+- {who: FROSLASS, at: [27, 22], does: stands, path: [], face: right, shy: 3, why: "in the hollow by the fleece cross. She was there before it was"}
+- {who: MORELULL, at: [66, 17], does: stands, path: [], face: left, shy: 3, why: "all that sleeps in the den now"}
+- {who: SHIINOTIC, at: [67, 16], does: stands, path: [], face: left, shy: 3, why: "all that sleeps in the den now"}
+- {who: MORELULL, at: [60, 17], does: stands, path: [], face: right, shy: 3, why: "all that sleeps in the den now"}
+- {who: STANTLER, at: [30, 51], does: bolts, path: [], face: right, shy: 3, why: "down to the ice to cross, and thinking better of it"}

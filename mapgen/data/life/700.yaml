@@ -1,0 +1,17 @@
+# Who lives on map 700.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SMEARGLE, at: [68, 12], does: walks, path: [[79, 12]], face: down, shy: 3, why: "does the hart's back every week, a tail's width at a time"}
+- {who: DEERLING, at: [49, 16], does: grazes, path: [], face: right, shy: 3, why: "keeps the grass down round the hart's face; it is why the hart has a face"}
+- {who: DEERLING, at: [48, 19], does: grazes, path: [], face: up, shy: 3, why: "with the other two"}
+- {who: DEERLING, at: [53, 23], does: sleeps, path: [], face: left, shy: 3, why: "under the hart, out of the wind"}
+- {who: STOUTLAND, at: [38, 34], does: sleeps, path: [], face: down, shy: 3, why: "too old to hunt and nobody has told it"}
+- {who: LILLIPUP, at: [40, 33], does: grazes, path: [], face: left, shy: 3, why: "not old enough to hunt; pulling the old one's ears"}
+- {who: LILLIPUP, at: [40, 35], does: grazes, path: [], face: left, shy: 3, why: "the other ear"}
+- {who: ZEBSTRIKA, at: [121, 36], does: walks, path: [[136, 36]], face: right, shy: 3, why: "up and down inside the rail until somebody comes to race it"}
+- {who: BUNEARY, at: [106, 29], does: stands, path: [], face: down, shy: 3, why: "at the rail; has picked a winner"}
+- {who: AUDINO, at: [109, 29], does: stands, path: [], face: down, shy: 3, why: "at the rail by the post, for whoever comes off"}
+- {who: COMBEE, at: [104, 18], does: flies, path: [[113, 18], [113, 22], [104, 22]], face: down, shy: 3, why: "working the pink stand by the tower"}
+- {who: COMBEE, at: [66, 64], does: flies, path: [[47, 64], [47, 68], [66, 68]], face: down, shy: 3, why: "and this one has the river meadow"}
+- {who: KRICKETUNE, at: [63, 65], does: stands, path: [], face: left, shy: 3, why: "plays in the loop of the river, because the water carries it"}
+- {who: BIBAREL, at: [35, 62], does: stands, path: [], face: right, shy: 3, why: "looking at the dam and seeing one more log it needs"}
+- {who: BIDOOF, at: [31, 61], does: walks, path: [[24, 61]], face: left, shy: 3, why: "fetching it"}
+- {who: BIDOOF, at: [41, 63], does: swims, path: [[41, 61], [43, 61]], face: down, shy: 3, why: "up to its neck, holding the end"}

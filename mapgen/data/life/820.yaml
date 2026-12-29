@@ -1,0 +1,20 @@
+# Who lives on map 820.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: PERRSERKER, at: [31, 24], does: stands, path: [], face: up, shy: 3, why: "after the washing: it likes the buttons"}
+- {who: MEOWTH_2, at: [34, 23], does: bolts, path: [], face: left, shy: 3, why: "the lookout"}
+- {who: MACHOKE, at: [24, 19], does: walks, path: [[16, 19]], face: down, shy: 3, why: "carries for the crane, over the gutter bridge and back, all day"}
+- {who: MACHOKE, at: [34, 34], does: stands, path: [], face: left, shy: 3, why: "winds the lift by hand since Zenith cut the power"}
+- {who: SKUNTANK, at: [41, 19], does: stands, path: [], face: up, shy: 3, why: "begs at the noodle cart; the owner has stopped arguing"}
+- {who: SKARMORY, at: [57, 50], does: sleeps, path: [], face: down, shy: 3, why: "nests on the shelf beside the fall where nobody can climb"}
+- {who: MURKROW, at: [50, 45], does: flies, path: [[58, 38], [47, 32], [38, 40]], face: down, shy: 3, why: "works the ledges for scraps"}
+- {who: MURKROW, at: [52, 46], does: flies, path: [[60, 39], [49, 33], [40, 41]], face: down, shy: 3, why: "works the ledges for scraps"}
+- {who: HONCHKROW, at: [58, 45], does: stands, path: [], face: left, shy: 3, why: "lets the small ones do it"}
+- {who: GRIMER, at: [50, 55], does: grazes, path: [], face: down, shy: 3, why: "lives on what the gutter brings down"}
+- {who: GRIMER, at: [58, 63], does: grazes, path: [], face: down, shy: 3, why: "lives on what the gutter brings down"}
+- {who: MUK, at: [60, 63], does: sleeps, path: [], face: down, shy: 3, why: "has eaten"}
+- {who: TRUBBISH, at: [46, 61], does: stands, path: [], face: up, shy: 3, why: "going through the crates with its brother"}
+- {who: TRUBBISH, at: [48, 61], does: stands, path: [], face: left, shy: 3, why: "going through the crates with its brother"}
+- {who: GARBODOR, at: [47, 64], does: stands, path: [], face: up, shy: 3, why: "their mother, waiting"}
+- {who: GROWLITHE, at: [27, 62], does: sleeps, path: [], face: down, shy: 3, why: "the refugees brought it down with them; it has the best place by the fire"}
+- {who: SNEASEL, at: [23, 64], does: bolts, path: [], face: down, shy: 3, why: "was creeping up on somebody's supper"}
+- {who: MAGNEMITE, at: [33, 48], does: flies, path: [[39, 48], [39, 53], [33, 53]], face: down, shy: 3, why: "round and round the lamps by the lower stair"}
+- {who: SCRAFTY, at: [62, 22], does: stands, path: [], face: down, shy: 3, why: "leans by the shed, watching who comes down"}

@@ -1,0 +1,20 @@
+# Who lives on map 652.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CHARCADET, at: [14, 10], does: stands, path: [], face: up, shy: 3, why: "this one was lit for somebody it knew; it is waiting for them to come back and see to it"}
+- {who: BISHARP, at: [25, 26], does: stands, path: [], face: down, shy: 3, why: "taking the drill"}
+- {who: PAWNIARD, at: [22, 28], does: stands, path: [], face: up, shy: 3, why: "in the rank"}
+- {who: PAWNIARD, at: [24, 28], does: stands, path: [], face: up, shy: 3, why: "in the rank"}
+- {who: PAWNIARD, at: [26, 28], does: stands, path: [], face: up, shy: 3, why: "in the rank"}
+- {who: PAWNIARD, at: [28, 27], does: stands, path: [], face: left, shy: 3, why: "late, and hoping nobody saw"}
+- {who: MAGMAR, at: [10, 40], does: stands, path: [], face: left, shy: 3, why: "feeds the border pyre; has the look of somebody who has not slept"}
+- {who: MAGMAR, at: [60, 44], does: walks, path: [[60, 41], [60, 47]], face: down, shy: 3, why: "carts charcoal from the wagon to the pyre, a lump in each hand"}
+- {who: MAGMAR, at: [60, 22], does: stands, path: [], face: left, shy: 3, why: "the smith's bellows"}
+- {who: MUDSDALE, at: [57, 44], does: stands, path: [], face: right, shy: 3, why: "brings the charcoal; is not afraid of any of it"}
+- {who: NUMEL, at: [8, 54], does: sleeps, path: [], face: down, shy: 3, why: "lying on the traveller's bedroll, because it is the coolest place it has ever been"}
+- {who: SLUGMA, at: [12, 41], does: walks, path: [[12, 43], [6, 44]], face: down, shy: 3, why: "up out of the lake to cool off"}
+- {who: SLUGMA, at: [36, 49], does: grazes, path: [], face: down, shy: 3, why: "has gone a bit stiff and will need to go back"}
+- {who: TALONFLAME, at: [34, 4], does: flies, path: [[46, 9], [54, 3], [42, 1]], face: down, shy: 3, why: "goes round on the warm air over the lake"}
+- {who: RUFFLET, at: [42, 6], does: stands, path: [], face: left, shy: 3, why: "waiting to be fed"}
+- {who: BRAVIARY, at: [40, 5], does: stands, path: [], face: down, shy: 3, why: "nests on what is left of the first gate, where nothing with legs will come"}
+- {who: SALANDIT, at: [28, 31], does: bolts, path: [], face: down, shy: 3, why: "after the medic for a biscuit"}
+- {who: HOUNDOUR, at: [58, 30], does: walks, path: [[65, 28], [65, 20]], face: down, shy: 3, why: "the watch, on its round"}
+- {who: HEATMOR, at: [22, 6], does: stands, path: [], face: left, shy: 3, why: "follows the ants under the burnt wood"}

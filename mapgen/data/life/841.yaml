@@ -1,0 +1,21 @@
+# Who lives on map 841.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: AMPHAROS, at: [7, 28], does: stands, path: [], face: right, shy: 3, why: "the lantern-keeper's: its tail is what the lamps are lit from, and it's waiting for evening"}
+- {who: DEDENNE, at: [20, 10], does: stands, path: [], face: left, shy: 3, why: "on watch by the fallen log, where the two of them keep what they take"}
+- {who: DEDENNE, at: [23, 10], does: bolts, path: [], face: left, shy: 3, why: "and this one has just brought something"}
+- {who: AZUMARILL, at: [16, 33], does: stands, path: [], face: down, shy: 3, why: "on the spit, watching her two in the slow water above the fall"}
+- {who: AZURILL, at: [15, 37], does: swims, path: [[19, 37], [19, 39]], face: down, shy: 3, why: "learning to swim, where the river is slowest"}
+- {who: AZURILL, at: [17, 38], does: swims, path: [[21, 38]], face: down, shy: 3, why: "and the other one, going the wrong way"}
+- {who: MUDSDALE, at: [31, 32], does: grazes, path: [], face: left, shy: 3, why: "out of the shafts; the wagon goes no further than this"}
+- {who: SLURPUFF, at: [27, 35], does: stands, path: [], face: right, shy: 3, why: "there's sugar in the wagon and it can smell it"}
+- {who: HATTERENE, at: [48, 31], does: stands, path: [], face: down, shy: 3, why: "it likes the sunken shrine because nobody talks there"}
+- {who: COMFEY, at: [56, 7], does: walks, path: [[50, 7], [50, 11]], face: down, shy: 3, why: "carries flowers from the wood to the beds by the shrine and back for more"}
+- {who: LEAVANNY, at: [48, 50], does: stands, path: [], face: left, shy: 3, why: "sews what the weaver weaves, and tells her when it is crooked"}
+- {who: TIMBURR, at: [54, 48], does: walks, path: [[53, 48], [53, 47]], face: down, shy: 3, why: "carries the woodcutter's logs from one pile to the other"}
+- {who: TREVENANT, at: [62, 50], does: stands, path: [], face: left, shy: 3, why: "counts the stumps"}
+- {who: SWANNA, at: [52, 56], does: swims, path: [[58, 56], [58, 54]], face: down, shy: 3, why: "has the still pond to itself and means to keep it"}
+- {who: XATU, at: [18, 68], does: stands, path: [], face: left, shy: 3, why: "has been looking at the dial since before the stones were put up"}
+- {who: NATU, at: [18, 70], does: stands, path: [], face: left, shy: 3, why: "trying to see what the old one sees"}
+- {who: HOUNDSTONE, at: [67, 72], does: sleeps, path: [], face: right, shy: 3, why: "lies by the grave the mourner visits, and was there before her"}
+- {who: SHIINOTIC, at: [64, 75], does: stands, path: [], face: up, shy: 3, why: "lights up when the last of the day goes, which here is always"}
+- {who: MORELULL, at: [62, 74], does: grazes, path: [], face: down, shy: 3, why: "one of its two"}
+- {who: MORELULL, at: [65, 74], does: grazes, path: [], face: down, shy: 3, why: "and the other, nearer the path than it should be"}

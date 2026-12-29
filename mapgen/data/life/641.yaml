@@ -1,0 +1,23 @@
+# Who lives on map 641.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SLOWPOKE, at: [13, 27], does: sleeps, path: [], face: right, shy: 3, why: "has been in the ferry queue longest; it was awake when it joined"}
+- {who: PSYDUCK, at: [14, 22], does: stands, path: [], face: left, shy: 3, why: "the smell gives it a headache, and so does everything"}
+- {who: PANSEAR, at: [61, 23], does: swims, path: [[62, 23]], face: down, shy: 3, why: "up to its neck in the one pool that is bearable"}
+- {who: PANSEAR, at: [63, 25], does: swims, path: [[62, 25]], face: up, shy: 3, why: "the same, with its eyes shut"}
+- {who: PANSEAR, at: [62, 21], does: swims, path: [[62, 22]], face: down, shy: 3, why: "the youngest, being told not to splash"}
+- {who: PANPOUR, at: [65, 24], does: stands, path: [], face: left, shy: 3, why: "was told to wait its turn"}
+- {who: NUMEL, at: [33, 34], does: swims, path: [[34, 35], [35, 37], [33, 36]], face: down, shy: 3, why: "thinks this one is just right"}
+- {who: NUMEL, at: [37, 40], does: swims, path: [[36, 38], [36, 41]], face: down, shy: 3, why: "so does its mate"}
+- {who: MANDIBUZZ, at: [38, 17], does: stands, path: [], face: left, shy: 3, why: "sits where people run out of crust"}
+- {who: VULLABY, at: [36, 17], does: grazes, path: [], face: down, shy: 3, why: "hers; wants that skull"}
+- {who: SALANDIT, at: [68, 26], does: walks, path: [[68, 30], [67, 33]], face: down, shy: 3, why: "trotting after the big one"}
+- {who: SALANDIT, at: [65, 31], does: stands, path: [], face: up, shy: 3, why: "licking the crust"}
+- {who: MASQUERAIN, at: [44, 13], does: flies, path: [[50, 15], [55, 18], [49, 20], [42, 14]], face: down, shy: 3, why: "low over the yellow, after Surskit"}
+- {who: SURSKIT, at: [47, 17], does: swims, path: [[51, 17], [51, 21], [47, 19]], face: down, shy: 3, why: "skating, and being followed"}
+- {who: DUCKLETT, at: [58, 52], does: swims, path: [[59, 53], [61, 53], [61, 51]], face: down, shy: 3, why: "three in a line where the water has cooled: first"}
+- {who: DUCKLETT, at: [59, 51], does: swims, path: [[58, 52], [60, 53], [61, 52]], face: down, shy: 3, why: "second"}
+- {who: DUCKLETT, at: [60, 50], does: swims, path: [[58, 52], [59, 54], [61, 53]], face: down, shy: 3, why: "third, and always will be"}
+- {who: DRIFLOON, at: [13, 6], does: flies, path: [[15, 3], [18, 5], [15, 7]], face: down, shy: 3, why: "rides up on the steam and comes down again"}
+- {who: CAPSAKID, at: [68, 7], does: stands, path: [], face: left, shy: 3, why: "the herbalist grows it, or it lets her think so"}
+- {who: CAPSAKID, at: [65, 9], does: stands, path: [], face: down, shy: 3, why: "the other one"}
+- {who: BUNEARY, at: [7, 23], does: bolts, path: [], face: down, shy: 3, why: "as far in as a green thing will come"}
+- {who: SANDSHREW, at: [71, 38], does: grazes, path: [], face: down, shy: 3, why: "digs for the diggers' sandwiches"}

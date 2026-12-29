@@ -1,93 +1,81 @@
-"""The Blindwater (840).  The idea: it's one black lake under a ceiling of roots, and nobody's ever seen the far side from the near one.  You go round it by the lamps.  The roots come down
-the north wall and stand in the water like the legs of something, and the only dry ground out in the middle is where one of them broke.  0 the shore, 3 the dark."""
+"""The Blindwater (840).
+1. What it is: one black lake with the wood on the other side of its ceiling.  You go round the edge of it by lamplight and nobody has ever seen the far side from the near one.
+2. The one big thing: the lake, and the roots in it, thick as houses.  One comes out of the west wall and goes right across to the dark in the east; the island in the middle is only where it touches bottom.
+   It dives under every path and comes up again the other side, and the boats go through the gaps.  In the south-east the lake runs in among the piers Lumen stands on: square, white, in rows, not from here.
+3. Who lives here: things that don't need eyes.  Deino who find the wall by walking into it, a choir of Poliwag, lights that swim.  And the boat people: a net-mender, a boatwright, a woman who sings to the walls.
+4. Small places: the Politoed's rock and the choir in the water under it; the boatwright's yard, with one hauled out; the mushroom garden on Mothwell dock; the lantern on the dry island; Piling IV.
+Heights: 0 the floor, three lines of slate up to the dark, two more where a root lies on it."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
-COVER = '''
-0-63| 0 #*72
-// ----- under the roots, and the way down to the Deep
-10-18| 5 .*61
-5-9| 31 .*12
-// ----- the Throat's landing
-18-31| 0 .*20
-// ----- the west shore
-32-47| 5 .*13
-46-59| 6 .*20
-// ----- Mothwell's dock
-17-32| 52 .*20
-// ----- under Lumen
-46-56| 53 .*14
-// ----- the lake
-16-17| 24 ~*25
-18-19| 17 ~*37
-20-26| 15 ~*41
-27-30| 16 ~*40
-31-33| 16 ~*44
-34-38| 15 ~*52
-39-44| 15 ~*52
-45-46| 17 ~*48
-47-49| 24 ~*29
-50-56| 25 ~*28
-57-58| 28 ~*22
-// ----- the broken root's island
-26| 34 ....
-27-28| 33 .*6
-29-34| 32 .*8
-35| 34 ....
-// ----- two pools the lake forgot
-12-16| 5 ~~~~
-12-15| 62 ~~~~
-52-55| 62 ~~~~
-// ----- the way round
-22-26| 0 _*13
-14-26| 11 ____
-13-15| 11 _*50
-15-24| 58 ___
-22-31| 62 _*10
-6-14| 34 ____
-26-47| 9 ____
-51-53| 9 _*14
-53-56| 15 _____
-// ----- lamp-moss
-11-12| 40 l*6
-28-30| 1 l*6
-19-20| 6 l*5
-18-20| 63 l*5
-36-38| 13 .
-33-35| 6 l*3
-57-58| 8 l*7
-51-53| 56 l*4
-30-32| 34 l*4
-// ----- fungus at the edge
-17| 19 g
-21| 14 b
-27| 13 g
-38| 14 b
-45| 15 g
-50| 22 b
-58| 24 g
-17| 52 b
-25| 57 g
-48| 54 b
-11| 24 g
-11| 55 b
-'''
-KEY = dict(l='tg_lime', g='cv_fung0', b='cv_fung1')
+W, H = 72, 64
+class Rooted(Sketch):
+    """the same rock brush, but wherever the drawing says r the rock comes out as root: brown, in the same pieces"""
+    def rock(self, L, wet):
+        R, fl = super().rock(L, wet); a, b = self.F['rock']['nw'], rock('brown')['rock']['nw']
+        for y, x in np.argwhere(self.root):
+            for z in (0, 1):
+                if a <= L[z, y, x] < a + 48: L[z, y, x] += b - a
+        keep = self.ht, self.bad; self.ht = self.flat                                                    # where one hangs down over the wall it's drawn as one long thing, not cut up by the wall's own lines
+        for (x, y), k in self.roles().items():
+            if self.over[y, x]: L[1, y, x] = rock('brown')['rock'][k]
+        self.ht, self.bad = keep
+        for y, x in np.argwhere(self.over & (self.flat > 1)): L[0, y, x] = rock('brown')['rock']['c']
+        return R, fl
+d = Canvas(W, H, '#'); R = lambda *p: d.area('.', *p)
+# ---- the shore: in at the west with the river, along the north, round to the dock; and down the west side to the arch
+R((-1, 15), (5, 15), (8, 10), (12, 8), (18, 10), (23, 9), (26, 7), (31, 6), (42, 6), (43, 10), (48, 12), (56, 10), (60, 11), (63, 16), (67, 18), (72, 18), (72, 33), (65, 34), (57, 34), (50, 27), (22, 24), (24, 60), (11, 60), (7, 57), (5, 51), (7, 45), (5, 38), (8, 34), (4, 32), (-1, 32))
+R((34, 2), (38, 2), (38, 8), (34, 8))
+# ---- the lake, and the river that came through the Throat with you
+d.area('~', (16, 21), (21, 19), (24, 17), (29, 17), (32, 19), (38, 17), (46, 18), (50, 20), (52, 20), (54, 17), (59, 18), (61, 21), (58, 25), (59, 31), (63, 35), (73, 36), (73, 65), (21, 65), (23, 60), (24, 56), (22, 52), (18, 50), (17, 44), (20, 39), (18, 33), (17, 27))
+d.run('~', 4, (-3, 18), (6, 18), (12, 20), (20, 23))
+R((31, 30), (34, 28), (40, 28), (43, 31), (42, 34), (38, 37), (34, 37), (31, 34)); R((55, 49), (64, 49), (65, 53), (62, 56), (56, 56), (54, 53)); R((53, 15), (58, 15), (58, 18), (56, 20), (53, 19))
+# ---- the roots.  R where it's still up on the rock
+r = lambda w, *p: d.run('r', w, *p)
+r(5, (-3, 40), (2, 41), (7, 43)); r(4, (15, 45), (19, 43), (24, 42)); r(4, (28, 42), (32, 39)); r(4, (43, 34), (49, 35), (55, 38)); r(5, (61, 40), (67, 41), (75, 39))
+r(4, (51, 21), (50, 25), (45, 27), (41, 28)); r(4, (37, 66), (38, 60), (36, 54), (37, 49)); r(4, (27, 66), (28, 62), (30, 57)); d.run('R', 4, (50, -3), (50, 3), (52, 6), (52, 11)); d.run('R', 4, (22, -3), (21, 4), (19, 7), (19, 11)); d.run('R', 5, (68, -3), (66, 5), (70, 12), (76, 14))
+# ---- the way round
+w = lambda n, *p: d.run('_', n, *p, on='.~' if n == 4 else '.')
+w(4, (-3, 24), (6, 24), (10, 24)); w(3, (11, 24), (11, 17), (14, 15), (24, 15), (36, 15), (50, 15), (57, 13), (60, 16), (63, 21), (65, 26)); w(4, (64, 26), (74, 27)); w(4, (36, 14), (36, 4)); w(3, (11, 24), (13, 31), (12, 39), (12, 47), (15, 52)); w(3, (15, 51), (15, 57))
+G = lambda k, *p: d.area(k, *p, on='.')
+G('l', (6, 13), (8, 9), (13, 8), (16, 10), (12, 13), (9, 15)); G('l', (21, 8), (26, 7), (26, 9), (24, 11), (24, 13), (21, 13)); G('l', (43, 10), (49, 12), (48, 13), (43, 13)); G('l', (58, 11), (62, 12), (64, 17), (68, 18), (72, 18), (72, 22), (66, 22), (62, 17)); G('l', (14, 25), (17, 25), (18, 33), (15, 32))
+G('l', (5, 30), (9, 29), (9, 38), (5, 40)); G('l', (5, 49), (8, 49), (8, 53), (12, 57), (11, 60), (7, 58)); G('l', (18, 50), (23, 53), (24, 61), (18, 61), (20, 56)); G('l', (31, 33), (35, 34), (35, 38), (31, 38)); G('l', (54, 52), (57, 52), (58, 57), (54, 57))
+G('p', (30, 8), (34, 7), (34, 12), (32, 12)); G('p', (38, 7), (42, 7), (44, 11), (40, 12), (38, 10))
+w0 = d.g == '~'; d.g[w0 & ~ND.binary_opening(np.pad(w0, 2, mode='edge'), np.ones((2, 2)))[2:-2, 2:-2] & (ND.convolve((d.g == 'r').astype(int), [[0, 1, 0], [1, 0, 1], [0, 1, 0]]) > 1)] = 'r'                                                     # no slots of water one tile wide between a root and itself
+COVER = d.text().replace('r*', '#*').replace('R*', '#*')
+KEY = dict(l='tg_lime', p='tg_pink')
 G4 = [[K.P1('L_f1'), K.P1('L_f3')], [K.P1('L_f0'), K.P1('L_f2')]]
-h = Sketch(72, 64, 57, rock('slate'), "0-63| 0", COVER, KEY, water=('auto', 'Cave Pool', 'pf'), roads=[('street', 'dusk')], steps='slate', shade='n', ground=G4)
-g = h.c != '#'; valley(h, 3, g); h.ridges = True; h.settle(); h.wet &= h.ht == 0; h.wild[:] = False
-h.raws += [(1, 59, 49, 22778), (2, 59, 49, 0)]
-h.raws += [(0, int(x), int(y), K.P1('L_m3a' if (x + y) % 2 else 'L_m3b')) for y, x in np.argwhere(h.ht >= 3)]
-def root(name, x, y, rows, cols=None):
-    S = K.STAMPS[name]; cols = cols or (0, S['w'] - 1)
-    for j in range(S['h'] - rows, S['h']):
-        for i in range(cols[0], cols[1] + 1):
-            t = [int(S['layers'][z][j][i]) for z in range(3)]; t = [v for v in t if v]; X, Y = x + i - cols[0], y + j - (S['h'] - rows)
-            if t and 0 <= X < 72 and 0 <= Y < 64: h.raws.append((2, X, Y, t[-1]))
-root('pf_g_elder', 45, 8, 4, (2, 9)); root('pf_g_elder', 16, 8, 4, (2, 9)); root('pf_g_tree4p', 6, 8, 3); root('pf_g_tree2', 56, 8, 3)                               # the wall's
-root('pf_g_elder', 23, 18, 4, (2, 9)); root('pf_g_tree6', 43, 19, 3, (1, 6)); root('pf_g_tree4p', 21, 31, 3); root('pf_g_tree4p', 48, 34, 3); root('pf_g_tree2', 27, 42, 3); root('pf_g_tree6', 38, 43, 3, (1, 6)); root('pf_g_tree2', 30, 53, 3); root('pf_g_tree2', 57, 36, 3)       # and the ones that stand in it
-root('pf_g_tree2', 33, 24, 3)
-for n, x, y in (('pf_signpost', 8, 22), ('pf_signpost', 65, 22), ('pf_signpost', 31, 13), ('pf_signpost', 19, 53), ('hb_boat1', 15, 28), ('hb_boat2', 56, 27), ('hb_boat3', 36, 39), ('hb_boat1', 24, 49), ('hb_boat4', 50, 25), ('hb_washline', 25, 11), ('hb_crates4', 66, 20), ('hb_barrel2', 63, 25), ('fw_brazier', 60, 25), ('hb_boxes', 2, 20), ('hb_crane', 14, 32) if 0 else ('hb_boxes', 8, 37), ('mn_mirror', 20, 56) if 0 else ('mn_mirror', 20, 57), ('gt_tower', 53, 44) if 0 else ('pf_minemouth', 58, 47), ('nr_col', 56, 48), ('nr_col', 62, 48), ('nr_col', 56, 54), ('nr_colfall', 60, 55), ('hb_wheelhouse', 67, 26),
-                ('cv_lamp_on', 9, 12), ('cv_lamp_on', 20, 12), ('cv_lamp_on', 32, 12), ('cv_lamp_on', 39, 12), ('cv_lamp_on', 51, 12), ('cv_lamp_on', 57, 15) if 0 else ('cv_lamp_on', 61, 17), ('cv_lamp_on', 15, 20) if 0 else ('cv_lamp_on', 10, 19), ('cv_lamp_on', 13, 31), ('cv_lamp_on', 8, 42), ('cv_lamp_on', 14, 47) if 0 else ('cv_lamp_on', 13, 45), ('cv_lamp_on', 14, 50), ('cv_lamp_on', 23, 53), ('cv_lamp_on', 33, 7), ('cv_lamp_on', 38, 7), ('cv_lamp_on', 57, 22), ('cv_lamp_on', 64, 31),
-                ('L_stal', 16, 11), ('L_stal', 47, 12) if 0 else ('L_stal', 44, 11), ('L_stal', 63, 10) if 0 else ('L_stal', 7, 44), ('L_stal', 24, 56), ('L_stal', 11, 57), ('L_stal', 53, 50), ('L_stal', 54, 30), ('x_boulder_slate', 16, 17), ('x_boulder_slate', 6, 40), ('x_boulder_slate', 21, 55) if 0 else ('x_boulder_slate', 6, 55), ('x_boulder_slate', 60, 46), ('x_boulder_slate', 37, 30), ('cv_xsea2', 33, 31), ('cv_xsea2', 65, 52) if 0 else ('cv_xsea2', 60, 53), ('cv_xsea2', 57, 11), ('cv_xsea2', 9, 56)): h.put(n, x, y)
+h = Rooted(W, H, 57, rock('slate'), "0-63| 0", COVER, KEY, water=('auto', 'Cave Pool', 'pf'), roads=[('patch', 'L_floorpatch_')], steps='slate', shade='n', ground=G4)
+far = lambda m: ND.distance_transform_cdt(np.pad(m, 1, mode='edge'), 'chessboard')[1:-1, 1:-1]
+lies, hangs = d.g == 'r', d.g == 'R'; stone = far((d.g == '#') | hangs)
+h.root = lies | hangs; h.over = hangs; h.flat = np.minimum(far(hangs), 2); h.ht += np.minimum(stone, 3) + np.minimum(far(lies | hangs), 2); h.rocky |= h.root; h.settle(); h.ridges = True; h.wild[:] = False
+h.raws += [(0, int(x), int(y), K.P1('L_m%d%s' % (min(3, max(0, (stone[y, x] - 2) // 2)), 'ab'[int((x * 3 + y * 5) % 7 < 3)]))) for y, x in np.argwhere((stone > 0) & ~(h.flat > 1))]      # the rock goes off into the dark
+h.raws += [(0, x, y, K.P1('L_m3a')) for x in range(34, 38) for y in range(2, 5)]
+h.planks(9, 17, 12, 22, 'pier'); h.planks(15, 47, 24, 49, 'pier'); h.planks(15, 27, 20, 28, 'pier'); h.planks(58, 23, 61, 31, 'pier'); h.planks(53, 29, 57, 30, 'pier')
+def piling(x, y, rows):
+    """one of the piers Lumen stands on: a white cap, a band of brass with Zenith's sun on it, and black wet stone from there down"""
+    for j, n in enumerate(['lmw_N?', 'lmw_N?', 'lmw_face?'] + ['cw_face'] * (rows - 4) + ['cw_base']):
+        for i in range(5): h.put('lmw_facem1' if j == 2 and i == 2 else n.replace('?', 'w' if i == 0 else 'e' if i == 4 else 'm'), x + i, y + j)
+piling(57, 44, 7); piling(67, 45, 7); piling(47, 45, 7); piling(47, 57, 7); piling(57, 58, 7); piling(67, 57, 7)
+for n, x, y in (('pf_signpost', 8, 22), ('pf_signpost', 31, 13), ('pf_signpost', 65, 22), ('pf_signpost', 19, 53), ('lm_junction', 59, 50), ('fw_brazier', 36, 31),
+                ('hb_boat2', 18, 25), ('hb_bollard1', 15, 27), ('cv_lamp_on', 14, 25), ('cv_lamp_on', 8, 16), ('cv_lamp_on', 13, 22), ('hb_keg', 4, 29), ('hb_rope', 5, 30), ('hb_barrel2', 2, 28), ('hb_crates4', 4, 27), ('hb_boxes', 7, 28), ('wr_sacks', 8, 27),             # the west landing
+                ('pf_p_net', 28, 8), ('pf_p_net', 25, 10), ('hb_barrel2', 29, 11), ('hb_fish', 20, 16),                                                                                              # nets drying, and what they caught
+                ('hb_boat3', 15, 37), ('hb_plank', 14, 33), ('cv_tools', 18, 36), ('hb_crates4', 14, 31),                                                                                          # the boatwright's yard
+                ('pf_lantern', 62, 23), ('pf_wlamp', 58, 21), ('pf_wlamp', 58, 26), ('pf_wlamp', 62, 29), ('hb_boat1', 54, 31), ('hb_boat4', 55, 23), ('hb_shed', 67, 21), ('hb_barrel2', 66, 22),      # Mothwell dock
+                ('cv_fung0', 64, 31), ('cv_fung1', 65, 31), ('cv_fung0', 66, 31), ('cv_fung1', 67, 31), ('cv_fung0', 68, 31), ('cv_fung1', 64, 32), ('cv_fung0', 65, 32), ('cv_fung1', 66, 32), ('cv_fung0', 67, 32), ('cv_fung1', 68, 32),
+                ('x_boulder_moss', 57, 14), ('x_boulder_moss', 54, 17), ('x_boulder_slate', 47, 16), ('x_boulder_slate', 24, 30), ('x_boulder_slate', 33, 44), ('x_boulder_slate', 62, 55),
+                ('cv_lamp_on', 39, 12), ('hb_boat4', 26, 27), ('nr_col', 12, 54), ('nr_col', 18, 55), ('gd_shard0', 11, 56), ('gd_shard2', 17, 58), ('gd_shard1', 20, 58), ('lm_bleed0', 14, 58), ('lm_bleed2', 16, 58), ('lm_bleed1', 13, 57),
+                ('L_stal', 9, 10), ('L_stal', 10, 9), ('L_stal', 28, 43), ('L_stal', 6, 47), ('L_stal', 6, 50), ('L_stal', 45, 11), ('L_stal', 47, 12), ('L_stal', 60, 12),
+                ('cv_shelf', 19, 12), ('cv_fung0', 38, 30), ('cv_fung0', 39, 31), ('cv_fung1', 40, 31), ('cv_fung0', 40, 33), ('L_stal', 33, 29), ('cv_shelf', 23, 43), ('cv_shelf', 24, 42), ('cv_shelf', 26, 43), ('cv_shelf', 45, 28), ('cv_shelf', 48, 27), ('cv_shelf', 46, 36), ('cv_shelf', 47, 35), ('cv_shelf', 53, 39), ('cv_shelf', 64, 42), ('cv_shelf', 66, 43)): h.put(n, x, y)
+L = h.life
+L('POLIWAG', 54, 21, 'swims', [(55, 21), (55, 22), (54, 22)], why='second row of the choir: it can only do the one note'); L('POLIWAG', 57, 22, 'swims', [(58, 22), (58, 21), (57, 21)], why='the choir, coming in late'); L('POLIWHIRL', 57, 17, face='up', why='learning the part from the Politoed')
+L('DEINO', 29, 8 + 2, face='up', why='has just walked into the wall and is thinking about it') if 0 else L('DEINO', 33, 13, face='up', why="smells something sweet up the tunnel and can't find the way in")
+L('DEINO', 41, 12, 'walks', [(42, 12), (43, 12), (44, 13), (45, 13), (44, 13), (43, 12)], why='feeling its way along the foot of the wall with its teeth')
+L('TOEDSCOOL', 12, 12, 'bolts', why='it was only moss until you came close')
+L('MORELULL', 66, 20, 'grazes', why='one of the lights on the bank above the dock'); L('MORELULL', 69, 21, 'grazes', why='another one'); L('SHIINOTIC', 68, 19, face='down', why='the big light they stay near')
+L('CHINCHOU', 25, 21, 'swims', [(28, 23), (32, 23), (35, 21), (32, 20), (28, 20)], why='a light that goes round the north end of the lake'); L('CHINCHOU', 23, 22, 'swims', [(25, 24), (29, 25), (33, 23), (30, 20), (25, 20)], why='the light behind it')
+L('LANTURN', 43, 53, 'swims', [(41, 50), (43, 46), (45, 43), (43, 49)], why="everyone who sees it takes it for a lamp on the far side")
+L('LAPRAS', 55, 26, 'swims', [(54, 26), (54, 25), (55, 25)], why='pulls the Mothwell boat, and hums along with the woman who sings')
+L('PARAS', 67, 33, 'grazes', why="eats the gardener's mushrooms while growing two of its own"); L('TIMBURR', 16, 35, face='left', why='holds the plank while the boatwright measures it')
+L('MEDITITE', 9, 38, face='right', why='sits with the master with its eyes shut, and is better at it'); L('ZUBAT', 22, 30, 'flies', [(28, 34), (24, 40), (14, 37), (12, 28), (19, 24)], why='knows where every root is and has never seen one')
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

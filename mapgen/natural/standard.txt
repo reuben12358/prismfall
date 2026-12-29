@@ -2,14 +2,14 @@
 756 Kingsmead
 761 Spinefall Gorge
 773 The Vertebrae
-700 The Hart's Run  open=40 the hill the hart's cut in is weeded, and the horses need the run
+700 The Hart's Run
 681 Prism Falls
-720 The Thane's Sled-Road  open=15 the ridge where the ice breaks is bare
+720 The Thane's Sled-Road
 780 The Jawbone Ridge
-701 The Hoarwood  open=19 the glade under the great tree, and the round clearing the rides were cut to
+701 The Hoarwood
 712 The Whalebone Road
-721 The Mast Glacier  open=15 it's a harbour: the ships need the room
-693 The Briarway  open=15 the drive's four wide, because it's royal
+721 The Mast Glacier
+693 The Briarway
 861 The Thornwar Marches
 860 The Gloamwood
 872 The Wyrmspine
@@ -23,3 +23,23 @@
 811 The Smokestack Parade
 832 The Brink open=22 the promenade's as wide as a square, and it's all paving
 820 The Hanging Stair
+100 Ferrow's Landing
+520 The Ferrymen's Mile
+521 Windfall Row
+522 The Glassed Orchard
+562 The Rimewood
+570 Frostwick
+577 Frostwick Pass
+578 Rimewood Path
+579 The Wolfsrime
+640 Leechman's Walk
+641 Lake Sallow
+652 The Pyre Road
+660 The Ashmarch
+661 The Ironway
+740 Conductors' Causeway
+755 Widdershins Walk
+772 Yesterday's Road
+821 The Drownings
+840 The Blindwater
+852 The Throat

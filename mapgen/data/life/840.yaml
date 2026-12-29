@@ -1,0 +1,18 @@
+# Who lives on map 840.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: POLIWAG, at: [54, 21], does: swims, path: [[55, 21], [55, 22], [54, 22]], face: down, shy: 3, why: "second row of the choir: it can only do the one note"}
+- {who: POLIWAG, at: [57, 22], does: swims, path: [[58, 22], [58, 21], [57, 21]], face: down, shy: 3, why: "the choir, coming in late"}
+- {who: POLIWHIRL, at: [57, 17], does: stands, path: [], face: up, shy: 3, why: "learning the part from the Politoed"}
+- {who: DEINO, at: [33, 13], does: stands, path: [], face: up, shy: 3, why: "smells something sweet up the tunnel and can't find the way in"}
+- {who: DEINO, at: [41, 12], does: walks, path: [[42, 12], [43, 12], [44, 13], [45, 13], [44, 13], [43, 12]], face: down, shy: 3, why: "feeling its way along the foot of the wall with its teeth"}
+- {who: TOEDSCOOL, at: [12, 12], does: bolts, path: [], face: down, shy: 3, why: "it was only moss until you came close"}
+- {who: MORELULL, at: [66, 20], does: grazes, path: [], face: down, shy: 3, why: "one of the lights on the bank above the dock"}
+- {who: MORELULL, at: [69, 21], does: grazes, path: [], face: down, shy: 3, why: "another one"}
+- {who: SHIINOTIC, at: [68, 19], does: stands, path: [], face: down, shy: 3, why: "the big light they stay near"}
+- {who: CHINCHOU, at: [25, 21], does: swims, path: [[28, 23], [32, 23], [35, 21], [32, 20], [28, 20]], face: down, shy: 3, why: "a light that goes round the north end of the lake"}
+- {who: CHINCHOU, at: [23, 22], does: swims, path: [[25, 24], [29, 25], [33, 23], [30, 20], [25, 20]], face: down, shy: 3, why: "the light behind it"}
+- {who: LANTURN, at: [43, 53], does: swims, path: [[41, 50], [43, 46], [45, 43], [43, 49]], face: down, shy: 3, why: "everyone who sees it takes it for a lamp on the far side"}
+- {who: LAPRAS, at: [55, 26], does: swims, path: [[54, 26], [54, 25], [55, 25]], face: down, shy: 3, why: "pulls the Mothwell boat, and hums along with the woman who sings"}
+- {who: PARAS, at: [67, 33], does: grazes, path: [], face: down, shy: 3, why: "eats the gardener's mushrooms while growing two of its own"}
+- {who: TIMBURR, at: [16, 35], does: stands, path: [], face: left, shy: 3, why: "holds the plank while the boatwright measures it"}
+- {who: MEDITITE, at: [9, 38], does: stands, path: [], face: right, shy: 3, why: "sits with the master with its eyes shut, and is better at it"}
+- {who: ZUBAT, at: [22, 30], does: flies, path: [[28, 34], [24, 40], [14, 37], [12, 28], [19, 24]], face: down, shy: 3, why: "knows where every root is and has never seen one"}

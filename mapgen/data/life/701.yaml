@@ -1,0 +1,13 @@
+# Who lives on map 701.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: GREEDENT, at: [51, 20], does: stands, path: [], face: down, shy: 3, why: "at the door of the great tree, counting; it's all its own work and it can't stop"}
+- {who: SKWOVET, at: [47, 23], does: walks, path: [[47, 18], [49, 18]], face: up, shy: 3, why: "bringing it in"}
+- {who: SKWOVET, at: [57, 20], does: bolts, path: [], face: left, shy: 3, why: "taking it out again"}
+- {who: NOCTOWL, at: [60, 20], does: sleeps, path: [], face: left, shy: 3, why: "sleeps by the great tree because the crown is full of nuts"}
+- {who: CUBCHOO, at: [25, 54], does: stands, path: [], face: right, shy: 3, why: "has put its nose in the fishing hole and is waiting for a bite"}
+- {who: CUBCHOO, at: [31, 51], does: walks, path: [[21, 51]], face: left, shy: 3, why: "the other one, sliding up and down the brook"}
+- {who: STANTLER, at: [45, 107], does: stands, path: [], face: right, shy: 3, why: "in front of the ice-cutters' sled, steaming"}
+- {who: BOUFFALANT, at: [64, 97], does: walks, path: [[70, 97]], face: left, shy: 3, why: "crossing on the ice, the way they have since before there were rides"}
+- {who: BOUFFALANT, at: [62, 95], does: walks, path: [[70, 95]], face: left, shy: 3, why: "behind it"}
+- {who: BOUFFALANT, at: [61, 102], does: stands, path: [], face: down, shy: 3, why: "across already, waiting for the rest"}
+- {who: EXEGGCUTE, at: [14, 90], does: sleeps, path: [], face: down, shy: 3, why: "a clutch in the long grass that nobody's sitting on"}
+- {who: SAWSBUCK, at: [22, 47], does: grazes, path: [], face: right, shy: 3, why: "north of the brook, where the hunt never got a horse across"}

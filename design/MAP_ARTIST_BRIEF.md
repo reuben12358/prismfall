@@ -65,6 +65,19 @@ A house never stands bare on open ground like a cutout. It has its back to somet
 together at different depths, never in a level row unless it's a planned street. The house pieces are being redone with real depth right now at the same size, so use the names that exist.
 Best ones for out-of-town places: `gl_cot gl_ell gl_flat1 gl_flat2 gl_shed sh_cot sh_small sh_inn kf_aframe ch_chalet_a ch_chalet_b wb_long wb_hut cu_cot cu_ell red_cot blue_cot cv_little`. Look at `/home/claude/scratch/hand/ref/bld.png`.
 
+## Towns and cities
+
+A town is a map like any other: one sentence, one big thing (a harbour, a gorge, a wall, a market, the way the ground climbs), then houses that grew round it. What's in the game now was laid out by scripts: level rows of fronts, square plazas, three-tile
+bank walls. Look at what the others made of theirs: `ferrows_landing_100.png` (in `scratch/art/bryony/`), `frostwick_570.png` (`scratch/art/dill/`).
+
+- **Doors stay where they are**, so each house stays roughly where it is; its shape, its neighbours, its yard, what's behind it and how the street reaches it are yours. A different house on the same door is fine if the door lands on the same square and the sign or the text still fits it. The Pokémon Center, the
+  Mart and the Gym must be recognisable at a glance.
+- **Streets are streets**: they bend, widen into a square where something happens, and go behind things. Streets climb by steps. Use the rock lines and steps of the brush, not the old wall kits, and let the ground do some of the work: a town on one level is a car park.
+- **Districts of one city are one place.** Same stone, same roofs, and the streets meet at the edges.
+- **Who's here:** a town's Pokémon belong to somebody or live off everybody. A cat on a warm step, a queue, a delivery, a fight over a fish head, a statue with a bird on it.
+- `mapgen/raw` of the old town can have pieces worth keeping (a landmark built specially for it): `h.lay(ID, x0, y0, x1, y1, only=[...])` lifts one off the old map. The landmark buildings of the story keep their look.
+- City maps carry a lot of scenes: read the spec's events and the story layers that name your map (`grep -ln "'ID'\|ID:" mapgen/layouts/story_*.py`) before you draw, so the squares where things happen have room round them and look like somewhere it would happen.
+
 ## Pokémon: the map is somebody's home
 
 `h.life(who, x, y, does, path=[...], face='left', why='...')`. `who` is the internal name (`MACHOKE`). `python3 /home/claude/scripts/who.py ID` lists the wild ones on the map; start there, and add ones that would work, nest or

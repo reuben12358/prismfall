@@ -1,0 +1,19 @@
+# Who lives on map 800.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: PUMPKABOO, at: [10, 9], does: sleeps, path: [], face: down, shy: 3, why: "in the inn's pumpkin patch, being a pumpkin"}
+- {who: PUMPKABOO, at: [9, 11], does: sleeps, path: [], face: down, shy: 3, why: "rolled out of the patch onto the road and saw no reason to go back"}
+- {who: GOURGEIST, at: [12, 9], does: stands, path: [], face: left, shy: 3, why: "its mother, counting: two too many again"}
+- {who: SINISTEA, at: [24, 5], does: stands, path: [], face: left, shy: 3, why: "the guests have only just sat down.  They had only just sat down last year"}
+- {who: SINISTEA, at: [24, 8], does: stands, path: [], face: left, shy: 3, why: "the guests have only just sat down.  They had only just sat down last year"}
+- {who: LAMPENT, at: [18, 10], does: flies, path: [[22, 9], [26, 6], [22, 3]], face: down, shy: 3, why: "the inn's lamp, and nobody ever has to light it"}
+- {who: MAROWAK_1, at: [37, 4], does: walks, path: [[37, 9], [35, 9], [35, 4]], face: down, shy: 3, why: "up and down the path to the barrow with its own fire, seeing that the other two are lit"}
+- {who: DRIFBLIM, at: [60, 9], does: flies, path: [[55, 13], [58, 15], [61, 12]], face: down, shy: 3, why: "over the tarn, where there is no shadow to give it away"}
+- {who: ZORUA, at: [34, 36], does: bolts, path: [], face: up, shy: 3, why: "runs when it sees you, and its shadow stays"}
+- {who: SLOWPOKE, at: [37, 44], does: stands, path: [], face: up, shy: 3, why: "has had its tail in since the evening began"}
+- {who: PHANTUMP, at: [51, 44], does: stands, path: [], face: right, shy: 3, why: "a lost child, one of the Trevenant's"}
+- {who: PHANTUMP, at: [56, 47], does: stands, path: [], face: left, shy: 3, why: "a lost child, one of the Trevenant's"}
+- {who: PHANTUMP, at: [55, 43], does: bolts, path: [], face: down, shy: 3, why: "a lost child, one of the Trevenant's"}
+- {who: XATU, at: [68, 46], does: stands, path: [], face: right, shy: 3, why: "waiting for the minute"}
+- {who: NATU, at: [71, 47], does: stands, path: [], face: up, shy: 3, why: "waiting because the big one is"}
+- {who: NATU, at: [72, 44], does: stands, path: [], face: left, shy: 3, why: "waiting because the big one is"}
+- {who: GREAVARD, at: [80, 31], does: sleeps, path: [], face: down, shy: 3, why: "dug in at the side of the road with only its candle out"}
+- {who: GREAVARD, at: [78, 24], does: grazes, path: [], face: down, shy: 3, why: "digging holes for the old one to fall in"}
