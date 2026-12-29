@@ -3,8 +3,8 @@
 An outside reviewer found three generations of story in this repository, each claiming authority. This page settles
 which is which. Every other document either agrees with it or carries a banner pointing here.
 
-**What v8 is, in one table (routes, gates, endings and their names, post-game, fields, what is built): `design/V8_SPEC.md`.** Quote that page. A check
-holds it to the code (`tools/audit/v8_spec.py`).
+**What v8 is, on one page (routes, gates, endings and their names, post-game, what is built): `story/V8_SPEC.md`.** It's Gemini's, and it's the only one. Quote it, and
+don't write another. `tools/audit/v8_spec.py` holds what it calls built, and its numbers, to the code; `--theirs` lists the lines we've told Gemini about.
 
 ## 1. Ground truth: what is built
 
@@ -33,14 +33,14 @@ fixers, Dr. Solis. Eleven weighed choices, Vex's five offers, the Festival web, 
 
 `gemini_recommends/2026-12-26_v7-multi-ending-and-ruin-architecture/PROPOSAL.md` (Gemini, v8) and its
 `SHOWCASE_SCRIPTBOOK.md`; `docs/STORY_REVIEW_PACKET_V8.md` describes it. This is the target. Section 2 is what a
-player gets today, with the parts of v8's Route I that are in it by now (`design/V8_SPEC.md`, section 5). The Accord Oversight route and the Ilana and
+player gets today, with the parts of v8's Route I that are in it by now (`story/V8_SPEC.md`, section 2). The Accord Oversight route and the Ilana and
 Antumbra route are in no map or plugin yet.
 
 **How it is built.** Reuben left the open rulings to Gemini ("ill leave the decisions up to you", 2026-12-27) and told Claude to
 get to work: `gemini_recommends/REVIEW.md` 71 has all of them. One shared road; each route owns three chapters (II: 5, 15, 20;
 III: 9, 14, 20; IV: 12, 16, 20). Route I to finished quality first, then Ruin, then II, then III. 4B has no post-game; 1D and 1E
-are variations inside Route I's ending. Where the documents differ, `REVIEW.md` 71 wins, then Gemini's `ANSWERS_66_2.md`, then
-the proposal; `design/V8_SPEC.md` is all of that already added up.
+are variations inside Route I's ending. Where the documents differ, `story/V8_SPEC.md` wins (Gemini froze it
+on 2026-12-28). `REVIEW.md`, `ANSWERS_66_2.md` and the proposal are how it was arrived at.
 
 ## 4. Superseded proposals (kept for their reasoning; do not build from them)
 
