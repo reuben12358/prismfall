@@ -192,6 +192,7 @@ begin
     check("until you come back", !gone?($game_map.events[i]))
     e = $game_map.events[i]
     ML.define_singleton_method(:wings?) { |_who| true }
+    tick(60)
     put_me(44, 17, 6)
     tick(60)
     check("one with wings goes up", e.pf_life[:lift] && e.y_offset < -10, e.y_offset)
@@ -273,13 +274,15 @@ begin
     e = one(:stands)
     $game_map.display_x = (e.x - 8) * 128; $game_map.display_y = (e.y - 6) * 128
     put_me(e.x + 6, e.y + 1, 4)
-    tick(3)
+    tick(5)
+    check("not before you've had a look at them", !e.pf_life[:run])
+    tick(60)
     check("they run while you're six squares off", e.pf_life[:run])
     tick(240)
     check("and they're gone", gone?(e))
     w = one(:flies)
     put_me(w.x, w.y)
-    tick(3)
+    tick(60) { put_me(w.x, w.y) if !w.pf_life[:lift] }
     check("even the gulls", w.pf_life[:lift])
     go(821, 0, 0)
     check("on the other road they don't", them.none? { |o| o.pf_life[:shy] && o.pf_life[:does] != :bolts })
