@@ -96,11 +96,14 @@ check road_rooms             300 "[1-9][0-9]* failure" "$PY" -I tools/audit/road
 check optional_areas         300 "[1-9][0-9]* failure" "$PY" -I tools/audit/optional_areas.py
 check content_by_chapter     900 "^BELOW BASELINE" env PRISM_RUN_DIR="$RUN_DIR" "$PY" -I tools/audit/content_by_chapter.py --check
 check endings_reach          60 "^endings_reach: FAIL" "$PY" -I tools/audit/endings_reach.py --check
-# v8 on one page (design/V8_SPEC.md): endings and names, post-game, gates, fields, what is built; it and our other pages have to match the code
+# v8 on one page (story/V8_SPEC.md, Gemini's): what it calls built, its names and its numbers have to be in the code and on the compiled maps; so do our own pages that quote it
 check v8_spec                60 "^v8_spec: FAIL" "$PY" -I tools/audit/v8_spec.py --check
 # a spoken line is 95 characters at most (PF-56): the old long ones are on a list that may only get shorter
 # the two places a friend can say who you are becoming still fit their scenes (PF-50)
 check drift_hooks            60 "FAIL|not 1" "$PY" -I mapgen/layouts/story_zzz_drift.py --selftest
+check drift_built            60 "FAIL" "$PY" -I mapgen/layouts/story_zzz_drift.py --built
+# Lake Sallow and Prism Falls (PF-77): after a redraw, can their people still walk where they walk, and is the trigger still the only way through?
+check sighting_squares       60 "FAIL" "$PY" -I mapgen/layouts/story_zzz_sightings.py --squares
 check story_by_chapter       60 "^BELOW BASELINE" "$PY" -I tools/audit/story_by_chapter.py --check
 check line_length            60 "^line_length: FAIL" "$PY" -I tools/audit/line_length.py --check
 check credits_roll           30 "FAIL|OUT OF DATE" "$PY" -I tools/gen_credits_roll.py --check

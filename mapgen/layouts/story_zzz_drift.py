@@ -14,8 +14,10 @@ never name the three. 95 characters (tools/audit/line_length.py). Then:
 
     cd mapgen && python3 -I layouts/story_zzz_drift.py && python3 -I build.py 180 680 --no-preview
     python3 -I layouts/story_zzz_drift.py --selftest      stand-in words, nothing written: does it still fit the scenes?
+    python3 -I layouts/story_zzz_drift.py --built         exit 1 if a compiled map hasn't got them: from the day they were written (2026-12-27) until
+                                                          the 28th the Rootdeep's never reached the game, because who_you_become writes that scene again after this
 
-Run it after anything that rewrites those two scenes (story_reboot_ch4, story_zzz_who_you_become).
+It has to run after anything that rewrites those two scenes. story_reboot_ch4 comes before it by name; story_zzz_who_you_become doesn't, so that one runs it.
 """
 import os
 import sys
@@ -25,30 +27,34 @@ import yaml
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import storylayer as SL
 from story_reboot_ch1 import P, N, IF  # noqa: F401  (for LINES)
+from story_reboot_ch13 import TURN
 from story_zzz_early_faces import spec_of
 
-# Gemini's (SCRIPTBOOK A.1). Every line has to be true of everybody who can hear it, so five of them were trimmed to what all of those
-# histories have done (Claude): "land" after Chapter 4 is always both the docks and the woods; "people" isn't always the dark square.
+# Gemini's (PROPOSAL 2026-12-28, section 1, over SCRIPTBOOK A.1). Every line has to be true of everybody who can hear it: `land` after Chapter 4 is always
+# both the docks and the woods. After Chapter 8 `people` and `sums` are still the scriptbook's: the new ones have Tessa answer something Rook said about
+# you on the phone, and he doesn't say it (nor would he, in most of those stories: Mirefen's barges came home to Lumen empty). They're waiting for his line.
+YOU = lambda d: TURN('player', d)
+MILA_IN = [YOU('right'), TURN('RB Mila (morning)', 'left')]                 # she's on your other side
 LINES = {
     'after Chapter 4': {
-        'people': [P('TESSA', 'neutral', "Someone's cornered in front of you, and you jump right in. Never mind who slips out back."),
-                   N('Tessa', "Good reflex. Just don't let it bleed us dry before we've got proof.")],
-        'sums': [P('TESSA', 'deadpan', "You don't blink when a choice gets ugly. You go for the proof, whatever wins later."),
-                 N('Tessa', "Roman would call it smart. Me? Just make sure you remember who we're doing this for.")],
-        'land': [P('TESSA', 'neutral', "You keep handing the call back to the folks who actually live there. Docks, woods, all of it."),
-                 N('Tessa', "Half these hotshots want to run Velmora. You'd rather clear the pests and get off their turf.")],
-        'level': [P('TESSA', 'neutral', "Still can't read you. One stop you're diving in headfirst, the next you're playing it cold."),
-                  N('Tessa', "Might be the only thing keeping us alive once Orin stops smiling for the crowd.")],
+        'people': [P('TESSA', 'neutral', "Someone's pinned in front of you, and you dive straight in. Doesn't matter who slips out."),
+                   *MILA_IN, P('MILA', 'happy', "Good! If I'm trapped under a beam, I don't want someone checking the scoreboard first."), YOU('left')],
+        'sums': [P('TESSA', 'deadpan', "You didn't blink once back there. Proof first, clean cut, swallow the mess after."),
+                 *MILA_IN, P('MILA', 'sad', "Roman would clap for that. Just promise you won't forget who lives under those lamps."), YOU('left')],
+        'land': [P('TESSA', 'serious', "Docks, woods, both times you kicked the lock off and told the locals to hold their own turf."),
+                 *MILA_IN, P('MILA', 'happy', "About time somebody backed the towns instead of Crownhaven. Even if Orin puts a mark on us."), YOU('left')],
+        'level': [P('TESSA', 'neutral', "Still can't pin you down. Half reckless sprint, half cold ledger."),
+                  *MILA_IN, P('MILA', 'smug', "Means Orin can't read you either. Honestly? Best armor we've got heading west."), YOU('left')],
     },
     'after Chapter 8': {
         'people': [P('TESSA', 'serious', "Eight towns in, and you still go to whoever's right in front of you. Nearly every time."),
                    N('Tessa', "Gets harder to catch everybody once the boots march. Don't snap your own spine doing it.")],
         'sums': [P('TESSA', 'deadpan', "You keep cutting the deal that wins, and you swallow the fallout. Cold math, steady hands."),
                  N('Tessa', "Scares me how close that looks to Orin's desk. Don't start sounding like him up ahead.")],
-        'land': [P('TESSA', 'serious', "You keep kicking the lock off and refusing to play boss, even when they hand you the chair."),
-                 N('Tessa', "Hell of a gamble with Orin's troops on the march. Somebody's about to make us pay for it.")],
-        'level': [P('TESSA', 'neutral', "Eight badges in, and you still refuse to pick one lane. Part reckless, part ice-cold."),
-                  N('Tessa', "Maybe that's why Hollis can't pin your pattern down yet. Keep him guessing.")],
+        'land': [P('TESSA', 'serious', "You keep burning the Directorate's scripts and daring every town to stand on its own spine."),
+                 N('Tessa', "Guts for days, \\PN. Just remember, Hollis brings columns when a town says no.")],      # "armored columns": nobody has any here
+        'level': [P('TESSA', 'neutral', "Eight badges in, and Rook's chat still can't agree if you're a hero or a mercenary."),
+                  N('Tessa', "Good. Keep Hollis guessing till we reach Verdance's bridge.")],
     },
 }
 # where: (map, event, its layer's tag, the line it goes in front of)
@@ -78,6 +84,18 @@ def put(cmds, words, new, hits):
     return out
 
 
+def words(said): return [c for c in said if isinstance(c, str)]
+
+
+def built(lines=LINES):
+    """what the compiled maps are missing: they're what gets played"""
+    gone = []
+    for when, (mid, _name, _w) in WHERE.items():
+        data = open(os.path.join(SL.HERE, os.pardir, 'maps_out', 'Data', 'Map%03d.rxdata' % mid), 'rb').read()
+        gone += ['%s (%d): %s' % (when, mid, t) for said in lines[when].values() for t in words(said) if t.split(': ', 1)[1].encode('utf-8') not in data]
+    return gone
+
+
 def main(lines=LINES, write=True):
     done = []
     for when, (mid, name, words) in WHERE.items():
@@ -103,5 +121,9 @@ if __name__ == '__main__':
             bad = [k for k in ('people', 'sums', 'land', 'level') if text.count('%s, %s' % (when, k)) != 1]
             if bad or text.count(ASK) != 3: raise SystemExit('story_zzz_drift: FAIL: %s: %s' % (when, bad))
         print('story_zzz_drift: selftest ok')
+    elif '--built' in sys.argv:
+        gone = built()
+        print('\n'.join(gone + ['story_zzz_drift: %s' % ('FAIL: %d lines are not on the compiled maps' % len(gone) if gone else 'all of them are on the compiled maps')]))
+        sys.exit(1 if gone else 0)
     else:
         main()

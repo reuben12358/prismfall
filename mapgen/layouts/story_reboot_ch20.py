@@ -123,14 +123,14 @@ def canon():
         # beside you. Nobody asks: they look round at the front rows, and back at you.
         IF('Prismfall::EarnedEnding.door_open?', [
             SHAKE(3, 8, 20), SE('Earth4'), MV(PAR, ['turn_down', 'wait 14']), BUBBLE(PAR, 3), MV(PAR, ['turn_up', 'wait 6', 'turn_right']), MV('player', ['turn_left', 'wait 6']),
-            CH(["Stay on my flank. We break both of them here.", "Clear both stand doors. I'll take these two alone."],
+            CH(["Stay on my flank. We break both of them here.", "Three towns are waiting out there. Lead them out. I'll hold here."],
                [[S('pf_choose(:ch20_door, :together)')],
                 [S('pf_choose(:ch20_door, :alone)'), MV(PAR, ['through_on', 'wait 8', {'jump': [0, 0]}, 'wait 6', {'speed': 5}, 'left 2', 'down 3', {'jump': [0, 1]}, 'down 2', {'opacity': 0}])]], cancel=0),
             MV('player', ['turn_up']),
         ], [S('pf_choose(:ch20_door, :together)')]),
         IF(ALONE, [
             MV(SOL, ['turn_down', 'wait 6', 'down']),
-            P('SOLIS', 'serious', "Clearing the stands at your own expense? Poor math. Dropping governors, full output!"),
+            P('SOLIS', 'serious', "Sending your backup to herd civilians? Brave math. Dropping governors, full output!"),
             IF(ARENA + 'TrainerBattle.start(:DOCTOR_SOLIS, "Dr. Solis", 3)', [
                 *spent('up 2'),
                 MV(ILA, ['down', 'turn_down', 'wait 6']),                                                                                          # and no rest between
@@ -375,7 +375,7 @@ def epilogue():
     who = {k: v[0] for k, v in FIVE.items()}
     EP = 'pfm_get(:rb_epilogue)'
     # SCRIPTBOOK D.3: every ending has its own conversation. It's the spring after (Mila's snow, Gran's letter), and nobody is owed a rematch
-    door = [P('TESSA', 'neutral', "You took that breach solo so none of us bled. Just don't you dare turn into a statue on me.")]             # SHOWCASE_SCRIPTBOOK, 1E
+    door = [P('TESSA', 'neutral', "You trusted us with the stands and held that floor solo. Don't turn into a statue on me.")]             # PF-77 section 5, 1E
     alone = [                                                              # 1D: two of them came, and they aren't here to cheer
         TURN(who['ROMAN'], 'face_player'),
         P('ROMAN', 'deadpan', "No victory parade, no town flags. You broke the Crucible on raw math and six Pokémon."),

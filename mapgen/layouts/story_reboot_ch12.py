@@ -17,6 +17,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import storylayer as SL
 from story_reboot_ch1 import P, N, S, IF, CH, MV, SE, HIDE, BACK, page, ev, strips, NAMES
+from story_reboot_ch13 import SHOW, TURN
 
 TAG = 'reboot_ch12'
 STEP = 'RB_CH12_STEP'
@@ -37,12 +38,26 @@ def lucent():
         P('ILSA', 'serious', "And Director Orin Vey walked right behind him... without a single escort, clerk, or guard."),
         N('Ilsa', "When two old colleagues who held the same sky for twelve years meet alone, someone is about to break the glass. Go!"),
     ]
+    # Before the gym, once: she has heard you coming, and opens the door to see whose boots those are (PF-77 section 8; Gemini's words)
+    ILS, flag = 'RB Ilsa (gym door)', 'pfm?(:rb_ch12_boot)'
+    boot = [IF('!' + flag, [
+        S('pfm_set(:rb_ch12_boot)'),
+        SE('Door enter'), SHOW(ILS), S('pbTurnTowardEvent($game_player, pfm_event("%s"))' % ILS), TURN(ILS, 'face_player'), {'wait': 10},
+        P('ILSA', 'deadpan', "Your left boot squeaks on wet marble, \\PN. Two blocks out, and my earmuffs failed."),
+        TURN('player', 'down'), {'wait': 16}, S('pbTurnTowardEvent($game_player, pfm_event("%s"))' % ILS), {'wait': 6},
+        P('ILSA', 'happy', "Don't apologize. At least you're quieter than Roman's lectures on fiscal triage."),
+        TURN(ILS, 'up'), {'wait': 6}, SE('Door exit'), MV(ILS, [{'opacity': 0}]),
+    ])]
+    steps = strips('RB Gym door step', [(34, 17), (35, 18), (36, 17)], CH12, boot)
+    for e in steps:
+        e['pages'].append(page([], cond=AT(1), through=True))
     return [
         ev('RB Ilsa (Palace Cue)', (34, 18),
            page([]),
            page(note, 'ILSA', 'down', cond=AT(1)),
            page(HIDE, cond=AT(2))),
-    ]
+        ev(ILS, (35, 17), page([]), page([], 'ILSA', 'down', cond=CH12, through=True, opacity=0), page(HIDE, cond=AT(1))),
+    ] + steps
 
 
 # ---- 349: Palace of Glass - Veiled Throne — Act III Climax & Ruin Route PONR (Scene 12.2) --------------------------

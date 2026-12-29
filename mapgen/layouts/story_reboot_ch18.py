@@ -207,11 +207,13 @@ FLAMELIGHT = S('n = PBDayNight.isNight? ? 62 : 6\n$game_screen.start_tone_change
 # Gemini wrote it for all four of them, and no save has all four. Reid and Roman are never in one camp (Roman only turns Orin down if you
 # gave Reid up on the bridge, and then Reid is walking on his own), and Tessa went her own way if you covered for him. So the same
 # argument goes round whoever is there, and Mila has cooked one too many.
-CAMP = {'MILA': ('RB Mila (Camp)', (23, 19), 'left'), 'ROMAN': ('RB Roman (Camp)', (21, 19), 'right'), 'REID': ('RB Reid (Camp)', (21, 19), 'right'), 'TESSA': ('RB Tessa (Camp)', (23, 18), 'left')}
+CAMP = {'MILA': ('RB Mila (Camp)', (23, 19), 'left'), 'ROMAN': ('RB Roman (Camp)', (21, 19), 'right'), 'REID': ('RB Reid (Camp)', (21, 19), 'right'), 'TESSA': ('RB Tessa (Camp)', (23, 18), 'left'),
+        'BRANN': ('RB Brann (Camp)', (24, 20), 'left'), 'Followers/ROTOM_1': ('RB Rotom (Camp)', (21, 18), 'right')}       # these two only if the war stopped
+CEASEFIRE = 'Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))'
 
 
 def camp():
-    MIL, ROM, REI, TESS = (CAMP[k][0] for k in ('MILA', 'ROMAN', 'REID', 'TESSA'))
+    MIL, ROM, REI, TESS, BRN, OVEN = (CAMP[k][0] for k in ('MILA', 'ROMAN', 'REID', 'TESSA', 'BRANN', 'Followers/ROTOM_1'))
     roman, no_tessa = 'pf_chose?(:ch8_reids_bridge, :turn_in)', 'Prismfall::Tallies.tessa_splits?'
     here = lambda n: MV(n, [{'opacity': 255}], False)
     eat = lambda who: IF(no_tessa, [P('MILA', 'happy', "Sit down, %s. Eat one before tomorrow ruins everyone's appetite." % who)],
@@ -231,16 +233,23 @@ def camp():
         IF(no_tessa, [P('MILA', 'sad', "There's one over. I keep doing one for Tessa.")])]
     return [
         S('$game_player.moveto(22, 20)'), MV('player', ['turn_up']), here(MIL), IF(roman, [here(ROM)], [here(REI)]), IF(no_tessa, [], [here(TESS)]),
-        SE('Anim/Fire1'), {'tone': [-46, -52, -8, 30, 26]}, {'wait': 40},
+        IF(CEASEFIRE, [here(BRN), here(OVEN)]), SE('Anim/Fire1'), {'tone': [-46, -52, -8, 30, 26]}, {'wait': 40},
+        # Brann walked over with his army when both sides stopped, and he brought the canteen's oven (PF-77 section 8; Gemini's words)
+        IF(CEASEFIRE, [
+            MV(MIL, ['turn_up', 'wait 6', 'turn_left']),
+            P('MILA', 'deadpan', "Brann lent us his Rotom to heat the stew. It's glaring at me like I owe it coal."),
+            SE('Cries/ROTOM'), MV(OVEN, [{'jump': [0, 0]}]), {'wait': 8},
+            P('BRANN', 'happy', "It's the oven from the canteen! Compliment its simmer or it'll burn your carrots."), {'wait': 20},
+        ]),
         P('MILA', 'neutral', "Official verdict: Ashkaar sand gets inside sealed canteens. How?"),
         IF(roman, with_roman, with_reid),
         {'wait': 30}, S('$player.heal_party'),
-    ] + BLACK + [MV(n, [{'opacity': 0}], False) for n in (MIL, ROM, REI, TESS)] + [S('$game_player.moveto(22, 21)'), MV('player', ['turn_left']), {'wait': 10}]
+    ] + BLACK + [MV(n, [{'opacity': 0}], False) for n in (MIL, ROM, REI, TESS, BRN, OVEN)] + [S('$game_player.moveto(22, 21)'), MV('player', ['turn_left']), {'wait': 10}]
 
 
 def rimed_sands():
     glass, flood, was = ground()
-    ceasefire = 'Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))'
+    ceasefire = CEASEFIRE
     fly_offer = [
         P('SIGRUN', 'serious', "My Salamence can carry us straight south to the Coronation Road below Crownhaven's Eighteen Gates."),
         P('SIGRUN', 'neutral', "Or we can linger here a while if you still have business on the Glass Dunes front."),

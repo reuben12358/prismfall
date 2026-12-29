@@ -31,6 +31,7 @@ FLOOR = {'lines': 80, 'scenes': 6, 'people': 6}
 LAYERS = {'who_you_become', 'early_faces', 'reboot_gyms', 'reboot_gyms45', 'tipping_point', 'new_story_lines', 'drift', 'reboot_roads',
           'rival_memory', 'sightings'}
 FRIENDS = ['Tessa', 'Reid', 'Mila', 'Roman', 'Juno']
+WATCHED = FRIENDS + ['Ilana']          # not one of the five, but Route III needs you to know her by Chapter 9 (Gemini, PF-77 section 9)
 SAID = re.compile(r'^(?:\\pf\[[^\]]*\])?\s*([A-Z][\w.\'’ -]{0,30}|\?\?\?): (.+)', re.S)
 SKIP = {'script', 'comment', 'move', 'se', 'sprite', 'name', 'story', 'type', 'at', 'var', 'tone', 'bgm', 'me', 'picture', 'cond', 'if'}
 # the questions that ask which road you're on. A flag with "ruin" in its name isn't one: it's only ever asked inside a Ruin branch.
@@ -88,7 +89,7 @@ def choices(x):
 
 def count():
     seg = chapters_of_maps()
-    tab = {c: {'lines': set(), 'ruin': set(), 'people': set(), 'scenes': set(), 'choices': set(), 'friends': {w: [set(), set()] for w in FRIENDS}} for c in CHAPTERS}
+    tab = {c: {'lines': set(), 'ruin': set(), 'people': set(), 'scenes': set(), 'choices': set(), 'friends': {w: [set(), set()] for w in WATCHED}} for c in CHAPTERS}
     for f in sorted(glob.glob(os.path.join(ROOT, 'mapgen', 'specs', '*.yaml'))):
         text = open(f, encoding='utf-8').read()
         if 'story:' not in text: continue
@@ -110,7 +111,7 @@ def count():
                     here = frozenset(l for _w, l in main)
                     if len(here) >= 4: t['scenes'].add(here)
                     for w, l in main:
-                        if w not in FRIENDS: continue
+                        if w not in WATCHED: continue
                         t['friends'][w][0].add(l)
                         if len(here) >= 4: t['friends'][w][1].add(here)
     for t in tab.values():
@@ -136,11 +137,11 @@ def table(n):
 
 
 def friends(n):
-    """who of the five you can meet on the main road, chapter by chapter: lines, and how many scenes they're in"""
-    out = ['| Ch | %s | of the five |' % ' | '.join(FRIENDS), '|---' * (len(FRIENDS) + 2) + '|']
+    """who of the five you can meet on the main road, and Ilana, chapter by chapter: lines, and how many scenes they're in"""
+    out = ['| Ch | %s | of the five |' % ' | '.join(WATCHED), '|---' * (len(WATCHED) + 2) + '|']
     for c in CHAPTERS:
         f = n[c]['friends']
-        out.append('| %d | %s | %d |' % (c, ' | '.join('%d in %d' % f[w] if f[w][0] else '-' for w in FRIENDS), sum(1 for w in FRIENDS if f[w][0])))
+        out.append('| %d | %s | %d |' % (c, ' | '.join('%d in %d' % f[w] if f[w][0] else '-' for w in WATCHED), sum(1 for w in FRIENDS if f[w][0])))
     return out
 
 

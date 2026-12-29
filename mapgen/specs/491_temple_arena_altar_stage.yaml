@@ -1913,7 +1913,7 @@ events:
                 who: player
                 route: [turn_left, wait 6]
                 wait: true
-            - choices: [Stay on my flank. We break both of them here., Clear both stand doors. I'll take these two alone.]
+            - choices: [Stay on my flank. We break both of them here., Three towns are waiting out there. Lead them out. I'll hold here.]
               branches:
               - - {script: 'pf_choose(:ch20_door, :together)'}
               - - {script: 'pf_choose(:ch20_door, :alone)'}
@@ -1944,7 +1944,7 @@ events:
                 who: RB Solis (Crucible)
                 route: [turn_down, wait 6, down]
                 wait: true
-            - '\pf[SOLIS,serious]Dr. Solis: Clearing the stands at your own expense? Poor math. Dropping governors, full output!'
+            - '\pf[SOLIS,serious]Dr. Solis: Sending your backup to herd civilians? Brave math. Dropping governors, full output!'
             - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:DOCTOR_SOLIS, "Dr. Solis", 3)
               then:
               - move:

@@ -765,4 +765,210 @@ events:
     cond:
       var: [STORY_CHAPTER, 14]
   story: tipping_point
+- type: event
+  name: RB Ilsa (gym door)
+  at: [35, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: ILSA, dir: down, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 12]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH12_STEP, 1]
+  story: reboot_ch12
+- type: event
+  name: RB Gym door step 1
+  at: [34, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!pfm?(:rb_ch12_boot)'
+      then:
+      - {script: 'pfm_set(:rb_ch12_boot)'}
+      - {se: Door enter}
+      - move:
+          who: RB Ilsa (gym door)
+          route:
+          - {opacity: 70}
+          - wait 1
+          - {opacity: 140}
+          - wait 1
+          - {opacity: 200}
+          - wait 1
+          - {opacity: 255}
+          wait: true
+      - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Ilsa (gym door)"))'}
+      - move:
+          who: RB Ilsa (gym door)
+          route: [face_player]
+          wait: true
+      - {wait: 10}
+      - '\pf[ILSA,deadpan]Ilsa: Your left boot squeaks on wet marble, \PN. Two blocks out, and my earmuffs failed.'
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
+      - {wait: 16}
+      - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Ilsa (gym door)"))'}
+      - {wait: 6}
+      - '\pf[ILSA,happy]Ilsa: Don''t apologize. At least you''re quieter than Roman''s lectures on fiscal triage.'
+      - move:
+          who: RB Ilsa (gym door)
+          route: [turn_up]
+          wait: true
+      - {wait: 6}
+      - {se: Door exit}
+      - move:
+          who: RB Ilsa (gym door)
+          route:
+          - {opacity: 0}
+          wait: true
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 12]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH12_STEP, 1]
+    through: true
+  story: reboot_ch12
+- type: event
+  name: RB Gym door step 2
+  at: [35, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!pfm?(:rb_ch12_boot)'
+      then:
+      - {script: 'pfm_set(:rb_ch12_boot)'}
+      - {se: Door enter}
+      - move:
+          who: RB Ilsa (gym door)
+          route:
+          - {opacity: 70}
+          - wait 1
+          - {opacity: 140}
+          - wait 1
+          - {opacity: 200}
+          - wait 1
+          - {opacity: 255}
+          wait: true
+      - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Ilsa (gym door)"))'}
+      - move:
+          who: RB Ilsa (gym door)
+          route: [face_player]
+          wait: true
+      - {wait: 10}
+      - '\pf[ILSA,deadpan]Ilsa: Your left boot squeaks on wet marble, \PN. Two blocks out, and my earmuffs failed.'
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
+      - {wait: 16}
+      - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Ilsa (gym door)"))'}
+      - {wait: 6}
+      - '\pf[ILSA,happy]Ilsa: Don''t apologize. At least you''re quieter than Roman''s lectures on fiscal triage.'
+      - move:
+          who: RB Ilsa (gym door)
+          route: [turn_up]
+          wait: true
+      - {wait: 6}
+      - {se: Door exit}
+      - move:
+          who: RB Ilsa (gym door)
+          route:
+          - {opacity: 0}
+          wait: true
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 12]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH12_STEP, 1]
+    through: true
+  story: reboot_ch12
+- type: event
+  name: RB Gym door step 3
+  at: [36, 17]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!pfm?(:rb_ch12_boot)'
+      then:
+      - {script: 'pfm_set(:rb_ch12_boot)'}
+      - {se: Door enter}
+      - move:
+          who: RB Ilsa (gym door)
+          route:
+          - {opacity: 70}
+          - wait 1
+          - {opacity: 140}
+          - wait 1
+          - {opacity: 200}
+          - wait 1
+          - {opacity: 255}
+          wait: true
+      - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Ilsa (gym door)"))'}
+      - move:
+          who: RB Ilsa (gym door)
+          route: [face_player]
+          wait: true
+      - {wait: 10}
+      - '\pf[ILSA,deadpan]Ilsa: Your left boot squeaks on wet marble, \PN. Two blocks out, and my earmuffs failed.'
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
+      - {wait: 16}
+      - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Ilsa (gym door)"))'}
+      - {wait: 6}
+      - '\pf[ILSA,happy]Ilsa: Don''t apologize. At least you''re quieter than Roman''s lectures on fiscal triage.'
+      - move:
+          who: RB Ilsa (gym door)
+          route: [turn_up]
+          wait: true
+      - {wait: 6}
+      - {se: Door exit}
+      - move:
+          who: RB Ilsa (gym door)
+          route:
+          - {opacity: 0}
+          wait: true
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 12]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH12_STEP, 1]
+    through: true
+  story: reboot_ch12
 raw: data/raw/340.npy

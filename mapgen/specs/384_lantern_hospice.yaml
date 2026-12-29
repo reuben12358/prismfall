@@ -241,7 +241,23 @@ events:
     graphic: {sprite: YSOLDE, dir: up}
     cond:
       var: [STORY_CHAPTER, 14]
-  - commands: ['\pf[YSOLDE,neutral]Ysolde: The Hollow Cathedral waits north of the plaza, \PN. Listen to the bells before you knock.']
+  - commands:
+    - if: '!pfm?(:rb_ch14_biscuits)'
+      then:
+      - {script: 'pfm_set(:rb_ch14_biscuits)'}
+      - '\pf[YSOLDE,happy]Ysolde: Mind your pockets by the kettle. That Shuppet stole three ginger biscuits off Corvin''s coat.'
+      - {se: Cries/SHUPPET}
+      - move:
+          who: RB Shuppet (Hospice)
+          route:
+          - jump: [0, 0]
+          - turn_right
+          - wait 4
+          - turn_down
+          wait: true
+      - {wait: 8}
+      - '\pf[YSOLDE,neutral]Ysolde: He blamed the ghosts. Honestly, I didn''t have the heart to tell him it was just greedy.'
+      else: ['\pf[YSOLDE,neutral]Ysolde: The Hollow Cathedral waits north of the plaza, \PN. Listen to the bells before you knock.']
     trigger: action
     move: fixed
     graphic: {sprite: YSOLDE, dir: down}

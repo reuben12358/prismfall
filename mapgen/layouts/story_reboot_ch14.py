@@ -78,7 +78,14 @@ def hospice():
         N('Ysolde', "Let the quiet test whether you carry anger, \\PN—or care."),
         SETV(1),
     ])]
-    later = [P('YSOLDE', 'neutral', "The Hollow Cathedral waits north of the plaza, \\PN. Listen to the bells before you knock.")]
+    # The first thing she says once the talk of anger and care is over is about biscuits (PF-77 section 8; Gemini's words)
+    SHUPPET = 'RB Shuppet (Hospice)'
+    later = [IF('!pfm?(:rb_ch14_biscuits)', [
+        S('pfm_set(:rb_ch14_biscuits)'),
+        P('YSOLDE', 'happy', "Mind your pockets by the kettle. That Shuppet stole three ginger biscuits off Corvin's coat."),
+        SE('Cries/SHUPPET'), MV(SHUPPET, [{'jump': [0, 0]}, 'turn_right', 'wait 4', 'turn_down']), {'wait': 8},
+        P('YSOLDE', 'neutral', "He blamed the ghosts. Honestly, I didn't have the heart to tell him it was just greedy."),
+    ], [P('YSOLDE', 'neutral', "The Hollow Cathedral waits north of the plaza, \\PN. Listen to the bells before you knock.")])]
     return [
         ev(YS, (14, 8),
            page([]),
@@ -87,7 +94,7 @@ def hospice():
            page(HIDE, cond=AT(2))),
         extra(TE[3:], (9, 13), 'TESSA', 'left', CH14, AT(1), hidden=False, through=False),
         patient(SNORUNT, (14, 7), 'SNORUNT', 'down', trembling=True),
-        patient('RB Shuppet (Hospice)', (5, 7), 'SHUPPET', 'down'),
+        patient(SHUPPET, (5, 7), 'SHUPPET', 'down'),
         patient('RB Cubchoo (Hospice)', (5, 10), 'CUBCHOO', 'right'),
         patient('RB Phantump (Hospice)', (8, 6), 'PHANTUMP', 'up'),
         ev('RB Lampent (Hospice)', (9, 11), page([]),

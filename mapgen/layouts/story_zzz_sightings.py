@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Ilana before you know her, and three places where the glass is thin (PF-62, PF-65; SCRIPTBOOK sections B.1 and B.2).
-(Words: Gemini, 2026-12-27. Staging and wiring: Claude, 2026-12-27.)
+"""Ilana before you know her, and the places where the glass is thin (PF-62, PF-65, PF-77; SCRIPTBOOK sections B.1 and B.2).
+(Words: Gemini, 2026-12-27 and 28. Staging and wiring: Claude, 2026-12-27 and 28.)
 
   1  149  the sea cave (Ch1, from step 7 until Chapter 2)   a woman at the pool with her back to you, and the pool is late.   :rb_anom_1
           She doesn't see you (Chapter 2 meets you for the first time) and nobody has told you her name, so it isn't on the box. She
@@ -8,13 +8,17 @@
   2  160  Ebbmouth, the river by the bridge (Ch3)           Ysolde, and a Shuppet whose reflection isn't keeping up.          :rb_anom_2
   3  180  Lumen, the fountain (Ch4, until the blackout)     Ilsa, and a Pidove that turns right while the water turns left.    :rb_anom_3
   -  220  Mirefen's east boardwalk (from Badge 6)           Ilana again, on her own time. On the only way out of town.         :rb_ilana_ch6_seen
+  -  641  Lake Sallow, the top of the walkway (Ch7)         Ilana, her Gardevoir and a Maschiff with a burn. The only way on.  :rb_ilana_ch7_sallow
+  4  681  Prism Falls, the foot of the stairs (Ch9)         the middle fall runs upward, and Tessa sees it too.                :rb_anom_prism
 
-The three sightings are optional and beside the road; seeing two of them is Route III's gate (PROPOSAL section 3), and nothing reads them
-yet except one line each: Ysolde has the kettle on (Ch14), Ilsa's bells have gone flat (Ch12). Ilana's other two early scenes are
+The first three sightings are optional and beside the road; the fourth is on the way the story sends you. Route III's gate is one of the
+four (Gemini's ruling in REVIEW 91; story/V8_SPEC.md section 3). Route III isn't built and nothing reads the gate. The sightings are read in
+one line each: Ysolde has the kettle on (Ch14), Ilsa's bells have gone flat (Ch12). Ilana's other two early scenes are
 inside their chapters: the vault (story_reboot_ch4.py) and the bridge (story_reboot_ch8.py). Everybody here is named by what you can see of them
 until somebody has said who they are.
 
-    cd mapgen && python3 -I layouts/story_zzz_sightings.py && python3 -I build.py 149 160 180 220 --no-preview
+    cd mapgen && python3 -I layouts/story_zzz_sightings.py && python3 -I build.py 149 160 180 220 641 681 --no-preview
+    python3 -I layouts/story_zzz_sightings.py --squares 641         can the scenes on that map still be walked? (after a redraw)
     Test: tools/harness/run_who_you_become.rb
 """
 import os
@@ -23,7 +27,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import storylayer as SL
 from story_reboot_ch1 import P, N, S, IF, SE, MV, page, ev
-from story_reboot_ch13 import FLASH, GONE, TURN
+from story_reboot_ch13 import BUBBLE, FLASH, GONE, SHAKE, TURN, WALK
 from story_zzz_early_faces import spec_of
 
 TAG = 'sightings'
@@ -128,13 +132,107 @@ def mirefen():
         spots('RB East boardwalk', [(37, y) for y in (16, 17, 18)], won, eight, 'rb_ilana_ch6_seen', scene)
 
 
-MAPS = {149: sea_cave, 160: ebbmouth, 180: lumen, 220: mirefen}
+# ---- Lake Sallow: a Maschiff with a burn --------------------------------------------------------------------------------------------------
+# She has the cuff, the dog has the cuff, and Gardevoir has the water. The top of the walkway is the only way to Ashkaar.
+def lake_sallow():
+    ILA, GAR, MAS = 'RB Ilana (Lake Sallow)', 'RB Gardevoir (Lake Sallow)', 'RB Maschiff (Lake Sallow)'
+    seven, eight, flag = ch(7), ch(8), 'rb_ilana_ch7_sallow'
+    scene = [IF('!pfm?(:%s)' % flag, [
+        S('pfm_set(:%s)' % flag),
+        SE('Cries/MASCHIFF'), MV(MAS, ['dir_fix_on', {'jump': [0, 0]}, 'dir_fix_off']), {'wait': 8},
+        P('ILANA', 'angry', "Ow! Let go of my cuff, you stubborn mutt, my Gardevoir is trying to wash the sulfur off!"),
+        TURN(ILA, 'left'), SE('Cries/GARDEVOIR'), MV(GAR, [{'jump': [0, 0]}, 'turn_right']), {'wait': 10},
+        P('ILANA', 'sad', "Don't give me that look. We're due in Ashkaar in forty minutes and I'm ankle-deep in ash."),
+        BUBBLE(GAR, 4), {'wait': 12}, TURN(ILA, 'face_player'), {'wait': 12},
+        P('ILANA', 'deadpan', "...Of course it's you. Don't smirk, \\PN. Hold its scruff while she cools the burn."),
+        *WALK(59, 13, 'up'), TURN(ILA, 'left', wait=False), TURN(MAS, 'down'), {'wait': 8},
+        SE('Anim/Water2'), MV(GAR, ['step_anime_on', 'wait 10', 'step_anime_off']), SE('Anim/HealBell'), FLASH(200, 230, 255, 110, 10), {'wait': 14},
+        SE('Cries/MASCHIFF'), MV(MAS, ['through_on', {'jump': [0, 0]}, {'speed': 5}, 'up', 'right 4', {'opacity': 0}]), {'wait': 10},
+        MV(GAR, ['face_player', {'jump': [0, 0]}]), {'wait': 8}, TURN(ILA, 'face_player'),
+        P('ILANA', 'neutral', "She likes you. Terrible judgment."),
+        N('Ilana', "She drags home every limping stray between here and the glass."),                  # one box of theirs in two: 96 without its dash
+        TURN('player', 'right'),
+        P('ILANA', 'deadpan', "Here. Full Heal. No Directorate stamp, no ledger entry. Pretend we never stopped here."),
+        S('pbReceiveItem(:FULLHEAL)'),
+        MV(GAR, ['through_on', 'right', 'up 3', {'opacity': 0}], wait=False), {'wait': 6}, MV(ILA, ['through_on', 'up 4', {'opacity': 0}]), {'waitmove': True},
+        S('$game_map.need_refresh = true')])]
+    return [there(ILA, (60, 12), 'ILANA', 'left', seven, eight, flag), there(GAR, (58, 12), 'Followers/GARDEVOIR', 'left', seven, eight, flag),
+            there(MAS, (59, 12), 'Followers/MASCHIFF', 'right', seven, eight, flag, step_anime=True)] + \
+        spots('RB Lake Sallow walkway', [(x, 15) for x in (60, 61, 62, 63)], seven, eight, flag, scene)
+
+
+# ---- 4: Prism Falls ------------------------------------------------------------------------------------------------------------------------
+# Tessa ran on ahead out of the Rootdeep and has stopped at the water. The fall is the map's own, played backwards (Cutscenes 027).
+def prism_falls():
+    TES, RIP, flag = 'RB Tessa (Prism Falls)', 'RB Ripple (Prism Falls)', 'rb_anom_prism'
+    start, until = step('RB_CH9_STEP', 1), step('RB_CH9_STEP', 2)
+    up = lambda x: MV(TES, ['through_on', {'speed': 5}, 'left %d' % (43 - x), 'up 5', {'opacity': 0}])
+    scene = [IF('!pfm?(:%s)' % flag, [
+        S('pfm_set(:%s)' % flag),
+        TURN('player', 'right'), SE('Bell'), SHAKE(2, 4, 18), BUBBLE(TES), {'wait': 12},
+        SCROLL(61, 25, 5), {'waitmove': True}, {'wait': 14},
+        SE('Anim/Water2'), S('pf_falls_up(57, 66, 2.0)'), {'wait': 40}, SE('Anim/Water2'), {'wait': 14},
+        P('TESSA', 'shocked', "Hold on, stop! Did the middle waterfall just run UPWARD for two seconds?!"),
+        HOME, {'waitmove': True}, TURN(TES, 'down'), {'wait': 16}, TURN(TES, 'face_player'), {'wait': 8},
+        P('TESSA', 'serious', "My reflection didn't blink when I did. That's the glass behind Elowen, isn't it?"),
+        P('TESSA', 'sad', "Whatever Orin's pulling out of these Plates, it's cracking walls we can't even see yet."),
+        IF('$game_player.x >= 37', [up(35)], [up(38)]),
+        S('$game_map.need_refresh = true')])]
+    return [there(TES, (43, 28), 'TESSA', 'right', start, until, flag), there(RIP, (44, 28), 'pf_hush_ripple', 'down', start, until, flag, step_anime=True)] + \
+        spots('RB Prism Falls stairs', [(x, 27) for x in (35, 36, 37, 38)], start, until, flag, scene)
+
+
+MAPS = {149: sea_cave, 160: ebbmouth, 180: lumen, 220: mirefen, 641: lake_sallow, 681: prism_falls}
+
+
+# What the two scenes stand on: every square somebody walks, and a trigger nobody can get past. (squares, trigger, from, to)
+SQUARES = {
+    641: ([(x, y) for x in (58, 59, 60) for y in (11, 12)] + [(x, y) for x in range(59, 64) for y in (13, 14)] + [(x, 15) for x in range(60, 64)] +
+          [(x, 11) for x in range(59, 64)] + [(x, y) for x in (59, 60) for y in (8, 9, 10)],
+          [(x, 15) for x in range(60, 64)], (61, 23), (60, 1)),
+    681: ([(x, 28) for x in range(35, 44)] + [(x, y) for x in range(35, 39) for y in range(23, 28)], [(x, 27) for x in range(35, 39)], (32, 31), (37, 20)),
+}
+
+
+def squares(mids):
+    """Are they still walkable on the built map? For whoever redraws it. The scenes' own people don't count: they walk through things."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+    os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+    import reach
+    import render
+    import rmarshal
+    ts, bad = render.tilesets(), 0
+    for mid in mids:
+        m = rmarshal.load_file('../maps_out/Data/Map%03d.rxdata' % mid)
+        V = reach.MapView(mid, m, ts[m.tileset_id])
+        need, strip, start, goal = SQUARES[mid]
+
+        def walk(shut):
+            seen, todo = {start}, [start]
+            while todo:
+                for n in V.steps(*todo.pop()):
+                    if n not in seen and n not in shut and (V.ok(n[0], n[1], 0, True) or not V.water(*n)): seen.add(n); todo.append(n)
+            return seen
+        out = sorted(c for c in set(need) if not V.ok(c[0], c[1], 0, True))
+        wrong = (['nobody can stand on %s' % out] if out else []) + ([] if goal in walk(()) else ['no way from %s to %s' % (start, goal)]) + \
+            (['there is a way past the trigger at %s' % (strip,)] if goal in walk(set(strip)) else [])
+        if mid == 681:                                                    # the fall that runs upward is the map's own: an autotile called "Waterfall"
+            names = ts[m.tileset_id]['autotile_names']
+            fall = sum(1 for x in range(57, 67) for y in range(21, 29) if any('Waterfall' in names[int(t) // 48 - 1] for t in V.L[:, y, x] if 48 <= t < 384))
+            wrong += [] if fall >= 30 else ['only %d squares of waterfall between columns 57 and 66' % fall]
+        bad += len(wrong)
+        print('%d %s' % (mid, '; '.join(wrong) if wrong else 'ok: %d squares, and no way past the trigger' % len(set(need))))
+    return bad
 
 
 def main():
     for mid, make in sorted(MAPS.items()): SL.patch(spec_of(mid), mid, make(), tag=TAG)
-    print('story_zzz_sightings: 3 sightings and the boardwalk on %s' % ', '.join(map(str, sorted(MAPS))))
+    print('story_zzz_sightings: 4 sightings, the boardwalk and Lake Sallow on %s' % ', '.join(map(str, sorted(MAPS))))
 
 
 if __name__ == '__main__':
+    if '--squares' in sys.argv:
+        bad = squares([int(a) for a in sys.argv[2:]] or sorted(SQUARES))
+        print('sightings --squares: %s' % ('FAIL (%d)' % bad if bad else 'ok'))
+        sys.exit(1 if bad else 0)
     main()

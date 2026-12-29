@@ -1764,11 +1764,16 @@ events:
   name: North Lane Shed Door
   at: [32, 16]
   pages:
-  - trigger: action
+  - trigger: touch
+    through: true
     move: fixed
     commands:
     - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
     - Locked. Through the frosted glass you can see coiled nets and dry rope stacked to the rafters.
+    - move:
+        who: player
+        route: [dir_fix_on, backward, dir_fix_off]
+        wait: true
   story: act1_overhaul
 - type: event
   name: Inn Side Shed Door
@@ -2879,7 +2884,7 @@ events:
               route: [face_player]
               wait: true
           - if: pf_chose?(:ch20_door, :alone)
-            then: ['\pf[TESSA,neutral]Tessa: You took that breach solo so none of us bled. Just don''t you dare turn into a statue on me.']
+            then: ['\pf[TESSA,neutral]Tessa: You trusted us with the stands and held that floor solo. Don''t turn into a statue on me.']
             else: ['\pf[TESSA,happy]Tessa: Don''t get misty on my pier. Next boat out, I''m taking Saltmere''s circuit from scratch.']
           - move:
               who: RB Reid (epilogue)
@@ -2917,7 +2922,7 @@ events:
               route: [face_player]
               wait: true
           - if: pf_chose?(:ch20_door, :alone)
-            then: ['\pf[TESSA,neutral]Tessa: You took that breach solo so none of us bled. Just don''t you dare turn into a statue on me.']
+            then: ['\pf[TESSA,neutral]Tessa: You trusted us with the stands and held that floor solo. Don''t turn into a statue on me.']
             else: ['\pf[TESSA,smug]Tessa: Took every stubborn baker, miner, and courier in Velmora—and one rookie who wouldn''t fold.']
           - move:
               who: RB Reid (epilogue)
@@ -2961,7 +2966,7 @@ events:
               route: [face_player]
               wait: true
           - if: pf_chose?(:ch20_door, :alone)
-            then: ['\pf[TESSA,neutral]Tessa: You took that breach solo so none of us bled. Just don''t you dare turn into a statue on me.']
+            then: ['\pf[TESSA,neutral]Tessa: You trusted us with the stands and held that floor solo. Don''t turn into a statue on me.']
             else: ['\pf[TESSA,serious]Tessa: Ferry boards in ten. You took the watch so we stayed free—just don''t turn into Orin.']
           - move:
               who: RB Reid (epilogue)
