@@ -390,7 +390,7 @@ def build_map(spec, ctx):
     # with a picture and a name and nothing to run; plugins/Prismfall Core/104_MapLife.rb does the rest.
     if os.path.exists(LIFE.file(mid)):
         import render as R
-        events.update(LIFE.events(mid, layers, R.tilesets()[spec['_tileset']], set(occupied), nid, warn=lambda m_: ctx.warn(mid, m_)))
+        events.update(LIFE.events(mid, layers, R.tilesets()[spec['_tileset']], LIFE.others(events.values()), nid, warn=lambda m_: ctx.warn(mid, m_)))
     bgm = spec.get('bgm', '')
     m = G.rmap(spec['_tileset'], W, H, G.table3(layers), events, bgm=bgm, encounter_step=spec.get('encounter_step', 30))
     check_reach(spec, ctx, m)

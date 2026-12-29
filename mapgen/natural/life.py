@@ -11,6 +11,7 @@ An event is a picture and a name, nothing more: through, no commands.  The name 
     Life:WINGULL 1 flies pts=40,26;52,23;58,34 face=4
     Life:KRABBY 2 grazes yard=00e7c4 face=2          the squares round home it may stand on: 5 by 5, a bit each, from the top left
     Life:KRABBY 1 bolts shy=3 face=2
+    Life:LECHONK 2 walks way=L6.R6. kin=1 face=4     with the others of kin 1: they set out together, keep one pace, and wait for each other at the rests
 """
 import os, re
 from heapq import heappop, heappush
@@ -49,9 +50,9 @@ def load(mid):
 
 
 class Ground:
-    """what a Pokemon can stand on: L the three layers, ts the tileset, taken the squares that have something on them"""
-    def __init__(self, L, ts, taken=()):
-        self.L, self.H, self.W, self.taken = L, L.shape[1], L.shape[2], set(taken)
+    """what a Pokemon can stand on: L the three layers, ts the tileset, evs everything else on the map, [(x, y, name, direction)]: it keeps off their squares, and out of the way a trainer is looking"""
+    def __init__(self, L, ts, evs=()):
+        self.L, self.H, self.W, self.saw = L, L.shape[1], L.shape[2], sights(evs); self.taken = {(e[0], e[1]) for e in evs}
         self.pas, self.pri, self.tag = ts['passages'], ts['priorities'], ts['terrain_tags']
 
     def on(self, x, y): return 0 <= x < self.W and 0 <= y < self.H
@@ -82,7 +83,7 @@ class Ground:
     def step(self, x, y, k, wet):
         """can it go one square that way?"""
         dx, dy, d = WAY[k]; ok = self.water if wet else self.land
-        return ok(x, y, 1 << d // 2 - 1) and ok(x + dx, y + dy, 1 << (10 - d) // 2 - 1) and (x + dx, y + dy) not in self.taken
+        return ok(x, y, 1 << d // 2 - 1) and ok(x + dx, y + dy, 1 << (10 - d) // 2 - 1) and (x + dx, y + dy) not in self.taken and (x + dx, y + dy) not in self.saw
 
     def straight(self, a, b, wet):
         for first in ('x', 'y'):
@@ -136,29 +137,61 @@ def legs(l):
     p += [p[0]] if ring else p[-2::-1]; return list(zip(p, p[1:]))
 
 
-def name(l, n, g):
+def kin(alive):
+    """{place in the list: which family}: the ones drawn side by side, setting out the same way on ways the same length, are together: a mother and her young, three in a line.  Not the ones that only shuffle on the spot"""
+    far = lambda l: sum(abs(a[0] - b[0]) + abs(a[1] - b[1]) if l['does'] != 'flies' else ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** .5 for a, b in legs(l)); out = {}; n = 0
+    def off(l): (x, y), (u, v) = legs(l)[0]; return (np.sign(u - x), 0) if abs(u - x) >= abs(v - y) else (0, np.sign(v - y))                        # which way it sets out
+    who = [i for i, l in enumerate(alive) if l['does'] in ('walks', 'swims', 'flies') and l['path'] and far(l) >= 8]
+    for i in who:
+        for j in who:
+            a, b = alive[i], alive[j]
+            if j <= i or a['does'] != b['does'] or off(a) != off(b) or len(legs(a)) != len(legs(b)) or max(abs(a['at'][k] - b['at'][k]) for k in (0, 1)) > 3 or abs(far(a) - far(b)) > max(3, .15 * far(a)): continue
+            if i not in out and j in out: out[i] = out[j]
+            elif i not in out: n += 1; out[i] = n
+            out[j] = out[i]
+    return out
+
+
+def name(l, n, g, k=0):
     """what the event is called, which is all the game knows about it; raises ValueError if it can't be done"""
     x, y = l['at']; d = l['does']; f = [' face=%d' % FACE[l['face']]]
     if d in ('walks', 'swims'):
         w = ''
         for a, b in legs(l):
             s = g.way(a, b, d == 'swims')
-            if s is None: raise ValueError('no way from %d,%d to %d,%d' % (*a, *b))
+            if s is None: raise ValueError('no way from %d,%d to %d,%d%s' % (*a, *b, ' that nobody waiting to battle is looking down' if Ground(g.L, dict(passages=g.pas, priorities=g.pri, terrain_tags=g.tag)).way(a, b, d == 'swims') is not None else ''))
             w += s + ('.' if s else '')
         f.insert(0, ' way=' + short(w))
     elif d == 'flies': f.insert(0, ' pts=' + ';'.join('%d,%d' % tuple(p) for p in [(x, y)] + list(l['path'])))
     elif d == 'grazes': f.insert(0, ' yard=%06x' % g.yard(x, y))
     elif d == 'bolts': f.insert(0, ' shy=%d' % l.get('shy', 3))
+    if k: f.insert(1, ' kin=%d' % k)
     return 'Life:%s %d %s%s' % (l['who'], n, d, ''.join(f))
 
 
-def events(mid, L, ts, taken, first, warn=lambda m: None):
-    """{id: event} for everybody on the map, numbered from `first`"""
+def others(evs):
+    """everything on a built map but these: [(x, y, name, direction)], a line for each way one of them can be found looking"""
+    return [t for e in evs if not e.name.startswith('Life:') for t in sorted({(e.x, e.y, e.name, p.graphic.direction if p.graphic.character_name else 0) for p in e.pages})]
+
+
+def reach(L, ts, evs):
+    """the ground people walk on: all that hangs together with a way in or out, or with somebody who's waiting to battle"""
+    g = Ground(L, ts); at = [(e.x + i, e.y + j) for e in evs if re.search(r'trainer\(', e.name, re.I) or any(c.code == 201 for p in e.pages for c in p.list) for i, j in ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0))]
+    got = {p for p in at if g.land(*p)}; q = list(got)
+    while q:
+        x, y = q.pop()
+        for k, (dx, dy, _d) in WAY.items():
+            if (x + dx, y + dy) not in got and g.step(x, y, k, False): got.add((x + dx, y + dy)); q.append((x + dx, y + dy))
+    return got
+
+
+def events(mid, L, ts, evs, first, warn=lambda m: None):
+    """{id: event} for everybody on the map, numbered from `first`; evs: everything else on it, as others() tells it"""
     import rpg as G
-    g = Ground(L, ts, taken); n = {}; out = {}
-    for l in load(mid):
+    g = Ground(L, ts, evs); n = {}; out = {}; them = load(mid); fam = kin(them)
+    for j, l in enumerate(them):
         n[l['who']] = n.get(l['who'], 0) + 1; x, y = l['at']; d = l['does']
-        try: s = name(l, n[l['who']], g)
+        try: s = name(l, n[l['who']], g, fam.get(j, 0))
         except ValueError as e: warn('LIFE %s at %d,%d: %s' % (l['who'], x, y, e)); continue
         pg = G.page(gfx=G.graphic('Followers/' + l['who'], FACE[l['face']]), through=True, step_anime=d not in ('sleeps',), on_top=d == 'flies', speed=2 if d in ('walks', 'grazes', 'swims') else 3)
         out[first] = G.event(first, s, x, y, [pg]); first += 1
@@ -177,7 +210,7 @@ def sights(evs):
 
 def faults(alive, L, ts, evs, reached=None):
     """everything wrong with a map's list, in words.  evs: [(x, y, name, direction)] of everything else on the map"""
-    g = Ground(L, ts, {(e[0], e[1]) for e in evs}); saw = sights(evs); out = []; at = set()
+    g = Ground(L, ts, evs); saw = g.saw; out = []; at = set()
     if len(alive) > most(g.W, g.H): out.append('LIFE %d of them, and %d is the most a map this size takes' % (len(alive), most(g.W, g.H)))
     for l in alive:
         (x, y), d = l['at'], l['does']; say = lambda t: out.append('LIFE %s at %d,%d: %s' % (l['who'], x, y, t)); n = len(out)

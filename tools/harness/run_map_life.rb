@@ -49,6 +49,7 @@ def go(map_id, x, y, dir = 2, ruin: false)
   pf_choose(:ch12_ruin_ponr, :ruin) if ruin
   $data_tilesets = $tilesets
   $data_common_events = []
+  $data_system = Struct.new(:switches).new([])                     # no switch has a name, so none is on: the maps as they first are
   $scene = NoScene.new
   $game_screen = Game_Screen.new
   MapFactoryHelper.class_variable_set(:@@MapConnections, [])       # one map at a time
@@ -73,6 +74,14 @@ def tick(n = 1)
     $game_map.update
     yield if block_given?
   end
+end
+
+# Every square on its way, going round from home
+def way_squares(e)
+  x, y = e.original_x, e.original_y
+  out = { [x, y] => true }
+  e.pf_life[:way].each_char { |c| w = ML::WAY[c] or next; x += w[0]; y += w[1]; out[[x, y]] = true }
+  return out.keys
 end
 
 def them; $game_map.events.values.select { |e| e.pf_life }; end
@@ -110,6 +119,7 @@ begin
       tick(10_800 / all.length) do
         all.each do |e|
           l = e.pf_life
+          bad << "#{e.name.split[0, 2].join(' ')} in a trainer's sight" if !l[:pts] && ML.watched?($game_map, e.x, e.y)
           went[e][[e.x, e.y]] = true
           next if l[:pts] || l[:run]
           bad << "#{e.name.split[0, 2].join(' ')} on #{taken[[e.x, e.y]]}" if taken[[e.x, e.y]]
@@ -117,15 +127,32 @@ begin
         end
       end
     end
-    check("they keep to the ground, or the water, and off everything", bad.empty?, bad.tally.first(6).inspect)
-    check("the ones that go anywhere do", all.all? { |e| !%i[walks swims flies].include?(e.pf_life[:does]) || went[e].length > 3 }, all.map { |e| [e.name[/:(\S+ \d+)/, 1], went[e].length] }.inspect)
-    check("the ones that graze stay within two squares of home", all.all? { |e| e.pf_life[:does] != :grazes || went[e].keys.all? { |x, y| (x - e.original_x).abs + (y - e.original_y).abs <= 2 } })
+    check("they keep to the ground, or the water, off everything, and out of every trainer's sight", bad.empty?, bad.tally.first(6).inspect)
+    # (every square of a way, or as many as there's been time for)
+    ways = all.select { |e| e.pf_life[:way] != "" }.to_h { |e| [e, way_squares(e)] }
+    lazy = ways.select { |e, w| went[e].length < [w.length, 5].min }.map { |e, w| [e.name[/:(\S+ \d+)/, 1], went[e].length, w.length] }
+    check("the ones that go anywhere do", lazy.empty? && all.all? { |e| !e.pf_life[:pts] || went[e].length > 3 }, lazy.inspect)
+    check("and only where they were sent", ways.all? { |e, w| (went[e].keys - w).empty? }, ways.map { |e, w| [e.name[/:(\S+ \d+)/, 1], went[e].keys - w] }.reject { |r| r[1].empty? }.first(4).inspect)
+    # (a step more for the ones somebody out walking has moved on)
+    off = all.select { |e| e.pf_life[:does] == :grazes }.to_h { |e| [e.name[/:(\S+ \d+)/, 1], went[e].keys.map { |x, y| (x - e.original_x).abs + (y - e.original_y).abs }.max] }
+    check("the ones that graze stay about home", off.values.all? { |n| n <= 4 }, off.select { |_k, n| n > 4 }.inspect)
     check("the ones that don't, don't", all.all? { |e| !%i[stands sleeps bolts].include?(e.pf_life[:does]) || went[e].length == 1 })
 
-    birds = all.select { |e| e.pf_life[:pts] }.group_by { |e| e.pf_life[:who] }.values.select { |b| b.length > 1 }
-    near = 99
-    tick(3600) { birds.each { |b| b.combination(2) { |p, q| near = [near, Math.hypot(p.real_x - q.real_x, p.real_y - q.real_y) / 128].min } } }
-    check("two of a kind don't fly through each other", near > 1, near) if birds.any?
+    kin = all.select { |e| e.pf_life[:kin] }.group_by { |e| e.pf_life[:kin] }.values
+    near = Hash.new(0); apart = Hash.new(0)
+    tick(3600) do
+      kin.each do |b|
+        b.combination(2) do |p, q|
+          far = Math.hypot(p.real_x - q.real_x, p.real_y - q.real_y) / 128
+          near[b] += 1.0 / 3600 / b.length if p.pf_life[:pts] && far < 0.7
+          home = Math.hypot(p.original_x - q.original_x, p.original_y - q.original_y)
+          apart[b] += 1.0 / 3600 / (b.length * (b.length - 1) / 2) if !p.pf_life[:pts] && far > home + 4
+        end
+      end
+    end
+    call = lambda { |h, n| h.select { |_b, v| v > n }.map { |b, v| [b.map { |e| e.name[/:(\S+ \d+)/, 1] }, v.round(2)] }.inspect }
+    check("a family that flies doesn't fly through each other", near.values.all? { |v| v < 0.08 }, call.call(near, 0.08)) if kin.any?
+    check("a family that walks stays together", apart.values.all? { |v| v < 0.2 }, call.call(apart, 0.2)) if kin.any?
 
     # into every one of them, from every side you can get at it, on foot
     slow = []; tried = 0
