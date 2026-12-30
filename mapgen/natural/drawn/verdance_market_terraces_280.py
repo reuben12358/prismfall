@@ -61,16 +61,19 @@ def deck(x0, x1, y0, y1):
     m = np.zeros((h.H, h.W), bool); m[y0 - 1:y1 + 2, x0:x1 + 1] = True; s = shapes(m)
     h.clear(x0, y0, x1, y1); h.raws += [(z, x, y, int(PALE + s[y, x]) if z == 0 else 0) for y in range(y0, y1 + 1) for x in range(x0, x1 + 1) for z in (0, 1, 2)]
 deck(43, 47, 49, 57); h.raws += [(z, x, 48, int(PALE) if z == 1 else 0) for x in range(43, 48) for z in (1, 2)]; h.planks(62, 45, 64, 53, 'pier')
-# ---- the city wall, and the Queen's: cut from the two gatehouses, so it's the same stone
+# ---- the city wall, and the Queen's: the same stone as the two gatehouses.  The ivy's where they climb it
 G6 = K.STAMPS['gt_gate6']['layers']; K.STAMPS['vt_tower'] = dict(K.STAMPS['gt_gate6'], w=3, layers=[[r[:3] for r in L] for L in G6])
+IVY = {12, 16, 28, 44, 60, 72, 76, 88, 100}
 def curtain(x0, x1, y):
     for x in range(x0, x1 + 1):
-        for j, t in enumerate(((20606, 20607, 20608, 20609)[x % 4], 20613, 20618, 20618, 20647)): h.raws += [(0, x, y + j, K.SH_GRASS[0][0] if j == 0 else 20594), (1, x, y + j, 4853 if j == 0 else t), (2, x, y + j, t if j == 0 else 0)]
+        W5 = K.STAMPS['gt_wall_l2' if x // 4 * 4 + (y == 5) * 8 in IVY else 'gt_wall_l']['layers']
+        for j in range(5): t = W5[2 if j < 2 else 1][j][x % 4]; h.raws += [(0, x, y + j, K.SH_GRASS[0][0] if j == 0 else t if j > 1 else W5[1][2][x % 4]), (1, x, y + j, 4853 if j == 0 else t), (2, x, y + j, t if j == 0 else 0)]
     h.clear(x0, y, x1, y + 4)
 curtain(0, 31, 82); curtain(42, 103, 82); curtain(52, 64, 5); curtain(77, 103, 5)
-for x in (9, 22, 51, 68, 83, 97): h.put('vt_tower', x, 79)
-for x in (52, 86, 98): h.put('vt_tower', x, 2)
-CATHEDRAL = set(range(22337, 22424)); h.lay(280, 10, 17, 23, 25, skip=set(range(384, 65536)) - CATHEDRAL)
+h.raws += [(1 if j < 2 else 0, x, y + j, K.STAMPS['gt_wall_l']['layers'][2 if j < 2 else 1][j][x % 4]) for x, y in ((32, 82), (41, 82), (65, 5), (76, 5)) for j in range(5)]                # and on behind the towers of the gates
+for x in (9, 22, 51, 68, 83, 97): h.put('vt_tower' if x in (9, 83) else 'gt_post_l', x, 79)                  # two of them have had a tree come up through the roof
+for x in (52, 86, 98): h.put('vt_tower' if x == 98 else 'gt_post_l', x, 2)
+h.lay(280, 10, 17, 23, 25, only=['cv_lantern'])                                  # the cathedral, where it's always stood
 h.house('cv_pc', 50, 65); h.house('cv_mart', 70, 60); h.put('gt_gate6', 65, 2); h.put('gt_gate4', 32, 79)
 for n, x, y in (('th_d', 7, 37), ('th_c', 13, 37), ('th_u', 22, 37), ('th_b', 26, 37), ('th_a', 8, 44), ('th_aj', 14, 44), ('th_w', 20, 44), ('th_s', 26, 44), ('th_t', 29, 44), ('th_j', 34, 44), ('th_g', 52, 33), ('th_x', 60, 33), ('th_al', 83, 33), ('th_ac', 91, 33),
                 ('th_ap', 7, 64), ('gl_flat1', 14, 63), ('th_q', 23, 64), ('th_k', 40, 63), ('th_ak', 8, 73), ('wh_c', 13, 73), ('th_h', 18, 73), ('new_flat', 24, 72), ('th_m', 30, 73),
