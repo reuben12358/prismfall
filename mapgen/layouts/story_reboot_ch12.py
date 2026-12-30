@@ -99,6 +99,12 @@ def veiled_throne():
         P('ORIN', 'neutral', "You kept the roof from caving in, Harlan. Nobody else in Velmora could have—that's why I came alone."),
         P('ORIN', 'serious', "Twelve years of watching the Plates bleed quieter every winter. You call that balance—I call it hospice care."),
         P('HARLAN', 'angry', "Draining outer towns, waking Kyogre under Lake Rime—that's your damn cure, Orin?!"),
+        # Orin's forty years, to his face, and what Zygarde has been doing with twelve of them (PF-78, SCRIPTBOOK 2.2; Gemini's words)
+        P('HARLAN', 'angry', "I pulled the sealed harbour ledger from forty years ago, Orin. Your initials on Saltmere."),
+        N('Champion Harlan', "You bled the Tide Stone to feed Zenith's first grid, and left Zygarde holding the seam!"),
+        P('HARLAN', 'sad', "Twelve years my partner fed its cells into the seam so Antumbra wouldn't tear open."),
+        P('ORIN', 'deadpan', "Zenith's clinics were freezing shut, Harlan. I chose living wards over a coastal relic."),
+        P('ORIN', 'neutral', "You stitched my leak with your partner's hide. I built a vessel to stop the bleeding."),
         P('ORIN', 'neutral', "A cage keeps people breathing until spring. Pride won't warm a drowned harbour, old friend."),
         P('ORIN', 'serious', "I didn't walk up these glass stairs to win an argument. I came for the Mind Plate."),
         SE('Anim/HyperBeam'), {'wait': 20},
