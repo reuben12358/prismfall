@@ -79,7 +79,7 @@ for x, y in ((28, 14), (29, 15), (28, 16), (30, 14), (31, 16)): P('nt_log', x, y
 P('nt_log', 25, 9); P('nt_log', 32, 12)
 # ---- ladder-town.  The roofs are copper, and the nearer the falls the longer they've been wet: brown, turning, green
 h.house('gl_shed', 15, 30); P('turn_flat', 18, 35); P('turn_shed', 26, 19); P('cu_shed', 31, 19); P('cu_flat', 36, 25); P('turn_shed', 56, 25)
-h.raws += [(2, 30, y, K.P1('cv_ladder_q')) for y in (26, 27)] + [(2, 34, y, K.P1('cv_ladder_q')) for y in (44, 45, 46)]
+h.raws += [(2, 30, y, K.P1('cv_ladder_q')) for y in (26, 27)]             # (there was one at 34, 44 to 46 too: it went straight past the Bog Steps)
 P('hb_washline', 25, 28); h.tile('dl_post', (45, 42), (49, 42)); h.tile('dl_cloth_b0', (46, 42), (48, 42)); h.tile('dl_cloth_b1', (47, 42)); P('hb_barrel2', 25, 40); P('hb_barrels', 60, 29); P('hb_barrel2', 19, 29); P('fw_brazier', 20, 33); P('fw_brazier', 24, 32); P('hb_boat1', 43, 30); P('hb_boat3', 33, 37)
 # ---- the sluices
 for x in (31, 34, 37, 40): h.tile('cv_sluice_hi', (x, 56))
