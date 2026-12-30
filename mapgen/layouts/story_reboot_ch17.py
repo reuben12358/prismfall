@@ -144,6 +144,11 @@ def gloaming():
         P('CELESTINE', 'neutral', "Our Pixie Plate has been drifting into sleep for a century—and not one branch of Gloamwood withered."),
         P('CELESTINE', 'happy', "Instead, the roots grew deeper to drink ordinary rain. The forest learned to breathe on its own."),
         P('CELESTINE', 'serious', "Director Orin treats Velmora like a frail child that must be chained to miracles or die. He is wrong."),
+        # and what the roots remember of him (PF-78, SCRIPTBOOK 2.3; Gemini's words)
+        P('CELESTINE', 'sad', "Gloaming's root-logs match Mirefen and Lucent. The Tide Stone didn't fade from age."),
+        N('Celestine', "Forty years ago, Orin drained it himself to feed Zenith's first winter grid."),
+        P('CELESTINE', 'deadpan', "When Antumbra's seam frayed from that pull, Crownhaven wrote a standing order."),
+        N('Celestine', "If cracks reach Elowen, they blast the Gates shut and bury everyone behind the glass."),
         P('CELESTINE', 'serious', "Return all seventeen Plates freely to Arceus, and the land softens gently across generations."),
         P('CELESTINE', 'neutral', "Nothing breaks overnight. Only cages break when they're pulled too tight."),
         S('pfm_set(:rb_ch17_proof_seen)'),

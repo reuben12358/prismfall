@@ -61,7 +61,7 @@ class << DemoRun
     [:ebbwater,  3, 3, 160, "RB Veiled woman (Ebbmouth)"],
     [:fountain,  4, 0, 180, "RB Woman in earmuffs (Lumen)"],
     [:boardwalk, 7, 0, 220, "RB East boardwalk 2"],
-    [:sallow,    7, 0, 641, "RB Lake Sallow walkway 2"],
+    [:sallow,    7, 0, 641, "RB Lake Sallow shore 2"],
     [:fallsup,   9, 1, 681, "RB Prism Falls stairs 2"],
     [:tessa1,    1, 9, 541, "RB Tessa (check)"],
     [:gossamer,  2, 0, 524, "RB Tamsin"],

@@ -162,6 +162,7 @@ def play(map, name, *picks)
   return Play.new(map, e, picks).run
 end
 def words(r); return r.said.join(" "); end
+REFUSE = "Refuse Orin's seat — fight for Velmora's Open Sky"                     # Chapter 20: no, as it stands on the button
 C = lambda { |k| Prismfall::Choices.get(k) }
 
 begin
@@ -480,7 +481,7 @@ begin
     %i[rb_ch20_tag_done rb_ch20_orin_done].each { |f| pfm_set(f, false) }                 # map flags outlive fresh
     pfm_set(:sq_bone_carters_banner_done, banner)
     $played.clear
-    play(491, "RB Crucible finale (Altar Stage)", *picks, "Refuse Orin's seat — fight for Velmora's Open Sky")
+    play(491, "RB Crucible finale (Altar Stage)", *picks, REFUSE)
   end
   fights = lambda { $played.grep(/SOLIS|ILANA/).map { |s| s.scan(/:(DOCTOR_SOLIS|FIXER_ILANA), "[^"]+", (\d+)/).map { |w, v| [w[/SOLIS|ILANA/], v.to_i] } } }
   r = dais.call(carer, false)
@@ -567,7 +568,7 @@ begin
   got = late.to_h { |say, held| t = words(tell.call(held.reject { |k, _v| k.to_s[/\d+/].to_i > 8 }, { 102 => 9, 158 => 0 }, 680, "RB Mandate Call")); [say, late.keys.select { |k| t.include?(k) }] }
   check("after Chapter 8, in the Rootdeep: they're in the game this time", got.all? { |say, said| said == [say] }, got.inspect)
   # Lake Sallow and Prism Falls: once, in their own chapter, and not before or after
-  { 641 => ["RB Lake Sallow walkway 1", :rb_ilana_ch7_sallow, "drags home every limping stray", { 102 => 7 }, [{ 102 => 6 }, { 102 => 8 }]],
+  { 641 => ["RB Lake Sallow shore 1", :rb_ilana_ch7_sallow, "drags home every limping stray", { 102 => 7 }, [{ 102 => 6 }, { 102 => 8 }]],
     681 => ["RB Prism Falls stairs 3", :rb_anom_prism, "run UPWARD for two seconds", { 102 => 9, 158 => 1 }, [{ 102 => 9, 158 => 0 }, { 102 => 9, 158 => 2 }]] }.each do |map, (strip, flag, say, now, never)|
     off = never.map { |v| pfm_set(flag, nil); words(tell.call({}, v, map, strip)) }
     pfm_set(flag, nil)
@@ -616,6 +617,18 @@ begin
   kind = carer.merge(:ch6_mirefen_strike => :convoy, :ch9_siege => :vault, :ch10_mila_split => :stop_solis)                    # kind everywhere but the three places it counted
   check("  and nobody, if no town turned out", (fresh(kind.merge(:ch12_ruin_ponr => :canon)); B.lead == :people && EE.empty_ring?) && dawn.call(kind, :together).empty?, [B.score, T.turned_out].inspect)
   check("  on Ruin nobody says a word", dawn.call(carer, :together, :ruin).empty?)
+
+  puts "== PF-78: Orin's forty years (REVIEW 92), one after another, and nobody misses one"
+  one = words(tell.call({}, { 102 => 6, 155 => 1 }, 220, "RB Mirefen standoff 1"))
+  check("Mirefen: the clerk's folio, before you're asked anything", one.include?("signed 'O.V.'.") && one.index("O.V.") < one.index("three Bone-Char Filter Towers") && $game_variables[155] == 2, one[-300..])
+  one = words(tell.call({ :ch2_moths => :them }, { 102 => 12, 161 => 1 }, 349, "RB Throne climax 2", "Harlan."))
+  check("the throne: the ledger, and what Zygarde has done for twelve years, before the Plate", one.index("sealed harbour ledger").to_i > 0 && one.include?("fed its cells into the seam") && one.index("sealed harbour ledger") < one.index("I came for the Mind Plate"), one[0, 300])
+  pfm_set(:rb_ch17_proof_seen, nil)
+  one = words(tell.call({ :ch8_reids_bridge => :turn_in, :ch12_ruin_ponr => :canon }, { 102 => 17, 166 => 0 }, 440, "RB Celestine (Great Tree)"))
+  check("Gloaming: whose hand it was, and Crownhaven's order", one.include?("Orin drained it himself") && one.include?("they blast the Gates shut"), one[0, 300])
+  fresh(carer.merge(:ch12_ruin_ponr => :canon), 102 => 20, 169 => 0); pfm_set(:rb_ch20_tag_done); pfm_set(:rb_ch20_orin_done, nil)
+  one = words(play(491, "RB Crucible finale (Altar Stage)", REFUSE))
+  check("the Altar: he says it himself, before he asks you", one.include?("Forty winters ago") && one.index("I tapped the Tide Stone") < one.index("Take the seat beside me"), one[0, 300])
 
   puts "== the rules of the house"
   mine = [[130, "RB Tessa (Loomhouse)"], [130, "RB Moth (Loomhouse)"], [308, "RB Kyogre (IceVault)"], [308, "RB Anja (IceVault)"], [349, "RB Mila (Throne)"], [349, "RB Zygarde small (Throne)"],
