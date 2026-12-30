@@ -112,14 +112,15 @@ For a built row the check has to find the words in the file. For a paper row it 
 | Ilana wrong about the Crucible, on the bridge | built | `rb_ilana_ch8_seen` | `mapgen/layouts/story_reboot_ch8.py` |
 | Ilana, her Gardevoir and a burned Maschiff at Lake Sallow, in Chapter 7. Nothing to do with the Directorate | built | `rb_ilana_ch7_sallow` | `maps_out/Data/Map641.rxdata` |
 | The fall that runs upward, at Prism Falls, in Chapter 9. It isn't one of the three sightings | built | `rb_anom_prism` | `maps_out/Data/Map681.rxdata` |
+| Orin's forty years, 1: the manifest a clerk drops in Mirefen, with his initials on it | built | `Saltmere Tide Stone siphon transfer` | `maps_out/Data/Map220.rxdata` |
+| 2: Harlan puts the ledger to him at the throne, and says what Zygarde has done for the seam for twelve years | built | `left Zygarde holding the seam` | `maps_out/Data/Map349.rxdata` |
+| 3: Celestine's root-logs name him, and she tells you Crownhaven's order to blast the Gates | built | `Orin drained it himself` | `maps_out/Data/Map440.rxdata` |
+| 4: he says so himself, before he offers you the seat | built | `I tapped the Tide Stone` | `maps_out/Data/Map491.rxdata` |
 | A night by the fire after the war | built | `def camp` | `mapgen/layouts/story_reboot_ch18.py` |
 | The Altar Floor | built | `setBattleRule("field", :ALTAR_FLOOR)` | `plugins/Prismfall Bosses/122_Boss_ArceusEighteen.rb` |
 | On Ruin the Altar Floor is cold: no Plate to take up, and no gift | built | `goes cold on the stone` | `plugins/Prismfall Field Effects/150_Field_AltarFloor.rb` |
 | A friend says something before the Dawn | built | `BeforeTheDawn` | `plugins/Prismfall Cutscenes/026_RebootStaging_Hooks.rb` |
 | The Altar Floor's own picture | paper | `field_altar_floor` | `plugins/Prismfall Field Effects/150_Field_AltarFloor.rb` |
-| **Orin's forty years**: that he drained the Tide Stone. The manifest in Mirefen, the ledger at the throne, Celestine's logs, and Orin saying so | paper | `(?i)forty (years\|winters) ago` | `mapgen/layouts/story_reboot_ch6.py`, `mapgen/layouts/story_reboot_ch12.py`, `mapgen/layouts/story_reboot_ch17.py`, `mapgen/layouts/story_reboot_ch20.py` |
-| **The order to blast the Gates**, told on every route | paper | `(?i)standing order\|blast the gates` | `mapgen/layouts/story_*.py` |
-| **What Zygarde has done for the seam** for twelve years | paper | `(?i)hold(s\|ing)? the seam\|cells? in(to)? the seam` | `mapgen/layouts/story_*.py` |
 | Dr. Solis beside the Ruin player | paper | `P\('SOLIS'` | `mapgen/layouts/story_reboot_ch16.py`, `mapgen/layouts/story_reboot_ch17.py` |
 | Route II | paper | `The Unchained Sky` | `plugins/Prismfall Core/059_RebootLedger.rb` |
 | Route III | paper | `Spring Behind the Glass` | `plugins/Prismfall Core/059_RebootLedger.rb` |
