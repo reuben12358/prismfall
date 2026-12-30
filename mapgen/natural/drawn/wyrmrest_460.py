@@ -62,8 +62,8 @@ roost(30, 25, 3, 3, 0); roost(34, 25, 3, 3); roost(38, 25, 3, 3); roost(42, 25, 
 roost(14, 20, 4, 3, 3, 1); roost(19, 21, 2, 2); roost(64, 21, 3, 2)
 roost(24, 46, 3, 2, 0); roost(42, 47, 3, 2); roost(49, 47, 3, 2); roost(14, 47, 2, 2); roost(72, 47, 3, 2)
 # ---- the wall
-B = (20606, 20609)
-def wall(x0, x1, y): h.raws += [t for x in range(x0, x1 + 1) for t in ((2, x, y - 1, B[x % 2]), (1, x, y, 20594))]
+B = K.STAMPS['gt_wall_e']['layers']
+def wall(x0, x1, y): h.raws += [t for x in range(x0, x1 + 1) for t in ((2, x, y - 1, B[2][0][x % 4]), (1, x, y, B[1][4][x % 4]))]
 wall(6, 13, 19); wall(25, 27, 19); wall(29, 42, 23); wall(47, 53, 23); wall(66, 74, 19)
 P(('cv_lantern', 38, 7), ('wb_long', 6, 8), ('wb_hut', 21, 9), ('wb_gate', 13, 3), ('wb_pc', 11, 29), ('wb_short', 24, 29), ('wb_inn', 34, 28), ('wb_short', 56, 29), ('wb_long3', 66, 30), ('wb_hut', 70, 39), ('gt_gate6', 36, 54), ('wb_hut', 7, 51), ('fw_fall', 21, 64))
 P(('pf_signpost', 56, 14), ('pf_signpost', 20, 34), ('pf_signpost', 36, 15), ('pf_signpost', 59, 17), ('pf_roadstone', 35, 61))

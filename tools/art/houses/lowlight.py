@@ -42,7 +42,7 @@ def cowl(s, x, y0, y1, way=1, hat=True):
     if hat: s.b(min(x, x + way * 3), y0, max(x + 2, x + 2 + way * 3), y0 + 2, 'iron', 2); s.hl(min(x, x + way * 3), max(x + 2, x + 2 + way * 3), y0, 'iron', 1); s.vl(x + 2 + way * 3 if way > 0 else x - 3, y0, y0 + 2, 'dark', 6)
 
 
-def lb_l5a():
+def lb_l5a(there=True):
     """The noodle shop, and three floors of people who can't sleep for it.  She opens when the tram stops and shuts when the pot's empty.  The tin room hung on the front is where she keeps her husband's
     mother, who has the best view in the street and reports on it."""
     s = Board(5, 6, 601); s.wall(s.box(5, 28, 74, 95), 'ox', 'brick', 3, right=5)
@@ -51,16 +51,16 @@ def lb_l5a():
     s.sb(46, 19, 60, 22, 1); s.b(44, 12, 58, 20, 'ash', 3); s.b(45, 13, 57, 18, 'ember', 2); s.hl(45, 57, 13, 'ember', 1); [s.vl(x, 13, 18, 'ash', 3) for x in (49, 53)]; s.hl(44, 58, 20, 'ash', 5)
     for x in (9, 39): s.vl(x, 3, 21, 'wood', 3); s.vl(x + 1, 3, 21, 'wood', 5); s.hl(x - 1, x + 2, 4, 'wood', 3)
     washing(s, 9, 40, 5, [('red', 5, 8), ('cloth', 7, 10), ('navyp', 4, 6), ('gold', 5, 9)])
-    cowl(s, 65, 1, 21, 1); s.dot('cloth', 3, (72, 1), (73, 0), (74, 1), (75, 0))
+    cowl(s, 65, 1, 21, 1); there and s.dot('cloth', 3, (72, 1), (73, 0), (74, 1), (75, 0))
     # the fire stair, on the left
     sash(s, 9, 38, 9, 11, lit=True, who=1); sash(s, 24, 38, 9, 11, lit=False); sash(s, 9, 57, 9, 11, lit=False, dead=False); sash(s, 24, 57, 9, 11, lit=True, curtain='red')
     sash(s, 37, 38, 8, 11, lit=True, blind=4); sash(s, 37, 57, 8, 11, lit=True); escape(s, 6, 33, (49, 69))
     # grandmother's room: tin, on two iron brackets, with its own bit of roof
     s.sb(72, 38, 74, 72, 1); s.sb(52, 66, 74, 70, 2); s.wall(s.box(50, 38, 71, 64), 'ash', 'plank', 2, right=3); s.rows(s.poly((47, 39), (51, 33), (70, 33), (74, 39)), s.X, s.Y - 33, 'tar', 2, kind='seam', ch=6, tw=4, top=0, low=0); s.hl(47, 73, 39, 'ash', 1); s.hl(47, 73, 40, 'dark', 6)
-    s.win(53, 44, 16, 13, 4, 2, 'oak', lit=True, sill=None, curtain='violet'); s.b(63, 50, 66, 55, 'dark', 4); s.b(64, 48, 65, 49, 'cloth', 2); s.b(52, 58, 69, 59, 'ash', 1); s.hl(50, 71, 64, 'ash', 5); s.ln(52, 70, 57, 65, 'iron', 4, 2); s.ln(69, 70, 64, 65, 'iron', 4, 2); s.pot(52, 49, 'red') if 0 else None
+    s.win(53, 44, 16, 13, 4, 2, 'oak', lit=True, sill=None, curtain='violet'); there and (s.b(63, 50, 66, 55, 'dark', 4), s.b(64, 48, 65, 49, 'cloth', 2)); s.b(52, 58, 69, 59, 'ash', 1); s.hl(50, 71, 64, 'ash', 5); s.ln(52, 70, 57, 65, 'iron', 4, 2); s.ln(69, 70, 64, 65, 'iron', 4, 2); s.pot(52, 49, 'red') if 0 else None
     # the shop: a hatch on to the street on one side, stools and steam on the other
     s.b(4, 72, 75, 75, 'wine', 3); s.hl(4, 75, 72, 'wine', 1); s.hl(4, 75, 75, 'wine', 6); s.b(5, 76, 74, 95, 'low', 5); s.sb(5, 76, 74, 77, 1)
-    s.b(8, 78, 29, 88, 'ember', 2); s.b(8, 78, 29, 79, 'ember', 4); s.b(16, 80, 20, 82, 'rose', 1); s.b(15, 78, 21, 79, 'cloth', 0); s.b(15, 83, 21, 88, 'cloth', 1); s.b(23, 84, 28, 88, 'iron', 2); s.hl(22, 29, 84, 'iron', 0); s.dot('cloth', 1, (24, 81), (26, 80), (25, 79), (27, 82), (24, 83)); s.b(6, 89, 31, 91, 'wood', 2); s.hl(6, 31, 89, 'wood', 1); s.hl(6, 31, 91, 'wood', 6); s.b(7, 92, 30, 95, 'wine', 4)
+    s.b(8, 78, 29, 88, 'ember', 2); s.b(8, 78, 29, 79, 'ember', 4); there and (s.b(16, 80, 20, 82, 'rose', 1), s.b(15, 78, 21, 79, 'cloth', 0), s.b(15, 83, 21, 88, 'cloth', 1)); s.b(23, 84, 28, 88, 'iron', 2); s.hl(22, 29, 84, 'iron', 0); there and s.dot('cloth', 1, (24, 81), (26, 80), (25, 79), (27, 82), (24, 83)); s.b(6, 89, 31, 91, 'wood', 2); s.hl(6, 31, 89, 'wood', 1); s.hl(6, 31, 91, 'wood', 6); s.b(7, 92, 30, 95, 'wine', 4)
     for x in (9, 13): s.b(x, 87, x + 2, 88, 'cloth', 0); s.hl(x, x + 2, 86, 'gold', 1)
     s.door(34, 78, 12, 17, 'wood', arch=0, frame='ash', light=6, step='ash', t=4); s.b(33, 77, 47, 81, 'navyp', 2); [s.vl(x, 78, 82, 'navyp', 5) for x in (37, 42)]; s.dot('cloth', 1, (35, 79), (40, 79), (44, 79))
     s.win(50, 78, 23, 12, 4, 1, 'oak', lit=True, sill='ash'); [(s.b(x, 85, x + 3, 89, 'dark', 4), s.b(x + 1, 83, x + 2, 84, 'dark', 4)) for x in (54, 61, 67)]; s.foot(48, 74, 92, 95, 'ash', 3)
@@ -274,4 +274,80 @@ def lb_l3b():
     return s
 
 
-ALL = dict(lb_l3a=lb_l3a, lb_l3b=lb_l3b, lb_l4a=lb_l4a, lb_l4b=lb_l4b, lb_l5a=lb_l5a, lb_l5b=lb_l5b, lb_l5c=lb_l5c, lb_l5d=lb_l5d, lb_l6a=lb_l6a, lb_l6b=lb_l6b)
+def lb_l6c(there=True):
+    """The practice rooms.  Six of them, let by the hour, and the walls are no thicker than anywhere else.  The one with the trumpet has been asked to do it on the roof.  He's getting better.  They say on
+    the Row that when he gets to the end of it without stopping, something will happen, and there's money on what."""
+    s = Board(6, 7, 641); s.wall(s.box(5, 34, 90, 111), 'ox', 'brick', 2, right=6); s.quoins(90, 48, 88, 1, 'ash', 2)
+    # the tar, and in the middle of the front a gable that goes up in steps
+    tarred(s, 3, 92, 14, 31, 'ox', 3, face=5, teeth=0)
+    s.shade(s.poly((66, 12), (74, 20), (74, 30), (66, 30)), 1)
+    for x0, x1, y in ((30, 65, 27), (34, 61, 20), (38, 57, 13), (42, 53, 7)): s.wall(s.box(x0, y, x1, 40), 'ox', 'brick', 2, right=3); s.b(x0 - 1, y - 1, x1 + 1, y, 'ash', 1); s.hl(x0 - 1, x1 + 1, y - 1, 'ash', 0); s.hl(x0 - 1, x1 + 1, y + 1, 'ash', 5)
+    s.vl(47, 0, 6, 'iron', 2); s.vl(48, 0, 6, 'iron', 4); s.fill(s.disc(48, 3, 2.2), 'brass', 1)
+    m = s.disc(48, 22, 6.6); s.fill(m, 'ash', 1); s.shade(m & (s.X + s.Y > 72), 2); s.fill(s.disc(48, 22, 4.9), 'glow', 1); s.shade(s.disc(48, 22, 4.9) & (s.Y < 20), 1); s.vl(47, 18, 22, 'dark', 5); s.vl(48, 19, 22, 'dark', 5); s.ln(48, 22, 45, 24, 'dark', 5)
+    # himself, on a box, and what he keeps the rain off with
+    s.shade(s.poly((12, 27), (24, 25), (28, 29), (14, 30)), 1); s.b(12, 24, 19, 29, 'wood', 2); s.hl(12, 19, 24, 'wood', 0); s.hl(12, 19, 29, 'wood', 5); s.vl(16, 25, 28, 'wood', 4)
+    if there:
+        s.b(13, 14, 18, 21, 'wine', 2); s.vl(13, 14, 21, 'wine', 1); s.vl(18, 14, 21, 'wine', 4); s.b(13, 22, 14, 24, 'dark', 3); s.b(17, 22, 18, 24, 'dark', 4); s.b(13, 9, 17, 13, 'rose', 1); s.vl(13, 9, 13, 'rose', 2); s.b(12, 7, 17, 9, 'dark', 3); s.hl(12, 17, 7, 'dark', 1); s.dot('dark', 5, (16, 11)); s.b(17, 15, 21, 16, 'wine', 1)
+        s.b(18, 12, 25, 13, 'brass', 1); s.hl(18, 25, 13, 'brass', 3); s.b(26, 10, 27, 15, 'brass', 0); s.vl(27, 10, 15, 'brass', 2); s.b(20, 14, 23, 15, 'brass', 3); s.dot('brass', 0, (20, 11), (22, 11))
+    else: s.b(12, 22, 20, 23, 'brass', 2); s.hl(12, 20, 22, 'brass', 1); s.b(19, 20, 20, 24, 'brass', 1); s.vl(20, 20, 24, 'brass', 3); s.b(14, 24, 17, 24, 'brass', 4)
+    s.vl(6, 3, 26, 'wood', 3); s.vl(7, 3, 26, 'wood', 5); m = s.poly((-1, 9), (3, 3), (8, 1), (15, 2), (21, 7), (21, 9)); s.fill(m, 'teal', 2); s.shade(m & (s.X > 13), 2); s.shade(m & ((s.X == 4) | (s.X == 11)), 1); s.fill(m & s.box(8, 3, 11, 6), 'cloth', 2)
+    # the other end of the roof: a piano nobody could get down the stairs, with a sheet over it, and the cat
+    s.shade(s.poly((87, 22), (90, 24), (90, 29), (74, 29)), 1); s.b(71, 16, 86, 27, 'cloth', 3); s.hl(71, 86, 16, 'cloth', 1); s.b(71, 20, 88, 22, 'cloth', 2); s.hl(71, 88, 20, 'cloth', 0); s.hl(71, 88, 23, 'cloth', 5); [s.vl(x, 24, 27, 'cloth', 5) for x in (74, 79, 83)]; s.b(72, 27, 74, 29, 'oak', 4); s.b(84, 27, 86, 29, 'oak', 5)
+    s.b(76, 12, 82, 15, 'soot', 4); s.b(81, 9, 84, 13, 'soot', 4); s.dot('soot', 4, (81, 8), (84, 8), (75, 14), (74, 13), (74, 12)); s.dot('gold', 0, (82, 11)); s.dot('gold', 1, (84, 11)); s.hl(76, 81, 12, 'soot', 2)
+    # the stair, all the way up the middle: you can see who's going home
+    s.b(39, 42, 56, 87, 'ash', 2); s.vl(39, 42, 87, 'ash', 1); s.vl(56, 42, 87, 'ash', 4); s.b(41, 44, 54, 86, 'lamp', 1); s.b(41, 44, 54, 46, 'lamp', 3); s.shade(s.box(51, 44, 54, 86), 1)
+    for k, y in enumerate((56, 70, 84)): a, b = (41, 54) if k % 2 else (54, 41); s.ln(a, y, b, y - 11, 'oak', 5, 2); s.ln(a, y - 4, b, y - 15, 'oak', 4)
+    for y in (57, 72): s.hl(41, 54, y, 'oak', 3)
+    s.vl(47, 44, 86, 'oak', 4); s.b(43, 61, 45, 66, 'dark', 4); s.b(43, 59, 45, 60, 'dark', 4); s.b(45, 62, 46, 67, 'umber', 3)                                                                                                  # with a cello
+    s.hl(38, 57, 41, 'ash', 0); s.hl(38, 57, 88, 'ash', 1); s.hl(38, 57, 89, 'ash', 6)
+    # two bays in tin, two floors each, one instrument to a window
+    for q, (x0, lit) in enumerate(((9, ((1, 1, 1), (0, 0, 0))), (63, ((1, 1, 0), (1, 1, 1))))):
+        x1 = x0 + 22; s.shade(s.poly((x1 + 1, 48), (x1 + 4, 51), (x1 + 4, 88), (x0 + 4, 93), (x0 + 4, 88), (x1 + 1, 88)), 2); s.fill(s.poly((x0 - 1, 47), (x0 + 4, 41), (x1 - 3, 41), (x1 + 2, 47)), 'tar', 1); s.shade(s.poly((x1 - 6, 41), (x1 - 3, 41), (x1 + 2, 47), (x1 - 3, 47)), 2); s.hl(x0 + 4, x1 - 4, 41, 'ash', 0); s.hl(x0 - 1, x1 + 1, 47, 'ash', 1); s.hl(x0 - 1, x1 + 1, 48, 'dark', 6)
+        mat = 'fir' if q else 'navyp'; s.b(x0, 49, x1, 87, mat, 3); s.b(x0, 49, x0 + 4, 87, mat, 2); s.b(x1 - 4, 49, x1, 87, mat, 5); s.hl(x0, x1, 66, mat, 1); s.hl(x0, x1, 67, mat, 6); s.hl(x0, x1, 85, mat, 1); s.b(x0 + 2, 88, x1 - 2, 90, mat, 5); s.b(x0 + 6, 91, x1 - 6, 91, mat, 6)
+        for f, y in enumerate((51, 69)):
+            for k, (a, w) in enumerate(((x0 + 1, 3), (x0 + 6, 11), (x1 - 3, 3))):
+                on = lit[f][k]; s.b(a, y, a + w - 1, y + 12, 'glow' if on and q == 0 else 'lamp' if on else 'glass', 1 if on else 5); s.hl(a, a + w - 1, y, 'lamp' if on else 'glass', 3 if on else 6); w > 5 and s.vl(a + w // 2, y, y + 12, mat, 5); s.hl(a, a + w - 1, y + 5, mat, 5)
+        s.sb(x0, 49, x1, 50, 1)
+    s.b(17, 58, 19, 63, 'dark', 4); s.b(17, 56, 19, 57, 'dark', 4); s.ln(20, 60, 24, 56, 'umber', 3); s.b(20, 59, 22, 62, 'umber', 2)                                                      # a fiddle
+    m = s.disc(73, 59, 3.4, 4); s.fill(m, 'red', 2); s.hl(70, 75, 57, 'cloth', 0); s.b(76, 58, 78, 63, 'dark', 4); s.b(76, 56, 78, 57, 'dark', 4)                                             # a drum
+    s.b(70, 76, 73, 81, 'dark', 4); s.b(70, 74, 72, 75, 'dark', 4); s.ln(74, 77, 78, 80, 'brass', 1); s.fill(s.disc(78, 80, 2), 'brass', 1); s.b(16, 76, 24, 81, 'cloth', 3); s.dot('dark', 4, (17, 77), (20, 77), (23, 78), (18, 79), (21, 80))                     # a horn; and somebody has left the music in the window
+    # the street door, under a brass horn as long as your arm
+    s.b(4, 92, 91, 94, 'ash', 3); s.hl(4, 91, 92, 'ash', 1); s.hl(4, 91, 94, 'ash', 6); s.sb(5, 95, 90, 96, 1); s.door(49, 96, 13, 15, 'crimson', arch=0, frame='ash', light=6, step='ash', t=3)
+    s.b(36, 96, 38, 97, 'iron', 3); s.vl(33, 96, 99, 'iron', 3); s.vl(42, 96, 99, 'iron', 3); s.b(31, 100, 41, 101, 'brass', 1); s.hl(31, 41, 102, 'brass', 3); s.fill(s.poly((41, 100), (45, 97), (45, 105), (41, 102)), 'brass', 0); s.vl(45, 97, 105, 'brass', 3); s.b(33, 103, 38, 105, 'brass', 3); s.hl(34, 37, 103, 'dark', 5); s.dot('brass', 0, (33, 99), (35, 99), (37, 99))
+    s.win(9, 98, 19, 9, 4, 1, 'oak', lit=True, sill='ash'); s.b(13, 101, 15, 106, 'umber', 2); s.b(20, 100, 22, 106, 'brass', 2); s.dot('brass', 0, (20, 100), (23, 104)); s.win(68, 98, 17, 9, 3, 1, 'oak', lit=False, sill='ash', dead=False)
+    s.foot(5, 47, 108, 111, 'ash', 3); s.foot(65, 90, 108, 111, 'ash', 3)
+    s.outline(); there and s.dot('cloth', 0, (30, 9), (31, 9), (31, 8), (31, 7), (31, 6), (32, 6), (34, 4), (35, 4), (35, 3), (35, 2), (35, 1)); return s
+
+
+# ---------------------------------------------------------------- the same houses on the night it stopped (608).  Nothing's moved.  The lights are out and there's nobody in the windows, and in each there's one
+# thing that was in the middle of being done
+def lb_l3a_d():
+    """The key-cutter's.  There's one half cut, in the vice."""
+    s = lb_l3a(); s.night(); return s
+def lb_l3b_d():
+    """The cousins'.  Somebody had lit the grill."""
+    s = lb_l3b(); s.night(); s.shade(s.box(8, 5, 40, 14) & np.isin(s.m, [MI[k] for k in ('red', 'gold', 'pink', 'glass')]) & s.on, 3); return s
+def lb_l4a_d():
+    """The midwife's.  The white lamp's out."""
+    s = lb_l4a(); s.night(); m = s.box(48, 72, 58, 88) & np.isin(s.m, [MI['cloth'], MI['white'], MI['snow']]) & s.on; s.shade(m, 4); return s
+def lb_l4b_d():
+    """Beans.  They need the lamps."""
+    s = lb_l4b(); s.night(); m = s.box(0, 0, 63, 26) & s.on; s.fill(m & (s.m == MI['pink']), 'glass', 6); s.shade(m & (s.m == MI['violet']), 3); q = s.on & (s.m == MI['leaf']); s.fill(q, 'moss', np.clip(s.t + 1, 0, 6)); s.shade(m & (s.m == MI['red']), 3); return s
+def lb_l5a_d():
+    """The noodle shop.  The pot isn't empty.  She's never left it before."""
+    s = lb_l5a(False); s.night(); m = s.box(0, 74, 79, 83) & (s.m == MI['red']); s.shade(m, 3); s.dot('red', 6, *[(x, 78) for x in (6, 31, 48, 60, 72)]); return s
+def lb_l5c_d():
+    """The wireless-mender's.  You'd think there'd be a hum."""
+    s = lb_l5c(); s.night(); m = s.box(36, 46, 51, 63) & np.isin(s.m, [MI[k] for k in ('gold', 'red', 'leaf', 'cloth', 'brass')]) & s.on; s.fill(m, 'iron', 5); s.fill(s.box(0, 74, 79, 78) & (s.m == MI['cloth']), 'cloth', 4); return s
+def lb_l5d_d():
+    """The baths.  The water was still warm when they looked."""
+    s = lb_l5d(); s.night(); s.on[:9, :52] &= ~(s.m[:9, :52] == MI['cloth']); return s
+def lb_l6b_d():
+    """The Moon.  Number nine, top right.  The light's off."""
+    s = lb_l6b(); s.night(); m = s.box(74, 45, 90, 86) & s.on; s.fill(m & (s.m == MI['glass']), 'iron', 4); s.shade(m & (s.m == MI['gold']), 3); return s
+def lb_l6c_d():
+    """The practice rooms.  He got to the end of it."""
+    s = lb_l6c(False); s.night(); m = s.disc(48, 22, 4.9); s.fill(m, 'cloth', 3); s.shade(m & (s.Y < 20), 1); s.vl(47, 18, 22, 'dark', 5); s.vl(48, 19, 22, 'dark', 5); s.ln(48, 22, 45, 24, 'dark', 5); return s
+
+
+ALL = {k: v for k, v in list(globals().items()) if k.startswith('lb_')}

@@ -58,7 +58,7 @@ def top_wood(s, cx, r, y, tip):
     # what's left of a copper cap, and the oak that lifted it
     s.cone(cx, r + 1, y - 32, y - 8, 'green', bend=4, ch=4, tw=5, lit=1, flare=2); m = s.disc(cx + 4, y - 26, 9, 12) & (s.m == MI['green']); s.fill(m, 'oak', 4); s.fill(s.poly((cx + 1, y - 14), (cx + 6, y - 14), (cx + 4, y - 32), (cx + 1, y - 32)), 'wood', 4); s.vl(cx + 1, y - 32, y - 15, 'wood', 2)
     b = max(tip, y - 58)
-    for px, py, q in ((cx + 1, y - 38, 10), (cx - 7, y - 33, 7), (cx + 9, y - 32, 7.5), (cx + 2, b + 9, 7), (cx - 3, y - 44, 7)):
+    for px, py, q in ((cx + 1, y - 38, 10), (cx - 7, y - 33, 7), (cx + 9, y - 32, 7.5), (cx + 2, b + 9, 7), (cx - 3, y - 44, 7)) if y > 50 else ((cx, y - 22, 11), (cx - 8, y - 18, 6.5), (cx + 9, y - 17, 6.5), (cx, 9, 8), (cx + 3, y - 20, 6)):
         if py - q < tip: py = tip + q
         w = min(q, 7.8 if py < 16 else 99); m = s.disc(px, py, w, q); v = hsh(s.X // 2, s.Y // 2, s.seed + int(px)); s.fill(m, 'leaf', np.where(s.X + s.Y < px + py - q * .5, 2, np.where(s.X + s.Y < px + py + q * .5, 3, 4))); s.shade(m & (v < .18), -1); s.shade(m & (v > .82), 1); s.shade(s.edge(m, 0, 1), 1)
     s.dot('pink', 1, (cx - 6, y - 35), (cx + 7, y - 36), (cx + 2, y - 44), (cx + 11, y - 30), (cx - 2, y - 40)); s.ivy(s.poly((cx - r - 3, y - 8), (cx - 4, y - 6), (cx - 7, y + 10), (cx - 9, y + 26), (cx - r + 1, y + 22), (cx - r - 2, y + 6)), 4, .72); s.dot('pink', 1, (cx - 12, y + 2), (cx - 10, y + 12), (cx - 8, y - 2), (cx - 13, y + 18))
@@ -80,8 +80,13 @@ def top_gone(s, cx, r, y, tip):
 STONE = dict(coast='keep', north='keep', ash='soot', wood='stone', crown='white', gone='keep'); TOP = dict(coast=top_coast, north=top_north, ash=top_ash, wood=top_wood, crown=top_crown, gone=top_gone)
 
 
+def trim(s, *cxs):
+    """the top row of a tower has a tile only over the point of it"""
+    s.on[:16] &= np.any([(s.X[:16] >= cx - 8) & (s.X[:16] < cx + 8) for cx in cxs], 0)
+
+
 def tower(kind, seed, extra=None):
-    s = Board(3, 6, seed); m = STONE[kind]; shaft(s, 24, 17, 36 if kind != 'gone' else 46, 92, m, 2); TOP[kind](s, 24, 17, 42, 1); extra(s); s.outline(); return s
+    s = Board(3, 6, seed); m = STONE[kind]; shaft(s, 24, 17, 36 if kind != 'gone' else 46, 92, m, 2); TOP[kind](s, 24, 17, 42, 1); extra(s); trim(s, 24); s.outline(); trim(s, 24); return s
 
 
 def gt_tower():
@@ -140,10 +145,49 @@ def gate(kind, wide, seed, seen=None, after=None):
         if kind == 'crown': s.arched(cx - 4, 76, 8, 13, lit=True, frame='gold', stone='white', t=1, cols=2, rows=2, light='glow', edge=1); s.drum(cx, 17.6, 96, 97, 'gold', 'plaster', 2, bend=3)
         elif kind == 'ash': s.b(cx - 3, 76, cx + 3, 90, 'ember', 3); s.b(cx - 2, 77, cx + 2, 90, 'ember', 1); s.vl(cx, 76, 90, 'rust', 4); s.hl(cx - 4, cx + 4, 75, 'soot', 1); s.hl(cx - 4, cx + 4, 91, 'soot', 1)
         else: lit(s, cx - 4 + 3 * k, 76, m); slit(s, cx + 6 - 14 * k, 100, mat=m); s.drum(cx, 17.6, 94, 95, m, 'plaster', 1, bend=3)
-    s.outline(); after and after(s, x0, x1); return s
+    trim(s, A, B); s.outline(); trim(s, A, B); after and after(s, x0, x1); return s
 
 
 def hung(s, x, y, light='lamp'): s.vl(x + 1, y - 6, y, 'iron', 3); s.b(x - 1, y, x + 4, y + 7, 'iron', 4); s.b(x, y + 1, x + 3, y + 6, light, 1); s.b(x + 1, y + 2, x + 2, y + 5, light, 0); s.hl(x - 2, x + 5, y, 'iron', 2); s.hl(x, x + 3, y + 8, 'iron', 5)
+
+
+# ---------------------------------------------------------------- a wall to go between.  Four squares of it, and the next four go on from there; a buttress where they meet
+def curtain(kind, seed, extra):
+    """five high: the walk and the teeth, the row they stand on, two of face, the foot.  A wall that's lower leaves out one of the middle ones, a parapet has only the first and the last"""
+    s = Board(4, 5, seed); m = STONE[kind]; s.wall(s.box(0, 14, 63, 79), m, 'stone', 2, right=0, left=0); walk(s, 0, 63, 0, m); s.hl(0, 63, 0, m, 5); s.hl(0, 63, 1, m, 0); s.sb(0, 19, 63, 21, 1)
+    for x in range(3, 64, 8): s.b(x, 18, x + 2, 21, m, 2); s.hl(x, x + 2, 22, m, 6); s.vl(x, 18, 21, m, 1)
+    s.b(0, 30, 63, 31, m, 1); s.hl(0, 63, 32, m, 5)
+    s.sb(10, 34, 14, 79, 1); s.b(0, 34, 9, 79, m, 2); s.fill(s.box(0, 34, 9, 79) & (s.Y % 8 == 7), m, 4); s.fill(s.box(0, 34, 9, 79) & (s.Y % 16 < 7) & (s.X == 5), m, 4); s.vl(0, 34, 79, m, 1); s.b(8, 34, 9, 79, m, 4); s.fill(s.poly((0, 34), (2, 29), (8, 29), (10, 34)), m, 1); s.hl(0, 9, 34, m, 5)
+    s.b(0, 72, 63, 79, m, 2); s.hl(0, 63, 72, m, 0); s.hl(0, 63, 73, m, 1); s.hl(0, 63, 79, m, 6); [s.vl(x, 74, 78, m, 4) for x in (12, 25, 37, 50, 63)]; s.sb(0, 77, 63, 78, 1); extra(s); return s
+def gt_wall_l(ivy=False):
+    """The Queen's wall.  It's been climbed twice in four hundred years, both times by people going out."""
+    def f(s, ivy=False):
+        if ivy: s.ivy(s.poly((22, 6), (52, 8), (50, 16), (46, 30), (42, 44), (36, 40), (32, 24), (24, 18)), 6, .6); s.dot('pink', 1, (30, 14), (38, 22), (44, 16), (40, 34))
+        s.fill(s.box(0, 66, 63, 78) & (s.m == MI['stone']) & (hsh(s.X // 3, s.Y // 2, 4) < .22), 'moss', 3); slit(s, 26, 44, mat='stone')
+    return curtain('wood', 779, f if not ivy else lambda s: f(s, True))
+def gt_wall_l2():
+    """The same, where they used the ivy."""
+    return gt_wall_l(True)
+def gt_wall_e():
+    """The Dominar's.  The spikes are on the inside as well."""
+    def f(s):
+        for x in (13, 27, 41, 55): s.b(x - 1, 23, x + 1, 25, 'soot', 1); [s.b(x - (2 - i // 3), 26 + i, x + (1 - i // 3), 26 + i, 'soot', 2 if i < 4 else 3) for i in range(6)]
+        s.b(34, 44, 38, 56, 'ember', 3); s.b(35, 45, 37, 56, 'ember', 1); s.hl(33, 39, 43, 'soot', 1); s.hl(33, 39, 57, 'soot', 1); s.vl(36, 45, 56, 'rust', 4)
+    return curtain('ash', 787, f)
+def gt_sluice_e():
+    """Where the brook goes under it.  The bars go down to the bed, and it's somebody's job to take the leaves off."""
+    a = curtain('ash', 787, lambda s: None); s = Board(4, 4, 787)
+    for r, q in enumerate((0, 1, 3, 4)):
+        for k in ('m', 't', 'on'): getattr(s, k)[r * 16:r * 16 + 16] = getattr(a, k)[q * 16:q * 16 + 16]
+    m = s.disc(32, 50, 27, 17) & (s.Y < 50) | s.box(5, 50, 58, 63); q = s.swell(m, 3); s.fill(q & ~m, 'soot', 1); s.shade(q & ~m & ((np.floor(np.arctan2(56 - s.Y, s.X + .5 - 32) * 8)).astype(int) % 2 == 0), 1); s.shade(q & ~m & (s.X > 40), 1); s.fill(m, 'dark', 6); s.on[48:64] &= ~m[48:64]; s.b(5, 48, 58, 50, 'dark', 6)
+    for x in range(8, 58, 6): y = int(50 - 17 * np.sqrt(max(0, 1 - ((x + 1 - 32) / 27) ** 2))); s.b(x, y, x + 1, 62, 'iron', 3); s.vl(x, y, 62, 'iron', 1)
+    s.b(5, 45, 58, 46, 'iron', 3); s.hl(5, 58, 45, 'iron', 2); s.b(5, 57, 58, 58, 'iron', 3); s.hl(5, 58, 57, 'iron', 2); s.dot('leaf', 1, (22, 60), (23, 61), (24, 60), (41, 61)); s.dot('rust', 1, (30, 61), (31, 60), (43, 60)); return s
+def gt_post_l():
+    """A tower for the Queen's wall that nothing's come up through yet.  They check the gutters every spring now."""
+    s = Board(3, 8, 797); cx = 24; shaft(s, cx, 17, 56, 124, 'stone', 2, seed=5); y = 62; r = 17
+    ring(s, cx, r + 3, y - 6, 6, 'stone', 2); corbels(s, cx, r + 2, y, 'stone', 3); under(s, cx, r + 1, y + 4, 3); merlons(s, cx, r + 3, y - 6, 'stone', 2, h=5); s.sb(cx - r, y - 14, cx + r, y - 11, 1); s.cone(cx, r + 1, 9, y - 8, 'verdi', bend=4, ch=4, tw=5, lit=1, flare=2)
+    s.vl(cx - 1, 2, 11, 'bronze', 1); s.vl(cx, 2, 11, 'bronze', 4); s.fill(s.poly((cx + 1, 3), (cx + 7, 1), (cx + 9, 4), (cx + 5, 7), (cx + 1, 6)), 'bronze', 1); s.dot('bronze', 4, (cx + 2, 5), (cx + 4, 4), (cx + 6, 3))                                                   # a leaf, for the wind
+    lit(s, cx - 1, 76, 'stone'); slit(s, cx - 8, 100, mat='stone'); s.drum(cx, 17.6, 94, 95, 'stone', 'plaster', 1, bend=3); s.ivy(s.poly((30, 126), (32, 100), (36, 84), (41, 80), (41, 126)), 4, .66); s.dot('pink', 1, (36, 92), (39, 104), (35, 114)); trim(s, cx); s.outline(); trim(s, cx); return s
 
 
 def gt_gate4():

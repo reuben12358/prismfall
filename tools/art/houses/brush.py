@@ -433,6 +433,12 @@ class Board:
     def bench(s, x0, x1, y): s.b(x0, y, x1, y + 1, 'wood', 2); s.hl(x0, x1, y, 'wood', 1); s.hl(x0, x1, y + 2, 'wood', 6); s.b(x0 + 1, y + 2, x0 + 2, y + 5, 'wood', 5); s.b(x1 - 2, y + 2, x1 - 1, y + 5, 'wood', 5)
     def board(s, x, y, w, h, mat='wood', t=2): s.b(x, y, x + w - 1, y + h - 1, mat, t); s.hl(x, x + w - 1, y, mat, max(0, t - 2)); s.vl(x + w - 1, y, y + h - 1, mat, t + 3); s.hl(x, x + w - 1, y + h - 1, mat, 6); s.vl(x, y, y + h - 1, mat, t + 2); s.sb(x + 1, y + h, x + w, y + h, 1)
 
+    def night(s, lights=('lamp', 'glow', 'ember', 'volt')):
+        """the lights go out: every pane that was lit is black glass with a little of the sky in it, and whoever stood in it isn't there"""
+        on = np.isin(s.m, [MI[k] for k in lights]) & s.on; who = (s.m == MI['dark']) & (s.t >= 3) & (s.t <= 5) & s.on; got = on.copy()
+        for _ in range(9): n = got.copy(); n[1:] |= got[:-1]; n[:-1] |= got[1:]; n[:, 1:] |= got[:, :-1]; n[:, :-1] |= got[:, 1:]; got = n & (on | who)
+        top = got & ~np.roll(got, 1, 0); s.fill(got, 'glass', np.where(top, 7, 6)); s.fill(got & ((s.X + s.Y) % 23 < 2) & ~top, 'glass', 5); return got
+
     # ---- done (the shadow on the ground isn't painted here: tools/art/hand_houses.py lays the same one round every building)
     def picture(s, scale=1):
         a = np.zeros((s.H, s.W, 4), np.uint8); a[s.on, :3] = TAB[s.m[s.on], s.t[s.on]]; a[s.on, 3] = 255; return a.repeat(scale, 0).repeat(scale, 1)

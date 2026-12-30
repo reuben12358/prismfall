@@ -189,35 +189,50 @@ def lb_t9a():
 
 
 def lb_lab():
-    """The laboratory.  One big question at a time, under the glass, where everybody can see how it's going.  The pipes are for what goes wrong.  The hothouse on the end is Botany's; Botany says it's the
-    only part that has ever produced anything."""
-    s = Board(7, 6, 547)
-    s.wall(s.box(6, 38, 96, 95), 'marble', 'plaster', 2, right=5); s.quoins(6, 48, 88, -1, 'marble', 1)
-    s.mansard(1, 102, 38, 30, 7, 'zinc', dp=13, wx=(6, 96), kind='slate')
-    # the pipes, three of them, bent different ways, and the thing that measures the wind
-    s.shade(s.poly((26, 18), (32, 24), (32, 32), (14, 32)), 1)
-    for x, y in ((12, 8), (18, 4), (24, 10)): s.b(x, y + 3, x + 3, 29, 'grey', 2); s.vl(x, y + 3, 29, 'grey', 0); s.vl(x + 3, y + 3, 29, 'grey', 5); s.b(x - 1, y, x + 4, y + 3, 'grey', 1); s.b(x, y + 1, x + 3, y + 1, 'dark', 6); s.hl(x - 1, x + 4, y + 3, 'grey', 4); s.hl(x, x + 3, 18, 'grey', 4); s.hl(x - 1, x + 4, 29, 'grey', 5)
-    s.vl(90, 6, 27, 'iron', 3); s.vl(91, 6, 27, 'iron', 5); s.hl(84, 97, 8, 'iron', 3); [s.fill(s.disc(x, 8.5, 2), 'brass', 1 if x < 90 else 3) for x in (84, 98)]; s.fill(s.poly((82, 13), (90, 12), (90, 16), (82, 18)), 'red', 1); s.dot('brass', 1, (90, 5), (91, 5))
-    # the glass: a stone collar, then the bowl of it, lit from underneath
-    s.shade(s.poly((74, 22), (82, 28), (82, 34), (60, 34)), 1); s.drum(56, 20, 22, 32, 'marble', 'plaster', 1, bend=3); s.drum(56, 21.4, 21, 22, 'marble', 'plaster', 0, bend=3)
-    m = s.dome(56, 19, 21, 18, 'volt', 6, 3); s.shade(m, -1); s.fill(m & s.disc(50, 12, 5, 4), 'volt', 0); s.b(53, 1, 58, 4, 'bronze', 1); s.hl(53, 58, 4, 'bronze', 5); s.vl(55, 0, 1, 'bronze', 1); s.vl(56, 0, 1, 'bronze', 4)
-    for x in (42, 49, 62, 69): s.fill(s.disc(x + .5, 28.4, 1.9), 'bronze', 4); s.dot('volt', 1, (x, 28))
-    s.cornice(3, 99, 38, 'marble', 1, 5, 4)
-    # tall windows between flat columns, with the lights on
-    for x, l in ((13, True), (28, True), (76, True)): s.arched(x, 52, 10, 34, lit=l, rows=6, cols=2)
-    for x in (7, 24, 71): s.pilaster(x, 46, 89, 4)
-    s.b(15, 76, 17, 84, 'dark', 4); s.fill(s.disc(16.5, 74.5, 2), 'dark', 4); s.b(30, 78, 35, 85, 'glass', 2); s.b(31, 74, 34, 78, 'glass', 2); s.b(31, 80, 34, 84, 'leaf', 0); s.b(78, 80, 83, 85, 'red', 2); s.b(79, 77, 80, 80, 'glass', 1); s.b(82, 76, 83, 80, 'glass', 1)              # somebody still at it, and what they're at
-    # the porch: four columns' worth of dignity for one door
-    s.sb(68, 56, 72, 92, 1); s.b(42, 59, 69, 92, 'marble', 4); s.door(49, 70, 14, 24, 'bronze', arch=0, frame='marble', light=10, step=None, t=3); s.vl(56, 71, 93, 'bronze', 6); s.dot('brass', 0, (54, 84), (58, 84)); s.fill(s.disc(56, 67, 5.6) & (s.Y < 68), 'volt', 1); s.vl(55, 62, 67, 'bronze', 3); s.sb(42, 59, 69, 61, 1)
-    for x, t in ((40, 0), (66, 1)): s.b(x, 59, x + 5, 91, 'marble', t + 1); s.vl(x, 59, 91, 'marble', t); s.vl(x + 1, 59, 91, 'marble', t); s.vl(x + 4, 59, 91, 'marble', t + 3); s.vl(x + 5, 59, 91, 'marble', 5); s.b(x - 1, 57, x + 6, 59, 'marble', t); s.hl(x - 1, x + 6, 60, 'marble', 4); s.b(x - 1, 90, x + 6, 92, 'marble', 1); s.hl(x - 1, x + 6, 92, 'marble', 4)
-    s.b(37, 54, 74, 58, 'marble', 1); s.hl(37, 74, 54, 'marble', 0); s.hl(37, 74, 57, 'marble', 3); s.hl(37, 74, 58, 'marble', 5); s.b(70, 54, 74, 57, 'marble', 3)
-    m = s.poly((35, 54), (56, 42), (77, 54)); s.fill(m, 'marble', 0); s.shade(m & (s.X > 56), 2); s.shade(s.poly((35, 54), (56, 42), (77, 54)) & s.box(35, 53, 77, 53), 3); m = s.poly((42, 54), (56, 46), (70, 54)); s.fill(m, 'marble', 3); s.fill(s.disc(56, 50.6, 2.8), 'bronze', 3); s.fill(s.disc(56, 50.6, 1.9), 'volt', 1); s.ln(35, 53, 55, 42, 'marble', 0); s.ln(57, 42, 77, 53, 'marble', 4)
-    # Botany
-    s.b(88, 60, 108, 93, 'glass', 3); g = s.box(89, 62, 107, 92); v = hsh(s.X // 2, s.Y // 3, 5); s.fill(g & (v < .44) & (s.Y > 66), 'leaf', 3); s.fill(g & (v < .2) & (s.Y > 70), 'leaf', 1); s.fill(g & (v > .82) & (s.Y > 76), 'fir', 2); s.fill(s.poly((96, 92), (98, 72), (101, 92)), 'leaf', 2); s.fill(s.disc(98, 71, 4.4, 3), 'leaf', 1); s.dot('red', 1, (93, 80), (103, 76), (105, 84)); s.dot('pink', 1, (91, 87), (100, 82))
-    m = s.poly((86, 62), (90, 50), (104, 50), (111, 62)); s.fill(m, 'glass', 2); s.shade(m & ((s.X * 2 + s.Y) % 17 < 4), -1); s.shade(m & (s.X > 103), 2); s.shade(g & (s.X > 103), 1)
-    for x in (88, 93, 98, 103, 108): s.vl(x, 62, 93, 'marble', 1 if x < 105 else 4); s.ln(x, 62, 97 + int((x - 97) * .62), 50, 'marble', 1)
-    s.hl(90, 104, 49, 'marble', 0); s.hl(86, 111, 62, 'marble', 0); s.hl(86, 111, 63, 'marble', 4); s.hl(88, 108, 77, 'marble', 2); s.b(87, 88, 109, 95, 'marble', 2); s.hl(87, 109, 88, 'marble', 0); s.hl(87, 109, 95, 'marble', 5); s.b(106, 89, 109, 94, 'marble', 4)
-    s.foot(6, 85, 90, 95, 'marble', 2); s.b(37, 92, 74, 93, 'marble', 0); s.hl(37, 74, 94, 'marble', 3); s.hl(35, 76, 95, 'marble', 4)
+    """The round house.  There's a balance under the glass, as high as three people, that came with the building.  In one city they use it for weighing light, and in another for weighing what people say,
+    and both of them will tell you it has never been wrong.  It's dusted once a year by a very small man with a very long brush."""
+    from castle import arc
+    s = Board(7, 6, 547); cx = 56; at = lambda a, r, y, b: (cx + r * np.sin(a * np.pi / 180), y + b * np.cos(a * np.pi / 180)); dim = lambda a: 0 if a < -20 else 1 if a < 30 else 2 if a < 55 else 3
+    # two steps all the way round, the wall, and the dark under the cornice
+    s.drum(cx, 54, 88, 90, 'marble', 'plaster', 2, bend=5); s.drum(cx, 52, 85, 87, 'marble', 'plaster', 1, bend=5); s.drum(cx, 49, 44, 86, 'marble', 'plaster', 2, bend=5)
+    for k in (54, 62, 70, 78): arc(s, cx, 49, k, 5, 'marble', 3)
+    for x in range(8, 105): z = (x + .5 - cx) / 49; k = 49 + int(5 * np.sqrt(max(0, 1 - z * z))); s.sb(x, k - 4, x, k + 1, 2 if z > -.4 else 1); s.sb(x, k + 2, x, k + 3, 1)
+    # seven windows you can see, thinner as they go round, and a column between each two
+    for a, on in ((-70, True), (-49, True), (-30, True), (30, True), (49, False), (70, True)):
+        x, y = at(a, 49, 56, 5); w = max(3, int(round(12 * np.cos(a * np.pi / 180)))); x = int(round(x - w / 2)); y = int(y); s.b(x - 1, y - 1, x + w, y + 25, 'marble', dim(a)); s.vl(x + w, y - 1, y + 25, 'marble', dim(a) + 2); s.b(x, y, x + w - 1, y + 23, 'glow' if on else 'glass', (2 if a > 20 else 1) if on else 4); s.hl(x, x + w - 1, y, 'bronze', 4)
+        s.hl(x, x + w - 1, y + 1, 'glow' if on else 'glass', 3 if on else 5); [s.hl(x, x + w - 1, y + k, 'bronze', 4) for k in (8, 16)]; w > 5 and s.vl(x + w // 2, y, y + 23, 'bronze', 4); s.hl(x - 1, x + w, y + 24, 'marble', dim(a)); s.hl(x - 1, x + w, y + 25, 'marble', dim(a) + 3)
+    s.b(29, 70, 31, 82, 'dark', 5); s.fill(s.disc(30.5, 68.6, 1.9), 'dark', 5)                                                                                         # somebody waiting
+    for a in (-82, -60, -39.5, 39.5, 60, 82):
+        x, y = at(a, 50.5, 50, 5); w = max(2, int(round(5 * np.cos(a * np.pi / 180) + .8))); x = int(round(x - w / 2)); y = int(y); s.b(x, y, x + w - 1, y + 35, 'marble', dim(a) + 1); s.vl(x, y, y + 35, 'marble', dim(a)); s.vl(x + w - 1, y, y + 35, 'marble', min(6, dim(a) + 3)); s.b(x - 1, y - 2, x + w, y, 'marble', dim(a)); s.hl(x - 1, x + w, y + 1, 'marble', dim(a) + 3); s.b(x - 1, y + 34, x + w, y + 36, 'marble', dim(a)); s.vl(x + w, y - 2, y, 'marble', dim(a) + 2); s.sb(x + w, y + 2, x + w + 1, y + 33, 1)
+    # the cornice, and the leads behind it, that you can walk round
+    s.drum(cx, 54, 39, 43, 'marble', 'plaster', 1, bend=5); arc(s, cx, 54, 39, 5, 'marble', 0); arc(s, cx, 54, 42, 5, 'marble', 3); arc(s, cx, 54, 44, 5, 'marble', 5)
+    for a in range(-80, 81, 8): x, y = at(a, 52, 45, 5); s.b(int(x), int(y), int(x) + 1, int(y) + 1, 'marble', dim(a) + 1)
+    top = s.disc(cx, 39, 54, 11); s.fill(top, 'marble', 1); s.shade(top & (s.X + s.Y * 2 > 158), 2); inn = s.disc(cx, 39, 50.5, 9); s.fill(inn, 'zinc', 3); s.shade(inn & (s.X < 40), -1); s.shade(inn & (s.X > 78), 1); an = np.floor(np.arctan2((s.Y + .5 - 39) * 5, s.X + .5 - cx) * 7); s.shade(inn & (an != np.roll(an, 1, 1)), 1); s.shade(inn & s.disc(cx + 9, 41, 41, 8), 1)
+    for a in range(-84, 85, 7): x, y = at(a, 52.4, 35, 9.4); s.b(int(x), int(y), int(x) + 1, int(y) + 4, 'marble', dim(a)); s.vl(int(x) + 1, int(y) + 1, int(y) + 4, 'marble', dim(a) + 2)
+    for x in range(3, 109): z = (x + .5 - cx) / 53; k = 34 + int(9.4 * np.sqrt(max(0, 1 - z * z))); s.dot('marble', 0 if z < .3 else 1 if z < .7 else 2, (x, k), (x, k - 1)); s.dot('marble', 4, (x, k + 1))
+    # the collar the glass stands on
+    s.drum(cx, 37, 32, 37, 'marble', 'plaster', 1, bend=6); arc(s, cx, 37, 32, 6, 'marble', 0); arc(s, cx, 37, 37, 6, 'marble', 4); arc(s, cx, 37, 38, 6, 'zinc', 5)
+    for a in (-62, -40, -20, 0, 20, 40, 62): x, y = at(a, 36.4, 34, 6); s.b(int(x) - 1, int(y), int(x) + 1, int(y) + 1, 'glow', 1 if a < 40 else 2)
+    # clear glass: first what's behind it, a long way in; then the ribs; then the balance, and the light on the outside
+    D = s.disc(cx, 34, 35, 32) & (s.Y < 34) | s.disc(cx, 33, 35, 6) & (s.Y >= 33); s.fill(D, 'glass', 2); s.shade(D & (s.Y < 22), -1); back = D & s.disc(cx, 27, 33, 5); s.fill(D & (s.Y > 27), 'glow', 3); s.fill(back, 'marble', 3); s.fill(back & (s.X % 6 < 3) & (s.Y < 29), 'glow', 2); s.fill(s.disc(cx, 34, 32, 5.6) & D, 'marble', 2); s.shade(s.disc(cx, 34, 32, 5.6) & D & ((s.X + s.Y) % 8 < 4), 1)
+    for u in (-.62, -.22, .22, .62): [s.dot('glass', 3, (int(cx + u * 33 * np.sqrt(max(0, 1 - ((34 - y) / 32) ** 2)) + .5), y)) for y in range(4, 26)]
+    for u in (-.93, -.46, 0, .46, .93):
+        if u: [s.dot('white', 0 if u < 0 else 2, (int(cx + u * 35 * np.sqrt(max(0, 1 - ((34 - y) / 32) ** 2))), y)) for y in range(3, 34 + int(5 * np.sqrt(1 - u * u)))]
+    for y, r in ((13, 26.4), (24, 33.2)): arc(s, cx, r, y, 4, 'white', 1)
+    s.b(54, 11, 57, 36, 'brass', 2); s.vl(54, 11, 36, 'brass', 0); s.vl(57, 11, 36, 'brass', 4); s.b(50, 35, 61, 38, 'brass', 2); s.hl(50, 61, 35, 'brass', 0); s.hl(50, 61, 38, 'brass', 5); s.fill(s.disc(56, 10, 3), 'brass', 1); s.dot('brass', 0, (55, 9))
+    s.ln(35, 16, 55, 12, 'brass', 1, 2); s.ln(56, 12, 76, 8 + 3, 'brass', 3, 2); s.dot('brass', 0, (35, 15), (36, 15), (76, 10))
+    for x, y, g in ((35, 27, 1), (76, 22, 3)): s.ln(x, y - 11, x - 6, y, 'brass', 3); s.ln(x, y - 11, x + 6, y, 'brass', 4); s.b(x - 7, y, x + 7, y, 'brass', g - 1); s.b(x - 5, y + 1, x + 5, y + 1, 'brass', g + 1); s.b(x - 3, y + 2, x + 3, y + 2, 'brass', 4)
+    s.fill(s.poly((32, 27), (32, 22), (35, 17), (38, 22), (38, 27)), 'volt', 1); s.shade(s.poly((35, 17), (38, 22), (38, 27), (35, 27)), 2); s.b(73, 20, 79, 21, 'white', 0); s.b(74, 18, 78, 19, 'red', 2); s.hl(74, 78, 18, 'red', 1)                                    # today it's a piece of the Lattice against two books, and the Lattice is heavier
+    s.shade(s.edge(D, 1, 0) | s.edge(D, 0, -1) & (s.X > cx), 2); s.fill(s.edge(D, -1, 0), 'white', 1)
+    s.fill(s.poly((36, 14), (42, 8), (44, 8), (32, 24), (29, 24)) & D & (s.m == MI['glass']), 'white', 0); s.fill(s.poly((47, 6), (49, 5), (33, 27), (31, 28)) & D & (s.m == MI['glass']), 'glass', 0); s.fill(s.poly((82, 22), (86, 27), (86, 31), (81, 26)) & (s.m == MI['glass']), 'glass', 1)
+    s.b(52, 2, 59, 4, 'white', 1); s.hl(52, 59, 4, 'white', 4); s.vl(55, 0, 2, 'gold', 1); s.vl(56, 0, 2, 'gold', 3)
+    # the way in, standing out from the round of it
+    s.sb(72, 62, 77, 93, 2); s.b(40, 63, 71, 93, 'marble', 4); s.door(49, 71, 14, 23, 'bronze', arch=0, frame='marble', light=10, step=None, t=3); s.vl(56, 72, 93, 'bronze', 6); s.dot('brass', 0, (54, 84), (58, 84)); s.sb(40, 63, 71, 65, 1)
+    for x, t in ((38, 0), (44, 0), (64, 1), (70, 1)): s.b(x, 63, x + 3, 91, 'marble', t + 1); s.vl(x, 63, 91, 'marble', t); s.vl(x + 3, 63, 91, 'marble', t + 3); s.b(x - 1, 61, x + 4, 63, 'marble', t); s.hl(x - 1, x + 4, 64, 'marble', 4); s.b(x - 1, 90, x + 4, 92, 'marble', 1); s.hl(x - 1, x + 4, 92, 'marble', 4)
+    s.b(35, 56, 76, 60, 'marble', 1); s.hl(35, 76, 56, 'marble', 0); s.hl(35, 76, 59, 'marble', 3); s.hl(35, 76, 60, 'marble', 5); s.b(73, 57, 76, 59, 'marble', 3); m = s.poly((33, 57), (56, 45), (79, 57)); s.fill(m, 'marble', 0); s.shade(m & (s.X > 56), 2); m = s.poly((41, 57), (56, 49), (71, 57)); s.fill(m, 'marble', 3); s.shade(m & (s.X < 50), 1); s.hl(33, 78, 57, 'marble', 4); s.ln(33, 56, 55, 45, 'marble', 0); s.ln(57, 45, 78, 56, 'marble', 4)
+    s.hl(51, 60, 52, 'gold', 1); s.vl(55, 51, 55, 'gold', 1); s.vl(56, 51, 55, 'gold', 3); s.hl(50, 53, 55, 'gold', 1); s.hl(58, 61, 55, 'gold', 2); s.dot('gold', 1, (51, 53), (60, 53)); s.dot('gold', 2, (51, 54), (60, 54))
+    s.hung(56, 66) if hasattr(s, 'hung') else (s.vl(55, 61, 64, 'iron', 4), s.b(54, 65, 57, 69, 'glow', 0), s.hl(53, 58, 64, 'bronze', 3), s.hl(54, 57, 70, 'bronze', 4))
+    s.b(35, 92, 76, 93, 'marble', 0); s.hl(35, 76, 93, 'marble', 2); s.hl(34, 77, 94, 'marble', 2); s.hl(33, 78, 95, 'marble', 4); s.tub(24, 93, 'ball', 'terra', 'white'); s.tub(88, 93, 'ball', 'terra', 'white')
     s.outline(); return s
 
 
