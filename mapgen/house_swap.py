@@ -21,7 +21,8 @@ INSTEAD = {
     811: {('th_k', 48, 9): 'th_ai', ('th_k', 92, 9): 'th_ai', ('th_ac', 60, 7): 'th_al'}, 820: {('wh_c', 45, 28): 'wh_i', ('wh_c', 21, 47): 'wh_i'}, 821: {('th_y', 51, 33): 'th_an', ('th_y', 45, 61): 'th_an', ('th_ac', 43, 64): 'th_al'},
     832: {('th_ac', 44, 7): 'th_al', ('th_aa', 56, 4): 'th_am'},
     180: {('lb_t8b', 11, 0): 'lb_t8a', ('lb_t5a', 30, 0): 'lb_apt', ('lb_t5a', 66, 50): 'lb_apt', ('lb_t6b', 0, 10): 'lb_t6c'},
-    181: LOWLIGHT, 608: LOWLIGHT}
+    181: LOWLIGHT, 608: LOWLIGHT,
+    652: {('gt_tower', 58, 2): 'gt_tower_o'}, 660: {('gt_tower', 41, 16): 'gt_tower_o', ('gt_tower', 38, 23): 'gt_tower_o', ('gt_tower', 8, 21): 'gt_tower_o'}, 662: {('gt_tower', 59, 37): 'gt_tower_o', ('gt_tower', 70, 34): 'gt_tower_o'}}     # nobody lights the ones that went under
 # whose stone it is.  The rest, Saltmere and the Free Coast, have the grey towers with blue slates
 LANDS = {'n': (303, 305, 581, 592, 921, 922), 'e': (240, 243, 245, 652, 660, 662, 670, 673, 892, 927), 'l': (280, 284, 693, 700), 'c': (480, 482, 483, 486, 495, 893, 963), 'r': (821, 824, 963)}                                       # 963: the gate still stands, the tower doesn't
 DARK = (608,)

@@ -37,6 +37,8 @@ MEND = {
 # painted building (505, which can't be seen, where that tile was all that shut the square)
 _R = {20202, 20203, 20204, 20205, 20206, 20207, 20209, 20481, 20483, 20563, 20564}
 HIDDEN = {243: set(range(23716, 23760)), 245: set(range(23678, 23690)), 303: {9872, 9873}, 305: {9872, 9873, 18306, 18308}, 482: _R, 483: _R | {23392, 23396, 23398}, 486: _R, 498: _R}
+# four maps had shadows of their own drawn beside a few buildings.  Those that fall where ours do go: nothing has two
+TWICE = {593, 688, 824, 955}; SHADES = (17095, 17103, 17111)
 # every other building that stands on these maps, for its shadow: read off its picture, or here, where its walls meet the ground (x0, x1, y in dots of the drawing) when the picture has a yard in it
 YARD = [(8, 127, 108)]; HALL = [(0, 127, 192), (128, 175, 176)]
 OTHERS = {**dict.fromkeys("""blue_cot blue_flat blue_mart blue_shed ch_chalet_a ch_chalet_b ch_chalet_pc ch_chalet_shop cu_flat cu_cot cu_shed cu_mart cu_pc cv_customs cv_lantern cv_little cv_mart cv_pc gl_cot gl_flat1
@@ -59,13 +61,18 @@ def stand(a, spec=None):
     on = a[..., 3] > 200; n = on.sum(1); y = max(i for i in range(len(n)) if n[i] >= .4 * n.max()); c = np.where(on[max(0, y - 9):y + 1].any(0))[0]; return [(int(c[0]), int(c[-1]), int(y))]
 
 
-def shadow(h, w, spec, seen):
+def shadow(h, w, spec, seen, snug=False):
     """the shadow of it on a sheet one tile wider and one taller than the house: its foot, moved right and a little down"""
     H, W = h * 16 + 16, w * 16 + 16; Y, X = np.mgrid[0:H, 0:W]; m = np.zeros((H, W), bool)
     if spec == 'wall': return (Y >= h * 16) & (Y < h * 16 + 6) & (X < w * 16) & ~seen
     for x0, x1, y in spec:
         r = w * 16 + 8 if w * 16 - x1 <= 9 else x1 + 11; deep = 14 + 4 * h; low = y + 6
         m |= (X > x1) & (X < r) & (Y >= y - deep + (X - x1)) & (Y <= low) | (Y > y) & (Y <= low) & (X >= x0 + (Y - y)) & (X < r)
+    if snug:                                                                                        # where the wall stands back from its foot the shadow starts at the wall
+        for x0, x1, y in spec:
+            for r in np.where(m[:, min(x1 + 1, W - 1)])[0]:
+                s = np.where(seen[r, :x1 + 1])[0]
+                if len(s) and x1 - s[-1] <= 7: m[r, s[-1] + 1:x1 + 1] = True
     return m & ~seen
 
 
@@ -95,7 +102,7 @@ def main():
     laid = {}
     for n, f in now.items():
         a = np.array(f().picture()); w, h = stamps[n]['w'], stamps[n]['h']; assert a.shape[:2] == (h * 16, w * 16), n; a[(a == np.array(SHADOW)).all(2)] = 0; new = T['new'][n]; L = stamps[n]['layers'] or [[[0] * w for _ in range(h)] for _ in range(3)]
-        m = shadow(h, w, 'wall' if n in FLAT else [] if n in WET else stand(a), np.pad(a[..., 3] > 0, ((0, 16), (0, 16)))); a[m[:h * 16, :w * 16]] = SHADOW; a = a.repeat(2, 0).repeat(2, 1)
+        m = shadow(h, w, 'wall' if n in FLAT else [] if n in WET else stand(a), np.pad(a[..., 3] > 0, ((0, 16), (0, 16))), n not in FLAT | WET); a[m[:h * 16, :w * 16]] = SHADOW; a = a.repeat(2, 0).repeat(2, 1)
         for r in range(h):
             for c in range(w):
                 t = new[r][c]
@@ -133,6 +140,11 @@ def restamp(T, done):
         a = np.load(f); mid = os.path.basename(f)[:-4]; b = house_swap.at_home(house_swap.renew(a, done), mid)
         if mid.isdigit() and int(mid) in HIDDEN:
             for y, x in np.argwhere(np.isin(b[1], list(HIDDEN[int(mid)])) & np.isin(b[2], list(ours))): b[1, y, x] = 0 if solid(b[2, y, x]) or not solid(b[1, y, x]) else 505
+        if mid.isdigit() and int(mid) in TWICE:
+            import shade; shade.D = None; falls = {(x + dx, y + dy) for n, x, y in shade.standing(b) for dx, dy, _ in shade.data()[n][2]}; m = np.isin(b, SHADES); todo = [q for q in falls if q[1] < b.shape[1] and q[0] < b.shape[2] and min(q) >= 0 and m[:, q[1], q[0]].any()]
+            while todo:
+                x, y = todo.pop()
+                if 0 <= x < b.shape[2] and 0 <= y < b.shape[1] and m[:, y, x].any(): b[m[:, y, x], y, x] = 0; m[:, y, x] = False; todo += [(x, y - 1), (x, y + 1)]
         for z, x, y, t, u in MEND.get(int(mid) if mid.isdigit() else -1, ()):
             if b[z, y, x] == t: b[z, y, x] = u
         if (a != b).any(): np.save(f, b.astype(a.dtype))

@@ -3,6 +3,7 @@ way between its towers, because that's where people walk.
 
     gt_tower   Saltmere and the Free Coast: grey stone, blue slates        gt_tower_n   Isenmar: a timber gallery, snow on everything        gt_tower_e   Ashkaar: basalt, horns, a fire on top
     gt_tower_l Elowen: a tree has come up through it                        gt_tower_c   Crownhaven: white, a gold band, a navy cap           gt_tower_r   nobody's any more
+    gt_tower_o Ashkaar's with the fire out                                 gt_wall_*   what goes between; gt_post_l a tower for it; gt_sluice_e where a brook goes under
     gt_gate4, gt_gate6 the same, but for the ruin"""
 from brush import *
 
@@ -43,7 +44,7 @@ def top_north(s, cx, r, y, tip):
         z = (x + .5 - cx) / (r + 5); k = y - 15 + int(4 * np.sqrt(max(0, 1 - z * z))); u = 1 if z < 0 else 2 if z < .6 else 3; s.b(x, k - 1, x, k + 1, 'snow', u); h = int(hsh(x // 2, s.seed) * 6) if hsh(x // 2, s.seed + 3) < .6 else 0
         if h: s.vl(x, k + 2, k + 1 + h, 'snow', 2 if x % 2 else 1)
     s.ln(cx - 1, tip + 5, cx - 4, tip, 'wood', 1); s.ln(cx, tip + 5, cx + 3, tip, 'wood', 3); s.dot('snow', 0, (cx - 1, tip + 4), (cx, tip + 4))                                # horns on the roof, as on every hall up there
-def top_ash(s, cx, r, y, tip):
+def top_ash(s, cx, r, y, tip, fire=True):
     # no roof: they want you to see the fire
     ring(s, cx, r + 3, y - 5, 5, 'soot', 2); corbels(s, cx, r + 2, y, 'soot', 2, every=6); under(s, cx, r + 1, y + 4, 3); s.fill(s.disc(cx, y - 5, r + 3, 6), 'soot', 5); s.fill(s.disc(cx, y - 5, r, 4), 'soot', 6); merlons(s, cx, r + 3, y - 5, 'soot', 1, h=6, n=7)
     for x, w, t in ((cx - r - 3, -1, 1), (cx - r // 2 - 2, -1, 2), (cx + r // 2 + 1, 1, 3), (cx + r + 1, 1, 4)):                                                                    # horns of black glass, leaning out
@@ -51,6 +52,7 @@ def top_ash(s, cx, r, y, tip):
         for i in range(h): u = 1 - i / h; xx = int(x + w * 3.4 * (i / h) ** 1.8); s.b(xx, k - i, xx + max(0, int(3 * u)), k - i, 'violet' if i > h - 4 else 'soot', 4 if i > h - 4 else t); s.dot('soot', 0, (xx, k - i)) if i % 5 == 1 and w < 0 else None
     s.b(cx - 6, y - 16, cx + 5, y - 9, 'rust', 4); s.hl(cx - 7, cx + 6, y - 16, 'rust', 1); s.hl(cx - 6, cx + 5, y - 9, 'rust', 6); [s.vl(x, y - 15, y - 9, 'rust', 6) for x in range(cx - 4, cx + 5, 3)]; s.b(cx - 1, y - 9, cx, y - 5, 'iron', 4)
     b = max(tip, y - 34)
+    if not fire: s.b(cx - 5, y - 17, cx + 4, y - 16, 'soot', 5); s.dot('ash', 1, (cx - 3, y - 18), (cx - 2, y - 18), (cx + 1, y - 18)); return
     for i in range(y - 17 - b):
         u = i / (y - 17 - b); w = 5.6 * (1 - u) ** .8 * (1 + .25 * np.sin(i * 1.3)); c = cx + 1.6 * np.sin(i * .7); m = (s.Y == y - 17 - i) & (abs(s.X + .5 - c) <= w); s.fill(m, 'ember', 3 if u < .75 else 4); s.fill(m & (abs(s.X + .5 - c) <= w * .6) & (u < .7), 'ember', 1); s.fill(m & (abs(s.X + .5 - c) <= w * .3) & (u < .45), 'ember', 0)
 def top_wood(s, cx, r, y, tip):
@@ -77,7 +79,7 @@ def top_gone(s, cx, r, y, tip):
     for x, w in ((cx - r - 2, 6), (cx + r - 5, 7), (cx - 4, 5)): s.b(x, s.H - 5, x + w, s.H - 1, 'keep', 2); s.hl(x, x + w, s.H - 5, 'keep', 1); s.vl(x + w, s.H - 5, s.H - 1, 'keep', 5); s.hl(x, x + w, s.H - 1, 'keep', 6)
 
 
-STONE = dict(coast='keep', north='keep', ash='soot', wood='stone', crown='white', gone='keep'); TOP = dict(coast=top_coast, north=top_north, ash=top_ash, wood=top_wood, crown=top_crown, gone=top_gone)
+STONE = dict(out='soot', coast='keep', north='keep', ash='soot', wood='stone', crown='white', gone='keep'); TOP = dict(out=lambda *a: top_ash(*a, False), coast=top_coast, north=top_north, ash=top_ash, wood=top_wood, crown=top_crown, gone=top_gone)
 
 
 def trim(s, *cxs):
@@ -101,6 +103,10 @@ def gt_tower_e():
     """The ash country's.  Every tower lights its fire off the one before, and they can say 'war' from one sea to the other in nine minutes.  They've never needed a word for anything else."""
     def f(s): s.b(21, 54, 27, 66, 'ember', 3); s.b(22, 55, 26, 66, 'ember', 1); s.hl(20, 28, 53, 'soot', 1); s.vl(24, 54, 66, 'rust', 4); s.hl(20, 28, 67, 'soot', 1); s.b(12, 72, 14, 80, 'ember', 4); [s.ln(a, b, c, d, 'ember', 3) for a, b, c, d in ((33, 48, 31, 56), (31, 56, 34, 62), (34, 62, 32, 70), (14, 86, 18, 80), (18, 80, 17, 76))]
     return tower('ash', 709, f)
+def gt_tower_o():
+    """The same, after.  Nobody put it out.  There was just nobody whose turn it was."""
+    def f(s): s.b(21, 54, 27, 66, 'dark', 6); s.hl(20, 28, 53, 'soot', 1); s.vl(24, 54, 66, 'rust', 5); s.hl(20, 28, 67, 'soot', 1); s.b(12, 72, 14, 80, 'dark', 6); [s.ln(a, b, c, d, 'dark', 5) for a, b, c, d in ((33, 48, 31, 56), (31, 56, 34, 62), (34, 62, 32, 70), (14, 86, 18, 80), (18, 80, 17, 76))]
+    return tower('out', 709, f)
 def gt_tower_l():
     """The forest's.  An acorn got into the gutter in somebody's grandmother's time.  They asked the Queen whether to cut it down, and she asked which."""
     def f(s): lit(s, 23, 54, 'stone'); slit(s, 32, 70, mat='stone'); s.fill(s.box(4, 84, 44, 95) & (s.m == MI['stone']) & (hsh(s.X // 3, s.Y // 2, 4) < .5), 'moss', 3)
