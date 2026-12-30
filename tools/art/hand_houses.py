@@ -31,7 +31,12 @@ FLAT = {'gt_wall_l', 'gt_wall_l2', 'gt_wall_e'}; WET = {'gt_sluice_e'}
 MEND = {
     249: [(1, x, y, t, 0) for x in (7, 14) for y, t in ((1, 23688), (2, 23682), (3, 23683))],
     380: [(1, x, 14, 20216, 0) for x in range(62, 66)],
+    748: [(0, x, y, t, u) for y in (7, 8) for x, u in zip(range(15, 20), (26053, 24369, 26051, 26054, 24371)) for t in (23700, 23701)],
     420: [(1, x, 25, 24430, 28067) for x in range(7, 11)] + [(1, x, 26, 24430, 28067) for x in range(50, 54)] + [(1, x, 51, 20481, 28067) for x in range(40, 47)] + [(1, 78, 27, 20563, 28067), (1, 78, 28, 20563, 28070)] + [(1, 78, y, 20563, 0) for y in (29, 30, 31)]}
+# and what the old towers and slabs hid on eight maps nobody has drawn again yet: ends of walls, a patch of black floor, half a crystal, laid one tile under the roof.  map: the tiles that go from under a
+# painted building (505, which can't be seen, where that tile was all that shut the square)
+_R = {20202, 20203, 20204, 20205, 20206, 20207, 20209, 20481, 20483, 20563, 20564}
+HIDDEN = {243: set(range(23716, 23760)), 245: set(range(23678, 23690)), 303: {9872, 9873}, 305: {9872, 9873, 18306, 18308}, 482: _R, 483: _R | {23392, 23396, 23398}, 486: _R, 498: _R}
 # every other building that stands on these maps, for its shadow: read off its picture, or here, where its walls meet the ground (x0, x1, y in dots of the drawing) when the picture has a yard in it
 YARD = [(8, 127, 108)]; HALL = [(0, 127, 192), (128, 175, 176)]
 OTHERS = {**dict.fromkeys("""blue_cot blue_flat blue_mart blue_shed ch_chalet_a ch_chalet_b ch_chalet_pc ch_chalet_shop cu_flat cu_cot cu_shed cu_mart cu_pc cv_customs cv_lantern cv_little cv_mart cv_pc gl_cot gl_flat1
@@ -123,9 +128,11 @@ def main():
 # ---------------------------------------------------------------- the maps
 def restamp(T, done):
     """data/raw: the old fronts changed for the new, and everybody at home.  Returns the maps that have any"""
-    built = []; ours = {t for n in done for r in T['new'][n] for t in r if t}
+    P = next(t for t in json.load(open(REG)) if t['tileset_name'] == 'PF Rejuv')['passages']; solid = lambda t: P[int(t)] & 15 == 15; built = []; ours = {t for n in done for r in T['new'][n] for t in r if t}
     for f in sorted(glob.glob(G('raw', '*.npy'))):
         a = np.load(f); mid = os.path.basename(f)[:-4]; b = house_swap.at_home(house_swap.renew(a, done), mid)
+        if mid.isdigit() and int(mid) in HIDDEN:
+            for y, x in np.argwhere(np.isin(b[1], list(HIDDEN[int(mid)])) & np.isin(b[2], list(ours))): b[1, y, x] = 0 if solid(b[2, y, x]) or not solid(b[1, y, x]) else 505
         for z, x, y, t, u in MEND.get(int(mid) if mid.isdigit() else -1, ()):
             if b[z, y, x] == t: b[z, y, x] = u
         if (a != b).any(): np.save(f, b.astype(a.dtype))
