@@ -437,7 +437,9 @@ class Board:
         """the lights go out: every pane that was lit is black glass with a little of the sky in it, and whoever stood in it isn't there"""
         on = np.isin(s.m, [MI[k] for k in lights]) & s.on; who = (s.m == MI['dark']) & (s.t >= 3) & (s.t <= 5) & s.on; got = on.copy()
         for _ in range(9): n = got.copy(); n[1:] |= got[:-1]; n[:-1] |= got[1:]; n[:, 1:] |= got[:, :-1]; n[:, :-1] |= got[:, 1:]; got = n & (on | who)
-        top = got & ~np.roll(got, 1, 0); s.fill(got, 'glass', np.where(top, 7, 6)); s.fill(got & ((s.X + s.Y) % 23 < 2) & ~top, 'glass', 5); return got
+        top = got & ~np.roll(got, 1, 0); s.fill(got, 'glass', np.where(top, 7, 6)); s.fill(got & ((s.X + s.Y) % 23 < 2) & ~top, 'glass', 5); hung = np.isin(s.m, [MI[k] for k in ('gold', 'red', 'violet', 'pink', 'cloth')]) & s.on; near = got.copy()
+        for _ in range(5): n = near.copy(); n[1:] |= near[:-1]; n[:-1] |= near[1:]; n[:, 1:] |= near[:, :-1]; n[:, :-1] |= near[:, 1:]; near = n & (got | hung)
+        s.shade(near & ~got, 3); return got                                                          # and the curtains have no light behind them
 
     # ---- done (the shadow on the ground isn't painted here: tools/art/hand_houses.py lays the same one round every building)
     def picture(s, scale=1):

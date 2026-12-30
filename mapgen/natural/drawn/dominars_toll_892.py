@@ -52,6 +52,8 @@ for x0, x1, base in ((9, 21, 41), (25, 38, 39), (57, 66, 36), (69, 73, 32), (76,
 h.raws += [(z, x, 41, t) for x, w in ((17, 16), (18, 0), (19, 0), (20, 24)) for z, t in ((0, h.water + w), (1, SL[1][3][x - 17]), (2, 505))]                 # the grille goes down to the bed: nobody swims under the toll
 h.put('gt_gate6', 42, 29)
 for x, y in ((22, 36), (39, 34), (54, 32), (66, 31), (78, 27)): h.put('gt_tower', x, y)
+for x, base, top in ((22, 41, 36), (24, 39, 36), (39, 39, 34), (56, 36, 32), (66, 36, 31), (68, 32, 31), (78, 32, 27), (80, 29, 27)):                                    # the wall goes on behind the edge of a tower
+    h.raws += [(z, x, y, OK[2 if j < 2 else 1][(0, 1, 3, 4)[j]][x % 4]) for j in range(4) for y in (base - 3 + j,) for z in ((2 if y - top < 1 else 1 if y - top < 3 else 0),)]
 for n, x, y in (('pf_signpost', 8, 15), ('pf_signpost', 43, 46), ('hb_tables', 21, 30), ('mn_trunk_open', 21, 32), ('mn_trunk', 22, 32), ('wr_wartent', 25, 27), ('pf_signpost', 28, 30), ('hb_barrel2', 15, 28), ('wr_ban_ash', 31, 28),       # where it's counted
                 ('fw_brazier', 44, 40), ('fw_brazier', 51, 40), ('wr_ban_ash', 42, 38), ('wr_ban_ash', 55, 38), ('hb_posts3', 51, 44), ('hb_posts3', 53, 45), ('hb_posts3', 57, 46),                              # the gate, and the rope you wait behind
                 ('wr_tent_r', 58, 24), ('wr_tent_r', 62, 23), ('wr_rack', 65, 25), ('wr_rack', 66, 25), ('wr_firering', 63, 27), ('mn_dummy', 70, 25), ('mn_dummy', 72, 26), ('wr_supply', 68, 23), ('hb_barrel2', 57, 26),      # the garrison

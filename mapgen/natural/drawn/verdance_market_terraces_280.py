@@ -70,6 +70,7 @@ def curtain(x0, x1, y):
         for j in range(5): t = W5[2 if j < 2 else 1][j][x % 4]; h.raws += [(0, x, y + j, K.SH_GRASS[0][0] if j == 0 else t if j > 1 else W5[1][2][x % 4]), (1, x, y + j, 4853 if j == 0 else t), (2, x, y + j, t if j == 0 else 0)]
     h.clear(x0, y, x1, y + 4)
 curtain(0, 31, 82); curtain(42, 103, 82); curtain(52, 64, 5); curtain(77, 103, 5)
+h.raws += [(1 if j < 2 else 0, x, y + j, K.STAMPS['gt_wall_l']['layers'][2 if j < 2 else 1][j][x % 4]) for x, y in ((32, 82), (41, 82), (65, 5), (76, 5)) for j in range(5)]                # and on behind the towers of the gates
 for x in (9, 22, 51, 68, 83, 97): h.put('vt_tower' if x in (9, 83) else 'gt_post_l', x, 79)                  # two of them have had a tree come up through the roof
 for x in (52, 86, 98): h.put('vt_tower' if x == 98 else 'gt_post_l', x, 2)
 h.lay(280, 10, 17, 23, 25, only=['cv_lantern'])                                  # the cathedral, where it's always stood

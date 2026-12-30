@@ -20,8 +20,9 @@ sys.path[:0] = [os.path.join(ROOT, 'tools', 'art', 'houses'), os.path.join(ROOT,
 SHEETS = [os.path.join(ROOT, *p, 'Tilesets', 'PF Rejuv.png') for p in (('graphics',), ('maps_out', 'Graphics'))]; REG = os.path.join(ROOT, 'maps_out', 'tilesets_prismfall.json')
 import house_swap
 SHADOW = (26, 20, 52, 92); cell = lambda t: ((t - 384) // 8 * 32, (t - 384) % 8 * 32)
-# a square you can walk now and couldn't: behind the ferryman's roof, where one shut tile of somebody else's lay; and behind a cottage on the Ashmarch, where half a street lamp hung in the air
-FREED = {'147': [(87, 9)], '660': [(74, 6)]}
+# a square you can walk now and couldn't: behind the ferryman's roof, where one shut tile of somebody else's lay; and behind a cottage on the Ashmarch, where half a street lamp hung in the air.  And one
+# the other way: at the Dominar's Toll you could stand inside the wall where it meets a tower
+FREED = {'147': [(87, 9)], '660': [(74, 6)], '892': [(68, 31)]}
 # a wall goes on after its last tile, so its shadow lies along its foot and never beside it; a sluice stands in water
 FLAT = {'gt_wall_l', 'gt_wall_l2', 'gt_wall_e'}; WET = {'gt_sluice_e'}
 # what the old square roofs hid and these don't: a strip of somebody's wall laid just where a roof would cover it.  Underveil gets the middle of its cliff back,
