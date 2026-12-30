@@ -919,7 +919,7 @@ events:
   story: optional_areas
 - type: event
   name: RB Ilana (Lake Sallow)
-  at: [60, 12]
+  at: [61, 14]
   pages:
   - commands: []
     trigger: action
@@ -940,7 +940,7 @@ events:
   story: sightings
 - type: event
   name: RB Gardevoir (Lake Sallow)
-  at: [58, 12]
+  at: [59, 14]
   pages:
   - commands: []
     trigger: action
@@ -961,7 +961,7 @@ events:
   story: sightings
 - type: event
   name: RB Maschiff (Lake Sallow)
-  at: [59, 12]
+  at: [60, 14]
   pages:
   - commands: []
     trigger: action
@@ -982,8 +982,8 @@ events:
       var: [STORY_CHAPTER, 8]
   story: sightings
 - type: event
-  name: RB Lake Sallow walkway 1
-  at: [60, 15]
+  name: RB Lake Sallow shore 1
+  at: [59, 17]
   pages:
   - commands: []
     trigger: action
@@ -1024,13 +1024,13 @@ events:
           wait: true
       - {wait: 12}
       - '\pf[ILANA,deadpan]Ilana: ...Of course it''s you. Don''t smirk, \PN. Hold its scruff while she cools the burn.'
-      - {script: '# walk 59 13 up y
+      - {script: '# walk 60 15 up y
 
           px, py, r = $game_player.x, $game_player.y, []
 
-          (py - 13).abs.times { r.push((py > 13) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+          (py - 15).abs.times { r.push((py > 15) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
 
-          (px - 59).abs.times { r.push((px > 59) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+          (px - 60).abs.times { r.push((px > 60) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
 
           pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
       - {waitmove: true}
@@ -1087,14 +1087,15 @@ events:
           route:
           - through_on
           - right
-          - up 3
+          - up 4
           - {opacity: 0}
           wait: false
-      - {wait: 6}
+      - {wait: 16}
       - move:
           who: RB Ilana (Lake Sallow)
           route:
           - through_on
+          - left
           - up 4
           - {opacity: 0}
           wait: true
@@ -1112,8 +1113,8 @@ events:
       var: [STORY_CHAPTER, 8]
   story: sightings
 - type: event
-  name: RB Lake Sallow walkway 2
-  at: [61, 15]
+  name: RB Lake Sallow shore 2
+  at: [60, 17]
   pages:
   - commands: []
     trigger: action
@@ -1154,13 +1155,13 @@ events:
           wait: true
       - {wait: 12}
       - '\pf[ILANA,deadpan]Ilana: ...Of course it''s you. Don''t smirk, \PN. Hold its scruff while she cools the burn.'
-      - {script: '# walk 59 13 up y
+      - {script: '# walk 60 15 up y
 
           px, py, r = $game_player.x, $game_player.y, []
 
-          (py - 13).abs.times { r.push((py > 13) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+          (py - 15).abs.times { r.push((py > 15) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
 
-          (px - 59).abs.times { r.push((px > 59) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+          (px - 60).abs.times { r.push((px > 60) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
 
           pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
       - {waitmove: true}
@@ -1217,14 +1218,15 @@ events:
           route:
           - through_on
           - right
-          - up 3
+          - up 4
           - {opacity: 0}
           wait: false
-      - {wait: 6}
+      - {wait: 16}
       - move:
           who: RB Ilana (Lake Sallow)
           route:
           - through_on
+          - left
           - up 4
           - {opacity: 0}
           wait: true
@@ -1242,8 +1244,8 @@ events:
       var: [STORY_CHAPTER, 8]
   story: sightings
 - type: event
-  name: RB Lake Sallow walkway 3
-  at: [62, 15]
+  name: RB Lake Sallow shore 3
+  at: [61, 17]
   pages:
   - commands: []
     trigger: action
@@ -1284,13 +1286,13 @@ events:
           wait: true
       - {wait: 12}
       - '\pf[ILANA,deadpan]Ilana: ...Of course it''s you. Don''t smirk, \PN. Hold its scruff while she cools the burn.'
-      - {script: '# walk 59 13 up y
+      - {script: '# walk 60 15 up y
 
           px, py, r = $game_player.x, $game_player.y, []
 
-          (py - 13).abs.times { r.push((py > 13) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+          (py - 15).abs.times { r.push((py > 15) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
 
-          (px - 59).abs.times { r.push((px > 59) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+          (px - 60).abs.times { r.push((px > 60) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
 
           pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
       - {waitmove: true}
@@ -1347,144 +1349,15 @@ events:
           route:
           - through_on
           - right
-          - up 3
-          - {opacity: 0}
-          wait: false
-      - {wait: 6}
-      - move:
-          who: RB Ilana (Lake Sallow)
-          route:
-          - through_on
           - up 4
           - {opacity: 0}
-          wait: true
-      - {waitmove: true}
-      - {script: $game_map.need_refresh = true}
-    trigger: touch
-    move: fixed
-    cond:
-      var: [STORY_CHAPTER, 7]
-    through: true
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var: [STORY_CHAPTER, 8]
-  story: sightings
-- type: event
-  name: RB Lake Sallow walkway 4
-  at: [63, 15]
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-  - commands:
-    - {comment: 'Condition: !map_flag(:rb_ilana_ch7_sallow)'}
-    - if: '!pfm?(:rb_ilana_ch7_sallow)'
-      then:
-      - {script: 'pfm_set(:rb_ilana_ch7_sallow)'}
-      - {se: Cries/MASCHIFF}
-      - move:
-          who: RB Maschiff (Lake Sallow)
-          route:
-          - dir_fix_on
-          - jump: [0, 0]
-          - dir_fix_off
-          wait: true
-      - {wait: 8}
-      - '\pf[ILANA,angry]Ilana: Ow! Let go of my cuff, you stubborn mutt, my Gardevoir is trying to wash the sulfur off!'
-      - move:
-          who: RB Ilana (Lake Sallow)
-          route: [turn_left]
-          wait: true
-      - {se: Cries/GARDEVOIR}
-      - move:
-          who: RB Gardevoir (Lake Sallow)
-          route:
-          - jump: [0, 0]
-          - turn_right
-          wait: true
-      - {wait: 10}
-      - '\pf[ILANA,sad]Ilana: Don''t give me that look. We''re due in Ashkaar in forty minutes and I''m ankle-deep in ash.'
-      - anim: [RB Gardevoir (Lake Sallow), 4]
-      - {wait: 12}
-      - move:
-          who: RB Ilana (Lake Sallow)
-          route: [face_player]
-          wait: true
-      - {wait: 12}
-      - '\pf[ILANA,deadpan]Ilana: ...Of course it''s you. Don''t smirk, \PN. Hold its scruff while she cools the burn.'
-      - {script: '# walk 59 13 up y
-
-          px, py, r = $game_player.x, $game_player.y, []
-
-          (py - 13).abs.times { r.push((py > 13) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
-
-          (px - 59).abs.times { r.push((px > 59) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
-
-          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
-      - {waitmove: true}
-      - move:
-          who: RB Ilana (Lake Sallow)
-          route: [turn_left]
           wait: false
-      - move:
-          who: RB Maschiff (Lake Sallow)
-          route: [turn_down]
-          wait: true
-      - {wait: 8}
-      - {se: Anim/Water2}
-      - move:
-          who: RB Gardevoir (Lake Sallow)
-          route: [step_anime_on, wait 10, step_anime_off]
-          wait: true
-      - {se: Anim/HealBell}
-      - {script: 'defined?(pfm_flash) ? pfm_flash(200, 230, 255, 10, 110) : $game_screen.start_flash(Color.new(200, 230, 255, 110), 10)'}
-      - {wait: 14}
-      - {se: Cries/MASCHIFF}
-      - move:
-          who: RB Maschiff (Lake Sallow)
-          route:
-          - through_on
-          - jump: [0, 0]
-          - {speed: 5}
-          - up
-          - right 4
-          - {opacity: 0}
-          wait: true
-      - {wait: 10}
-      - move:
-          who: RB Gardevoir (Lake Sallow)
-          route:
-          - face_player
-          - jump: [0, 0]
-          wait: true
-      - {wait: 8}
-      - move:
-          who: RB Ilana (Lake Sallow)
-          route: [face_player]
-          wait: true
-      - '\pf[ILANA,neutral]Ilana: She likes you. Terrible judgment.'
-      - 'Ilana: She drags home every limping stray between here and the glass.'
-      - move:
-          who: player
-          route: [turn_right]
-          wait: true
-      - '\pf[ILANA,deadpan]Ilana: Here. Full Heal. No Directorate stamp, no ledger entry. Pretend we never stopped here.'
-      - {script: 'pbReceiveItem(:FULLHEAL)'}
-      - move:
-          who: RB Gardevoir (Lake Sallow)
-          route:
-          - through_on
-          - right
-          - up 3
-          - {opacity: 0}
-          wait: false
-      - {wait: 6}
+      - {wait: 16}
       - move:
           who: RB Ilana (Lake Sallow)
           route:
           - through_on
+          - left
           - up 4
           - {opacity: 0}
           wait: true
