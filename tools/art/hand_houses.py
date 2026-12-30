@@ -137,7 +137,7 @@ def check(base=None):
         P, Q, G_ = (np.array(ts[k]) for k in ('passages', 'priorities', 'terrain_tags')); H, W = L.shape[1:]; out = np.full((H, W), 15); done = np.zeros((H, W), bool); tag = np.zeros((H, W), int)
         for z in (2, 1, 0):
             t = L[z]; on = (t > 0) & (G_[t] != 13); full = on & (P[t] & 15 == 15); out = np.where(on & ~done, np.where(full, 0, out & ~(P[t] & 15)), out); done |= full | on & (Q[t] == 0); tag = np.where((tag == 0) & on, G_[t], tag)
-        return out, tag
+        return out, np.where(out > 0, tag, 0)                                                       # what's underfoot matters only where you can stand
     specs = {}
     import re
     for f in glob.glob(os.path.join(ROOT, 'mapgen', 'specs', '*.yaml')):

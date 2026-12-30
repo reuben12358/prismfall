@@ -1,0 +1,35 @@
+# Ways that are different from the game as it was before the maps were drawn by hand (08be95f2), and meant to be. Read by tools/audit/map_ways.py.
+# ID | LOST, NEW, both, or GONE (from anywhere at all) | the thing (name@x,y, or part of it, or *) | words every one of its ways has to have | why
+# The rule: nobody may lose a way they need, and no puzzle, gate or Surf secret may be walked round. A gate that could be walked round before and can't now is a repair.
+100 | both | * | 37,0 | a strip of grass behind the lookout's house, at the very top edge. He stands at the end of it; the road is beside it and open
+146 | NEW | RB Orin on the harbour | | an autorun kept in the corner of the map: nobody has to touch it
+160 | NEW | Ebbmouth Smokery Door | | the door is locked and says so. Before, nobody could get to it to read that
+181 | NEW | Door plate 8 | people in the way | a plate you can read
+200 | NEW | * | | the row the story's people are kept on, along the top edge, joins the palace steps. It could be got to from the courtyard before. They are autoruns, or invisible
+200 | NEW | HiddenItem (bazaar spice crate) | | a bystander stood in front of it
+204 | LOST | The Deep-works | | a timer the story uses, in the corner. Nobody has to stand on it
+204 | NEW | Great Well State | | the well's own squares: there's more of its edge to stand on
+240 | LOST | * | gates shut | the Foundry has a real front. With "RB Gym 7 gate" shut you can't step round it to the door
+240 | NEW | RB Intake lever (Forge) | people in the way | somebody stood in front of it
+300 | LOST | Screen crowd 3 | | an invisible one of the crowd, moved by its scene
+521 | LOST | Beehive wall | people in the way | the orchard's Heracross is in front of it until you've beaten it
+524 | LOST | * | gates shut | the cordon on the forest road closes it until Tamsin's all-clear (RB_CH2_STEP 1), as its notice says. You could walk round both ends of it
+552 | NEW | Madder field | | a notice about madder
+560 | LOST | * | gates shut | the customs chain is hooked on Frostwick's side, as it says. You could go down the steps and round it on the ice
+561 | LOST | * | swimming or climbing | the cliffs are cliffs: the two ends of the shore aren't joined by water any more, and everything on them is on somebody's way on foot
+562 | LOST | * | swimming or climbing | you could swim round the icicle curtains to the trapper's cache and not solve them
+570 | NEW | Frostwick East Gate | gates shut | the gate's own squares
+578 | NEW | Item@70,35 | | behind the silk curtain. There was a wall behind the curtain too, so nobody ever got the scarf; breaking it is enough now
+578 | NEW | Silk-fall@67,32 | | the curtain itself, from the other side
+633 | NEW | RB Pincurchin | | you can get to it from the ledge
+652 | LOST | Oath-gate | | the oath-gate is three squares wide and had six
+752 | LOST | * | gates shut | the veil can't be swum round
+764 | LOST | * | swimming or climbing | the first lock can't be swum round (Reuben: people are meant to meet our puzzles)
+204 | GONE | The Deep-works | | the same timer
+300 | GONE | Screen crowd 3 | | the same one of the crowd
+309 | NEW | Rescue Skiff | | they come after the thaw; until then they're invisible and do nothing
+521 | GONE | Beehive wall | people in the way | the same Heracross
+652 | GONE | Oath-gate | | the same gate
+925 | both | War front@0,0 | | a mark for a script, in the corner
+925 | GONE | War front@0,0 | | the same mark
+925 | both | * | 10,31 or 18,31 or 63,1 | the crest of a dune along the south-west edge: you step on to it out of 926 and see the ice from above. The way in is further east. (Look again when 926 is drawn.)
