@@ -2234,6 +2234,12 @@ events:
             - {wait: 24}
             - if: Prismfall::Tallies.tessa_splits?
               then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+          - {wait: 14}
+          - move:
+              who: RB Mila (Camp)
+              route: [face_player]
+              wait: true
+          - '\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
           - {wait: 30}
           - {script: $player.heal_party}
           - tone: [-255, -255, -255, 0, 18]
@@ -3255,6 +3261,12 @@ events:
                     - {wait: 24}
                     - if: Prismfall::Tallies.tessa_splits?
                       then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+                  - {wait: 14}
+                  - move:
+                      who: RB Mila (Camp)
+                      route: [face_player]
+                      wait: true
+                  - '\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
                   - {wait: 30}
                   - {script: $player.heal_party}
                   - tone: [-255, -255, -255, 0, 18]
@@ -5116,6 +5128,12 @@ events:
           - {wait: 24}
           - if: Prismfall::Tallies.tessa_splits?
             then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+        - {wait: 14}
+        - move:
+            who: RB Mila (Camp)
+            route: [face_player]
+            wait: true
+        - '\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
         - {wait: 30}
         - {script: $player.heal_party}
         - tone: [-255, -255, -255, 0, 18]
@@ -6137,6 +6155,12 @@ events:
                   - {wait: 24}
                   - if: Prismfall::Tallies.tessa_splits?
                     then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+                - {wait: 14}
+                - move:
+                    who: RB Mila (Camp)
+                    route: [face_player]
+                    wait: true
+                - '\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
                 - {wait: 30}
                 - {script: $player.heal_party}
                 - tone: [-255, -255, -255, 0, 18]
@@ -8000,6 +8024,12 @@ events:
           - {wait: 24}
           - if: Prismfall::Tallies.tessa_splits?
             then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+        - {wait: 14}
+        - move:
+            who: RB Mila (Camp)
+            route: [face_player]
+            wait: true
+        - '\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
         - {wait: 30}
         - {script: $player.heal_party}
         - tone: [-255, -255, -255, 0, 18]
@@ -9021,6 +9051,12 @@ events:
                   - {wait: 24}
                   - if: Prismfall::Tallies.tessa_splits?
                     then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+                - {wait: 14}
+                - move:
+                    who: RB Mila (Camp)
+                    route: [face_player]
+                    wait: true
+                - '\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
                 - {wait: 30}
                 - {script: $player.heal_party}
                 - tone: [-255, -255, -255, 0, 18]
@@ -10884,6 +10920,12 @@ events:
           - {wait: 24}
           - if: Prismfall::Tallies.tessa_splits?
             then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+        - {wait: 14}
+        - move:
+            who: RB Mila (Camp)
+            route: [face_player]
+            wait: true
+        - '\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
         - {wait: 30}
         - {script: $player.heal_party}
         - tone: [-255, -255, -255, 0, 18]
@@ -11905,6 +11947,12 @@ events:
                   - {wait: 24}
                   - if: Prismfall::Tallies.tessa_splits?
                     then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+                - {wait: 14}
+                - move:
+                    who: RB Mila (Camp)
+                    route: [face_player]
+                    wait: true
+                - '\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
                 - {wait: 30}
                 - {script: $player.heal_party}
                 - tone: [-255, -255, -255, 0, 18]
@@ -13768,6 +13816,12 @@ events:
           - {wait: 24}
           - if: Prismfall::Tallies.tessa_splits?
             then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+        - {wait: 14}
+        - move:
+            who: RB Mila (Camp)
+            route: [face_player]
+            wait: true
+        - '\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
         - {wait: 30}
         - {script: $player.heal_party}
         - tone: [-255, -255, -255, 0, 18]
@@ -14789,6 +14843,12 @@ events:
                   - {wait: 24}
                   - if: Prismfall::Tallies.tessa_splits?
                     then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+                - {wait: 14}
+                - move:
+                    who: RB Mila (Camp)
+                    route: [face_player]
+                    wait: true
+                - '\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
                 - {wait: 30}
                 - {script: $player.heal_party}
                 - tone: [-255, -255, -255, 0, 18]
@@ -16652,6 +16712,12 @@ events:
           - {wait: 24}
           - if: Prismfall::Tallies.tessa_splits?
             then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+        - {wait: 14}
+        - move:
+            who: RB Mila (Camp)
+            route: [face_player]
+            wait: true
+        - '\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
         - {wait: 30}
         - {script: $player.heal_party}
         - tone: [-255, -255, -255, 0, 18]
@@ -17673,6 +17739,12 @@ events:
                   - {wait: 24}
                   - if: Prismfall::Tallies.tessa_splits?
                     then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+                - {wait: 14}
+                - move:
+                    who: RB Mila (Camp)
+                    route: [face_player]
+                    wait: true
+                - '\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
                 - {wait: 30}
                 - {script: $player.heal_party}
                 - tone: [-255, -255, -255, 0, 18]

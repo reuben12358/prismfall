@@ -2144,7 +2144,7 @@ events:
               wait: true
           - '\pf[ORIN,happy]Director Orin: Take the seat beside me, \PN. Bind the Jewel: no dead tides, no freezing roofs.'
           - 'Director Orin: Your nerve, my discipline. Seven kingdoms kept warm forever.'
-          - choices: [Refuse Orin's seat — fight for Velmora's Open Sky, Accept Director Orin Vey's Gilded Seat]
+          - choices: [Refuse Orin's seat. Let Velmora answer for itself., Accept Director Orin Vey's Gilded Seat]
             branches:
             - - {script: 'pf_choose(:ch20_seat, :refuse)'}
             - - {script: 'pf_choose(:ch20_seat, :accept)'}

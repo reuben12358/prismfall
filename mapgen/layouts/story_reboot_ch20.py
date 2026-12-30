@@ -166,7 +166,7 @@ def canon():
         MV(ORI, ['turn_down', 'wait 4', 'down']),
         P('ORIN', 'happy', "Take the seat beside me, \\PN. Bind the Jewel: no dead tides, no freezing roofs."),
         N('Director Orin', "Your nerve, my discipline. Seven kingdoms kept warm forever."),
-        CH(["Refuse Orin's seat — fight for Velmora's Open Sky", "Accept Director Orin Vey's Gilded Seat"],
+        CH(["Refuse Orin's seat. Let Velmora answer for itself.", "Accept Director Orin Vey's Gilded Seat"],
            [[S('pf_choose(:ch20_seat, :refuse)')],
             [S('pf_choose(:ch20_seat, :accept)'), MV('player', ['up']), PLATES('slam'), FLASH(255, 240, 200, 230, 14), PLATES('off'), S('Prismfall.game_over(:GO_RB_GILDED_SEAT)')]], cancel=0),
     ])]
@@ -386,6 +386,16 @@ def epilogue():
         P('TESSA', 'neutral', "Nobody marched up from Mirefen, Verdance, or Frostwick. Still—the tides are moving again."),
         {'wait': 14},
         P('TESSA', 'sad', "You won. Just try not to spend the rest of your life walking out of every room alone.")]
+    alone_vigil = [                                                         # 1D inside 1C: nobody came, and you wound it down by hand and took the watch (PF-78, 3.1)
+        TURN(who['ROMAN'], 'face_player'),
+        P('ROMAN', 'deadpan', "No flags, no parade. You wound the Crucible down by hand and took Harlan's desk."),
+        P('ROMAN', 'neutral', "Not one town marched up those stairs for you. You still signed on to audit their valves."),
+        TURN(who['TESSA'], 'face_player'),
+        P('TESSA', 'neutral', "Mirefen, Verdance, Frostwick: none of them sent a boat. Yet you took the watch anyway."),
+        {'wait': 14},
+        P('TESSA', 'sad', "You kept the gauges steady, \\PN. Don't sit behind that desk till you turn into Orin."),
+        TURN(who['ROMAN'], 'face_player'),
+        P('ROMAN', 'smug', "Send the quarterly sheets if Magnus touches a breaker. Someone should check your math.")]
     lines = {
         'open_sky': [
             P('JUNO', 'happy', "Look past the breakwater—three Lapras riding the spring swell without a single beacon buoy."),
@@ -445,7 +455,7 @@ def epilogue():
         *[IF(EMPTY, [S('e = pfm_event("%s"); e.opacity = 255 if e' % who[k]) for k in ('ROMAN', 'TESSA')], [S('e = pfm_event("%s"); e.opacity = 255 if e' % v) for v in who.values()])], *[S('e = pfm_event("%s"); e.opacity = 255 if e' % p) for p in POD],
         *[IF('%s == :%s' % (EP, k), [{'tone': v + [24]}]) for k, v in light.items()], S('PrismfallStaging.black = false'), {'wait': 16},
         *swim, {'wait': 40}, SE('Cries/LAPRAS'), {'wait': 40},
-        IF(EMPTY, alone, [IF('%s == :%s' % (EP, k), v) for k, v in lines.items()]),
+        IF(EMPTY, [IF('%s == :quiet_vigil' % EP, alone_vigil, alone)], [IF('%s == :%s' % (EP, k), v) for k, v in lines.items()]),
         {'wait': 20}, TURN(who['ROMAN'], 'down', wait=False), TURN(who['REID'], 'down', wait=False), TURN(who['MILA'], 'down', wait=False), TURN(who['TESSA'], 'down', wait=False), MV('player', ['turn_down']),
         SE('Cries/LAPRAS'), {'wait': 70}, *BLACK, *ROADS, S('pfm_set(:rb_epilogue, nil); $game_map.need_refresh = true'), {'wait': 10}, *FADEIN, S('PrismfallStaging.black = false')]
     # Ruin: the pier you came in on. A gull goes, a door shuts, and somebody behind it is talking to Mina. That's all anybody says. (Dr. Solis's
