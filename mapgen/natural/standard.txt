@@ -119,3 +119,12 @@
 963 Crownhaven - Ruined Crown
 974 Ashen Atoll
 975 Starfall Observatory
+340 Lucent - Athenaeum Quarter
+343 Lucent - Tribunal Ward
+460 Wyrmrest
+764 Geode Hollow
+890 Pilgrim's Rest
+200 Duneholt - Terrace Bazaar
+205 Elector's Palace - Courtyard
+927 Cinder Cape Warfort
+977 The Nineteenth Dais

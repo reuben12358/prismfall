@@ -1,0 +1,23 @@
+# Who lives on map 977.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: NINETALES, at: [20, 40], does: stands, path: [], face: left, shy: 3, why: "Flame.  Has found the one warm stone on it"}
+- {who: MAGIKARP, at: [10, 37], does: swims, path: [[9, 37]], face: down, shy: 3, why: "Splash.  Nobody of its kind has ever been this high up, and it has no idea"}
+- {who: PSYDUCK, at: [16, 35], does: stands, path: [], face: down, shy: 3, why: "Splash as well.  Its head is no better up here"}
+- {who: AMPHAROS, at: [11, 29], does: stands, path: [], face: down, shy: 3, why: "Zap.  Leaves the light on, so that people can find the place"}
+- {who: SAWSBUCK, at: [10, 28], does: stands, path: [], face: left, shy: 3, why: "Meadow"}
+- {who: WOOLOO, at: [6, 26], does: grazes, path: [], face: down, shy: 3, why: "was on the meadow when it took off, and hasn't been told"}
+- {who: FROSLASS, at: [9, 21], does: stands, path: [], face: right, shy: 3, why: "Icicle.  Has it just the way she likes it"}
+- {who: LUCARIO, at: [12, 18], does: stands, path: [], face: up, shy: 3, why: "Fist.  Does the same form every morning until the obelisk nods"}
+- {who: TOXICROAK, at: [15, 12], does: stands, path: [], face: left, shy: 3, why: "Toxic.  Guards the pool, in case anybody should want to clean it"}
+- {who: HIPPOWDON, at: [17, 9], does: sleeps, path: [], face: down, shy: 3, why: "Earth.  Is most of it"}
+- {who: TOGEKISS, at: [23, 7], does: stands, path: [], face: down, shy: 3, why: "Sky.  Has no idea why everybody else needs a piece of ground"}
+- {who: ALAKAZAM, at: [29, 7], does: stands, path: [], face: down, shy: 3, why: "Mind.  Knew you were coming"}
+- {who: VIVILLON, at: [35, 9], does: flies, path: [[33, 6], [31, 12], [37, 10]], face: down, shy: 3, why: "Insect.  Hatched up here"}
+- {who: GIGALITH, at: [38, 11], does: stands, path: [], face: down, shy: 3, why: "Stone.  Has not moved since it landed, and did not move much before"}
+- {who: GENGAR, at: [44, 16], does: stands, path: [], face: left, shy: 3, why: "Spooky.  Has read all the stones, and thinks some of them are very funny"}
+- {who: HAXORUS, at: [48, 21], does: stands, path: [], face: left, shy: 3, why: "Draco.  Sleeps on the trunk"}
+- {who: ZOROARK, at: [40, 27], does: stands, path: [], face: right, shy: 3, why: "Dread.  Was an Umbreon this morning"}
+- {who: SCIZOR, at: [43, 31], does: stands, path: [], face: down, shy: 3, why: "Iron.  Keeps every bit of it polished"}
+- {who: SYLVEON, at: [36, 36], does: stands, path: [], face: down, shy: 3, why: "Pixie.  Meets everybody at the edge of the grass"}
+- {who: EEVEE, at: [33, 40], does: stands, path: [], face: right, shy: 3, why: "Blank.  Hasn't decided"}
+- {who: CORVIKNIGHT, at: [25, 46], does: stands, path: [], face: down, shy: 3, why: "carried the Champion up here, and would like to know when he's going down again"}
+- {who: SKIPLOOM, at: [20, 32], does: flies, path: [[20, 22], [24, 14], [33, 20], [31, 34]], face: down, shy: 3, why: "goes round with the wind, and gets a bit of every country on its feet"}

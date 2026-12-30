@@ -1,6 +1,6 @@
 """map_ways.py [ID...] [--check] : can you still get everywhere you could, and nowhere you couldn't?  (Claude 2026-12-28, after Hazel's and Gorse's scripts)
 
-Every map that was drawn by hand is walked from every way in, on foot and swimming, with its gates shut and with them open, and set beside the map as it was before (commit 08be95f2).  It's walked from its doors and from every edge that joins another map (Dill's part), once more with the
+Every map that was drawn by hand is walked from every way in, on foot, swimming and climbing falls, with its gates shut and with them open, and set beside the map as it was before (commit 08be95f2).  It's walked from its doors and from every edge that joins another map (Dill's part), once more with the
 people who stand still counted as walls.  Whoever or whatever you could reach then you have to be able to reach now, and the other way round.  prove.py looks at single squares; this caught a cliff road that had been cut in two and a gate you could walk round.
 mapgen/data/ways_ok.txt lists differences that are meant: `ID name of the thing: why`."""
 import collections, contextlib, io, os, re, subprocess, sys
@@ -31,8 +31,8 @@ def flood(L, ts, start, shut, surf):
         for z in (2, 1, 0):
             t = int(L[z, y, x])
             if not t or T[t] == 13: continue
-            if T[t] in (8, 9): return False
-            if T[t] in (5, 6, 7): return surf
+            if T[t] in (8, 9): return surf > 1                                              # 2 = he can climb a fall as well (Gorse)
+            if T[t] in (5, 6, 7): return bool(surf)
             if P[t] & bit or P[t] & 15 == 15: return False
             if R[t] == 0: return True
         return True
@@ -76,11 +76,11 @@ def look(i, T=RD.tilesets()):
     fa, fb = folk(a), folk(b)
     near = lambda g: {(x, y, n) for x, y, n in ev if any((x + p, y + q) in g for p, q in ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0)))}
     for shut, tag in (([(gates, ' gates shut'), (gates | {0}, ' gates shut, people in the way')] if gates else []) + [(set(), ''), ({0}, ' people in the way')]):
-        for surf in (0, 1):
+        for surf in (0, 1, 2):
             for s in starts:
                 o, w = near(flood(LA, TA, s, (shut | fa if 0 in shut else shut) - {s}, surf)), near(flood(LB, TB, s, (shut | fb if 0 in shut else shut) - {s}, surf))
                 for k, d in (('LOST', o - w), ('NEW', w - o)):
-                    for t in d: out.setdefault((k, t), []).append('%d,%d%s%s' % (*s, ' swimming' if surf else '', tag))
+                    for t in d: out.setdefault((k, t), []).append('%d,%d%s%s' % (*s, ('', ' swimming', ' climbing falls')[surf], tag))
     return [(k, t, v) for (k, t), v in sorted(out.items(), key=lambda q: (q[0][0], q[0][1][2]))]
 
 if __name__ == '__main__':

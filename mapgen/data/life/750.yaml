@@ -9,5 +9,7 @@
 - {who: PIDOVE, at: [32, 33], does: bolts, path: [], face: right, shy: 3, why: "after the same crumbs"}
 - {who: PIDOVE, at: [38, 34], does: grazes, path: [], face: left, shy: 3, why: "after crumbs on the stone side, where they are easier to see"}
 - {who: CUFANT, at: [51, 28], does: walks, path: [[51, 24]], face: up, shy: 3, why: "carries copper to the forge, a trunkful at a time"}
+- {who: MACHOP, at: [58, 48], does: stands, path: [], face: left, shy: 3, why: "on the rope of the hoist, waiting for the shout"}
+- {who: KLINK, at: [62, 39], does: flies, path: [[62, 35], [65, 35], [65, 39]], face: down, shy: 3, why: "goes round the sheets, turning; nobody has told it that it is not helping"}
 - {who: JOLTIK, at: [62, 28], does: sleeps, path: [], face: left, shy: 3, why: "under the wire drum, full"}
 - {who: PURRLOIN, at: [40, 50], does: sleeps, path: [], face: right, shy: 3, why: "on the big house step; the notice on the door is about it as far as it knows"}

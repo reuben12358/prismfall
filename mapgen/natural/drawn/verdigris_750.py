@@ -1,8 +1,8 @@
 """Verdigris (750).  The idea: a border you can see.  It comes down through the middle of the town and you could put a foot either side of it.  West of it is Elowen's: trodden earth, timber, blossom,
 and a brook that goes where it likes.  East of it is Zenith's: laid stone, copper roofs, black pines, and the other water, off the copper, green, in a cut as straight as a rule.
 THE BIG THING  The two waters.  The clear one wanders in from the woods; the green one comes down the copper mountain and through the town in one line, turns one corner, and they go out together.
-Small places: the fountain that stands on the line, half of it on stone and half on turf; the rack where new bells are hung in the spray to go green; the chandler's garden by the brook; the pylon in the
-south-east corner that the lightning likes.
+Small places: the fountain that stands on the line, half of it on stone and half on turf; the rack where new bells are hung in the spray to go green; the chandler's garden by the brook; the works' yard,
+where new copper is laid out in the rain in rows and goes bright, then brown, then green, under a pylon that the lightning likes.
 Roof colour is age: bright copper, brown, green.  0 the market and the lower town, 2 the upper street, 3 and up the copper mountain."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -15,14 +15,14 @@ d.area('.', (2, 5), (8, 4), (14, 8), (20, 9), (30, 9), (32, 5), (38, 5), (43, 8)
 # ---- the market, gate to gate
 d.area('.', (-1, 25), (8, 21), (16, 23), (26, 24), (40, 24), (56, 23), (66, 24), (73, 25), (73, 37), (60, 37), (44, 37), (36, 40), (24, 40), (10, 37), (-1, 36))
 # ---- the lower town, a street of it either side of the water
-d.area('.', (7, 34), (17, 36), (24, 38), (34, 38), (36, 54), (20, 54), (11, 53), (8, 46)); d.area('.', (36, 37), (52, 36), (54, 43), (56, 42), (64, 41), (65, 49), (62, 54), (36, 54)); d.area('.', (68.5, 25), (73, 25), (73, 54), (68.5, 54)); d.area('.', (54, 49), (70, 49), (70, 54), (54, 54))
+d.area('.', (7, 34), (17, 36), (24, 38), (34, 38), (36, 54), (20, 54), (11, 53), (8, 46)); d.area('.', (36, 37), (52, 36), (54, 41), (65, 33), (67, 35), (67, 50), (62, 54), (36, 54)); d.area('.', (50, 33), (67, 33), (67, 51), (50, 51)); d.area('.', (68.5, 25), (73, 25), (73, 54), (68.5, 54)); d.area('.', (54, 49), (70, 49), (70, 54), (54, 54))
 # ---- blossom comes in where Elowen's hasn't built; and what Zenith plants, it plants in a line
 d.area('#', (17, 39), (24, 41), (33, 41), (33, 43), (25, 44), (22, 44), (15, 42)); d.area('#', (23, 6), (30, 5), (30, 9), (23, 9)); d.area('#', (4, 32), (8, 33), (8, 37), (4, 37))
 # ---- the clear water, and the green
 d.run('~', 3, (21, -3), (21, 24), (18.5, 29), (20, 33), (25, 38), (35, 38)); d.run('%', 3, (41, -3), (41, 38), (35, 38)); d.area('~', (34, 39), (38, 39), (38, 59), (34, 59)); d.area('%', (36, 37), (38, 37), (38, 44), (36, 42))
 W = '~%'
 # ---- gravel, where Zenith hasn't got round to paving it
-d.area('+', (43, 22), (73, 22), (73, 29), (43, 29), on='.'); d.area('+', (43, 5), (56, 5), (58, 20), (43, 20), on='.'); d.area('+', (43, 33), (66, 33), (66, 36), (52, 37), (54, 43), (56, 42), (64, 41), (65, 49), (62, 51), (38, 51), (38, 40), (43, 39), on='.')
+d.area('+', (43, 22), (73, 22), (73, 29), (43, 29), on='.'); d.area('+', (43, 5), (56, 5), (58, 20), (43, 20), on='.'); d.area('+', (43, 33), (66, 33), (66, 51), (38, 51), (38, 40), (43, 39), on='.'); d.area('.', (54, 15), (59, 15), (59, 17), (54, 17)); d.area('+', (54, 15), (59, 15), (59, 17), (54, 17), on='.')
 # ---- earth
 d.run('_', 3, (-3, 30), (10, 30), (22, 30), (34, 30), off=W); d.area('_', (27, 25), (35, 25), (35, 34), (30, 34), (27, 31), off=W); d.run('_', 3, (12, 18), (34, 18), off=W); d.run('_', 3, (26.5, 17), (26.5, 28), off=W); d.run('_', 2, (34, 18), (34, 13), (35, 10), off=W); d.run('_', 2, (13, 18), (11, 12), (6, 8), off=W)
 d.run('_', 2, (12, 31), (11, 38), (13, 45), (16, 51), (34, 51), off=W); d.run('_', 2, (10, 26), (11, 30), off=W)
@@ -65,11 +65,27 @@ h.tile(F[0], (22, 33), (23, 33), (24, 34), (25, 34)); h.tile(F[1], (24, 33), (25
 # between the townhouse and the seedsman's: a well, a line of washing, and the copper-smith's boxes
 for n, x, y in (('pf_well', 24, 46), ('hb_washline', 21, 46), ('hb_barrel', 26, 48)): h.put(n, x, y)
 # ---- Zenith's side: wire on the drum, ore by the forge, rain in a barrel
-for n, x, y in (('gw_spool', 58, 26), ('gw_spool', 60, 26), ('gw_spool', 59, 24), ('hb_barrel', 38, 48), ('hb_barrel', 46, 47), ('mn_tea', 45, 50), ('lm_arclamp', 44, 26), ('lm_arclamp', 51, 40)): h.put(n, x, y)
+for n, x, y in (('gw_spool', 58, 26), ('gw_spool', 60, 26), ('gw_spool', 59, 24), ('hb_barrel', 38, 48), ('hb_barrel', 46, 47), ('mn_tea', 45, 50), ('lm_arclamp', 44, 26)): h.put(n, x, y)
 h.tile('nt_rocks_s0', (51, 27)); h.tile('E_rock0', (57, 25)); h.tile('E_rock1', (57, 27))
+# the copper works, its back to the avenue: the chimney, the hoist over the pit where the bells are cast, and what came out of the last one
+h.put('wh_e', 51, 35)
+for n, x, y in (('hb_crane', 55, 44), ('hb_tables', 51, 43), ('hb_barrel', 58, 42)): h.put(n, x, y)
+h.tile('cv_hole', (57, 48)); h.tile('nt_rocks_s0', (56, 49)); h.tile('E_rock0', (58, 49), (55, 49)); h.tile('hb_keg', (54, 48), (54, 49))
+# the sheet yard: a row for this month's, a row for last year's, a row for the ones that are done
+for y, t in ((36, 'dy_y15'), (38, 'dy_r15'), (40, 'mix_g80')):
+    for x in (60, 61, 63, 64): y == 38 and h.tile('dy_y15', (x, y)); h.tile(t, (x, y))
+h.tile('gd_sheen2', (60, 36), (64, 36), (61, 36)); h.tile('qy_rail_w', (60, 42)); h.tile('qy_rail_m', (61, 42), (62, 42), (63, 42)); h.tile('qy_rail_e', (64, 42)); h.put('wr_rack', 65, 37)
 # the pylon in the corner.  The other two are lit
-h.put('fw_smoke_a', 56, 21); h.put('lm_pylon_off', 60, 43); h.tile('wr_ember0', (62, 46), (58, 44)); h.tile('wr_ember1', (61, 48), (59, 47)); h.tile('lm_cable_h', (62, 45), (63, 45))
+h.put('fw_smoke_a', 56, 21); h.put('lm_pylon_off', 60, 43); h.tile('wr_ember0', (62, 46), (58, 45)); h.tile('wr_ember1', (61, 48), (59, 47)); h.tile('lm_cable_h', (62, 45), (63, 45)); h.put('lm_gen', 63, 47); h.tile('lm_junk0', (65, 49))
 for y in (26, 36): h.clear(66, y, 67, y + 3); h.put('lm_pylon', 66, y)
+# ore, off the mountain, on rails to the back of the Guildhall
+h.put('pf_minemouth', 55, 12); h.tile('cv_rail_v', (56, 15)); h.tile('cv_rail_nw', (56, 16)); h.tile('cv_rail_h', (55, 16), (54, 16)); h.tile('cv_cart', (55, 15)); h.tile('E_rock0', (58, 15)); h.tile('nt_rocks_s0', (57, 16))
+# the wheel under the green fall; it runs the lamps on this side and nothing on the other
+h.put('eb_wheel1', 40, 23); h.put('lm_gen', 43, 24); h.tile('lm_cable_h', (45, 25))
+# behind the big house: a garden with corners to it, and a line where nobody at the front can see
+for n, x, y in (('lm_topiary', 43, 34), ('lm_topiary', 46, 34), ('lm_topiary', 43, 37), ('lm_topiary', 46, 37), ('pf_stonebench', 44, 36), ('hb_washline', 44, 39), ('hb_shed', 38, 40)): h.put(n, x, y)
+# the avenue, by the gate
+for n, x, y in (('lm_arclamp', 68, 23), ('lm_arclamp', 68, 47), ('lm_planter', 67, 33), ('lm_planter', 67, 50)): h.put(n, x, y)
 # ---- lanterns on the earth side, by the water
 for n, x, y in (('pf_lantern', 23, 26), ('pf_lantern', 33, 47), ('pf_signpost', 7, 25), ('pf_signpost', 64, 25), ('hb_boxes', 12, 23)): h.put(n, x, y)
 for n, x, y in (('nt_blossom', 3, 25), ('nt_blossom', 13, 25), ('nt_tree_pink', 1, 23), ('nt_blossom', 14, 33), ('nt_tree_pink', 17, 35), ('nt_blossom', 14, 37), ('nt_blossom', 19, 52), ('nt_tree_pink', 13, 53), ('nt_blossom', 31, 7), ('nt_tree_pink', 16, 41), ('nt_blossom', 15, 45),
@@ -86,6 +102,8 @@ h.life('PIDOVE', 30, 32, 'bolts', face='right', why='after crumbs on the earth s
 h.life('PIDOVE', 32, 33, 'bolts', face='right', why='after the same crumbs')
 h.life('PIDOVE', 38, 34, 'grazes', face='left', why='after crumbs on the stone side, where they are easier to see')
 h.life('CUFANT', 51, 28, 'walks', path=[(51, 24)], face='up', why='carries copper to the forge, a trunkful at a time')
+h.life('MACHOP', 58, 48, 'stands', face='left', why='on the rope of the hoist, waiting for the shout')
+h.life('KLINK', 62, 39, 'flies', path=[(62, 35), (65, 35), (65, 39)], why='goes round the sheets, turning; nobody has told it that it is not helping')
 h.life('JOLTIK', 62, 28, 'sleeps', face='left', why='under the wire drum, full')
 h.life('PURRLOIN', 40, 50, 'sleeps', face='right', why='on the big house step; the notice on the door is about it as far as it knows')
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)
