@@ -8,7 +8,7 @@
   2  160  Ebbmouth, the river by the bridge (Ch3)           Ysolde, and a Shuppet whose reflection isn't keeping up.          :rb_anom_2
   3  180  Lumen, the fountain (Ch4, until the blackout)     Ilsa, and a Pidove that turns right while the water turns left.    :rb_anom_3
   -  220  Mirefen's east boardwalk (from Badge 6)           Ilana again, on her own time. On the only way out of town.         :rb_ilana_ch6_seen
-  -  641  Lake Sallow, the top of the walkway (Ch7)         Ilana, her Gardevoir and a Maschiff with a burn. The only way on.  :rb_ilana_ch7_sallow
+  -  641  Lake Sallow, the neck of the shore road (Ch7)     Ilana, her Gardevoir and a Maschiff with a burn. The only way on.  :rb_ilana_ch7_sallow
   4  681  Prism Falls, the foot of the stairs (Ch9)         the middle fall runs upward, and Tessa sees it too.                :rb_anom_prism
 
 The first three sightings are optional and beside the road; the fourth is on the way the story sends you. Route III's gate is two of the
@@ -133,7 +133,8 @@ def mirefen():
 
 
 # ---- Lake Sallow: a Maschiff with a burn --------------------------------------------------------------------------------------------------
-# She has the cuff, the dog has the cuff, and Gardevoir has the water. The top of the walkway is the only way to Ashkaar.
+# She has the cuff, the dog has the cuff, and Gardevoir has the water. The neck of the shore road is the only way to Ashkaar: three squares wide
+# since the lake was drawn again (it was the top of a walkway; on the new shore you could walk past that, and a lamp stood on your mark).
 def lake_sallow():
     ILA, GAR, MAS = 'RB Ilana (Lake Sallow)', 'RB Gardevoir (Lake Sallow)', 'RB Maschiff (Lake Sallow)'
     seven, eight, flag = ch(7), ch(8), 'rb_ilana_ch7_sallow'
@@ -145,7 +146,7 @@ def lake_sallow():
         P('ILANA', 'sad', "Don't give me that look. We're due in Ashkaar in forty minutes and I'm ankle-deep in ash."),
         BUBBLE(GAR, 4), {'wait': 12}, TURN(ILA, 'face_player'), {'wait': 12},
         P('ILANA', 'deadpan', "...Of course it's you. Don't smirk, \\PN. Hold its scruff while she cools the burn."),
-        *WALK(59, 13, 'up'), TURN(ILA, 'left', wait=False), TURN(MAS, 'down'), {'wait': 8},
+        *WALK(60, 15, 'up'), TURN(ILA, 'left', wait=False), TURN(MAS, 'down'), {'wait': 8},
         SE('Anim/Water2'), MV(GAR, ['step_anime_on', 'wait 10', 'step_anime_off']), SE('Anim/HealBell'), FLASH(200, 230, 255, 110, 10), {'wait': 14},
         SE('Cries/MASCHIFF'), MV(MAS, ['through_on', {'jump': [0, 0]}, {'speed': 5}, 'up', 'right 4', {'opacity': 0}]), {'wait': 10},
         MV(GAR, ['face_player', {'jump': [0, 0]}]), {'wait': 8}, TURN(ILA, 'face_player'),
@@ -154,11 +155,11 @@ def lake_sallow():
         TURN('player', 'right'),
         P('ILANA', 'deadpan', "Here. Full Heal. No Directorate stamp, no ledger entry. Pretend we never stopped here."),
         S('pbReceiveItem(:FULLHEAL)'),
-        MV(GAR, ['through_on', 'right', 'up 3', {'opacity': 0}], wait=False), {'wait': 6}, MV(ILA, ['through_on', 'up 4', {'opacity': 0}]), {'waitmove': True},
+        MV(GAR, ['through_on', 'right', 'up 4', {'opacity': 0}], wait=False), {'wait': 16}, MV(ILA, ['through_on', 'left', 'up 4', {'opacity': 0}]), {'waitmove': True},
         S('$game_map.need_refresh = true')])]
-    return [there(ILA, (60, 12), 'ILANA', 'left', seven, eight, flag), there(GAR, (58, 12), 'Followers/GARDEVOIR', 'left', seven, eight, flag),
-            there(MAS, (59, 12), 'Followers/MASCHIFF', 'right', seven, eight, flag, step_anime=True)] + \
-        spots('RB Lake Sallow walkway', [(x, 15) for x in (60, 61, 62, 63)], seven, eight, flag, scene)
+    return [there(ILA, (61, 14), 'ILANA', 'left', seven, eight, flag), there(GAR, (59, 14), 'Followers/GARDEVOIR', 'left', seven, eight, flag),
+            there(MAS, (60, 14), 'Followers/MASCHIFF', 'right', seven, eight, flag, step_anime=True)] + \
+        spots('RB Lake Sallow shore', [(x, 17) for x in (59, 60, 61)], seven, eight, flag, scene)
 
 
 # ---- 4: Prism Falls ------------------------------------------------------------------------------------------------------------------------
@@ -187,9 +188,9 @@ MAPS = {149: sea_cave, 160: ebbmouth, 180: lumen, 220: mirefen, 641: lake_sallow
 
 # What the two scenes stand on: every square somebody walks, and a trigger nobody can get past. (squares, trigger, from, to)
 SQUARES = {
-    641: ([(x, y) for x in (58, 59, 60) for y in (11, 12)] + [(x, y) for x in range(59, 64) for y in (13, 14)] + [(x, 15) for x in range(60, 64)] +
-          [(x, 11) for x in range(59, 64)] + [(x, y) for x in (59, 60) for y in (8, 9, 10)],
-          [(x, 15) for x in range(60, 64)], (61, 23), (60, 1)),
+    641: ([(x, y) for x in (59, 60, 61) for y in (14, 15, 16)] + [(x, 13) for x in range(60, 65)] + [(60, y) for y in (10, 11, 12)],
+          [(x, 17) for x in (59, 60, 61)], (58, 21), (60, 1)),
+    340: ([(35, 17), (34, 17), (36, 17), (35, 18), (34, 18)], [(34, 17), (36, 17), (35, 18)], (30, 23), (35, 17)),                     # Ilsa and the boot (story_reboot_ch12.py)
     681: ([(x, 28) for x in range(35, 44)] + [(x, y) for x in range(35, 39) for y in range(23, 28)], [(x, 27) for x in range(35, 39)], (32, 31), (37, 20)),
 }
 

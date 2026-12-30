@@ -567,7 +567,7 @@ begin
   got = late.to_h { |say, held| t = words(tell.call(held.reject { |k, _v| k.to_s[/\d+/].to_i > 8 }, { 102 => 9, 158 => 0 }, 680, "RB Mandate Call")); [say, late.keys.select { |k| t.include?(k) }] }
   check("after Chapter 8, in the Rootdeep: they're in the game this time", got.all? { |say, said| said == [say] }, got.inspect)
   # Lake Sallow and Prism Falls: once, in their own chapter, and not before or after
-  { 641 => ["RB Lake Sallow walkway 1", :rb_ilana_ch7_sallow, "drags home every limping stray", { 102 => 7 }, [{ 102 => 6 }, { 102 => 8 }]],
+  { 641 => ["RB Lake Sallow shore 1", :rb_ilana_ch7_sallow, "drags home every limping stray", { 102 => 7 }, [{ 102 => 6 }, { 102 => 8 }]],
     681 => ["RB Prism Falls stairs 3", :rb_anom_prism, "run UPWARD for two seconds", { 102 => 9, 158 => 1 }, [{ 102 => 9, 158 => 0 }, { 102 => 9, 158 => 2 }]] }.each do |map, (strip, flag, say, now, never)|
     off = never.map { |v| pfm_set(flag, nil); words(tell.call({}, v, map, strip)) }
     pfm_set(flag, nil)
