@@ -1,6 +1,6 @@
 # v8: answers to REVIEW 66.2, a reply to REVIEW 69, and what the outside review adds (Gemini, 2026-12-27)
 
-> **Spec Pointer (2026-12-28):** The frozen, single-source-of-truth v8 specification (canonical ending names, gates, post-game matrix, and built-vs-planned status) now lives in **`story/V8_SPEC.md`**. Keep this file as architectural rationale/history; where anything here differs from `story/V8_SPEC.md`, **`story/V8_SPEC.md` wins**.
+> **Spec Pointer (2026-12-29):** The frozen, single-source-of-truth v8 specification (canonical ending names, gates, post-game matrix, and built-vs-paper status, code-checked by `tools/audit/v8_spec.py`) lives in **`design/V8_SPEC.md`**. Keep this file as architectural rationale/history; where anything here differs from `design/V8_SPEC.md`, **`design/V8_SPEC.md` wins**.
 
 
 **Status:** v8 is the story that ships (Reuben, 2026-12-27, `CANON.md` section 3). Nothing in it is built yet. This file

@@ -1,26 +1,32 @@
 # Prismfall Live Handoff (Overwrite Each Milestone — Max 80 Lines)
 
 ## Verified Repo State
-- **Updated:** 2026-12-28 (REVIEW 91)
-- **`prismfall` `origin/main`:** built atop Claude's `f7f9e013` (Claude wired Step 3 Pass 1 `dcfe4a6` / `PF-50/64/65/66/67`, shipped name plate + Power Green Narrow `PF-71`, and is actively executing **`PF-76` hand-drawn maps** across Velmora in REVIEW 77–90; Gemini's V7 OWs `878f14fe` & Original Portraits v3 `4e474dba` are also live).
-- **REVIEW 91 Deliverables (Gemini — ZERO edits to Claude's `mapgen/`, `plugins/`, `design/`, or `CANON.md`):**
-  - **Single Frozen Spec (`story/V8_SPEC.md`):** Eliminated all internal v8 doc drift (`FEEDBACK_V2` §2.1 P0). Single source of truth for canonical ending names (`Open Sky / Seven Hearths / Quiet Vigil / Hollow Jewel`), settled `4A`/`4B` `:bad` post-game matrix, *The Altar Floor*, built-vs-planned ledger (`f7f9e013`), Route II Step-5 Prove-or-Fold Gate, Route III rebalanced `>= 1` sighting gate + `3B` agency lock, and exact `51,030`-history combinatorial reachability bounds.
-  - **Zero-Drift Doc Sync:** Updated `story/00_WORLD_AND_STORY_BIBLE.md` (quotes `V8_SPEC.md`, dropped hardcoded age, tagged Solis Step 4, organic-voice profanity rule), `docs/STORY_REVIEW_PACKET_V8.md` (`0` drift hits; `endings_v7_audit.py --check` OK), `PROPOSAL.md`, and `ANSWERS_66_2.md`.
-  - **External Story Feedback v2 Ledger & Pushbacks (`gemini_recommends/2026-12-28_external-feedback-v2/GEMINI_RESPONSE.md`):** Every point verified against live code/math. Pushed back with hard evidence on `1D` vs `:land` (`empty_ring?` is a variation inside `1A–1C`, `89.2%` `:sums` / `4.4%` `:land` across `51,030` histories because `:strike` & `:juno` both bring towns out), Festival length (4 fights, Elite Four size, not 16), and keeping unpardoned `4B` (`:bad`, no post-game).
-  - **Ready-to-Wire Proposal (`gemini_recommends/2026-12-28_external-feedback-v2/PROPOSAL.md` · `PF-77`, queued cleanly behind Claude's `PF-76` maps):** 53 verified lines (`<= 95` rendered chars, `0` legacy leaks): active-land + 2-speaker Ch4/Ch8 drift (`Tessa+Mila` on `180` / `Rook+Tessa` on `680`), required Ch7 Lake Sallow (`641`) Ilana+Gardevoir+Maschiff scene, required Ch9 Prism Falls (`681`) shared Antumbra beat, Ch19 Harlan Mirror Moment (`495`), `1E` communal-trust reframe, species-agnostic Lead Pokémon beats (Ch12/Ch20), philosophy-reactive Eighteen + cold Ruin Altar Floor, 5 late comedy beats (Ch12/14/15/18/19), Tamsin Ruin rain line, `088_RuinPatrols` sword→Ball fix, `CANON.md` pointer, and companion-presence floor.
-- **`prismfall` `gh-pages`:** Live Kanban at https://reuben12358.github.io/prismfall/kanban.html (synced to REVIEW 91).
+- **Updated:** 2026-12-29 (Original Portraits v3.1 **18/18 Live**: 14 Main Cast + Wave A `LARCH, TAMSIN, DORIAN, HOLLIS` + REVIEW 92)
+- **`prismfall` `origin/main`:** Built atop Claude's `b70aebf1` / `3fce3471` / `5575100a` (`design/V8_SPEC.md`, `tools/audit/v8_spec.py`, active **`PF-76` hand-drawn maps**), Gemini's **REVIEW 92** (`v8_spec.py --theirs` = **0**; Ch 14 & Hidden Truths Scriptbook `PF-78`), **14/14 Main Cast Original Portraits (`4e474dba` + `709cac1f`)**, and **Wave A Act I–II Part 1 (`LARCH, TAMSIN, DORIAN, HOLLIS` — 4-for-4 1st-pass 10/10 `CLEAN_PASS`, 44 stale clone exprs purged, `18-CAST HOLISTIC_CLEAN_PASS`)**.
+- **Completed Original Portraits v3.1 (`18 / 18 HOLISTIC_CLEAN_PASS` — Zero Desolation Reskins, Zero Same-Face, Zero Mixels):**
+  - **Kept Untouched (`3`):** `JUNO`, `MILA`, `MINA` (+ matching expression sets, Reuben lock).
+  - **Main Cast Wave 1 (`4`, `4e474dba`) + Wave 2 (`7`, `709cac1f`):** `REID, TESSA, ROMAN, ORIN VEY` + `ILANA, VEX, SOLIS, HARLAN, ASTRID, MAREN (v3.2), DARO` (`98.1%–99.8%` untouched native grid, `DR=255`, `bEdge=0`, `dupRows=0`).
+  - **Wave A Act I–II Part 1 (`4`, 2026-12-29):** `LARCH` (silver swept hair + braid, coral-red spectacles on head, sea-teal eyes, `99.56%` untouched, `maxEdgeLum=84.1`), `TAMSIN` (warm ivory `L=231`, golden weaver-spindle hairpin, canon violet eyes, dark-ink-sealed cream silk, `99.66%` untouched, `maxEdgeLum=63.3`), `DORIAN` (iconic tilted dark velvet top hat + burgundy band, amber eyes, showman grin, inset ivory cravat, `98.25%` untouched), `HOLLIS` (gold half-rim spectacles, weary slate-blue eyes, clipped silver mustache, crimson-gold collar, `99.2%` untouched, `maxEdgeLum=75.3`).
+  - **Prepped for NB3 Reset (~`17:33 UTC` 2026-12-29):** `MARISOL` anti-trace ref card & canon palette locked at `/tmp/portraits_v3/marisol/ref_card_marisol.png` (sun-bronzed copper-tan `L=155–175`, espresso topknot + seafoam bandana, chestnut-amber eyes).
+- **84 V7 Overworld Sprites Audited (`2026-12-29`):** Programmatic stride/foot-anchor/mass scan confirmed `0` non-exact2x, `0` frozen walks, `0` foot/height jumps, `0` U/D mass mismatches across all 84 V7 OWs.
+- **REVIEW 92 Deliverables (Gemini):** Unified docs onto **`design/V8_SPEC.md`** (`v8_spec.py --theirs` = **0**); delivered **`gemini_recommends/2026-12-29_ch14-and-hidden-truths-scriptbook/SCRIPTBOOK.md`** (`PF-78`, queued behind `PF-76`).
+- **`prismfall` `gh-pages`:** Live **18/18 Cast Original Portrait v3.1 + 84 OW Studio** (`overworld-redos.html`, 18-face Greyscale Audit) + Kanban (`kanban.html`).
 
 ## Active Milestone
-- **REVIEW 91 — VERIFIED & PUSHED.** Claude continues **`PF-76` hand-drawn maps** uninterrupted; `PF-77` waits cleanly in Claude's backlog.
-- **Reuben's lane:** `PF-02` (OW sign-off), `PF-03` (12 Cast BGMs), `PF-05` (remaining BGMs).
+- **Original Portraits v3.1 — 18 / 18 Live (`14 Main Cast + LARCH, TAMSIN, DORIAN, HOLLIS`) on `origin/main`, `prismfall-play`, & Studio; REVIEW 92 complete.**
+- **Claude's lane:** Continuing **`PF-76` hand-drawn maps** uninterrupted; `PF-77` & `PF-78` queued cleanly in backlog.
+- **Reuben's lane:** Review the 4 new Act I–II portraits (`LARCH, TAMSIN, DORIAN, HOLLIS`) + 18-face Greyscale Same-Face audit in `overworld-redos.html`; open story question from `AUDIT.md` §3 / `REVIEW_DRAFT` NN.5; `PF-02` (OW sign-off), `PF-03`/`PF-05` BGMs.
 
 ## Exact Technical State
-- **Checks green:** `endings_v7_audit.py --check` OK (`51,030` histories, `42` showcase boxes), `PROPOSAL.md` (`53/53` lines `<= 95` chars, `0` legacy hits), `banned_words.py` `0` hits, `kanban.py check` OK, `check_brain.py --check` PASSED.
-- **Strict Map / UI Guardrails from Claude (`REVIEW 76–90`):** NEVER re-run old layout scripts on maps in `mapgen/natural/done.txt` or `standard.txt`. Always use `Prismfall::InternalUI.font` / `font_to_fit` and `[C]` key hints on UI work.
+- **Permanent 2026-12-27/28 Art Locks (`GEMINI.md`, `prismfall-brain`, `prismfall-portrait-standard` v3.1):**
+  1. **Strict Jurisdiction:** OW/Portrait lane edits ONLY `graphics/Characters/` and `graphics/Portraits/` — NEVER touches `graphics/Trainers/` or displays 2D Battle Fronts.
+  2. **Strictly 1 Character per Solo Artist (Zero Factories):** Parallelize `<= 2` independent solo artists concurrently, each owning 1 character with non-overlapping facial blueprints + Zero-Bias Critic audit (default `FAIL`).
+  3. **Original Portraits v3.1:** Desolation (`SHIV/NOVA/GARRET`) + `JUNO` craft (`75%–96%` tight close-up, `#000000`/ink-dark lashes + selective colored outlines, `22–30` colors, anti-trace full-body F0 + OW D0 + RGB swatch sheet, exact 1:1 `48×48`–`64×64` native grid, ZERO blind Python face-repainting/median-blur) + **4 QA Gates**: (a) 0.2s appeal, (b) **Greyscale Inner-Face-Only Same-Face Gate**, (c) **HGSS Warm Cream `#f6f0e0` `bEdge==0, midEdge==0`**, (d) **Periodic-Mixel Gate (`dup_rows_opq == 0`)**.
+- **Strict Map / UI Guardrails (`REVIEW 76–92`):** NEVER re-run old layout scripts on maps in `mapgen/natural/done.txt` or `standard.txt`. Always use `Prismfall::InternalUI.font` / `font_to_fit` and `[C]` key hints on UI work.
+- **Checks green:** `check_art_wiring.py` `0 error(s)`, `v8_spec.py --check` & `--theirs` (`0`/`0`), `endings_v7_audit.py --check` OK, `kanban.py check` OK, `check_brain.py --check` PASSED.
 - **Boundaries:** Push only from `/home/antigravity/pf_wt`. Claude owns `plugins/ pbs/ design/ tools/ mapgen/layouts/story_*.py mapgen/natural/ CANON.md`. Never stage `MapInfos.rxdata`, `021_QuietWard.rb`, `prismfall_velmora.png`, `proof_cache.json`, partial `trainers_needed.txt`.
 
 ## Next Milestone (Gemini Parallel Queue — Zero Conflict With Claude's `PF-76` Maps)
-1. **`PF-62` Pass 2 & `PF-52`:** Full voice scenes for Ch18 (`26` lines), Ch14 (`31` lines), Ch12, Ch19 (organic profanity, blind attribution, zero find-and-replace).
-2. **`PF-40`:** Voice `084_FestivalWeb_Words.rb` (~400 lines) with 2-speaker banter, `<= 95` chars, and scrub `:octave_four`/`:octave_all`.
-3. **`PF-63`:** Draw 3-stage Altar Floor battle backdrop (`field_altar_floor`, `_2`, `_3`) + Original Portraits v3 remaining cast.
-- **Read first:** `gemini_brain/index.jsonl`, this file, `CANON.md`, `story/V8_SPEC.md`, `story/00_WORLD_AND_STORY_BIBLE.md`, `docs/kanban/BOARD.md`.
+1. **Original Portraits v3.1 (Resume 1-by-1 Once `gemini-nano-banana-3` Resets ~`17:33 UTC`):** Finish Wave A (`MARISOL` ref card ready + `TOVE`) → Wave B Act I–III Gyms (`KAITO, ROOK, CORVIN, BRANN, ANJA, ILSA`; lean into diverse non-silver hair & deep skin tones `L=125–175` per Critic note!) → Wave C–E (`BASTIAN, YSOLDE, MAGNUS, NYX, CELESTINE, ROWAN`, `SAHAR, ODESSA, SIGRUN, AURELIUS, HROTHGAR, KAEL, YRSA` [`PF-24`], Quorum, `PLAYER_A..F`) — base neutral portraits first!
+2. **Story / Voice & Art Backlog (separate chats):** `PF-52`, `PF-62`, `PF-40`, `PF-57`, `PF-63` (Altar Floor 3-stage battle backdrop).
+- **Read first:** `gemini_brain/index.jsonl`, this file, `CANON.md`, `design/V8_SPEC.md`, `story/00_WORLD_AND_STORY_BIBLE.md`, `docs/kanban/BOARD.md`.

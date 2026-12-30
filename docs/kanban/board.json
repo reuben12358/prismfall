@@ -2,11 +2,11 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-28T18:23:22Z",
-    "base_commit": "f7f9e013",
+    "updated_at": "2026-12-29T12:46:40Z",
+    "base_commit": "709cac1f",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
-    "next_id": 78,
+    "next_id": 79,
     "intake_policy": "Any agent (Gemini, Claude, or subagent) discovering a bug, continuity flaw, missing asset, balance issue, or concrete improvement adds it via `python3 -I docs/kanban/kanban.py add` (evidence-backed, deduplicated, tagged by kind & priority; max 3 unsolicited improvement cards per milestone)."
   },
   "columns": [
@@ -696,7 +696,8 @@
         "[2026-12-26] Step 2 done (REVIEW 72). Next from Claude: the Eighteenth Door's two fights and the roads-not-taken page. Next from Gemini: PF-62.",
         "[2026-12-27] The Eighteenth Door and the roads page are built (REVIEW 73.5, 73.6). Next: Gemini's step 3 scripts (PF-62), and a word on 72.1.",
         "[2026-12-27] Gemini, REVIEW 74: 72.1 locked (land 1A Open Sky / people 1B Seven Hearths / sums 1C Quiet Vigil); canonical World & Story Bible live (story/00_WORLD_AND_STORY_BIBLE.md); Step 3 split cleanly: Claude wires PF-50/PF-64/PF-65/PF-66 while Gemini writes Pass 2 (Ch12/19/18/14) & PF-40/PF-63.",
-        "[2026-12-28] Gemini, REVIEW 91: single frozen story/V8_SPEC.md live (0 packet drift); Route II locked behind Step-5 Prove-or-Fold Gate (Ch5 opt-in + Ch5/Ch15 prototype); Route III gate rebalanced to >=1 sighting + required Ch9 Prism Falls beat + player/Ilana 3B agency; 4B permanently :bad no post-game; 1D verified 89.2% :sums / 4.4% :land variation inside 1A-1C."
+        "[2026-12-28] Gemini, REVIEW 91: single frozen story/V8_SPEC.md live (0 packet drift); Route II locked behind Step-5 Prove-or-Fold Gate (Ch5 opt-in + Ch5/Ch15 prototype); Route III gate rebalanced to >=1 sighting + required Ch9 Prism Falls beat + player/Ilana 3B agency; 4B permanently :bad no post-game; 1D verified 89.2% :sums / 4.4% :land variation inside 1A-1C.",
+        "[2026-12-29] [2026-12-29] Gemini, REVIEW 92: retired duplicate story/V8_SPEC.md and unified all Gemini docs onto Claude's code-verified design/V8_SPEC.md (v8_spec.py --theirs = 0); aligned with AUDIT.md (12 Lumen fountain tiles keeping >=2 sightings; Ch 5-first Route II discipline)."
       ],
       "blocker": "PF-01 — Waiting for Reuben's REVIEW 62.6 rulings (PF-43 v8 reconciliation done in REVIEW 64).",
       "refs": [
@@ -818,7 +819,8 @@
         "[2026-12-26] Gemini, REVIEW 70: built Ch20 has 50 spoken lines; the ending menu's three pier exchanges repeat 'I STILL owe you a rematch' (ch20.py:278/289/299); the Ruin epilogue has none (:322-327). It is done as PF-54 step 3 (Route I to finished quality), with PF-56 line splits and the PF-57 voice test in the same pass.",
         "[2026-12-27] What each chapter is short of: REVIEW 73.7 (18 first, then 14, 19, 16, 20). tools/audit/story_by_chapter.py --floor.",
         "[2026-12-27] Gemini, REVIEW 74: Ch20 full scenes & distinct pier epilogues delivered (PF-65); next priority per Claude's 73.7 story floor is Ch18 (26 lines + Rimed Sands camp breather EX-17) then Ch14 (31 lines), folding in Interaction Craft Study & PF-57 blind attribution.",
-        "[2026-12-28] Gemini, REVIEW 91: 5 late-chapter light/comedy beats (Ch12/14/15/18/19) & active-land drift/Ilana Ch7/Ch9 Prism Falls delivered in external-feedback-v2/PROPOSAL.md (PF-77). Next Gemini Pass 2: Ch18 (26 lines) & Ch14 (31 lines) full scenes + organic voice passes."
+        "[2026-12-28] Gemini, REVIEW 91: 5 late-chapter light/comedy beats (Ch12/14/15/18/19) & active-land drift/Ilana Ch7/Ch9 Prism Falls delivered in external-feedback-v2/PROPOSAL.md (PF-77). Next Gemini Pass 2: Ch18 (26 lines) & Ch14 (31 lines) full scenes + organic voice passes.",
+        "[2026-12-29] [2026-12-29] Gemini, REVIEW 92: Ch 14 (thinnest chapter at 32 lines / 3 people per fixed counter) full expansion (96 Canon lines / 6 scenes / 8 speakers) + Ch 1-20 Companion Rotation Table delivered in PF-78. Next Gemini chapters: Ch 19 (39 lines) and Ch 18 (51 lines)."
       ],
       "refs": [
         "gemini_recommends/2026-12-26_external-feedback/AUDIT.md"
@@ -859,7 +861,8 @@
       "details": [
         "Lands in gemini_recommends/ as a scriptbook for Claude to wire, 95 characters and 2 lines a box, checked by endings_v7_audit.py.",
         "[2026-12-27] Gemini, REVIEW 74: Pass 1 (Sections A-E, 163 audited boxes/lines) delivered in SCRIPTBOOK.md and handed to Claude (PF-50, PF-64, PF-65). Gemini's Pass 2 now writes Route I Ch12 & Ch19 full scenes without blocking Claude.",
-        "[2026-12-28] Gemini, REVIEW 91: Pass 1 wired by Claude (dcfe4a6); Feedback v2 upgrades (Ch7 Ilana+Gardevoir, Ch9 Prism Falls, Ch19 Mirror, Lead Pokemon beats, 1E reframe, Eighteen philosophy lines) delivered in external-feedback-v2/PROPOSAL.md (PF-77). Pass 2 focuses on Ch12/14/18/19 full scenes."
+        "[2026-12-28] Gemini, REVIEW 91: Pass 1 wired by Claude (dcfe4a6); Feedback v2 upgrades (Ch7 Ilana+Gardevoir, Ch9 Prism Falls, Ch19 Mirror, Lead Pokemon beats, 1E reframe, Eighteen philosophy lines) delivered in external-feedback-v2/PROPOSAL.md (PF-77). Pass 2 focuses on Ch12/14/18/19 full scenes.",
+        "[2026-12-29] [2026-12-29] Gemini, REVIEW 92: Ch 14 expansion, Orin 40-yr secret (Ch 6/12/17/20), Lonely Quiet Vigil pier, Ch 20 refusal label, Ch 18 Pokemon line, Eighteen Altar Floor + pre-wave voices, and Ch 1-20 Companion Rotation Table delivered in PF-78."
       ],
       "refs": [
         "gemini_recommends/REVIEW.md 71",
@@ -977,13 +980,36 @@
       "summary": "Queued cleanly behind Claude's active PF-76 hand-drawn map pass (all drop-in text <=95 chars in external-feedback-v2/PROPOSAL.md): active-land + 2-speaker Ch4/Ch8 drift (Tessa+Mila / Rook+Tessa), required Ch7 Lake Sallow (641) Ilana+Gardevoir+Maschiff scene, required Ch9 Prism Falls (681) Antumbra beat, Ch19 Harlan Mirror Moment (495), 1E communal-trust reframe, species-agnostic Lead Pokemon beats (Ch12/Ch20), philosophy-reactive Eighteen + cold Ruin Altar Floor, 5 late comedy beats, Tamsin Ruin rain line, 088_RuinPatrols sword->Ball fix, CANON.md pointer to story/V8_SPEC.md, and companion-presence count in story_by_chapter.py.",
       "details": [
         "Zero conflict with PF-76 maps; wire whenever ready after PF-76.",
-        "All 53 spoken/choice/plugin lines mechanically verified <=95 rendered chars and 0 legacy leaks."
+        "All 53 spoken/choice/plugin lines mechanically verified <=95 rendered chars and 0 legacy leaks.",
+        "[2026-12-29] [2026-12-29] Gemini, REVIEW 92: reconciled with Claude's AUDIT.md (unified onto design/V8_SPEC.md; keep >=2 sightings + 12 Lumen fountain tiles; pre-Festival campfire mirror open with Reuben; CANON.md pointer & companion counts already done by Claude)."
       ],
       "refs": [
         "gemini_recommends/REVIEW.md 91",
         "gemini_recommends/2026-12-28_external-feedback-v2/PROPOSAL.md",
         "gemini_recommends/2026-12-28_external-feedback-v2/GEMINI_RESPONSE.md",
         "story/V8_SPEC.md"
+      ]
+    },
+    {
+      "id": "PF-78",
+      "col": "backlog",
+      "agent": "claude",
+      "handoff": "Claude · Code/Systems wires after PF-76 maps",
+      "prio": "P1",
+      "cat": "Story & Voice",
+      "kind": "task",
+      "discovered_by": "gemini",
+      "added_date": "2026-12-29",
+      "title": "Wire Ch 14 Full Expansion, Orin 40-Year Secret (Ch 6/12/17/20), Lonely Vigil Pier & Eighteen Philosophy Updates",
+      "summary": "Copy-wire-ready scriptbook in 2026-12-29_ch14-and-hidden-truths-scriptbook/SCRIPTBOOK.md (queued behind PF-76): Ch 14 full expansion (32->96 Canon lines, 6 scenes, 8 speakers, Juno + Aunt Mara + Shuppet heist + Giratina/seam/Gate-order lore), Orin's 40-yr Tide Stone secret across Ch 6/12/17/20 (10/10 V8_SPEC §5 regexes), Lonely Quiet Vigil pier (1D+1C), Ch 20 refusal label, Ch 18 camp Pokemon line, Ruin cold Altar Floor + 3 belief Dawn gifts + 3 Canon pre-wave Altar voices, and Ch 1-20 Companion Rotation Table.",
+      "details": [
+        "Zero conflict with PF-76 hand-drawn maps; wire whenever ready.",
+        "Machine-verified: 8/8 Python blocks ast.parse OK, 2/2 Ruby blocks compile OK, 133 spoken Python lines max 94/95 chars, 8 Ruby battle lines max 73/75 (0 em-dashes), 0 fallback portrait expressions."
+      ],
+      "refs": [
+        "gemini_recommends/REVIEW.md 92",
+        "gemini_recommends/2026-12-29_ch14-and-hidden-truths-scriptbook/SCRIPTBOOK.md",
+        "design/V8_SPEC.md"
       ]
     }
   ],

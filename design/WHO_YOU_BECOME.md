@@ -88,4 +88,4 @@ decision of their own.
 
 **Chapter 11 has one of its own since the evening of 2026-12-23** (`:ch11_broadcast`). Before Mila goes up to the relay she asks whether to say it was Reid who
 pulled the deep-rail codes. *Say all of it* is sums, *leave Reid out of it* is people, *your broadcast, your call; I'll hold the deck* is land. Mina rings in the same night, Rook brings it up in Chapter 15 and Reid in Chapter
-17. (That night the three were at 35, 36 and 29% of 43,740 histories. The numbers now are above, and in `story/V8_SPEC.md`.)
+17. (That night the three were at 35, 36 and 29% of 43,740 histories. The numbers now are above, and in `design/V8_SPEC.md`.)

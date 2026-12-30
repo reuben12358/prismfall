@@ -11,8 +11,8 @@
   -  641  Lake Sallow, the top of the walkway (Ch7)         Ilana, her Gardevoir and a Maschiff with a burn. The only way on.  :rb_ilana_ch7_sallow
   4  681  Prism Falls, the foot of the stairs (Ch9)         the middle fall runs upward, and Tessa sees it too.                :rb_anom_prism
 
-The first three sightings are optional and beside the road; the fourth is on the way the story sends you. Route III's gate is one of the
-four (Gemini's ruling in REVIEW 91; story/V8_SPEC.md section 3). Route III isn't built and nothing reads the gate. The sightings are read in
+The first three sightings are optional and beside the road; the fourth is on the way the story sends you. Route III's gate is two of the
+first three (REVIEW 92; design/V8_SPEC.md section 2). Route III isn't built and nothing reads the gate. The sightings are read in
 one line each: Ysolde has the kettle on (Ch14), Ilsa's bells have gone flat (Ch12). Ilana's other two early scenes are
 inside their chapters: the vault (story_reboot_ch4.py) and the bridge (story_reboot_ch8.py). Everybody here is named by what you can see of them
 until somebody has said who they are.
