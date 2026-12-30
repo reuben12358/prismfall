@@ -80,9 +80,9 @@ Installed in `plugins/Prismfall Cutscenes/018_ExpressiveDialogue.rb` (hooks `Por
 - **North Star — Iconic, Memorable, Human:** Craft 100% Velmora-native lines that spark a genuine laugh, force a moral rethink, or earn a *"wow"* — never paste famous quotes or force a thesis onto the wrong character.
 - **The 8 Core Engines:** (1) Refusal of Permission / Cost of Agency, (2) Villain's Uncomfortably True Thesis, (3) Earned Moral Inversion, (4) Devastating Quiet Understatement, (5) Comedic Deflation Before the Knife, (6) Callback Whose Meaning Flips, (7) Ordinary Human Detail Inside Grand Tragedy, (8) 1-Breath Mic-Drop.
 - **RPG-Box Craft Discipline:**
-  - `1–2` crisp lines per message box (`<= ~105` chars); stop talking the moment the mic-drop lands.
+  - `1–2` crisp lines per message box (`<= 95` rendered chars / `<= 2` lines, verified by `tools/audit/line_length.py`); stop talking the moment the mic-drop lands.
   - **Voice Fingerprint Test:** If you swap speaker tags and the line still fits, rewrite it — Director Orin Vey's cold institutional precision, Aurelius's imperial amusement, Reid/Tessa/Mila/Roman's distinct rival voices, Corvin's sleepless medical gallows wit, and Mother Gutter's Nadir pragmatism must NEVER collapse into one generic philosopher voice.
-  - **Comedy & Breathing Room:** Obey `story/15_COMEDY.md` — place character-rooted giggles *before* a blow or a full scene *after*, NEVER inside No-Jokes Zones.
+  - **Comedy, Sparing Profanity & Breathing Room:** Follow `story/00_WORLD_AND_STORY_BIBLE.md` §4 and `research/CHARACTER_INTERACTION_CRAFT_STUDY.md` — place character-rooted giggles *before* a blow or a full scene *after*, NEVER inside No-Jokes Zones.
 
 ---
 

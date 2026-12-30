@@ -5,15 +5,19 @@ Validates:
   1. index.jsonl schema, unique IDs, resolved file paths, and edge references.
   2. Zero retired pre-reboot character/faction leaks in active brain files
      (outside explicit ban/compliance lines and references/archive_pre_reboot.md).
-  3. CURRENT_HANDOFF.md exists, <= 80 lines, and has all required sections.
-  4. Root GEMINI.md exists and contains the verbatim Work Efficiently rule.
-  5. Zero forbidden never-stage files staged in repo or /home/antigravity/pf_wt.
-  6. Exact byte-for-byte sync between ~/.gemini/skills/prismfall-brain/ and
-     reuben12358/prismfall/gemini_brain/ (SKILL.md, index.jsonl, references/,
-     playbooks/, scripts/).
+  3. Zero stale retired-doc pointers (art/HANDOFF_GEMINI.md, story/15_COMEDY.md,
+     dead conversation-UUID scratch paths) in active brain files.
+  4. CURRENT_HANDOFF.md exists, <= 80 lines, and has all required sections.
+  5. Root GEMINI.md exists and contains the required orchestrator sections.
+  6. Zero forbidden never-stage files staged in repo or /home/antigravity/pf_wt.
+  7. Exact byte-for-byte sync between ~/.gemini/skills/prismfall-brain/ and
+     <repo>/gemini_brain/ (SKILL.md, index.jsonl, references/, playbooks/, scripts/)
+     and no stale orphan CURRENT_HANDOFF.md inside the static skill directory.
+  8. Living Kanban board check (`docs/kanban/kanban.py check`), when present.
 
 Usage:
   python3 gemini_brain/scripts/check_brain.py --check
+  python3 gemini_brain/scripts/check_brain.py --check --skip-skill-sync
   python3 gemini_brain/scripts/check_brain.py --push-to-repo
   python3 gemini_brain/scripts/check_brain.py --pull-to-skill
 """
@@ -29,12 +33,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-SKILL_DIR = Path("/home/antigravity/.gemini/skills/prismfall-brain")
-REPO_DIR = Path("/home/antigravity/reuben12358/prismfall")
-BRAIN_DIR = REPO_DIR / "gemini_brain"
-INDEX_FILE = BRAIN_DIR / "index.jsonl"
-HANDOFF_FILE = BRAIN_DIR / "CURRENT_HANDOFF.md"
-ROOT_GEMINI_MD = REPO_DIR / "GEMINI.md"
+DEFAULT_SKILL_DIR = Path("/home/antigravity/.gemini/skills/prismfall-brain")
+DEFAULT_REPO_DIR = Path(__file__).resolve().parents[2]
 MAX_HANDOFF_LINES = 80
 
 REQUIRED_HANDOFF_SECTIONS = (
@@ -44,10 +44,17 @@ REQUIRED_HANDOFF_SECTIONS = (
     "## Next Milestone",
 )
 
+REQUIRED_REPO_GEMINI_SECTIONS = (
+    "## Project Orchestrator Mode",
+    "## Hard Platform & Safety Invariants",
+    "## Durable Memory & Smart Chat Rotation",
+)
+
 FORBIDDEN_STAGE_SUFFIXES = (
     "maps_out/Data/MapInfos.rxdata",
     "mapgen/ruby/021_QuietWard.rb",
     "prismfall_velmora.png",
+    "proof_cache.json",
 )
 
 SYNC_ENTRIES = ("SKILL.md", "index.jsonl", "references", "playbooks", "scripts")
@@ -64,9 +71,22 @@ PRE_REBOOT_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("Voss", re.compile(r"\bVoss\b", re.IGNORECASE)),
     ("Hesper", re.compile(r"\bHesper\b", re.IGNORECASE)),
     ("Meridian", re.compile(r"\bMeridian\b", re.IGNORECASE)),
-    ("Hollow faction", re.compile(r"\bHOLLOW_(?:ADMIN|WICK|SABLE|TEO|THISTLE|MOURNER|GRUNT_[MF])\b|\bHollow\s+Cathedral\b|\bHollow/Meridian\b", re.IGNORECASE)),
+    (
+        "Hollow faction",
+        re.compile(
+            r"\bHOLLOW_(?:ADMIN|WICK|SABLE|TEO|THISTLE|MOURNER|GRUNT_[MF])\b|\bHollow\s+Cathedral\b|\bHollow/Meridian\b",
+            re.IGNORECASE,
+        ),
+    ),
     ("Octave (faction/cast)", re.compile(r"\bOctave\b")),
     ("Scrapped Rejuv cameo", re.compile(r"\b(?:Venam|Melia|Alexandra)\b", re.IGNORECASE)),
+)
+
+# Stale/dead doc pointers that should never creep back into active brain files.
+STALE_POINTER_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("Stale Nov 2026 art/HANDOFF_GEMINI.md pointer", re.compile(r"art/HANDOFF_GEMINI\.md")),
+    ("Superseded story/15_COMEDY.md pointer", re.compile(r"story/15_COMEDY\.md")),
+    ("Dead conversation-UUID scratch path", re.compile(r"4123a7e48787cfdd82db6b2f78ce71b9")),
 )
 
 # Explicit ban/compliance lines are allowed to name banned tokens so rules stay explicit.
@@ -116,14 +136,15 @@ def copy_bundle(src: Path, dst: Path) -> int:
     return changed
 
 
-def validate_index() -> tuple[list[str], int]:
+def validate_index(brain_dir: Path) -> tuple[list[str], int]:
+    index_file = brain_dir / "index.jsonl"
     errors: list[str] = []
-    if not INDEX_FILE.exists():
-        return [f"Missing manifest: {INDEX_FILE}"], 0
+    if not index_file.exists():
+        return [f"Missing manifest: {index_file}"], 0
 
     entries: list[tuple[int, dict]] = []
     seen_ids: set[str] = set()
-    for lineno, raw in enumerate(INDEX_FILE.read_text(encoding="utf-8").splitlines(), start=1):
+    for lineno, raw in enumerate(index_file.read_text(encoding="utf-8").splitlines(), start=1):
         line = raw.strip()
         if not line:
             continue
@@ -147,8 +168,10 @@ def validate_index() -> tuple[list[str], int]:
             errors.append(f"index.jsonl:{lineno}: duplicate id '{eid}'")
         seen_ids.add(eid)
         if obj["status"] not in VALID_STATUSES:
-            errors.append(f"index.jsonl:{lineno}: invalid status '{obj['status']}' (expected {sorted(VALID_STATUSES)})")
-        target = (BRAIN_DIR / obj["path"]).resolve()
+            errors.append(
+                f"index.jsonl:{lineno}: invalid status '{obj['status']}' (expected {sorted(VALID_STATUSES)})"
+            )
+        target = (brain_dir / obj["path"]).resolve()
         if not target.exists():
             errors.append(f"index.jsonl:{lineno}: path does not exist -> {obj['path']}")
         entries.append((lineno, obj))
@@ -168,23 +191,27 @@ def validate_index() -> tuple[list[str], int]:
     return errors, len(entries)
 
 
-def check_pre_reboot_leaks() -> list[str]:
+def check_active_brain_hygiene(brain_dir: Path) -> list[str]:
     errors: list[str] = []
+    handoff_file = brain_dir / "CURRENT_HANDOFF.md"
     active_md_files: list[Path] = []
-    for rel_path in (BRAIN_DIR / "SKILL.md", HANDOFF_FILE):
+    for rel_path in (brain_dir / "SKILL.md", handoff_file):
         if rel_path.exists():
             active_md_files.append(rel_path)
-    for folder in (BRAIN_DIR / "references", BRAIN_DIR / "playbooks"):
+    for folder in (brain_dir / "references", brain_dir / "playbooks"):
         if not folder.exists():
             continue
         for p in sorted(folder.glob("*.md")):
-            if p.name == "archive_pre_reboot.md":
+            if p.name.startswith("archive_"):
                 continue
             active_md_files.append(p)
 
     for path in active_md_files:
-        rel = path.relative_to(BRAIN_DIR)
+        rel = path.relative_to(brain_dir)
         for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+            for label, pat in STALE_POINTER_PATTERNS:
+                if pat.search(line):
+                    errors.append(f"{label} in {rel}:{lineno}: {line.strip()[:90]}")
             if EXPLICIT_BAN_LINE_RE.search(line):
                 continue
             for label, pat in PRE_REBOOT_PATTERNS:
@@ -218,30 +245,32 @@ def check_forbidden_git(repo_path: Path) -> list[str]:
     return bad
 
 
-def run_check(wt_path: Path) -> int:
+def run_check(repo_dir: Path, skill_dir: Path, wt_path: Path, skip_skill_sync: bool) -> int:
+    brain_dir = repo_dir / "gemini_brain"
+    handoff_file = brain_dir / "CURRENT_HANDOFF.md"
+    root_gemini_md = repo_dir / "GEMINI.md"
     errors: list[str] = []
 
-    idx_errors, idx_count = validate_index()
+    idx_errors, idx_count = validate_index(brain_dir)
     errors.extend(idx_errors)
 
-    errors.extend(check_pre_reboot_leaks())
+    errors.extend(check_active_brain_hygiene(brain_dir))
 
-    if not ROOT_GEMINI_MD.exists():
-        errors.append(f"Missing root GEMINI.md: {ROOT_GEMINI_MD}")
+    if not root_gemini_md.exists():
+        errors.append(f"Missing root GEMINI.md: {root_gemini_md}")
     else:
-        gtext = ROOT_GEMINI_MD.read_text(encoding="utf-8")
-        if "## Work Efficiently" not in gtext or "Every turn re-sends the whole conversation" not in gtext:
-            errors.append("Root GEMINI.md missing verbatim v2.35 Work Efficiently rule")
-        for req_hdr in (
-            "## Uncompromising Craft, Authentic Research & Honest Pushback",
-            "## Durable Memory & Smart Chat Rotation",
-            "## Project Orchestrator Mode",
-        ):
+        gtext = root_gemini_md.read_text(encoding="utf-8")
+        for req_hdr in REQUIRED_REPO_GEMINI_SECTIONS:
             if req_hdr not in gtext:
-                errors.append(f"Root GEMINI.md missing startup section: {req_hdr}")
+                errors.append(f"Root GEMINI.md missing required section: {req_hdr}")
 
-    for rel_check in ("SKILL.md", "index.jsonl", "playbooks/sprite_pixel_hygiene.md", "playbooks/media_budget_and_subagents.md"):
-        p = BRAIN_DIR / rel_check
+    for rel_check in (
+        "SKILL.md",
+        "index.jsonl",
+        "playbooks/sprite_pixel_hygiene.md",
+        "playbooks/media_budget_and_subagents.md",
+    ):
+        p = brain_dir / rel_check
         if p.exists():
             txt = p.read_text(encoding="utf-8")
             if "Law 33" in txt:
@@ -249,10 +278,10 @@ def run_check(wt_path: Path) -> int:
             if "rotate to a fresh chat per milestone" in txt.lower():
                 errors.append(f"Stale per-milestone rotation rule in {rel_check}")
 
-    if not HANDOFF_FILE.exists():
-        errors.append(f"Missing handoff file: {HANDOFF_FILE}")
+    if not handoff_file.exists():
+        errors.append(f"Missing handoff file: {handoff_file}")
     else:
-        text = HANDOFF_FILE.read_text(encoding="utf-8")
+        text = handoff_file.read_text(encoding="utf-8")
         lines = text.splitlines()
         if len(lines) > MAX_HANDOFF_LINES:
             errors.append(f"CURRENT_HANDOFF.md has {len(lines)} lines (max {MAX_HANDOFF_LINES})")
@@ -260,32 +289,41 @@ def run_check(wt_path: Path) -> int:
             if sec not in text:
                 errors.append(f"CURRENT_HANDOFF.md missing required section: {sec}")
 
-    if not SKILL_DIR.exists():
-        errors.append(f"Missing installed skill dir: {SKILL_DIR}")
-    if not BRAIN_DIR.exists():
-        errors.append(f"Missing repo brain dir: {BRAIN_DIR}")
+    if not brain_dir.exists():
+        errors.append(f"Missing repo brain dir: {brain_dir}")
 
-    if SKILL_DIR.exists() and BRAIN_DIR.exists():
-        skill_files = collect_files(SKILL_DIR)
-        repo_files = collect_files(BRAIN_DIR)
-        only_skill = sorted(set(skill_files) - set(repo_files))
-        only_repo = sorted(set(repo_files) - set(skill_files))
-        diff_files = sorted(
-            rel
-            for rel in set(skill_files) & set(repo_files)
-            if sha256(skill_files[rel]) != sha256(repo_files[rel])
-        )
-        if only_skill:
-            errors.append(f"Only in installed skill: {', '.join(only_skill)}")
-        if only_repo:
-            errors.append(f"Only in repo gemini_brain/: {', '.join(only_repo)}")
-        if diff_files:
-            errors.append(f"Byte-diff between skill and gemini_brain/: {', '.join(diff_files)}")
+    skill_count = len(collect_files(brain_dir))
+    if not skip_skill_sync:
+        if not skill_dir.exists():
+            errors.append(f"Missing installed skill dir: {skill_dir}")
+        elif brain_dir.exists():
+            orphan_handoff = skill_dir / "CURRENT_HANDOFF.md"
+            if orphan_handoff.exists():
+                errors.append(
+                    f"Stale orphan {orphan_handoff} exists in static skill dir "
+                    "(live CURRENT_HANDOFF.md belongs only in repo gemini_brain/)"
+                )
+            skill_files = collect_files(skill_dir)
+            repo_files = collect_files(brain_dir)
+            only_skill = sorted(set(skill_files) - set(repo_files))
+            only_repo = sorted(set(repo_files) - set(skill_files))
+            diff_files = sorted(
+                rel
+                for rel in set(skill_files) & set(repo_files)
+                if sha256(skill_files[rel]) != sha256(repo_files[rel])
+            )
+            if only_skill:
+                errors.append(f"Only in installed skill: {', '.join(only_skill)}")
+            if only_repo:
+                errors.append(f"Only in repo gemini_brain/: {', '.join(only_repo)}")
+            if diff_files:
+                errors.append(f"Byte-diff between skill and gemini_brain/: {', '.join(diff_files)}")
+            skill_count = len(skill_files)
 
-    for path in (REPO_DIR, wt_path):
+    for path in (repo_dir, wt_path):
         errors.extend(check_forbidden_git(path))
 
-    kanban_cli = REPO_DIR / "docs" / "kanban" / "kanban.py"
+    kanban_cli = repo_dir / "docs" / "kanban" / "kanban.py"
     if kanban_cli.exists():
         kproc = subprocess.run(
             [sys.executable, "-I", str(kanban_cli), "check"],
@@ -303,11 +341,11 @@ def run_check(wt_path: Path) -> int:
             print(f"  - {err}")
         return 1
 
-    line_count = len(HANDOFF_FILE.read_text(encoding="utf-8").splitlines())
-    skill_count = len(collect_files(SKILL_DIR))
+    line_count = len(handoff_file.read_text(encoding="utf-8").splitlines())
+    sync_note = "skill-sync skipped" if skip_skill_sync else f"{skill_count} brain files byte-identical"
     print(
-        f"CHECK_BRAIN PASSED: index.jsonl={idx_count} entries OK, 0 pre-reboot leaks, "
-        f"{skill_count} brain files byte-identical, CURRENT_HANDOFF.md={line_count}/{MAX_HANDOFF_LINES} lines, "
+        f"CHECK_BRAIN PASSED: index.jsonl={idx_count} entries OK, 0 leaks/stale-pointers, "
+        f"{sync_note}, CURRENT_HANDOFF.md={line_count}/{MAX_HANDOFF_LINES} lines, "
         "GEMINI.md OK, kanban_board OK, 0 forbidden staged files."
     )
     return 0
@@ -319,18 +357,29 @@ def main() -> int:
     mode.add_argument("--check", action="store_true", help="Run all validations (default)")
     mode.add_argument("--push-to-repo", action="store_true", help="Mirror installed prismfall-brain -> gemini_brain/")
     mode.add_argument("--pull-to-skill", action="store_true", help="Mirror gemini_brain/ -> installed prismfall-brain")
+    parser.add_argument("--repo", type=Path, default=DEFAULT_REPO_DIR, help="Path to prismfall repo root")
+    parser.add_argument("--skill-dir", type=Path, default=DEFAULT_SKILL_DIR, help="Path to installed skill dir")
     parser.add_argument("--wt", type=Path, default=Path("/home/antigravity/pf_wt"), help="Clean push worktree path")
+    parser.add_argument("--skip-skill-sync", action="store_true", help="Skip installed skill comparison (for PR/CI checks)")
     args = parser.parse_args()
 
+    brain_dir = args.repo / "gemini_brain"
     if args.push_to_repo:
-        n = copy_bundle(SKILL_DIR, BRAIN_DIR)
+        n = copy_bundle(args.skill_dir, brain_dir)
         print(f"Mirrored prismfall-brain -> gemini_brain/ ({n} file(s) updated).")
         return 0
     if args.pull_to_skill:
-        n = copy_bundle(BRAIN_DIR, SKILL_DIR)
-        print(f"Mirrored gemini_brain/ -> prismfall-brain ({n} file(s) updated). Remember to persist via save_skill/update_skill!")
+        n = copy_bundle(brain_dir, args.skill_dir)
+        orphan = args.skill_dir / "CURRENT_HANDOFF.md"
+        if orphan.exists():
+            orphan.unlink()
+            print("Removed stale orphan CURRENT_HANDOFF.md from installed skill dir.")
+        print(
+            f"Mirrored gemini_brain/ -> prismfall-brain ({n} file(s) updated). "
+            "Remember to persist via save_skill/update_skill!"
+        )
         return 0
-    return run_check(args.wt)
+    return run_check(args.repo, args.skill_dir, args.wt, args.skip_skill_sync)
 
 
 if __name__ == "__main__":

@@ -4,8 +4,8 @@
 ## Fast Checklist
 1. **Subagent Git Ban:** Subagents NEVER run `git commit` or `git push`. Only the parent orchestrator verifies, commits, and pushes.
 2. **Ownership Gate (Check BEFORE editing or staging):**
-   - **Claude-owned (NEVER edit without explicit handoff / `PROPOSAL.md`):** `plugins/`, `pbs/`, `story/` (plot/switches/hooks), `design/`, `tools/`, `audio/gemini_cc0/`, `mapgen/ruby/`, `mapgen/flags.yaml`, `mapgen/puzzles/`, `mapgen/build.py`, `mapgen/rcompose.py`, `mapgen/layouts/story_*.py`.
-   - **Gemini-owned:** `graphics/`, `art/out/Graphics/`, `gemini_brain/`, `gemini_recommends/`, `GEMINI.md`, non-story `mapgen/layouts/*.py`, `mapgen/specs/*.yaml`, `mapgen/data/raw/*.npy`, rebuilt `maps_out/Data/Map[0-9]*.rxdata`, spoken dialogue voice elevation.
+   - **Claude-owned (NEVER edit without explicit handoff / `PROPOSAL.md`):** `plugins/`, `pbs/`, `story/` (plot/switches/hooks), `design/`, `tools/`, `audio/gemini_cc0/`, `mapgen/ruby/`, `mapgen/flags.yaml`, `mapgen/puzzles/`, `mapgen/build.py`, `mapgen/rcompose.py`, `mapgen/layouts/story_*.py`, `mapgen/natural/`, `CANON.md`.
+   - **Gemini-owned:** `graphics/`, `art/out/Graphics/`, `gemini_brain/`, `gemini_recommends/`, `GEMINI.md`, non-story `mapgen/layouts/*.py` (excluding maps in `mapgen/natural/done.txt` or `standard.txt`), `mapgen/specs/*.yaml`, `mapgen/data/raw/*.npy`, rebuilt `maps_out/Data/Map[0-9]*.rxdata`, spoken dialogue voice elevation.
 3. **Graphic Triple-Sync Gate (independent copies — NO hardlinks!):**
    - Copy every updated graphic into:
      1. `graphics/...`
@@ -28,6 +28,7 @@
      - `maps_out/Data/MapInfos.rxdata`
      - `mapgen/ruby/021_QuietWard.rb`
      - `prismfall_velmora.png`
+     - `proof_cache.json`
      - partial-build `maps_out/trainers_needed.txt` shrinkage
    - Inspect `git -C /home/antigravity/pf_wt diff --cached --stat`, commit, and push:
      ```bash

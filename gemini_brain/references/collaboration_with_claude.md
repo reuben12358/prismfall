@@ -9,11 +9,11 @@ Prismfall is co-built by **Gemini** (art, animation, portraits, battlebacks, UI 
 
 | Owner | Paths (NEVER cross without explicit coordination) |
 | :--- | :--- |
-| **Claude-Owned (Lead Systems & Continuity Engineer)** | `plugins/`, `pbs/`, `design/SPINE.md`, `design/NARRATIVE_KEYS.md`, `design/FLAGS.md`, `tools/`, `audio/gemini_cc0/`, `mapgen/ruby/`, `mapgen/flags.yaml`, `mapgen/puzzles/`, `mapgen/build.py`, `mapgen/rcompose.py`, `mapgen/layouts/story_*.py` *(plus `story/*.md` plot outcomes, switches, choice keys, and battle/staging hooks)* |
-| **Gemini-Owned (Creative, Visual, Audio & Dialogue Director)** | `graphics/` & `art/out/Graphics/` (all art, B2W2 anims, portraits, battlebacks, CGs, VFX, UI, Studios Ch1–5), `mapgen/layouts/<towns/gyms/routes/interiors>.py`, `mapgen/specs/*.yaml` (non-story geometry & optional interiors/cameos), `mapgen/data/raw/*.npy`, `maps_out/Data/Map*.rxdata` (for rebuilt maps), `gemini_recommends/`, **Spoken Dialogue Elevation (`story/*.md` character voice, humor, impact & humanity), Town NPC/Codex flavor, Sound Direction & Mastering** *(Reuben-approved Charter, 2026-12-07)* |
+| **Claude-Owned (Lead Systems & Continuity Engineer)** | `plugins/`, `pbs/`, `design/SPINE.md`, `design/NARRATIVE_KEYS.md`, `design/FLAGS.md`, `design/V8_SPEC.md`, `CANON.md`, `tools/`, `audio/gemini_cc0/`, `mapgen/ruby/`, `mapgen/flags.yaml`, `mapgen/puzzles/`, `mapgen/build.py`, `mapgen/rcompose.py`, `mapgen/layouts/story_*.py`, `mapgen/natural/` *(plus `story/*.md` plot outcomes, switches, choice keys, and battle/staging hooks)* |
+| **Gemini-Owned (Creative, Visual, Audio & Dialogue Director)** | `graphics/` & `art/out/Graphics/` (all art, B2W2 anims, portraits, battlebacks, CGs, VFX, UI, Studios Ch1–5), `mapgen/layouts/<towns/gyms/routes/interiors>.py` (excluding maps in `mapgen/natural/done.txt` or `standard.txt`), `mapgen/specs/*.yaml` (non-story geometry & optional interiors/cameos), `mapgen/data/raw/*.npy`, `maps_out/Data/Map*.rxdata` (for rebuilt maps), `gemini_recommends/`, **Spoken Dialogue Elevation (`story/*.md` character voice, humor, impact & humanity), Town NPC/Codex flavor, Sound Direction & Mastering** *(Reuben-approved Charter, 2026-12-07)* |
 | **Dialogue Ownership Zero-Collision Protocol (2026-12-07)** | Gemini owns elevating spoken dialogue & flavor across Prismfall (`story/*.md` + map NPCs/Codex) during deliberate dialogue passes (never casually rewording canon lines inside map layouts or playscripts). **Hard safety contract with Claude:** NEVER alter plot outcomes, switch/variable IDs (`S1xx`/`V1xx`), choice keys, trainer IDs, battle triggers, item grants, or stage coordinates; coordinate clean per-chapter `old → new` diffs with Claude for already-staged `story_ch*.py` chapters. |
 | **Cutscene & Game Over Direction (Joint)** | Gemini leads visual choreography, acting sheets, VFX overlays, pacing & CG framing; Claude owns `017_AdvancedAnimations.rb` / `031_GameOvers.rb` runtime hooks & safety. |
-| **Shared Handoff Docs (Read before starting!)** | `docs/kanban/board.json` (`python3 -I docs/kanban/kanban.py` — Living Kanban Board & `PROTOCOL.md`), `TODO_QUOTA.md` (only do items marked `(Gemini)`), `gemini_recommends/REVIEW.md`, `mapgen/REFINE_QUEUE.md`, `art/HANDOFF_GEMINI.md` |
+| **Shared Handoff Docs (Read before starting!)** | `CANON.md`, `design/V8_SPEC.md`, `docs/kanban/board.json` (`python3 -I docs/kanban/kanban.py` — Living Kanban Board & `PROTOCOL.md`), `TODO_QUOTA.md` (only do items marked `(Gemini)`), `gemini_recommends/REVIEW.md`, `mapgen/REFINE_QUEUE.md` |
 
 ---
 
@@ -41,6 +41,7 @@ Prismfall is co-built by **Gemini** (art, animation, portraits, battlebacks, UI 
   - `mapgen/ruby/021_QuietWard.rb` (Claude-owned)
   - `maps_out/trainers_needed.txt` shrinkage caused by partial map builds (`git checkout -- maps_out/trainers_needed.txt` before committing!)
   - `prismfall_velmora.png`
+  - `proof_cache.json`
 - **ALWAYS commit alongside map edits:**
   - `mapgen/data/raw/NNN.npy` (forgetting `.npy` files breaks `build.py` for everyone!)
   - Updated `mapgen/specs/NNN_*.yaml` and rebuilt `maps_out/Data/MapNNN.rxdata` (plus copy `MapNNN.rxdata` to `/home/antigravity/pf_engine_run/game/Data/`).

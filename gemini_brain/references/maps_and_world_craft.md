@@ -30,6 +30,7 @@ Claude stages canon story beats on top of Gemini's maps via **story layers** (`m
 - **Rule 2 — Re-run story layers after rebuilding maps:** Running a batch layout (e.g. `cindervault_town.py`, `skyreach_town.py`, `lucent_town.py`, `cragholm_town.py`, `batch6*.py`) **overwrites** the spec events added by Claude's story layer! Always check which `story_*.py` touches that map ID and re-run it before `build.py`.
 - **Rule 3 — Keep event names & arrival/actor tiles intact:** Story layers address Gemini events by exact **name** (not numeric ID) and place actors on exact coordinates. Never rename story-referenced events or block their coordinates without notifying Claude in `PROPOSAL.md`.
 - **Rule 4 — Don't regenerate stale legacy layouts blindly:** Some older layouts (e.g., `underveil_town.py` on `422`) no longer reproduce the committed `.npy` tiles cleanly. Check `git diff` / `verify.py` and restore `.npy` from committed `.rxdata` if a layout drifts.
+- **Rule 5 — Claude `PF-76` Hand-Drawn Map Lock (`mapgen/natural/`):** NEVER re-run old layout scripts on any map listed in `mapgen/natural/done.txt` or `mapgen/natural/standard.txt` (`mapgen/natural/` is Claude-owned).
 
 ---
 

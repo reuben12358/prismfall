@@ -9,7 +9,7 @@ Every technical spec and visual lesson learned from 356+ runs across character s
 Every pixel-art PNG delivered to `graphics/` MUST pass:
 - **Exact 2× native grid (`exact2x=True`):** Drawn at native `1×` pixel resolution, upscaled `2×` nearest-neighbour so every art pixel is an exact `2×2` block.
 - **Hard binary alpha (`semi == 0`):** Every pixel alpha is strictly `0` or `255`. Zero anti-aliased halo fringes.
-- **Zero orphan pixels (`orphans == 0`)** and **zero pure `#000000` outlines** where coloured dark line art fits better (especially on overworlds & portraits).
+- **Zero orphan pixels (`orphans == 0`)** and **zero pure `#000000` outlines** on overworlds (portraits follow **`prismfall-portrait-standard` v3.1**, which intentionally uses `#000000`/ink-dark lashes & occlusion paired with selective colored outlines).
 - **Real PNG format:** NEVER rename a `.webp` or `.jpg` to `.png` — `mkxp-z` crashes on map load (caught on 14 cameo charsets during Act I walk!).
 - **Triple-sync (`nlink == 1`, SHA-256 identical):**
   1. `graphics/...`
@@ -23,11 +23,11 @@ Every pixel-art PNG delivered to `graphics/` MUST pass:
 | Asset | File Size | Native Grid | Layout & Anchor Rules | Path |
 | :--- | :---: | :---: | :--- | :--- |
 | **Trainer Battle Front (Animated)** | `2560×160` (`16× 160×160`) | `80×80` / frame | One-shot intro (1.6s), holds last frame (`F15`). Feet `2–3` native px above bottom, centered. | `Graphics/Trainers/<TYPE>.png` |
-| **Trainer / Player Back (5-Frame)** | `800×160` (`5× 160×160`) | `80×80` / frame | `F0` idle, `F1` wind-up, `F2` cocked, `F3` throw, `F4` follow-through. Built from official B/W back templates (`M/official_bw_back_kit/`). | `Graphics/Trainers/<TYPE>_back.png` |
+| **Trainer / Player Back (5-Frame)** | `800×160` (`5× 160×160`) | `80×80` / frame | `F0` idle, `F1` wind-up, `F2` cocked, `F3` throw, `F4` follow-through. Built from official B/W back templates (legacy `M/official_bw_back_kit/`). | `Graphics/Trainers/<TYPE>_back.png` |
 | **Overworld Walk Sheet** | `128×192` (`4×4` of `32×48`) | `16×24` / frame | Rows: Down, Left, Right, Up. Cols: Stand, StepL, Stand, StepR. Foot baseline `y=45` (px). **`Left == mirror(Right)` (`0.0%` pixel diff!)**. | `Graphics/Characters/<NAME>.png` |
 | **Player Movement Sheets** | `128×192` (walk/run/bike/surf); `384×320` (fish/surffish) | `16×24` | Run sheets MUST have **forward head-tilt parity** (`v4.0`). Anchor feet identically across walk/run/bike/surf/fish so zero jump on transition. | `Graphics/Characters/PLAYER_<X>_*.png` |
 | **4-Pose Acting Sheets** | `128×48` (or `4×4` `128×192`) | `16×24` / cell | Same `32×48` cell & `y=45` baseline as canonical OW; `0` foreign palette colours. Engine auto-detects `4×4` if `h >= 4 * cell_w`. | `Graphics/Characters/pose_<NAME>.png` |
-| **Dialogue Portraits** | `96×96` | `48×48` | See **`prismfall-portrait-standard` (v3)**: Study Desolation (`SHIV/NOVA/GARRET`) + `JUNO` art level (`~78%–98%` tight close-up, `#000000`/ink-dark lashes & occlusion + selective colored outlines, `22–32` colors, ZERO blind Python face-repainting) applied to 100% original Prismfall characters (**ZERO Desolation `ImagePaths` reskins**), strictly 1-by-1. Main cast (`CAST`) gets base approved first; **Non-main cast gets ONE file `ID.png`**. | `Graphics/Portraits/<ID>[_<expr>].png` |
+| **Dialogue Portraits** | `96×96` | `48×48` | **Sole authority: `prismfall-portrait-standard` (v3.1)** — base neutral `ID.png` first, Desolation/`JUNO` craft, Greyscale Same-Face + Periodic-Mixel + Warm Cream `#f6f0e0` gates, strictly 1-by-1. | `Graphics/Portraits/<ID>[_<expr>].png` |
 | **VS Cut-in Bust** | `256×160` (or `256×136`) | `128×80` | Chest-up with prop/hand; bottom 136px shown (top 24px may crop). **Foes face LEFT** (top-right); **Players face RIGHT** (bottom-left). | `Graphics/EBDX/VS/<ID>.png` |
 | **Battlebacks (HD)** | `864×693` (or EBDX HD pair) | Painted/HD | Natural fields = **100% padless** (`PASS_PADLESS`, zero painted rings). Arenas = Frozen-Lake-aligned floorplates. | `Graphics/EBDX/Battlebacks/...` |
 | **Story CGs** | `512×384` | Full-screen | Locked-palette `_a` (opening) → `_b` (beat swap) with minimal background drift (`MAE < 1.5`). Keep key focal anatomy above `y=288` (above dialogue box!). | `Graphics/Pictures/cg_*.png` |
@@ -44,7 +44,7 @@ Learned from forensic pixel analysis of official B2W2 APNGs (Lance, Steven, Cher
 5. **Eye Iris Check:** Always inspect faces at 1× battle size AND 6× zoom — never leave white eye slits without irises on rest frames.
 6. **Zero Random VFX Pop:** Never spawn cartoon 4-point sparkles, vanishing wings, or smoke clouds that pop out of thin air without motivation (subtle, palette-matched glint/aura accents tied to a Poké Ball, steel weapon, or psychic palm are great when restrained).
 7. **V6 GOLDEN LAW — "PRESERVE THE ORIGINAL, THEN START MODIFICATIONS!" (Reuben, 2026-12-05):** **NEVER use `generate_image` (AI image generation) to generate Frames 1–15 of an existing pixel-art sprite!** AI redrawing after Frame 0 destroys the original artist's artstyle, pixel clusters, face likeness, body proportions, and line quality. Always build Frames 1–15 via **100% native `1×` (`80×80`) pixel-surgical animation** directly on top of the untouched original sprite, preserving face/torso/legs/outlines/palette 100% and moving ONLY the articulated parts using colors sampled strictly from `F0`.
-8. **NO CHOPPY SINGLE-KEYFRAME ANIMATIONS — USE OFFICIAL B/W & B2/W2 MOTION CURVES (Reuben, 2026-12-06):** All **159 official Pokémon B/W & B2/W2 animated trainer APNGs** (14 Unova Leaders, 33 PWT Gen 1–4 Leaders, 15 Champions/E4, 19 Rivals/Plasma/Story, 78 Trainer Classes) are cached in `M/bw_refs/` (`M/scratch/bw_b2w2_catalog.json`) and embedded in Channel 1's **`★ Official B/W & B2/W2 Anim Picker`** (`https://reuben12358.github.io/prismfall/channel1-characters.html#bw-picker`).
+8. **NO CHOPPY SINGLE-KEYFRAME ANIMATIONS — USE OFFICIAL B/W & B2/W2 MOTION CURVES (Reuben, 2026-12-06):** All **159 official Pokémon B/W & B2/W2 animated trainer APNGs** (14 Unova Leaders, 33 PWT Gen 1–4 Leaders, 15 Champions/E4, 19 Rivals/Plasma/Story, 78 Trainer Classes) are embedded in Channel 1's **`★ Official B/W & B2/W2 Anim Picker`** (`https://reuben12358.github.io/prismfall/channel1-characters.html#bw-picker`).
 
 ---
 
@@ -74,15 +74,9 @@ Learned from forensic pixel analysis of official B2W2 APNGs (Lance, Steven, Cher
 
 ---
 
-## 7. Original Prismfall Portrait Standard v3 (Reuben Lock, 2026-12-27 — Full Spec in `prismfall-portrait-standard`)
-- **Art-Level North Star (Study, Never Reskin):** Study **what makes Desolation (`SHIV / NOVA / GARRET`) and `JUNO` look awesome** — NEVER pass `SHIV / NOVA / GARRET` in `ImagePaths` to reskin them, AND NEVER flee from high-contrast anime craft into flat/soft/zoomed-out art!
-- **6 Empirical Pixel Laws of `SHIV / NOVA / GARRET / JUNO` (`96×96` = `48×48` `exact2x`, `22–32` colors):**
-  1. **Tight Face-and-Collar Close-Up (`~78%–98%` fill, chin at `y=39..45`):** Head commands the box (NO zoomed-out shoulders/chest!).
-  2. **Big `6–7px` Anime Eyes (`24–36` native px each):** Pure `#000000` / `Y<=12` upper lashes, `#ffffff` sclera & catchlights, vivid multi-tone irises, brows hugging `0–1px` above lashes.
-  3. **True Black / Ink-Dark Value Anchors (`DR = 249–255`):** DO NOT ban `#000000` on portraits — all 4 gold benchmarks use `40–269` `#000000` px + `236–351` `Y<20` px paired with hue-shifted selective colored outlines!
-  4. **Layered Hair Ribbons:** Distinct locks across forehead/temples with crisp 1px dark interior creases & cast forehead shadows.
-  5. **Clean Facial Planes + Bold Chin-Cast Shadow:** Pops cleanly in 3D at `1×`.
-  6. **Artist-First Native-Grid Pipeline (ZERO Blind Python Face-Repainting, ZERO Median-Blur, ZERO Mixels):** Build an anti-trace card (`Trainers` F0 + `Characters` D0 + RGB swatches ONLY; omit `EBDX/VS` headshot & `SHIV/NOVA/GARRET`), generate `48×48`–`64×64` native-grid concepts, extract 1:1 with `<= ~45` surgical px (`>= 95%` untouched), and pass **FOUR gates**: (a) 0.2s visual appeal inline beside `SHIV / NOVA / GARRET / JUNO`, (b) **Greyscale Inner-Face-Only Same-Face Gate**, (c) **Warm Cream `#f6f0e0` `brightEdge == 0`**, and (d) **Periodic-Mixel Gate (`dup_rows_opq == 0`, zero `40→48` resize aliasing)**!
+## 7. Original Prismfall Portrait Standard (`prismfall-portrait-standard` v3.1 — Single Source of Truth)
+- **Do NOT duplicate portrait rules here.** Always load skill **`prismfall-portrait-standard` (v3.1)** before creating, editing, or auditing any `Graphics/Portraits/*.png` asset.
+- Quick reminder: base neutral portraits (`ID.png`) first; locked untouched portraits = `JUNO`, `MILA`, `MINA`, and the 7 Forefathers cameos; strictly 1-by-1 solo craft; anti-trace native-grid pipeline; 4 mandatory QA gates (0.2s appeal, Greyscale Inner-Face Same-Face, Warm Cream `#f6f0e0` edge check, Periodic-Mixel `dup_rows_opq == 0`).
 
 ---
 
