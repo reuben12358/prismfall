@@ -1,0 +1,15 @@
+# Who lives on map 346.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MRMIME, at: [18, 20], does: stands, path: [], face: right, shy: 3, why: "showing the other one what to do"}
+- {who: MRMIME, at: [26, 20], does: stands, path: [], face: left, shy: 3, why: "showing the other one what to do"}
+- {who: MINCCINO, at: [16, 18], does: walks, path: [[16, 27], [16, 18]], face: down, shy: 3, why: "sweeps its side of the city, up and down"}
+- {who: MINCCINO, at: [28, 18], does: walks, path: [[28, 26], [28, 18]], face: down, shy: 3, why: "sweeps its side of the city, one square short: there is a house in the way"}
+- {who: SWABLU, at: [5, 14], does: flies, path: [[3, 17], [9, 17], [5, 14]], face: down, shy: 3, why: "round the gap between the wings"}
+- {who: SWABLU, at: [39, 14], does: flies, path: [[35, 17], [41, 17], [39, 14]], face: down, shy: 3, why: "round the gap between the wings, the other way"}
+- {who: BRONZOR, at: [21, 19], does: flies, path: [[21, 21], [21, 19]], face: down, shy: 3, why: "in the crack, going down"}
+- {who: BRONZOR, at: [23, 21], does: flies, path: [[23, 19], [23, 21]], face: down, shy: 3, why: "in the crack, coming up; it is the same one, they say"}
+- {who: MISDREAVUS, at: [8, 24], does: stands, path: [], face: right, shy: 3, why: "Mismagius, on the other side, some years ago"}
+- {who: CHERUBI, at: [11, 35], does: grazes, path: [], face: down, shy: 3, why: "in the garden that is in flower"}
+- {who: CHERRIM, at: [33, 35], does: stands, path: [], face: down, shy: 3, why: "in the garden that was"}
+- {who: LUNATONE, at: [9, 13], does: stands, path: [], face: right, shy: 3, why: "on the west wing, where it goes down"}
+- {who: SOLROCK, at: [35, 13], does: stands, path: [], face: left, shy: 3, why: "on the east wing, where it comes up"}
+- {who: DUCKLETT, at: [7, 22], does: stands, path: [], face: up, shy: 3, why: "looking at the city in the west pool, and wondering how deep it is"}

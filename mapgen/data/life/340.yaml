@@ -1,0 +1,23 @@
+# Who lives on map 340.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: LOUDRED, at: [24, 36], does: stands, path: [], face: left, shy: 3, why: "calls the coaches; hired because you can hear it from Gravenmoor"}
+- {who: MUDSDALE, at: [20, 40], does: stands, path: [], face: left, shy: 3, why: "brought four hundredweight of books up from the Grave Road and is waiting for them to be somebody else's problem"}
+- {who: KADABRA, at: [24, 31], does: walks, path: [[24, 24], [28, 24]], face: up, shy: 3, why: "takes the crates from the coach to the bookshop, one at a time, without touching them"}
+- {who: PURRLOIN, at: [20, 36], does: bolts, path: [], face: left, shy: 3, why: "sleeps on the tuppenny shelves, on the poetry, because nobody moves the poetry"}
+- {who: INKAY, at: [26, 30], does: stands, path: [], face: right, shy: 3, why: "works in the ink yard; keeps falling in"}
+- {who: SMEARGLE, at: [31, 30], does: stands, path: [], face: left, shy: 3, why: "copies a page a day with its own tail, and reads it back in a mirror to check"}
+- {who: DROWZEE, at: [18, 29], does: stands, path: [], face: left, shy: 3, why: "under the dormitory window, for when the first of them nods off"}
+- {who: CHANSEY, at: [7, 15], does: stands, path: [], face: left, shy: 3, why: "taking the Center's blankets in; there is always one more blanket"}
+- {who: MEDITITE, at: [9, 39], does: stands, path: [], face: down, shy: 3, why: "under the tree, thinking about being a stone"}
+- {who: SLOWKING, at: [39, 37], does: sleeps, path: [], face: left, shy: 3, why: "Emeritus"}
+- {who: WHISMUR, at: [23, 28], does: stands, path: [], face: up, shy: 3, why: "practising.  It got as far as the second step last time"}
+- {who: WHISMUR, at: [22, 29], does: stands, path: [], face: up, shy: 3, why: "practising with it"}
+- {who: ESPURR, at: [16, 19], does: stands, path: [], face: right, shy: 3, why: "staring at the one in the water; neither has blinked"}
+- {who: PSYDUCK, at: [23, 16], does: stands, path: [], face: down, shy: 3, why: "it had a headache already"}
+- {who: NATU, at: [40, 19], does: stands, path: [], face: right, shy: 3, why: "first of three on the terrace, watching for a thing that is due on Thursday"}
+- {who: NATU, at: [41, 19], does: stands, path: [], face: right, shy: 3, why: "second"}
+- {who: XATU, at: [42, 19], does: stands, path: [], face: right, shy: 3, why: "third, and it says Friday"}
+- {who: BALTOY, at: [40, 16], does: grazes, path: [], face: down, shy: 3, why: "turns outside the Mind Hall all day; the students time their examinations by it"}
+- {who: SIGILYPH, at: [39, 9], does: flies, path: [[44, 9], [44, 4], [39, 4]], face: down, shy: 3, why: "round the Lectors' Tower, looking in at the one lit window"}
+- {who: WOBBUFFET, at: [9, 8], does: stands, path: [], face: right, shy: 3, why: "saluting the mirror"}
+- {who: WYNAUT, at: [8, 9], does: stands, path: [], face: right, shy: 3, why: "saluting the back of the big one"}
+- {who: HATTERENE, at: [28, 11], does: stands, path: [], face: left, shy: 3, why: "on the top step, by the corner of the library.  Everybody lowers their voice a yard before they know why"}

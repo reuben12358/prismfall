@@ -1,0 +1,20 @@
+# Who lives on map 890.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MUDSDALE, at: [19, 34], does: stands, path: [], face: right, shy: 3, why: "first in the line at the toll, first at the fire"}
+- {who: DUBWOOL, at: [18, 36], does: sleeps, path: [], face: right, shy: 3, why: "second"}
+- {who: WOOLOO, at: [19, 36], does: stands, path: [], face: right, shy: 3, why: "with the second"}
+- {who: CAMERUPT, at: [26, 34], does: sleeps, path: [], face: left, shy: 3, why: "from the bone sands.  Still carrying the water"}
+- {who: STANTLER, at: [24, 36], does: stands, path: [], face: up, shy: 3, why: "from Isenmar.  Still too warm"}
+- {who: DRIFBLIM, at: [25, 33], does: stands, path: [], face: left, shy: 3, why: "somebody's lantern, from behind the glass"}
+- {who: TORKOAL, at: [45, 22], does: walks, path: [[44, 22], [43, 22], [44, 22]], face: left, shy: 3, why: "the back of the line"}
+- {who: CUBCHOO, at: [20, 27], does: stands, path: [], face: down, shy: 3, why: "the good seats: Isenmar"}
+- {who: SANDILE, at: [23, 27], does: stands, path: [], face: down, shy: 3, why: "next to it, Ossaria"}
+- {who: CHARCADET, at: [24, 27], does: stands, path: [], face: down, shy: 3, why: "Ashkaar.  They're not at war up here"}
+- {who: ESPURR, at: [27, 27], does: stands, path: [], face: down, shy: 3, why: "Antumbra, on the end, not blinking"}
+- {who: SEWADDLE, at: [23, 29], does: stands, path: [], face: down, shy: 3, why: "Elowen"}
+- {who: PAWMI, at: [24, 29], does: stands, path: [], face: down, shy: 3, why: "Zenith.  Keeps giving everybody shocks"}
+- {who: WOOPER, at: [20, 29], does: stands, path: [], face: down, shy: 3, why: "Nadir.  Hasn't seen a fire that wasn't a factory"}
+- {who: HYPNO, at: [24, 24], does: stands, path: [], face: down, shy: 3, why: "eighty bunks and forty snorers, and everybody sleeps"}
+- {who: KOMALA, at: [17, 24], does: sleeps, path: [], face: left, shy: 3, why: "under the notices.  It's a queue of one"}
+- {who: CHATOT, at: [18, 9], does: stands, path: [], face: up, shy: 3, why: "does the last tune anybody played on it"}
+- {who: PANCHAM, at: [40, 35], does: bolts, path: [], face: up, shy: 3, why: "paid for one skewer"}
+- {who: WINGULL, at: [13, 38], does: sleeps, path: [], face: left, shy: 3, why: "Edda's.  Four hundred miles from the sea and still sleeps on the boat's lee side"}

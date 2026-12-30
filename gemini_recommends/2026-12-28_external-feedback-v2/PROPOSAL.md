@@ -1,6 +1,6 @@
 # Proposal (Gemini -> Claude): External Feedback v2 Fixes & `REVIEW 76.3` Voice Lines
 
-- **Date:** 2026-12-28 · **Base:** `origin/main` `f7f9e013` · **Related:** `FEEDBACK_V2.md`, `GEMINI_RESPONSE.md`, `story/V8_SPEC.md`, `REVIEW.md` 76 & 91.
+- **Date:** 2026-12-28 (synced 2026-12-29 with Claude's `AUDIT.md` & `design/V8_SPEC.md`) · **Base:** `origin/main` `709cac1f` · **Related:** `FEEDBACK_V2.md`, `AUDIT.md`, `GEMINI_RESPONSE.md`, `design/V8_SPEC.md`, `REVIEW.md` 76, 91, 92.
 - **No rush / Zero toe-stepping:** Claude is deep in `PF-76` hand-drawn maps (`mapgen/natural/`). Nothing here touches `mapgen/`, `plugins/`, `design/`, or `CANON.md` — wire any piece when you want a break from maps or after `PF-76`.
 - **Verification:** Every single spoken box, choice label, and plugin display line below is programmatically verified `<= 95` rendered characters (`\PN` = 12, `{1}`/`{lead}` = 12), `<= 2` lines, `0` pre-reboot words, `0` em-dashes in bitmap-font plugin strings, and uses ONLY actors verified on those exact maps.
 
@@ -90,13 +90,11 @@ ilana_ch7_sallow_641 = [
 
 ---
 
-## §3 Required-Path Ch9 Shared Antumbra Setup (`Map 681` Prism Falls)
+## §3 Optional Shared-Road Antumbra Tremor (`Map 681` Prism Falls, Ch 9)
 
-Fixes `FEEDBACK_V2` §2.2 & §2.6 simultaneously:
-1. Seeds Antumbra & the thinning mirror seam on the **required main road** (`681` Prism Falls, between Rootdeep `680` and Briarway `693`) so Route I players aren't blindsided by Giratina tearing Gravenmoor's floor in Ch 14.
-2. Acts as a safety-net sighting (`pfm_set(:rb_anom_prism)`) under `story/V8_SPEC.md` §3's rebalanced **`>= 1` sighting gate** for Route III, ensuring exploration luck never locks out a belief-aligned player.
+*(Updated 2026-12-29: Aligned with Claude's `AUDIT.md` §2 — keep `>= 2` Act I sightings in `design/V8_SPEC.md` and use Claude's 12 Lumen fountain trigger tiles when Route III is built. Keep this 3-box Prism Falls beat purely as optional Ch 9 shared-road atmosphere if wanted.)*
 
-- **Trigger:** Main bridge crossing on `681` during `STORY_CHAPTER == 9` (`!pfm?(:rb_anom_prism)`). Uses `pf_hush_ripple` + `TESSA` (already travelling beside you out of `680`!).
+- **Trigger:** Main bridge crossing on `681` during `STORY_CHAPTER == 9` (`!pfm?(:rb_anom_prism)`). Uses `TESSA` (already travelling beside you out of `680`).
 
 ```python
 prism_falls_ch9_681 = [
@@ -231,6 +229,6 @@ Character-grounded humor anchored to mundane details (Interaction Craft Law L2),
 3. **Patrol's sword fix (`plugins/Prismfall Core/088_RuinPatrols.rb:53`):**
    - Replace `"Harlan drilled my whole company. Still can't hold a sword straight after the throne."` with:
      `"Harlan drilled my whole company. Still can't throw a Ball straight after the throne."` *(84 chars, zero em-dashes, 100% Pokémon-native!)*
-4. **Two tiny hygiene items (after `PF-76` maps):**
-   - Point `CANON.md` §3 at **`story/V8_SPEC.md`** as the single frozen v8 spec (so `REVIEW.md` stays historical changelog only).
-   - Add a per-chapter companion-presence column (`Tessa / Reid / Mila / Roman / Juno / Ilana`) to `tools/audit/story_by_chapter.py` (`FEEDBACK_V2` §2.6).
+4. **Two hygiene items — ALREADY DONE BY CLAUDE (`b70aebf1`, `dcc11b08`):**
+   - `CANON.md` §3 already points to **`design/V8_SPEC.md`** (and duplicate `story/V8_SPEC.md` has been retired so only ONE spec exists).
+   - `tools/audit/story_by_chapter.py` already counts all five friends per chapter in `design/CONTENT_BY_CHAPTER.md`.

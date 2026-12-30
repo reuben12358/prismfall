@@ -1,0 +1,10 @@
+# Who lives on map 746.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: ELECTABUZZ, at: [27, 6], does: stands, path: [], face: up, shy: 3, why: "won: it's as high and as far out as you can get, and it's waiting"}
+- {who: ELECTABUZZ, at: [18, 14], does: walks, path: [[18, 14], [18, 11], [20, 11]], face: up, shy: 3, why: "second"}
+- {who: ELECTABUZZ, at: [11, 20], does: walks, path: [[11, 20], [11, 17], [14, 17]], face: up, shy: 3, why: "third, and still running"}
+- {who: ELEKID, at: [19, 16], does: stands, path: [], face: up, shy: 3, why: "got as far as the bottom step"}
+- {who: MAGNEMITE, at: [3, 12], does: flies, path: [[3, 12], [3, 7]], face: down, shy: 3, why: "stuck to the lamp, and happy with that"}
+- {who: MAGNEMITE, at: [11, 1], does: flies, path: [[11, 1], [11, 3]], face: down, shy: 3, why: "the other one"}
+- {who: SWELLOW, at: [24, 15], does: stands, path: [], face: down, shy: 3, why: "Peregrine's: not flying in that"}
+- {who: TAILLOW, at: [23, 16], does: stands, path: [], face: right, shy: 3, why: "Peregrine's: nor is it"}
+- {who: UNFEZANT, at: [24, 19], does: stands, path: [], face: up, shy: 3, why: "Peregrine's: nor is it"}

@@ -29,7 +29,10 @@ module Prismfall
     def self.play_eighteen_team(i)
       beat = EIGHTEEN_BEATS[i.to_i]
       return if !beat
-      Prismfall::BeforeTheDawn.say if i.to_i == 2            # Cutscenes 028: one line from whoever is there, once
+      if i.to_i == 2                                          # the Eclipse's six go, and there's room for one line (Cutscenes 028)
+        pf_plates(:quiet) if defined?(pf_plates)
+        Prismfall::BeforeTheDawn.say
+      end
       if $game_screen
         $game_screen.start_flash(beat[:flash], 14) rescue nil
         $game_screen.start_tone_change(beat[:tone], 16) rescue nil

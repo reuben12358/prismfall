@@ -1,0 +1,23 @@
+# Who lives on map 220.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: GRIMER, at: [26, 8], does: swims, path: [[26, 13]], face: down, shy: 3, why: "in the red, right under the fall, where it is freshest"}
+- {who: KOFFING, at: [23, 6], does: flies, path: [[28, 5], [20, 7], [12, 5]], face: down, shy: 3, why: "likes the air at this end"}
+- {who: TRUBBISH, at: [42, 10], does: grazes, path: [], face: down, shy: 3, why: "going through what the crane drops"}
+- {who: CROAGUNK, at: [22, 8], does: stands, path: [], face: right, shy: 3, why: "hired to stand by the leeches; it is what they were going to be used against"}
+- {who: MUNNA, at: [33, 6], does: flies, path: [[38, 8], [36, 5]], face: down, shy: 3, why: "at the back windows of the Quiet Ward, getting fat"}
+- {who: COMFEY, at: [35, 15], does: stands, path: [], face: down, shy: 3, why: "does the porch in the mornings, for those who can sit out"}
+- {who: MINCCINO, at: [34, 17], does: walks, path: [[30, 17]], face: left, shy: 3, why: "sweeps the Infirmary's end of the causeway"}
+- {who: CINCCINO, at: [36, 17], does: stands, path: [], face: left, shy: 3, why: "looks at what it has missed"}
+- {who: MURKROW, at: [18, 21], does: bolts, path: [], face: down, shy: 3, why: "on the square with something shiny"}
+- {who: TYMPOLE, at: [19, 26], does: swims, path: [[18, 24]], face: down, shy: 3, why: "keeps to the side the red does not come down"}
+- {who: TYMPOLE, at: [25, 24], does: swims, path: [[25, 26]], face: down, shy: 3, why: "keeps to the other"}
+- {who: SALANDIT, at: [11, 27], does: stands, path: [], face: up, shy: 3, why: "lies under the noodle cart, where the fire is"}
+- {who: GULPIN, at: [20, 33], does: stands, path: [], face: up, shy: 3, why: "waits under the sweet stall.  First one is free"}
+- {who: STUNKY, at: [9, 28], does: grazes, path: [], face: down, shy: 3, why: "the Mart keeps it, and nobody else will"}
+- {who: ESPURR, at: [40, 21], does: stands, path: [], face: up, shy: 3, why: "sits at the back of the Gym and looks at the causeway"}
+- {who: HERDIER, at: [3, 36], does: sleeps, path: [], face: down, shy: 3, why: "across the door of the hut: four children, one dog"}
+- {who: LOTAD, at: [10, 32], does: swims, path: [[12, 32]], face: down, shy: 3, why: "first thing in the town with a flower on it"}
+- {who: GOLDEEN, at: [37, 38], does: swims, path: [[41, 36]], face: down, shy: 3, why: "you can see it from the walk, and that is the point of the town"}
+- {who: GOLDEEN, at: [36, 39], does: swims, path: [[38, 37]], face: down, shy: 3, why: "and another"}
+- {who: MARILL, at: [24, 39], does: stands, path: [], face: left, shy: 3, why: "washing day"}
+- {who: AZURILL, at: [26, 39], does: stands, path: [], face: up, shy: 3, why: "helping"}
+- {who: DEWPIDER, at: [19, 37], does: swims, path: [[19, 39]], face: down, shy: 3, why: "carries its own, and tops it up here"}

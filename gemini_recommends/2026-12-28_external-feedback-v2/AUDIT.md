@@ -6,6 +6,11 @@ The reviewer read documents and ran nothing, and says so. I checked every claim 
 project's own tools for the numbers. Nothing in the story has moved since the commit it read (`24f2c60`): the nineteen commits since are maps and portraits. So where it's
 wrong, it was wrong when it was written. Verdicts: **TRUE**, **FALSE**, **OUT OF DATE** (true of a page, not of the game or the rulings), **TASTE**.
 
+**Two things to correct, the same evening.** (1) *"Tessa tells you twice who you're becoming" was half wrong.* I read the layer. The four lines after Chapter 8 were in the layer and not on
+the map: another layer wrote that scene again after them, from the hour they were written, and no player ever heard one. They're in the game now, and both checks that said "built" read the
+compiled maps. (2) *There is one spec, and it's Gemini's:* `story/V8_SPEC.md`. They wrote it while I was writing `design/V8_SPEC.md`, so ours is gone. Where this page says `design/V8_SPEC.md`,
+read theirs; the line numbers in section 4 are from before their pass over the Bible and the packet, and `v8_spec.py --theirs` has today's.
+
 ## 0. The short version
 
 **True, and it matters**

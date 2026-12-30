@@ -105,7 +105,7 @@ class << DemoRun
     [:darkreid, 13, 2, 785, "RB Darkglass vault 2", { :set => { :ch8_reids_bridge => :let_cross } }],
     [:banner,   13, 0, 930, "RB Bone-Carters White Banner"],
     [:hospice,  14, 0, 384, nil, { :stand => [11, 14] }],
-    [:biscuits, 14, 1, 384, "RB Ysolde (Hospice)"],
+    [:biscuits, 14, 1, 384, "RB Ysolde (Hospice)", { :badges => 13 }],                    # before the gym: with the badge she has gone
     [:mirror,   14, 2, 806, "RB Mirror trial 2"],
     [:strade,   15, 0, 400, "RB Strade Works gate 2"],
     [:rail,     15, 1, 405, "RB Magnus (Vault)", { :pov => 9 }],
@@ -120,6 +120,7 @@ class << DemoRun
     [:altar,    18, 1, 865, "RB White-Flame altar 3"],
     [:sands,    18, 2, 920, nil, { :stand => [20, 21], :pov => 10 }],
     [:front,    18, 3, 920, "RB Glass Dunes front 1"],
+    [:camp,     18, 3, 920, "RB Glass Dunes front 1", { :flags => [:sq_bone_carters_banner_done], :set => { :ch10_standoff => :mediate } }],      # the war stops, and Brann's oven is in camp
     [:gates,    19, 0, 893, "RB Eighteen Gates approach 3"],
     [:steps,    19, 1, 893, "RB Prof. Larch (Coronation steps)"],
     [:bench,    19, 1, 495, "RB Harlan (Processional Plaza)"],
@@ -213,7 +214,7 @@ class << DemoRun
       Act1.filming = false
       pf_interlude_end if pf_interlude?
       $player.party.replace(Marshal.load(base))
-      won = (ch == 17 && st == 2) ? 17 : ch - ((st.zero? || ch > 18) ? 1 : 0)
+      won = o[:badges] || ((ch == 17 && st == 2) ? 17 : ch - ((st.zero? || ch > 18) ? 1 : 0))
       $player.badges.each_index { |i| $player.badges[i] = i < [won, 18].min }
       $game_switches[195] = true
       known.each { |k, v| es_choice(k, v) }

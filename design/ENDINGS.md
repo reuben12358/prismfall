@@ -1,6 +1,6 @@
 # Every ending, and how to reach it (Claude, 2026-12-22)
 
-**This is what's built today, and how to reach it.** What v8 is, and which of it is built, is one page and it's Gemini's: `story/V8_SPEC.md`. `tools/audit/v8_spec.py --check` holds both to the code.
+**This is what's built today, and how to reach it.** What v8 is, and which of it is built, is one page: `design/V8_SPEC.md`. `tools/audit/v8_spec.py --check` holds both to the code.
 
 The new story (S195). Checked against the built maps, not the scripts. Choice keys are in `Core 053`; early endings in
 `Core 057` (`WORLD_GAME_OVERS`), all kept in the Ledger.
@@ -92,10 +92,11 @@ answer one way on purpose half the time and anyhow the other half, 88 to 95% end
 - **Route III's belief gate (land and people at 5 or more together by Chapter 8) isn't half open.** 69% of histories, but 91% of the kind and of those who leave it to
   the locals, and 18% of those who do the sums.
 
-## Gates of routes that aren't built (Gemini's rulings, `story/V8_SPEC.md` section 3; nothing reads them yet)
+## Gates of routes that aren't built (Gemini's rulings, `design/V8_SPEC.md` section 2; nothing reads them yet)
 
 - **Route II**: the sums at 3 or more in Act I, and saying yes in Chapter 5. In answers that means the proof in Chapter 2 **and** at least one of the survey (Chapter 1) and
   the vault (Chapter 4): those two without the proof come to 2.
-- **Route III**: one sighting or more (it was two until 2026-12-28), the belief gate above, and following Ilana at Prism Falls. The sightings are `:rb_anom_1`, `:rb_anom_2`,
-  `:rb_anom_3` (149, 160, 180) and `:rb_anom_prism` (681, Chapter 9, at the foot of the stairs the story sends you up). The only way round the last one is
-  Lanternroot's root-arch (690, 296, 280), so by the time Route III would ask, nearly everybody has one.
+- **Route III**: two of the three sightings of Act I, the belief gate above, and following Ilana at Prism Falls. The sightings are `:rb_anom_1`, `:rb_anom_2` and
+  `:rb_anom_3` (149, 160, 180). It was one of four for a day (REVIEW 91), and is two of three again (REVIEW 92). When the route is built, Lumen's gets twelve more squares
+  to start from (43 to 46, 20 to 22), so the shortest walk through the city sets it off, and with Ebbmouth's that makes two on the road. The sea cave stays for people who look.
+  `:rb_anom_prism` (681, Chapter 9, at the foot of the stairs the story sends you up) is there so everybody has seen the glass go thin before Chapter 14. It doesn't count.

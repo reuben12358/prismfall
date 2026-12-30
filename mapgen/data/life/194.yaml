@@ -1,0 +1,21 @@
+# Who lives on map 194.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: AEGISLASH, at: [19, 11], does: stands, path: [], face: down, shy: 3, why: "the Hall's. There were two, and the other one was asked its opinion"}
+- {who: BRONZONG, at: [28, 26], does: stands, path: [], face: left, shy: 3, why: "gives the hour when the Orrery points at it, and looks at the Founder in between"}
+- {who: SINISTEA, at: [13, 12], does: stands, path: [], face: left, shy: 3, why: "tea is served"}
+- {who: POLTEAGEIST, at: [9, 10], does: stands, path: [], face: right, shy: 3, why: "has been serving it for four hundred years"}
+- {who: ALCREMIE, at: [12, 10], does: stands, path: [], face: down, shy: 3, why: "the cake"}
+- {who: ROSERADE, at: [35, 11], does: stands, path: [], face: left, shy: 3, why: "does the pink House's beds, and thinks nothing of the red one's"}
+- {who: FLORGES, at: [40, 11], does: grazes, path: [], face: right, shy: 3, why: "does the red House's beds, and thinks nothing of the pink one's"}
+- {who: LEAVANNY, at: [14, 12], does: stands, path: [], face: right, shy: 3, why: "trims the hedge. Every leaf that comes off it is wearing something by the evening"}
+- {who: FURFROU, at: [30, 18], does: stands, path: [], face: left, shy: 3, why: "out for its walk"}
+- {who: FURFROU, at: [33, 18], does: stands, path: [], face: right, shy: 3, why: "also out for its walk. Neither has seen the other"}
+- {who: DELCATTY, at: [21, 21], does: sleeps, path: [], face: right, shy: 3, why: "on the warm paving by the water, waiting for one of the orange ones to make a mistake"}
+- {who: SWANNA, at: [29, 21], does: swims, path: [[33, 23], [33, 27], [31, 27]], face: right, shy: 3, why: "was here first; it is her pond"}
+- {who: GOLDEEN, at: [17, 21], does: swims, path: [[18, 25], [18, 29], [15, 25]], face: down, shy: 3, why: "kept for the colour"}
+- {who: SEAKING, at: [30, 23], does: swims, path: [[30, 21], [33, 22], [32, 26]], face: right, shy: 3, why: "kept for the colour, and has grown"}
+- {who: FEEBAS, at: [34, 28], does: swims, path: [[31, 28]], face: left, shy: 3, why: "nobody can think how it got in, and it has been spoken to"}
+- {who: GARDEVOIR, at: [35, 31], does: stands, path: [], face: left, shy: 3, why: "the nurse"}
+- {who: RALTS, at: [44, 25], does: stands, path: [], face: down, shy: 3, why: "hers, and was told to stay where she could see it"}
+- {who: SKIDDO, at: [10, 31], does: grazes, path: [], face: down, shy: 3, why: "mows the bank"}
+- {who: KLINKLANG, at: [46, 33], does: stands, path: [], face: down, shy: 3, why: "the lake. If it stopped there would be a lawn here by Thursday"}
+- {who: SWABLU, at: [30, 6], does: flies, path: [[20, 3], [10, 5], [24, 14], [40, 6]], face: left, shy: 3, why: "sits on roofs until it is taken for a cloud"}

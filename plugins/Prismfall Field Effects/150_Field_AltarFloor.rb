@@ -20,8 +20,8 @@
 # Fixes 012). The engine's AI takes a Plate up when it happens to have the move; a person plans it.
 #
 # ON RUIN IT'S COLD (2026-12-28; Gemini, PF-77 section 7). It is the one floor that gives you something, and there is nobody left in the
-# stands for it to be warm for. A Plate that falls goes cold: you can't take it up, so no x1.5 and no gift. That is no field at all, and with
-# none the three teams were beaten 8, 8 and 2% of the time on Standard: Ruin isn't eased, and it isn't made much worse.
+# stands for it to be warm for. A Plate that falls goes cold: you can't take it up, so no x1.5 and no gift. The three teams are beaten 6, 8
+# and 1% of the time there, and it was 4, 12 and 1% with the floor still giving (180 fights each on Standard, the same seeds, on Ruin).
 #
 # Prismfall::Eighteen (Bosses 122) starts it, on the stage that belongs to the team.
 # Family: Magical. Backdrop: the Prism Arena's until Gemini's is drawn. Test: tools/harness/run_altar_floor.rb.

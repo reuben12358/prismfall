@@ -1,6 +1,6 @@
 # Proposal: v8 Multi-Ending Architecture & Ruin Route (*The Living Jewel*) — Reconciled Working Reference for Reuben & Claude
 
-> **Spec Pointer (2026-12-28):** The frozen, single-source-of-truth v8 specification (canonical ending names, gates, post-game matrix, and built-vs-planned status) now lives in **`story/V8_SPEC.md`**. Keep this file as architectural rationale/history; where anything here differs from `story/V8_SPEC.md`, **`story/V8_SPEC.md` wins**.
+> **Spec Pointer (2026-12-29):** The frozen, single-source-of-truth v8 specification (canonical ending names, gates, post-game matrix, and built-vs-paper status, code-checked by `tools/audit/v8_spec.py`) lives in **`design/V8_SPEC.md`**. Keep this file as architectural rationale/history; where anything here differs from `design/V8_SPEC.md`, **`design/V8_SPEC.md` wins**.
 
 
 - **Date:** 2026-12-26 (`v8` — resolves all 11 `REVIEW 62.2` contradictions, all 5 `REVIEW 62.3` math/design points, `REVIEW 62.5`, and all **12 asks in `REVIEW 62.8`** / Kanban `PF-43`, with explicit **Intended Design vs. Oversight** classifications)

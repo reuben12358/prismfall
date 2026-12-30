@@ -1,0 +1,23 @@
+# Who lives on map 920.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MAMOSWINE, at: [46, 12], does: stands, path: [], face: left, shy: 3, why: "walked over the glacier and has been promised it'll walk back"}
+- {who: AVALUGG, at: [45, 17], does: sleeps, path: [], face: right, shy: 3, why: "is the gate in the third line.  When they want it open they ask it"}
+- {who: GLACEON, at: [13, 12], does: stands, path: [], face: up, shy: 3, why: "breathes on the first wall, dusk and dawn.  Takes a pride in it"}
+- {who: GLACEON, at: [37, 22], does: stands, path: [], face: right, shy: 3, why: "breathes on the third wall all day"}
+- {who: GLACEON, at: [37, 27], does: stands, path: [], face: right, shy: 3, why: "breathes on the third wall all night.  They pass each other twice, and neither of them looks at the far side"}
+- {who: SWINUB, at: [34, 13], does: stands, path: [], face: up, shy: 3, why: "digging the second line out again, nose first"}
+- {who: SWINUB, at: [36, 12], does: stands, path: [], face: left, shy: 3, why: "digging, but it has smelled a mushroom"}
+- {who: PILOSWINE, at: [32, 13], does: stands, path: [], face: right, shy: 3, why: "carries the sand away.  It is a lot of sand"}
+- {who: SNEASEL, at: [20, 4], does: stands, path: [], face: right, shy: 3, why: "top of the first line, where nothing has happened since the autumn, watching"}
+- {who: SNEASEL, at: [44, 22], does: stands, path: [], face: right, shy: 3, why: "top of the third line.  Has stopped blinking"}
+- {who: CETODDLE, at: [24, 8], does: walks, path: [[26, 8]], face: right, shy: 3, why: "slides"}
+- {who: CETODDLE, at: [26, 10], does: stands, path: [], face: up, shy: 3, why: "wants its go"}
+- {who: SPHEAL, at: [29, 9], does: stands, path: [], face: left, shy: 3, why: "doesn't slide so much as roll, and wins"}
+- {who: WALREIN, at: [23, 12], does: sleeps, path: [], face: right, shy: 3, why: "came in with the sea, and is waiting for it to start again"}
+- {who: DELIBIRD, at: [11, 13], does: walks, path: [[11, 16], [16, 16]], face: down, shy: 3, why: "the post.  Three weeks late and very welcome"}
+- {who: BEARTIC, at: [8, 5], does: stands, path: [], face: down, shy: 3, why: "does the cooking"}
+- {who: CUBCHOO, at: [9, 6], does: stands, path: [], face: down, shy: 3, why: "does the tasting"}
+- {who: ABOMASNOW, at: [14, 6], does: stands, path: [], face: left, shy: 3, why: "brought along as a windbreak, and works"}
+- {who: FROSMOTH, at: [45, 20], does: flies, path: [[43, 28], [40, 31], [44, 24], [49, 18]], face: down, shy: 3, why: "goes up and down the third line shaking snow on it.  It helps for about an hour"}
+- {who: EISCUE, at: [57, 12], does: stands, path: [], face: right, shy: 3, why: "walked over to see what the noise was.  Its face is starting to go"}
+- {who: MUDSDALE, at: [52, 29], does: stands, path: [], face: right, shy: 3, why: "pulls the bone cart.  There is a white ribbon in its mane, and both sides look for the ribbon"}
+- {who: SALANDIT, at: [56, 27], does: bolts, path: [], face: left, shy: 3, why: "one of theirs, over here to count the braziers"}

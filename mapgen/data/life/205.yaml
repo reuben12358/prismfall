@@ -1,0 +1,15 @@
+# Who lives on map 205.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: FURFROU, at: [18, 10], does: stands, path: [], face: up, shy: 3, why: "the Elector's.  Clipped last spring, and sits facing the door"}
+- {who: ARCANINE, at: [24, 10], does: sleeps, path: [], face: left, shy: 3, why: "came with the second guard, who isn't allowed to sit down"}
+- {who: MAGIKARP, at: [11, 22], does: swims, path: [[13, 25], [10, 24], [9, 20]], face: left, shy: 3, why: "kept for the colour"}
+- {who: MAGIKARP, at: [12, 24], does: swims, path: [[10, 21], [12, 20]], face: right, shy: 3, why: "kept for the colour"}
+- {who: MAGIKARP, at: [10, 19], does: swims, path: [[10, 25], [13, 22]], face: down, shy: 3, why: "kept for the colour"}
+- {who: MILOTIC, at: [28, 23], does: swims, path: [[27, 25], [29, 20], [30, 19], [30, 24]], face: left, shy: 3, why: "a present from somebody who wanted a drilling licence"}
+- {who: SUNFLORA, at: [23, 21], does: stands, path: [], face: left, shy: 3, why: "keeping an eye on the sun, second shift"}
+- {who: SUNFLORA, at: [23, 22], does: stands, path: [], face: left, shy: 3, why: "keeping an eye on the sun"}
+- {who: SUNFLORA, at: [23, 23], does: stands, path: [], face: left, shy: 3, why: "keeping an eye on the sun, the one that nods off"}
+- {who: NINETALES, at: [6, 24], does: sleeps, path: [], face: right, shy: 3, why: "under the blossom.  Came with the house, and nobody knows how long ago"}
+- {who: ROSELIA, at: [35, 23], does: stands, path: [], face: left, shy: 3, why: "counting what's left"}
+- {who: CUTIEFLY, at: [33, 18], does: flies, path: [[35, 22], [25, 29], [31, 24]], face: down, shy: 3, why: "there are fewer roses than there were"}
+- {who: TROPIUS, at: [29, 29], does: grazes, path: [], face: right, shy: 3, why: "shades the grove, and eats it"}
+- {who: MUDBRAY, at: [10, 32], does: stands, path: [], face: right, shy: 3, why: "two empty barrels, every morning, and every morning the answer's no"}
