@@ -128,3 +128,27 @@
 205 Elector's Palace - Courtyard
 927 Cinder Cape Warfort
 977 The Nineteenth Dais
+194 Lumen City - Council Ward
+195 Lumen City - Spire District
+196 Lumen City - Skyport Terrace
+220 Mirefen
+260 Ironreach
+304 Rimeholt - Sled Market
+309 Rimeholt - Sinking Quarter
+324 Skyreach - Skybridge Ward
+326 Skyreach - Smugglers' Gantry
+346 The Speculum - Mirror City
+347 Palace of Glass - Gate of Veils
+400 Cogsworth
+480 Lower Crownhaven
+495 Temple-Arena of the Blessing - Processional Plaza
+496 Lower Crownhaven - Market Ring
+608 The Lowlight (Shattered)
+650 Scaldwater
+746 Stormwatch Spire Roof
+770 Vigil
+920 The Rimed Sands
+921 Skaldfast - Outer Walls
+922 Skaldfast - Rime Keep
+924 Ashkaar Siege Camp
+925 The Steamline

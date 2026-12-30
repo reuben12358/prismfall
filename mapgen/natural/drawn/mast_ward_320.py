@@ -106,7 +106,7 @@ for n, x, y in (('lm_mast', 35, 3), ('lm_viewer', 35, 8), ('lm_bench', 29, 7)): 
 h.tile('mn_trunk', (33, 9)); h.tile('mn_hatboxes', (34, 9)); h.tile('hb_bollard0', (32, 6), (34, 6)); h.tile('hb_rope', (30, 6))
 n = len(h.raws); adrift(h, 'lm_airship', 4, 1); adrift(h, 'lm_airship', 30, 0); h.iron += h.raws[n:]; del h.raws[n:]
 # ---- the square, and the wind-rose let into it
-h.put('lm_sun', 18, 19)
+h.put('lm_sun', 18, 19); h.iron += [(1, x, y, 0) for y in range(19, 24) for x in range(18, 23)]          # let in: the paving comes up where it lies
 for n, x, y in (('lm_news', 11, 19), ('pf_signpost', 36, 17), ('lm_bannerlamp', 13, 19), ('lm_bannerlamp', 26, 19), ('lm_bench', 24, 23), ('hb_barrel2', 34, 18), ('lm_bench', 3, 20)): h.put(n, x, y)
 # ---- the street: the crane that everything comes up by, the Mart's bins, the rope walk
 for n, x, y in (('hb_crane', 2, 25), ('hb_boxes', 4, 29), ('pf_signpost', 4, 31), ('hb_barrel2', 12, 29), ('lm_arclamp', 17, 29), ('gw_spool', 22, 32), ('gw_spool', 26, 32), ('hb_cask', 16, 29), ('hb_barrel2', 36, 33)): h.put(n, x, y)

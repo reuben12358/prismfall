@@ -1,0 +1,19 @@
+# Who lives on map 770.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: LITWICK, at: [28, 25], does: stands, path: [], face: down, shy: 3, why: "one of the candles"}
+- {who: LITWICK, at: [29, 28], does: stands, path: [], face: down, shy: 3, why: "one of the candles"}
+- {who: LITWICK, at: [32, 31], does: stands, path: [], face: down, shy: 3, why: "one of the candles"}
+- {who: LITWICK, at: [44, 25], does: stands, path: [], face: down, shy: 3, why: "one of the candles"}
+- {who: LITWICK, at: [51, 25], does: stands, path: [], face: down, shy: 3, why: "one of the candles"}
+- {who: LITWICK, at: [50, 28], does: stands, path: [], face: down, shy: 3, why: "one of the candles"}
+- {who: LAMPENT, at: [30, 23], does: flies, path: [[30, 23], [30, 29], [30, 32], [46, 32], [46, 23]], face: down, shy: 3, why: "doing the rounds: up one row and down the next"}
+- {who: HOUNDSTONE, at: [33, 28], does: sleeps, path: [], face: left, shy: 3, why: "on its own person's grave, every night since"}
+- {who: MURKROW, at: [46, 29], does: stands, path: [], face: right, shy: 3, why: "looking into the open one"}
+- {who: MURKROW, at: [46, 32], does: stands, path: [], face: up, shy: 3, why: "looking into the open one"}
+- {who: NOCTOWL, at: [30, 18], does: stands, path: [], face: right, shy: 3, why: "has the middle watch"}
+- {who: SABLEYE, at: [64, 34], does: stands, path: [], face: up, shy: 3, why: "has met somebody with very good eyes"}
+- {who: SANDYGAST, at: [9, 50], does: stands, path: [], face: down, shy: 3, why: "the newest mound in the sand garden, and nobody buried it"}
+- {who: MUDBRAY, at: [34, 48], does: stands, path: [], face: right, shy: 3, why: "in the shafts of the bier, waiting to go up the street"}
+- {who: PELIPPER, at: [58, 45], does: sleeps, path: [], face: right, shy: 3, why: "the post goes at dawn"}
+- {who: PELIPPER, at: [64, 46], does: stands, path: [], face: left, shy: 3, why: "with the bag already on"}
+- {who: DRIFLOON, at: [69, 48], does: flies, path: [[69, 48], [73, 44], [71, 40]], face: down, shy: 3, why: "following the airship about; thinks it is somebody"}
+- {who: PERSIAN, at: [26, 48], does: sleeps, path: [], face: left, shy: 3, why: "the innkeeper's, in the light from the door"}

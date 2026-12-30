@@ -1,0 +1,23 @@
+# Who lives on map 495.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: LEAVANNY, at: [14, 16], does: stands, path: [], face: down, shy: 3, why: "sitting under the banner of its own type: Bug"}
+- {who: CUBCHOO, at: [32, 16], does: stands, path: [], face: down, shy: 3, why: "sitting under the banner of its own type: Ice"}
+- {who: NATU, at: [41, 16], does: stands, path: [], face: down, shy: 3, why: "sitting under the banner of its own type: Psychic, and it was here before the banner was"}
+- {who: PIKACHU, at: [17, 24], does: stands, path: [], face: right, shy: 3, why: "sitting under the banner of its own type: Electric"}
+- {who: HIPPOPOTAS, at: [17, 28], does: stands, path: [], face: right, shy: 3, why: "sitting under the banner of its own type: Ground"}
+- {who: CROAGUNK, at: [17, 32], does: stands, path: [], face: right, shy: 3, why: "sitting under the banner of its own type: Poison"}
+- {who: ROGGENROLA, at: [33, 24], does: stands, path: [], face: left, shy: 3, why: "sitting under the banner of its own type: Rock"}
+- {who: MIMIKYU, at: [33, 28], does: stands, path: [], face: left, shy: 3, why: "sitting under the banner of its own type: Ghost, and it got dressed up"}
+- {who: ARON, at: [33, 32], does: stands, path: [], face: left, shy: 3, why: "sitting under the banner of its own type: Steel"}
+- {who: TOGEPI, at: [29, 36], does: stands, path: [], face: left, shy: 3, why: "sitting under the banner of its own type: Fairy"}
+- {who: AXEW, at: [36, 36], does: stands, path: [], face: left, shy: 3, why: "sitting under the banner of its own type: Dragon"}
+- {who: RAPIDASH, at: [24, 35], does: walks, path: [[24, 35], [24, 22]], face: up, shy: 3, why: "the parade: there is nobody under the Fire banner, because they are here"}
+- {who: RAPIDASH, at: [26, 35], does: walks, path: [[26, 35], [26, 22]], face: up, shy: 3, why: "the parade: the other one of the pair"}
+- {who: LUDICOLO, at: [25, 37], does: walks, path: [[25, 37], [25, 26]], face: up, shy: 3, why: "the parade: the music"}
+- {who: SNORLAX, at: [15, 28], does: sleeps, path: [], face: right, shy: 3, why: "Normal. It came early for a place at the front"}
+- {who: TEDDIURSA, at: [13, 34], does: stands, path: [], face: right, shy: 3, why: "on somebody else's rug, with somebody else's lunch"}
+- {who: PANGORO, at: [7, 26], does: stands, path: [], face: right, shy: 3, why: "Fighting: on the back bank, seeing over everybody"}
+- {who: PANCHAM, at: [10, 26], does: stands, path: [], face: right, shy: 3, why: "on the front bank, so that it can see"}
+- {who: EXPLOUD, at: [42, 25], does: stands, path: [], face: left, shy: 3, why: "on the back bank, and you can still hear it"}
+- {who: MARILL, at: [39, 28], does: stands, path: [], face: left, shy: 3, why: "Water: on the front bank, small ones at the front"}
+- {who: DRIFBLIM, at: [4, 22], does: flies, path: [[4, 22], [6, 25], [3, 27]], face: down, shy: 3, why: "people keep trying to buy it"}
+- {who: TOGEKISS, at: [20, 19], does: flies, path: [[20, 19], [31, 22], [30, 30], [19, 27]], face: down, shy: 3, why: "Flying: over the parade, all the way round"}

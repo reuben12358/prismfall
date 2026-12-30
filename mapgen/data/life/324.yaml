@@ -1,0 +1,22 @@
+# Who lives on map 324.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: DRAMPA, at: [9, 16], does: stands, path: [], face: up, shy: 3, why: "her dad says there's a dragon in the storm.  There's one behind her; it likes children, and it's trying to see what she's looking at"}
+- {who: LOMBRE, at: [8, 10], does: sleeps, path: [], face: down, shy: 3, why: "does the garden at night; that is why nobody has ever seen who does"}
+- {who: GOSSIFLEUR, at: [3, 10], does: stands, path: [], face: right, shy: 3, why: "turns with the wind, all day"}
+- {who: GOSSIFLEUR, at: [2, 11], does: stands, path: [], face: down, shy: 3, why: "turns with the wind, all day"}
+- {who: ELDEGOSS, at: [6, 18], does: stands, path: [], face: down, shy: 3, why: "stands in the lee of the house and is careful not to sneeze"}
+- {who: PIKIPEK, at: [19, 4], does: flies, path: [[20, 3], [18, 5]], face: down, shy: 3, why: "has found some wood to knock on.  It is the ship that is holding up the bridge"}
+- {who: BOMBIRDIER, at: [20, 12], does: stands, path: [], face: down, shy: 3, why: "has the express parcels, and is choosing who to drop one on"}
+- {who: DODRIO, at: [29, 11], does: stands, path: [], face: left, shy: 3, why: "runs the letters over from the Hall: three heads, three satchels, one pair of legs"}
+- {who: MANECTRIC, at: [27, 8], does: sleeps, path: [], face: down, shy: 3, why: "sleeps by the rods; its fur stands straight up and it seems to like that"}
+- {who: WHISMUR, at: [25, 17], does: stands, path: [], face: right, shy: 3, why: "has its paws over its ears, on account of the mast"}
+- {who: WHISMUR, at: [26, 18], does: stands, path: [], face: right, shy: 3, why: "has its paws over its ears, on account of the mast"}
+- {who: LOUDRED, at: [24, 16], does: stands, path: [], face: left, shy: 3, why: "can hear a tune in it"}
+- {who: SUNFLORA, at: [24, 22], does: stands, path: [], face: up, shy: 3, why: "follows the sun about the couriers' garden"}
+- {who: PIDGEOT, at: [28, 22], does: sleeps, path: [], face: down, shy: 3, why: "did this run for eleven years.  They still come down and tell her who was late"}
+- {who: BRAVIARY, at: [35, 13], does: stands, path: [], face: down, shy: 3, why: "was here before the bridge was"}
+- {who: RUFFLET, at: [36, 13], does: stands, path: [], face: right, shy: 3, why: "the reason they built it round"}
+- {who: BELLIBOLT, at: [41, 13], does: sleeps, path: [], face: down, shy: 3, why: "on the warm plate; the engineers have stopped trying to work out which of them is charging the other"}
+- {who: TADBULB, at: [43, 14], does: grazes, path: [], face: down, shy: 3, why: "lights up when the big one breathes out"}
+- {who: MORPEKO, at: [44, 16], does: bolts, path: [], face: left, shy: 3, why: "has the engineer's sandwiches"}
+- {who: MUNNA, at: [41, 18], does: stands, path: [], face: left, shy: 3, why: "likes people who look at clouds; they are half way there already"}
+- {who: SIGILYPH, at: [36, 5], does: flies, path: [[44, 5], [46, 2], [34, 2]], face: down, shy: 3, why: "goes over at the same time every day.  It used to be guarding something"}

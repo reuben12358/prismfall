@@ -1,0 +1,22 @@
+# Who lives on map 922.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SEEL, at: [7, 32], does: stands, path: [], face: right, shy: 3, why: "no nearer than this. None of them will"}
+- {who: DEWGONG, at: [6, 33], does: sleeps, path: [], face: right, shy: 3, why: "no nearer than this. None of them will"}
+- {who: SEALEO, at: [9, 35], does: stands, path: [], face: right, shy: 3, why: "no nearer than this. None of them will"}
+- {who: SPHEAL, at: [52, 30], does: stands, path: [], face: left, shy: 3, why: "no nearer than this. None of them will"}
+- {who: SEEL, at: [60, 30], does: stands, path: [], face: left, shy: 3, why: "no nearer than this. None of them will"}
+- {who: SPHEAL, at: [11, 33], does: bolts, path: [], face: right, shy: 3, why: "was dared to"}
+- {who: JYNX, at: [20, 22], does: stands, path: [], face: down, shy: 3, why: "sings to it. Somebody always is"}
+- {who: ALTARIA, at: [22, 22], does: stands, path: [], face: down, shy: 3, why: "sings to it. Somebody always is. It has the low part"}
+- {who: POLITOED, at: [24, 22], does: stands, path: [], face: left, shy: 3, why: "conducts"}
+- {who: LOUDRED, at: [25, 19], does: sleeps, path: [], face: left, shy: 3, why: "has been asked, very nicely, to sit this one out"}
+- {who: TRAPINCH, at: [12, 23], does: stands, path: [], face: right, shy: 3, why: "the prince's. It was found walking here across the snow from the desert, and nobody had the heart"}
+- {who: GLALIE, at: [15, 21], does: stands, path: [], face: left, shy: 3, why: "the jailer's. It hasn't blinked"}
+- {who: CORVISQUIRE, at: [14, 13], does: flies, path: [[24, 5], [34, 2], [44, 5], [52, 12]], face: right, shy: 3, why: "from the hall to the tower and back, with nothing in its feet, listening"}
+- {who: MACHAMP, at: [43, 40], does: walks, path: [[43, 43]], face: up, shy: 3, why: "the winch: seventy feet of chain, forty times a day"}
+- {who: BUIZEL, at: [46, 41], does: stands, path: [], face: up, shy: 3, why: "says it could just go and fetch it. It has been saying so for years"}
+- {who: MAGNEMITE, at: [48, 22], does: stands, path: [], face: right, shy: 3, why: "takes the reading every hour, and hums a bit after each one"}
+- {who: FURRET, at: [49, 47], does: bolts, path: [], face: left, shy: 3, why: "lives in the grain. All of the grain"}
+- {who: MAMOSWINE, at: [22, 45], does: sleeps, path: [], face: left, shy: 3, why: "off shift, and in the way"}
+- {who: DELCATTY, at: [53, 47], does: sleeps, path: [], face: right, shy: 3, why: "on the step, where the warm gets out"}
+- {who: SWOOBAT, at: [62, 28], does: flies, path: [[48, 30], [38, 28], [24, 29], [8, 28]], face: left, shy: 3, why: "up and down the crack, and always over the hole, never across it"}
+- {who: CRYOGONAL, at: [13, 30], does: flies, path: [[20, 28], [26, 29], [18, 38]], face: down, shy: 3, why: "round and round the steam. When it goes in there's one of them, and when it comes out there's one of them"}

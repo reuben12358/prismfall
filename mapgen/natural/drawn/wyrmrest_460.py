@@ -81,8 +81,8 @@ P(('sh_campfire', 39, 38), ('lm_junk1', 41, 38), ('pf_well', 30, 37), ('fw_stall
 h.rail(9, 39, 17, 44, gaps=((13, 39), (14, 39))); P(('pf_hayrick', 10, 40), ('pf_sledge', 18, 45))
 # ---- harness, that nobody's taken in.  One set for every rider on the roll
 P(('wr_rack', 50, 30), ('mn_dummy', 46, 30), ('mn_dummy', 53, 30), ('hb_rugline', 25, 5), ('fw_rack', 28, 12), ('mn_dummy', 19, 13), ('wr_rack', 4 + 1, 14), ('fw_wood', 15, 12), ('fw_wood', 26, 12), ('hb_boxes', 26, 9))
-# ---- the wall's own: a tower at the far end, a light at the head of each stair, and the Hall's banners
-P(('gt_tower', 75, 13), ('fw_brazier', 21, 18), ('fw_brazier', 57, 18), ('fw_brazier', 42, 21), ('fw_brazier', 47, 21), ('wr_ban_ash', 35, 12), ('wr_ban_ash', 50, 13), ('fw_brazier', 12, 1), ('fw_brazier', 18, 1), ('fw_brazier', 81, 12), ('fw_brazier', 31, 43), ('fw_brazier', 61, 45))
+# ---- the wall's own: a tower by the Rift gate (it stood on the wall's end, across the only way to the gate), a light at the head of each stair, and the Hall's banners
+P(('gt_tower', 79, 7), ('fw_brazier', 21, 18), ('fw_brazier', 57, 18), ('fw_brazier', 42, 21), ('fw_brazier', 47, 21), ('wr_ban_ash', 35, 12), ('wr_ban_ash', 50, 13), ('fw_brazier', 12, 1), ('fw_brazier', 18, 1), ('fw_brazier', 82, 12), ('fw_brazier', 31, 43), ('fw_brazier', 61, 45))
 # ---- the Proving Ground: a ring of standing rock, and benches for the legions to watch from
 P(('L_stal', 60, 9), ('L_stal', 64, 8), ('L_stal', 69, 8), ('L_stal', 73, 10), ('L_stal', 73, 15), ('L_stal', 71, 16), ('L_stal', 65, 16), ('L_stal', 60, 16), ('pf_logbench', 57, 10), ('pf_logbench', 58, 8), ('pf_logbench', 71, 7), ('wr_ban_ash', 62, 6), ('wr_ban_ash', 74, 7), ('cr_grey_c', 62, 15), ('cr_grey_c', 70, 11))
 # ---- the only garden: a bed over a crack where it's warm, and nothing up yet

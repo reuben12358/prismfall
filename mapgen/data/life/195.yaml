@@ -1,0 +1,23 @@
+# Who lives on map 195.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: XATU, at: [26, 17], does: stands, path: [], face: down, shy: 3, why: "has watched the shadow go round the dial since before the Spire was the thing that threw it"}
+- {who: NATU, at: [28, 18], does: stands, path: [], face: down, shy: 3, why: "learning to"}
+- {who: NATU, at: [30, 17], does: stands, path: [], face: left, shy: 3, why: "learning to, and watching the wrong thing"}
+- {who: SUNFLORA, at: [12, 15], does: stands, path: [], face: up, shy: 3, why: "all four of them face the same way, and it moves"}
+- {who: SUNFLORA, at: [14, 18], does: stands, path: [], face: up, shy: 3, why: "the second"}
+- {who: SUNFLORA, at: [16, 17], does: stands, path: [], face: up, shy: 3, why: "the third"}
+- {who: SUNFLORA, at: [15, 15], does: stands, path: [], face: right, shy: 3, why: "the fourth, which has lost its place"}
+- {who: SOLROCK, at: [9, 21], does: flies, path: [[14, 25], [17, 27], [27, 27], [32, 24], [36, 19], [31, 14], [14, 14]], face: right, shy: 3, why: "goes round the pillars once a day, in the order they were lit"}
+- {who: HELIOLISK, at: [35, 18], does: sleeps, path: [], face: left, shy: 3, why: "flat out in the last of the sun"}
+- {who: HELIOPTILE, at: [33, 19], does: sleeps, path: [], face: right, shy: 3, why: "hers"}
+- {who: JOLTIK, at: [10, 35], does: stands, path: [], face: right, shy: 3, why: "on the brass"}
+- {who: JOLTIK, at: [13, 35], does: stands, path: [], face: left, shy: 3, why: "on the brass"}
+- {who: PAWMI, at: [17, 35], does: sleeps, path: [], face: left, shy: 3, why: "on the brass, which hums, and is warm all down one side"}
+- {who: MAGNEZONE, at: [24, 18], does: flies, path: [[30, 13], [22, 25], [12, 13]], face: down, shy: 3, why: "the door. The two in uniform are for show"}
+- {who: PORYGON2, at: [34, 31], does: stands, path: [], face: left, shy: 3, why: "does the pictures, and has already sent them"}
+- {who: CHATOT, at: [17, 39], does: stands, path: [], face: left, shy: 3, why: "saying what the correspondent says, a second later, better"}
+- {who: AIPOM, at: [32, 32], does: bolts, path: [], face: up, shy: 3, why: "has a lens cap"}
+- {who: MINCCINO, at: [30, 38], does: walks, path: [[6, 38]], face: left, shy: 3, why: "sweeps the avenue from one end to the other, and then there is the other end"}
+- {who: CHERRIM, at: [26, 45], does: stands, path: [], face: up, shy: 3, why: "opens at noon and shuts at four, when the shadow gets here"}
+- {who: CHERUBI, at: [27, 46], does: stands, path: [], face: down, shy: 3, why: "under the tree with the others that fell off it"}
+- {who: MARILL, at: [15, 45], does: swims, path: [[18, 45], [18, 44], [14, 44]], face: right, shy: 3, why: "has the pond to itself, because everybody is upstairs"}
+- {who: SPOINK, at: [21, 45], does: grazes, path: [], face: up, shy: 3, why: "cannot stop, and has come down the steps"}
