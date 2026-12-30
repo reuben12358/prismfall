@@ -29,10 +29,6 @@ module Prismfall
     def self.play_eighteen_team(i)
       beat = EIGHTEEN_BEATS[i.to_i]
       return if !beat
-      if i.to_i == 2                                          # the Eclipse's six go, and there's room for one line (Cutscenes 028)
-        pf_plates(:quiet) if defined?(pf_plates)
-        Prismfall::BeforeTheDawn.say
-      end
       if $game_screen
         $game_screen.start_flash(beat[:flash], 14) rescue nil
         $game_screen.start_tone_change(beat[:tone], 16) rescue nil
@@ -42,6 +38,7 @@ module Prismfall
         pf_plates(:quiet)
         pf_plates(:choir, i.to_i)
       end
+      Prismfall::EighteenVoices.say(i.to_i)                   # the six are standing there, and somebody has something to say about it (028)
       if $game_screen && i.to_i == 2
         $game_screen.start_tone_change(Tone.new(0, 0, 0, 0), 14) rescue nil
       end

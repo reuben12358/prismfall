@@ -104,9 +104,13 @@ class << DemoRun
     [:dark,     13, 2, 785, "RB Darkglass vault 2"],
     [:darkreid, 13, 2, 785, "RB Darkglass vault 2", { :set => { :ch8_reids_bridge => :let_cross } }],
     [:banner,   13, 0, 930, "RB Bone-Carters White Banner"],
-    [:hospice,  14, 0, 384, nil, { :stand => [11, 14] }],
+    [:gate14,   14, 0, 380, "RB Gravenmoor gate 2"],
+    [:mara,     14, 0, 380, "RB Hospice forecourt 2"],
+    [:hospice,  14, 0, 384, nil, { :stand => [12, 14] }],
     [:biscuits, 14, 1, 384, "RB Ysolde (Hospice)", { :badges => 13 }],                    # before the gym: with the badge she has gone
+    [:bells14,  14, 2, 380, "RB Cathedral steps 2"],
     [:mirror,   14, 2, 806, "RB Mirror trial 2"],
+    [:landing,  14, 3, 806, "RB Depths stair foot 4"],
     [:strade,   15, 0, 400, "RB Strade Works gate 2"],
     [:rail,     15, 1, 405, "RB Magnus (Vault)", { :pov => 9 }],
     [:vaultpov, 15, 1, 405, "RB Drafting table 1", { :pov => 9 }],
@@ -116,6 +120,7 @@ class << DemoRun
     [:cathedral, 16, 1, 429, "RB Vex (Altar)"],
     [:brann,    16, 3, 433, nil, { :stand => [11, 12] }],
     [:tree,     17, 0, 440, "RB Celestine (Great Tree)"],
+    [:alone14,  14, 0, 384, nil, { :stand => [12, 14], :flags => [:rb_tessa_split] }],     # Tessa on her own road
     [:treereid, 17, 0, 440, "RB Celestine (Great Tree)", { :set => { :ch8_reids_bridge => :cover } }],
     [:altar,    18, 1, 865, "RB White-Flame altar 3"],
     [:sands,    18, 2, 920, nil, { :stand => [20, 21], :pov => 10 }],

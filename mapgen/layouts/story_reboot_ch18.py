@@ -34,6 +34,7 @@ import numpy as np
 import storylayer as SL
 import war_craft as W                      # the war maps' own glass and flood tiles
 from story_reboot_ch1 import P, N, S, IF, CH, MV, SE, HIDE, BACK, page, ev, strips, NAMES
+from story_reboot_ch13 import TURN
 from story_reboot_ch17 import fade_to, walk_off, flash, shake, player_to
 
 TAG = 'reboot_ch18'
@@ -243,6 +244,8 @@ def camp():
         ]),
         P('MILA', 'neutral', "Official verdict: Ashkaar sand gets inside sealed canteens. How?"),
         IF(roman, with_roman, with_reid),
+        {'wait': 14}, TURN(MIL, 'face_player'),                              # and she has thought of yours as well (PF-78, 3.3; Gemini's words)
+        P('MILA', 'happy', "Set extra bowls by your pack too, \\PN. Let your team eat warm before tomorrow."),
         {'wait': 30}, S('$player.heal_party'),
     ] + BLACK + [MV(n, [{'opacity': 0}], False) for n in (MIL, ROM, REI, TESS, BRN, OVEN)] + [S('$game_player.moveto(22, 21)'), MV('player', ['turn_left']), {'wait': 10}]
 

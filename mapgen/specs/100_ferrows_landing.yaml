@@ -2858,18 +2858,39 @@ events:
       - {wait: 40}
       - if: Prismfall::EarnedEnding.empty_ring?
         then:
-        - move:
-            who: RB Roman (epilogue)
-            route: [face_player]
-            wait: true
-        - '\pf[ROMAN,deadpan]Roman: No victory parade, no town flags. You broke the Crucible on raw math and six Pokémon.'
-        - move:
-            who: RB Tessa (epilogue)
-            route: [face_player]
-            wait: true
-        - '\pf[TESSA,neutral]Tessa: Nobody marched up from Mirefen, Verdance, or Frostwick. Still—the tides are moving again.'
-        - {wait: 14}
-        - '\pf[TESSA,sad]Tessa: You won. Just try not to spend the rest of your life walking out of every room alone.'
+        - if: pfm_get(:rb_epilogue) == :quiet_vigil
+          then:
+          - move:
+              who: RB Roman (epilogue)
+              route: [face_player]
+              wait: true
+          - '\pf[ROMAN,deadpan]Roman: No flags, no parade. You wound the Crucible down by hand and took Harlan''s desk.'
+          - '\pf[ROMAN,neutral]Roman: Not one town marched up those stairs for you. You still signed on to audit their valves.'
+          - move:
+              who: RB Tessa (epilogue)
+              route: [face_player]
+              wait: true
+          - '\pf[TESSA,neutral]Tessa: Mirefen, Verdance, Frostwick: none of them sent a boat. Yet you took the watch anyway.'
+          - {wait: 14}
+          - '\pf[TESSA,sad]Tessa: You kept the gauges steady, \PN. Don''t sit behind that desk till you turn into Orin.'
+          - move:
+              who: RB Roman (epilogue)
+              route: [face_player]
+              wait: true
+          - '\pf[ROMAN,smug]Roman: Send the quarterly sheets if Magnus touches a breaker. Someone should check your math.'
+          else:
+          - move:
+              who: RB Roman (epilogue)
+              route: [face_player]
+              wait: true
+          - '\pf[ROMAN,deadpan]Roman: No victory parade, no town flags. You broke the Crucible on raw math and six Pokémon.'
+          - move:
+              who: RB Tessa (epilogue)
+              route: [face_player]
+              wait: true
+          - '\pf[TESSA,neutral]Tessa: Nobody marched up from Mirefen, Verdance, or Frostwick. Still—the tides are moving again.'
+          - {wait: 14}
+          - '\pf[TESSA,sad]Tessa: You won. Just try not to spend the rest of your life walking out of every room alone.'
         else:
         - if: pfm_get(:rb_epilogue) == :open_sky
           then:

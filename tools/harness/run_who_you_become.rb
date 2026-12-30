@@ -162,7 +162,7 @@ def play(map, name, *picks)
   return Play.new(map, e, picks).run
 end
 def words(r); return r.said.join(" "); end
-REFUSE = "Refuse Orin's seat — fight for Velmora's Open Sky"                     # Chapter 20: no, as it stands on the button
+REFUSE = "Refuse Orin's seat. Let Velmora answer for itself."                     # Chapter 20: no, as it stands on the button
 C = lambda { |k| Prismfall::Choices.get(k) }
 
 begin
@@ -502,7 +502,7 @@ begin
   end
   a = words(porch.call(carer)); b = words(porch.call(count.merge(:ch10_mila_split => :stop_solis)))
   c = words(porch.call(count)); d = words(porch.call(wilds))
-  check("the pier says what the ending was, in four conversations with nothing in common", a.include?("dug us out by noon") && b.include?("No victory parade") && c.include?("You took Harlan's ledger") && d.include?("three Lapras") &&
+  check("the pier says what the ending was, in four conversations with nothing in common", a.include?("dug us out by noon") && b.include?("No flags, no parade") && c.include?("You took Harlan's ledger") && d.include?("three Lapras") &&
         [a, b, c, d].combination(2).all? { |x, y| (x.scan(/: ([^:]{30,})/).flatten & y.scan(/: ([^:]{30,})/).flatten).empty? }, [a[0, 80], b[0, 80], c[0, 80], d[0, 80]].inspect)
   check("  and nobody is owed a rematch any more", [a, b, c, d].none? { |x| x =~ /owe you a rematch|Get in line/ })
   # before the Eighteen, somebody counts the Plates: whoever is beside you, or Harlan if you sent them up to the doors. Once
@@ -579,10 +579,6 @@ begin
   pfm_set(:rb_ch12_boot, nil)
   one = words(tell.call({}, { 102 => 12, 161 => 0 }, 340, "RB Gym door step 2")); two = words(play(340, "RB Gym door step 1")); past = (pfm_set(:rb_ch12_boot, nil); words(tell.call({}, { 102 => 12, 161 => 1 }, 340, "RB Gym door step 2")))
   check("Ilsa and the boot: once, before the gym", one.include?("Your left boot squeaks") && two.empty? && past.empty?, [one[0, 90], two, past].inspect)
-  pfm_set(:rb_ch14_biscuits, nil)
-  one = words(tell.call({}, { 102 => 14, 163 => 1 }, 384, "RB Ysolde (Hospice)")); two = words(play(384, "RB Ysolde (Hospice)"))
-  check("Ysolde and the biscuits, and then where the gym is", one.include?("three ginger biscuits") && !one.include?("Hollow Cathedral") && two.include?("Hollow Cathedral"), [one[0, 90], two[0, 90]].inspect)
-  pfm_set(:rb_ch15_rail, nil)
   one = words(tell.call({}, { 102 => 15, 164 => 1, 119 => 9 }, 405, "RB Magnus (Vault)")); two = words(play(405, "RB Magnus (Vault)"))        # you're Roman
   check("Magnus and the rail, and the calipers after it", one.include?("Four millimeters!") && one.include?("Send the invoice to Orin") && two.include?("Touch my calipers") && !two.include?("millimeters"), [one[0, 80], two[0, 80]].inspect)
   camp = lambda do |held, banner, *picks|
@@ -596,27 +592,27 @@ begin
   bench = lambda { |held| pfm_set(:rb_ch19_eve, nil); fresh(held.merge(:ch12_ruin_ponr => :canon), 102 => 19, 168 => 1); [words(play(495, "RB Harlan (Processional Plaza)")), words(play(495, "RB Harlan (Processional Plaza)"))] }
   a, b = bench.call(carer), bench.call(count.merge(:ch10_mila_split => :stop_solis))
   check("Harlan and the cowbells, the second time you ask; not if you left Frostwick to the storm", a[0].include?("Opening Day tomorrow") && !a[0].include?("cowbells") && a[1].include?("Fourteen cowbells") && b.none? { |t| t.include?("cowbells") } && b[1].include?("Opening Day tomorrow"), [a, b].map { |x| x.map { |t| t[0, 60] } }.inspect)
-  # before the Dawn: who says it, and when nobody does
-  D = Prismfall::BeforeTheDawn
+  # before each of the Eighteen's teams: who says it, and when nobody does (Cutscenes 028; PF-77 and PF-78)
+  V = Prismfall::EighteenVoices
   $boxes = []
   Object.send(:define_method, :pbMessage) { |t = "", *_a| $boxes << t; 0 }
   Prismfall::RebootStagingHooks.singleton_class.send(:define_method, :pf_plates) { |*_a| nil }
-  dawn = lambda do |held, door, ruin = :canon|
+  voices = lambda do |held, door, ruin = :canon|
     fresh(held.merge(:ch12_ruin_ponr => ruin, :ch20_door => door), 102 => 20, 169 => 0)
-    pfm_set(D::FLAG, nil); $boxes.clear
-    3.times { |i| EventHandlers.trigger(:prismfall_eighteen_team, i) }
-    EventHandlers.trigger(:prismfall_eighteen_team, 2)                                   # you lost to the Dawn, and stood up
+    V::FLAGS.each { |f| pfm_set(f, nil) }; $boxes.clear
+    3.times { |i| 2.times { EventHandlers.trigger(:prismfall_eighteen_team, i) } }       # each of them twice: you lost to it, and stood up
     $boxes.dup
   end
   who = lambda { |b| b.map { |t| t[/\A\\pf\[(\w+),/, 1] } }
-  check("land: Harlan, once", (b = dawn.call(wilds, :together)).length == 1 && who.call(b) == ["HARLAN"] && b[0].include?("smells like open rain"), b.inspect)
-  check("the sums: Orin", (b = dawn.call(count, :together)).length == 1 && who.call(b) == ["ORIN"] && b[0].include?("full weight of Dawn"), b.inspect)
-  got = beside.select { |_w, held| (fresh(held.merge(:ch12_ruin_ponr => :canon)); B.lead == :people) }.to_h { |w, held| [w.upcase, who.call(dawn.call(held, :together))] }
-  check("people: whoever is beside you", got.length >= 3 && got.all? { |w, said| said == [w] }, got.inspect)
-  check("  Harlan, if you sent them up", who.call(dawn.call(carer, :alone)) == ["HARLAN"])
+  dawn = lambda { |held, door| voices.call(held, door).last }
+  check("the Tide is Harlan's and the Eclipse is Orin's, once each, whoever you are", [wilds, count, carer].all? { |h| (b = voices.call(h, :together)).length == 3 && who.call(b).first(2) == %w[HARLAN ORIN] && b[0].include?("Show it the land!") && b[1].include?("what we do in the dark") })
+  check("the Dawn: Harlan if you kept it wild, Orin if you kept the count", who.call([dawn.call(wilds, :together), dawn.call(count, :together)]) == %w[HARLAN ORIN] && dawn.call(wilds, :together).include?("smells like open rain") && dawn.call(count, :together).include?("full weight of Dawn"))
+  got = beside.select { |_w, held| (fresh(held.merge(:ch12_ruin_ponr => :canon)); B.lead == :people) }.to_h { |w, held| [w.upcase, who.call([dawn.call(held, :together)])] }
+  check("  whoever is beside you, if you went to the nearest hand", got.length >= 3 && got.all? { |w, said| said == [w] }, got.inspect)
+  check("  Harlan, if you sent them up", who.call([dawn.call(carer, :alone)]) == ["HARLAN"])
   kind = carer.merge(:ch6_mirefen_strike => :convoy, :ch9_siege => :vault, :ch10_mila_split => :stop_solis)                    # kind everywhere but the three places it counted
-  check("  and nobody, if no town turned out", (fresh(kind.merge(:ch12_ruin_ponr => :canon)); B.lead == :people && EE.empty_ring?) && dawn.call(kind, :together).empty?, [B.score, T.turned_out].inspect)
-  check("  on Ruin nobody says a word", dawn.call(carer, :together, :ruin).empty?)
+  check("  and nothing about the towns if none of them came", (fresh(kind.merge(:ch12_ruin_ponr => :canon)); B.lead == :people && EE.empty_ring?) && dawn.call(kind, :together).include?("the blank facet at the end") && !dawn.call(kind, :together).include?("every town"), [B.score, T.turned_out].inspect)
+  check("  on Ruin nobody says a word", voices.call(carer, :together, :ruin).empty?)
 
   puts "== PF-78: Orin's forty years (REVIEW 92), one after another, and nobody misses one"
   one = words(tell.call({}, { 102 => 6, 155 => 1 }, 220, "RB Mirefen standoff 1"))
@@ -629,6 +625,35 @@ begin
   fresh(carer.merge(:ch12_ruin_ponr => :canon), 102 => 20, 169 => 0); pfm_set(:rb_ch20_tag_done); pfm_set(:rb_ch20_orin_done, nil)
   one = words(play(491, "RB Crucible finale (Altar Stage)", REFUSE))
   check("the Altar: he says it himself, before he asks you", one.include?("Forty winters ago") && one.index("I tapped the Tide Stone") < one.index("Take the seat beside me"), one[0, 300])
+
+  puts "== PF-78: the lonely pier, and supper"
+  left = count.merge(:ch10_mila_split => :stop_solis)                                           # the sums every time, and no town that owes you anything
+  fresh(left.merge(:ch12_ruin_ponr => :canon)); say = [EE.kind, EE.empty_ring?]
+  one = words(porch.call(left))
+  check("nobody came, and you wound it down: they know that", say == [:quiet_vigil, true] && one.include?("wound the Crucible down by hand") && one.include?("Send the quarterly sheets") && !one.include?("You broke the Crucible"), [say, one[0, 200]].inspect)
+  other = porch.call(kind)
+  check("  and in the other two endings it's the old one", EE.kind == :seven_hearths && words(other).include?("You broke the Crucible on raw math") && !words(other).include?("quarterly sheets"), [EE.kind, words(other)[0, 120]].inspect)
+  check("Mila sets out bowls for yours, war or no war", [peace, war].all? { |t| t.include?("Set extra bowls by your pack") })
+
+  puts "== PF-78: Chapter 14 (REVIEW 92)"
+  ch14 = lambda { |held, step, map, name| fresh(held.merge(:ch12_ruin_ponr => :canon), 102 => (step > 2 ? 15 : 14), 163 => step); play(map, name) }
+  %i[rb_ch14_arrival_done rb_ch14_mara_done rb_ch14_bellsteps_done rb_ch14_depths_debrief rb_tessa_split].each { |f| pfm_set(f, nil) }
+  { "RB Gravenmoor gate 2" => [0, 380, "swallowed your trail", 12], "RB Hospice forecourt 5" => [0, 380, "Proud fool of a girl", 11], "RB Cathedral steps 1" => [2, 380, "Giratina folded this realm", 15], "RB Depths stair foot 3" => [3, 806, "Third proof", 10] }.each do |strip, (step, map, say, least)|
+    one = ch14.call({}, step, map, strip); two = ch14.call({}, step, map, strip)
+    check("#{strip}: once", words(one).include?(say) && one.said.length >= least && two.said.empty?, [one.said.length, two.said.length, words(one)[0, 100]].inspect)
+  end
+  pfm_set(:rb_ch14_bellsteps_done, nil)
+  one = words(ch14.call({}, 2, 380, "RB Lantern-Priest (Steps)")); two = words(ch14.call({}, 2, 380, "RB Lantern-Priest (Steps)"))
+  check("the priest tells you if you walk up to him instead, and then only the last of it", one.include?("Giratina folded this realm") && two.include?("footsteps, not titles") && !two.include?("folded this realm"), [one[0, 80], two[0, 80]].inspect)
+  sides = [nil, true].map { |split| pfm_set(:rb_tessa_split, split); pfm_set(:rb_ch14_bellsteps_done, nil); [words(ch14.call({}, 0, 384, "RB Ysolde (Hospice)")), words(ch14.call({}, 2, 380, "RB Cathedral steps 1"))] }
+  check("Tessa, still with you", sides[0][0].include?("Glad you made it through the fog") && sides[0][0].include?("buy you a fresh tin") && !sides[0][0].include?("Stay out of my way") && sides[0][1].include?("roast your coat"), sides[0][0][0, 200])
+  check("Tessa, on her own road", sides[1][0].include?("hunt the same ghosts") && sides[1][0].include?("Stay out of my way") && !sides[1][0].include?("fresh tin") && sides[1][1].include?("like we're a squad"), sides[1][0][0, 200])
+  check("both ways the Shuppet gets the biscuits, and Ysolde tells you about the seam and the Gates", sides.all? { |a, _b| a.include?("My ginger biscuits!") && a.include?("fed its cells into the seam") && a.include?("standing order") && a.include?("blast the Gates shut") })
+  pfm_set(:rb_tessa_split, nil); %i[rb_ch14_arrival_done rb_ch14_mara_done rb_ch14_bellsteps_done rb_ch14_depths_debrief].each { |f| pfm_set(f, nil) }
+  quiet = [["RB Gravenmoor gate 1", 0, 380], ["RB Hospice forecourt 1", 0, 380], ["RB Cathedral steps 1", 2, 380], ["RB Depths stair foot 1", 3, 806]].map { |n, st, m| fresh({ :ch12_ruin_ponr => :ruin }, 102 => (st > 2 ? 15 : 14), 163 => st); words(play(m, n)) }
+  check("on Ruin none of them come to meet you", quiet.all?(&:empty?), quiet.map { |t| t[0, 60] }.inspect)
+  fresh({ :ch12_ruin_ponr => :ruin }, 102 => 14, 163 => 0); one = words(play(380, "RB Hospice door (barred)"))
+  check("and through the barred door you hear about the seam and the Gates all the same", one.include?("fed cells into the seam") && one.include?("standing order is to blast the Gates shut") && $game_variables[163] == 1, one[0, 200])
 
   puts "== the rules of the house"
   mine = [[130, "RB Tessa (Loomhouse)"], [130, "RB Moth (Loomhouse)"], [308, "RB Kyogre (IceVault)"], [308, "RB Anja (IceVault)"], [349, "RB Mila (Throne)"], [349, "RB Zygarde small (Throne)"],
