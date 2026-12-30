@@ -227,6 +227,13 @@ swapping one for another is only changing its name:
 - 5 wide: `th_m` `th_v` `th_ap`; `th_r` `sp_tav`; `th_ae` `th_ao`; `th_ab` `wh_f`
 - 6 wide: `sp_chand` `sp_berry`; `wh_c` `wh_i`; `wh_a` `wh_h`; `th_p` `th_ac` `th_al`
 - 7 wide: `th_y` `th_an`; `wh_b` `th_x`; `wh_d` `wh_g`
+- Lumen: `lb_t5a` `lb_apt`; `lb_t8b` `lb_t8a`; `lb_t6a` `lb_t6b` `lb_t6c`
+- the Lowlight: `lb_l3a` `lb_l3b`; `lb_l4a` `lb_l4b`; `lb_l5a` `lb_l5c` `lb_l5d`; `lb_l6b` `lb_l6c`
+
+**What sorts itself out.** Write `gt_tower`, `gt_gate4` or `gt_gate6` and you get the one of the kingdom your map is in: `LANDS` in `mapgen/house_swap.py` says which map is whose (`_n` Isenmar, `_e` Ashkaar, `_l`
+Elowen, `_c` Crownhaven, `_r` a ruin; the rest are Saltmere's and the Free Coast's). A map in `DARK` gets the Lowlight's houses with the lights out (`lb_l3a_d` and so on). `INSTEAD` changes single houses by where they
+stand. `natural/put.py` does all three on the way into the game, so a picture straight from a drawing still shows the plain ones. Walls: `gt_wall_l` (and `gt_wall_l2`, with ivy) and `gt_wall_e` are four wide and go on
+for ever: take column `x % 4`, and leave out a middle row for a lower one. Don't cut a wall out of a gate.
 
 Lay plain ground under a house: its outline isn't square any more, and what's behind the roof shows.
 
